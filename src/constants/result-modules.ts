@@ -490,15 +490,32 @@ export const OWN_RESULT_MODULES: Record<string, OwnResultModule[]> = {
       ],
     },
     {
-      id: "9754127e-e082-45a5-86e1-3fe1dcdfac9b", // its axes
+      id: "14718a06-0bb7-485d-a03c-ce3193892b6c", // its axes
       type: "multi_axis",
       position: 1,
+      column: "start",
+      axisIds: [
+        "cda599d2-6738-46f3-b1c2-dd707e49f6e8",
+      ],
+      orientationIds: [],
+      values: [
+        {
+          key: "title",
+          value: {
+            pl: "Pogląd",
+          },
+        },
+      ],
+    },
+    {
+      id: "9754127e-e082-45a5-86e1-3fe1dcdfac9b", // its compass
+      type: "nolan_chart",
+      position: 2,
       column: "start",
       orientationIds: [],
       axisIds: [
         "e9832aa8-30ef-4f7e-8c34-441ffe14ba8c",
         "d29dfd41-2750-441a-adbb-dd9ef95525f2",
-        "cda599d2-6738-46f3-b1c2-dd707e49f6e8",
       ],
       values: [
         {
@@ -510,7 +527,7 @@ export const OWN_RESULT_MODULES: Record<string, OwnResultModule[]> = {
         {
           key: "description",
           value: {
-            pl: "Osie przedstawiają Twoje poglądy polityczne i gospodarcze. Dwie pierwsze tworzą kompas polityczny, a trzecia przedstawia dodatkowy wymiar poglądów gospodarczych.",
+            pl: "Każda odpowiedź w teście przesuwa cię w lewo, prawo, do góry lub w dół, podsumowujemy i prezentujemy ten wynik na wykresie Nolana, czyli tzw. kompasie politycznym",
           },
         },
       ],
@@ -518,7 +535,7 @@ export const OWN_RESULT_MODULES: Record<string, OwnResultModule[]> = {
     {
       id: "bb6102a9-916a-480c-8e79-69d5599e7943", // its ideologies
       type: "horizontal_bar",
-      position: 2,
+      position: 3,
       column: "end",
       orientationIds: [
         "64ff9f1d2a4dd2000777669a",

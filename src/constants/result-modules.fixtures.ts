@@ -20,7 +20,8 @@ export const OWN_RECORD_IDS = {
   presidentialIdentity: "a9fabbef-3b68-4121-ac03-174016fd849a",
   presidentialCategories: "31a5619f-c941-4802-ac9b-4a477f5a2a90",
   elections2023Header: "0f4e428a-3f22-4a00-a679-ee00be994e05",
-  elections2023Axes: "9754127e-e082-45a5-86e1-3fe1dcdfac9b",
+  elections2023Compass: "9754127e-e082-45a5-86e1-3fe1dcdfac9b",
+  elections2023Axis: "14718a06-0bb7-485d-a03c-ce3193892b6c",
   elections2023Ideologies: "31a5619f-c941-4802-ac9b-4a477f5a2a90",
 } as const;
 
@@ -139,15 +140,15 @@ export const LIVE_QUIZ_IDS: Record<
     axisIds: [],
   },
   [ELECTIONS_2023_SURVEY_ID]: {
-    orientationIds: [
-      "64ff9f1d2a4dd2000777669a",
-      "64ff9f232a4dd200077766e2",
-      "64ff9f2d2a4dd200077766e7",
-      "64ff9f332a4dd200077766e9",
-      "64ff9f392a4dd200077766ed",
-      "64ff9f532a4dd200077766f7",
-      "64ff9f5e2a4dd200077766fd",
-    ],
+       orientationIds: [
+        "64ff9f1d2a4dd2000777669a",
+        "64ff9f232a4dd200077766e2",
+        "64ff9f2d2a4dd200077766e7",
+        "64ff9f332a4dd200077766e9",
+        "64ff9f392a4dd200077766ed",
+        "64ff9f532a4dd200077766f7",
+        "64ff9f5e2a4dd200077766fd",
+      ],
     axisIds: [],
   },
 };
