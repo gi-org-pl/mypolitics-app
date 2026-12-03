@@ -5,7 +5,7 @@
 // the identifiers only, nothing else of a quiz.
 export const IDENTITY_SURVEY_ID = "60beb898-a4e4-4160-88c4-07a9931ab499";
 export const PRESIDENTIAL_SURVEY_ID = "270f6c12-6551-4661-bfcf-52635a703928";
-export const ELECTIONS_2023_SURVEY_ID = "3f0c2a52-6f7b-4d53-9a55-0d5f1b9f3c11";
+export const ELECTIONS_2023_SURVEY_ID = "64ff89410de1e01720325717";
 
 // The identifiers of the records of the app's own lists, by what each record
 // is: a test names a record, and does not repeat its identifier.
@@ -22,7 +22,7 @@ export const OWN_RECORD_IDS = {
   elections2023Header: "0f4e428a-3f22-4a00-a679-ee00be994e05",
   elections2023Compass: "9754127e-e082-45a5-86e1-3fe1dcdfac9b",
   elections2023Axis: "14718a06-0bb7-485d-a03c-ce3193892b6c",
-  elections2023Ideologies: "31a5619f-c941-4802-ac9b-4a477f5a2a90",
+  elections2023Ideologies: "bb6102a9-916a-480c-8e79-69d5599e7943",
 } as const;
 
 export const LIVE_QUIZ_IDS: Record<
