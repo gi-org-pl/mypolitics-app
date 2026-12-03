@@ -1,5 +1,8 @@
 import { HttpStatusCode } from "axios";
-
+import {
+  MOCK_MUSIC_SURVEY_ID,
+  saveMockMusicResult,
+} from "@/mocks/music-preferences";
 import { toApiFailure } from "@/services/api/utils/error/toApiFailure";
 import { toRequestConfig } from "@/services/api/utils/request/toRequestConfig";
 import { ApiFailureKind, type ApiRequestOptions } from "@/types/api";
@@ -11,6 +14,11 @@ export const createResult = async (
   input: ResultInput,
   options?: ApiRequestOptions,
 ): Promise<CreateResultOutcome> => {
+  if (import.meta.env.DEV && input.surveyId === MOCK_MUSIC_SURVEY_ID) {
+    saveMockMusicResult(input);
+    return CreateResultOutcome.Stored;
+  }
+
   try {
     const { status } = await apiClient.post<unknown>(
       "/v1/result",

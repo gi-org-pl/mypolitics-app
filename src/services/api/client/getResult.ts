@@ -1,3 +1,4 @@
+import { getMockMusicResultResponse } from "@/mocks/music-preferences";
 import { isNotFound } from "@/services/api/utils/error/isNotFound";
 import { toApiFailure } from "@/services/api/utils/error/toApiFailure";
 import { toRequestConfig } from "@/services/api/utils/request/toRequestConfig";
@@ -13,6 +14,12 @@ export const getResult = async (
   resultId: string,
   options?: ApiRequestOptions,
 ): Promise<ResultLoadResult> => {
+  if (import.meta.env.DEV) {
+    const mockResponse = getMockMusicResultResponse(resultId);
+
+    if (mockResponse !== undefined) return readResult(mockResponse, resultId);
+  }
+
   try {
     const { data } = await apiClient.get<unknown>(
       `/v1/result/${encodeURIComponent(resultId)}`,

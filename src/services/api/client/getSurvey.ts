@@ -1,3 +1,7 @@
+import {
+  MOCK_MUSIC_SURVEY_ID,
+  MOCK_MUSIC_SURVEY_RESPONSE,
+} from "@/mocks/music-preferences";
 import { isNotFound } from "@/services/api/utils/error/isNotFound";
 import { isRefusal } from "@/services/api/utils/error/isRefusal";
 import { toApiFailure } from "@/services/api/utils/error/toApiFailure";
@@ -13,6 +17,10 @@ export const getSurvey = async (
   language: string,
   options?: ApiRequestOptions,
 ): Promise<SurveyLoadResult> => {
+  if (import.meta.env.DEV && surveyId === MOCK_MUSIC_SURVEY_ID) {
+    return readSurvey(MOCK_MUSIC_SURVEY_RESPONSE, surveyId, language);
+  }
+
   const url = `/v1/survey/${encodeURIComponent(surveyId)}`;
   const config = toRequestConfig(options);
 
