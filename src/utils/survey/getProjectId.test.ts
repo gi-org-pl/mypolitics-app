@@ -13,6 +13,7 @@ describe("getProjectId()", () => {
       expect(getProjectId("prezydencki2025")).toBe(
         "69ef6c38-7292-4096-a9ef-a58e682dbfde",
       );
+      expect(getProjectId("wyborczy-2023")).toBe("wyborczy-2023");
     });
 
     it("returns an identifier for every slug of the map", () => {
