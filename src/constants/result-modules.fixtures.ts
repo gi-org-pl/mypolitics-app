@@ -140,15 +140,15 @@ export const LIVE_QUIZ_IDS: Record<
     axisIds: [],
   },
   [ELECTIONS_2023_SURVEY_ID]: {
-       orientationIds: [
-        "64ff9f1d2a4dd2000777669a",
-        "64ff9f232a4dd200077766e2",
-        "64ff9f2d2a4dd200077766e7",
-        "64ff9f332a4dd200077766e9",
-        "64ff9f392a4dd200077766ed",
-        "64ff9f532a4dd200077766f7",
-        "64ff9f5e2a4dd200077766fd",
-      ],
+    orientationIds: [
+      "64ff9f1d2a4dd2000777669a",
+      "64ff9f232a4dd200077766e2",
+      "64ff9f2d2a4dd200077766e7",
+      "64ff9f332a4dd200077766e9",
+      "64ff9f392a4dd200077766ed",
+      "64ff9f532a4dd200077766f7",
+      "64ff9f5e2a4dd200077766fd",
+    ],
     axisIds: [],
   },
 };
