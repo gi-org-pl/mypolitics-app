@@ -1,0 +1,1754 @@
+{
+  "parties": [
+    {
+      "id": "606b56389e9c3800061cd6f1",
+      "name": "Simp",
+      "color": null,
+      "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617647153757-simp.png"
+    },
+    {
+      "id": "606b58e89e9c3800061d15e7",
+      "name": "Mizogin",
+      "color": null,
+      "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617647846512-mizogin.png"
+    },
+    {
+      "id": "606b5f229e9c3800061da349",
+      "name": "Galant",
+      "color": null,
+      "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617649306071-gentleman.png"
+    },
+    {
+      "id": "606b5f2c9e9c3800061da3db",
+      "name": "Dres",
+      "color": null,
+      "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617649451608-Dres.png"
+    },
+    {
+      "id": "606b65c29e9c3800061e2720",
+      "name": "Spermiarz",
+      "color": null,
+      "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617651133550-spermiarz.png"
+    },
+    {
+      "id": "606b682a9e9c3800061e61eb",
+      "name": "Luzak",
+      "color": null,
+      "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617651753247-calm.png"
+    }
+  ],
+  "questions": [
+    {
+      "id": "606a221f9e9c3800060d109c",
+      "effects": {
+        "type": "FOR_AND_AGAINST",
+        "agree": {
+          "ideologies": [
+            {
+              "id": "606a21579e9c3800060cf5af"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b5f2c9e9c3800061da3db"
+            }
+          ]
+        },
+        "disagree": {
+          "ideologies": [
+            {
+              "id": "606a220b9e9c3800060d0f58"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b65c29e9c3800061e2720"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "606a3a339e9c3800060fe1a0",
+      "effects": {
+        "type": "FOR_AND_AGAINST",
+        "agree": {
+          "ideologies": [
+            {
+              "id": "606a220b9e9c3800060d0f58"
+            }
+          ],
+          "parties": []
+        },
+        "disagree": {
+          "ideologies": [
+            {
+              "id": "606a21579e9c3800060cf5af"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b5f2c9e9c3800061da3db"
+            },
+            {
+              "id": "606b58e89e9c3800061d15e7"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "606a3bdd9e9c380006100e87",
+      "effects": {
+        "type": "FOR_AND_AGAINST",
+        "agree": {
+          "ideologies": [
+            {
+              "id": "606a220b9e9c3800060d0f58"
+            },
+            {
+              "id": "606b6ecc9e9c3800061f2275"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b5f229e9c3800061da349"
+            },
+            {
+              "id": "606b682a9e9c3800061e61eb"
+            },
+            {
+              "id": "606b56389e9c3800061cd6f1"
+            }
+          ]
+        },
+        "disagree": {
+          "ideologies": [
+            {
+              "id": "606a21579e9c3800060cf5af"
+            },
+            {
+              "id": "606b6e419e9c3800061f1665"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b5f2c9e9c3800061da3db"
+            },
+            {
+              "id": "606b58e89e9c3800061d15e7"
+            },
+            {
+              "id": "606b65c29e9c3800061e2720"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "606a3cac9e9c3800061026f7",
+      "effects": {
+        "type": "FOR_AND_AGAINST",
+        "agree": {
+          "ideologies": [
+            {
+              "id": "606a220b9e9c3800060d0f58"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b56389e9c3800061cd6f1"
+            },
+            {
+              "id": "606b65c29e9c3800061e2720"
+            },
+            {
+              "id": "606b682a9e9c3800061e61eb"
+            }
+          ]
+        },
+        "disagree": {
+          "ideologies": [
+            {
+              "id": "606a21579e9c3800060cf5af"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b5f229e9c3800061da349"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "606a3de99e9c3800061045bd",
+      "effects": {
+        "type": "FOR_AND_AGAINST",
+        "agree": {
+          "ideologies": [
+            {
+              "id": "606a21579e9c3800060cf5af"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b5f2c9e9c3800061da3db"
+            }
+          ]
+        },
+        "disagree": {
+          "ideologies": [
+            {
+              "id": "606a220b9e9c3800060d0f58"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b682a9e9c3800061e61eb"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "606a3eaf9e9c38000610598a",
+      "effects": {
+        "type": "FOR_AND_AGAINST",
+        "agree": {
+          "ideologies": [
+            {
+              "id": "606a21579e9c3800060cf5af"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b5f2c9e9c3800061da3db"
+            },
+            {
+              "id": "606b5f229e9c3800061da349"
+            }
+          ]
+        },
+        "disagree": {
+          "ideologies": [
+            {
+              "id": "606a220b9e9c3800060d0f58"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b56389e9c3800061cd6f1"
+            },
+            {
+              "id": "606b682a9e9c3800061e61eb"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "606a3fad9e9c380006107432",
+      "effects": {
+        "type": "FOR_AND_AGAINST",
+        "agree": {
+          "ideologies": [
+            {
+              "id": "606a220b9e9c3800060d0f58"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b56389e9c3800061cd6f1"
+            }
+          ]
+        },
+        "disagree": {
+          "ideologies": [
+            {
+              "id": "606a21579e9c3800060cf5af"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b58e89e9c3800061d15e7"
+            },
+            {
+              "id": "606b5f229e9c3800061da349"
+            },
+            {
+              "id": "606b5f2c9e9c3800061da3db"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "606a402b9e9c380006107d10",
+      "effects": {
+        "type": "FOR_AND_AGAINST",
+        "agree": {
+          "ideologies": [
+            {
+              "id": "606a21579e9c3800060cf5af"
+            },
+            {
+              "id": "606b6e419e9c3800061f1665"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b5f2c9e9c3800061da3db"
+            }
+          ]
+        },
+        "disagree": {
+          "ideologies": [
+            {
+              "id": "606a220b9e9c3800060d0f58"
+            },
+            {
+              "id": "606b6ecc9e9c3800061f2275"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b682a9e9c3800061e61eb"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "606a40769e9c38000610816c",
+      "effects": {
+        "type": "FOR_AND_AGAINST",
+        "agree": {
+          "ideologies": [
+            {
+              "id": "606a21579e9c3800060cf5af"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b5f2c9e9c3800061da3db"
+            },
+            {
+              "id": "606b5f229e9c3800061da349"
+            },
+            {
+              "id": "606b58e89e9c3800061d15e7"
+            }
+          ]
+        },
+        "disagree": {
+          "ideologies": [
+            {
+              "id": "606a220b9e9c3800060d0f58"
+            }
+          ],
+          "parties": []
+        }
+      }
+    },
+    {
+      "id": "606a41159e9c3800061088aa",
+      "effects": {
+        "type": "FOR_AND_AGAINST",
+        "agree": {
+          "ideologies": [
+            {
+              "id": "606a220b9e9c3800060d0f58"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b682a9e9c3800061e61eb"
+            },
+            {
+              "id": "606b56389e9c3800061cd6f1"
+            }
+          ]
+        },
+        "disagree": {
+          "ideologies": [
+            {
+              "id": "606a21579e9c3800060cf5af"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b5f2c9e9c3800061da3db"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "606a43889e9c38000610a9d6",
+      "effects": {
+        "type": "FOR_AND_AGAINST",
+        "agree": {
+          "ideologies": [
+            {
+              "id": "606a21579e9c3800060cf5af"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b5f229e9c3800061da349"
+            },
+            {
+              "id": "606b5f2c9e9c3800061da3db"
+            },
+            {
+              "id": "606b682a9e9c3800061e61eb"
+            }
+          ]
+        },
+        "disagree": {
+          "ideologies": [
+            {
+              "id": "606a220b9e9c3800060d0f58"
+            }
+          ],
+          "parties": []
+        }
+      }
+    },
+    {
+      "id": "606a47269e9c38000610f62b",
+      "effects": {
+        "type": "FOR_AND_AGAINST",
+        "agree": {
+          "ideologies": [
+            {
+              "id": "606a220b9e9c3800060d0f58"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b65c29e9c3800061e2720"
+            }
+          ]
+        },
+        "disagree": {
+          "ideologies": [
+            {
+              "id": "606a21579e9c3800060cf5af"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b5f2c9e9c3800061da3db"
+            },
+            {
+              "id": "606b5f229e9c3800061da349"
+            },
+            {
+              "id": "606b58e89e9c3800061d15e7"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "606a47b19e9c380006110082",
+      "effects": {
+        "type": "FOR_AND_AGAINST",
+        "agree": {
+          "ideologies": [
+            {
+              "id": "606a157f9e9c3800060bdddb"
+            },
+            {
+              "id": "606a424c9e9c380006109437"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b5f229e9c3800061da349"
+            }
+          ]
+        },
+        "disagree": {
+          "ideologies": [
+            {
+              "id": "606a15239e9c3800060bd86a"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b5f2c9e9c3800061da3db"
+            },
+            {
+              "id": "606b58e89e9c3800061d15e7"
+            },
+            {
+              "id": "606b56389e9c3800061cd6f1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "606a47f59e9c38000611085d",
+      "effects": {
+        "type": "FOR_AND_AGAINST",
+        "agree": {
+          "ideologies": [
+            {
+              "id": "606a157f9e9c3800060bdddb"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b5f229e9c3800061da349"
+            },
+            {
+              "id": "606b56389e9c3800061cd6f1"
+            }
+          ]
+        },
+        "disagree": {
+          "ideologies": [
+            {
+              "id": "606a15239e9c3800060bd86a"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b5f2c9e9c3800061da3db"
+            },
+            {
+              "id": "606b58e89e9c3800061d15e7"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "606a48299e9c380006110ef7",
+      "effects": {
+        "type": "FOR_AND_AGAINST",
+        "agree": {
+          "ideologies": [
+            {
+              "id": "606a15239e9c3800060bd86a"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b56389e9c3800061cd6f1"
+            }
+          ]
+        },
+        "disagree": {
+          "ideologies": [
+            {
+              "id": "606a157f9e9c3800060bdddb"
+            },
+            {
+              "id": "606b6f7a9e9c3800061f2dd7"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b5f229e9c3800061da349"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "606a49739e9c38000611296a",
+      "effects": {
+        "type": "FOR_AND_AGAINST",
+        "agree": {
+          "ideologies": [
+            {
+              "id": "606a15239e9c3800060bd86a"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b5f2c9e9c3800061da3db"
+            },
+            {
+              "id": "606b56389e9c3800061cd6f1"
+            }
+          ]
+        },
+        "disagree": {
+          "ideologies": [
+            {
+              "id": "606a157f9e9c3800060bdddb"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b5f229e9c3800061da349"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "606a49ef9e9c380006112fae",
+      "effects": {
+        "type": "FOR_AND_AGAINST",
+        "agree": {
+          "ideologies": [
+            {
+              "id": "606a157f9e9c3800060bdddb"
+            },
+            {
+              "id": "606a424c9e9c380006109437"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b5f229e9c3800061da349"
+            },
+            {
+              "id": "606b5f2c9e9c3800061da3db"
+            },
+            {
+              "id": "606b56389e9c3800061cd6f1"
+            }
+          ]
+        },
+        "disagree": {
+          "ideologies": [
+            {
+              "id": "606a15239e9c3800060bd86a"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b58e89e9c3800061d15e7"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "606a4a359e9c380006113295",
+      "effects": {
+        "type": "FOR_AND_AGAINST",
+        "agree": {
+          "ideologies": [
+            {
+              "id": "606a157f9e9c3800060bdddb"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b5f229e9c3800061da349"
+            },
+            {
+              "id": "606b5f2c9e9c3800061da3db"
+            },
+            {
+              "id": "606b56389e9c3800061cd6f1"
+            }
+          ]
+        },
+        "disagree": {
+          "ideologies": [
+            {
+              "id": "606a15239e9c3800060bd86a"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b58e89e9c3800061d15e7"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "606a4af69e9c380006113c0b",
+      "effects": {
+        "type": "FOR_AND_AGAINST",
+        "agree": {
+          "ideologies": [
+            {
+              "id": "606a15239e9c3800060bd86a"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b58e89e9c3800061d15e7"
+            }
+          ]
+        },
+        "disagree": {
+          "ideologies": [
+            {
+              "id": "606a157f9e9c3800060bdddb"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b56389e9c3800061cd6f1"
+            },
+            {
+              "id": "606b65c29e9c3800061e2720"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "606a4b4a9e9c3800061140c0",
+      "effects": {
+        "type": "FOR_AND_AGAINST",
+        "agree": {
+          "ideologies": [
+            {
+              "id": "606859ac9e9c380006f4d946"
+            },
+            {
+              "id": "606a157f9e9c3800060bdddb"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b56389e9c3800061cd6f1"
+            },
+            {
+              "id": "606b5f2c9e9c3800061da3db"
+            }
+          ]
+        },
+        "disagree": {
+          "ideologies": [
+            {
+              "id": "606a15239e9c3800060bd86a"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b58e89e9c3800061d15e7"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "606b43bf9e9c3800061b9953",
+      "effects": {
+        "type": "FOR_AND_AGAINST",
+        "agree": {
+          "ideologies": [
+            {
+              "id": "606a157f9e9c3800060bdddb"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b56389e9c3800061cd6f1"
+            },
+            {
+              "id": "606b65c29e9c3800061e2720"
+            }
+          ]
+        },
+        "disagree": {
+          "ideologies": [
+            {
+              "id": "606a15239e9c3800060bd86a"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b5f2c9e9c3800061da3db"
+            },
+            {
+              "id": "606b58e89e9c3800061d15e7"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "606b44159e9c3800061b9d08",
+      "effects": {
+        "type": "FOR_AND_AGAINST",
+        "agree": {
+          "ideologies": [
+            {
+              "id": "606a157f9e9c3800060bdddb"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b5f229e9c3800061da349"
+            }
+          ]
+        },
+        "disagree": {
+          "ideologies": [
+            {
+              "id": "606a15239e9c3800060bd86a"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b5f2c9e9c3800061da3db"
+            },
+            {
+              "id": "606b56389e9c3800061cd6f1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "606b44cf9e9c3800061ba4dd",
+      "effects": {
+        "type": "FOR_AND_AGAINST",
+        "agree": {
+          "ideologies": [
+            {
+              "id": "606a15239e9c3800060bd86a"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b65c29e9c3800061e2720"
+            },
+            {
+              "id": "606b5f2c9e9c3800061da3db"
+            }
+          ]
+        },
+        "disagree": {
+          "ideologies": [
+            {
+              "id": "606a157f9e9c3800060bdddb"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b56389e9c3800061cd6f1"
+            },
+            {
+              "id": "606b58e89e9c3800061d15e7"
+            },
+            {
+              "id": "606b5f229e9c3800061da349"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "606b45159e9c3800061baa4c",
+      "effects": {
+        "type": "FOR_AND_AGAINST",
+        "agree": {
+          "ideologies": [
+            {
+              "id": "606a157f9e9c3800060bdddb"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b5f229e9c3800061da349"
+            }
+          ]
+        },
+        "disagree": {
+          "ideologies": [
+            {
+              "id": "606a15239e9c3800060bd86a"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b5f2c9e9c3800061da3db"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "606b46559e9c3800061bbe38",
+      "effects": {
+        "type": "FOR_AND_AGAINST",
+        "agree": {
+          "ideologies": [
+            {
+              "id": "60684c8a9e9c380006f3e787"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b65c29e9c3800061e2720"
+            },
+            {
+              "id": "606b56389e9c3800061cd6f1"
+            }
+          ]
+        },
+        "disagree": {
+          "ideologies": [
+            {
+              "id": "60684bfd9e9c380006f3e048"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b5f229e9c3800061da349"
+            },
+            {
+              "id": "606b5f2c9e9c3800061da3db"
+            },
+            {
+              "id": "606b58e89e9c3800061d15e7"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "606b46a99e9c3800061bc15f",
+      "effects": {
+        "type": "FOR_AND_AGAINST",
+        "agree": {
+          "ideologies": [
+            {
+              "id": "60684bfd9e9c380006f3e048"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b5f229e9c3800061da349"
+            }
+          ]
+        },
+        "disagree": {
+          "ideologies": [
+            {
+              "id": "60684c8a9e9c380006f3e787"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b65c29e9c3800061e2720"
+            },
+            {
+              "id": "606b56389e9c3800061cd6f1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "606b46c99e9c3800061bc432",
+      "effects": {
+        "type": "FOR_AND_AGAINST",
+        "agree": {
+          "ideologies": [
+            {
+              "id": "60684c8a9e9c380006f3e787"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b65c29e9c3800061e2720"
+            },
+            {
+              "id": "606b56389e9c3800061cd6f1"
+            },
+            {
+              "id": "606b5f2c9e9c3800061da3db"
+            }
+          ]
+        },
+        "disagree": {
+          "ideologies": [
+            {
+              "id": "60684bfd9e9c380006f3e048"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b5f229e9c3800061da349"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "606b47ce9e9c3800061bd460",
+      "effects": {
+        "type": "FOR_AND_AGAINST",
+        "agree": {
+          "ideologies": [
+            {
+              "id": "60684c8a9e9c380006f3e787"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b65c29e9c3800061e2720"
+            }
+          ]
+        },
+        "disagree": {
+          "ideologies": [
+            {
+              "id": "60684bfd9e9c380006f3e048"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b5f229e9c3800061da349"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "606b47fb9e9c3800061bd717",
+      "effects": {
+        "type": "FOR_AND_AGAINST",
+        "agree": {
+          "ideologies": [
+            {
+              "id": "60684bfd9e9c380006f3e048"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b5f229e9c3800061da349"
+            }
+          ]
+        },
+        "disagree": {
+          "ideologies": [
+            {
+              "id": "60684c8a9e9c380006f3e787"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b5f2c9e9c3800061da3db"
+            },
+            {
+              "id": "606b65c29e9c3800061e2720"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "606b48499e9c3800061bdb26",
+      "effects": {
+        "type": "FOR_AND_AGAINST",
+        "agree": {
+          "ideologies": [
+            {
+              "id": "60684bfd9e9c380006f3e048"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b5f229e9c3800061da349"
+            }
+          ]
+        },
+        "disagree": {
+          "ideologies": [
+            {
+              "id": "60684c8a9e9c380006f3e787"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b5f2c9e9c3800061da3db"
+            },
+            {
+              "id": "606b65c29e9c3800061e2720"
+            },
+            {
+              "id": "606b56389e9c3800061cd6f1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "606b496c9e9c3800061beebf",
+      "effects": {
+        "type": "FOR_AND_AGAINST",
+        "agree": {
+          "ideologies": [
+            {
+              "id": "60684bfd9e9c380006f3e048"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b5f229e9c3800061da349"
+            }
+          ]
+        },
+        "disagree": {
+          "ideologies": [
+            {
+              "id": "60684c8a9e9c380006f3e787"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b5f2c9e9c3800061da3db"
+            },
+            {
+              "id": "606b65c29e9c3800061e2720"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "606b4a0c9e9c3800061bf8cd",
+      "effects": {
+        "type": "FOR_AND_AGAINST",
+        "agree": {
+          "ideologies": [
+            {
+              "id": "60684c8a9e9c380006f3e787"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b5f2c9e9c3800061da3db"
+            }
+          ]
+        },
+        "disagree": {
+          "ideologies": [
+            {
+              "id": "60684bfd9e9c380006f3e048"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b58e89e9c3800061d15e7"
+            },
+            {
+              "id": "606b5f229e9c3800061da349"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "606b4ac59e9c3800061c037d",
+      "effects": {
+        "type": "FOR_AND_AGAINST",
+        "agree": {
+          "ideologies": [
+            {
+              "id": "60684bfd9e9c380006f3e048"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b5f229e9c3800061da349"
+            }
+          ]
+        },
+        "disagree": {
+          "ideologies": [
+            {
+              "id": "60684c8a9e9c380006f3e787"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b65c29e9c3800061e2720"
+            },
+            {
+              "id": "606b5f2c9e9c3800061da3db"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "606b4b3e9e9c3800061c0937",
+      "effects": {
+        "type": "FOR_AND_AGAINST",
+        "agree": {
+          "ideologies": [
+            {
+              "id": "60684c8a9e9c380006f3e787"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b5f2c9e9c3800061da3db"
+            },
+            {
+              "id": "606b65c29e9c3800061e2720"
+            },
+            {
+              "id": "606b56389e9c3800061cd6f1"
+            }
+          ]
+        },
+        "disagree": {
+          "ideologies": [
+            {
+              "id": "60684bfd9e9c380006f3e048"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b5f229e9c3800061da349"
+            },
+            {
+              "id": "606b58e89e9c3800061d15e7"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "606b4be09e9c3800061c13e9",
+      "effects": {
+        "type": "FOR_AND_AGAINST",
+        "agree": {
+          "ideologies": [
+            {
+              "id": "60684bfd9e9c380006f3e048"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b5f229e9c3800061da349"
+            },
+            {
+              "id": "606b56389e9c3800061cd6f1"
+            }
+          ]
+        },
+        "disagree": {
+          "ideologies": [
+            {
+              "id": "60684c8a9e9c380006f3e787"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b5f2c9e9c3800061da3db"
+            },
+            {
+              "id": "606b65c29e9c3800061e2720"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "606b4c309e9c3800061c1811",
+      "effects": {
+        "type": "FOR_AND_AGAINST",
+        "agree": {
+          "ideologies": [
+            {
+              "id": "60684c8a9e9c380006f3e787"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b65c29e9c3800061e2720"
+            },
+            {
+              "id": "606b5f2c9e9c3800061da3db"
+            }
+          ]
+        },
+        "disagree": {
+          "ideologies": [
+            {
+              "id": "60684bfd9e9c380006f3e048"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b5f229e9c3800061da349"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "606b4c9c9e9c3800061c1fb7",
+      "effects": {
+        "type": "FOR_AND_AGAINST",
+        "agree": {
+          "ideologies": [
+            {
+              "id": "60684ea49e9c380006f408af"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b65c29e9c3800061e2720"
+            },
+            {
+              "id": "606b5f2c9e9c3800061da3db"
+            }
+          ]
+        },
+        "disagree": {
+          "ideologies": [
+            {
+              "id": "60684e439e9c380006f402db"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b682a9e9c3800061e61eb"
+            },
+            {
+              "id": "606b5f229e9c3800061da349"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "606b4ce89e9c3800061c22e4",
+      "effects": {
+        "type": "FOR_AND_AGAINST",
+        "agree": {
+          "ideologies": [
+            {
+              "id": "60684e439e9c380006f402db"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b682a9e9c3800061e61eb"
+            },
+            {
+              "id": "606b5f229e9c3800061da349"
+            }
+          ]
+        },
+        "disagree": {
+          "ideologies": [
+            {
+              "id": "60684ea49e9c380006f408af"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b56389e9c3800061cd6f1"
+            },
+            {
+              "id": "606b5f2c9e9c3800061da3db"
+            },
+            {
+              "id": "606b65c29e9c3800061e2720"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "606b4d0d9e9c3800061c2538",
+      "effects": {
+        "type": "FOR_AND_AGAINST",
+        "agree": {
+          "ideologies": [
+            {
+              "id": "60684ea49e9c380006f408af"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b65c29e9c3800061e2720"
+            },
+            {
+              "id": "606b5f2c9e9c3800061da3db"
+            },
+            {
+              "id": "606b56389e9c3800061cd6f1"
+            }
+          ]
+        },
+        "disagree": {
+          "ideologies": [
+            {
+              "id": "60684e439e9c380006f402db"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b5f229e9c3800061da349"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "606b4d709e9c3800061c2ad0",
+      "effects": {
+        "type": "FOR_AND_AGAINST",
+        "agree": {
+          "ideologies": [
+            {
+              "id": "60684e439e9c380006f402db"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b682a9e9c3800061e61eb"
+            },
+            {
+              "id": "606b5f229e9c3800061da349"
+            }
+          ]
+        },
+        "disagree": {
+          "ideologies": [
+            {
+              "id": "60684ea49e9c380006f408af"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b65c29e9c3800061e2720"
+            },
+            {
+              "id": "606b5f2c9e9c3800061da3db"
+            },
+            {
+              "id": "606b56389e9c3800061cd6f1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "606b4d9e9e9c3800061c2e21",
+      "effects": {
+        "type": "FOR_AND_AGAINST",
+        "agree": {
+          "ideologies": [
+            {
+              "id": "60684ea49e9c380006f408af"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b65c29e9c3800061e2720"
+            }
+          ]
+        },
+        "disagree": {
+          "ideologies": [
+            {
+              "id": "60684e439e9c380006f402db"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b682a9e9c3800061e61eb"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "606b4db69e9c3800061c2e97",
+      "effects": {
+        "type": "FOR_AND_AGAINST",
+        "agree": {
+          "ideologies": [
+            {
+              "id": "60684e439e9c380006f402db"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b5f229e9c3800061da349"
+            }
+          ]
+        },
+        "disagree": {
+          "ideologies": [
+            {
+              "id": "60684ea49e9c380006f408af"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b65c29e9c3800061e2720"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "606b4ee09e9c3800061c3b9c",
+      "effects": {
+        "type": "FOR_AND_AGAINST",
+        "agree": {
+          "ideologies": [
+            {
+              "id": "60684ea49e9c380006f408af"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b65c29e9c3800061e2720"
+            },
+            {
+              "id": "606b58e89e9c3800061d15e7"
+            }
+          ]
+        },
+        "disagree": {
+          "ideologies": [
+            {
+              "id": "60684e439e9c380006f402db"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b5f229e9c3800061da349"
+            },
+            {
+              "id": "606b56389e9c3800061cd6f1"
+            },
+            {
+              "id": "606b5f2c9e9c3800061da3db"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "606b4f8a9e9c3800061c455f",
+      "effects": {
+        "type": "FOR_AND_AGAINST",
+        "agree": {
+          "ideologies": [
+            {
+              "id": "60684ea49e9c380006f408af"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b65c29e9c3800061e2720"
+            }
+          ]
+        },
+        "disagree": {
+          "ideologies": [
+            {
+              "id": "60684e439e9c380006f402db"
+            }
+          ],
+          "parties": []
+        }
+      }
+    },
+    {
+      "id": "606b51f19e9c3800061c6a3c",
+      "effects": {
+        "type": "FOR_AND_AGAINST",
+        "agree": {
+          "ideologies": [
+            {
+              "id": "60684e439e9c380006f402db"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b5f229e9c3800061da349"
+            },
+            {
+              "id": "606b682a9e9c3800061e61eb"
+            }
+          ]
+        },
+        "disagree": {
+          "ideologies": [
+            {
+              "id": "60684ea49e9c380006f408af"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b65c29e9c3800061e2720"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "606b523d9e9c3800061c70ca",
+      "effects": {
+        "type": "FOR_AND_AGAINST",
+        "agree": {
+          "ideologies": [
+            {
+              "id": "60684ea49e9c380006f408af"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b65c29e9c3800061e2720"
+            },
+            {
+              "id": "606b5f2c9e9c3800061da3db"
+            }
+          ]
+        },
+        "disagree": {
+          "ideologies": [
+            {
+              "id": "60684e439e9c380006f402db"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b682a9e9c3800061e61eb"
+            },
+            {
+              "id": "606b5f229e9c3800061da349"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "606b52cb9e9c3800061c7fec",
+      "effects": {
+        "type": "FOR_AND_AGAINST",
+        "agree": {
+          "ideologies": [
+            {
+              "id": "60684e439e9c380006f402db"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b5f229e9c3800061da349"
+            }
+          ]
+        },
+        "disagree": {
+          "ideologies": [
+            {
+              "id": "60684ea49e9c380006f408af"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b65c29e9c3800061e2720"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "606b52cc9e9c3800061c7fff",
+      "effects": {
+        "type": "FOR_AND_AGAINST",
+        "agree": {
+          "ideologies": [
+            {
+              "id": "60684ea49e9c380006f408af"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b65c29e9c3800061e2720"
+            }
+          ]
+        },
+        "disagree": {
+          "ideologies": [
+            {
+              "id": "60684e439e9c380006f402db"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b682a9e9c3800061e61eb"
+            },
+            {
+              "id": "606b5f229e9c3800061da349"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "606b52cd9e9c3800061c8001",
+      "effects": {
+        "type": "FOR_AND_AGAINST",
+        "agree": {
+          "ideologies": [
+            {
+              "id": "606856e19e9c380006f49aa8"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b65c29e9c3800061e2720"
+            },
+            {
+              "id": "606b56389e9c3800061cd6f1"
+            }
+          ]
+        },
+        "disagree": {
+          "ideologies": [],
+          "parties": []
+        }
+      }
+    },
+    {
+      "id": "606b52ce9e9c3800061c8053",
+      "effects": {
+        "type": "FOR_AND_AGAINST",
+        "agree": {
+          "ideologies": [
+            {
+              "id": "606851c69e9c380006f447a8"
+            }
+          ],
+          "parties": [
+            {
+              "id": "606b56389e9c3800061cd6f1"
+            }
+          ]
+        },
+        "disagree": {
+          "ideologies": [],
+          "parties": [
+            {
+              "id": "606b5f2c9e9c3800061da3db"
+            },
+            {
+              "id": "606b5f229e9c3800061da349"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

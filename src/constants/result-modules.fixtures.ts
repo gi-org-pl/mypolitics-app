@@ -5,6 +5,8 @@
 // the identifiers only, nothing else of a quiz.
 export const IDENTITY_SURVEY_ID = "60beb898-a4e4-4160-88c4-07a9931ab499";
 export const PRESIDENTIAL_SURVEY_ID = "270f6c12-6551-4661-bfcf-52635a703928";
+// "Test męskości" of the old site keeps the identifier it had there.
+export const MASCULINITY_SURVEY_ID = "60683ab99e9c380006f2db00";
 
 // The identifiers of the records of the app's own lists, by what each record
 // is: a test names a record, and does not repeat its identifier.
@@ -18,6 +20,10 @@ export const OWN_RECORD_IDS = {
   presidentialCandidates: "26585cf4-cfb5-4755-b6f6-f997764b60c5",
   presidentialIdentity: "a9fabbef-3b68-4121-ac03-174016fd849a",
   presidentialCategories: "31a5619f-c941-4802-ac9b-4a477f5a2a90",
+  masculinityHeader: "6e635efd-9520-44f3-aef6-8cc0463ca05a",
+  masculinityAxes: "864b9074-7703-4b9a-ac64-3a9dda1f4428",
+  masculinityTypes: "f29b798b-6ab3-458a-93ca-fcf771d70965",
+  masculinityTraits: "b803aaea-4cfa-498c-8ed9-8df1a316ed56",
 } as const;
 
 export const LIVE_QUIZ_IDS: Record<
@@ -133,5 +139,36 @@ export const LIVE_QUIZ_IDS: Record<
       "a309edcc-327c-40ae-8ce7-a7528619a3c1",
     ],
     axisIds: [],
+  },
+  [MASCULINITY_SURVEY_ID]: {
+    orientationIds: [
+      "60684bfd9e9c380006f3e048",
+      "60684c8a9e9c380006f3e787",
+      "60684e439e9c380006f402db",
+      "60684ea49e9c380006f408af",
+      "606851c69e9c380006f447a8",
+      "606856e19e9c380006f49aa8",
+      "606859ac9e9c380006f4d946",
+      "606a15239e9c3800060bd86a",
+      "606a157f9e9c3800060bdddb",
+      "606a21579e9c3800060cf5af",
+      "606a220b9e9c3800060d0f58",
+      "606a424c9e9c380006109437",
+      "606b6e419e9c3800061f1665",
+      "606b6ecc9e9c3800061f2275",
+      "606b6f7a9e9c3800061f2dd7",
+      "606b56389e9c3800061cd6f1",
+      "606b58e89e9c3800061d15e7",
+      "606b5f229e9c3800061da349",
+      "606b5f2c9e9c3800061da3db",
+      "606b65c29e9c3800061e2720",
+      "606b682a9e9c3800061e61eb",
+    ],
+    axisIds: [
+      "606b99979e9c38000622db92",
+      "606b99979e9c38000622db93",
+      "606b99979e9c38000622db94",
+      "606b99979e9c38000622db95",
+    ],
   },
 };

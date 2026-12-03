@@ -2,7 +2,7 @@ import type { OwnResultModule } from "@/types/results";
 
 // The API sends no result modules yet. Until it does, the app keeps the list
 // of each quiz it knows, by the identifier of the survey: the identity quiz
-// first, the presidential quiz second. Each list says what the result page of
+// first, the presidential quiz second, "Test męskości" of the old site third. Each list says what the result page of
 // the old site showed for its quiz: which cards, in which order, with which
 // explanations, and what happens below a partial match - the identity quiz
 // named the closest identity all the same, with a notice, and said that there
@@ -461,6 +461,131 @@ export const OWN_RESULT_MODULES: Record<string, OwnResultModule[]> = {
         {
           key: "groupBy",
           value: "category",
+        },
+      ],
+    },
+  ],
+  "60683ab99e9c380006f2db00": [
+    {
+      id: "6e635efd-9520-44f3-aef6-8cc0463ca05a", // the header of "Test męskości"
+      type: "header",
+      position: 0,
+      orientationIds: [
+        "606b56389e9c3800061cd6f1", // Simp
+        "606b58e89e9c3800061d15e7", // Mizogin
+        "606b5f229e9c3800061da349", // Galant
+        "606b5f2c9e9c3800061da3db", // Dres
+        "606b65c29e9c3800061e2720", // Spermiarz
+        "606b682a9e9c3800061e61eb", // Luzak
+      ],
+      axisIds: [],
+      values: [
+        {
+          key: "lowMatch",
+          value: "named",
+        },
+        {
+          key: "label.lowMatch",
+          value: {
+            pl: "Twoje odpowiedzi nie pasują wyraźnie do żadnego typu (mniej niż 50% zgodności).",
+            en: "Your answers do not clearly fit any type (less than 50% agreement).",
+          },
+        },
+        {
+          key: "label.compare",
+          value: {
+            pl: "Z typem",
+            en: "With a type",
+          },
+        },
+      ],
+    },
+    {
+      id: "864b9074-7703-4b9a-ac64-3a9dda1f4428", // its axes
+      type: "multi_axis",
+      position: 1,
+      column: "start",
+      axisIds: [
+        "606b99979e9c38000622db92", // Zniewieścienie-Męskość
+        "606b99979e9c38000622db93", // Pogarda dla kobiet-Szacunek dla kobiet
+        "606b99979e9c38000622db94", // Rozpusta-Czystość
+        "606b99979e9c38000622db95", // Uzależnienie-Samokontrola
+      ],
+      orientationIds: [],
+      values: [
+        {
+          key: "title",
+          value: {
+            pl: "Osie",
+            en: "Axes",
+          },
+        },
+        {
+          key: "description",
+          value: {
+            pl: "Każda oś pokazuje, do którego z dwóch biegunów bliżej jest Twoim odpowiedziom.",
+            en: "Each axis shows which of its two poles your answers are closer to.",
+          },
+        },
+      ],
+    },
+    {
+      id: "f29b798b-6ab3-458a-93ca-fcf771d70965", // its types of man
+      type: "archetype",
+      position: 2,
+      column: "end",
+      orientationIds: [
+        "606b56389e9c3800061cd6f1", // Simp
+        "606b58e89e9c3800061d15e7", // Mizogin
+        "606b5f229e9c3800061da349", // Galant
+        "606b5f2c9e9c3800061da3db", // Dres
+        "606b65c29e9c3800061e2720", // Spermiarz
+        "606b682a9e9c3800061e61eb", // Luzak
+      ],
+      axisIds: [],
+      values: [
+        {
+          key: "title",
+          value: {
+            pl: "Typy męskości",
+            en: "Types of man",
+          },
+        },
+        {
+          key: "lowMatch",
+          value: "named",
+        },
+      ],
+    },
+    {
+      id: "b803aaea-4cfa-498c-8ed9-8df1a316ed56", // its traits
+      type: "traits",
+      position: 3,
+      column: "end",
+      orientationIds: [
+        "606a424c9e9c380006109437", // Dżentelmen
+        "606856e19e9c380006f49aa8", // Incel
+        "606859ac9e9c380006f4d946", // Biały rycerz
+        "606851c69e9c380006f447a8", // Rogacz
+        "606b6e419e9c3800061f1665", // Uliczny wojownik
+        "606b6ecc9e9c3800061f2275", // Pacyfista
+        "606b6f7a9e9c3800061f2dd7", // Prolife
+      ],
+      axisIds: [],
+      values: [
+        {
+          key: "title",
+          value: {
+            pl: "Cechy",
+            en: "Traits",
+          },
+        },
+        {
+          key: "description",
+          value: {
+            pl: "Cechę zdobywasz, gdy na każde pytanie, które jej dotyczy, odpowiesz zdecydowanie po jej stronie.",
+            en: "You earn a trait when you answer every question about it firmly on its side.",
+          },
         },
       ],
     },

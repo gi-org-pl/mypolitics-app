@@ -9,6 +9,7 @@
   "scripts": {
     "prebuild": "yarn i18n:compile",
     "dev": "yarn prebuild && yarn vite",
+    "dev:mock": "yarn prebuild && yarn vite --mode mock",
     "build": "yarn prebuild && npx react-router build",
     "test": "yarn prebuild && vitest",
     "test:coverage": "yarn prebuild && vitest run --coverage",

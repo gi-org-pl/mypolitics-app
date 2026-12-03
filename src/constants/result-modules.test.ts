@@ -10,6 +10,7 @@ import { OWN_RESULT_MODULES } from "./result-modules";
 import {
   IDENTITY_SURVEY_ID,
   LIVE_QUIZ_IDS,
+  MASCULINITY_SURVEY_ID,
   OWN_RECORD_IDS,
   PRESIDENTIAL_SURVEY_ID,
 } from "./result-modules.fixtures";
@@ -18,6 +19,7 @@ import { OWN_LIST_RESULTS } from "./result-modules-resolved.fixtures";
 const SURVEYS = [
   ["the identity quiz", IDENTITY_SURVEY_ID],
   ["the presidential quiz", PRESIDENTIAL_SURVEY_ID],
+  ["the masculinity quiz", MASCULINITY_SURVEY_ID],
 ] as const;
 
 // What a record held as fields of its own before everything about a module
@@ -52,10 +54,11 @@ const withOrientationIds = (resolved: unknown): unknown =>
   );
 
 describe("OWN_RESULT_MODULES", () => {
-  it("keeps a list for the identity quiz and the presidential quiz, and for no other", () => {
+  it("keeps a list for the identity, the presidential and the masculinity quiz, and for no other", () => {
     expect(Object.keys(OWN_RESULT_MODULES)).toEqual([
       IDENTITY_SURVEY_ID,
       PRESIDENTIAL_SURVEY_ID,
+      MASCULINITY_SURVEY_ID,
     ]);
   });
 
@@ -87,6 +90,12 @@ describe("OWN_RESULT_MODULES", () => {
         OWN_RECORD_IDS.presidentialIdentity,
         OWN_RECORD_IDS.presidentialCategories,
       ],
+      [
+        OWN_RECORD_IDS.masculinityHeader,
+        OWN_RECORD_IDS.masculinityAxes,
+        OWN_RECORD_IDS.masculinityTypes,
+        OWN_RECORD_IDS.masculinityTraits,
+      ],
     ]);
   });
 
@@ -101,6 +110,10 @@ describe("OWN_RESULT_MODULES", () => {
       presidentialCandidates: "26585cf4-cfb5-4755-b6f6-f997764b60c5",
       presidentialIdentity: "a9fabbef-3b68-4121-ac03-174016fd849a",
       presidentialCategories: "31a5619f-c941-4802-ac9b-4a477f5a2a90",
+      masculinityHeader: "6e635efd-9520-44f3-aef6-8cc0463ca05a",
+      masculinityAxes: "864b9074-7703-4b9a-ac64-3a9dda1f4428",
+      masculinityTypes: "f29b798b-6ab3-458a-93ca-fcf771d70965",
+      masculinityTraits: "b803aaea-4cfa-498c-8ed9-8df1a316ed56",
     });
   });
 
@@ -274,6 +287,33 @@ describe("OWN_RESULT_MODULES", () => {
     });
   });
 
+  describe("given the list of the masculinity quiz", () => {
+    it("is the header, then the axes in the first column and the types and the traits in the second", () => {
+      expect(
+        OWN_RESULT_MODULES[MASCULINITY_SURVEY_ID].map((record) => [
+          record.type,
+          record.column,
+          findValue(record, "title"),
+        ]),
+      ).toEqual([
+        ["header", undefined, undefined],
+        ["multi_axis", "start", { pl: "Osie", en: "Axes" }],
+        ["archetype", "end", { pl: "Typy męskości", en: "Types of man" }],
+        ["traits", "end", { pl: "Cechy", en: "Traits" }],
+      ]);
+    });
+
+    it("leads with the same types of man in the header and on the types card", () => {
+      const [header, , types] = OWN_RESULT_MODULES[MASCULINITY_SURVEY_ID];
+
+      expect(header.orientationIds).toEqual(types.orientationIds);
+      expect(findValue(header, "label.compare")).toEqual({
+        pl: "Z typem",
+        en: "With a type",
+      });
+    });
+  });
+
   it("sets the settings the old result pages had in code, and no other", () => {
     expect(
       Object.values(OWN_RESULT_MODULES).flatMap((records) =>
@@ -290,6 +330,8 @@ describe("OWN_RESULT_MODULES", () => {
       [OWN_RECORD_IDS.identityParties, "selection", "linked_to_leader"],
       [OWN_RECORD_IDS.presidentialCandidates, "visibleRows", 13],
       [OWN_RECORD_IDS.presidentialCategories, "groupBy", "category"],
+      [OWN_RECORD_IDS.masculinityHeader, "lowMatch", "named"],
+      [OWN_RECORD_IDS.masculinityTypes, "lowMatch", "named"],
     ]);
   });
 
