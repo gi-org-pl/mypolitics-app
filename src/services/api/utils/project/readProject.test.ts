@@ -145,7 +145,9 @@ describe("readProject()", () => {
 
     it("has a fixture for every project of the map", () => {
       expect(
-        [identityQuizProject, presidentialQuizProject].map(({ id }) => id),
+        [identityQuizProject, presidentialQuizProject, electionQuizProject].map(
+          ({ id }) => id,
+        ),
       ).toEqual(Object.values(QUIZ_PROJECT_IDS));
     });
   });

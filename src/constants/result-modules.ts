@@ -491,7 +491,7 @@ export const OWN_RESULT_MODULES: Record<string, OwnResultModule[]> = {
     },
     {
       id: "14718a06-0bb7-485d-a03c-ce3193892b6c", // its axes
-      type: "multi_axis",
+      type: "double_axis",
       position: 1,
       column: "start",
       axisIds: ["cda599d2-6738-46f3-b1c2-dd707e49f6e8"],

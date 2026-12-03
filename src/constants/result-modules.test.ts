@@ -8,6 +8,7 @@ import { getModuleValues } from "@/utils/result-modules/values/getModuleValues";
 
 import { OWN_RESULT_MODULES } from "./result-modules";
 import {
+  ELECTIONS_2023_SURVEY_ID,
   IDENTITY_SURVEY_ID,
   LIVE_QUIZ_IDS,
   OWN_RECORD_IDS,
@@ -52,10 +53,11 @@ const withOrientationIds = (resolved: unknown): unknown =>
   );
 
 describe("OWN_RESULT_MODULES", () => {
-  it("keeps a list for the identity quiz and the presidential quiz, and for no other", () => {
+  it("keeps a list for the identity quiz, the presidential quiz and the 2023 election quiz, and for no other", () => {
     expect(Object.keys(OWN_RESULT_MODULES)).toEqual([
       IDENTITY_SURVEY_ID,
       PRESIDENTIAL_SURVEY_ID,
+      ELECTIONS_2023_SURVEY_ID,
     ]);
   });
 
@@ -87,6 +89,12 @@ describe("OWN_RESULT_MODULES", () => {
         OWN_RECORD_IDS.presidentialIdentity,
         OWN_RECORD_IDS.presidentialCategories,
       ],
+      [
+        OWN_RECORD_IDS.elections2023Header,
+        OWN_RECORD_IDS.elections2023Axis,
+        OWN_RECORD_IDS.elections2023Compass,
+        OWN_RECORD_IDS.elections2023Ideologies,
+      ],
     ]);
   });
 
@@ -101,6 +109,10 @@ describe("OWN_RESULT_MODULES", () => {
       presidentialCandidates: "26585cf4-cfb5-4755-b6f6-f997764b60c5",
       presidentialIdentity: "a9fabbef-3b68-4121-ac03-174016fd849a",
       presidentialCategories: "31a5619f-c941-4802-ac9b-4a477f5a2a90",
+      elections2023Header: "0f4e428a-3f22-4a00-a679-ee00be994e05",
+      elections2023Compass: "9754127e-e082-45a5-86e1-3fe1dcdfac9b",
+      elections2023Axis: "14718a06-0bb7-485d-a03c-ce3193892b6c",
+      elections2023Ideologies: "bb6102a9-916a-480c-8e79-69d5599e7943",
     });
   });
 
@@ -290,6 +302,7 @@ describe("OWN_RESULT_MODULES", () => {
       [OWN_RECORD_IDS.identityParties, "selection", "linked_to_leader"],
       [OWN_RECORD_IDS.presidentialCandidates, "visibleRows", 13],
       [OWN_RECORD_IDS.presidentialCategories, "groupBy", "category"],
+      [OWN_RECORD_IDS.elections2023Ideologies, "visibleRows", 7],
     ]);
   });
 
