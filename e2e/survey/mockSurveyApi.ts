@@ -64,6 +64,7 @@ const getSessionId = (result: unknown): string =>
 export const mockSurveyApi = async (
   page: Page,
   survey: unknown = surveyFixture,
+  surveyId = SURVEY_ID,
 ): Promise<SurveyApiMock> => {
   let isApiReachable = true;
   let isResultRefused = false;
@@ -111,7 +112,7 @@ export const mockSurveyApi = async (
     const projectId = new URL(request.url()).pathname.split("/").at(-1);
 
     return route.fulfill({
-      json: { id: projectId, latestSurveyId: SURVEY_ID },
+      json: { id: projectId, latestSurveyId: surveyId },
       headers: CORS_HEADERS,
     });
   });

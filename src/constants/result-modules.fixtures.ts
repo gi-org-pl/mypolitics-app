@@ -1,10 +1,6 @@
-// The two quizzes the app keeps a list of result modules for: the identifier
-// of the survey, and the identifiers of every orientation and every axis it
-// has, as sent by GET https://api.mypolitics.pl/api/v1/survey/{surveyId}?lang=pl
-// on 2026-10-13, in the order of the API. Cut from the replies by a script:
-// the identifiers only, nothing else of a quiz.
 export const IDENTITY_SURVEY_ID = "60beb898-a4e4-4160-88c4-07a9931ab499";
 export const PRESIDENTIAL_SURVEY_ID = "270f6c12-6551-4661-bfcf-52635a703928";
+export const USA_SURVEY_ID = "604d5c724cb55b0006901e9b";
 
 // The identifiers of the records of the app's own lists, by what each record
 // is: a test names a record, and does not repeat its identifier.
@@ -18,6 +14,9 @@ export const OWN_RECORD_IDS = {
   presidentialCandidates: "26585cf4-cfb5-4755-b6f6-f997764b60c5",
   presidentialIdentity: "a9fabbef-3b68-4121-ac03-174016fd849a",
   presidentialCategories: "31a5619f-c941-4802-ac9b-4a477f5a2a90",
+  usaHeader: "8b3e4c1a-7f29-4d6b-9a12-5c8e0f3b2d14",
+  usaArchetype: "c4f19a82-3e57-4b08-8d61-2a9c7e4f1b05",
+  usaAxes: "5d72b9e4-1c63-48f0-a3b5-9e2d4c6a8f10",
 } as const;
 
 export const LIVE_QUIZ_IDS: Record<
@@ -133,5 +132,23 @@ export const LIVE_QUIZ_IDS: Record<
       "a309edcc-327c-40ae-8ce7-a7528619a3c1",
     ],
     axisIds: [],
+  },
+  [USA_SURVEY_ID]: {
+    orientationIds: [
+      "604d5e9c4cb55b0006902d03",
+      "604d5eb84cb55b0006902d6b",
+      "604d5f1a4cb55b000690304f",
+      "604d5f2c4cb55b00069030ea",
+      "604d5fad4cb55b00069033cc",
+      "604d5fc24cb55b0006903504",
+      "604d64e04cb55b00069056dc",
+      "604d65004cb55b0006905822",
+      "604d65584cb55b0006905b5a",
+    ],
+    axisIds: [
+      "6127da62dbf2490006703603",
+      "6127da62dbf2490006703604",
+      "6127da62dbf2490006703605",
+    ],
   },
 };

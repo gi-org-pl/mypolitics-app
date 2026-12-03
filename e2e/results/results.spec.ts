@@ -18,6 +18,11 @@ import {
   RESULT_QUIZ_NAME,
   resultSurveyFixture,
 } from "./result.fixture";
+import {
+  createUsaResultResponse,
+  USA_RESULT_QUESTIONS,
+  usaResultSurveyFixture,
+} from "./usa-result.fixture";
 
 const RESULT_PATH = `/results/${RESULT_ID}`;
 const QUIZ_PATH = "/quizzes/mypolitics";
@@ -643,6 +648,88 @@ test.describe("Feature: Results", () => {
         }),
       ).toBeVisible();
       expect(api.results).toHaveLength(1);
+    });
+  });
+  test("Scenario: A taker completes the US politics quiz and sees its locally configured result modules", async ({
+    page,
+  }) => {
+    test.setTimeout(60_000);
+
+    const api = await mockSurveyApi(
+      page,
+      usaResultSurveyFixture,
+      usaResultSurveyFixture.id,
+    );
+
+    await mockResultRead(page, (resultId) => {
+      const storedResult = api.results.find(
+        (result) => (result as { sessionId: string }).sessionId === resultId,
+      ) as { answers: unknown[] } | undefined;
+
+      return storedResult
+        ? createUsaResultResponse(resultId, storedResult.answers)
+        : undefined;
+    });
+
+    await test.step("Given the user opens the locally mocked US politics quiz and answers its questions", async () => {
+      await openPage(page, QUIZ_PATH);
+      await getButton(page, "Pomiń").click();
+
+      for (const question of USA_RESULT_QUESTIONS) {
+        await answer(page, question, "Zdecydowanie za");
+      }
+    });
+
+    await test.step("And they skip the optional identity and e-mail steps", async () => {
+      await expect(
+        page.getByRole("heading", { name: "Twoja tożsamość" }),
+      ).toBeVisible();
+      await getButton(page, "Pomiń").click();
+      await expect(
+        page.getByRole("heading", { name: "Zapisz swoje wyniki!" }),
+      ).toBeVisible();
+      await getButton(page, "Pomiń").click();
+    });
+
+    await test.step("When the mock API calculates their result", async () => {
+      await expect.poll(() => api.results).toHaveLength(1);
+    });
+
+    await test.step("Then the quiz uses its own result-module configuration and displays its profile and all three axes", async () => {
+      const { sessionId } = api.results[0] as { sessionId: string };
+
+      await expect(page).toHaveURL(`/results/${sessionId}`, {
+        timeout: LEAVE_TIMEOUT_MS,
+      });
+      await expect(
+        page.getByRole("heading", {
+          level: 1,
+          name: "Leseferyzm",
+          exact: true,
+        }),
+      ).toBeVisible();
+      await expect(page.getByText("90% pewności")).toBeVisible();
+      await expect(getModule(page, "Dominujący profil")).toBeVisible();
+
+      const axes = getModule(page, "Osie poglądów");
+      await expect(axes).toBeVisible();
+
+      for (const name of [
+        "Leseferyzm",
+        "Interwencjonizm",
+        "Progresywizm",
+        "Tradycjonalizm",
+        "Ekologia",
+        "Industrializm",
+      ]) {
+        await expect(axes.getByText(name, { exact: true })).toBeVisible();
+      }
+
+      expect(
+        api.surveyRequests.some((url) =>
+          url.includes(usaResultSurveyFixture.id),
+        ),
+      ).toBe(true);
     });
   });
 });

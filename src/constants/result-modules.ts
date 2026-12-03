@@ -465,4 +465,102 @@ export const OWN_RESULT_MODULES: Record<string, OwnResultModule[]> = {
       ],
     },
   ],
+  "604d5c724cb55b0006901e9b": [
+    {
+      id: "8b3e4c1a-7f29-4d6b-9a12-5c8e0f3b2d14", // header of the US politics quiz
+      type: "header",
+      position: 0,
+      orientationIds: [
+        "604d5e9c4cb55b0006902d03", // Leseferyzm
+        "604d5eb84cb55b0006902d6b", // Interwencjonizm
+        "604d5f1a4cb55b000690304f", // Progresywizm
+        "604d5f2c4cb55b00069030ea", // Tradycjonalizm
+        "604d5fad4cb55b00069033cc", // Ekologia
+        "604d5fc24cb55b0006903504", // Industrializm
+        "604d64e04cb55b00069056dc", // DSA
+        "604d65004cb55b0006905822", // Libertarian Party
+        "604d65584cb55b0006905b5a", // Green New Deal
+      ],
+      axisIds: [],
+      values: [
+        {
+          key: "lowMatch",
+          value: "named",
+        },
+        {
+          key: "label.lowMatch",
+          value: {
+            pl: "Twoje odpowiedzi nie wykazują silnego dopasowania do żadnego profilu (poniżej 50% pewności).",
+            en: "Your answers do not show a strong match to any profile (less than 50% confidence).",
+          },
+        },
+        {
+          key: "label.compare",
+          value: {
+            pl: "Z profilem",
+            en: "With a profile",
+          },
+        },
+      ],
+    },
+    {
+      id: "c4f19a82-3e57-4b08-8d61-2a9c7e4f1b05", // ideology archetype card
+      type: "archetype",
+      position: 1,
+      column: "start",
+      orientationIds: [
+        "604d5e9c4cb55b0006902d03", // Leseferyzm
+        "604d5eb84cb55b0006902d6b", // Interwencjonizm
+        "604d5f1a4cb55b000690304f", // Progresywizm
+        "604d5f2c4cb55b00069030ea", // Tradycjonalizm
+        "604d5fad4cb55b00069033cc", // Ekologia
+        "604d5fc24cb55b0006903504", // Industrializm
+        "604d64e04cb55b00069056dc", // DSA
+        "604d65004cb55b0006905822", // Libertarian Party
+        "604d65584cb55b0006905b5a", // Green New Deal
+      ],
+      axisIds: [],
+      values: [
+        {
+          key: "title",
+          value: {
+            pl: "Dominujący profil",
+            en: "Top profile",
+          },
+        },
+        {
+          key: "lowMatch",
+          value: "named",
+        },
+      ],
+    },
+    {
+      id: "5d72b9e4-1c63-48f0-a3b5-9e2d4c6a8f10", // axes breakdown
+      type: "multi_axis",
+      position: 2,
+      column: "end",
+      axisIds: [
+        "6127da62dbf2490006703603", // Leseferyzm vs Interwencjonizm
+        "6127da62dbf2490006703604", // Progresywizm vs Tradycjonalizm
+        "6127da62dbf2490006703605", // Ekologia vs Industrializm
+      ],
+      orientationIds: [],
+      values: [
+        {
+          key: "title",
+          value: {
+            pl: "Osie poglądów",
+            en: "Axes",
+          },
+        },
+        {
+          key: "description",
+          value: {
+            pl: "Każda oś zestawia przeciwstawne podejścia w wybranym obszarze na podstawie Twoich odpowiedzi.",
+            en: "Each axis compares opposing approaches in a given area based on your answers.",
+          },
+        },
+      ],
+    },
+  ],
 };

@@ -12,12 +12,14 @@ import {
   LIVE_QUIZ_IDS,
   OWN_RECORD_IDS,
   PRESIDENTIAL_SURVEY_ID,
+  USA_SURVEY_ID,
 } from "./result-modules.fixtures";
 import { OWN_LIST_RESULTS } from "./result-modules-resolved.fixtures";
 
 const SURVEYS = [
   ["the identity quiz", IDENTITY_SURVEY_ID],
   ["the presidential quiz", PRESIDENTIAL_SURVEY_ID],
+  ["the US politics quiz", USA_SURVEY_ID],
 ] as const;
 
 // What a record held as fields of its own before everything about a module
@@ -52,10 +54,11 @@ const withOrientationIds = (resolved: unknown): unknown =>
   );
 
 describe("OWN_RESULT_MODULES", () => {
-  it("keeps a list for the identity quiz and the presidential quiz, and for no other", () => {
+  it("keeps a list for the identity quiz, the presidential quiz, and the US politics quiz, and for no other", () => {
     expect(Object.keys(OWN_RESULT_MODULES)).toEqual([
       IDENTITY_SURVEY_ID,
       PRESIDENTIAL_SURVEY_ID,
+      USA_SURVEY_ID,
     ]);
   });
 
@@ -87,6 +90,11 @@ describe("OWN_RESULT_MODULES", () => {
         OWN_RECORD_IDS.presidentialIdentity,
         OWN_RECORD_IDS.presidentialCategories,
       ],
+      [
+        OWN_RECORD_IDS.usaHeader,
+        OWN_RECORD_IDS.usaArchetype,
+        OWN_RECORD_IDS.usaAxes,
+      ],
     ]);
   });
 
@@ -101,6 +109,9 @@ describe("OWN_RESULT_MODULES", () => {
       presidentialCandidates: "26585cf4-cfb5-4755-b6f6-f997764b60c5",
       presidentialIdentity: "a9fabbef-3b68-4121-ac03-174016fd849a",
       presidentialCategories: "31a5619f-c941-4802-ac9b-4a477f5a2a90",
+      usaHeader: "8b3e4c1a-7f29-4d6b-9a12-5c8e0f3b2d14",
+      usaArchetype: "c4f19a82-3e57-4b08-8d61-2a9c7e4f1b05",
+      usaAxes: "5d72b9e4-1c63-48f0-a3b5-9e2d4c6a8f10",
     });
   });
 
@@ -223,6 +234,65 @@ describe("OWN_RESULT_MODULES", () => {
     });
   });
 
+  describe("given the list of the US politics quiz", () => {
+    it("is the header, then the archetype card and axes breakdown", () => {
+      expect(
+        OWN_RESULT_MODULES[USA_SURVEY_ID].map((record) => [
+          record.type,
+          record.column,
+          findValue(record, "title"),
+        ]),
+      ).toEqual([
+        ["header", undefined, undefined],
+        ["archetype", "start", { pl: "Dominujący profil", en: "Top profile" }],
+        ["multi_axis", "end", { pl: "Osie poglądów", en: "Axes" }],
+      ]);
+    });
+
+    it("is written in position order", () => {
+      const positions = OWN_RESULT_MODULES[USA_SURVEY_ID].map(
+        ({ position }) => position,
+      );
+
+      expect(positions).toEqual([...positions].sort((a, b) => a - b));
+    });
+
+    it("names the closest profile below a partial match in the header and archetype card", () => {
+      const [header, archetype] = OWN_RESULT_MODULES[USA_SURVEY_ID];
+
+      expect(findValue(header, "lowMatch")).toBe("named");
+      expect(findValue(header, "label.lowMatch")).toEqual({
+        pl: "Twoje odpowiedzi nie wykazują silnego dopasowania do żadnego profilu (poniżej 50% pewności).",
+        en: "Your answers do not show a strong match to any profile (less than 50% confidence).",
+      });
+      expect(findValue(archetype, "lowMatch")).toBe("named");
+    });
+
+    it("references all 9 orientations and all 3 axes from the quiz JSON", () => {
+      const [header, archetype, axes] = OWN_RESULT_MODULES[USA_SURVEY_ID];
+      const expectedOrientations = [
+        "604d5e9c4cb55b0006902d03",
+        "604d5eb84cb55b0006902d6b",
+        "604d5f1a4cb55b000690304f",
+        "604d5f2c4cb55b00069030ea",
+        "604d5fad4cb55b00069033cc",
+        "604d5fc24cb55b0006903504",
+        "604d64e04cb55b00069056dc",
+        "604d65004cb55b0006905822",
+        "604d65584cb55b0006905b5a",
+      ];
+      const expectedAxes = [
+        "6127da62dbf2490006703603",
+        "6127da62dbf2490006703604",
+        "6127da62dbf2490006703605",
+      ];
+
+      expect(header.orientationIds).toEqual(expectedOrientations);
+      expect(archetype.orientationIds).toEqual(expectedOrientations);
+      expect(axes.axisIds).toEqual(expectedAxes);
+    });
+  });
+
   // A list is written in pairs: everything about a module beyond what it is,
   // where it stands and what it points at is a key, and a key equal to its
   // default is left out.
@@ -290,6 +360,8 @@ describe("OWN_RESULT_MODULES", () => {
       [OWN_RECORD_IDS.identityParties, "selection", "linked_to_leader"],
       [OWN_RECORD_IDS.presidentialCandidates, "visibleRows", 13],
       [OWN_RECORD_IDS.presidentialCategories, "groupBy", "category"],
+      [OWN_RECORD_IDS.usaHeader, "lowMatch", "named"],
+      [OWN_RECORD_IDS.usaArchetype, "lowMatch", "named"],
     ]);
   });
 
