@@ -87,6 +87,14 @@ export const NOLAN_PATH_MIN_DONE = 10;
 export const NOLAN_PATH_MIN_QUADRANTS = 2;
 export const NOLAN_PATH_ALL_QUADRANTS = 4;
 
+// How far, in compass units (-1 to 1 per axis), at least one point of the
+// drawn trail has to lie from the current position for the card to be
+// offered. A shorter route stays hidden under the dot and its halo: on the
+// map of the design, 245 px wide, the dot's radius is about 0.1 and the
+// halo's about 0.23. A quiz that feeds one compass axis late can move the
+// taker across an axis by a hair and count two quadrants with nothing to see.
+export const NOLAN_PATH_MIN_REACH = 0.25;
+
 // The stats chart: the highest share of the taker's side, in percent, the
 // takers who have to have answered the question, and the lowest percent a
 // card prints.

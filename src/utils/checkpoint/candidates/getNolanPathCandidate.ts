@@ -2,14 +2,30 @@ import {
   NOLAN_PATH_ALL_QUADRANTS,
   NOLAN_PATH_MIN_DONE,
   NOLAN_PATH_MIN_QUADRANTS,
+  NOLAN_PATH_MIN_REACH,
 } from "@/constants/checkpoint";
 import type {
   CheckpointCandidate,
   CheckpointTriggerInput,
+  CompassPoint,
   NolanPathCheckpointCard,
 } from "@/types/checkpoint";
 
 import { getShownCards } from "@/utils/checkpoint/record/getShownCards";
+
+// The route comes out from under the dot: some point of it lies at least the
+// minimum reach away from the last one, where the dot stands.
+const isRouteVisible = (trail: readonly CompassPoint[]): boolean => {
+  const current = trail.at(-1);
+
+  return (
+    current !== undefined &&
+    trail.some(
+      ({ x, y }) =>
+        Math.hypot(x - current.x, y - current.y) >= NOLAN_PATH_MIN_REACH,
+    )
+  );
+};
 
 // The Nolan path card: the quiz has a compass, the taker's trail visited at
 // least 2 quadrants, and 10 questions are done. It has two versions and each
@@ -19,7 +35,9 @@ import { getShownCards } from "@/utils/checkpoint/record/getShownCards";
 // what came since: from the point the partial card ended on, which the record
 // holds as the last point of that card's trail. When the taker stepped back
 // behind that point it is no longer on the trail, and the whole trail is
-// drawn.
+// drawn. Either version waits while the part it would draw stays within the
+// minimum reach of the current position: such a route is hidden under the
+// dot, and the card is offered again once it has grown.
 export const getNolanPathCandidate = ({
   state,
   record,
@@ -48,13 +66,16 @@ export const getNolanPathCandidate = ({
     ({ x, y, done }) =>
       x === lastDrawn?.x && y === lastDrawn?.y && done === lastDrawn?.done,
   );
+  const trail = compass.trail.slice(Math.max(resumeAt, 0));
+
+  if (!isRouteVisible(trail)) return undefined;
 
   return {
     type: "nolan-path",
     boundary: progress.done,
     variant: isFull ? "full" : "partial",
     count: count as NolanPathCheckpointCard["count"],
-    trail: compass.trail.slice(Math.max(resumeAt, 0)),
+    trail,
     isSecondPath: partialCard !== undefined,
   };
 };
