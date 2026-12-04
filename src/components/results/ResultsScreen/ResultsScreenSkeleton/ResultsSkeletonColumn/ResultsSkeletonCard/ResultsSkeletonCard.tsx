@@ -1,5 +1,5 @@
-import { SKELETON_BLOCK_CLASS_NAME } from "../ResultsScreenSkeleton.constants";
-import type { ResultsSkeletonCardProps } from "../ResultsScreenSkeleton.types";
+import { SKELETON_BLOCK_CLASS_NAME } from "../../ResultsScreenSkeleton.constants";
+import type { ResultsSkeletonCardProps } from "../../ResultsScreenSkeleton.types";
 
 // A module card while the result is on its way: the frame of `ModuleWrapper`
 // - the title bar, the line under it - over bars or a map.
