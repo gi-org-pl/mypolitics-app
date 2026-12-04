@@ -248,10 +248,8 @@ describe("<SurveyAnswer />", () => {
         advance(FRAME_MS);
 
         expect(getRipple().style.transition).toContain("ease-out");
-        expect(getButton()).toHaveClass(
-          "pointer-events-none",
-          "cursor-not-allowed",
-        );
+        expect(getButton()).toHaveClass("pointer-events-none");
+        expect(getButton()).not.toHaveClass("cursor-not-allowed");
       });
     });
 
@@ -306,7 +304,16 @@ describe("<SurveyAnswer />", () => {
     it("is disabled for assistive technology and not clickable", () => {
       render(<SurveyAnswer title="Test" type="agree" isDisabled={true} />);
       expect(getButton()).toBeDisabled();
+    });
+
+    it("shows the default cursor and no hover background", () => {
+      render(<SurveyAnswer title="Test" type="agree" isDisabled={true} />);
       expect(getButton()).toHaveClass(
+        "disabled:cursor-default",
+        "enabled:hover:bg-gi-ash",
+      );
+      expect(getButton()).not.toHaveClass(
+        "hover:bg-gi-ash",
         "cursor-not-allowed",
         "pointer-events-none",
       );
@@ -323,6 +330,18 @@ describe("<SurveyAnswer />", () => {
   });
 
   describe("given an enabled answer", () => {
+    it.each(
+      ANSWER_TYPES,
+    )("shows the pointer cursor and the hover background for %s", (type) => {
+      render(<SurveyAnswer title="Test" type={type} />);
+      expect(getButton()).toBeEnabled();
+      expect(getButton()).toHaveClass(
+        "cursor-pointer",
+        "enabled:hover:bg-gi-ash",
+      );
+      expect(getButton()).not.toHaveClass("pointer-events-none");
+    });
+
     it("does not fade the icon or the title", () => {
       render(<SurveyAnswer title="Test" type="agree" />);
       expect(getIcon()).not.toHaveClass("opacity-50");
@@ -341,7 +360,44 @@ describe("<SurveyAnswer />", () => {
     });
   });
 
+  describe("when an answer becomes disabled, and enabled again", () => {
+    it("fades the icon and the title instead of switching them", () => {
+      const { rerender } = render(<SurveyAnswer title="Test" type="agree" />);
+
+      rerender(<SurveyAnswer title="Test" type="agree" isDisabled />);
+
+      for (const element of [getIcon(), screen.getByText("Test")]) {
+        expect(element).toHaveClass(
+          "transition-[opacity,filter]",
+          "duration-300",
+          "ease-in-out",
+        );
+      }
+      expect(getIcon()).toHaveClass("opacity-50", "saturate-0");
+
+      rerender(<SurveyAnswer title="Test" type="agree" />);
+
+      expect(getIcon()).toHaveClass("transition-[opacity,filter]");
+      expect(getIcon()).not.toHaveClass("opacity-50");
+    });
+
+    it("lets the change happen at once under reduced motion", () => {
+      render(<SurveyAnswer title="Test" type="agree" isDisabled />);
+      expect(getIcon()).toHaveClass("motion-reduce:transition-none");
+      expect(screen.getByText("Test")).toHaveClass(
+        "motion-reduce:transition-none",
+      );
+    });
+  });
+
   describe("given any answer", () => {
+    it.each(
+      ANSWER_TYPES,
+    )("keeps its text from being selected for %s", (type) => {
+      render(<SurveyAnswer title="Test" type={type} />);
+      expect(getButton()).toHaveClass("select-none");
+    });
+
     it("keeps the frame's 16px inset as 15px of padding next to the 1px border", () => {
       render(<SurveyAnswer title="Test" type="custom-selectable" />);
       expect(getButton()).toHaveClass("border", "p-[15px]");
@@ -437,6 +493,22 @@ describe("<SurveyAnswer />", () => {
       render(<SurveyAnswer title="Test" type="custom-selectable" />);
       await user.tab();
       expect(getButton()).toHaveFocus();
+    });
+
+    it("is pressed with Enter and Space, though its text cannot be selected", async () => {
+      const user = userEvent.setup();
+      const onClick = vi.fn();
+      render(
+        <SurveyAnswer
+          title="Test"
+          type="custom-selectable"
+          onClick={onClick}
+        />,
+      );
+      await user.tab();
+      await user.keyboard("{Enter}");
+      await user.keyboard(" ");
+      expect(onClick).toHaveBeenCalledTimes(2);
     });
   });
 });
