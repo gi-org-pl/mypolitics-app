@@ -976,15 +976,26 @@ test.describe("Feature: Questionnaire", () => {
       expect(await cursorOf(ecology())).toBe("default");
     });
 
-    await test.step("When they press the chosen category twice in a row", async () => {
-      await economy().dblclick();
+    await test.step("When they go on to the first question and press an answer three times in a row", async () => {
+      await getButton(page, "Idziemy dalej").click();
+      await expectQuestion(page, FIRST_QUESTION);
+
+      const box = await getAnswers(page, FIRST_QUESTION)
+        .getByRole("button", { name: "Częściowo za", exact: true })
+        .boundingBox();
+
+      if (!box) throw new Error("The answer is not on screen");
+
+      await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2, {
+        clickCount: 3,
+        delay: 20,
+      });
     });
 
-    await test.step("Then none of its text is selected, and it is still chosen", async () => {
+    await test.step("Then none of the text on the page is selected", async () => {
       expect(await page.evaluate(() => getSelection()?.toString() ?? "")).toBe(
         "",
       );
-      await expect(economy()).toHaveAttribute("aria-pressed", "true");
     });
   });
 
