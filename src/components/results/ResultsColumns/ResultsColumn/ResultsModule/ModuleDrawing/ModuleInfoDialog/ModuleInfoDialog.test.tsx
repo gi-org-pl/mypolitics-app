@@ -1,4 +1,4 @@
-import { fireEvent, screen } from "@testing-library/react";
+import { fireEvent, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
@@ -14,6 +14,7 @@ const renderDialog = (props: Partial<ModuleInfoDialogProps> = {}) => {
 
   renderWithI18n(
     <ModuleInfoDialog
+      type="horizontal_bar"
       title="Partie"
       description={DESCRIPTION}
       isOpen
@@ -90,6 +91,33 @@ describe("<ModuleInfoDialog />", () => {
 
       expect(screen.getByRole("dialog")).toContainElement(
         document.activeElement as HTMLElement,
+      );
+    });
+  });
+
+  describe("given the type of the module", () => {
+    it("shows the illustration of that type above the description", () => {
+      renderDialog();
+
+      const illustration = screen.getByTestId("module-illustration");
+
+      expect(screen.getByRole("dialog")).toContainElement(illustration);
+      expect(
+        within(illustration).getByRole("list", {
+          name: "Ranking: paski od najbliższej do najdalszej orientacji.",
+        }),
+      ).toBeInTheDocument();
+      expect(
+        illustration.compareDocumentPosition(screen.getByText(DESCRIPTION)) &
+          Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
+    });
+
+    it("keeps the dialog described by the author's text alone", () => {
+      renderDialog({ type: "nolan_chart" });
+
+      expect(screen.getByRole("dialog")).toHaveAccessibleDescription(
+        DESCRIPTION,
       );
     });
   });

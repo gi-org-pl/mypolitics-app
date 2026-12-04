@@ -308,6 +308,10 @@ msgctxt "checkpoint-new-trait"
 msgid "Cecha „{trait}” jest od teraz Twoja. Dobrze to czy źle? Ocena należy do Ciebie."
 msgstr "The trait “{trait}” is yours from now on. Good or bad? That is for you to judge."
 
+#: src/components/results/ModuleIllustration/TraitsIllustration/TraitsIllustration.tsx:16
+msgid "Cechy: zdobyte świecą w swoim kolorze, pozostałe zostają szare."
+msgstr "Traits: the earned ones light up in their colour, the others stay grey."
+
 #: src/components/survey/SurveyCheckpoint/SurveyCheckpoint.tsx:69
 msgid "Checkpoint"
 msgstr "Checkpoint"
@@ -447,6 +451,10 @@ msgstr "Google"
 msgid "Gotowe"
 msgstr "Done"
 
+#: src/components/results/ModuleIllustration/MultiAxisIllustration/MultiAxisIllustration.tsx:19
+msgid "Grupa osi: główna oś, a po otwarciu węższe osie tej samej grupy."
+msgstr "A group of axes: the main axis, and once opened, the narrower axes of the same group."
+
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/FriendForm/FriendForm.tsx:56
 msgid "Identyfikator wyników znajomego"
 msgstr "A friend's result identifier"
@@ -459,7 +467,7 @@ msgstr "Let's go"
 msgid "Ilustracja misia — błąd 404"
 msgstr "Teddy bear illustration — 404 error"
 
-#: src/components/results/ResultsColumns/ResultsColumn/ResultsModule/ModuleDrawing/ModuleInfoDialog/ModuleInfoDialog.tsx:39
+#: src/components/results/ResultsColumns/ResultsColumn/ResultsModule/ModuleDrawing/ModuleInfoDialog/ModuleInfoDialog.tsx:42
 #: src/components/shared/ModuleWrapper/ModuleWrapper.tsx:59
 msgid "Informacje"
 msgstr "Information"
@@ -550,6 +558,10 @@ msgstr "Woman"
 msgid "Kolorujemy wykresy"
 msgstr "Colouring the charts"
 
+#: src/components/results/ModuleIllustration/NolanIllustration/NolanIllustration.tsx:32
+msgid "Kompas: kropka pokazuje Twoje miejsce na dwóch osiach, a ćwiartka, w której stoi, je nazywa."
+msgstr "The compass: the dot shows where you stand on two axes, and the quadrant it stands in names it."
+
 #: src/components/survey/SurveyCheckpointNolanPath/utils/useNolanPathDescription.ts:29
 msgid "Kompas: trasa przeszła przez {count} z 4 ćwiartek. Twoja pozycja jest teraz blisko środka."
 msgstr "Compass: the route has passed through {count} of 4 quadrants. Your position is now near the centre."
@@ -596,6 +608,14 @@ msgstr "Which side of this axis is closer to you? Pick one!"
 msgctxt "checkpoint-position-puzzle-miss"
 msgid "Ktoś inny jest Tobie najbliższy. Kto? Teraz nie powiemy!"
 msgstr "Someone else is closest to you. Who? We are not telling yet!"
+
+#: src/components/results/ModuleIllustration/NolanIllustration/NolanIllustration.constants.ts:43
+msgid "Lewa dolna ćwiartka"
+msgstr "Bottom left quadrant"
+
+#: src/components/results/ModuleIllustration/NolanIllustration/NolanIllustration.constants.ts:41
+msgid "Lewa górna ćwiartka"
+msgstr "Top left quadrant"
 
 #: src/components/survey/SurveyResultsCalculation/SurveyResultsCalculation.constants.ts:21
 msgid "Liczenie wyników trwa dłużej niż zwykle. Twoje odpowiedzi są zapisane. Spróbuj ponownie za chwilę."
@@ -697,6 +717,10 @@ msgstr "At this stage of the quiz you are in fact closer to the “{leading}” 
 msgctxt "checkpoint-position-puzzle-hit"
 msgid "Na tym etapie quizu najbliżej Ciebie jest {position}."
 msgstr "At this stage of the quiz the closest to you is {position}."
+
+#: src/components/results/ModuleIllustration/ArchetypeIllustration/ArchetypeIllustration.tsx:21
+msgid "Najbliższa orientacja prowadzi, pozostałe są uszeregowane pod nią."
+msgstr "The closest orientation leads; the others are ranked below it."
 
 #: src/constants/home.ts:272
 msgid "Najdłuższy quiz na myPolitics!"
@@ -881,6 +905,14 @@ msgstr "Open navigation menu"
 msgid "Panowie, liczymy głosy"
 msgstr "Gentlemen, we are counting the votes"
 
+#: src/components/results/ModuleIllustration/DoubleAxisIllustration/DoubleAxisIllustration.tsx:31
+msgid "Pasek dzieli się między dwa bieguny osi: im bliżej Ci do jednego, tym większa jego część."
+msgstr "The bar splits between the two poles of the axis: the closer you are to one, the larger its part."
+
+#: src/components/results/ModuleIllustration/SingleAxisIllustration/SingleAxisIllustration.tsx:20
+msgid "Pasek wypełnia się do Twojego wyniku na osi."
+msgstr "The bar fills up to your score on the axis."
+
 #: src/components/survey/SurveyResultsCalculation/SurveyResultsCalculationActions/SurveyResultsCalculationActions.tsx:39
 msgid "Pełne wyniki"
 msgstr "Full results"
@@ -1011,6 +1043,14 @@ msgstr "Learn what shapes your orientation"
 msgid "Pozostałe pytania w kategorii: {count}"
 msgstr "Questions left in the category: {count}"
 
+#: src/components/results/ModuleIllustration/NolanIllustration/NolanIllustration.constants.ts:44
+msgid "Prawa dolna ćwiartka"
+msgstr "Bottom right quadrant"
+
+#: src/components/results/ModuleIllustration/NolanIllustration/NolanIllustration.constants.ts:42
+msgid "Prawa górna ćwiartka"
+msgstr "Top right quadrant"
+
 #: src/components/account/AccountSetupForm/AccountSetupForm.tsx:59
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireSession.constants.ts:38
 msgid "Prawie gotowe"
@@ -1045,6 +1085,10 @@ msgstr "Against"
 msgid "Przeliczamy jeszcze raz"
 msgstr "Counting once more"
 
+#: src/components/results/ModuleIllustration/DoubleAxisIllustration/DoubleAxisIllustration.tsx:50
+msgid "Przesuń wynik między biegunami"
+msgstr "Move the score between the poles"
+
 #: src/constants/checkpoint.ts:544
 msgctxt "checkpoint-position-puzzle-miss"
 msgid "Pudło!"
@@ -1066,6 +1110,10 @@ msgstr "Quizzes"
 #: src/components/results/Archetype/ArchetypeFoot/ArchetypeFoot.tsx:47
 msgid "Ranking"
 msgstr "Ranking"
+
+#: src/components/results/ModuleIllustration/HorizontalBarIllustration/HorizontalBarIllustration.tsx:15
+msgid "Ranking: paski od najbliższej do najdalszej orientacji."
+msgstr "A ranking: bars from the closest orientation to the farthest."
 
 #: src/components/account/SignInPanel/SignInPanel.tsx:109
 #: src/components/shared/Footer/FooterLegal/FooterLegal.constants.ts:6
@@ -1586,7 +1634,7 @@ msgid "Zamiast o politykę, pokłóćmy się o muzykę!"
 msgstr "Instead of politics, let's argue about music!"
 
 #: src/components/account/AuthCard/AuthCard.tsx:55
-#: src/components/results/ResultsColumns/ResultsColumn/ResultsModule/ModuleDrawing/ModuleInfoDialog/ModuleInfoDialog.tsx:49
+#: src/components/results/ResultsColumns/ResultsColumn/ResultsModule/ModuleDrawing/ModuleInfoDialog/ModuleInfoDialog.tsx:52
 msgid "Zamknij"
 msgstr "Close"
 
