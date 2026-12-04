@@ -8,9 +8,7 @@ export interface ResultsScreenNoticeProps {
 }
 
 export interface ResultsNotice {
-  role: "status" | "alert"; // how assistive technology is told
-  title: MessageDescriptor;
+  title: MessageDescriptor; // the heading of the page
   line?: MessageDescriptor; // what to do about it
-  isHeading: boolean; // the title is the heading of the page
   canRetry: boolean;
 }

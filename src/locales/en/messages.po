@@ -759,7 +759,7 @@ msgstr "Copying failed. Select the identifier and copy it by hand."
 msgid "Nie udało się wczytać quizu"
 msgstr "The quiz could not be loaded"
 
-#: src/components/results/ResultsScreen/ResultsScreenNotice/ResultsScreenNotice.constants.ts:34
+#: src/components/results/ResultsScreen/ResultsScreenNotice/ResultsScreenNotice.constants.ts:23
 msgid "Nie udało się wczytać wyniku"
 msgstr "The result could not be loaded"
 
@@ -788,7 +788,7 @@ msgstr "Your account could not be saved. Please try again."
 msgid "Nie udało się zapisać Twoich odpowiedzi. Sprawdź połączenie i spróbuj ponownie."
 msgstr "Your answers could not be saved. Check your connection and try again."
 
-#: src/components/results/ResultsScreen/ResultsScreenNotice/ResultsScreenNotice.constants.ts:21
+#: src/components/results/ResultsScreen/ResultsScreenNotice/ResultsScreenNotice.constants.ts:14
 msgid "Nie znaleźliśmy takiego wyniku"
 msgstr "We could not find this result"
 
@@ -1160,7 +1160,7 @@ msgstr "Check your internet connection and try again."
 msgid "Sprawdź wyjaśnienie"
 msgstr "Check the explanation"
 
-#: src/components/results/ResultsScreen/ResultsScreenNotice/ResultsScreenNotice.constants.ts:22
+#: src/components/results/ResultsScreen/ResultsScreenNotice/ResultsScreenNotice.constants.ts:15
 msgid "Sprawdź, czy adres jest pełny."
 msgstr "Check that the address is complete."
 
@@ -1173,7 +1173,7 @@ msgctxt "checkpoint-axis-puzzle-ask"
 msgid "Sprawdźmy intuicję"
 msgstr "Time to test your intuition"
 
-#: src/components/results/ResultsScreen/ResultsScreenNotice/ResultsScreenNotice.tsx:34
+#: src/components/results/ResultsScreen/ResultsScreenNotice/ResultsScreenNotice.tsx:33
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireLoadError/SurveyQuestionnaireLoadError.tsx:28
 #: src/components/survey/SurveyResultsCalculation/SurveyResultsCalculation.constants.ts:8
 msgid "Spróbuj ponownie"
@@ -1231,7 +1231,7 @@ msgctxt "checkpoint-axis-closeness-double"
 msgid "Tego już jesteśmy pewni"
 msgstr "Of this we are sure"
 
-#: src/components/results/ResultsScreen/ResultsScreenNotice/ResultsScreenNotice.constants.ts:40
+#: src/components/results/ResultsScreen/ResultsScreenNotice/ResultsScreenNotice.constants.ts:27
 msgid "Ten quiz nie ma jeszcze widoku wyników"
 msgstr "This quiz has no result view yet"
 
@@ -1411,7 +1411,7 @@ msgid "Warszawski Radar Wyborczy"
 msgstr "Warsaw Election Radar"
 
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/FriendForm/FriendFormNotice/FriendFormNotice.constants.ts:9
-#: src/components/results/ResultsScreen/ResultsScreenNotice/ResultsScreenNotice.constants.ts:15
+#: src/components/results/ResultsScreen/ResultsScreenSkeleton/ResultsScreenSkeleton.tsx:25
 msgid "Wczytujemy wynik…"
 msgstr "Loading the result…"
 
@@ -1510,7 +1510,7 @@ msgstr "Sign out"
 msgid "Wymień się identyfikatorami wyników ze znajomym, aby porównać wzajemnie swoje odpowiedzi."
 msgstr "Swap result identifiers with a friend to compare your answers."
 
-#: src/components/results/ResultsScreen/ResultsScreenNotice/ResultsScreenNotice.constants.ts:28
+#: src/components/results/ResultsScreen/ResultsScreenNotice/ResultsScreenNotice.constants.ts:19
 msgid "Wynik nie jest jeszcze gotowy"
 msgstr "The result is not ready yet"
 

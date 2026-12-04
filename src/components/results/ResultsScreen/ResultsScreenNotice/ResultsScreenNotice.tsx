@@ -15,13 +15,12 @@ export const ResultsScreenNotice = ({
   onRetry,
 }: ResultsScreenNoticeProps) => {
   const { t } = useLingui();
-  const { role, title, line, isHeading, canRetry } = RESULTS_NOTICES[status];
-  const Title = isHeading ? "h1" : "p";
+  const { title, line, canRetry } = RESULTS_NOTICES[status];
 
   return (
-    <div role={role} className={NOTICE_CARD_CLASS_NAME}>
+    <div role="alert" className={NOTICE_CARD_CLASS_NAME}>
       <div className="flex w-full flex-col gap-2">
-        <Title className="text-lg leading-[21px] font-bold">{t(title)}</Title>
+        <h1 className="text-lg leading-[21px] font-bold">{t(title)}</h1>
         {line && <p>{t(line)}</p>}
       </div>
       {canRetry && (

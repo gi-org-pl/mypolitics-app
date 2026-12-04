@@ -222,6 +222,47 @@ test.describe("Feature: Results", () => {
     });
   });
 
+  test("Scenario: A user waits for their result", async ({ page }) => {
+    await mockResultsApi(page);
+
+    let releaseSurvey = () => undefined as void;
+    const surveyHeld = new Promise<void>((resolve) => {
+      releaseSurvey = resolve;
+    });
+
+    await test.step("Given a calculated result whose quiz takes a while to arrive", async () => {
+      // Registered after the mock, so asked first: it holds the read of the
+      // quiz, then lets the mock answer it.
+      await page.route("**/v1/survey/**", async (route) => {
+        await surveyHeld;
+        await route.fallback();
+      });
+    });
+
+    await test.step("When the user opens its address", async () => {
+      await openPage(page, RESULT_PATH);
+    });
+
+    await test.step("Then the shape of the result stands in for it, and says that it is loading", async () => {
+      const status = page.getByRole("main").getByRole("status");
+
+      await expect(status).toHaveText("Wczytujemy wynik…");
+      expect((await getBox(status)).height).toBeGreaterThan(400);
+      await expect(
+        page.getByRole("heading", { level: 1, name: LEADER_NAME }),
+      ).toHaveCount(0);
+    });
+
+    await test.step("When the quiz arrives", async () => {
+      releaseSurvey();
+    });
+
+    await test.step("Then the result takes its place", async () => {
+      await expectResult(page);
+      await expect(page.getByRole("main").getByRole("status")).toHaveCount(0);
+    });
+  });
+
   test("Scenario: A user who is close to no identity opens their result", async ({
     page,
   }) => {
