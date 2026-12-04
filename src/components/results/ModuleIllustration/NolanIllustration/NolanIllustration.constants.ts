@@ -2,7 +2,7 @@ import type { MessageDescriptor } from "@lingui/core";
 import { msg } from "@lingui/core/macro";
 
 import type { CompassMapPosition } from "@/components/shared/CompassMap/CompassMap.types";
-import { PLACEHOLDER_ORIENTATIONS } from "@/constants/illustration";
+import { PLACEHOLDER_COLORS } from "@/constants/illustration";
 import type { NolanQuadrantKey } from "@/types/results";
 
 // The quadrants in the order the dot visits them, which is also the order
@@ -30,10 +30,10 @@ export const QUADRANT_POSITIONS: Record<NolanQuadrantKey, CompassMapPosition> =
   };
 
 export const ILLUSTRATION_QUADRANTS = {
-  topLeft: { color: PLACEHOLDER_ORIENTATIONS.red.color },
-  topRight: { color: PLACEHOLDER_ORIENTATIONS.blue.color },
-  bottomLeft: { color: PLACEHOLDER_ORIENTATIONS.green.color },
-  bottomRight: { color: PLACEHOLDER_ORIENTATIONS.purple.color },
+  topLeft: { color: PLACEHOLDER_COLORS.red },
+  topRight: { color: PLACEHOLDER_COLORS.blue },
+  bottomLeft: { color: PLACEHOLDER_COLORS.green },
+  bottomRight: { color: PLACEHOLDER_COLORS.purple },
 };
 
 // The name of each quadrant, for the control that sends the dot there.

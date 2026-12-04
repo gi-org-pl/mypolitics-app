@@ -1,4 +1,4 @@
-import { PLACEHOLDER_ORIENTATIONS } from "@/constants/illustration";
+import { PLACEHOLDER_COLORS } from "@/constants/illustration";
 import type { TraitsIllustrationPillShape } from "./TraitsIllustration.types";
 
 // The pills of the illustration: their colour, the width of the line that
@@ -6,25 +6,25 @@ import type { TraitsIllustrationPillShape } from "./TraitsIllustration.types";
 export const TRAIT_PILLS: TraitsIllustrationPillShape[] = [
   {
     id: "first",
-    color: PLACEHOLDER_ORIENTATIONS.purple.color ?? "",
+    color: PLACEHOLDER_COLORS.purple,
     width: "w-14",
     isEarned: true,
   },
   {
     id: "second",
-    color: PLACEHOLDER_ORIENTATIONS.orange.color ?? "",
+    color: PLACEHOLDER_COLORS.orange,
     width: "w-10",
     isEarned: false,
   },
   {
     id: "third",
-    color: PLACEHOLDER_ORIENTATIONS.turquoise.color ?? "",
+    color: PLACEHOLDER_COLORS.turquoise,
     width: "w-16",
     isEarned: true,
   },
   {
     id: "fourth",
-    color: PLACEHOLDER_ORIENTATIONS.blue.color ?? "",
+    color: PLACEHOLDER_COLORS.blue,
     width: "w-12",
     isEarned: false,
   },
