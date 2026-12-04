@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
+import { FADE_IN_CLASS_NAME } from "@/constants/motion";
 import { ArchetypeDescription } from "./ArchetypeDescription";
 
 const MARKUP =
@@ -47,6 +48,16 @@ describe("<ArchetypeDescription />", () => {
 
       expect(screen.getByTestId("archetype-description")).toHaveClass(
         "wrap-anywhere",
+      );
+    });
+  });
+
+  describe("when it appears", () => {
+    it("fades in", () => {
+      render(<ArchetypeDescription text="Opis archetypu." />);
+
+      expect(screen.getByTestId("archetype-description")).toHaveClass(
+        ...FADE_IN_CLASS_NAME.split(" "),
       );
     });
   });

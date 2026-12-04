@@ -11,6 +11,12 @@ import {
   AVATAR_IMAGE_FIT_CLASS_NAMES,
   AVATAR_WITHOUT_PLACEHOLDER_CLASS_NAME,
 } from "@/constants/image";
+import {
+  FILL_CLASS_NAME,
+  FILL_FROM_END_CLASS_NAME,
+  FILL_FROM_START_CLASS_NAME,
+  MOVE_CLASS_NAME,
+} from "@/constants/motion";
 import type { AxisLayout, AxisSideLayout } from "@/types/axis";
 import { getAxisLayout } from "@/utils/axis/getAxisLayout";
 import { isLightColor } from "@/utils/color/isLightColor";
@@ -38,8 +44,10 @@ const getBackgroundClassName = (color?: string): string =>
 const renderFill = (side: AxisSide, entry: AxisSideLayout) => (
   <div
     data-testid={`universal-axis-fill-${side}`}
-    className={`absolute inset-y-0 flex items-center bg-linear-to-r from-black/20 to-black/20 ${
-      side === "start" ? "left-0 justify-start" : "right-0 justify-end"
+    className={`absolute inset-y-0 flex items-center bg-linear-to-r from-black/20 to-black/20 ${FILL_CLASS_NAME} ${
+      side === "start"
+        ? `left-0 justify-start ${FILL_FROM_START_CLASS_NAME}`
+        : `right-0 justify-end ${FILL_FROM_END_CLASS_NAME}`
     } ${getBackgroundClassName(entry.color)}`}
     style={{ ...getColorStyle(entry.color), width: toPercent(entry.width) }}
   >
@@ -56,7 +64,7 @@ const renderFill = (side: AxisSide, entry: AxisSideLayout) => (
 const renderOutsideValue = (side: AxisSide, entry: AxisSideLayout) => (
   <span
     data-testid={`universal-axis-value-${side}`}
-    className={`absolute top-1/2 -translate-y-1/2 ${VALUE_CLASS_NAME} ${getTextClassName(entry.color)} ${
+    className={`absolute top-1/2 -translate-y-1/2 ${MOVE_CLASS_NAME} ${VALUE_CLASS_NAME} ${getTextClassName(entry.color)} ${
       side === "start"
         ? "left-[max(calc(var(--axis-position)+4px),16px)]"
         : "right-[max(calc(var(--axis-position)+4px),16px)]"
@@ -98,14 +106,14 @@ const renderCap = (
 const renderComparison = (
   comparison: NonNullable<AxisLayout["comparison"]>,
 ) => {
-  const imageClassName = `absolute top-[5px] left-[clamp(0px,calc(var(--axis-position)-11px),calc(100%-22px))] size-[22px] rounded-full border border-gi-primary ${getBackgroundClassName(comparison.color)}`;
+  const imageClassName = `absolute top-[5px] left-[clamp(0px,calc(var(--axis-position)-11px),calc(100%-22px))] size-[22px] rounded-full border border-gi-primary ${MOVE_CLASS_NAME} ${getBackgroundClassName(comparison.color)}`;
   const imageStyle = getColorStyle(comparison.color);
 
   return (
     <>
       <div
         data-testid="universal-axis-comparison-line"
-        className="absolute inset-y-0 left-[clamp(10.5px,calc(var(--axis-position)-0.5px),calc(100%-11.5px))] w-px bg-gi-primary"
+        className={`absolute inset-y-0 left-[clamp(10.5px,calc(var(--axis-position)-0.5px),calc(100%-11.5px))] w-px bg-gi-primary ${MOVE_CLASS_NAME}`}
       />
       {comparison.imageUrl ? (
         <Avatar
@@ -210,7 +218,7 @@ export const UniversalAxis = ({
           <div className={`absolute inset-y-0 ${laneClassName}`}>
             <div
               data-testid="universal-axis-marker"
-              className={`absolute inset-y-0 left-[clamp(0px,calc(var(--axis-position)-0.5px),calc(100%-1px))] w-px ${AXIS_LINE_BACKGROUND_CLASS_NAME}`}
+              className={`absolute inset-y-0 left-[clamp(0px,calc(var(--axis-position)-0.5px),calc(100%-1px))] w-px ${MOVE_CLASS_NAME} ${AXIS_LINE_BACKGROUND_CLASS_NAME}`}
               style={getPositionStyle(layout.marker)}
             />
           </div>
@@ -220,7 +228,7 @@ export const UniversalAxis = ({
           <div className={`${trackShapeClassName} border-transparent`}>
             <div
               data-testid="universal-axis-band"
-              className={`absolute inset-y-0 ${HATCH_CLASS_NAME}`}
+              className={`absolute inset-y-0 ${MOVE_CLASS_NAME} ${HATCH_CLASS_NAME}`}
               style={{
                 left: toPercent(layout.comparison.band.from),
                 width: toPercent(

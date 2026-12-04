@@ -6,12 +6,12 @@ import {
   AVATAR_IMAGE_FIT_CLASS_NAMES,
   IMAGE_FIT_CLASS_NAMES,
 } from "@/constants/image";
+import { FADE_IN_CLASS_NAME } from "@/constants/motion";
 import { getSafeColor } from "@/utils/color/getSafeColor";
 import { isLightColor } from "@/utils/color/isLightColor";
 import { toSingleLine } from "@/utils/text/toSingleLine";
 import { getImageKind } from "@/utils/url/getImageKind";
 import { useUrlFailure } from "@/utils/url/useUrlFailure";
-
 import type { TraitPillProps } from "./TraitPill.types";
 import { getPillHolder } from "./utils/getPillHolder";
 import { useTraitDescription } from "./utils/useTraitDescription";
@@ -77,7 +77,7 @@ export const TraitPill = ({
           size="small"
           src={otherOrientation?.imageUrl}
           dataTestId="trait-pill-avatar"
-          className={`-ml-[11px] size-[22px] shrink-0 rounded-full border border-gi-primary bg-gi-ash has-[>img]:bg-gi-primary ${AVATAR_IMAGE_FIT_CLASS_NAMES[getImageKind(otherOrientation?.imageUrl)]}`}
+          className={`-ml-[11px] size-[22px] shrink-0 rounded-full border border-gi-primary bg-gi-ash has-[>img]:bg-gi-primary ${FADE_IN_CLASS_NAME} ${AVATAR_IMAGE_FIT_CLASS_NAMES[getImageKind(otherOrientation?.imageUrl)]}`}
         />
       )}
     </div>

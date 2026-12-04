@@ -1,8 +1,8 @@
 import { fireEvent, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
+import { FADE_IN_CLASS_NAME } from "@/constants/motion";
 import { createOrientation } from "@/utils/vitest/createOrientation";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
-
 import type { RankedEntry } from "../../../RankedRow/RankedRow.types";
 import type { CategoryItem } from "../HorizontalBarChartCategories.types";
 import { HorizontalBarChartCategoryList } from "./HorizontalBarChartCategoryList";
@@ -302,6 +302,21 @@ describe("<HorizontalBarChartCategoryList />", () => {
       expect(
         screen.queryByTestId("universal-axis-comparison-image"),
       ).not.toBeInTheDocument();
+    });
+  });
+
+  describe("when it takes the place of an open category", () => {
+    it("fades in", () => {
+      renderWithI18n(
+        <HorizontalBarChartCategoryList
+          categories={CATEGORIES}
+          onOpen={vi.fn()}
+        />,
+      );
+
+      expect(screen.getByRole("list")).toHaveClass(
+        ...FADE_IN_CLASS_NAME.split(" "),
+      );
     });
   });
 });

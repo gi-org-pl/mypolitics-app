@@ -1,9 +1,9 @@
 import { fireEvent, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { HATCH_LIGHT_CLASS_NAME } from "@/constants/hatch";
+import { FADE_IN_CLASS_NAME } from "@/constants/motion";
 import type { Orientation } from "@/types/orientation";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
-
 import { Traits } from "./Traits";
 
 const proChoice: Orientation = {
@@ -405,6 +405,22 @@ describe("<Traits />", () => {
       );
 
       expect(screen.queryByRole("button")).not.toBeInTheDocument();
+    });
+  });
+
+  describe("when a trait appears in the list", () => {
+    it("fades it in", () => {
+      renderWithI18n(
+        <Traits
+          title="Cechy"
+          traits={traits}
+          earnedIds={["monarchism", "anarchism", "pro-choice"]}
+        />,
+      );
+
+      for (const item of screen.getAllByRole("listitem")) {
+        expect(item).toHaveClass(...FADE_IN_CLASS_NAME.split(" "));
+      }
     });
   });
 });

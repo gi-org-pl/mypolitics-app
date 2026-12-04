@@ -1,8 +1,7 @@
 import { fireEvent, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-
+import { TURN_CLASS_NAME } from "@/constants/motion";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
-
 import type { ArchetypeContent, ArchetypeView } from "../Archetype.types";
 import { ArchetypeFoot } from "./ArchetypeFoot";
 
@@ -159,6 +158,18 @@ describe("<ArchetypeFoot />", () => {
 
       expect(screen.queryByTestId("archetype-foot")).not.toBeInTheDocument();
       expect(screen.queryByRole("button")).not.toBeInTheDocument();
+    });
+  });
+
+  describe("when the ranking opens", () => {
+    it("turns the chevron of its control instead of flipping it", () => {
+      renderFoot({}, "ranking");
+
+      const chevron = getControl("Ranking").querySelector(
+        "img.rotate-180",
+      ) as HTMLElement;
+
+      expect(chevron).toHaveClass("rotate-180", ...TURN_CLASS_NAME.split(" "));
     });
   });
 });

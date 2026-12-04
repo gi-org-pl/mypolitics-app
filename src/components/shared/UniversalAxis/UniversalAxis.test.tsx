@@ -1,3 +1,5 @@
+import { i18n } from "@lingui/core";
+import { I18nProvider } from "@lingui/react";
 import { fireEvent, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
@@ -6,6 +8,12 @@ import {
   AXIS_LINE_BORDER_CLASS_NAME,
 } from "@/constants/axis";
 import { GLYPH_ADDRESS, PORTRAIT_ADDRESS } from "@/constants/image.fixtures";
+import {
+  FILL_CLASS_NAME,
+  FILL_FROM_END_CLASS_NAME,
+  FILL_FROM_START_CLASS_NAME,
+  MOVE_CLASS_NAME,
+} from "@/constants/motion";
 import type { AxisEntry } from "@/types/axis";
 import type { Orientation } from "@/types/orientation";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
@@ -1501,6 +1509,75 @@ describe("<UniversalAxis />", () => {
       expect(screen.getByTestId("universal-axis-cap-start")).not.toHaveClass(
         "[&>img]:object-scale-down",
       );
+    });
+  });
+});
+
+describe("<UniversalAxis /> - motion", () => {
+  const MOVE = MOVE_CLASS_NAME.split(" ");
+  const FILL = FILL_CLASS_NAME.split(" ");
+
+  describe("given a value that changes", () => {
+    it("moves the fill to its new width instead of jumping", () => {
+      const { rerender } = renderWithI18n(<UniversalAxis start={entryA(25)} />);
+
+      rerender(
+        <I18nProvider i18n={i18n}>
+          <UniversalAxis start={entryA(60)} />
+        </I18nProvider>,
+      );
+
+      const fill = screen.getByTestId("universal-axis-fill-start");
+
+      expect(fill).toHaveStyle({ width: "60%" });
+      expect(fill).toHaveClass(...FILL);
+    });
+  });
+
+  describe("given a fill that appears - a result drawn, a masked bar uncovered", () => {
+    it("uncovers each fill from its own end", () => {
+      renderWithI18n(<UniversalAxis start={entryA(69)} end={entryB(31)} />);
+
+      expect(screen.getByTestId("universal-axis-fill-start")).toHaveClass(
+        FILL_FROM_START_CLASS_NAME,
+      );
+      expect(screen.getByTestId("universal-axis-fill-end")).toHaveClass(
+        FILL_FROM_END_CLASS_NAME,
+      );
+    });
+  });
+
+  describe("given a value written after the fill", () => {
+    it("moves with the fill", () => {
+      renderWithI18n(<UniversalAxis start={entryA(5)} />);
+
+      expect(screen.getByTestId("universal-axis-value-start")).toHaveClass(
+        ...MOVE,
+      );
+    });
+  });
+
+  describe("given a comparison", () => {
+    it("moves its line, its image and its band to a new value, and fades them in when they appear", () => {
+      renderWithI18n(
+        <UniversalAxis start={entryA(25)} comparison={friendEntry(77)} />,
+      );
+
+      for (const testId of [
+        "universal-axis-comparison-line",
+        "universal-axis-comparison-image",
+        "universal-axis-band",
+      ]) {
+        expect(screen.getByTestId(testId)).toHaveClass(...MOVE);
+      }
+    });
+  });
+
+  describe("given a marker", () => {
+    it("moves it to a new place", () => {
+      renderWithI18n(<UniversalAxis start={entryA(25)} marker={40} />);
+
+      expect(screen.getByTestId("universal-axis-marker")).toHaveClass(...MOVE);
     });
   });
 });

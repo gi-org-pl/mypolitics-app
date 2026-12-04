@@ -32,7 +32,7 @@ export const ArchetypeView = ({
       {isRanking ? (
         <ArchetypeRanking ranking={content.ranking} comparison={comparison} />
       ) : (
-        <ArchetypeDescription text={description} />
+        <ArchetypeDescription key={openView} text={description} />
       )}
     </>
   );

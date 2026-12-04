@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 
 import infoIcon from "@/assets/icons/info.svg";
 import statisticsIcon from "@/assets/icons/statistics.svg";
+import { AnimatedHeight } from "@/components/shared/AnimatedHeight/AnimatedHeight";
 
 import type { ModuleWrapperProps } from "./ModuleWrapper.types";
 
@@ -38,6 +39,12 @@ const renderAction = (
   </Button>
 );
 
+// The card of a result module: its title and actions over its body. When
+// the body changes its height - a list that unfolds, a view that takes the
+// place of another - the card follows smoothly (`AnimatedHeight`). The box
+// that moves reaches the edges and the foot of the card, so that a part of
+// the body drawn to the edges (a control at the foot) is never cut while it
+// moves.
 export const ModuleWrapper = ({
   title,
   ariaLabel,
@@ -101,7 +108,13 @@ export const ModuleWrapper = ({
           {hasBody && <hr className="-mx-4 -mb-px border-gi-ash" />}
         </>
       )}
-      {hasBody && <div className="min-w-0 wrap-break-word">{children}</div>}
+      {hasBody && (
+        <div data-testid="module-wrapper-body" className="-mx-4 -mb-4">
+          <AnimatedHeight>
+            <div className="min-w-0 px-4 pb-4 wrap-break-word">{children}</div>
+          </AnimatedHeight>
+        </div>
+      )}
     </section>
   );
 };

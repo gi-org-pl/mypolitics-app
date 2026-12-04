@@ -2,7 +2,7 @@ import { useLingui } from "@lingui/react/macro";
 
 import alignLeftIcon from "@/assets/icons/align-left.svg";
 import chevronDownIcon from "@/assets/icons/chevron-down.svg";
-
+import { TURN_CLASS_NAME } from "@/constants/motion";
 import type {
   ArchetypeContent,
   ArchetypeOpenableView,
@@ -53,7 +53,7 @@ export const ArchetypeFoot = ({
           <img
             src={chevronDownIcon}
             alt=""
-            className={isRankingOpen ? "rotate-180" : undefined}
+            className={`${TURN_CLASS_NAME} ${isRankingOpen ? "rotate-180" : ""}`}
           />
         </ArchetypeControl>
       )}

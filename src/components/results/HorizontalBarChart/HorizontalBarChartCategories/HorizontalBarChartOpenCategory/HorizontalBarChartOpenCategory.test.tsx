@@ -1,9 +1,9 @@
 import { fireEvent, screen, within } from "@testing-library/react";
 import { createRef } from "react";
 import { describe, expect, it, vi } from "vitest";
+import { FADE_IN_CLASS_NAME } from "@/constants/motion";
 import { createOrientation } from "@/utils/vitest/createOrientation";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
-
 import type { RankedEntry } from "../../../RankedRow/RankedRow.types";
 import type { CategoryItem } from "../HorizontalBarChartCategories.types";
 import { HorizontalBarChartOpenCategory } from "./HorizontalBarChartOpenCategory";
@@ -167,6 +167,21 @@ describe("<HorizontalBarChartOpenCategory />", () => {
       );
 
       expect(ref.current).toBe(screen.getByRole("button"));
+    });
+  });
+
+  describe("when it takes the place of the list of categories", () => {
+    it("fades in", () => {
+      const { container } = renderWithI18n(
+        <HorizontalBarChartOpenCategory
+          category={CATEGORY}
+          onClose={vi.fn()}
+        />,
+      );
+
+      expect(container.firstElementChild).toHaveClass(
+        ...FADE_IN_CLASS_NAME.split(" "),
+      );
     });
   });
 });

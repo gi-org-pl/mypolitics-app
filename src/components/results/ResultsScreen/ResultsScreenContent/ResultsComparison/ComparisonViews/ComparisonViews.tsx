@@ -1,8 +1,8 @@
 import { useLingui } from "@lingui/react/macro";
 
 import { PillTabs } from "@/components/results/PillTabs/PillTabs";
+import { FADE_IN_CLASS_NAME } from "@/constants/motion";
 import { getTabPanelIdentity } from "@/utils/dom/getTabPanelIdentity";
-
 import {
   COMPARISON_VIEW_CONTENT,
   COMPARISON_VIEW_LABELS,
@@ -48,10 +48,11 @@ export const ComparisonViews = ({
         </>
       )}
       <div
+        key={view}
         role={hasSwitch ? "tabpanel" : undefined}
         id={hasSwitch ? id : undefined}
         aria-labelledby={hasSwitch ? labelledBy : undefined}
-        className="min-w-0"
+        className={`min-w-0 ${FADE_IN_CLASS_NAME}`}
       >
         <View {...taker} comparison={comparison} />
       </div>

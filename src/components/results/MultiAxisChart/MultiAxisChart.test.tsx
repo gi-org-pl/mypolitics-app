@@ -4,10 +4,10 @@ import { fireEvent, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import { AXIS_LINE_BACKGROUND_CLASS_NAME } from "@/constants/axis";
+import { FADE_IN_CLASS_NAME } from "@/constants/motion";
 import type { Orientation } from "@/types/orientation";
 import { createOrientation } from "@/utils/vitest/createOrientation";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
-
 import { MultiAxisChart } from "./MultiAxisChart";
 import type {
   AxisGroup,
@@ -829,6 +829,24 @@ describe("<MultiAxisChart />", () => {
         "w-full",
         "h-[33px]",
         "before:-top-3",
+      );
+    });
+  });
+
+  describe("when a group is opened and closed again", () => {
+    it("fades in the open group, then the list of groups", () => {
+      renderChart();
+
+      fireEvent.click(getOpenControl("Światopogląd"));
+
+      expect(screen.getByTestId("multi-axis-chart-open-group")).toHaveClass(
+        ...FADE_IN_CLASS_NAME.split(" "),
+      );
+
+      fireEvent.click(getCloseControl("Światopogląd"));
+
+      expect(getGroups()[0].closest("ul")).toHaveClass(
+        ...FADE_IN_CLASS_NAME.split(" "),
       );
     });
   });

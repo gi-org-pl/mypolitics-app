@@ -1,8 +1,9 @@
+import { i18n } from "@lingui/core";
+import { I18nProvider } from "@lingui/react";
 import { fireEvent, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-
+import { FADE_IN_CLASS_NAME } from "@/constants/motion";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
-
 import {
   friendComparison,
   moduleTaker,
@@ -142,6 +143,30 @@ describe("<ComparisonViews />", () => {
         [ComparisonView.Results]: ComparisonResults,
         [ComparisonView.Questions]: ComparisonQuestions,
       });
+    });
+  });
+
+  describe("when another view is chosen", () => {
+    it("draws its panel anew, so that it fades in", () => {
+      const { rerender } = renderViews();
+      const results = screen.getByRole("tabpanel", { name: "Wyniki" });
+
+      expect(results).toHaveClass(...FADE_IN_CLASS_NAME.split(" "));
+
+      rerender(
+        <I18nProvider i18n={i18n}>
+          <ComparisonViews
+            {...moduleTaker}
+            comparison={{ ...friendComparison, view: ComparisonView.Questions }}
+            onViewChange={vi.fn()}
+          />
+        </I18nProvider>,
+      );
+
+      const questions = screen.getByRole("tabpanel", { name: "Pytania" });
+
+      expect(questions).not.toBe(results);
+      expect(questions).toHaveClass(...FADE_IN_CLASS_NAME.split(" "));
     });
   });
 });
