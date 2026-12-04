@@ -2,30 +2,15 @@ import {
   NOLAN_PATH_ALL_QUADRANTS,
   NOLAN_PATH_MIN_DONE,
   NOLAN_PATH_MIN_QUADRANTS,
-  NOLAN_PATH_MIN_REACH,
 } from "@/constants/checkpoint";
 import type {
   CheckpointCandidate,
   CheckpointTriggerInput,
-  CompassPoint,
   NolanPathCheckpointCard,
 } from "@/types/checkpoint";
 
 import { getShownCards } from "@/utils/checkpoint/record/getShownCards";
-
-// The route comes out from under the dot: some point of it lies at least the
-// minimum reach away from the last one, where the dot stands.
-const isRouteVisible = (trail: readonly CompassPoint[]): boolean => {
-  const current = trail.at(-1);
-
-  return (
-    current !== undefined &&
-    trail.some(
-      ({ x, y }) =>
-        Math.hypot(x - current.x, y - current.y) >= NOLAN_PATH_MIN_REACH,
-    )
-  );
-};
+import { isNolanRouteVisible } from "./isNolanRouteVisible";
 
 // The Nolan path card: the quiz has a compass, the taker's trail visited at
 // least 2 quadrants, and 10 questions are done. It has two versions and each
@@ -68,7 +53,7 @@ export const getNolanPathCandidate = ({
   );
   const trail = compass.trail.slice(Math.max(resumeAt, 0));
 
-  if (!isRouteVisible(trail)) return undefined;
+  if (!isNolanRouteVisible(trail)) return undefined;
 
   return {
     type: "nolan-path",
