@@ -1,7 +1,9 @@
 import {
   SHARE_IMAGE_COLORS,
+  SHARE_IMAGE_DESCRIPTION_MAX_LINES,
   SHARE_IMAGE_FONT_FAMILIES,
   SHARE_IMAGE_HEIGHT,
+  SHARE_IMAGE_NAME_MAX_LINES,
   SHARE_IMAGE_WIDTH,
 } from "@/constants/share";
 import type { QuizShareImageProps } from "./QuizShareImage.types";
@@ -36,10 +38,12 @@ export const QuizShareImage = ({
     <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
       <div
         style={{
+          display: "block",
           fontSize: 64,
           fontWeight: 700,
           lineHeight: 1.1,
           color: SHARE_IMAGE_COLORS.darkTeal,
+          lineClamp: SHARE_IMAGE_NAME_MAX_LINES,
         }}
       >
         {name}
@@ -49,8 +53,10 @@ export const QuizShareImage = ({
           fontSize: 30,
           fontWeight: 400,
           lineHeight: 1.35,
+          display: "block",
           color: SHARE_IMAGE_COLORS.darkBlue,
           maxWidth: 1000,
+          lineClamp: SHARE_IMAGE_DESCRIPTION_MAX_LINES,
         }}
       >
         {description}

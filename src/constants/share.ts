@@ -7,6 +7,12 @@ export const SHARE_IMAGE_WIDTH = 1200;
 export const SHARE_IMAGE_HEIGHT = 630;
 export const SHARE_IMAGE_TYPE = "image/png";
 
+// The most lines the name and the description of a quiz take in its share
+// image: a longer text ends with an ellipsis instead of leaving the frame,
+// which does not grow or scroll.
+export const SHARE_IMAGE_NAME_MAX_LINES = 2;
+export const SHARE_IMAGE_DESCRIPTION_MAX_LINES = 3;
+
 // The myPolitics brand colours the image uses (`--color-mp-*` of
 // `src/index.css`): the image is drawn outside the browser, so it cannot read
 // the CSS tokens.
