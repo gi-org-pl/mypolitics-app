@@ -2,9 +2,10 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { createRoutesStub } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { SITE_NAME } from "./constants/document";
+import { FONT_PRELOAD_LINKS } from "./constants/fonts";
 import { PATHS } from "./constants/paths";
 import { VIEW_VISIT_STORAGE_KEY_PREFIX } from "./constants/storage";
-import App, { HydrateFallback, Layout } from "./root";
+import App, { HydrateFallback, Layout, links } from "./root";
 
 // The session is not what these tests are about: a client that never answers
 // keeps it unknown, so no update arrives after a test has finished.
@@ -254,5 +255,11 @@ describe("root HydrateFallback", () => {
     it("renders nothing", () => {
       expect(HydrateFallback()).toBeNull();
     });
+  });
+});
+
+describe("links of the root route", () => {
+  it("preloads the fonts of the first screen", () => {
+    expect(links()).toEqual(FONT_PRELOAD_LINKS);
   });
 });

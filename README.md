@@ -140,6 +140,10 @@ This project uses Vite and React Router for building and serving the application
 
 Build the project with `yarn build` and preview the production build locally with `yarn preview`.
 
+The build checks the budget of JavaScript a page loads before it can run (#295): after the build, `buildEnd` in `react-router.config.ts` measures the scripts named by the built pages of `BUDGET_PAGES`, compressed with gzip, prints the numbers, and fails the build when a page goes over `INITIAL_SCRIPT_BUDGET_BYTES` (`src/constants/budget.ts`).
+
+The fonts (Roboto and Poppins) are served by the app from `@fontsource/roboto` and `@fontsource/poppins`, imported in `src/index.css`; no page requests Google Fonts. Raster pictures of the home page are WebP.
+
 ## Dev site
 
 `main` is published to <https://dev.mypolitics.pl> with GitHub Pages by `.github/workflows/deploy-dev.yml`. It is the place to test the app while `mypolitics.pl` still serves the old product. It is not for search engines: the published copy carries a `robots.txt` that disallows everything.

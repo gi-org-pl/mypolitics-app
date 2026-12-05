@@ -19,11 +19,15 @@ import { Footer } from "./components/shared/Footer/Footer";
 import { Header } from "./components/shared/Header/Header";
 import { DEFAULT_LANGUAGE } from "./constants/common";
 import { SHARE_IMAGE, SITE_NAME } from "./constants/document";
+import { FONT_PRELOAD_LINKS } from "./constants/fonts";
 
 import "./index.css";
 
 i18n.load({ en: enMessages, pl: plMessages });
 i18n.activate(DEFAULT_LANGUAGE);
+
+// The fonts of the first screen, fetched at once (`FONT_PRELOAD_LINKS`).
+export const links = () => FONT_PRELOAD_LINKS;
 
 /**
  * The HTML document. React Router renders this export around the app and

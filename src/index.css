@@ -1,4 +1,19 @@
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Roboto:wght@300;400;500;600;700;900&display=swap");
+/* The fonts are served by the app itself, not by Google Fonts: no request
+   leaves the site on pages where people answer political questions, and the
+   font files are found with the stylesheet instead of three round trips
+   later. Only the weights the design uses. Each weight comes in subsets with
+   their `unicode-range`, and the browser downloads only the subsets whose
+   letters a page uses: Latin, and Latin Extended for the Polish letters.
+   Every face shows the fallback font until it arrives
+   (`font-display: swap`). */
+@import "@fontsource/roboto/300.css";
+@import "@fontsource/roboto/400.css";
+@import "@fontsource/roboto/500.css";
+@import "@fontsource/roboto/600.css";
+@import "@fontsource/roboto/700.css";
+@import "@fontsource/roboto/900.css";
+@import "@fontsource/poppins/400.css";
+@import "@fontsource/poppins/700.css";
 @import "@gi-org-pl/athena/athena.css";
 
 :root {
