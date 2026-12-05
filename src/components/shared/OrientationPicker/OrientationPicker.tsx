@@ -9,6 +9,7 @@ import { BUTTON_ICON_MASK_CLASS_NAME } from "@/constants/icon";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 
 import type { OrientationPickerProps } from "./OrientationPicker.types";
+import { PickerChipIcon } from "./PickerFilter/PickerChipIcon/PickerChipIcon";
 import { PickerFilter } from "./PickerFilter/PickerFilter";
 import { PickerRow } from "./PickerRow/PickerRow";
 import { usePickerState } from "./utils/usePickerState";
@@ -16,7 +17,8 @@ import { usePickerState } from "./utils/usePickerState";
 // Picking orientations for one place - an answer, an axis end, a module -
 // from a searchable list grouped by kind. Several are ticked and confirmed
 // with "Gotowe (n)"; on a regular axis end one is picked with a click, which
-// closes. A popover on a computer, a bottom sheet on a phone.
+// closes. A 360 px popover on a computer, a bottom sheet with a grab bar on
+// a phone.
 export const OrientationPicker = ({
   heading,
   targetName,
@@ -35,8 +37,14 @@ export const OrientationPicker = ({
     <section
       aria-label={`${heading} ${targetName}`}
       data-testid="orientation-picker"
-      className={`flex w-full flex-col gap-3 bg-white p-4 ${variant === "sheet" ? "rounded-t-3xl" : "rounded-3xl border border-gi-light-gray-dark shadow-lg"}`}
+      className={`flex flex-col gap-3 bg-white p-4 ${variant === "sheet" ? "w-full rounded-t-3xl" : "w-full max-w-90 rounded-3xl border border-gi-light-gray-dark shadow-lg"}`}
     >
+      {variant === "sheet" && (
+        <span
+          aria-hidden
+          className="mx-auto -mt-1 h-1 w-10 rounded-full bg-gi-light-gray-dark"
+        />
+      )}
       <header className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 flex-col">
           <span className="text-sm leading-5 text-gi-dark-gray">{heading}</span>
@@ -74,7 +82,8 @@ export const OrientationPicker = ({
             aria-label={group.label}
             className="flex flex-col"
           >
-            <span className="px-2 py-1 text-sm leading-5 font-bold text-gi-dark-gray">
+            <span className="flex items-center gap-2 px-2 py-1 text-sm leading-5 font-bold text-gi-dark-gray">
+              {group.iconUrl && <PickerChipIcon iconUrl={group.iconUrl} />}
               {group.label}
             </span>
             {group.orientations.map((orientation) => (

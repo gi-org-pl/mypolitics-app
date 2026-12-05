@@ -3,7 +3,7 @@ import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 
 import type { PickerChipIconProps } from "./PickerChipIcon.types";
 
-// The kind's icon in a filter chip, in the chip's text colour.
+// The kind's icon in a filter chip or a group heading, in the text colour.
 export const PickerChipIcon = ({ iconUrl }: PickerChipIconProps) => (
   <span
     aria-hidden

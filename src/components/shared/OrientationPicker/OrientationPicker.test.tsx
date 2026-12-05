@@ -17,6 +17,7 @@ const GROUPS = [
   {
     id: "pole",
     label: "Bieguny",
+    iconUrl: "pole.svg",
     orientations: [
       { id: "c", name: "Miasto pieszych", color: "#3E9B5B" },
       { id: "d", name: "Miasto kierowców", color: "#5C6BC0" },
@@ -51,7 +52,11 @@ describe("<OrientationPicker />", () => {
         screen.getByRole("region", { name: "Dodaj do Zgadzam się" }),
       ).toBeTruthy();
       expect(screen.getAllByRole("checkbox")).toHaveLength(4);
-      expect(screen.getByRole("group", { name: "Bieguny" })).toBeTruthy();
+      expect(
+        screen
+          .getByRole("group", { name: "Bieguny" })
+          .querySelector("[aria-hidden]"),
+      ).toBeTruthy();
     });
   });
 
