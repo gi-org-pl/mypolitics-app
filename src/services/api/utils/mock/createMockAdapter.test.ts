@@ -73,7 +73,11 @@ describe("createMockAdapter", () => {
       expect(status).toBe(200);
       expect(readProject(data, MOCK_IDS.project)).toEqual({
         status: SurveyLoadStatus.Ready,
-        project: { id: MOCK_IDS.project, latestSurveyId: MOCK_IDS.survey },
+        project: {
+          id: MOCK_IDS.project,
+          latestSurveyId: MOCK_IDS.survey,
+          totalSolvedSurveys: 0,
+        },
       });
       expect(realAdapter).not.toHaveBeenCalled();
     });

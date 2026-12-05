@@ -10,7 +10,7 @@ import { getProjectId } from "@/utils/survey/getProjectId";
 import { isQuizMigrated } from "@/utils/survey/isQuizMigrated";
 import { useSurvey } from "@/utils/survey/useSurvey";
 
-// The name and description of the quiz, and its canonical address.
+// The quiz's title and description, and its one canonical address.
 export const meta = ({ params, matches }: MetaArgs) =>
   getQuizPageMeta(params.quizSlug, matches);
 

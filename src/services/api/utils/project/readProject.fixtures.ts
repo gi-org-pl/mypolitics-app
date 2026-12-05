@@ -1,7 +1,8 @@
 // Three projects as sent by GET https://api.mypolitics.pl/api/v1/project/{projectId}
-// on 2026-10-10, cut down to the two fields that are read. Left out: `name`,
-// `createdAt`, `totalSolvedSurveys`, `surveys` (the versions of the quiz),
-// `defaultLanguage` and `supportedLanguages`.
+// on 2026-10-10, cut down to the two fields every project has. Left out:
+// `name`, `createdAt`, `totalSolvedSurveys` (read, and tested on its own),
+// `surveys` (the versions of the quiz), `defaultLanguage` and
+// `supportedLanguages`.
 
 // The identity quiz of myPolitics: one survey, which is the latest.
 export const identityQuizProject = {

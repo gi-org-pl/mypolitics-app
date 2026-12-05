@@ -37,6 +37,10 @@ msgstr "This is a 404 error <0>made to the best of our abilities</0>!"
 msgid "Usunie się też z:"
 msgstr "It is also removed from:"
 
+#: src/components/quiz/QuizLearnSection/utils/useLearnRowCopy.ts
+msgid "Wymieńcie się identyfikatorami wyników i zobaczcie, gdzie się różnicie."
+msgstr "Swap the identifiers of your results and see where you differ."
+
 #: src/components/survey/SurveyCheckpoint/SurveyCheckpoint.tsx
 msgid "Dalej"
 msgstr "Continue"
@@ -48,6 +52,14 @@ msgstr "Start"
 #: src/components/quiz/QuizCard/QuizCardHeader/QuizCardPlayButton/QuizCardPlayButton.tsx
 msgid "Rozpocznij quiz"
 msgstr "Start the quiz"
+
+#: src/components/quiz/QuizLearnComparison/QuizLearnComparison.tsx
+msgid "Ty i dwoje znajomych zbliżacie się na dwóch osiach, a potem widać, w ilu procentach się zgadzacie."
+msgstr "You and two friends move closer on two axes, and then it shows how much you agree, in percent."
+
+#: src/components/quiz/QuizLearnSection/utils/useLearnRowCopy.ts
+msgid "Porównasz się ze znajomymi."
+msgstr "You will compare yourself with friends."
 
 #: src/components/account/SignInPanel/SignInPanelError/SignInPanelError.tsx
 msgid "Coś poszło nie tak"
@@ -78,6 +90,10 @@ msgctxt "survey question: explanation trigger phrase"
 msgid "to"
 msgstr "is"
 
+#: src/components/quiz/QuizExampleResults/QuizExampleChips/QuizExampleChip/QuizExampleChip.tsx
+msgid "Przykład {number}"
+msgstr "Example {number}"
+
 #: src/components/results/Archetype/ArchetypeFoot/ArchetypeFoot.tsx
 #: src/constants/glossary.ts
 msgid "Ranking"
@@ -95,6 +111,10 @@ msgstr "+4,000,000 people"
 msgid "porównanie z {name}: {value}%"
 msgstr "compared with {name}: {value}%"
 
+#: src/components/quiz/QuizHowItWorks/QuizHowItWorks.tsx
+msgid "Jak to działa"
+msgstr "How it works"
+
 #: src/components/shared/GlossaryButton/GlossaryButton.tsx
 #: src/components/shared/GlossaryDrawer/GlossaryDrawer.tsx
 msgid "Słowniczek"
@@ -104,6 +124,10 @@ msgstr "Glossary"
 #: src/constants/auth.ts
 msgid "X"
 msgstr "X"
+
+#: src/components/quiz/QuizExampleResults/QuizExampleChips/QuizExampleChips.tsx
+msgid "Przykładowe wyniki"
+msgstr "Example results"
 
 #: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.tsx
 msgid "Cele przetwarzania Twoich danych"
@@ -120,6 +144,10 @@ msgstr "Show the short description"
 #: src/components/account/SignInPanel/SignInPanel.tsx
 msgid "Zaloguj się przez {ownerName}"
 msgstr "Sign in with {ownerName}"
+
+#: src/components/quiz/QuizLearnSection/utils/useLearnRowCopy.ts
+msgid "Zobaczysz, gdzie stoisz na mapie poglądów."
+msgstr "You will see where you stand on the map of views."
 
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-position-puzzle-ask"
@@ -167,6 +195,10 @@ msgstr "Compass"
 msgctxt "checkpoint-axis-puzzle-ask"
 msgid "Która strona tej osi jest Ci bliższa? Wybierz jedną!"
 msgstr "Which side of this axis is closer to you? Pick one!"
+
+#: src/components/quiz/QuizLearnSection/utils/useLearnRowCopy.ts
+msgid "Poznasz tożsamość, która najlepiej Cię opisuje."
+msgstr "You will meet the identity that describes you best."
 
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts
 msgid "Kobieta"
@@ -315,6 +347,10 @@ msgstr "With this error we open the eyes of the doubters! We say: this is our er
 msgid "Wyślij i zobacz wyniki"
 msgstr "Send and see results"
 
+#: src/components/quiz/QuizLearnSection/utils/useLearnRowCopy.ts
+msgid "Jedna z {identityCount} tożsamości, z opisem i dopasowaniem w procentach."
+msgstr "One of {identityCount} identities, with a description and a match in percent."
+
 #: src/constants/home.ts
 msgid "<0>Stoik, hedonista czy pragmatyk?</0> Odkryj nurt filozoficzny, który najlepiej opisuje Twoje podejście do życia."
 msgstr "<0>Stoic, hedonist or pragmatist?</0> Discover the school of philosophy that best describes your approach to life."
@@ -349,9 +385,17 @@ msgstr "{value}% confidence"
 msgid "Pasek dzieli się między dwa bieguny osi: im bliżej Ci do jednego, tym większa jego część."
 msgstr "The bar splits between the two poles of the axis: the closer you are to one, the larger its part."
 
+#: src/components/quiz/QuizLearnSection/QuizLearnSection.tsx
+msgid "Co się o sobie dowiesz"
+msgstr "What you will learn about yourself"
+
 #: src/components/results/HorizontalBarChart/HorizontalBarChartCategories/HorizontalBarChartCategoryList/HorizontalBarChartCategoryList.tsx
 msgid "Pokaż kategorię: {name}"
 msgstr "Show category: {name}"
+
+#: src/components/quiz/QuizLandingBand/utils/useQuizFacts.ts
+msgid "{count}+ rozwiązań"
+msgstr "{count}+ completions"
 
 #: src/constants/llms.ts
 msgid "Adres e-mail w sprawach serwisu i danych osobowych."
@@ -478,10 +522,15 @@ msgstr "Village"
 msgid "Jakie miałbyś poglądy tysiące lat temu?"
 msgstr "What would your views have been thousands of years ago?"
 
+#: src/components/quiz/QuizHowItWorks/QuizHowItWorks.tsx
+msgid "Dostajesz wynik"
+msgstr "You get a result"
+
 #: src/components/editor/WeightMenu/WeightMenu.tsx
 msgid "Waga odpowiedzi: ×{shown}"
 msgstr "Answer weight: ×{shown}"
 
+#: src/components/quiz/QuizExampleResults/QuizExamplePoster/QuizExamplePosterFold/QuizExamplePosterFold.tsx
 #: src/components/results/HorizontalBarChart/HorizontalBarChartFlatList/HorizontalBarChartFlatList.tsx
 msgid "Pokaż mniej"
 msgstr "Show less"
@@ -511,6 +560,10 @@ msgstr "See also:"
 #: src/components/shared/Header/Header.tsx
 msgid "Otwórz menu nawigacji"
 msgstr "Open navigation menu"
+
+#: src/components/quiz/QuizLearnSection/utils/useLearnRowCopy.ts
+msgid "Zobaczysz, co jest Ci najbliższe, i jak daleko do reszty."
+msgstr "You will see what is closest to you, and how far the rest is."
 
 #: src/components/quiz/QuizLanding/QuizLandingLoadError/QuizLandingLoadError.tsx
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireLoadError/SurveyQuestionnaireLoadError.tsx
@@ -559,6 +612,10 @@ msgstr "City of 50,000 to 200,000 residents"
 #: src/components/results/NolanChart/ContributionsDialog/CategoryStops/CategoryStops.tsx
 msgid "{minor}: prawie bez wpływu."
 msgstr "{minor}: hardly any effect."
+
+#: src/components/quiz/QuizExampleResults/QuizExampleResults.tsx
+msgid "Tak może wyglądać Twój wynik"
+msgstr "This is what your result can look like"
 
 #: src/constants/glossary.ts
 msgid "Pokazuje możliwy wynik quizu z najwyższym procentem dopasowania, z jego obrazkiem i opisem. Procent to punkty zdobyte w odpowiedziach podzielone przez najwięcej punktów, jakie ten wynik mógł zdobyć w quizie. Poniżej 50% nagłówek nie mówi o dopasowaniu, chyba że autor quizu zdecydował inaczej."
@@ -618,6 +675,10 @@ msgstr "At this stage of the quiz the closest to you is {position}."
 msgid "Nowa"
 msgstr "New"
 
+#: src/components/quiz/QuizIdentityGallery/QuizIdentityGallery.tsx
+msgid "Tożsamości quizu"
+msgstr "The quiz's identities"
+
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-axis-closeness-double"
 msgid "Tego już jesteśmy pewni"
@@ -638,6 +699,7 @@ msgstr "Try again"
 msgid "Ustawienia cookies"
 msgstr "Cookie settings"
 
+#: src/components/quiz/QuizLearnComparison/QuizLearnComparison.tsx
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/AgreementBar/AgreementBar.tsx
 #: src/constants/comparison.ts
 msgid "Zgodność"
@@ -873,9 +935,14 @@ msgstr "We are for, and even against"
 msgid "Orientacja seksualna"
 msgstr "Sexual orientation"
 
+#: src/components/quiz/QuizLearnSection/QuizLearnRow/QuizLearnRowIllustration/QuizLearnRowIllustration.tsx
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/utils/hooks/useResultsComparison.ts
 msgid "Znajomy"
 msgstr "Friend"
+
+#: src/components/quiz/QuizLearnIdentity/QuizLearnIdentity.tsx
+msgid "Kawałki w kolorach quizu składają się w awatar tożsamości, a pod nim pojawia się jej nazwa i dopasowanie."
+msgstr "Pieces in the quiz's colours come together into an identity's avatar, and its name and match appear under it."
 
 #: src/components/results/NolanChart/ContributionsDialog/TopAnswersGroup/TopAnswerCard/TopAnswerCard.tsx
 msgid "{direction} o {amount}"
@@ -917,6 +984,10 @@ msgstr "See a sample quiz"
 #: src/constants/quiz-draft.ts
 msgid "Inne"
 msgstr "Other"
+
+#: src/components/quiz/QuizExampleResults/QuizExamplePoster/QuizExamplePosterFold/QuizExamplePosterFold.tsx
+msgid "Pokaż cały wynik"
+msgstr "Show the whole result"
 
 #: src/constants/glossary.ts
 msgid "Lista możliwych wyników quizu od najlepiej do najsłabiej dopasowanego. Przy każdym jest procent: punkty zdobyte w odpowiedziach podzielone przez najwięcej punktów, jakie ten wynik mógł zdobyć w quizie. Gdy lista jest podzielona na kategorie pytań, procenty w każdej liczą się tylko z jej pytań."
@@ -1218,6 +1289,10 @@ msgstr "No answer affects the result"
 msgid "+20K osób"
 msgstr "+20K people"
 
+#: src/components/quiz/QuizHowItWorks/QuizHowItWorks.tsx
+msgid "Od razu, bez rejestracji."
+msgstr "Right away, without signing up."
+
 #: src/components/legal/LegalSummary/LegalSummary.tsx
 msgid "To skrót najważniejszych informacji. Wiążąca jest pełna treść dokumentu poniżej."
 msgstr "This is a short version of the key information. The full document below is the binding one."
@@ -1233,6 +1308,10 @@ msgstr "{title}:"
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts
 msgid "Wolę nie podawać"
 msgstr "I prefer not to say"
+
+#: src/components/quiz/QuizHowItWorks/QuizHowItWorks.tsx
+msgid "Porównujesz się"
+msgstr "You compare yourself"
 
 #: src/constants/llms.ts
 msgid "Jawny opis algorytmu, który dopasowuje odpowiedzi do poglądów."
@@ -1446,6 +1525,10 @@ msgstr "This is not a result identifier."
 msgid "Wszystkie"
 msgstr "All"
 
+#: src/components/quiz/QuizClosingBand/QuizClosingBand.tsx
+msgid "Sprawdź, gdzie jesteś"
+msgstr "See where you stand"
+
 #: src/components/shared/Header/Header.tsx
 msgid "Zamknij menu nawigacji"
 msgstr "Close navigation menu"
@@ -1464,6 +1547,10 @@ msgstr "Now {0}×"
 #: src/constants/glossary.ts
 msgid "Waga odpowiedzi"
 msgstr "Answer weight"
+
+#: src/components/quiz/QuizSimilarQuizzes/QuizSimilarQuizzes.tsx
+msgid "Podobne quizy"
+msgstr "Similar quizzes"
 
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-position-puzzle-ask"
@@ -1631,6 +1718,10 @@ msgstr "Nothing matches the search."
 msgid "Regulamin"
 msgstr "Terms"
 
+#: src/components/quiz/QuizHowItWorks/QuizHowItWorks.tsx
+msgid "Odpowiadasz"
+msgstr "You answer"
+
 #: src/components/legal/LegalDocument/LegalDocumentHistory/LegalDocumentHistoryEntry/LegalDocumentHistoryEntry.tsx
 msgid "Wersja {version} z {day}"
 msgstr "Version {version} of {day}"
@@ -1674,11 +1765,16 @@ msgstr "A group of questions, e.g. Transport. The importance multiplies the poin
 msgid "Quiz może mieć kilka wersji językowych. Główny język jest wersją, z której tłumaczysz."
 msgstr "A quiz can have several language versions. The main language is the version you translate from."
 
+#: src/components/quiz/QuizHowItWorks/QuizHowItWorks.tsx
+msgid "Na tezy, w swoim tempie."
+msgstr "To statements, at your own pace."
+
 #: src/components/results/ResultsScreen/ResultsScreenNotice/ResultsScreenNotice.constants.ts
 msgid "Wynik nie jest jeszcze gotowy"
 msgstr "The result is not ready yet"
 
 #: src/constants/home.ts
+#: src/constants/quiz-landing.ts
 msgid "Eurowyborczy 2024"
 msgstr "European Elections 2024"
 
@@ -1719,6 +1815,10 @@ msgstr "Disagreement"
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/FriendForm/FriendFormNotice/FriendFormNotice.constants.ts
 msgid "Wymień się identyfikatorami wyników ze znajomym, aby porównać wzajemnie swoje odpowiedzi."
 msgstr "Swap result identifiers with a friend to compare your answers."
+
+#: src/components/quiz/QuizHowItWorks/QuizHowItWorks.tsx
+msgid "Ze znajomymi, kiedy chcesz."
+msgstr "With friends, whenever you want."
 
 #: src/components/results/Archetype/ArchetypeFoot/ArchetypeFoot.tsx
 msgid "Pełny opis"
@@ -1796,6 +1896,10 @@ msgstr "Deliberating at the round table"
 msgctxt "checkpoint-axis-closeness-single"
 msgid "Skala „{orientation}”: jak dotąd wysoki wynik."
 msgstr "The “{orientation}” scale: a high score so far."
+
+#: src/components/quiz/QuizIdentityGallery/QuizIdentityGalleryButtons/QuizIdentityGalleryButtons.tsx
+msgid "Poprzednie tożsamości"
+msgstr "Previous identities"
 
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-position-puzzle-hit"
@@ -2050,15 +2154,27 @@ msgstr "Poles"
 msgid "Podgląd wyników quizu myPolitics"
 msgstr "Preview of the myPolitics quiz results"
 
+#: src/components/quiz/QuizLearnSection/QuizLearnRow/QuizLearnRowIllustration/QuizLearnRowIllustration.tsx
+msgid "Centrum"
+msgstr "Centre"
+
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-stats-against"
 msgid "Pod prąd"
 msgstr "Against the current"
 
+#: src/components/quiz/QuizExampleResults/QuizExampleResults.tsx
+msgid "Przykładowy wynik {number} z {count}"
+msgstr "Example result {number} of {count}"
+
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-axis-puzzle-ask"
 msgid "Jak myślisz?"
 msgstr "What do you think?"
+
+#: src/components/quiz/QuizLearnMap/QuizLearnMap.tsx
+msgid "Odpowiedzi przesuwają kropkę po mapie poglądów, aż stanie blisko środka mapy."
+msgstr "Answers move the dot across the map of views until it settles near the middle of the map."
 
 #: src/components/quiz/QuizLanding/QuizLandingLoadError/QuizLandingLoadError.tsx
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireLoadError/SurveyQuestionnaireLoadError.tsx
@@ -2154,6 +2270,14 @@ msgstr "Idea"
 msgid "albo przeciągnij tutaj"
 msgstr "or drag it here"
 
+#: src/components/quiz/QuizLearnSection/utils/useLearnRowCopy.ts
+msgid "Dwie osie - gospodarka i światopogląd - i Twoje miejsce między nimi."
+msgstr "Two axes - the economy and worldview - and your place between them."
+
+#: src/components/quiz/QuizLandingBand/utils/useQuizFacts.ts
+msgid "ok. {time} min"
+msgstr "about {time} min"
+
 #: src/components/survey/SurveyCheckpointAxisPuzzle/utils/useAxisPuzzleDescription.ts
 msgid "„{start}” i „{end}”: wynik ukryty"
 msgstr "“{start}” and “{end}”: the reading is hidden"
@@ -2200,6 +2324,7 @@ msgid "Ten plik ma {megabytes} MB. Wybierz mniejszy."
 msgstr "This file is {megabytes} MB. Choose a smaller one."
 
 #: src/constants/home.ts
+#: src/constants/quiz-landing.ts
 msgid "Warszawski Radar Wyborczy"
 msgstr "Warsaw Election Radar"
 
@@ -2253,7 +2378,9 @@ msgstr "Single axis"
 msgid "{0}. {1}: {2}."
 msgstr "{0}. {1}: {2}."
 
+#: src/components/quiz/QuizLandingBand/QuizLandingBandTitle/QuizLandingBandTitle.test.tsx
 #: src/constants/home.ts
+#: src/constants/quiz-landing.ts
 msgid "Wyborczy 2023"
 msgstr "Elections 2023"
 
@@ -2277,6 +2404,10 @@ msgstr "You are in a small group"
 #: src/components/results/ModuleIllustration/HorizontalBarIllustration/HorizontalBarIllustration.tsx
 msgid "Ranking: paski od najbliższej do najdalszej orientacji."
 msgstr "A ranking: bars from the closest orientation to the farthest."
+
+#: src/components/quiz/QuizIdentityGallery/QuizIdentityGallery.tsx
+msgid "Kim możesz być"
+msgstr "Who you can be"
 
 #: src/components/survey/SurveyResultsCalculation/SurveyResultsCalculationActions/SurveyResultsCalculationActions.tsx
 msgid "Pobierz"
@@ -2354,6 +2485,10 @@ msgstr "Top right quadrant"
 msgctxt "checkpoint-halfway"
 msgid "To już prawie koniec, pozostałe pytania zajmą ok. {minutes} min."
 msgstr "Almost done, the remaining questions will take about {minutes} min."
+
+#: src/components/quiz/QuizLearnSection/utils/useLearnRowCopy.ts
+msgid "Pełny ranking, od najbliższego do najdalszego, w procentach."
+msgstr "The full ranking, from the closest to the farthest, in percent."
 
 #: src/constants/home.ts
 msgid "10 min"
@@ -2472,10 +2607,18 @@ msgstr "Formatting"
 msgid "Za"
 msgstr "For"
 
+#: src/components/quiz/QuizLandingBand/utils/useQuizFacts.ts
+msgid "{questionCount, plural, one {# pytanie} few {# pytania} many {# pytań} other {# pytania}}"
+msgstr "{questionCount, plural, one {# question} other {# questions}}"
+
 #: src/components/shared/Header/HeaderAccount/HeaderAccountMenu/HeaderAccountMenu.tsx
 #: src/components/shared/Header/HeaderAccount/HeaderAccountPhone/HeaderAccountPhone.tsx
 msgid "Nie udało się wylogować. Spróbuj jeszcze raz."
 msgstr "Signing out did not work. Please try again."
+
+#: src/components/quiz/QuizIdentityGallery/QuizIdentityGalleryButtons/QuizIdentityGalleryButtons.tsx
+msgid "Następne tożsamości"
+msgstr "Next identities"
 
 #: src/components/results/HorizontalBarChart/HorizontalBarChartCategories/HorizontalBarChartCategoryHeading/HorizontalBarChartCategoryHeading.tsx
 #: src/components/results/NolanChart/utils/useNolanTitle.ts

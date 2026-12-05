@@ -1,8 +1,15 @@
 import { expect, test } from "@playwright/test";
 
+import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
 import { openPage } from "../layout/openPage";
+import {
+  resultSectionsFixture,
+  resultSurveyFixture,
+} from "../results/result.fixture";
 import { mockSurveyApi } from "../survey/mockSurveyApi";
-import { QUIZ_NAME } from "../survey/survey.fixture";
+import { QUIZ_NAME, surveyFixture } from "../survey/survey.fixture";
+
+startWithDecidedConsent();
 
 const LANDING_PATH = "/quizzes/mypolitics";
 const SURVEY_PATH = "/surveys/mypolitics";
@@ -23,17 +30,38 @@ test.describe("Feature: The landing page of a quiz", () => {
       await openPage(page, LANDING_PATH);
     });
 
-    await test.step("Then they see the name of the quiz and a link to its questionnaire", async () => {
+    await test.step("Then they see the name of the quiz, its facts and a link to its questionnaire", async () => {
       await expect(
         page.getByRole("heading", { level: 1, name: QUIZ_NAME }),
       ).toBeVisible();
+      // The fixture has four questions and takes a minute; its project sends
+      // no count of takers, so that chip is left out.
+      await expect(
+        page.getByRole("main").getByRole("list").first().getByRole("listitem"),
+      ).toHaveText(["4 pytania", "ok. 1 min"]);
+      // The e2e build has the mocks on, so the mocked quizzes of the home
+      // page are known and three of them are offered as similar quizzes.
+      await expect(
+        page
+          .locator("section")
+          .filter({
+            has: page.getByRole("heading", { level: 2, name: "Podobne quizy" }),
+          })
+          .getByRole("article"),
+      ).toHaveCount(3);
+      // Under the example result and in the closing band.
       await expect(
         page.getByRole("link", { name: "Rozwiąż quiz" }),
-      ).toHaveAttribute("href", SURVEY_PATH);
+      ).toHaveCount(2);
+      for (const link of await page
+        .getByRole("link", { name: "Rozwiąż quiz" })
+        .all()) {
+        await expect(link).toHaveAttribute("href", SURVEY_PATH);
+      }
     });
 
     await test.step('When they press "Rozwiąż quiz"', async () => {
-      await page.getByRole("link", { name: "Rozwiąż quiz" }).click();
+      await page.getByRole("link", { name: "Rozwiąż quiz" }).first().click();
     });
 
     await test.step("Then the questionnaire of the quiz opens", async () => {
@@ -83,5 +111,290 @@ test.describe("Feature: The landing page of a quiz", () => {
         await expect(page).toHaveURL(path);
       });
     }
+  });
+
+  test("Scenario: A visitor switches between the example results", async ({
+    page,
+  }) => {
+    const examples = page.getByRole("group", { name: "Przykładowe wyniki" });
+
+    await test.step("Given the landing page of an identity quiz", async () => {
+      await mockSurveyApi(page, resultSurveyFixture, resultSectionsFixture);
+      await openPage(page, LANDING_PATH);
+    });
+
+    await test.step("Then three example chips stand under the heading, the first one chosen, with its result", async () => {
+      await expect(
+        page.getByRole("heading", {
+          level: 2,
+          name: "Tak może wyglądać Twój wynik",
+        }),
+      ).toBeVisible();
+      await expect(examples.getByRole("button")).toHaveText([
+        "Narodowy konserwatysta",
+        "Zielony postępowiec",
+        "Pragmatyczny centrysta",
+      ]);
+      await expect(examples.getByRole("button").first()).toHaveAttribute(
+        "aria-pressed",
+        "true",
+      );
+      await expect(
+        page.getByRole("heading", {
+          level: 1,
+          name: "Narodowy konserwatysta",
+        }),
+      ).toBeVisible();
+      await expect(page.getByText("Przykładowy wynik 1 z 3")).toBeVisible();
+    });
+
+    await test.step("When they choose the third example", async () => {
+      await examples
+        .getByRole("button", { name: "Pragmatyczny centrysta" })
+        .click();
+    });
+
+    await test.step("Then its result is shown in place, without leaving the page", async () => {
+      await expect(
+        page.getByRole("heading", {
+          level: 1,
+          name: "Pragmatyczny centrysta",
+        }),
+      ).toBeVisible();
+      await expect(page.getByText("Przykładowy wynik 3 z 3")).toBeVisible();
+      await expect(page).toHaveURL(LANDING_PATH);
+    });
+
+    await test.step("And under the examples the quiz says what a taker learns: their identity and the comparison", async () => {
+      await expect(
+        page.getByRole("heading", { level: 2, name: "Co się o sobie dowiesz" }),
+      ).toBeVisible();
+      await expect(
+        page.getByText("Poznasz tożsamość, która najlepiej Cię opisuje."),
+      ).toBeVisible();
+      await expect(page.getByText("Porównasz się ze znajomymi.")).toBeVisible();
+      await expect(
+        page.getByText("Zobaczysz, gdzie stoisz na mapie poglądów."),
+      ).toHaveCount(0);
+    });
+
+    await test.step("And the gallery shows every identity the quiz can give", async () => {
+      await expect(
+        page.getByRole("heading", { level: 2, name: "Kim możesz być" }),
+      ).toBeVisible();
+      await expect(
+        page
+          .getByRole("region", { name: "Tożsamości quizu" })
+          .getByRole("figure"),
+      ).toHaveText([
+        "Zielony postępowiec",
+        "Narodowy konserwatysta",
+        "Pragmatyczny centrysta",
+      ]);
+    });
+  });
+
+  test("Scenario: A visitor on a phone keeps the start at hand", async ({
+    page,
+  }) => {
+    const bar = page.locator("[data-away]");
+
+    await test.step("Given a visitor opens the landing page on a phone", async () => {
+      await page.setViewportSize({ width: 360, height: 740 });
+      await mockSurveyApi(page, resultSurveyFixture, resultSectionsFixture);
+      await openPage(page, LANDING_PATH);
+    });
+
+    await test.step("Then the bar with the start stands at the bottom of the first screen", async () => {
+      await expect(bar).toHaveAttribute("data-away", "false");
+      await expect(
+        bar.getByRole("link", { name: "Rozwiąż quiz" }),
+      ).toBeVisible();
+    });
+
+    await test.step("When they scroll to the start under the example result", async () => {
+      await page.getByText(/^Przykładowy wynik 1 z/).scrollIntoViewIfNeeded();
+    });
+
+    await test.step("Then the bar gives way and cannot be reached", async () => {
+      await expect(bar).toHaveAttribute("data-away", "true");
+      await expect(bar).toHaveAttribute("inert", "");
+    });
+
+    await test.step("When they scroll to the end of the page", async () => {
+      await page.getByRole("contentinfo").scrollIntoViewIfNeeded();
+      await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    });
+
+    await test.step("Then the footer is not covered: the page keeps room for the bar", async () => {
+      const room = await page.evaluate(
+        () => getComputedStyle(document.body).paddingBottom,
+      );
+
+      expect(room).toBe("73px");
+    });
+  });
+
+  test("Scenario: A visitor opens a similar quiz", async ({ page }) => {
+    const similar = page.locator("section").filter({
+      has: page.getByRole("heading", { level: 2, name: "Podobne quizy" }),
+    });
+
+    await test.step("Given a visitor is on the landing page of the presidential quiz", async () => {
+      await openPage(page, "/quizzes/prezydencki2025");
+    });
+
+    // The e2e build has the mocks on, so the mocked quizzes of the home page
+    // are known too and three quizzes are offered, the identity quiz first.
+    await test.step("Then three quizzes are offered, the identity quiz first", async () => {
+      await expect(similar.getByRole("article")).toHaveCount(3);
+    });
+
+    await test.step("When they start it", async () => {
+      await similar
+        .getByRole("article")
+        .first()
+        .getByRole("link", { name: "Rozpocznij quiz" })
+        .click();
+    });
+
+    await test.step("Then its landing page opens", async () => {
+      await expect(page).toHaveURL(LANDING_PATH);
+      await expect(
+        page.getByRole("heading", { level: 1, name: QUIZ_NAME }),
+      ).toBeVisible();
+    });
+  });
+
+  test("Scenario: Search engines see the landing page and not the questionnaire", async ({
+    page,
+  }) => {
+    const canonical = page.locator('link[rel="canonical"]');
+    const robots = page.locator('meta[name="robots"]');
+
+    await test.step("When the landing page of the identity quiz is opened", async () => {
+      await openPage(page, "/quizzes/MyPolitics");
+    });
+
+    await test.step("Then it has its own title and description, and one canonical address equal to og:url", async () => {
+      await expect(page).toHaveTitle("Test poglądów politycznych | myPolitics");
+      await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+        "content",
+        /^Najbardziej zaawansowany test poglądów politycznych\./,
+      );
+      await expect(canonical).toHaveCount(1);
+      await expect(canonical).toHaveAttribute(
+        "href",
+        "https://mypolitics.pl/quizzes/mypolitics",
+      );
+      await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
+        "content",
+        "https://mypolitics.pl/quizzes/mypolitics",
+      );
+      await expect(robots).toHaveAttribute("content", "index, follow");
+    });
+
+    await test.step("When its questionnaire is opened", async () => {
+      await openPage(page, SURVEY_PATH);
+    });
+
+    await test.step("Then it is not indexed but followed, and points at the landing page", async () => {
+      await expect(robots).toHaveAttribute("content", "noindex, follow");
+      await expect(canonical).toHaveAttribute(
+        "href",
+        "https://mypolitics.pl/quizzes/mypolitics",
+      );
+    });
+  });
+
+  test("Scenario: A quiz that is not migrated has no pages in the app", async ({
+    page,
+  }) => {
+    await test.step("Given the quiz names no project the app keeps a list for, and its result sections are empty", async () => {
+      const { projectId: _projectId, ...withoutProject } = surveyFixture;
+
+      await mockSurveyApi(page, withoutProject, []);
+    });
+
+    for (const path of [LANDING_PATH, SURVEY_PATH, LEGACY_SURVEY_PATH]) {
+      await test.step(`When a visitor opens ${path}`, async () => {
+        await openPage(page, path);
+      });
+
+      await test.step("Then they see the not-found page", async () => {
+        await expect(
+          page.getByRole("heading", { level: 1, name: NOT_FOUND_HEADING }),
+        ).toBeVisible();
+      });
+    }
+  });
+
+  test("Scenario: A visitor on a phone browses the example results", async ({
+    page,
+  }) => {
+    const examples = page.getByRole("group", { name: "Przykładowe wyniki" });
+
+    await test.step("Given a visitor opens the landing page of an identity quiz on a phone", async () => {
+      await page.setViewportSize({ width: 360, height: 740 });
+      await mockSurveyApi(page, resultSurveyFixture, resultSectionsFixture);
+      await openPage(page, LANDING_PATH);
+    });
+
+    await test.step("Then the example chips stand in one row that scrolls", async () => {
+      await expect(examples.getByRole("button")).toHaveCount(3);
+
+      const tops = await examples
+        .getByRole("button")
+        .evaluateAll((chips) =>
+          chips.map((chip) => chip.getBoundingClientRect().top),
+        );
+
+      expect(new Set(tops).size).toBe(1);
+      expect(
+        await examples.evaluate((row) => row.scrollWidth > row.clientWidth),
+      ).toBe(true);
+    });
+
+    await test.step("When they choose the last example", async () => {
+      await examples.getByRole("button").last().click();
+    });
+
+    await test.step("Then that chip is pressed and brought into the row's view", async () => {
+      const chip = examples.getByRole("button").last();
+
+      await expect(chip).toHaveAttribute("aria-pressed", "true");
+      await expect(chip).toBeInViewport();
+    });
+
+    await test.step('When they press "Pokaż cały wynik"', async () => {
+      await page.getByRole("button", { name: "Pokaż cały wynik" }).click();
+    });
+
+    await test.step('Then the rest of the example opens in place, and the control reads "Pokaż mniej"', async () => {
+      await expect(
+        page.getByRole("button", { name: "Pokaż mniej" }),
+      ).toHaveAttribute("aria-expanded", "true");
+      await expect(page).toHaveURL(LANDING_PATH);
+    });
+  });
+
+  test("Scenario: With reduced motion the illustrations rest on their last frame at once", async ({
+    page,
+  }) => {
+    await test.step("Given a visitor who asked the system for less motion opens the landing page", async () => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await mockSurveyApi(page, resultSurveyFixture, resultSectionsFixture);
+      await openPage(page, LANDING_PATH);
+    });
+
+    await test.step("Then the identity's illustration shows its name and match, and the comparison its whole agreement", async () => {
+      const identity = page.getByRole("img", { name: /awatar tożsamości/ });
+      const comparison = page.getByRole("img", { name: /znajomych/ });
+
+      await identity.scrollIntoViewIfNeeded();
+      await expect(identity.locator("[data-shown=true]")).toHaveCount(2);
+      await comparison.scrollIntoViewIfNeeded();
+      await expect(comparison).toContainText("78%");
+    });
   });
 });
