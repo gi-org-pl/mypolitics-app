@@ -58,9 +58,7 @@ describe("<ComparisonSummary />", () => {
       renderSummary();
 
       expect(getSummary().getByText("Zgadzacie się w 67%")).toBeVisible();
-      expect(
-        getSummary().getByText("24 takich samych odpowiedzi"),
-      ).toBeVisible();
+      expect(getSummary().getByText("24 takie same odpowiedzi")).toBeVisible();
       expect(getSummary().getByText("12 różnych")).toBeVisible();
       expect(getSummary().getByText("6 bez odpowiedzi")).toBeVisible();
     });

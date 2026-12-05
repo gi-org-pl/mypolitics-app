@@ -40,11 +40,7 @@ describe("<AgreementSplit />", () => {
       );
       expect(
         screen.getAllByRole("listitem").map((item) => item.textContent),
-      ).toEqual([
-        "24 takich samych odpowiedzi",
-        "12 różnych",
-        "4 bez odpowiedzi",
-      ]);
+      ).toEqual(["24 takie same odpowiedzi", "12 różnych", "4 bez odpowiedzi"]);
     });
   });
 

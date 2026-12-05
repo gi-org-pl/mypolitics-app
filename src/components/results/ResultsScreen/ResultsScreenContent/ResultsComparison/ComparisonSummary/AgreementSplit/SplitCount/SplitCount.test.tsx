@@ -9,7 +9,7 @@ import { SplitCount } from "./SplitCount";
 const renderCount = (part: Agreement, count: number) =>
   renderWithI18n(
     <ul>
-      <SplitCount part={part} count={count} />
+      <SplitCount part={part} count={count} colorClassName="bg-gi-red" />
     </ul>,
   );
 
@@ -19,6 +19,7 @@ describe("<SplitCount />", () => {
       [1, "1 taka sama odpowiedź"],
       [3, "3 takie same odpowiedzi"],
       [5, "5 takich samych odpowiedzi"],
+      [24, "24 takie same odpowiedzi"],
     ])("says %i in words", (count, text) => {
       renderCount(Agreement.Agree, count);
 
@@ -31,6 +32,7 @@ describe("<SplitCount />", () => {
       [1, "1 różna"],
       [2, "2 różne"],
       [12, "12 różnych"],
+      [22, "22 różne"],
     ])("says %i in words", (count, text) => {
       renderCount(Agreement.Disagree, count);
 

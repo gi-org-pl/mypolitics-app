@@ -31,7 +31,12 @@ export const AgreementSplit = ({ agreements }: AgreementSplitProps) => {
       )}
       <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm leading-5 text-gi-primary">
         {SPLIT_ORDER.map((part) => (
-          <SplitCount key={part} part={part} count={agreements[part]} />
+          <SplitCount
+            key={part}
+            part={part}
+            count={agreements[part]}
+            colorClassName={SPLIT_COLOR_CLASS_NAMES[part]}
+          />
         ))}
       </ul>
     </div>
