@@ -1,6 +1,7 @@
-import { ButtonSelect } from "@gi-org-pl/athena";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useId } from "react";
+
+import { SegmentedChoice } from "@/components/shared/SegmentedChoice/SegmentedChoice";
 
 import {
   IMPORTANCE_OPTIONS,
@@ -10,7 +11,8 @@ import {
 import type { CategoryImportanceProps } from "./CategoryImportance.types";
 import { findImportanceOption } from "./utils/findImportanceOption";
 
-// How much a whole category counts: one of ¼×, ⅔×, 1×, 2×. An imported
+// How much a whole category counts: one of ¼×, ⅔×, 1×, 2×, on a segmented
+// track as the V8 design draws it. An imported
 // value outside them stays selected-as-nothing and is written beside the
 // control, until a preset is picked.
 export const CategoryImportance = ({
@@ -31,7 +33,7 @@ export const CategoryImportance = ({
       <div className="flex items-baseline justify-between gap-2">
         <span
           id={labelId}
-          className="text-sm leading-5 font-bold text-gi-primary"
+          className="text-sm leading-4.5 font-bold text-gi-primary"
         >
           {label ?? <Trans>Znaczenie kategorii</Trans>}
         </span>
@@ -46,12 +48,14 @@ export const CategoryImportance = ({
           </span>
         )}
       </div>
-      <ButtonSelect
-        aria-labelledby={labelId}
-        isFullWidth
-        options={IMPORTANCE_OPTIONS.map(({ id, text }) => ({ id, text }))}
-        selectedOptionId={selected?.id ?? ""}
-        onSelectedOptionIdChange={(id) => onChange(IMPORTANCE_VALUES[id])}
+      <SegmentedChoice
+        labelledBy={labelId}
+        options={IMPORTANCE_OPTIONS.map(({ id, text }) => ({
+          id,
+          label: text,
+        }))}
+        value={selected?.id}
+        onChange={(id) => onChange(IMPORTANCE_VALUES[id])}
       />
     </div>
   );

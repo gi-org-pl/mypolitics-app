@@ -11,9 +11,17 @@ describe("<CategoryImportance />", () => {
       renderWithI18n(<CategoryImportance value={1} onChange={vi.fn()} />);
 
       expect(screen.getByText("Znaczenie kategorii")).toBeTruthy();
-      for (const text of ["¼×", "⅔×", "1×", "2×"]) {
-        expect(screen.getByText(text)).toBeTruthy();
-      }
+      expect(
+        screen
+          .getAllByRole("radio")
+          .map((radio) => radio.closest("label")?.textContent),
+      ).toEqual(["¼×", "⅔×", "1×", "2×"]);
+      expect(
+        screen.getByRole("radiogroup", { name: "Znaczenie kategorii" }),
+      ).toBeTruthy();
+      expect(
+        screen.getByRole("radio", { name: "1×" }).getAttribute("aria-checked"),
+      ).toBe("true");
       expect(screen.queryByTestId("category-importance-custom")).toBeNull();
     });
   });
@@ -23,7 +31,7 @@ describe("<CategoryImportance />", () => {
       const onChange = vi.fn();
 
       renderWithI18n(<CategoryImportance value={1} onChange={onChange} />);
-      fireEvent.click(screen.getByText("⅔×"));
+      fireEvent.click(screen.getByRole("radio", { name: "⅔×" }));
 
       expect(onChange).toHaveBeenCalledWith(2 / 3);
     });
