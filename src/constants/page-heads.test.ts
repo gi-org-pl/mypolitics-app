@@ -9,7 +9,7 @@ import {
   NOT_FOUND_HEAD,
   QUIZ_HEADS,
 } from "./page-heads";
-import { QUIZ_PROJECT_IDS } from "./survey";
+import { QUIZ_PROJECT_IDS } from "./quiz";
 
 const HEADS: [string, PageHead][] = [
   ["home", HOME_HEAD],

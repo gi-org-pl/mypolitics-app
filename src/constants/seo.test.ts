@@ -1,9 +1,21 @@
 import { describe, expect, it } from "vitest";
 
 import { LEGAL_DOCUMENT_PATHS } from "./legal";
+import { PATHS } from "./paths";
+import { QUIZ_PROJECT_IDS } from "./quiz";
 import { INDEXABLE_PATHS, PRERENDER_PATHS } from "./seo";
 
 describe("INDEXABLE_PATHS", () => {
+  it("lists the home page", () => {
+    expect(INDEXABLE_PATHS).toContain("/");
+  });
+
+  it("lists the page of every quiz the app knows", () => {
+    for (const slug of Object.keys(QUIZ_PROJECT_IDS)) {
+      expect(INDEXABLE_PATHS).toContain(`/quizzes/${slug}`);
+    }
+  });
+
   it("lists every legal document", () => {
     expect(INDEXABLE_PATHS).toEqual(
       expect.arrayContaining(Object.values(LEGAL_DOCUMENT_PATHS)),
@@ -14,10 +26,12 @@ describe("INDEXABLE_PATHS", () => {
     expect(new Set(INDEXABLE_PATHS).size).toBe(INDEXABLE_PATHS.length);
   });
 
-  it("lists no result, which is never indexed", () => {
-    expect(INDEXABLE_PATHS.some((path) => path.startsWith("/results"))).toBe(
-      false,
-    );
+  it("lists no result and no sign-in page, which are never indexed", () => {
+    expect(
+      INDEXABLE_PATHS.filter(
+        (path) => path.startsWith("/results") || path.startsWith("/login"),
+      ),
+    ).toEqual([]);
   });
 });
 
@@ -26,5 +40,13 @@ describe("PRERENDER_PATHS", () => {
     expect(PRERENDER_PATHS).toEqual(
       expect.arrayContaining([...INDEXABLE_PATHS]),
     );
+  });
+
+  it("prerenders the sign-in page, so that its noindex is served", () => {
+    expect(PRERENDER_PATHS).toContain(PATHS.signIn());
+  });
+
+  it("prerenders nothing else", () => {
+    expect(PRERENDER_PATHS).toHaveLength(INDEXABLE_PATHS.length + 1);
   });
 });

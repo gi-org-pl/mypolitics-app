@@ -1,4 +1,4 @@
-import { QUIZ_PROJECT_IDS } from "@/constants/survey";
+import { QUIZ_PROJECT_IDS } from "@/constants/quiz";
 
 // The slug of a quiz the app knows, as the app writes it, for a slug in any
 // letter case; nothing for a quiz the app does not know.

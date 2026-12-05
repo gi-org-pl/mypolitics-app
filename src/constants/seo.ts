@@ -2,17 +2,33 @@
 // pages to prerender, the files written after the build), which does not
 // resolve the `@` alias: they import by relative paths.
 import { LEGAL_DOCUMENT_PATHS } from "./legal";
+import { PATHS } from "./paths";
+import { QUIZ_PROJECT_IDS } from "./quiz";
 
-// The pages search engines may index, as addresses inside the site. The
-// sitemap lists exactly these, and each of them is prerendered, so the list
-// of the sitemap and the list of prerendered pages cannot drift apart.
-export const INDEXABLE_PATHS: readonly string[] =
-  Object.values(LEGAL_DOCUMENT_PATHS);
+// The pages search engines may index, as addresses inside the site: home,
+// the page of every quiz the app knows and the legal documents. The sitemap
+// lists exactly these, and each of them is prerendered, so the list of the
+// sitemap and the list of prerendered pages cannot drift apart. A quiz added
+// to `QUIZ_PROJECT_IDS` is added here without a change of this file.
+export const INDEXABLE_PATHS: readonly string[] = [
+  PATHS.home,
+  ...Object.keys(QUIZ_PROJECT_IDS).map((slug) => PATHS.quiz(slug)),
+  ...Object.values(LEGAL_DOCUMENT_PATHS),
+];
 
 // The pages written out as HTML when the app is built: the indexable ones,
-// and the pages that are not indexed but whose head still has to reach a
-// crawler that runs no scripts.
-export const PRERENDER_PATHS: readonly string[] = [...INDEXABLE_PATHS];
+// and the sign-in page, which is not indexed but whose head - its title and
+// its `noindex` - still has to reach a crawler that runs no scripts. A result
+// cannot be prerendered: it is created after the build.
+export const PRERENDER_PATHS: readonly string[] = [
+  ...INDEXABLE_PATHS,
+  PATHS.signIn(),
+];
+
+// The page the host answers every address without a file of its own with:
+// the empty shell of the app, which React Router writes next to the
+// prerendered pages once home is one of them.
+export const SPA_FALLBACK_FILE = "__spa-fallback.html";
 
 // The files written into the root of the built site after the build.
 export const ROBOTS_FILE = "robots.txt";

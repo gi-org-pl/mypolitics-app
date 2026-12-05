@@ -1,0 +1,96 @@
+import { expect, type Page, test } from "@playwright/test";
+
+import { openPage } from "../layout/openPage";
+
+const QUIZ_PATH = "/quizzes/mypolitics";
+const QUIZ_TITLE = "Test poglądów politycznych | myPolitics";
+const HOME_TITLE = "myPolitics - quizy polityczne i test poglądów";
+
+// The messages React writes to the console when the HTML of the server and
+// the first render in the browser differ.
+const HYDRATION_ERROR =
+  /hydrat|did not match|server rendered HTML|Text content does not match/i;
+
+const collectConsoleErrors = (page: Page) => {
+  const errors: string[] = [];
+
+  page.on("console", (message) => {
+    if (message.type() === "error") errors.push(message.text());
+  });
+  page.on("pageerror", (error) => errors.push(error.message));
+
+  return errors;
+};
+
+test.describe("Feature: Pages served as HTML to crawlers", () => {
+  test("Scenario: A crawler reads the page of a quiz without running scripts", async ({
+    request,
+  }) => {
+    let html = "";
+
+    await test.step("Given the built site", async () => {
+      // The preview of the build serves it the way a static host does.
+    });
+
+    await test.step("When a crawler asks for the address of a quiz", async () => {
+      const response = await request.get(QUIZ_PATH);
+
+      expect(response.status()).toBe(200);
+      html = await response.text();
+    });
+
+    await test.step("Then the HTML has the quiz's title, description and canonical address", async () => {
+      expect(html).toContain(`<title>${QUIZ_TITLE}</title>`);
+      expect(html).toContain('name="description"');
+      expect(html).toMatch(
+        /rel="canonical" href="https?:\/\/[^"]+\/quizzes\/mypolitics"/,
+      );
+    });
+
+    await test.step("And the page itself, not an empty shell", async () => {
+      expect(html).toContain("<main");
+      expect(html).toContain("<footer");
+    });
+  });
+
+  test("Scenario: A crawler reads the home page without running scripts", async ({
+    request,
+  }) => {
+    const response = await request.get("/");
+    const html = await response.text();
+
+    expect(response.status()).toBe(200);
+    expect(html).toContain(`<title>${HOME_TITLE}</title>`);
+    expect(html).toContain(
+      "Najbardziej zaawansowany test poglądów politycznych.",
+    );
+  });
+
+  test("Scenario: A visitor opens a prerendered page and it comes to life without errors", async ({
+    page,
+  }) => {
+    const errors = collectConsoleErrors(page);
+
+    await test.step("Given a visitor opens the home page", async () => {
+      await openPage(page, "/");
+    });
+
+    await test.step("Then the page has its title and no hydration error was reported", async () => {
+      await expect(page).toHaveTitle(HOME_TITLE);
+      expect(errors.filter((error) => HYDRATION_ERROR.test(error))).toEqual([]);
+    });
+
+    await test.step("When they open a quiz from the home page", async () => {
+      await page
+        .getByRole("main")
+        .getByRole("button", { name: "Rozpocznij quiz" })
+        .first()
+        .click();
+    });
+
+    await test.step("Then the quiz opens inside the app", async () => {
+      await expect(page).toHaveURL(QUIZ_PATH);
+      await expect(page).toHaveTitle(QUIZ_TITLE);
+    });
+  });
+});
