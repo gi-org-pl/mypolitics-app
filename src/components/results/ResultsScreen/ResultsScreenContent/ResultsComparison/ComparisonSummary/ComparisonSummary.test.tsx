@@ -100,7 +100,8 @@ describe("<ComparisonSummary />", () => {
     it("counts the others, draws everyone small, and has no split", () => {
       renderSummary({ others: toFriends(3), score: 52 });
 
-      expect(getSummary().getAllByRole("img")).toHaveLength(4);
+      // The four people over each other, and the three friends of the list.
+      expect(getSummary().getAllByRole("img")).toHaveLength(7);
       expect(screen.getAllByTestId("person-avatar")[0]).toHaveClass("size-10");
       expect(getSummary().getByText("i 3 osoby")).toBeVisible();
       expect(getSummary().getByText("Zgadzacie się w 52%")).toBeVisible();

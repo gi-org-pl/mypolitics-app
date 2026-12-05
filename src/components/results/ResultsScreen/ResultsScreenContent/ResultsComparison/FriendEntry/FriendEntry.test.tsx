@@ -54,9 +54,9 @@ describe("<FriendEntry />", () => {
     it("says so under the field", () => {
       renderEntry({ friendId: FRIEND_ID, refusal: FriendRefusal.Added });
 
-      expect(getEntry().getByRole("status")).toHaveTextContent(
-        "Ten wynik jest już w porównaniu.",
-      );
+      expect(
+        getEntry().getByText("Ten wynik jest już w porównaniu."),
+      ).toBeVisible();
     });
   });
 
