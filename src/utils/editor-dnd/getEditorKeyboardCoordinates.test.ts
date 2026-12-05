@@ -85,4 +85,41 @@ describe("getEditorKeyboardCoordinates()", () => {
       expect(press("KeyA").coordinates).toBeUndefined();
     });
   });
+
+  describe("given a pill away from the origin, moved from slot to slot", () => {
+    it("returns each next slot's corner, in the viewport space of the pill's rect", () => {
+      const slots = new Map([
+        ["slot:near", rect(600, 300)],
+        ["slot:far", rect(800, 300)],
+      ]);
+      const move = (collisionRect: ClientRect, over: string | null) =>
+        getEditorKeyboardCoordinates(
+          new KeyboardEvent("keydown", { code: "ArrowRight" }),
+          {
+            active: "orientation:a",
+            currentCoordinates: { x: collisionRect.left, y: collisionRect.top },
+            context: {
+              active: {
+                id: "orientation:a",
+                data: { current: { kind: "orientation" } },
+              },
+              collisionRect,
+              droppableRects: slots,
+              droppableContainers: {
+                getEnabled: () =>
+                  [...slots.keys()].map((id) => ({ id, disabled: false })),
+                get: () => undefined,
+              },
+              over: over ? { id: over } : null,
+            },
+          } as unknown as Parameters<typeof getEditorKeyboardCoordinates>[1],
+        );
+
+      expect(move(rect(420, 310, 160), null)).toEqual({ x: 600, y: 300 });
+      expect(move(rect(600, 300, 160), "slot:near")).toEqual({
+        x: 800,
+        y: 300,
+      });
+    });
+  });
 });
