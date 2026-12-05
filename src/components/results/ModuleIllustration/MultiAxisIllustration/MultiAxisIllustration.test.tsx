@@ -30,14 +30,14 @@ describe("<MultiAxisIllustration />", () => {
       allowMotion();
     });
 
-    it("shows the main axis, then opens the group with its narrower axes, then closes it", () => {
+    it("shows the main axis, then opens the group with its narrower axes, and stays open", () => {
       renderWithI18n(<MultiAxisIllustration />);
 
       expect(getAxes()).toHaveLength(1);
       advance(1600);
       expect(getAxes()).toHaveLength(3);
-      advance(1600);
-      expect(getAxes()).toHaveLength(1);
+      advance(10_000);
+      expect(getAxes()).toHaveLength(3);
     });
   });
 

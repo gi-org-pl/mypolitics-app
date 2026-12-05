@@ -33,7 +33,7 @@ describe("<TraitsIllustration />", () => {
       allowMotion();
     });
 
-    it("lights the earned traits one after the other, never the others, then starts over", () => {
+    it("lights the earned traits one after the other, never the others, and stays lit", () => {
       renderWithI18n(<TraitsIllustration />);
 
       expect(getEarned()).toEqual(["false", "false", "false", "false"]);
@@ -41,8 +41,8 @@ describe("<TraitsIllustration />", () => {
       expect(getEarned()).toEqual(["true", "false", "false", "false"]);
       advance(1600 * 2);
       expect(getEarned()).toEqual(["true", "false", "true", "false"]);
-      advance(1600 * 2);
-      expect(getEarned()).toEqual(["false", "false", "false", "false"]);
+      advance(10_000);
+      expect(getEarned()).toEqual(["true", "false", "true", "false"]);
     });
   });
 

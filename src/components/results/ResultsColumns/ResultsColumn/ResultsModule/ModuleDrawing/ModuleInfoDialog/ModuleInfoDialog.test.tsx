@@ -1,4 +1,6 @@
-import { fireEvent, screen, within } from "@testing-library/react";
+import { i18n } from "@lingui/core";
+import { I18nProvider } from "@lingui/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
@@ -111,6 +113,47 @@ describe("<ModuleInfoDialog />", () => {
         illustration.compareDocumentPosition(screen.getByText(DESCRIPTION)) &
           Node.DOCUMENT_POSITION_FOLLOWING,
       ).toBeTruthy();
+    });
+
+    it("plays the illustration once when it opens, and again when it opens again", () => {
+      vi.useFakeTimers();
+      vi.stubGlobal(
+        "matchMedia",
+        vi.fn(() => ({ matches: false })),
+      );
+      const fills = () =>
+        screen
+          .getAllByTestId("universal-axis-fill-start")
+          .map((fill) => fill.style.width);
+      const dialog = (isOpen: boolean) => (
+        <I18nProvider i18n={i18n}>
+          <ModuleInfoDialog
+            type="horizontal_bar"
+            title="Partie"
+            description={DESCRIPTION}
+            isOpen={isOpen}
+            onClose={vi.fn()}
+          />
+        </I18nProvider>
+      );
+
+      try {
+        const { rerender } = render(dialog(true));
+
+        expect(fills()).toEqual(["0%", "0%", "0%"]);
+        act(() => {
+          vi.advanceTimersByTime(10_000);
+        });
+        expect(fills()).toEqual(["85%", "60%", "35%"]);
+
+        rerender(dialog(false));
+        rerender(dialog(true));
+
+        expect(fills()).toEqual(["0%", "0%", "0%"]);
+      } finally {
+        vi.useRealTimers();
+        vi.unstubAllGlobals();
+      }
     });
 
     it("keeps the dialog described by the author's text alone", () => {

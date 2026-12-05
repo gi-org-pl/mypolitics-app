@@ -27,7 +27,7 @@ describe("useAutoStep()", () => {
   describe("given motion is allowed", () => {
     beforeEach(() => stubReducedMotion(false));
 
-    it("starts at the first step and moves on every interval, then starts over", () => {
+    it("starts at the first step, moves on every interval, and stops on the last one", () => {
       const { result } = renderHook(() => useAutoStep(3, 1000));
 
       expect(result.current).toBe(0);
@@ -35,8 +35,21 @@ describe("useAutoStep()", () => {
       expect(result.current).toBe(1);
       advance(1000);
       expect(result.current).toBe(2);
-      advance(1000);
-      expect(result.current).toBe(0);
+      advance(10_000);
+      expect(result.current).toBe(2);
+      expect(vi.getTimerCount()).toBe(0);
+    });
+
+    it("plays again when it is mounted again", () => {
+      const { result, unmount } = renderHook(() => useAutoStep(3, 1000));
+
+      advance(5000);
+      expect(result.current).toBe(2);
+      unmount();
+
+      const again = renderHook(() => useAutoStep(3, 1000));
+
+      expect(again.result.current).toBe(0);
     });
 
     it("stands still while paused", () => {
@@ -72,10 +85,11 @@ describe("useAutoStep()", () => {
   describe("given reduced motion", () => {
     beforeEach(() => stubReducedMotion(true));
 
-    it("shows the last step, and does not move", () => {
+    it("shows the last step at once, and does not move", () => {
       const { result } = renderHook(() => useAutoStep(3, 1000));
 
       expect(result.current).toBe(2);
+      expect(vi.getTimerCount()).toBe(0);
       advance(5000);
       expect(result.current).toBe(2);
     });

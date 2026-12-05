@@ -467,7 +467,7 @@ msgstr "Let's go"
 msgid "Ilustracja misia — błąd 404"
 msgstr "Teddy bear illustration — 404 error"
 
-#: src/components/results/ResultsColumns/ResultsColumn/ResultsModule/ModuleDrawing/ModuleInfoDialog/ModuleInfoDialog.tsx:42
+#: src/components/results/ResultsColumns/ResultsColumn/ResultsModule/ModuleDrawing/ModuleInfoDialog/ModuleInfoDialog.tsx:44
 #: src/components/shared/ModuleWrapper/ModuleWrapper.tsx:66
 msgid "Informacje"
 msgstr "Information"
@@ -1634,7 +1634,7 @@ msgid "Zamiast o politykę, pokłóćmy się o muzykę!"
 msgstr "Instead of politics, let's argue about music!"
 
 #: src/components/account/AuthCard/AuthCard.tsx:55
-#: src/components/results/ResultsColumns/ResultsColumn/ResultsModule/ModuleDrawing/ModuleInfoDialog/ModuleInfoDialog.tsx:52
+#: src/components/results/ResultsColumns/ResultsColumn/ResultsModule/ModuleDrawing/ModuleInfoDialog/ModuleInfoDialog.tsx:54
 msgid "Zamknij"
 msgstr "Close"
 

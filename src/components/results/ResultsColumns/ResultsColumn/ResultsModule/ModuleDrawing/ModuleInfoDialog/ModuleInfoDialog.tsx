@@ -18,7 +18,9 @@ import type { ModuleInfoDialogProps } from "./ModuleInfoDialog.types";
 // module of its type works, and under it the description of its record, in
 // the dialog the questionnaire explains its demographics in. The title and
 // the description are written by a quiz author, so they are drawn as text
-// and never as markup; the line breaks of the description are kept. Closing the dialog
+// and never as markup; the line breaks of the description are kept. The
+// illustration is drawn anew every time the dialog opens, so it plays once
+// for every opening. Closing the dialog
 // hands the focus back to the action that opened it.
 export const ModuleInfoDialog = ({
   type,
@@ -54,7 +56,7 @@ export const ModuleInfoDialog = ({
         }
       >
         <div className="flex w-full min-w-0 flex-col gap-4">
-          <ModuleIllustration type={type} />
+          {isOpen && <ModuleIllustration type={type} />}
           <p
             id={descriptionId}
             className={`${INFO_DIALOG_TEXT_CLASS_NAME} whitespace-pre-line`}
