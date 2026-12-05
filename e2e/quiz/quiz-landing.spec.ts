@@ -177,4 +177,29 @@ test.describe("Feature: The landing page of a quiz", () => {
       ]);
     });
   });
+
+  test("Scenario: A visitor opens a similar quiz", async ({ page }) => {
+    const similar = page.locator("section").filter({
+      has: page.getByRole("heading", { level: 2, name: "Podobne quizy" }),
+    });
+
+    await test.step("Given a visitor is on the landing page of the presidential quiz", async () => {
+      await openPage(page, "/quizzes/prezydencki2025");
+    });
+
+    await test.step("Then the identity quiz is offered as a similar quiz", async () => {
+      await expect(similar.getByRole("article")).toHaveCount(1);
+    });
+
+    await test.step("When they start it", async () => {
+      await similar.getByRole("button", { name: "Rozpocznij quiz" }).click();
+    });
+
+    await test.step("Then its landing page opens", async () => {
+      await expect(page).toHaveURL(LANDING_PATH);
+      await expect(
+        page.getByRole("heading", { level: 1, name: QUIZ_NAME }),
+      ).toBeVisible();
+    });
+  });
 });
