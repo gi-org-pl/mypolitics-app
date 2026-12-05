@@ -32,22 +32,29 @@ export const getModuleView = (
   ] as ModuleDrawer<DrawnModuleType>;
   const other = comparison && findComparedModule(module, comparison.modules);
   const props = toProps(module, texts);
+  // A friend whose result does not draw the module, or has no value on it,
+  // is left out of the group; the others are drawn all the same.
   const comparisons = GROUP_MODULE_TYPES.has(module.type)
     ? group.flatMap((side) => {
         const sideModule = findComparedModule(module, side.modules);
+        const entry = sideModule && toComparison(sideModule, side.orientation);
 
-        return sideModule ? [toComparison(sideModule, side.orientation)] : [];
+        return entry === undefined ? [] : [entry];
       })
     : [];
+  const isGroup = comparisons.length > 1;
 
   return {
     Component,
-    props: other
-      ? ({
-          ...props,
-          comparison: toComparison(other, comparison.orientation),
-          ...(comparisons.length > 1 ? { comparisons } : {}),
-        } as ModuleProps)
-      : props,
+    props:
+      other || isGroup
+        ? ({
+            ...props,
+            ...(other && {
+              comparison: toComparison(other, comparison.orientation),
+            }),
+            ...(isGroup ? { comparisons } : {}),
+          } as ModuleProps)
+        : props,
   };
 };
