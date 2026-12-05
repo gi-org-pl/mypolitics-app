@@ -267,6 +267,7 @@ msgid "Algorytm jest jawny"
 msgstr "The algorithm is open"
 
 #: src/components/account/AccountSetupForm/AccountSetupForm.tsx:132
+#: src/components/editor/ConfirmDeleteModal/ConfirmDeleteModal.tsx:48
 msgid "Anuluj"
 msgstr "Cancel"
 
@@ -285,7 +286,7 @@ msgstr "No match"
 msgid "Brak odpowiedzi"
 msgstr "No answer"
 
-#: src/constants/comparison.ts:12
+#: src/constants/comparison.ts:18
 msgid "Brak porównania"
 msgstr "No comparison"
 
@@ -408,6 +409,16 @@ msgctxt "checkpoint-position-puzzle-hit"
 msgid "Dobre oko"
 msgstr "Good eye"
 
+#: src/components/shared/OrientationSlot/OrientationSlotAdd/OrientationSlotAdd.tsx:23
+#: src/components/shared/OrientationSlot/OrientationSlotCompact/OrientationSlotCompact.tsx:27
+msgid "Dodaj orientację"
+msgstr "Add an orientation"
+
+#: src/components/shared/OrientationSlot/OrientationSlotAdd/OrientationSlotAdd.tsx:22
+#: src/components/shared/OrientationSlot/OrientationSlotCompact/OrientationSlotCompact.tsx:26
+msgid "Dodaj orientację: {targetName}"
+msgstr "Add an orientation: {targetName}"
+
 #: src/constants/home.ts:53
 msgid "Dołącz na Discord Fundacji Generacja Innowacja"
 msgstr "Join the Discord of the Generacja Innowacja Foundation"
@@ -450,6 +461,11 @@ msgstr "Google"
 #: src/components/account/AccountSetupForm/AccountSetupForm.tsx:123
 msgid "Gotowe"
 msgstr "Done"
+
+#. placeholder {0}: state.ticked.length
+#: src/components/shared/OrientationPicker/OrientationPicker.tsx:116
+msgid "Gotowe ({0})"
+msgstr "Done ({0})"
 
 #: src/components/results/ModuleIllustration/MultiAxisIllustration/MultiAxisIllustration.tsx:19
 msgid "Grupa osi: główna oś, a po otwarciu węższe osie tej samej grupy."
@@ -764,7 +780,9 @@ msgstr "Name"
 msgid "Nazwa musi mieć co najmniej 2 znaki."
 msgstr "The name needs at least 2 characters."
 
+#: src/components/editor/OrientationPool/OrientationPool.tsx:74
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/OrientationList/OrientationList.tsx:38
+#: src/components/shared/OrientationPicker/OrientationPicker.tsx:105
 msgid "Nic nie pasuje do wyszukiwania."
 msgstr "Nothing matches the search."
 
@@ -838,7 +856,7 @@ msgctxt "checkpoint-stats-for"
 msgid "Niewielu Was"
 msgstr "There are few of you"
 
-#: src/constants/comparison.ts:11
+#: src/constants/comparison.ts:17
 msgid "Niezgodność"
 msgstr "Disagreement"
 
@@ -855,6 +873,14 @@ msgstr "Nobody funds us"
 msgctxt "checkpoint-axis-puzzle-miss"
 msgid "No proszę"
 msgstr "Well, look at that"
+
+#: src/components/editor/OrientationPool/OrientationPool.tsx:52
+msgid "Nowa"
+msgstr "New"
+
+#: src/components/editor/OrientationPool/OrientationPool.tsx:52
+msgid "Nowa orientacja"
+msgstr "New orientation"
 
 #: src/constants/checkpoint.ts:250
 msgctxt "checkpoint-new-trait"
@@ -901,9 +927,18 @@ msgstr "Visit our X profile"
 msgid "Okno {inflectedName} zostało zamknięte przed końcem logowania. Spróbuj jeszcze raz."
 msgstr "The {inflectedName} window was closed before signing in finished. Please try again."
 
+#: src/components/shared/OrientationSlot/OrientationSlotAdd/OrientationSlotAdd.tsx:40
+msgid "Orientacja"
+msgstr "Orientation"
+
 #: src/constants/home.ts:305
 msgid "Orientacja seksualna"
 msgstr "Sexual orientation"
+
+#: src/components/editor/OrientationPool/OrientationPool.tsx:32
+#: src/components/editor/OrientationPool/OrientationPool.tsx:37
+msgid "Orientacje"
+msgstr "Orientations"
 
 #: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialog.constants.ts:15
 #~ msgid "Osoba"
@@ -1294,6 +1329,11 @@ msgstr "Details: {0}"
 msgid "Szukaj"
 msgstr "Search"
 
+#: src/components/editor/OrientationPool/OrientationPool.tsx:58
+#: src/components/shared/OrientationPicker/OrientationPicker.tsx:68
+msgid "Szukaj orientacji"
+msgstr "Search orientations"
+
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/OrientationList/OrientationList.tsx:30
 msgid "Szukaj po nazwie"
 msgstr "Search by name"
@@ -1478,6 +1518,10 @@ msgstr "Only one of these options is really close to you. Point to it!"
 msgid "Tylko niezgodność"
 msgstr "Only disagreements"
 
+#: src/components/shared/OrientationPicker/PickerFilter/PickerFilter.tsx:20
+msgid "Typ orientacji"
+msgstr "Orientation type"
+
 #: src/components/results/NolanChart/OpenControl/OpenControl.tsx:27
 msgid "Ukryj osie"
 msgstr "Hide axes"
@@ -1485,6 +1529,18 @@ msgstr "Hide axes"
 #: src/components/survey/SurveyCheckpointPositionPuzzle/utils/usePositionPuzzleDescription.ts:21
 msgid "Ukryta postać jest blisko Ciebie"
 msgstr "A hidden character is close to you"
+
+#: src/components/editor/ConfirmDeleteModal/ConfirmDeleteModal.tsx:56
+msgid "Usuń"
+msgstr "Delete"
+
+#: src/components/shared/OrientationPill/OrientationPillRemove/OrientationPillRemove.tsx:21
+msgid "Usuń: {name}"
+msgstr "Remove: {name}"
+
+#: src/components/editor/ConfirmDeleteModal/ConfirmDeleteModal.tsx:67
+msgid "Usunie się też z:"
+msgstr "It is also removed from:"
 
 #: src/constants/checkpoint.ts:267
 msgctxt "checkpoint-nolan-path-partial"
@@ -1494,6 +1550,19 @@ msgstr "During the quiz your position has already passed through {count} quadran
 #: src/components/survey/SurveyDemographics/SurveyDemographicsHeader/SurveyDemographicsHeader.tsx:25
 msgid "W tym teście otrzymasz dostosowaną pod siebie kartę tożsamości"
 msgstr "In this test you will get an identity card tailored to you"
+
+#: src/components/editor/WeightMenu/WeightMenu.tsx:32
+msgid "Waga"
+msgstr "Weight"
+
+#: src/components/editor/WeightMenu/WeightMenuOptions/WeightMenuOptions.tsx:30
+#: src/components/editor/WeightMenu/WeightMenuOptions/WeightMenuOptions.tsx:34
+msgid "Waga odpowiedzi"
+msgstr "Answer weight"
+
+#: src/components/editor/WeightMenu/WeightMenu.tsx:28
+msgid "Waga odpowiedzi: ×{shown}"
+msgstr "Answer weight: ×{shown}"
 
 #: src/constants/home.ts:252
 msgid "Warszawski Radar Wyborczy"
@@ -1558,6 +1627,7 @@ msgid "Wróć do kategorii"
 msgstr "Back to categories"
 
 #: src/components/home/QuizSection/QuizSectionTabs/QuizSectionTabs.constants.ts:13
+#: src/components/shared/OrientationPicker/PickerFilter/PickerFilter.tsx:30
 msgid "Wszystkie"
 msgstr "All"
 
@@ -1676,6 +1746,7 @@ msgstr "Instead of politics, let's argue about music!"
 
 #: src/components/account/AuthCard/AuthCard.tsx:55
 #: src/components/results/ResultsColumns/ResultsColumn/ResultsModule/ModuleDrawing/ModuleInfoDialog/ModuleInfoDialog.tsx:54
+#: src/components/shared/OrientationPicker/OrientationPicker.tsx:57
 msgid "Zamknij"
 msgstr "Close"
 
@@ -1710,9 +1781,13 @@ msgstr "Raising a point of order"
 
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/AgreementBar/AgreementBar.tsx:23
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/AgreementBar/AgreementBar.tsx:28
-#: src/constants/comparison.ts:10
+#: src/constants/comparison.ts:16
 msgid "Zgodność"
 msgstr "Agreement"
+
+#: src/components/shared/OrientationSlot/OrientationSlotCompact/OrientationSlotCompact.tsx:24
+msgid "Zmień orientację: {name}"
+msgstr "Change the orientation: {name}"
 
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/utils/hooks/useResultsComparison.ts:44
 msgid "Znajomy"

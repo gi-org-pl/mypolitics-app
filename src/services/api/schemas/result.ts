@@ -13,6 +13,14 @@ export const resultOrientationResponseSchema = z.object({
   maxPossible: z.number(),
 });
 
+// A category the taker prioritised: the API sends each as an object with its
+// identifier (and its name and weight, which the app takes from the quiz);
+// a bare identifier is read as well.
+export const resultPrioritizedCategoryResponseSchema = z.union([
+  id,
+  z.object({ id }).transform((category) => category.id),
+]);
+
 export const resultAnswerResponseSchema = z.object({
   questionId: id,
   answerId: id,
@@ -37,6 +45,7 @@ export const resultResponseSchema = z.object({
     .optional()
     .catch(undefined),
   answers: z.unknown(),
+  prioritizedCategories: z.unknown(),
 });
 
 export type ResultOrientationResponse = z.infer<

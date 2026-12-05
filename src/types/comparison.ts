@@ -37,6 +37,25 @@ export const Agreement = {
 
 export type Agreement = (typeof Agreement)[keyof typeof Agreement];
 
+// Which questions a comparison lists by how far the answers are apart. An
+// enum, like ComparisonMode.
+export const DifferenceFilter = {
+  Difference: "difference", // the answers differ
+  Agreement: "agreement", // the same answer
+  All: "all", // every question, also those that cannot be compared
+} as const;
+
+export type DifferenceFilter =
+  (typeof DifferenceFilter)[keyof typeof DifferenceFilter];
+
+// How a group stands on one question: how far apart its answers are at most,
+// and whether all of them chose the same answer. Absent spread = fewer than
+// two of them answered, so there is nothing to compare.
+export interface GroupSplit {
+  spread?: number;
+  isUnanimous: boolean;
+}
+
 // A question of the quiz with what each side answers it, and how they stand.
 export interface ComparedQuestion {
   question: SurveyQuestion;
@@ -50,4 +69,33 @@ export interface ComparedQuestion {
 export interface OrientationComparison {
   canCompare: (orientationId: string) => boolean;
   compare: (orientationId: string) => void; // shows the comparison tab, comparing with that orientation
+}
+
+// The agreement of two people of a comparison. People are named by their
+// place in the list of the comparison, the taker first; `first` comes before
+// `second` in that list. The score is the agreement score of the two, 0-100,
+// computed as for a friend today. Absent = no question both answered.
+export interface PairAgreement {
+  first: number;
+  second: number;
+  score?: number;
+}
+
+// Where a score of a pair stands, from a clear difference to a clear
+// agreement, in five steps. An enum, like ComparisonMode.
+export const AgreementLevel = {
+  StrongDifference: "strong-difference",
+  Difference: "difference",
+  Even: "even",
+  Agreement: "agreement",
+  StrongAgreement: "strong-agreement",
+} as const;
+
+export type AgreementLevel =
+  (typeof AgreementLevel)[keyof typeof AgreementLevel];
+
+// One cell of the matrix of pairs: a pair, and the step its score is on.
+// Absent level = the pair has no score.
+export interface PairMatrixCell extends PairAgreement {
+  level?: AgreementLevel;
 }

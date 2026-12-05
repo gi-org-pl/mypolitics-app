@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { ComparisonMode, type OrientationSide } from "@/types/comparison";
-import { getAgreementScore } from "@/utils/comparison/getAgreementScore";
+import { getAgreementScore } from "@/utils/comparison/agreement/getAgreementScore";
 import { friendModules } from "@/utils/result-modules/resolvedModules.fixtures";
 import { createOrientation } from "@/utils/vitest/createOrientation";
 

@@ -1,5 +1,5 @@
 import { ComparisonMode, type OtherSide } from "@/types/comparison";
-import { getAgreementScore } from "@/utils/comparison/getAgreementScore";
+import { getAgreementScore } from "@/utils/comparison/agreement/getAgreementScore";
 import { resolveModules } from "@/utils/result-modules/resolveModules";
 
 import { COMPARISON_VIEWS } from "../../ResultsComparison.constants";
