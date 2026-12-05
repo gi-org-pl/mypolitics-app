@@ -5,10 +5,16 @@ export interface ImageRules {
   height: number;
 }
 
-export type ImageDropError = "type" | "size" | "dimensions" | "unreadable";
+// What was wrong with a file, with what was found where it helps to say it.
+export type ImageDropError =
+  | { code: "type" }
+  | { code: "size"; bytes: number }
+  | { code: "dimensions"; width: number; height: number }
+  | { code: "unreadable" };
 
 export interface ImageDropProps {
   label: string; // "Baner (opcjonalnie)"
+  shape?: "wide" | "square"; // wide: 336 px, for the banner; square: 200 px, for the logo
   requirements: string; // "JPG lub PNG · 1200 × 630 px · do 2 MB", shown inside the field
   rules: ImageRules;
   previewUrl?: string; // the image chosen before

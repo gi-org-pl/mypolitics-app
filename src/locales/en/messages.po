@@ -262,7 +262,7 @@ msgstr "E-mail address"
 msgid "Akceptuję"
 msgstr "I accept"
 
-#: src/components/editor/ImageDrop/ImageDrop.tsx:58
+#: src/components/editor/ImageDrop/ImageDrop.tsx:79
 msgid "albo przeciągnij tutaj"
 msgstr "or drag it here"
 
@@ -779,7 +779,7 @@ msgctxt "checkpoint-position-puzzle-miss"
 msgid "Nie tym razem"
 msgstr "Not this time"
 
-#: src/components/editor/ImageDrop/ImageDrop.constants.ts:12
+#: src/components/editor/ImageDrop/ImageDropMessage/ImageDropMessage.tsx:25
 msgid "Nie udało się odczytać obrazu."
 msgstr "The image could not be read."
 
@@ -869,10 +869,6 @@ msgstr "About"
 msgid "Obradujemy przy okrągłym stole"
 msgstr "Deliberating at the round table"
 
-#: src/components/editor/ImageDrop/ImageDrop.constants.ts:11
-msgid "Obraz ma inny rozmiar niż wymagany."
-msgstr "The image is not the required size."
-
 #: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts:52
 msgid "Odwiedź nasz kanał na YouTube"
 msgstr "Visit our YouTube channel"
@@ -944,10 +940,6 @@ msgstr "The platform is built by volunteers with the support of experts. We have
 #: src/components/survey/SurveyDemographics/SurveyDemographics.constants.ts:7
 msgid "Płeć"
 msgstr "Gender"
-
-#: src/components/editor/ImageDrop/ImageDrop.constants.ts:10
-msgid "Plik jest za duży."
-msgstr "The file is too large."
 
 #: src/constants/checkpoint.ts:411
 msgctxt "checkpoint-axis-puzzle-ask"
@@ -1295,9 +1287,19 @@ msgctxt "checkpoint-axis-closeness-double"
 msgid "Tego już jesteśmy pewni"
 msgstr "Of this we are sure"
 
-#: src/components/editor/ImageDrop/ImageDrop.constants.ts:9
+#: src/components/editor/ImageDrop/ImageDropMessage/ImageDropMessage.tsx:15
 msgid "Ten format pliku nie pasuje."
 msgstr "This file format does not fit."
+
+#. placeholder {0}: error.width
+#. placeholder {1}: error.height
+#: src/components/editor/ImageDrop/ImageDropMessage/ImageDropMessage.tsx:23
+msgid "Ten obraz ma {0} × {1} px."
+msgstr "This image is {0} × {1} px."
+
+#: src/components/editor/ImageDrop/ImageDropMessage/ImageDropMessage.tsx:20
+msgid "Ten plik ma {megabytes} MB. Wybierz mniejszy."
+msgstr "This file is {megabytes} MB. Choose a smaller one."
 
 #: src/components/results/ResultsScreen/ResultsScreenNotice/ResultsScreenNotice.constants.ts:27
 msgid "Ten quiz nie ma jeszcze widoku wyników"
@@ -1465,7 +1467,7 @@ msgstr "Hide axes"
 msgid "Ukryta postać jest blisko Ciebie"
 msgstr "A hidden character is close to you"
 
-#: src/components/editor/ImageDrop/ImageDrop.tsx:39
+#: src/components/editor/ImageDrop/ImageDrop.tsx:57
 msgid "Usuń obraz"
 msgstr "Remove the image"
 
@@ -1553,7 +1555,7 @@ msgstr "All the quadrants of the compass are behind you now."
 msgid "Wybierz inny sposób"
 msgstr "Choose another way"
 
-#: src/components/editor/ImageDrop/ImageDrop.tsx:55
+#: src/components/editor/ImageDrop/ImageDrop.tsx:76
 msgid "Wybierz plik"
 msgstr "Choose a file"
 

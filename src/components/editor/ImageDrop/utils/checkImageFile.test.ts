@@ -28,20 +28,20 @@ describe("checkImageFile()", () => {
           RULES,
           sized(2, 2),
         ),
-      ).toEqual({ ok: false, error: "type" });
+      ).toEqual({ ok: false, error: { code: "type" } });
       expect(await checkImageFile(png("123456"), RULES, sized(2, 2))).toEqual({
         ok: false,
-        error: "size",
+        error: { code: "size", bytes: 6 },
       });
       expect(await checkImageFile(png(), RULES, sized(3, 2))).toEqual({
         ok: false,
-        error: "dimensions",
+        error: { code: "dimensions", width: 3, height: 2 },
       });
       expect(
         await checkImageFile(png(), RULES, async () => {
           throw new Error("x");
         }),
-      ).toEqual({ ok: false, error: "unreadable" });
+      ).toEqual({ ok: false, error: { code: "unreadable" } });
     });
   });
 

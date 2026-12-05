@@ -82,7 +82,9 @@ describe("<ImageDrop />", () => {
     it("does nothing when nothing is dropped", () => {
       const onFile = setup();
 
-      fireEvent.drop(screen.getByTestId("image-drop"), { dataTransfer: { files: [] } });
+      fireEvent.drop(screen.getByTestId("image-drop"), {
+        dataTransfer: { files: [] },
+      });
 
       expect(onFile).not.toHaveBeenCalled();
       expect(screen.queryByRole("alert")).toBeNull();

@@ -10,17 +10,18 @@ export const checkImageFile = async (
   | { ok: true; size: { width: number; height: number } }
   | { ok: false; error: ImageDropError }
 > => {
-  if (!rules.types.includes(file.type)) return { ok: false, error: "type" };
+  if (!rules.types.includes(file.type))
+    return { ok: false, error: { code: "type" } };
   if (rules.maxBytes !== undefined && file.size > rules.maxBytes)
-    return { ok: false, error: "size" };
+    return { ok: false, error: { code: "size", bytes: file.size } };
 
   try {
     const size = await readSize(file);
 
     return size.width === rules.width && size.height === rules.height
       ? { ok: true, size }
-      : { ok: false, error: "dimensions" };
+      : { ok: false, error: { code: "dimensions", ...size } };
   } catch {
-    return { ok: false, error: "unreadable" };
+    return { ok: false, error: { code: "unreadable" } };
   }
 };
