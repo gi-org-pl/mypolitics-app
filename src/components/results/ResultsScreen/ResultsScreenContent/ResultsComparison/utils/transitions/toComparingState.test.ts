@@ -6,8 +6,8 @@ import {
   type OrientationSide,
 } from "@/types/comparison";
 import { getAgreementScore } from "@/utils/comparison/agreement/getAgreementScore";
+import { getComparisonCounts } from "@/utils/comparison/agreement/getComparisonCounts";
 import { getComparedQuestions } from "@/utils/comparison/answers/getComparedQuestions";
-import { getComparisonCounts } from "@/utils/comparison/getComparisonCounts";
 import { friendModules } from "@/utils/result-modules/resolvedModules.fixtures";
 import { createOrientation } from "@/utils/vitest/createOrientation";
 
