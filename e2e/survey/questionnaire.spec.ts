@@ -1053,6 +1053,105 @@ test.describe("Feature: Questionnaire", () => {
     });
   });
 
+  test("Scenario: A taker moves through the quiz with the arrows, Space and Backspace", async ({
+    page,
+  }) => {
+    const explanation = page
+      .getByRole("main")
+      .getByRole("button", { name: "Stawka zależna od zamożności to..." });
+    const waitForUnlock = () =>
+      expect(page.locator("[data-locked]")).toHaveAttribute(
+        "data-locked",
+        "false",
+      );
+
+    await test.step("Given a user opened the quiz and skipped the categories", async () => {
+      await openQuiz(page);
+      await getButton(page, "Pomiń").click();
+      await expectQuestion(page, FIRST_QUESTION);
+      await waitForUnlock();
+    });
+
+    await test.step("When they hold Ctrl", async () => {
+      await page.keyboard.down("Control");
+    });
+
+    await test.step("Then back, skip, the explanation and reset show their keys", async () => {
+      for (const control of [
+        getButton(page, "Poprzednie pytanie"),
+        getButton(page, "Pomiń"),
+        getButton(page, "Zacznij od nowa"),
+      ]) {
+        await expect(
+          control.getByTestId("survey-answer-shortcut"),
+        ).toBeVisible();
+      }
+      await expect(
+        page.getByTestId("survey-shortcut-below").filter({ hasText: "Spacja" }),
+      ).toBeVisible();
+      await page.keyboard.up("Control");
+      await expect(page.getByTestId("survey-answer-shortcut")).toHaveCount(0);
+    });
+
+    await test.step("When they press Space", async () => {
+      await page.keyboard.press("Space");
+    });
+
+    await test.step("Then the explanation opens, and the page does not scroll", async () => {
+      await expect(explanation).toHaveAttribute("aria-expanded", "true");
+      expect(await page.evaluate(() => window.scrollY)).toBe(0);
+    });
+
+    await test.step("When they press Space again", async () => {
+      await page.keyboard.press("Space");
+    });
+
+    await test.step("Then the explanation closes", async () => {
+      await expect(explanation).toHaveAttribute("aria-expanded", "false");
+    });
+
+    await test.step("When they press the right arrow", async () => {
+      await page.keyboard.press("ArrowRight");
+    });
+
+    await test.step("Then the question is skipped", async () => {
+      await expectQuestion(page, SECOND_QUESTION);
+    });
+
+    await test.step("When they press the left arrow", async () => {
+      await waitForUnlock();
+      await page.keyboard.press("ArrowLeft");
+    });
+
+    await test.step("Then the first question is back", async () => {
+      await expectQuestion(page, FIRST_QUESTION);
+    });
+
+    await test.step("Then Backspace does nothing while there is nothing to start again", async () => {
+      await waitForUnlock();
+      await expect(getButton(page, "Zacznij od nowa")).toBeDisabled();
+      await page.keyboard.press("Backspace");
+      await expect(page.getByRole("dialog")).toHaveCount(0);
+    });
+
+    await test.step("When they skip the question again and press Backspace", async () => {
+      await page.keyboard.press("ArrowRight");
+      await expectQuestion(page, SECOND_QUESTION);
+      await waitForUnlock();
+      await page.keyboard.press("Backspace");
+    });
+
+    await test.step("Then the quiz asks before starting again, and the arrows do nothing behind the dialog", async () => {
+      const dialog = page.getByRole("dialog", { name: "Rozpocząć od nowa?" });
+
+      await expect(dialog).toBeVisible();
+      await page.keyboard.press("ArrowLeft");
+      await page.keyboard.press("Escape");
+      await expect(page.getByRole("dialog")).toHaveCount(0);
+      await expectQuestion(page, SECOND_QUESTION);
+    });
+  });
+
   test("Scenario: A taker on a 360 px phone reads the category of the question", async ({
     page,
   }) => {
@@ -1181,6 +1280,41 @@ test.describe("Feature: Questionnaire checkpoints - halfway through", () => {
       await expectQuestion(page, sixthQuestion);
       await expect(getCheckpoint(page)).toHaveCount(0);
       await expect(getButton(page, "Poprzednie pytanie")).toBeEnabled();
+    });
+  });
+
+  test("Scenario: A taker goes on past a checkpoint with the right arrow", async ({
+    page,
+  }) => {
+    await test.step("Given a user answered the first five questions and sees the checkpoint", async () => {
+      await openCheckpointQuiz(page);
+      await answerQuestions(
+        page,
+        CHECKPOINT_QUESTIONS,
+        midpoint,
+        "Częściowo za",
+      );
+      await expect(getCheckpoint(page)).toBeVisible();
+      await expect(page.locator("[data-locked]")).toHaveAttribute(
+        "data-locked",
+        "false",
+      );
+    });
+
+    await test.step('Then "Dalej" names the right arrow as its key', async () => {
+      await expect(getButton(page, "Dalej")).toHaveAttribute(
+        "aria-keyshortcuts",
+        "ArrowRight",
+      );
+    });
+
+    await test.step("When they press the right arrow", async () => {
+      await page.keyboard.press("ArrowRight");
+    });
+
+    await test.step("Then they see the sixth question", async () => {
+      await expectQuestion(page, sixthQuestion);
+      await expect(getCheckpoint(page)).toHaveCount(0);
     });
   });
 
