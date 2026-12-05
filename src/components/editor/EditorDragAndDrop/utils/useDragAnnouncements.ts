@@ -4,15 +4,6 @@ import { useLingui } from "@lingui/react/macro";
 import type { EditorDragData, EditorDropData } from "@/types/editor-dnd";
 import { isAlreadyPlaced } from "@/utils/editor-dnd/isAlreadyPlaced";
 
-const dataOf = (entry: { data: { current?: unknown } } | null) =>
-  entry?.data.current as EditorDragData | EditorDropData | undefined;
-
-const isAlreadyIn = (
-  active: { data: { current?: unknown } },
-  over: { data: { current?: unknown } } | null,
-) =>
-  isAlreadyPlaced(dataOf(active) as EditorDragData | undefined, dataOf(over));
-
 const labelOf = (entry: { data: { current?: unknown } } | null) =>
   (entry?.data.current as { label?: string } | undefined)?.label ?? "";
 
@@ -34,14 +25,20 @@ export const useDragAnnouncements = (): {
       onDragOver: ({ active, over }) => {
         if (!over) return t`${labelOf(active)} poza miejscem upuszczenia.`;
 
-        return isAlreadyIn(active, over)
+        return isAlreadyPlaced(
+          active.data.current as EditorDragData | undefined,
+          over.data.current as EditorDropData | undefined,
+        )
           ? t`${labelOf(active)} nad: ${labelOf(over)}, już tu jest.`
           : t`${labelOf(active)} nad: ${labelOf(over)}.`;
       },
       onDragEnd: ({ active, over }) => {
         if (!over) return t`Odłożono: ${labelOf(active)}.`;
 
-        return isAlreadyIn(active, over)
+        return isAlreadyPlaced(
+          active.data.current as EditorDragData | undefined,
+          over.data.current as EditorDropData | undefined,
+        )
           ? t`${labelOf(active)} już jest w: ${labelOf(over)}. Nic nie zmieniono.`
           : t`Upuszczono ${labelOf(active)} na: ${labelOf(over)}.`;
       },
