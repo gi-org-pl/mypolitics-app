@@ -228,7 +228,7 @@ describe("root Layout", () => {
       ).toHaveAttribute("content", "https://mypolitics.pl/og-image.png");
     });
 
-    it("keeps a route that says nothing out of search engines", () => {
+    it("lets search engines index a route that says nothing, as a result", () => {
       renderRoot();
 
       expect(
@@ -236,7 +236,7 @@ describe("root Layout", () => {
       ).toHaveLength(1);
       expect(
         document.head.querySelector('meta[name="robots"]'),
-      ).toHaveAttribute("content", "noindex");
+      ).toHaveAttribute("content", "index, follow");
     });
   });
 

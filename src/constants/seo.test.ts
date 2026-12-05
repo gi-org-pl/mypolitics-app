@@ -32,7 +32,7 @@ describe("INDEXABLE_PATHS", () => {
     expect(new Set(INDEXABLE_PATHS).size).toBe(INDEXABLE_PATHS.length);
   });
 
-  it("lists no result and no sign-in page, which are never indexed", () => {
+  it("lists no result (created after the build) and no sign-in page (never indexed)", () => {
     expect(
       INDEXABLE_PATHS.filter(
         (path) => path.startsWith("/results") || path.startsWith("/login"),
