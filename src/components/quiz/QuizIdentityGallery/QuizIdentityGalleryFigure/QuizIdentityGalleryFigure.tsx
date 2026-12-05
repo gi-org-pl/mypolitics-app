@@ -3,7 +3,7 @@ import { OrientationAvatar } from "@/components/shared/OrientationAvatar/Orienta
 import type { QuizIdentityGalleryFigureProps } from "./QuizIdentityGalleryFigure.types";
 
 // One identity of the gallery: its avatar (96 px) over its name, in a
-// 128 px column; the name wraps to two lines at most.
+// 128 px column; the name wraps and is read in full.
 export const QuizIdentityGalleryFigure = ({
   orientation,
 }: QuizIdentityGalleryFigureProps) => (
@@ -14,7 +14,7 @@ export const QuizIdentityGalleryFigure = ({
         color={orientation.color}
         size="portrait"
       />
-      <figcaption className="line-clamp-2 text-base leading-5 font-bold wrap-break-word text-gi-primary">
+      <figcaption className="text-base leading-5 font-bold wrap-break-word text-gi-primary">
         {orientation.name}
       </figcaption>
     </figure>

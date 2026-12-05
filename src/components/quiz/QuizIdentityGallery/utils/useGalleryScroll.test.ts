@@ -14,11 +14,19 @@ const createRow = (scrollWidth = 1000) => {
   return row;
 };
 
+// Renders the hook and hands it the row, as the row's ref would.
+const renderWithRow = (row: HTMLElement) => {
+  const view = renderHook(() => useGalleryScroll());
+
+  act(() => view.result.current.rowRef(row));
+
+  return view;
+};
+
 describe("useGalleryScroll()", () => {
   describe("given a row at its start that overflows", () => {
     it("can go forward and not back", () => {
-      const row = createRow();
-      const { result } = renderHook(() => useGalleryScroll({ current: row }));
+      const { result } = renderWithRow(createRow());
 
       expect(result.current.canGoBack).toBe(false);
       expect(result.current.canGoForward).toBe(true);
@@ -28,7 +36,7 @@ describe("useGalleryScroll()", () => {
   describe("when the row scrolls", () => {
     it("follows where it can go", () => {
       const row = createRow();
-      const { result } = renderHook(() => useGalleryScroll({ current: row }));
+      const { result } = renderWithRow(row);
 
       act(() => {
         row.scrollLeft = 600;
@@ -42,9 +50,7 @@ describe("useGalleryScroll()", () => {
 
   describe("given a row that does not overflow", () => {
     it("can go nowhere", () => {
-      const { result } = renderHook(() =>
-        useGalleryScroll({ current: createRow(400) }),
-      );
+      const { result } = renderWithRow(createRow(400));
 
       expect(result.current).toMatchObject({
         canGoBack: false,
@@ -56,7 +62,7 @@ describe("useGalleryScroll()", () => {
   describe("when a button is pressed", () => {
     it("scrolls by most of the visible width, back or forward", () => {
       const row = createRow();
-      const { result } = renderHook(() => useGalleryScroll({ current: row }));
+      const { result } = renderWithRow(row);
 
       result.current.goForward();
       result.current.goBack();
@@ -66,12 +72,16 @@ describe("useGalleryScroll()", () => {
     });
   });
 
-  describe("given no row", () => {
-    it("can go nowhere and does nothing on a press", () => {
-      const { result } = renderHook(() => useGalleryScroll({ current: null }));
+  describe("before the row is there", () => {
+    it("can go nowhere and does nothing on a press, then follows the row once it comes", () => {
+      const { result } = renderHook(() => useGalleryScroll());
 
       expect(() => result.current.goForward()).not.toThrow();
       expect(result.current.canGoForward).toBe(false);
+
+      act(() => result.current.rowRef(createRow()));
+
+      expect(result.current.canGoForward).toBe(true);
     });
   });
 });
