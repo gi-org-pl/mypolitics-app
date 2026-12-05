@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { AVATAR_PRESETS } from "@/constants/avatar/avatarPresets";
 import type { AvatarConfig, AvatarStyle } from "@/types/avatar";
@@ -80,6 +80,28 @@ describe("loadAvatarDrawing()", () => {
       }
 
       expect(loadAvatarDrawing(avatar("04"), disc(0))).toBe(oldest);
+    });
+  });
+
+  describe("given a style whose chunk fails to load", () => {
+    it("fails, and loads it again on the next call", async () => {
+      let isOffline = true;
+
+      vi.resetModules();
+      vi.doMock("./drawAvatarStyle04", async (importOriginal) => {
+        if (isOffline) throw new Error("The chunk did not load.");
+
+        return importOriginal();
+      });
+      const { loadAvatarDrawing: load } = await import("./loadAvatarDrawing");
+
+      await expect(load(avatar("04"), "#4E8EAC")).rejects.toThrow();
+
+      isOffline = false;
+      vi.resetModules();
+
+      expect(await load(avatar("04"), "#4E8EAC")).toContain('fill="#4E8EAC"');
+      vi.doUnmock("./drawAvatarStyle04");
     });
   });
 });

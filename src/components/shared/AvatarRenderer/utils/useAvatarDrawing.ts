@@ -7,7 +7,7 @@ import { toLongHex } from "@/utils/color/toLongHex";
 
 // The disc colour of an avatar (the orientation colour, or the palette's
 // dark grey when it is not a hex colour) and its drawing as an image
-// address - nothing while the style's library loads.
+// address - nothing while the style's library loads, or when it fails to.
 export const useAvatarDrawing = (config: AvatarConfig, color?: string) => {
   const disc = toLongHex(color) ?? AVATAR_FALLBACK_DISC;
   const drawing = loadAvatarDrawing(config, disc);
@@ -18,9 +18,14 @@ export const useAvatarDrawing = (config: AvatarConfig, color?: string) => {
     if (typeof drawing === "string") return;
     let isCurrent = true;
 
-    drawing.then(() => {
-      if (isCurrent) redraw();
-    });
+    // A drawing that fails to load leaves the disc; the next render of the
+    // avatar tries again.
+    drawing.then(
+      () => {
+        if (isCurrent) redraw();
+      },
+      () => undefined,
+    );
 
     return () => {
       isCurrent = false;

@@ -1,5 +1,7 @@
 import type { AvatarConfig, AvatarStyle } from "@/types/avatar";
 
+import { getAvatarDrawingKey } from "./getAvatarDrawingKey";
+
 type DrawStyle = (config: AvatarConfig, disc: string) => string;
 
 // Each style's part library is a chunk of its own, loaded when the first
@@ -20,13 +22,12 @@ const loaded = new Map<AvatarStyle, DrawStyle>();
 const drawings = new Map<string, string>();
 const pending = new Map<string, Promise<string>>();
 
-const sorted = (values: Readonly<Record<string, string>>) =>
-  Object.entries(values).sort(([a], [b]) => a.localeCompare(b));
-
 // An avatar drawn as SVG markup on a disc of the given colour (6 hex
 // digits), memoised by its keys: the markup at once when it has been drawn
 // or its style is loaded, else a promise of it - one per avatar, however
-// often it is asked for. An unknown style draws as 05.
+// often it is asked for. A promise that fails (the style's chunk did not
+// load) is forgotten, so the next call loads it again. An unknown style
+// draws as 05.
 export const loadAvatarDrawing = (
   config: AvatarConfig,
   disc: string,
@@ -34,14 +35,7 @@ export const loadAvatarDrawing = (
   const style: AvatarStyle = Object.hasOwn(STYLES, config.style)
     ? config.style
     : "05";
-  const key = JSON.stringify([
-    disc,
-    style,
-    config.symbol,
-    config.preset,
-    sorted(config.parts),
-    sorted(config.colors),
-  ]);
+  const key = getAvatarDrawingKey({ ...config, style }, disc);
   const drawn = drawings.get(key);
 
   if (drawn !== undefined) return drawn;
@@ -60,12 +54,13 @@ export const loadAvatarDrawing = (
   if (drawStyle !== undefined) return draw(drawStyle);
   const waiting =
     pending.get(key) ??
-    STYLES[style]().then((each) => {
-      loaded.set(style, each);
-      pending.delete(key);
+    STYLES[style]()
+      .then((each) => {
+        loaded.set(style, each);
 
-      return draw(each);
-    });
+        return draw(each);
+      })
+      .finally(() => pending.delete(key));
 
   pending.set(key, waiting);
 
