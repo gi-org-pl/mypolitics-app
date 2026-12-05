@@ -672,6 +672,10 @@ msgstr "Pieces in the quiz's colours come together into an identity's avatar, an
 msgid "Kiedyś to było... no właśnie, jak?"
 msgstr "Those were the days... but what were they like?"
 
+#: src/components/quiz/QuizIdentityGallery/QuizIdentityGallery.tsx:52
+msgid "Kim możesz być"
+msgstr "Who you can be"
+
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts:10
 msgid "Kobieta"
 msgstr "Woman"
@@ -899,6 +903,10 @@ msgstr "You are among the {percent}% of people who disagree with the thesis “{
 msgctxt "checkpoint-stats-for"
 msgid "Należysz do {percent}% osób, które popierają tezę „{thesis}”."
 msgstr "You are among the {percent}% of people who support the thesis “{thesis}”."
+
+#: src/components/quiz/QuizIdentityGallery/QuizIdentityGalleryButtons/QuizIdentityGalleryButtons.tsx:46
+msgid "Następne tożsamości"
+msgstr "Next identities"
 
 #: src/components/shared/Header/HeaderNav/HeaderNav.tsx:21
 msgid "Nawigacja główna"
@@ -1257,6 +1265,10 @@ msgstr "Skip"
 msgid "Poprzednie pytanie"
 msgstr "Previous question"
 
+#: src/components/quiz/QuizIdentityGallery/QuizIdentityGalleryButtons/QuizIdentityGalleryButtons.tsx:32
+msgid "Poprzednie tożsamości"
+msgstr "Previous identities"
+
 #: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialogActions/OrientationDetailsDialogActions.tsx:31
 msgid "Porównaj"
 msgstr "Compare"
@@ -1369,7 +1381,7 @@ msgstr "Counting once more"
 msgid "Przesuń wynik między biegunami"
 msgstr "Move the score between the poles"
 
-#: src/components/quiz/QuizExampleResults/QuizExampleChips/QuizExampleChip/QuizExampleChip.tsx:36
+#: src/components/quiz/QuizExampleResults/QuizExampleChips/QuizExampleChip/QuizExampleChip.tsx:34
 msgid "Przykład {number}"
 msgstr "Example {number}"
 
@@ -1736,6 +1748,10 @@ msgstr "Identity"
 #: src/constants/quiz-draft.ts:38
 msgid "Tożsamości"
 msgstr "Identities"
+
+#: src/components/quiz/QuizIdentityGallery/QuizIdentityGallery.tsx:64
+msgid "Tożsamości quizu"
+msgstr "The quiz's identities"
 
 #: src/constants/checkpoint.ts:419
 msgctxt "checkpoint-axis-puzzle-hit"

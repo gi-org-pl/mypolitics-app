@@ -155,5 +155,20 @@ test.describe("Feature: The landing page of a quiz", () => {
         page.getByText("Zobaczysz, gdzie stoisz na mapie poglądów."),
       ).toHaveCount(0);
     });
+
+    await test.step("And the gallery shows every identity the quiz can give", async () => {
+      await expect(
+        page.getByRole("heading", { level: 2, name: "Kim możesz być" }),
+      ).toBeVisible();
+      await expect(
+        page
+          .getByRole("region", { name: "Tożsamości quizu" })
+          .getByRole("figure"),
+      ).toHaveText([
+        "Zielony postępowiec",
+        "Narodowy konserwatysta",
+        "Pragmatyczny centrysta",
+      ]);
+    });
   });
 });
