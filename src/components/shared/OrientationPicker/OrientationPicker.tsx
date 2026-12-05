@@ -6,6 +6,11 @@ import { SearchField } from "@/components/results/SearchField/SearchField";
 import { TALL_BUTTON_CLASS_NAME } from "@/constants/button";
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import { BUTTON_ICON_MASK_CLASS_NAME } from "@/constants/icon";
+import {
+  POP_IN_CLASS_NAME,
+  SLIDE_UP_CLASS_NAME,
+  TINT_CLASS_NAME,
+} from "@/constants/motion";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 
 import type { OrientationPickerProps } from "./OrientationPicker.types";
@@ -37,7 +42,7 @@ export const OrientationPicker = ({
     <section
       aria-label={`${heading} ${targetName}`}
       data-testid="orientation-picker"
-      className={`flex flex-col gap-3 bg-white p-4 ${variant === "sheet" ? "w-full rounded-t-3xl" : "w-full max-w-90 rounded-3xl border border-gi-light-gray-dark shadow-lg"}`}
+      className={`flex flex-col gap-3 bg-white p-4 ${variant === "sheet" ? `w-full rounded-t-3xl ${SLIDE_UP_CLASS_NAME}` : `w-full max-w-90 origin-top rounded-3xl border border-gi-light-gray-dark shadow-lg ${POP_IN_CLASS_NAME}`}`}
     >
       {variant === "sheet" && (
         <span
@@ -56,7 +61,7 @@ export const OrientationPicker = ({
           type="button"
           aria-label={t`Zamknij`}
           onClick={onClose}
-          className={`flex size-10 shrink-0 items-center justify-center rounded-full text-gi-primary hover:bg-gi-ash ${FOCUS_CLASS_NAME}`}
+          className={`flex size-10 shrink-0 items-center justify-center rounded-full text-gi-primary hover:bg-gi-ash ${TINT_CLASS_NAME} ${FOCUS_CLASS_NAME}`}
         >
           <span
             className={`${BUTTON_ICON_MASK_CLASS_NAME} size-4 mask-contain`}

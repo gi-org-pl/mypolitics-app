@@ -1,3 +1,5 @@
+import { TINT_CLASS_NAME } from "@/constants/motion";
+
 // The grey track with the segments side by side, 2 px apart and 2 px in from
 // its edge. Athena's radio group lays its items out on a grid; here they
 // share the track's width.
@@ -5,9 +7,8 @@ export const SEGMENTED_TRACK_CLASS_NAME =
   "flex w-full gap-0.5 rounded-full bg-gi-ash p-0.5";
 
 // One segment, 36 px tall. The radio inside it is hidden, so the segment
-// shows the keyboard focus for it.
-export const SEGMENT_CLASS_NAME =
-  "flex h-9 min-w-0 flex-1 cursor-pointer items-center justify-center rounded-full px-2 text-base leading-5 font-bold has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-gi-primary";
+// shows the keyboard focus for it. Its fill moves when it is chosen or left.
+export const SEGMENT_CLASS_NAME = `flex h-9 min-w-0 flex-1 cursor-pointer items-center justify-center rounded-full px-2 text-base leading-5 font-bold has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-gi-primary ${TINT_CLASS_NAME}`;
 
 export const CHOSEN_SEGMENT_CLASS_NAME = "bg-gi-primary text-white";
 
