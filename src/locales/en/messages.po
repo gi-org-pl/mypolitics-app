@@ -105,11 +105,11 @@ msgstr "{name}: {percent}%"
 msgid "{name}: {quadrant}"
 msgstr "{name}: {quadrant}"
 
-#: src/components/shared/UniversalAxis/UniversalAxis.tsx:199
+#: src/components/shared/UniversalAxis/UniversalAxis.tsx:191
 msgid "{name}: {value}%"
 msgstr "{name}: {value}%"
 
-#: src/components/shared/UniversalAxis/UniversalAxis.tsx:199
+#: src/components/shared/UniversalAxis/UniversalAxis.tsx:191
 msgid "{name}: brak wyniku"
 msgstr "{name}: no result"
 
@@ -152,7 +152,7 @@ msgstr "{value}% confidence"
 msgid "{xAxis}: {x}, {yAxis}: {y}"
 msgstr "{xAxis}: {x}, {yAxis}: {y}"
 
-#: src/components/shared/Footer/FooterLeft/FooterLeft.tsx:15
+#: src/components/shared/Footer/FooterLeft/FooterLeft.tsx:17
 msgid "© {currentYear}"
 msgstr "© {currentYear}"
 
@@ -370,7 +370,7 @@ msgstr "No questions to show."
 
 #: src/components/results/HorizontalBarChart/HorizontalBarChartCategories/HorizontalBarChartCategoryHeading/HorizontalBarChartCategoryHeading.tsx:28
 #: src/components/results/NolanChart/utils/useNolanTitle.ts:17
-#: src/components/shared/UniversalAxis/UniversalAxis.tsx:225
+#: src/components/shared/UniversalAxis/UniversalAxis.tsx:209
 msgid "Brak wyniku"
 msgstr "No result"
 
@@ -552,7 +552,7 @@ msgstr "Philosophical"
 msgid "Formatowanie"
 msgstr "Formatting"
 
-#: src/components/shared/Footer/FooterLeft/FooterLeft.tsx:26
+#: src/components/shared/Footer/FooterLeft/FooterLeft.tsx:28
 msgid "Generacja Innowacja"
 msgstr "Generacja Innowacja"
 
@@ -901,7 +901,7 @@ msgstr "My result identifier"
 msgid "My tym błędem otwieramy oczy niedowiarkom! Mówimy: to jest nasz błąd, przez nas zrobiony, i to nie jest nasze ostatnie słowo!"
 msgstr "With this error we open the eyes of the doubters! We say: this is our error, made by us, and it is not our last word!"
 
-#: src/components/shared/Footer/FooterLeft/FooterLeft.tsx:18
+#: src/components/shared/Footer/FooterLeft/FooterLeft.tsx:20
 #: src/constants/home.ts:225
 msgid "myPolitics"
 msgstr "myPolitics"
@@ -1118,7 +1118,7 @@ msgstr "Answers"
 
 #. placeholder {0}: coverage.answered
 #. placeholder {1}: coverage.total
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/OrientationList/OrientationListItem/OrientationListItem.tsx:50
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/OrientationList/OrientationListItem/OrientationListItem.tsx:53
 msgid "Odpowiedzi na {0} z {1} pytań"
 msgstr "Answers to {0} of {1} questions"
 
@@ -1341,7 +1341,7 @@ msgstr "Skip"
 msgid "Poprzednie pytanie"
 msgstr "Previous question"
 
-#: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialogActions/OrientationDetailsDialogActions.tsx:31
+#: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialogActions/OrientationDetailsDialogActions.tsx:32
 msgid "Porównaj"
 msgstr "Compare"
 
@@ -1349,17 +1349,17 @@ msgstr "Compare"
 #~ msgid "Porównanie będzie dostępne wkrótce."
 #~ msgstr "Comparison is coming soon."
 
-#: src/components/shared/UniversalAxis/UniversalAxis.tsx:206
-#: src/components/shared/UniversalAxis/UniversalAxis.tsx:216
+#: src/components/shared/UniversalAxis/UniversalAxis.tsx:198
+#: src/components/shared/UniversalAxis/utils/useGroupDescription.ts:18
 msgid "porównanie z {name}"
 msgstr "compared with {name}"
 
 #. placeholder {0}: Math.round(value)
-#: src/components/shared/UniversalAxis/UniversalAxis.tsx:215
+#: src/components/shared/UniversalAxis/utils/useGroupDescription.ts:17
 msgid "porównanie z {name}: {0}%"
 msgstr "compared with {name}: {0}%"
 
-#: src/components/shared/UniversalAxis/UniversalAxis.tsx:208
+#: src/components/shared/UniversalAxis/UniversalAxis.tsx:200
 msgid "porównanie z {name}: {value}%"
 msgstr "compared with {name}: {value}%"
 
