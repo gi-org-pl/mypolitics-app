@@ -103,3 +103,21 @@ export type QuizDraftReadError = "not-a-draft" | "duplicate-id" | "version";
 export type QuizDraftReadResult =
   | { ok: true; draft: QuizDraft; notices: QuizDraftNotice[] }
   | { ok: false; error: QuizDraftReadError; version?: number };
+
+// The lists of a draft whose items are moved, added and removed as a whole.
+export type DraftList =
+  | "orientations"
+  | "categories"
+  | "questions"
+  | "axes"
+  | "resultModules";
+
+export type DraftListItem<List extends DraftList> = QuizDraft[List][number];
+
+export type AxisSide = keyof AxisDraft["sides"];
+
+// Which entity a setting or text belongs to.
+export type DraftEntityRef =
+  | { entity: "quiz" }
+  | { entity: "orientation" | "category" | "question" | "axis"; id: string }
+  | { entity: "answer"; questionId: string; id: string };
