@@ -41,6 +41,63 @@ export interface NolanPosition {
   poles: { horizontal: NolanPoleSide; vertical: NolanPoleSide };
 }
 
+// A point of the compass plane: x and y from -1 to 1, y up.
+export interface CompassPlanePoint {
+  x: number;
+  y: number;
+}
+
+// One step of the path of contributions: where the taker stands after a
+// question, each axis measured against its maximum over the whole quiz, and
+// what that question's answer moved. The first step is the start, at the
+// centre, before any question.
+export interface ContributionStep extends CompassPlanePoint {
+  questionNumber: number; // the place of the question in the quiz, from 1; 0 for the start
+  questionId?: string; // absent for the start
+  answerId?: string; // absent for the start and for a skipped question
+  categoryId?: string; // the question's category; absent for the start and for a question without one
+  feedsCompass: boolean; // whether the question feeds either axis of the compass
+  move: CompassPlanePoint; // what the answer moved; nothing for a skip
+}
+
+// How far a category moved the taker along one axis, and towards which pole
+// (start: left on the horizontal axis, down on the vertical one).
+export interface CompassAxisMove {
+  size: "slightly" | "clearly";
+  towards: NolanPoleSide;
+}
+
+// What one category of questions did to the position, in the order of the
+// quiz: an arrow from where it started to where it ended when it moved the
+// position enough, a minor move below that, nothing when none of its
+// questions feeds the compass.
+export interface CategoryArrow {
+  categoryId: string;
+  kind: "arrow" | "minor" | "none";
+  number: number | null; // the arrow's number, from 1 in the order of the quiz; null unless an arrow
+  from: CompassPlanePoint;
+  to: CompassPlanePoint;
+  firstQuestionNumber: number;
+  lastQuestionNumber: number;
+  horizontal: CompassAxisMove | null; // null when the move along the axis is too small to name
+  vertical: CompassAxisMove | null;
+}
+
+// The answers that moved the taker most along one axis, and how many more
+// moved it exactly as much as the last of them.
+export interface TopAnswers {
+  steps: ContributionStep[];
+  tiedCount: number;
+}
+
+// The part of the map a zoomed view shows: a square around a centre, half
+// as wide as `half`, magnified `scale` times.
+export interface CompassZoomWindow {
+  centre: CompassPlanePoint;
+  half: number;
+  scale: number;
+}
+
 export type ResultModuleType =
   | "header"
   | "single_axis"
