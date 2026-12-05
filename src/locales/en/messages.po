@@ -451,6 +451,10 @@ msgstr "Done"
 msgid "Identyfikator wyników znajomego"
 msgstr "A friend's result identifier"
 
+#: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialog.constants.ts:11
+msgid "Ideologia"
+msgstr "Ideology"
+
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireCategorySelect/SurveyQuestionnaireCategorySelect.tsx:26
 msgid "Idziemy dalej"
 msgstr "Let's go"
@@ -549,6 +553,10 @@ msgstr "Woman"
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts:24
 msgid "Kolorujemy wykresy"
 msgstr "Colouring the charts"
+
+#: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialog.constants.ts:14
+msgid "Kompas"
+msgstr "Compass"
 
 #: src/components/survey/SurveyCheckpointNolanPath/utils/useNolanPathDescription.ts:29
 msgid "Kompas: trasa przeszła przez {count} z 4 ćwiartek. Twoja pozycja jest teraz blisko środka."
@@ -873,6 +881,10 @@ msgstr "The {inflectedName} window was closed before signing in finished. Please
 msgid "Orientacja seksualna"
 msgstr "Sexual orientation"
 
+#: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialog.constants.ts:15
+msgid "Osoba"
+msgstr "Person"
+
 #: src/components/shared/Header/Header.tsx:46
 msgid "Otwórz menu nawigacji"
 msgstr "Open navigation menu"
@@ -880,6 +892,10 @@ msgstr "Open navigation menu"
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts:16
 msgid "Panowie, liczymy głosy"
 msgstr "Gentlemen, we are counting the votes"
+
+#: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialog.constants.ts:12
+msgid "Partia"
+msgstr "Party"
 
 #: src/components/survey/SurveyResultsCalculation/SurveyResultsCalculationActions/SurveyResultsCalculationActions.tsx:39
 msgid "Pełne wyniki"
@@ -977,6 +993,10 @@ msgstr "Skip"
 #: src/components/survey/SurveyControls/SurveyControls.tsx:38
 msgid "Poprzednie pytanie"
 msgstr "Previous question"
+
+#: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialog.tsx:84
+msgid "Porównaj"
+msgstr "Compare"
 
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ResultsComparison.tsx:7
 #~ msgid "Porównanie będzie dostępne wkrótce."
@@ -1196,6 +1216,10 @@ msgstr "Statistics: {name}"
 msgid "Strona główna"
 msgstr "Home page"
 
+#: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialog.tsx:118
+msgid "Strona internetowa"
+msgstr "Website"
+
 #: src/components/home/QuizSection/QuizSectionActions/QuizSectionActions.tsx:39
 msgid "Stwórz własny"
 msgstr "Create your own"
@@ -1206,7 +1230,7 @@ msgid "Szala się przechyla"
 msgstr "The scales are tipping"
 
 #. placeholder {0}: details.name
-#: src/components/shared/UniversalAxis/UniversalAxisDetails/UniversalAxisDetails.tsx:38
+#: src/components/shared/UniversalAxis/UniversalAxisDetails/UniversalAxisDetails.tsx:42
 msgid "Szczegóły: {0}"
 msgstr "Details: {0}"
 
@@ -1304,6 +1328,10 @@ msgstr "It shows more and more clearly"
 #: src/components/survey/SurveyDemographics/SurveyDemographicsInfo/SurveyDemographicsInfo.tsx:16
 msgid "To znaczy?"
 msgstr "Meaning?"
+
+#: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialog.constants.ts:13
+msgid "Tożsamość"
+msgstr "Identity"
 
 #: src/constants/checkpoint.ts:419
 msgctxt "checkpoint-axis-puzzle-hit"
@@ -1592,7 +1620,7 @@ msgstr "Instead of politics, let's argue about music!"
 
 #: src/components/account/AuthCard/AuthCard.tsx:55
 #: src/components/results/ResultsColumns/ResultsColumn/ResultsModule/ModuleDrawing/ModuleInfoDialog/ModuleInfoDialog.tsx:49
-#: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialog.tsx:56
+#: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialog.tsx:93
 msgid "Zamknij"
 msgstr "Close"
 

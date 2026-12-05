@@ -58,7 +58,7 @@ describe("<OrientationDetailsDialog />", () => {
         screen.getByText(/Pierwszy wiersz\.\s+Drugi wiersz\./),
       ).toHaveClass("whitespace-pre-line");
       expect(screen.getByRole("dialog")).toHaveAccessibleDescription(
-        /Przyroda przede wszystkim/,
+        /^Ideologia.*Przyroda przede wszystkim/,
       );
     });
 
@@ -78,6 +78,79 @@ describe("<OrientationDetailsDialog />", () => {
         screen.getByRole("dialog", { name: "<b>Liberał</b>" }),
       ).toBeInTheDocument();
       expect(screen.getByText('<img src="x"> opis')).toBeInTheDocument();
+    });
+  });
+
+  describe("given an orientation of a known kind, with a web page", () => {
+    it("names its kind over the name, and links its web page in a new tab", () => {
+      renderDialog({
+        orientation: { ...ORIENTATION, type: "party" },
+        details: {
+          name: "Zieloni",
+          text: "Partia.",
+          websiteUrl: "https://partiazieloni.pl",
+        },
+      });
+
+      const [label, spoken] = screen.getAllByText("Partia", { exact: true });
+
+      expect(label).toHaveAttribute("aria-hidden", "true");
+      expect(spoken).toHaveClass("sr-only");
+      expect(screen.getByRole("dialog")).toHaveAccessibleDescription(/^Partia/);
+      expect(
+        screen.getByRole("link", { name: "Strona internetowa" }),
+      ).toHaveAttribute("href", "https://partiazieloni.pl");
+      expect(
+        screen.getByRole("link", { name: "Strona internetowa" }),
+      ).toHaveAttribute("rel", "noopener noreferrer");
+    });
+
+    it("draws the band in the colour of the orientation", () => {
+      renderDialog();
+
+      const band = screen.getByTestId("orientation-details-band");
+
+      expect(band).toHaveClass("bg-(--orientation-color)/10");
+      expect(band.style.getPropertyValue("--orientation-color")).toBe(
+        "#4eb96f",
+      );
+    });
+  });
+
+  describe("given an orientation of no known kind, no colour and no web page", () => {
+    it("has no label of its kind, a neutral band and no link", () => {
+      renderDialog({
+        orientation: { ...ORIENTATION, type: "other", color: undefined },
+      });
+
+      expect(screen.queryByText("Ideologia")).toBeNull();
+      expect(screen.getByTestId("orientation-details-band")).toHaveClass(
+        "bg-gi-ash",
+      );
+      expect(screen.queryByRole("link")).toBeNull();
+    });
+  });
+
+  describe("given the result can be compared with it", () => {
+    it('offers "Porównaj" as its main action, and calls onCompare', () => {
+      const onCompare = vi.fn();
+
+      renderDialog({ onCompare });
+
+      fireEvent.click(screen.getByRole("button", { name: "Porównaj" }));
+
+      expect(onCompare).toHaveBeenCalledTimes(1);
+      expect(screen.getByRole("button", { name: "Zamknij" })).toBeEnabled();
+    });
+  });
+
+  describe("given the result cannot be compared with it", () => {
+    it('has no "Porównaj"', () => {
+      renderDialog();
+
+      expect(
+        screen.queryByRole("button", { name: "Porównaj" }),
+      ).not.toBeInTheDocument();
     });
   });
 

@@ -75,6 +75,10 @@ const toOrientation = (
   ...(description === undefined ? {} : { description }),
 });
 
+// The description of an identity the result is compared with, for its card.
+export const CONSERVATIVE_DESCRIPTION =
+  "Naród, tradycja i silne państwo są dla niego najważniejsze.";
+
 // The description of a pole of the economic axis, for its details.
 export const INTERVENTIONISM_DESCRIPTION =
   "Państwo kieruje gospodarką, gdy rynek sobie nie radzi.";
@@ -151,6 +155,7 @@ export const resultSurveyFixture = {
       "Narodowy konserwatysta",
       "#2c3e50",
       [IDS.right],
+      CONSERVATIVE_DESCRIPTION,
     ),
     // An identity no result of this file scores: it is in the quiz to be
     // compared with. It stands against the first question and for the second.

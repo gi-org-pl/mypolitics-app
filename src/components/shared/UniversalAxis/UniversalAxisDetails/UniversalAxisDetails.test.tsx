@@ -1,7 +1,8 @@
 import { fireEvent, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
+import { OrientationComparisonContext } from "@/utils/comparison/useOrientationComparison";
 import { createOrientation } from "@/utils/vitest/createOrientation";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
@@ -65,6 +66,61 @@ describe("<UniversalAxisDetails />", () => {
 
       expect(screen.queryByRole("button")).not.toBeInTheDocument();
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    });
+  });
+
+  describe("on a result screen that can compare with the orientation", () => {
+    it('offers "Porównaj", which closes the card and starts the comparison', () => {
+      const comparison = {
+        canCompare: vi.fn((id: string) => id === "green"),
+        compare: vi.fn(),
+      };
+
+      renderWithI18n(
+        <OrientationComparisonContext.Provider value={comparison}>
+          <UniversalAxisDetails start={green} end={liberal} />
+        </OrientationComparisonContext.Provider>,
+      );
+
+      fireEvent.click(
+        screen.getByRole("button", { name: "Szczegóły: Zielony postępowiec" }),
+      );
+      fireEvent.click(screen.getByRole("button", { name: "Porównaj" }));
+
+      expect(comparison.compare).toHaveBeenCalledExactlyOnceWith("green");
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    });
+
+    it('has no "Porównaj" for an orientation the comparison does not offer', () => {
+      renderWithI18n(
+        <OrientationComparisonContext.Provider
+          value={{ canCompare: () => false, compare: vi.fn() }}
+        >
+          <UniversalAxisDetails end={liberal} />
+        </OrientationComparisonContext.Provider>,
+      );
+
+      fireEvent.click(
+        screen.getByRole("button", { name: "Szczegóły: Liberał" }),
+      );
+
+      expect(
+        screen.queryByRole("button", { name: "Porównaj" }),
+      ).not.toBeInTheDocument();
+    });
+  });
+
+  describe("outside a result screen", () => {
+    it('has no "Porównaj"', () => {
+      renderWithI18n(<UniversalAxisDetails start={green} />);
+
+      fireEvent.click(
+        screen.getByRole("button", { name: "Szczegóły: Zielony postępowiec" }),
+      );
+
+      expect(
+        screen.queryByRole("button", { name: "Porównaj" }),
+      ).not.toBeInTheDocument();
     });
   });
 });

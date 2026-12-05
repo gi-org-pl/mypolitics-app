@@ -4,6 +4,7 @@ import { useState } from "react";
 import { OrientationDetailsDialog } from "@/components/shared/OrientationDetailsDialog/OrientationDetailsDialog";
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import type { Orientation } from "@/types/orientation";
+import { useOrientationComparison } from "@/utils/comparison/useOrientationComparison";
 import { getOrientationDetails } from "@/utils/orientation/getOrientationDetails";
 
 import type { UniversalAxisDetailsProps } from "./UniversalAxisDetails.types";
@@ -12,12 +13,15 @@ import type { UniversalAxisDetailsProps } from "./UniversalAxisDetails.types";
 // orientation. A button lies over its mark and draws nothing but its focus
 // ring, so the bar looks the same; it is outside the image of the bar, which
 // keeps its own description. An orientation with no details has no button.
+// On a result screen the card also offers to compare the result with the
+// orientation, where the comparison offers it.
 export const UniversalAxisDetails = ({
   start,
   end,
 }: UniversalAxisDetailsProps) => {
   const { t } = useLingui();
   const [open, setOpen] = useState<Orientation>();
+  const comparison = useOrientationComparison();
   const sides = [
     { side: "start", orientation: start, place: "left-0" },
     { side: "end", orientation: end, place: "right-0" },
@@ -49,6 +53,14 @@ export const UniversalAxisDetails = ({
           details={openDetails}
           isOpen
           onClose={() => setOpen(undefined)}
+          onCompare={
+            comparison?.canCompare(open.id)
+              ? () => {
+                  setOpen(undefined);
+                  comparison.compare(open.id);
+                }
+              : undefined
+          }
         />
       )}
     </>

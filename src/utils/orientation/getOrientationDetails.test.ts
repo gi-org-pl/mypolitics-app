@@ -18,6 +18,7 @@ describe("getOrientationDetails()", () => {
       name: "Zielony postępowiec",
       slogan: "Przyroda przede wszystkim",
       text: "Długo.\nI szeroko.",
+      websiteUrl: undefined,
     });
   });
 
@@ -26,7 +27,12 @@ describe("getOrientationDetails()", () => {
       getOrientationDetails(
         createOrientation("a", "Liberał", { description: "Krótko." }),
       ),
-    ).toEqual({ name: "Liberał", slogan: undefined, text: "Krótko." });
+    ).toEqual({
+      name: "Liberał",
+      slogan: undefined,
+      text: "Krótko.",
+      websiteUrl: undefined,
+    });
   });
 
   it("is enough with a slogan alone", () => {
@@ -34,7 +40,23 @@ describe("getOrientationDetails()", () => {
       getOrientationDetails(
         createOrientation("a", "Liberał", { slogan: "Wolność" }),
       ),
-    ).toEqual({ name: "Liberał", slogan: "Wolność", text: undefined });
+    ).toEqual({
+      name: "Liberał",
+      slogan: "Wolność",
+      text: undefined,
+      websiteUrl: undefined,
+    });
+  });
+
+  it("passes the web address on", () => {
+    expect(
+      getOrientationDetails(
+        createOrientation("a", "Zieloni", {
+          description: "Partia.",
+          websiteUrl: "https://partiazieloni.pl",
+        }),
+      )?.websiteUrl,
+    ).toBe("https://partiazieloni.pl");
   });
 
   it.each([

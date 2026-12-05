@@ -1610,7 +1610,7 @@ describe("<UniversalAxis /> - the details of an orientation", () => {
 
     expect(
       screen.getByRole("dialog", { name: "Orientation A" }),
-    ).toHaveAccessibleDescription("Opis orientacji A.");
+    ).toHaveAccessibleDescription(/Opis orientacji A\.$/);
   });
 
   it("has no buttons when its parent turns the details off", () => {

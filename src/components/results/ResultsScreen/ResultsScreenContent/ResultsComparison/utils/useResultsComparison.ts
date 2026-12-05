@@ -82,6 +82,18 @@ export const useResultsComparison = ({
       ),
     [orientations, context],
   );
+  const compareWithOrientation = useCallback(
+    (orientationId: string) =>
+      setState((current) =>
+        pickComparisonOrientation(
+          endComparison(current),
+          orientationId,
+          orientations,
+          context,
+        ),
+      ),
+    [orientations, context],
+  );
   const chooseView = useCallback(
     (view: ComparisonView) =>
       setState((current) => chooseComparisonView(current, view)),
@@ -95,6 +107,7 @@ export const useResultsComparison = ({
     chooseMode,
     enterFriendId: enterId,
     pickOrientation,
+    compareWithOrientation,
     chooseView,
     end,
   };

@@ -6,6 +6,7 @@ export interface OrientationDetails {
   name: string; // on one line
   slogan?: string; // on one line
   text?: string; // the full description, else the short one, as written
+  websiteUrl?: string; // a web address, already checked
 }
 
 // What there is to tell about an orientation beyond its mark: its name, its
@@ -24,5 +25,5 @@ export const getOrientationDetails = (
     return undefined;
   }
 
-  return { name, slogan, text };
+  return { name, slogan, text, websiteUrl: orientation?.websiteUrl };
 };
