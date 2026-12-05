@@ -16,8 +16,8 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
-// Picked up with the keyboard and moved over the first answer, which marks
-// its plus.
+// Picked up with the keyboard and moved over the first answer with one
+// arrow, which marks its plus.
 export const DraggingOverASlot: Story = {
   play: async ({ canvasElement }) => {
     const grip = within(canvasElement).getByRole("button", {
@@ -26,7 +26,8 @@ export const DraggingOverASlot: Story = {
 
     grip.focus();
     await userEvent.keyboard(" ");
-    for (let step = 0; step < 12; step += 1)
-      await userEvent.keyboard("{ArrowRight}");
+    // The keyboard sensor listens from the next tick after the pick-up.
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    await userEvent.keyboard("{ArrowRight}");
   },
 };
