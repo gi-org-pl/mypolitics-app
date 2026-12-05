@@ -1,5 +1,7 @@
 import { msg } from "@lingui/core/macro";
 
+import type { OrientationType } from "@/types/orientation";
+
 import type {
   AnswerStepDefinition,
   AxisKindDefinition,
@@ -7,6 +9,7 @@ import type {
   QuestionKindDefinition,
   QuizDraftKeyTables,
 } from "@/types/quiz-draft";
+import type { SurveyAnswerKind } from "@/types/survey";
 
 // The version of the quiz draft shape. Every change of the shape raises it and
 // ships a migration step, so a draft saved before still opens.
@@ -161,4 +164,47 @@ export const QUIZ_DRAFT_KEYS: QuizDraftKeyTables = {
     description: { list: "copies", kind: "text", default: "" },
     groupLead: { list: "config", kind: "boolean", default: false },
   },
+};
+
+// How the types the API sends today become the kinds of the draft.
+export const API_ORIENTATION_KINDS: Record<string, string> = {
+  party: "organisation", // a candidate stays here on import; the author may change it
+  ideology: "idea",
+  identity: "identity",
+  compass: "pole",
+};
+
+export const API_AXIS_KINDS: Record<string, string> = {
+  axis: "regular",
+  compass_x_axis: "compass_x",
+  compass_y_axis: "compass_y",
+};
+
+// The kind of answer the app reads from a scale answer's text, as a step.
+export const ANSWER_KIND_STEPS: Record<string, string> = {
+  "strongly-agree": "agree_strongly",
+  agree: "agree",
+  disagree: "disagree",
+  "strongly-disagree": "disagree_strongly",
+};
+
+// The other way: the kinds of the draft as the types the app reads.
+export const APP_ORIENTATION_TYPES: Record<string, OrientationType> = {
+  organisation: "party",
+  idea: "ideology",
+  identity: "identity",
+  pole: "compass",
+};
+
+export const APP_AXIS_TYPES: Record<string, string> = {
+  regular: "axis",
+  compass_x: "compass_x_axis",
+  compass_y: "compass_y_axis",
+};
+
+export const STEP_ANSWER_KINDS: Record<string, SurveyAnswerKind> = {
+  agree_strongly: "strongly-agree",
+  agree: "agree",
+  disagree: "disagree",
+  disagree_strongly: "strongly-disagree",
 };
