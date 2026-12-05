@@ -4,6 +4,7 @@ import type {
   NolanLevel,
   NolanPoleSide,
   NolanQuadrantKey,
+  ResolvedNolanContributions,
   ResultEntry,
 } from "@/types/results";
 
@@ -62,6 +63,7 @@ export interface NolanChartProps {
   quadrants: NolanQuadrants;
   centreName?: string;
   comparison?: NolanComparison;
+  contributions?: ResolvedNolanContributions; // how the answers built the position; given, the header offers the dialog that shows it
   onStatsClick?: () => void;
   onInfoClick?: () => void;
 }

@@ -187,4 +187,28 @@ describe("resolveNolanChart()", () => {
       ).toBeUndefined();
     });
   });
+
+  describe("given a result with answers", () => {
+    it("adds how the answers built the position, on the record's own axes", () => {
+      const resolved = resolve({ axisIds: ["compass-x", "compass-y"] });
+
+      expect(resolved?.contributions).toBeDefined();
+      expect(Array.isArray(resolved?.contributions?.arrows)).toBe(true);
+    });
+  });
+
+  describe("given a result without answers", () => {
+    it("adds nothing about how the position was built", () => {
+      const resolved = resolve(
+        { axisIds: ["compass-x", "compass-y"] },
+        {
+          ...moduleQuizContext,
+          result: { ...moduleQuizContext.result, answers: [] },
+        },
+      );
+
+      expect(resolved).toBeDefined();
+      expect(resolved).not.toHaveProperty("contributions");
+    });
+  });
 });

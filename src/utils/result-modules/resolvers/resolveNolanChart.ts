@@ -1,5 +1,6 @@
 import { COLOR_KEY_PREFIX, LABEL_KEY_PREFIX } from "@/constants/results";
 import type { ModuleResolver } from "@/types/results";
+import { toNolanContributions } from "@/utils/compass/contributions/toNolanContributions";
 import { getRecordAxes } from "@/utils/result-modules/axes/getRecordAxes";
 import { toResolvedAxis } from "@/utils/result-modules/axes/toResolvedAxis";
 import { getModuleValues } from "@/utils/result-modules/values/getModuleValues";
@@ -12,19 +13,30 @@ import { getCompassAxes } from "@/utils/running-state/compass/getCompassAxes";
 // among every axis of the quiz, and any other axis it lists is not used. It
 // is not drawn when it does not find both, or when one of them lacks a side.
 // The map is given the labels and the colours its record sets, each by the
-// name behind the prefix of its key.
+// name behind the prefix of its key, and - when the result has answers - how
+// those answers built the position (`toNolanContributions`), for the dialog
+// that explains it.
 export const resolveNolanChart: ModuleResolver<"nolan_chart"> = (
   record,
   context,
 ) => {
-  const { survey } = context;
+  const { survey, result } = context;
+  const recordAxes = getRecordAxes(record, survey);
   const axes = getCompassAxes({
     orientations: survey.orientations,
-    axes: getRecordAxes(record, survey),
+    axes: recordAxes,
   });
   const horizontal = axes && toResolvedAxis(axes.horizontal, context);
   const vertical = axes && toResolvedAxis(axes.vertical, context);
   const values = getModuleValues(record);
+  const contributions =
+    horizontal && vertical
+      ? toNolanContributions(
+          { ...survey, axes: recordAxes },
+          result.answers,
+          [],
+        )
+      : undefined;
 
   return horizontal && vertical
     ? {
@@ -33,6 +45,7 @@ export const resolveNolanChart: ModuleResolver<"nolan_chart"> = (
         vertical,
         labels: getValuesByPrefix(values, LABEL_KEY_PREFIX),
         colors: getValuesByPrefix(values, COLOR_KEY_PREFIX),
+        ...(contributions ? { contributions } : {}),
       }
     : undefined;
 };

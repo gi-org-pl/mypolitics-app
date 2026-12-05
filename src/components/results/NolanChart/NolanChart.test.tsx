@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import { AXIS_OTHER_SIDE_COLOR } from "@/constants/axis";
 import { HATCH_CLASS_NAME } from "@/constants/hatch";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
+import { RESULT_CONTRIBUTIONS } from "./ContributionsDialog/ContributionsDialog.fixtures";
 import { NolanChart } from "./NolanChart";
 import type {
   NolanAxis,
@@ -798,6 +799,33 @@ describe("<NolanChart />", () => {
 
       expect(onStatsClick).toHaveBeenCalledTimes(1);
       expect(onInfoClick).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  describe("given how the answers built the position", () => {
+    const getHowAction = () =>
+      screen.queryByRole("button", { name: /^Jak doszedłeś do wyniku/ });
+
+    it("offers it as the first action of the header", () => {
+      renderChart(MODERATE, { contributions: RESULT_CONTRIBUTIONS });
+
+      expect(getHowAction()).toBeInTheDocument();
+    });
+
+    it("opens the dialog that shows it", () => {
+      renderChart(MODERATE, { contributions: RESULT_CONTRIBUTIONS });
+
+      fireEvent.click(getHowAction() as HTMLElement);
+
+      expect(
+        screen.getByRole("dialog", { name: "Jak doszedłeś do wyniku" }),
+      ).toBeInTheDocument();
+    });
+
+    it("offers nothing without it", () => {
+      renderChart(MODERATE);
+
+      expect(getHowAction()).not.toBeInTheDocument();
     });
   });
 });

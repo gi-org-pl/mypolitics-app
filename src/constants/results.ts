@@ -46,6 +46,19 @@ export const TOP_ANSWERS_COUNT = 3;
 export const ZOOM_WINDOW_MARGIN = 1.6;
 export const ZOOM_WINDOW_MIN_HALF = 0.3;
 
+// The colours of the categories of a quiz on the map of contributions, by
+// the category's place among the quiz's categories: the Athena palette
+// tokens closest to the design's colour-blind-checked categorical palette
+// (blue, orange, aqua, yellow, magenta). A sixth category starts the list
+// again.
+export const CATEGORY_COLORS = [
+  "var(--gi-blue)",
+  "var(--gi-orange)",
+  "var(--gi-green)",
+  "var(--gi-secondary)",
+  "var(--gi-red)",
+] as const;
+
 export const QUADRANT_BY_POLES: Record<
   NolanPoleSide,
   Record<NolanPoleSide, NolanQuadrantKey>

@@ -1,7 +1,12 @@
+import { useLingui } from "@lingui/react/macro";
+import { useCallback, useState } from "react";
+
+import pathIcon from "@/assets/icons/path.svg";
 import { ModuleWrapper } from "@/components/shared/ModuleWrapper/ModuleWrapper";
 import { getNolanPosition } from "@/utils/results/getNolanPosition";
 import { toSingleLine } from "@/utils/text/toSingleLine";
 
+import { ContributionsDialog } from "./ContributionsDialog/ContributionsDialog";
 import type { NolanChartProps } from "./NolanChart.types";
 import { NolanMap } from "./NolanMap/NolanMap";
 import { NolanRows } from "./NolanRows/NolanRows";
@@ -19,10 +24,17 @@ export const NolanChart = ({
   quadrants,
   centreName,
   comparison,
+  contributions,
   onStatsClick,
   onInfoClick,
 }: NolanChartProps) => {
+  const { t } = useLingui();
   const { isOpen, rowsId, toggle } = useOpenRows();
+  const [isHowOpen, setIsHowOpen] = useState(false);
+  const openHow = useCallback(() => setIsHowOpen(true), []);
+  // Athena's Modal re-runs its focus handling whenever onClose changes, so
+  // the function it gets has to stay the same between renders.
+  const closeHow = useCallback(() => setIsHowOpen(false), []);
 
   const position = getNolanPosition(
     getAxisValues(horizontal),
@@ -57,6 +69,19 @@ export const NolanChart = ({
         )
       }
       ariaLabel={title.name}
+      actions={
+        contributions
+          ? [
+              {
+                name: title.name
+                  ? t`Jak doszedłeś do wyniku: ${title.name}`
+                  : t`Jak doszedłeś do wyniku`,
+                icon: pathIcon,
+                onClick: openHow,
+              },
+            ]
+          : undefined
+      }
       onStatsClick={onStatsClick}
       onInfoClick={onInfoClick}
     >
@@ -84,6 +109,16 @@ export const NolanChart = ({
         )}
         <OpenControl isOpen={isOpen} controlsId={rowsId} onToggle={toggle} />
       </div>
+      {contributions && (
+        <ContributionsDialog
+          contributions={contributions}
+          horizontalName={horizontalName}
+          verticalName={verticalName}
+          quadrants={quadrants}
+          isOpen={isHowOpen}
+          onClose={closeHow}
+        />
+      )}
     </ModuleWrapper>
   );
 };
