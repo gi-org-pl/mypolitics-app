@@ -3,6 +3,7 @@ import { useLingui } from "@lingui/react/macro";
 import plusIcon from "@/assets/icons/plus.svg";
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import { BUTTON_ICON_MASK_CLASS_NAME } from "@/constants/icon";
+import { TINT_CLASS_NAME } from "@/constants/motion";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 import { toSingleLine } from "@/utils/text/toSingleLine";
 
@@ -33,7 +34,7 @@ export const OrientationSlotCompact = ({
       onClick={onAdd}
       aria-label={label}
       title={label}
-      className={`flex size-10 shrink-0 items-center justify-center rounded-full ${orientation ? "" : "border border-dashed border-gi-gray text-gi-primary"} ${isDropTarget ? "outline-2 outline-offset-2 outline-dashed outline-gi-primary" : ""} ${FOCUS_CLASS_NAME}`}
+      className={`flex size-10 shrink-0 items-center justify-center rounded-full ${orientation ? "" : "border border-dashed border-gi-gray text-gi-primary"} ${isDropTarget ? "outline-2 outline-offset-2 outline-dashed outline-gi-primary" : ""} ${TINT_CLASS_NAME} ${FOCUS_CLASS_NAME}`}
     >
       {orientation ? (
         <OrientationAvatar

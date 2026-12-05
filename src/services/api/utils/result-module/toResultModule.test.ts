@@ -24,7 +24,7 @@ const read = (
 
 describe("toResultModule()", () => {
   describe("given a record with every field", () => {
-    it("reads each field as sent, and the values by key", () => {
+    it("reads each field as sent, and the settings and the texts by key", () => {
       expect(
         read({
           id: "0d6b0f7e",
@@ -33,15 +33,17 @@ describe("toResultModule()", () => {
           column: "end",
           orientationIds: ["right", "left"],
           axisIds: ["society"],
-          values: [
+          config: [
+            { key: "selection", value: "linked_to_leader" },
+            { key: "groupBy", value: "category" },
+            { key: "visibleRows", value: 5 },
+          ],
+          copies: [
             { key: "title", value: "Partie" },
             {
               key: "description",
               value: "Partie najbliższe twojej tożsamości.",
             },
-            { key: "selection", value: "linked_to_leader" },
-            { key: "groupBy", value: "category" },
-            { key: "visibleRows", value: 5 },
           ],
         }),
       ).toStrictEqual({
@@ -51,19 +53,21 @@ describe("toResultModule()", () => {
         column: "end",
         orientationIds: ["right", "left"],
         axisIds: ["society"],
-        values: {
-          title: "Partie",
-          description: "Partie najbliższe twojej tożsamości.",
+        config: {
           selection: "linked_to_leader",
           groupBy: "category",
           visibleRows: 5,
+        },
+        copies: {
+          title: "Partie",
+          description: "Partie najbliższe twojej tożsamości.",
         },
       });
     });
   });
 
   describe("given only an identifier, a type and a position", () => {
-    it("holds the default of every other field, and no values", () => {
+    it("holds the default of every other field, and no settings or texts", () => {
       expect(read({})).toStrictEqual({
         id: "m1",
         type: "single_axis",
@@ -71,48 +75,58 @@ describe("toResultModule()", () => {
         column: "start",
         orientationIds: [],
         axisIds: [],
-        values: {},
+        config: {},
+        copies: {},
       });
     });
   });
 
-  describe("given values", () => {
+  describe("given settings and texts", () => {
     it("keeps them as saved, whatever the type of the record reads", () => {
-      const values = [
+      const config = [
         { key: "marker", value: "none" },
         { key: "selection", value: "nobody" },
         { key: "visibleRows", value: 0 },
-        { key: "title", value: "  Partie\n" },
-        { key: "label.centre", value: " \n " },
         { key: "color.topLeft", value: "red" },
         { key: "sortBy", value: "name" },
       ];
-      const byKey = {
-        marker: "none",
-        selection: "nobody",
-        visibleRows: 0,
-        title: "  Partie\n",
-        "label.centre": " \n ",
-        "color.topLeft": "red",
-        sortBy: "name",
+      const copies = [
+        { key: "title", value: "  Partie\n" },
+        { key: "label.centre", value: " \n " },
+        { key: "note", value: "Uwaga" },
+      ];
+      const expected = {
+        config: {
+          marker: "none",
+          selection: "nobody",
+          visibleRows: 0,
+          "color.topLeft": "red",
+          sortBy: "name",
+        },
+        copies: { title: "  Partie\n", "label.centre": " \n ", note: "Uwaga" },
       };
 
-      expect(read({ values }).values).toStrictEqual(byKey);
-      expect(read({ type: "header", values }).values).toStrictEqual(byKey);
-      expect(read({ type: "nolan_chart", values }).values).toStrictEqual(byKey);
+      for (const type of ["single_axis", "header", "nolan_chart"]) {
+        expect(read({ type, config, copies })).toMatchObject(expected);
+      }
     });
 
     it("skips a pair that cannot be read, and keeps the first of two with the same key", () => {
       expect(
         read({
-          values: [
+          config: [
             { key: "marker", value: 20 },
             { key: "bounds", value: { min: 1 } },
             { value: "bez klucza" },
             { key: "marker", value: 80 },
           ],
-        }).values,
-      ).toStrictEqual({ marker: 20 });
+          copies: [
+            { key: "title", value: "Partie" },
+            { key: "description", value: 7 },
+            { key: "title", value: "Inne" },
+          ],
+        }),
+      ).toMatchObject({ config: { marker: 20 }, copies: { title: "Partie" } });
     });
 
     it.each([
@@ -121,13 +135,29 @@ describe("toResultModule()", () => {
       ["title"],
       [7],
       [{ title: "Partie" }],
-    ])("holds no values for %j, which is not a list", (values) => {
-      expect(read({ values }).values).toStrictEqual({});
+    ])("holds no settings and no texts for %j, which is not a list", (list) => {
+      expect(read({ config: list, copies: list })).toMatchObject({
+        config: {},
+        copies: {},
+      });
+    });
+  });
+
+  describe("given a record that still sends its values in one list, as the earlier contract had it", () => {
+    it("reads none of them", () => {
+      expect(
+        read({
+          values: [
+            { key: "marker", value: 20 },
+            { key: "title", value: "Partie" },
+          ],
+        }),
+      ).toMatchObject({ config: {}, copies: {} });
     });
   });
 
   describe("given a record that sends its title, description, parameters, labels or colours as fields", () => {
-    it("reads none of them: they are neither fields nor values of the record", () => {
+    it("reads none of them: they are neither fields, settings nor texts of the record", () => {
       const record = read({
         type: "nolan_chart",
         title: "Kompas",
@@ -144,7 +174,8 @@ describe("toResultModule()", () => {
         column: "start",
         orientationIds: [],
         axisIds: [],
-        values: {},
+        config: {},
+        copies: {},
       });
     });
   });

@@ -11,7 +11,8 @@ const module: ResultModule = {
   column: "end",
   orientationIds: ["a"],
   axisIds: [],
-  values: { title: "Partie", visibleRows: 3, selection: "all" },
+  config: { visibleRows: 3, selection: "all" },
+  copies: { title: "Partie" },
 };
 
 describe("toDraftModule()", () => {
@@ -20,16 +21,16 @@ describe("toDraftModule()", () => {
       const draft = toDraftModule(
         {
           pl: module,
-          en: { ...module, values: { ...module.values, title: "Parties" } },
+          en: { ...module, copies: { title: "Parties" } },
         },
         "pl",
         0,
       );
 
       expect(draft.values).toEqual([
-        { key: "title", value: { pl: "Partie", en: "Parties" } },
         { key: "visibleRows", value: 3 },
         { key: "selection", value: "all" },
+        { key: "title", value: { pl: "Partie", en: "Parties" } },
       ]);
       expect([draft.position, draft.column]).toEqual([0, "end"]);
     });
@@ -37,14 +38,13 @@ describe("toDraftModule()", () => {
 
   describe("given a language that has no text for a key", () => {
     it("leaves that language out of the text", () => {
-      const { title: _title, ...rest } = module.values;
       const draft = toDraftModule(
-        { pl: module, en: { ...module, values: rest } },
+        { pl: module, en: { ...module, copies: {} } },
         "pl",
         0,
       );
 
-      expect(draft.values[0]).toEqual({
+      expect(draft.values).toContainEqual({
         key: "title",
         value: { pl: "Partie" },
       });
@@ -52,11 +52,10 @@ describe("toDraftModule()", () => {
   });
   describe("given a text only in a language other than the default", () => {
     it("keeps it in that language", () => {
-      const { title: _title, ...rest } = module.values;
       const draft = toDraftModule(
         {
-          pl: { ...module, values: rest },
-          en: { ...module, values: { ...rest, title: "Parties" } },
+          pl: { ...module, copies: {} },
+          en: { ...module, copies: { title: "Parties" } },
         },
         "pl",
         0,
