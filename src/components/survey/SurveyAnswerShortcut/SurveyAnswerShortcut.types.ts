@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 export interface SurveyAnswerShortcutProps {
-  digit: number; // the key that chooses the answer
+  label: ReactNode; // the key: a digit, a word, or the drawing of an arrow
 }
