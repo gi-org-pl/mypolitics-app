@@ -2,14 +2,19 @@ import { type MetaArgs, useParams } from "react-router";
 
 import { ResultsScreen } from "@/components/results/ResultsScreen/ResultsScreen";
 import { RESULT_HEAD } from "@/constants/page-heads";
+import { PATHS } from "@/constants/paths";
 import { getPageMeta } from "@/utils/document/getPageMeta";
 
-// The identifier of a result is a key: whoever has the address can read the
-// result. So the address is never to be indexed by a search engine, has no
-// canonical address, and its head names the quiz, never the result.
-export const meta = ({ matches }: MetaArgs) =>
+// A result may be indexed (owner, 2026-12-05: "indeksować też wyniki, nie
+// zawierają danych osobowych"): its own address is its canonical one, and
+// its head names the quiz, never the result.
+export const meta = ({ params, matches }: MetaArgs) =>
   getPageMeta(
-    { head: RESULT_HEAD, isTitleStandalone: true, noIndex: true },
+    {
+      head: RESULT_HEAD,
+      path: PATHS.result(params.resultId ?? ""),
+      isTitleStandalone: true,
+    },
     matches,
   );
 

@@ -15,8 +15,10 @@ describe("getShellMeta()", () => {
       );
     });
 
-    it("asks search engines not to index it", () => {
-      expect(meta).toContainEqual({ name: "robots", content: "noindex" });
+    it("lets search engines index it, as results may be (owner, 2026-12-05)", () => {
+      expect(
+        meta.filter((tag) => "name" in tag && tag.name === "robots"),
+      ).toEqual([{ name: "robots", content: "index, follow" }]);
     });
 
     it("gives no canonical address", () => {
