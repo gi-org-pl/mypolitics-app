@@ -1,17 +1,12 @@
 import { Modal } from "@gi-org-pl/athena";
-import { useLingui } from "@lingui/react/macro";
 import { useId } from "react";
 
 import { DialogPortal } from "@/components/shared/DialogPortal/DialogPortal";
-import {
-  INFO_DIALOG_CLASS_NAME,
-  INFO_DIALOG_TEXT_CLASS_NAME,
-} from "@/constants/dialog";
-import { FOCUS_CLASS_NAME } from "@/constants/focus";
+import { INFO_DIALOG_CLASS_NAME } from "@/constants/dialog";
 
-import { ORIENTATION_TYPE_LABELS } from "./OrientationDetailsDialog.constants";
 import type { OrientationDetailsDialogProps } from "./OrientationDetailsDialog.types";
 import { OrientationDetailsDialogActions } from "./OrientationDetailsDialogActions/OrientationDetailsDialogActions";
+import { OrientationDetailsDialogBody } from "./OrientationDetailsDialogBody/OrientationDetailsDialogBody";
 import { OrientationDetailsDialogTitle } from "./OrientationDetailsDialogTitle/OrientationDetailsDialogTitle";
 
 // The card of an orientation, in the dialog a module explains itself in: a
@@ -29,9 +24,7 @@ export const OrientationDetailsDialog = ({
   onClose,
   onCompare,
 }: OrientationDetailsDialogProps) => {
-  const { i18n, t } = useLingui();
   const descriptionId = useId();
-  const typeLabel = ORIENTATION_TYPE_LABELS[orientation.type];
 
   return (
     <DialogPortal>
@@ -53,29 +46,11 @@ export const OrientationDetailsDialog = ({
           />
         }
       >
-        <div id={descriptionId} className="flex flex-col gap-2">
-          {typeLabel && <p className="sr-only">{i18n._(typeLabel)}</p>}
-          {details.slogan && (
-            <p className="text-base leading-5 font-bold text-gi-primary">
-              {details.slogan}
-            </p>
-          )}
-          {details.text && (
-            <p className={`${INFO_DIALOG_TEXT_CLASS_NAME} whitespace-pre-line`}>
-              {details.text}
-            </p>
-          )}
-        </div>
-        {details.websiteUrl && (
-          <a
-            href={details.websiteUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`mt-3 inline-block text-sm font-bold text-gi-primary underline underline-offset-2 ${FOCUS_CLASS_NAME}`}
-          >
-            {t`Strona internetowa`}
-          </a>
-        )}
+        <OrientationDetailsDialogBody
+          descriptionId={descriptionId}
+          type={orientation.type}
+          details={details}
+        />
       </Modal>
     </DialogPortal>
   );

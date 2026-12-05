@@ -1264,7 +1264,7 @@ msgstr "Statystyki: {name}"
 msgid "Strona główna"
 msgstr "Strona główna"
 
-#: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialog.tsx:76
+#: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialogBody/OrientationDetailsDialogBody.tsx:43
 msgid "Strona internetowa"
 msgstr "Strona internetowa"
 

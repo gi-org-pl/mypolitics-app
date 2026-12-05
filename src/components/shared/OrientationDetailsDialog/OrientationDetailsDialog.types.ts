@@ -17,3 +17,9 @@ export interface OrientationDetailsDialogTitleProps {
   orientation: Orientation; // for its mark, its colour and its kind
   name: string;
 }
+
+export interface OrientationDetailsDialogBodyProps {
+  descriptionId: string; // the dialog is described by the block of that id
+  type: Orientation["type"]; // read before the texts
+  details: OrientationDetails;
+}
