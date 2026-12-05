@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
 
-import { BAND_CLASS_NAME } from "../ResultsHeader.constants";
+import { MATCH_BAND_CLASS_NAMES } from "@/constants/results";
 import type { ResultsHeaderBand } from "../ResultsHeader.types";
 
 interface ResultsHeaderConfidenceProps {
@@ -18,7 +18,7 @@ export const ResultsHeaderConfidence = ({
   return (
     <p
       data-testid="results-header-confidence"
-      className={`text-sm leading-[1.5] font-bold ${BAND_CLASS_NAME[band]}`}
+      className={`text-sm leading-[1.5] font-bold ${MATCH_BAND_CLASS_NAMES[band]}`}
     >
       {t`${value}% pewności`}
     </p>
