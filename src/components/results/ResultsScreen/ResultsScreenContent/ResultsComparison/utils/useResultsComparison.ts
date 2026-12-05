@@ -16,18 +16,18 @@ import {
   type FriendNamer,
   type ResultsComparisonControls,
 } from "../ResultsComparison.types";
-import { chooseComparisonMode } from "./chooseComparisonMode";
-import { chooseComparisonView } from "./chooseComparisonView";
-import { closeFriendEntry } from "./closeFriendEntry";
-import { endComparison } from "./endComparison";
-import { enterAnotherFriendId } from "./enterAnotherFriendId";
-import { enterFriendId } from "./enterFriendId";
-import { getInitialComparisonState } from "./getInitialComparisonState";
-import { openFriendEntry } from "./openFriendEntry";
-import { pickComparisonOrientation } from "./pickComparisonOrientation";
-import { removeFriend } from "./removeFriend";
-import { renameFriend } from "./renameFriend";
-import { toDrawnOthers } from "./toDrawnOthers";
+import { chooseComparisonMode } from "./choice/chooseComparisonMode";
+import { chooseComparisonView } from "./choice/chooseComparisonView";
+import { endComparison } from "./choice/endComparison";
+import { enterFriendId } from "./choice/enterFriendId";
+import { getInitialComparisonState } from "./choice/getInitialComparisonState";
+import { pickComparisonOrientation } from "./choice/pickComparisonOrientation";
+import { closeFriendEntry } from "./friends/closeFriendEntry";
+import { enterAnotherFriendId } from "./friends/enterAnotherFriendId";
+import { openFriendEntry } from "./friends/openFriendEntry";
+import { removeFriend } from "./friends/removeFriend";
+import { renameFriend } from "./friends/renameFriend";
+import { toDrawnOthers } from "./friends/toDrawnOthers";
 import { useComparisonReads } from "./useComparisonReads";
 
 // The comparison of one result: which state of the spec's table it is in, and

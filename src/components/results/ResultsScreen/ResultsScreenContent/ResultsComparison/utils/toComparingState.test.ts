@@ -17,8 +17,8 @@ import {
   moduleTaker,
 } from "../ResultsComparison.fixtures";
 import { ComparisonStatus, ComparisonView } from "../ResultsComparison.types";
+import { toFriendSide } from "./friends/toFriendSide";
 import { toComparingState } from "./toComparingState";
-import { toFriendSide } from "./toFriendSide";
 
 const friend = toFriendSide(moduleFriendResult, "Znajomy");
 const orientation: OrientationSide = {

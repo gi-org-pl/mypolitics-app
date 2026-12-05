@@ -644,11 +644,19 @@ describe("<ResultsComparison />", () => {
       await compareWithFriend();
 
       fireEvent.click(screen.getByRole("button", { name: "Dodaj osobę" }));
+
+      expect(
+        within(
+          screen.getByRole("region", { name: "Dodaj znajomego" }),
+        ).getByRole("textbox", { name: FRIEND_FIELD }),
+      ).toHaveFocus();
+
       fireEvent.click(screen.getByRole("button", { name: "Anuluj" }));
 
       expect(
         screen.queryByRole("region", { name: "Dodaj znajomego" }),
       ).not.toBeInTheDocument();
+      expect(queryBar()?.parentElement).toHaveFocus();
       expect(screen.getByRole("button", { name: "Dodaj osobę" })).toBeVisible();
     });
   });

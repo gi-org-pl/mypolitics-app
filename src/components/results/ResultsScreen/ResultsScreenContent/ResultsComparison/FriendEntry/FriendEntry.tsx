@@ -16,13 +16,16 @@ export const FriendEntry = ({
   entry,
   onFriendIdChange,
   onClose,
+  ref,
 }: FriendEntryProps) => {
   const { t } = useLingui();
 
   return (
     <section
+      ref={ref}
+      tabIndex={-1}
       aria-label={t`Dodaj znajomego`}
-      className="flex w-full min-w-0 flex-col items-end gap-2"
+      className="flex w-full min-w-0 flex-col items-end gap-2 outline-none"
     >
       <FriendForm
         resultId={resultId}

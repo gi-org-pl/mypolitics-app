@@ -1,4 +1,4 @@
-import type { Dispatch, SetStateAction } from "react";
+import type { Dispatch, RefObject, SetStateAction } from "react";
 import type {
   ComparisonCounts,
   ComparisonMode,
@@ -154,4 +154,10 @@ export interface ComparisonReads {
   setState: Dispatch<SetStateAction<ComparisonState>>;
   context: ComparisonContext;
   nameFriend: FriendNamer;
+}
+
+// The places the focus moves to around the entry of one more friend.
+export interface EntryFocus {
+  summaryRef: RefObject<HTMLDivElement | null>;
+  entryRef: RefObject<HTMLElement | null>;
 }
