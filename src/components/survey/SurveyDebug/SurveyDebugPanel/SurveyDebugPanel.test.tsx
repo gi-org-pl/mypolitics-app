@@ -44,6 +44,19 @@ describe("<SurveyDebugPanel />", () => {
     expect(getLeader()).toHaveTextContent("Brak");
   });
 
+  it("on a wide screen sticks below the header, ends before the footer and scrolls inside itself", () => {
+    renderWithI18n(<SurveyDebugPanel survey={debugSurvey} />);
+
+    expect(
+      screen.getByRole("complementary", { name: "Panel debugowania" }),
+    ).toHaveClass(
+      "xl:sticky",
+      "xl:top-24",
+      "xl:max-h-[min(calc(100dvh-8rem),100%)]",
+      "xl:overflow-y-auto",
+    );
+  });
+
   describe("when a question is answered in the questionnaire", () => {
     it("recomputes the result", () => {
       renderWithI18n(<SurveyDebugPanel survey={debugSurvey} />);

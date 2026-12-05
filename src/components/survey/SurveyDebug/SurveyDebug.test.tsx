@@ -43,6 +43,24 @@ describe("<SurveyDebug />", () => {
         ),
       ).toBeInTheDocument();
     });
+
+    it("places it after the questionnaire, and beside the column, as tall as it, on a wide screen", async () => {
+      renderAt("/quizzes/mypolitics?debug");
+
+      const panel = await screen.findByRole(
+        "complementary",
+        { name: "Panel debugowania" },
+        { timeout: LAZY_LOAD_MS },
+      );
+
+      expect(screen.getByTestId("debug-panel-place")).toHaveClass(
+        "mt-4",
+        "xl:absolute",
+        "xl:inset-y-0",
+        "xl:left-full",
+      );
+      expect(screen.getByTestId("debug-panel-place")).toContainElement(panel);
+    });
   });
 
   describe("given the debug mode off", () => {

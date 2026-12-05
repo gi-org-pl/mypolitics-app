@@ -22,10 +22,11 @@ export const meta = ({ params, matches }: MetaArgs) =>
 // taker whose result is calculated is taken to the address of that result,
 // inside the app. The one parameter the page reads is `?debug`, which
 // turns on the debug mode (`useDebugMode`): the quiz then has its debug panel
-// after the questionnaire.
+// after the questionnaire, or beside the column on a wide screen.
 //
 // The spacing around the screen is the page's, and so is its width: one
 // centred column at every width, never wider than a comfortable line of text.
+// The column is `relative`: the debug panel is placed against it.
 export default function QuizPage() {
   const { quizSlug } = useParams();
   const navigate = useNavigate();
@@ -39,7 +40,7 @@ export default function QuizPage() {
   }
 
   return (
-    <div className="mx-auto box-content max-w-120 px-4 pt-4 pb-8 md:pt-8 md:pb-24">
+    <div className="relative mx-auto box-content max-w-120 px-4 pt-4 pb-8 md:pt-8 md:pb-24">
       <SurveyQuestionnaire
         load={load}
         onRetry={retry}
