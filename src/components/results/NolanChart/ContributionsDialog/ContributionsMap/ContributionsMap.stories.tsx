@@ -11,13 +11,6 @@ import { ContributionsMap } from "./ContributionsMap";
 const meta = {
   title: "Results/NolanChart/ContributionsDialog/ContributionsMap",
   component: ContributionsMap,
-  decorators: [
-    (Story) => (
-      <div className="w-[312px]">
-        <Story />
-      </div>
-    ),
-  ],
   args: {
     zoomWindow: RESULT_CONTRIBUTIONS.window,
     arrows: RESULT_CONTRIBUTIONS.arrows,

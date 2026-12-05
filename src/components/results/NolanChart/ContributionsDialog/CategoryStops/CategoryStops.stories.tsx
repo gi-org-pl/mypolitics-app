@@ -6,13 +6,6 @@ import { CategoryStops } from "./CategoryStops";
 const meta = {
   title: "Results/NolanChart/ContributionsDialog/CategoryStops",
   component: CategoryStops,
-  decorators: [
-    (Story) => (
-      <div className="w-[312px]">
-        <Story />
-      </div>
-    ),
-  ],
   args: { arrows: RESULT_ARROWS },
 } satisfies Meta<typeof CategoryStops>;
 

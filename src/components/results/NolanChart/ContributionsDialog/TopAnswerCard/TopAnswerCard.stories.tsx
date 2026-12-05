@@ -9,13 +9,6 @@ const [UP, LONG_THESIS] = RESULT_CONTRIBUTIONS.vertical.answers;
 const meta = {
   title: "Results/NolanChart/ContributionsDialog/TopAnswerCard",
   component: TopAnswerCard,
-  decorators: [
-    (Story) => (
-      <div className="w-[312px]">
-        <Story />
-      </div>
-    ),
-  ],
   args: { answer: LEFT, axis: "horizontal" },
 } satisfies Meta<typeof TopAnswerCard>;
 

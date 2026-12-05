@@ -39,7 +39,7 @@ export const TopAnswerCard = ({ answer, axis }: TopAnswerCardProps) => {
         {answer.thesis}
       </p>
       <div className="flex flex-wrap items-center gap-2.5 text-xs leading-4 text-gi-primary">
-        <span className="max-w-full truncate rounded-xl bg-white px-2.5 py-1 font-bold">
+        <span className="max-w-full rounded-xl bg-white px-2.5 py-1 font-bold wrap-break-word">
           {answer.answer}
         </span>
         <span className="flex items-center gap-1.5">
