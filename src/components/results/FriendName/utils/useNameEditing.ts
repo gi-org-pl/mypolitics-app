@@ -10,7 +10,9 @@ import {
 import type { NameEditing } from "../FriendName.types";
 
 // Editing a name in place: the field opens with the name in it and the focus
-// on it; Enter or the confirm control hands the text over, Escape drops it.
+// on it; Enter or the confirm control hands the text over - unless it is the
+// name as it was, which would freeze a default name as one given by the
+// taker - and Escape drops it.
 // Either way the focus goes back to the control that started it, so it is
 // not lost with the field.
 export const useNameEditing = (
@@ -41,10 +43,10 @@ export const useNameEditing = (
   const confirm = useCallback(
     (event?: FormEvent) => {
       event?.preventDefault();
-      onRename(draft);
+      if (draft.trim() !== name) onRename(draft);
       setIsEditing(false);
     },
-    [draft, onRename],
+    [draft, name, onRename],
   );
 
   const cancelOnEscape = useCallback((event: KeyboardEvent) => {
