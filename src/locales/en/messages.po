@@ -262,7 +262,7 @@ msgstr "The address {email} belongs to an account created with {ownerName}. Sign
 msgid "Adres e-mail"
 msgstr "E-mail address"
 
-#: src/components/editor/RichTextField/RichTextLinkForm/RichTextLinkForm.tsx:38
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextLinkForm/RichTextLinkForm.tsx:28
 msgid "Adres linku"
 msgstr "Link address"
 
@@ -282,6 +282,10 @@ msgstr "The algorithm is open"
 #: src/components/editor/ConfirmDeleteModal/ConfirmDeleteModal.tsx:48
 msgid "Anuluj"
 msgstr "Cancel"
+
+#: src/components/survey/SurveyShortcutKey/SurveyShortcutKey.tsx:33
+msgid "Backspace"
+msgstr "Backspace"
 
 #: src/constants/checkpoint.ts:439
 msgctxt "checkpoint-axis-puzzle-hit"
@@ -333,7 +337,7 @@ msgstr "The trait “{trait}” is yours from now on. Good or bad? That is for y
 msgid "Cechy: zdobyte świecą w swoim kolorze, pozostałe zostają szare."
 msgstr "Traits: the earned ones light up in their colour, the others stay grey."
 
-#: src/components/survey/SurveyCheckpoint/SurveyCheckpoint.tsx:69
+#: src/components/survey/SurveyCheckpoint/SurveyCheckpoint.tsx:70
 msgid "Checkpoint"
 msgstr "Checkpoint"
 
@@ -380,7 +384,7 @@ msgstr "Are you sure you want to start the quiz over? Your answers will not be s
 msgid "Czytamy programy partii"
 msgstr "Reading the party programmes"
 
-#: src/components/survey/SurveyCheckpoint/SurveyCheckpoint.tsx:109
+#: src/components/survey/SurveyCheckpoint/SurveyCheckpoint.tsx:111
 msgid "Dalej"
 msgstr "Continue"
 
@@ -740,7 +744,7 @@ msgstr "Counting, but happy about it"
 msgid "Liczymy, nie oceniamy"
 msgstr "Counting, not judging"
 
-#: src/components/editor/RichTextField/RichTextLinkForm/RichTextLinkForm.tsx:23
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextLinkForm/RichTextLinkForm.tsx:19
 #: src/components/editor/RichTextField/RichTextToolbar/RichTextToolbar.tsx:48
 msgid "Link"
 msgstr "Link"
@@ -1203,11 +1207,11 @@ msgstr "Poland in the 1990s"
 
 #: src/components/survey/SurveyEmailCapture/SurveyEmailCapture.tsx:65
 #: src/components/survey/SurveyPhaseActions/SurveyPhaseActions.tsx:48
-#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireQuestions/SurveyQuestionnaireAnswers/SurveyQuestionnaireAnswers.tsx:53
+#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireQuestions/SurveyQuestionnaireAnswers/SurveyQuestionnaireAnswers.tsx:55
 msgid "Pomiń"
 msgstr "Skip"
 
-#: src/components/survey/SurveyControls/SurveyControls.tsx:38
+#: src/components/survey/SurveyControls/SurveyControls.tsx:40
 msgid "Poprzednie pytanie"
 msgstr "Previous question"
 
@@ -1449,6 +1453,10 @@ msgstr "Listening to interviews on TV"
 #: src/components/shared/Header/HeaderNav/HeaderNav.constants.ts:22
 msgid "Sondaże"
 msgstr "Polls"
+
+#: src/components/survey/SurveyShortcutKey/SurveyShortcutKey.tsx:32
+msgid "Spacja"
+msgstr "Space"
 
 #: src/components/legal/LegalDocument/LegalDocumentToc/LegalDocumentToc.tsx:25
 #: src/components/legal/LegalDocument/LegalDocumentToc/LegalDocumentToc.tsx:35
@@ -1767,7 +1775,7 @@ msgstr "A hidden character is close to you"
 msgid "Usuń"
 msgstr "Delete"
 
-#: src/components/editor/RichTextField/RichTextLinkForm/RichTextLinkForm.tsx:58
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextLinkForm/RichTextLinkForm.tsx:45
 msgid "Usuń link"
 msgstr "Remove the link"
 
@@ -1875,7 +1883,7 @@ msgstr "Enter the name we will sign your quizzes with."
 msgid "Wpisz pełny adres e-mail, na przykład twoj@mail.com."
 msgstr "Enter a full e-mail address, for example your@mail.com."
 
-#: src/components/editor/RichTextField/RichTextLinkForm/RichTextLinkForm.tsx:44
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextLinkForm/RichTextLinkForm.tsx:34
 msgid "Wpisz pełny adres zaczynający się od https://"
 msgstr "Enter a full address starting with https://"
 
@@ -1945,7 +1953,7 @@ msgstr "Elections 2023"
 msgid "Wykształcenie"
 msgstr "Education"
 
-#: src/components/survey/SurveyCheckpoint/SurveyCheckpoint.tsx:121
+#: src/components/survey/SurveyCheckpoint/SurveyCheckpoint.tsx:123
 msgid "Wyłącz checkpointy"
 msgstr "Turn off checkpoints"
 
@@ -2000,7 +2008,7 @@ msgstr "With an orientation"
 msgid "Za"
 msgstr "For"
 
-#: src/components/survey/SurveyControls/SurveyControls.tsx:59
+#: src/components/survey/SurveyControls/SurveyControls.tsx:63
 msgid "Zacznij od nowa"
 msgstr "Start over"
 
@@ -2047,7 +2055,7 @@ msgstr "Close"
 msgid "Zamknij menu nawigacji"
 msgstr "Close navigation menu"
 
-#: src/components/editor/RichTextField/RichTextLinkForm/RichTextLinkForm.tsx:54
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextLinkForm/RichTextLinkForm.tsx:41
 msgid "Zapisz"
 msgstr "Save"
 
