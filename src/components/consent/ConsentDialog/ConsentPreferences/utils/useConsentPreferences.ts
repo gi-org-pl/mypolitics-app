@@ -1,25 +1,24 @@
 import { useState } from "react";
 
+import type { OptionalConsentCategory } from "@/types/consent";
+import { toAllCategories } from "@/utils/consent/toAllCategories";
 import { useConsent } from "@/utils/consent/useConsent";
 
-// The draft of the preferences: whether analytics is switched on, starting
-// from the choice in force, and whether anything was switched yet (the
-// button that accepts the selection leads once it was). Accepting the
-// selection saves the draft.
+// The draft of the preferences, as in the legacy app: every script starts
+// switched off, and the button that accepts the selection leads once
+// anything was switched. Accepting the selection saves the draft.
 export const useConsentPreferences = () => {
-  const { hasConsent, save } = useConsent();
-  const [isAnalyticsOn, setIsAnalyticsOn] = useState(() =>
-    hasConsent("analytics"),
-  );
+  const { save } = useConsent();
+  const [draft, setDraft] = useState(() => toAllCategories(false));
   const [hasChanged, setHasChanged] = useState(false);
 
   return {
-    isAnalyticsOn,
+    draft,
     hasChanged,
-    switchAnalytics: (isOn: boolean) => {
-      setIsAnalyticsOn(isOn);
+    switchScript: (id: OptionalConsentCategory, isOn: boolean) => {
+      setDraft((current) => ({ ...current, [id]: isOn }));
       setHasChanged(true);
     },
-    acceptSelection: () => save({ analytics: isAnalyticsOn }),
+    acceptSelection: () => save(draft),
   };
 };

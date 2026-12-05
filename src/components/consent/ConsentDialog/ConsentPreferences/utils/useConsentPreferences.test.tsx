@@ -2,17 +2,14 @@ import { act, renderHook } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { describe, expect, it } from "vitest";
 
-import type { ConsentCategory, ConsentValue } from "@/types/consent";
 import { ConsentContext } from "@/utils/consent/consentContext";
+import { toAllCategories } from "@/utils/consent/toAllCategories";
 import { createConsentValue } from "@/utils/vitest/consent/createConsentValue";
 
 import { useConsentPreferences } from "./useConsentPreferences";
 
-const renderPreferences = (analytics: boolean) => {
-  const consent: ConsentValue = createConsentValue({
-    hasConsent: (category: ConsentCategory) =>
-      category === "necessary" || analytics,
-  });
+const renderPreferences = () => {
+  const consent = createConsentValue();
   const wrapper = ({ children }: { children: ReactNode }) => (
     <ConsentContext value={consent}>{children}</ConsentContext>
   );
@@ -21,37 +18,37 @@ const renderPreferences = (analytics: boolean) => {
 };
 
 describe("useConsentPreferences()", () => {
-  describe("given the choice in force", () => {
-    it.each([
-      true,
-      false,
-    ])("starts from analytics %s, nothing switched", (analytics) => {
-      const { result } = renderPreferences(analytics);
+  describe("given the preferences open", () => {
+    it("starts with every script off and nothing switched, as the legacy app did", () => {
+      const { result } = renderPreferences();
 
-      expect(result.current.isAnalyticsOn).toBe(analytics);
+      expect(result.current.draft).toEqual(toAllCategories(false));
       expect(result.current.hasChanged).toBe(false);
     });
   });
 
-  describe("when analytics is switched", () => {
+  describe("when a script is switched", () => {
     it("keeps the switch and notes that something changed", () => {
-      const { result } = renderPreferences(false);
+      const { result } = renderPreferences();
 
-      act(() => result.current.switchAnalytics(true));
+      act(() => result.current.switchScript("ga4", true));
 
-      expect(result.current.isAnalyticsOn).toBe(true);
+      expect(result.current.draft.ga4).toBe(true);
       expect(result.current.hasChanged).toBe(true);
     });
   });
 
   describe("when the selection is accepted", () => {
     it("saves the draft", () => {
-      const { result, consent } = renderPreferences(false);
+      const { result, consent } = renderPreferences();
 
-      act(() => result.current.switchAnalytics(true));
+      act(() => result.current.switchScript("ga4", true));
       act(() => result.current.acceptSelection());
 
-      expect(consent.save).toHaveBeenCalledWith({ analytics: true });
+      expect(consent.save).toHaveBeenCalledWith({
+        ...toAllCategories(false),
+        ga4: true,
+      });
     });
   });
 });

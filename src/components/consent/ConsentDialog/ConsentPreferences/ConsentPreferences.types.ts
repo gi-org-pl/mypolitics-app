@@ -1,13 +1,14 @@
 import type { MessageDescriptor } from "@lingui/core";
 
-import type { ConsentCategory } from "@/types/consent";
+import type { OptionalConsentCategory } from "@/types/consent";
 
 export interface ConsentPreferencesProps {
   titleId: string;
 }
 
-export interface ConsentCategoryDefinition {
-  id: ConsentCategory;
-  label: MessageDescriptor;
+// A script of the preferences: its name and what it is used for.
+export interface ConsentScriptDefinition {
+  id: OptionalConsentCategory;
+  name: string;
   description: MessageDescriptor;
 }

@@ -13,9 +13,9 @@ import { useConsent } from "@/utils/consent/useConsent";
 import { ConsentButton } from "../../ConsentButton/ConsentButton";
 import type { ConsentQuestionProps } from "./ConsentQuestion.types";
 
-// The question of the cookie dialog, in the words of the legacy app (the
-// advertising purpose and the old address of the foundation taken out):
-// accept all, refuse all, or go to the preferences.
+// The question of the cookie dialog, in the words of the legacy app (only
+// the address of the foundation is the new one): accept all, refuse all, or
+// go to the preferences.
 export const ConsentQuestion = ({ titleId }: ConsentQuestionProps) => {
   const { t } = useLingui();
   const { acceptAll, rejectOptional, openSettings } = useConsent();
@@ -29,8 +29,8 @@ export const ConsentQuestion = ({ titleId }: ConsentQuestionProps) => {
         <p>
           <Trans>
             Nasza strona internetowa używa plików cookies (tzw. ciasteczka) w
-            celach statystycznych oraz funkcjonalnych. Dzięki nim możemy
-            indywidualnie dostosować stronę do Twoich potrzeb. Podstawą
+            celach statystycznych, reklamowych oraz funkcjonalnych. Dzięki nim
+            możemy indywidualnie dostosować stronę do Twoich potrzeb. Podstawą
             przetwarzania cookies jest Twoja zgoda. W każdej chwili możesz
             cofnąć zgodę poprzez zmianę ustawień przeglądarki lub w sposób
             wskazany w naszej{" "}

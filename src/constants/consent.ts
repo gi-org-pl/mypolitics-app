@@ -1,6 +1,5 @@
 // The constants of cookie consent also reach the Playwright config, which
 // runs outside Vite: they import by relative paths and hold no messages.
-import type { ConsentCategory } from "../types/consent";
 import { PATHS } from "./paths";
 
 // Where the choice of a person is kept, in the storage of the browser.
@@ -8,23 +7,26 @@ export const CONSENT_STORAGE_KEY = "mypolitics:consent";
 
 // The version of the privacy policy a choice is made under. A choice made
 // under another version is asked for again. It follows `version` of the
-// privacy policy (`src/assets/legal/privacy.pl.md`, #299).
+// privacy policy (`content/legal/privacy.pl.md`, #299).
 export const CONSENT_POLICY_VERSION = "1.0";
 
 // How long a choice holds before the banner asks again.
 export const CONSENT_VALIDITY_MONTHS = 12;
 
-// The categories a person can allow or refuse; the necessary one is always
-// on. A choice that does not name exactly these is asked for again.
-export const CONSENT_OPTIONAL_CATEGORIES = ["analytics"] as const;
-
-// The pages a person reads before choosing: the cookie question waits
-// until they leave them, so the dialog never covers what it refers to.
-export const CONSENT_QUESTION_FREE_PATHS: string[] = [
-  PATHS.terms,
-  PATHS.privacy,
-  PATHS.gdpr,
-];
+// What a person can allow or refuse: the scripts of the legacy app, under
+// the keys it stored them by - kept as they were, the advertising ones
+// included, by the owner's decision of 2026-12-05. Each is stored; only those the app loads
+// change anything - Google Analytics 4, and the advertising signals of
+// Consent Mode for Ads by Google (#304). The app's own cookies are always
+// allowed. A choice that does not name exactly these is asked for again.
+export const CONSENT_OPTIONAL_CATEGORIES = [
+  "adsbygoogle",
+  "abgoogle",
+  "ga4",
+  "metapixel",
+  "hotjar",
+  "amplitude",
+] as const;
 
 // The cookies section of the privacy policy.
 export const CONSENT_POLICY_PATH = `${PATHS.privacy}#uzywane-pliki-cookies`;
@@ -37,11 +39,3 @@ export const CONSENT_DIALOG_BUTTONS_CLASS_NAME =
 // The title of each view of the cookie dialog.
 export const CONSENT_DIALOG_TITLE_CLASS_NAME =
   "font-(family-name:--font-family-poppins) text-xl leading-tight font-bold text-gi-light-primary";
-
-// The third-party scripts each category lets in, by their names. The
-// necessary category has none: its cookies and storage are the app's own.
-// Analytics adds its tools here (#304).
-export const CONSENT_SCRIPTS: Record<ConsentCategory, string[]> = {
-  necessary: [],
-  analytics: [],
-};

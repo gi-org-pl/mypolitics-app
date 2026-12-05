@@ -3,11 +3,12 @@ import { describe, expect, it } from "vitest";
 import { CONSENT_POLICY_VERSION } from "@/constants/consent";
 
 import { isChoiceCurrent } from "./isChoiceCurrent";
+import { toAllCategories } from "./toAllCategories";
 
 const choice = (decidedAt: string, version = CONSENT_POLICY_VERSION) => ({
   version,
   decidedAt,
-  categories: { analytics: false },
+  categories: toAllCategories(false),
 });
 
 const at = (date: string) => Date.parse(date);

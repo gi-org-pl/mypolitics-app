@@ -13,6 +13,7 @@ import type {
 } from "@/types/consent";
 import type { TextStorage } from "@/types/storage";
 import { readConsentChoice } from "@/utils/consent/readConsentChoice";
+import { toAllCategories } from "@/utils/consent/toAllCategories";
 import { toJsonStorage } from "@/utils/storage/toJsonStorage";
 
 // The consent of the person and the ways to change it. The stored choice is
@@ -59,8 +60,8 @@ export const useConsentState = (
       hasConsent: (category: ConsentCategory) =>
         category === "necessary" ||
         (state.status === "decided" && state.choice.categories[category]),
-      acceptAll: () => save({ analytics: true }),
-      rejectOptional: () => save({ analytics: false }),
+      acceptAll: () => save(toAllCategories(true)),
+      rejectOptional: () => save(toAllCategories(false)),
       save,
       isSettingsOpen,
       openSettings: () => setIsSettingsOpen(true),
