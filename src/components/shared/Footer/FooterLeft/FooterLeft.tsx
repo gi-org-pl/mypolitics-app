@@ -4,8 +4,10 @@ import myPoliticsLogo from "@/assets/icons/mypolitics-primary-colour-on-light.sv
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import { PATHS } from "@/constants/paths";
 
-// Both logos stand at the smallest height their brand books allow on screen:
-// 24 px for the myPolitics primary logo and 20 px for the GI short logo.
+// The footer is a secondary row, so the logos are smaller than in the header.
+// Both stand at 20 px: the GI short logo is at the minimum its brand book
+// allows on screen (below that the logomark is used instead), and the
+// myPolitics logo is matched to it.
 export const FooterLeft = () => {
   const currentYear = new Date().getFullYear();
 
@@ -20,7 +22,7 @@ export const FooterLeft = () => {
         {t`© ${currentYear}`}
       </span>
       <div className="h-3 w-px shrink-0 bg-gi-primary/25" />
-      <img src={myPoliticsLogo} alt={t`myPolitics`} className="h-6 w-auto" />
+      <img src={myPoliticsLogo} alt={t`myPolitics`} className="h-5 w-auto" />
       <div className="h-3 w-px shrink-0 bg-gi-primary/25" />
       <a
         href={PATHS.generacjaInnowacja}

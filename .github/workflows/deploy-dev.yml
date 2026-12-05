@@ -65,6 +65,13 @@ jobs:
           VITE_NOINDEX: "true"
           VITE_SITE_URL: ${{ vars.DEV_SITE_URL || 'https://dev.mypolitics.pl' }}
 
+      # Storybook goes into the same artifact, at /storybook/, so the editor
+      # components can be clicked through before their screens are routed. Its
+      # build refers to its own files relatively, so it needs no base path. It
+      # runs after the app build, which empties build/client.
+      - name: Build Storybook
+        run: yarn storybook:build --quiet --output-dir build/client/storybook
+
       # Pages serves files only. The prerendered pages - home, the quizzes,
       # the legal documents, sign-in - are files of their own; a path the
       # build has no file for - a result - is answered with 404.html, so a
@@ -83,6 +90,17 @@ jobs:
           grep -q 'name="robots" content="noindex, nofollow"' __spa-fallback.html
           grep -qx 'Disallow: /' robots.txt
           test ! -e sitemap.xml
+          test -f storybook/index.html
+          # Storybook is served from /storybook/, so its files must be
+          # referenced relatively; an absolute path would break it here.
+          if ! grep -Eq '(src|href)="\./sb-manager' storybook/index.html; then
+            echo 'storybook/index.html does not reference ./sb-manager relatively' >&2
+            exit 1
+          fi
+          if grep -Eq '(src|href)="/' storybook/index.html; then
+            echo 'storybook/index.html references an absolute path' >&2
+            exit 1
+          fi
           cp __spa-fallback.html 404.html
 
       - name: Upload the site
