@@ -1,10 +1,8 @@
 import type { MetaDescriptor } from "react-router";
 
-import { toMetaKey } from "./toMetaKey";
+import type { MetaMatch } from "@/types/document";
 
-interface MetaMatch {
-  meta: MetaDescriptor[];
-}
+import { toMetaKey } from "./toMetaKey";
 
 // The head tags of a route on top of those of its parent. React Router uses
 // the `meta` of the deepest route that has one and drops the rest, so a
