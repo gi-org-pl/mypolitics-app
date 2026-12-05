@@ -1,3 +1,7 @@
+// Noto Color Emoji, split by code point ranges: a browser downloads only the
+// part with the emoji it draws, and none until an emoji avatar is drawn.
+import "@fontsource/noto-color-emoji";
+
 import type { CSSProperties } from "react";
 
 import {

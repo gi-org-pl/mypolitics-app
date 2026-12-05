@@ -665,6 +665,11 @@
   resolved "https://registry.yarnpkg.com/@floating-ui/utils/-/utils-0.2.12.tgz#afefe785949f16ac4cdd1e695935a321572dd56a"
   integrity sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==
 
+"@fontsource/noto-color-emoji@5.3.2":
+  version "5.3.2"
+  resolved "https://registry.yarnpkg.com/@fontsource/noto-color-emoji/-/noto-color-emoji-5.3.2.tgz#a6e2fbaa6711213cdf698e1f6ed6a7e0c05da807"
+  integrity sha512-rO15sQ45Dc28hMAMz1X1oSOWxcbqNL+CiHHJ7JPn1gmfiGIuR/QyLuHqBrXivSYHsHVTXGT/m6/DuQ42s5xQkw==
+
 "@gi-org-pl/athena@^1.2.0":
   version "1.2.0"
   resolved "https://registry.yarnpkg.com/@gi-org-pl/athena/-/athena-1.2.0.tgz#e39d395554746751e5dbb7f4f5f9583beeb51182"

@@ -12,8 +12,9 @@ export const AVATAR_RENDERER_SIZE_CLASS_NAMES: Record<
 };
 
 // An emoji fills about 60% of the disc's width whatever its size: the disc is
-// a size container and the emoji is sized in its units. The colour emoji
-// fonts of the systems come first; a device without one shows the emoji in
-// its own font.
+// a size container and the emoji is sized in its units. Noto Color Emoji
+// comes first, so an emoji looks the same on every device (Windows' own font
+// has no flags); the systems' colour emoji fonts are the fallback while it
+// loads.
 export const AVATAR_EMOJI_CLASS_NAME =
-  "m-auto font-[Apple_Color_Emoji,Segoe_UI_Emoji,Noto_Color_Emoji,sans-serif] text-[60cqw] leading-none select-none";
+  "m-auto font-[Noto_Color_Emoji,Apple_Color_Emoji,Segoe_UI_Emoji,sans-serif] text-[60cqw] leading-none select-none";
