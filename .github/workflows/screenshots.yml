@@ -67,7 +67,7 @@ jobs:
         github.event.pull_request.user.login != 'dependabot[bot]' &&
         contains(github.event.pull_request.labels.*.name, 'screenshots') &&
         (github.event.action != 'labeled' || github.event.label.name == 'screenshots'))
-    runs-on: ubuntu-24.04 # temporary: gi-mini is not open to this repository yet
+    runs-on: gi-mini-arm64
     timeout-minutes: 40
     permissions:
       contents: read
