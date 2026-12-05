@@ -446,14 +446,14 @@ test.describe("Feature: Results", () => {
         .fill(` ${FRIEND_RESULT_ID} `);
     });
 
-    await test.step("Then they see the agreement bar: the friend, how much the two agree, and the way out", async () => {
+    await test.step("Then they see the summary: the two of them, how much they agree, and the way out", async () => {
       const bar = getAgreementBar(page);
 
       await expect(bar).toBeVisible();
-      await expect(bar).toContainText("Zgodność — Znajomy");
+      await expect(bar).toContainText("Ty i Znajomy");
       // The two chose the same answer of one question of two.
       await expect(
-        bar.getByRole("img", { name: "Znajomy: 50%", exact: true }),
+        bar.getByText("Zgadzacie się w 50%", { exact: true }),
       ).toBeVisible();
       await expect(getButton(page, "Cofnij porównanie")).toBeVisible();
     });
@@ -590,16 +590,14 @@ test.describe("Feature: Results", () => {
       await getButton(page, "Narodowy konserwatysta").click();
     });
 
-    await test.step("Then they see the agreement bar with the orientation and the score, and nothing was asked of the API", async () => {
+    await test.step("Then they see the summary with the orientation and the score, and nothing was asked of the API", async () => {
       const bar = getAgreementBar(page);
 
       // Both questions have answers that list the orientation, and the taker
       // chose another answer in each.
+      await expect(bar).toContainText("Ty i Narodowy konserwatysta");
       await expect(
-        bar.getByRole("img", {
-          name: "Narodowy konserwatysta: 0%",
-          exact: true,
-        }),
+        bar.getByText("Zgadzasz się w 0%", { exact: true }),
       ).toBeVisible();
       await expect(getButton(page, "Cofnij porównanie")).toBeVisible();
       expect(api.requests).toHaveLength(2);

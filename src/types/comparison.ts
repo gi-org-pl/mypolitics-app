@@ -37,6 +37,27 @@ export interface FriendSide {
   result: QuizResult;
 }
 
+// Who stands in a comparison: the taker, a friend, or an orientation of the
+// quiz. An enum, like ComparisonMode.
+export const PersonKind = {
+  Taker: "taker",
+  Friend: "friend",
+  Orientation: "orientation",
+} as const;
+
+export type PersonKind = (typeof PersonKind)[keyof typeof PersonKind];
+
+// A person of a comparison as it is drawn: who they are, the name they go by
+// here, and their colour - the tint of a friend, the colour of an
+// orientation - and, for an orientation, its image.
+export interface DrawnPerson {
+  id: string;
+  kind: PersonKind;
+  name: string;
+  color?: string;
+  imageUrl?: string;
+}
+
 // An orientation of the quiz as the other side. It has answers and no result.
 export interface OrientationSide {
   mode: typeof ComparisonMode.Orientation;
@@ -90,4 +111,13 @@ export type AgreementLevel =
 // Absent level = the pair has no score.
 export interface PairMatrixCell extends PairAgreement {
   level?: AgreementLevel;
+}
+
+// How the questions of a comparison stand: how many the two sides agree on,
+// do not, and cannot compare, and how many of all the questions of the quiz
+// the other side has an answer to.
+export interface ComparisonCounts {
+  agreements: Record<Agreement, number>;
+  answered: number;
+  total: number;
 }
