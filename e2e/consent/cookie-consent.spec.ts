@@ -100,8 +100,9 @@ test.describe("Feature: Cookie consent", () => {
         .click();
     });
 
-    await test.step("Then the preferences open with the close button, and close without a change", async () => {
+    await test.step("Then the preferences open with the saved choice and the close button, and close without a change", async () => {
       await expect(preferences).toBeVisible();
+      await expect(analytics).toBeChecked();
       await preferences.getByRole("button", { name: "Zamknij" }).click();
       await expect(preferences).toBeHidden();
     });
