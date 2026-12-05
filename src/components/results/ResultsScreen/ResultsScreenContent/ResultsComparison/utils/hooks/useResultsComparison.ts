@@ -104,9 +104,12 @@ export const useResultsComparison = ({
     );
   }, [stored, isRestoring, setup.key]);
 
+  // The link leaves the address only once the comparison it was added to is
+  // kept: while the friends are read again nothing is written, and a reload
+  // then would lose the people of the link.
   useEffect(() => {
-    if (setup.isLinkMerged) onLinkUsed?.();
-  }, [setup.isLinkMerged, onLinkUsed]);
+    if (setup.isLinkMerged && !isRestoring) onLinkUsed?.();
+  }, [setup.isLinkMerged, isRestoring, onLinkUsed]);
 
   const ids = toComparisonIds(state, result.id);
   const link =
