@@ -61,7 +61,7 @@ msgstr "{0}. {1}: {2}."
 msgid "{count, plural, one {Wybierz # najważniejszy dla Ciebie temat.} few {Wybierz # najważniejsze dla Ciebie tematy.} many {Wybierz # najważniejszych dla Ciebie tematów.} other {Wybierz # najważniejszych dla Ciebie tematów.}}"
 msgstr "{count, plural, one {Choose the # topic that matters most to you.} other {Choose the # topics that matter most to you.}}"
 
-#: src/components/results/NolanChart/ContributionsDialog/TopAnswerCard/TopAnswerCard.tsx:63
+#: src/components/results/NolanChart/ContributionsDialog/TopAnswerCard/TopAnswerCard.tsx:57
 msgid "{direction} o {amount}"
 msgstr "{direction} by {amount}"
 
@@ -69,7 +69,7 @@ msgstr "{direction} by {amount}"
 msgid "{label} (otwiera się w nowej karcie)"
 msgstr "{label} (opens in a new tab)"
 
-#: src/components/results/NolanChart/ContributionsDialog/CategoryStops/CategoryStops.tsx:63
+#: src/components/results/NolanChart/ContributionsDialog/CategoryStops/CategoryStops.tsx:60
 msgid "{minor}: prawie bez wpływu."
 msgstr "{minor}: hardly any effect."
 
@@ -97,7 +97,7 @@ msgstr "{name}: {value}%"
 msgid "{name}: brak wyniku"
 msgstr "{name}: no result"
 
-#: src/components/results/NolanChart/ContributionsDialog/CategoryStops/CategoryStops.tsx:68
+#: src/components/results/NolanChart/ContributionsDialog/CategoryStops/CategoryStops.tsx:65
 msgid "{none}: nie wpływa na kompas."
 msgstr "{none}: no effect on the compass."
 
@@ -182,7 +182,7 @@ msgstr "+4,000,000 people"
 msgid "+40K osób"
 msgstr "+40K people"
 
-#: src/components/results/NolanChart/ContributionsDialog/ContributionsMap/ContributionsMap.tsx:203
+#: src/components/results/NolanChart/ContributionsDialog/ContributionsMap/ContributionsMap.tsx:192
 msgid "×{scale}"
 msgstr "×{scale}"
 
@@ -1153,11 +1153,11 @@ msgstr "Missed!"
 msgid "Pytania"
 msgstr "Questions"
 
-#: src/components/results/NolanChart/ContributionsDialog/CategoryStops/CategoryStops.tsx:27
+#: src/components/results/NolanChart/ContributionsDialog/CategoryStops/CategoryStops.tsx:24
 msgid "Pytania {first}-{last} przesunęły Cię {moves}."
 msgstr "Questions {first}-{last} moved you {moves}."
 
-#: src/components/results/NolanChart/ContributionsDialog/CategoryStops/CategoryStops.tsx:26
+#: src/components/results/NolanChart/ContributionsDialog/CategoryStops/CategoryStops.tsx:23
 msgid "Pytanie {first} przesunęło Cię {moves}."
 msgstr "Question {first} moved you {moves}."
 
@@ -1507,22 +1507,22 @@ msgstr "Hide axes"
 msgid "Ukryta postać jest blisko Ciebie"
 msgstr "A hidden character is close to you"
 
-#: src/components/results/NolanChart/ContributionsDialog/TopAnswerCard/TopAnswerCard.tsx:29
+#: src/components/results/NolanChart/ContributionsDialog/TopAnswerCard/TopAnswerCard.tsx:23
 #: src/components/results/NolanChart/ContributionsDialog/utils/useArrowMoves.ts:23
 msgid "w dół"
 msgstr "down"
 
-#: src/components/results/NolanChart/ContributionsDialog/TopAnswerCard/TopAnswerCard.tsx:30
+#: src/components/results/NolanChart/ContributionsDialog/TopAnswerCard/TopAnswerCard.tsx:24
 #: src/components/results/NolanChart/ContributionsDialog/utils/useArrowMoves.ts:24
 msgid "w górę"
 msgstr "up"
 
-#: src/components/results/NolanChart/ContributionsDialog/TopAnswerCard/TopAnswerCard.tsx:26
+#: src/components/results/NolanChart/ContributionsDialog/TopAnswerCard/TopAnswerCard.tsx:20
 #: src/components/results/NolanChart/ContributionsDialog/utils/useArrowMoves.ts:20
 msgid "w lewo"
 msgstr "left"
 
-#: src/components/results/NolanChart/ContributionsDialog/TopAnswerCard/TopAnswerCard.tsx:27
+#: src/components/results/NolanChart/ContributionsDialog/TopAnswerCard/TopAnswerCard.tsx:21
 #: src/components/results/NolanChart/ContributionsDialog/utils/useArrowMoves.ts:21
 msgid "w prawo"
 msgstr "right"
