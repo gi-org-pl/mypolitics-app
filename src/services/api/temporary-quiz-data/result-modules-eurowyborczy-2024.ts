@@ -2,12 +2,12 @@ import type { OwnResultModule } from "@/types/results";
 
 // The result modules of the European election quiz of 2024 (slug
 // `eurowyborczy-2024`), a quiz the API does not have yet and the mock serves
-// (`quiz-mock-eurowyborczy-2024.json`): the header over the electoral
+// (`quiz-bundle-eurowyborczy-2024.json`): the header over the electoral
 // committees, the committees, the five attitudes to the European Union and
 // the axis from federalism to euroscepticism. Every identifier is made from
 // the old site's (`toMockId`). The comment beside an identifier says which
 // record it is.
-export const EUROWYBORCZY_2024_RESULT_MODULES: OwnResultModule[] = [
+export const TEMPORARY_EUROWYBORCZY_2024_RESULT_MODULES: OwnResultModule[] = [
   {
     id: "469df1e0-8cd1-4e9c-a2ce-4a33cc91d07e", // the header of the European election quiz
     type: "header",

@@ -1,11 +1,11 @@
-import { EUROWYBORCZY_2024_RESULT_MODULES } from "@/constants/result-modules-eurowyborczy-2024";
-import { POLITYKA_USA_RESULT_MODULES } from "@/constants/result-modules-polityka-usa";
-import { WARSZAWSKI_RADAR_WYBORCZY_RESULT_MODULES } from "@/constants/result-modules-warszawski-radar-wyborczy";
-import { WYBORCZY_2023_RESULT_MODULES } from "@/constants/result-modules-wyborczy-2023";
 import type { MockedQuizSource } from "@/types/quiz-mock";
 import type { OwnResultModule } from "@/types/results";
+import { TEMPORARY_EUROWYBORCZY_2024_RESULT_MODULES } from "./result-modules-eurowyborczy-2024";
 import { TEMPORARY_MYPOLITICS_RESULT_MODULES } from "./result-modules-mypolitics";
+import { TEMPORARY_POLITYKA_USA_RESULT_MODULES } from "./result-modules-polityka-usa";
 import { TEMPORARY_PREZYDENCKI2025_RESULT_MODULES } from "./result-modules-prezydencki2025";
+import { TEMPORARY_WARSZAWSKI_RADAR_WYBORCZY_RESULT_MODULES } from "./result-modules-warszawski-radar-wyborczy";
+import { TEMPORARY_WYBORCZY_2023_RESULT_MODULES } from "./result-modules-wyborczy-2023";
 
 // TEMPORARY: the quiz data the app holds until the quizzes are uploaded to
 // the API (README.md beside this file). This is the only module of the folder
@@ -27,10 +27,11 @@ export const TEMPORARY_RESULT_MODULE_LISTS: Record<string, OwnResultModule[]> =
   {
     mypolitics: TEMPORARY_MYPOLITICS_RESULT_MODULES,
     prezydencki2025: TEMPORARY_PREZYDENCKI2025_RESULT_MODULES,
-    "wyborczy-2023": WYBORCZY_2023_RESULT_MODULES,
-    "warszawski-radar-wyborczy": WARSZAWSKI_RADAR_WYBORCZY_RESULT_MODULES,
-    "eurowyborczy-2024": EUROWYBORCZY_2024_RESULT_MODULES,
-    "polityka-usa": POLITYKA_USA_RESULT_MODULES,
+    "wyborczy-2023": TEMPORARY_WYBORCZY_2023_RESULT_MODULES,
+    "warszawski-radar-wyborczy":
+      TEMPORARY_WARSZAWSKI_RADAR_WYBORCZY_RESULT_MODULES,
+    "eurowyborczy-2024": TEMPORARY_EUROWYBORCZY_2024_RESULT_MODULES,
+    "polityka-usa": TEMPORARY_POLITYKA_USA_RESULT_MODULES,
   };
 
 // The quizzes the mock of whole quizzes serves (`TEMPORARY_MOCKED_QUIZZES`),

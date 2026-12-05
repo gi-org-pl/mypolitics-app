@@ -6,8 +6,8 @@ import { ANSWER_COUNTS_ADDRESS, RESULT_LINK_ADDRESS } from "./mockSurveyApi";
 // A quiz of the old site that the API does not have: the build the tests run
 // against has VITE_QUIZ_MOCKS=true (`playwright.config.ts`), so the app
 // answers it in the browser from its upload bundle
-// (`src/constants/quiz-mock-eurowyborczy-2024.json`), and nothing about it
-// may reach the API.
+// (`src/services/api/temporary-quiz-data/quiz-bundle-eurowyborczy-2024.json`),
+// and nothing about it may reach the API.
 const QUIZ_PATH = "/quizzes/eurowyborczy-2024";
 const QUIZ_NAME =
   "#EuroWyborczy2024. Test poglądów na wybory europarlamentarne";

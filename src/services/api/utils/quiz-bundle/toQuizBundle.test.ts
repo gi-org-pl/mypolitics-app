@@ -18,15 +18,17 @@ import { toQuizBundle } from "./toQuizBundle";
 
 // The generator of the bundles the mock serves: run with
 // UPDATE_QUIZ_BUNDLES=true, it writes the bundle of every mocked quiz from the
-// data of the old site next to this file (`legacy-<slug>.json`: the export of
+// data of the old site (`legacy-<slug>.json`: the export of
 // quiz-conversion-bot and the effects read from the old GraphQL API) and the
 // app's own list of the quiz. Without it, it checks that every committed
-// bundle is still what its sources give.
+// bundle is still what its sources give. All of them are temporary data,
+// in `TEMPORARY_QUIZ_DATA`.
 const isUpdate = process.env.UPDATE_QUIZ_BUNDLES === "true";
+const TEMPORARY_QUIZ_DATA = "src/services/api/temporary-quiz-data";
 const toLegacyPath = (slug: string) =>
-  resolve(`src/services/api/utils/quiz-bundle/legacy-${slug}.json`);
+  resolve(`${TEMPORARY_QUIZ_DATA}/legacy-${slug}.json`);
 const toBundlePath = (slug: string) =>
-  resolve(`src/constants/quiz-mock-${slug}.json`);
+  resolve(`${TEMPORARY_QUIZ_DATA}/quiz-bundle-${slug}.json`);
 
 const section: OwnResultModule = {
   id: "e7a3dbe2-b263-444a-b686-f7c801c17879",

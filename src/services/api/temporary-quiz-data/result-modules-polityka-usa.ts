@@ -2,11 +2,11 @@ import type { OwnResultModule } from "@/types/results";
 
 // The result modules of the quiz on politics in the United States (slug
 // `polityka-usa`), a quiz the API does not have yet and the mock serves
-// (`quiz-mock-polityka-usa.json`): the header over the two main parties, the
+// (`quiz-bundle-polityka-usa.json`): the header over the two main parties, the
 // parties, the closest of the three profiles of the old site (its traits)
 // and the three axes. Every identifier is made from the old site's
 // (`toMockId`). The comment beside an identifier says which record it is.
-export const POLITYKA_USA_RESULT_MODULES: OwnResultModule[] = [
+export const TEMPORARY_POLITYKA_USA_RESULT_MODULES: OwnResultModule[] = [
   {
     id: "ebda98a9-9229-4871-bd85-2289af8f05d3", // the header of the quiz on politics in the United States
     type: "header",

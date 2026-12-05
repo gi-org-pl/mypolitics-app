@@ -1,13 +1,13 @@
 import type { OwnResultModule } from "@/types/results";
 
 // The result modules of the electoral quiz of 2023 (slug `wyborczy-2023`), a
-// quiz the API does not have yet and the mock serves (`quiz-mock-wyborczy-2023.json`):
+// quiz the API does not have yet and the mock serves (`quiz-bundle-wyborczy-2023.json`):
 // the header over the electoral committees, the committees, the third axis
 // of the old compass (left and right), the compass of the economic and the
 // social axis, and the ideologies. Every identifier is made from the old
 // site's (`toMockId`); the axes keep the identifiers of the export of the
 // quiz. The comment beside an identifier says which record it is.
-export const WYBORCZY_2023_RESULT_MODULES: OwnResultModule[] = [
+export const TEMPORARY_WYBORCZY_2023_RESULT_MODULES: OwnResultModule[] = [
   {
     id: "9df02453-b970-4837-8212-05f8c07a2b46", // the header of the electoral quiz of 2023
     type: "header",
