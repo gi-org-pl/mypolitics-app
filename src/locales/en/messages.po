@@ -267,6 +267,7 @@ msgid "Algorytm jest jawny"
 msgstr "The algorithm is open"
 
 #: src/components/account/AccountSetupForm/AccountSetupForm.tsx:132
+#: src/components/editor/ConfirmDeleteModal/ConfirmDeleteModal.tsx:40
 msgid "Anuluj"
 msgstr "Cancel"
 
@@ -1444,6 +1445,14 @@ msgstr "Hide axes"
 #: src/components/survey/SurveyCheckpointPositionPuzzle/utils/usePositionPuzzleDescription.ts:21
 msgid "Ukryta postać jest blisko Ciebie"
 msgstr "A hidden character is close to you"
+
+#: src/components/editor/ConfirmDeleteModal/ConfirmDeleteModal.tsx:43
+msgid "Usuń"
+msgstr "Delete"
+
+#: src/components/editor/ConfirmDeleteModal/ConfirmDeleteModal.tsx:51
+msgid "Usunie się też z:"
+msgstr "It is also removed from:"
 
 #: src/constants/checkpoint.ts:267
 msgctxt "checkpoint-nolan-path-partial"
