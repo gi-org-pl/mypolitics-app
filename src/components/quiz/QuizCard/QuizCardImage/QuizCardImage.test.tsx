@@ -48,6 +48,17 @@ describe("<QuizCardImage />", () => {
     });
   });
 
+  describe("given the picture of the featured card (a priority)", () => {
+    it("loads it at once and before the rest, as the largest thing of the first screen", () => {
+      renderImage({ isPriority: true });
+
+      const image = screen.getByRole("presentation");
+
+      expect(image).toHaveAttribute("loading", "eager");
+      expect(image).toHaveAttribute("fetchpriority", "high");
+    });
+  });
+
   describe("given an open card", () => {
     it("renders the same decorative image", () => {
       renderImage({ isTall: true });

@@ -49,6 +49,7 @@ export const QuizCard = ({
           url={view.imageUrl}
           isTall={view.isOpen}
           isHiddenOnWideScreen={isImageHiddenOnWide}
+          isPriority={isHighlighted}
         />
       )}
 

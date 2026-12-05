@@ -4,14 +4,18 @@ import type { QuizCardImageProps } from "./QuizCardImage.types";
 // The image is a strip across the card: short while the card is collapsed,
 // twice as tall once it is open. It loads lazily, so a picture that a wide
 // screen hides is not downloaded there; `loading` comes before `src` because
-// some browsers start the request as soon as the address is set.
+// some browsers start the request as soon as the address is set. The picture
+// of the featured card is the largest element of the first screen of a phone
+// (Lighthouse, #295), so a priority picture loads at once and first.
 export const QuizCardImage = ({
   url,
   isTall,
   isHiddenOnWideScreen,
+  isPriority = false,
 }: QuizCardImageProps) => (
   <img
-    loading="lazy"
+    loading={isPriority ? "eager" : "lazy"}
+    fetchPriority={isPriority ? "high" : "auto"}
     src={url}
     alt=""
     className={`block w-full object-cover transition-[height] duration-300 ease-in-out motion-reduce:transition-none ${
