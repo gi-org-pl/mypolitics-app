@@ -1,7 +1,6 @@
-import type { ConsentSettingsCategoryDefinition } from "../ConsentSettingsForm.types";
+import type { ConsentCategoryDefinition } from "../ConsentPreferences.types";
 
-export interface ConsentSettingsCategoryProps
-  extends ConsentSettingsCategoryDefinition {
+export interface ConsentCategoryToggleProps extends ConsentCategoryDefinition {
   // The names of the third-party scripts the category lets in.
   scripts: string[];
   // A required category is always on and cannot be switched.

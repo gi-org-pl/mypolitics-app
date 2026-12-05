@@ -250,6 +250,10 @@ msgctxt "checkpoint-new-trait"
 msgid "A to niespodzianka!"
 msgstr "Now that is a surprise!"
 
+#: src/components/consent/ConsentDialog/ConsentQuestion/ConsentQuestion.tsx:44
+msgid "Administratorem Twoich danych jest <0>Fundacja Generacja Innowacja</0>, ul. Twarda 18, 00-105 Warszawa, KRS 0001041229. Z pełnymi zasadami możesz zapoznać się w naszych dedykowanych klauzulach informacyjnych."
+msgstr "Your data is controlled by <0>Fundacja Generacja Innowacja</0>, ul. Twarda 18, 00-105 Warszawa, KRS 0001041229. The full rules are in our dedicated information clauses."
+
 #: src/components/account/SignInPanel/SignInPanel.tsx:51
 msgid "Adres {email} należy do konta założonego przez {ownerName}. Zaloguj się przez {ownerName}, a {addedName} dodamy jako drugi sposób logowania."
 msgstr "The address {email} belongs to an account created with {ownerName}. Sign in with {ownerName} and we will add {addedName} as a second way to sign in."
@@ -262,15 +266,20 @@ msgstr "E-mail address"
 msgid "Akceptuję"
 msgstr "I accept"
 
-#: src/components/consent/ConsentChoiceButtons/ConsentChoiceButtons.tsx:35
+#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.tsx:78
+#: src/components/consent/ConsentDialog/ConsentQuestion/ConsentQuestion.tsx:62
 msgid "Akceptuję wszystkie"
 msgstr "Accept all"
+
+#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.tsx:72
+msgid "Akceptuję wybrane"
+msgstr "Accept selected"
 
 #: src/constants/home.ts:77
 msgid "Algorytm jest jawny"
 msgstr "The algorithm is open"
 
-#: src/components/consent/ConsentSettings/ConsentSettingsForm/ConsentSettingsForm.constants.ts:15
+#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.constants.ts:14
 msgid "Analityczne"
 msgstr "Analytics"
 
@@ -319,6 +328,14 @@ msgstr "The trait “{trait}” is yours from now on. Good or bad? That is for y
 #: src/components/results/ModuleIllustration/TraitsIllustration/TraitsIllustration.tsx:17
 msgid "Cechy: zdobyte świecą w swoim kolorze, pozostałe zostają szare."
 msgstr "Traits: the earned ones light up in their colour, the others stay grey."
+
+#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.tsx:36
+msgid "Cele przetwarzania Twoich danych"
+msgstr "Purposes of processing your data"
+
+#: src/components/consent/ConsentDialog/ConsentQuestion/ConsentQuestion.tsx:27
+msgid "Cenimy Twoją prywatność"
+msgstr "We value your privacy"
 
 #: src/components/survey/SurveyCheckpoint/SurveyCheckpoint.tsx:69
 msgid "Checkpoint"
@@ -446,6 +463,7 @@ msgstr "Facebook"
 msgid "Filozoficzny"
 msgstr "Philosophical"
 
+#: src/components/consent/ConsentDialog/ConsentDialogFrame/ConsentDialogFrame.tsx:39
 #: src/components/shared/Footer/FooterLeft/FooterLeft.tsx:26
 msgid "Generacja Innowacja"
 msgstr "Generacja Innowacja"
@@ -641,8 +659,8 @@ msgstr "Counting, but happy about it"
 msgid "Liczymy, nie oceniamy"
 msgstr "Counting, not judging"
 
-#: src/root.tsx:66
-#: src/root.tsx:69
+#: src/root.tsx:65
+#: src/root.tsx:68
 msgid "Logo myPolitics"
 msgstr "myPolitics logo"
 
@@ -748,9 +766,13 @@ msgctxt "checkpoint-stats-for"
 msgid "Należysz do {percent}% osób, które popierają tezę „{thesis}”."
 msgstr "You are among the {percent}% of people who support the thesis “{thesis}”."
 
-#: src/components/consent/ConsentSettings/ConsentSettingsForm/ConsentSettingsCategory/ConsentSettingsCategory.tsx:40
+#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentCategoryToggle/ConsentCategoryToggle.tsx:42
 msgid "Narzędzia:"
 msgstr "Tools:"
+
+#: src/components/consent/ConsentDialog/ConsentQuestion/ConsentQuestion.tsx:30
+msgid "Nasza strona internetowa używa plików cookies (tzw. ciasteczka) w celach statystycznych oraz funkcjonalnych. Dzięki nim możemy indywidualnie dostosować stronę do Twoich potrzeb. Podstawą przetwarzania cookies jest Twoja zgoda. W każdej chwili możesz cofnąć zgodę poprzez zmianę ustawień przeglądarki lub w sposób wskazany w naszej <0>polityce prywatności</0>."
+msgstr "Our website uses cookies for statistical and functional purposes. They let us adapt the site to your needs. Cookies are processed on the basis of your consent. You can withdraw it at any time by changing your browser settings or as described in our <0>privacy policy</0>."
 
 #: src/components/shared/Header/HeaderNav/HeaderNav.tsx:21
 msgid "Nawigacja główna"
@@ -842,7 +864,7 @@ msgctxt "checkpoint-stats-for"
 msgid "Niewielu Was"
 msgstr "There are few of you"
 
-#: src/components/consent/ConsentSettings/ConsentSettingsForm/ConsentSettingsForm.constants.ts:10
+#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.constants.ts:9
 msgid "Niezbędne"
 msgstr "Necessary"
 
@@ -877,9 +899,10 @@ msgstr "About"
 msgid "Obradujemy przy okrągłym stole"
 msgstr "Deliberating at the round table"
 
-#: src/components/consent/ConsentChoiceButtons/ConsentChoiceButtons.tsx:27
-msgid "Odrzucam opcjonalne"
-msgstr "Reject optional"
+#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.tsx:75
+#: src/components/consent/ConsentDialog/ConsentQuestion/ConsentQuestion.tsx:65
+msgid "Odrzucam wszystkie"
+msgstr "Reject all"
 
 #: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts:52
 msgid "Odwiedź nasz kanał na YouTube"
@@ -953,10 +976,6 @@ msgstr "The platform is built by volunteers with the support of experts. We have
 msgid "Płeć"
 msgstr "Gender"
 
-#: src/components/consent/ConsentBanner/ConsentBanner.tsx:32
-msgid "Pliki cookies"
-msgstr "Cookies"
-
 #: src/constants/checkpoint.ts:411
 msgctxt "checkpoint-axis-puzzle-ask"
 msgid "Po której stronie wypadasz na tym etapie quizu? Zgadnij!"
@@ -1024,7 +1043,7 @@ msgstr "Half of it is behind you"
 msgid "Polskie Lata 90."
 msgstr "Poland in the 1990s"
 
-#: src/components/consent/ConsentSettings/ConsentSettingsForm/ConsentSettingsForm.constants.ts:16
+#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.constants.ts:15
 msgid "Pomagają nam zrozumieć, jak korzystasz z myPolitics, na przykład ile osób kończy quiz. Nie przekazują Twoich odpowiedzi ani wyników."
 msgstr "They help us understand how you use myPolitics, for example how many people finish a quiz. They never pass on your answers or results."
 
@@ -1059,7 +1078,7 @@ msgstr "So far the character closest to your answers is {position}."
 msgid "Postęp quizu"
 msgstr "Quiz progress"
 
-#: src/components/consent/ConsentSettings/ConsentSettingsForm/ConsentSettingsForm.constants.ts:11
+#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.constants.ts:10
 msgid "Potrzebne, żeby serwis działał: logowanie, niedokończona rejestracja konta i zapamiętanie tego wyboru. Zawsze włączone."
 msgstr "Needed for the site to work: signing in, an unfinished sign-up and remembering this choice. Always on."
 
@@ -1477,21 +1496,13 @@ msgstr "Hide axes"
 msgid "Ukryta postać jest blisko Ciebie"
 msgstr "A hidden character is close to you"
 
-#: src/components/consent/ConsentBanner/ConsentBanner.tsx:52
-msgid "Ustawienia"
-msgstr "Settings"
-
 #: src/components/shared/Footer/FooterLegal/FooterConsentButton/FooterConsentButton.tsx:22
 msgid "Ustawienia cookies"
 msgstr "Cookie settings"
 
-#: src/components/consent/ConsentSettings/ConsentSettings.tsx:28
-msgid "Ustawienia plików cookies"
-msgstr "Cookie settings"
-
-#: src/components/consent/ConsentBanner/ConsentBanner.tsx:35
-msgid "Używamy plików cookies niezbędnych do działania serwisu. Za Twoją zgodą także analitycznych, żeby wiedzieć, jak korzystasz z myPolitics. Wybór zmienisz w każdej chwili w stopce. <0>Więcej w polityce prywatności</0>"
-msgstr "We use the cookies the site needs to work. With your consent also analytics cookies, to learn how you use myPolitics. You can change your choice at any time in the footer. <0>More in the privacy policy</0>"
+#: src/components/consent/ConsentDialog/ConsentQuestion/ConsentQuestion.tsx:68
+msgid "Ustawienia preferencji"
+msgstr "Preferences"
 
 #: src/constants/checkpoint.ts:267
 msgctxt "checkpoint-nolan-path-partial"
@@ -1518,6 +1529,10 @@ msgstr "Loading the quiz"
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonViews.tsx:39
 msgid "Widok porównania"
 msgstr "Comparison view"
+
+#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.tsx:39
+msgid "Więcej w <0>polityce prywatności</0>."
+msgstr "More in the <0>privacy policy</0>."
 
 #: src/components/survey/SurveyDemographics/SurveyDemographics.constants.ts:6
 msgid "Wiek"
@@ -1580,10 +1595,6 @@ msgstr "Choose another way"
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.tsx:30
 msgid "Wybierz wszystkie cztery pola albo pomiń"
 msgstr "Pick all four fields or skip"
-
-#: src/components/consent/ConsentSettings/ConsentSettingsForm/ConsentSettingsForm.tsx:30
-msgid "Wybierz, na które pliki cookies się zgadzasz. <0>Więcej w polityce prywatności</0>"
-msgstr "Choose which cookies you allow. <0>More in the privacy policy</0>"
 
 #: src/components/home/QuizSection/QuizSectionTabs/QuizSectionTabs.constants.ts:14
 msgid "Wyborcze"
@@ -1686,6 +1697,7 @@ msgid "Zamiast o politykę, pokłóćmy się o muzykę!"
 msgstr "Instead of politics, let's argue about music!"
 
 #: src/components/account/AuthCard/AuthCard.tsx:55
+#: src/components/consent/ConsentDialog/ConsentDialogFrame/ConsentDialogFrame.tsx:45
 #: src/components/results/ResultsColumns/ResultsColumn/ResultsModule/ModuleDrawing/ModuleInfoDialog/ModuleInfoDialog.tsx:54
 msgid "Zamknij"
 msgstr "Close"
@@ -1697,10 +1709,6 @@ msgstr "Close navigation menu"
 #: src/components/survey/SurveyEmailCapture/SurveyEmailCapture.tsx:38
 msgid "Zapisz swoje wyniki!"
 msgstr "Save your results!"
-
-#: src/components/consent/ConsentSettings/ConsentSettingsForm/ConsentSettingsForm.tsx:62
-msgid "Zapisz wybór"
-msgstr "Save choice"
 
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts:29
 msgid "Zasadnicze zawodowe"

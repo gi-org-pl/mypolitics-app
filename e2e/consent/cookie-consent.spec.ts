@@ -5,13 +5,14 @@ import { openPage } from "../layout/openPage";
 // A clean browser: no choice stored yet.
 test.use({ storageState: { cookies: [], origins: [] } });
 
-const BANNER_NAME = "Pliki cookies";
+const QUESTION = "Cenimy Twoją prywatność";
+const PREFERENCES = "Cele przetwarzania Twoich danych";
 // The fonts of the app come from Google Fonts on every page, whatever the
 // choice; they set no cookies and are not part of the consent.
 const FONT_HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com"];
 
-const getBanner = (page: Page) =>
-  page.getByRole("region", { name: BANNER_NAME });
+const getDialog = (page: Page, name: string) =>
+  page.getByRole("dialog", { name });
 
 // Every request of the page to another site than the app and its fonts.
 const recordThirdPartyRequests = (page: Page) => {
@@ -27,77 +28,83 @@ const recordThirdPartyRequests = (page: Page) => {
   return requests;
 };
 
+// The page is ready for the first visit: the footer is there, the dialog
+// is up. The shared `openPage` waits for the fonts as well.
+const openFirstVisit = async (page: Page, path: string) => {
+  await openPage(page, path);
+  await expect(getDialog(page, QUESTION)).toBeVisible();
+};
+
 test.describe("Feature: Cookie consent", () => {
-  test("Scenario: A first-time visitor refuses what is optional", async ({
-    page,
-  }) => {
+  test("Scenario: A first-time visitor refuses all", async ({ page }) => {
     const thirdParty = recordThirdPartyRequests(page);
 
     await test.step("Given a visitor opens the app for the first time", async () => {
-      await openPage(page, "/");
+      await openFirstVisit(page, "/");
     });
 
     await test.step("Then they are asked about cookies, and nothing optional is loaded", async () => {
-      await expect(getBanner(page)).toBeVisible();
       expect(thirdParty).toEqual([]);
     });
 
-    await test.step("When they refuse what is optional", async () => {
-      await getBanner(page)
-        .getByRole("button", { name: "Odrzucam opcjonalne" })
+    await test.step("When they refuse all", async () => {
+      await getDialog(page, QUESTION)
+        .getByRole("button", { name: "Odrzucam wszystkie" })
         .click();
     });
 
     await test.step("Then the question is gone, also after a reload", async () => {
-      await expect(getBanner(page)).toBeHidden();
+      await expect(getDialog(page, QUESTION)).toBeHidden();
       await page.reload();
       await expect(page.getByRole("contentinfo")).toBeVisible();
-      await expect(getBanner(page)).toBeHidden();
+      await expect(getDialog(page, QUESTION)).toBeHidden();
       expect(thirdParty).toEqual([]);
     });
   });
 
-  test("Scenario: A visitor accepts all, then changes their mind from the footer", async ({
+  test("Scenario: A visitor chooses in the preferences, then changes their mind from the footer", async ({
     page,
   }) => {
-    const settings = page.getByRole("dialog");
-    const analytics = settings.getByRole("checkbox", { name: "Analityczne" });
+    const preferences = getDialog(page, PREFERENCES);
+    const analytics = preferences.getByRole("switch", { name: "Analityczne" });
 
-    await test.step("Given a visitor accepts all cookies", async () => {
-      await openPage(page, "/");
-      await getBanner(page)
-        .getByRole("button", { name: "Akceptuję wszystkie" })
-        .click();
-      await expect(getBanner(page)).toBeHidden();
-    });
-
-    await test.step("When they open the cookie settings from the footer", async () => {
-      await page
-        .getByRole("contentinfo")
-        .getByRole("button", { name: "Ustawienia cookies" })
+    await test.step("Given a visitor opens the preferences from the question", async () => {
+      await openFirstVisit(page, "/");
+      await getDialog(page, QUESTION)
+        .getByRole("button", { name: "Ustawienia preferencji" })
         .click();
     });
 
-    await test.step("Then analytics is on, and the necessary cookies cannot be switched off", async () => {
-      await expect(analytics).toBeChecked();
+    await test.step("Then analytics is off, and the necessary cookies cannot be switched off", async () => {
+      await expect(analytics).not.toBeChecked();
       await expect(
-        settings.getByRole("checkbox", { name: "Niezbędne" }),
+        preferences.getByRole("switch", { name: "Niezbędne" }),
       ).toBeDisabled();
     });
 
-    await test.step("When they switch analytics off and save", async () => {
+    await test.step("When they switch analytics on and accept the selection", async () => {
       await analytics.click();
-      await settings.getByRole("button", { name: "Zapisz wybór" }).click();
+      await preferences
+        .getByRole("button", { name: "Akceptuję wybrane" })
+        .click();
     });
 
-    await test.step("Then the settings close, and show analytics off when opened again", async () => {
-      await expect(settings).toBeHidden();
+    await test.step("Then the dialog is gone", async () => {
+      await expect(preferences).toBeHidden();
+    });
+
+    await test.step("When they open the cookie settings from the footer after a reload", async () => {
       await page.reload();
       await page
         .getByRole("contentinfo")
         .getByRole("button", { name: "Ustawienia cookies" })
         .click();
-      await expect(analytics).not.toBeChecked();
+    });
+
+    await test.step("Then analytics is on, and the dialog closes without a change", async () => {
+      await expect(analytics).toBeChecked();
+      await preferences.getByRole("button", { name: "Zamknij" }).click();
+      await expect(preferences).toBeHidden();
     });
   });
 
@@ -106,12 +113,12 @@ test.describe("Feature: Cookie consent", () => {
   }) => {
     await test.step("Given a visitor is asked about cookies on a phone", async () => {
       await page.setViewportSize({ width: 360, height: 740 });
-      await openPage(page, "/");
+      await openFirstVisit(page, "/");
     });
 
     await test.step("When they follow the link to the privacy policy", async () => {
-      await getBanner(page)
-        .getByRole("link", { name: "Więcej w polityce prywatności" })
+      await getDialog(page, QUESTION)
+        .getByRole("link", { name: "polityce prywatności" })
         .click();
     });
 
