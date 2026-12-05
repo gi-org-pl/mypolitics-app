@@ -14,7 +14,10 @@ import {
 import { getDoneQuestions } from "@/utils/running-state/progress/getDoneQuestions";
 import { getRunningScores } from "@/utils/running-state/scores/getRunningScores";
 
-import { PRESIDENTIAL_SURVEY_ID } from "./result-modules.fixtures";
+import {
+  IDENTITY_SLUG,
+  PRESIDENTIAL_SURVEY_ID,
+} from "./result-modules.fixtures";
 
 // The two quizzes the app keeps a list of result modules for, each with a
 // result of it, and what the app's own list resolves to against that result.
@@ -37,7 +40,7 @@ const identityQuiz: Survey = {
   ...identityResultQuiz,
   resultModules: readSurveyResultModules(
     undefined,
-    { id: identityResultQuiz.id, language: "pl" },
+    { slug: IDENTITY_SLUG, language: "pl" },
     {
       orientationIds: new Set(
         identityResultQuiz.orientations.map(({ id }) => id),

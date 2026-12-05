@@ -8,6 +8,7 @@ import { readQuizOrientations } from "@/services/api/utils/orientation/readQuizO
 import { readSurveyResultModules } from "@/services/api/utils/result-module/readSurveyResultModules";
 import { type SurveyLoadResult, SurveyLoadStatus } from "@/types/survey";
 import { uniqueBy } from "@/utils/array/uniqueBy";
+import { getQuizSlug } from "@/utils/survey/getQuizSlug";
 import { parseItems } from "@/utils/zod/parseItems";
 import { trimmedTextSchema } from "@/utils/zod/trimmedTextSchema";
 
@@ -81,7 +82,7 @@ export const readSurvey = (
       questions,
       resultModules: readSurveyResultModules(
         sections,
-        { id: surveyId, language },
+        { slug: getQuizSlug(data.projectId), language },
         { orientationIds, axisIds },
       ),
     },

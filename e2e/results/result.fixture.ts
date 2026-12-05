@@ -1,4 +1,4 @@
-import { SURVEY_ID } from "../survey/survey.fixture";
+import { PROJECT_ID, SURVEY_ID } from "../survey/survey.fixture";
 
 // A small identity quiz and a calculated result of it, in the shapes
 // GET /v1/survey/{surveyId} and GET /v1/result/{resultId} send them.
@@ -133,6 +133,7 @@ export const RESULT_QUESTIONS = [
 
 export const resultSurveyFixture = {
   id: SURVEY_ID,
+  projectId: PROJECT_ID,
   title: RESULT_QUIZ_NAME,
   description: "Quiz do testów ekranu wyników.",
   createdAt: "2025-03-01T22:25:03.037Z",

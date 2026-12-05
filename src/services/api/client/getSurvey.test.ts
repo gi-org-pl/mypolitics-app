@@ -2,7 +2,7 @@ import { type AxiosAdapter, AxiosError } from "axios";
 import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { API_TIMEOUT_MS, DEFAULT_API_URL } from "@/constants/api";
-import { OWN_RECORD_IDS } from "@/constants/result-modules.fixtures";
+import { OWN_RECORD_IDS } from "@/services/api/temporary-quiz-data/result-modules.fixtures";
 import { readSurvey } from "@/services/api/utils/survey/readSurvey";
 import { SurveyLoadStatus } from "@/types/survey";
 import { createApiError } from "@/utils/vitest/api/createApiError";
@@ -16,6 +16,7 @@ const SURVEY_URL = `/v1/survey/${SURVEY_ID}`;
 
 const surveyResponse = {
   id: SURVEY_ID,
+  projectId: "5ab50822-e95e-4c7c-a1d6-14aceb68f108",
   title: "myPolitics Quiz Tożsamościowy",
   type: "OFFICIAL",
   defaultLanguage: "pl",

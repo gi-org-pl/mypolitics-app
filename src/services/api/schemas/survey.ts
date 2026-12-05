@@ -68,6 +68,7 @@ export const surveyResponseSchema = z.object({
   type: text,
   averageFinishTime: z.number().min(0).optional().catch(undefined),
   algorithm: text,
+  projectId: text,
   defaultLanguage: text,
   supportedLanguages: list,
   orientations: z.unknown(),

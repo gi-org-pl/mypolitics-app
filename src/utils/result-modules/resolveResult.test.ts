@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { OWN_RECORD_IDS } from "@/constants/result-modules.fixtures";
 import { PARTIAL_MATCH_FROM } from "@/constants/results";
+import { OWN_RECORD_IDS } from "@/services/api/temporary-quiz-data/result-modules.fixtures";
 import { readResultModules } from "@/services/api/utils/result-module/readResultModules";
 import type {
   QuizResult,

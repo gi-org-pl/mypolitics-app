@@ -1,0 +1,2002 @@
+{
+  "project": {
+    "name": {
+      "pl": "#EuroWyborczy2024. Test poglądów na wybory europarlamentarne"
+    },
+    "defaultLanguage": "pl",
+    "supportedLanguages": ["pl"]
+  },
+  "survey": {
+    "title": {
+      "pl": "#EuroWyborczy2024. Test poglądów na wybory europarlamentarne"
+    },
+    "description": {
+      "pl": "Nadchodzą wybory europarlamentarne! Nie wiesz na kogo zagłosować? Sprawdź quiz na wybory europarlamentarne, test poglądów który pozwoli ci określić do kogo jest Ci najbliżej. Wykonanie quizu zajmie Ci tylko 10 minut!"
+    },
+    "type": "OFFICIAL",
+    "isPublic": true,
+    "logoUrl": "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-ew24_7a1297384c.png",
+    "imageUrl": null,
+    "averageFinishTime": 10,
+    "categories": [
+      {
+        "id": "664b9efe-21aa-4a90-8007-ed7c3a000000",
+        "name": {
+          "pl": "Ustrój"
+        },
+        "weight": 1
+      },
+      {
+        "id": "664b9f06-21aa-4a90-8007-ed7c3c000000",
+        "name": {
+          "pl": "Energetyka"
+        },
+        "weight": 1
+      },
+      {
+        "id": "664b9f0a-21aa-4a90-8007-ed7c3e000000",
+        "name": {
+          "pl": "Klimat"
+        },
+        "weight": 1
+      },
+      {
+        "id": "664b9f0f-21aa-4a90-8007-ed7c40000000",
+        "name": {
+          "pl": "Migracja"
+        },
+        "weight": 1
+      },
+      {
+        "id": "664b9f14-21aa-4a90-8007-ed7c42000000",
+        "name": {
+          "pl": "Obronność"
+        },
+        "weight": 1
+      }
+    ],
+    "orientations": [
+      {
+        "id": "664b9ebc-21aa-4a90-8007-ed7c2d000000",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "Pro-Euro"
+        },
+        "description": {
+          "pl": "Pro-Euro"
+        },
+        "color": "#d7c314",
+        "logoUrl": "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-pro_euro_762c7f1d08.png",
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "664b9ec0-21aa-4a90-8007-ed7c2e000000",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "Anty-Euro"
+        },
+        "description": {
+          "pl": "Anty-Euro"
+        },
+        "color": "#f44336",
+        "logoUrl": "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-anty_euro_f4e4da13d0.png",
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "664b9ecb-21aa-4a90-8007-ed7c30000000",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "Federalizm"
+        },
+        "description": {
+          "pl": "Federalizm"
+        },
+        "color": "#3f51b5",
+        "logoUrl": "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-federacja_c96aac7bff.png",
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "664b9ed3-21aa-4a90-8007-ed7c33000000",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "Paneuropeizm"
+        },
+        "description": {
+          "pl": "Paneuropeizm"
+        },
+        "color": "#03a9f4",
+        "logoUrl": "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-paneuropeizm_9e054c64de.png",
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "664b9ee0-21aa-4a90-8007-ed7c34000000",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "Eurosceptycyzm"
+        },
+        "description": {
+          "pl": "Eurosceptycyzm"
+        },
+        "color": "#795548",
+        "logoUrl": "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-eurosceptyzm_8a826bb682.png",
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "664b9ea1-21aa-4a90-8007-ed7c14000000",
+        "type": "PARTY",
+        "generalName": {
+          "pl": "Prawo i Sprawiedliwość"
+        },
+        "description": {
+          "pl": "Prawo i Sprawiedliwość"
+        },
+        "color": "#133970",
+        "logoUrl": "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-pis_5afbad62f5.png",
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "664b9ea5-21aa-4a90-8007-ed7c15000000",
+        "type": "PARTY",
+        "generalName": {
+          "pl": "Koalicja Obywatelska"
+        },
+        "description": {
+          "pl": "Koalicja Obywatelska"
+        },
+        "color": "#D5213D",
+        "logoUrl": "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-ko_1_312ff88dae.png",
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "664b9ea9-21aa-4a90-8007-ed7c16000000",
+        "type": "PARTY",
+        "generalName": {
+          "pl": "Konfederacja"
+        },
+        "description": {
+          "pl": "Konfederacja"
+        },
+        "color": "#081325",
+        "logoUrl": "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/cdnv2-75302630_2113492512290681_1136577135410937856_n_5b73ff0615.png",
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "664b9ead-21aa-4a90-8007-ed7c2a000000",
+        "type": "PARTY",
+        "generalName": {
+          "pl": "Lewica"
+        },
+        "description": {
+          "pl": "Lewica"
+        },
+        "color": "#B5123F",
+        "logoUrl": "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-lewica_ca064d9efd.png",
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "664b9eb1-21aa-4a90-8007-ed7c2c000000",
+        "type": "PARTY",
+        "generalName": {
+          "pl": "Trzecia Droga"
+        },
+        "description": {
+          "pl": "Trzecia Droga"
+        },
+        "color": "#2F4A5F",
+        "logoUrl": "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-td_3a9b4b45b8.png",
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "664fcaca-21aa-4a90-8007-f8edf6000000",
+        "type": "PARTY",
+        "generalName": {
+          "pl": "PolExit"
+        },
+        "description": {
+          "pl": "PolExit"
+        },
+        "color": "#3FBF5A",
+        "logoUrl": "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-pe_c7cdef26a8.png",
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "664fcb8c-21aa-4a90-8007-f8ee66000000",
+        "type": "PARTY",
+        "generalName": {
+          "pl": "Bezpartyjni Samorządowcy"
+        },
+        "description": {
+          "pl": "Bezpartyjni Samorządowcy"
+        },
+        "color": "#342D56",
+        "logoUrl": "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-bp_02e6fef61d.png",
+        "explanation": null,
+        "linkedOrientations": []
+      }
+    ],
+    "questions": [
+      {
+        "id": "664b9f16-21aa-4a90-8007-ed7c43000000",
+        "categoryId": "664b9efe-21aa-4a90-8007-ed7c3a000000",
+        "text": {
+          "pl": "Polska powinna wejść do strefy Euro"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["664b9ebc-21aa-4a90-8007-ed7c2d000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["664b9ebc-21aa-4a90-8007-ed7c2d000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "664b9ec0-21aa-4a90-8007-ed7c2e000000",
+              "664b9ea1-21aa-4a90-8007-ed7c14000000",
+              "664b9ea9-21aa-4a90-8007-ed7c16000000",
+              "664fcaca-21aa-4a90-8007-f8edf6000000",
+              "664fcb8c-21aa-4a90-8007-f8ee66000000",
+              "664b9eb1-21aa-4a90-8007-ed7c2c000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "664b9ec0-21aa-4a90-8007-ed7c2e000000",
+              "664b9ea1-21aa-4a90-8007-ed7c14000000",
+              "664b9ea9-21aa-4a90-8007-ed7c16000000",
+              "664fcaca-21aa-4a90-8007-f8edf6000000",
+              "664fcb8c-21aa-4a90-8007-f8ee66000000",
+              "664b9eb1-21aa-4a90-8007-ed7c2c000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "664b9f17-21aa-4a90-8007-ed7c44000000",
+        "categoryId": "664b9efe-21aa-4a90-8007-ed7c3a000000",
+        "text": {
+          "pl": "UE powinna mieć możliwość nakładania własnych podatków"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "664b9ecb-21aa-4a90-8007-ed7c30000000",
+              "664b9ea5-21aa-4a90-8007-ed7c15000000",
+              "664b9ead-21aa-4a90-8007-ed7c2a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "664b9ecb-21aa-4a90-8007-ed7c30000000",
+              "664b9ea5-21aa-4a90-8007-ed7c15000000",
+              "664b9ead-21aa-4a90-8007-ed7c2a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "664b9ee0-21aa-4a90-8007-ed7c34000000",
+              "664b9ea1-21aa-4a90-8007-ed7c14000000",
+              "664b9ea9-21aa-4a90-8007-ed7c16000000",
+              "664b9eb1-21aa-4a90-8007-ed7c2c000000",
+              "664fcaca-21aa-4a90-8007-f8edf6000000",
+              "664fcb8c-21aa-4a90-8007-f8ee66000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "664b9ee0-21aa-4a90-8007-ed7c34000000",
+              "664b9ea1-21aa-4a90-8007-ed7c14000000",
+              "664b9ea9-21aa-4a90-8007-ed7c16000000",
+              "664b9eb1-21aa-4a90-8007-ed7c2c000000",
+              "664fcaca-21aa-4a90-8007-f8edf6000000",
+              "664fcb8c-21aa-4a90-8007-f8ee66000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "664b9f18-21aa-4a90-8007-ed7c45000000",
+        "categoryId": "664b9efe-21aa-4a90-8007-ed7c3a000000",
+        "text": {
+          "pl": "Decyzje związane z polityką zagraniczną powinny na szczeblu UE być podejmowane wyłącznie jednomyślnie"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "664b9ea1-21aa-4a90-8007-ed7c14000000",
+              "664fcaca-21aa-4a90-8007-f8edf6000000",
+              "664fcb8c-21aa-4a90-8007-f8ee66000000",
+              "664b9eb1-21aa-4a90-8007-ed7c2c000000",
+              "664b9ea9-21aa-4a90-8007-ed7c16000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "664b9ea1-21aa-4a90-8007-ed7c14000000",
+              "664fcaca-21aa-4a90-8007-f8edf6000000",
+              "664fcb8c-21aa-4a90-8007-f8ee66000000",
+              "664b9eb1-21aa-4a90-8007-ed7c2c000000",
+              "664b9ea9-21aa-4a90-8007-ed7c16000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "664b9ea5-21aa-4a90-8007-ed7c15000000",
+              "664b9ead-21aa-4a90-8007-ed7c2a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "664b9ea5-21aa-4a90-8007-ed7c15000000",
+              "664b9ead-21aa-4a90-8007-ed7c2a000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "664b9f18-21aa-4a90-8007-ed7c46000000",
+        "categoryId": "664b9efe-21aa-4a90-8007-ed7c3a000000",
+        "text": {
+          "pl": "Prawo UE powinno przestać mieć pierwszeństwo nad prawem krajowym"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "664b9ee0-21aa-4a90-8007-ed7c34000000",
+              "664fcaca-21aa-4a90-8007-f8edf6000000",
+              "664fcb8c-21aa-4a90-8007-f8ee66000000",
+              "664b9ea9-21aa-4a90-8007-ed7c16000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "664b9ee0-21aa-4a90-8007-ed7c34000000",
+              "664fcaca-21aa-4a90-8007-f8edf6000000",
+              "664fcb8c-21aa-4a90-8007-f8ee66000000",
+              "664b9ea9-21aa-4a90-8007-ed7c16000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "664b9ecb-21aa-4a90-8007-ed7c30000000",
+              "664b9ea5-21aa-4a90-8007-ed7c15000000",
+              "664b9ead-21aa-4a90-8007-ed7c2a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "664b9ecb-21aa-4a90-8007-ed7c30000000",
+              "664b9ea5-21aa-4a90-8007-ed7c15000000",
+              "664b9ead-21aa-4a90-8007-ed7c2a000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "664b9f19-21aa-4a90-8007-ed7c47000000",
+        "categoryId": "664b9efe-21aa-4a90-8007-ed7c3a000000",
+        "text": {
+          "pl": "UE w obecnej formie stanowi zagrożenie dla suwerenności państw członkowskich"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "664b9ee0-21aa-4a90-8007-ed7c34000000",
+              "664b9ea1-21aa-4a90-8007-ed7c14000000",
+              "664b9ea9-21aa-4a90-8007-ed7c16000000",
+              "664fcaca-21aa-4a90-8007-f8edf6000000",
+              "664fcb8c-21aa-4a90-8007-f8ee66000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "664b9ee0-21aa-4a90-8007-ed7c34000000",
+              "664b9ea1-21aa-4a90-8007-ed7c14000000",
+              "664b9ea9-21aa-4a90-8007-ed7c16000000",
+              "664fcaca-21aa-4a90-8007-f8edf6000000",
+              "664fcb8c-21aa-4a90-8007-f8ee66000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "664b9ecb-21aa-4a90-8007-ed7c30000000",
+              "664b9ed3-21aa-4a90-8007-ed7c33000000",
+              "664b9ea5-21aa-4a90-8007-ed7c15000000",
+              "664b9ead-21aa-4a90-8007-ed7c2a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "664b9ecb-21aa-4a90-8007-ed7c30000000",
+              "664b9ed3-21aa-4a90-8007-ed7c33000000",
+              "664b9ea5-21aa-4a90-8007-ed7c15000000",
+              "664b9ead-21aa-4a90-8007-ed7c2a000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "664b9f1a-21aa-4a90-8007-ed7c49000000",
+        "categoryId": "664b9efe-21aa-4a90-8007-ed7c3a000000",
+        "text": {
+          "pl": "W całej UE powinna obowiązywać taka sama płaca minimalna"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["664b9ead-21aa-4a90-8007-ed7c2a000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["664b9ead-21aa-4a90-8007-ed7c2a000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "664b9ea5-21aa-4a90-8007-ed7c15000000",
+              "664b9ea9-21aa-4a90-8007-ed7c16000000",
+              "664fcaca-21aa-4a90-8007-f8edf6000000",
+              "664fcb8c-21aa-4a90-8007-f8ee66000000",
+              "664b9eb1-21aa-4a90-8007-ed7c2c000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "664b9ea5-21aa-4a90-8007-ed7c15000000",
+              "664b9ea9-21aa-4a90-8007-ed7c16000000",
+              "664fcaca-21aa-4a90-8007-f8edf6000000",
+              "664fcb8c-21aa-4a90-8007-f8ee66000000",
+              "664b9eb1-21aa-4a90-8007-ed7c2c000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "664b9f1b-21aa-4a90-8007-ed7d77000000",
+        "categoryId": "664b9f06-21aa-4a90-8007-ed7c3c000000",
+        "text": {
+          "pl": "UE powinna dążyć do pełnej niezależności energetycznej"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "664b9ead-21aa-4a90-8007-ed7c2a000000",
+              "664b9eb1-21aa-4a90-8007-ed7c2c000000",
+              "664b9ea9-21aa-4a90-8007-ed7c16000000",
+              "664fcaca-21aa-4a90-8007-f8edf6000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "664b9ead-21aa-4a90-8007-ed7c2a000000",
+              "664b9eb1-21aa-4a90-8007-ed7c2c000000",
+              "664b9ea9-21aa-4a90-8007-ed7c16000000",
+              "664fcaca-21aa-4a90-8007-f8edf6000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "664b9ea1-21aa-4a90-8007-ed7c14000000",
+              "664fcb8c-21aa-4a90-8007-f8ee66000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "664b9ea1-21aa-4a90-8007-ed7c14000000",
+              "664fcb8c-21aa-4a90-8007-f8ee66000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "664b9f1d-21aa-4a90-8007-ed7d79000000",
+        "categoryId": "664b9f06-21aa-4a90-8007-ed7c3c000000",
+        "text": {
+          "pl": "Należy jak najszybciej odejść od paliw kopalnych w całej UE"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["664b9ead-21aa-4a90-8007-ed7c2a000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["664b9ead-21aa-4a90-8007-ed7c2a000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "664b9ea1-21aa-4a90-8007-ed7c14000000",
+              "664b9ea9-21aa-4a90-8007-ed7c16000000",
+              "664fcaca-21aa-4a90-8007-f8edf6000000",
+              "664fcb8c-21aa-4a90-8007-f8ee66000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "664b9ea1-21aa-4a90-8007-ed7c14000000",
+              "664b9ea9-21aa-4a90-8007-ed7c16000000",
+              "664fcaca-21aa-4a90-8007-f8edf6000000",
+              "664fcb8c-21aa-4a90-8007-f8ee66000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "664b9f1e-21aa-4a90-8007-ed7d7a000000",
+        "categoryId": "664b9f06-21aa-4a90-8007-ed7c3c000000",
+        "text": {
+          "pl": "UE powinna móc ingerować w politykę energetyczną państw członkowskich"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "664b9ecb-21aa-4a90-8007-ed7c30000000",
+              "664b9ea5-21aa-4a90-8007-ed7c15000000",
+              "664b9ead-21aa-4a90-8007-ed7c2a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "664b9ecb-21aa-4a90-8007-ed7c30000000",
+              "664b9ea5-21aa-4a90-8007-ed7c15000000",
+              "664b9ead-21aa-4a90-8007-ed7c2a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "664b9ee0-21aa-4a90-8007-ed7c34000000",
+              "664b9ea1-21aa-4a90-8007-ed7c14000000",
+              "664b9ea9-21aa-4a90-8007-ed7c16000000",
+              "664fcaca-21aa-4a90-8007-f8edf6000000",
+              "664fcb8c-21aa-4a90-8007-f8ee66000000",
+              "664b9eb1-21aa-4a90-8007-ed7c2c000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "664b9ee0-21aa-4a90-8007-ed7c34000000",
+              "664b9ea1-21aa-4a90-8007-ed7c14000000",
+              "664b9ea9-21aa-4a90-8007-ed7c16000000",
+              "664fcaca-21aa-4a90-8007-f8edf6000000",
+              "664fcb8c-21aa-4a90-8007-f8ee66000000",
+              "664b9eb1-21aa-4a90-8007-ed7c2c000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "664b9f1f-21aa-4a90-8007-ed7d7c000000",
+        "categoryId": "664b9f06-21aa-4a90-8007-ed7c3c000000",
+        "text": {
+          "pl": "Energia jądrowa powinna być priorytetowo uwzględniona w europejskiej transformacji energetycznej"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "664b9ea1-21aa-4a90-8007-ed7c14000000",
+              "664b9ea5-21aa-4a90-8007-ed7c15000000",
+              "664b9ea9-21aa-4a90-8007-ed7c16000000",
+              "664b9eb1-21aa-4a90-8007-ed7c2c000000",
+              "664fcaca-21aa-4a90-8007-f8edf6000000",
+              "664b9ead-21aa-4a90-8007-ed7c2a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "664b9ea1-21aa-4a90-8007-ed7c14000000",
+              "664b9ea5-21aa-4a90-8007-ed7c15000000",
+              "664b9ea9-21aa-4a90-8007-ed7c16000000",
+              "664b9eb1-21aa-4a90-8007-ed7c2c000000",
+              "664fcaca-21aa-4a90-8007-f8edf6000000",
+              "664b9ead-21aa-4a90-8007-ed7c2a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["664fcb8c-21aa-4a90-8007-f8ee66000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["664fcb8c-21aa-4a90-8007-f8ee66000000"]
+          }
+        ]
+      },
+      {
+        "id": "664b9f1f-21aa-4a90-8007-ed7d7d000000",
+        "categoryId": "664b9f06-21aa-4a90-8007-ed7c3c000000",
+        "text": {
+          "pl": "UE powinna obligatoryjnie wymagać instalacji fotowoltaicznych przy budowie nowych budynków"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["664b9ead-21aa-4a90-8007-ed7c2a000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["664b9ead-21aa-4a90-8007-ed7c2a000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "664b9ea1-21aa-4a90-8007-ed7c14000000",
+              "664b9ea9-21aa-4a90-8007-ed7c16000000",
+              "664b9eb1-21aa-4a90-8007-ed7c2c000000",
+              "664fcaca-21aa-4a90-8007-f8edf6000000",
+              "664fcb8c-21aa-4a90-8007-f8ee66000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "664b9ea1-21aa-4a90-8007-ed7c14000000",
+              "664b9ea9-21aa-4a90-8007-ed7c16000000",
+              "664b9eb1-21aa-4a90-8007-ed7c2c000000",
+              "664fcaca-21aa-4a90-8007-f8edf6000000",
+              "664fcb8c-21aa-4a90-8007-f8ee66000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "664b9f20-21aa-4a90-8007-ed7d7e000000",
+        "categoryId": "664b9f06-21aa-4a90-8007-ed7c3c000000",
+        "text": {
+          "pl": "UE powinna w większym stopniu dotować transformację energetyczną mniej zamożnych członków wspólnoty"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "664b9ea5-21aa-4a90-8007-ed7c15000000",
+              "664b9ead-21aa-4a90-8007-ed7c2a000000",
+              "664b9eb1-21aa-4a90-8007-ed7c2c000000",
+              "664b9ea9-21aa-4a90-8007-ed7c16000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "664b9ea5-21aa-4a90-8007-ed7c15000000",
+              "664b9ead-21aa-4a90-8007-ed7c2a000000",
+              "664b9eb1-21aa-4a90-8007-ed7c2c000000",
+              "664b9ea9-21aa-4a90-8007-ed7c16000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "664fcaca-21aa-4a90-8007-f8edf6000000",
+              "664fcb8c-21aa-4a90-8007-f8ee66000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "664fcaca-21aa-4a90-8007-f8edf6000000",
+              "664fcb8c-21aa-4a90-8007-f8ee66000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "664b9f21-21aa-4a90-8007-ed7d7f000000",
+        "categoryId": "664b9f0a-21aa-4a90-8007-ed7c3e000000",
+        "text": {
+          "pl": "UE powinna utrzymać zakaz produkcji nowych samochodów spalinowych od roku 2035"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["664b9ea5-21aa-4a90-8007-ed7c15000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["664b9ea5-21aa-4a90-8007-ed7c15000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "664b9ea1-21aa-4a90-8007-ed7c14000000",
+              "664b9ea9-21aa-4a90-8007-ed7c16000000",
+              "664fcaca-21aa-4a90-8007-f8edf6000000",
+              "664b9ead-21aa-4a90-8007-ed7c2a000000",
+              "664fcb8c-21aa-4a90-8007-f8ee66000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "664b9ea1-21aa-4a90-8007-ed7c14000000",
+              "664b9ea9-21aa-4a90-8007-ed7c16000000",
+              "664fcaca-21aa-4a90-8007-f8edf6000000",
+              "664b9ead-21aa-4a90-8007-ed7c2a000000",
+              "664fcb8c-21aa-4a90-8007-f8ee66000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "664b9f21-21aa-4a90-8007-ed7d80000000",
+        "categoryId": "664b9f0a-21aa-4a90-8007-ed7c3e000000",
+        "text": {
+          "pl": "Należy nałożyć cła na chińskie \"zielone towary\" takie jak fotowoltaika i elektryczne samochody w celu ochrony europejskich producentów"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "664b9ead-21aa-4a90-8007-ed7c2a000000",
+              "664b9eb1-21aa-4a90-8007-ed7c2c000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "664b9ead-21aa-4a90-8007-ed7c2a000000",
+              "664b9eb1-21aa-4a90-8007-ed7c2c000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "664fcaca-21aa-4a90-8007-f8edf6000000",
+              "664fcb8c-21aa-4a90-8007-f8ee66000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "664fcaca-21aa-4a90-8007-f8edf6000000",
+              "664fcb8c-21aa-4a90-8007-f8ee66000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "664b9f22-21aa-4a90-8007-ed7d81000000",
+        "categoryId": "664b9f0a-21aa-4a90-8007-ed7c3e000000",
+        "text": {
+          "pl": "Priorytetem dla UE powinna być walka ze zmianami klimatu"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "664b9ea5-21aa-4a90-8007-ed7c15000000",
+              "664b9ead-21aa-4a90-8007-ed7c2a000000",
+              "664b9eb1-21aa-4a90-8007-ed7c2c000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "664b9ea5-21aa-4a90-8007-ed7c15000000",
+              "664b9ead-21aa-4a90-8007-ed7c2a000000",
+              "664b9eb1-21aa-4a90-8007-ed7c2c000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "664b9ea1-21aa-4a90-8007-ed7c14000000",
+              "664b9ea9-21aa-4a90-8007-ed7c16000000",
+              "664fcaca-21aa-4a90-8007-f8edf6000000",
+              "664fcb8c-21aa-4a90-8007-f8ee66000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "664b9ea1-21aa-4a90-8007-ed7c14000000",
+              "664b9ea9-21aa-4a90-8007-ed7c16000000",
+              "664fcaca-21aa-4a90-8007-f8edf6000000",
+              "664fcb8c-21aa-4a90-8007-f8ee66000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "664b9f23-21aa-4a90-8007-ed7d82000000",
+        "categoryId": "664b9f0a-21aa-4a90-8007-ed7c3e000000",
+        "text": {
+          "pl": "Czy popierasz cel Zielonego Ładu, jakim jest osiągnięcie neutralności klimatycznej UE do roku 2050?"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "664b9ea5-21aa-4a90-8007-ed7c15000000",
+              "664b9ead-21aa-4a90-8007-ed7c2a000000",
+              "664b9eb1-21aa-4a90-8007-ed7c2c000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "664b9ea5-21aa-4a90-8007-ed7c15000000",
+              "664b9ead-21aa-4a90-8007-ed7c2a000000",
+              "664b9eb1-21aa-4a90-8007-ed7c2c000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "664b9ea1-21aa-4a90-8007-ed7c14000000",
+              "664b9ea9-21aa-4a90-8007-ed7c16000000",
+              "664fcaca-21aa-4a90-8007-f8edf6000000",
+              "664fcb8c-21aa-4a90-8007-f8ee66000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "664b9ea1-21aa-4a90-8007-ed7c14000000",
+              "664b9ea9-21aa-4a90-8007-ed7c16000000",
+              "664fcaca-21aa-4a90-8007-f8edf6000000",
+              "664fcb8c-21aa-4a90-8007-f8ee66000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "664b9f24-21aa-4a90-8007-ed7d83000000",
+        "categoryId": "664b9f0a-21aa-4a90-8007-ed7c3e000000",
+        "text": {
+          "pl": "UE powinna wymagać tworzenia stref czystego transportu w największych miastach krajów członkowskich"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["664b9ead-21aa-4a90-8007-ed7c2a000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["664b9ead-21aa-4a90-8007-ed7c2a000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "664b9ea1-21aa-4a90-8007-ed7c14000000",
+              "664b9ea9-21aa-4a90-8007-ed7c16000000",
+              "664fcaca-21aa-4a90-8007-f8edf6000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "664b9ea1-21aa-4a90-8007-ed7c14000000",
+              "664b9ea9-21aa-4a90-8007-ed7c16000000",
+              "664fcaca-21aa-4a90-8007-f8edf6000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "664b9f24-21aa-4a90-8007-ed7d85000000",
+        "categoryId": "664b9f0a-21aa-4a90-8007-ed7c3e000000",
+        "text": {
+          "pl": "UE powinna zapewniać młodym darmowe przejazdy koleją"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "664b9ead-21aa-4a90-8007-ed7c2a000000",
+              "664b9eb1-21aa-4a90-8007-ed7c2c000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "664b9ead-21aa-4a90-8007-ed7c2a000000",
+              "664b9eb1-21aa-4a90-8007-ed7c2c000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "664b9ea9-21aa-4a90-8007-ed7c16000000",
+              "664fcaca-21aa-4a90-8007-f8edf6000000",
+              "664fcb8c-21aa-4a90-8007-f8ee66000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "664b9ea9-21aa-4a90-8007-ed7c16000000",
+              "664fcaca-21aa-4a90-8007-f8edf6000000",
+              "664fcb8c-21aa-4a90-8007-f8ee66000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "664b9f25-21aa-4a90-8007-ed7d86000000",
+        "categoryId": "664b9f0f-21aa-4a90-8007-ed7c40000000",
+        "text": {
+          "pl": "Państwa członkowskie powinny zachować pełną suwerenność w zakresie polityki imigracyjnej"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "664b9ee0-21aa-4a90-8007-ed7c34000000",
+              "664b9ea1-21aa-4a90-8007-ed7c14000000",
+              "664b9ea5-21aa-4a90-8007-ed7c15000000",
+              "664b9ea9-21aa-4a90-8007-ed7c16000000",
+              "664b9eb1-21aa-4a90-8007-ed7c2c000000",
+              "664fcaca-21aa-4a90-8007-f8edf6000000",
+              "664fcb8c-21aa-4a90-8007-f8ee66000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "664b9ee0-21aa-4a90-8007-ed7c34000000",
+              "664b9ea1-21aa-4a90-8007-ed7c14000000",
+              "664b9ea5-21aa-4a90-8007-ed7c15000000",
+              "664b9ea9-21aa-4a90-8007-ed7c16000000",
+              "664b9eb1-21aa-4a90-8007-ed7c2c000000",
+              "664fcaca-21aa-4a90-8007-f8edf6000000",
+              "664fcb8c-21aa-4a90-8007-f8ee66000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "664b9ecb-21aa-4a90-8007-ed7c30000000",
+              "664b9ead-21aa-4a90-8007-ed7c2a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "664b9ecb-21aa-4a90-8007-ed7c30000000",
+              "664b9ead-21aa-4a90-8007-ed7c2a000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "664b9f25-21aa-4a90-8007-ed7d87000000",
+        "categoryId": "664b9f0f-21aa-4a90-8007-ed7c40000000",
+        "text": {
+          "pl": "Migranci powinni być relokowani między państwami członkowskimi UE w ramach paktu migracyjnego"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "664b9ea1-21aa-4a90-8007-ed7c14000000",
+              "664b9ea5-21aa-4a90-8007-ed7c15000000",
+              "664b9ea9-21aa-4a90-8007-ed7c16000000",
+              "664b9eb1-21aa-4a90-8007-ed7c2c000000",
+              "664fcaca-21aa-4a90-8007-f8edf6000000",
+              "664fcb8c-21aa-4a90-8007-f8ee66000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "664b9ea1-21aa-4a90-8007-ed7c14000000",
+              "664b9ea5-21aa-4a90-8007-ed7c15000000",
+              "664b9ea9-21aa-4a90-8007-ed7c16000000",
+              "664b9eb1-21aa-4a90-8007-ed7c2c000000",
+              "664fcaca-21aa-4a90-8007-f8edf6000000",
+              "664fcb8c-21aa-4a90-8007-f8ee66000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "664b9f26-21aa-4a90-8007-ed7d88000000",
+        "categoryId": "664b9f0f-21aa-4a90-8007-ed7c40000000",
+        "text": {
+          "pl": "UE powinna dotować programy integracyjne uczące migrantów języków, kultury i wartości państw członkowskich"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "664b9ead-21aa-4a90-8007-ed7c2a000000",
+              "664b9eb1-21aa-4a90-8007-ed7c2c000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "664b9ead-21aa-4a90-8007-ed7c2a000000",
+              "664b9eb1-21aa-4a90-8007-ed7c2c000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "664b9ea1-21aa-4a90-8007-ed7c14000000",
+              "664b9ea9-21aa-4a90-8007-ed7c16000000",
+              "664fcaca-21aa-4a90-8007-f8edf6000000",
+              "664fcb8c-21aa-4a90-8007-f8ee66000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "664b9ea1-21aa-4a90-8007-ed7c14000000",
+              "664b9ea9-21aa-4a90-8007-ed7c16000000",
+              "664fcaca-21aa-4a90-8007-f8edf6000000",
+              "664fcb8c-21aa-4a90-8007-f8ee66000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "664b9f27-21aa-4a90-8007-ed7d89000000",
+        "categoryId": "664b9f0f-21aa-4a90-8007-ed7c40000000",
+        "text": {
+          "pl": "UE powinna udzielać wsparcia finansowego krajom przyjmujących najwięcej uchodźców"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "664b9ea5-21aa-4a90-8007-ed7c15000000",
+              "664b9ead-21aa-4a90-8007-ed7c2a000000",
+              "664b9eb1-21aa-4a90-8007-ed7c2c000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "664b9ea5-21aa-4a90-8007-ed7c15000000",
+              "664b9ead-21aa-4a90-8007-ed7c2a000000",
+              "664b9eb1-21aa-4a90-8007-ed7c2c000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "664b9ea1-21aa-4a90-8007-ed7c14000000",
+              "664b9ea9-21aa-4a90-8007-ed7c16000000",
+              "664fcaca-21aa-4a90-8007-f8edf6000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "664b9ea1-21aa-4a90-8007-ed7c14000000",
+              "664b9ea9-21aa-4a90-8007-ed7c16000000",
+              "664fcaca-21aa-4a90-8007-f8edf6000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "664b9f27-21aa-4a90-8007-ed7d8a000000",
+        "categoryId": "664b9f0f-21aa-4a90-8007-ed7c40000000",
+        "text": {
+          "pl": "Polska powinna być zwolniona z obligatoryjnej relokacji migrantów za przyjęcie wielu uchodźców z Ukrainy"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "664b9ea1-21aa-4a90-8007-ed7c14000000",
+              "664b9ea5-21aa-4a90-8007-ed7c15000000",
+              "664b9ea9-21aa-4a90-8007-ed7c16000000",
+              "664b9ead-21aa-4a90-8007-ed7c2a000000",
+              "664b9eb1-21aa-4a90-8007-ed7c2c000000",
+              "664fcaca-21aa-4a90-8007-f8edf6000000",
+              "664fcb8c-21aa-4a90-8007-f8ee66000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "664b9ea1-21aa-4a90-8007-ed7c14000000",
+              "664b9ea5-21aa-4a90-8007-ed7c15000000",
+              "664b9ea9-21aa-4a90-8007-ed7c16000000",
+              "664b9ead-21aa-4a90-8007-ed7c2a000000",
+              "664b9eb1-21aa-4a90-8007-ed7c2c000000",
+              "664fcaca-21aa-4a90-8007-f8edf6000000",
+              "664fcb8c-21aa-4a90-8007-f8ee66000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": []
+          }
+        ]
+      },
+      {
+        "id": "664b9f28-21aa-4a90-8007-ed7d8b000000",
+        "categoryId": "664b9f0f-21aa-4a90-8007-ed7c40000000",
+        "text": {
+          "pl": "UE powinna zachęcać do migracji wysoko wykwalifikowanych specjalistów"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "664fcaca-21aa-4a90-8007-f8edf6000000",
+              "664b9ead-21aa-4a90-8007-ed7c2a000000",
+              "664fcb8c-21aa-4a90-8007-f8ee66000000",
+              "664b9eb1-21aa-4a90-8007-ed7c2c000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "664fcaca-21aa-4a90-8007-f8edf6000000",
+              "664b9ead-21aa-4a90-8007-ed7c2a000000",
+              "664fcb8c-21aa-4a90-8007-f8ee66000000",
+              "664b9eb1-21aa-4a90-8007-ed7c2c000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "664b9ea1-21aa-4a90-8007-ed7c14000000",
+              "664b9ea9-21aa-4a90-8007-ed7c16000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "664b9ea1-21aa-4a90-8007-ed7c14000000",
+              "664b9ea9-21aa-4a90-8007-ed7c16000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "664b9f29-21aa-4a90-8007-ed7d8c000000",
+        "categoryId": "664b9f14-21aa-4a90-8007-ed7c42000000",
+        "text": {
+          "pl": "Należy utworzyć wspólną armię UE"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "664b9ecb-21aa-4a90-8007-ed7c30000000",
+              "664b9ed3-21aa-4a90-8007-ed7c33000000",
+              "664b9ea5-21aa-4a90-8007-ed7c15000000",
+              "664b9ead-21aa-4a90-8007-ed7c2a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "664b9ecb-21aa-4a90-8007-ed7c30000000",
+              "664b9ed3-21aa-4a90-8007-ed7c33000000",
+              "664b9ea5-21aa-4a90-8007-ed7c15000000",
+              "664b9ead-21aa-4a90-8007-ed7c2a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "664b9ee0-21aa-4a90-8007-ed7c34000000",
+              "664b9ea1-21aa-4a90-8007-ed7c14000000",
+              "664b9ea9-21aa-4a90-8007-ed7c16000000",
+              "664b9eb1-21aa-4a90-8007-ed7c2c000000",
+              "664fcaca-21aa-4a90-8007-f8edf6000000",
+              "664fcb8c-21aa-4a90-8007-f8ee66000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "664b9ee0-21aa-4a90-8007-ed7c34000000",
+              "664b9ea1-21aa-4a90-8007-ed7c14000000",
+              "664b9ea9-21aa-4a90-8007-ed7c16000000",
+              "664b9eb1-21aa-4a90-8007-ed7c2c000000",
+              "664fcaca-21aa-4a90-8007-f8edf6000000",
+              "664fcb8c-21aa-4a90-8007-f8ee66000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "664b9f2a-21aa-4a90-8007-ed7d8e000000",
+        "categoryId": "664b9f14-21aa-4a90-8007-ed7c42000000",
+        "text": {
+          "pl": "UE powinna w większym stopniu wspierać finansowo obronność Ukrainy"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "664b9ea1-21aa-4a90-8007-ed7c14000000",
+              "664b9ea5-21aa-4a90-8007-ed7c15000000",
+              "664b9ead-21aa-4a90-8007-ed7c2a000000",
+              "664b9eb1-21aa-4a90-8007-ed7c2c000000",
+              "664b9ea9-21aa-4a90-8007-ed7c16000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "664b9ea1-21aa-4a90-8007-ed7c14000000",
+              "664b9ea5-21aa-4a90-8007-ed7c15000000",
+              "664b9ead-21aa-4a90-8007-ed7c2a000000",
+              "664b9eb1-21aa-4a90-8007-ed7c2c000000",
+              "664b9ea9-21aa-4a90-8007-ed7c16000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "664fcaca-21aa-4a90-8007-f8edf6000000",
+              "664fcb8c-21aa-4a90-8007-f8ee66000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "664fcaca-21aa-4a90-8007-f8edf6000000",
+              "664fcb8c-21aa-4a90-8007-f8ee66000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "664b9f2b-21aa-4a90-8007-ed7d8f000000",
+        "categoryId": "664b9f14-21aa-4a90-8007-ed7c42000000",
+        "text": {
+          "pl": "Polska powinna wspierać jak najszybsze dołączenie Ukrainy do UE"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "664b9ea1-21aa-4a90-8007-ed7c14000000",
+              "664b9ea5-21aa-4a90-8007-ed7c15000000",
+              "664b9ead-21aa-4a90-8007-ed7c2a000000",
+              "664b9eb1-21aa-4a90-8007-ed7c2c000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "664b9ea1-21aa-4a90-8007-ed7c14000000",
+              "664b9ea5-21aa-4a90-8007-ed7c15000000",
+              "664b9ead-21aa-4a90-8007-ed7c2a000000",
+              "664b9eb1-21aa-4a90-8007-ed7c2c000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "664b9ea9-21aa-4a90-8007-ed7c16000000",
+              "664fcaca-21aa-4a90-8007-f8edf6000000",
+              "664fcb8c-21aa-4a90-8007-f8ee66000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "664b9ea9-21aa-4a90-8007-ed7c16000000",
+              "664fcaca-21aa-4a90-8007-f8edf6000000",
+              "664fcb8c-21aa-4a90-8007-f8ee66000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "664b9f2c-21aa-4a90-8007-ed7d90000000",
+        "categoryId": "664b9f14-21aa-4a90-8007-ed7c42000000",
+        "text": {
+          "pl": "UE powinna wspierać finansowo obronność krajów graniczących z wrogimi państwami"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "664b9ea1-21aa-4a90-8007-ed7c14000000",
+              "664b9ea5-21aa-4a90-8007-ed7c15000000",
+              "664b9ead-21aa-4a90-8007-ed7c2a000000",
+              "664b9eb1-21aa-4a90-8007-ed7c2c000000",
+              "664b9ea9-21aa-4a90-8007-ed7c16000000",
+              "664fcb8c-21aa-4a90-8007-f8ee66000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "664b9ea1-21aa-4a90-8007-ed7c14000000",
+              "664b9ea5-21aa-4a90-8007-ed7c15000000",
+              "664b9ead-21aa-4a90-8007-ed7c2a000000",
+              "664b9eb1-21aa-4a90-8007-ed7c2c000000",
+              "664b9ea9-21aa-4a90-8007-ed7c16000000",
+              "664fcb8c-21aa-4a90-8007-f8ee66000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["664fcaca-21aa-4a90-8007-f8edf6000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["664fcaca-21aa-4a90-8007-f8edf6000000"]
+          }
+        ]
+      },
+      {
+        "id": "664b9f2c-21aa-4a90-8007-ed7d91000000",
+        "categoryId": "664b9f14-21aa-4a90-8007-ed7c42000000",
+        "text": {
+          "pl": "W przypadku ataku na jakiekolwiek państwo UE, np. Estonię i Łotwę, wszystkie kraje członkowskie powinny obligatoryjnie wysłać swoje wojska na pomoc"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "664b9ecb-21aa-4a90-8007-ed7c30000000",
+              "664b9ed3-21aa-4a90-8007-ed7c33000000",
+              "664b9ea1-21aa-4a90-8007-ed7c14000000",
+              "664b9ea5-21aa-4a90-8007-ed7c15000000",
+              "664b9ead-21aa-4a90-8007-ed7c2a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "664b9ecb-21aa-4a90-8007-ed7c30000000",
+              "664b9ed3-21aa-4a90-8007-ed7c33000000",
+              "664b9ea1-21aa-4a90-8007-ed7c14000000",
+              "664b9ea5-21aa-4a90-8007-ed7c15000000",
+              "664b9ead-21aa-4a90-8007-ed7c2a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "664b9ee0-21aa-4a90-8007-ed7c34000000",
+              "664fcb8c-21aa-4a90-8007-f8ee66000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "664b9ee0-21aa-4a90-8007-ed7c34000000",
+              "664fcb8c-21aa-4a90-8007-f8ee66000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "664b9f2d-21aa-4a90-8007-ed7d92000000",
+        "categoryId": "664b9f14-21aa-4a90-8007-ed7c42000000",
+        "text": {
+          "pl": "W przypadku sytuacji podobnych do kryzysu na granicy polsko-białoruskiej, kraje członkowskie UE powinny bezwzględnie bronić granic"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "664b9ea1-21aa-4a90-8007-ed7c14000000",
+              "664b9ea5-21aa-4a90-8007-ed7c15000000",
+              "664b9ea9-21aa-4a90-8007-ed7c16000000",
+              "664b9eb1-21aa-4a90-8007-ed7c2c000000",
+              "664fcaca-21aa-4a90-8007-f8edf6000000",
+              "664fcb8c-21aa-4a90-8007-f8ee66000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "664b9ea1-21aa-4a90-8007-ed7c14000000",
+              "664b9ea5-21aa-4a90-8007-ed7c15000000",
+              "664b9ea9-21aa-4a90-8007-ed7c16000000",
+              "664b9eb1-21aa-4a90-8007-ed7c2c000000",
+              "664fcaca-21aa-4a90-8007-f8edf6000000",
+              "664fcb8c-21aa-4a90-8007-f8ee66000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": []
+          }
+        ]
+      }
+    ],
+    "supportedLanguages": ["pl"],
+    "defaultLanguage": "pl"
+  },
+  "axes": [
+    {
+      "id": "691a07b4-78b0-47f0-8007-1caf12000000",
+      "name": "Federalizm-Eurosceptycyzm",
+      "description": "Federalizm-Eurosceptycyzm",
+      "type": "axis",
+      "positiveOrientations": ["664b9ee0-21aa-4a90-8007-ed7c34000000"],
+      "negativeOrientations": ["664b9ecb-21aa-4a90-8007-ed7c30000000"]
+    },
+    {
+      "id": "8fb2fc66-4c93-4bbb-9ff1-d5a8b4a7b743",
+      "name": "Federalizm-Eurosceptycyzm",
+      "description": "Federalizm-Eurosceptycyzm",
+      "type": "compass_x_axis",
+      "positiveOrientations": ["664b9ee0-21aa-4a90-8007-ed7c34000000"],
+      "negativeOrientations": ["664b9ecb-21aa-4a90-8007-ed7c30000000"]
+    }
+  ],
+  "resultSections": [
+    {
+      "type": "header",
+      "position": 0,
+      "orientationIds": [
+        "664b9ea1-21aa-4a90-8007-ed7c14000000",
+        "664b9ea5-21aa-4a90-8007-ed7c15000000",
+        "664b9ea9-21aa-4a90-8007-ed7c16000000",
+        "664b9ead-21aa-4a90-8007-ed7c2a000000",
+        "664b9eb1-21aa-4a90-8007-ed7c2c000000",
+        "664fcaca-21aa-4a90-8007-f8edf6000000",
+        "664fcb8c-21aa-4a90-8007-f8ee66000000"
+      ],
+      "axisIds": []
+    },
+    {
+      "type": "horizontal_bar",
+      "position": 1,
+      "column": "start",
+      "orientationIds": [
+        "664b9ea1-21aa-4a90-8007-ed7c14000000",
+        "664b9ea5-21aa-4a90-8007-ed7c15000000",
+        "664b9ea9-21aa-4a90-8007-ed7c16000000",
+        "664b9ead-21aa-4a90-8007-ed7c2a000000",
+        "664b9eb1-21aa-4a90-8007-ed7c2c000000",
+        "664fcaca-21aa-4a90-8007-f8edf6000000",
+        "664fcb8c-21aa-4a90-8007-f8ee66000000"
+      ],
+      "axisIds": [],
+      "config": [
+        {
+          "key": "visibleRows",
+          "value": 7
+        }
+      ],
+      "copies": [
+        {
+          "key": "title",
+          "value": {
+            "pl": "Komitety wyborcze",
+            "en": "Electoral committees"
+          }
+        }
+      ]
+    },
+    {
+      "type": "horizontal_bar",
+      "position": 2,
+      "column": "start",
+      "orientationIds": [
+        "664b9ebc-21aa-4a90-8007-ed7c2d000000",
+        "664b9ec0-21aa-4a90-8007-ed7c2e000000",
+        "664b9ecb-21aa-4a90-8007-ed7c30000000",
+        "664b9ed3-21aa-4a90-8007-ed7c33000000",
+        "664b9ee0-21aa-4a90-8007-ed7c34000000"
+      ],
+      "axisIds": [],
+      "config": [
+        {
+          "key": "visibleRows",
+          "value": 5
+        }
+      ],
+      "copies": [
+        {
+          "key": "title",
+          "value": {
+            "pl": "Ideologie",
+            "en": "Ideologies"
+          }
+        },
+        {
+          "key": "description",
+          "value": {
+            "pl": "Pokazujemy, jak blisko Twoich odpowiedzi jest każda z pięciu postaw wobec Unii Europejskiej. Im dłuższy pasek, tym więcej Twoich odpowiedzi wskazuje na tę postawę.",
+            "en": "This shows how close each of the five attitudes to the European Union is to your answers. The longer the bar, the more of your answers point to that attitude."
+          }
+        }
+      ]
+    },
+    {
+      "type": "double_axis",
+      "position": 3,
+      "column": "end",
+      "orientationIds": [],
+      "axisIds": ["691a07b4-78b0-47f0-8007-1caf12000000"],
+      "copies": [
+        {
+          "key": "description",
+          "value": {
+            "pl": "Oś pokazuje, czy Twoje poglądy są bliższe Federalizmowi, czy Eurosceptycyzmowi.",
+            "en": "The axis shows whether your views are closer to Federalism or to Euroscepticism."
+          }
+        }
+      ]
+    }
+  ]
+}

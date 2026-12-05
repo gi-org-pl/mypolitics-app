@@ -9,14 +9,29 @@ import type {
 } from "@/types/survey";
 import { getResultLinkUrl } from "@/utils/survey/email-capture/getResultLinkUrl";
 
+// The quizzes of the old site that are not in the API yet and are answered
+// by the mock in a build with VITE_QUIZ_MOCKS=true, from their slug to the
+// identifier of the project the mock makes for them (their data is
+// `TEMPORARY_MOCKED_QUIZZES` in `src/services/api/temporary-quiz-data/`).
+export const MOCKED_QUIZ_PROJECT_IDS: Record<string, string> = {
+  "wyborczy-2023": "64ff8941-0de1-4e01-8720-325717000001",
+  "warszawski-radar-wyborczy": "6604a631-7ccf-4d00-8008-1658cf000001",
+  "eurowyborczy-2024": "664b9e84-21aa-4a90-8007-ed7bdd000001",
+  "polityka-usa": "604d5c72-4cb5-45b0-8006-901e9b000001",
+};
+
 // The API has no slugs, so the map is kept by hand: one entry per quiz that
 // has a project in this API, from its slug to the identifier of the project.
 // The slugs are predefined here until the API has them. The survey to read
 // is the one the project names as its latest (`getLatestSurvey`), so a new
-// version of a quiz needs no change here.
+// version of a quiz needs no change here. The mocked quizzes are among them
+// only in a build with the mocks; in any other their slugs are unknown.
 export const QUIZ_PROJECT_IDS: Record<string, string> = {
   mypolitics: "5ab50822-e95e-4c7c-a1d6-14aceb68f108",
   prezydencki2025: "69ef6c38-7292-4096-a9ef-a58e682dbfde",
+  ...(import.meta.env.VITE_QUIZ_MOCKS === "true"
+    ? MOCKED_QUIZ_PROJECT_IDS
+    : {}),
 };
 
 // The seven phases of a session, in their fixed order.
