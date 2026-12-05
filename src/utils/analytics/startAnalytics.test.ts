@@ -33,6 +33,13 @@ describe("startAnalytics()", () => {
           },
         ],
         ["consent", "update", { analytics_storage: "granted" }],
+        [
+          "set",
+          {
+            page_location: `${window.location.origin}${window.location.pathname}`,
+            page_referrer: "",
+          },
+        ],
         { "gtm.start": expect.any(Number), event: "gtm.js" },
       ]);
     });
@@ -47,6 +54,23 @@ describe("startAnalytics()", () => {
         "https://www.googletagmanager.com/gtm.js?id=GTM-TEST1",
       );
       expect((script as HTMLScriptElement).async).toBe(true);
+    });
+  });
+
+  describe("given the page of a result", () => {
+    it("sets the address without the identifier before GTM starts", () => {
+      window.history.replaceState(null, "", "/results/3f0c2a52?compare=1");
+
+      startAnalytics("GTM-TEST1");
+
+      expect(toCommands()[2]).toEqual([
+        "set",
+        {
+          page_location: `${window.location.origin}/results/:resultId`,
+          page_referrer: "",
+        },
+      ]);
+      window.history.replaceState(null, "", "/");
     });
   });
 

@@ -217,6 +217,8 @@ yarn storybook:build  # Build Storybook for production deployment
 
 Analytics runs only for a person who allowed the "Analityczne" category of the cookie settings (`src/components/consent/`), and only in a build with `VITE_GTM_ID`. Then `AnalyticsLoader` sets Google Consent Mode v2 with everything denied, grants `analytics_storage` alone (the app shows no ads), and loads Google Tag Manager; GA4 is configured in the container. Withdrawing the consent denies `analytics_storage` again, removes the `_ga` cookies, and the next page does not load Google Tag Manager.
 
+The address analytics sees never holds the identifier of a result (a key to it), a query or a fragment (`toAnalyticsLocation`): the app sets `page_location` and `page_referrer` before the container runs, and reports every page change itself as a `virtual_page_view` event with the cleaned `page_location`. **The container has to be set up for this**: the GA4 Google tag must not send its own page view (`send_page_view` off) nor measure "page changes based on browser history" (enhanced measurement), and must count a page view on the `virtual_page_view` event with `page_location` from the data layer variable of that name.
+
 Events are sent with `useTrackEvent` (`src/utils/analytics/`), never straight to `window.dataLayer`. An event carries at most the slug of the quiz - never an answer, a result, its identifier or anything about the person.
 
 | Event | When | Parameters | Legacy event |
