@@ -58,6 +58,22 @@ describe("smoothRegion()", () => {
     });
   });
 
+  describe("given a polygon along the edges of the map", () => {
+    it("keeps every point on the map", () => {
+      const smoothed = smoothRegion([
+        { x: -1, y: -1 },
+        { x: 1, y: -1 },
+        { x: 1, y: 1 },
+        { x: -1, y: 1 },
+      ]);
+
+      for (const { x, y } of smoothed) {
+        expect(Math.abs(x)).toBeLessThanOrEqual(1 + 1e-12);
+        expect(Math.abs(y)).toBeLessThanOrEqual(1 + 1e-12);
+      }
+    });
+  });
+
   describe("given fewer than 3 points", () => {
     it("keeps them as they are", () => {
       expect(smoothRegion(SQUARE.slice(0, 2))).toEqual(SQUARE.slice(0, 2));

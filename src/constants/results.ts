@@ -267,6 +267,15 @@ export const COMPASS_REGION_LEVEL_STEP = 0.005;
 export const COMPASS_REGION_SMOOTHING_WINDOW = 3;
 export const COMPASS_REGION_PURPOSE = "compass-region";
 
+// The whole map in compass units, counter-clockwise with y up: what a region
+// is cut to.
+export const COMPASS_MAP_SQUARE = [
+  { x: -1, y: -1 },
+  { x: 1, y: -1 },
+  { x: 1, y: 1 },
+  { x: -1, y: 1 },
+] as const;
+
 // The halo the map draws around the dot when there is no region: 56 px wide
 // on the design's 245 px map, which spans 2 compass units. A region whose
 // area is smaller than the halo's is not drawn; the halo is.

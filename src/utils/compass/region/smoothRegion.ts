@@ -1,4 +1,5 @@
 import {
+  COMPASS_MAP_SQUARE,
   COMPASS_REGION_DIRECTIONS,
   COMPASS_REGION_SMOOTHING_WINDOW,
 } from "@/constants/results";
@@ -9,7 +10,9 @@ import { getRayDistance } from "@/utils/compass/geometry/getRayDistance";
 // A convex polygon as a fixed number of points around its centre, with its
 // sharp corners eased: the polygon's radius from the centre of its area is
 // taken in evenly spaced directions, each radius is averaged with its
-// neighbours (a circular window), and the points are put back at those radii.
+// neighbours (a circular window), and the points are put back at those radii
+// - never beyond the edge of the map, which averaging could otherwise cross
+// where the polygon runs along it.
 // The map draws a smooth closed curve through them. The number of points is
 // always the same, so two regions can be told apart point by point. Fewer
 // than 3 points stay as they are.
@@ -36,7 +39,10 @@ export const smoothRegion = (
       sum += radii[(index + offset + directions) % directions];
     }
 
-    const radius = sum / (2 * reach + 1);
+    const radius = Math.min(
+      sum / (2 * reach + 1),
+      getRayDistance(COMPASS_MAP_SQUARE, centre, angle),
+    );
 
     return {
       x: centre.x + radius * Math.cos(angle),

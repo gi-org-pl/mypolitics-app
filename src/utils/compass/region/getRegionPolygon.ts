@@ -1,4 +1,5 @@
 import {
+  COMPASS_MAP_SQUARE,
   COMPASS_REGION_COVERAGE,
   COMPASS_REGION_DIRECTIONS,
   COMPASS_REGION_LEVEL_STEP,
@@ -7,13 +8,6 @@ import type { PlanePoint } from "@/types/compass";
 import { clipToHalfPlane } from "@/utils/compass/geometry/clipToHalfPlane";
 import { isInsideConvexPolygon } from "@/utils/compass/geometry/isInsideConvexPolygon";
 
-// The whole map, counter-clockwise with y up.
-const MAP_SQUARE: PlanePoint[] = [
-  { x: -1, y: -1 },
-  { x: 1, y: -1 },
-  { x: 1, y: 1 },
-  { x: -1, y: 1 },
-];
 const HIGHEST_LEVEL = 1;
 
 // The polygon that holds a share of the points: for each of a fixed number
@@ -52,7 +46,7 @@ export const getRegionPolygon = (
             Math.min(sorted.length - 1, Math.floor(level * (sorted.length - 1)))
           ],
         ),
-      MAP_SQUARE,
+      [...COMPASS_MAP_SQUARE],
     );
   const holds = (polygon: readonly PlanePoint[]): boolean =>
     points.filter((point) => isInsideConvexPolygon(polygon, point)).length >=
