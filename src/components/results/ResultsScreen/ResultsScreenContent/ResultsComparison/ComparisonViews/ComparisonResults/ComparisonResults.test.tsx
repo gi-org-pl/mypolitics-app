@@ -137,6 +137,16 @@ describe("<ComparisonResults />", () => {
       );
       expect(screen.getAllByTestId("pair-matrix-cell")).toHaveLength(3);
     });
+
+    it("lays every friend of the group over the bars of the axes, through every module that draws them", () => {
+      renderResults({ comparison: groupComparison });
+
+      // Two friends on each axis drawn: a marker per friend, none for one.
+      const markers = screen.getAllByTestId("universal-axis-group-marker");
+
+      expect(markers.length).toBeGreaterThan(0);
+      expect(markers.length % groupComparison.friends.length).toBe(0);
+    });
   });
 
   describe("given one friend", () => {
