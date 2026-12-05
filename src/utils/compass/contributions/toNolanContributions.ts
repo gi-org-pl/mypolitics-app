@@ -36,10 +36,13 @@ export const toNolanContributions = (
 
   if (!path || !end) return undefined;
 
-  // A question of a category the quiz does not list counts as one with no
-  // category: it moves the result, but draws no arrow of its own.
-  const categories = new Map(
-    survey.categories.map(({ id, name }, index) => [id, { name, index }]),
+  // A question of a category the quiz does not list, or lists with no name,
+  // counts as one with no category: it moves the result, but draws no arrow
+  // of its own. A category's colour is by its place in the quiz.
+  const categories = new Map<string, { name: string; index: number }>(
+    survey.categories.flatMap(({ id, name }, index) =>
+      name ? [[id, { name, index }] as const] : [],
+    ),
   );
   const arrows = getCategoryArrows(
     path.filter(
