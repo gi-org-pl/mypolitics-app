@@ -34,8 +34,8 @@ msgid "To jest błąd 404 <0>na miarę naszych możliwości</0>!"
 msgstr "To jest błąd 404 <0>na miarę naszych możliwości</0>!"
 
 #: src/components/editor/ConfirmDeleteModal/ConfirmDeleteModal.tsx
-msgid "Usunie się też z:"
-msgstr "Usunie się też z:"
+#~ msgid "Usunie się też z:"
+#~ msgstr "Usunie się też z:"
 
 #: src/components/survey/SurveyCheckpoint/SurveyCheckpoint.tsx
 msgid "Dalej"
@@ -57,6 +57,10 @@ msgstr "Coś poszło nie tak"
 #: src/components/consent/ConsentDialog/ConsentQuestion/ConsentQuestion.tsx
 msgid "Odrzucam wszystkie"
 msgstr "Odrzucam wszystkie"
+
+#: src/components/editor/LanguagesSection/LanguagesSection.tsx
+msgid "Zniknie razem ze wszystkimi tekstami quizu w tym języku."
+msgstr "Zniknie razem ze wszystkimi tekstami quizu w tym języku."
 
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireLoading/SurveyQuestionnaireLoading.tsx
 msgid "Wczytywanie quizu"
@@ -411,6 +415,10 @@ msgstr "Brak pytań do pokazania."
 #: src/components/consent/ConsentDialog/ConsentQuestion/ConsentQuestion.tsx
 msgid "Ustawienia preferencji"
 msgstr "Ustawienia preferencji"
+
+#: src/components/editor/ConfirmDeleteModal/SlideToDelete/SlideToDelete.tsx
+msgid "Przesuń, aby usunąć"
+msgstr "Przesuń, aby usunąć"
 
 #: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.constants.ts
 msgid "Tworzenie eksperymentów A/B w celu testowania różnych wariantów i poprawy efektywności."
@@ -1220,8 +1228,8 @@ msgid "+20K osób"
 msgstr "+20K osób"
 
 #: src/components/editor/LanguagesSection/LanguagesSection.tsx
-msgid "Wszystkie teksty quizu w tym języku"
-msgstr "Wszystkie teksty quizu w tym języku"
+#~ msgid "Wszystkie teksty quizu w tym języku"
+#~ msgstr "Wszystkie teksty quizu w tym języku"
 
 #: src/components/legal/LegalSummary/LegalSummary.tsx
 msgid "To skrót najważniejszych informacji. Wiążąca jest pełna treść dokumentu poniżej."
@@ -2299,8 +2307,8 @@ msgid "Kontynuuj z X"
 msgstr "Kontynuuj z X"
 
 #: src/components/editor/ConfirmDeleteModal/ConfirmDeleteModal.tsx
-msgid "Usuń"
-msgstr "Usuń"
+#~ msgid "Usuń"
+#~ msgstr "Usuń"
 
 #: src/components/results/ModuleIllustration/SingleAxisIllustration/SingleAxisIllustration.tsx
 msgid "Pasek wypełnia się do Twojego wyniku na osi."
