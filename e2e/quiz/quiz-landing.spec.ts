@@ -142,5 +142,18 @@ test.describe("Feature: The landing page of a quiz", () => {
       await expect(page.getByText("Przykładowy wynik 3 z 3")).toBeVisible();
       await expect(page).toHaveURL(LANDING_PATH);
     });
+
+    await test.step("And under the examples the quiz says what a taker learns: their identity and the comparison", async () => {
+      await expect(
+        page.getByRole("heading", { level: 2, name: "Co się o sobie dowiesz" }),
+      ).toBeVisible();
+      await expect(
+        page.getByText("Poznasz tożsamość, która najlepiej Cię opisuje."),
+      ).toBeVisible();
+      await expect(page.getByText("Porównasz się ze znajomymi.")).toBeVisible();
+      await expect(
+        page.getByText("Zobaczysz, gdzie stoisz na mapie poglądów."),
+      ).toHaveCount(0);
+    });
   });
 });

@@ -1,6 +1,11 @@
 import type { Orientation } from "@/types/orientation";
 
-export type OrientationAvatarSize = "small" | "pill" | "regular" | "large";
+export type OrientationAvatarSize =
+  | "small"
+  | "pill"
+  | "regular"
+  | "large"
+  | "hero";
 
 export interface OrientationAvatarProps
   extends Pick<Orientation, "imageUrl" | "color"> {
