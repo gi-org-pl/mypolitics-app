@@ -453,8 +453,9 @@ test.describe("Feature: Questionnaire", () => {
     });
 
     await test.step("And the result screen asked for the quiz the result names", async () => {
-      expect(api.surveyRequests).toHaveLength(2);
-      expect(api.surveyRequests[1]).toContain(`/v1/survey/${SURVEY_ID}`);
+      // After the reads of the landing page and of the questionnaire.
+      expect(api.surveyRequests).toHaveLength(3);
+      expect(api.surveyRequests[2]).toContain(`/v1/survey/${SURVEY_ID}`);
     });
 
     await test.step("And nothing of the session is left in the tab's storage", async () => {
