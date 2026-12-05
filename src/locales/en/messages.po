@@ -32,8 +32,8 @@ msgstr "New in the collection"
 msgid "To jest błąd 404 <0>na miarę naszych możliwości</0>!"
 msgstr "This is a 404 error <0>made to the best of our abilities</0>!"
 
-msgid "Usunie się też z:"
-msgstr "It is also removed from:"
+#~ msgid "Usunie się też z:"
+#~ msgstr "It is also removed from:"
 
 msgid "Dalej"
 msgstr "Continue"
@@ -52,6 +52,9 @@ msgstr "Reject all"
 
 msgid "Tytuł quizu"
 msgstr "Quiz title"
+
+msgid "Zniknie razem ze wszystkimi tekstami quizu w tym języku."
+msgstr "It goes together with all the quiz's texts in this language."
 
 msgid "Wczytywanie quizu"
 msgstr "Loading the quiz"
@@ -353,6 +356,9 @@ msgstr "No questions to show."
 msgid "Ustawienia preferencji"
 msgstr "Preferences"
 
+msgid "Przesuń, aby usunąć"
+msgstr "Slide to delete"
+
 msgid "Tworzenie eksperymentów A/B w celu testowania różnych wariantów i poprawy efektywności."
 msgstr "Running A/B experiments to test variants and improve effectiveness."
 
@@ -436,6 +442,9 @@ msgstr "Check your internet connection and try again."
 msgid "Akceptuję"
 msgstr "I accept"
 
+msgid "Dodaj odpowiedź"
+msgstr "Add an answer"
+
 msgid "<0>Quiz edukacyjny o tożsamości.</0> Poznaj czynniki, które według badań kształtują orientację."
 msgstr "<0>An educational quiz about identity.</0> Learn about the factors that, according to research, shape orientation."
 
@@ -445,6 +454,9 @@ msgstr "Your score on the “{leading}” side is higher than on the “{other}�
 
 msgid "Wróć"
 msgstr "Go back"
+
+msgid "Stopień odpowiedzi: {name}"
+msgstr "Answer step: {name}"
 
 msgid "Pasek od 0 do 100% dla jednego możliwego wyniku quizu. Jego długość to punkty zdobyte w odpowiedziach podzielone przez najwięcej punktów, jakie ten wynik mógł zdobyć. Pionowa kreska, jeśli jest, to punkt odniesienia wybrany przez autora quizu."
 msgstr "A bar from 0 to 100% for one possible result of the quiz. Its length is the points earned in the answers divided by the most points this result could earn. A vertical line, if there is one, is a reference point the quiz author chose."
@@ -464,6 +476,9 @@ msgstr "City of 50,000 to 200,000 residents"
 
 msgid "{minor}: prawie bez wpływu."
 msgstr "{minor}: hardly any effect."
+
+msgid "Stopień odpowiedzi"
+msgstr "Answer step"
 
 msgid "Pokazuje możliwy wynik quizu z najwyższym procentem dopasowania, z jego obrazkiem i opisem. Procent to punkty zdobyte w odpowiedziach podzielone przez najwięcej punktów, jakie ten wynik mógł zdobyć w quizie. Poniżej 50% nagłówek nie mówi o dopasowaniu, chyba że autor quizu zdecydował inaczej."
 msgstr "Shows the possible result of the quiz with the highest match, with its picture and description. The percentage is the points earned in the answers divided by the most points this result could earn in the quiz. Below 50% the header does not speak of a match, unless the quiz author chose otherwise."
@@ -522,6 +537,9 @@ msgstr "Try again"
 
 msgid "Ustawienia cookies"
 msgstr "Cookie settings"
+
+msgid "Treść odpowiedzi"
+msgstr "Answer text"
 
 msgid "Zgodność"
 msgstr "Agreement"
@@ -945,6 +963,9 @@ msgstr "Verified"
 msgid "Typ osi"
 msgstr "Axis type"
 
+msgid "Własna odpowiedź"
+msgstr "Custom answer"
+
 msgid "„{start}” i „{end}”: wyższy wynik po stronie „{leading}”"
 msgstr "“{start}” and “{end}”: the higher score is on the “{leading}” side"
 
@@ -999,8 +1020,8 @@ msgstr "No answer affects the result"
 msgid "+20K osób"
 msgstr "+20K people"
 
-msgid "Wszystkie teksty quizu w tym języku"
-msgstr "All the quiz's texts in this language"
+#~ msgid "Wszystkie teksty quizu w tym języku"
+#~ msgstr "All the quiz's texts in this language"
 
 msgid "Nie zapisano"
 msgstr "Not saved"
@@ -1192,6 +1213,9 @@ msgstr "{0} to do"
 msgid "Wszystkie"
 msgstr "All"
 
+msgid "Odpowiedź bez treści"
+msgstr "Answer without text"
+
 msgid "Zamknij menu nawigacji"
 msgstr "Close navigation menu"
 
@@ -1242,6 +1266,9 @@ msgstr "The puzzle goes on"
 
 msgid "myPolitics"
 msgstr "myPolitics"
+
+msgid "Ten sam stopień skali co odpowiedź wyżej"
+msgstr "The same scale step as an answer above"
 
 msgid "Sprawdź swoje poglądy w darmowych quizach politycznych myPolitics. Poznaj swoją ideologię, najbliższą partię i porównaj wynik ze znajomymi."
 msgstr "Check your views in the free political quizzes of myPolitics. Discover your ideology and your closest party, and compare the result with friends."
@@ -1497,6 +1524,9 @@ msgstr "About {minutes} min. left until the end of the quiz."
 
 msgid "Znaczenie kategorii"
 msgstr "Category importance"
+
+msgid "Dodaj skalę zgadzam się / nie zgadzam"
+msgstr "Add the agree / disagree scale"
 
 msgid "„{start}” i „{end}”: bliżej Ci do strony „{leading}”"
 msgstr "“{start}” and “{end}”: you are closer to the “{leading}” side"
@@ -1843,8 +1873,8 @@ msgstr "Download"
 msgid "Kontynuuj z X"
 msgstr "Continue with X"
 
-msgid "Usuń"
-msgstr "Delete"
+#~ msgid "Usuń"
+#~ msgstr "Delete"
 
 msgid "Pasek wypełnia się do Twojego wyniku na osi."
 msgstr "The bar fills up to your score on the axis."
