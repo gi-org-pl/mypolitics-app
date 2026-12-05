@@ -1,6 +1,9 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
 
+import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
 import { openPage } from "../layout/openPage";
+
+startWithDecidedConsent();
 
 const HOME_PATH = "/";
 const PROMOTION_NAME = "Dołącz na Discord Fundacji Generacja Innowacja";

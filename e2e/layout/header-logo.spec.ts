@@ -3,7 +3,10 @@ import path from "node:path";
 
 import { expect, type Page, test } from "@playwright/test";
 
+import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
 import { openPage } from "./openPage";
+
+startWithDecidedConsent();
 
 const HOME_PATH = "/";
 const TERMS_PATH = "/terms";

@@ -4,11 +4,6 @@ import {
   ANSWER_COUNTS_ADDRESS,
   RESULT_LINK_ADDRESS,
 } from "./e2e/survey/mockSurveyApi";
-import {
-  CONSENT_OPTIONAL_CATEGORIES,
-  CONSENT_POLICY_VERSION,
-  CONSENT_STORAGE_KEY,
-} from "./src/constants/consent";
 
 /**
  * Read environment variables from file.
@@ -45,33 +40,6 @@ export default defineConfig({
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: "on-first-retry",
-
-    /* Every scenario starts with cookies already decided (everything
-       refused), so the cookie dialog covers nothing it clicks. The scenarios of the
-       banner itself start from a clean browser. */
-    storageState: {
-      cookies: [],
-      origins: [
-        {
-          origin: BASE_URL,
-          localStorage: [
-            {
-              name: CONSENT_STORAGE_KEY,
-              value: JSON.stringify({
-                version: CONSENT_POLICY_VERSION,
-                decidedAt: new Date().toISOString(),
-                categories: Object.fromEntries(
-                  CONSENT_OPTIONAL_CATEGORIES.map((category) => [
-                    category,
-                    false,
-                  ]),
-                ),
-              }),
-            },
-          ],
-        },
-      ],
-    },
   },
 
   /* Configure projects for major browsers */
