@@ -1,8 +1,8 @@
-import { Button } from "@gi-org-pl/athena";
 import { useLingui } from "@lingui/react/macro";
 
 import arrowLeftIcon from "@/assets/icons/arrow-left.svg";
 import resetIcon from "@/assets/icons/reset.svg";
+import { SurveyShortcutButton } from "@/components/survey/SurveyShortcutButton/SurveyShortcutButton";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 import { toTrimmedText } from "@/utils/text/toTrimmedText";
 
@@ -31,7 +31,9 @@ export const SurveyControls = ({
 
   return (
     <div className="@container flex w-full items-center justify-between gap-2.5">
-      <Button
+      <SurveyShortcutButton
+        shortcut="ArrowLeft"
+        hintPlacement="below"
         type="outlined"
         variant="primary"
         isIconButton
@@ -45,14 +47,16 @@ export const SurveyControls = ({
           className={`${BUTTON_ICON_CLASS_NAME} h-6 w-5.25`}
           style={getIconMaskStyle(arrowLeftIcon)}
         />
-      </Button>
+      </SurveyShortcutButton>
       <SurveyControlsPill
         quizName={quizName}
         label={label}
         categoryName={categoryName}
         questionsLeft={questionsLeft}
       />
-      <Button
+      <SurveyShortcutButton
+        shortcut="Backspace"
+        hintPlacement="below"
         type="outlined"
         variant="primary"
         isIconButton
@@ -66,7 +70,7 @@ export const SurveyControls = ({
           className={`${BUTTON_ICON_CLASS_NAME} size-6`}
           style={getIconMaskStyle(resetIcon)}
         />
-      </Button>
+      </SurveyShortcutButton>
       <SurveyControlsResetModal
         quizName={quizName}
         isOpen={resetDialog.isOpen}
