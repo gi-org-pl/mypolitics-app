@@ -1,12 +1,13 @@
 ---
-# Migrated verbatim from the "documents" entry of the legacy CMS
-# (gql.mypolitics.pl), last changed there on 2023-09-17.
+# Migrated from the "documents" entry of the legacy CMS
+# (gql.mypolitics.pl, last changed there on 2023-09-17) word for word,
+# except the address of the foundation (owner, 2026-12-05).
 # effectiveFrom is set when this version is published in the new app.
 title: Regulamin serwisu
 description: Regulamin serwisu myPolitics: zasady korzystania z serwisu, prawa i obowiązki użytkowników oraz Fundacji Generacja Innowacja.
 version: "1.0"
-lastUpdated: 2023-09-17
-history: 1.0 | 2023-09-17 | Treść przeniesiona bez zmian z poprzedniej wersji serwisu.
+lastUpdated: 2026-12-05
+history: 1.0 | 2026-12-05 | Treść przeniesiona z poprzedniej wersji serwisu; zaktualizowano adres Fundacji.
 # The summary is a draft awaiting the owner's approval (#300). Not binding.
 summary: service | Kto prowadzi serwis | myPolitics prowadzi Fundacja Generacja Innowacja z Warszawy. Korzystanie z serwisu jest bezpłatne i dobrowolne. | i-pojecia-ogolne
 summary: rules | Informacje, nie porady | Treści w serwisie to ogólne informacje, a nie porady dla konkretnej osoby. Za to, jak z nich korzystasz, odpowiadasz Ty. | ii-postanowienia-ogolne
@@ -20,7 +21,7 @@ summary: contact | Kontakt | W sprawach serwisu napisz na biuro@mypolitics.pl. |
 
 - Regulamin – niniejszy regulamin
 - Serwis – serwis internetowy "myPolitics", działających pod adresami https://mypolitics.pl i https://mypolitics.eu
-- Usługodawca – Fundacja Generacja Innowacja, 2023, ul. J. P. Woronicza 33/112, 02-640 Warszawa, KRS 0001041229, NIP 5214023308.
+- Usługodawca – Fundacja Generacja Innowacja, ul. Twarda 18, 00-105 Warszawa, KRS 0001041229, NIP 5214023308.
 - Usługobiorca – każda osoba fizyczna, uzyskująca dostęp do Serwisu i korzystająca z usług świadczonych za pośrednictwem Serwisu przez Usługodawcę.
 - Komunikacja Drogą Elektroniczną – Komunikacja pomiędzy stronami za pośrednictwem poczty elektronicznej (e-mail) oraz formularzy kontaktowych dostępnych na stronie www.
 

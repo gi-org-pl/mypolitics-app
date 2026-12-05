@@ -4,7 +4,10 @@ import { PATHS } from "@/constants/paths";
 import type { LegalDocumentKind } from "@/types/legal";
 
 import { getLegalDocument } from "./getLegalDocument";
-import { LEGACY_DOCUMENT_HTML } from "./getLegalDocument.fixtures";
+import {
+  LEGACY_DOCUMENT_HTML,
+  OWNER_TEXT_EDITS,
+} from "./getLegalDocument.fixtures";
 
 const KINDS: LegalDocumentKind[] = ["terms", "privacy", "gdpr"];
 
@@ -41,10 +44,19 @@ describe("getLegalDocument()", () => {
       );
     });
 
-    it("has the same words, in the same order, as the text of the legacy CMS", () => {
-      expect(toWords(document.html)).toEqual(
-        toWords(LEGACY_DOCUMENT_HTML[kind]),
+    it("has the same words, in the same order, as the text of the legacy CMS, with the owner's edits", () => {
+      const edited = OWNER_TEXT_EDITS.reduce(
+        (html, [from, to]) => html.replaceAll(from, to),
+        LEGACY_DOCUMENT_HTML[kind],
       );
+
+      expect(toWords(document.html)).toEqual(toWords(edited));
+    });
+
+    it("has the address of the foundation from gi.org.pl and no stray year", () => {
+      expect(document.html).toContain("ul. Twarda 18, 00-105 Warszawa");
+      expect(document.html).not.toContain("Woronicza");
+      expect(document.html).not.toContain("Innowacja, 2023");
     });
 
     it("gives every heading a unique anchor that exists in the body", () => {
