@@ -1,20 +1,21 @@
 import { useFocusOnChange } from "@/utils/dom/useFocusOnChange";
 
-import { AgreementBar } from "./AgreementBar/AgreementBar";
 import { ComparisonModeSelector } from "./ComparisonModeSelector/ComparisonModeSelector";
+import { ComparisonSummary } from "./ComparisonSummary/ComparisonSummary";
 import { ComparisonViews } from "./ComparisonViews/ComparisonViews";
 import {
   ComparisonStatus,
   type ResultsComparisonProps,
 } from "./ResultsComparison.types";
+import { toDrawnPerson } from "./utils/toDrawnPerson";
 import { useResultsComparison } from "./utils/useResultsComparison";
 
 // The content of the comparison tab: the result of the taker held up against
 // a friend's, or against an orientation of the quiz.
 //
 // While no comparison runs it is the mode selector. While one runs it is the
-// agreement bar - who the other side is, how much the two agree, the way
-// out - and under it the views of that comparison. Which of the two is drawn
+// summary - who is compared, how much they agree, the way out - and under
+// it the views of that comparison. Which of the two is drawn
 // follows from the state alone, and the state lives in one hook. Nothing
 // about the other side is stored: it lasts as long as the open page.
 //
@@ -45,9 +46,11 @@ export const ResultsComparison = ({
     >
       {state.status === ComparisonStatus.Comparing ? (
         <>
-          <AgreementBar
-            other={state.other.orientation}
+          <ComparisonSummary
+            mode={state.other.mode}
+            others={[toDrawnPerson(state.other)]}
             score={state.score}
+            counts={state.counts}
             onEnd={end}
           />
           <ComparisonViews
