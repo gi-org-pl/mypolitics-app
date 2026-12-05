@@ -2,7 +2,7 @@ import { useCallback, useMemo } from "react";
 import { type MetaArgs, useParams, useSearchParams } from "react-router";
 
 import { ResultsScreen } from "@/components/results/ResultsScreen/ResultsScreen";
-import { COMPARISON_LINK_PARAM } from "@/constants/comparison";
+import { COMPARISON_LINK_PARAM } from "@/constants/paths";
 import { decodeComparisonLink } from "@/utils/comparison/link/decodeComparisonLink";
 import { withParentMeta } from "@/utils/document/withParentMeta";
 
