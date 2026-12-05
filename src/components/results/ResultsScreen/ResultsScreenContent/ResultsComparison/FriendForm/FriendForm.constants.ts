@@ -9,6 +9,7 @@ export const IS_NOTICE_ERROR: Record<FriendNotice, boolean> = {
   [FriendNotice.Own]: true,
   [FriendNotice.OtherSurvey]: true,
   [FriendNotice.Unreadable]: true,
+  [FriendNotice.Added]: true,
 };
 
 // What an empty field shows: the form of a result identifier, by an example

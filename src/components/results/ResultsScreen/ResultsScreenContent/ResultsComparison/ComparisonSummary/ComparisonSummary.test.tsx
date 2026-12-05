@@ -18,6 +18,7 @@ const renderSummary = (props: Partial<ComparisonSummaryProps> = {}) => {
   const handlers = {
     onAdd: vi.fn(),
     onRename: vi.fn(),
+    onRemove: vi.fn(),
     onSaveLink: vi.fn(),
     onEnd: vi.fn(),
   };
@@ -76,13 +77,20 @@ describe("<ComparisonSummary />", () => {
       fireEvent.click(
         screen.getByRole("button", { name: "Zmień nazwę: Znajomy" }),
       );
+      fireEvent.change(
+        screen.getByRole("textbox", { name: "Nazwa: Znajomy" }),
+        {
+          target: { value: "Ola" },
+        },
+      );
+      fireEvent.click(screen.getByRole("button", { name: "Zapisz nazwę" }));
       fireEvent.click(screen.getByRole("button", { name: "Zapisz jako link" }));
       fireEvent.click(
         screen.getByRole("button", { name: "Cofnij porównanie" }),
       );
 
       expect(onAdd).toHaveBeenCalledOnce();
-      expect(onRename).toHaveBeenCalledWith("friend");
+      expect(onRename).toHaveBeenCalledWith("friend", "Ola");
       expect(onSaveLink).toHaveBeenCalledOnce();
       expect(onEnd).toHaveBeenCalledOnce();
     });
@@ -97,6 +105,35 @@ describe("<ComparisonSummary />", () => {
       expect(getSummary().getByText("i 3 osoby")).toBeVisible();
       expect(getSummary().getByText("Zgadzacie się w 52%")).toBeVisible();
       expect(screen.queryByText(/takich samych/)).not.toBeInTheDocument();
+    });
+
+    it("lists the friends by name, to rename them or take them out", () => {
+      const { onRename, onRemove } = renderSummary({ others: toFriends(3) });
+      const list = within(
+        screen.getByRole("list", { name: "Znajomi w porównaniu" }),
+      );
+
+      expect(list.getAllByRole("listitem")).toHaveLength(3);
+
+      fireEvent.click(
+        list.getByRole("button", { name: "Usuń z porównania: Znajomy B" }),
+      );
+      fireEvent.click(
+        list.getByRole("button", { name: "Zmień nazwę: Znajomy C" }),
+      );
+      fireEvent.change(list.getByRole("textbox"), { target: { value: "Ola" } });
+      fireEvent.click(list.getByRole("button", { name: "Zapisz nazwę" }));
+
+      expect(onRemove).toHaveBeenCalledWith("friend-B");
+      expect(onRename).toHaveBeenCalledWith("friend-C", "Ola");
+    });
+
+    it("lists nobody when friends are not managed here", () => {
+      renderSummary({ others: toFriends(3), onRemove: undefined });
+
+      expect(
+        screen.queryByRole("list", { name: "Znajomi w porównaniu" }),
+      ).not.toBeInTheDocument();
     });
   });
 

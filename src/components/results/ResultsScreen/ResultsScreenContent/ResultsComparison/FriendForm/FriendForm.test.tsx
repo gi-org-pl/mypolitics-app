@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
-import { FRIEND_ID, TAKER_ID } from "../../ResultsComparison.fixtures";
+import { FRIEND_ID, TAKER_ID } from "../ResultsComparison.fixtures";
 import { FriendForm } from "./FriendForm";
 import { FRIEND_ID_PLACEHOLDER, IS_NOTICE_ERROR } from "./FriendForm.constants";
 import { type FriendFormProps, FriendNotice } from "./FriendForm.types";

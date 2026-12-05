@@ -42,5 +42,6 @@ export const toComparingState = (
         : undefined,
     views,
     view: views[0],
+    friends: other.mode === ComparisonMode.Friend ? [other] : [],
   };
 };

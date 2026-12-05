@@ -194,6 +194,7 @@ const toComparison = (
   counts: getComparisonCounts(getComparedQuestions(survey, answers, other)),
   views: [ComparisonView.Questions],
   view: ComparisonView.Questions,
+  friends: other.mode === ComparisonMode.Friend ? [other] : [],
 });
 
 const toExampleView = (other: OtherSide): ComparisonViewProps => ({

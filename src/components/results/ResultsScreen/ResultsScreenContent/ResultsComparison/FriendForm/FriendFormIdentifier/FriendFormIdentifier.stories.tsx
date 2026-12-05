@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { userEvent, within } from "storybook/test";
 import { INITIAL_VIEWPORTS } from "storybook/viewport";
 
-import { TAKER_ID } from "../../../ResultsComparison.fixtures";
+import { TAKER_ID } from "../../ResultsComparison.fixtures";
 import { FriendFormIdentifier } from "./FriendFormIdentifier";
 
 // Gives the page the clipboard a story needs, and puts the browser's own back

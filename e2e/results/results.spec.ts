@@ -551,6 +551,82 @@ test.describe("Feature: Results", () => {
     });
   });
 
+  test("Scenario: A user compares their result with two friends, renames one and finds them again after a reload", async ({
+    page,
+  }) => {
+    await mockResultsApi(page);
+
+    const getFriends = () =>
+      getAgreementBar(page).getByRole("list", {
+        name: "Znajomi w porównaniu",
+        exact: true,
+      });
+
+    await test.step("Given a user compares their result with a friend", async () => {
+      await openPage(page, RESULT_PATH);
+      await expectResult(page);
+      await page
+        .getByRole("tab", { name: "Tryb porównania", exact: true })
+        .click();
+      await page
+        .getByRole("textbox", {
+          name: "Identyfikator wyników znajomego",
+          exact: true,
+        })
+        .fill(FRIEND_RESULT_ID);
+      await expect(getAgreementBar(page)).toContainText("Ty i Znajomy");
+    });
+
+    await test.step("When they add a second friend through the place for one more person", async () => {
+      await getButton(page, "Dodaj osobę").click();
+      await page
+        .getByRole("region", { name: "Dodaj znajomego", exact: true })
+        .getByRole("textbox", {
+          name: "Identyfikator wyników znajomego",
+          exact: true,
+        })
+        .fill(LOW_MATCH_RESULT_ID);
+    });
+
+    await test.step("Then the summary has the three of them, and the friends by letter", async () => {
+      await expect(getAgreementBar(page)).toContainText("Ty i 2 osoby");
+      // The taker and the friend agree on 50%, the taker and the second
+      // friend, who chose the same answers, on 100%, the friends on 50%.
+      await expect(
+        getAgreementBar(page).getByText("Zgadzacie się w 67%", { exact: true }),
+      ).toBeVisible();
+      await expect(getFriends().getByRole("listitem")).toHaveText([
+        "Znajomy A",
+        "Znajomy B",
+      ]);
+    });
+
+    await test.step("When they rename the second friend with the keyboard", async () => {
+      await getButton(page, "Zmień nazwę: Znajomy B").click();
+      await page
+        .getByRole("textbox", { name: "Nazwa: Znajomy B", exact: true })
+        .fill("Ola");
+      await page.keyboard.press("Enter");
+      await expect(getButton(page, "Zmień nazwę: Ola")).toBeFocused();
+    });
+
+    await test.step("And they reload the page and open the comparison again", async () => {
+      await page.reload();
+      await expectResult(page);
+      await page
+        .getByRole("tab", { name: "Tryb porównania", exact: true })
+        .click();
+    });
+
+    await test.step("Then the two friends are back, with the name given", async () => {
+      await expect(getFriends().getByRole("listitem")).toHaveText([
+        "Znajomy A",
+        "Ola",
+      ]);
+      await expect(page).toHaveURL(RESULT_PATH);
+    });
+  });
+
   test("Scenario: A user compares their result with an orientation of the quiz", async ({
     page,
   }) => {

@@ -10,6 +10,7 @@ import {
   friendComparison,
   moduleFriendResult,
   moduleTaker,
+  nameFriend,
   refusedOwn,
 } from "../ResultsComparison.fixtures";
 import {
@@ -28,7 +29,7 @@ const receive = (
   load: ResultLoadResult,
   state: ComparisonState = fetchingFriend,
   requestedId = FRIEND_ID,
-) => receiveFriendResult(state, requestedId, load, moduleTaker, "Znajomy");
+) => receiveFriendResult(state, requestedId, load, moduleTaker, nameFriend);
 
 const refused = (refusal: FriendRefusal) => ({
   status: ComparisonStatus.Refused,
@@ -41,6 +42,15 @@ describe("receiveFriendResult()", () => {
   describe("given a calculated result of the same survey", () => {
     it("starts the comparison with the friend", () => {
       expect(receive(READY)).toEqual(friendComparison);
+    });
+
+    it("keeps the friend in this browser, as the first of the comparison", () => {
+      expect(receive(READY)).toMatchObject({
+        stored: {
+          people: [{ resultId: FRIEND_ID, slot: 0 }],
+          isLettered: false,
+        },
+      });
     });
 
     it("names the friend by the word it is given", () => {

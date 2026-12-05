@@ -15,7 +15,9 @@ import { ResultsComparison } from "./ResultsComparison";
 import {
   FRIEND_ID,
   moduleFriendResult,
+  moduleSecondFriendResult,
   moduleTaker,
+  SECOND_FRIEND_ID,
   TAKER_ID,
 } from "./ResultsComparison.fixtures";
 import type { ResultsComparisonProps } from "./ResultsComparison.types";
@@ -68,6 +70,7 @@ const deferRead = () => {
 
 describe("<ResultsComparison />", () => {
   beforeEach(() => {
+    localStorage.clear();
     getResultMock.mockReset();
     getResultMock.mockResolvedValue(READY);
   });
@@ -562,17 +565,91 @@ describe("<ResultsComparison />", () => {
     });
   });
 
-  describe("nothing about the friend", () => {
-    it("is stored or put in the address", async () => {
+  describe("the friend", () => {
+    it("is kept in this browser only, never in the address or on the screen as an identifier", async () => {
       const address = window.location.href;
 
       renderComparison();
       await compareWithFriend();
 
-      expect(window.localStorage).toHaveLength(0);
+      expect(window.localStorage).toHaveLength(1);
       expect(window.sessionStorage).toHaveLength(0);
       expect(window.location.href).toBe(address);
       expect(document.body).not.toHaveTextContent(FRIEND_ID);
+    });
+  });
+
+  describe("given a comparison with a friend", () => {
+    beforeEach(() => {
+      getResultMock.mockImplementation(async (id) =>
+        id === SECOND_FRIEND_ID
+          ? {
+              status: ResultLoadStatus.Ready,
+              result: moduleSecondFriendResult,
+            }
+          : READY,
+      );
+    });
+
+    it("adds one more friend through the place for one more person", async () => {
+      renderComparison();
+      await compareWithFriend();
+
+      fireEvent.click(screen.getByRole("button", { name: "Dodaj osobę" }));
+      fireEvent.change(
+        within(
+          screen.getByRole("region", { name: "Dodaj znajomego" }),
+        ).getByRole("textbox", { name: FRIEND_FIELD }),
+        { target: { value: SECOND_FRIEND_ID } },
+      );
+
+      await waitFor(() =>
+        expect(
+          within(queryBar() as HTMLElement).getByText("i 2 osoby"),
+        ).toBeVisible(),
+      );
+      expect(
+        screen.queryByRole("region", { name: "Dodaj znajomego" }),
+      ).not.toBeInTheDocument();
+      expect(
+        within(screen.getByRole("list", { name: "Znajomi w porównaniu" }))
+          .getAllByRole("listitem")
+          .map((item) => item.textContent),
+      ).toEqual(["Znajomy A", "Znajomy B"]);
+    });
+
+    it("renames the friend in place, with the keyboard", async () => {
+      renderComparison();
+      await compareWithFriend();
+
+      fireEvent.click(
+        screen.getByRole("button", { name: "Zmień nazwę: Znajomy" }),
+      );
+      fireEvent.change(
+        screen.getByRole("textbox", { name: "Nazwa: Znajomy" }),
+        {
+          target: { value: "Ola" },
+        },
+      );
+      fireEvent.submit(screen.getByRole("textbox", { name: "Nazwa: Znajomy" }));
+
+      expect(within(queryBar() as HTMLElement).getByText("Ola")).toBeVisible();
+      expect(
+        screen.getByRole("button", { name: "Zmień nazwę: Ola" }),
+      ).toHaveFocus();
+    });
+
+    it("closes the entry of one more friend without adding anyone", async () => {
+      renderComparison();
+      await compareWithFriend();
+
+      fireEvent.click(screen.getByRole("button", { name: "Dodaj osobę" }));
+      fireEvent.click(screen.getByRole("button", { name: "Anuluj" }));
+
+      expect(
+        screen.queryByRole("region", { name: "Dodaj znajomego" }),
+      ).not.toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Dodaj osobę" })).toBeVisible();
     });
   });
 });
