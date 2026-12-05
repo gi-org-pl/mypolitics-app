@@ -291,6 +291,10 @@ msgstr "Adres {email} należy do konta założonego przez {ownerName}. Zaloguj s
 msgid "Adres e-mail"
 msgstr "Adres e-mail"
 
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextLinkForm/RichTextLinkForm.tsx:28
+msgid "Adres linku"
+msgstr "Adres linku"
+
 #: src/components/account/AccountSetupForm/AccountSetupFormConsents/AccountSetupFormConsents.tsx:58
 msgid "Akceptuję"
 msgstr "Akceptuję"
@@ -532,6 +536,10 @@ msgstr "Facebooka"
 msgid "Filozoficzny"
 msgstr "Filozoficzny"
 
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextToolbar.tsx:25
+msgid "Formatowanie"
+msgstr "Formatowanie"
+
 #: src/components/shared/Footer/FooterLeft/FooterLeft.tsx:26
 msgid "Generacja Innowacja"
 msgstr "Generacja Innowacja"
@@ -588,7 +596,7 @@ msgstr "Identyfikator wyników znajomego"
 #~ msgid "Ideologia"
 #~ msgstr "Ideologia"
 
-#: src/constants/comparison.ts:111
+#: src/constants/comparison.ts:106
 msgid "Ideologie"
 msgstr "Ideologie"
 
@@ -613,7 +621,7 @@ msgstr "Informacje: {name}"
 msgid "Inna"
 msgstr "Inna"
 
-#: src/constants/comparison.ts:116
+#: src/constants/comparison.ts:111
 #: src/constants/quiz-draft.ts:44
 #: src/constants/quiz-draft.ts:44
 msgid "Inne"
@@ -713,7 +721,7 @@ msgstr "Kobieta"
 msgid "Kolorujemy wykresy"
 msgstr "Kolorujemy wykresy"
 
-#: src/constants/comparison.ts:114
+#: src/constants/comparison.ts:109
 msgid "Kompas"
 msgstr "Kompas"
 
@@ -772,6 +780,10 @@ msgctxt "checkpoint-position-puzzle-miss"
 msgid "Ktoś inny jest Tobie najbliższy. Kto? Teraz nie powiemy!"
 msgstr "Ktoś inny jest Tobie najbliższy. Kto? Teraz nie powiemy!"
 
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextToolbar.tsx:39
+msgid "Kursywa"
+msgstr "Kursywa"
+
 #: src/components/results/ModuleIllustration/NolanIllustration/NolanIllustration.constants.ts:43
 msgid "Lewa dolna ćwiartka"
 msgstr "Lewa dolna ćwiartka"
@@ -801,9 +813,18 @@ msgstr "Liczymy, ale się cieszymy"
 msgid "Liczymy, nie oceniamy"
 msgstr "Liczymy, nie oceniamy"
 
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextLinkForm/RichTextLinkForm.tsx:19
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextToolbar.tsx:48
+msgid "Link"
+msgstr "Link"
+
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryActions/SummaryActions.tsx:42
 msgid "Link skopiowany"
 msgstr "Link skopiowany"
+
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextToolbar.tsx:62
+msgid "Lista"
+msgstr "Lista"
 
 #: src/root.tsx:66
 #: src/root.tsx:69
@@ -1160,7 +1181,7 @@ msgstr "Orientacje"
 #~ msgid "Osoba"
 #~ msgstr "Osoba"
 
-#: src/constants/comparison.ts:115
+#: src/constants/comparison.ts:110
 msgid "Osoby"
 msgstr "Osoby"
 
@@ -1181,7 +1202,7 @@ msgstr "Panowie, liczymy głosy"
 #~ msgid "Partia"
 #~ msgstr "Partia"
 
-#: src/constants/comparison.ts:112
+#: src/constants/comparison.ts:107
 msgid "Partie"
 msgstr "Partie"
 
@@ -1238,6 +1259,10 @@ msgstr "Podgląd wyników quizu myPolitics"
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts:28
 msgid "Podstawowe"
 msgstr "Podstawowe"
+
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextToolbar.tsx:30
+msgid "Pogrubienie"
+msgstr "Pogrubienie"
 
 #: src/components/results/MultiAxisChart/GroupListItem/GroupListItem.tsx:55
 msgid "Pokaż grupę"
@@ -1779,7 +1804,7 @@ msgstr "To znaczy?"
 msgid "Tożsamość"
 msgstr "Tożsamość"
 
-#: src/constants/comparison.ts:113
+#: src/constants/comparison.ts:108
 #: src/constants/quiz-draft.ts:38
 msgid "Tożsamości"
 msgstr "Tożsamości"
@@ -1927,6 +1952,10 @@ msgstr "Ukryta postać jest blisko Ciebie"
 msgid "Usuń"
 msgstr "Usuń"
 
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextLinkForm/RichTextLinkForm.tsx:45
+msgid "Usuń link"
+msgstr "Usuń link"
+
 #: src/components/editor/ImageDrop/ImageDrop.tsx:63
 msgid "Usuń obraz"
 msgstr "Usuń obraz"
@@ -2035,6 +2064,10 @@ msgstr "Wpisz nazwę, którą podpiszemy Twoje quizy."
 #: src/components/survey/SurveyEmailCapture/SurveyEmailCaptureField/SurveyEmailCaptureField.tsx:56
 msgid "Wpisz pełny adres e-mail, na przykład twoj@mail.com."
 msgstr "Wpisz pełny adres e-mail, na przykład twoj@mail.com."
+
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextLinkForm/RichTextLinkForm.tsx:34
+msgid "Wpisz pełny adres zaczynający się od https://"
+msgstr "Wpisz pełny adres zaczynający się od https://"
 
 #: src/constants/quiz-draft.ts:258
 msgid "Wpisz treść odpowiedzi"
@@ -2223,6 +2256,10 @@ msgstr "Zamknij"
 #: src/components/shared/Header/Header.tsx:51
 msgid "Zamknij menu nawigacji"
 msgstr "Zamknij menu nawigacji"
+
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextLinkForm/RichTextLinkForm.tsx:41
+msgid "Zapisz"
+msgstr "Zapisz"
 
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryActions/SummaryActions.tsx:42
 msgid "Zapisz jako link"
