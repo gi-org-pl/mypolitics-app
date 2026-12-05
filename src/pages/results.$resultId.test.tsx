@@ -184,8 +184,15 @@ describe("<ResultsPage />", () => {
   });
 
   describe("meta", () => {
-    it("asks search engines not to index the address", () => {
-      expect(meta()).toEqual([{ name: "robots", content: "noindex" }]);
+    it("asks search engines not to index the address, and keeps the title of the app", () => {
+      expect(
+        meta({
+          matches: [{ meta: [{ title: "myPolitics" }] }, { meta: [] }],
+        } as unknown as Parameters<typeof meta>[0]),
+      ).toEqual([
+        { title: "myPolitics" },
+        { name: "robots", content: "noindex" },
+      ]);
     });
   });
 });
