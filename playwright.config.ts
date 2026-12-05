@@ -1,4 +1,5 @@
 import { defineConfig, devices } from "@playwright/test";
+
 import { E2E_GTM_ID } from "./e2e/consent/mockAnalytics";
 import {
   ANSWER_COUNTS_ADDRESS,

@@ -57,9 +57,6 @@ jobs:
           VITE_API_URL: ${{ vars.DEV_API_URL }}
           VITE_RESULTS_EMAIL_URL: ${{ vars.DEV_RESULTS_EMAIL_URL }}
           VITE_ANSWER_COUNTS_URL: ${{ vars.DEV_ANSWER_COUNTS_URL }}
-          # The dev site has its own analytics container, or none: it never
-          # sends to the production one.
-          VITE_GTM_ID: ${{ vars.DEV_GTM_ID }}
 
       # Pages serves files only. A path the build has no file for - a quiz, a
       # result - is answered with 404.html, so a copy of the entry page there
