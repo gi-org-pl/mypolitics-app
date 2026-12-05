@@ -1,0 +1,29 @@
+import { useLingui } from "@lingui/react/macro";
+
+import bookIcon from "@/assets/icons/book.svg";
+import { FOCUS_CLASS_NAME } from "@/constants/focus";
+import { ICON_MASK_CLASS_NAME } from "@/constants/icon";
+import { useOpenGlossary } from "@/utils/glossary/useOpenGlossary";
+import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
+
+// "Słowniczek" in the editor's header: opens the glossary on the full list.
+export const GlossaryButton = () => {
+  const { t } = useLingui();
+  const openGlossary = useOpenGlossary();
+
+  return (
+    <button
+      type="button"
+      aria-haspopup="dialog"
+      onClick={() => openGlossary()}
+      className={`flex h-10 items-center gap-2 rounded-full text-base leading-5 font-bold text-gi-primary ${FOCUS_CLASS_NAME}`}
+    >
+      <span
+        aria-hidden
+        className={`${ICON_MASK_CLASS_NAME} size-4 mask-contain`}
+        style={getIconMaskStyle(bookIcon)}
+      />
+      {t`Słowniczek`}
+    </button>
+  );
+};
