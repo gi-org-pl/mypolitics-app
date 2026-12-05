@@ -77,6 +77,19 @@ describe("useQuizBackgroundFrame()", () => {
       expect(result.current.frame).toMatchObject({ width: 1440, height: 400 });
     });
 
+    it("keeps the same frame when a measurement changes nothing", () => {
+      const { observers } = mockResizeObserver();
+      const { result } = renderFrame(
+        createElement(box(0, 0, 375, 380)),
+        createElement(box(16, 70, 343, 120)),
+      );
+      const first = result.current.frame;
+
+      act(() => observers[0].callback([], {} as ResizeObserver));
+
+      expect(result.current.frame).toBe(first);
+    });
+
     it("stops watching when the band goes away", () => {
       const { observers } = mockResizeObserver();
       const { unmount } = renderFrame(createElement(box(0, 0, 375, 380)));
