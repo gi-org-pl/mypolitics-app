@@ -59,8 +59,6 @@ approval.
 
 ```txt
 |- public/                          # Non-functional static assets (favicon, thumbnails, etc.)
-|- scripts/
-|   |- [tool-name]/                 # Scripts of a CI workflow, with their tests, e.g. screenshots/
 |- e2e/
 |   |- [domain-name]/               # E2E grouped by domain
 |       |- path-name.spec.ts        # Playwright spec, BDD/Gherkin style
@@ -582,14 +580,16 @@ assumptions about the frame it was drawn in.
   named), or the pre-check reports the comparison as missing - blocking for a visible change with no
   screenshot at all. Tests are left out of its diff; it judges test coverage by the test file names.
 - **Screenshots without a local build.** The `screenshots` label on a PR from a branch of this
-  repository runs `.github/workflows/screenshots.yml`: it builds Storybook and/or the app, takes
-  every story and route named in a fenced `screenshots` block of the description (`stories:`,
-  `routes:` and `viewports:` lines, comma-separated; without a block, the stories in the folders
-  the PR changes) at 360, 768 and 1440px, commits the pictures to the `pr-assets` branch and writes
-  them into the description between `<!-- screenshots:start -->` and `<!-- screenshots:end -->`
-  (put the markers where the section belongs; without them it is added at the end). It runs again
-  on every push while the label is on. The comparison with the Figma frames is still the author's.
-  PRs from forks cannot use it: it runs on the foundation's own runner.
+  repository runs `.github/workflows/screenshots.yml` (the reusable `frontend-screenshots.yml` of
+  gi-org-pl/frontend-workflows): it builds Storybook and/or the app, takes every story and route
+  named in a fenced `screenshots` block of the description (`stories:`, `routes:` and
+  `viewports:` lines, comma-separated; without a block, the stories in the folders the PR changes)
+  at 360, 768 and 1440px, with routes answered by `e2e/screenshots/mockScreenshotApi.ts`, commits
+  the pictures to the `pr-assets` branch and writes them into the description between
+  `<!-- screenshots:start -->` and `<!-- screenshots:end -->` (put the markers where the section
+  belongs; without them it is added at the end). It runs again on every push while the label is
+  on. The comparison with the Figma frames is still the author's. PRs from forks cannot use it: it
+  runs on the foundation's own runner.
 
 ### 8.4 Review feedback
 

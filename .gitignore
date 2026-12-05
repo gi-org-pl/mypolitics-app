@@ -48,6 +48,3 @@ storybook-static
 # LLMs
 .claude
 .design
-
-# Screenshots workflow (scripts/screenshots)
-/screenshots-out/

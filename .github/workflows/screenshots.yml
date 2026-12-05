@@ -2,21 +2,21 @@ name: screenshots
 
 # Takes the screenshots a pull request shows in its description (AGENTS.md
 # 8.3): stories from a static Storybook build and routes from a build of the
-# app, at a few viewport widths, in Chromium. Two ways to start it:
+# app, at a few viewport widths. The workflow, its scripts and its docs live
+# in gi-org-pl/frontend-workflows (docs/screenshots/SCREENSHOTS.md); this file
+# only says when it runs and with what. Two ways to start it:
 #
-# - The `screenshots` label on a pull request: a run when the label is added
-#   and on every push while it is on. What to capture comes from a fenced
-#   `screenshots` block in the description, or else from the stories in the
-#   folders the pull request changes (scripts/screenshots/request.ts).
+# - The `screenshots` label on a pull request from a branch of this
+#   repository: a run when the label is added and on every push while it is
+#   on. What to capture comes from a fenced `screenshots` block in the
+#   description, or else from the stories in the folders it changes.
 # - By hand from the Actions tab or `gh workflow run screenshots.yml`, on any
 #   branch, with the inputs below.
 #
-# The pictures are an artifact of the run. With a pull request they are also
-# committed to the `pr-assets` branch and shown in its description, between
-# <!-- screenshots:start --> and <!-- screenshots:end -->.
-#
-# The capture runs on the foundation's self-hosted runner (gi-mini), which
-# must never run code from a fork: see the `if` of the capture job.
+# The capture runs on the foundation's self-hosted runner (gi-mini) and never
+# for a fork: the reusable workflow gates it, and the repository setting
+# "Require approval for all external contributors" holds a fork's own copy of
+# this file back.
 on:
   pull_request:
     types: [labeled, synchronize]
@@ -54,223 +54,26 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  capture:
-    name: Take the screenshots
-    # The gate of the self-hosted runner. A run started by hand needs write
-    # access to the repository. A pull request runs only from a branch of
-    # this repository - never from a fork, also not when someone labels a
-    # fork's pull request - and not from Dependabot, whose updates bring
-    # third-party code. Only the `screenshots` label starts it.
-    if: >-
-      github.event_name == 'workflow_dispatch' ||
-      (github.event.pull_request.head.repo.full_name == github.repository &&
-        github.event.pull_request.user.login != 'dependabot[bot]' &&
-        contains(github.event.pull_request.labels.*.name, 'screenshots') &&
-        (github.event.action != 'labeled' || github.event.label.name == 'screenshots'))
-    runs-on: gi-mini-arm64
-    timeout-minutes: 40
+  screenshots:
+    # The capture job reads the pull request; the publishing job commits to
+    # pr-assets and writes the description. Each job takes only its part.
     permissions:
-      contents: read
-      # Reading the description and the changed files of the pull request.
-      pull-requests: read
-    outputs:
-      pr: ${{ steps.request.outputs.pr }}
-      taken_on: ${{ steps.request.outputs.taken_on }}
-      shots: ${{ steps.plan.outputs.shots }}
-    env:
-      SCREENSHOTS_DIR: screenshots-out
-    steps:
-      # The runner keeps no state between jobs it can rely on: clean: true
-      # removes whatever an earlier job left in the workspace.
-      - name: Check out the commit to capture
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
-          persist-credentials: false
-          clean: true
-
-      # Every step below runs in Playwright's image of the version in
-      # yarn.lock: Node 24, Yarn and the browsers with their system libraries,
-      # for arm64 and amd64 alike. The container runs as the runner's user, so
-      # the files it writes can be cleaned up by the runner.
-      - name: Pull the Playwright image
-        timeout-minutes: 10
-        run: |
-          version=$(awk '/^"?@playwright\/test@/ { getline; print $2; exit }' yarn.lock | tr -d '"')
-          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "No @playwright/test version in yarn.lock"; exit 1; }
-          image="mcr.microsoft.com/playwright:v$version-noble"
-          docker pull --quiet "$image"
-          echo "IN_IMAGE=docker run --rm --init --user $(id -u):$(id -g) -e HOME=/tmp -e CI=1 -e SCREENSHOTS_DIR -v $GITHUB_WORKSPACE:/work -w /work" >> "$GITHUB_ENV"
-          echo "IMAGE=$image" >> "$GITHUB_ENV"
-
-      # Inputs reach the script as environment variables only, never pasted
-      # into a command. The token is handed to this step alone.
-      - name: Read what to capture
-        id: request
-        env:
-          GH_TOKEN: ${{ github.token }}
-          EVENT_NAME: ${{ github.event_name }}
-          REF_NAME: ${{ github.ref_name }}
-          PR: ${{ github.event.pull_request.number || inputs.pr }}
-          STORIES: ${{ inputs.stories }}
-          ROUTES: ${{ inputs.routes }}
-          VIEWPORTS: ${{ inputs.viewports }}
-          TAKEN_ON: ${{ github.event.pull_request.head.sha || github.sha }}
-        run: |
-          $IN_IMAGE -e GH_TOKEN -e GITHUB_API_URL -e GITHUB_REPOSITORY -e EVENT_NAME -e REF_NAME \
-            -e PR -e STORIES -e ROUTES -e VIEWPORTS "$IMAGE" \
-            node scripts/screenshots/cli.ts request >> "$GITHUB_OUTPUT"
-          echo "pr=$PR" >> "$GITHUB_OUTPUT"
-          echo "taken_on=$TAKEN_ON" >> "$GITHUB_OUTPUT"
-
-      - name: Install dependencies
-        if: steps.request.outputs.storybook == 'true' || steps.request.outputs.app == 'true'
-        timeout-minutes: 10
-        run: $IN_IMAGE "$IMAGE" yarn install --frozen-lockfile --network-concurrency 1
-
-      - name: Build Storybook
-        if: steps.request.outputs.storybook == 'true'
-        timeout-minutes: 10
-        run: $IN_IMAGE -e STORYBOOK_DISABLE_TELEMETRY=1 "$IMAGE" yarn storybook:build
-
+      contents: write
+      pull-requests: write
+    # A full commit SHA: the reusable workflow takes its scripts from the same
+    # commit, so this pins all of it. Bump it in a reviewed pull request.
+    uses: gi-org-pl/frontend-workflows/.github/workflows/frontend-screenshots.yml@dd8e69e70cd82067a11c081ba6f28681fbbb3b31 # feat/screenshots-workflow, not released yet
+    with:
+      stories: ${{ inputs.stories }}
+      routes: ${{ inputs.routes }}
+      viewports: ${{ inputs.viewports }}
+      pr: ${{ inputs.pr }}
+      install_command: yarn install --frozen-lockfile --network-concurrency 1
       # The same addresses as the e2e build (playwright.config.ts): under the
       # reserved .test domain, answered by the mocks of the capture.
-      - name: Build the app
-        if: steps.request.outputs.app == 'true'
-        timeout-minutes: 10
-        run: |
-          $IN_IMAGE -e VITE_RESULTS_EMAIL_URL=https://link.mypolitics.test/v1/result-link \
-            -e VITE_ANSWER_COUNTS_URL=https://counts.mypolitics.test/v1/answer-counts \
-            "$IMAGE" yarn build
-
-      - name: List the pictures
-        id: plan
-        env:
-          TAKEN_ON: ${{ steps.request.outputs.taken_on }}
-        run: $IN_IMAGE -e TAKEN_ON "$IMAGE" node scripts/screenshots/cli.ts plan >> "$GITHUB_OUTPUT"
-
-      - name: Take the pictures
-        if: steps.plan.outputs.shots != '0'
-        timeout-minutes: 15
-        run: $IN_IMAGE "$IMAGE" npx playwright test -c scripts/screenshots/playwright.config.ts
-
-      - name: Upload the pictures
-        if: steps.plan.outputs.shots != '0'
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: screenshots
-          path: |
-            screenshots-out/plan.json
-            screenshots-out/shots/
-          if-no-files-found: error
-          retention-days: 14
-
-      # A run that found nothing to capture still tells the pull request so.
-      - name: Upload the empty list
-        if: steps.plan.outputs.shots == '0'
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: screenshots
-          path: screenshots-out/plan.json
-          retention-days: 14
-
-      - name: Upload the Playwright results
-        if: failure()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: screenshots-test-results
-          path: screenshots-out/test-results/
-          if-no-files-found: ignore
-          retention-days: 7
-
-      - name: Clean the workspace
-        if: always()
-        run: git clean -ffdxq && git reset -q --hard
-
-  # Light work on a GitHub-hosted runner: nothing is installed or built here;
-  # the only code of the branch it runs is the script that writes the section.
-  publish:
-    name: Publish to the pull request
-    needs: capture
-    if: needs.capture.outputs.pr != ''
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    permissions:
-      contents: write # the commit on pr-assets
-      pull-requests: write # the description
-    env:
-      PR: ${{ needs.capture.outputs.pr }}
-      TAKEN_ON: ${{ needs.capture.outputs.taken_on }}
-      SHOTS: ${{ needs.capture.outputs.shots }}
-      SCREENSHOTS_DIR: screenshots-out
-    steps:
-      - name: Check out the script
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ needs.capture.outputs.taken_on }}
-          sparse-checkout: scripts/screenshots
-          persist-credentials: false
-
-      - name: Set up Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: 24.x
-
-      - name: Download the pictures
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: screenshots
-          path: screenshots-out
-
-      # One folder per pull request and commit; a rerun on the same commit
-      # replaces its pictures. A push that loses the race with another run is
-      # tried again on top of it. The commit message keeps CI off the branch.
-      - name: Commit the pictures to pr-assets
-        id: assets
-        if: env.SHOTS != '0'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          dir="pr-$PR/${TAKEN_ON::7}"
-          work="$RUNNER_TEMP/pr-assets"
-          gh auth setup-git
-          git init -q -b pr-assets "$work"
-          git -C "$work" remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
-          for attempt in 1 2 3; do
-            git -C "$work" fetch -q --depth 1 origin pr-assets
-            git -C "$work" reset -q --hard FETCH_HEAD
-            rm -rf "${work:?}/$dir"
-            mkdir -p "$work/$dir"
-            cp screenshots-out/shots/*.png "$work/$dir/"
-            git -C "$work" add -A "$dir"
-            if git -C "$work" diff --cached --quiet; then
-              echo "The same pictures are on pr-assets already."
-              break
-            fi
-            git -C "$work" -c user.name="github-actions[bot]" \
-              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-              commit -q -m "chore(pr-assets): screenshots for pull request $PR at ${TAKEN_ON::7} [skip ci]"
-            if git -C "$work" push -q origin HEAD:pr-assets; then break; fi
-            if [ "$attempt" = 3 ]; then echo "Could not push to pr-assets."; exit 1; fi
-          done
-          echo "url=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/$(git -C "$work" rev-parse HEAD)/$dir" >> "$GITHUB_OUTPUT"
-
-      # The description is read just before it is written, so an edit made
-      # during the run is kept. The script that rewrites it gets no token. An
-      # edit made with this token starts no workflow.
-      - name: Read the description
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" --jq '.body // ""' > "$RUNNER_TEMP/body.md"
-
-      - name: Write the section into it
-        env:
-          ASSETS_URL: ${{ steps.assets.outputs.url }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          BODY_FILE: ${{ runner.temp }}/body.md
-        run: node scripts/screenshots/cli.ts section
-
-      - name: Save the description
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh api --method PATCH "repos/$GITHUB_REPOSITORY/pulls/$PR" -F "body=@$RUNNER_TEMP/body.md" --silent
+      build_env: |
+        VITE_RESULTS_EMAIL_URL=https://link.mypolitics.test/v1/result-link
+        VITE_ANSWER_COUNTS_URL=https://counts.mypolitics.test/v1/answer-counts
+      mocks_module: e2e/screenshots/mockScreenshotApi.ts
+      locale: pl-PL
+      timezone: Europe/Warsaw
