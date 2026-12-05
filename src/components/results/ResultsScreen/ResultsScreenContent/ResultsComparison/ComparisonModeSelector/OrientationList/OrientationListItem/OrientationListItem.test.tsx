@@ -1,7 +1,8 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import type { Orientation } from "@/types/orientation";
+import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { OrientationListItem } from "./OrientationListItem";
 
@@ -16,7 +17,9 @@ const ORIENTATION: Orientation = {
 const renderItem = (orientation: Orientation = ORIENTATION) => {
   const onPick = vi.fn();
 
-  render(<OrientationListItem orientation={orientation} onPick={onPick} />);
+  renderWithI18n(
+    <OrientationListItem orientation={orientation} onPick={onPick} />,
+  );
 
   return { onPick };
 };

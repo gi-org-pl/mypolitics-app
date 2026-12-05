@@ -29,8 +29,11 @@ const covered = toComparingState(
 
 describe("switchComparisonOrientation()", () => {
   describe("given a running comparison with an orientation", () => {
-    it("compares with the other orientation at once", () => {
-      expect(toSwitch()).toEqual(covered);
+    it("compares with the other orientation at once, keeping the questions view shown", () => {
+      expect(toSwitch()).toEqual({
+        ...covered,
+        view: ComparisonView.Questions,
+      });
     });
 
     it("keeps the view shown when the new comparison has it", () => {
