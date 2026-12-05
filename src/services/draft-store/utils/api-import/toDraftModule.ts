@@ -19,12 +19,20 @@ export const toDraftModule = (
     column: module.column,
     orientationIds: module.orientationIds,
     axisIds: module.axisIds,
-    values: Object.entries(module.values).map(([key, value]) => {
+    // Every key of every language: a text may exist in one language only.
+    values: [
+      ...new Set(
+        languages.flatMap((lang) => Object.keys(byLanguage[lang].values)),
+      ),
+    ].map((key) => {
       const each = Object.fromEntries(
         languages.map((lang) => [lang, byLanguage[lang].values[key]]),
       );
+      const value =
+        each[defaultLang] ??
+        Object.values(each).find((one) => one !== undefined);
       const isTranslated =
-        typeof value === "string" &&
+        languages.some((lang) => typeof each[lang] === "string") &&
         languages.some((lang) => each[lang] !== value);
 
       return {
@@ -35,7 +43,7 @@ export const toDraftModule = (
                 typeof text === "string" ? [[lang, text]] : [],
               ),
             )
-          : value,
+          : (value as string | number),
       };
     }),
   };

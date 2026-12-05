@@ -50,4 +50,22 @@ describe("toDraftModule()", () => {
       });
     });
   });
+  describe("given a text only in a language other than the default", () => {
+    it("keeps it in that language", () => {
+      const { title: _title, ...rest } = module.values;
+      const draft = toDraftModule(
+        {
+          pl: { ...module, values: rest },
+          en: { ...module, values: { ...rest, title: "Parties" } },
+        },
+        "pl",
+        0,
+      );
+
+      expect(draft.values).toContainEqual({
+        key: "title",
+        value: { en: "Parties" },
+      });
+    });
+  });
 });
