@@ -23,6 +23,10 @@ type Story = StoryObj<typeof meta>;
 
 export const Small: Story = {};
 
+export const Pill: Story = {
+  args: { size: "pill" },
+};
+
 export const Regular: Story = {
   args: { size: "regular" },
 };
@@ -49,4 +53,8 @@ export const GlyphOfAQuiz: Story = {
 
 export const GlyphOfAQuizRegular: Story = {
   args: { imageUrl: GLYPHS.widest, size: "regular" },
+};
+
+export const Large: Story = {
+  args: { size: "large" },
 };
