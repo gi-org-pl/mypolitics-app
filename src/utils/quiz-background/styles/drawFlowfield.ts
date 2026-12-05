@@ -3,8 +3,8 @@ import type {
   QuizBackgroundShape,
 } from "@/types/quiz-background";
 
-import { toPath } from "../shapes/toPath";
-import { toSmoothPath } from "../shapes/toSmoothPath";
+import { toPath } from "@/utils/quiz-background/shapes/toPath";
+import { toSmoothPath } from "@/utils/quiz-background/shapes/toSmoothPath";
 
 // Waving ribbons: thick smooth waves, one every few units of height, across
 // the whole width.

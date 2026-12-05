@@ -3,9 +3,9 @@ import type {
   QuizBackgroundShape,
 } from "@/types/quiz-background";
 
-import { toCircle } from "../shapes/toCircle";
-import { toLineData } from "../shapes/toLineData";
-import { toPath } from "../shapes/toPath";
+import { toCircle } from "@/utils/quiz-background/shapes/toCircle";
+import { toLineData } from "@/utils/quiz-background/shapes/toLineData";
+import { toPath } from "@/utils/quiz-background/shapes/toPath";
 
 // Converging answers: fat capsules from every edge pointing into one big disc
 // at the focus.

@@ -3,13 +3,12 @@ import type {
   QuizBackgroundInput,
 } from "@/types/quiz-background";
 import { createMulberry32 } from "@/utils/number/createMulberry32";
+import { createQuizBackgroundCanvas } from "@/utils/quiz-background/canvas/createQuizBackgroundCanvas";
+import { drawQuizBackgroundStyle } from "@/utils/quiz-background/styles/drawQuizBackgroundStyle";
 import { getFnv1aHash } from "@/utils/text/getFnv1aHash";
-
-import { createQuizBackgroundCanvas } from "./canvas/createQuizBackgroundCanvas";
 import { getQuizBackgroundBase } from "./getQuizBackgroundBase";
 import { getQuizBackgroundStyle } from "./getQuizBackgroundStyle";
 import { getQuizPalette } from "./getQuizPalette";
-import { drawQuizBackgroundStyle } from "./styles/drawQuizBackgroundStyle";
 
 // The background of a band of a quiz's landing page: big, rounded, flat
 // shapes in the quiz's colours over the whole band, calm where the text

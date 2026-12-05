@@ -3,9 +3,9 @@ import type {
   QuizBackgroundShape,
 } from "@/types/quiz-background";
 
-import { toCircle } from "../shapes/toCircle";
-import { toPath } from "../shapes/toPath";
-import { toSmoothPath } from "../shapes/toSmoothPath";
+import { toCircle } from "@/utils/quiz-background/shapes/toCircle";
+import { toPath } from "@/utils/quiz-background/shapes/toPath";
+import { toSmoothPath } from "@/utils/quiz-background/shapes/toSmoothPath";
 
 // Spiral of steps: growing discs on a smooth spiral that winds out from the
 // focus past the edges.

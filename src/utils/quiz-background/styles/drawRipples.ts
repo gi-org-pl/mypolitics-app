@@ -3,7 +3,7 @@ import type {
   QuizBackgroundShape,
 } from "@/types/quiz-background";
 
-import { toCircle } from "../shapes/toCircle";
+import { toCircle } from "@/utils/quiz-background/shapes/toCircle";
 
 // Circles: fat concentric rings from a centre beside the focus, covering the
 // whole canvas.

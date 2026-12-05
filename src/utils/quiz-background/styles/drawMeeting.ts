@@ -4,8 +4,8 @@ import type {
 } from "@/types/quiz-background";
 import { roundToTenth } from "@/utils/number/roundToTenth";
 
-import { toCircle } from "../shapes/toCircle";
-import { toPath } from "../shapes/toPath";
+import { toCircle } from "@/utils/quiz-background/shapes/toCircle";
+import { toPath } from "@/utils/quiz-background/shapes/toPath";
 
 // Where the two trios of a cell stand, as shares of its width and height.
 const LEFT_TRIO = [

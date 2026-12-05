@@ -3,8 +3,8 @@ import type {
   QuizBackgroundShape,
 } from "@/types/quiz-background";
 
-import { toCircle } from "../shapes/toCircle";
-import { toEllipse } from "../shapes/toEllipse";
+import { toCircle } from "@/utils/quiz-background/shapes/toCircle";
+import { toEllipse } from "@/utils/quiz-background/shapes/toEllipse";
 
 // The tilt of the rings, in degrees.
 const ORBIT_ROTATION = -16;

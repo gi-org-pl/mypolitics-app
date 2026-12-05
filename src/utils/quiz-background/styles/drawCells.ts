@@ -3,7 +3,7 @@ import type {
   QuizBackgroundShape,
 } from "@/types/quiz-background";
 
-import { toCircle } from "../shapes/toCircle";
+import { toCircle } from "@/utils/quiz-background/shapes/toCircle";
 
 // Cells: big round cells packed over the whole canvas, none touching
 // another.

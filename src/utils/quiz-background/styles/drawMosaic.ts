@@ -3,7 +3,7 @@ import type {
   QuizBackgroundShape,
 } from "@/types/quiz-background";
 
-import { toRect } from "../shapes/toRect";
+import { toRect } from "@/utils/quiz-background/shapes/toRect";
 
 // Mosaic: big rounded tiles, single and double, covering the canvas.
 export const drawMosaic = (

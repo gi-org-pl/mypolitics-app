@@ -4,8 +4,8 @@ import type {
 } from "@/types/quiz-background";
 import { roundToTenth } from "@/utils/number/roundToTenth";
 
-import { toCircle } from "../shapes/toCircle";
-import { toPath } from "../shapes/toPath";
+import { toCircle } from "@/utils/quiz-background/shapes/toCircle";
+import { toPath } from "@/utils/quiz-background/shapes/toPath";
 
 // Branching paths: a tree that spans the whole width, splitting until it
 // fills the height; one route through it is lit and drawn on top.
