@@ -161,3 +161,47 @@ export const WithComparison: Story = {
 export const NoQuadrantColours: Story = {
   args: { quadrants: undefined, trail: TRAIL, position: TRAIL.at(-1) },
 };
+
+// The reported collision: a friend standing right by the taker. The dot and
+// the friend's mark are drawn apart; the halos stay on the points.
+export const FriendNextToTaker: Story = {
+  args: {
+    otherOrientation: friend,
+    otherPosition: { x: MODERATE.x + 0.03, y: MODERATE.y - 0.02 },
+  },
+};
+
+// Five friends of a group close together, and the taker among them.
+export const GroupOfSix: Story = {
+  args: {
+    others: [0, 1, 2, 3, 4].map((index) => ({
+      orientation: {
+        id: `friend-${index}`,
+        type: "person" as const,
+        name: `Znajomy ${"ABCDE"[index]}`,
+        color: [
+          "oklch(76.5% 0.177 163.223)",
+          "oklch(74.6% 0.16 232.661)",
+          "oklch(82.8% 0.189 84.429)",
+          "oklch(70.2% 0.183 293.541)",
+          "oklch(71.2% 0.194 13.428)",
+        ][index],
+      },
+      position: { x: MODERATE.x + index * 0.04, y: MODERATE.y + 0.03 },
+    })),
+  },
+};
+
+// An orientation of the quiz: its image on its colour.
+export const Orientation: Story = {
+  args: {
+    otherOrientation: {
+      id: "liberal",
+      type: "ideology",
+      name: "Liberał",
+      color: "#e2b93b",
+      imageUrl: FRIEND_IMAGE,
+    },
+    otherPosition: EXTREME,
+  },
+};
