@@ -3,10 +3,17 @@
 # (gql.mypolitics.pl, last changed there on 2023-09-17) word for word,
 # except the address of the foundation (owner, 2026-12-05).
 title: Jak przetwarzamy dane?
+description: Jak myPolitics przetwarza dane osobowe: cele przetwarzania, rodzaje danych, ich ochrona, prawa użytkownika i pliki cookies.
 version: "1.0"
 effectiveFrom: 2026-12-05
 lastUpdated: 2026-12-05
 history: 1.0 | 2026-12-05 | Treść przeniesiona z poprzedniej wersji serwisu; zaktualizowano adres Fundacji.
+# The summary is a draft awaiting the owner's approval (#300). Not binding.
+summary: data | Jakie dane przetwarzamy | Przy zakładaniu konta m.in. dane kontaktowe i dane logowania, a z ankiet opinie w formie zagregowanej i anonimowej. Poza danymi niezbędnymi to Ty decydujesz, ile danych podajesz. | jakie-dane-sa-gromadzone
+summary: purpose | Po co | Do prowadzenia kont, rozwijania serwisu, anonimowych badań i statystyk, obowiązków prawnych i celów technicznych. Komunikacja marketingowa tylko za osobną zgodą. | cele-przetwarzania-danych
+summary: time | Jak długo | Tak długo, jak to konieczne według tego dokumentu i przepisów prawa. | jakie-dane-sa-gromadzone
+summary: recipients | Kto je otrzymuje | Po założeniu konta podmioty zależne od myPolitics, a za Twoją zgodą zaufani partnerzy. Co do zasady dane nie trafiają bezpośrednio do partii politycznych. | cele-przetwarzania-danych
+summary: rights | Twoje prawa | Możesz żądać dostępu do danych, ich poprawienia, usunięcia, ograniczenia przetwarzania i wnieść sprzeciw. Pytania o dane wyślij na biuro@mypolitics.pl. | prawa-uzytkownika
 ---
 
 *myPolitics* jest inicjatywą, która dba o transparentność funkcjonowania, bezpieczeństwo danych i społeczną odpowiedzialność przetwarzania informacji. Bez zaufania osób korzystających z platformy, nie moglibyśmy tworzyć badań, które pomagają w podejmowaniu trafniejszych decyzji i odpowiadają na pytania dotyczące m.in. trendów społecznych.

@@ -5,6 +5,7 @@ import { parseLegalDocument } from "./parseLegalDocument";
 const FRONT_MATTER = [
   "---",
   "title: Polityka prywatności",
+  "description: Polityka prywatności myPolitics: jakie dane zbieramy i jakie masz prawa.",
   'version: "1.0"',
   "lastUpdated: 2023-09-17",
   "history: 1.0 | 2023-09-17 | Pierwsza wersja",
@@ -34,6 +35,8 @@ describe("parseLegalDocument()", () => {
     it("returns the fields of the front matter", () => {
       expect(document).toMatchObject({
         title: "Polityka prywatności",
+        description:
+          "Polityka prywatności myPolitics: jakie dane zbieramy i jakie masz prawa.",
         version: "1.0",
         lastUpdated: "2023-09-17",
         history: [
@@ -102,6 +105,39 @@ describe("parseLegalDocument()", () => {
       expect(document.html).toContain('<a href="/privacy">politykę</a>');
       expect(document.html).toContain(
         '<a href="mailto:biuro@mypolitics.pl">biuro@mypolitics.pl</a>',
+      );
+    });
+  });
+
+  describe("given a summary", () => {
+    const summary = (section: string) => [
+      "---",
+      "title: Polityka prywatności",
+      "description: Polityka prywatności myPolitics: jakie dane zbieramy i jakie masz prawa.",
+      'version: "1.0"',
+      "lastUpdated: 2023-09-17",
+      "history: 1.0 | 2023-09-17 | Pierwsza wersja",
+      "summary: data | Dane | Jakie dane. | cele",
+      "summary: purpose | Cel | Po co. | cele",
+      "summary: rights | Prawa | Jakie prawa. | prawa",
+      `summary: contact | Kontakt | Napisz. | ${section}`,
+      "---",
+      "## Cele",
+      "",
+      "## Prawa",
+    ];
+
+    it("keeps its points when every one leads to a heading", () => {
+      expect(
+        parseLegalDocument(summary("prawa").join("\n")).summary.map(
+          (item) => item.section,
+        ),
+      ).toEqual(["cele", "cele", "prawa", "prawa"]);
+    });
+
+    it("throws when a point leads to a heading the body does not have", () => {
+      expect(() => parseLegalDocument(summary("kontakt").join("\n"))).toThrow(
+        /Kontakt.*#kontakt/,
       );
     });
   });

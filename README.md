@@ -140,6 +140,8 @@ This project uses Vite and React Router for building and serving the application
 
 Build the project with `yarn build` and preview the production build locally with `yarn preview`.
 
+The app is built in SPA mode: `build/client/index.html` is an empty shell that serves every address. The pages listed under `prerender` in `react-router.config.ts` are also written out as HTML, with their text and head tags, so search engines and link previews read them without running the scripts: for now the legal documents (`terms/index.html`, `privacy/index.html`, `gdpr/index.html`).
+
 ## Dev site
 
 `main` is published to <https://dev.mypolitics.pl> with GitHub Pages by `.github/workflows/deploy-dev.yml`. It is the place to test the app while `mypolitics.pl` still serves the old product. It is not for search engines: the published copy carries a `robots.txt` that disallows everything.

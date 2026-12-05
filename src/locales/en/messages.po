@@ -649,8 +649,8 @@ msgstr "Counting, but happy about it"
 msgid "Liczymy, nie oceniamy"
 msgstr "Counting, not judging"
 
-#: src/root.tsx:63
 #: src/root.tsx:66
+#: src/root.tsx:69
 msgid "Logo myPolitics"
 msgstr "myPolitics logo"
 
@@ -745,6 +745,14 @@ msgstr "The longest quiz on myPolitics!"
 #: src/components/shared/AuthDialogProvider/AuthDialog/AuthDialog.tsx:48
 msgid "Najpierw zaloguj się"
 msgstr "Sign in first"
+
+#: src/components/legal/LegalSummary/LegalSummary.tsx:43
+msgid "Najważniejsze punkty"
+msgstr "Key points"
+
+#: src/components/legal/LegalSummary/LegalSummary.tsx:32
+msgid "Najważniejsze w skrócie"
+msgstr "Key points in brief"
 
 #: src/constants/checkpoint.ts:361
 msgctxt "checkpoint-stats-against"
@@ -1107,6 +1115,10 @@ msgstr "Privacy"
 msgid "Przeciw"
 msgstr "Against"
 
+#: src/components/legal/LegalSummary/LegalSummary.tsx:38
+msgid "Przejdź do pełnego dokumentu"
+msgstr "Skip to the full document"
+
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts:18
 msgid "Przeliczamy jeszcze raz"
 msgstr "Counting once more"
@@ -1374,6 +1386,10 @@ msgstr "This is not a result identifier."
 msgctxt "checkpoint-position-puzzle-miss"
 msgid "To nie ta opcja. Kto jest najbliżej? Odpowiedź czeka w wynikach."
 msgstr "It is not this option. Who is closest? The answer is waiting in the results."
+
+#: src/components/legal/LegalSummary/LegalSummary.tsx:56
+msgid "To skrót najważniejszych informacji. Wiążąca jest pełna treść dokumentu poniżej."
+msgstr "This is a short version of the key information. The full document below is the binding one."
 
 #: src/constants/checkpoint.ts:206
 msgctxt "checkpoint-axis-closeness-double"
