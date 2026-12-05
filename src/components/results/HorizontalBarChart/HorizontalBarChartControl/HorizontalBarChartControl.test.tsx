@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { createRef } from "react";
 import { describe, expect, it, vi } from "vitest";
 
+import { TURN_CLASS_NAME } from "@/constants/motion";
 import { HorizontalBarChartControl } from "./HorizontalBarChartControl";
 
 describe("<HorizontalBarChartControl />", () => {
@@ -123,6 +124,36 @@ describe("<HorizontalBarChartControl />", () => {
       );
 
       expect(ref.current).toBe(screen.getByRole("button"));
+    });
+  });
+
+  describe("when the list unfolds or folds", () => {
+    it("turns its chevron instead of flipping it", () => {
+      const { rerender } = render(
+        <HorizontalBarChartControl
+          label="Pokaż wszystkie"
+          isExpanded={false}
+          onClick={vi.fn()}
+        />,
+      );
+      const chevron = () =>
+        screen.getByRole("button").querySelector("img") as HTMLElement;
+
+      expect(chevron()).toHaveClass(...TURN_CLASS_NAME.split(" "));
+      expect(chevron()).not.toHaveClass("rotate-180");
+
+      rerender(
+        <HorizontalBarChartControl
+          label="Pokaż mniej"
+          isExpanded
+          onClick={vi.fn()}
+        />,
+      );
+
+      expect(chevron()).toHaveClass(
+        "rotate-180",
+        ...TURN_CLASS_NAME.split(" "),
+      );
     });
   });
 });

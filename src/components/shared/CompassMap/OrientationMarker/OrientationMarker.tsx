@@ -5,6 +5,7 @@ import {
   AVATAR_IMAGE_FIT_CLASS_NAMES,
   AVATAR_WITHOUT_PLACEHOLDER_CLASS_NAME,
 } from "@/constants/image";
+import { MOVE_CLASS_NAME } from "@/constants/motion";
 import { getSafeColor } from "@/utils/color/getSafeColor";
 import { getNolanColorStyle } from "@/utils/style/getNolanColorStyle";
 import { getImageKind } from "@/utils/url/getImageKind";
@@ -25,7 +26,7 @@ export const OrientationMarker = ({
     <div className={MAP_CLIP_CLASS_NAME}>
       <div
         data-testid="nolan-chart-comparison"
-        className={`absolute top-[clamp(14px,var(--nolan-y),calc(100%-14px))] left-[clamp(14px,var(--nolan-x),calc(100%-14px))] flex size-14 -translate-1/2 items-center justify-center rounded-full ${HATCH_CLASS_NAME}`}
+        className={`absolute top-[clamp(14px,var(--nolan-y),calc(100%-14px))] left-[clamp(14px,var(--nolan-x),calc(100%-14px))] flex size-14 -translate-1/2 items-center justify-center rounded-full ${MOVE_CLASS_NAME} ${HATCH_CLASS_NAME}`}
         style={getPositionStyle(position)}
       >
         {orientation?.imageUrl ? (

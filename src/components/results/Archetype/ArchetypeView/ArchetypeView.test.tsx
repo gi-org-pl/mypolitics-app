@@ -90,4 +90,17 @@ describe("<ArchetypeView />", () => {
       ).toBeVisible();
     });
   });
+
+  describe("when the short description gives way to the full one", () => {
+    it("draws the full one as a new paragraph, so that it fades in", () => {
+      const { rerender } = renderWithI18n(
+        <ArchetypeView openView="summary" content={CONTENT} />,
+      );
+      const short = screen.getByTestId("archetype-description");
+
+      rerender(<ArchetypeView openView="description" content={CONTENT} />);
+
+      expect(screen.getByTestId("archetype-description")).not.toBe(short);
+    });
+  });
 });

@@ -3,6 +3,7 @@ import { useLingui } from "@lingui/react/macro";
 import chevronDownIcon from "@/assets/icons/chevron-down.svg";
 import { AxisRow } from "@/components/results/AxisRow/AxisRow";
 
+import { FADE_IN_CLASS_NAME } from "@/constants/motion";
 import { GROUP_CONTROL_CLASS_NAME } from "../MultiAxisChart.constants";
 import type { AxisComparison, AxisGroup } from "../MultiAxisChart.types";
 import { getAxisComparison } from "../utils/getAxisComparison";
@@ -34,7 +35,7 @@ export const OpenGroup = ({
     <>
       <div
         data-testid="multi-axis-chart-open-group"
-        className="flex flex-col gap-3 px-4 pb-4"
+        className={`flex flex-col gap-3 px-4 pb-4 ${FADE_IN_CLASS_NAME}`}
       >
         <AxisRow
           name={group.name}

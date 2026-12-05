@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 
 import { HATCH_CLASS_NAME } from "@/constants/hatch";
 import { GLYPH_ADDRESS, PORTRAIT_ADDRESS } from "@/constants/image.fixtures";
+import { MOVE_CLASS_NAME } from "@/constants/motion";
 import type { NolanPosition } from "@/types/results";
 import { createOrientation } from "@/utils/vitest/createOrientation";
 import { OrientationMarker } from "./OrientationMarker";
@@ -143,6 +144,14 @@ describe("<OrientationMarker />", () => {
       );
 
       expect(getImage()).not.toHaveClass("[&>img]:object-scale-down");
+    });
+  });
+
+  describe("when the compared position changes", () => {
+    it("moves the marker there, and fades it in when it appears", () => {
+      render(<OrientationMarker orientation={friend} position={at(0, 0)} />);
+
+      expect(getDisc()).toHaveClass(...MOVE_CLASS_NAME.split(" "));
     });
   });
 });

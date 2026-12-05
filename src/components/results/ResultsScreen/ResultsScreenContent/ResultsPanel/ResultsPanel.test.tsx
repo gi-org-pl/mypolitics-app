@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
+import { FADE_IN_CLASS_NAME } from "@/constants/motion";
 import { ResultsPanel } from "./ResultsPanel";
 import type { ResultsPanelProps } from "./ResultsPanel.types";
 
@@ -81,6 +82,16 @@ describe("<ResultsPanel />", () => {
       expect(panel).not.toHaveAttribute("aria-labelledby");
       expect(panel).not.toHaveClass("border-t");
       expect(panel).toBeVisible();
+    });
+  });
+
+  describe("when its tab is chosen", () => {
+    it("fades in as it is shown", () => {
+      renderPanel();
+
+      expect(screen.getByRole("tabpanel")).toHaveClass(
+        ...FADE_IN_CLASS_NAME.split(" "),
+      );
     });
   });
 });

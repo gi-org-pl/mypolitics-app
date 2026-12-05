@@ -1,8 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-
+import { MOVE_CLASS_NAME } from "@/constants/motion";
 import type { NolanPosition } from "@/types/results";
-
 import { TakerDot } from "./TakerDot";
 
 const at = (x: number, y: number) => ({ x, y }) as NolanPosition;
@@ -104,5 +103,17 @@ describe("<TakerDot />", () => {
         .compareDocumentPosition(screen.getByTestId("nolan-chart-dot")) &
         Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
+  });
+
+  describe("when the position changes", () => {
+    it("moves the dot and its halo there, and fades them in when they appear", () => {
+      render(<TakerDot position={at(0, 0)} />);
+
+      for (const testId of ["nolan-chart-dot", "nolan-chart-halo"]) {
+        expect(screen.getByTestId(testId)).toHaveClass(
+          ...MOVE_CLASS_NAME.split(" "),
+        );
+      }
+    });
   });
 });

@@ -1,5 +1,6 @@
 import { ModuleWrapper } from "@/components/shared/ModuleWrapper/ModuleWrapper";
 
+import { FADE_IN_CLASS_NAME } from "@/constants/motion";
 import { GroupListItem } from "./GroupListItem/GroupListItem";
 import type { MultiAxisChartProps } from "./MultiAxisChart.types";
 import { OpenGroup } from "./OpenGroup/OpenGroup";
@@ -40,7 +41,7 @@ export const MultiAxisChart = ({
               onCloseControlFocusChange={setCloseControlFocused}
             />
           ) : (
-            <ul className="flex flex-col gap-4">
+            <ul className={`flex flex-col gap-4 ${FADE_IN_CLASS_NAME}`}>
               {drawnGroups.map((group) => (
                 <GroupListItem
                   key={group.axes[0].id}

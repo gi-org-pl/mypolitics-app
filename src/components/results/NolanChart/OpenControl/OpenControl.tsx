@@ -1,6 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 
 import chevronDownIcon from "@/assets/icons/chevron-down.svg";
+import { TURN_CLASS_NAME } from "@/constants/motion";
 
 const CONTROL_CLASS_NAME =
   "relative flex h-[33px] w-full cursor-pointer items-center justify-center rounded-b-2xl outline-none transition-colors duration-300 before:absolute before:inset-x-0 before:-top-3 before:bottom-0 before:content-[''] focus-visible:ring-[3px] focus-visible:ring-gi-secondary/50 focus-visible:ring-inset";
@@ -34,7 +35,7 @@ export const OpenControl = ({
       <img
         src={chevronDownIcon}
         alt=""
-        className={isOpen ? "rotate-180" : ""}
+        className={`${TURN_CLASS_NAME} ${isOpen ? "rotate-180" : ""}`}
       />
     </button>
   );

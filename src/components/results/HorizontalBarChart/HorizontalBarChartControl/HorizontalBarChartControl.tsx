@@ -2,6 +2,7 @@ import { Button } from "@gi-org-pl/athena";
 import type { Ref } from "react";
 
 import chevronDownIcon from "@/assets/icons/chevron-down.svg";
+import { TURN_CLASS_NAME } from "@/constants/motion";
 
 interface HorizontalBarChartControlProps {
   label: string;
@@ -39,7 +40,7 @@ export const HorizontalBarChartControl = ({
     <img
       src={chevronDownIcon}
       alt=""
-      className={isExpanded ? "rotate-180" : undefined}
+      className={`${TURN_CLASS_NAME} ${isExpanded ? "rotate-180" : ""}`}
     />
   </Button>
 );

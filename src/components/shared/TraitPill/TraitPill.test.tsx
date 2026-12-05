@@ -2,6 +2,7 @@ import { fireEvent, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { HATCH_CLASS_NAME, HATCH_LIGHT_CLASS_NAME } from "@/constants/hatch";
 import { GLYPH_ADDRESS, PORTRAIT_ADDRESS } from "@/constants/image.fixtures";
+import { FADE_IN_CLASS_NAME } from "@/constants/motion";
 import type { Orientation } from "@/types/orientation";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 import { TraitPill } from "./TraitPill";
@@ -424,6 +425,22 @@ describe("<TraitPill />", () => {
 
       expect(screen.getByTestId("trait-pill-avatar")).not.toHaveClass(
         "[&>img]:object-scale-down",
+      );
+    });
+  });
+
+  describe("when a comparison puts the other side on the pill", () => {
+    it("fades their avatar in", () => {
+      renderWithI18n(
+        <TraitPill
+          orientation={anarchism}
+          holder="both"
+          otherOrientation={friend}
+        />,
+      );
+
+      expect(screen.getByTestId("trait-pill-avatar")).toHaveClass(
+        ...FADE_IN_CLASS_NAME.split(" "),
       );
     });
   });

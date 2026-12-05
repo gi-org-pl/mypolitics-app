@@ -65,11 +65,11 @@ msgstr "{name}: {percent}%"
 msgid "{name}: {quadrant}"
 msgstr "{name}: {quadrant}"
 
-#: src/components/shared/UniversalAxis/UniversalAxis.tsx:165
+#: src/components/shared/UniversalAxis/UniversalAxis.tsx:173
 msgid "{name}: {value}%"
 msgstr "{name}: {value}%"
 
-#: src/components/shared/UniversalAxis/UniversalAxis.tsx:165
+#: src/components/shared/UniversalAxis/UniversalAxis.tsx:173
 msgid "{name}: brak wyniku"
 msgstr "{name}: no result"
 
@@ -295,11 +295,11 @@ msgstr "No questions to show."
 
 #: src/components/results/HorizontalBarChart/HorizontalBarChartCategories/HorizontalBarChartCategoryHeading/HorizontalBarChartCategoryHeading.tsx:28
 #: src/components/results/NolanChart/utils/useNolanTitle.ts:17
-#: src/components/shared/UniversalAxis/UniversalAxis.tsx:182
+#: src/components/shared/UniversalAxis/UniversalAxis.tsx:190
 msgid "Brak wyniku"
 msgstr "No result"
 
-#: src/components/results/Traits/Traits.tsx:39
+#: src/components/results/Traits/Traits.tsx:43
 msgid "Brak zdobytych cech"
 msgstr "No traits earned"
 
@@ -460,11 +460,11 @@ msgid "Ilustracja misia — błąd 404"
 msgstr "Teddy bear illustration — 404 error"
 
 #: src/components/results/ResultsColumns/ResultsColumn/ResultsModule/ModuleDrawing/ModuleInfoDialog/ModuleInfoDialog.tsx:39
-#: src/components/shared/ModuleWrapper/ModuleWrapper.tsx:59
+#: src/components/shared/ModuleWrapper/ModuleWrapper.tsx:66
 msgid "Informacje"
 msgstr "Information"
 
-#: src/components/shared/ModuleWrapper/ModuleWrapper.tsx:59
+#: src/components/shared/ModuleWrapper/ModuleWrapper.tsx:66
 msgid "Informacje: {name}"
 msgstr "Information: {name}"
 
@@ -931,11 +931,11 @@ msgstr "Show group"
 msgid "Pokaż grupę: {name}"
 msgstr "Show group: {name}"
 
-#: src/components/results/HorizontalBarChart/HorizontalBarChartCategories/HorizontalBarChartCategoryList/HorizontalBarChartCategoryList.tsx:33
+#: src/components/results/HorizontalBarChart/HorizontalBarChartCategories/HorizontalBarChartCategoryList/HorizontalBarChartCategoryList.tsx:34
 msgid "Pokaż kategorię"
 msgstr "Show category"
 
-#: src/components/results/HorizontalBarChart/HorizontalBarChartCategories/HorizontalBarChartCategoryList/HorizontalBarChartCategoryList.tsx:33
+#: src/components/results/HorizontalBarChart/HorizontalBarChartCategories/HorizontalBarChartCategoryList/HorizontalBarChartCategoryList.tsx:34
 msgid "Pokaż kategorię: {name}"
 msgstr "Show category: {name}"
 
@@ -943,7 +943,7 @@ msgstr "Show category: {name}"
 msgid "Pokaż mniej"
 msgstr "Show less"
 
-#: src/components/results/NolanChart/OpenControl/OpenControl.tsx:26
+#: src/components/results/NolanChart/OpenControl/OpenControl.tsx:27
 msgid "Pokaż osie"
 msgstr "Show axes"
 
@@ -982,11 +982,11 @@ msgstr "Previous question"
 #~ msgid "Porównanie będzie dostępne wkrótce."
 #~ msgstr "Comparison is coming soon."
 
-#: src/components/shared/UniversalAxis/UniversalAxis.tsx:172
+#: src/components/shared/UniversalAxis/UniversalAxis.tsx:180
 msgid "porównanie z {name}"
 msgstr "compared with {name}"
 
-#: src/components/shared/UniversalAxis/UniversalAxis.tsx:174
+#: src/components/shared/UniversalAxis/UniversalAxis.tsx:182
 msgid "porównanie z {name}: {value}%"
 msgstr "compared with {name}: {value}%"
 
@@ -1183,11 +1183,11 @@ msgstr "Try again"
 msgid "Średnie"
 msgstr "Secondary"
 
-#: src/components/shared/ModuleWrapper/ModuleWrapper.tsx:58
+#: src/components/shared/ModuleWrapper/ModuleWrapper.tsx:65
 msgid "Statystyki"
 msgstr "Statistics"
 
-#: src/components/shared/ModuleWrapper/ModuleWrapper.tsx:58
+#: src/components/shared/ModuleWrapper/ModuleWrapper.tsx:65
 msgid "Statystyki: {name}"
 msgstr "Statistics: {name}"
 
@@ -1389,7 +1389,7 @@ msgstr "Only one of these options is really close to you. Point to it!"
 msgid "Tylko niezgodność"
 msgstr "Only disagreements"
 
-#: src/components/results/NolanChart/OpenControl/OpenControl.tsx:26
+#: src/components/results/NolanChart/OpenControl/OpenControl.tsx:27
 msgid "Ukryj osie"
 msgstr "Hide axes"
 
@@ -1456,15 +1456,15 @@ msgstr "Enter a full e-mail address, for example your@mail.com."
 msgid "Wróć"
 msgstr "Go back"
 
-#: src/components/results/MultiAxisChart/OpenGroup/OpenGroup.tsx:67
+#: src/components/results/MultiAxisChart/OpenGroup/OpenGroup.tsx:68
 msgid "Wróć do grup"
 msgstr "Back to groups"
 
-#: src/components/results/MultiAxisChart/OpenGroup/OpenGroup.tsx:67
+#: src/components/results/MultiAxisChart/OpenGroup/OpenGroup.tsx:68
 msgid "Wróć do grup, zamknij grupę: {name}"
 msgstr "Back to groups, close group: {name}"
 
-#: src/components/results/HorizontalBarChart/HorizontalBarChartCategories/HorizontalBarChartOpenCategory/HorizontalBarChartOpenCategory.tsx:52
+#: src/components/results/HorizontalBarChart/HorizontalBarChartCategories/HorizontalBarChartOpenCategory/HorizontalBarChartOpenCategory.tsx:51
 msgid "Wróć do kategorii"
 msgstr "Back to categories"
 
