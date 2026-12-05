@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  resultModuleCopySchema,
   resultModulePairSchema,
   resultModuleResponseSchema,
 } from "./resultModule";
@@ -22,12 +23,14 @@ describe("resultModuleResponseSchema", () => {
         column: "end",
         orientationIds: ["a"],
         axisIds: ["x", "y"],
-        values: [
+        config: [
+          { key: "marker", value: 60 },
+          { key: "color.topLeft", value: "#ef4444" },
+        ],
+        copies: [
           { key: "title", value: "Kompas" },
           { key: "description", value: "Gdzie jesteś na mapie poglądów." },
-          { key: "marker", value: 60 },
           { key: "label.centre", value: "Centrum" },
-          { key: "color.topLeft", value: "#ef4444" },
         ],
       };
 
@@ -37,7 +40,7 @@ describe("resultModuleResponseSchema", () => {
     });
   });
 
-  describe("given a record that sends its title, description, parameters, labels or colours as fields, as the earlier versions of the contract had it", () => {
+  describe("given a record that sends its title, description, parameters, labels, colours or values as the earlier versions of the contract had them", () => {
     const fields = {
       title: "Kompas",
       description: "Gdzie jesteś na mapie poglądów.",
@@ -54,13 +57,20 @@ describe("resultModuleResponseSchema", () => {
       expect(parse(fields)).toEqual({ ...record, ...DEFAULTS });
     });
 
-    it("does not read them beside its values: only the values count", () => {
-      const values = [{ key: "marker", value: 20 }];
+    it("does not read them beside its settings: only the lists count", () => {
+      const config = [{ key: "marker", value: 20 }];
 
-      expect(parse({ ...fields, values })).toEqual({
+      expect(parse({ ...fields, config })).toEqual({
         ...record,
         ...DEFAULTS,
-        values,
+        config,
+      });
+    });
+
+    it("does not read the one list of values the earlier contract had", () => {
+      expect(parse({ values: [{ key: "marker", value: 20 }] })).toEqual({
+        ...record,
+        ...DEFAULTS,
       });
     });
   });
@@ -173,9 +183,9 @@ describe("resultModuleResponseSchema", () => {
     });
   });
 
-  describe("given values", () => {
+  describe.each([["config"], ["copies"]])("given %s", (field) => {
     it("leaves the items of the list as sent: they are read pair by pair", () => {
-      const values = [
+      const pairs = [
         { key: "title", value: "Partie" },
         { key: "marker", value: "none" },
         { key: "sortBy", value: { by: "name" } },
@@ -184,8 +194,16 @@ describe("resultModuleResponseSchema", () => {
         7,
       ];
 
-      expect(parse({ values }).values).toEqual(values);
-      expect(parse({ values: [] }).values).toEqual([]);
+      expect(parse({ [field]: pairs })).toEqual({
+        ...record,
+        ...DEFAULTS,
+        [field]: pairs,
+      });
+      expect(parse({ [field]: [] })).toEqual({
+        ...record,
+        ...DEFAULTS,
+        [field]: [],
+      });
     });
 
     it.each([
@@ -197,8 +215,8 @@ describe("resultModuleResponseSchema", () => {
       [true],
       [{ title: "Partie" }],
       [{ 0: { key: "title", value: "Partie" }, length: 1 }],
-    ])("reads %j, which is not a list, as absent", (values) => {
-      expect(parse({ values })).toEqual({ ...record, ...DEFAULTS });
+    ])("reads %j, which is not a list, as absent", (pairs) => {
+      expect(parse({ [field]: pairs })).toEqual({ ...record, ...DEFAULTS });
     });
   });
 
@@ -325,6 +343,57 @@ describe("resultModulePairSchema", () => {
       [["title", "Partie"]],
     ])("does not accept %j", (pair) => {
       expect(resultModulePairSchema.safeParse(pair).success).toBe(false);
+    });
+  });
+});
+
+describe("resultModuleCopySchema", () => {
+  describe("given a key and a text", () => {
+    it.each([
+      ["a text", "Partie"],
+      ["an empty text", ""],
+      ["a text with space around it", "  Partie\n"],
+    ])("accepts %s as sent", (_, value) => {
+      expect(resultModuleCopySchema.parse({ key: "title", value })).toEqual({
+        key: "title",
+        value,
+      });
+    });
+
+    it("reads nothing else of a pair", () => {
+      expect(
+        resultModuleCopySchema.parse({
+          key: "title",
+          value: "Partie",
+          language: "pl",
+        }),
+      ).toEqual({ key: "title", value: "Partie" });
+    });
+  });
+
+  describe("given a value that is not a text", () => {
+    it.each([
+      ["no value", undefined],
+      ["a number", 7],
+      ["a text per language", { pl: "Partie", en: "Parties" }],
+      ["null", null],
+    ])("does not accept %s", (_, value) => {
+      expect(
+        resultModuleCopySchema.safeParse({ key: "title", value }).success,
+      ).toBe(false);
+    });
+  });
+
+  describe("given no key, or a blank one", () => {
+    it.each([
+      [undefined],
+      [""],
+      [" \n "],
+      [7],
+    ])("does not accept the key %j", (key) => {
+      expect(
+        resultModuleCopySchema.safeParse({ key, value: "Partie" }).success,
+      ).toBe(false);
     });
   });
 });

@@ -51,12 +51,22 @@ jobs:
       # The addresses the build takes come from repository variables, so the
       # dev site can be pointed elsewhere without a commit. A variable that is
       # not set is empty here, and the app reads an empty one as its default.
+      # VITE_SITE_URL makes canonical links and link previews name the dev
+      # site, not production; DEV_SITE_URL overrides it.
+      # The dev site is not for search engines: VITE_NOINDEX puts a noindex
+      # into every page and makes the build write a robots.txt that disallows
+      # everything, and no sitemap.
       - name: Build
         run: yarn build
         env:
           VITE_API_URL: ${{ vars.DEV_API_URL }}
           VITE_RESULTS_EMAIL_URL: ${{ vars.DEV_RESULTS_EMAIL_URL }}
           VITE_ANSWER_COUNTS_URL: ${{ vars.DEV_ANSWER_COUNTS_URL }}
+          VITE_NOINDEX: "true"
+          VITE_SITE_URL: ${{ vars.DEV_SITE_URL || 'https://dev.mypolitics.pl' }}
+          # The quizzes of the old site that are not in the API yet are
+          # answered by a mock in the browser; never in a production build.
+          VITE_QUIZ_MOCKS: "true"
 
       # Storybook goes into the same artifact, at /storybook/, so the editor
       # components can be clicked through before their screens are routed. Its
@@ -65,15 +75,24 @@ jobs:
       - name: Build Storybook
         run: yarn storybook:build --quiet --output-dir build/client/storybook
 
-      # Pages serves files only. A path the build has no file for - a quiz, a
-      # result - is answered with 404.html, so a copy of the entry page there
-      # hands every such address to the app's router. The dev site is not for
-      # search engines; robots.txt goes into the published copy only, never
-      # into the build a production host gets.
+      # Pages serves files only. The prerendered pages - home, the quizzes,
+      # the legal documents, sign-in - are files of their own; a path the
+      # build has no file for - a result - is answered with 404.html, so a
+      # copy of the empty shell of the app there (__spa-fallback.html; the
+      # index.html is the prerendered home page) hands every such address to
+      # the app's router. Pages cannot send an X-Robots-Tag header, so the
+      # noindex of the dev site lives in the pages themselves; the checks stop
+      # the deployment if it or the robots.txt that disallows everything is
+      # missing.
       - name: Prepare the published copy
         working-directory: build/client
         run: |
           test -f index.html
+          test -f __spa-fallback.html
+          grep -q 'name="robots" content="noindex, nofollow"' index.html
+          grep -q 'name="robots" content="noindex, nofollow"' __spa-fallback.html
+          grep -qx 'Disallow: /' robots.txt
+          test ! -e sitemap.xml
           test -f storybook/index.html
           # Storybook is served from /storybook/, so its files must be
           # referenced relatively; an absolute path would break it here.
@@ -85,8 +104,7 @@ jobs:
             echo 'storybook/index.html references an absolute path' >&2
             exit 1
           fi
-          cp index.html 404.html
-          printf 'User-agent: *\nDisallow: /\n' > robots.txt
+          cp __spa-fallback.html 404.html
 
       - name: Upload the site
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0

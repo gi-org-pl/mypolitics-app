@@ -1,0 +1,3552 @@
+{
+  "project": {
+    "name": {
+      "pl": "Test preferencji muzycznych"
+    },
+    "defaultLanguage": "pl",
+    "supportedLanguages": ["pl"]
+  },
+  "survey": {
+    "title": {
+      "pl": "Test preferencji muzycznych"
+    },
+    "description": {
+      "pl": "Test preferencji muzycznych"
+    },
+    "type": "OFFICIAL",
+    "isPublic": true,
+    "logoUrl": null,
+    "imageUrl": null,
+    "averageFinishTime": 10,
+    "categories": [],
+    "orientations": [
+      {
+        "id": "606b0201-9e9c-4380-8006-17c532000000",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "Boomeryzm"
+        },
+        "description": {
+          "pl": "Boomeryzm czyli preferencja muzyczna polegająca między innymi na słuchaniu \"starych, dobrych przebojów\", czasem discopolo i braku otwarcia na nowe muzyczne przygody."
+        },
+        "color": "#f44336",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634660893-boomeryzm.png",
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "606b0235-9e9c-4380-8006-17c6fc000000",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "Zoomeryzm"
+        },
+        "description": {
+          "pl": "Muzyczny pogląd \"Zoomeryzm\" to domena ludzi młodych, którzy lubią zabawić się przy nowych kawałkach muzycznych."
+        },
+        "color": "#2196f3",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634671648-zoomeryzm.png",
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "606b025d-9e9c-4380-8006-17c92a000000",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "Patriotyzm"
+        },
+        "description": {
+          "pl": "Patriotyzm muzyczny charakteryzuje się miłością do polskich przebojów."
+        },
+        "color": "#e91e63",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634681215-patriotyzm.png",
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "606b026a-9e9c-4380-8006-17c96b000000",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "Internacjonalizm"
+        },
+        "description": {
+          "pl": "Internacjonalizm w muzyce charakteryzuje się słuchaniem piosenek w różnych językach, z różnych państw."
+        },
+        "color": "#673ab7",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634689338-internacjonalizm.png",
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "606b02b6-9e9c-4380-8006-17cf0e000000",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "Radiówkowizm"
+        },
+        "description": {
+          "pl": "Słuchasz piosenek tylko w radiu lub znasz je w większości stamtąd? Radiówkowizm to twoja domena."
+        },
+        "color": "#ff9800",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634699622-radi%25C3%25B3wkowizm.png",
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "606b02d4-9e9c-4380-8006-17d0e9000000",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "Koneseryzm"
+        },
+        "description": {
+          "pl": "Koneser muzyki znajduje ją i słucha nie tylko w radiu. Jeśli jesteś koneserem znasz też te mniej znane kawałki danego artysty."
+        },
+        "color": "#4caf50",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634708476-koneseryzm.png",
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "606b0305-9e9c-4380-8006-17d28a000000",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "Klasycyzm"
+        },
+        "description": {
+          "pl": "Klasycyzm czyli oprócz muzyki klasycznej - starsze piosenki, często też \"klasyki\" muzyczne."
+        },
+        "color": "#795548",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634716700-klasycyzm.png",
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "606b0319-9e9c-4380-8006-17d35c000000",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "Nowomuzycyzm"
+        },
+        "description": {
+          "pl": "Lubisz nowe piosenki? Nowomuzycyzm to pogląd, który u ciebie dominuje."
+        },
+        "color": "#009688",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634725801-nowomuzycyzm.png",
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "606b034b-9e9c-4380-8006-17d433000000",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "Umcy-umcyzm"
+        },
+        "description": {
+          "pl": "Umcy-umcyzm to pogląd polegający na preferowaniu jedynie muzyki, przy której można tańczyć. Osoba o takiej preferencji muzycznej woli rytmiczne piosenki niż ballady."
+        },
+        "color": "#ff5722",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634734894-umcyumcyzm.png",
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "606b0385-9e9c-4380-8006-17d77c000000",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "Chillizm"
+        },
+        "description": {
+          "pl": "Chillizm czyli pogląd dominujący u osób, które odpoczywają przy muzyce. Takie osoby często preferują także wolniejsze melodie."
+        },
+        "color": "#8bc34a",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634744359-Chillizm.png",
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "606b03d2-9e9c-4380-8006-17d9cb000000",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "Discopolowiec"
+        },
+        "description": {
+          "pl": "Discopolowiec - to mówi samo za siebie."
+        },
+        "color": "#f44336",
+        "logoUrl": null,
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "606b0406-9e9c-4380-8006-17dae2000000",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "Częstosłuchacyzm"
+        },
+        "description": {
+          "pl": "Częstosłuchacyzm to pogląd polegający na tym, że ktoś często słucha muzyki i... bardzo dobrze!"
+        },
+        "color": "#00bcd4",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634755427-cz%25C4%2599stos%25C5%2582uchacyzm.png",
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "606b041d-9e9c-4380-8006-17dbf2000000",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "Rzadkosłuchacyzm"
+        },
+        "description": {
+          "pl": "Rzadkosłuchacyzm to pogląd objawiający się tym, że ktoś rzadziej słucha muzyki lub jest w nią mniej zaangażowany."
+        },
+        "color": "#ffc107",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634763660-rzadkos%25C5%2582uchacyzm.png",
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "606b0447-9e9c-4380-8006-17ddc8000000",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "Wojownik"
+        },
+        "description": {
+          "pl": "Wojownik to cecha osoby, która woli pieśni wojskowe niż normalną muzykę."
+        },
+        "color": "#000000",
+        "logoUrl": null,
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "606b0485-9e9c-4380-8006-17e183000000",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "Kaseciarz"
+        },
+        "description": {
+          "pl": "Kaseciarz to cecha osób, które mają kasety z piosenkami ich ulubionych artystów."
+        },
+        "color": "#607d8b",
+        "logoUrl": null,
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "606b0494-9e9c-4380-8006-17e437000000",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "Kolekcjoner"
+        },
+        "description": {
+          "pl": "Kolekcjoner to cecha bezgranicznego fana. Jeździ na koncerty, zbiera płyty i plakaty."
+        },
+        "color": "#3f51b5",
+        "logoUrl": null,
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "606b1adc-9e9c-4380-8006-192c14000000",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "K-Popiara"
+        },
+        "description": {
+          "pl": "K-Popiara to cecha osób, które słuchają K-Popu"
+        },
+        "color": "#9c27b0",
+        "logoUrl": null,
+        "explanation": null,
+        "linkedOrientations": []
+      }
+    ],
+    "questions": [
+      {
+        "id": "606b04be-9e9c-4380-8006-17e5cd000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Często słucham popularnej muzyki lecącej w radiu."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b0201-9e9c-4380-8006-17c532000000",
+              "606b02b6-9e9c-4380-8006-17cf0e000000",
+              "606b0406-9e9c-4380-8006-17dae2000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b0201-9e9c-4380-8006-17c532000000",
+              "606b02b6-9e9c-4380-8006-17cf0e000000",
+              "606b0406-9e9c-4380-8006-17dae2000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b0235-9e9c-4380-8006-17c6fc000000",
+              "606b02d4-9e9c-4380-8006-17d0e9000000",
+              "606b041d-9e9c-4380-8006-17dbf2000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b0235-9e9c-4380-8006-17c6fc000000",
+              "606b02d4-9e9c-4380-8006-17d0e9000000",
+              "606b041d-9e9c-4380-8006-17dbf2000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606b0522-9e9c-4380-8006-17ea31000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Posiadam Spotify."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b0235-9e9c-4380-8006-17c6fc000000",
+              "606b0406-9e9c-4380-8006-17dae2000000",
+              "606b02d4-9e9c-4380-8006-17d0e9000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b0235-9e9c-4380-8006-17c6fc000000",
+              "606b0406-9e9c-4380-8006-17dae2000000",
+              "606b02d4-9e9c-4380-8006-17d0e9000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b0201-9e9c-4380-8006-17c532000000",
+              "606b041d-9e9c-4380-8006-17dbf2000000",
+              "606b02b6-9e9c-4380-8006-17cf0e000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b0201-9e9c-4380-8006-17c532000000",
+              "606b041d-9e9c-4380-8006-17dbf2000000",
+              "606b02b6-9e9c-4380-8006-17cf0e000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606b0569-9e9c-4380-8006-17eca2000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Wolę słuchać pieśni wojskowych niż muzyki popularnej."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b02d4-9e9c-4380-8006-17d0e9000000",
+              "606b0305-9e9c-4380-8006-17d28a000000",
+              "606b0447-9e9c-4380-8006-17ddc8000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b02d4-9e9c-4380-8006-17d0e9000000",
+              "606b0305-9e9c-4380-8006-17d28a000000",
+              "606b0447-9e9c-4380-8006-17ddc8000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b02b6-9e9c-4380-8006-17cf0e000000",
+              "606b0319-9e9c-4380-8006-17d35c000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b02b6-9e9c-4380-8006-17cf0e000000",
+              "606b0319-9e9c-4380-8006-17d35c000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606b05b4-9e9c-4380-8006-17ef74000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Disco Polo to nasz skarb narodowy."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b0201-9e9c-4380-8006-17c532000000",
+              "606b02b6-9e9c-4380-8006-17cf0e000000",
+              "606b034b-9e9c-4380-8006-17d433000000",
+              "606b03d2-9e9c-4380-8006-17d9cb000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b0201-9e9c-4380-8006-17c532000000",
+              "606b02b6-9e9c-4380-8006-17cf0e000000",
+              "606b034b-9e9c-4380-8006-17d433000000",
+              "606b03d2-9e9c-4380-8006-17d9cb000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b0235-9e9c-4380-8006-17c6fc000000",
+              "606b02d4-9e9c-4380-8006-17d0e9000000",
+              "606b0385-9e9c-4380-8006-17d77c000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b0235-9e9c-4380-8006-17c6fc000000",
+              "606b02d4-9e9c-4380-8006-17d0e9000000",
+              "606b0385-9e9c-4380-8006-17d77c000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606b05f0-9e9c-4380-8006-17f158000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Wolę piosenkę z dobrym bitem, przy której mogę tańczyć niż wolniejszą piosenkę do chillowania."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b02b6-9e9c-4380-8006-17cf0e000000",
+              "606b034b-9e9c-4380-8006-17d433000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b02b6-9e9c-4380-8006-17cf0e000000",
+              "606b034b-9e9c-4380-8006-17d433000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b02d4-9e9c-4380-8006-17d0e9000000",
+              "606b0385-9e9c-4380-8006-17d77c000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b02d4-9e9c-4380-8006-17d0e9000000",
+              "606b0385-9e9c-4380-8006-17d77c000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606b0651-9e9c-4380-8006-17f63a000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Nie wyobrażam sobie życia bez muzyki."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b02d4-9e9c-4380-8006-17d0e9000000",
+              "606b0406-9e9c-4380-8006-17dae2000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b02d4-9e9c-4380-8006-17d0e9000000",
+              "606b0406-9e9c-4380-8006-17dae2000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b02b6-9e9c-4380-8006-17cf0e000000",
+              "606b041d-9e9c-4380-8006-17dbf2000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b02b6-9e9c-4380-8006-17cf0e000000",
+              "606b041d-9e9c-4380-8006-17dbf2000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606b0684-9e9c-4380-8006-17f8b0000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Posiadam w domu kasety z piosenkami."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b0201-9e9c-4380-8006-17c532000000",
+              "606b02d4-9e9c-4380-8006-17d0e9000000",
+              "606b0305-9e9c-4380-8006-17d28a000000",
+              "606b0485-9e9c-4380-8006-17e183000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b0201-9e9c-4380-8006-17c532000000",
+              "606b02d4-9e9c-4380-8006-17d0e9000000",
+              "606b0305-9e9c-4380-8006-17d28a000000",
+              "606b0485-9e9c-4380-8006-17e183000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b0235-9e9c-4380-8006-17c6fc000000",
+              "606b02b6-9e9c-4380-8006-17cf0e000000",
+              "606b0319-9e9c-4380-8006-17d35c000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b0235-9e9c-4380-8006-17c6fc000000",
+              "606b02b6-9e9c-4380-8006-17cf0e000000",
+              "606b0319-9e9c-4380-8006-17d35c000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606b06d7-9e9c-4380-8006-17fc62000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Dawniej muzyka była lepsza niż teraz."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b0201-9e9c-4380-8006-17c532000000",
+              "606b0305-9e9c-4380-8006-17d28a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b0201-9e9c-4380-8006-17c532000000",
+              "606b0305-9e9c-4380-8006-17d28a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b0235-9e9c-4380-8006-17c6fc000000",
+              "606b0319-9e9c-4380-8006-17d35c000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b0235-9e9c-4380-8006-17c6fc000000",
+              "606b0319-9e9c-4380-8006-17d35c000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606b0707-9e9c-4380-8006-17ffc1000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Zespół \"Dżem\" był świetny!"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b0201-9e9c-4380-8006-17c532000000",
+              "606b025d-9e9c-4380-8006-17c92a000000",
+              "606b0305-9e9c-4380-8006-17d28a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b0201-9e9c-4380-8006-17c532000000",
+              "606b025d-9e9c-4380-8006-17c92a000000",
+              "606b0305-9e9c-4380-8006-17d28a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b0235-9e9c-4380-8006-17c6fc000000",
+              "606b026a-9e9c-4380-8006-17c96b000000",
+              "606b0319-9e9c-4380-8006-17d35c000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b0235-9e9c-4380-8006-17c6fc000000",
+              "606b026a-9e9c-4380-8006-17c96b000000",
+              "606b0319-9e9c-4380-8006-17d35c000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606b0778-9e9c-4380-8006-180877000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Rap nie jest muzyką."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b0201-9e9c-4380-8006-17c532000000",
+              "606b02b6-9e9c-4380-8006-17cf0e000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b0201-9e9c-4380-8006-17c532000000",
+              "606b02b6-9e9c-4380-8006-17cf0e000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b0235-9e9c-4380-8006-17c6fc000000",
+              "606b02d4-9e9c-4380-8006-17d0e9000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b0235-9e9c-4380-8006-17c6fc000000",
+              "606b02d4-9e9c-4380-8006-17d0e9000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606b07b9-9e9c-4380-8006-18106f000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Muzyka rockowa i metalowa to zwykłe darcie mordy."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b02b6-9e9c-4380-8006-17cf0e000000",
+              "606b0201-9e9c-4380-8006-17c532000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b02b6-9e9c-4380-8006-17cf0e000000",
+              "606b0201-9e9c-4380-8006-17c532000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["606b02d4-9e9c-4380-8006-17d0e9000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["606b02d4-9e9c-4380-8006-17d0e9000000"]
+          }
+        ]
+      },
+      {
+        "id": "606b07ee-9e9c-4380-8006-18156d000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Krzysztof Krawczyk to polski Elvis Presley."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b0201-9e9c-4380-8006-17c532000000",
+              "606b025d-9e9c-4380-8006-17c92a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b0201-9e9c-4380-8006-17c532000000",
+              "606b025d-9e9c-4380-8006-17c92a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b0235-9e9c-4380-8006-17c6fc000000",
+              "606b026a-9e9c-4380-8006-17c96b000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b0235-9e9c-4380-8006-17c6fc000000",
+              "606b026a-9e9c-4380-8006-17c96b000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606b082a-9e9c-4380-8006-181c9d000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Polska muzyka jest lepsza niż zagraniczna."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["606b025d-9e9c-4380-8006-17c92a000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["606b025d-9e9c-4380-8006-17c92a000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["606b026a-9e9c-4380-8006-17c96b000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["606b026a-9e9c-4380-8006-17c96b000000"]
+          }
+        ]
+      },
+      {
+        "id": "606b0843-9e9c-4380-8006-181fac000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Radia nadające w Polsce powinny promować polską muzykę."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["606b025d-9e9c-4380-8006-17c92a000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["606b025d-9e9c-4380-8006-17c92a000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["606b026a-9e9c-4380-8006-17c96b000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["606b026a-9e9c-4380-8006-17c96b000000"]
+          }
+        ]
+      },
+      {
+        "id": "606b087e-9e9c-4380-8006-1823c3000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Zbieram płyty i gadżety ulubionych artystów."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b02d4-9e9c-4380-8006-17d0e9000000",
+              "606b0406-9e9c-4380-8006-17dae2000000",
+              "606b0494-9e9c-4380-8006-17e437000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b02d4-9e9c-4380-8006-17d0e9000000",
+              "606b0406-9e9c-4380-8006-17dae2000000",
+              "606b0494-9e9c-4380-8006-17e437000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b02b6-9e9c-4380-8006-17cf0e000000",
+              "606b041d-9e9c-4380-8006-17dbf2000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b02b6-9e9c-4380-8006-17cf0e000000",
+              "606b041d-9e9c-4380-8006-17dbf2000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606b08a9-9e9c-4380-8006-182594000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Odpoczywać można tylko przy spokojnej muzyce."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["606b0385-9e9c-4380-8006-17d77c000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["606b0385-9e9c-4380-8006-17d77c000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["606b034b-9e9c-4380-8006-17d433000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["606b034b-9e9c-4380-8006-17d433000000"]
+          }
+        ]
+      },
+      {
+        "id": "606b08e3-9e9c-4380-8006-1829ca000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Często uczę się języka angielskiego słuchając piosenek w tym języku."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b026a-9e9c-4380-8006-17c96b000000",
+              "606b0406-9e9c-4380-8006-17dae2000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b026a-9e9c-4380-8006-17c96b000000",
+              "606b0406-9e9c-4380-8006-17dae2000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b025d-9e9c-4380-8006-17c92a000000",
+              "606b041d-9e9c-4380-8006-17dbf2000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b025d-9e9c-4380-8006-17c92a000000",
+              "606b041d-9e9c-4380-8006-17dbf2000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606b093d-9e9c-4380-8006-182e9a000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Oglądam rozrywkowe programy muzyczne."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b0201-9e9c-4380-8006-17c532000000",
+              "606b02b6-9e9c-4380-8006-17cf0e000000",
+              "606b0406-9e9c-4380-8006-17dae2000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b0201-9e9c-4380-8006-17c532000000",
+              "606b02b6-9e9c-4380-8006-17cf0e000000",
+              "606b0406-9e9c-4380-8006-17dae2000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b0235-9e9c-4380-8006-17c6fc000000",
+              "606b02d4-9e9c-4380-8006-17d0e9000000",
+              "606b041d-9e9c-4380-8006-17dbf2000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b0235-9e9c-4380-8006-17c6fc000000",
+              "606b02d4-9e9c-4380-8006-17d0e9000000",
+              "606b041d-9e9c-4380-8006-17dbf2000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606b097e-9e9c-4380-8006-183315000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Cieszę się, że powstał film o Zenku Martyniuku."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b0201-9e9c-4380-8006-17c532000000",
+              "606b025d-9e9c-4380-8006-17c92a000000",
+              "606b03d2-9e9c-4380-8006-17d9cb000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b0201-9e9c-4380-8006-17c532000000",
+              "606b025d-9e9c-4380-8006-17c92a000000",
+              "606b03d2-9e9c-4380-8006-17d9cb000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b0235-9e9c-4380-8006-17c6fc000000",
+              "606b026a-9e9c-4380-8006-17c96b000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b0235-9e9c-4380-8006-17c6fc000000",
+              "606b026a-9e9c-4380-8006-17c96b000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606b09a9-9e9c-4380-8006-18356d000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Słucham tylko znanych hitów, nie wgłębiam się w dyskografię artystów."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["606b02b6-9e9c-4380-8006-17cf0e000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["606b02b6-9e9c-4380-8006-17cf0e000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["606b02d4-9e9c-4380-8006-17d0e9000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["606b02d4-9e9c-4380-8006-17d0e9000000"]
+          }
+        ]
+      },
+      {
+        "id": "606b09e0-9e9c-4380-8006-183916000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Słucham legendarnych polskich zespołów jak Bajm, Maanam, Perfect czy Lady Pank."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b0201-9e9c-4380-8006-17c532000000",
+              "606b025d-9e9c-4380-8006-17c92a000000",
+              "606b0305-9e9c-4380-8006-17d28a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b0201-9e9c-4380-8006-17c532000000",
+              "606b025d-9e9c-4380-8006-17c92a000000",
+              "606b0305-9e9c-4380-8006-17d28a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b0235-9e9c-4380-8006-17c6fc000000",
+              "606b026a-9e9c-4380-8006-17c96b000000",
+              "606b0319-9e9c-4380-8006-17d35c000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b0235-9e9c-4380-8006-17c6fc000000",
+              "606b026a-9e9c-4380-8006-17c96b000000",
+              "606b0319-9e9c-4380-8006-17d35c000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606b0a9d-9e9c-4380-8006-1841ac000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Zdarza mi się płakać, gdy słucham jakiejś piosenki."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b02d4-9e9c-4380-8006-17d0e9000000",
+              "606b0385-9e9c-4380-8006-17d77c000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b02d4-9e9c-4380-8006-17d0e9000000",
+              "606b0385-9e9c-4380-8006-17d77c000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b02b6-9e9c-4380-8006-17cf0e000000",
+              "606b034b-9e9c-4380-8006-17d433000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b02b6-9e9c-4380-8006-17cf0e000000",
+              "606b034b-9e9c-4380-8006-17d433000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606b0acb-9e9c-4380-8006-18434e000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Słucham muzyki tylko w trasie."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b041d-9e9c-4380-8006-17dbf2000000",
+              "606b02b6-9e9c-4380-8006-17cf0e000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b041d-9e9c-4380-8006-17dbf2000000",
+              "606b02b6-9e9c-4380-8006-17cf0e000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b0406-9e9c-4380-8006-17dae2000000",
+              "606b02d4-9e9c-4380-8006-17d0e9000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b0406-9e9c-4380-8006-17dae2000000",
+              "606b02d4-9e9c-4380-8006-17d0e9000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606b0b08-9e9c-4380-8006-18463d000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Cieszę się, że na polskim rynku pojawiają się młodzi artyści jak Viki Gabor czy Roksana Węgiel."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b025d-9e9c-4380-8006-17c92a000000",
+              "606b02b6-9e9c-4380-8006-17cf0e000000",
+              "606b0319-9e9c-4380-8006-17d35c000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b025d-9e9c-4380-8006-17c92a000000",
+              "606b02b6-9e9c-4380-8006-17cf0e000000",
+              "606b0319-9e9c-4380-8006-17d35c000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b026a-9e9c-4380-8006-17c96b000000",
+              "606b02d4-9e9c-4380-8006-17d0e9000000",
+              "606b0305-9e9c-4380-8006-17d28a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b026a-9e9c-4380-8006-17c96b000000",
+              "606b02d4-9e9c-4380-8006-17d0e9000000",
+              "606b0305-9e9c-4380-8006-17d28a000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606b0b41-9e9c-4380-8006-1848da000000",
+        "categoryId": null,
+        "text": {
+          "pl": "W radiach leci zbyt dużo nowych piosenek."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b0201-9e9c-4380-8006-17c532000000",
+              "606b0305-9e9c-4380-8006-17d28a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b0201-9e9c-4380-8006-17c532000000",
+              "606b0305-9e9c-4380-8006-17d28a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b0235-9e9c-4380-8006-17c6fc000000",
+              "606b0319-9e9c-4380-8006-17d35c000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b0235-9e9c-4380-8006-17c6fc000000",
+              "606b0319-9e9c-4380-8006-17d35c000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606b0bbc-9e9c-4380-8006-184ea5000000",
+        "categoryId": null,
+        "text": {
+          "pl": "W radiach powinno lecieć więcej dynamicznych piosenek niż ballad."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b034b-9e9c-4380-8006-17d433000000",
+              "606b02b6-9e9c-4380-8006-17cf0e000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b034b-9e9c-4380-8006-17d433000000",
+              "606b02b6-9e9c-4380-8006-17cf0e000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b0385-9e9c-4380-8006-17d77c000000",
+              "606b02d4-9e9c-4380-8006-17d0e9000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b0385-9e9c-4380-8006-17d77c000000",
+              "606b02d4-9e9c-4380-8006-17d0e9000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606b0c1a-9e9c-4380-8006-18569f000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Queen to jeden z najlepszych zespołów wszechczasów."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b026a-9e9c-4380-8006-17c96b000000",
+              "606b0305-9e9c-4380-8006-17d28a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b026a-9e9c-4380-8006-17c96b000000",
+              "606b0305-9e9c-4380-8006-17d28a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b025d-9e9c-4380-8006-17c92a000000",
+              "606b0319-9e9c-4380-8006-17d35c000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b025d-9e9c-4380-8006-17c92a000000",
+              "606b0319-9e9c-4380-8006-17d35c000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606b0c5e-9e9c-4380-8006-185994000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Posiadałem plakat gwiazdy muzycznej w swoim pokoju."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b02d4-9e9c-4380-8006-17d0e9000000",
+              "606b0201-9e9c-4380-8006-17c532000000",
+              "606b0406-9e9c-4380-8006-17dae2000000",
+              "606b0494-9e9c-4380-8006-17e437000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b02d4-9e9c-4380-8006-17d0e9000000",
+              "606b0201-9e9c-4380-8006-17c532000000",
+              "606b0406-9e9c-4380-8006-17dae2000000",
+              "606b0494-9e9c-4380-8006-17e437000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b02b6-9e9c-4380-8006-17cf0e000000",
+              "606b0235-9e9c-4380-8006-17c6fc000000",
+              "606b041d-9e9c-4380-8006-17dbf2000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b02b6-9e9c-4380-8006-17cf0e000000",
+              "606b0235-9e9c-4380-8006-17c6fc000000",
+              "606b041d-9e9c-4380-8006-17dbf2000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606b0cb1-9e9c-4380-8006-185d2f000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Słucham różnych gatunków muzyki i nie zamykam się na nowości."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b02d4-9e9c-4380-8006-17d0e9000000",
+              "606b0406-9e9c-4380-8006-17dae2000000",
+              "606b0319-9e9c-4380-8006-17d35c000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b02d4-9e9c-4380-8006-17d0e9000000",
+              "606b0406-9e9c-4380-8006-17dae2000000",
+              "606b0319-9e9c-4380-8006-17d35c000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b02b6-9e9c-4380-8006-17cf0e000000",
+              "606b041d-9e9c-4380-8006-17dbf2000000",
+              "606b0305-9e9c-4380-8006-17d28a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b02b6-9e9c-4380-8006-17cf0e000000",
+              "606b041d-9e9c-4380-8006-17dbf2000000",
+              "606b0305-9e9c-4380-8006-17d28a000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606b0cee-9e9c-4380-8006-185f9a000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Słucham muzyki także w innych językach niż polski i angielski, na przykład francuskim, włoskim."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b0235-9e9c-4380-8006-17c6fc000000",
+              "606b026a-9e9c-4380-8006-17c96b000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b0235-9e9c-4380-8006-17c6fc000000",
+              "606b026a-9e9c-4380-8006-17c96b000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b0201-9e9c-4380-8006-17c532000000",
+              "606b025d-9e9c-4380-8006-17c92a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b0201-9e9c-4380-8006-17c532000000",
+              "606b025d-9e9c-4380-8006-17c92a000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606b0d83-9e9c-4380-8006-186486000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Jeżdżę na koncerty ulubionych artystów."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b02d4-9e9c-4380-8006-17d0e9000000",
+              "606b0406-9e9c-4380-8006-17dae2000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b02d4-9e9c-4380-8006-17d0e9000000",
+              "606b0406-9e9c-4380-8006-17dae2000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b02b6-9e9c-4380-8006-17cf0e000000",
+              "606b041d-9e9c-4380-8006-17dbf2000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b02b6-9e9c-4380-8006-17cf0e000000",
+              "606b041d-9e9c-4380-8006-17dbf2000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606b0df0-9e9c-4380-8006-18699e000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Słucham disco polo tylko na imprezach rodzinnych, po alkoholu."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b0201-9e9c-4380-8006-17c532000000",
+              "606b02d4-9e9c-4380-8006-17d0e9000000",
+              "606b0385-9e9c-4380-8006-17d77c000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b0201-9e9c-4380-8006-17c532000000",
+              "606b02d4-9e9c-4380-8006-17d0e9000000",
+              "606b0385-9e9c-4380-8006-17d77c000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b0235-9e9c-4380-8006-17c6fc000000",
+              "606b02b6-9e9c-4380-8006-17cf0e000000",
+              "606b034b-9e9c-4380-8006-17d433000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b0235-9e9c-4380-8006-17c6fc000000",
+              "606b02b6-9e9c-4380-8006-17cf0e000000",
+              "606b034b-9e9c-4380-8006-17d433000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606b0e74-9e9c-4380-8006-187028000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Disco Polo to muzyka dla plebsu."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b0235-9e9c-4380-8006-17c6fc000000",
+              "606b02d4-9e9c-4380-8006-17d0e9000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b0235-9e9c-4380-8006-17c6fc000000",
+              "606b02d4-9e9c-4380-8006-17d0e9000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b0201-9e9c-4380-8006-17c532000000",
+              "606b02b6-9e9c-4380-8006-17cf0e000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b0201-9e9c-4380-8006-17c532000000",
+              "606b02b6-9e9c-4380-8006-17cf0e000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606b0eeb-9e9c-4380-8006-1873e0000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Lubię słuchać muzyki tanecznej, ale nie disco polo."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b034b-9e9c-4380-8006-17d433000000",
+              "606b0235-9e9c-4380-8006-17c6fc000000",
+              "606b026a-9e9c-4380-8006-17c96b000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b034b-9e9c-4380-8006-17d433000000",
+              "606b0235-9e9c-4380-8006-17c6fc000000",
+              "606b026a-9e9c-4380-8006-17c96b000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b0385-9e9c-4380-8006-17d77c000000",
+              "606b0201-9e9c-4380-8006-17c532000000",
+              "606b025d-9e9c-4380-8006-17c92a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b0385-9e9c-4380-8006-17d77c000000",
+              "606b0201-9e9c-4380-8006-17c532000000",
+              "606b025d-9e9c-4380-8006-17c92a000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606b0f22-9e9c-4380-8006-18762c000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Polska muzyka z dawnych lat jest cudowna."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b025d-9e9c-4380-8006-17c92a000000",
+              "606b0305-9e9c-4380-8006-17d28a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b025d-9e9c-4380-8006-17c92a000000",
+              "606b0305-9e9c-4380-8006-17d28a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b026a-9e9c-4380-8006-17c96b000000",
+              "606b0319-9e9c-4380-8006-17d35c000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b026a-9e9c-4380-8006-17c96b000000",
+              "606b0319-9e9c-4380-8006-17d35c000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606b0f4a-9e9c-4380-8006-1878fc000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Przy muzyce odpoczywam."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b0385-9e9c-4380-8006-17d77c000000",
+              "606b02d4-9e9c-4380-8006-17d0e9000000",
+              "606b0406-9e9c-4380-8006-17dae2000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b0385-9e9c-4380-8006-17d77c000000",
+              "606b02d4-9e9c-4380-8006-17d0e9000000",
+              "606b0406-9e9c-4380-8006-17dae2000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b034b-9e9c-4380-8006-17d433000000",
+              "606b02b6-9e9c-4380-8006-17cf0e000000",
+              "606b041d-9e9c-4380-8006-17dbf2000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b034b-9e9c-4380-8006-17d433000000",
+              "606b02b6-9e9c-4380-8006-17cf0e000000",
+              "606b041d-9e9c-4380-8006-17dbf2000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606b0f6a-9e9c-4380-8006-187a70000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Rap jest bardzo życiowy."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b0235-9e9c-4380-8006-17c6fc000000",
+              "606b0319-9e9c-4380-8006-17d35c000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b0235-9e9c-4380-8006-17c6fc000000",
+              "606b0319-9e9c-4380-8006-17d35c000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b0201-9e9c-4380-8006-17c532000000",
+              "606b0305-9e9c-4380-8006-17d28a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b0201-9e9c-4380-8006-17c532000000",
+              "606b0305-9e9c-4380-8006-17d28a000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606b1039-9e9c-4380-8006-188727000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Cudowni muzycy niestety już nie żyją."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b02d4-9e9c-4380-8006-17d0e9000000",
+              "606b0305-9e9c-4380-8006-17d28a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b02d4-9e9c-4380-8006-17d0e9000000",
+              "606b0305-9e9c-4380-8006-17d28a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b02b6-9e9c-4380-8006-17cf0e000000",
+              "606b0319-9e9c-4380-8006-17d35c000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b02b6-9e9c-4380-8006-17cf0e000000",
+              "606b0319-9e9c-4380-8006-17d35c000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606b107b-9e9c-4380-8006-188b8f000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Wolę Czerwone Gitary niż The Beatles."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b0201-9e9c-4380-8006-17c532000000",
+              "606b025d-9e9c-4380-8006-17c92a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b0201-9e9c-4380-8006-17c532000000",
+              "606b025d-9e9c-4380-8006-17c92a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b0235-9e9c-4380-8006-17c6fc000000",
+              "606b026a-9e9c-4380-8006-17c96b000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b0235-9e9c-4380-8006-17c6fc000000",
+              "606b026a-9e9c-4380-8006-17c96b000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606b10d6-9e9c-4380-8006-189108000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Muzyka jest częścią mojego życia. Tańczę, gram na instrumencie lub śpiewam."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b02d4-9e9c-4380-8006-17d0e9000000",
+              "606b0406-9e9c-4380-8006-17dae2000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b02d4-9e9c-4380-8006-17d0e9000000",
+              "606b0406-9e9c-4380-8006-17dae2000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b02b6-9e9c-4380-8006-17cf0e000000",
+              "606b041d-9e9c-4380-8006-17dbf2000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b02b6-9e9c-4380-8006-17cf0e000000",
+              "606b041d-9e9c-4380-8006-17dbf2000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606b111a-9e9c-4380-8006-189500000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Lubię słuchać największych polskich przebojów."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b025d-9e9c-4380-8006-17c92a000000",
+              "606b0305-9e9c-4380-8006-17d28a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b025d-9e9c-4380-8006-17c92a000000",
+              "606b0305-9e9c-4380-8006-17d28a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b026a-9e9c-4380-8006-17c96b000000",
+              "606b0319-9e9c-4380-8006-17d35c000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b026a-9e9c-4380-8006-17c96b000000",
+              "606b0319-9e9c-4380-8006-17d35c000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606b116b-9e9c-4380-8006-189b1a000000",
+        "categoryId": null,
+        "text": {
+          "pl": "W piosenkach bardziej liczy się śpiew niż muzyka."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["606b0385-9e9c-4380-8006-17d77c000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["606b0385-9e9c-4380-8006-17d77c000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["606b034b-9e9c-4380-8006-17d433000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["606b034b-9e9c-4380-8006-17d433000000"]
+          }
+        ]
+      },
+      {
+        "id": "606b11d9-9e9c-4380-8006-18a1e1000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Nienawidzę artystów śpiewających z playbacku."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b02d4-9e9c-4380-8006-17d0e9000000",
+              "606b0305-9e9c-4380-8006-17d28a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b02d4-9e9c-4380-8006-17d0e9000000",
+              "606b0305-9e9c-4380-8006-17d28a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b02b6-9e9c-4380-8006-17cf0e000000",
+              "606b0319-9e9c-4380-8006-17d35c000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b02b6-9e9c-4380-8006-17cf0e000000",
+              "606b0319-9e9c-4380-8006-17d35c000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606b1221-9e9c-4380-8006-18a546000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Prawdziwy artysta muzyczny nie używa autotune'a."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b0201-9e9c-4380-8006-17c532000000",
+              "606b0305-9e9c-4380-8006-17d28a000000",
+              "606b02d4-9e9c-4380-8006-17d0e9000000",
+              "606b0385-9e9c-4380-8006-17d77c000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b0201-9e9c-4380-8006-17c532000000",
+              "606b0305-9e9c-4380-8006-17d28a000000",
+              "606b02d4-9e9c-4380-8006-17d0e9000000",
+              "606b0385-9e9c-4380-8006-17d77c000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b0235-9e9c-4380-8006-17c6fc000000",
+              "606b0319-9e9c-4380-8006-17d35c000000",
+              "606b02b6-9e9c-4380-8006-17cf0e000000",
+              "606b034b-9e9c-4380-8006-17d433000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b0235-9e9c-4380-8006-17c6fc000000",
+              "606b0319-9e9c-4380-8006-17d35c000000",
+              "606b02b6-9e9c-4380-8006-17cf0e000000",
+              "606b034b-9e9c-4380-8006-17d433000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606b1256-9e9c-4380-8006-18a963000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Koncerty artystów międzynarodowych są organizowane świetnie i z przytupem."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b026a-9e9c-4380-8006-17c96b000000",
+              "606b0319-9e9c-4380-8006-17d35c000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b026a-9e9c-4380-8006-17c96b000000",
+              "606b0319-9e9c-4380-8006-17d35c000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b025d-9e9c-4380-8006-17c92a000000",
+              "606b0305-9e9c-4380-8006-17d28a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b025d-9e9c-4380-8006-17c92a000000",
+              "606b0305-9e9c-4380-8006-17d28a000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606b12d5-9e9c-4380-8006-18b2f1000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Artyści muzyczni bezsensownie narzekają. Przecież mają bardzo dużo pieniędzy."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["606b0201-9e9c-4380-8006-17c532000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["606b0201-9e9c-4380-8006-17c532000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["606b0235-9e9c-4380-8006-17c6fc000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["606b0235-9e9c-4380-8006-17c6fc000000"]
+          }
+        ]
+      },
+      {
+        "id": "606b132a-9e9c-4380-8006-18b7c6000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Rap promuje złe zachowania."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["606b0201-9e9c-4380-8006-17c532000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["606b0201-9e9c-4380-8006-17c532000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["606b0235-9e9c-4380-8006-17c6fc000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["606b0235-9e9c-4380-8006-17c6fc000000"]
+          }
+        ]
+      },
+      {
+        "id": "606b13c4-9e9c-4380-8006-18bf19000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Lubię słuchać hymnów różnych państw."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b026a-9e9c-4380-8006-17c96b000000",
+              "606b0305-9e9c-4380-8006-17d28a000000",
+              "606b02d4-9e9c-4380-8006-17d0e9000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b026a-9e9c-4380-8006-17c96b000000",
+              "606b0305-9e9c-4380-8006-17d28a000000",
+              "606b02d4-9e9c-4380-8006-17d0e9000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b025d-9e9c-4380-8006-17c92a000000",
+              "606b0319-9e9c-4380-8006-17d35c000000",
+              "606b02b6-9e9c-4380-8006-17cf0e000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b025d-9e9c-4380-8006-17c92a000000",
+              "606b0319-9e9c-4380-8006-17d35c000000",
+              "606b02b6-9e9c-4380-8006-17cf0e000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606b1401-9e9c-4380-8006-18c05a000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Najlepiej tańczy mi się w parze z kimś."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b0201-9e9c-4380-8006-17c532000000",
+              "606b034b-9e9c-4380-8006-17d433000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b0201-9e9c-4380-8006-17c532000000",
+              "606b034b-9e9c-4380-8006-17d433000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b0235-9e9c-4380-8006-17c6fc000000",
+              "606b0385-9e9c-4380-8006-17d77c000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b0235-9e9c-4380-8006-17c6fc000000",
+              "606b0385-9e9c-4380-8006-17d77c000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606b1444-9e9c-4380-8006-18c196000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Muzyka Reggae jest beznadziejna."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b034b-9e9c-4380-8006-17d433000000",
+              "606b025d-9e9c-4380-8006-17c92a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b034b-9e9c-4380-8006-17d433000000",
+              "606b025d-9e9c-4380-8006-17c92a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b0385-9e9c-4380-8006-17d77c000000",
+              "606b026a-9e9c-4380-8006-17c96b000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b0385-9e9c-4380-8006-17d77c000000",
+              "606b026a-9e9c-4380-8006-17c96b000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606b14a3-9e9c-4380-8006-18c435000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Rapować potrafiłby każdy, śpiewać nie."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b0201-9e9c-4380-8006-17c532000000",
+              "606b0305-9e9c-4380-8006-17d28a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b0201-9e9c-4380-8006-17c532000000",
+              "606b0305-9e9c-4380-8006-17d28a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b0235-9e9c-4380-8006-17c6fc000000",
+              "606b0319-9e9c-4380-8006-17d35c000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b0235-9e9c-4380-8006-17c6fc000000",
+              "606b0319-9e9c-4380-8006-17d35c000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606b14f2-9e9c-4380-8006-18c804000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Słucham takiej muzyki jak moi znajomi."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["606b02b6-9e9c-4380-8006-17cf0e000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["606b02b6-9e9c-4380-8006-17cf0e000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["606b02d4-9e9c-4380-8006-17d0e9000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["606b02d4-9e9c-4380-8006-17d0e9000000"]
+          }
+        ]
+      },
+      {
+        "id": "606b1538-9e9c-4380-8006-18cbeb000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Nie interesuje mnie życie prywatne twórców muzyki, której słucham."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b0235-9e9c-4380-8006-17c6fc000000",
+              "606b02b6-9e9c-4380-8006-17cf0e000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b0235-9e9c-4380-8006-17c6fc000000",
+              "606b02b6-9e9c-4380-8006-17cf0e000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b0201-9e9c-4380-8006-17c532000000",
+              "606b02d4-9e9c-4380-8006-17d0e9000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b0201-9e9c-4380-8006-17c532000000",
+              "606b02d4-9e9c-4380-8006-17d0e9000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606b159e-9e9c-4380-8006-18cffe000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Mam takie dni, że mogę słuchać muzyki cały dzień."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b0406-9e9c-4380-8006-17dae2000000",
+              "606b02d4-9e9c-4380-8006-17d0e9000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b0406-9e9c-4380-8006-17dae2000000",
+              "606b02d4-9e9c-4380-8006-17d0e9000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b041d-9e9c-4380-8006-17dbf2000000",
+              "606b02b6-9e9c-4380-8006-17cf0e000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b041d-9e9c-4380-8006-17dbf2000000",
+              "606b02b6-9e9c-4380-8006-17cf0e000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606b15d0-9e9c-4380-8006-18d281000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Oprócz znanych piosenek słucham też mniej znanych perełek."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b02d4-9e9c-4380-8006-17d0e9000000",
+              "606b0235-9e9c-4380-8006-17c6fc000000",
+              "606b0406-9e9c-4380-8006-17dae2000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b02d4-9e9c-4380-8006-17d0e9000000",
+              "606b0235-9e9c-4380-8006-17c6fc000000",
+              "606b0406-9e9c-4380-8006-17dae2000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b02b6-9e9c-4380-8006-17cf0e000000",
+              "606b0201-9e9c-4380-8006-17c532000000",
+              "606b041d-9e9c-4380-8006-17dbf2000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b02b6-9e9c-4380-8006-17cf0e000000",
+              "606b0201-9e9c-4380-8006-17c532000000",
+              "606b041d-9e9c-4380-8006-17dbf2000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606b1628-9e9c-4380-8006-18d881000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Słucham K-Popu."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b0235-9e9c-4380-8006-17c6fc000000",
+              "606b026a-9e9c-4380-8006-17c96b000000",
+              "606b0319-9e9c-4380-8006-17d35c000000",
+              "606b1adc-9e9c-4380-8006-192c14000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b0235-9e9c-4380-8006-17c6fc000000",
+              "606b026a-9e9c-4380-8006-17c96b000000",
+              "606b0319-9e9c-4380-8006-17d35c000000",
+              "606b1adc-9e9c-4380-8006-192c14000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b0201-9e9c-4380-8006-17c532000000",
+              "606b025d-9e9c-4380-8006-17c92a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b0201-9e9c-4380-8006-17c532000000",
+              "606b025d-9e9c-4380-8006-17c92a000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606b1687-9e9c-4380-8006-18dec2000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Słucham muzyki klasycznej."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b0385-9e9c-4380-8006-17d77c000000",
+              "606b0305-9e9c-4380-8006-17d28a000000",
+              "606b02d4-9e9c-4380-8006-17d0e9000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b0385-9e9c-4380-8006-17d77c000000",
+              "606b0305-9e9c-4380-8006-17d28a000000",
+              "606b02d4-9e9c-4380-8006-17d0e9000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b034b-9e9c-4380-8006-17d433000000",
+              "606b0319-9e9c-4380-8006-17d35c000000",
+              "606b02b6-9e9c-4380-8006-17cf0e000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b034b-9e9c-4380-8006-17d433000000",
+              "606b0319-9e9c-4380-8006-17d35c000000",
+              "606b02b6-9e9c-4380-8006-17cf0e000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606b16ca-9e9c-4380-8006-18e5ec000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Posiadam przenośny głośnik do słuchania muzyki."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b0235-9e9c-4380-8006-17c6fc000000",
+              "606b0406-9e9c-4380-8006-17dae2000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b0235-9e9c-4380-8006-17c6fc000000",
+              "606b0406-9e9c-4380-8006-17dae2000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b0201-9e9c-4380-8006-17c532000000",
+              "606b041d-9e9c-4380-8006-17dbf2000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b0201-9e9c-4380-8006-17c532000000",
+              "606b041d-9e9c-4380-8006-17dbf2000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606b1775-9e9c-4380-8006-18f906000000",
+        "categoryId": null,
+        "text": {
+          "pl": "W programie \"Jaka to melodia?\" na pewno zgadłbym wiele piosenek."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b02d4-9e9c-4380-8006-17d0e9000000",
+              "606b0406-9e9c-4380-8006-17dae2000000",
+              "606b0201-9e9c-4380-8006-17c532000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b02d4-9e9c-4380-8006-17d0e9000000",
+              "606b0406-9e9c-4380-8006-17dae2000000",
+              "606b0201-9e9c-4380-8006-17c532000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b041d-9e9c-4380-8006-17dbf2000000",
+              "606b02b6-9e9c-4380-8006-17cf0e000000",
+              "606b0235-9e9c-4380-8006-17c6fc000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b041d-9e9c-4380-8006-17dbf2000000",
+              "606b02b6-9e9c-4380-8006-17cf0e000000",
+              "606b0235-9e9c-4380-8006-17c6fc000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606b18b8-9e9c-4380-8006-190df1000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Często wgłębiam się bardziej w tekst piosenki i interpretuję ją, aby lepiej zrozumieć o co w niej chodzi."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b0235-9e9c-4380-8006-17c6fc000000",
+              "606b02d4-9e9c-4380-8006-17d0e9000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b0235-9e9c-4380-8006-17c6fc000000",
+              "606b02d4-9e9c-4380-8006-17d0e9000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b0201-9e9c-4380-8006-17c532000000",
+              "606b02b6-9e9c-4380-8006-17cf0e000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b0201-9e9c-4380-8006-17c532000000",
+              "606b02b6-9e9c-4380-8006-17cf0e000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606b192e-9e9c-4380-8006-1915c1000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Michael Jackson to Król POPu, Madonna to Królowa POPu, a Britney Spears to Księżniczka POPu"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b026a-9e9c-4380-8006-17c96b000000",
+              "606b0319-9e9c-4380-8006-17d35c000000",
+              "606b02b6-9e9c-4380-8006-17cf0e000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b026a-9e9c-4380-8006-17c96b000000",
+              "606b0319-9e9c-4380-8006-17d35c000000",
+              "606b02b6-9e9c-4380-8006-17cf0e000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606b025d-9e9c-4380-8006-17c92a000000",
+              "606b0305-9e9c-4380-8006-17d28a000000",
+              "606b02d4-9e9c-4380-8006-17d0e9000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606b025d-9e9c-4380-8006-17c92a000000",
+              "606b0305-9e9c-4380-8006-17d28a000000",
+              "606b02d4-9e9c-4380-8006-17d0e9000000"
+            ]
+          }
+        ]
+      }
+    ],
+    "supportedLanguages": ["pl"],
+    "defaultLanguage": "pl"
+  },
+  "axes": [
+    {
+      "id": "606b25e1-9e9c-4380-8006-19ffe3000000",
+      "name": "Boomeryzm-Zoomeryzm",
+      "description": "Boomeryzm-Zoomeryzm",
+      "type": "axis",
+      "positiveOrientations": ["606b0235-9e9c-4380-8006-17c6fc000000"],
+      "negativeOrientations": ["606b0201-9e9c-4380-8006-17c532000000"]
+    },
+    {
+      "id": "606b25e1-9e9c-4380-8006-19ffe4000000",
+      "name": "Patriotyzm-Internacjonalizm",
+      "description": "Patriotyzm-Internacjonalizm",
+      "type": "axis",
+      "positiveOrientations": ["606b026a-9e9c-4380-8006-17c96b000000"],
+      "negativeOrientations": ["606b025d-9e9c-4380-8006-17c92a000000"]
+    },
+    {
+      "id": "606b25e1-9e9c-4380-8006-19ffe5000000",
+      "name": "Radiówkowizm-Koneseryzm",
+      "description": "Radiówkowizm-Koneseryzm",
+      "type": "axis",
+      "positiveOrientations": ["606b02d4-9e9c-4380-8006-17d0e9000000"],
+      "negativeOrientations": ["606b02b6-9e9c-4380-8006-17cf0e000000"]
+    },
+    {
+      "id": "606b25e1-9e9c-4380-8006-19ffe6000000",
+      "name": "Klasycyzm-Nowomuzycyzm",
+      "description": "Klasycyzm-Nowomuzycyzm",
+      "type": "axis",
+      "positiveOrientations": ["606b0319-9e9c-4380-8006-17d35c000000"],
+      "negativeOrientations": ["606b0305-9e9c-4380-8006-17d28a000000"]
+    },
+    {
+      "id": "606b25e1-9e9c-4380-8006-19ffe7000000",
+      "name": "Umcy-umcyzm-Chillizm",
+      "description": "Umcy-umcyzm-Chillizm",
+      "type": "axis",
+      "positiveOrientations": ["606b0385-9e9c-4380-8006-17d77c000000"],
+      "negativeOrientations": ["606b034b-9e9c-4380-8006-17d433000000"]
+    },
+    {
+      "id": "606b25e1-9e9c-4380-8006-19ffe8000000",
+      "name": "Częstosłuchacyzm-Rzadkosłuchacyzm",
+      "description": "Częstosłuchacyzm-Rzadkosłuchacyzm",
+      "type": "axis",
+      "positiveOrientations": ["606b041d-9e9c-4380-8006-17dbf2000000"],
+      "negativeOrientations": ["606b0406-9e9c-4380-8006-17dae2000000"]
+    }
+  ],
+  "resultSections": [
+    {
+      "type": "header",
+      "position": 0,
+      "orientationIds": [
+        "606b0201-9e9c-4380-8006-17c532000000",
+        "606b0235-9e9c-4380-8006-17c6fc000000",
+        "606b025d-9e9c-4380-8006-17c92a000000",
+        "606b026a-9e9c-4380-8006-17c96b000000",
+        "606b02b6-9e9c-4380-8006-17cf0e000000",
+        "606b02d4-9e9c-4380-8006-17d0e9000000",
+        "606b0305-9e9c-4380-8006-17d28a000000",
+        "606b0319-9e9c-4380-8006-17d35c000000",
+        "606b034b-9e9c-4380-8006-17d433000000",
+        "606b0385-9e9c-4380-8006-17d77c000000",
+        "606b0406-9e9c-4380-8006-17dae2000000",
+        "606b041d-9e9c-4380-8006-17dbf2000000"
+      ],
+      "axisIds": [],
+      "config": [
+        {
+          "key": "lowMatch",
+          "value": "named"
+        }
+      ],
+      "copies": [
+        {
+          "key": "label.lowMatch",
+          "value": {
+            "pl": "Twoje odpowiedzi nie pasują wyraźnie do żadnego typu słuchacza (mniej niż 50% zgodności).",
+            "en": "Your answers do not clearly fit any listener type (less than 50% agreement)."
+          }
+        }
+      ]
+    },
+    {
+      "type": "multi_axis",
+      "position": 1,
+      "column": "start",
+      "orientationIds": [],
+      "axisIds": [
+        "606b25e1-9e9c-4380-8006-19ffe3000000",
+        "606b25e1-9e9c-4380-8006-19ffe4000000",
+        "606b25e1-9e9c-4380-8006-19ffe5000000",
+        "606b25e1-9e9c-4380-8006-19ffe6000000",
+        "606b25e1-9e9c-4380-8006-19ffe7000000",
+        "606b25e1-9e9c-4380-8006-19ffe8000000"
+      ],
+      "copies": [
+        {
+          "key": "title",
+          "value": {
+            "pl": "Gust muzyczny",
+            "en": "Musical taste"
+          }
+        },
+        {
+          "key": "description",
+          "value": {
+            "pl": "Każda oś pokazuje, do którego z dwóch typów słuchacza bliżej jest Twoim odpowiedziom.",
+            "en": "Each axis shows which of two listener types your answers are closer to."
+          }
+        }
+      ]
+    },
+    {
+      "type": "archetype",
+      "position": 2,
+      "column": "end",
+      "orientationIds": [
+        "606b0201-9e9c-4380-8006-17c532000000",
+        "606b0235-9e9c-4380-8006-17c6fc000000",
+        "606b025d-9e9c-4380-8006-17c92a000000",
+        "606b026a-9e9c-4380-8006-17c96b000000",
+        "606b02b6-9e9c-4380-8006-17cf0e000000",
+        "606b02d4-9e9c-4380-8006-17d0e9000000",
+        "606b0305-9e9c-4380-8006-17d28a000000",
+        "606b0319-9e9c-4380-8006-17d35c000000",
+        "606b034b-9e9c-4380-8006-17d433000000",
+        "606b0385-9e9c-4380-8006-17d77c000000",
+        "606b0406-9e9c-4380-8006-17dae2000000",
+        "606b041d-9e9c-4380-8006-17dbf2000000"
+      ],
+      "axisIds": [],
+      "config": [
+        {
+          "key": "lowMatch",
+          "value": "named"
+        }
+      ],
+      "copies": [
+        {
+          "key": "title",
+          "value": {
+            "pl": "Twój typ słuchacza",
+            "en": "Your listener type"
+          }
+        }
+      ]
+    },
+    {
+      "type": "traits",
+      "position": 3,
+      "column": "end",
+      "orientationIds": [
+        "606b03d2-9e9c-4380-8006-17d9cb000000",
+        "606b0447-9e9c-4380-8006-17ddc8000000",
+        "606b0485-9e9c-4380-8006-17e183000000",
+        "606b0494-9e9c-4380-8006-17e437000000",
+        "606b1adc-9e9c-4380-8006-192c14000000"
+      ],
+      "axisIds": [],
+      "copies": [
+        {
+          "key": "title",
+          "value": {
+            "pl": "Cechy",
+            "en": "Traits"
+          }
+        },
+        {
+          "key": "description",
+          "value": {
+            "pl": "Cechę zdobywasz, gdy na każde pytanie, które jej dotyczy, odpowiesz zdecydowanie po jej stronie.",
+            "en": "You earn a trait when you answer every question about it firmly on its side."
+          }
+        }
+      ]
+    }
+  ]
+}

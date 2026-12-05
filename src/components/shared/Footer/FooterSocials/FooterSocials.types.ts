@@ -1,13 +1,6 @@
 import type { MessageDescriptor } from "@lingui/core";
 
-export type SocialPlatform =
-  | "facebook"
-  | "x"
-  | "instagram"
-  | "linkedin"
-  | "telegram"
-  | "github"
-  | "youtube";
+import type { SocialPlatform } from "@/types/social";
 
 export interface SocialLink {
   platform: SocialPlatform;

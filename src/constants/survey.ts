@@ -9,14 +9,36 @@ import type {
 } from "@/types/survey";
 import { getResultLinkUrl } from "@/utils/survey/email-capture/getResultLinkUrl";
 
-// The API has no slugs, so the map is kept by hand: one entry per quiz that
-// has a project in this API, from its slug to the identifier of the project.
-// The slugs are predefined here until the API has them. The survey to read
-// is the one the project names as its latest (`getLatestSurvey`), so a new
-// version of a quiz needs no change here.
+import { QUIZ_PROJECT_IDS as API_QUIZ_PROJECT_IDS } from "./quiz";
+
+// The quizzes of the old site that are not in the API yet and are answered
+// by the mock in a build with VITE_QUIZ_MOCKS=true, from their slug to the
+// identifier of the project the mock makes for them (their data is
+// `TEMPORARY_MOCKED_QUIZZES` in `src/services/api/temporary-quiz-data/`).
+export const MOCKED_QUIZ_PROJECT_IDS: Record<string, string> = {
+  "wyborczy-2023": "64ff8941-0de1-4e01-8720-325717000001",
+  "warszawski-radar-wyborczy": "6604a631-7ccf-4d00-8008-1658cf000001",
+  "eurowyborczy-2024": "664b9e84-21aa-4a90-8007-ed7bdd000001",
+  "polityka-usa": "604d5c72-4cb5-45b0-8006-901e9b000001",
+  "2137values": "6050b1e9-4cb5-45b0-8006-bdebdf000001",
+  "600-pytan": "604cdf35-6ab3-48a0-8007-55286e000001",
+  "polskie-lata-90": "604d27cc-4e81-4ee0-8006-4fc505000001",
+  "kraje-starozytne": "606d83eb-9e9c-4380-8006-447f27000001",
+  "preferencje-muzyczne": "606b01d0-9e9c-4380-8006-17c2d2000001",
+  "test-meskosci": "60683ab9-9e9c-4380-8006-f2db00000001",
+  filozoficzny: "606cc9a7-9e9c-4380-8006-36dd8e000001",
+};
+
+// Every quiz the app can open, from its slug to the identifier of its
+// project: the quizzes with a project in the API (`API_QUIZ_PROJECT_IDS`,
+// `src/constants/quiz.ts`, which also lists the pages to prerender and the
+// sitemap), and the mocked quizzes only in a build with the mocks; in any
+// other their slugs are unknown.
 export const QUIZ_PROJECT_IDS: Record<string, string> = {
-  mypolitics: "5ab50822-e95e-4c7c-a1d6-14aceb68f108",
-  prezydencki2025: "69ef6c38-7292-4096-a9ef-a58e682dbfde",
+  ...API_QUIZ_PROJECT_IDS,
+  ...(import.meta.env.VITE_QUIZ_MOCKS === "true"
+    ? MOCKED_QUIZ_PROJECT_IDS
+    : {}),
 };
 
 // The seven phases of a session, in their fixed order.

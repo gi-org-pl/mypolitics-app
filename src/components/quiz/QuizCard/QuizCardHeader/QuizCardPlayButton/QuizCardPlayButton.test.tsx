@@ -1,4 +1,5 @@
 import { fireEvent, screen, within } from "@testing-library/react";
+import { createRoutesStub } from "react-router";
 import { describe, expect, it, vi } from "vitest";
 
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
@@ -164,6 +165,79 @@ describe("<QuizCardPlayButton />", () => {
 
       fireEvent.click(getButton());
 
+      expect(handleCardClick).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("given the address of the quiz", () => {
+    const PAGE_TEXT = "Strona quizu";
+
+    const renderLink = (props: Partial<QuizCardPlayButtonProps> = {}) => {
+      const Stub = createRoutesStub([
+        {
+          path: "/",
+          Component: () => (
+            <QuizCardPlayButton
+              isLight={false}
+              isShowStartText={false}
+              isLoading={false}
+              href="/quizzes/mypolitics"
+              {...props}
+            />
+          ),
+        },
+        { path: "/quizzes/:quizSlug", Component: () => <p>{PAGE_TEXT}</p> },
+      ]);
+
+      renderWithI18n(<Stub initialEntries={["/"]} />);
+    };
+
+    const getLink = () => screen.getByRole("link", { name: BUTTON_NAME });
+
+    it("is a link to the page of the quiz, not a button", () => {
+      renderLink();
+
+      expect(getLink()).toHaveAttribute("href", "/quizzes/mypolitics");
+      expect(screen.queryByRole("button")).not.toBeInTheDocument();
+    });
+
+    it("keeps the look and the play icon of the button", () => {
+      renderLink({ isShowStartText: true });
+
+      expect(getLink()).toHaveClass("size-12", ...FOCUS_CLASS_NAME.split(" "));
+      expect(within(getLink()).getByText(START_TEXT)).toBeInTheDocument();
+      expect(
+        getLink().querySelector<HTMLElement>('[aria-hidden="true"]')?.style
+          .maskImage,
+      ).toMatch(/^url\(".+"\)$/);
+    });
+
+    it("opens the page inside the app, and calls the handler without reaching the card", async () => {
+      const handleClick = vi.fn();
+      const handleCardClick = vi.fn();
+      const Stub = createRoutesStub([
+        {
+          path: "/",
+          Component: () => (
+            <div onClick={handleCardClick}>
+              <QuizCardPlayButton
+                isLight={false}
+                isShowStartText={false}
+                isLoading={false}
+                href="/quizzes/mypolitics"
+                onClick={handleClick}
+              />
+            </div>
+          ),
+        },
+        { path: "/quizzes/:quizSlug", Component: () => <p>{PAGE_TEXT}</p> },
+      ]);
+      renderWithI18n(<Stub initialEntries={["/"]} />);
+
+      fireEvent.click(getLink());
+
+      expect(await screen.findByText(PAGE_TEXT)).toBeInTheDocument();
+      expect(handleClick).toHaveBeenCalledTimes(1);
       expect(handleCardClick).not.toHaveBeenCalled();
     });
   });

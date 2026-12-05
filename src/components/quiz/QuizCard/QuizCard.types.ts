@@ -16,7 +16,9 @@ export interface QuizCardProps {
   isShowStartText?: boolean;
   isButtonLoading?: boolean;
   isButtonDisabled?: boolean;
-  onButtonClick: () => void;
+  // The page of the quiz: the start control is then a link to it.
+  buttonHref?: string;
+  onButtonClick?: () => void;
   onCardClick?: () => void;
 }
 

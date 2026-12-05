@@ -5,11 +5,21 @@ import { useDropTarget } from "./useDropTarget";
 
 const droppable = vi.hoisted(() => ({
   isOver: true,
-  active: { data: { current: { kind: "orientation" } } } as unknown,
+  active: {
+    data: { current: { kind: "orientation", orientationId: "a" } },
+  } as unknown,
+  data: undefined as unknown,
 }));
 
 vi.mock("@dnd-kit/core", () => ({
-  useDroppable: () => ({ setNodeRef: vi.fn(), ...droppable }),
+  useDroppable: ({ data }: { data: unknown }) => {
+    droppable.data = data;
+    return {
+      setNodeRef: vi.fn(),
+      isOver: droppable.isOver,
+      active: droppable.active,
+    };
+  },
 }));
 
 describe("useDropTarget()", () => {
@@ -19,6 +29,22 @@ describe("useDropTarget()", () => {
         renderHook(() => useDropTarget("answer-1", "Zgadzam się")).result
           .current.isOver,
       ).toBe(true);
+    });
+  });
+
+  describe("given the orientations it holds", () => {
+    it("tells the drop layer about them, and is not over it for one of them", () => {
+      const { result } = renderHook(() =>
+        useDropTarget("answer-1", "Zgadzam się", ["a"]),
+      );
+
+      expect(droppable.data).toEqual({
+        kind: "slot",
+        targetId: "answer-1",
+        label: "Zgadzam się",
+        orientationIds: ["a"],
+      });
+      expect(result.current.isOver).toBe(false);
     });
   });
 

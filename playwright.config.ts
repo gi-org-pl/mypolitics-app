@@ -1,5 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 
+import { E2E_GTM_ID } from "./e2e/consent/mockAnalytics";
 import {
   ANSWER_COUNTS_ADDRESS,
   RESULT_LINK_ADDRESS,
@@ -87,10 +88,17 @@ export default defineConfig({
        the address of its endpoint, and the stats chart checkpoint only in one
        that has the address of the answer counts; Vite fixes both when the app
        is built. The addresses are under the reserved `.test` domain: nothing
-       answers there, and the tests stand in for them. */
+       answers there, and the tests stand in for them. The mocks of whole
+       quizzes are on, as on the dev site: a mocked quiz is reachable only in
+       such a build, and every other request still goes to the network, where
+       the tests stand in for the API. One build serves every scenario; that
+       a build without the flag has none of the mocks is checked by the unit
+       tests of `QUIZ_PROJECT_IDS` and of the API client. */
     env: {
       VITE_RESULTS_EMAIL_URL: RESULT_LINK_ADDRESS,
       VITE_ANSWER_COUNTS_URL: ANSWER_COUNTS_ADDRESS,
+      VITE_GTM_ID: E2E_GTM_ID,
+      VITE_QUIZ_MOCKS: "true",
     },
     url: BASE_URL,
     /* Locally, a preview that already answers on the port is reused: make sure
