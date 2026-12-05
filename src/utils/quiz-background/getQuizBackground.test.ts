@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { HOME_QUIZZES } from "@/constants/home";
 import {
+  QUIZ_BACKGROUND_DARK_BASE,
   QUIZ_BACKGROUND_LIMITS,
   QUIZ_BACKGROUND_MIN_TEXT_CONTRAST,
   QUIZ_BACKGROUND_STYLES,
@@ -91,6 +92,21 @@ describe("getQuizBackground()", () => {
       expect(phone.base).toBe(desktop.base);
       expect(phone).toMatchObject({ width: 375, height: 380 });
       expect(phone.shapes).not.toEqual(desktop.shapes);
+    });
+  });
+
+  describe("given a quiz without colours of its own", () => {
+    it("keeps the plain dark teal as the dark base, and draws in the brand's family", () => {
+      const picture = getQuizBackground({
+        slug: "filozoficzny",
+        colors: [],
+        width: 375,
+        height: 380,
+        mode: "dark",
+      });
+
+      expect(picture.base).toBe(QUIZ_BACKGROUND_DARK_BASE);
+      expect(picture.shapes.length).toBeGreaterThan(0);
     });
   });
 
