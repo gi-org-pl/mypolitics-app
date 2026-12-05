@@ -62,6 +62,14 @@ msgstr "{count, plural, one {# same answer} other {# same answers}}"
 msgid "{count, plural, one {Wybierz # najważniejszy dla Ciebie temat.} few {Wybierz # najważniejsze dla Ciebie tematy.} many {Wybierz # najważniejszych dla Ciebie tematów.} other {Wybierz # najważniejszych dla Ciebie tematów.}}"
 msgstr "{count, plural, one {Choose the # topic that matters most to you.} other {Choose the # topics that matter most to you.}}"
 
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonResults/PairMatrix/MatrixCell/MatrixCell.tsx:25
+msgid "{firstName} i {secondName}: {score}%"
+msgstr "{firstName} and {secondName}: {score}%"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonResults/PairMatrix/MatrixCell/MatrixCell.tsx:24
+msgid "{firstName} i {secondName}: brak wyniku"
+msgstr "{firstName} and {secondName}: no score"
+
 #: src/components/results/ResultsHeader/ResultsHeaderLinkButton/ResultsHeaderLinkButton.tsx:26
 msgid "{label} (otwiera się w nowej karcie)"
 msgstr "{label} (opens in a new tab)"
@@ -1192,6 +1200,10 @@ msgstr "Kinds of quizzes"
 msgid "Rozdajemy 100 milionów"
 msgstr "Handing out 100 million"
 
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonResults/PairMatrix/PairMatrix.tsx:52
+msgid "Różnice"
+msgstr "Differences"
+
 #: src/components/survey/SurveyControls/SurveyControlsResetModal/SurveyControlsResetModal.tsx:38
 msgid "Rozpocząć od nowa?"
 msgstr "Start over?"
@@ -1472,6 +1484,7 @@ msgstr "Your results"
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/ComparisonSummary.tsx:33
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryNames/SummaryNames.tsx:20
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonQuestions/QuestionList/QuestionRow/QuestionRow.tsx:67
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonResults/ComparisonResults.tsx:32
 msgid "Ty"
 msgstr "You"
 
@@ -1745,10 +1758,19 @@ msgstr "You agree on {score}%"
 msgid "Zgłaszamy wniosek formalny"
 msgstr "Raising a point of order"
 
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonResults/PairMatrix/PairMatrix.tsx:59
+msgid "Zgoda"
+msgstr "Agreement"
+
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/ComparisonSummary.tsx:37
 #: src/constants/comparison.ts:10
 msgid "Zgodność"
 msgstr "Agreement"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonResults/PairMatrix/PairMatrix.tsx:21
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonResults/PairMatrix/PairMatrix.tsx:21
+msgid "Zgodność par"
+msgstr "Agreement of pairs"
 
 #. placeholder {0}: other.name
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryNames/SummaryNames.tsx:43

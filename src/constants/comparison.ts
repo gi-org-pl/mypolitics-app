@@ -53,3 +53,27 @@ export const COMPARISON_LETTERS: readonly string[] = [
 // What separates the result identifiers in a comparison link. A dot is
 // never escaped in an address and is not part of an identifier.
 export const COMPARISON_LINK_SEPARATOR = ".";
+
+// The steps of the agreement of a pair, from a clear difference to a clear agreement, in
+// the order of the legend.
+export const AGREEMENT_LEVEL_ORDER: readonly AgreementLevel[] = [
+  AgreementLevel.StrongDifference,
+  AgreementLevel.Difference,
+  AgreementLevel.Even,
+  AgreementLevel.Agreement,
+  AgreementLevel.StrongAgreement,
+];
+
+// The tint of a pair by its step: the red and the green of the marks of the
+// question list, at two strengths, and the grey of an even pair. The green of
+// the design has no token in the palette: the closest one is used. A pair
+// with no score has no tint.
+export const AGREEMENT_LEVEL_CLASS_NAMES: Record<AgreementLevel, string> = {
+  [AgreementLevel.StrongDifference]: "bg-gi-red/50",
+  [AgreementLevel.Difference]: "bg-gi-red/25",
+  [AgreementLevel.Even]: "bg-gi-dark-ash",
+  [AgreementLevel.Agreement]: "bg-emerald-600/25",
+  [AgreementLevel.StrongAgreement]: "bg-emerald-600/50",
+};
+
+export const NO_AGREEMENT_LEVEL_CLASS_NAME = "bg-white";
