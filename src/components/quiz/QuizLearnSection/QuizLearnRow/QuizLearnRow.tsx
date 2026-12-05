@@ -2,9 +2,9 @@ import { useLearnRowCopy } from "../utils/useLearnRowCopy";
 import type { QuizLearnRowProps } from "./QuizLearnRow.types";
 import { QuizLearnRowIllustration } from "./QuizLearnRowIllustration/QuizLearnRowIllustration";
 
-// One row of the section: the illustration (540 px wide from the tablet up,
-// full width on a phone, first) beside its sentence and a line of
-// explanation. Rows alternate their sides from the tablet up.
+// One row of the section: the illustration (540 px wide at most, first)
+// beside its sentence and a line of explanation from the desktop width up,
+// where both fit; stacked below it. Rows alternate their sides on desktop.
 export const QuizLearnRow = ({
   kind,
   isReversed,
@@ -18,9 +18,9 @@ export const QuizLearnRow = ({
 
   return (
     <div
-      className={`flex flex-col items-center gap-6 md:gap-20 ${isReversed ? "md:flex-row-reverse" : "md:flex-row"}`}
+      className={`flex flex-col items-center gap-6 lg:gap-20 ${isReversed ? "lg:flex-row-reverse" : "lg:flex-row"}`}
     >
-      <div className="w-full min-w-0 shrink-0 md:w-135">
+      <div className="w-full min-w-0 max-w-135 shrink-0 lg:w-135">
         <QuizLearnRowIllustration
           kind={kind}
           survey={survey}

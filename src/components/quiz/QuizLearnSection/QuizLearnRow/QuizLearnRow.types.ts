@@ -5,7 +5,7 @@ import type { QuizLearnRowKind } from "../QuizLearnSection.types";
 
 export interface QuizLearnRowProps {
   kind: QuizLearnRowKind;
-  isReversed: boolean; // the illustration on the right from the tablet up
+  isReversed: boolean; // the illustration on the right on desktop
   survey: Survey;
   example: QuizExample;
 }
