@@ -57,6 +57,9 @@ export const createLocalDraftStore = (
       : new BroadcastChannel(DRAFT_STORE_CHANNEL);
   let database: Promise<IDBPDatabase<DraftDatabase>> | undefined;
 
+  // The database is opened once and shared. An open that fails - a blocked
+  // upgrade, private mode, a full disk - is not kept: the next call tries
+  // again, so a passing failure does not last until the page is reloaded.
   const open = () => {
     database ??= openDB<DraftDatabase>(dbName, DRAFT_STORE_DB_VERSION, {
       upgrade(db) {
@@ -66,6 +69,9 @@ export const createLocalDraftStore = (
           "draftId",
         );
       },
+    }).catch((error: unknown) => {
+      database = undefined;
+      throw error;
     });
 
     return database;
@@ -166,13 +172,17 @@ export const createLocalDraftStore = (
     },
 
     load: async (id) => {
-      const stored = await (await open()).get("drafts", id);
+      try {
+        const stored = await (await open()).get("drafts", id);
 
-      if (!stored) return { ok: false, error: "not-found" };
+        if (!stored) return { ok: false, error: "not-found" };
 
-      const draft = readDraft(stored.document);
+        const draft = readDraft(stored.document);
 
-      return draft ? { ok: true, draft } : { ok: false, error: "unreadable" };
+        return draft ? { ok: true, draft } : { ok: false, error: "unreadable" };
+      } catch {
+        return { ok: false, error: "storage" };
+      }
     },
 
     create: async (draft) => {
