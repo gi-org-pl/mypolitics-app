@@ -1,23 +1,21 @@
 /* The fonts are served by the app itself, not by Google Fonts: no request
    leaves the site on pages where people answer political questions, and the
    font files are found with the stylesheet instead of three round trips
-   later. Only the weights the design uses. Each weight comes in subsets with
-   their `unicode-range`, and the browser downloads only the subsets whose
+   later. Roboto is the variable font: one file per subset holds every
+   weight (owner, 2026-12-05), as Google served it; Poppins has no variable
+   version, so only its two weights in use. Every file covers a subset by
+   its `unicode-range`, and the browser downloads only the subsets whose
    letters a page uses: Latin, and Latin Extended for the Polish letters.
    Every face shows the fallback font until it arrives
    (`font-display: swap`). */
-@import "@fontsource/roboto/300.css";
-@import "@fontsource/roboto/400.css";
-@import "@fontsource/roboto/500.css";
-@import "@fontsource/roboto/600.css";
-@import "@fontsource/roboto/700.css";
-@import "@fontsource/roboto/900.css";
+@import "@fontsource-variable/roboto/wght.css";
 @import "@fontsource/poppins/400.css";
 @import "@fontsource/poppins/700.css";
 @import "@gi-org-pl/athena/athena.css";
 
 :root {
-  --font-family: "Roboto", ui-sans-serif, system-ui, sans-serif;
+  --font-family:
+    "Roboto Variable", "Roboto", ui-sans-serif, system-ui, sans-serif;
   --font-family-poppins: "Poppins", ui-sans-serif, system-ui, sans-serif;
 }
 
