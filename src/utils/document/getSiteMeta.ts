@@ -13,11 +13,10 @@ import { toShareImageMeta } from "./toShareImageMeta";
 // allow.
 //
 // They are also the whole head of the empty shell of the app, the HTML the
-// host serves for every address without a page of its own - mostly results,
-// whose address is a key to a person's views. So by default a page is
-// described as a result and is not to be indexed (`getShellMeta`); a page
-// that may be indexed says so in its own `meta` (`toPageMeta`). A route that
-// forgets its `meta` therefore stays out of search engines.
+// host serves for every address without a page of its own - mostly results.
+// So by default a page is described as a result (`getShellMeta`), which may
+// be indexed; a page that may not (sign-in, not found) says so in its own
+// `meta` (`toPageMeta`).
 export const getSiteMeta = (): MetaDescriptor[] => [
   ...getShellMeta(),
   { property: "og:type", content: "website" },

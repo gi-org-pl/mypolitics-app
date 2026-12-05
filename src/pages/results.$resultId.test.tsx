@@ -130,11 +130,14 @@ describe("<ResultsPage />", () => {
 
   describe("meta", () => {
     const tags = meta({
+      params: { resultId: "abc123" },
       matches: [{ meta: getSiteMeta() }, { meta: [] }],
     } as unknown as Parameters<typeof meta>[0]);
 
-    it("asks search engines not to index the address", () => {
-      expect(tags).toContainEqual({ name: "robots", content: "noindex" });
+    it("lets search engines index the result (owner, 2026-12-05)", () => {
+      expect(
+        tags.filter((tag) => "name" in tag && tag.name === "robots"),
+      ).toEqual([{ name: "robots", content: "index, follow" }]);
     });
 
     it("names the quiz, not the result, in the title and the preview", () => {
@@ -147,11 +150,18 @@ describe("<ResultsPage />", () => {
       expect(tags.filter((tag) => "title" in tag)).toHaveLength(1);
     });
 
-    it("gives the address of the result no canonical link", () => {
-      expect(tags.some((tag) => "rel" in tag)).toBe(false);
-      expect(
-        tags.some((tag) => "property" in tag && tag.property === "og:url"),
-      ).toBe(false);
+    it("gives the address of the result as its one canonical address", () => {
+      expect(tags.filter((tag) => "rel" in tag)).toEqual([
+        {
+          tagName: "link",
+          rel: "canonical",
+          href: "https://mypolitics.pl/results/abc123",
+        },
+      ]);
+      expect(tags).toContainEqual({
+        property: "og:url",
+        content: "https://mypolitics.pl/results/abc123",
+      });
     });
   });
 });

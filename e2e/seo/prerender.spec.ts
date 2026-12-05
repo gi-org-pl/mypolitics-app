@@ -105,8 +105,8 @@ test.describe("Feature: Pages served as HTML to crawlers", () => {
       html = await response.text();
     });
 
-    await test.step("Then the HTML asks not to be indexed and names the quiz, not a result", async () => {
-      expect(html).toMatch(/name="robots" content="noindex/);
+    await test.step("Then the HTML may be indexed and names the quiz, not a result", async () => {
+      expect(html).toContain('name="robots" content="index, follow"');
       expect(html).toContain("<title>Mój wynik w quizie myPolitics</title>");
       expect(html).not.toContain('rel="canonical"');
     });
