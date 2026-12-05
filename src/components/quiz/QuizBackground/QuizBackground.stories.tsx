@@ -34,7 +34,7 @@ const Band = (
   const textColor = props.mode === "dark" ? "text-white" : "text-gi-primary";
 
   return (
-    <section className="relative flex min-h-80 w-full items-center overflow-hidden md:min-h-100">
+    <section className="relative flex min-h-80 w-full flex-col justify-center overflow-hidden md:min-h-100">
       <QuizBackground {...props} textRef={textRef} />
       <div className="relative mx-auto box-content max-w-300 px-4 md:px-8">
         <h2
