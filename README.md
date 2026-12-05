@@ -152,6 +152,7 @@ After the build, `buildEnd` in `react-router.config.ts` writes `build/client/rob
 
 - **When** - on every push to `main`. To publish something else, start the workflow by hand from the Actions tab on `main` and give it a branch, a tag or a commit in the `ref` field: the dev site then shows that code until the next deployment.
 - **What** - the static build of `yarn build`, with a copy of the entry page as `404.html`, so an address the build has no file for (a quiz, a result) opens the app.
+- **Storybook** - the same deployment carries the component library at <https://dev.mypolitics.pl/storybook/>. The workflow builds it with `yarn storybook:build --quiet --output-dir build/client/storybook` after the app build and before the artifact is uploaded. It is covered by the same `robots.txt`, and its pages carry a `noindex` meta.
 - **Where it points** - the build takes its addresses from repository variables (Settings, Secrets and variables, Actions, Variables): `DEV_API_URL`, `DEV_RESULTS_EMAIL_URL` and `DEV_ANSWER_COUNTS_URL` become `VITE_API_URL`, `VITE_RESULTS_EMAIL_URL` and `VITE_ANSWER_COUNTS_URL`. Unset, each has the default of the [table above](#environment-variables). `VITE_NOINDEX` is set by the workflow itself, not by a variable, and `VITE_SITE_URL` is `https://dev.mypolitics.pl` unless the variable `DEV_SITE_URL` names another address.
 - **One site** - Pages has one site per repository, built for the root of a domain. There is no preview per pull request, and the app does not work under `gi-org-pl.github.io/mypolitics-app/`.
 
