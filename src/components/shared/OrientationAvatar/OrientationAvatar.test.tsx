@@ -2,7 +2,7 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { RankedRow } from "@/components/results/RankedRow/RankedRow";
 import { OrientationChip } from "@/components/shared/OrientationChip/OrientationChip";
-import { SurveyCheckpointOptionsRow } from "@/components/survey/SurveyCheckpointOptions/SurveyCheckpointOptionsRow/SurveyCheckpointOptionsRow";
+import { SurveyCheckpointOptions } from "@/components/survey/SurveyCheckpointOptions/SurveyCheckpointOptions";
 import { GLYPH_ADDRESS, PORTRAIT_ADDRESS } from "@/constants/image.fixtures";
 import { AVATAR_IDENTITIES } from "@/utils/avatar/config/avatarIdentities.fixtures";
 import { createSampleQuiz } from "@/utils/quiz-draft/sampleQuiz.fixtures";
@@ -155,7 +155,11 @@ describe("OrientationAvatarAdoption", () => {
     unmountRow();
 
     const { unmount: unmountCheckpoint } = render(
-      <SurveyCheckpointOptionsRow orientation={first} onSelect={vi.fn()} />,
+      <SurveyCheckpointOptions
+        label="Kto jest Ci najbliższy?"
+        options={[first]}
+        onSelect={vi.fn()}
+      />,
     );
 
     expect(screen.getByTestId("avatar-renderer")).toBeTruthy();
