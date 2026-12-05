@@ -929,9 +929,12 @@ test.describe("Feature: Results", () => {
   test("Scenario: A user opens a result while the result sections of its quiz cannot be read", async ({
     page,
   }) => {
-    await mockResultsApi(page, { areSectionsReachable: false });
+    await mockResultsApi(page, {
+      sections: resultSectionsWithApiOnlyModuleFixture,
+      areSectionsReachable: false,
+    });
 
-    await test.step("Given a calculated result whose quiz has no list of modules in the app, and sections that get no reply", async () => {
+    await test.step("Given a calculated result whose result sections get no reply", async () => {
       // The request for the sections is aborted by the mock.
     });
 
@@ -939,12 +942,11 @@ test.describe("Feature: Results", () => {
       await openPage(page, RESULT_PATH);
     });
 
-    await test.step("Then the result is shown without its modules, and no error", async () => {
+    await test.step("Then the result is shown without the modules of the sections, and no error", async () => {
       await expect(
         page.getByRole("main").getByText(RESULT_QUIZ_NAME, { exact: true }),
       ).toBeVisible();
-      await expect(getModule(page, "Partie")).toHaveCount(0);
-      await expect(getModule(page, "Ideologie")).toHaveCount(0);
+      await expect(getModule(page, API_ONLY_MODULE_TITLE)).toHaveCount(0);
       await expect(page.getByRole("alert")).toHaveCount(0);
     });
   });
