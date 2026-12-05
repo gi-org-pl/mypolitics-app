@@ -98,4 +98,20 @@ describe("getAnswerKind()", () => {
       expect(getKind("Zdecydowanie przeciw", "other")).toBe("custom");
     });
   });
+  describe("given an answer that names its step, as a draft's answer does", () => {
+    it("uses that step whatever the text and the answer type say", () => {
+      expect(
+        getAnswerKind(
+          { id: "q", text: "", answerType: "one-of-many", possibleAnswers: [] },
+          {
+            id: "a",
+            text: "Zdecydowanie się zgadzam",
+            weight: 2,
+            orientationIds: [],
+            step: "strongly-agree",
+          },
+        ),
+      ).toBe("strongly-agree");
+    });
+  });
 });

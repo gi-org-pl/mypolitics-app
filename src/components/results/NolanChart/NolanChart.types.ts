@@ -1,3 +1,4 @@
+import type { CompassMapPoint } from "@/components/shared/CompassMap/CompassMap.types";
 import type { Orientation } from "@/types/orientation";
 import type {
   NolanAxisValues,
@@ -62,6 +63,7 @@ export interface NolanChartProps {
   quadrants: NolanQuadrants;
   centreName?: string;
   comparison?: NolanComparison;
+  region?: CompassMapPoint[] | null; // the uncertainty region of the taker's position (getCompassRegion); absent or null = the standard halo
   onStatsClick?: () => void;
   onInfoClick?: () => void;
 }
