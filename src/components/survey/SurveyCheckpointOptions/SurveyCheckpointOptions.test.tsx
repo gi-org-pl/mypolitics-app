@@ -234,4 +234,42 @@ describe("<SurveyCheckpointOptions />", () => {
       expect(row).not.toBeDisabled();
     }
   });
+
+  describe("when a digit is pressed", () => {
+    it("chooses the row with that number, as a press does", () => {
+      const onSelect = vi.fn();
+
+      render(
+        <SurveyCheckpointOptions
+          label={LABEL}
+          options={[interventionism, freeMarket]}
+          onSelect={onSelect}
+        />,
+      );
+
+      fireEvent.keyDown(window, { code: "Digit2", key: "2" });
+
+      expect(onSelect).toHaveBeenCalledExactlyOnceWith(freeMarket);
+    });
+  });
+
+  describe("while Ctrl is held", () => {
+    it("shows the number of every row, in order", () => {
+      render(
+        <SurveyCheckpointOptions
+          label={LABEL}
+          options={[interventionism, freeMarket]}
+          onSelect={vi.fn()}
+        />,
+      );
+
+      fireEvent.keyDown(window, { key: "Control", code: "ControlLeft" });
+
+      expect(
+        screen
+          .getAllByTestId("survey-answer-shortcut")
+          .map((badge) => badge.textContent),
+      ).toEqual(["1", "2"]);
+    });
+  });
 });

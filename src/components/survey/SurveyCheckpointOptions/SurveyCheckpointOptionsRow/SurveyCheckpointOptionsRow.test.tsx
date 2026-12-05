@@ -253,4 +253,50 @@ describe("<SurveyCheckpointOptionsRow />", () => {
       expect(onSelect).toHaveBeenLastCalledWith(freeMarket);
     });
   });
+
+  describe("given a shortcut", () => {
+    it("tells assistive technology its digit, and shows it only while asked to", () => {
+      const { rerender } = render(
+        <SurveyCheckpointOptionsRow
+          orientation={freeMarket}
+          shortcut={1}
+          onSelect={vi.fn()}
+        />,
+      );
+
+      expect(getRow()).toHaveAttribute("aria-keyshortcuts", "1");
+      expect(
+        screen.queryByTestId("survey-answer-shortcut"),
+      ).not.toBeInTheDocument();
+
+      rerender(
+        <SurveyCheckpointOptionsRow
+          orientation={freeMarket}
+          shortcut={1}
+          isShortcutShown
+          onSelect={vi.fn()}
+        />,
+      );
+
+      expect(screen.getByTestId("survey-answer-shortcut")).toHaveTextContent(
+        "1",
+      );
+      expect(getRow()).toHaveAccessibleName("Wolny rynek");
+    });
+
+    it("has no shortcut when it is given none", () => {
+      render(
+        <SurveyCheckpointOptionsRow
+          orientation={freeMarket}
+          isShortcutShown
+          onSelect={vi.fn()}
+        />,
+      );
+
+      expect(getRow()).not.toHaveAttribute("aria-keyshortcuts");
+      expect(
+        screen.queryByTestId("survey-answer-shortcut"),
+      ).not.toBeInTheDocument();
+    });
+  });
 });

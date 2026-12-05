@@ -12,4 +12,6 @@ export interface SurveyAnswerProps {
   onClick?: () => void;
   isDisabled?: boolean;
   isSelected?: boolean;
+  shortcut?: number; // the digit that chooses it. Absent = none
+  isShortcutShown?: boolean; // show the digit at its end (Ctrl or Meta held)
 }

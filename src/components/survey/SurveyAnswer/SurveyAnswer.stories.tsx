@@ -88,3 +88,13 @@ export const LongTitle: Story = {
       "Bardzo długa odpowiedź, która nie mieści się w jednej linii wąskiego ekranu i dlatego zawija się do kolejnych",
   },
 };
+
+// Ctrl or Meta held: the answer shows the digit that chooses it.
+export const WithShortcutShown: Story = {
+  args: {
+    type: "agree",
+    title: "Częściowo za",
+    shortcut: 2,
+    isShortcutShown: true,
+  },
+};

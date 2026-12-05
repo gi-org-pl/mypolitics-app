@@ -511,4 +511,36 @@ describe("<SurveyAnswer />", () => {
       expect(onClick).toHaveBeenCalledTimes(2);
     });
   });
+
+  describe("given a shortcut", () => {
+    it("tells assistive technology its digit, and shows it only while asked to", () => {
+      const { rerender } = render(
+        <SurveyAnswer title="Test" type="agree" shortcut={2} />,
+      );
+
+      expect(getButton()).toHaveAttribute("aria-keyshortcuts", "2");
+      expect(
+        screen.queryByTestId("survey-answer-shortcut"),
+      ).not.toBeInTheDocument();
+      expect(getButton()).toHaveAccessibleName("Test");
+
+      rerender(
+        <SurveyAnswer title="Test" type="agree" shortcut={2} isShortcutShown />,
+      );
+
+      expect(screen.getByTestId("survey-answer-shortcut")).toHaveTextContent(
+        "2",
+      );
+      expect(getButton()).toHaveAccessibleName("Test");
+    });
+
+    it("has no shortcut and no number when it is given none", () => {
+      render(<SurveyAnswer title="Test" type="agree" isShortcutShown />);
+
+      expect(getButton()).not.toHaveAttribute("aria-keyshortcuts");
+      expect(
+        screen.queryByTestId("survey-answer-shortcut"),
+      ).not.toBeInTheDocument();
+    });
+  });
 });
