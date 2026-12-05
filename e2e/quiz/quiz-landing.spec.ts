@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 import { openPage } from "../layout/openPage";
+import { resultSurveyFixture } from "../results/result.fixture";
 import { mockSurveyApi } from "../survey/mockSurveyApi";
 import { QUIZ_NAME } from "../survey/survey.fixture";
 
@@ -88,5 +89,58 @@ test.describe("Feature: The landing page of a quiz", () => {
         await expect(page).toHaveURL(path);
       });
     }
+  });
+
+  test("Scenario: A visitor switches between the example results", async ({
+    page,
+  }) => {
+    const examples = page.getByRole("group", { name: "Przykładowe wyniki" });
+
+    await test.step("Given the landing page of an identity quiz", async () => {
+      await mockSurveyApi(page, resultSurveyFixture);
+      await openPage(page, LANDING_PATH);
+    });
+
+    await test.step("Then three example chips stand under the heading, the first one chosen, with its result", async () => {
+      await expect(
+        page.getByRole("heading", {
+          level: 2,
+          name: "Tak może wyglądać Twój wynik",
+        }),
+      ).toBeVisible();
+      await expect(examples.getByRole("button")).toHaveText([
+        "Narodowy konserwatysta",
+        "Zielony postępowiec",
+        "Pragmatyczny centrysta",
+      ]);
+      await expect(examples.getByRole("button").first()).toHaveAttribute(
+        "aria-pressed",
+        "true",
+      );
+      await expect(
+        page.getByRole("heading", {
+          level: 1,
+          name: "Narodowy konserwatysta",
+        }),
+      ).toBeVisible();
+      await expect(page.getByText("Przykładowy wynik 1 z 3")).toBeVisible();
+    });
+
+    await test.step("When they choose the third example", async () => {
+      await examples
+        .getByRole("button", { name: "Pragmatyczny centrysta" })
+        .click();
+    });
+
+    await test.step("Then its result is shown in place, without leaving the page", async () => {
+      await expect(
+        page.getByRole("heading", {
+          level: 1,
+          name: "Pragmatyczny centrysta",
+        }),
+      ).toBeVisible();
+      await expect(page.getByText("Przykładowy wynik 3 z 3")).toBeVisible();
+      await expect(page).toHaveURL(LANDING_PATH);
+    });
   });
 });

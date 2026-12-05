@@ -1159,6 +1159,10 @@ msgstr "Primary"
 msgid "Pogrubienie"
 msgstr "Bold"
 
+#: src/components/quiz/QuizExampleResults/QuizExamplePoster/QuizExamplePosterFold/QuizExamplePosterFold.tsx:25
+msgid "Pokaż cały wynik"
+msgstr "Show the whole result"
+
 #: src/components/results/MultiAxisChart/GroupListItem/GroupListItem.tsx:51
 msgid "Pokaż grupę"
 msgstr "Show group"
@@ -1179,6 +1183,7 @@ msgstr "Show category: {name}"
 msgid "Pokaż krótki opis"
 msgstr "Show the short description"
 
+#: src/components/quiz/QuizExampleResults/QuizExamplePoster/QuizExamplePosterFold/QuizExamplePosterFold.tsx:25
 #: src/components/results/HorizontalBarChart/HorizontalBarChartFlatList/HorizontalBarChartFlatList.tsx:33
 msgid "Pokaż mniej"
 msgstr "Show less"
@@ -1327,6 +1332,20 @@ msgstr "Counting once more"
 #: src/components/results/ModuleIllustration/DoubleAxisIllustration/DoubleAxisIllustration.tsx:50
 msgid "Przesuń wynik między biegunami"
 msgstr "Move the score between the poles"
+
+#. placeholder {0}: index + 1
+
+#: src/components/quiz/QuizExampleResults/QuizExampleChips/QuizExampleChips.tsx:52
+msgid "Przykład {number}"
+msgstr "Example {number}"
+
+#: src/components/quiz/QuizExampleResults/QuizExampleChips/QuizExampleChips.tsx:33
+msgid "Przykładowe wyniki"
+msgstr "Example results"
+
+#: src/components/quiz/QuizExampleResults/QuizExampleResults.tsx:66
+msgid "Przykładowy wynik {number} z {count}"
+msgstr "Example result {number} of {count}"
 
 #: src/constants/checkpoint.ts:552
 msgctxt "checkpoint-position-puzzle-miss"
@@ -1565,6 +1584,10 @@ msgstr "Search by name"
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts:15
 msgid "Szukamy Twojej ćwiartki"
 msgstr "Looking for your quadrant"
+
+#: src/components/quiz/QuizExampleResults/QuizExampleResults.tsx:51
+msgid "Tak może wyglądać Twój wynik"
+msgstr "This is what your result can look like"
 
 #: src/components/account/AccountSetupForm/AccountSetupForm.tsx:60
 msgid "Tak podpiszemy Twoje quizy. Nazwę zmienisz później w ustawieniach konta."

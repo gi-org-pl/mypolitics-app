@@ -1,0 +1,101 @@
+import { describe, expect, it } from "vitest";
+
+import { identityResultQuiz } from "@/utils/result-modules/identityQuizResult.fixtures";
+import { resolveHeader } from "@/utils/result-modules/leader/resolveHeader";
+import { resolveModules } from "@/utils/result-modules/resolveModules";
+import {
+  moduleQuiz,
+  moduleQuizResult,
+} from "@/utils/result-modules/resolveResult.fixtures";
+import { createResultModule } from "@/utils/vitest/results/createResultModule";
+
+import { createExampleAnswers } from "./createExampleAnswers";
+import { getExampleResult } from "./getExampleResult";
+import { getLeadingOrientation } from "./getLeadingOrientation";
+
+// A ranking of three ideologies, and the same ranking grouped by category.
+const RANKING = createResultModule("ranking", "horizontal_bar", {
+  orientationIds: ["liberal", "socialist", "green"],
+  values: { title: "Ranking" },
+});
+const RANKING_BY_CATEGORY = createResultModule(
+  "by-category",
+  "horizontal_bar",
+  {
+    orientationIds: ["liberal", "socialist", "green"],
+    values: { title: "Ranking", groupBy: "category" },
+  },
+);
+
+describe("getLeadingOrientation()", () => {
+  describe("given a quiz with a header", () => {
+    it("returns the orientation the header names", () => {
+      const result = getExampleResult(
+        identityResultQuiz,
+        createExampleAnswers(identityResultQuiz, "mypolitics", 0),
+      );
+
+      expect(getLeadingOrientation(identityResultQuiz, result)).toEqual(
+        resolveHeader({ survey: identityResultQuiz, result })?.orientation,
+      );
+      expect(getLeadingOrientation(identityResultQuiz, result)?.type).toBe(
+        "identity",
+      );
+    });
+  });
+
+  describe("given a quiz with only a ranking", () => {
+    it("returns the top of the first ranking", () => {
+      const survey = { ...moduleQuiz, resultModules: [RANKING] };
+      const [ranking] = resolveModules({ survey, result: moduleQuizResult });
+
+      expect(ranking.type).toBe("horizontal_bar");
+      expect(getLeadingOrientation(survey, moduleQuizResult)).toEqual(
+        "entries" in ranking ? ranking.entries[0].orientation : undefined,
+      );
+    });
+  });
+
+  describe("given a quiz whose first ranking groups by category", () => {
+    it("returns the top of its first category", () => {
+      const survey = { ...moduleQuiz, resultModules: [RANKING_BY_CATEGORY] };
+      const [ranking] = resolveModules({ survey, result: moduleQuizResult });
+
+      expect(ranking !== undefined && "categories" in ranking).toBe(true);
+      expect(getLeadingOrientation(survey, moduleQuizResult)).toEqual(
+        ranking !== undefined && "categories" in ranking
+          ? ranking.categories[0]?.entries[0]?.orientation
+          : undefined,
+      );
+    });
+  });
+
+  describe("given a quiz with identities and no header", () => {
+    it("returns the top identity", () => {
+      const survey = {
+        ...moduleQuiz,
+        resultModules: moduleQuiz.resultModules.filter(
+          ({ type }) => type === "archetype",
+        ),
+      };
+      const [archetype] = resolveModules({ survey, result: moduleQuizResult });
+
+      expect(getLeadingOrientation(survey, moduleQuizResult)).toEqual(
+        archetype.type === "archetype"
+          ? archetype.entries[0].orientation
+          : undefined,
+      );
+    });
+  });
+
+  describe("given a quiz whose modules name no orientation", () => {
+    it("returns nothing", () => {
+      const survey = {
+        ...moduleQuiz,
+        resultModules: [createResultModule("traits", "traits")],
+      };
+
+      expect(getLeadingOrientation(survey, moduleQuizResult)).toBeUndefined();
+    });
+  });
+});
