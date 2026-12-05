@@ -33,9 +33,17 @@ msgctxt "checkpoint-new-trait"
 msgid "Nowość w kolekcji"
 msgstr "Nowość w kolekcji"
 
+#: src/components/editor/EditorDraftPage/EditorDraftMissing/EditorDraftMissing.tsx
+msgid "Nie ma takiego szkicu"
+msgstr "Nie ma takiego szkicu"
+
 #: src/components/shared/Error404/Error404.tsx
 msgid "To jest błąd 404 <0>na miarę naszych możliwości</0>!"
 msgstr "To jest błąd 404 <0>na miarę naszych możliwości</0>!"
+
+#: src/components/editor/EditorDraftPage/EditorDraftMissing/EditorDraftMissing.tsx
+msgid "Moje quizy"
+msgstr "Moje quizy"
 
 #: src/components/editor/ConfirmDeleteModal/ConfirmDeleteModal.tsx
 msgid "Usunie się też z:"
@@ -252,6 +260,10 @@ msgctxt "checkpoint-axis-puzzle-hit"
 msgid "Trafione!"
 msgstr "Trafione!"
 
+#: src/components/editor/EditorDraftPage/EditorDraftMissing/EditorDraftMissing.tsx
+msgid "Tego szkicu nie da się otworzyć"
+msgstr "Tego szkicu nie da się otworzyć"
+
 #: src/components/results/NolanChart/ContributionsDialog/utils/useArrowMoves.ts
 msgid "wyraźnie"
 msgstr "wyraźnie"
@@ -299,6 +311,10 @@ msgstr "Szkic jest zapisany tylko w tej przeglądarce. Żeby go przenieść albo
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonViews.tsx
 msgid "Widok porównania"
 msgstr "Widok porównania"
+
+#: src/components/editor/EditorDraftPage/EditorDraftSkeleton/EditorDraftSkeleton.tsx
+msgid "Wczytywanie szkicu…"
+msgstr "Wczytywanie szkicu…"
 
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-stats-against"
@@ -970,6 +986,10 @@ msgstr "Styl"
 #: src/components/results/MultiAxisChart/OpenGroup/OpenGroup.tsx
 msgid "Wróć do grup"
 msgstr "Wróć do grup"
+
+#: src/components/editor/EditorDraftPage/EditorDraftMissing/EditorDraftMissing.tsx
+msgid "Szkice są zapisane w przeglądarce, w której powstały. Ten mógł zostać usunięty albo powstać w innej przeglądarce."
+msgstr "Szkice są zapisane w przeglądarce, w której powstały. Ten mógł zostać usunięty albo powstać w innej przeglądarce."
 
 #. The provider's name after a preposition
 #: src/constants/auth.ts
@@ -2729,6 +2749,10 @@ msgstr "Wartość"
 #: src/components/account/SignInPanel/SignInPanel.tsx
 msgid "Czekamy na {inflectedName}…"
 msgstr "Czekamy na {inflectedName}…"
+
+#: src/components/editor/EditorDraftPage/EditorDraftMissing/EditorDraftMissing.tsx
+msgid "Zapisała go nowsza wersja aplikacji albo zapis jest uszkodzony."
+msgstr "Zapisała go nowsza wersja aplikacji albo zapis jest uszkodzony."
 
 #: src/components/editor/RichTextField/RichTextToolbar/RichTextLinkForm/RichTextLinkForm.tsx
 #: src/components/editor/RichTextField/RichTextToolbar/RichTextToolbar.tsx
