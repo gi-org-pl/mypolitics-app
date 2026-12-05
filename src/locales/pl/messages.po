@@ -41,6 +41,17 @@ msgstr "„{start}” i „{end}”: wynik ukryty"
 msgid "„{start}” i „{end}”: wyższy wynik po stronie „{leading}”"
 msgstr "„{start}” i „{end}”: wyższy wynik po stronie „{leading}”"
 
+#. placeholder {0}: labelOf(active)
+#. placeholder {1}: labelOf(over)
+#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:23
+msgid "{0} nad: {1}."
+msgstr "{0} nad: {1}."
+
+#. placeholder {0}: labelOf(active)
+#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:24
+msgid "{0} poza miejscem upuszczenia."
+msgstr "{0} poza miejscem upuszczenia."
+
 #: src/components/survey/SurveyCategorySelect/SurveyCategorySelectPrompt/SurveyCategorySelectPrompt.tsx:15
 msgid "{count, plural, one {Wybierz # najważniejszy dla Ciebie temat.} few {Wybierz # najważniejsze dla Ciebie tematy.} many {Wybierz # najważniejszych dla Ciebie tematów.} other {Wybierz # najważniejszych dla Ciebie tematów.}}"
 msgstr "{count, plural, one {Wybierz # najważniejszy dla Ciebie temat.} few {Wybierz # najważniejsze dla Ciebie tematy.} many {Wybierz # najważniejszych dla Ciebie tematów.} other {Wybierz # najważniejszych dla Ciebie tematów.}}"
@@ -112,7 +123,7 @@ msgstr "{value}% pewności"
 msgid "{xAxis}: {x}, {yAxis}: {y}"
 msgstr "{xAxis}: {x}, {yAxis}: {y}"
 
-#: src/components/shared/Footer/FooterLeft/FooterLeft.tsx:15
+#: src/components/shared/Footer/FooterLeft/FooterLeft.tsx:17
 msgid "© {currentYear}"
 msgstr "© {currentYear}"
 
@@ -254,6 +265,10 @@ msgctxt "checkpoint-new-trait"
 msgid "A to niespodzianka!"
 msgstr "A to niespodzianka!"
 
+#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:17
+msgid "Aby podnieść, naciśnij spację albo Enter. Strzałki przesuwają, spacja albo Enter upuszcza, Escape anuluje."
+msgstr "Aby podnieść, naciśnij spację albo Enter. Strzałki przesuwają, spacja albo Enter upuszcza, Escape anuluje."
+
 #: src/components/account/SignInPanel/SignInPanel.tsx:51
 msgid "Adres {email} należy do konta założonego przez {ownerName}. Zaloguj się przez {ownerName}, a {addedName} dodamy jako drugi sposób logowania."
 msgstr "Adres {email} należy do konta założonego przez {ownerName}. Zaloguj się przez {ownerName}, a {addedName} dodamy jako drugi sposób logowania."
@@ -261,6 +276,10 @@ msgstr "Adres {email} należy do konta założonego przez {ownerName}. Zaloguj s
 #: src/components/survey/SurveyEmailCapture/SurveyEmailCaptureField/SurveyEmailCaptureField.tsx:50
 msgid "Adres e-mail"
 msgstr "Adres e-mail"
+
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextLinkForm/RichTextLinkForm.tsx:28
+msgid "Adres linku"
+msgstr "Adres linku"
 
 #: src/components/account/AccountSetupForm/AccountSetupFormConsents/AccountSetupFormConsents.tsx:58
 msgid "Akceptuję"
@@ -274,6 +293,11 @@ msgstr "albo przeciągnij tutaj"
 msgid "Algorytm jest jawny"
 msgstr "Algorytm jest jawny"
 
+#. placeholder {0}: labelOf(active)
+#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:30
+msgid "Anulowano przeciąganie: {0}."
+msgstr "Anulowano przeciąganie: {0}."
+
 #: src/components/account/AccountSetupForm/AccountSetupForm.tsx:132
 #: src/components/editor/ConfirmDeleteModal/ConfirmDeleteModal.tsx:48
 msgid "Anuluj"
@@ -286,6 +310,10 @@ msgstr "Archetyp"
 #: src/constants/glossary.ts:24
 msgid "Awatar"
 msgstr "Awatar"
+
+#: src/components/survey/SurveyShortcutKey/SurveyShortcutKey.tsx:33
+msgid "Backspace"
+msgstr "Backspace"
 
 #: src/constants/checkpoint.ts:439
 msgctxt "checkpoint-axis-puzzle-hit"
@@ -346,7 +374,7 @@ msgstr "Cechy orientacji, do których uczestnikowi najbliżej, wypisane jako kr�
 msgid "Cechy: zdobyte świecą w swoim kolorze, pozostałe zostają szare."
 msgstr "Cechy: zdobyte świecą w swoim kolorze, pozostałe zostają szare."
 
-#: src/components/survey/SurveyCheckpoint/SurveyCheckpoint.tsx:69
+#: src/components/survey/SurveyCheckpoint/SurveyCheckpoint.tsx:70
 msgid "Checkpoint"
 msgstr "Checkpoint"
 
@@ -393,7 +421,7 @@ msgstr "Czy na pewno chcesz rozpocząć quiz od nowa? Twoje odpowiedzi nie zosta
 msgid "Czytamy programy partii"
 msgstr "Czytamy programy partii"
 
-#: src/components/survey/SurveyCheckpoint/SurveyCheckpoint.tsx:109
+#: src/components/survey/SurveyCheckpoint/SurveyCheckpoint.tsx:111
 msgid "Dalej"
 msgstr "Dalej"
 
@@ -503,7 +531,11 @@ msgstr "Facebooka"
 msgid "Filozoficzny"
 msgstr "Filozoficzny"
 
-#: src/components/shared/Footer/FooterLeft/FooterLeft.tsx:26
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextToolbar.tsx:25
+msgid "Formatowanie"
+msgstr "Formatowanie"
+
+#: src/components/shared/Footer/FooterLeft/FooterLeft.tsx:28
 msgid "Generacja Innowacja"
 msgstr "Generacja Innowacja"
 
@@ -561,7 +593,7 @@ msgstr "Identyfikator wyników znajomego"
 msgid "Idziemy dalej"
 msgstr "Idziemy dalej"
 
-#: src/components/shared/Error404/Error404.tsx:14
+#: src/components/shared/Error404/Error404.tsx:17
 msgid "Ilustracja misia — błąd 404"
 msgstr "Ilustracja misia — błąd 404"
 
@@ -748,6 +780,10 @@ msgctxt "checkpoint-position-puzzle-miss"
 msgid "Ktoś inny jest Tobie najbliższy. Kto? Teraz nie powiemy!"
 msgstr "Ktoś inny jest Tobie najbliższy. Kto? Teraz nie powiemy!"
 
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextToolbar.tsx:39
+msgid "Kursywa"
+msgstr "Kursywa"
+
 #: src/components/results/ModuleIllustration/NolanIllustration/NolanIllustration.constants.ts:43
 msgid "Lewa dolna ćwiartka"
 msgstr "Lewa dolna ćwiartka"
@@ -776,6 +812,15 @@ msgstr "Liczymy, ale się cieszymy"
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts:14
 msgid "Liczymy, nie oceniamy"
 msgstr "Liczymy, nie oceniamy"
+
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextLinkForm/RichTextLinkForm.tsx:19
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextToolbar.tsx:48
+msgid "Link"
+msgstr "Link"
+
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextToolbar.tsx:62
+msgid "Lista"
+msgstr "Lista"
 
 #: src/root.tsx:67
 #: src/root.tsx:70
@@ -853,11 +898,11 @@ msgstr "Mój identyfikator wyników"
 msgid "Możliwy wynik quizu, np. organizacja, idea, tożsamość albo miejsce. Uczestnik dowiaduje się, do których orientacji mu najbliżej."
 msgstr "Możliwy wynik quizu, np. organizacja, idea, tożsamość albo miejsce. Uczestnik dowiaduje się, do których orientacji mu najbliżej."
 
-#: src/components/shared/Error404/Error404.tsx:27
+#: src/components/shared/Error404/Error404.tsx:30
 msgid "My tym błędem otwieramy oczy niedowiarkom! Mówimy: to jest nasz błąd, przez nas zrobiony, i to nie jest nasze ostatnie słowo!"
 msgstr "My tym błędem otwieramy oczy niedowiarkom! Mówimy: to jest nasz błąd, przez nas zrobiony, i to nie jest nasze ostatnie słowo!"
 
-#: src/components/shared/Footer/FooterLeft/FooterLeft.tsx:18
+#: src/components/shared/Footer/FooterLeft/FooterLeft.tsx:20
 #: src/constants/home.ts:225
 msgid "myPolitics"
 msgstr "myPolitics"
@@ -1068,6 +1113,11 @@ msgstr "Obrazek orientacji na kole w jej kolorze: postać, sylwetka albo emblema
 msgid "Od ×1 do ×4: ile punktów daje odpowiedź. Wynik orientacji to suma punktów podzielona przez największą sumę, jaką ta orientacja może zdobyć w tym quizie."
 msgstr "Od ×1 do ×4: ile punktów daje odpowiedź. Wynik orientacji to suma punktów podzielona przez największą sumę, jaką ta orientacja może zdobyć w tym quizie."
 
+#. placeholder {0}: labelOf(active)
+#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:28
+msgid "Odłożono: {0}."
+msgstr "Odłożono: {0}."
+
 #: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts:52
 msgid "Odwiedź nasz kanał na YouTube"
 msgstr "Odwiedź nasz kanał na YouTube"
@@ -1220,9 +1270,18 @@ msgstr "Pod prąd"
 msgid "Podgląd wyników quizu myPolitics"
 msgstr "Podgląd wyników quizu myPolitics"
 
+#. placeholder {0}: labelOf(active)
+#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:20
+msgid "Podniesiono: {0}."
+msgstr "Podniesiono: {0}."
+
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts:28
 msgid "Podstawowe"
 msgstr "Podstawowe"
+
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextToolbar.tsx:30
+msgid "Pogrubienie"
+msgstr "Pogrubienie"
 
 #: src/constants/glossary.ts:96
 msgid "Pojedyncza oś"
@@ -1285,15 +1344,15 @@ msgstr "Polskie Lata 90."
 
 #: src/components/survey/SurveyEmailCapture/SurveyEmailCapture.tsx:65
 #: src/components/survey/SurveyPhaseActions/SurveyPhaseActions.tsx:48
-#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireQuestions/SurveyQuestionnaireAnswers/SurveyQuestionnaireAnswers.tsx:53
+#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireQuestions/SurveyQuestionnaireAnswers/SurveyQuestionnaireAnswers.tsx:55
 msgid "Pomiń"
 msgstr "Pomiń"
 
-#: src/components/survey/SurveyControls/SurveyControls.tsx:38
+#: src/components/survey/SurveyControls/SurveyControls.tsx:40
 msgid "Poprzednie pytanie"
 msgstr "Poprzednie pytanie"
 
-#: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialogActions/OrientationDetailsDialogActions.tsx:31
+#: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialogActions/OrientationDetailsDialogActions.tsx:32
 msgid "Porównaj"
 msgstr "Porównaj"
 
@@ -1380,6 +1439,11 @@ msgstr "Proszę, proszę"
 #: src/components/shared/Footer/FooterLegal/FooterLegal.constants.ts:7
 msgid "Prywatność"
 msgstr "Prywatność"
+
+#: src/components/editor/EditorSortableList/SortableItem/SortableItem.tsx:38
+#: src/utils/editor-dnd/useDragSource.ts:21
+msgid "Przeciągnij: {label}"
+msgstr "Przeciągnij: {label}"
 
 #: src/components/survey/SurveyCheckpointStats/utils/useStatsSliceNames.ts:11
 msgid "Przeciw"
@@ -1546,6 +1610,10 @@ msgstr "Słuchamy wywiadów w telewizji"
 msgid "Sondaże"
 msgstr "Sondaże"
 
+#: src/components/survey/SurveyShortcutKey/SurveyShortcutKey.tsx:32
+msgid "Spacja"
+msgstr "Spacja"
+
 #: src/components/legal/LegalDocument/LegalDocumentToc/LegalDocumentToc.tsx:25
 #: src/components/legal/LegalDocument/LegalDocumentToc/LegalDocumentToc.tsx:35
 #: src/components/legal/LegalDocument/LegalDocumentToc/LegalDocumentToc.tsx:47
@@ -1595,7 +1663,7 @@ msgstr "Statystyki"
 msgid "Statystyki: {name}"
 msgstr "Statystyki: {name}"
 
-#: src/components/shared/Error404/Error404.tsx:39
+#: src/components/shared/Error404/Error404.tsx:42
 #: src/components/shared/Header/Header.tsx:30
 msgid "Strona główna"
 msgstr "Strona główna"
@@ -1687,6 +1755,11 @@ msgstr "Ten quiz nie ma jeszcze widoku wyników"
 msgid "Ten wynik pochodzi z innego quizu."
 msgstr "Ten wynik pochodzi z innego quizu."
 
+#. placeholder {0}: i18n.number(value, { maximumFractionDigits: 2 })
+#: src/components/editor/CategoryImportance/CategoryImportance.tsx:45
+msgid "Teraz {0}×"
+msgstr "Teraz {0}×"
+
 #: src/constants/checkpoint.ts:151
 msgctxt "checkpoint-halfway"
 msgid "Teraz już z górki"
@@ -1708,7 +1781,7 @@ msgctxt "survey question: explanation trigger phrase"
 msgid "to"
 msgstr "to"
 
-#: src/components/shared/Error404/Error404.tsx:20
+#: src/components/shared/Error404/Error404.tsx:23
 msgid "To jest błąd 404 <0>na miarę naszych możliwości</0>!"
 msgstr "To jest błąd 404 <0>na miarę naszych możliwości</0>!"
 
@@ -1863,9 +1936,19 @@ msgstr "Ukryj osie"
 msgid "Ukryta postać jest blisko Ciebie"
 msgstr "Ukryta postać jest blisko Ciebie"
 
+#. placeholder {0}: labelOf(active)
+#. placeholder {1}: labelOf(over)
+#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:27
+msgid "Upuszczono {0} na: {1}."
+msgstr "Upuszczono {0} na: {1}."
+
 #: src/components/editor/ConfirmDeleteModal/ConfirmDeleteModal.tsx:56
 msgid "Usuń"
 msgstr "Usuń"
+
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextLinkForm/RichTextLinkForm.tsx:45
+msgid "Usuń link"
+msgstr "Usuń link"
 
 #: src/components/editor/ImageDrop/ImageDrop.tsx:63
 msgid "Usuń obraz"
@@ -1972,6 +2055,10 @@ msgstr "Wpisz nazwę, którą podpiszemy Twoje quizy."
 msgid "Wpisz pełny adres e-mail, na przykład twoj@mail.com."
 msgstr "Wpisz pełny adres e-mail, na przykład twoj@mail.com."
 
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextLinkForm/RichTextLinkForm.tsx:34
+msgid "Wpisz pełny adres zaczynający się od https://"
+msgstr "Wpisz pełny adres zaczynający się od https://"
+
 #: src/constants/quiz-draft.ts:258
 msgid "Wpisz treść odpowiedzi"
 msgstr "Wpisz treść odpowiedzi"
@@ -2038,7 +2125,7 @@ msgstr "Wyborczy 2023"
 msgid "Wykształcenie"
 msgstr "Wykształcenie"
 
-#: src/components/survey/SurveyCheckpoint/SurveyCheckpoint.tsx:121
+#: src/components/survey/SurveyCheckpoint/SurveyCheckpoint.tsx:123
 msgid "Wyłącz checkpointy"
 msgstr "Wyłącz checkpointy"
 
@@ -2097,7 +2184,7 @@ msgstr "Z orientacją"
 msgid "Za"
 msgstr "Za"
 
-#: src/components/survey/SurveyControls/SurveyControls.tsx:59
+#: src/components/survey/SurveyControls/SurveyControls.tsx:63
 msgid "Zacznij od nowa"
 msgstr "Zacznij od nowa"
 
@@ -2144,6 +2231,10 @@ msgstr "Zamknij"
 #: src/components/shared/Header/Header.tsx:51
 msgid "Zamknij menu nawigacji"
 msgstr "Zamknij menu nawigacji"
+
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextLinkForm/RichTextLinkForm.tsx:41
+msgid "Zapisz"
+msgstr "Zapisz"
 
 #: src/components/survey/SurveyEmailCapture/SurveyEmailCapture.tsx:38
 msgid "Zapisz swoje wyniki!"
@@ -2196,6 +2287,10 @@ msgstr "Zgodność"
 msgid "Zmień orientację: {name}"
 msgstr "Zmień orientację: {name}"
 
+#: src/components/editor/CategoryImportance/CategoryImportance.tsx:38
+msgid "Znaczenie kategorii"
+msgstr "Znaczenie kategorii"
+
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/utils/hooks/useResultsComparison.ts:44
 msgid "Znajomy"
 msgstr "Znajomy"
@@ -2209,7 +2304,7 @@ msgctxt "checkpoint-axis-puzzle-hit"
 msgid "Znasz siebie"
 msgstr "Znasz siebie"
 
-#: src/components/shared/GlossaryDrawer/GlossaryDrawer.tsx:98
+#: src/components/shared/GlossaryDrawer/GlossaryDrawer.tsx:101
 msgid "Zobacz przykładowy quiz"
 msgstr "Zobacz przykładowy quiz"
 

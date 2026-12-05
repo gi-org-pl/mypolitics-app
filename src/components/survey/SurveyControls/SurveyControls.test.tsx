@@ -1,4 +1,4 @@
-import { fireEvent, screen } from "@testing-library/react";
+import { fireEvent, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
@@ -436,6 +436,85 @@ describe("<SurveyControls />", () => {
         "aria-hidden",
         "true",
       );
+    });
+  });
+
+  describe("keys", () => {
+    it("names the key of each button", () => {
+      renderControls();
+
+      expect(getBackButton()).toHaveAttribute("aria-keyshortcuts", "ArrowLeft");
+      expect(getResetButton()).toHaveAttribute(
+        "aria-keyshortcuts",
+        "Backspace",
+      );
+    });
+
+    describe("when the left arrow is pressed", () => {
+      it("goes to the previous question", () => {
+        const onPrevious = vi.fn();
+        renderControls({ onPrevious });
+
+        fireEvent.keyDown(window, { key: "ArrowLeft", code: "ArrowLeft" });
+
+        expect(onPrevious).toHaveBeenCalledTimes(1);
+      });
+
+      it("does nothing while going back is disabled", () => {
+        const onPrevious = vi.fn();
+        renderControls({ onPrevious, isPreviousDisabled: true });
+
+        fireEvent.keyDown(window, { key: "ArrowLeft", code: "ArrowLeft" });
+
+        expect(onPrevious).not.toHaveBeenCalled();
+      });
+    });
+
+    describe("when Backspace is pressed", () => {
+      it("asks before starting again, and does not start again", () => {
+        const onReset = vi.fn();
+        renderControls({ onReset });
+
+        fireEvent.keyDown(window, { key: "Backspace", code: "Backspace" });
+
+        expect(getDialog()).toBeVisible();
+        expect(onReset).not.toHaveBeenCalled();
+      });
+
+      it("does nothing while starting again is disabled", () => {
+        renderControls({ isResetDisabled: true });
+
+        fireEvent.keyDown(window, { key: "Backspace", code: "Backspace" });
+
+        expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+      });
+    });
+
+    describe("given the confirmation open", () => {
+      it("leaves the left arrow to it", () => {
+        const onPrevious = vi.fn();
+        renderControls({ onPrevious });
+
+        fireEvent.keyDown(window, { key: "Backspace", code: "Backspace" });
+        fireEvent.keyDown(window, { key: "ArrowLeft", code: "ArrowLeft" });
+
+        expect(onPrevious).not.toHaveBeenCalled();
+      });
+    });
+
+    describe("while Ctrl is held", () => {
+      it("shows the key of each button", () => {
+        renderControls();
+
+        fireEvent.keyDown(window, { key: "Control", code: "ControlLeft" });
+
+        expect(
+          within(getBackButton()).getByTestId("survey-answer-shortcut"),
+        ).toBeInTheDocument();
+        expect(
+          within(getResetButton()).getByTestId("survey-answer-shortcut"),
+        ).toHaveTextContent("Backspace");
+      });
     });
   });
 });
