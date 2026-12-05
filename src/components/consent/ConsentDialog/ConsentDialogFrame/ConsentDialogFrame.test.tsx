@@ -46,10 +46,24 @@ describe("<ConsentDialogFrame />", () => {
   });
 
   describe("given no way to close it", () => {
-    it("has no close button", () => {
+    it("has no close button, and Escape does not close it", () => {
       renderFrame();
 
+      fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape" });
+
       expect(screen.queryByRole("button")).not.toBeInTheDocument();
+      expect(screen.getByRole("dialog")).toBeInTheDocument();
+    });
+  });
+
+  describe("when Escape is pressed in a dialog that may be closed", () => {
+    it("closes it", () => {
+      const onClose = vi.fn();
+
+      renderFrame(onClose);
+      fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape" });
+
+      expect(onClose).toHaveBeenCalledOnce();
     });
   });
 });

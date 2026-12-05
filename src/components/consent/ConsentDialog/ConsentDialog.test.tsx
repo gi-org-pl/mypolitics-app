@@ -57,6 +57,39 @@ describe("<ConsentDialog />", () => {
     });
   });
 
+  describe("given a person who has not chosen, on a legal document", () => {
+    it.each([
+      "/privacy",
+      "/terms",
+      "/gdpr",
+    ])("lets them read %s without asking", (path) => {
+      const { container } = renderWithConsent(
+        <ConsentDialog />,
+        createConsentValue(),
+        path,
+      );
+
+      expect(container).toBeEmptyDOMElement();
+    });
+
+    it("still shows the preferences opened from the footer, with a way to close them", () => {
+      renderWithConsent(
+        <ConsentDialog />,
+        createConsentValue({ isSettingsOpen: true }),
+        "/privacy",
+      );
+
+      expect(
+        screen.getByRole("dialog", {
+          name: "Cele przetwarzania Twoich danych",
+        }),
+      ).toBeInTheDocument();
+      expect(
+        screen.getByRole("button", { name: "Zamknij" }),
+      ).toBeInTheDocument();
+    });
+  });
+
   describe("given no reason to show it", () => {
     it.each([
       ["the stored choice is not read yet", { state: { status: "unknown" } }],

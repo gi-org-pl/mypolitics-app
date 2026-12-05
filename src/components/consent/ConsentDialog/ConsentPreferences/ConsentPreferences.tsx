@@ -1,19 +1,20 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { useState } from "react";
 import { Link } from "react-router";
 
-import { CONSENT_POLICY_PATH, CONSENT_SCRIPTS } from "@/constants/consent";
+import {
+  CONSENT_DIALOG_BUTTONS_CLASS_NAME,
+  CONSENT_DIALOG_TITLE_CLASS_NAME,
+  CONSENT_POLICY_PATH,
+  CONSENT_SCRIPTS,
+} from "@/constants/consent";
 import { TEXT_LINK_CLASS_NAME } from "@/constants/link";
 import { useConsent } from "@/utils/consent/useConsent";
 
 import { ConsentButton } from "../../ConsentButton/ConsentButton";
-import {
-  CONSENT_DIALOG_BUTTONS_CLASS_NAME,
-  CONSENT_DIALOG_TITLE_CLASS_NAME,
-} from "../ConsentDialog.constants";
 import { ConsentCategoryToggle } from "./ConsentCategoryToggle/ConsentCategoryToggle";
 import { CONSENT_CATEGORIES } from "./ConsentPreferences.constants";
 import type { ConsentPreferencesProps } from "./ConsentPreferences.types";
+import { useConsentPreferences } from "./utils/useConsentPreferences";
 
 // The preferences of the cookie dialog, laid out as in the legacy app: a
 // switch per category with what it is for, then accepting the selection -
@@ -22,12 +23,9 @@ import type { ConsentPreferencesProps } from "./ConsentPreferences.types";
 // to the policy closes them without a choice, so the policy is not hidden.
 export const ConsentPreferences = ({ titleId }: ConsentPreferencesProps) => {
   const { t } = useLingui();
-  const { hasConsent, save, acceptAll, rejectOptional, closeSettings } =
-    useConsent();
-  const [isAnalyticsOn, setIsAnalyticsOn] = useState(() =>
-    hasConsent("analytics"),
-  );
-  const [hasChanged, setHasChanged] = useState(false);
+  const { acceptAll, rejectOptional, closeSettings } = useConsent();
+  const { isAnalyticsOn, hasChanged, switchAnalytics, acceptSelection } =
+    useConsentPreferences();
 
   return (
     <>
@@ -56,10 +54,7 @@ export const ConsentPreferences = ({ titleId }: ConsentPreferencesProps) => {
               scripts={CONSENT_SCRIPTS[category.id]}
               isRequired={category.id === "necessary"}
               isOn={category.id === "necessary" || isAnalyticsOn}
-              onChange={(isOn) => {
-                setIsAnalyticsOn(isOn);
-                setHasChanged(true);
-              }}
+              onChange={switchAnalytics}
             />
           ))}
         </div>
@@ -67,7 +62,7 @@ export const ConsentPreferences = ({ titleId }: ConsentPreferencesProps) => {
       <div className={CONSENT_DIALOG_BUTTONS_CLASS_NAME}>
         <ConsentButton
           tone={hasChanged ? "dark" : "light"}
-          onClick={() => save({ analytics: isAnalyticsOn })}
+          onClick={acceptSelection}
         >
           {t`Akceptuję wybrane`}
         </ConsentButton>
