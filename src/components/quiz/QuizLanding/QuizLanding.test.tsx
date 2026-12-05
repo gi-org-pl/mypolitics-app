@@ -12,7 +12,12 @@ import type { QuizLandingProps } from "./QuizLanding.types";
 const renderLanding = (load: QuizLandingProps["load"]) =>
   renderWithI18n(
     <MemoryRouter>
-      <QuizLanding load={load} slug="mypolitics" onRetry={vi.fn()} />
+      <QuizLanding
+        load={load}
+        slug="mypolitics"
+        start={{ type: "survey", slug: "mypolitics" }}
+        onRetry={vi.fn()}
+      />
     </MemoryRouter>,
   );
 

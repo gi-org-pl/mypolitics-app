@@ -21,7 +21,7 @@ const meta = {
     viewport: { options: INITIAL_VIEWPORTS },
   },
   globals: { viewport: { value: "iphone6" } },
-  args: { slug: "mypolitics" },
+  args: { start: { type: "survey", slug: "mypolitics" } },
 } satisfies Meta<typeof QuizStickyStart>;
 
 export default meta;

@@ -56,8 +56,8 @@ describe("getQuizPageMeta()", () => {
     });
   });
 
-  describe("given a slug the app does not know", () => {
-    const meta = getQuizPageMeta("wyborczy-2023", MATCHES);
+  describe("given a slug of no quiz", () => {
+    const meta = getQuizPageMeta("nie-ma-takiego-quizu", MATCHES);
 
     it("gives the head of the not-found page, not to be indexed", () => {
       expect(meta).toEqual(
@@ -70,6 +70,23 @@ describe("getQuizPageMeta()", () => {
 
     it("gives no canonical address", () => {
       expect(canonicalOf(meta)).toEqual([]);
+    });
+  });
+
+  describe("given a quiz of the home page the app knows no project of", () => {
+    it("names and describes it as the home page does, with its canonical address", () => {
+      const meta = getQuizPageMeta("Filozoficzny", MATCHES);
+
+      expect(meta).toContainEqual({ title: "Filozoficzny | myPolitics" });
+      expect(meta).toContainEqual({
+        name: "description",
+        content: expect.stringMatching(/^Stoik, hedonista czy pragmatyk\? /),
+      });
+      expect(meta).toContainEqual({
+        tagName: "link",
+        rel: "canonical",
+        href: "https://mypolitics.pl/quizzes/filozoficzny",
+      });
     });
   });
 });

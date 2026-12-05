@@ -10,7 +10,11 @@ import type { QuizClosingBandProps } from "./QuizClosingBand.types";
 // The end of the landing page, in the style of the quiz band: the generated
 // background in dark mode with the tinted base, one line and the second
 // action, white.
-export const QuizClosingBand = ({ slug, colors }: QuizClosingBandProps) => {
+export const QuizClosingBand = ({
+  slug,
+  colors,
+  start,
+}: QuizClosingBandProps) => {
   const textRef = useRef<HTMLParagraphElement>(null);
 
   return (
@@ -30,7 +34,7 @@ export const QuizClosingBand = ({ slug, colors }: QuizClosingBandProps) => {
         >
           <Trans>Sprawdź, gdzie jesteś</Trans>
         </p>
-        <QuizStartLink slug={slug} appearance="light" />
+        <QuizStartLink start={start} appearance="light" />
       </div>
     </section>
   );

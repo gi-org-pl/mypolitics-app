@@ -39,8 +39,8 @@ test.describe("Feature: The landing page of a quiz", () => {
       await expect(
         page.getByRole("main").getByRole("list").first().getByRole("listitem"),
       ).toHaveText(["4 pytania", "ok. 1 min"]);
-      // The e2e build has the mocks on, so the mocked quizzes of the home
-      // page are known and three of them are offered as similar quizzes.
+      // Every quiz of the home page has a landing page, so three of them are
+      // offered.
       await expect(
         page
           .locator("section")
@@ -244,13 +244,11 @@ test.describe("Feature: The landing page of a quiz", () => {
       await openPage(page, "/quizzes/prezydencki2025");
     });
 
-    // The e2e build has the mocks on, so the mocked quizzes of the home page
-    // are known too and three quizzes are offered, the identity quiz first.
     await test.step("Then three quizzes are offered, the identity quiz first", async () => {
       await expect(similar.getByRole("article")).toHaveCount(3);
     });
 
-    await test.step("When they start it", async () => {
+    await test.step("When they start the identity quiz", async () => {
       await similar
         .getByRole("article")
         .first()
@@ -395,6 +393,52 @@ test.describe("Feature: The landing page of a quiz", () => {
       await expect(identity.locator("[data-shown=true]")).toHaveCount(2);
       await comparison.scrollIntoViewIfNeeded();
       await expect(comparison).toContainText("78%");
+    });
+  });
+
+  test("Scenario: A quiz of the home page that is not migrated has a landing page", async ({
+    page,
+  }) => {
+    const starts = page.getByRole("link", { name: "Rozwiąż quiz" });
+
+    await test.step("When a visitor opens the landing page of a quiz the app holds temporary data for", async () => {
+      await openPage(page, "/quizzes/kraje-starozytne");
+    });
+
+    await test.step("Then they see the quiz with its examples, and its start leads to the legacy app", async () => {
+      await expect(page.getByRole("heading", { level: 1 })).toContainText(
+        "kraje",
+      );
+      await expect(
+        page.getByRole("group", { name: "Przykładowe wyniki" }),
+      ).toBeVisible();
+      for (const link of await starts.all()) {
+        await expect(link).toHaveAttribute(
+          "href",
+          "https://mypolitics.pl/quizzes/-TJxxhTS47",
+        );
+      }
+    });
+
+    await test.step("When they open the landing page of a quiz the app holds no data for yet", async () => {
+      await openPage(page, "/quizzes/filozoficzny");
+    });
+
+    await test.step("Then they see its name and a start that leads to the legacy app", async () => {
+      await expect(
+        page.getByRole("heading", { level: 1, name: "Filozoficzny" }),
+      ).toBeVisible();
+      await expect(starts.first()).toHaveAttribute(
+        "href",
+        "https://mypolitics.pl/quizzes/yH_h8rnNix",
+      );
+    });
+
+    await test.step("And its questionnaire in this app is not found", async () => {
+      await openPage(page, "/surveys/filozoficzny");
+      await expect(
+        page.getByRole("heading", { level: 1, name: NOT_FOUND_HEADING }),
+      ).toBeVisible();
     });
   });
 });

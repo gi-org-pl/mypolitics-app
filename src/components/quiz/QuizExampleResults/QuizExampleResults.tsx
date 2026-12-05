@@ -20,6 +20,7 @@ export const QuizExampleResults = ({
   examples,
   slug,
   colors,
+  start,
 }: QuizExampleResultsProps) => {
   const { t } = useLingui();
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -59,7 +60,7 @@ export const QuizExampleResults = ({
           isPhone={isPhone}
         />
         <div className="flex flex-col items-center gap-3">
-          <QuizStartLink slug={slug} />
+          {start && <QuizStartLink start={start} />}
           <p className="text-base leading-[22px] text-gi-primary">
             {t`Przykładowy wynik ${number} z ${count}`}
           </p>
