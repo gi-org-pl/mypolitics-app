@@ -446,7 +446,9 @@ assumptions about the frame it was drawn in.
 - Catalogs: `src/locales/{locale}/messages.po` (human-editable) and `messages.ts` (generated — never edit by hand).
 - Workflow when adding/changing strings:
   1. Write the macro in source.
-  2. `yarn i18n:extract` — updates `.po` files.
+  2. `yarn i18n:extract` — updates `.po` files. The catalogues keep the source file of each entry
+     (`#: path`) but no line numbers, and entries are sorted by message id, so unrelated edits do
+     not touch them. Do not change `origins`, `lineNumbers` or `orderBy` in `lingui.config.js`.
   3. Translate the new entries in each `.po` file.
   4. `yarn i18n:compile` — regenerates `messages.ts`.
 - `prebuild` runs `i18n:compile` automatically before `build`, `dev`, `test`, and `storybook`.
@@ -553,9 +555,14 @@ assumptions about the frame it was drawn in.
 - The pre-commit hook runs `yarn lint:fix` and `yarn i18n:extract` on the whole repo. Both rewrite
   files, so run them yourself **before staging**, then stage.
 - After every commit run `git status`. What the hook left modified is either yours (typically
-  `.po` line references that moved with your code — commit them) or not yours (a file you never
+  `.po` entries for strings you added or changed — commit them) or not yours (a file you never
   touched that got re-formatted — restore it, do not commit it).
 - A commit contains only files that belong to the task. Stage paths explicitly; no `git add -A`.
+
+- A merge of main that conflicts in `src/locales/*/messages.po`: keep BOTH sides of every conflict
+  block (delete only the markers), run `yarn i18n:extract` (it deduplicates and sorts), then check
+  that `yarn i18n:compile` works and no `msgstr` went empty. Never take just one side: extract
+  re-adds the other side's entries with an empty translation.
 
 ### 8.3 Pull requests
 
