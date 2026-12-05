@@ -22,6 +22,13 @@ export type ResultsComparisonProps = Pick<
   "survey" | "result" | "resolved"
 >;
 
+// A comparison with an orientation asked for from outside the tab - the
+// details of an orientation on a bar. A new request has a new `count`.
+export interface ComparisonRequest {
+  orientationId: string;
+  count: number;
+}
+
 // The states of a comparison, as the spec lists them. An enum, written as a
 // constant with a type of the same name - see ApiFailureKind in types/api.ts.
 export const ComparisonStatus = {
@@ -122,6 +129,7 @@ export interface ComparisonActions {
   chooseMode: (mode: ComparisonMode) => void;
   enterFriendId: (text: string) => void; // the field of the friend changed
   pickOrientation: (orientationId: string) => void;
+  compareWithOrientation: (orientationId: string) => void; // from anywhere on the screen: ends a comparison that runs, and starts this one
   chooseView: (view: ComparisonView) => void;
   end: () => void; // the control that ends the comparison
   openFriendEntry: () => void; // the place for one more person was chosen
