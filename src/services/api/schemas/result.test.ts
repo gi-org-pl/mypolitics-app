@@ -14,7 +14,7 @@ const calculation = {
 
 describe("resultResponseSchema", () => {
   describe("given a result that is not calculated yet", () => {
-    it("reads results that are null as absent, and keeps the survey and the answers", () => {
+    it("reads results that are null as absent, and keeps the survey, the answers and the prioritised categories", () => {
       expect(
         resultResponseSchema.parse({
           id: "3f0c2a52",
@@ -28,6 +28,7 @@ describe("resultResponseSchema", () => {
       ).toEqual({
         surveyId: "60beb898",
         answers: [{ questionId: "30eb37ca", answerId: "c1646132" }],
+        prioritizedCategories: [],
       });
     });
 
