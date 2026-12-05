@@ -156,8 +156,84 @@ export const useDraftAutosave = (
     changeStatus("saved");
   }, [changeStatus, store]);
 
+  // Sending for review and withdrawing: the pending save is flushed and
+  // awaited, then the store changes the status at the revision it saved. A
+  // failed save or a refused change leaves the draft as it was. A review note
+  // is shown until the next send, so sending takes it out first.
+  const changeReview = useCallback(
+    async (action: "requestReview" | "withdraw"): Promise<boolean> => {
+      const current = draftRef.current;
+
+      if (action === "requestReview" && current.review?.note !== undefined) {
+        draftRef.current = {
+          ...current,
+          review: { ...current.review, note: undefined },
+        };
+        setDraft(draftRef.current);
+        changeStatus("unsaved");
+      }
+
+      if (!(await saveNow())) return false;
+
+      ownRevisionRef.current = revisionRef.current + 1;
+
+      const result = await store[action](
+        draftRef.current.id,
+        revisionRef.current,
+      );
+
+      ownRevisionRef.current = undefined;
+
+      if (!result.ok) {
+        changeStatus(
+          result.error === "conflict" ? "conflict" : "failed",
+          result.error,
+        );
+
+        return false;
+      }
+
+      revisionRef.current = result.revision;
+      draftRef.current = {
+        ...draftRef.current,
+        revision: result.revision,
+        status: action === "requestReview" ? "in_review" : "draft",
+      };
+      setDraft(draftRef.current);
+
+      return true;
+    },
+    [changeStatus, saveNow, store],
+  );
+
+  const requestReview = useCallback(
+    () => changeReview("requestReview"),
+    [changeReview],
+  );
+  const withdraw = useCallback(() => changeReview("withdraw"), [changeReview]);
+
   return useMemo(
-    () => ({ draft, status, error, apply, saveNow, reload, store }),
-    [apply, draft, error, reload, saveNow, status, store],
+    () => ({
+      draft,
+      status,
+      error,
+      apply,
+      saveNow,
+      reload,
+      requestReview,
+      withdraw,
+      store,
+    }),
+    [
+      apply,
+      draft,
+      error,
+      reload,
+      requestReview,
+      saveNow,
+      status,
+      store,
+      withdraw,
+    ],
   );
 };

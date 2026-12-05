@@ -15,7 +15,8 @@ import { useIssueJump } from "./useIssueJump";
 // Everything the shell shows about the open draft, derived from it on every
 // change, and what its controls do.
 export const useEditorShell = () => {
-  const { draft, status, apply, saveNow, reload } = useEditorDraft();
+  const { draft, status, apply, saveNow, reload, requestReview, withdraw } =
+    useEditorDraft();
   const exportDraft = useExportDraft();
   const [tab, setTab] = useEditorTab();
   const jump = useIssueJump(tab, setTab);
@@ -38,6 +39,8 @@ export const useEditorShell = () => {
       apply((each: QuizDraft) =>
         setCopyValue(each, { entity: "quiz" }, "title", lang, title),
       ),
+    requestReview,
+    withdraw,
     retry: () => {
       void saveNow();
     },

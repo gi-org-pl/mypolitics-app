@@ -24,6 +24,10 @@ msgstr "Another character is closest to you. Which one? The results will tell."
 msgid "Ten obraz ma {0} × {1} px."
 msgstr "This image is {0} × {1} px."
 
+#: src/components/editor/SubmitForReview/SendForReviewModal/SendForReviewModal.tsx
+msgid "Na razie wysłanie zmienia stan quizu tylko w tej przeglądarce. Do sprawdzających quiz trafi, gdy pojawią się konta."
+msgstr "For now, sending changes the quiz only in this browser. It will reach the reviewers once accounts arrive."
+
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-new-trait"
 msgid "Nowość w kolekcji"
@@ -178,6 +182,10 @@ msgctxt "checkpoint-axis-puzzle-ask"
 msgid "Która strona tej osi jest Ci bliższa? Wybierz jedną!"
 msgstr "Which side of this axis is closer to you? Pick one!"
 
+#: src/components/editor/SubmitForReview/WithdrawReviewModal/WithdrawReviewModal.tsx
+msgid "Wycofać quiz ze sprawdzania?"
+msgstr "Withdraw the quiz from review?"
+
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts
 msgid "Kobieta"
 msgstr "Woman"
@@ -221,6 +229,10 @@ msgstr "Poland in the 1990s"
 #: src/components/survey/SurveyControls/SurveyControlsResetModal/SurveyControlsResetModal.tsx
 msgid "Czy na pewno chcesz rozpocząć quiz {quizName} od nowa? Twoje odpowiedzi nie zostaną zapisane."
 msgstr "Are you sure you want to start the quiz {quizName} over? Your answers will not be saved."
+
+#: src/components/editor/SubmitForReview/SendForReviewModal/SendForReviewModal.tsx
+msgid "Zanim quiz trafi do publikacji, sprawdzimy, czy:"
+msgstr "Before the quiz is published, we check that:"
 
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-axis-puzzle-hit"
@@ -323,6 +335,10 @@ msgstr "Someone else is closest to you. Who? We are not telling yet!"
 msgid "Pierwsze logowanie zakłada konto, w którym tworzysz quizy. Quizy rozwiążesz bez logowania."
 msgstr "Signing in for the first time creates the account you make quizzes in. You can take quizzes without signing in."
 
+#: src/components/editor/ReviewBanner/ReviewBanner.tsx
+msgid "Sprawdzamy, czy pytania są rzeczowe i nikogo nie obrażają, a wynik da się uczciwie policzyć. Zwykle trwa to do 3 dni. Edycja wróci po wycofaniu."
+msgstr "We check that the questions are factual and offend no one, and that the result can be counted fairly. It usually takes up to 3 days. Editing comes back once you withdraw it."
+
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-nolan-path-full"
 msgid "Wielka przeprawa!"
@@ -347,6 +363,10 @@ msgstr "Basics"
 #: src/components/results/HorizontalBarChart/HorizontalBarChartCategories/HorizontalBarChartCategoryList/HorizontalBarChartCategoryList.tsx
 msgid "Pokaż kategorię: {name}"
 msgstr "Show category: {name}"
+
+#: src/components/editor/SubmitForReview/SendForReviewModal/SendForReviewModal.tsx
+msgid "Do czasu decyzji quiz jest zablokowany. Jeśli zechcesz coś poprawić, wycofaj go - wróci do szkicu."
+msgstr "Until the decision the quiz is locked. If you want to change something, withdraw it - it goes back to a draft."
 
 #: src/constants/home.ts
 msgid "Dołącz na Discord Fundacji Generacja Innowacja"
@@ -427,6 +447,10 @@ msgstr "Compare"
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts
 msgid "Zaglądamy do teczek"
 msgstr "Looking into the files"
+
+#: src/components/editor/SubmitForReview/WithdrawReviewModal/WithdrawReviewModal.tsx
+msgid "Wycofaj"
+msgstr "Withdraw"
 
 #: src/constants/glossary.ts
 msgid "Wynik jednej orientacji na skali od 0 do 100%."
@@ -787,6 +811,10 @@ msgctxt "checkpoint-new-trait"
 msgid "Proszę, proszę"
 msgstr "Well, well"
 
+#: src/components/editor/ReviewBanner/ReviewBanner.tsx
+msgid "Uwagi ze sprawdzenia"
+msgstr "Notes from the review"
+
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-axis-puzzle-ask"
 msgid "Po której stronie wypadasz na tym etapie quizu? Zgadnij!"
@@ -803,6 +831,10 @@ msgstr "Those were the days... but what were they like?"
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts
 msgid "Jesteśmy za, a nawet przeciw"
 msgstr "We are for, and even against"
+
+#: src/components/editor/ReviewBanner/ReviewBanner.tsx
+msgid "Quiz czeka na sprawdzenie"
+msgstr "The quiz is waiting for review"
 
 #: src/constants/home.ts
 msgid "Orientacja seksualna"
@@ -840,6 +872,10 @@ msgstr "Back to groups"
 #: src/constants/auth.ts
 msgid "Google"
 msgstr "Google"
+
+#: src/components/editor/SubmitForReview/WithdrawReviewButton/WithdrawReviewButton.tsx
+msgid "Wycofaj, aby edytować"
+msgstr "Withdraw to edit"
 
 #: src/components/shared/AuthDialogProvider/AuthDialog/AuthDialog.tsx
 msgid "Najpierw zaloguj się"
@@ -920,6 +956,10 @@ msgstr "Let's go"
 #: src/constants/auth.ts
 msgid "Kontynuuj z Google"
 msgstr "Continue with Google"
+
+#: src/components/editor/ReviewBanner/ReviewBanner.tsx
+msgid "Czeka na sprawdzenie. Edycja wróci po wycofaniu."
+msgstr "Waiting for review. Editing comes back once you withdraw it."
 
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts
 msgid "Miasto powyżej 500 tys. mieszkańców"
@@ -1059,6 +1099,10 @@ msgstr "Privacy policy"
 #: src/components/survey/SurveyEmailCapture/SurveyEmailCaptureConsent/SurveyEmailCaptureConsent.tsx
 msgid "Polityka prywatności."
 msgstr "Privacy policy."
+
+#: src/components/editor/SubmitForReview/SendForReviewModal/SendForReviewModal.tsx
+msgid "Wysłać quiz do sprawdzenia?"
+msgstr "Send the quiz for review?"
 
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.tsx
 #: src/components/survey/SurveyResultsCalculation/SurveyResultsCalculation.constants.ts
@@ -1226,6 +1270,14 @@ msgstr "Note"
 #: src/constants/glossary.ts
 msgid "Orientacja najbliższa uczestnikowi, pokazana jako postać z opisem."
 msgstr "The orientation closest to the participant, shown as a figure with a description."
+
+#: src/components/editor/SubmitForReview/SendForReviewModal/SendForReviewModal.tsx
+msgid "wyniki da się uczciwie policzyć"
+msgstr "the results can be counted fairly"
+
+#: src/components/editor/SubmitForReview/SendForReviewModal/SendForReviewModal.tsx
+msgid "opis i obrazy pasują do tematu"
+msgstr "the description and images fit the topic"
 
 #: src/components/results/HorizontalBarChart/HorizontalBarChartCategories/HorizontalBarChartOpenCategory/HorizontalBarChartOpenCategory.tsx
 msgid "Wróć do kategorii"
@@ -1433,6 +1485,8 @@ msgstr "myPolitics"
 
 #: src/components/account/AccountSetupForm/AccountSetupForm.tsx
 #: src/components/editor/ConfirmDeleteModal/ConfirmDeleteModal.tsx
+#: src/components/editor/SubmitForReview/SendForReviewModal/SendForReviewModal.tsx
+#: src/components/editor/SubmitForReview/WithdrawReviewModal/WithdrawReviewModal.tsx
 msgid "Anuluj"
 msgstr "Cancel"
 
@@ -1620,7 +1674,7 @@ msgstr "Swap result identifiers with a friend to compare your answers."
 msgid "Pełny opis"
 msgstr "Full description"
 
-#: src/components/editor/EditorShell/EditorSendButton/EditorSendButton.tsx
+#: src/components/editor/SubmitForReview/SendForReviewButton/SendForReviewButton.tsx
 msgid "{blockingCount, plural, one {Uzupełnij # rzecz, aby wysłać} few {Uzupełnij # rzeczy, aby wysłać} many {Uzupełnij # rzeczy, aby wysłać} other {Uzupełnij # rzeczy, aby wysłać}}"
 msgstr "{blockingCount, plural, one {Complete # thing to send} few {Complete # things to send} many {Complete # things to send} other {Complete # things to send}}"
 
@@ -1653,6 +1707,10 @@ msgstr "Secondary"
 #: src/components/account/AccountSetupForm/AccountSetupForm.tsx
 msgid "Gotowe"
 msgstr "Done"
+
+#: src/components/editor/SubmitForReview/WithdrawReviewModal/WithdrawReviewModal.tsx
+msgid "Quiz wróci do szkicu i znów będzie można go edytować. Do publikacji trzeba go wysłać ponownie."
+msgstr "The quiz goes back to a draft and can be edited again. To publish it, it has to be sent again."
 
 #: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts
 msgid "Odwiedź nasz profil na Facebooku"
@@ -1984,7 +2042,8 @@ msgstr "<0>The most advanced test of political views.</0> Discover your identity
 msgid "Odwiedź nasz profil na Telegramie"
 msgstr "Visit our Telegram profile"
 
-#: src/components/editor/EditorShell/EditorSendButton/EditorSendButton.tsx
+#: src/components/editor/SubmitForReview/SendForReviewButton/SendForReviewButton.tsx
+#: src/components/editor/SubmitForReview/SendForReviewModal/SendForReviewModal.tsx
 msgid "Wyślij do sprawdzenia"
 msgstr "Send for review"
 
@@ -2341,6 +2400,10 @@ msgstr "Disagree"
 #: src/components/account/AccountSetupForm/AccountSetupFormConsents/AccountSetupFormConsents.tsx
 msgid "<0>Regulamin</0> i <1>Politykę prywatności</1>."
 msgstr "the <0>Terms</0> and the <1>Privacy policy</1>."
+
+#: src/components/editor/SubmitForReview/SendForReviewModal/SendForReviewModal.tsx
+msgid "pytania są rzeczowe i nikogo nie obrażają"
+msgstr "the questions are factual and offend no one"
 
 #. placeholder {0}: labelOf(active)
 #: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts

@@ -28,7 +28,7 @@ const withDraft =
 const meta = {
   title: "Editor/EditorShell",
   component: EditorShell,
-  args: { panels: SAMPLE_PANELS, onSend: () => undefined },
+  args: { panels: SAMPLE_PANELS },
   parameters: {
     layout: "fullscreen",
     viewport: { options: INITIAL_VIEWPORTS },

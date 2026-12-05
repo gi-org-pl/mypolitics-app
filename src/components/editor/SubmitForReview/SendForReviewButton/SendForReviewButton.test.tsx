@@ -3,13 +3,13 @@ import { describe, expect, it, vi } from "vitest";
 
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
-import { EditorSendButton } from "./EditorSendButton";
+import { SendForReviewButton } from "./SendForReviewButton";
 
-describe("<EditorSendButton />", () => {
+describe("<SendForReviewButton />", () => {
   describe("given nothing blocks sending", () => {
     it("sends when pressed and gives no reason", () => {
       const onSend = vi.fn();
-      renderWithI18n(<EditorSendButton blockingCount={0} onSend={onSend} />);
+      renderWithI18n(<SendForReviewButton blockingCount={0} onSend={onSend} />);
 
       const button = screen.getByRole("button", {
         name: "Wyślij do sprawdzenia",
@@ -28,7 +28,7 @@ describe("<EditorSendButton />", () => {
   ])("given %i things that block sending", (count, reason) => {
     it("is disabled and says why", () => {
       renderWithI18n(
-        <EditorSendButton blockingCount={count} onSend={vi.fn()} />,
+        <SendForReviewButton blockingCount={count} onSend={vi.fn()} />,
       );
 
       const button = screen.getByRole("button", {
