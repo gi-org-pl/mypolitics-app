@@ -39,7 +39,7 @@ describe("<TraitsIllustration />", () => {
       expect(getEarned()).toEqual(["false", "false", "false", "false"]);
       advance(1600);
       expect(getEarned()).toEqual(["true", "false", "false", "false"]);
-      advance(1600 * 2);
+      advance(1600);
       expect(getEarned()).toEqual(["true", "false", "true", "false"]);
       advance(10_000);
       expect(getEarned()).toEqual(["true", "false", "true", "false"]);

@@ -29,3 +29,8 @@ export const TRAIT_PILLS: TraitsIllustrationPillShape[] = [
     isEarned: false,
   },
 ];
+
+// The earned pills, in the order they light up: one step each.
+export const EARNED_PILL_IDS = TRAIT_PILLS.filter(
+  ({ isEarned }) => isEarned,
+).map(({ id }) => id);

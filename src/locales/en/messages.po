@@ -308,7 +308,7 @@ msgctxt "checkpoint-new-trait"
 msgid "Cecha „{trait}” jest od teraz Twoja. Dobrze to czy źle? Ocena należy do Ciebie."
 msgstr "The trait “{trait}” is yours from now on. Good or bad? That is for you to judge."
 
-#: src/components/results/ModuleIllustration/TraitsIllustration/TraitsIllustration.tsx:16
+#: src/components/results/ModuleIllustration/TraitsIllustration/TraitsIllustration.tsx:17
 msgid "Cechy: zdobyte świecą w swoim kolorze, pozostałe zostają szare."
 msgstr "Traits: the earned ones light up in their colour, the others stay grey."
 
