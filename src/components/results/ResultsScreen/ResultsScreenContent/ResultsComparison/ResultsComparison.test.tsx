@@ -558,13 +558,14 @@ describe("<ResultsComparison />", () => {
       getField().focus();
       await compareWithFriend();
 
-      expect(container.firstElementChild).toHaveFocus();
+      // The focus moves in an effect after the content is drawn.
+      await waitFor(() => expect(container.firstElementChild).toHaveFocus());
 
       fireEvent.click(
         screen.getByRole("button", { name: "Cofnij porównanie" }),
       );
 
-      expect(container.firstElementChild).toHaveFocus();
+      await waitFor(() => expect(container.firstElementChild).toHaveFocus());
     });
 
     it("moves the focus to a comparison asked for from a card, also when it replaces one that runs", async () => {
@@ -606,7 +607,8 @@ describe("<ResultsComparison />", () => {
       renderComparison();
       await compareWithFriend();
 
-      expect(window.localStorage).toHaveLength(1);
+      // The comparison is written in an effect after it is drawn.
+      await waitFor(() => expect(window.localStorage).toHaveLength(1));
       expect(window.sessionStorage).toHaveLength(0);
       expect(window.location.href).toBe(address);
       expect(document.body).not.toHaveTextContent(FRIEND_ID);
