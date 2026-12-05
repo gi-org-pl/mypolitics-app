@@ -49,3 +49,27 @@ export interface PersonInput {
   imageUrl?: string;
   color?: string;
 }
+
+// What the card of an orientation shows: its name, its short description
+// first and the long one behind the card's foot control. An orientation with
+// no description still has a card - with its name and "Porównaj".
+export interface OrientationDetails {
+  name: string; // on one line
+  shortText?: string; // as written; the long description where there is no short one. None = no description box
+  longText?: string; // as written; only where there is also a short one
+}
+
+// An orientation as a list of the editor shows it: a pill or a row.
+export type ListedOrientation = Pick<
+  Orientation,
+  "id" | "name" | "imageUrl" | "color"
+>;
+
+// Orientations of one kind, as the caller groups them: "Organizacje" and
+// its orientations. Kinds with no orientation are left out by the caller.
+export interface OrientationGroup {
+  id: string;
+  label: string;
+  iconUrl?: string; // the kind's icon, where the list shows one
+  orientations: readonly ListedOrientation[];
+}

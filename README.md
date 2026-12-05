@@ -141,6 +141,8 @@ This project uses Vite and React Router for building and serving the application
 
 Build the project with `yarn build` and preview the production build locally with `yarn preview`.
 
+The app is built in SPA mode: `build/client/index.html` is an empty shell that serves every address. The pages listed under `prerender` in `react-router.config.ts` are also written out as HTML, with their text and head tags, so search engines and link previews read them without running the scripts: for now the legal documents (`terms/index.html`, `privacy/index.html`, `gdpr/index.html`).
+
 ## Dev site
 
 `main` is published to <https://dev.mypolitics.pl> with GitHub Pages by `.github/workflows/deploy-dev.yml`. It is the place to test the app while `mypolitics.pl` still serves the old product. It is not for search engines: the published copy carries a `robots.txt` that disallows everything.
@@ -244,6 +246,32 @@ yarn i18n:compile     # Compile .po catalogs into TypeScript message files
 ```
 
 The project is configured in `lingui.config.js`.
+
+## Legal documents
+
+The terms of service (`/terms`), the privacy policy (`/privacy`) and the page on how data is processed (`/gdpr`) are Markdown files in `content/legal/`, one per document and language: `terms.pl.md`, `privacy.pl.md`, `gdpr.pl.md` (an English text would be `terms.en.md`). The app turns them into HTML when it is built (`src/utils/legal/legalDocumentPlugin.ts`, with [marked](https://marked.js.org/)), so the browser gets the finished text and no Markdown parser. The folder sits at the root of the repository, outside `src/`: it holds content, not code, and is versioned with it.
+
+Each file starts with a front matter block of `key: value` lines:
+
+```md
+---
+title: Regulamin serwisu
+version: "1.1"
+lastUpdated: 2026-12-01
+effectiveFrom: 2026-12-15
+history: 1.1 | 2026-12-01 | What changed in this version
+history: 1.0 | 2023-09-17 | What the previous version was
+---
+
+## I. First section
+```
+
+- `version` is the version in force; it has to be one of the `history` lines.
+- `lastUpdated` is the date the text last changed, `effectiveFrom` the date the version takes effect. Set `effectiveFrom` when the version is published; until then the page leaves it out.
+- `history` is one line per version, newest first: `version | date | what changed`. The earlier texts are the history of the file in Git.
+- The body starts at `##`: the title of the page is the only first-level heading. Every heading gets an anchor made from its text (`## Używane pliki cookies` becomes `#uzywane-pliki-cookies`), and the table of contents is built from the headings. Renaming a heading changes its anchor, so check the links to it.
+
+A file that breaks these rules stops the build. `yarn test` also checks each document.
 
 ## Working with Athena
 
