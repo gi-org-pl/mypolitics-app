@@ -16,13 +16,39 @@ export const INDEXABLE_PATHS: readonly string[] = [
   ...Object.values(LEGAL_DOCUMENT_PATHS),
 ];
 
-// The pages written out as HTML when the app is built: the indexable ones,
-// and the sign-in page, which is not indexed but whose head - its title and
-// its `noindex` - still has to reach a crawler that runs no scripts. A result
-// cannot be prerendered: it is created after the build.
+// The files for language models (#411): the summary of the site at
+// `/llms.txt` and the legal documents as Markdown at `<page>.md`. They are
+// not pages: they are neither indexed nor in the sitemap, and a build kept
+// out of search engines does not publish them (`writeCrawlerFiles`).
+export const LLMS_FILE = "llms.txt";
+export const LLMS_PATHS: readonly string[] = [
+  `/${LLMS_FILE}`,
+  ...Object.values(LEGAL_DOCUMENT_PATHS).map((path) => `${path}.md`),
+];
+
+// The crawlers of language models and AI search (#411). robots.txt names
+// each of them in a group of its own with the rule every crawler gets, so
+// that the policy is stated, and changing it for one of them is one line.
+export const AI_CRAWLERS: readonly string[] = [
+  "GPTBot",
+  "OAI-SearchBot",
+  "ClaudeBot",
+  "Claude-SearchBot",
+  "PerplexityBot",
+  "Google-Extended",
+  "CCBot",
+  "Applebot-Extended",
+];
+
+// What is written out when the app is built: the indexable pages as HTML,
+// the sign-in page, which is not indexed but whose head - its title and its
+// `noindex` - still has to reach a crawler that runs no scripts, and the
+// files for language models. A result cannot be prerendered: it is created
+// after the build.
 export const PRERENDER_PATHS: readonly string[] = [
   ...INDEXABLE_PATHS,
   PATHS.signIn(),
+  ...LLMS_PATHS,
 ];
 
 // The page the host answers every address without a file of its own with:

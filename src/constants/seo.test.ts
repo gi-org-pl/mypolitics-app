@@ -3,7 +3,12 @@ import { describe, expect, it } from "vitest";
 import { LEGAL_DOCUMENT_PATHS } from "./legal";
 import { PATHS } from "./paths";
 import { QUIZ_PROJECT_IDS } from "./quiz";
-import { INDEXABLE_PATHS, PRERENDER_PATHS } from "./seo";
+import {
+  AI_CRAWLERS,
+  INDEXABLE_PATHS,
+  LLMS_PATHS,
+  PRERENDER_PATHS,
+} from "./seo";
 
 describe("INDEXABLE_PATHS", () => {
   it("lists the home page", () => {
@@ -46,7 +51,43 @@ describe("PRERENDER_PATHS", () => {
     expect(PRERENDER_PATHS).toContain(PATHS.signIn());
   });
 
+  it("writes /llms.txt and the legal documents as Markdown", () => {
+    expect(PRERENDER_PATHS).toEqual(
+      expect.arrayContaining([
+        "/llms.txt",
+        "/terms.md",
+        "/privacy.md",
+        "/gdpr.md",
+      ]),
+    );
+  });
+
   it("prerenders nothing else", () => {
-    expect(PRERENDER_PATHS).toHaveLength(INDEXABLE_PATHS.length + 1);
+    expect(PRERENDER_PATHS).toHaveLength(
+      INDEXABLE_PATHS.length + 1 + LLMS_PATHS.length,
+    );
+  });
+});
+
+describe("LLMS_PATHS", () => {
+  it("lists none of the indexable pages, so the sitemap has none of them", () => {
+    expect(LLMS_PATHS.filter((path) => INDEXABLE_PATHS.includes(path))).toEqual(
+      [],
+    );
+  });
+});
+
+describe("AI_CRAWLERS", () => {
+  it("names the crawlers of language models the policy is for", () => {
+    expect(AI_CRAWLERS).toEqual([
+      "GPTBot",
+      "OAI-SearchBot",
+      "ClaudeBot",
+      "Claude-SearchBot",
+      "PerplexityBot",
+      "Google-Extended",
+      "CCBot",
+      "Applebot-Extended",
+    ]);
   });
 });
