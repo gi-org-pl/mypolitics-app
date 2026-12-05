@@ -118,7 +118,7 @@ describe("<HomePage />", () => {
         featured.getByRole("heading", { level: 2, name: FEATURED_TITLE }),
       ).toBeInTheDocument();
       expect(
-        featured.getByRole("button", { name: "Rozpocznij quiz" }),
+        featured.getByRole("link", { name: "Rozpocznij quiz" }),
       ).toHaveTextContent("Rozpocznij");
       expect(
         featured.getByText(
@@ -217,7 +217,7 @@ describe("<HomePage />", () => {
       const router = renderPage();
 
       fireEvent.click(
-        getFeaturedCard().getByRole("button", { name: "Rozpocznij quiz" }),
+        getFeaturedCard().getByRole("link", { name: "Rozpocznij quiz" }),
       );
 
       expect(router.state.location.pathname).toBe(PATHS.quiz(FEATURED_QUIZ.id));
@@ -226,32 +226,27 @@ describe("<HomePage />", () => {
     });
   });
 
-  describe("when a quiz of the list is started", () => {
-    it("opens the address of that quiz", () => {
-      const router = renderPage();
+  describe("given the quizzes of the list", () => {
+    it("links every quiz the app has a page for to that page", () => {
+      renderPage();
 
-      fireEvent.click(
-        getQuizCard("Eurowyborczy 2024").getByRole("button", {
-          name: "Rozpocznij quiz",
-        }),
-      );
+      const quizLinks = screen
+        .getAllByRole("link", { name: "Rozpocznij quiz" })
+        .map((link) => link.getAttribute("href"));
 
-      expect(router.state.location.pathname).toBe(
-        PATHS.quiz("eurowyborczy-2024"),
-      );
-      expect(router.state.historyAction).toBe("PUSH");
+      expect(quizLinks).toEqual(["/quizzes/mypolitics"]);
     });
 
-    it("opens the address of the quiz that was pressed, also one the app has no survey for", () => {
-      const router = renderPage();
+    it("gives a quiz the app has no page for yet no start control, and says it comes soon", () => {
+      renderPage();
 
-      fireEvent.click(
-        getQuizCard("Filozoficzny").getByRole("button", {
-          name: "Rozpocznij quiz",
-        }),
-      );
+      const card = getQuizCard("Filozoficzny");
 
-      expect(router.state.location.pathname).toBe("/quizzes/filozoficzny");
+      expect(
+        card.queryByRole("button", { name: "Rozpocznij quiz" }),
+      ).toBeNull();
+      expect(card.queryByRole("link")).toBeNull();
+      expect(card.getByText("Wkrótce")).toBeInTheDocument();
     });
   });
 

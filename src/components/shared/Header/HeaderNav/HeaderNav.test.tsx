@@ -38,20 +38,27 @@ describe("<HeaderNav />", () => {
       ).toBeInTheDocument();
     });
 
-    it("links to debates, polls and quizzes", () => {
+    it("links to the polls", () => {
       renderNav();
 
-      const navigation = screen.getByRole("navigation");
-
       expect(
-        within(navigation).getByRole("link", { name: "Debaty" }),
-      ).toHaveAttribute("href", PATHS.debates);
-      expect(
-        within(navigation).getByRole("link", { name: "Sondaże" }),
+        within(screen.getByRole("navigation")).getByRole("link", {
+          name: "Sondaże",
+        }),
       ).toHaveAttribute("href", PATHS.polls);
-      expect(
-        within(navigation).getByRole("link", { name: "Quizy" }),
-      ).toHaveAttribute("href", PATHS.quizzes);
+    });
+
+    it("links to no section that has no page yet", () => {
+      renderNav();
+
+      expect(getLinkNames()).toEqual(["Sondaże"]);
+      for (const href of [PATHS.debates, PATHS.quizzes]) {
+        expect(
+          screen
+            .queryAllByRole("link")
+            .filter((link) => link.getAttribute("href") === href),
+        ).toEqual([]);
+      }
     });
   });
 
@@ -64,31 +71,13 @@ describe("<HeaderNav />", () => {
       expect(link).toHaveAttribute("target", "_blank");
       expect(link).toHaveAttribute("rel", "noopener noreferrer");
     });
-
-    it("opens the links of the app in the same tab", () => {
-      renderNav();
-
-      for (const name of ["Debaty", "Quizy"]) {
-        expect(screen.getByRole("link", { name })).not.toHaveAttribute(
-          "target",
-        );
-      }
-    });
-  });
-
-  describe("given the bar variant", () => {
-    it("lists debates first and quizzes last", () => {
-      renderNav({ variant: "bar" });
-
-      expect(getLinkNames()).toEqual(["Debaty", "Sondaże", "Quizy"]);
-    });
   });
 
   describe("given the menu variant", () => {
-    it("lists quizzes first and debates last", () => {
+    it("lists the same links", () => {
       renderNav({ variant: "menu" });
 
-      expect(getLinkNames()).toEqual(["Quizy", "Sondaże", "Debaty"]);
+      expect(getLinkNames()).toEqual(["Sondaże"]);
     });
   });
 
@@ -114,21 +103,11 @@ describe("<HeaderNav />", () => {
     });
   });
 
-  describe("given the page one of the links leads to", () => {
-    it("marks only that link as the current page", () => {
-      renderNav({}, PATHS.quizzes);
-
-      expect(screen.getAllByRole("link", { current: "page" })).toEqual([
-        screen.getByRole("link", { name: "Quizy" }),
-      ]);
-    });
-  });
-
   describe("when a link is clicked", () => {
     it("reports the navigation", () => {
       const { handleNavigate } = renderNav();
 
-      fireEvent.click(screen.getByRole("link", { name: "Quizy" }));
+      fireEvent.click(screen.getByRole("link", { name: "Sondaże" }));
 
       expect(handleNavigate).toHaveBeenCalledTimes(1);
     });

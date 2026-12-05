@@ -1,5 +1,6 @@
-import { fireEvent, screen, within } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { screen, within } from "@testing-library/react";
+import { MemoryRouter } from "react-router";
+import { describe, expect, it } from "vitest";
 
 import type { HomeQuiz } from "@/types/home";
 import { createMessage } from "@/utils/vitest/createMessage";
@@ -25,22 +26,13 @@ const QUIZZES: HomeQuiz[] = [
   },
 ];
 
-const renderList = (quizzes: HomeQuiz[] = QUIZZES) => {
-  const onQuizStart = vi.fn();
-
+const renderList = (quizzes: HomeQuiz[] = QUIZZES) =>
   renderWithI18n(
-    <>
+    <MemoryRouter>
       <span id={PANEL.labelledBy}>Wszystkie</span>
-      <QuizSectionList
-        panel={PANEL}
-        quizzes={quizzes}
-        onQuizStart={onQuizStart}
-      />
-    </>,
+      <QuizSectionList panel={PANEL} quizzes={quizzes} />
+    </MemoryRouter>,
   );
-
-  return { onQuizStart };
-};
 
 const getPanel = () => screen.getByRole("tabpanel", { name: "Wszystkie" });
 
@@ -64,17 +56,30 @@ describe("<QuizSectionList />", () => {
     });
   });
 
-  describe("when the play button of a card is pressed", () => {
-    it("calls onQuizStart with the id of that quiz", () => {
-      const { onQuizStart } = renderList();
-      const [, secondCard] = within(getPanel()).getAllByRole("article");
+  describe("given a quiz the app has a page for", () => {
+    it("links its card to the page of that quiz", () => {
+      renderList([
+        ...QUIZZES,
+        {
+          id: "mypolitics",
+          name: createMessage("myPolitics"),
+          categories: [],
+          tags: [],
+        },
+      ]);
+      const [, , thirdCard] = within(getPanel()).getAllByRole("article");
 
-      fireEvent.click(
-        within(secondCard).getByRole("button", { name: "Rozpocznij quiz" }),
-      );
+      expect(
+        within(thirdCard).getByRole("link", { name: "Rozpocznij quiz" }),
+      ).toHaveAttribute("href", "/quizzes/mypolitics");
+    });
+  });
 
-      expect(onQuizStart).toHaveBeenCalledTimes(1);
-      expect(onQuizStart).toHaveBeenCalledWith("600-pytan");
+  describe("given quizzes the app has no page for yet", () => {
+    it("gives their cards no link", () => {
+      renderList();
+
+      expect(within(getPanel()).queryAllByRole("link")).toEqual([]);
     });
   });
 

@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 
+import { PRERENDER_PATHS } from "../../src/constants/seo";
 import { openPage } from "../layout/openPage";
 
 const QUIZ_PATH = "/quizzes/mypolitics";
@@ -83,7 +84,7 @@ test.describe("Feature: Pages served as HTML to crawlers", () => {
     await test.step("When they open a quiz from the home page", async () => {
       await page
         .getByRole("main")
-        .getByRole("button", { name: "Rozpocznij quiz" })
+        .getByRole("link", { name: "Rozpocznij quiz" })
         .first()
         .click();
     });
@@ -121,5 +122,29 @@ test.describe("Feature: Pages served as HTML to crawlers", () => {
     expect(response.status()).toBe(200);
     expect(html).toMatch(/name="robots" content="noindex/);
     expect(html).toContain("<title>Zaloguj się | myPolitics</title>");
+  });
+
+  test("Scenario: A crawler finds every quiz page by its links, and no link to a missing page", async ({
+    request,
+  }) => {
+    let internalLinks: string[] = [];
+
+    await test.step("When a crawler reads the links of the home page without running scripts", async () => {
+      const html = await (await request.get("/")).text();
+
+      internalLinks = [...html.matchAll(/href="(\/[^"#?]*)/g)]
+        .map(([, href]) => href)
+        .filter((href) => !href.startsWith("/assets/") && !/\.\w+$/.test(href));
+    });
+
+    await test.step("Then the page of every quiz is among them", async () => {
+      expect(internalLinks).toContain(QUIZ_PATH);
+    });
+
+    await test.step("And each of them leads to a page the site has", async () => {
+      expect(
+        internalLinks.filter((href) => !PRERENDER_PATHS.includes(href)),
+      ).toEqual([]);
+    });
   });
 });

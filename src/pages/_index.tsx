@@ -1,4 +1,4 @@
-import { type MetaArgs, useNavigate } from "react-router";
+import type { MetaArgs } from "react-router";
 
 import { FeaturedQuiz } from "@/components/home/FeaturedQuiz/FeaturedQuiz";
 import { FeaturesList } from "@/components/home/FeaturesList/FeaturesList";
@@ -26,13 +26,13 @@ export const meta = ({ matches }: MetaArgs) =>
   );
 
 // The spacing around and between the sections belongs to the page: the shell
-// adds none. Starting a quiz opens its address inside the app, without a full
-// page load; a quiz the app has no survey for ends on the not-found page.
+// adds none. A quiz card is a link to the page of its quiz, which opens inside
+// the app without a full page load; a quiz the app has no page for yet has no
+// link (`HomeQuizCard`).
 // Creating a quiz needs an account, so it asks for one first; behind it there
 // is nothing yet - the editor starts there once it exists. Showing more
 // quizzes has nothing behind it yet either.
 export default function HomePage() {
-  const navigate = useNavigate();
   const { promotions, features } = useHomeContent();
   const requireAuth = useRequireAuth();
 
@@ -40,10 +40,7 @@ export default function HomePage() {
     <div className="mx-auto box-content flex max-w-300 flex-col gap-4 px-4 pt-4 pb-8 md:gap-8 md:pt-8 md:pb-24">
       <PromotionBanner promotions={promotions} />
 
-      <FeaturedQuiz
-        quiz={FEATURED_QUIZ}
-        onStart={() => navigate(PATHS.quiz(FEATURED_QUIZ.id))}
-      />
+      <FeaturedQuiz quiz={FEATURED_QUIZ} />
 
       <FeaturesList features={features} />
 
@@ -51,7 +48,6 @@ export default function HomePage() {
 
       <QuizSection
         quizzes={HOME_QUIZZES}
-        onQuizStart={(quizId) => navigate(PATHS.quiz(quizId))}
         onShowMore={doNothing}
         onCreate={() => requireAuth("create-quiz", doNothing)}
       />

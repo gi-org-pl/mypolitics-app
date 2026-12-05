@@ -60,7 +60,7 @@ describe("<Header />", () => {
       ).toHaveAttribute("href", PATHS.home);
     });
 
-    it("renders the navigation bar with debates, polls and quizzes in that order", () => {
+    it("renders the navigation bar with the polls, the one section that exists", () => {
       renderHeader();
 
       const [bar] = getNavigations();
@@ -69,7 +69,7 @@ describe("<Header />", () => {
         within(bar)
           .getAllByRole("link")
           .map((link) => link.textContent),
-      ).toEqual(["Debaty", "Sondaże", "Quizy"]);
+      ).toEqual(["Sondaże"]);
     });
 
     it("renders the menu button collapsed, with the menu closed", () => {
@@ -113,18 +113,8 @@ describe("<Header />", () => {
     });
   });
 
-  describe("given the page a navigation link leads to", () => {
-    it("marks that link as the current page", () => {
-      renderHeader(PATHS.quizzes);
-
-      expect(
-        screen.getByRole("link", { name: "Quizy", current: "page" }),
-      ).toBeInTheDocument();
-    });
-  });
-
   describe("when the menu button is clicked", () => {
-    it("opens the menu with quizzes first and debates last", () => {
+    it("opens the menu with the same links", () => {
       renderHeader();
 
       const menu = openMenu();
@@ -133,7 +123,7 @@ describe("<Header />", () => {
         within(menu)
           .getAllByRole("link")
           .map((link) => link.textContent),
-      ).toEqual(["Quizy", "Sondaże", "Debaty"]);
+      ).toEqual(["Sondaże"]);
     });
 
     it("marks the button as expanded and offers to close the menu", () => {
@@ -176,7 +166,7 @@ describe("<Header />", () => {
       renderHeader();
 
       const menu = openMenu();
-      fireEvent.click(within(menu).getByRole("link", { name: "Quizy" }));
+      fireEvent.click(within(menu).getByRole("link", { name: "Sondaże" }));
 
       expect(getNavigations()).toHaveLength(1);
     });

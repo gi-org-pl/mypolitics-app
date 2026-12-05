@@ -1,7 +1,5 @@
 import { msg } from "@lingui/core/macro";
-import debatesIcon from "@/assets/vectors/debates-icon.svg";
 import pollsIcon from "@/assets/vectors/polls-icon.svg";
-import quizzesIcon from "@/assets/vectors/quizzes-icon.svg";
 import { PATHS } from "@/constants/paths";
 import type {
   HeaderNavEntry,
@@ -9,14 +7,10 @@ import type {
   HeaderNavVariant,
 } from "./HeaderNav.types";
 
+// Only sections that exist: the debates and the list of quizzes return here
+// (with `debates-icon.svg` and `quizzes-icon.svg`) in the change that gives
+// them a page, so that no page of the site links to a missing one.
 export const HEADER_NAV_ENTRIES: HeaderNavEntry[] = [
-  {
-    key: "debates",
-    label: msg`Debaty`,
-    path: PATHS.debates,
-    icon: debatesIcon,
-    iconClassName: "h-2.75 w-4",
-  },
   {
     key: "polls",
     label: msg`Sondaże`,
@@ -24,13 +18,6 @@ export const HEADER_NAV_ENTRIES: HeaderNavEntry[] = [
     icon: pollsIcon,
     iconClassName: "h-3 w-4",
     external: true,
-  },
-  {
-    key: "quizzes",
-    label: msg`Quizy`,
-    path: PATHS.quizzes,
-    icon: quizzesIcon,
-    iconClassName: "h-3.5 w-4.75",
   },
 ];
 

@@ -3,13 +3,15 @@ import { expect, type Page, test } from "@playwright/test";
 import { openPage } from "./openPage";
 
 const HOME_PATH = "/";
-const QUIZZES_PATH = "/quizzes";
+const SIGN_IN_PATH = "/login";
 const TERMS_PATH = "/terms";
 const UNKNOWN_PATH = "/nie-ma-takiej-strony";
 const POLLS_ADDRESS = "https://polls.mypolitics.pl";
 const OPEN_MENU_NAME = "Otwórz menu nawigacji";
-const NAVIGATION_LINKS = ["Debaty", "Sondaże", "Quizy"];
-const FOOTER_LINKS = ["Regulamin", "Prywatność", "O nas"];
+// Only the sections that have a page: the debates, the list of quizzes and
+// the about page come back with their pages.
+const NAVIGATION_LINKS = ["Sondaże"];
+const FOOTER_LINKS = ["Regulamin", "Prywatność"];
 const NOT_FOUND_HEADING = /To jest błąd 404/;
 const TALL_WINDOW = { width: 1280, height: 1600 };
 const LOW_WINDOW = { width: 1280, height: 320 };
@@ -180,21 +182,19 @@ test.describe("Feature: Application shell", () => {
       await page.getByRole("button", { name: OPEN_MENU_NAME }).click();
     });
 
-    await test.step("Then they see the navigation links, quizzes first, and the way to sign in", async () => {
+    await test.step("Then they see the navigation links and the way to sign in", async () => {
       await expect(menu.getByRole("link")).toHaveText([
         ...[...NAVIGATION_LINKS].reverse(),
         "Zaloguj się",
       ]);
     });
 
-    await test.step("When they choose the quizzes link", async () => {
-      await menu.getByRole("link", { name: "Quizy" }).click();
+    await test.step("When they choose the sign-in link", async () => {
+      await menu.getByRole("link", { name: "Zaloguj się" }).click();
     });
 
-    // The quizzes page itself comes with its own task: until it exists, this
-    // scenario checks what the menu does, not what the destination shows.
-    await test.step("Then the app is at the quizzes address", async () => {
-      await expect(page).toHaveURL(QUIZZES_PATH);
+    await test.step("Then the app is at the sign-in address", async () => {
+      await expect(page).toHaveURL(SIGN_IN_PATH);
     });
 
     await test.step("And the menu is closed again", async () => {
@@ -202,18 +202,6 @@ test.describe("Feature: Application shell", () => {
       await expect(
         page.getByRole("button", { name: OPEN_MENU_NAME }),
       ).toHaveAttribute("aria-expanded", "false");
-    });
-
-    await test.step("When they open the navigation menu again", async () => {
-      await page.getByRole("button", { name: OPEN_MENU_NAME }).click();
-    });
-
-    await test.step("Then the quizzes link is marked as the current page", async () => {
-      await expect(menu.getByRole("link", { name: "Quizy" })).toHaveAttribute(
-        "aria-current",
-        "page",
-      );
-      await expect(menu.locator('[aria-current="page"]')).toHaveCount(1);
     });
   });
 });
