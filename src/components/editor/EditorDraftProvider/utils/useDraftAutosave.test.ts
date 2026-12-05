@@ -256,4 +256,39 @@ describe("useDraftAutosave()", () => {
       expect(hook.result.current.draft.copies[0].value).toBe("A");
     });
   });
+  describe("when another tab removes the draft while a save is on its way", () => {
+    it("stays a conflict, and the page still asks before it is left", async () => {
+      const { store, hook } = await setup();
+      let saved = true;
+
+      act(() => hook.result.current.apply(retitle("A")));
+      await act(async () => {
+        const saving = hook.result.current.saveNow();
+
+        await store.remove(DRAFT_ID);
+        saved = await saving;
+      });
+
+      expect([saved, hook.result.current.status]).toEqual([false, "conflict"]);
+    });
+  });
+
+  describe("after a save", () => {
+    it("gives the draft the stored revision, so review can be asked with it", async () => {
+      const { store, hook } = await setup();
+
+      act(() => hook.result.current.apply(retitle("A")));
+      await act(async () => {
+        await hook.result.current.saveNow();
+      });
+
+      const { revision } = hook.result.current.draft;
+
+      expect(revision).toBe(1);
+      expect(await store.requestReview(DRAFT_ID, revision)).toEqual({
+        ok: true,
+        revision: 2,
+      });
+    });
+  });
 });

@@ -1,8 +1,7 @@
+import { useLeaveGuard } from "@/utils/dom/useLeaveGuard";
 import { EditorDraftContext } from "@/utils/editor/editorDraftContext";
-
 import type { EditorDraftProviderProps } from "./EditorDraftProvider.types";
 import { useDraftAutosave } from "./utils/useDraftAutosave";
-import { useLeaveGuard } from "./utils/useLeaveGuard";
 
 // Holds the draft being edited for the whole editor; useEditorDraft reads it.
 export const EditorDraftProvider = ({

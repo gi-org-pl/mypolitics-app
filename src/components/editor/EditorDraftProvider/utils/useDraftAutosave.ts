@@ -70,9 +70,19 @@ export const useDraftAutosave = (
         return false;
       }
 
-      revisionRef.current = result.revision;
+      // Another tab saved or removed the draft while this save was on its
+      // way: the conflict stays until the draft is reloaded.
+      if (statusRef.current === "conflict") {
+        return false;
+      }
 
-      if (draftRef.current !== toSave) {
+      const hasNewerEdits = draftRef.current !== toSave;
+
+      revisionRef.current = result.revision;
+      draftRef.current = { ...draftRef.current, revision: result.revision };
+      setDraft(draftRef.current);
+
+      if (hasNewerEdits) {
         // Edited while saving: the newer edits go in the next save.
         changeStatus("unsaved");
         timerRef.current = setTimeout(() => void saveNowRef.current(), delayMs);
