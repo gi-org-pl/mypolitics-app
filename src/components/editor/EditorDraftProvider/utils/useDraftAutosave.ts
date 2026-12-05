@@ -156,34 +156,16 @@ export const useDraftAutosave = (
     changeStatus("saved");
   }, [changeStatus, store]);
 
-  // Sending for review and withdrawing: the pending save is flushed and
-  // awaited, then the store changes the status at the revision it saved. A
-  // failed save or a refused change leaves the draft as it was. A review note
-  // is shown until the next send, so sending takes it out first - and puts it
-  // back in memory when the send fails, for the next save to keep.
+  // Sending for review and withdrawing. Sending flushes the pending save and
+  // awaits it, then the store changes the status at the revision it saved;
+  // a draft waiting for review has no edits to save, so withdrawing goes to
+  // the store at once - and can be tried again after a failure. A failed
+  // save or a refused change leaves the draft as it was. A review note is
+  // shown until the next send: it stays through the send, and the draft that
+  // comes back from a withdrawal is saved without it.
   const changeReview = useCallback(
     async (action: "requestReview" | "withdraw"): Promise<boolean> => {
-      const current = draftRef.current;
-      const keepNote = () => {
-        if (current.review?.note === undefined) return;
-        draftRef.current = { ...draftRef.current, review: current.review };
-        setDraft(draftRef.current);
-      };
-
-      if (action === "requestReview" && current.review?.note !== undefined) {
-        draftRef.current = {
-          ...current,
-          review: { ...current.review, note: undefined },
-        };
-        setDraft(draftRef.current);
-        changeStatus("unsaved");
-      }
-
-      if (!(await saveNow())) {
-        keepNote();
-
-        return false;
-      }
+      if (action === "requestReview" && !(await saveNow())) return false;
 
       ownRevisionRef.current = revisionRef.current + 1;
 
@@ -200,8 +182,6 @@ export const useDraftAutosave = (
           result.error,
         );
 
-        keepNote();
-
         return false;
       }
 
@@ -211,6 +191,21 @@ export const useDraftAutosave = (
         revision: result.revision,
         status: action === "requestReview" ? "in_review" : "draft",
       };
+      changeStatus("saved");
+
+      const { review } = draftRef.current;
+
+      if (action === "withdraw" && review?.note !== undefined) {
+        draftRef.current = {
+          ...draftRef.current,
+          review: { ...review, note: undefined },
+        };
+        setDraft(draftRef.current);
+        changeStatus("unsaved");
+
+        return saveNow().then(() => true);
+      }
+
       setDraft(draftRef.current);
 
       return true;

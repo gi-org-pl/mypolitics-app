@@ -1,7 +1,6 @@
 import { Button, Modal } from "@gi-org-pl/athena";
 import { Trans, useLingui } from "@lingui/react/macro";
 
-import checkmarkIcon from "@/assets/icons/checkmark.svg";
 import { DialogPortal } from "@/components/shared/DialogPortal/DialogPortal";
 import {
   TALL_BUTTON_CLASS_NAME,
@@ -11,8 +10,7 @@ import {
   INFO_DIALOG_CLASS_NAME,
   INFO_DIALOG_TITLE_CLASS_NAME,
 } from "@/constants/dialog";
-import { ICON_MASK_CLASS_NAME } from "@/constants/icon";
-import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
+import { ReviewCheck } from "./ReviewCheck/ReviewCheck";
 import type { SendForReviewModalProps } from "./SendForReviewModal.types";
 
 // "Wysłać quiz do sprawdzenia?": what the review checks, that the quiz is
@@ -71,14 +69,7 @@ export const SendForReviewModal = ({
           </p>
           <ul className="flex flex-col gap-4">
             {checks.map((check) => (
-              <li key={check} className="flex items-baseline gap-2">
-                <span
-                  aria-hidden
-                  className={`${ICON_MASK_CLASS_NAME} size-2.5 shrink-0 mask-contain text-gi-green`}
-                  style={getIconMaskStyle(checkmarkIcon)}
-                />
-                {check}
-              </li>
+              <ReviewCheck key={check} text={check} />
             ))}
           </ul>
           <p className="text-gi-primary/60">
