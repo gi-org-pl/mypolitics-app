@@ -241,3 +241,16 @@ export const RESULT_MODULE_KEYS = {
   archetype: ["title", "description", "lowMatch"],
   traits: ["title", "description"],
 } as const satisfies Record<ResultModuleType, readonly ResultModuleKey[]>;
+
+// The sheet a result is read on: a white card with rounded corners that is a
+// container for what is inside it, with its outline drawn over its content so
+// that it takes none of the width. The result and its loading skeleton share
+// it, so that one takes the place of the other without a jump.
+export const RESULTS_SHEET_CLASS_NAME =
+  "@container relative w-full min-w-0 overflow-hidden rounded-4xl bg-white after:pointer-events-none after:absolute after:inset-0 after:rounded-4xl after:border after:border-gi-dark-ash after:content-['']";
+
+// The space the sheet keeps around the content of a tab: 16 px on a narrow
+// sheet, the design's 24 px from the width the two columns start at. It is
+// published as `--results-panel-padding`.
+export const RESULTS_PANEL_PADDING_CLASS_NAME =
+  "p-(--results-panel-padding) [--results-panel-padding:--spacing(4)] @[44rem]:[--results-panel-padding:--spacing(6)]";

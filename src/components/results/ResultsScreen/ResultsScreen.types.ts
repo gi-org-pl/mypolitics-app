@@ -37,8 +37,9 @@ export type ResultsScreenState =
   | { status: typeof ResultsScreenStatus.NotFound }
   | { status: typeof ResultsScreenStatus.Failed };
 
-// The states that stand in for the result: everything but ready.
+// The states a notice stands in for the result in: everything but ready, and
+// but loading, which has the skeleton of the result.
 export type ResultsNoticeStatus = Exclude<
   ResultsScreenStatus,
-  typeof ResultsScreenStatus.Ready
+  typeof ResultsScreenStatus.Ready | typeof ResultsScreenStatus.Loading
 >;

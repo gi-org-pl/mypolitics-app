@@ -14,7 +14,7 @@ const meta = {
     },
   },
   args: {
-    status: ResultsScreenStatus.Loading,
+    status: ResultsScreenStatus.NotFound,
     onRetry: fn(),
   },
 } satisfies Meta<typeof ResultsScreenNotice>;
@@ -23,11 +23,7 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-export const Loading: Story = {};
-
-export const NotFound: Story = {
-  args: { status: ResultsScreenStatus.NotFound },
-};
+export const NotFound: Story = {};
 
 export const NotReady: Story = {
   args: { status: ResultsScreenStatus.NotReady },
