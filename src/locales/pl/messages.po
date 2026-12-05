@@ -24,6 +24,10 @@ msgstr "Najbliżej Ciebie jest inna postać. Która? To się okaże w wynikach."
 msgid "Ten obraz ma {0} × {1} px."
 msgstr "Ten obraz ma {0} × {1} px."
 
+#: src/components/editor/SubmitForReview/SendForReviewModal/SendForReviewModal.tsx
+msgid "Na razie wysłanie zmienia stan quizu tylko w tej przeglądarce. Do sprawdzających quiz trafi, gdy pojawią się konta."
+msgstr "Na razie wysłanie zmienia stan quizu tylko w tej przeglądarce. Do sprawdzających quiz trafi, gdy pojawią się konta."
+
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-new-trait"
 msgid "Nowość w kolekcji"
@@ -72,6 +76,15 @@ msgstr "Jasnoszary"
 #: src/components/account/SignInPanel/SignInPanelError/SignInPanelError.tsx
 msgid "Coś poszło nie tak"
 msgstr "Coś poszło nie tak"
+
+#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.tsx
+#: src/components/consent/ConsentDialog/ConsentQuestion/ConsentQuestion.tsx
+msgid "Odrzucam wszystkie"
+msgstr "Odrzucam wszystkie"
+
+#: src/components/editor/EditorShell/EditorTitle/EditorTitle.tsx
+msgid "Tytuł quizu"
+msgstr "Tytuł quizu"
 
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireLoading/SurveyQuestionnaireLoading.tsx
 msgid "Wczytywanie quizu"
@@ -139,13 +152,25 @@ msgstr "X"
 msgid "drzewo"
 msgstr "drzewo"
 
+#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.tsx
+msgid "Cele przetwarzania Twoich danych"
+msgstr "Cele przetwarzania Twoich danych"
+
 #: src/constants/avatar/avatarSymbols.ts
 msgid "rower"
 msgstr "rower"
 
+#: src/components/editor/EditorShell/EditorTodo/EditorTodoList/utils/getIssueTitle.ts
+msgid "Moduł"
+msgstr "Moduł"
+
 #: src/components/account/SignInPanel/SignInPanel.tsx
 msgid "Czekamy na {ownerName}…"
 msgstr "Czekamy na {ownerName}…"
+
+#: src/components/editor/EditorShell/EditorSaveStatus/EditorSaveStatus.tsx
+msgid "Gotowe do wysłania · zapisano"
+msgstr "Gotowe do wysłania · zapisano"
 
 #: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialogBody/OrientationDetailsDialogBody.tsx
 msgid "Pokaż krótki opis"
@@ -192,6 +217,10 @@ msgstr "Style"
 msgid "porównanie z {name}"
 msgstr "porównanie z {name}"
 
+#: src/components/editor/EditorShell/EditorConflictModal/EditorConflictModal.tsx
+msgid "Wczytaj zapisany szkic"
+msgstr "Wczytaj zapisany szkic"
+
 #: src/constants/avatar/avatarSymbols.ts
 msgid "tarcza"
 msgstr "tarcza"
@@ -221,6 +250,10 @@ msgstr "Pozostałe pytania w kategorii: {count}"
 msgid "Zakres wykorzystania danych"
 msgstr "Zakres wykorzystania danych"
 
+#: src/components/editor/EditorShell/EditorTabs/EditorTabs.tsx
+msgid "Części quizu"
+msgstr "Części quizu"
+
 #: src/constants/glossary.ts
 msgid "Kompas"
 msgstr "Kompas"
@@ -233,6 +266,10 @@ msgstr "Która strona tej osi jest Ci bliższa? Wybierz jedną!"
 #: src/components/editor/AvatarParts/AvatarParts.constants.ts
 msgid "Kok"
 msgstr "Kok"
+
+#: src/components/editor/SubmitForReview/WithdrawReviewModal/WithdrawReviewModal.tsx
+msgid "Wycofać quiz ze sprawdzania?"
+msgstr "Wycofać quiz ze sprawdzania?"
 
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts
 msgid "Kobieta"
@@ -278,6 +315,10 @@ msgstr "Połowa za Tobą"
 msgid "Polskie Lata 90."
 msgstr "Polskie Lata 90."
 
+#: src/constants/glossary.ts
+msgid "Kilka osi z dwiema przeciwnymi stronami, jedna pod drugą, czasem pogrupowanych według kategorii pytań. Każdą czyta się tak samo: każda strona ma swój procent, a wynik jest bliżej strony z wyższym procentem."
+msgstr "Kilka osi z dwiema przeciwnymi stronami, jedna pod drugą, czasem pogrupowanych według kategorii pytań. Każdą czyta się tak samo: każda strona ma swój procent, a wynik jest bliżej strony z wyższym procentem."
+
 #: src/constants/avatar/avatarSymbols.ts
 msgid "Społeczeństwo i praca"
 msgstr "Społeczeństwo i praca"
@@ -285,6 +326,10 @@ msgstr "Społeczeństwo i praca"
 #: src/components/survey/SurveyControls/SurveyControlsResetModal/SurveyControlsResetModal.tsx
 msgid "Czy na pewno chcesz rozpocząć quiz {quizName} od nowa? Twoje odpowiedzi nie zostaną zapisane."
 msgstr "Czy na pewno chcesz rozpocząć quiz {quizName} od nowa? Twoje odpowiedzi nie zostaną zapisane."
+
+#: src/components/editor/SubmitForReview/SendForReviewModal/SendForReviewModal.tsx
+msgid "Zanim quiz trafi do publikacji, sprawdzimy, czy:"
+msgstr "Zanim quiz trafi do publikacji, sprawdzimy, czy:"
 
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-axis-puzzle-hit"
@@ -303,12 +348,17 @@ msgstr "wyraźnie"
 msgid "Jasnobrązowy"
 msgstr "Jasnobrązowy"
 
+#: src/components/editor/AxisCategory/AxisCategory.tsx
+msgid "Kategoria osi: {name}, ta oś nazywa grupę"
+msgstr "Kategoria osi: {name}, ta oś nazywa grupę"
+
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts
 msgid "Inna"
 msgstr "Inna"
 
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonQuestions/QuestionList/QuestionList.tsx
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonViews.constants.ts
+#: src/constants/editor.ts
 msgid "Pytania"
 msgstr "Pytania"
 
@@ -342,6 +392,10 @@ msgctxt "checkpoint-halfway"
 msgid "Jesteś na półmetku"
 msgstr "Jesteś na półmetku"
 
+#: src/components/editor/EditorShell/EditorLocalNotice/EditorLocalNotice.tsx
+msgid "Szkic jest zapisany tylko w tej przeglądarce. Żeby go przenieść albo zachować, <0>wyeksportuj go</0>."
+msgstr "Szkic jest zapisany tylko w tej przeglądarce. Żeby go przenieść albo zachować, <0>wyeksportuj go</0>."
+
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonViews.tsx
 msgid "Widok porównania"
 msgstr "Widok porównania"
@@ -355,6 +409,10 @@ msgstr "Tezę „{thesis}” odrzuca tylko {percent}% osób. Ty też."
 msgid "płomień"
 msgstr "płomień"
 
+#: src/constants/glossary.ts
+msgid "Możliwy wynik quizu z najwyższym procentem dopasowania, pokazany jako postać z opisem. Od 80% to dopasowanie, od 50% dopasowanie częściowe. Pozostałe wyniki z ich procentami można rozwinąć w rankingu."
+msgstr "Możliwy wynik quizu z najwyższym procentem dopasowania, pokazany jako postać z opisem. Od 80% to dopasowanie, od 50% dopasowanie częściowe. Pozostałe wyniki z ich procentami można rozwinąć w rankingu."
+
 #: src/components/survey/SurveyCheckpointAxisCloseness/utils/useAxisClosenessDescription.ts
 msgid "Skala „{orientation}”: wysoki wynik"
 msgstr "Skala „{orientation}”: wysoki wynik"
@@ -367,6 +425,10 @@ msgstr "Uśmiech"
 msgctxt "checkpoint-axis-closeness-single"
 msgid "Na skali „{orientation}” wypadasz wysoko."
 msgstr "Na skali „{orientation}” wypadasz wysoko."
+
+#: src/constants/page-heads.ts
+msgid "Test poglądów politycznych"
+msgstr "Test poglądów politycznych"
 
 #: src/components/editor/AvatarParts/AvatarParts.constants.ts
 msgid "Twarz"
@@ -409,6 +471,10 @@ msgstr "<0>Stoik, hedonista czy pragmatyk?</0> Odkryj nurt filozoficzny, który 
 msgid "liść"
 msgstr "liść"
 
+#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.constants.ts
+msgid "Monitorowanie, analizowanie, optymalizacja ruchu, kliknięć na stronie i zachowania użytkownika"
+msgstr "Monitorowanie, analizowanie, optymalizacja ruchu, kliknięć na stronie i zachowania użytkownika"
+
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-position-puzzle-miss"
 msgid "Ktoś inny jest Tobie najbliższy. Kto? Teraz nie powiemy!"
@@ -421,6 +487,10 @@ msgstr "Średni"
 #: src/pages/login.tsx
 msgid "Pierwsze logowanie zakłada konto, w którym tworzysz quizy. Quizy rozwiążesz bez logowania."
 msgstr "Pierwsze logowanie zakłada konto, w którym tworzysz quizy. Quizy rozwiążesz bez logowania."
+
+#: src/components/editor/ReviewBanner/ReviewBanner.tsx
+msgid "Sprawdzamy, czy pytania są rzeczowe i nikogo nie obrażają, a wynik da się uczciwie policzyć. Zwykle trwa to do 3 dni. Edycja wróci po wycofaniu."
+msgstr "Sprawdzamy, czy pytania są rzeczowe i nikogo nie obrażają, a wynik da się uczciwie policzyć. Zwykle trwa to do 3 dni. Edycja wróci po wycofaniu."
 
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-nolan-path-full"
@@ -456,6 +526,10 @@ msgstr "autobus"
 msgid "Bob"
 msgstr "Bob"
 
+#: src/constants/editor.ts
+msgid "Podstawy"
+msgstr "Podstawy"
+
 #: src/components/editor/AvatarParts/AvatarParts.constants.ts
 msgid "Koszula w kratkę"
 msgstr "Koszula w kratkę"
@@ -463,6 +537,14 @@ msgstr "Koszula w kratkę"
 #: src/components/results/HorizontalBarChart/HorizontalBarChartCategories/HorizontalBarChartCategoryList/HorizontalBarChartCategoryList.tsx
 msgid "Pokaż kategorię: {name}"
 msgstr "Pokaż kategorię: {name}"
+
+#: src/components/editor/SubmitForReview/SendForReviewModal/SendForReviewModal.tsx
+msgid "Do czasu decyzji quiz jest zablokowany. Jeśli zechcesz coś poprawić, wycofaj go - wróci do szkicu."
+msgstr "Do czasu decyzji quiz jest zablokowany. Jeśli zechcesz coś poprawić, wycofaj go - wróci do szkicu."
+
+#: src/constants/llms.ts
+msgid "Adres e-mail w sprawach serwisu i danych osobowych."
+msgstr "Adres e-mail w sprawach serwisu i danych osobowych."
 
 #: src/constants/home.ts
 msgid "Dołącz na Discord Fundacji Generacja Innowacja"
@@ -498,6 +580,10 @@ msgstr "+30K osób"
 msgid "Obrazek orientacji na kole w jej kolorze: postać, sylwetka albo emblemat. Pojawia się w nagłówku wyniku, w rankingu, na kompasie i w przyborniku."
 msgstr "Obrazek orientacji na kole w jej kolorze: postać, sylwetka albo emblemat. Pojawia się w nagłówku wyniku, w rankingu, na kompasie i w przyborniku."
 
+#: src/components/editor/EditorShell/EditorSaveStatus/EditorSaveStatus.tsx
+msgid "Ponów"
+msgstr "Ponów"
+
 #: src/components/editor/AvatarParts/AvatarParts.constants.ts
 msgid "Krótka broda"
 msgstr "Krótka broda"
@@ -524,9 +610,17 @@ msgstr "Brak pytań do pokazania."
 msgid "Żaden symbol nie pasuje do „{searched}”."
 msgstr "Żaden symbol nie pasuje do „{searched}”."
 
+#: src/components/consent/ConsentDialog/ConsentQuestion/ConsentQuestion.tsx
+msgid "Ustawienia preferencji"
+msgstr "Ustawienia preferencji"
+
 #: src/components/editor/AvatarParts/AvatarParts.constants.ts
 msgid "Falowane"
 msgstr "Falowane"
+
+#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.constants.ts
+msgid "Tworzenie eksperymentów A/B w celu testowania różnych wariantów i poprawy efektywności."
+msgstr "Tworzenie eksperymentów A/B w celu testowania różnych wariantów i poprawy efektywności."
 
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts
 msgid "Miasto od 200 do 500 tys. mieszkańców"
@@ -569,9 +663,13 @@ msgstr "Zaglądamy do teczek"
 msgid "klucz"
 msgstr "klucz"
 
+#: src/components/editor/SubmitForReview/WithdrawReviewModal/WithdrawReviewModal.tsx
+msgid "Wycofaj"
+msgstr "Wycofaj"
+
 #: src/constants/glossary.ts
-msgid "Wynik jednej orientacji na skali od 0 do 100%."
-msgstr "Wynik jednej orientacji na skali od 0 do 100%."
+#~ msgid "Wynik jednej orientacji na skali od 0 do 100%."
+#~ msgstr "Wynik jednej orientacji na skali od 0 do 100%."
 
 #: src/components/editor/AvatarParts/AvatarParts.constants.ts
 msgid "Oliwkowy"
@@ -681,6 +779,10 @@ msgstr "Wróć"
 msgid "parlament"
 msgstr "parlament"
 
+#: src/constants/glossary.ts
+msgid "Pasek od 0 do 100% dla jednego możliwego wyniku quizu. Jego długość to punkty zdobyte w odpowiedziach podzielone przez najwięcej punktów, jakie ten wynik mógł zdobyć. Pionowa kreska, jeśli jest, to punkt odniesienia wybrany przez autora quizu."
+msgstr "Pasek od 0 do 100% dla jednego możliwego wyniku quizu. Jego długość to punkty zdobyte w odpowiedziach podzielone przez najwięcej punktów, jakie ten wynik mógł zdobyć. Pionowa kreska, jeśli jest, to punkt odniesienia wybrany przez autora quizu."
+
 #: src/components/editor/AvatarParts/AvatarParts.constants.ts
 msgid "Odcień skóry"
 msgstr "Odcień skóry"
@@ -719,6 +821,10 @@ msgstr "{minor}: prawie bez wpływu."
 msgid "Mucha"
 msgstr "Mucha"
 
+#: src/constants/glossary.ts
+msgid "Pokazuje możliwy wynik quizu z najwyższym procentem dopasowania, z jego obrazkiem i opisem. Procent to punkty zdobyte w odpowiedziach podzielone przez najwięcej punktów, jakie ten wynik mógł zdobyć w quizie. Poniżej 50% nagłówek nie mówi o dopasowaniu, chyba że autor quizu zdecydował inaczej."
+msgstr "Pokazuje możliwy wynik quizu z najwyższym procentem dopasowania, z jego obrazkiem i opisem. Procent to punkty zdobyte w odpowiedziach podzielone przez najwięcej punktów, jakie ten wynik mógł zdobyć w quizie. Poniżej 50% nagłówek nie mówi o dopasowaniu, chyba że autor quizu zdecydował inaczej."
+
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-axis-closeness-double"
 msgid "To widać coraz wyraźniej"
@@ -740,6 +846,10 @@ msgstr "Dobre oko"
 #: src/constants/home.ts
 msgid "8 min"
 msgstr "8 min"
+
+#: src/constants/llms.ts
+msgid "Jak działa algorytm myPolitics (PDF)"
+msgstr "Jak działa algorytm myPolitics (PDF)"
 
 #: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialogBody/OrientationDetailsDialogBody.tsx
 #~ msgid "Strona internetowa"
@@ -805,8 +915,12 @@ msgid "Krawat w paski"
 msgstr "Krawat w paski"
 
 #: src/constants/glossary.ts
-msgid "Orientacje od najbliższej do najdalszej, każda z wynikiem w procentach."
-msgstr "Orientacje od najbliższej do najdalszej, każda z wynikiem w procentach."
+#~ msgid "Orientacje od najbliższej do najdalszej, każda z wynikiem w procentach."
+#~ msgstr "Orientacje od najbliższej do najdalszej, każda z wynikiem w procentach."
+
+#: src/components/shared/Footer/FooterLegal/FooterConsentButton/FooterConsentButton.tsx
+msgid "Ustawienia cookies"
+msgstr "Ustawienia cookies"
 
 #: src/components/editor/SymbolPicker/SymbolPicker.tsx
 msgid "Kategoria symbolu"
@@ -831,9 +945,17 @@ msgstr "Pomiń"
 msgid "Nie udało się wysłać linku na Twój e-mail. Twoje wyniki są gotowe. Zapisz adres strony z wynikami, żeby móc do nich wrócić."
 msgstr "Nie udało się wysłać linku na Twój e-mail. Twoje wyniki są gotowe. Zapisz adres strony z wynikami, żeby móc do nich wrócić."
 
+#: src/components/consent/ConsentDialog/ConsentQuestion/ConsentQuestion.tsx
+msgid "Nasza strona internetowa używa plików cookies (tzw. ciasteczka) w celach statystycznych, reklamowych oraz funkcjonalnych. Dzięki nim możemy indywidualnie dostosować stronę do Twoich potrzeb. Podstawą przetwarzania cookies jest Twoja zgoda. W każdej chwili możesz cofnąć zgodę poprzez zmianę ustawień przeglądarki lub w sposób wskazany w naszej <0>polityce prywatności</0>."
+msgstr "Nasza strona internetowa używa plików cookies (tzw. ciasteczka) w celach statystycznych, reklamowych oraz funkcjonalnych. Dzięki nim możemy indywidualnie dostosować stronę do Twoich potrzeb. Podstawą przetwarzania cookies jest Twoja zgoda. W każdej chwili możesz cofnąć zgodę poprzez zmianę ustawień przeglądarki lub w sposób wskazany w naszej <0>polityce prywatności</0>."
+
 #: src/constants/home.ts
 msgid "Preferencje muzyczne"
 msgstr "Preferencje muzyczne"
+
+#: src/components/editor/EditorShell/EditorShell.tsx
+msgid "Nagłówek edytora"
+msgstr "Nagłówek edytora"
 
 #: src/constants/avatar/avatarSymbols.ts
 msgid "książka"
@@ -868,6 +990,10 @@ msgstr "Quiz zapiszemy na Twoim koncie. Pierwsze logowanie je zakłada."
 msgctxt "checkpoint-stats-for"
 msgid "Jesteś w małej grupie"
 msgstr "Jesteś w małej grupie"
+
+#: src/components/editor/AxisCategory/AxisCategoryMenu/AxisCategoryMenu.tsx
+msgid "Kategoria osi"
+msgstr "Kategoria osi"
 
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-stats-for"
@@ -930,6 +1056,10 @@ msgstr "Waga"
 #: src/constants/avatar/avatarSymbols.ts
 msgid "klucz płaski"
 msgstr "klucz płaski"
+
+#: src/constants/glossary.ts
+msgid "Mapa z dwóch osi: poziomej i pionowej. Na każdej osi procent jednej strony odejmuje się od procentu drugiej i to wyznacza położenie punktu. Im dalej od środka leży punkt, tym wyraźniej wynik skłania się ku stronom osi, a ćwiartka mówi, ku którym."
+msgstr "Mapa z dwóch osi: poziomej i pionowej. Na każdej osi procent jednej strony odejmuje się od procentu drugiej i to wyznacza położenie punktu. Im dalej od środka leży punkt, tym wyraźniej wynik skłania się ku stronom osi, a ćwiartka mówi, ku którym."
 
 #: src/components/results/NolanChart/OpenControl/OpenControl.tsx
 msgid "Ukryj osie"
@@ -1005,6 +1135,10 @@ msgstr "To znaczy?"
 msgid "Części postaci"
 msgstr "Części postaci"
 
+#: src/constants/llms.ts
+msgid "myPolitics to bezpłatne quizy polityczne Fundacji Generacja Innowacja. Pokazują, jakie masz poglądy: najbliższe ideologie i partie oraz miejsce na osiach i kompasie politycznym, i pozwalają porównać wynik ze znajomymi. Quiz rozwiązuje się bez zakładania konta."
+msgstr "myPolitics to bezpłatne quizy polityczne Fundacji Generacja Innowacja. Pokazują, jakie masz poglądy: najbliższe ideologie i partie oraz miejsce na osiach i kompasie politycznym, i pozwalają porównać wynik ze znajomymi. Quiz rozwiązuje się bez zakładania konta."
+
 #: src/components/editor/OrientationPool/OrientationPool.tsx
 msgid "Nowa orientacja"
 msgstr "Nowa orientacja"
@@ -1024,13 +1158,17 @@ msgid "Zgłaszamy wniosek formalny"
 msgstr "Zgłaszamy wniosek formalny"
 
 #: src/constants/glossary.ts
-msgid "Pierwszy moduł wyników: orientacja, do której uczestnikowi najbliżej, z jej awatarem i opisem."
-msgstr "Pierwszy moduł wyników: orientacja, do której uczestnikowi najbliżej, z jej awatarem i opisem."
+#~ msgid "Pierwszy moduł wyników: orientacja, do której uczestnikowi najbliżej, z jej awatarem i opisem."
+#~ msgstr "Pierwszy moduł wyników: orientacja, do której uczestnikowi najbliżej, z jej awatarem i opisem."
 
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-nolan-path-partial"
 msgid "Masz już za sobą {count} ćwiartki kompasu, a quiz jeszcze trwa."
 msgstr "Masz już za sobą {count} ćwiartki kompasu, a quiz jeszcze trwa."
+
+#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.constants.ts
+msgid "Monitorowanie i analizowanie kliknięć na stronie i zachowania użytkownika"
+msgstr "Monitorowanie i analizowanie kliknięć na stronie i zachowania użytkownika"
 
 #: src/components/account/SignInPanel/SignInPanelError/SignInPanelError.tsx
 msgid "Nie udało się zalogować przez {inflectedName}. Spróbuj za chwilę albo wybierz inny sposób."
@@ -1066,6 +1204,10 @@ msgstr "Proszę, proszę"
 msgid "w prawo"
 msgstr "w prawo"
 
+#: src/components/editor/ReviewBanner/ReviewBanner.tsx
+msgid "Uwagi ze sprawdzenia"
+msgstr "Uwagi ze sprawdzenia"
+
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-axis-puzzle-ask"
 msgid "Po której stronie wypadasz na tym etapie quizu? Zgadnij!"
@@ -1087,6 +1229,10 @@ msgstr "koło zębate"
 msgid "Jesteśmy za, a nawet przeciw"
 msgstr "Jesteśmy za, a nawet przeciw"
 
+#: src/components/editor/ReviewBanner/ReviewBanner.tsx
+msgid "Quiz czeka na sprawdzenie"
+msgstr "Quiz czeka na sprawdzenie"
+
 #: src/constants/home.ts
 msgid "Orientacja seksualna"
 msgstr "Orientacja seksualna"
@@ -1095,9 +1241,17 @@ msgstr "Orientacja seksualna"
 msgid "Znajomy"
 msgstr "Znajomy"
 
+#: src/components/editor/EditorShell/EditorConflictModal/EditorConflictModal.tsx
+msgid "Szkic zmienił się w innej karcie"
+msgstr "Szkic zmienił się w innej karcie"
+
 #: src/components/editor/AvatarParts/AvatarParts.constants.ts
 msgid "Najciemniejszy"
 msgstr "Najciemniejszy"
+
+#: src/components/editor/EditorShell/EditorSaveStatus/EditorSaveStatus.tsx
+msgid "Szkic · zapisano"
+msgstr "Szkic · zapisano"
 
 #: src/components/editor/AvatarParts/AvatarParts.constants.ts
 msgid "Strój ludowy"
@@ -1140,6 +1294,10 @@ msgstr "Wróć do grup"
 msgid "Google"
 msgstr "Google"
 
+#: src/components/editor/SubmitForReview/WithdrawReviewButton/WithdrawReviewButton.tsx
+msgid "Wycofaj, aby edytować"
+msgstr "Wycofaj, aby edytować"
+
 #: src/components/shared/AuthDialogProvider/AuthDialog/AuthDialog.tsx
 msgid "Najpierw zaloguj się"
 msgstr "Najpierw zaloguj się"
@@ -1160,9 +1318,18 @@ msgstr "Inne"
 msgid "serce"
 msgstr "serce"
 
+#: src/constants/glossary.ts
+msgid "Lista możliwych wyników quizu od najlepiej do najsłabiej dopasowanego. Przy każdym jest procent: punkty zdobyte w odpowiedziach podzielone przez najwięcej punktów, jakie ten wynik mógł zdobyć w quizie. Gdy lista jest podzielona na kategorie pytań, procenty w każdej liczą się tylko z jej pytań."
+msgstr "Lista możliwych wyników quizu od najlepiej do najsłabiej dopasowanego. Przy każdym jest procent: punkty zdobyte w odpowiedziach podzielone przez najwięcej punktów, jakie ten wynik mógł zdobyć w quizie. Gdy lista jest podzielona na kategorie pytań, procenty w każdej liczą się tylko z jej pytań."
+
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts
 msgid "Sprawdzamy czy przekraczasz próg"
 msgstr "Sprawdzamy czy przekraczasz próg"
+
+#. placeholder {0}: axis.position + 1
+#: src/components/editor/EditorShell/EditorTodo/EditorTodoList/utils/getIssueTitle.ts
+msgid "Oś {0}"
+msgstr "Oś {0}"
 
 #: src/components/editor/RichTextField/RichTextToolbar/RichTextLinkForm/RichTextLinkForm.tsx
 msgid "Usuń link"
@@ -1210,6 +1377,10 @@ msgstr "Z orientacją"
 msgid "Mundur"
 msgstr "Mundur"
 
+#: src/components/consent/ConsentDialog/ConsentQuestion/ConsentQuestion.tsx
+msgid "Cenimy Twoją prywatność"
+msgstr "Cenimy Twoją prywatność"
+
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-position-puzzle-hit"
 msgid "Trafione!"
@@ -1234,6 +1405,10 @@ msgstr "krzyż"
 #: src/constants/auth.ts
 msgid "Kontynuuj z Google"
 msgstr "Kontynuuj z Google"
+
+#: src/components/editor/ReviewBanner/ReviewBanner.tsx
+msgid "Czeka na sprawdzenie. Edycja wróci po wycofaniu."
+msgstr "Czeka na sprawdzenie. Edycja wróci po wycofaniu."
 
 #: src/constants/avatar/avatarSymbols.ts
 msgid "orzeł"
@@ -1260,6 +1435,10 @@ msgctxt "checkpoint-stats-for"
 msgid "Niewielu Was"
 msgstr "Niewielu Was"
 
+#: src/utils/document/getQuizPageMeta.ts
+msgid "{name} - quiz myPolitics"
+msgstr "{name} - quiz myPolitics"
+
 #: src/components/shared/Header/HeaderNav/HeaderNav.constants.ts
 msgid "Sondaże"
 msgstr "Sondaże"
@@ -1268,6 +1447,10 @@ msgstr "Sondaże"
 msgctxt "checkpoint-position-puzzle-ask"
 msgid "Tylko do jednej z tych opcji jest Ci naprawdę blisko. Wskaż ją!"
 msgstr "Tylko do jednej z tych opcji jest Ci naprawdę blisko. Wskaż ją!"
+
+#: src/components/editor/AxisCategory/AxisCategory.tsx
+msgid "Kategoria osi: {name}"
+msgstr "Kategoria osi: {name}"
 
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-axis-puzzle-miss"
@@ -1291,6 +1474,10 @@ msgstr "Nie ma jeszcze quizów tego rodzaju."
 msgid "Twoje dane pozostaną całkowicie anonimowe."
 msgstr "Twoje dane pozostaną całkowicie anonimowe."
 
+#: src/constants/page-heads.ts
+msgid "Tej strony nie ma w myPolitics. Wróć na stronę główną i wybierz quiz, który pokaże, jakie masz poglądy polityczne."
+msgstr "Tej strony nie ma w myPolitics. Wróć na stronę główną i wybierz quiz, który pokaże, jakie masz poglądy polityczne."
+
 #: src/constants/avatar/avatarSymbols.ts
 msgid "flaga UE"
 msgstr "flaga UE"
@@ -1299,6 +1486,10 @@ msgstr "flaga UE"
 #: src/components/results/NolanChart/ContributionsDialog/TopAnswersGroup/TopAnswersGroup.tsx
 msgid "{0, plural, one {i jeszcze # odpowiedź o tej samej sile} few {i jeszcze # odpowiedzi o tej samej sile} many {i jeszcze # odpowiedzi o tej samej sile} other {i jeszcze # odpowiedzi o tej samej sile}}"
 msgstr "{0, plural, one {i jeszcze # odpowiedź o tej samej sile} few {i jeszcze # odpowiedzi o tej samej sile} many {i jeszcze # odpowiedzi o tej samej sile} other {i jeszcze # odpowiedzi o tej samej sile}}"
+
+#: src/components/editor/EditorShell/EditorSaveStatus/EditorSaveStatus.tsx
+msgid "Czeka na sprawdzenie"
+msgstr "Czeka na sprawdzenie"
 
 #: src/components/results/NolanChart/utils/useMapDescription.ts
 msgid "{xAxis}: {x}, {yAxis}: {y}"
@@ -1342,6 +1533,14 @@ msgstr "Pokaż osie"
 msgid "Szczegóły: {0}"
 msgstr "Szczegóły: {0}"
 
+#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.tsx
+msgid "Akceptuję wybrane"
+msgstr "Akceptuję wybrane"
+
+#: src/components/editor/LanguagesSection/LanguageRow/LanguageRow.tsx
+msgid "główny"
+msgstr "główny"
+
 #: src/constants/quiz-draft.ts
 msgid "Tożsamość"
 msgstr "Tożsamość"
@@ -1349,6 +1548,11 @@ msgstr "Tożsamość"
 #: src/components/editor/AvatarParts/AvatarParts.constants.ts
 msgid "Platynowy"
 msgstr "Platynowy"
+
+#. placeholder {0}: question.position + 1
+#: src/components/editor/EditorShell/EditorTodo/EditorTodoList/utils/getIssueTitle.ts
+msgid "Pytanie {0}"
+msgstr "Pytanie {0}"
 
 #: src/constants/avatar/avatarSymbols.ts
 msgid "pinezka"
@@ -1388,8 +1592,8 @@ msgid "Mam ukończone 16 lat."
 msgstr "Mam ukończone 16 lat."
 
 #: src/constants/glossary.ts
-msgid "Mapa z dwóch osi: poziomej i pionowej. Uczestnik widzi swój punkt na mapie."
-msgstr "Mapa z dwóch osi: poziomej i pionowej. Uczestnik widzi swój punkt na mapie."
+#~ msgid "Mapa z dwóch osi: poziomej i pionowej. Uczestnik widzi swój punkt na mapie."
+#~ msgstr "Mapa z dwóch osi: poziomej i pionowej. Uczestnik widzi swój punkt na mapie."
 
 #: src/components/account/AccountSetupForm/AccountSetupForm.tsx
 msgid "Nie udało się zapisać konta. Spróbuj jeszcze raz."
@@ -1422,6 +1626,10 @@ msgstr "Polityka prywatności."
 msgid "Przedziałek"
 msgstr "Przedziałek"
 
+#: src/components/editor/SubmitForReview/SendForReviewModal/SendForReviewModal.tsx
+msgid "Wysłać quiz do sprawdzenia?"
+msgstr "Wysłać quiz do sprawdzenia?"
+
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.tsx
 #: src/components/survey/SurveyResultsCalculation/SurveyResultsCalculation.constants.ts
 msgid "Zobacz wyniki"
@@ -1430,6 +1638,10 @@ msgstr "Zobacz wyniki"
 #: src/components/results/ResultsColumns/ResultsColumn/ResultsModule/ModuleDrawing/ModuleDrawing.tsx
 msgid "Zweryfikowany"
 msgstr "Zweryfikowany"
+
+#: src/components/editor/AxisTypeSelect/AxisTypeSelect.tsx
+msgid "Typ osi"
+msgstr "Typ osi"
 
 #: src/components/editor/AvatarParts/AvatarParts.constants.ts
 msgid "Kolor wykończenia"
@@ -1456,6 +1668,18 @@ msgstr "Informacje: {name}"
 #: src/components/editor/AvatarParts/AvatarParts.constants.ts
 msgid "Blond"
 msgstr "Blond"
+
+#: src/components/editor/EditorShell/EditorConflictModal/EditorConflictModal.tsx
+msgid "Zmiany z tej karty nie zostały zapisane. Wczytaj zapisany szkic albo najpierw wyeksportuj wersję z tej karty, żeby jej nie stracić."
+msgstr "Zmiany z tej karty nie zostały zapisane. Wczytaj zapisany szkic albo najpierw wyeksportuj wersję z tej karty, żeby jej nie stracić."
+
+#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.tsx
+msgid "Więcej o plikach cookies w <0>polityce prywatności</0>."
+msgstr "Więcej o plikach cookies w <0>polityce prywatności</0>."
+
+#: src/components/editor/EditorShell/EditorSaveStatus/EditorSaveStatus.tsx
+msgid "Zapisywanie…"
+msgstr "Zapisywanie…"
 
 #: src/components/editor/AvatarParts/AvatarParts.constants.ts
 msgid "Granatowy"
@@ -1508,10 +1732,18 @@ msgstr "Żadna odpowiedź nie wpływa na wynik"
 msgid "+20K osób"
 msgstr "+20K osób"
 
+#: src/components/editor/LanguagesSection/LanguagesSection.tsx
+msgid "Wszystkie teksty quizu w tym języku"
+msgstr "Wszystkie teksty quizu w tym języku"
+
 #: src/components/editor/AvatarParts/AvatarParts.constants.ts
 #: src/components/editor/AvatarParts/AvatarPartsPanel/AvatarPartsPanel.test.tsx
 msgid "Włosy"
 msgstr "Włosy"
+
+#: src/components/editor/EditorShell/EditorSaveStatus/EditorSaveStatus.tsx
+msgid "Nie zapisano"
+msgstr "Nie zapisano"
 
 #: src/components/legal/LegalSummary/LegalSummary.tsx
 msgid "To skrót najważniejszych informacji. Wiążąca jest pełna treść dokumentu poniżej."
@@ -1532,6 +1764,10 @@ msgstr "Wolę nie podawać"
 #: src/components/editor/AvatarParts/AvatarParts.constants.ts
 msgid "Kilkudniowy"
 msgstr "Kilkudniowy"
+
+#: src/constants/llms.ts
+msgid "Jawny opis algorytmu, który dopasowuje odpowiedzi do poglądów."
+msgstr "Jawny opis algorytmu, który dopasowuje odpowiedzi do poglądów."
 
 #: src/components/editor/AvatarParts/AvatarParts.constants.ts
 msgid "Biały"
@@ -1566,6 +1802,14 @@ msgstr "Czytamy programy partii"
 msgid "Podkręcone wąsy"
 msgstr "Podkręcone wąsy"
 
+#: src/components/editor/EditorShell/EditorTodo/EditorTodoList/utils/getIssueTitle.ts
+msgid "Wyniki: {type}"
+msgstr "Wyniki: {type}"
+
+#: src/components/editor/EditorShell/EditorTryLink/EditorTryLink.tsx
+msgid "Wypróbuj"
+msgstr "Wypróbuj"
+
 #: src/components/editor/AvatarParts/AvatarParts.constants.ts
 msgid "Błękitny"
 msgstr "Błękitny"
@@ -1598,6 +1842,11 @@ msgstr "Wpisz treść odpowiedzi"
 msgid "Ze znajomym"
 msgstr "Ze znajomym"
 
+#: src/components/editor/AxisCategory/AxisCategory.tsx
+#: src/components/editor/AxisCategory/AxisCategoryMenu/AxisCategoryMenu.tsx
+msgid "Bez kategorii"
+msgstr "Bez kategorii"
+
 #: src/components/editor/AvatarParts/AvatarParts.constants.ts
 msgid "Z czubem"
 msgstr "Z czubem"
@@ -1614,17 +1863,29 @@ msgstr "Biegun"
 msgid "Odwiedź nasz profil na Instagramie"
 msgstr "Odwiedź nasz profil na Instagramie"
 
+#: src/components/editor/EditorShell/EditorTodo/EditorTodoList/EditorTodoItem/EditorTodoItem.tsx
+msgid "Uwaga"
+msgstr "Uwaga"
+
 #: src/constants/avatar/avatarSymbols.ts
 msgid "krawat w pasy"
 msgstr "krawat w pasy"
 
 #: src/constants/glossary.ts
-msgid "Orientacja najbliższa uczestnikowi, pokazana jako postać z opisem."
-msgstr "Orientacja najbliższa uczestnikowi, pokazana jako postać z opisem."
+#~ msgid "Orientacja najbliższa uczestnikowi, pokazana jako postać z opisem."
+#~ msgstr "Orientacja najbliższa uczestnikowi, pokazana jako postać z opisem."
 
 #: src/constants/avatar/avatarSymbols.ts
 msgid "kłos"
 msgstr "kłos"
+
+#: src/components/editor/SubmitForReview/SendForReviewModal/SendForReviewModal.tsx
+msgid "wyniki da się uczciwie policzyć"
+msgstr "wyniki da się uczciwie policzyć"
+
+#: src/components/editor/SubmitForReview/SendForReviewModal/SendForReviewModal.tsx
+msgid "opis i obrazy pasują do tematu"
+msgstr "opis i obrazy pasują do tematu"
 
 #: src/components/results/HorizontalBarChart/HorizontalBarChartCategories/HorizontalBarChartOpenCategory/HorizontalBarChartOpenCategory.tsx
 msgid "Wróć do kategorii"
@@ -1696,9 +1957,13 @@ msgstr "pięść"
 msgid "Koszula"
 msgstr "Koszula"
 
+#: src/constants/page-heads.ts
+msgid "Mój wynik w quizie myPolitics"
+msgstr "Mój wynik w quizie myPolitics"
+
 #: src/constants/glossary.ts
-msgid "Cechy orientacji, do których uczestnikowi najbliżej, wypisane jako krótkie hasła."
-msgstr "Cechy orientacji, do których uczestnikowi najbliżej, wypisane jako krótkie hasła."
+#~ msgid "Cechy orientacji, do których uczestnikowi najbliżej, wypisane jako krótkie hasła."
+#~ msgstr "Cechy orientacji, do których uczestnikowi najbliżej, wypisane jako krótkie hasła."
 
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-halfway"
@@ -1714,6 +1979,7 @@ msgid "{name} jest blisko Ciebie"
 msgstr "{name} jest blisko Ciebie"
 
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonViews.constants.ts
+#: src/constants/editor.ts
 msgid "Wyniki"
 msgstr "Wyniki"
 
@@ -1791,6 +2057,11 @@ msgstr "Brak zdobytych cech"
 msgid "To nie jest identyfikator wyników."
 msgstr "To nie jest identyfikator wyników."
 
+#. placeholder {0}: issues.length
+#: src/components/editor/EditorShell/EditorTodo/EditorTodo.tsx
+msgid "{0} do uzupełnienia"
+msgstr "{0} do uzupełnienia"
+
 #: src/components/home/QuizSection/QuizSectionTabs/QuizSectionTabs.constants.ts
 #: src/components/shared/FilterChips/FilterChips.tsx
 msgid "Wszystkie"
@@ -1807,6 +2078,11 @@ msgstr "żarówka"
 #: src/components/shared/Header/Header.tsx
 msgid "Zamknij menu nawigacji"
 msgstr "Zamknij menu nawigacji"
+
+#: src/components/editor/EditorShell/EditorTodo/EditorTodo.tsx
+#: src/components/editor/EditorShell/EditorTodo/EditorTodoList/EditorTodoList.tsx
+msgid "Do uzupełnienia"
+msgstr "Do uzupełnienia"
 
 #. placeholder {0}: labelOf(active)
 #: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts
@@ -1868,8 +2144,14 @@ msgstr "Zagadka trwa"
 msgid "myPolitics"
 msgstr "myPolitics"
 
+#: src/constants/page-heads.ts
+msgid "Sprawdź swoje poglądy w darmowych quizach politycznych myPolitics. Poznaj swoją ideologię, najbliższą partię i porównaj wynik ze znajomymi."
+msgstr "Sprawdź swoje poglądy w darmowych quizach politycznych myPolitics. Poznaj swoją ideologię, najbliższą partię i porównaj wynik ze znajomymi."
+
 #: src/components/account/AccountSetupForm/AccountSetupForm.tsx
 #: src/components/editor/ConfirmDeleteModal/ConfirmDeleteModal.tsx
+#: src/components/editor/SubmitForReview/SendForReviewModal/SendForReviewModal.tsx
+#: src/components/editor/SubmitForReview/WithdrawReviewModal/WithdrawReviewModal.tsx
 msgid "Anuluj"
 msgstr "Anuluj"
 
@@ -1987,11 +2269,19 @@ msgstr "Wykształcenie"
 msgid "Logowanie przerwane"
 msgstr "Logowanie przerwane"
 
+#: src/components/editor/EditorShell/EditorTitle/EditorTitle.tsx
+msgid "Bez tytułu"
+msgstr "Bez tytułu"
+
 #. placeholder {0}: labelOf(active)
 #. placeholder {1}: labelOf(over)
 #: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts
 msgid "{0} już jest w: {1}. Nic nie zmieniono."
 msgstr "{0} już jest w: {1}. Nic nie zmieniono."
+
+#: src/constants/llms.ts
+msgid "Dokumenty"
+msgstr "Dokumenty"
 
 #: src/components/editor/OrientationPool/OrientationPool.tsx
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/OrientationList/OrientationList.tsx
@@ -2021,6 +2311,10 @@ msgstr "gałązka oliwna"
 msgid "Wersja {version} z {day}"
 msgstr "Wersja {version} z {day}"
 
+#: src/constants/llms.ts
+msgid "Kontakt"
+msgstr "Kontakt"
+
 #: src/components/editor/AvatarParts/AvatarPartsHead/AvatarPartsHead.tsx
 msgid "K"
 msgstr "K"
@@ -2030,6 +2324,10 @@ msgctxt "checkpoint-nolan-path-partial"
 msgid "W trakcie wykonywania quizu Twoja pozycja przeszła już przez {count} ćwiartki kompasu!"
 msgstr "W trakcie wykonywania quizu Twoja pozycja przeszła już przez {count} ćwiartki kompasu!"
 
+#: src/constants/page-heads.ts
+msgid "myPolitics - quizy polityczne i test poglądów"
+msgstr "myPolitics - quizy polityczne i test poglądów"
+
 #: src/constants/home.ts
 msgid "<0>Wróć do czasów transformacji!</0> Sprawdź, do której partii lat 90. byłoby Ci najbliżej."
 msgstr "<0>Wróć do czasów transformacji!</0> Sprawdź, do której partii lat 90. byłoby Ci najbliżej."
@@ -2038,6 +2336,10 @@ msgstr "<0>Wróć do czasów transformacji!</0> Sprawdź, do której partii lat 
 #: src/components/results/NolanChart/ContributionsDialog/utils/useArrowMoves.ts
 msgid "w lewo"
 msgstr "w lewo"
+
+#: src/components/editor/AxisCategory/AxisCategoryMenu/GroupLeadChoice/GroupLeadChoice.tsx
+msgid "Ta oś nazywa grupę"
+msgstr "Ta oś nazywa grupę"
 
 #: src/components/shared/OrientationSlot/OrientationSlotAdd/OrientationSlotAdd.tsx
 #: src/constants/glossary.ts
@@ -2110,7 +2412,12 @@ msgstr "Wymień się identyfikatorami wyników ze znajomym, aby porównać wzaje
 msgid "Pełny opis"
 msgstr "Pełny opis"
 
+#: src/components/editor/SubmitForReview/SendForReviewButton/SendForReviewButton.tsx
+msgid "{blockingCount, plural, one {Uzupełnij # rzecz, aby wysłać} few {Uzupełnij # rzeczy, aby wysłać} many {Uzupełnij # rzeczy, aby wysłać} other {Uzupełnij # rzeczy, aby wysłać}}"
+msgstr "{blockingCount, plural, one {Uzupełnij # rzecz, aby wysłać} few {Uzupełnij # rzeczy, aby wysłać} many {Uzupełnij # rzeczy, aby wysłać} other {Uzupełnij # rzeczy, aby wysłać}}"
+
 #: src/components/shared/Header/HeaderAccount/HeaderAccountSignIn/HeaderAccountSignIn.tsx
+#: src/constants/page-heads.ts
 msgid "Zaloguj się"
 msgstr "Zaloguj się"
 
@@ -2155,6 +2462,10 @@ msgstr "Czarny"
 #: src/components/account/AccountSetupForm/AccountSetupForm.tsx
 msgid "Gotowe"
 msgstr "Gotowe"
+
+#: src/components/editor/SubmitForReview/WithdrawReviewModal/WithdrawReviewModal.tsx
+msgid "Quiz wróci do szkicu i znów będzie można go edytować. Do publikacji trzeba go wysłać ponownie."
+msgstr "Quiz wróci do szkicu i znów będzie można go edytować. Do publikacji trzeba go wysłać ponownie."
 
 #: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts
 msgid "Odwiedź nasz profil na Facebooku"
@@ -2204,8 +2515,8 @@ msgid "Przeciw"
 msgstr "Przeciw"
 
 #: src/constants/glossary.ts
-msgid "Kilka osi jedna pod drugą, każda ze znacznikiem wyniku uczestnika."
-msgstr "Kilka osi jedna pod drugą, każda ze znacznikiem wyniku uczestnika."
+#~ msgid "Kilka osi jedna pod drugą, każda ze znacznikiem wyniku uczestnika."
+#~ msgstr "Kilka osi jedna pod drugą, każda ze znacznikiem wyniku uczestnika."
 
 #: src/components/editor/ImageDrop/ImageDropMessage/ImageDropMessage.tsx
 msgid "Nie udało się odczytać obrazu."
@@ -2238,6 +2549,10 @@ msgstr "+40K osób"
 #: src/components/editor/AvatarParts/AvatarParts.constants.ts
 msgid "Fryzura"
 msgstr "Fryzura"
+
+#: src/components/consent/ConsentDialog/ConsentQuestion/ConsentQuestion.tsx
+msgid "Administratorem Twoich danych jest <0>Fundacja Generacja Innowacja</0>, ul. Twarda 18, 00-105 Warszawa, KRS 0001041229. Z pełnymi zasadami możesz zapoznać się w naszych dedykowanych klauzulach informacyjnych."
+msgstr "Administratorem Twoich danych jest <0>Fundacja Generacja Innowacja</0>, ul. Twarda 18, 00-105 Warszawa, KRS 0001041229. Z pełnymi zasadami możesz zapoznać się w naszych dedykowanych klauzulach informacyjnych."
 
 #: src/constants/quiz-draft.ts
 msgid "Pytanie ma bardzo dużo odpowiedzi"
@@ -2288,6 +2603,14 @@ msgstr "+10K osób"
 msgid "Bluzka z dekoltem"
 msgstr "Bluzka z dekoltem"
 
+#: src/constants/page-heads.ts
+msgid "Najbardziej zaawansowany test poglądów politycznych. Poznaj swoją tożsamość, najbliższą ideologię i partię, a wynik porównaj ze znajomymi."
+msgstr "Najbardziej zaawansowany test poglądów politycznych. Poznaj swoją tożsamość, najbliższą ideologię i partię, a wynik porównaj ze znajomymi."
+
+#: src/constants/llms.ts
+msgid "Jak liczymy wyniki"
+msgstr "Jak liczymy wyniki"
+
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts
 msgid "Zasadnicze zawodowe"
 msgstr "Zasadnicze zawodowe"
@@ -2300,7 +2623,7 @@ msgstr "Czerwony"
 msgid "Kolorujemy wykresy"
 msgstr "Kolorujemy wykresy"
 
-#: src/root.tsx
+#: src/utils/document/getSiteMeta.ts
 msgid "Logo myPolitics"
 msgstr "Logo myPolitics"
 
@@ -2341,9 +2664,22 @@ msgstr "Lewa górna ćwiartka"
 msgid "Algorytm jest jawny"
 msgstr "Algorytm jest jawny"
 
+#: src/constants/glossary.ts
+msgid "Oś z dwiema przeciwnymi stronami. Każda strona ma swój procent: punkty zdobyte w odpowiedziach podzielone przez najwięcej punktów, jakie ta strona mogła zdobyć. Wynik jest bliżej tej strony, która ma wyższy procent."
+msgstr "Oś z dwiema przeciwnymi stronami. Każda strona ma swój procent: punkty zdobyte w odpowiedziach podzielone przez najwięcej punktów, jakie ta strona mogła zdobyć. Wynik jest bliżej tej strony, która ma wyższy procent."
+
+#: src/components/consent/ConsentDialog/ConsentDialogFrame/ConsentDialogFrame.tsx
 #: src/components/shared/Footer/FooterLeft/FooterLeft.tsx
 msgid "Generacja Innowacja"
 msgstr "Generacja Innowacja"
+
+#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.constants.ts
+msgid "Publikowanie i zarządzanie kampaniami reklamowymi w celu docierania do odpowiednich odbiorców i promowania produktów lub usług."
+msgstr "Publikowanie i zarządzanie kampaniami reklamowymi w celu docierania do odpowiednich odbiorców i promowania produktów lub usług."
+
+#: src/components/editor/LanguagesSection/LanguageAdd/LanguageAdd.tsx
+msgid "Dodaj język"
+msgstr "Dodaj język"
 
 #: src/constants/quiz-draft.ts
 msgid "Organizacje"
@@ -2431,6 +2767,10 @@ msgstr "Cofnij porównanie"
 #: src/components/survey/SurveyQuestion/SurveyQuestionExplanation/SurveyQuestionExplanation.constants.ts
 msgid "Sprawdź wyjaśnienie"
 msgstr "Sprawdź wyjaśnienie"
+
+#: src/constants/page-heads.ts
+msgid "Zobacz mój wynik w quizie myPolitics i sprawdź, jakie poglądy polityczne masz Ty: ideologię, najbliższą partię i porównanie ze znajomymi."
+msgstr "Zobacz mój wynik w quizie myPolitics i sprawdź, jakie poglądy polityczne masz Ty: ideologię, najbliższą partię i porównanie ze znajomymi."
 
 #: src/constants/avatar/avatarSymbols.ts
 msgid "panel słoneczny"
@@ -2541,6 +2881,7 @@ msgid "Wyszło inaczej, niż się spodziewasz."
 msgstr "Wyszło inaczej, niż się spodziewasz."
 
 #: src/components/shared/Header/HeaderNav/HeaderNav.constants.ts
+#: src/constants/llms.ts
 msgid "Quizy"
 msgstr "Quizy"
 
@@ -2570,6 +2911,11 @@ msgstr "Odwiedź nasz profil na Telegramie"
 #: src/components/editor/AvatarParts/AvatarPartsHead/AvatarPartsHead.tsx
 msgid "M"
 msgstr "M"
+
+#: src/components/editor/SubmitForReview/SendForReviewButton/SendForReviewButton.tsx
+#: src/components/editor/SubmitForReview/SendForReviewModal/SendForReviewModal.tsx
+msgid "Wyślij do sprawdzenia"
+msgstr "Wyślij do sprawdzenia"
 
 #: src/components/survey/SurveyCheckpoint/SurveyCheckpoint.tsx
 msgid "Checkpoint"
@@ -2612,6 +2958,10 @@ msgstr "Idea"
 msgid "albo przeciągnij tutaj"
 msgstr "albo przeciągnij tutaj"
 
+#: src/components/editor/EditorShell/EditorConflictModal/EditorConflictModal.tsx
+msgid "Eksportuj tę wersję"
+msgstr "Eksportuj tę wersję"
+
 #: src/components/survey/SurveyCheckpointAxisPuzzle/utils/useAxisPuzzleDescription.ts
 msgid "„{start}” i „{end}”: wynik ukryty"
 msgstr "„{start}” i „{end}”: wynik ukryty"
@@ -2627,6 +2977,10 @@ msgstr "mężczyzna"
 #: src/constants/glossary.ts
 msgid "Orientacje na końcach osi. Na jednym końcu może być kilka orientacji."
 msgstr "Orientacje na końcach osi. Na jednym końcu może być kilka orientacji."
+
+#: src/components/editor/LanguagesSection/LanguagesSection.tsx
+msgid "Języki"
+msgstr "Języki"
 
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-halfway"
@@ -2705,6 +3059,10 @@ msgstr "w górę"
 msgid "Filozoficzny"
 msgstr "Filozoficzny"
 
+#: src/components/editor/LanguagesSection/LanguagesSection.tsx
+msgid "Usunąć język „{removedName}”?"
+msgstr "Usunąć język „{removedName}”?"
+
 #: src/components/legal/LegalDocument/LegalDocumentHeader/LegalDocumentHeader.tsx
 msgid "Obowiązuje od"
 msgstr "Obowiązuje od"
@@ -2747,6 +3105,10 @@ msgstr "Losuj"
 #: src/constants/quiz-draft.ts
 msgid "Zwykła oś"
 msgstr "Zwykła oś"
+
+#: src/constants/llms.ts
+msgid "Fundacja, która prowadzi myPolitics."
+msgstr "Fundacja, która prowadzi myPolitics."
 
 #: src/components/editor/AvatarParts/AvatarParts.constants.ts
 msgid "Owalna"
@@ -2807,8 +3169,8 @@ msgid "O nas"
 msgstr "O nas"
 
 #: src/constants/glossary.ts
-msgid "Jedna oś z dwoma przeciwnymi stronami. Znacznik pokazuje, do której strony uczestnikowi bliżej."
-msgstr "Jedna oś z dwoma przeciwnymi stronami. Znacznik pokazuje, do której strony uczestnikowi bliżej."
+#~ msgid "Jedna oś z dwoma przeciwnymi stronami. Znacznik pokazuje, do której strony uczestnikowi bliżej."
+#~ msgstr "Jedna oś z dwoma przeciwnymi stronami. Znacznik pokazuje, do której strony uczestnikowi bliżej."
 
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-nolan-path-partial"
@@ -2861,6 +3223,10 @@ msgstr "Prawa górna ćwiartka"
 msgid "ludzie"
 msgstr "ludzie"
 
+#: src/components/editor/EditorShell/EditorTabs/EditorTabLabel/EditorTabLabel.tsx
+msgid "{count} do uzupełnienia"
+msgstr "{count} do uzupełnienia"
+
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-halfway"
 msgid "To już prawie koniec, pozostałe pytania zajmą ok. {minutes} min."
@@ -2895,6 +3261,10 @@ msgstr "Kolor ubrania"
 msgid "90 min"
 msgstr "90 min"
 
+#: src/components/editor/EditorShell/EditorSaveStatus/EditorSaveStatus.tsx
+msgid "Eksportuj"
+msgstr "Eksportuj"
+
 #: src/constants/home.ts
 msgid "Najdłuższy quiz na myPolitics!"
 msgstr "Najdłuższy quiz na myPolitics!"
@@ -2907,6 +3277,10 @@ msgstr "<0>Poznaj najbliższe sobie komitety wyborcze!</0> Dowiesz się także, 
 msgid "waga"
 msgstr "waga"
 
+#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.constants.ts
+msgid "Monitorowanie, analizowanie i optymalizacja ruchu"
+msgstr "Monitorowanie, analizowanie i optymalizacja ruchu"
+
 #: src/components/editor/OrientationTypeSelect/OrientationTypeSelect.tsx
 #: src/components/shared/OrientationPicker/OrientationPicker.tsx
 #: src/constants/glossary.ts
@@ -2917,7 +3291,11 @@ msgstr "Typ orientacji"
 msgid "Płeć"
 msgstr "Płeć"
 
-#: src/components/shared/OrientationPill/OrientationPillRemove/OrientationPillRemove.tsx
+#: src/constants/page-heads.ts
+msgid "Nie znaleziono strony"
+msgstr "Nie znaleziono strony"
+
+#: src/components/shared/RemoveButton/RemoveButton.tsx
 msgid "Usuń: {name}"
 msgstr "Usuń: {name}"
 
@@ -2928,6 +3306,10 @@ msgstr "Dzięki Twoim odpowiedziom w tej sekcji będziemy mogli przeanalizować 
 #: src/components/survey/SurveyEmailCapture/SurveyEmailCaptureField/SurveyEmailCaptureField.tsx
 msgid "Wpisz pełny adres e-mail, na przykład twoj@mail.com."
 msgstr "Wpisz pełny adres e-mail, na przykład twoj@mail.com."
+
+#: src/constants/glossary.ts
+msgid "Cechy, które można zdobyć w quizie. Cechę zdobywa się, gdy każde pytanie, które jej dotyczy, ma odpowiedź dającą jej najwięcej punktów. Pominięte pytanie odbiera cechę."
+msgstr "Cechy, które można zdobyć w quizie. Cechę zdobywa się, gdy każde pytanie, które jej dotyczy, ma odpowiedź dającą jej najwięcej punktów. Pominięte pytanie odbiera cechę."
 
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-nolan-path-full"
@@ -3034,6 +3416,14 @@ msgstr "<0>Regulamin</0> i <1>Politykę prywatności</1>."
 msgid "Broda"
 msgstr "Broda"
 
+#: src/constants/page-heads.ts
+msgid "Quiz prezydencki 2025"
+msgstr "Quiz prezydencki 2025"
+
+#: src/components/editor/SubmitForReview/SendForReviewModal/SendForReviewModal.tsx
+msgid "pytania są rzeczowe i nikogo nie obrażają"
+msgstr "pytania są rzeczowe i nikogo nie obrażają"
+
 #. placeholder {0}: labelOf(active)
 #: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts
 msgid "Podniesiono: {0}."
@@ -3055,6 +3445,10 @@ msgstr "Języki quizu"
 msgctxt "checkpoint-axis-closeness-double"
 msgid "Szala się przechyla"
 msgstr "Szala się przechyla"
+
+#: src/components/editor/EditorShell/EditorTodo/EditorTodoList/EditorTodoItem/EditorTodoItem.tsx
+msgid "Brakuje"
+msgstr "Brakuje"
 
 #: src/components/editor/AvatarParts/AvatarParts.constants.ts
 msgid "Ubranie"
@@ -3101,6 +3495,14 @@ msgstr "Backspace"
 msgid "Jednokrotny wybór"
 msgstr "Jednokrotny wybór"
 
+#: src/constants/page-heads.ts
+msgid "Zaloguj się do myPolitics lub załóż konto, w którym tworzysz własne quizy. Quizy rozwiążesz bez logowania."
+msgstr "Zaloguj się do myPolitics lub załóż konto, w którym tworzysz własne quizy. Quizy rozwiążesz bez logowania."
+
+#: src/constants/page-heads.ts
+msgid "Sprawdź, który kandydat w wyborach prezydenckich 2025 ma poglądy najbliższe Twoim, i porównaj z nimi swoje odpowiedzi."
+msgstr "Sprawdź, który kandydat w wyborach prezydenckich 2025 ma poglądy najbliższe Twoim, i porównaj z nimi swoje odpowiedzi."
+
 #: src/components/survey/SurveyEmailCapture/SurveyEmailCapture.tsx
 msgid "Wyślemy na Twój e-mail link do wyników, dzięki czemu łatwo do nich wrócisz."
 msgstr "Wyślemy na Twój e-mail link do wyników, dzięki czemu łatwo do nich wrócisz."
@@ -3120,6 +3522,15 @@ msgstr "Pokaż grupę"
 #: src/constants/home.ts
 msgid "7 min"
 msgstr "7 min"
+
+#: src/components/editor/EditorShell/EditorTodo/EditorTodoList/utils/getIssueTitle.ts
+msgid "Oś: {name}"
+msgstr "Oś: {name}"
+
+#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.tsx
+#: src/components/consent/ConsentDialog/ConsentQuestion/ConsentQuestion.tsx
+msgid "Akceptuję wszystkie"
+msgstr "Akceptuję wszystkie"
 
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-axis-closeness-single"
@@ -3148,6 +3559,8 @@ msgid "Tak, na tym etapie quizu prowadzi u Ciebie strona „{leading}”."
 msgstr "Tak, na tym etapie quizu prowadzi u Ciebie strona „{leading}”."
 
 #: src/components/account/AuthCard/AuthCard.tsx
+#: src/components/consent/ConsentDialog/ConsentDialogFrame/ConsentDialogFrame.tsx
+#: src/components/editor/EditorShell/EditorLocalNotice/EditorLocalNotice.tsx
 #: src/components/results/NolanChart/ContributionsDialog/ContributionsDialog.tsx
 #: src/components/results/ResultsColumns/ResultsColumn/ResultsModule/ModuleDrawing/ModuleInfoDialog/ModuleInfoDialog.tsx
 #: src/components/shared/GlossaryDrawer/GlossaryDrawer.tsx

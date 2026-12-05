@@ -1,6 +1,9 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
 
+import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
 import { openPage } from "../layout/openPage";
+
+startWithDecidedConsent();
 
 const HOME_PATH = "/";
 const PROMOTION_NAME = "Dołącz na Discord Fundacji Generacja Innowacja";
@@ -125,7 +128,7 @@ test.describe("Feature: Home page", () => {
 
       await expect(featured).toHaveCount(1);
       await expect(
-        featured.getByRole("button", { name: "Rozpocznij quiz" }),
+        featured.getByRole("link", { name: "Rozpocznij quiz" }),
       ).toHaveText("Rozpocznij");
       await expect(featured.getByText(FEATURED_LEAD)).toBeVisible();
     });

@@ -13,11 +13,12 @@ import {
 } from "@/constants/home";
 import { PATHS } from "@/constants/paths";
 import type { AuthAccount } from "@/types/auth";
+import { getSiteMeta } from "@/utils/document/getSiteMeta";
 import { createAuthAccount } from "@/utils/vitest/auth/createAuthAccount";
 import { createFakeAuthClient } from "@/utils/vitest/auth/createFakeAuthClient";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
-import HomePage from "./_index";
+import HomePage, { meta } from "./_index";
 
 const PROMOTION_NAME = "Dołącz na Discord Fundacji Generacja Innowacja";
 const FEATURED_TITLE = "myPolitics";
@@ -117,7 +118,7 @@ describe("<HomePage />", () => {
         featured.getByRole("heading", { level: 2, name: FEATURED_TITLE }),
       ).toBeInTheDocument();
       expect(
-        featured.getByRole("button", { name: "Rozpocznij quiz" }),
+        featured.getByRole("link", { name: "Rozpocznij quiz" }),
       ).toHaveTextContent("Rozpocznij");
       expect(
         featured.getByText(
@@ -216,7 +217,7 @@ describe("<HomePage />", () => {
       const router = renderPage();
 
       fireEvent.click(
-        getFeaturedCard().getByRole("button", { name: "Rozpocznij quiz" }),
+        getFeaturedCard().getByRole("link", { name: "Rozpocznij quiz" }),
       );
 
       expect(router.state.location.pathname).toBe(PATHS.quiz(FEATURED_QUIZ.id));
@@ -225,12 +226,24 @@ describe("<HomePage />", () => {
     });
   });
 
-  describe("when a quiz of the list is started", () => {
-    it("opens the address of that quiz", () => {
+  describe("given the quizzes of the list", () => {
+    it("links every quiz card to the address of its quiz", () => {
+      renderPage();
+
+      const quizLinks = screen
+        .getAllByRole("link", { name: "Rozpocznij quiz" })
+        .map((link) => link.getAttribute("href"));
+
+      expect(quizLinks).toContain("/quizzes/mypolitics");
+      expect(quizLinks).toContain("/quizzes/filozoficzny");
+      expect(quizLinks).toHaveLength(HOME_QUIZZES.length + 1);
+    });
+
+    it("opens a quiz of the list inside the app", () => {
       const router = renderPage();
 
       fireEvent.click(
-        getQuizCard("Eurowyborczy 2024").getByRole("button", {
+        getQuizCard("Eurowyborczy 2024").getByRole("link", {
           name: "Rozpocznij quiz",
         }),
       );
@@ -238,19 +251,6 @@ describe("<HomePage />", () => {
       expect(router.state.location.pathname).toBe(
         PATHS.quiz("eurowyborczy-2024"),
       );
-      expect(router.state.historyAction).toBe("PUSH");
-    });
-
-    it("opens the address of the quiz that was pressed, also one the app has no survey for", () => {
-      const router = renderPage();
-
-      fireEvent.click(
-        getQuizCard("Filozoficzny").getByRole("button", {
-          name: "Rozpocznij quiz",
-        }),
-      );
-
-      expect(router.state.location.pathname).toBe("/quizzes/filozoficzny");
     });
   });
 
@@ -292,5 +292,51 @@ describe("<HomePage />", () => {
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
       expect(router.state.location.pathname).toBe(PATHS.home);
     });
+  });
+});
+
+describe("meta of the home page", () => {
+  const tags = meta({
+    matches: [{ meta: getSiteMeta() }, { meta: [] }],
+  } as unknown as Parameters<typeof meta>[0]);
+
+  it("gives it its own title, which names the site", () => {
+    expect(tags).toContainEqual({
+      title: "myPolitics - quizy polityczne i test poglądów",
+    });
+    expect(tags.filter((tag) => "title" in tag)).toHaveLength(1);
+  });
+
+  it("gives the root of the site as its one canonical address", () => {
+    expect(
+      tags.filter((tag) => "rel" in tag && tag.rel === "canonical"),
+    ).toEqual([
+      { tagName: "link", rel: "canonical", href: "https://mypolitics.pl/" },
+    ]);
+  });
+
+  it("lets search engines index it", () => {
+    expect(
+      tags.filter((tag) => "name" in tag && tag.name === "robots"),
+    ).toEqual([{ name: "robots", content: "index, follow" }]);
+  });
+});
+
+describe("structured data of the home page", () => {
+  const tags = meta({
+    matches: [{ meta: getSiteMeta() }, { meta: [] }],
+  } as unknown as Parameters<typeof meta>[0]);
+
+  it("has one block for the organisation and one for the site", () => {
+    expect(
+      tags
+        .filter((tag) => "script:ld+json" in tag)
+        .map(
+          (tag) =>
+            (tag as { "script:ld+json": { "@type": string } })[
+              "script:ld+json"
+            ]["@type"],
+        ),
+    ).toEqual(["Organization", "WebSite"]);
   });
 });

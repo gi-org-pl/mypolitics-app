@@ -1,7 +1,10 @@
 import { expect, type Page, test } from "@playwright/test";
 
+import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
 import { openPage } from "../layout/openPage";
 import { ANSWER_COUNTS_ADDRESS, RESULT_LINK_ADDRESS } from "./mockSurveyApi";
+
+startWithDecidedConsent();
 
 // A quiz of the old site that the API does not have: the build the tests run
 // against has VITE_QUIZ_MOCKS=true (`playwright.config.ts`), so the app

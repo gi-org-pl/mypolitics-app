@@ -1,5 +1,6 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
 
+import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
 import { openPage } from "../layout/openPage";
 import {
   COUNTS_DESCRIPTION,
@@ -46,6 +47,8 @@ import {
   compassSurveyFixture,
 } from "./survey-compass.fixture";
 import { singleCategorySurveyFixture } from "./survey-single-category.fixture";
+
+startWithDecidedConsent();
 
 const HOME_PATH = "/";
 const QUIZ_PATH = "/quizzes/mypolitics";
@@ -298,7 +301,7 @@ test.describe("Feature: Questionnaire", () => {
             exact: true,
           }),
         })
-        .getByRole("button", { name: "Rozpocznij quiz" })
+        .getByRole("link", { name: "Rozpocznij quiz" })
         .click();
     });
 
