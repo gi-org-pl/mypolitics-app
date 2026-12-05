@@ -564,10 +564,14 @@ assumptions about the frame it was drawn in.
 - A commit contains only files that belong to the task. Stage paths explicitly; no `git add -A`.
 
 - Merging main into a branch: `.gitattributes` sets `merge=union` for `src/locales/*/messages.po`
-  (keep the lines of both sides) and the `pre-merge-commit` hook runs `yarn i18n:extract` and stages
-  the catalogue, so a local `git merge origin/main` usually finishes with no conflict. This helps
-  local merges only: GitHub's "can this be merged" check does not use merge drivers or hooks, so a
-  pull request can still show a conflict there - merge main locally and push.
+  (keep the lines of both sides) and the `pre-merge-commit` hook runs `yarn i18n:extract`, so a
+  local `git merge origin/main` usually finishes with no conflict. This helps local merges only:
+  GitHub's "can this be merged" check does not use merge drivers or hooks, so a pull request can
+  still show a conflict there - merge main locally and push.
+- `union` can leave a duplicate `msgstr` (both sides translated the same entry) or a missing entry.
+  When extract changes the merged catalogue, the hook stages the result and stops the merge with a
+  message (git does not let a hook change the merge commit). Read `git diff --cached src/locales`,
+  fix the English where extract picked the wrong side, then `git commit --no-edit`.
 - If the catalogue still conflicts (a hook is skipped, or both sides changed the same entry): take
   main's file, extract, then refill the English of your own new strings.
 
