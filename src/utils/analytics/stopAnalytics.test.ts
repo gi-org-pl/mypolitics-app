@@ -17,7 +17,7 @@ describe("stopAnalytics()", () => {
 
       stopAnalytics();
 
-      expect([...(window.dataLayer.at(-1) as ArrayLike<unknown>)]).toEqual([
+      expect([...(window.dataLayer?.at(-1) as ArrayLike<unknown>)]).toEqual([
         "consent",
         "update",
         { analytics_storage: "denied" },
