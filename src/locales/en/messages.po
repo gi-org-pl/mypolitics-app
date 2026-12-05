@@ -1454,6 +1454,19 @@ msgstr "During the quiz your position has already passed through {count} quadran
 msgid "W tym teście otrzymasz dostosowaną pod siebie kartę tożsamości"
 msgstr "In this test you will get an identity card tailored to you"
 
+#: src/components/editor/WeightMenu/WeightMenu.tsx:33
+msgid "Waga"
+msgstr "Weight"
+
+#: src/components/editor/WeightMenu/WeightMenuOptions/WeightMenuOptions.tsx:28
+#: src/components/editor/WeightMenu/WeightMenuOptions/WeightMenuOptions.tsx:32
+msgid "Waga odpowiedzi"
+msgstr "Answer weight"
+
+#: src/components/editor/WeightMenu/WeightMenu.tsx:29
+msgid "Waga odpowiedzi: ×{shown}"
+msgstr "Answer weight: ×{shown}"
+
 #: src/constants/home.ts:252
 msgid "Warszawski Radar Wyborczy"
 msgstr "Warsaw Election Radar"
