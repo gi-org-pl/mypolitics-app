@@ -519,6 +519,10 @@ msgstr "Sprawdź połączenie z internetem i spróbuj ponownie."
 msgid "Akceptuję"
 msgstr "Akceptuję"
 
+#: src/components/editor/AnswerList/AnswerGhost/AnswerGhost.tsx
+msgid "Dodaj odpowiedź"
+msgstr "Dodaj odpowiedź"
+
 #: src/constants/home.ts
 msgid "<0>Quiz edukacyjny o tożsamości.</0> Poznaj czynniki, które według badań kształtują orientację."
 msgstr "<0>Quiz edukacyjny o tożsamości.</0> Poznaj czynniki, które według badań kształtują orientację."
@@ -531,6 +535,10 @@ msgstr "Twój wynik po stronie „{leading}” jest wyższy niż po stronie „{
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireSession.constants.ts
 msgid "Wróć"
 msgstr "Wróć"
+
+#: src/components/editor/AnswerList/AnswerRow/AnswerStepMenu/AnswerStepMenu.tsx
+msgid "Stopień odpowiedzi: {name}"
+msgstr "Stopień odpowiedzi: {name}"
 
 #: src/constants/glossary.ts
 msgid "Pasek od 0 do 100% dla jednego możliwego wyniku quizu. Jego długość to punkty zdobyte w odpowiedziach podzielone przez najwięcej punktów, jakie ten wynik mógł zdobyć. Pionowa kreska, jeśli jest, to punkt odniesienia wybrany przez autora quizu."
@@ -557,6 +565,10 @@ msgstr "Miasto od 50 do 200 tys. mieszkańców"
 #: src/components/results/NolanChart/ContributionsDialog/CategoryStops/CategoryStops.tsx
 msgid "{minor}: prawie bez wpływu."
 msgstr "{minor}: prawie bez wpływu."
+
+#: src/components/editor/AnswerList/AnswerRow/AnswerStepMenu/AnswerStepOptions/AnswerStepOptions.tsx
+msgid "Stopień odpowiedzi"
+msgstr "Stopień odpowiedzi"
 
 #: src/constants/glossary.ts
 msgid "Pokazuje możliwy wynik quizu z najwyższym procentem dopasowania, z jego obrazkiem i opisem. Procent to punkty zdobyte w odpowiedziach podzielone przez najwięcej punktów, jakie ten wynik mógł zdobyć w quizie. Poniżej 50% nagłówek nie mówi o dopasowaniu, chyba że autor quizu zdecydował inaczej."
@@ -634,6 +646,10 @@ msgstr "Spróbuj ponownie"
 #: src/components/shared/Footer/FooterLegal/FooterConsentButton/FooterConsentButton.tsx
 msgid "Ustawienia cookies"
 msgstr "Ustawienia cookies"
+
+#: src/components/editor/AnswerList/AnswerRow/AnswerRow.tsx
+msgid "Treść odpowiedzi"
+msgstr "Treść odpowiedzi"
 
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/AgreementBar/AgreementBar.tsx
 #: src/constants/comparison.ts
@@ -1150,6 +1166,11 @@ msgstr "Zweryfikowany"
 msgid "Typ osi"
 msgstr "Typ osi"
 
+#: src/components/editor/AnswerList/AnswerRow/AnswerStepMenu/AnswerStepMenu.tsx
+#: src/components/editor/AnswerList/AnswerRow/AnswerStepMenu/AnswerStepOptions/AnswerStepOptions.tsx
+msgid "Własna odpowiedź"
+msgstr "Własna odpowiedź"
+
 #: src/components/survey/SurveyCheckpointAxisCloseness/utils/useAxisClosenessDescription.ts
 msgid "„{start}” i „{end}”: wyższy wynik po stronie „{leading}”"
 msgstr "„{start}” i „{end}”: wyższy wynik po stronie „{leading}”"
@@ -1268,6 +1289,7 @@ msgstr "Dodaj pytania (min. 3)"
 msgid "Statystyki"
 msgstr "Statystyki"
 
+#: src/components/editor/AnswerList/AnswerRow/AnswerRow.tsx
 #: src/constants/quiz-draft.ts
 msgid "Wpisz treść odpowiedzi"
 msgstr "Wpisz treść odpowiedzi"
@@ -1439,6 +1461,10 @@ msgstr "To nie jest identyfikator wyników."
 msgid "Wszystkie"
 msgstr "Wszystkie"
 
+#: src/components/editor/AnswerList/AnswerList.tsx
+msgid "Odpowiedź bez treści"
+msgstr "Odpowiedź bez treści"
+
 #: src/components/shared/Header/Header.tsx
 msgid "Zamknij menu nawigacji"
 msgstr "Zamknij menu nawigacji"
@@ -1502,6 +1528,10 @@ msgstr "Zagadka trwa"
 #: src/constants/home.ts
 msgid "myPolitics"
 msgstr "myPolitics"
+
+#: src/components/editor/AnswerList/AnswerRow/AnswerRow.tsx
+msgid "Ten sam stopień skali co odpowiedź wyżej"
+msgstr "Ten sam stopień skali co odpowiedź wyżej"
 
 #: src/constants/page-heads.ts
 msgid "Sprawdź swoje poglądy w darmowych quizach politycznych myPolitics. Poznaj swoją ideologię, najbliższą partię i porównaj wynik ze znajomymi."
@@ -1835,6 +1865,10 @@ msgstr "Do końca quizu zostało ok. {minutes} min."
 #: src/components/editor/CategoryImportance/CategoryImportance.tsx
 msgid "Znaczenie kategorii"
 msgstr "Znaczenie kategorii"
+
+#: src/components/editor/AnswerList/AnswerScaleButton/AnswerScaleButton.tsx
+msgid "Dodaj skalę zgadzam się / nie zgadzam"
+msgstr "Dodaj skalę zgadzam się / nie zgadzam"
 
 #: src/components/survey/SurveyCheckpointAxisPuzzle/utils/useAxisPuzzleDescription.ts
 msgid "„{start}” i „{end}”: bliżej Ci do strony „{leading}”"
