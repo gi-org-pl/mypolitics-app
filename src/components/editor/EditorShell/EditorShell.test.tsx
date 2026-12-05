@@ -6,6 +6,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { EditorDraftProvider } from "@/components/editor/EditorDraftProvider/EditorDraftProvider";
 import { GlossaryProvider } from "@/components/shared/GlossaryProvider/GlossaryProvider";
 import { createMemoryDraftStore } from "@/services/draft-store/client/createMemoryDraftStore";
+import type { QuizDraftStore } from "@/types/draft-store";
 import type { QuizDraft, QuizDraftTab } from "@/types/quiz-draft";
 import {
   createTestDraft,
@@ -44,13 +45,16 @@ const createDraftWithEmptyQuestion = (): QuizDraft => {
 
 const renderShell = (
   draft: QuizDraft,
-  { onSend = vi.fn(), address = `/editor/${draft.id}` } = {},
+  {
+    address = `/editor/${draft.id}`,
+    store = createMemoryDraftStore(),
+  }: { address?: string; store?: QuizDraftStore } = {},
 ) =>
   renderWithI18n(
     <MemoryRouter initialEntries={[address]}>
       <GlossaryProvider sampleQuizHref="/">
-        <EditorDraftProvider store={createMemoryDraftStore()} draft={draft}>
-          <EditorShell panels={PANELS} onSend={onSend} />
+        <EditorDraftProvider store={store} draft={draft}>
+          <EditorShell panels={PANELS} />
         </EditorDraftProvider>
       </GlossaryProvider>
     </MemoryRouter>,
@@ -162,9 +166,11 @@ describe("<EditorShell />", () => {
   });
 
   describe("given a draft that is ready", () => {
-    it("has no list of things left and sends when asked", () => {
-      const onSend = vi.fn();
-      renderShell(createReadySampleQuiz(), { onSend });
+    it("has no list of things left and sends after a confirmation", async () => {
+      const draft = createReadySampleQuiz();
+      const store = createMemoryDraftStore();
+      await store.create(draft);
+      renderShell(draft, { store });
 
       expect(screen.getByRole("status")).toHaveTextContent(
         "Gotowe do wysłania · zapisano",
@@ -173,8 +179,19 @@ describe("<EditorShell />", () => {
       fireEvent.click(
         screen.getByRole("button", { name: "Wyślij do sprawdzenia" }),
       );
+      const confirm = screen.getAllByRole("button", {
+        name: "Wyślij do sprawdzenia",
+      });
+      await act(async () => {
+        fireEvent.click(confirm[confirm.length - 1] as HTMLElement);
+      });
 
-      expect(onSend).toHaveBeenCalledTimes(1);
+      expect(
+        screen.getByRole("button", { name: "Wycofaj, aby edytować" }),
+      ).toBeVisible();
+      expect(screen.getByText("Quiz czeka na sprawdzenie")).toBeInTheDocument();
+      const stored = await store.load(draft.id);
+      expect(stored.ok && stored.draft.status).toBe("in_review");
     });
 
     it("leads 'Wypróbuj' to trying the draft, with the open tab", () => {
@@ -189,7 +206,7 @@ describe("<EditorShell />", () => {
   });
 
   describe("given a draft waiting for review", () => {
-    it("takes no edits and offers no sending", () => {
+    it("takes no edits, offers withdrawing instead of sending and says it waits", () => {
       renderShell({ ...createReadySampleQuiz(), status: "in_review" });
 
       expect(
@@ -198,9 +215,13 @@ describe("<EditorShell />", () => {
       expect(
         screen.queryByRole("button", { name: "Wyślij do sprawdzenia" }),
       ).toBeNull();
-      expect(screen.getByRole("status")).toHaveTextContent(
+      expect(
+        screen.getByRole("button", { name: "Wycofaj, aby edytować" }),
+      ).toBeVisible();
+      expect(screen.getAllByRole("status")[0]).toHaveTextContent(
         "Czeka na sprawdzenie",
       );
+      expect(screen.getByText("Quiz czeka na sprawdzenie")).toBeInTheDocument();
     });
   });
 
@@ -210,7 +231,7 @@ describe("<EditorShell />", () => {
       const saveNow = vi.spyOn(value, "saveNow");
       renderWithI18n(
         <EditorShellScene value={value}>
-          <EditorShell panels={PANELS} onSend={vi.fn()} />
+          <EditorShell panels={PANELS} />
         </EditorShellScene>,
       );
 
@@ -226,7 +247,7 @@ describe("<EditorShell />", () => {
       const reload = vi.spyOn(value, "reload");
       renderWithI18n(
         <EditorShellScene value={value}>
-          <EditorShell panels={PANELS} onSend={vi.fn()} />
+          <EditorShell panels={PANELS} />
         </EditorShellScene>,
       );
 

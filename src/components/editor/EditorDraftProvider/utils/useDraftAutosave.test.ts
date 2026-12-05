@@ -291,4 +291,210 @@ describe("useDraftAutosave()", () => {
       });
     });
   });
+
+  describe("when the draft is sent for review", () => {
+    const storedDraft = async (
+      store: ReturnType<typeof createMemoryDraftStore>,
+    ) => {
+      const loaded = await store.load(DRAFT_ID);
+
+      return loaded.ok ? loaded.draft : undefined;
+    };
+
+    it("saves the pending edit first, then waits for review at that revision", async () => {
+      const { store, hook } = await setup();
+
+      act(() => hook.result.current.apply(retitle("A")));
+      let sent = false;
+      await act(async () => {
+        sent = await hook.result.current.requestReview();
+      });
+
+      const stored = await storedDraft(store);
+      expect(sent).toBe(true);
+      expect(hook.result.current.draft.status).toBe("in_review");
+      expect(hook.result.current.status).toBe("saved");
+      expect([stored?.status, stored?.copies[0]?.value]).toEqual([
+        "in_review",
+        "A",
+      ]);
+      expect(hook.result.current.draft.revision).toBe(stored?.revision);
+    });
+
+    it("keeps the review note through the send and drops it once withdrawn", async () => {
+      const store = createMemoryDraftStore();
+      const noted: QuizDraft = {
+        ...createTestDraft(),
+        review: { note: "Popraw pytanie 2" },
+      };
+
+      await store.create(noted);
+      const hook = renderHook(() => useDraftAutosave(store, noted));
+
+      await act(async () => {
+        await hook.result.current.requestReview();
+      });
+      expect((await storedDraft(store))?.review?.note).toBe("Popraw pytanie 2");
+
+      await act(async () => {
+        await hook.result.current.withdraw();
+      });
+
+      const stored = await storedDraft(store);
+      expect(hook.result.current.draft.review?.note).toBeUndefined();
+      expect([stored?.status, stored?.review?.note]).toEqual([
+        "draft",
+        undefined,
+      ]);
+      expect(hook.result.current.status).toBe("saved");
+    });
+
+    it("can retry a withdrawal that failed, without saving the locked draft", async () => {
+      const store = createMemoryDraftStore();
+
+      await store.create(createTestDraft());
+      let refuse = true;
+      const save = vi.fn(store.save);
+      const flaky = {
+        ...store,
+        save,
+        withdraw: (...args: Parameters<typeof store.withdraw>) =>
+          refuse
+            ? Promise.resolve({ ok: false as const, error: "storage" as const })
+            : store.withdraw(...args),
+      };
+      const hook = renderHook(() => useDraftAutosave(flaky, createTestDraft()));
+
+      await act(async () => {
+        await hook.result.current.requestReview();
+      });
+      await act(async () => {
+        await hook.result.current.withdraw();
+      });
+      expect(hook.result.current.status).toBe("failed");
+
+      refuse = false;
+      let withdrawn = false;
+      await act(async () => {
+        withdrawn = await hook.result.current.withdraw();
+      });
+
+      expect(withdrawn).toBe(true);
+      expect(save).not.toHaveBeenCalled();
+      expect([
+        hook.result.current.draft.status,
+        hook.result.current.status,
+      ]).toEqual(["draft", "saved"]);
+    });
+
+    it("keeps the review note when the store refuses the send", async () => {
+      const store = createMemoryDraftStore();
+      const noted: QuizDraft = {
+        ...createTestDraft(),
+        review: { note: "Popraw pytanie 2" },
+      };
+
+      await store.create(noted);
+      const refusing = {
+        ...store,
+        requestReview: () =>
+          Promise.resolve({ ok: false as const, error: "storage" as const }),
+      };
+      const hook = renderHook(() => useDraftAutosave(refusing, noted));
+
+      let sent = true;
+      await act(async () => {
+        sent = await hook.result.current.requestReview();
+      });
+
+      expect(sent).toBe(false);
+      expect(hook.result.current.draft.review?.note).toBe("Popraw pytanie 2");
+      expect(hook.result.current.status).toBe("failed");
+    });
+
+    it("can be withdrawn back to a draft", async () => {
+      const { store, hook } = await setup();
+
+      await act(async () => {
+        await hook.result.current.requestReview();
+      });
+      let withdrawn = false;
+      await act(async () => {
+        withdrawn = await hook.result.current.withdraw();
+      });
+
+      expect(withdrawn).toBe(true);
+      expect(hook.result.current.draft.status).toBe("draft");
+      expect((await storedDraft(store))?.status).toBe("draft");
+    });
+
+    it("stays a draft when the pending save fails", async () => {
+      const store = createMemoryDraftStore();
+
+      await store.create(createTestDraft());
+      const refusing = {
+        ...store,
+        save: () =>
+          Promise.resolve({ ok: false as const, error: "storage" as const }),
+      };
+      const hook = renderHook(() =>
+        useDraftAutosave(refusing, createTestDraft()),
+      );
+
+      act(() => hook.result.current.apply(retitle("A")));
+      let sent = true;
+      await act(async () => {
+        sent = await hook.result.current.requestReview();
+      });
+
+      expect(sent).toBe(false);
+      expect(hook.result.current.draft.status).toBe("draft");
+      expect((await storedDraft(store))?.status).toBe("draft");
+    });
+
+    it("is a conflict when another tab saved first", async () => {
+      const store = createMemoryDraftStore();
+
+      await store.create(createTestDraft());
+      const hook = renderHook(() =>
+        useDraftAutosave(
+          { ...store, subscribe: () => () => {} },
+          createTestDraft(),
+        ),
+      );
+
+      await store.save(createTestDraft(), 0);
+      let sent = true;
+      await act(async () => {
+        sent = await hook.result.current.requestReview();
+      });
+
+      expect(sent).toBe(false);
+      expect(hook.result.current.status).toBe("conflict");
+      expect(hook.result.current.draft.status).toBe("draft");
+    });
+
+    it("has failed when the store refuses the change", async () => {
+      const store = createMemoryDraftStore();
+
+      await store.create(createTestDraft());
+      const refusing = {
+        ...store,
+        requestReview: () =>
+          Promise.resolve({ ok: false as const, error: "in-review" as const }),
+      };
+      const hook = renderHook(() =>
+        useDraftAutosave(refusing, createTestDraft()),
+      );
+
+      await act(async () => {
+        await hook.result.current.requestReview();
+      });
+
+      expect([hook.result.current.status, hook.result.current.error]).toEqual([
+        "failed",
+        "in-review",
+      ]);
+    });
+  });
 });

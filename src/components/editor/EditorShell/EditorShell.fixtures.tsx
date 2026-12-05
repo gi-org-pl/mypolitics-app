@@ -19,6 +19,8 @@ export const createEditorDraftValue = (
   apply: () => undefined,
   saveNow: async () => true,
   reload: async () => undefined,
+  requestReview: async () => true,
+  withdraw: async () => true,
   store: createMemoryDraftStore(),
 });
 

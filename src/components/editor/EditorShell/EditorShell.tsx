@@ -1,12 +1,13 @@
 import { useLingui } from "@lingui/react/macro";
 
+import { ReviewBanner } from "@/components/editor/ReviewBanner/ReviewBanner";
+import { SubmitForReview } from "@/components/editor/SubmitForReview/SubmitForReview";
 import { GlossaryButton } from "@/components/shared/GlossaryButton/GlossaryButton";
 import { PATHS } from "@/constants/paths";
 import { getTabPanelIdentity } from "@/utils/dom/getTabPanelIdentity";
 import { EditorConflictModal } from "./EditorConflictModal/EditorConflictModal";
 import { EditorLocalNotice } from "./EditorLocalNotice/EditorLocalNotice";
 import { EditorSaveStatus } from "./EditorSaveStatus/EditorSaveStatus";
-import { EditorSendButton } from "./EditorSendButton/EditorSendButton";
 import type { EditorShellProps } from "./EditorShell.types";
 import { EditorTabs } from "./EditorTabs/EditorTabs";
 import { EditorTitle } from "./EditorTitle/EditorTitle";
@@ -24,7 +25,7 @@ import { useEditorShell } from "./utils/useEditorShell";
 // the width "Do uzupełnienia" needs in the second row never narrows it. On a
 // computer too narrow for the title and the actions side by side, the
 // actions move under the title, to the right.
-export const EditorShell = ({ panels, onSend }: EditorShellProps) => {
+export const EditorShell = ({ panels }: EditorShellProps) => {
   const { t } = useLingui();
   const shell = useEditorShell();
   const panel = getTabPanelIdentity(shell.tab);
@@ -67,14 +68,18 @@ export const EditorShell = ({ panels, onSend }: EditorShellProps) => {
             onSelect={shell.jump}
             className="col-span-3 col-start-2 row-start-2 justify-self-end"
           />
-          {!shell.isReadOnly && (
-            <EditorSendButton
-              blockingCount={shell.blockingCount}
-              onSend={onSend}
-            />
-          )}
+          <SubmitForReview
+            status={shell.draft.status}
+            blockingCount={shell.blockingCount}
+            onRequestReview={shell.requestReview}
+            onWithdraw={shell.withdraw}
+          />
         </div>
       </section>
+      <ReviewBanner
+        status={shell.draft.status}
+        note={shell.draft.review?.note}
+      />
       <EditorLocalNotice onExport={shell.exportDraft} />
       <EditorTabs
         tab={shell.tab}

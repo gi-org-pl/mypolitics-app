@@ -1,0 +1,66 @@
+import { fireEvent, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+
+import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
+
+import { SendForReviewModal } from "./SendForReviewModal";
+
+describe("<SendForReviewModal />", () => {
+  describe("given it is open", () => {
+    it("lists what is checked and says the quiz can be withdrawn", () => {
+      renderWithI18n(
+        <SendForReviewModal
+          isOpen
+          isSending={false}
+          onConfirm={vi.fn()}
+          onCancel={vi.fn()}
+        />,
+      );
+
+      expect(screen.getByText("Wysłać quiz do sprawdzenia?")).toBeVisible();
+      expect(screen.getAllByRole("listitem")).toHaveLength(3);
+      expect(screen.getByText(/wycofaj go - wróci do szkicu/)).toBeVisible();
+      expect(
+        screen.getByText(/zmienia stan quizu tylko w tej przeglądarce/),
+      ).toBeVisible();
+    });
+
+    it("sends on confirm and closes on cancel", () => {
+      const onConfirm = vi.fn();
+      const onCancel = vi.fn();
+      renderWithI18n(
+        <SendForReviewModal
+          isOpen
+          isSending={false}
+          onConfirm={onConfirm}
+          onCancel={onCancel}
+        />,
+      );
+
+      fireEvent.click(
+        screen.getByRole("button", { name: "Wyślij do sprawdzenia" }),
+      );
+      fireEvent.click(screen.getByRole("button", { name: "Anuluj" }));
+
+      expect(onConfirm).toHaveBeenCalledTimes(1);
+      expect(onCancel).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  describe("given the send is on its way", () => {
+    it("cannot be sent twice", () => {
+      renderWithI18n(
+        <SendForReviewModal
+          isOpen
+          isSending
+          onConfirm={vi.fn()}
+          onCancel={vi.fn()}
+        />,
+      );
+
+      expect(
+        screen.getByRole("button", { name: /Wyślij do sprawdzenia/ }),
+      ).toBeDisabled();
+    });
+  });
+});
