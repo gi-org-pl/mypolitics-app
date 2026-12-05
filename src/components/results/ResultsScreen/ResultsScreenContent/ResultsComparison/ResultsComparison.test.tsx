@@ -928,7 +928,14 @@ describe("<ResultsComparison />", () => {
 
   describe("given a link opened on a result of this browser", () => {
     it("adds its people to the comparison kept for the result, with the viewer as Ty, and lets the link go", async () => {
-      const onLinkUsed = vi.fn();
+      const keptWhenLetGo: boolean[] = [];
+      const onLinkUsed = vi.fn(() => {
+        keptWhenLetGo.push(
+          (
+            localStorage.getItem(`mypolitics:comparison:${TAKER_ID}`) ?? ""
+          ).includes(FRIEND_ID),
+        );
+      });
 
       rememberOwnResult(getComparisonStorage(), {
         surveyId: moduleTaker.survey.id,
@@ -942,6 +949,7 @@ describe("<ResultsComparison />", () => {
         within(queryBar() as HTMLElement).getByTestId("summary-names"),
       ).toHaveTextContent("Ty i Znajomy");
       expect(onLinkUsed).toHaveBeenCalled();
+      expect(keptWhenLetGo).toEqual([true]);
       expect(
         localStorage.getItem(`mypolitics:comparison:${TAKER_ID}`),
       ).not.toBeNull();
