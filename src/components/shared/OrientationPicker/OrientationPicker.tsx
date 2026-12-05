@@ -9,8 +9,8 @@ import { BUTTON_ICON_MASK_CLASS_NAME } from "@/constants/icon";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 
 import type { OrientationPickerProps } from "./OrientationPicker.types";
-import { PickerChipIcon } from "./PickerFilter/PickerChipIcon/PickerChipIcon";
 import { PickerFilter } from "./PickerFilter/PickerFilter";
+import { PickerKindIcon } from "./PickerKindIcon/PickerKindIcon";
 import { PickerRow } from "./PickerRow/PickerRow";
 import { usePickerState } from "./utils/usePickerState";
 
@@ -83,7 +83,7 @@ export const OrientationPicker = ({
             className="flex flex-col"
           >
             <span className="flex items-center gap-2 px-2 py-1 text-sm leading-5 font-bold text-gi-dark-gray">
-              {group.iconUrl && <PickerChipIcon iconUrl={group.iconUrl} />}
+              {group.iconUrl && <PickerKindIcon iconUrl={group.iconUrl} />}
               {group.label}
             </span>
             {group.orientations.map((orientation) => (

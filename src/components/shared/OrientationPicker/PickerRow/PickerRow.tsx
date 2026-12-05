@@ -4,7 +4,8 @@ import { OrientationAvatar } from "../../OrientationAvatar/OrientationAvatar";
 import type { PickerRowProps } from "./PickerRow.types";
 
 // One orientation of the picker: its avatar, its name, and a checkbox - or
-// a radio on a regular axis end. The whole row is the control.
+// a radio on a regular axis end. The whole row is the control; pressing the
+// checked radio picks it again.
 export const PickerRow = ({
   orientation,
   type,
@@ -27,6 +28,9 @@ export const PickerRow = ({
       name={type === "radio" ? "orientation-picker" : undefined}
       checked={isChecked}
       onChange={onChange}
+      // A checked radio fires no change when it is pressed again: on a
+      // regular axis end that is how the current orientation is kept.
+      onClick={type === "radio" && isChecked ? onChange : undefined}
       className="size-5 shrink-0 accent-gi-primary"
     />
   </label>

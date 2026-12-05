@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 
 import gridIcon from "@/assets/icons/grid.svg";
-import { PickerChipIcon } from "./PickerChipIcon/PickerChipIcon";
+import { PickerKindIcon } from "../PickerKindIcon/PickerKindIcon";
 import type { PickerFilterProps } from "./PickerFilter.types";
 import { getChipClassName } from "./utils/getChipClassName";
 
@@ -26,7 +26,7 @@ export const PickerFilter = ({
         onClick={() => onChange(undefined)}
         className={getChipClassName(groupId === undefined)}
       >
-        <PickerChipIcon iconUrl={gridIcon} />
+        <PickerKindIcon iconUrl={gridIcon} />
         {t`Wszystkie`}
       </button>
       {groups.map((group) => (
@@ -37,7 +37,7 @@ export const PickerFilter = ({
           onClick={() => onChange(group.id)}
           className={getChipClassName(groupId === group.id)}
         >
-          {group.iconUrl && <PickerChipIcon iconUrl={group.iconUrl} />}
+          {group.iconUrl && <PickerKindIcon iconUrl={group.iconUrl} />}
           {group.label}
         </button>
       ))}

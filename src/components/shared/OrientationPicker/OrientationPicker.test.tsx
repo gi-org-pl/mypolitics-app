@@ -113,6 +113,16 @@ describe("<OrientationPicker />", () => {
     });
   });
 
+  describe("in single mode, when the current orientation is pressed again", () => {
+    it("picks it and closes", () => {
+      const { onDone } = setup({ mode: "single", selectedIds: ["d"] });
+
+      fireEvent.click(screen.getByRole("radio", { name: "Miasto kierowców" }));
+
+      expect(onDone).toHaveBeenCalledWith(["d"]);
+    });
+  });
+
   describe("when the close button is pressed", () => {
     it("closes", () => {
       const { onClose } = setup({ variant: "sheet" });
