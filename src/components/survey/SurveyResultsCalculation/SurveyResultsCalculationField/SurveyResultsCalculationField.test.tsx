@@ -21,14 +21,25 @@ describe("<SurveyResultsCalculationField />", () => {
       expect(screen.getByText("Prostujemy osie")).toBeVisible();
     });
 
-    it("keeps it in a box that moves its height, so a stack that outgrows the field does not make what is under it jump", () => {
+    it("stands it on the field directly, so a new line is never clipped by a moving box", () => {
+      renderField(true);
+
+      const field = screen.getByText("Prostujemy osie").parentElement;
+
+      expect(field).toHaveClass("min-h-106.25");
+      expect(field?.className).not.toMatch(/overflow-y-clip/);
+    });
+
+    it("keeps the field in a box that moves its height, so a stack that outgrows the field does not make what is under it jump", () => {
       renderField(true);
 
       const box = screen.getByText("Prostujemy osie").parentElement
-        ?.parentElement as HTMLElement;
+        ?.parentElement?.parentElement as HTMLElement;
 
       expect(box).toHaveClass("data-[animating=true]:overflow-y-clip");
-      expect(box.parentElement).toHaveClass("min-h-106.25");
+      expect(box.firstElementChild?.firstElementChild).toHaveClass(
+        "min-h-106.25",
+      );
     });
 
     it("hides the rings from assistive technology", () => {
