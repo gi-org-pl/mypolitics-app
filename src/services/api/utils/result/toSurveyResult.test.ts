@@ -33,9 +33,13 @@ describe("toSurveyResult()", () => {
           answerId: "30e8a748-5517-4d5c-a3cf-0d83702d3c7e",
         },
       ],
+      prioritizedCategoryIds: [
+        "e3df1bea-450f-4f64-a3f8-4e23e4c1e622",
+        "553441b4-8ce0-45f7-8927-63a76a1c2b23",
+      ],
     };
 
-    it("reads the survey, the scores and the answers when results is an object", () => {
+    it("reads the survey, the scores, the answers and the prioritised categories when results is an object", () => {
       expect(toSurveyResult(resultResponse, RESULT_ID)).toEqual(calculated);
     });
 
@@ -55,6 +59,7 @@ describe("toSurveyResult()", () => {
         "surveyId",
         "scores",
         "answers",
+        "prioritizedCategoryIds",
       ]);
     });
 
@@ -76,6 +81,10 @@ describe("toSurveyResult()", () => {
         surveyId: RESULT_SURVEY_ID,
         scores: {},
         answers: resultResponse.answers,
+        prioritizedCategoryIds: [
+          "e3df1bea-450f-4f64-a3f8-4e23e4c1e622",
+          "553441b4-8ce0-45f7-8927-63a76a1c2b23",
+        ],
       });
     });
 

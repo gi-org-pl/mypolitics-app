@@ -4,11 +4,13 @@ import { ComparisonModeSelector } from "./ComparisonModeSelector/ComparisonModeS
 import { ComparisonSummary } from "./ComparisonSummary/ComparisonSummary";
 import { ComparisonViews } from "./ComparisonViews/ComparisonViews";
 import {
+  type ComparisonRequest,
   ComparisonStatus,
   type ResultsComparisonProps,
 } from "./ResultsComparison.types";
+import { useComparisonRequest } from "./utils/hooks/useComparisonRequest";
+import { useResultsComparison } from "./utils/hooks/useResultsComparison";
 import { toDrawnPerson } from "./utils/toDrawnPerson";
-import { useResultsComparison } from "./utils/useResultsComparison";
 
 // The content of the comparison tab: the result of the taker held up against
 // a friend's, or against an orientation of the quiz.
@@ -20,23 +22,32 @@ import { useResultsComparison } from "./utils/useResultsComparison";
 // about the other side is stored: it lasts as long as the open page.
 //
 // When one takes the place of the other, the control that had the focus is
-// gone, so the focus is moved to the new content.
+// gone, so the focus is moved to the new content. A comparison with an
+// orientation can also be asked for from elsewhere on the screen (`request`).
 export const ResultsComparison = ({
   survey,
   result,
   resolved,
-}: ResultsComparisonProps) => {
+  request,
+}: ResultsComparisonProps & { request?: ComparisonRequest }) => {
   const {
     state,
     orientations,
     chooseMode,
     enterFriendId,
     pickOrientation,
+    compareWithOrientation,
     chooseView,
     end,
   } = useResultsComparison({ survey, result, resolved });
+
+  useComparisonRequest(request, compareWithOrientation);
   const isComparing = state.status === ComparisonStatus.Comparing;
-  const content = useFocusOnChange<HTMLDivElement>(isComparing);
+  // A comparison asked for from a card takes the focus too when it replaces
+  // one that ran: the card and its mark are behind the other tab by then.
+  const content = useFocusOnChange<HTMLDivElement>(
+    isComparing ? `comparing-${request?.count ?? 0}` : "choosing",
+  );
 
   return (
     <div
