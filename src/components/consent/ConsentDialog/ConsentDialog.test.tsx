@@ -59,8 +59,41 @@ describe("<ConsentDialog />", () => {
   });
 
   describe("given a person who has not chosen, on a legal document", () => {
-    it("asks there too, as the legacy app did", () => {
-      renderWithConsent(<ConsentDialog />, createConsentValue(), "/privacy");
+    it.each([
+      "/privacy",
+      "/terms",
+      "/gdpr",
+    ])("lets them read %s without asking", (path) => {
+      const { container } = renderWithConsent(
+        <ConsentDialog />,
+        createConsentValue(),
+        path,
+      );
+
+      expect(container).toBeEmptyDOMElement();
+    });
+
+    it("still shows the preferences opened from the footer, with a way to close them", () => {
+      renderWithConsent(
+        <ConsentDialog />,
+        createConsentValue({ isSettingsOpen: true }),
+        "/privacy",
+      );
+
+      expect(
+        screen.getByRole("dialog", {
+          name: "Cele przetwarzania Twoich danych",
+        }),
+      ).toBeInTheDocument();
+      expect(
+        screen.getByRole("button", { name: "Zamknij" }),
+      ).toBeInTheDocument();
+    });
+  });
+
+  describe("given a person who has not chosen, on any other page", () => {
+    it("asks", () => {
+      renderWithConsent(<ConsentDialog />, createConsentValue(), "/quizzes");
 
       expect(
         screen.getByRole("dialog", { name: "Cenimy Twoją prywatność" }),

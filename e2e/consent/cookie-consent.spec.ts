@@ -122,9 +122,45 @@ test.describe("Feature: Cookie consent", () => {
         .click();
     });
 
-    await test.step("Then the address names the cookies section of the policy, and the question stays", async () => {
+    await test.step("Then the policy is open at its cookies section, and the question waits", async () => {
       await expect(page).toHaveURL("/privacy#uzywane-pliki-cookies");
+      await expect(getDialog(page, QUESTION)).toBeHidden();
+      await expect(
+        page.getByRole("heading", { name: "Używane pliki cookies" }),
+      ).toBeVisible();
+    });
+
+    await test.step("When they go back to the home page", async () => {
+      await page.goBack();
+    });
+
+    await test.step("Then the question is asked again", async () => {
       await expect(getDialog(page, QUESTION)).toBeVisible();
+    });
+  });
+
+  test("Scenario: A visitor reads about cookies from the preferences", async ({
+    page,
+  }) => {
+    const preferences = getDialog(page, PREFERENCES);
+
+    await test.step("Given a visitor opens the preferences from the question", async () => {
+      await openFirstVisit(page, "/");
+      await getDialog(page, QUESTION)
+        .getByRole("button", { name: "Ustawienia preferencji" })
+        .click();
+    });
+
+    await test.step("When they follow the link to the privacy policy", async () => {
+      await preferences
+        .getByRole("link", { name: "polityce prywatności" })
+        .click();
+    });
+
+    await test.step("Then the policy is open at its cookies section, with no dialog over it", async () => {
+      await expect(page).toHaveURL("/privacy#uzywane-pliki-cookies");
+      await expect(preferences).toBeHidden();
+      await expect(getDialog(page, QUESTION)).toBeHidden();
     });
   });
 });

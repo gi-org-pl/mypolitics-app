@@ -1,6 +1,7 @@
 import { fireEvent, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
+import { CONSENT_POLICY_PATH } from "@/constants/consent";
 import { toAllCategories } from "@/utils/consent/toAllCategories";
 import { createConsentValue } from "@/utils/vitest/consent/createConsentValue";
 import { renderWithConsent } from "@/utils/vitest/consent/renderWithConsent";
@@ -39,7 +40,7 @@ describe("<ConsentPreferences />", () => {
       }
     });
 
-    it("offers accepting the selection, refusing all and accepting all", () => {
+    it("offers accepting the selection, refusing all and accepting all, in the order of the desktop row", () => {
       renderPreferences();
 
       expect(
@@ -49,6 +50,15 @@ describe("<ConsentPreferences />", () => {
         "Odrzucam wszystkie",
         "Akceptuję wszystkie",
       ]);
+    });
+
+    it("links the cookies section of the privacy policy, and closes itself when it is followed", () => {
+      const consent = renderPreferences();
+      const link = screen.getByRole("link", { name: "polityce prywatności" });
+
+      expect(link).toHaveAttribute("href", CONSENT_POLICY_PATH);
+      fireEvent.click(link);
+      expect(consent.closeSettings).toHaveBeenCalledOnce();
     });
   });
 

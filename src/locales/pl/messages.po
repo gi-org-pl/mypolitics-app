@@ -289,12 +289,12 @@ msgstr "Adres linku"
 msgid "Akceptuję"
 msgstr "Akceptuję"
 
-#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.tsx:56
-#: src/components/consent/ConsentDialog/ConsentQuestion/ConsentQuestion.tsx:65
+#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.tsx:74
+#: src/components/consent/ConsentDialog/ConsentQuestion/ConsentQuestion.tsx:71
 msgid "Akceptuję wszystkie"
 msgstr "Akceptuję wszystkie"
 
-#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.tsx:50
+#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.tsx:68
 msgid "Akceptuję wybrane"
 msgstr "Akceptuję wybrane"
 
@@ -370,7 +370,7 @@ msgstr "Cecha „{trait}” jest od teraz Twoja. Dobrze to czy źle? Ocena nale�
 msgid "Cechy: zdobyte świecą w swoim kolorze, pozostałe zostają szare."
 msgstr "Cechy: zdobyte świecą w swoim kolorze, pozostałe zostają szare."
 
-#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.tsx:32
+#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.tsx:37
 msgid "Cele przetwarzania Twoich danych"
 msgstr "Cele przetwarzania Twoich danych"
 
@@ -1083,7 +1083,7 @@ msgstr "Obradujemy przy okrągłym stole"
 msgid "Odłożono: {0}."
 msgstr "Odłożono: {0}."
 
-#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.tsx:53
+#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.tsx:71
 #: src/components/consent/ConsentDialog/ConsentQuestion/ConsentQuestion.tsx:68
 msgid "Odrzucam wszystkie"
 msgstr "Odrzucam wszystkie"
@@ -1868,7 +1868,7 @@ msgstr "Upuszczono {0} na: {1}."
 msgid "Ustawienia cookies"
 msgstr "Ustawienia cookies"
 
-#: src/components/consent/ConsentDialog/ConsentQuestion/ConsentQuestion.tsx:71
+#: src/components/consent/ConsentDialog/ConsentQuestion/ConsentQuestion.tsx:65
 msgid "Ustawienia preferencji"
 msgstr "Ustawienia preferencji"
 
@@ -1954,6 +1954,10 @@ msgstr "Wersja {version} z {day}"
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonViews.tsx:39
 msgid "Widok porównania"
 msgstr "Widok porównania"
+
+#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.tsx:40
+msgid "Więcej o plikach cookies w <0>polityce prywatności</0>."
+msgstr "Więcej o plikach cookies w <0>polityce prywatności</0>."
 
 #: src/components/survey/SurveyDemographics/SurveyDemographics.constants.ts:6
 msgid "Wiek"

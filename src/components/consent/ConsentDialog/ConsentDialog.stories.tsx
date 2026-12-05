@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { MemoryRouter } from "react-router";
+import { userEvent, within } from "storybook/test";
 
 import { ConsentProvider } from "@/components/consent/ConsentProvider/ConsentProvider";
 import { createMemoryStorage } from "@/utils/storage/createMemoryStorage";
@@ -32,6 +33,24 @@ type Story = StoryObj<typeof ConsentDialog>;
 export const Desktop: Story = {};
 
 export const Mobile: Story = {
+  globals: {
+    viewport: { value: "mobile1" },
+  },
+};
+
+// The preferences, opened from the question as a person would.
+export const Preferences: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement.ownerDocument.body);
+
+    await userEvent.click(
+      await canvas.findByRole("button", { name: "Ustawienia preferencji" }),
+    );
+  },
+};
+
+export const PreferencesMobile: Story = {
+  ...Preferences,
   globals: {
     viewport: { value: "mobile1" },
   },

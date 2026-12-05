@@ -35,16 +35,37 @@ describe("<ConsentQuestion />", () => {
       ).toBeInTheDocument();
     });
 
-    it("offers accepting, refusing and the preferences, in that order", () => {
+    it("offers the preferences, refusing and accepting, in the order of the desktop row", () => {
       renderWithConsent(<ConsentQuestion titleId="t" />, createConsentValue());
 
       expect(
         screen.getAllByRole("button").map((button) => button.textContent),
       ).toEqual([
-        "Akceptuję wszystkie",
-        "Odrzucam wszystkie",
         "Ustawienia preferencji",
+        "Odrzucam wszystkie",
+        "Akceptuję wszystkie",
       ]);
+    });
+
+    it("reverses the column on a phone, so accepting all comes first there", () => {
+      renderWithConsent(<ConsentQuestion titleId="t" />, createConsentValue());
+
+      expect(
+        screen.getByRole("button", { name: "Akceptuję wszystkie" })
+          .parentElement,
+      ).toHaveClass("flex-col-reverse", "md:flex-row");
+    });
+  });
+
+  describe("given the two answers", () => {
+    it("draws accepting and refusing alike", () => {
+      renderWithConsent(<ConsentQuestion titleId="t" />, createConsentValue());
+
+      expect(
+        screen.getByRole("button", { name: "Odrzucam wszystkie" }).className,
+      ).toBe(
+        screen.getByRole("button", { name: "Akceptuję wszystkie" }).className,
+      );
     });
   });
 

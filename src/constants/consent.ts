@@ -31,10 +31,22 @@ export const CONSENT_OPTIONAL_CATEGORIES = [
 // The cookies section of the privacy policy.
 export const CONSENT_POLICY_PATH = `${PATHS.privacy}#uzywane-pliki-cookies`;
 
-// The row of buttons of the cookie dialog, as in the legacy app: one column
-// on a phone, one row to the right from the `md` width.
+// The pages a person reads before choosing: the cookie question waits
+// until they leave them, so the dialog never covers what it refers to
+// (owner, 2026-12-05).
+export const CONSENT_QUESTION_FREE_PATHS: string[] = [
+  PATHS.terms,
+  PATHS.privacy,
+  PATHS.gdpr,
+];
+
+// The row of buttons of the cookie dialog: one row to the right from the
+// `md` width, one column on a phone. The buttons are written in the order of
+// the row, "Akceptuję wszystkie" last, so it is the rightmost button on a
+// desktop and the keyboard follows the row; the column on a phone is drawn
+// the other way round, so it comes first there (owner, 2026-12-05).
 export const CONSENT_DIALOG_BUTTONS_CLASS_NAME =
-  "flex shrink-0 flex-col gap-2 md:flex-row md:justify-end";
+  "flex shrink-0 flex-col-reverse gap-2 md:flex-row md:justify-end";
 
 // The title of each view of the cookie dialog. Each view sets its own size,
 // as the legacy app did.

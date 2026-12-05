@@ -61,14 +61,14 @@ export const ConsentQuestion = ({ titleId }: ConsentQuestionProps) => {
         </p>
       </div>
       <div className={CONSENT_DIALOG_BUTTONS_CLASS_NAME}>
-        <ConsentButton tone="dark" onClick={acceptAll}>
-          {t`Akceptuję wszystkie`}
-        </ConsentButton>
-        <ConsentButton tone="light" onClick={rejectOptional}>
-          {t`Odrzucam wszystkie`}
-        </ConsentButton>
         <ConsentButton tone="light" onClick={openSettings}>
           {t`Ustawienia preferencji`}
+        </ConsentButton>
+        <ConsentButton tone="dark" onClick={rejectOptional}>
+          {t`Odrzucam wszystkie`}
+        </ConsentButton>
+        <ConsentButton tone="dark" onClick={acceptAll}>
+          {t`Akceptuję wszystkie`}
         </ConsentButton>
       </div>
     </div>
