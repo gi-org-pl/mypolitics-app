@@ -279,6 +279,14 @@ msgstr "The algorithm is open"
 msgid "Anuluj"
 msgstr "Cancel"
 
+#: src/constants/avatar/avatarSymbols.ts:62
+msgid "atom"
+msgstr "atom"
+
+#: src/constants/avatar/avatarSymbols.ts:68
+msgid "autobus"
+msgstr "bus"
+
 #: src/constants/checkpoint.ts:439
 msgctxt "checkpoint-axis-puzzle-hit"
 msgid "Bez pudła"
@@ -456,10 +464,22 @@ msgstr "Bottom"
 msgid "Dołącz na Discord Fundacji Generacja Innowacja"
 msgstr "Join the Discord of the Generacja Innowacja Foundation"
 
+#: src/constants/avatar/avatarSymbols.ts:33
+msgid "dom"
+msgstr "house"
+
 #: src/constants/checkpoint.ts:308
 msgctxt "checkpoint-nolan-path-full"
 msgid "Dookoła kompasu"
 msgstr "Around the compass"
+
+#: src/constants/avatar/avatarSymbols.ts:46
+msgid "dostępność"
+msgstr "accessibility"
+
+#: src/constants/avatar/avatarSymbols.ts:34
+msgid "drzewo"
+msgstr "tree"
 
 #: src/components/survey/SurveyDemographics/SurveyDemographicsModal/SurveyDemographicsModal.tsx:38
 msgid "Dzięki Twoim odpowiedziom w tej sekcji będziemy mogli przeanalizować Twoje wyniki w przyszłości w celu poprawienia działania quizu, a także przygotowania analiz na data.mypolitics.pl."
@@ -473,18 +493,50 @@ msgstr "Dividing by zero"
 msgid "Eurowyborczy 2024"
 msgstr "European Elections 2024"
 
+#: src/constants/avatar/avatarSymbols.ts:32
+msgid "fabryka"
+msgstr "factory"
+
 #. The provider's name after a preposition
 #: src/constants/auth.ts:36
 msgid "Facebooka"
 msgstr "Facebook"
 
+#: src/constants/avatar/avatarSymbols.ts:43
+msgid "fala"
+msgstr "wave"
+
 #: src/constants/home.ts:287
 msgid "Filozoficzny"
 msgstr "Philosophical"
 
+#: src/constants/avatar/avatarSymbols.ts:58
+msgid "flaga (dowolny kolor)"
+msgstr "flag (any colour)"
+
+#: src/constants/avatar/avatarSymbols.ts:21
+msgid "flaga PL"
+msgstr "Polish flag"
+
+#: src/constants/avatar/avatarSymbols.ts:14
+msgid "flaga UE"
+msgstr "EU flag"
+
+#: src/constants/avatar/avatarSymbols.ts:27
+msgid "gałązka oliwna"
+msgstr "olive branch"
+
 #: src/components/shared/Footer/FooterLeft/FooterLeft.tsx:26
 msgid "Generacja Innowacja"
 msgstr "Generacja Innowacja"
+
+#: src/constants/avatar/avatarSymbols.ts:35
+msgid "glob"
+msgstr "globe"
+
+#: src/constants/avatar/avatarSymbols.ts:26
+msgid "gołąb"
+msgstr "dove"
 
 #. The provider's name after a preposition
 #: src/constants/auth.ts:26
@@ -494,6 +546,10 @@ msgstr "Google"
 #: src/constants/quiz-draft.ts:63
 msgid "Góra"
 msgstr "Top"
+
+#: src/constants/avatar/avatarSymbols.ts:42
+msgid "góry"
+msgstr "mountains"
 
 #: src/components/account/AccountSetupForm/AccountSetupForm.tsx:123
 msgid "Gotowe"
@@ -507,6 +563,10 @@ msgstr "Done ({0})"
 #: src/components/results/ModuleIllustration/MultiAxisIllustration/MultiAxisIllustration.tsx:19
 msgid "Grupa osi: główna oś, a po otwarciu węższe osie tej samej grupy."
 msgstr "A group of axes: the main axis, and once opened, the narrower axes of the same group."
+
+#: src/constants/avatar/avatarSymbols.ts:25
+msgid "gwiazda"
+msgstr "star"
 
 #: src/components/legal/LegalDocument/LegalDocumentHistory/LegalDocumentHistory.tsx:21
 msgid "Historia wersji"
@@ -636,13 +696,41 @@ msgstr "We are for, and even against"
 msgid "Kiedyś to było... no właśnie, jak?"
 msgstr "Those were the days... but what were they like?"
 
+#: src/constants/avatar/avatarSymbols.ts:55
+msgid "klepsydra"
+msgstr "hourglass"
+
+#: src/constants/avatar/avatarSymbols.ts:53
+msgid "kłódka"
+msgstr "padlock"
+
+#: src/constants/avatar/avatarSymbols.ts:19
+msgid "kłos"
+msgstr "ear of wheat"
+
+#: src/constants/avatar/avatarSymbols.ts:39
+msgid "klucz"
+msgstr "key"
+
+#: src/constants/avatar/avatarSymbols.ts:61
+msgid "klucz płaski"
+msgstr "wrench"
+
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts:10
 msgid "Kobieta"
 msgstr "Woman"
 
+#: src/constants/avatar/avatarSymbols.ts:31
+msgid "koło zębate"
+msgstr "gear"
+
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts:24
 msgid "Kolorujemy wykresy"
 msgstr "Colouring the charts"
+
+#: src/constants/avatar/avatarSymbols.ts:59
+msgid "kompas"
+msgstr "compass"
 
 #: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialog.constants.ts:14
 #~ msgid "Kompas"
@@ -665,6 +753,10 @@ msgctxt "checkpoint-nolan-path-full"
 msgid "Komplet!"
 msgstr "Full set!"
 
+#: src/constants/avatar/avatarSymbols.ts:56
+msgid "konstytucja"
+msgstr "constitution"
+
 #: src/components/shared/Header/HeaderAccount/HeaderAccountMenu/HeaderAccountMenu.tsx:54
 msgid "Konto"
 msgstr "Account"
@@ -685,9 +777,33 @@ msgstr "Continue with Google"
 msgid "Kontynuuj z X"
 msgstr "Continue with X"
 
+#: src/constants/avatar/avatarSymbols.ts:37
+msgid "korona"
+msgstr "crown"
+
+#: src/constants/avatar/avatarSymbols.ts:38
+msgid "kotwica"
+msgstr "anchor"
+
+#: src/constants/avatar/avatarSymbols.ts:23
+msgid "kotylion"
+msgstr "cockade"
+
 #: src/constants/home.ts:296
 msgid "Kraje starożytne"
 msgstr "Ancient states"
+
+#: src/constants/avatar/avatarSymbols.ts:22
+msgid "krawat w pasy"
+msgstr "striped tie"
+
+#: src/constants/avatar/avatarSymbols.ts:18
+msgid "krzyż"
+msgstr "cross"
+
+#: src/constants/avatar/avatarSymbols.ts:30
+msgid "książka"
+msgstr "book"
 
 #: src/constants/checkpoint.ts:401
 msgctxt "checkpoint-axis-puzzle-ask"
@@ -698,6 +814,10 @@ msgstr "Which side of this axis is closer to you? Pick one!"
 msgctxt "checkpoint-position-puzzle-miss"
 msgid "Ktoś inny jest Tobie najbliższy. Kto? Teraz nie powiemy!"
 msgstr "Someone else is closest to you. Who? We are not telling yet!"
+
+#: src/constants/avatar/avatarSymbols.ts:51
+msgid "łańcuch"
+msgstr "chain"
 
 #: src/components/results/ModuleIllustration/NolanIllustration/NolanIllustration.constants.ts:43
 msgid "Lewa dolna ćwiartka"
@@ -728,6 +848,10 @@ msgstr "Counting, but happy about it"
 msgid "Liczymy, nie oceniamy"
 msgstr "Counting, not judging"
 
+#: src/constants/avatar/avatarSymbols.ts:11
+msgid "liść"
+msgstr "leaf"
+
 #: src/root.tsx:66
 #: src/root.tsx:69
 msgid "Logo myPolitics"
@@ -736,6 +860,10 @@ msgstr "myPolitics logo"
 #: src/components/account/SignInPanel/SignInPanelError/SignInPanelError.tsx:24
 msgid "Logowanie przerwane"
 msgstr "Sign-in interrupted"
+
+#: src/constants/avatar/avatarSymbols.ts:48
+msgid "ludzie"
+msgstr "people"
 
 #: src/constants/checkpoint.ts:397
 msgctxt "checkpoint-axis-puzzle-ask"
@@ -755,6 +883,10 @@ msgstr "You already have {count} quadrants of the compass behind you, and the qu
 msgctxt "checkpoint-new-trait"
 msgid "Masz nową cechę: „{trait}”... to dobrze, niedobrze?"
 msgstr "You have a new trait: “{trait}”... good, bad?"
+
+#: src/constants/avatar/avatarSymbols.ts:50
+msgid "megafon"
+msgstr "megaphone"
 
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts:11
 msgid "Mężczyzna"
@@ -791,6 +923,14 @@ msgstr "We have helped millions of Poles broaden their political awareness throu
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/FriendForm/FriendForm.tsx:50
 msgid "Mój identyfikator wyników"
 msgstr "My result identifier"
+
+#: src/constants/avatar/avatarSymbols.ts:44
+msgid "moneta"
+msgstr "coin"
+
+#: src/constants/avatar/avatarSymbols.ts:20
+msgid "mucha"
+msgstr "bow tie"
 
 #: src/components/shared/Error404/Error404.tsx:27
 msgid "My tym błędem otwieramy oczy niedowiarkom! Mówimy: to jest nasz błąd, przez nas zrobiony, i to nie jest nasze ostatnie słowo!"
@@ -850,6 +990,10 @@ msgstr "You are among the {percent}% of people who disagree with the thesis “{
 msgctxt "checkpoint-stats-for"
 msgid "Należysz do {percent}% osób, które popierają tezę „{thesis}”."
 msgstr "You are among the {percent}% of people who support the thesis “{thesis}”."
+
+#: src/constants/avatar/avatarSymbols.ts:136
+msgid "Natura, klimat, transport"
+msgstr "Nature, climate, transport"
 
 #: src/components/shared/Header/HeaderNav/HeaderNav.tsx:21
 msgid "Nawigacja główna"
@@ -1026,6 +1170,10 @@ msgstr "Visit our X profile"
 msgid "Okno {inflectedName} zostało zamknięte przed końcem logowania. Spróbuj jeszcze raz."
 msgstr "The {inflectedName} window was closed before signing in finished. Please try again."
 
+#: src/constants/avatar/avatarSymbols.ts:54
+msgid "oko"
+msgstr "eye"
+
 #: src/constants/quiz-draft.ts:33
 msgid "Organizacja"
 msgstr "Organisation"
@@ -1047,6 +1195,10 @@ msgstr "Sexual orientation"
 msgid "Orientacje"
 msgstr "Orientations"
 
+#: src/constants/avatar/avatarSymbols.ts:24
+msgid "orzeł"
+msgstr "eagle"
+
 #: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialog.constants.ts:15
 #~ msgid "Osoba"
 #~ msgstr "Person"
@@ -1059,9 +1211,17 @@ msgstr "Last change of the text"
 msgid "Otwórz menu nawigacji"
 msgstr "Open navigation menu"
 
+#: src/constants/avatar/avatarSymbols.ts:65
+msgid "panel słoneczny"
+msgstr "solar panel"
+
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts:16
 msgid "Panowie, liczymy głosy"
 msgstr "Gentlemen, we are counting the votes"
+
+#: src/constants/avatar/avatarSymbols.ts:57
+msgid "parlament"
+msgstr "parliament"
 
 #: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialog.constants.ts:12
 #~ msgid "Partia"
@@ -1087,6 +1247,14 @@ msgstr "Full description"
 msgid "Pierwsze logowanie zakłada konto, w którym tworzysz quizy. Quizy rozwiążesz bez logowania."
 msgstr "Signing in for the first time creates the account you make quizzes in. You can take quizzes without signing in."
 
+#: src/constants/avatar/avatarSymbols.ts:28
+msgid "pięść"
+msgstr "fist"
+
+#: src/constants/avatar/avatarSymbols.ts:60
+msgid "pinezka"
+msgstr "pin"
+
 #: src/constants/quiz-draft.ts:61
 msgid "Pionowa w kompasie"
 msgstr "Vertical in the compass"
@@ -1099,6 +1267,10 @@ msgstr "The platform is built by volunteers with the support of experts. We have
 msgid "Płeć"
 msgstr "Gender"
 
+#: src/constants/avatar/avatarSymbols.ts:40
+msgid "płomień"
+msgstr "flame"
+
 #: src/constants/checkpoint.ts:411
 msgctxt "checkpoint-axis-puzzle-ask"
 msgid "Po której stronie wypadasz na tym etapie quizu? Zgadnij!"
@@ -1107,6 +1279,14 @@ msgstr "Which side do you land on at this stage of the quiz? Guess!"
 #: src/components/survey/SurveyResultsCalculation/SurveyResultsCalculationActions/SurveyResultsCalculationActions.tsx:31
 msgid "Pobierz"
 msgstr "Download"
+
+#: src/constants/avatar/avatarSymbols.ts:29
+msgid "pochodnia"
+msgstr "torch"
+
+#: src/constants/avatar/avatarSymbols.ts:69
+msgid "pociąg"
+msgstr "train"
 
 #: src/constants/checkpoint.ts:368
 msgctxt "checkpoint-stats-against"
@@ -1156,6 +1336,10 @@ msgstr "Show the full description"
 #: src/components/results/HorizontalBarChart/HorizontalBarChartFlatList/HorizontalBarChartFlatList.tsx:33
 msgid "Pokaż wszystkie"
 msgstr "Show all"
+
+#: src/constants/avatar/avatarSymbols.ts:76
+msgid "Polityka i państwo"
+msgstr "Politics and the state"
 
 #: src/components/account/SignInPanel/SignInPanel.tsx:118
 #: src/components/legal/LegalDocument/LegalDocumentRelated/LegalDocumentRelated.constants.ts:10
@@ -1340,6 +1524,10 @@ msgstr "Ranking"
 msgid "Ranking: paski od najbliższej do najdalszej orientacji."
 msgstr "A ranking: bars from the closest orientation to the farthest."
 
+#: src/constants/avatar/avatarSymbols.ts:63
+msgid "recykling"
+msgstr "recycling"
+
 #: src/components/account/SignInPanel/SignInPanel.tsx:109
 #: src/components/shared/Footer/FooterLegal/FooterLegal.constants.ts:6
 msgid "Regulamin"
@@ -1365,6 +1553,18 @@ msgstr "The rest of the questions will take about {minutes} min."
 #: src/components/home/QuizSection/QuizSectionTabs/QuizSectionTabs.tsx:23
 msgid "Rodzaje quizów"
 msgstr "Kinds of quizzes"
+
+#: src/constants/avatar/avatarSymbols.ts:47
+msgid "rodzina"
+msgstr "family"
+
+#: src/constants/avatar/avatarSymbols.ts:67
+msgid "rower"
+msgstr "bicycle"
+
+#: src/constants/avatar/avatarSymbols.ts:10
+msgid "róża"
+msgstr "rose"
 
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts:22
 msgid "Rozdajemy 100 milionów"
@@ -1400,6 +1600,14 @@ msgctxt "checkpoint-stats-for"
 msgid "Rzadki okaz"
 msgstr "A rare specimen"
 
+#: src/constants/avatar/avatarSymbols.ts:66
+msgid "samochód"
+msgstr "car"
+
+#: src/constants/avatar/avatarSymbols.ts:16
+msgid "serce"
+msgstr "heart"
+
 #: src/constants/checkpoint.ts:187
 msgctxt "checkpoint-axis-closeness-single"
 msgid "Skala „{orientation}”: jak dotąd wysoki wynik."
@@ -1417,6 +1625,10 @@ msgstr "Identifier copied."
 msgid "Skopiuj identyfikator"
 msgstr "Copy the identifier"
 
+#: src/constants/avatar/avatarSymbols.ts:41
+msgid "słońce"
+msgstr "sun"
+
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts:29
 msgid "Słuchamy wywiadów w telewizji"
 msgstr "Listening to interviews on TV"
@@ -1430,6 +1642,10 @@ msgstr "Polls"
 #: src/components/legal/LegalDocument/LegalDocumentToc/LegalDocumentToc.tsx:47
 msgid "Spis treści"
 msgstr "Contents"
+
+#: src/constants/avatar/avatarSymbols.ts:116
+msgid "Społeczeństwo i praca"
+msgstr "Society and work"
 
 #: src/components/home/QuizSection/QuizSectionTabs/QuizSectionTabs.constants.ts:15
 msgid "Społecznościowe"
@@ -1530,6 +1746,14 @@ msgstr "This is how we will sign your quizzes. You can change the name later in 
 msgctxt "checkpoint-axis-puzzle-hit"
 msgid "Tak, na tym etapie quizu prowadzi u Ciebie strona „{leading}”."
 msgstr "Yes, at this stage of the quiz the “{leading}” side is in the lead for you."
+
+#: src/constants/avatar/avatarSymbols.ts:36
+msgid "tarcza"
+msgstr "shield"
+
+#: src/constants/avatar/avatarSymbols.ts:12
+msgid "tęcza"
+msgstr "rainbow"
 
 #: src/constants/checkpoint.ts:195
 msgctxt "checkpoint-axis-closeness-double"
@@ -1733,6 +1957,10 @@ msgstr "Hide axes"
 msgid "Ukryta postać jest blisko Ciebie"
 msgstr "A hidden character is close to you"
 
+#: src/constants/avatar/avatarSymbols.ts:49
+msgid "urna"
+msgstr "ballot box"
+
 #: src/components/editor/ConfirmDeleteModal/ConfirmDeleteModal.tsx:56
 msgid "Usuń"
 msgstr "Delete"
@@ -1766,6 +1994,10 @@ msgstr "During the quiz your position has already passed through {count} quadran
 msgid "W tym teście otrzymasz dostosowaną pod siebie kartę tożsamości"
 msgstr "In this test you will get an identity card tailored to you"
 
+#: src/constants/avatar/avatarSymbols.ts:15
+msgid "waga"
+msgstr "scales"
+
 #: src/components/editor/WeightMenu/WeightMenu.tsx:32
 msgid "Waga"
 msgstr "Weight"
@@ -1787,9 +2019,14 @@ msgstr "Warsaw Election Radar"
 msgid "Wartość"
 msgstr "Value"
 
+#: src/constants/avatar/avatarSymbols.ts:96
 #: src/constants/quiz-draft.ts:39
 msgid "Wartości"
 msgstr "Values"
+
+#: src/constants/avatar/avatarSymbols.ts:17
+msgid "wąż"
+msgstr "snake"
 
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/FriendForm/FriendFormNotice/FriendFormNotice.constants.ts:9
 #: src/components/results/ResultsScreen/ResultsScreenSkeleton/ResultsScreenSkeleton.tsx:25
@@ -1807,6 +2044,10 @@ msgstr "Version"
 #: src/components/legal/LegalDocument/LegalDocumentHistory/LegalDocumentHistoryEntry/LegalDocumentHistoryEntry.tsx:18
 msgid "Wersja {version} z {day}"
 msgstr "Version {version} of {day}"
+
+#: src/constants/avatar/avatarSymbols.ts:64
+msgid "wiatrak"
+msgstr "wind turbine"
 
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonViews.tsx:39
 msgid "Widok porównania"
@@ -1902,6 +2143,10 @@ msgstr "Electoral"
 #: src/constants/home.ts:236
 msgid "Wyborczy 2023"
 msgstr "Elections 2023"
+
+#: src/constants/avatar/avatarSymbols.ts:45
+msgid "wykres"
+msgstr "chart"
 
 #: src/components/survey/SurveyDemographics/SurveyDemographics.constants.ts:13
 msgid "Wykształcenie"
@@ -2013,6 +2258,10 @@ msgstr "Close navigation menu"
 msgid "Zapisz swoje wyniki!"
 msgstr "Save your results!"
 
+#: src/constants/avatar/avatarSymbols.ts:13
+msgid "żarówka"
+msgstr "light bulb"
+
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts:29
 msgid "Zasadnicze zawodowe"
 msgstr "Basic vocational"
@@ -2032,6 +2281,10 @@ msgstr "With a friend"
 #: src/components/account/AccountSetupForm/utils/useSetupTexts.ts:17
 msgid "Żeby założyć konto, zaakceptuj Regulamin i Politykę prywatności."
 msgstr "To create an account, accept the Terms and the Privacy policy."
+
+#: src/constants/avatar/avatarSymbols.ts:52
+msgid "zerwany łańcuch"
+msgstr "broken chain"
 
 #: src/constants/checkpoint.ts:495
 msgctxt "checkpoint-position-puzzle-ask"
