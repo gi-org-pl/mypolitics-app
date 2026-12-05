@@ -16,6 +16,24 @@ describe("getLegalPageMeta()", () => {
     const meta = getLegalPageMeta(kind, MATCHES);
     const { title, description } = getLegalDocument(kind);
 
+    it("has the organisation, the page and the trail from home as structured data", () => {
+      const blocks = meta
+        .filter((tag) => "script:ld+json" in tag)
+        .map(
+          (tag) =>
+            (tag as { "script:ld+json": Record<string, unknown> })[
+              "script:ld+json"
+            ],
+        );
+
+      expect(blocks.map((block) => block["@type"])).toEqual([
+        "Organization",
+        "WebPage",
+        "BreadcrumbList",
+      ]);
+      expect(blocks[1]).toMatchObject({ url, name: title, description });
+    });
+
     it("titles the page with the document, then the site", () => {
       expect(meta.filter((tag) => "title" in tag)).toEqual([
         { title: `${title} | myPolitics` },

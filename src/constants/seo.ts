@@ -16,13 +16,53 @@ export const INDEXABLE_PATHS: readonly string[] = [
   ...Object.values(LEGAL_DOCUMENT_PATHS),
 ];
 
-// The pages written out as HTML when the app is built: the indexable ones,
-// and the sign-in page, which is not indexed but whose head - its title and
-// its `noindex` - still has to reach a crawler that runs no scripts. A result
-// cannot be prerendered: it is created after the build.
+// The files for language models (#411): the summary of the site at
+// `/llms.txt` and the legal documents as Markdown at `<page>.md`. They are
+// not pages: they are neither indexed nor in the sitemap, and a build kept
+// out of search engines does not publish them (`writeCrawlerFiles`).
+export const LLMS_FILE = "llms.txt";
+export const LLMS_PATHS: readonly string[] = [
+  `/${LLMS_FILE}`,
+  ...Object.values(LEGAL_DOCUMENT_PATHS).map((path) => `${path}.md`),
+];
+
+// The crawlers of language models and AI search (#411). robots.txt names
+// them in a group of their own: they may read the public pages, but not the
+// addresses in `AI_CRAWLER_DISALLOWED_PATHS`.
+export const AI_CRAWLERS: readonly string[] = [
+  "GPTBot",
+  "OAI-SearchBot",
+  "ClaudeBot",
+  "Claude-SearchBot",
+  "PerplexityBot",
+  "Google-Extended",
+  "CCBot",
+  "Applebot-Extended",
+];
+
+// What the crawlers of language models may not fetch: sign-in and the
+// accounts it leads to, which are never indexed and which these crawlers do
+// not reliably keep out of what they collect when only a `noindex` says so.
+// Results are open to them like to search engines (owner, 2026-12-05:
+// "indeksować też wyniki, nie zawierają danych osobowych").
+export const AI_CRAWLER_DISALLOWED_PATHS: readonly string[] = [PATHS.signIn()];
+
+// The link preview image of every quiz the app has a page for, drawn when the
+// app is built.
+export const SHARE_IMAGE_PATHS: readonly string[] = Object.keys(
+  QUIZ_PROJECT_IDS,
+).map((slug) => PATHS.quizShareImage(slug));
+
+// What is written out when the app is built: the indexable pages as HTML,
+// the sign-in page, which is not indexed but whose head - its title and its
+// `noindex` - still has to reach a crawler that runs no scripts, the share
+// images and the files for language models. A result cannot be prerendered:
+// it is created after the build.
 export const PRERENDER_PATHS: readonly string[] = [
   ...INDEXABLE_PATHS,
   PATHS.signIn(),
+  ...SHARE_IMAGE_PATHS,
+  ...LLMS_PATHS,
 ];
 
 // The page the host answers every address without a file of its own with:

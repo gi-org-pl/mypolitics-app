@@ -1,4 +1,5 @@
-import { fireEvent, screen } from "@testing-library/react";
+import { screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { HomeQuiz } from "@/types/home";
@@ -28,6 +29,13 @@ const QUIZ: HomeQuiz = {
   tags: [createMessage("+1.5M osób"), createMessage("15 min")],
 };
 
+const renderFeatured = () =>
+  renderWithI18n(
+    <MemoryRouter>
+      <FeaturedQuiz quiz={QUIZ} />
+    </MemoryRouter>,
+  );
+
 describe("<FeaturedQuiz />", () => {
   beforeEach(() => {
     vi.mocked(HomeQuizCard).mockClear();
@@ -35,7 +43,7 @@ describe("<FeaturedQuiz />", () => {
 
   describe("when it gets a quiz", () => {
     it("renders the quiz once, as the featured card", () => {
-      renderWithI18n(<FeaturedQuiz quiz={QUIZ} onStart={vi.fn()} />);
+      renderFeatured();
 
       expect(
         screen.getAllByRole("heading", { name: "myPolitics" }),
@@ -47,7 +55,7 @@ describe("<FeaturedQuiz />", () => {
     });
 
     it("renders the banner with the preview of the quiz beside the card", () => {
-      renderWithI18n(<FeaturedQuiz quiz={QUIZ} onStart={vi.fn()} />);
+      renderFeatured();
 
       expect(
         screen.getByRole("img", { name: "Podgląd wyników quizu myPolitics" }),
@@ -55,14 +63,13 @@ describe("<FeaturedQuiz />", () => {
     });
   });
 
-  describe("when the play button of the card is pressed", () => {
-    it("calls onStart once", () => {
-      const onStart = vi.fn();
-      renderWithI18n(<FeaturedQuiz quiz={QUIZ} onStart={onStart} />);
+  describe("given a quiz the app has a page for", () => {
+    it("links the card to the page of the quiz", () => {
+      renderFeatured();
 
-      fireEvent.click(screen.getByRole("button", { name: "Rozpocznij quiz" }));
-
-      expect(onStart).toHaveBeenCalledTimes(1);
+      expect(
+        screen.getByRole("link", { name: "Rozpocznij quiz" }),
+      ).toHaveAttribute("href", "/quizzes/mypolitics");
     });
   });
 });

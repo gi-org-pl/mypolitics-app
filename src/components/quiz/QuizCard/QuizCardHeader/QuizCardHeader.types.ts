@@ -11,7 +11,8 @@ export interface QuizCardHeaderProps {
   isShowStartText: boolean;
   isButtonLoading: boolean;
   isButtonDisabled: boolean;
+  buttonHref?: string;
   onToggle: () => void;
-  onButtonClick: () => void;
+  onButtonClick?: () => void;
   onCardClick?: () => void;
 }

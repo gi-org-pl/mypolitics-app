@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { fn } from "storybook/test";
+import { MemoryRouter } from "react-router";
 
 import { FEATURED_QUIZ } from "@/constants/home";
 
@@ -11,9 +11,16 @@ const meta = {
   parameters: {
     layout: "fullscreen",
   },
+  // The start control of a quiz with a page is a link, which needs a router.
+  decorators: [
+    (Story) => (
+      <MemoryRouter>
+        <Story />
+      </MemoryRouter>
+    ),
+  ],
   args: {
     quiz: FEATURED_QUIZ,
-    onStart: fn(),
   },
 } satisfies Meta<typeof FeaturedQuiz>;
 

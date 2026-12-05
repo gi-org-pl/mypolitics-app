@@ -3,7 +3,7 @@ import { renderToString } from "react-dom/server";
 import { createRoutesStub } from "react-router";
 import { describe, expect, it } from "vitest";
 
-import { PRERENDER_PATHS } from "@/constants/seo";
+import { LLMS_PATHS, PRERENDER_PATHS } from "@/constants/seo";
 import App from "@/root";
 import HomePage from "./_index";
 import NotFound from "./$";
@@ -42,7 +42,11 @@ describe("prerendered pages", () => {
     expect(typeof window).toBe("undefined");
   });
 
-  describe.each(PRERENDER_PATHS)("given the page %s", (path) => {
+  // The files for language models are not pages (they have a test of
+  // their own, `llms-files.test.ts`).
+  describe.each(
+    PRERENDER_PATHS.filter((path) => !LLMS_PATHS.includes(path)),
+  )("given the page %s", (path) => {
     it("renders to HTML without a browser", () => {
       const html = renderPage(path);
 

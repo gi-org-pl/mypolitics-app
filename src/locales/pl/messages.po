@@ -49,6 +49,10 @@ msgstr "{count, plural, one {Wybierz # najważniejszy dla Ciebie temat.} few {Wy
 msgid "{label} (otwiera się w nowej karcie)"
 msgstr "{label} (otwiera się w nowej karcie)"
 
+#: src/utils/document/getQuizPageMeta.ts:52
+msgid "{name} - quiz myPolitics"
+msgstr "{name} - quiz myPolitics"
+
 #: src/components/survey/SurveyCheckpointPositionPuzzle/utils/usePositionPuzzleDescription.ts:25
 msgid "{name} jest blisko Ciebie"
 msgstr "{name} jest blisko Ciebie"
@@ -262,6 +266,10 @@ msgstr "Adres {email} należy do konta założonego przez {ownerName}. Zaloguj s
 msgid "Adres e-mail"
 msgstr "Adres e-mail"
 
+#: src/constants/llms.ts:24
+msgid "Adres e-mail w sprawach serwisu i danych osobowych."
+msgstr "Adres e-mail w sprawach serwisu i danych osobowych."
+
 #: src/components/account/AccountSetupForm/AccountSetupFormConsents/AccountSetupFormConsents.tsx:58
 msgid "Akceptuję"
 msgstr "Akceptuję"
@@ -448,6 +456,10 @@ msgstr "Dodaj orientację: {targetName}"
 msgid "Dodaj pytania (min. 3)"
 msgstr "Dodaj pytania (min. 3)"
 
+#: src/constants/llms.ts:12
+msgid "Dokumenty"
+msgstr "Dokumenty"
+
 #: src/constants/quiz-draft.ts:63
 msgid "Dół"
 msgstr "Dół"
@@ -481,6 +493,10 @@ msgstr "Facebooka"
 #: src/constants/home.ts:287
 msgid "Filozoficzny"
 msgstr "Filozoficzny"
+
+#: src/constants/llms.ts:20
+msgid "Fundacja, która prowadzi myPolitics."
+msgstr "Fundacja, która prowadzi myPolitics."
 
 #: src/components/shared/Footer/FooterLeft/FooterLeft.tsx:31
 msgid "Generacja Innowacja"
@@ -568,6 +584,14 @@ msgctxt "checkpoint-axis-puzzle-hit"
 msgid "Jak dotąd wygrywa u Ciebie strona „{leading}”."
 msgstr "Jak dotąd wygrywa u Ciebie strona „{leading}”."
 
+#: src/constants/llms.ts:16
+msgid "Jak działa algorytm myPolitics (PDF)"
+msgstr "Jak działa algorytm myPolitics (PDF)"
+
+#: src/constants/llms.ts:11
+msgid "Jak liczymy wyniki"
+msgstr "Jak liczymy wyniki"
+
 #: src/constants/checkpoint.ts:387
 msgctxt "checkpoint-axis-puzzle-ask"
 msgid "Jak myślisz?"
@@ -589,6 +613,10 @@ msgstr "Jaka filozofia Cię reprezentuje?"
 #: src/constants/home.ts:299
 msgid "Jakie miałbyś poglądy tysiące lat temu?"
 msgstr "Jakie miałbyś poglądy tysiące lat temu?"
+
+#: src/constants/llms.ts:17
+msgid "Jawny opis algorytmu, który dopasowuje odpowiedzi do poglądów."
+msgstr "Jawny opis algorytmu, który dopasowuje odpowiedzi do poglądów."
 
 #: src/constants/checkpoint.ts:499
 msgctxt "checkpoint-position-puzzle-ask"
@@ -664,6 +692,10 @@ msgstr "Kompas: trasa przeszła przez {count} z 4 ćwiartek. Twoja pozycja jest 
 msgctxt "checkpoint-nolan-path-full"
 msgid "Komplet!"
 msgstr "Komplet!"
+
+#: src/constants/llms.ts:23
+msgid "Kontakt"
+msgstr "Kontakt"
 
 #: src/components/shared/Header/HeaderAccount/HeaderAccountMenu/HeaderAccountMenu.tsx:54
 msgid "Konto"
@@ -808,6 +840,10 @@ msgstr "myPolitics"
 msgid "myPolitics - quizy polityczne i test poglądów"
 msgstr "myPolitics - quizy polityczne i test poglądów"
 
+#: src/constants/llms.ts:7
+msgid "myPolitics to bezpłatne quizy polityczne Fundacji Generacja Innowacja. Pokazują, jakie masz poglądy: najbliższe ideologie i partie oraz miejsce na osiach i kompasie politycznym, i pozwalają porównać wynik ze znajomymi. Quiz rozwiązuje się bez zakładania konta."
+msgstr "myPolitics to bezpłatne quizy polityczne Fundacji Generacja Innowacja. Pokazują, jakie masz poglądy: najbliższe ideologie i partie oraz miejsce na osiach i kompasie politycznym, i pozwalają porównać wynik ze znajomymi. Quiz rozwiązuje się bez zakładania konta."
+
 #: src/constants/checkpoint.ts:177
 msgctxt "checkpoint-axis-closeness-single"
 msgid "Na skali „{orientation}” wypadasz wysoko."
@@ -890,7 +926,7 @@ msgctxt "survey question: emphasised phrase"
 msgid "nie"
 msgstr "nie"
 
-#: src/components/home/QuizSection/QuizSectionList/QuizSectionList.tsx:24
+#: src/components/home/QuizSection/QuizSectionList/QuizSectionList.tsx:20
 msgid "Nie ma jeszcze quizów tego rodzaju."
 msgstr "Nie ma jeszcze quizów tego rodzaju."
 
@@ -1009,31 +1045,31 @@ msgstr "Obowiązuje od"
 msgid "Obradujemy przy okrągłym stole"
 msgstr "Obradujemy przy okrągłym stole"
 
-#: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts:52
+#: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts:53
 msgid "Odwiedź nasz kanał na YouTube"
 msgstr "Odwiedź nasz kanał na YouTube"
 
-#: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts:16
+#: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts:17
 msgid "Odwiedź nasz profil na Facebooku"
 msgstr "Odwiedź nasz profil na Facebooku"
 
-#: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts:46
+#: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts:47
 msgid "Odwiedź nasz profil na GitHub"
 msgstr "Odwiedź nasz profil na GitHub"
 
-#: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts:28
+#: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts:29
 msgid "Odwiedź nasz profil na Instagramie"
 msgstr "Odwiedź nasz profil na Instagramie"
 
-#: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts:34
+#: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts:35
 msgid "Odwiedź nasz profil na LinkedIn"
 msgstr "Odwiedź nasz profil na LinkedIn"
 
-#: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts:40
+#: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts:41
 msgid "Odwiedź nasz profil na Telegramie"
 msgstr "Odwiedź nasz profil na Telegramie"
 
-#: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts:22
+#: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts:23
 msgid "Odwiedź nasz profil na X"
 msgstr "Odwiedź nasz profil na X"
 
@@ -1348,6 +1384,7 @@ msgid "Quiz zapiszemy na Twoim koncie. Pierwsze logowanie je zakłada."
 msgstr "Quiz zapiszemy na Twoim koncie. Pierwsze logowanie je zakłada."
 
 #: src/components/shared/Header/HeaderNav/HeaderNav.constants.ts:30
+#: src/constants/llms.ts:10
 msgid "Quizy"
 msgstr "Quizy"
 
@@ -1393,11 +1430,11 @@ msgstr "Rozdajemy 100 milionów"
 msgid "Rozpocząć od nowa?"
 msgstr "Rozpocząć od nowa?"
 
-#: src/components/quiz/QuizCard/QuizCardHeader/QuizCardPlayButton/QuizCardPlayButton.tsx:46
+#: src/components/quiz/QuizCard/QuizCardHeader/QuizCardPlayButton/QuizCardPlayButton.tsx:30
 msgid "Rozpocznij"
 msgstr "Rozpocznij"
 
-#: src/components/quiz/QuizCard/QuizCardHeader/QuizCardPlayButton/QuizCardPlayButton.tsx:35
+#: src/components/quiz/QuizCard/QuizCardHeader/QuizCardPlayButton/QuizCardPlayButton.tsx:46
 msgid "Rozpocznij quiz"
 msgstr "Rozpocznij quiz"
 

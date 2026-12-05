@@ -3,7 +3,14 @@ import { describe, expect, it } from "vitest";
 import { LEGAL_DOCUMENT_PATHS } from "./legal";
 import { PATHS } from "./paths";
 import { QUIZ_PROJECT_IDS } from "./quiz";
-import { INDEXABLE_PATHS, PRERENDER_PATHS } from "./seo";
+import {
+  AI_CRAWLER_DISALLOWED_PATHS,
+  AI_CRAWLERS,
+  INDEXABLE_PATHS,
+  LLMS_PATHS,
+  PRERENDER_PATHS,
+  SHARE_IMAGE_PATHS,
+} from "./seo";
 
 describe("INDEXABLE_PATHS", () => {
   it("lists the home page", () => {
@@ -46,7 +53,66 @@ describe("PRERENDER_PATHS", () => {
     expect(PRERENDER_PATHS).toContain(PATHS.signIn());
   });
 
+  it("draws the share image of every quiz the app has a page for", () => {
+    for (const slug of Object.keys(QUIZ_PROJECT_IDS)) {
+      expect(PRERENDER_PATHS).toContain(`/quizzes/${slug}/share.png`);
+    }
+    expect(SHARE_IMAGE_PATHS).toHaveLength(
+      Object.keys(QUIZ_PROJECT_IDS).length,
+    );
+  });
+
+  it("writes /llms.txt and the legal documents as Markdown", () => {
+    expect(PRERENDER_PATHS).toEqual(
+      expect.arrayContaining([
+        "/llms.txt",
+        "/terms.md",
+        "/privacy.md",
+        "/gdpr.md",
+      ]),
+    );
+  });
+
   it("prerenders nothing else", () => {
-    expect(PRERENDER_PATHS).toHaveLength(INDEXABLE_PATHS.length + 1);
+    expect(PRERENDER_PATHS).toHaveLength(
+      INDEXABLE_PATHS.length + 1 + SHARE_IMAGE_PATHS.length + LLMS_PATHS.length,
+    );
+  });
+});
+
+describe("LLMS_PATHS", () => {
+  it("lists none of the indexable pages, so the sitemap has none of them", () => {
+    expect(LLMS_PATHS.filter((path) => INDEXABLE_PATHS.includes(path))).toEqual(
+      [],
+    );
+  });
+});
+
+describe("AI_CRAWLERS", () => {
+  it("names the crawlers of language models the policy is for", () => {
+    expect(AI_CRAWLERS).toEqual([
+      "GPTBot",
+      "OAI-SearchBot",
+      "ClaudeBot",
+      "Claude-SearchBot",
+      "PerplexityBot",
+      "Google-Extended",
+      "CCBot",
+      "Applebot-Extended",
+    ]);
+  });
+});
+
+describe("AI_CRAWLER_DISALLOWED_PATHS", () => {
+  it("closes sign-in to the crawlers of language models, and not the results", () => {
+    expect(AI_CRAWLER_DISALLOWED_PATHS).toEqual(["/login"]);
+  });
+
+  it("closes no page that may be indexed", () => {
+    expect(
+      INDEXABLE_PATHS.filter((path) =>
+        AI_CRAWLER_DISALLOWED_PATHS.some((closed) => path.startsWith(closed)),
+      ),
+    ).toEqual([]);
   });
 });
