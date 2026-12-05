@@ -19,18 +19,6 @@ export const AGREEMENT_LABELS: Record<Agreement, MessageDescriptor> = {
   [Agreement.Neither]: msg`Brak porównania`,
 };
 
-// The lowest score of each step of the matrix of pairs, from the clear
-// agreement down. A score is on the first step whose floor it reaches.
-export const AGREEMENT_LEVEL_FLOORS: ReadonlyArray<
-  readonly [AgreementLevel, number]
-> = [
-  [AgreementLevel.StrongAgreement, 66],
-  [AgreementLevel.Agreement, 56],
-  [AgreementLevel.Even, 46],
-  [AgreementLevel.Difference, 36],
-  [AgreementLevel.StrongDifference, 0],
-];
-
 // The most people one comparison has, the taker included.
 export const MAX_COMPARED_PEOPLE = 6;
 
@@ -84,6 +72,14 @@ export const AGREEMENT_LEVEL_CLASS_NAMES: Record<AgreementLevel, string> = {
 };
 
 export const NO_AGREEMENT_LEVEL_CLASS_NAME = "bg-white";
+// The most times the markers of a map are pushed apart. Each pass moves every
+// pair that is too close; a few are enough for six markers, and the limit
+// keeps a map too small for all of them from being worked on for ever.
+export const MAP_MARKER_PASSES = 50;
+
+// How close two pixel positions may be and still count as touching: the
+// arithmetic of moving markers leaves rounding errors far below a pixel.
+export const PIXEL_EPSILON = 1e-6;
 
 // The least share of the questions of a quiz an orientation must have answers
 // for to be put on the axes and the compass of a comparison. Below it, an
@@ -116,11 +112,14 @@ export const ORIENTATION_TYPE_LABELS: Record<
 export const ORIENTATION_GROUP_PREVIEW = 4;
 export const ORIENTATION_SWITCH_COUNT = 3;
 
-// The most times the markers of a map are pushed apart. Each pass moves every
-// pair that is too close; a few are enough for six markers, and the limit
-// keeps a map too small for all of them from being worked on for ever.
-export const MAP_MARKER_PASSES = 50;
-
-// How close two pixel positions may be and still count as touching: the
-// arithmetic of moving markers leaves rounding errors far below a pixel.
-export const PIXEL_EPSILON = 1e-6;
+// The lowest score of each step of the matrix of pairs, from the clear
+// agreement down. A score is on the first step whose floor it reaches.
+export const AGREEMENT_LEVEL_FLOORS: ReadonlyArray<
+  readonly [AgreementLevel, number]
+> = [
+  [AgreementLevel.StrongAgreement, 66],
+  [AgreementLevel.Agreement, 56],
+  [AgreementLevel.Even, 46],
+  [AgreementLevel.Difference, 36],
+  [AgreementLevel.StrongDifference, 0],
+];
