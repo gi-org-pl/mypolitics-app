@@ -1,6 +1,9 @@
 import type { Orientation } from "@/types/orientation";
-import type { QuizResult } from "@/types/results";
-import type { SurveyPossibleAnswer, SurveyQuestion } from "@/types/survey";
+import type {
+  SurveyPossibleAnswer,
+  SurveyQuestion,
+  SurveyResult,
+} from "@/types/survey";
 
 // A point on a drawing, in pixels from its top left corner.
 export interface PixelPoint {
@@ -73,7 +76,7 @@ export interface StoredComparison {
 export interface FriendSide {
   mode: typeof ComparisonMode.Friend;
   orientation: Orientation; // a person orientation whose identifier is the friend's result identifier
-  result: QuizResult;
+  result: SurveyResult;
 }
 
 // Who stands in a comparison: the taker, a friend, or an orientation of the
@@ -151,22 +154,6 @@ export interface ComparedQuestion {
   agreement: Agreement;
 }
 
-// How the questions of a comparison stand: how many the two sides agree on,
-// do not, and cannot compare, and how many of all the questions of the quiz
-// the other side has an answer to.
-export interface ComparisonCounts {
-  agreements: Record<Agreement, number>;
-  answered: number;
-  total: number;
-}
-
-// What a result screen offers to the marks of its bars: whether an
-// orientation can be compared with, and the way to start that comparison.
-export interface OrientationComparison {
-  canCompare: (orientationId: string) => boolean;
-  compare: (orientationId: string) => void; // shows the comparison tab, comparing with that orientation
-}
-
 // The agreement of two people of a comparison. People are named by their
 // place in the list of the comparison, the taker first; `first` comes before
 // `second` in that list. The score is the agreement score of the two, 0-100,
@@ -194,4 +181,20 @@ export type AgreementLevel =
 // Absent level = the pair has no score.
 export interface PairMatrixCell extends PairAgreement {
   level?: AgreementLevel;
+}
+
+// How the questions of a comparison stand: how many the two sides agree on,
+// do not, and cannot compare, and how many of all the questions of the quiz
+// the other side has an answer to.
+export interface ComparisonCounts {
+  agreements: Record<Agreement, number>;
+  answered: number;
+  total: number;
+}
+
+// What a result screen offers to the marks of its bars: whether an
+// orientation can be compared with, and the way to start that comparison.
+export interface OrientationComparison {
+  canCompare: (orientationId: string) => boolean;
+  compare: (orientationId: string) => void; // shows the comparison tab, comparing with that orientation
 }

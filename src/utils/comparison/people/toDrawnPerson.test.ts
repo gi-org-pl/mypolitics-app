@@ -6,7 +6,7 @@ import {
   FRIEND_NAME,
   friendComparison,
   moduleOrientations,
-} from "../ResultsComparison.fixtures";
+} from "../../../components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ResultsComparison.fixtures";
 import { toDrawnPerson } from "./toDrawnPerson";
 
 describe("toDrawnPerson()", () => {

@@ -171,7 +171,12 @@ export const exampleFriendSide: FriendSide = {
     name: "Znajomy",
     imageUrl: personAvatar,
   },
-  result: { scores: {}, answers: friendAnswers },
+  result: {
+    id: "5218cde2-beac-4234-a0a7-c72f46e979a8",
+    isCalculated: true,
+    scores: {},
+    answers: friendAnswers,
+  },
 };
 
 const exampleResult = createSurveyResult({
@@ -194,6 +199,7 @@ const toComparison = (
   counts: getComparisonCounts(getComparedQuestions(survey, answers, other)),
   views: [ComparisonView.Questions],
   view: ComparisonView.Questions,
+  friends: other.mode === ComparisonMode.Friend ? [other] : [],
 });
 
 const toExampleView = (other: OtherSide): ComparisonViewProps => ({

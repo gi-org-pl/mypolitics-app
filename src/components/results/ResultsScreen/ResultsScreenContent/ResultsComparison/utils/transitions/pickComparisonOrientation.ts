@@ -6,8 +6,8 @@ import type {
   ComparisonContext,
   ComparisonState,
 } from "../../ResultsComparison.types";
+import { toComparingState } from "../transitions/toComparingState";
 import { isChoiceOpen } from "./isChoiceOpen";
-import { toComparingState } from "./toComparingState";
 
 // The taker picks an orientation: the comparison with it starts, and nothing
 // is asked of the API. Only an offered orientation can be picked.

@@ -1,10 +1,9 @@
 import { readResultId } from "@/utils/results/readResultId";
-
+import { FriendNotice } from "../../FriendForm/FriendForm.types";
 import {
   type ComparisonChoiceState,
   ComparisonStatus,
 } from "../../ResultsComparison.types";
-import { FriendNotice } from "../FriendForm/FriendForm.types";
 
 type NoticeReader<Status extends ComparisonChoiceState["status"]> = (
   state: Extract<ComparisonChoiceState, { status: Status }>,
@@ -23,6 +22,7 @@ const NOTICE_READERS: {
       : FriendNotice.Hint,
   [ComparisonStatus.Fetching]: () => FriendNotice.Fetching,
   [ComparisonStatus.Refused]: ({ refusal }) => refusal,
+  [ComparisonStatus.Restoring]: () => FriendNotice.Fetching,
 };
 
 // The line under the field of the friend, for a state of the choice: one

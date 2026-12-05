@@ -145,6 +145,10 @@ msgstr "A rare specimen"
 msgid "Link skopiowany"
 msgstr "Link copied"
 
+#: src/components/results/FriendName/FriendName.tsx
+msgid "Zapisz nazwę"
+msgstr "Save the name"
+
 #: src/components/survey/SurveyControls/SurveyControlsPill/SurveyControlsCount/SurveyControlsCount.tsx
 msgid "Pozostałe pytania w kategorii: {count}"
 msgstr "Questions left in the category: {count}"
@@ -224,6 +228,10 @@ msgstr "Questions"
 msgctxt "checkpoint-nolan-path-full"
 msgid "Wszystkie ćwiartki kompasu są już za Tobą."
 msgstr "All the quadrants of the compass are behind you now."
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryFriends/SummaryFriends.tsx
+msgid "Znajomi w porównaniu"
+msgstr "Friends in the comparison"
 
 #: src/components/legal/LegalSummary/LegalSummary.tsx
 msgid "Przejdź do pełnego dokumentu"
@@ -357,7 +365,11 @@ msgctxt "checkpoint-position-puzzle-ask"
 msgid "Jedna z tych postaci jest teraz najbliżej Twoich odpowiedzi. Która?"
 msgstr "One of these characters is closest to your answers right now. Which one?"
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/FriendForm/FriendFormNotice/FriendFormNotice.constants.ts
+#: src/components/results/FriendName/FriendName.tsx
+msgid "Zmień nazwę: {name}"
+msgstr "Rename: {name}"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/FriendForm/FriendFormNotice/FriendFormNotice.constants.ts
 #: src/components/results/ResultsScreen/ResultsScreenSkeleton/ResultsScreenSkeleton.tsx
 msgid "Wczytujemy wynik…"
 msgstr "Loading the result…"
@@ -379,7 +391,7 @@ msgstr "City of 200,000 to 500,000 residents"
 msgid "Dodaj orientację: {targetName}"
 msgstr "Add an orientation: {targetName}"
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/FriendForm/FriendFormNotice/FriendFormNotice.constants.ts
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/FriendForm/FriendFormNotice/FriendFormNotice.constants.ts
 msgid "To jest Twój identyfikator."
 msgstr "This is your own identifier."
 
@@ -463,8 +475,8 @@ msgstr "Open navigation menu"
 
 #. placeholder {0}: other.name
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryNames/SummaryNames.tsx
-msgid "Zmień nazwę: {0}"
-msgstr "Rename: {0}"
+#~ msgid "Zmień nazwę: {0}"
+#~ msgstr "Rename: {0}"
 
 #. placeholder {0}: other.name
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryNames/SummaryNames.tsx
@@ -570,6 +582,10 @@ msgstr "Of this we are sure"
 #: src/components/survey/SurveyResultsCalculation/SurveyResultsCalculation.constants.ts
 msgid "Spróbuj ponownie"
 msgstr "Try again"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/FriendEntry/FriendEntry.tsx
+msgid "Dodaj znajomego"
+msgstr "Add a friend"
 
 #: src/constants/glossary.ts
 msgid "Orientacje od najbliższej do najdalszej, każda z wynikiem w procentach."
@@ -848,7 +864,7 @@ msgstr "{0} over: {1}, already there."
 msgid "Adres {email} należy do konta założonego przez {ownerName}. Zaloguj się przez {ownerName}, a {addedName} dodamy jako drugi sposób logowania."
 msgstr "The address {email} belongs to an account created with {ownerName}. Sign in with {ownerName} and we will add {addedName} as a second way to sign in."
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/FriendForm/FriendFormIdentifier/FriendFormIdentifier.constants.ts
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/FriendForm/FriendFormIdentifier/FriendFormIdentifier.constants.ts
 msgid "Nie udało się skopiować. Zaznacz identyfikator i skopiuj go ręcznie."
 msgstr "Copying failed. Select the identifier and copy it by hand."
 
@@ -893,7 +909,7 @@ msgstr "Continue with Google"
 msgid "Miasto powyżej 500 tys. mieszkańców"
 msgstr "City of over 500,000 residents"
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/FriendForm/FriendFormNotice/FriendFormNotice.constants.ts
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/FriendForm/FriendFormNotice/FriendFormNotice.constants.ts
 msgid "Nie znaleźliśmy takiego wyniku."
 msgstr "We could not find this result."
 
@@ -949,7 +965,7 @@ msgstr "Tie"
 msgid "Orientacje"
 msgstr "Orientations"
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/FriendForm/FriendFormIdentifier/FriendFormIdentifier.tsx
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/FriendForm/FriendFormIdentifier/FriendFormIdentifier.tsx
 msgid "Skopiuj identyfikator"
 msgstr "Copy the identifier"
 
@@ -1275,7 +1291,7 @@ msgctxt "checkpoint-axis-puzzle-hit"
 msgid "Znasz siebie"
 msgstr "You know yourself"
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/FriendForm/FriendFormNotice/FriendFormNotice.constants.ts
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/FriendForm/FriendFormNotice/FriendFormNotice.constants.ts
 msgid "Ten wynik pochodzi z innego quizu."
 msgstr "This result comes from another quiz."
 
@@ -1291,7 +1307,7 @@ msgstr "9 min"
 msgid "Brak zdobytych cech"
 msgstr "No traits earned"
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/FriendForm/FriendFormNotice/FriendFormNotice.constants.ts
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/FriendForm/FriendFormNotice/FriendFormNotice.constants.ts
 msgid "To nie jest identyfikator wyników."
 msgstr "This is not a result identifier."
 
@@ -1366,6 +1382,7 @@ msgstr "myPolitics"
 
 #: src/components/account/AccountSetupForm/AccountSetupForm.tsx
 #: src/components/editor/ConfirmDeleteModal/ConfirmDeleteModal.tsx
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/FriendEntry/FriendEntry.tsx
 msgid "Anuluj"
 msgstr "Cancel"
 
@@ -1377,7 +1394,7 @@ msgstr "Are you sure you want to start the quiz over? Your answers will not be s
 msgid "{name}: brak wyniku"
 msgstr "{name}: no result"
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/FriendForm/FriendForm.tsx
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/FriendForm/FriendForm.tsx
 msgid "Identyfikator wyników znajomego"
 msgstr "A friend's result identifier"
 
@@ -1401,7 +1418,11 @@ msgstr "E-mail address"
 msgid "Od ×1 do ×4: ile punktów daje odpowiedź. Wynik orientacji to suma punktów podzielona przez największą sumę, jaką ta orientacja może zdobyć w tym quizie."
 msgstr "From ×1 to ×4: how many points an answer gives. An orientation's score is its sum of points divided by the largest sum it can get in this quiz."
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/FriendForm/FriendForm.tsx
+#: src/components/results/FriendName/FriendName.tsx
+msgid "Nazwa: {name}"
+msgstr "Name: {name}"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/FriendForm/FriendForm.tsx
 msgid "Mój identyfikator wyników"
 msgstr "My result identifier"
 
@@ -1438,6 +1459,10 @@ msgstr "Search by name"
 #: src/constants/home.ts
 msgid "6 min"
 msgstr "6 min"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryNames/SummaryNames.tsx
+msgid "i"
+msgstr "and"
 
 #: src/components/shared/UniversalAxis/UniversalAxis.tsx
 msgid "{name}: {value}%"
@@ -1547,7 +1572,7 @@ msgstr "Organisation"
 msgid "Niezgodność"
 msgstr "Disagreement"
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/FriendForm/FriendFormNotice/FriendFormNotice.constants.ts
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/FriendForm/FriendFormNotice/FriendFormNotice.constants.ts
 msgid "Wymień się identyfikatorami wyników ze znajomym, aby porównać wzajemnie swoje odpowiedzi."
 msgstr "Swap result identifiers with a friend to compare your answers."
 
@@ -1660,6 +1685,11 @@ msgstr "The question has very many answers"
 msgctxt "checkpoint-halfway"
 msgid "Do końca quizu zostało ok. {minutes} min."
 msgstr "About {minutes} min. left until the end of the quiz."
+
+#. placeholder {0}: friend.name
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryFriends/FriendRow/FriendRow.tsx
+msgid "Usuń z porównania: {0}"
+msgstr "Remove from the comparison: {0}"
 
 #: src/components/editor/CategoryImportance/CategoryImportance.tsx
 msgid "Znaczenie kategorii"
@@ -1873,6 +1903,10 @@ msgstr "You do get around"
 #: src/components/legal/LegalSummary/LegalSummary.tsx
 msgid "Najważniejsze w skrócie"
 msgstr "Key points in brief"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/utils/hooks/useResultsComparison.ts
+msgid "Znajomy {letter}"
+msgstr "Friend {letter}"
 
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.tsx
 msgid "Wybierz wszystkie cztery pola albo pomiń"
@@ -2132,6 +2166,10 @@ msgstr "The quiz has very many result modules"
 msgid "Prawa górna ćwiartka"
 msgstr "Top right quadrant"
 
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/FriendForm/FriendFormNotice/FriendFormNotice.constants.ts
+msgid "Ten wynik jest już w porównaniu."
+msgstr "This result is already in the comparison."
+
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-halfway"
 msgid "To już prawie koniec, pozostałe pytania zajmą ok. {minutes} min."
@@ -2282,7 +2320,7 @@ msgstr "No questions to compare"
 msgid "Podniesiono: {0}."
 msgstr "Picked up: {0}."
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/FriendForm/FriendFormIdentifier/FriendFormIdentifier.constants.ts
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/FriendForm/FriendFormIdentifier/FriendFormIdentifier.constants.ts
 msgid "Skopiowano identyfikator."
 msgstr "Identifier copied."
 

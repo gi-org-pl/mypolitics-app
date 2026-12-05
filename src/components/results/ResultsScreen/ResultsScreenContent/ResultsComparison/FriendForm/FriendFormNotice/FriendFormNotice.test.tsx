@@ -24,6 +24,7 @@ describe("<FriendFormNotice />", () => {
       [FriendNotice.Own, "To jest Twój identyfikator."],
       [FriendNotice.OtherSurvey, "Ten wynik pochodzi z innego quizu."],
       [FriendNotice.Unreadable, "Nie znaleźliśmy takiego wyniku."],
+      [FriendNotice.Added, "Ten wynik jest już w porównaniu."],
     ])("says its sentence: %s", (notice, sentence) => {
       renderNotice(notice);
 

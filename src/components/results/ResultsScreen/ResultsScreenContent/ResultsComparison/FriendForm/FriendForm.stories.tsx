@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
 import { INITIAL_VIEWPORTS } from "storybook/viewport";
 
-import { FRIEND_ID, TAKER_ID } from "../../ResultsComparison.fixtures";
+import { FRIEND_ID, TAKER_ID } from "../ResultsComparison.fixtures";
 import { FriendForm } from "./FriendForm";
 import { FriendNotice } from "./FriendForm.types";
 

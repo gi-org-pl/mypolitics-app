@@ -5,6 +5,7 @@ import { ComparisonMode, PersonKind } from "@/types/comparison";
 import { AgreementSplit } from "./AgreementSplit/AgreementSplit";
 import type { ComparisonSummaryProps } from "./ComparisonSummary.types";
 import { SummaryActions } from "./SummaryActions/SummaryActions";
+import { SummaryFriends } from "./SummaryFriends/SummaryFriends";
 import { SummaryNames } from "./SummaryNames/SummaryNames";
 import { SummaryPeople } from "./SummaryPeople/SummaryPeople";
 import { SummaryScore } from "./SummaryScore/SummaryScore";
@@ -14,7 +15,7 @@ import { SummaryScore } from "./SummaryScore/SummaryScore";
 // the comparison as a link, end it.
 //
 // A taker and one friend also get the split of their questions under the
-// score. It is a container: the actions stand beside the text once there is
+// score; a group gets its friends by name, to rename them or take them out. It is a container: the actions stand beside the text once there is
 // room for both, and under everything else while it is narrow.
 export const ComparisonSummary = ({
   mode,
@@ -24,6 +25,7 @@ export const ComparisonSummary = ({
   isLinkCopied,
   onAdd,
   onRename,
+  onRemove,
   onSaveLink,
   onEnd,
 }: ComparisonSummaryProps) => {
@@ -50,6 +52,15 @@ export const ComparisonSummary = ({
             onEnd={onEnd}
           />
         </div>
+        {!isPair && onRename && onRemove && (
+          <div className="w-full">
+            <SummaryFriends
+              friends={others}
+              onRename={onRename}
+              onRemove={onRemove}
+            />
+          </div>
+        )}
         {isPair && mode === ComparisonMode.Friend && (
           <div className="w-full">
             <AgreementSplit agreements={counts.agreements} />

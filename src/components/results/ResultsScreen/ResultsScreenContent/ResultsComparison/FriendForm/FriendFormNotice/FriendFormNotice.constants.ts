@@ -11,4 +11,5 @@ export const FRIEND_NOTICE_TEXTS: Record<FriendNotice, MessageDescriptor> = {
   [FriendNotice.Own]: msg`To jest Twój identyfikator.`,
   [FriendNotice.OtherSurvey]: msg`Ten wynik pochodzi z innego quizu.`,
   [FriendNotice.Unreadable]: msg`Nie znaleźliśmy takiego wyniku.`,
+  [FriendNotice.Added]: msg`Ten wynik jest już w porównaniu.`,
 };

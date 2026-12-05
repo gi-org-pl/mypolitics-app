@@ -102,10 +102,17 @@ describe("<PersonAvatar />", () => {
       expect(getAvatar()).toHaveClass("size-12");
     });
 
-    it("is 40 px when small", () => {
-      renderAvatar({ person: friend, size: "small" });
+    it.each([
+      ["tiny", "size-5"],
+      ["list", "size-6"],
+      ["marker", "size-7"],
+      ["name", "size-8"],
+      ["small", "size-10"],
+      ["regular", "size-12"],
+    ] as const)("draws the %s size as %s", (size, className) => {
+      renderAvatar({ person: friend, size });
 
-      expect(getAvatar()).toHaveClass("size-10");
+      expect(getAvatar()).toHaveClass(className);
     });
   });
 });
