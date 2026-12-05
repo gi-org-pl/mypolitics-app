@@ -46,6 +46,7 @@ describe("<ComparisonPair />", () => {
         "Znajomy A i Znajomy B",
       );
       expect(getSummary().queryByText("Ty")).not.toBeInTheDocument();
+      expect(getSummary().getByText(/^Zgadzają się w \d+%$/)).toBeVisible();
     });
 
     it("offers no link, no new person and no renaming, only the way back", () => {
