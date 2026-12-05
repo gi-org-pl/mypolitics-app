@@ -37,7 +37,7 @@ export const getRegionPolygon = (
     },
   );
   const build = (level: number): PlanePoint[] =>
-    projections.reduce(
+    projections.reduce<PlanePoint[]>(
       (polygon, { direction, sorted }) =>
         clipToHalfPlane(
           polygon,
