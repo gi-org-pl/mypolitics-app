@@ -19,9 +19,63 @@ describe("<PickerRow />", () => {
       fireEvent.click(screen.getByText("Wolny rynek"));
 
       expect(onChange).toHaveBeenCalledTimes(1);
-      expect((screen.getByRole("checkbox") as HTMLInputElement).checked).toBe(
-        true,
+      expect(
+        screen
+          .getByRole("checkbox", { name: "Wolny rynek" })
+          .getAttribute("aria-checked"),
+      ).toBe("true");
+    });
+  });
+
+  describe("in multi mode", () => {
+    it("draws Athena's big checkbox, named by the row, with its check mark", () => {
+      render(
+        <PickerRow
+          orientation={{ id: "a", name: "Wolny rynek" }}
+          type="checkbox"
+          isChecked
+          onChange={vi.fn()}
+        />,
       );
+      const checkbox = screen.getByRole("checkbox", { name: "Wolny rynek" });
+
+      expect(checkbox.getAttribute("data-slot")).toBe("checkbox");
+      expect(checkbox.className).toContain("size-5");
+      expect(checkbox.querySelector("svg")).toBeTruthy();
+    });
+
+    it("toggles once when the box itself is pressed", () => {
+      const onChange = vi.fn();
+
+      render(
+        <PickerRow
+          orientation={{ id: "a", name: "Wolny rynek" }}
+          type="checkbox"
+          isChecked={false}
+          onChange={onChange}
+        />,
+      );
+      fireEvent.click(screen.getByRole("checkbox", { name: "Wolny rynek" }));
+
+      expect(onChange).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  describe("in single mode", () => {
+    it("keeps the radio, and picks the checked one again when it is pressed", () => {
+      const onChange = vi.fn();
+
+      render(
+        <PickerRow
+          orientation={{ id: "a", name: "Wolny rynek" }}
+          type="radio"
+          isChecked
+          onChange={onChange}
+        />,
+      );
+      fireEvent.click(screen.getByRole("radio", { name: "Wolny rynek" }));
+
+      expect(onChange).toHaveBeenCalledTimes(1);
     });
   });
 
