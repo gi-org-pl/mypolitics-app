@@ -2,6 +2,9 @@ export const PATHS = {
   generacjaInnowacja: "https://gi.org.pl",
   terms: "/terms",
   privacy: "/privacy",
+  // How the data of a person is processed: a page of its own, as in the
+  // legacy app.
+  gdpr: "/gdpr",
   about: "/about",
   home: "/",
   // The sign-in page; next is the page to go to once signed in.
