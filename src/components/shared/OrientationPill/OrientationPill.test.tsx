@@ -151,4 +151,16 @@ describe("<OrientationPill />", () => {
       );
     });
   });
+
+  describe("when it is lifted under the pointer", () => {
+    it("draws its dark edge with a ring outside a 1 px border, so it keeps the pool pill's width", () => {
+      renderWithI18n(
+        <OrientationPill orientation={orientation} variant="dragged" />,
+      );
+      const pill = screen.getByTestId("orientation-pill");
+
+      expect(pill.className).toContain("ring-1");
+      expect(pill.className).not.toContain("border-2");
+    });
+  });
 });

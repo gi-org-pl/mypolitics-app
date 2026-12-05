@@ -8,7 +8,11 @@ export const PILL_VARIANT_CLASS_NAMES: Record<OrientationPillVariant, string> =
     pool: "border border-gi-light-gray-dark bg-white shadow-[0_2px_0_0_var(--color-gi-light-gray-dark)]",
     panel: "border border-gi-light-gray-dark bg-white",
     target: "border border-gi-light-gray-dark bg-white",
-    dragged: "cursor-grabbing border-2 border-gi-primary bg-white shadow-lg",
+    // The 2 px dark edge is a 1 px border and a 1 px ring outside it, so the
+    // pill keeps the width of the pool pill it was lifted from and its name
+    // is not cut.
+    dragged:
+      "cursor-grabbing border border-gi-primary bg-white shadow-lg ring-1 ring-gi-primary",
     trace:
       "border border-dashed border-gi-light-gray-dark bg-gi-ash opacity-50",
     readOnly: "border border-gi-light-gray-dark bg-white",
