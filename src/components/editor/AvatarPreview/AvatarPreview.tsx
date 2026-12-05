@@ -26,7 +26,7 @@ export const AvatarPreview = ({ config, color, name }: AvatarPreviewProps) => {
     type: "other" as const,
     name,
     color,
-    avatar: config,
+    avatar: { kind: "drawing" as const, config },
   };
 
   return (
@@ -53,7 +53,7 @@ export const AvatarPreview = ({ config, color, name }: AvatarPreviewProps) => {
           <ResultRing
             confidence={PREVIEW_CONFIDENCE}
             band={getMatchBand(PREVIEW_CONFIDENCE)}
-            avatar={config}
+            avatar={{ kind: "drawing", config }}
             color={color}
           />
           <span className="min-w-0 text-lg leading-6 font-bold wrap-break-word text-gi-primary">

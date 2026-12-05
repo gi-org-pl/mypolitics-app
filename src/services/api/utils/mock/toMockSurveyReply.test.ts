@@ -187,8 +187,8 @@ describe("toMockSurveyReply", () => {
       if (read.status !== SurveyLoadStatus.Ready) throw new Error("not read");
 
       expect(read.survey.orientations[0].avatar).toMatchObject({
-        style: "05",
-        symbol: "rose",
+        kind: "drawing",
+        config: { style: "05", symbol: "rose" },
       });
       expect(read.survey.orientations[1].avatar).toBeUndefined();
     });

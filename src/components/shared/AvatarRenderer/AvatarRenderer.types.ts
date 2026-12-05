@@ -7,7 +7,8 @@ import type { AvatarConfig } from "@/types/avatar";
 export type AvatarRendererSize = 96 | 48 | 32 | 28 | "fill";
 
 export interface AvatarRendererProps {
-  config: AvatarConfig;
+  config?: AvatarConfig; // the drawing; none: only the disc
+  emoji?: string; // an emoji avatar, drawn on the disc in place of a drawing
   color?: string; // the orientation colour: the disc
   size?: AvatarRendererSize;
   label?: string; // names the avatar; without it the avatar is decoration

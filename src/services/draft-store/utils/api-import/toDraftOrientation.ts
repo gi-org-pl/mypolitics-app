@@ -4,7 +4,7 @@ import {
 } from "@/constants/quiz-draft";
 import type { QuizOrientation } from "@/types/orientation";
 import type { OrientationDraft } from "@/types/quiz-draft";
-import { toAvatarConfigPairs } from "@/utils/avatar/config/toAvatarConfigPairs";
+import { toAvatarKeys } from "@/utils/avatar/config/toAvatarKeys";
 
 import { toConfig } from "./toConfig";
 import { toCopies } from "./toCopies";
@@ -43,7 +43,7 @@ export const toDraftOrientation = (
         hidden: orientation.isHidden || undefined,
         official: orientation.isOfficial || undefined,
       }),
-      ...(orientation.avatar ? toAvatarConfigPairs(orientation.avatar) : []),
+      ...toAvatarKeys(orientation.avatar),
     ],
     copies: [
       ...toCopies(

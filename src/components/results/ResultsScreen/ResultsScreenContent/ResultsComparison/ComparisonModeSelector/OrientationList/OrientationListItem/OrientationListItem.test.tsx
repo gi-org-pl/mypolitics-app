@@ -87,7 +87,10 @@ describe("<OrientationListItem />", () => {
 
   describe("given avatar keys", () => {
     it("draws the avatar in its mark", () => {
-      renderItem({ ...ORIENTATION, avatar: AVATAR_IDENTITIES[0].config });
+      renderItem({
+        ...ORIENTATION,
+        avatar: { kind: "drawing", config: AVATAR_IDENTITIES[0].config },
+      });
 
       expect(within(getMark()).getByTestId("avatar-renderer")).toBeTruthy();
     });

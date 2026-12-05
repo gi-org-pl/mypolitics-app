@@ -202,7 +202,7 @@ describe("<ResultRing />", () => {
           confidence={80}
           band="match"
           imageUrl={IMAGE_URL}
-          avatar={AVATAR_IDENTITIES[0].config}
+          avatar={{ kind: "drawing", config: AVATAR_IDENTITIES[0].config }}
           color="#945BA4"
         />,
       );

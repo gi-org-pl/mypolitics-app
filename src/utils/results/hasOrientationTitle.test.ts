@@ -51,7 +51,10 @@ describe("hasOrientationTitle()", () => {
         hasOrientationTitle({
           id: "socialism",
           type: "ideology",
-          avatar: AVATAR_IDENTITIES[0].config,
+          avatar: {
+            kind: "drawing" as const,
+            config: AVATAR_IDENTITIES[0].config,
+          },
         }),
       ).toBe(true);
     });

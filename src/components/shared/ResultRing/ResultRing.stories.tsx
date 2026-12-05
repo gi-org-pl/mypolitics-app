@@ -10,7 +10,7 @@ const meta = {
   args: {
     confidence: 86,
     band: "match",
-    avatar: AVATAR_IDENTITIES[0].config,
+    avatar: { kind: "drawing", config: AVATAR_IDENTITIES[0].config },
     color: AVATAR_IDENTITIES[0].disc,
   },
 } satisfies Meta<typeof ResultRing>;

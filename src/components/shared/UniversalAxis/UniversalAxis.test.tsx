@@ -1705,7 +1705,10 @@ describe("<UniversalAxis /> - the details of an orientation", () => {
   });
 
   describe("given orientations with avatars", () => {
-    const avatar = AVATAR_IDENTITIES[0].config;
+    const avatar = {
+      kind: "drawing" as const,
+      config: AVATAR_IDENTITIES[0].config,
+    };
 
     it("draws each side's cap and the comparison as the avatar, not the image", () => {
       renderWithI18n(

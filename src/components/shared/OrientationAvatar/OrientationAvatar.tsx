@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 
 import { AvatarRenderer } from "@/components/shared/AvatarRenderer/AvatarRenderer";
 import { IMAGE_FIT_CLASS_NAMES } from "@/constants/image";
+import { toAvatarRendererProps } from "@/utils/avatar/toAvatarRendererProps";
 import { getSafeColor } from "@/utils/color/getSafeColor";
 import { getImageKind } from "@/utils/url/getImageKind";
 import { useUrlFailure } from "@/utils/url/useUrlFailure";
@@ -29,7 +30,11 @@ export const OrientationAvatar = ({
         data-testid="orientation-avatar"
         className={`flex shrink-0 ${AVATAR_SIZE_CLASS_NAMES[size]}`}
       >
-        <AvatarRenderer config={avatar} color={color} size="fill" />
+        <AvatarRenderer
+          {...toAvatarRendererProps(avatar)}
+          color={color}
+          size="fill"
+        />
       </span>
     );
   }

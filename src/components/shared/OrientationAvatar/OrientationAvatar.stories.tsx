@@ -67,15 +67,28 @@ export const Large: Story = {
 // is not.
 export const AvatarKeys: Story = {
   args: {
-    avatar: AVATAR_IDENTITIES[0].config,
+    avatar: { kind: "drawing" as const, config: AVATAR_IDENTITIES[0].config },
     color: AVATAR_IDENTITIES[0].disc,
+    size: "large",
+  },
+};
+
+// An emoji avatar (from the API's avatar string or the editor): the emoji
+// on the orientation colour, in place of the image.
+export const AvatarEmoji: Story = {
+  args: {
+    avatar: { kind: "emoji", emoji: "\u{1f6b2}" },
+    color: AVATAR_IDENTITIES[2].disc,
     size: "large",
   },
 };
 
 export const AvatarKeysEmblem: Story = {
   args: {
-    avatar: { ...AVATAR_IDENTITIES[2].config, style: "05" },
+    avatar: {
+      kind: "drawing",
+      config: { ...AVATAR_IDENTITIES[2].config, style: "05" },
+    },
     color: AVATAR_IDENTITIES[2].disc,
     size: "regular",
   },
@@ -94,11 +107,8 @@ export const Fallback: Story = {
 // An orientation of a quiz from the API with an avatar string, drawn from
 // it over the image: here strings the old quizzes have in place of their
 // icons (#542), on the colours they got (#550).
-const fromAvatarString = (text: string) => {
-  const avatar = readAvatarString(text, AVATAR_DEFAULT_SYMBOL);
-
-  return avatar?.kind === "drawing" ? avatar.config : undefined;
-};
+const fromAvatarString = (text: string) =>
+  readAvatarString(text, AVATAR_DEFAULT_SYMBOL);
 
 // A symbol: the ideology of freedom of 2137values, on its colour from the
 // old site.

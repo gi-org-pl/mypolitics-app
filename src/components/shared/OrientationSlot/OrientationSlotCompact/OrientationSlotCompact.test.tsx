@@ -55,7 +55,7 @@ describe("<OrientationSlotCompact />", () => {
           orientation={{
             id: "a",
             name: "Rowerzysta",
-            avatar: AVATAR_IDENTITIES[0].config,
+            avatar: { kind: "drawing", config: AVATAR_IDENTITIES[0].config },
           }}
           onAdd={vi.fn()}
           isDropTarget={false}

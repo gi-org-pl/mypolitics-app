@@ -33,7 +33,6 @@ export const toQuizOrientation = (
   const packedDescription =
     typeof description === "object" ? description : undefined;
 
-  // An emoji avatar is not drawn yet (#525): the orientation keeps its image.
   const avatar = response.avatar
     ? readAvatarString(response.avatar, AVATAR_DEFAULT_SYMBOL)
     : undefined;
@@ -63,6 +62,6 @@ export const toQuizOrientation = (
     isOfficial: options.isOfficialQuiz && packedName?.isOfficial === true,
     isHidden: packedName?.isHidden === true,
     explanation: response.explanation,
-    avatar: avatar?.kind === "drawing" ? avatar.config : undefined,
+    avatar,
   };
 };
