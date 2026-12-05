@@ -172,11 +172,18 @@ test.describe("Feature: Results", () => {
       await getButton(page, "Informacje: Partie").click();
     });
 
-    await test.step("Then a dialog shows the title and the description of the module", async () => {
+    await test.step("Then a dialog shows the title, an illustration of how a ranking works, and the description of the module under it", async () => {
       const dialog = page.getByRole("dialog", { name: "Partie" });
+      const illustration = dialog.getByRole("list", {
+        name: "Ranking: paski od najbliższej do najdalszej orientacji.",
+      });
 
       await expect(dialog).toBeVisible();
+      await expect(illustration).toBeVisible();
       await expect(dialog.getByText(PARTIES_DESCRIPTION)).toBeVisible();
+      expect((await getBox(illustration)).y).toBeLessThan(
+        (await getBox(dialog.getByText(PARTIES_DESCRIPTION))).y,
+      );
     });
 
     await test.step("When they close the dialog", async () => {

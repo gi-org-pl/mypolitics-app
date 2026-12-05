@@ -24,6 +24,7 @@ export const ModuleDrawing = ({ module, comparison }: ModuleDrawingProps) => {
       <Component {...props} onInfoClick={info.open} />
       {info.open && (
         <ModuleInfoDialog
+          type={module.type}
           title={module.title}
           description={module.description}
           isOpen={info.isOpen}
