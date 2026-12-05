@@ -1,15 +1,16 @@
 import { Button } from "@gi-org-pl/athena";
 import { useLingui } from "@lingui/react/macro";
 
-import arrowsHorizontalIcon from "@/assets/icons/arrows-horizontal.svg";
+import compareMarksIcon from "@/assets/icons/compare-marks.svg";
 import { TALL_BUTTON_CLASS_NAME } from "@/constants/button";
 import { BUTTON_ICON_MASK_CLASS_NAME } from "@/constants/icon";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 
 import type { OrientationDetailsDialogActionsProps } from "../OrientationDetailsDialog.types";
 
-// The foot of the card: "Porównaj", with the icon of two sides, which starts
-// the comparison of the result with this orientation.
+// The foot of the card: "Porównaj", with the icon of two orientation marks
+// (a filled one cut by a ring), which starts the comparison of the result
+// with this orientation.
 export const OrientationDetailsDialogActions = ({
   onCompare,
 }: OrientationDetailsDialogActionsProps) => {
@@ -26,7 +27,7 @@ export const OrientationDetailsDialogActions = ({
         aria-hidden="true"
         data-testid="orientation-details-compare-icon"
         className={`${BUTTON_ICON_MASK_CLASS_NAME} size-4 mask-contain`}
-        style={getIconMaskStyle(arrowsHorizontalIcon)}
+        style={getIconMaskStyle(compareMarksIcon)}
       />
       {t`Porównaj`}
     </Button>

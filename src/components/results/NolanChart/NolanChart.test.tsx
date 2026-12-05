@@ -255,6 +255,19 @@ describe("<NolanChart />", () => {
       expect(map).not.toHaveClass("overflow-hidden");
     });
 
+    it("draws the region it is given in place of the halo", () => {
+      renderChart(MODERATE, {
+        region: [
+          { x: -0.7, y: -0.2 },
+          { x: -0.3, y: -0.2 },
+          { x: -0.5, y: -0.6 },
+        ],
+      });
+
+      expect(screen.getByTestId("nolan-chart-region")).toBeInTheDocument();
+      expect(screen.queryByTestId("nolan-chart-halo")).not.toBeInTheDocument();
+    });
+
     it("keeps the halo and the quadrants clipped to the rounded map", () => {
       renderChart(EXTREME);
 
