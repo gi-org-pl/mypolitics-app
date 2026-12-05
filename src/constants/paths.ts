@@ -19,6 +19,14 @@ export const PATHS = {
   quizShareImage: (slug: string) =>
     `/quizzes/${encodeURIComponent(slug)}/share.png`,
   result: (resultId: string) => `/results/${encodeURIComponent(resultId)}`,
+  // The quiz editor: the author's quizzes, a new one, a draft (with the tab
+  // open in it) and "Wypróbuj" of a draft.
+  editor: "/editor",
+  editorNew: "/editor/new",
+  editorDraft: (draftId: string, tab?: string) =>
+    `/editor/${encodeURIComponent(draftId)}${tab ? `?tab=${encodeURIComponent(tab)}` : ""}`,
+  editorTry: (draftId: string, tab?: string) =>
+    `/editor/${encodeURIComponent(draftId)}/try${tab ? `?tab=${encodeURIComponent(tab)}` : ""}`,
   debates: "/debates",
   polls: "https://polls.mypolitics.pl", // external
   whitepaperPDF: "https://mypolitics.pl/static/whitepaper.pdf", // external

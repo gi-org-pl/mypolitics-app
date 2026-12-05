@@ -1,0 +1,12 @@
+# Runs for a `git merge` that creates a merge commit without conflicts.
+# The union merge driver (.gitattributes) keeps the lines of both sides, which can leave a
+# duplicate msgstr or a missing entry. Extract rebuilds the catalogue. A hook cannot change the
+# merge commit itself (git has already written its tree), so when extract changes anything the
+# hook stages the result and stops the merge: review it, then run `git commit --no-edit`.
+yarn i18n:extract
+if ! git diff --quiet -- src/locales; then
+  git add -u src/locales
+  echo "pre-merge-commit: the merged catalogues needed fixing; the result is staged."
+  echo "Check 'git diff --cached src/locales', then run 'git commit --no-edit' to finish the merge."
+  exit 1
+fi
