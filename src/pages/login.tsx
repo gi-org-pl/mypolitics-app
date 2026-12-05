@@ -9,9 +9,9 @@ import {
 import { SignInFlow } from "@/components/account/SignInFlow/SignInFlow";
 import { LOGIN_HEAD } from "@/constants/page-heads";
 import { PATHS } from "@/constants/paths";
+import { useTrackEvent } from "@/utils/analytics/useTrackEvent";
 import { useAuthSession } from "@/utils/auth/useAuthSession";
 import { getPageMeta } from "@/utils/document/getPageMeta";
-import { doNothing } from "@/utils/function/doNothing";
 import { toSafeNextPath } from "@/utils/url/toSafeNextPath";
 
 // Its own title and description, and its address without the query: the
@@ -30,12 +30,14 @@ export const meta = ({ matches }: MetaArgs) =>
 //
 // It shows nothing until the session is known, and resumes a sign-in that
 // left the page: until the flow knows how it ended, the flow shows nothing.
+// With analytics allowed, a finished sign-in is reported, without who.
 export default function SignInPage() {
   const { t } = useLingui();
   const { session } = useAuthSession();
   const { pathname, search } = useLocation();
   const [searchParams] = useSearchParams();
   const next = toSafeNextPath(searchParams.get("next"));
+  const track = useTrackEvent();
 
   if (session.status === "signed-in") return <Navigate to={next} replace />;
   if (session.status === "unknown") return null;
@@ -48,7 +50,7 @@ export default function SignInPage() {
         headingLevel={1}
         returnTo={`${pathname}${search}`}
         resume
-        onSignedIn={doNothing}
+        onSignedIn={() => track("sign_in_complete")}
       />
     </div>
   );

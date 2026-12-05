@@ -8,8 +8,8 @@ import {
   TINT_CLASS_NAME,
   TURN_CLASS_NAME,
 } from "@/constants/motion";
+import { useMenuPopover } from "@/utils/menu/useMenuPopover";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
-import { useWeightMenu } from "./utils/useWeightMenu";
 import { WEIGHT_PRESETS } from "./WeightMenu.constants";
 import type { WeightMenuProps } from "./WeightMenu.types";
 import { WeightMenuOptions } from "./WeightMenuOptions/WeightMenuOptions";
@@ -19,7 +19,7 @@ import { WeightMenuOptions } from "./WeightMenuOptions/WeightMenuOptions";
 // page moves when it opens; its chevron turns, and a new weight fades in.
 export const WeightMenu = ({ value, onChange }: WeightMenuProps) => {
   const { t, i18n } = useLingui();
-  const menu = useWeightMenu();
+  const menu = useMenuPopover();
   const shown = i18n.number(value, { maximumFractionDigits: 2 });
 
   return (

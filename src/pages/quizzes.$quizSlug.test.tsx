@@ -28,6 +28,12 @@ vi.mock("@/services/api/client/createResult");
 vi.mock("@/services/api/client/getLatestSurvey");
 vi.mock("@/services/api/client/getResult");
 
+const { track } = vi.hoisted(() => ({ track: vi.fn() }));
+
+vi.mock("@/utils/analytics/useTrackEvent", () => ({
+  useTrackEvent: () => track,
+}));
+
 const NOT_FOUND_HEADING = /to jest błąd 404/i;
 const PROMPT = "Wybierz 1 najważniejszy dla Ciebie temat.";
 const RESULT_PAGE = "Strona wyniku";
@@ -171,6 +177,7 @@ describe("<QuizPage />", () => {
         await screen.findByRole("group", { name: PROMPT }),
       ).toBeInTheDocument();
       expect(screen.getByText("Quiz testowy")).toBeVisible();
+      expect(track).toHaveBeenCalledWith("quiz_view", { quiz: "mypolitics" });
     });
 
     it("shows the not-found page when the quiz does not exist", async () => {
@@ -250,6 +257,9 @@ describe("<QuizPage />", () => {
       expect(router.state.location.pathname).toBe(`/results/${id}`);
       expect(router.state.historyAction).toBe("PUSH");
       expect(screen.getByText(RESULT_PAGE)).toBeInTheDocument();
+      expect(track).toHaveBeenCalledWith("survey_finish", {
+        quiz: "mypolitics",
+      });
     });
   });
 
