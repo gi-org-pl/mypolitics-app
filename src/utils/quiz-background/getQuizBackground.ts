@@ -8,6 +8,7 @@ import { drawQuizBackgroundStyle } from "@/utils/quiz-background/styles/drawQuiz
 import { getFnv1aHash } from "@/utils/text/getFnv1aHash";
 import { getQuizBackgroundBase } from "./getQuizBackgroundBase";
 import { getQuizBackgroundStyle } from "./getQuizBackgroundStyle";
+import { getQuizColors } from "./getQuizColors";
 import { getQuizPalette } from "./getQuizPalette";
 
 // The background of a band of a quiz's landing page: big, rounded, flat
@@ -25,7 +26,9 @@ export const getQuizBackground = ({
 }: QuizBackgroundInput): QuizBackground => {
   const style = getQuizBackgroundStyle(slug);
   const palette = getQuizPalette(slug, colors);
-  const base = getQuizBackgroundBase(palette, mode);
+  // The base is tinted by the quiz's own first colour only: a quiz without
+  // colours keeps the plain dark teal, whatever its fallback palette.
+  const base = getQuizBackgroundBase(getQuizColors(colors), mode);
   const random = createMulberry32(
     getFnv1aHash(`${slug}:${style}:${width}x${height}`),
   );
