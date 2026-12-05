@@ -16,6 +16,19 @@ describe("getOrientationScores()", () => {
     });
   });
 
+  describe("given a category", () => {
+    it("counts the questions of that category only", () => {
+      expect(getOrientationScores(orientationQuiz, "left", "economy")).toEqual({
+        left: { points: 1, maximum: 1 },
+        right: { points: 0, maximum: 1 },
+      });
+      expect(getOrientationScores(orientationQuiz, "left", "ecology")).toEqual({
+        left: { points: 1.5, maximum: 2 },
+        right: { points: 0, maximum: 1 },
+      });
+    });
+  });
+
   describe("given an orientation no answer lists", () => {
     it("gives no scores", () => {
       expect(getOrientationScores(orientationQuiz, "centre")).toEqual({});
