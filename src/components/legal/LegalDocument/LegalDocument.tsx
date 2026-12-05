@@ -13,8 +13,9 @@ import { LegalDocumentToc } from "./LegalDocumentToc/LegalDocumentToc";
 // summary if there is one, the table of contents and the full text, then
 // the list of versions, the other documents and how to get in touch. On a
 // phone everything is one column; from the `md` width up the table of
-// contents stands on the left and stays in view while the text scrolls. An
-// address with an anchor opens at that section.
+// contents stands on the left and stays in view while the text scrolls. In
+// print the table of contents is left out, so the text takes the whole
+// width again. An address with an anchor opens at that section.
 export const LegalDocument = ({
   kind,
   document,
@@ -36,7 +37,7 @@ export const LegalDocument = ({
       <div
         id={LEGAL_DOCUMENT_TEXT_ID}
         tabIndex={-1}
-        className="flex scroll-mt-6 flex-col gap-6 outline-none md:grid md:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] md:items-start md:gap-12"
+        className="flex scroll-mt-6 flex-col gap-6 outline-none md:grid md:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] md:items-start md:gap-12 print:flex!"
       >
         <LegalDocumentToc headings={document.headings} />
 

@@ -6,19 +6,8 @@ import {
   LEGAL_SUMMARY_ICON_NAMES,
   LEGAL_SUMMARY_SIZE,
 } from "../../constants/legal";
+import { isCalendarDay } from "../date/isCalendarDay";
 import { trimmedTextSchema } from "../zod/trimmedTextSchema";
-
-// A day of the calendar written as YYYY-MM-DD: 2023-02-30 has the form but
-// is no day, and the date the browser reads it as would be 2023-03-02.
-const isCalendarDay = (date: string): boolean => {
-  const time = Date.parse(`${date}T00:00:00Z`);
-
-  return (
-    /^\d{4}-\d{2}-\d{2}$/.test(date) &&
-    !Number.isNaN(time) &&
-    new Date(time).toISOString().startsWith(date)
-  );
-};
 
 const isoDateSchema = z
   .string()
@@ -64,9 +53,6 @@ const summaryLineSchema = z
     }),
   );
 
-const toLines = (value?: string | string[]): string[] =>
-  value === undefined ? [] : Array.isArray(value) ? value : [value];
-
 // The front matter of a legal document. The version in force has to be in
 // its history, so that the list of versions on the page always shows it.
 export const legalFrontMatterSchema = z
@@ -85,7 +71,7 @@ export const legalFrontMatterSchema = z
     summary: z
       .union([z.string(), z.array(z.string())])
       .optional()
-      .transform(toLines)
+      .transform((value) => (value === undefined ? [] : [value].flat()))
       .pipe(
         z
           .array(summaryLineSchema)

@@ -1,6 +1,7 @@
 import type { MetaDescriptor } from "react-router";
 
 import { LEGAL_DOCUMENT_PATHS } from "@/constants/legal";
+import type { MetaMatch } from "@/types/document";
 import type { LegalDocumentKind } from "@/types/legal";
 import { toPageMeta } from "@/utils/document/toPageMeta";
 import { withParentMeta } from "@/utils/document/withParentMeta";
@@ -13,7 +14,7 @@ import { getLegalDocument } from "./getLegalDocument";
 // the components, so the document is the one in the default language.
 export const getLegalPageMeta = (
   kind: LegalDocumentKind,
-  matches: Parameters<typeof withParentMeta>[0],
+  matches: ReadonlyArray<MetaMatch | undefined>,
 ): MetaDescriptor[] => {
   const { title, description } = getLegalDocument(kind);
 
