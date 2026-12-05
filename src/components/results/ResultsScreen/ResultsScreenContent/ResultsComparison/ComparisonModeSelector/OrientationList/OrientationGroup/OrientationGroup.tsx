@@ -45,7 +45,7 @@ export const OrientationGroup = ({
       {isCut && (
         <button
           type="button"
-          className={`self-start cursor-pointer rounded-full text-base leading-5 font-bold text-gi-primary underline-offset-2 hover:underline ${FOCUS_CLASS_NAME}`}
+          className={`self-center cursor-pointer rounded-full text-base leading-5 font-bold text-gi-primary underline-offset-2 hover:underline ${FOCUS_CLASS_NAME}`}
           onClick={() => setIsOpen(true)}
         >
           {t`Pokaż wszystkie (${entries.length})`}
