@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
+import type { AvatarValue } from "@/types/avatar";
 import { AVATAR_IDENTITIES } from "@/utils/avatar/config/avatarIdentities.fixtures";
-
 import { getHeaderResult } from "./getHeaderResult";
 
 const orientation = {
@@ -114,7 +114,10 @@ describe("getHeaderResult()", () => {
 
   describe("given an orientation with an avatar", () => {
     it("carries the avatar and the colour it is drawn on", () => {
-      const avatar = AVATAR_IDENTITIES[0].config;
+      const avatar: AvatarValue = {
+        kind: "drawing",
+        config: AVATAR_IDENTITIES[0].config,
+      };
 
       expect(
         getHeaderResult({ ...orientation, avatar, color: "#945BA4" }, 90),

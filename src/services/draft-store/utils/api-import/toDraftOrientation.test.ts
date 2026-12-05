@@ -78,12 +78,27 @@ describe("toDraftOrientation()", () => {
         "eu",
       );
       const { config } = toDraftOrientation(
-        { pl: { ...identity, avatar } },
+        { pl: { ...identity, avatar: { kind: "drawing", config: avatar } } },
         "pl",
         0,
       );
 
       expect(readAvatarConfig(config, "eu")).toEqual(avatar);
+    });
+  });
+
+  describe("given an orientation with an emoji avatar", () => {
+    it("keeps it as the avatar.emoji key", () => {
+      const { config } = toDraftOrientation(
+        { pl: { ...identity, avatar: { kind: "emoji", emoji: "\u{1f6b2}" } } },
+        "pl",
+        0,
+      );
+
+      expect(config).toContainEqual({
+        key: "avatar.emoji",
+        value: "\u{1f6b2}",
+      });
     });
   });
 

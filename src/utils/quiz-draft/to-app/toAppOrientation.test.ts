@@ -68,14 +68,29 @@ describe("toAppOrientation()", () => {
         ],
       };
 
-      expect(toAppOrientation(withAvatar, "pl", "pl").avatar).toEqual(
-        readAvatarConfig(withAvatar.config, "eu"),
-      );
-      expect(toAppOrientation(withAvatar, "pl", "pl").avatar).toMatchObject({
-        style: "01",
-        symbol: "eu",
-        parts: { face: "oval" },
+      expect(toAppOrientation(withAvatar, "pl", "pl").avatar).toEqual({
+        kind: "drawing",
+        config: readAvatarConfig(withAvatar.config, "eu"),
       });
+      expect(toAppOrientation(withAvatar, "pl", "pl").avatar).toMatchObject({
+        config: { style: "01", symbol: "eu", parts: { face: "oval" } },
+      });
+    });
+
+    it("reads an emoji avatar in place of the drawing", () => {
+      expect(
+        toAppOrientation(
+          {
+            ...orientation,
+            config: [
+              { key: "avatar.style", value: "01" },
+              { key: "avatar.emoji", value: "\u{1f6b2}" },
+            ],
+          },
+          "pl",
+          "pl",
+        ).avatar,
+      ).toEqual({ kind: "emoji", emoji: "\u{1f6b2}" });
     });
   });
 

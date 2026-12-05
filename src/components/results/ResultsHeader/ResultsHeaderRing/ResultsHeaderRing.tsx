@@ -5,6 +5,7 @@ import {
   AVATAR_IMAGE_FIT_CLASS_NAMES,
   AVATAR_WITHOUT_PLACEHOLDER_CLASS_NAME,
 } from "@/constants/image";
+import { toAvatarRendererProps } from "@/utils/avatar/toAvatarRendererProps";
 import { getImageKind } from "@/utils/url/getImageKind";
 
 import {
@@ -28,7 +29,11 @@ export const ResultsHeaderRing = ({
         data-testid="results-header-avatar"
         className={RING_IMAGE_CLASS_NAME}
       >
-        <AvatarRenderer config={avatar} color={color} size="fill" />
+        <AvatarRenderer
+          {...toAvatarRendererProps(avatar)}
+          color={color}
+          size="fill"
+        />
       </div>
     ) : imageUrl ? (
       <Avatar

@@ -117,11 +117,32 @@ describe("<OrientationAvatar />", () => {
 });
 
 describe("<OrientationAvatar />", () => {
+  describe("given an emoji avatar", () => {
+    it("draws the emoji on the orientation colour, in place of the image", () => {
+      renderAvatar({
+        ...AVATAR,
+        avatar: { kind: "emoji", emoji: "\u{1f6b2}" },
+        size: "regular",
+      });
+
+      expect(screen.getByTestId("avatar-renderer")).toHaveTextContent(
+        "\u{1f6b2}",
+      );
+      expect(screen.getByTestId("avatar-renderer")).toHaveStyle({
+        "--avatar-disc": "#9b59b6",
+      });
+      expect(queryImage()).toBeNull();
+    });
+  });
+
   describe("given avatar keys", () => {
     it("draws the avatar at the mark's size, in place of the image", async () => {
       renderAvatar({
         ...AVATAR,
-        avatar: AVATAR_IDENTITIES[0].config,
+        avatar: {
+          kind: "drawing" as const,
+          config: AVATAR_IDENTITIES[0].config,
+        },
         size: "large",
       });
 
@@ -145,7 +166,10 @@ describe("OrientationAvatarAdoption", () => {
   const [first] = toAppSurvey(createSampleQuiz(), "pl").orientations;
 
   it("Results, checkpoints and chips show avatars of a mapped draft", () => {
-    expect(first.avatar).toMatchObject({ style: "05" });
+    expect(first.avatar).toMatchObject({
+      kind: "drawing",
+      config: { style: "05" },
+    });
 
     const { unmount: unmountRow } = render(
       <RankedRow entry={{ orientation: first }} hasBar={false} />,

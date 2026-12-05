@@ -198,4 +198,40 @@ describe("<AvatarRenderer />", () => {
       expect(getAvatar().querySelector("img")).toHaveAttribute("alt", "");
     });
   });
+
+  describe("given an emoji", () => {
+    it("draws the emoji on the disc in the orientation colour, and no drawing", () => {
+      render(<AvatarRenderer emoji={"\u{1f1f5}\u{1f1f1}"} color="#945BA4" />);
+
+      const avatar = getAvatar();
+      const emoji = avatar.querySelector("span[aria-hidden]");
+
+      expect(emoji).toHaveTextContent("\u{1f1f5}\u{1f1f1}");
+      expect(emoji?.className).toContain("text-[60cqw]");
+      expect(avatar.className).toContain("@container");
+      expect(avatar.style.getPropertyValue("--avatar-disc")).toBe("#945BA4");
+      expect(avatar.querySelector("img")).toBeNull();
+    });
+
+    it("draws a ZWJ sequence with a skin tone as one emoji", () => {
+      render(
+        <AvatarRenderer
+          emoji={"\u{1f469}\u{1f3fd}\u200d\u{1f33e}"}
+          label="Rolniczka"
+        />,
+      );
+
+      expect(screen.getByRole("img", { name: "Rolniczka" })).toHaveTextContent(
+        "\u{1f469}\u{1f3fd}\u200d\u{1f33e}",
+      );
+    });
+  });
+
+  describe("given neither a drawing nor an emoji", () => {
+    it("is the disc alone", () => {
+      render(<AvatarRenderer color="#945BA4" />);
+
+      expect(getAvatar().childElementCount).toBe(0);
+    });
+  });
 });

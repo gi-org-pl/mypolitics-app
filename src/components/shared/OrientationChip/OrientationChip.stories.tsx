@@ -131,14 +131,14 @@ export const Glyph: Story = {
 // An orientation of a quiz made in the editor: its avatar beside the name.
 export const Avatar: Story = {
   args: {
-    avatar: AVATAR_IDENTITIES[0].config,
+    avatar: { kind: "drawing" as const, config: AVATAR_IDENTITIES[0].config },
     color: AVATAR_IDENTITIES[0].disc,
   },
 };
 
 export const QuietAvatar: Story = {
   args: {
-    avatar: AVATAR_IDENTITIES[0].config,
+    avatar: { kind: "drawing" as const, config: AVATAR_IDENTITIES[0].config },
     color: AVATAR_IDENTITIES[0].disc,
     look: "quiet",
   },

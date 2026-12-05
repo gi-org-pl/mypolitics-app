@@ -211,7 +211,7 @@ export const Avatar: Story = {
       ...orientation,
       name: "Międzynarodowy socjalista",
       color: AVATAR_IDENTITIES[0].disc,
-      avatar: AVATAR_IDENTITIES[0].config,
+      avatar: { kind: "drawing" as const, config: AVATAR_IDENTITIES[0].config },
     },
     confidence: 86,
   },

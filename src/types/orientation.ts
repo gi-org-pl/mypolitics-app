@@ -1,4 +1,4 @@
-import type { AvatarConfig } from "@/types/avatar";
+import type { AvatarValue } from "@/types/avatar";
 
 export type OrientationType =
   | "ideology"
@@ -25,7 +25,7 @@ export interface OrientationBase {
   isHidden?: boolean;
   explanation?: string;
   linkedOrientationIds?: string[];
-  avatar?: AvatarConfig; // drawn from the avatar keys of a quiz made in the editor; wins over the image
+  avatar?: AvatarValue; // an emoji or a drawing of the avatar system, from the API or the editor; wins over the image
 }
 
 export interface QuizOrientation extends OrientationBase {

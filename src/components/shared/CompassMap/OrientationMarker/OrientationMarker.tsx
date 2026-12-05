@@ -7,6 +7,7 @@ import {
   AVATAR_WITHOUT_PLACEHOLDER_CLASS_NAME,
 } from "@/constants/image";
 import { MOVE_CLASS_NAME } from "@/constants/motion";
+import { toAvatarRendererProps } from "@/utils/avatar/toAvatarRendererProps";
 import { getSafeColor } from "@/utils/color/getSafeColor";
 import { getNolanColorStyle } from "@/utils/style/getNolanColorStyle";
 import { getImageKind } from "@/utils/url/getImageKind";
@@ -36,7 +37,7 @@ export const OrientationMarker = ({
             className="flex size-6 rounded-full border-2 border-gi-primary"
           >
             <AvatarRenderer
-              config={orientation.avatar}
+              {...toAvatarRendererProps(orientation.avatar)}
               color={orientation.color}
               size="fill"
             />
