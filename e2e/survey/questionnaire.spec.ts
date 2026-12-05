@@ -999,6 +999,42 @@ test.describe("Feature: Questionnaire", () => {
     });
   });
 
+  test("Scenario: A taker answers with the number keys", async ({ page }) => {
+    await test.step("Given a user opened the quiz and skipped the categories", async () => {
+      await openQuiz(page);
+      await getButton(page, "Pomiń").click();
+      await expectQuestion(page, FIRST_QUESTION);
+    });
+
+    await test.step("When they hold Ctrl", async () => {
+      await page.keyboard.down("Control");
+    });
+
+    await test.step("Then every answer shows its number", async () => {
+      await expect(
+        getAnswers(page, FIRST_QUESTION).getByText(/^[1-4]$/),
+      ).toHaveText(["1", "2", "3", "4"]);
+    });
+
+    await test.step("When they let go of Ctrl and press 2", async () => {
+      await page.keyboard.up("Control");
+      await expect(
+        getAnswers(page, FIRST_QUESTION).getByText(/^[1-4]$/),
+      ).toHaveCount(0);
+      // A key, like a press, does nothing while the question is still
+      // sliding in and the screen is locked.
+      await expect(page.locator("[data-locked]")).toHaveAttribute(
+        "data-locked",
+        "false",
+      );
+      await page.keyboard.press("2");
+    });
+
+    await test.step("Then the second answer is chosen and the next question follows", async () => {
+      await expectQuestion(page, SECOND_QUESTION);
+    });
+  });
+
   test("Scenario: A taker on a 360 px phone reads the category of the question", async ({
     page,
   }) => {

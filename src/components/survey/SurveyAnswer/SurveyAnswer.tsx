@@ -1,5 +1,7 @@
 import { twMerge } from "tailwind-merge";
 
+import { SurveyAnswerShortcut } from "@/components/survey/SurveyAnswerShortcut/SurveyAnswerShortcut";
+
 import {
   ANSWER_TYPE_CONFIG,
   CLICK_ANIMATION_MS,
@@ -14,6 +16,8 @@ export function SurveyAnswer({
   onClick,
   isDisabled = false,
   isSelected = false,
+  shortcut,
+  isShortcutShown = false,
 }: SurveyAnswerProps) {
   const {
     buttonRef,
@@ -51,6 +55,7 @@ export function SurveyAnswer({
       ref={buttonRef}
       type="button"
       disabled={isDisabled}
+      aria-keyshortcuts={shortcut === undefined ? undefined : String(shortcut)}
       aria-pressed={type === "custom-selectable" ? isSelected : undefined}
       onClick={handleClick}
       style={style}
@@ -107,6 +112,9 @@ export function SurveyAnswer({
       >
         {title}
       </span>
+      {isShortcutShown && shortcut !== undefined && (
+        <SurveyAnswerShortcut digit={shortcut} />
+      )}
     </button>
   );
 }

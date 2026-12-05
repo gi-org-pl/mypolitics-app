@@ -207,4 +207,39 @@ describe("<SurveyQuestionnaireAnswers />", () => {
       ).toEqual(["Z węgla", "Z atomu", "Ze źródeł odnawialnych"]);
     });
   });
+
+  describe("when a digit is pressed", () => {
+    it("chooses the answer with that number, as a press does", () => {
+      const { onPress, onAnswer } = renderAnswers();
+
+      fireEvent.keyDown(window, { code: "Digit2", key: "2" });
+
+      expect(onPress).toHaveBeenCalledTimes(1);
+
+      finishAcknowledgement();
+
+      expect(onAnswer).toHaveBeenCalledExactlyOnceWith("q1-agree");
+    });
+
+    it("gives every answer its digit, in order", () => {
+      renderAnswers();
+
+      expect(
+        within(getGroup())
+          .getAllByRole("button")
+          .map((answer) => answer.getAttribute("aria-keyshortcuts")),
+      ).toEqual(["1", "2", "3", "4"]);
+      expect(getSkipButton()).not.toHaveAttribute("aria-keyshortcuts");
+    });
+  });
+
+  describe("while Ctrl is held", () => {
+    it("shows the numbers of the answers", () => {
+      renderAnswers();
+
+      fireEvent.keyDown(window, { key: "Control", code: "ControlLeft" });
+
+      expect(screen.getAllByTestId("survey-answer-shortcut")).toHaveLength(4);
+    });
+  });
 });
