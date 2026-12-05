@@ -718,7 +718,7 @@ msgctxt "checkpoint-position-puzzle-hit"
 msgid "Na tym etapie quizu najbliżej Ciebie jest {position}."
 msgstr "At this stage of the quiz the closest to you is {position}."
 
-#: src/components/results/ModuleIllustration/ArchetypeIllustration/ArchetypeIllustration.tsx:21
+#: src/components/results/ModuleIllustration/ArchetypeIllustration/ArchetypeIllustration.tsx:22
 msgid "Najbliższa orientacja prowadzi, pozostałe są uszeregowane pod nią."
 msgstr "The closest orientation leads; the others are ranked below it."
 
