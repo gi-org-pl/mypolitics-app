@@ -1,8 +1,8 @@
 import { useLingui } from "@lingui/react/macro";
-import { UniversalAxis } from "@/components/shared/UniversalAxis/UniversalAxis";
 import { ILLUSTRATION_STEP_MS } from "@/constants/illustration";
 import { useAutoStep } from "@/utils/motion/useAutoStep";
 import { RANKING_ROWS } from "./HorizontalBarIllustration.constants";
+import { HorizontalBarIllustrationRow } from "./HorizontalBarIllustrationRow/HorizontalBarIllustrationRow";
 
 // A ranking: one row per orientation, its bar as long as the closeness, the
 // closest first. The bars fill from empty to their values.
@@ -16,18 +16,11 @@ export const HorizontalBarIllustration = () => {
       className="flex w-full min-w-0 flex-col gap-3"
     >
       {RANKING_ROWS.map(({ orientation, value }) => (
-        <li
+        <HorizontalBarIllustrationRow
           key={orientation.id}
-          aria-hidden="true"
-          data-testid="horizontal-bar-illustration-row"
-          className="w-full min-w-0"
-        >
-          <UniversalAxis
-            start={{ orientation, value: isFilled ? value : 0 }}
-            marker={false}
-            showValues={false}
-          />
-        </li>
+          orientation={orientation}
+          value={isFilled ? value : 0}
+        />
       ))}
     </ol>
   );

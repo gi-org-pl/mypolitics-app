@@ -30,7 +30,7 @@ export const NolanIllustration = () => {
     <div
       role="group"
       aria-label={t`Kompas: kropka pokazuje Twoje miejsce na dwóch osiach, a ćwiartka, w której stoi, je nazywa.`}
-      className="relative mx-auto w-full max-w-56 min-w-0"
+      className="relative w-full min-w-0"
     >
       <div aria-hidden="true">
         <CompassMap

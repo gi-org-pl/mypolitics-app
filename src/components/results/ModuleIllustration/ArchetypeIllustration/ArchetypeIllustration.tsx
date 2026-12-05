@@ -8,6 +8,7 @@ import {
   ARCHETYPE_LEADER,
   ARCHETYPE_RANKING,
 } from "./ArchetypeIllustration.constants";
+import { ArchetypeIllustrationRow } from "./ArchetypeIllustrationRow/ArchetypeIllustrationRow";
 
 // The closest orientation leads, with its bar; the ranking opens under it,
 // past a line, with the others, each a shorter bar.
@@ -34,13 +35,10 @@ export const ArchetypeIllustration = () => {
               className="flex w-full min-w-0 flex-col gap-2 border-t border-gi-ash pt-3"
             >
               {ARCHETYPE_RANKING.map((entry) => (
-                <li key={entry.orientation.id} className="min-w-0">
-                  <UniversalAxis
-                    start={entry}
-                    marker={false}
-                    showValues={false}
-                  />
-                </li>
+                <ArchetypeIllustrationRow
+                  key={entry.orientation.id}
+                  entry={entry}
+                />
               ))}
             </ol>
           )}

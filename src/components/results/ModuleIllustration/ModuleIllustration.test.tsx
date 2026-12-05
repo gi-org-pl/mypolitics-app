@@ -59,6 +59,25 @@ describe("<ModuleIllustration />", () => {
     });
   });
 
+  describe("given the compass", () => {
+    it("draws it in a frame that keeps it small, and the others at full width", () => {
+      const { unmount } = renderWithI18n(
+        <ModuleIllustration type="nolan_chart" />,
+      );
+
+      expect(
+        screen.getByTestId("module-illustration").firstElementChild,
+      ).toHaveClass("mx-auto", "max-w-56");
+
+      unmount();
+      renderWithI18n(<ModuleIllustration type="traits" />);
+
+      expect(
+        screen.getByTestId("module-illustration").firstElementChild,
+      ).not.toHaveClass("max-w-56");
+    });
+  });
+
   describe("given any illustration", () => {
     it("stands on a flat panel as wide as its parent", () => {
       renderWithI18n(<ModuleIllustration type="traits" />);

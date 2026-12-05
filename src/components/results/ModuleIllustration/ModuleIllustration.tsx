@@ -6,16 +6,20 @@ import type { ModuleIllustrationProps } from "./ModuleIllustration.types";
 // carries no number. Each one says in words what it shows, for assistive
 // technology. A type with no illustration draws nothing.
 export const ModuleIllustration = ({ type }: ModuleIllustrationProps) => {
-  const Illustration = MODULE_ILLUSTRATIONS[type];
+  const entry = MODULE_ILLUSTRATIONS[type];
 
-  if (!Illustration) return null;
+  if (!entry) return null;
+
+  const { Illustration, frameClassName = "" } = entry;
 
   return (
     <div
       data-testid="module-illustration"
       className="w-full min-w-0 rounded-2xl bg-gi-light-gray p-4"
     >
-      <Illustration />
+      <div className={`w-full min-w-0 ${frameClassName}`}>
+        <Illustration />
+      </div>
     </div>
   );
 };
