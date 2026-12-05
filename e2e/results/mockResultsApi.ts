@@ -63,11 +63,22 @@ export const mockResultRead = async (
   return mock;
 };
 
+export interface ResultsApiOptions {
+  sections?: unknown; // the result sections of the quiz; the fixture's by default
+  areSectionsReachable?: boolean; // false: the request for the sections gets no reply
+}
+
 // Stands in for the API of the result screen: the result of the fixture, the
 // result of a friend, the quiz both name with its result sections, and
 // nothing else - every other request to the API is aborted, so no test
 // reaches a live address.
-export const mockResultsApi = async (page: Page): Promise<ResultsApiMock> => {
+export const mockResultsApi = async (
+  page: Page,
+  {
+    sections = resultSectionsFixture,
+    areSectionsReachable = true,
+  }: ResultsApiOptions = {},
+): Promise<ResultsApiMock> => {
   const mock: ResultsApiMock = { requests: [], sectionsRequests: [] };
 
   await page.route(API_ADDRESS, (route) => route.abort());
@@ -86,7 +97,12 @@ export const mockResultsApi = async (page: Page): Promise<ResultsApiMock> => {
     return route.fulfill({ json: resultSurveyFixture, headers: CORS_HEADERS });
   });
 
-  await mockResultSections(page, resultSectionsFixture, mock.sectionsRequests);
+  await mockResultSections(
+    page,
+    sections,
+    mock.sectionsRequests,
+    areSectionsReachable,
+  );
 
   return mockResultRead(
     page,

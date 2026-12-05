@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { OWN_RECORD_IDS } from "@/constants/result-modules.fixtures";
 import { PARTIAL_MATCH_FROM } from "@/constants/results";
+import { readResultModules } from "@/services/api/utils/result-module/readResultModules";
 import type {
   QuizResult,
   ResolvedModule,
@@ -52,6 +53,34 @@ const resolveRecord = (
 const withScores = (scores: QuizResult["scores"]): QuizResult => ({
   ...moduleQuizResult,
   scores: { ...moduleQuizResult.scores, ...scores },
+});
+
+// A record of the quiz as the API sends it from the result sections: its
+// settings and its texts as lists of pairs, the texts in one language.
+const toSectionReply = (
+  { config, copies, ...record }: ResultModule,
+  withCopies = true,
+) => ({
+  ...record,
+  config: Object.entries(config).map(([key, value]) => ({ key, value })),
+  copies: withCopies
+    ? Object.entries(copies).map(([key, value]) => ({ key, value }))
+    : [],
+});
+
+// The quiz with the records it is given as the API would send them, read the
+// way the app reads the result sections.
+const readFromSections = (withCopies: boolean): Survey => ({
+  ...moduleQuiz,
+  resultModules: readResultModules(
+    moduleQuiz.resultModules.map((record) =>
+      toSectionReply(record, withCopies),
+    ),
+    {
+      orientationIds: new Set(moduleQuiz.orientations.map(({ id }) => id)),
+      axisIds: new Set(moduleQuiz.axes.map(({ id }) => id)),
+    },
+  ),
 });
 
 const findModule = (id: string): ResolvedModule | undefined =>
@@ -980,6 +1009,61 @@ describe("resolveResult()", () => {
       expect(resolved.modules.at(-1)).toMatchObject({
         entries: [],
         emptyLabel: "Brak najbliższej partii",
+      });
+    });
+  });
+
+  describe("given the records of the quiz as the API sends them from the result sections", () => {
+    it("resolves them exactly as the records the app holds", () => {
+      expect(resolveResult(readFromSections(true), moduleQuizResult)).toEqual(
+        resolveResult(moduleQuiz, moduleQuizResult),
+      );
+    });
+
+    describe("when the sections send no texts, as for a language none of them is written in", () => {
+      const withTexts = resolveResult(moduleQuiz, moduleQuizResult);
+      const withoutTexts = resolveResult(
+        readFromSections(false),
+        moduleQuizResult,
+      );
+
+      it("still draws every module, in the same order", () => {
+        expect(withoutTexts.modules.map(({ id, type }) => [id, type])).toEqual(
+          withTexts.modules.map(({ id, type }) => [id, type]),
+        );
+      });
+
+      it("gives no module a title or a description, so that each says what it says by itself", () => {
+        for (const module of withoutTexts.modules) {
+          expect(module.title).toBeUndefined();
+          expect(module.description).toBeUndefined();
+        }
+      });
+
+      it("keeps the settings of every module", () => {
+        expect(
+          withoutTexts.modules.map((module) => ({
+            ...module,
+            title: undefined,
+            description: undefined,
+            ...(module.type === "nolan_chart" ? { labels: {} } : {}),
+          })),
+        ).toEqual(
+          withTexts.modules.map((module) => ({
+            ...module,
+            title: undefined,
+            description: undefined,
+            ...(module.type === "nolan_chart" ? { labels: {} } : {}),
+          })),
+        );
+      });
+
+      it("leaves the header without a link label or a name for the comparison: the app uses its own", () => {
+        expect(withoutTexts.header).toMatchObject({
+          orientation: withTexts.header?.orientation,
+        });
+        expect(withoutTexts.header?.linkLabel).toBeUndefined();
+        expect(withoutTexts.header?.compareLabel).toBeUndefined();
       });
     });
   });
