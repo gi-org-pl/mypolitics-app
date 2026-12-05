@@ -1,17 +1,6 @@
 import { useEffect } from "react";
 
-const findHashTarget = (): HTMLElement | null => {
-  const { hash } = window.location;
-
-  if (hash.length < 2) return null;
-
-  try {
-    return document.getElementById(decodeURIComponent(hash.slice(1)));
-  } catch {
-    // A malformed escape in the hash: it names no element.
-    return null;
-  }
-};
+import { getHashTarget } from "./getHashTarget";
 
 // Brings the element named by the hash of the address into view when the
 // component first appears. A page opened at an address with an anchor is
@@ -23,7 +12,7 @@ const findHashTarget = (): HTMLElement | null => {
 // the page meanwhile. A hash that names no element changes nothing.
 export const useScrollToHash = (): void => {
   useEffect(() => {
-    const target = findHashTarget();
+    const target = getHashTarget();
 
     if (!target) return;
 
@@ -31,7 +20,7 @@ export const useScrollToHash = (): void => {
 
     target.scrollIntoView();
     document.fonts?.ready.then(() => {
-      if (isMounted && findHashTarget() === target) target.scrollIntoView();
+      if (isMounted && getHashTarget() === target) target.scrollIntoView();
     });
 
     return () => {
