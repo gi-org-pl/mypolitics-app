@@ -132,4 +132,20 @@ describe("<OrientationPicker />", () => {
       expect(onClose).toHaveBeenCalledTimes(1);
     });
   });
+
+  describe("when it appears", () => {
+    it("pops in as a popover, and slides up as a sheet", () => {
+      setup();
+      expect(screen.getByTestId("orientation-picker").className).toContain(
+        "starting:scale-95",
+      );
+    });
+
+    it("slides up from the bottom edge as a sheet", () => {
+      setup({ variant: "sheet" });
+      expect(screen.getByTestId("orientation-picker").className).toContain(
+        "starting:translate-y-full",
+      );
+    });
+  });
 });

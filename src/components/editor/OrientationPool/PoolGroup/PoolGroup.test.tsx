@@ -70,4 +70,18 @@ describe("<PoolGroup />", () => {
       expect(onToggle).toHaveBeenCalledTimes(1);
     });
   });
+
+  describe("when it opens", () => {
+    it("fades its pills in, in a box that grows to them", () => {
+      render(
+        <PoolGroup group={group} isCollapsed={false} onToggle={vi.fn()} />,
+      );
+      const list = screen.getByRole("list");
+
+      expect(list.className).toContain("starting:opacity-0");
+      expect(list.parentElement?.parentElement?.className).toContain(
+        "data-[animating=true]:overflow-y-clip",
+      );
+    });
+  });
 });

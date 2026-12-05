@@ -129,4 +129,38 @@ describe("<OrientationPill />", () => {
       );
     });
   });
+
+  describe("when it is placed on a target or lifted under the pointer", () => {
+    it("pops in; in the pool it moves its colours to the trace and back", () => {
+      for (const variant of ["target", "dragged"] as const) {
+        const { unmount } = renderWithI18n(
+          <OrientationPill orientation={orientation} variant={variant} />,
+        );
+
+        expect(screen.getByTestId("orientation-pill").className).toContain(
+          "starting:scale-95",
+        );
+        unmount();
+      }
+
+      renderWithI18n(
+        <OrientationPill orientation={orientation} variant="pool" />,
+      );
+      expect(screen.getByTestId("orientation-pill").className).toContain(
+        "transition-[color,background-color,border-color,outline-color,opacity]",
+      );
+    });
+  });
+
+  describe("when it is lifted under the pointer", () => {
+    it("draws its dark edge with a ring outside a 1 px border, so it keeps the pool pill's width", () => {
+      renderWithI18n(
+        <OrientationPill orientation={orientation} variant="dragged" />,
+      );
+      const pill = screen.getByTestId("orientation-pill");
+
+      expect(pill.className).toContain("ring-1");
+      expect(pill.className).not.toContain("border-2");
+    });
+  });
 });

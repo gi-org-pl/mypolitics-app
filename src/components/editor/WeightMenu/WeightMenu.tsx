@@ -3,6 +3,11 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import chevronIcon from "@/assets/icons/chevron-down.svg";
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import { BUTTON_ICON_MASK_CLASS_NAME } from "@/constants/icon";
+import {
+  FADE_IN_CLASS_NAME,
+  TINT_CLASS_NAME,
+  TURN_CLASS_NAME,
+} from "@/constants/motion";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 import { useWeightMenu } from "./utils/useWeightMenu";
 import { WEIGHT_PRESETS } from "./WeightMenu.constants";
@@ -11,7 +16,7 @@ import { WeightMenuOptions } from "./WeightMenuOptions/WeightMenuOptions";
 
 // "Waga ×n" on an answer, and the menu of weights it opens. The menu floats
 // over the list under the pill, aligned to its right edge, so nothing on the
-// page moves when it opens.
+// page moves when it opens; its chevron turns, and a new weight fades in.
 export const WeightMenu = ({ value, onChange }: WeightMenuProps) => {
   const { t, i18n } = useLingui();
   const menu = useWeightMenu();
@@ -27,12 +32,17 @@ export const WeightMenu = ({ value, onChange }: WeightMenuProps) => {
         aria-controls={menu.isOpen ? menu.menuId : undefined}
         aria-label={t`Waga odpowiedzi: ×${shown}`}
         onClick={menu.toggle}
-        className={`flex h-8 items-center gap-1 rounded-full border border-gi-light-gray-dark bg-white px-2.5 text-sm leading-5 text-gi-dark-gray hover:bg-gi-ash ${FOCUS_CLASS_NAME}`}
+        className={`flex h-8 items-center gap-1 rounded-full border border-gi-light-gray-dark bg-white px-2.5 text-sm leading-5 text-gi-dark-gray hover:bg-gi-ash ${TINT_CLASS_NAME} ${FOCUS_CLASS_NAME}`}
       >
         <Trans>Waga</Trans>
-        <span className="font-bold text-gi-primary">×{shown}</span>
         <span
-          className={`${BUTTON_ICON_MASK_CLASS_NAME} size-3 mask-contain`}
+          key={shown}
+          className={`font-bold text-gi-primary ${FADE_IN_CLASS_NAME}`}
+        >
+          ×{shown}
+        </span>
+        <span
+          className={`${BUTTON_ICON_MASK_CLASS_NAME} size-3 mask-contain ${TURN_CLASS_NAME} ${menu.isOpen ? "rotate-180" : ""}`}
           style={getIconMaskStyle(chevronIcon)}
         />
       </button>
