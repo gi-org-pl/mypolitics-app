@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import { OWN_RESULT_MODULES } from "@/constants/result-modules";
+import { TEMPORARY_RESULT_MODULE_LISTS } from "@/services/api/temporary-quiz-data";
 import {
   IDENTITY_SLUG,
   PRESIDENTIAL_SLUG,
-} from "@/constants/result-modules.fixtures";
+} from "@/services/api/temporary-quiz-data/result-modules.fixtures";
 
 import { getOwnResultModules } from "./getOwnResultModules";
 import { toSingleLanguageModule } from "./toSingleLanguageModule";
@@ -22,7 +22,7 @@ describe("getOwnResultModules()", () => {
       [PRESIDENTIAL_SLUG],
     ])("returns every record of the list of %s, in its order, in the language asked for", (surveyId) => {
       expect(getOwnResultModules(surveyId, "en")).toEqual(
-        OWN_RESULT_MODULES[surveyId].map((record) =>
+        TEMPORARY_RESULT_MODULE_LISTS[surveyId].map((record) =>
           toSingleLanguageModule(record, "en"),
         ),
       );
@@ -72,11 +72,11 @@ describe("getOwnResultModules()", () => {
     });
 
     it("leaves the list it keeps as it is", () => {
-      const before = structuredClone(OWN_RESULT_MODULES);
+      const before = structuredClone(TEMPORARY_RESULT_MODULE_LISTS);
 
       getOwnResultModules(IDENTITY_SLUG, "en");
 
-      expect(OWN_RESULT_MODULES).toEqual(before);
+      expect(TEMPORARY_RESULT_MODULE_LISTS).toEqual(before);
     });
   });
 

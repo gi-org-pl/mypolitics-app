@@ -1,15 +1,9 @@
-import type { MockedQuizSource } from "@/types/quiz-mock";
-
-// The mocks of whole quizzes: the quizzes of the old site that are not in the
-// API yet, answered in the browser in the API's own shapes. Only the mock
-// module imports this file, and the API client loads that module only in a
-// build with `VITE_QUIZ_MOCKS=true`, so no other build holds any of it.
-
-// The quizzes the mock serves, by slug, each with the Mongo identifier of its
-// survey and the loader of its files. The slug and the identifier of the
-// project are in `MOCKED_QUIZ_PROJECT_IDS` (`src/constants/survey.ts`) as
-// well, where a test keeps the two in step.
-export const MOCKED_QUIZ_SOURCES: Record<string, MockedQuizSource> = {};
+// The settings of the mock of whole quizzes: the quizzes of the old site
+// that are not in the API yet, answered in the browser in the API's own
+// shapes. Only the mock module imports this file, and the API client loads
+// that module only in a build with `VITE_QUIZ_MOCKS=true`, so no other build
+// holds any of it. The quizzes themselves are temporary data:
+// `TEMPORARY_MOCKED_QUIZZES` in `src/services/api/temporary-quiz-data/`.
 
 // The identifiers the old site does not have are made from their parent's
 // (`toMockId`) with a fixed ending: the project from its survey, the answers

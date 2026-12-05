@@ -7,7 +7,7 @@ import {
   OWN_RECORD_IDS,
   PRESIDENTIAL_PROJECT_ID,
   PRESIDENTIAL_SLUG,
-} from "@/constants/result-modules.fixtures";
+} from "@/services/api/temporary-quiz-data/result-modules.fixtures";
 import { readQuizOrientations } from "@/services/api/utils/orientation/readQuizOrientations";
 import { addCompareLabel } from "@/services/api/utils/result-module/addCompareLabel";
 import { getOwnResultModules } from "@/services/api/utils/result-module/getOwnResultModules";

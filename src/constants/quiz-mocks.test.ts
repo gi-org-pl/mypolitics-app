@@ -1,33 +1,9 @@
 import { describe, expect, it } from "vitest";
 
-import { toMockId } from "@/services/api/utils/mock/toMockId";
-
-import {
-  MOCK_ID_SUFFIXES,
-  MOCK_SCALE_ANSWERS,
-  MOCKED_QUIZ_SOURCES,
-} from "./quiz-mocks";
-import {
-  MOCKED_QUIZ_PROJECT_IDS,
-  SURVEY_SCALE_ANSWER_KINDS_BY_LANGUAGE,
-} from "./survey";
+import { MOCK_ID_SUFFIXES, MOCK_SCALE_ANSWERS } from "./quiz-mocks";
+import { SURVEY_SCALE_ANSWER_KINDS_BY_LANGUAGE } from "./survey";
 
 describe("the constants of the mocks of whole quizzes", () => {
-  describe("MOCKED_QUIZ_SOURCES and MOCKED_QUIZ_PROJECT_IDS", () => {
-    it("name the same quizzes, each with the project the mock makes for it", () => {
-      expect(
-        Object.fromEntries(
-          Object.entries(MOCKED_QUIZ_SOURCES).map(
-            ([slug, { legacySurveyId }]) => [
-              slug,
-              toMockId(legacySurveyId, MOCK_ID_SUFFIXES.project),
-            ],
-          ),
-        ),
-      ).toEqual(MOCKED_QUIZ_PROJECT_IDS);
-    });
-  });
-
   describe("MOCK_ID_SUFFIXES", () => {
     it("keeps the identifiers made from one parent apart", () => {
       // The parent itself (no suffix), its project, the steps of the scale
