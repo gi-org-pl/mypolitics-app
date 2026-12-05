@@ -70,4 +70,19 @@ describe("useNameEditing()", () => {
       expect(result.current.isEditing).toBe(true);
     });
   });
+
+  describe("when the name is confirmed as it was", () => {
+    it("hands nothing over, so a default name stays a default one", () => {
+      const onRename = vi.fn();
+      const { result } = renderHook(() =>
+        useNameEditing("Znajomy B", onRename),
+      );
+
+      act(() => result.current.start());
+      act(() => result.current.confirm());
+
+      expect(onRename).not.toHaveBeenCalled();
+      expect(result.current.isEditing).toBe(false);
+    });
+  });
 });
