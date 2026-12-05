@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { orientationResponseSchema } from "@/services/api/schemas/orientation";
+import { AVATAR_IDENTITIES } from "@/utils/avatar/config/avatarIdentities.fixtures";
 
 import { toQuizOrientation } from "./toQuizOrientation";
 
@@ -44,6 +45,24 @@ describe("toQuizOrientation()", () => {
         isOfficial: false,
         isHidden: false,
       });
+    });
+
+    it("reads an avatar string into the avatar it draws", () => {
+      expect(read({ avatar: "1;3;1:1" }).avatar).toMatchObject({
+        style: "05",
+        symbol: "rose",
+      });
+      expect(
+        read({
+          avatar: "1;2;3:1;4:2;5:1;6:2;9:2;12:7;13:1;14:3;15:5;17:3;21:14",
+        }).avatar,
+      ).toEqual(AVATAR_IDENTITIES[0].config);
+    });
+
+    it("draws no avatar for an emoji, a string it cannot read or none", () => {
+      expect(read({ avatar: "1;1;1:1f1f5-1f1f1" }).avatar).toBeUndefined();
+      expect(read({ avatar: "rose" }).avatar).toBeUndefined();
+      expect(read({}).avatar).toBeUndefined();
     });
 
     it("does not carry surveyId", () => {
