@@ -250,7 +250,7 @@ msgctxt "checkpoint-new-trait"
 msgid "A to niespodzianka!"
 msgstr "Now that is a surprise!"
 
-#: src/components/consent/ConsentDialog/ConsentQuestion/ConsentQuestion.tsx:44
+#: src/components/consent/ConsentDialog/ConsentQuestion/ConsentQuestion.tsx:47
 msgid "Administratorem Twoich danych jest <0>Fundacja Generacja Innowacja</0>, ul. Twarda 18, 00-105 Warszawa, KRS 0001041229. Z pełnymi zasadami możesz zapoznać się w naszych dedykowanych klauzulach informacyjnych."
 msgstr "Your data is controlled by <0>Fundacja Generacja Innowacja</0>, ul. Twarda 18, 00-105 Warszawa, KRS 0001041229. The full rules are in our dedicated information clauses."
 
@@ -266,12 +266,12 @@ msgstr "E-mail address"
 msgid "Akceptuję"
 msgstr "I accept"
 
-#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.tsx:53
-#: src/components/consent/ConsentDialog/ConsentQuestion/ConsentQuestion.tsx:62
+#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.tsx:56
+#: src/components/consent/ConsentDialog/ConsentQuestion/ConsentQuestion.tsx:65
 msgid "Akceptuję wszystkie"
 msgstr "Accept all"
 
-#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.tsx:47
+#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.tsx:50
 msgid "Akceptuję wybrane"
 msgstr "Accept selected"
 
@@ -325,11 +325,11 @@ msgstr "The trait “{trait}” is yours from now on. Good or bad? That is for y
 msgid "Cechy: zdobyte świecą w swoim kolorze, pozostałe zostają szare."
 msgstr "Traits: the earned ones light up in their colour, the others stay grey."
 
-#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.tsx:29
+#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.tsx:32
 msgid "Cele przetwarzania Twoich danych"
 msgstr "Purposes of processing your data"
 
-#: src/components/consent/ConsentDialog/ConsentQuestion/ConsentQuestion.tsx:27
+#: src/components/consent/ConsentDialog/ConsentQuestion/ConsentQuestion.tsx:30
 msgid "Cenimy Twoją prywatność"
 msgstr "We value your privacy"
 
@@ -775,7 +775,7 @@ msgctxt "checkpoint-stats-for"
 msgid "Należysz do {percent}% osób, które popierają tezę „{thesis}”."
 msgstr "You are among the {percent}% of people who support the thesis “{thesis}”."
 
-#: src/components/consent/ConsentDialog/ConsentQuestion/ConsentQuestion.tsx:30
+#: src/components/consent/ConsentDialog/ConsentQuestion/ConsentQuestion.tsx:33
 msgid "Nasza strona internetowa używa plików cookies (tzw. ciasteczka) w celach statystycznych, reklamowych oraz funkcjonalnych. Dzięki nim możemy indywidualnie dostosować stronę do Twoich potrzeb. Podstawą przetwarzania cookies jest Twoja zgoda. W każdej chwili możesz cofnąć zgodę poprzez zmianę ustawień przeglądarki lub w sposób wskazany w naszej <0>polityce prywatności</0>."
 msgstr "Our website uses cookies for statistical, advertising and functional purposes. They let us adapt the site to your needs. Cookies are processed on the basis of your consent. You can withdraw it at any time by changing your browser settings or as described in our <0>privacy policy</0>."
 
@@ -900,8 +900,8 @@ msgstr "About"
 msgid "Obradujemy przy okrągłym stole"
 msgstr "Deliberating at the round table"
 
-#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.tsx:50
-#: src/components/consent/ConsentDialog/ConsentQuestion/ConsentQuestion.tsx:65
+#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.tsx:53
+#: src/components/consent/ConsentDialog/ConsentQuestion/ConsentQuestion.tsx:68
 msgid "Odrzucam wszystkie"
 msgstr "Reject all"
 
@@ -1501,7 +1501,7 @@ msgstr "A hidden character is close to you"
 msgid "Ustawienia cookies"
 msgstr "Cookie settings"
 
-#: src/components/consent/ConsentDialog/ConsentQuestion/ConsentQuestion.tsx:68
+#: src/components/consent/ConsentDialog/ConsentQuestion/ConsentQuestion.tsx:71
 msgid "Ustawienia preferencji"
 msgstr "Preferences"
 

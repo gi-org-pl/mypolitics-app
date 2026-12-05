@@ -250,7 +250,7 @@ msgctxt "checkpoint-new-trait"
 msgid "A to niespodzianka!"
 msgstr "A to niespodzianka!"
 
-#: src/components/consent/ConsentDialog/ConsentQuestion/ConsentQuestion.tsx:44
+#: src/components/consent/ConsentDialog/ConsentQuestion/ConsentQuestion.tsx:47
 msgid "Administratorem Twoich danych jest <0>Fundacja Generacja Innowacja</0>, ul. Twarda 18, 00-105 Warszawa, KRS 0001041229. Z pełnymi zasadami możesz zapoznać się w naszych dedykowanych klauzulach informacyjnych."
 msgstr "Administratorem Twoich danych jest <0>Fundacja Generacja Innowacja</0>, ul. Twarda 18, 00-105 Warszawa, KRS 0001041229. Z pełnymi zasadami możesz zapoznać się w naszych dedykowanych klauzulach informacyjnych."
 
@@ -266,12 +266,12 @@ msgstr "Adres e-mail"
 msgid "Akceptuję"
 msgstr "Akceptuję"
 
-#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.tsx:53
-#: src/components/consent/ConsentDialog/ConsentQuestion/ConsentQuestion.tsx:62
+#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.tsx:56
+#: src/components/consent/ConsentDialog/ConsentQuestion/ConsentQuestion.tsx:65
 msgid "Akceptuję wszystkie"
 msgstr "Akceptuję wszystkie"
 
-#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.tsx:47
+#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.tsx:50
 msgid "Akceptuję wybrane"
 msgstr "Akceptuję wybrane"
 
@@ -325,11 +325,11 @@ msgstr "Cecha „{trait}” jest od teraz Twoja. Dobrze to czy źle? Ocena nale�
 msgid "Cechy: zdobyte świecą w swoim kolorze, pozostałe zostają szare."
 msgstr "Cechy: zdobyte świecą w swoim kolorze, pozostałe zostają szare."
 
-#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.tsx:29
+#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.tsx:32
 msgid "Cele przetwarzania Twoich danych"
 msgstr "Cele przetwarzania Twoich danych"
 
-#: src/components/consent/ConsentDialog/ConsentQuestion/ConsentQuestion.tsx:27
+#: src/components/consent/ConsentDialog/ConsentQuestion/ConsentQuestion.tsx:30
 msgid "Cenimy Twoją prywatność"
 msgstr "Cenimy Twoją prywatność"
 
@@ -775,7 +775,7 @@ msgctxt "checkpoint-stats-for"
 msgid "Należysz do {percent}% osób, które popierają tezę „{thesis}”."
 msgstr "Należysz do {percent}% osób, które popierają tezę „{thesis}”."
 
-#: src/components/consent/ConsentDialog/ConsentQuestion/ConsentQuestion.tsx:30
+#: src/components/consent/ConsentDialog/ConsentQuestion/ConsentQuestion.tsx:33
 msgid "Nasza strona internetowa używa plików cookies (tzw. ciasteczka) w celach statystycznych, reklamowych oraz funkcjonalnych. Dzięki nim możemy indywidualnie dostosować stronę do Twoich potrzeb. Podstawą przetwarzania cookies jest Twoja zgoda. W każdej chwili możesz cofnąć zgodę poprzez zmianę ustawień przeglądarki lub w sposób wskazany w naszej <0>polityce prywatności</0>."
 msgstr "Nasza strona internetowa używa plików cookies (tzw. ciasteczka) w celach statystycznych, reklamowych oraz funkcjonalnych. Dzięki nim możemy indywidualnie dostosować stronę do Twoich potrzeb. Podstawą przetwarzania cookies jest Twoja zgoda. W każdej chwili możesz cofnąć zgodę poprzez zmianę ustawień przeglądarki lub w sposób wskazany w naszej <0>polityce prywatności</0>."
 
@@ -900,8 +900,8 @@ msgstr "O nas"
 msgid "Obradujemy przy okrągłym stole"
 msgstr "Obradujemy przy okrągłym stole"
 
-#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.tsx:50
-#: src/components/consent/ConsentDialog/ConsentQuestion/ConsentQuestion.tsx:65
+#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.tsx:53
+#: src/components/consent/ConsentDialog/ConsentQuestion/ConsentQuestion.tsx:68
 msgid "Odrzucam wszystkie"
 msgstr "Odrzucam wszystkie"
 
@@ -1501,7 +1501,7 @@ msgstr "Ukryta postać jest blisko Ciebie"
 msgid "Ustawienia cookies"
 msgstr "Ustawienia cookies"
 
-#: src/components/consent/ConsentDialog/ConsentQuestion/ConsentQuestion.tsx:68
+#: src/components/consent/ConsentDialog/ConsentQuestion/ConsentQuestion.tsx:71
 msgid "Ustawienia preferencji"
 msgstr "Ustawienia preferencji"
 
