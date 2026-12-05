@@ -14,7 +14,7 @@ import { AnswerStepMenu } from "./AnswerStepMenu/AnswerStepMenu";
 // text edited in place and the weight pill. The box is outlined in primary
 // while the text is edited, and in red while the text is empty and not
 // being edited. Enter ends the line: an answer is one paragraph that wraps.
-// Where the text has less than 160 px beside the pill, the pill moves under
+// Where the text has less than 128 px beside the pill, the pill moves under
 // it, to the right.
 // An answer whose step repeats one above it says so under the box.
 export const AnswerRow = ({
@@ -61,7 +61,7 @@ export const AnswerRow = ({
             onKeyDown={(event) => {
               if (event.key === "Enter") event.preventDefault();
             }}
-            className="field-sizing-content min-w-40 flex-1 resize-none bg-transparent text-base leading-5 font-bold text-gi-primary outline-none placeholder:font-normal placeholder:text-gi-primary/50"
+            className="field-sizing-content min-w-32 flex-1 resize-none bg-transparent text-base leading-5 font-bold text-gi-primary outline-none placeholder:font-normal placeholder:text-gi-primary/50"
           />
           <span className="ms-auto">
             <WeightMenu value={answer.weight} onChange={onWeightChange} />
