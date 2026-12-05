@@ -1333,13 +1333,11 @@ msgstr "Counting once more"
 msgid "Przesuń wynik między biegunami"
 msgstr "Move the score between the poles"
 
-#. placeholder {0}: index + 1
-
-#: src/components/quiz/QuizExampleResults/QuizExampleChips/QuizExampleChips.tsx:52
+#: src/components/quiz/QuizExampleResults/QuizExampleChips/QuizExampleChip/QuizExampleChip.tsx:36
 msgid "Przykład {number}"
 msgstr "Example {number}"
 
-#: src/components/quiz/QuizExampleResults/QuizExampleChips/QuizExampleChips.tsx:33
+#: src/components/quiz/QuizExampleResults/QuizExampleChips/QuizExampleChips.tsx:25
 msgid "Przykładowe wyniki"
 msgstr "Example results"
 
