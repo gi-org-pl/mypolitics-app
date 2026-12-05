@@ -80,6 +80,119 @@ const EDGE_TRAIL = createCompassTrail([
   [-0.5, 0.2],
 ]);
 
+// Uncertainty regions computed with getCompassRegion (80% of a bootstrap
+// over the answers, smoothed), as the result module passes them, with the
+// position they belong to.
+const toRegion = (points: [number, number][]) =>
+  points.map(([x, y]) => ({ x, y }));
+
+// A real result near the centre: wide and short, because the horizontal axis
+// has fewer questions than the vertical one.
+const WIDE_REGION = toRegion([
+  [0.213, -0.166],
+  [0.199, -0.087],
+  [0.15, -0.025],
+  [0.086, 0.015],
+  [0.022, 0.037],
+  [-0.038, 0.047],
+  [-0.095, 0.043],
+  [-0.148, 0.033],
+  [-0.202, 0.02],
+  [-0.26, 0],
+  [-0.323, -0.034],
+  [-0.377, -0.09],
+  [-0.406, -0.166],
+  [-0.39, -0.245],
+  [-0.34, -0.307],
+  [-0.275, -0.346],
+  [-0.21, -0.365],
+  [-0.15, -0.371],
+  [-0.095, -0.371],
+  [-0.041, -0.367],
+  [0.016, -0.358],
+  [0.075, -0.335],
+  [0.133, -0.297],
+  [0.184, -0.24],
+]);
+const WIDE_POSITION: CompassMapPosition = {
+  x: -0.108,
+  y: -0.177,
+  level: "centre",
+  quadrant: "bottomLeft",
+};
+
+// A result next to the vertical axis: the region reaches into both upper
+// quadrants.
+const AXIS_REGION = toRegion([
+  [0.405, 0.727],
+  [0.364, 0.819],
+  [0.254, 0.862],
+  [0.164, 0.872],
+  [0.102, 0.871],
+  [0.057, 0.869],
+  [0.019, 0.869],
+  [-0.02, 0.869],
+  [-0.065, 0.871],
+  [-0.123, 0.868],
+  [-0.208, 0.858],
+  [-0.314, 0.816],
+  [-0.362, 0.727],
+  [-0.319, 0.636],
+  [-0.212, 0.593],
+  [-0.123, 0.584],
+  [-0.064, 0.584],
+  [-0.019, 0.586],
+  [0.019, 0.586],
+  [0.056, 0.586],
+  [0.101, 0.584],
+  [0.162, 0.584],
+  [0.249, 0.594],
+  [0.359, 0.635],
+]);
+const AXIS_POSITION: CompassMapPosition = {
+  x: 0.037,
+  y: 0.728,
+  level: "moderate",
+  quadrant: "topRight",
+};
+
+// A result at the threshold of the centre: the region crosses it.
+const THRESHOLD_REGION = toRegion([
+  [-0.085, 0.168],
+  [-0.106, 0.253],
+  [-0.158, 0.32],
+  [-0.227, 0.363],
+  [-0.295, 0.389],
+  [-0.358, 0.406],
+  [-0.422, 0.418],
+  [-0.49, 0.42],
+  [-0.559, 0.405],
+  [-0.63, 0.376],
+  [-0.693, 0.325],
+  [-0.738, 0.253],
+  [-0.746, 0.168],
+  [-0.724, 0.087],
+  [-0.682, 0.018],
+  [-0.625, -0.035],
+  [-0.558, -0.067],
+  [-0.488, -0.08],
+  [-0.422, -0.083],
+  [-0.356, -0.078],
+  [-0.289, -0.062],
+  [-0.222, -0.032],
+  [-0.158, 0.016],
+  [-0.107, 0.084],
+]);
+const THRESHOLD_POSITION: CompassMapPosition = {
+  x: -0.45,
+  y: 0.165,
+  level: "moderate",
+  quadrant: "topLeft",
+};
+
+// The width of the map in the design of the result module.
+const DESIGN_WIDTH_CLASS_NAME = "w-[245px]";
+
 const meta = {
   title: "Shared/CompassMap",
   component: CompassMap,
@@ -160,4 +273,44 @@ export const WithComparison: Story = {
 
 export const NoQuadrantColours: Story = {
   args: { quadrants: undefined, trail: TRAIL, position: TRAIL.at(-1) },
+};
+
+export const RegionWide: Story = {
+  args: { position: WIDE_POSITION, region: WIDE_REGION },
+  decorators: [
+    (Story) => (
+      <div className={DESIGN_WIDTH_CLASS_NAME}>
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export const RegionAcrossTheVerticalAxis: Story = {
+  args: { position: AXIS_POSITION, region: AXIS_REGION },
+  decorators: RegionWide.decorators,
+};
+
+export const RegionAcrossTheCentreThreshold: Story = {
+  args: { position: THRESHOLD_POSITION, region: THRESHOLD_REGION },
+  decorators: RegionWide.decorators,
+};
+
+// A region smaller than the halo is not passed: the map draws the halo.
+export const RegionSmallerThanTheHalo: Story = {
+  args: {
+    position: {
+      x: -0.866,
+      y: -0.892,
+      level: "extreme",
+      quadrant: "bottomLeft",
+    },
+    region: null,
+  },
+  decorators: RegionWide.decorators,
+};
+
+export const RegionOnAPhone: Story = {
+  args: { position: WIDE_POSITION, region: WIDE_REGION },
+  globals: { viewport: { value: "iphone12" } },
 };
