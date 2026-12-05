@@ -10,8 +10,12 @@ import { apiClient } from "./apiClient";
 import { getResultSections } from "./getResultSections";
 
 // A quiz and its result modules: two requests at the same time, with the
-// signal and the time limit of the caller. The modules never fail the quiz -
-// their request answers with nothing when it fails.
+// signal and the time limit of the caller. A failed request for the modules
+// costs the quiz nothing while the app holds a list of its own for it. When
+// it holds none, the quiz would have no modules only because a request
+// failed - and a quiz without modules is not available - so the reading
+// failed, and the taker gets the error with its retry rather than a page
+// that says the quiz does not exist.
 export const getSurvey = async (
   surveyId: string,
   language: string,
@@ -33,7 +37,14 @@ export const getSurvey = async (
           : Promise.reject(error),
       );
 
-    return readSurvey(data, await sections, surveyId, language);
+    const sectionsReply = await sections;
+    const result = readSurvey(data, sectionsReply, surveyId, language);
+
+    return sectionsReply === undefined &&
+      result.status === SurveyLoadStatus.Ready &&
+      result.survey.resultModules.length === 0
+      ? { status: SurveyLoadStatus.Failed }
+      : result;
   } catch (error) {
     return isNotFound(toApiFailure(error))
       ? { status: SurveyLoadStatus.NotFound }
