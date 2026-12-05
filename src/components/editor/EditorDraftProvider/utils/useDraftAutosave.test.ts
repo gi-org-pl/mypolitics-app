@@ -1,0 +1,294 @@
+import { act, renderHook } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+import { createMemoryDraftStore } from "@/services/draft-store/client/createMemoryDraftStore";
+import type { QuizDraft } from "@/types/quiz-draft";
+import {
+  createTestDraft,
+  DRAFT_ID,
+} from "@/utils/quiz-draft/quizDraft.fixtures";
+
+import { useDraftAutosave } from "./useDraftAutosave";
+
+const retitle =
+  (title: string) =>
+  (draft: QuizDraft): QuizDraft => ({
+    ...draft,
+    copies: [{ key: "title", lang: "pl", value: title }],
+  });
+
+const setup = async () => {
+  const store = createMemoryDraftStore();
+
+  await store.create(createTestDraft());
+
+  const hook = renderHook(() =>
+    useDraftAutosave(store, createTestDraft(), 1000),
+  );
+
+  return { store, hook };
+};
+
+const storedTitle = async (
+  store: ReturnType<typeof createMemoryDraftStore>,
+) => {
+  const loaded = await store.load(DRAFT_ID);
+
+  return loaded.ok ? loaded.draft.copies[0]?.value : undefined;
+};
+
+describe("useDraftAutosave()", () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  describe("given a draft just loaded", () => {
+    it("is saved", async () => {
+      const { hook } = await setup();
+
+      expect(hook.result.current.status).toBe("saved");
+    });
+  });
+
+  describe("when an operation changes the draft", () => {
+    it("shows the change at once and saves it a second after the last change", async () => {
+      const { store, hook } = await setup();
+
+      act(() => hook.result.current.apply(retitle("A")));
+      expect([
+        hook.result.current.draft.copies[0].value,
+        hook.result.current.status,
+      ]).toEqual(["A", "unsaved"]);
+
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(500);
+      });
+      act(() => hook.result.current.apply(retitle("B")));
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(999);
+      });
+      expect(await storedTitle(store)).toBe("Jakie miasto chcesz?");
+
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(1);
+      });
+      expect([await storedTitle(store), hook.result.current.status]).toEqual([
+        "B",
+        "saved",
+      ]);
+    });
+  });
+
+  describe("when an operation changes nothing", () => {
+    it("stays saved", async () => {
+      const { hook } = await setup();
+
+      act(() => hook.result.current.apply((draft) => draft));
+
+      expect(hook.result.current.status).toBe("saved");
+    });
+  });
+
+  describe("when saving is asked for at once", () => {
+    it("saves without waiting and reports success", async () => {
+      const { store, hook } = await setup();
+      let saved = false;
+
+      act(() => hook.result.current.apply(retitle("A")));
+      await act(async () => {
+        saved = await hook.result.current.saveNow();
+      });
+
+      expect([saved, await storedTitle(store)]).toEqual([true, "A"]);
+    });
+
+    it("reports success at once when nothing is waiting", async () => {
+      const { hook } = await setup();
+
+      expect(await hook.result.current.saveNow()).toBe(true);
+    });
+  });
+
+  describe("when the draft is edited while a save is running", () => {
+    it("saves the newer edit next", async () => {
+      const { store, hook } = await setup();
+
+      act(() => hook.result.current.apply(retitle("A")));
+      await act(async () => {
+        const saving = hook.result.current.saveNow();
+
+        hook.result.current.apply(retitle("B"));
+        await saving;
+      });
+      expect(hook.result.current.status).toBe("unsaved");
+
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(1000);
+      });
+      expect([await storedTitle(store), hook.result.current.status]).toEqual([
+        "B",
+        "saved",
+      ]);
+    });
+  });
+
+  describe("when another tab saves the draft", () => {
+    it("is a conflict at once, and nothing more is saved", async () => {
+      const { store, hook } = await setup();
+
+      await act(async () => {
+        await store.save(createTestDraft(), 0);
+      });
+      expect([hook.result.current.status, hook.result.current.error]).toEqual([
+        "conflict",
+        "conflict",
+      ]);
+
+      act(() => hook.result.current.apply(retitle("A")));
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(2000);
+      });
+      expect(await hook.result.current.saveNow()).toBe(false);
+      expect(await storedTitle(store)).toBe("Jakie miasto chcesz?");
+    });
+
+    it("takes the stored draft on reload and saves again", async () => {
+      const { store, hook } = await setup();
+
+      await act(async () => {
+        await store.save(
+          {
+            ...createTestDraft(),
+            copies: [{ key: "title", lang: "pl", value: "Z" }],
+          },
+          0,
+        );
+      });
+      await act(async () => {
+        await hook.result.current.reload();
+      });
+      expect([
+        hook.result.current.status,
+        hook.result.current.draft.copies[0].value,
+      ]).toEqual(["saved", "Z"]);
+
+      act(() => hook.result.current.apply(retitle("C")));
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(1000);
+      });
+      expect(await storedTitle(store)).toBe("C");
+    });
+  });
+
+  describe("when the save meets a revision that moved on", () => {
+    it("is a conflict", async () => {
+      const store = createMemoryDraftStore();
+
+      await store.create(createTestDraft());
+
+      const hook = renderHook(() =>
+        useDraftAutosave(
+          { ...store, subscribe: () => () => {} },
+          createTestDraft(),
+        ),
+      );
+
+      await store.save(createTestDraft(), 0);
+      act(() => hook.result.current.apply(retitle("A")));
+      await act(async () => {
+        await hook.result.current.saveNow();
+      });
+
+      expect(hook.result.current.status).toBe("conflict");
+    });
+  });
+
+  describe("when the store refuses the write", () => {
+    it("has failed with the reason, and a retry saves", async () => {
+      const store = createMemoryDraftStore();
+
+      await store.create(createTestDraft());
+
+      let refuse = true;
+      const flaky = {
+        ...store,
+        save: (...args: Parameters<typeof store.save>) =>
+          refuse
+            ? Promise.resolve({ ok: false as const, error: "storage" as const })
+            : store.save(...args),
+      };
+      const hook = renderHook(() => useDraftAutosave(flaky, createTestDraft()));
+
+      act(() => hook.result.current.apply(retitle("A")));
+      await act(async () => {
+        await hook.result.current.saveNow();
+      });
+      expect([hook.result.current.status, hook.result.current.error]).toEqual([
+        "failed",
+        "storage",
+      ]);
+
+      refuse = false;
+      await act(async () => {
+        await hook.result.current.saveNow();
+      });
+      expect([hook.result.current.status, await storedTitle(store)]).toEqual([
+        "saved",
+        "A",
+      ]);
+    });
+  });
+
+  describe("when the draft is reloaded but the store no longer has it", () => {
+    it("keeps the draft in memory", async () => {
+      const { store, hook } = await setup();
+
+      act(() => hook.result.current.apply(retitle("A")));
+      await act(async () => {
+        await store.remove(DRAFT_ID);
+        await hook.result.current.reload();
+      });
+
+      expect(hook.result.current.draft.copies[0].value).toBe("A");
+    });
+  });
+  describe("when another tab removes the draft while a save is on its way", () => {
+    it("stays a conflict, and the page still asks before it is left", async () => {
+      const { store, hook } = await setup();
+      let saved = true;
+
+      act(() => hook.result.current.apply(retitle("A")));
+      await act(async () => {
+        const saving = hook.result.current.saveNow();
+
+        await store.remove(DRAFT_ID);
+        saved = await saving;
+      });
+
+      expect([saved, hook.result.current.status]).toEqual([false, "conflict"]);
+    });
+  });
+
+  describe("after a save", () => {
+    it("gives the draft the stored revision, so review can be asked with it", async () => {
+      const { store, hook } = await setup();
+
+      act(() => hook.result.current.apply(retitle("A")));
+      await act(async () => {
+        await hook.result.current.saveNow();
+      });
+
+      const { revision } = hook.result.current.draft;
+
+      expect(revision).toBe(1);
+      expect(await store.requestReview(DRAFT_ID, revision)).toEqual({
+        ok: true,
+        revision: 2,
+      });
+    });
+  });
+});
