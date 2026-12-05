@@ -1,9 +1,8 @@
 import type { OtherSide } from "@/types/comparison";
 import type { ResultAnswer } from "@/types/results";
 import type { Survey } from "@/types/survey";
-
+import { getComparedQuestions } from "@/utils/comparison/answers/getComparedQuestions";
 import { getAgreementShare } from "./getAgreementShare";
-import { getComparedQuestions } from "./getComparedQuestions";
 
 // The agreement score of a comparison, 0-100: of the questions the two sides
 // can be compared on, the share they agree on. It counts questions, not

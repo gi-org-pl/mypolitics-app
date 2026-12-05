@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
-
+import {
+  comparisonQuiz,
+  leftSide,
+} from "@/utils/comparison/comparison.fixtures";
 import { createOrientation } from "@/utils/vitest/createOrientation";
-
-import { comparisonQuiz, leftSide } from "./comparison.fixtures";
 import { getOrientationAnswers } from "./getOrientationAnswers";
 
 const [q1, q2, , q4] = comparisonQuiz.questions;
