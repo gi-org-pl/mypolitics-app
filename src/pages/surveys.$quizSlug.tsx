@@ -1,12 +1,17 @@
-import { useNavigate, useParams } from "react-router";
+import { type MetaArgs, useNavigate, useParams } from "react-router";
 
 import { Error404 } from "@/components/shared/Error404/Error404";
 import { SurveyQuestionnaire } from "@/components/survey/SurveyQuestionnaire/SurveyQuestionnaire";
 import { PATHS } from "@/constants/paths";
 import { SurveyLoadStatus } from "@/types/survey";
+import { getSurveyPageMeta } from "@/utils/document/getSurveyPageMeta";
 import { getProjectId } from "@/utils/survey/getProjectId";
 import { isQuizMigrated } from "@/utils/survey/isQuizMigrated";
 import { useSurvey } from "@/utils/survey/useSurvey";
+
+// A step of the landing page, not a page of its own in search.
+export const meta = ({ params, matches }: MetaArgs) =>
+  getSurveyPageMeta(params.quizSlug, matches);
 
 // The address a quiz is taken at: /surveys/:quizSlug, opened from the landing
 // page of the quiz (/quizzes/:quizSlug). The slug says which quiz, and nothing

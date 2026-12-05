@@ -1,3 +1,4 @@
+import type { MessageDescriptor } from "@lingui/core";
 import type { MetaDescriptor } from "react-router";
 
 // What the head tags of an indexed page are built from (`toPageMeta`).
@@ -15,4 +16,10 @@ export interface PageMetaInput {
 // with.
 export interface MetaMatch {
   meta: MetaDescriptor[];
+}
+
+// The title and description of a page, before they are translated.
+export interface PageHead {
+  title: MessageDescriptor;
+  description: MessageDescriptor;
 }
