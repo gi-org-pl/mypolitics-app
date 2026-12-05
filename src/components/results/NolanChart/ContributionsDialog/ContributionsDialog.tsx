@@ -1,5 +1,5 @@
 import { Button, Modal } from "@gi-org-pl/athena";
-import { Plural, useLingui } from "@lingui/react/macro";
+import { useLingui } from "@lingui/react/macro";
 
 import { DialogPortal } from "@/components/shared/DialogPortal/DialogPortal";
 import { TALL_BUTTON_CLASS_NAME } from "@/constants/button";
@@ -12,11 +12,8 @@ import type { ResolvedTopAnswers } from "@/types/results";
 import { CategoryStops } from "./CategoryStops/CategoryStops";
 import type { ContributionsDialogProps } from "./ContributionsDialog.types";
 import { ContributionsMap } from "./ContributionsMap/ContributionsMap";
-import { TopAnswerCard } from "./TopAnswerCard/TopAnswerCard";
-import { useArrowMoves } from "./utils/useArrowMoves";
-
-const toHeading = (name: string): string =>
-  name.charAt(0).toLocaleUpperCase() + name.slice(1);
+import { TopAnswersGroup } from "./TopAnswersGroup/TopAnswersGroup";
+import { useContributionsDescription } from "./utils/useContributionsDescription";
 
 // How the answers built the result's position on the compass, in the dialog
 // the module's information opens in: the map zoomed to the movement with one
@@ -32,16 +29,7 @@ export const ContributionsDialog = ({
   onClose,
 }: ContributionsDialogProps) => {
   const { t } = useLingui();
-  const toMoves = useArrowMoves();
-  const arrowLines = contributions.arrows
-    .filter(({ kind }) => kind === "arrow")
-    .map(
-      (arrow) => t`${arrow.number}. ${arrow.categoryName}: ${toMoves(arrow)}.`,
-    );
-  const mapDescription =
-    arrowLines.length > 0
-      ? arrowLines.join(" ")
-      : t`Odpowiedzi prawie nie przesunęły pozycji.`;
+  const mapDescription = useContributionsDescription(contributions.arrows);
   const axes: ["horizontal" | "vertical", string, ResolvedTopAnswers][] = [
     ["horizontal", horizontalName, contributions.horizontal],
     ["vertical", verticalName, contributions.vertical],
@@ -88,29 +76,12 @@ export const ContributionsDialog = ({
               {axes.map(
                 ([axis, name, top]) =>
                   top.answers.length > 0 && (
-                    <div key={axis} className="flex flex-col gap-2">
-                      <h4 className="text-xs leading-4 font-normal text-gi-dark-gray">
-                        {toHeading(name)}
-                      </h4>
-                      <ul className="flex flex-col gap-2">
-                        {top.answers.map((answer) => (
-                          <li key={answer.questionNumber}>
-                            <TopAnswerCard answer={answer} axis={axis} />
-                          </li>
-                        ))}
-                      </ul>
-                      {top.tiedCount > 0 && (
-                        <p className="text-xs leading-4 text-gi-dark-gray">
-                          <Plural
-                            value={top.tiedCount}
-                            one="i jeszcze # odpowiedź o tej samej sile"
-                            few="i jeszcze # odpowiedzi o tej samej sile"
-                            many="i jeszcze # odpowiedzi o tej samej sile"
-                            other="i jeszcze # odpowiedzi o tej samej sile"
-                          />
-                        </p>
-                      )}
-                    </div>
+                    <TopAnswersGroup
+                      key={axis}
+                      axis={axis}
+                      name={name}
+                      top={top}
+                    />
                   ),
               )}
             </>

@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
-import { RESULT_CONTRIBUTIONS } from "../ContributionsDialog.fixtures";
+import { RESULT_CONTRIBUTIONS } from "../../ContributionsDialog.fixtures";
 import { TopAnswerCard } from "./TopAnswerCard";
 
 const [LEFT, RIGHT] = RESULT_CONTRIBUTIONS.horizontal.answers;

@@ -1,13 +1,8 @@
 import { useLingui } from "@lingui/react/macro";
 
-import { formatCoordinate } from "../../utils/formatCoordinate";
+import { formatCoordinate } from "../../../utils/formatCoordinate";
+import { ARROW_TURN } from "./TopAnswerCard.constants";
 import type { TopAnswerCardProps } from "./TopAnswerCard.types";
-
-// The turn of the arrow icon that points towards each pole of each axis.
-const ARROW_TURN = {
-  horizontal: { start: 180, end: 0 },
-  vertical: { start: 90, end: -90 },
-} as const;
 
 // One answer that moved the taker along an axis: the thesis of its
 // question, the taker's answer, and which way and how far it moved them.

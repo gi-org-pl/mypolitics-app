@@ -1,13 +1,13 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { RESULT_CONTRIBUTIONS } from "../ContributionsDialog.fixtures";
+import { RESULT_CONTRIBUTIONS } from "../../ContributionsDialog.fixtures";
 import { TopAnswerCard } from "./TopAnswerCard";
 
 const [LEFT, RIGHT, LONG_ANSWER] = RESULT_CONTRIBUTIONS.horizontal.answers;
 const [UP, LONG_THESIS] = RESULT_CONTRIBUTIONS.vertical.answers;
 
 const meta = {
-  title: "Results/NolanChart/ContributionsDialog/TopAnswerCard",
+  title: "Results/NolanChart/ContributionsDialog/TopAnswersGroup/TopAnswerCard",
   component: TopAnswerCard,
   args: { answer: LEFT, axis: "horizontal" },
 } satisfies Meta<typeof TopAnswerCard>;

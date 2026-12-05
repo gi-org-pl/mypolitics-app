@@ -46,14 +46,14 @@ msgid "„{start}” i „{end}”: wyższy wynik po stronie „{leading}”"
 msgstr "„{start}” i „{end}”: wyższy wynik po stronie „{leading}”"
 
 #. placeholder {0}: top.tiedCount
-#: src/components/results/NolanChart/ContributionsDialog/ContributionsDialog.tsx:104
+#: src/components/results/NolanChart/ContributionsDialog/TopAnswersGroup/TopAnswersGroup.tsx:23
 msgid "{0, plural, one {i jeszcze # odpowiedź o tej samej sile} few {i jeszcze # odpowiedzi o tej samej sile} many {i jeszcze # odpowiedzi o tej samej sile} other {i jeszcze # odpowiedzi o tej samej sile}}"
 msgstr "{0, plural, one {i jeszcze # odpowiedź o tej samej sile} few {i jeszcze # odpowiedzi o tej samej sile} many {i jeszcze # odpowiedzi o tej samej sile} other {i jeszcze # odpowiedzi o tej samej sile}}"
 
 #. placeholder {0}: arrow.number
 #. placeholder {1}: arrow.categoryName
 #. placeholder {2}: toMoves(arrow)
-#: src/components/results/NolanChart/ContributionsDialog/ContributionsDialog.tsx:39
+#: src/components/results/NolanChart/ContributionsDialog/utils/useContributionsDescription.ts:18
 msgid "{0}. {1}: {2}."
 msgstr "{0}. {1}: {2}."
 
@@ -61,7 +61,7 @@ msgstr "{0}. {1}: {2}."
 msgid "{count, plural, one {Wybierz # najważniejszy dla Ciebie temat.} few {Wybierz # najważniejsze dla Ciebie tematy.} many {Wybierz # najważniejszych dla Ciebie tematów.} other {Wybierz # najważniejszych dla Ciebie tematów.}}"
 msgstr "{count, plural, one {Wybierz # najważniejszy dla Ciebie temat.} few {Wybierz # najważniejsze dla Ciebie tematy.} many {Wybierz # najważniejszych dla Ciebie tematów.} other {Wybierz # najważniejszych dla Ciebie tematów.}}"
 
-#: src/components/results/NolanChart/ContributionsDialog/TopAnswerCard/TopAnswerCard.tsx:57
+#: src/components/results/NolanChart/ContributionsDialog/TopAnswersGroup/TopAnswerCard/TopAnswerCard.tsx:52
 msgid "{direction} o {amount}"
 msgstr "{direction} o {amount}"
 
@@ -69,7 +69,7 @@ msgstr "{direction} o {amount}"
 msgid "{label} (otwiera się w nowej karcie)"
 msgstr "{label} (otwiera się w nowej karcie)"
 
-#: src/components/results/NolanChart/ContributionsDialog/CategoryStops/CategoryStops.tsx:60
+#: src/components/results/NolanChart/ContributionsDialog/CategoryStops/CategoryStops.tsx:24
 msgid "{minor}: prawie bez wpływu."
 msgstr "{minor}: prawie bez wpływu."
 
@@ -97,7 +97,7 @@ msgstr "{name}: {value}%"
 msgid "{name}: brak wyniku"
 msgstr "{name}: brak wyniku"
 
-#: src/components/results/NolanChart/ContributionsDialog/CategoryStops/CategoryStops.tsx:65
+#: src/components/results/NolanChart/ContributionsDialog/CategoryStops/CategoryStops.tsx:29
 msgid "{none}: nie wpływa na kompas."
 msgstr "{none}: nie wpływa na kompas."
 
@@ -182,7 +182,7 @@ msgstr "+4 000 000 osób"
 msgid "+40K osób"
 msgstr "+40K osób"
 
-#: src/components/results/NolanChart/ContributionsDialog/ContributionsMap/ContributionsMap.tsx:192
+#: src/components/results/NolanChart/ContributionsDialog/ContributionsMap/ContributionsMap.tsx:123
 msgid "×{scale}"
 msgstr "×{scale}"
 
@@ -598,7 +598,7 @@ msgstr "Inne"
 msgid "Inne dokumenty"
 msgstr "Inne dokumenty"
 
-#: src/components/results/NolanChart/ContributionsDialog/ContributionsDialog.tsx:59
+#: src/components/results/NolanChart/ContributionsDialog/ContributionsDialog.tsx:47
 #: src/components/results/NolanChart/NolanChart.tsx:78
 msgid "Jak doszedłeś do wyniku"
 msgstr "Jak doszedłeś do wyniku"
@@ -1061,11 +1061,11 @@ msgstr "Obowiązuje od"
 msgid "Obradujemy przy okrągłym stole"
 msgstr "Obradujemy przy okrągłym stole"
 
-#: src/components/results/NolanChart/ContributionsDialog/ContributionsDialog.tsx:44
+#: src/components/results/NolanChart/ContributionsDialog/utils/useContributionsDescription.ts:23
 msgid "Odpowiedzi prawie nie przesunęły pozycji."
 msgstr "Odpowiedzi prawie nie przesunęły pozycji."
 
-#: src/components/results/NolanChart/ContributionsDialog/ContributionsDialog.tsx:86
+#: src/components/results/NolanChart/ContributionsDialog/ContributionsDialog.tsx:74
 msgid "Odpowiedzi, które przesunęły Cię najbardziej"
 msgstr "Odpowiedzi, które przesunęły Cię najbardziej"
 
@@ -1379,11 +1379,11 @@ msgstr "Pudło!"
 msgid "Pytania"
 msgstr "Pytania"
 
-#: src/components/results/NolanChart/ContributionsDialog/CategoryStops/CategoryStops.tsx:24
+#: src/components/results/NolanChart/ContributionsDialog/CategoryStops/CategoryStop/CategoryStop.tsx:17
 msgid "Pytania {first}-{last} przesunęły Cię {moves}."
 msgstr "Pytania {first}-{last} przesunęły Cię {moves}."
 
-#: src/components/results/NolanChart/ContributionsDialog/CategoryStops/CategoryStops.tsx:23
+#: src/components/results/NolanChart/ContributionsDialog/CategoryStops/CategoryStop/CategoryStop.tsx:16
 msgid "Pytanie {first} przesunęło Cię {moves}."
 msgstr "Pytanie {first} przesunęło Cię {moves}."
 
@@ -1853,22 +1853,22 @@ msgstr "Uzupełnij moduł wyników"
 msgid "Uzupełnij oś"
 msgstr "Uzupełnij oś"
 
-#: src/components/results/NolanChart/ContributionsDialog/TopAnswerCard/TopAnswerCard.tsx:23
+#: src/components/results/NolanChart/ContributionsDialog/TopAnswersGroup/TopAnswerCard/TopAnswerCard.tsx:18
 #: src/components/results/NolanChart/ContributionsDialog/utils/useArrowMoves.ts:23
 msgid "w dół"
 msgstr "w dół"
 
-#: src/components/results/NolanChart/ContributionsDialog/TopAnswerCard/TopAnswerCard.tsx:24
+#: src/components/results/NolanChart/ContributionsDialog/TopAnswersGroup/TopAnswerCard/TopAnswerCard.tsx:19
 #: src/components/results/NolanChart/ContributionsDialog/utils/useArrowMoves.ts:24
 msgid "w górę"
 msgstr "w górę"
 
-#: src/components/results/NolanChart/ContributionsDialog/TopAnswerCard/TopAnswerCard.tsx:20
+#: src/components/results/NolanChart/ContributionsDialog/TopAnswersGroup/TopAnswerCard/TopAnswerCard.tsx:15
 #: src/components/results/NolanChart/ContributionsDialog/utils/useArrowMoves.ts:20
 msgid "w lewo"
 msgstr "w lewo"
 
-#: src/components/results/NolanChart/ContributionsDialog/TopAnswerCard/TopAnswerCard.tsx:21
+#: src/components/results/NolanChart/ContributionsDialog/TopAnswersGroup/TopAnswerCard/TopAnswerCard.tsx:16
 #: src/components/results/NolanChart/ContributionsDialog/utils/useArrowMoves.ts:21
 msgid "w prawo"
 msgstr "w prawo"
@@ -2124,7 +2124,7 @@ msgid "Zamiast o politykę, pokłóćmy się o muzykę!"
 msgstr "Zamiast o politykę, pokłóćmy się o muzykę!"
 
 #: src/components/account/AuthCard/AuthCard.tsx:55
-#: src/components/results/NolanChart/ContributionsDialog/ContributionsDialog.tsx:69
+#: src/components/results/NolanChart/ContributionsDialog/ContributionsDialog.tsx:57
 #: src/components/results/ResultsColumns/ResultsColumn/ResultsModule/ModuleDrawing/ModuleInfoDialog/ModuleInfoDialog.tsx:54
 #: src/components/shared/OrientationPicker/OrientationPicker.tsx:57
 msgid "Zamknij"
