@@ -1,64 +1,89 @@
 import { useLingui } from "@lingui/react/macro";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
-import { getResult } from "@/services/api/client/getResult";
-import type { ComparisonMode } from "@/types/comparison";
+import { ComparisonMode } from "@/types/comparison";
 import { getOfferedOrientations } from "@/utils/comparison/getOfferedOrientations";
+import { toOrientationChoice } from "@/utils/comparison/orientation/toOrientationChoice";
+import { createStoredComparison } from "@/utils/comparison/people/createStoredComparison";
+import { getComparisonStorage } from "@/utils/comparison/people/getComparisonStorage";
+import { readStoredComparison } from "@/utils/comparison/people/readStoredComparison";
+import { writeStoredComparison } from "@/utils/comparison/people/writeStoredComparison";
 
-import { INITIAL_COMPARISON_STATE } from "../ResultsComparison.constants";
 import {
   type ComparisonContext,
   type ComparisonState,
   ComparisonStatus,
   type ComparisonView,
+  type FriendNamer,
   type ResultsComparisonControls,
 } from "../ResultsComparison.types";
-import { chooseComparisonMode } from "./chooseComparisonMode";
-import { chooseComparisonView } from "./chooseComparisonView";
-import { endComparison } from "./endComparison";
-import { enterFriendId } from "./enterFriendId";
-import { pickComparisonOrientation } from "./pickComparisonOrientation";
-import { receiveFriendResult } from "./receiveFriendResult";
+import { chooseComparisonMode } from "./choice/chooseComparisonMode";
+import { chooseComparisonView } from "./choice/chooseComparisonView";
+import { endComparison } from "./choice/endComparison";
+import { enterFriendId } from "./choice/enterFriendId";
+import { getInitialComparisonState } from "./choice/getInitialComparisonState";
+import { pickComparisonOrientation } from "./choice/pickComparisonOrientation";
+import { switchComparisonOrientation } from "./choice/switchComparisonOrientation";
+import { closeFriendEntry } from "./friends/closeFriendEntry";
+import { enterAnotherFriendId } from "./friends/enterAnotherFriendId";
+import { openFriendEntry } from "./friends/openFriendEntry";
+import { removeFriend } from "./friends/removeFriend";
+import { renameFriend } from "./friends/renameFriend";
+import { toDrawnOthers } from "./friends/toDrawnOthers";
+import { useComparisonReads } from "./useComparisonReads";
 
 // The comparison of one result: which state of the spec's table it is in, and
-// what the taker can do. One other side at a time; starting a comparison is
-// only possible once the one before it has ended.
+// what the taker can do. A friend, a group of friends or an orientation;
+// starting a comparison is only possible once the one before it has ended.
 //
-// The state lives here and nowhere else: nothing about the other side is
-// stored or put in the address, so it lasts as long as the open page. The
-// result of a friend is asked for once per identifier entered, and a read
-// that is left - the tab is closed, the screen goes - is cancelled.
+// The friends of a comparison - their results, slots and names - are kept in
+// this browser for the result of the taker, and nowhere else: never in the
+// address. The tab reads them again when it opens, and forgets them when the
+// comparison ends. The results are asked for once per identifier entered,
+// and a read that is left - the tab is closed, the screen goes - is
+// cancelled.
 export const useResultsComparison = ({
   survey,
   result,
   resolved,
 }: ComparisonContext): ResultsComparisonControls => {
   const { t } = useLingui();
-  const [state, setState] = useState<ComparisonState>(INITIAL_COMPARISON_STATE);
+  const [state, setState] = useState<ComparisonState>(() =>
+    getInitialComparisonState(
+      readStoredComparison(getComparisonStorage(), result.id),
+    ),
+  );
   const orientations = useMemo(() => getOfferedOrientations(survey), [survey]);
+  const orientationChoices = useMemo(
+    () =>
+      orientations.map((orientation) =>
+        toOrientationChoice(survey, result.answers, orientation),
+      ),
+    [orientations, survey, result.answers],
+  );
   const context = useMemo(
     () => ({ survey, result, resolved }),
     [survey, result, resolved],
   );
-  const friendName = t`Znajomy`;
-  const requestedId =
-    state.status === ComparisonStatus.Fetching ? state.requestedId : undefined;
+  const nameFriend = useCallback<FriendNamer>(
+    (letter) => (letter ? t`Znajomy ${letter}` : t`Znajomy`),
+    [t],
+  );
+  const stored =
+    state.status === ComparisonStatus.Comparing ? state.stored : undefined;
+  const isRestoring = state.status === ComparisonStatus.Restoring;
+
+  useComparisonReads({ state, setState, context, nameFriend });
 
   useEffect(() => {
-    if (requestedId === undefined) return;
+    if (isRestoring) return;
 
-    const controller = new AbortController();
-
-    getResult(requestedId, { signal: controller.signal }).then((load) => {
-      if (!controller.signal.aborted) {
-        setState((current) =>
-          receiveFriendResult(current, requestedId, load, context, friendName),
-        );
-      }
-    });
-
-    return () => controller.abort();
-  }, [requestedId, context, friendName]);
+    writeStoredComparison(
+      getComparisonStorage(),
+      result.id,
+      stored ?? createStoredComparison(ComparisonMode.Friend),
+    );
+  }, [stored, isRestoring, result.id]);
 
   const chooseMode = useCallback(
     (mode: ComparisonMode) =>
@@ -88,14 +113,56 @@ export const useResultsComparison = ({
     [],
   );
   const end = useCallback(() => setState(endComparison), []);
+  const switchOrientation = useCallback(
+    (orientationId: string) =>
+      setState((current) =>
+        switchComparisonOrientation(
+          current,
+          orientationId,
+          orientations,
+          context,
+        ),
+      ),
+    [orientations, context],
+  );
+  const openEntry = useCallback(() => setState(openFriendEntry), []);
+  const closeEntry = useCallback(() => setState(closeFriendEntry), []);
+  const enterAnotherId = useCallback(
+    (text: string) =>
+      setState((current) => enterAnotherFriendId(current, text, result.id)),
+    [result.id],
+  );
+  const rename = useCallback(
+    (resultId: string, name: string) =>
+      setState((current) =>
+        renameFriend(current, resultId, name, context, nameFriend),
+      ),
+    [context, nameFriend],
+  );
+  const remove = useCallback(
+    (resultId: string) =>
+      setState((current) =>
+        removeFriend(current, resultId, context, nameFriend),
+      ),
+    [context, nameFriend],
+  );
 
   return {
     state,
     orientations,
+    people: toDrawnOthers(state),
+    canAddFriend: openFriendEntry(state) !== state,
+    orientationChoices,
     chooseMode,
     enterFriendId: enterId,
     pickOrientation,
     chooseView,
     end,
+    openFriendEntry: openEntry,
+    closeFriendEntry: closeEntry,
+    enterAnotherFriendId: enterAnotherId,
+    renameFriend: rename,
+    removeFriend: remove,
+    switchOrientation,
   };
 };

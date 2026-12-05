@@ -446,14 +446,14 @@ test.describe("Feature: Results", () => {
         .fill(` ${FRIEND_RESULT_ID} `);
     });
 
-    await test.step("Then they see the agreement bar: the friend, how much the two agree, and the way out", async () => {
+    await test.step("Then they see the summary: the two of them, how much they agree, and the way out", async () => {
       const bar = getAgreementBar(page);
 
       await expect(bar).toBeVisible();
-      await expect(bar).toContainText("Zgodność — Znajomy");
+      await expect(bar).toContainText("Ty i Znajomy");
       // The two chose the same answer of one question of two.
       await expect(
-        bar.getByRole("img", { name: "Znajomy: 50%", exact: true }),
+        bar.getByText("Zgadzacie się w 50%", { exact: true }),
       ).toBeVisible();
       await expect(getButton(page, "Cofnij porównanie")).toBeVisible();
     });
@@ -551,6 +551,82 @@ test.describe("Feature: Results", () => {
     });
   });
 
+  test("Scenario: A user compares their result with two friends, renames one and finds them again after a reload", async ({
+    page,
+  }) => {
+    await mockResultsApi(page);
+
+    const getFriends = () =>
+      getAgreementBar(page).getByRole("list", {
+        name: "Znajomi w porównaniu",
+        exact: true,
+      });
+
+    await test.step("Given a user compares their result with a friend", async () => {
+      await openPage(page, RESULT_PATH);
+      await expectResult(page);
+      await page
+        .getByRole("tab", { name: "Tryb porównania", exact: true })
+        .click();
+      await page
+        .getByRole("textbox", {
+          name: "Identyfikator wyników znajomego",
+          exact: true,
+        })
+        .fill(FRIEND_RESULT_ID);
+      await expect(getAgreementBar(page)).toContainText("Ty i Znajomy");
+    });
+
+    await test.step("When they add a second friend through the place for one more person", async () => {
+      await getButton(page, "Dodaj osobę").click();
+      await page
+        .getByRole("region", { name: "Dodaj znajomego", exact: true })
+        .getByRole("textbox", {
+          name: "Identyfikator wyników znajomego",
+          exact: true,
+        })
+        .fill(LOW_MATCH_RESULT_ID);
+    });
+
+    await test.step("Then the summary has the three of them, and the friends by letter", async () => {
+      await expect(getAgreementBar(page)).toContainText("Ty i 2 osoby");
+      // The taker and the friend agree on 50%, the taker and the second
+      // friend, who chose the same answers, on 100%, the friends on 50%.
+      await expect(
+        getAgreementBar(page).getByText("Zgadzacie się w 67%", { exact: true }),
+      ).toBeVisible();
+      await expect(getFriends().getByRole("listitem")).toHaveText([
+        "Znajomy A",
+        "Znajomy B",
+      ]);
+    });
+
+    await test.step("When they rename the second friend with the keyboard", async () => {
+      await getButton(page, "Zmień nazwę: Znajomy B").click();
+      await page
+        .getByRole("textbox", { name: "Nazwa: Znajomy B", exact: true })
+        .fill("Ola");
+      await page.keyboard.press("Enter");
+      await expect(getButton(page, "Zmień nazwę: Ola")).toBeFocused();
+    });
+
+    await test.step("And they reload the page and open the comparison again", async () => {
+      await page.reload();
+      await expectResult(page);
+      await page
+        .getByRole("tab", { name: "Tryb porównania", exact: true })
+        .click();
+    });
+
+    await test.step("Then the two friends are back, with the name given", async () => {
+      await expect(getFriends().getByRole("listitem")).toHaveText([
+        "Znajomy A",
+        "Ola",
+      ]);
+      await expect(page).toHaveURL(RESULT_PATH);
+    });
+  });
+
   test("Scenario: A user compares their result with an orientation of the quiz", async ({
     page,
   }) => {
@@ -590,29 +666,31 @@ test.describe("Feature: Results", () => {
       await getButton(page, "Narodowy konserwatysta").click();
     });
 
-    await test.step("Then they see the agreement bar with the orientation and the score, and nothing was asked of the API", async () => {
+    await test.step("Then they see the summary with the orientation and the score, and nothing was asked of the API", async () => {
       const bar = getAgreementBar(page);
 
       // Both questions have answers that list the orientation, and the taker
       // chose another answer in each.
+      await expect(bar).toContainText("Ty i Narodowy konserwatysta");
       await expect(
-        bar.getByRole("img", {
-          name: "Narodowy konserwatysta: 0%",
-          exact: true,
-        }),
+        bar.getByText("Zgadzasz się w 0%", { exact: true }),
       ).toBeVisible();
       await expect(getButton(page, "Cofnij porównanie")).toBeVisible();
       expect(api.requests).toHaveLength(2);
     });
 
-    await test.step("And every question of the quiz under the bar, with no choice of view and no module", async () => {
+    await test.step("And, as it answers every question, the modules with the orientation on them, and the questions in their own view", async () => {
+      await expect(
+        page.getByRole("tablist", { name: "Widok porównania" }),
+      ).toBeVisible();
+      await expect(getModule(page, "Ideologie")).toBeVisible();
+      await page
+        .getByRole("tablist", { name: "Widok porównania" })
+        .getByRole("tab", { name: "Pytania", exact: true })
+        .click();
       await expect(getQuestionRows(page)).toHaveText(
         RESULT_QUESTIONS.map(({ text }) => new RegExp(`^${text}`)),
       );
-      await expect(
-        page.getByRole("tablist", { name: "Widok porównania" }),
-      ).toHaveCount(0);
-      await expect(getModule(page, "Ideologie")).toHaveCount(0);
     });
 
     await test.step("When they end the comparison", async () => {
@@ -643,6 +721,13 @@ test.describe("Feature: Results", () => {
         .click();
       await getModeTab(page, "Z orientacją").click();
       await getButton(page, "Pragmatyczny centrysta").click();
+      // An orientation that answers enough of the quiz opens on the results;
+      // the questions are the other view.
+      const views = page.getByRole("tablist", { name: "Widok porównania" });
+
+      if ((await views.count()) > 0) {
+        await views.getByRole("tab", { name: "Pytania", exact: true }).click();
+      }
       await expect(getQuestionRows(page)).toHaveCount(RESULT_QUESTIONS.length);
     });
 

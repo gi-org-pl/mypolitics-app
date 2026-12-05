@@ -1,4 +1,5 @@
 import { CompassMap } from "@/components/shared/CompassMap/CompassMap";
+import type { CompassMapOther } from "@/components/shared/CompassMap/CompassMap.types";
 import type { Orientation } from "@/types/orientation";
 import type { NolanPosition } from "@/types/results";
 
@@ -13,6 +14,7 @@ interface NolanMapProps {
   position: NolanPosition | null;
   otherOrientation?: Orientation;
   otherPosition: NolanPosition | null;
+  others?: CompassMapOther[]; // every other of a group. Given = drawn in place of the single other side
 }
 
 // The map of the result's Nolan chart with the names of its two axes beside
@@ -27,6 +29,7 @@ export const NolanMap = ({
   position,
   otherOrientation,
   otherPosition,
+  others,
 }: NolanMapProps) => (
   <div
     role="img"
@@ -40,6 +43,7 @@ export const NolanMap = ({
           position={position}
           otherOrientation={otherOrientation}
           otherPosition={otherPosition}
+          others={others}
         />
       </div>
       <div className="relative w-8 shrink-0">

@@ -4,7 +4,7 @@ import type { OtherSide } from "@/types/comparison";
 import type { ResultAnswer } from "@/types/results";
 import type { Survey } from "@/types/survey";
 import { toggleItem } from "@/utils/array/toggleItem";
-import { getComparedQuestions } from "@/utils/comparison/getComparedQuestions";
+import { getComparedQuestions } from "@/utils/comparison/answers/getComparedQuestions";
 
 import type { ComparisonQuestionsControls } from "../ComparisonQuestions.types";
 import { filterComparedQuestions } from "./filterComparedQuestions";

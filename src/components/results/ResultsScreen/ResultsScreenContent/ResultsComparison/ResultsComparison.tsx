@@ -1,22 +1,27 @@
+import { ComparisonMode } from "@/types/comparison";
 import { useFocusOnChange } from "@/utils/dom/useFocusOnChange";
-
-import { AgreementBar } from "./AgreementBar/AgreementBar";
 import { ComparisonModeSelector } from "./ComparisonModeSelector/ComparisonModeSelector";
+import { ComparisonSummary } from "./ComparisonSummary/ComparisonSummary";
 import { ComparisonViews } from "./ComparisonViews/ComparisonViews";
+import { FriendEntry } from "./FriendEntry/FriendEntry";
+import { OrientationSwitch } from "./OrientationSwitch/OrientationSwitch";
+
 import {
   ComparisonStatus,
   type ResultsComparisonProps,
 } from "./ResultsComparison.types";
+import { useEntryFocus } from "./utils/useEntryFocus";
 import { useResultsComparison } from "./utils/useResultsComparison";
 
 // The content of the comparison tab: the result of the taker held up against
 // a friend's, or against an orientation of the quiz.
 //
 // While no comparison runs it is the mode selector. While one runs it is the
-// agreement bar - who the other side is, how much the two agree, the way
-// out - and under it the views of that comparison. Which of the two is drawn
-// follows from the state alone, and the state lives in one hook. Nothing
-// about the other side is stored: it lasts as long as the open page.
+// summary - who is compared, how much they agree, the way out - with, while
+// it is open, the entry of one more friend under it, and under them the
+// views of that comparison. Which is drawn follows from the state alone, and
+// the state lives in one hook. The friends of a comparison are kept in this
+// browser only, for this result.
 //
 // When one takes the place of the other, the control that had the focus is
 // gone, so the focus is moved to the new content.
@@ -28,14 +33,26 @@ export const ResultsComparison = ({
   const {
     state,
     orientations,
+    people,
+    canAddFriend,
+    orientationChoices,
     chooseMode,
     enterFriendId,
     pickOrientation,
     chooseView,
     end,
+    openFriendEntry,
+    closeFriendEntry,
+    enterAnotherFriendId,
+    renameFriend,
+    removeFriend,
+    switchOrientation,
   } = useResultsComparison({ survey, result, resolved });
   const isComparing = state.status === ComparisonStatus.Comparing;
   const content = useFocusOnChange<HTMLDivElement>(isComparing);
+  const { summaryRef, entryRef } = useEntryFocus(
+    state.status === ComparisonStatus.Comparing && Boolean(state.entry),
+  );
 
   return (
     <div
@@ -45,11 +62,35 @@ export const ResultsComparison = ({
     >
       {state.status === ComparisonStatus.Comparing ? (
         <>
-          <AgreementBar
-            other={state.other.orientation}
-            score={state.score}
-            onEnd={end}
-          />
+          <div ref={summaryRef} tabIndex={-1} className="outline-none">
+            <ComparisonSummary
+              mode={state.other.mode}
+              others={people}
+              score={state.score}
+              counts={state.counts}
+              onAdd={canAddFriend ? openFriendEntry : undefined}
+              onRename={state.friends.length > 0 ? renameFriend : undefined}
+              onRemove={state.friends.length > 1 ? removeFriend : undefined}
+              onEnd={end}
+            />
+          </div>
+          {state.other.mode === ComparisonMode.Orientation && (
+            <OrientationSwitch
+              choices={orientationChoices}
+              currentId={state.other.orientation.id}
+              onSwitch={switchOrientation}
+              onShowAll={end}
+            />
+          )}
+          {state.entry && (
+            <FriendEntry
+              ref={entryRef}
+              resultId={result.id}
+              entry={state.entry}
+              onFriendIdChange={enterAnotherFriendId}
+              onClose={closeFriendEntry}
+            />
+          )}
           <ComparisonViews
             survey={survey}
             result={result}
@@ -63,6 +104,7 @@ export const ResultsComparison = ({
           state={state}
           resultId={result.id}
           orientations={orientations}
+          choices={orientationChoices}
           orientationLabel={resolved.header?.compareLabel}
           onModeChange={chooseMode}
           onFriendIdChange={enterFriendId}

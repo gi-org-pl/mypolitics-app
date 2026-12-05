@@ -2,13 +2,16 @@ import { useLingui } from "@lingui/react/macro";
 import { useState } from "react";
 
 import { SearchField } from "@/components/results/SearchField/SearchField";
+import { groupByOrientationType } from "@/utils/comparison/orientation/groupByOrientationType";
+import { sortChoicesByScore } from "@/utils/comparison/orientation/sortChoicesByScore";
 import { containsText } from "@/utils/text/containsText";
-
+import { OrientationGroup } from "./OrientationGroup/OrientationGroup";
 import type { OrientationListProps } from "./OrientationList.types";
-import { OrientationListItem } from "./OrientationListItem/OrientationListItem";
 
 // The orientations a taker can compare with, as a list to pick one from, and
-// a search field over it. The search narrows the list by name, ignoring
+// a search field over it. The list is grouped by the types of orientation
+// the quiz uses, in the order it first uses them; with the choices given,
+// each row says the agreement a comparison would give, the closest first. The search narrows the list by name, ignoring
 // letter case; it is kept only while the list is shown. Picking an
 // orientation starts the comparison at once.
 //
@@ -17,11 +20,17 @@ import { OrientationListItem } from "./OrientationListItem/OrientationListItem";
 // always there, so it is read out when it gets its sentence.
 export const OrientationList = ({
   orientations,
+  choices,
   onPick,
 }: OrientationListProps) => {
   const { t } = useLingui();
   const [search, setSearch] = useState("");
-  const listed = orientations.filter(({ name }) => containsText(name, search));
+  const entries = choices
+    ? sortChoicesByScore(choices)
+    : orientations.map((orientation) => ({ orientation }));
+  const listed = entries.filter(({ orientation }) =>
+    containsText(orientation.name, search),
+  );
   const isNothingFound = orientations.length > 0 && listed.length === 0;
 
   return (
@@ -37,13 +46,15 @@ export const OrientationList = ({
       >
         {isNothingFound ? t`Nic nie pasuje do wyszukiwania.` : null}
       </p>
-      <ul className="flex min-w-0 flex-col gap-2 empty:hidden">
-        {listed.map((orientation) => (
-          <li key={orientation.id} className="flex min-w-0">
-            <OrientationListItem orientation={orientation} onPick={onPick} />
-          </li>
-        ))}
-      </ul>
+      {groupByOrientationType(listed).map(({ type, items }) => (
+        <OrientationGroup
+          key={type}
+          type={type}
+          entries={items}
+          isSearching={search.trim() !== ""}
+          onPick={onPick}
+        />
+      ))}
     </div>
   );
 };
