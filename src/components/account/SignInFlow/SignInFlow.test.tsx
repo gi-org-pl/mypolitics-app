@@ -3,6 +3,7 @@ import { I18nProvider } from "@lingui/react";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AuthSessionProvider } from "@/components/shared/AuthSessionProvider/AuthSessionProvider";
+import { PATHS } from "@/constants/paths";
 import {
   createMockAuthClient,
   type MockAuthClientOptions,
@@ -125,6 +126,39 @@ describe("SignInFlow", () => {
         screen.getByRole("button", { name: "Kontynuuj z Google" }),
       ).toBeInTheDocument();
       expect(onCancel).toHaveBeenCalledOnce();
+    });
+  });
+
+  describe("given the documents a person accepts", () => {
+    it("links the providers' view to the pages of the terms and the privacy policy", () => {
+      renderFlow();
+
+      expect(screen.getByRole("link", { name: /Regulamin/ })).toHaveAttribute(
+        "href",
+        PATHS.terms,
+      );
+      expect(
+        screen.getByRole("link", { name: /prywatności/i }),
+      ).toHaveAttribute("href", PATHS.privacy);
+    });
+
+    it("links the last step to the same pages, in a new tab", async () => {
+      renderFlow();
+
+      fireEvent.click(
+        screen.getByRole("button", { name: "Kontynuuj z Google" }),
+      );
+      await screen.findByRole("heading", { name: "Prawie gotowe" });
+
+      const terms = screen.getByRole("link", { name: "Regulamin" });
+      const privacy = screen.getByRole("link", {
+        name: "Politykę prywatności",
+      });
+
+      expect(terms).toHaveAttribute("href", PATHS.terms);
+      expect(terms).toHaveAttribute("target", "_blank");
+      expect(privacy).toHaveAttribute("href", PATHS.privacy);
+      expect(privacy).toHaveAttribute("target", "_blank");
     });
   });
 

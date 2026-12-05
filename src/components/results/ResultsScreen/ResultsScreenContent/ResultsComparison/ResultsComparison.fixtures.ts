@@ -25,8 +25,8 @@ import {
   FriendRefusal,
   type RefusedState,
 } from "./ResultsComparison.types";
-import { toComparingState } from "./utils/toComparingState";
-import { toFriendSide } from "./utils/toFriendSide";
+import { toFriendSide } from "./utils/friend/toFriendSide";
+import { toComparingState } from "./utils/transitions/toComparingState";
 
 // Two sides of a comparison for the stories and the tests of the tab. Nothing
 // here is read from the API, and the people are made up.
