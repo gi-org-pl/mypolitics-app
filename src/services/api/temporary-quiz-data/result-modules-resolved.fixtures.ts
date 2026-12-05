@@ -29,7 +29,9 @@ import {
 // since, for what the lists were made to say when they were set against the
 // result page of the old site: the order and the column of the identity
 // quiz's cards, the explanations of its axes and of its parties, and what a
-// header and an identity card do with a leader below a partial match.
+// header and an identity card do with a leader below a partial match. The
+// contributions of the identity quiz's compass, which its dialog of how the
+// taker got the result shows, were written out by the code of #386.
 //
 // An orientation is written as its identifier: it is the quiz's own, and
 // nothing about it comes from a record. A field with no value is left out.
@@ -428,6 +430,175 @@ const RESOLVED = {
           bottomRightExtreme: "Mieszany",
         },
         colors: {},
+        contributions: {
+          arrows: [
+            {
+              categoryId: "9ccd7638-d271-406b-b412-42bfc2a19d5b",
+              kind: "arrow",
+              number: 1,
+              from: {
+                x: 0,
+                y: 0,
+              },
+              to: {
+                x: -0.074_626_865_671_641_78,
+                y: -0.455_856_184_696_810_55,
+              },
+              firstQuestionNumber: 1,
+              lastQuestionNumber: 43,
+              horizontal: {
+                size: "slightly",
+                towards: "start",
+              },
+              vertical: {
+                size: "clearly",
+                towards: "start",
+              },
+              categoryName: "Światopogląd",
+              color: "var(--gi-category-1)",
+            },
+            {
+              categoryId: "daa39c91-3475-473c-a774-f385d20b85b7",
+              kind: "arrow",
+              number: 2,
+              from: {
+                x: -0.074_626_865_671_641_78,
+                y: -0.455_856_184_696_810_55,
+              },
+              to: {
+                x: -0.074_626_865_671_641_78,
+                y: -0.476_844_458_639_412_16,
+              },
+              firstQuestionNumber: 44,
+              lastQuestionNumber: 63,
+              horizontal: null,
+              vertical: {
+                size: "slightly",
+                towards: "start",
+              },
+              categoryName: "Ustrój",
+              color: "var(--gi-category-2)",
+            },
+            {
+              categoryId: "f9cc62af-260b-46f0-ac55-ad86e818b009",
+              kind: "arrow",
+              number: 3,
+              from: {
+                x: -0.074_626_865_671_641_78,
+                y: -0.476_844_458_639_412_16,
+              },
+              to: {
+                x: -0.776_119_402_985_074_6,
+                y: -0.490_669_343_432_038_9,
+              },
+              firstQuestionNumber: 64,
+              lastQuestionNumber: 81,
+              horizontal: {
+                size: "clearly",
+                towards: "start",
+              },
+              vertical: null,
+              categoryName: "Gospodarka",
+              color: "var(--gi-category-3)",
+            },
+            {
+              categoryId: "d98ab216-df29-4af2-b0f9-ef28d5571d49",
+              kind: "minor",
+              number: null,
+              from: {
+                x: -0.776_119_402_985_074_6,
+                y: -0.490_669_343_432_038_9,
+              },
+              to: {
+                x: -0.776_119_402_985_074_6,
+                y: -0.499_885_933_293_790_05,
+              },
+              firstQuestionNumber: 82,
+              lastQuestionNumber: 92,
+              horizontal: null,
+              vertical: null,
+              categoryName: "Polityka zagraniczna",
+              color: "var(--gi-category-4)",
+            },
+            {
+              categoryId: "a7cafe79-7c59-4d6e-880e-764176e99b9f",
+              kind: "none",
+              number: null,
+              from: {
+                x: -0.776_119_402_985_074_6,
+                y: -0.499_885_933_293_790_05,
+              },
+              to: {
+                x: -0.776_119_402_985_074_6,
+                y: -0.499_885_933_293_790_05,
+              },
+              firstQuestionNumber: 93,
+              lastQuestionNumber: 102,
+              horizontal: null,
+              vertical: null,
+              categoryName: "Ekologia",
+              color: "var(--gi-category-5)",
+            },
+          ],
+          window: {
+            centre: {
+              x: -0.379_104_477_611_940_2,
+              y: -0.249_942_966_646_895_05,
+            },
+            half: 0.620_895_522_388_059_8,
+            scale: 1.610_576_923_076_923,
+          },
+          position: {
+            x: -0.776_119_402_985_074_5,
+            y: -0.499_885_933_293_790_1,
+          },
+          horizontal: {
+            answers: [
+              {
+                questionNumber: 78,
+                thesis: "Pytanie 78",
+                answer: "Odpowiedź 1",
+                move: -0.089_552_238_805_970_14,
+              },
+              {
+                questionNumber: 65,
+                thesis: "Pytanie 65",
+                answer: "Odpowiedź 2",
+                move: -0.059_701_492_537_313_43,
+              },
+              {
+                questionNumber: 66,
+                thesis: "Pytanie 66",
+                answer: "Odpowiedź 1",
+                move: -0.059_701_492_537_313_43,
+              },
+            ],
+            tiedCount: 3,
+          },
+          vertical: {
+            answers: [
+              {
+                questionNumber: 14,
+                thesis: "Pytanie 14",
+                answer: "Odpowiedź 1",
+                move: -0.036_866_359_447_004_61,
+              },
+              {
+                questionNumber: 32,
+                thesis: "Pytanie 32",
+                answer: "Odpowiedź 4",
+                move: -0.036_866_359_447_004_61,
+              },
+              {
+                questionNumber: 35,
+                thesis: "Pytanie 35",
+                answer: "Odpowiedź 1",
+                move: 0.029_702_970_297_029_7,
+              },
+            ],
+            tiedCount: 1,
+          },
+        },
       },
       {
         id: "2c5ba77b-959e-421a-8079-edf2d948a01c", // its parties
