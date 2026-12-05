@@ -266,6 +266,10 @@ msgstr "The address {email} belongs to an account created with {ownerName}. Sign
 msgid "Adres e-mail"
 msgstr "E-mail address"
 
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextLinkForm/RichTextLinkForm.tsx:28
+msgid "Adres linku"
+msgstr "Link address"
+
 #: src/components/account/AccountSetupForm/AccountSetupFormConsents/AccountSetupFormConsents.tsx:58
 msgid "Akceptuję"
 msgstr "I accept"
@@ -503,6 +507,10 @@ msgstr "Facebook"
 msgid "Filozoficzny"
 msgstr "Philosophical"
 
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextToolbar.tsx:25
+msgid "Formatowanie"
+msgstr "Formatting"
+
 #: src/components/consent/ConsentDialog/ConsentDialogFrame/ConsentDialogFrame.tsx:41
 #: src/components/shared/Footer/FooterLeft/FooterLeft.tsx:26
 msgid "Generacja Innowacja"
@@ -721,6 +729,10 @@ msgctxt "checkpoint-position-puzzle-miss"
 msgid "Ktoś inny jest Tobie najbliższy. Kto? Teraz nie powiemy!"
 msgstr "Someone else is closest to you. Who? We are not telling yet!"
 
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextToolbar.tsx:39
+msgid "Kursywa"
+msgstr "Italic"
+
 #: src/components/results/ModuleIllustration/NolanIllustration/NolanIllustration.constants.ts:43
 msgid "Lewa dolna ćwiartka"
 msgstr "Bottom left quadrant"
@@ -749,6 +761,15 @@ msgstr "Counting, but happy about it"
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts:14
 msgid "Liczymy, nie oceniamy"
 msgstr "Counting, not judging"
+
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextLinkForm/RichTextLinkForm.tsx:19
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextToolbar.tsx:48
+msgid "Link"
+msgstr "Link"
+
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextToolbar.tsx:62
+msgid "Lista"
+msgstr "List"
 
 #: src/root.tsx:69
 #: src/root.tsx:72
@@ -1164,6 +1185,10 @@ msgstr "Preview of the myPolitics quiz results"
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts:28
 msgid "Podstawowe"
 msgstr "Primary"
+
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextToolbar.tsx:30
+msgid "Pogrubienie"
+msgstr "Bold"
 
 #: src/components/results/MultiAxisChart/GroupListItem/GroupListItem.tsx:51
 msgid "Pokaż grupę"
@@ -1606,6 +1631,11 @@ msgstr "This quiz has no result view yet"
 msgid "Ten wynik pochodzi z innego quizu."
 msgstr "This result comes from another quiz."
 
+#. placeholder {0}: i18n.number(value, { maximumFractionDigits: 2 })
+#: src/components/editor/CategoryImportance/CategoryImportance.tsx:45
+msgid "Teraz {0}×"
+msgstr "Now {0}×"
+
 #: src/constants/checkpoint.ts:151
 msgctxt "checkpoint-halfway"
 msgid "Teraz już z górki"
@@ -1797,6 +1827,10 @@ msgstr "Preferences"
 msgid "Usuń"
 msgstr "Delete"
 
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextLinkForm/RichTextLinkForm.tsx:45
+msgid "Usuń link"
+msgstr "Remove the link"
+
 #: src/components/editor/ImageDrop/ImageDrop.tsx:63
 msgid "Usuń obraz"
 msgstr "Remove the image"
@@ -1900,6 +1934,10 @@ msgstr "Enter the name we will sign your quizzes with."
 #: src/components/survey/SurveyEmailCapture/SurveyEmailCaptureField/SurveyEmailCaptureField.tsx:56
 msgid "Wpisz pełny adres e-mail, na przykład twoj@mail.com."
 msgstr "Enter a full e-mail address, for example your@mail.com."
+
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextLinkForm/RichTextLinkForm.tsx:34
+msgid "Wpisz pełny adres zaczynający się od https://"
+msgstr "Enter a full address starting with https://"
 
 #: src/constants/quiz-draft.ts:258
 msgid "Wpisz treść odpowiedzi"
@@ -2070,6 +2108,10 @@ msgstr "Close"
 msgid "Zamknij menu nawigacji"
 msgstr "Close navigation menu"
 
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextLinkForm/RichTextLinkForm.tsx:41
+msgid "Zapisz"
+msgstr "Save"
+
 #: src/components/survey/SurveyEmailCapture/SurveyEmailCapture.tsx:38
 msgid "Zapisz swoje wyniki!"
 msgstr "Save your results!"
@@ -2116,6 +2158,10 @@ msgstr "Agreement"
 #: src/components/shared/OrientationSlot/OrientationSlotCompact/OrientationSlotCompact.tsx:24
 msgid "Zmień orientację: {name}"
 msgstr "Change the orientation: {name}"
+
+#: src/components/editor/CategoryImportance/CategoryImportance.tsx:38
+msgid "Znaczenie kategorii"
+msgstr "Category importance"
 
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/utils/hooks/useResultsComparison.ts:44
 msgid "Znajomy"
