@@ -49,6 +49,10 @@ export const COMPARISON_LETTERS: readonly string[] = [
 // never escaped in an address and is not part of an identifier.
 export const COMPARISON_LINK_SEPARATOR = ".";
 
+// How many results handed in from this browser are remembered, the newest
+// first.
+export const OWN_RESULTS_LIMIT = 20;
+
 // The steps of the agreement of a pair, from a clear difference to a clear agreement, in
 // the order of the legend.
 export const AGREEMENT_LEVEL_ORDER: readonly AgreementLevel[] = [
@@ -111,6 +115,10 @@ export const ORIENTATION_TYPE_LABELS: Record<
 // and how many closest others the quick switch of a comparison offers.
 export const ORIENTATION_GROUP_PREVIEW = 4;
 export const ORIENTATION_SWITCH_COUNT = 3;
+
+// The stops of the scale of an agree-or-disagree question, as the question
+// list draws them: strongly agree, agree, disagree, strongly disagree.
+export const SCALE_STOP_COUNT = 4;
 
 // The lowest score of each step of the matrix of pairs, from the clear
 // agreement down. A score is on the first step whose floor it reaches.

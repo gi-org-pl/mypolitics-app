@@ -17,16 +17,22 @@ import { SURVEY_ID } from "../survey/survey.fixture";
 export const RESULT_ID = "3f0c2a52-6f7b-4d53-9a55-0d5f1b9f3c11";
 // The result of a made-up friend who took the same quiz.
 export const FRIEND_RESULT_ID = "5218cde2-beac-4234-a0a7-c72f46e979a8";
+// The result of a third person of a group, who answers against the taker.
+export const SECOND_FRIEND_RESULT_ID = "6b7c8d9e-0f1a-4b2c-9d4e-5f6a7b8c9d0e";
 // The result of a taker whose closest identity stays below a partial match.
 export const LOW_MATCH_RESULT_ID = "8d1f6c0e-2b7a-4c39-9e54-61a0c3d7f2b4";
 export const LOW_MATCH_NOTICE =
   "Twoje poglądy nie są wystarczająco podobne do żadnej tożsamości (mniej niż 50% pewności).";
 export const NO_PARTY_LABEL = "Brak najbliższej partii";
+// An identity that answers one question of two: below the 80% a comparison
+// needs to lay it over the modules.
+export const PARTIAL_IDENTITY_NAME = "Liberalny demokrata";
 // The identities of the quiz: what a result can be compared with.
 export const IDENTITY_NAMES = [
   "Zielony postępowiec",
   "Narodowy konserwatysta",
   "Pragmatyczny centrysta",
+  PARTIAL_IDENTITY_NAME,
 ];
 export const RESULT_QUIZ_NAME = "Quiz Tożsamościowy próbny";
 export const LEADER_NAME = "Zielony postępowiec";
@@ -49,6 +55,7 @@ const IDS = {
   progress: "a1b2c3d4-0008-4e5f-8a9b-0c1d2e3f4a5b",
   tradition: "a1b2c3d4-0009-4e5f-8a9b-0c1d2e3f4a5b",
   centrist: "a1b2c3d4-0010-4e5f-8a9b-0c1d2e3f4a5b",
+  liberal: "a1b2c3d4-0011-4e5f-8a9b-0c1d2e3f4a5b",
 };
 
 const AXIS_IDS = {
@@ -119,7 +126,7 @@ export const RESULT_QUESTIONS = [
     "result-q1",
     CATEGORY_IDS.economy,
     "Państwo powinno inwestować w transport publiczny.",
-    [IDS.green, IDS.intervention],
+    [IDS.green, IDS.intervention, IDS.liberal],
     [IDS.conservative, IDS.market, IDS.centrist],
   ),
   toQuestion(
@@ -165,6 +172,9 @@ export const resultSurveyFixture = {
       "Pragmatyczny centrysta",
       "#7f8c8d",
     ),
+    // An identity no result scores either, which only the first question
+    // lists: it is compared question by question only.
+    toOrientation(IDS.liberal, "IDENTITY", PARTIAL_IDENTITY_NAME, "#e67e22"),
     toOrientation(IDS.greens, "PARTY", "Zieloni", "#249668"),
     toOrientation(IDS.newLeft, "PARTY", "Nowa Lewica", "#a01846"),
     toOrientation(IDS.right, "PARTY", "Prawica", "#1a3a7c"),
@@ -220,7 +230,7 @@ export const resultSurveyFixture = {
       id: "result-header",
       type: "header",
       position: 0,
-      orientationIds: [IDS.green, IDS.conservative, IDS.centrist],
+      orientationIds: [IDS.green, IDS.conservative, IDS.centrist, IDS.liberal],
       values: [
         { key: "lowMatch", value: "named" },
         { key: "label.lowMatch", value: LOW_MATCH_NOTICE },
@@ -335,3 +345,11 @@ export const createFriendResultResponse = () =>
       toScore(IDS.tradition, 8),
     ],
   );
+
+// The result of the third person of a group: another answer than the
+// taker's to both questions.
+export const createSecondFriendResultResponse = () =>
+  createResultResponse(SECOND_FRIEND_RESULT_ID, [
+    { questionId: "result-q1", answerId: "result-q1-a4" },
+    { questionId: "result-q2", answerId: "result-q2-a1" },
+  ]);

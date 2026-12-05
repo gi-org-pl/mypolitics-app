@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 
-import { ComparisonMode } from "@/types/comparison";
+import { ComparisonMode, PersonKind } from "@/types/comparison";
 import { getAgreementScore } from "@/utils/comparison/agreement/getAgreementScore";
+import { createLinkedComparison } from "@/utils/comparison/link/createLinkedComparison";
 import { addComparedPerson } from "@/utils/comparison/people/addComparedPerson";
 import { createStoredComparison } from "@/utils/comparison/people/createStoredComparison";
 import { renameComparedPerson } from "@/utils/comparison/people/renameComparedPerson";
@@ -13,6 +14,7 @@ import {
   moduleTaker,
   nameFriend,
   SECOND_FRIEND_ID,
+  TAKER_ID,
 } from "../../ResultsComparison.fixtures";
 import { ComparisonStatus } from "../../ResultsComparison.types";
 import { toFriendsState } from "./toFriendsState";
@@ -113,6 +115,39 @@ describe("toFriendsState()", () => {
         name: "Znajomy",
         color: EMERALD,
       });
+    });
+  });
+
+  describe("given a link opened by someone who is not in it", () => {
+    const state = toFriendsState(
+      [moduleFriendResult, moduleSecondFriendResult],
+      createLinkedComparison([TAKER_ID, FRIEND_ID, SECOND_FRIEND_ID]),
+      moduleTaker,
+      nameFriend,
+    );
+
+    it("draws the result of the page as the first person of the link", () => {
+      expect(state.taker).toMatchObject({
+        id: TAKER_ID,
+        kind: PersonKind.Friend,
+        name: "Znajomy A",
+      });
+    });
+
+    it("names the others by the letters after it", () => {
+      expect(state.friends.map(({ orientation }) => orientation.name)).toEqual([
+        "Znajomy B",
+        "Znajomy C",
+      ]);
+    });
+  });
+
+  describe("given a comparison of the viewer's own result", () => {
+    it("draws no other person for the result of the page", () => {
+      expect(
+        toFriendsState([moduleFriendResult], one, moduleTaker, nameFriend)
+          .taker,
+      ).toBeUndefined();
     });
   });
 });

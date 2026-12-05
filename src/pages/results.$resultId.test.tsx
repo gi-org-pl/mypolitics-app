@@ -5,6 +5,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { getResult } from "@/services/api/client/getResult";
 import { getSurvey } from "@/services/api/client/getSurvey";
 import { ResultLoadStatus, SurveyLoadStatus } from "@/types/survey";
+import { rememberOwnResult } from "@/utils/comparison/own-results/rememberOwnResult";
+import { getComparisonStorage } from "@/utils/comparison/people/getComparisonStorage";
 import {
   identityQuizResult,
   identityResultQuiz,
@@ -124,6 +126,60 @@ describe("<ResultsPage />", () => {
           name: "Nie znaleźliśmy takiego wyniku",
         }),
       ).toBeInTheDocument();
+    });
+  });
+
+  describe("given the address of a result with a comparison link", () => {
+    beforeEach(() => {
+      getResultMock.mockImplementation(async (id) =>
+        createResultLoad({
+          id,
+          isCalculated: true,
+          surveyId: identityResultQuiz.id,
+          ...identityQuizResult,
+        }),
+      );
+    });
+
+    afterEach(() => {
+      localStorage.clear();
+    });
+
+    it("opens the comparison tab, and keeps the link in the address of someone who is not in it", async () => {
+      const router = renderPage(
+        `/results/${RESULT_ID}?porownaj=${RESULT_ID}.${OTHER_RESULT_ID}`,
+      );
+
+      expect(
+        await screen.findByRole("tab", { name: "Tryb porównania" }),
+      ).toHaveAttribute("aria-selected", "true");
+      await screen.findByRole("region", { name: "Zgodność" });
+      expect(router.state.location.search).toBe(
+        `?porownaj=${RESULT_ID}.${OTHER_RESULT_ID}`,
+      );
+    });
+
+    it("lets the link go once it joined the comparison of a result of this browser", async () => {
+      rememberOwnResult(getComparisonStorage(), {
+        surveyId: identityResultQuiz.id,
+        resultId: RESULT_ID,
+      });
+
+      const router = renderPage(
+        `/results/${RESULT_ID}?porownaj=${RESULT_ID}.${OTHER_RESULT_ID}`,
+      );
+
+      await waitFor(() => expect(router.state.location.search).toBe(""));
+      expect(router.state.location.pathname).toBe(`/results/${RESULT_ID}`);
+      expect(router.state.historyAction).toBe("REPLACE");
+    });
+
+    it("ignores a link that cannot be read", async () => {
+      renderPage(`/results/${RESULT_ID}?porownaj=wyniki`);
+
+      expect(
+        await screen.findByRole("tab", { name: "Twoje wyniki" }),
+      ).toHaveAttribute("aria-selected", "true");
     });
   });
 

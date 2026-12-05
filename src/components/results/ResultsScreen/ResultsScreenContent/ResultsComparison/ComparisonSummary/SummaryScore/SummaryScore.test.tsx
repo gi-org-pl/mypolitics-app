@@ -58,4 +58,19 @@ describe("<SummaryScore />", () => {
       expect(screen.getByText("Zgadzacie się w 0%")).toBeVisible();
     });
   });
+
+  describe("given people the viewer is not one of", () => {
+    it("speaks of them", () => {
+      renderWithI18n(
+        <SummaryScore
+          mode={ComparisonMode.Friend}
+          score={62}
+          counts={{ answered: 5, total: 5 }}
+          isViewerIn={false}
+        />,
+      );
+
+      expect(screen.getByText("Zgadzają się w 62%")).toBeVisible();
+    });
+  });
 });

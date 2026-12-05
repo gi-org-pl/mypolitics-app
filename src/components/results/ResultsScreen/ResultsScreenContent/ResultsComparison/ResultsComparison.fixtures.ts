@@ -3,6 +3,7 @@ import type { Orientation } from "@/types/orientation";
 import type { QuizResult } from "@/types/results";
 import type { Survey, SurveyResult } from "@/types/survey";
 import { getOfferedOrientations } from "@/utils/comparison/getOfferedOrientations";
+import { createLinkedComparison } from "@/utils/comparison/link/createLinkedComparison";
 import { addComparedPerson } from "@/utils/comparison/people/addComparedPerson";
 import { createStoredComparison } from "@/utils/comparison/people/createStoredComparison";
 import {
@@ -93,6 +94,15 @@ export const friendComparison: ComparingState = toFriendsState(
 export const groupComparison: ComparingState = toFriendsState(
   [moduleFriendResult, moduleSecondFriendResult],
   toStored([FRIEND_ID, SECOND_FRIEND_ID]),
+  moduleTaker,
+  nameFriend,
+);
+
+// A link of the taker and both friends opened by someone who is not in it:
+// the result of the page goes by the letter A, the friends by B and C.
+export const linkedComparison: ComparingState = toFriendsState(
+  [moduleFriendResult, moduleSecondFriendResult],
+  createLinkedComparison([TAKER_ID, FRIEND_ID, SECOND_FRIEND_ID]),
   moduleTaker,
   nameFriend,
 );
