@@ -1,6 +1,6 @@
 import type { AvatarPreset } from "@/types/avatar";
 
-// The starting points of "M" and "K": neutral faces of the same proportions
+// The two starting points, male and female: neutral faces of the same proportions
 // and expression, in a green tee. Choosing one applies its parts and colours.
 export const AVATAR_PRESETS: Readonly<
   Record<
