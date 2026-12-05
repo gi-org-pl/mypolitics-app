@@ -1,0 +1,44 @@
+import { APP_ORIENTATION_TYPES } from "@/constants/quiz-draft";
+import type { OrientationForms, QuizOrientation } from "@/types/orientation";
+import type { OrientationDraft } from "@/types/quiz-draft";
+
+import { readSetting } from "./readSetting";
+import { readText } from "./readText";
+
+const toForms = (
+  masculine?: string,
+  feminine?: string,
+): OrientationForms | undefined =>
+  masculine || feminine ? { masculine, feminine } : undefined;
+
+// An orientation of the draft as the app's orientation, in one language.
+export const toAppOrientation = (
+  orientation: OrientationDraft,
+  lang: string,
+  defaultLang: string,
+): QuizOrientation => {
+  const text = (key: string) =>
+    readText(orientation.copies, key, lang, defaultLang);
+  const setting = (key: string) =>
+    readSetting<string>(orientation.config, key, "string");
+  const flag = (key: string) =>
+    readSetting<boolean>(orientation.config, key, "boolean");
+
+  return {
+    id: orientation.id,
+    type: APP_ORIENTATION_TYPES[orientation.kind] ?? "other",
+    name: text("name"),
+    nameForms: toForms(text("name.m"), text("name.f")),
+    imageUrl: setting("image"),
+    imageUrlForms: toForms(setting("image.m"), setting("image.f")),
+    color: setting("color"),
+    description: text("description"),
+    fullDescription: text("fullDescription"),
+    slogan: text("slogan"),
+    websiteUrl: setting("website"),
+    isOfficial: flag("official") ?? false,
+    isHidden: flag("hidden") ?? false,
+    explanation: text("explanation"),
+    linkedOrientationIds: orientation.linkedOrientationIds,
+  };
+};
