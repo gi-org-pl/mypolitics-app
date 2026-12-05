@@ -3,13 +3,15 @@ import { useLingui } from "@lingui/react/macro";
 import type { AnswerScaleProps } from "./AnswerScale.types";
 import { ScaleChip } from "./ScaleChip/ScaleChip";
 import { ScaleStops } from "./ScaleStops/ScaleStops";
+import { isOnScale } from "./utils/isOnScale";
 import { toScaleDrawing } from "./utils/toScaleDrawing";
 
 // Everyone's answers to a question, without opening its row: on the four
 // stops of the scale of an agree-or-disagree question - each person's icon
 // above their answer, the gap to the nearest other answer in red, a band
 // over an orientation's several answers - and as chips for any other
-// question, one chip per answer with the icons of who chose it. A screen
+// question - or one where someone chose an answer that is not a stop of the
+// scale - one chip per answer with the icons of who chose it. A screen
 // reader hears each person's answer in words instead.
 export const AnswerScale = ({
   question,
@@ -35,7 +37,7 @@ export const AnswerScale = ({
         ))}
       </p>
       <div aria-hidden="true" data-testid="answer-scale">
-        {question.answerType === "agree-or-disagree" ? (
+        {isOnScale(question, answers) ? (
           <ScaleStops
             drawing={toScaleDrawing(question, answers)}
             people={people}
