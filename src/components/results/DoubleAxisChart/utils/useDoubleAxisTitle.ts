@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
 
-import type { OrientationChipProps } from "@/components/results/OrientationChip/OrientationChip.types";
+import type { OrientationChipProps } from "@/components/shared/OrientationChip/OrientationChip.types";
 import type { ResultEntry } from "@/types/results";
 import { getAxisLead } from "@/utils/results/getAxisLead";
 import { hasOrientationTitle } from "@/utils/results/hasOrientationTitle";
