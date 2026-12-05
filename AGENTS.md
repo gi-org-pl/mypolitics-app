@@ -398,7 +398,7 @@ assumptions about the frame it was drawn in.
 
 - **Biome** (Rust-based) replaces ESLint + Prettier. Base ruleset + **Unicorn** overrides.
 - Lint runs on every commit and in CI.
-- CI pipeline jobs (build, lint, test) must all pass before merge. E2E is not one of them: the
+- CI pipeline jobs (build, lint, typecheck, test) must all pass before merge. E2E is not one of them: the
   author runs it locally, and the full suite runs once a day on `main` (§4.6).
 
 ### 4.6 Testing
@@ -471,7 +471,7 @@ assumptions about the frame it was drawn in.
 - [ ] State escalation to Zustand justified in PR description (if applicable)
 - [ ] All user-visible strings wrapped in Lingui macros (`<Trans>`, `t`, `msg`) — no hardcoded literals
 - [ ] `yarn i18n:extract` run after adding/changing strings; `.po` files committed
-- [ ] CI green: build, lint, test — or, where CI did not run on the PR, local results listed in the PR (e2e never runs on a PR, §4.6)
+- [ ] CI green: build, lint, typecheck, test — or, where CI did not run on the PR, local results listed in the PR (e2e never runs on a PR, §4.6)
 - [ ] PR description lists decisions and deviations from the ticket/spec; only files belonging to the task are committed
 ```
 
@@ -561,11 +561,11 @@ assumptions about the frame it was drawn in.
     reason (including "the ticket named a path outside the §2 layout").
   - **Verification** — the commands you ran and their results (tests passed, coverage of changed
     files), and the viewport widths you checked.
-- CI is only set up for PRs that target `main` or `develop`. A stacked PR (targeting another
-  feature branch) may get no checks at all, so before opening it run `yarn lint`,
-  `yarn test:coverage` and `yarn build` locally and state the results in the PR. E2E is local for
-  every PR, stacked or not (§4.6). Look at the PR's checks afterwards and
-  never describe a PR as "CI green" when CI did not run on it.
+- CI (`.github/workflows/build-frontend.yml`: lint, typecheck, unit tests with coverage, build)
+  runs on every PR, whatever its base branch, so a stacked PR gets the same checks as one into
+  `main`. `yarn typecheck` is the same type check locally. E2E is local for every PR, stacked or
+  not (§4.6). Look at the PR's checks afterwards and never describe a PR as "CI green" when CI did
+  not run on it or did not finish.
 - Every PR from a branch of this repository that is ready for review, stacked or not, gets the AI
   pre-check (`.github/workflows/frontend-pre-check.yml`; process in gi-org-pl/frontend-workflows
   `docs/pre-check/PROCESS.md`). It checks the PR against this file as it is on the base branch.
