@@ -1,7 +1,7 @@
+import { FADE_IN_CLASS_NAME } from "@/constants/motion";
 import type { RankedComparison } from "@/types/results";
 import { withKeys } from "@/utils/array/withKeys";
 import { getComparisonEntry } from "@/utils/results/getComparisonEntry";
-
 import { RankedRow } from "../../RankedRow/RankedRow";
 import type { RankedEntry } from "../../RankedRow/RankedRow.types";
 import { getEntryId } from "./utils/getEntryId";
@@ -22,7 +22,7 @@ export const HorizontalBarChartRows = ({
   const isRanked = hasBars(ranking, comparison);
 
   return withKeys(ranking, getEntryId).map(({ item, key }) => (
-    <li key={key}>
+    <li key={key} className={FADE_IN_CLASS_NAME}>
       <RankedRow
         entry={item}
         comparison={getComparisonEntry(comparison, item.orientation?.id)}

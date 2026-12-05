@@ -1,4 +1,7 @@
 import { useState } from "react";
+
+import { RESULTS_SHEET_CLASS_NAME } from "@/constants/results";
+
 import { ResultsColumns } from "../../ResultsColumns/ResultsColumns";
 import { ResultsHeader } from "../../ResultsHeader/ResultsHeader";
 import type { ResultsTab } from "../../ResultsHeader/ResultsHeader.types";
@@ -28,7 +31,7 @@ export const ResultsScreenContent = ({
   const hasTabs = resolved.header !== undefined;
 
   return (
-    <div className="@container relative w-full min-w-0 overflow-hidden rounded-4xl bg-white after:pointer-events-none after:absolute after:inset-0 after:rounded-4xl after:border after:border-gi-dark-ash after:content-['']">
+    <div className={RESULTS_SHEET_CLASS_NAME}>
       {resolved.header && (
         <ResultsHeader
           {...resolved.header}

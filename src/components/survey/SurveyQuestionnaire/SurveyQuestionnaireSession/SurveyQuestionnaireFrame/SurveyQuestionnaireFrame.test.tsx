@@ -279,6 +279,21 @@ describe("<SurveyQuestionnaireFrame />", () => {
       expect(fireEvent.keyDown(content, { key: "Enter" })).toBe(false);
     });
 
+    it("lets no selection start on the page while it lasts", () => {
+      const { rerenderFrame } = renderFrame({ isLocked: true });
+      const startSelection = () =>
+        fireEvent(
+          document.body,
+          new Event("selectstart", { bubbles: true, cancelable: true }),
+        );
+
+      expect(startSelection()).toBe(false);
+
+      rerenderFrame({ isLocked: false });
+
+      expect(startSelection()).toBe(true);
+    });
+
     it("takes no pointer, and draws nothing disabled", () => {
       const { container } = renderFrame({ isLocked: true });
 

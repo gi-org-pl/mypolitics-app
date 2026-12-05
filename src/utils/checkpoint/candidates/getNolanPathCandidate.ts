@@ -10,6 +10,7 @@ import type {
 } from "@/types/checkpoint";
 
 import { getShownCards } from "@/utils/checkpoint/record/getShownCards";
+import { isNolanRouteVisible } from "./isNolanRouteVisible";
 
 // The Nolan path card: the quiz has a compass, the taker's trail visited at
 // least 2 quadrants, and 10 questions are done. It has two versions and each
@@ -19,7 +20,9 @@ import { getShownCards } from "@/utils/checkpoint/record/getShownCards";
 // what came since: from the point the partial card ended on, which the record
 // holds as the last point of that card's trail. When the taker stepped back
 // behind that point it is no longer on the trail, and the whole trail is
-// drawn.
+// drawn. Either version waits while the part it would draw stays within the
+// minimum reach of the current position: such a route is hidden under the
+// dot, and the card is offered again once it has grown.
 export const getNolanPathCandidate = ({
   state,
   record,
@@ -48,13 +51,16 @@ export const getNolanPathCandidate = ({
     ({ x, y, done }) =>
       x === lastDrawn?.x && y === lastDrawn?.y && done === lastDrawn?.done,
   );
+  const trail = compass.trail.slice(Math.max(resumeAt, 0));
+
+  if (!isNolanRouteVisible(trail)) return undefined;
 
   return {
     type: "nolan-path",
     boundary: progress.done,
     variant: isFull ? "full" : "partial",
     count: count as NolanPathCheckpointCard["count"],
-    trail: compass.trail.slice(Math.max(resumeAt, 0)),
+    trail,
     isSecondPath: partialCard !== undefined,
   };
 };

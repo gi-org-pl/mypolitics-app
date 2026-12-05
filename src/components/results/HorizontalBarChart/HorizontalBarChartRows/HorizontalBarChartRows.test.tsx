@@ -1,8 +1,8 @@
 import { screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { FADE_IN_CLASS_NAME } from "@/constants/motion";
 import { createOrientation } from "@/utils/vitest/createOrientation";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
-
 import type { RankedEntry } from "../../RankedRow/RankedRow.types";
 import { HorizontalBarChartRows } from "./HorizontalBarChartRows";
 
@@ -113,6 +113,20 @@ describe("<HorizontalBarChartRows />", () => {
       );
 
       expect(screen.queryByRole("listitem")).not.toBeInTheDocument();
+    });
+  });
+
+  describe("when rows are added to the list", () => {
+    it("fades every row in as it appears", () => {
+      renderWithI18n(
+        <ol>
+          <HorizontalBarChartRows ranking={RANKING} />
+        </ol>,
+      );
+
+      for (const item of screen.getAllByRole("listitem")) {
+        expect(item).toHaveClass(...FADE_IN_CLASS_NAME.split(" "));
+      }
     });
   });
 });

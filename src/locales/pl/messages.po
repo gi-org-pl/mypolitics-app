@@ -13,7 +13,7 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/constants/checkpoint.ts:558
+#: src/constants/checkpoint.ts:566
 msgctxt "checkpoint-position-puzzle-miss"
 msgid "Najbliżej Ciebie jest inna postać. Która? To się okaże w wynikach."
 msgstr "Najbliżej Ciebie jest inna postać. Która? To się okaże w wynikach."
@@ -24,7 +24,7 @@ msgctxt "survey question: explanation preview ellipsis"
 msgid "..."
 msgstr "..."
 
-#: src/constants/checkpoint.ts:202
+#: src/constants/checkpoint.ts:210
 msgctxt "checkpoint-axis-closeness-double"
 msgid "„{leading}” czy „{other}”? Na tym etapie quizu bliżej Ci do pierwszej z tych stron."
 msgstr "„{leading}” czy „{other}”? Na tym etapie quizu bliżej Ci do pierwszej z tych stron."
@@ -65,11 +65,11 @@ msgstr "{name}: {percent}%"
 msgid "{name}: {quadrant}"
 msgstr "{name}: {quadrant}"
 
-#: src/components/shared/UniversalAxis/UniversalAxis.tsx:165
+#: src/components/shared/UniversalAxis/UniversalAxis.tsx:173
 msgid "{name}: {value}%"
 msgstr "{name}: {value}%"
 
-#: src/components/shared/UniversalAxis/UniversalAxis.tsx:165
+#: src/components/shared/UniversalAxis/UniversalAxis.tsx:173
 msgid "{name}: brak wyniku"
 msgstr "{name}: brak wyniku"
 
@@ -77,7 +77,7 @@ msgstr "{name}: brak wyniku"
 msgid "{percent}%"
 msgstr "{percent}%"
 
-#: src/constants/checkpoint.ts:515
+#: src/constants/checkpoint.ts:523
 msgctxt "checkpoint-position-puzzle-hit"
 msgid "{position} jest do Ciebie bardzo blisko na tym etapie quizu."
 msgstr "{position} jest do Ciebie bardzo blisko na tym etapie quizu."
@@ -240,12 +240,12 @@ msgstr "9 min"
 msgid "90 min"
 msgstr "90 min"
 
-#: src/constants/checkpoint.ts:444
+#: src/constants/checkpoint.ts:452
 msgctxt "checkpoint-axis-puzzle-miss"
 msgid "A to ciekawe!"
 msgstr "A to ciekawe!"
 
-#: src/constants/checkpoint.ts:222
+#: src/constants/checkpoint.ts:230
 msgctxt "checkpoint-new-trait"
 msgid "A to niespodzianka!"
 msgstr "A to niespodzianka!"
@@ -270,7 +270,7 @@ msgstr "Algorytm jest jawny"
 msgid "Anuluj"
 msgstr "Anuluj"
 
-#: src/constants/checkpoint.ts:431
+#: src/constants/checkpoint.ts:439
 msgctxt "checkpoint-axis-puzzle-hit"
 msgid "Bez pudła"
 msgstr "Bez pudła"
@@ -295,15 +295,15 @@ msgstr "Brak pytań do pokazania."
 
 #: src/components/results/HorizontalBarChart/HorizontalBarChartCategories/HorizontalBarChartCategoryHeading/HorizontalBarChartCategoryHeading.tsx:28
 #: src/components/results/NolanChart/utils/useNolanTitle.ts:17
-#: src/components/shared/UniversalAxis/UniversalAxis.tsx:182
+#: src/components/shared/UniversalAxis/UniversalAxis.tsx:190
 msgid "Brak wyniku"
 msgstr "Brak wyniku"
 
-#: src/components/results/Traits/Traits.tsx:39
+#: src/components/results/Traits/Traits.tsx:43
 msgid "Brak zdobytych cech"
 msgstr "Brak zdobytych cech"
 
-#: src/constants/checkpoint.ts:246
+#: src/constants/checkpoint.ts:254
 msgctxt "checkpoint-new-trait"
 msgid "Cecha „{trait}” jest od teraz Twoja. Dobrze to czy źle? Ocena należy do Ciebie."
 msgstr "Cecha „{trait}” jest od teraz Twoja. Dobrze to czy źle? Ocena należy do Ciebie."
@@ -316,7 +316,7 @@ msgstr "Cechy: zdobyte świecą w swoim kolorze, pozostałe zostają szare."
 msgid "Checkpoint"
 msgstr "Checkpoint"
 
-#: src/constants/checkpoint.ts:255
+#: src/constants/checkpoint.ts:263
 msgctxt "checkpoint-nolan-path-partial"
 msgid "Co ja tu robię?"
 msgstr "Co ja tu robię?"
@@ -329,7 +329,7 @@ msgstr "Cofnij porównanie"
 msgid "Coś poszło nie tak"
 msgstr "Coś poszło nie tak"
 
-#: src/constants/checkpoint.ts:498
+#: src/constants/checkpoint.ts:506
 msgctxt "checkpoint-position-puzzle-ask"
 msgid "Czas na typowanie"
 msgstr "Czas na typowanie"
@@ -342,7 +342,7 @@ msgstr "Czekamy na {inflectedName}…"
 msgid "Czekamy na {ownerName}…"
 msgstr "Czekamy na {ownerName}…"
 
-#: src/constants/checkpoint.ts:314
+#: src/constants/checkpoint.ts:322
 msgctxt "checkpoint-nolan-path-full"
 msgid "Cztery ćwiartki kompasu zaliczone, a quiz jeszcze trwa."
 msgstr "Cztery ćwiartki kompasu zaliczone, a quiz jeszcze trwa."
@@ -383,27 +383,27 @@ msgstr "Dbamy o Twoją prywatność. Dane z konta X (w tym adres e-mail) nigdy n
 msgid "Debaty"
 msgstr "Debaty"
 
-#: src/constants/checkpoint.ts:383
+#: src/constants/checkpoint.ts:391
 msgctxt "checkpoint-axis-puzzle-ask"
 msgid "Do czego jest Tobie bliżej? Zgadnij teraz!"
 msgstr "Do czego jest Tobie bliżej? Zgadnij teraz!"
 
-#: src/constants/checkpoint.ts:480
+#: src/constants/checkpoint.ts:488
 msgctxt "checkpoint-position-puzzle-ask"
 msgid "Do jednej z opcji jest Tobie bardzo blisko, zgadnij do której!"
 msgstr "Do jednej z opcji jest Tobie bardzo blisko, zgadnij do której!"
 
-#: src/constants/checkpoint.ts:147
+#: src/constants/checkpoint.ts:155
 msgctxt "checkpoint-halfway"
 msgid "Do końca quizu zostało ok. {minutes} min."
 msgstr "Do końca quizu zostało ok. {minutes} min."
 
-#: src/constants/checkpoint.ts:236
+#: src/constants/checkpoint.ts:244
 msgctxt "checkpoint-new-trait"
 msgid "Do Twojego profilu trafia cecha „{trait}”. Co Ty na to?"
 msgstr "Do Twojego profilu trafia cecha „{trait}”. Co Ty na to?"
 
-#: src/constants/checkpoint.ts:531
+#: src/constants/checkpoint.ts:539
 msgctxt "checkpoint-position-puzzle-hit"
 msgid "Dobre oko"
 msgstr "Dobre oko"
@@ -412,7 +412,7 @@ msgstr "Dobre oko"
 msgid "Dołącz na Discord Fundacji Generacja Innowacja"
 msgstr "Dołącz na Discord Fundacji Generacja Innowacja"
 
-#: src/constants/checkpoint.ts:300
+#: src/constants/checkpoint.ts:308
 msgctxt "checkpoint-nolan-path-full"
 msgid "Dookoła kompasu"
 msgstr "Dookoła kompasu"
@@ -468,11 +468,11 @@ msgid "Ilustracja misia — błąd 404"
 msgstr "Ilustracja misia — błąd 404"
 
 #: src/components/results/ResultsColumns/ResultsColumn/ResultsModule/ModuleDrawing/ModuleInfoDialog/ModuleInfoDialog.tsx:42
-#: src/components/shared/ModuleWrapper/ModuleWrapper.tsx:59
+#: src/components/shared/ModuleWrapper/ModuleWrapper.tsx:66
 msgid "Informacje"
 msgstr "Informacje"
 
-#: src/components/shared/ModuleWrapper/ModuleWrapper.tsx:59
+#: src/components/shared/ModuleWrapper/ModuleWrapper.tsx:66
 msgid "Informacje: {name}"
 msgstr "Informacje: {name}"
 
@@ -480,22 +480,22 @@ msgstr "Informacje: {name}"
 msgid "Inna"
 msgstr "Inna"
 
-#: src/constants/checkpoint.ts:213
+#: src/constants/checkpoint.ts:221
 msgctxt "checkpoint-axis-closeness-double"
 msgid "Jak dotąd strona „{leading}” wyprzedza u Ciebie stronę „{other}”."
 msgstr "Jak dotąd strona „{leading}” wyprzedza u Ciebie stronę „{other}”."
 
-#: src/constants/checkpoint.ts:425
+#: src/constants/checkpoint.ts:433
 msgctxt "checkpoint-axis-puzzle-hit"
 msgid "Jak dotąd wygrywa u Ciebie strona „{leading}”."
 msgstr "Jak dotąd wygrywa u Ciebie strona „{leading}”."
 
-#: src/constants/checkpoint.ts:379
+#: src/constants/checkpoint.ts:387
 msgctxt "checkpoint-axis-puzzle-ask"
 msgid "Jak myślisz?"
 msgstr "Jak myślisz?"
 
-#: src/constants/checkpoint.ts:476
+#: src/constants/checkpoint.ts:484
 msgctxt "checkpoint-position-puzzle-ask"
 msgid "Jak myślisz?"
 msgstr "Jak myślisz?"
@@ -508,32 +508,32 @@ msgstr "Jaka filozofia Cię reprezentuje?"
 msgid "Jakie miałbyś poglądy tysiące lat temu?"
 msgstr "Jakie miałbyś poglądy tysiące lat temu?"
 
-#: src/constants/checkpoint.ts:491
+#: src/constants/checkpoint.ts:499
 msgctxt "checkpoint-position-puzzle-ask"
 msgid "Jedna z tych postaci jest teraz najbliżej Twoich odpowiedzi. Która?"
 msgstr "Jedna z tych postaci jest teraz najbliżej Twoich odpowiedzi. Która?"
 
-#: src/constants/checkpoint.ts:175
+#: src/constants/checkpoint.ts:183
 msgctxt "checkpoint-axis-closeness-single"
 msgid "Jedno jest jasne"
 msgstr "Jedno jest jasne"
 
-#: src/constants/checkpoint.ts:521
+#: src/constants/checkpoint.ts:529
 msgctxt "checkpoint-position-puzzle-hit"
 msgid "Jest!"
 msgstr "Jest!"
 
-#: src/constants/checkpoint.ts:125
+#: src/constants/checkpoint.ts:133
 msgctxt "checkpoint-halfway"
 msgid "Jesteś na półmetku"
 msgstr "Jesteś na półmetku"
 
-#: src/constants/checkpoint.ts:367
+#: src/constants/checkpoint.ts:375
 msgctxt "checkpoint-stats-against"
 msgid "Jesteś w małej grupie"
 msgstr "Jesteś w małej grupie"
 
-#: src/constants/checkpoint.ts:337
+#: src/constants/checkpoint.ts:345
 msgctxt "checkpoint-stats-for"
 msgid "Jesteś w małej grupie"
 msgstr "Jesteś w małej grupie"
@@ -570,7 +570,7 @@ msgstr "Kompas: trasa przeszła przez {count} z 4 ćwiartek. Twoja pozycja jest 
 msgid "Kompas: trasa przeszła przez {count} z 4 ćwiartek. Twoja pozycja jest teraz w podświetlonej ćwiartce."
 msgstr "Kompas: trasa przeszła przez {count} z 4 ćwiartek. Twoja pozycja jest teraz w podświetlonej ćwiartce."
 
-#: src/constants/checkpoint.ts:310
+#: src/constants/checkpoint.ts:318
 msgctxt "checkpoint-nolan-path-full"
 msgid "Komplet!"
 msgstr "Komplet!"
@@ -599,12 +599,12 @@ msgstr "Kontynuuj z X"
 msgid "Kraje starożytne"
 msgstr "Kraje starożytne"
 
-#: src/constants/checkpoint.ts:393
+#: src/constants/checkpoint.ts:401
 msgctxt "checkpoint-axis-puzzle-ask"
 msgid "Która strona tej osi jest Ci bliższa? Wybierz jedną!"
 msgstr "Która strona tej osi jest Ci bliższa? Wybierz jedną!"
 
-#: src/constants/checkpoint.ts:548
+#: src/constants/checkpoint.ts:556
 msgctxt "checkpoint-position-puzzle-miss"
 msgid "Ktoś inny jest Tobie najbliższy. Kto? Teraz nie powiemy!"
 msgstr "Ktoś inny jest Tobie najbliższy. Kto? Teraz nie powiemy!"
@@ -642,7 +642,7 @@ msgstr "Logo myPolitics"
 msgid "Logowanie przerwane"
 msgstr "Logowanie przerwane"
 
-#: src/constants/checkpoint.ts:389
+#: src/constants/checkpoint.ts:397
 msgctxt "checkpoint-axis-puzzle-ask"
 msgid "Mała zagadka"
 msgstr "Mała zagadka"
@@ -651,12 +651,12 @@ msgstr "Mała zagadka"
 msgid "Mam ukończone 16 lat."
 msgstr "Mam ukończone 16 lat."
 
-#: src/constants/checkpoint.ts:270
+#: src/constants/checkpoint.ts:278
 msgctxt "checkpoint-nolan-path-partial"
 msgid "Masz już za sobą {count} ćwiartki kompasu, a quiz jeszcze trwa."
 msgstr "Masz już za sobą {count} ćwiartki kompasu, a quiz jeszcze trwa."
 
-#: src/constants/checkpoint.ts:226
+#: src/constants/checkpoint.ts:234
 msgctxt "checkpoint-new-trait"
 msgid "Masz nową cechę: „{trait}”... to dobrze, niedobrze?"
 msgstr "Masz nową cechę: „{trait}”... to dobrze, niedobrze?"
@@ -698,22 +698,22 @@ msgstr "My tym błędem otwieramy oczy niedowiarkom! Mówimy: to jest nasz błą
 msgid "myPolitics"
 msgstr "myPolitics"
 
-#: src/constants/checkpoint.ts:169
+#: src/constants/checkpoint.ts:177
 msgctxt "checkpoint-axis-closeness-single"
 msgid "Na skali „{orientation}” wypadasz wysoko."
 msgstr "Na skali „{orientation}” wypadasz wysoko."
 
-#: src/constants/checkpoint.ts:415
+#: src/constants/checkpoint.ts:423
 msgctxt "checkpoint-axis-puzzle-hit"
 msgid "Na tym etapie quizu bliżej Ci do strony „{leading}”."
 msgstr "Na tym etapie quizu bliżej Ci do strony „{leading}”."
 
-#: src/constants/checkpoint.ts:458
+#: src/constants/checkpoint.ts:466
 msgctxt "checkpoint-axis-puzzle-miss"
 msgid "Na tym etapie quizu bliżej Ci jednak do strony „{leading}”."
 msgstr "Na tym etapie quizu bliżej Ci jednak do strony „{leading}”."
 
-#: src/constants/checkpoint.ts:525
+#: src/constants/checkpoint.ts:533
 msgctxt "checkpoint-position-puzzle-hit"
 msgid "Na tym etapie quizu najbliżej Ciebie jest {position}."
 msgstr "Na tym etapie quizu najbliżej Ciebie jest {position}."
@@ -730,12 +730,12 @@ msgstr "Najdłuższy quiz na myPolitics!"
 msgid "Najpierw zaloguj się"
 msgstr "Najpierw zaloguj się"
 
-#: src/constants/checkpoint.ts:353
+#: src/constants/checkpoint.ts:361
 msgctxt "checkpoint-stats-against"
 msgid "Należysz do {percent}% osób, które nie zgadzają się z tezą „{thesis}”."
 msgstr "Należysz do {percent}% osób, które nie zgadzają się z tezą „{thesis}”."
 
-#: src/constants/checkpoint.ts:323
+#: src/constants/checkpoint.ts:331
 msgctxt "checkpoint-stats-for"
 msgid "Należysz do {percent}% osób, które popierają tezę „{thesis}”."
 msgstr "Należysz do {percent}% osób, które popierają tezę „{thesis}”."
@@ -770,7 +770,7 @@ msgstr "nie"
 msgid "Nie ma jeszcze quizów tego rodzaju."
 msgstr "Nie ma jeszcze quizów tego rodzaju."
 
-#: src/constants/checkpoint.ts:554
+#: src/constants/checkpoint.ts:562
 msgctxt "checkpoint-position-puzzle-miss"
 msgid "Nie tym razem"
 msgstr "Nie tym razem"
@@ -783,7 +783,7 @@ msgstr "Nie udało się skopiować. Zaznacz identyfikator i skopiuj go ręcznie.
 msgid "Nie udało się wczytać quizu"
 msgstr "Nie udało się wczytać quizu"
 
-#: src/components/results/ResultsScreen/ResultsScreenNotice/ResultsScreenNotice.constants.ts:34
+#: src/components/results/ResultsScreen/ResultsScreenNotice/ResultsScreenNotice.constants.ts:23
 msgid "Nie udało się wczytać wyniku"
 msgstr "Nie udało się wczytać wyniku"
 
@@ -812,7 +812,7 @@ msgstr "Nie udało się zapisać konta. Spróbuj jeszcze raz."
 msgid "Nie udało się zapisać Twoich odpowiedzi. Sprawdź połączenie i spróbuj ponownie."
 msgstr "Nie udało się zapisać Twoich odpowiedzi. Sprawdź połączenie i spróbuj ponownie."
 
-#: src/components/results/ResultsScreen/ResultsScreenNotice/ResultsScreenNotice.constants.ts:21
+#: src/components/results/ResultsScreen/ResultsScreenNotice/ResultsScreenNotice.constants.ts:14
 msgid "Nie znaleźliśmy takiego wyniku"
 msgstr "Nie znaleźliśmy takiego wyniku"
 
@@ -820,12 +820,12 @@ msgstr "Nie znaleźliśmy takiego wyniku"
 msgid "Nie znaleźliśmy takiego wyniku."
 msgstr "Nie znaleźliśmy takiego wyniku."
 
-#: src/constants/checkpoint.ts:454
+#: src/constants/checkpoint.ts:462
 msgctxt "checkpoint-axis-puzzle-miss"
 msgid "Niespodzianka"
 msgstr "Niespodzianka"
 
-#: src/constants/checkpoint.ts:330
+#: src/constants/checkpoint.ts:338
 msgctxt "checkpoint-stats-for"
 msgid "Niewielu Was"
 msgstr "Niewielu Was"
@@ -834,7 +834,7 @@ msgstr "Niewielu Was"
 msgid "Niezgodność"
 msgstr "Niezgodność"
 
-#: src/constants/checkpoint.ts:266
+#: src/constants/checkpoint.ts:274
 msgctxt "checkpoint-nolan-path-partial"
 msgid "Niezła wędrówka"
 msgstr "Niezła wędrówka"
@@ -843,12 +843,12 @@ msgstr "Niezła wędrówka"
 msgid "Nikt nas nie finansuje"
 msgstr "Nikt nas nie finansuje"
 
-#: src/constants/checkpoint.ts:464
+#: src/constants/checkpoint.ts:472
 msgctxt "checkpoint-axis-puzzle-miss"
 msgid "No proszę"
 msgstr "No proszę"
 
-#: src/constants/checkpoint.ts:242
+#: src/constants/checkpoint.ts:250
 msgctxt "checkpoint-new-trait"
 msgid "Nowość w kolekcji"
 msgstr "Nowość w kolekcji"
@@ -933,7 +933,7 @@ msgstr "Platformę tworzą wolontariusze ze wsparciem ekspertów. Nie przyjęli�
 msgid "Płeć"
 msgstr "Płeć"
 
-#: src/constants/checkpoint.ts:403
+#: src/constants/checkpoint.ts:411
 msgctxt "checkpoint-axis-puzzle-ask"
 msgid "Po której stronie wypadasz na tym etapie quizu? Zgadnij!"
 msgstr "Po której stronie wypadasz na tym etapie quizu? Zgadnij!"
@@ -942,7 +942,7 @@ msgstr "Po której stronie wypadasz na tym etapie quizu? Zgadnij!"
 msgid "Pobierz"
 msgstr "Pobierz"
 
-#: src/constants/checkpoint.ts:360
+#: src/constants/checkpoint.ts:368
 msgctxt "checkpoint-stats-against"
 msgid "Pod prąd"
 msgstr "Pod prąd"
@@ -963,11 +963,11 @@ msgstr "Pokaż grupę"
 msgid "Pokaż grupę: {name}"
 msgstr "Pokaż grupę: {name}"
 
-#: src/components/results/HorizontalBarChart/HorizontalBarChartCategories/HorizontalBarChartCategoryList/HorizontalBarChartCategoryList.tsx:33
+#: src/components/results/HorizontalBarChart/HorizontalBarChartCategories/HorizontalBarChartCategoryList/HorizontalBarChartCategoryList.tsx:34
 msgid "Pokaż kategorię"
 msgstr "Pokaż kategorię"
 
-#: src/components/results/HorizontalBarChart/HorizontalBarChartCategories/HorizontalBarChartCategoryList/HorizontalBarChartCategoryList.tsx:33
+#: src/components/results/HorizontalBarChart/HorizontalBarChartCategories/HorizontalBarChartCategoryList/HorizontalBarChartCategoryList.tsx:34
 msgid "Pokaż kategorię: {name}"
 msgstr "Pokaż kategorię: {name}"
 
@@ -975,7 +975,7 @@ msgstr "Pokaż kategorię: {name}"
 msgid "Pokaż mniej"
 msgstr "Pokaż mniej"
 
-#: src/components/results/NolanChart/OpenControl/OpenControl.tsx:26
+#: src/components/results/NolanChart/OpenControl/OpenControl.tsx:27
 msgid "Pokaż osie"
 msgstr "Pokaż osie"
 
@@ -991,7 +991,7 @@ msgstr "Polityka prywatności"
 msgid "Polityka prywatności."
 msgstr "Polityka prywatności."
 
-#: src/constants/checkpoint.ts:136
+#: src/constants/checkpoint.ts:144
 msgctxt "checkpoint-halfway"
 msgid "Połowa za Tobą"
 msgstr "Połowa za Tobą"
@@ -1014,15 +1014,15 @@ msgstr "Poprzednie pytanie"
 #~ msgid "Porównanie będzie dostępne wkrótce."
 #~ msgstr "Porównanie będzie dostępne wkrótce."
 
-#: src/components/shared/UniversalAxis/UniversalAxis.tsx:172
+#: src/components/shared/UniversalAxis/UniversalAxis.tsx:180
 msgid "porównanie z {name}"
 msgstr "porównanie z {name}"
 
-#: src/components/shared/UniversalAxis/UniversalAxis.tsx:174
+#: src/components/shared/UniversalAxis/UniversalAxis.tsx:182
 msgid "porównanie z {name}: {value}%"
 msgstr "porównanie z {name}: {value}%"
 
-#: src/constants/checkpoint.ts:535
+#: src/constants/checkpoint.ts:543
 msgctxt "checkpoint-position-puzzle-hit"
 msgid "Postać najbliższa Twoim odpowiedziom to jak dotąd {position}."
 msgstr "Postać najbliższa Twoim odpowiedziom to jak dotąd {position}."
@@ -1068,7 +1068,7 @@ msgstr "Preferencje muzyczne"
 msgid "Prostujemy osie"
 msgstr "Prostujemy osie"
 
-#: src/constants/checkpoint.ts:232
+#: src/constants/checkpoint.ts:240
 msgctxt "checkpoint-new-trait"
 msgid "Proszę, proszę"
 msgstr "Proszę, proszę"
@@ -1089,7 +1089,7 @@ msgstr "Przeliczamy jeszcze raz"
 msgid "Przesuń wynik między biegunami"
 msgstr "Przesuń wynik między biegunami"
 
-#: src/constants/checkpoint.ts:544
+#: src/constants/checkpoint.ts:552
 msgctxt "checkpoint-position-puzzle-miss"
 msgid "Pudło!"
 msgstr "Pudło!"
@@ -1128,7 +1128,7 @@ msgstr "Remis"
 msgid "Resetuj quiz"
 msgstr "Resetuj quiz"
 
-#: src/constants/checkpoint.ts:137
+#: src/constants/checkpoint.ts:145
 msgctxt "checkpoint-halfway"
 msgid "Reszta pytań zajmie ok. {minutes} min."
 msgstr "Reszta pytań zajmie ok. {minutes} min."
@@ -1161,17 +1161,17 @@ msgstr "Rozpoczynamy trzecie czytanie"
 msgid "Rozwiń"
 msgstr "Rozwiń"
 
-#: src/constants/checkpoint.ts:349
+#: src/constants/checkpoint.ts:357
 msgctxt "checkpoint-stats-against"
 msgid "Rzadki okaz"
 msgstr "Rzadki okaz"
 
-#: src/constants/checkpoint.ts:322
+#: src/constants/checkpoint.ts:330
 msgctxt "checkpoint-stats-for"
 msgid "Rzadki okaz"
 msgstr "Rzadki okaz"
 
-#: src/constants/checkpoint.ts:179
+#: src/constants/checkpoint.ts:187
 msgctxt "checkpoint-axis-closeness-single"
 msgid "Skala „{orientation}”: jak dotąd wysoki wynik."
 msgstr "Skala „{orientation}”: jak dotąd wysoki wynik."
@@ -1208,7 +1208,7 @@ msgstr "Sprawdź połączenie z internetem i spróbuj ponownie."
 msgid "Sprawdź wyjaśnienie"
 msgstr "Sprawdź wyjaśnienie"
 
-#: src/components/results/ResultsScreen/ResultsScreenNotice/ResultsScreenNotice.constants.ts:22
+#: src/components/results/ResultsScreen/ResultsScreenNotice/ResultsScreenNotice.constants.ts:15
 msgid "Sprawdź, czy adres jest pełny."
 msgstr "Sprawdź, czy adres jest pełny."
 
@@ -1216,12 +1216,12 @@ msgstr "Sprawdź, czy adres jest pełny."
 msgid "Sprawdzamy czy przekraczasz próg"
 msgstr "Sprawdzamy czy przekraczasz próg"
 
-#: src/constants/checkpoint.ts:399
+#: src/constants/checkpoint.ts:407
 msgctxt "checkpoint-axis-puzzle-ask"
 msgid "Sprawdźmy intuicję"
 msgstr "Sprawdźmy intuicję"
 
-#: src/components/results/ResultsScreen/ResultsScreenNotice/ResultsScreenNotice.tsx:34
+#: src/components/results/ResultsScreen/ResultsScreenNotice/ResultsScreenNotice.tsx:33
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireLoadError/SurveyQuestionnaireLoadError.tsx:28
 #: src/components/survey/SurveyResultsCalculation/SurveyResultsCalculation.constants.ts:8
 msgid "Spróbuj ponownie"
@@ -1231,11 +1231,11 @@ msgstr "Spróbuj ponownie"
 msgid "Średnie"
 msgstr "Średnie"
 
-#: src/components/shared/ModuleWrapper/ModuleWrapper.tsx:58
+#: src/components/shared/ModuleWrapper/ModuleWrapper.tsx:65
 msgid "Statystyki"
 msgstr "Statystyki"
 
-#: src/components/shared/ModuleWrapper/ModuleWrapper.tsx:58
+#: src/components/shared/ModuleWrapper/ModuleWrapper.tsx:65
 msgid "Statystyki: {name}"
 msgstr "Statystyki: {name}"
 
@@ -1248,7 +1248,7 @@ msgstr "Strona główna"
 msgid "Stwórz własny"
 msgstr "Stwórz własny"
 
-#: src/constants/checkpoint.ts:209
+#: src/constants/checkpoint.ts:217
 msgctxt "checkpoint-axis-closeness-double"
 msgid "Szala się przechyla"
 msgstr "Szala się przechyla"
@@ -1269,17 +1269,17 @@ msgstr "Szukamy Twojej ćwiartki"
 msgid "Tak podpiszemy Twoje quizy. Nazwę zmienisz później w ustawieniach konta."
 msgstr "Tak podpiszemy Twoje quizy. Nazwę zmienisz później w ustawieniach konta."
 
-#: src/constants/checkpoint.ts:435
+#: src/constants/checkpoint.ts:443
 msgctxt "checkpoint-axis-puzzle-hit"
 msgid "Tak, na tym etapie quizu prowadzi u Ciebie strona „{leading}”."
 msgstr "Tak, na tym etapie quizu prowadzi u Ciebie strona „{leading}”."
 
-#: src/constants/checkpoint.ts:187
+#: src/constants/checkpoint.ts:195
 msgctxt "checkpoint-axis-closeness-double"
 msgid "Tego już jesteśmy pewni"
 msgstr "Tego już jesteśmy pewni"
 
-#: src/components/results/ResultsScreen/ResultsScreenNotice/ResultsScreenNotice.constants.ts:40
+#: src/components/results/ResultsScreen/ResultsScreenNotice/ResultsScreenNotice.constants.ts:27
 msgid "Ten quiz nie ma jeszcze widoku wyników"
 msgstr "Ten quiz nie ma jeszcze widoku wyników"
 
@@ -1287,17 +1287,17 @@ msgstr "Ten quiz nie ma jeszcze widoku wyników"
 msgid "Ten wynik pochodzi z innego quizu."
 msgstr "Ten wynik pochodzi z innego quizu."
 
-#: src/constants/checkpoint.ts:143
+#: src/constants/checkpoint.ts:151
 msgctxt "checkpoint-halfway"
 msgid "Teraz już z górki"
 msgstr "Teraz już z górki"
 
-#: src/constants/checkpoint.ts:361
+#: src/constants/checkpoint.ts:369
 msgctxt "checkpoint-stats-against"
 msgid "Tezę „{thesis}” odrzuca tylko {percent}% osób. Ty też."
 msgstr "Tezę „{thesis}” odrzuca tylko {percent}% osób. Ty też."
 
-#: src/constants/checkpoint.ts:331
+#: src/constants/checkpoint.ts:339
 msgctxt "checkpoint-stats-for"
 msgid "Tezę „{thesis}” popiera tylko {percent}% osób. Ty też."
 msgstr "Tezę „{thesis}” popiera tylko {percent}% osób. Ty też."
@@ -1316,12 +1316,12 @@ msgstr "To jest błąd 404 <0>na miarę naszych możliwości</0>!"
 msgid "To jest Twój identyfikator."
 msgstr "To jest Twój identyfikator."
 
-#: src/constants/checkpoint.ts:129
+#: src/constants/checkpoint.ts:137
 msgctxt "checkpoint-halfway"
 msgid "To już prawie koniec, pozostałe pytania zajmą ok. {minutes} min."
 msgstr "To już prawie koniec, pozostałe pytania zajmą ok. {minutes} min."
 
-#: src/constants/checkpoint.ts:155
+#: src/constants/checkpoint.ts:163
 msgctxt "checkpoint-axis-closeness-single"
 msgid "To już wiemy"
 msgstr "To już wiemy"
@@ -1334,12 +1334,12 @@ msgstr "To konto już istnieje"
 msgid "To nie jest identyfikator wyników."
 msgstr "To nie jest identyfikator wyników."
 
-#: src/constants/checkpoint.ts:569
+#: src/constants/checkpoint.ts:577
 msgctxt "checkpoint-position-puzzle-miss"
 msgid "To nie ta opcja. Kto jest najbliżej? Odpowiedź czeka w wynikach."
 msgstr "To nie ta opcja. Kto jest najbliżej? Odpowiedź czeka w wynikach."
 
-#: src/constants/checkpoint.ts:198
+#: src/constants/checkpoint.ts:206
 msgctxt "checkpoint-axis-closeness-double"
 msgid "To widać coraz wyraźniej"
 msgstr "To widać coraz wyraźniej"
@@ -1348,17 +1348,17 @@ msgstr "To widać coraz wyraźniej"
 msgid "To znaczy?"
 msgstr "To znaczy?"
 
-#: src/constants/checkpoint.ts:411
+#: src/constants/checkpoint.ts:419
 msgctxt "checkpoint-axis-puzzle-hit"
 msgid "Trafione!"
 msgstr "Trafione!"
 
-#: src/constants/checkpoint.ts:511
+#: src/constants/checkpoint.ts:519
 msgctxt "checkpoint-position-puzzle-hit"
 msgid "Trafione!"
 msgstr "Trafione!"
 
-#: src/constants/checkpoint.ts:277
+#: src/constants/checkpoint.ts:285
 msgctxt "checkpoint-nolan-path-partial"
 msgid "Trochę Cię nosi"
 msgstr "Trochę Cię nosi"
@@ -1368,17 +1368,17 @@ msgstr "Trochę Cię nosi"
 msgid "Tryb porównania"
 msgstr "Tryb porównania"
 
-#: src/constants/checkpoint.ts:165
+#: src/constants/checkpoint.ts:173
 msgctxt "checkpoint-axis-closeness-single"
 msgid "Tu nie ma wątpliwości"
 msgstr "Tu nie ma wątpliwości"
 
-#: src/constants/checkpoint.ts:159
+#: src/constants/checkpoint.ts:167
 msgctxt "checkpoint-axis-closeness-single"
 msgid "Twój wynik na skali „{orientation}” jest wysoki!"
 msgstr "Twój wynik na skali „{orientation}” jest wysoki!"
 
-#: src/constants/checkpoint.ts:191
+#: src/constants/checkpoint.ts:199
 msgctxt "checkpoint-axis-closeness-double"
 msgid "Twój wynik po stronie „{leading}” jest wyższy niż po stronie „{other}”!"
 msgstr "Twój wynik po stronie „{leading}” jest wyższy niż po stronie „{other}”!"
@@ -1387,7 +1387,7 @@ msgstr "Twój wynik po stronie „{leading}” jest wyższy niż po stronie „{
 msgid "twoj@mail.com"
 msgstr "twoj@mail.com"
 
-#: src/constants/checkpoint.ts:304
+#: src/constants/checkpoint.ts:312
 msgctxt "checkpoint-nolan-path-full"
 msgid "Twoja pozycja odwiedziła już każdą z czterech ćwiartek."
 msgstr "Twoja pozycja odwiedziła już każdą z czterech ćwiartek."
@@ -1400,12 +1400,12 @@ msgstr "Twoja tożsamość"
 msgid "Twoje dane pozostaną całkowicie anonimowe."
 msgstr "Twoje dane pozostaną całkowicie anonimowe."
 
-#: src/constants/checkpoint.ts:281
+#: src/constants/checkpoint.ts:289
 msgctxt "checkpoint-nolan-path-partial"
 msgid "Twoje odpowiedzi prowadzą już przez {count} ćwiartki kompasu."
 msgstr "Twoje odpowiedzi prowadzą już przez {count} ćwiartki kompasu."
 
-#: src/constants/checkpoint.ts:468
+#: src/constants/checkpoint.ts:476
 msgctxt "checkpoint-axis-puzzle-miss"
 msgid "Twoje odpowiedzi wskazują jak dotąd na stronę „{leading}”."
 msgstr "Twoje odpowiedzi wskazują jak dotąd na stronę „{leading}”."
@@ -1418,17 +1418,17 @@ msgstr "Twoje wyniki"
 msgid "Ty"
 msgstr "Ty"
 
-#: src/constants/checkpoint.ts:371
+#: src/constants/checkpoint.ts:379
 msgctxt "checkpoint-stats-against"
 msgid "Tylko {percent}% osób jest przeciw tezie „{thesis}”."
 msgstr "Tylko {percent}% osób jest przeciw tezie „{thesis}”."
 
-#: src/constants/checkpoint.ts:341
+#: src/constants/checkpoint.ts:349
 msgctxt "checkpoint-stats-for"
 msgid "Tylko {percent}% osób jest za tezą „{thesis}”."
 msgstr "Tylko {percent}% osób jest za tezą „{thesis}”."
 
-#: src/constants/checkpoint.ts:502
+#: src/constants/checkpoint.ts:510
 msgctxt "checkpoint-position-puzzle-ask"
 msgid "Tylko do jednej z tych opcji jest Ci naprawdę blisko. Wskaż ją!"
 msgstr "Tylko do jednej z tych opcji jest Ci naprawdę blisko. Wskaż ją!"
@@ -1437,7 +1437,7 @@ msgstr "Tylko do jednej z tych opcji jest Ci naprawdę blisko. Wskaż ją!"
 msgid "Tylko niezgodność"
 msgstr "Tylko niezgodność"
 
-#: src/components/results/NolanChart/OpenControl/OpenControl.tsx:26
+#: src/components/results/NolanChart/OpenControl/OpenControl.tsx:27
 msgid "Ukryj osie"
 msgstr "Ukryj osie"
 
@@ -1445,7 +1445,7 @@ msgstr "Ukryj osie"
 msgid "Ukryta postać jest blisko Ciebie"
 msgstr "Ukryta postać jest blisko Ciebie"
 
-#: src/constants/checkpoint.ts:259
+#: src/constants/checkpoint.ts:267
 msgctxt "checkpoint-nolan-path-partial"
 msgid "W trakcie wykonywania quizu Twoja pozycja przeszła już przez {count} ćwiartki kompasu!"
 msgstr "W trakcie wykonywania quizu Twoja pozycja przeszła już przez {count} ćwiartki kompasu!"
@@ -1459,7 +1459,7 @@ msgid "Warszawski Radar Wyborczy"
 msgstr "Warszawski Radar Wyborczy"
 
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/FriendForm/FriendFormNotice/FriendFormNotice.constants.ts:9
-#: src/components/results/ResultsScreen/ResultsScreenNotice/ResultsScreenNotice.constants.ts:15
+#: src/components/results/ResultsScreen/ResultsScreenSkeleton/ResultsScreenSkeleton.tsx:25
 msgid "Wczytujemy wynik…"
 msgstr "Wczytujemy wynik…"
 
@@ -1475,7 +1475,7 @@ msgstr "Widok porównania"
 msgid "Wiek"
 msgstr "Wiek"
 
-#: src/constants/checkpoint.ts:290
+#: src/constants/checkpoint.ts:298
 msgctxt "checkpoint-nolan-path-full"
 msgid "Wielka przeprawa!"
 msgstr "Wielka przeprawa!"
@@ -1504,15 +1504,15 @@ msgstr "Wpisz pełny adres e-mail, na przykład twoj@mail.com."
 msgid "Wróć"
 msgstr "Wróć"
 
-#: src/components/results/MultiAxisChart/OpenGroup/OpenGroup.tsx:67
+#: src/components/results/MultiAxisChart/OpenGroup/OpenGroup.tsx:68
 msgid "Wróć do grup"
 msgstr "Wróć do grup"
 
-#: src/components/results/MultiAxisChart/OpenGroup/OpenGroup.tsx:67
+#: src/components/results/MultiAxisChart/OpenGroup/OpenGroup.tsx:68
 msgid "Wróć do grup, zamknij grupę: {name}"
 msgstr "Wróć do grup, zamknij grupę: {name}"
 
-#: src/components/results/HorizontalBarChart/HorizontalBarChartCategories/HorizontalBarChartOpenCategory/HorizontalBarChartOpenCategory.tsx:52
+#: src/components/results/HorizontalBarChart/HorizontalBarChartCategories/HorizontalBarChartOpenCategory/HorizontalBarChartOpenCategory.tsx:51
 msgid "Wróć do kategorii"
 msgstr "Wróć do kategorii"
 
@@ -1520,7 +1520,7 @@ msgstr "Wróć do kategorii"
 msgid "Wszystkie"
 msgstr "Wszystkie"
 
-#: src/constants/checkpoint.ts:294
+#: src/constants/checkpoint.ts:302
 msgctxt "checkpoint-nolan-path-full"
 msgid "Wszystkie ćwiartki kompasu są już za Tobą."
 msgstr "Wszystkie ćwiartki kompasu są już za Tobą."
@@ -1558,7 +1558,7 @@ msgstr "Wyloguj się"
 msgid "Wymień się identyfikatorami wyników ze znajomym, aby porównać wzajemnie swoje odpowiedzi."
 msgstr "Wymień się identyfikatorami wyników ze znajomym, aby porównać wzajemnie swoje odpowiedzi."
 
-#: src/components/results/ResultsScreen/ResultsScreenNotice/ResultsScreenNotice.constants.ts:28
+#: src/components/results/ResultsScreen/ResultsScreenNotice/ResultsScreenNotice.constants.ts:19
 msgid "Wynik nie jest jeszcze gotowy"
 msgstr "Wynik nie jest jeszcze gotowy"
 
@@ -1578,7 +1578,7 @@ msgstr "Wyślemy na Twój e-mail link do wyników, dzięki czemu łatwo do nich 
 msgid "Wyślij i zobacz wyniki"
 msgstr "Wyślij i zobacz wyniki"
 
-#: src/constants/checkpoint.ts:448
+#: src/constants/checkpoint.ts:456
 msgctxt "checkpoint-axis-puzzle-miss"
 msgid "Wyszło inaczej, niż się spodziewasz."
 msgstr "Wyszło inaczej, niż się spodziewasz."
@@ -1604,7 +1604,7 @@ msgstr "Za"
 msgid "Zacznij od nowa"
 msgstr "Zacznij od nowa"
 
-#: src/constants/checkpoint.ts:565
+#: src/constants/checkpoint.ts:573
 msgctxt "checkpoint-position-puzzle-miss"
 msgid "Zagadka trwa"
 msgstr "Zagadka trwa"
@@ -1658,7 +1658,7 @@ msgstr "Ze znajomym"
 msgid "Żeby założyć konto, zaakceptuj Regulamin i Politykę prywatności."
 msgstr "Żeby założyć konto, zaakceptuj Regulamin i Politykę prywatności."
 
-#: src/constants/checkpoint.ts:487
+#: src/constants/checkpoint.ts:495
 msgctxt "checkpoint-position-puzzle-ask"
 msgid "Zgadnij, kto to"
 msgstr "Zgadnij, kto to"
@@ -1677,7 +1677,7 @@ msgstr "Zgodność"
 msgid "Znajomy"
 msgstr "Znajomy"
 
-#: src/constants/checkpoint.ts:421
+#: src/constants/checkpoint.ts:429
 msgctxt "checkpoint-axis-puzzle-hit"
 msgid "Znasz siebie"
 msgstr "Znasz siebie"

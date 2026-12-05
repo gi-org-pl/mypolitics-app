@@ -21,22 +21,13 @@ const renderNotice = (status: ResultsNoticeStatus) => {
 };
 
 describe("<ResultsScreenNotice />", () => {
-  describe("given loading", () => {
-    it('says "Wczytujemy wynik…" as a status, with no heading and nothing to press', () => {
-      renderNotice(ResultsScreenStatus.Loading);
-
-      expect(screen.getByRole("status")).toHaveTextContent(
-        /^Wczytujemy wynik…$/,
-      );
-      expect(screen.queryByRole("heading")).not.toBeInTheDocument();
-      expect(screen.queryByRole("button")).not.toBeInTheDocument();
-      expect(screen.queryByRole("alert")).not.toBeInTheDocument();
-    });
-  });
-
   describe("given a result the API does not have", () => {
-    it("shows the heading and the line, and no retry", () => {
+    it("shows the heading and the line, announced when it appears, and no retry", () => {
       renderNotice(ResultsScreenStatus.NotFound);
+
+      expect(screen.getByRole("alert")).toHaveTextContent(
+        "Nie znaleźliśmy takiego wyniku",
+      );
 
       expect(
         screen.getByRole("heading", {
@@ -89,10 +80,14 @@ describe("<ResultsScreenNotice />", () => {
   });
 
   describe("the notices", () => {
-    it("has one for every state but ready", () => {
+    it("has one for every state but ready and loading", () => {
       expect(Object.keys(RESULTS_NOTICES).sort()).toEqual(
         Object.values(ResultsScreenStatus)
-          .filter((status) => status !== ResultsScreenStatus.Ready)
+          .filter(
+            (status) =>
+              status !== ResultsScreenStatus.Ready &&
+              status !== ResultsScreenStatus.Loading,
+          )
           .sort(),
       );
     });

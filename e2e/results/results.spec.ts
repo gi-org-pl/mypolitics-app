@@ -61,6 +61,23 @@ const getFriendMarks = (page: Page, module: string) =>
 const getFriendRequests = (requests: string[]) =>
   requests.filter((address) => address.includes(FRIEND_RESULT_ID));
 
+// What moves inside an element right now: running animations and
+// transitions, except a change of colour (the hover of a control).
+const countMoving = (locator: Locator) =>
+  locator.evaluate(
+    (element) =>
+      element
+        .getAnimations({ subtree: true })
+        .filter(
+          (animation) =>
+            animation.playState === "running" &&
+            !(
+              animation instanceof CSSTransition &&
+              /color/.test(animation.transitionProperty)
+            ),
+        ).length,
+  );
+
 const getBox = async (locator: Locator) => {
   const box = await locator.boundingBox();
 
@@ -226,6 +243,91 @@ test.describe("Feature: Results", () => {
             document.documentElement.clientWidth,
         ),
       ).toBe(true);
+    });
+  });
+
+  test("Scenario: A user waits for their result", async ({ page }) => {
+    await mockResultsApi(page);
+
+    let releaseSurvey = () => undefined as void;
+    const surveyHeld = new Promise<void>((resolve) => {
+      releaseSurvey = resolve;
+    });
+
+    await test.step("Given a calculated result whose quiz takes a while to arrive", async () => {
+      // Registered after the mock, so asked first: it holds the read of the
+      // quiz, then lets the mock answer it.
+      await page.route("**/v1/survey/**", async (route) => {
+        await surveyHeld;
+        await route.fallback();
+      });
+    });
+
+    await test.step("When the user opens its address", async () => {
+      await openPage(page, RESULT_PATH);
+    });
+
+    await test.step("Then the shape of the result stands in for it, and says that it is loading", async () => {
+      const status = page.getByRole("main").getByRole("status");
+
+      await expect(status).toHaveText("Wczytujemy wynik…");
+      expect((await getBox(status)).height).toBeGreaterThan(400);
+      await expect(
+        page.getByRole("heading", { level: 1, name: LEADER_NAME }),
+      ).toHaveCount(0);
+    });
+
+    await test.step("When the quiz arrives", async () => {
+      releaseSurvey();
+    });
+
+    await test.step("Then the result takes its place", async () => {
+      await expectResult(page);
+      await expect(page.getByRole("main").getByRole("status")).toHaveCount(0);
+    });
+  });
+
+  test("Scenario: A user opens the ranking of a module, and the card moves to its new height", async ({
+    page,
+  }) => {
+    const identity = getModule(page, "Tożsamość");
+
+    await test.step("Given a user reads their result", async () => {
+      await mockResultsApi(page);
+      await openPage(page, RESULT_PATH);
+      await expectResult(page);
+    });
+
+    await test.step('When they open the ranking of "Tożsamość"', async () => {
+      await identity.getByRole("button", { name: "Ranking" }).click();
+    });
+
+    await test.step("Then the card moves to its new height, and the ranking fades in", async () => {
+      expect(await countMoving(identity)).toBeGreaterThan(0);
+      await expect(identity.getByText("Narodowy konserwatysta")).toBeVisible();
+      await expect.poll(() => countMoving(identity)).toBe(0);
+    });
+  });
+
+  test("Scenario: A user who asked for less motion opens the ranking of a module", async ({
+    page,
+  }) => {
+    const identity = getModule(page, "Tożsamość");
+
+    await test.step("Given a user who asked the system for less motion reads their result", async () => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await mockResultsApi(page);
+      await openPage(page, RESULT_PATH);
+      await expectResult(page);
+    });
+
+    await test.step('When they open the ranking of "Tożsamość"', async () => {
+      await identity.getByRole("button", { name: "Ranking" }).click();
+    });
+
+    await test.step("Then nothing in the card moves: the ranking is there at once", async () => {
+      expect(await countMoving(identity)).toBe(0);
+      await expect(identity.getByText("Narodowy konserwatysta")).toBeVisible();
     });
   });
 
