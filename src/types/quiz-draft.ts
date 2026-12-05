@@ -115,6 +115,27 @@ export type QuizDraftReadResult =
   | { ok: true; draft: QuizDraft; notices: QuizDraftNotice[] }
   | { ok: false; error: QuizDraftReadError; version?: number };
 
+// The lists of a draft whose items are moved, added and removed as a whole.
+export type DraftList =
+  | "orientations"
+  | "categories"
+  | "questions"
+  | "axes"
+  | "resultModules";
+
+export type DraftListItem<List extends DraftList> = QuizDraft[List][number];
+
+export type AxisSide = keyof AxisDraft["sides"];
+
+// Which entity a setting or text belongs to.
+export type DraftEntityRef =
+  | { entity: "quiz" }
+  | { entity: "orientation" | "category" | "question" | "axis"; id: string }
+  | { entity: "answer"; questionId: string; id: string };
+
+// The two key lists every entity but a result module has.
+export type KeyLists = { config: ConfigPair[]; copies: Copy[] };
+
 export type QuizDraftIssueCode =
   | "quiz.title"
   | "orientations.none"
