@@ -6,10 +6,10 @@ import { createSurveyQuestion } from "@/utils/vitest/survey/createSurveyQuestion
 import { getGroupSplit } from "./getGroupSplit";
 
 const scale = createSurveyQuestion("q1", [
-  "za",
-  "raczej za",
-  "raczej przeciw",
-  "przeciw",
+  "Zdecydowanie za",
+  "Częściowo za",
+  "Częściowo przeciw",
+  "Zdecydowanie przeciw",
 ]);
 const choice = createSurveyQuestion("q2", ["a", "b", "c"], {
   answerType: "one-of-many",

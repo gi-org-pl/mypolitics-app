@@ -12,7 +12,7 @@ import { getAnswerPosition } from "./getAnswerPosition";
 // answer and UNSCALED_ANSWER_DISTANCE otherwise. The group is unanimous when
 // at least two answered and all of them chose the same answer.
 export const getGroupSplit = (
-  question: Pick<SurveyQuestion, "answerType" | "possibleAnswers">,
+  question: SurveyQuestion,
   answers: readonly (Pick<SurveyPossibleAnswer, "id"> | undefined)[],
 ): GroupSplit => {
   const given = answers.filter((answer) => answer !== undefined);

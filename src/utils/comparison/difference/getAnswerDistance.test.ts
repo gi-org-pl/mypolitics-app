@@ -6,10 +6,10 @@ import { createSurveyQuestion } from "@/utils/vitest/survey/createSurveyQuestion
 import { getAnswerDistance } from "./getAnswerDistance";
 
 const scale = createSurveyQuestion("q1", [
-  "za",
-  "raczej za",
-  "raczej przeciw",
-  "przeciw",
+  "Zdecydowanie za",
+  "Częściowo za",
+  "Częściowo przeciw",
+  "Zdecydowanie przeciw",
 ]);
 const choice = createSurveyQuestion("q2", ["a", "b", "c"], {
   answerType: "one-of-many",
@@ -28,6 +28,24 @@ describe("getAnswerDistance()", () => {
       expect(getAnswerDistance(scale, answer("q1-a3"), [answer("q1-a3")])).toBe(
         0,
       );
+    });
+  });
+
+  describe("given scale answers sent in another order", () => {
+    it("counts the steps of the scale, not the places in the list", () => {
+      const shuffled = createSurveyQuestion("q3", [
+        "Przeciw",
+        "Zdecydowanie przeciw",
+        "Za",
+        "Zdecydowanie za",
+      ]);
+
+      expect(
+        getAnswerDistance(shuffled, answer("q3-a4"), [answer("q3-a2")]),
+      ).toBe(3);
+      expect(
+        getAnswerDistance(shuffled, answer("q3-a3"), [answer("q3-a2")]),
+      ).toBe(2);
     });
   });
 

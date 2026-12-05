@@ -5,10 +5,10 @@ import { createSurveyQuestion } from "@/utils/vitest/survey/createSurveyQuestion
 import { getAnswerPosition } from "./getAnswerPosition";
 
 const scale = createSurveyQuestion("q1", [
-  "za",
-  "raczej za",
-  "raczej przeciw",
-  "przeciw",
+  "Zdecydowanie za",
+  "Częściowo za",
+  "Częściowo przeciw",
+  "Zdecydowanie przeciw",
 ]);
 const choice = createSurveyQuestion("q2", ["a", "b"], {
   answerType: "one-of-many",
@@ -19,6 +19,41 @@ describe("getAnswerPosition()", () => {
     it("returns its place on the scale", () => {
       expect(getAnswerPosition(scale, { id: "q1-a1" })).toBe(0);
       expect(getAnswerPosition(scale, { id: "q1-a4" })).toBe(3);
+    });
+  });
+
+  describe("given scale answers sent in another order", () => {
+    it("places each by its step, not by its place in the list", () => {
+      const shuffled = createSurveyQuestion("q3", [
+        "Przeciw",
+        "Zdecydowanie przeciw",
+        "Za",
+        "Zdecydowanie za",
+      ]);
+
+      expect(getAnswerPosition(shuffled, { id: "q3-a4" })).toBe(0);
+      expect(getAnswerPosition(shuffled, { id: "q3-a3" })).toBe(1);
+      expect(getAnswerPosition(shuffled, { id: "q3-a1" })).toBe(2);
+      expect(getAnswerPosition(shuffled, { id: "q3-a2" })).toBe(3);
+    });
+  });
+
+  describe("given a scale question with a step missing", () => {
+    it("keeps the gap of the missing step", () => {
+      const gapped = createSurveyQuestion("q4", [
+        "Zdecydowanie za",
+        "Zdecydowanie przeciw",
+      ]);
+
+      expect(getAnswerPosition(gapped, { id: "q4-a2" })).toBe(3);
+    });
+  });
+
+  describe("given a custom answer of a scale question", () => {
+    it("returns no place", () => {
+      const custom = createSurveyQuestion("q5", ["Za", "Nie wiem"]);
+
+      expect(getAnswerPosition(custom, { id: "q5-a2" })).toBeUndefined();
     });
   });
 

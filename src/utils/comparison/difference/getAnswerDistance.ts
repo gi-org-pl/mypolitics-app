@@ -10,7 +10,7 @@ import { getAnswerPosition } from "./getAnswerPosition";
 // without a scale it is 0 for the same answer and UNSCALED_ANSWER_DISTANCE for
 // another one. There is no distance when a side has no answer.
 export const getAnswerDistance = (
-  question: Pick<SurveyQuestion, "answerType" | "possibleAnswers">,
+  question: SurveyQuestion,
   answer: Pick<SurveyPossibleAnswer, "id"> | undefined,
   otherAnswers: readonly Pick<SurveyPossibleAnswer, "id">[],
 ): number | undefined => {
