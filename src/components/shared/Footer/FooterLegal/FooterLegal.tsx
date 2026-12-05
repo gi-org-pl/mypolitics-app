@@ -2,6 +2,7 @@ import { t } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react";
 import { Link } from "react-router";
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
+import { FooterConsentButton } from "./FooterConsentButton/FooterConsentButton";
 import { LEGAL_LINKS } from "./FooterLegal.constants";
 
 export const FooterLegal = () => {
@@ -17,6 +18,7 @@ export const FooterLegal = () => {
           {i18n._(link.label)}
         </Link>
       ))}
+      <FooterConsentButton />
     </nav>
   );
 };

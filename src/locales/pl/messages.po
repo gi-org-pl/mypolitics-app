@@ -53,6 +53,11 @@ msgstr "Rozpocznij quiz"
 msgid "Coś poszło nie tak"
 msgstr "Coś poszło nie tak"
 
+#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.tsx
+#: src/components/consent/ConsentDialog/ConsentQuestion/ConsentQuestion.tsx
+msgid "Odrzucam wszystkie"
+msgstr "Odrzucam wszystkie"
+
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireLoading/SurveyQuestionnaireLoading.tsx
 msgid "Wczytywanie quizu"
 msgstr "Wczytywanie quizu"
@@ -98,6 +103,10 @@ msgstr "Słowniczek"
 #: src/constants/auth.ts
 msgid "X"
 msgstr "X"
+
+#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.tsx
+msgid "Cele przetwarzania Twoich danych"
+msgstr "Cele przetwarzania Twoich danych"
 
 #: src/components/account/SignInPanel/SignInPanel.tsx
 msgid "Czekamy na {ownerName}…"
@@ -215,6 +224,10 @@ msgstr "Trafione!"
 msgid "wyraźnie"
 msgstr "wyraźnie"
 
+#: src/components/editor/AxisCategory/AxisCategory.tsx
+msgid "Kategoria osi: {name}, ta oś nazywa grupę"
+msgstr "Kategoria osi: {name}, ta oś nazywa grupę"
+
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts
 msgid "Inna"
 msgstr "Inna"
@@ -305,6 +318,10 @@ msgstr "Wyślij i zobacz wyniki"
 msgid "<0>Stoik, hedonista czy pragmatyk?</0> Odkryj nurt filozoficzny, który najlepiej opisuje Twoje podejście do życia."
 msgstr "<0>Stoik, hedonista czy pragmatyk?</0> Odkryj nurt filozoficzny, który najlepiej opisuje Twoje podejście do życia."
 
+#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.constants.ts
+msgid "Monitorowanie, analizowanie, optymalizacja ruchu, kliknięć na stronie i zachowania użytkownika"
+msgstr "Monitorowanie, analizowanie, optymalizacja ruchu, kliknięć na stronie i zachowania użytkownika"
+
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-position-puzzle-miss"
 msgid "Ktoś inny jest Tobie najbliższy. Kto? Teraz nie powiemy!"
@@ -390,6 +407,14 @@ msgstr "Nie udało się wczytać wyniku"
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonQuestions/QuestionList/QuestionList.tsx
 msgid "Brak pytań do pokazania."
 msgstr "Brak pytań do pokazania."
+
+#: src/components/consent/ConsentDialog/ConsentQuestion/ConsentQuestion.tsx
+msgid "Ustawienia preferencji"
+msgstr "Ustawienia preferencji"
+
+#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.constants.ts
+msgid "Tworzenie eksperymentów A/B w celu testowania różnych wariantów i poprawy efektywności."
+msgstr "Tworzenie eksperymentów A/B w celu testowania różnych wariantów i poprawy efektywności."
 
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts
 msgid "Miasto od 200 do 500 tys. mieszkańców"
@@ -606,6 +631,10 @@ msgstr "Spróbuj ponownie"
 #~ msgid "Orientacje od najbliższej do najdalszej, każda z wynikiem w procentach."
 #~ msgstr "Orientacje od najbliższej do najdalszej, każda z wynikiem w procentach."
 
+#: src/components/shared/Footer/FooterLegal/FooterConsentButton/FooterConsentButton.tsx
+msgid "Ustawienia cookies"
+msgstr "Ustawienia cookies"
+
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/AgreementBar/AgreementBar.tsx
 #: src/constants/comparison.ts
 msgid "Zgodność"
@@ -624,6 +653,10 @@ msgstr "Pomiń"
 #: src/components/survey/SurveyResultsCalculation/SurveyResultsCalculation.constants.ts
 msgid "Nie udało się wysłać linku na Twój e-mail. Twoje wyniki są gotowe. Zapisz adres strony z wynikami, żeby móc do nich wrócić."
 msgstr "Nie udało się wysłać linku na Twój e-mail. Twoje wyniki są gotowe. Zapisz adres strony z wynikami, żeby móc do nich wrócić."
+
+#: src/components/consent/ConsentDialog/ConsentQuestion/ConsentQuestion.tsx
+msgid "Nasza strona internetowa używa plików cookies (tzw. ciasteczka) w celach statystycznych, reklamowych oraz funkcjonalnych. Dzięki nim możemy indywidualnie dostosować stronę do Twoich potrzeb. Podstawą przetwarzania cookies jest Twoja zgoda. W każdej chwili możesz cofnąć zgodę poprzez zmianę ustawień przeglądarki lub w sposób wskazany w naszej <0>polityce prywatności</0>."
+msgstr "Nasza strona internetowa używa plików cookies (tzw. ciasteczka) w celach statystycznych, reklamowych oraz funkcjonalnych. Dzięki nim możemy indywidualnie dostosować stronę do Twoich potrzeb. Podstawą przetwarzania cookies jest Twoja zgoda. W każdej chwili możesz cofnąć zgodę poprzez zmianę ustawień przeglądarki lub w sposób wskazany w naszej <0>polityce prywatności</0>."
 
 #: src/constants/home.ts
 msgid "Preferencje muzyczne"
@@ -654,6 +687,10 @@ msgstr "Quiz zapiszemy na Twoim koncie. Pierwsze logowanie je zakłada."
 msgctxt "checkpoint-stats-for"
 msgid "Jesteś w małej grupie"
 msgstr "Jesteś w małej grupie"
+
+#: src/components/editor/AxisCategory/AxisCategoryMenu/AxisCategoryMenu.tsx
+msgid "Kategoria osi"
+msgstr "Kategoria osi"
 
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-stats-for"
@@ -786,6 +823,10 @@ msgctxt "checkpoint-nolan-path-partial"
 msgid "Masz już za sobą {count} ćwiartki kompasu, a quiz jeszcze trwa."
 msgstr "Masz już za sobą {count} ćwiartki kompasu, a quiz jeszcze trwa."
 
+#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.constants.ts
+msgid "Monitorowanie i analizowanie kliknięć na stronie i zachowania użytkownika"
+msgstr "Monitorowanie i analizowanie kliknięć na stronie i zachowania użytkownika"
+
 #: src/components/account/SignInPanel/SignInPanelError/SignInPanelError.tsx
 msgid "Nie udało się zalogować przez {inflectedName}. Spróbuj za chwilę albo wybierz inny sposób."
 msgstr "Nie udało się zalogować przez {inflectedName}. Spróbuj za chwilę albo wybierz inny sposób."
@@ -916,6 +957,10 @@ msgstr "Oś"
 msgid "Z orientacją"
 msgstr "Z orientacją"
 
+#: src/components/consent/ConsentDialog/ConsentQuestion/ConsentQuestion.tsx
+msgid "Cenimy Twoją prywatność"
+msgstr "Cenimy Twoją prywatność"
+
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-position-puzzle-hit"
 msgid "Trafione!"
@@ -962,6 +1007,10 @@ msgstr "Sondaże"
 msgctxt "checkpoint-position-puzzle-ask"
 msgid "Tylko do jednej z tych opcji jest Ci naprawdę blisko. Wskaż ją!"
 msgstr "Tylko do jednej z tych opcji jest Ci naprawdę blisko. Wskaż ją!"
+
+#: src/components/editor/AxisCategory/AxisCategory.tsx
+msgid "Kategoria osi: {name}"
+msgstr "Kategoria osi: {name}"
 
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-axis-puzzle-miss"
@@ -1032,6 +1081,10 @@ msgstr "Pokaż osie"
 msgid "Szczegóły: {0}"
 msgstr "Szczegóły: {0}"
 
+#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.tsx
+msgid "Akceptuję wybrane"
+msgstr "Akceptuję wybrane"
+
 #: src/components/editor/LanguagesSection/LanguageRow/LanguageRow.tsx
 msgid "główny"
 msgstr "główny"
@@ -1097,6 +1150,10 @@ msgstr "Zobacz wyniki"
 msgid "Zweryfikowany"
 msgstr "Zweryfikowany"
 
+#: src/components/editor/AxisTypeSelect/AxisTypeSelect.tsx
+msgid "Typ osi"
+msgstr "Typ osi"
+
 #: src/components/survey/SurveyCheckpointAxisCloseness/utils/useAxisClosenessDescription.ts
 msgid "„{start}” i „{end}”: wyższy wynik po stronie „{leading}”"
 msgstr "„{start}” i „{end}”: wyższy wynik po stronie „{leading}”"
@@ -1110,6 +1167,10 @@ msgstr "{startName} / {endName}"
 #: src/components/shared/ModuleWrapper/ModuleWrapper.tsx
 msgid "Informacje: {name}"
 msgstr "Informacje: {name}"
+
+#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.tsx
+msgid "Więcej o plikach cookies w <0>polityce prywatności</0>."
+msgstr "Więcej o plikach cookies w <0>polityce prywatności</0>."
 
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-nolan-path-full"
@@ -1222,6 +1283,11 @@ msgstr "Wpisz treść odpowiedzi"
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/ComparisonModeSelector.constants.ts
 msgid "Ze znajomym"
 msgstr "Ze znajomym"
+
+#: src/components/editor/AxisCategory/AxisCategory.tsx
+#: src/components/editor/AxisCategory/AxisCategoryMenu/AxisCategoryMenu.tsx
+msgid "Bez kategorii"
+msgstr "Bez kategorii"
 
 #: src/constants/home.ts
 msgid "Jaka filozofia Cię reprezentuje?"
@@ -1592,6 +1658,10 @@ msgstr "<0>Wróć do czasów transformacji!</0> Sprawdź, do której partii lat 
 msgid "w lewo"
 msgstr "w lewo"
 
+#: src/components/editor/AxisCategory/AxisCategoryMenu/GroupLeadChoice/GroupLeadChoice.tsx
+msgid "Ta oś nazywa grupę"
+msgstr "Ta oś nazywa grupę"
+
 #: src/components/shared/OrientationSlot/OrientationSlotAdd/OrientationSlotAdd.tsx
 #: src/constants/glossary.ts
 msgid "Orientacja"
@@ -1757,6 +1827,10 @@ msgstr "Okno {inflectedName} zostało zamknięte przed końcem logowania. Sprób
 msgid "+40K osób"
 msgstr "+40K osób"
 
+#: src/components/consent/ConsentDialog/ConsentQuestion/ConsentQuestion.tsx
+msgid "Administratorem Twoich danych jest <0>Fundacja Generacja Innowacja</0>, ul. Twarda 18, 00-105 Warszawa, KRS 0001041229. Z pełnymi zasadami możesz zapoznać się w naszych dedykowanych klauzulach informacyjnych."
+msgstr "Administratorem Twoich danych jest <0>Fundacja Generacja Innowacja</0>, ul. Twarda 18, 00-105 Warszawa, KRS 0001041229. Z pełnymi zasadami możesz zapoznać się w naszych dedykowanych klauzulach informacyjnych."
+
 #: src/constants/quiz-draft.ts
 msgid "Pytanie ma bardzo dużo odpowiedzi"
 msgstr "Pytanie ma bardzo dużo odpowiedzi"
@@ -1855,9 +1929,14 @@ msgstr "Algorytm jest jawny"
 msgid "Oś z dwiema przeciwnymi stronami. Każda strona ma swój procent: punkty zdobyte w odpowiedziach podzielone przez najwięcej punktów, jakie ta strona mogła zdobyć. Wynik jest bliżej tej strony, która ma wyższy procent."
 msgstr "Oś z dwiema przeciwnymi stronami. Każda strona ma swój procent: punkty zdobyte w odpowiedziach podzielone przez najwięcej punktów, jakie ta strona mogła zdobyć. Wynik jest bliżej tej strony, która ma wyższy procent."
 
+#: src/components/consent/ConsentDialog/ConsentDialogFrame/ConsentDialogFrame.tsx
 #: src/components/shared/Footer/FooterLeft/FooterLeft.tsx
 msgid "Generacja Innowacja"
 msgstr "Generacja Innowacja"
+
+#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.constants.ts
+msgid "Publikowanie i zarządzanie kampaniami reklamowymi w celu docierania do odpowiednich odbiorców i promowania produktów lub usług."
+msgstr "Publikowanie i zarządzanie kampaniami reklamowymi w celu docierania do odpowiednich odbiorców i promowania produktów lub usług."
 
 #: src/components/editor/LanguagesSection/LanguageAdd/LanguageAdd.tsx
 msgid "Dodaj język"
@@ -2317,6 +2396,10 @@ msgstr "Najdłuższy quiz na myPolitics!"
 msgid "<0>Poznaj najbliższe sobie komitety wyborcze!</0> Dowiesz się także, który z nich jest Tobie najbliższy w określonych tematach."
 msgstr "<0>Poznaj najbliższe sobie komitety wyborcze!</0> Dowiesz się także, który z nich jest Tobie najbliższy w określonych tematach."
 
+#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.constants.ts
+msgid "Monitorowanie, analizowanie i optymalizacja ruchu"
+msgstr "Monitorowanie, analizowanie i optymalizacja ruchu"
+
 #: src/components/editor/OrientationTypeSelect/OrientationTypeSelect.tsx
 #: src/components/shared/OrientationPicker/PickerFilter/PickerFilter.tsx
 #: src/constants/glossary.ts
@@ -2515,6 +2598,11 @@ msgstr "Pokaż grupę"
 msgid "7 min"
 msgstr "7 min"
 
+#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.tsx
+#: src/components/consent/ConsentDialog/ConsentQuestion/ConsentQuestion.tsx
+msgid "Akceptuję wszystkie"
+msgstr "Akceptuję wszystkie"
+
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-axis-closeness-single"
 msgid "Twój wynik na skali „{orientation}” jest wysoki!"
@@ -2538,6 +2626,7 @@ msgid "Tak, na tym etapie quizu prowadzi u Ciebie strona „{leading}”."
 msgstr "Tak, na tym etapie quizu prowadzi u Ciebie strona „{leading}”."
 
 #: src/components/account/AuthCard/AuthCard.tsx
+#: src/components/consent/ConsentDialog/ConsentDialogFrame/ConsentDialogFrame.tsx
 #: src/components/results/NolanChart/ContributionsDialog/ContributionsDialog.tsx
 #: src/components/results/ResultsColumns/ResultsColumn/ResultsModule/ModuleDrawing/ModuleInfoDialog/ModuleInfoDialog.tsx
 #: src/components/shared/GlossaryDrawer/GlossaryDrawer.tsx
