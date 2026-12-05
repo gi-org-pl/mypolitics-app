@@ -6,6 +6,7 @@ import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import { TURN_CLASS_NAME } from "@/constants/motion";
 
 import type { LegalDocumentTocProps } from "./LegalDocumentToc.types";
+import { LegalDocumentTocItem } from "./LegalDocumentTocItem/LegalDocumentTocItem";
 
 const TOC_TITLE_CLASS_NAME = "text-base leading-normal font-bold";
 
@@ -51,14 +52,7 @@ export const LegalDocumentToc = ({ headings }: LegalDocumentTocProps) => {
         className={`mt-3 flex-col gap-2 text-sm leading-normal md:flex ${isOpen ? "flex" : "hidden"}`}
       >
         {headings.map((heading) => (
-          <li key={heading.id} className={heading.level > 2 ? "pl-4" : ""}>
-            <a
-              href={`#${heading.id}`}
-              className={`rounded-sm underline-offset-2 hover:underline ${FOCUS_CLASS_NAME}`}
-            >
-              {heading.text}
-            </a>
-          </li>
+          <LegalDocumentTocItem key={heading.id} {...heading} />
         ))}
       </ul>
     </nav>

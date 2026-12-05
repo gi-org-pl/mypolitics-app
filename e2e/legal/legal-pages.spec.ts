@@ -38,6 +38,25 @@ test.describe("Feature: Legal documents", () => {
         }),
       ).toBeVisible();
     });
+
+    await test.step("When they follow the link to the privacy policy in the text", async () => {
+      await page.evaluate(() => {
+        (window as Window & { stayedLoaded?: boolean }).stayedLoaded = true;
+      });
+      await page
+        .getByRole("main")
+        .getByRole("link", { name: "Polityką Prywatności" })
+        .click();
+    });
+
+    await test.step("Then the policy opens inside the app, without loading it again", async () => {
+      await expect(getTitle(page, "Polityka prywatności")).toBeVisible();
+      expect(
+        await page.evaluate(
+          () => (window as Window & { stayedLoaded?: boolean }).stayedLoaded,
+        ),
+      ).toBe(true);
+    });
   });
 
   test("Scenario: A user goes to a section of the privacy policy", async ({

@@ -488,7 +488,7 @@ msgstr "Information: {name}"
 msgid "Inna"
 msgstr "Other"
 
-#: src/components/legal/LegalDocument/LegalDocumentRelated/LegalDocumentRelated.tsx:17
+#: src/components/legal/LegalDocument/LegalDocumentRelated/LegalDocumentRelated.tsx:15
 msgid "Inne dokumenty"
 msgstr "Other documents"
 
@@ -1009,6 +1009,7 @@ msgstr "Show all"
 
 #: src/components/account/SignInPanel/SignInPanel.tsx:118
 #: src/components/legal/LegalDocument/LegalDocumentRelated/LegalDocumentRelated.constants.ts:10
+#: src/components/legal/LegalDocument/LegalDocumentRelated/LegalDocumentRelatedLink/LegalDocumentRelatedLink.test.tsx:18
 msgid "Polityka prywatności"
 msgstr "Privacy policy"
 
@@ -1225,9 +1226,9 @@ msgstr "Listening to interviews on TV"
 msgid "Sondaże"
 msgstr "Polls"
 
-#: src/components/legal/LegalDocument/LegalDocumentToc/LegalDocumentToc.tsx:24
-#: src/components/legal/LegalDocument/LegalDocumentToc/LegalDocumentToc.tsx:34
-#: src/components/legal/LegalDocument/LegalDocumentToc/LegalDocumentToc.tsx:46
+#: src/components/legal/LegalDocument/LegalDocumentToc/LegalDocumentToc.tsx:25
+#: src/components/legal/LegalDocument/LegalDocumentToc/LegalDocumentToc.tsx:35
+#: src/components/legal/LegalDocument/LegalDocumentToc/LegalDocumentToc.tsx:47
 msgid "Spis treści"
 msgstr "Contents"
 
@@ -1725,7 +1726,7 @@ msgctxt "checkpoint-axis-puzzle-hit"
 msgid "Znasz siebie"
 msgstr "You know yourself"
 
-#: src/components/legal/LegalDocument/LegalDocumentRelated/LegalDocumentRelated.tsx:21
+#: src/components/legal/LegalDocument/LegalDocumentRelated/LegalDocumentRelated.tsx:19
 msgid "Zobacz też:"
 msgstr "See also:"
 
