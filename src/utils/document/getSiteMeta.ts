@@ -1,13 +1,26 @@
+import { t } from "@lingui/core/macro";
 import type { MetaDescriptor } from "react-router";
 
-import { SITE_NAME } from "@/constants/document";
+import { OG_LOCALE, SHARE_IMAGE } from "@/constants/document";
 
-// The head tags every page has until its route says otherwise: the name of
-// the site as the title of the document and of its link preview. The root
-// route exports them as its `meta`, so a route can replace them
+import { getShellMeta } from "./getShellMeta";
+import { toShareImageMeta } from "./toShareImageMeta";
+
+// The head tags of the root route, which every page starts from: the kind and
+// language of its link preview and the image of the site. The root route
+// exports them as its `meta`, so a route can replace any of them
 // (`withParentMeta`), which a tag written into the root layout would not
 // allow.
+//
+// They are also the whole head of the empty shell of the app, the HTML the
+// host serves for every address without a page of its own - mostly results.
+// So by default a page is described as a result (`getShellMeta`), which may
+// be indexed; a page that may not (sign-in, not found) says so in its own
+// `meta` (`toPageMeta`).
 export const getSiteMeta = (): MetaDescriptor[] => [
-  { title: SITE_NAME },
-  { property: "og:title", content: SITE_NAME },
+  ...getShellMeta(),
+  { property: "og:type", content: "website" },
+  { property: "og:locale", content: OG_LOCALE },
+  { name: "twitter:card", content: "summary_large_image" },
+  ...toShareImageMeta({ ...SHARE_IMAGE, alt: t`Logo myPolitics` }),
 ];

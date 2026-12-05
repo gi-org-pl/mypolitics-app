@@ -6,6 +6,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "vite";
 
 import { legalDocumentPlugin } from "./src/utils/legal/legalDocumentPlugin";
+import { spaFallbackPreview } from "./src/utils/seo/spaFallbackPreview";
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -17,6 +18,7 @@ export default defineConfig({
     reactRouter(),
     lingui(),
     tailwindcss(),
+    spaFallbackPreview(),
   ],
   resolve: {
     alias: {

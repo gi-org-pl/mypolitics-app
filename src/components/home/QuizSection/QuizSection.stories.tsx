@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { MemoryRouter } from "react-router";
 import { fn, userEvent, within } from "storybook/test";
 
 import { HOME_QUIZZES } from "@/constants/home";
@@ -11,9 +12,16 @@ const meta = {
   parameters: {
     layout: "fullscreen",
   },
+  // The start control of a quiz with a page is a link, which needs a router.
+  decorators: [
+    (Story) => (
+      <MemoryRouter>
+        <Story />
+      </MemoryRouter>
+    ),
+  ],
   args: {
     quizzes: HOME_QUIZZES,
-    onQuizStart: fn(),
     onShowMore: fn(),
     onCreate: fn(),
   },

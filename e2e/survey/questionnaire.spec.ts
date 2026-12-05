@@ -298,7 +298,7 @@ test.describe("Feature: Questionnaire", () => {
             exact: true,
           }),
         })
-        .getByRole("button", { name: "Rozpocznij quiz" })
+        .getByRole("link", { name: "Rozpocznij quiz" })
         .click();
     });
 

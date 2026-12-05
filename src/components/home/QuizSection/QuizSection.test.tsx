@@ -1,4 +1,5 @@
 import { fireEvent, screen, within } from "@testing-library/react";
+import { MemoryRouter } from "react-router";
 import { describe, expect, it, vi } from "vitest";
 
 import type { HomeQuiz } from "@/types/home";
@@ -27,20 +28,20 @@ const QUIZZES: HomeQuiz[] = [
 ];
 
 const renderSection = (quizzes: HomeQuiz[] = QUIZZES) => {
-  const onQuizStart = vi.fn();
   const onShowMore = vi.fn();
   const onCreate = vi.fn();
 
   renderWithI18n(
-    <QuizSection
-      quizzes={quizzes}
-      onQuizStart={onQuizStart}
-      onShowMore={onShowMore}
-      onCreate={onCreate}
-    />,
+    <MemoryRouter>
+      <QuizSection
+        quizzes={quizzes}
+        onShowMore={onShowMore}
+        onCreate={onCreate}
+      />
+    </MemoryRouter>,
   );
 
-  return { onQuizStart, onShowMore, onCreate };
+  return { onShowMore, onCreate };
 };
 
 const getTab = (name: string) => screen.getByRole("tab", { name });
@@ -150,17 +151,27 @@ describe("<QuizSection />", () => {
     });
   });
 
-  describe("when the play button of a quiz is pressed", () => {
-    it("calls onQuizStart with the id of that quiz", () => {
-      const { onQuizStart } = renderSection();
-      const [, socialCard] = screen.getAllByRole("article");
+  describe("given the quizzes of the section", () => {
+    it("links every card to the address of its quiz", () => {
+      renderSection([
+        ...QUIZZES,
+        {
+          id: "prezydencki2025",
+          name: createMessage("Prezydencki 2025"),
+          categories: ["electoral"],
+          tags: [],
+        },
+      ]);
 
-      fireEvent.click(
-        within(socialCard).getByRole("button", { name: "Rozpocznij quiz" }),
-      );
-
-      expect(onQuizStart).toHaveBeenCalledTimes(1);
-      expect(onQuizStart).toHaveBeenCalledWith("polskie-lata-90");
+      expect(
+        screen
+          .getAllByRole("link", { name: "Rozpocznij quiz" })
+          .map((link) => link.getAttribute("href")),
+      ).toEqual([
+        "/quizzes/wyborczy-2023",
+        "/quizzes/polskie-lata-90",
+        "/quizzes/prezydencki2025",
+      ]);
     });
   });
 

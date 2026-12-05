@@ -268,6 +268,10 @@ msgctxt "checkpoint-axis-closeness-single"
 msgid "Na skali „{orientation}” wypadasz wysoko."
 msgstr "On the “{orientation}” scale you score high."
 
+#: src/constants/page-heads.ts
+msgid "Test poglądów politycznych"
+msgstr "Political views test"
+
 #: src/constants/home.ts
 msgid "Jesteśmy w pełni transparentni, nie ukrywamy jak dopasowujemy użytkowników. <0>Sprawdź jak działa algorytm.</0>"
 msgstr "We are fully transparent and do not hide how we match users. <0>See how the algorithm works.</0>"
@@ -330,6 +334,10 @@ msgstr "The bar splits between the two poles of the axis: the closer you are to 
 #: src/components/results/HorizontalBarChart/HorizontalBarChartCategories/HorizontalBarChartCategoryList/HorizontalBarChartCategoryList.tsx
 msgid "Pokaż kategorię: {name}"
 msgstr "Show category: {name}"
+
+#: src/constants/llms.ts
+msgid "Adres e-mail w sprawach serwisu i danych osobowych."
+msgstr "E-mail address for questions about the service and personal data."
 
 #: src/constants/home.ts
 msgid "Dołącz na Discord Fundacji Generacja Innowacja"
@@ -543,6 +551,10 @@ msgstr "Good eye"
 msgid "8 min"
 msgstr "8 min"
 
+#: src/constants/llms.ts
+msgid "Jak działa algorytm myPolitics (PDF)"
+msgstr "How the myPolitics algorithm works (PDF)"
+
 #: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialogBody/OrientationDetailsDialogBody.tsx
 #~ msgid "Strona internetowa"
 #~ msgstr "Website"
@@ -743,6 +755,10 @@ msgstr "Category and its importance"
 msgid "To znaczy?"
 msgstr "Meaning?"
 
+#: src/constants/llms.ts
+msgid "myPolitics to bezpłatne quizy polityczne Fundacji Generacja Innowacja. Pokazują, jakie masz poglądy: najbliższe ideologie i partie oraz miejsce na osiach i kompasie politycznym, i pozwalają porównać wynik ze znajomymi. Quiz rozwiązuje się bez zakładania konta."
+msgstr "myPolitics is the free political quizzes of the Generacja Innowacja Foundation. They show what views you hold: your closest ideologies and parties and your place on the axes and the political compass, and let you compare the result with friends. No account is needed to take a quiz."
+
 #: src/components/editor/OrientationPool/OrientationPool.tsx
 msgid "Nowa orientacja"
 msgstr "New orientation"
@@ -934,6 +950,10 @@ msgctxt "checkpoint-stats-for"
 msgid "Niewielu Was"
 msgstr "There are few of you"
 
+#: src/utils/document/getQuizPageMeta.ts
+msgid "{name} - quiz myPolitics"
+msgstr "{name} - a myPolitics quiz"
+
 #: src/components/shared/Header/HeaderNav/HeaderNav.constants.ts
 msgid "Sondaże"
 msgstr "Polls"
@@ -964,6 +984,10 @@ msgstr "There are no quizzes of this kind yet."
 #: src/components/survey/SurveyDemographics/SurveyDemographicsModal/SurveyDemographicsModal.tsx
 msgid "Twoje dane pozostaną całkowicie anonimowe."
 msgstr "Your data stays completely anonymous."
+
+#: src/constants/page-heads.ts
+msgid "Tej strony nie ma w myPolitics. Wróć na stronę główną i wybierz quiz, który pokaże, jakie masz poglądy polityczne."
+msgstr "This page does not exist on myPolitics. Go back to the home page and pick a quiz that shows what your political views are."
 
 #. placeholder {0}: top.tiedCount
 #: src/components/results/NolanChart/ContributionsDialog/TopAnswersGroup/TopAnswersGroup.tsx
@@ -1146,6 +1170,10 @@ msgstr "{title}:"
 msgid "Wolę nie podawać"
 msgstr "I prefer not to say"
 
+#: src/constants/llms.ts
+msgid "Jawny opis algorytmu, który dopasowuje odpowiedzi do poglądów."
+msgstr "The public description of the algorithm that matches answers to views."
+
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-stats-against"
 msgid "Należysz do {percent}% osób, które nie zgadzają się z tezą „{thesis}”."
@@ -1252,6 +1280,10 @@ msgstr "slightly"
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts
 msgid "Dzielimy przez zero"
 msgstr "Dividing by zero"
+
+#: src/constants/page-heads.ts
+msgid "Mój wynik w quizie myPolitics"
+msgstr "My result in the myPolitics quiz"
 
 #: src/constants/glossary.ts
 #~ msgid "Cechy orientacji, do których uczestnikowi najbliżej, wypisane jako krótkie hasła."
@@ -1405,6 +1437,10 @@ msgstr "The puzzle goes on"
 msgid "myPolitics"
 msgstr "myPolitics"
 
+#: src/constants/page-heads.ts
+msgid "Sprawdź swoje poglądy w darmowych quizach politycznych myPolitics. Poznaj swoją ideologię, najbliższą partię i porównaj wynik ze znajomymi."
+msgstr "Check your views in the free political quizzes of myPolitics. Discover your ideology and your closest party, and compare the result with friends."
+
 #: src/components/account/AccountSetupForm/AccountSetupForm.tsx
 #: src/components/editor/ConfirmDeleteModal/ConfirmDeleteModal.tsx
 msgid "Anuluj"
@@ -1506,6 +1542,10 @@ msgstr "Sign-in interrupted"
 msgid "{0} już jest w: {1}. Nic nie zmieniono."
 msgstr "{0} is already in: {1}. Nothing changed."
 
+#: src/constants/llms.ts
+msgid "Dokumenty"
+msgstr "Documents"
+
 #: src/components/editor/OrientationPool/OrientationPool.tsx
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/OrientationList/OrientationList.tsx
 #: src/components/shared/GlossaryDrawer/GlossaryDrawer.tsx
@@ -1522,10 +1562,18 @@ msgstr "Terms"
 msgid "Wersja {version} z {day}"
 msgstr "Version {version} of {day}"
 
+#: src/constants/llms.ts
+msgid "Kontakt"
+msgstr "Contact"
+
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-nolan-path-partial"
 msgid "W trakcie wykonywania quizu Twoja pozycja przeszła już przez {count} ćwiartki kompasu!"
 msgstr "During the quiz your position has already passed through {count} quadrants of the compass!"
+
+#: src/constants/page-heads.ts
+msgid "myPolitics - quizy polityczne i test poglądów"
+msgstr "myPolitics - political quizzes and a test of your views"
 
 #: src/constants/home.ts
 msgid "<0>Wróć do czasów transformacji!</0> Sprawdź, do której partii lat 90. byłoby Ci najbliżej."
@@ -1600,6 +1648,7 @@ msgid "Pełny opis"
 msgstr "Full description"
 
 #: src/components/shared/Header/HeaderAccount/HeaderAccountSignIn/HeaderAccountSignIn.tsx
+#: src/constants/page-heads.ts
 msgid "Zaloguj się"
 msgstr "Sign in"
 
@@ -1745,6 +1794,14 @@ msgstr "{position} is very close to you at this stage of the quiz."
 msgid "+10K osób"
 msgstr "+10K people"
 
+#: src/constants/page-heads.ts
+msgid "Najbardziej zaawansowany test poglądów politycznych. Poznaj swoją tożsamość, najbliższą ideologię i partię, a wynik porównaj ze znajomymi."
+msgstr "The most advanced test of political views. Discover your identity, your closest ideology and party, and compare the result with friends."
+
+#: src/constants/llms.ts
+msgid "Jak liczymy wyniki"
+msgstr "How results are calculated"
+
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts
 msgid "Zasadnicze zawodowe"
 msgstr "Basic vocational"
@@ -1753,7 +1810,7 @@ msgstr "Basic vocational"
 msgid "Kolorujemy wykresy"
 msgstr "Colouring the charts"
 
-#: src/root.tsx
+#: src/utils/document/getSiteMeta.ts
 msgid "Logo myPolitics"
 msgstr "myPolitics logo"
 
@@ -1857,6 +1914,10 @@ msgstr "End the comparison"
 msgid "Sprawdź wyjaśnienie"
 msgstr "Check the explanation"
 
+#: src/constants/page-heads.ts
+msgid "Zobacz mój wynik w quizie myPolitics i sprawdź, jakie poglądy polityczne masz Ty: ideologię, najbliższą partię i porównanie ze znajomymi."
+msgstr "See my result in the myPolitics quiz and find out what political views you hold: your ideology, closest party and a comparison with friends."
+
 #: src/constants/quiz-draft.ts
 msgid "Uzupełnij oś"
 msgstr "Complete the axis"
@@ -1950,6 +2011,7 @@ msgid "Wyszło inaczej, niż się spodziewasz."
 msgstr "It came out differently than you expect."
 
 #: src/components/shared/Header/HeaderNav/HeaderNav.constants.ts
+#: src/constants/llms.ts
 msgid "Quizy"
 msgstr "Quizzes"
 
@@ -2116,6 +2178,10 @@ msgstr "We care about your privacy: your personal data (including your e-mail ad
 msgid "Zwykła oś"
 msgstr "Regular axis"
 
+#: src/constants/llms.ts
+msgid "Fundacja, która prowadzi myPolitics."
+msgstr "The foundation that runs myPolitics."
+
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-stats-against"
 msgid "Jesteś w małej grupie"
@@ -2241,6 +2307,10 @@ msgstr "Orientation type"
 msgid "Płeć"
 msgstr "Gender"
 
+#: src/constants/page-heads.ts
+msgid "Nie znaleziono strony"
+msgstr "Page not found"
+
 #: src/components/shared/OrientationPill/OrientationPillRemove/OrientationPillRemove.tsx
 msgid "Usuń: {name}"
 msgstr "Remove: {name}"
@@ -2338,6 +2408,10 @@ msgstr "Disagree"
 msgid "<0>Regulamin</0> i <1>Politykę prywatności</1>."
 msgstr "the <0>Terms</0> and the <1>Privacy policy</1>."
 
+#: src/constants/page-heads.ts
+msgid "Quiz prezydencki 2025"
+msgstr "Presidential quiz 2025"
+
 #. placeholder {0}: labelOf(active)
 #: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts
 msgid "Podniesiono: {0}."
@@ -2392,6 +2466,14 @@ msgstr "Backspace"
 #: src/constants/quiz-draft.ts
 msgid "Jednokrotny wybór"
 msgstr "Single choice"
+
+#: src/constants/page-heads.ts
+msgid "Zaloguj się do myPolitics lub załóż konto, w którym tworzysz własne quizy. Quizy rozwiążesz bez logowania."
+msgstr "Sign in to myPolitics or create the account you make your own quizzes in. You can take quizzes without signing in."
+
+#: src/constants/page-heads.ts
+msgid "Sprawdź, który kandydat w wyborach prezydenckich 2025 ma poglądy najbliższe Twoim, i porównaj z nimi swoje odpowiedzi."
+msgstr "See which candidate in the 2025 presidential election holds the views closest to yours, and compare your answers with theirs."
 
 #: src/components/survey/SurveyEmailCapture/SurveyEmailCapture.tsx
 msgid "Wyślemy na Twój e-mail link do wyników, dzięki czemu łatwo do nich wrócisz."
