@@ -94,3 +94,12 @@ export const ORIENTATION_COVERAGE_THRESHOLD = 0.8;
 // How many orientations and how many questions each card of a comparison
 // picks.
 export const INSIGHT_COUNT = 3;
+
+// The most times the markers of a map are pushed apart. Each pass moves every
+// pair that is too close; a few are enough for six markers, and the limit
+// keeps a map too small for all of them from being worked on for ever.
+export const MAP_MARKER_PASSES = 50;
+
+// How close two pixel positions may be and still count as touching: the
+// arithmetic of moving markers leaves rounding errors far below a pixel.
+export const PIXEL_EPSILON = 1e-6;
