@@ -18,6 +18,10 @@ export const MOCKED_QUIZ_PROJECT_IDS: Record<string, string> = {
   "warszawski-radar-wyborczy": "6604a631-7ccf-4d00-8008-1658cf000001",
   "eurowyborczy-2024": "664b9e84-21aa-4a90-8007-ed7bdd000001",
   "polityka-usa": "604d5c72-4cb5-45b0-8006-901e9b000001",
+  "2137values": "6050b1e9-4cb5-45b0-8006-bdebdf000001",
+  "600-pytan": "604cdf35-6ab3-48a0-8007-55286e000001",
+  "polskie-lata-90": "604d27cc-4e81-4ee0-8006-4fc505000001",
+  "kraje-starozytne": "606d83eb-9e9c-4380-8006-447f27000001",
 };
 
 // The API has no slugs, so the map is kept by hand: one entry per quiz that

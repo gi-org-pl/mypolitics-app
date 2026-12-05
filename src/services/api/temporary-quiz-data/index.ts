@@ -1,8 +1,12 @@
 import type { MockedQuizSource } from "@/types/quiz-mock";
 import type { OwnResultModule } from "@/types/results";
+import { TEMPORARY_600_PYTAN_RESULT_MODULES } from "./result-modules-600-pytan";
+import { TEMPORARY_2137VALUES_RESULT_MODULES } from "./result-modules-2137values";
 import { TEMPORARY_EUROWYBORCZY_2024_RESULT_MODULES } from "./result-modules-eurowyborczy-2024";
+import { TEMPORARY_KRAJE_STAROZYTNE_RESULT_MODULES } from "./result-modules-kraje-starozytne";
 import { TEMPORARY_MYPOLITICS_RESULT_MODULES } from "./result-modules-mypolitics";
 import { TEMPORARY_POLITYKA_USA_RESULT_MODULES } from "./result-modules-polityka-usa";
+import { TEMPORARY_POLSKIE_LATA_90_RESULT_MODULES } from "./result-modules-polskie-lata-90";
 import { TEMPORARY_PREZYDENCKI2025_RESULT_MODULES } from "./result-modules-prezydencki2025";
 import { TEMPORARY_WARSZAWSKI_RADAR_WYBORCZY_RESULT_MODULES } from "./result-modules-warszawski-radar-wyborczy";
 import { TEMPORARY_WYBORCZY_2023_RESULT_MODULES } from "./result-modules-wyborczy-2023";
@@ -32,6 +36,10 @@ export const TEMPORARY_RESULT_MODULE_LISTS: Record<string, OwnResultModule[]> =
       TEMPORARY_WARSZAWSKI_RADAR_WYBORCZY_RESULT_MODULES,
     "eurowyborczy-2024": TEMPORARY_EUROWYBORCZY_2024_RESULT_MODULES,
     "polityka-usa": TEMPORARY_POLITYKA_USA_RESULT_MODULES,
+    "2137values": TEMPORARY_2137VALUES_RESULT_MODULES,
+    "600-pytan": TEMPORARY_600_PYTAN_RESULT_MODULES,
+    "polskie-lata-90": TEMPORARY_POLSKIE_LATA_90_RESULT_MODULES,
+    "kraje-starozytne": TEMPORARY_KRAJE_STAROZYTNE_RESULT_MODULES,
   };
 
 // The quizzes the mock of whole quizzes serves (`TEMPORARY_MOCKED_QUIZZES`),
