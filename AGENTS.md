@@ -555,8 +555,10 @@ assumptions about the frame it was drawn in.
   touched that got re-formatted — restore it, do not commit it).
 - A commit contains only files that belong to the task. Stage paths explicitly; no `git add -A`.
 
-- A merge of main that conflicts in `src/locales/*/messages.po`: take either side, then run
-  `yarn i18n:extract` and commit the result. Never hand-merge the catalogues.
+- A merge of main that conflicts in `src/locales/*/messages.po`: keep BOTH sides of every conflict
+  block (delete only the markers), run `yarn i18n:extract` (it deduplicates and sorts), then check
+  that `yarn i18n:compile` works and no `msgstr` went empty. Never take just one side: extract
+  re-adds the other side's entries with an empty translation.
 
 ### 8.3 Pull requests
 
