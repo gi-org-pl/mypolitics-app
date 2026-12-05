@@ -1,0 +1,97 @@
+import { useLingui } from "@lingui/react/macro";
+
+import { GlossaryButton } from "@/components/shared/GlossaryButton/GlossaryButton";
+import { PATHS } from "@/constants/paths";
+import { getTabPanelIdentity } from "@/utils/dom/getTabPanelIdentity";
+import { EditorConflictModal } from "./EditorConflictModal/EditorConflictModal";
+import { EditorLocalNotice } from "./EditorLocalNotice/EditorLocalNotice";
+import { EditorSaveStatus } from "./EditorSaveStatus/EditorSaveStatus";
+import { EditorSendButton } from "./EditorSendButton/EditorSendButton";
+import type { EditorShellProps } from "./EditorShell.types";
+import { EditorTabs } from "./EditorTabs/EditorTabs";
+import { EditorTitle } from "./EditorTitle/EditorTitle";
+import { EditorTodo } from "./EditorTodo/EditorTodo";
+import { EditorTryLink } from "./EditorTryLink/EditorTryLink";
+import { useEditorShell } from "./utils/useEditorShell";
+
+// The frame around the editor's tabs. On a computer: a card with the title
+// and its save status on the left, and Słowniczek, Wypróbuj, "Do
+// uzupełnienia" and "Wyślij do sprawdzenia" on the right, over the tabs. On a
+// phone the same controls rearrange: one row of the title, Wypróbuj and
+// Słowniczek, the status line with "Do uzupełnienia n", and the send button
+// in a bar at the bottom. Each control exists once; only the layout changes.
+// On a phone the title spans the first two columns of a four-column grid, so
+// the width "Do uzupełnienia" needs in the second row never narrows it.
+export const EditorShell = ({ panels, onSend }: EditorShellProps) => {
+  const { t } = useLingui();
+  const shell = useEditorShell();
+  const panel = getTabPanelIdentity(shell.tab);
+
+  return (
+    <div className="flex w-full flex-col bg-white md:rounded-3xl md:border md:border-gi-dark-ash">
+      <section
+        aria-label={t`Nagłówek edytora`}
+        className="grid grid-cols-[minmax(0,1fr)_auto_auto_auto] items-center gap-2 px-4 py-3 md:flex md:gap-4 md:px-6 md:py-5"
+      >
+        <div className="contents md:flex md:min-w-0 md:flex-1 md:flex-col md:items-start md:gap-1">
+          <div className="col-span-2 col-start-1 row-start-1 min-w-0">
+            <EditorTitle
+              title={shell.title}
+              isReadOnly={shell.isReadOnly}
+              onRename={shell.rename}
+            />
+          </div>
+          <div className="col-start-1 row-start-2 min-w-0">
+            <EditorSaveStatus
+              saveStatus={shell.saveStatus}
+              quizStatus={shell.draft.status}
+              isReady={shell.isReady}
+              onRetry={shell.retry}
+              onExport={shell.exportDraft}
+            />
+          </div>
+        </div>
+        <div className="contents md:flex md:shrink-0 md:items-center md:gap-2">
+          <div className="col-start-4 row-start-1 md:mr-2">
+            <GlossaryButton isCompactOnPhone />
+          </div>
+          <EditorTryLink
+            to={PATHS.editorTry(shell.draft.id, shell.tab)}
+            className="col-start-3 row-start-1"
+          />
+          <EditorTodo
+            issues={shell.issues}
+            draft={shell.draft}
+            onSelect={shell.jump}
+            className="col-span-3 col-start-2 row-start-2 justify-self-end"
+          />
+          {!shell.isReadOnly && (
+            <EditorSendButton
+              blockingCount={shell.blockingCount}
+              onSend={onSend}
+            />
+          )}
+        </div>
+      </section>
+      <EditorLocalNotice onExport={shell.exportDraft} />
+      <EditorTabs
+        tab={shell.tab}
+        counts={shell.counts}
+        onChange={shell.setTab}
+      />
+      <div
+        role="tabpanel"
+        id={panel.id}
+        aria-labelledby={panel.labelledBy}
+        className="flex flex-col gap-4 bg-gi-ash px-4 pt-4 pb-32 md:rounded-b-3xl md:p-6"
+      >
+        {panels[shell.tab]}
+      </div>
+      <EditorConflictModal
+        isOpen={shell.saveStatus === "conflict"}
+        onReload={shell.reload}
+        onExport={shell.exportDraft}
+      />
+    </div>
+  );
+};

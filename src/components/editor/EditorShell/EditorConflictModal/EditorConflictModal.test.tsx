@@ -1,0 +1,45 @@
+import { fireEvent, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+
+import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
+
+import { EditorConflictModal } from "./EditorConflictModal";
+
+describe("<EditorConflictModal />", () => {
+  describe("given a conflict", () => {
+    it("offers to load the stored draft or to export this tab's version", () => {
+      const onReload = vi.fn();
+      const onExport = vi.fn();
+      renderWithI18n(
+        <EditorConflictModal isOpen onReload={onReload} onExport={onExport} />,
+      );
+
+      expect(
+        screen.getByText("Szkic zmienił się w innej karcie"),
+      ).toBeVisible();
+      fireEvent.click(
+        screen.getByRole("button", { name: "Eksportuj tę wersję" }),
+      );
+      fireEvent.click(
+        screen.getByRole("button", { name: "Wczytaj zapisany szkic" }),
+      );
+
+      expect(onExport).toHaveBeenCalledTimes(1);
+      expect(onReload).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  describe("given no conflict", () => {
+    it("is not shown", () => {
+      renderWithI18n(
+        <EditorConflictModal
+          isOpen={false}
+          onReload={vi.fn()}
+          onExport={vi.fn()}
+        />,
+      );
+
+      expect(screen.queryByText("Szkic zmienił się w innej karcie")).toBeNull();
+    });
+  });
+});
