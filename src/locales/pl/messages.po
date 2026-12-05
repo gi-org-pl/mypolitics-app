@@ -267,6 +267,7 @@ msgid "Algorytm jest jawny"
 msgstr "Algorytm jest jawny"
 
 #: src/components/account/AccountSetupForm/AccountSetupForm.tsx:132
+#: src/components/editor/ConfirmDeleteModal/ConfirmDeleteModal.tsx:48
 msgid "Anuluj"
 msgstr "Anuluj"
 
@@ -275,11 +276,11 @@ msgctxt "checkpoint-axis-puzzle-hit"
 msgid "Bez pudła"
 msgstr "Bez pudła"
 
-#: src/constants/quiz-draft.ts:40
+#: src/constants/quiz-draft.ts:43
 msgid "Biegun"
 msgstr "Biegun"
 
-#: src/constants/quiz-draft.ts:40
+#: src/constants/quiz-draft.ts:43
 msgid "Bieguny"
 msgstr "Bieguny"
 
@@ -416,23 +417,23 @@ msgctxt "checkpoint-position-puzzle-hit"
 msgid "Dobre oko"
 msgstr "Dobre oko"
 
-#: src/constants/quiz-draft.ts:210
+#: src/constants/quiz-draft.ts:261
 msgid "Dodaj moduł wyników"
 msgstr "Dodaj moduł wyników"
 
-#: src/constants/quiz-draft.ts:206
+#: src/constants/quiz-draft.ts:257
 msgid "Dodaj odpowiedzi"
 msgstr "Dodaj odpowiedzi"
 
-#: src/constants/quiz-draft.ts:203
+#: src/constants/quiz-draft.ts:254
 msgid "Dodaj orientację"
 msgstr "Dodaj orientację"
 
-#: src/constants/quiz-draft.ts:204
+#: src/constants/quiz-draft.ts:255
 msgid "Dodaj pytania (min. 3)"
 msgstr "Dodaj pytania (min. 3)"
 
-#: src/constants/quiz-draft.ts:60
+#: src/constants/quiz-draft.ts:63
 msgid "Dół"
 msgstr "Dół"
 
@@ -475,7 +476,7 @@ msgstr "Generacja Innowacja"
 msgid "Google"
 msgstr "Google"
 
-#: src/constants/quiz-draft.ts:60
+#: src/constants/quiz-draft.ts:63
 msgid "Góra"
 msgstr "Góra"
 
@@ -487,11 +488,11 @@ msgstr "Gotowe"
 msgid "Grupa osi: główna oś, a po otwarciu węższe osie tej samej grupy."
 msgstr "Grupa osi: główna oś, a po otwarciu węższe osie tej samej grupy."
 
-#: src/constants/quiz-draft.ts:34
+#: src/constants/quiz-draft.ts:37
 msgid "Idea"
 msgstr "Idea"
 
-#: src/constants/quiz-draft.ts:34
+#: src/constants/quiz-draft.ts:37
 msgid "Idee"
 msgstr "Idee"
 
@@ -520,8 +521,8 @@ msgstr "Informacje: {name}"
 msgid "Inna"
 msgstr "Inna"
 
-#: src/constants/quiz-draft.ts:41
-#: src/constants/quiz-draft.ts:41
+#: src/constants/quiz-draft.ts:44
+#: src/constants/quiz-draft.ts:44
 msgid "Inne"
 msgstr "Inne"
 
@@ -563,7 +564,7 @@ msgctxt "checkpoint-axis-closeness-single"
 msgid "Jedno jest jasne"
 msgstr "Jedno jest jasne"
 
-#: src/constants/quiz-draft.ts:67
+#: src/constants/quiz-draft.ts:70
 msgid "Jednokrotny wybór"
 msgstr "Jednokrotny wybór"
 
@@ -666,8 +667,8 @@ msgstr "Lewa dolna ćwiartka"
 msgid "Lewa górna ćwiartka"
 msgstr "Lewa górna ćwiartka"
 
-#: src/constants/quiz-draft.ts:48
-#: src/constants/quiz-draft.ts:54
+#: src/constants/quiz-draft.ts:51
+#: src/constants/quiz-draft.ts:57
 msgid "Lewa strona"
 msgstr "Lewa strona"
 
@@ -735,11 +736,11 @@ msgstr "Miasto od 50 do 200 tys. mieszkańców"
 msgid "Miasto powyżej 500 tys. mieszkańców"
 msgstr "Miasto powyżej 500 tys. mieszkańców"
 
-#: src/constants/quiz-draft.ts:39
+#: src/constants/quiz-draft.ts:42
 msgid "Miejsca"
 msgstr "Miejsca"
 
-#: src/constants/quiz-draft.ts:39
+#: src/constants/quiz-draft.ts:42
 msgid "Miejsce"
 msgstr "Miejsce"
 
@@ -874,7 +875,7 @@ msgstr "Nie udało się zapisać konta. Spróbuj jeszcze raz."
 msgid "Nie udało się zapisać Twoich odpowiedzi. Sprawdź połączenie i spróbuj ponownie."
 msgstr "Nie udało się zapisać Twoich odpowiedzi. Sprawdź połączenie i spróbuj ponownie."
 
-#: src/constants/quiz-draft.ts:81
+#: src/constants/quiz-draft.ts:84
 msgid "Nie zgadzam się"
 msgstr "Nie zgadzam się"
 
@@ -959,11 +960,11 @@ msgstr "Odwiedź nasz profil na X"
 msgid "Okno {inflectedName} zostało zamknięte przed końcem logowania. Spróbuj jeszcze raz."
 msgstr "Okno {inflectedName} zostało zamknięte przed końcem logowania. Spróbuj jeszcze raz."
 
-#: src/constants/quiz-draft.ts:30
+#: src/constants/quiz-draft.ts:33
 msgid "Organizacja"
 msgstr "Organizacja"
 
-#: src/constants/quiz-draft.ts:31
+#: src/constants/quiz-draft.ts:34
 msgid "Organizacje"
 msgstr "Organizacje"
 
@@ -999,7 +1000,7 @@ msgstr "Pełny opis"
 msgid "Pierwsze logowanie zakłada konto, w którym tworzysz quizy. Quizy rozwiążesz bez logowania."
 msgstr "Pierwsze logowanie zakłada konto, w którym tworzysz quizy. Quizy rozwiążesz bez logowania."
 
-#: src/constants/quiz-draft.ts:58
+#: src/constants/quiz-draft.ts:61
 msgid "Pionowa w kompasie"
 msgstr "Pionowa w kompasie"
 
@@ -1100,7 +1101,7 @@ msgstr "porównanie z {name}"
 msgid "porównanie z {name}: {value}%"
 msgstr "porównanie z {name}: {value}%"
 
-#: src/constants/quiz-draft.ts:38
+#: src/constants/quiz-draft.ts:41
 msgid "Postać"
 msgstr "Postać"
 
@@ -1109,7 +1110,7 @@ msgctxt "checkpoint-position-puzzle-hit"
 msgid "Postać najbliższa Twoim odpowiedziom to jak dotąd {position}."
 msgstr "Postać najbliższa Twoim odpowiedziom to jak dotąd {position}."
 
-#: src/constants/quiz-draft.ts:38
+#: src/constants/quiz-draft.ts:41
 msgid "Postacie"
 msgstr "Postacie"
 
@@ -1121,7 +1122,7 @@ msgstr "Postęp quizu"
 msgid "Powyższe dane w przyszłości pozwolą Ci porównać się z innymi!"
 msgstr "Powyższe dane w przyszłości pozwolą Ci porównać się z innymi!"
 
-#: src/constants/quiz-draft.ts:52
+#: src/constants/quiz-draft.ts:55
 msgid "Pozioma w kompasie"
 msgstr "Pozioma w kompasie"
 
@@ -1141,8 +1142,8 @@ msgstr "Prawa dolna ćwiartka"
 msgid "Prawa górna ćwiartka"
 msgstr "Prawa górna ćwiartka"
 
-#: src/constants/quiz-draft.ts:48
-#: src/constants/quiz-draft.ts:54
+#: src/constants/quiz-draft.ts:51
+#: src/constants/quiz-draft.ts:57
 msgid "Prawa strona"
 msgstr "Prawa strona"
 
@@ -1194,27 +1195,27 @@ msgstr "Pudło!"
 msgid "Pytania"
 msgstr "Pytania"
 
-#: src/constants/quiz-draft.ts:214
+#: src/constants/quiz-draft.ts:265
 msgid "Pytanie ma bardzo dużo odpowiedzi"
 msgstr "Pytanie ma bardzo dużo odpowiedzi"
 
-#: src/constants/quiz-draft.ts:217
+#: src/constants/quiz-draft.ts:268
 msgid "Quiz ma bardzo dużo kategorii"
 msgstr "Quiz ma bardzo dużo kategorii"
 
-#: src/constants/quiz-draft.ts:218
+#: src/constants/quiz-draft.ts:269
 msgid "Quiz ma bardzo dużo modułów wyników"
 msgstr "Quiz ma bardzo dużo modułów wyników"
 
-#: src/constants/quiz-draft.ts:215
+#: src/constants/quiz-draft.ts:266
 msgid "Quiz ma bardzo dużo orientacji"
 msgstr "Quiz ma bardzo dużo orientacji"
 
-#: src/constants/quiz-draft.ts:216
+#: src/constants/quiz-draft.ts:267
 msgid "Quiz ma bardzo dużo osi"
 msgstr "Quiz ma bardzo dużo osi"
 
-#: src/constants/quiz-draft.ts:213
+#: src/constants/quiz-draft.ts:264
 msgid "Quiz ma bardzo dużo pytań"
 msgstr "Quiz ma bardzo dużo pytań"
 
@@ -1367,11 +1368,11 @@ msgstr "Strona główna"
 msgid "Stwórz własny"
 msgstr "Stwórz własny"
 
-#: src/constants/quiz-draft.ts:37
+#: src/constants/quiz-draft.ts:40
 msgid "Styl"
 msgstr "Styl"
 
-#: src/constants/quiz-draft.ts:37
+#: src/constants/quiz-draft.ts:40
 msgid "Style"
 msgstr "Style"
 
@@ -1475,11 +1476,11 @@ msgstr "To widać coraz wyraźniej"
 msgid "To znaczy?"
 msgstr "To znaczy?"
 
-#: src/constants/quiz-draft.ts:35
+#: src/constants/quiz-draft.ts:38
 msgid "Tożsamość"
 msgstr "Tożsamość"
 
-#: src/constants/quiz-draft.ts:35
+#: src/constants/quiz-draft.ts:38
 msgid "Tożsamości"
 msgstr "Tożsamości"
 
@@ -1572,7 +1573,7 @@ msgstr "Tylko do jednej z tych opcji jest Ci naprawdę blisko. Wskaż ją!"
 msgid "Tylko niezgodność"
 msgstr "Tylko niezgodność"
 
-#: src/components/editor/OrientationTypeSelect/OrientationTypeSelect.tsx:24
+#: src/components/editor/OrientationTypeSelect/OrientationTypeSelect.tsx:28
 msgid "Typ orientacji"
 msgstr "Typ orientacji"
 
@@ -1584,11 +1585,19 @@ msgstr "Ukryj osie"
 msgid "Ukryta postać jest blisko Ciebie"
 msgstr "Ukryta postać jest blisko Ciebie"
 
-#: src/constants/quiz-draft.ts:212
+#: src/components/editor/ConfirmDeleteModal/ConfirmDeleteModal.tsx:56
+msgid "Usuń"
+msgstr "Usuń"
+
+#: src/components/editor/ConfirmDeleteModal/ConfirmDeleteModal.tsx:67
+msgid "Usunie się też z:"
+msgstr "Usunie się też z:"
+
+#: src/constants/quiz-draft.ts:263
 msgid "Uzupełnij moduł wyników"
 msgstr "Uzupełnij moduł wyników"
 
-#: src/constants/quiz-draft.ts:209
+#: src/constants/quiz-draft.ts:260
 msgid "Uzupełnij oś"
 msgstr "Uzupełnij oś"
 
@@ -1601,15 +1610,28 @@ msgstr "W trakcie wykonywania quizu Twoja pozycja przeszła już przez {count} �
 msgid "W tym teście otrzymasz dostosowaną pod siebie kartę tożsamości"
 msgstr "W tym teście otrzymasz dostosowaną pod siebie kartę tożsamości"
 
+#: src/components/editor/WeightMenu/WeightMenu.tsx:32
+msgid "Waga"
+msgstr "Waga"
+
+#: src/components/editor/WeightMenu/WeightMenuOptions/WeightMenuOptions.tsx:30
+#: src/components/editor/WeightMenu/WeightMenuOptions/WeightMenuOptions.tsx:34
+msgid "Waga odpowiedzi"
+msgstr "Waga odpowiedzi"
+
+#: src/components/editor/WeightMenu/WeightMenu.tsx:28
+msgid "Waga odpowiedzi: ×{shown}"
+msgstr "Waga odpowiedzi: ×{shown}"
+
 #: src/constants/home.ts:252
 msgid "Warszawski Radar Wyborczy"
 msgstr "Warszawski Radar Wyborczy"
 
-#: src/constants/quiz-draft.ts:36
+#: src/constants/quiz-draft.ts:39
 msgid "Wartość"
 msgstr "Wartość"
 
-#: src/constants/quiz-draft.ts:36
+#: src/constants/quiz-draft.ts:39
 msgid "Wartości"
 msgstr "Wartości"
 
@@ -1655,15 +1677,15 @@ msgstr "Wpisz nazwę, którą podpiszemy Twoje quizy."
 msgid "Wpisz pełny adres e-mail, na przykład twoj@mail.com."
 msgstr "Wpisz pełny adres e-mail, na przykład twoj@mail.com."
 
-#: src/constants/quiz-draft.ts:207
+#: src/constants/quiz-draft.ts:258
 msgid "Wpisz treść odpowiedzi"
 msgstr "Wpisz treść odpowiedzi"
 
-#: src/constants/quiz-draft.ts:205
+#: src/constants/quiz-draft.ts:256
 msgid "Wpisz treść pytania"
 msgstr "Wpisz treść pytania"
 
-#: src/constants/quiz-draft.ts:202
+#: src/constants/quiz-draft.ts:253
 msgid "Wpisz tytuł quizu"
 msgstr "Wpisz tytuł quizu"
 
@@ -1683,7 +1705,7 @@ msgstr "Wróć do grup, zamknij grupę: {name}"
 msgid "Wróć do kategorii"
 msgstr "Wróć do kategorii"
 
-#: src/constants/quiz-draft.ts:211
+#: src/constants/quiz-draft.ts:262
 msgid "Wskaż orientacje w nagłówku"
 msgstr "Wskaż orientacje w nagłówku"
 
@@ -1775,7 +1797,7 @@ msgstr "Za"
 msgid "Zacznij od nowa"
 msgstr "Zacznij od nowa"
 
-#: src/constants/quiz-draft.ts:208
+#: src/constants/quiz-draft.ts:259
 msgid "Żadna odpowiedź nie wpływa na wynik"
 msgstr "Żadna odpowiedź nie wpływa na wynik"
 
@@ -1825,11 +1847,11 @@ msgstr "Zapisz swoje wyniki!"
 msgid "Zasadnicze zawodowe"
 msgstr "Zasadnicze zawodowe"
 
-#: src/constants/quiz-draft.ts:83
+#: src/constants/quiz-draft.ts:86
 msgid "Zdecydowanie się nie zgadzam"
 msgstr "Zdecydowanie się nie zgadzam"
 
-#: src/constants/quiz-draft.ts:76
+#: src/constants/quiz-draft.ts:79
 msgid "Zdecydowanie się zgadzam"
 msgstr "Zdecydowanie się zgadzam"
 
@@ -1846,7 +1868,7 @@ msgctxt "checkpoint-position-puzzle-ask"
 msgid "Zgadnij, kto to"
 msgstr "Zgadnij, kto to"
 
-#: src/constants/quiz-draft.ts:80
+#: src/constants/quiz-draft.ts:83
 msgid "Zgadzam się"
 msgstr "Zgadzam się"
 
@@ -1886,6 +1908,6 @@ msgstr "Zweryfikowany"
 msgid "Zwiń"
 msgstr "Zwiń"
 
-#: src/constants/quiz-draft.ts:46
+#: src/constants/quiz-draft.ts:49
 msgid "Zwykła oś"
 msgstr "Zwykła oś"

@@ -6,7 +6,9 @@ import {
   LOGO_REST_PIECES,
   LOGO_ROWS,
 } from "../HeaderLogo.constants";
+import { getLogoFillBlend } from "./getLogoFillBlend";
 import { getLogoFrame } from "./getLogoFrame";
+import { getLogoRowState } from "./getLogoRowState";
 
 const SAMPLE_STEP_MS = 10;
 
@@ -48,15 +50,48 @@ describe("getLogoFrame()", () => {
     });
   });
 
+  describe("given the middle of the first beat", () => {
+    it("fills every piece of the top row with an even blend of its two colours", () => {
+      const [beat] = LOGO_BEATS;
+      const frame = getLogoFrame(beat.startMs + beat.durationMs / 2);
+
+      for (const [index, piece] of frame.entries()) {
+        const { row, side } = LOGO_REST_PIECES[index];
+
+        if (row !== 0) continue;
+
+        const { quiz, blue } = LOGO_ROWS[row].fillClassNames;
+
+        expect(piece.fill).toBe(
+          getLogoFillBlend({
+            fromClassName: blue[side],
+            toClassName: quiz[side],
+            share: 0.5,
+          }),
+        );
+      }
+    });
+  });
+
   describe("given any moment of the animation", () => {
-    it("fills every piece with one of its two colours, never anything between", () => {
+    it("keeps the class of the nearer of a piece's two colours, under a blend of them", () => {
       for (const elapsedMs of getSampleTimes()) {
         for (const [index, piece] of getLogoFrame(elapsedMs).entries()) {
           const { row, side, id } = LOGO_REST_PIECES[index];
           const { quiz, blue } = LOGO_ROWS[row].fillClassNames;
+          const { quizShare } = getLogoRowState(row, elapsedMs);
 
           expect(piece.id).toBe(id);
-          expect([quiz[side], blue[side]]).toContain(piece.fillClassName);
+          expect(piece.fillClassName).toBe(
+            quizShare >= 0.5 ? quiz[side] : blue[side],
+          );
+          expect(piece.fill).toBe(
+            getLogoFillBlend({
+              fromClassName: blue[side],
+              toClassName: quiz[side],
+              share: quizShare,
+            }),
+          );
         }
       }
     });

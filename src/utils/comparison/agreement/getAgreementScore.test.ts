@@ -6,15 +6,14 @@ import {
   type OrientationSide,
 } from "@/types/comparison";
 import type { ResultAnswer } from "@/types/results";
-import { createOrientation } from "@/utils/vitest/createOrientation";
-import { createScoredQuestion } from "@/utils/vitest/survey/createScoredQuestion";
-
 import {
   comparisonQuiz,
   friendSide,
   leftSide,
   takerAnswers,
-} from "./comparison.fixtures";
+} from "@/utils/comparison/comparison.fixtures";
+import { createOrientation } from "@/utils/vitest/createOrientation";
+import { createScoredQuestion } from "@/utils/vitest/survey/createScoredQuestion";
 import { getAgreementScore } from "./getAgreementScore";
 
 const withFriend = (answers: ResultAnswer[]): FriendSide => ({
