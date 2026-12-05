@@ -10,8 +10,11 @@ const DEFAULT_COLUMN = "start";
 // (`GET /v1/survey/{id}/result-sections?lang=...`): each with the identifier
 // the mock makes from the survey's, by its place
 // (`MOCK_ID_SUFFIXES.resultSection`), the defaults the API fills in, and its
-// texts in the language asked for - a text not written in it is left out, as
-// the API leaves it out.
+// texts in the language it is given - a text not written in it is left out, as
+// the API leaves it out. The mock gives it the quiz's default language: the
+// mocked quizzes are written in Polish only, and the mock refuses any other
+// `lang` with a 400, as the API does for a language a survey is not written
+// in, so the app asks again without one.
 export const toMockSectionReplies = (
   sections: readonly BundleResultSection[],
   surveyId: string,
