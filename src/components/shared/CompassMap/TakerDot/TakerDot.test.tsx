@@ -94,6 +94,15 @@ describe("<TakerDot />", () => {
     });
   });
 
+  describe("given that the map draws a region in place of the halo", () => {
+    it("draws the dot without the halo", () => {
+      render(<TakerDot position={at(0, 0)} hasHalo={false} />);
+
+      expect(screen.getByTestId("nolan-chart-dot")).toBeInTheDocument();
+      expect(screen.queryByTestId("nolan-chart-halo")).not.toBeInTheDocument();
+    });
+  });
+
   it("draws the dot above the halo", () => {
     render(<TakerDot position={at(0, 0)} />);
 

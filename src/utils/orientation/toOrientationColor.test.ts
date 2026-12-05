@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 
+import { ORIENTATION_PALETTE } from "@/constants/color";
+
 import { toOrientationColor } from "./toOrientationColor";
 
 describe("toOrientationColor()", () => {
@@ -60,9 +62,30 @@ describe("toOrientationColor()", () => {
     });
   });
 
-  describe("given a value that is not a string", () => {
+  describe("given a palette id", () => {
+    it("returns the palette's colour, for a number and for text", () => {
+      expect(toOrientationColor(1)).toBe(ORIENTATION_PALETTE[0]);
+      expect(toOrientationColor("22")).toBe("#4C75B2");
+      expect(toOrientationColor(" 45 ")).toBe(ORIENTATION_PALETTE[44]);
+    });
+
+    it("returns undefined for an id the palette does not have", () => {
+      expect(
+        toOrientationColor(ORIENTATION_PALETTE.length + 1),
+      ).toBeUndefined();
+      expect(toOrientationColor(0)).toBeUndefined();
+      expect(toOrientationColor("0")).toBeUndefined();
+    });
+
+    it("returns undefined for a number that is not a whole positive one", () => {
+      expect(toOrientationColor(2.5)).toBeUndefined();
+      expect(toOrientationColor(-3)).toBeUndefined();
+    });
+  });
+
+  describe("given a value that is neither text nor a number", () => {
     it("returns undefined", () => {
-      expect(toOrientationColor(123 as unknown as string)).toBeUndefined();
+      expect(toOrientationColor(true as unknown as string)).toBeUndefined();
     });
   });
 });
