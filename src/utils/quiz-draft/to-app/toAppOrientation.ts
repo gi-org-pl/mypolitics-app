@@ -1,15 +1,10 @@
 import { APP_ORIENTATION_TYPES } from "@/constants/quiz-draft";
-import type { OrientationForms, QuizOrientation } from "@/types/orientation";
+import type { QuizOrientation } from "@/types/orientation";
 import type { OrientationDraft } from "@/types/quiz-draft";
 
 import { readSetting } from "./readSetting";
 import { readText } from "./readText";
-
-const toForms = (
-  masculine?: string,
-  feminine?: string,
-): OrientationForms | undefined =>
-  masculine || feminine ? { masculine, feminine } : undefined;
+import { toForms } from "./toForms";
 
 // An orientation of the draft as the app's orientation, in one language.
 export const toAppOrientation = (
