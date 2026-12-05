@@ -41,3 +41,33 @@ export interface AvatarSymbolCategory {
   label: MessageDescriptor;
   symbols: readonly string[];
 }
+
+// One layer of a part's drawing: SVG markup with paint tokens, drawn only
+// when the avatar sets the paint `when` names, or only when it does not set
+// the paint `unless` names (a blazer shows its collar or a V neck).
+export interface AvatarLayer {
+  markup: string;
+  when?: string;
+  unless?: string;
+}
+
+// The drawing of one part. `defaults` gives a paint the avatar does not set
+// (a tie is black unless coloured). The flags belong to one kind of part
+// each: hair at the back that leaves the ears visible, facial hair that is
+// not drawn on a silhouette or that covers the mouth with a drawing of its
+// own, a top whose pattern is clipped to the body.
+export interface AvatarPartDrawing {
+  layers: readonly AvatarLayer[];
+  defaults?: Readonly<Record<string, string>>;
+  showsEars?: boolean;
+  inSilhouette?: boolean;
+  mouth?: string;
+  clipsBody?: boolean;
+}
+
+// What a symbol puts on the figure of style 01, per preset: a chest piece,
+// or neckwear with its colour (a swatch id).
+export interface AvatarSymbolOutfit {
+  chest?: string;
+  neck?: { part: string; color?: string };
+}

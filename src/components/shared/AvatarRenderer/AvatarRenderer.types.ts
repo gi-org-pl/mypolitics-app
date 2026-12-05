@@ -1,0 +1,13 @@
+import type { AvatarConfig } from "@/types/avatar";
+
+// The sizes of the avatar system, in px: the editor's preview and the
+// result header (96), the style tiles (48), lists and markers (32), pills
+// (28).
+export type AvatarRendererSize = 96 | 48 | 32 | 28;
+
+export interface AvatarRendererProps {
+  config: AvatarConfig;
+  color?: string; // the orientation colour: the disc
+  size?: AvatarRendererSize;
+  label?: string; // names the avatar; without it the avatar is decoration
+}
