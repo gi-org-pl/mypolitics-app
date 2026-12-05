@@ -262,6 +262,10 @@ msgstr "Adres e-mail"
 msgid "Akceptuję"
 msgstr "Akceptuję"
 
+#: src/components/editor/ImageDrop/ImageDrop.tsx:58
+msgid "albo przeciągnij tutaj"
+msgstr "albo przeciągnij tutaj"
+
 #: src/constants/home.ts:77
 msgid "Algorytm jest jawny"
 msgstr "Algorytm jest jawny"
@@ -775,6 +779,10 @@ msgctxt "checkpoint-position-puzzle-miss"
 msgid "Nie tym razem"
 msgstr "Nie tym razem"
 
+#: src/components/editor/ImageDrop/ImageDrop.constants.ts:12
+msgid "Nie udało się odczytać obrazu."
+msgstr "Nie udało się odczytać obrazu."
+
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/FriendForm/FriendFormIdentifier/FriendFormIdentifier.constants.ts:11
 msgid "Nie udało się skopiować. Zaznacz identyfikator i skopiuj go ręcznie."
 msgstr "Nie udało się skopiować. Zaznacz identyfikator i skopiuj go ręcznie."
@@ -861,6 +869,10 @@ msgstr "O nas"
 msgid "Obradujemy przy okrągłym stole"
 msgstr "Obradujemy przy okrągłym stole"
 
+#: src/components/editor/ImageDrop/ImageDrop.constants.ts:11
+msgid "Obraz ma inny rozmiar niż wymagany."
+msgstr "Obraz ma inny rozmiar niż wymagany."
+
 #: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts:52
 msgid "Odwiedź nasz kanał na YouTube"
 msgstr "Odwiedź nasz kanał na YouTube"
@@ -932,6 +944,10 @@ msgstr "Platformę tworzą wolontariusze ze wsparciem ekspertów. Nie przyjęli�
 #: src/components/survey/SurveyDemographics/SurveyDemographics.constants.ts:7
 msgid "Płeć"
 msgstr "Płeć"
+
+#: src/components/editor/ImageDrop/ImageDrop.constants.ts:10
+msgid "Plik jest za duży."
+msgstr "Plik jest za duży."
 
 #: src/constants/checkpoint.ts:411
 msgctxt "checkpoint-axis-puzzle-ask"
@@ -1279,6 +1295,10 @@ msgctxt "checkpoint-axis-closeness-double"
 msgid "Tego już jesteśmy pewni"
 msgstr "Tego już jesteśmy pewni"
 
+#: src/components/editor/ImageDrop/ImageDrop.constants.ts:9
+msgid "Ten format pliku nie pasuje."
+msgstr "Ten format pliku nie pasuje."
+
 #: src/components/results/ResultsScreen/ResultsScreenNotice/ResultsScreenNotice.constants.ts:27
 msgid "Ten quiz nie ma jeszcze widoku wyników"
 msgstr "Ten quiz nie ma jeszcze widoku wyników"
@@ -1445,6 +1465,10 @@ msgstr "Ukryj osie"
 msgid "Ukryta postać jest blisko Ciebie"
 msgstr "Ukryta postać jest blisko Ciebie"
 
+#: src/components/editor/ImageDrop/ImageDrop.tsx:39
+msgid "Usuń obraz"
+msgstr "Usuń obraz"
+
 #: src/constants/checkpoint.ts:267
 msgctxt "checkpoint-nolan-path-partial"
 msgid "W trakcie wykonywania quizu Twoja pozycja przeszła już przez {count} ćwiartki kompasu!"
@@ -1528,6 +1552,10 @@ msgstr "Wszystkie ćwiartki kompasu są już za Tobą."
 #: src/components/account/SignInPanel/SignInPanel.tsx:70
 msgid "Wybierz inny sposób"
 msgstr "Wybierz inny sposób"
+
+#: src/components/editor/ImageDrop/ImageDrop.tsx:55
+msgid "Wybierz plik"
+msgstr "Wybierz plik"
 
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.tsx:30
 msgid "Wybierz wszystkie cztery pola albo pomiń"
