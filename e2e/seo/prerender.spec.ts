@@ -182,4 +182,28 @@ test.describe("Feature: Pages served as HTML to crawlers", () => {
       expect(await readBlocks("/results/an-unknown-result")).toEqual([]);
     });
   });
+
+  test("Scenario: A link preview finds the image of a quiz", async ({
+    request,
+  }) => {
+    let imagePath = "";
+
+    await test.step("When a crawler reads the image of the page of a quiz", async () => {
+      const html = await (await request.get(QUIZ_PATH)).text();
+      const [, imageUrl = ""] =
+        html.match(/property="og:image" content="([^"]+)"/) ?? [];
+
+      imagePath = new URL(imageUrl).pathname;
+    });
+
+    await test.step("Then it is the quiz's own image, a PNG served by the site", async () => {
+      expect(imagePath).toBe(`${QUIZ_PATH}/share.png`);
+
+      const response = await request.get(imagePath);
+
+      expect(response.status()).toBe(200);
+      expect(response.headers()["content-type"]).toContain("image/png");
+      expect((await response.body()).byteLength).toBeLessThan(1_000_000);
+    });
+  });
 });

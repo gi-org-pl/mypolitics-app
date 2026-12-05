@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { LEGAL_DOCUMENT_PATHS } from "./legal";
 import { PATHS } from "./paths";
 import { QUIZ_PROJECT_IDS } from "./quiz";
-import { INDEXABLE_PATHS, PRERENDER_PATHS } from "./seo";
+import { INDEXABLE_PATHS, PRERENDER_PATHS, SHARE_IMAGE_PATHS } from "./seo";
 
 describe("INDEXABLE_PATHS", () => {
   it("lists the home page", () => {
@@ -46,7 +46,18 @@ describe("PRERENDER_PATHS", () => {
     expect(PRERENDER_PATHS).toContain(PATHS.signIn());
   });
 
+  it("draws the share image of every quiz the app has a page for", () => {
+    for (const slug of Object.keys(QUIZ_PROJECT_IDS)) {
+      expect(PRERENDER_PATHS).toContain(`/quizzes/${slug}/share.png`);
+    }
+    expect(SHARE_IMAGE_PATHS).toHaveLength(
+      Object.keys(QUIZ_PROJECT_IDS).length,
+    );
+  });
+
   it("prerenders nothing else", () => {
-    expect(PRERENDER_PATHS).toHaveLength(INDEXABLE_PATHS.length + 1);
+    expect(PRERENDER_PATHS).toHaveLength(
+      INDEXABLE_PATHS.length + 1 + SHARE_IMAGE_PATHS.length,
+    );
   });
 });

@@ -12,6 +12,9 @@ export const PATHS = {
     next ? `/login?next=${encodeURIComponent(next)}` : "/login",
   quizzes: "/quizzes",
   quiz: (slug: string) => `/quizzes/${encodeURIComponent(slug)}`,
+  // The image of the link preview of a quiz, written when the app is built.
+  quizShareImage: (slug: string) =>
+    `/quizzes/${encodeURIComponent(slug)}/share.png`,
   result: (resultId: string) => `/results/${encodeURIComponent(resultId)}`,
   debates: "/debates",
   polls: "https://polls.mypolitics.pl", // external
