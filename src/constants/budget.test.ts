@@ -18,7 +18,7 @@ describe("the JavaScript budget", () => {
     );
   });
 
-  it("is measured on the entry page", () => {
-    expect(BUDGET_PAGES).toContain("index.html");
+  it("is measured on the empty shell every other address starts from", () => {
+    expect(BUDGET_PAGES).toEqual(["__spa-fallback.html"]);
   });
 });

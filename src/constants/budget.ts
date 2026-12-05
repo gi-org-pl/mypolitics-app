@@ -1,3 +1,7 @@
+// Relative import: React Router loads this file for its config, where the
+// `@` alias is not resolved.
+import { SPA_FALLBACK_FILE } from "./seo";
+
 // The budget of JavaScript a page may load before it can run, compressed with
 // gzip (#295). The build fails when a page of `BUDGET_PAGES` goes over it.
 //
@@ -10,6 +14,9 @@
 export const INITIAL_SCRIPT_BUDGET_BYTES = 236 * 1024;
 export const INITIAL_SCRIPT_TARGET_BYTES = 170 * 1024;
 
-// The built pages the budget is measured on. Until the pages are prerendered
-// (#285), `index.html` is the shell every address starts from.
-export const BUDGET_PAGES: readonly string[] = ["index.html"];
+// The built pages the budget is measured on: the empty shell every address
+// without a page of its own starts from. Before the prerender of #285 that
+// was `index.html`, the page the budget above was measured on; now
+// `index.html` is the prerendered home page and the shell is
+// `__spa-fallback.html`. Measuring home as well is part of #452.
+export const BUDGET_PAGES: readonly string[] = [SPA_FALLBACK_FILE];
