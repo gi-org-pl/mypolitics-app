@@ -15,6 +15,7 @@ import { messages as enMessages } from "../src/locales/en/messages";
 import { messages as plMessages } from "../src/locales/pl/messages";
 import { AuthDialogProvider } from "./components/shared/AuthDialogProvider/AuthDialogProvider";
 import { AuthSessionProvider } from "./components/shared/AuthSessionProvider/AuthSessionProvider";
+import { DebugMode } from "./components/shared/DebugMode/DebugMode";
 import { Footer } from "./components/shared/Footer/Footer";
 import { GlossaryProvider } from "./components/shared/GlossaryProvider/GlossaryProvider";
 import { Header } from "./components/shared/Header/Header";
@@ -102,6 +103,7 @@ export default function App() {
                 <Outlet />
               </main>
               <Footer />
+              <DebugMode />
             </div>
           </GlossaryProvider>
         </AuthDialogProvider>

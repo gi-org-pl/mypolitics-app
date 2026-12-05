@@ -1,6 +1,7 @@
 import { useNavigate, useParams } from "react-router";
 
 import { Error404 } from "@/components/shared/Error404/Error404";
+import { SurveyDebug } from "@/components/survey/SurveyDebug/SurveyDebug";
 import { SurveyQuestionnaire } from "@/components/survey/SurveyQuestionnaire/SurveyQuestionnaire";
 import { PATHS } from "@/constants/paths";
 import { SurveyLoadStatus } from "@/types/survey";
@@ -14,7 +15,9 @@ import { useSurvey } from "@/utils/survey/useSurvey";
 // does not have and a quiz that is not migrated - read, but with no result
 // modules (`isQuizMigrated`) - all end on the not-found page of the site. A
 // taker whose result is calculated is taken to the address of that result,
-// inside the app.
+// inside the app. The one parameter the page reads is `?debug`, which
+// turns on the debug mode (`useDebugMode`): the quiz then has its debug panel
+// after the questionnaire.
 //
 // The spacing around the screen is the page's, and so is its width: one
 // centred column at every width, never wider than a comfortable line of text.
@@ -37,6 +40,9 @@ export default function QuizPage() {
         onRetry={retry}
         onResultOpen={(resultId) => navigate(PATHS.result(resultId))}
       />
+      {load.status === SurveyLoadStatus.Ready && (
+        <SurveyDebug survey={load.survey} />
+      )}
     </div>
   );
 }

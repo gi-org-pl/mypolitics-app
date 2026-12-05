@@ -29,6 +29,7 @@ vi.mock("@/services/api/client/getResult");
 const NOT_FOUND_HEADING = /to jest błąd 404/i;
 const PROMPT = "Wybierz 1 najważniejszy dla Ciebie temat.";
 const RESULT_PAGE = "Strona wyniku";
+const DEBUG_PANEL = "Panel debugowania";
 // The stay of the loader: five lines, one every 1.2 seconds.
 const LOADER_STAY_MS = 5 * 1200;
 
@@ -169,6 +170,23 @@ describe("<QuizPage />", () => {
         await screen.findByRole("group", { name: PROMPT }),
       ).toBeInTheDocument();
       expect(screen.getByText("Quiz testowy")).toBeVisible();
+      expect(
+        screen.queryByRole("complementary", { name: DEBUG_PANEL }),
+      ).not.toBeInTheDocument();
+    });
+
+    it("shows the debug panel after the screen when the address asks for the debug mode", async () => {
+      getLatestSurveyMock.mockResolvedValue({
+        status: SurveyLoadStatus.Ready,
+        survey: createMigratedSurvey(),
+      });
+
+      renderPage("/quizzes/mypolitics?debug");
+
+      expect(
+        await screen.findByRole("complementary", { name: DEBUG_PANEL }),
+      ).toBeInTheDocument();
+      expect(screen.getByRole("group", { name: PROMPT })).toBeInTheDocument();
     });
 
     it("shows the not-found page when the quiz does not exist", async () => {
