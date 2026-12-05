@@ -2,7 +2,10 @@ import { Button, Modal } from "@gi-org-pl/athena";
 import { Trans, useLingui } from "@lingui/react/macro";
 
 import { DialogPortal } from "@/components/shared/DialogPortal/DialogPortal";
-import { TALL_BUTTON_CLASS_NAME } from "@/constants/button";
+import {
+  TALL_BUTTON_CLASS_NAME,
+  TALL_OUTLINED_BUTTON_CLASS_NAME,
+} from "@/constants/button";
 import {
   INFO_DIALOG_CLASS_NAME,
   INFO_DIALOG_TEXT_CLASS_NAME,
@@ -37,7 +40,7 @@ export const WithdrawReviewModal = ({
               type="outlined"
               variant="primary"
               onClick={onCancel}
-              className={TALL_BUTTON_CLASS_NAME}
+              className={TALL_OUTLINED_BUTTON_CLASS_NAME}
             >
               {t`Anuluj`}
             </Button>

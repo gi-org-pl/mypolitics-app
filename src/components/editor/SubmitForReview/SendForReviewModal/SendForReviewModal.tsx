@@ -3,7 +3,10 @@ import { Trans, useLingui } from "@lingui/react/macro";
 
 import checkmarkIcon from "@/assets/icons/checkmark.svg";
 import { DialogPortal } from "@/components/shared/DialogPortal/DialogPortal";
-import { TALL_BUTTON_CLASS_NAME } from "@/constants/button";
+import {
+  TALL_BUTTON_CLASS_NAME,
+  TALL_OUTLINED_BUTTON_CLASS_NAME,
+} from "@/constants/button";
 import {
   INFO_DIALOG_CLASS_NAME,
   INFO_DIALOG_TITLE_CLASS_NAME,
@@ -45,7 +48,7 @@ export const SendForReviewModal = ({
               type="outlined"
               variant="primary"
               onClick={onCancel}
-              className={TALL_BUTTON_CLASS_NAME}
+              className={TALL_OUTLINED_BUTTON_CLASS_NAME}
             >
               {t`Anuluj`}
             </Button>

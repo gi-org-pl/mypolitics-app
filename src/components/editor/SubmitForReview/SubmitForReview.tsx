@@ -20,7 +20,7 @@ export const SubmitForReview = ({
   if (status === "approved") return null;
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-30 flex flex-col gap-1 border-t border-gi-ash bg-white px-4 py-3 md:relative md:inset-auto md:z-auto md:border-0 md:bg-transparent md:p-0">
+    <div className="fixed inset-x-0 bottom-0 z-30 flex flex-col gap-1 border-t border-gi-ash bg-white px-4 py-3 md:relative md:inset-auto md:z-auto md:items-end md:border-0 md:bg-transparent md:p-0">
       {status === "in_review" ? (
         <WithdrawReviewButton onWithdraw={() => flow.open("withdraw")} />
       ) : (
