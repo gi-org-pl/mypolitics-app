@@ -4,7 +4,11 @@ import { useLingui } from "@lingui/react/macro";
 import { ORIENTATION_KINDS } from "@/constants/quiz-draft";
 import { toOrientationKind } from "@/utils/quiz-draft/toOrientationKind";
 import { KindLabel } from "./KindLabel/KindLabel";
-import { TYPE_SELECT_CLASS_NAME } from "./OrientationTypeSelect.constants";
+import {
+  TYPE_SELECT_CLASS_NAME,
+  TYPE_SELECT_LIST_CLASS_NAME,
+  TYPE_SELECT_WRAPPER_CLASS_NAME,
+} from "./OrientationTypeSelect.constants";
 import type { OrientationTypeSelectProps } from "./OrientationTypeSelect.types";
 
 // The kind of an orientation in its form: Athena's select with every kind of
@@ -19,30 +23,33 @@ export const OrientationTypeSelect = ({
   const current = toOrientationKind(value, kinds);
 
   return (
-    <Select
-      aria-label={t`Typ orientacji`}
-      value={
-        <KindLabel
-          kind={current}
-          label={i18n._(kinds[current].label)}
-          kinds={kinds}
+    <div className={TYPE_SELECT_WRAPPER_CLASS_NAME}>
+      <Select
+        aria-label={t`Typ orientacji`}
+        value={
+          <KindLabel
+            kind={current}
+            label={i18n._(kinds[current].label)}
+            kinds={kinds}
+          />
+        }
+        className={TYPE_SELECT_CLASS_NAME}
+      >
+        <ActionList
+          className={TYPE_SELECT_LIST_CLASS_NAME}
+          items={Object.entries(kinds).map(([kind, definition]) => ({
+            label: (
+              <KindLabel
+                kind={kind}
+                label={i18n._(definition.label)}
+                kinds={kinds}
+              />
+            ),
+            isSelected: kind === current,
+            onClick: () => onChange(kind),
+          }))}
         />
-      }
-      className={TYPE_SELECT_CLASS_NAME}
-    >
-      <ActionList
-        items={Object.entries(kinds).map(([kind, definition]) => ({
-          label: (
-            <KindLabel
-              kind={kind}
-              label={i18n._(definition.label)}
-              kinds={kinds}
-            />
-          ),
-          isSelected: kind === current,
-          onClick: () => onChange(kind),
-        }))}
-      />
-    </Select>
+      </Select>
+    </div>
   );
 };
