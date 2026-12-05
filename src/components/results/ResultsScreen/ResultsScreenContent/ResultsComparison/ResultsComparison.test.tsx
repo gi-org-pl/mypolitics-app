@@ -351,19 +351,21 @@ describe("<ResultsComparison />", () => {
 
   describe("while a comparison runs", () => {
     describe("given a comparison with a friend", () => {
-      it("shows the agreement bar on top: the friend by the word for one, the score in words, and the control that ends it", async () => {
+      it("shows the summary on top: the two people, the score in a sentence, the split of the questions, and the control that ends it", async () => {
         renderComparison();
 
         await compareWithFriend();
 
         const bar = within(queryBar() as HTMLElement);
 
+        expect(bar.getByRole("img", { name: "Ty" })).toBeInTheDocument();
+        expect(bar.getByRole("img", { name: "Znajomy" })).toBeInTheDocument();
         expect(bar.getByText("Znajomy")).toBeVisible();
         // The two chose the same answer of one question of the four both
         // answered.
-        expect(
-          bar.getByRole("img", { name: "Znajomy: 25%" }),
-        ).toBeInTheDocument();
+        expect(bar.getByText("Zgadzacie się w 25%")).toBeVisible();
+        expect(bar.getByText("1 taka sama odpowiedź")).toBeVisible();
+        expect(bar.getByText("3 różne")).toBeVisible();
         expect(
           bar.getByRole("button", { name: "Cofnij porównanie" }),
         ).toBeEnabled();
@@ -433,7 +435,7 @@ describe("<ResultsComparison />", () => {
     });
 
     describe("given a comparison with an orientation", () => {
-      it("shows the agreement bar with the name of the orientation and the score", () => {
+      it("shows the summary with the orientation, the score said to the taker, and the questions it answers", () => {
         renderComparison();
 
         pick("Liberał");
@@ -442,12 +444,17 @@ describe("<ResultsComparison />", () => {
 
         // Four questions have an answer that lists the liberal, and the taker
         // chose that answer in one of them, q4.
+        expect(bar.getByRole("img", { name: "Liberał" })).toBeInTheDocument();
+        expect(bar.getByText("Liberał")).toBeVisible();
+        expect(bar.getByText("Zgadzasz się w 25%")).toBeVisible();
         expect(
-          bar.getByRole("img", { name: "Liberał: 25%" }),
-        ).toBeInTheDocument();
-        expect(screen.getByTestId("ranked-row-name")).toHaveTextContent(
-          "Zgodność — Liberał",
-        );
+          bar.getByText(
+            `Odpowiedzi na 4 z ${moduleTaker.survey.questions.length} pytań`,
+          ),
+        ).toBeVisible();
+        expect(
+          bar.queryByText(/takie same|taka sama|takich samych/),
+        ).toBeNull();
       });
 
       it("shows the questions only, with no choice of view, and no module", () => {
@@ -474,7 +481,7 @@ describe("<ResultsComparison />", () => {
     });
 
     describe("given a comparison with no score", () => {
-      it("draws the bar without a value", () => {
+      it("says that nothing can be compared", () => {
         renderComparison({
           result: { ...moduleTaker.result, answers: [] },
         });
@@ -482,10 +489,10 @@ describe("<ResultsComparison />", () => {
         pick("Liberał");
 
         expect(
-          within(queryBar() as HTMLElement).getByRole("img", {
-            name: "Brak wyniku",
-          }),
-        ).toBeInTheDocument();
+          within(queryBar() as HTMLElement).getByText(
+            "Nie ma pytań do porównania",
+          ),
+        ).toBeVisible();
       });
     });
 
@@ -529,8 +536,8 @@ describe("<ResultsComparison />", () => {
           screen.getAllByRole("region", { name: "Zgodność" }),
         ).toHaveLength(1);
         expect(
-          within(queryBar() as HTMLElement).getByTestId("ranked-row-name"),
-        ).toHaveTextContent("Zgodność — Znajomy");
+          within(queryBar() as HTMLElement).getByText("Zgadzacie się w 25%"),
+        ).toBeVisible();
       });
     });
   });

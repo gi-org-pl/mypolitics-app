@@ -139,9 +139,8 @@ describe("<ResultsScreenContent />", () => {
       );
 
       expect(
-        within(screen.getByRole("region", { name: "Zgodność" })).getByRole(
-          "img",
-          { name: /: \d+%$/ },
+        within(screen.getByRole("region", { name: "Zgodność" })).getByText(
+          /^Zgadzasz się w \d+%$/,
         ),
       ).toBeInTheDocument();
     });

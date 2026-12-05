@@ -9,6 +9,7 @@ import {
 import type { ResultAnswer } from "@/types/results";
 import type { Survey, SurveyQuestion } from "@/types/survey";
 import { getAgreementScore } from "@/utils/comparison/agreement/getAgreementScore";
+import { getComparisonCounts } from "@/utils/comparison/agreement/getComparisonCounts";
 import { getComparedQuestions } from "@/utils/comparison/answers/getComparedQuestions";
 import { resolveResult } from "@/utils/result-modules/resolveResult";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
@@ -190,6 +191,7 @@ const toComparison = (
   status: ComparisonStatus.Comparing,
   other,
   score: getAgreementScore(survey, answers, other),
+  counts: getComparisonCounts(getComparedQuestions(survey, answers, other)),
   views: [ComparisonView.Questions],
   view: ComparisonView.Questions,
 });

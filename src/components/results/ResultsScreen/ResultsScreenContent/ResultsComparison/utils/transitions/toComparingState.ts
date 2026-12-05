@@ -1,5 +1,7 @@
 import { ComparisonMode, type OtherSide } from "@/types/comparison";
 import { getAgreementScore } from "@/utils/comparison/agreement/getAgreementScore";
+import { getComparisonCounts } from "@/utils/comparison/agreement/getComparisonCounts";
+import { getComparedQuestions } from "@/utils/comparison/answers/getComparedQuestions";
 import { resolveModules } from "@/utils/result-modules/resolveModules";
 
 import { COMPARISON_VIEWS } from "../../ResultsComparison.constants";
@@ -9,8 +11,9 @@ import {
   ComparisonStatus,
 } from "../../ResultsComparison.types";
 
-// A comparison that starts: the other side, how much the two agree, and what
-// the comparison can show, with its first view shown.
+// A comparison that starts: the other side, how much the two agree and what
+// that is counted from, and what the comparison can show, with its first view
+// shown.
 //
 // The result of a friend is resolved as the result of the taker is, against
 // the leader of the taker: a list tied to the leader then has the rows the
@@ -26,6 +29,9 @@ export const toComparingState = (
     status: ComparisonStatus.Comparing,
     other,
     score: getAgreementScore(survey, result.answers, other),
+    counts: getComparisonCounts(
+      getComparedQuestions(survey, result.answers, other),
+    ),
     modules:
       other.mode === ComparisonMode.Friend
         ? resolveModules({

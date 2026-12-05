@@ -141,6 +141,10 @@ msgctxt "checkpoint-stats-against"
 msgid "Rzadki okaz"
 msgstr "Rzadki okaz"
 
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryActions/SummaryActions.tsx
+msgid "Link skopiowany"
+msgstr "Link skopiowany"
+
 #: src/components/survey/SurveyControls/SurveyControlsPill/SurveyControlsCount/SurveyControlsCount.tsx
 msgid "Pozostałe pytania w kategorii: {count}"
 msgstr "Pozostałe pytania w kategorii: {count}"
@@ -457,6 +461,16 @@ msgstr "Zobacz też:"
 msgid "Otwórz menu nawigacji"
 msgstr "Otwórz menu nawigacji"
 
+#. placeholder {0}: other.name
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryNames/SummaryNames.tsx
+msgid "Zmień nazwę: {0}"
+msgstr "Zmień nazwę: {0}"
+
+#. placeholder {0}: other.name
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryNames/SummaryNames.tsx
+msgid "i <0>{0}</0>"
+msgstr "i <0>{0}</0>"
+
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireLoadError/SurveyQuestionnaireLoadError.tsx
 msgid "Sprawdź połączenie z internetem i spróbuj ponownie."
 msgstr "Sprawdź połączenie z internetem i spróbuj ponownie."
@@ -561,7 +575,7 @@ msgstr "Spróbuj ponownie"
 msgid "Orientacje od najbliższej do najdalszej, każda z wynikiem w procentach."
 msgstr "Orientacje od najbliższej do najdalszej, każda z wynikiem w procentach."
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/AgreementBar/AgreementBar.tsx
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/ComparisonSummary.tsx
 #: src/constants/comparison.ts
 msgid "Zgodność"
 msgstr "Zgodność"
@@ -609,6 +623,10 @@ msgstr "Quiz zapiszemy na Twoim koncie. Pierwsze logowanie je zakłada."
 msgctxt "checkpoint-stats-for"
 msgid "Jesteś w małej grupie"
 msgstr "Jesteś w małej grupie"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/AgreementSplit/SplitCount/SplitCount.tsx
+msgid "{count, plural, one {# różna} few {# różne} many {# różnych} other {# różnych}}"
+msgstr "{count, plural, one {# różna} few {# różne} many {# różnych} other {# różnych}}"
 
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-stats-for"
@@ -1132,6 +1150,10 @@ msgstr "Ze znajomym"
 msgid "Jaka filozofia Cię reprezentuje?"
 msgstr "Jaka filozofia Cię reprezentuje?"
 
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryPeople/SummaryPeople.tsx
+msgid "Dodaj osobę"
+msgstr "Dodaj osobę"
+
 #: src/constants/quiz-draft.ts
 msgid "Biegun"
 msgstr "Biegun"
@@ -1230,6 +1252,11 @@ msgstr "Zestaw osi"
 #: src/components/quiz/QuizCard/QuizCardHeader/QuizCardToggle/QuizCardToggle.tsx
 msgid "Zwiń"
 msgstr "Zwiń"
+
+#. placeholder {0}: others.length
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryNames/SummaryNames.tsx
+msgid "{0, plural, one {i # osoba} few {i # osoby} many {i # osób} other {i # osoby}}"
+msgstr "{0, plural, one {i # osoba} few {i # osoby} many {i # osób} other {i # osoby}}"
 
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireSession.constants.ts
 msgid "Prawie koniec!"
@@ -1468,6 +1495,10 @@ msgstr "<0>Wróć do czasów transformacji!</0> Sprawdź, do której partii lat 
 msgid "Orientacja"
 msgstr "Orientacja"
 
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/AgreementSplit/SplitCount/SplitCount.tsx
+msgid "{count, plural, one {# bez odpowiedzi} other {# bez odpowiedzi}}"
+msgstr "{count, plural, one {# bez odpowiedzi} other {# bez odpowiedzi}}"
+
 #: src/constants/glossary.ts
 msgid "Grupa pytań, np. Transport. Znaczenie mnoży punkty wszystkich pytań w kategorii: ¼× prawie się nie liczy, 2× liczy się podwójnie."
 msgstr "Grupa pytań, np. Transport. Znaczenie mnoży punkty wszystkich pytań w kategorii: ¼× prawie się nie liczy, 2× liczy się podwójnie."
@@ -1484,6 +1515,8 @@ msgstr "Wynik nie jest jeszcze gotowy"
 msgid "Eurowyborczy 2024"
 msgstr "Eurowyborczy 2024"
 
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/ComparisonSummary.tsx
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryNames/SummaryNames.tsx
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonQuestions/QuestionList/QuestionRow/QuestionRow.tsx
 msgid "Ty"
 msgstr "Ty"
@@ -1559,6 +1592,10 @@ msgstr "Odwiedź nasz profil na Facebooku"
 #: src/components/survey/SurveySaturatedProgressBar/SurveySaturatedProgressBar.tsx
 msgid "Postęp quizu"
 msgstr "Postęp quizu"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryScore/SummaryScore.tsx
+msgid "Odpowiedzi na {answered} z {total} pytań"
+msgstr "Odpowiedzi na {answered} z {total} pytań"
 
 #: src/components/shared/Header/HeaderAccount/HeaderAccountMenu/HeaderAccountMenu.tsx
 #: src/components/shared/Header/HeaderAccount/HeaderAccountPhone/HeaderAccountPhone.tsx
@@ -1760,7 +1797,7 @@ msgstr "{name} nie odpowiada"
 msgid "{count, plural, one {Wybierz # najważniejszy dla Ciebie temat.} few {Wybierz # najważniejsze dla Ciebie tematy.} many {Wybierz # najważniejszych dla Ciebie tematów.} other {Wybierz # najważniejszych dla Ciebie tematów.}}"
 msgstr "{count, plural, one {Wybierz # najważniejszy dla Ciebie temat.} few {Wybierz # najważniejsze dla Ciebie tematy.} many {Wybierz # najważniejszych dla Ciebie tematów.} other {Wybierz # najważniejszych dla Ciebie tematów.}}"
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/AgreementBar/AgreementBar.tsx
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryActions/SummaryActions.tsx
 msgid "Cofnij porównanie"
 msgstr "Cofnij porównanie"
 
@@ -2019,6 +2056,10 @@ msgstr "Jesteś w małej grupie"
 msgid "Ranking: paski od najbliższej do najdalszej orientacji."
 msgstr "Ranking: paski od najbliższej do najdalszej orientacji."
 
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryScore/SummaryScore.tsx
+msgid "Zgadzacie się w {score}%"
+msgstr "Zgadzacie się w {score}%"
+
 #: src/components/survey/SurveyResultsCalculation/SurveyResultsCalculationActions/SurveyResultsCalculationActions.tsx
 msgid "Pobierz"
 msgstr "Pobierz"
@@ -2189,6 +2230,10 @@ msgstr "Lewa strona"
 msgid "15 min"
 msgstr "15 min"
 
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/AgreementSplit/SplitCount/SplitCount.tsx
+msgid "{count, plural, one {# taka sama odpowiedź} few {# takie same odpowiedzi} many {# takich samych odpowiedzi} other {# takich samych odpowiedzi}}"
+msgstr "{count, plural, one {# taka sama odpowiedź} few {# takie same odpowiedzi} many {# takich samych odpowiedzi} other {# takich samych odpowiedzi}}"
+
 #: src/components/editor/RichTextField/RichTextToolbar/RichTextToolbar.tsx
 msgid "Formatowanie"
 msgstr "Formatowanie"
@@ -2196,6 +2241,10 @@ msgstr "Formatowanie"
 #: src/components/survey/SurveyCheckpointStats/utils/useStatsSliceNames.ts
 msgid "Za"
 msgstr "Za"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryActions/SummaryActions.tsx
+msgid "Zapisz jako link"
+msgstr "Zapisz jako link"
 
 #: src/components/shared/Header/HeaderAccount/HeaderAccountMenu/HeaderAccountMenu.tsx
 #: src/components/shared/Header/HeaderAccount/HeaderAccountPhone/HeaderAccountPhone.tsx
@@ -2223,6 +2272,10 @@ msgstr "Nie zgadzam się"
 #: src/components/account/AccountSetupForm/AccountSetupFormConsents/AccountSetupFormConsents.tsx
 msgid "<0>Regulamin</0> i <1>Politykę prywatności</1>."
 msgstr "<0>Regulamin</0> i <1>Politykę prywatności</1>."
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryScore/SummaryScore.tsx
+msgid "Nie ma pytań do porównania"
+msgstr "Nie ma pytań do porównania"
 
 #. placeholder {0}: labelOf(active)
 #: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts
@@ -2316,6 +2369,10 @@ msgstr "Nawigacja w stopce"
 msgctxt "checkpoint-axis-puzzle-hit"
 msgid "Tak, na tym etapie quizu prowadzi u Ciebie strona „{leading}”."
 msgstr "Tak, na tym etapie quizu prowadzi u Ciebie strona „{leading}”."
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryScore/SummaryScore.tsx
+msgid "Zgadzasz się w {score}%"
+msgstr "Zgadzasz się w {score}%"
 
 #: src/components/account/AuthCard/AuthCard.tsx
 #: src/components/results/ResultsColumns/ResultsColumn/ResultsModule/ModuleDrawing/ModuleInfoDialog/ModuleInfoDialog.tsx

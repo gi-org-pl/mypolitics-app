@@ -1,4 +1,8 @@
-import type { ComparisonMode, OtherSide } from "@/types/comparison";
+import type {
+  ComparisonCounts,
+  ComparisonMode,
+  OtherSide,
+} from "@/types/comparison";
 import type { Orientation } from "@/types/orientation";
 import type { ResolvedModule } from "@/types/results";
 
@@ -75,6 +79,7 @@ export interface ComparingState {
   status: typeof ComparisonStatus.Comparing;
   other: OtherSide; // who the taker is compared with; its mode is the mode of the comparison
   score?: number; // the agreement score, 0-100. Absent = no question agrees or disagrees
+  counts: ComparisonCounts; // what the score is counted from
   modules?: ResolvedModule[]; // the result of a friend, resolved as the modules of the taker are. Absent for an orientation
   views: ComparisonView[]; // what this comparison can show, in the order of the switch
   view?: ComparisonView; // the view shown. Absent = this comparison has no view

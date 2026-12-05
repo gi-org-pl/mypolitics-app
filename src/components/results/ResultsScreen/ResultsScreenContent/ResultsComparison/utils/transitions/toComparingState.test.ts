@@ -1,7 +1,13 @@
 import { describe, expect, it } from "vitest";
 
-import { ComparisonMode, type OrientationSide } from "@/types/comparison";
+import {
+  Agreement,
+  ComparisonMode,
+  type OrientationSide,
+} from "@/types/comparison";
 import { getAgreementScore } from "@/utils/comparison/agreement/getAgreementScore";
+import { getComparisonCounts } from "@/utils/comparison/agreement/getComparisonCounts";
+import { getComparedQuestions } from "@/utils/comparison/answers/getComparedQuestions";
 import { friendModules } from "@/utils/result-modules/resolvedModules.fixtures";
 import { createOrientation } from "@/utils/vitest/createOrientation";
 
@@ -43,6 +49,24 @@ describe("toComparingState()", () => {
           friend,
         ),
       );
+    });
+
+    it("counts the questions the score is made of", () => {
+      const { agreements, answered, total } = state.counts;
+
+      expect(state.counts).toEqual(
+        getComparisonCounts(
+          getComparedQuestions(
+            moduleTaker.survey,
+            moduleTaker.result.answers,
+            friend,
+          ),
+        ),
+      );
+      expect(agreements[Agreement.Agree]).toBe(1);
+      expect(agreements[Agreement.Disagree]).toBe(3);
+      expect(total).toBe(moduleTaker.survey.questions.length);
+      expect(answered).toBeLessThanOrEqual(total);
     });
 
     it("resolves the result of the friend as the result of the taker, against the leader of the taker", () => {
