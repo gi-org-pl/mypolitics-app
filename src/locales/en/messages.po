@@ -33,9 +33,17 @@ msgctxt "checkpoint-new-trait"
 msgid "Nowość w kolekcji"
 msgstr "New in the collection"
 
+#: src/components/editor/EditorDraftPage/EditorDraftMissing/EditorDraftMissing.tsx
+msgid "Nie ma takiego szkicu"
+msgstr "There is no such draft"
+
 #: src/components/shared/Error404/Error404.tsx
 msgid "To jest błąd 404 <0>na miarę naszych możliwości</0>!"
 msgstr "This is a 404 error <0>made to the best of our abilities</0>!"
+
+#: src/components/editor/EditorDraftPage/EditorDraftMissing/EditorDraftMissing.tsx
+msgid "Moje quizy"
+msgstr "My quizzes"
 
 #: src/components/editor/ConfirmDeleteModal/ConfirmDeleteModal.tsx
 #~ msgid "Usunie się też z:"
@@ -256,6 +264,10 @@ msgctxt "checkpoint-axis-puzzle-hit"
 msgid "Trafione!"
 msgstr "Spot on!"
 
+#: src/components/editor/EditorDraftPage/EditorDraftMissing/EditorDraftMissing.tsx
+msgid "Tego szkicu nie da się otworzyć"
+msgstr "This draft cannot be opened"
+
 #: src/components/results/NolanChart/ContributionsDialog/utils/useArrowMoves.ts
 msgid "wyraźnie"
 msgstr "clearly"
@@ -303,6 +315,10 @@ msgstr "This draft is saved in this browser only. To move it or keep it, <0>expo
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonViews.tsx
 msgid "Widok porównania"
 msgstr "Comparison view"
+
+#: src/components/editor/EditorDraftPage/EditorDraftSkeleton/EditorDraftSkeleton.tsx
+msgid "Wczytywanie szkicu…"
+msgstr "Loading the draft…"
 
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-stats-against"
@@ -994,6 +1010,10 @@ msgstr "Style"
 #: src/components/results/MultiAxisChart/OpenGroup/OpenGroup.tsx
 msgid "Wróć do grup"
 msgstr "Back to groups"
+
+#: src/components/editor/EditorDraftPage/EditorDraftMissing/EditorDraftMissing.tsx
+msgid "Szkice są zapisane w przeglądarce, w której powstały. Ten mógł zostać usunięty albo powstać w innej przeglądarce."
+msgstr "Drafts are kept in the browser they were made in. This one may have been deleted or made in another browser."
 
 #. The provider's name after a preposition
 #: src/constants/auth.ts
@@ -2771,6 +2791,10 @@ msgstr "Value"
 #: src/components/account/SignInPanel/SignInPanel.tsx
 msgid "Czekamy na {inflectedName}…"
 msgstr "Waiting for {inflectedName}…"
+
+#: src/components/editor/EditorDraftPage/EditorDraftMissing/EditorDraftMissing.tsx
+msgid "Zapisała go nowsza wersja aplikacji albo zapis jest uszkodzony."
+msgstr "A newer version of the app saved it, or the saved copy is damaged."
 
 #: src/components/editor/RichTextField/RichTextToolbar/RichTextLinkForm/RichTextLinkForm.tsx
 #: src/components/editor/RichTextField/RichTextToolbar/RichTextToolbar.tsx
