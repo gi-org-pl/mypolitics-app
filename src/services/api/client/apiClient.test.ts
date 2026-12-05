@@ -2,7 +2,7 @@
 import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 
-import { type AxiosAdapter, AxiosError } from "axios";
+import axios, { type AxiosAdapter, AxiosError } from "axios";
 import {
   afterAll,
   afterEach,
@@ -15,6 +15,10 @@ import {
 
 import { API_TIMEOUT_MS, DEFAULT_API_URL } from "@/constants/api";
 import { toApiFailure } from "@/services/api/utils/error/toApiFailure";
+import {
+  MOCK_IDS,
+  mockedQuizSource,
+} from "@/services/api/utils/mock/legacyQuiz.fixtures";
 import { ApiFailureKind } from "@/types/api";
 import { createApiError } from "@/utils/vitest/api/createApiError";
 import { createApiReply } from "@/utils/vitest/api/createApiReply";
@@ -26,6 +30,31 @@ const loadApiClient = async (apiUrl?: string): Promise<typeof apiClient> => {
   vi.stubEnv("VITE_API_URL", apiUrl);
 
   return (await import("./apiClient")).apiClient;
+};
+
+// A build with or without the mocks of whole quizzes, the mock serving the
+// quiz of the fixtures. `isMockLoaded` says whether the mock's quizzes have
+// been loaded.
+const loadMockedApiClient = async (
+  quizMocks?: string,
+): Promise<{ client: typeof apiClient; isMockLoaded: () => boolean }> => {
+  let isLoaded = false;
+
+  vi.resetModules();
+  vi.stubEnv("VITE_QUIZ_MOCKS", quizMocks);
+  vi.doMock("@/constants/quiz-mocks", async (importOriginal) => {
+    isLoaded = true;
+
+    return {
+      ...(await importOriginal<typeof import("@/constants/quiz-mocks")>()),
+      MOCKED_QUIZ_SOURCES: { testowy: mockedQuizSource },
+    };
+  });
+
+  return {
+    client: (await import("./apiClient")).apiClient,
+    isMockLoaded: () => isLoaded,
+  };
 };
 
 const listen = (server: Server): Promise<string> =>
@@ -152,6 +181,77 @@ describe("apiClient", () => {
           adapter: createApiReply(200, { title: "Quiz" }),
         }),
       ).resolves.toMatchObject({ status: 200, data: { title: "Quiz" } });
+    });
+  });
+
+  describe("given no VITE_QUIZ_MOCKS, or any value but true", () => {
+    afterEach(() => {
+      vi.doUnmock("@/constants/quiz-mocks");
+    });
+
+    it.each([
+      undefined,
+      "",
+      "false",
+    ])("keeps the adapters of Axios and loads no mock (%s)", async (value) => {
+      const { client, isMockLoaded } = await loadMockedApiClient(value);
+
+      expect(client.defaults.adapter).toEqual(axios.defaults.adapter);
+      expect(isMockLoaded()).toBe(false);
+    });
+  });
+
+  describe("given VITE_QUIZ_MOCKS=true", () => {
+    afterEach(() => {
+      vi.doUnmock("@/constants/quiz-mocks");
+    });
+
+    it("loads the mock on the first request and not before", async () => {
+      const { client, isMockLoaded } = await loadMockedApiClient("true");
+
+      expect(isMockLoaded()).toBe(false);
+
+      await client.get(`/v1/project/${MOCK_IDS.project}`);
+
+      expect(isMockLoaded()).toBe(true);
+    });
+
+    it("answers a request about a mocked quiz in the browser", async () => {
+      const { client } = await loadMockedApiClient("true");
+
+      await expect(
+        client.get(`/v1/project/${MOCK_IDS.project}`),
+      ).resolves.toMatchObject({
+        status: 200,
+        data: { id: MOCK_IDS.project, latestSurveyId: MOCK_IDS.survey },
+      });
+    });
+
+    it("rejects a refusal of the mock as an ApiFailure, as any other", async () => {
+      const { client } = await loadMockedApiClient("true");
+
+      await expect(
+        client.get(`/v1/survey/${MOCK_IDS.survey}`, { params: { lang: "en" } }),
+      ).rejects.toStrictEqual({ kind: ApiFailureKind.Http, status: 400 });
+    });
+
+    it("hands every other request to the adapter of Axios", async () => {
+      const { client } = await loadMockedApiClient("true");
+      const server = createServer((_, response) => {
+        response.writeHead(200, { "Content-Type": "application/json" });
+        response.end(JSON.stringify({ isFromServer: true }));
+      });
+      const baseURL = await listen(server);
+
+      try {
+        await expect(
+          client.get("/v1/survey/60beb898-a4e4-4160-88c4-07a9931ab499", {
+            baseURL,
+          }),
+        ).resolves.toMatchObject({ status: 200, data: { isFromServer: true } });
+      } finally {
+        await close(server);
+      }
     });
   });
 
