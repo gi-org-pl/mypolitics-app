@@ -2,13 +2,10 @@ import { Button } from "@gi-org-pl/athena";
 import { useLingui } from "@lingui/react/macro";
 
 import closeIcon from "@/assets/icons/close.svg";
-import searchIcon from "@/assets/icons/search.svg";
+import { SearchField } from "@/components/results/SearchField/SearchField";
 import { TALL_BUTTON_CLASS_NAME } from "@/constants/button";
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
-import {
-  BUTTON_ICON_MASK_CLASS_NAME,
-  ICON_MASK_CLASS_NAME,
-} from "@/constants/icon";
+import { BUTTON_ICON_MASK_CLASS_NAME } from "@/constants/icon";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 
 import type { OrientationPickerProps } from "./OrientationPicker.types";
@@ -59,20 +56,11 @@ export const OrientationPicker = ({
           />
         </button>
       </header>
-      <label className="flex h-11 items-center gap-2 rounded-2xl border border-gi-light-gray-dark px-3 focus-within:border-gi-primary">
-        <span
-          className={`${ICON_MASK_CLASS_NAME} size-4 mask-contain text-gi-primary`}
-          style={getIconMaskStyle(searchIcon)}
-        />
-        <input
-          type="search"
-          value={state.search}
-          onChange={(event) => state.setSearch(event.target.value)}
-          placeholder={t`Szukaj orientacji`}
-          aria-label={t`Szukaj orientacji`}
-          className="min-w-0 flex-1 bg-transparent text-base leading-6 text-gi-primary outline-none"
-        />
-      </label>
+      <SearchField
+        label={t`Szukaj orientacji`}
+        value={state.search}
+        onChange={state.setSearch}
+      />
       <PickerFilter
         groups={groups}
         groupId={state.groupId}
