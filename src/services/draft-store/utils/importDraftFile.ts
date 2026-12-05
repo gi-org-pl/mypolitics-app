@@ -1,0 +1,83 @@
+import type {
+  DraftFile,
+  DraftImportOptions,
+  DraftImportResult,
+} from "@/types/draft-file";
+import type { QuizDraftStore } from "@/types/draft-store";
+import type { QuizDraft } from "@/types/quiz-draft";
+import { dataUriToBlob } from "@/utils/file/dataUriToBlob";
+import { createDraftId } from "@/utils/quiz-draft/createDraftId";
+import { migrateQuizDraft } from "@/utils/quiz-draft/migrations/migrateQuizDraft";
+
+import { remapAssets } from "./remapAssets";
+
+const parse = (text: string): unknown => {
+  try {
+    return JSON.parse(text);
+  } catch {
+    return undefined;
+  }
+};
+
+// Reads a draft file - from a file or pasted text - and stores it: as a new
+// draft with a new id, or, with `replace`, over the draft it names, keeping
+// that id and continuing its revision. The document is migrated and checked
+// first; its images get new ids, owned by the stored draft only.
+export const importDraftFile = async (
+  text: string,
+  store: Pick<QuizDraftStore, "create" | "save" | "putAsset">,
+  options: DraftImportOptions = {},
+  createId: () => string = createDraftId,
+): Promise<DraftImportResult> => {
+  const input = parse(text);
+
+  if (input === undefined) {
+    return { ok: false, error: "not-json" };
+  }
+
+  const read = migrateQuizDraft(input);
+
+  if (!read.ok) {
+    return read.version === undefined
+      ? { ok: false, error: read.error }
+      : { ok: false, error: read.error, version: read.version };
+  }
+
+  const { replace, fileName = "", now = () => new Date() } = options;
+  const id = replace?.id ?? createId();
+  const embedded = (input as DraftFile).embeddedAssets ?? {};
+  const files = new Map<string, Blob>();
+
+  for (const [assetId, uri] of Object.entries(embedded)) {
+    const file = typeof uri === "string" ? dataUriToBlob(uri) : undefined;
+
+    if (file) files.set(assetId, file);
+  }
+
+  const assets = new Map<string, { id: string; uri: string }>();
+
+  for (const [assetId, file] of files) {
+    assets.set(assetId, await store.putAsset(id, file));
+  }
+
+  const draft: QuizDraft = {
+    ...remapAssets(read.draft, assets),
+    id,
+    status: "draft",
+    source: { kind: "file", ref: fileName, importedAt: now().toISOString() },
+  };
+
+  if (replace) {
+    const saved = await store.save(draft, replace.expectedRevision);
+
+    return saved.ok
+      ? { ok: true, draft: { ...draft, revision: saved.revision } }
+      : { ok: false, error: saved.error };
+  }
+
+  const created = await store.create({ ...draft, revision: 0 });
+
+  return created.ok
+    ? { ok: true, draft: { ...draft, revision: 0 } }
+    : { ok: false, error: created.error };
+};
