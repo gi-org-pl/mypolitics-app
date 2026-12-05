@@ -16,9 +16,10 @@ import {
   type ResultsComparisonProps,
 } from "./ResultsComparison.types";
 import { getShownKey } from "./utils/getShownKey";
+import { useComparisonRequest } from "./utils/hooks/useComparisonRequest";
+import { useEntryFocus } from "./utils/hooks/useEntryFocus";
+import { useResultsComparison } from "./utils/hooks/useResultsComparison";
 import { useComparisonLink } from "./utils/link/useComparisonLink";
-import { useEntryFocus } from "./utils/useEntryFocus";
-import { useResultsComparison } from "./utils/useResultsComparison";
 
 // The content of the comparison tab: the result of the taker held up against
 // a friend's, or against an orientation of the quiz.
@@ -37,13 +38,15 @@ import { useResultsComparison } from "./utils/useResultsComparison";
 // in place of the group, until the way back is chosen.
 //
 // When one takes the place of the other, the control that had the focus is
-// gone, so the focus is moved to the new content.
+// gone, so the focus is moved to the new content. A comparison with an
+// orientation can also be asked for from elsewhere on the screen (`request`).
 export const ResultsComparison = ({
   survey,
   result,
   resolved,
   linkIds,
   onLinkUsed,
+  request,
 }: ResultsComparisonProps) => {
   const {
     state,
@@ -56,6 +59,7 @@ export const ResultsComparison = ({
     chooseMode,
     enterFriendId,
     pickOrientation,
+    compareWithOrientation,
     chooseView,
     end,
     openFriendEntry,
@@ -70,7 +74,13 @@ export const ResultsComparison = ({
     closePair,
   } = useResultsComparison({ survey, result, resolved, linkIds, onLinkUsed });
   const { outcome, save } = useComparisonLink(link);
-  const content = useFocusOnChange<HTMLDivElement>(getShownKey(state));
+
+  useComparisonRequest(request, compareWithOrientation);
+  // A comparison asked for from a card takes the focus too when it replaces
+  // one that ran: the card and its mark are behind the other tab by then.
+  const content = useFocusOnChange<HTMLDivElement>(
+    getShownKey(state, request?.count),
+  );
   const { summaryRef, entryRef } = useEntryFocus(
     state.status === ComparisonStatus.Comparing && Boolean(state.entry),
   );

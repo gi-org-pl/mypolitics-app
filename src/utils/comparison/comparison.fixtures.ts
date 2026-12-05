@@ -75,7 +75,12 @@ export const FRIEND_ID = "5218cde2-beac-4234-a0a7-c72f46e979a8";
 export const friendSide: FriendSide = {
   mode: ComparisonMode.Friend,
   orientation: { id: FRIEND_ID, type: "person", name: "Znajomy" },
-  result: { scores: {}, answers: friendAnswers },
+  result: {
+    id: FRIEND_ID,
+    isCalculated: true,
+    scores: {},
+    answers: friendAnswers,
+  },
 };
 
 export const leftSide: OrientationSide = {

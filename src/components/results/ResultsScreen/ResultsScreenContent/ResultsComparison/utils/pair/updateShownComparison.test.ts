@@ -9,7 +9,7 @@ import {
   type ComparingState,
   ComparisonView,
 } from "../../ResultsComparison.types";
-import { chooseComparisonView } from "../choice/chooseComparisonView";
+import { chooseComparisonView } from "../transitions/chooseComparisonView";
 import { openPair } from "./openPair";
 import { updateShownComparison } from "./updateShownComparison";
 

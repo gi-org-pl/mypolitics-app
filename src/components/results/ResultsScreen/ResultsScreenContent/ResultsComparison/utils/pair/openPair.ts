@@ -6,7 +6,7 @@ import {
   type ComparisonState,
   ComparisonStatus,
 } from "../../ResultsComparison.types";
-import { toComparingState } from "../toComparingState";
+import { toComparingState } from "../transitions/toComparingState";
 
 // A cell of the matrix of a group was chosen: the two people of that pair
 // compared on their own, as one friend is with the taker. The first of the

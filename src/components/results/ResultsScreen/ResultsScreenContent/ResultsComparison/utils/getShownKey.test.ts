@@ -19,4 +19,10 @@ describe("getShownKey()", () => {
 
     expect(new Set(keys).size).toBe(4);
   });
+
+  it("tells a comparison asked for from outside the tab from the one before", () => {
+    expect(getShownKey(groupComparison, 2)).not.toBe(
+      getShownKey(groupComparison, 1),
+    );
+  });
 });

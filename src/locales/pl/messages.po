@@ -94,11 +94,11 @@ msgstr "{name}: {percent}%"
 msgid "{name}: {quadrant}"
 msgstr "{name}: {quadrant}"
 
-#: src/components/shared/UniversalAxis/UniversalAxis.tsx:197
+#: src/components/shared/UniversalAxis/UniversalAxis.tsx:199
 msgid "{name}: {value}%"
 msgstr "{name}: {value}%"
 
-#: src/components/shared/UniversalAxis/UniversalAxis.tsx:197
+#: src/components/shared/UniversalAxis/UniversalAxis.tsx:199
 msgid "{name}: brak wyniku"
 msgstr "{name}: brak wyniku"
 
@@ -113,7 +113,7 @@ msgstr "{position} jest do Ciebie bardzo blisko na tym etapie quizu."
 
 #: src/components/results/DoubleAxisChart/utils/useDoubleAxisTitle.ts:48
 #: src/components/results/MultiAxisChart/utils/useGroupName.ts:15
-#: src/components/results/OrientationChip/OrientationChipName/OrientationChipNamePair/OrientationChipNamePair.tsx:18
+#: src/components/shared/OrientationChip/OrientationChipName/OrientationChipNamePair/OrientationChipNamePair.tsx:18
 msgid "{startName} / {endName}"
 msgstr "{startName} / {endName}"
 
@@ -291,6 +291,10 @@ msgstr "Adres e-mail"
 msgid "Akceptuję"
 msgstr "Akceptuję"
 
+#: src/components/editor/ImageDrop/ImageDrop.tsx:85
+msgid "albo przeciągnij tutaj"
+msgstr "albo przeciągnij tutaj"
+
 #: src/constants/home.ts:77
 msgid "Algorytm jest jawny"
 msgstr "Algorytm jest jawny"
@@ -330,7 +334,7 @@ msgstr "Brak pytań do pokazania."
 
 #: src/components/results/HorizontalBarChart/HorizontalBarChartCategories/HorizontalBarChartCategoryHeading/HorizontalBarChartCategoryHeading.tsx:28
 #: src/components/results/NolanChart/utils/useNolanTitle.ts:17
-#: src/components/shared/UniversalAxis/UniversalAxis.tsx:223
+#: src/components/shared/UniversalAxis/UniversalAxis.tsx:225
 msgid "Brak wyniku"
 msgstr "Brak wyniku"
 
@@ -535,6 +539,11 @@ msgid "Identyfikator wyników znajomego"
 msgstr "Identyfikator wyników znajomego"
 
 #: src/constants/comparison.ts:115
+#: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialog.constants.ts:11
+#~ msgid "Ideologia"
+#~ msgstr "Ideologia"
+
+#: src/constants/comparison.ts:111
 msgid "Ideologie"
 msgstr "Ideologie"
 
@@ -559,7 +568,7 @@ msgstr "Informacje: {name}"
 msgid "Inna"
 msgstr "Inna"
 
-#: src/constants/comparison.ts:120
+#: src/constants/comparison.ts:116
 msgid "Inne"
 msgstr "Inne"
 
@@ -645,7 +654,7 @@ msgstr "Kobieta"
 msgid "Kolorujemy wykresy"
 msgstr "Kolorujemy wykresy"
 
-#: src/constants/comparison.ts:118
+#: src/constants/comparison.ts:114
 msgid "Kompas"
 msgstr "Kompas"
 
@@ -884,6 +893,10 @@ msgctxt "checkpoint-position-puzzle-miss"
 msgid "Nie tym razem"
 msgstr "Nie tym razem"
 
+#: src/components/editor/ImageDrop/ImageDropMessage/ImageDropMessage.tsx:25
+msgid "Nie udało się odczytać obrazu."
+msgstr "Nie udało się odczytać obrazu."
+
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/FriendForm/FriendFormIdentifier/FriendFormIdentifier.constants.ts:11
 msgid "Nie udało się skopiować. Zaznacz identyfikator i skopiuj go ręcznie."
 msgstr "Nie udało się skopiować. Zaznacz identyfikator i skopiuj go ręcznie."
@@ -1047,6 +1060,11 @@ msgid "Orientacje"
 msgstr "Orientacje"
 
 #: src/constants/comparison.ts:119
+#: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialog.constants.ts:15
+#~ msgid "Osoba"
+#~ msgstr "Osoba"
+
+#: src/constants/comparison.ts:115
 msgid "Osoby"
 msgstr "Osoby"
 
@@ -1059,6 +1077,11 @@ msgid "Panowie, liczymy głosy"
 msgstr "Panowie, liczymy głosy"
 
 #: src/constants/comparison.ts:116
+#: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialog.constants.ts:12
+#~ msgid "Partia"
+#~ msgstr "Partia"
+
+#: src/constants/comparison.ts:112
 msgid "Partie"
 msgstr "Partie"
 
@@ -1120,15 +1143,19 @@ msgstr "Pokaż grupę"
 msgid "Pokaż grupę: {name}"
 msgstr "Pokaż grupę: {name}"
 
-#: src/components/results/HorizontalBarChart/HorizontalBarChartCategories/HorizontalBarChartCategoryList/HorizontalBarChartCategoryList.tsx:34
+#: src/components/results/HorizontalBarChart/HorizontalBarChartCategories/HorizontalBarChartCategoryList/HorizontalBarChartCategoryList.tsx:33
 msgid "Pokaż kategorię"
 msgstr "Pokaż kategorię"
 
-#: src/components/results/HorizontalBarChart/HorizontalBarChartCategories/HorizontalBarChartCategoryList/HorizontalBarChartCategoryList.tsx:34
+#: src/components/results/HorizontalBarChart/HorizontalBarChartCategories/HorizontalBarChartCategoryList/HorizontalBarChartCategoryList.tsx:33
 msgid "Pokaż kategorię: {name}"
 msgstr "Pokaż kategorię: {name}"
 
-#: src/components/results/HorizontalBarChart/HorizontalBarChartFlatList/HorizontalBarChartFlatList.tsx:35
+#: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialogBody/OrientationDetailsDialogBody.tsx:39
+msgid "Pokaż krótki opis"
+msgstr "Pokaż krótki opis"
+
+#: src/components/results/HorizontalBarChart/HorizontalBarChartFlatList/HorizontalBarChartFlatList.tsx:33
 msgid "Pokaż mniej"
 msgstr "Pokaż mniej"
 
@@ -1136,7 +1163,11 @@ msgstr "Pokaż mniej"
 msgid "Pokaż osie"
 msgstr "Pokaż osie"
 
-#: src/components/results/HorizontalBarChart/HorizontalBarChartFlatList/HorizontalBarChartFlatList.tsx:35
+#: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialogBody/OrientationDetailsDialogBody.tsx:39
+msgid "Pokaż pełny opis"
+msgstr "Pokaż pełny opis"
+
+#: src/components/results/HorizontalBarChart/HorizontalBarChartFlatList/HorizontalBarChartFlatList.tsx:33
 msgid "Pokaż wszystkie"
 msgstr "Pokaż wszystkie"
 
@@ -1172,21 +1203,25 @@ msgstr "Pomiń"
 msgid "Poprzednie pytanie"
 msgstr "Poprzednie pytanie"
 
+#: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialogActions/OrientationDetailsDialogActions.tsx:31
+msgid "Porównaj"
+msgstr "Porównaj"
+
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ResultsComparison.tsx:7
 #~ msgid "Porównanie będzie dostępne wkrótce."
 #~ msgstr "Porównanie będzie dostępne wkrótce."
 
-#: src/components/shared/UniversalAxis/UniversalAxis.tsx:204
-#: src/components/shared/UniversalAxis/UniversalAxis.tsx:214
+#: src/components/shared/UniversalAxis/UniversalAxis.tsx:206
+#: src/components/shared/UniversalAxis/UniversalAxis.tsx:216
 msgid "porównanie z {name}"
 msgstr "porównanie z {name}"
 
 #. placeholder {0}: Math.round(value)
-#: src/components/shared/UniversalAxis/UniversalAxis.tsx:213
+#: src/components/shared/UniversalAxis/UniversalAxis.tsx:215
 msgid "porównanie z {name}: {0}%"
 msgstr "porównanie z {name}: {0}%"
 
-#: src/components/shared/UniversalAxis/UniversalAxis.tsx:206
+#: src/components/shared/UniversalAxis/UniversalAxis.tsx:208
 msgid "porównanie z {name}: {value}%"
 msgstr "porównanie z {name}: {value}%"
 
@@ -1426,6 +1461,10 @@ msgstr "Statystyki: {name}"
 msgid "Strona główna"
 msgstr "Strona główna"
 
+#: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialogBody/OrientationDetailsDialogBody.tsx:43
+#~ msgid "Strona internetowa"
+#~ msgstr "Strona internetowa"
+
 #: src/components/home/QuizSection/QuizSectionActions/QuizSectionActions.tsx:39
 msgid "Stwórz własny"
 msgstr "Stwórz własny"
@@ -1434,6 +1473,11 @@ msgstr "Stwórz własny"
 msgctxt "checkpoint-axis-closeness-double"
 msgid "Szala się przechyla"
 msgstr "Szala się przechyla"
+
+#. placeholder {0}: details.name
+#: src/components/shared/UniversalAxis/UniversalAxisDetails/UniversalAxisDetailsMark/UniversalAxisDetailsMark.tsx:31
+msgid "Szczegóły: {0}"
+msgstr "Szczegóły: {0}"
 
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonQuestions/ComparisonQuestions.tsx:47
 msgid "Szukaj"
@@ -1465,6 +1509,20 @@ msgstr "Tak, na tym etapie quizu prowadzi u Ciebie strona „{leading}”."
 msgctxt "checkpoint-axis-closeness-double"
 msgid "Tego już jesteśmy pewni"
 msgstr "Tego już jesteśmy pewni"
+
+#: src/components/editor/ImageDrop/ImageDropMessage/ImageDropMessage.tsx:15
+msgid "Ten format pliku nie pasuje."
+msgstr "Ten format pliku nie pasuje."
+
+#. placeholder {0}: error.width
+#. placeholder {1}: error.height
+#: src/components/editor/ImageDrop/ImageDropMessage/ImageDropMessage.tsx:23
+msgid "Ten obraz ma {0} × {1} px."
+msgstr "Ten obraz ma {0} × {1} px."
+
+#: src/components/editor/ImageDrop/ImageDropMessage/ImageDropMessage.tsx:20
+msgid "Ten plik ma {megabytes} MB. Wybierz mniejszy."
+msgstr "Ten plik ma {megabytes} MB. Wybierz mniejszy."
 
 #: src/components/results/ResultsScreen/ResultsScreenNotice/ResultsScreenNotice.constants.ts:27
 msgid "Ten quiz nie ma jeszcze widoku wyników"
@@ -1540,6 +1598,11 @@ msgid "To znaczy?"
 msgstr "To znaczy?"
 
 #: src/constants/comparison.ts:117
+#: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialog.constants.ts:13
+#~ msgid "Tożsamość"
+#~ msgstr "Tożsamość"
+
+#: src/constants/comparison.ts:113
 msgid "Tożsamości"
 msgstr "Tożsamości"
 
@@ -1685,6 +1748,10 @@ msgstr "Ukryta postać jest blisko Ciebie"
 msgid "Usuń"
 msgstr "Usuń"
 
+#: src/components/editor/ImageDrop/ImageDrop.tsx:63
+msgid "Usuń obraz"
+msgstr "Usuń obraz"
+
 #. placeholder {0}: friend.name
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryFriends/FriendRow/FriendRow.tsx:22
 msgid "Usuń z porównania: {0}"
@@ -1815,6 +1882,10 @@ msgstr "Wszystkie zgodne ({0})"
 #: src/components/account/SignInPanel/SignInPanel.tsx:70
 msgid "Wybierz inny sposób"
 msgstr "Wybierz inny sposób"
+
+#: src/components/editor/ImageDrop/ImageDrop.tsx:82
+msgid "Wybierz plik"
+msgstr "Wybierz plik"
 
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.tsx:30
 msgid "Wybierz wszystkie cztery pola albo pomiń"
@@ -1996,6 +2067,8 @@ msgstr "Zgodność par"
 
 #. placeholder {0}: other.name
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryNames/SummaryNames.tsx:43
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/utils/useResultsComparison.ts:60
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryNames/SummaryNames.tsx:42
 #~ msgid "Zmień nazwę: {0}"
 #~ msgstr "Zmień nazwę: {0}"
 
@@ -2011,11 +2084,11 @@ msgstr "Zmień orientację: {name}"
 msgid "Znajomi w porównaniu"
 msgstr "Znajomi w porównaniu"
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/utils/useResultsComparison.ts:87
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/utils/hooks/useResultsComparison.ts:88
 msgid "Znajomy"
 msgstr "Znajomy"
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/utils/useResultsComparison.ts:87
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/utils/hooks/useResultsComparison.ts:88
 msgid "Znajomy {letter}"
 msgstr "Znajomy {letter}"
 
