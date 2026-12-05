@@ -45,6 +45,10 @@ msgstr "This is a 404 error <0>made to the best of our abilities</0>!"
 msgid "Dalej"
 msgstr "Continue"
 
+#: src/components/survey/SurveyDebug/SurveyDebugPanel/SurveyDebugPanel.tsx
+msgid "Panel debugowania"
+msgstr "Debug panel"
+
 #: src/components/quiz/QuizCard/QuizCardHeader/QuizCardPlayButton/QuizCardPlayButton.tsx
 msgid "Rozpocznij"
 msgstr "Start"
@@ -56,6 +60,10 @@ msgstr "Start the quiz"
 #: src/components/account/SignInPanel/SignInPanelError/SignInPanelError.tsx
 msgid "Coś poszło nie tak"
 msgstr "Something went wrong"
+
+#: src/components/survey/SurveyDebug/SurveyDebugPanel/SurveyDebugPanelHeader/SurveyDebugPanelHeader.tsx
+msgid "Tryb debugowania"
+msgstr "Debug mode"
 
 #: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.tsx
 #: src/components/consent/ConsentDialog/ConsentQuestion/ConsentQuestion.tsx
@@ -120,6 +128,10 @@ msgstr "X"
 msgid "Cele przetwarzania Twoich danych"
 msgstr "Purposes of processing your data"
 
+#: src/components/survey/SurveyDebug/SurveyDebugPanel/SurveyDebugFill/SurveyDebugFill.tsx
+msgid "Auto-uzupełnianie"
+msgstr "Auto-fill"
+
 #: src/components/editor/EditorShell/EditorTodo/EditorTodoList/utils/getIssueTitle.ts
 msgid "Moduł"
 msgstr "Module"
@@ -173,6 +185,10 @@ msgstr "We have helped millions of Poles broaden their political awareness throu
 msgctxt "checkpoint-stats-against"
 msgid "Rzadki okaz"
 msgstr "A rare specimen"
+
+#: src/components/survey/SurveyDebug/SurveyDebugPanel/SurveyDebugResult/SurveyDebugResult.tsx
+msgid "Lider"
+msgstr "Leader"
 
 #: src/components/survey/SurveyControls/SurveyControlsPill/SurveyControlsCount/SurveyControlsCount.tsx
 msgid "Pozostałe pytania w kategorii: {count}"
@@ -313,6 +329,10 @@ msgstr "Only {percent}% of people reject the thesis “{thesis}”. So do you."
 msgid "Możliwy wynik quizu z najwyższym procentem dopasowania, pokazany jako postać z opisem. Od 80% to dopasowanie, od 50% dopasowanie częściowe. Pozostałe wyniki z ich procentami można rozwinąć w rankingu."
 msgstr "The possible result of the quiz with the highest match, shown as a character with a description. From 80% it is a match, from 50% a partial match. The other results, with their percentages, can be opened in the ranking."
 
+#: src/components/survey/SurveyDebug/SurveyDebugPanel/SurveyDebugQuestion/SurveyDebugAnswerEffects/SurveyDebugAnswerEffects.tsx
+msgid "Odpowiedzi i ich efekty"
+msgstr "Answers and their effects"
+
 #: src/components/survey/SurveyCheckpointAxisCloseness/utils/useAxisClosenessDescription.ts
 msgid "Skala „{orientation}”: wysoki wynik"
 msgstr "The “{orientation}” scale: a high score"
@@ -384,6 +404,10 @@ msgstr "The great crossing!"
 #: src/constants/glossary.ts
 msgid "Awatar"
 msgstr "Avatar"
+
+#: src/components/survey/SurveyDebug/SurveyDebugPanel/SurveyDebugFill/SurveyDebugFill.tsx
+msgid "Wypełnij do końca"
+msgstr "Fill to the end"
 
 #: src/components/results/ResultsHeader/ResultsHeaderConfidence/ResultsHeaderConfidence.tsx
 msgid "{value}% pewności"
@@ -644,6 +668,10 @@ msgctxt "checkpoint-axis-closeness-double"
 msgid "To widać coraz wyraźniej"
 msgstr "It shows more and more clearly"
 
+#: src/components/survey/SurveyDebug/SurveyDebugPanel/SurveyDebugFill/SurveyDebugFill.tsx
+msgid "Przejdź do pytania"
+msgstr "Go to question"
+
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-position-puzzle-hit"
 msgid "Dobre oko"
@@ -656,6 +684,10 @@ msgstr "8 min"
 #: src/constants/llms.ts
 msgid "Jak działa algorytm myPolitics (PDF)"
 msgstr "How the myPolitics algorithm works (PDF)"
+
+#: src/components/shared/DebugMode/DebugBadge/DebugBadge.tsx
+msgid "Wyłącz tryb debugowania"
+msgstr "Turn debug mode off"
 
 #: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialogBody/OrientationDetailsDialogBody.tsx
 #~ msgid "Strona internetowa"
@@ -819,6 +851,10 @@ msgctxt "checkpoint-axis-puzzle-hit"
 msgid "Na tym etapie quizu bliżej Ci do strony „{leading}”."
 msgstr "At this stage of the quiz you are closer to the “{leading}” side."
 
+#: src/components/survey/SurveyDebug/SurveyDebugPanel/SurveyDebugAnswers/SurveyDebugAnswers.tsx
+msgid "Odpowiedzi jako JSON"
+msgstr "Answers as JSON"
+
 #: src/components/editor/WeightMenu/WeightMenu.tsx
 msgid "Waga"
 msgstr "Weight"
@@ -848,6 +884,10 @@ msgstr "Surprise"
 msgctxt "checkpoint-axis-closeness-single"
 msgid "Tu nie ma wątpliwości"
 msgstr "No doubt about this one"
+
+#: src/components/survey/SurveyDebug/SurveyDebugPanel/SurveyDebugAnswers/SurveyDebugAnswers.tsx
+msgid "Wklej odpowiedzi"
+msgstr "Paste answers"
 
 #: src/components/shared/Error404/Error404.tsx
 msgid "Ilustracja misia — błąd 404"
@@ -920,6 +960,10 @@ msgstr "Signing in with {inflectedName} did not work. Try again in a moment or c
 msgid "Spis treści"
 msgstr "Contents"
 
+#: src/components/survey/SurveyDebug/SurveyDebugPanel/SurveyDebugResult/SurveyDebugAxes/SurveyDebugAxes.tsx
+msgid "Osie"
+msgstr "Axes"
+
 #: src/constants/home.ts
 msgid "<0>Poznaj najbliższych sobie warszawskich polityków!</0> Dowiesz się także, który z nich jest Tobie najbliższy w określonych tematach."
 msgstr "<0>Meet the Warsaw politicians closest to you!</0> You will also learn which of them is closest to you on particular topics."
@@ -963,6 +1007,14 @@ msgstr "The quiz is waiting for review"
 msgid "Orientacja seksualna"
 msgstr "Sexual orientation"
 
+#: src/components/survey/SurveyDebug/SurveyDebugPanel/SurveyDebugBuild/SurveyDebugBuild.constants.ts
+msgid "Wysyłka linku do wyniku"
+msgstr "Result link sending"
+
+#: src/components/survey/SurveyDebug/SurveyDebugPanel/SurveyDebugBuild/SurveyDebugBuildFact/SurveyDebugBuildFact.constants.ts
+msgid "tak"
+msgstr "yes"
+
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/utils/hooks/useResultsComparison.ts
 msgid "Znajomy"
 msgstr "Friend"
@@ -970,6 +1022,10 @@ msgstr "Friend"
 #: src/components/editor/EditorShell/EditorConflictModal/EditorConflictModal.tsx
 msgid "Szkic zmienił się w innej karcie"
 msgstr "The draft changed in another tab"
+
+#: src/components/survey/SurveyDebug/SurveyDebugPanel/SurveyDebugAnswers/SurveyDebugAnswers.tsx
+msgid "To nie są odpowiedzi w formacie JSON."
+msgstr "These are not answers in JSON."
 
 #: src/components/editor/EditorShell/EditorSaveStatus/EditorSaveStatus.tsx
 msgid "Szkic · zapisano"
@@ -1047,6 +1103,10 @@ msgstr "{0} over: {1}, already there."
 msgid "Adres {email} należy do konta założonego przez {ownerName}. Zaloguj się przez {ownerName}, a {addedName} dodamy jako drugi sposób logowania."
 msgstr "The address {email} belongs to an account created with {ownerName}. Sign in with {ownerName} and we will add {addedName} as a second way to sign in."
 
+#: src/components/survey/SurveyDebug/SurveyDebugPanel/SurveyDebugResult/SurveyDebugRanking/SurveyDebugRankingRow/SurveyDebugRankingRow.tsx
+msgid "({score} pkt)"
+msgstr "({score} pts)"
+
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/FriendForm/FriendFormIdentifier/FriendFormIdentifier.constants.ts
 msgid "Nie udało się skopiować. Zaznacz identyfikator i skopiuj go ręcznie."
 msgstr "Copying failed. Select the identifier and copy it by hand."
@@ -1096,9 +1156,17 @@ msgstr "Continue with Google"
 msgid "Czeka na sprawdzenie. Edycja wróci po wycofaniu."
 msgstr "Waiting for review. Editing comes back once you withdraw it."
 
+#: src/components/survey/SurveyDebug/SurveyDebugPanel/SurveyDebugAnswers/SurveyDebugAnswers.tsx
+msgid "Kopiuj odpowiedzi"
+msgstr "Copy answers"
+
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts
 msgid "Miasto powyżej 500 tys. mieszkańców"
 msgstr "City of over 500,000 residents"
+
+#: src/components/survey/SurveyDebug/SurveyDebugPanel/SurveyDebugResult/SurveyDebugRanking/SurveyDebugRanking.tsx
+msgid "Ranking orientacji"
+msgstr "Orientation ranking"
 
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/FriendForm/FriendFormNotice/FriendFormNotice.constants.ts
 msgid "Nie znaleźliśmy takiego wyniku."
@@ -1108,6 +1176,10 @@ msgstr "We could not find this result."
 msgctxt "checkpoint-stats-for"
 msgid "Niewielu Was"
 msgstr "There are few of you"
+
+#: src/components/survey/SurveyDebug/SurveyDebugPanel/SurveyDebugQuestion/SurveyDebugQuestion.tsx
+msgid "Wszystkie pytania są za Tobą."
+msgstr "Every question is done."
 
 #: src/utils/document/getQuizPageMeta.ts
 msgid "{name} - quiz myPolitics"
@@ -1281,6 +1353,10 @@ msgstr "Verified"
 msgid "Typ osi"
 msgstr "Axis type"
 
+#: src/components/survey/SurveyDebug/SurveyDebugPanel/SurveyDebugBuild/SurveyDebugBuild.constants.ts
+msgid "Tryb builda"
+msgstr "Build mode"
+
 #: src/components/editor/AnswerList/AnswerRow/AnswerStepMenu/AnswerStepMenu.tsx
 #: src/components/editor/AnswerList/AnswerRow/AnswerStepMenu/AnswerStepOptions/AnswerStepOptions.tsx
 msgid "Własna odpowiedź"
@@ -1299,6 +1375,10 @@ msgstr "{startName} / {endName}"
 #: src/components/shared/ModuleWrapper/ModuleWrapper.tsx
 msgid "Informacje: {name}"
 msgstr "Information: {name}"
+
+#: src/components/survey/SurveyDebug/SurveyDebugPanel/SurveyDebugFill/SurveyDebugFill.tsx
+msgid "Losowe odpowiedzi"
+msgstr "Random answers"
 
 #: src/components/editor/EditorShell/EditorConflictModal/EditorConflictModal.tsx
 msgid "Zmiany z tej karty nie zostały zapisane. Wczytaj zapisany szkic albo najpierw wyeksportuj wersję z tej karty, żeby jej nie stracić."
@@ -1324,6 +1404,10 @@ msgstr "We care about your privacy. The data of your Facebook account (including
 #: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialog.constants.ts
 #~ msgid "Osoba"
 #~ msgstr "Person"
+
+#: src/components/survey/SurveyDebug/SurveyDebugPanel/SurveyDebugResult/SurveyDebugResult.tsx
+msgid "Wynik na żywo"
+msgstr "Live result"
 
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-axis-puzzle-ask"
@@ -1351,6 +1435,10 @@ msgstr "So far the character closest to your answers is {position}."
 msgid "Dbamy o Twoją prywatność. Dane z konta X (w tym adres e-mail) nigdy nie będą powiązane z danymi o Twoich poglądach."
 msgstr "We care about your privacy. The data of your X account (including your e-mail address) will never be linked to data about your views."
 
+#: src/components/survey/SurveyDebug/SurveyDebugPanel/SurveyDebugFill/SurveyDebugFill.tsx
+msgid "Przejdź"
+msgstr "Go"
+
 #: src/constants/quiz-draft.ts
 msgid "Żadna odpowiedź nie wpływa na wynik"
 msgstr "No answer affects the result"
@@ -1370,6 +1458,15 @@ msgstr "Not saved"
 #: src/components/legal/LegalSummary/LegalSummary.tsx
 msgid "To skrót najważniejszych informacji. Wiążąca jest pełna treść dokumentu poniżej."
 msgstr "This is a short version of the key information. The full document below is the binding one."
+
+#. placeholder {0}: question.categoryId
+#: src/components/survey/SurveyDebug/SurveyDebugPanel/SurveyDebugQuestion/SurveyDebugQuestion.tsx
+msgid "Kategoria: <0>{0}</0>"
+msgstr "Category: <0>{0}</0>"
+
+#: src/components/survey/SurveyDebug/SurveyDebugPanel/SurveyDebugBuild/SurveyDebugBuild.tsx
+msgid "Build"
+msgstr "Build"
 
 #: src/components/account/AccountSetupForm/AccountSetupForm.tsx
 msgid "Tak podpiszemy Twoje quizy. Nazwę zmienisz później w ustawieniach konta."
@@ -1442,6 +1539,10 @@ msgstr "With a friend"
 msgid "Bez kategorii"
 msgstr "No category"
 
+#: src/components/shared/DebugMode/DebugBadge/DebugBadge.tsx
+msgid "Wyłącz"
+msgstr "Turn off"
+
 #: src/constants/home.ts
 msgid "Jaka filozofia Cię reprezentuje?"
 msgstr "Which philosophy represents you?"
@@ -1486,6 +1587,10 @@ msgstr "You are among the {percent}% of people who support the thesis “{thesis
 #: src/components/shared/Header/HeaderNav/HeaderNav.tsx
 msgid "Nawigacja główna"
 msgstr "Main navigation"
+
+#: src/components/survey/SurveyDebug/SurveyDebugPanel/SurveyDebugQuestion/SurveyDebugAnswerEffects/SurveyDebugAnswerEffect/SurveyDebugAnswerEffect.tsx
+msgid "(waga {weight}: brak orientacji)"
+msgstr "(weight {weight}: no orientation)"
 
 #: src/components/survey/SurveyControls/SurveyControlsResetModal/SurveyControlsResetModal.tsx
 msgid "Resetuj quiz"
@@ -1541,6 +1646,10 @@ msgstr "Visit our GitHub profile"
 msgid "{name} jest blisko Ciebie"
 msgstr "{name} is close to you"
 
+#: src/components/survey/SurveyDebug/SurveyDebugPanel/SurveyDebugFill/SurveyDebugFill.tsx
+msgid "Odpowiadaj jako"
+msgstr "Answer as"
+
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonViews.constants.ts
 #: src/constants/editor.ts
 msgid "Wyniki"
@@ -1559,6 +1668,10 @@ msgstr "Size of the place you live in"
 msgid "Zgadzam się"
 msgstr "Agree"
 
+#: src/components/survey/SurveyDebug/SurveyDebugPanel/SurveyDebugQuestion/SurveyDebugQuestion.tsx
+msgid "Bieżące pytanie"
+msgstr "Current question"
+
 #: src/components/shared/Footer/FooterLegal/FooterLegal.constants.ts
 msgid "Prywatność"
 msgstr "Privacy"
@@ -1568,6 +1681,7 @@ msgid "Zestaw osi"
 msgstr "Axis set"
 
 #: src/components/quiz/QuizCard/QuizCardHeader/QuizCardToggle/QuizCardToggle.tsx
+#: src/components/survey/SurveyDebug/SurveyDebugPanel/SurveyDebugPanelHeader/SurveyDebugPanelHeader.tsx
 msgid "Zwiń"
 msgstr "Collapse"
 
@@ -1613,8 +1727,13 @@ msgstr "This is not a result identifier."
 msgid "{0} do uzupełnienia"
 msgstr "{0} to do"
 
+#: src/components/survey/SurveyDebug/SurveyDebugPanel/SurveyDebugAnswers/SurveyDebugAnswers.tsx
+msgid "Wczytaj odpowiedzi"
+msgstr "Load answers"
+
 #: src/components/home/QuizSection/QuizSectionTabs/QuizSectionTabs.constants.ts
 #: src/components/shared/OrientationPicker/PickerFilter/PickerFilter.tsx
+#: src/components/survey/SurveyDebug/SurveyDebugPanel/SurveyDebugFill/SurveyDebugFill.tsx
 msgid "Wszystkie"
 msgstr "All"
 
@@ -1635,6 +1754,14 @@ msgstr "To do"
 #: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts
 msgid "{0} poza miejscem upuszczenia."
 msgstr "{0} is outside a drop place."
+
+#: src/components/survey/SurveyDebug/SurveyDebugPanel/SurveyDebugFill/SurveyDebugFill.tsx
+msgid "Pozostałe"
+msgstr "Remaining"
+
+#: src/components/survey/SurveyDebug/SurveyDebugPanel/SurveyDebugFill/SurveyDebugFill.tsx
+msgid "Ukończony quiz zapisuje się jak każdy inny wynik i liczy się w statystykach."
+msgstr "A finished quiz is saved like any other result and counts in the statistics."
 
 #. placeholder {0}: i18n.number(value, { maximumFractionDigits: 2 })
 #: src/components/editor/CategoryImportance/CategoryImportance.tsx
@@ -1666,6 +1793,10 @@ msgstr "Start over"
 #: src/components/survey/SurveyControls/SurveyControls.tsx
 msgid "Poprzednie pytanie"
 msgstr "Previous question"
+
+#: src/components/survey/SurveyDebug/SurveyDebugPanel/SurveyDebugBuild/SurveyDebugBuild.constants.ts
+msgid "Mocki quizów"
+msgstr "Quiz mocks"
 
 #: src/components/shared/Footer/FooterLeft/FooterLeft.tsx
 msgid "© {currentYear}"
@@ -1723,6 +1854,7 @@ msgid "Pionowa w kompasie"
 msgstr "Vertical in the compass"
 
 #: src/components/quiz/QuizCard/QuizCardHeader/QuizCardToggle/QuizCardToggle.tsx
+#: src/components/survey/SurveyDebug/SurveyDebugPanel/SurveyDebugPanelHeader/SurveyDebugPanelHeader.tsx
 msgid "Rozwiń"
 msgstr "Expand"
 
@@ -1763,6 +1895,10 @@ msgstr "The platform is built by volunteers with the support of experts. We have
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts
 msgid "Mężczyzna"
 msgstr "Man"
+
+#: src/components/survey/SurveyDebug/SurveyDebugPanel/SurveyDebugResult/SurveyDebugLeader/SurveyDebugLeader.tsx
+msgid "Brak"
+msgstr "None"
 
 #: src/components/survey/SurveyCheckpointNolanPath/utils/useNolanPathDescription.ts
 msgid "Kompas: trasa przeszła przez {count} z 4 ćwiartek. Twoja pozycja jest teraz blisko środka."
@@ -1880,6 +2016,10 @@ msgstr "You"
 #: src/components/survey/SurveyCheckpointNolanPath/utils/useNolanPathDescription.ts
 msgid "Kompas: trasa przeszła przez {count} z 4 ćwiartek. Twoja pozycja jest teraz w podświetlonej ćwiartce."
 msgstr "Compass: the route has passed through {count} of 4 quadrants. Your position is now in the highlighted quadrant."
+
+#: src/components/shared/DebugMode/DebugBadge/DebugBadge.tsx
+msgid "Debug"
+msgstr "Debug"
 
 #: src/constants/home.ts
 msgid "<0>Poznaj najbliższe sobie europejskie frakcje!</0> Dowiesz się także, która z nich jest Tobie najbliższa w określonych tematach."
@@ -2050,6 +2190,10 @@ msgstr "Add the agree / disagree scale"
 msgid "„{start}” i „{end}”: bliżej Ci do strony „{leading}”"
 msgstr "“{start}” and “{end}”: you are closer to the “{leading}” side"
 
+#: src/components/survey/SurveyDebug/SurveyDebugPanel/SurveyDebugBuild/SurveyDebugBuild.constants.ts
+msgid "Statystyki odpowiedzi"
+msgstr "Answer counts"
+
 #: src/components/results/ResultsColumns/ResultsColumn/ResultsModule/ModuleDrawing/ModuleInfoDialog/ModuleInfoDialog.tsx
 #: src/components/shared/ModuleWrapper/ModuleWrapper.tsx
 msgid "Informacje"
@@ -2109,6 +2253,10 @@ msgstr "<0>{displayName} </0><1><2>—</2> {displayLeadName}</1>"
 #: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts
 msgid "Odwiedź nasz profil na X"
 msgstr "Visit our X profile"
+
+#: src/components/survey/SurveyDebug/SurveyDebugPanel/SurveyDebugBuild/SurveyDebugBuild.tsx
+msgid "Język"
+msgstr "Language"
 
 #. The provider's name after a preposition
 #: src/constants/auth.ts
@@ -2267,6 +2415,10 @@ msgctxt "checkpoint-axis-puzzle-ask"
 msgid "Jak myślisz?"
 msgstr "What do you think?"
 
+#: src/components/survey/SurveyDebug/SurveyDebugPanel/SurveyDebugBuild/SurveyDebugBuild.constants.ts
+msgid "Adres API"
+msgstr "API address"
+
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireLoadError/SurveyQuestionnaireLoadError.tsx
 msgid "Nie udało się wczytać quizu"
 msgstr "The quiz could not be loaded"
@@ -2298,6 +2450,10 @@ msgstr "Horizontal in the compass"
 msgid "Wróć do grup, zamknij grupę: {name}"
 msgstr "Back to groups, close group: {name}"
 
+#: src/components/survey/SurveyDebug/SurveyDebugPanel/SurveyDebugFill/SurveyDebugFill.tsx
+msgid "Zakres"
+msgstr "Scope"
+
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-axis-puzzle-miss"
 msgid "Wyszło inaczej, niż się spodziewasz."
@@ -2326,6 +2482,10 @@ msgstr "not"
 #: src/constants/home.ts
 msgid "<0>Najbardziej zaawansowany test poglądów politycznych.</0> Poznaj swoją tożsamość, najbliższą ideologię, partię i porównaj ze znajomymi!"
 msgstr "<0>The most advanced test of political views.</0> Discover your identity, your closest ideology and party, and compare with your friends!"
+
+#: src/components/survey/SurveyDebug/SurveyDebugPanel/SurveyDebugAnswers/SurveyDebugAnswers.tsx
+msgid "Skopiowano."
+msgstr "Copied."
 
 #: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts
 msgid "Odwiedź nasz profil na Telegramie"
@@ -2376,6 +2536,10 @@ msgstr "“{start}” and “{end}”: the reading is hidden"
 #: src/constants/glossary.ts
 msgid "Orientacje na końcach osi. Na jednym końcu może być kilka orientacji."
 msgstr "The orientations at the ends of an axis. One end can have several orientations."
+
+#: src/components/survey/SurveyDebug/SurveyDebugPanel/SurveyDebugResult/SurveyDebugLeader/SurveyDebugLeader.tsx
+msgid "Brak (najbliżej: {name} {value})"
+msgstr "None (closest: {name} {value})"
 
 #: src/components/editor/LanguagesSection/LanguagesSection.tsx
 msgid "Języki"
@@ -2535,6 +2699,11 @@ msgctxt "checkpoint-nolan-path-partial"
 msgid "Twoje odpowiedzi prowadzą już przez {count} ćwiartki kompasu."
 msgstr "Your answers have already led through {count} quadrants of the compass."
 
+#. placeholder {0}: question.id
+#: src/components/survey/SurveyDebug/SurveyDebugPanel/SurveyDebugQuestion/SurveyDebugQuestion.tsx
+msgid "Pytanie {number} z {all}: <0>{0}</0>"
+msgstr "Question {number} of {all}: <0>{0}</0>"
+
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts
 msgid "Wyższe"
 msgstr "Higher"
@@ -2552,6 +2721,10 @@ msgstr "The quiz has very many questions"
 msgid "Miejsce"
 msgstr "Place"
 
+#: src/components/survey/SurveyDebug/SurveyDebugPanel/SurveyDebugQuestion/SurveyDebugAnswerEffects/SurveyDebugAnswerEffect/SurveyDebugAnswerEffect.tsx
+msgid "(waga {weight}: {names})"
+msgstr "(weight {weight}: {names})"
+
 #: src/constants/home.ts
 msgid "<0>Powiedz, czego słuchasz.</0> Dowiedz się, jakim typem słuchacza jesteś i z kim dzielisz gust."
 msgstr "<0>Tell us what you listen to.</0> Find out what kind of listener you are and who shares your taste."
@@ -2559,6 +2732,10 @@ msgstr "<0>Tell us what you listen to.</0> Find out what kind of listener you ar
 #: src/components/legal/LegalDocument/LegalDocumentRelated/LegalDocumentRelated.constants.ts
 msgid "Regulamin serwisu"
 msgstr "Terms of service"
+
+#: src/components/survey/SurveyDebug/SurveyDebugPanel/SurveyDebugAnswers/SurveyDebugAnswers.tsx
+msgid "Dane do wysłania"
+msgstr "Hand-in payload"
 
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-new-trait"
@@ -2675,6 +2852,10 @@ msgctxt "checkpoint-nolan-path-full"
 msgid "Komplet!"
 msgstr "Full set!"
 
+#: src/components/survey/SurveyDebug/SurveyDebugPanel/SurveyDebugAnswers/SurveyDebugAnswers.tsx
+msgid "Nie udało się skopiować."
+msgstr "Could not copy."
+
 #: src/components/results/NolanChart/utils/useMapDescription.ts
 msgid "{name}: {quadrant}"
 msgstr "{name}: {quadrant}"
@@ -2682,6 +2863,10 @@ msgstr "{name}: {quadrant}"
 #: src/components/results/NolanChart/ContributionsDialog/CategoryStops/CategoryStop/CategoryStop.tsx
 msgid "Pytania {first}-{last} przesunęły Cię {moves}."
 msgstr "Questions {first}-{last} moved you {moves}."
+
+#: src/components/survey/SurveyDebug/SurveyDebugPanel/SurveyDebugBuild/SurveyDebugBuildFact/SurveyDebugBuildFact.constants.ts
+msgid "nie"
+msgstr "no"
 
 #: src/components/survey/SurveyCheckpointPositionPuzzle/utils/usePositionPuzzleDescription.ts
 msgid "Ukryta postać jest blisko Ciebie"
@@ -2833,6 +3018,10 @@ msgstr "Axis: {name}"
 #: src/components/consent/ConsentDialog/ConsentQuestion/ConsentQuestion.tsx
 msgid "Akceptuję wszystkie"
 msgstr "Accept all"
+
+#: src/components/survey/SurveyDebug/SurveyDebugPanel/SurveyDebugResult/SurveyDebugResult.tsx
+msgid "Postęp"
+msgstr "Progress"
 
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-axis-closeness-single"
