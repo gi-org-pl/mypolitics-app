@@ -62,6 +62,7 @@ const toOrientation = (
   generalName: string,
   color: string,
   linkedOrientations: string[] = [],
+  description?: string,
 ) => ({
   id,
   type,
@@ -71,7 +72,12 @@ const toOrientation = (
   generalName,
   explanation: null,
   linkedOrientations,
+  ...(description === undefined ? {} : { description }),
 });
+
+// The description of a pole of the economic axis, for its details.
+export const INTERVENTIONISM_DESCRIPTION =
+  "Państwo kieruje gospodarką, gdy rynek sobie nie radzi.";
 
 const toPackedName = (name: string): string =>
   JSON.stringify({ name, isHidden: false });
@@ -157,7 +163,14 @@ export const resultSurveyFixture = {
     toOrientation(IDS.greens, "PARTY", "Zieloni", "#249668"),
     toOrientation(IDS.newLeft, "PARTY", "Nowa Lewica", "#a01846"),
     toOrientation(IDS.right, "PARTY", "Prawica", "#1a3a7c"),
-    toOrientation(IDS.intervention, "IDEOLOGY", "Interwencjonizm", "#c0392b"),
+    toOrientation(
+      IDS.intervention,
+      "IDEOLOGY",
+      "Interwencjonizm",
+      "#c0392b",
+      [],
+      INTERVENTIONISM_DESCRIPTION,
+    ),
     toOrientation(IDS.market, "IDEOLOGY", "Wolny rynek", "#27ae60"),
     toOrientation(IDS.progress, "IDEOLOGY", "Progresywizm", "#8e44ad"),
     toOrientation(IDS.tradition, "IDEOLOGY", "Tradycjonalizm", "#16a085"),

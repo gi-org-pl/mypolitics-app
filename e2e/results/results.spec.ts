@@ -8,6 +8,7 @@ import {
   createResultResponse,
   FRIEND_RESULT_ID,
   IDENTITY_NAMES,
+  INTERVENTIONISM_DESCRIPTION,
   LEADER_NAME,
   LOW_MATCH_NOTICE,
   LOW_MATCH_RESULT_ID,
@@ -321,6 +322,41 @@ test.describe("Feature: Results", () => {
     await test.step("Then nothing in the card moves: the ranking is there at once", async () => {
       expect(await countMoving(identity)).toBe(0);
       await expect(identity.getByText("Narodowy konserwatysta")).toBeVisible();
+    });
+  });
+
+  test("Scenario: A user reads the details of an orientation on a bar", async ({
+    page,
+  }) => {
+    const mark = () =>
+      getModule(page, "Ideologie").getByRole("button", {
+        name: "Szczegóły: Interwencjonizm",
+      });
+
+    await test.step("Given a user reads their result", async () => {
+      await mockResultsApi(page);
+      await openPage(page, RESULT_PATH);
+      await expectResult(page);
+    });
+
+    await test.step('When they press the mark of "Interwencjonizm" on the economic axis', async () => {
+      await mark().click();
+    });
+
+    await test.step("Then a dialog shows its name and its description", async () => {
+      const dialog = page.getByRole("dialog", { name: "Interwencjonizm" });
+
+      await expect(dialog).toBeVisible();
+      await expect(dialog.getByText(INTERVENTIONISM_DESCRIPTION)).toBeVisible();
+    });
+
+    await test.step("When they close it, the focus is back on the mark", async () => {
+      await page
+        .getByRole("dialog")
+        .getByRole("button", { name: "Zamknij" })
+        .click();
+      await expect(page.getByRole("dialog")).toHaveCount(0);
+      await expect(mark()).toBeFocused();
     });
   });
 

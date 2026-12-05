@@ -1179,9 +1179,9 @@ describe("<UniversalAxis /> - showValues and description", () => {
         />,
       );
 
-      expect(screen.getAllByRole("img")[1].parentElement?.innerHTML).toBe(
-        markup,
-      );
+      expect(
+        screen.getAllByRole("img")[1].parentElement?.parentElement?.innerHTML,
+      ).toBe(markup);
       expect(screen.getAllByRole("img")[0]).toHaveAccessibleName(
         "Orientation A: 69%, Orientation B: 31%, porównanie z Ania: 90%",
       );
@@ -1433,9 +1433,9 @@ describe("<UniversalAxis /> - isMasked", () => {
         />,
       );
 
-      expect(screen.getAllByRole("img")[1].parentElement?.innerHTML).toBe(
-        markup,
-      );
+      expect(
+        screen.getAllByRole("img")[1].parentElement?.parentElement?.innerHTML,
+      ).toBe(markup);
       expect(screen.queryByTestId("universal-axis-mask")).toBeNull();
       expect(screen.getAllByTestId("universal-axis-fill-start")[0]).toHaveStyle(
         { width: "69%" },
@@ -1579,5 +1579,54 @@ describe("<UniversalAxis /> - motion", () => {
 
       expect(screen.getByTestId("universal-axis-marker")).toHaveClass(...MOVE);
     });
+  });
+});
+
+describe("<UniversalAxis /> - the details of an orientation", () => {
+  const described = (value: number): AxisEntry => ({
+    orientation: { ...orientationA, description: "Opis orientacji A." },
+    value,
+  });
+
+  it("makes the mark of an orientation with details a button, outside the image of the bar", () => {
+    renderWithI18n(<UniversalAxis start={described(69)} end={entryB(31)} />);
+
+    const button = screen.getByRole("button", {
+      name: "Szczegóły: Orientation A",
+    });
+
+    expect(screen.getByRole("img")).not.toContainElement(button);
+    expect(screen.getByRole("img")).toHaveAccessibleName(
+      "Orientation A: 69%, Orientation B: 31%",
+    );
+  });
+
+  it("opens the details when the mark is pressed", () => {
+    renderWithI18n(<UniversalAxis start={described(69)} />);
+
+    fireEvent.click(
+      screen.getByRole("button", { name: "Szczegóły: Orientation A" }),
+    );
+
+    expect(
+      screen.getByRole("dialog", { name: "Orientation A" }),
+    ).toHaveAccessibleDescription("Opis orientacji A.");
+  });
+
+  it("has no buttons when its parent turns the details off", () => {
+    renderWithI18n(<UniversalAxis start={described(69)} hasDetails={false} />);
+
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+  });
+
+  it("has no button for a side it does not draw", () => {
+    renderWithI18n(
+      <UniversalAxis start={{ orientation: described(0).orientation }} />,
+    );
+
+    expect(
+      screen.getByRole("button", { name: "Szczegóły: Orientation A" }),
+    ).toBeInTheDocument();
+    expect(screen.getAllByRole("button")).toHaveLength(1);
   });
 });

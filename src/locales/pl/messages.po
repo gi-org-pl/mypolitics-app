@@ -65,11 +65,11 @@ msgstr "{name}: {percent}%"
 msgid "{name}: {quadrant}"
 msgstr "{name}: {quadrant}"
 
-#: src/components/shared/UniversalAxis/UniversalAxis.tsx:173
+#: src/components/shared/UniversalAxis/UniversalAxis.tsx:175
 msgid "{name}: {value}%"
 msgstr "{name}: {value}%"
 
-#: src/components/shared/UniversalAxis/UniversalAxis.tsx:173
+#: src/components/shared/UniversalAxis/UniversalAxis.tsx:175
 msgid "{name}: brak wyniku"
 msgstr "{name}: brak wyniku"
 
@@ -295,7 +295,7 @@ msgstr "Brak pytań do pokazania."
 
 #: src/components/results/HorizontalBarChart/HorizontalBarChartCategories/HorizontalBarChartCategoryHeading/HorizontalBarChartCategoryHeading.tsx:28
 #: src/components/results/NolanChart/utils/useNolanTitle.ts:17
-#: src/components/shared/UniversalAxis/UniversalAxis.tsx:190
+#: src/components/shared/UniversalAxis/UniversalAxis.tsx:192
 msgid "Brak wyniku"
 msgstr "Brak wyniku"
 
@@ -982,11 +982,11 @@ msgstr "Poprzednie pytanie"
 #~ msgid "Porównanie będzie dostępne wkrótce."
 #~ msgstr "Porównanie będzie dostępne wkrótce."
 
-#: src/components/shared/UniversalAxis/UniversalAxis.tsx:180
+#: src/components/shared/UniversalAxis/UniversalAxis.tsx:182
 msgid "porównanie z {name}"
 msgstr "porównanie z {name}"
 
-#: src/components/shared/UniversalAxis/UniversalAxis.tsx:182
+#: src/components/shared/UniversalAxis/UniversalAxis.tsx:184
 msgid "porównanie z {name}: {value}%"
 msgstr "porównanie z {name}: {value}%"
 
@@ -1204,6 +1204,11 @@ msgstr "Stwórz własny"
 msgctxt "checkpoint-axis-closeness-double"
 msgid "Szala się przechyla"
 msgstr "Szala się przechyla"
+
+#. placeholder {0}: details.name
+#: src/components/shared/UniversalAxis/UniversalAxisDetails/UniversalAxisDetails.tsx:38
+msgid "Szczegóły: {0}"
+msgstr "Szczegóły: {0}"
 
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonQuestions/ComparisonQuestions.tsx:43
 msgid "Szukaj"
@@ -1587,6 +1592,7 @@ msgstr "Zamiast o politykę, pokłóćmy się o muzykę!"
 
 #: src/components/account/AuthCard/AuthCard.tsx:55
 #: src/components/results/ResultsColumns/ResultsColumn/ResultsModule/ModuleDrawing/ModuleInfoDialog/ModuleInfoDialog.tsx:49
+#: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialog.tsx:56
 msgid "Zamknij"
 msgstr "Zamknij"
 
