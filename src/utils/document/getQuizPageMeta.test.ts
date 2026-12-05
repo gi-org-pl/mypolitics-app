@@ -73,3 +73,35 @@ describe("getQuizPageMeta()", () => {
     });
   });
 });
+
+describe("structured data of the page of a quiz", () => {
+  const blocks = (slug: string) =>
+    getQuizPageMeta(slug, MATCHES)
+      .filter((tag) => "script:ld+json" in tag)
+      .map(
+        (tag) =>
+          (tag as { "script:ld+json": Record<string, unknown> })[
+            "script:ld+json"
+          ],
+      );
+
+  it("has the organisation and a web page about the quiz", () => {
+    const [organization, page] = blocks("mypolitics");
+
+    expect(organization["@type"]).toBe("Organization");
+    expect(page).toMatchObject({
+      "@type": "WebPage",
+      url: "https://mypolitics.pl/quizzes/mypolitics",
+      name: "Test poglądów politycznych",
+      about: {
+        "@type": "Quiz",
+        name: "Test poglądów politycznych",
+        inLanguage: "pl",
+      },
+    });
+  });
+
+  it("has none for a quiz the app does not know", () => {
+    expect(blocks("wyborczy-2023")).toEqual([]);
+  });
+});

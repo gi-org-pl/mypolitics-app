@@ -11,7 +11,8 @@ import { toShareImageMeta } from "./toShareImageMeta";
 // Open Graph and X. The image of a preview is the site's (`getSiteMeta`)
 // unless the page has its own. Every page says whether it may be indexed
 // (`toRobots`): the root, and so the empty shell of the app, is not, so a
-// page that may be has to say it.
+// page that may be has to say it. Its structured data, if any, follows as one
+// JSON-LD block per type.
 export const toPageMeta = ({
   title,
   description,
@@ -19,6 +20,7 @@ export const toPageMeta = ({
   image,
   isTitleStandalone = false,
   noIndex = false,
+  structuredData = [],
 }: PageMetaInput): MetaDescriptor[] => {
   const url = path === undefined ? undefined : `${SITE_URL}${path}`;
 
@@ -37,5 +39,6 @@ export const toPageMeta = ({
     { name: "twitter:description", content: description },
     ...(image === undefined ? [] : toShareImageMeta(image)),
     { name: "robots", content: toRobots(noIndex) },
+    ...structuredData.map((block) => ({ "script:ld+json": block })),
   ];
 };

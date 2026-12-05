@@ -1,6 +1,8 @@
 import type { MessageDescriptor } from "@lingui/core";
 import type { MetaDescriptor } from "react-router";
 
+import type { JsonLd } from "./structured-data";
+
 // The image of a link preview: an absolute address, its type, its size in
 // pixels and its text alternative, already translated.
 export interface ShareImage {
@@ -28,6 +30,8 @@ export interface PageMetaInput {
   isTitleStandalone?: boolean;
   // Whether search engines are asked not to index the page.
   noIndex?: boolean;
+  // Blocks of structured data (JSON-LD) of the page, one per type.
+  structuredData?: readonly JsonLd[];
 }
 
 // The title and description of a page, before they are translated.

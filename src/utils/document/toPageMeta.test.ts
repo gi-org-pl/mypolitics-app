@@ -122,3 +122,27 @@ describe("toPageMeta()", () => {
     });
   });
 });
+
+describe("toPageMeta() with structured data", () => {
+  describe("given blocks of structured data", () => {
+    it("adds each as its own JSON-LD block, in order", () => {
+      const meta = toPageMeta({
+        ...INPUT,
+        structuredData: [{ "@type": "Organization" }, { "@type": "WebPage" }],
+      });
+
+      expect(meta.filter((tag) => "script:ld+json" in tag)).toEqual([
+        { "script:ld+json": { "@type": "Organization" } },
+        { "script:ld+json": { "@type": "WebPage" } },
+      ]);
+    });
+  });
+
+  describe("given none", () => {
+    it("adds no JSON-LD block", () => {
+      expect(
+        toPageMeta(INPUT).filter((tag) => "script:ld+json" in tag),
+      ).toEqual([]);
+    });
+  });
+});

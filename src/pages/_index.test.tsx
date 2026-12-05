@@ -317,3 +317,22 @@ describe("meta of the home page", () => {
     ).toEqual([{ name: "robots", content: "index, follow" }]);
   });
 });
+
+describe("structured data of the home page", () => {
+  const tags = meta({
+    matches: [{ meta: getSiteMeta() }, { meta: [] }],
+  } as unknown as Parameters<typeof meta>[0]);
+
+  it("has one block for the organisation and one for the site", () => {
+    expect(
+      tags
+        .filter((tag) => "script:ld+json" in tag)
+        .map(
+          (tag) =>
+            (tag as { "script:ld+json": { "@type": string } })[
+              "script:ld+json"
+            ]["@type"],
+        ),
+    ).toEqual(["Organization", "WebSite"]);
+  });
+});

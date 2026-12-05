@@ -793,7 +793,7 @@ msgctxt "survey question: emphasised phrase"
 msgid "nie"
 msgstr "nie"
 
-#: src/components/home/QuizSection/QuizSectionList/QuizSectionList.tsx:23
+#: src/components/home/QuizSection/QuizSectionList/QuizSectionList.tsx:20
 msgid "Nie ma jeszcze quizów tego rodzaju."
 msgstr "Nie ma jeszcze quizów tego rodzaju."
 
@@ -896,31 +896,31 @@ msgstr "Obowiązuje od"
 msgid "Obradujemy przy okrągłym stole"
 msgstr "Obradujemy przy okrągłym stole"
 
-#: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts:52
+#: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts:53
 msgid "Odwiedź nasz kanał na YouTube"
 msgstr "Odwiedź nasz kanał na YouTube"
 
-#: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts:16
+#: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts:17
 msgid "Odwiedź nasz profil na Facebooku"
 msgstr "Odwiedź nasz profil na Facebooku"
 
-#: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts:46
+#: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts:47
 msgid "Odwiedź nasz profil na GitHub"
 msgstr "Odwiedź nasz profil na GitHub"
 
-#: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts:28
+#: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts:29
 msgid "Odwiedź nasz profil na Instagramie"
 msgstr "Odwiedź nasz profil na Instagramie"
 
-#: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts:34
+#: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts:35
 msgid "Odwiedź nasz profil na LinkedIn"
 msgstr "Odwiedź nasz profil na LinkedIn"
 
-#: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts:40
+#: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts:41
 msgid "Odwiedź nasz profil na Telegramie"
 msgstr "Odwiedź nasz profil na Telegramie"
 
-#: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts:22
+#: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts:23
 msgid "Odwiedź nasz profil na X"
 msgstr "Odwiedź nasz profil na X"
 

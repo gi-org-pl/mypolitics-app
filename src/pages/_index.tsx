@@ -16,12 +16,20 @@ import { useRequireAuth } from "@/utils/auth/useRequireAuth";
 import { getPageMeta } from "@/utils/document/getPageMeta";
 import { doNothing } from "@/utils/function/doNothing";
 import { useHomeContent } from "@/utils/home/useHomeContent";
+import { toOrganizationJsonLd } from "@/utils/structured-data/toOrganizationJsonLd";
+import { toWebSiteJsonLd } from "@/utils/structured-data/toWebSiteJsonLd";
 
 // Its own title, which names the site, a description and the canonical
-// address of the home page.
+// address of the home page, and the structured data of the organisation and
+// of the site.
 export const meta = ({ matches }: MetaArgs) =>
   getPageMeta(
-    { head: HOME_HEAD, path: PATHS.home, isTitleStandalone: true },
+    {
+      head: HOME_HEAD,
+      path: PATHS.home,
+      isTitleStandalone: true,
+      structuredData: [toOrganizationJsonLd(), toWebSiteJsonLd()],
+    },
     matches,
   );
 

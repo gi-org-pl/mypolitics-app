@@ -793,7 +793,7 @@ msgctxt "survey question: emphasised phrase"
 msgid "nie"
 msgstr "not"
 
-#: src/components/home/QuizSection/QuizSectionList/QuizSectionList.tsx:23
+#: src/components/home/QuizSection/QuizSectionList/QuizSectionList.tsx:20
 msgid "Nie ma jeszcze quizów tego rodzaju."
 msgstr "There are no quizzes of this kind yet."
 
@@ -896,31 +896,31 @@ msgstr "In force from"
 msgid "Obradujemy przy okrągłym stole"
 msgstr "Deliberating at the round table"
 
-#: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts:52
+#: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts:53
 msgid "Odwiedź nasz kanał na YouTube"
 msgstr "Visit our YouTube channel"
 
-#: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts:16
+#: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts:17
 msgid "Odwiedź nasz profil na Facebooku"
 msgstr "Visit our Facebook profile"
 
-#: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts:46
+#: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts:47
 msgid "Odwiedź nasz profil na GitHub"
 msgstr "Visit our GitHub profile"
 
-#: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts:28
+#: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts:29
 msgid "Odwiedź nasz profil na Instagramie"
 msgstr "Visit our Instagram profile"
 
-#: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts:34
+#: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts:35
 msgid "Odwiedź nasz profil na LinkedIn"
 msgstr "Visit our LinkedIn profile"
 
-#: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts:40
+#: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts:41
 msgid "Odwiedź nasz profil na Telegramie"
 msgstr "Visit our Telegram profile"
 
-#: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts:22
+#: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts:23
 msgid "Odwiedź nasz profil na X"
 msgstr "Visit our X profile"
 
