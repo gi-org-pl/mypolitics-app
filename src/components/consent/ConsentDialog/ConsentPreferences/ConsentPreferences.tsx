@@ -25,7 +25,10 @@ export const ConsentPreferences = ({ titleId }: ConsentPreferencesProps) => {
   return (
     <>
       <div>
-        <h2 id={titleId} className={CONSENT_DIALOG_TITLE_CLASS_NAME}>
+        <h2
+          id={titleId}
+          className={`${CONSENT_DIALOG_TITLE_CLASS_NAME} text-2xl`}
+        >
           <Trans>Cele przetwarzania Twoich danych</Trans>
         </h2>
         <div className="mt-4 flex flex-col gap-8">
