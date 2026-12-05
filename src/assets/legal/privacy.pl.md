@@ -1,18 +1,19 @@
 ---
-# Migrated verbatim from the "documents" entry of the legacy CMS
-# (gql.mypolitics.pl), last changed there on 2023-09-17.
+# Migrated from the "documents" entry of the legacy CMS
+# (gql.mypolitics.pl, last changed there on 2023-09-17) word for word,
+# except the address of the foundation (owner, 2026-12-05).
 # effectiveFrom is set when this version is published in the new app.
 title: Polityka prywatności
 version: "1.0"
-lastUpdated: 2023-09-17
-history: 1.0 | 2023-09-17 | Treść przeniesiona bez zmian z poprzedniej wersji serwisu.
+lastUpdated: 2026-12-05
+history: 1.0 | 2026-12-05 | Treść przeniesiona z poprzedniej wersji serwisu; zaktualizowano adres Fundacji.
 ---
 
 *myPolitics* jest inicjatywą, która dba o transparentność funkcjonowania, bezpieczeństwo danych i społeczną odpowiedzialność przetwarzania informacji. Bez zaufania osób korzystających z platformy, nie moglibyśmy tworzyć badań, które pomagają w podejmowaniu trafniejszych decyzji i odpowiadają na pytania dotyczące m.in. trendów społecznych.
 
 *myPolitics* to marka, należąca do [Fundacji Generacja Innowacja](https://generacjainnowacja.pl/).
 
-W przypadku użytkowników, którzy dokonali rejestracji na terenie Polski, administratorem danych osobowych jest Fundacja Generacja Innowacja, 2023, ul. J. P. Woronicza 33/112, 02-640 Warszawa, KRS 0001041229, NIP 5214023308. Informacje przekazane przez użytkownika nie są przetwarzane w ramach organizacji poza Europejski Obszar Gospodarczy.
+W przypadku użytkowników, którzy dokonali rejestracji na terenie Polski, administratorem danych osobowych jest Fundacja Generacja Innowacja, ul. Twarda 18, 00-105 Warszawa, KRS 0001041229, NIP 5214023308. Informacje przekazane przez użytkownika nie są przetwarzane w ramach organizacji poza Europejski Obszar Gospodarczy.
 
 Jako organizacja, której działalność obejmuje wykorzystywanie danych osobowych, *myPolitics* odpowiada za gromadzenie i korzystanie z danych osobowych użytkowników w sposób odpowiedzialny i bezpieczny, a to zaczyna się od wyraźnego zakomunikowania, w jaki sposób gromadzimy, wykorzystujemy i chronimy ich dane osobowe. *myPolitics* wykorzystuje dane osobowe w sposób zgodny z prawem, uczciwy i przejrzysty.
 
@@ -26,7 +27,7 @@ Niniejsza polityka prywatności i zasady dotyczące plików cookies określają:
 Jako organizacja chcemy, aby treść niniejszego dokumentu była przejrzysta i nie pozostawiała wątpliwości odnośnie intencji funkcjonowania organizacji. W razie jakichkolwiek pytań lub wątpliwości prosimy o kontakt z naszym Inspektorem Ochrony Danych:
 
 - pod adresem e-mail: biuro@mypolitics.pl (odpowiemy niezwłocznie w 24 godziny robocze; pon-pt, 10:00-16:00; GMT+2)
-- listownie, na adres: Fundacja Generacja Innowacja, 2023, ul. J. P. Woronicza 33/112, 02-640 Warszawa, KRS 0001041229, NIP 5214023308, z dopiskiem *Inspektor Ochrony Danych — myPolitics* (odpowiemy do 14 dni od momentu otrzymania listu)
+- listownie, na adres: Fundacja Generacja Innowacja, ul. Twarda 18, 00-105 Warszawa, KRS 0001041229, NIP 5214023308, z dopiskiem *Inspektor Ochrony Danych — myPolitics* (odpowiemy do 14 dni od momentu otrzymania listu)
 
 Jednocześnie informujemy, że użytkownik ma prawo wnieść skargę do odpowiedniego organu regulującego zakres używania danych. Dla *myPolitics* stosownym podmiotem jest: Urząd Ochrony Danych Osobowych, ul. Stawki 2, 00-193 Warszawa, Polska. Dedykowany formularz do zgłaszania oficjalnych naruszeń znajduje się [tutaj](https://uodo.gov.pl/pl/134/233).
 
