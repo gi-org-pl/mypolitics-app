@@ -451,6 +451,11 @@ msgstr "Google"
 msgid "Gotowe"
 msgstr "Gotowe"
 
+#. placeholder {0}: state.ticked.length
+#: src/components/shared/OrientationPicker/OrientationPicker.tsx:93
+msgid "Gotowe ({0})"
+msgstr "Gotowe ({0})"
+
 #: src/components/results/ModuleIllustration/MultiAxisIllustration/MultiAxisIllustration.tsx:19
 msgid "Grupa osi: główna oś, a po otwarciu węższe osie tej samej grupy."
 msgstr "Grupa osi: główna oś, a po otwarciu węższe osie tej samej grupy."
@@ -757,6 +762,7 @@ msgid "Nazwa musi mieć co najmniej 2 znaki."
 msgstr "Nazwa musi mieć co najmniej 2 znaki."
 
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/OrientationList/OrientationList.tsx:38
+#: src/components/shared/OrientationPicker/OrientationPicker.tsx:82
 msgid "Nic nie pasuje do wyszukiwania."
 msgstr "Nic nie pasuje do wyszukiwania."
 
@@ -1257,6 +1263,11 @@ msgstr "Szala się przechyla"
 msgid "Szukaj"
 msgstr "Szukaj"
 
+#: src/components/shared/OrientationPicker/OrientationPicker.tsx:60
+#: src/components/shared/OrientationPicker/OrientationPicker.tsx:61
+msgid "Szukaj orientacji"
+msgstr "Szukaj orientacji"
+
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/OrientationList/OrientationList.tsx:30
 msgid "Szukaj po nazwie"
 msgstr "Szukaj po nazwie"
@@ -1437,6 +1448,10 @@ msgstr "Tylko do jednej z tych opcji jest Ci naprawdę blisko. Wskaż ją!"
 msgid "Tylko niezgodność"
 msgstr "Tylko niezgodność"
 
+#: src/components/shared/OrientationPicker/PickerFilter/PickerFilter.tsx:12
+msgid "Typ orientacji"
+msgstr "Typ orientacji"
+
 #: src/components/results/NolanChart/OpenControl/OpenControl.tsx:27
 msgid "Ukryj osie"
 msgstr "Ukryj osie"
@@ -1445,7 +1460,7 @@ msgstr "Ukryj osie"
 msgid "Ukryta postać jest blisko Ciebie"
 msgstr "Ukryta postać jest blisko Ciebie"
 
-#: src/components/shared/OrientationPill/OrientationPillRemove/OrientationPillRemove.tsx:20
+#: src/components/shared/OrientationPill/OrientationPillRemove/OrientationPillRemove.tsx:21
 msgid "Usuń: {name}"
 msgstr "Usuń: {name}"
 
@@ -1521,6 +1536,7 @@ msgid "Wróć do kategorii"
 msgstr "Wróć do kategorii"
 
 #: src/components/home/QuizSection/QuizSectionTabs/QuizSectionTabs.constants.ts:13
+#: src/components/shared/OrientationPicker/PickerFilter/PickerFilter.tsx:14
 msgid "Wszystkie"
 msgstr "Wszystkie"
 
@@ -1639,6 +1655,7 @@ msgstr "Zamiast o politykę, pokłóćmy się o muzykę!"
 
 #: src/components/account/AuthCard/AuthCard.tsx:55
 #: src/components/results/ResultsColumns/ResultsColumn/ResultsModule/ModuleDrawing/ModuleInfoDialog/ModuleInfoDialog.tsx:54
+#: src/components/shared/OrientationPicker/OrientationPicker.tsx:47
 msgid "Zamknij"
 msgstr "Zamknij"
 

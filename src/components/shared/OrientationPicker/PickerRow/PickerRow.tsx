@@ -1,0 +1,33 @@
+import { toSingleLine } from "@/utils/text/toSingleLine";
+
+import { OrientationAvatar } from "../../OrientationAvatar/OrientationAvatar";
+import type { PickerRowProps } from "./PickerRow.types";
+
+// One orientation of the picker: its avatar, its name, and a checkbox - or
+// a radio on a regular axis end. The whole row is the control.
+export const PickerRow = ({
+  orientation,
+  type,
+  isChecked,
+  onChange,
+}: PickerRowProps) => (
+  <label
+    className={`flex min-h-12 cursor-pointer items-center gap-3 rounded-2xl px-2 py-1.5 hover:bg-gi-ash ${isChecked ? "bg-gi-ash" : ""}`}
+  >
+    <OrientationAvatar
+      imageUrl={orientation.imageUrl}
+      color={orientation.color}
+      size="pill"
+    />
+    <span className="min-w-0 flex-1 text-base leading-6 font-bold wrap-break-word text-gi-primary">
+      {toSingleLine(orientation.name)}
+    </span>
+    <input
+      type={type}
+      name={type === "radio" ? "orientation-picker" : undefined}
+      checked={isChecked}
+      onChange={onChange}
+      className="size-5 shrink-0 accent-gi-primary"
+    />
+  </label>
+);
