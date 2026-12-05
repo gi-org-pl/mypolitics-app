@@ -22,8 +22,8 @@ import { getPageMeta } from "./getPageMeta";
 // address with the slug as the app writes it, whatever the letter case of the
 // address it was opened at, its own share image (drawn when the app is
 // built, `quizzes.$quizSlug_.share[.png].ts`), and structured data that says
-// the page is about a quiz. A quiz the app does not know ends on the not-found page, so it gets
-// the head of that page and no structured data.
+// the page is about a quiz. A quiz the app does not know ends on the
+// not-found page, so it gets the head of that page and no structured data.
 export const getQuizPageMeta = (
   slug: string | undefined,
   matches: ReadonlyArray<MetaMatch | undefined>,

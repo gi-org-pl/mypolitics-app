@@ -266,6 +266,10 @@ msgstr "Adres {email} należy do konta założonego przez {ownerName}. Zaloguj s
 msgid "Adres e-mail"
 msgstr "Adres e-mail"
 
+#: src/constants/llms.ts:24
+msgid "Adres e-mail w sprawach serwisu i danych osobowych."
+msgstr "Adres e-mail w sprawach serwisu i danych osobowych."
+
 #: src/components/account/AccountSetupForm/AccountSetupFormConsents/AccountSetupFormConsents.tsx:58
 msgid "Akceptuję"
 msgstr "Akceptuję"
@@ -452,6 +456,10 @@ msgstr "Dodaj orientację: {targetName}"
 msgid "Dodaj pytania (min. 3)"
 msgstr "Dodaj pytania (min. 3)"
 
+#: src/constants/llms.ts:12
+msgid "Dokumenty"
+msgstr "Dokumenty"
+
 #: src/constants/quiz-draft.ts:63
 msgid "Dół"
 msgstr "Dół"
@@ -485,6 +493,10 @@ msgstr "Facebooka"
 #: src/constants/home.ts:287
 msgid "Filozoficzny"
 msgstr "Filozoficzny"
+
+#: src/constants/llms.ts:20
+msgid "Fundacja, która prowadzi myPolitics."
+msgstr "Fundacja, która prowadzi myPolitics."
 
 #: src/components/shared/Footer/FooterLeft/FooterLeft.tsx:31
 msgid "Generacja Innowacja"
@@ -572,6 +584,14 @@ msgctxt "checkpoint-axis-puzzle-hit"
 msgid "Jak dotąd wygrywa u Ciebie strona „{leading}”."
 msgstr "Jak dotąd wygrywa u Ciebie strona „{leading}”."
 
+#: src/constants/llms.ts:16
+msgid "Jak działa algorytm myPolitics (PDF)"
+msgstr "Jak działa algorytm myPolitics (PDF)"
+
+#: src/constants/llms.ts:11
+msgid "Jak liczymy wyniki"
+msgstr "Jak liczymy wyniki"
+
 #: src/constants/checkpoint.ts:387
 msgctxt "checkpoint-axis-puzzle-ask"
 msgid "Jak myślisz?"
@@ -593,6 +613,10 @@ msgstr "Jaka filozofia Cię reprezentuje?"
 #: src/constants/home.ts:299
 msgid "Jakie miałbyś poglądy tysiące lat temu?"
 msgstr "Jakie miałbyś poglądy tysiące lat temu?"
+
+#: src/constants/llms.ts:17
+msgid "Jawny opis algorytmu, który dopasowuje odpowiedzi do poglądów."
+msgstr "Jawny opis algorytmu, który dopasowuje odpowiedzi do poglądów."
 
 #: src/constants/checkpoint.ts:499
 msgctxt "checkpoint-position-puzzle-ask"
@@ -668,6 +692,10 @@ msgstr "Kompas: trasa przeszła przez {count} z 4 ćwiartek. Twoja pozycja jest 
 msgctxt "checkpoint-nolan-path-full"
 msgid "Komplet!"
 msgstr "Komplet!"
+
+#: src/constants/llms.ts:23
+msgid "Kontakt"
+msgstr "Kontakt"
 
 #: src/components/shared/Header/HeaderAccount/HeaderAccountMenu/HeaderAccountMenu.tsx:54
 msgid "Konto"
@@ -811,6 +839,10 @@ msgstr "myPolitics"
 #: src/constants/page-heads.ts:11
 msgid "myPolitics - quizy polityczne i test poglądów"
 msgstr "myPolitics - quizy polityczne i test poglądów"
+
+#: src/constants/llms.ts:7
+msgid "myPolitics to bezpłatne quizy polityczne Fundacji Generacja Innowacja. Pokazują, jakie masz poglądy: najbliższe ideologie i partie oraz miejsce na osiach i kompasie politycznym, i pozwalają porównać wynik ze znajomymi. Quiz rozwiązuje się bez zakładania konta."
+msgstr "myPolitics to bezpłatne quizy polityczne Fundacji Generacja Innowacja. Pokazują, jakie masz poglądy: najbliższe ideologie i partie oraz miejsce na osiach i kompasie politycznym, i pozwalają porównać wynik ze znajomymi. Quiz rozwiązuje się bez zakładania konta."
 
 #: src/constants/checkpoint.ts:177
 msgctxt "checkpoint-axis-closeness-single"
@@ -1352,6 +1384,7 @@ msgid "Quiz zapiszemy na Twoim koncie. Pierwsze logowanie je zakłada."
 msgstr "Quiz zapiszemy na Twoim koncie. Pierwsze logowanie je zakłada."
 
 #: src/components/shared/Header/HeaderNav/HeaderNav.constants.ts:30
+#: src/constants/llms.ts:10
 msgid "Quizy"
 msgstr "Quizy"
 
