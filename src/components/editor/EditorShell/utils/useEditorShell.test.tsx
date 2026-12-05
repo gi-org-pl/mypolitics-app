@@ -1,0 +1,99 @@
+import { act, renderHook } from "@testing-library/react";
+import type { ReactNode } from "react";
+import { MemoryRouter } from "react-router";
+import { describe, expect, it, vi } from "vitest";
+
+import type { EditorDraftValue } from "@/types/editor";
+import type { QuizDraft } from "@/types/quiz-draft";
+import { EditorDraftContext } from "@/utils/editor/editorDraftContext";
+import { createTestDraft } from "@/utils/quiz-draft/quizDraft.fixtures";
+
+import { createEditorDraftValue } from "../EditorShell.fixtures";
+import { useEditorShell } from "./useEditorShell";
+
+vi.mock("@/utils/editor/useExportDraft", () => {
+  const exportDraft = vi.fn(async () => undefined);
+
+  return { useExportDraft: () => exportDraft };
+});
+
+const { useExportDraft } = await import("@/utils/editor/useExportDraft");
+
+const renderShell = (value: EditorDraftValue) =>
+  renderHook(() => useEditorShell(), {
+    wrapper: ({ children }: { children: ReactNode }) => (
+      <MemoryRouter initialEntries={["/editor/d1?tab=questions"]}>
+        <EditorDraftContext value={value}>{children}</EditorDraftContext>
+      </MemoryRouter>
+    ),
+  });
+
+describe("useEditorShell", () => {
+  describe("given a draft", () => {
+    it("reads its title, its tab from the address and what is left", () => {
+      const { result } = renderShell(createEditorDraftValue(createTestDraft()));
+
+      expect(result.current.title).toBe("Jakie miasto chcesz?");
+      expect(result.current.tab).toBe("questions");
+      expect(result.current.isReadOnly).toBe(false);
+      expect(result.current.blockingCount).toBe(
+        result.current.issues.filter(({ blocking }) => blocking).length,
+      );
+      expect(result.current.isReady).toBe(result.current.blockingCount === 0);
+    });
+  });
+
+  describe("given a draft without a title", () => {
+    it("reads an empty title", () => {
+      const draft: QuizDraft = { ...createTestDraft(), copies: [] };
+      const { result } = renderShell(createEditorDraftValue(draft));
+
+      expect(result.current.title).toBe("");
+    });
+  });
+
+  describe("given a draft waiting for review", () => {
+    it("takes no edits", () => {
+      const draft: QuizDraft = { ...createTestDraft(), status: "in_review" };
+      const { result } = renderShell(createEditorDraftValue(draft));
+
+      expect(result.current.isReadOnly).toBe(true);
+    });
+  });
+
+  describe("when the title is renamed", () => {
+    it("writes the title of the default language", () => {
+      const value = createEditorDraftValue(createTestDraft());
+      const apply = vi.spyOn(value, "apply");
+      const { result } = renderShell(value);
+
+      act(() => result.current.rename("Nowy"));
+
+      const operation = apply.mock.calls[0]?.[0];
+      expect(operation?.(createTestDraft()).copies).toContainEqual({
+        key: "title",
+        lang: "pl",
+        value: "Nowy",
+      });
+    });
+  });
+
+  describe("when saving is retried, the draft reloaded or exported", () => {
+    it("asks the provider and the export", () => {
+      const value = createEditorDraftValue(createTestDraft(), "failed");
+      const saveNow = vi.spyOn(value, "saveNow");
+      const reload = vi.spyOn(value, "reload");
+      const { result } = renderShell(value);
+
+      act(() => {
+        result.current.retry();
+        result.current.reload();
+        result.current.exportDraft();
+      });
+
+      expect(saveNow).toHaveBeenCalledTimes(1);
+      expect(reload).toHaveBeenCalledTimes(1);
+      expect(useExportDraft()).toHaveBeenCalledTimes(1);
+    });
+  });
+});

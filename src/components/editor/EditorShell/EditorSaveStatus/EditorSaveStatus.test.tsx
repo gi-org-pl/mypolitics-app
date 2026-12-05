@@ -1,0 +1,85 @@
+import { fireEvent, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+
+import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
+
+import { EditorSaveStatus } from "./EditorSaveStatus";
+import type { EditorSaveStatusProps } from "./EditorSaveStatus.types";
+
+const renderStatus = (props: Partial<EditorSaveStatusProps> = {}) =>
+  renderWithI18n(
+    <EditorSaveStatus
+      saveStatus="saved"
+      quizStatus="draft"
+      isReady={false}
+      onRetry={vi.fn()}
+      onExport={vi.fn()}
+      {...props}
+    />,
+  );
+
+describe("<EditorSaveStatus />", () => {
+  describe("given a saved draft with things left to do", () => {
+    it("says it is a saved draft", () => {
+      renderStatus();
+
+      expect(screen.getByRole("status")).toHaveTextContent("Szkic · zapisano");
+    });
+  });
+
+  describe("given a saved draft that is ready", () => {
+    it("says it is ready to send", () => {
+      renderStatus({ isReady: true });
+
+      expect(screen.getByRole("status")).toHaveTextContent(
+        "Gotowe do wysłania · zapisano",
+      );
+    });
+  });
+
+  describe.each([
+    "saving",
+    "unsaved",
+  ] as const)("given a draft %s", (saveStatus) => {
+    it("says it is saving", () => {
+      renderStatus({ saveStatus });
+
+      expect(screen.getByRole("status")).toHaveTextContent("Zapisywanie…");
+    });
+  });
+
+  describe("given a save that failed", () => {
+    it("offers a retry and an export of the version in memory", () => {
+      const onRetry = vi.fn();
+      const onExport = vi.fn();
+      renderStatus({ saveStatus: "failed", onRetry, onExport });
+
+      expect(screen.getByRole("status")).toHaveTextContent("Nie zapisano");
+      fireEvent.click(screen.getByRole("button", { name: "Ponów" }));
+      fireEvent.click(screen.getByRole("button", { name: "Eksportuj" }));
+
+      expect(onRetry).toHaveBeenCalledTimes(1);
+      expect(onExport).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  describe("given a conflict", () => {
+    it("offers the export only", () => {
+      renderStatus({ saveStatus: "conflict" });
+
+      expect(screen.queryByRole("button", { name: "Ponów" })).toBeNull();
+      expect(screen.getByRole("button", { name: "Eksportuj" })).toBeVisible();
+    });
+  });
+
+  describe("given a draft waiting for review", () => {
+    it("says it waits for review", () => {
+      renderStatus({ quizStatus: "in_review", saveStatus: "failed" });
+
+      expect(screen.getByRole("status")).toHaveTextContent(
+        "Czeka na sprawdzenie",
+      );
+      expect(screen.queryByRole("button")).toBeNull();
+    });
+  });
+});

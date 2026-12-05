@@ -1,0 +1,276 @@
+import { act, fireEvent, screen, within } from "@testing-library/react";
+import type { ReactNode } from "react";
+import { MemoryRouter } from "react-router";
+import { afterEach, describe, expect, it, vi } from "vitest";
+
+import { EditorDraftProvider } from "@/components/editor/EditorDraftProvider/EditorDraftProvider";
+import { GlossaryProvider } from "@/components/shared/GlossaryProvider/GlossaryProvider";
+import { createMemoryDraftStore } from "@/services/draft-store/client/createMemoryDraftStore";
+import type { QuizDraftStore } from "@/types/draft-store";
+import type { QuizDraft, QuizDraftTab } from "@/types/quiz-draft";
+import {
+  createTestDraft,
+  QUESTION_ID,
+} from "@/utils/quiz-draft/quizDraft.fixtures";
+import { createReadySampleQuiz } from "@/utils/quiz-draft/sampleQuiz.fixtures";
+import { validateQuizDraft } from "@/utils/quiz-draft/validation/validateQuizDraft";
+import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
+
+import { EditorShell } from "./EditorShell";
+import {
+  createEditorDraftValue,
+  EditorShellScene,
+} from "./EditorShell.fixtures";
+
+const PANELS: Record<QuizDraftTab, ReactNode> = {
+  basics: <p>Treść Podstaw</p>,
+  questions: (
+    <div data-editor-entity={QUESTION_ID}>
+      <textarea aria-label="Treść pytania" />
+    </div>
+  ),
+  results: <p>Treść Wyników</p>,
+};
+
+// A question without text: "Wpisz treść pytania" on Pytania, besides the
+// quiz-wide items of a one-question draft.
+const createDraftWithEmptyQuestion = (): QuizDraft => {
+  const draft = createTestDraft();
+
+  return {
+    ...draft,
+    questions: draft.questions.map((question) => ({ ...question, copies: [] })),
+  };
+};
+
+const renderShell = (
+  draft: QuizDraft,
+  {
+    address = `/editor/${draft.id}`,
+    store = createMemoryDraftStore(),
+  }: { address?: string; store?: QuizDraftStore } = {},
+) =>
+  renderWithI18n(
+    <MemoryRouter initialEntries={[address]}>
+      <GlossaryProvider sampleQuizHref="/">
+        <EditorDraftProvider store={store} draft={draft}>
+          <EditorShell panels={PANELS} />
+        </EditorDraftProvider>
+      </GlossaryProvider>
+    </MemoryRouter>,
+  );
+
+describe("<EditorShell />", () => {
+  afterEach(() => {
+    sessionStorage.clear();
+  });
+
+  describe("given a draft with things left to do", () => {
+    it("shows the title, the save status and the tabs with their counts", () => {
+      const draft = createDraftWithEmptyQuestion();
+      renderShell(draft);
+
+      expect(screen.getByRole("textbox", { name: "Tytuł quizu" })).toHaveValue(
+        "Jakie miasto chcesz?",
+      );
+      expect(screen.getByRole("status")).toHaveTextContent("Szkic · zapisano");
+      const counts = validateQuizDraft(draft).filter(
+        ({ tab }) => tab === "questions",
+      ).length;
+      expect(
+        screen.getByRole("tab", {
+          name: `Pytania ${counts} do uzupełnienia`,
+        }),
+      ).toHaveAttribute("aria-selected", "false");
+      expect(screen.getByRole("tabpanel")).toHaveTextContent("Treść Podstaw");
+    });
+
+    it("disables sending and says how many things block it", () => {
+      const draft = createDraftWithEmptyQuestion();
+      renderShell(draft);
+      const blocking = validateQuizDraft(draft).filter(
+        ({ blocking }) => blocking,
+      ).length;
+
+      expect(
+        screen.getByRole("button", { name: "Wyślij do sprawdzenia" }),
+      ).toBeDisabled();
+      expect(
+        screen.getByRole("button", { name: "Wyślij do sprawdzenia" }),
+      ).toHaveAccessibleDescription(`Uzupełnij ${blocking} rzeczy, aby wysłać`);
+    });
+
+    it("tells that the draft is kept only in this browser", () => {
+      renderShell(createDraftWithEmptyQuestion());
+
+      expect(
+        screen.getByText(/Szkic jest zapisany tylko w tej przeglądarce/),
+      ).toBeVisible();
+    });
+  });
+
+  describe("when an item of 'Do uzupełnienia' is chosen", () => {
+    it("opens its tab and focuses its field", async () => {
+      renderShell(createDraftWithEmptyQuestion());
+
+      fireEvent.click(screen.getByRole("button", { expanded: false }));
+      const list = screen.getByRole("dialog", { name: /Do uzupełnienia/ });
+      await act(async () => {
+        fireEvent.click(
+          within(list).getByRole("button", { name: /Wpisz treść pytania/ }),
+        );
+      });
+
+      expect(screen.getByRole("tab", { name: /Pytania/ })).toHaveAttribute(
+        "aria-selected",
+        "true",
+      );
+      expect(
+        screen.getByRole("textbox", { name: "Treść pytania" }),
+      ).toHaveFocus();
+    });
+  });
+
+  describe("when a tab is chosen", () => {
+    it("shows its content in the panel of that tab", async () => {
+      renderShell(createTestDraft(), {
+        address: `/editor/${createTestDraft().id}?tab=questions`,
+      });
+
+      await act(async () => {
+        fireEvent.click(screen.getByRole("tab", { name: /Wyniki/ }));
+      });
+
+      expect(screen.getByRole("tabpanel")).toHaveTextContent("Treść Wyników");
+      expect(screen.getByRole("tabpanel")).toHaveAttribute(
+        "aria-labelledby",
+        "tab-results",
+      );
+    });
+  });
+
+  describe("when the title is renamed", () => {
+    it("changes the draft, which then saves", async () => {
+      renderShell(createTestDraft());
+      const title = screen.getByRole("textbox", { name: "Tytuł quizu" });
+
+      title.focus();
+      fireEvent.change(title, { target: { value: "Nowy tytuł" } });
+      await act(async () => {
+        fireEvent.keyDown(title, { key: "Enter" });
+      });
+
+      expect(screen.getByRole("status")).toHaveTextContent("Zapisywanie…");
+      expect(title).toHaveValue("Nowy tytuł");
+    });
+  });
+
+  describe("given a draft that is ready", () => {
+    it("has no list of things left and sends after a confirmation", async () => {
+      const draft = createReadySampleQuiz();
+      const store = createMemoryDraftStore();
+      await store.create(draft);
+      renderShell(draft, { store });
+
+      expect(screen.getByRole("status")).toHaveTextContent(
+        "Gotowe do wysłania · zapisano",
+      );
+      expect(screen.queryByRole("button", { expanded: false })).toBeNull();
+      fireEvent.click(
+        screen.getByRole("button", { name: "Wyślij do sprawdzenia" }),
+      );
+      const confirm = screen.getAllByRole("button", {
+        name: "Wyślij do sprawdzenia",
+      });
+      await act(async () => {
+        fireEvent.click(confirm[confirm.length - 1] as HTMLElement);
+      });
+
+      expect(
+        screen.getByRole("button", { name: "Wycofaj, aby edytować" }),
+      ).toBeVisible();
+      expect(screen.getByText("Quiz czeka na sprawdzenie")).toBeInTheDocument();
+      const stored = await store.load(draft.id);
+      expect(stored.ok && stored.draft.status).toBe("in_review");
+    });
+
+    it("leads 'Wypróbuj' to trying the draft, with the open tab", () => {
+      const draft = createReadySampleQuiz();
+      renderShell(draft, { address: `/editor/${draft.id}?tab=results` });
+
+      expect(screen.getByRole("link", { name: "Wypróbuj" })).toHaveAttribute(
+        "href",
+        `/editor/${draft.id}/try?tab=results`,
+      );
+    });
+  });
+
+  describe("given a draft waiting for review", () => {
+    it("takes no edits, offers withdrawing instead of sending and says it waits", () => {
+      renderShell({ ...createReadySampleQuiz(), status: "in_review" });
+
+      expect(
+        screen.getByRole("textbox", { name: "Tytuł quizu" }),
+      ).toHaveAttribute("readonly");
+      expect(
+        screen.queryByRole("button", { name: "Wyślij do sprawdzenia" }),
+      ).toBeNull();
+      expect(
+        screen.getByRole("button", { name: "Wycofaj, aby edytować" }),
+      ).toBeVisible();
+      expect(screen.getAllByRole("status")[0]).toHaveTextContent(
+        "Czeka na sprawdzenie",
+      );
+      expect(screen.getByText("Quiz czeka na sprawdzenie")).toBeInTheDocument();
+    });
+  });
+
+  describe("given a save that failed", () => {
+    it("retries the save when asked", () => {
+      const value = createEditorDraftValue(createTestDraft(), "failed");
+      const saveNow = vi.spyOn(value, "saveNow");
+      renderWithI18n(
+        <EditorShellScene value={value}>
+          <EditorShell panels={PANELS} />
+        </EditorShellScene>,
+      );
+
+      fireEvent.click(screen.getByRole("button", { name: "Ponów" }));
+
+      expect(saveNow).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  describe("given a conflict with another tab", () => {
+    it("asks to load the stored draft", () => {
+      const value = createEditorDraftValue(createTestDraft(), "conflict");
+      const reload = vi.spyOn(value, "reload");
+      renderWithI18n(
+        <EditorShellScene value={value}>
+          <EditorShell panels={PANELS} />
+        </EditorShellScene>,
+      );
+
+      fireEvent.click(
+        screen.getByRole("button", { name: "Wczytaj zapisany szkic" }),
+      );
+
+      expect(reload).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  describe("on a phone", () => {
+    it("arranges the same controls in rows, with sending in a bar at the bottom", () => {
+      renderShell(createDraftWithEmptyQuestion());
+
+      expect(
+        screen.getByRole("region", { name: "Nagłówek edytora" }),
+      ).toHaveClass("grid", "md:flex");
+      expect(
+        screen.getByRole("button", { name: "Wyślij do sprawdzenia" })
+          .parentElement,
+      ).toHaveClass("fixed", "bottom-0", "md:relative");
+      expect(screen.getAllByRole("link", { name: "Wypróbuj" })).toHaveLength(1);
+    });
+  });
+});

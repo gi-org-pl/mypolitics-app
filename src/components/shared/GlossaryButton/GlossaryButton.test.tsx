@@ -26,4 +26,21 @@ describe("<GlossaryButton />", () => {
       ).toBe("dialog");
     });
   });
+
+  describe("given it is compact on a phone", () => {
+    it("keeps its name for screen readers and hides the label on a phone only", () => {
+      renderWithI18n(
+        <GlossaryContext value={vi.fn()}>
+          <GlossaryButton isCompactOnPhone />
+        </GlossaryContext>,
+      );
+
+      const button = screen.getByRole("button", { name: "Słowniczek" });
+      expect(button).toHaveClass("w-10", "md:w-auto");
+      expect(screen.getByText("Słowniczek")).toHaveClass(
+        "sr-only",
+        "md:not-sr-only",
+      );
+    });
+  });
 });
