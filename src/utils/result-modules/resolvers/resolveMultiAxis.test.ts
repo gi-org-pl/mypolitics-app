@@ -18,7 +18,7 @@ describe("resolveMultiAxis()", () => {
       expect(
         resolve({
           axisIds: ["society-axis", "economy-axis"],
-          values: { groupBy: "category", marker: 30 },
+          config: { groupBy: "category", marker: 30 },
         }),
       ).toMatchObject({
         type: "multi_axis",
@@ -77,7 +77,7 @@ describe("resolveMultiAxis()", () => {
       expect(resolve({ axisIds: [] })).toBeUndefined();
       expect(resolve({ axisIds: ["one-sided"] })).toBeUndefined();
       expect(
-        resolve({ axisIds: ["one-sided"], values: { groupBy: "category" } }),
+        resolve({ axisIds: ["one-sided"], config: { groupBy: "category" } }),
       ).toBeUndefined();
     });
   });
@@ -90,7 +90,7 @@ describe("resolveMultiAxis()", () => {
       expect(resolved?.groups).toHaveLength(1);
       expect(resolved?.marker).toBe(50);
       expect(
-        resolve({ axisIds, values: { groupBy: "axis", marker: -5 } }),
+        resolve({ axisIds, config: { groupBy: "axis", marker: -5 } }),
       ).toEqual(resolved);
     });
   });
@@ -102,7 +102,7 @@ describe("resolveMultiAxis()", () => {
       expect(
         resolve({
           axisIds,
-          values: { selection: "linked_to_leader", visibleRows: 1 },
+          config: { selection: "linked_to_leader", visibleRows: 1 },
         }),
       ).toEqual(resolve({ axisIds }));
     });

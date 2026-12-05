@@ -34,7 +34,7 @@ describe("resolveHorizontalBar()", () => {
       expect(
         resolve({
           orientationIds: ["liberal", "anarchist", "socialist", "party-left"],
-          values: { visibleRows: 5 },
+          config: { visibleRows: 5 },
         }),
       ).toMatchObject({
         type: "horizontal_bar",
@@ -59,7 +59,7 @@ describe("resolveHorizontalBar()", () => {
       expect(
         resolve({
           orientationIds: PARTY_IDS,
-          values: { selection: "linked_to_leader" },
+          config: { selection: "linked_to_leader" },
         }),
       ).toMatchObject({
         entries: [
@@ -74,7 +74,7 @@ describe("resolveHorizontalBar()", () => {
         resolve(
           {
             orientationIds: PARTY_IDS,
-            values: { selection: "linked_to_leader" },
+            config: { selection: "linked_to_leader" },
           },
           moduleQuizContext,
         ),
@@ -85,7 +85,7 @@ describe("resolveHorizontalBar()", () => {
       expect(
         resolve({
           orientationIds: ["party-right"],
-          values: { selection: "linked_to_leader" },
+          config: { selection: "linked_to_leader" },
         }),
       ).toBeUndefined();
     });
@@ -93,13 +93,13 @@ describe("resolveHorizontalBar()", () => {
 
   describe("given a record with a text for a selection that leaves nothing", () => {
     const values = {
-      selection: "linked_to_leader",
-      "label.empty": "Brak najbliższej partii",
+      config: { selection: "linked_to_leader" },
+      copies: { "label.empty": "Brak najbliższej partii" },
     };
 
     it("returns no rows and the text when there is no leader", () => {
       expect(
-        resolve({ orientationIds: PARTY_IDS, values }, moduleQuizContext),
+        resolve({ orientationIds: PARTY_IDS, ...values }, moduleQuizContext),
       ).toEqual({
         type: "horizontal_bar",
         entries: [],
@@ -110,12 +110,12 @@ describe("resolveHorizontalBar()", () => {
 
     it("returns no rows and the text when the leader links none of the record's orientations", () => {
       expect(
-        resolve({ orientationIds: ["party-right"], values }),
+        resolve({ orientationIds: ["party-right"], ...values }),
       ).toMatchObject({ entries: [], emptyLabel: "Brak najbliższej partii" });
     });
 
     it("returns the rows, and the text unused, when the selection leaves some", () => {
-      const resolved = resolve({ orientationIds: PARTY_IDS, values });
+      const resolved = resolve({ orientationIds: PARTY_IDS, ...values });
 
       expect(resolved).not.toHaveProperty("emptyLabel");
       expect(resolved).toMatchObject({
@@ -131,7 +131,8 @@ describe("resolveHorizontalBar()", () => {
         resolve(
           {
             orientationIds: PARTY_IDS,
-            values: { selection: "linked_to_leader", "label.empty": "  " },
+            config: { selection: "linked_to_leader" },
+            copies: { "label.empty": "  " },
           },
           moduleQuizContext,
         ),
@@ -143,7 +144,8 @@ describe("resolveHorizontalBar()", () => {
         resolve(
           {
             orientationIds: PARTY_IDS,
-            values: { ...values, groupBy: "category" },
+            ...values,
+            config: { ...values.config, groupBy: "category" },
           },
           moduleQuizContext,
         ),
@@ -154,7 +156,7 @@ describe("resolveHorizontalBar()", () => {
   describe("given a record that groups by category", () => {
     const resolved = resolve({
       orientationIds: ["liberal", "socialist"],
-      values: { groupBy: "category", visibleRows: 1 },
+      config: { groupBy: "category", visibleRows: 1 },
     });
 
     it("returns one category per category of the quiz that is not hidden, and the visible rows", () => {
@@ -195,7 +197,7 @@ describe("resolveHorizontalBar()", () => {
       expect(
         resolve({
           orientationIds: PARTY_IDS,
-          values: { selection: "linked_to_leader", groupBy: "category" },
+          config: { selection: "linked_to_leader", groupBy: "category" },
         }),
       ).toMatchObject({
         categories: [
@@ -218,7 +220,7 @@ describe("resolveHorizontalBar()", () => {
     it("returns nothing when the quiz has no category to show", () => {
       expect(
         resolve(
-          { orientationIds: ["liberal"], values: { groupBy: "category" } },
+          { orientationIds: ["liberal"], config: { groupBy: "category" } },
           { ...leaderContext, survey: { ...moduleQuiz, categories: [] } },
         ),
       ).toBeUndefined();
@@ -232,7 +234,7 @@ describe("resolveHorizontalBar()", () => {
       expect(
         resolve({
           orientationIds: ["anarchist"],
-          values: { groupBy: "category" },
+          config: { groupBy: "category" },
         }),
       ).toBeUndefined();
     });
@@ -253,7 +255,7 @@ describe("resolveHorizontalBar()", () => {
       expect(
         resolve({
           orientationIds: PARTY_IDS,
-          values: { selection: "leader", groupBy: "yes", visibleRows: 0 },
+          config: { selection: "leader", groupBy: "yes", visibleRows: 0 },
         }),
       ).toEqual(resolved);
     });
@@ -262,7 +264,7 @@ describe("resolveHorizontalBar()", () => {
   describe("given a record that holds a setting of another type", () => {
     it("does not read it", () => {
       expect(
-        resolve({ orientationIds: PARTY_IDS, values: { marker: 20 } }),
+        resolve({ orientationIds: PARTY_IDS, config: { marker: 20 } }),
       ).toEqual(resolve({ orientationIds: PARTY_IDS }));
     });
   });
