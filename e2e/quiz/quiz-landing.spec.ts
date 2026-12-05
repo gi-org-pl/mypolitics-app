@@ -409,16 +409,20 @@ test.describe("Feature: The landing page of a quiz", () => {
     });
   });
 
-  test("Scenario: A quiz of the home page that is not migrated has a landing page", async ({
+  test("Scenario: Every quiz of the home page has a landing page", async ({
     page,
   }) => {
     const starts = page.getByRole("link", { name: "Rozwiąż quiz" });
 
+    // The e2e build has the mocks on, so a quiz of the temporary data is
+    // answered by the mock and taken in this app; without the mocks it is
+    // read from the same data and started in the legacy app (unit tests of
+    // useQuizLanding and getTemporaryQuizSurvey).
     await test.step("When a visitor opens the landing page of a quiz the app holds temporary data for", async () => {
       await openPage(page, "/quizzes/kraje-starozytne");
     });
 
-    await test.step("Then they see the quiz with its examples, and its start leads to the legacy app", async () => {
+    await test.step("Then they see the quiz with its examples, and its start opens its questionnaire", async () => {
       await expect(
         page.getByRole("heading", {
           level: 1,
@@ -429,10 +433,7 @@ test.describe("Feature: The landing page of a quiz", () => {
         page.getByRole("group", { name: "Przykładowe wyniki" }),
       ).toBeVisible();
       for (const link of await starts.all()) {
-        await expect(link).toHaveAttribute(
-          "href",
-          "https://mypolitics.pl/quizzes/-TJxxhTS47",
-        );
+        await expect(link).toHaveAttribute("href", "/surveys/kraje-starozytne");
       }
     });
 
