@@ -12,12 +12,15 @@ import { HeaderAccount } from "./HeaderAccount/HeaderAccount";
 import { HeaderLogo } from "./HeaderLogo/HeaderLogo";
 import { HeaderNav } from "./HeaderNav/HeaderNav";
 import { useHeaderMenu } from "./utils/useHeaderMenu";
+import { useLogoPlayId } from "./utils/useLogoPlayId";
 
 // The bar on top of every page. Its logo moves on the first visit of each
-// view in the session (see `HeaderLogo`) and rests on the blue logo after.
+// view in the session (see `HeaderLogo`), and again each time the pointer
+// enters it or the focus reaches it, and rests on the blue logo after.
 export const Header = ({ routeId }: HeaderProps) => {
   const { menuId, isOpen, menuRef, buttonRef, toggle, close } = useHeaderMenu();
   const isFirstVisit = useFirstViewVisit(routeId);
+  const logo = useLogoPlayId(isFirstVisit ? routeId : undefined);
 
   return (
     <header className="relative w-full border-b border-[#d4e1e4] bg-white">
@@ -26,8 +29,10 @@ export const Header = ({ routeId }: HeaderProps) => {
           to={PATHS.home}
           aria-label={t`Strona główna`}
           className={FOCUS_CLASS_NAME}
+          onPointerEnter={logo.replay}
+          onFocus={logo.replay}
         >
-          <HeaderLogo playId={isFirstVisit ? routeId : undefined} />
+          <HeaderLogo playId={logo.playId} />
         </Link>
 
         <div className="hidden items-center gap-3 md:flex">
