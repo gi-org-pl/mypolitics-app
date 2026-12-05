@@ -46,6 +46,12 @@ describe("toQuizOrientation()", () => {
       });
     });
 
+    it("reads a palette id as the palette's colour, sent as a number or as text", () => {
+      expect(read({ color: 22 }).color).toBe("#4C75B2");
+      expect(read({ color: "22" }).color).toBe("#4C75B2");
+      expect(read({ color: 999 }).color).toBeUndefined();
+    });
+
     it("does not carry surveyId", () => {
       expect(read({ surveyId: "60beb898" })).not.toHaveProperty("surveyId");
     });

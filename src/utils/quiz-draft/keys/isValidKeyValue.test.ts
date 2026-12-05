@@ -44,10 +44,15 @@ describe("isValidKeyValue()", () => {
   });
 
   describe("given a colour key", () => {
-    it("accepts #RRGGBB only", () => {
+    it("accepts #RRGGBB and an id of the palette only", () => {
       expect(isValidKeyValue(orientation.color, "#4E8EAC")).toBe(true);
       expect(isValidKeyValue(orientation.color, "#fff")).toBe(false);
       expect(isValidKeyValue(orientation.color, "blue")).toBe(false);
+      expect(isValidKeyValue(orientation.color, 1)).toBe(true);
+      expect(isValidKeyValue(orientation.color, 45)).toBe(true);
+      expect(isValidKeyValue(orientation.color, 46)).toBe(false);
+      expect(isValidKeyValue(orientation.color, 0)).toBe(false);
+      expect(isValidKeyValue(orientation.color, 2.5)).toBe(false);
     });
   });
 
