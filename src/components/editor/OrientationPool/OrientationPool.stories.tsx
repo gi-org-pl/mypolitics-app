@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn, userEvent, within } from "storybook/test";
+import { INITIAL_VIEWPORTS } from "storybook/viewport";
 
 import type { OrientationGroup } from "@/types/orientation";
 
@@ -39,6 +40,7 @@ const meta = {
   title: "Editor/OrientationPool",
   component: OrientationPool,
   args: { groups: GROUPS, onCreate: fn() },
+  parameters: { viewport: { options: INITIAL_VIEWPORTS } },
   decorators: [
     (Story) => (
       <div className="max-w-92">
@@ -65,5 +67,10 @@ export const CollapsedGroup: Story = {
 };
 
 export const Dragging: Story = { args: { draggedId: "b" } };
+
+export const Phone: Story = {
+  args: { isDraggable: false, defaultCollapsedIds: ["idea", "pole"] },
+  globals: { viewport: { value: "iphone12", isRotated: false } },
+};
 
 export const Empty: Story = { args: { groups: [] } };

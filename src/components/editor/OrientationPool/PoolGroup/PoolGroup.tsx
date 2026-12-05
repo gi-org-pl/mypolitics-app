@@ -9,10 +9,11 @@ import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 import type { PoolGroupProps } from "./PoolGroup.types";
 
 // One kind in the pool: its icon, name and count, which collapse and open
-// it, then its orientations as pills to drag.
+// it, then its orientations as pills to drag - or, on a phone, to read.
 export const PoolGroup = ({
   group,
   isCollapsed,
+  isDraggable = true,
   draggedId,
   getHandleProps,
   onToggle,
@@ -53,8 +54,16 @@ export const PoolGroup = ({
             <li key={orientation.id} className="max-w-full">
               <OrientationPill
                 orientation={orientation}
-                variant={orientation.id === draggedId ? "trace" : "pool"}
-                handleProps={getHandleProps?.(orientation.id)}
+                variant={
+                  !isDraggable
+                    ? "readOnly"
+                    : orientation.id === draggedId
+                      ? "trace"
+                      : "pool"
+                }
+                handleProps={
+                  isDraggable ? getHandleProps?.(orientation.id) : undefined
+                }
               />
             </li>
           ))}

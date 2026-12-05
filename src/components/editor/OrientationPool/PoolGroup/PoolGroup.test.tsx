@@ -36,6 +36,23 @@ describe("<PoolGroup />", () => {
     });
   });
 
+  describe("on a phone, where nothing is dragged", () => {
+    it("shows the pills without grips", () => {
+      render(
+        <PoolGroup
+          group={group}
+          isCollapsed={false}
+          isDraggable={false}
+          getHandleProps={(id) => ({ "aria-label": `grip-${id}` })}
+          onToggle={vi.fn()}
+        />,
+      );
+
+      expect(screen.queryByLabelText("grip-a")).toBeNull();
+      expect(screen.getAllByRole("listitem")).toHaveLength(2);
+    });
+  });
+
   describe("given a collapsed group", () => {
     it("hides its pills, and its head opens it", () => {
       const onToggle = vi.fn();

@@ -19,6 +19,7 @@ export const OrientationPool = ({
   groups,
   title,
   defaultCollapsedIds = [],
+  isDraggable,
   draggedId,
   getHandleProps,
   onCreate,
@@ -63,6 +64,7 @@ export const OrientationPool = ({
               key={group.id}
               group={group}
               isCollapsed={pool.isCollapsed(group.id)}
+              isDraggable={isDraggable}
               draggedId={draggedId}
               getHandleProps={getHandleProps}
               onToggle={() => pool.toggle(group.id)}
