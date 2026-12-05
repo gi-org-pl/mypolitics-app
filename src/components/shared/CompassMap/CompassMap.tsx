@@ -1,7 +1,8 @@
 import { getSafeColor } from "@/utils/color/getSafeColor";
 import { isDarkFill } from "@/utils/color/isDarkFill";
-
+import { MIN_REGION_POINTS } from "./CompassMap.constants";
 import type { CompassMapProps } from "./CompassMap.types";
+import { CompassMapRegion } from "./CompassMapRegion/CompassMapRegion";
 import { CompassMapTrail } from "./CompassMapTrail/CompassMapTrail";
 import { OrientationMarker } from "./OrientationMarker/OrientationMarker";
 import { QuadrantGrid } from "./QuadrantGrid/QuadrantGrid";
@@ -10,11 +11,12 @@ import { getMarkerPositions } from "./utils/getMarkerPositions";
 
 // The square map of a compass: four quadrants, the one the taker stands in
 // filled when the position is moderate or extreme, the route travelled so
-// far as a dotted line, then every halo - the taker's, and the hatched disc
-// of each other side of a comparison at its true point - and above all of
-// them the taker's dot and the mark of every other side. The dot and the
-// marks are placed by the marker layout, so none covers another; the halos
-// stay on the true points and may overlap. On a filled quadrant that is
+// far as a dotted line, the uncertainty region of the result when there is
+// one, then every halo - the taker's (the region takes its place) and the
+// hatched disc of each other side of a comparison at its true point - and
+// above all of them the taker's dot and the mark of every other side. The dot
+// and the marks are placed by the marker layout, so none covers another; the
+// halos stay on the true points and may overlap. On a filled quadrant that is
 // dark, or has no colour of its own, the dot gets a white ring. It is as wide
 // as its parent and always square. Nothing on it can be pressed, hovered or
 // focused.
@@ -25,6 +27,7 @@ export const CompassMap = ({
   quadrants,
   position,
   trail,
+  region,
   otherOrientation,
   otherPosition,
   others,
@@ -47,6 +50,9 @@ export const CompassMap = ({
   const isOnDarkFill =
     filledQuadrant !== null &&
     isDarkFill(getSafeColor(quadrants?.[filledQuadrant]?.color));
+  const hasRegion = Boolean(
+    position && region && region.length >= MIN_REGION_POINTS,
+  );
 
   return (
     <div
@@ -57,10 +63,12 @@ export const CompassMap = ({
     >
       <QuadrantGrid quadrants={quadrants} filledQuadrant={filledQuadrant} />
       <CompassMapTrail trail={trail} />
+      {hasRegion && region && <CompassMapRegion region={region} />}
       {position && (
         <TakerDot
           position={position}
           isOnDarkFill={isOnDarkFill}
+          hasHalo={!hasRegion}
           layer="halo"
         />
       )}
