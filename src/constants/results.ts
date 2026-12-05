@@ -47,16 +47,17 @@ export const ZOOM_WINDOW_MARGIN = 1.6;
 export const ZOOM_WINDOW_MIN_HALF = 0.3;
 
 // The colours of the categories of a quiz on the map of contributions, by
-// the category's place among the quiz's categories: the Athena palette
-// tokens closest to the design's colour-blind-checked categorical palette
-// (blue, orange, aqua, yellow, magenta). A sixth category starts the list
+// the category's place among the quiz's categories: Athena's categorical
+// tokens. Until the Athena release that adds them is installed, each falls
+// back to the token's own value, so the arrows are drawn either way; the
+// fallbacks go once the package is updated. A sixth category starts the list
 // again.
 export const CATEGORY_COLORS = [
-  "var(--gi-blue)",
-  "var(--gi-orange)",
-  "var(--gi-green)",
-  "var(--gi-secondary)",
-  "var(--gi-red)",
+  "var(--gi-category-1, #0072e9)",
+  "var(--gi-category-2, #984200)",
+  "var(--gi-category-3, #9d60a2)",
+  "var(--gi-category-4, #4a2fc0)",
+  "var(--gi-category-5, #950259)",
 ] as const;
 
 export const QUADRANT_BY_POLES: Record<
