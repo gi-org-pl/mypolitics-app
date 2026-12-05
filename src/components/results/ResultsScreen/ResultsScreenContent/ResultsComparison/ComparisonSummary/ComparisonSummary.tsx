@@ -1,6 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 
-import { ComparisonMode, PersonKind } from "@/types/comparison";
+import { ComparisonMode } from "@/types/comparison";
+import { toDrawnTaker } from "@/utils/comparison/people/toDrawnTaker";
 
 import { AgreementSplit } from "./AgreementSplit/AgreementSplit";
 import type { ComparisonSummaryProps } from "./ComparisonSummary.types";
@@ -15,11 +16,15 @@ import { SummaryScore } from "./SummaryScore/SummaryScore";
 // the comparison as a link, end it.
 //
 // A taker and one friend also get the split of their questions under the
-// score; a group gets its friends by name, to rename them or take them out. It is a container: the actions stand beside the text once there is
-// room for both, and under everything else while it is narrow.
+// score; a group gets its friends by name, to rename them or take them out.
+// The result of the page is the viewer, "you" - or, in a link opened by
+// someone who is not in it, the person of the link it belongs to. It is a
+// container: the actions stand beside the text once there is room for both,
+// and under everything else while it is narrow.
 export const ComparisonSummary = ({
   mode,
   others,
+  taker: linkedTaker,
   score,
   counts,
   isLinkCopied,
@@ -30,7 +35,7 @@ export const ComparisonSummary = ({
   onEnd,
 }: ComparisonSummaryProps) => {
   const { t } = useLingui();
-  const taker = { id: "taker", kind: PersonKind.Taker, name: t`Ty` };
+  const taker = toDrawnTaker(t`Ty`, linkedTaker);
   const isPair = others.length === 1;
 
   return (
@@ -42,7 +47,7 @@ export const ComparisonSummary = ({
           onAdd={onAdd}
         />
         <div className="flex min-w-0 flex-1 basis-52 flex-col gap-1">
-          <SummaryNames others={others} onRename={onRename} />
+          <SummaryNames taker={taker} others={others} onRename={onRename} />
           <SummaryScore mode={mode} score={score} counts={counts} />
         </div>
         <div className="order-last w-full @2xl:order-none @2xl:w-auto">

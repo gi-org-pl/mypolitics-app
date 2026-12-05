@@ -1,8 +1,8 @@
 import { useLingui } from "@lingui/react/macro";
 
 import { ResultsColumns } from "@/components/results/ResultsColumns/ResultsColumns";
-import { PersonKind } from "@/types/comparison";
 import { toDrawnPerson } from "@/utils/comparison/people/toDrawnPerson";
+import { toDrawnTaker } from "@/utils/comparison/people/toDrawnTaker";
 
 import type { ComparisonViewProps } from "../../ResultsComparison.types";
 import { PairMatrix } from "./PairMatrix/PairMatrix";
@@ -31,7 +31,7 @@ export const ComparisonResults = ({
       {friends.length > 1 && (
         <PairMatrix
           people={[
-            { id: "taker", kind: PersonKind.Taker, name: t`Ty` },
+            toDrawnTaker(t`Ty`, comparison.taker),
             ...friends.map(toDrawnPerson),
           ]}
           rows={toPairRows(survey, result.answers, friends)}

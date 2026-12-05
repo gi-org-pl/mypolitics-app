@@ -1,7 +1,8 @@
 import { useLingui } from "@lingui/react/macro";
 
-import { DifferenceFilter, PersonKind } from "@/types/comparison";
+import { DifferenceFilter } from "@/types/comparison";
 import { toDrawnPerson } from "@/utils/comparison/people/toDrawnPerson";
+import { toDrawnTaker } from "@/utils/comparison/people/toDrawnTaker";
 
 import type { ComparisonInsightsProps } from "./ComparisonInsights.types";
 import { InsightCard } from "./InsightCard/InsightCard";
@@ -23,10 +24,7 @@ export const ComparisonInsights = ({
     comparison.friends.length > 0
       ? comparison.friends.map(toDrawnPerson)
       : [toDrawnPerson(comparison.other)];
-  const people = [
-    { id: "taker", kind: PersonKind.Taker, name: t`Ty` },
-    ...others,
-  ];
+  const people = [toDrawnTaker(t`Ty`, comparison.taker), ...others];
   const isGroup = others.length > 1;
 
   return (

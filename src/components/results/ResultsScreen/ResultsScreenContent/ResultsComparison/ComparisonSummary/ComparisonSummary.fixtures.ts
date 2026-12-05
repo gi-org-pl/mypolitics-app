@@ -33,6 +33,18 @@ export const toFriends = (count: number): DrawnPerson[] =>
     color: TINTS[index],
   }));
 
+// A link opened by someone who is not in it: the result of the page as its
+// first person, by the default name with the letter A in the first tint, and
+// the others after it, with the letters B and C.
+export const linkedTaker: DrawnPerson = {
+  id: "taker-result",
+  kind: PersonKind.Friend,
+  name: "Znajomy A",
+  color: TINTS[0],
+};
+
+export const linkedFriends: DrawnPerson[] = toFriends(3).slice(1);
+
 export const liberal: DrawnPerson[] = [
   {
     id: "liberal",

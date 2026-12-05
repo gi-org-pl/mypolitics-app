@@ -61,6 +61,15 @@ export const COMPARISON_LETTERS: readonly string[] = [
 // never escaped in an address and is not part of an identifier.
 export const COMPARISON_LINK_SEPARATOR = ".";
 
+// The parameter of an address that carries a comparison link: on a result,
+// the people compared with it; on a quiz, the comparison to join once it is
+// finished.
+export const COMPARISON_LINK_PARAM = "porownaj";
+
+// How many results handed in from this browser are remembered, the newest
+// first.
+export const OWN_RESULTS_LIMIT = 20;
+
 // The steps of the agreement of a pair, from a clear difference to a clear agreement, in
 // the order of the legend.
 export const AGREEMENT_LEVEL_ORDER: readonly AgreementLevel[] = [

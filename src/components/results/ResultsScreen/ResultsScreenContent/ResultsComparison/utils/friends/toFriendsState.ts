@@ -12,18 +12,24 @@ import type {
 } from "../../ResultsComparison.types";
 import { toComparingState } from "../toComparingState";
 import { toFriendSide } from "./toFriendSide";
+import { toLinkedTaker } from "./toLinkedTaker";
 
 // A comparison with friends: each friend under the name given here or their
 // default one, in the tint of their slot, in the order they were added. The
 // first friend is the other side the views draw; the score is the agreement
 // of the whole group - the mean of its pairs, the taker included - which for
 // one friend is the score of the two.
+//
+// A comparison opened from a link by someone who is not in it keeps the
+// result of the page with the others: that result is then a person of the
+// link too, by name and tint, and nobody is "you".
 export const toFriendsState = (
   results: readonly SurveyResult[],
   stored: StoredComparison,
   context: ComparisonContext,
   nameFriend: FriendNamer,
 ): ComparingState => {
+  const taker = toLinkedTaker(stored, context.result.id, nameFriend);
   const friends = results.map((result) => {
     const person = stored.people.find(
       ({ resultId }) => resultId === result.id.toLowerCase(),
@@ -49,5 +55,6 @@ export const toFriendsState = (
     ),
     friends,
     stored,
+    ...(taker && { taker }),
   };
 };

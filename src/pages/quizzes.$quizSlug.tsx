@@ -1,9 +1,12 @@
-import { useNavigate, useParams } from "react-router";
+import { useNavigate, useParams, useSearchParams } from "react-router";
 
 import { Error404 } from "@/components/shared/Error404/Error404";
 import { SurveyQuestionnaire } from "@/components/survey/SurveyQuestionnaire/SurveyQuestionnaire";
+import { COMPARISON_LINK_PARAM } from "@/constants/comparison";
 import { PATHS } from "@/constants/paths";
 import { SurveyLoadStatus } from "@/types/survey";
+import { decodeComparisonLink } from "@/utils/comparison/link/decodeComparisonLink";
+import { toJoinedLink } from "@/utils/comparison/link/toJoinedLink";
 import { getProjectId } from "@/utils/survey/getProjectId";
 import { useSurvey } from "@/utils/survey/useSurvey";
 
@@ -14,11 +17,20 @@ import { useSurvey } from "@/utils/survey/useSurvey";
 // result is calculated is taken to the address of that result, inside the
 // app.
 //
+// A quiz opened to join a comparison carries its link in the address: the
+// taker is then taken to their result compared with the people of that link.
+// The address is built from the result identifiers alone, so nothing else
+// the address carries can send the taker anywhere.
+//
 // The spacing around the screen is the page's, and so is its width: one
 // centred column at every width, never wider than a comfortable line of text.
 export default function QuizPage() {
   const { quizSlug } = useParams();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const joinedIds = decodeComparisonLink(
+    searchParams.get(COMPARISON_LINK_PARAM),
+  );
   const { load, retry } = useSurvey(getProjectId(quizSlug));
 
   if (load.status === SurveyLoadStatus.NotFound) {
@@ -30,7 +42,14 @@ export default function QuizPage() {
       <SurveyQuestionnaire
         load={load}
         onRetry={retry}
-        onResultOpen={(resultId) => navigate(PATHS.result(resultId))}
+        onResultOpen={(resultId) =>
+          navigate(
+            PATHS.result(
+              resultId,
+              joinedIds && toJoinedLink(resultId, joinedIds),
+            ),
+          )
+        }
       />
     </div>
   );

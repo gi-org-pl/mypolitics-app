@@ -1,4 +1,5 @@
 import type { ResultLoadResult, SurveyResult } from "@/types/survey";
+import { getFriendLetter } from "@/utils/comparison/people/getFriendLetter";
 
 import { INITIAL_COMPARISON_STATE } from "../../ResultsComparison.constants";
 import {
@@ -9,11 +10,14 @@ import {
 } from "../../ResultsComparison.types";
 import { readFriendResult } from "../choice/readFriendResult";
 import { toFriendsState } from "./toFriendsState";
+import { toStoredFriends } from "./toStoredFriends";
 
 // The results of the friends kept in this browser were read, one load per
-// person in the order they are kept. The comparison runs again with those
-// that can still be used, under their names and tints; a friend whose result
-// cannot be read any more is left out. With none left, the mode selector.
+// friend in the order they are kept (`toStoredFriends`). The comparison runs
+// again with those that can still be used, under their names and tints; a
+// friend whose result cannot be read any more is left out, and named among
+// the missing. The result of the page, kept by a comparison opened from a
+// link, stays. With no friend left, the mode selector.
 export const receiveStoredFriends = (
   state: ComparisonState,
   loads: readonly ResultLoadResult[],
@@ -22,20 +26,31 @@ export const receiveStoredFriends = (
 ): ComparisonState => {
   if (state.status !== ComparisonStatus.Restoring) return state;
 
+  const { stored } = state;
   const results = loads
     .map((load) => readFriendResult(load, context.survey.id).result)
     .filter((result): result is SurveyResult => result !== undefined);
   const ids = new Set(results.map(({ id }) => id.toLowerCase()));
-  const people = state.stored.people.filter(({ resultId }) =>
-    ids.has(resultId),
+  const lost = toStoredFriends(stored, context.result.id).filter(
+    ({ resultId }) => !ids.has(resultId),
   );
+  const missing =
+    lost.length > 0
+      ? lost.map(
+          (person) =>
+            person.name ?? nameFriend(getFriendLetter(stored, person)),
+        )
+      : undefined;
+  const people = stored.people.filter((person) => !lost.includes(person));
 
-  if (people.length === 0) return INITIAL_COMPARISON_STATE;
+  if (results.length === 0) {
+    return missing
+      ? { ...INITIAL_COMPARISON_STATE, missing }
+      : INITIAL_COMPARISON_STATE;
+  }
 
-  return toFriendsState(
-    results,
-    { ...state.stored, people },
-    context,
-    nameFriend,
-  );
+  return {
+    ...toFriendsState(results, { ...stored, people }, context, nameFriend),
+    ...(missing && { missing }),
+  };
 };

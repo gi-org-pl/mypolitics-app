@@ -1,8 +1,9 @@
 import { useLingui } from "@lingui/react/macro";
 
 import { SearchField } from "@/components/results/SearchField/SearchField";
-import { DifferenceFilter, PersonKind } from "@/types/comparison";
+import { DifferenceFilter } from "@/types/comparison";
 import { toDrawnPerson } from "@/utils/comparison/people/toDrawnPerson";
+import { toDrawnTaker } from "@/utils/comparison/people/toDrawnTaker";
 
 import type { ComparisonViewProps } from "../../ResultsComparison.types";
 import { QuestionFilter } from "./QuestionFilter/QuestionFilter";
@@ -61,10 +62,7 @@ export const ComparisonQuestions = ({
           other={comparison.other.orientation}
           openIds={openIds}
           onToggle={toggleQuestion}
-          people={[
-            { id: "taker", kind: PersonKind.Taker, name: t`Ty` },
-            ...others,
-          ]}
+          people={[toDrawnTaker(t`Ty`, comparison.taker), ...others]}
         />
       </div>
     </div>

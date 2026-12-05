@@ -6,6 +6,7 @@ import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 import {
   friendComparison,
   groupComparison,
+  linkedComparison,
   moduleTaker,
   orientationComparison,
 } from "../../ResultsComparison.fixtures";
@@ -145,6 +146,17 @@ describe("<ComparisonResults />", () => {
       expect(
         screen.queryByRole("region", { name: "Zgodność par" }),
       ).not.toBeInTheDocument();
+    });
+  });
+
+  describe("given a link opened by someone who is not in it", () => {
+    it("names the result of the page in the matrix as its person, not as Ty", () => {
+      renderResults({ comparison: linkedComparison });
+
+      const matrix = screen.getByRole("region", { name: "Zgodność par" });
+
+      expect(matrix).toHaveTextContent("Znajomy A");
+      expect(matrix).not.toHaveTextContent("Ty");
     });
   });
 });

@@ -14,6 +14,8 @@ import type { ResultsScreenContentProps } from "./ResultsScreenContent.types";
 // the content of the active tab under them, and the name of the quiz at the
 // bottom. A quiz with no header record has no tabs, and shows its modules.
 //
+// A result opened with a comparison link opens on the comparison tab.
+//
 // The modules stay in the page while the other tab is shown, so a list that
 // was unfolded is still unfolded when the taker comes back to it. The same
 // holds for the comparison: one that runs is still running when the taker
@@ -26,9 +28,13 @@ export const ResultsScreenContent = ({
   survey,
   result,
   resolved,
+  linkIds,
+  onLinkUsed,
 }: ResultsScreenContentProps) => {
-  const [activeTab, setActiveTab] = useState<ResultsTab>("results");
   const hasTabs = resolved.header !== undefined;
+  const [activeTab, setActiveTab] = useState<ResultsTab>(
+    hasTabs && linkIds ? "comparison" : "results",
+  );
 
   return (
     <div className={RESULTS_SHEET_CLASS_NAME}>
@@ -55,6 +61,8 @@ export const ResultsScreenContent = ({
           survey={survey}
           result={result}
           resolved={resolved}
+          linkIds={linkIds}
+          onLinkUsed={onLinkUsed}
         />
       </ResultsPanel>
       <ResultsQuizName name={survey.name} />

@@ -7,6 +7,7 @@ import type {
 export interface ComparisonSummaryProps {
   mode: ComparisonMode;
   others: DrawnPerson[]; // everyone the taker is compared with, in the order they were added
+  taker?: DrawnPerson; // who the result of the page is, when it is not the viewer's: a person of a link. Absent = the viewer, "you"
   score?: number; // the overall agreement, 0-100. Absent = no question can be compared
   counts: ComparisonCounts; // what the score is counted from
   isLinkCopied?: boolean; // the link was just copied: the control says so in place

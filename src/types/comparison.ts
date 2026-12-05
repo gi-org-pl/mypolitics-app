@@ -69,6 +69,13 @@ export interface StoredComparison {
   isLettered: boolean; // the friends are told apart by letters: set once there are two, kept until none is left
 }
 
+// A result handed in from this browser: the quiz it was handed in for, and
+// its identifier. The comparisons opened from a link offer to join with it.
+export interface OwnResult {
+  surveyId: string;
+  resultId: string;
+}
+
 // A friend as the other side: the person they are drawn as, and their result.
 export interface FriendSide {
   mode: typeof ComparisonMode.Friend;

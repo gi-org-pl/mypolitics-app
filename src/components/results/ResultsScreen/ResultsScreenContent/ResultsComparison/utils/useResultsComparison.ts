@@ -4,18 +4,19 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { ComparisonMode, type DifferenceFilter } from "@/types/comparison";
 import { getOfferedOrientations } from "@/utils/comparison/getOfferedOrientations";
 import { toOrientationChoice } from "@/utils/comparison/orientation/toOrientationChoice";
+import { findOwnResult } from "@/utils/comparison/own-results/findOwnResult";
 import { createStoredComparison } from "@/utils/comparison/people/createStoredComparison";
 import { getComparisonStorage } from "@/utils/comparison/people/getComparisonStorage";
-import { readStoredComparison } from "@/utils/comparison/people/readStoredComparison";
 import { writeStoredComparison } from "@/utils/comparison/people/writeStoredComparison";
+import { getQuizSlug } from "@/utils/survey/getQuizSlug";
 
 import {
-  type ComparisonContext,
   type ComparisonState,
   ComparisonStatus,
   type ComparisonView,
   type FriendNamer,
   type ResultsComparisonControls,
+  type ResultsComparisonProps,
 } from "../ResultsComparison.types";
 import { chooseComparisonMode } from "./choice/chooseComparisonMode";
 import { chooseComparisonView } from "./choice/chooseComparisonView";
@@ -32,6 +33,10 @@ import { openFriendEntry } from "./friends/openFriendEntry";
 import { removeFriend } from "./friends/removeFriend";
 import { renameFriend } from "./friends/renameFriend";
 import { toDrawnOthers } from "./friends/toDrawnOthers";
+import { getComparisonSetup } from "./link/getComparisonSetup";
+import { toComparisonAddress } from "./link/toComparisonAddress";
+import { toComparisonIds } from "./link/toComparisonIds";
+import { toJoinPaths } from "./link/toJoinPaths";
 import { useComparisonReads } from "./useComparisonReads";
 
 // The comparison of one result: which state of the spec's table it is in, and
@@ -39,21 +44,29 @@ import { useComparisonReads } from "./useComparisonReads";
 // starting a comparison is only possible once the one before it has ended.
 //
 // The friends of a comparison - their results, slots and names - are kept in
-// this browser for the result of the taker, and nowhere else: never in the
-// address. The tab reads them again when it opens, and forgets them when the
-// comparison ends. The results are asked for once per identifier entered,
-// and a read that is left - the tab is closed, the screen goes - is
-// cancelled.
+// this browser for the result of the taker. The tab reads them again when it
+// opens, and forgets them when the comparison ends. The results are asked
+// for once per identifier entered, and a read that is left - the tab is
+// closed, the screen goes - is cancelled.
+//
+// A comparison is passed on as a link of result identifiers - never names.
+// Opened on a result of this browser, the people of the link join the
+// comparison kept for it, and the link has done its job. Opened by anyone
+// else, it is a comparison of its own, kept under the link: the result of the
+// page is one of its people, and the viewer is offered to join.
 export const useResultsComparison = ({
   survey,
   result,
   resolved,
-}: ComparisonContext): ResultsComparisonControls => {
+  linkIds,
+  onLinkUsed,
+}: ResultsComparisonProps): ResultsComparisonControls => {
   const { t } = useLingui();
+  const [setup] = useState(() =>
+    getComparisonSetup(getComparisonStorage(), result.id, linkIds),
+  );
   const [state, setState] = useState<ComparisonState>(() =>
-    getInitialComparisonState(
-      readStoredComparison(getComparisonStorage(), result.id),
-    ),
+    getInitialComparisonState(setup.stored),
   );
   const orientations = useMemo(() => getOfferedOrientations(survey), [survey]);
   const orientationChoices = useMemo(
@@ -82,10 +95,28 @@ export const useResultsComparison = ({
 
     writeStoredComparison(
       getComparisonStorage(),
-      result.id,
+      setup.key,
       stored ?? createStoredComparison(ComparisonMode.Friend),
     );
-  }, [stored, isRestoring, result.id]);
+  }, [stored, isRestoring, setup.key]);
+
+  useEffect(() => {
+    if (setup.isLinkMerged) onLinkUsed?.();
+  }, [setup.isLinkMerged, onLinkUsed]);
+
+  const ids = toComparisonIds(state, result.id);
+  const link =
+    typeof window === "undefined"
+      ? undefined
+      : toComparisonAddress(window.location.origin, ids);
+  const join =
+    state.status === ComparisonStatus.Comparing && state.taker
+      ? toJoinPaths(
+          ids,
+          findOwnResult(getComparisonStorage(), survey.id),
+          getQuizSlug(survey.projectId),
+        )
+      : undefined;
 
   const chooseMode = useCallback(
     (mode: ComparisonMode) =>
@@ -164,6 +195,8 @@ export const useResultsComparison = ({
     orientations,
     people: toDrawnOthers(state),
     canAddFriend: openFriendEntry(state) !== state,
+    link,
+    join,
     orientationChoices,
     chooseMode,
     enterFriendId: enterId,

@@ -74,9 +74,11 @@ export const QuestionRow = ({
           <div
             className={`mx-auto grid w-full max-w-120 gap-x-2 gap-y-4 ${ROW_SIDES_CLASS_NAME}`}
           >
-            {toRowSides(compared, other, t`Ty`).map(({ id, ...side }) => (
-              <Side key={id} {...side} />
-            ))}
+            {toRowSides(compared, other, people?.[0]?.name ?? t`Ty`).map(
+              ({ id, ...side }) => (
+                <Side key={id} {...side} />
+              ),
+            )}
           </div>
         </div>
       )}
