@@ -1,3 +1,4 @@
+import type { MessageDescriptor } from "@lingui/core";
 import { msg } from "@lingui/core/macro";
 
 import type {
@@ -5,6 +6,7 @@ import type {
   AxisKindDefinition,
   OrientationKindDefinition,
   QuestionKindDefinition,
+  QuizDraftIssueCode,
   QuizDraftKeyTables,
 } from "@/types/quiz-draft";
 
@@ -161,4 +163,57 @@ export const QUIZ_DRAFT_KEYS: QuizDraftKeyTables = {
     description: { list: "copies", kind: "text", default: "" },
     groupLead: { list: "config", kind: "boolean", default: false },
   },
+};
+
+// What a quiz must have before it can be sent for review.
+export const MIN_QUESTIONS_TO_SEND = 3;
+export const MIN_ANSWERS_PER_QUESTION = 2;
+
+// Soft limits: over one, "Do uzupełnienia" warns, and sending is not blocked.
+export const QUIZ_DRAFT_LIMITS = {
+  questions: 500,
+  answersPerQuestion: 12,
+  orientations: 100,
+  axes: 20,
+  categories: 30,
+  resultModules: 50,
+} as const;
+
+// What each result module type needs before the quiz can be sent: how many
+// orientations and how many axes it must point at.
+export const RESULT_MODULE_REQUIREMENTS: Record<
+  string,
+  { orientations: number; axes: number }
+> = {
+  header: { orientations: 1, axes: 0 },
+  single_axis: { orientations: 1, axes: 0 },
+  double_axis: { orientations: 0, axes: 1 },
+  multi_axis: { orientations: 0, axes: 1 },
+  horizontal_bar: { orientations: 1, axes: 0 },
+  nolan_chart: { orientations: 0, axes: 2 },
+  archetype: { orientations: 1, axes: 0 },
+  traits: { orientations: 1, axes: 0 },
+};
+
+export const QUIZ_DRAFT_ISSUE_MESSAGES: Record<
+  QuizDraftIssueCode,
+  MessageDescriptor
+> = {
+  "quiz.title": msg`Wpisz tytuł quizu`,
+  "orientations.none": msg`Dodaj orientację`,
+  "questions.few": msg`Dodaj pytania (min. 3)`,
+  "question.text": msg`Wpisz treść pytania`,
+  "question.answers": msg`Dodaj odpowiedzi`,
+  "answer.text": msg`Wpisz treść odpowiedzi`,
+  "question.unmatched": msg`Żadna odpowiedź nie wpływa na wynik`,
+  "axis.side": msg`Uzupełnij oś`,
+  "modules.none": msg`Dodaj moduł wyników`,
+  "header.orientations": msg`Wskaż orientacje w nagłówku`,
+  "module.references": msg`Uzupełnij moduł wyników`,
+  "limit.questions": msg`Quiz ma bardzo dużo pytań`,
+  "limit.answers": msg`Pytanie ma bardzo dużo odpowiedzi`,
+  "limit.orientations": msg`Quiz ma bardzo dużo orientacji`,
+  "limit.axes": msg`Quiz ma bardzo dużo osi`,
+  "limit.categories": msg`Quiz ma bardzo dużo kategorii`,
+  "limit.modules": msg`Quiz ma bardzo dużo modułów wyników`,
 };
