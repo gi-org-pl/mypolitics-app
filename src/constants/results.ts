@@ -254,3 +254,21 @@ export const RESULTS_SHEET_CLASS_NAME =
 // published as `--results-panel-padding`.
 export const RESULTS_PANEL_PADDING_CLASS_NAME =
   "p-(--results-panel-padding) [--results-panel-padding:--spacing(4)] @[44rem]:[--results-panel-padding:--spacing(6)]";
+
+// The uncertainty region of the compass position (`getCompassRegion`): the
+// draws of the bootstrap, the directions of its polygon, the share of the
+// draws the polygon holds, the step its per-direction quantile rises by until
+// it holds that share, the window of the smoothing of its radii, and the
+// purpose its random sequence is seeded with.
+export const COMPASS_REGION_DRAWS = 500;
+export const COMPASS_REGION_DIRECTIONS = 24;
+export const COMPASS_REGION_COVERAGE = 0.8;
+export const COMPASS_REGION_LEVEL_STEP = 0.005;
+export const COMPASS_REGION_SMOOTHING_WINDOW = 3;
+export const COMPASS_REGION_PURPOSE = "compass-region";
+
+// The halo the map draws around the dot when there is no region: 56 px wide
+// on the design's 245 px map, which spans 2 compass units. A region whose
+// area is smaller than the halo's is not drawn; the halo is.
+export const COMPASS_HALO_RADIUS = 28 / (245 / 2);
+export const COMPASS_HALO_AREA = Math.PI * COMPASS_HALO_RADIUS ** 2;
