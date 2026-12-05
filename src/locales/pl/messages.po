@@ -408,6 +408,16 @@ msgctxt "checkpoint-position-puzzle-hit"
 msgid "Dobre oko"
 msgstr "Dobre oko"
 
+#: src/components/shared/OrientationSlot/OrientationSlotAdd/OrientationSlotAdd.tsx:18
+#: src/components/shared/OrientationSlot/OrientationSlotCompact/OrientationSlotCompact.tsx:27
+msgid "Dodaj orientację"
+msgstr "Dodaj orientację"
+
+#: src/components/shared/OrientationSlot/OrientationSlotAdd/OrientationSlotAdd.tsx:18
+#: src/components/shared/OrientationSlot/OrientationSlotCompact/OrientationSlotCompact.tsx:26
+msgid "Dodaj orientację: {targetName}"
+msgstr "Dodaj orientację: {targetName}"
+
 #: src/constants/home.ts:53
 msgid "Dołącz na Discord Fundacji Generacja Innowacja"
 msgstr "Dołącz na Discord Fundacji Generacja Innowacja"
@@ -907,6 +917,10 @@ msgstr "Odwiedź nasz profil na X"
 #: src/components/account/SignInPanel/SignInPanelError/SignInPanelError.tsx:25
 msgid "Okno {inflectedName} zostało zamknięte przed końcem logowania. Spróbuj jeszcze raz."
 msgstr "Okno {inflectedName} zostało zamknięte przed końcem logowania. Spróbuj jeszcze raz."
+
+#: src/components/shared/OrientationSlot/OrientationSlotAdd/OrientationSlotAdd.tsx:35
+msgid "Orientacja"
+msgstr "Orientacja"
 
 #: src/constants/home.ts:305
 msgid "Orientacja seksualna"
@@ -1707,6 +1721,10 @@ msgstr "Zgłaszamy wniosek formalny"
 #: src/constants/comparison.ts:10
 msgid "Zgodność"
 msgstr "Zgodność"
+
+#: src/components/shared/OrientationSlot/OrientationSlotCompact/OrientationSlotCompact.tsx:24
+msgid "Zmień orientację: {name}"
+msgstr "Zmień orientację: {name}"
 
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/utils/useResultsComparison.ts:43
 msgid "Znajomy"

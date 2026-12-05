@@ -54,3 +54,7 @@ export const GlyphOfAQuiz: Story = {
 export const GlyphOfAQuizRegular: Story = {
   args: { imageUrl: GLYPHS.widest, size: "regular" },
 };
+
+export const Large: Story = {
+  args: { size: "large" },
+};
