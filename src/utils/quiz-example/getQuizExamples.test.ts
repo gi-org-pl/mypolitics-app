@@ -44,6 +44,12 @@ describe("getQuizExamples()", () => {
       }
     });
 
+    it("keeps only examples whose leader is at least a partial match", () => {
+      for (const example of examples) {
+        expect(example.resolved.header?.confidence).toBeGreaterThanOrEqual(50);
+      }
+    });
+
     it("finds the same examples on every call", () => {
       expect(
         getQuizExamples(identityResultQuiz, "mypolitics").map(
@@ -60,7 +66,7 @@ describe("getQuizExamples()", () => {
   });
 
   describe("given a quiz whose results always have the same leader", () => {
-    it("keeps the first seed only, after fifty tries", () => {
+    it("keeps the first seed, as the one example, after fifty tries", () => {
       const survey = {
         ...moduleQuiz,
         resultModules: [createResultModule("traits", "traits")],
