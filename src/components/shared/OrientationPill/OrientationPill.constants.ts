@@ -1,3 +1,5 @@
+import { POP_IN_CLASS_NAME, TINT_CLASS_NAME } from "@/constants/motion";
+
 import type { OrientationPillVariant } from "./OrientationPill.types";
 
 // The look of each variant around the same avatar and name.
@@ -25,3 +27,15 @@ export const VARIANTS_WITH_GRIP: ReadonlySet<OrientationPillVariant> = new Set([
 // swipe that starts on it still scrolls the page.
 export const DRAG_SOURCE_CLASS_NAME =
   "cursor-grab touch-manipulation select-none [-webkit-touch-callout:none] active:cursor-grabbing";
+
+// How each variant moves: a pill placed on a target, and the pill lifted
+// under the pointer, pop in; a pill of the pool turns into its trace and back
+// with its colours and opacity.
+export const PILL_MOTION_CLASS_NAMES: Record<OrientationPillVariant, string> = {
+  pool: TINT_CLASS_NAME,
+  panel: TINT_CLASS_NAME,
+  target: POP_IN_CLASS_NAME,
+  dragged: POP_IN_CLASS_NAME,
+  trace: TINT_CLASS_NAME,
+  readOnly: "",
+};

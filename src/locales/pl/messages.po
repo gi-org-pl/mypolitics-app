@@ -289,7 +289,7 @@ msgstr "Adres {email} należy do konta założonego przez {ownerName}. Zaloguj s
 msgid "Adres e-mail"
 msgstr "Adres e-mail"
 
-#: src/components/editor/RichTextField/RichTextToolbar/RichTextLinkForm/RichTextLinkForm.tsx:28
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextLinkForm/RichTextLinkForm.tsx:31
 msgid "Adres linku"
 msgstr "Adres linku"
 
@@ -297,7 +297,7 @@ msgstr "Adres linku"
 msgid "Akceptuję"
 msgstr "Akceptuję"
 
-#: src/components/editor/ImageDrop/ImageDrop.tsx:85
+#: src/components/editor/ImageDrop/ImageDrop.tsx:86
 msgid "albo przeciągnij tutaj"
 msgstr "albo przeciągnij tutaj"
 
@@ -473,14 +473,14 @@ msgstr "Dodaj moduł wyników"
 msgid "Dodaj odpowiedzi"
 msgstr "Dodaj odpowiedzi"
 
-#: src/components/shared/OrientationSlot/OrientationSlotAdd/OrientationSlotAdd.tsx:23
-#: src/components/shared/OrientationSlot/OrientationSlotCompact/OrientationSlotCompact.tsx:27
+#: src/components/shared/OrientationSlot/OrientationSlotAdd/OrientationSlotAdd.tsx:24
+#: src/components/shared/OrientationSlot/OrientationSlotCompact/OrientationSlotCompact.tsx:28
 #: src/constants/quiz-draft.ts:254
 msgid "Dodaj orientację"
 msgstr "Dodaj orientację"
 
-#: src/components/shared/OrientationSlot/OrientationSlotAdd/OrientationSlotAdd.tsx:22
-#: src/components/shared/OrientationSlot/OrientationSlotCompact/OrientationSlotCompact.tsx:26
+#: src/components/shared/OrientationSlot/OrientationSlotAdd/OrientationSlotAdd.tsx:23
+#: src/components/shared/OrientationSlot/OrientationSlotCompact/OrientationSlotCompact.tsx:27
 msgid "Dodaj orientację: {targetName}"
 msgstr "Dodaj orientację: {targetName}"
 
@@ -522,7 +522,7 @@ msgstr "Facebooka"
 msgid "Filozoficzny"
 msgstr "Filozoficzny"
 
-#: src/components/editor/RichTextField/RichTextToolbar/RichTextToolbar.tsx:25
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextToolbar.tsx:27
 msgid "Formatowanie"
 msgstr "Formatowanie"
 
@@ -544,7 +544,7 @@ msgid "Gotowe"
 msgstr "Gotowe"
 
 #. placeholder {0}: state.ticked.length
-#: src/components/shared/OrientationPicker/OrientationPicker.tsx:116
+#: src/components/shared/OrientationPicker/OrientationPicker.tsx:121
 msgid "Gotowe ({0})"
 msgstr "Gotowe ({0})"
 
@@ -743,7 +743,7 @@ msgctxt "checkpoint-position-puzzle-miss"
 msgid "Ktoś inny jest Tobie najbliższy. Kto? Teraz nie powiemy!"
 msgstr "Ktoś inny jest Tobie najbliższy. Kto? Teraz nie powiemy!"
 
-#: src/components/editor/RichTextField/RichTextToolbar/RichTextToolbar.tsx:39
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextToolbar.tsx:41
 msgid "Kursywa"
 msgstr "Kursywa"
 
@@ -776,12 +776,12 @@ msgstr "Liczymy, ale się cieszymy"
 msgid "Liczymy, nie oceniamy"
 msgstr "Liczymy, nie oceniamy"
 
-#: src/components/editor/RichTextField/RichTextToolbar/RichTextLinkForm/RichTextLinkForm.tsx:19
-#: src/components/editor/RichTextField/RichTextToolbar/RichTextToolbar.tsx:48
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextLinkForm/RichTextLinkForm.tsx:22
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextToolbar.tsx:50
 msgid "Link"
 msgstr "Link"
 
-#: src/components/editor/RichTextField/RichTextToolbar/RichTextToolbar.tsx:62
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextToolbar.tsx:64
 msgid "Lista"
 msgstr "Lista"
 
@@ -924,9 +924,9 @@ msgstr "Nazwa"
 msgid "Nazwa musi mieć co najmniej 2 znaki."
 msgstr "Nazwa musi mieć co najmniej 2 znaki."
 
-#: src/components/editor/OrientationPool/OrientationPool.tsx:74
+#: src/components/editor/OrientationPool/OrientationPool.tsx:75
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/OrientationList/OrientationList.tsx:38
-#: src/components/shared/OrientationPicker/OrientationPicker.tsx:105
+#: src/components/shared/OrientationPicker/OrientationPicker.tsx:110
 msgid "Nic nie pasuje do wyszukiwania."
 msgstr "Nic nie pasuje do wyszukiwania."
 
@@ -945,7 +945,7 @@ msgctxt "checkpoint-position-puzzle-miss"
 msgid "Nie tym razem"
 msgstr "Nie tym razem"
 
-#: src/components/editor/ImageDrop/ImageDropMessage/ImageDropMessage.tsx:25
+#: src/components/editor/ImageDrop/ImageDropMessage/ImageDropMessage.tsx:27
 msgid "Nie udało się odczytać obrazu."
 msgstr "Nie udało się odczytać obrazu."
 
@@ -1026,11 +1026,11 @@ msgctxt "checkpoint-axis-puzzle-miss"
 msgid "No proszę"
 msgstr "No proszę"
 
-#: src/components/editor/OrientationPool/OrientationPool.tsx:52
+#: src/components/editor/OrientationPool/OrientationPool.tsx:53
 msgid "Nowa"
 msgstr "Nowa"
 
-#: src/components/editor/OrientationPool/OrientationPool.tsx:52
+#: src/components/editor/OrientationPool/OrientationPool.tsx:53
 msgid "Nowa orientacja"
 msgstr "Nowa orientacja"
 
@@ -1096,7 +1096,7 @@ msgstr "Organizacja"
 msgid "Organizacje"
 msgstr "Organizacje"
 
-#: src/components/shared/OrientationSlot/OrientationSlotAdd/OrientationSlotAdd.tsx:40
+#: src/components/shared/OrientationSlot/OrientationSlotAdd/OrientationSlotAdd.tsx:41
 msgid "Orientacja"
 msgstr "Orientacja"
 
@@ -1104,8 +1104,8 @@ msgstr "Orientacja"
 msgid "Orientacja seksualna"
 msgstr "Orientacja seksualna"
 
-#: src/components/editor/OrientationPool/OrientationPool.tsx:32
-#: src/components/editor/OrientationPool/OrientationPool.tsx:37
+#: src/components/editor/OrientationPool/OrientationPool.tsx:33
+#: src/components/editor/OrientationPool/OrientationPool.tsx:38
 msgid "Orientacje"
 msgstr "Orientacje"
 
@@ -1188,7 +1188,7 @@ msgstr "Podniesiono: {0}."
 msgid "Podstawowe"
 msgstr "Podstawowe"
 
-#: src/components/editor/RichTextField/RichTextToolbar/RichTextToolbar.tsx:30
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextToolbar.tsx:32
 msgid "Pogrubienie"
 msgstr "Pogrubienie"
 
@@ -1345,7 +1345,7 @@ msgstr "Proszę, proszę"
 msgid "Prywatność"
 msgstr "Prywatność"
 
-#: src/components/editor/EditorSortableList/SortableItem/SortableItem.tsx:38
+#: src/components/editor/EditorSortableList/SortableItem/SortableItem.tsx:45
 #: src/utils/editor-dnd/useDragSource.ts:21
 msgid "Przeciągnij: {label}"
 msgstr "Przeciągnij: {label}"
@@ -1589,8 +1589,8 @@ msgstr "Szczegóły: {0}"
 msgid "Szukaj"
 msgstr "Szukaj"
 
-#: src/components/editor/OrientationPool/OrientationPool.tsx:58
-#: src/components/shared/OrientationPicker/OrientationPicker.tsx:68
+#: src/components/editor/OrientationPool/OrientationPool.tsx:59
+#: src/components/shared/OrientationPicker/OrientationPicker.tsx:73
 msgid "Szukaj orientacji"
 msgstr "Szukaj orientacji"
 
@@ -1616,17 +1616,17 @@ msgctxt "checkpoint-axis-closeness-double"
 msgid "Tego już jesteśmy pewni"
 msgstr "Tego już jesteśmy pewni"
 
-#: src/components/editor/ImageDrop/ImageDropMessage/ImageDropMessage.tsx:15
+#: src/components/editor/ImageDrop/ImageDropMessage/ImageDropMessage.tsx:17
 msgid "Ten format pliku nie pasuje."
 msgstr "Ten format pliku nie pasuje."
 
 #. placeholder {0}: error.width
 #. placeholder {1}: error.height
-#: src/components/editor/ImageDrop/ImageDropMessage/ImageDropMessage.tsx:23
+#: src/components/editor/ImageDrop/ImageDropMessage/ImageDropMessage.tsx:25
 msgid "Ten obraz ma {0} × {1} px."
 msgstr "Ten obraz ma {0} × {1} px."
 
-#: src/components/editor/ImageDrop/ImageDropMessage/ImageDropMessage.tsx:20
+#: src/components/editor/ImageDrop/ImageDropMessage/ImageDropMessage.tsx:22
 msgid "Ten plik ma {megabytes} MB. Wybierz mniejszy."
 msgstr "Ten plik ma {megabytes} MB. Wybierz mniejszy."
 
@@ -1828,15 +1828,15 @@ msgstr "Upuszczono {0} na: {1}."
 msgid "Usuń"
 msgstr "Usuń"
 
-#: src/components/editor/RichTextField/RichTextToolbar/RichTextLinkForm/RichTextLinkForm.tsx:45
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextLinkForm/RichTextLinkForm.tsx:48
 msgid "Usuń link"
 msgstr "Usuń link"
 
-#: src/components/editor/ImageDrop/ImageDrop.tsx:63
+#: src/components/editor/ImageDrop/ImageDrop.tsx:64
 msgid "Usuń obraz"
 msgstr "Usuń obraz"
 
-#: src/components/shared/OrientationPill/OrientationPillRemove/OrientationPillRemove.tsx:21
+#: src/components/shared/OrientationPill/OrientationPillRemove/OrientationPillRemove.tsx:22
 msgid "Usuń: {name}"
 msgstr "Usuń: {name}"
 
@@ -1861,16 +1861,16 @@ msgstr "W trakcie wykonywania quizu Twoja pozycja przeszła już przez {count} �
 msgid "W tym teście otrzymasz dostosowaną pod siebie kartę tożsamości"
 msgstr "W tym teście otrzymasz dostosowaną pod siebie kartę tożsamości"
 
-#: src/components/editor/WeightMenu/WeightMenu.tsx:32
+#: src/components/editor/WeightMenu/WeightMenu.tsx:37
 msgid "Waga"
 msgstr "Waga"
 
-#: src/components/editor/WeightMenu/WeightMenuOptions/WeightMenuOptions.tsx:30
-#: src/components/editor/WeightMenu/WeightMenuOptions/WeightMenuOptions.tsx:34
+#: src/components/editor/WeightMenu/WeightMenuOptions/WeightMenuOptions.tsx:32
+#: src/components/editor/WeightMenu/WeightMenuOptions/WeightMenuOptions.tsx:36
 msgid "Waga odpowiedzi"
 msgstr "Waga odpowiedzi"
 
-#: src/components/editor/WeightMenu/WeightMenu.tsx:28
+#: src/components/editor/WeightMenu/WeightMenu.tsx:33
 msgid "Waga odpowiedzi: ×{shown}"
 msgstr "Waga odpowiedzi: ×{shown}"
 
@@ -1936,7 +1936,7 @@ msgstr "Wpisz nazwę, którą podpiszemy Twoje quizy."
 msgid "Wpisz pełny adres e-mail, na przykład twoj@mail.com."
 msgstr "Wpisz pełny adres e-mail, na przykład twoj@mail.com."
 
-#: src/components/editor/RichTextField/RichTextToolbar/RichTextLinkForm/RichTextLinkForm.tsx:34
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextLinkForm/RichTextLinkForm.tsx:37
 msgid "Wpisz pełny adres zaczynający się od https://"
 msgstr "Wpisz pełny adres zaczynający się od https://"
 
@@ -1986,7 +1986,7 @@ msgstr "Wszystkie ćwiartki kompasu są już za Tobą."
 msgid "Wybierz inny sposób"
 msgstr "Wybierz inny sposób"
 
-#: src/components/editor/ImageDrop/ImageDrop.tsx:82
+#: src/components/editor/ImageDrop/ImageDrop.tsx:83
 msgid "Wybierz plik"
 msgstr "Wybierz plik"
 
@@ -2100,7 +2100,7 @@ msgstr "Zamiast o politykę, pokłóćmy się o muzykę!"
 
 #: src/components/account/AuthCard/AuthCard.tsx:55
 #: src/components/results/ResultsColumns/ResultsColumn/ResultsModule/ModuleDrawing/ModuleInfoDialog/ModuleInfoDialog.tsx:54
-#: src/components/shared/OrientationPicker/OrientationPicker.tsx:57
+#: src/components/shared/OrientationPicker/OrientationPicker.tsx:62
 msgid "Zamknij"
 msgstr "Zamknij"
 
@@ -2108,7 +2108,7 @@ msgstr "Zamknij"
 msgid "Zamknij menu nawigacji"
 msgstr "Zamknij menu nawigacji"
 
-#: src/components/editor/RichTextField/RichTextToolbar/RichTextLinkForm/RichTextLinkForm.tsx:41
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextLinkForm/RichTextLinkForm.tsx:44
 msgid "Zapisz"
 msgstr "Zapisz"
 
@@ -2155,7 +2155,7 @@ msgstr "Zgłaszamy wniosek formalny"
 msgid "Zgodność"
 msgstr "Zgodność"
 
-#: src/components/shared/OrientationSlot/OrientationSlotCompact/OrientationSlotCompact.tsx:24
+#: src/components/shared/OrientationSlot/OrientationSlotCompact/OrientationSlotCompact.tsx:25
 msgid "Zmień orientację: {name}"
 msgstr "Zmień orientację: {name}"
 

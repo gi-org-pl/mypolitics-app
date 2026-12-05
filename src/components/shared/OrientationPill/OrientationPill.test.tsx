@@ -129,4 +129,26 @@ describe("<OrientationPill />", () => {
       );
     });
   });
+
+  describe("when it is placed on a target or lifted under the pointer", () => {
+    it("pops in; in the pool it moves its colours to the trace and back", () => {
+      for (const variant of ["target", "dragged"] as const) {
+        const { unmount } = renderWithI18n(
+          <OrientationPill orientation={orientation} variant={variant} />,
+        );
+
+        expect(screen.getByTestId("orientation-pill").className).toContain(
+          "starting:scale-95",
+        );
+        unmount();
+      }
+
+      renderWithI18n(
+        <OrientationPill orientation={orientation} variant="pool" />,
+      );
+      expect(screen.getByTestId("orientation-pill").className).toContain(
+        "transition-[color,background-color,border-color,outline-color,opacity]",
+      );
+    });
+  });
 });
