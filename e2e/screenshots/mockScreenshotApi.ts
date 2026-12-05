@@ -1,0 +1,24 @@
+import type { Page } from "@playwright/test";
+
+import { mockResultsApi } from "../results/mockResultsApi";
+import { mockSurveyApi } from "../survey/mockSurveyApi";
+
+// Prepares a page for the screenshots workflow (.github/workflows/screenshots.yml):
+// a route is answered by the API mocks of the e2e suite, so a picture only
+// ever shows its fixtures - the result of /results/<RESULT_ID> of
+// e2e/results/result.fixture.ts, and the quiz of e2e/survey/survey.fixture.ts
+// everywhere else. A story needs no API.
+const mockScreenshotApi = async (
+  page: Page,
+  shot: { kind: "story" | "route"; target: string },
+) => {
+  if (shot.kind !== "route") return;
+
+  if (shot.target.startsWith("/results/")) {
+    await mockResultsApi(page);
+  } else {
+    await mockSurveyApi(page);
+  }
+};
+
+export default mockScreenshotApi;
