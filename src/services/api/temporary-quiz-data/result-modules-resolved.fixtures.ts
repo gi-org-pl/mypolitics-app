@@ -14,7 +14,10 @@ import {
 import { getDoneQuestions } from "@/utils/running-state/progress/getDoneQuestions";
 import { getRunningScores } from "@/utils/running-state/scores/getRunningScores";
 
-import { PRESIDENTIAL_SURVEY_ID } from "./result-modules.fixtures";
+import {
+  IDENTITY_SLUG,
+  PRESIDENTIAL_SURVEY_ID,
+} from "./result-modules.fixtures";
 
 // The two quizzes the app keeps a list of result modules for, each with a
 // result of it, and what the app's own list resolves to against that result.
@@ -39,7 +42,7 @@ const identityQuiz: Survey = {
   ...identityResultQuiz,
   resultModules: readSurveyResultModules(
     undefined,
-    { id: identityResultQuiz.id, language: "pl" },
+    { slug: IDENTITY_SLUG, language: "pl" },
     {
       orientationIds: new Set(
         identityResultQuiz.orientations.map(({ id }) => id),
@@ -52,10 +55,12 @@ const identityQuiz: Survey = {
 // The cut of the presidential quiz. Its reply holds no list, so it is read
 // with the app's own.
 const presidentialQuiz = (
-  readSurvey(presidentialQuizSurvey, PRESIDENTIAL_SURVEY_ID, "pl") as Extract<
-    SurveyLoadResult,
-    { status: typeof SurveyLoadStatus.Ready }
-  >
+  readSurvey(
+    presidentialQuizSurvey,
+    undefined,
+    PRESIDENTIAL_SURVEY_ID,
+    "pl",
+  ) as Extract<SurveyLoadResult, { status: typeof SurveyLoadStatus.Ready }>
 ).survey;
 
 // The result the back-end counts for a taker who picks the first answer of

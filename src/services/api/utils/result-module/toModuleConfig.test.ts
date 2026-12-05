@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
 
-import { toModuleValues } from "./toModuleValues";
+import { toModuleConfig } from "./toModuleConfig";
 
-describe("toModuleValues()", () => {
+describe("toModuleConfig()", () => {
   describe("given a list of pairs", () => {
     it("keeps each value by its key, as it was saved", () => {
       expect(
-        toModuleValues([
+        toModuleConfig([
           { key: "title", value: "  Partie\n" },
           { key: "marker", value: 37 },
           { key: "visibleRows", value: 0 },
@@ -22,7 +22,7 @@ describe("toModuleValues()", () => {
 
     it("keeps a key the app does not know, and a value its key does not allow", () => {
       expect(
-        toModuleValues([
+        toModuleConfig([
           { key: "sortBy", value: "name" },
           { key: "marker", value: 250 },
           { key: "color.topLeft", value: "red" },
@@ -40,7 +40,7 @@ describe("toModuleValues()", () => {
       ["a key that is null", { key: null, value: "Partie" }],
     ])("skips %s and keeps the others", (_, pair) => {
       expect(
-        toModuleValues([pair, { key: "marker", value: 20 }]),
+        toModuleConfig([pair, { key: "marker", value: 20 }]),
       ).toStrictEqual({ marker: 20 });
     });
   });
@@ -57,7 +57,7 @@ describe("toModuleValues()", () => {
       ["null", { key: "title", value: null }],
       ["a number that is not one", { key: "title", value: Number.NaN }],
     ])("skips %s and keeps the others", (_, pair) => {
-      const values = toModuleValues([pair, { key: "marker", value: 20 }]);
+      const values = toModuleConfig([pair, { key: "marker", value: 20 }]);
 
       expect(values).toStrictEqual({ marker: 20 });
       expect(values).not.toHaveProperty("title");
@@ -67,7 +67,7 @@ describe("toModuleValues()", () => {
   describe("given the same key twice", () => {
     it("keeps the first", () => {
       expect(
-        toModuleValues([
+        toModuleConfig([
           { key: "title", value: "Pierwszy" },
           { key: "marker", value: 20 },
           { key: "title", value: "Drugi" },
@@ -78,7 +78,7 @@ describe("toModuleValues()", () => {
 
     it("keeps the first that can be read", () => {
       expect(
-        toModuleValues([
+        toModuleConfig([
           { key: "title", value: { pl: "Nie do odczytania" } },
           { key: "title", value: "Drugi" },
           { key: "title", value: "Trzeci" },
@@ -88,7 +88,7 @@ describe("toModuleValues()", () => {
 
     it("keeps a value that is a word, although a later pair holds a number", () => {
       expect(
-        toModuleValues([
+        toModuleConfig([
           { key: "marker", value: "none" },
           { key: "marker", value: 20 },
         ]),
@@ -110,8 +110,8 @@ describe("toModuleValues()", () => {
         { key: "title", value: "Partie" },
       ];
 
-      expect(() => toModuleValues(pairs)).not.toThrow();
-      expect(toModuleValues(pairs)).toStrictEqual({ title: "Partie" });
+      expect(() => toModuleConfig(pairs)).not.toThrow();
+      expect(toModuleConfig(pairs)).toStrictEqual({ title: "Partie" });
     });
   });
 
@@ -128,13 +128,13 @@ describe("toModuleValues()", () => {
       [{ title: "Partie", marker: 20 }],
       [{ 0: { key: "title", value: "Partie" }, length: 1 }],
     ])("returns no values for %j", (pairs) => {
-      expect(toModuleValues(pairs)).toStrictEqual({});
+      expect(toModuleConfig(pairs)).toStrictEqual({});
     });
   });
 
   describe("given a key that an object has by itself", () => {
     it("keeps it as a value of the record, like any other key", () => {
-      const values = toModuleValues([
+      const values = toModuleConfig([
         { key: "__proto__", value: "x" },
         { key: "constructor", value: 7 },
       ]);
@@ -153,7 +153,7 @@ describe("toModuleValues()", () => {
       ];
       const before = structuredClone(pairs);
 
-      toModuleValues(pairs);
+      toModuleConfig(pairs);
 
       expect(pairs).toEqual(before);
     });

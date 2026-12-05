@@ -15,13 +15,13 @@ const group = {
 
 describe("<PoolGroup />", () => {
   describe("given an open group", () => {
-    it("lists its pills, the dragged one as a trace, with the drag layer's grips", () => {
+    it("lists its pills, the dragged one as a trace, each taken whole by the drag layer", () => {
       render(
         <PoolGroup
           group={group}
           isCollapsed={false}
           draggedId="b"
-          getHandleProps={(id) => ({ "aria-label": `grip-${id}` })}
+          getHandleProps={(id) => ({ "aria-label": `drag-${id}` })}
           onToggle={vi.fn()}
         />,
       );
@@ -32,23 +32,23 @@ describe("<PoolGroup />", () => {
           .getAttribute("aria-expanded"),
       ).toBe("true");
       expect(screen.getAllByRole("listitem")).toHaveLength(2);
-      expect(screen.getByLabelText("grip-a")).toBeTruthy();
+      expect(screen.getByLabelText("drag-a")).toBeTruthy();
     });
   });
 
   describe("on a phone, where nothing is dragged", () => {
-    it("shows the pills without grips", () => {
+    it("shows the pills, none of them taken by the drag layer", () => {
       render(
         <PoolGroup
           group={group}
           isCollapsed={false}
           isDraggable={false}
-          getHandleProps={(id) => ({ "aria-label": `grip-${id}` })}
+          getHandleProps={(id) => ({ "aria-label": `drag-${id}` })}
           onToggle={vi.fn()}
         />,
       );
 
-      expect(screen.queryByLabelText("grip-a")).toBeNull();
+      expect(screen.queryByLabelText("drag-a")).toBeNull();
       expect(screen.getAllByRole("listitem")).toHaveLength(2);
     });
   });
@@ -68,6 +68,20 @@ describe("<PoolGroup />", () => {
 
       expect(screen.queryByRole("list")).toBeNull();
       expect(onToggle).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  describe("when it opens", () => {
+    it("fades its pills in, in a box that grows to them", () => {
+      render(
+        <PoolGroup group={group} isCollapsed={false} onToggle={vi.fn()} />,
+      );
+      const list = screen.getByRole("list");
+
+      expect(list.className).toContain("starting:opacity-0");
+      expect(list.parentElement?.parentElement?.className).toContain(
+        "data-[animating=true]:overflow-y-clip",
+      );
     });
   });
 });

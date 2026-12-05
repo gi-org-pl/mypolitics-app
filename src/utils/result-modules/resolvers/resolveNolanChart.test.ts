@@ -53,10 +53,12 @@ describe("resolveNolanChart()", () => {
       expect(
         resolve({
           axisIds: ["compass-x", "compass-y"],
-          values: {
+          config: {
+            "color.topLeft": "#ff0000",
+          },
+          copies: {
             "label.centre": "Centrum",
             "label.topLeftModerate": "Lewica",
-            "color.topLeft": "#ff0000",
           },
         }),
       ).toMatchObject({ labels, colors });
@@ -65,17 +67,19 @@ describe("resolveNolanChart()", () => {
     it("returns each label and each colour by the name behind the prefix of its key, and no other", () => {
       const resolved = resolve({
         axisIds: ["compass-x", "compass-y"],
-        values: {
+        config: {
+          marker: 20,
+          "color.topLeft": " #ff0000 ",
+          "color.bottomRight": "#7c3aed",
+          "color.centre": "#000000",
+        },
+        copies: {
           description: "Dwie osie.",
           title: "Kompas",
-          marker: 20,
           "label.link": "Strona",
           "label.centre": "  Centrum\n",
           "label.topLeftExtremeShort": "Aut. lewica",
           "label.note": "Uwaga",
-          "color.topLeft": " #ff0000 ",
-          "color.bottomRight": "#7c3aed",
-          "color.centre": "#000000",
         },
       });
 
@@ -89,18 +93,20 @@ describe("resolveNolanChart()", () => {
       });
     });
 
-    it("leaves out a label that is blank or is not a text, and a colour that does not pass the colour check", () => {
+    it("leaves out a label that is blank, and a colour that does not pass the colour check", () => {
       const resolved = resolve({
         axisIds: ["compass-x", "compass-y"],
-        values: {
-          "label.centre": " \n ",
-          "label.topLeftModerate": 7,
-          "label.topRightModerate": 8,
-          "label.bottomLeftModerate": "Lewica wolnościowa",
+        config: {
           "color.topLeft": "red",
           "color.topRight": "var(--gi-red)",
           "color.bottomLeft": 7,
           "color.bottomRight": "#7c3aed",
+        },
+        copies: {
+          "label.centre": " \n ",
+          "label.topLeftModerate": "",
+          "label.topRightModerate": "\t",
+          "label.bottomLeftModerate": "Lewica wolnościowa",
         },
       });
 
