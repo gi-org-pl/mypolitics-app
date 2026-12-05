@@ -10,4 +10,5 @@ export interface ContributionsMapProps {
   arrows: ResolvedCategoryArrow[];
   position: CompassPlanePoint; // the result, where the dot is drawn
   quadrants?: CompassMapQuadrants;
+  description: string; // what the map shows, for those who cannot see it
 }

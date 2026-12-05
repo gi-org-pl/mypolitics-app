@@ -15,10 +15,19 @@ const renderMap = (contributions = RESULT_CONTRIBUTIONS) =>
       zoomWindow={contributions.window}
       arrows={contributions.arrows}
       position={contributions.position}
+      description="Mapa przesunięć"
     />,
   );
 
 describe("<ContributionsMap />", () => {
+  it("is one image with the description it is given", () => {
+    renderMap();
+
+    expect(
+      screen.getByRole("img", { name: "Mapa przesunięć" }),
+    ).toBeInTheDocument();
+  });
+
   describe("given the arrows of a result", () => {
     it("draws one numbered arrow per category that moved the position", () => {
       renderMap();

@@ -16,6 +16,8 @@ const meta = {
     arrows: RESULT_CONTRIBUTIONS.arrows,
     position: RESULT_CONTRIBUTIONS.position,
     quadrants: DEFAULT_COMPASS_QUADRANTS,
+    description:
+      "1. Światopogląd: lekko w prawo i wyraźnie w dół. 2. Gospodarka: wyraźnie w lewo i lekko w dół.",
   },
 } satisfies Meta<typeof ContributionsMap>;
 

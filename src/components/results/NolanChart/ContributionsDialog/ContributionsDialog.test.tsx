@@ -1,4 +1,4 @@
-import { fireEvent, screen } from "@testing-library/react";
+import { fireEvent, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
@@ -71,6 +71,46 @@ describe("<ContributionsDialog />", () => {
       fireEvent.click(screen.getByRole("button", { name: "Zamknij" }));
 
       expect(onClose).toHaveBeenCalled();
+    });
+  });
+
+  describe("for assistive technology", () => {
+    it("describes the map by its arrows, in order", () => {
+      renderDialog();
+
+      expect(
+        screen.getByRole("img", {
+          name: "1. Światopogląd: lekko w prawo i wyraźnie w dół. 2. Gospodarka: wyraźnie w lewo i lekko w dół.",
+        }),
+      ).toBeInTheDocument();
+    });
+
+    it("lists the answers of each axis under a heading of the axis", () => {
+      renderDialog();
+
+      expect(
+        screen.getByRole("heading", { level: 4, name: "Gospodarczo" }),
+      ).toBeInTheDocument();
+      expect(
+        screen.getByRole("heading", { level: 4, name: "Światopoglądowo" }),
+      ).toBeInTheDocument();
+
+      const lists = screen.getAllByRole("list");
+
+      expect(lists).toHaveLength(2);
+      for (const list of lists) {
+        expect(within(list).getAllByRole("listitem")).toHaveLength(3);
+      }
+    });
+
+    it("says that nothing moved the position when no arrow is drawn", () => {
+      renderDialog({ contributions: NOTHING_MOVED });
+
+      expect(
+        screen.getByRole("img", {
+          name: "Odpowiedzi prawie nie przesunęły pozycji.",
+        }),
+      ).toBeInTheDocument();
     });
   });
 
