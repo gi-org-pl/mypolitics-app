@@ -7,13 +7,14 @@ import {
 import { createMemoryStorage } from "@/utils/storage/createMemoryStorage";
 
 import { readConsentChoice } from "./readConsentChoice";
+import { toAllCategories } from "./toAllCategories";
 
 const NOW = Date.parse("2026-12-05T10:00:00.000Z");
 
 const CHOICE = {
   version: CONSENT_POLICY_VERSION,
   decidedAt: "2026-11-01T10:00:00.000Z",
-  categories: { analytics: true },
+  categories: { ...toAllCategories(false), ga4: true },
 };
 
 const storageWith = (text: string) => {
@@ -37,7 +38,7 @@ describe("readConsentChoice()", () => {
     it.each([
       ["nothing stored", createMemoryStorage()],
       ["not JSON", storageWith("{")],
-      ["another shape", storageWith(JSON.stringify({ analytics: true }))],
+      ["another shape", storageWith(JSON.stringify({ ga4: true }))],
       [
         "another version",
         storageWith(JSON.stringify({ ...CHOICE, version: "0.9" })),

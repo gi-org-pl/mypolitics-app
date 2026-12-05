@@ -6,21 +6,16 @@ import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { ConsentCategoryToggle } from "./ConsentCategoryToggle";
 
-const renderToggle = (
-  props: Partial<Parameters<typeof ConsentCategoryToggle>[0]> = {},
-) => {
+const renderToggle = (isOn = false) => {
   const onChange = vi.fn();
 
   renderWithI18n(
     <ConsentCategoryToggle
-      id="analytics"
-      label={createMessage("Analityczne")}
-      description={createMessage("Pomagają nam zrozumieć serwis.")}
-      scripts={[]}
-      isRequired={false}
-      isOn={false}
+      id="ga4"
+      name="Google Analytics 4"
+      description={createMessage("Monitorowanie ruchu")}
+      isOn={isOn}
       onChange={onChange}
-      {...props}
     />,
   );
 
@@ -28,46 +23,31 @@ const renderToggle = (
 };
 
 describe("<ConsentCategoryToggle />", () => {
-  describe("given an optional category", () => {
+  describe("given a script", () => {
     it("names its switch and describes it", () => {
       renderToggle();
 
       expect(
-        screen.getByRole("switch", { name: "Analityczne" }),
-      ).toHaveAccessibleDescription("Pomagają nam zrozumieć serwis.");
+        screen.getByRole("switch", { name: "Google Analytics 4" }),
+      ).toHaveAccessibleDescription("Monitorowanie ruchu");
     });
 
-    it("reports the switch when it is pressed", () => {
-      const { onChange } = renderToggle();
-
-      fireEvent.click(screen.getByRole("switch", { name: "Analityczne" }));
-
-      expect(onChange).toHaveBeenCalledWith(true);
-    });
-  });
-
-  describe("given a required category", () => {
-    it("is on and cannot be switched", () => {
-      renderToggle({ isRequired: true, isOn: true });
+    it("shows whether it is on", () => {
+      renderToggle(true);
 
       expect(screen.getByRole("switch")).toBeChecked();
-      expect(screen.getByRole("switch")).toBeDisabled();
     });
   });
 
-  describe("given the scripts a category lets in", () => {
-    it("names them after the description", () => {
-      renderToggle({ scripts: ["Google Tag Manager", "Google Analytics 4"] });
+  describe("when the switch is pressed", () => {
+    it("reports it", () => {
+      const { onChange } = renderToggle();
 
-      expect(
-        screen.getByText(/Narzędzia: Google Tag Manager, Google Analytics 4\./),
-      ).toBeInTheDocument();
-    });
+      fireEvent.click(
+        screen.getByRole("switch", { name: "Google Analytics 4" }),
+      );
 
-    it("names none when it lets none in", () => {
-      renderToggle();
-
-      expect(screen.queryByText(/Narzędzia/)).not.toBeInTheDocument();
+      expect(onChange).toHaveBeenCalledWith(true);
     });
   });
 });

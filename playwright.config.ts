@@ -5,6 +5,7 @@ import {
   RESULT_LINK_ADDRESS,
 } from "./e2e/survey/mockSurveyApi";
 import {
+  CONSENT_OPTIONAL_CATEGORIES,
   CONSENT_POLICY_VERSION,
   CONSENT_STORAGE_KEY,
 } from "./src/constants/consent";
@@ -45,8 +46,8 @@ export default defineConfig({
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: "on-first-retry",
 
-    /* Every scenario starts with cookies already decided (analytics off), so
-       the cookie banner covers nothing it clicks. The scenarios of the
+    /* Every scenario starts with cookies already decided (everything
+       refused), so the cookie dialog covers nothing it clicks. The scenarios of the
        banner itself start from a clean browser. */
     storageState: {
       cookies: [],
@@ -59,7 +60,12 @@ export default defineConfig({
               value: JSON.stringify({
                 version: CONSENT_POLICY_VERSION,
                 decidedAt: new Date().toISOString(),
-                categories: { analytics: false },
+                categories: Object.fromEntries(
+                  CONSENT_OPTIONAL_CATEGORIES.map((category) => [
+                    category,
+                    false,
+                  ]),
+                ),
               }),
             },
           ],

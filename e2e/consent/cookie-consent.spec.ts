@@ -66,7 +66,9 @@ test.describe("Feature: Cookie consent", () => {
     page,
   }) => {
     const preferences = getDialog(page, PREFERENCES);
-    const analytics = preferences.getByRole("switch", { name: "Analityczne" });
+    const analytics = preferences.getByRole("switch", {
+      name: "Google Analytics 4",
+    });
 
     await test.step("Given a visitor opens the preferences from the question", async () => {
       await openFirstVisit(page, "/");
@@ -75,11 +77,8 @@ test.describe("Feature: Cookie consent", () => {
         .click();
     });
 
-    await test.step("Then analytics is off, and the necessary cookies cannot be switched off", async () => {
+    await test.step("Then every script is off", async () => {
       await expect(analytics).not.toBeChecked();
-      await expect(
-        preferences.getByRole("switch", { name: "Niezbędne" }),
-      ).toBeDisabled();
     });
 
     await test.step("When they switch analytics on and accept the selection", async () => {
@@ -101,8 +100,8 @@ test.describe("Feature: Cookie consent", () => {
         .click();
     });
 
-    await test.step("Then analytics is on, and the dialog closes without a change", async () => {
-      await expect(analytics).toBeChecked();
+    await test.step("Then the preferences open with the close button, and close without a change", async () => {
+      await expect(preferences).toBeVisible();
       await preferences.getByRole("button", { name: "Zamknij" }).click();
       await expect(preferences).toBeHidden();
     });
@@ -122,16 +121,8 @@ test.describe("Feature: Cookie consent", () => {
         .click();
     });
 
-    await test.step("Then the policy is open at its cookies section, and the question waits", async () => {
+    await test.step("Then the address names the cookies section of the policy, and the question stays", async () => {
       await expect(page).toHaveURL("/privacy#uzywane-pliki-cookies");
-      await expect(getDialog(page, QUESTION)).toBeHidden();
-    });
-
-    await test.step("When they go back to the home page", async () => {
-      await page.goBack();
-    });
-
-    await test.step("Then the question is asked again", async () => {
       await expect(getDialog(page, QUESTION)).toBeVisible();
     });
   });

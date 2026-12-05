@@ -5,6 +5,7 @@ import {
   CONSENT_POLICY_VERSION,
   CONSENT_STORAGE_KEY,
 } from "@/constants/consent";
+import { toAllCategories } from "@/utils/consent/toAllCategories";
 import { useConsent } from "@/utils/consent/useConsent";
 import { createMemoryStorage } from "@/utils/storage/createMemoryStorage";
 
@@ -15,7 +16,7 @@ const Status = () => {
 
   return (
     <p>
-      {state.status} {String(hasConsent("analytics"))}
+      {state.status} {String(hasConsent("ga4"))}
     </p>
   );
 };
@@ -34,7 +35,7 @@ describe("<ConsentProvider />", () => {
         JSON.stringify({
           version: CONSENT_POLICY_VERSION,
           decidedAt: new Date().toISOString(),
-          categories: { analytics: true },
+          categories: toAllCategories(true),
         }),
       );
       render(
@@ -54,7 +55,7 @@ describe("<ConsentProvider />", () => {
         JSON.stringify({
           version: CONSENT_POLICY_VERSION,
           decidedAt: new Date().toISOString(),
-          categories: { analytics: false },
+          categories: toAllCategories(false),
         }),
       );
       render(

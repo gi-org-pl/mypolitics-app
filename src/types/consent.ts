@@ -1,10 +1,10 @@
 import type { CONSENT_OPTIONAL_CATEGORIES } from "../constants/consent";
 
-// A kind of cookies and scripts a person can allow or refuse.
+// A script a person can allow or refuse, by its legacy key.
 export type OptionalConsentCategory =
   (typeof CONSENT_OPTIONAL_CATEGORIES)[number];
 
-// Every kind, the necessary one included, which is always allowed.
+// Every kind, the app's own necessary cookies included, always allowed.
 export type ConsentCategory = "necessary" | OptionalConsentCategory;
 
 export type ConsentCategories = Record<OptionalConsentCategory, boolean>;

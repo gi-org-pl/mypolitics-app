@@ -1,17 +1,38 @@
 import { msg } from "@lingui/core/macro";
 
-import type { ConsentCategoryDefinition } from "./ConsentPreferences.types";
+import type { ConsentScriptDefinition } from "./ConsentPreferences.types";
 
-// The categories as the preferences list them, in this order.
-export const CONSENT_CATEGORIES: ConsentCategoryDefinition[] = [
+// The scripts of the preferences, in the order, with the names and the
+// descriptions of the legacy app (`frontend/src/utils/scriptsManager.ts`).
+export const CONSENT_SCRIPTS: ConsentScriptDefinition[] = [
   {
-    id: "necessary",
-    label: msg`Niezbędne`,
-    description: msg`Potrzebne, żeby serwis działał: logowanie, niedokończona rejestracja konta i zapamiętanie tego wyboru. Zawsze włączone.`,
+    id: "adsbygoogle",
+    name: "Ads by Google",
+    description: msg`Publikowanie i zarządzanie kampaniami reklamowymi w celu docierania do odpowiednich odbiorców i promowania produktów lub usług.`,
   },
   {
-    id: "analytics",
-    label: msg`Analityczne`,
-    description: msg`Pomagają nam zrozumieć, jak korzystasz z myPolitics, na przykład ile osób kończy quiz. Nie przekazują Twoich odpowiedzi ani wyników.`,
+    id: "abgoogle",
+    name: "Google A/B Experiment",
+    description: msg`Tworzenie eksperymentów A/B w celu testowania różnych wariantów i poprawy efektywności.`,
+  },
+  {
+    id: "ga4",
+    name: "Google Analytics 4",
+    description: msg`Monitorowanie, analizowanie i optymalizacja ruchu`,
+  },
+  {
+    id: "metapixel",
+    name: "Meta Pixel",
+    description: msg`Monitorowanie, analizowanie i optymalizacja ruchu`,
+  },
+  {
+    id: "hotjar",
+    name: "Hotjar",
+    description: msg`Monitorowanie i analizowanie kliknięć na stronie i zachowania użytkownika`,
+  },
+  {
+    id: "amplitude",
+    name: "Amplitude",
+    description: msg`Monitorowanie, analizowanie, optymalizacja ruchu, kliknięć na stronie i zachowania użytkownika`,
   },
 ];

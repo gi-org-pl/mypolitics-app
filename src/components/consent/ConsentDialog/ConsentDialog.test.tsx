@@ -1,6 +1,7 @@
 import { fireEvent, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
+import { toAllCategories } from "@/utils/consent/toAllCategories";
 import { createConsentValue } from "@/utils/vitest/consent/createConsentValue";
 import { renderWithConsent } from "@/utils/vitest/consent/renderWithConsent";
 
@@ -9,7 +10,7 @@ import { ConsentDialog } from "./ConsentDialog";
 const CHOICE = {
   version: "1.0",
   decidedAt: "2026-12-05T10:00:00.000Z",
-  categories: { analytics: false },
+  categories: toAllCategories(false),
 };
 
 describe("<ConsentDialog />", () => {
@@ -58,34 +59,11 @@ describe("<ConsentDialog />", () => {
   });
 
   describe("given a person who has not chosen, on a legal document", () => {
-    it.each([
-      "/privacy",
-      "/terms",
-      "/gdpr",
-    ])("lets them read %s without asking", (path) => {
-      const { container } = renderWithConsent(
-        <ConsentDialog />,
-        createConsentValue(),
-        path,
-      );
-
-      expect(container).toBeEmptyDOMElement();
-    });
-
-    it("still shows the preferences opened from the footer, with a way to close them", () => {
-      renderWithConsent(
-        <ConsentDialog />,
-        createConsentValue({ isSettingsOpen: true }),
-        "/privacy",
-      );
+    it("asks there too, as the legacy app did", () => {
+      renderWithConsent(<ConsentDialog />, createConsentValue(), "/privacy");
 
       expect(
-        screen.getByRole("dialog", {
-          name: "Cele przetwarzania Twoich danych",
-        }),
-      ).toBeInTheDocument();
-      expect(
-        screen.getByRole("button", { name: "Zamknij" }),
+        screen.getByRole("dialog", { name: "Cenimy Twoją prywatność" }),
       ).toBeInTheDocument();
     });
   });
