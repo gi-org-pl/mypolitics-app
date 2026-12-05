@@ -262,6 +262,10 @@ msgstr "E-mail address"
 msgid "Akceptuję"
 msgstr "I accept"
 
+#: src/components/editor/ImageDrop/ImageDrop.tsx:85
+msgid "albo przeciągnij tutaj"
+msgstr "or drag it here"
+
 #: src/constants/home.ts:77
 msgid "Algorytm jest jawny"
 msgstr "The algorithm is open"
@@ -286,7 +290,7 @@ msgstr "No match"
 msgid "Brak odpowiedzi"
 msgstr "No answer"
 
-#: src/constants/comparison.ts:12
+#: src/constants/comparison.ts:18
 msgid "Brak porównania"
 msgstr "No comparison"
 
@@ -793,6 +797,10 @@ msgctxt "checkpoint-position-puzzle-miss"
 msgid "Nie tym razem"
 msgstr "Not this time"
 
+#: src/components/editor/ImageDrop/ImageDropMessage/ImageDropMessage.tsx:25
+msgid "Nie udało się odczytać obrazu."
+msgstr "The image could not be read."
+
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/FriendForm/FriendFormIdentifier/FriendFormIdentifier.constants.ts:11
 msgid "Nie udało się skopiować. Zaznacz identyfikator i skopiuj go ręcznie."
 msgstr "Copying failed. Select the identifier and copy it by hand."
@@ -848,7 +856,7 @@ msgctxt "checkpoint-stats-for"
 msgid "Niewielu Was"
 msgstr "There are few of you"
 
-#: src/constants/comparison.ts:11
+#: src/constants/comparison.ts:17
 msgid "Niezgodność"
 msgstr "Disagreement"
 
@@ -1319,6 +1327,20 @@ msgctxt "checkpoint-axis-closeness-double"
 msgid "Tego już jesteśmy pewni"
 msgstr "Of this we are sure"
 
+#: src/components/editor/ImageDrop/ImageDropMessage/ImageDropMessage.tsx:15
+msgid "Ten format pliku nie pasuje."
+msgstr "This file format does not fit."
+
+#. placeholder {0}: error.width
+#. placeholder {1}: error.height
+#: src/components/editor/ImageDrop/ImageDropMessage/ImageDropMessage.tsx:23
+msgid "Ten obraz ma {0} × {1} px."
+msgstr "This image is {0} × {1} px."
+
+#: src/components/editor/ImageDrop/ImageDropMessage/ImageDropMessage.tsx:20
+msgid "Ten plik ma {megabytes} MB. Wybierz mniejszy."
+msgstr "This file is {megabytes} MB. Choose a smaller one."
+
 #: src/components/results/ResultsScreen/ResultsScreenNotice/ResultsScreenNotice.constants.ts:27
 msgid "Ten quiz nie ma jeszcze widoku wyników"
 msgstr "This quiz has no result view yet"
@@ -1493,6 +1515,10 @@ msgstr "A hidden character is close to you"
 msgid "Usuń"
 msgstr "Delete"
 
+#: src/components/editor/ImageDrop/ImageDrop.tsx:63
+msgid "Usuń obraz"
+msgstr "Remove the image"
+
 #: src/components/shared/OrientationPill/OrientationPillRemove/OrientationPillRemove.tsx:21
 msgid "Usuń: {name}"
 msgstr "Remove: {name}"
@@ -1598,6 +1624,10 @@ msgstr "All the quadrants of the compass are behind you now."
 #: src/components/account/SignInPanel/SignInPanel.tsx:70
 msgid "Wybierz inny sposób"
 msgstr "Choose another way"
+
+#: src/components/editor/ImageDrop/ImageDrop.tsx:82
+msgid "Wybierz plik"
+msgstr "Choose a file"
 
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.tsx:30
 msgid "Wybierz wszystkie cztery pola albo pomiń"
@@ -1740,7 +1770,7 @@ msgstr "Raising a point of order"
 
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/AgreementBar/AgreementBar.tsx:23
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/AgreementBar/AgreementBar.tsx:28
-#: src/constants/comparison.ts:10
+#: src/constants/comparison.ts:16
 msgid "Zgodność"
 msgstr "Agreement"
 
