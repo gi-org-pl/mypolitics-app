@@ -34,3 +34,7 @@ export const QUIZ_LEARN_GATHER_CLASS_NAME =
   "transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none";
 export const QUIZ_LEARN_WALK_CLASS_NAME =
   "transition-[left] duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none";
+
+// The attribute that marks a start link of the landing page the sticky bar
+// of a phone gives way to.
+export const QUIZ_START_WATCHED_ATTRIBUTE = "data-quiz-start";
