@@ -649,7 +649,7 @@ msgstr "Counting, but happy about it"
 msgid "Liczymy, nie oceniamy"
 msgstr "Counting, not judging"
 
-#: src/utils/document/getSiteMeta.ts:26
+#: src/utils/document/getSiteMeta.ts:25
 msgid "Logo myPolitics"
 msgstr "myPolitics logo"
 
@@ -704,7 +704,7 @@ msgstr "We have helped millions of Poles broaden their political awareness throu
 msgid "Mój identyfikator wyników"
 msgstr "My result identifier"
 
-#: src/constants/page-heads.ts:30
+#: src/constants/page-heads.ts:29
 msgid "Mój wynik w quizie myPolitics"
 msgstr "My result in the myPolitics quiz"
 
@@ -741,7 +741,7 @@ msgctxt "checkpoint-position-puzzle-hit"
 msgid "Na tym etapie quizu najbliżej Ciebie jest {position}."
 msgstr "At this stage of the quiz the closest to you is {position}."
 
-#: src/constants/page-heads.ts:38
+#: src/constants/page-heads.ts:37
 msgid "Najbardziej zaawansowany test poglądów politycznych. Poznaj swoją tożsamość, najbliższą ideologię i partię, a wynik porównaj ze znajomymi."
 msgstr "The most advanced test of political views. Discover your identity, your closest ideology and party, and compare the result with friends."
 
@@ -1140,7 +1140,7 @@ msgstr "Missed!"
 msgid "Pytania"
 msgstr "Questions"
 
-#: src/constants/page-heads.ts:41
+#: src/constants/page-heads.ts:40
 msgid "Quiz prezydencki 2025"
 msgstr "Presidential quiz 2025"
 
@@ -1271,7 +1271,7 @@ msgstr "Check the explanation"
 msgid "Sprawdź, czy adres jest pełny."
 msgstr "Check that the address is complete."
 
-#: src/constants/page-heads.ts:42
+#: src/constants/page-heads.ts:41
 msgid "Sprawdź, który kandydat w wyborach prezydenckich 2025 ma poglądy najbliższe Twoim, i porównaj z nimi swoje odpowiedzi."
 msgstr "See which candidate in the 2025 presidential election holds the views closest to yours, and compare your answers with theirs."
 
@@ -1359,7 +1359,7 @@ msgctxt "checkpoint-halfway"
 msgid "Teraz już z górki"
 msgstr "Downhill from here"
 
-#: src/constants/page-heads.ts:37
+#: src/constants/page-heads.ts:36
 msgid "Test poglądów politycznych"
 msgstr "Political views test"
 
@@ -1770,7 +1770,7 @@ msgctxt "checkpoint-axis-puzzle-hit"
 msgid "Znasz siebie"
 msgstr "You know yourself"
 
-#: src/constants/page-heads.ts:31
+#: src/constants/page-heads.ts:30
 msgid "Zobacz mój wynik w quizie myPolitics i sprawdź, jakie poglądy polityczne masz Ty: ideologię, najbliższą partię i porównanie ze znajomymi."
 msgstr "See my result in the myPolitics quiz and find out what political views you hold: your ideology, closest party and a comparison with friends."
 

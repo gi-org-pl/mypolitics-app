@@ -30,8 +30,8 @@ describe("getSiteMeta()", () => {
       );
     });
 
-    it("is not to be indexed and has no canonical address", () => {
-      expect(meta).toContainEqual({ name: "robots", content: "noindex" });
+    it("may be indexed, as results may, and has no canonical address", () => {
+      expect(meta).toContainEqual({ name: "robots", content: "index, follow" });
       expect(meta.some((tag) => "rel" in tag)).toBe(false);
     });
 
