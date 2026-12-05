@@ -90,15 +90,27 @@ describe("<AvatarSwatchChoice />", () => {
     });
   });
 
-  describe("given a colour neither the avatar nor its preset sets", () => {
-    it("marks nothing as chosen", () => {
+  describe("given a colour the preset does not set", () => {
+    it("starts with no colour of its own, chosen until a swatch is", () => {
       setup("trim");
 
-      expect(
-        screen
-          .getAllByRole("radio")
-          .filter((radio) => radio.getAttribute("aria-checked") === "true"),
-      ).toHaveLength(0);
+      const own = screen.getAllByRole("radio")[0];
+
+      expect(own).toHaveAccessibleName("Bez własnego koloru");
+      expect(own).toHaveAttribute("aria-checked", "true");
+    });
+
+    it("takes a chosen colour back out", () => {
+      const onChange = setup("trim", {
+        ...FIGURE,
+        colors: { ...FIGURE.colors, trim: "gold" },
+      });
+
+      fireEvent.click(
+        screen.getByRole("radio", { name: "Bez własnego koloru" }),
+      );
+
+      expect(onChange.mock.calls[0][0].colors).not.toHaveProperty("trim");
     });
   });
 });

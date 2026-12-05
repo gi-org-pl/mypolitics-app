@@ -843,6 +843,10 @@ msgctxt "checkpoint-axis-puzzle-hit"
 msgid "Na tym etapie quizu bliżej Ci do strony „{leading}”."
 msgstr "Na tym etapie quizu bliżej Ci do strony „{leading}”."
 
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Bez własnego koloru"
+msgstr "Bez własnego koloru"
+
 #: src/components/editor/WeightMenu/WeightMenu.tsx
 msgid "Waga"
 msgstr "Waga"

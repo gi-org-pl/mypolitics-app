@@ -24,16 +24,14 @@ const Editable = (props: AvatarPartsProps) => {
   const [config, setConfig] = useState(props.config);
 
   return (
-    <div className="w-full max-w-146">
-      <AvatarParts
-        {...props}
-        config={config}
-        onChange={(next) => {
-          setConfig(next);
-          props.onChange(next);
-        }}
-      />
-    </div>
+    <AvatarParts
+      {...props}
+      config={config}
+      onChange={(next) => {
+        setConfig(next);
+        props.onChange(next);
+      }}
+    />
   );
 };
 

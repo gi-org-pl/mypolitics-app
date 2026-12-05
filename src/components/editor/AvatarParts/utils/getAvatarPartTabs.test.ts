@@ -60,6 +60,19 @@ describe("getAvatarPartTabs()", () => {
     });
   });
 
+  describe("given a figure wearing its symbol's neckwear", () => {
+    it("offers no neckwear and no colour for it - the symbol's tie has its own colours", () => {
+      const striped = {
+        ...avatarOf("01", "m", { neck: "tie" }),
+        symbol: "stripedTie",
+      };
+      const bowtie = { ...avatarOf("01", "m"), symbol: "bowtie" };
+
+      expect(rows(striped)).not.toHaveProperty("neck");
+      expect(rows(bowtie)).not.toHaveProperty("neck");
+    });
+  });
+
   describe("given a silhouette (04)", () => {
     it("offers the face, the hair and facial hair for M, without colours", () => {
       expect(rows(avatarOf("04", "m"))).toEqual({

@@ -114,6 +114,12 @@ export const AVATAR_PART_LABELS: Readonly<
 
 export const NO_PART_LABEL = msg`Brak`;
 
+// The option of a colour the preset does not set: no colour of its own, the
+// part's default.
+export const DEFAULT_SWATCH = "default";
+
+export const DEFAULT_SWATCH_LABEL = msg`Bez własnego koloru`;
+
 // The name of each swatch, by its id.
 export const AVATAR_SWATCH_LABELS: Readonly<Record<string, MessageDescriptor>> =
   {
@@ -191,6 +197,10 @@ export const SWATCH_CLASS_NAME =
 export const CHOSEN_SWATCH_CLASS_NAME = "border-gi-primary";
 
 export const OTHER_SWATCH_CLASS_NAME = "border-transparent";
+
+// No colour of its own: an empty dot with a dashed edge.
+export const DEFAULT_SWATCH_DOT_CLASS_NAME =
+  "size-6 rounded-full border-2 border-dashed border-gi-primary/40 bg-white";
 
 export const SWATCH_DOT_CLASS_NAME =
   "size-6 rounded-full bg-(--swatch) ring-1 ring-gi-primary/10 forced-colors:border forced-colors:border-[CanvasText]";
