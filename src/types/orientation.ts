@@ -49,3 +49,12 @@ export interface PersonInput {
   imageUrl?: string;
   color?: string;
 }
+
+// What there is to tell about an orientation beyond its mark, as its card
+// shows it.
+export interface OrientationDetails {
+  name: string; // on one line
+  slogan?: string; // on one line
+  text?: string; // the full description, else the short one, as written
+  websiteUrl?: string; // a web address, already checked
+}

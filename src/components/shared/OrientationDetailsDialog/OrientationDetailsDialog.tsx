@@ -1,11 +1,10 @@
-import { Button, Modal } from "@gi-org-pl/athena";
+import { Modal } from "@gi-org-pl/athena";
 import { useLingui } from "@lingui/react/macro";
 import type { CSSProperties } from "react";
 import { useId } from "react";
 
 import { DialogPortal } from "@/components/shared/DialogPortal/DialogPortal";
 import { OrientationAvatar } from "@/components/shared/OrientationAvatar/OrientationAvatar";
-import { TALL_BUTTON_CLASS_NAME } from "@/constants/button";
 import {
   INFO_DIALOG_CLASS_NAME,
   INFO_DIALOG_TEXT_CLASS_NAME,
@@ -16,6 +15,7 @@ import { getSafeColor } from "@/utils/color/getSafeColor";
 
 import { ORIENTATION_TYPE_LABELS } from "./OrientationDetailsDialog.constants";
 import type { OrientationDetailsDialogProps } from "./OrientationDetailsDialog.types";
+import { OrientationDetailsDialogActions } from "./OrientationDetailsDialogActions/OrientationDetailsDialogActions";
 
 // The card of an orientation, in the dialog a module explains itself in: a
 // tinted block in the colour of the orientation with its mark, its kind and its
@@ -73,26 +73,10 @@ export const OrientationDetailsDialog = ({
           </span>
         }
         actions={
-          <div className="flex w-full flex-col gap-2">
-            {onCompare && (
-              <Button
-                type="primary"
-                variant="primary"
-                onClick={onCompare}
-                className={TALL_BUTTON_CLASS_NAME}
-              >
-                {t`Porównaj`}
-              </Button>
-            )}
-            <Button
-              type={onCompare ? "ghost" : "primary"}
-              variant="primary"
-              onClick={onClose}
-              className={TALL_BUTTON_CLASS_NAME}
-            >
-              {t`Zamknij`}
-            </Button>
-          </div>
+          <OrientationDetailsDialogActions
+            onClose={onClose}
+            onCompare={onCompare}
+          />
         }
       >
         <div id={descriptionId} className="flex flex-col gap-2">

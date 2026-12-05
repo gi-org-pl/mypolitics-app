@@ -1,13 +1,6 @@
-import type { Orientation } from "@/types/orientation";
+import type { Orientation, OrientationDetails } from "@/types/orientation";
 import { toSingleLine } from "@/utils/text/toSingleLine";
 import { toTrimmedText } from "@/utils/text/toTrimmedText";
-
-export interface OrientationDetails {
-  name: string; // on one line
-  slogan?: string; // on one line
-  text?: string; // the full description, else the short one, as written
-  websiteUrl?: string; // a web address, already checked
-}
 
 // What there is to tell about an orientation beyond its mark: its name, its
 // slogan and its description - the full one where there is one. An

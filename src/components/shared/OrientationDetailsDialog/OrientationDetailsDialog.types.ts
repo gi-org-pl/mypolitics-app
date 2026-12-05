@@ -1,5 +1,4 @@
-import type { Orientation } from "@/types/orientation";
-import type { OrientationDetails } from "@/utils/orientation/getOrientationDetails";
+import type { Orientation, OrientationDetails } from "@/types/orientation";
 
 export interface OrientationDetailsDialogProps {
   orientation: Orientation; // for its mark, its colour and its kind
@@ -8,3 +7,8 @@ export interface OrientationDetailsDialogProps {
   onClose: () => void;
   onCompare?: () => void; // given: the card offers to compare the result with this orientation
 }
+
+export type OrientationDetailsDialogActionsProps = Pick<
+  OrientationDetailsDialogProps,
+  "onClose" | "onCompare"
+>;

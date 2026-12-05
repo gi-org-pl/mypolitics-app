@@ -1026,7 +1026,7 @@ msgstr "Pomiń"
 msgid "Poprzednie pytanie"
 msgstr "Poprzednie pytanie"
 
-#: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialog.tsx:84
+#: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialogActions/OrientationDetailsDialogActions.tsx:26
 msgid "Porównaj"
 msgstr "Porównaj"
 
@@ -1264,7 +1264,7 @@ msgstr "Statystyki: {name}"
 msgid "Strona główna"
 msgstr "Strona główna"
 
-#: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialog.tsx:118
+#: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialog.tsx:102
 msgid "Strona internetowa"
 msgstr "Strona internetowa"
 
@@ -1278,7 +1278,7 @@ msgid "Szala się przechyla"
 msgstr "Szala się przechyla"
 
 #. placeholder {0}: details.name
-#: src/components/shared/UniversalAxis/UniversalAxisDetails/UniversalAxisDetails.tsx:42
+#: src/components/shared/UniversalAxis/UniversalAxisDetails/UniversalAxisDetailsMark/UniversalAxisDetailsMark.tsx:25
 msgid "Szczegóły: {0}"
 msgstr "Szczegóły: {0}"
 
@@ -1668,7 +1668,7 @@ msgstr "Zamiast o politykę, pokłóćmy się o muzykę!"
 
 #: src/components/account/AuthCard/AuthCard.tsx:55
 #: src/components/results/ResultsColumns/ResultsColumn/ResultsModule/ModuleDrawing/ModuleInfoDialog/ModuleInfoDialog.tsx:54
-#: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialog.tsx:93
+#: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialogActions/OrientationDetailsDialogActions.tsx:35
 msgid "Zamknij"
 msgstr "Zamknij"
 
@@ -1707,7 +1707,7 @@ msgstr "Zgłaszamy wniosek formalny"
 msgid "Zgodność"
 msgstr "Zgodność"
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/utils/useResultsComparison.ts:43
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/utils/useResultsComparison.ts:44
 msgid "Znajomy"
 msgstr "Znajomy"
 

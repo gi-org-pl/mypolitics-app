@@ -266,6 +266,18 @@ describe("useResultsComparison()", () => {
       expect(getResultMock).not.toHaveBeenCalled();
     });
 
+    it("gives up the read of a friend's result under way, and starts this one", () => {
+      deferRead();
+      const { result } = renderComparison();
+
+      act(() => result.current.enterFriendId(FRIEND_ID));
+      act(() =>
+        result.current.compareWithOrientation(moduleOrientations[0].id),
+      );
+
+      expect(result.current.state).toEqual(orientationComparison);
+    });
+
     it("ends a comparison that runs, and starts this one", async () => {
       const { result } = renderComparison();
 

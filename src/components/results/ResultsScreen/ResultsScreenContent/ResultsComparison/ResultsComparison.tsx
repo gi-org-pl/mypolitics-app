@@ -42,7 +42,11 @@ export const ResultsComparison = ({
 
   useComparisonRequest(request, compareWithOrientation);
   const isComparing = state.status === ComparisonStatus.Comparing;
-  const content = useFocusOnChange<HTMLDivElement>(isComparing);
+  // A comparison asked for from a card takes the focus too when it replaces
+  // one that ran: the card and its mark are behind the other tab by then.
+  const content = useFocusOnChange<HTMLDivElement>(
+    isComparing ? `comparing-${request?.count ?? 0}` : "choosing",
+  );
 
   return (
     <div

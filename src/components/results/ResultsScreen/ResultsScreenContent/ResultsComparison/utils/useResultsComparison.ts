@@ -19,6 +19,7 @@ import { endComparison } from "./endComparison";
 import { enterFriendId } from "./enterFriendId";
 import { pickComparisonOrientation } from "./pickComparisonOrientation";
 import { receiveFriendResult } from "./receiveFriendResult";
+import { toOpenChoice } from "./toOpenChoice";
 
 // The comparison of one result: which state of the spec's table it is in, and
 // what the taker can do. One other side at a time; starting a comparison is
@@ -86,7 +87,7 @@ export const useResultsComparison = ({
     (orientationId: string) =>
       setState((current) =>
         pickComparisonOrientation(
-          endComparison(current),
+          toOpenChoice(current),
           orientationId,
           orientations,
           context,
