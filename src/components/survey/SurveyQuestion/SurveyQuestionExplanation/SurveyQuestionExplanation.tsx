@@ -2,6 +2,8 @@ import { useLingui } from "@lingui/react";
 import { useId, useState } from "react";
 
 import chevronDownIcon from "@/assets/icons/chevron-down.svg";
+import { SurveyShortcutKey } from "@/components/survey/SurveyShortcutKey/SurveyShortcutKey";
+import { useKeyShortcut } from "@/utils/survey/shortcuts/useKeyShortcut";
 
 import {
   EXPLANATION_FALLBACK,
@@ -11,12 +13,15 @@ import {
 import type { SurveyQuestionExplanationProps } from "./SurveyQuestionExplanation.types";
 import { getExplanationPreview } from "./utils/getExplanationPreview";
 
+// The explanation of a question, folded under its bubble: a press or Space
+// opens and closes it, and the key shows below it while Ctrl or Meta is held.
 export const SurveyQuestionExplanation = ({
   explanation,
 }: SurveyQuestionExplanationProps) => {
   const { i18n } = useLingui();
   const [isOpen, setIsOpen] = useState(false);
   const panelId = useId();
+  const { ref, isHintShown } = useKeyShortcut<HTMLButtonElement>("Space");
   const preview =
     getExplanationPreview(
       explanation,
@@ -32,7 +37,9 @@ export const SurveyQuestionExplanation = ({
         }`}
       >
         <button
+          ref={ref}
           type="button"
+          aria-keyshortcuts="Space"
           aria-expanded={isOpen}
           aria-controls={panelId}
           className="col-start-1 row-start-1 min-w-0 cursor-pointer self-start px-3 py-2 text-left outline-none after:absolute after:inset-0 after:rounded-b-2xl after:content-[''] focus-visible:after:ring-[3px] focus-visible:after:ring-white/75 focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-transparent focus-visible:after:ring-inset"
@@ -72,6 +79,9 @@ export const SurveyQuestionExplanation = ({
             {explanation}
           </p>
         </div>
+        {isHintShown && (
+          <SurveyShortcutKey shortcut="Space" placement="below" />
+        )}
       </div>
     </div>
   );
