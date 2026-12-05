@@ -39,13 +39,19 @@ test.describe("Feature: The landing page of a quiz", () => {
       await expect(
         page.getByRole("heading", { level: 2, name: "Podobne quizy" }),
       ).toHaveCount(0);
+      // Under the example result and in the closing band.
       await expect(
         page.getByRole("link", { name: "Rozwiąż quiz" }),
-      ).toHaveAttribute("href", SURVEY_PATH);
+      ).toHaveCount(2);
+      for (const link of await page
+        .getByRole("link", { name: "Rozwiąż quiz" })
+        .all()) {
+        await expect(link).toHaveAttribute("href", SURVEY_PATH);
+      }
     });
 
     await test.step('When they press "Rozwiąż quiz"', async () => {
-      await page.getByRole("link", { name: "Rozwiąż quiz" }).click();
+      await page.getByRole("link", { name: "Rozwiąż quiz" }).first().click();
     });
 
     await test.step("Then the questionnaire of the quiz opens", async () => {
@@ -175,6 +181,47 @@ test.describe("Feature: The landing page of a quiz", () => {
         "Narodowy konserwatysta",
         "Pragmatyczny centrysta",
       ]);
+    });
+  });
+
+  test("Scenario: A visitor on a phone keeps the start at hand", async ({
+    page,
+  }) => {
+    const bar = page.locator("[data-away]");
+
+    await test.step("Given a visitor opens the landing page on a phone", async () => {
+      await page.setViewportSize({ width: 360, height: 740 });
+      await mockSurveyApi(page, resultSurveyFixture);
+      await openPage(page, LANDING_PATH);
+    });
+
+    await test.step("Then the bar with the start stands at the bottom of the first screen", async () => {
+      await expect(bar).toHaveAttribute("data-away", "false");
+      await expect(
+        bar.getByRole("link", { name: "Rozwiąż quiz" }),
+      ).toBeVisible();
+    });
+
+    await test.step("When they scroll to the start under the example result", async () => {
+      await page.getByText(/^Przykładowy wynik 1 z/).scrollIntoViewIfNeeded();
+    });
+
+    await test.step("Then the bar gives way and cannot be reached", async () => {
+      await expect(bar).toHaveAttribute("data-away", "true");
+      await expect(bar).toHaveAttribute("inert", "");
+    });
+
+    await test.step("When they scroll to the end of the page", async () => {
+      await page.getByRole("contentinfo").scrollIntoViewIfNeeded();
+      await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    });
+
+    await test.step("Then the footer is not covered: the page keeps room for the bar", async () => {
+      const room = await page.evaluate(
+        () => getComputedStyle(document.body).paddingBottom,
+      );
+
+      expect(room).toBe("73px");
     });
   });
 });

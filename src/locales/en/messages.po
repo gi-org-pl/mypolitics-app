@@ -481,6 +481,10 @@ msgctxt "checkpoint-nolan-path-full"
 msgid "Dookoła kompasu"
 msgstr "Around the compass"
 
+#: src/components/quiz/QuizHowItWorks/QuizHowItWorks.tsx:32
+msgid "Dostajesz wynik"
+msgstr "You get a result"
+
 #: src/components/quiz/QuizLearnSection/utils/useLearnRowCopy.ts:17
 msgid "Dwie osie - gospodarka i światopogląd - i Twoje miejsce między nimi."
 msgstr "Two axes - the economy and worldview - and your place between them."
@@ -609,6 +613,10 @@ msgstr "What do you think?"
 #: src/components/legal/LegalDocument/LegalDocumentRelated/LegalDocumentRelated.constants.ts:11
 msgid "Jak przetwarzamy dane?"
 msgstr "How we process data"
+
+#: src/components/quiz/QuizHowItWorks/QuizHowItWorks.tsx:22
+msgid "Jak to działa"
+msgstr "How it works"
 
 #: src/constants/home.ts:290
 msgid "Jaka filozofia Cię reprezentuje?"
@@ -859,6 +867,10 @@ msgctxt "checkpoint-axis-closeness-single"
 msgid "Na skali „{orientation}” wypadasz wysoko."
 msgstr "On the “{orientation}” scale you score high."
 
+#: src/components/quiz/QuizHowItWorks/QuizHowItWorks.tsx:28
+msgid "Na tezy, w swoim tempie."
+msgstr "To statements, at your own pace."
+
 #: src/constants/checkpoint.ts:423
 msgctxt "checkpoint-axis-puzzle-hit"
 msgid "Na tym etapie quizu bliżej Ci do strony „{leading}”."
@@ -1051,6 +1063,14 @@ msgstr "In force from"
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts:28
 msgid "Obradujemy przy okrągłym stole"
 msgstr "Deliberating at the round table"
+
+#: src/components/quiz/QuizHowItWorks/QuizHowItWorks.tsx:33
+msgid "Od razu, bez rejestracji."
+msgstr "Right away, without signing up."
+
+#: src/components/quiz/QuizHowItWorks/QuizHowItWorks.tsx:27
+msgid "Odpowiadasz"
+msgstr "You answer"
 
 #: src/components/quiz/QuizLearnMap/QuizLearnMap.tsx:39
 msgid "Odpowiedzi przesuwają kropkę po mapie poglądów, aż stanie blisko środka mapy."
@@ -1293,6 +1313,10 @@ msgstr "compared with {name}: {value}%"
 msgid "Porównasz się ze znajomymi."
 msgstr "You will compare yourself with friends."
 
+#: src/components/quiz/QuizHowItWorks/QuizHowItWorks.tsx:37
+msgid "Porównujesz się"
+msgstr "You compare yourself"
+
 #: src/constants/quiz-draft.ts:41
 msgid "Postać"
 msgstr "Character"
@@ -1493,7 +1517,7 @@ msgstr "Start the quiz"
 msgid "Rozpoczynamy trzecie czytanie"
 msgstr "Starting the third reading"
 
-#: src/components/quiz/QuizStartLink/QuizStartLink.tsx:21
+#: src/components/quiz/QuizStartLink/QuizStartLink.tsx:30
 msgid "Rozwiąż quiz"
 msgstr "Take the quiz"
 
@@ -1558,6 +1582,10 @@ msgstr "Check the explanation"
 #: src/components/results/ResultsScreen/ResultsScreenNotice/ResultsScreenNotice.constants.ts:15
 msgid "Sprawdź, czy adres jest pełny."
 msgstr "Check that the address is complete."
+
+#: src/components/quiz/QuizClosingBand/QuizClosingBand.tsx:31
+msgid "Sprawdź, gdzie jesteś"
+msgstr "See where you stand"
 
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts:20
 msgid "Sprawdzamy czy przekraczasz próg"
@@ -2175,6 +2203,10 @@ msgstr "Strongly agree"
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/ComparisonModeSelector.constants.ts:15
 msgid "Ze znajomym"
 msgstr "With a friend"
+
+#: src/components/quiz/QuizHowItWorks/QuizHowItWorks.tsx:38
+msgid "Ze znajomymi, kiedy chcesz."
+msgstr "With friends, whenever you want."
 
 #: src/components/account/AccountSetupForm/utils/useSetupTexts.ts:17
 msgid "Żeby założyć konto, zaakceptuj Regulamin i Politykę prywatności."

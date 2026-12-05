@@ -49,9 +49,11 @@ describe("<QuizLanding />", () => {
       expect(
         screen.getByRole("heading", { level: 1, name: "Quiz Tożsamościowy" }),
       ).toBeInTheDocument();
-      expect(
-        screen.getByRole("link", { name: "Rozwiąż quiz" }),
-      ).toHaveAttribute("href", "/surveys/mypolitics");
+      for (const link of screen.getAllByRole("link", {
+        name: "Rozwiąż quiz",
+      })) {
+        expect(link).toHaveAttribute("href", "/surveys/mypolitics");
+      }
       expect(screen.queryByRole("status")).not.toBeInTheDocument();
     });
   });
