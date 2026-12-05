@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { INITIAL_VIEWPORTS } from "storybook/viewport";
 
 import { DEFAULT_COMPASS_QUADRANTS } from "@/constants/results";
-import type { Orientation } from "@/types/orientation";
+import type { Orientation as OrientationShape } from "@/types/orientation";
 import { createCompassTrail } from "@/utils/vitest/survey/createCompassTrail";
 
 import { CompassMap } from "./CompassMap";
@@ -16,7 +16,7 @@ const FRIEND_IMAGE = `data:image/svg+xml,${encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#f4d7b5"/><circle cx="16" cy="13" r="6" fill="#8a5a3c"/><path d="M4 32c0-8 5-12 12-12s12 4 12 12Z" fill="#2c3e50"/></svg>',
 )}`;
 
-const friend: Orientation = {
+const friend: OrientationShape = {
   id: "friend",
   type: "person",
   name: "Rafał",
