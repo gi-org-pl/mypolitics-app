@@ -3,17 +3,14 @@ import { useRef } from "react";
 import { useNavigate } from "react-router";
 
 import { HomeQuizCard } from "@/components/home/HomeQuizCard/HomeQuizCard";
-import { FEATURED_QUIZ, HOME_QUIZZES } from "@/constants/home";
 import { PATHS } from "@/constants/paths";
 import { QUIZ_LANDING_CONTAINER_CLASS_NAME } from "@/constants/quiz-landing";
 import { isQuizListed } from "@/utils/survey/isQuizListed";
 
 import { QuizBackground } from "../QuizBackground/QuizBackground";
+import { SIMILAR_QUIZ_CANDIDATES } from "./QuizSimilarQuizzes.constants";
 import type { QuizSimilarQuizzesProps } from "./QuizSimilarQuizzes.types";
 import { getSimilarQuizzes } from "./utils/getSimilarQuizzes";
-
-// The home page's quizzes, with the featured one first.
-const CANDIDATES = [FEATURED_QUIZ, ...HOME_QUIZZES];
 
 // Other quizzes, so a person who decides not to take this one stays on the
 // site: the home page's cards as they are, three columns on desktop, two on a
@@ -27,7 +24,11 @@ export const QuizSimilarQuizzes = ({
 }: QuizSimilarQuizzesProps) => {
   const navigate = useNavigate();
   const headingRef = useRef<HTMLHeadingElement>(null);
-  const quizzes = getSimilarQuizzes(CANDIDATES, slug, isQuizListed);
+  const quizzes = getSimilarQuizzes(
+    SIMILAR_QUIZ_CANDIDATES,
+    slug,
+    isQuizListed,
+  );
 
   if (quizzes.length === 0) return null;
 

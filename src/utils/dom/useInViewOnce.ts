@@ -26,7 +26,8 @@ export const useInViewOnce = <Element extends HTMLElement>(): [
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry?.isIntersecting) {
+        // The first report comes for any overlap, whatever the threshold.
+        if (entry?.isIntersecting && entry.intersectionRatio >= IN_VIEW_SHARE) {
           setIsSeen(true);
           observer.disconnect();
         }

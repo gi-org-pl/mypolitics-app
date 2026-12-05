@@ -51,7 +51,7 @@ describe("<QuizLearnRow />", () => {
   });
 
   describe("given a reversed row", () => {
-    it("puts the illustration on the right from the tablet up", () => {
+    it("puts the illustration on the right on desktop", () => {
       const { container } = renderWithI18n(
         <QuizLearnRow
           kind="comparison"
@@ -61,7 +61,7 @@ describe("<QuizLearnRow />", () => {
         />,
       );
 
-      expect(container.firstElementChild).toHaveClass("md:flex-row-reverse");
+      expect(container.firstElementChild).toHaveClass("lg:flex-row-reverse");
     });
   });
 });
