@@ -227,4 +227,46 @@ describe("getModuleView()", () => {
       );
     });
   });
+
+  describe("given a group", () => {
+    const group = [MODULES_COMPARISON, MODULES_COMPARISON];
+
+    it("hands a module of an axis every other of the group", () => {
+      const { props } = getModuleView(
+        findModule("double_axis"),
+        MODULE_TEXTS,
+        MODULES_COMPARISON,
+        group,
+      );
+
+      expect(props).toMatchObject({
+        comparisons: [
+          toDoubleAxisComparison(findFriendModule("double_axis"), FRIEND),
+          toDoubleAxisComparison(findFriendModule("double_axis"), FRIEND),
+        ],
+      });
+    });
+
+    it("hands the other modules the first friend only", () => {
+      const { props } = getModuleView(
+        findModule("horizontal_bar"),
+        MODULE_TEXTS,
+        MODULES_COMPARISON,
+        group,
+      );
+
+      expect(props).not.toHaveProperty("comparisons");
+    });
+
+    it("hands nothing more for one friend", () => {
+      const { props } = getModuleView(
+        findModule("double_axis"),
+        MODULE_TEXTS,
+        MODULES_COMPARISON,
+        [MODULES_COMPARISON],
+      );
+
+      expect(props).not.toHaveProperty("comparisons");
+    });
+  });
 });

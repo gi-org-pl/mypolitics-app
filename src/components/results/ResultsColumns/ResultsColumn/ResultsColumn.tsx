@@ -12,6 +12,7 @@ export const ResultsColumn = ({
   column,
   modules,
   comparison,
+  group,
 }: ResultsColumnProps) => (
   <div
     data-column={column}
@@ -23,6 +24,7 @@ export const ResultsColumn = ({
         module={module}
         order={order}
         comparison={comparison}
+        group={group}
       />
     ))}
   </div>

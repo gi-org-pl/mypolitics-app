@@ -1,4 +1,13 @@
-import type { ComparisonMode, OtherSide } from "@/types/comparison";
+import type { Dispatch, RefObject, SetStateAction } from "react";
+import type {
+  ComparisonCounts,
+  ComparisonMode,
+  DrawnPerson,
+  FriendSide,
+  OtherSide,
+  StoredComparison,
+} from "@/types/comparison";
+
 import type { Orientation } from "@/types/orientation";
 import type { ResolvedModule } from "@/types/results";
 
@@ -18,6 +27,7 @@ export const ComparisonStatus = {
   Fetching: "fetching", // the result of a friend is on the way
   Refused: "refused", // the result of a friend cannot be used
   Comparing: "comparing", // a comparison runs
+  Restoring: "restoring", // the friends of a comparison kept in this browser are on the way
 } as const;
 
 export type ComparisonStatus =
@@ -28,6 +38,7 @@ export const FriendRefusal = {
   Own: "own", // it is the identifier of the taker
   OtherSurvey: "other-survey", // it was handed in for another survey
   Unreadable: "unreadable", // it does not exist, is not calculated, or cannot be read
+  Added: "added", // it is already in the comparison
 } as const;
 
 export type FriendRefusal = (typeof FriendRefusal)[keyof typeof FriendRefusal];
@@ -64,13 +75,32 @@ export interface RefusedState extends ChoiceState {
   refusal: FriendRefusal;
 }
 
+// The entry that adds one more friend to a running comparison: the text of
+// its field, as typed, and the identifier asked for, or why the result
+// cannot be added.
+export interface FriendEntry {
+  friendId: string;
+  requestedId?: string;
+  refusal?: FriendRefusal;
+}
+
+export interface RestoringState extends ChoiceState {
+  status: typeof ComparisonStatus.Restoring;
+  mode: typeof ComparisonMode.Friend;
+  stored: StoredComparison; // the comparison kept for the result of the taker
+}
+
 export interface ComparingState {
   status: typeof ComparisonStatus.Comparing;
   other: OtherSide; // who the taker is compared with; its mode is the mode of the comparison
   score?: number; // the agreement score, 0-100. Absent = no question agrees or disagrees
+  counts: ComparisonCounts; // what the score is counted from
   modules?: ResolvedModule[]; // the result of a friend, resolved as the modules of the taker are. Absent for an orientation
   views: ComparisonView[]; // what this comparison can show, in the order of the switch
   view?: ComparisonView; // the view shown. Absent = this comparison has no view
+  friends: FriendSide[]; // every friend, in the order they were added; the first is the other side. None for an orientation
+  stored?: StoredComparison; // the friends as this browser keeps them: their slots and names. Absent for an orientation
+  entry?: FriendEntry; // the entry of one more friend, while it is open
 }
 
 // One state at a time: what the tab draws follows from it alone.
@@ -78,6 +108,7 @@ export type ComparisonState =
   | ChoosingState
   | FetchingState
   | RefusedState
+  | RestoringState
   | ComparingState;
 
 // The states the mode selector is drawn in: every one but comparing.
@@ -90,12 +121,23 @@ export interface ComparisonActions {
   pickOrientation: (orientationId: string) => void;
   chooseView: (view: ComparisonView) => void;
   end: () => void; // the control that ends the comparison
+  openFriendEntry: () => void; // the place for one more person was chosen
+  closeFriendEntry: () => void;
+  enterAnotherFriendId: (text: string) => void; // the field of the entry changed
+  renameFriend: (resultId: string, name: string) => void; // an empty name gives back the default one
+  removeFriend: (resultId: string) => void;
 }
 
 export interface ResultsComparisonControls extends ComparisonActions {
   state: ComparisonState;
   orientations: Orientation[]; // the offered orientations. None = the orientation mode is not offered
+  people: DrawnPerson[]; // the others of a running comparison as they are drawn. None while none runs
+  canAddFriend: boolean; // a running comparison with friends has room for one more
 }
+
+// The name a friend goes by until the taker gives one: by the letter of their
+// slot once the comparison has had two friends, and without one before.
+export type FriendNamer = (letter?: string) => string;
 
 // What a comparison is worked out from: the side of the taker.
 export type ComparisonContext = ResultsComparisonProps;
@@ -104,4 +146,18 @@ export type ComparisonContext = ResultsComparisonProps;
 // a component that takes exactly this.
 export interface ComparisonViewProps extends ResultsComparisonProps {
   comparison: ComparingState;
+}
+
+// What the reads of a comparison work with: the state they hand results to.
+export interface ComparisonReads {
+  state: ComparisonState;
+  setState: Dispatch<SetStateAction<ComparisonState>>;
+  context: ComparisonContext;
+  nameFriend: FriendNamer;
+}
+
+// The places the focus moves to around the entry of one more friend.
+export interface EntryFocus {
+  summaryRef: RefObject<HTMLDivElement | null>;
+  entryRef: RefObject<HTMLElement | null>;
 }
