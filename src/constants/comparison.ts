@@ -90,3 +90,7 @@ export const NO_AGREEMENT_LEVEL_CLASS_NAME = "bg-white";
 // leaves many questions open (an ideology often does) would land where its
 // few answers happen to put it.
 export const ORIENTATION_COVERAGE_THRESHOLD = 0.8;
+
+// How many orientations and how many questions each card of a comparison
+// picks.
+export const INSIGHT_COUNT = 3;

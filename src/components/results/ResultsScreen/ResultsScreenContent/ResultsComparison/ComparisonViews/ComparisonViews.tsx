@@ -3,14 +3,17 @@ import { useLingui } from "@lingui/react/macro";
 import { PillTabs } from "@/components/results/PillTabs/PillTabs";
 import { FADE_IN_CLASS_NAME } from "@/constants/motion";
 import { getTabPanelIdentity } from "@/utils/dom/getTabPanelIdentity";
+import { ComparisonView } from "../ResultsComparison.types";
+import { ComparisonInsights } from "./ComparisonInsights/ComparisonInsights";
 import {
   COMPARISON_VIEW_CONTENT,
   COMPARISON_VIEW_LABELS,
 } from "./ComparisonViews.constants";
 import type { ComparisonViewsProps } from "./ComparisonViews.types";
 
-// What a running comparison shows under the agreement bar: the view that is
-// chosen, of the views this comparison has. A comparison with several views
+// What a running comparison shows under the summary: the cards of where
+// the people agree and differ most, then the view that is chosen, of the
+// views this comparison has. The footer of a card opens the questions. A comparison with several views
 // has a switch above it - a tab list - and a line that reaches both edges of
 // the sheet under the switch, as the design draws it; a comparison with one
 // view shows it with no switch, and one with none shows nothing.
@@ -33,6 +36,11 @@ export const ComparisonViews = ({
 
   return (
     <div className="flex w-full min-w-0 flex-col gap-4 @[44rem]:gap-6">
+      <ComparisonInsights
+        {...taker}
+        comparison={comparison}
+        onShowQuestions={() => onViewChange(ComparisonView.Questions)}
+      />
       {hasSwitch && (
         <>
           <PillTabs

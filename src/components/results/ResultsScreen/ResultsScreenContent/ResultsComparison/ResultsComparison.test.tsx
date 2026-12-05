@@ -381,8 +381,9 @@ describe("<ResultsComparison />", () => {
         ).toEqual(["Wyniki", "Pytania"]);
         expect(getTab("Wyniki")).toHaveAttribute("aria-selected", "true");
         expect(screen.getAllByRole("region")[0]).toBe(queryBar());
+        // The summary, the two cards and every module.
         expect(screen.getAllByRole("region")).toHaveLength(
-          moduleTaker.resolved.modules.length + 1,
+          moduleTaker.resolved.modules.length + 3,
         );
         expect(queryQuestions()).not.toBeInTheDocument();
       });
@@ -397,7 +398,9 @@ describe("<ResultsComparison />", () => {
         expect(
           within(queryQuestions() as HTMLElement).getAllByRole("listitem"),
         ).toHaveLength(moduleTaker.survey.questions.length);
-        expect(screen.getAllByRole("region")).toEqual([queryBar()]);
+        expect(
+          screen.getAllByRole("region").map((region) => region.ariaLabel),
+        ).toEqual(["Zgodność", "Tu się zgadzacie", "Tu się różnicie"]);
 
         fireEvent.click(getQuestionRows()[0]);
 
@@ -413,8 +416,9 @@ describe("<ResultsComparison />", () => {
         fireEvent.click(getTab("Wyniki"));
 
         expect(queryQuestions()).not.toBeInTheDocument();
+        // The summary, the two cards and every module.
         expect(screen.getAllByRole("region")).toHaveLength(
-          moduleTaker.resolved.modules.length + 1,
+          moduleTaker.resolved.modules.length + 3,
         );
       });
 
@@ -462,7 +466,9 @@ describe("<ResultsComparison />", () => {
 
         pick("Liberał");
 
-        expect(screen.getAllByRole("region")).toEqual([queryBar()]);
+        expect(
+          screen.getAllByRole("region").map((region) => region.ariaLabel),
+        ).toEqual(["Zgodność", "Tu się zgadzacie", "Tu się różnicie"]);
         expect(screen.queryByRole("tab")).not.toBeInTheDocument();
         expect(
           within(queryQuestions() as HTMLElement).getAllByRole("listitem"),

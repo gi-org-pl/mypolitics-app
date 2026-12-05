@@ -149,3 +149,41 @@ export interface ComparisonCounts {
   answered: number;
   total: number;
 }
+
+// An orientation as the cards of a comparison show it: the value of each
+// person, in the order of the comparison, and how far apart the furthest two
+// are.
+export interface InsightOrientation {
+  orientation: Orientation;
+  values: number[]; // 0-100, one per person
+  spread: number;
+}
+
+// One answer to a question of the cards, and who chose it: the places of
+// those people in the order of the comparison.
+export interface InsightAnswer {
+  answer: SurveyPossibleAnswer;
+  people: number[];
+}
+
+// A question as the cards show it: the answers given, each with who chose
+// it, and how far apart they are.
+export interface InsightQuestion {
+  question: SurveyQuestion;
+  answers: InsightAnswer[];
+  spread: number;
+}
+
+// One card: the orientations and questions picked for it, and how many
+// questions in all fall on its side.
+export interface InsightSide {
+  orientations: InsightOrientation[];
+  questions: InsightQuestion[];
+  count: number;
+}
+
+// Where people agree most and where they differ most.
+export interface ComparisonInsights {
+  agree: InsightSide;
+  differ: InsightSide;
+}
