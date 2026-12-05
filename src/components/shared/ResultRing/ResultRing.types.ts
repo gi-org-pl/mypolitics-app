@@ -1,10 +1,10 @@
 import type { AvatarConfig } from "@/types/avatar";
 
-import type { ResultsHeaderBand } from "../ResultsHeader.types";
+import type { MatchBand } from "@/utils/results/getMatchBand";
 
-export interface ResultsHeaderRingProps {
+export interface ResultRingProps {
   confidence: number;
-  band: ResultsHeaderBand;
+  band: MatchBand;
   imageUrl?: string;
   avatar?: AvatarConfig; // drawn in place of the image
   color?: string; // the orientation colour, the disc of the avatar

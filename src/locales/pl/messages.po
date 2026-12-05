@@ -251,6 +251,10 @@ msgctxt "checkpoint-nolan-path-full"
 msgid "Wszystkie ćwiartki kompasu są już za Tobą."
 msgstr "Wszystkie ćwiartki kompasu są już za Tobą."
 
+#: src/components/editor/AvatarPreview/AvatarPreview.tsx
+msgid "Podgląd awatara"
+msgstr "Podgląd awatara"
+
 #: src/components/legal/LegalSummary/LegalSummary.tsx
 msgid "Przejdź do pełnego dokumentu"
 msgstr "Przejdź do pełnego dokumentu"

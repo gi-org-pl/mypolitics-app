@@ -102,6 +102,7 @@ const getSideLayout = (
   return {
     name: entry.orientation.name ?? "",
     imageUrl: entry.orientation.imageUrl || undefined,
+    avatar: entry.orientation.avatar,
     color: getSafeColor(entry.orientation.color),
     hasValue: hasEntryValue(entry),
     value,
@@ -196,6 +197,7 @@ const getComparisonLayout = (
   return {
     name: comparison.orientation.name ?? "",
     imageUrl: comparison.orientation.imageUrl || undefined,
+    avatar: comparison.orientation.avatar,
     color: getSafeColor(comparison.orientation.color),
     value,
     displayValue: Math.round(value),
