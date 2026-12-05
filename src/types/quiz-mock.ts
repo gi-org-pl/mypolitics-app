@@ -3,18 +3,20 @@
 // `VITE_QUIZ_MOCKS=true`.
 
 // The files of one quiz of the old site: the export of quiz-conversion-bot and
-// the effects of its questions. Both are checked when they are loaded.
+// the effects of its questions. Its upload bundle is made from them
+// (`toQuizBundle`); both are checked then.
 export interface LegacyQuizFiles {
   quiz: unknown;
   effects: unknown;
 }
 
-// A quiz the mock serves. The identifiers of its survey and project come from
-// the Mongo identifier of its survey (`toMockId`), so a request can be told
-// apart without loading the quiz.
+// A quiz the mock serves: the Mongo identifier of its survey on the old site,
+// which the identifiers of its survey and project are made from (`toMockId`),
+// so a request can be told apart without loading the quiz, and the loader of
+// its upload bundle, which is checked when it is loaded.
 export interface MockedQuizSource {
   legacySurveyId: string;
-  load: () => Promise<LegacyQuizFiles>;
+  load: () => Promise<unknown>;
 }
 
 // The replies are written as the API sends them: every field the API has, in
@@ -107,6 +109,19 @@ export interface MockProjectReply {
   supportedLanguages: string[];
 }
 
+// A result section as `GET /v1/survey/{id}/result-sections` sends it: its
+// texts in the language asked for, a text not written in it left out.
+export interface MockResultSectionReply {
+  id: string;
+  type: string;
+  position: number;
+  column: string;
+  orientationIds: string[];
+  axisIds: string[];
+  config: { key: string; value: string | number }[];
+  copies: { key: string; value: string }[];
+}
+
 export interface MockResultReply {
   id: string;
   surveyId: string;
@@ -117,12 +132,14 @@ export interface MockResultReply {
   prioritizedCategories: { id: string }[];
 }
 
-// A quiz of the old site in the API's shapes.
+// A quiz of the old site in the API's replies, in the language it is written
+// in.
 export interface MockedQuiz {
   surveyId: string;
   projectId: string;
   project: MockProjectReply;
   survey: MockSurveyReply;
+  sections: MockResultSectionReply[];
 }
 
 // A request of the API the mock may answer: a read of a project, a survey,

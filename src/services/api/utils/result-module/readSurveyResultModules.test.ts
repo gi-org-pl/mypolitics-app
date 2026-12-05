@@ -15,7 +15,7 @@ import { getOwnResultModules } from "./getOwnResultModules";
 import { readResultModules } from "./readResultModules";
 import { readSurveyResultModules } from "./readSurveyResultModules";
 
-const OTHER_SLUG = "wyborczy-2023";
+const OTHER_SLUG = "orientacja-seksualna";
 
 const toKnown = (surveyId: string) => ({
   orientationIds: new Set(LIVE_QUIZ_IDS[surveyId].orientationIds),

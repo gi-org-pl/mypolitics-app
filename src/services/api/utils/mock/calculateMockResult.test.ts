@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 
 import { resultResponseSchema } from "@/services/api/schemas/result";
+import {
+  LEGACY_IDS,
+  MOCK_IDS,
+} from "@/services/api/utils/quiz-bundle/legacyQuiz.fixtures";
 import { readResult } from "@/services/api/utils/result/readResult";
 import { readSurvey } from "@/services/api/utils/survey/readSurvey";
 import { ResultLoadStatus, SurveyLoadStatus } from "@/types/survey";
@@ -8,10 +12,10 @@ import { getDoneQuestions } from "@/utils/running-state/progress/getDoneQuestion
 import { getRunningScores } from "@/utils/running-state/scores/getRunningScores";
 
 import { calculateMockResult } from "./calculateMockResult";
-import { legacyQuizFiles, MOCK_IDS } from "./legacyQuiz.fixtures";
+import { quizBundle } from "./quizBundle.fixtures";
 import { toMockedQuiz } from "./toMockedQuiz";
 
-const { survey } = toMockedQuiz(legacyQuizFiles);
+const { survey } = toMockedQuiz(quizBundle, LEGACY_IDS.survey);
 const SESSION_ID = "3f0c2a52-0c43-4a3b-9a55-1f6c2f1f0b7e";
 
 // Strongly agreeing with the first question (the left and the party) and

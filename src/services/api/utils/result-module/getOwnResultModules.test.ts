@@ -82,7 +82,7 @@ describe("getOwnResultModules()", () => {
 
   describe("given any other quiz, or none", () => {
     it.each([
-      ["wyborczy-2023"],
+      ["orientacja-seksualna"],
       ["60beb898-a4e4-4160-88c4-07a9931ab499"],
       [""],
       ["MyPolitics"],

@@ -64,6 +64,20 @@ describe("toMockId", () => {
     });
   });
 
+  describe("given a UUID made from a Mongo identifier", () => {
+    it("is the same UUID with no suffix", () => {
+      expect(toMockId("606D83EB-9E9C-4380-8006-447F27000000")).toBe(
+        "606d83eb-9e9c-4380-8006-447f27000000",
+      );
+    });
+
+    it("takes a suffix in place of its six zeros, as its Mongo identifier would", () => {
+      expect(toMockId("606d83eb-9e9c-4380-8006-447f27000000", 0x1_02)).toBe(
+        toMockId("606d83eb9e9c380006447f27", 0x1_02),
+      );
+    });
+  });
+
   describe("given a record that already has a UUID", () => {
     it("keeps it, in lower case", () => {
       expect(toMockId("8FB2FC66-4C93-4BBB-9FF1-D5A8B4A7B743")).toBe(

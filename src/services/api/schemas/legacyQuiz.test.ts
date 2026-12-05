@@ -4,7 +4,7 @@ import {
   LEGACY_IDS,
   legacyEffects,
   legacyQuiz,
-} from "@/services/api/utils/mock/legacyQuiz.fixtures";
+} from "@/services/api/utils/quiz-bundle/legacyQuiz.fixtures";
 
 import {
   legacyEffectsSchema,
@@ -128,6 +128,31 @@ describe("the schemas of a quiz of the old site", () => {
   describe("legacyEffectsSchema", () => {
     it("accepts the effects as read from the old GraphQL API", () => {
       expect(legacyEffectsSchema.safeParse(legacyEffects).success).toBe(true);
+    });
+
+    it("accepts what each of the author's own answers feeds", () => {
+      expect(
+        legacyEffectsSchema.parse({
+          questions: [
+            {
+              id: LEGACY_IDS.firstQuestion,
+              effects: {
+                type: "CUSTOM_ONLY",
+                agree: {},
+                disagree: {},
+                custom: [
+                  {
+                    text: { pl: "Tak" },
+                    weight: 1,
+                    ideologies: [],
+                    parties: [{ id: LEGACY_IDS.party }],
+                  },
+                ],
+              },
+            },
+          ],
+        }).questions[0].effects.custom,
+      ).toEqual([{ ideologies: [], parties: [{ id: LEGACY_IDS.party }] }]);
     });
 
     it("accepts a side with no list, and effects with no parties", () => {

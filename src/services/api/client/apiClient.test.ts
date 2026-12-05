@@ -15,10 +15,8 @@ import {
 
 import { API_TIMEOUT_MS, DEFAULT_API_URL } from "@/constants/api";
 import { toApiFailure } from "@/services/api/utils/error/toApiFailure";
-import {
-  MOCK_IDS,
-  mockedQuizSource,
-} from "@/services/api/utils/mock/legacyQuiz.fixtures";
+import { mockedQuizSource } from "@/services/api/utils/mock/quizBundle.fixtures";
+import { MOCK_IDS } from "@/services/api/utils/quiz-bundle/legacyQuiz.fixtures";
 import { ApiFailureKind } from "@/types/api";
 import { createApiError } from "@/utils/vitest/api/createApiError";
 import { createApiReply } from "@/utils/vitest/api/createApiReply";

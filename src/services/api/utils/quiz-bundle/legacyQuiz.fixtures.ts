@@ -1,8 +1,8 @@
-import type { LegacyQuizFiles, MockedQuizSource } from "@/types/quiz-mock";
+import type { LegacyQuizFiles } from "@/types/quiz-mock";
 
 // A small quiz of the old site in the shapes of quiz-conversion-bot and of the
 // effects read from the old GraphQL API: three ideologies, one party, one
-// axis, one category and two questions on the scale. Texts are in every
+// axis, two categories and two questions on the scale. Texts are in every
 // language of the old site, with null where not written, as the bot gives
 // them.
 
@@ -23,6 +23,7 @@ export const LEGACY_IDS = {
   party: "606b56389e9c3800061cd6f1",
   axis: "61b3dcb6a18edb0007035a0a",
   category: "64ff8d13f229b5165031b687",
+  secondCategory: "64ff8d1bf229b5165031b689",
   firstQuestion: "606d89af9e9c380006455172",
   secondQuestion: "606d89e39e9c380006455719",
 };
@@ -37,6 +38,7 @@ export const MOCK_IDS = {
   party: "606b5638-9e9c-4380-8006-1cd6f1000000",
   axis: "61b3dcb6-a18e-4db0-8007-035a0a000000",
   category: "64ff8d13-f229-4b51-8650-31b687000000",
+  secondCategory: "64ff8d1b-f229-4b51-8650-31b689000000",
   firstQuestion: "606d89af-9e9c-4380-8006-455172000000",
   secondQuestion: "606d89e3-9e9c-4380-8006-455719000000",
   // The four steps of the scale of the first question, strongly agreeing
@@ -101,6 +103,7 @@ export const legacyQuiz = {
   ],
   categories: [
     { id: LEGACY_IDS.category, name: text("Gospodarka"), weight: 1 },
+    { id: LEGACY_IDS.secondCategory, name: text("Ekologia"), weight: 2 },
   ],
   axes: [
     {
@@ -159,9 +162,4 @@ export const legacyEffects = {
 export const legacyQuizFiles: LegacyQuizFiles = {
   quiz: legacyQuiz,
   effects: legacyEffects,
-};
-
-export const mockedQuizSource: MockedQuizSource = {
-  legacySurveyId: LEGACY_IDS.survey,
-  load: async () => legacyQuizFiles,
 };

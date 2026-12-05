@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
 
+import { MOCK_DEFAULT_COLOR } from "@/constants/quiz-mocks";
 import {
   legacyEffectsSchema,
   legacyQuizSchema,
 } from "@/services/api/schemas/legacyQuiz";
+import { bundleOrientationSchema } from "@/services/api/schemas/quizBundle";
 
 import {
   LEGACY_IDS,
@@ -11,16 +13,16 @@ import {
   legacyQuiz,
   MOCK_IDS,
 } from "./legacyQuiz.fixtures";
-import { toMockOrientations } from "./toMockOrientations";
+import { toBundleOrientations } from "./toBundleOrientations";
 
 const quiz = legacyQuizSchema.parse(legacyQuiz);
 const effects = legacyEffectsSchema.parse(legacyEffects);
 
-describe("toMockOrientations", () => {
+describe("toBundleOrientations", () => {
   describe("given the orientations of a quiz and the parties of its effects", () => {
-    it("is every one of them as the API sends it, in Polish, of the mock survey", () => {
-      const orientations = toMockOrientations(quiz, effects, MOCK_IDS.survey);
+    const orientations = toBundleOrientations(quiz, effects);
 
+    it("is every one of them as the API takes it, in Polish", () => {
       expect(orientations.map(({ id, type }) => [id, type])).toEqual([
         [MOCK_IDS.left, "IDEOLOGY"],
         [MOCK_IDS.right, "IDEOLOGY"],
@@ -30,33 +32,40 @@ describe("toMockOrientations", () => {
       expect(orientations[0]).toEqual({
         id: MOCK_IDS.left,
         type: "IDEOLOGY",
-        generalName: "Lewica",
-        description: "Opis: Lewica",
+        generalName: { pl: "Lewica" },
+        description: { pl: "Opis: Lewica" },
         color: "#f44336",
         logoUrl: `https://files.mypolitics.pl/icons/${LEGACY_IDS.left}.png`,
-        avatar: null,
         explanation: null,
         linkedOrientations: [],
-        surveyId: MOCK_IDS.survey,
       });
+    });
+
+    it("describes a party by its name, and gives it the default colour", () => {
       expect(orientations[3]).toEqual({
         id: MOCK_IDS.party,
         type: "PARTY",
-        generalName: "Partia Testowa",
-        description: null,
-        color: null,
+        generalName: { pl: "Partia Testowa" },
+        description: { pl: "Partia Testowa" },
+        color: MOCK_DEFAULT_COLOR,
         logoUrl: "https://files.mypolitics.pl/icons/partia.png",
-        avatar: null,
         explanation: null,
         linkedOrientations: [],
-        surveyId: MOCK_IDS.survey,
       });
+    });
+
+    it("gives only bodies the API takes", () => {
+      for (const orientation of orientations) {
+        expect(bundleOrientationSchema.safeParse(orientation).success).toBe(
+          true,
+        );
+      }
     });
   });
 
   describe("given traits", () => {
     it("adds them as ideologies after the orientations", () => {
-      const [trait] = toMockOrientations(
+      const [trait] = toBundleOrientations(
         {
           orientations: [],
           traits: [
@@ -70,48 +79,68 @@ describe("toMockOrientations", () => {
           ],
         },
         { parties: null },
-        MOCK_IDS.survey,
       );
 
       expect(trait).toEqual({
         id: "62adeb5e-6485-41f0-8008-e7abc2000000",
         type: "IDEOLOGY",
-        generalName: "Test wykonywany ideowo",
-        description: null,
+        generalName: { pl: "Test wykonywany ideowo" },
+        description: { pl: "Test wykonywany ideowo" },
         color: "#54dd82",
         logoUrl: "https://files.mypolitics.pl/icons/cecha.png",
-        avatar: null,
         explanation: null,
         linkedOrientations: [],
-        surveyId: MOCK_IDS.survey,
       });
     });
   });
 
   describe("given a trait with no colour or image", () => {
-    it("has null for both", () => {
+    it("has the default colour and no image", () => {
       expect(
-        toMockOrientations(
+        toBundleOrientations(
           {
             orientations: [],
-            traits: [{ id: "62adeb5e64851f0008e7abc2", logoUrl: "" }],
+            traits: [
+              {
+                id: "62adeb5e64851f0008e7abc2",
+                name: "Cecha",
+                color: " ",
+                logoUrl: "",
+              },
+            ],
           },
           { parties: [] },
-          MOCK_IDS.survey,
         )[0],
-      ).toMatchObject({ color: null, logoUrl: null, generalName: null });
+      ).toMatchObject({ color: MOCK_DEFAULT_COLOR, logoUrl: null });
+    });
+  });
+
+  describe("given an orientation with an explanation", () => {
+    it("keeps it", () => {
+      expect(
+        toBundleOrientations(
+          {
+            orientations: [
+              {
+                ...quiz.orientations[0],
+                explanation: { pl: "Dlaczego?" },
+              },
+            ],
+          },
+          { parties: [] },
+        )[0].explanation,
+      ).toEqual({ pl: "Dlaczego?" });
     });
   });
 
   describe("given an orientation of a type the API does not know", () => {
     it("is an ideology", () => {
-      const [orientation] = toMockOrientations(
+      const [orientation] = toBundleOrientations(
         legacyQuizSchema.parse({
           ...legacyQuiz,
           orientations: [{ ...legacyQuiz.orientations[0], type: "PERSON" }],
         }),
         { parties: [] },
-        MOCK_IDS.survey,
       );
 
       expect(orientation.type).toBe("IDEOLOGY");
@@ -120,7 +149,7 @@ describe("toMockOrientations", () => {
 
   describe("given links between orientations", () => {
     it("keeps each link to another orientation of the quiz once", () => {
-      const orientations = toMockOrientations(
+      const orientations = toBundleOrientations(
         legacyQuizSchema.parse({
           ...legacyQuiz,
           orientations: [
@@ -137,7 +166,6 @@ describe("toMockOrientations", () => {
           ],
         }),
         { parties: [] },
-        MOCK_IDS.survey,
       );
 
       expect(orientations[0].linkedOrientations).toEqual([MOCK_IDS.right]);
@@ -146,41 +174,27 @@ describe("toMockOrientations", () => {
 
   describe("given two records with one identifier", () => {
     it("keeps the first", () => {
-      const orientations = toMockOrientations(
-        quiz,
-        { parties: [{ id: LEGACY_IDS.left, name: "Partia Lewicy" }] },
-        MOCK_IDS.survey,
-      );
+      const orientations = toBundleOrientations(quiz, {
+        parties: [{ id: LEGACY_IDS.left, name: "Partia Lewicy" }],
+      });
 
       expect(orientations.filter(({ id }) => id === MOCK_IDS.left)).toEqual([
-        expect.objectContaining({ type: "IDEOLOGY", generalName: "Lewica" }),
+        expect.objectContaining({
+          type: "IDEOLOGY",
+          generalName: { pl: "Lewica" },
+        }),
       ]);
     });
   });
 
-  describe("given an orientation with nothing but its identifier", () => {
-    it("has null for each of the rest", () => {
+  describe("given an orientation with no Polish name", () => {
+    it("leaves it out", () => {
       expect(
-        toMockOrientations(
+        toBundleOrientations(
           { orientations: [{ id: LEGACY_IDS.left, type: "IDEOLOGY" }] },
           { parties: [{ id: LEGACY_IDS.party, name: "  " }] },
-          MOCK_IDS.survey,
         ),
-      ).toEqual([
-        {
-          id: MOCK_IDS.left,
-          type: "IDEOLOGY",
-          generalName: null,
-          description: null,
-          color: null,
-          logoUrl: null,
-          avatar: null,
-          explanation: null,
-          linkedOrientations: [],
-          surveyId: MOCK_IDS.survey,
-        },
-        expect.objectContaining({ id: MOCK_IDS.party, generalName: null }),
-      ]);
+      ).toEqual([]);
     });
   });
 });

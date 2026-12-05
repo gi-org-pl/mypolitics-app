@@ -27,11 +27,12 @@ const UNREADABLE_QUIZ_REPLY = {
 
 // An adapter of the API client that answers, in the browser, the requests
 // about the quizzes it is given - their project, their survey, its result
-// sections (none: the app's own list of the quiz applies) and their results -
-// and hands every other request to the real adapter. A quiz is loaded on the
-// first request about it. A result is calculated when it is handed in, never
-// reaches the API, and is kept in the tab's storage (or in memory, when the
-// browser refuses it), so that a reload of the result page still finds it.
+// sections and their results, as the API would answer them once each quiz's
+// upload bundle is created - and hands every other request to the real
+// adapter. A quiz's bundle is loaded on the first request about it. A result
+// is calculated when it is handed in, never reaches the API, and is kept in
+// the tab's storage (or in memory, when the browser refuses it), so that a
+// reload of the result page still finds it.
 export const createMockAdapter = (
   realAdapter: AxiosAdapter,
   quizzes: Readonly<Record<string, MockedQuizSource>>,
@@ -50,14 +51,14 @@ export const createMockAdapter = (
   const loaded = new Map<MockedQuizSource, Promise<MockedQuiz | undefined>>();
   const results = toJsonStorage<unknown>(withMemory(storage));
 
-  // A quiz whose files cannot be read stays unreadable until the page is
-  // loaded again: its files do not change in between.
+  // A quiz whose bundle cannot be read stays unreadable until the page is
+  // loaded again: its bundle does not change in between.
   const load = (source: MockedQuizSource): Promise<MockedQuiz | undefined> => {
     const quiz =
       loaded.get(source) ??
       source
         .load()
-        .then(toMockedQuiz)
+        .then((bundle) => toMockedQuiz(bundle, source.legacySurveyId))
         .catch(() => undefined);
 
     loaded.set(source, quiz);
@@ -154,7 +155,7 @@ export const createMockAdapter = (
     return toMockReply(
       config,
       HttpStatusCode.Ok,
-      route.kind === "survey" ? quiz.survey : [],
+      route.kind === "survey" ? quiz.survey : quiz.sections,
     );
   };
 };

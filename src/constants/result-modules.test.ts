@@ -1,28 +1,51 @@
 import { describe, expect, it } from "vitest";
+
+import { MOCKED_QUIZ_SOURCES } from "@/constants/quiz-mocks";
 import {
   RESULT_MODULE_KEYS,
   RESULT_MODULE_TYPES,
   RESULT_MODULE_VALUE_DEFINITIONS,
 } from "@/constants/results";
+import { quizBundleSchema } from "@/services/api/schemas/quizBundle";
+import { toMockedQuiz } from "@/services/api/utils/mock/toMockedQuiz";
 import { getOwnResultModules } from "@/services/api/utils/result-module/getOwnResultModules";
 import { readResultModules } from "@/services/api/utils/result-module/readResultModules";
+import { readSurveyResultModules } from "@/services/api/utils/result-module/readSurveyResultModules";
+import { readSurvey } from "@/services/api/utils/survey/readSurvey";
 import type { OwnResultModule, ResultModuleKey } from "@/types/results";
+import { type Survey, SurveyLoadStatus } from "@/types/survey";
 import { resolveResult } from "@/utils/result-modules/resolveResult";
 import { getModuleValues } from "@/utils/result-modules/values/getModuleValues";
+import { getDoneQuestions } from "@/utils/running-state/progress/getDoneQuestions";
+import { getRunningScores } from "@/utils/running-state/scores/getRunningScores";
 
 import { OWN_RESULT_MODULES, QUIZ_COMPARE_LABELS } from "./result-modules";
 import {
   IDENTITY_SLUG,
   LIVE_QUIZ_IDS,
+  MOCKED_QUIZ_IDS,
   OWN_RECORD_IDS,
   PRESIDENTIAL_SLUG,
 } from "./result-modules.fixtures";
 import { OWN_LIST_RESULTS } from "./result-modules-resolved.fixtures";
 
+// The slugs of the quizzes the mock serves, in the order of the lists.
+const MOCKED_SLUGS = [
+  "wyborczy-2023",
+  "warszawski-radar-wyborczy",
+  "eurowyborczy-2024",
+  "polityka-usa",
+] as const;
+
 const SURVEYS = [
   ["the identity quiz", IDENTITY_SLUG],
   ["the presidential quiz", PRESIDENTIAL_SLUG],
+  ...MOCKED_SLUGS.map((slug) => [`the mocked quiz ${slug}`, slug] as const),
 ] as const;
+
+// The identifiers of every quiz with a list: the live ones as the API sends
+// them, the mocked ones as their bundles hold them.
+const QUIZ_IDS = { ...LIVE_QUIZ_IDS, ...MOCKED_QUIZ_IDS };
 
 // What a record held as fields of its own before everything about a module
 // became a pair of a key and a value.
@@ -140,6 +163,7 @@ describe("OWN_RESULT_MODULES", () => {
     expect(Object.keys(OWN_RESULT_MODULES)).toEqual([
       IDENTITY_SLUG,
       PRESIDENTIAL_SLUG,
+      ...MOCKED_SLUGS,
     ]);
   });
 
@@ -157,7 +181,7 @@ describe("OWN_RESULT_MODULES", () => {
     }
 
     expect(new Set(ids.flat()).size).toBe(ids.flat().length);
-    expect(ids).toEqual([
+    expect(ids.slice(0, 2)).toEqual([
       [
         OWN_RECORD_IDS.identityHeader,
         OWN_RECORD_IDS.identityIdeologies,
@@ -311,8 +335,8 @@ describe("OWN_RESULT_MODULES", () => {
     SURVEYS,
   )("given the values of the list of %s", (_, surveyId) => {
     const records = readResultModules(getOwnResultModules(surveyId, "pl"), {
-      orientationIds: new Set(LIVE_QUIZ_IDS[surveyId].orientationIds),
-      axisIds: new Set(LIVE_QUIZ_IDS[surveyId].axisIds),
+      orientationIds: new Set(QUIZ_IDS[surveyId].orientationIds),
+      axisIds: new Set(QUIZ_IDS[surveyId].axisIds),
     });
 
     it("writes every record with lists of pairs, and none of what a record held as a field before", () => {
@@ -366,13 +390,15 @@ describe("OWN_RESULT_MODULES", () => {
 
   it("sets the settings the old result pages had in code, and no other", () => {
     expect(
-      Object.values(OWN_RESULT_MODULES).flatMap((records) =>
-        records.flatMap((record) =>
-          toPairs(record)
-            .filter(({ key }) => SETTINGS.includes(key))
-            .map(({ key, value }) => [record.id, key, value]),
+      [IDENTITY_SLUG, PRESIDENTIAL_SLUG]
+        .map((slug) => OWN_RESULT_MODULES[slug])
+        .flatMap((records) =>
+          records.flatMap((record) =>
+            toPairs(record)
+              .filter(({ key }) => SETTINGS.includes(key))
+              .map(({ key, value }) => [record.id, key, value]),
+          ),
         ),
-      ),
     ).toEqual([
       [OWN_RECORD_IDS.identityHeader, "lowMatch", "named"],
       [OWN_RECORD_IDS.identityIdeologies, "groupBy", "category"],
@@ -408,8 +434,8 @@ describe("OWN_RESULT_MODULES", () => {
   )("given the list of %s and the identifiers of that quiz", (_, surveyId) => {
     const records = OWN_RESULT_MODULES[surveyId];
     const known = {
-      orientationIds: new Set(LIVE_QUIZ_IDS[surveyId].orientationIds),
-      axisIds: new Set(LIVE_QUIZ_IDS[surveyId].axisIds),
+      orientationIds: new Set(QUIZ_IDS[surveyId].orientationIds),
+      axisIds: new Set(QUIZ_IDS[surveyId].axisIds),
     };
 
     describe.each(["pl", "en"])("when it is read in %s", (language) => {
@@ -554,6 +580,138 @@ describe("QUIZ_COMPARE_LABELS", () => {
     expect(QUIZ_COMPARE_LABELS).toEqual({
       mypolitics: { pl: "Z tożsamością", en: "With an identity" },
       prezydencki2025: { pl: "Z kandydatem", en: "With a candidate" },
+      "wyborczy-2023": { pl: "Z komitetem", en: "With a committee" },
+      "warszawski-radar-wyborczy": {
+        pl: "Z kandydatem",
+        en: "With a candidate",
+      },
+      "eurowyborczy-2024": { pl: "Z komitetem", en: "With a committee" },
+      "polityka-usa": { pl: "Z partią", en: "With a party" },
+    });
+  });
+});
+
+// The result the back-end counts for a taker who picks the first answer of
+// every question.
+const answerFirst = (survey: Survey) => {
+  const answers = survey.questions.map(({ id, possibleAnswers }) => ({
+    questionId: id,
+    answerId: possibleAnswers[0].id,
+  }));
+
+  return {
+    scores: getRunningScores(survey, getDoneQuestions(survey, answers), []),
+    answers,
+  };
+};
+
+describe("the lists of the mocked quizzes", () => {
+  it.each([
+    [
+      "wyborczy-2023",
+      [
+        ["header", undefined, undefined, undefined],
+        ["horizontal_bar", "end", "Komitety wyborcze", 6],
+        ["double_axis", "start", undefined, undefined],
+        ["nolan_chart", "start", undefined, undefined],
+        ["horizontal_bar", "end", "Ideologie", 7],
+      ],
+    ],
+    [
+      "warszawski-radar-wyborczy",
+      [
+        ["header", undefined, undefined, undefined],
+        ["horizontal_bar", "start", "Kandydaci", 5],
+      ],
+    ],
+    [
+      "eurowyborczy-2024",
+      [
+        ["header", undefined, undefined, undefined],
+        ["horizontal_bar", "start", "Komitety wyborcze", 7],
+        ["horizontal_bar", "start", "Ideologie", 5],
+        ["double_axis", "end", undefined, undefined],
+      ],
+    ],
+    [
+      "polityka-usa",
+      [
+        ["header", undefined, undefined, undefined],
+        ["horizontal_bar", "start", "Partie", undefined],
+        ["archetype", "start", "Dominujący profil", undefined],
+        ["multi_axis", "end", "Osie poglądów", undefined],
+      ],
+    ],
+  ])("given the list of %s, is the header and the modules chosen for it, in order", (slug, modules) => {
+    const records = OWN_RESULT_MODULES[slug];
+
+    expect(
+      records.map((record) => [
+        record.type,
+        record.column,
+        (findValue(record, "title") as { pl: string } | undefined)?.pl,
+        findValue(record, "visibleRows"),
+      ]),
+    ).toEqual(modules);
+    expect(records.map(({ position }) => position)).toEqual(
+      records.map((_, index) => index),
+    );
+  });
+
+  it("names the closest profile of the quiz on politics in the United States below a partial match as well", () => {
+    const [, , profiles] = OWN_RESULT_MODULES["polityka-usa"];
+
+    expect(findValue(profiles, "lowMatch")).toBe("named");
+  });
+
+  describe.each(MOCKED_SLUGS)("given the mock of %s", (slug) => {
+    const source = MOCKED_QUIZ_SOURCES[slug];
+
+    it("holds the orientations and the axes the fixture names, in order", async () => {
+      const { survey, axes } = quizBundleSchema.parse(await source.load());
+
+      expect({
+        orientationIds: survey.orientations.map(({ id }) => id),
+        axisIds: axes.map(({ id }) => id),
+      }).toEqual(MOCKED_QUIZ_IDS[slug]);
+    });
+
+    // A result of the quiz as the mock serves it, read with the sections of
+    // its bundle (as from the API) and with the app's own list.
+    it("draws every module of its list for a result of the quiz", async () => {
+      const quiz = toMockedQuiz(await source.load(), source.legacySurveyId);
+      const read = readSurvey(quiz.survey, quiz.sections, quiz.surveyId, "pl");
+
+      expect(read.status).toBe(SurveyLoadStatus.Ready);
+
+      if (read.status !== SurveyLoadStatus.Ready) return;
+
+      const ownList: Survey = {
+        ...read.survey,
+        resultModules: readSurveyResultModules(
+          undefined,
+          { slug, language: "pl" },
+          {
+            orientationIds: new Set(QUIZ_IDS[slug].orientationIds),
+            axisIds: new Set(QUIZ_IDS[slug].axisIds),
+          },
+        ),
+      };
+
+      for (const survey of [read.survey, ownList]) {
+        const { header, modules } = resolveResult(survey, answerFirst(survey));
+
+        expect(header?.orientation).toBeDefined();
+        expect(modules.map(({ position }) => position)).toEqual(
+          OWN_RESULT_MODULES[slug]
+            .filter(({ type }) => type !== "header")
+            .map(({ position }) => position),
+        );
+      }
+
+      expect(ownList.resultModules.length).toBe(
+        read.survey.resultModules.length,
+      );
     });
   });
 });

@@ -1,21 +1,21 @@
 import { describe, expect, it } from "vitest";
 
+import { resultModuleResponseSchema } from "@/services/api/schemas/resultModule";
 import { readProject } from "@/services/api/utils/project/readProject";
+import {
+  LEGACY_IDS,
+  MOCK_IDS,
+} from "@/services/api/utils/quiz-bundle/legacyQuiz.fixtures";
 import { SurveyLoadStatus } from "@/types/survey";
 
-import {
-  legacyEffects,
-  legacyQuiz,
-  legacyQuizFiles,
-  MOCK_IDS,
-} from "./legacyQuiz.fixtures";
+import { MOCK_SECTION_IDS, quizBundle } from "./quizBundle.fixtures";
 import { toMockedQuiz } from "./toMockedQuiz";
 
 describe("toMockedQuiz", () => {
-  describe("given the files of a quiz of the old site", () => {
-    const quiz = toMockedQuiz(legacyQuizFiles);
+  describe("given the upload bundle of a quiz and its identifier on the old site", () => {
+    const quiz = toMockedQuiz(quizBundle, LEGACY_IDS.survey);
 
-    it("names its survey and its project", () => {
+    it("names its survey and its project after the identifier", () => {
       expect(quiz.surveyId).toBe(MOCK_IDS.survey);
       expect(quiz.projectId).toBe(MOCK_IDS.project);
       expect(quiz.survey.id).toBe(MOCK_IDS.survey);
@@ -27,7 +27,7 @@ describe("toMockedQuiz", () => {
         id: MOCK_IDS.project,
         name: "Test na kraje testowe",
         latestSurveyId: MOCK_IDS.survey,
-        createdAt: "2021-04-07T10:05:31.069Z",
+        createdAt: null,
         totalSolvedSurveys: 0,
         surveys: [
           {
@@ -35,7 +35,7 @@ describe("toMockedQuiz", () => {
             title: "Test na kraje testowe",
             algorithm: "default",
             version: null,
-            createdAt: "2021-04-07T10:05:31.069Z",
+            createdAt: null,
             defaultLanguage: "pl",
           },
         ],
@@ -50,27 +50,41 @@ describe("toMockedQuiz", () => {
         project: { id: MOCK_IDS.project, latestSurveyId: MOCK_IDS.survey },
       });
     });
+
+    it("has the result sections of the bundle, in Polish, as the app reads them", () => {
+      expect(quiz.sections.map(({ id }) => id)).toEqual(MOCK_SECTION_IDS);
+      for (const section of quiz.sections) {
+        expect(resultModuleResponseSchema.safeParse(section).success).toBe(
+          true,
+        );
+      }
+    });
   });
 
-  describe("given files that do not fit their schemas", () => {
+  describe("given a project with no name in the quiz's language", () => {
+    it("has a project with no name", () => {
+      expect(
+        toMockedQuiz(
+          {
+            ...quizBundle,
+            project: { ...quizBundle.project, name: { en: "Test" } },
+          },
+          LEGACY_IDS.survey,
+        ).project.name,
+      ).toBeNull();
+    });
+  });
+
+  describe("given a bundle that does not fit its schema", () => {
     it("throws", () => {
       expect(() =>
-        toMockedQuiz({
-          quiz: { ...legacyQuiz, id: "1" },
-          effects: legacyEffects,
-        }),
+        toMockedQuiz({ ...quizBundle, project: null }, LEGACY_IDS.survey),
       ).toThrow();
       expect(() =>
-        toMockedQuiz({ quiz: legacyQuiz, effects: { parties: [] } }),
-      ).toThrow();
-    });
-
-    it("throws for a quiz that is not written in Polish", () => {
-      expect(() =>
-        toMockedQuiz({
-          quiz: { ...legacyQuiz, supportedLanguages: ["ENGLISH"] },
-          effects: legacyEffects,
-        }),
+        toMockedQuiz(
+          { ...quizBundle, survey: { ...quizBundle.survey, id: "1" } },
+          LEGACY_IDS.survey,
+        ),
       ).toThrow();
     });
   });
