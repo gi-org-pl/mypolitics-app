@@ -19,7 +19,7 @@ const valueOf = (config: readonly ConfigPair[], key: string) => {
 
 // The avatar an orientation's keys describe. Every value is checked against
 // its table: an unknown style, preset, symbol, part or colour falls back -
-// the style to 05, the preset to M, the symbol to `fallbackSymbol`, a part
+// the style to 05, the preset to m, the symbol to `fallbackSymbol`, a part
 // or a colour to the preset's - and the rest is read as it is. An optional
 // part stored as "none" is left out.
 export const readAvatarConfig = (
