@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-
+import type { AvatarValue } from "@/types/avatar";
+import { AVATAR_IDENTITIES } from "@/utils/avatar/config/avatarIdentities.fixtures";
 import { getHeaderResult } from "./getHeaderResult";
 
 const orientation = {
@@ -108,6 +109,19 @@ describe("getHeaderResult()", () => {
   describe("given a header set to say that nothing matches", () => {
     it("returns null below a partial match, as with no setting at all", () => {
       expect(getHeaderResult(orientation, 43.67, "no_match")).toBeNull();
+    });
+  });
+
+  describe("given an orientation with an avatar", () => {
+    it("carries the avatar and the colour it is drawn on", () => {
+      const avatar: AvatarValue = {
+        kind: "drawing",
+        config: AVATAR_IDENTITIES[0].config,
+      };
+
+      expect(
+        getHeaderResult({ ...orientation, avatar, color: "#945BA4" }, 90),
+      ).toMatchObject({ avatar, color: "#945BA4" });
     });
   });
 });

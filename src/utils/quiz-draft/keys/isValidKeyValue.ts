@@ -1,3 +1,4 @@
+import { ORIENTATION_PALETTE } from "@/constants/color";
 import type { ConfigValue, QuizDraftKeyDefinition } from "@/types/quiz-draft";
 import { isHttpsAddress } from "@/utils/url/isHttpsAddress";
 
@@ -23,7 +24,11 @@ export const isValidKeyValue = (
       );
     }
     case "color": {
-      return typeof value === "string" && COLOR_PATTERN.test(value);
+      return typeof value === "number"
+        ? Number.isInteger(value) &&
+            value >= 1 &&
+            value <= ORIENTATION_PALETTE.length
+        : typeof value === "string" && COLOR_PATTERN.test(value);
     }
     case "url": {
       return typeof value === "string" && isHttpsAddress(value);

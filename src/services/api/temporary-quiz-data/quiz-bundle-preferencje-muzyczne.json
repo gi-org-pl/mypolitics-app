@@ -31,6 +31,7 @@
         },
         "color": "#f44336",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634660893-boomeryzm.png",
+        "avatar": "1;1;1:1f4fb",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -45,6 +46,7 @@
         },
         "color": "#2196f3",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634671648-zoomeryzm.png",
+        "avatar": "1;1;1:1f4f1",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -59,6 +61,7 @@
         },
         "color": "#e91e63",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634681215-patriotyzm.png",
+        "avatar": "1;1;1:1f1f5-1f1f1",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -73,6 +76,7 @@
         },
         "color": "#673ab7",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634689338-internacjonalizm.png",
+        "avatar": "1;1;1:1f30d",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -87,6 +91,7 @@
         },
         "color": "#ff9800",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634699622-radi%25C3%25B3wkowizm.png",
+        "avatar": "1;1;1:1f4fb",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -101,6 +106,7 @@
         },
         "color": "#4caf50",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634708476-koneseryzm.png",
+        "avatar": "1;1;1:1f3bc",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -115,6 +121,7 @@
         },
         "color": "#795548",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634716700-klasycyzm.png",
+        "avatar": "1;1;1:1f3bb",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -129,6 +136,7 @@
         },
         "color": "#009688",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634725801-nowomuzycyzm.png",
+        "avatar": "1;1;1:1f3a7",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -143,6 +151,7 @@
         },
         "color": "#ff5722",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634734894-umcyumcyzm.png",
+        "avatar": "1;1;1:1f50a",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -157,6 +166,7 @@
         },
         "color": "#8bc34a",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634744359-Chillizm.png",
+        "avatar": "1;1;1:1f30a",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -171,6 +181,7 @@
         },
         "color": "#f44336",
         "logoUrl": null,
+        "avatar": "1;1;1:1faa9",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -185,6 +196,7 @@
         },
         "color": "#00bcd4",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634755427-cz%25C4%2599stos%25C5%2582uchacyzm.png",
+        "avatar": "1;1;1:1f501",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -199,6 +211,7 @@
         },
         "color": "#ffc107",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634763660-rzadkos%25C5%2582uchacyzm.png",
+        "avatar": "1;1;1:23f8-fe0f",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -213,6 +226,7 @@
         },
         "color": "#000000",
         "logoUrl": null,
+        "avatar": "1;1;1:1f918",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -227,6 +241,7 @@
         },
         "color": "#607d8b",
         "logoUrl": null,
+        "avatar": "1;1;1:1f4fc",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -241,6 +256,7 @@
         },
         "color": "#3f51b5",
         "logoUrl": null,
+        "avatar": "1;1;1:1f4bf",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -255,6 +271,7 @@
         },
         "color": "#9c27b0",
         "logoUrl": null,
+        "avatar": "1;1;1:1f3a4",
         "explanation": null,
         "linkedOrientations": []
       }
