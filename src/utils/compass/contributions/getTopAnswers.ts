@@ -18,11 +18,15 @@ export const getTopAnswers = (
     Math.abs(axis === "horizontal" ? step.move.x : step.move.y);
   const ranked = path
     .filter((step) => step.questionNumber > 0 && sizeOf(step) > TOLERANCE)
-    .sort(
-      (first, second) =>
-        sizeOf(second) - sizeOf(first) ||
-        first.questionNumber - second.questionNumber,
-    );
+    .sort((first, second) => {
+      const difference = sizeOf(second) - sizeOf(first);
+
+      // Moves equal but for rounding noise keep the order of the quiz, as
+      // they count as equal for `tiedCount` too.
+      return Math.abs(difference) < TOLERANCE
+        ? first.questionNumber - second.questionNumber
+        : difference;
+    });
   const steps = ranked.slice(0, count);
   const last = steps[steps.length - 1];
   const tiedCount = last
