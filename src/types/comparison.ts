@@ -76,6 +76,25 @@ export const Agreement = {
 
 export type Agreement = (typeof Agreement)[keyof typeof Agreement];
 
+// Which questions a comparison lists by how far the answers are apart. An
+// enum, like ComparisonMode.
+export const DifferenceFilter = {
+  Difference: "difference", // the answers differ
+  Agreement: "agreement", // the same answer
+  All: "all", // every question, also those that cannot be compared
+} as const;
+
+export type DifferenceFilter =
+  (typeof DifferenceFilter)[keyof typeof DifferenceFilter];
+
+// How a group stands on one question: how far apart its answers are at most,
+// and whether all of them chose the same answer. Absent spread = fewer than
+// two of them answered, so there is nothing to compare.
+export interface GroupSplit {
+  spread?: number;
+  isUnanimous: boolean;
+}
+
 // A question of the quiz with what each side answers it, and how they stand.
 export interface ComparedQuestion {
   question: SurveyQuestion;
