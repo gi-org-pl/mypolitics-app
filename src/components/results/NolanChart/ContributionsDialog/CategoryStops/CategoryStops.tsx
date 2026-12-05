@@ -3,10 +3,7 @@ import { useLingui } from "@lingui/react/macro";
 import type { ResolvedCategoryArrow } from "@/types/results";
 
 import { useArrowMoves } from "../utils/useArrowMoves";
-
-interface CategoryStopsProps {
-  arrows: ResolvedCategoryArrow[];
-}
+import type { CategoryStopsProps } from "./CategoryStops.types";
 
 // One line per category that moved the position: its number and colour as
 // on the map, its name, and a sentence of which questions moved the taker
