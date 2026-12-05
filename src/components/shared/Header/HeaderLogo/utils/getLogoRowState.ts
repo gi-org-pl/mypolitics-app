@@ -2,17 +2,18 @@ import { easeInOutCubic } from "@/utils/motion/easeInOutCubic";
 
 import {
   LOGO_BEATS,
+  LOGO_FAMILY_QUIZ_SHARE,
   LOGO_ROW_DELAY_MS,
   LOGO_ROWS,
 } from "../HeaderLogo.constants";
 import type { LogoRowState } from "../HeaderLogo.types";
 
-// Where the gap of a bar is, and which colours its pieces have, a given time
-// after the animation started. Each bar plays the beats a row delay after the
-// bar above it. Within a beat the gap eases from where the beat before left
-// it to the beat's place, and the colours change once, halfway - so a piece
-// always has one of its two colours and never a blend of them. Before the
-// start and after the end the bar is as it is at rest.
+// Where the gap of a bar is, and how far its colours are from the blue
+// family to the quiz family, a given time after the animation started. Each
+// bar plays the beats a row delay after the bar above it. Within a beat the
+// gap and the colours ease together from where the beat before left them to
+// the beat's place and family, so a colour changes as smoothly as the gap
+// moves. Before the start and after the end the bar is as it is at rest.
 export const getLogoRowState = (
   rowIndex: number,
   elapsedMs: number,
@@ -25,16 +26,15 @@ export const getLogoRowState = (
       if (rowElapsedMs < beat.startMs) return state;
 
       const share = (rowElapsedMs - beat.startMs) / beat.durationMs;
-      const to = beat.gapByRow[rowIndex];
+      const eased = easeInOutCubic(share);
+      const ease = (from: number, to: number) =>
+        share >= 1 ? to : from + (to - from) * eased;
 
       return {
-        gapStart:
-          share >= 1
-            ? to
-            : state.gapStart + (to - state.gapStart) * easeInOutCubic(share),
-        family: share >= 0.5 ? beat.family : state.family,
+        gapStart: ease(state.gapStart, beat.gapByRow[rowIndex]),
+        quizShare: ease(state.quizShare, LOGO_FAMILY_QUIZ_SHARE[beat.family]),
       };
     },
-    { gapStart: row.gapAtRest, family: "blue" },
+    { gapStart: row.gapAtRest, quizShare: LOGO_FAMILY_QUIZ_SHARE.blue },
   );
 };
