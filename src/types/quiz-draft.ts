@@ -1,0 +1,104 @@
+import type { MessageDescriptor } from "@lingui/core";
+import type { z } from "zod";
+
+import type {
+  answerDraftSchema,
+  answerEffectSchema,
+  assetSchema,
+  axisDraftSchema,
+  categoryDraftSchema,
+  configPairSchema,
+  copySchema,
+  orientationDraftSchema,
+  questionDraftSchema,
+  quizDraftSchema,
+  resultModuleDraftSchema,
+} from "@/services/draft-store/schemas/quizDraft";
+
+export type QuizDraft = z.infer<typeof quizDraftSchema>;
+export type OrientationDraft = z.infer<typeof orientationDraftSchema>;
+export type CategoryDraft = z.infer<typeof categoryDraftSchema>;
+export type QuestionDraft = z.infer<typeof questionDraftSchema>;
+export type AnswerDraft = z.infer<typeof answerDraftSchema>;
+export type AnswerEffect = z.infer<typeof answerEffectSchema>;
+export type AxisDraft = z.infer<typeof axisDraftSchema>;
+export type ResultModuleDraft = z.infer<typeof resultModuleDraftSchema>;
+export type QuizDraftAsset = z.infer<typeof assetSchema>;
+export type ConfigPair = z.infer<typeof configPairSchema>;
+export type ConfigValue = ConfigPair["value"];
+export type Copy = z.infer<typeof copySchema>;
+export type QuizDraftStatus = QuizDraft["status"];
+
+// The entities whose settings and texts are keys. A result module keeps the
+// results configuration's own record and table.
+export type QuizDraftEntity =
+  | "quiz"
+  | "orientation"
+  | "category"
+  | "question"
+  | "answer"
+  | "axis";
+
+export type QuizDraftKeyKind =
+  | "text"
+  | "markdown"
+  | "color"
+  | "url"
+  | "boolean"
+  | "positiveNumber"
+  | "choice"
+  | "assetId";
+
+export interface QuizDraftKeyDefinition {
+  list: "config" | "copies";
+  kind: QuizDraftKeyKind;
+  default?: ConfigValue;
+  options?: readonly string[]; // the values a choice may hold
+  maxLength?: number; // characters, for a text
+}
+
+export type QuizDraftKeyTable = Record<string, QuizDraftKeyDefinition>;
+
+export type QuizDraftKeyTables = Record<QuizDraftEntity, QuizDraftKeyTable>;
+
+export interface OrientationKindDefinition {
+  label: MessageDescriptor;
+  plural: MessageDescriptor;
+  icon: string; // an identifier of the app's icon set
+}
+
+export interface AxisKindDefinition {
+  label: MessageDescriptor;
+  sideLimit?: number; // orientations a side takes; none means any number
+  sideLabels: { start: MessageDescriptor; end: MessageDescriptor };
+  icon: string;
+}
+
+export interface QuestionKindDefinition {
+  label: MessageDescriptor;
+  answerKeys: readonly string[];
+}
+
+export interface AnswerStepDefinition {
+  label: MessageDescriptor; // also the default text of a new answer
+  icon: string;
+  defaultWeight: number;
+}
+
+// What reading a stored or imported document found and did about it.
+export type QuizDraftNoticeCode =
+  | "reference-dropped" // an id that the draft does not have
+  | "effect-dropped" // a weight of zero or below, or not a number
+  | "positions-renumbered"
+  | "unknown-key"; // kept as it is, for a newer app
+
+export interface QuizDraftNotice {
+  code: QuizDraftNoticeCode;
+  path: string; // where, e.g. "questions.2.answers.0.effects.1"
+}
+
+export type QuizDraftReadError = "not-a-draft" | "duplicate-id" | "version";
+
+export type QuizDraftReadResult =
+  | { ok: true; draft: QuizDraft; notices: QuizDraftNotice[] }
+  | { ok: false; error: QuizDraftReadError; version?: number };
