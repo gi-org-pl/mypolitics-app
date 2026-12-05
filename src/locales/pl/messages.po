@@ -1134,6 +1134,10 @@ msgstr "Zobacz wyniki"
 msgid "Zweryfikowany"
 msgstr "Zweryfikowany"
 
+#: src/components/editor/AxisTypeSelect/AxisTypeSelect.tsx
+msgid "Typ osi"
+msgstr "Typ osi"
+
 #: src/components/survey/SurveyCheckpointAxisCloseness/utils/useAxisClosenessDescription.ts
 msgid "„{start}” i „{end}”: wyższy wynik po stronie „{leading}”"
 msgstr "„{start}” i „{end}”: wyższy wynik po stronie „{leading}”"
