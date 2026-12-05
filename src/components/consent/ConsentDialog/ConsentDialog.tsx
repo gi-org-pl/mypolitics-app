@@ -21,7 +21,10 @@ export const ConsentDialog = () => {
   const titleId = useId();
   const isAsking =
     state.status === "undecided" &&
-    !CONSENT_QUESTION_FREE_PATHS.includes(pathname);
+    !CONSENT_QUESTION_FREE_PATHS.includes(
+      // As the router matched it: without trailing slashes, in any case.
+      pathname.replace(/\/+$/, "").toLowerCase(),
+    );
 
   if (!isAsking && !isSettingsOpen) return null;
 

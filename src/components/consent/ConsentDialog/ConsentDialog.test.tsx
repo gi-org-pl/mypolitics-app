@@ -63,6 +63,9 @@ describe("<ConsentDialog />", () => {
       "/privacy",
       "/terms",
       "/gdpr",
+      "/privacy/",
+      "/Privacy",
+      "/TERMS/",
     ])("lets them read %s without asking", (path) => {
       const { container } = renderWithConsent(
         <ConsentDialog />,
