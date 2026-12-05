@@ -2,10 +2,10 @@
 # Migrated from the "documents" entry of the legacy CMS
 # (gql.mypolitics.pl, last changed there on 2023-09-17) word for word,
 # except the address of the foundation (owner, 2026-12-05).
-# effectiveFrom is set when this version is published in the new app.
-title: Jak przetwarzamy dane?
-description: Jak myPolitics przetwarza dane osobowe: cele przetwarzania, rodzaje danych, ich ochrona, prawa użytkownika i pliki cookies.
+title: Polityka prywatności
+description: Polityka prywatności myPolitics: jakie dane zbieramy, w jakim celu, jak je chronimy, jakie masz prawa i jakich plików cookies używamy.
 version: "1.0"
+effectiveFrom: 2026-12-05
 lastUpdated: 2026-12-05
 history: 1.0 | 2026-12-05 | Treść przeniesiona z poprzedniej wersji serwisu; zaktualizowano adres Fundacji.
 ---
@@ -79,7 +79,7 @@ Specjalne kategorie danych to dane podlegające specjalnym zasadom przetwarzania
 - informacje o przekonaniach religijnych lub światopoglądowych
 - dane dotyczące zdrowia, seksualności lub orientacji seksualnej
 
-Informacje tego typu są przetwarzane u nas na standardowych zasadach, jednak prawo wymaga od nas pobrania od zarejestrowanego użytkownika osobnej zgody. Przekazane dane bez zakładania konta i założonym kontem w ramach *myPolitics* są anonimowe i przetwarzane wyłącznie w celach statycznych, bez możliwości przypisania źródła do konkretnego użytkownika. W niektórych sytuacjach, wyrażenie zgody do przetwarzania danych jest niezbędne do prawidłowego świadczenia usługi — co do zasady, brak akceptacji na przetwarzanie danych w ramach konkretnej kategorii skutkuje niemożnością świadczenia usługi. Oprócz tego użytkownik może wypowiedzieć zgodę w każdym momencie, również po przekazaniu danych konkretnej kategorii — spowoduje to zaniechanie przetwarzania informacji i zachowanie praw do zarządzania nimi, m.in. wglądu, a w przypadku żądania usunięcia informacji, skasowanie informacji szczegółowych i pozostawienie wyłącznie danych statystycznych na cele działalności organizacji. Równocześnie, nie planujemy podejmowania decyzji mających prawny lub inny istotny skutek dla użytkownika w sposób wyłącznie automatyczny: każda udzielona zgoda musi zostać wyrażona w jasny sposób.
+Informacje tego typu są przetwarzane u nas na standardowych zasadach, jednak prawo wymaga od nas pobrania od zarejestrowanego użytkownika osobnej zgody. Przekazane dane bez zakładania konta i z założonym kontem w ramach *myPolitics* są anonimowe i przetwarzane wyłącznie w celach statycznych, bez możliwości przypisania źródła do konkretnego użytkownika. W niektórych sytuacjach, wyrażenie zgody do przetwarzania danych jest niezbędne do prawidłowego świadczenia usługi — co do zasady, brak akceptacji na przetwarzanie danych w ramach konkretnej kategorii skutkuje niemożnością świadczenia usługi. Oprócz tego użytkownik może wypowiedzieć zgodę w każdym momencie, również po przekazaniu danych konkretnej kategorii — spowoduje to zaniechanie przetwarzania informacji i zachowanie praw do zarządzania nimi, m.in. wglądu, a w przypadku żądania usunięcia informacji, skasowanie informacji szczegółowych i pozostawienie wyłącznie danych statystycznych na cele działalności organizacji. Równocześnie, nie planujemy podejmowania decyzji mających prawny lub inny istotny skutek dla użytkownika w sposób wyłącznie automatyczny: każda udzielona zgoda musi zostać wyrażona w jasny sposób.
 
 Wyrażenie zgody na przetwarzanie specjalnych kategorii danych osobowych jest możliwe przez osoby, które przekroczyły granicę 16-stego roku życia. Co do zasady, umowę o świadczenie poszczególnej usługi i przetwarzanie informacji może zawrzeć osoba, która przekroczyła granicę 13-stego roku życia, jednak ze względu na społeczną odpowiedzialność, *myPolitics* nie będzie przetwarzało danych osób poniżej 16-stego roku życia. W dalszym stopniu istnieje możliwość świadczenia przez *myPolitics* usługi w sposób anonimowy, jednak zgodnie z powyższym brzmieniem tekstu, informacje zostaną pozostawione wyłącznie na cele statyczne działalności organizacji.
 
