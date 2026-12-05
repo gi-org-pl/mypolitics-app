@@ -50,4 +50,18 @@ export const TEMPORARY_MOCKED_QUIZZES: Record<string, MockedQuizSource> = {
     load: async () =>
       (await import("./quiz-bundle-kraje-starozytne.json")).default,
   },
+  "preferencje-muzyczne": {
+    legacySurveyId: "606b01d09e9c38000617c2d2",
+    load: async () =>
+      (await import("./quiz-bundle-preferencje-muzyczne.json")).default,
+  },
+  "test-meskosci": {
+    legacySurveyId: "60683ab99e9c380006f2db00",
+    load: async () =>
+      (await import("./quiz-bundle-test-meskosci.json")).default,
+  },
+  filozoficzny: {
+    legacySurveyId: "606cc9a79e9c38000636dd8e",
+    load: async () => (await import("./quiz-bundle-filozoficzny.json")).default,
+  },
 };

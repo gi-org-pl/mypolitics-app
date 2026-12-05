@@ -1,9 +1,10 @@
-// The two quizzes the app keeps a list of result modules for: the identifier
-// of the survey, and the identifiers of every orientation and every axis it
-// has, as sent by GET https://api.mypolitics.pl/api/v1/survey/{surveyId}?lang=pl
-// on 2026-10-13, in the order of the API. Cut from the replies by a script:
-// the identifiers only, nothing else of a quiz.
-export const IDENTITY_SURVEY_ID = "60beb898-a4e4-4160-88c4-07a9931ab499";
+// The two live quizzes the app keeps a list of result modules for: the
+// identifiers of every orientation and every axis of their latest surveys
+// (identity `60beb898-a4e4-4160-88c4-07a9931ab499`, presidential below), as
+// sent by GET https://api.mypolitics.pl/api/v1/survey/{surveyId}?lang=pl on
+// 2026-10-13, in the order of the API, and compared with the API again on
+// 2026-12-05: unchanged. Cut from the replies by a script: the identifiers
+// only, nothing else of a quiz.
 export const PRESIDENTIAL_SURVEY_ID = "270f6c12-6551-4661-bfcf-52635a703928";
 
 // The slugs the lists are kept by, and the projects of the two quizzes.
@@ -142,10 +143,11 @@ export const LIVE_QUIZ_IDS: Record<
   },
 };
 
-// The quizzes the mock serves (`TEMPORARY_MOCKED_QUIZZES`), the four electoral
-// and the four worldview ones: the identifiers of every orientation and every
-// axis of each, cut from its upload bundle (`quiz-bundle-<slug>.json`), in
-// its order. A test keeps them equal to the bundles.
+// The quizzes the mock serves (`TEMPORARY_MOCKED_QUIZZES`), the four electoral,
+// the four worldview and the three social ones: the identifiers of every
+// orientation and every axis of each, cut from its upload bundle
+// (`quiz-bundle-<slug>.json`), in its order. A test keeps them equal to the
+// bundles.
 export const MOCKED_QUIZ_IDS: Record<
   string,
   { orientationIds: string[]; axisIds: string[] }
@@ -598,6 +600,93 @@ export const MOCKED_QUIZ_IDS: Record<
       "61b3dcb6-a18e-4db0-8007-035a0b000000",
       "61b3dcb6-a18e-4db0-8007-035a0c000000",
       "61b3dcb6-a18e-4db0-8007-035a0d000000",
+    ],
+  },
+  "preferencje-muzyczne": {
+    orientationIds: [
+      "606b0201-9e9c-4380-8006-17c532000000",
+      "606b0235-9e9c-4380-8006-17c6fc000000",
+      "606b025d-9e9c-4380-8006-17c92a000000",
+      "606b026a-9e9c-4380-8006-17c96b000000",
+      "606b02b6-9e9c-4380-8006-17cf0e000000",
+      "606b02d4-9e9c-4380-8006-17d0e9000000",
+      "606b0305-9e9c-4380-8006-17d28a000000",
+      "606b0319-9e9c-4380-8006-17d35c000000",
+      "606b034b-9e9c-4380-8006-17d433000000",
+      "606b0385-9e9c-4380-8006-17d77c000000",
+      "606b03d2-9e9c-4380-8006-17d9cb000000",
+      "606b0406-9e9c-4380-8006-17dae2000000",
+      "606b041d-9e9c-4380-8006-17dbf2000000",
+      "606b0447-9e9c-4380-8006-17ddc8000000",
+      "606b0485-9e9c-4380-8006-17e183000000",
+      "606b0494-9e9c-4380-8006-17e437000000",
+      "606b1adc-9e9c-4380-8006-192c14000000",
+    ],
+    axisIds: [
+      "606b25e1-9e9c-4380-8006-19ffe3000000",
+      "606b25e1-9e9c-4380-8006-19ffe4000000",
+      "606b25e1-9e9c-4380-8006-19ffe5000000",
+      "606b25e1-9e9c-4380-8006-19ffe6000000",
+      "606b25e1-9e9c-4380-8006-19ffe7000000",
+      "606b25e1-9e9c-4380-8006-19ffe8000000",
+    ],
+  },
+  "test-meskosci": {
+    orientationIds: [
+      "60684bfd-9e9c-4380-8006-f3e048000000",
+      "60684c8a-9e9c-4380-8006-f3e787000000",
+      "60684e43-9e9c-4380-8006-f402db000000",
+      "60684ea4-9e9c-4380-8006-f408af000000",
+      "606851c6-9e9c-4380-8006-f447a8000000",
+      "606856e1-9e9c-4380-8006-f49aa8000000",
+      "606859ac-9e9c-4380-8006-f4d946000000",
+      "606a1523-9e9c-4380-8006-0bd86a000000",
+      "606a157f-9e9c-4380-8006-0bdddb000000",
+      "606a2157-9e9c-4380-8006-0cf5af000000",
+      "606a220b-9e9c-4380-8006-0d0f58000000",
+      "606a424c-9e9c-4380-8006-109437000000",
+      "606b6e41-9e9c-4380-8006-1f1665000000",
+      "606b6ecc-9e9c-4380-8006-1f2275000000",
+      "606b6f7a-9e9c-4380-8006-1f2dd7000000",
+      "606b5638-9e9c-4380-8006-1cd6f1000000",
+      "606b58e8-9e9c-4380-8006-1d15e7000000",
+      "606b5f22-9e9c-4380-8006-1da349000000",
+      "606b5f2c-9e9c-4380-8006-1da3db000000",
+      "606b65c2-9e9c-4380-8006-1e2720000000",
+      "606b682a-9e9c-4380-8006-1e61eb000000",
+    ],
+    axisIds: [
+      "606b9997-9e9c-4380-8006-22db92000000",
+      "606b9997-9e9c-4380-8006-22db93000000",
+      "606b9997-9e9c-4380-8006-22db94000000",
+      "606b9997-9e9c-4380-8006-22db95000000",
+    ],
+  },
+  filozoficzny: {
+    orientationIds: [
+      "606cca5d-9e9c-4380-8006-36fb7f000000",
+      "606ccaea-9e9c-4380-8006-370a32000000",
+      "606ccb8f-9e9c-4380-8006-371d6d000000",
+      "606ccc18-9e9c-4380-8006-37312a000000",
+      "606ccc7f-9e9c-4380-8006-374539000000",
+      "606ccd1e-9e9c-4380-8006-376f0d000000",
+      "606ccd96-9e9c-4380-8006-3786f5000000",
+      "606cd6fa-9e9c-4380-8006-38f0fb000000",
+      "606cd728-9e9c-4380-8006-38f7df000000",
+      "606cd744-9e9c-4380-8006-38fccc000000",
+      "606cd768-9e9c-4380-8006-390128000000",
+      "606cd7a5-9e9c-4380-8006-390961000000",
+      "606cd7c2-9e9c-4380-8006-390d2e000000",
+      "606cd7da-9e9c-4380-8006-3910f6000000",
+    ],
+    axisIds: [
+      "61f0591e-19f2-4a10-8008-161755000000",
+      "61f0591e-19f2-4a10-8008-161756000000",
+      "61f0591e-19f2-4a10-8008-161757000000",
+      "61f0591e-19f2-4a10-8008-161758000000",
+      "61f0591e-19f2-4a10-8008-161759000000",
+      "61f0591e-19f2-4a10-8008-16175a000000",
+      "61f0591e-19f2-4a10-8008-16175b000000",
     ],
   },
 };

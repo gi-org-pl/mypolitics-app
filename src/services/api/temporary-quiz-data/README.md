@@ -21,6 +21,7 @@ API (`api.mypolitics.pl`). It is not part of the app's code: once the API serves
 | `prezydencki2025` (Prezydencki 2025) | yes, without result sections | its list |
 | `wyborczy-2023`, `warszawski-radar-wyborczy`, `eurowyborczy-2024`, `polityka-usa` | no | its list, its bundle (made from the list and the legacy data) and its legacy data |
 | `2137values`, `600-pytan`, `polskie-lata-90`, `kraje-starozytne` | no | the same |
+| `preferencje-muzyczne`, `test-meskosci`, `filozoficzny` | no | the same |
 
 `legacy-600-pytan.json` and `quiz-bundle-600-pytan.json` (625 questions, 209 orientations) are larger than the 1 MiB
 Biome formats, so `yarn lint:fix` leaves them as the generator writes them (`JSON.stringify` with two spaces); the test

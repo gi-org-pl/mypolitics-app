@@ -22,6 +22,9 @@ export const MOCKED_QUIZ_PROJECT_IDS: Record<string, string> = {
   "600-pytan": "604cdf35-6ab3-48a0-8007-55286e000001",
   "polskie-lata-90": "604d27cc-4e81-4ee0-8006-4fc505000001",
   "kraje-starozytne": "606d83eb-9e9c-4380-8006-447f27000001",
+  "preferencje-muzyczne": "606b01d0-9e9c-4380-8006-17c2d2000001",
+  "test-meskosci": "60683ab9-9e9c-4380-8006-f2db00000001",
+  filozoficzny: "606cc9a7-9e9c-4380-8006-36dd8e000001",
 };
 
 // The API has no slugs, so the map is kept by hand: one entry per quiz that
