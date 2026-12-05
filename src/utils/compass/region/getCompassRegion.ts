@@ -34,9 +34,11 @@ export const getCompassRegion = (
 
   if (!contributions) return null;
 
-  const polygon = getRegionPolygon(getRegionDraws(contributions, seed));
+  const region = smoothRegion(
+    getRegionPolygon(getRegionDraws(contributions, seed)),
+  );
 
-  if (getPolygonArea(polygon) < COMPASS_HALO_AREA) return null;
-
-  return smoothRegion(polygon);
+  // The halo is compared with the region that is drawn, after smoothing,
+  // which can make a polygon just above the halo's area smaller than it.
+  return getPolygonArea(region) < COMPASS_HALO_AREA ? null : region;
 };
