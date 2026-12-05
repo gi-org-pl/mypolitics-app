@@ -52,12 +52,14 @@ const allowRequest = (route: Route) =>
   route.fulfill({ status: 204, headers: CORS_HEADERS });
 
 // Stands in for the result sections of a quiz, which the app asks for beside
-// the quiz: the list it is handed, in every language. Registered after the
-// route of the quiz, so that it is asked first.
+// the quiz: the list it is handed, in every language, or no reply at all when
+// they are not reachable. Registered after the route of the quiz, so that it
+// is asked first.
 export const mockResultSections = async (
   page: Page,
   sections: unknown,
   requests: string[],
+  isReachable = true,
 ): Promise<void> => {
   await page.route(SECTIONS_ADDRESS, (route) => {
     const request = route.request();
@@ -67,7 +69,9 @@ export const mockResultSections = async (
 
     requests.push(request.url());
 
-    return route.fulfill({ json: sections, headers: CORS_HEADERS });
+    return isReachable
+      ? route.fulfill({ json: sections, headers: CORS_HEADERS })
+      : route.abort();
   });
 };
 

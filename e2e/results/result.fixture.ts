@@ -261,6 +261,25 @@ export const resultSectionsFixture = [
   },
 ];
 
+// A module only the result sections hold - the app keeps no list of its own
+// for the quiz - with a title of its own: the identities of the quiz again,
+// in the second column.
+export const API_ONLY_MODULE_TITLE = "Tożsamości z API";
+
+export const resultSectionsWithApiOnlyModuleFixture = [
+  ...resultSectionsFixture,
+  {
+    id: "result-api-identities",
+    type: "horizontal_bar",
+    position: 4,
+    column: "end",
+    orientationIds: [IDS.green, IDS.conservative, IDS.centrist],
+    axisIds: [],
+    config: [],
+    copies: [{ key: "title", value: API_ONLY_MODULE_TITLE }],
+  },
+];
+
 const toScore = (id: string, points: number) => ({
   id,
   points,
