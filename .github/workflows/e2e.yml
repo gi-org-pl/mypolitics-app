@@ -1,9 +1,14 @@
 name: e2e
 
-# The end-to-end suite does not run on pull requests: authors run it locally
-# (AGENTS.md 4.6). Here it runs once a day on the default branch, in all three
-# browsers, and can be started by hand on any branch from the Actions tab.
+# The end-to-end suite does not run on every pull request (AGENTS.md 4.6).
+# Here it runs once a day on the default branch, in all three browsers; on a
+# pull request that carries the `e2e` label, when the label is added and on
+# every push while it is on, as a check of the pull request; and by hand on
+# any branch from the Actions tab. It runs on GitHub-hosted runners, so a
+# pull request from a fork may use the label too.
 on:
+  pull_request:
+    types: [labeled, synchronize]
   schedule:
     # 02:17 UTC every day. Not on the hour: GitHub delays runs queued then.
     - cron: "17 2 * * *"
@@ -18,14 +23,26 @@ permissions:
   contents: read
 
 # A group per trigger: a run started by hand never cancels the scheduled one,
-# nor the other way round. A newer run of the same kind replaces the older.
+# nor the other way round. A newer run of the same kind replaces the older. A
+# pull request event this workflow does nothing for (another label, a push
+# without the label) gets a group of its own, so it never cancels a run.
 concurrency:
-  group: e2e-${{ github.event_name }}-${{ github.ref }}
+  group: >-
+    e2e-${{ github.event_name }}-${{ github.ref }}-${{
+      (github.event_name != 'pull_request' ||
+        (contains(github.event.pull_request.labels.*.name, 'e2e') &&
+          (github.event.action != 'labeled' || github.event.label.name == 'e2e')))
+      && 'run' || github.run_id }}
   cancel-in-progress: true
 
 jobs:
   changes:
     name: Check for new commits
+    # On a pull request, only the `e2e` label starts the suite.
+    if: >-
+      github.event_name != 'pull_request' ||
+      (contains(github.event.pull_request.labels.*.name, 'e2e') &&
+        (github.event.action != 'labeled' || github.event.label.name == 'e2e'))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
