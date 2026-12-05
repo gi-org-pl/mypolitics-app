@@ -465,4 +465,30 @@ describe("<SurveyCheckpoint />", () => {
       expect(stops.every((stop) => stop.tabIndex === 0)).toBe(true);
     });
   });
+
+  describe("when the right arrow is pressed", () => {
+    it('presses "Dalej"', () => {
+      const { onContinue } = renderCard();
+
+      expect(getButton(CONTINUE)).toHaveAttribute(
+        "aria-keyshortcuts",
+        "ArrowRight",
+      );
+
+      fireEvent.keyDown(window, { key: "ArrowRight", code: "ArrowRight" });
+
+      expect(onContinue).toHaveBeenCalledTimes(1);
+    });
+
+    it('does nothing while "Dalej" is not there', () => {
+      const { onContinue } = renderCard({
+        options: OPTIONS,
+        isContinueAvailable: false,
+      });
+
+      fireEvent.keyDown(window, { key: "ArrowRight", code: "ArrowRight" });
+
+      expect(onContinue).not.toHaveBeenCalled();
+    });
+  });
 });
