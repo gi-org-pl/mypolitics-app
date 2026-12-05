@@ -39,7 +39,7 @@ export const SurveyCheckpointOptionsRow = ({
       {toSingleLine(orientation.name)}
     </span>
     {isShortcutShown && shortcut !== undefined && (
-      <SurveyAnswerShortcut digit={shortcut} />
+      <SurveyAnswerShortcut label={shortcut} />
     )}
   </button>
 );

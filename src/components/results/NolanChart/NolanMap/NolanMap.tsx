@@ -1,4 +1,5 @@
 import { CompassMap } from "@/components/shared/CompassMap/CompassMap";
+import type { CompassMapPoint } from "@/components/shared/CompassMap/CompassMap.types";
 import type { Orientation } from "@/types/orientation";
 import type { NolanPosition } from "@/types/results";
 
@@ -11,6 +12,7 @@ interface NolanMapProps {
   verticalName: string;
   quadrants?: Partial<NolanQuadrants>;
   position: NolanPosition | null;
+  region?: CompassMapPoint[] | null;
   otherOrientation?: Orientation;
   otherPosition: NolanPosition | null;
 }
@@ -25,6 +27,7 @@ export const NolanMap = ({
   verticalName,
   quadrants,
   position,
+  region,
   otherOrientation,
   otherPosition,
 }: NolanMapProps) => (
@@ -38,6 +41,7 @@ export const NolanMap = ({
         <CompassMap
           quadrants={quadrants}
           position={position}
+          region={region}
           otherOrientation={otherOrientation}
           otherPosition={otherPosition}
         />
