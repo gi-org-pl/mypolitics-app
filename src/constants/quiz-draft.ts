@@ -162,3 +162,25 @@ export const QUIZ_DRAFT_KEYS: QuizDraftKeyTables = {
     groupLead: { list: "config", kind: "boolean", default: false },
   },
 };
+
+// How the types the API sends today become the kinds of the draft.
+export const API_ORIENTATION_KINDS: Record<string, string> = {
+  party: "organisation", // a candidate stays here on import; the author may change it
+  ideology: "idea",
+  identity: "identity",
+  compass: "pole",
+};
+
+export const API_AXIS_KINDS: Record<string, string> = {
+  axis: "regular",
+  compass_x_axis: "compass_x",
+  compass_y_axis: "compass_y",
+};
+
+// The kind of answer the app reads from a scale answer's text, as a step.
+export const ANSWER_KIND_STEPS: Record<string, string> = {
+  "strongly-agree": "agree_strongly",
+  agree: "agree",
+  disagree: "disagree",
+  "strongly-disagree": "disagree_strongly",
+};
