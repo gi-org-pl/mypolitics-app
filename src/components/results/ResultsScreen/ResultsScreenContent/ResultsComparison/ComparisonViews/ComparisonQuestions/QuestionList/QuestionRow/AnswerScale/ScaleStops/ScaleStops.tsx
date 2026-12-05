@@ -5,7 +5,9 @@ import { toSpanStyle } from "./utils/toSpanStyle";
 
 // The four stops of a scale: the icons of the people above the stop of their
 // answer, side by side, then the line with the band over an orientation's
-// answers and the gap in red, then the answer of each stop.
+// answers and the gap in red, then the answer of each stop. On a phone a
+// stop is narrower than its longest word: the answers are set smaller, and
+// a word still too long is hyphenated rather than cut at any letter.
 export const ScaleStops = ({
   drawing: { stops, gap, band },
   people,
@@ -48,7 +50,7 @@ export const ScaleStops = ({
       {stops.map(({ position, answer }) => (
         <span
           key={position}
-          className="min-w-0 text-center text-xs leading-4 wrap-break-word text-gi-light-primary"
+          className="min-w-0 text-center text-[0.625rem] leading-3 wrap-break-word hyphens-auto text-gi-light-primary @md:text-xs @md:leading-4"
         >
           {answer?.text}
         </span>
