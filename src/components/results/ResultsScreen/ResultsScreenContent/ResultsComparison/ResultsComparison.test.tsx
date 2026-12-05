@@ -955,4 +955,54 @@ describe("<ResultsComparison />", () => {
       ).not.toBeNull();
     });
   });
+
+  describe("given a group, when a cell of its matrix is chosen", () => {
+    beforeEach(() => {
+      getResultMock.mockImplementation(async (id) =>
+        id === SECOND_FRIEND_ID
+          ? {
+              status: ResultLoadStatus.Ready,
+              result: moduleSecondFriendResult,
+            }
+          : READY,
+      );
+    });
+
+    const openGroup = async () => {
+      renderComparison();
+      await compareWithFriend();
+      fireEvent.click(screen.getByRole("button", { name: "Dodaj osobę" }));
+      fireEvent.change(
+        within(
+          screen.getByRole("region", { name: "Dodaj znajomego" }),
+        ).getByRole("textbox", { name: FRIEND_FIELD }),
+        { target: { value: SECOND_FRIEND_ID } },
+      );
+      await waitFor(() =>
+        expect(
+          within(queryBar() as HTMLElement).getByText("i 2 osoby"),
+        ).toBeVisible(),
+      );
+    };
+
+    it("opens the comparison of the two friends, nobody being Ty, and goes back to the group", async () => {
+      await openGroup();
+
+      fireEvent.click(
+        screen.getByRole("button", { name: /^Znajomy A i Znajomy B: / }),
+      );
+
+      expect(
+        within(queryBar() as HTMLElement).getByTestId("summary-names"),
+      ).toHaveTextContent("Znajomy A i Znajomy B");
+      expect(screen.queryAllByTestId("pair-matrix-cell")).toHaveLength(0);
+
+      fireEvent.click(screen.getByRole("button", { name: "Wróć do grupy" }));
+
+      expect(
+        within(queryBar() as HTMLElement).getByText("i 2 osoby"),
+      ).toBeVisible();
+      expect(screen.getAllByTestId("pair-matrix-cell")).toHaveLength(3);
+    });
+  });
 });

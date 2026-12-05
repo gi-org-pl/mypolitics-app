@@ -11,7 +11,8 @@ import { toModulesGroup } from "./utils/toModulesGroup";
 import { toPairRows } from "./utils/toPairRows";
 
 // The results view of a comparison with friends: for a group, the matrix of
-// who agrees with whom first; then every module of the taker, laid out as on
+// who agrees with whom first - a cell opens the comparison of its pair -
+// then every module of the taker, laid out as on
 // "Your results", with the result of the first friend laid over it - and on
 // the bars of the axes every friend of a group, each a marker. The
 // header is not part of it: it stays the taker's. A module the result of the
@@ -22,6 +23,7 @@ export const ComparisonResults = ({
   result,
   resolved,
   comparison,
+  onPairOpen,
 }: ComparisonViewProps) => {
   const { t } = useLingui();
   const { friends } = comparison;
@@ -35,6 +37,7 @@ export const ComparisonResults = ({
             ...friends.map(toDrawnPerson),
           ]}
           rows={toPairRows(survey, result.answers, friends)}
+          onPairOpen={onPairOpen}
         />
       )}
       <ResultsColumns

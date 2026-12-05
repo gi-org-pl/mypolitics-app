@@ -120,6 +120,16 @@ export interface ComparingState {
   questionFilter?: DifferenceFilter; // which questions the questions view lists. Absent = all of them
   taker?: DrawnPerson; // who the result of the page is, when it is not the viewer's: a person of a link opened by someone who is not in it. Absent = the viewer, "you"
   missing?: string[]; // the people kept for the comparison whose results could not be read, by name. Absent = none
+  pair?: OpenedPair; // a pair of the group opened from its matrix, shown in place of the group. Absent = the group is shown
+}
+
+// A pair of a group opened from the matrix: the two compared on their own,
+// the first of them in the place of the taker.
+export interface OpenedPair {
+  first: number; // the place of the first of the two in the list of the group, the taker first
+  second: number; // the place of the second, after the first
+  context: ComparisonContext; // the side of the first of the two: their result, laid out
+  comparison: ComparingState; // the two compared, with the first as `taker` when it is not the viewer
 }
 
 // One state at a time: what the tab draws follows from it alone.
@@ -149,6 +159,8 @@ export interface ComparisonActions {
   switchOrientation: (orientationId: string) => void; // the quick switch of a comparison with an orientation
   showQuestions: (filter: DifferenceFilter) => void; // the questions view, with a filter: the footer of a card
   chooseQuestionFilter: (filter: DifferenceFilter) => void;
+  openPair: (first: number, second: number) => void; // a cell of the matrix of a group, by the places of the two in the list, the taker first
+  closePair: () => void; // back from a pair to its group
 }
 
 export interface ResultsComparisonControls extends ComparisonActions {
@@ -177,6 +189,7 @@ export type FriendNamer = (letter?: string) => string;
 // a component that takes exactly this.
 export interface ComparisonViewProps extends ComparisonContext {
   comparison: ComparingState;
+  onPairOpen?: (first: number, second: number) => void; // a cell of the matrix of a group was chosen. Absent = the cells are not controls
   onQuestionFilterChange?: (filter: DifferenceFilter) => void; // the filter of the questions view changed
 }
 

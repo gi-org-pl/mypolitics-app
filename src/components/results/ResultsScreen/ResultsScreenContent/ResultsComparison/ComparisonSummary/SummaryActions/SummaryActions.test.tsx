@@ -51,4 +51,19 @@ describe("<SummaryActions />", () => {
       ).toEqual(["Cofnij porównanie"]);
     });
   });
+
+  describe("given a label of the control that ends it", () => {
+    it("says that label", () => {
+      renderWithI18n(
+        <SummaryActions endLabel="Wróć do grupy" onEnd={vi.fn()} />,
+      );
+
+      expect(
+        screen.getByRole("button", { name: "Wróć do grupy" }),
+      ).toBeVisible();
+      expect(
+        screen.queryByRole("button", { name: "Cofnij porównanie" }),
+      ).not.toBeInTheDocument();
+    });
+  });
 });
