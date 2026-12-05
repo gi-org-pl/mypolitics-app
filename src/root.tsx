@@ -96,7 +96,7 @@ export default function App() {
         <AuthDialogProvider>
           <div className="flex min-h-dvh flex-col">
             <Header routeId={routeId} />
-            <main className="flex flex-1 flex-col">
+            <main className="flex-1 has-[>[data-fills-main]]:flex has-[>[data-fills-main]]:flex-col">
               <Outlet />
             </main>
             <Footer />

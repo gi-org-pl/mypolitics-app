@@ -8,7 +8,10 @@ import { PATHS } from "@/constants/paths";
 
 export const Error404 = () => {
   return (
-    <div className="flex w-full flex-1 flex-col items-center justify-center gap-6 px-4 py-8 text-center text-gi-primary md:flex-row md:gap-8 md:text-left">
+    <div
+      data-fills-main
+      className="flex w-full flex-1 flex-col items-center justify-center gap-6 px-4 py-8 text-center text-gi-primary md:flex-row md:gap-8 md:text-left"
+    >
       <img
         src={bear404}
         alt={t`Ilustracja misia — błąd 404`}
