@@ -1,0 +1,5 @@
+# Runs for a `git merge` that creates a merge commit without conflicts.
+# Merges of catalogues are done by the union driver (.gitattributes), which can leave
+# duplicate or stale entries: extract rebuilds the catalogue, then it is staged.
+yarn i18n:extract
+git add -u src/locales
