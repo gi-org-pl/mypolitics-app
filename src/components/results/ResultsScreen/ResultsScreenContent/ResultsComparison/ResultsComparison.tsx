@@ -8,6 +8,7 @@ import {
   ComparisonStatus,
   type ResultsComparisonProps,
 } from "./ResultsComparison.types";
+import { useEntryFocus } from "./utils/useEntryFocus";
 import { useResultsComparison } from "./utils/useResultsComparison";
 
 // The content of the comparison tab: the result of the taker held up against
@@ -45,6 +46,9 @@ export const ResultsComparison = ({
   } = useResultsComparison({ survey, result, resolved });
   const isComparing = state.status === ComparisonStatus.Comparing;
   const content = useFocusOnChange<HTMLDivElement>(isComparing);
+  const { summaryRef, entryRef } = useEntryFocus(
+    state.status === ComparisonStatus.Comparing && Boolean(state.entry),
+  );
 
   return (
     <div
@@ -54,18 +58,21 @@ export const ResultsComparison = ({
     >
       {state.status === ComparisonStatus.Comparing ? (
         <>
-          <ComparisonSummary
-            mode={state.other.mode}
-            others={people}
-            score={state.score}
-            counts={state.counts}
-            onAdd={canAddFriend ? openFriendEntry : undefined}
-            onRename={state.friends.length > 0 ? renameFriend : undefined}
-            onRemove={state.friends.length > 1 ? removeFriend : undefined}
-            onEnd={end}
-          />
+          <div ref={summaryRef} tabIndex={-1} className="outline-none">
+            <ComparisonSummary
+              mode={state.other.mode}
+              others={people}
+              score={state.score}
+              counts={state.counts}
+              onAdd={canAddFriend ? openFriendEntry : undefined}
+              onRename={state.friends.length > 0 ? renameFriend : undefined}
+              onRemove={state.friends.length > 1 ? removeFriend : undefined}
+              onEnd={end}
+            />
+          </div>
           {state.entry && (
             <FriendEntry
+              ref={entryRef}
               resultId={result.id}
               entry={state.entry}
               onFriendIdChange={enterAnotherFriendId}

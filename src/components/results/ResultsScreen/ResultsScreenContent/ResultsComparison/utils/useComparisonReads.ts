@@ -6,9 +6,9 @@ import {
   type ComparisonReads,
   ComparisonStatus,
 } from "../ResultsComparison.types";
-import { receiveAnotherFriend } from "./receiveAnotherFriend";
-import { receiveFriendResult } from "./receiveFriendResult";
-import { receiveStoredFriends } from "./receiveStoredFriends";
+import { receiveFriendResult } from "./choice/receiveFriendResult";
+import { receiveAnotherFriend } from "./friends/receiveAnotherFriend";
+import { receiveStoredFriends } from "./friends/receiveStoredFriends";
 
 // The reads of results a comparison waits for, each handed to the state when
 // it ends: the first friend, one more friend through the entry, and every

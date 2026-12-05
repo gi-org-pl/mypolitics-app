@@ -1,3 +1,5 @@
+import type { Ref } from "react";
+
 import type { FriendEntry as FriendEntryState } from "../ResultsComparison.types";
 
 export interface FriendEntryProps {
@@ -5,4 +7,5 @@ export interface FriendEntryProps {
   entry: FriendEntryState;
   onFriendIdChange: (text: string) => void;
   onClose: () => void;
+  ref?: Ref<HTMLElement>; // the entry, to put the focus in when it opens
 }
