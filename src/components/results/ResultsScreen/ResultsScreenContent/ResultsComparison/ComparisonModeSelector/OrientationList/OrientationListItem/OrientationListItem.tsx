@@ -1,9 +1,11 @@
 import { useLingui } from "@lingui/react/macro";
 import { useId } from "react";
-
+import chevronDownIcon from "@/assets/icons/chevron-down.svg";
 import { OrientationAvatar } from "@/components/shared/OrientationAvatar/OrientationAvatar";
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
+import { BUTTON_ICON_MASK_CLASS_NAME } from "@/constants/icon";
 import { isCoverageEnough } from "@/utils/comparison/orientation/isCoverageEnough";
+import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 import { toSingleLine } from "@/utils/text/toSingleLine";
 
 import type { OrientationListItemProps } from "./OrientationListItem.types";
@@ -12,7 +14,8 @@ import type { OrientationListItemProps } from "./OrientationListItem.types";
 // on it - its name, and, when known, the agreement a comparison with it would
 // give and, for one that answers less than 80% of the quiz, how many
 // questions it answers. The whole row is the control that picks it. The name
-// is written in full, on as many lines as it takes.
+// is written in full, on as many lines as it takes; a chevron at the end
+// says the row leads on, as the design draws it.
 export const OrientationListItem = ({
   orientation: { id, name, imageUrl, color },
   score,
@@ -59,6 +62,11 @@ export const OrientationListItem = ({
           {score}%
         </span>
       )}
+      <span
+        aria-hidden="true"
+        className={`${BUTTON_ICON_MASK_CLASS_NAME} h-1.5 w-2.5 shrink-0 -rotate-90 mask-contain`}
+        style={getIconMaskStyle(chevronDownIcon)}
+      />
     </button>
   );
 };
