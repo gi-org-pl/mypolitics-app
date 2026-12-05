@@ -48,6 +48,22 @@ export const COMPARISON_LETTERS: readonly string[] = [
 // never escaped in an address and is not part of an identifier.
 export const COMPARISON_LINK_SEPARATOR = ".";
 
+// The most times the markers of a map are pushed apart. Each pass moves every
+// pair that is too close; a few are enough for six markers, and the limit
+// keeps a map too small for all of them from being worked on for ever.
+export const MAP_MARKER_PASSES = 50;
+
+// How close two pixel positions may be and still count as touching: the
+// arithmetic of moving markers leaves rounding errors far below a pixel.
+export const PIXEL_EPSILON = 1e-6;
+
+// The least share of the questions of a quiz an orientation must have answers
+// for to be put on the axes and the compass of a comparison. Below it, an
+// orientation is compared question by question only: an orientation that
+// leaves many questions open (an ideology often does) would land where its
+// few answers happen to put it.
+export const ORIENTATION_COVERAGE_THRESHOLD = 0.8;
+
 // The lowest score of each step of the matrix of pairs, from the clear
 // agreement down. A score is on the first step whose floor it reaches.
 export const AGREEMENT_LEVEL_FLOORS: ReadonlyArray<

@@ -1,9 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
-
+import { ModuleFootControl } from "@/components/shared/ModuleFootControl/ModuleFootControl";
 import type { RankedComparison } from "@/types/results";
-
 import type { RankedEntry } from "../../RankedRow/RankedRow.types";
-import { HorizontalBarChartControl } from "../HorizontalBarChartControl/HorizontalBarChartControl";
 import { HorizontalBarChartRows } from "../HorizontalBarChartRows/HorizontalBarChartRows";
 import { useFoldedRanking } from "./utils/useFoldedRanking";
 
@@ -31,7 +29,7 @@ export const HorizontalBarChartFlatList = ({
       </ol>
       {hasFold && (
         <div className="-mx-4 -mb-4 flex">
-          <HorizontalBarChartControl
+          <ModuleFootControl
             label={isFolded ? t`Pokaż wszystkie` : t`Pokaż mniej`}
             isExpanded={!isFolded}
             isQuiet={isFolded}

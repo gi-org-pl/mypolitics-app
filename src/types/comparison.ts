@@ -2,6 +2,45 @@ import type { Orientation } from "@/types/orientation";
 import type { QuizResult } from "@/types/results";
 import type { SurveyPossibleAnswer, SurveyQuestion } from "@/types/survey";
 
+// A point on a drawing, in pixels from its top left corner.
+export interface PixelPoint {
+  x: number;
+  y: number;
+}
+
+// A rectangle on a drawing, in pixels from its top left corner.
+export interface PixelBox {
+  left: number;
+  top: number;
+  right: number;
+  bottom: number;
+}
+
+// How the markers of a comparison are spread along an axis: each one is a
+// circle of `size`, with at least `gap` between two of them, and its centre
+// stays between `min` and `max` (pixels along the track).
+export interface AxisMarkerOptions {
+  size: number;
+  gap: number;
+  min: number;
+  max: number;
+}
+
+// Markers of an axis drawn next to each other, `step` apart, because their
+// true positions are too close.
+export interface MarkerRun {
+  indexes: number[]; // the markers of the run, from left to right
+  values: number[]; // their true positions, in the same order
+  start: number; // where the first of them is drawn
+}
+
+// How the markers of a comparison are spread on a map (the compass): no two
+// centres closer than `minDistance`, every centre inside `bounds` when given.
+export interface MapMarkerOptions {
+  minDistance: number;
+  bounds?: PixelBox;
+}
+
 // What kind the other side of a comparison is. An enum, written as a constant
 // with a type of the same name - see ApiFailureKind in types/api.ts.
 export const ComparisonMode = {
@@ -46,6 +85,15 @@ export interface OrientationSide {
 // The other side of a comparison. There is one at a time.
 export type OtherSide = FriendSide | OrientationSide;
 
+// How much of a quiz an orientation has answers for: the questions where at
+// least one possible answer lists it, of all the questions of the quiz, and
+// that as a share, 0-1. A quiz with no questions has a share of 0.
+export interface OrientationCoverage {
+  answered: number;
+  total: number;
+  share: number;
+}
+
 // How the two sides stand on one question. An enum, like ComparisonMode.
 export const Agreement = {
   Agree: "agree",
@@ -80,6 +128,13 @@ export interface ComparedQuestion {
   answer?: SurveyPossibleAnswer; // the taker's. Absent = the taker did not answer
   otherAnswers: SurveyPossibleAnswer[]; // the other side's: the one a friend chose, or every one that lists the orientation
   agreement: Agreement;
+}
+
+// What a result screen offers to the marks of its bars: whether an
+// orientation can be compared with, and the way to start that comparison.
+export interface OrientationComparison {
+  canCompare: (orientationId: string) => boolean;
+  compare: (orientationId: string) => void; // shows the comparison tab, comparing with that orientation
 }
 
 // The agreement of two people of a comparison. People are named by their
