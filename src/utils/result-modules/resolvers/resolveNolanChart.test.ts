@@ -193,4 +193,62 @@ describe("resolveNolanChart()", () => {
       ).toBeUndefined();
     });
   });
+
+  describe("given a result with answers", () => {
+    it("adds how the answers built the position, on the record's own axes", () => {
+      const resolved = resolve({ axisIds: ["compass-x", "compass-y"] });
+
+      expect(resolved?.contributions).toBeDefined();
+      expect(Array.isArray(resolved?.contributions?.arrows)).toBe(true);
+    });
+  });
+
+  // q1 and q2 both score the horizontal axis, from two categories: the first
+  // answer of q1 goes left, the second answer of q2 goes right. A prioritised
+  // economy counts twice.
+  describe("given a result whose taker prioritised a category", () => {
+    const survey = {
+      ...moduleQuiz,
+      categories: moduleQuiz.categories.map((category) =>
+        category.id === "economy" ? { ...category, weight: 2 } : category,
+      ),
+      questions: moduleQuiz.questions.map((question) =>
+        question.id === "q2"
+          ? { ...question, categoryId: "society" }
+          : question,
+      ),
+    };
+    const answers = [
+      { questionId: "q1", answerId: "q1-a1" },
+      { questionId: "q2", answerId: "q2-a2" },
+    ];
+    const resolveWith = (prioritizedCategoryIds?: string[]) =>
+      resolve(
+        { axisIds: ["compass-x", "compass-y"] },
+        { survey, result: { scores: {}, answers, prioritizedCategoryIds } },
+      )?.contributions?.position;
+
+    it("weighs the questions of that category in how the position was built", () => {
+      const plain = resolveWith();
+      const weighed = resolveWith(["economy"]);
+
+      expect(plain).toBeDefined();
+      expect(weighed?.x).toBeLessThan(plain?.x ?? 0);
+    });
+  });
+
+  describe("given a result without answers", () => {
+    it("adds nothing about how the position was built", () => {
+      const resolved = resolve(
+        { axisIds: ["compass-x", "compass-y"] },
+        {
+          ...moduleQuizContext,
+          result: { ...moduleQuizContext.result, answers: [] },
+        },
+      );
+
+      expect(resolved).toBeDefined();
+      expect(resolved).not.toHaveProperty("contributions");
+    });
+  });
 });

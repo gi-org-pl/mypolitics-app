@@ -98,6 +98,37 @@ export interface CompassZoomWindow {
   scale: number;
 }
 
+// A category's arrow as the dialog draws it: with the category's name and
+// its colour.
+export interface ResolvedCategoryArrow extends CategoryArrow {
+  categoryName: string;
+  color: string; // a CSS colour, the category's place in the quiz picks it
+}
+
+// An answer that moved the taker along an axis, as the dialog lists it.
+export interface ResolvedContributionAnswer {
+  questionNumber: number;
+  thesis: string; // the question's text
+  answer: string; // the text of the taker's answer
+  move: number; // signed: below 0 towards the axis's start pole
+}
+
+export interface ResolvedTopAnswers {
+  answers: ResolvedContributionAnswer[];
+  tiedCount: number;
+}
+
+// How the answers of a result built its compass position: the arrows of the
+// categories, the window of the zoomed map, where the path ends, and the
+// answers that moved the taker most along each axis.
+export interface ResolvedNolanContributions {
+  arrows: ResolvedCategoryArrow[];
+  window: CompassZoomWindow;
+  position: CompassPlanePoint;
+  horizontal: ResolvedTopAnswers;
+  vertical: ResolvedTopAnswers;
+}
+
 export type ResultModuleType =
   | "header"
   | "single_axis"
@@ -253,6 +284,7 @@ export type ResultAnswer = ResultInputAnswer;
 export interface QuizResult {
   scores: Record<string, ScoreTotal>; // by orientation identifier
   answers: ResultAnswer[];
+  prioritizedCategoryIds?: string[]; // the categories the taker prioritised, which weigh their questions; absent = none
 }
 
 // An axis with its two poles: the negative side as the start entry, the
@@ -306,6 +338,7 @@ export type ResolvedModuleContent =
       vertical: ResolvedAxis;
       labels: Record<string, string>; // by slot, as read
       colors: Record<string, string>; // by slot, as read
+      contributions?: ResolvedNolanContributions; // absent without answers to read
     }
   | {
       type: "archetype";
