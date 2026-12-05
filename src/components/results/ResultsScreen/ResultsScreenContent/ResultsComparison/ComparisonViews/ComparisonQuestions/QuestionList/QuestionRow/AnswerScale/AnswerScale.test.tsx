@@ -14,10 +14,7 @@ import {
   taxes,
 } from "./AnswerScale.fixtures";
 
-const getWords = () =>
-  within(screen.getAllByRole("list")[0])
-    .getAllByRole("listitem")
-    .map((item) => item.textContent);
+const getWords = () => screen.getByTestId("answer-words").textContent?.trim();
 
 describe("<AnswerScale />", () => {
   describe("given a question on the scale", () => {
@@ -47,10 +44,7 @@ describe("<AnswerScale />", () => {
         />,
       );
 
-      expect(getWords()).toEqual([
-        "Ty: Częściowo za",
-        "Znajomy A: brak odpowiedzi",
-      ]);
+      expect(getWords()).toBe("Ty: Częściowo za. Znajomy A: brak odpowiedzi.");
     });
   });
 

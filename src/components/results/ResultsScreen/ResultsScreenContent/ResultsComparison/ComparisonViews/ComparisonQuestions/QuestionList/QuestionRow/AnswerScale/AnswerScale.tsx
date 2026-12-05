@@ -23,16 +23,17 @@ export const AnswerScale = ({
 
   return (
     <div className="min-w-0">
-      <ul className="sr-only">
+      <p className="sr-only" data-testid="answer-words">
         {people.map((person, index) => (
-          <li key={person.id}>
+          <span key={person.id}>
             {person.name}:{" "}
             {(answers[index]?.length ?? 0) > 0
               ? answers[index].map(({ text }) => text).join(", ")
               : t`brak odpowiedzi`}
-          </li>
+            .{" "}
+          </span>
         ))}
-      </ul>
+      </p>
       <div aria-hidden="true" data-testid="answer-scale">
         {question.answerType === "agree-or-disagree" ? (
           <ScaleStops
