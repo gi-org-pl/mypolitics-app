@@ -9,8 +9,11 @@ import type { OrientationSlotAddProps } from "./OrientationSlotAdd.types";
 
 // The empty place of a slot: a dashed pill with a plus. It reads
 // "Orientacja" while the slot is empty, and is a compact circle after pills.
+// While a pill is dragged over the slot, it is where the pill lands: its
+// dashed edge turns dark and thick.
 export const OrientationSlotAdd = ({
   isWide,
+  isDropTarget = false,
   onAdd,
   targetName,
 }: OrientationSlotAddProps) => {
@@ -25,7 +28,7 @@ export const OrientationSlotAdd = ({
       onClick={onAdd}
       aria-label={isWide ? undefined : label}
       title={isWide ? undefined : label}
-      className={`flex h-10 shrink-0 items-center justify-center gap-2 rounded-full border border-dashed border-gi-gray text-gi-primary hover:bg-gi-ash ${isWide ? "px-3" : "w-10"} ${FOCUS_CLASS_NAME}`}
+      className={`flex h-10 shrink-0 items-center justify-center gap-2 rounded-full border-dashed text-gi-primary hover:bg-gi-ash ${isDropTarget ? "border-2 border-gi-primary bg-gi-blue-lightest" : "border border-gi-gray"} ${isWide ? "px-3" : "w-10"} ${FOCUS_CLASS_NAME}`}
     >
       <span
         className={`${BUTTON_ICON_MASK_CLASS_NAME} size-4 mask-contain`}

@@ -32,7 +32,7 @@ export const OrientationSlot = ({
     <div
       data-testid="orientation-slot"
       data-drop-target={isDropTarget || undefined}
-      className={`flex w-full flex-wrap items-center gap-2 rounded-3xl ${isDropTarget ? "bg-gi-blue-lightest outline-2 outline-offset-2 outline-dashed outline-gi-primary" : ""}`}
+      className={`flex w-full flex-wrap items-center gap-2 rounded-3xl ${isDropTarget && !canAdd ? "outline-2 -outline-offset-2 outline-dashed outline-gi-primary" : ""}`}
     >
       {orientations.map((orientation) => (
         <OrientationPill
@@ -45,6 +45,7 @@ export const OrientationSlot = ({
       {canAdd && (
         <OrientationSlotAdd
           isWide={orientations.length === 0}
+          isDropTarget={isDropTarget}
           onAdd={onAdd}
           targetName={targetName}
         />

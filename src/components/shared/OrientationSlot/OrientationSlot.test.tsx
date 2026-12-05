@@ -73,6 +73,24 @@ describe("<OrientationSlot />", () => {
       expect(
         screen.getByTestId("orientation-slot").getAttribute("data-drop-target"),
       ).toBe("true");
+      expect(
+        screen.getByRole("button", { name: /Dodaj orientację/ }).className,
+      ).toContain("border-gi-primary");
+    });
+
+    it("outlines a full single slot, which has no plus to mark", () => {
+      renderWithI18n(
+        <OrientationSlot
+          orientations={[investments]}
+          isSingle
+          isDropTarget
+          {...handlers()}
+        />,
+      );
+
+      expect(screen.getByTestId("orientation-slot").className).toContain(
+        "outline-dashed",
+      );
     });
   });
 
