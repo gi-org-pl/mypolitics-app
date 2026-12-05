@@ -156,6 +156,59 @@ test.describe("Feature: Legal documents", () => {
     });
   });
 
+  test("Scenario: A user reads the summary of the privacy policy and goes on to the full text", async ({
+    page,
+  }) => {
+    const summary = page.getByRole("region", {
+      name: "Najważniejsze w skrócie",
+    });
+
+    await test.step("Given a user opens the privacy policy on a phone", async () => {
+      await page.setViewportSize(NARROW_WINDOW);
+      await openPage(page, PRIVACY_PATH);
+    });
+
+    await test.step("Then the summary starts on the first screen, with its points and the note that it is not binding", async () => {
+      await expect(
+        summary.getByRole("heading", { name: "Najważniejsze w skrócie" }),
+      ).toBeInViewport();
+      await expect(summary.getByRole("heading", { level: 3 })).toHaveCount(5);
+      await expect(
+        summary.getByText("Wiążąca jest pełna treść dokumentu poniżej.", {
+          exact: false,
+        }),
+      ).toBeVisible();
+    });
+
+    await test.step("When they follow the point about their rights", async () => {
+      await summary.getByRole("link", { name: "Prawa użytkownika" }).click();
+    });
+
+    await test.step("Then that section of the full text is in view", async () => {
+      await expect(page).toHaveURL(`${PRIVACY_PATH}#prawa-uzytkownika`);
+      await expect(
+        page.getByRole("heading", { level: 2, name: "Prawa użytkownika" }),
+      ).toBeInViewport();
+    });
+
+    await test.step("When they go back to the top and skip the summary", async () => {
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await summary
+        .getByRole("link", { name: "Przejdź do pełnego dokumentu" })
+        .click();
+    });
+
+    await test.step("Then the full text starts at the top of the window", async () => {
+      await expect(page).toHaveURL(`${PRIVACY_PATH}#pelna-tresc`);
+      await expect(
+        page.getByRole("button", { name: TABLE_OF_CONTENTS }),
+      ).toBeInViewport();
+      await expect(
+        summary.getByRole("heading", { level: 3 }).first(),
+      ).not.toBeInViewport();
+    });
+  });
+
   test("Scenario: On a phone the table of contents opens on demand", async ({
     page,
   }) => {
@@ -166,16 +219,20 @@ test.describe("Feature: Legal documents", () => {
       await openPage(page, "/terms");
     });
 
-    await test.step("Then the table of contents is folded and the text starts below it", async () => {
+    await test.step("Then the table of contents is folded, so the text follows right after its button", async () => {
       await expect(toggle).toHaveAttribute("aria-expanded", "false");
       await expect(
         getTableOfContents(page).getByRole("link", {
           name: "I. Pojęcia ogólne",
         }),
       ).toBeHidden();
-      await expect(
-        page.getByRole("heading", { level: 2, name: "I. Pojęcia ogólne" }),
-      ).toBeInViewport();
+
+      const button = await toggle.boundingBox();
+      const firstSection = await page
+        .getByRole("heading", { level: 2, name: "I. Pojęcia ogólne" })
+        .boundingBox();
+
+      expect((firstSection?.y ?? 0) - (button?.y ?? 0)).toBeLessThan(120);
     });
 
     await test.step("When they open the table of contents and choose a section", async () => {

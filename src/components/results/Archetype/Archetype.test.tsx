@@ -493,7 +493,13 @@ describe("<Archetype />", () => {
       });
 
       expect(screen.queryByTestId("archetype-foot")).not.toBeInTheDocument();
-      expect(screen.queryByRole("button")).not.toBeInTheDocument();
+      // The only button left is the mark of the leader on its bar, which
+      // opens the details of the archetype.
+      expect(
+        screen
+          .queryAllByRole("button")
+          .map((button) => button.getAttribute("aria-label")),
+      ).toEqual(["Szczegóły: Alfa"]);
       expect(getDescription().textContent).toBe(SHORT);
     });
 

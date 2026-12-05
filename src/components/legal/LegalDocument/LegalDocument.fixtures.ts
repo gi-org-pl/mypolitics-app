@@ -13,6 +13,7 @@ export const LEGAL_DOCUMENT: LegalDocumentData = {
     { version: "1.1", date: "2026-11-30", note: "Dodano konta." },
     { version: "1.0", date: "2023-09-17", note: "Pierwsza wersja." },
   ],
+  summary: [],
   html: [
     "<p>Wstęp dokumentu.</p>",
     '<h2 id="cele-przetwarzania-danych">Cele przetwarzania danych</h2>',
