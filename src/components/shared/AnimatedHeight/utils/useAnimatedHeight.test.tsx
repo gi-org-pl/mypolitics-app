@@ -114,6 +114,45 @@ describe("useAnimatedHeight()", () => {
     });
   });
 
+  describe("when the box is hidden and shown again - a tab panel", () => {
+    it("does not move from the hidden height: the height it shows with is a first height", () => {
+      render(<Box />);
+
+      observer.resize(136);
+      getBox().checkVisibility = () => false;
+      observer.resize(0);
+      getBox().checkVisibility = () => true;
+      observer.resize(136);
+
+      expect(animate).not.toHaveBeenCalled();
+      expect(getBox()).not.toHaveAttribute("data-animating");
+    });
+
+    it("moves again for a change after it is shown", () => {
+      render(<Box />);
+
+      getBox().checkVisibility = () => false;
+      observer.resize(0);
+      getBox().checkVisibility = () => true;
+      observer.resize(136);
+      observer.resize(200);
+
+      expect(animate).toHaveBeenCalledTimes(1);
+    });
+
+    it("ends a movement that was under way when it was hidden", () => {
+      render(<Box />);
+
+      observer.resize(136);
+      observer.resize(200);
+      getBox().checkVisibility = () => false;
+      observer.resize(0);
+
+      expect(animations[0].cancel).toHaveBeenCalled();
+      expect(getBox()).not.toHaveAttribute("data-animating");
+    });
+  });
+
   describe("when the height of the content changes", () => {
     it("moves the box from the old height to the new one, for the time it is given", () => {
       render(<Box />);

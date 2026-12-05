@@ -309,6 +309,41 @@ test.describe("Feature: Results", () => {
     });
   });
 
+  test("Scenario: A user switches between the tabs of the result, and the bars and cards stay as they are", async ({
+    page,
+  }) => {
+    // What moves in the shown tab right now, besides the fade of the panel
+    // itself: the height of a card, a bar, a mark.
+    const countMovingInPanel = () =>
+      page.evaluate(() => {
+        const panel = document.querySelector('[role="tabpanel"]:not([hidden])');
+
+        return (panel?.getAnimations({ subtree: true }) ?? []).filter(
+          (animation) =>
+            !(
+              animation instanceof CSSTransition &&
+              animation.transitionProperty === "opacity"
+            ),
+        ).length;
+      });
+
+    await test.step("Given a user reads their result", async () => {
+      await mockResultsApi(page);
+      await openPage(page, RESULT_PATH);
+      await expectResult(page);
+    });
+
+    await test.step('When they choose "Tryb porównania" and then "Twoje wyniki" again', async () => {
+      await page.getByRole("tab", { name: "Tryb porównania" }).click();
+      await page.getByRole("tab", { name: "Twoje wyniki" }).click();
+      await expectResult(page);
+    });
+
+    await test.step("Then no bar and no card moves: each is drawn at its value and its height at once", async () => {
+      expect(await countMovingInPanel()).toBe(0);
+    });
+  });
+
   test("Scenario: A user who asked for less motion opens the ranking of a module", async ({
     page,
   }) => {

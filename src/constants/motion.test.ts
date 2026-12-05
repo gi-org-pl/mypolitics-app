@@ -3,8 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   FADE_IN_CLASS_NAME,
   FILL_CLASS_NAME,
-  FILL_FROM_END_CLASS_NAME,
-  FILL_FROM_START_CLASS_NAME,
+  FILL_UNCOVER,
   MOVE_CLASS_NAME,
   TURN_CLASS_NAME,
 } from "./motion";
@@ -31,24 +30,32 @@ describe("motion", () => {
     });
   });
 
-  describe("given content that appears", () => {
+  describe("given content that takes the place of other content", () => {
     it("fades it in from transparent", () => {
       expect(FADE_IN_CLASS_NAME.split(" ")).toEqual(
         expect.arrayContaining(["transition-opacity", "starting:opacity-0"]),
       );
-      expect(MOVE_CLASS_NAME.split(" ")).toContain("starting:opacity-0");
     });
   });
 
-  describe("given the fill of a bar", () => {
-    it("moves its width, and uncovers it from its own end when it appears", () => {
-      expect(FILL_CLASS_NAME).toContain("transition-[width,clip-path]");
-      expect(FILL_FROM_START_CLASS_NAME).toBe(
-        "starting:[clip-path:inset(0_100%_0_0)]",
+  describe("given a mark or the fill of a bar", () => {
+    it("moves only from one value to the next, and has no starting style that would replay it whenever it is drawn", () => {
+      expect(MOVE_CLASS_NAME).toContain("transition-[left,right,top,width]");
+      expect(FILL_CLASS_NAME).toContain("transition-[width]");
+      expect(`${MOVE_CLASS_NAME} ${FILL_CLASS_NAME}`).not.toMatch(
+        /starting:|opacity|clip-path/,
       );
-      expect(FILL_FROM_END_CLASS_NAME).toBe(
-        "starting:[clip-path:inset(0_0_0_100%)]",
-      );
+    });
+  });
+
+  describe("given a fill that appears in an axis already on screen", () => {
+    it("is uncovered from its own end over 300 ms", () => {
+      expect(FILL_UNCOVER).toEqual({
+        durationMs: 300,
+        easing: "ease-in-out",
+        from: { start: "inset(0 100% 0 0)", end: "inset(0 0 0 100%)" },
+        to: "inset(0)",
+      });
     });
   });
 });
