@@ -2245,9 +2245,6 @@ msgstr "Za"
 msgid "Zacznij od nowa"
 msgstr "Zacznij od nowa"
 
-#. placeholder {0}: view.search.trim()
-#: src/components/editor/SymbolPicker/SymbolPicker.tsx:64
-
 #: src/components/editor/SymbolPicker/SymbolPicker.tsx:65
 msgid "Żaden symbol nie pasuje do „{searched}”."
 msgstr "Żaden symbol nie pasuje do „{searched}”."

@@ -84,4 +84,29 @@ describe("toAppOrientation()", () => {
       expect(toAppOrientation(orientation, "pl", "pl").avatar).toBeUndefined();
     });
   });
+
+  describe("given avatar keys and a name no symbol fits, or no name", () => {
+    it("gives the default symbol", () => {
+      const keys = [{ key: "avatar.style", value: "05" }];
+
+      expect(
+        toAppOrientation(
+          {
+            ...orientation,
+            config: keys,
+            copies: [{ key: "name", lang: "pl", value: "Kot" }],
+          },
+          "pl",
+          "pl",
+        ).avatar?.symbol,
+      ).toBe("eu");
+      expect(
+        toAppOrientation(
+          { ...orientation, config: keys, copies: [] },
+          "pl",
+          "pl",
+        ).avatar?.symbol,
+      ).toBe("eu");
+    });
+  });
 });
