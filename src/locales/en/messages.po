@@ -1287,6 +1287,11 @@ msgstr "This quiz has no result view yet"
 msgid "Ten wynik pochodzi z innego quizu."
 msgstr "This result comes from another quiz."
 
+#. placeholder {0}: i18n.number(value, { maximumFractionDigits: 2 })
+#: src/components/editor/CategoryImportance/CategoryImportance.tsx:32
+msgid "Teraz {0}×"
+msgstr "Now {0}×"
+
 #: src/constants/checkpoint.ts:151
 msgctxt "checkpoint-halfway"
 msgid "Teraz już z górki"
@@ -1672,6 +1677,10 @@ msgstr "Raising a point of order"
 #: src/constants/comparison.ts:10
 msgid "Zgodność"
 msgstr "Agreement"
+
+#: src/components/editor/CategoryImportance/CategoryImportance.tsx:28
+msgid "Znaczenie kategorii"
+msgstr "Category importance"
 
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/utils/useResultsComparison.ts:43
 msgid "Znajomy"
