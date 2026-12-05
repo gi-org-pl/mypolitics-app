@@ -8,6 +8,8 @@ import { ComparisonSummary } from "./ComparisonSummary";
 import {
   coveredCounts,
   liberal,
+  linkedFriends,
+  linkedTaker,
   oneFriend,
   pairCounts,
   partialCounts,
@@ -92,6 +94,14 @@ export const OrientationPartial: Story = {
 
 export const LinkCopied: Story = {
   args: { isLinkCopied: true },
+};
+
+export const OpenedFromLink: Story = {
+  args: { taker: linkedTaker, others: linkedFriends },
+};
+
+export const OpenedFromLinkPair: Story = {
+  args: { taker: linkedTaker, others: linkedFriends.slice(0, 1) },
 };
 
 export const NoScore: Story = {

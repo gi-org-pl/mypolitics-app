@@ -1,9 +1,13 @@
 import { useCallback, useEffect, useRef } from "react";
 
 import type { SurveySessionApi } from "@/types/survey";
+import { rememberOwnResult } from "@/utils/comparison/own-results/rememberOwnResult";
+import { getComparisonStorage } from "@/utils/comparison/people/getComparisonStorage";
 
-// `onLeave` of the screen: the stored session is removed, then the result of
-// that session is opened - its identifier is the identifier of the session.
+// `onLeave` of the screen: the stored session is removed, the result of that
+// session is remembered as handed in from this browser - a comparison opened
+// from a link offers to join with it - and then it is opened: its identifier
+// is the identifier of the session.
 // Called again, it does nothing: the result is opened once. The session in
 // memory is not touched, so the screen keeps showing what it showed for as
 // long as it is there.
@@ -17,6 +21,7 @@ export const useLeave = (
 ): (() => void) => {
   const hasLeft = useRef(false);
   const sessionId = session.id;
+  const { surveyId } = session;
 
   useEffect(
     () => () => {
@@ -34,6 +39,10 @@ export const useLeave = (
 
     hasLeft.current = true;
     leave();
+    rememberOwnResult(getComparisonStorage(), {
+      surveyId,
+      resultId: sessionId,
+    });
     onResultOpen(sessionId);
-  }, [leave, onResultOpen, sessionId]);
+  }, [leave, onResultOpen, sessionId, surveyId]);
 };

@@ -2,6 +2,8 @@ import { act, renderHook } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import type { Survey } from "@/types/survey";
+import { findOwnResult } from "@/utils/comparison/own-results/findOwnResult";
+import { getComparisonStorage } from "@/utils/comparison/people/getComparisonStorage";
 import { getSessionStorageKey } from "@/utils/survey/session/getSessionStorageKey";
 import { getSurveySessionStore } from "@/utils/survey/session/getSurveySessionStore";
 import { useSurveySession } from "@/utils/survey/session/useSurveySession";
@@ -48,6 +50,16 @@ describe("useLeave()", () => {
       expect(onResultOpen).toHaveBeenCalledTimes(1);
       expect(onResultOpen).toHaveBeenCalledWith(id);
       expect(stored).toEqual([null]);
+    });
+
+    it("remembers the result as handed in from this browser", () => {
+      const survey = createQuiz();
+      const { result } = renderLeave(survey);
+      const { id } = result.current.session.session;
+
+      act(() => result.current.leave());
+
+      expect(findOwnResult(getComparisonStorage(), survey.id)).toBe(id);
     });
 
     it("keeps the session in memory as it was", () => {

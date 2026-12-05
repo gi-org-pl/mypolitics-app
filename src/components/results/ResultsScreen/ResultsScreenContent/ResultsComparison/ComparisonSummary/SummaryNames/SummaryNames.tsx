@@ -3,10 +3,15 @@ import { FriendName } from "@/components/results/FriendName/FriendName";
 import { PersonKind } from "@/types/comparison";
 import type { SummaryNamesProps } from "./SummaryNames.types";
 
-// Who is compared, in words: the taker and the one other by name, or the
+// Who is compared, in words: the taker - the viewer, "you", or the person of a
+// link the result of the page belongs to - and the one other by name, or the
 // taker and how many others there are. A single friend's name - the default
 // one or one given here - can be changed in place.
-export const SummaryNames = ({ others, onRename }: SummaryNamesProps) => {
+export const SummaryNames = ({
+  taker,
+  others,
+  onRename,
+}: SummaryNamesProps) => {
   const { t } = useLingui();
   const [other] = others;
   const isPair = others.length === 1;
@@ -17,7 +22,9 @@ export const SummaryNames = ({ others, onRename }: SummaryNamesProps) => {
       data-testid="summary-names"
       className="flex min-h-5.5 flex-wrap items-center gap-x-1 gap-y-0.5 text-base leading-5 font-bold text-gi-light-primary"
     >
-      <span className="text-gi-primary">{t`Ty`}</span>{" "}
+      <span className="min-w-0 wrap-break-word text-gi-primary">
+        {taker?.name ?? t`Ty`}
+      </span>{" "}
       {isPair && canRename && (
         <>
           <span>{t`i`}</span>{" "}

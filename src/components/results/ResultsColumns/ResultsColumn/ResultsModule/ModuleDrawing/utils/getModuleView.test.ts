@@ -227,4 +227,106 @@ describe("getModuleView()", () => {
       );
     });
   });
+
+  describe("given a group", () => {
+    const group = [MODULES_COMPARISON, MODULES_COMPARISON];
+
+    it("hands a module of an axis every other of the group", () => {
+      const { props } = getModuleView(
+        findModule("double_axis"),
+        MODULE_TEXTS,
+        MODULES_COMPARISON,
+        group,
+      );
+
+      expect(props).toMatchObject({
+        comparisons: [
+          toDoubleAxisComparison(findFriendModule("double_axis"), FRIEND),
+          toDoubleAxisComparison(findFriendModule("double_axis"), FRIEND),
+        ],
+      });
+    });
+
+    it("hands the other modules the first friend only", () => {
+      const { props } = getModuleView(
+        findModule("horizontal_bar"),
+        MODULE_TEXTS,
+        MODULES_COMPARISON,
+        group,
+      );
+
+      expect(props).not.toHaveProperty("comparisons");
+    });
+
+    it("leaves out a friend whose result does not draw the module", () => {
+      const lacking = { ...MODULES_COMPARISON, modules: [] };
+      const { props } = getModuleView(
+        findModule("double_axis"),
+        MODULE_TEXTS,
+        MODULES_COMPARISON,
+        [MODULES_COMPARISON, lacking, MODULES_COMPARISON],
+      );
+
+      expect(props).toMatchObject({
+        comparisons: [
+          toDoubleAxisComparison(findFriendModule("double_axis"), FRIEND),
+          toDoubleAxisComparison(findFriendModule("double_axis"), FRIEND),
+        ],
+      });
+    });
+
+    it("hands the group on when the first friend does not draw the module", () => {
+      const lacking = { ...MODULES_COMPARISON, modules: [] };
+      const { props } = getModuleView(
+        findModule("double_axis"),
+        MODULE_TEXTS,
+        lacking,
+        [lacking, MODULES_COMPARISON, MODULES_COMPARISON],
+      );
+
+      expect(props).not.toHaveProperty("comparison");
+      expect(props).toHaveProperty("comparisons");
+      expect((props as { comparisons: unknown[] }).comparisons).toHaveLength(2);
+    });
+
+    it("hands on the one friend left when the first friend does not draw the module", () => {
+      const lacking = { ...MODULES_COMPARISON, modules: [] };
+      const { props } = getModuleView(
+        findModule("double_axis"),
+        MODULE_TEXTS,
+        lacking,
+        [lacking, MODULES_COMPARISON],
+      );
+
+      expect(props).not.toHaveProperty("comparison");
+      expect(props).toMatchObject({
+        comparisons: [
+          toDoubleAxisComparison(findFriendModule("double_axis"), FRIEND),
+        ],
+      });
+    });
+
+    it("hands no group when no friend draws the module", () => {
+      const lacking = { ...MODULES_COMPARISON, modules: [] };
+      const { props } = getModuleView(
+        findModule("double_axis"),
+        MODULE_TEXTS,
+        lacking,
+        [lacking, lacking],
+      );
+
+      expect(props).not.toHaveProperty("comparisons");
+    });
+
+    it("hands nothing more for one friend", () => {
+      const { props } = getModuleView(
+        findModule("double_axis"),
+        MODULE_TEXTS,
+        MODULES_COMPARISON,
+        [MODULES_COMPARISON],
+      );
+
+      expect(props).not.toHaveProperty("comparisons");
+    });
+  });
 });
