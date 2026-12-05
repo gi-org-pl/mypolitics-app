@@ -1,9 +1,9 @@
 import { useLingui } from "@lingui/react/macro";
 import { useRef } from "react";
 
-import { useActiveChipInView } from "../utils/useActiveChipInView";
 import { QuizExampleChip } from "./QuizExampleChip/QuizExampleChip";
 import type { QuizExampleChipsProps } from "./QuizExampleChips.types";
+import { useActiveChipInView } from "./utils/useActiveChipInView";
 
 // The switch between the examples, one big chip each. On a phone the chips
 // form one row that scrolls, with the active one in view; from the tablet up
@@ -23,7 +23,7 @@ export const QuizExampleChips = ({
       ref={rowRef}
       role="group"
       aria-label={t`Przykładowe wyniki`}
-      className="-mx-4 flex w-[calc(100%+2rem)] snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 py-1 [scrollbar-width:none] md:mx-0 md:w-auto md:flex-wrap md:justify-center md:overflow-visible md:px-0"
+      className="relative -mx-4 flex w-[calc(100%+2rem)] snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 py-1 [scrollbar-width:none] md:mx-0 md:w-auto md:flex-wrap md:justify-center md:overflow-visible md:px-0"
     >
       {examples.map(({ seed, leader }, index) => (
         <QuizExampleChip
