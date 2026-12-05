@@ -1,0 +1,3547 @@
+{
+  "quiz": {
+    "id": "6604a6317ccfd000081658cf",
+    "title": {
+      "pl": "Warszawski Radar Wyborczy",
+      "en": null,
+      "fr": null,
+      "pt": null,
+      "ru": null,
+      "sr": null
+    },
+    "description": {
+      "pl": "Na kogo głosować w Warszawie? Sprawdź quiz polityczny na wybory samorządowe w Warszawie!",
+      "en": null,
+      "fr": null,
+      "pt": null,
+      "ru": null,
+      "sr": null
+    },
+    "createdAt": "2024-03-27T23:05:21.715Z",
+    "hidden": false,
+    "logoUrl": "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-wrw_04df3a625f.png",
+    "type": "OFFICIAL",
+    "isPublic": true,
+    "imageUrl": null,
+    "averageFinishTime": 9,
+    "projectId": null,
+    "version": null,
+    "algorithm": null,
+    "defaultLanguage": null,
+    "supportedLanguages": ["POLISH"],
+    "orientations": [],
+    "categories": [
+      {
+        "id": "6604a6e37ccfd00008165993",
+        "name": {
+          "pl": "Edukacja",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "weight": 1
+      },
+      {
+        "id": "6604a6e87ccfd00008165994",
+        "name": {
+          "pl": "Mieszkalnictwo",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "weight": 1
+      },
+      {
+        "id": "6604a6ee7ccfd00008165995",
+        "name": {
+          "pl": "Komunikacja",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "weight": 1
+      },
+      {
+        "id": "6604a6f37ccfd00008165996",
+        "name": {
+          "pl": "Samorządność",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "weight": 1
+      },
+      {
+        "id": "6604a6f87ccfd00008165997",
+        "name": {
+          "pl": "Środowisko",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "weight": 1
+      },
+      {
+        "id": "6604a7017ccfd00008165998",
+        "name": {
+          "pl": "Bezpieczeństwo",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "weight": 1
+      }
+    ],
+    "axes": [],
+    "authors": [
+      {
+        "id": "64598abd615c5b000609bb6a",
+        "email": null,
+        "name": null
+      }
+    ],
+    "questions": [
+      {
+        "id": "6604a7057ccfd000081659cb",
+        "surveyId": null,
+        "categoryId": "6604a6e37ccfd00008165993",
+        "text": {
+          "pl": "Każdy uczeń szkoły średniej powinien mieć dostęp do bezpłatnego obiadu w szkole",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "6604a7077ccfd000081659cc",
+        "surveyId": null,
+        "categoryId": "6604a6e37ccfd00008165993",
+        "text": {
+          "pl": "Czy miasto powinno przeznaczać więcej środków finansowych na organizację dodatkowych zajęć artystycznych (np. muzycznych, teatralnych, plastycznych) dla dzieci i młodzieży w szkołach i świetlicach?",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "6604a7087ccfd000081659cd",
+        "surveyId": null,
+        "categoryId": "6604a6e37ccfd00008165993",
+        "text": {
+          "pl": "W jaki sposób najskuteczniej można byłoby rozwiązać narastający problem uzależnień w szkołach?",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "CUSTOM_ONLY",
+        "status": null,
+        "possibleAnswers": [
+          {
+            "id": null,
+            "text": {
+              "pl": "\"On już narasta od 30 lat...\"",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "6604a7087ccfd000081659cd",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Skupienie na wsparciu emocjonalnym, mniejsze klasy, dostęp do psychologów",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "6604a7087ccfd000081659cd",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Wzmocnienie profilaktyki i sportu, wprowadzenie bonu sportowego",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "6604a7087ccfd000081659cd",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Rozbudowa oferty zajęć pozalekcyjnych dla rozwijania pasji",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "6604a7087ccfd000081659cd",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Politycy powinni powierzyć ekspertom opracowanie właściwej strategii",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "6604a7087ccfd000081659cd",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Brak zdania/inna odpowiedź",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "6604a7087ccfd000081659cd",
+            "orientationIds": null
+          }
+        ]
+      },
+      {
+        "id": "6604a7087ccfd000081659ce",
+        "surveyId": null,
+        "categoryId": "6604a6e37ccfd00008165993",
+        "text": {
+          "pl": "Popieram utworzenie więcej \"Uniwersytetów Trzeciego Wieku\"",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "6604a7097ccfd000081659cf",
+        "surveyId": null,
+        "categoryId": "6604a6ee7ccfd00008165995",
+        "text": {
+          "pl": "Komunikacja miejska powinna być darmowa",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "CUSTOM_ONLY",
+        "status": null,
+        "possibleAnswers": [
+          {
+            "id": null,
+            "text": {
+              "pl": "Tak, ale tylko dla dzieci w wieku szkolnym i seniorów",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "6604a7097ccfd000081659cf",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Tak, ale tylko dla uczących się w Warszawie",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "6604a7097ccfd000081659cf",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Nie, powinna pozostać płatna",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "6604a7097ccfd000081659cf",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Brak zdania/inna odpowiedź",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "6604a7097ccfd000081659cf",
+            "orientationIds": null
+          }
+        ]
+      },
+      {
+        "id": "6604a70a7ccfd000081659d0",
+        "surveyId": null,
+        "categoryId": "6604a6ee7ccfd00008165995",
+        "text": {
+          "pl": "Komunikacja miejska powinna w najbliższym czasie znacząco wyprzeć samochody osobowe w centrum miasta",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "6604a70b7ccfd000081659d1",
+        "surveyId": null,
+        "categoryId": "6604a6ee7ccfd00008165995",
+        "text": {
+          "pl": "Jakie działanie powinno podjąć miasto w sprawie parkingów w pierwszej kolejności?",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "CUSTOM_ONLY",
+        "status": null,
+        "possibleAnswers": [
+          {
+            "id": null,
+            "text": {
+              "pl": "Budowa parkingów podziemnych w centralnych częściach miasta",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "6604a70b7ccfd000081659d1",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Skupienie się na parkingach Park & Ride",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "6604a70b7ccfd000081659d1",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Brak ingerencji urzędu w budowę parkingów",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "6604a70b7ccfd000081659d1",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Brak zdania/inna odpowiedź",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "6604a70b7ccfd000081659d1",
+            "orientationIds": null
+          }
+        ]
+      },
+      {
+        "id": "66086b827ccfd0000828171a",
+        "surveyId": null,
+        "categoryId": "6604a6ee7ccfd00008165995",
+        "text": {
+          "pl": "Co skłoniłoby Cię do częstszego korzystania z komunikacji publicznej?",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "CUSTOM_ONLY",
+        "status": null,
+        "possibleAnswers": [
+          {
+            "id": null,
+            "text": {
+              "pl": "Poprawa punktualności",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "66086b827ccfd0000828171a",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Zwiększenie częstotliwości kursowania metra, tramwajów etc.",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "66086b827ccfd0000828171a",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Obniżenie ceny biletów komunikacyjnych",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "66086b827ccfd0000828171a",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Otwarcie nowych linii komunikacji publicznej (bardziej dostosowanych do indywidualnych potrzeb)",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "66086b827ccfd0000828171a",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Pomiń",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "66086b827ccfd0000828171a",
+            "orientationIds": null
+          }
+        ]
+      },
+      {
+        "id": "6604a70b7ccfd000081659d2",
+        "surveyId": null,
+        "categoryId": "6604a6e87ccfd00008165994",
+        "text": {
+          "pl": "Urząd Miasta powinien wymagać od deweloperów, aby nowe budynki były ekologiczne",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "6604a70c7ccfd000081659d3",
+        "surveyId": null,
+        "categoryId": "6604a6e87ccfd00008165994",
+        "text": {
+          "pl": "Jak zapewnić młodym ludziom w Warszawie tanie mieszkania?",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "CUSTOM_ONLY",
+        "status": null,
+        "possibleAnswers": [
+          {
+            "id": null,
+            "text": {
+              "pl": "Budować tanie mieszkania na wynajem z budżetu miasta",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "6604a70c7ccfd000081659d3",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Zwiększyć liczbę pozwoleń wydawanych deweloperom",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "6604a70c7ccfd000081659d3",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Zmniejszać wymagania stawiane mieszkaniom",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "6604a70c7ccfd000081659d3",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Rozwijać budownictwo społeczne i spółdzielcze, finansować z dochodów ze sprzedaży nieruchomości komercyjnych",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "6604a70c7ccfd000081659d3",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Brak zdania/inna odpowiedź",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "6604a70c7ccfd000081659d3",
+            "orientationIds": null
+          }
+        ]
+      },
+      {
+        "id": "6604a70c7ccfd000081659d4",
+        "surveyId": null,
+        "categoryId": "6604a6e87ccfd00008165994",
+        "text": {
+          "pl": "Miasto powinno ingerować w rynek mieszkań, nawet jeśli go to zaburzy",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "66086bae7ccfd0000828185f",
+        "surveyId": null,
+        "categoryId": "6604a6e87ccfd00008165994",
+        "text": {
+          "pl": "Czy w twojej dzielnicy sytuacja mieszkaniowa w ostatnich latach pogorszyła się, czy polepszyła?",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "CUSTOM_ONLY",
+        "status": null,
+        "possibleAnswers": [
+          {
+            "id": null,
+            "text": {
+              "pl": "Zdecydowanie się polepszyła",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "66086bae7ccfd0000828185f",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Umiarkowanie się polepszyła",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "66086bae7ccfd0000828185f",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Nie zmieniła się",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "66086bae7ccfd0000828185f",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Umiarkowanie się pogorszyła",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "66086bae7ccfd0000828185f",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Pomiń",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "66086bae7ccfd0000828185f",
+            "orientationIds": null
+          }
+        ]
+      },
+      {
+        "id": "6604a70d7ccfd000081659d5",
+        "surveyId": null,
+        "categoryId": "6604a6f37ccfd00008165996",
+        "text": {
+          "pl": "Młodzieżowe rady dzielnic powinny mieć do samodzielnej dyspozycji własny budżet",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "6604a70e7ccfd000081659d6",
+        "surveyId": null,
+        "categoryId": "6604a6f37ccfd00008165996",
+        "text": {
+          "pl": "Należy oddać więcej władzy w ręce rad dzielnicowych i burmistrzów.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "6604a70e7ccfd000081659d7",
+        "surveyId": null,
+        "categoryId": "6604a6f37ccfd00008165996",
+        "text": {
+          "pl": "Jak należałoby zmienić wsparcie organizacji pozarządowych",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "CUSTOM_ONLY",
+        "status": null,
+        "possibleAnswers": [
+          {
+            "id": null,
+            "text": {
+              "pl": "Zapewnić organizacjom pozarządowym preferencyjne warunki lokalowe, stabilne finansowanie i integrację ich wiedzy z polityką miasta",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "6604a70e7ccfd000081659d7",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Mieszkańcy powinni decydować o finansowaniu NGO poprzez budżet obywatelski",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "6604a70e7ccfd000081659d7",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Wsparcie powinno być dostosowane do konkretnych inicjatyw, przejrzyste i otwarte",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "6604a70e7ccfd000081659d7",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Zrezygnować z preferencyjnych warunków dla siedzib NGO-sów, zamiast tego tworzyć wspólne przestrzenie co-workingowe",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "6604a70e7ccfd000081659d7",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Przestać wspierać",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "6604a70e7ccfd000081659d7",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Brak zdania/inna odpowiedź",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "6604a70e7ccfd000081659d7",
+            "orientationIds": null
+          }
+        ]
+      },
+      {
+        "id": "6604a70f7ccfd000081659d8",
+        "surveyId": null,
+        "categoryId": "6604a6f37ccfd00008165996",
+        "text": {
+          "pl": "Jakie konkretne narzędzia (np. referenda lokalne, konsultacje publiczne) należy wdrożyć, aby zwiększyć zaangażowanie i wpływ mieszkańców na decyzje dotyczące miasta?",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "CUSTOM_ONLY",
+        "status": null,
+        "possibleAnswers": [
+          {
+            "id": null,
+            "text": {
+              "pl": "Bezpośrednie rozmowy z mieszkańcami",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "6604a70f7ccfd000081659d8",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Organizować panele obywatelskie z reprezentatywną grupą obywateli do opracowywania rozwiązań",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "6604a70f7ccfd000081659d8",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Ustanowić obowiązkowe referenda i konsultacje społeczne przez aplikacje mobilne",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "6604a70f7ccfd000081659d8",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Uprościć proces konsultacji planów lokalnych, umożliwiać zgłaszanie uwag w czasie prezentacji projektu, głosowanie nad wariantami, oraz zwiększyć promowanie zaangażowania mieszkańców przez władze miasta",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "6604a70f7ccfd000081659d8",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Brak zdania/inna odpowiedź",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "6604a70f7ccfd000081659d8",
+            "orientationIds": null
+          }
+        ]
+      },
+      {
+        "id": "66086bcc7ccfd00008281878",
+        "surveyId": null,
+        "categoryId": "6604a6f37ccfd00008165996",
+        "text": {
+          "pl": "Czy głosowałeś/aś w ostatnim \"Budżecie Obywatelskim\"?",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "CUSTOM_ONLY",
+        "status": null,
+        "possibleAnswers": [
+          {
+            "id": null,
+            "text": {
+              "pl": "Tak",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "66086bcc7ccfd00008281878",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Nie",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "66086bcc7ccfd00008281878",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Pomiń",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "66086bcc7ccfd00008281878",
+            "orientationIds": null
+          }
+        ]
+      },
+      {
+        "id": "6604a7107ccfd000081659d9",
+        "surveyId": null,
+        "categoryId": "6604a6f87ccfd00008165997",
+        "text": {
+          "pl": "Należy wprowadzić zakaz wjazdu starych samochodów z silnikami Diesla do centrum miasta",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "6604a7107ccfd000081659da",
+        "surveyId": null,
+        "categoryId": "6604a6f87ccfd00008165997",
+        "text": {
+          "pl": "Warszawa powinna być miastem szczególnie przyjaznym kierowcom",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "CUSTOM_ONLY",
+        "status": null,
+        "possibleAnswers": [
+          {
+            "id": null,
+            "text": {
+              "pl": "Tak, Warszawa powinna być przyjazna kierowcom, należy zaprzestać wprowadzania regulacji uderzających w kierowców, zwężania ulic, etc.",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "6604a7107ccfd000081659da",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Tak, Warszawa powinna być przyjazna kierowcom, jednak należy odnaleźć balans pomiędzy regulacjami środowiskowymi a racjami kierowców.",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "6604a7107ccfd000081659da",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Tak, powinna być przyjazna wszystkim, również kierowcom. Należy znaleźć kompromis pomiędzy wszystkimi rodzajami lokomocji",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "6604a7107ccfd000081659da",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Warszawa powinna być miastem zielonym, powinniśmy skupić się na rozwoju komunikacji miejskiej",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "6604a7107ccfd000081659da",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Brak zdania/inna odpowiedź",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "6604a7107ccfd000081659da",
+            "orientationIds": null
+          }
+        ]
+      },
+      {
+        "id": "6604a7117ccfd000081659db",
+        "surveyId": null,
+        "categoryId": "6604a6f87ccfd00008165997",
+        "text": {
+          "pl": "Czy miasto powinno przeznaczać więcej terenów na place, skwery i inne zielone przestrzenie publiczne kosztem np. terenów inwestycyjnych?",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "66086c167ccfd00008281910",
+        "surveyId": null,
+        "categoryId": "6604a6f87ccfd00008165997",
+        "text": {
+          "pl": "W jakim stopniu twoim zdaniem Warszawy dotyczy zjawisko \"betonozy\"/przesadnego zabetonowania powierzchni miasta?",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "CUSTOM_ONLY",
+        "status": null,
+        "possibleAnswers": [
+          {
+            "id": null,
+            "text": {
+              "pl": "To duży problem",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "66086c167ccfd00008281910",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "To umiarkowany problem",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "66086c167ccfd00008281910",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Nie dotyczy",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "66086c167ccfd00008281910",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Pomiń",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "66086c167ccfd00008281910",
+            "orientationIds": null
+          }
+        ]
+      },
+      {
+        "id": "6604a7137ccfd000081659de",
+        "surveyId": null,
+        "categoryId": "6604a7017ccfd00008165998",
+        "text": {
+          "pl": "Co konkretnego należy zrobić, aby wesprzeć profilaktykę zdrowia psychicznego młodzieży?",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "CUSTOM_ONLY",
+        "status": null,
+        "possibleAnswers": [
+          {
+            "id": null,
+            "text": {
+              "pl": "Inspirować do życia pełnego pasji tworzenia",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "6604a7137ccfd000081659de",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Przestać o tym gadać",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "6604a7137ccfd000081659de",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "W każdej szkole powinien pracować profesjonalny zespół psychologiczny, otwarty na współpracę z dziećmi, rodzicami i nauczycielami",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "6604a7137ccfd000081659de",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Zainwestować w poradnie psychologiczno-pedagogiczne, a także wprowadzić bon na usługi z zakresu psychiatrii dzieci i młodzieży do wykorzystania w placówkach zdrowia",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "6604a7137ccfd000081659de",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Współpracować z ośrodkami naukowymi w celu stworzenia kompleksowego planu profilaktyki zdrowia psychicznego młodzieży",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "6604a7137ccfd000081659de",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Brak zdania/inna odpowiedź",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "6604a7137ccfd000081659de",
+            "orientationIds": null
+          }
+        ]
+      },
+      {
+        "id": "6604a7127ccfd000081659dd",
+        "surveyId": null,
+        "categoryId": "6604a7017ccfd00008165998",
+        "text": {
+          "pl": "Jaką politykę powinno przyjąć miasto wobec nocnej sprzedaży alkoholu?",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "CUSTOM_ONLY",
+        "status": null,
+        "possibleAnswers": [
+          {
+            "id": null,
+            "text": {
+              "pl": "Nie przeszkadzać",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "6604a7127ccfd000081659dd",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Wprowadzić pilotażowo ograniczenia sprzedaży alkoholu w Śródmieściu w godzinach 22-6 rano",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "6604a7127ccfd000081659dd",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Zorganizować lokalne referenda w każdej dzielnicy",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "6604a7127ccfd000081659dd",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Zwiększyć działania Straży Miejskiej i Policji w przypadku naruszeń porządku przy nocnej sprzedaży i spożyciu alkoholu",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "6604a7127ccfd000081659dd",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Brak zdania/inna odpowiedź",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "6604a7127ccfd000081659dd",
+            "orientationIds": null
+          }
+        ]
+      },
+      {
+        "id": "6604a7127ccfd000081659dc",
+        "surveyId": null,
+        "categoryId": "6604a7017ccfd00008165998",
+        "text": {
+          "pl": "Liczebność i kompetencje Straży Miejskiej powinny być większe",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "6604a7147ccfd000081659df",
+        "surveyId": null,
+        "categoryId": "6604a7017ccfd00008165998",
+        "text": {
+          "pl": "Jak należy rozwiązać problem dzików w Warszawie?",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "CUSTOM_ONLY",
+        "status": null,
+        "possibleAnswers": [
+          {
+            "id": null,
+            "text": {
+              "pl": "Edukować mieszkańców i monitorować populację dzików, współpracować z kołami łowieckimi i nadleśnictwami w zarządzaniu liczebnością dzików",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "6604a7147ccfd000081659df",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Wydzielić tereny dla dzików i przenosić nadmiar zwierząt do odpowiednich miejsc w naturze",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "6604a7147ccfd000081659df",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Łapać i przesiedlać dziki do lasów poza miastem",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "6604a7147ccfd000081659df",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Prowadzić kampanie informacyjne o zachowaniu przy spotkaniu z dzikiem i stosować racjonalną politykę odpadów",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "6604a7147ccfd000081659df",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Instalować systemy eko odstraszania",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "6604a7147ccfd000081659df",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Brak zdania/inna odpowiedź",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "6604a7147ccfd000081659df",
+            "orientationIds": null
+          }
+        ]
+      },
+      {
+        "id": "66086c817ccfd00008281c9a",
+        "surveyId": null,
+        "categoryId": "6604a7017ccfd00008165998",
+        "text": {
+          "pl": "W jakiej dzielnicy mieszkasz?",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "CUSTOM_ONLY",
+        "status": null,
+        "possibleAnswers": [
+          {
+            "id": null,
+            "text": {
+              "pl": "Bemowo",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "66086c817ccfd00008281c9a",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Białołęka",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "66086c817ccfd00008281c9a",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Bielany",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "66086c817ccfd00008281c9a",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Mokotów",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "66086c817ccfd00008281c9a",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Ochota",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "66086c817ccfd00008281c9a",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Praga Południe",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "66086c817ccfd00008281c9a",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Praga Północ",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "66086c817ccfd00008281c9a",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Rembertów",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "66086c817ccfd00008281c9a",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Śródmieście",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "66086c817ccfd00008281c9a",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Targówek",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "66086c817ccfd00008281c9a",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Ursus",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "66086c817ccfd00008281c9a",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Ursynów",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "66086c817ccfd00008281c9a",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Wawer",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "66086c817ccfd00008281c9a",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Wesoła",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "66086c817ccfd00008281c9a",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Wilanów",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "66086c817ccfd00008281c9a",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Włochy",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "66086c817ccfd00008281c9a",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Wola",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "66086c817ccfd00008281c9a",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Żoliborz",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "66086c817ccfd00008281c9a",
+            "orientationIds": null
+          },
+          {
+            "id": null,
+            "text": {
+              "pl": "Pomiń",
+              "en": null,
+              "fr": null,
+              "pt": null,
+              "ru": null,
+              "sr": null
+            },
+            "weight": 1,
+            "questionId": "66086c817ccfd00008281c9a",
+            "orientationIds": null
+          }
+        ]
+      }
+    ],
+    "traits": []
+  },
+  "effects": {
+    "parties": [
+      {
+        "id": "6604a66a7ccfd00008165904",
+        "name": "Tobiasz Bocheński",
+        "color": "#133970",
+        "logoUrl": "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-bochenski_058334a9df.png"
+      },
+      {
+        "id": "6604a6757ccfd00008165908",
+        "name": "Magdalena Biejat",
+        "color": "#B5123F",
+        "logoUrl": "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-biejat_6a5bce9957.png"
+      },
+      {
+        "id": "6604a67d7ccfd0000816590b",
+        "name": "Przemysław Wipler",
+        "color": "#15253F",
+        "logoUrl": "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-wipler_5f09d6c415.png"
+      },
+      {
+        "id": "6604a6837ccfd00008165971",
+        "name": "Janusz Korwin-Mikke",
+        "color": "#0A0428",
+        "logoUrl": "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-korwin_4d26147959.png"
+      },
+      {
+        "id": "6604a6907ccfd0000816598b",
+        "name": "Romuald Starosielec",
+        "color": "#86181B",
+        "logoUrl": "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-starosielec_a44ca00ac7.png?315042.1999999881"
+      },
+      {
+        "id": "6604c2a87ccfd0000816852f",
+        "name": "Lewica",
+        "color": "#B5123F",
+        "logoUrl": "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-lewica_ca064d9efd.png?2906695.699999988"
+      },
+      {
+        "id": "6604c2ad7ccfd00008168530",
+        "name": "Prawo i Sprawiedliwość",
+        "color": "#133970",
+        "logoUrl": "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-pis_5afbad62f5.png?2924721"
+      },
+      {
+        "id": "6604c2b47ccfd00008168531",
+        "name": "Koalicja Obywatelska",
+        "color": "#D5213D",
+        "logoUrl": "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-ko_1_312ff88dae.png?2953781"
+      },
+      {
+        "id": "6604c2ba7ccfd00008168532",
+        "name": "Konfederacja i Bezpartyjni",
+        "color": "#15253F",
+        "logoUrl": "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-kib_133001c308.png?3060688.4000000358"
+      },
+      {
+        "id": "6604c2c17ccfd00008168533",
+        "name": "Ruch Naprawy Polski",
+        "color": "#86181B",
+        "logoUrl": "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-rnp_d17ffd444b.png?3018371.600000024"
+      },
+      {
+        "id": "6604c3f37ccfd00008168668",
+        "name": "KORWiN",
+        "color": "#0A0428",
+        "logoUrl": "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-ge_B_Qp_IMG_400x400_a1142e5503.jpg?3179975.199999988"
+      },
+      {
+        "id": "6604cbcd7ccfd000081688b2",
+        "name": "Rafał Trzaskowski",
+        "color": null,
+        "logoUrl": "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-trzaskowski_b8683368d0.png?5219280.900000036"
+      }
+    ],
+    "questions": [
+      {
+        "id": "6604a7057ccfd000081659cb",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [],
+            "parties": [
+              {
+                "id": "6604a6757ccfd00008165908"
+              },
+              {
+                "id": "6604a66a7ccfd00008165904"
+              },
+              {
+                "id": "6604a6907ccfd0000816598b"
+              }
+            ]
+          },
+          "disagree": {
+            "ideologies": [],
+            "parties": [
+              {
+                "id": "6604a67d7ccfd0000816590b"
+              },
+              {
+                "id": "6604a6837ccfd00008165971"
+              }
+            ]
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "6604a7077ccfd000081659cc",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [],
+            "parties": [
+              {
+                "id": "6604a6757ccfd00008165908"
+              },
+              {
+                "id": "6604a6907ccfd0000816598b"
+              },
+              {
+                "id": "6604a66a7ccfd00008165904"
+              }
+            ]
+          },
+          "disagree": {
+            "ideologies": [],
+            "parties": [
+              {
+                "id": "6604a67d7ccfd0000816590b"
+              },
+              {
+                "id": "6604a6837ccfd00008165971"
+              }
+            ]
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "6604a7087ccfd000081659cd",
+        "effects": {
+          "type": "CUSTOM_ONLY",
+          "agree": {
+            "ideologies": [],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [],
+            "parties": []
+          },
+          "custom": [
+            {
+              "text": {
+                "pl": "\"On już narasta od 30 lat...\""
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": [
+                {
+                  "id": "6604a6837ccfd00008165971"
+                }
+              ]
+            },
+            {
+              "text": {
+                "pl": "Skupienie na wsparciu emocjonalnym, mniejsze klasy, dostęp do psychologów"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": [
+                {
+                  "id": "6604a6757ccfd00008165908"
+                }
+              ]
+            },
+            {
+              "text": {
+                "pl": "Wzmocnienie profilaktyki i sportu, wprowadzenie bonu sportowego"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": [
+                {
+                  "id": "6604a66a7ccfd00008165904"
+                }
+              ]
+            },
+            {
+              "text": {
+                "pl": "Rozbudowa oferty zajęć pozalekcyjnych dla rozwijania pasji"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": [
+                {
+                  "id": "6604a6907ccfd0000816598b"
+                }
+              ]
+            },
+            {
+              "text": {
+                "pl": "Politycy powinni powierzyć ekspertom opracowanie właściwej strategii"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": [
+                {
+                  "id": "6604a67d7ccfd0000816590b"
+                }
+              ]
+            },
+            {
+              "text": {
+                "pl": "Brak zdania/inna odpowiedź"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": []
+            }
+          ]
+        }
+      },
+      {
+        "id": "6604a7087ccfd000081659ce",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [],
+            "parties": [
+              {
+                "id": "6604a6757ccfd00008165908"
+              },
+              {
+                "id": "6604a66a7ccfd00008165904"
+              },
+              {
+                "id": "6604a6907ccfd0000816598b"
+              }
+            ]
+          },
+          "disagree": {
+            "ideologies": [],
+            "parties": [
+              {
+                "id": "6604a6837ccfd00008165971"
+              }
+            ]
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "6604a7097ccfd000081659cf",
+        "effects": {
+          "type": "CUSTOM_ONLY",
+          "agree": {
+            "ideologies": [],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [],
+            "parties": []
+          },
+          "custom": [
+            {
+              "text": {
+                "pl": "Tak, ale tylko dla dzieci w wieku szkolnym i seniorów"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": [
+                {
+                  "id": "6604a6907ccfd0000816598b"
+                }
+              ]
+            },
+            {
+              "text": {
+                "pl": "Tak, ale tylko dla uczących się w Warszawie"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": [
+                {
+                  "id": "6604a66a7ccfd00008165904"
+                },
+                {
+                  "id": "6604a6757ccfd00008165908"
+                }
+              ]
+            },
+            {
+              "text": {
+                "pl": "Nie, powinna pozostać płatna"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": [
+                {
+                  "id": "6604a6837ccfd00008165971"
+                }
+              ]
+            },
+            {
+              "text": {
+                "pl": "Brak zdania/inna odpowiedź"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": []
+            }
+          ]
+        }
+      },
+      {
+        "id": "6604a70a7ccfd000081659d0",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [],
+            "parties": [
+              {
+                "id": "6604a6757ccfd00008165908"
+              }
+            ]
+          },
+          "disagree": {
+            "ideologies": [],
+            "parties": [
+              {
+                "id": "6604a6837ccfd00008165971"
+              },
+              {
+                "id": "6604a6907ccfd0000816598b"
+              },
+              {
+                "id": "6604a67d7ccfd0000816590b"
+              }
+            ]
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "6604a70b7ccfd000081659d1",
+        "effects": {
+          "type": "CUSTOM_ONLY",
+          "agree": {
+            "ideologies": [],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [],
+            "parties": []
+          },
+          "custom": [
+            {
+              "text": {
+                "pl": "Budowa parkingów podziemnych w centralnych częściach miasta "
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": [
+                {
+                  "id": "6604a66a7ccfd00008165904"
+                },
+                {
+                  "id": "6604a67d7ccfd0000816590b"
+                }
+              ]
+            },
+            {
+              "text": {
+                "pl": "Skupienie się na parkingach Park & Ride"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": [
+                {
+                  "id": "6604a6907ccfd0000816598b"
+                }
+              ]
+            },
+            {
+              "text": {
+                "pl": "Brak ingerencji urzędu w budowę parkingów"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": [
+                {
+                  "id": "6604a6837ccfd00008165971"
+                },
+                {
+                  "id": "6604a6757ccfd00008165908"
+                }
+              ]
+            },
+            {
+              "text": {
+                "pl": "Brak zdania/inna odpowiedź"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": []
+            }
+          ]
+        }
+      },
+      {
+        "id": "66086b827ccfd0000828171a",
+        "effects": {
+          "type": "CUSTOM_ONLY",
+          "agree": {
+            "ideologies": [],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [],
+            "parties": []
+          },
+          "custom": [
+            {
+              "text": {
+                "pl": "Poprawa punktualności"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": []
+            },
+            {
+              "text": {
+                "pl": "Zwiększenie częstotliwości kursowania metra, tramwajów etc."
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": []
+            },
+            {
+              "text": {
+                "pl": "Obniżenie ceny biletów komunikacyjnych"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": []
+            },
+            {
+              "text": {
+                "pl": "Otwarcie nowych linii komunikacji publicznej (bardziej dostosowanych do indywidualnych potrzeb)"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": []
+            },
+            {
+              "text": {
+                "pl": "Pomiń"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": []
+            }
+          ]
+        }
+      },
+      {
+        "id": "6604a70b7ccfd000081659d2",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [],
+            "parties": [
+              {
+                "id": "6604a6757ccfd00008165908"
+              },
+              {
+                "id": "6604a66a7ccfd00008165904"
+              },
+              {
+                "id": "6604a6907ccfd0000816598b"
+              }
+            ]
+          },
+          "disagree": {
+            "ideologies": [],
+            "parties": [
+              {
+                "id": "6604a67d7ccfd0000816590b"
+              },
+              {
+                "id": "6604a6837ccfd00008165971"
+              }
+            ]
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "6604a70c7ccfd000081659d3",
+        "effects": {
+          "type": "CUSTOM_ONLY",
+          "agree": {
+            "ideologies": [],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [],
+            "parties": []
+          },
+          "custom": [
+            {
+              "text": {
+                "pl": "Budować tanie mieszkania na wynajem z budżetu miasta"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": [
+                {
+                  "id": "6604a6757ccfd00008165908"
+                }
+              ]
+            },
+            {
+              "text": {
+                "pl": "Zwiększyć liczbę pozwoleń wydawanych deweloperom"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": [
+                {
+                  "id": "6604a67d7ccfd0000816590b"
+                },
+                {
+                  "id": "6604a66a7ccfd00008165904"
+                }
+              ]
+            },
+            {
+              "text": {
+                "pl": "Zmniejszać wymagania stawiane mieszkaniom"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": [
+                {
+                  "id": "6604a6837ccfd00008165971"
+                }
+              ]
+            },
+            {
+              "text": {
+                "pl": "Rozwijać budownictwo społeczne i spółdzielcze, finansować z dochodów ze sprzedaży nieruchomości komercyjnych"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": [
+                {
+                  "id": "6604a6907ccfd0000816598b"
+                }
+              ]
+            },
+            {
+              "text": {
+                "pl": "Brak zdania/inna odpowiedź"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": []
+            }
+          ]
+        }
+      },
+      {
+        "id": "6604a70c7ccfd000081659d4",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [],
+            "parties": [
+              {
+                "id": "6604a6757ccfd00008165908"
+              }
+            ]
+          },
+          "disagree": {
+            "ideologies": [],
+            "parties": [
+              {
+                "id": "6604a66a7ccfd00008165904"
+              },
+              {
+                "id": "6604a6837ccfd00008165971"
+              },
+              {
+                "id": "6604a6907ccfd0000816598b"
+              },
+              {
+                "id": "6604a67d7ccfd0000816590b"
+              }
+            ]
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "66086bae7ccfd0000828185f",
+        "effects": {
+          "type": "CUSTOM_ONLY",
+          "agree": {
+            "ideologies": [],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [],
+            "parties": []
+          },
+          "custom": [
+            {
+              "text": {
+                "pl": "Zdecydowanie się polepszyła"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": []
+            },
+            {
+              "text": {
+                "pl": "Umiarkowanie się polepszyła"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": []
+            },
+            {
+              "text": {
+                "pl": "Nie zmieniła się"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": []
+            },
+            {
+              "text": {
+                "pl": "Umiarkowanie się pogorszyła"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": []
+            },
+            {
+              "text": {
+                "pl": "Pomiń"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": []
+            }
+          ]
+        }
+      },
+      {
+        "id": "6604a70d7ccfd000081659d5",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [],
+            "parties": [
+              {
+                "id": "6604a6757ccfd00008165908"
+              },
+              {
+                "id": "6604a6907ccfd0000816598b"
+              },
+              {
+                "id": "6604a66a7ccfd00008165904"
+              }
+            ]
+          },
+          "disagree": {
+            "ideologies": [],
+            "parties": [
+              {
+                "id": "6604a67d7ccfd0000816590b"
+              },
+              {
+                "id": "6604a6837ccfd00008165971"
+              }
+            ]
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "6604a70e7ccfd000081659d6",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [],
+            "parties": [
+              {
+                "id": "6604a6837ccfd00008165971"
+              },
+              {
+                "id": "6604a66a7ccfd00008165904"
+              },
+              {
+                "id": "6604a6907ccfd0000816598b"
+              },
+              {
+                "id": "6604a67d7ccfd0000816590b"
+              }
+            ]
+          },
+          "disagree": {
+            "ideologies": [],
+            "parties": [
+              {
+                "id": "6604a6757ccfd00008165908"
+              }
+            ]
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "6604a70e7ccfd000081659d7",
+        "effects": {
+          "type": "CUSTOM_ONLY",
+          "agree": {
+            "ideologies": [],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [],
+            "parties": []
+          },
+          "custom": [
+            {
+              "text": {
+                "pl": "Zapewnić organizacjom pozarządowym preferencyjne warunki lokalowe, stabilne finansowanie i integrację ich wiedzy z polityką miasta"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": [
+                {
+                  "id": "6604a6757ccfd00008165908"
+                }
+              ]
+            },
+            {
+              "text": {
+                "pl": "Mieszkańcy powinni decydować o finansowaniu NGO poprzez budżet obywatelski"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": [
+                {
+                  "id": "6604a66a7ccfd00008165904"
+                }
+              ]
+            },
+            {
+              "text": {
+                "pl": "Wsparcie powinno być dostosowane do konkretnych inicjatyw, przejrzyste i otwarte"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": [
+                {
+                  "id": "6604a6907ccfd0000816598b"
+                }
+              ]
+            },
+            {
+              "text": {
+                "pl": "Zrezygnować z preferencyjnych warunków dla siedzib NGO-sów, zamiast tego tworzyć wspólne przestrzenie co-workingowe"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": [
+                {
+                  "id": "6604a67d7ccfd0000816590b"
+                }
+              ]
+            },
+            {
+              "text": {
+                "pl": "Przestać wspierać"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": [
+                {
+                  "id": "6604a6837ccfd00008165971"
+                }
+              ]
+            },
+            {
+              "text": {
+                "pl": "Brak zdania/inna odpowiedź"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": []
+            }
+          ]
+        }
+      },
+      {
+        "id": "6604a70f7ccfd000081659d8",
+        "effects": {
+          "type": "CUSTOM_ONLY",
+          "agree": {
+            "ideologies": [],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [],
+            "parties": []
+          },
+          "custom": [
+            {
+              "text": {
+                "pl": "Bezpośrednie rozmowy z mieszkańcami"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": [
+                {
+                  "id": "6604a6837ccfd00008165971"
+                }
+              ]
+            },
+            {
+              "text": {
+                "pl": "Organizować panele obywatelskie z reprezentatywną grupą obywateli do opracowywania rozwiązań"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": [
+                {
+                  "id": "6604a6757ccfd00008165908"
+                }
+              ]
+            },
+            {
+              "text": {
+                "pl": "Ustanowić obowiązkowe referenda i konsultacje społeczne przez aplikacje mobilne"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": [
+                {
+                  "id": "6604a66a7ccfd00008165904"
+                },
+                {
+                  "id": "6604a6907ccfd0000816598b"
+                }
+              ]
+            },
+            {
+              "text": {
+                "pl": "Uprościć proces konsultacji planów lokalnych, umożliwiać zgłaszanie uwag w czasie prezentacji projektu, głosowanie nad wariantami, oraz zwiększyć promowanie zaangażowania mieszkańców przez władze miasta"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": [
+                {
+                  "id": "6604a67d7ccfd0000816590b"
+                }
+              ]
+            },
+            {
+              "text": {
+                "pl": "Brak zdania/inna odpowiedź"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": []
+            }
+          ]
+        }
+      },
+      {
+        "id": "66086bcc7ccfd00008281878",
+        "effects": {
+          "type": "CUSTOM_ONLY",
+          "agree": {
+            "ideologies": [],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [],
+            "parties": []
+          },
+          "custom": [
+            {
+              "text": {
+                "pl": "Tak"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": []
+            },
+            {
+              "text": {
+                "pl": "Nie"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": []
+            },
+            {
+              "text": {
+                "pl": "Pomiń"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": []
+            }
+          ]
+        }
+      },
+      {
+        "id": "6604a7107ccfd000081659d9",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [],
+            "parties": [
+              {
+                "id": "6604a6757ccfd00008165908"
+              }
+            ]
+          },
+          "disagree": {
+            "ideologies": [],
+            "parties": [
+              {
+                "id": "6604a66a7ccfd00008165904"
+              },
+              {
+                "id": "6604a67d7ccfd0000816590b"
+              },
+              {
+                "id": "6604a6837ccfd00008165971"
+              },
+              {
+                "id": "6604a6907ccfd0000816598b"
+              }
+            ]
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "6604a7107ccfd000081659da",
+        "effects": {
+          "type": "CUSTOM_ONLY",
+          "agree": {
+            "ideologies": [],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [],
+            "parties": []
+          },
+          "custom": [
+            {
+              "text": {
+                "pl": "Tak, Warszawa powinna być przyjazna kierowcom, należy zaprzestać wprowadzania regulacji uderzających w kierowców, zwężania ulic, etc."
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": [
+                {
+                  "id": "6604a6837ccfd00008165971"
+                },
+                {
+                  "id": "6604a67d7ccfd0000816590b"
+                }
+              ]
+            },
+            {
+              "text": {
+                "pl": "Tak, Warszawa powinna być przyjazna kierowcom, jednak należy odnaleźć balans pomiędzy regulacjami środowiskowymi a racjami kierowców."
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": [
+                {
+                  "id": "6604a66a7ccfd00008165904"
+                }
+              ]
+            },
+            {
+              "text": {
+                "pl": "Tak, powinna być przyjazna wszystkim, również kierowcom. Należy znaleźć kompromis pomiędzy wszystkimi rodzajami lokomocji"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": [
+                {
+                  "id": "6604a6907ccfd0000816598b"
+                }
+              ]
+            },
+            {
+              "text": {
+                "pl": "Warszawa powinna być miastem zielonym, powinniśmy skupić się na rozwoju komunikacji miejskiej"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": [
+                {
+                  "id": "6604a6757ccfd00008165908"
+                }
+              ]
+            },
+            {
+              "text": {
+                "pl": "Brak zdania/inna odpowiedź"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": []
+            }
+          ]
+        }
+      },
+      {
+        "id": "6604a7117ccfd000081659db",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [],
+            "parties": [
+              {
+                "id": "6604a6757ccfd00008165908"
+              },
+              {
+                "id": "6604a6907ccfd0000816598b"
+              }
+            ]
+          },
+          "disagree": {
+            "ideologies": [],
+            "parties": [
+              {
+                "id": "6604a66a7ccfd00008165904"
+              },
+              {
+                "id": "6604a67d7ccfd0000816590b"
+              },
+              {
+                "id": "6604a6837ccfd00008165971"
+              }
+            ]
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "66086c167ccfd00008281910",
+        "effects": {
+          "type": "CUSTOM_ONLY",
+          "agree": {
+            "ideologies": [],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [],
+            "parties": []
+          },
+          "custom": [
+            {
+              "text": {
+                "pl": "To duży problem"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": []
+            },
+            {
+              "text": {
+                "pl": "To umiarkowany problem"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": []
+            },
+            {
+              "text": {
+                "pl": "Nie dotyczy"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": []
+            },
+            {
+              "text": {
+                "pl": "Pomiń"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": []
+            }
+          ]
+        }
+      },
+      {
+        "id": "6604a7137ccfd000081659de",
+        "effects": {
+          "type": "CUSTOM_ONLY",
+          "agree": {
+            "ideologies": [],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [],
+            "parties": []
+          },
+          "custom": [
+            {
+              "text": {
+                "pl": "Inspirować do życia pełnego pasji tworzenia"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": [
+                {
+                  "id": "6604a6907ccfd0000816598b"
+                }
+              ]
+            },
+            {
+              "text": {
+                "pl": "Przestać o tym gadać"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": [
+                {
+                  "id": "6604a6837ccfd00008165971"
+                }
+              ]
+            },
+            {
+              "text": {
+                "pl": "W każdej szkole powinien pracować profesjonalny zespół psychologiczny, otwarty na współpracę z dziećmi, rodzicami i nauczycielami"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": [
+                {
+                  "id": "6604a6757ccfd00008165908"
+                }
+              ]
+            },
+            {
+              "text": {
+                "pl": "Zainwestować w poradnie psychologiczno-pedagogiczne, a także wprowadzić bon na usługi z zakresu psychiatrii dzieci i młodzieży do wykorzystania w placówkach zdrowia"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": [
+                {
+                  "id": "6604a66a7ccfd00008165904"
+                }
+              ]
+            },
+            {
+              "text": {
+                "pl": "Współpracować z ośrodkami naukowymi w celu stworzenia kompleksowego planu profilaktyki zdrowia psychicznego młodzieży"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": [
+                {
+                  "id": "6604a67d7ccfd0000816590b"
+                }
+              ]
+            },
+            {
+              "text": {
+                "pl": "Brak zdania/inna odpowiedź"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": []
+            }
+          ]
+        }
+      },
+      {
+        "id": "6604a7127ccfd000081659dd",
+        "effects": {
+          "type": "CUSTOM_ONLY",
+          "agree": {
+            "ideologies": [],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [],
+            "parties": []
+          },
+          "custom": [
+            {
+              "text": {
+                "pl": "Nie przeszkadzać"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": [
+                {
+                  "id": "6604a6837ccfd00008165971"
+                }
+              ]
+            },
+            {
+              "text": {
+                "pl": "Wprowadzić pilotażowo ograniczenia sprzedaży alkoholu w Śródmieściu w godzinach 22-6 rano"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": [
+                {
+                  "id": "6604a6757ccfd00008165908"
+                }
+              ]
+            },
+            {
+              "text": {
+                "pl": "Zorganizować lokalne referenda w każdej dzielnicy"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": [
+                {
+                  "id": "6604a66a7ccfd00008165904"
+                },
+                {
+                  "id": "6604a6907ccfd0000816598b"
+                }
+              ]
+            },
+            {
+              "text": {
+                "pl": "Zwiększyć działania Straży Miejskiej i Policji w przypadku naruszeń porządku przy nocnej sprzedaży i spożyciu alkoholu"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": [
+                {
+                  "id": "6604a67d7ccfd0000816590b"
+                }
+              ]
+            },
+            {
+              "text": {
+                "pl": "Brak zdania/inna odpowiedź"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": []
+            }
+          ]
+        }
+      },
+      {
+        "id": "6604a7127ccfd000081659dc",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [],
+            "parties": [
+              {
+                "id": "6604a6757ccfd00008165908"
+              },
+              {
+                "id": "6604a67d7ccfd0000816590b"
+              }
+            ]
+          },
+          "disagree": {
+            "ideologies": [],
+            "parties": [
+              {
+                "id": "6604a6837ccfd00008165971"
+              },
+              {
+                "id": "6604a66a7ccfd00008165904"
+              },
+              {
+                "id": "6604a6907ccfd0000816598b"
+              }
+            ]
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "6604a7147ccfd000081659df",
+        "effects": {
+          "type": "CUSTOM_ONLY",
+          "agree": {
+            "ideologies": [],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [],
+            "parties": []
+          },
+          "custom": [
+            {
+              "text": {
+                "pl": "Edukować mieszkańców i monitorować populację dzików, współpracować z kołami łowieckimi i nadleśnictwami w zarządzaniu liczebnością dzików"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": [
+                {
+                  "id": "6604a67d7ccfd0000816590b"
+                }
+              ]
+            },
+            {
+              "text": {
+                "pl": "Wydzielić tereny dla dzików i przenosić nadmiar zwierząt do odpowiednich miejsc w naturze"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": [
+                {
+                  "id": "6604a6907ccfd0000816598b"
+                }
+              ]
+            },
+            {
+              "text": {
+                "pl": "Łapać i przesiedlać dziki do lasów poza miastem"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": [
+                {
+                  "id": "6604a66a7ccfd00008165904"
+                }
+              ]
+            },
+            {
+              "text": {
+                "pl": "Prowadzić kampanie informacyjne o zachowaniu przy spotkaniu z dzikiem i stosować racjonalną politykę odpadów"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": [
+                {
+                  "id": "6604a6757ccfd00008165908"
+                }
+              ]
+            },
+            {
+              "text": {
+                "pl": "Instalować systemy eko odstraszania"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": [
+                {
+                  "id": "6604a6837ccfd00008165971"
+                }
+              ]
+            },
+            {
+              "text": {
+                "pl": "Brak zdania/inna odpowiedź"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": []
+            }
+          ]
+        }
+      },
+      {
+        "id": "66086c817ccfd00008281c9a",
+        "effects": {
+          "type": "CUSTOM_ONLY",
+          "agree": {
+            "ideologies": [],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [],
+            "parties": []
+          },
+          "custom": [
+            {
+              "text": {
+                "pl": "Bemowo"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": []
+            },
+            {
+              "text": {
+                "pl": "Białołęka"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": []
+            },
+            {
+              "text": {
+                "pl": "Bielany"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": []
+            },
+            {
+              "text": {
+                "pl": "Mokotów"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": []
+            },
+            {
+              "text": {
+                "pl": "Ochota"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": []
+            },
+            {
+              "text": {
+                "pl": "Praga Południe"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": []
+            },
+            {
+              "text": {
+                "pl": "Praga Północ"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": []
+            },
+            {
+              "text": {
+                "pl": "Rembertów"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": []
+            },
+            {
+              "text": {
+                "pl": "Śródmieście"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": []
+            },
+            {
+              "text": {
+                "pl": "Targówek"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": []
+            },
+            {
+              "text": {
+                "pl": "Ursus"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": []
+            },
+            {
+              "text": {
+                "pl": "Ursynów"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": []
+            },
+            {
+              "text": {
+                "pl": "Wawer"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": []
+            },
+            {
+              "text": {
+                "pl": "Wesoła"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": []
+            },
+            {
+              "text": {
+                "pl": "Wilanów"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": []
+            },
+            {
+              "text": {
+                "pl": "Włochy"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": []
+            },
+            {
+              "text": {
+                "pl": "Wola"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": []
+            },
+            {
+              "text": {
+                "pl": "Żoliborz"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": []
+            },
+            {
+              "text": {
+                "pl": "Pomiń"
+              },
+              "weight": 1,
+              "ideologies": [],
+              "parties": []
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

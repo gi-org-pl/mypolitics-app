@@ -17,10 +17,24 @@ describe("toAppModule()", () => {
         ],
       };
 
-      expect(toAppModule(module, "en", "pl").values).toEqual({
-        title: "Committees",
-        "label.empty": "Brak",
-        visibleRows: 3,
+      expect(toAppModule(module, "en", "pl")).toMatchObject({
+        config: { visibleRows: 3 },
+        copies: { title: "Committees", "label.empty": "Brak" },
+      });
+    });
+
+    it("keeps a text of a key whose kind is a text among the copies, though it is held once", () => {
+      const module: ResultModuleDraft = {
+        ...createTestDraft().resultModules[0],
+        values: [
+          { key: "description", value: "Opis" },
+          { key: "selection", value: "all" },
+        ],
+      };
+
+      expect(toAppModule(module, "en", "pl")).toMatchObject({
+        config: { selection: "all" },
+        copies: { description: "Opis" },
       });
     });
   });
@@ -32,7 +46,10 @@ describe("toAppModule()", () => {
         values: [{ key: "title", value: { de: "Parteien" } }],
       };
 
-      expect(toAppModule(module, "en", "pl").values).toEqual({});
+      expect(toAppModule(module, "en", "pl")).toMatchObject({
+        config: {},
+        copies: {},
+      });
     });
   });
 });

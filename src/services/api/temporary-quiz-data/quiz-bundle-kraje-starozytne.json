@@ -1,0 +1,1760 @@
+{
+  "project": {
+    "name": {
+      "pl": "Test na kraje starożytne"
+    },
+    "defaultLanguage": "pl",
+    "supportedLanguages": ["pl"]
+  },
+  "survey": {
+    "title": {
+      "pl": "Test na kraje starożytne"
+    },
+    "description": {
+      "pl": "Imperializm czy pacyfizm? Ateny czy Sparta? Sprawdź swoje poglądy z okresu starożynego!"
+    },
+    "type": "OFFICIAL",
+    "isPublic": true,
+    "logoUrl": null,
+    "imageUrl": null,
+    "averageFinishTime": 11,
+    "categories": [],
+    "orientations": [
+      {
+        "id": "606d8643-9e9c-4380-8006-44d1c3000000",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "Imperializm"
+        },
+        "description": {
+          "pl": "Ideologia dążąca do rozrostu własnego państwa kosztem innych."
+        },
+        "color": "#f44336",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617790529112-Militaryzm.png",
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "606d8762-9e9c-4380-8006-44fd69000000",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "Pacyfizm"
+        },
+        "description": {
+          "pl": "Ideologia dążąca jedynie do obrony swojego terenu, nie zakłada ekspansji kosztem innych krajów."
+        },
+        "color": "#2196f3",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617790817204-Osiad%25C5%2582o%25C5%259B%25C4%2587%25202.png",
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "606d87af-9e9c-4380-8006-450830000000",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "Rozwój Militarny"
+        },
+        "description": {
+          "pl": "Rozwój militarny, stawia wyżej wojsko od gospodarki."
+        },
+        "color": "#000000",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617790891955-Wojsko.png",
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "606d87d9-9e9c-4380-8006-450cb8000000",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "Rozwój gospodarczy"
+        },
+        "description": {
+          "pl": "Stawianie rozwoju gospodarczego jako rzecz ważniejszą od rozwoju militarnego."
+        },
+        "color": "#ffeb3b",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617791037622-Gospodarka.png",
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "606d8876-9e9c-4380-8006-45208a000000",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "Pro-Spartańskość"
+        },
+        "description": {
+          "pl": "Sparta, to największy wróg Aten, zawsze rywalizowali o hegemonię w Grecji."
+        },
+        "color": "#ff5722",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617791093313-Sparta.png",
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "606d88a3-9e9c-4380-8006-4525d2000000",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "Pro-Ateńskość"
+        },
+        "description": {
+          "pl": "Ateny, starożytne mocarstwo rywalizujące ze Spartą, lecz czasem dla dobra Grecji jednoczyli się pod jednym sztandarem."
+        },
+        "color": "#03a9f4",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617791317517-Ateny.png",
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "606d88c0-9e9c-4380-8006-452c27000000",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "Pro-Rzymskość"
+        },
+        "description": {
+          "pl": "Imperium starożytności, ich największy wróg to Kartagina."
+        },
+        "color": "#e91e63",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617791167980-Rzym.png",
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "606d88dc-9e9c-4380-8006-453104000000",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "Pro-Kartagińskość"
+        },
+        "description": {
+          "pl": "Kartagina jest uważana za śmiertelnego wroga Rzymu, która prawie doprowadziła do jego upadku."
+        },
+        "color": "#607d8b",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617791193972-Kartagina.png",
+        "explanation": null,
+        "linkedOrientations": []
+      }
+    ],
+    "questions": [
+      {
+        "id": "606d89af-9e9c-4380-8006-455172000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Rzymskie legiony to najlepsza formacja wojskowa."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["606d88c0-9e9c-4380-8006-452c27000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["606d88c0-9e9c-4380-8006-452c27000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["606d88dc-9e9c-4380-8006-453104000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["606d88dc-9e9c-4380-8006-453104000000"]
+          }
+        ]
+      },
+      {
+        "id": "606d89e3-9e9c-4380-8006-455719000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Rozwój kulturalny jest bardzo ważny, także dzięki niemu, jesteśmy lepsi od barbarzyńców."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606d88c0-9e9c-4380-8006-452c27000000",
+              "606d88a3-9e9c-4380-8006-4525d2000000",
+              "606d87d9-9e9c-4380-8006-450cb8000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606d88c0-9e9c-4380-8006-452c27000000",
+              "606d88a3-9e9c-4380-8006-4525d2000000",
+              "606d87d9-9e9c-4380-8006-450cb8000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606d8876-9e9c-4380-8006-45208a000000",
+              "606d87af-9e9c-4380-8006-450830000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606d8876-9e9c-4380-8006-45208a000000",
+              "606d87af-9e9c-4380-8006-450830000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606d8a28-9e9c-4380-8006-4561aa000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Hannibal był najlepszym starożytnym generałem."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["606d88dc-9e9c-4380-8006-453104000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["606d88dc-9e9c-4380-8006-453104000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["606d88c0-9e9c-4380-8006-452c27000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["606d88c0-9e9c-4380-8006-452c27000000"]
+          }
+        ]
+      },
+      {
+        "id": "606d8a29-9e9c-4380-8006-4561ab000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Demokracja jest lepsza od oligarchii lub innych ustrojów totalitarnych."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["606d88a3-9e9c-4380-8006-4525d2000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["606d88a3-9e9c-4380-8006-4525d2000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606d8876-9e9c-4380-8006-45208a000000",
+              "606d88dc-9e9c-4380-8006-453104000000",
+              "606d88c0-9e9c-4380-8006-452c27000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606d8876-9e9c-4380-8006-45208a000000",
+              "606d88dc-9e9c-4380-8006-453104000000",
+              "606d88c0-9e9c-4380-8006-452c27000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606d8a76-9e9c-4380-8006-456e73000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Ludzi powinno się dzielić na grupy majątkowe i według ich statusu materialnego przyznawać im prawa."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606d88c0-9e9c-4380-8006-452c27000000",
+              "606d88dc-9e9c-4380-8006-453104000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606d88c0-9e9c-4380-8006-452c27000000",
+              "606d88dc-9e9c-4380-8006-453104000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606d88a3-9e9c-4380-8006-4525d2000000",
+              "606d8876-9e9c-4380-8006-45208a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606d88a3-9e9c-4380-8006-4525d2000000",
+              "606d8876-9e9c-4380-8006-45208a000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606d8ab0-9e9c-4380-8006-45770f000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Właściciel niewolników powinien robić z nimi co mu się żywnie podoba (w tym tortury)."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606d8876-9e9c-4380-8006-45208a000000",
+              "606d88c0-9e9c-4380-8006-452c27000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606d8876-9e9c-4380-8006-45208a000000",
+              "606d88c0-9e9c-4380-8006-452c27000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606d88dc-9e9c-4380-8006-453104000000",
+              "606d88a3-9e9c-4380-8006-4525d2000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606d88dc-9e9c-4380-8006-453104000000",
+              "606d88a3-9e9c-4380-8006-4525d2000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606d8b0a-9e9c-4380-8006-45830a000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Przewaga wojskowa jest ważniejsza na morzu, niż na lądzie."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606d88a3-9e9c-4380-8006-4525d2000000",
+              "606d88dc-9e9c-4380-8006-453104000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606d88a3-9e9c-4380-8006-4525d2000000",
+              "606d88dc-9e9c-4380-8006-453104000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606d88c0-9e9c-4380-8006-452c27000000",
+              "606d8876-9e9c-4380-8006-45208a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606d88c0-9e9c-4380-8006-452c27000000",
+              "606d8876-9e9c-4380-8006-45208a000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606d8b3f-9e9c-4380-8006-4588ae000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Powinna być obowiązkowa służba wojskowa."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606d8876-9e9c-4380-8006-45208a000000",
+              "606d8643-9e9c-4380-8006-44d1c3000000",
+              "606d87af-9e9c-4380-8006-450830000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606d8876-9e9c-4380-8006-45208a000000",
+              "606d8643-9e9c-4380-8006-44d1c3000000",
+              "606d87af-9e9c-4380-8006-450830000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606d88dc-9e9c-4380-8006-453104000000",
+              "606d88c0-9e9c-4380-8006-452c27000000",
+              "606d88a3-9e9c-4380-8006-4525d2000000",
+              "606d8762-9e9c-4380-8006-44fd69000000",
+              "606d87d9-9e9c-4380-8006-450cb8000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606d88dc-9e9c-4380-8006-453104000000",
+              "606d88c0-9e9c-4380-8006-452c27000000",
+              "606d88a3-9e9c-4380-8006-4525d2000000",
+              "606d8762-9e9c-4380-8006-44fd69000000",
+              "606d87d9-9e9c-4380-8006-450cb8000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606d8b66-9e9c-4380-8006-458b62000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Państwa powinny skupiać się na podbojach i rozwojach terytorialnych, a nie osiadłości i bronienia tylko skrawka terenu."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606d8643-9e9c-4380-8006-44d1c3000000",
+              "606d87af-9e9c-4380-8006-450830000000",
+              "606d8876-9e9c-4380-8006-45208a000000",
+              "606d88c0-9e9c-4380-8006-452c27000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606d8643-9e9c-4380-8006-44d1c3000000",
+              "606d87af-9e9c-4380-8006-450830000000",
+              "606d8876-9e9c-4380-8006-45208a000000",
+              "606d88c0-9e9c-4380-8006-452c27000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606d8762-9e9c-4380-8006-44fd69000000",
+              "606d87d9-9e9c-4380-8006-450cb8000000",
+              "606d88a3-9e9c-4380-8006-4525d2000000",
+              "606d88dc-9e9c-4380-8006-453104000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606d8762-9e9c-4380-8006-44fd69000000",
+              "606d87d9-9e9c-4380-8006-450cb8000000",
+              "606d88a3-9e9c-4380-8006-4525d2000000",
+              "606d88dc-9e9c-4380-8006-453104000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606eac9f-9e9c-4380-8006-5914d6000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Skupianie się na rozwoju gospodarki i kultury jest bez sensu, wraz z podbojami militarnymi gospodarka automatycznie się rozwija."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606d8643-9e9c-4380-8006-44d1c3000000",
+              "606d87af-9e9c-4380-8006-450830000000",
+              "606d8876-9e9c-4380-8006-45208a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606d8643-9e9c-4380-8006-44d1c3000000",
+              "606d87af-9e9c-4380-8006-450830000000",
+              "606d8876-9e9c-4380-8006-45208a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606d8762-9e9c-4380-8006-44fd69000000",
+              "606d87d9-9e9c-4380-8006-450cb8000000",
+              "606d88a3-9e9c-4380-8006-4525d2000000",
+              "606d88c0-9e9c-4380-8006-452c27000000",
+              "606d88dc-9e9c-4380-8006-453104000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606d8762-9e9c-4380-8006-44fd69000000",
+              "606d87d9-9e9c-4380-8006-450cb8000000",
+              "606d88a3-9e9c-4380-8006-4525d2000000",
+              "606d88c0-9e9c-4380-8006-452c27000000",
+              "606d88dc-9e9c-4380-8006-453104000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606ead1c-9e9c-4380-8006-591b29000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Prawdziwy mężczyzna to taki, który był w wojsku i ukończył szkolenia."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606d8643-9e9c-4380-8006-44d1c3000000",
+              "606d87af-9e9c-4380-8006-450830000000",
+              "606d8876-9e9c-4380-8006-45208a000000",
+              "606d88dc-9e9c-4380-8006-453104000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606d8643-9e9c-4380-8006-44d1c3000000",
+              "606d87af-9e9c-4380-8006-450830000000",
+              "606d8876-9e9c-4380-8006-45208a000000",
+              "606d88dc-9e9c-4380-8006-453104000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606d8762-9e9c-4380-8006-44fd69000000",
+              "606d87d9-9e9c-4380-8006-450cb8000000",
+              "606d88a3-9e9c-4380-8006-4525d2000000",
+              "606d88c0-9e9c-4380-8006-452c27000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606d8762-9e9c-4380-8006-44fd69000000",
+              "606d87d9-9e9c-4380-8006-450cb8000000",
+              "606d88a3-9e9c-4380-8006-4525d2000000",
+              "606d88c0-9e9c-4380-8006-452c27000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606eae3d-9e9c-4380-8006-592d8b000000",
+        "categoryId": null,
+        "text": {
+          "pl": "W wojnach Punnickich popierałem Rzym."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["606d88c0-9e9c-4380-8006-452c27000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["606d88c0-9e9c-4380-8006-452c27000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["606d88dc-9e9c-4380-8006-453104000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["606d88dc-9e9c-4380-8006-453104000000"]
+          }
+        ]
+      },
+      {
+        "id": "606eae3e-9e9c-4380-8006-592d8c000000",
+        "categoryId": null,
+        "text": {
+          "pl": "W historii starożytnej Grecji bardziej lubię czasy, w których Sparta i Ateny się jednoczyły przeciw Persom, niż kiedy walczyły między sobą."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["606d8762-9e9c-4380-8006-44fd69000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["606d8762-9e9c-4380-8006-44fd69000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["606d8643-9e9c-4380-8006-44d1c3000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["606d8643-9e9c-4380-8006-44d1c3000000"]
+          }
+        ]
+      },
+      {
+        "id": "606eae3f-9e9c-4380-8006-592d8d000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Moją ulubioną starożytną formacją wojskową jest falanga."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606d88a3-9e9c-4380-8006-4525d2000000",
+              "606d8876-9e9c-4380-8006-45208a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606d88a3-9e9c-4380-8006-4525d2000000",
+              "606d8876-9e9c-4380-8006-45208a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606d88c0-9e9c-4380-8006-452c27000000",
+              "606d88dc-9e9c-4380-8006-453104000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606d88c0-9e9c-4380-8006-452c27000000",
+              "606d88dc-9e9c-4380-8006-453104000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606eaf9e-9e9c-4380-8006-593e2c000000",
+        "categoryId": null,
+        "text": {
+          "pl": "#Je*aćMacedonięGreckiegoUzurpatora"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606d88c0-9e9c-4380-8006-452c27000000",
+              "606d88a3-9e9c-4380-8006-4525d2000000",
+              "606d8876-9e9c-4380-8006-45208a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606d88c0-9e9c-4380-8006-452c27000000",
+              "606d88a3-9e9c-4380-8006-4525d2000000",
+              "606d8876-9e9c-4380-8006-45208a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["606d88dc-9e9c-4380-8006-453104000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["606d88dc-9e9c-4380-8006-453104000000"]
+          }
+        ]
+      },
+      {
+        "id": "606eafd9-9e9c-4380-8006-5941c0000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Żołnierze Spartańscy byli lepsi od Ateńskich."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["606d8876-9e9c-4380-8006-45208a000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["606d8876-9e9c-4380-8006-45208a000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["606d88a3-9e9c-4380-8006-4525d2000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["606d88a3-9e9c-4380-8006-4525d2000000"]
+          }
+        ]
+      },
+      {
+        "id": "606eb2b2-9e9c-4380-8006-597e43000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Większość funduszy państwa powinno iść na wojsko."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606d87af-9e9c-4380-8006-450830000000",
+              "606d8876-9e9c-4380-8006-45208a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606d87af-9e9c-4380-8006-450830000000",
+              "606d8876-9e9c-4380-8006-45208a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606d87d9-9e9c-4380-8006-450cb8000000",
+              "606d88a3-9e9c-4380-8006-4525d2000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606d87d9-9e9c-4380-8006-450cb8000000",
+              "606d88a3-9e9c-4380-8006-4525d2000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606eb2ed-9e9c-4380-8006-598564000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Kartagińczycy to barbarzyńcy."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["606d88c0-9e9c-4380-8006-452c27000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["606d88c0-9e9c-4380-8006-452c27000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["606d88dc-9e9c-4380-8006-453104000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["606d88dc-9e9c-4380-8006-453104000000"]
+          }
+        ]
+      },
+      {
+        "id": "606eb39b-9e9c-4380-8006-5994ab000000",
+        "categoryId": null,
+        "text": {
+          "pl": "W bitwie ważniejsza jest jakość niż ilość żołnierzy."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606d8876-9e9c-4380-8006-45208a000000",
+              "606d88dc-9e9c-4380-8006-453104000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606d8876-9e9c-4380-8006-45208a000000",
+              "606d88dc-9e9c-4380-8006-453104000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606d88c0-9e9c-4380-8006-452c27000000",
+              "606d88a3-9e9c-4380-8006-4525d2000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606d88c0-9e9c-4380-8006-452c27000000",
+              "606d88a3-9e9c-4380-8006-4525d2000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606eb3c5-9e9c-4380-8006-5998ba000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Rozpad imperium Rzymskiego to jedna z najgorszych rzeczy, która przydarzyła się ludzkości."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["606d88c0-9e9c-4380-8006-452c27000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["606d88c0-9e9c-4380-8006-452c27000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["606d88dc-9e9c-4380-8006-453104000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["606d88dc-9e9c-4380-8006-453104000000"]
+          }
+        ]
+      },
+      {
+        "id": "606eb46b-9e9c-4380-8006-59a81e000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Podczas narodzin dziecka trzeba sprawdzać jego posturę, jeśli będzie słabe i wątłe, trzeba się go pozbyć."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["606d8876-9e9c-4380-8006-45208a000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["606d8876-9e9c-4380-8006-45208a000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["606d88a3-9e9c-4380-8006-4525d2000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["606d88a3-9e9c-4380-8006-4525d2000000"]
+          }
+        ]
+      },
+      {
+        "id": "606eb55f-9e9c-4380-8006-59ba43000000",
+        "categoryId": null,
+        "text": {
+          "pl": "To wielkie imperia rozwijały ludzkość, tak jak Cesarstwo Rzymskie."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606d8876-9e9c-4380-8006-45208a000000",
+              "606d88c0-9e9c-4380-8006-452c27000000",
+              "606d8643-9e9c-4380-8006-44d1c3000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606d8876-9e9c-4380-8006-45208a000000",
+              "606d88c0-9e9c-4380-8006-452c27000000",
+              "606d8643-9e9c-4380-8006-44d1c3000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606d88dc-9e9c-4380-8006-453104000000",
+              "606d88a3-9e9c-4380-8006-4525d2000000",
+              "606d8762-9e9c-4380-8006-44fd69000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606d88dc-9e9c-4380-8006-453104000000",
+              "606d88a3-9e9c-4380-8006-4525d2000000",
+              "606d8762-9e9c-4380-8006-44fd69000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606eb5b9-9e9c-4380-8006-59c248000000",
+        "categoryId": null,
+        "text": {
+          "pl": "W bitwie nie potrzebna jest przewaga technologiczna i taktyczna, dobry żołnierz to podstawa."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606d8876-9e9c-4380-8006-45208a000000",
+              "606d87af-9e9c-4380-8006-450830000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606d8876-9e9c-4380-8006-45208a000000",
+              "606d87af-9e9c-4380-8006-450830000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606d88a3-9e9c-4380-8006-4525d2000000",
+              "606d88dc-9e9c-4380-8006-453104000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606d88a3-9e9c-4380-8006-4525d2000000",
+              "606d88dc-9e9c-4380-8006-453104000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606eb605-9e9c-4380-8006-59c634000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Najlepszą obroną jest atak."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606d88c0-9e9c-4380-8006-452c27000000",
+              "606d8876-9e9c-4380-8006-45208a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606d88c0-9e9c-4380-8006-452c27000000",
+              "606d8876-9e9c-4380-8006-45208a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606d88a3-9e9c-4380-8006-4525d2000000",
+              "606d88dc-9e9c-4380-8006-453104000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606d88a3-9e9c-4380-8006-4525d2000000",
+              "606d88dc-9e9c-4380-8006-453104000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606ee700-9e9c-4380-8006-5eb987000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Najlepiej jest, kiedy państwem rządzi jedna osoba (obojętnie, czy wybrana w demokracji czy nie, po prostu ma rządzić jedna osoba)."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606d88a3-9e9c-4380-8006-4525d2000000",
+              "606d88c0-9e9c-4380-8006-452c27000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606d88a3-9e9c-4380-8006-4525d2000000",
+              "606d88c0-9e9c-4380-8006-452c27000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606d88dc-9e9c-4380-8006-453104000000",
+              "606d8876-9e9c-4380-8006-45208a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606d88dc-9e9c-4380-8006-453104000000",
+              "606d8876-9e9c-4380-8006-45208a000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606ee868-9e9c-4380-8006-5edc46000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Wrogów trzeba zwalczać, nie starać się żyć z nimi w pokoju."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606d8643-9e9c-4380-8006-44d1c3000000",
+              "606d8876-9e9c-4380-8006-45208a000000",
+              "606d88c0-9e9c-4380-8006-452c27000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606d8643-9e9c-4380-8006-44d1c3000000",
+              "606d8876-9e9c-4380-8006-45208a000000",
+              "606d88c0-9e9c-4380-8006-452c27000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606d8762-9e9c-4380-8006-44fd69000000",
+              "606d88a3-9e9c-4380-8006-4525d2000000",
+              "606d88dc-9e9c-4380-8006-453104000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606d8762-9e9c-4380-8006-44fd69000000",
+              "606d88a3-9e9c-4380-8006-4525d2000000",
+              "606d88dc-9e9c-4380-8006-453104000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606ee88c-9e9c-4380-8006-5eddb1000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Wolę walkę na otwartym terenie, niż oblężenia."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606d8876-9e9c-4380-8006-45208a000000",
+              "606d88c0-9e9c-4380-8006-452c27000000",
+              "606d88dc-9e9c-4380-8006-453104000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606d8876-9e9c-4380-8006-45208a000000",
+              "606d88c0-9e9c-4380-8006-452c27000000",
+              "606d88dc-9e9c-4380-8006-453104000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["606d88a3-9e9c-4380-8006-4525d2000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["606d88a3-9e9c-4380-8006-4525d2000000"]
+          }
+        ]
+      },
+      {
+        "id": "606ee8f3-9e9c-4380-8006-5ee501000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Wojsko stanowi siłę państwa."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606d8643-9e9c-4380-8006-44d1c3000000",
+              "606d87af-9e9c-4380-8006-450830000000",
+              "606d8876-9e9c-4380-8006-45208a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606d8643-9e9c-4380-8006-44d1c3000000",
+              "606d87af-9e9c-4380-8006-450830000000",
+              "606d8876-9e9c-4380-8006-45208a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606d8762-9e9c-4380-8006-44fd69000000",
+              "606d87d9-9e9c-4380-8006-450cb8000000",
+              "606d88a3-9e9c-4380-8006-4525d2000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606d8762-9e9c-4380-8006-44fd69000000",
+              "606d87d9-9e9c-4380-8006-450cb8000000",
+              "606d88a3-9e9c-4380-8006-4525d2000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "60744680-9e9c-4380-8006-9ebd09000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Żołnierze powinni przechodzić trening który czasem może być brutalny."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606d8876-9e9c-4380-8006-45208a000000",
+              "606d88c0-9e9c-4380-8006-452c27000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606d8876-9e9c-4380-8006-45208a000000",
+              "606d88c0-9e9c-4380-8006-452c27000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606d88dc-9e9c-4380-8006-453104000000",
+              "606d88a3-9e9c-4380-8006-4525d2000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606d88dc-9e9c-4380-8006-453104000000",
+              "606d88a3-9e9c-4380-8006-4525d2000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "6074470c-9e9c-4380-8006-9ec5d3000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Żołnierz musi być wyzbyty z uczuć, dla wrogów ma być bezlitosny."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606d8876-9e9c-4380-8006-45208a000000",
+              "606d8643-9e9c-4380-8006-44d1c3000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606d8876-9e9c-4380-8006-45208a000000",
+              "606d8643-9e9c-4380-8006-44d1c3000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606d8762-9e9c-4380-8006-44fd69000000",
+              "606d88a3-9e9c-4380-8006-4525d2000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606d8762-9e9c-4380-8006-44fd69000000",
+              "606d88a3-9e9c-4380-8006-4525d2000000"
+            ]
+          }
+        ]
+      }
+    ],
+    "supportedLanguages": ["pl"],
+    "defaultLanguage": "pl"
+  },
+  "axes": [
+    {
+      "id": "61b3dcb6-a18e-4db0-8007-035a0a000000",
+      "name": "Rozwój Militarny-Rozwój gospodarczy",
+      "description": "Rozwój Militarny-Rozwój gospodarczy",
+      "type": "axis",
+      "positiveOrientations": ["606d87d9-9e9c-4380-8006-450cb8000000"],
+      "negativeOrientations": ["606d87af-9e9c-4380-8006-450830000000"]
+    },
+    {
+      "id": "61b3dcb6-a18e-4db0-8007-035a0b000000",
+      "name": "Imperializm-Pacyfizm",
+      "description": "Imperializm-Pacyfizm",
+      "type": "axis",
+      "positiveOrientations": ["606d8762-9e9c-4380-8006-44fd69000000"],
+      "negativeOrientations": ["606d8643-9e9c-4380-8006-44d1c3000000"]
+    },
+    {
+      "id": "61b3dcb6-a18e-4db0-8007-035a0c000000",
+      "name": "Pro-Rzymskość-Pro-Kartagińskość",
+      "description": "Pro-Rzymskość-Pro-Kartagińskość",
+      "type": "axis",
+      "positiveOrientations": ["606d88dc-9e9c-4380-8006-453104000000"],
+      "negativeOrientations": ["606d88c0-9e9c-4380-8006-452c27000000"]
+    },
+    {
+      "id": "61b3dcb6-a18e-4db0-8007-035a0d000000",
+      "name": "Pro-Spartańskość-Pro-Ateńskość",
+      "description": "Pro-Spartańskość-Pro-Ateńskość",
+      "type": "axis",
+      "positiveOrientations": ["606d88a3-9e9c-4380-8006-4525d2000000"],
+      "negativeOrientations": ["606d8876-9e9c-4380-8006-45208a000000"]
+    }
+  ],
+  "resultSections": [
+    {
+      "type": "header",
+      "position": 0,
+      "orientationIds": [
+        "606d88c0-9e9c-4380-8006-452c27000000",
+        "606d88dc-9e9c-4380-8006-453104000000",
+        "606d8876-9e9c-4380-8006-45208a000000",
+        "606d88a3-9e9c-4380-8006-4525d2000000"
+      ],
+      "axisIds": [],
+      "config": [
+        {
+          "key": "lowMatch",
+          "value": "named"
+        }
+      ],
+      "copies": [
+        {
+          "key": "label.lowMatch",
+          "value": {
+            "pl": "Twoje poglądy nie są wystarczająco podobne do żadnego z państw (mniej niż 50% pewności).",
+            "en": "Your views are not similar enough to any of the states (less than 50% confidence)."
+          }
+        }
+      ]
+    },
+    {
+      "type": "multi_axis",
+      "position": 1,
+      "column": "start",
+      "orientationIds": [],
+      "axisIds": [
+        "61b3dcb6-a18e-4db0-8007-035a0c000000",
+        "61b3dcb6-a18e-4db0-8007-035a0d000000",
+        "61b3dcb6-a18e-4db0-8007-035a0b000000",
+        "61b3dcb6-a18e-4db0-8007-035a0a000000"
+      ],
+      "copies": [
+        {
+          "key": "title",
+          "value": {
+            "pl": "Poglądy",
+            "en": "Views"
+          }
+        },
+        {
+          "key": "description",
+          "value": {
+            "pl": "Oś określa, do której z dwóch postaw starożytnego świata jest Ci bliżej: do którego państwa, do polityki podbojów czy pokoju, do rozwoju wojska czy gospodarki.",
+            "en": "An axis shows which of two attitudes of the ancient world you are closer to: which state, a policy of conquest or of peace, building up the army or the economy."
+          }
+        }
+      ]
+    },
+    {
+      "type": "archetype",
+      "position": 2,
+      "column": "end",
+      "orientationIds": [
+        "606d88c0-9e9c-4380-8006-452c27000000",
+        "606d88dc-9e9c-4380-8006-453104000000",
+        "606d8876-9e9c-4380-8006-45208a000000",
+        "606d88a3-9e9c-4380-8006-4525d2000000"
+      ],
+      "axisIds": [],
+      "config": [
+        {
+          "key": "lowMatch",
+          "value": "named"
+        }
+      ],
+      "copies": [
+        {
+          "key": "title",
+          "value": {
+            "pl": "Państwo",
+            "en": "State"
+          }
+        }
+      ]
+    },
+    {
+      "type": "horizontal_bar",
+      "position": 3,
+      "column": "end",
+      "orientationIds": [
+        "606d88c0-9e9c-4380-8006-452c27000000",
+        "606d88dc-9e9c-4380-8006-453104000000",
+        "606d8876-9e9c-4380-8006-45208a000000",
+        "606d88a3-9e9c-4380-8006-4525d2000000"
+      ],
+      "axisIds": [],
+      "config": [
+        {
+          "key": "visibleRows",
+          "value": 4
+        }
+      ],
+      "copies": [
+        {
+          "key": "title",
+          "value": {
+            "pl": "Państwa",
+            "en": "States"
+          }
+        },
+        {
+          "key": "description",
+          "value": {
+            "pl": "Jak bardzo Twoje poglądy pokrywają się z każdym z czterech państw starożytności.",
+            "en": "How closely your views match each of the four ancient states."
+          }
+        }
+      ]
+    }
+  ]
+}

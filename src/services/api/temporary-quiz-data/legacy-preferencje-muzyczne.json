@@ -1,0 +1,4005 @@
+{
+  "quiz": {
+    "id": "606b01d09e9c38000617c2d2",
+    "title": {
+      "pl": "Test preferencji muzycznych",
+      "en": null,
+      "fr": null,
+      "pt": null,
+      "ru": null,
+      "sr": null
+    },
+    "description": {
+      "pl": null,
+      "en": null,
+      "fr": null,
+      "pt": null,
+      "ru": null,
+      "sr": null
+    },
+    "createdAt": "2021-04-05T12:25:52.217Z",
+    "hidden": false,
+    "logoUrl": "",
+    "type": "OFFICIAL",
+    "isPublic": true,
+    "imageUrl": null,
+    "averageFinishTime": 10,
+    "projectId": null,
+    "version": null,
+    "algorithm": null,
+    "defaultLanguage": null,
+    "supportedLanguages": ["POLISH"],
+    "orientations": [
+      {
+        "id": "606b02019e9c38000617c532",
+        "description": {
+          "pl": "Boomeryzm czyli preferencja muzyczna polegająca między innymi na słuchaniu \"starych, dobrych przebojów\", czasem discopolo i braku otwarcia na nowe muzyczne przygody.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "IDEOLOGY",
+        "color": "#f44336",
+        "generalName": {
+          "pl": "Boomeryzm",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": null,
+        "linkedOrientations": [],
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634660893-boomeryzm.png",
+        "surveyId": ""
+      },
+      {
+        "id": "606b02359e9c38000617c6fc",
+        "description": {
+          "pl": "Muzyczny pogląd \"Zoomeryzm\" to domena ludzi młodych, którzy lubią zabawić się przy nowych kawałkach muzycznych.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "IDEOLOGY",
+        "color": "#2196f3",
+        "generalName": {
+          "pl": "Zoomeryzm",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": null,
+        "linkedOrientations": [],
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634671648-zoomeryzm.png",
+        "surveyId": ""
+      },
+      {
+        "id": "606b025d9e9c38000617c92a",
+        "description": {
+          "pl": "Patriotyzm muzyczny charakteryzuje się miłością do polskich przebojów.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "IDEOLOGY",
+        "color": "#e91e63",
+        "generalName": {
+          "pl": "Patriotyzm",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": null,
+        "linkedOrientations": [],
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634681215-patriotyzm.png",
+        "surveyId": ""
+      },
+      {
+        "id": "606b026a9e9c38000617c96b",
+        "description": {
+          "pl": "Internacjonalizm w muzyce charakteryzuje się słuchaniem piosenek w różnych językach, z różnych państw.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "IDEOLOGY",
+        "color": "#673ab7",
+        "generalName": {
+          "pl": "Internacjonalizm",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": null,
+        "linkedOrientations": [],
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634689338-internacjonalizm.png",
+        "surveyId": ""
+      },
+      {
+        "id": "606b02b69e9c38000617cf0e",
+        "description": {
+          "pl": "Słuchasz piosenek tylko w radiu lub znasz je w większości stamtąd? Radiówkowizm to twoja domena.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "IDEOLOGY",
+        "color": "#ff9800",
+        "generalName": {
+          "pl": "Radiówkowizm",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": null,
+        "linkedOrientations": [],
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634699622-radi%25C3%25B3wkowizm.png",
+        "surveyId": ""
+      },
+      {
+        "id": "606b02d49e9c38000617d0e9",
+        "description": {
+          "pl": "Koneser muzyki znajduje ją i słucha nie tylko w radiu. Jeśli jesteś koneserem znasz też te mniej znane kawałki danego artysty.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "IDEOLOGY",
+        "color": "#4caf50",
+        "generalName": {
+          "pl": "Koneseryzm",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": null,
+        "linkedOrientations": [],
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634708476-koneseryzm.png",
+        "surveyId": ""
+      },
+      {
+        "id": "606b03059e9c38000617d28a",
+        "description": {
+          "pl": "Klasycyzm czyli oprócz muzyki klasycznej - starsze piosenki, często też \"klasyki\" muzyczne.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "IDEOLOGY",
+        "color": "#795548",
+        "generalName": {
+          "pl": "Klasycyzm",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": null,
+        "linkedOrientations": [],
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634716700-klasycyzm.png",
+        "surveyId": ""
+      },
+      {
+        "id": "606b03199e9c38000617d35c",
+        "description": {
+          "pl": "Lubisz nowe piosenki? Nowomuzycyzm to pogląd, który u ciebie dominuje.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "IDEOLOGY",
+        "color": "#009688",
+        "generalName": {
+          "pl": "Nowomuzycyzm",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": null,
+        "linkedOrientations": [],
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634725801-nowomuzycyzm.png",
+        "surveyId": ""
+      },
+      {
+        "id": "606b034b9e9c38000617d433",
+        "description": {
+          "pl": "Umcy-umcyzm to pogląd polegający na preferowaniu jedynie muzyki, przy której można tańczyć. Osoba o takiej preferencji muzycznej woli rytmiczne piosenki niż ballady.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "IDEOLOGY",
+        "color": "#ff5722",
+        "generalName": {
+          "pl": "Umcy-umcyzm",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": null,
+        "linkedOrientations": [],
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634734894-umcyumcyzm.png",
+        "surveyId": ""
+      },
+      {
+        "id": "606b03859e9c38000617d77c",
+        "description": {
+          "pl": "Chillizm czyli pogląd dominujący u osób, które odpoczywają przy muzyce. Takie osoby często preferują także wolniejsze melodie.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "IDEOLOGY",
+        "color": "#8bc34a",
+        "generalName": {
+          "pl": "Chillizm",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": null,
+        "linkedOrientations": [],
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634744359-Chillizm.png",
+        "surveyId": ""
+      },
+      {
+        "id": "606b03d29e9c38000617d9cb",
+        "description": {
+          "pl": "Discopolowiec - to mówi samo za siebie.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "IDEOLOGY",
+        "color": "#f44336",
+        "generalName": {
+          "pl": "Discopolowiec",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": null,
+        "linkedOrientations": [],
+        "logoUrl": "",
+        "surveyId": ""
+      },
+      {
+        "id": "606b04069e9c38000617dae2",
+        "description": {
+          "pl": "Częstosłuchacyzm to pogląd polegający na tym, że ktoś często słucha muzyki i... bardzo dobrze!",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "IDEOLOGY",
+        "color": "#00bcd4",
+        "generalName": {
+          "pl": "Częstosłuchacyzm",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": null,
+        "linkedOrientations": [],
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634755427-cz%25C4%2599stos%25C5%2582uchacyzm.png",
+        "surveyId": ""
+      },
+      {
+        "id": "606b041d9e9c38000617dbf2",
+        "description": {
+          "pl": "Rzadkosłuchacyzm to pogląd objawiający się tym, że ktoś rzadziej słucha muzyki lub jest w nią mniej zaangażowany.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "IDEOLOGY",
+        "color": "#ffc107",
+        "generalName": {
+          "pl": "Rzadkosłuchacyzm",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": null,
+        "linkedOrientations": [],
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634763660-rzadkos%25C5%2582uchacyzm.png",
+        "surveyId": ""
+      },
+      {
+        "id": "606b04479e9c38000617ddc8",
+        "description": {
+          "pl": "Wojownik to cecha osoby, która woli pieśni wojskowe niż normalną muzykę.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "IDEOLOGY",
+        "color": "#000000",
+        "generalName": {
+          "pl": "Wojownik",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": null,
+        "linkedOrientations": [],
+        "logoUrl": "",
+        "surveyId": ""
+      },
+      {
+        "id": "606b04859e9c38000617e183",
+        "description": {
+          "pl": "Kaseciarz to cecha osób, które mają kasety z piosenkami ich ulubionych artystów.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "IDEOLOGY",
+        "color": "#607d8b",
+        "generalName": {
+          "pl": "Kaseciarz",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": null,
+        "linkedOrientations": [],
+        "logoUrl": "",
+        "surveyId": ""
+      },
+      {
+        "id": "606b04949e9c38000617e437",
+        "description": {
+          "pl": "Kolekcjoner to cecha bezgranicznego fana. Jeździ na koncerty, zbiera płyty i plakaty.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "IDEOLOGY",
+        "color": "#3f51b5",
+        "generalName": {
+          "pl": "Kolekcjoner",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": null,
+        "linkedOrientations": [],
+        "logoUrl": "",
+        "surveyId": ""
+      },
+      {
+        "id": "606b1adc9e9c380006192c14",
+        "description": {
+          "pl": "K-Popiara to cecha osób, które słuchają K-Popu",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "IDEOLOGY",
+        "color": "#9c27b0",
+        "generalName": {
+          "pl": "K-Popiara",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": null,
+        "linkedOrientations": [],
+        "logoUrl": "",
+        "surveyId": ""
+      }
+    ],
+    "categories": [],
+    "axes": [
+      {
+        "id": "606b25e19e9c38000619ffe3",
+        "name": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "axis",
+        "description": null,
+        "positiveOrientations": "606b02019e9c38000617c532",
+        "negativeOrientations": "606b02359e9c38000617c6fc"
+      },
+      {
+        "id": "606b25e19e9c38000619ffe4",
+        "name": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "axis",
+        "description": null,
+        "positiveOrientations": "606b025d9e9c38000617c92a",
+        "negativeOrientations": "606b026a9e9c38000617c96b"
+      },
+      {
+        "id": "606b25e19e9c38000619ffe5",
+        "name": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "axis",
+        "description": null,
+        "positiveOrientations": "606b02b69e9c38000617cf0e",
+        "negativeOrientations": "606b02d49e9c38000617d0e9"
+      },
+      {
+        "id": "606b25e19e9c38000619ffe6",
+        "name": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "axis",
+        "description": null,
+        "positiveOrientations": "606b03059e9c38000617d28a",
+        "negativeOrientations": "606b03199e9c38000617d35c"
+      },
+      {
+        "id": "606b25e19e9c38000619ffe7",
+        "name": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "axis",
+        "description": null,
+        "positiveOrientations": "606b034b9e9c38000617d433",
+        "negativeOrientations": "606b03859e9c38000617d77c"
+      },
+      {
+        "id": "606b25e19e9c38000619ffe8",
+        "name": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "axis",
+        "description": null,
+        "positiveOrientations": "606b04069e9c38000617dae2",
+        "negativeOrientations": "606b041d9e9c38000617dbf2"
+      }
+    ],
+    "authors": [
+      {
+        "id": "606b01ad9e9c38000617c15c",
+        "email": null,
+        "name": null
+      }
+    ],
+    "questions": [
+      {
+        "id": "606b04be9e9c38000617e5cd",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Często słucham popularnej muzyki lecącej w radiu.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606b05229e9c38000617ea31",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Posiadam Spotify.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606b05699e9c38000617eca2",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Wolę słuchać pieśni wojskowych niż muzyki popularnej.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606b05b49e9c38000617ef74",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Disco Polo to nasz skarb narodowy.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606b05f09e9c38000617f158",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Wolę piosenkę z dobrym bitem, przy której mogę tańczyć niż wolniejszą piosenkę do chillowania.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606b06519e9c38000617f63a",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Nie wyobrażam sobie życia bez muzyki.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606b06849e9c38000617f8b0",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Posiadam w domu kasety z piosenkami.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606b06d79e9c38000617fc62",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Dawniej muzyka była lepsza niż teraz.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606b07079e9c38000617ffc1",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Zespół \"Dżem\" był świetny!",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606b07789e9c380006180877",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Rap nie jest muzyką.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606b07b99e9c38000618106f",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Muzyka rockowa i metalowa to zwykłe darcie mordy.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606b07ee9e9c38000618156d",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Krzysztof Krawczyk to polski Elvis Presley.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606b082a9e9c380006181c9d",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Polska muzyka jest lepsza niż zagraniczna.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606b08439e9c380006181fac",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Radia nadające w Polsce powinny promować polską muzykę.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606b087e9e9c3800061823c3",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Zbieram płyty i gadżety ulubionych artystów.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606b08a99e9c380006182594",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Odpoczywać można tylko przy spokojnej muzyce.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606b08e39e9c3800061829ca",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Często uczę się języka angielskiego słuchając piosenek w tym języku.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606b093d9e9c380006182e9a",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Oglądam rozrywkowe programy muzyczne.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606b097e9e9c380006183315",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Cieszę się, że powstał film o Zenku Martyniuku.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606b09a99e9c38000618356d",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Słucham tylko znanych hitów, nie wgłębiam się w dyskografię artystów.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606b09e09e9c380006183916",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Słucham legendarnych polskich zespołów jak Bajm, Maanam, Perfect czy Lady Pank.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606b0a9d9e9c3800061841ac",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Zdarza mi się płakać, gdy słucham jakiejś piosenki.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606b0acb9e9c38000618434e",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Słucham muzyki tylko w trasie.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606b0b089e9c38000618463d",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Cieszę się, że na polskim rynku pojawiają się młodzi artyści jak Viki Gabor czy Roksana Węgiel.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606b0b419e9c3800061848da",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "W radiach leci zbyt dużo nowych piosenek.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606b0bbc9e9c380006184ea5",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "W radiach powinno lecieć więcej dynamicznych piosenek niż ballad.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606b0c1a9e9c38000618569f",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Queen to jeden z najlepszych zespołów wszechczasów.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606b0c5e9e9c380006185994",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Posiadałem plakat gwiazdy muzycznej w swoim pokoju.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606b0cb19e9c380006185d2f",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Słucham różnych gatunków muzyki i nie zamykam się na nowości.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606b0cee9e9c380006185f9a",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Słucham muzyki także w innych językach niż polski i angielski, na przykład francuskim, włoskim.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606b0d839e9c380006186486",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Jeżdżę na koncerty ulubionych artystów.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606b0df09e9c38000618699e",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Słucham disco polo tylko na imprezach rodzinnych, po alkoholu.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606b0e749e9c380006187028",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Disco Polo to muzyka dla plebsu.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606b0eeb9e9c3800061873e0",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Lubię słuchać muzyki tanecznej, ale nie disco polo.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606b0f229e9c38000618762c",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Polska muzyka z dawnych lat jest cudowna.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606b0f4a9e9c3800061878fc",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Przy muzyce odpoczywam.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606b0f6a9e9c380006187a70",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Rap jest bardzo życiowy.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606b10399e9c380006188727",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Cudowni muzycy niestety już nie żyją.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606b107b9e9c380006188b8f",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Wolę Czerwone Gitary niż The Beatles.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606b10d69e9c380006189108",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Muzyka jest częścią mojego życia. Tańczę, gram na instrumencie lub śpiewam.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606b111a9e9c380006189500",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Lubię słuchać największych polskich przebojów.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606b116b9e9c380006189b1a",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "W piosenkach bardziej liczy się śpiew niż muzyka.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606b11d99e9c38000618a1e1",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Nienawidzę artystów śpiewających z playbacku.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606b12219e9c38000618a546",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Prawdziwy artysta muzyczny nie używa autotune'a.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606b12569e9c38000618a963",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Koncerty artystów międzynarodowych są organizowane świetnie i z przytupem.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606b12d59e9c38000618b2f1",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Artyści muzyczni bezsensownie narzekają. Przecież mają bardzo dużo pieniędzy.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606b132a9e9c38000618b7c6",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Rap promuje złe zachowania.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606b13c49e9c38000618bf19",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Lubię słuchać hymnów różnych państw.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606b14019e9c38000618c05a",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Najlepiej tańczy mi się w parze z kimś.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606b14449e9c38000618c196",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Muzyka Reggae jest beznadziejna.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606b14a39e9c38000618c435",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Rapować potrafiłby każdy, śpiewać nie.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606b14f29e9c38000618c804",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Słucham takiej muzyki jak moi znajomi.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606b15389e9c38000618cbeb",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Nie interesuje mnie życie prywatne twórców muzyki, której słucham.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606b159e9e9c38000618cffe",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Mam takie dni, że mogę słuchać muzyki cały dzień.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606b15d09e9c38000618d281",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Oprócz znanych piosenek słucham też mniej znanych perełek.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606b16289e9c38000618d881",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Słucham K-Popu.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606b16879e9c38000618dec2",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Słucham muzyki klasycznej.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606b16ca9e9c38000618e5ec",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Posiadam przenośny głośnik do słuchania muzyki.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606b17759e9c38000618f906",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "W programie \"Jaka to melodia?\" na pewno zgadłbym wiele piosenek.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606b18b89e9c380006190df1",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Często wgłębiam się bardziej w tekst piosenki i interpretuję ją, aby lepiej zrozumieć o co w niej chodzi.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606b192e9e9c3800061915c1",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Michael Jackson to Król POPu, Madonna to Królowa POPu, a Britney Spears to Księżniczka POPu",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      }
+    ],
+    "traits": [
+      {
+        "id": "606b03d29e9c38000617d9cb",
+        "createdAt": "2021-04-05T12:34:26.845Z",
+        "name": {
+          "pl": "Discopolowiec",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "color": "#f44336",
+        "logoUrl": "",
+        "description": {
+          "pl": "Discopolowiec - to mówi samo za siebie.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        }
+      },
+      {
+        "id": "606b04479e9c38000617ddc8",
+        "createdAt": "2021-04-05T12:36:23.812Z",
+        "name": {
+          "pl": "Wojownik",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "color": "#000000",
+        "logoUrl": "",
+        "description": {
+          "pl": "Wojownik to cecha osoby, która woli pieśni wojskowe niż normalną muzykę.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        }
+      },
+      {
+        "id": "606b04859e9c38000617e183",
+        "createdAt": "2021-04-05T12:37:25.259Z",
+        "name": {
+          "pl": "Kaseciarz",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "color": "#607d8b",
+        "logoUrl": "",
+        "description": {
+          "pl": "Kaseciarz to cecha osób, które mają kasety z piosenkami ich ulubionych artystów.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        }
+      },
+      {
+        "id": "606b04949e9c38000617e437",
+        "createdAt": "2021-04-05T12:37:40.544Z",
+        "name": {
+          "pl": "Kolekcjoner",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "color": "#3f51b5",
+        "logoUrl": "",
+        "description": {
+          "pl": "Kolekcjoner to cecha bezgranicznego fana. Jeździ na koncerty, zbiera płyty i plakaty.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        }
+      },
+      {
+        "id": "606b1adc9e9c380006192c14",
+        "createdAt": "2021-04-05T14:12:44.212Z",
+        "name": {
+          "pl": "K-Popiara",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "color": "#9c27b0",
+        "logoUrl": "",
+        "description": {
+          "pl": "K-Popiara to cecha osób, które słuchają K-Popu",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        }
+      }
+    ]
+  },
+  "effects": {
+    "parties": [],
+    "questions": [
+      {
+        "id": "606b04be9e9c38000617e5cd",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606b02019e9c38000617c532"
+              },
+              {
+                "id": "606b02b69e9c38000617cf0e"
+              },
+              {
+                "id": "606b04069e9c38000617dae2"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606b02359e9c38000617c6fc"
+              },
+              {
+                "id": "606b02d49e9c38000617d0e9"
+              },
+              {
+                "id": "606b041d9e9c38000617dbf2"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606b05229e9c38000617ea31",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606b02359e9c38000617c6fc"
+              },
+              {
+                "id": "606b04069e9c38000617dae2"
+              },
+              {
+                "id": "606b02d49e9c38000617d0e9"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606b02019e9c38000617c532"
+              },
+              {
+                "id": "606b041d9e9c38000617dbf2"
+              },
+              {
+                "id": "606b02b69e9c38000617cf0e"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606b05699e9c38000617eca2",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606b02d49e9c38000617d0e9"
+              },
+              {
+                "id": "606b03059e9c38000617d28a"
+              },
+              {
+                "id": "606b04479e9c38000617ddc8"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606b02b69e9c38000617cf0e"
+              },
+              {
+                "id": "606b03199e9c38000617d35c"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606b05b49e9c38000617ef74",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606b02019e9c38000617c532"
+              },
+              {
+                "id": "606b02b69e9c38000617cf0e"
+              },
+              {
+                "id": "606b034b9e9c38000617d433"
+              },
+              {
+                "id": "606b03d29e9c38000617d9cb"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606b02359e9c38000617c6fc"
+              },
+              {
+                "id": "606b02d49e9c38000617d0e9"
+              },
+              {
+                "id": "606b03859e9c38000617d77c"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606b05f09e9c38000617f158",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606b02b69e9c38000617cf0e"
+              },
+              {
+                "id": "606b034b9e9c38000617d433"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606b02d49e9c38000617d0e9"
+              },
+              {
+                "id": "606b03859e9c38000617d77c"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606b06519e9c38000617f63a",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606b02d49e9c38000617d0e9"
+              },
+              {
+                "id": "606b04069e9c38000617dae2"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606b02b69e9c38000617cf0e"
+              },
+              {
+                "id": "606b041d9e9c38000617dbf2"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606b06849e9c38000617f8b0",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606b02019e9c38000617c532"
+              },
+              {
+                "id": "606b02d49e9c38000617d0e9"
+              },
+              {
+                "id": "606b03059e9c38000617d28a"
+              },
+              {
+                "id": "606b04859e9c38000617e183"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606b02359e9c38000617c6fc"
+              },
+              {
+                "id": "606b02b69e9c38000617cf0e"
+              },
+              {
+                "id": "606b03199e9c38000617d35c"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606b06d79e9c38000617fc62",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606b02019e9c38000617c532"
+              },
+              {
+                "id": "606b03059e9c38000617d28a"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606b02359e9c38000617c6fc"
+              },
+              {
+                "id": "606b03199e9c38000617d35c"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606b07079e9c38000617ffc1",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606b02019e9c38000617c532"
+              },
+              {
+                "id": "606b025d9e9c38000617c92a"
+              },
+              {
+                "id": "606b03059e9c38000617d28a"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606b02359e9c38000617c6fc"
+              },
+              {
+                "id": "606b026a9e9c38000617c96b"
+              },
+              {
+                "id": "606b03199e9c38000617d35c"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606b07789e9c380006180877",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606b02019e9c38000617c532"
+              },
+              {
+                "id": "606b02b69e9c38000617cf0e"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606b02359e9c38000617c6fc"
+              },
+              {
+                "id": "606b02d49e9c38000617d0e9"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606b07b99e9c38000618106f",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606b02b69e9c38000617cf0e"
+              },
+              {
+                "id": "606b02019e9c38000617c532"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606b02d49e9c38000617d0e9"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606b07ee9e9c38000618156d",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606b02019e9c38000617c532"
+              },
+              {
+                "id": "606b025d9e9c38000617c92a"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606b02359e9c38000617c6fc"
+              },
+              {
+                "id": "606b026a9e9c38000617c96b"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606b082a9e9c380006181c9d",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606b025d9e9c38000617c92a"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606b026a9e9c38000617c96b"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606b08439e9c380006181fac",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606b025d9e9c38000617c92a"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606b026a9e9c38000617c96b"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606b087e9e9c3800061823c3",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606b02d49e9c38000617d0e9"
+              },
+              {
+                "id": "606b04069e9c38000617dae2"
+              },
+              {
+                "id": "606b04949e9c38000617e437"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606b02b69e9c38000617cf0e"
+              },
+              {
+                "id": "606b041d9e9c38000617dbf2"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606b08a99e9c380006182594",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606b03859e9c38000617d77c"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606b034b9e9c38000617d433"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606b08e39e9c3800061829ca",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606b026a9e9c38000617c96b"
+              },
+              {
+                "id": "606b04069e9c38000617dae2"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606b025d9e9c38000617c92a"
+              },
+              {
+                "id": "606b041d9e9c38000617dbf2"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606b093d9e9c380006182e9a",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606b02019e9c38000617c532"
+              },
+              {
+                "id": "606b02b69e9c38000617cf0e"
+              },
+              {
+                "id": "606b04069e9c38000617dae2"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606b02359e9c38000617c6fc"
+              },
+              {
+                "id": "606b02d49e9c38000617d0e9"
+              },
+              {
+                "id": "606b041d9e9c38000617dbf2"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606b097e9e9c380006183315",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606b02019e9c38000617c532"
+              },
+              {
+                "id": "606b025d9e9c38000617c92a"
+              },
+              {
+                "id": "606b03d29e9c38000617d9cb"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606b02359e9c38000617c6fc"
+              },
+              {
+                "id": "606b026a9e9c38000617c96b"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606b09a99e9c38000618356d",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606b02b69e9c38000617cf0e"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606b02d49e9c38000617d0e9"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606b09e09e9c380006183916",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606b02019e9c38000617c532"
+              },
+              {
+                "id": "606b025d9e9c38000617c92a"
+              },
+              {
+                "id": "606b03059e9c38000617d28a"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606b02359e9c38000617c6fc"
+              },
+              {
+                "id": "606b026a9e9c38000617c96b"
+              },
+              {
+                "id": "606b03199e9c38000617d35c"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606b0a9d9e9c3800061841ac",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606b02d49e9c38000617d0e9"
+              },
+              {
+                "id": "606b03859e9c38000617d77c"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606b02b69e9c38000617cf0e"
+              },
+              {
+                "id": "606b034b9e9c38000617d433"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606b0acb9e9c38000618434e",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606b041d9e9c38000617dbf2"
+              },
+              {
+                "id": "606b02b69e9c38000617cf0e"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606b04069e9c38000617dae2"
+              },
+              {
+                "id": "606b02d49e9c38000617d0e9"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606b0b089e9c38000618463d",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606b025d9e9c38000617c92a"
+              },
+              {
+                "id": "606b02b69e9c38000617cf0e"
+              },
+              {
+                "id": "606b03199e9c38000617d35c"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606b026a9e9c38000617c96b"
+              },
+              {
+                "id": "606b02d49e9c38000617d0e9"
+              },
+              {
+                "id": "606b03059e9c38000617d28a"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606b0b419e9c3800061848da",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606b02019e9c38000617c532"
+              },
+              {
+                "id": "606b03059e9c38000617d28a"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606b02359e9c38000617c6fc"
+              },
+              {
+                "id": "606b03199e9c38000617d35c"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606b0bbc9e9c380006184ea5",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606b034b9e9c38000617d433"
+              },
+              {
+                "id": "606b02b69e9c38000617cf0e"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606b03859e9c38000617d77c"
+              },
+              {
+                "id": "606b02d49e9c38000617d0e9"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606b0c1a9e9c38000618569f",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606b026a9e9c38000617c96b"
+              },
+              {
+                "id": "606b03059e9c38000617d28a"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606b025d9e9c38000617c92a"
+              },
+              {
+                "id": "606b03199e9c38000617d35c"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606b0c5e9e9c380006185994",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606b02d49e9c38000617d0e9"
+              },
+              {
+                "id": "606b02019e9c38000617c532"
+              },
+              {
+                "id": "606b04069e9c38000617dae2"
+              },
+              {
+                "id": "606b04949e9c38000617e437"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606b02b69e9c38000617cf0e"
+              },
+              {
+                "id": "606b02359e9c38000617c6fc"
+              },
+              {
+                "id": "606b041d9e9c38000617dbf2"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606b0cb19e9c380006185d2f",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606b02d49e9c38000617d0e9"
+              },
+              {
+                "id": "606b04069e9c38000617dae2"
+              },
+              {
+                "id": "606b03199e9c38000617d35c"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606b02b69e9c38000617cf0e"
+              },
+              {
+                "id": "606b041d9e9c38000617dbf2"
+              },
+              {
+                "id": "606b03059e9c38000617d28a"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606b0cee9e9c380006185f9a",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606b02359e9c38000617c6fc"
+              },
+              {
+                "id": "606b026a9e9c38000617c96b"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606b02019e9c38000617c532"
+              },
+              {
+                "id": "606b025d9e9c38000617c92a"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606b0d839e9c380006186486",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606b02d49e9c38000617d0e9"
+              },
+              {
+                "id": "606b04069e9c38000617dae2"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606b02b69e9c38000617cf0e"
+              },
+              {
+                "id": "606b041d9e9c38000617dbf2"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606b0df09e9c38000618699e",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606b02019e9c38000617c532"
+              },
+              {
+                "id": "606b02d49e9c38000617d0e9"
+              },
+              {
+                "id": "606b03859e9c38000617d77c"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606b02359e9c38000617c6fc"
+              },
+              {
+                "id": "606b02b69e9c38000617cf0e"
+              },
+              {
+                "id": "606b034b9e9c38000617d433"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606b0e749e9c380006187028",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606b02359e9c38000617c6fc"
+              },
+              {
+                "id": "606b02d49e9c38000617d0e9"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606b02019e9c38000617c532"
+              },
+              {
+                "id": "606b02b69e9c38000617cf0e"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606b0eeb9e9c3800061873e0",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606b034b9e9c38000617d433"
+              },
+              {
+                "id": "606b02359e9c38000617c6fc"
+              },
+              {
+                "id": "606b026a9e9c38000617c96b"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606b03859e9c38000617d77c"
+              },
+              {
+                "id": "606b02019e9c38000617c532"
+              },
+              {
+                "id": "606b025d9e9c38000617c92a"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606b0f229e9c38000618762c",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606b025d9e9c38000617c92a"
+              },
+              {
+                "id": "606b03059e9c38000617d28a"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606b026a9e9c38000617c96b"
+              },
+              {
+                "id": "606b03199e9c38000617d35c"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606b0f4a9e9c3800061878fc",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606b03859e9c38000617d77c"
+              },
+              {
+                "id": "606b02d49e9c38000617d0e9"
+              },
+              {
+                "id": "606b04069e9c38000617dae2"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606b034b9e9c38000617d433"
+              },
+              {
+                "id": "606b02b69e9c38000617cf0e"
+              },
+              {
+                "id": "606b041d9e9c38000617dbf2"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606b0f6a9e9c380006187a70",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606b02359e9c38000617c6fc"
+              },
+              {
+                "id": "606b03199e9c38000617d35c"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606b02019e9c38000617c532"
+              },
+              {
+                "id": "606b03059e9c38000617d28a"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606b10399e9c380006188727",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606b02d49e9c38000617d0e9"
+              },
+              {
+                "id": "606b03059e9c38000617d28a"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606b02b69e9c38000617cf0e"
+              },
+              {
+                "id": "606b03199e9c38000617d35c"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606b107b9e9c380006188b8f",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606b02019e9c38000617c532"
+              },
+              {
+                "id": "606b025d9e9c38000617c92a"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606b02359e9c38000617c6fc"
+              },
+              {
+                "id": "606b026a9e9c38000617c96b"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606b10d69e9c380006189108",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606b02d49e9c38000617d0e9"
+              },
+              {
+                "id": "606b04069e9c38000617dae2"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606b02b69e9c38000617cf0e"
+              },
+              {
+                "id": "606b041d9e9c38000617dbf2"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606b111a9e9c380006189500",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606b025d9e9c38000617c92a"
+              },
+              {
+                "id": "606b03059e9c38000617d28a"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606b026a9e9c38000617c96b"
+              },
+              {
+                "id": "606b03199e9c38000617d35c"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606b116b9e9c380006189b1a",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606b03859e9c38000617d77c"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606b034b9e9c38000617d433"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606b11d99e9c38000618a1e1",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606b02d49e9c38000617d0e9"
+              },
+              {
+                "id": "606b03059e9c38000617d28a"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606b02b69e9c38000617cf0e"
+              },
+              {
+                "id": "606b03199e9c38000617d35c"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606b12219e9c38000618a546",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606b02019e9c38000617c532"
+              },
+              {
+                "id": "606b03059e9c38000617d28a"
+              },
+              {
+                "id": "606b02d49e9c38000617d0e9"
+              },
+              {
+                "id": "606b03859e9c38000617d77c"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606b02359e9c38000617c6fc"
+              },
+              {
+                "id": "606b03199e9c38000617d35c"
+              },
+              {
+                "id": "606b02b69e9c38000617cf0e"
+              },
+              {
+                "id": "606b034b9e9c38000617d433"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606b12569e9c38000618a963",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606b026a9e9c38000617c96b"
+              },
+              {
+                "id": "606b03199e9c38000617d35c"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606b025d9e9c38000617c92a"
+              },
+              {
+                "id": "606b03059e9c38000617d28a"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606b12d59e9c38000618b2f1",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606b02019e9c38000617c532"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606b02359e9c38000617c6fc"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606b132a9e9c38000618b7c6",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606b02019e9c38000617c532"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606b02359e9c38000617c6fc"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606b13c49e9c38000618bf19",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606b026a9e9c38000617c96b"
+              },
+              {
+                "id": "606b03059e9c38000617d28a"
+              },
+              {
+                "id": "606b02d49e9c38000617d0e9"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606b025d9e9c38000617c92a"
+              },
+              {
+                "id": "606b03199e9c38000617d35c"
+              },
+              {
+                "id": "606b02b69e9c38000617cf0e"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606b14019e9c38000618c05a",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606b02019e9c38000617c532"
+              },
+              {
+                "id": "606b034b9e9c38000617d433"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606b02359e9c38000617c6fc"
+              },
+              {
+                "id": "606b03859e9c38000617d77c"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606b14449e9c38000618c196",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606b034b9e9c38000617d433"
+              },
+              {
+                "id": "606b025d9e9c38000617c92a"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606b03859e9c38000617d77c"
+              },
+              {
+                "id": "606b026a9e9c38000617c96b"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606b14a39e9c38000618c435",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606b02019e9c38000617c532"
+              },
+              {
+                "id": "606b03059e9c38000617d28a"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606b02359e9c38000617c6fc"
+              },
+              {
+                "id": "606b03199e9c38000617d35c"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606b14f29e9c38000618c804",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606b02b69e9c38000617cf0e"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606b02d49e9c38000617d0e9"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606b15389e9c38000618cbeb",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606b02359e9c38000617c6fc"
+              },
+              {
+                "id": "606b02b69e9c38000617cf0e"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606b02019e9c38000617c532"
+              },
+              {
+                "id": "606b02d49e9c38000617d0e9"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606b159e9e9c38000618cffe",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606b04069e9c38000617dae2"
+              },
+              {
+                "id": "606b02d49e9c38000617d0e9"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606b041d9e9c38000617dbf2"
+              },
+              {
+                "id": "606b02b69e9c38000617cf0e"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606b15d09e9c38000618d281",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606b02d49e9c38000617d0e9"
+              },
+              {
+                "id": "606b02359e9c38000617c6fc"
+              },
+              {
+                "id": "606b04069e9c38000617dae2"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606b02b69e9c38000617cf0e"
+              },
+              {
+                "id": "606b02019e9c38000617c532"
+              },
+              {
+                "id": "606b041d9e9c38000617dbf2"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606b16289e9c38000618d881",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606b02359e9c38000617c6fc"
+              },
+              {
+                "id": "606b026a9e9c38000617c96b"
+              },
+              {
+                "id": "606b03199e9c38000617d35c"
+              },
+              {
+                "id": "606b1adc9e9c380006192c14"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606b02019e9c38000617c532"
+              },
+              {
+                "id": "606b025d9e9c38000617c92a"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606b16879e9c38000618dec2",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606b03859e9c38000617d77c"
+              },
+              {
+                "id": "606b03059e9c38000617d28a"
+              },
+              {
+                "id": "606b02d49e9c38000617d0e9"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606b034b9e9c38000617d433"
+              },
+              {
+                "id": "606b03199e9c38000617d35c"
+              },
+              {
+                "id": "606b02b69e9c38000617cf0e"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606b16ca9e9c38000618e5ec",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606b02359e9c38000617c6fc"
+              },
+              {
+                "id": "606b04069e9c38000617dae2"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606b02019e9c38000617c532"
+              },
+              {
+                "id": "606b041d9e9c38000617dbf2"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606b17759e9c38000618f906",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606b02d49e9c38000617d0e9"
+              },
+              {
+                "id": "606b04069e9c38000617dae2"
+              },
+              {
+                "id": "606b02019e9c38000617c532"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606b041d9e9c38000617dbf2"
+              },
+              {
+                "id": "606b02b69e9c38000617cf0e"
+              },
+              {
+                "id": "606b02359e9c38000617c6fc"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606b18b89e9c380006190df1",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606b02359e9c38000617c6fc"
+              },
+              {
+                "id": "606b02d49e9c38000617d0e9"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606b02019e9c38000617c532"
+              },
+              {
+                "id": "606b02b69e9c38000617cf0e"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606b192e9e9c3800061915c1",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606b026a9e9c38000617c96b"
+              },
+              {
+                "id": "606b03199e9c38000617d35c"
+              },
+              {
+                "id": "606b02b69e9c38000617cf0e"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606b025d9e9c38000617c92a"
+              },
+              {
+                "id": "606b03059e9c38000617d28a"
+              },
+              {
+                "id": "606b02d49e9c38000617d0e9"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      }
+    ]
+  }
+}

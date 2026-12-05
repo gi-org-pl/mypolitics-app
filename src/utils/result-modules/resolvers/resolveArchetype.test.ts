@@ -54,7 +54,7 @@ describe("resolveArchetype()", () => {
       expect(
         resolve({
           orientationIds: ["liberal"],
-          values: { lowMatch: "named" },
+          config: { lowMatch: "named" },
         })?.lowMatch,
       ).toBe("named");
     });
