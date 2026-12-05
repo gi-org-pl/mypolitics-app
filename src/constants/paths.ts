@@ -1,4 +1,8 @@
-import { COMPARISON_LINK_PARAM } from "./comparison";
+// The parameter of an address that carries a comparison link: on a result,
+// the people compared with it; on a quiz, the comparison to join once it is
+// finished. Kept here, with the addresses: the configuration of the build
+// reads this file, and it must not pull in the macros of the translations.
+export const COMPARISON_LINK_PARAM = "porownaj";
 
 export const PATHS = {
   generacjaInnowacja: "https://gi.org.pl",
