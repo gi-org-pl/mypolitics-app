@@ -8,6 +8,14 @@ import {
 
 import { findModuleIssues } from "./findModuleIssues";
 
+const SECOND_AXIS = `${AXIS_ID.slice(0, -1)}2`;
+const axis = (id: string, kind: string) => ({
+  ...createTestDraft().axes[0],
+  id,
+  kind,
+});
+const AXES = [axis(AXIS_ID, "compass_x"), axis(SECOND_AXIS, "compass_y")];
+
 const header = () => createTestDraft().resultModules[0];
 const withType = (
   type: string,
@@ -20,16 +28,16 @@ const withType = (
   axisIds,
 });
 
-describe("findModuleIssues()", () => {
+describe("findModuleIssues(, AXES)", () => {
   describe("given a header with orientations", () => {
     it("finds nothing", () => {
-      expect(findModuleIssues(header())).toEqual([]);
+      expect(findModuleIssues(header(), AXES)).toEqual([]);
     });
   });
 
   describe("given a header without orientations", () => {
     it("lists header.orientations", () => {
-      expect(findModuleIssues(withType("header", [], []))).toEqual([
+      expect(findModuleIssues(withType("header", [], []), AXES)).toEqual([
         {
           code: "header.orientations",
           tab: "results",
@@ -52,7 +60,7 @@ describe("findModuleIssues()", () => {
         ["nolan_chart", [AXIS_ID]],
       ] as const) {
         expect(
-          findModuleIssues(withType(type, [], [...axisIds])).map(
+          findModuleIssues(withType(type, [], [...axisIds]), AXES).map(
             ({ code }) => code,
           ),
         ).toEqual(["module.references"]);
@@ -64,7 +72,8 @@ describe("findModuleIssues()", () => {
     it("finds nothing", () => {
       expect(
         findModuleIssues(
-          withType("nolan_chart", [], [AXIS_ID, `${AXIS_ID.slice(0, -1)}2`]),
+          withType("nolan_chart", [], [AXIS_ID, SECOND_AXIS]),
+          AXES,
         ),
       ).toEqual([]);
     });
@@ -72,7 +81,17 @@ describe("findModuleIssues()", () => {
 
   describe("given a type no table knows", () => {
     it("finds nothing", () => {
-      expect(findModuleIssues(withType("future", [], []))).toEqual([]);
+      expect(findModuleIssues(withType("future", [], []), AXES)).toEqual([]);
+    });
+  });
+  describe("given a compass pointing at two axes that are not one horizontal and one vertical", () => {
+    it("lists module.references", () => {
+      const regular = [axis(AXIS_ID, "regular"), axis(SECOND_AXIS, "regular")];
+      const module = withType("nolan_chart", [], [AXIS_ID, SECOND_AXIS]);
+
+      expect(findModuleIssues(module, regular).map(({ code }) => code)).toEqual(
+        ["module.references"],
+      );
     });
   });
 });

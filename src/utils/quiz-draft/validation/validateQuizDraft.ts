@@ -14,5 +14,7 @@ export const validateQuizDraft = (draft: QuizDraft): QuizDraftIssue[] => [
   ...draft.questions.flatMap((question) =>
     findQuestionIssues(question, draft.languages.default),
   ),
-  ...draft.resultModules.flatMap(findModuleIssues),
+  ...draft.resultModules.flatMap((module) =>
+    findModuleIssues(module, draft.axes),
+  ),
 ];

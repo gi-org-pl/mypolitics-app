@@ -180,17 +180,22 @@ export const QUIZ_DRAFT_LIMITS = {
 } as const;
 
 // What each result module type needs before the quiz can be sent: how many
-// orientations and how many axes it must point at.
+// orientations and how many axes it must point at, and the axis kinds that
+// must be among those axes.
 export const RESULT_MODULE_REQUIREMENTS: Record<
   string,
-  { orientations: number; axes: number }
+  { orientations: number; axes: number; axisKinds?: readonly string[] }
 > = {
   header: { orientations: 1, axes: 0 },
   single_axis: { orientations: 1, axes: 0 },
   double_axis: { orientations: 0, axes: 1 },
   multi_axis: { orientations: 0, axes: 1 },
   horizontal_bar: { orientations: 1, axes: 0 },
-  nolan_chart: { orientations: 0, axes: 2 },
+  nolan_chart: {
+    orientations: 0,
+    axes: 2,
+    axisKinds: ["compass_x", "compass_y"],
+  },
   archetype: { orientations: 1, axes: 0 },
   traits: { orientations: 1, axes: 0 },
 };
