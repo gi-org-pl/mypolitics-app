@@ -1,13 +1,13 @@
 name: frontend-ci
 
-# Lint, unit tests and the build of every pull request into develop or main,
-# and of every push to main: a run on main saves the dependency cache that
-# every new pull request then starts from. The jobs live in
+# Lint, typecheck, unit tests and the build of every pull request, whatever
+# its base branch - a pull request stacked on another one is checked too - and
+# of every push to main: a run on main saves the dependency cache that every
+# new pull request then starts from. The jobs live in
 # gi-org-pl/frontend-workflows (docs/ci/CI.md); publishing stays in
 # deploy-dev.yml, and the e2e suite runs once a day in e2e.yml.
 on:
   pull_request:
-    branches: [develop, main]
     types: [opened, synchronize, reopened]
   push:
     branches: [main]
@@ -33,5 +33,3 @@ jobs:
     uses: gi-org-pl/frontend-workflows/.github/workflows/frontend-ci.yml@63a12350b08cefb69c9afe6d570c0d20719c009d # v2.2.0
     with:
       install_args: --network-concurrency 1
-      # No typecheck script yet.
-      typecheck_script: ""
