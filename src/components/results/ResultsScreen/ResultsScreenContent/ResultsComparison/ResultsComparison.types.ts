@@ -25,6 +25,14 @@ export type ComparisonContext = Pick<
 export interface ResultsComparisonProps extends ComparisonContext {
   linkIds?: string[]; // the people of a comparison link the result was opened with, the result first. Absent = no link
   onLinkUsed?: () => void; // the link was added to the comparison this browser keeps for its own result, and has nothing more to say
+  request?: ComparisonRequest; // a comparison with an orientation asked for from outside the tab. Absent = none
+}
+
+// A comparison with an orientation asked for from outside the tab - the
+// details of an orientation on a bar. A new request has a new `count`.
+export interface ComparisonRequest {
+  orientationId: string;
+  count: number;
 }
 
 // The states of a comparison, as the spec lists them. An enum, written as a
@@ -130,6 +138,7 @@ export interface ComparisonActions {
   chooseMode: (mode: ComparisonMode) => void;
   enterFriendId: (text: string) => void; // the field of the friend changed
   pickOrientation: (orientationId: string) => void;
+  compareWithOrientation: (orientationId: string) => void; // from anywhere on the screen: ends a comparison that runs, and starts this one
   chooseView: (view: ComparisonView) => void;
   end: () => void; // the control that ends the comparison
   openFriendEntry: () => void; // the place for one more person was chosen

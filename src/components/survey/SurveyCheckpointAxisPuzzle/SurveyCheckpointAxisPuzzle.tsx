@@ -45,6 +45,7 @@ export const SurveyCheckpointAxisPuzzle = ({
       visual={
         options && (
           <UniversalAxis
+            hasDetails={false}
             start={card.start}
             end={card.end}
             showLabels
