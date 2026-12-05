@@ -1,10 +1,5 @@
 import type { ResolvedModule } from "@/types/results";
 
-// The landing shows this many examples at most, and tries this many seeds
-// to find them.
-export const EXAMPLE_COUNT = 3;
-export const EXAMPLE_MAX_TRIES = 50;
-
 // The poster shows the leading modules of a result: this many, in the order
 // they are drawn.
 export const POSTER_MODULE_COUNT = 3;

@@ -1,10 +1,8 @@
 import { fireEvent, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-
+import { getQuizExamples } from "@/utils/quiz-example/getQuizExamples";
 import { identityResultQuiz } from "@/utils/result-modules/identityQuizResult.fixtures";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
-
-import { getQuizExamples } from "../utils/getQuizExamples";
 import { QuizExamplePoster } from "./QuizExamplePoster";
 
 const [example] = getQuizExamples(identityResultQuiz, "mypolitics");

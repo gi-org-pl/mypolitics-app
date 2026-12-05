@@ -2,18 +2,23 @@ import { fireEvent, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { describe, expect, it } from "vitest";
 
+import { getQuizExamples } from "@/utils/quiz-example/getQuizExamples";
 import { identityResultQuiz } from "@/utils/result-modules/identityQuizResult.fixtures";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { QuizExampleResults } from "./QuizExampleResults";
-import { getQuizExamples } from "./utils/getQuizExamples";
 
 const examples = getQuizExamples(identityResultQuiz, "mypolitics");
+const COLORS = identityResultQuiz.orientations.map(({ color }) => color);
 
 const renderSection = () =>
   renderWithI18n(
     <MemoryRouter>
-      <QuizExampleResults survey={identityResultQuiz} slug="mypolitics" />
+      <QuizExampleResults
+        examples={examples}
+        slug="mypolitics"
+        colors={COLORS}
+      />
     </MemoryRouter>,
   );
 

@@ -1,5 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { useMemo, useRef, useState } from "react";
+import { useRef, useState } from "react";
 
 import { QUIZ_LANDING_CONTAINER_CLASS_NAME } from "@/constants/quiz-landing";
 import { useMediaQuery } from "@/utils/dom/useMediaQuery";
@@ -10,25 +10,20 @@ import { QuizExampleChips } from "./QuizExampleChips/QuizExampleChips";
 import { QuizExamplePoster } from "./QuizExamplePoster/QuizExamplePoster";
 import { PHONE_MEDIA_QUERY } from "./QuizExampleResults.constants";
 import type { QuizExampleResultsProps } from "./QuizExampleResults.types";
-import { getQuizExamples } from "./utils/getQuizExamples";
 
 // The example results of a quiz's landing page: real results of the quiz,
 // computed from random answer sets seeded by the quiz's slug and drawn by the
 // result modules, on a light band. Chips switch between the examples in place; the
 // page's primary action stands under the poster.
 export const QuizExampleResults = ({
-  survey,
+  examples,
   slug,
+  colors,
 }: QuizExampleResultsProps) => {
   const { t } = useLingui();
   const headingRef = useRef<HTMLHeadingElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const isPhone = useMediaQuery(PHONE_MEDIA_QUERY);
-  const examples = useMemo(() => getQuizExamples(survey, slug), [survey, slug]);
-  const colors = useMemo(
-    () => survey.orientations.map(({ color }) => color),
-    [survey.orientations],
-  );
   const active = examples[activeIndex] ?? examples[0];
   const number = activeIndex + 1;
   const count = examples.length;
