@@ -1,0 +1,66 @@
+import { fireEvent, render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+
+import { SegmentedChoice } from "./SegmentedChoice";
+
+const OPTIONS = [
+  { id: "a", label: "Lewa" },
+  { id: "b", label: "Prawa" },
+];
+
+const setup = (value?: string) => {
+  const onChange = vi.fn();
+
+  render(
+    <>
+      <span id="name">Strona</span>
+      <SegmentedChoice
+        labelledBy="name"
+        options={OPTIONS}
+        value={value}
+        onChange={onChange}
+      />
+    </>,
+  );
+
+  return onChange;
+};
+
+describe("<SegmentedChoice />", () => {
+  describe("given a chosen option", () => {
+    it("is a named radio group with that radio checked and its segment filled", () => {
+      setup("b");
+
+      expect(screen.getByRole("radiogroup", { name: "Strona" })).toBeTruthy();
+      expect(
+        screen
+          .getByRole("radio", { name: "Prawa" })
+          .getAttribute("aria-checked"),
+      ).toBe("true");
+      expect(screen.getByText("Prawa").className).toContain("bg-gi-primary");
+      expect(screen.getByText("Lewa").className).not.toContain("bg-gi-primary");
+    });
+  });
+
+  describe("given a value that is none of the options", () => {
+    it("checks nothing", () => {
+      setup();
+
+      expect(
+        screen
+          .getAllByRole("radio")
+          .every((radio) => radio.getAttribute("aria-checked") === "false"),
+      ).toBe(true);
+    });
+  });
+
+  describe("when a segment is pressed", () => {
+    it("hands its option on", () => {
+      const onChange = setup("a");
+
+      fireEvent.click(screen.getByRole("radio", { name: "Prawa" }));
+
+      expect(onChange).toHaveBeenCalledWith("b");
+    });
+  });
+});
