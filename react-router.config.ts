@@ -1,6 +1,10 @@
+import path from "node:path";
 import type { Config } from "@react-router/dev/config";
 
-import { LEGAL_DOCUMENT_PATHS } from "./src/constants/legal";
+import { SITE_URL } from "./src/constants/document";
+import { INDEXABLE_PATHS, PRERENDER_PATHS } from "./src/constants/seo";
+import { isNoIndexBuild } from "./src/utils/seo/isNoIndexBuild";
+import { writeCrawlerFiles } from "./src/utils/seo/writeCrawlerFiles";
 
 export default {
   appDirectory: "src",
@@ -11,5 +15,15 @@ export default {
   // The legal documents only, for now; the rest of the site is #285. With no
   // "/" in the list, `index.html` stays the empty shell that serves every
   // other address.
-  prerender: Object.values(LEGAL_DOCUMENT_PATHS),
+  prerender: [...PRERENDER_PATHS],
+  // robots.txt and the sitemap, from the same list of pages as the
+  // prerender. The variables of the build are read from Vite's resolved
+  // config, which has those of `.env` files too.
+  buildEnd: ({ reactRouterConfig, viteConfig }) =>
+    writeCrawlerFiles({
+      directory: path.join(reactRouterConfig.buildDirectory, "client"),
+      siteUrl: SITE_URL,
+      noIndex: isNoIndexBuild(viteConfig.env.VITE_NOINDEX),
+      paths: INDEXABLE_PATHS,
+    }),
 } satisfies Config;

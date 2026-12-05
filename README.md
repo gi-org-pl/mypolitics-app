@@ -99,6 +99,7 @@ The app is configured at build time with Vite variables. Every variable is optio
 | `VITE_API_URL`           | `https://api.mypolitics.pl/api` | Base address of the myPolitics API, without a trailing slash. The default is `DEFAULT_API_URL` in `src/constants/api.ts` |
 | `VITE_RESULTS_EMAIL_URL` | none - the e-mail card is off   | Full `https` address of the endpoint that e-mails a taker the link to their results; the request is posted to it as it is. With it, the questionnaire shows the e-mail card after demographics. Without it, or with a value that is not an `https` address, the card is left out and no request is made. Read into `RESULT_LINK_URL` in `src/constants/survey.ts` |
 | `VITE_ANSWER_COUNTS_URL` | none - the stats card is off    | Full `http` or `https` address of the source of answer counts for the stats chart checkpoint; it is asked with `GET` and the query parameter `surveyId`, once per quiz and page load. With it, the questionnaire can show the stats chart card after an answer on the rare side. Without it, or with a value that is not an absolute web address, nothing is requested and the card never appears. No endpoint serves the counts yet. Read in `getAnswerCounts` in `src/services/api/client/getAnswerCounts.ts` |
+| `VITE_NOINDEX`           | off - the site may be indexed   | Keeps the build out of search engines, as the dev site is. Any value other than blank, `false` or `0` turns it on: every page then carries `<meta name="robots" content="noindex, nofollow">`, and the build writes a `robots.txt` that disallows everything and no `sitemap.xml`. Off, the build writes a `robots.txt` that allows crawling and names the sitemap, and a `sitemap.xml` of the indexable pages. Read into `SITE_NOINDEX` in `src/constants/document.ts`, and in `react-router.config.ts` for the files |
 
 Vite reads the variables when `yarn dev` or `yarn build` starts, so a change needs a restart or a new build. Set them in the environment of the command:
 
@@ -142,13 +143,15 @@ Build the project with `yarn build` and preview the production build locally wit
 
 The app is built in SPA mode: `build/client/index.html` is an empty shell that serves every address. The pages listed under `prerender` in `react-router.config.ts` are also written out as HTML, with their text and head tags, so search engines and link previews read them without running the scripts: for now the legal documents (`terms/index.html`, `privacy/index.html`, `gdpr/index.html`).
 
+After the build, `buildEnd` in `react-router.config.ts` writes `build/client/robots.txt` and, unless the build is kept out of search engines (`VITE_NOINDEX`), `build/client/sitemap.xml`. The sitemap lists `INDEXABLE_PATHS` of `src/constants/seo.ts`, and the prerender list (`PRERENDER_PATHS`) is built from the same constant, so a page is never in the sitemap without being prerendered.
+
 ## Dev site
 
-`main` is published to <https://dev.mypolitics.pl> with GitHub Pages by `.github/workflows/deploy-dev.yml`. It is the place to test the app while `mypolitics.pl` still serves the old product. It is not for search engines: the published copy carries a `robots.txt` that disallows everything.
+`main` is published to <https://dev.mypolitics.pl> with GitHub Pages by `.github/workflows/deploy-dev.yml`. It is the place to test the app while `mypolitics.pl` still serves the old product. It is not for search engines: it is built with `VITE_NOINDEX`, so every page carries a `noindex` robots tag and its `robots.txt` disallows everything. Pages cannot send an `X-Robots-Tag` header, so the tag in the pages is the only `noindex` it has. The workflow stops the deployment if either is missing.
 
 - **When** - on every push to `main`. To publish something else, start the workflow by hand from the Actions tab on `main` and give it a branch, a tag or a commit in the `ref` field: the dev site then shows that code until the next deployment.
 - **What** - the static build of `yarn build`, with a copy of the entry page as `404.html`, so an address the build has no file for (a quiz, a result) opens the app.
-- **Where it points** - the build takes its addresses from repository variables (Settings, Secrets and variables, Actions, Variables): `DEV_API_URL`, `DEV_RESULTS_EMAIL_URL` and `DEV_ANSWER_COUNTS_URL` become `VITE_API_URL`, `VITE_RESULTS_EMAIL_URL` and `VITE_ANSWER_COUNTS_URL`. Unset, each has the default of the [table above](#environment-variables).
+- **Where it points** - the build takes its addresses from repository variables (Settings, Secrets and variables, Actions, Variables): `DEV_API_URL`, `DEV_RESULTS_EMAIL_URL` and `DEV_ANSWER_COUNTS_URL` become `VITE_API_URL`, `VITE_RESULTS_EMAIL_URL` and `VITE_ANSWER_COUNTS_URL`. Unset, each has the default of the [table above](#environment-variables). `VITE_NOINDEX` is set by the workflow itself, not by a variable.
 - **One site** - Pages has one site per repository, built for the root of a domain. There is no preview per pull request, and the app does not work under `gi-org-pl.github.io/mypolitics-app/`.
 
 Set up once, outside this repository, by an administrator:
