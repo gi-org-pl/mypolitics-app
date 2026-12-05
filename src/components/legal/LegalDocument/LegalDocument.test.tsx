@@ -81,6 +81,18 @@ describe("<LegalDocument />", () => {
     });
   });
 
+  describe("given any document", () => {
+    it("marks the full text as the target of the link that skips the summary", () => {
+      const { container } = renderDocument();
+
+      const text = container.querySelector("#pelna-tresc");
+
+      expect(text).toHaveAttribute("tabindex", "-1");
+      expect(text).toHaveTextContent("Spis treści");
+      expect(text).toHaveTextContent("Wstęp dokumentu.");
+    });
+  });
+
   describe("given a summary", () => {
     it("shows it between the title and the table of contents", () => {
       const { container } = renderDocument({

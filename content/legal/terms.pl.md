@@ -8,6 +8,13 @@ version: "1.0"
 effectiveFrom: 2026-12-05
 lastUpdated: 2026-12-05
 history: 1.0 | 2026-12-05 | Treść przeniesiona z poprzedniej wersji serwisu; zaktualizowano adres Fundacji.
+# The summary is a draft awaiting the owner's approval (#300). Not binding.
+summary: service | Kto prowadzi serwis | myPolitics prowadzi Fundacja Generacja Innowacja z Warszawy. Korzystanie z serwisu jest bezpłatne i dobrowolne. | i-pojecia-ogolne
+summary: rules | Informacje, nie porady | Treści w serwisie to ogólne informacje, a nie porady dla konkretnej osoby. Za to, jak z nich korzystasz, odpowiadasz Ty. | ii-postanowienia-ogolne
+summary: forbidden | Czego nie wolno | Nie wolno publikować treści obraźliwych, wulgarnych, niezgodnych z prawem ani reklam, a także obciążać serwisu czy łamać jego zabezpieczeń. | iv-warunki-komunikacji-i-swiadczenia-pozostalych-uslug-w-serwisie
+summary: data | Twoje dane | Serwis zbiera niektóre dane o użytkownikach i zapisuje anonimowe informacje w plikach cookies. Szczegóły opisuje polityka prywatności. | v-gromadzenie-danych-o-uslugobiorcach
+summary: changes | Zmiany regulaminu | Regulamin może się zmienić. Zmiany obowiązują od publikacji, a dalsze korzystanie z serwisu oznacza ich akceptację. | vii-zmiany-regulaminu
+summary: contact | Kontakt | W sprawach serwisu napisz na biuro@mypolitics.pl. | viii-postanowienia-koncowe
 ---
 
 ## I. Pojęcia ogólne

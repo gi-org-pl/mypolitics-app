@@ -26,6 +26,21 @@ describe("<GdprPage />", () => {
       ).toBeInTheDocument();
     });
 
+    it("shows the summary above the document", () => {
+      renderWithI18n(
+        <MemoryRouter>
+          <GdprPage />
+        </MemoryRouter>,
+      );
+
+      expect(
+        screen.getByRole("region", { name: "Najważniejsze w skrócie" }),
+      ).toBeInTheDocument();
+      expect(
+        screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent),
+      ).toEqual(getLegalDocument("gdpr").summary.map((item) => item.heading));
+    });
+
     it("shows every section of the document", () => {
       renderWithI18n(
         <MemoryRouter>
