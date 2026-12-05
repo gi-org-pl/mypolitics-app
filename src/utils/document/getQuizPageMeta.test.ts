@@ -1,0 +1,75 @@
+import { describe, expect, it } from "vitest";
+
+import { getQuizPageMeta } from "./getQuizPageMeta";
+import { getSiteMeta } from "./getSiteMeta";
+
+const MATCHES = [{ meta: getSiteMeta() }, { meta: [] }];
+
+const canonicalOf = (meta: ReturnType<typeof getQuizPageMeta>) =>
+  meta.filter((tag) => "rel" in tag && tag.rel === "canonical");
+
+describe("getQuizPageMeta()", () => {
+  describe("given the slug of a quiz the app knows", () => {
+    const meta = getQuizPageMeta("mypolitics", MATCHES);
+
+    it("titles the page with the quiz and the site", () => {
+      expect(meta).toContainEqual({
+        title: "Test poglądów politycznych | myPolitics",
+      });
+    });
+
+    it("describes the quiz", () => {
+      expect(meta).toContainEqual(
+        expect.objectContaining({
+          name: "description",
+          content: expect.stringContaining("test poglądów politycznych"),
+        }),
+      );
+    });
+
+    it("gives the address of the quiz as its one canonical address", () => {
+      expect(canonicalOf(meta)).toEqual([
+        {
+          tagName: "link",
+          rel: "canonical",
+          href: "https://mypolitics.pl/quizzes/mypolitics",
+        },
+      ]);
+    });
+
+    it("lets search engines index it", () => {
+      expect(meta).not.toContainEqual(
+        expect.objectContaining({ name: "robots" }),
+      );
+    });
+  });
+
+  describe("given a known slug in another letter case", () => {
+    it("gives the address as the app writes it", () => {
+      expect(canonicalOf(getQuizPageMeta("PREZYDENCKI2025", MATCHES))).toEqual([
+        {
+          tagName: "link",
+          rel: "canonical",
+          href: "https://mypolitics.pl/quizzes/prezydencki2025",
+        },
+      ]);
+    });
+  });
+
+  describe("given a slug the app does not know", () => {
+    const meta = getQuizPageMeta("wyborczy-2023", MATCHES);
+
+    it("gives the head of the not-found page, not to be indexed", () => {
+      expect(meta).toEqual(
+        expect.arrayContaining([
+          { title: "Nie znaleziono strony | myPolitics" },
+          { name: "robots", content: "noindex" },
+        ]),
+      );
+    });
+
+    it("gives no canonical address", () => {
+      expect(canonicalOf(meta)).toEqual([]);
+    });
+  });
+});

@@ -51,6 +51,8 @@ jobs:
       # The addresses the build takes come from repository variables, so the
       # dev site can be pointed elsewhere without a commit. A variable that is
       # not set is empty here, and the app reads an empty one as its default.
+      # VITE_SITE_URL makes canonical links and link previews name the dev
+      # site, not production; DEV_SITE_URL overrides it.
       # The dev site is not for search engines: VITE_NOINDEX puts a noindex
       # into every page and makes the build write a robots.txt that disallows
       # everything, and no sitemap.
@@ -61,6 +63,7 @@ jobs:
           VITE_RESULTS_EMAIL_URL: ${{ vars.DEV_RESULTS_EMAIL_URL }}
           VITE_ANSWER_COUNTS_URL: ${{ vars.DEV_ANSWER_COUNTS_URL }}
           VITE_NOINDEX: "true"
+          VITE_SITE_URL: ${{ vars.DEV_SITE_URL || 'https://dev.mypolitics.pl' }}
 
       # Pages serves files only. A path the build has no file for - a quiz, a
       # result - is answered with 404.html, so a copy of the entry page there

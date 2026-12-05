@@ -1,9 +1,9 @@
 import { QUIZ_PROJECT_IDS } from "@/constants/survey";
 
-export const getProjectId = (slug?: string): string | undefined => {
-  const wantedSlug = slug?.toLowerCase();
+import { findQuizSlug } from "./findQuizSlug";
 
-  return Object.entries(QUIZ_PROJECT_IDS).find(
-    ([knownSlug]) => knownSlug.toLowerCase() === wantedSlug,
-  )?.[1];
+export const getProjectId = (slug?: string): string | undefined => {
+  const knownSlug = findQuizSlug(slug);
+
+  return knownSlug === undefined ? undefined : QUIZ_PROJECT_IDS[knownSlug];
 };

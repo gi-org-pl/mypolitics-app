@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router";
+import { type MetaArgs, useNavigate } from "react-router";
 
 import { FeaturedQuiz } from "@/components/home/FeaturedQuiz/FeaturedQuiz";
 import { FeaturesList } from "@/components/home/FeaturesList/FeaturesList";
@@ -10,10 +10,20 @@ import {
   HOME_PARTNER_SECTIONS,
   HOME_QUIZZES,
 } from "@/constants/home";
+import { HOME_HEAD } from "@/constants/page-heads";
 import { PATHS } from "@/constants/paths";
 import { useRequireAuth } from "@/utils/auth/useRequireAuth";
+import { getPageMeta } from "@/utils/document/getPageMeta";
 import { doNothing } from "@/utils/function/doNothing";
 import { useHomeContent } from "@/utils/home/useHomeContent";
+
+// Its own title, which names the site, a description and the canonical
+// address of the home page.
+export const meta = ({ matches }: MetaArgs) =>
+  getPageMeta(
+    { head: HOME_HEAD, path: PATHS.home, isTitleStandalone: true },
+    matches,
+  );
 
 // The spacing around and between the sections belongs to the page: the shell
 // adds none. Starting a quiz opens its address inside the app, without a full

@@ -1,11 +1,16 @@
-import { useNavigate, useParams } from "react-router";
+import { type MetaArgs, useNavigate, useParams } from "react-router";
 
 import { Error404 } from "@/components/shared/Error404/Error404";
 import { SurveyQuestionnaire } from "@/components/survey/SurveyQuestionnaire/SurveyQuestionnaire";
 import { PATHS } from "@/constants/paths";
 import { SurveyLoadStatus } from "@/types/survey";
+import { getQuizPageMeta } from "@/utils/document/getQuizPageMeta";
 import { getProjectId } from "@/utils/survey/getProjectId";
 import { useSurvey } from "@/utils/survey/useSurvey";
+
+// The name and description of the quiz, and its canonical address.
+export const meta = ({ params, matches }: MetaArgs) =>
+  getQuizPageMeta(params.quizSlug, matches);
 
 // The address a quiz is taken at: /quizzes/:quizSlug. The slug says which
 // quiz, and nothing else is ever in the address - not the phase, not the

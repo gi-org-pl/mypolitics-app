@@ -1,10 +1,11 @@
 import path from "node:path";
 import type { Config } from "@react-router/dev/config";
 
-import { SITE_URL } from "./src/constants/document";
+import { DEFAULT_SITE_URL } from "./src/constants/document";
 import { INDEXABLE_PATHS, PRERENDER_PATHS } from "./src/constants/seo";
 import { isNoIndexBuild } from "./src/utils/seo/isNoIndexBuild";
 import { writeCrawlerFiles } from "./src/utils/seo/writeCrawlerFiles";
+import { toOrigin } from "./src/utils/url/toOrigin";
 
 export default {
   appDirectory: "src",
@@ -22,7 +23,7 @@ export default {
   buildEnd: ({ reactRouterConfig, viteConfig }) =>
     writeCrawlerFiles({
       directory: path.join(reactRouterConfig.buildDirectory, "client"),
-      siteUrl: SITE_URL,
+      siteUrl: toOrigin(viteConfig.env.VITE_SITE_URL) ?? DEFAULT_SITE_URL,
       noIndex: isNoIndexBuild(viteConfig.env.VITE_NOINDEX),
       paths: INDEXABLE_PATHS,
     }),

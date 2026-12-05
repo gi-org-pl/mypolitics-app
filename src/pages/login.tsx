@@ -1,10 +1,26 @@
 import { useLingui } from "@lingui/react/macro";
-import { Navigate, useLocation, useSearchParams } from "react-router";
+import {
+  type MetaArgs,
+  Navigate,
+  useLocation,
+  useSearchParams,
+} from "react-router";
 
 import { SignInFlow } from "@/components/account/SignInFlow/SignInFlow";
+import { LOGIN_HEAD } from "@/constants/page-heads";
+import { PATHS } from "@/constants/paths";
 import { useAuthSession } from "@/utils/auth/useAuthSession";
+import { getPageMeta } from "@/utils/document/getPageMeta";
 import { doNothing } from "@/utils/function/doNothing";
 import { toSafeNextPath } from "@/utils/url/toSafeNextPath";
+
+// Its own title and description, and its address without the query: the
+// page has nothing to offer to a search engine, so it is not indexed.
+export const meta = ({ matches }: MetaArgs) =>
+  getPageMeta(
+    { head: LOGIN_HEAD, path: PATHS.signIn(), noIndex: true },
+    matches,
+  );
 
 // The sign-in page at /login, where "Zaloguj się" in the header leads and a
 // provider that needed the whole page comes back to. Once the person is in -
