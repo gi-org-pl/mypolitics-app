@@ -19,7 +19,8 @@ const findHashTarget = (): HTMLElement | null => {
 // React Router restores no position on the first load, so without this the
 // page would open at the top. The web fonts arrive later and change the
 // height of the text above the element, so it is brought into view again
-// once they have loaded. A hash that names no element changes nothing.
+// once they have loaded - unless the person has gone to another anchor of
+// the page meanwhile. A hash that names no element changes nothing.
 export const useScrollToHash = (): void => {
   useEffect(() => {
     const target = findHashTarget();
@@ -30,7 +31,7 @@ export const useScrollToHash = (): void => {
 
     target.scrollIntoView();
     document.fonts?.ready.then(() => {
-      if (isMounted) target.scrollIntoView();
+      if (isMounted && findHashTarget() === target) target.scrollIntoView();
     });
 
     return () => {

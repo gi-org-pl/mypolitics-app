@@ -63,6 +63,20 @@ describe("useScrollToHash()", () => {
       expect(section.scrollIntoView).toHaveBeenCalledTimes(2);
     });
 
+    it("leaves the page alone when the person went to another anchor meanwhile", async () => {
+      const fonts = standInFonts();
+      const first = addSection("cele");
+      const second = addSection("prawa");
+
+      window.history.replaceState(null, "", "/privacy#cele");
+      renderHook(() => useScrollToHash());
+      window.history.replaceState(null, "", "/privacy#prawa");
+      await fonts.arrive();
+
+      expect(first.scrollIntoView).toHaveBeenCalledTimes(1);
+      expect(second.scrollIntoView).not.toHaveBeenCalled();
+    });
+
     it("leaves the page alone once the component is gone", async () => {
       const fonts = standInFonts();
       const section = addSection("cele");

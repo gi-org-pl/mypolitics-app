@@ -1,10 +1,9 @@
-import { Trans, useLingui } from "@lingui/react/macro";
+import { useLingui } from "@lingui/react/macro";
 
 import { toLongDate } from "@/utils/date/toLongDate";
 
 import type { LegalDocumentHeaderProps } from "./LegalDocumentHeader.types";
-
-const TERM_CLASS_NAME = "after:content-[':']";
+import { LegalDocumentHeaderField } from "./LegalDocumentHeaderField/LegalDocumentHeaderField";
 
 // The title of the document, the one first-level heading of the page, and
 // below it the version in force and its dates. A version that is not
@@ -15,7 +14,7 @@ export const LegalDocumentHeader = ({
   lastUpdated,
   effectiveFrom,
 }: LegalDocumentHeaderProps) => {
-  const { i18n } = useLingui();
+  const { t, i18n } = useLingui();
 
   return (
     <header className="flex w-full flex-col gap-3">
@@ -24,30 +23,17 @@ export const LegalDocumentHeader = ({
       </h1>
 
       <dl className="flex flex-wrap gap-x-6 gap-y-1 text-sm leading-normal">
-        <div className="flex gap-1">
-          <dt className={TERM_CLASS_NAME}>
-            <Trans>Wersja</Trans>
-          </dt>
-          <dd className="font-bold">{version}</dd>
-        </div>
-
+        <LegalDocumentHeaderField term={t`Wersja`} value={version} />
         {effectiveFrom && (
-          <div className="flex gap-1">
-            <dt className={TERM_CLASS_NAME}>
-              <Trans>Obowiązuje od</Trans>
-            </dt>
-            <dd className="font-bold">
-              {toLongDate(effectiveFrom, i18n.locale)}
-            </dd>
-          </div>
+          <LegalDocumentHeaderField
+            term={t`Obowiązuje od`}
+            value={toLongDate(effectiveFrom, i18n.locale)}
+          />
         )}
-
-        <div className="flex gap-1">
-          <dt className={TERM_CLASS_NAME}>
-            <Trans>Ostatnia zmiana treści</Trans>
-          </dt>
-          <dd className="font-bold">{toLongDate(lastUpdated, i18n.locale)}</dd>
-        </div>
+        <LegalDocumentHeaderField
+          term={t`Ostatnia zmiana treści`}
+          value={toLongDate(lastUpdated, i18n.locale)}
+        />
       </dl>
     </header>
   );

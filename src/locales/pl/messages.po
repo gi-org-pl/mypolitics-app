@@ -873,7 +873,7 @@ msgstr "Nowość w kolekcji"
 msgid "O nas"
 msgstr "O nas"
 
-#: src/components/legal/LegalDocument/LegalDocumentHeader/LegalDocumentHeader.tsx:37
+#: src/components/legal/LegalDocument/LegalDocumentHeader/LegalDocumentHeader.tsx:29
 msgid "Obowiązuje od"
 msgstr "Obowiązuje od"
 
@@ -917,7 +917,7 @@ msgstr "Okno {inflectedName} zostało zamknięte przed końcem logowania. Sprób
 msgid "Orientacja seksualna"
 msgstr "Orientacja seksualna"
 
-#: src/components/legal/LegalDocument/LegalDocumentHeader/LegalDocumentHeader.tsx:47
+#: src/components/legal/LegalDocument/LegalDocumentHeader/LegalDocumentHeader.tsx:34
 msgid "Ostatnia zmiana treści"
 msgstr "Ostatnia zmiana treści"
 
@@ -1503,7 +1503,7 @@ msgstr "Wczytujemy wynik…"
 msgid "Wczytywanie quizu"
 msgstr "Wczytywanie quizu"
 
-#: src/components/legal/LegalDocument/LegalDocumentHeader/LegalDocumentHeader.tsx:29
+#: src/components/legal/LegalDocument/LegalDocumentHeader/LegalDocumentHeader.tsx:26
 msgid "Wersja"
 msgstr "Wersja"
 

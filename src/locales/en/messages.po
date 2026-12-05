@@ -873,7 +873,7 @@ msgstr "New in the collection"
 msgid "O nas"
 msgstr "About"
 
-#: src/components/legal/LegalDocument/LegalDocumentHeader/LegalDocumentHeader.tsx:37
+#: src/components/legal/LegalDocument/LegalDocumentHeader/LegalDocumentHeader.tsx:29
 msgid "Obowiązuje od"
 msgstr "In force from"
 
@@ -917,7 +917,7 @@ msgstr "The {inflectedName} window was closed before signing in finished. Please
 msgid "Orientacja seksualna"
 msgstr "Sexual orientation"
 
-#: src/components/legal/LegalDocument/LegalDocumentHeader/LegalDocumentHeader.tsx:47
+#: src/components/legal/LegalDocument/LegalDocumentHeader/LegalDocumentHeader.tsx:34
 msgid "Ostatnia zmiana treści"
 msgstr "Last change of the text"
 
@@ -1503,7 +1503,7 @@ msgstr "Loading the result…"
 msgid "Wczytywanie quizu"
 msgstr "Loading the quiz"
 
-#: src/components/legal/LegalDocument/LegalDocumentHeader/LegalDocumentHeader.tsx:29
+#: src/components/legal/LegalDocument/LegalDocumentHeader/LegalDocumentHeader.tsx:26
 msgid "Wersja"
 msgstr "Version"
 
