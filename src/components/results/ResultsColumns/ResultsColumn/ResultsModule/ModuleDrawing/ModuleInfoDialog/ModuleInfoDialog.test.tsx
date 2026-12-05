@@ -171,19 +171,6 @@ describe("<ModuleInfoDialog />", () => {
     });
   });
 
-  describe("given no description from the author, or a blank one", () => {
-    it.each([
-      ["none", undefined],
-      ["only spaces", "  "],
-    ])("explains the module type in the glossary's words: %s", (_, description) => {
-      renderDialog({ type: "horizontal_bar", description });
-
-      expect(screen.getByRole("dialog")).toHaveAccessibleDescription(
-        "Orientacje od najbliższej do najdalszej, każda z wynikiem w procentach.",
-      );
-    });
-  });
-
   describe("given a module with no title, or a blank one", () => {
     it.each([
       ["none", undefined],

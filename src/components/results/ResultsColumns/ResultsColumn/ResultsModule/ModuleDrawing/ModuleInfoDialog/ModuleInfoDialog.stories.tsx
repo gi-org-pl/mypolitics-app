@@ -25,6 +25,3 @@ export const AuthorDescription: Story = {
       "W quizie tożsamościowym nie dopasowujemy partii do Twoich wyników według odpowiedzi.",
   },
 };
-
-// No description from the author: the glossary's words for the module type.
-export const GlossaryText: Story = {};

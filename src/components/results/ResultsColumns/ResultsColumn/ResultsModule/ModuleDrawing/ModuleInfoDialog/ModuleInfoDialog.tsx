@@ -10,15 +10,12 @@ import {
   INFO_DIALOG_TEXT_CLASS_NAME,
   INFO_DIALOG_TITLE_CLASS_NAME,
 } from "@/constants/dialog";
-import { RESULT_MODULE_GLOSSARY_ENTRY } from "@/constants/glossary";
-import { findGlossaryEntry } from "@/utils/glossary/findGlossaryEntry";
 import { toTrimmedText } from "@/utils/text/toTrimmedText";
 
 import type { ModuleInfoDialogProps } from "./ModuleInfoDialog.types";
 
 // The explanation of a module: its title, a short illustration of how a
-// module of its type works, and under it the description of its record - or,
-// when the author wrote none, what the app's glossary says of its type - in
+// module of its type works, and under it the description of its record, in
 // the dialog the questionnaire explains its demographics in. The title and
 // the description are written by a quiz author, so they are drawn as text
 // and never as markup; the line breaks of the description are kept. The
@@ -32,12 +29,8 @@ export const ModuleInfoDialog = ({
   isOpen,
   onClose,
 }: ModuleInfoDialogProps) => {
-  const { t, i18n } = useLingui();
+  const { t } = useLingui();
   const descriptionId = useId();
-  const glossary = findGlossaryEntry(RESULT_MODULE_GLOSSARY_ENTRY[type]);
-  // The author's words; without them, the glossary's words for the type.
-  const text =
-    toTrimmedText(description) ?? (glossary && i18n._(glossary.text));
 
   return (
     <DialogPortal>
@@ -73,7 +66,7 @@ export const ModuleInfoDialog = ({
             id={descriptionId}
             className={`${INFO_DIALOG_TEXT_CLASS_NAME} whitespace-pre-line`}
           >
-            {text}
+            {toTrimmedText(description)}
           </p>
         </div>
       </Modal>
