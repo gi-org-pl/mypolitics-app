@@ -25,14 +25,20 @@ export const OrientationListItem = ({
   const { t } = useLingui();
   const isPartial = coverage !== undefined && !isCoverageEnough(coverage);
   const nameId = useId();
-  const detailsId = useId();
-  const hasDetails = isPartial || score !== undefined;
+  const coverageId = useId();
+  const scoreId = useId();
+  const detailsIds = [
+    isPartial ? coverageId : undefined,
+    score !== undefined ? scoreId : undefined,
+  ].filter((detailId) => detailId !== undefined);
 
   return (
     <button
       type="button"
       aria-labelledby={nameId}
-      aria-describedby={hasDetails ? detailsId : undefined}
+      aria-describedby={
+        detailsIds.length > 0 ? detailsIds.join(" ") : undefined
+      }
       className={`flex min-h-12 w-full min-w-0 cursor-pointer items-center gap-2 rounded-3xl border border-gi-ash px-3.75 py-2.75 text-left hover:bg-gi-ash ${FOCUS_CLASS_NAME}`}
       onClick={() => onPick(id)}
     >
@@ -47,7 +53,7 @@ export const OrientationListItem = ({
         </span>
         {isPartial && (
           <span
-            id={score === undefined ? detailsId : undefined}
+            id={coverageId}
             className="text-sm leading-5 text-gi-light-primary"
           >
             {t`Odpowiedzi na ${coverage.answered} z ${coverage.total} pytań`}
@@ -56,7 +62,7 @@ export const OrientationListItem = ({
       </span>
       {score !== undefined && (
         <span
-          id={detailsId}
+          id={scoreId}
           className="shrink-0 text-base leading-5 font-bold text-gi-primary"
         >
           {score}%

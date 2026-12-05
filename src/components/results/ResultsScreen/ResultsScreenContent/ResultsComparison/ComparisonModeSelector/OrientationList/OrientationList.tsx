@@ -6,14 +6,18 @@ import { groupByOrientationType } from "@/utils/comparison/orientation/groupByOr
 import { sortChoicesByScore } from "@/utils/comparison/orientation/sortChoicesByScore";
 import { containsText } from "@/utils/text/containsText";
 import { OrientationGroup } from "./OrientationGroup/OrientationGroup";
-import type { OrientationListProps } from "./OrientationList.types";
+import type {
+  OrientationListEntry,
+  OrientationListProps,
+} from "./OrientationList.types";
 
 // The orientations a taker can compare with, as a list to pick one from, and
 // a search field over it. The list is grouped by the types of orientation
-// the quiz uses, in the order it first uses them; with the choices given,
-// each row says the agreement a comparison would give, the closest first. The search narrows the list by name, ignoring
-// letter case; it is kept only while the list is shown. Picking an
-// orientation starts the comparison at once.
+// the quiz uses, in the order it first uses them, whatever the agreement;
+// with the choices given, each row says the agreement a comparison would
+// give, the closest first within its group. The search narrows the list by
+// name, ignoring letter case; it is kept only while the list is shown.
+// Picking an orientation starts the comparison at once.
 //
 // A search that leaves nothing to list says so in a line, as the list of
 // questions does, in place of an empty card. The line is a status that is
@@ -25,12 +29,15 @@ export const OrientationList = ({
 }: OrientationListProps) => {
   const { t } = useLingui();
   const [search, setSearch] = useState("");
-  const entries = choices
-    ? sortChoicesByScore(choices)
-    : orientations.map((orientation) => ({ orientation }));
+  const entries: OrientationListEntry[] =
+    choices ?? orientations.map((orientation) => ({ orientation }));
   const listed = entries.filter(({ orientation }) =>
     containsText(orientation.name, search),
   );
+  const groups = groupByOrientationType(listed).map(({ type, items }) => ({
+    type,
+    items: sortChoicesByScore(items),
+  }));
   const isNothingFound = orientations.length > 0 && listed.length === 0;
 
   return (
@@ -46,7 +53,7 @@ export const OrientationList = ({
       >
         {isNothingFound ? t`Nic nie pasuje do wyszukiwania.` : null}
       </p>
-      {groupByOrientationType(listed).map(({ type, items }) => (
+      {groups.map(({ type, items }) => (
         <OrientationGroup
           key={type}
           type={type}

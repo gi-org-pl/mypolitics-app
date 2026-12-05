@@ -79,6 +79,60 @@ describe("<OrientationListItem />", () => {
     });
   });
 
+  describe("given the agreement and the coverage", () => {
+    const PARTIAL = { answered: 5, total: 10, share: 0.5 };
+    const FULL = { answered: 10, total: 10, share: 1 };
+    const getRow = () => screen.getByRole("button", { name: "Progresywizm" });
+
+    it("describes the row by both the coverage and the agreement when it answers too little", () => {
+      renderWithI18n(
+        <OrientationListItem
+          orientation={ORIENTATION}
+          score={60}
+          coverage={PARTIAL}
+          onPick={vi.fn()}
+        />,
+      );
+
+      expect(getRow()).toHaveAccessibleDescription(
+        "Odpowiedzi na 5 z 10 pytań 60%",
+      );
+    });
+
+    it("describes the row by the agreement alone when it answers enough", () => {
+      renderWithI18n(
+        <OrientationListItem
+          orientation={ORIENTATION}
+          score={60}
+          coverage={FULL}
+          onPick={vi.fn()}
+        />,
+      );
+
+      expect(getRow()).toHaveAccessibleDescription("60%");
+    });
+
+    it("describes the row by the coverage alone when there is no agreement", () => {
+      renderWithI18n(
+        <OrientationListItem
+          orientation={ORIENTATION}
+          coverage={PARTIAL}
+          onPick={vi.fn()}
+        />,
+      );
+
+      expect(getRow()).toHaveAccessibleDescription(
+        "Odpowiedzi na 5 z 10 pytań",
+      );
+    });
+
+    it("has no description when neither is known", () => {
+      renderItem();
+
+      expect(getRow()).not.toHaveAttribute("aria-describedby");
+    });
+  });
+
   describe("given an orientation with no colour and no image", () => {
     it("draws the mark alone, in the grey of a bar", () => {
       renderItem({ ...ORIENTATION, color: undefined, imageUrl: undefined });
