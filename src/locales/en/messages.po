@@ -1596,6 +1596,11 @@ msgstr "This quiz has no result view yet"
 msgid "Ten wynik pochodzi z innego quizu."
 msgstr "This result comes from another quiz."
 
+#. placeholder {0}: i18n.number(value, { maximumFractionDigits: 2 })
+#: src/components/editor/CategoryImportance/CategoryImportance.tsx:45
+msgid "Teraz {0}×"
+msgstr "Now {0}×"
+
 #: src/constants/checkpoint.ts:151
 msgctxt "checkpoint-halfway"
 msgid "Teraz już z górki"
@@ -2111,6 +2116,10 @@ msgstr "Rename: {0}"
 #: src/components/shared/OrientationSlot/OrientationSlotCompact/OrientationSlotCompact.tsx:24
 msgid "Zmień orientację: {name}"
 msgstr "Change the orientation: {name}"
+
+#: src/components/editor/CategoryImportance/CategoryImportance.tsx:38
+msgid "Znaczenie kategorii"
+msgstr "Category importance"
 
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/utils/hooks/useResultsComparison.ts:44
 msgid "Znajomy"
