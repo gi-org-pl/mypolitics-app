@@ -1,6 +1,9 @@
 import type { Orientation } from "@/types/orientation";
-import type { QuizResult } from "@/types/results";
-import type { SurveyPossibleAnswer, SurveyQuestion } from "@/types/survey";
+import type {
+  SurveyPossibleAnswer,
+  SurveyQuestion,
+  SurveyResult,
+} from "@/types/survey";
 
 // A point on a drawing, in pixels from its top left corner.
 export interface PixelPoint {
@@ -73,7 +76,7 @@ export interface StoredComparison {
 export interface FriendSide {
   mode: typeof ComparisonMode.Friend;
   orientation: Orientation; // a person orientation whose identifier is the friend's result identifier
-  result: QuizResult;
+  result: SurveyResult;
 }
 
 // Who stands in a comparison: the taker, a friend, or an orientation of the
@@ -225,4 +228,11 @@ export interface InsightSide {
 export interface ComparisonInsights {
   agree: InsightSide;
   differ: InsightSide;
+}
+
+// What a result screen offers to the marks of its bars: whether an
+// orientation can be compared with, and the way to start that comparison.
+export interface OrientationComparison {
+  canCompare: (orientationId: string) => boolean;
+  compare: (orientationId: string) => void; // shows the comparison tab, comparing with that orientation
 }

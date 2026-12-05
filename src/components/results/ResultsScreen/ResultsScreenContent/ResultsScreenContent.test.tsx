@@ -185,9 +185,12 @@ describe("<ResultsScreenContent />", () => {
       renderContent(candidateResults);
 
       const getDescriptionControl = () =>
-        within(
-          screen.getByRole("region", { name: "Prezydent", hidden: true }),
-        ).getAllByRole("button", { hidden: true })[1];
+        within(screen.getByRole("region", { name: "Prezydent", hidden: true }))
+          .getAllByRole("button", { hidden: true })
+          .filter(
+            (button) =>
+              !button.getAttribute("aria-label")?.startsWith("Szczegóły"),
+          )[1];
       const isExpanded = () =>
         getDescriptionControl().getAttribute("aria-expanded");
       const before = isExpanded();

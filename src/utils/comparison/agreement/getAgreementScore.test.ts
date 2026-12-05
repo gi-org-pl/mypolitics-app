@@ -18,7 +18,7 @@ import { getAgreementScore } from "./getAgreementScore";
 
 const withFriend = (answers: ResultAnswer[]): FriendSide => ({
   ...friendSide,
-  result: { scores: {}, answers },
+  result: { ...friendSide.result, answers },
 });
 
 const withOrientation = (id: string): OrientationSide => ({

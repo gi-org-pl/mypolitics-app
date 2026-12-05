@@ -1,7 +1,6 @@
 import { ModuleWrapper } from "@/components/shared/ModuleWrapper/ModuleWrapper";
+import { OrientationChip } from "@/components/shared/OrientationChip/OrientationChip";
 import { UniversalAxis } from "@/components/shared/UniversalAxis/UniversalAxis";
-
-import { OrientationChip } from "../OrientationChip/OrientationChip";
 import type { DoubleAxisChartProps } from "./DoubleAxisChart.types";
 import { useDoubleAxisTitle } from "./utils/useDoubleAxisTitle";
 
