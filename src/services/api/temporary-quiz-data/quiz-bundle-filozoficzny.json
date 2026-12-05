@@ -1,0 +1,3778 @@
+{
+  "project": {
+    "name": {
+      "pl": "Test filozoficzny"
+    },
+    "defaultLanguage": "pl",
+    "supportedLanguages": ["pl"]
+  },
+  "survey": {
+    "title": {
+      "pl": "Test filozoficzny"
+    },
+    "description": {
+      "pl": "Test jest polską wersją testu filozoficznego ze strony Dichotomy Tests"
+    },
+    "type": "OFFICIAL",
+    "isPublic": true,
+    "logoUrl": null,
+    "imageUrl": null,
+    "averageFinishTime": 14,
+    "categories": [],
+    "orientations": [
+      {
+        "id": "606cca5d-9e9c-4380-8006-36fb7f000000",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "Materializm"
+        },
+        "description": {
+          "pl": "Materializm"
+        },
+        "color": "#8bc34a",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617742411127-testfil.jpg",
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "606ccaea-9e9c-4380-8006-370a32000000",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "Spirytyzm"
+        },
+        "description": {
+          "pl": "Spirytyzm"
+        },
+        "color": "#e91e63",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617742563853-testfil2.jpg",
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "606ccb8f-9e9c-4380-8006-371d6d000000",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "Egoizm"
+        },
+        "description": {
+          "pl": "Egoizm"
+        },
+        "color": "#9c27b0",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617742729365-testfil3.jpg",
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "606ccc18-9e9c-4380-8006-37312a000000",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "Altruizm"
+        },
+        "description": {
+          "pl": "Altruizm"
+        },
+        "color": "#ffc107",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617742863301-testfil4.jpg",
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "606ccc7f-9e9c-4380-8006-374539000000",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "Idealizm"
+        },
+        "description": {
+          "pl": "Idealizm"
+        },
+        "color": "#ff9800",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617742968395-testfil5.jpg",
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "606ccd1e-9e9c-4380-8006-376f0d000000",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "Pragmatyzm"
+        },
+        "description": {
+          "pl": "Pragmatyzm"
+        },
+        "color": "#9c27b0",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617743129770-testfil6.jpg",
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "606ccd96-9e9c-4380-8006-3786f5000000",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "Hedonizm"
+        },
+        "description": {
+          "pl": "Hedonizm"
+        },
+        "color": "#f44336",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617743243604-testfil7.jpg",
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "606cd6fa-9e9c-4380-8006-38f0fb000000",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "Ascetyzm"
+        },
+        "description": {
+          "pl": "Ascetyzm"
+        },
+        "color": "#4caf50",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617745656411-testfil8.jpg",
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "606cd728-9e9c-4380-8006-38f7df000000",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "Nihilizm"
+        },
+        "description": {
+          "pl": "Nihilizm"
+        },
+        "color": "#000000",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617745702838-testfil9.jpg",
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "606cd744-9e9c-4380-8006-38fccc000000",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "Moralizm"
+        },
+        "description": {
+          "pl": "Moralizm"
+        },
+        "color": "#ff5722",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617745711855-testfil10.jpg",
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "606cd768-9e9c-4380-8006-390128000000",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "Racjonalizm"
+        },
+        "description": {
+          "pl": "Racjonalizm"
+        },
+        "color": "#3f51b5",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617745766755-testfil11.jpg",
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "606cd7a5-9e9c-4380-8006-390961000000",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "Romantyzm"
+        },
+        "description": {
+          "pl": "Romantyzm"
+        },
+        "color": "#009688",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617745821529-testfil12.jpg",
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "606cd7c2-9e9c-4380-8006-390d2e000000",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "Sceptycyzm"
+        },
+        "description": {
+          "pl": "Sceptycyzm"
+        },
+        "color": "#03a9f4",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617745854178-testfil13.jpg",
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "606cd7da-9e9c-4380-8006-3910f6000000",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "Absolutyzm"
+        },
+        "description": {
+          "pl": "Absolutyzm"
+        },
+        "color": "#795548",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617745862003-testfil14.jpg",
+        "explanation": null,
+        "linkedOrientations": []
+      }
+    ],
+    "questions": [
+      {
+        "id": "606cc9ad-9e9c-4380-8006-36dea0000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Wolałbym raczej znaleźć prawdziwą miłość niż być bogatym."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606ccaea-9e9c-4380-8006-370a32000000",
+              "606ccc18-9e9c-4380-8006-37312a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606ccaea-9e9c-4380-8006-370a32000000",
+              "606ccc18-9e9c-4380-8006-37312a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606cca5d-9e9c-4380-8006-36fb7f000000",
+              "606ccb8f-9e9c-4380-8006-371d6d000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606cca5d-9e9c-4380-8006-36fb7f000000",
+              "606ccb8f-9e9c-4380-8006-371d6d000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606cd890-9e9c-4380-8006-3929f5000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Wolałbym dostać drogi samochód niż uratować życie głodującemu dziecku."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606ccb8f-9e9c-4380-8006-371d6d000000",
+              "606ccd96-9e9c-4380-8006-3786f5000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606ccb8f-9e9c-4380-8006-371d6d000000",
+              "606ccd96-9e9c-4380-8006-3786f5000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606ccc18-9e9c-4380-8006-37312a000000",
+              "606cd6fa-9e9c-4380-8006-38f0fb000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606ccc18-9e9c-4380-8006-37312a000000",
+              "606cd6fa-9e9c-4380-8006-38f0fb000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606cd8ec-9e9c-4380-8006-393875000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Wolałbym otrzymać pieniądze niż prezenty."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606cca5d-9e9c-4380-8006-36fb7f000000",
+              "606ccd1e-9e9c-4380-8006-376f0d000000",
+              "606cd768-9e9c-4380-8006-390128000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606cca5d-9e9c-4380-8006-36fb7f000000",
+              "606ccd1e-9e9c-4380-8006-376f0d000000",
+              "606cd768-9e9c-4380-8006-390128000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606ccaea-9e9c-4380-8006-370a32000000",
+              "606ccc7f-9e9c-4380-8006-374539000000",
+              "606cd7a5-9e9c-4380-8006-390961000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606ccaea-9e9c-4380-8006-370a32000000",
+              "606ccc7f-9e9c-4380-8006-374539000000",
+              "606cd7a5-9e9c-4380-8006-390961000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606cd953-9e9c-4380-8006-394977000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Wolałbym być w związku seksualnym bez intymności niż w związku intymnym bez seksu."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606cca5d-9e9c-4380-8006-36fb7f000000",
+              "606ccd96-9e9c-4380-8006-3786f5000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606cca5d-9e9c-4380-8006-36fb7f000000",
+              "606ccd96-9e9c-4380-8006-3786f5000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606ccaea-9e9c-4380-8006-370a32000000",
+              "606cd6fa-9e9c-4380-8006-38f0fb000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606ccaea-9e9c-4380-8006-370a32000000",
+              "606cd6fa-9e9c-4380-8006-38f0fb000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606cda3f-9e9c-4380-8006-39684d000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Życie nie ma żadnego sensu."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["606cd728-9e9c-4380-8006-38f7df000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["606cd728-9e9c-4380-8006-38f7df000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["606cd744-9e9c-4380-8006-38fccc000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["606cd744-9e9c-4380-8006-38fccc000000"]
+          }
+        ]
+      },
+      {
+        "id": "606cdab0-9e9c-4380-8006-3978d3000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Świat bez koloru jest znacznie ciemniejszy niż świat bez porządku."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["606cd7a5-9e9c-4380-8006-390961000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["606cd7a5-9e9c-4380-8006-390961000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["606cd768-9e9c-4380-8006-390128000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["606cd768-9e9c-4380-8006-390128000000"]
+          }
+        ]
+      },
+      {
+        "id": "606cdad1-9e9c-4380-8006-397ce6000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Społeczeństwo zawsze będzie potrzebowało silnego autorytetu."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["606cd7da-9e9c-4380-8006-3910f6000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["606cd7da-9e9c-4380-8006-3910f6000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["606cd7c2-9e9c-4380-8006-390d2e000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["606cd7c2-9e9c-4380-8006-390d2e000000"]
+          }
+        ]
+      },
+      {
+        "id": "606cdb76-9e9c-4380-8006-39997e000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Wierzę w jakąś formę duchowego życia pozagrobowego."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606cd744-9e9c-4380-8006-38fccc000000",
+              "606ccaea-9e9c-4380-8006-370a32000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606cd744-9e9c-4380-8006-38fccc000000",
+              "606ccaea-9e9c-4380-8006-370a32000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606cd728-9e9c-4380-8006-38f7df000000",
+              "606cca5d-9e9c-4380-8006-36fb7f000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606cd728-9e9c-4380-8006-38f7df000000",
+              "606cca5d-9e9c-4380-8006-36fb7f000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606cdbe8-9e9c-4380-8006-39acec000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Gdybym miał wybierać to uratowałbym siebie zamiast ukochanej osoby."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606ccb8f-9e9c-4380-8006-371d6d000000",
+              "606ccd96-9e9c-4380-8006-3786f5000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606ccb8f-9e9c-4380-8006-371d6d000000",
+              "606ccd96-9e9c-4380-8006-3786f5000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606ccc18-9e9c-4380-8006-37312a000000",
+              "606cd6fa-9e9c-4380-8006-38f0fb000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606ccc18-9e9c-4380-8006-37312a000000",
+              "606cd6fa-9e9c-4380-8006-38f0fb000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606cdc42-9e9c-4380-8006-39b8c4000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Cel zwykle uświęca środki."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606ccd1e-9e9c-4380-8006-376f0d000000",
+              "606ccb8f-9e9c-4380-8006-371d6d000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606ccd1e-9e9c-4380-8006-376f0d000000",
+              "606ccb8f-9e9c-4380-8006-371d6d000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606ccc7f-9e9c-4380-8006-374539000000",
+              "606ccc18-9e9c-4380-8006-37312a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606ccc7f-9e9c-4380-8006-374539000000",
+              "606ccc18-9e9c-4380-8006-37312a000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606cdc93-9e9c-4380-8006-39c41b000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Wolałbym żyć dla przyjemności niż męczyć się i mieć dzieci."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606cca5d-9e9c-4380-8006-36fb7f000000",
+              "606ccb8f-9e9c-4380-8006-371d6d000000",
+              "606ccd96-9e9c-4380-8006-3786f5000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606cca5d-9e9c-4380-8006-36fb7f000000",
+              "606ccb8f-9e9c-4380-8006-371d6d000000",
+              "606ccd96-9e9c-4380-8006-3786f5000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606ccaea-9e9c-4380-8006-370a32000000",
+              "606ccc18-9e9c-4380-8006-37312a000000",
+              "606cd6fa-9e9c-4380-8006-38f0fb000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606ccaea-9e9c-4380-8006-370a32000000",
+              "606ccc18-9e9c-4380-8006-37312a000000",
+              "606cd6fa-9e9c-4380-8006-38f0fb000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606cdcdd-9e9c-4380-8006-39d3a7000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Życie nie ma znaczenia i jest cierpieniem."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["606cd728-9e9c-4380-8006-38f7df000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["606cd728-9e9c-4380-8006-38f7df000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["606cd744-9e9c-4380-8006-38fccc000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["606cd744-9e9c-4380-8006-38fccc000000"]
+          }
+        ]
+      },
+      {
+        "id": "606cdd74-9e9c-4380-8006-39ea7b000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Przy podejmowaniu decyzji zawsze ważniejsze jest podstawowe rozumowanie niż konsekwencje."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606ccc7f-9e9c-4380-8006-374539000000",
+              "606cd768-9e9c-4380-8006-390128000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606ccc7f-9e9c-4380-8006-374539000000",
+              "606cd768-9e9c-4380-8006-390128000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606ccd1e-9e9c-4380-8006-376f0d000000",
+              "606cd7a5-9e9c-4380-8006-390961000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606ccd1e-9e9c-4380-8006-376f0d000000",
+              "606cd7a5-9e9c-4380-8006-390961000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606cdd76-9e9c-4380-8006-39eb30000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Nadzwyczajne roszczenia wymagają nadzwyczajnych dowodów."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606cd768-9e9c-4380-8006-390128000000",
+              "606cd7c2-9e9c-4380-8006-390d2e000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606cd768-9e9c-4380-8006-390128000000",
+              "606cd7c2-9e9c-4380-8006-390d2e000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606cd7a5-9e9c-4380-8006-390961000000",
+              "606cd7da-9e9c-4380-8006-3910f6000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606cd7a5-9e9c-4380-8006-390961000000",
+              "606cd7da-9e9c-4380-8006-3910f6000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606cde79-9e9c-4380-8006-3a06b2000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Świat to coś więcej niż tylko \"materiał\"."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["606ccaea-9e9c-4380-8006-370a32000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["606ccaea-9e9c-4380-8006-370a32000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["606cca5d-9e9c-4380-8006-36fb7f000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["606cca5d-9e9c-4380-8006-36fb7f000000"]
+          }
+        ]
+      },
+      {
+        "id": "606cdebb-9e9c-4380-8006-3a0f07000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Większość ludzi jest z natury samolubna."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["606ccb8f-9e9c-4380-8006-371d6d000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["606ccb8f-9e9c-4380-8006-371d6d000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["606ccc18-9e9c-4380-8006-37312a000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["606ccc18-9e9c-4380-8006-37312a000000"]
+          }
+        ]
+      },
+      {
+        "id": "606cdf16-9e9c-4380-8006-3a1624000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Powinniśmy dążyć do utopijnego społeczeństwa."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["606ccc7f-9e9c-4380-8006-374539000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["606ccc7f-9e9c-4380-8006-374539000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["606ccd1e-9e9c-4380-8006-376f0d000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["606ccd1e-9e9c-4380-8006-376f0d000000"]
+          }
+        ]
+      },
+      {
+        "id": "606cdf79-9e9c-4380-8006-3a231c000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Czasami musimy cierpieć w teraźniejszości, aby mieć lepszą przyszłość."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606ccd1e-9e9c-4380-8006-376f0d000000",
+              "606cd6fa-9e9c-4380-8006-38f0fb000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606ccd1e-9e9c-4380-8006-376f0d000000",
+              "606cd6fa-9e9c-4380-8006-38f0fb000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606ccc7f-9e9c-4380-8006-374539000000",
+              "606ccd96-9e9c-4380-8006-3786f5000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606ccc7f-9e9c-4380-8006-374539000000",
+              "606ccd96-9e9c-4380-8006-3786f5000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606cdfcb-9e9c-4380-8006-3a2dc2000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Żadne działania nie są z natury moralne ani niemoralne."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["606cd728-9e9c-4380-8006-38f7df000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["606cd728-9e9c-4380-8006-38f7df000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["606cd744-9e9c-4380-8006-38fccc000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["606cd744-9e9c-4380-8006-38fccc000000"]
+          }
+        ]
+      },
+      {
+        "id": "606ce00e-9e9c-4380-8006-3a3a29000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Rozum jest ważniejszy niż emocje."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["606cd768-9e9c-4380-8006-390128000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["606cd768-9e9c-4380-8006-390128000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["606cd7a5-9e9c-4380-8006-390961000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["606cd7a5-9e9c-4380-8006-390961000000"]
+          }
+        ]
+      },
+      {
+        "id": "606ce062-9e9c-4380-8006-3a45a5000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Głupotą jest wierzyć twierdzeniu na którego nie ma dowodów."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606cd768-9e9c-4380-8006-390128000000",
+              "606cd7c2-9e9c-4380-8006-390d2e000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606cd768-9e9c-4380-8006-390128000000",
+              "606cd7c2-9e9c-4380-8006-390d2e000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606cd7a5-9e9c-4380-8006-390961000000",
+              "606cd7da-9e9c-4380-8006-3910f6000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606cd7a5-9e9c-4380-8006-390961000000",
+              "606cd7da-9e9c-4380-8006-3910f6000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606ce0d7-9e9c-4380-8006-3a558f000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Moje samopoczucie psychiczne jest dla mnie ważniejsze od dobra materialnego."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["606ccaea-9e9c-4380-8006-370a32000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["606ccaea-9e9c-4380-8006-370a32000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["606cca5d-9e9c-4380-8006-36fb7f000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["606cca5d-9e9c-4380-8006-36fb7f000000"]
+          }
+        ]
+      },
+      {
+        "id": "606ce130-9e9c-4380-8006-3a5d01000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Bezinteresowność jest cnotą."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["606ccc18-9e9c-4380-8006-37312a000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["606ccc18-9e9c-4380-8006-37312a000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["606ccb8f-9e9c-4380-8006-371d6d000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["606ccb8f-9e9c-4380-8006-371d6d000000"]
+          }
+        ]
+      },
+      {
+        "id": "606ce173-9e9c-4380-8006-3a6271000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Nasze społeczeństwo ma fundamentalne wady i potrzebuje radykalnych reform."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["606ccc7f-9e9c-4380-8006-374539000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["606ccc7f-9e9c-4380-8006-374539000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["606ccd1e-9e9c-4380-8006-376f0d000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["606ccd1e-9e9c-4380-8006-376f0d000000"]
+          }
+        ]
+      },
+      {
+        "id": "606ce1bb-9e9c-4380-8006-3a6a5c000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Wolę przyjaźnie, które pomagają mi się rozwijać jako osoba, niż te, które są ekscytujące."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["606cd6fa-9e9c-4380-8006-38f0fb000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["606cd6fa-9e9c-4380-8006-38f0fb000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["606ccd96-9e9c-4380-8006-3786f5000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["606ccd96-9e9c-4380-8006-3786f5000000"]
+          }
+        ]
+      },
+      {
+        "id": "606ce286-9e9c-4380-8006-3a884f000000",
+        "categoryId": null,
+        "text": {
+          "pl": "We wszystkim, co robimy, kryje się moralność."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["606cd744-9e9c-4380-8006-38fccc000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["606cd744-9e9c-4380-8006-38fccc000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["606cd728-9e9c-4380-8006-38f7df000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["606cd728-9e9c-4380-8006-38f7df000000"]
+          }
+        ]
+      },
+      {
+        "id": "606ce2bc-9e9c-4380-8006-3a9bc1000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Bez muzyki, życie byłoby pomyłką."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["606cd7a5-9e9c-4380-8006-390961000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["606cd7a5-9e9c-4380-8006-390961000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["606cd768-9e9c-4380-8006-390128000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["606cd768-9e9c-4380-8006-390128000000"]
+          }
+        ]
+      },
+      {
+        "id": "606ce33f-9e9c-4380-8006-3aabfa000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Istnieje wszechwiedzący, wszechmocny i absolutny byt."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606ccaea-9e9c-4380-8006-370a32000000",
+              "606cd744-9e9c-4380-8006-38fccc000000",
+              "606cd7da-9e9c-4380-8006-3910f6000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606ccaea-9e9c-4380-8006-370a32000000",
+              "606cd744-9e9c-4380-8006-38fccc000000",
+              "606cd7da-9e9c-4380-8006-3910f6000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606cca5d-9e9c-4380-8006-36fb7f000000",
+              "606cd728-9e9c-4380-8006-38f7df000000",
+              "606cd7c2-9e9c-4380-8006-390d2e000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606cca5d-9e9c-4380-8006-36fb7f000000",
+              "606cd728-9e9c-4380-8006-38f7df000000",
+              "606cd7c2-9e9c-4380-8006-390d2e000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606ce37d-9e9c-4380-8006-3ab21e000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Świadomość jest nieistotna."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["606ccaea-9e9c-4380-8006-370a32000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["606ccaea-9e9c-4380-8006-370a32000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["606cca5d-9e9c-4380-8006-36fb7f000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["606cca5d-9e9c-4380-8006-36fb7f000000"]
+          }
+        ]
+      },
+      {
+        "id": "606ce3ca-9e9c-4380-8006-3ab9a7000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Mój własny dobrobyt jest dla mnie ważniejszy niż szczęście otaczających mnie osób."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606ccb8f-9e9c-4380-8006-371d6d000000",
+              "606cca5d-9e9c-4380-8006-36fb7f000000",
+              "606ccd96-9e9c-4380-8006-3786f5000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606ccb8f-9e9c-4380-8006-371d6d000000",
+              "606cca5d-9e9c-4380-8006-36fb7f000000",
+              "606ccd96-9e9c-4380-8006-3786f5000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606ccc18-9e9c-4380-8006-37312a000000",
+              "606ccaea-9e9c-4380-8006-370a32000000",
+              "606cd6fa-9e9c-4380-8006-38f0fb000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606ccc18-9e9c-4380-8006-37312a000000",
+              "606ccaea-9e9c-4380-8006-370a32000000",
+              "606cd6fa-9e9c-4380-8006-38f0fb000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606ce419-9e9c-4380-8006-3ac088000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Ludzie, którzy pragną ciągłego sukcesu, muszą zmieniać swoje postępowanie z duchem czasu."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["606ccd1e-9e9c-4380-8006-376f0d000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["606ccd1e-9e9c-4380-8006-376f0d000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["606ccc7f-9e9c-4380-8006-374539000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["606ccc7f-9e9c-4380-8006-374539000000"]
+          }
+        ]
+      },
+      {
+        "id": "606ce48c-9e9c-4380-8006-3ace49000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Proste życie bez dostatku fizycznych wygód jest cnotą."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606ccaea-9e9c-4380-8006-370a32000000",
+              "606cd6fa-9e9c-4380-8006-38f0fb000000",
+              "606cd744-9e9c-4380-8006-38fccc000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606ccaea-9e9c-4380-8006-370a32000000",
+              "606cd6fa-9e9c-4380-8006-38f0fb000000",
+              "606cd744-9e9c-4380-8006-38fccc000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606cca5d-9e9c-4380-8006-36fb7f000000",
+              "606ccd96-9e9c-4380-8006-3786f5000000",
+              "606cd728-9e9c-4380-8006-38f7df000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606cca5d-9e9c-4380-8006-36fb7f000000",
+              "606ccd96-9e9c-4380-8006-3786f5000000",
+              "606cd728-9e9c-4380-8006-38f7df000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606ce4d1-9e9c-4380-8006-3ad8b3000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Wszyscy jesteśmy nieistotni w oczach wszechświata."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["606cd728-9e9c-4380-8006-38f7df000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["606cd728-9e9c-4380-8006-38f7df000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["606cd744-9e9c-4380-8006-38fccc000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["606cd744-9e9c-4380-8006-38fccc000000"]
+          }
+        ]
+      },
+      {
+        "id": "606ce510-9e9c-4380-8006-3adffe000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Społeczeństwo bez małżeństwa byłoby lepsze niż społeczeństwo bez rozwodu."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606ccc7f-9e9c-4380-8006-374539000000",
+              "606ccd96-9e9c-4380-8006-3786f5000000",
+              "606cd728-9e9c-4380-8006-38f7df000000",
+              "606cd7a5-9e9c-4380-8006-390961000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606ccc7f-9e9c-4380-8006-374539000000",
+              "606ccd96-9e9c-4380-8006-3786f5000000",
+              "606cd728-9e9c-4380-8006-38f7df000000",
+              "606cd7a5-9e9c-4380-8006-390961000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606ccd1e-9e9c-4380-8006-376f0d000000",
+              "606cd6fa-9e9c-4380-8006-38f0fb000000",
+              "606cd744-9e9c-4380-8006-38fccc000000",
+              "606cd768-9e9c-4380-8006-390128000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606ccd1e-9e9c-4380-8006-376f0d000000",
+              "606cd6fa-9e9c-4380-8006-38f0fb000000",
+              "606cd744-9e9c-4380-8006-38fccc000000",
+              "606cd768-9e9c-4380-8006-390128000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606ce5c8-9e9c-4380-8006-3aecf1000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Nasze społeczeństwo nas definiuje."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["606cd7da-9e9c-4380-8006-3910f6000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["606cd7da-9e9c-4380-8006-3910f6000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["606cd7c2-9e9c-4380-8006-390d2e000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["606cd7c2-9e9c-4380-8006-390d2e000000"]
+          }
+        ]
+      },
+      {
+        "id": "606ce5ff-9e9c-4380-8006-3af313000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Duch i materia to dwie odrębne istoty."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606ccaea-9e9c-4380-8006-370a32000000",
+              "606cd728-9e9c-4380-8006-38f7df000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606ccaea-9e9c-4380-8006-370a32000000",
+              "606cd728-9e9c-4380-8006-38f7df000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606cca5d-9e9c-4380-8006-36fb7f000000",
+              "606cd744-9e9c-4380-8006-38fccc000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606cca5d-9e9c-4380-8006-36fb7f000000",
+              "606cd744-9e9c-4380-8006-38fccc000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606ce643-9e9c-4380-8006-3af97e000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Zazwyczaj stawiam rodzinę, społeczność lub ludzi ponad moimi osobistymi celami."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606ccc18-9e9c-4380-8006-37312a000000",
+              "606cd6fa-9e9c-4380-8006-38f0fb000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606ccc18-9e9c-4380-8006-37312a000000",
+              "606cd6fa-9e9c-4380-8006-38f0fb000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606ccb8f-9e9c-4380-8006-371d6d000000",
+              "606ccd96-9e9c-4380-8006-3786f5000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606ccb8f-9e9c-4380-8006-371d6d000000",
+              "606ccd96-9e9c-4380-8006-3786f5000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606ce67e-9e9c-4380-8006-3aff82000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Rewolucja jest czasem korzyścią dla społeczeństwa."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["606ccc7f-9e9c-4380-8006-374539000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["606ccc7f-9e9c-4380-8006-374539000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["606ccd1e-9e9c-4380-8006-376f0d000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["606ccd1e-9e9c-4380-8006-376f0d000000"]
+          }
+        ]
+      },
+      {
+        "id": "606ce6d3-9e9c-4380-8006-3b0a5b000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Ludzie mają prawo starać się osiągnąć jak najwięcej przyjemności."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606ccb8f-9e9c-4380-8006-371d6d000000",
+              "606ccd96-9e9c-4380-8006-3786f5000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606ccb8f-9e9c-4380-8006-371d6d000000",
+              "606ccd96-9e9c-4380-8006-3786f5000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606ccc18-9e9c-4380-8006-37312a000000",
+              "606cd6fa-9e9c-4380-8006-38f0fb000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606ccc18-9e9c-4380-8006-37312a000000",
+              "606cd6fa-9e9c-4380-8006-38f0fb000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606ce78d-9e9c-4380-8006-3b228a000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Życie to rozpacz."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["606cd728-9e9c-4380-8006-38f7df000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["606cd728-9e9c-4380-8006-38f7df000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["606cd744-9e9c-4380-8006-38fccc000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["606cd744-9e9c-4380-8006-38fccc000000"]
+          }
+        ]
+      },
+      {
+        "id": "606ce7b5-9e9c-4380-8006-3b261f000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Wychowywanie umysłu bez wychowywania serca nie jest żadną edukacją."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["606cd7a5-9e9c-4380-8006-390961000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["606cd7a5-9e9c-4380-8006-390961000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["606cd768-9e9c-4380-8006-390128000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["606cd768-9e9c-4380-8006-390128000000"]
+          }
+        ]
+      },
+      {
+        "id": "606ce7eb-9e9c-4380-8006-3b2c57000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Ludzie posiadają wolną wolę."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606cd744-9e9c-4380-8006-38fccc000000",
+              "606cd7a5-9e9c-4380-8006-390961000000",
+              "606cd7da-9e9c-4380-8006-3910f6000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606cd744-9e9c-4380-8006-38fccc000000",
+              "606cd7a5-9e9c-4380-8006-390961000000",
+              "606cd7da-9e9c-4380-8006-3910f6000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606cd728-9e9c-4380-8006-38f7df000000",
+              "606cd768-9e9c-4380-8006-390128000000",
+              "606cd7c2-9e9c-4380-8006-390d2e000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606cd728-9e9c-4380-8006-38f7df000000",
+              "606cd768-9e9c-4380-8006-390128000000",
+              "606cd7c2-9e9c-4380-8006-390d2e000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606ce84a-9e9c-4380-8006-3b3628000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Dobrze jest dążyć do sławy, bogactwa i władzy."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606cca5d-9e9c-4380-8006-36fb7f000000",
+              "606ccb8f-9e9c-4380-8006-371d6d000000",
+              "606ccd96-9e9c-4380-8006-3786f5000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606cca5d-9e9c-4380-8006-36fb7f000000",
+              "606ccb8f-9e9c-4380-8006-371d6d000000",
+              "606ccd96-9e9c-4380-8006-3786f5000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606ccaea-9e9c-4380-8006-370a32000000",
+              "606ccc18-9e9c-4380-8006-37312a000000",
+              "606cd6fa-9e9c-4380-8006-38f0fb000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606ccaea-9e9c-4380-8006-370a32000000",
+              "606ccc18-9e9c-4380-8006-37312a000000",
+              "606cd6fa-9e9c-4380-8006-38f0fb000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606ce887-9e9c-4380-8006-3b3e3a000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Wolałabym żyć samotnie w luksusie niż w ubóstwie z przyjaciółmi i rodziną."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606cca5d-9e9c-4380-8006-36fb7f000000",
+              "606ccb8f-9e9c-4380-8006-371d6d000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606cca5d-9e9c-4380-8006-36fb7f000000",
+              "606ccb8f-9e9c-4380-8006-371d6d000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606ccaea-9e9c-4380-8006-370a32000000",
+              "606ccc18-9e9c-4380-8006-37312a000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606ccaea-9e9c-4380-8006-370a32000000",
+              "606ccc18-9e9c-4380-8006-37312a000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606ce91d-9e9c-4380-8006-3b508d000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Postęp społeczny powinien odbywać się powoli i małymi, stopniowymi krokami."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["606ccd1e-9e9c-4380-8006-376f0d000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["606ccd1e-9e9c-4380-8006-376f0d000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["606ccc7f-9e9c-4380-8006-374539000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["606ccc7f-9e9c-4380-8006-374539000000"]
+          }
+        ]
+      },
+      {
+        "id": "606ce96f-9e9c-4380-8006-3b59a7000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Przyjemność jest najważniejsza."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["606ccd96-9e9c-4380-8006-3786f5000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["606ccd96-9e9c-4380-8006-3786f5000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["606cd6fa-9e9c-4380-8006-38f0fb000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["606cd6fa-9e9c-4380-8006-38f0fb000000"]
+          }
+        ]
+      },
+      {
+        "id": "606ce99c-9e9c-4380-8006-3b5ca3000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Nie obchodzi mnie moralność."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["606cd728-9e9c-4380-8006-38f7df000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["606cd728-9e9c-4380-8006-38f7df000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["606cd744-9e9c-4380-8006-38fccc000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["606cd744-9e9c-4380-8006-38fccc000000"]
+          }
+        ]
+      },
+      {
+        "id": "606ce9e0-9e9c-4380-8006-3b63a4000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Głupotą jest pozwalać emocjom wpływać na twoje decyzje."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["606cd768-9e9c-4380-8006-390128000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["606cd768-9e9c-4380-8006-390128000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["606cd7a5-9e9c-4380-8006-390961000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["606cd7a5-9e9c-4380-8006-390961000000"]
+          }
+        ]
+      },
+      {
+        "id": "606cea07-9e9c-4380-8006-3b66e1000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Nic nie może być udowodnione."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606ccd1e-9e9c-4380-8006-376f0d000000",
+              "606cd7c2-9e9c-4380-8006-390d2e000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606ccd1e-9e9c-4380-8006-376f0d000000",
+              "606cd7c2-9e9c-4380-8006-390d2e000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606ccc7f-9e9c-4380-8006-374539000000",
+              "606cd7da-9e9c-4380-8006-3910f6000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606ccc7f-9e9c-4380-8006-374539000000",
+              "606cd7da-9e9c-4380-8006-3910f6000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606ceaae-9e9c-4380-8006-3b734f000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Życie pełne sławy i fortuny jest dla mnie bardziej pożądane niż szczęśliwe i sensowne życie."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606cca5d-9e9c-4380-8006-36fb7f000000",
+              "606ccb8f-9e9c-4380-8006-371d6d000000",
+              "606ccd96-9e9c-4380-8006-3786f5000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606cca5d-9e9c-4380-8006-36fb7f000000",
+              "606ccb8f-9e9c-4380-8006-371d6d000000",
+              "606ccd96-9e9c-4380-8006-3786f5000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606ccaea-9e9c-4380-8006-370a32000000",
+              "606ccc18-9e9c-4380-8006-37312a000000",
+              "606cd6fa-9e9c-4380-8006-38f0fb000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606ccaea-9e9c-4380-8006-370a32000000",
+              "606ccc18-9e9c-4380-8006-37312a000000",
+              "606cd6fa-9e9c-4380-8006-38f0fb000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606ceaed-9e9c-4380-8006-3b78da000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Bądź miły, ponieważ każda osoba którą spotykasz toczy ciężką bitwę."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["606ccc18-9e9c-4380-8006-37312a000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["606ccc18-9e9c-4380-8006-37312a000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["606ccb8f-9e9c-4380-8006-371d6d000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["606ccb8f-9e9c-4380-8006-371d6d000000"]
+          }
+        ]
+      },
+      {
+        "id": "606ceb3e-9e9c-4380-8006-3b81e7000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Świat idei jest lepszy od świata fizycznego."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606ccc7f-9e9c-4380-8006-374539000000",
+              "606cd7a5-9e9c-4380-8006-390961000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606ccc7f-9e9c-4380-8006-374539000000",
+              "606cd7a5-9e9c-4380-8006-390961000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606ccd1e-9e9c-4380-8006-376f0d000000",
+              "606cd768-9e9c-4380-8006-390128000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606ccd1e-9e9c-4380-8006-376f0d000000",
+              "606cd768-9e9c-4380-8006-390128000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606ceb8c-9e9c-4380-8006-3b8903000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Lepiej jest żyć oszczędnie."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606ccd1e-9e9c-4380-8006-376f0d000000",
+              "606cd6fa-9e9c-4380-8006-38f0fb000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606ccd1e-9e9c-4380-8006-376f0d000000",
+              "606cd6fa-9e9c-4380-8006-38f0fb000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606ccc7f-9e9c-4380-8006-374539000000",
+              "606ccd96-9e9c-4380-8006-3786f5000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606ccc7f-9e9c-4380-8006-374539000000",
+              "606ccd96-9e9c-4380-8006-3786f5000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606cebb5-9e9c-4380-8006-3b8c73000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Stwierdzenia moralne są bardziej stwierdzeniami prawdy lub faktów niż wyrażeniami emocji lub pragnień."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["606cd744-9e9c-4380-8006-38fccc000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["606cd744-9e9c-4380-8006-38fccc000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["606cd728-9e9c-4380-8006-38f7df000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["606cd728-9e9c-4380-8006-38f7df000000"]
+          }
+        ]
+      },
+      {
+        "id": "606cec4a-9e9c-4380-8006-3b9484000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Badania naukowe są ważniejsze niż sztuka i muzyka."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["606cd768-9e9c-4380-8006-390128000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["606cd768-9e9c-4380-8006-390128000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["606cd7a5-9e9c-4380-8006-390961000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["606cd7a5-9e9c-4380-8006-390961000000"]
+          }
+        ]
+      },
+      {
+        "id": "606cec77-9e9c-4380-8006-3b97c7000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Wolałbym żyć w bogatym społeczeństwie, w którym moralność jest niewielka lub zerowa, niż w biednym społeczeństwie z moralnością i tożsamością."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606cca5d-9e9c-4380-8006-36fb7f000000",
+              "606ccb8f-9e9c-4380-8006-371d6d000000",
+              "606ccd96-9e9c-4380-8006-3786f5000000",
+              "606cd728-9e9c-4380-8006-38f7df000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606cca5d-9e9c-4380-8006-36fb7f000000",
+              "606ccb8f-9e9c-4380-8006-371d6d000000",
+              "606ccd96-9e9c-4380-8006-3786f5000000",
+              "606cd728-9e9c-4380-8006-38f7df000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606ccaea-9e9c-4380-8006-370a32000000",
+              "606ccc18-9e9c-4380-8006-37312a000000",
+              "606cd6fa-9e9c-4380-8006-38f0fb000000",
+              "606cd744-9e9c-4380-8006-38fccc000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606ccaea-9e9c-4380-8006-370a32000000",
+              "606ccc18-9e9c-4380-8006-37312a000000",
+              "606cd6fa-9e9c-4380-8006-38f0fb000000",
+              "606cd744-9e9c-4380-8006-38fccc000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606cecd1-9e9c-4380-8006-3b9b51000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Powinniśmy skupić się na dobrobycie naszej społeczności."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["606ccc18-9e9c-4380-8006-37312a000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["606ccc18-9e9c-4380-8006-37312a000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["606ccb8f-9e9c-4380-8006-371d6d000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["606ccb8f-9e9c-4380-8006-371d6d000000"]
+          }
+        ]
+      },
+      {
+        "id": "606ced0e-9e9c-4380-8006-3b9cf5000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Nasze pomysły wypływają z rzeczywistości."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["606ccc7f-9e9c-4380-8006-374539000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["606ccc7f-9e9c-4380-8006-374539000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["606ccd1e-9e9c-4380-8006-376f0d000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["606ccd1e-9e9c-4380-8006-376f0d000000"]
+          }
+        ]
+      },
+      {
+        "id": "606ced40-9e9c-4380-8006-3ba014000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Naszym głównym dążeniem powinny być nasze własne pasje i przyjemności."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606ccd96-9e9c-4380-8006-3786f5000000",
+              "606cd728-9e9c-4380-8006-38f7df000000",
+              "606cd7a5-9e9c-4380-8006-390961000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606ccd96-9e9c-4380-8006-3786f5000000",
+              "606cd728-9e9c-4380-8006-38f7df000000",
+              "606cd7a5-9e9c-4380-8006-390961000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606cd6fa-9e9c-4380-8006-38f0fb000000",
+              "606cd744-9e9c-4380-8006-38fccc000000",
+              "606cd768-9e9c-4380-8006-390128000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606cd6fa-9e9c-4380-8006-38f0fb000000",
+              "606cd744-9e9c-4380-8006-38fccc000000",
+              "606cd768-9e9c-4380-8006-390128000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606cedf9-9e9c-4380-8006-3baa86000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Istnieje różnica między „dobrem” a „złem”, która wykracza poza zwykłą ludzką naturę."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["606cd744-9e9c-4380-8006-38fccc000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["606cd744-9e9c-4380-8006-38fccc000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["606cd728-9e9c-4380-8006-38f7df000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["606cd728-9e9c-4380-8006-38f7df000000"]
+          }
+        ]
+      },
+      {
+        "id": "606cee18-9e9c-4380-8006-3bac33000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Głównym celem ludzkości jest pogoń za wiedzą."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["606cd768-9e9c-4380-8006-390128000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["606cd768-9e9c-4380-8006-390128000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["606cd7a5-9e9c-4380-8006-390961000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["606cd7a5-9e9c-4380-8006-390961000000"]
+          }
+        ]
+      },
+      {
+        "id": "606cee40-9e9c-4380-8006-3bb064000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Istoty ludzkie posiadają duszę."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606ccaea-9e9c-4380-8006-370a32000000",
+              "606cd744-9e9c-4380-8006-38fccc000000",
+              "606cd7da-9e9c-4380-8006-3910f6000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606ccaea-9e9c-4380-8006-370a32000000",
+              "606cd744-9e9c-4380-8006-38fccc000000",
+              "606cd7da-9e9c-4380-8006-3910f6000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606cca5d-9e9c-4380-8006-36fb7f000000",
+              "606cd728-9e9c-4380-8006-38f7df000000",
+              "606cd7c2-9e9c-4380-8006-390d2e000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606cca5d-9e9c-4380-8006-36fb7f000000",
+              "606cd728-9e9c-4380-8006-38f7df000000",
+              "606cd7c2-9e9c-4380-8006-390d2e000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606cee88-9e9c-4380-8006-3bb3c7000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Jednostki powinny zawsze działać we własnym interesie."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["606ccb8f-9e9c-4380-8006-371d6d000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["606ccb8f-9e9c-4380-8006-371d6d000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["606ccc18-9e9c-4380-8006-37312a000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["606ccc18-9e9c-4380-8006-37312a000000"]
+          }
+        ]
+      },
+      {
+        "id": "606ceeab-9e9c-4380-8006-3bb6e7000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Każda osoba pełni jakąś funkcję w społeczeństwie."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["606ccc7f-9e9c-4380-8006-374539000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["606ccc7f-9e9c-4380-8006-374539000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["606ccd1e-9e9c-4380-8006-376f0d000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["606ccd1e-9e9c-4380-8006-376f0d000000"]
+          }
+        ]
+      },
+      {
+        "id": "606cef4c-9e9c-4380-8006-3bc396000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Istnieje moralnie idealny sposób życia."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606cd6fa-9e9c-4380-8006-38f0fb000000",
+              "606cd744-9e9c-4380-8006-38fccc000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606cd6fa-9e9c-4380-8006-38f0fb000000",
+              "606cd744-9e9c-4380-8006-38fccc000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606ccd96-9e9c-4380-8006-3786f5000000",
+              "606cd728-9e9c-4380-8006-38f7df000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606ccd96-9e9c-4380-8006-3786f5000000",
+              "606cd728-9e9c-4380-8006-38f7df000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606cef7d-9e9c-4380-8006-3bc576000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Nie jest mądrze poddawać się silnym namiętnościom i lękom."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606ccd1e-9e9c-4380-8006-376f0d000000",
+              "606cd6fa-9e9c-4380-8006-38f0fb000000",
+              "606cd768-9e9c-4380-8006-390128000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606ccd1e-9e9c-4380-8006-376f0d000000",
+              "606cd6fa-9e9c-4380-8006-38f0fb000000",
+              "606cd768-9e9c-4380-8006-390128000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606ccc7f-9e9c-4380-8006-374539000000",
+              "606ccd96-9e9c-4380-8006-3786f5000000",
+              "606cd7a5-9e9c-4380-8006-390961000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606ccc7f-9e9c-4380-8006-374539000000",
+              "606ccd96-9e9c-4380-8006-3786f5000000",
+              "606cd7a5-9e9c-4380-8006-390961000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606cefb6-9e9c-4380-8006-3bc890000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Wszechświat podlega prawom naturalnym i podstawowym."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606cca5d-9e9c-4380-8006-36fb7f000000",
+              "606ccc7f-9e9c-4380-8006-374539000000",
+              "606cd7da-9e9c-4380-8006-3910f6000000",
+              "606cd744-9e9c-4380-8006-38fccc000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606cca5d-9e9c-4380-8006-36fb7f000000",
+              "606ccc7f-9e9c-4380-8006-374539000000",
+              "606cd7da-9e9c-4380-8006-3910f6000000",
+              "606cd744-9e9c-4380-8006-38fccc000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606ccaea-9e9c-4380-8006-370a32000000",
+              "606ccd1e-9e9c-4380-8006-376f0d000000",
+              "606cd7c2-9e9c-4380-8006-390d2e000000",
+              "606cd728-9e9c-4380-8006-38f7df000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606ccaea-9e9c-4380-8006-370a32000000",
+              "606ccd1e-9e9c-4380-8006-376f0d000000",
+              "606cd7c2-9e9c-4380-8006-390d2e000000",
+              "606cd728-9e9c-4380-8006-38f7df000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606ceff9-9e9c-4380-8006-3bcbae000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Ludzie nie mogą być prawdziwie altruistami."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["606ccb8f-9e9c-4380-8006-371d6d000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["606ccb8f-9e9c-4380-8006-371d6d000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["606ccc18-9e9c-4380-8006-37312a000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["606ccc18-9e9c-4380-8006-37312a000000"]
+          }
+        ]
+      },
+      {
+        "id": "606cf027-9e9c-4380-8006-3bce4d000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Wielkie znaczenie mają dla mnie wzniosłe ideały, takie jak sprawiedliwość i wolność."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["606ccc7f-9e9c-4380-8006-374539000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["606ccc7f-9e9c-4380-8006-374539000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["606ccd1e-9e9c-4380-8006-376f0d000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["606ccd1e-9e9c-4380-8006-376f0d000000"]
+          }
+        ]
+      },
+      {
+        "id": "606cf0d4-9e9c-4380-8006-3bd335000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Władza zawsze musi być wyśmiewana."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606ccc7f-9e9c-4380-8006-374539000000",
+              "606cd7c2-9e9c-4380-8006-390d2e000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606ccc7f-9e9c-4380-8006-374539000000",
+              "606cd7c2-9e9c-4380-8006-390d2e000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606ccd1e-9e9c-4380-8006-376f0d000000",
+              "606cd7da-9e9c-4380-8006-3910f6000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606ccd1e-9e9c-4380-8006-376f0d000000",
+              "606cd7da-9e9c-4380-8006-3910f6000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606cf10b-9e9c-4380-8006-3bd5a8000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Bez wiary w Boga nie możemy być zadowoleni i moralni."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606ccaea-9e9c-4380-8006-370a32000000",
+              "606cd744-9e9c-4380-8006-38fccc000000",
+              "606cd7da-9e9c-4380-8006-3910f6000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606ccaea-9e9c-4380-8006-370a32000000",
+              "606cd744-9e9c-4380-8006-38fccc000000",
+              "606cd7da-9e9c-4380-8006-3910f6000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606cca5d-9e9c-4380-8006-36fb7f000000",
+              "606cd728-9e9c-4380-8006-38f7df000000",
+              "606cd7c2-9e9c-4380-8006-390d2e000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606cca5d-9e9c-4380-8006-36fb7f000000",
+              "606cd728-9e9c-4380-8006-38f7df000000",
+              "606cd7c2-9e9c-4380-8006-390d2e000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606cf150-9e9c-4380-8006-3bd8ff000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Przy podejmowaniu decyzji nie można lekceważyć emocji."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["606cd7a5-9e9c-4380-8006-390961000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["606cd7a5-9e9c-4380-8006-390961000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["606cd768-9e9c-4380-8006-390128000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["606cd768-9e9c-4380-8006-390128000000"]
+          }
+        ]
+      },
+      {
+        "id": "606cf17b-9e9c-4380-8006-3bda03000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Nigdy nie możemy dostrzec prawdziwej rzeczywistości."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606ccaea-9e9c-4380-8006-370a32000000",
+              "606ccd1e-9e9c-4380-8006-376f0d000000",
+              "606cd7c2-9e9c-4380-8006-390d2e000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606ccaea-9e9c-4380-8006-370a32000000",
+              "606ccd1e-9e9c-4380-8006-376f0d000000",
+              "606cd7c2-9e9c-4380-8006-390d2e000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "606cca5d-9e9c-4380-8006-36fb7f000000",
+              "606ccc7f-9e9c-4380-8006-374539000000",
+              "606cd7da-9e9c-4380-8006-3910f6000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "606cca5d-9e9c-4380-8006-36fb7f000000",
+              "606ccc7f-9e9c-4380-8006-374539000000",
+              "606cd7da-9e9c-4380-8006-3910f6000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "606cf1b3-9e9c-4380-8006-3bdc36000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Powinniśmy pomagać tym, którzy walczą w naszym społeczeństwie."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["606ccc18-9e9c-4380-8006-37312a000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["606ccc18-9e9c-4380-8006-37312a000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["606ccb8f-9e9c-4380-8006-371d6d000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["606ccb8f-9e9c-4380-8006-371d6d000000"]
+          }
+        ]
+      }
+    ],
+    "supportedLanguages": ["pl"],
+    "defaultLanguage": "pl"
+  },
+  "axes": [
+    {
+      "id": "61f0591e-19f2-4a10-8008-161755000000",
+      "name": "Materializm-Spirytyzm",
+      "description": "Materializm-Spirytyzm",
+      "type": "axis",
+      "positiveOrientations": ["606ccaea-9e9c-4380-8006-370a32000000"],
+      "negativeOrientations": ["606cca5d-9e9c-4380-8006-36fb7f000000"]
+    },
+    {
+      "id": "61f0591e-19f2-4a10-8008-161756000000",
+      "name": "Egoizm-Altruizm",
+      "description": "Egoizm-Altruizm",
+      "type": "axis",
+      "positiveOrientations": ["606ccc18-9e9c-4380-8006-37312a000000"],
+      "negativeOrientations": ["606ccb8f-9e9c-4380-8006-371d6d000000"]
+    },
+    {
+      "id": "61f0591e-19f2-4a10-8008-161757000000",
+      "name": "Idealizm-Pragmatyzm",
+      "description": "Idealizm-Pragmatyzm",
+      "type": "axis",
+      "positiveOrientations": ["606ccd1e-9e9c-4380-8006-376f0d000000"],
+      "negativeOrientations": ["606ccc7f-9e9c-4380-8006-374539000000"]
+    },
+    {
+      "id": "61f0591e-19f2-4a10-8008-161758000000",
+      "name": "Hedonizm-Ascetyzm",
+      "description": "Hedonizm-Ascetyzm",
+      "type": "axis",
+      "positiveOrientations": ["606cd6fa-9e9c-4380-8006-38f0fb000000"],
+      "negativeOrientations": ["606ccd96-9e9c-4380-8006-3786f5000000"]
+    },
+    {
+      "id": "61f0591e-19f2-4a10-8008-161759000000",
+      "name": "Nihilizm-Moralizm",
+      "description": "Nihilizm-Moralizm",
+      "type": "axis",
+      "positiveOrientations": ["606cd744-9e9c-4380-8006-38fccc000000"],
+      "negativeOrientations": ["606cd728-9e9c-4380-8006-38f7df000000"]
+    },
+    {
+      "id": "61f0591e-19f2-4a10-8008-16175a000000",
+      "name": "Racjonalizm-Romantyzm",
+      "description": "Racjonalizm-Romantyzm",
+      "type": "axis",
+      "positiveOrientations": ["606cd7a5-9e9c-4380-8006-390961000000"],
+      "negativeOrientations": ["606cd768-9e9c-4380-8006-390128000000"]
+    },
+    {
+      "id": "61f0591e-19f2-4a10-8008-16175b000000",
+      "name": "Sceptycyzm-Absolutyzm",
+      "description": "Sceptycyzm-Absolutyzm",
+      "type": "axis",
+      "positiveOrientations": ["606cd7da-9e9c-4380-8006-3910f6000000"],
+      "negativeOrientations": ["606cd7c2-9e9c-4380-8006-390d2e000000"]
+    }
+  ],
+  "resultSections": [
+    {
+      "type": "header",
+      "position": 0,
+      "orientationIds": [
+        "606cca5d-9e9c-4380-8006-36fb7f000000",
+        "606ccaea-9e9c-4380-8006-370a32000000",
+        "606ccb8f-9e9c-4380-8006-371d6d000000",
+        "606ccc18-9e9c-4380-8006-37312a000000",
+        "606ccc7f-9e9c-4380-8006-374539000000",
+        "606ccd1e-9e9c-4380-8006-376f0d000000",
+        "606ccd96-9e9c-4380-8006-3786f5000000",
+        "606cd6fa-9e9c-4380-8006-38f0fb000000",
+        "606cd728-9e9c-4380-8006-38f7df000000",
+        "606cd744-9e9c-4380-8006-38fccc000000",
+        "606cd768-9e9c-4380-8006-390128000000",
+        "606cd7a5-9e9c-4380-8006-390961000000",
+        "606cd7c2-9e9c-4380-8006-390d2e000000",
+        "606cd7da-9e9c-4380-8006-3910f6000000"
+      ],
+      "axisIds": [],
+      "config": [
+        {
+          "key": "lowMatch",
+          "value": "named"
+        }
+      ],
+      "copies": [
+        {
+          "key": "label.lowMatch",
+          "value": {
+            "pl": "Żaden nurt nie jest wystarczająco bliski Twoim poglądom.",
+            "en": "No school is sufficiently close to your views."
+          }
+        }
+      ]
+    },
+    {
+      "type": "multi_axis",
+      "position": 1,
+      "column": "start",
+      "orientationIds": [],
+      "axisIds": [
+        "61f0591e-19f2-4a10-8008-161755000000",
+        "61f0591e-19f2-4a10-8008-161756000000",
+        "61f0591e-19f2-4a10-8008-161757000000",
+        "61f0591e-19f2-4a10-8008-161758000000",
+        "61f0591e-19f2-4a10-8008-161759000000",
+        "61f0591e-19f2-4a10-8008-16175a000000",
+        "61f0591e-19f2-4a10-8008-16175b000000"
+      ],
+      "copies": [
+        {
+          "key": "title",
+          "value": {
+            "pl": "Osie filozoficzne",
+            "en": "Philosophical axes"
+          }
+        },
+        {
+          "key": "description",
+          "value": {
+            "pl": "Zobacz, do którego bieguna każdej osi jest Ci bliżej.",
+            "en": "See which pole of each axis is closer to your views."
+          }
+        }
+      ]
+    },
+    {
+      "type": "horizontal_bar",
+      "position": 2,
+      "column": "end",
+      "orientationIds": [
+        "606cca5d-9e9c-4380-8006-36fb7f000000",
+        "606ccaea-9e9c-4380-8006-370a32000000",
+        "606ccb8f-9e9c-4380-8006-371d6d000000",
+        "606ccc18-9e9c-4380-8006-37312a000000",
+        "606ccc7f-9e9c-4380-8006-374539000000",
+        "606ccd1e-9e9c-4380-8006-376f0d000000",
+        "606ccd96-9e9c-4380-8006-3786f5000000",
+        "606cd6fa-9e9c-4380-8006-38f0fb000000",
+        "606cd728-9e9c-4380-8006-38f7df000000",
+        "606cd744-9e9c-4380-8006-38fccc000000",
+        "606cd768-9e9c-4380-8006-390128000000",
+        "606cd7a5-9e9c-4380-8006-390961000000",
+        "606cd7c2-9e9c-4380-8006-390d2e000000",
+        "606cd7da-9e9c-4380-8006-3910f6000000"
+      ],
+      "axisIds": [],
+      "config": [
+        {
+          "key": "visibleRows",
+          "value": 5
+        }
+      ],
+      "copies": [
+        {
+          "key": "title",
+          "value": {
+            "pl": "Nurty filozoficzne",
+            "en": "Schools of philosophy"
+          }
+        },
+        {
+          "key": "description",
+          "value": {
+            "pl": "Dopasowanie Twoich odpowiedzi do poszczególnych nurtów.",
+            "en": "How closely your answers match each school."
+          }
+        }
+      ]
+    }
+  ]
+}

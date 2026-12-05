@@ -13,6 +13,10 @@ interface ImportMetaEnv {
   // The address of the site this build is for (canonical links, previews,
   // the sitemap). Unset or not a web address = https://mypolitics.pl.
   readonly VITE_SITE_URL?: string;
+  // "true" = the quizzes of the old site that are not in the API yet are
+  // answered by a mock in the browser (local development and the dev site).
+  // Anything else = no mock: every request goes to the API.
+  readonly VITE_QUIZ_MOCKS?: string;
 }
 
 interface ImportMeta {

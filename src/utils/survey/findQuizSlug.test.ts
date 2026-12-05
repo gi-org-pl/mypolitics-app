@@ -27,4 +27,13 @@ describe("findQuizSlug()", () => {
       expect(findQuizSlug(slug)).toBeUndefined();
     });
   });
+
+  describe("given a map of fewer quizzes", () => {
+    it("knows only the quizzes of that map", () => {
+      const projectIds = { mypolitics: "5ab50822-e95e-4c7c-a1d6-14aceb68f108" };
+
+      expect(findQuizSlug("MyPolitics", projectIds)).toBe("mypolitics");
+      expect(findQuizSlug("prezydencki2025", projectIds)).toBeUndefined();
+    });
+  });
 });

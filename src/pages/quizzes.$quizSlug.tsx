@@ -6,6 +6,7 @@ import { PATHS } from "@/constants/paths";
 import { SurveyLoadStatus } from "@/types/survey";
 import { getQuizPageMeta } from "@/utils/document/getQuizPageMeta";
 import { getProjectId } from "@/utils/survey/getProjectId";
+import { isQuizMigrated } from "@/utils/survey/isQuizMigrated";
 import { useSurvey } from "@/utils/survey/useSurvey";
 
 // The name and description of the quiz, and its canonical address.
@@ -14,10 +15,11 @@ export const meta = ({ params, matches }: MetaArgs) =>
 
 // The address a quiz is taken at: /quizzes/:quizSlug. The slug says which
 // quiz, and nothing else is ever in the address - not the phase, not the
-// question, not the session. A slug the app does not know and a quiz the API
-// does not have both end on the not-found page of the site. A taker whose
-// result is calculated is taken to the address of that result, inside the
-// app.
+// question, not the session. A slug the app does not know, a quiz the API
+// does not have and a quiz that is not migrated - read, but with no result
+// modules (`isQuizMigrated`) - all end on the not-found page of the site. A
+// taker whose result is calculated is taken to the address of that result,
+// inside the app.
 //
 // The spacing around the screen is the page's, and so is its width: one
 // centred column at every width, never wider than a comfortable line of text.
@@ -26,7 +28,10 @@ export default function QuizPage() {
   const navigate = useNavigate();
   const { load, retry } = useSurvey(getProjectId(quizSlug));
 
-  if (load.status === SurveyLoadStatus.NotFound) {
+  if (
+    load.status === SurveyLoadStatus.NotFound ||
+    isQuizMigrated(load) === false
+  ) {
     return <Error404 />;
   }
 

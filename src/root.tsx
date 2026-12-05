@@ -15,6 +15,7 @@ import { messages as plMessages } from "../src/locales/pl/messages";
 import { AuthDialogProvider } from "./components/shared/AuthDialogProvider/AuthDialogProvider";
 import { AuthSessionProvider } from "./components/shared/AuthSessionProvider/AuthSessionProvider";
 import { Footer } from "./components/shared/Footer/Footer";
+import { GlossaryProvider } from "./components/shared/GlossaryProvider/GlossaryProvider";
 import { Header } from "./components/shared/Header/Header";
 import { DEFAULT_LANGUAGE } from "./constants/common";
 import { SITE_NAME } from "./constants/document";
@@ -86,13 +87,15 @@ export default function App() {
     <I18nProvider i18n={i18n}>
       <AuthSessionProvider>
         <AuthDialogProvider>
-          <div className="flex min-h-dvh flex-col">
-            <Header routeId={routeId} />
-            <main className="flex-1 has-[>[data-fills-main]]:flex has-[>[data-fills-main]]:flex-col">
-              <Outlet />
-            </main>
-            <Footer />
-          </div>
+          <GlossaryProvider>
+            <div className="flex min-h-dvh flex-col">
+              <Header routeId={routeId} />
+              <main className="flex-1 has-[>[data-fills-main]]:flex has-[>[data-fills-main]]:flex-col">
+                <Outlet />
+              </main>
+              <Footer />
+            </div>
+          </GlossaryProvider>
         </AuthDialogProvider>
       </AuthSessionProvider>
     </I18nProvider>

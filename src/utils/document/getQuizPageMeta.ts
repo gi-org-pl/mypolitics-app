@@ -5,6 +5,7 @@ import type { MetaDescriptor } from "react-router";
 import { SITE_URL } from "@/constants/document";
 import { NOT_FOUND_HEAD, QUIZ_HEADS } from "@/constants/page-heads";
 import { PATHS } from "@/constants/paths";
+import { QUIZ_PROJECT_IDS as QUIZ_PAGE_PROJECT_IDS } from "@/constants/quiz";
 import {
   SHARE_IMAGE_HEIGHT,
   SHARE_IMAGE_TYPE,
@@ -28,7 +29,9 @@ export const getQuizPageMeta = (
   slug: string | undefined,
   matches: ReadonlyArray<MetaMatch | undefined>,
 ): MetaDescriptor[] => {
-  const knownSlug = findQuizSlug(slug);
+  // Only a quiz with a page of its own has a head: a mocked quiz of the dev
+  // site is not one of them, and gets the head of the not-found page.
+  const knownSlug = findQuizSlug(slug, QUIZ_PAGE_PROJECT_IDS);
 
   if (knownSlug === undefined) {
     return getPageMeta({ head: NOT_FOUND_HEAD, noIndex: true }, matches);

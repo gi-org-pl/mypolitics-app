@@ -5,6 +5,9 @@ import {
   FILL_CLASS_NAME,
   FILL_UNCOVER,
   MOVE_CLASS_NAME,
+  POP_IN_CLASS_NAME,
+  SLIDE_UP_CLASS_NAME,
+  TINT_CLASS_NAME,
   TURN_CLASS_NAME,
 } from "./motion";
 
@@ -12,6 +15,9 @@ const MOVING = {
   FADE_IN_CLASS_NAME,
   FILL_CLASS_NAME,
   MOVE_CLASS_NAME,
+  POP_IN_CLASS_NAME,
+  SLIDE_UP_CLASS_NAME,
+  TINT_CLASS_NAME,
   TURN_CLASS_NAME,
 };
 
@@ -27,6 +33,37 @@ describe("motion", () => {
 
     it("does not move at all under reduced motion", () => {
       expect(classes).toContain("motion-reduce:transition-none");
+    });
+  });
+
+  describe("given a control that changes state", () => {
+    it("moves its colours and opacity, nothing that takes room", () => {
+      expect(TINT_CLASS_NAME.split(" ")[0]).toBe(
+        "transition-[color,background-color,border-color,outline-color,opacity]",
+      );
+    });
+  });
+
+  describe("given something that appears over other content", () => {
+    it("fades it in from 95% of its size", () => {
+      expect(POP_IN_CLASS_NAME.split(" ")).toEqual(
+        expect.arrayContaining([
+          "transition-[opacity,scale]",
+          "starting:scale-95",
+          "starting:opacity-0",
+        ]),
+      );
+    });
+  });
+
+  describe("given a bottom sheet", () => {
+    it("brings it up from below its own height", () => {
+      expect(SLIDE_UP_CLASS_NAME.split(" ")).toEqual(
+        expect.arrayContaining([
+          "transition-[translate]",
+          "starting:translate-y-full",
+        ]),
+      );
     });
   });
 

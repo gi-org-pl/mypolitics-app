@@ -113,9 +113,12 @@ export type ResultModuleColumn = "start" | "end";
 // A value of a record as it is saved: a string or a whole number.
 export type ResultModuleValue = string | number;
 
-// One record for every module type. Its fields are what the back-end has a
-// use for; everything else about the module - its title, its description, its
-// settings, its labels and its colours - is a value by key.
+// One record for every module type, as the API sends it (the API calls it a
+// result section). Its fields are what the back-end has a use for; everything
+// else about the module is a value by key, in one of two lists: its settings
+// and colours in `config`, its texts - its title, its description and its
+// labels - in `copies`. Which list a key belongs to is the kind of its
+// definition (`RESULT_MODULE_VALUE_DEFINITIONS`).
 export interface ResultModule {
   id: string;
   type: ResultModuleType; // as sent
@@ -123,7 +126,8 @@ export interface ResultModule {
   column: ResultModuleColumn;
   orientationIds: string[]; // only orientations the quiz has, each once, in the author's order
   axisIds: string[]; // only axes the quiz has, each once, in the author's order
-  values: Record<string, ResultModuleValue>; // by key, as saved: the keys are not interpreted here
+  config: Record<string, ResultModuleValue>; // by key, as saved: the keys are not interpreted here
+  copies: Record<string, string>; // by key, in the language asked for, as saved
 }
 
 // A record known to be of one type.
@@ -131,20 +135,28 @@ export type ResultModuleOf<Type extends ResultModuleType> = ResultModule & {
   type: Type;
 };
 
-// A pair of a key and a value, as a list of the app holds it: what the API
-// would send, except that a text is held per language.
-export interface OwnResultModulePair {
+// A setting of a record, and a text of a record in every language it is
+// written in: one entry of `config` and of `copies` as a list holds them.
+export interface ResultModuleConfigPair {
   key: string;
-  value: ResultModuleValue | TranslatedText;
+  value: ResultModuleValue;
 }
 
-// A record of a list the app keeps for a quiz the API sends none for: what the
-// API would send, its values as a list of pairs.
-export interface OwnResultModule extends Partial<Omit<ResultModule, "values">> {
+export interface OwnResultModuleCopy {
+  key: string;
+  value: TranslatedText;
+}
+
+// A record of a list the app keeps for a quiz the API sends none for: the
+// body the API takes to create the record, with its identifier - each text
+// in every language it is written in.
+export interface OwnResultModule
+  extends Partial<Pick<ResultModule, "column" | "orientationIds" | "axisIds">> {
   id: string;
   type: ResultModuleType;
   position: number;
-  values: OwnResultModulePair[];
+  config?: ResultModuleConfigPair[];
+  copies?: OwnResultModuleCopy[];
 }
 
 // The values of a record: what a key may hold is a definition, and a

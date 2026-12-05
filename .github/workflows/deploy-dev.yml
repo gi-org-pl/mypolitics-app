@@ -64,6 +64,9 @@ jobs:
           VITE_ANSWER_COUNTS_URL: ${{ vars.DEV_ANSWER_COUNTS_URL }}
           VITE_NOINDEX: "true"
           VITE_SITE_URL: ${{ vars.DEV_SITE_URL || 'https://dev.mypolitics.pl' }}
+          # The quizzes of the old site that are not in the API yet are
+          # answered by a mock in the browser; never in a production build.
+          VITE_QUIZ_MOCKS: "true"
 
       # Storybook goes into the same artifact, at /storybook/, so the editor
       # components can be clicked through before their screens are routed. Its
