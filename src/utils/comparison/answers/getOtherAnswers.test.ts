@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import { comparisonQuiz, friendSide, leftSide } from "./comparison.fixtures";
+import {
+  comparisonQuiz,
+  friendSide,
+  leftSide,
+} from "@/utils/comparison/comparison.fixtures";
 import { getFriendAnswers } from "./getFriendAnswers";
 import { getOrientationAnswers } from "./getOrientationAnswers";
 import { getOtherAnswers } from "./getOtherAnswers";
