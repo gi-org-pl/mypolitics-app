@@ -51,7 +51,7 @@ export const LanguagesSection = ({
       <ConfirmDeleteModal
         isOpen={removal.pending !== null}
         title={t`Usunąć język „${removedName}”?`}
-        consequences={[t`Wszystkie teksty quizu w tym języku`]}
+        description={t`Zniknie razem ze wszystkimi tekstami quizu w tym języku.`}
         onConfirm={removal.confirm}
         onCancel={removal.cancel}
       />
