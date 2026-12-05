@@ -1,6 +1,6 @@
 import { msg } from "@lingui/core/macro";
 
-import type { ConsentSettingsCategoryDefinition } from "./ConsentSettings.types";
+import type { ConsentSettingsCategoryDefinition } from "./ConsentSettingsForm.types";
 
 // The categories as the settings list them, in this order.
 export const CONSENT_SETTINGS_CATEGORIES: ConsentSettingsCategoryDefinition[] =

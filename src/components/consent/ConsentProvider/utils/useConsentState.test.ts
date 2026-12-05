@@ -38,9 +38,8 @@ describe("useConsentState()", () => {
 
   describe("given no stored choice", () => {
     it("is undecided once the storage is read, and allows only the necessary", () => {
-      const { result } = renderHook(() =>
-        useConsentState(createMemoryStorage()),
-      );
+      const storage = createMemoryStorage();
+      const { result } = renderHook(() => useConsentState(storage));
 
       expect(result.current.state).toEqual({ status: "undecided" });
       expect(result.current.hasConsent("necessary")).toBe(true);
@@ -50,7 +49,8 @@ describe("useConsentState()", () => {
 
   describe("given a stored choice that allows analytics", () => {
     it("is decided and allows analytics", () => {
-      const { result } = renderHook(() => useConsentState(storedChoice(true)));
+      const storage = storedChoice(true);
+      const { result } = renderHook(() => useConsentState(storage));
 
       expect(result.current.state.status).toBe("decided");
       expect(result.current.hasConsent("analytics")).toBe(true);
@@ -99,9 +99,8 @@ describe("useConsentState()", () => {
 
   describe("when the settings are opened and a choice is saved", () => {
     it("closes them again", () => {
-      const { result } = renderHook(() =>
-        useConsentState(createMemoryStorage()),
-      );
+      const storage = createMemoryStorage();
+      const { result } = renderHook(() => useConsentState(storage));
 
       act(() => result.current.openSettings());
       expect(result.current.isSettingsOpen).toBe(true);
@@ -113,9 +112,8 @@ describe("useConsentState()", () => {
     });
 
     it("closes them without a choice when asked to", () => {
-      const { result } = renderHook(() =>
-        useConsentState(createMemoryStorage()),
-      );
+      const storage = createMemoryStorage();
+      const { result } = renderHook(() => useConsentState(storage));
 
       act(() => result.current.openSettings());
       act(() => result.current.closeSettings());

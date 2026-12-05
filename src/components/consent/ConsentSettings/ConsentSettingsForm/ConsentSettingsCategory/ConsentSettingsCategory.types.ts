@@ -1,4 +1,4 @@
-import type { ConsentSettingsCategoryDefinition } from "../../ConsentSettings.types";
+import type { ConsentSettingsCategoryDefinition } from "../ConsentSettingsForm.types";
 
 export interface ConsentSettingsCategoryProps
   extends ConsentSettingsCategoryDefinition {
