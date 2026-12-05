@@ -39,9 +39,9 @@ describe("getLegalPageMeta()", () => {
     });
 
     it("lets search engines index the page", () => {
-      expect(meta.some((tag) => "name" in tag && tag.name === "robots")).toBe(
-        false,
-      );
+      expect(
+        meta.filter((tag) => "name" in tag && tag.name === "robots"),
+      ).toEqual([{ name: "robots", content: "index, follow" }]);
     });
   });
 });

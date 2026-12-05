@@ -38,9 +38,9 @@ describe("getQuizPageMeta()", () => {
     });
 
     it("lets search engines index it", () => {
-      expect(meta).not.toContainEqual(
-        expect.objectContaining({ name: "robots" }),
-      );
+      expect(
+        meta.filter((tag) => "name" in tag && tag.name === "robots"),
+      ).toEqual([{ name: "robots", content: "index, follow" }]);
     });
   });
 

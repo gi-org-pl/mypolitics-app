@@ -317,8 +317,8 @@ describe("meta of the home page", () => {
   });
 
   it("lets search engines index it", () => {
-    expect(tags).not.toContainEqual(
-      expect.objectContaining({ name: "robots" }),
-    );
+    expect(
+      tags.filter((tag) => "name" in tag && tag.name === "robots"),
+    ).toEqual([{ name: "robots", content: "index, follow" }]);
   });
 });

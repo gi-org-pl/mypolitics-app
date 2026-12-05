@@ -36,3 +36,14 @@ export const SITEMAP_FILE = "sitemap.xml";
 
 // The robots meta tag of a build kept out of search engines (the dev site).
 export const NOINDEX_ROBOTS = "noindex, nofollow";
+
+// The robots meta tag of a page that is never indexed (sign-in, not found)
+// in a build that may be indexed. Its links may still be
+// followed. In a build kept out of search engines such a page carries
+// `NOINDEX_ROBOTS`, like every other page there.
+export const PAGE_NOINDEX_ROBOTS = "noindex";
+
+// The robots meta tag of a page that may be indexed. It is the default of
+// search engines; every page states its tag, so that one that may not be
+// indexed is always explicit about it.
+export const INDEX_ROBOTS = "index, follow";
