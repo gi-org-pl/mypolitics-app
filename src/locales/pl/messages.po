@@ -1705,6 +1705,11 @@ msgstr "Ten wynik jest już w porównaniu."
 msgid "Ten wynik pochodzi z innego quizu."
 msgstr "Ten wynik pochodzi z innego quizu."
 
+#. placeholder {0}: i18n.number(value, { maximumFractionDigits: 2 })
+#: src/components/editor/CategoryImportance/CategoryImportance.tsx:45
+msgid "Teraz {0}×"
+msgstr "Teraz {0}×"
+
 #: src/constants/checkpoint.ts:151
 msgctxt "checkpoint-halfway"
 msgid "Teraz już z górki"
@@ -2305,6 +2310,10 @@ msgstr "Zmień nazwę: {name}"
 #: src/components/shared/OrientationSlot/OrientationSlotCompact/OrientationSlotCompact.tsx:24
 msgid "Zmień orientację: {name}"
 msgstr "Zmień orientację: {name}"
+
+#: src/components/editor/CategoryImportance/CategoryImportance.tsx:38
+msgid "Znaczenie kategorii"
+msgstr "Znaczenie kategorii"
 
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryFriends/SummaryFriends.tsx:17
 msgid "Znajomi w porównaniu"
