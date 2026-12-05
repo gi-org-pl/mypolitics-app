@@ -6,6 +6,7 @@ import { expect, test } from "@playwright/test";
 // redirects of the host replace this once production can send them (#282).
 const LEGACY_ADDRESSES = [
   ["/rules", "/terms", "Regulamin serwisu"],
+  ["/rules/", "/terms", "Regulamin serwisu"],
   ["/rules.pdf", "/terms", "Regulamin serwisu"],
   ["/privacy.pdf", "/privacy", "Polityka prywatności"],
   ["/gdpr.pdf", "/gdpr", "Jak przetwarzamy dane?"],

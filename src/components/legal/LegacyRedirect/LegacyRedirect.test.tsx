@@ -45,6 +45,15 @@ describe("<LegacyRedirect />", () => {
     });
   });
 
+  describe("given a legacy address with a trailing slash", () => {
+    it("opens the page that replaced it", async () => {
+      const router = renderAt("/rules/");
+
+      expect(await screen.findByText("Strona docelowa")).toBeInTheDocument();
+      expect(router.state.location.pathname).toBe(PATHS.terms);
+    });
+  });
+
   describe("given an address the map does not know", () => {
     it("leads home", async () => {
       const router = renderAt("/old");
