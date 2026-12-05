@@ -1,0 +1,24 @@
+import type { DraftStoreError, QuizDraftStore } from "@/types/draft-store";
+import type { QuizDraft } from "@/types/quiz-draft";
+
+// Where the open draft stands against the store: "Szkic · zapisano",
+// "Zapisywanie…", changes not saved yet, a save that failed (retry, export),
+// or a conflict - another tab saved the draft first (reload, or export first).
+export type DraftSaveStatus =
+  | "saved"
+  | "unsaved"
+  | "saving"
+  | "failed"
+  | "conflict";
+
+export type DraftOperation = (draft: QuizDraft) => QuizDraft;
+
+export interface EditorDraftValue {
+  draft: QuizDraft; // the version in memory, unsaved edits included
+  status: DraftSaveStatus;
+  error?: DraftStoreError; // why the last save failed
+  apply: (operation: DraftOperation) => void; // an operation of `utils/quiz-draft/operations`
+  saveNow: () => Promise<boolean>; // saves at once; true when the stored draft is the one in memory
+  reload: () => Promise<void>; // replaces the draft in memory with the stored one
+  store: QuizDraftStore;
+}

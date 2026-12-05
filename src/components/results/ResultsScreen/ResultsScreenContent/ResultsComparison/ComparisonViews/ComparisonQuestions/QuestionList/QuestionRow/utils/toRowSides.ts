@@ -1,7 +1,7 @@
 import takerAvatar from "@/assets/icons/person-avatar-filled.svg";
 import { Agreement, type ComparedQuestion } from "@/types/comparison";
 import type { Orientation } from "@/types/orientation";
-import { getQuestionAgreement } from "@/utils/comparison/getQuestionAgreement";
+import { getQuestionAgreement } from "@/utils/comparison/agreement/getQuestionAgreement";
 
 import type { RowSide } from "../QuestionRow.types";
 
