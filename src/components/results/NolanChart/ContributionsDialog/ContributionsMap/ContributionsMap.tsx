@@ -1,6 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 import type { CSSProperties } from "react";
 
+import type { CompassMapQuadrants } from "@/components/shared/CompassMap/CompassMap.types";
 import type { CompassPlanePoint } from "@/types/results";
 import { getSafeColor } from "@/utils/color/getSafeColor";
 
