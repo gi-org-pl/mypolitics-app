@@ -13,13 +13,15 @@ import {
   type SurveyLoadResult,
   SurveyLoadStatus,
 } from "@/types/survey";
+import { getQuizPageMeta } from "@/utils/document/getQuizPageMeta";
+import { getSiteMeta } from "@/utils/document/getSiteMeta";
 import { getSurveySessionStore } from "@/utils/survey/session/getSurveySessionStore";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 import { createResultLoad } from "@/utils/vitest/survey/createResultLoad";
 import { createStartedSession } from "@/utils/vitest/survey/createStartedSession";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
 
-import QuizPage from "./quizzes.$quizSlug";
+import QuizPage, { meta } from "./quizzes.$quizSlug";
 
 vi.mock("@/services/api/client/createResult");
 vi.mock("@/services/api/client/getLatestSurvey");
@@ -239,5 +241,18 @@ describe("<QuizPage />", () => {
         ),
       );
     });
+  });
+});
+
+describe("meta of the page of a quiz", () => {
+  it("gives the head tags of the quiz in the address", () => {
+    const matches = [{ meta: getSiteMeta() }, { meta: [] }];
+
+    expect(
+      meta({
+        params: { quizSlug: "mypolitics" },
+        matches,
+      } as unknown as Parameters<typeof meta>[0]),
+    ).toEqual(getQuizPageMeta("mypolitics", matches));
   });
 });

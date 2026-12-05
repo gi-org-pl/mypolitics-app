@@ -649,8 +649,7 @@ msgstr "Liczymy, ale się cieszymy"
 msgid "Liczymy, nie oceniamy"
 msgstr "Liczymy, nie oceniamy"
 
-#: src/root.tsx:66
-#: src/root.tsx:69
+#: src/utils/document/getSiteMeta.ts:26
 msgid "Logo myPolitics"
 msgstr "Logo myPolitics"
 
@@ -714,6 +713,10 @@ msgstr "My tym błędem otwieramy oczy niedowiarkom! Mówimy: to jest nasz błą
 msgid "myPolitics"
 msgstr "myPolitics"
 
+#: src/constants/page-heads.ts:11
+msgid "myPolitics - quizy polityczne i test poglądów"
+msgstr "myPolitics - quizy polityczne i test poglądów"
+
 #: src/constants/checkpoint.ts:177
 msgctxt "checkpoint-axis-closeness-single"
 msgid "Na skali „{orientation}” wypadasz wysoko."
@@ -733,6 +736,10 @@ msgstr "Na tym etapie quizu bliżej Ci jednak do strony „{leading}”."
 msgctxt "checkpoint-position-puzzle-hit"
 msgid "Na tym etapie quizu najbliżej Ciebie jest {position}."
 msgstr "Na tym etapie quizu najbliżej Ciebie jest {position}."
+
+#: src/constants/page-heads.ts:29
+msgid "Najbardziej zaawansowany test poglądów politycznych. Poznaj swoją tożsamość, najbliższą ideologię i partię, a wynik porównaj ze znajomymi."
+msgstr "Najbardziej zaawansowany test poglądów politycznych. Poznaj swoją tożsamość, najbliższą ideologię i partię, a wynik porównaj ze znajomymi."
 
 #: src/components/results/ModuleIllustration/ArchetypeIllustration/ArchetypeIllustration.tsx:22
 msgid "Najbliższa orientacja prowadzi, pozostałe są uszeregowane pod nią."
@@ -827,6 +834,10 @@ msgstr "Nie udało się zapisać konta. Spróbuj jeszcze raz."
 #: src/components/survey/SurveyResultsCalculation/SurveyResultsCalculation.constants.ts:17
 msgid "Nie udało się zapisać Twoich odpowiedzi. Sprawdź połączenie i spróbuj ponownie."
 msgstr "Nie udało się zapisać Twoich odpowiedzi. Sprawdź połączenie i spróbuj ponownie."
+
+#: src/constants/page-heads.ts:21
+msgid "Nie znaleziono strony"
+msgstr "Nie znaleziono strony"
 
 #: src/components/results/ResultsScreen/ResultsScreenNotice/ResultsScreenNotice.constants.ts:14
 msgid "Nie znaleźliśmy takiego wyniku"
@@ -945,7 +956,7 @@ msgstr "Pełne wyniki"
 msgid "Pełny opis"
 msgstr "Pełny opis"
 
-#: src/pages/login.tsx:31
+#: src/pages/login.tsx:47
 msgid "Pierwsze logowanie zakłada konto, w którym tworzysz quizy. Quizy rozwiążesz bez logowania."
 msgstr "Pierwsze logowanie zakłada konto, w którym tworzysz quizy. Quizy rozwiążesz bez logowania."
 
@@ -1125,6 +1136,10 @@ msgstr "Pudło!"
 msgid "Pytania"
 msgstr "Pytania"
 
+#: src/constants/page-heads.ts:32
+msgid "Quiz prezydencki 2025"
+msgstr "Quiz prezydencki 2025"
+
 #: src/constants/auth.ts:68
 msgid "Quiz zapiszemy na Twoim koncie. Pierwsze logowanie je zakłada."
 msgstr "Quiz zapiszemy na Twoim koncie. Pierwsze logowanie je zakłada."
@@ -1240,6 +1255,10 @@ msgstr "Społecznościowe"
 msgid "Sprawdź połączenie z internetem i spróbuj ponownie."
 msgstr "Sprawdź połączenie z internetem i spróbuj ponownie."
 
+#: src/constants/page-heads.ts:12
+msgid "Sprawdź swoje poglądy w darmowych quizach politycznych myPolitics. Poznaj swoją ideologię, najbliższą partię i porównaj wynik ze znajomymi."
+msgstr "Sprawdź swoje poglądy w darmowych quizach politycznych myPolitics. Poznaj swoją ideologię, najbliższą partię i porównaj wynik ze znajomymi."
+
 #: src/components/survey/SurveyQuestion/SurveyQuestionExplanation/SurveyQuestionExplanation.constants.ts:13
 msgid "Sprawdź wyjaśnienie"
 msgstr "Sprawdź wyjaśnienie"
@@ -1247,6 +1266,10 @@ msgstr "Sprawdź wyjaśnienie"
 #: src/components/results/ResultsScreen/ResultsScreenNotice/ResultsScreenNotice.constants.ts:15
 msgid "Sprawdź, czy adres jest pełny."
 msgstr "Sprawdź, czy adres jest pełny."
+
+#: src/constants/page-heads.ts:33
+msgid "Sprawdź, który kandydat w wyborach prezydenckich 2025 ma poglądy najbliższe Twoim, i porównaj z nimi swoje odpowiedzi."
+msgstr "Sprawdź, który kandydat w wyborach prezydenckich 2025 ma poglądy najbliższe Twoim, i porównaj z nimi swoje odpowiedzi."
 
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts:20
 msgid "Sprawdzamy czy przekraczasz próg"
@@ -1315,6 +1338,10 @@ msgctxt "checkpoint-axis-closeness-double"
 msgid "Tego już jesteśmy pewni"
 msgstr "Tego już jesteśmy pewni"
 
+#: src/constants/page-heads.ts:22
+msgid "Tej strony nie ma w myPolitics. Wróć na stronę główną i wybierz quiz, który pokaże, jakie masz poglądy polityczne."
+msgstr "Tej strony nie ma w myPolitics. Wróć na stronę główną i wybierz quiz, który pokaże, jakie masz poglądy polityczne."
+
 #: src/components/results/ResultsScreen/ResultsScreenNotice/ResultsScreenNotice.constants.ts:27
 msgid "Ten quiz nie ma jeszcze widoku wyników"
 msgstr "Ten quiz nie ma jeszcze widoku wyników"
@@ -1327,6 +1354,10 @@ msgstr "Ten wynik pochodzi z innego quizu."
 msgctxt "checkpoint-halfway"
 msgid "Teraz już z górki"
 msgstr "Teraz już z górki"
+
+#: src/constants/page-heads.ts:28
+msgid "Test poglądów politycznych"
+msgstr "Test poglądów politycznych"
 
 #: src/constants/checkpoint.ts:369
 msgctxt "checkpoint-stats-against"
@@ -1662,10 +1693,15 @@ msgid "Zakres wykorzystania danych"
 msgstr "Zakres wykorzystania danych"
 
 #: src/components/shared/Header/HeaderAccount/HeaderAccountSignIn/HeaderAccountSignIn.tsx:43
+#: src/constants/page-heads.ts:16
 msgid "Zaloguj się"
 msgstr "Zaloguj się"
 
-#: src/pages/login.tsx:30
+#: src/constants/page-heads.ts:17
+msgid "Zaloguj się do myPolitics lub załóż konto, w którym tworzysz własne quizy. Quizy rozwiążesz bez logowania."
+msgstr "Zaloguj się do myPolitics lub załóż konto, w którym tworzysz własne quizy. Quizy rozwiążesz bez logowania."
+
+#: src/pages/login.tsx:46
 msgid "Zaloguj się lub załóż konto"
 msgstr "Zaloguj się lub załóż konto"
 

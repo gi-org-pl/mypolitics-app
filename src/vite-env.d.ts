@@ -10,6 +10,9 @@ interface ImportMetaEnv {
   // blank, "false" or "0" puts a noindex on every page, and robots.txt
   // disallows everything.
   readonly VITE_NOINDEX?: string;
+  // The address of the site this build is for (canonical links, previews,
+  // the sitemap). Unset or not a web address = https://mypolitics.pl.
+  readonly VITE_SITE_URL?: string;
 }
 
 interface ImportMeta {

@@ -13,11 +13,12 @@ import {
 } from "@/constants/home";
 import { PATHS } from "@/constants/paths";
 import type { AuthAccount } from "@/types/auth";
+import { getSiteMeta } from "@/utils/document/getSiteMeta";
 import { createAuthAccount } from "@/utils/vitest/auth/createAuthAccount";
 import { createFakeAuthClient } from "@/utils/vitest/auth/createFakeAuthClient";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
-import HomePage from "./_index";
+import HomePage, { meta } from "./_index";
 
 const PROMOTION_NAME = "Dołącz na Discord Fundacji Generacja Innowacja";
 const FEATURED_TITLE = "myPolitics";
@@ -292,5 +293,32 @@ describe("<HomePage />", () => {
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
       expect(router.state.location.pathname).toBe(PATHS.home);
     });
+  });
+});
+
+describe("meta of the home page", () => {
+  const tags = meta({
+    matches: [{ meta: getSiteMeta() }, { meta: [] }],
+  } as unknown as Parameters<typeof meta>[0]);
+
+  it("gives it its own title, which names the site", () => {
+    expect(tags).toContainEqual({
+      title: "myPolitics - quizy polityczne i test poglądów",
+    });
+    expect(tags.filter((tag) => "title" in tag)).toHaveLength(1);
+  });
+
+  it("gives the root of the site as its one canonical address", () => {
+    expect(
+      tags.filter((tag) => "rel" in tag && tag.rel === "canonical"),
+    ).toEqual([
+      { tagName: "link", rel: "canonical", href: "https://mypolitics.pl/" },
+    ]);
+  });
+
+  it("lets search engines index it", () => {
+    expect(tags).not.toContainEqual(
+      expect.objectContaining({ name: "robots" }),
+    );
   });
 });
