@@ -302,6 +302,38 @@ test.describe("Feature: Results", () => {
     });
   });
 
+  test("Scenario: A user switches between the tabs of the result, and the bars stay where they are", async ({
+    page,
+  }) => {
+    // What moves on the bars of the page right now: their fills, and every
+    // mark that is drawn on them.
+    const countMovingBars = () =>
+      page.evaluate(
+        () =>
+          [
+            ...document.querySelectorAll(
+              '[data-testid^="universal-axis-fill"], [data-testid^="universal-axis-comparison"], [data-testid="universal-axis-marker"]',
+            ),
+          ].filter((element) => element.getAnimations().length > 0).length,
+      );
+
+    await test.step("Given a user reads their result", async () => {
+      await mockResultsApi(page);
+      await openPage(page, RESULT_PATH);
+      await expectResult(page);
+    });
+
+    await test.step('When they choose "Tryb porównania" and then "Twoje wyniki" again', async () => {
+      await page.getByRole("tab", { name: "Tryb porównania" }).click();
+      await page.getByRole("tab", { name: "Twoje wyniki" }).click();
+      await expectResult(page);
+    });
+
+    await test.step("Then no bar moves: each is drawn at its value at once", async () => {
+      expect(await countMovingBars()).toBe(0);
+    });
+  });
+
   test("Scenario: A user who asked for less motion opens the ranking of a module", async ({
     page,
   }) => {
