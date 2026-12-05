@@ -787,11 +787,6 @@ msgstr "Bottom left quadrant"
 msgid "Wpisz pełny adres zaczynający się od https://"
 msgstr "Enter a full address starting with https://"
 
-#. placeholder {0}: formatPoints(points, maximum)
-#: src/components/survey/SurveyDebug/SurveyDebugPanel/SurveyDebugResult/SurveyDebugRanking/SurveyDebugRanking.tsx
-#~ msgid "({0} pkt)"
-#~ msgstr "({0} pts)"
-
 #: src/constants/glossary.ts
 msgid "Kategoria i jej znaczenie"
 msgstr "Category and its importance"
@@ -1509,6 +1504,10 @@ msgstr "{0} is outside a drop place."
 #: src/components/survey/SurveyDebug/SurveyDebugPanel/SurveyDebugFill/SurveyDebugFill.tsx
 msgid "Pozostałe"
 msgstr "Remaining"
+
+#: src/components/survey/SurveyDebug/SurveyDebugPanel/SurveyDebugFill/SurveyDebugFill.tsx
+msgid "Ukończony quiz zapisuje się jak każdy inny wynik i liczy się w statystykach."
+msgstr "A finished quiz is saved like any other result and counts in the statistics."
 
 #. placeholder {0}: i18n.number(value, { maximumFractionDigits: 2 })
 #: src/components/editor/CategoryImportance/CategoryImportance.tsx

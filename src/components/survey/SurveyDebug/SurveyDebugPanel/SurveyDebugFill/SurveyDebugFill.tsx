@@ -62,6 +62,12 @@ export const SurveyDebugFill = ({ survey, onFill }: SurveyDebugFillProps) => {
       <Button type="primary" variant="primary" onClick={form.fillToEnd}>
         <Trans>Wypełnij do końca</Trans>
       </Button>
+      <p className="text-gi-gray text-xs">
+        <Trans>
+          Ukończony quiz zapisuje się jak każdy inny wynik i liczy się w
+          statystykach.
+        </Trans>
+      </p>
       <div className="flex items-end gap-2">
         <Input
           type="number"

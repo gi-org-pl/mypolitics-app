@@ -47,6 +47,16 @@ describe("<SurveyDebugFill />", () => {
     });
   });
 
+  it("warns that a finished quiz is saved as an ordinary result", () => {
+    renderFill();
+
+    expect(
+      screen.getByText(
+        "Ukończony quiz zapisuje się jak każdy inny wynik i liczy się w statystykach.",
+      ),
+    ).toBeInTheDocument();
+  });
+
   describe("given the sources", () => {
     it("lists random answers first, then the orientations by name", () => {
       renderFill();
