@@ -142,7 +142,7 @@ export const LIVE_QUIZ_IDS: Record<
   },
 };
 
-// The four electoral quizzes the mock serves (`MOCKED_QUIZ_SOURCES`): the
+// The four electoral quizzes the mock serves (`TEMPORARY_MOCKED_QUIZZES`): the
 // identifiers of every orientation and every axis of each, cut from its
 // upload bundle (`src/constants/quiz-mock-<slug>.json`), in its order. A test
 // keeps them equal to the bundles.

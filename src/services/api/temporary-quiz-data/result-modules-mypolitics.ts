@@ -8,7 +8,7 @@ import type { OwnResultModule } from "@/types/results";
 // points at the survey `60beb898-a4e4-4160-88c4-07a9931ab499`, the latest of
 // the quiz on 2026-10-13. The comment beside an identifier says which record
 // it is.
-export const MYPOLITICS_RESULT_MODULES: OwnResultModule[] = [
+export const TEMPORARY_MYPOLITICS_RESULT_MODULES: OwnResultModule[] = [
   {
     id: "e7a3dbe2-b263-444a-b686-f7c801c17879", // the header of the identity quiz
     type: "header",

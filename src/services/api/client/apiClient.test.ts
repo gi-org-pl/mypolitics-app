@@ -40,13 +40,10 @@ const loadMockedApiClient = async (
 
   vi.resetModules();
   vi.stubEnv("VITE_QUIZ_MOCKS", quizMocks);
-  vi.doMock("@/constants/quiz-mocks", async (importOriginal) => {
+  vi.doMock("@/services/api/temporary-quiz-data/mocked-quizzes", () => {
     isLoaded = true;
 
-    return {
-      ...(await importOriginal<typeof import("@/constants/quiz-mocks")>()),
-      MOCKED_QUIZ_SOURCES: { testowy: mockedQuizSource },
-    };
+    return { TEMPORARY_MOCKED_QUIZZES: { testowy: mockedQuizSource } };
   });
 
   return {
@@ -184,7 +181,7 @@ describe("apiClient", () => {
 
   describe("given no VITE_QUIZ_MOCKS, or any value but true", () => {
     afterEach(() => {
-      vi.doUnmock("@/constants/quiz-mocks");
+      vi.doUnmock("@/services/api/temporary-quiz-data/mocked-quizzes");
     });
 
     it.each([
@@ -201,7 +198,7 @@ describe("apiClient", () => {
 
   describe("given VITE_QUIZ_MOCKS=true", () => {
     afterEach(() => {
-      vi.doUnmock("@/constants/quiz-mocks");
+      vi.doUnmock("@/services/api/temporary-quiz-data/mocked-quizzes");
     });
 
     it("loads the mock on the first request and not before", async () => {

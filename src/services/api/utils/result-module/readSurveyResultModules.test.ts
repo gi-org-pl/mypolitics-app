@@ -1,15 +1,13 @@
 import { describe, expect, it } from "vitest";
 
-import {
-  OWN_RESULT_MODULES,
-  QUIZ_COMPARE_LABELS,
-} from "@/constants/result-modules";
+import { QUIZ_COMPARE_LABELS } from "@/constants/result-modules";
+import { TEMPORARY_RESULT_MODULE_LISTS } from "@/services/api/temporary-quiz-data";
 import {
   IDENTITY_SLUG,
   LIVE_QUIZ_IDS,
   OWN_RECORD_IDS,
   PRESIDENTIAL_SLUG,
-} from "@/constants/result-modules.fixtures";
+} from "@/services/api/temporary-quiz-data/result-modules.fixtures";
 import { addCompareLabel } from "./addCompareLabel";
 import { getOwnResultModules } from "./getOwnResultModules";
 import { readResultModules } from "./readResultModules";
@@ -25,7 +23,7 @@ const toKnown = (surveyId: string) => ({
 const known = toKnown(IDENTITY_SLUG);
 
 // The first orientation the header of the identity quiz is about.
-const [header] = OWN_RESULT_MODULES[IDENTITY_SLUG];
+const [header] = TEMPORARY_RESULT_MODULE_LISTS[IDENTITY_SLUG];
 const [identity] = header.orientationIds ?? [];
 
 const apiList = [

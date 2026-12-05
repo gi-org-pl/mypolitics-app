@@ -1,6 +1,7 @@
 import axios from "axios";
 
 import { API_TIMEOUT_MS, DEFAULT_API_URL } from "@/constants/api";
+import { loadTemporaryMockedQuizzes } from "@/services/api/temporary-quiz-data";
 import { toApiFailure } from "@/services/api/utils/error/toApiFailure";
 import { createLazyAdapter } from "@/services/api/utils/request/createLazyAdapter";
 import { toTrimmedText } from "@/utils/text/toTrimmedText";
@@ -20,12 +21,12 @@ if (import.meta.env.VITE_QUIZ_MOCKS === "true") {
   const realAdapter = axios.getAdapter(apiClient.defaults.adapter);
 
   apiClient.defaults.adapter = createLazyAdapter(async () => {
-    const [{ createMockAdapter }, { MOCKED_QUIZ_SOURCES }] = await Promise.all([
+    const [{ createMockAdapter }, mockedQuizzes] = await Promise.all([
       import("@/services/api/utils/mock/createMockAdapter"),
-      import("@/constants/quiz-mocks"),
+      loadTemporaryMockedQuizzes(),
     ]);
 
-    return createMockAdapter(realAdapter, MOCKED_QUIZ_SOURCES);
+    return createMockAdapter(realAdapter, mockedQuizzes);
   });
 }
 

@@ -2,7 +2,7 @@ import { type AxiosAdapter, AxiosError } from "axios";
 import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { API_TIMEOUT_MS, DEFAULT_API_URL } from "@/constants/api";
-import { OWN_RECORD_IDS } from "@/constants/result-modules.fixtures";
+import { OWN_RECORD_IDS } from "@/services/api/temporary-quiz-data/result-modules.fixtures";
 import { readSurvey } from "@/services/api/utils/survey/readSurvey";
 import { SurveyLoadStatus } from "@/types/survey";
 import { createApiError } from "@/utils/vitest/api/createApiError";

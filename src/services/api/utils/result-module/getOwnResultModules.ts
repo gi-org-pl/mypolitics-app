@@ -1,4 +1,4 @@
-import { OWN_RESULT_MODULES } from "@/constants/result-modules";
+import { TEMPORARY_RESULT_MODULE_LISTS } from "@/services/api/temporary-quiz-data";
 
 import { toSingleLanguageModule } from "./toSingleLanguageModule";
 
@@ -8,8 +8,8 @@ export const getOwnResultModules = (
   slug: string | undefined,
   language: string,
 ) =>
-  slug !== undefined && Object.hasOwn(OWN_RESULT_MODULES, slug)
-    ? OWN_RESULT_MODULES[slug].map((record) =>
+  slug !== undefined && Object.hasOwn(TEMPORARY_RESULT_MODULE_LISTS, slug)
+    ? TEMPORARY_RESULT_MODULE_LISTS[slug].map((record) =>
         toSingleLanguageModule(record, language),
       )
     : [];

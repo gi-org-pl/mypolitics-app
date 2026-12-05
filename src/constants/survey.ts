@@ -11,8 +11,8 @@ import { getResultLinkUrl } from "@/utils/survey/email-capture/getResultLinkUrl"
 
 // The quizzes of the old site that are not in the API yet and are answered
 // by the mock in a build with VITE_QUIZ_MOCKS=true, from their slug to the
-// identifier of the project the mock makes for them (`MOCKED_QUIZ_SOURCES`
-// in `src/constants/quiz-mocks.ts` holds their files).
+// identifier of the project the mock makes for them (their data is
+// `TEMPORARY_MOCKED_QUIZZES` in `src/services/api/temporary-quiz-data/`).
 export const MOCKED_QUIZ_PROJECT_IDS: Record<string, string> = {
   "wyborczy-2023": "64ff8941-0de1-4e01-8720-325717000001",
   "warszawski-radar-wyborczy": "6604a631-7ccf-4d00-8008-1658cf000001",

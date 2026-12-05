@@ -7,7 +7,7 @@ import type { OwnResultModule } from "@/types/results";
 // candidates by category. Every identifier points at the survey
 // `270f6c12-6551-4661-bfcf-52635a703928`, the latest of the quiz on
 // 2026-10-13. The comment beside an identifier says which record it is.
-export const PREZYDENCKI2025_RESULT_MODULES: OwnResultModule[] = [
+export const TEMPORARY_PREZYDENCKI2025_RESULT_MODULES: OwnResultModule[] = [
   {
     id: "1046adae-2298-4fa2-a20c-023b67fc1e23", // the header of the presidential quiz
     type: "header",

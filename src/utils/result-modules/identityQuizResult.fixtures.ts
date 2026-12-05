@@ -1,5 +1,5 @@
 import { DEFAULT_LANGUAGE } from "@/constants/common";
-import { OWN_RECORD_IDS } from "@/constants/result-modules.fixtures";
+import { OWN_RECORD_IDS } from "@/services/api/temporary-quiz-data/result-modules.fixtures";
 import { readSurvey } from "@/services/api/utils/survey/readSurvey";
 import type { QuizResult } from "@/types/results";
 import type { SurveyLoadResult, SurveyLoadStatus } from "@/types/survey";

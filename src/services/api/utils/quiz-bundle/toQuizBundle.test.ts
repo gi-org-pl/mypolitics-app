@@ -2,10 +2,9 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import process from "node:process";
 import { describe, expect, it } from "vitest";
-
-import { MOCKED_QUIZ_SOURCES } from "@/constants/quiz-mocks";
-import { OWN_RESULT_MODULES } from "@/constants/result-modules";
 import { quizBundleSchema } from "@/services/api/schemas/quizBundle";
+import { TEMPORARY_RESULT_MODULE_LISTS } from "@/services/api/temporary-quiz-data";
+import { TEMPORARY_MOCKED_QUIZZES } from "@/services/api/temporary-quiz-data/mocked-quizzes";
 import type { OwnResultModule } from "@/types/results";
 
 import {
@@ -144,11 +143,11 @@ describe("toQuizBundle", () => {
   });
 
   describe.each(
-    Object.keys(MOCKED_QUIZ_SOURCES),
+    Object.keys(TEMPORARY_MOCKED_QUIZZES),
   )("given the data of the mocked quiz %s on the old site", (slug) => {
     const bundle = toQuizBundle(
       JSON.parse(readFileSync(toLegacyPath(slug), "utf8")),
-      OWN_RESULT_MODULES[slug],
+      TEMPORARY_RESULT_MODULE_LISTS[slug],
     );
 
     if (isUpdate) {
