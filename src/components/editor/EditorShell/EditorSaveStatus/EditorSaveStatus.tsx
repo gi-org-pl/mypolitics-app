@@ -1,12 +1,10 @@
 import { Trans } from "@lingui/react/macro";
 
 import checkmarkIcon from "@/assets/icons/checkmark.svg";
-import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import { ICON_MASK_CLASS_NAME } from "@/constants/icon";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
+import { ACTION_CLASS_NAME } from "./EditorSaveStatus.constants";
 import type { EditorSaveStatusProps } from "./EditorSaveStatus.types";
-
-const ACTION_CLASS_NAME = `rounded-sm font-bold text-gi-primary underline underline-offset-2 ${FOCUS_CLASS_NAME}`;
 
 // The line under the title: where the draft stands and whether it is saved -
 // "Szkic · zapisano", "Gotowe do wysłania · zapisano", "Zapisywanie…",
