@@ -498,6 +498,7 @@ msgid "Dzielimy przez zero"
 msgstr "Dzielimy przez zero"
 
 #: src/constants/home.ts:244
+#: src/constants/quiz-landing.ts:19
 msgid "Eurowyborczy 2024"
 msgstr "Eurowyborczy 2024"
 
@@ -680,7 +681,7 @@ msgstr "Kawałki w kolorach quizu składają się w awatar tożsamości, a pod n
 msgid "Kiedyś to było... no właśnie, jak?"
 msgstr "Kiedyś to było... no właśnie, jak?"
 
-#: src/components/quiz/QuizIdentityGallery/QuizIdentityGallery.tsx:52
+#: src/components/quiz/QuizIdentityGallery/QuizIdentityGallery.tsx:51
 msgid "Kim możesz być"
 msgstr "Kim możesz być"
 
@@ -920,7 +921,7 @@ msgctxt "checkpoint-stats-for"
 msgid "Należysz do {percent}% osób, które popierają tezę „{thesis}”."
 msgstr "Należysz do {percent}% osób, które popierają tezę „{thesis}”."
 
-#: src/components/quiz/QuizIdentityGallery/QuizIdentityGalleryButtons/QuizIdentityGalleryButtons.tsx:46
+#: src/components/quiz/QuizIdentityGallery/QuizIdentityGalleryButtons/QuizIdentityGalleryButtons.tsx:45
 msgid "Następne tożsamości"
 msgstr "Następne tożsamości"
 
@@ -1211,7 +1212,7 @@ msgstr "Pod prąd"
 msgid "Podgląd wyników quizu myPolitics"
 msgstr "Podgląd wyników quizu myPolitics"
 
-#: src/components/quiz/QuizSimilarQuizzes/QuizSimilarQuizzes.tsx:53
+#: src/components/quiz/QuizSimilarQuizzes/QuizSimilarQuizzes.tsx:54
 msgid "Podobne quizy"
 msgstr "Podobne quizy"
 
@@ -1293,7 +1294,7 @@ msgstr "Pomiń"
 msgid "Poprzednie pytanie"
 msgstr "Poprzednie pytanie"
 
-#: src/components/quiz/QuizIdentityGallery/QuizIdentityGalleryButtons/QuizIdentityGalleryButtons.tsx:32
+#: src/components/quiz/QuizIdentityGallery/QuizIdentityGalleryButtons/QuizIdentityGalleryButtons.tsx:31
 msgid "Poprzednie tożsamości"
 msgstr "Poprzednie tożsamości"
 
@@ -1421,7 +1422,7 @@ msgstr "Przykład {number}"
 msgid "Przykładowe wyniki"
 msgstr "Przykładowe wyniki"
 
-#: src/components/quiz/QuizExampleResults/QuizExampleResults.tsx:61
+#: src/components/quiz/QuizExampleResults/QuizExampleResults.tsx:64
 msgid "Przykładowy wynik {number} z {count}"
 msgstr "Przykładowy wynik {number} z {count}"
 
@@ -1683,7 +1684,7 @@ msgstr "Szukaj po nazwie"
 msgid "Szukamy Twojej ćwiartki"
 msgstr "Szukamy Twojej ćwiartki"
 
-#: src/components/quiz/QuizExampleResults/QuizExampleResults.tsx:46
+#: src/components/quiz/QuizExampleResults/QuizExampleResults.tsx:49
 msgid "Tak może wyglądać Twój wynik"
 msgstr "Tak może wyglądać Twój wynik"
 
@@ -1805,7 +1806,7 @@ msgstr "Tożsamość"
 msgid "Tożsamości"
 msgstr "Tożsamości"
 
-#: src/components/quiz/QuizIdentityGallery/QuizIdentityGallery.tsx:64
+#: src/components/quiz/QuizIdentityGallery/QuizIdentityGallery.tsx:63
 msgid "Tożsamości quizu"
 msgstr "Tożsamości quizu"
 
@@ -1966,6 +1967,7 @@ msgid "Waga odpowiedzi: ×{shown}"
 msgstr "Waga odpowiedzi: ×{shown}"
 
 #: src/constants/home.ts:252
+#: src/constants/quiz-landing.ts:22
 msgid "Warszawski Radar Wyborczy"
 msgstr "Warszawski Radar Wyborczy"
 
@@ -2090,7 +2092,9 @@ msgstr "Wybierz wszystkie cztery pola albo pomiń"
 msgid "Wyborcze"
 msgstr "Wyborcze"
 
+#: src/components/quiz/QuizLandingBand/QuizLandingBandTitle/QuizLandingBandTitle.test.tsx:9
 #: src/constants/home.ts:236
+#: src/constants/quiz-landing.ts:18
 msgid "Wyborczy 2023"
 msgstr "Wyborczy 2023"
 

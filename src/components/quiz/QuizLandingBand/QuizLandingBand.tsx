@@ -36,10 +36,7 @@ export const QuizLandingBand = ({ survey, slug }: QuizLandingBandProps) => {
           ref={textRef}
           className="flex min-w-0 flex-col items-start gap-6 md:max-w-160"
         >
-          <QuizLandingBandTitle
-            name={survey.name}
-            logoUrl={getQuizLogo(slug)}
-          />
+          <QuizLandingBandTitle name={survey.name} logo={getQuizLogo(slug)} />
           <QuizLandingBandFacts facts={facts} />
         </div>
       </div>

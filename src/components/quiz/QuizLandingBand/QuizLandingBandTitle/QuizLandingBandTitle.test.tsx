@@ -1,12 +1,17 @@
-import { render, screen } from "@testing-library/react";
+import { msg } from "@lingui/core/macro";
+import { screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
+import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
+
 import { QuizLandingBandTitle } from "./QuizLandingBandTitle";
+
+const LOGO = { url: "/logo.svg", name: msg`Wyborczy 2023` };
 
 describe("<QuizLandingBandTitle />", () => {
   describe("given a quiz without a logo", () => {
     it("names the quiz in the heading of the page", () => {
-      render(<QuizLandingBandTitle name="Quiz Tożsamościowy" />);
+      renderWithI18n(<QuizLandingBandTitle name="Quiz Tożsamościowy" />);
 
       expect(
         screen.getByRole("heading", { level: 1, name: "Quiz Tożsamościowy" }),
@@ -16,15 +21,25 @@ describe("<QuizLandingBandTitle />", () => {
 
   describe("given a quiz with a logo", () => {
     it("shows the logo in white, with the name as the heading's name", () => {
-      render(<QuizLandingBandTitle name="Wyborczy 2023" logoUrl="/logo.svg" />);
+      renderWithI18n(
+        <QuizLandingBandTitle name="Test Wyborczy 2023" logo={LOGO} />,
+      );
 
       const heading = screen.getByRole("heading", {
         level: 1,
-        name: "Wyborczy 2023",
+        name: "Test Wyborczy 2023",
       });
 
       expect(heading.querySelector("img")).toHaveAttribute("src", "/logo.svg");
       expect(heading.querySelector("img")).toHaveClass("invert");
+    });
+
+    it("names the heading by the logo's own name when the quiz has none", () => {
+      renderWithI18n(<QuizLandingBandTitle name=" " logo={LOGO} />);
+
+      expect(
+        screen.getByRole("heading", { level: 1, name: "Wyborczy 2023" }),
+      ).toBeInTheDocument();
     });
   });
 });

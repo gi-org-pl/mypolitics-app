@@ -64,4 +64,16 @@ describe("<QuizExampleResults />", () => {
       ).toHaveAttribute("aria-pressed", "true");
     });
   });
+
+  describe("given no example", () => {
+    it("shows nothing instead of failing", () => {
+      const { container } = renderWithI18n(
+        <MemoryRouter>
+          <QuizExampleResults examples={[]} slug="mypolitics" colors={COLORS} />
+        </MemoryRouter>,
+      );
+
+      expect(container).toBeEmptyDOMElement();
+    });
+  });
 });

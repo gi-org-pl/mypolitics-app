@@ -14,7 +14,8 @@ import type { QuizExampleResultsProps } from "./QuizExampleResults.types";
 // The example results of a quiz's landing page: real results of the quiz,
 // computed from random answer sets seeded by the quiz's slug and drawn by the
 // result modules, on a light band. Chips switch between the examples in place; the
-// page's primary action stands under the poster.
+// page's primary action stands under the poster. With no example there is
+// nothing to show, so there is no section.
 export const QuizExampleResults = ({
   examples,
   slug,
@@ -27,6 +28,8 @@ export const QuizExampleResults = ({
   const active = examples[activeIndex] ?? examples[0];
   const number = activeIndex + 1;
   const count = examples.length;
+
+  if (active === undefined) return null;
 
   return (
     <section className="relative w-full overflow-hidden py-16 md:py-28">

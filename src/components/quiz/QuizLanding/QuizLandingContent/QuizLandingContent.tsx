@@ -20,7 +20,8 @@ import type { QuizLandingContentProps } from "./QuizLandingContent.types";
 // hand in a bar at the bottom. The bands alternate: the gallery is light, so
 // similar quizzes stand on white after it and on a light band when there is
 // no gallery. The examples are computed once per quiz here, for every section
-// that shows them.
+// that shows them; without one (not expected: the first seed is always kept)
+// neither the examples nor the learn section is shown.
 export const QuizLandingContent = ({
   survey,
   slug,
@@ -35,7 +36,9 @@ export const QuizLandingContent = ({
     <>
       <QuizLandingBand survey={survey} slug={slug} />
       <QuizExampleResults examples={examples} slug={slug} colors={colors} />
-      <QuizLearnSection survey={survey} example={examples[0]} />
+      {examples[0] && (
+        <QuizLearnSection survey={survey} example={examples[0]} />
+      )}
       <QuizIdentityGallery survey={survey} slug={slug} colors={colors} />
       <QuizSimilarQuizzes
         slug={slug}
