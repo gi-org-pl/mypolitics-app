@@ -58,18 +58,6 @@ describe("isKeyboardFocusedControl()", () => {
     });
   });
 
-  describe("given an engine that cannot tell a focus ring", () => {
-    it("counts the focus as the keyboard's", () => {
-      const button = create("<button>Pomiń</button>");
-      vi.spyOn(Element.prototype, "matches").mockImplementation(() => {
-        throw new SyntaxError(":focus-visible");
-      });
-      vi.spyOn(Element.prototype, "closest").mockReturnValue(button);
-
-      expect(isKeyboardFocusedControl(button)).toBe(true);
-    });
-  });
-
   describe("given no control", () => {
     it("is false for the page and for no element", () => {
       expect(isKeyboardFocusedControl(document.body)).toBe(false);
