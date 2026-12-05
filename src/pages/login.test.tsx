@@ -5,11 +5,18 @@ import { createMemoryRouter, RouterProvider } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AuthSessionProvider } from "@/components/shared/AuthSessionProvider/AuthSessionProvider";
 import type { AuthAccount, AuthClient, SignInOutcome } from "@/types/auth";
+import { getSiteMeta } from "@/utils/document/getSiteMeta";
 import { createAuthAccount } from "@/utils/vitest/auth/createAuthAccount";
 import { createFakeAuthClient } from "@/utils/vitest/auth/createFakeAuthClient";
 import { mockResizeObserver } from "@/utils/vitest/mockResizeObserver";
 
-import SignInPage from "./login";
+import SignInPage, { meta } from "./login";
+
+const { track } = vi.hoisted(() => ({ track: vi.fn() }));
+
+vi.mock("@/utils/analytics/useTrackEvent", () => ({
+  useTrackEvent: () => track,
+}));
 
 const HEADING = "Zaloguj się lub załóż konto";
 
@@ -81,6 +88,7 @@ describe("SignInPage", () => {
 
       expect(await screen.findByText("Strona quizu")).toBeInTheDocument();
       expect(router.state.location.pathname).toBe("/quizzes/mypolitics");
+      expect(track).toHaveBeenCalledWith("sign_in_complete");
     });
 
     it("asks the client to come back to this very page", async () => {
@@ -160,5 +168,37 @@ describe("SignInPage", () => {
 
       expect(screen.queryByRole("heading")).not.toBeInTheDocument();
     });
+  });
+});
+
+describe("meta of the sign-in page", () => {
+  const tags = meta({
+    matches: [{ meta: getSiteMeta() }, { meta: [] }],
+  } as unknown as Parameters<typeof meta>[0]);
+
+  it("gives it its own title", () => {
+    expect(tags).toContainEqual({ title: "Zaloguj się | myPolitics" });
+  });
+
+  it("gives its address without the query as the canonical one", () => {
+    expect(tags).toContainEqual({
+      tagName: "link",
+      rel: "canonical",
+      href: "https://mypolitics.pl/login",
+    });
+  });
+
+  it("asks search engines not to index it", () => {
+    expect(tags).toContainEqual({ name: "robots", content: "noindex" });
+  });
+});
+
+describe("structured data of the sign-in page", () => {
+  it("has none", () => {
+    const tags = meta({
+      matches: [{ meta: getSiteMeta() }, { meta: [] }],
+    } as unknown as Parameters<typeof meta>[0]);
+
+    expect(tags.some((tag) => "script:ld+json" in tag)).toBe(false);
   });
 });

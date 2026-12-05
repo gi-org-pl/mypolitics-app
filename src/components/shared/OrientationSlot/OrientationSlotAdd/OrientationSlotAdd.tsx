@@ -3,6 +3,7 @@ import { useLingui } from "@lingui/react/macro";
 import plusIcon from "@/assets/icons/plus.svg";
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import { BUTTON_ICON_MASK_CLASS_NAME } from "@/constants/icon";
+import { TINT_CLASS_NAME } from "@/constants/motion";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 
 import type { OrientationSlotAddProps } from "./OrientationSlotAdd.types";
@@ -28,7 +29,7 @@ export const OrientationSlotAdd = ({
       onClick={onAdd}
       aria-label={isWide ? undefined : label}
       title={isWide ? undefined : label}
-      className={`flex h-10 shrink-0 items-center justify-center gap-2 rounded-full border-dashed text-gi-primary hover:bg-gi-ash ${isDropTarget ? "border-2 border-gi-primary bg-gi-blue-lightest" : "border border-gi-gray"} ${isWide ? "px-3" : "w-10"} ${FOCUS_CLASS_NAME}`}
+      className={`flex h-10 shrink-0 items-center justify-center gap-2 rounded-full border-dashed text-gi-primary hover:bg-gi-ash ${isDropTarget ? "border-2 border-gi-primary bg-gi-blue-lightest" : "border border-gi-gray"} ${isWide ? "px-3" : "w-10"} ${TINT_CLASS_NAME} ${FOCUS_CLASS_NAME}`}
     >
       <span
         className={`${BUTTON_ICON_MASK_CLASS_NAME} size-4 mask-contain`}

@@ -1,86 +1,139 @@
 import { describe, expect, it } from "vitest";
 
-import { SITE_NAME, SITE_URL } from "@/constants/document";
-
 import { getQuizPageMeta } from "./getQuizPageMeta";
+import { getSiteMeta } from "./getSiteMeta";
 
-const SITE_META = [
-  { title: SITE_NAME },
-  { property: "og:image", content: `${SITE_URL}/og-image.png` },
-];
-const MATCHES = [{ meta: SITE_META }, { meta: [] }];
+const MATCHES = [{ meta: getSiteMeta() }, { meta: [] }];
 
-const find = (meta: ReturnType<typeof getQuizPageMeta>, key: string) =>
-  meta.find(
-    (descriptor) =>
-      key in descriptor || Object.values(descriptor).includes(key),
-  );
+const canonicalOf = (meta: ReturnType<typeof getQuizPageMeta>) =>
+  meta.filter((tag) => "rel" in tag && tag.rel === "canonical");
 
 describe("getQuizPageMeta()", () => {
-  describe("given a quiz the app knows", () => {
-    const meta = getQuizPageMeta("MyPolitics", MATCHES);
+  describe("given the slug of a quiz the app knows", () => {
+    const meta = getQuizPageMeta("mypolitics", MATCHES);
 
-    it("names the quiz in the title, after which the site is named", () => {
+    it("titles the page with the quiz and the site", () => {
       expect(meta).toContainEqual({
-        title: `Test poglądów politycznych | ${SITE_NAME}`,
+        title: "Test poglądów politycznych | myPolitics",
       });
     });
 
-    it("has a description of 50 to 160 characters", () => {
-      const description = meta.find(
-        (descriptor) =>
-          "name" in descriptor && descriptor.name === "description",
-      ) as { content: string };
-
-      expect(description.content.length).toBeGreaterThanOrEqual(50);
-      expect(description.content.length).toBeLessThanOrEqual(160);
+    it("describes the quiz", () => {
+      expect(meta).toContainEqual(
+        expect.objectContaining({
+          name: "description",
+          content: expect.stringContaining("test poglądów politycznych"),
+        }),
+      );
     });
 
-    it("has one canonical address, the landing page with the slug as the app writes it, equal to og:url", () => {
-      const canonical = `${SITE_URL}/quizzes/mypolitics`;
-
-      expect(meta).toContainEqual({
-        tagName: "link",
-        rel: "canonical",
-        href: canonical,
-      });
-      expect(meta).toContainEqual({ property: "og:url", content: canonical });
+    it("gives the address of the quiz as its one canonical address", () => {
+      expect(canonicalOf(meta)).toEqual([
+        {
+          tagName: "link",
+          rel: "canonical",
+          href: "https://mypolitics.pl/quizzes/mypolitics",
+        },
+      ]);
     });
 
-    it("keeps the site's preview image", () => {
-      expect(find(meta, "og:image")).toEqual(SITE_META[1]);
-    });
-
-    it("is indexed", () => {
+    it("lets search engines index it", () => {
       expect(
-        meta.some(
-          (descriptor) => "name" in descriptor && descriptor.name === "robots",
-        ),
-      ).toBe(false);
+        meta.filter((tag) => "name" in tag && tag.name === "robots"),
+      ).toEqual([{ name: "robots", content: "index, follow" }]);
     });
   });
 
-  describe("given each quiz the app knows", () => {
-    it("gives each its own title", () => {
-      const titles = ["mypolitics", "prezydencki2025"].map((slug) =>
-        getQuizPageMeta(slug, MATCHES).find(
-          (descriptor) => "title" in descriptor,
-        ),
-      );
-
-      expect(new Set(titles.map((title) => JSON.stringify(title))).size).toBe(
-        2,
-      );
+  describe("given a known slug in another letter case", () => {
+    it("gives the address as the app writes it", () => {
+      expect(canonicalOf(getQuizPageMeta("PREZYDENCKI2025", MATCHES))).toEqual([
+        {
+          tagName: "link",
+          rel: "canonical",
+          href: "https://mypolitics.pl/quizzes/prezydencki2025",
+        },
+      ]);
     });
   });
 
-  describe("given a quiz the app does not know", () => {
-    it("asks search engines not to index it and keeps the site's head", () => {
-      const meta = getQuizPageMeta("nie-ma-takiego-quizu", MATCHES);
+  describe("given a slug the app does not know", () => {
+    const meta = getQuizPageMeta("wyborczy-2023", MATCHES);
 
-      expect(meta).toContainEqual({ name: "robots", content: "noindex" });
-      expect(meta).toContainEqual({ title: SITE_NAME });
-      expect(meta.some((descriptor) => "rel" in descriptor)).toBe(false);
+    it("gives the head of the not-found page, not to be indexed", () => {
+      expect(meta).toEqual(
+        expect.arrayContaining([
+          { title: "Nie znaleziono strony | myPolitics" },
+          { name: "robots", content: "noindex" },
+        ]),
+      );
     });
+
+    it("gives no canonical address", () => {
+      expect(canonicalOf(meta)).toEqual([]);
+    });
+  });
+});
+
+describe("structured data of the page of a quiz", () => {
+  const blocks = (slug: string) =>
+    getQuizPageMeta(slug, MATCHES)
+      .filter((tag) => "script:ld+json" in tag)
+      .map(
+        (tag) =>
+          (tag as { "script:ld+json": Record<string, unknown> })[
+            "script:ld+json"
+          ],
+      );
+
+  it("has the organisation and a web page about the quiz", () => {
+    const [organization, page] = blocks("mypolitics");
+
+    expect(organization["@type"]).toBe("Organization");
+    expect(page).toMatchObject({
+      "@type": "WebPage",
+      url: "https://mypolitics.pl/quizzes/mypolitics",
+      name: "Test poglądów politycznych",
+      about: {
+        "@type": "Quiz",
+        name: "Test poglądów politycznych",
+        inLanguage: "pl",
+      },
+    });
+  });
+
+  it("has none for a quiz the app does not know", () => {
+    expect(blocks("wyborczy-2023")).toEqual([]);
+  });
+});
+
+describe("share image of the page of a quiz", () => {
+  it("is the quiz's own image, by its absolute address, type, size and text", () => {
+    expect(getQuizPageMeta("prezydencki2025", MATCHES)).toEqual(
+      expect.arrayContaining([
+        {
+          property: "og:image",
+          content: "https://mypolitics.pl/quizzes/prezydencki2025/share.png",
+        },
+        { property: "og:image:type", content: "image/png" },
+        { property: "og:image:width", content: "1200" },
+        { property: "og:image:height", content: "630" },
+        {
+          property: "og:image:alt",
+          content: "Quiz prezydencki 2025 - quiz myPolitics",
+        },
+        {
+          name: "twitter:image",
+          content: "https://mypolitics.pl/quizzes/prezydencki2025/share.png",
+        },
+      ]),
+    );
+  });
+
+  it("names each image tag once, replacing the image of the site", () => {
+    const images = getQuizPageMeta("mypolitics", MATCHES).filter(
+      (tag) => "property" in tag && tag.property === "og:image",
+    );
+
+    expect(images).toHaveLength(1);
   });
 });

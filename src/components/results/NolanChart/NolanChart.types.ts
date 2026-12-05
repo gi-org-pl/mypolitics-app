@@ -1,9 +1,11 @@
+import type { CompassMapPoint } from "@/components/shared/CompassMap/CompassMap.types";
 import type { Orientation } from "@/types/orientation";
 import type {
   NolanAxisValues,
   NolanLevel,
   NolanPoleSide,
   NolanQuadrantKey,
+  ResolvedNolanContributions,
   ResultEntry,
 } from "@/types/results";
 
@@ -62,6 +64,8 @@ export interface NolanChartProps {
   quadrants: NolanQuadrants;
   centreName?: string;
   comparison?: NolanComparison;
+  contributions?: ResolvedNolanContributions; // how the answers built the position; given, the header offers the dialog that shows it
+  region?: CompassMapPoint[] | null; // the uncertainty region of the taker's position (getCompassRegion); absent or null = the standard halo
   onStatsClick?: () => void;
   onInfoClick?: () => void;
 }

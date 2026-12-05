@@ -1,6 +1,7 @@
 import { Trans, useLingui } from "@lingui/react";
 
 import { QuizCard } from "@/components/quiz/QuizCard/QuizCard";
+import { PATHS } from "@/constants/paths";
 
 import type { HomeQuizCardProps } from "./HomeQuizCard.types";
 
@@ -8,11 +9,11 @@ import type { HomeQuizCardProps } from "./HomeQuizCard.types";
 // here, and the lead of its description is set in bold. The featured card is
 // the highlighted one with the start label; its picture belongs to the card
 // on a narrow screen only, because a wide one shows it in the banner beside
-// the card.
+// the card. The start control is a link to the address of the quiz, so
+// crawlers find it and it opens inside the app.
 export const HomeQuizCard = ({
   quiz,
   isFeatured = false,
-  onStart,
 }: HomeQuizCardProps) => {
   const { i18n } = useLingui();
 
@@ -35,7 +36,7 @@ export const HomeQuizCard = ({
       isHighlighted={isFeatured}
       isShowStartText={isFeatured}
       isImageHiddenOnWide={isFeatured}
-      onButtonClick={onStart}
+      buttonHref={PATHS.quiz(quiz.id)}
     />
   );
 };

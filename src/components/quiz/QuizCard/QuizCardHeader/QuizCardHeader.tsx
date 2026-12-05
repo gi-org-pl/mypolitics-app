@@ -17,6 +17,7 @@ export const QuizCardHeader = ({
   isShowStartText,
   isButtonLoading,
   isButtonDisabled,
+  buttonHref,
   onToggle,
   onButtonClick,
   onCardClick,
@@ -49,6 +50,7 @@ export const QuizCardHeader = ({
           isLight={!logoUrl && Boolean(title)}
           isShowStartText={isShowStartText}
           isLoading={isButtonLoading}
+          href={buttonHref}
           onClick={onButtonClick}
         />
       )}

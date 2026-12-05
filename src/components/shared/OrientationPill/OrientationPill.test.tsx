@@ -18,23 +18,57 @@ describe("<OrientationPill />", () => {
   });
 
   describe("in the pool, the side panel, dragged or as a trace", () => {
-    it("has a grip, which takes what the drag layer gives it", () => {
+    it("shows a grip, hidden from a screen reader", () => {
       for (const variant of ["pool", "panel", "dragged", "trace"] as const) {
         const { unmount } = renderWithI18n(
-          <OrientationPill
-            orientation={orientation}
-            variant={variant}
-            handleProps={{ "aria-roledescription": "uchwyt" }}
-          />,
+          <OrientationPill orientation={orientation} variant={variant} />,
         );
 
         expect(
           screen
             .getByTestId("orientation-pill-grip")
-            .getAttribute("aria-roledescription"),
-        ).toBe("uchwyt");
+            .getAttribute("aria-hidden"),
+        ).toBe("true");
         unmount();
       }
+    });
+  });
+
+  describe("given what the drag layer puts on it", () => {
+    it("takes it on the whole pill, which shows a hand and a focus outline", () => {
+      renderWithI18n(
+        <OrientationPill
+          orientation={orientation}
+          variant="pool"
+          handleProps={{
+            role: "button",
+            "aria-label": "Przeciągnij: Rowerzysta",
+          }}
+        />,
+      );
+      const pill = screen.getByRole("button", {
+        name: "Przeciągnij: Rowerzysta",
+      });
+
+      expect(pill).toBe(screen.getByTestId("orientation-pill"));
+      expect(pill.className).toContain("cursor-grab");
+      expect(pill.className).toContain("touch-manipulation");
+      expect(pill.className).toContain("focus-visible:outline-2");
+      expect(
+        screen.getByTestId("orientation-pill-grip").getAttribute("role"),
+      ).toBeNull();
+    });
+  });
+
+  describe("without what the drag layer gives", () => {
+    it("is not drawn as something to take", () => {
+      renderWithI18n(
+        <OrientationPill orientation={orientation} variant="pool" />,
+      );
+
+      expect(screen.getByTestId("orientation-pill").className).not.toContain(
+        "cursor-grab",
+      );
     });
   });
 
@@ -93,6 +127,40 @@ describe("<OrientationPill />", () => {
       expect(screen.getByTestId("orientation-pill").getAttribute("title")).toBe(
         "Komitet Zielone Miasto",
       );
+    });
+  });
+
+  describe("when it is placed on a target or lifted under the pointer", () => {
+    it("pops in; in the pool it moves its colours to the trace and back", () => {
+      for (const variant of ["target", "dragged"] as const) {
+        const { unmount } = renderWithI18n(
+          <OrientationPill orientation={orientation} variant={variant} />,
+        );
+
+        expect(screen.getByTestId("orientation-pill").className).toContain(
+          "starting:scale-95",
+        );
+        unmount();
+      }
+
+      renderWithI18n(
+        <OrientationPill orientation={orientation} variant="pool" />,
+      );
+      expect(screen.getByTestId("orientation-pill").className).toContain(
+        "transition-[color,background-color,border-color,outline-color,opacity]",
+      );
+    });
+  });
+
+  describe("when it is lifted under the pointer", () => {
+    it("draws its dark edge with a ring outside a 1 px border, so it keeps the pool pill's width", () => {
+      renderWithI18n(
+        <OrientationPill orientation={orientation} variant="dragged" />,
+      );
+      const pill = screen.getByTestId("orientation-pill");
+
+      expect(pill.className).toContain("ring-1");
+      expect(pill.className).not.toContain("border-2");
     });
   });
 });

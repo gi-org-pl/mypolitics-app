@@ -1,9 +1,7 @@
 import { Trans } from "@lingui/react/macro";
 import { useRef } from "react";
-import { useNavigate } from "react-router";
 
 import { HomeQuizCard } from "@/components/home/HomeQuizCard/HomeQuizCard";
-import { PATHS } from "@/constants/paths";
 import { QUIZ_LANDING_CONTAINER_CLASS_NAME } from "@/constants/quiz-landing";
 import { isQuizListed } from "@/utils/survey/isQuizListed";
 
@@ -22,7 +20,6 @@ export const QuizSimilarQuizzes = ({
   isOnLightBand,
   colors,
 }: QuizSimilarQuizzesProps) => {
-  const navigate = useNavigate();
   const headingRef = useRef<HTMLHeadingElement>(null);
   const quizzes = getSimilarQuizzes(
     SIMILAR_QUIZ_CANDIDATES,
@@ -56,10 +53,7 @@ export const QuizSimilarQuizzes = ({
         <ul className="grid grid-cols-1 gap-2 md:grid-cols-2 md:gap-4 lg:grid-cols-3">
           {quizzes.map((quiz) => (
             <li key={quiz.id} className="min-w-0">
-              <HomeQuizCard
-                quiz={quiz}
-                onStart={() => navigate(PATHS.quiz(quiz.id))}
-              />
+              <HomeQuizCard quiz={quiz} />
             </li>
           ))}
         </ul>

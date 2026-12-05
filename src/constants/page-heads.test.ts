@@ -1,0 +1,53 @@
+import { i18n } from "@lingui/core";
+import { describe, expect, it } from "vitest";
+
+import type { PageHead } from "@/types/document";
+
+import {
+  HOME_HEAD,
+  LOGIN_HEAD,
+  NOT_FOUND_HEAD,
+  QUIZ_HEADS,
+  RESULT_HEAD,
+} from "./page-heads";
+import { QUIZ_PROJECT_IDS } from "./quiz";
+
+const HEADS: [string, PageHead][] = [
+  ["home", HOME_HEAD],
+  ["login", LOGIN_HEAD],
+  ["not found", NOT_FOUND_HEAD],
+  ["result", RESULT_HEAD],
+  ...Object.entries(QUIZ_HEADS).map(([slug, head]): [string, PageHead] => [
+    `quiz ${slug}`,
+    head,
+  ]),
+];
+
+describe("page heads", () => {
+  describe.each(HEADS)("given the head of the %s page", (_, head) => {
+    it("has a description of 50 to 160 characters", () => {
+      const { length } = i18n._(head.description);
+
+      expect(length).toBeGreaterThanOrEqual(50);
+      expect(length).toBeLessThanOrEqual(160);
+    });
+
+    it("has a title", () => {
+      expect(i18n._(head.title).trim()).not.toBe("");
+    });
+  });
+
+  it("gives every page a title of its own", () => {
+    const titles = HEADS.map(([, head]) => i18n._(head.title));
+
+    expect(new Set(titles).size).toBe(titles.length);
+  });
+
+  describe("given the quizzes that have a page", () => {
+    it("has the head of each of them, and of no other", () => {
+      expect(Object.keys(QUIZ_HEADS).sort()).toEqual(
+        Object.keys(QUIZ_PROJECT_IDS).sort(),
+      );
+    });
+  });
+});

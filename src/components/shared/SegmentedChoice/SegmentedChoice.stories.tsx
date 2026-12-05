@@ -18,16 +18,18 @@ const meta = {
     onChange: fn(),
   },
   decorators: [
+    // The visible name the choice is labelled by; the choice itself is as
+    // wide as the viewport.
     (Story) => (
-      <div className="flex max-w-80 flex-col gap-1.5">
+      <>
         <span
           id="segmented-choice-name"
-          className="text-sm leading-4.5 font-bold text-gi-primary"
+          className="mb-1.5 block text-sm leading-4.5 font-bold text-gi-primary"
         >
           Znaczenie kategorii
         </span>
         <Story />
-      </div>
+      </>
     ),
   ],
 } satisfies Meta<typeof SegmentedChoice>;
@@ -39,3 +41,5 @@ type Story = StoryObj<typeof meta>;
 export const Chosen: Story = {};
 
 export const NothingChosen: Story = { args: { value: undefined } };
+
+export const Disabled: Story = { args: { isDisabled: true } };

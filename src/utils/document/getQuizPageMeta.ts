@@ -1,40 +1,67 @@
 import { i18n } from "@lingui/core";
+import { t } from "@lingui/core/macro";
 import type { MetaDescriptor } from "react-router";
 
-import { QUIZ_HEAD_FALLBACK, QUIZ_HEADS } from "@/constants/page-heads";
+import { SITE_URL } from "@/constants/document";
+import { NOT_FOUND_HEAD, QUIZ_HEADS } from "@/constants/page-heads";
 import { PATHS } from "@/constants/paths";
+import { QUIZ_PROJECT_IDS as QUIZ_PAGE_PROJECT_IDS } from "@/constants/quiz";
+import {
+  SHARE_IMAGE_HEIGHT,
+  SHARE_IMAGE_TYPE,
+  SHARE_IMAGE_WIDTH,
+} from "@/constants/share";
 import type { MetaMatch } from "@/types/document";
+import { toOrganizationJsonLd } from "@/utils/structured-data/toOrganizationJsonLd";
+import { toQuizJsonLd } from "@/utils/structured-data/toQuizJsonLd";
+import { toWebPageJsonLd } from "@/utils/structured-data/toWebPageJsonLd";
 import { findQuizSlug } from "@/utils/survey/findQuizSlug";
 
-import { toPageMeta } from "./toPageMeta";
-import { withParentMeta } from "./withParentMeta";
+import { getPageMeta } from "./getPageMeta";
 
-// The head tags of the landing page of a quiz (/quizzes/:slug): its title
-// and description in the language of the app, and its one canonical address
-// with the slug as the app writes it, whatever the letter case of the address
-// it was opened at. A quiz the app does not know ends on the not-found page,
-// so search engines are asked not to index it. `meta` runs outside the
-// components, so the texts are translated by the app's `i18n` instance.
+// The head tags of the page of a quiz: its name and description, and its
+// address with the slug as the app writes it, whatever the letter case of the
+// address it was opened at, its own share image (drawn when the app is
+// built, `quizzes.$quizSlug_.share[.png].ts`), and structured data that says
+// the page is about a quiz. A quiz the app does not know ends on the
+// not-found page, so it gets the head of that page and no structured data.
 export const getQuizPageMeta = (
   slug: string | undefined,
   matches: ReadonlyArray<MetaMatch | undefined>,
 ): MetaDescriptor[] => {
-  const knownSlug = findQuizSlug(slug);
+  // Only a quiz with a page of its own has a head: a mocked quiz of the dev
+  // site is not one of them, and gets the head of the not-found page.
+  const knownSlug = findQuizSlug(slug, QUIZ_PAGE_PROJECT_IDS);
 
   if (knownSlug === undefined) {
-    return withParentMeta(matches, [{ name: "robots", content: "noindex" }]);
+    return getPageMeta({ head: NOT_FOUND_HEAD, noIndex: true }, matches);
   }
 
-  const head = Object.hasOwn(QUIZ_HEADS, knownSlug)
-    ? QUIZ_HEADS[knownSlug]
-    : QUIZ_HEAD_FALLBACK;
+  const head = QUIZ_HEADS[knownSlug];
+  const path = PATHS.quiz(knownSlug);
+  const name = i18n._(head.title);
+  const description = i18n._(head.description);
+  const imageUrl = `${SITE_URL}${PATHS.quizShareImage(knownSlug)}`;
 
-  return withParentMeta(
+  return getPageMeta(
+    {
+      head,
+      path,
+      image: {
+        url: imageUrl,
+        type: SHARE_IMAGE_TYPE,
+        width: SHARE_IMAGE_WIDTH,
+        height: SHARE_IMAGE_HEIGHT,
+        alt: t`${name} - quiz myPolitics`,
+      },
+      structuredData: [
+        toOrganizationJsonLd(),
+        toWebPageJsonLd(
+          { name, description, path },
+          toQuizJsonLd({ name, description, imageUrl }),
+        ),
+      ],
+    },
     matches,
-    toPageMeta({
-      title: i18n._(head.title),
-      description: i18n._(head.description),
-      path: PATHS.quiz(knownSlug),
-    }),
   );
 };

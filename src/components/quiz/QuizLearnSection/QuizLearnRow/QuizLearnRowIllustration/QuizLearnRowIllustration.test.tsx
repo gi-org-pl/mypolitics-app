@@ -15,7 +15,7 @@ const rankingQuiz = {
   resultModules: [
     createResultModule("ranking", "horizontal_bar", {
       orientationIds: ["liberal", "socialist", "green"],
-      values: { title: "Szkoły filozoficzne" },
+      copies: { title: "Szkoły filozoficzne" },
     }),
   ],
 };

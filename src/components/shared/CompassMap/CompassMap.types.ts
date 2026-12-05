@@ -20,6 +20,7 @@ export interface CompassMapProps {
   quadrants?: CompassMapQuadrants;
   position: CompassMapPosition | null; // the taker: the dot, its halo and the filled quadrant. null = none of the three
   trail?: CompassMapPoint[]; // the route, oldest point first: a dotted line through the points. Fewer than two distinct points = no line
+  region?: CompassMapPoint[] | null; // the uncertainty region of the position, drawn in place of the halo. Absent, null or fewer than 3 points = the halo
   otherOrientation?: Orientation; // the other side of a comparison
   otherPosition?: CompassMapPoint | null;
   description?: string; // given: the map is one image with this description. Absent: the parent describes it

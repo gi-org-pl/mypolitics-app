@@ -2,7 +2,7 @@ import type { MetaDescriptor } from "react-router";
 
 import type { MetaMatch } from "@/types/document";
 
-import { toMetaKey } from "./toMetaKey";
+import { mergeMeta } from "./mergeMeta";
 
 // The head tags of a route on top of those of its parent. React Router uses
 // the `meta` of the deepest route that has one and drops the rest, so a
@@ -13,16 +13,4 @@ import { toMetaKey } from "./toMetaKey";
 export const withParentMeta = (
   matches: ReadonlyArray<MetaMatch | undefined>,
   own: MetaDescriptor[],
-): MetaDescriptor[] => {
-  const parentMeta = matches.at(-2)?.meta ?? [];
-  const ownKeys = new Set(own.map(toMetaKey));
-
-  return [
-    ...parentMeta.filter((descriptor) => {
-      const key = toMetaKey(descriptor);
-
-      return key === undefined || !ownKeys.has(key);
-    }),
-    ...own,
-  ];
-};
+): MetaDescriptor[] => mergeMeta(matches.at(-2)?.meta ?? [], own);

@@ -4,6 +4,7 @@ import { Error404 } from "@/components/shared/Error404/Error404";
 import { SurveyQuestionnaire } from "@/components/survey/SurveyQuestionnaire/SurveyQuestionnaire";
 import { PATHS } from "@/constants/paths";
 import { SurveyLoadStatus } from "@/types/survey";
+import { useTrackEvent } from "@/utils/analytics/useTrackEvent";
 import { getSurveyPageMeta } from "@/utils/document/getSurveyPageMeta";
 import { getProjectId } from "@/utils/survey/getProjectId";
 import { isQuizMigrated } from "@/utils/survey/isQuizMigrated";
@@ -23,10 +24,14 @@ export const meta = ({ params, matches }: MetaArgs) =>
 //
 // The spacing around the screen is the page's, and so is its width: one
 // centred column at every width, never wider than a comfortable line of text.
+//
+// With analytics allowed, the page reports the quiz finished, by its slug
+// alone; the landing page reports the quiz seen.
 export default function SurveyPage() {
   const { quizSlug } = useParams();
   const navigate = useNavigate();
   const { load, retry } = useSurvey(getProjectId(quizSlug));
+  const track = useTrackEvent();
 
   if (
     load.status === SurveyLoadStatus.NotFound ||
@@ -40,7 +45,10 @@ export default function SurveyPage() {
       <SurveyQuestionnaire
         load={load}
         onRetry={retry}
-        onResultOpen={(resultId) => navigate(PATHS.result(resultId))}
+        onResultOpen={(resultId) => {
+          track("survey_finish", { quiz: quizSlug });
+          navigate(PATHS.result(resultId));
+        }}
       />
     </div>
   );

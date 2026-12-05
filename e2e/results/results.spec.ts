@@ -1,10 +1,12 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
 
+import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
 import { openPage } from "../layout/openPage";
 import { mockSurveyApi } from "../survey/mockSurveyApi";
 import { SURVEY_ID } from "../survey/survey.fixture";
 import { mockResultRead, mockResultsApi } from "./mockResultsApi";
 import {
+  API_ONLY_MODULE_TITLE,
   CONSERVATIVE_DESCRIPTION,
   createResultResponse,
   FRIEND_RESULT_ID,
@@ -18,8 +20,12 @@ import {
   RESULT_ID,
   RESULT_QUESTIONS,
   RESULT_QUIZ_NAME,
+  resultSectionsFixture,
+  resultSectionsWithApiOnlyModuleFixture,
   resultSurveyFixture,
 } from "./result.fixture";
+
+startWithDecidedConsent();
 
 const RESULT_PATH = `/results/${RESULT_ID}`;
 const QUIZ_PATH = "/surveys/mypolitics";
@@ -144,10 +150,14 @@ test.describe("Feature: Results", () => {
       await expect(page).toHaveTitle(RESULT_QUIZ_NAME);
     });
 
-    await test.step("And the page asks search engines not to index it", async () => {
+    await test.step("And the page may be indexed, under its own address", async () => {
       await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
         "content",
-        "noindex",
+        "index, follow",
+      );
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+        "href",
+        new RegExp(`/results/${RESULT_ID}$`),
       );
     });
 
@@ -198,6 +208,26 @@ test.describe("Feature: Results", () => {
     await test.step("Then the dialog is gone and the focus is back on the info action", async () => {
       await expect(page.getByRole("dialog")).toHaveCount(0);
       await expect(getButton(page, "Informacje: Partie")).toBeFocused();
+    });
+
+    await test.step('When they use the info action of "Tożsamość", whose author wrote no description', async () => {
+      await getButton(page, "Informacje: Tożsamość").click();
+    });
+
+    await test.step("Then the dialog explains how an archetype works, in words that fit any quiz", async () => {
+      const dialog = page.getByRole("dialog", { name: "Tożsamość" });
+
+      await expect(dialog).toBeVisible();
+      await expect(
+        dialog.getByText(
+          /^Możliwy wynik quizu z najwyższym procentem dopasowania, pokazany jako postać z opisem\./,
+        ),
+      ).toBeVisible();
+
+      await dialog
+        .getByRole("button", { name: "Zamknij", exact: true })
+        .click();
+      await expect(page.getByRole("dialog")).toHaveCount(0);
     });
 
     await test.step("When the screen is narrow", async () => {
@@ -653,8 +683,8 @@ test.describe("Feature: Results", () => {
         .click();
     });
 
-    await test.step('When they choose "Z orientacją"', async () => {
-      await getModeTab(page, "Z orientacją").click();
+    await test.step('When they choose "Z tożsamością", the comparison with an orientation the identity quiz names that way', async () => {
+      await getModeTab(page, "Z tożsamością").click();
     });
 
     await test.step("Then the list offers the identities of the quiz, which its header is pointed at, and no ideology", async () => {
@@ -709,7 +739,7 @@ test.describe("Feature: Results", () => {
     });
 
     await test.step("Then they see the mode selector again, on the orientation mode", async () => {
-      await expect(getModeTab(page, "Z orientacją")).toHaveAttribute(
+      await expect(getModeTab(page, "Z tożsamością")).toHaveAttribute(
         "aria-selected",
         "true",
       );
@@ -730,7 +760,7 @@ test.describe("Feature: Results", () => {
       await page
         .getByRole("tab", { name: "Tryb porównania", exact: true })
         .click();
-      await getModeTab(page, "Z orientacją").click();
+      await getModeTab(page, "Z tożsamością").click();
       await getButton(page, "Pragmatyczny centrysta").click();
       await expect(getQuestionRows(page)).toHaveCount(RESULT_QUESTIONS.length);
     });
@@ -816,7 +846,11 @@ test.describe("Feature: Results", () => {
     // The scenario waits out the stay of the loader.
     test.setTimeout(60_000);
 
-    const api = await mockSurveyApi(page, resultSurveyFixture);
+    const api = await mockSurveyApi(
+      page,
+      resultSurveyFixture,
+      resultSectionsFixture,
+    );
 
     // The result of a session is calculated as soon as it is stored.
     await mockResultRead(page, (resultId) =>
@@ -864,6 +898,14 @@ test.describe("Feature: Results", () => {
       await expect(page).toHaveTitle(RESULT_QUIZ_NAME);
     });
 
+    await test.step("And its modules came from the result sections of the quiz", async () => {
+      expect(
+        api.sectionsRequests.some((address) =>
+          address.includes(`/v1/survey/${SURVEY_ID}/result-sections`),
+        ),
+      ).toBe(true);
+    });
+
     await test.step("When they go back in the browser", async () => {
       await page.goBack();
     });
@@ -876,6 +918,63 @@ test.describe("Feature: Results", () => {
         }),
       ).toBeVisible();
       expect(api.results).toHaveLength(1);
+    });
+  });
+
+  test("Scenario: A user opens a result whose quiz sends its modules from the result sections", async ({
+    page,
+  }) => {
+    const api = await mockResultsApi(page, {
+      sections: resultSectionsWithApiOnlyModuleFixture,
+    });
+
+    await test.step("Given a calculated result of a quiz whose result sections hold a module the app has no list for", async () => {
+      // The mocked API holds the result, the quiz and its sections.
+    });
+
+    await test.step("When the user opens its address", async () => {
+      await openPage(page, RESULT_PATH);
+    });
+
+    await test.step("Then they see that module beside the others, drawn from the sections", async () => {
+      await expectResult(page);
+      await expect(getModule(page, API_ONLY_MODULE_TITLE)).toBeVisible();
+      await expect(
+        getModule(page, API_ONLY_MODULE_TITLE).getByText(LEADER_NAME),
+      ).toBeVisible();
+    });
+
+    await test.step("And the sections of the survey were asked for in the language of the page", async () => {
+      expect(api.sectionsRequests).toHaveLength(1);
+      expect(api.sectionsRequests[0]).toContain(
+        `/v1/survey/${SURVEY_ID}/result-sections`,
+      );
+      expect(api.sectionsRequests[0]).toContain("lang=pl");
+    });
+  });
+
+  test("Scenario: A user opens a result while the result sections of its quiz cannot be read", async ({
+    page,
+  }) => {
+    await mockResultsApi(page, {
+      sections: resultSectionsWithApiOnlyModuleFixture,
+      areSectionsReachable: false,
+    });
+
+    await test.step("Given a calculated result whose result sections get no reply", async () => {
+      // The request for the sections is aborted by the mock.
+    });
+
+    await test.step("When the user opens its address", async () => {
+      await openPage(page, RESULT_PATH);
+    });
+
+    await test.step("Then the result is shown without the modules of the sections, and no error", async () => {
+      await expect(
+        page.getByRole("main").getByText(RESULT_QUIZ_NAME, { exact: true }),
+      ).toBeVisible();
+      await expect(getModule(page, API_ONLY_MODULE_TITLE)).toHaveCount(0);
+      await expect(page.getByRole("alert")).toHaveCount(0);
     });
   });
 });

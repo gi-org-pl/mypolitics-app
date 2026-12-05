@@ -86,9 +86,9 @@ describe("<QuizSimilarQuizzes />", () => {
       const { router } = renderSection("mypolitics");
 
       fireEvent.click(
-        within(getCards()[0] as HTMLElement)
-          .getAllByRole("button")
-          .at(-1) as HTMLElement,
+        within(getCards()[0] as HTMLElement).getByRole("link", {
+          name: "Rozpocznij quiz",
+        }),
       );
 
       expect(router.state.location.pathname).toBe("/quizzes/wyborczy-2023");

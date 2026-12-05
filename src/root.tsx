@@ -1,5 +1,4 @@
 import { i18n } from "@lingui/core";
-import { t } from "@lingui/core/macro";
 import { I18nProvider } from "@lingui/react";
 import type { ReactNode } from "react";
 import {
@@ -13,12 +12,16 @@ import {
 
 import { messages as enMessages } from "../src/locales/en/messages";
 import { messages as plMessages } from "../src/locales/pl/messages";
+import { AnalyticsLoader } from "./components/consent/AnalyticsLoader/AnalyticsLoader";
+import { ConsentDialog } from "./components/consent/ConsentDialog/ConsentDialog";
+import { ConsentProvider } from "./components/consent/ConsentProvider/ConsentProvider";
 import { AuthDialogProvider } from "./components/shared/AuthDialogProvider/AuthDialogProvider";
 import { AuthSessionProvider } from "./components/shared/AuthSessionProvider/AuthSessionProvider";
 import { Footer } from "./components/shared/Footer/Footer";
+import { GlossaryProvider } from "./components/shared/GlossaryProvider/GlossaryProvider";
 import { Header } from "./components/shared/Header/Header";
 import { DEFAULT_LANGUAGE } from "./constants/common";
-import { SHARE_IMAGE, SITE_NAME } from "./constants/document";
+import { SITE_NAME } from "./constants/document";
 import { getSiteMeta } from "./utils/document/getSiteMeta";
 
 import "./index.css";
@@ -34,12 +37,14 @@ export const meta = getSiteMeta;
  * The HTML document. React Router renders this export around the app and
  * around its loading fallback, so the built `index.html` already links the
  * stylesheet and sets the viewport before any script runs. The icons, the
- * manifest and the tags of link previews are there for the same reason: the
- * browser and the crawlers read them from that file. The icon files live in
- * `public/`; the SVG favicon is the myPolitics logomark as the brand book
- * ships it, and the raster files are rendered from it. What a route asks of
- * the document through its `meta` - not to be indexed, for one - is put into
- * the head here, the title included.
+ * manifest and the name of the site in link previews are there for the same
+ * reason: the browser and the crawlers read them from that file, and they are
+ * the same on every page. The icon files live in `public/`; the SVG favicon
+ * is the myPolitics logomark as the brand book ships it, and the raster files
+ * are rendered from it. Every tag a page may change - the title, the
+ * description, the canonical address, the preview's texts and image, the
+ * robots tag - comes from the `meta` of the routes (`getSiteMeta` for the
+ * root) and is put into the head here.
  */
 export function Layout({ children }: { children: ReactNode }) {
   return (
@@ -57,16 +62,7 @@ export function Layout({ children }: { children: ReactNode }) {
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/site.webmanifest" />
-        <meta property="og:type" content="website" />
         <meta property="og:site_name" content={SITE_NAME} />
-        <meta property="og:image" content={SHARE_IMAGE.url} />
-        <meta property="og:image:type" content={SHARE_IMAGE.type} />
-        <meta property="og:image:width" content={String(SHARE_IMAGE.width)} />
-        <meta property="og:image:height" content={String(SHARE_IMAGE.height)} />
-        <meta property="og:image:alt" content={t`Logo myPolitics`} />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content={SHARE_IMAGE.url} />
-        <meta name="twitter:image:alt" content={t`Logo myPolitics`} />
         <Links />
       </head>
       <body>
@@ -92,17 +88,23 @@ export default function App() {
 
   return (
     <I18nProvider i18n={i18n}>
-      <AuthSessionProvider>
-        <AuthDialogProvider>
-          <div className="flex min-h-dvh flex-col">
-            <Header routeId={routeId} />
-            <main className="flex-1">
-              <Outlet />
-            </main>
-            <Footer />
-          </div>
-        </AuthDialogProvider>
-      </AuthSessionProvider>
+      <ConsentProvider>
+        <AnalyticsLoader />
+        <AuthSessionProvider>
+          <AuthDialogProvider>
+            <GlossaryProvider>
+              <div className="flex min-h-dvh flex-col">
+                <Header routeId={routeId} />
+                <main className="flex-1 has-[>[data-fills-main]]:flex has-[>[data-fills-main]]:flex-col">
+                  <Outlet />
+                </main>
+                <Footer />
+              </div>
+            </GlossaryProvider>
+            <ConsentDialog />
+          </AuthDialogProvider>
+        </AuthSessionProvider>
+      </ConsentProvider>
     </I18nProvider>
   );
 }

@@ -6,13 +6,21 @@ import { DEFAULT_LANGUAGE } from "@/constants/common";
 import { QUIZ_PROJECT_IDS } from "@/constants/survey";
 import { getLatestSurvey } from "@/services/api/client/getLatestSurvey";
 import { SurveyLoadStatus } from "@/types/survey";
+import { getQuizPageMeta } from "@/utils/document/getQuizPageMeta";
+import { getSiteMeta } from "@/utils/document/getSiteMeta";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 import { createResultModule } from "@/utils/vitest/results/createResultModule";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
 
-import QuizLandingPage from "./quizzes.$quizSlug";
+import QuizLandingPage, { meta } from "./quizzes.$quizSlug";
 
 vi.mock("@/services/api/client/getLatestSurvey");
+
+const { track } = vi.hoisted(() => ({ track: vi.fn() }));
+
+vi.mock("@/utils/analytics/useTrackEvent", () => ({
+  useTrackEvent: () => track,
+}));
 
 const NOT_FOUND_HEADING = /to jest błąd 404/i;
 const QUIZ_NAME = "Quiz Tożsamościowy";
@@ -72,6 +80,7 @@ describe("<QuizLandingPage />", () => {
         DEFAULT_LANGUAGE,
         { signal: expect.any(AbortSignal) },
       );
+      expect(track).toHaveBeenCalledWith("quiz_view", { quiz: "mypolitics" });
     });
   });
 
@@ -129,5 +138,18 @@ describe("<QuizLandingPage />", () => {
 
       expect(screen.getByRole("status")).toHaveTextContent("Wczytywanie quizu");
     });
+  });
+});
+
+describe("meta of the landing page of a quiz", () => {
+  it("gives the head tags of the quiz in the address", () => {
+    const matches = [{ meta: getSiteMeta() }, { meta: [] }];
+
+    expect(
+      meta({
+        params: { quizSlug: "mypolitics" },
+        matches,
+      } as unknown as Parameters<typeof meta>[0]),
+    ).toEqual(getQuizPageMeta("mypolitics", matches));
   });
 });
