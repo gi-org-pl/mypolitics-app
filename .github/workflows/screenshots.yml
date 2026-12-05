@@ -13,10 +13,9 @@ name: screenshots
 # - By hand from the Actions tab or `gh workflow run screenshots.yml`, on any
 #   branch, with the inputs below.
 #
-# The capture runs on the foundation's self-hosted runner (gi-mini) and never
-# for a fork: the reusable workflow gates it, and the repository setting
-# "Require approval for all external contributors" holds a fork's own copy of
-# this file back.
+# It runs on GitHub-hosted runners, and only for a run by hand or a pull
+# request from a branch of this repository: publishing needs a write token,
+# which GitHub does not give the run of a fork.
 on:
   pull_request:
     types: [labeled, synchronize]
@@ -62,13 +61,15 @@ jobs:
       pull-requests: write
     # A full commit SHA: the reusable workflow takes its scripts from the same
     # commit, so this pins all of it. Bump it in a reviewed pull request.
-    uses: gi-org-pl/frontend-workflows/.github/workflows/frontend-screenshots.yml@dd8e69e70cd82067a11c081ba6f28681fbbb3b31 # feat/screenshots-workflow, not released yet
+    uses: gi-org-pl/frontend-workflows/.github/workflows/frontend-screenshots.yml@180891db566ab0bbb0b942ca52ce60972855be81 # feat/screenshots-workflow, not released yet
     with:
       stories: ${{ inputs.stories }}
       routes: ${{ inputs.routes }}
       viewports: ${{ inputs.viewports }}
       pr: ${{ inputs.pr }}
-      install_command: yarn install --frozen-lockfile --network-concurrency 1
+      # Without install scripts: the build needs none, and the husky hook of
+      # `prepare` has no place in CI.
+      install_args: --network-concurrency 1 --ignore-scripts
       # The same addresses as the e2e build (playwright.config.ts): under the
       # reserved .test domain, answered by the mocks of the capture.
       build_env: |

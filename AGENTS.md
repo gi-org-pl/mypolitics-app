@@ -588,8 +588,8 @@ assumptions about the frame it was drawn in.
   the pictures to the `pr-assets` branch and writes them into the description between
   `<!-- screenshots:start -->` and `<!-- screenshots:end -->` (put the markers where the section
   belongs; without them it is added at the end). It runs again on every push while the label is
-  on. The comparison with the Figma frames is still the author's. PRs from forks cannot use it: it
-  runs on the foundation's own runner.
+  on. The comparison with the Figma frames is still the author's. PRs from forks cannot use it:
+  publishing needs a write token, which GitHub does not give a fork's run.
 
 ### 8.4 Review feedback
 
