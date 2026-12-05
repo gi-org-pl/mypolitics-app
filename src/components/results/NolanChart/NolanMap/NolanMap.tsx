@@ -1,5 +1,8 @@
 import { CompassMap } from "@/components/shared/CompassMap/CompassMap";
-import type { CompassMapOther } from "@/components/shared/CompassMap/CompassMap.types";
+import type {
+  CompassMapOther,
+  CompassMapPoint,
+} from "@/components/shared/CompassMap/CompassMap.types";
 import type { Orientation } from "@/types/orientation";
 import type { NolanPosition } from "@/types/results";
 
@@ -12,6 +15,7 @@ interface NolanMapProps {
   verticalName: string;
   quadrants?: Partial<NolanQuadrants>;
   position: NolanPosition | null;
+  region?: CompassMapPoint[] | null;
   otherOrientation?: Orientation;
   otherPosition: NolanPosition | null;
   others?: CompassMapOther[]; // every other of a group. Given = drawn in place of the single other side
@@ -27,6 +31,7 @@ export const NolanMap = ({
   verticalName,
   quadrants,
   position,
+  region,
   otherOrientation,
   otherPosition,
   others,
@@ -41,6 +46,7 @@ export const NolanMap = ({
         <CompassMap
           quadrants={quadrants}
           position={position}
+          region={region}
           otherOrientation={otherOrientation}
           otherPosition={otherPosition}
           others={others}

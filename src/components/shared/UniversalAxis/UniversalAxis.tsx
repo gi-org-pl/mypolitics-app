@@ -23,12 +23,12 @@ import {
   GROUP_MARKER_GAP,
   GROUP_MARKER_SIZE,
   LABEL_CLASS_NAME,
-  VALUE_CLEARANCE,
 } from "./UniversalAxis.constants";
 import type { AxisSide, UniversalAxisProps } from "./UniversalAxis.types";
 import { UniversalAxisDetails } from "./UniversalAxisDetails/UniversalAxisDetails";
 import { getTextClassName } from "./utils/getTextClassName";
-import { isValueCovered } from "./utils/isValueCovered";
+import { uncoverGroupValues } from "./utils/uncoverGroupValues";
+import { useGroupDescription } from "./utils/useGroupDescription";
 import { useUncoverLateFill } from "./utils/useUncoverLateFill";
 
 const VALUE_CLASS_NAME = "text-xs leading-none font-bold whitespace-nowrap";
@@ -167,18 +167,10 @@ export const UniversalAxis = ({
     group.map(({ value }) => value ?? 0),
     { size: GROUP_MARKER_SIZE, gap: GROUP_MARKER_GAP, min: 0, max: 100 },
   );
-  // A number a marker of a group would cover is not written.
-  const uncover = (side: AxisSide, entry: AxisSideLayout | null) =>
-    entry && isValueCovered(side, entry.width, groupPositions, VALUE_CLEARANCE)
-      ? { ...entry, valuePlacement: "hidden" as const }
-      : entry;
   const layout = isGroup
-    ? {
-        ...axisLayout,
-        start: uncover("start", axisLayout.start),
-        end: uncover("end", axisLayout.end),
-      }
+    ? uncoverGroupValues(axisLayout, groupPositions)
     : axisLayout;
+  const groupDescription = useGroupDescription(group, showValues);
 
   const hasStartAnchor = layout.mode === "empty" || layout.start !== null;
   const hasEndAnchor = layout.end !== null;
@@ -207,19 +199,11 @@ export const UniversalAxis = ({
 
     return t`porównanie z ${name}: ${value}%`;
   };
-  const describeGroup = () =>
-    group.map(({ orientation, value }) => {
-      const name = orientation.name ?? "";
-
-      return showValues && value !== undefined
-        ? t`porównanie z ${name}: ${Math.round(value)}%`
-        : t`porównanie z ${name}`;
-    });
   const descriptionParts = [
     describeEntry(layout.start),
     describeEntry(layout.end),
     describeComparison(layout.comparison),
-    ...describeGroup(),
+    ...groupDescription,
   ].filter((part) => part !== null);
   const ownDescription =
     descriptionParts.length > 0 ? descriptionParts.join(", ") : t`Brak wyniku`;
