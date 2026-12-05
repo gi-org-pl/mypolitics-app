@@ -11,7 +11,7 @@ import { createResultModule } from "@/utils/vitest/results/createResultModule";
 
 import { createExampleAnswers } from "./createExampleAnswers";
 import { getExampleResult } from "./getExampleResult";
-import { getLeadingOrientation } from "./getLeadingOrientation";
+import { getLeadingEntry } from "./getLeadingEntry";
 
 // A ranking of three ideologies, and the same ranking grouped by category.
 const RANKING = createResultModule("ranking", "horizontal_bar", {
@@ -28,20 +28,23 @@ const RANKING_BY_CATEGORY = createResultModule(
   },
 );
 
-describe("getLeadingOrientation()", () => {
+describe("getLeadingEntry()", () => {
   describe("given a quiz with a header", () => {
-    it("returns the orientation the header names", () => {
+    it("returns the orientation the header names, with its confidence", () => {
       const result = getExampleResult(
         identityResultQuiz,
         createExampleAnswers(identityResultQuiz, "mypolitics", 0),
       );
 
-      expect(getLeadingOrientation(identityResultQuiz, result)).toEqual(
-        resolveHeader({ survey: identityResultQuiz, result })?.orientation,
-      );
-      expect(getLeadingOrientation(identityResultQuiz, result)?.type).toBe(
-        "identity",
-      );
+      const header = resolveHeader({ survey: identityResultQuiz, result });
+
+      expect(getLeadingEntry(identityResultQuiz, result)).toEqual({
+        orientation: header?.orientation,
+        value: header?.confidence,
+      });
+      expect(
+        getLeadingEntry(identityResultQuiz, result)?.orientation.type,
+      ).toBe("identity");
     });
   });
 
@@ -51,8 +54,8 @@ describe("getLeadingOrientation()", () => {
       const [ranking] = resolveModules({ survey, result: moduleQuizResult });
 
       expect(ranking.type).toBe("horizontal_bar");
-      expect(getLeadingOrientation(survey, moduleQuizResult)).toEqual(
-        "entries" in ranking ? ranking.entries[0].orientation : undefined,
+      expect(getLeadingEntry(survey, moduleQuizResult)).toEqual(
+        "entries" in ranking ? ranking.entries[0] : undefined,
       );
     });
   });
@@ -63,9 +66,9 @@ describe("getLeadingOrientation()", () => {
       const [ranking] = resolveModules({ survey, result: moduleQuizResult });
 
       expect(ranking !== undefined && "categories" in ranking).toBe(true);
-      expect(getLeadingOrientation(survey, moduleQuizResult)).toEqual(
+      expect(getLeadingEntry(survey, moduleQuizResult)).toEqual(
         ranking !== undefined && "categories" in ranking
-          ? ranking.categories[0]?.entries[0]?.orientation
+          ? ranking.categories[0]?.entries[0]
           : undefined,
       );
     });
@@ -81,10 +84,8 @@ describe("getLeadingOrientation()", () => {
       };
       const [archetype] = resolveModules({ survey, result: moduleQuizResult });
 
-      expect(getLeadingOrientation(survey, moduleQuizResult)).toEqual(
-        archetype.type === "archetype"
-          ? archetype.entries[0].orientation
-          : undefined,
+      expect(getLeadingEntry(survey, moduleQuizResult)).toEqual(
+        archetype.type === "archetype" ? archetype.entries[0] : undefined,
       );
     });
   });
@@ -96,7 +97,7 @@ describe("getLeadingOrientation()", () => {
         resultModules: [createResultModule("traits", "traits")],
       };
 
-      expect(getLeadingOrientation(survey, moduleQuizResult)).toBeUndefined();
+      expect(getLeadingEntry(survey, moduleQuizResult)).toBeUndefined();
     });
   });
 });
