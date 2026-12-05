@@ -7,7 +7,8 @@ import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 
 import type { OrientationPillRemoveProps } from "./OrientationPillRemove.types";
 
-// The remove button of a placed pill: a 32 px target with a 20 px cross.
+// The remove button of a placed pill: a 32 px target, the cross drawn at
+// 12 px inside the 20 px icon frame of the design.
 export const OrientationPillRemove = ({
   name,
   onRemove,
@@ -22,7 +23,7 @@ export const OrientationPillRemove = ({
       className={`flex size-8 shrink-0 items-center justify-center rounded-full text-gi-primary hover:bg-gi-ash ${FOCUS_CLASS_NAME}`}
     >
       <span
-        className={`${BUTTON_ICON_MASK_CLASS_NAME} size-5 mask-contain`}
+        className={`${BUTTON_ICON_MASK_CLASS_NAME} size-3 mask-contain`}
         style={getIconMaskStyle(closeIcon)}
       />
     </button>
