@@ -1,3 +1,4 @@
+import { Trans } from "@lingui/react/macro";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
 
@@ -31,7 +32,7 @@ const meta = {
           id="avatar-style-name"
           className="mb-4 block text-sm leading-4.5 font-bold text-gi-primary"
         >
-          Awatar
+          <Trans>Awatar</Trans>
         </span>
         <Story />
       </>

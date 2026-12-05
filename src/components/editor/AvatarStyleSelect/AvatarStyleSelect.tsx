@@ -1,17 +1,14 @@
-import { RadioGroup, RadioGroupItem } from "@gi-org-pl/athena";
+import { RadioGroup } from "@gi-org-pl/athena";
 import { useLingui } from "@lingui/react/macro";
 
-import { AvatarRenderer } from "@/components/shared/AvatarRenderer/AvatarRenderer";
 import type { AvatarStyle } from "@/types/avatar";
 
 import {
   AVATAR_STYLE_OPTIONS,
-  CHOSEN_STYLE_TILE_CLASS_NAME,
-  OTHER_STYLE_TILE_CLASS_NAME,
-  STYLE_TILE_CLASS_NAME,
   STYLE_TILES_CLASS_NAME,
 } from "./AvatarStyleSelect.constants";
 import type { AvatarStyleSelectProps } from "./AvatarStyleSelect.types";
+import { AvatarStyleTile } from "./AvatarStyleTile/AvatarStyleTile";
 
 // The style of an orientation's avatar, chosen by looking: one tile per
 // style with this orientation's avatar drawn in it. It is Athena's radio
@@ -34,18 +31,14 @@ export const AvatarStyleSelect = ({
       className={STYLE_TILES_CLASS_NAME}
     >
       {AVATAR_STYLE_OPTIONS.map(({ style, label }) => (
-        <label
+        <AvatarStyleTile
           key={style}
-          className={`${STYLE_TILE_CLASS_NAME} ${style === config.style ? CHOSEN_STYLE_TILE_CLASS_NAME : OTHER_STYLE_TILE_CLASS_NAME}`}
-        >
-          <RadioGroupItem value={style} className="sr-only" />
-          <AvatarRenderer
-            config={{ ...config, style }}
-            color={color}
-            size={48}
-          />
-          {i18n._(label)}
-        </label>
+          style={style}
+          label={i18n._(label)}
+          config={config}
+          color={color}
+          isChosen={style === config.style}
+        />
       ))}
     </RadioGroup>
   );

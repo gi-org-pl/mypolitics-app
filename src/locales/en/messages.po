@@ -287,6 +287,10 @@ msgstr "atom"
 msgid "autobus"
 msgstr "bus"
 
+#: src/components/editor/AvatarStyleSelect/AvatarStyleSelect.stories.tsx:35
+msgid "Awatar"
+msgstr "Avatar"
+
 #: src/constants/checkpoint.ts:439
 msgctxt "checkpoint-axis-puzzle-hit"
 msgid "Bez pudła"
