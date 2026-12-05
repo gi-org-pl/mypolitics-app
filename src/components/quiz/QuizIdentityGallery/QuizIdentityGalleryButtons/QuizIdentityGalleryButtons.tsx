@@ -2,14 +2,13 @@ import { Button } from "@gi-org-pl/athena";
 import { useLingui } from "@lingui/react/macro";
 
 import arrowLeftIcon from "@/assets/icons/arrow-left.svg";
-import { FOCUS_CLASS_NAME } from "@/constants/focus";
-import { BUTTON_ICON_MASK_CLASS_NAME } from "@/constants/icon";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 
+import {
+  BUTTON_CLASS_NAME,
+  ICON_CLASS_NAME,
+} from "./QuizIdentityGalleryButtons.constants";
 import type { QuizIdentityGalleryButtonsProps } from "./QuizIdentityGalleryButtons.types";
-
-const BUTTON_CLASS_NAME = `size-12 hover:bg-gi-primary/10 disabled:opacity-40 ${FOCUS_CLASS_NAME}`;
-const ICON_CLASS_NAME = `${BUTTON_ICON_MASK_CLASS_NAME} size-4 mask-contain`;
 
 // The previous and next buttons of the gallery, from the tablet up and only
 // while the row overflows; a button with nowhere to go is off.

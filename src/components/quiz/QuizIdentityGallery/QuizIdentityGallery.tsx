@@ -23,13 +23,12 @@ export const QuizIdentityGallery = ({
 }: QuizIdentityGalleryProps) => {
   const { t } = useLingui();
   const headingRef = useRef<HTMLHeadingElement>(null);
-  const rowRef = useRef<HTMLDivElement>(null);
   const identities = useMemo(
     () => getGalleryIdentities(survey.orientations),
     [survey.orientations],
   );
-  const { canGoBack, canGoForward, goBack, goForward } =
-    useGalleryScroll(rowRef);
+  const { rowRef, canGoBack, canGoForward, goBack, goForward } =
+    useGalleryScroll();
 
   if (identities.length === 0) return null;
 
