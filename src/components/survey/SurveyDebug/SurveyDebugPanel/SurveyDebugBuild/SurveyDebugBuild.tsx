@@ -3,12 +3,12 @@ import { useId } from "react";
 
 import { getBuildFacts } from "@/utils/debug/getBuildFacts";
 
-import { BUILD_FACT_LABELS, FLAG_LABELS } from "./SurveyDebugBuild.constants";
+import { BUILD_FACT_LABELS } from "./SurveyDebugBuild.constants";
+import { SurveyDebugBuildFact } from "./SurveyDebugBuildFact/SurveyDebugBuildFact";
 
-// What the build was given and the language the app is in: a flag is on or
-// off, an address is printed as it is.
+// What the build was given and the language the app is in.
 export const SurveyDebugBuild = () => {
-  const { i18n } = useLingui();
+  const { t, i18n } = useLingui();
   const headingId = useId();
 
   return (
@@ -18,19 +18,13 @@ export const SurveyDebugBuild = () => {
       </h3>
       <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
         {getBuildFacts().map(({ id, value }) => (
-          <div key={id} className="contents">
-            <dt className="text-gi-gray">{i18n._(BUILD_FACT_LABELS[id])}</dt>
-            <dd className="min-w-0 wrap-break-word">
-              {typeof value === "string"
-                ? value
-                : i18n._(FLAG_LABELS[value ? "on" : "off"])}
-            </dd>
-          </div>
+          <SurveyDebugBuildFact
+            key={id}
+            label={i18n._(BUILD_FACT_LABELS[id])}
+            value={value}
+          />
         ))}
-        <dt className="text-gi-gray">
-          <Trans>Język</Trans>
-        </dt>
-        <dd>{i18n.locale}</dd>
+        <SurveyDebugBuildFact label={t`Język`} value={i18n.locale} />
       </dl>
     </section>
   );

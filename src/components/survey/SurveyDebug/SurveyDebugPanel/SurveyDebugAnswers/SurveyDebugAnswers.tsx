@@ -42,7 +42,8 @@ export const SurveyDebugAnswers = ({
         </span>
       </div>
       {/* Athena prints the label of a text area as a paragraph that is not
-          tied to the field, so the field is named on its own as well. */}
+          tied to the field, so the field is named on its own as well, and
+          gives the field a fixed width, which the panel replaces with its own. */}
       <TextArea
         label={t`Wklej odpowiedzi`}
         aria-label={t`Wklej odpowiedzi`}
@@ -50,7 +51,7 @@ export const SurveyDebugAnswers = ({
         onChange={answersImport.setText}
         isError={answersImport.isInvalid}
         errorText={t`To nie są odpowiedzi w formacie JSON.`}
-        rows={3}
+        className="h-24 w-full"
       />
       <Button
         type="outlined"

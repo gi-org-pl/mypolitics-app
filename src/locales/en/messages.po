@@ -789,8 +789,8 @@ msgstr "Enter a full address starting with https://"
 
 #. placeholder {0}: formatPoints(points, maximum)
 #: src/components/survey/SurveyDebug/SurveyDebugPanel/SurveyDebugResult/SurveyDebugRanking/SurveyDebugRanking.tsx
-msgid "({0} pkt)"
-msgstr "({0} pts)"
+#~ msgid "({0} pkt)"
+#~ msgstr "({0} pts)"
 
 #: src/constants/glossary.ts
 msgid "Kategoria i jej znaczenie"
@@ -882,7 +882,7 @@ msgstr "Sexual orientation"
 msgid "Wysyłka linku do wyniku"
 msgstr "Result link sending"
 
-#: src/components/survey/SurveyDebug/SurveyDebugPanel/SurveyDebugBuild/SurveyDebugBuild.constants.ts
+#: src/components/survey/SurveyDebug/SurveyDebugPanel/SurveyDebugBuild/SurveyDebugBuildFact/SurveyDebugBuildFact.constants.ts
 msgid "tak"
 msgstr "yes"
 
@@ -956,6 +956,10 @@ msgstr "{0} over: {1}, already there."
 #: src/components/account/SignInPanel/SignInPanel.tsx
 msgid "Adres {email} należy do konta założonego przez {ownerName}. Zaloguj się przez {ownerName}, a {addedName} dodamy jako drugi sposób logowania."
 msgstr "The address {email} belongs to an account created with {ownerName}. Sign in with {ownerName} and we will add {addedName} as a second way to sign in."
+
+#: src/components/survey/SurveyDebug/SurveyDebugPanel/SurveyDebugResult/SurveyDebugRanking/SurveyDebugRankingRow/SurveyDebugRankingRow.tsx
+msgid "({score} pkt)"
+msgstr "({score} pts)"
 
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/FriendForm/FriendFormIdentifier/FriendFormIdentifier.constants.ts
 msgid "Nie udało się skopiować. Zaznacz identyfikator i skopiuj go ręcznie."
@@ -1350,7 +1354,7 @@ msgstr "You are among the {percent}% of people who support the thesis “{thesis
 msgid "Nawigacja główna"
 msgstr "Main navigation"
 
-#: src/components/survey/SurveyDebug/SurveyDebugPanel/SurveyDebugQuestion/SurveyDebugAnswerEffects/SurveyDebugAnswerEffects.tsx
+#: src/components/survey/SurveyDebug/SurveyDebugPanel/SurveyDebugQuestion/SurveyDebugAnswerEffects/SurveyDebugAnswerEffect/SurveyDebugAnswerEffect.tsx
 msgid "(waga {weight}: brak orientacji)"
 msgstr "(weight {weight}: no orientation)"
 
@@ -2408,7 +2412,7 @@ msgstr "The quiz has very many questions"
 msgid "Miejsce"
 msgstr "Place"
 
-#: src/components/survey/SurveyDebug/SurveyDebugPanel/SurveyDebugQuestion/SurveyDebugAnswerEffects/SurveyDebugAnswerEffects.tsx
+#: src/components/survey/SurveyDebug/SurveyDebugPanel/SurveyDebugQuestion/SurveyDebugAnswerEffects/SurveyDebugAnswerEffect/SurveyDebugAnswerEffect.tsx
 msgid "(waga {weight}: {names})"
 msgstr "(weight {weight}: {names})"
 
@@ -2539,7 +2543,7 @@ msgstr "{name}: {quadrant}"
 msgid "Pytania {first}-{last} przesunęły Cię {moves}."
 msgstr "Questions {first}-{last} moved you {moves}."
 
-#: src/components/survey/SurveyDebug/SurveyDebugPanel/SurveyDebugBuild/SurveyDebugBuild.constants.ts
+#: src/components/survey/SurveyDebug/SurveyDebugPanel/SurveyDebugBuild/SurveyDebugBuildFact/SurveyDebugBuildFact.constants.ts
 msgid "nie"
 msgstr "no"
 

@@ -81,6 +81,15 @@ describe("<SurveyDebugAnswers />", () => {
     });
   });
 
+  it("makes the paste field as wide as the panel, not Athena's fixed width", () => {
+    renderAnswers();
+
+    expect(screen.getByLabelText("Wklej odpowiedzi")).toHaveClass("w-full");
+    expect(screen.getByLabelText("Wklej odpowiedzi")).not.toHaveClass(
+      "w-[346px]",
+    );
+  });
+
   it("shows the hand-in the session would send", () => {
     renderAnswers();
 

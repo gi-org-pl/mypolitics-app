@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { SurveyResultState } from "@/types/survey";
 import { createSession } from "@/utils/survey/session/createSession";
 import { createStartedSession } from "@/utils/vitest/survey/createStartedSession";
 
@@ -54,6 +55,21 @@ describe("setSessionEntries()", () => {
 
       expect(outOfOrder.entries).toEqual([ALL_ENTRIES[0]]);
       expect(unknownAnswer.entries).toEqual([ALL_ENTRIES[0]]);
+    });
+  });
+
+  describe("given a session whose hand-in has started", () => {
+    it.each([
+      ["in the results calculation", { phase: "results-calculation" as const }],
+      ["already handed in", { resultState: SurveyResultState.Created }],
+      ["whose hand-in failed", { resultState: SurveyResultState.Failed }],
+    ])("changes nothing when it is %s", (_, overrides) => {
+      const session = {
+        ...createStartedSession(debugSurvey, 3),
+        ...overrides,
+      };
+
+      expect(setSessionEntries(debugSurvey, session, [])).toBe(session);
     });
   });
 

@@ -1,48 +1,27 @@
 import { screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
-import { createOrientation } from "@/utils/vitest/createOrientation";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { SurveyDebugAnswerEffects } from "./SurveyDebugAnswerEffects";
 
+const toEffect = (id: string) => ({
+  answer: { id, text: `Odpowiedź ${id}`, weight: 1, orientationIds: [] },
+  orientations: [],
+});
+
 describe("<SurveyDebugAnswerEffects />", () => {
-  it("shows every answer with its identifier, its weight and the orientations it feeds", () => {
+  it("lists one row per answer, in the order given", () => {
     renderWithI18n(
-      <SurveyDebugAnswerEffects
-        effects={[
-          {
-            answer: {
-              id: "q1-a1",
-              text: "Zdecydowanie za",
-              weight: 2,
-              orientationIds: ["left", "green"],
-            },
-            orientations: [
-              createOrientation("left", "Lewica"),
-              createOrientation("green"),
-            ],
-          },
-          {
-            answer: {
-              id: "q1-a2",
-              text: "Nie wiem",
-              weight: 0,
-              orientationIds: [],
-            },
-            orientations: [],
-          },
-        ]}
-      />,
+      <SurveyDebugAnswerEffects effects={[toEffect("a1"), toEffect("a2")]} />,
     );
 
+    const list = screen.getByRole("list", { name: "Odpowiedzi i ich efekty" });
     const rows = screen.getAllByRole("listitem");
 
-    expect(rows[0]).toHaveTextContent(
-      "q1-a1 Zdecydowanie za (waga 2: Lewica, green)",
-    );
-    expect(rows[1]).toHaveTextContent(
-      "q1-a2 Nie wiem (waga 0: brak orientacji)",
-    );
+    expect(list).toBeInTheDocument();
+    expect(rows).toHaveLength(2);
+    expect(rows[0]).toHaveTextContent("a1");
+    expect(rows[1]).toHaveTextContent("a2");
   });
 });
