@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
 
-import { getQuizPagePath } from "@/utils/survey/getQuizPagePath";
+import { findQuizSlug } from "@/utils/survey/findQuizSlug";
 
 import { FEATURED_QUIZ, HOME_QUIZZES } from "./home";
 
 describe("FEATURED_QUIZ", () => {
-  it("is a quiz the app has a page for, so the first card of home is a link", () => {
-    expect(getQuizPagePath(FEATURED_QUIZ.id)).toBe("/quizzes/mypolitics");
+  it("is a quiz the app has a page for, so the first card of home leads to one", () => {
+    expect(findQuizSlug(FEATURED_QUIZ.id)).toBe("mypolitics");
   });
 });
 

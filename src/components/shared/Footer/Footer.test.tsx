@@ -59,7 +59,10 @@ describe("<Footer />", () => {
       expect(
         navigation.getByRole("link", { name: "Prywatność" }),
       ).toHaveAttribute("href", PATHS.privacy);
-      expect(navigation.queryByRole("link", { name: "O nas" })).toBeNull();
+      expect(navigation.getByRole("link", { name: "O nas" })).toHaveAttribute(
+        "href",
+        PATHS.about,
+      );
     });
   });
 });

@@ -76,10 +76,14 @@ describe("<QuizSectionList />", () => {
   });
 
   describe("given quizzes the app has no page for yet", () => {
-    it("gives their cards no link", () => {
+    it("links their cards to the addresses of the quizzes too", () => {
       renderList();
 
-      expect(within(getPanel()).queryAllByRole("link")).toEqual([]);
+      expect(
+        within(getPanel())
+          .getAllByRole("link", { name: "Rozpocznij quiz" })
+          .map((link) => link.getAttribute("href")),
+      ).toEqual(["/quizzes/polskie-lata-90", "/quizzes/600-pytan"]);
     });
   });
 
