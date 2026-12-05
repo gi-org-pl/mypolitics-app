@@ -46,4 +46,13 @@ export interface QuizDraftStore {
   withdraw(id: string, expectedRevision: number): Promise<DraftStoreResult>;
   putAsset(draftId: string, file: Blob): Promise<DraftAssetRef>;
   getAsset(assetId: string): Promise<Blob | undefined>;
+  // Called after every successful write of a draft - in this tab, and in
+  // other tabs when the store reaches them - so an open editor learns that
+  // its copy is no longer the stored one. Returns the unsubscribe function.
+  subscribe(listener: DraftChangeListener): () => void;
 }
+
+export type DraftChangeListener = (change: {
+  id: string;
+  revision?: number; // absent when the draft was removed
+}) => void;

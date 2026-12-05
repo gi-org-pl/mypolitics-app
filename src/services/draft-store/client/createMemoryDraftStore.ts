@@ -1,6 +1,7 @@
 import { toDraftSummary } from "@/services/draft-store/utils/toDraftSummary";
 import type {
   DraftAssetRef,
+  DraftChangeListener,
   DraftStoreResult,
   DraftSummary,
   QuizDraftStore,
@@ -20,12 +21,17 @@ export const createMemoryDraftStore = (
 ): QuizDraftStore => {
   const drafts = new Map<string, Stored>();
   const assets = new Map<string, { draftId: string; file: Blob }>();
+  const listeners = new Set<DraftChangeListener>();
+  const notify = (change: Parameters<DraftChangeListener>[0]) => {
+    for (const listener of listeners) listener(change);
+  };
 
   const write = (draft: QuizDraft, revision: number): DraftStoreResult => {
     drafts.set(draft.id, {
       draft: structuredClone({ ...draft, revision }),
       updatedAt: now().toISOString(),
     });
+    notify({ id: draft.id, revision });
 
     return { ok: true, revision };
   };
@@ -91,6 +97,7 @@ export const createMemoryDraftStore = (
 
     remove: async (id) => {
       drafts.delete(id);
+      notify({ id });
 
       for (const [assetId, asset] of assets) {
         if (asset.draftId === id) assets.delete(assetId);
@@ -112,5 +119,11 @@ export const createMemoryDraftStore = (
     },
 
     getAsset: async (assetId) => assets.get(assetId)?.file,
+
+    subscribe: (listener) => {
+      listeners.add(listener);
+
+      return () => listeners.delete(listener);
+    },
   };
 };

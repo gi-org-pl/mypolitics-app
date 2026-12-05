@@ -150,6 +150,26 @@ export const describeDraftStoreContract = (
       });
     });
 
+    describe("given a subscriber", () => {
+      it("is told about every write and removal, until it unsubscribes", async () => {
+        const store = createStore();
+        const changes: unknown[] = [];
+        const unsubscribe = store.subscribe((change) => changes.push(change));
+
+        await store.create(createTestDraft());
+        await store.save(createTestDraft(), 0);
+        await store.remove(DRAFT_ID);
+        unsubscribe();
+        await store.create(createTestDraft());
+
+        expect(changes).toEqual([
+          { id: DRAFT_ID, revision: 0 },
+          { id: DRAFT_ID, revision: 1 },
+          { id: DRAFT_ID },
+        ]);
+      });
+    });
+
     describe("given an asset of a draft", () => {
       it("returns the file, and removes it with the draft", async () => {
         const store = await createWithDraft();
