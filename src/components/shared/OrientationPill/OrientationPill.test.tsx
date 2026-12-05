@@ -1,6 +1,7 @@
-import { fireEvent, screen } from "@testing-library/react";
+import { fireEvent, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
+import { AVATAR_IDENTITIES } from "@/utils/avatar/config/avatarIdentities.fixtures";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { OrientationPill } from "./OrientationPill";
@@ -161,6 +162,22 @@ describe("<OrientationPill />", () => {
 
       expect(pill.className).toContain("ring-1");
       expect(pill.className).not.toContain("border-2");
+    });
+  });
+
+  describe("given avatar keys", () => {
+    it("draws the avatar in its mark", () => {
+      renderWithI18n(
+        <OrientationPill
+          orientation={{ ...orientation, avatar: AVATAR_IDENTITIES[0].config }}
+        />,
+      );
+
+      expect(
+        within(screen.getByTestId("orientation-avatar")).getByTestId(
+          "avatar-renderer",
+        ),
+      ).toBeTruthy();
     });
   });
 });

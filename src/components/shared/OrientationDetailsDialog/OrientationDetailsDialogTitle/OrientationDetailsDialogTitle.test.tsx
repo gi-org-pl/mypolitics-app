@@ -1,6 +1,7 @@
-import { screen } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
+import { AVATAR_IDENTITIES } from "@/utils/avatar/config/avatarIdentities.fixtures";
 import { createOrientation } from "@/utils/vitest/createOrientation";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
@@ -27,5 +28,23 @@ describe("<OrientationDetailsDialogTitle />", () => {
       "src",
       "https://example.com/zieloni.svg",
     );
+  });
+
+  it("draws the avatar in the chip when the orientation has avatar keys", () => {
+    renderWithI18n(
+      <OrientationDetailsDialogTitle
+        orientation={createOrientation("greens", "Zieloni", {
+          color: "#249668",
+          avatar: AVATAR_IDENTITIES[0].config,
+        })}
+        name="Zieloni"
+      />,
+    );
+
+    expect(
+      within(screen.getByTestId("orientation-chip")).getByTestId(
+        "avatar-renderer",
+      ),
+    ).toBeTruthy();
   });
 });
