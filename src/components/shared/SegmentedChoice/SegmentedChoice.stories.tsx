@@ -41,3 +41,5 @@ type Story = StoryObj<typeof meta>;
 export const Chosen: Story = {};
 
 export const NothingChosen: Story = { args: { value: undefined } };
+
+export const Disabled: Story = { args: { isDisabled: true } };

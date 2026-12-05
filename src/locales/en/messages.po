@@ -1093,6 +1093,10 @@ msgstr "See results"
 msgid "Zweryfikowany"
 msgstr "Verified"
 
+#: src/components/editor/AxisTypeSelect/AxisTypeSelect.tsx
+msgid "Typ osi"
+msgstr "Axis type"
+
 #: src/components/survey/SurveyCheckpointAxisCloseness/utils/useAxisClosenessDescription.ts
 msgid "„{start}” i „{end}”: wyższy wynik po stronie „{leading}”"
 msgstr "“{start}” and “{end}”: the higher score is on the “{leading}” side"

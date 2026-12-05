@@ -63,4 +63,28 @@ describe("<SegmentedChoice />", () => {
       expect(onChange).toHaveBeenCalledWith("b");
     });
   });
+
+  describe("given it is disabled", () => {
+    it("shows the value and takes no other", () => {
+      const onChange = vi.fn();
+
+      render(
+        <>
+          <span id="name">Strona</span>
+          <SegmentedChoice
+            labelledBy="name"
+            options={OPTIONS}
+            value="a"
+            onChange={onChange}
+            isDisabled
+          />
+        </>,
+      );
+      fireEvent.click(screen.getByRole("radio", { name: "Prawa" }));
+
+      expect(onChange).not.toHaveBeenCalled();
+      expect(screen.getByRole("radio", { name: "Prawa" })).toBeDisabled();
+      expect(screen.getByRole("radiogroup").className).toContain("opacity-50");
+    });
+  });
 });
