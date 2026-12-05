@@ -9,9 +9,9 @@ import {
 } from "@/constants/results";
 import { doNothing } from "@/utils/function/doNothing";
 
-import { getPosterModules } from "../utils/getPosterModules";
 import type { QuizExamplePosterProps } from "./QuizExamplePoster.types";
 import { QuizExamplePosterFold } from "./QuizExamplePosterFold/QuizExamplePosterFold";
+import { getPosterModules } from "./utils/getPosterModules";
 
 // One example result as a poster: the real header and modules of the result
 // screen, at their own size, on the sheet of a result (at most 712 px wide).

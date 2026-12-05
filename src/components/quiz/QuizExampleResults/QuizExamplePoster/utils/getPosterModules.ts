@@ -3,7 +3,7 @@ import type { ResolvedModule } from "@/types/results";
 import {
   PHONE_MODULE_TYPES,
   POSTER_MODULE_COUNT,
-} from "../QuizExampleResults.constants";
+} from "../QuizExamplePoster.constants";
 
 // The modules the poster draws: the leading ones of the result, and on a
 // phone, folded, only the short ones among them - or the first one, when
