@@ -1,4 +1,4 @@
-import type { Orientation } from "@/types/orientation";
+import type { Orientation, OrientationType } from "@/types/orientation";
 import type {
   SurveyPossibleAnswer,
   SurveyQuestion,
@@ -70,6 +70,13 @@ export interface StoredComparison {
   mode: ComparisonMode; // the kind of the other side
   people: ComparedPerson[]; // the others, in the order of adding
   isLettered: boolean; // the friends are told apart by letters: set once there are two, kept until none is left
+}
+
+// A result handed in from this browser: the quiz it was handed in for, and
+// its identifier. The comparisons opened from a link offer to join with it.
+export interface OwnResult {
+  surveyId: string;
+  resultId: string;
 }
 
 // A friend as the other side: the person they are drawn as, and their result.
@@ -190,6 +197,58 @@ export interface ComparisonCounts {
   agreements: Record<Agreement, number>;
   answered: number;
   total: number;
+}
+
+// An orientation as the cards of a comparison show it: the value of each
+// person, in the order of the comparison, and how far apart the furthest two
+// are.
+export interface InsightOrientation {
+  orientation: Orientation;
+  values: number[]; // 0-100, one per person
+  spread: number;
+}
+
+// One answer to a question of the cards, and who chose it: the places of
+// those people in the order of the comparison.
+export interface InsightAnswer {
+  answer: SurveyPossibleAnswer;
+  people: number[];
+}
+
+// A question as the cards show it: the answers given, each with who chose
+// it, and how far apart they are.
+export interface InsightQuestion {
+  question: SurveyQuestion;
+  answers: InsightAnswer[];
+  spread: number;
+}
+
+// One card: the orientations and questions picked for it, and how many
+// questions in all fall on its side.
+export interface InsightSide {
+  orientations: InsightOrientation[];
+  questions: InsightQuestion[];
+  count: number;
+}
+
+// Where people agree most and where they differ most.
+export interface ComparisonInsights {
+  agree: InsightSide;
+  differ: InsightSide;
+}
+
+// An orientation the taker can pick, with what the comparison would give:
+// the agreement, and how much of the quiz it has answers to.
+export interface OrientationChoice {
+  orientation: Orientation;
+  score?: number; // 0-100. Absent = no question can be compared
+  coverage: OrientationCoverage;
+}
+
+// The choices of one orientation type, in the order of the quiz.
+export interface OrientationTypeGroup<Item> {
+  type: OrientationType;
+  items: Item[];
 }
 
 // What a result screen offers to the marks of its bars: whether an

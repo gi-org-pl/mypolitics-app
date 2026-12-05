@@ -3,6 +3,7 @@ import type { Orientation } from "@/types/orientation";
 import type { QuizResult } from "@/types/results";
 import type { Survey, SurveyResult } from "@/types/survey";
 import { getOfferedOrientations } from "@/utils/comparison/getOfferedOrientations";
+import { createLinkedComparison } from "@/utils/comparison/link/createLinkedComparison";
 import { addComparedPerson } from "@/utils/comparison/people/addComparedPerson";
 import { createStoredComparison } from "@/utils/comparison/people/createStoredComparison";
 import {
@@ -97,9 +98,29 @@ export const groupComparison: ComparingState = toFriendsState(
   nameFriend,
 );
 
-// The taker compared with the first offered orientation of that quiz.
+// A link of the taker and both friends opened by someone who is not in it:
+// the result of the page goes by the letter A, the friends by B and C.
+export const linkedComparison: ComparingState = toFriendsState(
+  [moduleFriendResult, moduleSecondFriendResult],
+  createLinkedComparison([TAKER_ID, FRIEND_ID, SECOND_FRIEND_ID]),
+  moduleTaker,
+  nameFriend,
+);
+
+// An orientation of that quiz with answers to 3 of its 5 questions: below
+// 80%, compared question by question only.
+export const partialOrientation = moduleOrientations.find(
+  ({ id }) => id === "socialist",
+) as Orientation;
+
+// One with answers to 4 of the 5: placed on the modules by its answers.
+export const coveredOrientation = moduleOrientations.find(
+  ({ id }) => id === "liberal",
+) as Orientation;
+
+// The taker compared with the partial orientation.
 export const orientationComparison: ComparingState = toComparingState(
-  { mode: ComparisonMode.Orientation, orientation: moduleOrientations[0] },
+  { mode: ComparisonMode.Orientation, orientation: partialOrientation },
   moduleTaker,
 );
 

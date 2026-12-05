@@ -17,6 +17,7 @@ import {
   moduleSecondFriendResult,
   moduleTaker,
   orientationComparison,
+  partialOrientation,
   SECOND_FRIEND_ID,
   TAKER_ID,
 } from "../../ResultsComparison.fixtures";
@@ -126,7 +127,7 @@ describe("useResultsComparison()", () => {
 
       act(() => result.current.chooseMode(ComparisonMode.Orientation));
       act(() => result.current.enterFriendId(OTHER_ID));
-      act(() => result.current.pickOrientation(moduleOrientations[0].id));
+      act(() => result.current.pickOrientation(partialOrientation.id));
       act(() => result.current.end());
 
       expect(result.current.state).toBe(fetching);
@@ -250,7 +251,7 @@ describe("useResultsComparison()", () => {
       const { result } = renderComparison();
 
       act(() => result.current.chooseMode(ComparisonMode.Orientation));
-      act(() => result.current.pickOrientation(moduleOrientations[0].id));
+      act(() => result.current.pickOrientation(partialOrientation.id));
 
       expect(result.current.state).toEqual(orientationComparison);
       expect(getResultMock).not.toHaveBeenCalled();
@@ -306,7 +307,7 @@ describe("useResultsComparison()", () => {
         expect(result.current.state).toEqual(friendComparison),
       );
 
-      act(() => result.current.pickOrientation(moduleOrientations[0].id));
+      act(() => result.current.pickOrientation(partialOrientation.id));
       act(() => result.current.enterFriendId(OTHER_ID));
 
       expect(result.current.state).toEqual(friendComparison);
@@ -337,7 +338,7 @@ describe("useResultsComparison()", () => {
       const { result } = renderComparison();
 
       act(() => result.current.chooseMode(ComparisonMode.Orientation));
-      act(() => result.current.pickOrientation(moduleOrientations[0].id));
+      act(() => result.current.pickOrientation(partialOrientation.id));
       act(() => result.current.chooseView(ComparisonView.Results));
 
       expect(result.current.state).toMatchObject({
@@ -352,7 +353,7 @@ describe("useResultsComparison()", () => {
       const { result } = renderComparison();
 
       act(() => result.current.chooseMode(ComparisonMode.Orientation));
-      act(() => result.current.pickOrientation(moduleOrientations[0].id));
+      act(() => result.current.pickOrientation(partialOrientation.id));
       act(() => result.current.end());
 
       expect(result.current.state).toEqual({

@@ -14,6 +14,7 @@ import type { ModulesComparison } from "../../../ResultsColumns.types";
 export interface ModuleDrawingProps {
   module: ResolvedModule;
   comparison?: ModulesComparison; // the other side of a comparison, laid over the module
+  group?: ModulesComparison[]; // every other of a group, for the modules that draw several people
 }
 
 // A resolved module of one type.

@@ -6,7 +6,7 @@ import { AGREEMENT_LABELS } from "@/constants/comparison";
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import { BUTTON_ICON_MASK_CLASS_NAME } from "@/constants/icon";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
-
+import { AnswerScale } from "./AnswerScale/AnswerScale";
 import {
   ROW_SIDES_CLASS_NAME,
   ROW_TINT_CLASS_NAMES,
@@ -32,6 +32,7 @@ export const QuestionRow = ({
   other,
   isOpen,
   onToggle,
+  people,
 }: QuestionRowProps) => {
   const { i18n, t } = useLingui();
   const answersId = useId();
@@ -59,14 +60,25 @@ export const QuestionRow = ({
           />
         </span>
       </button>
+      {people && compared.answers && (
+        <div className="px-3.75 pb-3.75">
+          <AnswerScale
+            question={question}
+            answers={compared.answers}
+            people={people}
+          />
+        </div>
+      )}
       {isOpen && (
         <div id={answersId} className="border-t border-gi-dark-ash p-3.75">
           <div
             className={`mx-auto grid w-full max-w-120 gap-x-2 gap-y-4 ${ROW_SIDES_CLASS_NAME}`}
           >
-            {toRowSides(compared, other, t`Ty`).map(({ id, ...side }) => (
-              <Side key={id} {...side} />
-            ))}
+            {toRowSides(compared, other, people?.[0]?.name ?? t`Ty`).map(
+              ({ id, ...side }) => (
+                <Side key={id} {...side} />
+              ),
+            )}
           </div>
         </div>
       )}
