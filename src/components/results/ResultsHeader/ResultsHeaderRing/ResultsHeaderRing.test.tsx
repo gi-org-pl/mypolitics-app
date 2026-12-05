@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { GLYPH_ADDRESS, PORTRAIT_ADDRESS } from "@/constants/image.fixtures";
+import { AVATAR_IDENTITIES } from "@/utils/avatar/config/avatarIdentities.fixtures";
 import {
   RING_IMAGE_CLASS_NAME,
   RING_TRACK_CLASS_NAME,
@@ -205,6 +206,26 @@ describe("<ResultsHeaderRing />", () => {
         "stroke-dasharray",
         "44 100",
       );
+    });
+  });
+
+  describe("given an avatar", () => {
+    it("draws it inside the ring in place of the image", () => {
+      render(
+        <ResultsHeaderRing
+          confidence={80}
+          band="match"
+          imageUrl={IMAGE_URL}
+          avatar={AVATAR_IDENTITIES[0].config}
+          color="#945BA4"
+        />,
+      );
+
+      expect(screen.getByTestId("results-header-avatar")).toHaveClass(
+        ...RING_IMAGE_CLASS_NAME.split(" "),
+      );
+      expect(screen.getByTestId("avatar-renderer")).toHaveClass("size-full");
+      expect(screen.queryByTestId("results-header-image")).toBeNull();
     });
   });
 });

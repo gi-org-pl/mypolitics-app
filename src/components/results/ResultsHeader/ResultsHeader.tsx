@@ -49,6 +49,8 @@ export const ResultsHeader = ({
                 confidence={result.confidence}
                 band={result.band}
                 imageUrl={result.imageUrl}
+                avatar={result.avatar}
+                color={result.color}
               />
             ) : (
               <ResultsHeaderNoMatchMark />

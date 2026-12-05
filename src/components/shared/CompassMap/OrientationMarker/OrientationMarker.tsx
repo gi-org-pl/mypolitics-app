@@ -1,5 +1,6 @@
 import { Avatar } from "@gi-org-pl/athena";
 
+import { AvatarRenderer } from "@/components/shared/AvatarRenderer/AvatarRenderer";
 import { HATCH_CLASS_NAME } from "@/constants/hatch";
 import {
   AVATAR_IMAGE_FIT_CLASS_NAMES,
@@ -29,7 +30,18 @@ export const OrientationMarker = ({
         className={`absolute top-[clamp(14px,var(--nolan-y),calc(100%-14px))] left-[clamp(14px,var(--nolan-x),calc(100%-14px))] flex size-14 -translate-1/2 items-center justify-center rounded-full ${MOVE_CLASS_NAME} ${HATCH_CLASS_NAME}`}
         style={getPositionStyle(position)}
       >
-        {orientation?.imageUrl ? (
+        {orientation?.avatar ? (
+          <span
+            data-testid="nolan-chart-comparison-image"
+            className="flex size-6 rounded-full border-2 border-gi-primary"
+          >
+            <AvatarRenderer
+              config={orientation.avatar}
+              color={orientation.color}
+              size="fill"
+            />
+          </span>
+        ) : orientation?.imageUrl ? (
           <Avatar
             size="small"
             src={orientation.imageUrl}

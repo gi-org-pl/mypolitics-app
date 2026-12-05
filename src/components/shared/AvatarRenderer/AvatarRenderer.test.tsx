@@ -165,7 +165,8 @@ describe("<AvatarRenderer />", () => {
       [48, "size-12"],
       [32, "size-8"],
       [28, "size-7"],
-    ] as const)("draws %i px from the same drawing", async (size, className) => {
+      ["fill", "size-full"],
+    ] as const)("draws %s px from the same drawing", async (size, className) => {
       renderAvatar({ size });
 
       expect(getAvatar()).toHaveClass(className, "rounded-full");

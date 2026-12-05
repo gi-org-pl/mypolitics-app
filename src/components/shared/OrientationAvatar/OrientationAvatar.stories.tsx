@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import personAvatar from "@/assets/icons/person-avatar.svg";
 import { GLYPHS } from "@/constants/image.fixtures";
+import { AVATAR_IDENTITIES } from "@/utils/avatar/config/avatarIdentities.fixtures";
 import { OrientationAvatar } from "./OrientationAvatar";
 
 const glyphUrl = `data:image/svg+xml,${encodeURIComponent(
@@ -57,4 +58,32 @@ export const GlyphOfAQuizRegular: Story = {
 
 export const Large: Story = {
   args: { size: "large" },
+};
+
+// Avatar keys of a quiz made in the editor: the avatar is drawn, the image
+// is not.
+export const AvatarKeys: Story = {
+  args: {
+    avatar: AVATAR_IDENTITIES[0].config,
+    color: AVATAR_IDENTITIES[0].disc,
+    size: "large",
+  },
+};
+
+export const AvatarKeysEmblem: Story = {
+  args: {
+    avatar: { ...AVATAR_IDENTITIES[2].config, style: "05" },
+    color: AVATAR_IDENTITIES[2].disc,
+    size: "regular",
+  },
+};
+
+// No avatar keys, a linked image (an imported official quiz).
+export const LinkedImage: Story = {
+  args: { imageUrl: personAvatar, size: "large" },
+};
+
+// No avatar keys and a value that is no image: the disc alone.
+export const Fallback: Story = {
+  args: { imageUrl: "not-an-image", size: "large" },
 };

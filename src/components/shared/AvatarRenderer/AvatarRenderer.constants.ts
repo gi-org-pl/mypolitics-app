@@ -8,4 +8,5 @@ export const AVATAR_RENDERER_SIZE_CLASS_NAMES: Record<
   48: "size-12",
   32: "size-8",
   28: "size-7",
+  fill: "size-full",
 };

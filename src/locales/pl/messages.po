@@ -82,7 +82,7 @@ msgctxt "checkpoint-position-puzzle-hit"
 msgid "{position} jest do Ciebie bardzo blisko na tym etapie quizu."
 msgstr "{position} jest do Ciebie bardzo blisko na tym etapie quizu."
 
-#: src/components/results/DoubleAxisChart/utils/useDoubleAxisTitle.ts:48
+#: src/components/results/DoubleAxisChart/utils/useDoubleAxisTitle.ts:49
 #: src/components/results/MultiAxisChart/utils/useGroupName.ts:15
 #: src/components/shared/OrientationChip/OrientationChipName/OrientationChipNamePair/OrientationChipNamePair.tsx:18
 msgid "{startName} / {endName}"
@@ -1546,7 +1546,7 @@ msgstr "Regulamin"
 msgid "Regulamin serwisu"
 msgstr "Regulamin serwisu"
 
-#: src/components/results/DoubleAxisChart/utils/useDoubleAxisTitle.ts:41
+#: src/components/results/DoubleAxisChart/utils/useDoubleAxisTitle.ts:42
 msgid "Remis"
 msgstr "Remis"
 

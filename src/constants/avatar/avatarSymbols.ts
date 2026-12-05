@@ -156,3 +156,7 @@ export const AVATAR_SYMBOL_CATEGORIES: readonly AvatarSymbolCategory[] = [
     ],
   },
 ];
+
+// The symbol of an avatar whose symbol is unknown or not chosen, when no
+// better one is known: the first of the first category.
+export const AVATAR_DEFAULT_SYMBOL = AVATAR_SYMBOL_CATEGORIES[0].symbols[0];

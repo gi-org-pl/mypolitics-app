@@ -3,8 +3,8 @@ import { I18nProvider } from "@lingui/react";
 import { renderHook } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { describe, expect, it } from "vitest";
-
 import type { Orientation } from "@/types/orientation";
+import { AVATAR_IDENTITIES } from "@/utils/avatar/config/avatarIdentities.fixtures";
 
 import { useDoubleAxisTitle } from "./useDoubleAxisTitle";
 
@@ -192,6 +192,16 @@ describe("useDoubleAxisTitle()", () => {
       expect(
         getTitle(undefined, undefined, { ...euroscepticism, name: "" }),
       ).toEqual(TIE_TITLE);
+    });
+  });
+
+  describe("given a leading orientation with an avatar", () => {
+    it("puts the avatar in its chip", () => {
+      const avatar = AVATAR_IDENTITIES[0].config;
+
+      expect(
+        getTitle(69, 31, { ...euroscepticism, avatar }).chip,
+      ).toMatchObject({ avatar });
     });
   });
 });

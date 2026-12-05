@@ -1,5 +1,6 @@
 import { Avatar } from "@gi-org-pl/athena";
 
+import { AvatarRenderer } from "@/components/shared/AvatarRenderer/AvatarRenderer";
 import {
   AVATAR_IMAGE_FIT_CLASS_NAMES,
   AVATAR_WITHOUT_PLACEHOLDER_CLASS_NAME,
@@ -18,9 +19,18 @@ export const ResultsHeaderRing = ({
   confidence,
   band,
   imageUrl,
+  avatar,
+  color,
 }: ResultsHeaderRingProps) => (
   <div className={`relative size-[65px] shrink-0 ${BAND_CLASS_NAME[band]}`}>
-    {imageUrl ? (
+    {avatar ? (
+      <div
+        data-testid="results-header-avatar"
+        className={RING_IMAGE_CLASS_NAME}
+      >
+        <AvatarRenderer config={avatar} color={color} size="fill" />
+      </div>
+    ) : imageUrl ? (
       <Avatar
         src={imageUrl}
         dataTestId="results-header-image"

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-
 import type { OrientationDraft } from "@/types/quiz-draft";
+import { readAvatarConfig } from "@/utils/avatar/config/readAvatarConfig";
 
 import { toAppOrientation } from "./toAppOrientation";
 
@@ -54,6 +54,34 @@ describe("toAppOrientation()", () => {
           (kind) => toAppOrientation({ ...orientation, kind }, "pl", "pl").type,
         ),
       ).toEqual(["party", "ideology", "identity", "compass", "other", "other"]);
+    });
+  });
+
+  describe("given avatar keys", () => {
+    it("reads the avatar, falling back per key", () => {
+      const withAvatar: OrientationDraft = {
+        ...orientation,
+        config: [
+          ...orientation.config,
+          { key: "avatar.style", value: "01" },
+          { key: "avatar.part.face", value: "triangle" },
+        ],
+      };
+
+      expect(toAppOrientation(withAvatar, "pl", "pl").avatar).toEqual(
+        readAvatarConfig(withAvatar.config, "eu"),
+      );
+      expect(toAppOrientation(withAvatar, "pl", "pl").avatar).toMatchObject({
+        style: "01",
+        symbol: "eu",
+        parts: { face: "oval" },
+      });
+    });
+  });
+
+  describe("given no avatar key", () => {
+    it("has no avatar - the image is drawn", () => {
+      expect(toAppOrientation(orientation, "pl", "pl").avatar).toBeUndefined();
     });
   });
 });

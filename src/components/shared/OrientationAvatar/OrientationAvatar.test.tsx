@@ -1,6 +1,12 @@
-import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+import { RankedRow } from "@/components/results/RankedRow/RankedRow";
+import { OrientationChip } from "@/components/shared/OrientationChip/OrientationChip";
+import { SurveyCheckpointOptions } from "@/components/survey/SurveyCheckpointOptions/SurveyCheckpointOptions";
 import { GLYPH_ADDRESS, PORTRAIT_ADDRESS } from "@/constants/image.fixtures";
+import { AVATAR_IDENTITIES } from "@/utils/avatar/config/avatarIdentities.fixtures";
+import { createSampleQuiz } from "@/utils/quiz-draft/sampleQuiz.fixtures";
+import { toAppSurvey } from "@/utils/quiz-draft/to-app/toAppSurvey";
 import { OrientationAvatar } from "./OrientationAvatar";
 import type { OrientationAvatarProps } from "./OrientationAvatar.types";
 
@@ -107,5 +113,75 @@ describe("<OrientationAvatar />", () => {
       expect(queryImage()).toHaveClass("object-cover");
       expect(queryImage()).not.toHaveClass("object-scale-down");
     });
+  });
+});
+
+describe("<OrientationAvatar />", () => {
+  describe("given avatar keys", () => {
+    it("draws the avatar at the mark's size, in place of the image", async () => {
+      renderAvatar({
+        ...AVATAR,
+        avatar: AVATAR_IDENTITIES[0].config,
+        size: "large",
+      });
+
+      expect(getAvatar()).toHaveClass("size-10");
+      expect(screen.getByTestId("avatar-renderer")).toHaveClass("size-full");
+      expect(screen.getByTestId("avatar-renderer")).toHaveStyle({
+        "--avatar-disc": "#9b59b6",
+      });
+      await waitFor(() =>
+        expect(queryImage()?.getAttribute("src")).toMatch(
+          /^data:image\/svg\+xml,/,
+        ),
+      );
+    });
+  });
+});
+
+describe("OrientationAvatarAdoption", () => {
+  // The sample quiz made in the editor, mapped for the app: its orientations
+  // carry the avatar keys of style 05.
+  const [first] = toAppSurvey(createSampleQuiz(), "pl").orientations;
+
+  it("Results, checkpoints and chips show avatars of a mapped draft", () => {
+    expect(first.avatar).toMatchObject({ style: "05" });
+
+    const { unmount: unmountRow } = render(
+      <RankedRow entry={{ orientation: first }} hasBar={false} />,
+    );
+
+    expect(screen.getByTestId("avatar-renderer")).toBeTruthy();
+    unmountRow();
+
+    const { unmount: unmountCheckpoint } = render(
+      <SurveyCheckpointOptions
+        label="Kto jest Ci najbliższy?"
+        options={[first]}
+        onSelect={vi.fn()}
+      />,
+    );
+
+    expect(screen.getByTestId("avatar-renderer")).toBeTruthy();
+    unmountCheckpoint();
+
+    render(
+      <OrientationChip
+        name={first.name}
+        color={first.color}
+        avatar={first.avatar}
+      />,
+    );
+
+    expect(screen.getByTestId("avatar-renderer")).toBeTruthy();
+  });
+
+  it("Stories for keys, link and unknown value", () => {
+    renderAvatar({ color: AVATAR.color, imageUrl: "not a link" });
+
+    fireEvent.error(queryImage() as HTMLImageElement);
+
+    expect(queryImage()).not.toBeInTheDocument();
+    expect(screen.queryByTestId("avatar-renderer")).not.toBeInTheDocument();
   });
 });
