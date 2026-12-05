@@ -86,6 +86,33 @@ describe("layoutMapMarkers()", () => {
     });
   });
 
+  describe("given six identical points on a small map", () => {
+    it("fits them apart in two dimensions", () => {
+      const placed = layoutMapMarkers(
+        Array.from({ length: 6 }, () => ({ x: 50, y: 50 })),
+        {
+          minDistance: 30,
+          bounds: { left: 0, top: 0, right: 100, bottom: 100 },
+        },
+      );
+
+      expect(getClosest(placed)).toBeGreaterThan(30 - 1e-3);
+    });
+  });
+
+  describe("given six identical points in a corner", () => {
+    it("keeps them inside and apart", () => {
+      expect(
+        getClosest(
+          layoutMapMarkers(
+            Array.from({ length: 6 }, () => ({ x: 0, y: 0 })),
+            options,
+          ),
+        ),
+      ).toBeGreaterThan(30 - 1e-3);
+    });
+  });
+
   describe("given points at the edge of the map", () => {
     it("keeps them inside and still apart", () => {
       const placed = layoutMapMarkers(

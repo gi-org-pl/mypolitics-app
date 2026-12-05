@@ -1,12 +1,13 @@
+import { PIXEL_EPSILON } from "@/constants/comparison";
 import type { PixelBox, PixelPoint } from "@/types/comparison";
 
-import { movePointAlong } from "./movePointAlong";
+import { pushPairApart } from "./pushPairApart";
 
 // Two markers of a map pushed apart along the line between them until they
 // are `minDistance` apart, each by half of what is missing; identical points
 // are pushed apart horizontally, the first to the left. When the box stops
-// one of them, the other covers the rest. Markers far enough apart are
-// returned as they are.
+// both of them on that line, they are pushed apart across it - the first up -
+// by what is still missing. Markers far enough apart are returned as they are.
 export const separatePair = (
   first: PixelPoint,
   second: PixelPoint,
@@ -19,28 +20,27 @@ export const separatePair = (
 
   if (distance >= minDistance) return [first, second];
 
-  const towardsSecond =
+  const along =
     distance > 0 ? { x: dx / distance, y: dy / distance } : { x: 1, y: 0 };
-  const awayFromSecond = { x: -towardsSecond.x, y: -towardsSecond.y };
-  const half = (minDistance - distance) / 2;
-
-  const [movedFirst, firstLeft] = movePointAlong(
+  const [movedFirst, movedSecond] = pushPairApart(
     first,
-    awayFromSecond,
-    half,
-    bounds,
-  );
-  const [movedSecond, secondLeft] = movePointAlong(
     second,
-    towardsSecond,
-    half + firstLeft,
+    along,
+    minDistance - distance,
     bounds,
   );
+  const reached = Math.hypot(
+    movedSecond.x - movedFirst.x,
+    movedSecond.y - movedFirst.y,
+  );
 
-  if (secondLeft <= 0) return [movedFirst, movedSecond];
+  if (reached >= minDistance - PIXEL_EPSILON) return [movedFirst, movedSecond];
 
-  return [
-    movePointAlong(movedFirst, awayFromSecond, secondLeft, bounds)[0],
+  return pushPairApart(
+    movedFirst,
     movedSecond,
-  ];
+    { x: -along.y, y: along.x },
+    Math.sqrt(minDistance ** 2 - reached ** 2),
+    bounds,
+  );
 };

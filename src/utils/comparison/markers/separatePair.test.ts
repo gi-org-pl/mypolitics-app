@@ -54,4 +54,23 @@ describe("separatePair()", () => {
       ]);
     });
   });
+
+  describe("given a pair the box stops on the line between them", () => {
+    it("pushes them apart across the line, the first up", () => {
+      const [first, second] = separatePair(
+        { x: 0, y: 150 },
+        { x: 10, y: 150 },
+        30,
+        { left: 0, top: 0, right: 10, bottom: 300 },
+      );
+
+      expect(first.x).toBe(0);
+      expect(first.y).toBeCloseTo(135.858);
+      expect(second.x).toBe(10);
+      expect(second.y).toBeCloseTo(164.142);
+      expect(Math.hypot(second.x - first.x, second.y - first.y)).toBeCloseTo(
+        30,
+      );
+    });
+  });
 });
