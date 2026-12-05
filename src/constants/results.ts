@@ -34,6 +34,18 @@ export const MAP_EXTREME_RADIUS = 1;
 
 export const LEVEL_TOLERANCE = 1e-9;
 
+// How the answers built a compass position (the dialog that explains it): the
+// move from which a category gets an arrow and a move along one axis is
+// named, the move from which it is a clear one rather than a slight one, how
+// many answers are listed per axis, and the window of the zoomed map - the
+// margin around what it shows and the least it shows each way from its
+// centre, in compass units.
+export const CONTRIBUTION_MOVE_MIN = 0.02;
+export const CONTRIBUTION_CLEAR_MOVE_MIN = 0.08;
+export const TOP_ANSWERS_COUNT = 3;
+export const ZOOM_WINDOW_MARGIN = 1.6;
+export const ZOOM_WINDOW_MIN_HALF = 0.3;
+
 export const QUADRANT_BY_POLES: Record<
   NolanPoleSide,
   Record<NolanPoleSide, NolanQuadrantKey>
@@ -254,3 +266,30 @@ export const RESULTS_SHEET_CLASS_NAME =
 // published as `--results-panel-padding`.
 export const RESULTS_PANEL_PADDING_CLASS_NAME =
   "p-(--results-panel-padding) [--results-panel-padding:--spacing(4)] @[44rem]:[--results-panel-padding:--spacing(6)]";
+
+// The uncertainty region of the compass position (`getCompassRegion`): the
+// draws of the bootstrap, the directions of its polygon, the share of the
+// draws the polygon holds, the step its per-direction quantile rises by until
+// it holds that share, the window of the smoothing of its radii, and the
+// purpose its random sequence is seeded with.
+export const COMPASS_REGION_DRAWS = 500;
+export const COMPASS_REGION_DIRECTIONS = 24;
+export const COMPASS_REGION_COVERAGE = 0.8;
+export const COMPASS_REGION_LEVEL_STEP = 0.005;
+export const COMPASS_REGION_SMOOTHING_WINDOW = 3;
+export const COMPASS_REGION_PURPOSE = "compass-region";
+
+// The whole map in compass units, counter-clockwise with y up: what a region
+// is cut to.
+export const COMPASS_MAP_SQUARE = [
+  { x: -1, y: -1 },
+  { x: 1, y: -1 },
+  { x: 1, y: 1 },
+  { x: -1, y: 1 },
+] as const;
+
+// The halo the map draws around the dot when there is no region: 56 px wide
+// on the design's 245 px map, which spans 2 compass units. A region whose
+// area is smaller than the halo's is not drawn; the halo is.
+export const COMPASS_HALO_RADIUS = 28 / (245 / 2);
+export const COMPASS_HALO_AREA = Math.PI * COMPASS_HALO_RADIUS ** 2;
