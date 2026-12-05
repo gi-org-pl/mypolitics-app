@@ -7,13 +7,17 @@ describe("stopAnalytics()", () => {
     delete window.dataLayer;
     // biome-ignore lint/suspicious/noDocumentCookie: cleaning up after the test.
     document.cookie = "_ga=; Max-Age=0; path=/";
+    // biome-ignore lint/suspicious/noDocumentCookie: cleaning up after the test.
+    document.cookie = "_gcl_au=; Max-Age=0; path=/";
   });
 
   describe("given analytics started on the page", () => {
-    it("denies every storage and removes the cookies of Google Analytics", () => {
+    it("denies every storage and removes the cookies of Google Analytics and of the advertising", () => {
       window.dataLayer = [];
       // biome-ignore lint/suspicious/noDocumentCookie: the cookie the test expects to be removed.
       document.cookie = "_ga=GA1.1.1; path=/";
+      // biome-ignore lint/suspicious/noDocumentCookie: the cookie the test expects to be removed.
+      document.cookie = "_gcl_au=1.1.1; path=/";
 
       stopAnalytics();
 

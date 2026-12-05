@@ -1,9 +1,12 @@
 import { renderHook } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-
+import {
+  AD_COOKIE_PATTERN,
+  ANALYTICS_COOKIE_PATTERN,
+} from "@/constants/analytics";
 import type { ConsentCategory } from "@/types/consent";
-import { clearAnalyticsCookies } from "@/utils/analytics/clearAnalyticsCookies";
+import { clearCookies } from "@/utils/analytics/clearCookies";
 import { startAnalytics } from "@/utils/analytics/startAnalytics";
 import { stopAnalytics } from "@/utils/analytics/stopAnalytics";
 import { ConsentContext } from "@/utils/consent/consentContext";
@@ -15,9 +18,7 @@ vi.mock("@/utils/analytics/startAnalytics", () => ({
   startAnalytics: vi.fn(),
 }));
 vi.mock("@/utils/analytics/stopAnalytics", () => ({ stopAnalytics: vi.fn() }));
-vi.mock("@/utils/analytics/clearAnalyticsCookies", () => ({
-  clearAnalyticsCookies: vi.fn(),
-}));
+vi.mock("@/utils/analytics/clearCookies", () => ({ clearCookies: vi.fn() }));
 
 // The hook with the scripts the person allowed, and the way to change them.
 const renderLoader = (
@@ -49,7 +50,7 @@ describe("useAnalyticsLoader()", () => {
   beforeEach(() => {
     vi.mocked(startAnalytics).mockClear();
     vi.mocked(stopAnalytics).mockClear();
-    vi.mocked(clearAnalyticsCookies).mockClear();
+    vi.mocked(clearCookies).mockClear();
   });
 
   describe("given a container and Google Analytics 4 allowed", () => {
@@ -60,7 +61,8 @@ describe("useAnalyticsLoader()", () => {
         analytics: true,
         ads: false,
       });
-      expect(clearAnalyticsCookies).not.toHaveBeenCalled();
+      expect(clearCookies).not.toHaveBeenCalledWith(ANALYTICS_COOKIE_PATTERN);
+      expect(clearCookies).toHaveBeenCalledWith(AD_COOKIE_PATTERN);
     });
   });
 
@@ -103,7 +105,25 @@ describe("useAnalyticsLoader()", () => {
         analytics: false,
         ads: true,
       });
-      expect(clearAnalyticsCookies).toHaveBeenCalledOnce();
+      expect(clearCookies).toHaveBeenCalledWith(ANALYTICS_COOKIE_PATTERN);
+      expect(clearCookies).not.toHaveBeenCalledWith(AD_COOKIE_PATTERN);
+      expect(stopAnalytics).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("when the person takes back Ads by Google and keeps Google Analytics 4", () => {
+    it("updates the consent and removes the cookies of the advertising", () => {
+      const loader = renderLoader("GTM-TEST1", ["ga4", "adsbygoogle"]);
+
+      vi.mocked(clearCookies).mockClear();
+      loader.change(["ga4"]);
+
+      expect(startAnalytics).toHaveBeenLastCalledWith("GTM-TEST1", {
+        analytics: true,
+        ads: false,
+      });
+      expect(clearCookies).toHaveBeenCalledWith(AD_COOKIE_PATTERN);
+      expect(clearCookies).not.toHaveBeenCalledWith(ANALYTICS_COOKIE_PATTERN);
       expect(stopAnalytics).not.toHaveBeenCalled();
     });
   });
