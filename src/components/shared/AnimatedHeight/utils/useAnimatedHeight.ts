@@ -8,6 +8,7 @@ import {
 } from "../AnimatedHeight.constants";
 import type { AnimatedHeightRefs } from "../AnimatedHeight.types";
 import { isHeightAnimated } from "./isHeightAnimated";
+import { isShown } from "./isShown";
 
 // Moves the height of a box to the height of its content whenever the
 // content's height changes. The content is watched with a ResizeObserver, so
@@ -21,7 +22,8 @@ import { isHeightAnimated } from "./isHeightAnimated";
 // whenever a browser first applies an animation that was started while it
 // was laying the page out.
 //
-// Nothing moves under reduced motion, for the first height that is seen, or
+// Nothing moves under reduced motion, for the first height that is seen -
+// also the first one after the box was hidden (a tab panel shown again) - or
 // for a change of less than a pixel. A movement that something inside is
 // already animating is followed as it is (see `HEIGHT_PROPERTIES`). Where the
 // browser has no ResizeObserver the box simply has the height of its content.
@@ -50,6 +52,15 @@ export const useAnimatedHeight = (durationMs: number): AnimatedHeightRefs => {
     };
 
     const observer = new ResizeObserver(([entry]) => {
+      // A box in a hidden panel has no height to move from: when the panel
+      // is shown again, its height is a first height again, not a change.
+      if (!isShown(box)) {
+        height = undefined;
+        stop();
+
+        return;
+      }
+
       const previous = height;
       const next = entry.contentRect.height;
 

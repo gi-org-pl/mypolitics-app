@@ -302,20 +302,23 @@ test.describe("Feature: Results", () => {
     });
   });
 
-  test("Scenario: A user switches between the tabs of the result, and the bars stay where they are", async ({
+  test("Scenario: A user switches between the tabs of the result, and the bars and cards stay as they are", async ({
     page,
   }) => {
-    // What moves on the bars of the page right now: their fills, and every
-    // mark that is drawn on them.
-    const countMovingBars = () =>
-      page.evaluate(
-        () =>
-          [
-            ...document.querySelectorAll(
-              '[data-testid^="universal-axis-fill"], [data-testid^="universal-axis-comparison"], [data-testid="universal-axis-marker"]',
+    // What moves in the shown tab right now, besides the fade of the panel
+    // itself: the height of a card, a bar, a mark.
+    const countMovingInPanel = () =>
+      page.evaluate(() => {
+        const panel = document.querySelector('[role="tabpanel"]:not([hidden])');
+
+        return (panel?.getAnimations({ subtree: true }) ?? []).filter(
+          (animation) =>
+            !(
+              animation instanceof CSSTransition &&
+              animation.transitionProperty === "opacity"
             ),
-          ].filter((element) => element.getAnimations().length > 0).length,
-      );
+        ).length;
+      });
 
     await test.step("Given a user reads their result", async () => {
       await mockResultsApi(page);
@@ -329,8 +332,8 @@ test.describe("Feature: Results", () => {
       await expectResult(page);
     });
 
-    await test.step("Then no bar moves: each is drawn at its value at once", async () => {
-      expect(await countMovingBars()).toBe(0);
+    await test.step("Then no bar and no card moves: each is drawn at its value and its height at once", async () => {
+      expect(await countMovingInPanel()).toBe(0);
     });
   });
 
