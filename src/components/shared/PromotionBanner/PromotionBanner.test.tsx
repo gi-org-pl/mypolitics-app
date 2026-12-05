@@ -70,22 +70,49 @@ describe("<PromotionBanner />", () => {
       expect(link).toHaveAttribute("rel", "noopener noreferrer");
     });
 
-    it("renders the picture for a narrow, a medium and a wide screen", () => {
-      render(<PromotionBanner promotions={[activePromotion]} />);
+    it("renders one picture, with a file for a narrow, a medium and a wide screen", () => {
+      const { container } = render(
+        <PromotionBanner promotions={[activePromotion]} />,
+      );
 
       expect(getImageAddresses(activePromotion.name)).toEqual([
         activePromotion.imageUrl.mobile,
-        activePromotion.imageUrl.tablet,
-        activePromotion.imageUrl.desktop,
+      ]);
+      expect(
+        [...container.querySelectorAll("source")].map((source) => [
+          source.getAttribute("media"),
+          source.getAttribute("srcset"),
+        ]),
+      ).toEqual([
+        ["(min-width: 64rem)", activePromotion.imageUrl.desktop],
+        ["(min-width: 48rem)", activePromotion.imageUrl.tablet],
       ]);
     });
 
-    it("loads the pictures lazily, so only the displayed one is downloaded", () => {
+    it("loads the picture at once and first, as the first thing of the page", () => {
       render(<PromotionBanner promotions={[activePromotion]} />);
 
-      for (const image of screen.getAllByRole("img")) {
-        expect(image).toHaveAttribute("loading", "lazy");
-      }
+      const image = screen.getByRole("img", { name: activePromotion.name });
+
+      expect(image).not.toHaveAttribute("loading", "lazy");
+      expect(image).toHaveAttribute("fetchpriority", "high");
+    });
+
+    it("gives every file its size, so the page keeps its place for it", () => {
+      const { container } = render(
+        <PromotionBanner promotions={[activePromotion]} />,
+      );
+
+      expect(
+        [...container.querySelectorAll("source, img")].map((element) => [
+          element.getAttribute("width"),
+          element.getAttribute("height"),
+        ]),
+      ).toEqual([
+        ["2400", "300"],
+        ["1536", "256"],
+        ["768", "256"],
+      ]);
     });
   });
 

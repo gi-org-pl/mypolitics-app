@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
 
-import quizBannerBackground from "@/assets/images/home/quiz-banner-bg.png";
+import quizBannerBackground from "@/assets/images/home/quiz-banner-bg.webp";
 import quizBannerContent from "@/assets/images/home/quiz-banner-content.png";
 
 import {
