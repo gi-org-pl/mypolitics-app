@@ -8,6 +8,12 @@ import XStrong from "../../../assets/icons/x-strong.svg";
 
 export const CLICK_ANIMATION_MS = 300;
 
+// How the icon and the title fade into the disabled look and back: over the
+// same 300 ms as the press acknowledgement, and at once under reduced motion.
+// The fade covers the opacity of both and the grey of the icon (a filter).
+export const DISABLED_FADE_CLASS_NAME =
+  "transition-[opacity,filter] duration-300 ease-in-out motion-reduce:transition-none";
+
 export const ANSWER_TYPE_CONFIG = {
   "strongly-agree": {
     bgClass: "bg-background",

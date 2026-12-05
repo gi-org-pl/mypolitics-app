@@ -946,6 +946,59 @@ test.describe("Feature: Questionnaire", () => {
     });
   });
 
+  test("Scenario: A taker points at the answers and presses them quickly", async ({
+    page,
+  }) => {
+    const categories = getCategoryGroup(page);
+    const economy = () =>
+      categories.getByRole("button", { name: "Gospodarka", exact: true });
+    const ecology = () =>
+      categories.getByRole("button", { name: "Ekologia", exact: true });
+    const cursorOf = (locator: Locator) =>
+      locator.evaluate((element) => getComputedStyle(element).cursor);
+
+    await test.step("Given a user opened the quiz", async () => {
+      await openQuiz(page);
+    });
+
+    await test.step("Then every category shows the pointer cursor", async () => {
+      expect(await cursorOf(economy())).toBe("pointer");
+      expect(await cursorOf(ecology())).toBe("pointer");
+    });
+
+    await test.step("When they choose a category", async () => {
+      await economy().click();
+    });
+
+    await test.step("Then the category they did not choose is disabled, with the default cursor", async () => {
+      await expect(economy()).toHaveAttribute("aria-pressed", "true");
+      await expect(ecology()).toBeDisabled();
+      expect(await cursorOf(ecology())).toBe("default");
+    });
+
+    await test.step("When they go on to the first question and press an answer three times in a row", async () => {
+      await getButton(page, "Idziemy dalej").click();
+      await expectQuestion(page, FIRST_QUESTION);
+
+      const box = await getAnswers(page, FIRST_QUESTION)
+        .getByRole("button", { name: "Częściowo za", exact: true })
+        .boundingBox();
+
+      if (!box) throw new Error("The answer is not on screen");
+
+      await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2, {
+        clickCount: 3,
+        delay: 20,
+      });
+    });
+
+    await test.step("Then none of the text on the page is selected", async () => {
+      expect(await page.evaluate(() => getSelection()?.toString() ?? "")).toBe(
+        "",
+      );
+    });
+  });
+
   test("Scenario: A taker on a 360 px phone reads the category of the question", async ({
     page,
   }) => {

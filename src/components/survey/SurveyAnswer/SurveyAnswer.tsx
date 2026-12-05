@@ -3,6 +3,7 @@ import { twMerge } from "tailwind-merge";
 import {
   ANSWER_TYPE_CONFIG,
   CLICK_ANIMATION_MS,
+  DISABLED_FADE_CLASS_NAME,
 } from "./SurveyAnswer.constants";
 import type { SurveyAnswerProps } from "./SurveyAnswer.types";
 import { useClickAnimation } from "./utils/useClickAnimation";
@@ -54,14 +55,13 @@ export function SurveyAnswer({
       onClick={handleClick}
       style={style}
       className={twMerge(
-        "relative flex min-h-14 w-full items-center gap-3 overflow-hidden rounded-3xl border p-[15px] text-left transition-colors hover:bg-gi-ash",
+        "relative flex min-h-14 w-full cursor-pointer items-center gap-3 overflow-hidden rounded-3xl border p-[15px] text-left transition-colors select-none enabled:hover:bg-gi-ash disabled:cursor-default",
         "font-roboto text-base font-bold",
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gi-primary",
         bgClass,
         textClass,
         isSelected ? "border-gi-dark-gray" : "border-gi-dark-ash",
-        (isDisabled || animationPhase) &&
-          "pointer-events-none cursor-not-allowed",
+        animationPhase && "pointer-events-none",
       )}
     >
       {rippleColor && (
@@ -93,12 +93,15 @@ export function SurveyAnswer({
         <img
           src={iconName}
           alt=""
-          className={twMerge("h-6 w-6", isDisabled && "opacity-50 saturate-0")}
+          className={twMerge(
+            `h-6 w-6 ${DISABLED_FADE_CLASS_NAME}`,
+            isDisabled && "opacity-50 saturate-0",
+          )}
         />
       </span>
       <span
         className={twMerge(
-          "relative z-10 min-w-0 grow wrap-break-word leading-[19px]",
+          `relative z-10 min-w-0 grow wrap-break-word leading-[19px] ${DISABLED_FADE_CLASS_NAME}`,
           isDisabled && "opacity-50",
         )}
       >
