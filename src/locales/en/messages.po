@@ -46,6 +46,17 @@ msgstr "“{start}” and “{end}”: the higher score is on the “{leading}�
 msgid "{0, plural, one {i # osoba} few {i # osoby} many {i # osób} other {i # osoby}}"
 msgstr "{0, plural, one {and # person} other {and # people}}"
 
+#. placeholder {0}: labelOf(active)
+#. placeholder {1}: labelOf(over)
+#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:23
+msgid "{0} nad: {1}."
+msgstr "{0} over: {1}."
+
+#. placeholder {0}: labelOf(active)
+#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:24
+msgid "{0} poza miejscem upuszczenia."
+msgstr "{0} is outside a drop place."
+
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/AgreementSplit/SplitCount/SplitCount.tsx:38
 msgid "{count, plural, one {# bez odpowiedzi} other {# bez odpowiedzi}}"
 msgstr "{count, plural, one {# without an answer} other {# without an answer}}"
@@ -283,6 +294,10 @@ msgctxt "checkpoint-new-trait"
 msgid "A to niespodzianka!"
 msgstr "Now that is a surprise!"
 
+#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:17
+msgid "Aby podnieść, naciśnij spację albo Enter. Strzałki przesuwają, spacja albo Enter upuszcza, Escape anuluje."
+msgstr "To pick up, press Space or Enter. The arrows move, Space or Enter drops, Escape cancels."
+
 #: src/components/account/SignInPanel/SignInPanel.tsx:51
 msgid "Adres {email} należy do konta założonego przez {ownerName}. Zaloguj się przez {ownerName}, a {addedName} dodamy jako drugi sposób logowania."
 msgstr "The address {email} belongs to an account created with {ownerName}. Sign in with {ownerName} and we will add {addedName} as a second way to sign in."
@@ -307,11 +322,20 @@ msgstr "or drag it here"
 msgid "Algorytm jest jawny"
 msgstr "The algorithm is open"
 
+#. placeholder {0}: labelOf(active)
+#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:30
+msgid "Anulowano przeciąganie: {0}."
+msgstr "Dragging cancelled: {0}."
+
 #: src/components/account/AccountSetupForm/AccountSetupForm.tsx:132
 #: src/components/editor/ConfirmDeleteModal/ConfirmDeleteModal.tsx:48
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/FriendEntry/FriendEntry.tsx:43
 msgid "Anuluj"
 msgstr "Cancel"
+
+#: src/components/survey/SurveyShortcutKey/SurveyShortcutKey.tsx:33
+msgid "Backspace"
+msgstr "Backspace"
 
 #: src/constants/checkpoint.ts:439
 msgctxt "checkpoint-axis-puzzle-hit"
@@ -367,7 +391,7 @@ msgstr "The trait “{trait}” is yours from now on. Good or bad? That is for y
 msgid "Cechy: zdobyte świecą w swoim kolorze, pozostałe zostają szare."
 msgstr "Traits: the earned ones light up in their colour, the others stay grey."
 
-#: src/components/survey/SurveyCheckpoint/SurveyCheckpoint.tsx:69
+#: src/components/survey/SurveyCheckpoint/SurveyCheckpoint.tsx:70
 msgid "Checkpoint"
 msgstr "Checkpoint"
 
@@ -414,7 +438,7 @@ msgstr "Are you sure you want to start the quiz over? Your answers will not be s
 msgid "Czytamy programy partii"
 msgstr "Reading the party programmes"
 
-#: src/components/survey/SurveyCheckpoint/SurveyCheckpoint.tsx:109
+#: src/components/survey/SurveyCheckpoint/SurveyCheckpoint.tsx:111
 msgid "Dalej"
 msgstr "Continue"
 
@@ -1108,6 +1132,11 @@ msgstr "In force from"
 msgid "Obradujemy przy okrągłym stole"
 msgstr "Deliberating at the round table"
 
+#. placeholder {0}: labelOf(active)
+#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:28
+msgid "Odłożono: {0}."
+msgstr "Put back: {0}."
+
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonInsights/InsightCard/InsightQuestionRow/InsightQuestionRow.tsx:20
 msgid "Odpowiedzi"
 msgstr "Answers"
@@ -1256,6 +1285,11 @@ msgstr "Against the current"
 msgid "Podgląd wyników quizu myPolitics"
 msgstr "Preview of the myPolitics quiz results"
 
+#. placeholder {0}: labelOf(active)
+#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:20
+msgid "Podniesiono: {0}."
+msgstr "Picked up: {0}."
+
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts:28
 msgid "Podstawowe"
 msgstr "Primary"
@@ -1326,11 +1360,11 @@ msgstr "Poland in the 1990s"
 
 #: src/components/survey/SurveyEmailCapture/SurveyEmailCapture.tsx:65
 #: src/components/survey/SurveyPhaseActions/SurveyPhaseActions.tsx:48
-#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireQuestions/SurveyQuestionnaireAnswers/SurveyQuestionnaireAnswers.tsx:53
+#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireQuestions/SurveyQuestionnaireAnswers/SurveyQuestionnaireAnswers.tsx:55
 msgid "Pomiń"
 msgstr "Skip"
 
-#: src/components/survey/SurveyControls/SurveyControls.tsx:38
+#: src/components/survey/SurveyControls/SurveyControls.tsx:40
 msgid "Poprzednie pytanie"
 msgstr "Previous question"
 
@@ -1427,6 +1461,11 @@ msgstr "Well, well"
 #: src/components/shared/Footer/FooterLegal/FooterLegal.constants.ts:7
 msgid "Prywatność"
 msgstr "Privacy"
+
+#: src/components/editor/EditorSortableList/SortableItem/SortableItem.tsx:38
+#: src/utils/editor-dnd/useDragSource.ts:21
+msgid "Przeciągnij: {label}"
+msgstr "Drag: {label}"
 
 #: src/components/survey/SurveyCheckpointStats/utils/useStatsSliceNames.ts:11
 msgid "Przeciw"
@@ -1592,6 +1631,10 @@ msgstr "Listening to interviews on TV"
 #: src/components/shared/Header/HeaderNav/HeaderNav.constants.ts:22
 msgid "Sondaże"
 msgstr "Polls"
+
+#: src/components/survey/SurveyShortcutKey/SurveyShortcutKey.tsx:32
+msgid "Spacja"
+msgstr "Space"
 
 #: src/components/legal/LegalDocument/LegalDocumentToc/LegalDocumentToc.tsx:25
 #: src/components/legal/LegalDocument/LegalDocumentToc/LegalDocumentToc.tsx:35
@@ -1948,6 +1991,12 @@ msgstr "Hide axes"
 msgid "Ukryta postać jest blisko Ciebie"
 msgstr "A hidden character is close to you"
 
+#. placeholder {0}: labelOf(active)
+#. placeholder {1}: labelOf(over)
+#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:27
+msgid "Upuszczono {0} na: {1}."
+msgstr "Dropped {0} on: {1}."
+
 #: src/components/editor/ConfirmDeleteModal/ConfirmDeleteModal.tsx:56
 msgid "Usuń"
 msgstr "Delete"
@@ -2151,7 +2200,7 @@ msgstr "Elections 2023"
 msgid "Wykształcenie"
 msgstr "Education"
 
-#: src/components/survey/SurveyCheckpoint/SurveyCheckpoint.tsx:121
+#: src/components/survey/SurveyCheckpoint/SurveyCheckpoint.tsx:123
 msgid "Wyłącz checkpointy"
 msgstr "Turn off checkpoints"
 
@@ -2206,7 +2255,7 @@ msgstr "With an orientation"
 msgid "Za"
 msgstr "For"
 
-#: src/components/survey/SurveyControls/SurveyControls.tsx:59
+#: src/components/survey/SurveyControls/SurveyControls.tsx:63
 msgid "Zacznij od nowa"
 msgstr "Start over"
 
