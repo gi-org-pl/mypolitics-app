@@ -98,6 +98,13 @@ const expectResult = async (page: Page) => {
       exact: true,
     }),
   ).toBeVisible();
+
+  // The ideologies are drawn from their avatar strings, not shown with the
+  // old site's icons (#542).
+  const ideologies = getModule(page, "Ideologie");
+
+  await expect(ideologies.getByTestId("avatar-renderer").first()).toBeVisible();
+  await expect(ideologies.locator('img[src^="http"]')).toHaveCount(0);
 };
 
 test.describe("Feature: A mocked quiz of the old site", () => {
@@ -143,7 +150,7 @@ test.describe("Feature: A mocked quiz of the old site", () => {
       await getButton(page, "Pomiń").click();
     });
 
-    await test.step(`Then they land on their result, led by "${LEADER_NAME}", with the committees, the ideologies and the axis`, async () => {
+    await test.step(`Then they land on their result, led by "${LEADER_NAME}", with the committees, the ideologies drawn as avatars and the axis`, async () => {
       await expect(page).toHaveURL(RESULT_ADDRESS, {
         timeout: LEAVE_TIMEOUT_MS,
       });

@@ -159,6 +159,41 @@ describe("toMockSurveyReply", () => {
     });
   });
 
+  describe("given an orientation with an avatar string", () => {
+    const [left, ...rest] = quizBundle.survey.orientations;
+    const reply = toMockSurveyReply(
+      {
+        ...quizBundle,
+        survey: {
+          ...quizBundle.survey,
+          orientations: [{ ...left, avatar: "1;3;1:1" }, ...rest],
+        },
+      },
+      ids,
+    );
+
+    it("sends it as the API does, and null for the orientations without one", () => {
+      expect(reply.orientations.map(({ avatar }) => avatar)).toEqual([
+        "1;3;1:1",
+        null,
+        null,
+        null,
+      ]);
+    });
+
+    it("is drawn by the app in place of the orientation's image", () => {
+      const read = readSurvey(reply, [], MOCK_IDS.survey, "pl");
+
+      if (read.status !== SurveyLoadStatus.Ready) throw new Error("not read");
+
+      expect(read.survey.orientations[0].avatar).toMatchObject({
+        style: "05",
+        symbol: "rose",
+      });
+      expect(read.survey.orientations[1].avatar).toBeUndefined();
+    });
+  });
+
   describe("given a bundle with texts the survey's language does not have, and an explanation", () => {
     it("sends null for each missing text and keeps the explanations", () => {
       const [orientation] = quizBundle.survey.orientations;
