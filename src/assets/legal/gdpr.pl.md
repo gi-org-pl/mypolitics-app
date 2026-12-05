@@ -11,7 +11,7 @@ history: 1.0 | 2023-09-17 | Treść przeniesiona bez zmian z poprzedniej wersji 
 summary: data | Jakie dane przetwarzamy | Przy zakładaniu konta m.in. dane kontaktowe i dane logowania, a z ankiet opinie w formie zagregowanej i anonimowej. Poza danymi niezbędnymi to Ty decydujesz, ile danych podajesz. | jakie-dane-sa-gromadzone
 summary: purpose | Po co | Do prowadzenia kont, rozwijania serwisu, anonimowych badań i statystyk, obowiązków prawnych i celów technicznych. Komunikacja marketingowa tylko za osobną zgodą. | cele-przetwarzania-danych
 summary: time | Jak długo | Tak długo, jak to konieczne według tego dokumentu i przepisów prawa. | jakie-dane-sa-gromadzone
-summary: recipients | Kto je otrzymuje | Po założeniu konta podmioty zależne od myPolitics, a za Twoją zgodą zaufani partnerzy. Dane nie trafiają bezpośrednio do partii politycznych. | cele-przetwarzania-danych
+summary: recipients | Kto je otrzymuje | Po założeniu konta podmioty zależne od myPolitics, a za Twoją zgodą zaufani partnerzy. Co do zasady dane nie trafiają bezpośrednio do partii politycznych. | cele-przetwarzania-danych
 summary: rights | Twoje prawa | Możesz żądać dostępu do danych, ich poprawienia, usunięcia, ograniczenia przetwarzania i wnieść sprzeciw. Pytania o dane wyślij na biuro@mypolitics.pl. | prawa-uzytkownika
 ---
 
