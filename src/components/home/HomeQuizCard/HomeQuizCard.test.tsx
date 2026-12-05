@@ -1,4 +1,5 @@
 import { fireEvent, screen, within } from "@testing-library/react";
+import { createRoutesStub } from "react-router";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { QuizCard } from "@/components/quiz/QuizCard/QuizCard";
@@ -7,6 +8,7 @@ import { createMessage } from "@/utils/vitest/createMessage";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { HomeQuizCard } from "./HomeQuizCard";
+import type { HomeQuizCardProps } from "./HomeQuizCard.types";
 
 // The card renders as it is; the spy shows what it receives where the result
 // is a look that only CSS draws (the image, the highlighted card).
@@ -43,6 +45,21 @@ const IMAGE_QUIZ: HomeQuiz = {
   tags: [],
 };
 
+// A quiz the app has a page for: its card links to that page.
+const AVAILABLE_QUIZ: HomeQuiz = { ...LOGO_QUIZ, id: "mypolitics" };
+
+const QUIZ_PAGE_TEXT = "Strona quizu";
+
+// The card inside a router, with the page of the quiz behind its link.
+const renderCard = (props: HomeQuizCardProps) => {
+  const Stub = createRoutesStub([
+    { path: "/", Component: () => <HomeQuizCard {...props} /> },
+    { path: "/quizzes/:quizSlug", Component: () => <p>{QUIZ_PAGE_TEXT}</p> },
+  ]);
+
+  return renderWithI18n(<Stub initialEntries={["/"]} />);
+};
+
 const getCardProps = () => vi.mocked(QuizCard).mock.lastCall?.[0];
 
 describe("<HomeQuizCard />", () => {
@@ -52,7 +69,7 @@ describe("<HomeQuizCard />", () => {
 
   describe("when the quiz has a logo, a description and tags", () => {
     it("names the card by the quiz", () => {
-      renderWithI18n(<HomeQuizCard quiz={LOGO_QUIZ} onStart={vi.fn()} />);
+      renderCard({ quiz: LOGO_QUIZ });
 
       expect(
         screen.getByRole("heading", { name: "Wyborczy 2023" }),
@@ -63,7 +80,7 @@ describe("<HomeQuizCard />", () => {
     });
 
     it("sets the lead of the description in bold and the rest after it", () => {
-      renderWithI18n(<HomeQuizCard quiz={LOGO_QUIZ} onStart={vi.fn()} />);
+      renderCard({ quiz: LOGO_QUIZ });
 
       expect(screen.getByRole("strong")).toHaveTextContent(
         /^Poznaj najbliższych sobie polityków!$/,
@@ -78,7 +95,7 @@ describe("<HomeQuizCard />", () => {
     });
 
     it("renders one chip per tag, in the given order", () => {
-      renderWithI18n(<HomeQuizCard quiz={LOGO_QUIZ} onStart={vi.fn()} />);
+      renderCard({ quiz: LOGO_QUIZ });
 
       expect(
         within(screen.getByRole("list"))
@@ -88,7 +105,7 @@ describe("<HomeQuizCard />", () => {
     });
 
     it("passes no image and no badge to the card", () => {
-      renderWithI18n(<HomeQuizCard quiz={LOGO_QUIZ} onStart={vi.fn()} />);
+      renderCard({ quiz: LOGO_QUIZ });
 
       expect(getCardProps()).toMatchObject({
         backgroundUrl: undefined,
@@ -99,7 +116,7 @@ describe("<HomeQuizCard />", () => {
 
   describe("when the quiz has an image and a badge, and no description", () => {
     it("renders the title and the badge", () => {
-      renderWithI18n(<HomeQuizCard quiz={IMAGE_QUIZ} onStart={vi.fn()} />);
+      renderCard({ quiz: IMAGE_QUIZ });
 
       expect(
         screen.getByRole("heading", { name: "Polskie Lata 90." }),
@@ -110,7 +127,7 @@ describe("<HomeQuizCard />", () => {
     });
 
     it("passes the image to the card, and no description", () => {
-      renderWithI18n(<HomeQuizCard quiz={IMAGE_QUIZ} onStart={vi.fn()} />);
+      renderCard({ quiz: IMAGE_QUIZ });
 
       expect(getCardProps()).toMatchObject({
         backgroundUrl: BACKGROUND_URL,
@@ -121,20 +138,20 @@ describe("<HomeQuizCard />", () => {
   });
 
   describe("when the card is not featured", () => {
-    it("renders an ordinary card with the play button as an icon", () => {
-      renderWithI18n(<HomeQuizCard quiz={LOGO_QUIZ} onStart={vi.fn()} />);
+    it("renders an ordinary card with the play link as an icon", () => {
+      renderCard({ quiz: AVAILABLE_QUIZ });
 
       expect(getCardProps()).toMatchObject({
         isHighlighted: false,
         isShowStartText: false,
       });
       expect(
-        screen.getByRole("button", { name: PLAY_NAME }),
+        screen.getByRole("link", { name: PLAY_NAME }),
       ).not.toHaveTextContent("Rozpocznij");
     });
 
     it("keeps the image of the quiz at every width", () => {
-      renderWithI18n(<HomeQuizCard quiz={IMAGE_QUIZ} onStart={vi.fn()} />);
+      renderCard({ quiz: IMAGE_QUIZ });
 
       expect(getCardProps()).toMatchObject({
         backgroundUrl: BACKGROUND_URL,
@@ -144,24 +161,20 @@ describe("<HomeQuizCard />", () => {
   });
 
   describe("when the card is featured", () => {
-    it("renders a highlighted card whose play button has the start label", () => {
-      renderWithI18n(
-        <HomeQuizCard quiz={LOGO_QUIZ} isFeatured onStart={vi.fn()} />,
-      );
+    it("renders a highlighted card whose play link has the start label", () => {
+      renderCard({ quiz: AVAILABLE_QUIZ, isFeatured: true });
 
       expect(getCardProps()).toMatchObject({
         isHighlighted: true,
         isShowStartText: true,
       });
-      expect(screen.getByRole("button", { name: PLAY_NAME })).toHaveTextContent(
+      expect(screen.getByRole("link", { name: PLAY_NAME })).toHaveTextContent(
         "Rozpocznij",
       );
     });
 
     it("shows the image of the quiz on a narrow screen only", () => {
-      renderWithI18n(
-        <HomeQuizCard quiz={IMAGE_QUIZ} isFeatured onStart={vi.fn()} />,
-      );
+      renderCard({ quiz: IMAGE_QUIZ, isFeatured: true });
 
       expect(getCardProps()).toMatchObject({
         backgroundUrl: BACKGROUND_URL,
@@ -170,14 +183,34 @@ describe("<HomeQuizCard />", () => {
     });
   });
 
-  describe("when the play button is pressed", () => {
-    it("calls onStart once", () => {
-      const onStart = vi.fn();
-      renderWithI18n(<HomeQuizCard quiz={LOGO_QUIZ} onStart={onStart} />);
+  describe("given a quiz the app has a page for", () => {
+    it("links the play control to the page of the quiz", () => {
+      renderCard({ quiz: AVAILABLE_QUIZ });
 
-      fireEvent.click(screen.getByRole("button", { name: PLAY_NAME }));
+      expect(screen.getByRole("link", { name: PLAY_NAME })).toHaveAttribute(
+        "href",
+        "/quizzes/mypolitics",
+      );
+      expect(screen.queryByRole("button", { name: PLAY_NAME })).toBeNull();
+    });
 
-      expect(onStart).toHaveBeenCalledTimes(1);
+    it("opens the page of the quiz inside the app when the link is followed", async () => {
+      renderCard({ quiz: AVAILABLE_QUIZ });
+
+      fireEvent.click(screen.getByRole("link", { name: PLAY_NAME }));
+
+      expect(await screen.findByText(QUIZ_PAGE_TEXT)).toBeInTheDocument();
+    });
+  });
+
+  describe("given a quiz the app has no page for yet", () => {
+    it("still links its card to the address of the quiz", () => {
+      renderCard({ quiz: LOGO_QUIZ });
+
+      expect(screen.getByRole("link", { name: PLAY_NAME })).toHaveAttribute(
+        "href",
+        "/quizzes/wyborczy-2023",
+      );
     });
   });
 });

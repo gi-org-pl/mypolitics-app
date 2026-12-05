@@ -17,7 +17,7 @@ interface DebugMode {
 // sees at once.
 //
 // The mode is off on the first render and read after mount: a page written to
-// HTML at build time (the legal documents) is rendered first without the
+// HTML at build time (`PRERENDER_PATHS`) is rendered first without the
 // address's parameters or the tab's storage, and the first render in the
 // browser has to match it.
 export const useDebugMode = (): DebugMode => {

@@ -142,17 +142,38 @@ describe("<ModuleDrawing />", () => {
     });
   });
 
+  describe("given a module of any type", () => {
+    it("offers the info action, whether the author wrote a description or not", () => {
+      for (const module of resolvedModules) {
+        const { unmount } = renderModule({ ...module, description: undefined });
+
+        expect(
+          screen.getByRole("button", { name: /^Informacje/ }),
+        ).toBeEnabled();
+
+        unmount();
+      }
+    });
+  });
+
   describe("given a record with no description, or a blank one", () => {
     it.each([
       ["none", undefined],
       ["only spaces", "   "],
-    ])("shows no info action and no dialog: %s", (_, description) => {
+    ])("opens a dialog that explains the module type: %s", (_, description) => {
       renderModule({ ...findModule("horizontal_bar"), description });
 
-      expect(
-        screen.queryByRole("button", { name: /^Informacje/ }),
-      ).not.toBeInTheDocument();
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+
+      fireEvent.click(
+        screen.getByRole("button", { name: "Informacje: Partie" }),
+      );
+
+      expect(
+        within(screen.getByRole("dialog", { name: "Partie" })).getByText(
+          /^Lista możliwych wyników quizu od najlepiej do najsłabiej dopasowanego\./,
+        ),
+      ).toBeVisible();
     });
   });
 

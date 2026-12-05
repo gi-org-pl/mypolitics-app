@@ -4,7 +4,10 @@ import type { GlossaryEntry, GlossaryEntryId } from "@/types/glossary";
 import type { ResultModuleType } from "@/types/results";
 
 // The glossary of the whole app, in the order it is listed: the words of
-// making a quiz, then the result module types.
+// making a quiz, then the result module types. The text of a module type is
+// also what its info dialog on the results says (#546): what the module
+// computes and how to read it, in words that fit a quiz on any topic, so
+// nothing in it is about one quiz or one subject.
 export const GLOSSARY_ENTRIES: readonly GlossaryEntry[] = [
   {
     id: "orientation",
@@ -64,7 +67,7 @@ export const GLOSSARY_ENTRIES: readonly GlossaryEntry[] = [
     id: "compass",
     group: "results",
     term: msg`Kompas`,
-    text: msg`Mapa z dwóch osi: poziomej i pionowej. Uczestnik widzi swój punkt na mapie.`,
+    text: msg`Mapa z dwóch osi: poziomej i pionowej. Na każdej osi procent jednej strony odejmuje się od procentu drugiej i to wyznacza położenie punktu. Im dalej od środka leży punkt, tym wyraźniej wynik skłania się ku stronom osi, a ćwiartka mówi, ku którym.`,
   },
   {
     id: "result-module",
@@ -82,43 +85,43 @@ export const GLOSSARY_ENTRIES: readonly GlossaryEntry[] = [
     id: "module-header",
     group: "results",
     term: msg`Nagłówek`,
-    text: msg`Pierwszy moduł wyników: orientacja, do której uczestnikowi najbliżej, z jej awatarem i opisem.`,
+    text: msg`Pokazuje możliwy wynik quizu z najwyższym procentem dopasowania, z jego obrazkiem i opisem. Procent to punkty zdobyte w odpowiedziach podzielone przez najwięcej punktów, jakie ten wynik mógł zdobyć w quizie. Poniżej 50% nagłówek nie mówi o dopasowaniu, chyba że autor quizu zdecydował inaczej.`,
   },
   {
     id: "module-ranking",
     group: "results",
     term: msg`Ranking`,
-    text: msg`Orientacje od najbliższej do najdalszej, każda z wynikiem w procentach.`,
+    text: msg`Lista możliwych wyników quizu od najlepiej do najsłabiej dopasowanego. Przy każdym jest procent: punkty zdobyte w odpowiedziach podzielone przez najwięcej punktów, jakie ten wynik mógł zdobyć w quizie. Gdy lista jest podzielona na kategorie pytań, procenty w każdej liczą się tylko z jej pytań.`,
   },
   {
     id: "module-single-axis",
     group: "results",
     term: msg`Pojedyncza oś`,
-    text: msg`Wynik jednej orientacji na skali od 0 do 100%.`,
+    text: msg`Pasek od 0 do 100% dla jednego możliwego wyniku quizu. Jego długość to punkty zdobyte w odpowiedziach podzielone przez najwięcej punktów, jakie ten wynik mógł zdobyć. Pionowa kreska, jeśli jest, to punkt odniesienia wybrany przez autora quizu.`,
   },
   {
     id: "module-two-sided-axis",
     group: "results",
     term: msg`Oś dwustronna`,
-    text: msg`Jedna oś z dwoma przeciwnymi stronami. Znacznik pokazuje, do której strony uczestnikowi bliżej.`,
+    text: msg`Oś z dwiema przeciwnymi stronami. Każda strona ma swój procent: punkty zdobyte w odpowiedziach podzielone przez najwięcej punktów, jakie ta strona mogła zdobyć. Wynik jest bliżej tej strony, która ma wyższy procent.`,
   },
   {
     id: "module-axis-set",
     group: "results",
     term: msg`Zestaw osi`,
-    text: msg`Kilka osi jedna pod drugą, każda ze znacznikiem wyniku uczestnika.`,
+    text: msg`Kilka osi z dwiema przeciwnymi stronami, jedna pod drugą, czasem pogrupowanych według kategorii pytań. Każdą czyta się tak samo: każda strona ma swój procent, a wynik jest bliżej strony z wyższym procentem.`,
   },
   {
     id: "module-archetype",
     group: "results",
     term: msg`Archetyp`,
-    text: msg`Orientacja najbliższa uczestnikowi, pokazana jako postać z opisem.`,
+    text: msg`Możliwy wynik quizu z najwyższym procentem dopasowania, pokazany jako postać z opisem. Od 80% to dopasowanie, od 50% dopasowanie częściowe. Pozostałe wyniki z ich procentami można rozwinąć w rankingu.`,
   },
   {
     id: "module-traits",
     group: "results",
     term: msg`Cechy`,
-    text: msg`Cechy orientacji, do których uczestnikowi najbliżej, wypisane jako krótkie hasła.`,
+    text: msg`Cechy, które można zdobyć w quizie. Cechę zdobywa się, gdy każde pytanie, które jej dotyczy, ma odpowiedź dającą jej najwięcej punktów. Pominięte pytanie odbiera cechę.`,
   },
 ];
 
