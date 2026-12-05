@@ -45,7 +45,7 @@ describe("getLegalDocument()", () => {
     });
 
     it("has the same words, in the same order, as the text of the legacy CMS, with the owner's edits", () => {
-      const edited = OWNER_TEXT_EDITS.reduce(
+      const edited = OWNER_TEXT_EDITS.reduce<string>(
         (html, [from, to]) => html.replaceAll(from, to),
         LEGACY_DOCUMENT_HTML[kind],
       );
