@@ -106,7 +106,9 @@ export const HEADER_MODULE_TYPE = "header" satisfies ResultModuleType;
 // the first and its key in the second, and nothing else about a record
 // changes: not its type, not the way it is read from the API. No other place
 // names a key: the app reads one through `getModuleValues`, and a quiz editor
-// builds its form from these two tables.
+// builds its form from these two tables. The kind of a key also says where a
+// record keeps it: a text the author writes in each language among its
+// `copies`, every other kind in its `config`, as the API does.
 
 // What starts the key of a text a module shows in a place of its own, and of
 // a colour it paints one in.
