@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import blueLogo from "@/assets/icons/mypolitics-primary-blue-on-light.svg?raw";
 
 import { HeaderLogo } from "./HeaderLogo";
-import { LOGO_ANIMATION_MS } from "./HeaderLogo.constants";
+import { LOGO_ANIMATION_MS, LOGO_BEATS } from "./HeaderLogo.constants";
 
 const FRAME_MS = 16;
 const SIGN_PIECES = 6;
@@ -117,6 +117,27 @@ describe("<HeaderLogo />", () => {
         BRAND_DRAWING.paths.slice(0, SIGN_PIECES),
       );
       expect(paths[SIGN_PIECES]).toEqual(BRAND_DRAWING.paths[SIGN_PIECES]);
+    });
+
+    it("fades the colours of the sign through blends of palette tokens", () => {
+      const svg = renderLogo("home");
+      const [firstBeat] = LOGO_BEATS;
+
+      advance(FRAME_MS);
+      advance(firstBeat.startMs + firstBeat.durationMs / 2);
+
+      const [topPiece] = svg.querySelectorAll("path");
+      const fill = topPiece.style.getPropertyValue("fill");
+      const tokens = [...fill.matchAll(/var\((--color-[\w-]+)\)/g)].map(
+        ([, token]) => token,
+      );
+
+      expect(fill).toMatch(/^color-mix\(in oklab, /);
+      expect(tokens).toHaveLength(2);
+
+      for (const token of tokens) {
+        expect(styles).toContain(`${token}:`);
+      }
     });
 
     it("ends exactly on mypolitics-primary-blue-on-light.svg", () => {
