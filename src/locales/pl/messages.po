@@ -45,6 +45,10 @@ msgstr "„{start}” i „{end}”: wyższy wynik po stronie „{leading}”"
 msgid "{count, plural, one {Wybierz # najważniejszy dla Ciebie temat.} few {Wybierz # najważniejsze dla Ciebie tematy.} many {Wybierz # najważniejszych dla Ciebie tematów.} other {Wybierz # najważniejszych dla Ciebie tematów.}}"
 msgstr "{count, plural, one {Wybierz # najważniejszy dla Ciebie temat.} few {Wybierz # najważniejsze dla Ciebie tematy.} many {Wybierz # najważniejszych dla Ciebie tematów.} other {Wybierz # najważniejszych dla Ciebie tematów.}}"
 
+#: src/components/quiz/QuizLandingBand/utils/useQuizFacts.ts:50
+msgid "{count}+ rozwiązań"
+msgstr "{count}+ rozwiązań"
+
 #: src/components/results/ResultsHeader/ResultsHeaderLinkButton/ResultsHeaderLinkButton.tsx:26
 msgid "{label} (otwiera się w nowej karcie)"
 msgstr "{label} (otwiera się w nowej karcie)"
@@ -81,6 +85,10 @@ msgstr "{percent}%"
 msgctxt "checkpoint-position-puzzle-hit"
 msgid "{position} jest do Ciebie bardzo blisko na tym etapie quizu."
 msgstr "{position} jest do Ciebie bardzo blisko na tym etapie quizu."
+
+#: src/components/quiz/QuizLandingBand/utils/useQuizFacts.ts:27
+msgid "{questionCount, plural, one {# pytanie} few {# pytania} many {# pytań} other {# pytania}}"
+msgstr "{questionCount, plural, one {# pytanie} few {# pytania} many {# pytań} other {# pytania}}"
 
 #: src/components/results/DoubleAxisChart/utils/useDoubleAxisTitle.ts:48
 #: src/components/results/MultiAxisChart/utils/useGroupName.ts:15
@@ -1043,6 +1051,10 @@ msgstr "Odwiedź nasz profil na Telegramie"
 #: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts:22
 msgid "Odwiedź nasz profil na X"
 msgstr "Odwiedź nasz profil na X"
+
+#: src/components/quiz/QuizLandingBand/utils/useQuizFacts.ts:41
+msgid "ok. {time} min"
+msgstr "ok. {time} min"
 
 #: src/components/account/SignInPanel/SignInPanelError/SignInPanelError.tsx:25
 msgid "Okno {inflectedName} zostało zamknięte przed końcem logowania. Spróbuj jeszcze raz."

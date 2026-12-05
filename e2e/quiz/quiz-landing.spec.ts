@@ -23,10 +23,15 @@ test.describe("Feature: The landing page of a quiz", () => {
       await openPage(page, LANDING_PATH);
     });
 
-    await test.step("Then they see the name of the quiz and a link to its questionnaire", async () => {
+    await test.step("Then they see the name of the quiz, its facts and a link to its questionnaire", async () => {
       await expect(
         page.getByRole("heading", { level: 1, name: QUIZ_NAME }),
       ).toBeVisible();
+      // The fixture has four questions and takes a minute; its project sends
+      // no count of takers, so that chip is left out.
+      await expect(
+        page.getByRole("main").getByRole("list").first().getByRole("listitem"),
+      ).toHaveText(["4 pytania", "ok. 1 min"]);
       await expect(
         page.getByRole("link", { name: "Rozwiąż quiz" }),
       ).toHaveAttribute("href", SURVEY_PATH);
