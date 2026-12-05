@@ -44,6 +44,6 @@ export const NOINDEX_ROBOTS = "noindex, nofollow";
 export const PAGE_NOINDEX_ROBOTS = "noindex";
 
 // The robots meta tag of a page that may be indexed. It is the default of
-// search engines, but it has to be said: the root route, which every page
-// starts from, is not to be indexed.
+// search engines; every page states its tag, so that one that may not be
+// indexed is always explicit about it.
 export const INDEX_ROBOTS = "index, follow";
