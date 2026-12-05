@@ -1,15 +1,14 @@
+import type { OrientationGroup } from "@/types/orientation";
 import { containsText } from "@/utils/text/containsText";
 
-import type { PickerGroup } from "../OrientationPicker.types";
-
-// The groups to list: only the chosen kind, or all, and in each only the
+// The groups to list: only the chosen kind (none: all), and in each only the
 // orientations whose name contains the search. A group left empty is left
 // out.
-export const filterGroups = (
-  groups: readonly PickerGroup[],
+export const filterOrientationGroups = (
+  groups: readonly OrientationGroup[],
   search: string,
   groupId: string | undefined,
-): PickerGroup[] =>
+): OrientationGroup[] =>
   groups
     .filter((group) => groupId === undefined || group.id === groupId)
     .map((group) => ({

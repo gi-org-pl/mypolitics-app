@@ -1,7 +1,7 @@
-import type { PickerOrientation } from "../OrientationPicker.types";
+import type { ListedOrientation } from "@/types/orientation";
 
 export interface PickerRowProps {
-  orientation: PickerOrientation;
+  orientation: ListedOrientation;
   type: "checkbox" | "radio";
   isChecked: boolean;
   onChange: () => void;

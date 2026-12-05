@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { filterGroups } from "./filterGroups";
+import { filterOrientationGroups } from "./filterOrientationGroups";
 
 const groups = [
   {
@@ -18,18 +18,18 @@ const groups = [
   },
 ];
 
-describe("filterGroups()", () => {
+describe("filterOrientationGroups()", () => {
   describe("given no search and no kind", () => {
     it("returns every group", () => {
-      expect(filterGroups(groups, "", undefined)).toEqual(groups);
+      expect(filterOrientationGroups(groups, "", undefined)).toEqual(groups);
     });
   });
 
   describe("given a search", () => {
     it("keeps the matching orientations of every group, ignoring case", () => {
       expect(
-        filterGroups(groups, "MIASTO", undefined).map(({ orientations }) =>
-          orientations.map(({ id }) => id),
+        filterOrientationGroups(groups, "MIASTO", undefined).map(
+          ({ orientations }) => orientations.map(({ id }) => id),
         ),
       ).toEqual([["a"], ["b"]]);
     });
@@ -37,10 +37,10 @@ describe("filterGroups()", () => {
 
   describe("given a kind, or a search nothing matches", () => {
     it("keeps that kind only, and leaves empty groups out", () => {
-      expect(filterGroups(groups, "", "pole").map(({ id }) => id)).toEqual([
-        "pole",
-      ]);
-      expect(filterGroups(groups, "xyz", undefined)).toEqual([]);
+      expect(
+        filterOrientationGroups(groups, "", "pole").map(({ id }) => id),
+      ).toEqual(["pole"]);
+      expect(filterOrientationGroups(groups, "xyz", undefined)).toEqual([]);
     });
   });
 });

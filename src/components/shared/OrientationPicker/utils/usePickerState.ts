@@ -1,11 +1,11 @@
 import { useState } from "react";
 
-import type { PickerGroup } from "../OrientationPicker.types";
-import { filterGroups } from "./filterGroups";
+import type { OrientationGroup } from "@/types/orientation";
+import { filterOrientationGroups } from "@/utils/orientation/filterOrientationGroups";
 
 // The search, the kind filter and the ticked orientations of a picker.
 export const usePickerState = (
-  groups: readonly PickerGroup[],
+  groups: readonly OrientationGroup[],
   selectedIds: readonly string[],
 ) => {
   const [search, setSearch] = useState("");
@@ -24,6 +24,6 @@ export const usePickerState = (
           ? current.filter((each) => each !== id)
           : [...current, id],
       ),
-    shown: filterGroups(groups, search, groupId),
+    shown: filterOrientationGroups(groups, search, groupId),
   };
 };

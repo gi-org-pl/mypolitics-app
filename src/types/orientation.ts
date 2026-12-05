@@ -49,3 +49,18 @@ export interface PersonInput {
   imageUrl?: string;
   color?: string;
 }
+
+// An orientation as a list of the editor shows it: a pill or a row.
+export type ListedOrientation = Pick<
+  Orientation,
+  "id" | "name" | "imageUrl" | "color"
+>;
+
+// Orientations of one kind, as the caller groups them: "Organizacje" and
+// its orientations. Kinds with no orientation are left out by the caller.
+export interface OrientationGroup {
+  id: string;
+  label: string;
+  iconUrl?: string; // the kind's icon, where the list shows one
+  orientations: readonly ListedOrientation[];
+}

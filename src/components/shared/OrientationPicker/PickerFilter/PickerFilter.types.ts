@@ -1,7 +1,7 @@
-import type { PickerGroup } from "../OrientationPicker.types";
+import type { OrientationGroup } from "@/types/orientation";
 
 export interface PickerFilterProps {
-  groups: readonly PickerGroup[];
+  groups: readonly OrientationGroup[];
   groupId?: string; // none: every kind
   onChange: (groupId: string | undefined) => void;
 }
