@@ -1,5 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 
+import { FADE_IN_CLASS_NAME } from "@/constants/motion";
+
 import type { ImageDropMessageProps } from "./ImageDropMessage.types";
 
 const MEGABYTE = 1024 * 1024;
@@ -30,7 +32,7 @@ export const ImageDropMessage = ({ id, error }: ImageDropMessageProps) => {
     <span
       id={id}
       role="alert"
-      className="text-xs leading-4 font-bold text-gi-red"
+      className={`text-xs leading-4 font-bold text-gi-red ${FADE_IN_CLASS_NAME}`}
     >
       {text}
     </span>

@@ -1,0 +1,4310 @@
+{
+  "quiz": {
+    "id": "606cc9a79e9c38000636dd8e",
+    "title": {
+      "pl": "Test filozoficzny",
+      "en": null,
+      "fr": null,
+      "pt": null,
+      "ru": null,
+      "sr": null
+    },
+    "description": {
+      "pl": "Test jest polską wersją testu filozoficznego ze strony Dichotomy Tests",
+      "en": null,
+      "fr": null,
+      "pt": null,
+      "ru": null,
+      "sr": null
+    },
+    "createdAt": "2021-04-06T20:50:47.326Z",
+    "hidden": false,
+    "logoUrl": "",
+    "type": "OFFICIAL",
+    "isPublic": true,
+    "imageUrl": null,
+    "averageFinishTime": 14,
+    "projectId": null,
+    "version": null,
+    "algorithm": null,
+    "defaultLanguage": null,
+    "supportedLanguages": ["POLISH"],
+    "orientations": [
+      {
+        "id": "606cca5d9e9c38000636fb7f",
+        "description": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "IDEOLOGY",
+        "color": "#8bc34a",
+        "generalName": {
+          "pl": "Materializm",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": null,
+        "linkedOrientations": [],
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617742411127-testfil.jpg",
+        "surveyId": ""
+      },
+      {
+        "id": "606ccaea9e9c380006370a32",
+        "description": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "IDEOLOGY",
+        "color": "#e91e63",
+        "generalName": {
+          "pl": "Spirytyzm",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": null,
+        "linkedOrientations": [],
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617742563853-testfil2.jpg",
+        "surveyId": ""
+      },
+      {
+        "id": "606ccb8f9e9c380006371d6d",
+        "description": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "IDEOLOGY",
+        "color": "#9c27b0",
+        "generalName": {
+          "pl": "Egoizm",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": null,
+        "linkedOrientations": [],
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617742729365-testfil3.jpg",
+        "surveyId": ""
+      },
+      {
+        "id": "606ccc189e9c38000637312a",
+        "description": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "IDEOLOGY",
+        "color": "#ffc107",
+        "generalName": {
+          "pl": "Altruizm",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": null,
+        "linkedOrientations": [],
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617742863301-testfil4.jpg",
+        "surveyId": ""
+      },
+      {
+        "id": "606ccc7f9e9c380006374539",
+        "description": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "IDEOLOGY",
+        "color": "#ff9800",
+        "generalName": {
+          "pl": "Idealizm",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": null,
+        "linkedOrientations": [],
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617742968395-testfil5.jpg",
+        "surveyId": ""
+      },
+      {
+        "id": "606ccd1e9e9c380006376f0d",
+        "description": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "IDEOLOGY",
+        "color": "#9c27b0",
+        "generalName": {
+          "pl": "Pragmatyzm",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": null,
+        "linkedOrientations": [],
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617743129770-testfil6.jpg",
+        "surveyId": ""
+      },
+      {
+        "id": "606ccd969e9c3800063786f5",
+        "description": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "IDEOLOGY",
+        "color": "#f44336",
+        "generalName": {
+          "pl": "Hedonizm",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": null,
+        "linkedOrientations": [],
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617743243604-testfil7.jpg",
+        "surveyId": ""
+      },
+      {
+        "id": "606cd6fa9e9c38000638f0fb",
+        "description": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "IDEOLOGY",
+        "color": "#4caf50",
+        "generalName": {
+          "pl": "Ascetyzm",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": null,
+        "linkedOrientations": [],
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617745656411-testfil8.jpg",
+        "surveyId": ""
+      },
+      {
+        "id": "606cd7289e9c38000638f7df",
+        "description": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "IDEOLOGY",
+        "color": "#000000",
+        "generalName": {
+          "pl": "Nihilizm",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": null,
+        "linkedOrientations": [],
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617745702838-testfil9.jpg",
+        "surveyId": ""
+      },
+      {
+        "id": "606cd7449e9c38000638fccc",
+        "description": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "IDEOLOGY",
+        "color": "#ff5722",
+        "generalName": {
+          "pl": "Moralizm",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": null,
+        "linkedOrientations": [],
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617745711855-testfil10.jpg",
+        "surveyId": ""
+      },
+      {
+        "id": "606cd7689e9c380006390128",
+        "description": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "IDEOLOGY",
+        "color": "#3f51b5",
+        "generalName": {
+          "pl": "Racjonalizm",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": null,
+        "linkedOrientations": [],
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617745766755-testfil11.jpg",
+        "surveyId": ""
+      },
+      {
+        "id": "606cd7a59e9c380006390961",
+        "description": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "IDEOLOGY",
+        "color": "#009688",
+        "generalName": {
+          "pl": "Romantyzm",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": null,
+        "linkedOrientations": [],
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617745821529-testfil12.jpg",
+        "surveyId": ""
+      },
+      {
+        "id": "606cd7c29e9c380006390d2e",
+        "description": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "IDEOLOGY",
+        "color": "#03a9f4",
+        "generalName": {
+          "pl": "Sceptycyzm",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": null,
+        "linkedOrientations": [],
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617745854178-testfil13.jpg",
+        "surveyId": ""
+      },
+      {
+        "id": "606cd7da9e9c3800063910f6",
+        "description": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "IDEOLOGY",
+        "color": "#795548",
+        "generalName": {
+          "pl": "Absolutyzm",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": null,
+        "linkedOrientations": [],
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617745862003-testfil14.jpg",
+        "surveyId": ""
+      }
+    ],
+    "categories": [],
+    "axes": [
+      {
+        "id": "61f0591e19f2a10008161755",
+        "name": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "axis",
+        "description": null,
+        "positiveOrientations": "606cca5d9e9c38000636fb7f",
+        "negativeOrientations": "606ccaea9e9c380006370a32"
+      },
+      {
+        "id": "61f0591e19f2a10008161756",
+        "name": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "axis",
+        "description": null,
+        "positiveOrientations": "606ccb8f9e9c380006371d6d",
+        "negativeOrientations": "606ccc189e9c38000637312a"
+      },
+      {
+        "id": "61f0591e19f2a10008161757",
+        "name": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "axis",
+        "description": null,
+        "positiveOrientations": "606ccc7f9e9c380006374539",
+        "negativeOrientations": "606ccd1e9e9c380006376f0d"
+      },
+      {
+        "id": "61f0591e19f2a10008161758",
+        "name": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "axis",
+        "description": null,
+        "positiveOrientations": "606ccd969e9c3800063786f5",
+        "negativeOrientations": "606cd6fa9e9c38000638f0fb"
+      },
+      {
+        "id": "61f0591e19f2a10008161759",
+        "name": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "axis",
+        "description": null,
+        "positiveOrientations": "606cd7289e9c38000638f7df",
+        "negativeOrientations": "606cd7449e9c38000638fccc"
+      },
+      {
+        "id": "61f0591e19f2a1000816175a",
+        "name": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "axis",
+        "description": null,
+        "positiveOrientations": "606cd7689e9c380006390128",
+        "negativeOrientations": "606cd7a59e9c380006390961"
+      },
+      {
+        "id": "61f0591e19f2a1000816175b",
+        "name": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "axis",
+        "description": null,
+        "positiveOrientations": "606cd7c29e9c380006390d2e",
+        "negativeOrientations": "606cd7da9e9c3800063910f6"
+      }
+    ],
+    "authors": [
+      {
+        "id": "604d0a344e81ee00064d5bc6",
+        "email": null,
+        "name": null
+      }
+    ],
+    "questions": [
+      {
+        "id": "606cc9ad9e9c38000636dea0",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Wolałbym raczej znaleźć prawdziwą miłość niż być bogatym.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606cd8909e9c3800063929f5",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Wolałbym dostać drogi samochód niż uratować życie głodującemu dziecku.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606cd8ec9e9c380006393875",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Wolałbym otrzymać pieniądze niż prezenty.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606cd9539e9c380006394977",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Wolałbym być w związku seksualnym bez intymności niż w związku intymnym bez seksu.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606cda3f9e9c38000639684d",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Życie nie ma żadnego sensu.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606cdab09e9c3800063978d3",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Świat bez koloru jest znacznie ciemniejszy niż świat bez porządku.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606cdad19e9c380006397ce6",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Społeczeństwo zawsze będzie potrzebowało silnego autorytetu.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606cdb769e9c38000639997e",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Wierzę w jakąś formę duchowego życia pozagrobowego.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606cdbe89e9c38000639acec",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Gdybym miał wybierać to uratowałbym siebie zamiast ukochanej osoby.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606cdc429e9c38000639b8c4",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Cel zwykle uświęca środki.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606cdc939e9c38000639c41b",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Wolałbym żyć dla przyjemności niż męczyć się i mieć dzieci.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606cdcdd9e9c38000639d3a7",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Życie nie ma znaczenia i jest cierpieniem.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606cdd749e9c38000639ea7b",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Przy podejmowaniu decyzji zawsze ważniejsze jest podstawowe rozumowanie niż konsekwencje.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606cdd769e9c38000639eb30",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Nadzwyczajne roszczenia wymagają nadzwyczajnych dowodów.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606cde799e9c3800063a06b2",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Świat to coś więcej niż tylko \"materiał\".",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606cdebb9e9c3800063a0f07",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Większość ludzi jest z natury samolubna.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606cdf169e9c3800063a1624",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Powinniśmy dążyć do utopijnego społeczeństwa.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606cdf799e9c3800063a231c",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Czasami musimy cierpieć w teraźniejszości, aby mieć lepszą przyszłość.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606cdfcb9e9c3800063a2dc2",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Żadne działania nie są z natury moralne ani niemoralne.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606ce00e9e9c3800063a3a29",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Rozum jest ważniejszy niż emocje.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606ce0629e9c3800063a45a5",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Głupotą jest wierzyć twierdzeniu na którego nie ma dowodów.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606ce0d79e9c3800063a558f",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Moje samopoczucie psychiczne jest dla mnie ważniejsze od dobra materialnego.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606ce1309e9c3800063a5d01",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Bezinteresowność jest cnotą.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606ce1739e9c3800063a6271",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Nasze społeczeństwo ma fundamentalne wady i potrzebuje radykalnych reform.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606ce1bb9e9c3800063a6a5c",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Wolę przyjaźnie, które pomagają mi się rozwijać jako osoba, niż te, które są ekscytujące.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606ce2869e9c3800063a884f",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "We wszystkim, co robimy, kryje się moralność.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606ce2bc9e9c3800063a9bc1",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Bez muzyki, życie byłoby pomyłką.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606ce33f9e9c3800063aabfa",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Istnieje wszechwiedzący, wszechmocny i absolutny byt.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606ce37d9e9c3800063ab21e",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Świadomość jest nieistotna.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606ce3ca9e9c3800063ab9a7",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Mój własny dobrobyt jest dla mnie ważniejszy niż szczęście otaczających mnie osób.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606ce4199e9c3800063ac088",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Ludzie, którzy pragną ciągłego sukcesu, muszą zmieniać swoje postępowanie z duchem czasu.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606ce48c9e9c3800063ace49",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Proste życie bez dostatku fizycznych wygód jest cnotą.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606ce4d19e9c3800063ad8b3",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Wszyscy jesteśmy nieistotni w oczach wszechświata.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606ce5109e9c3800063adffe",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Społeczeństwo bez małżeństwa byłoby lepsze niż społeczeństwo bez rozwodu.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606ce5c89e9c3800063aecf1",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Nasze społeczeństwo nas definiuje.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606ce5ff9e9c3800063af313",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Duch i materia to dwie odrębne istoty.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606ce6439e9c3800063af97e",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Zazwyczaj stawiam rodzinę, społeczność lub ludzi ponad moimi osobistymi celami.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606ce67e9e9c3800063aff82",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Rewolucja jest czasem korzyścią dla społeczeństwa.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606ce6d39e9c3800063b0a5b",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Ludzie mają prawo starać się osiągnąć jak najwięcej przyjemności.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606ce78d9e9c3800063b228a",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Życie to rozpacz.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606ce7b59e9c3800063b261f",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Wychowywanie umysłu bez wychowywania serca nie jest żadną edukacją.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606ce7eb9e9c3800063b2c57",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Ludzie posiadają wolną wolę.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606ce84a9e9c3800063b3628",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Dobrze jest dążyć do sławy, bogactwa i władzy.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606ce8879e9c3800063b3e3a",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Wolałabym żyć samotnie w luksusie niż w ubóstwie z przyjaciółmi i rodziną.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606ce91d9e9c3800063b508d",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Postęp społeczny powinien odbywać się powoli i małymi, stopniowymi krokami.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606ce96f9e9c3800063b59a7",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Przyjemność jest najważniejsza.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606ce99c9e9c3800063b5ca3",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Nie obchodzi mnie moralność.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606ce9e09e9c3800063b63a4",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Głupotą jest pozwalać emocjom wpływać na twoje decyzje.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606cea079e9c3800063b66e1",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Nic nie może być udowodnione.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606ceaae9e9c3800063b734f",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Życie pełne sławy i fortuny jest dla mnie bardziej pożądane niż szczęśliwe i sensowne życie.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606ceaed9e9c3800063b78da",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Bądź miły, ponieważ każda osoba którą spotykasz toczy ciężką bitwę.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606ceb3e9e9c3800063b81e7",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Świat idei jest lepszy od świata fizycznego.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606ceb8c9e9c3800063b8903",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Lepiej jest żyć oszczędnie.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606cebb59e9c3800063b8c73",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Stwierdzenia moralne są bardziej stwierdzeniami prawdy lub faktów niż wyrażeniami emocji lub pragnień.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606cec4a9e9c3800063b9484",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Badania naukowe są ważniejsze niż sztuka i muzyka.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606cec779e9c3800063b97c7",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Wolałbym żyć w bogatym społeczeństwie, w którym moralność jest niewielka lub zerowa, niż w biednym społeczeństwie z moralnością i tożsamością.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606cecd19e9c3800063b9b51",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Powinniśmy skupić się na dobrobycie naszej społeczności.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606ced0e9e9c3800063b9cf5",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Nasze pomysły wypływają z rzeczywistości.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606ced409e9c3800063ba014",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Naszym głównym dążeniem powinny być nasze własne pasje i przyjemności.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606cedf99e9c3800063baa86",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Istnieje różnica między „dobrem” a „złem”, która wykracza poza zwykłą ludzką naturę.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606cee189e9c3800063bac33",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Głównym celem ludzkości jest pogoń za wiedzą.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606cee409e9c3800063bb064",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Istoty ludzkie posiadają duszę.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606cee889e9c3800063bb3c7",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Jednostki powinny zawsze działać we własnym interesie.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606ceeab9e9c3800063bb6e7",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Każda osoba pełni jakąś funkcję w społeczeństwie.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606cef4c9e9c3800063bc396",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Istnieje moralnie idealny sposób życia.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606cef7d9e9c3800063bc576",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Nie jest mądrze poddawać się silnym namiętnościom i lękom.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606cefb69e9c3800063bc890",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Wszechświat podlega prawom naturalnym i podstawowym.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606ceff99e9c3800063bcbae",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Ludzie nie mogą być prawdziwie altruistami.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606cf0279e9c3800063bce4d",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Wielkie znaczenie mają dla mnie wzniosłe ideały, takie jak sprawiedliwość i wolność.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606cf0d49e9c3800063bd335",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Władza zawsze musi być wyśmiewana.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606cf10b9e9c3800063bd5a8",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Bez wiary w Boga nie możemy być zadowoleni i moralni.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606cf1509e9c3800063bd8ff",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Przy podejmowaniu decyzji nie można lekceważyć emocji.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606cf17b9e9c3800063bda03",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Nigdy nie możemy dostrzec prawdziwej rzeczywistości.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "606cf1b39e9c3800063bdc36",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Powinniśmy pomagać tym, którzy walczą w naszym społeczeństwie.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      }
+    ],
+    "traits": []
+  },
+  "effects": {
+    "parties": [],
+    "questions": [
+      {
+        "id": "606cc9ad9e9c38000636dea0",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606ccaea9e9c380006370a32"
+              },
+              {
+                "id": "606ccc189e9c38000637312a"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606cca5d9e9c38000636fb7f"
+              },
+              {
+                "id": "606ccb8f9e9c380006371d6d"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606cd8909e9c3800063929f5",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606ccb8f9e9c380006371d6d"
+              },
+              {
+                "id": "606ccd969e9c3800063786f5"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606ccc189e9c38000637312a"
+              },
+              {
+                "id": "606cd6fa9e9c38000638f0fb"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606cd8ec9e9c380006393875",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606cca5d9e9c38000636fb7f"
+              },
+              {
+                "id": "606ccd1e9e9c380006376f0d"
+              },
+              {
+                "id": "606cd7689e9c380006390128"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606ccaea9e9c380006370a32"
+              },
+              {
+                "id": "606ccc7f9e9c380006374539"
+              },
+              {
+                "id": "606cd7a59e9c380006390961"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606cd9539e9c380006394977",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606cca5d9e9c38000636fb7f"
+              },
+              {
+                "id": "606ccd969e9c3800063786f5"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606ccaea9e9c380006370a32"
+              },
+              {
+                "id": "606cd6fa9e9c38000638f0fb"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606cda3f9e9c38000639684d",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606cd7289e9c38000638f7df"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606cd7449e9c38000638fccc"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606cdab09e9c3800063978d3",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606cd7a59e9c380006390961"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606cd7689e9c380006390128"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606cdad19e9c380006397ce6",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606cd7da9e9c3800063910f6"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606cd7c29e9c380006390d2e"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606cdb769e9c38000639997e",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606cd7449e9c38000638fccc"
+              },
+              {
+                "id": "606ccaea9e9c380006370a32"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606cd7289e9c38000638f7df"
+              },
+              {
+                "id": "606cca5d9e9c38000636fb7f"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606cdbe89e9c38000639acec",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606ccb8f9e9c380006371d6d"
+              },
+              {
+                "id": "606ccd969e9c3800063786f5"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606ccc189e9c38000637312a"
+              },
+              {
+                "id": "606cd6fa9e9c38000638f0fb"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606cdc429e9c38000639b8c4",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606ccd1e9e9c380006376f0d"
+              },
+              {
+                "id": "606ccb8f9e9c380006371d6d"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606ccc7f9e9c380006374539"
+              },
+              {
+                "id": "606ccc189e9c38000637312a"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606cdc939e9c38000639c41b",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606cca5d9e9c38000636fb7f"
+              },
+              {
+                "id": "606ccb8f9e9c380006371d6d"
+              },
+              {
+                "id": "606ccd969e9c3800063786f5"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606ccaea9e9c380006370a32"
+              },
+              {
+                "id": "606ccc189e9c38000637312a"
+              },
+              {
+                "id": "606cd6fa9e9c38000638f0fb"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606cdcdd9e9c38000639d3a7",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606cd7289e9c38000638f7df"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606cd7449e9c38000638fccc"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606cdd749e9c38000639ea7b",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606ccc7f9e9c380006374539"
+              },
+              {
+                "id": "606cd7689e9c380006390128"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606ccd1e9e9c380006376f0d"
+              },
+              {
+                "id": "606cd7a59e9c380006390961"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606cdd769e9c38000639eb30",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606cd7689e9c380006390128"
+              },
+              {
+                "id": "606cd7c29e9c380006390d2e"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606cd7a59e9c380006390961"
+              },
+              {
+                "id": "606cd7da9e9c3800063910f6"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606cde799e9c3800063a06b2",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606ccaea9e9c380006370a32"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606cca5d9e9c38000636fb7f"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606cdebb9e9c3800063a0f07",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606ccb8f9e9c380006371d6d"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606ccc189e9c38000637312a"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606cdf169e9c3800063a1624",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606ccc7f9e9c380006374539"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606ccd1e9e9c380006376f0d"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606cdf799e9c3800063a231c",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606ccd1e9e9c380006376f0d"
+              },
+              {
+                "id": "606cd6fa9e9c38000638f0fb"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606ccc7f9e9c380006374539"
+              },
+              {
+                "id": "606ccd969e9c3800063786f5"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606cdfcb9e9c3800063a2dc2",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606cd7289e9c38000638f7df"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606cd7449e9c38000638fccc"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606ce00e9e9c3800063a3a29",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606cd7689e9c380006390128"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606cd7a59e9c380006390961"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606ce0629e9c3800063a45a5",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606cd7689e9c380006390128"
+              },
+              {
+                "id": "606cd7c29e9c380006390d2e"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606cd7a59e9c380006390961"
+              },
+              {
+                "id": "606cd7da9e9c3800063910f6"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606ce0d79e9c3800063a558f",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606ccaea9e9c380006370a32"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606cca5d9e9c38000636fb7f"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606ce1309e9c3800063a5d01",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606ccc189e9c38000637312a"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606ccb8f9e9c380006371d6d"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606ce1739e9c3800063a6271",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606ccc7f9e9c380006374539"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606ccd1e9e9c380006376f0d"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606ce1bb9e9c3800063a6a5c",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606cd6fa9e9c38000638f0fb"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606ccd969e9c3800063786f5"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606ce2869e9c3800063a884f",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606cd7449e9c38000638fccc"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606cd7289e9c38000638f7df"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606ce2bc9e9c3800063a9bc1",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606cd7a59e9c380006390961"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606cd7689e9c380006390128"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606ce33f9e9c3800063aabfa",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606ccaea9e9c380006370a32"
+              },
+              {
+                "id": "606cd7449e9c38000638fccc"
+              },
+              {
+                "id": "606cd7da9e9c3800063910f6"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606cca5d9e9c38000636fb7f"
+              },
+              {
+                "id": "606cd7289e9c38000638f7df"
+              },
+              {
+                "id": "606cd7c29e9c380006390d2e"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606ce37d9e9c3800063ab21e",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606ccaea9e9c380006370a32"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606cca5d9e9c38000636fb7f"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606ce3ca9e9c3800063ab9a7",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606ccb8f9e9c380006371d6d"
+              },
+              {
+                "id": "606cca5d9e9c38000636fb7f"
+              },
+              {
+                "id": "606ccd969e9c3800063786f5"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606ccc189e9c38000637312a"
+              },
+              {
+                "id": "606ccaea9e9c380006370a32"
+              },
+              {
+                "id": "606cd6fa9e9c38000638f0fb"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606ce4199e9c3800063ac088",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606ccd1e9e9c380006376f0d"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606ccc7f9e9c380006374539"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606ce48c9e9c3800063ace49",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606ccaea9e9c380006370a32"
+              },
+              {
+                "id": "606cd6fa9e9c38000638f0fb"
+              },
+              {
+                "id": "606cd7449e9c38000638fccc"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606cca5d9e9c38000636fb7f"
+              },
+              {
+                "id": "606ccd969e9c3800063786f5"
+              },
+              {
+                "id": "606cd7289e9c38000638f7df"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606ce4d19e9c3800063ad8b3",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606cd7289e9c38000638f7df"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606cd7449e9c38000638fccc"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606ce5109e9c3800063adffe",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606ccc7f9e9c380006374539"
+              },
+              {
+                "id": "606ccd969e9c3800063786f5"
+              },
+              {
+                "id": "606cd7289e9c38000638f7df"
+              },
+              {
+                "id": "606cd7a59e9c380006390961"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606ccd1e9e9c380006376f0d"
+              },
+              {
+                "id": "606cd6fa9e9c38000638f0fb"
+              },
+              {
+                "id": "606cd7449e9c38000638fccc"
+              },
+              {
+                "id": "606cd7689e9c380006390128"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606ce5c89e9c3800063aecf1",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606cd7da9e9c3800063910f6"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606cd7c29e9c380006390d2e"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606ce5ff9e9c3800063af313",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606ccaea9e9c380006370a32"
+              },
+              {
+                "id": "606cd7289e9c38000638f7df"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606cca5d9e9c38000636fb7f"
+              },
+              {
+                "id": "606cd7449e9c38000638fccc"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606ce6439e9c3800063af97e",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606ccc189e9c38000637312a"
+              },
+              {
+                "id": "606cd6fa9e9c38000638f0fb"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606ccb8f9e9c380006371d6d"
+              },
+              {
+                "id": "606ccd969e9c3800063786f5"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606ce67e9e9c3800063aff82",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606ccc7f9e9c380006374539"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606ccd1e9e9c380006376f0d"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606ce6d39e9c3800063b0a5b",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606ccb8f9e9c380006371d6d"
+              },
+              {
+                "id": "606ccd969e9c3800063786f5"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606ccc189e9c38000637312a"
+              },
+              {
+                "id": "606cd6fa9e9c38000638f0fb"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606ce78d9e9c3800063b228a",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606cd7289e9c38000638f7df"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606cd7449e9c38000638fccc"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606ce7b59e9c3800063b261f",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606cd7a59e9c380006390961"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606cd7689e9c380006390128"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606ce7eb9e9c3800063b2c57",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606cd7449e9c38000638fccc"
+              },
+              {
+                "id": "606cd7a59e9c380006390961"
+              },
+              {
+                "id": "606cd7da9e9c3800063910f6"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606cd7289e9c38000638f7df"
+              },
+              {
+                "id": "606cd7689e9c380006390128"
+              },
+              {
+                "id": "606cd7c29e9c380006390d2e"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606ce84a9e9c3800063b3628",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606cca5d9e9c38000636fb7f"
+              },
+              {
+                "id": "606ccb8f9e9c380006371d6d"
+              },
+              {
+                "id": "606ccd969e9c3800063786f5"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606ccaea9e9c380006370a32"
+              },
+              {
+                "id": "606ccc189e9c38000637312a"
+              },
+              {
+                "id": "606cd6fa9e9c38000638f0fb"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606ce8879e9c3800063b3e3a",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606cca5d9e9c38000636fb7f"
+              },
+              {
+                "id": "606ccb8f9e9c380006371d6d"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606ccaea9e9c380006370a32"
+              },
+              {
+                "id": "606ccc189e9c38000637312a"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606ce91d9e9c3800063b508d",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606ccd1e9e9c380006376f0d"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606ccc7f9e9c380006374539"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606ce96f9e9c3800063b59a7",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606ccd969e9c3800063786f5"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606cd6fa9e9c38000638f0fb"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606ce99c9e9c3800063b5ca3",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606cd7289e9c38000638f7df"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606cd7449e9c38000638fccc"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606ce9e09e9c3800063b63a4",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606cd7689e9c380006390128"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606cd7a59e9c380006390961"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606cea079e9c3800063b66e1",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606ccd1e9e9c380006376f0d"
+              },
+              {
+                "id": "606cd7c29e9c380006390d2e"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606ccc7f9e9c380006374539"
+              },
+              {
+                "id": "606cd7da9e9c3800063910f6"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606ceaae9e9c3800063b734f",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606cca5d9e9c38000636fb7f"
+              },
+              {
+                "id": "606ccb8f9e9c380006371d6d"
+              },
+              {
+                "id": "606ccd969e9c3800063786f5"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606ccaea9e9c380006370a32"
+              },
+              {
+                "id": "606ccc189e9c38000637312a"
+              },
+              {
+                "id": "606cd6fa9e9c38000638f0fb"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606ceaed9e9c3800063b78da",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606ccc189e9c38000637312a"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606ccb8f9e9c380006371d6d"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606ceb3e9e9c3800063b81e7",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606ccc7f9e9c380006374539"
+              },
+              {
+                "id": "606cd7a59e9c380006390961"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606ccd1e9e9c380006376f0d"
+              },
+              {
+                "id": "606cd7689e9c380006390128"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606ceb8c9e9c3800063b8903",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606ccd1e9e9c380006376f0d"
+              },
+              {
+                "id": "606cd6fa9e9c38000638f0fb"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606ccc7f9e9c380006374539"
+              },
+              {
+                "id": "606ccd969e9c3800063786f5"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606cebb59e9c3800063b8c73",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606cd7449e9c38000638fccc"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606cd7289e9c38000638f7df"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606cec4a9e9c3800063b9484",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606cd7689e9c380006390128"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606cd7a59e9c380006390961"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606cec779e9c3800063b97c7",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606cca5d9e9c38000636fb7f"
+              },
+              {
+                "id": "606ccb8f9e9c380006371d6d"
+              },
+              {
+                "id": "606ccd969e9c3800063786f5"
+              },
+              {
+                "id": "606cd7289e9c38000638f7df"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606ccaea9e9c380006370a32"
+              },
+              {
+                "id": "606ccc189e9c38000637312a"
+              },
+              {
+                "id": "606cd6fa9e9c38000638f0fb"
+              },
+              {
+                "id": "606cd7449e9c38000638fccc"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606cecd19e9c3800063b9b51",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606ccc189e9c38000637312a"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606ccb8f9e9c380006371d6d"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606ced0e9e9c3800063b9cf5",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606ccc7f9e9c380006374539"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606ccd1e9e9c380006376f0d"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606ced409e9c3800063ba014",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606ccd969e9c3800063786f5"
+              },
+              {
+                "id": "606cd7289e9c38000638f7df"
+              },
+              {
+                "id": "606cd7a59e9c380006390961"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606cd6fa9e9c38000638f0fb"
+              },
+              {
+                "id": "606cd7449e9c38000638fccc"
+              },
+              {
+                "id": "606cd7689e9c380006390128"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606cedf99e9c3800063baa86",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606cd7449e9c38000638fccc"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606cd7289e9c38000638f7df"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606cee189e9c3800063bac33",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606cd7689e9c380006390128"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606cd7a59e9c380006390961"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606cee409e9c3800063bb064",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606ccaea9e9c380006370a32"
+              },
+              {
+                "id": "606cd7449e9c38000638fccc"
+              },
+              {
+                "id": "606cd7da9e9c3800063910f6"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606cca5d9e9c38000636fb7f"
+              },
+              {
+                "id": "606cd7289e9c38000638f7df"
+              },
+              {
+                "id": "606cd7c29e9c380006390d2e"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606cee889e9c3800063bb3c7",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606ccb8f9e9c380006371d6d"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606ccc189e9c38000637312a"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606ceeab9e9c3800063bb6e7",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606ccc7f9e9c380006374539"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606ccd1e9e9c380006376f0d"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606cef4c9e9c3800063bc396",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606cd6fa9e9c38000638f0fb"
+              },
+              {
+                "id": "606cd7449e9c38000638fccc"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606ccd969e9c3800063786f5"
+              },
+              {
+                "id": "606cd7289e9c38000638f7df"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606cef7d9e9c3800063bc576",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606ccd1e9e9c380006376f0d"
+              },
+              {
+                "id": "606cd6fa9e9c38000638f0fb"
+              },
+              {
+                "id": "606cd7689e9c380006390128"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606ccc7f9e9c380006374539"
+              },
+              {
+                "id": "606ccd969e9c3800063786f5"
+              },
+              {
+                "id": "606cd7a59e9c380006390961"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606cefb69e9c3800063bc890",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606cca5d9e9c38000636fb7f"
+              },
+              {
+                "id": "606ccc7f9e9c380006374539"
+              },
+              {
+                "id": "606cd7da9e9c3800063910f6"
+              },
+              {
+                "id": "606cd7449e9c38000638fccc"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606ccaea9e9c380006370a32"
+              },
+              {
+                "id": "606ccd1e9e9c380006376f0d"
+              },
+              {
+                "id": "606cd7c29e9c380006390d2e"
+              },
+              {
+                "id": "606cd7289e9c38000638f7df"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606ceff99e9c3800063bcbae",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606ccb8f9e9c380006371d6d"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606ccc189e9c38000637312a"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606cf0279e9c3800063bce4d",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606ccc7f9e9c380006374539"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606ccd1e9e9c380006376f0d"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606cf0d49e9c3800063bd335",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606ccc7f9e9c380006374539"
+              },
+              {
+                "id": "606cd7c29e9c380006390d2e"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606ccd1e9e9c380006376f0d"
+              },
+              {
+                "id": "606cd7da9e9c3800063910f6"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606cf10b9e9c3800063bd5a8",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606ccaea9e9c380006370a32"
+              },
+              {
+                "id": "606cd7449e9c38000638fccc"
+              },
+              {
+                "id": "606cd7da9e9c3800063910f6"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606cca5d9e9c38000636fb7f"
+              },
+              {
+                "id": "606cd7289e9c38000638f7df"
+              },
+              {
+                "id": "606cd7c29e9c380006390d2e"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606cf1509e9c3800063bd8ff",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606cd7a59e9c380006390961"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606cd7689e9c380006390128"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606cf17b9e9c3800063bda03",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606ccaea9e9c380006370a32"
+              },
+              {
+                "id": "606ccd1e9e9c380006376f0d"
+              },
+              {
+                "id": "606cd7c29e9c380006390d2e"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606cca5d9e9c38000636fb7f"
+              },
+              {
+                "id": "606ccc7f9e9c380006374539"
+              },
+              {
+                "id": "606cd7da9e9c3800063910f6"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "606cf1b39e9c3800063bdc36",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "606ccc189e9c38000637312a"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "606ccb8f9e9c380006371d6d"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      }
+    ]
+  }
+}

@@ -5,9 +5,10 @@ import type { AvatarConfig } from "@/types/avatar";
 const pick = <Item>(items: readonly Item[], random: () => number): Item =>
   items[Math.min(Math.floor(random() * items.length), items.length - 1)];
 
-// The random look: random parts and colours within the style and the preset. The
-// style, the preset and the symbol stay; an optional part may come out
-// absent.
+// The random look: random parts and colours of the preset, in every slot
+// whatever the style draws, so a change of style keeps the same figure. A slot
+// the style does not draw is ignored when the avatar is drawn. The style, the
+// preset and the symbol stay; an optional part may come out absent.
 export const randomizeAvatar = (
   config: AvatarConfig,
   random: () => number = Math.random,

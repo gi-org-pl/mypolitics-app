@@ -4,6 +4,7 @@ import { useId } from "react";
 import downloadIcon from "@/assets/icons/download.svg";
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import { ICON_MASK_CLASS_NAME } from "@/constants/icon";
+import { FADE_IN_CLASS_NAME, TINT_CLASS_NAME } from "@/constants/motion";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 
 import { IMAGE_DROP_WIDTH_CLASS_NAME } from "./ImageDrop.constants";
@@ -52,7 +53,7 @@ export const ImageDrop = ({
           <img
             src={previewUrl}
             alt={label}
-            className="max-h-40 rounded-2xl border border-gi-light-gray-dark object-contain"
+            className={`max-h-40 rounded-2xl border border-gi-light-gray-dark object-contain ${FADE_IN_CLASS_NAME}`}
           />
           {onRemove && (
             <button
@@ -70,7 +71,7 @@ export const ImageDrop = ({
           data-testid="image-drop"
           data-over={isOver || undefined}
           {...dragProps}
-          className={`flex h-37.5 w-full cursor-pointer flex-col items-center justify-center gap-1.5 rounded-2xl bg-white p-3 text-center focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-gi-primary ${error ? "border border-gi-red" : isOver ? "border-2 border-dashed border-gi-primary bg-gi-blue-lightest" : "border border-dashed border-gi-light-gray-dark"}`}
+          className={`flex h-37.5 w-full cursor-pointer flex-col items-center justify-center gap-1.5 rounded-2xl bg-white p-3 text-center focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-gi-primary ${TINT_CLASS_NAME} ${error ? "border border-gi-red" : isOver ? "border-2 border-dashed border-gi-primary bg-gi-blue-lightest" : "border border-dashed border-gi-light-gray-dark"}`}
         >
           <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-gi-ash text-gi-primary">
             <span

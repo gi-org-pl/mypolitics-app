@@ -4,6 +4,7 @@ import plusIcon from "@/assets/icons/plus.svg";
 import { SearchField } from "@/components/results/SearchField/SearchField";
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import { ICON_MASK_CLASS_NAME } from "@/constants/icon";
+import { TINT_CLASS_NAME } from "@/constants/motion";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 
 import type { OrientationPoolProps } from "./OrientationPool.types";
@@ -42,7 +43,7 @@ export const OrientationPool = ({
         <button
           type="button"
           onClick={onCreate}
-          className={`ml-auto flex h-10 shrink-0 items-center gap-2 rounded-full border border-gi-light-gray-dark bg-white px-4 text-base leading-5 font-bold text-gi-primary hover:bg-gi-ash ${FOCUS_CLASS_NAME}`}
+          className={`ml-auto flex h-10 shrink-0 items-center gap-2 rounded-full border border-gi-light-gray-dark bg-white px-4 text-base leading-5 font-bold text-gi-primary hover:bg-gi-ash ${TINT_CLASS_NAME} ${FOCUS_CLASS_NAME}`}
         >
           <span
             aria-hidden

@@ -54,6 +54,17 @@ export const TOP_ANSWERS_COUNT = 3;
 export const ZOOM_WINDOW_MARGIN = 1.6;
 export const ZOOM_WINDOW_MIN_HALF = 0.3;
 
+// The colours of the categories of a quiz on the map of contributions, by
+// the category's place among the quiz's categories: Athena's categorical
+// tokens. A sixth category starts the list again.
+export const CATEGORY_COLORS = [
+  "var(--gi-category-1)",
+  "var(--gi-category-2)",
+  "var(--gi-category-3)",
+  "var(--gi-category-4)",
+  "var(--gi-category-5)",
+] as const;
+
 export const QUADRANT_BY_POLES: Record<
   NolanPoleSide,
   Record<NolanPoleSide, NolanQuadrantKey>
@@ -114,7 +125,9 @@ export const HEADER_MODULE_TYPE = "header" satisfies ResultModuleType;
 // the first and its key in the second, and nothing else about a record
 // changes: not its type, not the way it is read from the API. No other place
 // names a key: the app reads one through `getModuleValues`, and a quiz editor
-// builds its form from these two tables.
+// builds its form from these two tables. The kind of a key also says where a
+// record keeps it: a text the author writes in each language among its
+// `copies`, every other kind in its `config`, as the API does.
 
 // What starts the key of a text a module shows in a place of its own, and of
 // a colour it paints one in.

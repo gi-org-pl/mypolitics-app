@@ -1,13 +1,29 @@
-// How the result modules and the shared visuals move from one state to the
-// next: over the 300 ms of the legacy questionnaire, eased in and out, and
-// not at all under reduced motion. Athena has no motion tokens yet, so the
-// app keeps its own here. Every class name is written out in full, so that
-// Tailwind finds it.
+// How the result modules, the editor and the shared visuals move from one
+// state to the next: over the 300 ms of the legacy questionnaire, eased in
+// and out, and not at all under reduced motion. Athena has no motion tokens
+// yet, so the app keeps its own here. Every class name is written out in
+// full, so that Tailwind finds it.
 
 // Content that takes the place of other content fades in: when it is first
 // drawn, and when it is shown again after being hidden.
 export const FADE_IN_CLASS_NAME =
   "transition-opacity duration-300 ease-in-out motion-reduce:transition-none starting:opacity-0";
+
+// A control whose colours follow its state - hovered, pressed, picked, a
+// place to drop on: its fill, border, text and outline colour and its
+// opacity move to the new state.
+export const TINT_CLASS_NAME =
+  "transition-[color,background-color,border-color,outline-color,opacity] duration-300 ease-in-out motion-reduce:transition-none";
+
+// Something that appears over or among other content - a menu, a pill placed
+// in a slot, a popover: it fades in from a little smaller than its size. The
+// size changes with `scale`, so nothing around it moves.
+export const POP_IN_CLASS_NAME =
+  "transition-[opacity,scale] duration-300 ease-in-out motion-reduce:transition-none starting:scale-95 starting:opacity-0";
+
+// A bottom sheet comes up from the bottom edge of the screen.
+export const SLIDE_UP_CLASS_NAME =
+  "transition-[translate] duration-300 ease-in-out motion-reduce:transition-none starting:translate-y-full";
 
 // A chevron that turns when what it controls opens or closes.
 export const TURN_CLASS_NAME =

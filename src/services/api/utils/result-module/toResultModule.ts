@@ -2,7 +2,8 @@ import type { ResultModuleResponse } from "@/services/api/schemas/resultModule";
 import { toKnownIds } from "@/services/api/utils/survey/toKnownIds";
 import type { ResultModule } from "@/types/results";
 
-import { toModuleValues } from "./toModuleValues";
+import { toModuleConfig } from "./toModuleConfig";
+import { toModuleCopies } from "./toModuleCopies";
 
 export const toResultModule = (
   response: ResultModuleResponse,
@@ -16,5 +17,6 @@ export const toResultModule = (
     ...new Set(toKnownIds(response.orientationIds, known.orientationIds)),
   ],
   axisIds: [...new Set(toKnownIds(response.axisIds, known.axisIds))],
-  values: toModuleValues(response.values),
+  config: toModuleConfig(response.config),
+  copies: toModuleCopies(response.copies),
 });
