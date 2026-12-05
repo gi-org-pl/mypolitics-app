@@ -43,6 +43,9 @@ const historyLineSchema = z
 export const legalFrontMatterSchema = z
   .object({
     title: trimmedTextSchema,
+    // The description of the page for search results and link previews,
+    // which show 50 to 160 characters.
+    description: z.string().trim().min(50).max(160),
     version: trimmedTextSchema,
     lastUpdated: isoDateSchema,
     effectiveFrom: isoDateSchema.optional(),

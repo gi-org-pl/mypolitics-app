@@ -5,6 +5,7 @@ import { legalDocumentPlugin } from "./legalDocumentPlugin";
 const SOURCE = [
   "---",
   "title: Regulamin serwisu",
+  "description: Regulamin serwisu myPolitics: zasady korzystania z serwisu i prawa użytkowników.",
   "version: 1.0",
   "lastUpdated: 2023-09-17",
   "history: 1.0 | 2023-09-17 | Pierwsza wersja",

@@ -2,10 +2,12 @@ import { screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { describe, expect, it } from "vitest";
 
+import { getSiteMeta } from "@/utils/document/getSiteMeta";
 import { getLegalDocument } from "@/utils/legal/getLegalDocument";
+import { getLegalPageMeta } from "@/utils/legal/getLegalPageMeta";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
-import PrivacyPage from "./privacy";
+import PrivacyPage, { meta } from "./privacy";
 
 describe("<PrivacyPage />", () => {
   describe("given the address /privacy", () => {
@@ -36,6 +38,16 @@ describe("<PrivacyPage />", () => {
           }),
         ).toHaveAttribute("id", heading.id);
       }
+    });
+  });
+
+  describe("meta", () => {
+    it("gives the page the head tags of its document", () => {
+      const matches = [{ meta: getSiteMeta() }, { meta: [] }];
+
+      expect(
+        meta({ matches } as unknown as Parameters<typeof meta>[0]),
+      ).toEqual(getLegalPageMeta("privacy", matches));
     });
   });
 });

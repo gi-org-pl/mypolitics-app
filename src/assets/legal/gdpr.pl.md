@@ -3,6 +3,7 @@
 # (gql.mypolitics.pl), last changed there on 2023-09-17.
 # effectiveFrom is set when this version is published in the new app.
 title: Jak przetwarzamy dane?
+description: Jak myPolitics przetwarza dane osobowe: cele przetwarzania, rodzaje danych, ich ochrona, prawa użytkownika i pliki cookies.
 version: "1.0"
 lastUpdated: 2023-09-17
 history: 1.0 | 2023-09-17 | Treść przeniesiona bez zmian z poprzedniej wersji serwisu.

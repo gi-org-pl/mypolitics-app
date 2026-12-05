@@ -4,6 +4,8 @@ import { legalFrontMatterSchema } from "./legalFrontMatterSchema";
 
 const FIELDS = {
   title: "Regulamin serwisu",
+  description:
+    "Regulamin serwisu myPolitics: zasady korzystania z serwisu i prawa użytkowników.",
   version: "1.0",
   lastUpdated: "2023-09-17",
   history: "1.0 | 2023-09-17 | Treść przeniesiona bez zmian",
@@ -14,6 +16,7 @@ describe("legalFrontMatterSchema", () => {
     it("parses the history line into a version, a date and a note", () => {
       expect(legalFrontMatterSchema.parse(FIELDS)).toEqual({
         title: "Regulamin serwisu",
+        description: FIELDS.description,
         version: "1.0",
         lastUpdated: "2023-09-17",
         history: [
@@ -50,6 +53,7 @@ describe("legalFrontMatterSchema", () => {
   describe("given a field that is missing or empty", () => {
     it.each([
       ["title", { ...FIELDS, title: " " }],
+      ["description", { ...FIELDS, description: undefined }],
       ["version", { ...FIELDS, version: undefined }],
       ["lastUpdated", { ...FIELDS, lastUpdated: undefined }],
       ["history", { ...FIELDS, history: [] }],
@@ -67,6 +71,17 @@ describe("legalFrontMatterSchema", () => {
       expect(
         legalFrontMatterSchema.safeParse({ ...FIELDS, lastUpdated: date })
           .success,
+      ).toBe(false);
+    });
+  });
+
+  describe("given a description too short or too long for a search result", () => {
+    it.each([
+      "Za krótki opis.",
+      "x".repeat(161),
+    ])("rejects %s", (description) => {
+      expect(
+        legalFrontMatterSchema.safeParse({ ...FIELDS, description }).success,
       ).toBe(false);
     });
   });

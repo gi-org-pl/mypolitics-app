@@ -649,8 +649,8 @@ msgstr "Counting, but happy about it"
 msgid "Liczymy, nie oceniamy"
 msgstr "Counting, not judging"
 
-#: src/root.tsx:63
 #: src/root.tsx:66
+#: src/root.tsx:69
 msgid "Logo myPolitics"
 msgstr "myPolitics logo"
 

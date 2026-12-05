@@ -4,6 +4,8 @@ import type { LegalDocumentData } from "@/types/legal";
 // with a part, a list, a table and a link.
 export const LEGAL_DOCUMENT: LegalDocumentData = {
   title: "Polityka prywatności",
+  description:
+    "Polityka prywatności myPolitics: jakie dane zbieramy, po co i jakie masz prawa.",
   version: "1.1",
   lastUpdated: "2026-11-30",
   effectiveFrom: "2026-12-05",

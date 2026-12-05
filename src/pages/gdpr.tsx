@@ -1,7 +1,13 @@
 import { useLingui } from "@lingui/react/macro";
+import type { MetaArgs } from "react-router";
 
 import { LegalDocument } from "@/components/legal/LegalDocument/LegalDocument";
 import { getLegalDocument } from "@/utils/legal/getLegalDocument";
+import { getLegalPageMeta } from "@/utils/legal/getLegalPageMeta";
+
+// Its own title, description and canonical address; the page is indexed.
+export const meta = ({ matches }: MetaArgs) =>
+  getLegalPageMeta("gdpr", matches);
 
 // How the data of a person is processed, at /gdpr: a page of its own, as
 // in the legacy app. The text is the Markdown of

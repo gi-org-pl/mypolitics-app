@@ -30,6 +30,7 @@ test.describe("Feature: Legal documents", () => {
 
     await test.step("Then they see the terms with their version and every section", async () => {
       await expect(page).toHaveURL("/terms");
+      await expect(page).toHaveTitle("Regulamin serwisu | myPolitics");
       await expect(getTitle(page, "Regulamin serwisu")).toBeVisible();
       await expect(page.getByText("Wersja", { exact: true })).toBeVisible();
       await expect(
@@ -116,6 +117,42 @@ test.describe("Feature: Legal documents", () => {
     await test.step("Then they see that page", async () => {
       await expect(page).toHaveURL("/gdpr");
       await expect(getTitle(page, "Jak przetwarzamy dane?")).toBeVisible();
+    });
+  });
+
+  test("Scenario: A visitor reads the terms from the last step of signing up", async ({
+    page,
+  }) => {
+    const accept = page.getByRole("checkbox", { name: /Akceptuję/ });
+
+    await test.step("Given a visitor is at the last step of signing up", async () => {
+      await openPage(page, "/login");
+      await page.getByRole("button", { name: "Kontynuuj z X" }).click();
+      await expect(
+        page.getByRole("heading", { level: 1, name: "Prawie gotowe" }),
+      ).toBeVisible();
+    });
+
+    await test.step("When they follow the link to the terms", async () => {
+      const [terms] = await Promise.all([
+        page.waitForEvent("popup"),
+        page
+          .getByRole("main")
+          .getByRole("link", { name: "Regulamin", exact: true })
+          .click(),
+      ]);
+
+      await test.step("Then the terms open in a new tab", async () => {
+        await expect(terms).toHaveURL(/\/terms$/);
+        await expect(getTitle(terms, "Regulamin serwisu")).toBeVisible();
+      });
+    });
+
+    await test.step("And the step still waits for their consent", async () => {
+      await expect(
+        page.getByRole("heading", { level: 1, name: "Prawie gotowe" }),
+      ).toBeVisible();
+      await expect(accept).not.toBeChecked();
     });
   });
 

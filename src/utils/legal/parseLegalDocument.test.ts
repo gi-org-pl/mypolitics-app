@@ -5,6 +5,7 @@ import { parseLegalDocument } from "./parseLegalDocument";
 const FRONT_MATTER = [
   "---",
   "title: Polityka prywatności",
+  "description: Polityka prywatności myPolitics: jakie dane zbieramy i jakie masz prawa.",
   'version: "1.0"',
   "lastUpdated: 2023-09-17",
   "history: 1.0 | 2023-09-17 | Pierwsza wersja",
@@ -34,6 +35,8 @@ describe("parseLegalDocument()", () => {
     it("returns the fields of the front matter", () => {
       expect(document).toMatchObject({
         title: "Polityka prywatności",
+        description:
+          "Polityka prywatności myPolitics: jakie dane zbieramy i jakie masz prawa.",
         version: "1.0",
         lastUpdated: "2023-09-17",
         history: [

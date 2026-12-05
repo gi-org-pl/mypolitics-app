@@ -21,6 +21,8 @@ export interface LegalHistoryEntry {
 
 export interface LegalDocumentData {
   title: string;
+  // What the document is about, for search results and link previews.
+  description: string;
   version: string;
   // ISO dates (YYYY-MM-DD). The date a version takes effect is set when it is
   // published, so a version that is not published yet has none.

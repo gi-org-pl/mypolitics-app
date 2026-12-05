@@ -1,7 +1,13 @@
 import { useLingui } from "@lingui/react/macro";
+import type { MetaArgs } from "react-router";
 
 import { LegalDocument } from "@/components/legal/LegalDocument/LegalDocument";
 import { getLegalDocument } from "@/utils/legal/getLegalDocument";
+import { getLegalPageMeta } from "@/utils/legal/getLegalPageMeta";
+
+// Its own title, description and canonical address; the page is indexed.
+export const meta = ({ matches }: MetaArgs) =>
+  getLegalPageMeta("terms", matches);
 
 // The terms of service, at /terms. The text is the Markdown of
 // `src/assets/legal/terms.<language>.md`, in the language of the app.
