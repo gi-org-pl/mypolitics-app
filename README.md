@@ -99,6 +99,7 @@ The app is configured at build time with Vite variables. Every variable is optio
 | `VITE_API_URL`           | `https://api.mypolitics.pl/api` | Base address of the myPolitics API, without a trailing slash. The default is `DEFAULT_API_URL` in `src/constants/api.ts` |
 | `VITE_RESULTS_EMAIL_URL` | none - the e-mail card is off   | Full `https` address of the endpoint that e-mails a taker the link to their results; the request is posted to it as it is. With it, the questionnaire shows the e-mail card after demographics. Without it, or with a value that is not an `https` address, the card is left out and no request is made. Read into `RESULT_LINK_URL` in `src/constants/survey.ts` |
 | `VITE_ANSWER_COUNTS_URL` | none - the stats card is off    | Full `http` or `https` address of the source of answer counts for the stats chart checkpoint; it is asked with `GET` and the query parameter `surveyId`, once per quiz and page load. With it, the questionnaire can show the stats chart card after an answer on the rare side. Without it, or with a value that is not an absolute web address, nothing is requested and the card never appears. No endpoint serves the counts yet. Read in `getAnswerCounts` in `src/services/api/client/getAnswerCounts.ts` |
+| `VITE_GTM_ID`            | none - no analytics             | The Google Tag Manager container, `GTM-` and letters or digits. With it, the app loads Google Tag Manager - and through it Google Analytics 4 - for a person who allowed analytics in the cookie settings, and never before. Without it, or with a value that is not a container identifier, nothing is loaded whatever the choice. The dev site's build does not set it, so the dev site loads no analytics and never sends to the production container. Read into `GTM_ID` in `src/constants/analytics.ts` |
 
 Vite reads the variables when `yarn dev` or `yarn build` starts, so a change needs a restart or a new build. Set them in the environment of the command:
 
@@ -213,6 +214,21 @@ Run Storybook with:
 yarn storybook        # Start Storybook development server (http://localhost:6006)
 yarn storybook:build  # Build Storybook for production deployment
 ```
+
+## Analytics
+
+Analytics runs only for a person who allowed "Google Analytics 4" or "Ads by Google" in the cookie preferences (`src/components/consent/`), and only in a build with `VITE_GTM_ID`. Production is to use the container of the legacy app, `GTM-PK4LNT7`: no workflow of this repository builds production yet, so whatever builds it sets `VITE_GTM_ID=GTM-PK4LNT7`, after the container changes of #496. The dev site has none: `deploy-dev.yml` does not set `VITE_GTM_ID`. `AnalyticsLoader` sets Google Consent Mode v2 with everything denied, then grants `analytics_storage` for Google Analytics 4 and `ad_storage`, `ad_user_data`, `ad_personalization` for Ads by Google, as the person chose, and loads Google Tag Manager. The other scripts of the preferences are stored and load nothing. Refusing both denies everything again, removes the `_ga` cookies, and the next page does not load Google Tag Manager; refusing Google Analytics 4 alone removes its cookies too.
+
+The address analytics sees never holds the identifier of a result (a key to it), a query or a fragment (`toAnalyticsLocation`): the app sets `page_location` and `page_referrer` before the container runs, and reports every page change itself as a `virtual_page_view` event with the cleaned `page_location`. **The container has to be set up for this**: the GA4 Google tag must not send its own page view (`send_page_view` off) nor measure "page changes based on browser history" (enhanced measurement), and must count a page view on the `virtual_page_view` event with `page_location` from the data layer variable of that name.
+
+Events are sent with `useTrackEvent` (`src/utils/analytics/`), never straight to `window.dataLayer`. An event carries at most the slug of the quiz - never an answer, a result, its identifier or anything about the person.
+
+| Event | When | Parameters | Legacy event |
+| --- | --- | --- | --- |
+| `quiz_view` | a quiz is read and shown | `quiz` | `quiz_view` |
+| `survey_finish` | the result of a quiz is calculated | `quiz` | `survey_finish` |
+| `results_view` | a result page is opened | none (the legacy event sent the result identifier) | `results_view` |
+| `sign_in_complete` | a sign-in on the sign-in page ends | none | - |
 
 ## Internationalization
 

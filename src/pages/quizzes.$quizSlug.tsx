@@ -1,9 +1,11 @@
+import { useEffect } from "react";
 import { useNavigate, useParams } from "react-router";
 
 import { Error404 } from "@/components/shared/Error404/Error404";
 import { SurveyQuestionnaire } from "@/components/survey/SurveyQuestionnaire/SurveyQuestionnaire";
 import { PATHS } from "@/constants/paths";
 import { SurveyLoadStatus } from "@/types/survey";
+import { useTrackEvent } from "@/utils/analytics/useTrackEvent";
 import { getProjectId } from "@/utils/survey/getProjectId";
 import { useSurvey } from "@/utils/survey/useSurvey";
 
@@ -16,10 +18,19 @@ import { useSurvey } from "@/utils/survey/useSurvey";
 //
 // The spacing around the screen is the page's, and so is its width: one
 // centred column at every width, never wider than a comfortable line of text.
+//
+// With analytics allowed, the page reports the quiz seen, once it is read,
+// and the quiz finished, by its slug alone.
 export default function QuizPage() {
   const { quizSlug } = useParams();
   const navigate = useNavigate();
   const { load, retry } = useSurvey(getProjectId(quizSlug));
+  const track = useTrackEvent();
+  const isReady = load.status === SurveyLoadStatus.Ready;
+
+  useEffect(() => {
+    if (isReady) track("quiz_view", { quiz: quizSlug });
+  }, [isReady, quizSlug, track]);
 
   if (load.status === SurveyLoadStatus.NotFound) {
     return <Error404 />;
@@ -30,7 +41,10 @@ export default function QuizPage() {
       <SurveyQuestionnaire
         load={load}
         onRetry={retry}
-        onResultOpen={(resultId) => navigate(PATHS.result(resultId))}
+        onResultOpen={(resultId) => {
+          track("survey_finish", { quiz: quizSlug });
+          navigate(PATHS.result(resultId));
+        }}
       />
     </div>
   );

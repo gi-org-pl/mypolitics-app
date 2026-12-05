@@ -771,8 +771,8 @@ msgstr "Link"
 msgid "Lista"
 msgstr "List"
 
-#: src/root.tsx:68
-#: src/root.tsx:71
+#: src/root.tsx:69
+#: src/root.tsx:72
 msgid "Logo myPolitics"
 msgstr "myPolitics logo"
 
@@ -1148,7 +1148,7 @@ msgstr "Full results"
 msgid "Pełny opis"
 msgstr "Full description"
 
-#: src/pages/login.tsx:31
+#: src/pages/login.tsx:33
 msgid "Pierwsze logowanie zakłada konto, w którym tworzysz quizy. Quizy rozwiążesz bez logowania."
 msgstr "Signing in for the first time creates the account you make quizzes in. You can take quizzes without signing in."
 
@@ -2085,7 +2085,7 @@ msgstr "How the data is used"
 msgid "Zaloguj się"
 msgstr "Sign in"
 
-#: src/pages/login.tsx:30
+#: src/pages/login.tsx:32
 msgid "Zaloguj się lub załóż konto"
 msgstr "Sign in or create an account"
 

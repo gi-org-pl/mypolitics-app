@@ -1,5 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 
+import { E2E_GTM_ID } from "./e2e/consent/mockAnalytics";
 import {
   ANSWER_COUNTS_ADDRESS,
   RESULT_LINK_ADDRESS,
@@ -91,6 +92,7 @@ export default defineConfig({
     env: {
       VITE_RESULTS_EMAIL_URL: RESULT_LINK_ADDRESS,
       VITE_ANSWER_COUNTS_URL: ANSWER_COUNTS_ADDRESS,
+      VITE_GTM_ID: E2E_GTM_ID,
     },
     url: BASE_URL,
     /* Locally, a preview that already answers on the port is reused: make sure
