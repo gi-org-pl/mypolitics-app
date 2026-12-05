@@ -6,11 +6,13 @@ import { SurveySaturatedProgressBar } from "@/components/survey/SurveySaturatedP
 import { cancelEvent } from "@/utils/event/cancelEvent";
 
 import type { SurveyQuestionnaireFrameProps } from "./SurveyQuestionnaireFrame.types";
+import { useNoSelectionWhileLocked } from "./utils/useNoSelectionWhileLocked";
 
 // The frame of the screen: the bar and the controls bar, which stay mounted
 // whatever the content does, and the content under them. While locked, nothing
 // in the frame takes a press or a key, and nothing looks any different: no
-// control is drawn disabled.
+// control is drawn disabled, and quick presses that fall through to the page
+// select no text there.
 //
 // The place of the bar - the bar and the space under it - closes and opens
 // smoothly where a phase has no bar, so the controls do not jump either.
@@ -25,6 +27,8 @@ export const SurveyQuestionnaireFrame = ({
 }: SurveyQuestionnaireFrameProps) => {
   const { i18n } = useLingui();
   const label = frame.label && i18n._(frame.label);
+
+  useNoSelectionWhileLocked(isLocked);
 
   return (
     <div

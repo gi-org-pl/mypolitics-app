@@ -1,8 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 import type { Ref } from "react";
-
+import { FADE_IN_CLASS_NAME } from "@/constants/motion";
 import type { RankedComparison } from "@/types/results";
-
 import { HorizontalBarChartControl } from "../../HorizontalBarChartControl/HorizontalBarChartControl";
 import { HorizontalBarChartRows } from "../../HorizontalBarChartRows/HorizontalBarChartRows";
 import type { CategoryItem } from "../HorizontalBarChartCategories.types";
@@ -26,7 +25,7 @@ export const HorizontalBarChartOpenCategory = ({
   const { t } = useLingui();
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className={`flex flex-col gap-5 ${FADE_IN_CLASS_NAME}`}>
       <div className="flex flex-col gap-3">
         {!leader && (
           <div className={DIVIDER_CLASS_NAME}>

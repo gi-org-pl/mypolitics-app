@@ -1,8 +1,9 @@
+import { i18n } from "@lingui/core";
+import { I18nProvider } from "@lingui/react";
 import { fireEvent, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-
+import { TURN_CLASS_NAME } from "@/constants/motion";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
-
 import { OpenControl } from "./OpenControl";
 
 describe("<OpenControl />", () => {
@@ -60,5 +61,28 @@ describe("<OpenControl />", () => {
     expect(control.tagName).toBe("BUTTON");
     expect(control).toHaveAttribute("type", "button");
     expect(control).toHaveClass("h-[33px]", "before:-top-3");
+  });
+
+  describe("when the card opens or closes", () => {
+    it("turns its chevron instead of flipping it", () => {
+      const { rerender } = renderWithI18n(
+        <OpenControl isOpen={false} controlsId="rows" onToggle={vi.fn()} />,
+      );
+      const chevron = () =>
+        screen.getByRole("button").querySelector("img") as HTMLElement;
+
+      expect(chevron()).toHaveClass(...TURN_CLASS_NAME.split(" "));
+
+      rerender(
+        <I18nProvider i18n={i18n}>
+          <OpenControl isOpen controlsId="rows" onToggle={vi.fn()} />
+        </I18nProvider>,
+      );
+
+      expect(chevron()).toHaveClass(
+        "rotate-180",
+        ...TURN_CLASS_NAME.split(" "),
+      );
+    });
   });
 });

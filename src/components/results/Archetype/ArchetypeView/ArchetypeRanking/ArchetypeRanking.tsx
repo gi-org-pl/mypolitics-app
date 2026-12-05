@@ -1,7 +1,7 @@
+import { FADE_IN_CLASS_NAME } from "@/constants/motion";
 import type { RankedComparison } from "@/types/results";
 import { withKeys } from "@/utils/array/withKeys";
 import { getComparisonEntry } from "@/utils/results/getComparisonEntry";
-
 import { RankedRow } from "../../../RankedRow/RankedRow";
 import type { ArchetypeEntry } from "../../Archetype.types";
 import { toRankedEntry } from "../../utils/toRankedEntry";
@@ -16,7 +16,7 @@ export const ArchetypeRanking = ({
   ranking,
   comparison,
 }: ArchetypeRankingProps) => (
-  <ol className="flex flex-col gap-4">
+  <ol className={`flex flex-col gap-4 ${FADE_IN_CLASS_NAME}`}>
     {withKeys(ranking, getArchetypeId).map(({ item, key }) => (
       <li key={key}>
         <RankedRow

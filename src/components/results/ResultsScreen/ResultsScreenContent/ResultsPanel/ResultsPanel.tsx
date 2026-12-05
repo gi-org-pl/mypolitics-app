@@ -1,6 +1,6 @@
+import { FADE_IN_CLASS_NAME } from "@/constants/motion";
 import { RESULTS_PANEL_PADDING_CLASS_NAME } from "@/constants/results";
 import { getTabPanelIdentity } from "@/utils/dom/getTabPanelIdentity";
-
 import type { ResultsPanelProps } from "./ResultsPanel.types";
 
 // The content of one tab of the header, with the space the sheet keeps around
@@ -25,7 +25,7 @@ export const ResultsPanel = ({
       id={hasTabs ? id : undefined}
       aria-labelledby={hasTabs ? labelledBy : undefined}
       hidden={!isActive}
-      className={`${RESULTS_PANEL_PADDING_CLASS_NAME} ${hasTabs ? "border-t border-gi-dark-ash" : ""}`}
+      className={`${RESULTS_PANEL_PADDING_CLASS_NAME} ${FADE_IN_CLASS_NAME} ${hasTabs ? "border-t border-gi-dark-ash" : ""}`}
     >
       {children}
     </div>

@@ -389,3 +389,31 @@ describe("<ModuleWrapper />", () => {
     });
   });
 });
+
+describe("<ModuleWrapper /> - a body that changes its height", () => {
+  it("lets the card follow the height of its body in a box that reaches the edges and the foot of the card", () => {
+    renderWithI18n(
+      <ModuleWrapper title="Oś gospodarcza">
+        <p>Treść</p>
+      </ModuleWrapper>,
+    );
+
+    const edges = screen.getByTestId("module-wrapper-body");
+    const content = screen.getByText("Treść").parentElement as HTMLElement;
+
+    expect(edges).toHaveClass("-mx-4", "-mb-4");
+    expect(content).toHaveClass("px-4", "pb-4", "min-w-0", "wrap-break-word");
+    // The box between them is the one AnimatedHeight moves: it is clipped at
+    // the top and the bottom while it moves, and never at rest.
+    const box = content.parentElement?.parentElement;
+
+    expect(box?.parentElement).toBe(edges);
+    expect(box).toHaveClass("w-full", "data-[animating=true]:overflow-y-clip");
+  });
+
+  it("has no such box when there is no body", () => {
+    renderWithI18n(<ModuleWrapper title="Oś gospodarcza" />);
+
+    expect(screen.queryByTestId("module-wrapper-body")).not.toBeInTheDocument();
+  });
+});
