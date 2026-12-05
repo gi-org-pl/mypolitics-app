@@ -34,6 +34,20 @@ const withFilter = (
   comparison: { ...view.comparison, questionFilter },
 });
 
+// The word each row says for its agreement, by the text of its question:
+// the list is sorted by difference, so rows are compared by question.
+const getWordsByText = () =>
+  Object.fromEntries(
+    getRows().map((row) => [
+      row.firstElementChild?.firstChild?.textContent,
+      row.querySelector(".sr-only")?.textContent,
+    ]),
+  );
+
+// The same, from the words of the questions in the order of the quiz.
+const toWordsByText = (words: string[]) =>
+  Object.fromEntries(EVERY_TEXT.map((text, index) => [text, words[index]]));
+
 // The texts, in no particular order: the list is sorted by difference.
 const sorted = (texts: (string | null | undefined)[]) => [...texts].sort();
 const queryList = () => screen.queryByRole("list", { name: "Pytania" });
@@ -131,38 +145,38 @@ describe("<ComparisonQuestions />", () => {
     it("is tinted by its agreement with an orientation, and says it in a word: agree, disagree, or neither", () => {
       renderView();
 
-      expect(
-        getRows().map((row) => row.querySelector(".sr-only")?.textContent),
-      ).toEqual([
-        "Zgodność",
-        "Zgodność",
-        "Niezgodność",
-        "Niezgodność",
-        "Brak porównania",
-        "Zgodność",
-        "Zgodność",
-        "Brak porównania",
-      ]);
-      expect(getRows()[0]).toHaveClass("bg-emerald-600/5");
-      expect(getRows()[2]).toHaveClass("bg-gi-red/5");
-      expect(getRows()[4].className).not.toContain("bg-");
+      expect(getWordsByText()).toEqual(
+        toWordsByText([
+          "Zgodność",
+          "Zgodność",
+          "Niezgodność",
+          "Niezgodność",
+          "Brak porównania",
+          "Zgodność",
+          "Zgodność",
+          "Brak porównania",
+        ]),
+      );
+      expect(getRow(EVERY_TEXT[0])).toHaveClass("bg-emerald-600/5");
+      expect(getRow(EVERY_TEXT[2])).toHaveClass("bg-gi-red/5");
+      expect(getRow(EVERY_TEXT[4]).className).not.toContain("bg-");
     });
 
     it("is tinted by its agreement with a friend, and says it in a word", () => {
       renderView(exampleFriendView);
 
-      expect(
-        getRows().map((row) => row.querySelector(".sr-only")?.textContent),
-      ).toEqual([
-        "Zgodność",
-        "Niezgodność",
-        "Zgodność",
-        "Niezgodność",
-        "Brak porównania",
-        "Niezgodność",
-        "Zgodność",
-        "Brak porównania",
-      ]);
+      expect(getWordsByText()).toEqual(
+        toWordsByText([
+          "Zgodność",
+          "Niezgodność",
+          "Zgodność",
+          "Niezgodność",
+          "Brak porównania",
+          "Niezgodność",
+          "Zgodność",
+          "Brak porównania",
+        ]),
+      );
     });
   });
 
