@@ -6,14 +6,12 @@ import { BUTTON_ICON_MASK_CLASS_NAME } from "@/constants/icon";
 import { TINT_CLASS_NAME } from "@/constants/motion";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 
-import type { OrientationPillRemoveProps } from "./OrientationPillRemove.types";
+import type { RemoveButtonProps } from "./RemoveButton.types";
 
-// The remove button of a placed pill: a 32 px target, the cross drawn at
+// The remove button of an item placed somewhere - a pill on an axis end, a
+// language of the quiz: a 32 px target, the cross drawn at
 // 12 px inside the 20 px icon frame of the design.
-export const OrientationPillRemove = ({
-  name,
-  onRemove,
-}: OrientationPillRemoveProps) => {
+export const RemoveButton = ({ name, onRemove }: RemoveButtonProps) => {
   const { t } = useLingui();
 
   return (
