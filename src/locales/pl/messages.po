@@ -886,6 +886,10 @@ msgctxt "checkpoint-position-puzzle-hit"
 msgid "Na tym etapie quizu najbliżej Ciebie jest {position}."
 msgstr "Na tym etapie quizu najbliżej Ciebie jest {position}."
 
+#: src/constants/page-heads.ts:14
+msgid "Najbardziej zaawansowany test poglądów politycznych. Poznaj swoją tożsamość, najbliższą ideologię i partię, a wynik porównaj ze znajomymi."
+msgstr "Najbardziej zaawansowany test poglądów politycznych. Poznaj swoją tożsamość, najbliższą ideologię i partię, a wynik porównaj ze znajomymi."
+
 #: src/components/results/ModuleIllustration/ArchetypeIllustration/ArchetypeIllustration.tsx:22
 msgid "Najbliższa orientacja prowadzi, pozostałe są uszeregowane pod nią."
 msgstr "Najbliższa orientacja prowadzi, pozostałe są uszeregowane pod nią."
@@ -1455,6 +1459,14 @@ msgstr "Quiz ma bardzo dużo osi"
 msgid "Quiz ma bardzo dużo pytań"
 msgstr "Quiz ma bardzo dużo pytań"
 
+#: src/constants/page-heads.ts:25
+msgid "Quiz myPolitics"
+msgstr "Quiz myPolitics"
+
+#: src/constants/page-heads.ts:17
+msgid "Quiz prezydencki 2025"
+msgstr "Quiz prezydencki 2025"
+
 #: src/constants/auth.ts:68
 msgid "Quiz zapiszemy na Twoim koncie. Pierwsze logowanie je zakłada."
 msgstr "Quiz zapiszemy na Twoim koncie. Pierwsze logowanie je zakłada."
@@ -1521,6 +1533,10 @@ msgstr "Rozpoczynamy trzecie czytanie"
 msgid "Rozwiąż quiz"
 msgstr "Rozwiąż quiz"
 
+#: src/constants/page-heads.ts:26
+msgid "Rozwiąż quiz myPolitics: odpowiedz na pytania, zobacz swój wynik od razu, bez rejestracji, i porównaj się ze znajomymi."
+msgstr "Rozwiąż quiz myPolitics: odpowiedz na pytania, zobacz swój wynik od razu, bez rejestracji, i porównaj się ze znajomymi."
+
 #: src/components/quiz/QuizCard/QuizCardHeader/QuizCardToggle/QuizCardToggle.tsx:29
 msgid "Rozwiń"
 msgstr "Rozwiń"
@@ -1586,6 +1602,10 @@ msgstr "Sprawdź, czy adres jest pełny."
 #: src/components/quiz/QuizClosingBand/QuizClosingBand.tsx:31
 msgid "Sprawdź, gdzie jesteś"
 msgstr "Sprawdź, gdzie jesteś"
+
+#: src/constants/page-heads.ts:18
+msgid "Sprawdź, który kandydat w wyborach prezydenckich 2025 ma poglądy najbliższe Twoim, i porównaj z nimi swoje odpowiedzi."
+msgstr "Sprawdź, który kandydat w wyborach prezydenckich 2025 ma poglądy najbliższe Twoim, i porównaj z nimi swoje odpowiedzi."
 
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts:20
 msgid "Sprawdzamy czy przekraczasz próg"
@@ -1712,6 +1732,10 @@ msgstr "Teraz {0}×"
 msgctxt "checkpoint-halfway"
 msgid "Teraz już z górki"
 msgstr "Teraz już z górki"
+
+#: src/constants/page-heads.ts:13
+msgid "Test poglądów politycznych"
+msgstr "Test poglądów politycznych"
 
 #: src/constants/checkpoint.ts:369
 msgctxt "checkpoint-stats-against"
