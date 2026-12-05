@@ -1187,6 +1187,10 @@ msgstr "Pod prąd"
 msgid "Podgląd wyników quizu myPolitics"
 msgstr "Podgląd wyników quizu myPolitics"
 
+#: src/components/quiz/QuizSimilarQuizzes/QuizSimilarQuizzes.tsx:53
+msgid "Podobne quizy"
+msgstr "Podobne quizy"
+
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts:28
 msgid "Podstawowe"
 msgstr "Podstawowe"

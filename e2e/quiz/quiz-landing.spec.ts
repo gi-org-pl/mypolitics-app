@@ -33,6 +33,12 @@ test.describe("Feature: The landing page of a quiz", () => {
       await expect(
         page.getByRole("main").getByRole("list").first().getByRole("listitem"),
       ).toHaveText(["4 pytania", "ok. 1 min"]);
+      // The build knows no other quiz the page could offer (only the API's
+      // two quizzes, and the other one is not on the home page), so there is
+      // no section of similar quizzes.
+      await expect(
+        page.getByRole("heading", { level: 2, name: "Podobne quizy" }),
+      ).toHaveCount(0);
       await expect(
         page.getByRole("link", { name: "Rozwiąż quiz" }),
       ).toHaveAttribute("href", SURVEY_PATH);
