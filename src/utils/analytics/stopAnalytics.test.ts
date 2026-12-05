@@ -1,0 +1,36 @@
+import { afterEach, describe, expect, it } from "vitest";
+
+import { stopAnalytics } from "./stopAnalytics";
+
+describe("stopAnalytics()", () => {
+  afterEach(() => {
+    delete window.dataLayer;
+    // biome-ignore lint/suspicious/noDocumentCookie: cleaning up after the test.
+    document.cookie = "_ga=; Max-Age=0; path=/";
+  });
+
+  describe("given analytics started on the page", () => {
+    it("denies analytics storage and removes the cookies of Google Analytics", () => {
+      window.dataLayer = [];
+      // biome-ignore lint/suspicious/noDocumentCookie: the cookie the test expects to be removed.
+      document.cookie = "_ga=GA1.1.1; path=/";
+
+      stopAnalytics();
+
+      expect([...(window.dataLayer.at(-1) as ArrayLike<unknown>)]).toEqual([
+        "consent",
+        "update",
+        { analytics_storage: "denied" },
+      ]);
+      expect(document.cookie).toBe("");
+    });
+  });
+
+  describe("given analytics never started", () => {
+    it("does nothing, and starts no queue", () => {
+      stopAnalytics();
+
+      expect(window.dataLayer).toBeUndefined();
+    });
+  });
+});

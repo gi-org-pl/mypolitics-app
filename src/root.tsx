@@ -13,6 +13,7 @@ import {
 
 import { messages as enMessages } from "../src/locales/en/messages";
 import { messages as plMessages } from "../src/locales/pl/messages";
+import { AnalyticsLoader } from "./components/consent/AnalyticsLoader/AnalyticsLoader";
 import { ConsentBanner } from "./components/consent/ConsentBanner/ConsentBanner";
 import { ConsentProvider } from "./components/consent/ConsentProvider/ConsentProvider";
 import { ConsentSettings } from "./components/consent/ConsentSettings/ConsentSettings";
@@ -93,6 +94,7 @@ export default function App() {
   return (
     <I18nProvider i18n={i18n}>
       <ConsentProvider>
+        <AnalyticsLoader />
         <AuthSessionProvider>
           <AuthDialogProvider>
             <div className="flex min-h-dvh flex-col">

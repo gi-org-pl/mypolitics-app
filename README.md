@@ -99,6 +99,7 @@ The app is configured at build time with Vite variables. Every variable is optio
 | `VITE_API_URL`           | `https://api.mypolitics.pl/api` | Base address of the myPolitics API, without a trailing slash. The default is `DEFAULT_API_URL` in `src/constants/api.ts` |
 | `VITE_RESULTS_EMAIL_URL` | none - the e-mail card is off   | Full `https` address of the endpoint that e-mails a taker the link to their results; the request is posted to it as it is. With it, the questionnaire shows the e-mail card after demographics. Without it, or with a value that is not an `https` address, the card is left out and no request is made. Read into `RESULT_LINK_URL` in `src/constants/survey.ts` |
 | `VITE_ANSWER_COUNTS_URL` | none - the stats card is off    | Full `http` or `https` address of the source of answer counts for the stats chart checkpoint; it is asked with `GET` and the query parameter `surveyId`, once per quiz and page load. With it, the questionnaire can show the stats chart card after an answer on the rare side. Without it, or with a value that is not an absolute web address, nothing is requested and the card never appears. No endpoint serves the counts yet. Read in `getAnswerCounts` in `src/services/api/client/getAnswerCounts.ts` |
+| `VITE_GTM_ID`            | none - no analytics             | The Google Tag Manager container, `GTM-` and letters or digits. With it, the app loads Google Tag Manager - and through it Google Analytics 4 - for a person who allowed analytics in the cookie settings, and never before. Without it, or with a value that is not a container identifier, nothing is loaded whatever the choice. The dev site takes its own (`DEV_GTM_ID`), never the production one. Read into `GTM_ID` in `src/constants/analytics.ts` |
 
 Vite reads the variables when `yarn dev` or `yarn build` starts, so a change needs a restart or a new build. Set them in the environment of the command:
 
@@ -146,7 +147,7 @@ Build the project with `yarn build` and preview the production build locally wit
 
 - **When** - on every push to `main`. To publish something else, start the workflow by hand from the Actions tab on `main` and give it a branch, a tag or a commit in the `ref` field: the dev site then shows that code until the next deployment.
 - **What** - the static build of `yarn build`, with a copy of the entry page as `404.html`, so an address the build has no file for (a quiz, a result) opens the app.
-- **Where it points** - the build takes its addresses from repository variables (Settings, Secrets and variables, Actions, Variables): `DEV_API_URL`, `DEV_RESULTS_EMAIL_URL` and `DEV_ANSWER_COUNTS_URL` become `VITE_API_URL`, `VITE_RESULTS_EMAIL_URL` and `VITE_ANSWER_COUNTS_URL`. Unset, each has the default of the [table above](#environment-variables).
+- **Where it points** - the build takes its addresses from repository variables (Settings, Secrets and variables, Actions, Variables): `DEV_API_URL`, `DEV_RESULTS_EMAIL_URL`, `DEV_ANSWER_COUNTS_URL` and `DEV_GTM_ID` become `VITE_API_URL`, `VITE_RESULTS_EMAIL_URL`, `VITE_ANSWER_COUNTS_URL` and `VITE_GTM_ID`. Unset, each has the default of the [table above](#environment-variables).
 - **One site** - Pages has one site per repository, built for the root of a domain. There is no preview per pull request, and the app does not work under `gi-org-pl.github.io/mypolitics-app/`.
 
 Set up once, outside this repository, by an administrator:
@@ -211,6 +212,19 @@ Run Storybook with:
 yarn storybook        # Start Storybook development server (http://localhost:6006)
 yarn storybook:build  # Build Storybook for production deployment
 ```
+
+## Analytics
+
+Analytics runs only for a person who allowed the "Analityczne" category of the cookie settings (`src/components/consent/`), and only in a build with `VITE_GTM_ID`. Then `AnalyticsLoader` sets Google Consent Mode v2 with everything denied, grants `analytics_storage` alone (the app shows no ads), and loads Google Tag Manager; GA4 is configured in the container. Withdrawing the consent denies `analytics_storage` again, removes the `_ga` cookies, and the next page does not load Google Tag Manager.
+
+Events are sent with `useTrackEvent` (`src/utils/analytics/`), never straight to `window.dataLayer`. An event carries at most the slug of the quiz - never an answer, a result, its identifier or anything about the person.
+
+| Event | When | Parameters | Legacy event |
+| --- | --- | --- | --- |
+| `quiz_view` | a quiz is read and shown | `quiz` | `quiz_view` |
+| `survey_finish` | the result of a quiz is calculated | `quiz` | `survey_finish` |
+| `results_view` | a result page is opened | none (the legacy event sent the result identifier) | `results_view` |
+| `sign_in_complete` | a sign-in on the sign-in page ends | none | - |
 
 ## Internationalization
 

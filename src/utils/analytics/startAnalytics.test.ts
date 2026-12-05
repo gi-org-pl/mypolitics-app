@@ -1,0 +1,66 @@
+import { afterEach, describe, expect, it } from "vitest";
+
+import { GTM_SCRIPT_ID } from "@/constants/analytics";
+
+import { startAnalytics } from "./startAnalytics";
+
+const toCommands = () =>
+  (window.dataLayer ?? []).map((entry) =>
+    Object.prototype.toString.call(entry) === "[object Arguments]"
+      ? [...(entry as ArrayLike<unknown>)]
+      : entry,
+  );
+
+describe("startAnalytics()", () => {
+  afterEach(() => {
+    delete window.dataLayer;
+    document.getElementById(GTM_SCRIPT_ID)?.remove();
+  });
+
+  describe("given consent on a page without Google Tag Manager", () => {
+    it("denies everything, then grants analytics storage alone, before GTM starts", () => {
+      startAnalytics("GTM-TEST1");
+
+      expect(toCommands()).toEqual([
+        [
+          "consent",
+          "default",
+          {
+            analytics_storage: "denied",
+            ad_storage: "denied",
+            ad_user_data: "denied",
+            ad_personalization: "denied",
+          },
+        ],
+        ["consent", "update", { analytics_storage: "granted" }],
+        { "gtm.start": expect.any(Number), event: "gtm.js" },
+      ]);
+    });
+
+    it("loads the container once, asynchronously", () => {
+      startAnalytics("GTM-TEST1");
+
+      const script = document.getElementById(GTM_SCRIPT_ID);
+
+      expect(script).toHaveAttribute(
+        "src",
+        "https://www.googletagmanager.com/gtm.js?id=GTM-TEST1",
+      );
+      expect((script as HTMLScriptElement).async).toBe(true);
+    });
+  });
+
+  describe("given consent given again on the same page", () => {
+    it("grants analytics storage again without a second GTM", () => {
+      startAnalytics("GTM-TEST1");
+      startAnalytics("GTM-TEST1");
+
+      expect(document.querySelectorAll(`#${GTM_SCRIPT_ID}`)).toHaveLength(1);
+      expect(toCommands().at(-1)).toEqual([
+        "consent",
+        "update",
+        { analytics_storage: "granted" },
+      ]);
+    });
+  });
+});

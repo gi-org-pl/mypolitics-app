@@ -1,6 +1,8 @@
+import { useEffect } from "react";
 import { type MetaDescriptor, useParams } from "react-router";
 
 import { ResultsScreen } from "@/components/results/ResultsScreen/ResultsScreen";
+import { useTrackEvent } from "@/utils/analytics/useTrackEvent";
 
 // The identifier of a result is a key: whoever has the address can read the
 // result. So the address is never to be indexed by a search engine.
@@ -13,8 +15,16 @@ export const meta = (): MetaDescriptor[] => [
 //
 // The spacing around the screen is the page's, and so is its width: one
 // centred sheet, never wider than the two columns of the design need.
+//
+// With analytics allowed, it reports that a result was opened - never which
+// one: the identifier is a key to the result.
 export default function ResultsPage() {
   const { resultId = "" } = useParams();
+  const track = useTrackEvent();
+
+  useEffect(() => {
+    track("results_view");
+  }, [track]);
 
   return (
     <div className="mx-auto box-content max-w-178 px-4 pt-4 pb-8 md:pt-8 md:pb-24">

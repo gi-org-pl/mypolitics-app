@@ -23,8 +23,8 @@ export const CONSENT_POLICY_PATH = `${PATHS.privacy}#uzywane-pliki-cookies`;
 
 // The third-party scripts each category lets in, by their names. The
 // necessary category has none: its cookies and storage are the app's own.
-// Analytics adds its tools here (#304).
+// Analytics loads Google Analytics 4 through Google Tag Manager (#304).
 export const CONSENT_SCRIPTS: Record<ConsentCategory, string[]> = {
   necessary: [],
-  analytics: [],
+  analytics: ["Google Tag Manager", "Google Analytics 4"],
 };
