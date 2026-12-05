@@ -41,9 +41,34 @@ msgstr "“{start}” and “{end}”: the reading is hidden"
 msgid "„{start}” i „{end}”: wyższy wynik po stronie „{leading}”"
 msgstr "“{start}” and “{end}”: the higher score is on the “{leading}” side"
 
+#. placeholder {0}: others.length
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryNames/SummaryNames.tsx:39
+msgid "{0, plural, one {i # osoba} few {i # osoby} many {i # osób} other {i # osoby}}"
+msgstr "{0, plural, one {and # person} other {and # people}}"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/AgreementSplit/SplitCount/SplitCount.tsx:38
+msgid "{count, plural, one {# bez odpowiedzi} other {# bez odpowiedzi}}"
+msgstr "{count, plural, one {# without an answer} other {# without an answer}}"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/AgreementSplit/SplitCount/SplitCount.tsx:29
+msgid "{count, plural, one {# różna} few {# różne} many {# różnych} other {# różnych}}"
+msgstr "{count, plural, one {# different} other {# different}}"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/AgreementSplit/SplitCount/SplitCount.tsx:20
+msgid "{count, plural, one {# taka sama odpowiedź} few {# takie same odpowiedzi} many {# takich samych odpowiedzi} other {# takich samych odpowiedzi}}"
+msgstr "{count, plural, one {# same answer} other {# same answers}}"
+
 #: src/components/survey/SurveyCategorySelect/SurveyCategorySelectPrompt/SurveyCategorySelectPrompt.tsx:15
 msgid "{count, plural, one {Wybierz # najważniejszy dla Ciebie temat.} few {Wybierz # najważniejsze dla Ciebie tematy.} many {Wybierz # najważniejszych dla Ciebie tematów.} other {Wybierz # najważniejszych dla Ciebie tematów.}}"
 msgstr "{count, plural, one {Choose the # topic that matters most to you.} other {Choose the # topics that matter most to you.}}"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonResults/PairMatrix/MatrixCell/MatrixCell.tsx:25
+msgid "{firstName} i {secondName}: {score}%"
+msgstr "{firstName} and {secondName}: {score}%"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonResults/PairMatrix/MatrixCell/MatrixCell.tsx:24
+msgid "{firstName} i {secondName}: brak wyniku"
+msgstr "{firstName} and {secondName}: no score"
 
 #: src/components/results/ResultsHeader/ResultsHeaderLinkButton/ResultsHeaderLinkButton.tsx:26
 msgid "{label} (otwiera się w nowej karcie)"
@@ -267,6 +292,7 @@ msgid "Algorytm jest jawny"
 msgstr "The algorithm is open"
 
 #: src/components/account/AccountSetupForm/AccountSetupForm.tsx:132
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/FriendEntry/FriendEntry.tsx:40
 msgid "Anuluj"
 msgstr "Cancel"
 
@@ -321,7 +347,7 @@ msgctxt "checkpoint-nolan-path-partial"
 msgid "Co ja tu robię?"
 msgstr "What am I doing here?"
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/AgreementBar/AgreementBar.tsx:38
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryActions/SummaryActions.tsx:51
 msgid "Cofnij porównanie"
 msgstr "End the comparison"
 
@@ -408,6 +434,14 @@ msgctxt "checkpoint-position-puzzle-hit"
 msgid "Dobre oko"
 msgstr "Good eye"
 
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryPeople/SummaryPeople.tsx:29
+msgid "Dodaj osobę"
+msgstr "Add a person"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/FriendEntry/FriendEntry.tsx:24
+msgid "Dodaj znajomego"
+msgstr "Add a friend"
+
 #: src/constants/home.ts:53
 msgid "Dołącz na Discord Fundacji Generacja Innowacja"
 msgstr "Join the Discord of the Generacja Innowacja Foundation"
@@ -455,7 +489,16 @@ msgstr "Done"
 msgid "Grupa osi: główna oś, a po otwarciu węższe osie tej samej grupy."
 msgstr "A group of axes: the main axis, and once opened, the narrower axes of the same group."
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/FriendForm/FriendForm.tsx:56
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryNames/SummaryNames.tsx:23
+msgid "i"
+msgstr "and"
+
+#. placeholder {0}: other.name
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryNames/SummaryNames.tsx:32
+msgid "i <0>{0}</0>"
+msgstr "and <0>{0}</0>"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/FriendForm/FriendForm.tsx:56
 msgid "Identyfikator wyników znajomego"
 msgstr "A friend's result identifier"
 
@@ -633,6 +676,10 @@ msgstr "Counting, but happy about it"
 msgid "Liczymy, nie oceniamy"
 msgstr "Counting, not judging"
 
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryActions/SummaryActions.tsx:41
+msgid "Link skopiowany"
+msgstr "Link copied"
+
 #: src/root.tsx:63
 #: src/root.tsx:66
 msgid "Logo myPolitics"
@@ -685,7 +732,7 @@ msgstr "City of over 500,000 residents"
 msgid "Milionom Polek i Polaków pomogliśmy poszerzyć świadomość polityczną poprzez quizy światopoglądowe."
 msgstr "We have helped millions of Poles broaden their political awareness through worldview quizzes."
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/FriendForm/FriendForm.tsx:50
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/FriendForm/FriendForm.tsx:50
 msgid "Mój identyfikator wyników"
 msgstr "My result identifier"
 
@@ -756,6 +803,10 @@ msgstr "Name"
 msgid "Nazwa musi mieć co najmniej 2 znaki."
 msgstr "The name needs at least 2 characters."
 
+#: src/components/results/FriendName/FriendName.tsx:38
+msgid "Nazwa: {name}"
+msgstr "Name: {name}"
+
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/OrientationList/OrientationList.tsx:38
 msgid "Nic nie pasuje do wyszukiwania."
 msgstr "Nothing matches the search."
@@ -770,12 +821,16 @@ msgstr "not"
 msgid "Nie ma jeszcze quizów tego rodzaju."
 msgstr "There are no quizzes of this kind yet."
 
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryScore/SummaryScore.tsx:16
+msgid "Nie ma pytań do porównania"
+msgstr "No questions to compare"
+
 #: src/constants/checkpoint.ts:562
 msgctxt "checkpoint-position-puzzle-miss"
 msgid "Nie tym razem"
 msgstr "Not this time"
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/FriendForm/FriendFormIdentifier/FriendFormIdentifier.constants.ts:11
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/FriendForm/FriendFormIdentifier/FriendFormIdentifier.constants.ts:11
 msgid "Nie udało się skopiować. Zaznacz identyfikator i skopiuj go ręcznie."
 msgstr "Copying failed. Select the identifier and copy it by hand."
 
@@ -816,7 +871,7 @@ msgstr "Your answers could not be saved. Check your connection and try again."
 msgid "Nie znaleźliśmy takiego wyniku"
 msgstr "We could not find this result"
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/FriendForm/FriendFormNotice/FriendFormNotice.constants.ts:13
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/FriendForm/FriendFormNotice/FriendFormNotice.constants.ts:13
 msgid "Nie znaleźliśmy takiego wyniku."
 msgstr "We could not find this result."
 
@@ -860,6 +915,10 @@ msgstr "About"
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts:28
 msgid "Obradujemy przy okrągłym stole"
 msgstr "Deliberating at the round table"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryScore/SummaryScore.tsx:31
+msgid "Odpowiedzi na {answered} z {total} pytań"
+msgstr "Answers to {answered} of {total} questions"
 
 #: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts:52
 msgid "Odwiedź nasz kanał na YouTube"
@@ -1141,6 +1200,10 @@ msgstr "Kinds of quizzes"
 msgid "Rozdajemy 100 milionów"
 msgstr "Handing out 100 million"
 
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonResults/PairMatrix/PairMatrix.tsx:52
+msgid "Różnice"
+msgstr "Differences"
+
 #: src/components/survey/SurveyControls/SurveyControlsResetModal/SurveyControlsResetModal.tsx:38
 msgid "Rozpocząć od nowa?"
 msgstr "Start over?"
@@ -1180,11 +1243,11 @@ msgstr "The “{orientation}” scale: a high score so far."
 msgid "Skala „{orientation}”: wysoki wynik"
 msgstr "The “{orientation}” scale: a high score"
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/FriendForm/FriendFormIdentifier/FriendFormIdentifier.constants.ts:10
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/FriendForm/FriendFormIdentifier/FriendFormIdentifier.constants.ts:10
 msgid "Skopiowano identyfikator."
 msgstr "Identifier copied."
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/FriendForm/FriendFormIdentifier/FriendFormIdentifier.tsx:33
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/FriendForm/FriendFormIdentifier/FriendFormIdentifier.tsx:33
 msgid "Skopiuj identyfikator"
 msgstr "Copy the identifier"
 
@@ -1283,7 +1346,11 @@ msgstr "Of this we are sure"
 msgid "Ten quiz nie ma jeszcze widoku wyników"
 msgstr "This quiz has no result view yet"
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/FriendForm/FriendFormNotice/FriendFormNotice.constants.ts:12
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/FriendForm/FriendFormNotice/FriendFormNotice.constants.ts:14
+msgid "Ten wynik jest już w porównaniu."
+msgstr "This result is already in the comparison."
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/FriendForm/FriendFormNotice/FriendFormNotice.constants.ts:12
 msgid "Ten wynik pochodzi z innego quizu."
 msgstr "This result comes from another quiz."
 
@@ -1312,7 +1379,7 @@ msgstr "is"
 msgid "To jest błąd 404 <0>na miarę naszych możliwości</0>!"
 msgstr "This is a 404 error <0>made to the best of our abilities</0>!"
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/FriendForm/FriendFormNotice/FriendFormNotice.constants.ts:11
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/FriendForm/FriendFormNotice/FriendFormNotice.constants.ts:11
 msgid "To jest Twój identyfikator."
 msgstr "This is your own identifier."
 
@@ -1330,7 +1397,7 @@ msgstr "This much we know"
 msgid "To konto już istnieje"
 msgstr "This account already exists"
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/FriendForm/FriendFormNotice/FriendFormNotice.constants.ts:10
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/FriendForm/FriendFormNotice/FriendFormNotice.constants.ts:10
 msgid "To nie jest identyfikator wyników."
 msgstr "This is not a result identifier."
 
@@ -1414,7 +1481,10 @@ msgstr "So far your answers point to the “{leading}” side."
 msgid "Twoje wyniki"
 msgstr "Your results"
 
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/ComparisonSummary.tsx:33
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryNames/SummaryNames.tsx:20
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonQuestions/QuestionList/QuestionRow/QuestionRow.tsx:67
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonResults/ComparisonResults.tsx:32
 msgid "Ty"
 msgstr "You"
 
@@ -1445,6 +1515,11 @@ msgstr "Hide axes"
 msgid "Ukryta postać jest blisko Ciebie"
 msgstr "A hidden character is close to you"
 
+#. placeholder {0}: friend.name
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryFriends/FriendRow/FriendRow.tsx:22
+msgid "Usuń z porównania: {0}"
+msgstr "Remove from the comparison: {0}"
+
 #: src/constants/checkpoint.ts:267
 msgctxt "checkpoint-nolan-path-partial"
 msgid "W trakcie wykonywania quizu Twoja pozycja przeszła już przez {count} ćwiartki kompasu!"
@@ -1458,7 +1533,7 @@ msgstr "In this test you will get an identity card tailored to you"
 msgid "Warszawski Radar Wyborczy"
 msgstr "Warsaw Election Radar"
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/FriendForm/FriendFormNotice/FriendFormNotice.constants.ts:9
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/FriendForm/FriendFormNotice/FriendFormNotice.constants.ts:9
 #: src/components/results/ResultsScreen/ResultsScreenSkeleton/ResultsScreenSkeleton.tsx:25
 msgid "Wczytujemy wynik…"
 msgstr "Loading the result…"
@@ -1554,7 +1629,7 @@ msgstr "Turn off checkpoints"
 msgid "Wyloguj się"
 msgstr "Sign out"
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/FriendForm/FriendFormNotice/FriendFormNotice.constants.ts:8
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/FriendForm/FriendFormNotice/FriendFormNotice.constants.ts:8
 msgid "Wymień się identyfikatorami wyników ze znajomym, aby porównać wzajemnie swoje odpowiedzi."
 msgstr "Swap result identifiers with a friend to compare your answers."
 
@@ -1642,6 +1717,14 @@ msgstr "Close"
 msgid "Zamknij menu nawigacji"
 msgstr "Close navigation menu"
 
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryActions/SummaryActions.tsx:41
+msgid "Zapisz jako link"
+msgstr "Save as a link"
+
+#: src/components/results/FriendName/FriendName.tsx:47
+msgid "Zapisz nazwę"
+msgstr "Save the name"
+
 #: src/components/survey/SurveyEmailCapture/SurveyEmailCapture.tsx:38
 msgid "Zapisz swoje wyniki!"
 msgstr "Save your results!"
@@ -1663,19 +1746,52 @@ msgctxt "checkpoint-position-puzzle-ask"
 msgid "Zgadnij, kto to"
 msgstr "Guess who"
 
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryScore/SummaryScore.tsx:21
+msgid "Zgadzacie się w {score}%"
+msgstr "You agree on {score}%"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryScore/SummaryScore.tsx:20
+msgid "Zgadzasz się w {score}%"
+msgstr "You agree on {score}%"
+
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts:27
 msgid "Zgłaszamy wniosek formalny"
 msgstr "Raising a point of order"
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/AgreementBar/AgreementBar.tsx:23
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/AgreementBar/AgreementBar.tsx:28
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonResults/PairMatrix/PairMatrix.tsx:59
+msgid "Zgoda"
+msgstr "Agreement"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/ComparisonSummary.tsx:37
 #: src/constants/comparison.ts:10
 msgid "Zgodność"
 msgstr "Agreement"
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/utils/useResultsComparison.ts:43
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonResults/PairMatrix/PairMatrix.tsx:21
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonResults/PairMatrix/PairMatrix.tsx:21
+msgid "Zgodność par"
+msgstr "Agreement of pairs"
+
+#. placeholder {0}: other.name
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryNames/SummaryNames.tsx:43
+#~ msgid "Zmień nazwę: {0}"
+#~ msgstr "Rename: {0}"
+
+#: src/components/results/FriendName/FriendName.tsx:62
+msgid "Zmień nazwę: {name}"
+msgstr "Rename: {name}"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryFriends/SummaryFriends.tsx:17
+msgid "Znajomi w porównaniu"
+msgstr "Friends in the comparison"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/utils/useResultsComparison.ts:60
 msgid "Znajomy"
 msgstr "Friend"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/utils/useResultsComparison.ts:60
+msgid "Znajomy {letter}"
+msgstr "Friend {letter}"
 
 #: src/constants/checkpoint.ts:429
 msgctxt "checkpoint-axis-puzzle-hit"

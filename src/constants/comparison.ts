@@ -1,7 +1,7 @@
 import type { MessageDescriptor } from "@lingui/core";
 import { msg } from "@lingui/core/macro";
 
-import { Agreement } from "@/types/comparison";
+import { Agreement, AgreementLevel } from "@/types/comparison";
 
 // How two sides stand on a question, in a word. Wherever a comparison shows
 // agreement by a tint or a mark, this word says the same to someone who
@@ -11,3 +11,69 @@ export const AGREEMENT_LABELS: Record<Agreement, MessageDescriptor> = {
   [Agreement.Disagree]: msg`Niezgodność`,
   [Agreement.Neither]: msg`Brak porównania`,
 };
+
+// The lowest score of each step of the matrix of pairs, from the clear
+// agreement down. A score is on the first step whose floor it reaches.
+export const AGREEMENT_LEVEL_FLOORS: ReadonlyArray<
+  readonly [AgreementLevel, number]
+> = [
+  [AgreementLevel.StrongAgreement, 66],
+  [AgreementLevel.Agreement, 56],
+  [AgreementLevel.Even, 46],
+  [AgreementLevel.Difference, 36],
+  [AgreementLevel.StrongDifference, 0],
+];
+
+// The most people one comparison has, the taker included.
+export const MAX_COMPARED_PEOPLE = 6;
+
+// The tints of the people of a comparison, by their slot: the order they were
+// added in. Literal values of the Tailwind palette tokens named beside them,
+// as FRIEND_COLOR is (the first is that colour): the colour check of a bar
+// accepts no CSS variables.
+export const COMPARISON_TINTS: readonly string[] = [
+  "oklch(76.5% 0.177 163.223)", // --color-emerald-400
+  "oklch(74.6% 0.16 232.661)", // --color-sky-400
+  "oklch(82.8% 0.189 84.429)", // --color-amber-400
+  "oklch(70.2% 0.183 293.541)", // --color-violet-400
+  "oklch(71.2% 0.194 13.428)", // --color-rose-400
+  "oklch(84.1% 0.238 128.85)", // --color-lime-400
+];
+
+// The letters friends are told apart by, by their slot: "Znajomy A", ...
+export const COMPARISON_LETTERS: readonly string[] = [
+  "A",
+  "B",
+  "C",
+  "D",
+  "E",
+  "F",
+];
+
+// What separates the result identifiers in a comparison link. A dot is
+// never escaped in an address and is not part of an identifier.
+export const COMPARISON_LINK_SEPARATOR = ".";
+
+// The steps of the agreement of a pair, from a clear difference to a clear agreement, in
+// the order of the legend.
+export const AGREEMENT_LEVEL_ORDER: readonly AgreementLevel[] = [
+  AgreementLevel.StrongDifference,
+  AgreementLevel.Difference,
+  AgreementLevel.Even,
+  AgreementLevel.Agreement,
+  AgreementLevel.StrongAgreement,
+];
+
+// The tint of a pair by its step: the red and the green of the marks of the
+// question list, at two strengths, and the grey of an even pair. The green of
+// the design has no token in the palette: the closest one is used. A pair
+// with no score has no tint.
+export const AGREEMENT_LEVEL_CLASS_NAMES: Record<AgreementLevel, string> = {
+  [AgreementLevel.StrongDifference]: "bg-gi-red/50",
+  [AgreementLevel.Difference]: "bg-gi-red/25",
+  [AgreementLevel.Even]: "bg-gi-dark-ash",
+  [AgreementLevel.Agreement]: "bg-emerald-600/25",
+  [AgreementLevel.StrongAgreement]: "bg-emerald-600/50",
+};
+
+export const NO_AGREEMENT_LEVEL_CLASS_NAME = "bg-white";

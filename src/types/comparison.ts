@@ -12,11 +12,50 @@ export const ComparisonMode = {
 export type ComparisonMode =
   (typeof ComparisonMode)[keyof typeof ComparisonMode];
 
+// A person the taker compares with, as the comparison keeps them in this
+// browser: their result, their place in the order of adding - which gives
+// their tint and their letter and is kept when others are removed - and the
+// name the taker gave them. Absent name = the default name.
+export interface ComparedPerson {
+  resultId: string;
+  slot: number; // 0-5
+  name?: string;
+}
+
+// A comparison as this browser keeps it, one per result of the taker. Names
+// stay here: they never go into a link.
+export interface StoredComparison {
+  mode: ComparisonMode; // the kind of the other side
+  people: ComparedPerson[]; // the others, in the order of adding
+  isLettered: boolean; // the friends are told apart by letters: set once there are two, kept until none is left
+}
+
 // A friend as the other side: the person they are drawn as, and their result.
 export interface FriendSide {
   mode: typeof ComparisonMode.Friend;
   orientation: Orientation; // a person orientation whose identifier is the friend's result identifier
   result: QuizResult;
+}
+
+// Who stands in a comparison: the taker, a friend, or an orientation of the
+// quiz. An enum, like ComparisonMode.
+export const PersonKind = {
+  Taker: "taker",
+  Friend: "friend",
+  Orientation: "orientation",
+} as const;
+
+export type PersonKind = (typeof PersonKind)[keyof typeof PersonKind];
+
+// A person of a comparison as it is drawn: who they are, the name they go by
+// here, and their colour - the tint of a friend, the colour of an
+// orientation - and, for an orientation, its image.
+export interface DrawnPerson {
+  id: string;
+  kind: PersonKind;
+  name: string;
+  color?: string;
+  imageUrl?: string;
 }
 
 // An orientation of the quiz as the other side. It has answers and no result.
@@ -43,4 +82,42 @@ export interface ComparedQuestion {
   answer?: SurveyPossibleAnswer; // the taker's. Absent = the taker did not answer
   otherAnswers: SurveyPossibleAnswer[]; // the other side's: the one a friend chose, or every one that lists the orientation
   agreement: Agreement;
+}
+
+// The agreement of two people of a comparison. People are named by their
+// place in the list of the comparison, the taker first; `first` comes before
+// `second` in that list. The score is the agreement score of the two, 0-100,
+// computed as for a friend today. Absent = no question both answered.
+export interface PairAgreement {
+  first: number;
+  second: number;
+  score?: number;
+}
+
+// Where a score of a pair stands, from a clear difference to a clear
+// agreement, in five steps. An enum, like ComparisonMode.
+export const AgreementLevel = {
+  StrongDifference: "strong-difference",
+  Difference: "difference",
+  Even: "even",
+  Agreement: "agreement",
+  StrongAgreement: "strong-agreement",
+} as const;
+
+export type AgreementLevel =
+  (typeof AgreementLevel)[keyof typeof AgreementLevel];
+
+// One cell of the matrix of pairs: a pair, and the step its score is on.
+// Absent level = the pair has no score.
+export interface PairMatrixCell extends PairAgreement {
+  level?: AgreementLevel;
+}
+
+// How the questions of a comparison stand: how many the two sides agree on,
+// do not, and cannot compare, and how many of all the questions of the quiz
+// the other side has an answer to.
+export interface ComparisonCounts {
+  agreements: Record<Agreement, number>;
+  answered: number;
+  total: number;
 }
