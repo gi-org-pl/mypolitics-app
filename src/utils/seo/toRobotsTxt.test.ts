@@ -6,26 +6,54 @@ import { toRobotsTxt } from "./toRobotsTxt";
 
 const SITEMAP_URL = "https://mypolitics.pl/sitemap.xml";
 
+// The lines of the group a crawler belongs to: from its User-agent line to
+// the first empty line.
+const groupOf = (robots: string, crawler: string) => {
+  const lines = robots.split("\n");
+  const start = lines.indexOf(`User-agent: ${crawler}`);
+  const end = lines.indexOf("", start);
+
+  return lines.slice(start, end).filter((line) => !line.startsWith("User"));
+};
+
 describe("toRobotsTxt()", () => {
   describe("given a build that search engines may index", () => {
     const robots = toRobotsTxt(false, SITEMAP_URL);
 
     it("allows every crawler everywhere and names the sitemap", () => {
-      expect(robots.startsWith("User-agent: *\nAllow: /\n")).toBe(true);
+      expect(robots.startsWith("User-agent: *\nAllow: /\n\n")).toBe(true);
       expect(
         robots.endsWith("Sitemap: https://mypolitics.pl/sitemap.xml\n"),
       ).toBe(true);
     });
 
-    it("does not disallow the results, whose noindex has to be read", () => {
-      expect(robots).not.toContain("Disallow");
+    it("does not disallow the results to search engines, whose noindex has to be read", () => {
+      expect(groupOf(robots, "*")).toEqual(["Allow: /"]);
     });
 
-    it("names each crawler of language models, with the same rule", () => {
-      for (const crawler of AI_CRAWLERS) {
+    it("names each crawler of language models in one group", () => {
+      for (const crawler of [
+        "GPTBot",
+        "OAI-SearchBot",
+        "ClaudeBot",
+        "Claude-SearchBot",
+        "PerplexityBot",
+        "Google-Extended",
+        "CCBot",
+        "Applebot-Extended",
+      ]) {
         expect(robots).toContain(`User-agent: ${crawler}\n`);
       }
-      expect(robots).toContain(`User-agent: ${AI_CRAWLERS.at(-1)}\nAllow: /\n`);
+    });
+
+    it("keeps the results and sign-in away from every crawler of language models", () => {
+      for (const crawler of AI_CRAWLERS) {
+        expect(groupOf(robots, crawler)).toEqual([
+          "Disallow: /results/",
+          "Disallow: /login",
+          "Allow: /",
+        ]);
+      }
     });
   });
 

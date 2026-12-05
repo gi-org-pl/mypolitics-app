@@ -4,6 +4,7 @@ import { LEGAL_DOCUMENT_PATHS } from "./legal";
 import { PATHS } from "./paths";
 import { QUIZ_PROJECT_IDS } from "./quiz";
 import {
+  AI_CRAWLER_DISALLOWED_PATHS,
   AI_CRAWLERS,
   INDEXABLE_PATHS,
   LLMS_PATHS,
@@ -89,5 +90,19 @@ describe("AI_CRAWLERS", () => {
       "CCBot",
       "Applebot-Extended",
     ]);
+  });
+});
+
+describe("AI_CRAWLER_DISALLOWED_PATHS", () => {
+  it("closes the results and sign-in to the crawlers of language models", () => {
+    expect(AI_CRAWLER_DISALLOWED_PATHS).toEqual(["/results/", "/login"]);
+  });
+
+  it("closes no page that may be indexed", () => {
+    expect(
+      INDEXABLE_PATHS.filter((path) =>
+        AI_CRAWLER_DISALLOWED_PATHS.some((closed) => path.startsWith(closed)),
+      ),
+    ).toEqual([]);
   });
 });

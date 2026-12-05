@@ -27,8 +27,8 @@ export const LLMS_PATHS: readonly string[] = [
 ];
 
 // The crawlers of language models and AI search (#411). robots.txt names
-// each of them in a group of its own with the rule every crawler gets, so
-// that the policy is stated, and changing it for one of them is one line.
+// them in a group of their own: they may read the public pages, but not the
+// addresses in `AI_CRAWLER_DISALLOWED_PATHS`.
 export const AI_CRAWLERS: readonly string[] = [
   "GPTBot",
   "OAI-SearchBot",
@@ -38,6 +38,16 @@ export const AI_CRAWLERS: readonly string[] = [
   "Google-Extended",
   "CCBot",
   "Applebot-Extended",
+];
+
+// What the crawlers of language models may not fetch: the results, whose
+// address is a key to a person's political views, and sign-in with the
+// account it leads to. Search engines may fetch them, so that they read the
+// `noindex` there (#288); crawlers that collect text for models do not
+// reliably honour a `noindex`, so for them the addresses are closed.
+export const AI_CRAWLER_DISALLOWED_PATHS: readonly string[] = [
+  "/results/",
+  PATHS.signIn(),
 ];
 
 // What is written out when the app is built: the indexable pages as HTML,

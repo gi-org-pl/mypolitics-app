@@ -247,6 +247,12 @@ test.describe("Feature: Pages served as HTML to crawlers", () => {
     ]) {
       expect(robots).toContain(`User-agent: ${crawler}`);
     }
-    expect(robots).not.toContain("Disallow");
+    // Search engines may fetch everything, results included, to read their
+    // noindex; the crawlers of language models may not fetch the results
+    // nor sign-in.
+    expect(robots.startsWith("User-agent: *\nAllow: /\n\n")).toBe(true);
+    expect(robots).toContain(
+      "User-agent: Applebot-Extended\nDisallow: /results/\nDisallow: /login\nAllow: /\n",
+    );
   });
 });
