@@ -20,6 +20,13 @@ const createIconUrl = (content: string): string =>
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">${content}</svg>`,
   )}`;
 
+// An icon as the quizzes in use send it: a bare glyph with a size of its own
+// (12-21 by 13-19 px) and no room around it.
+const createGlyphUrl = (content: string, viewBox: string, size: number) =>
+  `data:image/svg+xml,${encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="${viewBox}">${content}</svg>`,
+  )}`;
+
 const GEAR_ICON = `${Array.from(
   { length: 8 },
   (_, index) =>
@@ -127,6 +134,29 @@ export const LongNamesRevealed: Story = {
     onReveal: fn((outcome: CheckpointOutcome) => reveal(outcome, 1)),
   },
   play: pick(LONG_END_NAME),
+};
+
+// Bare glyphs of 18 px: each drawn whole on its disc, in the rows as on the
+// caps of the bar.
+export const BareGlyphs: Story = {
+  args: {
+    card: createCard(
+      {
+        orientation: {
+          ...interventionism,
+          imageUrl: createGlyphUrl(GEAR_ICON, "5 5 22 22", 18),
+        },
+        value: 44.35,
+      },
+      {
+        orientation: {
+          ...freeMarket,
+          imageUrl: createGlyphUrl(BANKNOTE_ICON, "5.5 9.5 21 13", 18),
+        },
+        value: 55.65,
+      },
+    ),
+  },
 };
 
 export const NoImages: Story = {
