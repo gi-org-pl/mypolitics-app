@@ -81,11 +81,14 @@ describe("<LanguagesSection />", () => {
 
       expect(dialog.textContent).toContain("Usunąć język „angielski”?");
       expect(dialog.textContent).toContain(
-        "Wszystkie teksty quizu w tym języku",
+        "Zniknie razem ze wszystkimi tekstami quizu w tym języku.",
       );
       expect(onRemove).not.toHaveBeenCalled();
 
-      fireEvent.click(within(dialog).getByRole("button", { name: "Usuń" }));
+      fireEvent.keyDown(
+        within(dialog).getByRole("slider", { name: "Przesuń, aby usunąć" }),
+        { key: "Enter" },
+      );
 
       expect(onRemove).toHaveBeenCalledWith("en");
     });
