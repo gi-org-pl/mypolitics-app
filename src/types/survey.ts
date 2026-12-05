@@ -55,6 +55,7 @@ export interface Survey {
   categories: SurveyCategory[]; // in the API's order
   axes: SurveyAxis[]; // in the API's order
   questions: SurveyQuestion[]; // in the API's order, at least one
+  totalSolvedSurveys?: number; // how many times the quiz's project was solved, read with the project; absent when the API does not say
   resultModules: ResultModule[]; // in the order they are drawn; at most one header, and it comes first
 }
 

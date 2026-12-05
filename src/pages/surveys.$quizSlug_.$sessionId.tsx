@@ -1,8 +1,13 @@
-import { Navigate, useParams } from "react-router";
+import { type MetaArgs, Navigate, useParams } from "react-router";
 
 import { Error404 } from "@/components/shared/Error404/Error404";
 import { PATHS } from "@/constants/paths";
+import { withParentMeta } from "@/utils/document/withParentMeta";
 import { getProjectId } from "@/utils/survey/getProjectId";
+
+// A legacy address never reaches the index.
+export const meta = ({ matches }: MetaArgs) =>
+  withParentMeta(matches, [{ name: "robots", content: "noindex" }]);
 
 // The address of a session in the legacy app: /surveys/:quizSlug/:sessionId.
 // Links to it keep working: the address becomes the questionnaire of the quiz

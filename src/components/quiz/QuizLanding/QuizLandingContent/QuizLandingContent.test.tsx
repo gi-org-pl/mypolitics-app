@@ -30,9 +30,11 @@ describe("<QuizLandingContent />", () => {
     it("links to the questionnaire of the quiz", () => {
       renderContent();
 
-      expect(
-        screen.getByRole("link", { name: "Rozwiąż quiz" }),
-      ).toHaveAttribute("href", "/surveys/mypolitics");
+      for (const link of screen.getAllByRole("link", {
+        name: "Rozwiąż quiz",
+      })) {
+        expect(link).toHaveAttribute("href", "/surveys/mypolitics");
+      }
     });
   });
 });
