@@ -1,11 +1,15 @@
 import { describe, expect, it } from "vitest";
+import { QUIZ_COMPARE_LABELS } from "@/constants/result-modules";
 import {
-  IDENTITY_SURVEY_ID,
+  IDENTITY_PROJECT_ID,
+  IDENTITY_SLUG,
   LIVE_QUIZ_IDS,
   OWN_RECORD_IDS,
-  PRESIDENTIAL_SURVEY_ID,
+  PRESIDENTIAL_PROJECT_ID,
+  PRESIDENTIAL_SLUG,
 } from "@/constants/result-modules.fixtures";
 import { readQuizOrientations } from "@/services/api/utils/orientation/readQuizOrientations";
+import { addCompareLabel } from "@/services/api/utils/result-module/addCompareLabel";
 import { getOwnResultModules } from "@/services/api/utils/result-module/getOwnResultModules";
 import { readResultModules } from "@/services/api/utils/result-module/readResultModules";
 import { type Survey, SurveyLoadStatus } from "@/types/survey";
@@ -348,27 +352,48 @@ describe("readSurvey()", () => {
     });
 
     describe.each([
-      ["the identity quiz", IDENTITY_SURVEY_ID, 5],
-      ["the presidential quiz", PRESIDENTIAL_SURVEY_ID, 4],
-    ])("given %s, which the app keeps a list for", (_, surveyId, count) => {
+      ["the identity quiz", IDENTITY_SLUG, IDENTITY_PROJECT_ID, 5],
+      ["the presidential quiz", PRESIDENTIAL_SLUG, PRESIDENTIAL_PROJECT_ID, 4],
+    ])("given %s, which the app keeps a list for", (_, slug, projectId, count) => {
+      // Any survey of the quiz's project: the list is found through the
+      // project, whatever the identifier of the survey.
+      const surveyId = SURVEY_ID;
       const liveQuiz = {
-        orientations: LIVE_QUIZ_IDS[surveyId].orientationIds.map((id) => ({
+        projectId,
+        orientations: LIVE_QUIZ_IDS[slug].orientationIds.map((id) => ({
           id,
         })),
-        axis: LIVE_QUIZ_IDS[surveyId].axisIds.map((id) => ({ id })),
+        axis: LIVE_QUIZ_IDS[slug].axisIds.map((id) => ({ id })),
       };
       const known = {
-        orientationIds: new Set(LIVE_QUIZ_IDS[surveyId].orientationIds),
-        axisIds: new Set(LIVE_QUIZ_IDS[surveyId].axisIds),
+        orientationIds: new Set(LIVE_QUIZ_IDS[slug].orientationIds),
+        axisIds: new Set(LIVE_QUIZ_IDS[slug].axisIds),
       };
+      const withCompareLabel = (
+        modules: ReturnType<typeof readResultModules>,
+        language: string,
+      ) =>
+        addCompareLabel(
+          modules,
+          QUIZ_COMPARE_LABELS[slug][language] ?? QUIZ_COMPARE_LABELS[slug].pl,
+        );
 
-      it("holds the app's own list when the reply has none, read with readResultModules", () => {
+      it("holds the app's own list when the reply has none, read with readResultModules, with the quiz's name of the comparison", () => {
         const { resultModules } = read(liveQuiz, surveyId);
 
         expect(resultModules).toHaveLength(count);
         expect(resultModules).toEqual(
-          readResultModules(getOwnResultModules(surveyId, LANGUAGE), known),
+          withCompareLabel(
+            readResultModules(getOwnResultModules(slug, LANGUAGE), known),
+            LANGUAGE,
+          ),
         );
+      });
+
+      it("holds no list of the app for the same reply without its project", () => {
+        const { projectId: _projectId, ...withoutProject } = liveQuiz;
+
+        expect(read(withoutProject, surveyId).resultModules).toEqual([]);
       });
 
       it.each([
@@ -391,9 +416,10 @@ describe("readSurvey()", () => {
         );
 
         expect(english).toEqual(
-          readResultModules(getOwnResultModules(surveyId, "en"), known).map(
-            ({ copies }) => copies,
-          ),
+          withCompareLabel(
+            readResultModules(getOwnResultModules(slug, "en"), known),
+            "en",
+          ).map(({ copies }) => copies),
         );
         expect(english).not.toEqual(polish);
       });
@@ -414,11 +440,25 @@ describe("readSurvey()", () => {
         ).toEqual(readResultModules(resultModules, known));
       });
 
+      it("names the comparison on a header of the reply too", () => {
+        const resultModules = [
+          { id: "api-header", type: "header", position: 0 },
+        ];
+        const [header] = read(
+          { ...liveQuiz, resultModules },
+          surveyId,
+        ).resultModules;
+
+        expect(header.copies["label.compare"]).toBe(
+          QUIZ_COMPARE_LABELS[slug].pl,
+        );
+      });
+
       it("keeps only the orientations and axes that were read", () => {
-        const [header] = getOwnResultModules(surveyId, LANGUAGE);
+        const [header] = getOwnResultModules(slug, LANGUAGE);
         const [orientationId] = header.orientationIds ?? [];
         const { resultModules } = read(
-          { orientations: [{ id: orientationId }] },
+          { projectId, orientations: [{ id: orientationId }] },
           surveyId,
         );
 
@@ -863,15 +903,16 @@ describe("readSurvey()", () => {
     it.each([
       ["the identity quiz", identityQuizSurvey],
       ["the presidential quiz", presidentialQuizSurvey],
-    ])("has no result modules for %s under another identifier: the API does not send the list yet", (_, response) => {
-      expect(read(response).resultModules).toEqual([]);
+    ])("has no result modules for %s without its project: the app finds its list through the project", (_, response) => {
+      const { projectId: _projectId, ...withoutProject } = response;
+
+      expect(read(withoutProject).resultModules).toEqual([]);
     });
 
     it.each([
       [
         "the identity quiz",
         identityQuizSurvey,
-        IDENTITY_SURVEY_ID,
         [
           OWN_RECORD_IDS.identityHeader,
           OWN_RECORD_IDS.identityIdeologies,
@@ -883,7 +924,6 @@ describe("readSurvey()", () => {
       [
         "the presidential quiz",
         presidentialQuizSurvey,
-        PRESIDENTIAL_SURVEY_ID,
         [
           OWN_RECORD_IDS.presidentialHeader,
           OWN_RECORD_IDS.presidentialCandidates,
@@ -891,10 +931,8 @@ describe("readSurvey()", () => {
           OWN_RECORD_IDS.presidentialCategories,
         ],
       ],
-    ])("holds the app's own list for %s under its own identifier", (_, response, surveyId, ids) => {
-      expect(
-        read(response, surveyId).resultModules.map(({ id }) => id),
-      ).toEqual(ids);
+    ])("holds the app's own list for %s through its project, whatever the identifier of the survey", (_, response, ids) => {
+      expect(read(response).resultModules.map(({ id }) => id)).toEqual(ids);
     });
 
     it("reads the identity quiz: 102 questions, 5 plain categories, 18 axes with packed names", () => {

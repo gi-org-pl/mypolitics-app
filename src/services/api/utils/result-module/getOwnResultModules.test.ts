@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 
 import { OWN_RESULT_MODULES } from "@/constants/result-modules";
 import {
-  IDENTITY_SURVEY_ID,
-  PRESIDENTIAL_SURVEY_ID,
+  IDENTITY_SLUG,
+  PRESIDENTIAL_SLUG,
 } from "@/constants/result-modules.fixtures";
 
 import { getOwnResultModules } from "./getOwnResultModules";
@@ -18,8 +18,8 @@ const getTitles = (surveyId: string, language: string) =>
 describe("getOwnResultModules()", () => {
   describe("given a survey the app keeps a list for", () => {
     it.each([
-      [IDENTITY_SURVEY_ID],
-      [PRESIDENTIAL_SURVEY_ID],
+      [IDENTITY_SLUG],
+      [PRESIDENTIAL_SLUG],
     ])("returns every record of the list of %s, in its order, in the language asked for", (surveyId) => {
       expect(getOwnResultModules(surveyId, "en")).toEqual(
         OWN_RESULT_MODULES[surveyId].map((record) =>
@@ -29,14 +29,14 @@ describe("getOwnResultModules()", () => {
     });
 
     it("holds the texts of the identity quiz in Polish and in English", () => {
-      expect(getTitles(IDENTITY_SURVEY_ID, "pl")).toEqual([
+      expect(getTitles(IDENTITY_SLUG, "pl")).toEqual([
         undefined,
         "Ideologie",
         "Tożsamość",
         undefined,
         "Partie",
       ]);
-      expect(getTitles(IDENTITY_SURVEY_ID, "en")).toEqual([
+      expect(getTitles(IDENTITY_SLUG, "en")).toEqual([
         undefined,
         "Ideologies",
         "Identity",
@@ -45,34 +45,28 @@ describe("getOwnResultModules()", () => {
       ]);
     });
 
-    it("holds the label of the link and the name of the comparison of the presidential quiz in Polish and in English", () => {
-      expect(
-        getOwnResultModules(PRESIDENTIAL_SURVEY_ID, "pl")[0].copies,
-      ).toEqual([
+    it("holds the label of the link of the presidential quiz in Polish and in English, and no name of the comparison", () => {
+      expect(getOwnResultModules(PRESIDENTIAL_SLUG, "pl")[0].copies).toEqual([
         { key: "label.link", value: "Program" },
-        { key: "label.compare", value: "Z kandydatem" },
       ]);
-      expect(
-        getOwnResultModules(PRESIDENTIAL_SURVEY_ID, "en")[0].copies,
-      ).toEqual([
+      expect(getOwnResultModules(PRESIDENTIAL_SLUG, "en")[0].copies).toEqual([
         { key: "label.link", value: "Programme" },
-        { key: "label.compare", value: "With a candidate" },
       ]);
     });
 
     it("falls back to Polish for a language the list is not written in", () => {
-      expect(getOwnResultModules(IDENTITY_SURVEY_ID, "de")).toEqual(
-        getOwnResultModules(IDENTITY_SURVEY_ID, "pl"),
+      expect(getOwnResultModules(IDENTITY_SLUG, "de")).toEqual(
+        getOwnResultModules(IDENTITY_SLUG, "pl"),
       );
     });
 
     it("leaves a setting as it is in every language", () => {
       for (const language of ["pl", "en"]) {
         expect(
-          getOwnResultModules(PRESIDENTIAL_SURVEY_ID, language)[1].config,
+          getOwnResultModules(PRESIDENTIAL_SLUG, language)[1].config,
         ).toContainEqual({ key: "visibleRows", value: 13 });
         expect(
-          getOwnResultModules(IDENTITY_SURVEY_ID, language)[4].config,
+          getOwnResultModules(IDENTITY_SLUG, language)[4].config,
         ).toContainEqual({ key: "selection", value: "linked_to_leader" });
       }
     });
@@ -80,22 +74,24 @@ describe("getOwnResultModules()", () => {
     it("leaves the list it keeps as it is", () => {
       const before = structuredClone(OWN_RESULT_MODULES);
 
-      getOwnResultModules(IDENTITY_SURVEY_ID, "en");
+      getOwnResultModules(IDENTITY_SLUG, "en");
 
       expect(OWN_RESULT_MODULES).toEqual(before);
     });
   });
 
-  describe("given any other survey", () => {
+  describe("given any other quiz, or none", () => {
     it.each([
-      ["96032c50-f243-4d2c-86a5-9088dd077417"],
+      ["wyborczy-2023"],
+      ["60beb898-a4e4-4160-88c4-07a9931ab499"],
       [""],
-      ["mypolitics"],
+      ["MyPolitics"],
       ["constructor"],
       ["toString"],
       ["__proto__"],
-    ])("returns an empty list for %j", (surveyId) => {
-      expect(getOwnResultModules(surveyId, "pl")).toEqual([]);
+      [undefined],
+    ])("returns an empty list for %j", (slug) => {
+      expect(getOwnResultModules(slug, "pl")).toEqual([]);
     });
   });
 });

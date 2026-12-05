@@ -48,7 +48,6 @@ describe("surveyResponseSchema", () => {
           isPublic: true,
           logoUrl: "https://example.com/logo.png",
           imageUrl: "https://example.com/image.svg",
-          projectId: "5ab50822",
           version: "mp-qt-1",
           authors: [],
           questions: [],

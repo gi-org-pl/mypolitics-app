@@ -6,6 +6,12 @@
 export const IDENTITY_SURVEY_ID = "60beb898-a4e4-4160-88c4-07a9931ab499";
 export const PRESIDENTIAL_SURVEY_ID = "270f6c12-6551-4661-bfcf-52635a703928";
 
+// The slugs the lists are kept by, and the projects of the two quizzes.
+export const IDENTITY_SLUG = "mypolitics";
+export const PRESIDENTIAL_SLUG = "prezydencki2025";
+export const IDENTITY_PROJECT_ID = "5ab50822-e95e-4c7c-a1d6-14aceb68f108";
+export const PRESIDENTIAL_PROJECT_ID = "69ef6c38-7292-4096-a9ef-a58e682dbfde";
+
 // The identifiers of the records of the app's own lists, by what each record
 // is: a test names a record, and does not repeat its identifier.
 export const OWN_RECORD_IDS = {
@@ -24,7 +30,7 @@ export const LIVE_QUIZ_IDS: Record<
   string,
   { orientationIds: string[]; axisIds: string[] }
 > = {
-  [IDENTITY_SURVEY_ID]: {
+  [IDENTITY_SLUG]: {
     orientationIds: [
       "cb5e42d2-f2b6-4725-9cbb-21ab7fef818c",
       "756d7fd2-0bb3-414d-b3c6-9dd639b3a257",
@@ -106,7 +112,7 @@ export const LIVE_QUIZ_IDS: Record<
       "092ea01d-2d31-4ee2-ae30-deffa1c7c096",
     ],
   },
-  [PRESIDENTIAL_SURVEY_ID]: {
+  [PRESIDENTIAL_SLUG]: {
     orientationIds: [
       "50208528-a7de-4d9a-ba99-529ad8b85776",
       "565946a2-6622-4fb6-8eee-196408544e9a",

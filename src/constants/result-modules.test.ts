@@ -1,23 +1,27 @@
 import { describe, expect, it } from "vitest";
-
+import {
+  RESULT_MODULE_KEYS,
+  RESULT_MODULE_TYPES,
+  RESULT_MODULE_VALUE_DEFINITIONS,
+} from "@/constants/results";
 import { getOwnResultModules } from "@/services/api/utils/result-module/getOwnResultModules";
 import { readResultModules } from "@/services/api/utils/result-module/readResultModules";
-import type { OwnResultModule } from "@/types/results";
+import type { OwnResultModule, ResultModuleKey } from "@/types/results";
 import { resolveResult } from "@/utils/result-modules/resolveResult";
 import { getModuleValues } from "@/utils/result-modules/values/getModuleValues";
 
-import { OWN_RESULT_MODULES } from "./result-modules";
+import { OWN_RESULT_MODULES, QUIZ_COMPARE_LABELS } from "./result-modules";
 import {
-  IDENTITY_SURVEY_ID,
+  IDENTITY_SLUG,
   LIVE_QUIZ_IDS,
   OWN_RECORD_IDS,
-  PRESIDENTIAL_SURVEY_ID,
+  PRESIDENTIAL_SLUG,
 } from "./result-modules.fixtures";
 import { OWN_LIST_RESULTS } from "./result-modules-resolved.fixtures";
 
 const SURVEYS = [
-  ["the identity quiz", IDENTITY_SURVEY_ID],
-  ["the presidential quiz", PRESIDENTIAL_SURVEY_ID],
+  ["the identity quiz", IDENTITY_SLUG],
+  ["the presidential quiz", PRESIDENTIAL_SLUG],
 ] as const;
 
 // What a record held as fields of its own before everything about a module
@@ -33,6 +37,80 @@ const FIELDS_BEFORE = [
   "marker",
   "visibleRows",
 ];
+
+// The slug of the list each quiz of the resolved results is read with.
+const SLUG_BY_NAME: Record<string, string> = {
+  "the identity quiz": IDENTITY_SLUG,
+  "the presidential quiz": PRESIDENTIAL_SLUG,
+};
+
+// What the API accepts on a record (`POST /v1/survey/{id}/result-sections`):
+// a lower-case UUID v4 for every identifier, and a colour as #RRGGBB - the
+// app's own colour check takes more.
+const UUID_V4_PATTERN =
+  /^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/;
+const API_COLOR_PATTERN = /^#[\da-f]{6}$/i;
+
+// Every way a record of a list differs from what the API accepts: a key its
+// type does not have, a key in the list its kind does not belong to, a value
+// its key does not allow, an identifier that is not a lower-case UUID v4, a
+// text without Polish. Empty for a record the API takes as it is.
+const findApiProblems = (record: OwnResultModule): string[] => {
+  const problems: string[] = [];
+  const keys: readonly ResultModuleKey[] = RESULT_MODULE_KEYS[record.type];
+  const isKey = (key: string): key is ResultModuleKey =>
+    (keys as readonly string[]).includes(key);
+
+  for (const id of [
+    record.id,
+    ...(record.orientationIds ?? []),
+    ...(record.axisIds ?? []),
+  ]) {
+    if (!UUID_V4_PATTERN.test(id)) problems.push(`id ${id}`);
+  }
+
+  for (const { key, value } of record.config ?? []) {
+    if (!isKey(key)) {
+      problems.push(`config ${key}: not a key of ${record.type}`);
+      continue;
+    }
+
+    const definition = RESULT_MODULE_VALUE_DEFINITIONS[key];
+
+    if (definition.kind === "localizedText") {
+      problems.push(`config ${key}: a text`);
+    } else if (definition.kind === "choice") {
+      if (!(definition.choices as readonly string[]).includes(String(value))) {
+        problems.push(`config ${key}: ${value}`);
+      }
+    } else if (definition.kind === "number") {
+      const isOff = "off" in definition && value === definition.off?.word;
+      const isInRange =
+        Number.isSafeInteger(value) &&
+        Number(value) >= definition.min &&
+        Number(value) <= definition.max;
+
+      if (!isOff && !isInRange) problems.push(`config ${key}: ${value}`);
+    } else if (
+      definition.kind === "color" &&
+      !API_COLOR_PATTERN.test(String(value))
+    ) {
+      problems.push(`config ${key}: ${value}`);
+    }
+  }
+
+  for (const { key, value } of record.copies ?? []) {
+    if (!isKey(key)) {
+      problems.push(`copies ${key}: not a key of ${record.type}`);
+    } else if (RESULT_MODULE_VALUE_DEFINITIONS[key].kind !== "localizedText") {
+      problems.push(`copies ${key}: not a text`);
+    }
+
+    if (!value.pl?.trim()) problems.push(`copies ${key}: no Polish`);
+  }
+
+  return problems;
+};
 
 // The keys that are settings: the ones the old result pages had in code.
 const SETTINGS = ["selection", "groupBy", "marker", "visibleRows", "lowMatch"];
@@ -60,8 +138,8 @@ const withOrientationIds = (resolved: unknown): unknown =>
 describe("OWN_RESULT_MODULES", () => {
   it("keeps a list for the identity quiz and the presidential quiz, and for no other", () => {
     expect(Object.keys(OWN_RESULT_MODULES)).toEqual([
-      IDENTITY_SURVEY_ID,
-      PRESIDENTIAL_SURVEY_ID,
+      IDENTITY_SLUG,
+      PRESIDENTIAL_SLUG,
     ]);
   });
 
@@ -113,7 +191,7 @@ describe("OWN_RESULT_MODULES", () => {
   describe("given the list of the identity quiz", () => {
     it("is the header, then per column the modules of the old identity result", () => {
       expect(
-        OWN_RESULT_MODULES[IDENTITY_SURVEY_ID].map((record) => [
+        OWN_RESULT_MODULES[IDENTITY_SLUG].map((record) => [
           record.type,
           record.column,
           findValue(record, "title"),
@@ -131,7 +209,7 @@ describe("OWN_RESULT_MODULES", () => {
     // the parties: that is the order on a narrow screen, and on a wide one
     // the axes fill the first column and the other three the second.
     it("is written in the order it is drawn in, which is the order of the old page", () => {
-      const positions = OWN_RESULT_MODULES[IDENTITY_SURVEY_ID].map(
+      const positions = OWN_RESULT_MODULES[IDENTITY_SLUG].map(
         ({ position }) => position,
       );
 
@@ -139,7 +217,7 @@ describe("OWN_RESULT_MODULES", () => {
     });
 
     it("names the closest identity below a partial match as well, in the header with a notice and on the identity card", () => {
-      const [header, , archetype] = OWN_RESULT_MODULES[IDENTITY_SURVEY_ID];
+      const [header, , archetype] = OWN_RESULT_MODULES[IDENTITY_SLUG];
 
       expect(findValue(header, "lowMatch")).toBe("named");
       expect(findValue(header, "label.lowMatch")).toEqual({
@@ -150,7 +228,7 @@ describe("OWN_RESULT_MODULES", () => {
     });
 
     it("says that there is no closest party when no party is linked to a leader", () => {
-      const parties = OWN_RESULT_MODULES[IDENTITY_SURVEY_ID].at(-1);
+      const parties = OWN_RESULT_MODULES[IDENTITY_SLUG].at(-1);
 
       expect(parties && findValue(parties, "label.empty")).toEqual({
         pl: "Brak najbliższej partii",
@@ -159,7 +237,7 @@ describe("OWN_RESULT_MODULES", () => {
     });
 
     it("explains the axes and the parties as the old page did", () => {
-      const [, axes, , , parties] = OWN_RESULT_MODULES[IDENTITY_SURVEY_ID];
+      const [, axes, , , parties] = OWN_RESULT_MODULES[IDENTITY_SLUG];
 
       expect(findValue(axes, "description")).toMatchObject({
         pl: expect.stringMatching(/^Oś określa bliskość do ideologii\. /),
@@ -173,7 +251,7 @@ describe("OWN_RESULT_MODULES", () => {
   });
 
   describe("given the map of the identity quiz", () => {
-    const [map] = OWN_RESULT_MODULES[IDENTITY_SURVEY_ID].filter(
+    const [map] = OWN_RESULT_MODULES[IDENTITY_SLUG].filter(
       ({ type }) => type === "nolan_chart",
     );
 
@@ -203,7 +281,7 @@ describe("OWN_RESULT_MODULES", () => {
   describe("given the list of the presidential quiz", () => {
     it("is the header, then per column the modules of the old presidential result", () => {
       expect(
-        OWN_RESULT_MODULES[PRESIDENTIAL_SURVEY_ID].map((record) => [
+        OWN_RESULT_MODULES[PRESIDENTIAL_SLUG].map((record) => [
           record.type,
           record.column,
           findValue(record, "title"),
@@ -217,15 +295,11 @@ describe("OWN_RESULT_MODULES", () => {
     });
 
     it("names the link of the header in both languages", () => {
-      const [header] = OWN_RESULT_MODULES[PRESIDENTIAL_SURVEY_ID];
+      const [header] = OWN_RESULT_MODULES[PRESIDENTIAL_SLUG];
 
       expect(header.config).toBeUndefined();
       expect(header.copies).toEqual([
         { key: "label.link", value: { pl: "Program", en: "Programme" } },
-        {
-          key: "label.compare",
-          value: { pl: "Z kandydatem", en: "With a candidate" },
-        },
       ]);
     });
   });
@@ -313,12 +387,12 @@ describe("OWN_RESULT_MODULES", () => {
   // resolve to what is written out for them, value by value.
   describe.each(
     OWN_LIST_RESULTS,
-  )("given the list of %s and a result of that quiz", (_, survey, result, expected) => {
+  )("given the list of %s and a result of that quiz", (name, survey, result, expected) => {
     const resolved = resolveResult(survey, result);
 
     it("resolves the app's own list, with every record of it", () => {
       expect(survey.resultModules.map(({ id }) => id)).toEqual(
-        OWN_RESULT_MODULES[survey.id].map(({ id }) => id),
+        OWN_RESULT_MODULES[SLUG_BY_NAME[name]].map(({ id }) => id),
       );
     });
 
@@ -378,6 +452,108 @@ describe("OWN_RESULT_MODULES", () => {
           })),
         );
       });
+    });
+  });
+});
+
+describe("the lists as input of the API", () => {
+  describe.each(
+    Object.entries(OWN_RESULT_MODULES),
+  )("given the list of %s", (_, records) => {
+    it("holds only records the API takes as they are", () => {
+      expect(
+        records.map((record) => [record.id, findApiProblems(record)]),
+      ).toEqual(records.map(({ id }) => [id, []]));
+    });
+
+    it("holds only types the API knows, and each record identifier once", () => {
+      for (const { type } of records) {
+        expect(RESULT_MODULE_TYPES).toContain(type);
+      }
+
+      const ids = records.map(({ id }) => id);
+
+      expect(new Set(ids).size).toBe(ids.length);
+    });
+
+    it("holds no name of the comparison: the app adds it, the API does not take it", () => {
+      expect(
+        records.flatMap(({ copies = [] }) =>
+          copies.filter(({ key }) => key === "label.compare"),
+        ),
+      ).toEqual([]);
+    });
+  });
+
+  describe("given a record the API would not take", () => {
+    it("names every problem", () => {
+      expect(
+        findApiProblems({
+          id: "E7A3DBE2-B263-444A-B686-F7C801C17879",
+          type: "nolan_chart",
+          position: 0,
+          axisIds: ["axis-1"],
+          config: [
+            { key: "color.topLeft", value: "oklch(70% 0.1 20)" },
+            { key: "marker", value: 50 },
+            { key: "description", value: "Opis" },
+          ],
+          copies: [
+            { key: "label.compare", value: { pl: "Z kandydatem" } },
+            { key: "title", value: { pl: "Kompas" } },
+            { key: "label.centre", value: { pl: "", en: "Centre" } },
+          ],
+        }),
+      ).toEqual([
+        "id E7A3DBE2-B263-444A-B686-F7C801C17879",
+        "id axis-1",
+        "config color.topLeft: oklch(70% 0.1 20)",
+        "config marker: not a key of nolan_chart",
+        "config description: a text",
+        "copies label.compare: not a key of nolan_chart",
+        "copies title: not a key of nolan_chart",
+        "copies label.centre: no Polish",
+      ]);
+    });
+
+    it("names a choice, a number or a setting the API does not allow", () => {
+      expect(
+        findApiProblems({
+          id: "e7a3dbe2-b263-444a-b686-f7c801c17879",
+          type: "horizontal_bar",
+          position: 0,
+          config: [
+            { key: "selection", value: "nobody" },
+            { key: "visibleRows", value: 0 },
+            { key: "groupBy", value: "category" },
+          ],
+          copies: [{ key: "selection", value: { pl: "Wszystkie" } }],
+        }),
+      ).toEqual([
+        "config selection: nobody",
+        "config visibleRows: 0",
+        "copies selection: not a text",
+      ]);
+    });
+
+    it("takes the word that switches a marker off", () => {
+      expect(
+        findApiProblems({
+          id: "e7a3dbe2-b263-444a-b686-f7c801c17879",
+          type: "multi_axis",
+          position: 0,
+          config: [{ key: "marker", value: "none" }],
+        }),
+      ).toEqual([]);
+    });
+  });
+});
+
+describe("QUIZ_COMPARE_LABELS", () => {
+  it("names the comparison of every quiz with a list, in Polish and in English", () => {
+    expect(QUIZ_COMPARE_LABELS).toEqual({
+      mypolitics: { pl: "Z tożsamością", en: "With an identity" },
+      prezydencki2025: { pl: "Z kandydatem", en: "With a candidate" },
     });
   });
 });

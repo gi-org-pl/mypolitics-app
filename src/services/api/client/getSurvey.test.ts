@@ -16,6 +16,7 @@ const SURVEY_URL = `/v1/survey/${SURVEY_ID}`;
 
 const surveyResponse = {
   id: SURVEY_ID,
+  projectId: "5ab50822-e95e-4c7c-a1d6-14aceb68f108",
   title: "myPolitics Quiz Tożsamościowy",
   type: "OFFICIAL",
   defaultLanguage: "pl",
