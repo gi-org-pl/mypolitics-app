@@ -1864,10 +1864,6 @@ msgstr "Size of the place you live in"
 msgid "Wieś"
 msgstr "Village"
 
-#: src/components/home/HomeQuizCard/HomeQuizCard.constants.ts:5
-#~ msgid "Wkrótce"
-#~ msgstr "Coming soon"
-
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts:13
 msgid "Wolę nie podawać"
 msgstr "I prefer not to say"
