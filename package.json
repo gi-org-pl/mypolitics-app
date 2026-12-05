@@ -10,6 +10,7 @@
     "prebuild": "yarn i18n:compile",
     "dev": "yarn prebuild && yarn vite",
     "build": "yarn prebuild && npx react-router build",
+    "typecheck": "yarn prebuild && react-router typegen && tsc -b",
     "test": "yarn prebuild && vitest",
     "test:coverage": "yarn prebuild && vitest run --coverage",
     "e2e": "playwright test",
