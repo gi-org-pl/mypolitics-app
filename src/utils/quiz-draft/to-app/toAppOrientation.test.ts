@@ -47,6 +47,21 @@ describe("toAppOrientation()", () => {
     });
   });
 
+  describe("given a colour", () => {
+    it("draws a palette id in the palette's colour", () => {
+      const withColor = (value: string | number) =>
+        toAppOrientation(
+          { ...orientation, config: [{ key: "color", value }] },
+          "pl",
+          "pl",
+        ).color;
+
+      expect(withColor(22)).toBe("#4C75B2");
+      expect(withColor(99)).toBeUndefined();
+      expect(withColor("#FFFFFF")).toBeUndefined();
+    });
+  });
+
   describe("given each kind", () => {
     it("maps the four kinds the app knows, and others to other", () => {
       expect(
