@@ -1,10 +1,9 @@
 import { fireEvent, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-
+import type { QuizExample } from "@/types/quiz-example";
 import { createOrientation } from "@/utils/vitest/createOrientation";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
-import type { QuizExample } from "../QuizExampleResults.types";
 import { QuizExampleChips } from "./QuizExampleChips";
 
 const example = (seed: number, name?: string, imageUrl?: string) =>

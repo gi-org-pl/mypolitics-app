@@ -1,11 +1,10 @@
+import {
+  QUIZ_EXAMPLE_COUNT,
+  QUIZ_EXAMPLE_MAX_TRIES,
+} from "@/constants/quiz-example";
+import type { QuizExample } from "@/types/quiz-example";
 import type { Survey } from "@/types/survey";
 import { resolveResult } from "@/utils/result-modules/resolveResult";
-
-import {
-  EXAMPLE_COUNT,
-  EXAMPLE_MAX_TRIES,
-} from "../QuizExampleResults.constants";
-import type { QuizExample } from "../QuizExampleResults.types";
 import { createExampleAnswers } from "./createExampleAnswers";
 import { getExampleResult } from "./getExampleResult";
 import { getLeadingOrientation } from "./getLeadingOrientation";
@@ -18,8 +17,8 @@ import { getLeadingOrientation } from "./getLeadingOrientation";
 export const getQuizExamples = (
   survey: Survey,
   slug: string,
-  count = EXAMPLE_COUNT,
-  maxTries = EXAMPLE_MAX_TRIES,
+  count = QUIZ_EXAMPLE_COUNT,
+  maxTries = QUIZ_EXAMPLE_MAX_TRIES,
 ): QuizExample[] => {
   const examples: QuizExample[] = [];
   const leaders = new Set<string | undefined>();

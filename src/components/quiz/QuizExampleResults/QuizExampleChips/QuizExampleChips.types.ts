@@ -1,4 +1,4 @@
-import type { QuizExample } from "../QuizExampleResults.types";
+import type { QuizExample } from "@/types/quiz-example";
 
 export interface QuizExampleChipsProps {
   examples: QuizExample[];
