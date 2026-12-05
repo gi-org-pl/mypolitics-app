@@ -211,6 +211,10 @@ msgctxt "checkpoint-axis-puzzle-hit"
 msgid "Trafione!"
 msgstr "Spot on!"
 
+#: src/components/results/NolanChart/ContributionsDialog/utils/useArrowMoves.ts
+msgid "wyraźnie"
+msgstr "clearly"
+
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts
 msgid "Inna"
 msgstr "Other"
@@ -335,6 +339,11 @@ msgstr "Join the Discord of the Generacja Innowacja Foundation"
 msgid "Wybierz plik"
 msgstr "Choose a file"
 
+#: src/components/results/NolanChart/ContributionsDialog/TopAnswersGroup/TopAnswerCard/TopAnswerCard.tsx
+#: src/components/results/NolanChart/ContributionsDialog/utils/useArrowMoves.ts
+msgid "w dół"
+msgstr "down"
+
 #: src/components/survey/SurveyControls/SurveyControlsResetModal/SurveyControlsResetModal.tsx
 msgid "Rozpocząć od nowa?"
 msgstr "Start over?"
@@ -423,6 +432,10 @@ msgstr "Traits"
 msgid "Wyborcze"
 msgstr "Electoral"
 
+#: src/components/results/NolanChart/ContributionsDialog/CategoryStops/CategoryStop/CategoryStop.tsx
+msgid "Pytanie {first} przesunęło Cię {moves}."
+msgstr "Question {first} moved you {moves}."
+
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts
 msgid "Wieś"
 msgstr "Village"
@@ -507,6 +520,10 @@ msgstr "Only {percent}% of people are for the thesis “{thesis}”."
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts
 msgid "Miasto od 50 do 200 tys. mieszkańców"
 msgstr "City of 50,000 to 200,000 residents"
+
+#: src/components/results/NolanChart/ContributionsDialog/CategoryStops/CategoryStops.tsx
+msgid "{minor}: prawie bez wpływu."
+msgstr "{minor}: hardly any effect."
 
 #: src/constants/glossary.ts
 msgid "Pokazuje możliwy wynik quizu z najwyższym procentem dopasowania, z jego obrazkiem i opisem. Procent to punkty zdobyte w odpowiedziach podzielone przez najwięcej punktów, jakie ten wynik mógł zdobyć w quizie. Poniżej 50% nagłówek nie mówi o dopasowaniu, chyba że autor quizu zdecydował inaczej."
@@ -770,6 +787,11 @@ msgctxt "checkpoint-new-trait"
 msgid "Proszę, proszę"
 msgstr "Well, well"
 
+#: src/components/results/NolanChart/ContributionsDialog/TopAnswersGroup/TopAnswerCard/TopAnswerCard.tsx
+#: src/components/results/NolanChart/ContributionsDialog/utils/useArrowMoves.ts
+msgid "w prawo"
+msgstr "right"
+
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-axis-puzzle-ask"
 msgid "Po której stronie wypadasz na tym etapie quizu? Zgadnij!"
@@ -794,6 +816,10 @@ msgstr "Sexual orientation"
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/utils/hooks/useResultsComparison.ts
 msgid "Znajomy"
 msgstr "Friend"
+
+#: src/components/results/NolanChart/ContributionsDialog/TopAnswersGroup/TopAnswerCard/TopAnswerCard.tsx
+msgid "{direction} o {amount}"
+msgstr "{direction} by {amount}"
 
 #: src/constants/glossary.ts
 msgid "Archetyp"
@@ -939,6 +965,11 @@ msgstr "There are no quizzes of this kind yet."
 msgid "Twoje dane pozostaną całkowicie anonimowe."
 msgstr "Your data stays completely anonymous."
 
+#. placeholder {0}: top.tiedCount
+#: src/components/results/NolanChart/ContributionsDialog/TopAnswersGroup/TopAnswersGroup.tsx
+msgid "{0, plural, one {i jeszcze # odpowiedź o tej samej sile} few {i jeszcze # odpowiedzi o tej samej sile} many {i jeszcze # odpowiedzi o tej samej sile} other {i jeszcze # odpowiedzi o tej samej sile}}"
+msgstr "{0, plural, one {and # more answer that moved it as much} other {and # more answers that moved it as much}}"
+
 #: src/components/results/NolanChart/utils/useMapDescription.ts
 msgid "{xAxis}: {x}, {yAxis}: {y}"
 msgstr "{xAxis}: {x}, {yAxis}: {y}"
@@ -984,6 +1015,10 @@ msgstr "Identity"
 #: src/components/results/ResultsHeader/ResultsHeaderLinkButton/ResultsHeaderLinkButton.tsx
 msgid "{label} (otwiera się w nowej karcie)"
 msgstr "{label} (opens in a new tab)"
+
+#: src/components/results/NolanChart/ContributionsDialog/CategoryStops/CategoryStops.tsx
+msgid "{none}: nie wpływa na kompas."
+msgstr "{none}: no effect on the compass."
 
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-stats-against"
@@ -1189,6 +1224,11 @@ msgstr "Main navigation"
 msgid "Resetuj quiz"
 msgstr "Reset quiz"
 
+#. placeholder {0}: title.name
+#: src/components/results/NolanChart/NolanChart.tsx
+msgid "Jak doszedłeś do wyniku: {0}"
+msgstr "How you got your result: {0}"
+
 #: src/components/survey/SurveyResultsCalculation/SurveyResultsCalculation.constants.ts
 msgid "Liczenie wyników trwa dłużej niż zwykle. Twoje odpowiedzi są zapisane. Spróbuj ponownie za chwilę."
 msgstr "Calculating your results is taking longer than usual. Your answers are saved. Try again in a moment."
@@ -1204,6 +1244,10 @@ msgstr "600+ questions"
 #: src/components/account/AccountSetupForm/utils/useSetupTexts.ts
 msgid "Żeby założyć konto, zaakceptuj Regulamin i Politykę prywatności."
 msgstr "To create an account, accept the Terms and the Privacy policy."
+
+#: src/components/results/NolanChart/ContributionsDialog/utils/useArrowMoves.ts
+msgid "lekko"
+msgstr "slightly"
 
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts
 msgid "Dzielimy przez zero"
@@ -1487,6 +1531,11 @@ msgstr "During the quiz your position has already passed through {count} quadran
 msgid "<0>Wróć do czasów transformacji!</0> Sprawdź, do której partii lat 90. byłoby Ci najbliżej."
 msgstr "<0>Go back to the years of transformation!</0> Check which party of the 1990s would have been closest to you."
 
+#: src/components/results/NolanChart/ContributionsDialog/TopAnswersGroup/TopAnswerCard/TopAnswerCard.tsx
+#: src/components/results/NolanChart/ContributionsDialog/utils/useArrowMoves.ts
+msgid "w lewo"
+msgstr "left"
+
 #: src/components/shared/OrientationSlot/OrientationSlotAdd/OrientationSlotAdd.tsx
 #: src/constants/glossary.ts
 msgid "Orientacja"
@@ -1526,6 +1575,10 @@ msgstr "<0>Meet the European political groups closest to you!</0> You will also 
 msgid "{0} nad: {1}."
 msgstr "{0} over: {1}."
 
+#: src/components/results/NolanChart/ContributionsDialog/ContributionsMap/ContributionsMap.tsx
+msgid "×{scale}"
+msgstr "×{scale}"
+
 #: src/components/legal/LegalDocument/LegalDocumentHistory/LegalDocumentHistory.tsx
 msgid "Historia wersji"
 msgstr "Version history"
@@ -1549,6 +1602,10 @@ msgstr "Full description"
 #: src/components/shared/Header/HeaderAccount/HeaderAccountSignIn/HeaderAccountSignIn.tsx
 msgid "Zaloguj się"
 msgstr "Sign in"
+
+#: src/components/results/NolanChart/ContributionsDialog/utils/useArrowMoves.ts
+msgid " i "
+msgstr " and "
 
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-new-trait"
@@ -1592,6 +1649,10 @@ msgstr "Sign out"
 #: src/constants/quiz-draft.ts
 msgid "Miejsca"
 msgstr "Places"
+
+#: src/components/results/NolanChart/ContributionsDialog/utils/useContributionsDescription.ts
+msgid "Odpowiedzi prawie nie przesunęły pozycji."
+msgstr "The answers hardly moved the position."
 
 #: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts
 msgid "Aby podnieść, naciśnij spację albo Enter. Strzałki przesuwają, spacja albo Enter upuszcza, Escape anuluje."
@@ -1892,6 +1953,11 @@ msgstr "It came out differently than you expect."
 msgid "Quizy"
 msgstr "Quizzes"
 
+#: src/components/results/NolanChart/ContributionsDialog/ContributionsDialog.tsx
+#: src/components/results/NolanChart/NolanChart.tsx
+msgid "Jak doszedłeś do wyniku"
+msgstr "How you got your result"
+
 #: src/constants/home.ts
 msgid "<0>Quiz dla wytrwałych.</0> Ponad 600 pytań, które prześwietlą Twoje poglądy w każdym szczególe."
 msgstr "<0>A quiz for the persistent.</0> Over 600 questions that examine your views in every detail."
@@ -2010,6 +2076,11 @@ msgstr "A pair of opposite sides, e.g. City of pedestrians - City of drivers. Th
 msgid "Konto mogą założyć osoby, które mają ukończone 16 lat."
 msgstr "You need to be 16 or older to create an account."
 
+#: src/components/results/NolanChart/ContributionsDialog/TopAnswersGroup/TopAnswerCard/TopAnswerCard.tsx
+#: src/components/results/NolanChart/ContributionsDialog/utils/useArrowMoves.ts
+msgid "w górę"
+msgstr "up"
+
 #: src/constants/home.ts
 msgid "Filozoficzny"
 msgstr "Philosophical"
@@ -2025,6 +2096,13 @@ msgstr "{name}: {percent}%"
 #: src/constants/glossary.ts
 msgid "Pojedyncza oś"
 msgstr "Single axis"
+
+#. placeholder {0}: arrow.number
+#. placeholder {1}: arrow.categoryName
+#. placeholder {2}: toMoves(arrow)
+#: src/components/results/NolanChart/ContributionsDialog/utils/useContributionsDescription.ts
+msgid "{0}. {1}: {2}."
+msgstr "{0}. {1}: {2}."
 
 #: src/constants/home.ts
 msgid "Wyborczy 2023"
@@ -2209,6 +2287,10 @@ msgstr "Full set!"
 msgid "{name}: {quadrant}"
 msgstr "{name}: {quadrant}"
 
+#: src/components/results/NolanChart/ContributionsDialog/CategoryStops/CategoryStop/CategoryStop.tsx
+msgid "Pytania {first}-{last} przesunęły Cię {moves}."
+msgstr "Questions {first}-{last} moved you {moves}."
+
 #: src/components/survey/SurveyCheckpointPositionPuzzle/utils/usePositionPuzzleDescription.ts
 msgid "Ukryta postać jest blisko Ciebie"
 msgstr "A hidden character is close to you"
@@ -2291,6 +2373,10 @@ msgstr "Waiting for {inflectedName}…"
 msgid "Link"
 msgstr "Link"
 
+#: src/components/results/NolanChart/ContributionsDialog/ContributionsDialog.tsx
+msgid "Odpowiedzi, które przesunęły Cię najbardziej"
+msgstr "The answers that moved you most"
+
 #: src/components/results/HorizontalBarChart/HorizontalBarChartFlatList/HorizontalBarChartFlatList.tsx
 msgid "Pokaż wszystkie"
 msgstr "Show all"
@@ -2350,6 +2436,7 @@ msgid "Tak, na tym etapie quizu prowadzi u Ciebie strona „{leading}”."
 msgstr "Yes, at this stage of the quiz the “{leading}” side is in the lead for you."
 
 #: src/components/account/AuthCard/AuthCard.tsx
+#: src/components/results/NolanChart/ContributionsDialog/ContributionsDialog.tsx
 #: src/components/results/ResultsColumns/ResultsColumn/ResultsModule/ModuleDrawing/ModuleInfoDialog/ModuleInfoDialog.tsx
 #: src/components/shared/GlossaryDrawer/GlossaryDrawer.tsx
 #: src/components/shared/OrientationPicker/OrientationPicker.tsx
