@@ -3,13 +3,13 @@ import { createRef } from "react";
 import { describe, expect, it, vi } from "vitest";
 
 import { TURN_CLASS_NAME } from "@/constants/motion";
-import { HorizontalBarChartControl } from "./HorizontalBarChartControl";
+import { ModuleFootControl } from "./ModuleFootControl";
 
-describe("<HorizontalBarChartControl />", () => {
+describe("<ModuleFootControl />", () => {
   describe("given a closed list", () => {
     it("renders a button with its name that says the list is closed", () => {
       render(
-        <HorizontalBarChartControl
+        <ModuleFootControl
           label="Pokaż wszystkie"
           isExpanded={false}
           onClick={vi.fn()}
@@ -28,11 +28,7 @@ describe("<HorizontalBarChartControl />", () => {
   describe("given an open list", () => {
     it("says the list is open and turns the chevron up", () => {
       render(
-        <HorizontalBarChartControl
-          label="Pokaż mniej"
-          isExpanded
-          onClick={vi.fn()}
-        />,
+        <ModuleFootControl label="Pokaż mniej" isExpanded onClick={vi.fn()} />,
       );
 
       const control = screen.getByRole("button", { name: "Pokaż mniej" });
@@ -47,7 +43,7 @@ describe("<HorizontalBarChartControl />", () => {
       const onClick = vi.fn();
 
       render(
-        <HorizontalBarChartControl
+        <ModuleFootControl
           label="Pokaż wszystkie"
           isExpanded={false}
           onClick={onClick}
@@ -62,7 +58,7 @@ describe("<HorizontalBarChartControl />", () => {
   describe("given isQuiet", () => {
     it("renders with no background until hovered", () => {
       render(
-        <HorizontalBarChartControl
+        <ModuleFootControl
           label="Pokaż wszystkie"
           isExpanded={false}
           isQuiet
@@ -80,11 +76,7 @@ describe("<HorizontalBarChartControl />", () => {
   describe("given neither isQuiet nor hasDivider", () => {
     it("keeps the filled background and draws no line", () => {
       render(
-        <HorizontalBarChartControl
-          label="Pokaż mniej"
-          isExpanded
-          onClick={vi.fn()}
-        />,
+        <ModuleFootControl label="Pokaż mniej" isExpanded onClick={vi.fn()} />,
       );
 
       expect(screen.getByRole("button")).not.toHaveClass("bg-transparent");
@@ -95,7 +87,7 @@ describe("<HorizontalBarChartControl />", () => {
   describe("given hasDivider", () => {
     it("draws a line under the control", () => {
       render(
-        <HorizontalBarChartControl
+        <ModuleFootControl
           label="Pokaż kategorię"
           isExpanded={false}
           hasDivider
@@ -115,7 +107,7 @@ describe("<HorizontalBarChartControl />", () => {
       const ref = createRef<HTMLButtonElement>();
 
       render(
-        <HorizontalBarChartControl
+        <ModuleFootControl
           ref={ref}
           label="Wróć do kategorii"
           isExpanded
@@ -130,7 +122,7 @@ describe("<HorizontalBarChartControl />", () => {
   describe("when the list unfolds or folds", () => {
     it("turns its chevron instead of flipping it", () => {
       const { rerender } = render(
-        <HorizontalBarChartControl
+        <ModuleFootControl
           label="Pokaż wszystkie"
           isExpanded={false}
           onClick={vi.fn()}
@@ -143,11 +135,7 @@ describe("<HorizontalBarChartControl />", () => {
       expect(chevron()).not.toHaveClass("rotate-180");
 
       rerender(
-        <HorizontalBarChartControl
-          label="Pokaż mniej"
-          isExpanded
-          onClick={vi.fn()}
-        />,
+        <ModuleFootControl label="Pokaż mniej" isExpanded onClick={vi.fn()} />,
       );
 
       expect(chevron()).toHaveClass(

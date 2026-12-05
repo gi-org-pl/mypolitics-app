@@ -51,10 +51,10 @@ export interface PersonInput {
 }
 
 // What there is to tell about an orientation beyond its mark, as its card
-// shows it.
+// shows it: the short description first, and the long one behind the
+// card's foot control.
 export interface OrientationDetails {
   name: string; // on one line
-  slogan?: string; // on one line
-  text?: string; // the full description, else the short one, as written
-  websiteUrl?: string; // a web address, already checked
+  shortText: string; // as written; the long description where there is no short one
+  longText?: string; // as written; only where there is also a short one
 }

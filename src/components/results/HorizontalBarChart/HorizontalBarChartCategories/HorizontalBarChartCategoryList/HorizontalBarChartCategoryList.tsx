@@ -1,7 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
-
+import { ModuleFootControl } from "@/components/shared/ModuleFootControl/ModuleFootControl";
 import { FADE_IN_CLASS_NAME } from "@/constants/motion";
-import { HorizontalBarChartControl } from "../../HorizontalBarChartControl/HorizontalBarChartControl";
 import type { CategoryItem } from "../HorizontalBarChartCategories.types";
 import { HorizontalBarChartCategoryHeading } from "../HorizontalBarChartCategoryHeading/HorizontalBarChartCategoryHeading";
 
@@ -29,7 +28,7 @@ export const HorizontalBarChartCategoryList = ({
           />
           {ranking.length > 1 ? (
             <div className="-mx-4 flex">
-              <HorizontalBarChartControl
+              <ModuleFootControl
                 ref={registerControl?.(key)}
                 label={name ? t`Pokaż kategorię: ${name}` : t`Pokaż kategorię`}
                 isExpanded={false}

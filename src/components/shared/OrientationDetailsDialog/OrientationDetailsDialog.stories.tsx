@@ -15,8 +15,9 @@ const meta = {
     },
     details: {
       name: "Zielony postępowiec",
-      slogan: "Przyroda przede wszystkim",
-      text: "Stawia ochronę klimatu i przyrody na pierwszym miejscu.\nW gospodarce szuka równowagi między rynkiem a państwem.",
+      shortText: "Stawia ochronę klimatu i przyrody na pierwszym miejscu.",
+      longText:
+        "Stawia ochronę klimatu i przyrody na pierwszym miejscu.\nW gospodarce szuka równowagi między rynkiem a państwem.",
     },
     isOpen: true,
     onClose: fn(),
@@ -27,30 +28,17 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-export const Full: Story = {};
+export const LongDescription: Story = {};
 
 export const WithCompare: Story = {
-  args: {
-    orientation: {
-      id: "greens",
-      type: "party",
-      name: "Zieloni",
-      color: "#249668",
-    },
-    details: {
-      name: "Zieloni",
-      text: "Partia, która stawia na klimat i prawa człowieka.",
-      websiteUrl: "https://example.com",
-    },
-    onCompare: fn(),
-  },
+  args: { onCompare: fn() },
 };
 
-export const DescriptionOnly: Story = {
+export const ShortDescriptionOnly: Story = {
   args: {
     details: {
       name: "Zielony postępowiec",
-      text: "Stawia ochronę klimatu i przyrody na pierwszym miejscu.",
+      shortText: "Stawia ochronę klimatu i przyrody na pierwszym miejscu.",
     },
   },
 };

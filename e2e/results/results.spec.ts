@@ -393,11 +393,8 @@ test.describe("Feature: Results", () => {
       await expect(dialog.getByText(INTERVENTIONISM_DESCRIPTION)).toBeVisible();
     });
 
-    await test.step("When they close it, the focus is back on the mark", async () => {
-      await page
-        .getByRole("dialog")
-        .getByRole("button", { name: "Zamknij" })
-        .click();
+    await test.step("When they close it with Escape, the focus is back on the mark", async () => {
+      await page.keyboard.press("Escape");
       await expect(page.getByRole("dialog")).toHaveCount(0);
       await expect(mark()).toBeFocused();
     });

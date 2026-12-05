@@ -4,7 +4,7 @@ import type { Ref } from "react";
 import chevronDownIcon from "@/assets/icons/chevron-down.svg";
 import { TURN_CLASS_NAME } from "@/constants/motion";
 
-interface HorizontalBarChartControlProps {
+interface ModuleFootControlProps {
   label: string;
   isExpanded: boolean;
   isQuiet?: boolean;
@@ -18,14 +18,18 @@ const CONTROL_CLASS_NAME =
 const DIVIDER_CLASS_NAME = "border-b border-gi-ash";
 const QUIET_CLASS_NAME = "bg-transparent hover:bg-gi-ash";
 
-export const HorizontalBarChartControl = ({
+// The full-width control at the foot of a result module card that unfolds and
+// folds what the card holds - a ranking, a category, a long description. Its
+// chevron turns when it opens. Shared by the result modules and the card of
+// an orientation.
+export const ModuleFootControl = ({
   label,
   isExpanded,
   isQuiet = false,
   hasDivider = false,
   onClick,
   ref,
-}: HorizontalBarChartControlProps) => (
+}: ModuleFootControlProps) => (
   <Button
     ref={ref}
     type="ghost"

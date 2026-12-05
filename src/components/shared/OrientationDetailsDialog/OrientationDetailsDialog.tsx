@@ -9,14 +9,13 @@ import { OrientationDetailsDialogActions } from "./OrientationDetailsDialogActio
 import { OrientationDetailsDialogBody } from "./OrientationDetailsDialogBody/OrientationDetailsDialogBody";
 import { OrientationDetailsDialogTitle } from "./OrientationDetailsDialogTitle/OrientationDetailsDialogTitle";
 
-// The card of an orientation, in the dialog a module explains itself in: a
-// tinted block in the colour of the orientation with its mark, its kind and its
-// name, then its slogan, its description and its web page. The texts are
-// written by a quiz author, so they are drawn as text and never as markup;
-// the line breaks of the description are kept. The dialog is named by the
-// name alone; its kind is read with its description. Where the result can be
-// compared with the orientation, the card offers it as its main action.
-// Closing hands the focus back to the mark that opened it.
+// The card of an orientation, as the owner's sketch of 2026-12-05 draws it:
+// on top the chip of the orientation - its symbol and its name, the title of
+// a result module - beside the round close button of the dialog; then its
+// description in a box whose foot control unfolds the long description, where
+// there is one; and at the foot "Porównaj", where the result can be compared
+// with it. The texts are the author's, drawn as text. Closing hands the focus
+// back to the mark that opened it.
 export const OrientationDetailsDialog = ({
   orientation,
   details,
@@ -40,15 +39,11 @@ export const OrientationDetailsDialog = ({
           />
         }
         actions={
-          <OrientationDetailsDialogActions
-            onClose={onClose}
-            onCompare={onCompare}
-          />
+          onCompare && <OrientationDetailsDialogActions onCompare={onCompare} />
         }
       >
         <OrientationDetailsDialogBody
           descriptionId={descriptionId}
-          type={orientation.type}
           details={details}
         />
       </Modal>

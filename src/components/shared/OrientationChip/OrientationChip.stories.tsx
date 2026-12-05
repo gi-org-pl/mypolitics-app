@@ -7,7 +7,7 @@ const iconUrl = `data:image/svg+xml,${encodeURIComponent(
 )}`;
 
 const meta = {
-  title: "Results/OrientationChip",
+  title: "Shared/OrientationChip",
   component: OrientationChip,
   args: {
     name: "Orientation Name",

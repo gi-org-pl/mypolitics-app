@@ -13,7 +13,7 @@ const green = createOrientation("green", "Zielony postępowiec", {
   description: "Przyroda i klimat przede wszystkim.",
 });
 const liberal = createOrientation("liberal", "Liberał", {
-  slogan: "Wolność",
+  description: "Wolność przede wszystkim.",
 });
 const bare = createOrientation("bare", "Bez opisu");
 
@@ -54,7 +54,7 @@ describe("<UniversalAxisDetails />", () => {
         screen.getByText("Przyroda i klimat przede wszystkim."),
       ).toBeVisible();
 
-      fireEvent.click(screen.getByRole("button", { name: "Zamknij" }));
+      fireEvent.keyDown(document, { key: "Escape" });
 
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     });

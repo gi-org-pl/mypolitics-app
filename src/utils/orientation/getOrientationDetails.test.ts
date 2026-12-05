@@ -5,68 +5,59 @@ import { createOrientation } from "@/utils/vitest/createOrientation";
 import { getOrientationDetails } from "./getOrientationDetails";
 
 describe("getOrientationDetails()", () => {
-  it("takes the name, the slogan and the full description", () => {
+  it("takes the name, the short description, and the long one to unfold", () => {
     expect(
       getOrientationDetails(
         createOrientation("a", "  Zielony \n postępowiec ", {
-          slogan: "Przyroda  przede wszystkim",
-          description: "Krótko.",
+          description: " Krótko. ",
           fullDescription: " Długo.\nI szeroko. ",
         }),
       ),
     ).toEqual({
       name: "Zielony postępowiec",
-      slogan: "Przyroda przede wszystkim",
-      text: "Długo.\nI szeroko.",
-      websiteUrl: undefined,
+      shortText: "Krótko.",
+      longText: "Długo.\nI szeroko.",
     });
   });
 
-  it("falls back on the short description", () => {
+  it("shows a single description with nothing to unfold, whichever it is", () => {
     expect(
       getOrientationDetails(
         createOrientation("a", "Liberał", { description: "Krótko." }),
       ),
-    ).toEqual({
-      name: "Liberał",
-      slogan: undefined,
-      text: "Krótko.",
-      websiteUrl: undefined,
-    });
-  });
-
-  it("is enough with a slogan alone", () => {
+    ).toEqual({ name: "Liberał", shortText: "Krótko." });
     expect(
       getOrientationDetails(
-        createOrientation("a", "Liberał", { slogan: "Wolność" }),
+        createOrientation("a", "Liberał", { fullDescription: "Długo." }),
       ),
-    ).toEqual({
-      name: "Liberał",
-      slogan: "Wolność",
-      text: undefined,
-      websiteUrl: undefined,
-    });
+    ).toEqual({ name: "Liberał", shortText: "Długo." });
   });
 
-  it("passes the web address on", () => {
+  it("has nothing to unfold when the long description repeats the short one", () => {
     expect(
       getOrientationDetails(
-        createOrientation("a", "Zieloni", {
-          description: "Partia.",
-          websiteUrl: "https://partiazieloni.pl",
+        createOrientation("a", "Liberał", {
+          description: "To samo.",
+          fullDescription: "To samo.",
         }),
-      )?.websiteUrl,
-    ).toBe("https://partiazieloni.pl");
+      ),
+    ).toEqual({ name: "Liberał", shortText: "To samo." });
   });
 
   it.each([
     ["no orientation", undefined],
     ["no name", createOrientation("a", undefined, { description: "Opis" })],
     ["a blank name", createOrientation("a", "  ", { description: "Opis" })],
-    ["nothing but a name", createOrientation("a", "Liberał")],
     [
-      "blank texts",
-      createOrientation("a", "Liberał", { slogan: " ", description: " " }),
+      "no description",
+      createOrientation("a", "Liberał", { slogan: "Wolność" }),
+    ],
+    [
+      "blank descriptions",
+      createOrientation("a", "Liberał", {
+        description: " ",
+        fullDescription: " ",
+      }),
     ],
   ])("is none for %s", (_, orientation) => {
     expect(getOrientationDetails(orientation)).toBeUndefined();

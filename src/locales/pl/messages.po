@@ -84,7 +84,7 @@ msgstr "{position} jest do Ciebie bardzo blisko na tym etapie quizu."
 
 #: src/components/results/DoubleAxisChart/utils/useDoubleAxisTitle.ts:48
 #: src/components/results/MultiAxisChart/utils/useGroupName.ts:15
-#: src/components/results/OrientationChip/OrientationChipName/OrientationChipNamePair/OrientationChipNamePair.tsx:18
+#: src/components/shared/OrientationChip/OrientationChipName/OrientationChipNamePair/OrientationChipNamePair.tsx:18
 msgid "{startName} / {endName}"
 msgstr "{startName} / {endName}"
 
@@ -460,8 +460,8 @@ msgid "Identyfikator wyników znajomego"
 msgstr "Identyfikator wyników znajomego"
 
 #: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialog.constants.ts:11
-msgid "Ideologia"
-msgstr "Ideologia"
+#~ msgid "Ideologia"
+#~ msgstr "Ideologia"
 
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireCategorySelect/SurveyQuestionnaireCategorySelect.tsx:26
 msgid "Idziemy dalej"
@@ -563,8 +563,8 @@ msgid "Kolorujemy wykresy"
 msgstr "Kolorujemy wykresy"
 
 #: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialog.constants.ts:14
-msgid "Kompas"
-msgstr "Kompas"
+#~ msgid "Kompas"
+#~ msgstr "Kompas"
 
 #: src/components/results/ModuleIllustration/NolanIllustration/NolanIllustration.tsx:32
 msgid "Kompas: kropka pokazuje Twoje miejsce na dwóch osiach, a ćwiartka, w której stoi, je nazywa."
@@ -906,8 +906,8 @@ msgid "Orientacja seksualna"
 msgstr "Orientacja seksualna"
 
 #: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialog.constants.ts:15
-msgid "Osoba"
-msgstr "Osoba"
+#~ msgid "Osoba"
+#~ msgstr "Osoba"
 
 #: src/components/shared/Header/Header.tsx:51
 msgid "Otwórz menu nawigacji"
@@ -918,8 +918,8 @@ msgid "Panowie, liczymy głosy"
 msgstr "Panowie, liczymy głosy"
 
 #: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialog.constants.ts:12
-msgid "Partia"
-msgstr "Partia"
+#~ msgid "Partia"
+#~ msgstr "Partia"
 
 #: src/components/results/ModuleIllustration/DoubleAxisIllustration/DoubleAxisIllustration.tsx:31
 msgid "Pasek dzieli się między dwa bieguny osi: im bliżej Ci do jednego, tym większa jego część."
@@ -979,15 +979,19 @@ msgstr "Pokaż grupę"
 msgid "Pokaż grupę: {name}"
 msgstr "Pokaż grupę: {name}"
 
-#: src/components/results/HorizontalBarChart/HorizontalBarChartCategories/HorizontalBarChartCategoryList/HorizontalBarChartCategoryList.tsx:34
+#: src/components/results/HorizontalBarChart/HorizontalBarChartCategories/HorizontalBarChartCategoryList/HorizontalBarChartCategoryList.tsx:33
 msgid "Pokaż kategorię"
 msgstr "Pokaż kategorię"
 
-#: src/components/results/HorizontalBarChart/HorizontalBarChartCategories/HorizontalBarChartCategoryList/HorizontalBarChartCategoryList.tsx:34
+#: src/components/results/HorizontalBarChart/HorizontalBarChartCategories/HorizontalBarChartCategoryList/HorizontalBarChartCategoryList.tsx:33
 msgid "Pokaż kategorię: {name}"
 msgstr "Pokaż kategorię: {name}"
 
-#: src/components/results/HorizontalBarChart/HorizontalBarChartFlatList/HorizontalBarChartFlatList.tsx:35
+#: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialogBody/OrientationDetailsDialogBody.tsx:39
+msgid "Pokaż krótki opis"
+msgstr "Pokaż krótki opis"
+
+#: src/components/results/HorizontalBarChart/HorizontalBarChartFlatList/HorizontalBarChartFlatList.tsx:33
 msgid "Pokaż mniej"
 msgstr "Pokaż mniej"
 
@@ -995,7 +999,11 @@ msgstr "Pokaż mniej"
 msgid "Pokaż osie"
 msgstr "Pokaż osie"
 
-#: src/components/results/HorizontalBarChart/HorizontalBarChartFlatList/HorizontalBarChartFlatList.tsx:35
+#: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialogBody/OrientationDetailsDialogBody.tsx:39
+msgid "Pokaż pełny opis"
+msgstr "Pokaż pełny opis"
+
+#: src/components/results/HorizontalBarChart/HorizontalBarChartFlatList/HorizontalBarChartFlatList.tsx:33
 msgid "Pokaż wszystkie"
 msgstr "Pokaż wszystkie"
 
@@ -1026,7 +1034,7 @@ msgstr "Pomiń"
 msgid "Poprzednie pytanie"
 msgstr "Poprzednie pytanie"
 
-#: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialogActions/OrientationDetailsDialogActions.tsx:26
+#: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialogActions/OrientationDetailsDialogActions.tsx:31
 msgid "Porównaj"
 msgstr "Porównaj"
 
@@ -1265,8 +1273,8 @@ msgid "Strona główna"
 msgstr "Strona główna"
 
 #: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialogBody/OrientationDetailsDialogBody.tsx:43
-msgid "Strona internetowa"
-msgstr "Strona internetowa"
+#~ msgid "Strona internetowa"
+#~ msgstr "Strona internetowa"
 
 #: src/components/home/QuizSection/QuizSectionActions/QuizSectionActions.tsx:39
 msgid "Stwórz własny"
@@ -1378,8 +1386,8 @@ msgid "To znaczy?"
 msgstr "To znaczy?"
 
 #: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialog.constants.ts:13
-msgid "Tożsamość"
-msgstr "Tożsamość"
+#~ msgid "Tożsamość"
+#~ msgstr "Tożsamość"
 
 #: src/constants/checkpoint.ts:419
 msgctxt "checkpoint-axis-puzzle-hit"
@@ -1668,7 +1676,6 @@ msgstr "Zamiast o politykę, pokłóćmy się o muzykę!"
 
 #: src/components/account/AuthCard/AuthCard.tsx:55
 #: src/components/results/ResultsColumns/ResultsColumn/ResultsModule/ModuleDrawing/ModuleInfoDialog/ModuleInfoDialog.tsx:54
-#: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialogActions/OrientationDetailsDialogActions.tsx:35
 msgid "Zamknij"
 msgstr "Zamknij"
 

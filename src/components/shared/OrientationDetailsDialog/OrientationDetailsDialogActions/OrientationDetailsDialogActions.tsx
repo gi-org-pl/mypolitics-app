@@ -1,39 +1,34 @@
 import { Button } from "@gi-org-pl/athena";
 import { useLingui } from "@lingui/react/macro";
 
+import arrowsHorizontalIcon from "@/assets/icons/arrows-horizontal.svg";
 import { TALL_BUTTON_CLASS_NAME } from "@/constants/button";
+import { BUTTON_ICON_MASK_CLASS_NAME } from "@/constants/icon";
+import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 
 import type { OrientationDetailsDialogActionsProps } from "../OrientationDetailsDialog.types";
 
-// The actions of the card: "Porównaj" as the main one where the result can be
-// compared with the orientation, and "Zamknij" - quiet next to it, the main
-// one alone.
+// The foot of the card: "Porównaj", with the icon of two sides, which starts
+// the comparison of the result with this orientation.
 export const OrientationDetailsDialogActions = ({
-  onClose,
   onCompare,
 }: OrientationDetailsDialogActionsProps) => {
   const { t } = useLingui();
 
   return (
-    <div className="flex w-full flex-col gap-2">
-      {onCompare && (
-        <Button
-          type="primary"
-          variant="primary"
-          onClick={onCompare}
-          className={TALL_BUTTON_CLASS_NAME}
-        >
-          {t`Porównaj`}
-        </Button>
-      )}
-      <Button
-        type={onCompare ? "ghost" : "primary"}
-        variant="primary"
-        onClick={onClose}
-        className={TALL_BUTTON_CLASS_NAME}
-      >
-        {t`Zamknij`}
-      </Button>
-    </div>
+    <Button
+      type="primary"
+      variant="primary"
+      onClick={onCompare}
+      className={`w-full gap-2 ${TALL_BUTTON_CLASS_NAME}`}
+    >
+      <span
+        aria-hidden="true"
+        data-testid="orientation-details-compare-icon"
+        className={`${BUTTON_ICON_MASK_CLASS_NAME} size-4 mask-contain`}
+        style={getIconMaskStyle(arrowsHorizontalIcon)}
+      />
+      {t`Porównaj`}
+    </Button>
   );
 };
