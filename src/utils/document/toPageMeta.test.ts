@@ -65,11 +65,16 @@ describe("toPageMeta()", () => {
       expect(new Set(keys).size).toBe(keys.length);
     });
 
-    it("leaves the image to the site and asks nothing of search engines", () => {
-      const meta = toPageMeta(INPUT);
+    it("leaves the image to the site", () => {
+      expect(
+        findAll(toPageMeta(INPUT), (tag) => tag.property === "og:image"),
+      ).toEqual([]);
+    });
 
-      expect(findAll(meta, (tag) => tag.property === "og:image")).toEqual([]);
-      expect(findAll(meta, (tag) => tag.name === "robots")).toEqual([]);
+    it("says that it may be indexed, as the root says it may not", () => {
+      expect(
+        findAll(toPageMeta(INPUT), (tag) => tag.name === "robots"),
+      ).toEqual([{ name: "robots", content: "index, follow" }]);
     });
   });
 
@@ -108,10 +113,36 @@ describe("toPageMeta()", () => {
 
   describe("given a page that is not to be indexed", () => {
     it("asks search engines not to index it", () => {
-      expect(toPageMeta({ ...INPUT, noIndex: true })).toContainEqual({
-        name: "robots",
-        content: "noindex",
+      expect(
+        findAll(
+          toPageMeta({ ...INPUT, noIndex: true }),
+          (tag) => tag.name === "robots",
+        ),
+      ).toEqual([{ name: "robots", content: "noindex" }]);
+    });
+  });
+});
+
+describe("toPageMeta() with structured data", () => {
+  describe("given blocks of structured data", () => {
+    it("adds each as its own JSON-LD block, in order", () => {
+      const meta = toPageMeta({
+        ...INPUT,
+        structuredData: [{ "@type": "Organization" }, { "@type": "WebPage" }],
       });
+
+      expect(meta.filter((tag) => "script:ld+json" in tag)).toEqual([
+        { "script:ld+json": { "@type": "Organization" } },
+        { "script:ld+json": { "@type": "WebPage" } },
+      ]);
+    });
+  });
+
+  describe("given none", () => {
+    it("adds no JSON-LD block", () => {
+      expect(
+        toPageMeta(INPUT).filter((tag) => "script:ld+json" in tag),
+      ).toEqual([]);
     });
   });
 });

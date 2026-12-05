@@ -1,4 +1,11 @@
-import { mkdtemp, readdir, readFile, rm } from "node:fs/promises";
+import {
+  mkdir,
+  mkdtemp,
+  readdir,
+  readFile,
+  rm,
+  writeFile,
+} from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
@@ -22,6 +29,7 @@ afterEach(async () => {
 describe("writeCrawlerFiles()", () => {
   describe("given a build that search engines may index", () => {
     beforeEach(async () => {
+      await writeFile(path.join(directory, "llms.txt"), "# myPolitics");
       await writeCrawlerFiles({
         directory,
         siteUrl: SITE_URL,
@@ -31,9 +39,10 @@ describe("writeCrawlerFiles()", () => {
     });
 
     it("writes a robots.txt that allows crawling and names the sitemap", async () => {
-      expect(await read("robots.txt")).toBe(
-        "User-agent: *\nAllow: /\n\nSitemap: https://mypolitics.pl/sitemap.xml\n",
-      );
+      const robots = await read("robots.txt");
+
+      expect(robots.startsWith("User-agent: *\nAllow: /\n")).toBe(true);
+      expect(robots).toContain("Sitemap: https://mypolitics.pl/sitemap.xml\n");
     });
 
     it("writes a sitemap of exactly the given pages, as absolute addresses", async () => {
@@ -43,10 +52,21 @@ describe("writeCrawlerFiles()", () => {
       expect(sitemap).toContain("<loc>https://mypolitics.pl/terms</loc>");
       expect(sitemap.match(/<loc>/g)).toHaveLength(2);
     });
+
+    it("keeps the files for language models", async () => {
+      expect(await read("llms.txt")).toBe("# myPolitics");
+    });
   });
 
   describe("given a build kept out of search engines", () => {
     beforeEach(async () => {
+      // What the prerender wrote: the files for language models and a page.
+      await writeFile(path.join(directory, "llms.txt"), "# myPolitics");
+      for (const file of ["terms.md", "privacy.md", "gdpr.md"]) {
+        await writeFile(path.join(directory, file), "# Dokument");
+      }
+      await mkdir(path.join(directory, "terms"));
+
       await writeCrawlerFiles({
         directory,
         siteUrl: "https://dev.mypolitics.pl",
@@ -59,8 +79,11 @@ describe("writeCrawlerFiles()", () => {
       expect(await read("robots.txt")).toBe("User-agent: *\nDisallow: /\n");
     });
 
-    it("writes no sitemap", async () => {
-      expect(await readdir(directory)).toEqual(["robots.txt"]);
+    it("writes no sitemap and publishes no file for language models", async () => {
+      expect((await readdir(directory)).sort()).toEqual([
+        "robots.txt",
+        "terms",
+      ]);
     });
   });
 });

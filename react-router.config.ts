@@ -12,10 +12,11 @@ export default {
   buildDirectory: "build",
   ssr: false,
   // Pages written to HTML when the app is built, so that search engines and
-  // link previews get their text and head tags without running the scripts.
-  // The legal documents only, for now; the rest of the site is #285. With no
-  // "/" in the list, `index.html` stays the empty shell that serves every
-  // other address.
+  // link previews get their text and head tags without running the scripts:
+  // home, every quiz, the legal documents and sign-in. With "/" in the list,
+  // `index.html` is the home page, and the empty shell that serves every
+  // other address (a result) is written as `__spa-fallback.html`; the host
+  // has to answer unknown addresses with that file.
   prerender: [...PRERENDER_PATHS],
   // robots.txt and the sitemap, from the same list of pages as the
   // prerender. The variables of the build are read from Vite's resolved

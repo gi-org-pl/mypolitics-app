@@ -305,6 +305,10 @@ msgstr "Pasek dzieli się między dwa bieguny osi: im bliżej Ci do jednego, tym
 msgid "Pokaż kategorię: {name}"
 msgstr "Pokaż kategorię: {name}"
 
+#: src/constants/llms.ts
+msgid "Adres e-mail w sprawach serwisu i danych osobowych."
+msgstr "Adres e-mail w sprawach serwisu i danych osobowych."
+
 #: src/constants/home.ts
 msgid "Dołącz na Discord Fundacji Generacja Innowacja"
 msgstr "Dołącz na Discord Fundacji Generacja Innowacja"
@@ -479,6 +483,10 @@ msgstr "Dobre oko"
 #: src/constants/home.ts
 msgid "8 min"
 msgstr "8 min"
+
+#: src/constants/llms.ts
+msgid "Jak działa algorytm myPolitics (PDF)"
+msgstr "Jak działa algorytm myPolitics (PDF)"
 
 #: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialogBody/OrientationDetailsDialogBody.tsx
 #~ msgid "Strona internetowa"
@@ -668,6 +676,10 @@ msgstr "Wpisz pełny adres zaczynający się od https://"
 msgid "To znaczy?"
 msgstr "To znaczy?"
 
+#: src/constants/llms.ts
+msgid "myPolitics to bezpłatne quizy polityczne Fundacji Generacja Innowacja. Pokazują, jakie masz poglądy: najbliższe ideologie i partie oraz miejsce na osiach i kompasie politycznym, i pozwalają porównać wynik ze znajomymi. Quiz rozwiązuje się bez zakładania konta."
+msgstr "myPolitics to bezpłatne quizy polityczne Fundacji Generacja Innowacja. Pokazują, jakie masz poglądy: najbliższe ideologie i partie oraz miejsce na osiach i kompasie politycznym, i pozwalają porównać wynik ze znajomymi. Quiz rozwiązuje się bez zakładania konta."
+
 #: src/components/editor/OrientationPool/OrientationPool.tsx
 msgid "Nowa orientacja"
 msgstr "Nowa orientacja"
@@ -819,6 +831,10 @@ msgstr "Nie znaleźliśmy takiego wyniku."
 msgctxt "checkpoint-stats-for"
 msgid "Niewielu Was"
 msgstr "Niewielu Was"
+
+#: src/utils/document/getQuizPageMeta.ts
+msgid "{name} - quiz myPolitics"
+msgstr "{name} - quiz myPolitics"
 
 #: src/components/shared/Header/HeaderNav/HeaderNav.constants.ts
 msgid "Sondaże"
@@ -1019,6 +1035,10 @@ msgstr "{title}:"
 msgid "Wolę nie podawać"
 msgstr "Wolę nie podawać"
 
+#: src/constants/llms.ts
+msgid "Jawny opis algorytmu, który dopasowuje odpowiedzi do poglądów."
+msgstr "Jawny opis algorytmu, który dopasowuje odpowiedzi do poglądów."
+
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-stats-against"
 msgid "Należysz do {percent}% osób, które nie zgadzają się z tezą „{thesis}”."
@@ -1108,6 +1128,10 @@ msgstr "Żeby założyć konto, zaakceptuj Regulamin i Politykę prywatności."
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts
 msgid "Dzielimy przez zero"
 msgstr "Dzielimy przez zero"
+
+#: src/constants/page-heads.ts
+msgid "Mój wynik w quizie myPolitics"
+msgstr "Mój wynik w quizie myPolitics"
 
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-halfway"
@@ -1339,6 +1363,10 @@ msgstr "Wykształcenie"
 msgid "Logowanie przerwane"
 msgstr "Logowanie przerwane"
 
+#: src/constants/llms.ts
+msgid "Dokumenty"
+msgstr "Dokumenty"
+
 #: src/components/editor/OrientationPool/OrientationPool.tsx
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/OrientationList/OrientationList.tsx
 #: src/components/shared/OrientationPicker/OrientationPicker.tsx
@@ -1353,6 +1381,10 @@ msgstr "Regulamin"
 #: src/components/legal/LegalDocument/LegalDocumentHistory/LegalDocumentHistoryEntry/LegalDocumentHistoryEntry.tsx
 msgid "Wersja {version} z {day}"
 msgstr "Wersja {version} z {day}"
+
+#: src/constants/llms.ts
+msgid "Kontakt"
+msgstr "Kontakt"
 
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-nolan-path-partial"
@@ -1556,6 +1588,10 @@ msgstr "+10K osób"
 msgid "Najbardziej zaawansowany test poglądów politycznych. Poznaj swoją tożsamość, najbliższą ideologię i partię, a wynik porównaj ze znajomymi."
 msgstr "Najbardziej zaawansowany test poglądów politycznych. Poznaj swoją tożsamość, najbliższą ideologię i partię, a wynik porównaj ze znajomymi."
 
+#: src/constants/llms.ts
+msgid "Jak liczymy wyniki"
+msgstr "Jak liczymy wyniki"
+
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts
 msgid "Zasadnicze zawodowe"
 msgstr "Zasadnicze zawodowe"
@@ -1664,6 +1700,10 @@ msgstr "Cofnij porównanie"
 msgid "Sprawdź wyjaśnienie"
 msgstr "Sprawdź wyjaśnienie"
 
+#: src/constants/page-heads.ts
+msgid "Zobacz mój wynik w quizie myPolitics i sprawdź, jakie poglądy polityczne masz Ty: ideologię, najbliższą partię i porównanie ze znajomymi."
+msgstr "Zobacz mój wynik w quizie myPolitics i sprawdź, jakie poglądy polityczne masz Ty: ideologię, najbliższą partię i porównanie ze znajomymi."
+
 #: src/constants/quiz-draft.ts
 msgid "Uzupełnij oś"
 msgstr "Uzupełnij oś"
@@ -1748,6 +1788,7 @@ msgid "Wyszło inaczej, niż się spodziewasz."
 msgstr "Wyszło inaczej, niż się spodziewasz."
 
 #: src/components/shared/Header/HeaderNav/HeaderNav.constants.ts
+#: src/constants/llms.ts
 msgid "Quizy"
 msgstr "Quizy"
 
@@ -1884,6 +1925,10 @@ msgstr "Dbamy o Twoją prywatność, Twoje dane osobowe (w tym adres e-mail) nig
 #: src/constants/quiz-draft.ts
 msgid "Zwykła oś"
 msgstr "Zwykła oś"
+
+#: src/constants/llms.ts
+msgid "Fundacja, która prowadzi myPolitics."
+msgstr "Fundacja, która prowadzi myPolitics."
 
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-stats-against"

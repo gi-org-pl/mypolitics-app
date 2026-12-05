@@ -22,6 +22,14 @@ export const NOT_FOUND_HEAD: PageHead = {
   description: msg`Tej strony nie ma w myPolitics. Wróć na stronę główną i wybierz quiz, który pokaże, jakie masz poglądy polityczne.`,
 };
 
+// A result: the head names the quiz, never the result, and is used as it is
+// (it names the site). It is also the head of the empty shell of the app,
+// which is what a crawler gets for the address of a result.
+export const RESULT_HEAD: PageHead = {
+  title: msg`Mój wynik w quizie myPolitics`,
+  description: msg`Zobacz mój wynik w quizie myPolitics i sprawdź, jakie poglądy polityczne masz Ty: ideologię, najbliższą partię i porównanie ze znajomymi.`,
+};
+
 // One entry per quiz that has a page: per slug of `QUIZ_PROJECT_IDS`.
 export const QUIZ_HEADS: Record<string, PageHead> = {
   mypolitics: {

@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { getResult } from "@/services/api/client/getResult";
 import { getSurvey } from "@/services/api/client/getSurvey";
 import { ResultLoadStatus, SurveyLoadStatus } from "@/types/survey";
+import { getSiteMeta } from "@/utils/document/getSiteMeta";
 import {
   identityQuizResult,
   identityResultQuiz,
@@ -128,15 +129,50 @@ describe("<ResultsPage />", () => {
   });
 
   describe("meta", () => {
-    it("asks search engines not to index the address, and keeps the title of the app", () => {
+    const tags = meta({
+      params: { resultId: "abc123" },
+      matches: [{ meta: getSiteMeta() }, { meta: [] }],
+    } as unknown as Parameters<typeof meta>[0]);
+
+    it("lets search engines index the result (owner, 2026-12-05)", () => {
       expect(
-        meta({
-          matches: [{ meta: [{ title: "myPolitics" }] }, { meta: [] }],
-        } as unknown as Parameters<typeof meta>[0]),
-      ).toEqual([
-        { title: "myPolitics" },
-        { name: "robots", content: "noindex" },
-      ]);
+        tags.filter((tag) => "name" in tag && tag.name === "robots"),
+      ).toEqual([{ name: "robots", content: "index, follow" }]);
     });
+
+    it("names the quiz, not the result, in the title and the preview", () => {
+      expect(tags).toEqual(
+        expect.arrayContaining([
+          { title: "Mój wynik w quizie myPolitics" },
+          { property: "og:title", content: "Mój wynik w quizie myPolitics" },
+        ]),
+      );
+      expect(tags.filter((tag) => "title" in tag)).toHaveLength(1);
+    });
+
+    it("gives the address of the result as its one canonical address", () => {
+      expect(tags.filter((tag) => "rel" in tag)).toEqual([
+        {
+          tagName: "link",
+          rel: "canonical",
+          href: "https://mypolitics.pl/results/abc123",
+        },
+      ]);
+      expect(tags).toContainEqual({
+        property: "og:url",
+        content: "https://mypolitics.pl/results/abc123",
+      });
+    });
+  });
+});
+
+describe("structured data of the result page", () => {
+  it("has none", () => {
+    const tags = meta({
+      params: { resultId: "abc123" },
+      matches: [{ meta: getSiteMeta() }, { meta: [] }],
+    } as unknown as Parameters<typeof meta>[0]);
+
+    expect(tags.some((tag) => "script:ld+json" in tag)).toBe(false);
   });
 });

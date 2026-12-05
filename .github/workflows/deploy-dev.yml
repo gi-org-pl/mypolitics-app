@@ -72,17 +72,22 @@ jobs:
       - name: Build Storybook
         run: yarn storybook:build --quiet --output-dir build/client/storybook
 
-      # Pages serves files only. A path the build has no file for - a quiz, a
-      # result - is answered with 404.html, so a copy of the entry page there
-      # hands every such address to the app's router. Pages cannot send an
-      # X-Robots-Tag header, so the noindex of the dev site lives in the pages
-      # themselves; the checks stop the deployment if it or the robots.txt
-      # that disallows everything is missing.
+      # Pages serves files only. The prerendered pages - home, the quizzes,
+      # the legal documents, sign-in - are files of their own; a path the
+      # build has no file for - a result - is answered with 404.html, so a
+      # copy of the empty shell of the app there (__spa-fallback.html; the
+      # index.html is the prerendered home page) hands every such address to
+      # the app's router. Pages cannot send an X-Robots-Tag header, so the
+      # noindex of the dev site lives in the pages themselves; the checks stop
+      # the deployment if it or the robots.txt that disallows everything is
+      # missing.
       - name: Prepare the published copy
         working-directory: build/client
         run: |
           test -f index.html
+          test -f __spa-fallback.html
           grep -q 'name="robots" content="noindex, nofollow"' index.html
+          grep -q 'name="robots" content="noindex, nofollow"' __spa-fallback.html
           grep -qx 'Disallow: /' robots.txt
           test ! -e sitemap.xml
           test -f storybook/index.html
@@ -96,7 +101,7 @@ jobs:
             echo 'storybook/index.html references an absolute path' >&2
             exit 1
           fi
-          cp index.html 404.html
+          cp __spa-fallback.html 404.html
 
       - name: Upload the site
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
