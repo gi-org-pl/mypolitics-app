@@ -1,12 +1,18 @@
 import { Button } from "@gi-org-pl/athena";
 import { useLingui } from "@lingui/react/macro";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 
 import infoIcon from "@/assets/icons/info.svg";
 import statisticsIcon from "@/assets/icons/statistics.svg";
 import { AnimatedHeight } from "@/components/shared/AnimatedHeight/AnimatedHeight";
 
 import type { ModuleWrapperProps } from "./ModuleWrapper.types";
+
+// The touch areas of the actions reach half way into the gaps between them,
+// and a little further out at both ends of the row.
+const FIRST_TOUCH_AREA_CLASS_NAME = "before:-left-2 before:-right-1";
+const INNER_TOUCH_AREA_CLASS_NAME = "before:-left-1 before:-right-1";
+const LAST_TOUCH_AREA_CLASS_NAME = "before:-left-1 before:-right-2";
 
 const TOUCH_AREA_CLASS_NAME =
   "relative before:absolute before:-inset-y-1.5 before:content-['']";
@@ -48,6 +54,7 @@ const renderAction = (
 export const ModuleWrapper = ({
   title,
   ariaLabel,
+  actions = [],
   onStatsClick,
   onInfoClick,
   children,
@@ -57,7 +64,7 @@ export const ModuleWrapper = ({
   const textTitle = typeof title === "string" ? toSingleLine(title) : "";
   const hasTextTitle = textTitle !== "";
   const hasComponentTitle = typeof title !== "string" && !isEmptyNode(title);
-  const hasActions = Boolean(onStatsClick || onInfoClick);
+  const hasActions = Boolean(actions.length > 0 || onStatsClick || onInfoClick);
   const hasHeader = hasTextTitle || hasComponentTitle || hasActions;
   const hasBody = !isEmptyNode(children);
 
@@ -88,20 +95,34 @@ export const ModuleWrapper = ({
             )}
             {hasActions && (
               <div className="ml-auto flex shrink-0 gap-2">
-                {onStatsClick &&
-                  renderAction(
-                    statsName,
-                    statisticsIcon,
-                    "before:-left-2 before:-right-1",
-                    onStatsClick,
-                  )}
-                {onInfoClick &&
-                  renderAction(
-                    infoName,
-                    infoIcon,
-                    "before:-left-1 before:-right-2",
-                    onInfoClick,
-                  )}
+                {[
+                  ...actions,
+                  ...(onStatsClick
+                    ? [
+                        {
+                          name: statsName,
+                          icon: statisticsIcon,
+                          onClick: onStatsClick,
+                        },
+                      ]
+                    : []),
+                  ...(onInfoClick
+                    ? [{ name: infoName, icon: infoIcon, onClick: onInfoClick }]
+                    : []),
+                ].map((action, index, all) => (
+                  <Fragment key={action.name}>
+                    {renderAction(
+                      action.name,
+                      action.icon,
+                      index === all.length - 1
+                        ? LAST_TOUCH_AREA_CLASS_NAME
+                        : index === 0
+                          ? FIRST_TOUCH_AREA_CLASS_NAME
+                          : INNER_TOUCH_AREA_CLASS_NAME,
+                      action.onClick,
+                    )}
+                  </Fragment>
+                ))}
               </div>
             )}
           </div>
