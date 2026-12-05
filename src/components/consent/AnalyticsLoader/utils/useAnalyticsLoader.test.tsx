@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { ConsentCategory } from "@/types/consent";
+import { clearAnalyticsCookies } from "@/utils/analytics/clearAnalyticsCookies";
 import { startAnalytics } from "@/utils/analytics/startAnalytics";
 import { stopAnalytics } from "@/utils/analytics/stopAnalytics";
 import { ConsentContext } from "@/utils/consent/consentContext";
@@ -14,6 +15,9 @@ vi.mock("@/utils/analytics/startAnalytics", () => ({
   startAnalytics: vi.fn(),
 }));
 vi.mock("@/utils/analytics/stopAnalytics", () => ({ stopAnalytics: vi.fn() }));
+vi.mock("@/utils/analytics/clearAnalyticsCookies", () => ({
+  clearAnalyticsCookies: vi.fn(),
+}));
 
 // The hook with the scripts the person allowed, and the way to change them.
 const renderLoader = (
@@ -45,6 +49,7 @@ describe("useAnalyticsLoader()", () => {
   beforeEach(() => {
     vi.mocked(startAnalytics).mockClear();
     vi.mocked(stopAnalytics).mockClear();
+    vi.mocked(clearAnalyticsCookies).mockClear();
   });
 
   describe("given a container and Google Analytics 4 allowed", () => {
@@ -55,6 +60,7 @@ describe("useAnalyticsLoader()", () => {
         analytics: true,
         ads: false,
       });
+      expect(clearAnalyticsCookies).not.toHaveBeenCalled();
     });
   });
 
@@ -84,6 +90,21 @@ describe("useAnalyticsLoader()", () => {
       loader.change([]);
 
       expect(stopAnalytics).toHaveBeenCalledOnce();
+    });
+  });
+
+  describe("when the person takes back Google Analytics 4 and keeps Ads by Google", () => {
+    it("updates the consent and removes the cookies of Google Analytics", () => {
+      const loader = renderLoader("GTM-TEST1", ["ga4", "adsbygoogle"]);
+
+      loader.change(["adsbygoogle"]);
+
+      expect(startAnalytics).toHaveBeenLastCalledWith("GTM-TEST1", {
+        analytics: false,
+        ads: true,
+      });
+      expect(clearAnalyticsCookies).toHaveBeenCalledOnce();
+      expect(stopAnalytics).not.toHaveBeenCalled();
     });
   });
 
