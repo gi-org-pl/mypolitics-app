@@ -489,6 +489,10 @@ msgstr "Dzięki Twoim odpowiedziom w tej sekcji będziemy mogli przeanalizować 
 msgid "Dzielimy przez zero"
 msgstr "Dzielimy przez zero"
 
+#: src/components/editor/AvatarStyleSelect/AvatarStyleSelect.constants.ts:13
+msgid "Emblemat"
+msgstr "Emblemat"
+
 #: src/constants/home.ts:244
 msgid "Eurowyborczy 2024"
 msgstr "Eurowyborczy 2024"
@@ -1386,6 +1390,7 @@ msgstr "porównanie z {name}"
 msgid "porównanie z {name}: {value}%"
 msgstr "porównanie z {name}: {value}%"
 
+#: src/components/editor/AvatarStyleSelect/AvatarStyleSelect.constants.ts:11
 #: src/constants/quiz-draft.ts:41
 msgid "Postać"
 msgstr "Postać"
@@ -1710,6 +1715,10 @@ msgstr "Styl"
 #: src/constants/quiz-draft.ts:40
 msgid "Style"
 msgstr "Style"
+
+#: src/components/editor/AvatarStyleSelect/AvatarStyleSelect.constants.ts:12
+msgid "Sylwetka"
+msgstr "Sylwetka"
 
 #: src/constants/checkpoint.ts:217
 msgctxt "checkpoint-axis-closeness-double"
