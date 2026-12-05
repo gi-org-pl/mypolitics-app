@@ -25,7 +25,7 @@ export default function SurveyPage() {
 
   if (
     load.status === SurveyLoadStatus.NotFound ||
-    (load.status === SurveyLoadStatus.Ready && !isQuizMigrated(load))
+    isQuizMigrated(load) === false
   ) {
     return <Error404 />;
   }
