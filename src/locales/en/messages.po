@@ -1445,6 +1445,10 @@ msgstr "Hide axes"
 msgid "Ukryta postać jest blisko Ciebie"
 msgstr "A hidden character is close to you"
 
+#: src/components/shared/OrientationPill/OrientationPillRemove/OrientationPillRemove.tsx:20
+msgid "Usuń: {name}"
+msgstr "Remove: {name}"
+
 #: src/constants/checkpoint.ts:267
 msgctxt "checkpoint-nolan-path-partial"
 msgid "W trakcie wykonywania quizu Twoja pozycja przeszła już przez {count} ćwiartki kompasu!"
