@@ -305,7 +305,7 @@ test.describe("Feature: The landing page of a quiz", () => {
     });
   });
 
-  test("Scenario: A quiz that is not migrated has no pages in the app", async ({
+  test("Scenario: A quiz that is not migrated is taken in the legacy app", async ({
     page,
   }) => {
     await test.step("Given the quiz names no project the app keeps a list for, and its result sections are empty", async () => {
@@ -314,7 +314,25 @@ test.describe("Feature: The landing page of a quiz", () => {
       await mockSurveyApi(page, withoutProject, []);
     });
 
-    for (const path of [LANDING_PATH, SURVEY_PATH, LEGACY_SURVEY_PATH]) {
+    await test.step("When a visitor opens its landing page", async () => {
+      await openPage(page, LANDING_PATH);
+    });
+
+    await test.step("Then they see the quiz, and every start leads to the legacy app", async () => {
+      await expect(
+        page.getByRole("heading", { level: 1, name: QUIZ_NAME }),
+      ).toBeVisible();
+      for (const link of await page
+        .getByRole("link", { name: "Rozwiąż quiz" })
+        .all()) {
+        await expect(link).toHaveAttribute(
+          "href",
+          "https://mypolitics.pl/quizzes/mypolitics",
+        );
+      }
+    });
+
+    for (const path of [SURVEY_PATH, LEGACY_SURVEY_PATH]) {
       await test.step(`When a visitor opens ${path}`, async () => {
         await openPage(page, path);
       });
@@ -406,9 +424,12 @@ test.describe("Feature: The landing page of a quiz", () => {
     });
 
     await test.step("Then they see the quiz with its examples, and its start leads to the legacy app", async () => {
-      await expect(page.getByRole("heading", { level: 1 })).toContainText(
-        "kraje",
-      );
+      await expect(
+        page.getByRole("heading", {
+          level: 1,
+          name: "Test na kraje starożytne",
+        }),
+      ).toBeVisible();
       await expect(
         page.getByRole("group", { name: "Przykładowe wyniki" }),
       ).toBeVisible();
