@@ -6,7 +6,7 @@ import type { AvatarConfig } from "@/types/avatar";
 import { AvatarRenderer } from "./AvatarRenderer";
 import type { AvatarRendererSize } from "./AvatarRenderer.types";
 
-// The cyclist orientation of the sample quiz: the M preset with a bicycle.
+// The cyclist orientation of the sample quiz: the male preset with a bicycle.
 const ROWERZYSTA: AvatarConfig = {
   style: "01",
   symbol: "bicycle",
@@ -32,7 +32,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Style01: Story = {};
 
-// The European orientation of the sample quiz: the K preset as a silhouette.
+// The European orientation of the sample quiz: the female preset as a silhouette.
 export const Style04: Story = {
   args: {
     config: {
