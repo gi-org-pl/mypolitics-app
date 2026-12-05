@@ -54,5 +54,6 @@ export const WrongSize: Story = {
       input,
       new File(["png"], "baner.png", { type: "image/png" }),
     );
+    input.blur();
   },
 };
