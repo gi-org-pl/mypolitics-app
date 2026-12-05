@@ -103,6 +103,47 @@ describe("<CompassMap />", () => {
     });
   });
 
+  describe("given a region of the result", () => {
+    const REGION = [
+      { x: -0.7, y: -0.2 },
+      { x: -0.3, y: -0.2 },
+      { x: -0.3, y: -0.5 },
+      { x: -0.7, y: -0.5 },
+    ];
+
+    it("draws the region in place of the halo, after the line and below the dot", () => {
+      renderMap({ position: MODERATE, region: REGION, trail: [] });
+
+      const region = screen.getByTestId("nolan-chart-region");
+
+      expect(getMap()).toContainElement(region);
+      expect(screen.queryByTestId("nolan-chart-halo")).not.toBeInTheDocument();
+      expect(isBefore(region, screen.getByTestId("nolan-chart-dot"))).toBe(
+        true,
+      );
+    });
+
+    it.each([
+      ["null", null],
+      ["fewer than 3 points", REGION.slice(0, 2)],
+    ])("draws the halo for a region that is %s", (_, region) => {
+      renderMap({ position: MODERATE, region });
+
+      expect(screen.getByTestId("nolan-chart-halo")).toBeInTheDocument();
+      expect(
+        screen.queryByTestId("nolan-chart-region"),
+      ).not.toBeInTheDocument();
+    });
+
+    it("draws no region without a position", () => {
+      renderMap({ position: null, region: REGION });
+
+      expect(
+        screen.queryByTestId("nolan-chart-region"),
+      ).not.toBeInTheDocument();
+    });
+  });
+
   describe("given a position at the centre level", () => {
     it("fills no quadrant", () => {
       renderMap({ position: CENTRE });
