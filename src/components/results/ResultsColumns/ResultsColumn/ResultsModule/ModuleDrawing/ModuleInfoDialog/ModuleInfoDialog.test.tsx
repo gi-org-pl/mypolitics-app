@@ -3,6 +3,9 @@ import { I18nProvider } from "@lingui/react";
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
+import { RESULT_MODULE_GLOSSARY_ENTRY } from "@/constants/glossary";
+import type { DrawnModuleType } from "@/types/results";
+import { findGlossaryEntry } from "@/utils/glossary/findGlossaryEntry";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { ModuleInfoDialog } from "./ModuleInfoDialog";
@@ -10,6 +13,15 @@ import type { ModuleInfoDialogProps } from "./ModuleInfoDialog.types";
 
 const DESCRIPTION =
   "W quizie tożsamościowym nie dopasowujemy partii do Twoich wyników według odpowiedzi.";
+
+const RANKING_EXPLANATION =
+  "Lista możliwych wyników quizu od najlepiej do najsłabiej dopasowanego. Przy każdym jest procent: punkty zdobyte w odpowiedziach podzielone przez najwięcej punktów, jakie ten wynik mógł zdobyć w quizie. Gdy lista jest podzielona na kategorie pytań, procenty w każdej liczą się tylko z jej pytań.";
+
+const explanationOf = (type: DrawnModuleType) => {
+  const entry = findGlossaryEntry(RESULT_MODULE_GLOSSARY_ENTRY[type]);
+
+  return entry ? i18n._(entry.text) : "";
+};
 
 const renderDialog = (props: Partial<ModuleInfoDialogProps> = {}) => {
   const onClose = vi.fn();
@@ -41,12 +53,24 @@ describe("<ModuleInfoDialog />", () => {
       ).toBeInTheDocument();
     });
 
-    it("shows the description, and is described by it", () => {
+    it("explains the module type first, then shows the author's description", () => {
       renderDialog();
 
+      const explanation = screen.getByText(RANKING_EXPLANATION);
+
+      expect(explanation).toBeVisible();
       expect(screen.getByText(DESCRIPTION)).toBeVisible();
+      expect(
+        explanation.compareDocumentPosition(screen.getByText(DESCRIPTION)) &
+          Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
+    });
+
+    it("is described by both texts", () => {
+      renderDialog();
+
       expect(screen.getByRole("dialog")).toHaveAccessibleDescription(
-        DESCRIPTION,
+        `${RANKING_EXPLANATION} ${DESCRIPTION}`,
       );
     });
 
@@ -162,11 +186,33 @@ describe("<ModuleInfoDialog />", () => {
       }
     });
 
-    it("keeps the dialog described by the author's text alone", () => {
-      renderDialog({ type: "nolan_chart" });
+    it.each([
+      "single_axis",
+      "double_axis",
+      "multi_axis",
+      "horizontal_bar",
+      "nolan_chart",
+      "archetype",
+      "traits",
+    ] as const)("explains the type in the glossary's words: %s", (type) => {
+      renderDialog({ type, description: undefined });
+
+      expect(explanationOf(type)).not.toBe("");
+      expect(screen.getByRole("dialog")).toHaveAccessibleDescription(
+        explanationOf(type),
+      );
+    });
+  });
+
+  describe("given no description from the author, or a blank one", () => {
+    it.each([
+      ["none", undefined],
+      ["only spaces", "  "],
+    ])("shows the explanation of the type alone: %s", (_, description) => {
+      renderDialog({ description });
 
       expect(screen.getByRole("dialog")).toHaveAccessibleDescription(
-        DESCRIPTION,
+        RANKING_EXPLANATION,
       );
     });
   });
