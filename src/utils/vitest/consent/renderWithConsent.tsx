@@ -8,11 +8,15 @@ import type { ConsentValue } from "@/types/consent";
 import { ConsentContext } from "@/utils/consent/consentContext";
 
 // Renders a component of cookie consent with the given consent, messages
-// and a router.
-export const renderWithConsent = (ui: ReactElement, value: ConsentValue) =>
+// and a router at the given address.
+export const renderWithConsent = (
+  ui: ReactElement,
+  value: ConsentValue,
+  path = "/",
+) =>
   render(
     <I18nProvider i18n={i18n}>
-      <MemoryRouter>
+      <MemoryRouter initialEntries={[path]}>
         <ConsentContext value={value}>{ui}</ConsentContext>
       </MemoryRouter>
     </I18nProvider>,

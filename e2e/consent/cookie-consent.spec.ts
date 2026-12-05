@@ -122,8 +122,17 @@ test.describe("Feature: Cookie consent", () => {
         .click();
     });
 
-    await test.step("Then the address names the cookies section of the policy", async () => {
+    await test.step("Then the policy is open at its cookies section, and the question waits", async () => {
       await expect(page).toHaveURL("/privacy#uzywane-pliki-cookies");
+      await expect(getDialog(page, QUESTION)).toBeHidden();
+    });
+
+    await test.step("When they go back to the home page", async () => {
+      await page.goBack();
+    });
+
+    await test.step("Then the question is asked again", async () => {
+      await expect(getDialog(page, QUESTION)).toBeVisible();
     });
   });
 });

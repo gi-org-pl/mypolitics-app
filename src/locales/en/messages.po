@@ -266,12 +266,12 @@ msgstr "E-mail address"
 msgid "Akceptuję"
 msgstr "I accept"
 
-#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.tsx:78
+#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.tsx:73
 #: src/components/consent/ConsentDialog/ConsentQuestion/ConsentQuestion.tsx:62
 msgid "Akceptuję wszystkie"
 msgstr "Accept all"
 
-#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.tsx:72
+#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.tsx:67
 msgid "Akceptuję wybrane"
 msgstr "Accept selected"
 
@@ -329,7 +329,7 @@ msgstr "The trait “{trait}” is yours from now on. Good or bad? That is for y
 msgid "Cechy: zdobyte świecą w swoim kolorze, pozostałe zostają szare."
 msgstr "Traits: the earned ones light up in their colour, the others stay grey."
 
-#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.tsx:36
+#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.tsx:34
 msgid "Cele przetwarzania Twoich danych"
 msgstr "Purposes of processing your data"
 
@@ -463,7 +463,7 @@ msgstr "Facebook"
 msgid "Filozoficzny"
 msgstr "Philosophical"
 
-#: src/components/consent/ConsentDialog/ConsentDialogFrame/ConsentDialogFrame.tsx:39
+#: src/components/consent/ConsentDialog/ConsentDialogFrame/ConsentDialogFrame.tsx:41
 #: src/components/shared/Footer/FooterLeft/FooterLeft.tsx:26
 msgid "Generacja Innowacja"
 msgstr "Generacja Innowacja"
@@ -899,7 +899,7 @@ msgstr "About"
 msgid "Obradujemy przy okrągłym stole"
 msgstr "Deliberating at the round table"
 
-#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.tsx:75
+#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.tsx:70
 #: src/components/consent/ConsentDialog/ConsentQuestion/ConsentQuestion.tsx:65
 msgid "Odrzucam wszystkie"
 msgstr "Reject all"
@@ -1530,7 +1530,7 @@ msgstr "Loading the quiz"
 msgid "Widok porównania"
 msgstr "Comparison view"
 
-#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.tsx:39
+#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.tsx:37
 msgid "Więcej w <0>polityce prywatności</0>."
 msgstr "More in the <0>privacy policy</0>."
 
@@ -1697,7 +1697,7 @@ msgid "Zamiast o politykę, pokłóćmy się o muzykę!"
 msgstr "Instead of politics, let's argue about music!"
 
 #: src/components/account/AuthCard/AuthCard.tsx:55
-#: src/components/consent/ConsentDialog/ConsentDialogFrame/ConsentDialogFrame.tsx:45
+#: src/components/consent/ConsentDialog/ConsentDialogFrame/ConsentDialogFrame.tsx:47
 #: src/components/results/ResultsColumns/ResultsColumn/ResultsModule/ModuleDrawing/ModuleInfoDialog/ModuleInfoDialog.tsx:54
 msgid "Zamknij"
 msgstr "Close"

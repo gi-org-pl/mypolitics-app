@@ -1,8 +1,10 @@
 import { useLingui } from "@lingui/react/macro";
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 
 import giLogo from "@/assets/icons/gi-primary-on-dark.svg";
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
+import { useDialogFocus } from "@/utils/dom/useDialogFocus";
+import { doNothing } from "@/utils/function/doNothing";
 
 import type { ConsentDialogFrameProps } from "./ConsentDialogFrame.types";
 
@@ -10,7 +12,9 @@ import type { ConsentDialogFrameProps } from "./ConsentDialogFrame.types";
 // centred on it with a black head that carries the long logo of the
 // foundation (the refreshed one of the brand book) and, when the dialog may
 // be closed, a close button; the content below on the light ash of the app.
-// The focus moves into the dialog when it opens.
+// It is a modal dialog for the keyboard too (`useDialogFocus`): the focus
+// moves into it, stays in it, and goes back where it was when it closes;
+// Escape closes it only when it may be closed.
 export const ConsentDialogFrame = ({
   titleId,
   onClose,
@@ -18,10 +22,7 @@ export const ConsentDialogFrame = ({
 }: ConsentDialogFrameProps) => {
   const { t } = useLingui();
   const dialog = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    dialog.current?.focus();
-  }, []);
+  const onKeyDown = useDialogFocus(dialog, onClose ?? doNothing);
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-gi-dark-primary/25 print:hidden">
@@ -32,6 +33,7 @@ export const ConsentDialogFrame = ({
         aria-labelledby={titleId}
         tabIndex={-1}
         className="flex max-h-[80vh] w-full max-w-[90vw] min-w-[80vw] flex-col outline-none md:max-w-200 md:min-w-120"
+        onKeyDown={onKeyDown}
       >
         <div className="flex items-center justify-between rounded-t-3xl bg-black p-4 sm:p-5 md:p-6">
           <img

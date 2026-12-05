@@ -18,8 +18,25 @@ export const CONSENT_VALIDITY_MONTHS = 12;
 // on. A choice that does not name exactly these is asked for again.
 export const CONSENT_OPTIONAL_CATEGORIES = ["analytics"] as const;
 
+// The pages a person reads before choosing: the cookie question waits
+// until they leave them, so the dialog never covers what it refers to.
+export const CONSENT_QUESTION_FREE_PATHS: string[] = [
+  PATHS.terms,
+  PATHS.privacy,
+  PATHS.gdpr,
+];
+
 // The cookies section of the privacy policy.
 export const CONSENT_POLICY_PATH = `${PATHS.privacy}#uzywane-pliki-cookies`;
+
+// The row of buttons of the cookie dialog, as in the legacy app: one column
+// on a phone, one row to the right from the `md` width.
+export const CONSENT_DIALOG_BUTTONS_CLASS_NAME =
+  "flex shrink-0 flex-col gap-2 md:flex-row md:justify-end";
+
+// The title of each view of the cookie dialog.
+export const CONSENT_DIALOG_TITLE_CLASS_NAME =
+  "font-(family-name:--font-family-poppins) text-xl leading-tight font-bold text-gi-light-primary";
 
 // The third-party scripts each category lets in, by their names. The
 // necessary category has none: its cookies and storage are the app's own.

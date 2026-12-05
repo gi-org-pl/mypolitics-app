@@ -1,16 +1,16 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import { Link } from "react-router";
 
-import { CONSENT_POLICY_PATH } from "@/constants/consent";
+import {
+  CONSENT_DIALOG_BUTTONS_CLASS_NAME,
+  CONSENT_DIALOG_TITLE_CLASS_NAME,
+  CONSENT_POLICY_PATH,
+} from "@/constants/consent";
 import { TEXT_LINK_CLASS_NAME } from "@/constants/link";
 import { PATHS } from "@/constants/paths";
 import { useConsent } from "@/utils/consent/useConsent";
 
 import { ConsentButton } from "../../ConsentButton/ConsentButton";
-import {
-  CONSENT_DIALOG_BUTTONS_CLASS_NAME,
-  CONSENT_DIALOG_TITLE_CLASS_NAME,
-} from "../ConsentDialog.constants";
 import type { ConsentQuestionProps } from "./ConsentQuestion.types";
 
 // The question of the cookie dialog, in the words of the legacy app (the
