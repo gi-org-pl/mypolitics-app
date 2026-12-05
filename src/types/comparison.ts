@@ -28,6 +28,15 @@ export interface OrientationSide {
 // The other side of a comparison. There is one at a time.
 export type OtherSide = FriendSide | OrientationSide;
 
+// How much of a quiz an orientation has answers for: the questions where at
+// least one possible answer lists it, of all the questions of the quiz, and
+// that as a share, 0-1. A quiz with no questions has a share of 0.
+export interface OrientationCoverage {
+  answered: number;
+  total: number;
+  share: number;
+}
+
 // How the two sides stand on one question. An enum, like ComparisonMode.
 export const Agreement = {
   Agree: "agree",

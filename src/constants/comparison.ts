@@ -11,3 +11,10 @@ export const AGREEMENT_LABELS: Record<Agreement, MessageDescriptor> = {
   [Agreement.Disagree]: msg`Niezgodność`,
   [Agreement.Neither]: msg`Brak porównania`,
 };
+
+// The least share of the questions of a quiz an orientation must have answers
+// for to be put on the axes and the compass of a comparison. Below it, an
+// orientation is compared question by question only: an orientation that
+// leaves many questions open (an ideology often does) would land where its
+// few answers happen to put it.
+export const ORIENTATION_COVERAGE_THRESHOLD = 0.8;
