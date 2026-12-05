@@ -8,6 +8,7 @@ import { readQuizOrientations } from "@/services/api/utils/orientation/readQuizO
 import { readSurveyResultModules } from "@/services/api/utils/result-module/readSurveyResultModules";
 import { type SurveyLoadResult, SurveyLoadStatus } from "@/types/survey";
 import { uniqueBy } from "@/utils/array/uniqueBy";
+import { getQuizSlug } from "@/utils/survey/getQuizSlug";
 import { parseItems } from "@/utils/zod/parseItems";
 import { trimmedTextSchema } from "@/utils/zod/trimmedTextSchema";
 
@@ -17,11 +18,13 @@ import { toSurveyQuestion } from "./toSurveyQuestion";
 
 const OFFICIAL_SURVEY_TYPE = "OFFICIAL";
 
-// `language` is the one the quiz was asked for in. The API has already put
-// its texts into one language; the app's own list of result modules is put
-// into this one.
+// `sections` is the reply of the result sections of the survey, which the API
+// sends apart from the survey. `language` is the one the quiz was asked for
+// in. The API has already put its texts into one language; the app's own list
+// of result modules is put into this one.
 export const readSurvey = (
   response: unknown,
+  sections: unknown,
   surveyId: string,
   language: string,
 ): SurveyLoadResult => {
@@ -78,8 +81,8 @@ export const readSurvey = (
       axes,
       questions,
       resultModules: readSurveyResultModules(
-        data.resultModules,
-        { id: surveyId, language },
+        sections,
+        { slug: getQuizSlug(data.projectId), language },
         { orientationIds, axisIds },
       ),
     },

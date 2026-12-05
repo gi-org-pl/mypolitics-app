@@ -42,7 +42,7 @@ const Slot = ({
   ids: string[];
   onAdd: () => void;
 }) => {
-  const target = useDropTarget(targetId, name);
+  const target = useDropTarget(targetId, name, ids);
 
   return (
     <div ref={target.setNodeRef} className="flex flex-col gap-1">
@@ -64,20 +64,19 @@ const Slot = ({
   );
 };
 
-// The pool beside two answers, as Pytania draws them: drag a pill by its
-// grip onto an answer, or press an answer's plus. Fixture data in the source
-// language.
+// The pool beside two answers, as Pytania draws them: drag a pill onto an
+// answer, or press an answer's plus. An answer that holds the pill already
+// takes nothing. Fixture data in the source language.
 export const PoolAndAnswers = ({
   onDrop,
   onAdd,
+  initialPlaced = { agree: [], disagree: [] },
 }: {
   onDrop?: (action: EditorDropAction) => void;
   onAdd?: (targetId: string) => void;
+  initialPlaced?: Record<string, string[]>;
 }) => {
-  const [placed, setPlaced] = useState<Record<string, string[]>>({
-    agree: [],
-    disagree: [],
-  });
+  const [placed, setPlaced] = useState<Record<string, string[]>>(initialPlaced);
 
   return (
     <EditorDragAndDrop
@@ -116,13 +115,13 @@ export const PoolAndAnswers = ({
           <Slot
             targetId="agree"
             name="Zgadzam się"
-            ids={placed.agree}
+            ids={placed.agree ?? []}
             onAdd={() => onAdd?.("agree")}
           />
           <Slot
             targetId="disagree"
             name="Nie zgadzam się"
-            ids={placed.disagree}
+            ids={placed.disagree ?? []}
             onAdd={() => onAdd?.("disagree")}
           />
         </div>
