@@ -151,8 +151,8 @@ describe("<QuizSection />", () => {
     });
   });
 
-  describe("given a quiz the app has a page for", () => {
-    it("links its card to the page of the quiz", () => {
+  describe("given the quizzes of the section", () => {
+    it("links every card to the address of its quiz", () => {
       renderSection([
         ...QUIZZES,
         {
@@ -164,8 +164,14 @@ describe("<QuizSection />", () => {
       ]);
 
       expect(
-        screen.getByRole("link", { name: "Rozpocznij quiz" }),
-      ).toHaveAttribute("href", "/quizzes/prezydencki2025");
+        screen
+          .getAllByRole("link", { name: "Rozpocznij quiz" })
+          .map((link) => link.getAttribute("href")),
+      ).toEqual([
+        "/quizzes/wyborczy-2023",
+        "/quizzes/polskie-lata-90",
+        "/quizzes/prezydencki2025",
+      ]);
     });
   });
 

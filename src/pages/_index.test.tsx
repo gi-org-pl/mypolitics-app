@@ -227,26 +227,30 @@ describe("<HomePage />", () => {
   });
 
   describe("given the quizzes of the list", () => {
-    it("links every quiz the app has a page for to that page", () => {
+    it("links every quiz card to the address of its quiz", () => {
       renderPage();
 
       const quizLinks = screen
         .getAllByRole("link", { name: "Rozpocznij quiz" })
         .map((link) => link.getAttribute("href"));
 
-      expect(quizLinks).toEqual(["/quizzes/mypolitics"]);
+      expect(quizLinks).toContain("/quizzes/mypolitics");
+      expect(quizLinks).toContain("/quizzes/filozoficzny");
+      expect(quizLinks).toHaveLength(HOME_QUIZZES.length + 1);
     });
 
-    it("gives a quiz the app has no page for yet no start control, and says it comes soon", () => {
-      renderPage();
+    it("opens a quiz of the list inside the app", () => {
+      const router = renderPage();
 
-      const card = getQuizCard("Filozoficzny");
+      fireEvent.click(
+        getQuizCard("Eurowyborczy 2024").getByRole("link", {
+          name: "Rozpocznij quiz",
+        }),
+      );
 
-      expect(
-        card.queryByRole("button", { name: "Rozpocznij quiz" }),
-      ).toBeNull();
-      expect(card.queryByRole("link")).toBeNull();
-      expect(card.getByText("Wkrótce")).toBeInTheDocument();
+      expect(router.state.location.pathname).toBe(
+        PATHS.quiz("eurowyborczy-2024"),
+      );
     });
   });
 

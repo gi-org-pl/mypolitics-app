@@ -67,9 +67,21 @@ type Story = StoryObj<typeof HeaderStory>;
 
 export const Default: Story = {};
 
+export const ActiveDebaty: Story = {
+  args: {
+    initialPath: PATHS.debates,
+  },
+};
+
+export const ActiveQuizy: Story = {
+  args: {
+    initialPath: PATHS.quizzes,
+  },
+};
+
 export const MenuOpen: Story = {
   args: {
-    initialPath: PATHS.home,
+    initialPath: PATHS.quizzes,
   },
   globals: {
     viewport: { value: "mobile1" },

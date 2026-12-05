@@ -1,6 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
 
-import { PRERENDER_PATHS } from "../../src/constants/seo";
 import { openPage } from "../layout/openPage";
 
 const QUIZ_PATH = "/quizzes/mypolitics";
@@ -124,7 +123,7 @@ test.describe("Feature: Pages served as HTML to crawlers", () => {
     expect(html).toContain("<title>Zaloguj się | myPolitics</title>");
   });
 
-  test("Scenario: A crawler finds every quiz page by its links, and no link to a missing page", async ({
+  test("Scenario: A crawler finds the quizzes by the links of the home page", async ({
     request,
   }) => {
     let internalLinks: string[] = [];
@@ -137,14 +136,12 @@ test.describe("Feature: Pages served as HTML to crawlers", () => {
         .filter((href) => !href.startsWith("/assets/") && !/\.\w+$/.test(href));
     });
 
-    await test.step("Then the page of every quiz is among them", async () => {
+    await test.step("Then every quiz card of the page is a link to the address of its quiz", async () => {
       expect(internalLinks).toContain(QUIZ_PATH);
-    });
-
-    await test.step("And each of them leads to a page the site has", async () => {
+      expect(internalLinks).toContain("/quizzes/wyborczy-2023");
       expect(
-        internalLinks.filter((href) => !PRERENDER_PATHS.includes(href)),
-      ).toEqual([]);
+        internalLinks.filter((href) => href.startsWith("/quizzes/")),
+      ).toHaveLength(10);
     });
   });
 });

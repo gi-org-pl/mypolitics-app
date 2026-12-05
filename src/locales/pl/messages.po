@@ -384,8 +384,8 @@ msgid "Dbamy o Twoją prywatność. Dane z konta X (w tym adres e-mail) nigdy ni
 msgstr "Dbamy o Twoją prywatność. Dane z konta X (w tym adres e-mail) nigdy nie będą powiązane z danymi o Twoich poglądach."
 
 #: src/components/shared/Header/HeaderNav/HeaderNav.constants.ts:15
-#~ msgid "Debaty"
-#~ msgstr "Debaty"
+msgid "Debaty"
+msgstr "Debaty"
 
 #: src/constants/checkpoint.ts:391
 msgctxt "checkpoint-axis-puzzle-ask"
@@ -793,7 +793,7 @@ msgctxt "survey question: emphasised phrase"
 msgid "nie"
 msgstr "nie"
 
-#: src/components/home/QuizSection/QuizSectionList/QuizSectionList.tsx:23
+#: src/components/home/QuizSection/QuizSectionList/QuizSectionList.tsx:20
 msgid "Nie ma jeszcze quizów tego rodzaju."
 msgstr "Nie ma jeszcze quizów tego rodzaju."
 
@@ -885,8 +885,8 @@ msgid "Nowość w kolekcji"
 msgstr "Nowość w kolekcji"
 
 #: src/components/shared/Footer/FooterLegal/FooterLegal.constants.ts:8
-#~ msgid "O nas"
-#~ msgstr "O nas"
+msgid "O nas"
+msgstr "O nas"
 
 #: src/components/legal/LegalDocument/LegalDocumentHeader/LegalDocumentHeader.tsx:29
 msgid "Obowiązuje od"
@@ -1114,7 +1114,7 @@ msgctxt "checkpoint-new-trait"
 msgid "Proszę, proszę"
 msgstr "Proszę, proszę"
 
-#: src/components/shared/Footer/FooterLegal/FooterLegal.constants.ts:9
+#: src/components/shared/Footer/FooterLegal/FooterLegal.constants.ts:7
 msgid "Prywatność"
 msgstr "Prywatność"
 
@@ -1149,8 +1149,8 @@ msgid "Quiz zapiszemy na Twoim koncie. Pierwsze logowanie je zakłada."
 msgstr "Quiz zapiszemy na Twoim koncie. Pierwsze logowanie je zakłada."
 
 #: src/components/shared/Header/HeaderNav/HeaderNav.constants.ts:30
-#~ msgid "Quizy"
-#~ msgstr "Quizy"
+msgid "Quizy"
+msgstr "Quizy"
 
 #: src/components/results/Archetype/ArchetypeFoot/ArchetypeFoot.tsx:47
 msgid "Ranking"
@@ -1161,7 +1161,7 @@ msgid "Ranking: paski od najbliższej do najdalszej orientacji."
 msgstr "Ranking: paski od najbliższej do najdalszej orientacji."
 
 #: src/components/account/SignInPanel/SignInPanel.tsx:109
-#: src/components/shared/Footer/FooterLegal/FooterLegal.constants.ts:8
+#: src/components/shared/Footer/FooterLegal/FooterLegal.constants.ts:6
 msgid "Regulamin"
 msgstr "Regulamin"
 
@@ -1241,7 +1241,7 @@ msgstr "Skopiuj identyfikator"
 msgid "Słuchamy wywiadów w telewizji"
 msgstr "Słuchamy wywiadów w telewizji"
 
-#: src/components/shared/Header/HeaderNav/HeaderNav.constants.ts:16
+#: src/components/shared/Header/HeaderNav/HeaderNav.constants.ts:22
 msgid "Sondaże"
 msgstr "Sondaże"
 
@@ -1568,8 +1568,8 @@ msgid "Wieś"
 msgstr "Wieś"
 
 #: src/components/home/HomeQuizCard/HomeQuizCard.constants.ts:5
-msgid "Wkrótce"
-msgstr "Wkrótce"
+#~ msgid "Wkrótce"
+#~ msgstr "Wkrótce"
 
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts:13
 msgid "Wolę nie podawać"
