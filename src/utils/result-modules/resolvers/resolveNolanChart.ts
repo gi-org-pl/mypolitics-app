@@ -14,8 +14,8 @@ import { getCompassAxes } from "@/utils/running-state/compass/getCompassAxes";
 // is not drawn when it does not find both, or when one of them lacks a side.
 // The map is given the labels and the colours its record sets, each by the
 // name behind the prefix of its key, and - when the result has answers - how
-// those answers built the position (`toNolanContributions`), for the dialog
-// that explains it.
+// those answers built the position (`toNolanContributions`), weighed by the
+// categories the taker prioritised, for the dialog that explains it.
 export const resolveNolanChart: ModuleResolver<"nolan_chart"> = (
   record,
   context,
@@ -34,7 +34,7 @@ export const resolveNolanChart: ModuleResolver<"nolan_chart"> = (
       ? toNolanContributions(
           { ...survey, axes: recordAxes },
           result.answers,
-          [],
+          result.prioritizedCategoryIds ?? [],
         )
       : undefined;
 

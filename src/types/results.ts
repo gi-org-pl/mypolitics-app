@@ -272,6 +272,7 @@ export type ResultAnswer = ResultInputAnswer;
 export interface QuizResult {
   scores: Record<string, ScoreTotal>; // by orientation identifier
   answers: ResultAnswer[];
+  prioritizedCategoryIds?: string[]; // the categories the taker prioritised, which weigh their questions; absent = none
 }
 
 // An axis with its two poles: the negative side as the start entry, the
