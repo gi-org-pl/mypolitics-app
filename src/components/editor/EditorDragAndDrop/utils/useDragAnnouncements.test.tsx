@@ -48,4 +48,40 @@ describe("useDragAnnouncements()", () => {
       );
     });
   });
+
+  describe("when an orientation is over a slot that holds it already", () => {
+    it("says that it is there, and that dropping it changes nothing", () => {
+      const { announcements } = renderHook(useDragAnnouncements, {
+        wrapper,
+      }).result.current;
+      const active = {
+        id: "orientation:a",
+        data: {
+          current: {
+            kind: "orientation",
+            orientationId: "a",
+            label: "Rowerzysta",
+          },
+        },
+      };
+      const over = {
+        id: "slot:agree",
+        data: {
+          current: {
+            kind: "slot",
+            targetId: "agree",
+            label: "Zgadzam się",
+            orientationIds: ["a"],
+          },
+        },
+      };
+
+      expect(announcements.onDragOver({ active, over } as never)).toBe(
+        "Rowerzysta nad: Zgadzam się, już tu jest.",
+      );
+      expect(announcements.onDragEnd({ active, over } as never)).toBe(
+        "Rowerzysta już jest w: Zgadzam się. Nic nie zmieniono.",
+      );
+    });
+  });
 });
