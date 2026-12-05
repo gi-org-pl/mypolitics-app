@@ -645,9 +645,14 @@ test.describe("Feature: Results", () => {
     });
 
     await test.step("Then the list offers the identities of the quiz, which its header is pointed at, and no ideology", async () => {
-      await expect(page.getByRole("main").getByRole("listitem")).toHaveText(
-        IDENTITY_NAMES,
-      );
+      // The rows are sorted by the agreement they would give, and say it
+      // beside the name: the names are checked, in any order.
+      const names = page.getByRole("main").getByTestId("orientation-name");
+
+      await expect(names).toHaveCount(IDENTITY_NAMES.length);
+      for (const name of IDENTITY_NAMES) {
+        await expect(names.filter({ hasText: name })).toHaveCount(1);
+      }
     });
 
     await test.step("When they search for an orientation by name", async () => {
@@ -657,9 +662,9 @@ test.describe("Feature: Results", () => {
     });
 
     await test.step("Then the list is narrowed to it", async () => {
-      await expect(page.getByRole("main").getByRole("listitem")).toHaveText([
-        "Narodowy konserwatysta",
-      ]);
+      await expect(
+        page.getByRole("main").getByTestId("orientation-name"),
+      ).toHaveText(["Narodowy konserwatysta"]);
     });
 
     await test.step("When they pick it", async () => {
