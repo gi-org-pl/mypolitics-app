@@ -1,9 +1,10 @@
 import { renderHook, waitFor } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { AVATAR_PRESETS } from "@/constants/avatar/avatarPresets";
 import type { AvatarConfig } from "@/types/avatar";
 import { drawAvatarStyle05 } from "@/utils/avatar/drawing/drawAvatarStyle05";
+import * as loader from "@/utils/avatar/drawing/loadAvatarDrawing";
 
 import { useAvatarDrawing } from "./useAvatarDrawing";
 
@@ -50,6 +51,21 @@ describe("useAvatarDrawing()", () => {
       );
 
       await waitFor(() => expect(again.current.source).toBeDefined());
+    });
+  });
+
+  describe("when the drawing fails to load", () => {
+    it("leaves the disc alone, without an unhandled failure", async () => {
+      const failure = Promise.reject(new Error("The chunk did not load."));
+      const load = vi
+        .spyOn(loader, "loadAvatarDrawing")
+        .mockReturnValue(failure);
+      const { result } = renderHook(() => useAvatarDrawing(EMBLEM, "#2E8A52"));
+
+      await expect(failure).rejects.toThrow();
+      expect(load).toHaveBeenCalled();
+      expect(result.current).toEqual({ disc: "#2E8A52", source: undefined });
+      load.mockRestore();
     });
   });
 });
