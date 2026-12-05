@@ -98,6 +98,26 @@ describe("useAnswerShortcuts()", () => {
     });
   });
 
+  describe("while a dialog is open over the list", () => {
+    it("chooses nothing and shows no numbers", () => {
+      const onChoose = vi.fn();
+      render(
+        <>
+          <List onChoose={onChoose} />
+          <div role="dialog" aria-label="Zacznij od nowa">
+            <button type="button">Tak</button>
+          </div>
+        </>,
+      );
+
+      press({ code: "Digit1", key: "1" }, screen.getByText("Tak"));
+      press({ key: "Control", code: "ControlLeft" });
+
+      expect(onChoose).not.toHaveBeenCalled();
+      expect(getHint()).toBe("false");
+    });
+  });
+
   describe("while Ctrl or Meta is held", () => {
     it.each([
       ["Control"],

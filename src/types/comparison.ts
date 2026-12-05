@@ -1,6 +1,48 @@
 import type { Orientation } from "@/types/orientation";
-import type { QuizResult } from "@/types/results";
-import type { SurveyPossibleAnswer, SurveyQuestion } from "@/types/survey";
+import type {
+  SurveyPossibleAnswer,
+  SurveyQuestion,
+  SurveyResult,
+} from "@/types/survey";
+
+// A point on a drawing, in pixels from its top left corner.
+export interface PixelPoint {
+  x: number;
+  y: number;
+}
+
+// A rectangle on a drawing, in pixels from its top left corner.
+export interface PixelBox {
+  left: number;
+  top: number;
+  right: number;
+  bottom: number;
+}
+
+// How the markers of a comparison are spread along an axis: each one is a
+// circle of `size`, with at least `gap` between two of them, and its centre
+// stays between `min` and `max` (pixels along the track).
+export interface AxisMarkerOptions {
+  size: number;
+  gap: number;
+  min: number;
+  max: number;
+}
+
+// Markers of an axis drawn next to each other, `step` apart, because their
+// true positions are too close.
+export interface MarkerRun {
+  indexes: number[]; // the markers of the run, from left to right
+  values: number[]; // their true positions, in the same order
+  start: number; // where the first of them is drawn
+}
+
+// How the markers of a comparison are spread on a map (the compass): no two
+// centres closer than `minDistance`, every centre inside `bounds` when given.
+export interface MapMarkerOptions {
+  minDistance: number;
+  bounds?: PixelBox;
+}
 
 // What kind the other side of a comparison is. An enum, written as a constant
 // with a type of the same name - see ApiFailureKind in types/api.ts.
@@ -34,7 +76,7 @@ export interface StoredComparison {
 export interface FriendSide {
   mode: typeof ComparisonMode.Friend;
   orientation: Orientation; // a person orientation whose identifier is the friend's result identifier
-  result: QuizResult;
+  result: SurveyResult;
 }
 
 // Who stands in a comparison: the taker, a friend, or an orientation of the
@@ -67,6 +109,15 @@ export interface OrientationSide {
 // The other side of a comparison. There is one at a time.
 export type OtherSide = FriendSide | OrientationSide;
 
+// How much of a quiz an orientation has answers for: the questions where at
+// least one possible answer lists it, of all the questions of the quiz, and
+// that as a share, 0-1. A quiz with no questions has a share of 0.
+export interface OrientationCoverage {
+  answered: number;
+  total: number;
+  share: number;
+}
+
 // How the two sides stand on one question. An enum, like ComparisonMode.
 export const Agreement = {
   Agree: "agree",
@@ -75,6 +126,25 @@ export const Agreement = {
 } as const;
 
 export type Agreement = (typeof Agreement)[keyof typeof Agreement];
+
+// Which questions a comparison lists by how far the answers are apart. An
+// enum, like ComparisonMode.
+export const DifferenceFilter = {
+  Difference: "difference", // the answers differ
+  Agreement: "agreement", // the same answer
+  All: "all", // every question, also those that cannot be compared
+} as const;
+
+export type DifferenceFilter =
+  (typeof DifferenceFilter)[keyof typeof DifferenceFilter];
+
+// How a group stands on one question: how far apart its answers are at most,
+// and whether all of them chose the same answer. Absent spread = fewer than
+// two of them answered, so there is nothing to compare.
+export interface GroupSplit {
+  spread?: number;
+  isUnanimous: boolean;
+}
 
 // A question of the quiz with what each side answers it, and how they stand.
 export interface ComparedQuestion {
@@ -120,4 +190,11 @@ export interface ComparisonCounts {
   agreements: Record<Agreement, number>;
   answered: number;
   total: number;
+}
+
+// What a result screen offers to the marks of its bars: whether an
+// orientation can be compared with, and the way to start that comparison.
+export interface OrientationComparison {
+  canCompare: (orientationId: string) => boolean;
+  compare: (orientationId: string) => void; // shows the comparison tab, comparing with that orientation
 }

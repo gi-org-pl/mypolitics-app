@@ -5,11 +5,13 @@ import { ComparisonSummary } from "./ComparisonSummary/ComparisonSummary";
 import { ComparisonViews } from "./ComparisonViews/ComparisonViews";
 import { FriendEntry } from "./FriendEntry/FriendEntry";
 import {
+  type ComparisonRequest,
   ComparisonStatus,
   type ResultsComparisonProps,
 } from "./ResultsComparison.types";
-import { useEntryFocus } from "./utils/useEntryFocus";
-import { useResultsComparison } from "./utils/useResultsComparison";
+import { useComparisonRequest } from "./utils/hooks/useComparisonRequest";
+import { useEntryFocus } from "./utils/hooks/useEntryFocus";
+import { useResultsComparison } from "./utils/hooks/useResultsComparison";
 
 // The content of the comparison tab: the result of the taker held up against
 // a friend's, or against an orientation of the quiz.
@@ -22,12 +24,14 @@ import { useResultsComparison } from "./utils/useResultsComparison";
 // browser only, for this result.
 //
 // When one takes the place of the other, the control that had the focus is
-// gone, so the focus is moved to the new content.
+// gone, so the focus is moved to the new content. A comparison with an
+// orientation can also be asked for from elsewhere on the screen (`request`).
 export const ResultsComparison = ({
   survey,
   result,
   resolved,
-}: ResultsComparisonProps) => {
+  request,
+}: ResultsComparisonProps & { request?: ComparisonRequest }) => {
   const {
     state,
     orientations,
@@ -36,6 +40,7 @@ export const ResultsComparison = ({
     chooseMode,
     enterFriendId,
     pickOrientation,
+    compareWithOrientation,
     chooseView,
     end,
     openFriendEntry,
@@ -44,8 +49,14 @@ export const ResultsComparison = ({
     renameFriend,
     removeFriend,
   } = useResultsComparison({ survey, result, resolved });
+
+  useComparisonRequest(request, compareWithOrientation);
   const isComparing = state.status === ComparisonStatus.Comparing;
-  const content = useFocusOnChange<HTMLDivElement>(isComparing);
+  // A comparison asked for from a card takes the focus too when it replaces
+  // one that ran: the card and its mark are behind the other tab by then.
+  const content = useFocusOnChange<HTMLDivElement>(
+    isComparing ? `comparing-${request?.count ?? 0}` : "choosing",
+  );
   const { summaryRef, entryRef } = useEntryFocus(
     state.status === ComparisonStatus.Comparing && Boolean(state.entry),
   );

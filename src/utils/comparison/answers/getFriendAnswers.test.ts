@@ -18,7 +18,7 @@ describe("getFriendAnswers()", () => {
   describe("given a question the friend did not answer", () => {
     it("returns no answer", () => {
       expect(
-        getFriendAnswers(q1, { result: { scores: {}, answers: [] } }),
+        getFriendAnswers(q1, { result: { ...friendSide.result, answers: [] } }),
       ).toEqual([]);
     });
   });
