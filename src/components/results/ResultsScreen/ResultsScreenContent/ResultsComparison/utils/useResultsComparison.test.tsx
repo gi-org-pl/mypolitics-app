@@ -254,6 +254,34 @@ describe("useResultsComparison()", () => {
     });
   });
 
+  describe("when a comparison with an orientation is asked for from elsewhere on the screen", () => {
+    it("starts it at once, without the mode chosen first", () => {
+      const { result } = renderComparison();
+
+      act(() =>
+        result.current.compareWithOrientation(moduleOrientations[0].id),
+      );
+
+      expect(result.current.state).toEqual(orientationComparison);
+      expect(getResultMock).not.toHaveBeenCalled();
+    });
+
+    it("ends a comparison that runs, and starts this one", async () => {
+      const { result } = renderComparison();
+
+      act(() => result.current.enterFriendId(FRIEND_ID));
+      await waitFor(() =>
+        expect(result.current.state).toEqual(friendComparison),
+      );
+
+      act(() =>
+        result.current.compareWithOrientation(moduleOrientations[0].id),
+      );
+
+      expect(result.current.state).toEqual(orientationComparison);
+    });
+  });
+
   describe("while a comparison runs", () => {
     it("starts no other one until it is ended", async () => {
       const { result } = renderComparison();
