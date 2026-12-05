@@ -27,6 +27,19 @@ describe("toDropAction()", () => {
     });
   });
 
+  describe("given an orientation dropped on a slot that holds it already", () => {
+    it("asks for nothing, so it is never there twice", () => {
+      const holding = entry("slot-1", {
+        kind: "slot",
+        targetId: "answer-1",
+        label: "Zgadzam się",
+        orientationIds: ["b", "a"],
+      });
+
+      expect(toDropAction({ active: pill, over: holding })).toBeNull();
+    });
+  });
+
   describe("given an item dropped on another item of its list", () => {
     it("moves it there", () => {
       expect(toDropAction({ active: item("q1"), over: item("q3") })).toEqual({

@@ -43,12 +43,24 @@ msgstr "“{start}” and “{end}”: the higher score is on the “{leading}�
 
 #. placeholder {0}: labelOf(active)
 #. placeholder {1}: labelOf(over)
-#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:23
+#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:44
+msgid "{0} już jest w: {1}. Nic nie zmieniono."
+msgstr "{0} is already in: {1}. Nothing changed."
+
+#. placeholder {0}: labelOf(active)
+#. placeholder {1}: labelOf(over)
+#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:37
+msgid "{0} nad: {1}, już tu jest."
+msgstr "{0} over: {1}, already there."
+
+#. placeholder {0}: labelOf(active)
+#. placeholder {1}: labelOf(over)
+#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:38
 msgid "{0} nad: {1}."
 msgstr "{0} over: {1}."
 
 #. placeholder {0}: labelOf(active)
-#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:24
+#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:34
 msgid "{0} poza miejscem upuszczenia."
 msgstr "{0} is outside a drop place."
 
@@ -123,7 +135,7 @@ msgstr "{value}% confidence"
 msgid "{xAxis}: {x}, {yAxis}: {y}"
 msgstr "{xAxis}: {x}, {yAxis}: {y}"
 
-#: src/components/shared/Footer/FooterLeft/FooterLeft.tsx:15
+#: src/components/shared/Footer/FooterLeft/FooterLeft.tsx:17
 msgid "© {currentYear}"
 msgstr "© {currentYear}"
 
@@ -265,7 +277,7 @@ msgctxt "checkpoint-new-trait"
 msgid "A to niespodzianka!"
 msgstr "Now that is a surprise!"
 
-#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:17
+#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:29
 msgid "Aby podnieść, naciśnij spację albo Enter. Strzałki przesuwają, spacja albo Enter upuszcza, Escape anuluje."
 msgstr "To pick up, press Space or Enter. The arrows move, Space or Enter drops, Escape cancels."
 
@@ -294,7 +306,7 @@ msgid "Algorytm jest jawny"
 msgstr "The algorithm is open"
 
 #. placeholder {0}: labelOf(active)
-#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:30
+#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:48
 msgid "Anulowano przeciąganie: {0}."
 msgstr "Dragging cancelled: {0}."
 
@@ -514,7 +526,7 @@ msgstr "Philosophical"
 msgid "Formatowanie"
 msgstr "Formatting"
 
-#: src/components/shared/Footer/FooterLeft/FooterLeft.tsx:26
+#: src/components/shared/Footer/FooterLeft/FooterLeft.tsx:28
 msgid "Generacja Innowacja"
 msgstr "Generacja Innowacja"
 
@@ -841,7 +853,7 @@ msgstr "My result identifier"
 msgid "My tym błędem otwieramy oczy niedowiarkom! Mówimy: to jest nasz błąd, przez nas zrobiony, i to nie jest nasze ostatnie słowo!"
 msgstr "With this error we open the eyes of the doubters! We say: this is our error, made by us, and it is not our last word!"
 
-#: src/components/shared/Footer/FooterLeft/FooterLeft.tsx:18
+#: src/components/shared/Footer/FooterLeft/FooterLeft.tsx:20
 #: src/constants/home.ts:225
 msgid "myPolitics"
 msgstr "myPolitics"
@@ -1040,7 +1052,7 @@ msgid "Obradujemy przy okrągłym stole"
 msgstr "Deliberating at the round table"
 
 #. placeholder {0}: labelOf(active)
-#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:28
+#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:41
 msgid "Odłożono: {0}."
 msgstr "Put back: {0}."
 
@@ -1168,7 +1180,7 @@ msgid "Podgląd wyników quizu myPolitics"
 msgstr "Preview of the myPolitics quiz results"
 
 #. placeholder {0}: labelOf(active)
-#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:20
+#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:32
 msgid "Podniesiono: {0}."
 msgstr "Picked up: {0}."
 
@@ -1245,7 +1257,7 @@ msgstr "Skip"
 msgid "Poprzednie pytanie"
 msgstr "Previous question"
 
-#: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialogActions/OrientationDetailsDialogActions.tsx:31
+#: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialogActions/OrientationDetailsDialogActions.tsx:32
 msgid "Porównaj"
 msgstr "Compare"
 
@@ -1333,7 +1345,7 @@ msgstr "Well, well"
 msgid "Prywatność"
 msgstr "Privacy"
 
-#: src/components/editor/EditorSortableList/SortableItem/SortableItem.tsx:36
+#: src/components/editor/EditorSortableList/SortableItem/SortableItem.tsx:38
 #: src/utils/editor-dnd/useDragSource.ts:21
 msgid "Przeciągnij: {label}"
 msgstr "Drag: {label}"
@@ -1808,7 +1820,7 @@ msgstr "A hidden character is close to you"
 
 #. placeholder {0}: labelOf(active)
 #. placeholder {1}: labelOf(over)
-#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:27
+#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:45
 msgid "Upuszczono {0} na: {1}."
 msgstr "Dropped {0} on: {1}."
 

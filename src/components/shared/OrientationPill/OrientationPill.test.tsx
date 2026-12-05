@@ -18,23 +18,57 @@ describe("<OrientationPill />", () => {
   });
 
   describe("in the pool, the side panel, dragged or as a trace", () => {
-    it("has a grip, which takes what the drag layer gives it", () => {
+    it("shows a grip, hidden from a screen reader", () => {
       for (const variant of ["pool", "panel", "dragged", "trace"] as const) {
         const { unmount } = renderWithI18n(
-          <OrientationPill
-            orientation={orientation}
-            variant={variant}
-            handleProps={{ "aria-roledescription": "uchwyt" }}
-          />,
+          <OrientationPill orientation={orientation} variant={variant} />,
         );
 
         expect(
           screen
             .getByTestId("orientation-pill-grip")
-            .getAttribute("aria-roledescription"),
-        ).toBe("uchwyt");
+            .getAttribute("aria-hidden"),
+        ).toBe("true");
         unmount();
       }
+    });
+  });
+
+  describe("given what the drag layer puts on it", () => {
+    it("takes it on the whole pill, which shows a hand and a focus outline", () => {
+      renderWithI18n(
+        <OrientationPill
+          orientation={orientation}
+          variant="pool"
+          handleProps={{
+            role: "button",
+            "aria-label": "Przeciągnij: Rowerzysta",
+          }}
+        />,
+      );
+      const pill = screen.getByRole("button", {
+        name: "Przeciągnij: Rowerzysta",
+      });
+
+      expect(pill).toBe(screen.getByTestId("orientation-pill"));
+      expect(pill.className).toContain("cursor-grab");
+      expect(pill.className).toContain("touch-manipulation");
+      expect(pill.className).toContain("focus-visible:outline-2");
+      expect(
+        screen.getByTestId("orientation-pill-grip").getAttribute("role"),
+      ).toBeNull();
+    });
+  });
+
+  describe("without what the drag layer gives", () => {
+    it("is not drawn as something to take", () => {
+      renderWithI18n(
+        <OrientationPill orientation={orientation} variant="pool" />,
+      );
+
+      expect(screen.getByTestId("orientation-pill").className).not.toContain(
+        "cursor-grab",
+      );
     });
   });
 
