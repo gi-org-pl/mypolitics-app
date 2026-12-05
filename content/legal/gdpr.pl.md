@@ -2,17 +2,17 @@
 # Migrated from the "documents" entry of the legacy CMS
 # (gql.mypolitics.pl, last changed there on 2023-09-17) word for word,
 # except the address of the foundation (owner, 2026-12-05).
-# effectiveFrom is set when this version is published in the new app.
-title: Polityka prywatności
-description: Polityka prywatności myPolitics: jakie dane zbieramy, w jakim celu, jak je chronimy, jakie masz prawa i jakich plików cookies używamy.
+title: Jak przetwarzamy dane?
+description: Jak myPolitics przetwarza dane osobowe: cele przetwarzania, rodzaje danych, ich ochrona, prawa użytkownika i pliki cookies.
 version: "1.0"
+effectiveFrom: 2026-12-05
 lastUpdated: 2026-12-05
 history: 1.0 | 2026-12-05 | Treść przeniesiona z poprzedniej wersji serwisu; zaktualizowano adres Fundacji.
 # The summary is a draft awaiting the owner's approval (#300). Not binding.
-summary: data | Jakie dane zbieramy | Przy zakładaniu konta m.in. dane kontaktowe i dane logowania, a z ankiet opinie w formie zagregowanej i anonimowej. Poza danymi niezbędnymi to Ty decydujesz, ile danych podajesz. | jakie-dane-sa-gromadzone
-summary: purpose | Po co je przetwarzamy | Do prowadzenia kont, rozwijania serwisu, anonimowych badań i statystyk, obowiązków prawnych i celów technicznych. Komunikacja marketingowa tylko za osobną zgodą. | cele-przetwarzania-danych
-summary: time | Jak długo je przechowujemy | Tak długo, jak to konieczne według tej polityki i przepisów prawa. | jakie-dane-sa-gromadzone
-summary: protection | Poglądy i inne dane szczególne | Ich przetwarzanie wymaga osobnej zgody, którą może wyrazić osoba po 16. roku życia. Zgodę możesz wycofać w każdej chwili. | czym-sa-specjalne-kategorie-danych
+summary: data | Jakie dane przetwarzamy | Przy zakładaniu konta m.in. dane kontaktowe i dane logowania, a z ankiet opinie w formie zagregowanej i anonimowej. Poza danymi niezbędnymi to Ty decydujesz, ile danych podajesz. | jakie-dane-sa-gromadzone
+summary: purpose | Po co | Do prowadzenia kont, rozwijania serwisu, anonimowych badań i statystyk, obowiązków prawnych i celów technicznych. Komunikacja marketingowa tylko za osobną zgodą. | cele-przetwarzania-danych
+summary: time | Jak długo | Tak długo, jak to konieczne według tego dokumentu i przepisów prawa. | jakie-dane-sa-gromadzone
+summary: recipients | Kto je otrzymuje | Po założeniu konta podmioty zależne od myPolitics, a za Twoją zgodą zaufani partnerzy. Co do zasady dane nie trafiają bezpośrednio do partii politycznych. | cele-przetwarzania-danych
 summary: rights | Twoje prawa | Możesz żądać dostępu do danych, ich poprawienia, usunięcia, ograniczenia przetwarzania i wnieść sprzeciw. Pytania o dane wyślij na biuro@mypolitics.pl. | prawa-uzytkownika
 ---
 
@@ -85,7 +85,7 @@ Specjalne kategorie danych to dane podlegające specjalnym zasadom przetwarzania
 - informacje o przekonaniach religijnych lub światopoglądowych
 - dane dotyczące zdrowia, seksualności lub orientacji seksualnej
 
-Informacje tego typu są przetwarzane u nas na standardowych zasadach, jednak prawo wymaga od nas pobrania od zarejestrowanego użytkownika osobnej zgody. Przekazane dane bez zakładania konta i z założonym kontem w ramach *myPolitics* są anonimowe i przetwarzane wyłącznie w celach statycznych, bez możliwości przypisania źródła do konkretnego użytkownika. W niektórych sytuacjach, wyrażenie zgody do przetwarzania danych jest niezbędne do prawidłowego świadczenia usługi — co do zasady, brak akceptacji na przetwarzanie danych w ramach konkretnej kategorii skutkuje niemożnością świadczenia usługi. Oprócz tego użytkownik może wypowiedzieć zgodę w każdym momencie, również po przekazaniu danych konkretnej kategorii — spowoduje to zaniechanie przetwarzania informacji i zachowanie praw do zarządzania nimi, m.in. wglądu, a w przypadku żądania usunięcia informacji, skasowanie informacji szczegółowych i pozostawienie wyłącznie danych statystycznych na cele działalności organizacji. Równocześnie, nie planujemy podejmowania decyzji mających prawny lub inny istotny skutek dla użytkownika w sposób wyłącznie automatyczny: każda udzielona zgoda musi zostać wyrażona w jasny sposób.
+Informacje tego typu są przetwarzane u nas na standardowych zasadach, jednak prawo wymaga od nas pobrania od zarejestrowanego użytkownika osobnej zgody. Przekazane dane bez zakładania konta i założonym kontem w ramach *myPolitics* są anonimowe i przetwarzane wyłącznie w celach statycznych, bez możliwości przypisania źródła do konkretnego użytkownika. W niektórych sytuacjach, wyrażenie zgody do przetwarzania danych jest niezbędne do prawidłowego świadczenia usługi — co do zasady, brak akceptacji na przetwarzanie danych w ramach konkretnej kategorii skutkuje niemożnością świadczenia usługi. Oprócz tego użytkownik może wypowiedzieć zgodę w każdym momencie, również po przekazaniu danych konkretnej kategorii — spowoduje to zaniechanie przetwarzania informacji i zachowanie praw do zarządzania nimi, m.in. wglądu, a w przypadku żądania usunięcia informacji, skasowanie informacji szczegółowych i pozostawienie wyłącznie danych statystycznych na cele działalności organizacji. Równocześnie, nie planujemy podejmowania decyzji mających prawny lub inny istotny skutek dla użytkownika w sposób wyłącznie automatyczny: każda udzielona zgoda musi zostać wyrażona w jasny sposób.
 
 Wyrażenie zgody na przetwarzanie specjalnych kategorii danych osobowych jest możliwe przez osoby, które przekroczyły granicę 16-stego roku życia. Co do zasady, umowę o świadczenie poszczególnej usługi i przetwarzanie informacji może zawrzeć osoba, która przekroczyła granicę 13-stego roku życia, jednak ze względu na społeczną odpowiedzialność, *myPolitics* nie będzie przetwarzało danych osób poniżej 16-stego roku życia. W dalszym stopniu istnieje możliwość świadczenia przez *myPolitics* usługi w sposób anonimowy, jednak zgodnie z powyższym brzmieniem tekstu, informacje zostaną pozostawione wyłącznie na cele statyczne działalności organizacji.
 

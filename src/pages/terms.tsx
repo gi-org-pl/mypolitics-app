@@ -11,7 +11,7 @@ export const meta = ({ matches }: MetaArgs) =>
   getLegalPageMeta("terms", matches);
 
 // The terms of service, at /terms. The text is the Markdown of
-// `src/assets/legal/terms.<language>.md`, in the language of the app.
+// `content/legal/terms.<language>.md`, in the language of the app.
 export default function TermsPage() {
   const { i18n } = useLingui();
   const document = getLegalDocument("terms", i18n.locale);

@@ -12,7 +12,7 @@ export const meta = ({ matches }: MetaArgs) =>
 
 // How the data of a person is processed, at /gdpr: a page of its own, as
 // in the legacy app. The text is the Markdown of
-// `src/assets/legal/gdpr.<language>.md`, in the language of the app.
+// `content/legal/gdpr.<language>.md`, in the language of the app.
 export default function GdprPage() {
   const { i18n } = useLingui();
   const document = getLegalDocument("gdpr", i18n.locale);

@@ -233,7 +233,7 @@ The project is configured in `lingui.config.js`.
 
 ## Legal documents
 
-The terms of service (`/terms`), the privacy policy (`/privacy`) and the page on how data is processed (`/gdpr`) are Markdown files in `src/assets/legal/`, one per document and language: `terms.pl.md`, `privacy.pl.md`, `gdpr.pl.md` (an English text would be `terms.en.md`). The app turns them into HTML when it is built (`src/utils/legal/legalDocumentPlugin.ts`, with [marked](https://marked.js.org/)), so the browser gets the finished text and no Markdown parser.
+The terms of service (`/terms`), the privacy policy (`/privacy`) and the page on how data is processed (`/gdpr`) are Markdown files in `content/legal/`, one per document and language: `terms.pl.md`, `privacy.pl.md`, `gdpr.pl.md` (an English text would be `terms.en.md`). The app turns them into HTML when it is built (`src/utils/legal/legalDocumentPlugin.ts`, with [marked](https://marked.js.org/)), so the browser gets the finished text and no Markdown parser. The folder sits at the root of the repository, outside `src/`: it holds content, not code, and is versioned with it.
 
 Each file starts with a front matter block of `key: value` lines:
 

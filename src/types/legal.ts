@@ -1,5 +1,5 @@
 // The legal documents of the app. Each one is a Markdown file per language in
-// `src/assets/legal/` (`terms.pl.md`), turned into this shape when the app is
+// `content/legal/` (`terms.pl.md`), turned into this shape when the app is
 // built, so the browser gets finished HTML and no Markdown parser.
 import type { LEGAL_SUMMARY_ICON_NAMES } from "../constants/legal";
 
