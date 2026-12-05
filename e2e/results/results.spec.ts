@@ -656,8 +656,8 @@ test.describe("Feature: Results", () => {
         .click();
     });
 
-    await test.step('When they choose "Z orientacją"', async () => {
-      await getModeTab(page, "Z orientacją").click();
+    await test.step('When they choose "Z tożsamością", the comparison with an orientation the identity quiz names that way', async () => {
+      await getModeTab(page, "Z tożsamością").click();
     });
 
     await test.step("Then the list offers the identities of the quiz, which its header is pointed at, and no ideology", async () => {
@@ -712,7 +712,7 @@ test.describe("Feature: Results", () => {
     });
 
     await test.step("Then they see the mode selector again, on the orientation mode", async () => {
-      await expect(getModeTab(page, "Z orientacją")).toHaveAttribute(
+      await expect(getModeTab(page, "Z tożsamością")).toHaveAttribute(
         "aria-selected",
         "true",
       );
@@ -733,7 +733,7 @@ test.describe("Feature: Results", () => {
       await page
         .getByRole("tab", { name: "Tryb porównania", exact: true })
         .click();
-      await getModeTab(page, "Z orientacją").click();
+      await getModeTab(page, "Z tożsamością").click();
       await getButton(page, "Pragmatyczny centrysta").click();
       await expect(getQuestionRows(page)).toHaveCount(RESULT_QUESTIONS.length);
     });
