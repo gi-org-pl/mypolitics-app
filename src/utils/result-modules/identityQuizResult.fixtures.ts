@@ -176,8 +176,8 @@ export const identityResultQuiz = (
         ...axis,
         name: axisNames[axis.id] ?? axis.name,
       })),
-      resultModules,
     },
+    resultModules,
     IDENTITY_QUIZ_ID,
     DEFAULT_LANGUAGE,
   ) as Extract<SurveyLoadResult, { status: typeof SurveyLoadStatus.Ready }>

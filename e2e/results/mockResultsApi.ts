@@ -1,6 +1,6 @@
 import type { Page } from "@playwright/test";
 
-import { CORS_HEADERS } from "../survey/mockSurveyApi";
+import { CORS_HEADERS, mockResultSections } from "../survey/mockSurveyApi";
 import {
   createFriendResultResponse,
   createLowMatchResultResponse,
@@ -8,6 +8,7 @@ import {
   FRIEND_RESULT_ID,
   LOW_MATCH_RESULT_ID,
   RESULT_ID,
+  resultSectionsFixture,
   resultSurveyFixture,
 } from "./result.fixture";
 
@@ -16,7 +17,8 @@ const SURVEY_ADDRESS = "**/v1/survey/**";
 const RESULT_READ_ADDRESS = "**/v1/result/**";
 
 export interface ResultsApiMock {
-  requests: string[]; // every address that was asked of the API, in the order they arrived
+  requests: string[]; // every address that was asked of the API, in the order they arrived, but the result sections
+  sectionsRequests: string[]; // the addresses the result sections were asked for at
 }
 
 const getLastPart = (address: string): string =>
@@ -38,7 +40,7 @@ const RESULT_RESPONSES: Record<string, () => unknown> = {
 export const mockResultRead = async (
   page: Page,
   readResult: (resultId: string) => unknown,
-  mock: ResultsApiMock = { requests: [] },
+  mock: ResultsApiMock = { requests: [], sectionsRequests: [] },
 ): Promise<ResultsApiMock> => {
   await page.route(RESULT_READ_ADDRESS, (route) => {
     const request = route.request();
@@ -62,10 +64,11 @@ export const mockResultRead = async (
 };
 
 // Stands in for the API of the result screen: the result of the fixture, the
-// result of a friend, the quiz both name, and nothing else - every other
-// request to the API is aborted, so no test reaches a live address.
+// result of a friend, the quiz both name with its result sections, and
+// nothing else - every other request to the API is aborted, so no test
+// reaches a live address.
 export const mockResultsApi = async (page: Page): Promise<ResultsApiMock> => {
-  const mock: ResultsApiMock = { requests: [] };
+  const mock: ResultsApiMock = { requests: [], sectionsRequests: [] };
 
   await page.route(API_ADDRESS, (route) => route.abort());
 
@@ -82,6 +85,8 @@ export const mockResultsApi = async (page: Page): Promise<ResultsApiMock> => {
 
     return route.fulfill({ json: resultSurveyFixture, headers: CORS_HEADERS });
   });
+
+  await mockResultSections(page, resultSectionsFixture, mock.sectionsRequests);
 
   return mockResultRead(
     page,

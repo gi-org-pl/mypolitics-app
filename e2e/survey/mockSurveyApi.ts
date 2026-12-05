@@ -5,6 +5,7 @@ import { SURVEY_ID, surveyFixture } from "./survey.fixture";
 const API_ADDRESS = "https://api.mypolitics.pl/**";
 const PROJECT_ADDRESS = "**/v1/project/**";
 const SURVEY_ADDRESS = "**/v1/survey/**";
+const SECTIONS_ADDRESS = "**/v1/survey/*/result-sections**";
 const RESULT_ADDRESS = "**/v1/result";
 const RESULT_READ_ADDRESS = "**/v1/result/**";
 
@@ -36,6 +37,7 @@ export interface SurveyApiMock {
   results: unknown[]; // the bodies of the results that were created, oldest first
   repeatedResults: unknown[]; // the bodies of the results that were sent again and answered "already exists"
   surveyRequests: string[]; // the addresses the quiz was asked for at
+  sectionsRequests: string[]; // the addresses the result sections of the quiz were asked for at
   linkRequests: unknown[]; // the bodies of the requests for the result link, oldest first
   countsRequests: string[]; // the addresses the answer counts were asked for at
   calls: SurveyApiCall[]; // every result that was sent and every link that was asked for, in the order they arrived
@@ -49,12 +51,33 @@ export interface SurveyApiMock {
 const allowRequest = (route: Route) =>
   route.fulfill({ status: 204, headers: CORS_HEADERS });
 
+// Stands in for the result sections of a quiz, which the app asks for beside
+// the quiz: the list it is handed, in every language. Registered after the
+// route of the quiz, so that it is asked first.
+export const mockResultSections = async (
+  page: Page,
+  sections: unknown,
+  requests: string[],
+): Promise<void> => {
+  await page.route(SECTIONS_ADDRESS, (route) => {
+    const request = route.request();
+
+    if (request.method() === "OPTIONS") return allowRequest(route);
+    if (request.method() !== "GET") return route.abort();
+
+    requests.push(request.url());
+
+    return route.fulfill({ json: sections, headers: CORS_HEADERS });
+  });
+};
+
 const getSessionId = (result: unknown): string =>
   (result as { sessionId: string }).sessionId;
 
 // Stands in for the API and for the endpoint that sends the result link: no
 // test ever reaches a live address. The quiz is the fixture, or the quiz that
-// is handed in. A result is created with 201, and with 409 when one with its
+// is handed in, and its result sections are the list that is handed in (none
+// by default). A result is created with 201, and with 409 when one with its
 // identifier exists already; it is read as not calculated the first time and
 // as calculated from then on, and it names the survey and holds the answers
 // it was created with. A link is accepted with 202, and every other request
@@ -64,6 +87,7 @@ const getSessionId = (result: unknown): string =>
 export const mockSurveyApi = async (
   page: Page,
   survey: unknown = surveyFixture,
+  sections: unknown = [],
 ): Promise<SurveyApiMock> => {
   let isApiReachable = true;
   let isResultRefused = false;
@@ -76,6 +100,7 @@ export const mockSurveyApi = async (
     results: [],
     repeatedResults: [],
     surveyRequests: [],
+    sectionsRequests: [],
     linkRequests: [],
     countsRequests: [],
     calls: [],
@@ -126,6 +151,8 @@ export const mockSurveyApi = async (
 
     return route.fulfill({ json: survey, headers: CORS_HEADERS });
   });
+
+  await mockResultSections(page, sections, mock.sectionsRequests);
 
   await page.route(RESULT_ADDRESS, (route) => {
     const request = route.request();

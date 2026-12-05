@@ -7,7 +7,11 @@ import type { ApiRequestOptions } from "@/types/api";
 import { type SurveyLoadResult, SurveyLoadStatus } from "@/types/survey";
 
 import { apiClient } from "./apiClient";
+import { getResultSections } from "./getResultSections";
 
+// A quiz and its result modules: two requests at the same time, with the
+// signal and the time limit of the caller. The modules never fail the quiz -
+// their request answers with nothing when it fails.
 export const getSurvey = async (
   surveyId: string,
   language: string,
@@ -15,6 +19,7 @@ export const getSurvey = async (
 ): Promise<SurveyLoadResult> => {
   const url = `/v1/survey/${encodeURIComponent(surveyId)}`;
   const config = toRequestConfig(options);
+  const sections = getResultSections(surveyId, language, options);
 
   try {
     // The API refuses a language the quiz is not written in. Asked once more
@@ -28,7 +33,7 @@ export const getSurvey = async (
           : Promise.reject(error),
       );
 
-    return readSurvey(data, surveyId, language);
+    return readSurvey(data, await sections, surveyId, language);
   } catch (error) {
     return isNotFound(toApiFailure(error))
       ? { status: SurveyLoadStatus.NotFound }

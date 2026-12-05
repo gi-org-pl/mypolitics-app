@@ -18,6 +18,7 @@ import {
   RESULT_ID,
   RESULT_QUESTIONS,
   RESULT_QUIZ_NAME,
+  resultSectionsFixture,
   resultSurveyFixture,
 } from "./result.fixture";
 
@@ -816,7 +817,11 @@ test.describe("Feature: Results", () => {
     // The scenario waits out the stay of the loader.
     test.setTimeout(60_000);
 
-    const api = await mockSurveyApi(page, resultSurveyFixture);
+    const api = await mockSurveyApi(
+      page,
+      resultSurveyFixture,
+      resultSectionsFixture,
+    );
 
     // The result of a session is calculated as soon as it is stored.
     await mockResultRead(page, (resultId) =>

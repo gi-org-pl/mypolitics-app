@@ -17,11 +17,13 @@ import { toSurveyQuestion } from "./toSurveyQuestion";
 
 const OFFICIAL_SURVEY_TYPE = "OFFICIAL";
 
-// `language` is the one the quiz was asked for in. The API has already put
-// its texts into one language; the app's own list of result modules is put
-// into this one.
+// `sections` is the reply of the result sections of the survey, which the API
+// sends apart from the survey. `language` is the one the quiz was asked for
+// in. The API has already put its texts into one language; the app's own list
+// of result modules is put into this one.
 export const readSurvey = (
   response: unknown,
+  sections: unknown,
   surveyId: string,
   language: string,
 ): SurveyLoadResult => {
@@ -78,7 +80,7 @@ export const readSurvey = (
       axes,
       questions,
       resultModules: readSurveyResultModules(
-        data.resultModules,
+        sections,
         { id: surveyId, language },
         { orientationIds, axisIds },
       ),

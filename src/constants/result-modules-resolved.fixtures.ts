@@ -50,10 +50,12 @@ const identityQuiz: Survey = {
 // The cut of the presidential quiz. Its reply holds no list, so it is read
 // with the app's own.
 const presidentialQuiz = (
-  readSurvey(presidentialQuizSurvey, PRESIDENTIAL_SURVEY_ID, "pl") as Extract<
-    SurveyLoadResult,
-    { status: typeof SurveyLoadStatus.Ready }
-  >
+  readSurvey(
+    presidentialQuizSurvey,
+    undefined,
+    PRESIDENTIAL_SURVEY_ID,
+    "pl",
+  ) as Extract<SurveyLoadResult, { status: typeof SurveyLoadStatus.Ready }>
 ).survey;
 
 // The result the back-end counts for a taker who picks the first answer of
