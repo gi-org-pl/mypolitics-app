@@ -5,11 +5,13 @@ export type EditorDragData =
   | { kind: "item"; listId: string; itemId: string; label: string };
 
 // Where an orientation can be dropped: a slot - an answer, an axis end, a
-// module. `targetId` is the caller's own name for it.
+// module. `targetId` is the caller's own name for it; `orientationIds` are
+// the orientations it already holds, which are not placed there again.
 export interface EditorDropData {
   kind: "slot";
   targetId: string;
   label: string;
+  orientationIds?: readonly string[];
 }
 
 // What a finished drag asks of the editor.

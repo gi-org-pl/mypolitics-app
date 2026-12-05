@@ -1,9 +1,10 @@
 import type { ResultModuleDraft } from "@/types/quiz-draft";
 import type { ResultModule } from "@/types/results";
 
-// One result module, read in every language, as a module of the draft. A
-// value that is text and differs between languages holds each language;
-// any other value is kept once.
+// One result module, read in every language, as a module of the draft. Its
+// settings and its texts become the draft's values: a value that is text and
+// differs between languages holds each language; any other value is kept
+// once.
 export const toDraftModule = (
   byLanguage: Readonly<Record<string, ResultModule>>,
   defaultLang: string,
@@ -11,6 +12,12 @@ export const toDraftModule = (
 ): ResultModuleDraft => {
   const module = byLanguage[defaultLang];
   const languages = Object.keys(byLanguage);
+  const valuesByLanguage = Object.fromEntries(
+    languages.map((lang) => [
+      lang,
+      { ...byLanguage[lang].config, ...byLanguage[lang].copies },
+    ]),
+  );
 
   return {
     id: module.id,
@@ -22,11 +29,11 @@ export const toDraftModule = (
     // Every key of every language: a text may exist in one language only.
     values: [
       ...new Set(
-        languages.flatMap((lang) => Object.keys(byLanguage[lang].values)),
+        languages.flatMap((lang) => Object.keys(valuesByLanguage[lang])),
       ),
     ].map((key) => {
       const each = Object.fromEntries(
-        languages.map((lang) => [lang, byLanguage[lang].values[key]]),
+        languages.map((lang) => [lang, valuesByLanguage[lang][key]]),
       );
       const value =
         each[defaultLang] ??
