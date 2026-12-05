@@ -7,7 +7,7 @@ import {
   Outlet,
   RouterProvider,
 } from "react-router";
-import { describe, expect, it, vi } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vitest";
 
 import { AuthSessionProvider } from "@/components/shared/AuthSessionProvider/AuthSessionProvider";
 import { RequireAuth } from "@/components/shared/RequireAuth/RequireAuth";
@@ -17,6 +17,14 @@ import { createAuthAccount } from "@/utils/vitest/auth/createAuthAccount";
 import { createFakeAuthClient } from "@/utils/vitest/auth/createFakeAuthClient";
 
 import { AuthDialogProvider } from "./AuthDialogProvider";
+import { loadAuthDialog } from "./utils/loadAuthDialog";
+
+// The dialog is downloaded on demand; in a busy test run its first import
+// can take longer than a query waits, so it is imported once up front, as a
+// browser that has it in its cache would.
+beforeAll(async () => {
+  await loadAuthDialog();
+});
 
 // The provider composes the request and the dialog: what a request does is
 // tested on useAuthRequest, what the dialog does on AuthDialog.
