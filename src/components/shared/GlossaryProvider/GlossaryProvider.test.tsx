@@ -112,7 +112,7 @@ describe("<GlossaryProvider />", () => {
   });
 
   describe("given where the sample quiz is", () => {
-    it("links to it at the end of the list", () => {
+    it("links to it at the end of the list, and closes as the link leads away", () => {
       setup("/edytor/przyklad");
 
       fireEvent.click(screen.getByRole("button", { name: "Słowniczek" }));
@@ -122,6 +122,11 @@ describe("<GlossaryProvider />", () => {
           .getByRole("link", { name: "Zobacz przykładowy quiz" })
           .getAttribute("href"),
       ).toBe("/edytor/przyklad");
+
+      fireEvent.click(
+        screen.getByRole("link", { name: "Zobacz przykładowy quiz" }),
+      );
+      expect(screen.queryByRole("dialog")).toBeNull();
     });
   });
 });

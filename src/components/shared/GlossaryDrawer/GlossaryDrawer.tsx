@@ -89,6 +89,9 @@ export const GlossaryDrawer = ({
         {sampleQuizHref && (
           <Link
             to={sampleQuizHref}
+            // The drawer lives in the root, above the pages: it closes as
+            // the link leads away, or the next page opens under it.
+            onClick={onClose}
             className={`flex items-center gap-2 self-start px-4 py-2 text-base leading-5 font-bold text-gi-primary underline ${FOCUS_CLASS_NAME}`}
           >
             <span
