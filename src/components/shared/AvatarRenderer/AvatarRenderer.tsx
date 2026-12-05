@@ -1,8 +1,6 @@
-// Noto Color Emoji, split by code point ranges: a browser downloads only the
-// part with the emoji it draws, and none until an emoji avatar is drawn.
-import "@fontsource/noto-color-emoji";
+import { type CSSProperties, useEffect } from "react";
 
-import type { CSSProperties } from "react";
+import { loadEmojiFont } from "@/utils/avatar/loadEmojiFont";
 
 import {
   AVATAR_EMOJI_CLASS_NAME,
@@ -24,6 +22,10 @@ export const AvatarRenderer = ({
   label,
 }: AvatarRendererProps) => {
   const { disc, source } = useAvatarDrawing(emoji ? undefined : config, color);
+
+  useEffect(() => {
+    if (emoji) loadEmojiFont();
+  }, [emoji]);
 
   return (
     <span

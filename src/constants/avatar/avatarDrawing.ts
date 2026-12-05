@@ -33,3 +33,6 @@ export const AVATAR_SILHOUETTE_BODY_PATH =
 // The disc of an orientation whose colour is not a hex colour: the dark grey
 // of the palette (gi-dark-gray), as a bar without a colour has.
 export const AVATAR_FALLBACK_DISC = "#324C52";
+
+// The family emoji avatars are drawn in, registered by loadEmojiFont.
+export const EMOJI_FONT_FAMILY = "Emoji Avatar";
