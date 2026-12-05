@@ -452,7 +452,7 @@ msgid "Gotowe"
 msgstr "Gotowe"
 
 #. placeholder {0}: state.ticked.length
-#: src/components/shared/OrientationPicker/OrientationPicker.tsx:93
+#: src/components/shared/OrientationPicker/OrientationPicker.tsx:107
 msgid "Gotowe ({0})"
 msgstr "Gotowe ({0})"
 
@@ -761,8 +761,9 @@ msgstr "Nazwa"
 msgid "Nazwa musi mieć co najmniej 2 znaki."
 msgstr "Nazwa musi mieć co najmniej 2 znaki."
 
+#: src/components/editor/OrientationPool/OrientationPool.tsx:57
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/OrientationList/OrientationList.tsx:38
-#: src/components/shared/OrientationPicker/OrientationPicker.tsx:82
+#: src/components/shared/OrientationPicker/OrientationPicker.tsx:96
 msgid "Nic nie pasuje do wyszukiwania."
 msgstr "Nic nie pasuje do wyszukiwania."
 
@@ -854,6 +855,14 @@ msgctxt "checkpoint-axis-puzzle-miss"
 msgid "No proszę"
 msgstr "No proszę"
 
+#: src/components/editor/OrientationPool/OrientationPool.tsx:40
+msgid "Nowa"
+msgstr "Nowa"
+
+#: src/components/editor/OrientationPool/OrientationPool.tsx:40
+msgid "Nowa orientacja"
+msgstr "Nowa orientacja"
+
 #: src/constants/checkpoint.ts:250
 msgctxt "checkpoint-new-trait"
 msgid "Nowość w kolekcji"
@@ -902,6 +911,11 @@ msgstr "Okno {inflectedName} zostało zamknięte przed końcem logowania. Sprób
 #: src/constants/home.ts:305
 msgid "Orientacja seksualna"
 msgstr "Orientacja seksualna"
+
+#: src/components/editor/OrientationPool/OrientationPool.tsx:30
+#: src/components/editor/OrientationPool/OrientationPool.tsx:32
+msgid "Orientacje"
+msgstr "Orientacje"
 
 #: src/components/shared/Header/Header.tsx:51
 msgid "Otwórz menu nawigacji"
@@ -1263,8 +1277,8 @@ msgstr "Szala się przechyla"
 msgid "Szukaj"
 msgstr "Szukaj"
 
+#: src/components/editor/OrientationPool/OrientationPool.tsx:45
 #: src/components/shared/OrientationPicker/OrientationPicker.tsx:60
-#: src/components/shared/OrientationPicker/OrientationPicker.tsx:61
 msgid "Szukaj orientacji"
 msgstr "Szukaj orientacji"
 
@@ -1448,7 +1462,7 @@ msgstr "Tylko do jednej z tych opcji jest Ci naprawdę blisko. Wskaż ją!"
 msgid "Tylko niezgodność"
 msgstr "Tylko niezgodność"
 
-#: src/components/shared/OrientationPicker/PickerFilter/PickerFilter.tsx:12
+#: src/components/shared/OrientationPicker/PickerFilter/PickerFilter.tsx:18
 msgid "Typ orientacji"
 msgstr "Typ orientacji"
 
@@ -1536,7 +1550,7 @@ msgid "Wróć do kategorii"
 msgstr "Wróć do kategorii"
 
 #: src/components/home/QuizSection/QuizSectionTabs/QuizSectionTabs.constants.ts:13
-#: src/components/shared/OrientationPicker/PickerFilter/PickerFilter.tsx:14
+#: src/components/shared/OrientationPicker/PickerFilter/PickerFilter.tsx:27
 msgid "Wszystkie"
 msgstr "Wszystkie"
 
@@ -1655,7 +1669,7 @@ msgstr "Zamiast o politykę, pokłóćmy się o muzykę!"
 
 #: src/components/account/AuthCard/AuthCard.tsx:55
 #: src/components/results/ResultsColumns/ResultsColumn/ResultsModule/ModuleDrawing/ModuleInfoDialog/ModuleInfoDialog.tsx:54
-#: src/components/shared/OrientationPicker/OrientationPicker.tsx:47
+#: src/components/shared/OrientationPicker/OrientationPicker.tsx:49
 msgid "Zamknij"
 msgstr "Zamknij"
 
