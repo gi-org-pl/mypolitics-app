@@ -1,0 +1,82 @@
+import { describe, expect, it } from "vitest";
+
+import type { QuizOrientation } from "@/types/orientation";
+
+import { toDraftOrientation } from "./toDraftOrientation";
+
+const ID = "00000000-0000-4000-8000-0000000000a1";
+const identity: QuizOrientation = {
+  id: ID,
+  type: "identity",
+  color: "#4E8EAC",
+  nameForms: { masculine: "Rowerzysta", feminine: "Rowerzystka" },
+  imageUrlForms: {
+    masculine: "https://example.org/m.png",
+    feminine: "https://example.org/f.png",
+  },
+  slogan: "Na dwóch kółkach",
+  websiteUrl: "https://example.org",
+  isHidden: true,
+  isOfficial: true,
+  linkedOrientationIds: ["x"],
+};
+
+describe("toDraftOrientation()", () => {
+  describe("given an identity with gendered forms and packed properties", () => {
+    it("keeps every one of them as a key", () => {
+      expect(
+        toDraftOrientation(
+          { pl: identity, en: { ...identity, slogan: "On two wheels" } },
+          "pl",
+          3,
+        ),
+      ).toEqual({
+        id: ID,
+        kind: "identity",
+        position: 3,
+        linkedOrientationIds: ["x"],
+        config: [
+          { key: "color", value: "#4E8EAC" },
+          { key: "website", value: "https://example.org" },
+          { key: "image.m", value: "https://example.org/m.png" },
+          { key: "image.f", value: "https://example.org/f.png" },
+          { key: "hidden", value: true },
+          { key: "official", value: true },
+        ],
+        copies: [
+          { key: "name.m", lang: "pl", value: "Rowerzysta" },
+          { key: "name.m", lang: "en", value: "Rowerzysta" },
+          { key: "name.f", lang: "pl", value: "Rowerzystka" },
+          { key: "name.f", lang: "en", value: "Rowerzystka" },
+          { key: "slogan", lang: "pl", value: "Na dwóch kółkach" },
+          { key: "slogan", lang: "en", value: "On two wheels" },
+        ],
+      });
+    });
+  });
+
+  describe("given the API's types", () => {
+    it("maps party, ideology, identity and compass, and anything else to other", () => {
+      const kind = (type: QuizOrientation["type"]) =>
+        toDraftOrientation({ pl: { id: ID, type } }, "pl", 0).kind;
+
+      expect(
+        ["party", "ideology", "identity", "compass", "person", "other"].map(
+          (type) => kind(type as QuizOrientation["type"]),
+        ),
+      ).toEqual(["organisation", "idea", "identity", "pole", "other", "other"]);
+    });
+  });
+
+  describe("given an orientation with no links", () => {
+    it("has none", () => {
+      expect(
+        toDraftOrientation(
+          { pl: { id: ID, type: "party", name: "A" } },
+          "pl",
+          0,
+        ).linkedOrientationIds,
+      ).toEqual([]);
+    });
+  });
+});
