@@ -18,6 +18,36 @@ export const AGREEMENT_LABELS: Record<Agreement, MessageDescriptor> = {
   [Agreement.Neither]: msg`Brak porównania`,
 };
 
+// The most people one comparison has, the taker included.
+export const MAX_COMPARED_PEOPLE = 6;
+
+// The tints of the people of a comparison, by their slot: the order they were
+// added in. Literal values of the Tailwind palette tokens named beside them,
+// as FRIEND_COLOR is (the first is that colour): the colour check of a bar
+// accepts no CSS variables.
+export const COMPARISON_TINTS: readonly string[] = [
+  "oklch(76.5% 0.177 163.223)", // --color-emerald-400
+  "oklch(74.6% 0.16 232.661)", // --color-sky-400
+  "oklch(82.8% 0.189 84.429)", // --color-amber-400
+  "oklch(70.2% 0.183 293.541)", // --color-violet-400
+  "oklch(71.2% 0.194 13.428)", // --color-rose-400
+  "oklch(84.1% 0.238 128.85)", // --color-lime-400
+];
+
+// The letters friends are told apart by, by their slot: "Znajomy A", ...
+export const COMPARISON_LETTERS: readonly string[] = [
+  "A",
+  "B",
+  "C",
+  "D",
+  "E",
+  "F",
+];
+
+// What separates the result identifiers in a comparison link. A dot is
+// never escaped in an address and is not part of an identifier.
+export const COMPARISON_LINK_SEPARATOR = ".";
+
 // The most times the markers of a map are pushed apart. Each pass moves every
 // pair that is too close; a few are enough for six markers, and the limit
 // keeps a map too small for all of them from being worked on for ever.
