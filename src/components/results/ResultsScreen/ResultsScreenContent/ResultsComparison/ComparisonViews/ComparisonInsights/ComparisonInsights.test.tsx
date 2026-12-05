@@ -7,6 +7,7 @@ import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 import {
   friendComparison,
   groupComparison,
+  linkedComparison,
   moduleTaker,
 } from "../../ResultsComparison.fixtures";
 import type { ComparingState } from "../../ResultsComparison.types";
@@ -71,6 +72,19 @@ describe("<ComparisonInsights />", () => {
       ).toBeVisible();
       expect(
         screen.getByRole("region", { name: "Tu najbardziej się różnicie" }),
+      ).toBeVisible();
+    });
+  });
+
+  describe("given a link opened by someone who is not in it", () => {
+    it("speaks of the people, not to them", () => {
+      renderInsights(linkedComparison);
+
+      expect(
+        screen.getByRole("region", { name: "Tu się wszyscy zgadzają" }),
+      ).toBeVisible();
+      expect(
+        screen.getByRole("region", { name: "Tu najbardziej się różnią" }),
       ).toBeVisible();
     });
   });

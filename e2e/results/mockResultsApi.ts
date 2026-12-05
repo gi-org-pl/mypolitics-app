@@ -5,10 +5,12 @@ import {
   createFriendResultResponse,
   createLowMatchResultResponse,
   createResultResponse,
+  createSecondFriendResultResponse,
   FRIEND_RESULT_ID,
   LOW_MATCH_RESULT_ID,
   RESULT_ID,
   resultSurveyFixture,
+  SECOND_FRIEND_RESULT_ID,
 } from "./result.fixture";
 
 const API_ADDRESS = "https://api.mypolitics.pl/**";
@@ -23,12 +25,13 @@ const getLastPart = (address: string): string =>
   decodeURIComponent(new URL(address).pathname.split("/").at(-1) ?? "");
 
 // The results the mocked API of the result screen holds, by identifier: the
-// taker's, the one of a friend who took the same quiz, and the one of a
+// taker's, the ones of two friends who took the same quiz, and the one of a
 // taker who is close to no identity.
 const RESULT_RESPONSES: Record<string, () => unknown> = {
   [RESULT_ID]: () => createResultResponse(RESULT_ID),
   [FRIEND_RESULT_ID]: createFriendResultResponse,
   [LOW_MATCH_RESULT_ID]: createLowMatchResultResponse,
+  [SECOND_FRIEND_RESULT_ID]: createSecondFriendResultResponse,
 };
 
 // Stands in for the read of a result: the calculated result it is told of

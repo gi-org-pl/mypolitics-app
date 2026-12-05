@@ -42,7 +42,7 @@ msgid "„{start}” i „{end}”: wyższy wynik po stronie „{leading}”"
 msgstr "“{start}” and “{end}”: the higher score is on the “{leading}” side"
 
 #. placeholder {0}: others.length
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryNames/SummaryNames.tsx:39
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryNames/SummaryNames.tsx:46
 msgid "{0, plural, one {i # osoba} few {i # osoby} many {i # osób} other {i # osoby}}"
 msgstr "{0, plural, one {and # person} other {and # people}}"
 
@@ -400,7 +400,7 @@ msgctxt "checkpoint-nolan-path-partial"
 msgid "Co ja tu robię?"
 msgstr "What am I doing here?"
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryActions/SummaryActions.tsx:51
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryActions/SummaryActions.tsx:52
 msgid "Cofnij porównanie"
 msgstr "End the comparison"
 
@@ -514,6 +514,10 @@ msgstr "Add a person"
 msgid "Dodaj pytania (min. 3)"
 msgstr "Add questions (at least 3)"
 
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonJoin/ComparisonJoin.tsx:49
+msgid "Dodaj swój wynik"
+msgstr "Add your result"
+
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/FriendEntry/FriendEntry.tsx:27
 msgid "Dodaj znajomego"
 msgstr "Add a friend"
@@ -521,6 +525,10 @@ msgstr "Add a friend"
 #: src/constants/quiz-draft.ts:63
 msgid "Dół"
 msgstr "Bottom"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonJoin/ComparisonJoin.tsx:35
+msgid "Dołącz do porównania"
+msgstr "Join the comparison"
 
 #: src/constants/home.ts:53
 msgid "Dołącz na Discord Fundacji Generacja Innowacja"
@@ -586,12 +594,12 @@ msgstr "A group of axes: the main axis, and once opened, the narrower axes of th
 msgid "Historia wersji"
 msgstr "Version history"
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryNames/SummaryNames.tsx:23
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryNames/SummaryNames.tsx:30
 msgid "i"
 msgstr "and"
 
 #. placeholder {0}: other.name
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryNames/SummaryNames.tsx:32
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryNames/SummaryNames.tsx:39
 msgid "i <0>{0}</0>"
 msgstr "and <0>{0}</0>"
 
@@ -607,11 +615,12 @@ msgstr "Ideas"
 msgid "Identyfikator wyników znajomego"
 msgstr "A friend's result identifier"
 
+#: src/constants/comparison.ts:115
 #: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialog.constants.ts:11
 #~ msgid "Ideologia"
 #~ msgstr "Ideology"
 
-#: src/constants/comparison.ts:102
+#: src/constants/comparison.ts:106
 msgid "Ideologie"
 msgstr "Ideologies"
 
@@ -636,7 +645,7 @@ msgstr "Information: {name}"
 msgid "Inna"
 msgstr "Other"
 
-#: src/constants/comparison.ts:107
+#: src/constants/comparison.ts:111
 #: src/constants/quiz-draft.ts:44
 #: src/constants/quiz-draft.ts:44
 msgid "Inne"
@@ -736,7 +745,7 @@ msgstr "Woman"
 msgid "Kolorujemy wykresy"
 msgstr "Colouring the charts"
 
-#: src/constants/comparison.ts:105
+#: src/constants/comparison.ts:109
 msgid "Kompas"
 msgstr "Compass"
 
@@ -833,7 +842,7 @@ msgstr "Counting, not judging"
 msgid "Link"
 msgstr "Link"
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryActions/SummaryActions.tsx:41
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryActions/SummaryActions.tsx:42
 msgid "Link skopiowany"
 msgstr "Link copied"
 
@@ -1000,7 +1009,7 @@ msgstr "not"
 msgid "Nie ma jeszcze quizów tego rodzaju."
 msgstr "There are no quizzes of this kind yet."
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryScore/SummaryScore.tsx:16
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryScore/SummaryScore.tsx:23
 msgid "Nie ma pytań do porównania"
 msgstr "No questions to compare"
 
@@ -1017,6 +1026,10 @@ msgstr "The image could not be read."
 msgid "Nie udało się skopiować. Zaznacz identyfikator i skopiuj go ręcznie."
 msgstr "Copying failed. Select the identifier and copy it by hand."
 
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ManualLink/ManualLink.tsx:21
+msgid "Nie udało się skopiować. Zaznacz link i skopiuj go ręcznie."
+msgstr "Copying failed. Select the link and copy it by hand."
+
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireLoadError/SurveyQuestionnaireLoadError.tsx:16
 msgid "Nie udało się wczytać quizu"
 msgstr "The quiz could not be loaded"
@@ -1024,6 +1037,10 @@ msgstr "The quiz could not be loaded"
 #: src/components/results/ResultsScreen/ResultsScreenNotice/ResultsScreenNotice.constants.ts:23
 msgid "Nie udało się wczytać wyniku"
 msgstr "The result could not be loaded"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonMissing/ComparisonMissing.tsx:21
+msgid "Nie udało się wczytać wyniku: {list}"
+msgstr "We could not load the result of: {list}"
 
 #: src/components/shared/Header/HeaderAccount/HeaderAccountMenu/HeaderAccountMenu.tsx:93
 #: src/components/shared/Header/HeaderAccount/HeaderAccountPhone/HeaderAccountPhone.tsx:52
@@ -1130,7 +1147,7 @@ msgstr "Answers"
 msgid "Odpowiedzi na {0} z {1} pytań"
 msgstr "Answers to {0} of {1} questions"
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryScore/SummaryScore.tsx:31
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryScore/SummaryScore.tsx:42
 msgid "Odpowiedzi na {answered} z {total} pytań"
 msgstr "Answers to {answered} of {total} questions"
 
@@ -1188,11 +1205,12 @@ msgstr "Sexual orientation"
 msgid "Orientacje"
 msgstr "Orientations"
 
+#: src/constants/comparison.ts:119
 #: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialog.constants.ts:15
 #~ msgid "Osoba"
 #~ msgstr "Person"
 
-#: src/constants/comparison.ts:106
+#: src/constants/comparison.ts:110
 msgid "Osoby"
 msgstr "People"
 
@@ -1208,11 +1226,12 @@ msgstr "Open navigation menu"
 msgid "Panowie, liczymy głosy"
 msgstr "Gentlemen, we are counting the votes"
 
+#: src/constants/comparison.ts:116
 #: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialog.constants.ts:12
 #~ msgid "Partia"
 #~ msgstr "Party"
 
-#: src/constants/comparison.ts:103
+#: src/constants/comparison.ts:107
 msgid "Partie"
 msgstr "Parties"
 
@@ -1570,6 +1589,10 @@ msgstr "Start the quiz"
 msgid "Rozpoczynamy trzecie czytanie"
 msgstr "Starting the third reading"
 
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonJoin/ComparisonJoin.tsx:49
+msgid "Rozwiąż quiz i dołącz"
+msgstr "Take the quiz and join"
+
 #: src/components/quiz/QuizCard/QuizCardHeader/QuizCardToggle/QuizCardToggle.tsx:29
 msgid "Rozwiń"
 msgstr "Expand"
@@ -1693,7 +1716,7 @@ msgstr "The scales are tipping"
 msgid "Szczegóły: {0}"
 msgstr "Details: {0}"
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonQuestions/ComparisonQuestions.tsx:46
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonQuestions/ComparisonQuestions.tsx:47
 msgid "Szukaj"
 msgstr "Search"
 
@@ -1824,7 +1847,7 @@ msgstr "Meaning?"
 msgid "Tożsamość"
 msgstr "Identity"
 
-#: src/constants/comparison.ts:104
+#: src/constants/comparison.ts:108
 #: src/constants/quiz-draft.ts:38
 msgid "Tożsamości"
 msgstr "Identities"
@@ -1849,7 +1872,11 @@ msgstr "You do get around"
 msgid "Tryb porównania"
 msgstr "Comparison mode"
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonInsights/ComparisonInsights.tsx:43
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonInsights/ComparisonInsights.constants.ts:27
+msgid "Tu najbardziej się różnią"
+msgstr "Where they differ most"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonInsights/ComparisonInsights.constants.ts:20
 msgid "Tu najbardziej się różnicie"
 msgstr "Where you differ most"
 
@@ -1858,17 +1885,29 @@ msgctxt "checkpoint-axis-closeness-single"
 msgid "Tu nie ma wątpliwości"
 msgstr "No doubt about this one"
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonInsights/ComparisonInsights.tsx:43
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonInsights/ComparisonInsights.constants.ts:24
+msgid "Tu się różnią"
+msgstr "Where they differ"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonInsights/ComparisonInsights.constants.ts:17
 msgid "Tu się różnicie"
 msgstr "Where you differ"
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonInsights/ComparisonInsights.tsx:36
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonInsights/ComparisonInsights.constants.ts:19
 msgid "Tu się wszyscy zgadzacie"
 msgstr "Where you all agree"
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonInsights/ComparisonInsights.tsx:36
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonInsights/ComparisonInsights.constants.ts:26
+msgid "Tu się wszyscy zgadzają"
+msgstr "Where they all agree"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonInsights/ComparisonInsights.constants.ts:17
 msgid "Tu się zgadzacie"
 msgstr "Where you agree"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonInsights/ComparisonInsights.constants.ts:24
+msgid "Tu się zgadzają"
+msgstr "Where they agree"
 
 #: src/constants/checkpoint.ts:167
 msgctxt "checkpoint-axis-closeness-single"
@@ -1911,12 +1950,12 @@ msgstr "So far your answers point to the “{leading}” side."
 msgid "Twoje wyniki"
 msgstr "Your results"
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/ComparisonSummary.tsx:33
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryNames/SummaryNames.tsx:20
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonInsights/ComparisonInsights.tsx:27
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/ComparisonSummary.tsx:39
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryNames/SummaryNames.tsx:26
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonInsights/ComparisonInsights.tsx:29
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonQuestions/ComparisonQuestions.tsx:65
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonQuestions/QuestionList/QuestionRow/QuestionRow.tsx:77
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonResults/ComparisonResults.tsx:34
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonResults/ComparisonResults.tsx:36
 msgid "Ty"
 msgstr "You"
 
@@ -2042,7 +2081,7 @@ msgstr "Version"
 msgid "Wersja {version} z {day}"
 msgstr "Version {version} of {day}"
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonViews.tsx:51
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonViews.tsx:52
 msgid "Widok porównania"
 msgstr "Comparison view"
 
@@ -2103,6 +2142,10 @@ msgstr "Back to groups"
 msgid "Wróć do grup, zamknij grupę: {name}"
 msgstr "Back to groups, close group: {name}"
 
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonPair/ComparisonPair.tsx:33
+msgid "Wróć do grupy"
+msgstr "Back to the group"
+
 #: src/components/results/HorizontalBarChart/HorizontalBarChartCategories/HorizontalBarChartOpenCategory/HorizontalBarChartOpenCategory.tsx:51
 msgid "Wróć do kategorii"
 msgstr "Back to categories"
@@ -2128,12 +2171,12 @@ msgid "Wszystkie ćwiartki kompasu są już za Tobą."
 msgstr "All the quadrants of the compass are behind you now."
 
 #. placeholder {0}: differ.count
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonInsights/ComparisonInsights.tsx:46
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonInsights/ComparisonInsights.tsx:50
 msgid "Wszystkie różnice ({0})"
 msgstr "All differences ({0})"
 
 #. placeholder {0}: agree.count
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonInsights/ComparisonInsights.tsx:39
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonInsights/ComparisonInsights.tsx:43
 msgid "Wszystkie zgodne ({0})"
 msgstr "All in agreement ({0})"
 
@@ -2267,7 +2310,7 @@ msgstr "Close navigation menu"
 msgid "Zapisz"
 msgstr "Save"
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryActions/SummaryActions.tsx:41
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryActions/SummaryActions.tsx:42
 msgid "Zapisz jako link"
 msgstr "Save as a link"
 
@@ -2304,15 +2347,19 @@ msgctxt "checkpoint-position-puzzle-ask"
 msgid "Zgadnij, kto to"
 msgstr "Guess who"
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryScore/SummaryScore.tsx:21
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryScore/SummaryScore.tsx:30
 msgid "Zgadzacie się w {score}%"
 msgstr "You agree on {score}%"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryScore/SummaryScore.tsx:31
+msgid "Zgadzają się w {score}%"
+msgstr "They agree on {score}%"
 
 #: src/constants/quiz-draft.ts:83
 msgid "Zgadzam się"
 msgstr "Agree"
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryScore/SummaryScore.tsx:20
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryScore/SummaryScore.tsx:27
 msgid "Zgadzasz się w {score}%"
 msgstr "You agree on {score}%"
 
@@ -2329,7 +2376,7 @@ msgstr "Agreement"
 msgid "Zgodne {0}"
 msgstr "In agreement {0}"
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/ComparisonSummary.tsx:37
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/ComparisonSummary.tsx:43
 #: src/constants/comparison.ts:17
 msgid "Zgodność"
 msgstr "Agreement"
@@ -2362,11 +2409,11 @@ msgstr "Category importance"
 msgid "Znajomi w porównaniu"
 msgstr "Friends in the comparison"
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/utils/hooks/useResultsComparison.ts:72
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/utils/hooks/useResultsComparison.ts:88
 msgid "Znajomy"
 msgstr "Friend"
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/utils/hooks/useResultsComparison.ts:72
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/utils/hooks/useResultsComparison.ts:88
 msgid "Znajomy {letter}"
 msgstr "Friend {letter}"
 

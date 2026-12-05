@@ -15,8 +15,13 @@ import { useResultsScreenState } from "./utils/useResultsScreenState";
 // its skeleton while it is on the way, or the notice of a state that has none
 // to show. The document is titled
 // with the name of the quiz once the quiz is read. Another result is another
-// screen: nothing of the one before is carried over.
-export const ResultsScreen = ({ resultId }: ResultsScreenProps) => {
+// screen: nothing of the one before is carried over. A comparison link of the
+// address goes to the comparison tab.
+export const ResultsScreen = ({
+  resultId,
+  linkIds,
+  onLinkUsed,
+}: ResultsScreenProps) => {
   const { state, retry } = useResultsScreenState(resultId);
 
   useDocumentTitle(getQuizName(state));
@@ -28,6 +33,8 @@ export const ResultsScreen = ({ resultId }: ResultsScreenProps) => {
         survey={state.survey}
         result={state.result}
         resolved={state.resolved}
+        linkIds={linkIds}
+        onLinkUsed={onLinkUsed}
       />
     );
   }

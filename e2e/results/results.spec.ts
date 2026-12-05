@@ -14,11 +14,13 @@ import {
   LOW_MATCH_NOTICE,
   LOW_MATCH_RESULT_ID,
   NO_PARTY_LABEL,
+  PARTIAL_IDENTITY_NAME,
   PARTIES_DESCRIPTION,
   RESULT_ID,
   RESULT_QUESTIONS,
   RESULT_QUIZ_NAME,
   resultSurveyFixture,
+  SECOND_FRIEND_RESULT_ID,
 } from "./result.fixture";
 
 const RESULT_PATH = `/results/${RESULT_ID}`;
@@ -718,6 +720,203 @@ test.describe("Feature: Results", () => {
     });
   });
 
+  test("Scenario: A user compares a group and opens a pair", async ({
+    page,
+  }) => {
+    await mockResultsApi(page);
+
+    const addFriend = async (resultId: string) => {
+      await getButton(page, "Dodaj osobę").click();
+      await page
+        .getByRole("region", { name: "Dodaj znajomego", exact: true })
+        .getByRole("textbox", {
+          name: "Identyfikator wyników znajomego",
+          exact: true,
+        })
+        .fill(resultId);
+    };
+
+    const getPairs = () => getModule(page, "Zgodność par");
+
+    await test.step("Given a user compares their result with two friends", async () => {
+      await openPage(page, RESULT_PATH);
+      await expectResult(page);
+      await page
+        .getByRole("tab", { name: "Tryb porównania", exact: true })
+        .click();
+      await page
+        .getByRole("textbox", {
+          name: "Identyfikator wyników znajomego",
+          exact: true,
+        })
+        .fill(FRIEND_RESULT_ID);
+      await expect(getAgreementBar(page)).toContainText("Ty i Znajomy");
+      await addFriend(LOW_MATCH_RESULT_ID);
+      await expect(getAgreementBar(page)).toContainText("Ty i 2 osoby");
+    });
+
+    await test.step("When they add a third friend", async () => {
+      await addFriend(SECOND_FRIEND_RESULT_ID);
+    });
+
+    await test.step("Then the summary has the four of them, and the matrix every pair", async () => {
+      await expect(getAgreementBar(page)).toContainText("Ty i 3 osoby");
+      await expect(getPairs()).toBeVisible();
+      await expect(getPairs().getByTestId("pair-matrix-cell")).toHaveCount(6);
+    });
+
+    await test.step("When they open the cell of the first two friends", async () => {
+      // The two chose the same answer of one question of two.
+      await getPairs()
+        .getByRole("button", {
+          name: "Znajomy A i Znajomy B: 50%",
+          exact: true,
+        })
+        .click();
+    });
+
+    await test.step("Then they see the comparison of those two, with nobody as Ty", async () => {
+      const bar = getAgreementBar(page);
+
+      await expect(bar.getByTestId("summary-names")).toHaveText(
+        "Znajomy A i Znajomy B",
+      );
+      await expect(
+        bar.getByText("Zgadzają się w 50%", { exact: true }),
+      ).toBeVisible();
+      await expect(getPairs()).toHaveCount(0);
+      await expect(getModule(page, "Ideologie")).toBeVisible();
+    });
+
+    await test.step("When they go back to the group", async () => {
+      await getButton(page, "Wróć do grupy").click();
+    });
+
+    await test.step("Then the group is as they left it", async () => {
+      await expect(getAgreementBar(page)).toContainText("Ty i 3 osoby");
+      await expect(getPairs().getByTestId("pair-matrix-cell")).toHaveCount(6);
+    });
+  });
+
+  test("Scenario: A user saves the comparison as a link and someone adds their result", async ({
+    page,
+    browser,
+  }) => {
+    await mockResultsApi(page);
+    // The clipboard is the browser's: the copy is kept in the page instead,
+    // the same way in every browser.
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, "clipboard", {
+        configurable: true,
+        value: {
+          writeText: async (text: string) => {
+            sessionStorage.setItem("e2e:copied", text);
+          },
+        },
+      });
+    });
+
+    let link = "";
+
+    await test.step("Given a user compares their result with a friend and copies the link", async () => {
+      await openPage(page, RESULT_PATH);
+      await expectResult(page);
+      await page
+        .getByRole("tab", { name: "Tryb porównania", exact: true })
+        .click();
+      await page
+        .getByRole("textbox", {
+          name: "Identyfikator wyników znajomego",
+          exact: true,
+        })
+        .fill(FRIEND_RESULT_ID);
+      await expect(getAgreementBar(page)).toContainText("Ty i Znajomy");
+      await getButton(page, "Zapisz jako link").click();
+      await expect(getButton(page, "Link skopiowany")).toBeVisible();
+
+      const copied = await page.evaluate(() =>
+        sessionStorage.getItem("e2e:copied"),
+      );
+      const address = new URL(copied ?? "");
+
+      expect(address.pathname).toBe(RESULT_PATH);
+      expect(address.searchParams.get("porownaj")).toBe(
+        `${RESULT_ID}.${FRIEND_RESULT_ID}`,
+      );
+      link = `${address.pathname}${address.search}`;
+    });
+
+    // A fresh context: nothing of the first person's browser.
+    const guestContext = await browser.newContext({
+      baseURL: test.info().project.use.baseURL,
+      viewport: page.viewportSize(),
+    });
+    const guest = await guestContext.newPage();
+
+    await mockResultsApi(guest);
+    // The other person took the quiz in their own browser before: their
+    // result is one this browser handed in.
+    await guest.addInitScript(
+      ([key, value]) => localStorage.setItem(key, value),
+      [
+        "mypolitics:own-results",
+        JSON.stringify([
+          { surveyId: SURVEY_ID, resultId: LOW_MATCH_RESULT_ID },
+        ]),
+      ],
+    );
+
+    await test.step("When another person opens it in a browser of their own", async () => {
+      await openPage(guest, link);
+    });
+
+    await test.step("Then they see the two by neutral names, nobody being Ty, and an offer to join", async () => {
+      const bar = getAgreementBar(guest);
+
+      await expect(bar.getByTestId("summary-names")).toHaveText(
+        "Znajomy A i Znajomy B",
+      );
+      await expect(
+        bar.getByText("Zgadzają się w 50%", { exact: true }),
+      ).toBeVisible();
+      await expect(
+        guest.getByRole("region", {
+          name: "Dołącz do porównania",
+          exact: true,
+        }),
+      ).toBeVisible();
+      await expect(guest.locator('meta[name="robots"]')).toHaveAttribute(
+        "content",
+        "noindex",
+      );
+    });
+
+    await test.step("When they add their own result", async () => {
+      await guest
+        .getByRole("link", { name: "Dodaj swój wynik", exact: true })
+        .click();
+    });
+
+    await test.step("Then they see the three people, themselves as Ty, and the overall agreement", async () => {
+      const bar = getAgreementBar(guest);
+
+      await expect(bar).toContainText("Ty i 2 osoby");
+      // Their answers are the first person's: 100%; each of them and the
+      // friend: 50%.
+      await expect(
+        bar.getByText("Zgadzacie się w 67%", { exact: true }),
+      ).toBeVisible();
+      await expect(
+        bar
+          .getByRole("list", { name: "Znajomi w porównaniu", exact: true })
+          .getByRole("listitem"),
+      ).toHaveText(["Znajomy A", "Znajomy B"]);
+      await expect(guest).toHaveURL(`/results/${LOW_MATCH_RESULT_ID}`);
+    });
+
+    await guestContext.close();
+  });
+
   test("Scenario: A user compares their result with an orientation of the quiz", async ({
     page,
   }) => {
@@ -801,6 +1000,45 @@ test.describe("Feature: Results", () => {
       await expect(
         page.getByRole("searchbox", { name: "Szukaj po nazwie", exact: true }),
       ).toBeVisible();
+    });
+  });
+
+  test("Scenario: A user compares with an orientation below the coverage threshold", async ({
+    page,
+  }) => {
+    await mockResultsApi(page);
+
+    await test.step("Given an orientation that answered fewer than 80% of the questions", async () => {
+      await openPage(page, RESULT_PATH);
+      await expectResult(page);
+      await page
+        .getByRole("tab", { name: "Tryb porównania", exact: true })
+        .click();
+      await getModeTab(page, "Z orientacją").click();
+      // It answers one question of two, and the picker says so.
+      await expect(
+        getButton(page, PARTIAL_IDENTITY_NAME).getByText(
+          "Odpowiedzi na 1 z 2 pytań",
+        ),
+      ).toBeVisible();
+    });
+
+    await test.step("When the user picks it", async () => {
+      await getButton(page, PARTIAL_IDENTITY_NAME).click();
+    });
+
+    await test.step("Then they see the question comparison and no results view", async () => {
+      const bar = getAgreementBar(page);
+
+      await expect(bar).toContainText(`Ty i ${PARTIAL_IDENTITY_NAME}`);
+      await expect(
+        bar.getByText("Odpowiedzi na 1 z 2 pytań", { exact: true }),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("tablist", { name: "Widok porównania" }),
+      ).toHaveCount(0);
+      await expect(getQuestions(page)).toBeVisible();
+      await expect(getModule(page, "Ideologie")).toHaveCount(0);
     });
   });
 
