@@ -15,7 +15,9 @@ const FIRST_BODY_LEVEL = 2;
 // HTML of the body, and its headings for the table of contents. Every
 // heading gets an `id` made from its text, and the list of headings is read
 // from the same pass, so an anchor of the table of contents always exists in
-// the body. It runs when the app is built (`legalDocumentPlugin`), never in
+// the body. A point of the summary that leads to an anchor the body does not
+// have stops the build, so renaming a section cannot break the summary
+// silently. It runs when the app is built (`legalDocumentPlugin`), never in
 // the browser.
 export const parseLegalDocument = (source: string): LegalDocumentData => {
   const { data, body } = readFrontMatter(source);
@@ -47,6 +49,14 @@ export const parseLegalDocument = (source: string): LegalDocumentData => {
   });
 
   const html = marked.parse(body, { async: false });
+
+  for (const item of frontMatter.summary) {
+    if (!headings.some((heading) => heading.id === item.section)) {
+      throw new Error(
+        `The summary point "${item.heading}" leads to #${item.section}, which is not a heading of the document`,
+      );
+    }
+  }
 
   return { ...frontMatter, html, headings };
 };

@@ -8,8 +8,8 @@ import {
 } from "@/types/comparison";
 import type { ResultAnswer } from "@/types/results";
 import type { Survey, SurveyQuestion } from "@/types/survey";
-import { getAgreementScore } from "@/utils/comparison/getAgreementScore";
-import { getComparedQuestions } from "@/utils/comparison/getComparedQuestions";
+import { getAgreementScore } from "@/utils/comparison/agreement/getAgreementScore";
+import { getComparedQuestions } from "@/utils/comparison/answers/getComparedQuestions";
 import { resolveResult } from "@/utils/result-modules/resolveResult";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
 import { createSurveyResult } from "@/utils/vitest/survey/createSurveyResult";

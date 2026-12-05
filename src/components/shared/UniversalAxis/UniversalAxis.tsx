@@ -19,6 +19,7 @@ import { getImageKind } from "@/utils/url/getImageKind";
 
 import { LABEL_CLASS_NAME } from "./UniversalAxis.constants";
 import type { AxisSide, UniversalAxisProps } from "./UniversalAxis.types";
+import { UniversalAxisDetails } from "./UniversalAxisDetails/UniversalAxisDetails";
 import { getTextClassName } from "./utils/getTextClassName";
 import { useUncoverLateFill } from "./utils/useUncoverLateFill";
 
@@ -139,6 +140,7 @@ export const UniversalAxis = ({
   showValues = true,
   isMasked = false,
   showLabels = false,
+  hasDetails = true,
   description,
 }: UniversalAxisProps) => {
   const { t } = useLingui();
@@ -188,91 +190,102 @@ export const UniversalAxis = ({
     descriptionParts.length > 0 ? descriptionParts.join(", ") : t`Brak wyniku`;
 
   return (
-    <div
-      role="img"
-      aria-label={description?.trim() ? description : ownDescription}
-      className="w-full min-w-0"
-    >
-      <div className="relative h-8">
-        <div
-          data-testid="universal-axis-track"
-          className={`${trackShapeClassName} border-gi-primary/30 bg-white`}
-        >
-          {layout.start?.hasValue &&
-            renderFill("start", layout.start, fillRefs.start)}
-          {layout.end?.hasValue && renderFill("end", layout.end, fillRefs.end)}
-          {layout.start?.valuePlacement === "outside" &&
-            renderOutsideValue("start", layout.start)}
-          {layout.end?.valuePlacement === "outside" &&
-            renderOutsideValue("end", layout.end)}
-          {layout.isMasked && (
+    <div className="relative w-full min-w-0">
+      <div
+        role="img"
+        aria-label={description?.trim() ? description : ownDescription}
+        className="w-full min-w-0"
+      >
+        <div className="relative h-8">
+          <div
+            data-testid="universal-axis-track"
+            className={`${trackShapeClassName} border-gi-primary/30 bg-white`}
+          >
+            {layout.start?.hasValue &&
+              renderFill("start", layout.start, fillRefs.start)}
+            {layout.end?.hasValue &&
+              renderFill("end", layout.end, fillRefs.end)}
+            {layout.start?.valuePlacement === "outside" &&
+              renderOutsideValue("start", layout.start)}
+            {layout.end?.valuePlacement === "outside" &&
+              renderOutsideValue("end", layout.end)}
+            {layout.isMasked && (
+              <div
+                data-testid="universal-axis-mask"
+                className={`absolute inset-0 ${HATCH_CLASS_NAME}`}
+              />
+            )}
+          </div>
+
+          {layout.marker !== null && (
+            <div className={`absolute inset-y-0 ${laneClassName}`}>
+              <div
+                data-testid="universal-axis-marker"
+                className={`absolute inset-y-0 left-[clamp(0px,calc(var(--axis-position)-0.5px),calc(100%-1px))] w-px ${MOVE_CLASS_NAME} ${AXIS_LINE_BACKGROUND_CLASS_NAME}`}
+                style={getPositionStyle(layout.marker)}
+              />
+            </div>
+          )}
+
+          {layout.comparison?.band && (
+            <div className={`${trackShapeClassName} border-transparent`}>
+              <div
+                data-testid="universal-axis-band"
+                className={`absolute inset-y-0 ${MOVE_CLASS_NAME} ${HATCH_CLASS_NAME}`}
+                style={{
+                  left: toPercent(layout.comparison.band.from),
+                  width: toPercent(
+                    layout.comparison.band.to - layout.comparison.band.from,
+                  ),
+                }}
+              />
+            </div>
+          )}
+
+          {layout.mode === "empty" && (
             <div
-              data-testid="universal-axis-mask"
-              className={`absolute inset-0 ${HATCH_CLASS_NAME}`}
+              data-testid="universal-axis-socket"
+              className="absolute top-0 left-0 size-8 rounded-full border border-gi-primary/30 bg-white"
             />
+          )}
+          {layout.start && renderCap("start", layout.start, !isDoubleSided)}
+          {layout.end && renderCap("end", layout.end, !isDoubleSided)}
+
+          {layout.comparison && (
+            <div
+              className={`absolute inset-y-0 ${laneClassName}`}
+              style={getPositionStyle(layout.comparison.position)}
+            >
+              {renderComparison(layout.comparison)}
+            </div>
           )}
         </div>
 
-        {layout.marker !== null && (
-          <div className={`absolute inset-y-0 ${laneClassName}`}>
-            <div
-              data-testid="universal-axis-marker"
-              className={`absolute inset-y-0 left-[clamp(0px,calc(var(--axis-position)-0.5px),calc(100%-1px))] w-px ${MOVE_CLASS_NAME} ${AXIS_LINE_BACKGROUND_CLASS_NAME}`}
-              style={getPositionStyle(layout.marker)}
-            />
-          </div>
-        )}
-
-        {layout.comparison?.band && (
-          <div className={`${trackShapeClassName} border-transparent`}>
-            <div
-              data-testid="universal-axis-band"
-              className={`absolute inset-y-0 ${MOVE_CLASS_NAME} ${HATCH_CLASS_NAME}`}
-              style={{
-                left: toPercent(layout.comparison.band.from),
-                width: toPercent(
-                  layout.comparison.band.to - layout.comparison.band.from,
-                ),
-              }}
-            />
-          </div>
-        )}
-
-        {layout.mode === "empty" && (
+        {showLabels && (
           <div
-            data-testid="universal-axis-socket"
-            className="absolute top-0 left-0 size-8 rounded-full border border-gi-primary/30 bg-white"
-          />
-        )}
-        {layout.start && renderCap("start", layout.start, !isDoubleSided)}
-        {layout.end && renderCap("end", layout.end, !isDoubleSided)}
-
-        {layout.comparison && (
-          <div
-            className={`absolute inset-y-0 ${laneClassName}`}
-            style={getPositionStyle(layout.comparison.position)}
+            data-testid="universal-axis-labels"
+            className={`grid min-h-3 grid-cols-2 gap-x-2 text-xs leading-none font-bold text-gi-primary/50 ${isDoubleSided ? "mt-1" : "mt-2"}`}
           >
-            {renderComparison(layout.comparison)}
+            {layout.start && (
+              <span
+                className={`col-start-1 only:col-span-2 ${LABEL_CLASS_NAME}`}
+              >
+                {layout.start.name}
+              </span>
+            )}
+            {layout.end && (
+              <span className={`col-start-2 text-right ${LABEL_CLASS_NAME}`}>
+                {layout.end.name}
+              </span>
+            )}
           </div>
         )}
       </div>
-
-      {showLabels && (
-        <div
-          data-testid="universal-axis-labels"
-          className={`grid min-h-3 grid-cols-2 gap-x-2 text-xs leading-none font-bold text-gi-primary/50 ${isDoubleSided ? "mt-1" : "mt-2"}`}
-        >
-          {layout.start && (
-            <span className={`col-start-1 only:col-span-2 ${LABEL_CLASS_NAME}`}>
-              {layout.start.name}
-            </span>
-          )}
-          {layout.end && (
-            <span className={`col-start-2 text-right ${LABEL_CLASS_NAME}`}>
-              {layout.end.name}
-            </span>
-          )}
-        </div>
+      {hasDetails && (
+        <UniversalAxisDetails
+          start={layout.start ? start?.orientation : undefined}
+          end={layout.end ? end?.orientation : undefined}
+        />
       )}
     </div>
   );

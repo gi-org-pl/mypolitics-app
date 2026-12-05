@@ -1,4 +1,5 @@
 import { fireEvent, screen, within } from "@testing-library/react";
+import { MemoryRouter } from "react-router";
 import { describe, expect, it } from "vitest";
 
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
@@ -13,7 +14,11 @@ const HEADINGS = [
 ];
 
 const renderToc = () =>
-  renderWithI18n(<LegalDocumentToc headings={HEADINGS} />);
+  renderWithI18n(
+    <MemoryRouter initialEntries={["/privacy"]}>
+      <LegalDocumentToc headings={HEADINGS} />
+    </MemoryRouter>,
+  );
 
 const getList = () =>
   within(screen.getByRole("navigation", { name: "Spis treści" })).getByRole(
@@ -34,9 +39,9 @@ describe("<LegalDocumentToc />", () => {
         "Prawa użytkownika",
       ]);
       expect(getLinks().map((link) => link.getAttribute("href"))).toEqual([
-        "#cele",
-        "#szczegoly",
-        "#prawa",
+        "/privacy#cele",
+        "/privacy#szczegoly",
+        "/privacy#prawa",
       ]);
     });
 

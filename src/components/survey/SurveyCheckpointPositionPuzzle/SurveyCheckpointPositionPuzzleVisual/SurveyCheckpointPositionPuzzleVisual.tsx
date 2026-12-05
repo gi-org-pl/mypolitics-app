@@ -42,6 +42,7 @@ export const SurveyCheckpointPositionPuzzleVisual = ({
         )}
       </AnimatedHeight>
       <UniversalAxis
+        hasDetails={false}
         start={entry}
         marker={false}
         showValues={false}

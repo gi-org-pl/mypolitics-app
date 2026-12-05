@@ -1033,6 +1033,24 @@ test.describe("Feature: Questionnaire", () => {
     await test.step("Then the second answer is chosen and the next question follows", async () => {
       await expectQuestion(page, SECOND_QUESTION);
     });
+
+    await test.step('When they open "Zacznij od nowa" and press 1 in its dialog', async () => {
+      await expect(page.locator("[data-locked]")).toHaveAttribute(
+        "data-locked",
+        "false",
+      );
+      await getButton(page, "Zacznij od nowa").click();
+      await expect(
+        page.getByRole("dialog", { name: "Rozpocząć od nowa?" }),
+      ).toBeVisible();
+      await page.keyboard.press("1");
+    });
+
+    await test.step("Then no answer behind the dialog is chosen", async () => {
+      await page.keyboard.press("Escape");
+      await expect(page.getByRole("dialog")).toHaveCount(0);
+      await expectQuestion(page, SECOND_QUESTION);
+    });
   });
 
   test("Scenario: A taker on a 360 px phone reads the category of the question", async ({
@@ -1533,8 +1551,22 @@ test.describe("Feature: Questionnaire checkpoints - the single axis puzzle", () 
       await expect(getButton(page, "Wyłącz checkpointy")).toBeVisible();
     });
 
-    await test.step(`When they press "${END_POLE}"`, async () => {
-      await getButton(page, END_POLE).click();
+    await test.step("And holding Ctrl shows the number of each option", async () => {
+      await page.keyboard.down("Control");
+      await expect(
+        getCheckpoint(page)
+          .getByRole("group")
+          .getByText(/^[12]$/),
+      ).toHaveText(["1", "2"]);
+      await page.keyboard.up("Control");
+    });
+
+    await test.step(`When they press 2, the number of "${END_POLE}"`, async () => {
+      await expect(page.locator("[data-locked]")).toHaveAttribute(
+        "data-locked",
+        "false",
+      );
+      await page.keyboard.press("2");
     });
 
     await test.step("Then the two buttons are gone", async () => {
