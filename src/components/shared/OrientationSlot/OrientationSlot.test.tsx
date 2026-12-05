@@ -1,0 +1,96 @@
+import { fireEvent, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+
+import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
+
+import { OrientationSlot } from "./OrientationSlot";
+
+const investments = { id: "a", name: "Śmiałe inwestycje", color: "#D9762B" };
+const committee = { id: "b", name: "Komitet Zielone Miasto", color: "#3E9B5B" };
+
+const handlers = () => ({ onAdd: vi.fn(), onRemove: vi.fn() });
+
+describe("<OrientationSlot />", () => {
+  describe("given no orientations", () => {
+    it("shows the wide add button, which opens the picker", () => {
+      const props = handlers();
+
+      renderWithI18n(
+        <OrientationSlot
+          orientations={[]}
+          targetName="Zgadzam się"
+          {...props}
+        />,
+      );
+      fireEvent.click(
+        screen.getByRole("button", { name: /Dodaj orientację: Zgadzam się/ }),
+      );
+
+      expect(props.onAdd).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  describe("given orientations", () => {
+    it("shows a removable pill for each, then the round add button", () => {
+      const props = handlers();
+
+      renderWithI18n(
+        <OrientationSlot orientations={[investments, committee]} {...props} />,
+      );
+      fireEvent.click(
+        screen.getByRole("button", { name: "Usuń: Komitet Zielone Miasto" }),
+      );
+
+      expect(props.onRemove).toHaveBeenCalledWith("b");
+      expect(
+        screen.getByRole("button", { name: "Dodaj orientację" }),
+      ).toBeTruthy();
+    });
+  });
+
+  describe("in single mode with an orientation", () => {
+    it("offers no add button", () => {
+      renderWithI18n(
+        <OrientationSlot
+          orientations={[investments]}
+          isSingle
+          {...handlers()}
+        />,
+      );
+
+      expect(
+        screen.queryByRole("button", { name: /Dodaj orientację/ }),
+      ).toBeNull();
+    });
+  });
+
+  describe("while a pill is dragged over it", () => {
+    it("is marked as a drop target", () => {
+      renderWithI18n(
+        <OrientationSlot orientations={[]} isDropTarget {...handlers()} />,
+      );
+
+      expect(
+        screen.getByTestId("orientation-slot").getAttribute("data-drop-target"),
+      ).toBe("true");
+    });
+  });
+
+  describe("compact", () => {
+    it("is one round button that opens the picker", () => {
+      const props = handlers();
+
+      renderWithI18n(
+        <OrientationSlot orientations={[investments]} isCompact {...props} />,
+      );
+      fireEvent.click(
+        screen.getByRole("button", {
+          name: "Zmień orientację: Śmiałe inwestycje",
+        }),
+      );
+
+      expect(props.onAdd).toHaveBeenCalledTimes(1);
+      expect(screen.queryByTestId("orientation-slot")).toBeNull();
+    });
+  });
+});

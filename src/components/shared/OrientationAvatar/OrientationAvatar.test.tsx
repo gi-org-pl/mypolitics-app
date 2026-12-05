@@ -41,6 +41,14 @@ describe("<OrientationAvatar />", () => {
     });
   });
 
+  describe("given the large size", () => {
+    it("is 40 px", () => {
+      renderAvatar({ ...AVATAR, size: "large" });
+
+      expect(getAvatar()).toHaveClass("size-10");
+    });
+  });
+
   describe("given the regular size", () => {
     it("draws a 32 px disc", () => {
       renderAvatar({ ...AVATAR, size: "regular" });
