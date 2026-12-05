@@ -249,4 +249,45 @@ test.describe("Feature: The landing page of a quiz", () => {
       ).toBeVisible();
     });
   });
+
+  test("Scenario: Search engines see the landing page and not the questionnaire", async ({
+    page,
+  }) => {
+    const canonical = page.locator('link[rel="canonical"]');
+    const robots = page.locator('meta[name="robots"]');
+
+    await test.step("When the landing page of the identity quiz is opened", async () => {
+      await openPage(page, "/quizzes/MyPolitics");
+    });
+
+    await test.step("Then it has its own title and description, and one canonical address equal to og:url", async () => {
+      await expect(page).toHaveTitle("Test poglądów politycznych | myPolitics");
+      await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+        "content",
+        /^Najbardziej zaawansowany test poglądów politycznych\./,
+      );
+      await expect(canonical).toHaveCount(1);
+      await expect(canonical).toHaveAttribute(
+        "href",
+        "https://mypolitics.pl/quizzes/mypolitics",
+      );
+      await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
+        "content",
+        "https://mypolitics.pl/quizzes/mypolitics",
+      );
+      await expect(robots).toHaveCount(0);
+    });
+
+    await test.step("When its questionnaire is opened", async () => {
+      await openPage(page, SURVEY_PATH);
+    });
+
+    await test.step("Then it is not indexed but followed, and points at the landing page", async () => {
+      await expect(robots).toHaveAttribute("content", "noindex, follow");
+      await expect(canonical).toHaveAttribute(
+        "href",
+        "https://mypolitics.pl/quizzes/mypolitics",
+      );
+    });
+  });
 });
