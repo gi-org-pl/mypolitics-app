@@ -1,15 +1,7 @@
 import { RadioGroup } from "@gi-org-pl/athena";
-import { useLingui } from "@lingui/react/macro";
 import { useId } from "react";
 
-import { AVATAR_COLOR_SLOTS } from "@/constants/avatar/avatarColors";
-import { AVATAR_PRESETS } from "@/constants/avatar/avatarPresets";
-
 import {
-  AVATAR_SLOT_LABELS,
-  AVATAR_SWATCH_LABELS,
-  DEFAULT_SWATCH,
-  DEFAULT_SWATCH_LABEL,
   SWATCH_NAME_CLASS_NAME,
   SWATCH_ROW_CLASS_NAME,
   SWATCHES_CLASS_NAME,
@@ -17,6 +9,7 @@ import {
 import { withAvatarColor } from "../utils/withAvatarColor";
 import type { AvatarSwatchChoiceProps } from "./AvatarSwatchChoice.types";
 import { SwatchDot } from "./SwatchDot/SwatchDot";
+import { useSwatchDots } from "./utils/useSwatchDots";
 
 // One colour of the figure: a dot per swatch, the chosen one ringed - the
 // last section of its tab, named above the dots where the tab has more than
@@ -31,23 +24,8 @@ export const AvatarSwatchChoice = ({
   isNamed = false,
   onChange,
 }: AvatarSwatchChoiceProps) => {
-  const { i18n } = useLingui();
   const nameId = useId();
-  const name = i18n._(AVATAR_SLOT_LABELS[`color.${slot}`]);
-  const presetColor = AVATAR_PRESETS[config.preset].colors[slot];
-  const chosen = config.colors[slot] ?? presetColor ?? DEFAULT_SWATCH;
-  const dots = [
-    ...(presetColor === undefined
-      ? [{ swatch: DEFAULT_SWATCH, name: i18n._(DEFAULT_SWATCH_LABEL) }]
-      : []),
-    ...Object.entries(AVATAR_COLOR_SLOTS[slot].swatches).map(
-      ([swatch, { base }]) => ({
-        swatch,
-        base,
-        name: i18n._(AVATAR_SWATCH_LABELS[swatch]),
-      }),
-    ),
-  ];
+  const { name, chosen, dots } = useSwatchDots(slot, config);
 
   return (
     <div className={SWATCH_ROW_CLASS_NAME}>
