@@ -1,6 +1,7 @@
 // The address of a page as analytics may see it: no query and no fragment,
 // and the identifier of a result replaced by a placeholder - whoever has it
-// can read the result. An address that cannot be read, or none, is empty.
+// can read the result - however the path is spelled. An address that
+// cannot be read, or none, is empty.
 export const toAnalyticsLocation = (href: string): string => {
   let url: URL;
 
@@ -10,7 +11,15 @@ export const toAnalyticsLocation = (href: string): string => {
     return "";
   }
 
-  const path = url.pathname.replace(/^\/results\/[^/]+/, "/results/:resultId");
+  let path = url.pathname;
 
-  return `${url.origin}${path}`;
+  try {
+    path = decodeURIComponent(path);
+  } catch {
+    // A malformed escape: the path is checked as it is.
+  }
+
+  // The router matches without regard to letter case and after decoding,
+  // so the check does the same: everything after a results segment goes.
+  return `${url.origin}${path.replace(/(^|\/)results\/.+$/i, "$1results/:resultId")}`;
 };

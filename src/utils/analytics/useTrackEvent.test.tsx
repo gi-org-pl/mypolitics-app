@@ -61,6 +61,23 @@ describe("useTrackEvent()", () => {
     });
   });
 
+  describe("when the consent is given before a kept callback is called", () => {
+    it("sends the event", () => {
+      let isAllowed = false;
+      const { result, rerender } = renderHook(
+        () => useTrackEvent("GTM-TEST1"),
+        { wrapper: withConsent(() => isAllowed) },
+      );
+      const kept = result.current;
+
+      isAllowed = true;
+      rerender();
+      kept("sign_in_complete");
+
+      expect(window.dataLayer).toEqual([{ event: "sign_in_complete" }]);
+    });
+  });
+
   describe("given analytics refused", () => {
     it("sends nothing", () => {
       const { result } = renderHook(() => useTrackEvent("GTM-TEST1"), {
