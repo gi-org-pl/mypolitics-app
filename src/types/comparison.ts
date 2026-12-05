@@ -51,6 +51,24 @@ export const ComparisonMode = {
 export type ComparisonMode =
   (typeof ComparisonMode)[keyof typeof ComparisonMode];
 
+// A person the taker compares with, as the comparison keeps them in this
+// browser: their result, their place in the order of adding - which gives
+// their tint and their letter and is kept when others are removed - and the
+// name the taker gave them. Absent name = the default name.
+export interface ComparedPerson {
+  resultId: string;
+  slot: number; // 0-5
+  name?: string;
+}
+
+// A comparison as this browser keeps it, one per result of the taker. Names
+// stay here: they never go into a link.
+export interface StoredComparison {
+  mode: ComparisonMode; // the kind of the other side
+  people: ComparedPerson[]; // the others, in the order of adding
+  isLettered: boolean; // the friends are told apart by letters: set once there are two, kept until none is left
+}
+
 // A friend as the other side: the person they are drawn as, and their result.
 export interface FriendSide {
   mode: typeof ComparisonMode.Friend;
