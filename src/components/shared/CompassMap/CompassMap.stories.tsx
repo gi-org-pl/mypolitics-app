@@ -301,3 +301,18 @@ export const RegionOnAPhone: Story = {
   args: { position: WIDE_POSITION, region: WIDE_REGION },
   globals: { viewport: { value: "iphone12" } },
 };
+
+export const RegionAcrossTheVerticalAxisOnAPhone: Story = {
+  args: { position: AXIS_POSITION, region: AXIS_REGION },
+  globals: { viewport: { value: "iphone12" } },
+};
+
+export const RegionAcrossTheCentreThresholdOnAPhone: Story = {
+  args: { position: THRESHOLD_POSITION, region: THRESHOLD_REGION },
+  globals: { viewport: { value: "iphone12" } },
+};
+
+export const RegionSmallerThanTheHaloOnAPhone: Story = {
+  args: { ...RegionSmallerThanTheHalo.args },
+  globals: { viewport: { value: "iphone12" } },
+};
