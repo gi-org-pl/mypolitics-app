@@ -1,9 +1,8 @@
 import { describe, expect, it } from "vitest";
 
 import type { QuizDraftMigrations } from "@/types/quiz-draft";
-
+import { createTestDraft } from "@/utils/quiz-draft/quizDraft.fixtures";
 import { migrateQuizDraft } from "./migrateQuizDraft";
-import { createTestDraft } from "./quizDraft.fixtures";
 
 // A synthetic version 0, as a fixture of the pattern every real step follows:
 // the old document in, the new document out. Version 0 kept the title as a

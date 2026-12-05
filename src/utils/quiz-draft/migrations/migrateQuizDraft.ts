@@ -3,9 +3,8 @@ import type {
   QuizDraftMigrations,
   QuizDraftReadResult,
 } from "@/types/quiz-draft";
-
+import { readQuizDraft } from "@/utils/quiz-draft/read/readQuizDraft";
 import { QUIZ_DRAFT_MIGRATIONS } from "./quizDraftMigrations";
-import { readQuizDraft } from "./readQuizDraft";
 
 const readVersion = (input: unknown): unknown =>
   typeof input === "object" && input !== null && "schemaVersion" in input
