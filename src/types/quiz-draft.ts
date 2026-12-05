@@ -90,7 +90,8 @@ export type QuizDraftNoticeCode =
   | "reference-dropped" // an id that the draft does not have
   | "effect-dropped" // a weight of zero or below, or not a number
   | "positions-renumbered"
-  | "unknown-key"; // kept as it is, for a newer app
+  | "unknown-key" // kept as it is, for a newer app
+  | "invalid-value"; // a value its key would not accept, kept as it is
 
 export interface QuizDraftNotice {
   code: QuizDraftNoticeCode;

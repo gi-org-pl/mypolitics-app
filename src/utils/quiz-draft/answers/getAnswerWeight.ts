@@ -1,7 +1,7 @@
 import { ANSWER_STEPS, CUSTOM_ANSWER_WEIGHT } from "@/constants/quiz-draft";
 import type { AnswerDraft } from "@/types/quiz-draft";
 
-import { readConfig } from "./readConfig";
+import { readConfig } from "@/utils/quiz-draft/keys/readConfig";
 
 // The weight of an answer: its own `weight` key, kept even with no orientation
 // matched; else the default of its scale step; else that of a custom answer.

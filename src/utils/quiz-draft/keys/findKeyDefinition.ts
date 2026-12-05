@@ -15,10 +15,10 @@ export const findKeyDefinition = (
   tables: Record<QuizDraftEntity, QuizDraftKeyTable> = QUIZ_DRAFT_KEYS,
 ): QuizDraftKeyDefinition | undefined => {
   const table = tables[entity];
-  const exact = table[key];
 
-  if (exact) {
-    return exact;
+  // Own rows only: `constructor` or `__proto__` are not keys of a table.
+  if (Object.hasOwn(table, key)) {
+    return table[key];
   }
 
   const prefixed = Object.keys(table).find((name) => {

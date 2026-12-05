@@ -9,7 +9,7 @@ import {
   createTestDraft,
   ORIENTATION_A,
   ORIENTATION_B,
-} from "./quizDraft.fixtures";
+} from "@/utils/quiz-draft/quizDraft.fixtures";
 import { readQuizDraft } from "./readQuizDraft";
 
 const UNKNOWN_ID = "00000000-0000-4000-8000-00000000ffff";

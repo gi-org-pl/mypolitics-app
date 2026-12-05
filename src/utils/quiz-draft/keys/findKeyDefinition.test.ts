@@ -34,6 +34,14 @@ describe("findKeyDefinition()", () => {
     });
   });
 
+  describe("given a key that names an inherited object property", () => {
+    it("returns nothing", () => {
+      for (const key of ["constructor", "toString", "__proto__"]) {
+        expect(findKeyDefinition("orientation", key)).toBeUndefined();
+      }
+    });
+  });
+
   describe("given a key known to another entity only", () => {
     it("returns nothing", () => {
       expect(findKeyDefinition("question", "step")).toBeUndefined();
