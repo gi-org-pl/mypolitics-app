@@ -198,6 +198,10 @@ msgstr "Połowa za Tobą"
 msgid "Polskie Lata 90."
 msgstr "Polskie Lata 90."
 
+#: src/constants/glossary.ts
+msgid "Kilka osi z dwiema przeciwnymi stronami, jedna pod drugą, czasem pogrupowanych według kategorii pytań. Każdą czyta się tak samo: każda strona ma swój procent, a wynik jest bliżej strony z wyższym procentem."
+msgstr "Kilka osi z dwiema przeciwnymi stronami, jedna pod drugą, czasem pogrupowanych według kategorii pytań. Każdą czyta się tak samo: każda strona ma swój procent, a wynik jest bliżej strony z wyższym procentem."
+
 #: src/components/survey/SurveyControls/SurveyControlsResetModal/SurveyControlsResetModal.tsx
 msgid "Czy na pewno chcesz rozpocząć quiz {quizName} od nowa? Twoje odpowiedzi nie zostaną zapisane."
 msgstr "Czy na pewno chcesz rozpocząć quiz {quizName} od nowa? Twoje odpowiedzi nie zostaną zapisane."
@@ -246,6 +250,10 @@ msgstr "Widok porównania"
 msgctxt "checkpoint-stats-against"
 msgid "Tezę „{thesis}” odrzuca tylko {percent}% osób. Ty też."
 msgstr "Tezę „{thesis}” odrzuca tylko {percent}% osób. Ty też."
+
+#: src/constants/glossary.ts
+msgid "Możliwy wynik quizu z najwyższym procentem dopasowania, pokazany jako postać z opisem. Od 80% to dopasowanie, od 50% dopasowanie częściowe. Pozostałe wyniki z ich procentami można rozwinąć w rankingu."
+msgstr "Możliwy wynik quizu z najwyższym procentem dopasowania, pokazany jako postać z opisem. Od 80% to dopasowanie, od 50% dopasowanie częściowe. Pozostałe wyniki z ich procentami można rozwinąć w rankingu."
 
 #: src/components/survey/SurveyCheckpointAxisCloseness/utils/useAxisClosenessDescription.ts
 msgid "Skala „{orientation}”: wysoki wynik"
@@ -396,8 +404,8 @@ msgid "Zaglądamy do teczek"
 msgstr "Zaglądamy do teczek"
 
 #: src/constants/glossary.ts
-msgid "Wynik jednej orientacji na skali od 0 do 100%."
-msgstr "Wynik jednej orientacji na skali od 0 do 100%."
+#~ msgid "Wynik jednej orientacji na skali od 0 do 100%."
+#~ msgstr "Wynik jednej orientacji na skali od 0 do 100%."
 
 #: src/components/legal/LegalSummary/LegalSummary.tsx
 msgid "Najważniejsze punkty"
@@ -478,6 +486,10 @@ msgstr "Twój wynik po stronie „{leading}” jest wyższy niż po stronie „{
 msgid "Wróć"
 msgstr "Wróć"
 
+#: src/constants/glossary.ts
+msgid "Pasek od 0 do 100% dla jednego możliwego wyniku quizu. Jego długość to punkty zdobyte w odpowiedziach podzielone przez najwięcej punktów, jakie ten wynik mógł zdobyć. Pionowa kreska, jeśli jest, to punkt odniesienia wybrany przez autora quizu."
+msgstr "Pasek od 0 do 100% dla jednego możliwego wyniku quizu. Jego długość to punkty zdobyte w odpowiedziach podzielone przez najwięcej punktów, jakie ten wynik mógł zdobyć. Pionowa kreska, jeśli jest, to punkt odniesienia wybrany przez autora quizu."
+
 #: src/constants/quiz-draft.ts
 msgid "Góra"
 msgstr "Góra"
@@ -495,6 +507,10 @@ msgstr "Tylko {percent}% osób jest za tezą „{thesis}”."
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts
 msgid "Miasto od 50 do 200 tys. mieszkańców"
 msgstr "Miasto od 50 do 200 tys. mieszkańców"
+
+#: src/constants/glossary.ts
+msgid "Pokazuje możliwy wynik quizu z najwyższym procentem dopasowania, z jego obrazkiem i opisem. Procent to punkty zdobyte w odpowiedziach podzielone przez najwięcej punktów, jakie ten wynik mógł zdobyć w quizie. Poniżej 50% nagłówek nie mówi o dopasowaniu, chyba że autor quizu zdecydował inaczej."
+msgstr "Pokazuje możliwy wynik quizu z najwyższym procentem dopasowania, z jego obrazkiem i opisem. Procent to punkty zdobyte w odpowiedziach podzielone przez najwięcej punktów, jakie ten wynik mógł zdobyć w quizie. Poniżej 50% nagłówek nie mówi o dopasowaniu, chyba że autor quizu zdecydował inaczej."
 
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-axis-closeness-double"
@@ -558,8 +574,8 @@ msgid "Spróbuj ponownie"
 msgstr "Spróbuj ponownie"
 
 #: src/constants/glossary.ts
-msgid "Orientacje od najbliższej do najdalszej, każda z wynikiem w procentach."
-msgstr "Orientacje od najbliższej do najdalszej, każda z wynikiem w procentach."
+#~ msgid "Orientacje od najbliższej do najdalszej, każda z wynikiem w procentach."
+#~ msgstr "Orientacje od najbliższej do najdalszej, każda z wynikiem w procentach."
 
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/AgreementBar/AgreementBar.tsx
 #: src/constants/comparison.ts
@@ -656,6 +672,10 @@ msgstr "Na tym etapie quizu bliżej Ci do strony „{leading}”."
 msgid "Waga"
 msgstr "Waga"
 
+#: src/constants/glossary.ts
+msgid "Mapa z dwóch osi: poziomej i pionowej. Na każdej osi procent jednej strony odejmuje się od procentu drugiej i to wyznacza położenie punktu. Im dalej od środka leży punkt, tym wyraźniej wynik skłania się ku stronom osi, a ćwiartka mówi, ku którym."
+msgstr "Mapa z dwóch osi: poziomej i pionowej. Na każdej osi procent jednej strony odejmuje się od procentu drugiej i to wyznacza położenie punktu. Im dalej od środka leży punkt, tym wyraźniej wynik skłania się ku stronom osi, a ćwiartka mówi, ku którym."
+
 #: src/components/results/NolanChart/OpenControl/OpenControl.tsx
 msgid "Ukryj osie"
 msgstr "Ukryj osie"
@@ -725,8 +745,8 @@ msgid "Zgłaszamy wniosek formalny"
 msgstr "Zgłaszamy wniosek formalny"
 
 #: src/constants/glossary.ts
-msgid "Pierwszy moduł wyników: orientacja, do której uczestnikowi najbliżej, z jej awatarem i opisem."
-msgstr "Pierwszy moduł wyników: orientacja, do której uczestnikowi najbliżej, z jej awatarem i opisem."
+#~ msgid "Pierwszy moduł wyników: orientacja, do której uczestnikowi najbliżej, z jej awatarem i opisem."
+#~ msgstr "Pierwszy moduł wyników: orientacja, do której uczestnikowi najbliżej, z jej awatarem i opisem."
 
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-nolan-path-partial"
@@ -811,6 +831,10 @@ msgstr "Zobacz przykładowy quiz"
 #: src/constants/quiz-draft.ts
 msgid "Inne"
 msgstr "Inne"
+
+#: src/constants/glossary.ts
+msgid "Lista możliwych wyników quizu od najlepiej do najsłabiej dopasowanego. Przy każdym jest procent: punkty zdobyte w odpowiedziach podzielone przez najwięcej punktów, jakie ten wynik mógł zdobyć w quizie. Gdy lista jest podzielona na kategorie pytań, procenty w każdej liczą się tylko z jej pytań."
+msgstr "Lista możliwych wyników quizu od najlepiej do najsłabiej dopasowanego. Przy każdym jest procent: punkty zdobyte w odpowiedziach podzielone przez najwięcej punktów, jakie ten wynik mógł zdobyć w quizie. Gdy lista jest podzielona na kategorie pytań, procenty w każdej liczą się tylko z jej pytań."
 
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts
 msgid "Sprawdzamy czy przekraczasz próg"
@@ -975,8 +999,8 @@ msgid "Mam ukończone 16 lat."
 msgstr "Mam ukończone 16 lat."
 
 #: src/constants/glossary.ts
-msgid "Mapa z dwóch osi: poziomej i pionowej. Uczestnik widzi swój punkt na mapie."
-msgstr "Mapa z dwóch osi: poziomej i pionowej. Uczestnik widzi swój punkt na mapie."
+#~ msgid "Mapa z dwóch osi: poziomej i pionowej. Uczestnik widzi swój punkt na mapie."
+#~ msgstr "Mapa z dwóch osi: poziomej i pionowej. Uczestnik widzi swój punkt na mapie."
 
 #: src/components/account/AccountSetupForm/AccountSetupForm.tsx
 msgid "Nie udało się zapisać konta. Spróbuj jeszcze raz."
@@ -1141,8 +1165,8 @@ msgid "Odwiedź nasz profil na Instagramie"
 msgstr "Odwiedź nasz profil na Instagramie"
 
 #: src/constants/glossary.ts
-msgid "Orientacja najbliższa uczestnikowi, pokazana jako postać z opisem."
-msgstr "Orientacja najbliższa uczestnikowi, pokazana jako postać z opisem."
+#~ msgid "Orientacja najbliższa uczestnikowi, pokazana jako postać z opisem."
+#~ msgstr "Orientacja najbliższa uczestnikowi, pokazana jako postać z opisem."
 
 #: src/components/results/HorizontalBarChart/HorizontalBarChartCategories/HorizontalBarChartOpenCategory/HorizontalBarChartOpenCategory.tsx
 msgid "Wróć do kategorii"
@@ -1186,8 +1210,8 @@ msgid "Dzielimy przez zero"
 msgstr "Dzielimy przez zero"
 
 #: src/constants/glossary.ts
-msgid "Cechy orientacji, do których uczestnikowi najbliżej, wypisane jako krótkie hasła."
-msgstr "Cechy orientacji, do których uczestnikowi najbliżej, wypisane jako krótkie hasła."
+#~ msgid "Cechy orientacji, do których uczestnikowi najbliżej, wypisane jako krótkie hasła."
+#~ msgstr "Cechy orientacji, do których uczestnikowi najbliżej, wypisane jako krótkie hasła."
 
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-halfway"
@@ -1596,8 +1620,8 @@ msgid "Przeciw"
 msgstr "Przeciw"
 
 #: src/constants/glossary.ts
-msgid "Kilka osi jedna pod drugą, każda ze znacznikiem wyniku uczestnika."
-msgstr "Kilka osi jedna pod drugą, każda ze znacznikiem wyniku uczestnika."
+#~ msgid "Kilka osi jedna pod drugą, każda ze znacznikiem wyniku uczestnika."
+#~ msgstr "Kilka osi jedna pod drugą, każda ze znacznikiem wyniku uczestnika."
 
 #: src/components/editor/ImageDrop/ImageDropMessage/ImageDropMessage.tsx
 msgid "Nie udało się odczytać obrazu."
@@ -1700,6 +1724,10 @@ msgstr "Lewa górna ćwiartka"
 #: src/constants/home.ts
 msgid "Algorytm jest jawny"
 msgstr "Algorytm jest jawny"
+
+#: src/constants/glossary.ts
+msgid "Oś z dwiema przeciwnymi stronami. Każda strona ma swój procent: punkty zdobyte w odpowiedziach podzielone przez najwięcej punktów, jakie ta strona mogła zdobyć. Wynik jest bliżej tej strony, która ma wyższy procent."
+msgstr "Oś z dwiema przeciwnymi stronami. Każda strona ma swój procent: punkty zdobyte w odpowiedziach podzielone przez najwięcej punktów, jakie ta strona mogła zdobyć. Wynik jest bliżej tej strony, która ma wyższy procent."
 
 #: src/components/shared/Footer/FooterLeft/FooterLeft.tsx
 msgid "Generacja Innowacja"
@@ -2045,8 +2073,8 @@ msgid "O nas"
 msgstr "O nas"
 
 #: src/constants/glossary.ts
-msgid "Jedna oś z dwoma przeciwnymi stronami. Znacznik pokazuje, do której strony uczestnikowi bliżej."
-msgstr "Jedna oś z dwoma przeciwnymi stronami. Znacznik pokazuje, do której strony uczestnikowi bliżej."
+#~ msgid "Jedna oś z dwoma przeciwnymi stronami. Znacznik pokazuje, do której strony uczestnikowi bliżej."
+#~ msgstr "Jedna oś z dwoma przeciwnymi stronami. Znacznik pokazuje, do której strony uczestnikowi bliżej."
 
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-nolan-path-partial"
@@ -2146,6 +2174,10 @@ msgstr "Dzięki Twoim odpowiedziom w tej sekcji będziemy mogli przeanalizować 
 #: src/components/survey/SurveyEmailCapture/SurveyEmailCaptureField/SurveyEmailCaptureField.tsx
 msgid "Wpisz pełny adres e-mail, na przykład twoj@mail.com."
 msgstr "Wpisz pełny adres e-mail, na przykład twoj@mail.com."
+
+#: src/constants/glossary.ts
+msgid "Cechy, które można zdobyć w quizie. Cechę zdobywa się, gdy każde pytanie, które jej dotyczy, ma odpowiedź dającą jej najwięcej punktów. Pominięte pytanie odbiera cechę."
+msgstr "Cechy, które można zdobyć w quizie. Cechę zdobywa się, gdy każde pytanie, które jej dotyczy, ma odpowiedź dającą jej najwięcej punktów. Pominięte pytanie odbiera cechę."
 
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-nolan-path-full"
