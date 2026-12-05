@@ -270,7 +270,7 @@ msgstr "Accept all"
 msgid "Algorytm jest jawny"
 msgstr "The algorithm is open"
 
-#: src/components/consent/ConsentSettings/ConsentSettings.constants.ts:15
+#: src/components/consent/ConsentSettings/ConsentSettingsForm/ConsentSettingsForm.constants.ts:15
 msgid "Analityczne"
 msgstr "Analytics"
 
@@ -842,7 +842,7 @@ msgctxt "checkpoint-stats-for"
 msgid "Niewielu Was"
 msgstr "There are few of you"
 
-#: src/components/consent/ConsentSettings/ConsentSettings.constants.ts:10
+#: src/components/consent/ConsentSettings/ConsentSettingsForm/ConsentSettingsForm.constants.ts:10
 msgid "Niezbędne"
 msgstr "Necessary"
 
@@ -1024,11 +1024,9 @@ msgstr "Half of it is behind you"
 msgid "Polskie Lata 90."
 msgstr "Poland in the 1990s"
 
-#: src/components/consent/ConsentSettings/ConsentSettings.constants.ts:16
+#: src/components/consent/ConsentSettings/ConsentSettingsForm/ConsentSettingsForm.constants.ts:16
 msgid "Pomagają nam zrozumieć, jak korzystasz z myPolitics, na przykład ile osób kończy quiz. Nie przekazują Twoich odpowiedzi ani wyników."
 msgstr "They help us understand how you use myPolitics, for example how many people finish a quiz. They never pass on your answers or results."
-
-#: src/components/consent/ConsentSettings/ConsentSettingsForm/ConsentSettingsCategory/ConsentSettingsCategory.test.tsx:19
 
 #: src/components/survey/SurveyEmailCapture/SurveyEmailCapture.tsx:65
 #: src/components/survey/SurveyPhaseActions/SurveyPhaseActions.tsx:48
@@ -1061,7 +1059,7 @@ msgstr "So far the character closest to your answers is {position}."
 msgid "Postęp quizu"
 msgstr "Quiz progress"
 
-#: src/components/consent/ConsentSettings/ConsentSettings.constants.ts:11
+#: src/components/consent/ConsentSettings/ConsentSettingsForm/ConsentSettingsForm.constants.ts:11
 msgid "Potrzebne, żeby serwis działał: logowanie, niedokończona rejestracja konta i zapamiętanie tego wyboru. Zawsze włączone."
 msgstr "Needed for the site to work: signing in, an unfinished sign-up and remembering this choice. Always on."
 
@@ -1583,7 +1581,7 @@ msgstr "Choose another way"
 msgid "Wybierz wszystkie cztery pola albo pomiń"
 msgstr "Pick all four fields or skip"
 
-#: src/components/consent/ConsentSettings/ConsentSettingsForm/ConsentSettingsForm.tsx:29
+#: src/components/consent/ConsentSettings/ConsentSettingsForm/ConsentSettingsForm.tsx:30
 msgid "Wybierz, na które pliki cookies się zgadzasz. <0>Więcej w polityce prywatności</0>"
 msgstr "Choose which cookies you allow. <0>More in the privacy policy</0>"
 
@@ -1700,7 +1698,7 @@ msgstr "Close navigation menu"
 msgid "Zapisz swoje wyniki!"
 msgstr "Save your results!"
 
-#: src/components/consent/ConsentSettings/ConsentSettingsForm/ConsentSettingsForm.tsx:57
+#: src/components/consent/ConsentSettings/ConsentSettingsForm/ConsentSettingsForm.tsx:62
 msgid "Zapisz wybór"
 msgstr "Save choice"
 

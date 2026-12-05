@@ -10,15 +10,16 @@ import { TEXT_LINK_CLASS_NAME } from "@/constants/link";
 import { useConsent } from "@/utils/consent/useConsent";
 
 import { ConsentChoiceButtons } from "../../ConsentChoiceButtons/ConsentChoiceButtons";
-import { CONSENT_SETTINGS_CATEGORIES } from "../ConsentSettings.constants";
 import { ConsentSettingsCategory } from "./ConsentSettingsCategory/ConsentSettingsCategory";
+import { CONSENT_SETTINGS_CATEGORIES } from "./ConsentSettingsForm.constants";
 
 // The categories with their switches, starting from the choice in force
 // (analytics off when there is none), then saving the switches as they
-// are, refusing or accepting.
+// are, refusing or accepting. Following the link to the policy closes the
+// settings without a choice, so the policy is not hidden behind them.
 export const ConsentSettingsForm = () => {
   const { t } = useLingui();
-  const { hasConsent, save } = useConsent();
+  const { hasConsent, save, closeSettings } = useConsent();
   const [isAnalyticsOn, setIsAnalyticsOn] = useState(() =>
     hasConsent("analytics"),
   );
@@ -28,7 +29,11 @@ export const ConsentSettingsForm = () => {
       <p className={INFO_DIALOG_TEXT_CLASS_NAME}>
         <Trans>
           Wybierz, na które pliki cookies się zgadzasz.{" "}
-          <Link to={CONSENT_POLICY_PATH} className={TEXT_LINK_CLASS_NAME}>
+          <Link
+            to={CONSENT_POLICY_PATH}
+            className={TEXT_LINK_CLASS_NAME}
+            onClick={closeSettings}
+          >
             Więcej w polityce prywatności
           </Link>
         </Trans>

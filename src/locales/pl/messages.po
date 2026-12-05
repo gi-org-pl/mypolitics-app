@@ -270,7 +270,7 @@ msgstr "Akceptuję wszystkie"
 msgid "Algorytm jest jawny"
 msgstr "Algorytm jest jawny"
 
-#: src/components/consent/ConsentSettings/ConsentSettings.constants.ts:15
+#: src/components/consent/ConsentSettings/ConsentSettingsForm/ConsentSettingsForm.constants.ts:15
 msgid "Analityczne"
 msgstr "Analityczne"
 
@@ -842,7 +842,7 @@ msgctxt "checkpoint-stats-for"
 msgid "Niewielu Was"
 msgstr "Niewielu Was"
 
-#: src/components/consent/ConsentSettings/ConsentSettings.constants.ts:10
+#: src/components/consent/ConsentSettings/ConsentSettingsForm/ConsentSettingsForm.constants.ts:10
 msgid "Niezbędne"
 msgstr "Niezbędne"
 
@@ -1024,11 +1024,9 @@ msgstr "Połowa za Tobą"
 msgid "Polskie Lata 90."
 msgstr "Polskie Lata 90."
 
-#: src/components/consent/ConsentSettings/ConsentSettings.constants.ts:16
+#: src/components/consent/ConsentSettings/ConsentSettingsForm/ConsentSettingsForm.constants.ts:16
 msgid "Pomagają nam zrozumieć, jak korzystasz z myPolitics, na przykład ile osób kończy quiz. Nie przekazują Twoich odpowiedzi ani wyników."
 msgstr "Pomagają nam zrozumieć, jak korzystasz z myPolitics, na przykład ile osób kończy quiz. Nie przekazują Twoich odpowiedzi ani wyników."
-
-#: src/components/consent/ConsentSettings/ConsentSettingsForm/ConsentSettingsCategory/ConsentSettingsCategory.test.tsx:19
 
 #: src/components/survey/SurveyEmailCapture/SurveyEmailCapture.tsx:65
 #: src/components/survey/SurveyPhaseActions/SurveyPhaseActions.tsx:48
@@ -1061,7 +1059,7 @@ msgstr "Postać najbliższa Twoim odpowiedziom to jak dotąd {position}."
 msgid "Postęp quizu"
 msgstr "Postęp quizu"
 
-#: src/components/consent/ConsentSettings/ConsentSettings.constants.ts:11
+#: src/components/consent/ConsentSettings/ConsentSettingsForm/ConsentSettingsForm.constants.ts:11
 msgid "Potrzebne, żeby serwis działał: logowanie, niedokończona rejestracja konta i zapamiętanie tego wyboru. Zawsze włączone."
 msgstr "Potrzebne, żeby serwis działał: logowanie, niedokończona rejestracja konta i zapamiętanie tego wyboru. Zawsze włączone."
 
@@ -1583,7 +1581,7 @@ msgstr "Wybierz inny sposób"
 msgid "Wybierz wszystkie cztery pola albo pomiń"
 msgstr "Wybierz wszystkie cztery pola albo pomiń"
 
-#: src/components/consent/ConsentSettings/ConsentSettingsForm/ConsentSettingsForm.tsx:29
+#: src/components/consent/ConsentSettings/ConsentSettingsForm/ConsentSettingsForm.tsx:30
 msgid "Wybierz, na które pliki cookies się zgadzasz. <0>Więcej w polityce prywatności</0>"
 msgstr "Wybierz, na które pliki cookies się zgadzasz. <0>Więcej w polityce prywatności</0>"
 
@@ -1700,7 +1698,7 @@ msgstr "Zamknij menu nawigacji"
 msgid "Zapisz swoje wyniki!"
 msgstr "Zapisz swoje wyniki!"
 
-#: src/components/consent/ConsentSettings/ConsentSettingsForm/ConsentSettingsForm.tsx:57
+#: src/components/consent/ConsentSettings/ConsentSettingsForm/ConsentSettingsForm.tsx:62
 msgid "Zapisz wybór"
 msgstr "Zapisz wybór"
 

@@ -38,6 +38,20 @@ describe("<ConsentSettingsForm />", () => {
     });
   });
 
+  describe("when the link to the policy is followed", () => {
+    it("closes the settings without a choice", () => {
+      const consent = allowing(false);
+
+      renderWithConsent(<ConsentSettingsForm />, consent);
+      fireEvent.click(
+        screen.getByRole("link", { name: "Więcej w polityce prywatności" }),
+      );
+
+      expect(consent.closeSettings).toHaveBeenCalledOnce();
+      expect(consent.save).not.toHaveBeenCalled();
+    });
+  });
+
   describe("given a person who allowed analytics", () => {
     it("starts with analytics on", () => {
       renderWithConsent(<ConsentSettingsForm />, allowing(true));
