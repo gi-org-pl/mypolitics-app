@@ -50,9 +50,9 @@ describe("<LegalDocument />", () => {
           .getAllByRole("link", { hidden: true })
           .map((link) => link.getAttribute("href")),
       ).toEqual([
-        "#cele-przetwarzania-danych",
-        "#szczegoly",
-        "#uzywane-pliki-cookies",
+        "/#cele-przetwarzania-danych",
+        "/#szczegoly",
+        "/#uzywane-pliki-cookies",
       ]);
     });
 
@@ -78,6 +78,18 @@ describe("<LegalDocument />", () => {
           .getAllByRole("link")
           .map((link) => link.textContent),
       ).toEqual(["Regulamin serwisu", "Jak przetwarzamy dane?"]);
+    });
+  });
+
+  describe("given any document", () => {
+    it("marks the full text as the target of the link that skips the summary", () => {
+      const { container } = renderDocument();
+
+      const text = container.querySelector("#pelna-tresc");
+
+      expect(text).toHaveAttribute("tabindex", "-1");
+      expect(text).toHaveTextContent("Spis treści");
+      expect(text).toHaveTextContent("Wstęp dokumentu.");
     });
   });
 
