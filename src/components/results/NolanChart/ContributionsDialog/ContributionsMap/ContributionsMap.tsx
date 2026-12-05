@@ -1,7 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
 import type { CSSProperties } from "react";
 
-import type { CompassMapQuadrants } from "@/components/shared/CompassMap/CompassMap.types";
 import type {
   CompassPlanePoint,
   CompassZoomWindow,
@@ -9,15 +8,9 @@ import type {
 } from "@/types/results";
 import { getSafeColor } from "@/utils/color/getSafeColor";
 
+import type { ContributionsMapProps } from "./ContributionsMap.types";
 import { getArrowShape } from "./utils/getArrowShape";
 import { toWindowPoint, WINDOW_VIEW_SIZE } from "./utils/toWindowPoint";
-
-interface ContributionsMapProps {
-  zoomWindow: CompassZoomWindow;
-  arrows: ResolvedCategoryArrow[];
-  position: CompassPlanePoint; // the result, where the dot is drawn
-  quadrants?: CompassMapQuadrants;
-}
 
 // How far beyond the drawing the quadrants and the axis lines reach, so that
 // they always fill it.

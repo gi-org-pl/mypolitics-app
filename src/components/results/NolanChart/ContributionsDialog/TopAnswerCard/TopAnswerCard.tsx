@@ -1,13 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 
-import type { ResolvedContributionAnswer } from "@/types/results";
-
 import { formatCoordinate } from "../../utils/formatCoordinate";
-
-interface TopAnswerCardProps {
-  answer: ResolvedContributionAnswer;
-  axis: "horizontal" | "vertical";
-}
+import type { TopAnswerCardProps } from "./TopAnswerCard.types";
 
 // The turn of the arrow icon that points towards each pole of each axis.
 const ARROW_TURN = {
