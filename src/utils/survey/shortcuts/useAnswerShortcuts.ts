@@ -1,6 +1,7 @@
 import { type RefObject, useEffect, useRef, useState } from "react";
 
 import { getShortcutDigit } from "./getShortcutDigit";
+import { isBehindDialog } from "./isBehindDialog";
 import { isTypingTarget } from "./isTypingTarget";
 
 interface AnswerShortcuts<Element extends HTMLElement> {
@@ -14,8 +15,8 @@ const HINT_KEYS = new Set(["Control", "Meta"]);
 // list given by `listRef`, as a press does: the answer button is clicked, so
 // its acknowledgement and the lock of the questionnaire apply. A digit with
 // Ctrl, Meta or Alt belongs to the browser, one typed into a field to the
-// field; a disabled answer, a digit with no answer, and a list that is not
-// on screen take nothing.
+// field; a disabled answer, a digit with no answer, a list that is not on
+// screen and a list behind an open dialog take nothing.
 //
 // While Ctrl or Meta is held, the answers show their numbers; letting go of
 // it, or the window losing the focus, hides them.
@@ -27,7 +28,11 @@ export const useAnswerShortcuts = <
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (HINT_KEYS.has(event.key)) setHintShown(true);
+      if (HINT_KEYS.has(event.key)) {
+        const list = listRef.current;
+
+        setHintShown(!list || !isBehindDialog(list));
+      }
       if (event.ctrlKey || event.metaKey || event.altKey) return;
       if (event.repeat || isTypingTarget(event.target)) return;
 
@@ -35,7 +40,7 @@ export const useAnswerShortcuts = <
       const list = listRef.current;
 
       if (digit === undefined || !list?.isConnected) return;
-      if (list.closest("[hidden]") !== null) return;
+      if (list.closest("[hidden]") !== null || isBehindDialog(list)) return;
 
       const answer = list.querySelector<HTMLButtonElement>(
         `button[aria-keyshortcuts="${digit}"]`,
