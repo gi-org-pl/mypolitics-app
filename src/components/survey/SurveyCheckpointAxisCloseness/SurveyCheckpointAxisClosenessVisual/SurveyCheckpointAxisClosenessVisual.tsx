@@ -23,6 +23,7 @@ export const SurveyCheckpointAxisClosenessVisual = ({
       {title}
     </div>
     <UniversalAxis
+      hasDetails={false}
       start={start}
       end={end}
       showValues={false}
