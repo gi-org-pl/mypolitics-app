@@ -67,8 +67,10 @@ export const ConfirmDeleteModal = ({
               <Trans>Usunie się też z:</Trans>
             </p>
             <ul className="list-disc ps-5">
-              {consequences.map((consequence) => (
-                <li key={consequence}>{consequence}</li>
+              {consequences.map((consequence, index) => (
+                // Two places can share a name; the list never changes order
+                // while the modal is open.
+                <li key={`${index}-${consequence}`}>{consequence}</li>
               ))}
             </ul>
           </div>

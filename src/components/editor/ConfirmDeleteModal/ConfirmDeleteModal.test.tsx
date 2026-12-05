@@ -32,6 +32,14 @@ describe("<ConfirmDeleteModal />", () => {
     });
   });
 
+  describe("given two places with the same name", () => {
+    it("lists both", () => {
+      setup(["pytanie „Transport”", "pytanie „Transport”"]);
+
+      expect(screen.getAllByRole("listitem")).toHaveLength(2);
+    });
+  });
+
   describe("given nothing else uses it", () => {
     it("lists nothing", () => {
       setup();
