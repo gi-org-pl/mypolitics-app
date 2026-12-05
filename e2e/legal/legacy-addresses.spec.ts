@@ -1,5 +1,9 @@
 import { expect, test } from "@playwright/test";
 
+import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
+
+startWithDecidedConsent();
+
 // On a static host the legacy addresses are answered with the app (the
 // 404.html copy of the entry page on GitHub Pages, the fallback of
 // `vite preview` here), and the app sends the visitor on. The permanent
