@@ -191,6 +191,10 @@ msgstr "<0>{displayName} </0><1><2>—</2> {displayLeadName}</1>"
 msgid "<0>Ateny, Sparta czy Kartagina?</0> Zobacz, w którym starożytnym państwie Twoje poglądy miałyby najwięcej zwolenników."
 msgstr "<0>Ateny, Sparta czy Kartagina?</0> Zobacz, w którym starożytnym państwie Twoje poglądy miałyby najwięcej zwolenników."
 
+#: src/components/legal/LegalDocument/LegalDocumentContact/LegalDocumentContact.tsx:12
+msgid "<0>Masz pytania?</0> Zapraszamy do kontaktu!"
+msgstr "<0>Masz pytania?</0> Zapraszamy do kontaktu!"
+
 #: src/constants/home.ts:229
 msgid "<0>Najbardziej zaawansowany test poglądów politycznych.</0> Poznaj swoją tożsamość, najbliższą ideologię, partię i porównaj ze znajomymi!"
 msgstr "<0>Najbardziej zaawansowany test poglądów politycznych.</0> Poznaj swoją tożsamość, najbliższą ideologię, partię i porównaj ze znajomymi!"
@@ -309,6 +313,14 @@ msgstr "Anuluj"
 msgctxt "checkpoint-axis-puzzle-hit"
 msgid "Bez pudła"
 msgstr "Bez pudła"
+
+#: src/constants/quiz-draft.ts:43
+msgid "Biegun"
+msgstr "Biegun"
+
+#: src/constants/quiz-draft.ts:43
+msgid "Bieguny"
+msgstr "Bieguny"
 
 #: src/components/results/Archetype/ArchetypeLeader/ArchetypeLeader.tsx:32
 #: src/components/results/ResultsHeader/ResultsHeader.tsx:34
@@ -447,8 +459,17 @@ msgctxt "checkpoint-position-puzzle-hit"
 msgid "Dobre oko"
 msgstr "Dobre oko"
 
+#: src/constants/quiz-draft.ts:261
+msgid "Dodaj moduł wyników"
+msgstr "Dodaj moduł wyników"
+
+#: src/constants/quiz-draft.ts:257
+msgid "Dodaj odpowiedzi"
+msgstr "Dodaj odpowiedzi"
+
 #: src/components/shared/OrientationSlot/OrientationSlotAdd/OrientationSlotAdd.tsx:23
 #: src/components/shared/OrientationSlot/OrientationSlotCompact/OrientationSlotCompact.tsx:27
+#: src/constants/quiz-draft.ts:254
 msgid "Dodaj orientację"
 msgstr "Dodaj orientację"
 
@@ -461,6 +482,10 @@ msgstr "Dodaj orientację: {targetName}"
 msgid "Dodaj osobę"
 msgstr "Dodaj osobę"
 
+#: src/constants/quiz-draft.ts:255
+msgid "Dodaj pytania (min. 3)"
+msgstr "Dodaj pytania (min. 3)"
+
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonJoin/ComparisonJoin.tsx:49
 msgid "Dodaj swój wynik"
 msgstr "Dodaj swój wynik"
@@ -468,6 +493,10 @@ msgstr "Dodaj swój wynik"
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/FriendEntry/FriendEntry.tsx:27
 msgid "Dodaj znajomego"
 msgstr "Dodaj znajomego"
+
+#: src/constants/quiz-draft.ts:63
+msgid "Dół"
+msgstr "Dół"
 
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonJoin/ComparisonJoin.tsx:35
 msgid "Dołącz do porównania"
@@ -512,6 +541,10 @@ msgstr "Generacja Innowacja"
 msgid "Google"
 msgstr "Google"
 
+#: src/constants/quiz-draft.ts:63
+msgid "Góra"
+msgstr "Góra"
+
 #: src/components/account/AccountSetupForm/AccountSetupForm.tsx:123
 msgid "Gotowe"
 msgstr "Gotowe"
@@ -525,6 +558,10 @@ msgstr "Gotowe ({0})"
 msgid "Grupa osi: główna oś, a po otwarciu węższe osie tej samej grupy."
 msgstr "Grupa osi: główna oś, a po otwarciu węższe osie tej samej grupy."
 
+#: src/components/legal/LegalDocument/LegalDocumentHistory/LegalDocumentHistory.tsx:21
+msgid "Historia wersji"
+msgstr "Historia wersji"
+
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryNames/SummaryNames.tsx:30
 msgid "i"
 msgstr "i"
@@ -533,6 +570,14 @@ msgstr "i"
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryNames/SummaryNames.tsx:39
 msgid "i <0>{0}</0>"
 msgstr "i <0>{0}</0>"
+
+#: src/constants/quiz-draft.ts:37
+msgid "Idea"
+msgstr "Idea"
+
+#: src/constants/quiz-draft.ts:37
+msgid "Idee"
+msgstr "Idee"
 
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/FriendForm/FriendForm.tsx:56
 msgid "Identyfikator wyników znajomego"
@@ -569,8 +614,14 @@ msgid "Inna"
 msgstr "Inna"
 
 #: src/constants/comparison.ts:116
+#: src/constants/quiz-draft.ts:44
+#: src/constants/quiz-draft.ts:44
 msgid "Inne"
 msgstr "Inne"
+
+#: src/components/legal/LegalDocument/LegalDocumentRelated/LegalDocumentRelated.tsx:15
+msgid "Inne dokumenty"
+msgstr "Inne dokumenty"
 
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/OrientationSwitch/OrientationSwitch.tsx:26
 msgid "Inne orientacje"
@@ -596,6 +647,10 @@ msgctxt "checkpoint-position-puzzle-ask"
 msgid "Jak myślisz?"
 msgstr "Jak myślisz?"
 
+#: src/components/legal/LegalDocument/LegalDocumentRelated/LegalDocumentRelated.constants.ts:11
+msgid "Jak przetwarzamy dane?"
+msgstr "Jak przetwarzamy dane?"
+
 #: src/constants/home.ts:290
 msgid "Jaka filozofia Cię reprezentuje?"
 msgstr "Jaka filozofia Cię reprezentuje?"
@@ -613,6 +668,10 @@ msgstr "Jedna z tych postaci jest teraz najbliżej Twoich odpowiedzi. Która?"
 msgctxt "checkpoint-axis-closeness-single"
 msgid "Jedno jest jasne"
 msgstr "Jedno jest jasne"
+
+#: src/constants/quiz-draft.ts:70
+msgid "Jednokrotny wybór"
+msgstr "Jednokrotny wybór"
 
 #: src/constants/checkpoint.ts:529
 msgctxt "checkpoint-position-puzzle-hit"
@@ -721,6 +780,11 @@ msgstr "Lewa dolna ćwiartka"
 msgid "Lewa górna ćwiartka"
 msgstr "Lewa górna ćwiartka"
 
+#: src/constants/quiz-draft.ts:51
+#: src/constants/quiz-draft.ts:57
+msgid "Lewa strona"
+msgstr "Lewa strona"
+
 #: src/components/survey/SurveyResultsCalculation/SurveyResultsCalculation.constants.ts:21
 msgid "Liczenie wyników trwa dłużej niż zwykle. Twoje odpowiedzi są zapisane. Spróbuj ponownie za chwilę."
 msgstr "Liczenie wyników trwa dłużej niż zwykle. Twoje odpowiedzi są zapisane. Spróbuj ponownie za chwilę."
@@ -741,8 +805,8 @@ msgstr "Liczymy, nie oceniamy"
 msgid "Link skopiowany"
 msgstr "Link skopiowany"
 
-#: src/root.tsx:63
 #: src/root.tsx:66
+#: src/root.tsx:69
 msgid "Logo myPolitics"
 msgstr "Logo myPolitics"
 
@@ -788,6 +852,14 @@ msgstr "Miasto od 50 do 200 tys. mieszkańców"
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts:24
 msgid "Miasto powyżej 500 tys. mieszkańców"
 msgstr "Miasto powyżej 500 tys. mieszkańców"
+
+#: src/constants/quiz-draft.ts:42
+msgid "Miejsca"
+msgstr "Miejsca"
+
+#: src/constants/quiz-draft.ts:42
+msgid "Miejsce"
+msgstr "Miejsce"
 
 #: src/constants/home.ts:70
 msgid "Milionom Polek i Polaków pomogliśmy poszerzyć świadomość polityczną poprzez quizy światopoglądowe."
@@ -837,6 +909,14 @@ msgstr "Najdłuższy quiz na myPolitics!"
 #: src/components/shared/AuthDialogProvider/AuthDialog/AuthDialog.tsx:48
 msgid "Najpierw zaloguj się"
 msgstr "Najpierw zaloguj się"
+
+#: src/components/legal/LegalSummary/LegalSummary.tsx:44
+msgid "Najważniejsze punkty"
+msgstr "Najważniejsze punkty"
+
+#: src/components/legal/LegalSummary/LegalSummary.tsx:33
+msgid "Najważniejsze w skrócie"
+msgstr "Najważniejsze w skrócie"
 
 #: src/constants/checkpoint.ts:361
 msgctxt "checkpoint-stats-against"
@@ -942,6 +1022,10 @@ msgstr "Nie udało się zapisać konta. Spróbuj jeszcze raz."
 msgid "Nie udało się zapisać Twoich odpowiedzi. Sprawdź połączenie i spróbuj ponownie."
 msgstr "Nie udało się zapisać Twoich odpowiedzi. Sprawdź połączenie i spróbuj ponownie."
 
+#: src/constants/quiz-draft.ts:84
+msgid "Nie zgadzam się"
+msgstr "Nie zgadzam się"
+
 #: src/components/results/ResultsScreen/ResultsScreenNotice/ResultsScreenNotice.constants.ts:14
 msgid "Nie znaleźliśmy takiego wyniku"
 msgstr "Nie znaleźliśmy takiego wyniku"
@@ -995,6 +1079,10 @@ msgstr "Nowość w kolekcji"
 msgid "O nas"
 msgstr "O nas"
 
+#: src/components/legal/LegalDocument/LegalDocumentHeader/LegalDocumentHeader.tsx:29
+msgid "Obowiązuje od"
+msgstr "Obowiązuje od"
+
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts:28
 msgid "Obradujemy przy okrągłym stole"
 msgstr "Obradujemy przy okrągłym stole"
@@ -1045,6 +1133,14 @@ msgstr "Odwiedź nasz profil na X"
 msgid "Okno {inflectedName} zostało zamknięte przed końcem logowania. Spróbuj jeszcze raz."
 msgstr "Okno {inflectedName} zostało zamknięte przed końcem logowania. Spróbuj jeszcze raz."
 
+#: src/constants/quiz-draft.ts:33
+msgid "Organizacja"
+msgstr "Organizacja"
+
+#: src/constants/quiz-draft.ts:34
+msgid "Organizacje"
+msgstr "Organizacje"
+
 #: src/components/shared/OrientationSlot/OrientationSlotAdd/OrientationSlotAdd.tsx:40
 msgid "Orientacja"
 msgstr "Orientacja"
@@ -1067,6 +1163,10 @@ msgstr "Orientacje"
 #: src/constants/comparison.ts:115
 msgid "Osoby"
 msgstr "Osoby"
+
+#: src/components/legal/LegalDocument/LegalDocumentHeader/LegalDocumentHeader.tsx:34
+msgid "Ostatnia zmiana treści"
+msgstr "Ostatnia zmiana treści"
 
 #: src/components/shared/Header/Header.tsx:51
 msgid "Otwórz menu nawigacji"
@@ -1104,6 +1204,10 @@ msgstr "Pełny opis"
 #: src/pages/login.tsx:31
 msgid "Pierwsze logowanie zakłada konto, w którym tworzysz quizy. Quizy rozwiążesz bez logowania."
 msgstr "Pierwsze logowanie zakłada konto, w którym tworzysz quizy. Quizy rozwiążesz bez logowania."
+
+#: src/constants/quiz-draft.ts:61
+msgid "Pionowa w kompasie"
+msgstr "Pionowa w kompasie"
 
 #: src/constants/home.ts:74
 msgid "Platformę tworzą wolontariusze ze wsparciem ekspertów. Nie przyjęliśmy ani złotówki ze środków publicznych ani zagranicznych."
@@ -1177,6 +1281,8 @@ msgid "Pokaż wszystkie ({0})"
 msgstr "Pokaż wszystkie ({0})"
 
 #: src/components/account/SignInPanel/SignInPanel.tsx:118
+#: src/components/legal/LegalDocument/LegalDocumentRelated/LegalDocumentRelated.constants.ts:10
+#: src/components/legal/LegalDocument/LegalDocumentRelated/LegalDocumentRelatedLink/LegalDocumentRelatedLink.test.tsx:18
 msgid "Polityka prywatności"
 msgstr "Polityka prywatności"
 
@@ -1225,10 +1331,18 @@ msgstr "porównanie z {name}: {0}%"
 msgid "porównanie z {name}: {value}%"
 msgstr "porównanie z {name}: {value}%"
 
+#: src/constants/quiz-draft.ts:41
+msgid "Postać"
+msgstr "Postać"
+
 #: src/constants/checkpoint.ts:543
 msgctxt "checkpoint-position-puzzle-hit"
 msgid "Postać najbliższa Twoim odpowiedziom to jak dotąd {position}."
 msgstr "Postać najbliższa Twoim odpowiedziom to jak dotąd {position}."
+
+#: src/constants/quiz-draft.ts:41
+msgid "Postacie"
+msgstr "Postacie"
 
 #: src/components/survey/SurveySaturatedProgressBar/SurveySaturatedProgressBar.tsx:29
 msgid "Postęp quizu"
@@ -1237,6 +1351,10 @@ msgstr "Postęp quizu"
 #: src/components/survey/SurveyDemographics/SurveyDemographicsInfo/SurveyDemographicsInfo.tsx:9
 msgid "Powyższe dane w przyszłości pozwolą Ci porównać się z innymi!"
 msgstr "Powyższe dane w przyszłości pozwolą Ci porównać się z innymi!"
+
+#: src/constants/quiz-draft.ts:55
+msgid "Pozioma w kompasie"
+msgstr "Pozioma w kompasie"
 
 #: src/constants/home.ts:308
 msgid "Poznaj co wpływa na Twoją orientację"
@@ -1253,6 +1371,11 @@ msgstr "Prawa dolna ćwiartka"
 #: src/components/results/ModuleIllustration/NolanIllustration/NolanIllustration.constants.ts:42
 msgid "Prawa górna ćwiartka"
 msgstr "Prawa górna ćwiartka"
+
+#: src/constants/quiz-draft.ts:51
+#: src/constants/quiz-draft.ts:57
+msgid "Prawa strona"
+msgstr "Prawa strona"
 
 #: src/components/account/AccountSetupForm/AccountSetupForm.tsx:59
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireSession.constants.ts:38
@@ -1284,6 +1407,10 @@ msgstr "Prywatność"
 msgid "Przeciw"
 msgstr "Przeciw"
 
+#: src/components/legal/LegalSummary/LegalSummary.tsx:39
+msgid "Przejdź do pełnego dokumentu"
+msgstr "Przejdź do pełnego dokumentu"
+
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts:18
 msgid "Przeliczamy jeszcze raz"
 msgstr "Przeliczamy jeszcze raz"
@@ -1302,6 +1429,30 @@ msgstr "Pudło!"
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonViews.constants.ts:16
 msgid "Pytania"
 msgstr "Pytania"
+
+#: src/constants/quiz-draft.ts:265
+msgid "Pytanie ma bardzo dużo odpowiedzi"
+msgstr "Pytanie ma bardzo dużo odpowiedzi"
+
+#: src/constants/quiz-draft.ts:268
+msgid "Quiz ma bardzo dużo kategorii"
+msgstr "Quiz ma bardzo dużo kategorii"
+
+#: src/constants/quiz-draft.ts:269
+msgid "Quiz ma bardzo dużo modułów wyników"
+msgstr "Quiz ma bardzo dużo modułów wyników"
+
+#: src/constants/quiz-draft.ts:266
+msgid "Quiz ma bardzo dużo orientacji"
+msgstr "Quiz ma bardzo dużo orientacji"
+
+#: src/constants/quiz-draft.ts:267
+msgid "Quiz ma bardzo dużo osi"
+msgstr "Quiz ma bardzo dużo osi"
+
+#: src/constants/quiz-draft.ts:264
+msgid "Quiz ma bardzo dużo pytań"
+msgstr "Quiz ma bardzo dużo pytań"
 
 #: src/constants/auth.ts:68
 msgid "Quiz zapiszemy na Twoim koncie. Pierwsze logowanie je zakłada."
@@ -1323,6 +1474,10 @@ msgstr "Ranking: paski od najbliższej do najdalszej orientacji."
 #: src/components/shared/Footer/FooterLegal/FooterLegal.constants.ts:6
 msgid "Regulamin"
 msgstr "Regulamin"
+
+#: src/components/legal/LegalDocument/LegalDocumentRelated/LegalDocumentRelated.constants.ts:9
+msgid "Regulamin serwisu"
+msgstr "Regulamin serwisu"
 
 #: src/components/results/DoubleAxisChart/utils/useDoubleAxisTitle.ts:41
 msgid "Remis"
@@ -1413,6 +1568,12 @@ msgstr "Słuchamy wywiadów w telewizji"
 msgid "Sondaże"
 msgstr "Sondaże"
 
+#: src/components/legal/LegalDocument/LegalDocumentToc/LegalDocumentToc.tsx:25
+#: src/components/legal/LegalDocument/LegalDocumentToc/LegalDocumentToc.tsx:35
+#: src/components/legal/LegalDocument/LegalDocumentToc/LegalDocumentToc.tsx:47
+msgid "Spis treści"
+msgstr "Spis treści"
+
 #: src/components/home/QuizSection/QuizSectionTabs/QuizSectionTabs.constants.ts:15
 msgid "Społecznościowe"
 msgstr "Społecznościowe"
@@ -1468,6 +1629,14 @@ msgstr "Strona główna"
 #: src/components/home/QuizSection/QuizSectionActions/QuizSectionActions.tsx:39
 msgid "Stwórz własny"
 msgstr "Stwórz własny"
+
+#: src/constants/quiz-draft.ts:40
+msgid "Styl"
+msgstr "Styl"
+
+#: src/constants/quiz-draft.ts:40
+msgid "Style"
+msgstr "Style"
 
 #: src/constants/checkpoint.ts:217
 msgctxt "checkpoint-axis-closeness-double"
@@ -1588,6 +1757,10 @@ msgctxt "checkpoint-position-puzzle-miss"
 msgid "To nie ta opcja. Kto jest najbliżej? Odpowiedź czeka w wynikach."
 msgstr "To nie ta opcja. Kto jest najbliżej? Odpowiedź czeka w wynikach."
 
+#: src/components/legal/LegalSummary/LegalSummary.tsx:57
+msgid "To skrót najważniejszych informacji. Wiążąca jest pełna treść dokumentu poniżej."
+msgstr "To skrót najważniejszych informacji. Wiążąca jest pełna treść dokumentu poniżej."
+
 #: src/constants/checkpoint.ts:206
 msgctxt "checkpoint-axis-closeness-double"
 msgid "To widać coraz wyraźniej"
@@ -1597,12 +1770,12 @@ msgstr "To widać coraz wyraźniej"
 msgid "To znaczy?"
 msgstr "To znaczy?"
 
-#: src/constants/comparison.ts:117
-#: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialog.constants.ts:13
-#~ msgid "Tożsamość"
-#~ msgstr "Tożsamość"
+#: src/constants/quiz-draft.ts:38
+msgid "Tożsamość"
+msgstr "Tożsamość"
 
 #: src/constants/comparison.ts:113
+#: src/constants/quiz-draft.ts:38
 msgid "Tożsamości"
 msgstr "Tożsamości"
 
@@ -1732,6 +1905,7 @@ msgstr "Tylko do jednej z tych opcji jest Ci naprawdę blisko. Wskaż ją!"
 #~ msgid "Tylko niezgodność"
 #~ msgstr "Tylko niezgodność"
 
+#: src/components/editor/OrientationTypeSelect/OrientationTypeSelect.tsx:28
 #: src/components/shared/OrientationPicker/PickerFilter/PickerFilter.tsx:20
 msgid "Typ orientacji"
 msgstr "Typ orientacji"
@@ -1765,6 +1939,14 @@ msgstr "Usuń: {name}"
 msgid "Usunie się też z:"
 msgstr "Usunie się też z:"
 
+#: src/constants/quiz-draft.ts:263
+msgid "Uzupełnij moduł wyników"
+msgstr "Uzupełnij moduł wyników"
+
+#: src/constants/quiz-draft.ts:260
+msgid "Uzupełnij oś"
+msgstr "Uzupełnij oś"
+
 #: src/constants/checkpoint.ts:267
 msgctxt "checkpoint-nolan-path-partial"
 msgid "W trakcie wykonywania quizu Twoja pozycja przeszła już przez {count} ćwiartki kompasu!"
@@ -1791,6 +1973,14 @@ msgstr "Waga odpowiedzi: ×{shown}"
 msgid "Warszawski Radar Wyborczy"
 msgstr "Warszawski Radar Wyborczy"
 
+#: src/constants/quiz-draft.ts:39
+msgid "Wartość"
+msgstr "Wartość"
+
+#: src/constants/quiz-draft.ts:39
+msgid "Wartości"
+msgstr "Wartości"
+
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/FriendForm/FriendFormNotice/FriendFormNotice.constants.ts:9
 #: src/components/results/ResultsScreen/ResultsScreenSkeleton/ResultsScreenSkeleton.tsx:25
 msgid "Wczytujemy wynik…"
@@ -1799,6 +1989,14 @@ msgstr "Wczytujemy wynik…"
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireLoading/SurveyQuestionnaireLoading.tsx:14
 msgid "Wczytywanie quizu"
 msgstr "Wczytywanie quizu"
+
+#: src/components/legal/LegalDocument/LegalDocumentHeader/LegalDocumentHeader.tsx:26
+msgid "Wersja"
+msgstr "Wersja"
+
+#: src/components/legal/LegalDocument/LegalDocumentHistory/LegalDocumentHistoryEntry/LegalDocumentHistoryEntry.tsx:18
+msgid "Wersja {version} z {day}"
+msgstr "Wersja {version} z {day}"
 
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonViews.tsx:52
 msgid "Widok porównania"
@@ -1833,6 +2031,18 @@ msgstr "Wpisz nazwę, którą podpiszemy Twoje quizy."
 msgid "Wpisz pełny adres e-mail, na przykład twoj@mail.com."
 msgstr "Wpisz pełny adres e-mail, na przykład twoj@mail.com."
 
+#: src/constants/quiz-draft.ts:258
+msgid "Wpisz treść odpowiedzi"
+msgstr "Wpisz treść odpowiedzi"
+
+#: src/constants/quiz-draft.ts:256
+msgid "Wpisz treść pytania"
+msgstr "Wpisz treść pytania"
+
+#: src/constants/quiz-draft.ts:253
+msgid "Wpisz tytuł quizu"
+msgstr "Wpisz tytuł quizu"
+
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireSession.constants.ts:39
 msgid "Wróć"
 msgstr "Wróć"
@@ -1852,6 +2062,10 @@ msgstr "Wróć do grupy"
 #: src/components/results/HorizontalBarChart/HorizontalBarChartCategories/HorizontalBarChartOpenCategory/HorizontalBarChartOpenCategory.tsx:51
 msgid "Wróć do kategorii"
 msgstr "Wróć do kategorii"
+
+#: src/constants/quiz-draft.ts:262
+msgid "Wskaż orientacje w nagłówku"
+msgstr "Wskaż orientacje w nagłówku"
 
 #: src/components/home/QuizSection/QuizSectionTabs/QuizSectionTabs.constants.ts:13
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/OrientationSwitch/OrientationSwitch.tsx:46
@@ -1962,6 +2176,10 @@ msgstr "Za"
 msgid "Zacznij od nowa"
 msgstr "Zacznij od nowa"
 
+#: src/constants/quiz-draft.ts:259
+msgid "Żadna odpowiedź nie wpływa na wynik"
+msgstr "Żadna odpowiedź nie wpływa na wynik"
+
 #: src/constants/checkpoint.ts:573
 msgctxt "checkpoint-position-puzzle-miss"
 msgid "Zagadka trwa"
@@ -2017,6 +2235,14 @@ msgstr "Zapisz swoje wyniki!"
 msgid "Zasadnicze zawodowe"
 msgstr "Zasadnicze zawodowe"
 
+#: src/constants/quiz-draft.ts:86
+msgid "Zdecydowanie się nie zgadzam"
+msgstr "Zdecydowanie się nie zgadzam"
+
+#: src/constants/quiz-draft.ts:79
+msgid "Zdecydowanie się zgadzam"
+msgstr "Zdecydowanie się zgadzam"
+
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/ComparisonModeSelector.constants.ts:15
 msgid "Ze znajomym"
 msgstr "Ze znajomym"
@@ -2037,6 +2263,10 @@ msgstr "Zgadzacie się w {score}%"
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryScore/SummaryScore.tsx:31
 msgid "Zgadzają się w {score}%"
 msgstr "Zgadzają się w {score}%"
+
+#: src/constants/quiz-draft.ts:83
+msgid "Zgadzam się"
+msgstr "Zgadzam się"
 
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryScore/SummaryScore.tsx:27
 msgid "Zgadzasz się w {score}%"
@@ -2097,6 +2327,10 @@ msgctxt "checkpoint-axis-puzzle-hit"
 msgid "Znasz siebie"
 msgstr "Znasz siebie"
 
+#: src/components/legal/LegalDocument/LegalDocumentRelated/LegalDocumentRelated.tsx:19
+msgid "Zobacz też:"
+msgstr "Zobacz też:"
+
 #: src/components/home/QuizSection/QuizSectionActions/QuizSectionActions.tsx:24
 msgid "Zobacz więcej"
 msgstr "Zobacz więcej"
@@ -2113,3 +2347,7 @@ msgstr "Zweryfikowany"
 #: src/components/quiz/QuizCard/QuizCardHeader/QuizCardToggle/QuizCardToggle.tsx:29
 msgid "Zwiń"
 msgstr "Zwiń"
+
+#: src/constants/quiz-draft.ts:49
+msgid "Zwykła oś"
+msgstr "Zwykła oś"

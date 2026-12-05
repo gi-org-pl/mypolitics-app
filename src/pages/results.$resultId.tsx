@@ -1,16 +1,16 @@
 import { useCallback, useMemo } from "react";
-import { type MetaDescriptor, useParams, useSearchParams } from "react-router";
+import { type MetaArgs, useParams, useSearchParams } from "react-router";
 
 import { ResultsScreen } from "@/components/results/ResultsScreen/ResultsScreen";
 import { COMPARISON_LINK_PARAM } from "@/constants/comparison";
 import { decodeComparisonLink } from "@/utils/comparison/link/decodeComparisonLink";
+import { withParentMeta } from "@/utils/document/withParentMeta";
 
 // The identifier of a result is a key: whoever has the address can read the
 // result. So the address is never to be indexed by a search engine - with a
-// comparison link in it or without.
-export const meta = (): MetaDescriptor[] => [
-  { name: "robots", content: "noindex" },
-];
+// comparison link in it or without. The title of the app stays.
+export const meta = ({ matches }: MetaArgs) =>
+  withParentMeta(matches, [{ name: "robots", content: "noindex" }]);
 
 // The address a result is read at: /results/:resultId. The identifier says
 // which result, and it goes nowhere but to the API. A comparison link may
