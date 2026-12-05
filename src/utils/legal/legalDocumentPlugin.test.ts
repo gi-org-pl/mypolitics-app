@@ -35,8 +35,8 @@ describe("legalDocumentPlugin()", () => {
 
   describe("given a Markdown file of the legal documents", () => {
     it.each([
-      "/repo/src/assets/legal/terms.pl.md",
-      "C:\\repo\\src\\assets\\legal\\terms.pl.md",
+      "/repo/content/legal/terms.pl.md",
+      "C:\\repo\\content\\legal\\terms.pl.md",
     ])("exports the parsed document from %s", (id) => {
       const result = transform(SOURCE, id);
 
@@ -50,8 +50,8 @@ describe("legalDocumentPlugin()", () => {
 
   describe("given any other module", () => {
     it.each([
-      "/repo/src/assets/legal/terms.pl.md?raw",
-      "/repo/src/assets/other/notes.md",
+      "/repo/content/legal/terms.pl.md?raw",
+      "/repo/src/assets/legal/notes.md",
       "/repo/src/utils/legal/parseLegalDocument.ts",
     ])("leaves %s to the other plugins", (id) => {
       expect(transform(SOURCE, id)).toBeNull();
