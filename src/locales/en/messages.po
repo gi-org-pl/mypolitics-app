@@ -275,11 +275,11 @@ msgctxt "checkpoint-axis-puzzle-hit"
 msgid "Bez pudła"
 msgstr "Right on target"
 
-#: src/constants/quiz-draft.ts:38
+#: src/constants/quiz-draft.ts:40
 msgid "Biegun"
 msgstr "Pole"
 
-#: src/constants/quiz-draft.ts:38
+#: src/constants/quiz-draft.ts:40
 msgid "Bieguny"
 msgstr "Poles"
 
@@ -416,7 +416,23 @@ msgctxt "checkpoint-position-puzzle-hit"
 msgid "Dobre oko"
 msgstr "Good eye"
 
-#: src/constants/quiz-draft.ts:58
+#: src/constants/quiz-draft.ts:210
+msgid "Dodaj moduł wyników"
+msgstr "Add a result module"
+
+#: src/constants/quiz-draft.ts:206
+msgid "Dodaj odpowiedzi"
+msgstr "Add answers"
+
+#: src/constants/quiz-draft.ts:203
+msgid "Dodaj orientację"
+msgstr "Add an orientation"
+
+#: src/constants/quiz-draft.ts:204
+msgid "Dodaj pytania (min. 3)"
+msgstr "Add questions (at least 3)"
+
+#: src/constants/quiz-draft.ts:60
 msgid "Dół"
 msgstr "Bottom"
 
@@ -459,7 +475,7 @@ msgstr "Generacja Innowacja"
 msgid "Google"
 msgstr "Google"
 
-#: src/constants/quiz-draft.ts:58
+#: src/constants/quiz-draft.ts:60
 msgid "Góra"
 msgstr "Top"
 
@@ -471,11 +487,11 @@ msgstr "Done"
 msgid "Grupa osi: główna oś, a po otwarciu węższe osie tej samej grupy."
 msgstr "A group of axes: the main axis, and once opened, the narrower axes of the same group."
 
-#: src/constants/quiz-draft.ts:32
+#: src/constants/quiz-draft.ts:34
 msgid "Idea"
 msgstr "Idea"
 
-#: src/constants/quiz-draft.ts:32
+#: src/constants/quiz-draft.ts:34
 msgid "Idee"
 msgstr "Ideas"
 
@@ -504,8 +520,8 @@ msgstr "Information: {name}"
 msgid "Inna"
 msgstr "Other"
 
-#: src/constants/quiz-draft.ts:39
-#: src/constants/quiz-draft.ts:39
+#: src/constants/quiz-draft.ts:41
+#: src/constants/quiz-draft.ts:41
 msgid "Inne"
 msgstr "Other"
 
@@ -547,7 +563,7 @@ msgctxt "checkpoint-axis-closeness-single"
 msgid "Jedno jest jasne"
 msgstr "One thing is clear"
 
-#: src/constants/quiz-draft.ts:65
+#: src/constants/quiz-draft.ts:67
 msgid "Jednokrotny wybór"
 msgstr "Single choice"
 
@@ -650,8 +666,8 @@ msgstr "Bottom left quadrant"
 msgid "Lewa górna ćwiartka"
 msgstr "Top left quadrant"
 
-#: src/constants/quiz-draft.ts:46
-#: src/constants/quiz-draft.ts:52
+#: src/constants/quiz-draft.ts:48
+#: src/constants/quiz-draft.ts:54
 msgid "Lewa strona"
 msgstr "Left side"
 
@@ -719,11 +735,11 @@ msgstr "City of 50,000 to 200,000 residents"
 msgid "Miasto powyżej 500 tys. mieszkańców"
 msgstr "City of over 500,000 residents"
 
-#: src/constants/quiz-draft.ts:37
+#: src/constants/quiz-draft.ts:39
 msgid "Miejsca"
 msgstr "Places"
 
-#: src/constants/quiz-draft.ts:37
+#: src/constants/quiz-draft.ts:39
 msgid "Miejsce"
 msgstr "Place"
 
@@ -858,7 +874,7 @@ msgstr "Your account could not be saved. Please try again."
 msgid "Nie udało się zapisać Twoich odpowiedzi. Sprawdź połączenie i spróbuj ponownie."
 msgstr "Your answers could not be saved. Check your connection and try again."
 
-#: src/constants/quiz-draft.ts:79
+#: src/constants/quiz-draft.ts:81
 msgid "Nie zgadzam się"
 msgstr "Disagree"
 
@@ -943,11 +959,11 @@ msgstr "Visit our X profile"
 msgid "Okno {inflectedName} zostało zamknięte przed końcem logowania. Spróbuj jeszcze raz."
 msgstr "The {inflectedName} window was closed before signing in finished. Please try again."
 
-#: src/constants/quiz-draft.ts:28
+#: src/constants/quiz-draft.ts:30
 msgid "Organizacja"
 msgstr "Organisation"
 
-#: src/constants/quiz-draft.ts:29
+#: src/constants/quiz-draft.ts:31
 msgid "Organizacje"
 msgstr "Organisations"
 
@@ -983,7 +999,7 @@ msgstr "Full description"
 msgid "Pierwsze logowanie zakłada konto, w którym tworzysz quizy. Quizy rozwiążesz bez logowania."
 msgstr "Signing in for the first time creates the account you make quizzes in. You can take quizzes without signing in."
 
-#: src/constants/quiz-draft.ts:56
+#: src/constants/quiz-draft.ts:58
 msgid "Pionowa w kompasie"
 msgstr "Vertical in the compass"
 
@@ -1084,7 +1100,7 @@ msgstr "compared with {name}"
 msgid "porównanie z {name}: {value}%"
 msgstr "compared with {name}: {value}%"
 
-#: src/constants/quiz-draft.ts:36
+#: src/constants/quiz-draft.ts:38
 msgid "Postać"
 msgstr "Character"
 
@@ -1093,7 +1109,7 @@ msgctxt "checkpoint-position-puzzle-hit"
 msgid "Postać najbliższa Twoim odpowiedziom to jak dotąd {position}."
 msgstr "So far the character closest to your answers is {position}."
 
-#: src/constants/quiz-draft.ts:36
+#: src/constants/quiz-draft.ts:38
 msgid "Postacie"
 msgstr "Characters"
 
@@ -1105,7 +1121,7 @@ msgstr "Quiz progress"
 msgid "Powyższe dane w przyszłości pozwolą Ci porównać się z innymi!"
 msgstr "This will let you compare yourself with others in the future!"
 
-#: src/constants/quiz-draft.ts:50
+#: src/constants/quiz-draft.ts:52
 msgid "Pozioma w kompasie"
 msgstr "Horizontal in the compass"
 
@@ -1125,8 +1141,8 @@ msgstr "Bottom right quadrant"
 msgid "Prawa górna ćwiartka"
 msgstr "Top right quadrant"
 
-#: src/constants/quiz-draft.ts:46
-#: src/constants/quiz-draft.ts:52
+#: src/constants/quiz-draft.ts:48
+#: src/constants/quiz-draft.ts:54
 msgid "Prawa strona"
 msgstr "Right side"
 
@@ -1177,6 +1193,30 @@ msgstr "Missed!"
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonViews.constants.ts:16
 msgid "Pytania"
 msgstr "Questions"
+
+#: src/constants/quiz-draft.ts:214
+msgid "Pytanie ma bardzo dużo odpowiedzi"
+msgstr "The question has very many answers"
+
+#: src/constants/quiz-draft.ts:217
+msgid "Quiz ma bardzo dużo kategorii"
+msgstr "The quiz has very many categories"
+
+#: src/constants/quiz-draft.ts:218
+msgid "Quiz ma bardzo dużo modułów wyników"
+msgstr "The quiz has very many result modules"
+
+#: src/constants/quiz-draft.ts:215
+msgid "Quiz ma bardzo dużo orientacji"
+msgstr "The quiz has very many orientations"
+
+#: src/constants/quiz-draft.ts:216
+msgid "Quiz ma bardzo dużo osi"
+msgstr "The quiz has very many axes"
+
+#: src/constants/quiz-draft.ts:213
+msgid "Quiz ma bardzo dużo pytań"
+msgstr "The quiz has very many questions"
 
 #: src/constants/auth.ts:68
 msgid "Quiz zapiszemy na Twoim koncie. Pierwsze logowanie je zakłada."
@@ -1327,11 +1367,11 @@ msgstr "Home page"
 msgid "Stwórz własny"
 msgstr "Create your own"
 
-#: src/constants/quiz-draft.ts:35
+#: src/constants/quiz-draft.ts:37
 msgid "Styl"
 msgstr "Style"
 
-#: src/constants/quiz-draft.ts:35
+#: src/constants/quiz-draft.ts:37
 msgid "Style"
 msgstr "Styles"
 
@@ -1435,11 +1475,11 @@ msgstr "It shows more and more clearly"
 msgid "To znaczy?"
 msgstr "Meaning?"
 
-#: src/constants/quiz-draft.ts:33
+#: src/constants/quiz-draft.ts:35
 msgid "Tożsamość"
 msgstr "Identity"
 
-#: src/constants/quiz-draft.ts:33
+#: src/constants/quiz-draft.ts:35
 msgid "Tożsamości"
 msgstr "Identities"
 
@@ -1532,6 +1572,10 @@ msgstr "Only one of these options is really close to you. Point to it!"
 msgid "Tylko niezgodność"
 msgstr "Only disagreements"
 
+#: src/components/editor/OrientationTypeSelect/OrientationTypeSelect.tsx:24
+msgid "Typ orientacji"
+msgstr "Orientation type"
+
 #: src/components/results/NolanChart/OpenControl/OpenControl.tsx:27
 msgid "Ukryj osie"
 msgstr "Hide axes"
@@ -1539,6 +1583,14 @@ msgstr "Hide axes"
 #: src/components/survey/SurveyCheckpointPositionPuzzle/utils/usePositionPuzzleDescription.ts:21
 msgid "Ukryta postać jest blisko Ciebie"
 msgstr "A hidden character is close to you"
+
+#: src/constants/quiz-draft.ts:212
+msgid "Uzupełnij moduł wyników"
+msgstr "Complete the result module"
+
+#: src/constants/quiz-draft.ts:209
+msgid "Uzupełnij oś"
+msgstr "Complete the axis"
 
 #: src/constants/checkpoint.ts:267
 msgctxt "checkpoint-nolan-path-partial"
@@ -1553,11 +1605,11 @@ msgstr "In this test you will get an identity card tailored to you"
 msgid "Warszawski Radar Wyborczy"
 msgstr "Warsaw Election Radar"
 
-#: src/constants/quiz-draft.ts:34
+#: src/constants/quiz-draft.ts:36
 msgid "Wartość"
 msgstr "Value"
 
-#: src/constants/quiz-draft.ts:34
+#: src/constants/quiz-draft.ts:36
 msgid "Wartości"
 msgstr "Values"
 
@@ -1603,6 +1655,18 @@ msgstr "Enter the name we will sign your quizzes with."
 msgid "Wpisz pełny adres e-mail, na przykład twoj@mail.com."
 msgstr "Enter a full e-mail address, for example your@mail.com."
 
+#: src/constants/quiz-draft.ts:207
+msgid "Wpisz treść odpowiedzi"
+msgstr "Enter the answer text"
+
+#: src/constants/quiz-draft.ts:205
+msgid "Wpisz treść pytania"
+msgstr "Enter the question text"
+
+#: src/constants/quiz-draft.ts:202
+msgid "Wpisz tytuł quizu"
+msgstr "Enter the quiz title"
+
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireSession.constants.ts:39
 msgid "Wróć"
 msgstr "Go back"
@@ -1618,6 +1682,10 @@ msgstr "Back to groups, close group: {name}"
 #: src/components/results/HorizontalBarChart/HorizontalBarChartCategories/HorizontalBarChartOpenCategory/HorizontalBarChartOpenCategory.tsx:51
 msgid "Wróć do kategorii"
 msgstr "Back to categories"
+
+#: src/constants/quiz-draft.ts:211
+msgid "Wskaż orientacje w nagłówku"
+msgstr "Choose the orientations of the header"
 
 #: src/components/home/QuizSection/QuizSectionTabs/QuizSectionTabs.constants.ts:13
 msgid "Wszystkie"
@@ -1707,6 +1775,10 @@ msgstr "For"
 msgid "Zacznij od nowa"
 msgstr "Start over"
 
+#: src/constants/quiz-draft.ts:208
+msgid "Żadna odpowiedź nie wpływa na wynik"
+msgstr "No answer affects the result"
+
 #: src/constants/checkpoint.ts:573
 msgctxt "checkpoint-position-puzzle-miss"
 msgid "Zagadka trwa"
@@ -1753,11 +1825,11 @@ msgstr "Save your results!"
 msgid "Zasadnicze zawodowe"
 msgstr "Basic vocational"
 
-#: src/constants/quiz-draft.ts:81
+#: src/constants/quiz-draft.ts:83
 msgid "Zdecydowanie się nie zgadzam"
 msgstr "Strongly disagree"
 
-#: src/constants/quiz-draft.ts:74
+#: src/constants/quiz-draft.ts:76
 msgid "Zdecydowanie się zgadzam"
 msgstr "Strongly agree"
 
@@ -1774,7 +1846,7 @@ msgctxt "checkpoint-position-puzzle-ask"
 msgid "Zgadnij, kto to"
 msgstr "Guess who"
 
-#: src/constants/quiz-draft.ts:78
+#: src/constants/quiz-draft.ts:80
 msgid "Zgadzam się"
 msgstr "Agree"
 
@@ -1814,6 +1886,6 @@ msgstr "Verified"
 msgid "Zwiń"
 msgstr "Collapse"
 
-#: src/constants/quiz-draft.ts:44
+#: src/constants/quiz-draft.ts:46
 msgid "Zwykła oś"
 msgstr "Regular axis"
