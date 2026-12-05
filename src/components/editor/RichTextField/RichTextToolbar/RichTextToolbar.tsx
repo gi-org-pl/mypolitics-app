@@ -6,7 +6,7 @@ import linkIcon from "@/assets/icons/link.svg";
 import { ICON_MASK_CLASS_NAME } from "@/constants/icon";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 
-import { RichTextLinkForm } from "../RichTextLinkForm/RichTextLinkForm";
+import { RichTextLinkForm } from "./RichTextLinkForm/RichTextLinkForm";
 import type { RichTextToolbarProps } from "./RichTextToolbar.types";
 import { getToolbarButtonClassName } from "./utils/getToolbarButtonClassName";
 import { useToolbarState } from "./utils/useToolbarState";
@@ -73,6 +73,9 @@ export const RichTextToolbar = ({ editor }: RichTextToolbarProps) => {
       </div>
       {isLinkOpen && (
         <RichTextLinkForm
+          // Another link selected while the form is open starts it afresh
+          // with that link's address.
+          key={state.href}
           href={state.href}
           onSave={(href) => {
             editor

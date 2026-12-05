@@ -7,11 +7,7 @@ import { RichTextField } from "./RichTextField";
 const Field = ({ initial }: { initial: string }) => {
   const [value, setValue] = useState(initial);
 
-  return (
-    <div className="max-w-180">
-      <RichTextField label="Opis" value={value} onChange={setValue} />
-    </div>
-  );
+  return <RichTextField label="Opis" value={value} onChange={setValue} />;
 };
 
 // The description of a quiz, as Podstawy shows it. Fixture text in the source

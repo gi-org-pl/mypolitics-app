@@ -1,10 +1,7 @@
 import { Button, Input } from "@gi-org-pl/athena";
 import { useLingui } from "@lingui/react/macro";
-import { useState } from "react";
-
-import { isHttpsAddress } from "@/utils/url/isHttpsAddress";
-
 import type { RichTextLinkFormProps } from "./RichTextLinkForm.types";
+import { useLinkForm } from "./utils/useLinkForm";
 
 // The address of a link, under the toolbar. Only an https address is taken;
 // a link already there can be removed. Escape closes it.
@@ -15,8 +12,7 @@ export const RichTextLinkForm = ({
   onCancel,
 }: RichTextLinkFormProps) => {
   const { t } = useLingui();
-  const [address, setAddress] = useState(href);
-  const [isRefused, setIsRefused] = useState(false);
+  const form = useLinkForm(href, onSave);
 
   return (
     <form
@@ -25,29 +21,20 @@ export const RichTextLinkForm = ({
       onKeyDown={(event) => {
         if (event.key === "Escape") onCancel();
       }}
-      onSubmit={(event) => {
-        event.preventDefault();
-        const value = address.trim();
-
-        if (isHttpsAddress(value)) onSave(value);
-        else setIsRefused(true);
-      }}
+      onSubmit={form.submit}
     >
       <div className="min-w-0 flex-1">
         <Input
           aria-label={t`Adres linku`}
           placeholder="https://"
-          value={address}
-          isError={isRefused}
+          value={form.address}
+          isError={form.isRefused}
           errorText={
-            isRefused
+            form.isRefused
               ? t`Wpisz pełny adres zaczynający się od https://`
               : undefined
           }
-          onChange={(value) => {
-            setAddress(value);
-            setIsRefused(false);
-          }}
+          onChange={form.change}
         />
       </div>
       <Button type="primary" variant="primary" size="small" htmlType="submit">
