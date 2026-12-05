@@ -5,6 +5,7 @@ export type OrientationAvatarSize =
   | "pill"
   | "regular"
   | "large"
+  | "portrait"
   | "hero";
 
 export interface OrientationAvatarProps

@@ -2,12 +2,14 @@ import type { OrientationAvatarSize } from "./OrientationAvatar.types";
 
 // The size of the disc: 24 px in a list of orientations, 28 px in an
 // orientation pill of the editor, 32 px where it names a side of a comparison,
-// 40 px at an axis end of the editor on a phone, 128 px (160 px from the
-// tablet up) where an illustration of the quiz landing shows an identity.
+// 40 px at an axis end of the editor on a phone, 96 px in the gallery of a
+// quiz's identities, 128 px (160 px from the tablet up) where an
+// illustration of the quiz landing shows an identity.
 export const AVATAR_SIZE_CLASS_NAMES: Record<OrientationAvatarSize, string> = {
   small: "size-6",
   pill: "size-7",
   regular: "size-8",
   large: "size-10",
+  portrait: "size-24",
   hero: "size-32 md:size-40",
 };
