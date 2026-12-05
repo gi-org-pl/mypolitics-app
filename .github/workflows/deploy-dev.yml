@@ -57,6 +57,16 @@ jobs:
           VITE_API_URL: ${{ vars.DEV_API_URL }}
           VITE_RESULTS_EMAIL_URL: ${{ vars.DEV_RESULTS_EMAIL_URL }}
           VITE_ANSWER_COUNTS_URL: ${{ vars.DEV_ANSWER_COUNTS_URL }}
+          # The quizzes of the old site that are not in the API yet are
+          # answered by a mock in the browser; never in a production build.
+          VITE_QUIZ_MOCKS: "true"
+
+      # Storybook goes into the same artifact, at /storybook/, so the editor
+      # components can be clicked through before their screens are routed. Its
+      # build refers to its own files relatively, so it needs no base path. It
+      # runs after the app build, which empties build/client.
+      - name: Build Storybook
+        run: yarn storybook:build --quiet --output-dir build/client/storybook
 
       # Pages serves files only. A path the build has no file for - a quiz, a
       # result - is answered with 404.html, so a copy of the entry page there
@@ -67,6 +77,17 @@ jobs:
         working-directory: build/client
         run: |
           test -f index.html
+          test -f storybook/index.html
+          # Storybook is served from /storybook/, so its files must be
+          # referenced relatively; an absolute path would break it here.
+          if ! grep -Eq '(src|href)="\./sb-manager' storybook/index.html; then
+            echo 'storybook/index.html does not reference ./sb-manager relatively' >&2
+            exit 1
+          fi
+          if grep -Eq '(src|href)="/' storybook/index.html; then
+            echo 'storybook/index.html references an absolute path' >&2
+            exit 1
+          fi
           cp index.html 404.html
           printf 'User-agent: *\nDisallow: /\n' > robots.txt
 

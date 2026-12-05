@@ -16,14 +16,15 @@ import { getLeadingOrientation } from "./getLeadingOrientation";
 // A ranking of three ideologies, and the same ranking grouped by category.
 const RANKING = createResultModule("ranking", "horizontal_bar", {
   orientationIds: ["liberal", "socialist", "green"],
-  values: { title: "Ranking" },
+  copies: { title: "Ranking" },
 });
 const RANKING_BY_CATEGORY = createResultModule(
   "by-category",
   "horizontal_bar",
   {
     orientationIds: ["liberal", "socialist", "green"],
-    values: { title: "Ranking", groupBy: "category" },
+    config: { groupBy: "category" },
+    copies: { title: "Ranking" },
   },
 );
 

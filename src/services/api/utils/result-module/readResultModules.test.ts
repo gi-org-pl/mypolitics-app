@@ -36,7 +36,7 @@ const toTitle = (value: string) => ({ key: "title", value });
 
 describe("readResultModules()", () => {
   describe("given a list with one record of each type", () => {
-    it("reads eight records, every field as the reading table says and the values by key", () => {
+    it("reads eight records, every field as the reading table says and the settings and texts by key", () => {
       expect(read(resultModulesResponse)).toStrictEqual([
         {
           id: "module-header",
@@ -45,7 +45,8 @@ describe("readResultModules()", () => {
           column: "start",
           orientationIds: ["socialist", "liberal", "conservative"],
           axisIds: [],
-          values: {
+          config: {},
+          copies: {
             description: "Tożsamość, do której jest ci najbliżej.",
             "label.link": "Zobacz stronę",
           },
@@ -57,7 +58,8 @@ describe("readResultModules()", () => {
           column: "start",
           orientationIds: ["green"],
           axisIds: [],
-          values: { marker: 60 },
+          config: { marker: 60 },
+          copies: {},
         },
         {
           id: "module-double-axis",
@@ -66,9 +68,11 @@ describe("readResultModules()", () => {
           column: "end",
           orientationIds: [],
           axisIds: ["economy"],
-          values: {
-            description: "Jak blisko ci do każdej ze stron osi.",
+          config: {
             marker: "none",
+          },
+          copies: {
+            description: "Jak blisko ci do każdej ze stron osi.",
           },
         },
         {
@@ -78,7 +82,8 @@ describe("readResultModules()", () => {
           column: "start",
           orientationIds: [],
           axisIds: ["economy", "society"],
-          values: { title: "Ideologie", groupBy: "category" },
+          config: { groupBy: "category" },
+          copies: { title: "Ideologie" },
         },
         {
           id: "module-horizontal-bar",
@@ -87,11 +92,13 @@ describe("readResultModules()", () => {
           column: "end",
           orientationIds: ["party-left", "party-right"],
           axisIds: [],
-          values: {
-            title: "Partie",
-            description: "Partie powiązane z twoją tożsamością.",
+          config: {
             selection: "linked_to_leader",
             visibleRows: 5,
+          },
+          copies: {
+            title: "Partie",
+            description: "Partie powiązane z twoją tożsamością.",
           },
         },
         {
@@ -101,17 +108,19 @@ describe("readResultModules()", () => {
           column: "start",
           orientationIds: [],
           axisIds: ["compass-x", "compass-y"],
-          values: {
+          config: {
+            "color.topLeft": "#ef4444",
+            "color.topRight": "oklch(74.6% 0.16 232.661)",
+            "color.bottomLeft": "rgb(16 185 129)",
+            "color.bottomRight": "#7c3aed",
+          },
+          copies: {
             "label.centre": "Centrum",
             "label.horizontalStartModerate": "Umiarkowany socjalizm",
             "label.horizontalEndExtreme": "Wolny rynek",
             "label.verticalEndModerate": "Umiarkowany konserwatyzm",
             "label.topLeftExtreme": "Autorytarna lewica",
             "label.topLeftExtremeShort": "Aut. lewica",
-            "color.topLeft": "#ef4444",
-            "color.topRight": "oklch(74.6% 0.16 232.661)",
-            "color.bottomLeft": "rgb(16 185 129)",
-            "color.bottomRight": "#7c3aed",
           },
         },
         {
@@ -121,7 +130,8 @@ describe("readResultModules()", () => {
           column: "end",
           orientationIds: ["socialist", "liberal", "conservative"],
           axisIds: [],
-          values: { title: "Tożsamość" },
+          config: {},
+          copies: { title: "Tożsamość" },
         },
         {
           id: "module-traits",
@@ -130,7 +140,8 @@ describe("readResultModules()", () => {
           column: "start",
           orientationIds: ["green", "hidden"],
           axisIds: [],
-          values: { title: "Cechy" },
+          config: {},
+          copies: { title: "Cechy" },
         },
       ]);
     });
@@ -212,12 +223,12 @@ describe("readResultModules()", () => {
           read([
             createRecord({
               id: "a",
-              values: [toTitle("Pierwszy")],
+              copies: [toTitle("Pierwszy")],
               position: 5,
             }),
-            createRecord({ id: "b", values: [toTitle("Inny")], position: 6 }),
-            createRecord({ id: "a", values: [toTitle("Drugi")], position: 0 }),
-          ]).map(({ id, values }) => [id, values.title]),
+            createRecord({ id: "b", copies: [toTitle("Inny")], position: 6 }),
+            createRecord({ id: "a", copies: [toTitle("Drugi")], position: 0 }),
+          ]).map(({ id, copies }) => [id, copies.title]),
         ).toEqual([
           ["a", "Pierwszy"],
           ["b", "Inny"],
@@ -229,11 +240,11 @@ describe("readResultModules()", () => {
           read([
             createRecord({
               id: "a",
-              values: [toTitle("Bez typu")],
+              copies: [toTitle("Bez typu")],
               type: "radar",
             }),
-            createRecord({ id: "a", values: [toTitle("Drugi")] }),
-          ]).map(({ id, values }) => [id, values.title]),
+            createRecord({ id: "a", copies: [toTitle("Drugi")] }),
+          ]).map(({ id, copies }) => [id, copies.title]),
         ).toEqual([["a", "Drugi"]]);
       });
     });
@@ -308,24 +319,26 @@ describe("readResultModules()", () => {
     });
 
     // The rows of "Reading a record".
-    describe("given values that are a list of pairs", () => {
+    describe("given settings and texts that are lists of pairs", () => {
       it("keeps them by key, as saved", () => {
         expect(
           readOne({
-            values: [
-              { key: "title", value: "Partie" },
+            config: [
               { key: "selection", value: "linked_to_leader" },
               { key: "marker", value: "none" },
               { key: "visibleRows", value: 5 },
               { key: "isFolded", value: 1 },
             ],
-          }).values,
-        ).toStrictEqual({
-          title: "Partie",
-          selection: "linked_to_leader",
-          marker: "none",
-          visibleRows: 5,
-          isFolded: 1,
+            copies: [{ key: "title", value: "Partie" }],
+          }),
+        ).toMatchObject({
+          config: {
+            selection: "linked_to_leader",
+            marker: "none",
+            visibleRows: 5,
+            isFolded: 1,
+          },
+          copies: { title: "Partie" },
         });
       });
 
@@ -341,7 +354,7 @@ describe("readResultModules()", () => {
         ["a value that is a list", { key: "title", value: ["Partie"] }],
       ])("skips a pair with %s and keeps the others", (_, pair) => {
         expect(
-          readOne({ values: [pair, { key: "marker", value: 20 }] }).values,
+          readOne({ config: [pair, { key: "marker", value: 20 }] }).config,
         ).toStrictEqual({ marker: 20 });
       });
     });
@@ -350,27 +363,32 @@ describe("readResultModules()", () => {
       it("counts the first", () => {
         expect(
           readOne({
-            values: [
+            config: [
               { key: "marker", value: 20 },
-              { key: "title", value: "Pierwszy" },
               { key: "marker", value: 80 },
+            ],
+            copies: [
+              { key: "title", value: "Pierwszy" },
               { key: "title", value: "Drugi" },
             ],
-          }).values,
-        ).toStrictEqual({ marker: 20, title: "Pierwszy" });
+          }),
+        ).toMatchObject({
+          config: { marker: 20 },
+          copies: { title: "Pierwszy" },
+        });
       });
 
       it("keeps the same key of another record apart", () => {
         expect(
           read([
-            createRecord({ id: "a", values: [toTitle("Pierwszy")] }),
-            createRecord({ id: "b", values: [toTitle("Drugi")], position: 1 }),
-          ]).map(({ values }) => values.title),
+            createRecord({ id: "a", copies: [toTitle("Pierwszy")] }),
+            createRecord({ id: "b", copies: [toTitle("Drugi")], position: 1 }),
+          ]).map(({ copies }) => copies.title),
         ).toEqual(["Pierwszy", "Drugi"]);
       });
     });
 
-    describe("given values that are missing or are not a list", () => {
+    describe("given settings and texts that are missing or are not lists", () => {
       it.each([
         [undefined],
         [null],
@@ -380,27 +398,38 @@ describe("readResultModules()", () => {
         [true],
         [{ marker: 20, title: "Partie" }],
         [{ 0: { key: "marker", value: 20 }, length: 1 }],
-      ])("reads %j as no values", (values) => {
-        expect(readOne({ values }).values).toStrictEqual({});
+      ])("reads %j as no settings and no texts", (pairs) => {
+        expect(readOne({ config: pairs, copies: pairs })).toMatchObject({
+          config: {},
+          copies: {},
+        });
       });
     });
 
     describe("given a key the type of the record does not read, or one the app does not know", () => {
-      const values = [
+      const config = [
         { key: "marker", value: 250 },
         { key: "selection", value: "nobody" },
-        { key: "label.centre", value: " \n " },
-        { key: "label.link", value: "  Zobacz stronę\n" },
         { key: "color.topLeft", value: "url(https://example.com/a.png)" },
         { key: "sortBy", value: "name" },
       ];
+      const copies = [
+        { key: "label.centre", value: " \n " },
+        { key: "label.link", value: "  Zobacz stronę\n" },
+        { key: "note", value: "Uwaga" },
+      ];
       const byKey = {
-        marker: 250,
-        selection: "nobody",
-        "label.centre": " \n ",
-        "label.link": "  Zobacz stronę\n",
-        "color.topLeft": "url(https://example.com/a.png)",
-        sortBy: "name",
+        config: {
+          marker: 250,
+          selection: "nobody",
+          "color.topLeft": "url(https://example.com/a.png)",
+          sortBy: "name",
+        },
+        copies: {
+          "label.centre": " \n ",
+          "label.link": "  Zobacz stronę\n",
+          note: "Uwaga",
+        },
       };
 
       it.each([
@@ -409,7 +438,7 @@ describe("readResultModules()", () => {
         ["nolan_chart"],
         ["traits"],
       ])("keeps it on a %s record, and never interprets it: no value is checked, trimmed or dropped", (type) => {
-        expect(readOne({ type, values }).values).toStrictEqual(byKey);
+        expect(readOne({ type, config, copies })).toMatchObject(byKey);
       });
     });
 
@@ -430,35 +459,43 @@ describe("readResultModules()", () => {
         ["nolan_chart"],
         ["header"],
         ["horizontal_bar"],
-      ])("does not read them on a %s record that sends no values", (type) => {
+      ])("does not read them on a %s record that sends no settings or texts", (type) => {
         const record = readOne({ type, ...fields });
 
         expect(record).toStrictEqual(readOne({ type }));
-        expect(record.values).toStrictEqual({});
+        expect(record.config).toStrictEqual({});
+        expect(record.copies).toStrictEqual({});
         expect(Object.keys(record).sort()).toEqual([
           "axisIds",
           "column",
+          "config",
+          "copies",
           "id",
           "orientationIds",
           "position",
           "type",
-          "values",
         ]);
       });
 
-      it("does not read them beside its values: only the values count", () => {
-        const values = [
+      it("does not read them beside its settings: only the lists count", () => {
+        const config = [
           { key: "groupBy", value: "none" },
           { key: "visibleRows", value: 2 },
         ];
 
-        expect(readOne({ ...fields, values })).toStrictEqual(
-          readOne({ values }),
+        expect(readOne({ ...fields, config })).toStrictEqual(
+          readOne({ config }),
         );
-        expect(readOne({ ...fields, values }).values).toStrictEqual({
+        expect(readOne({ ...fields, config }).config).toStrictEqual({
           groupBy: "none",
           visibleRows: 2,
         });
+      });
+
+      it("does not read the one list of values the earlier contract had", () => {
+        expect(
+          readOne({ values: [{ key: "groupBy", value: "none" }] }),
+        ).toStrictEqual(readOne({}));
       });
     });
 
@@ -546,7 +583,8 @@ describe("readResultModules()", () => {
             column: "start",
             orientationIds: [],
             axisIds: [],
-            values: {},
+            config: {},
+            copies: {},
           },
         ]);
       });

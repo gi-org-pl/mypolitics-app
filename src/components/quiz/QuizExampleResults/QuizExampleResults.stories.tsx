@@ -15,7 +15,7 @@ const rankingQuiz = {
   resultModules: [
     createResultModule("ranking", "horizontal_bar", {
       orientationIds: ["liberal", "socialist", "green"],
-      values: { title: "Szkoły filozoficzne" },
+      copies: { title: "Szkoły filozoficzne" },
     }),
   ],
 };
@@ -31,7 +31,7 @@ const committeeQuiz = {
     createResultModule("committees", "horizontal_bar", {
       position: 1,
       orientationIds: ["liberal", "socialist", "green"],
-      values: { title: "Komitety wyborcze" },
+      copies: { title: "Komitety wyborcze" },
     }),
   ],
 };

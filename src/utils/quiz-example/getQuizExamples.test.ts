@@ -16,7 +16,7 @@ import { getQuizExamples } from "./getQuizExamples";
 // answers feed through their ideologies.
 const COMMITTEES = createResultModule("committees", "horizontal_bar", {
   orientationIds: ["liberal", "socialist", "green"],
-  values: { title: "Komitety" },
+  copies: { title: "Komitety" },
 });
 
 describe("getQuizExamples()", () => {

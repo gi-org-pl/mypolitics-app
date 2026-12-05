@@ -1,9 +1,12 @@
 import { expect, test } from "@playwright/test";
 
 import { openPage } from "../layout/openPage";
-import { resultSurveyFixture } from "../results/result.fixture";
-import { CORS_HEADERS, mockSurveyApi } from "../survey/mockSurveyApi";
-import { QUIZ_NAME } from "../survey/survey.fixture";
+import {
+  resultSectionsFixture,
+  resultSurveyFixture,
+} from "../results/result.fixture";
+import { mockSurveyApi } from "../survey/mockSurveyApi";
+import { QUIZ_NAME, surveyFixture } from "../survey/survey.fixture";
 
 const LANDING_PATH = "/quizzes/mypolitics";
 const SURVEY_PATH = "/surveys/mypolitics";
@@ -11,8 +14,6 @@ const LEGACY_SURVEY_PATH = "/surveys/mypolitics/5f2c0d8e1a2b3c4d5e6f7a8b";
 const UNKNOWN_LANDING_PATH = "/quizzes/nie-ma-takiego-quizu";
 const UNKNOWN_LEGACY_PATH = "/surveys/nie-ma-takiego-quizu/abc";
 const NOT_FOUND_HEADING = /to jest błąd 404/i;
-// A survey the app has no result modules for, and the API sends none.
-const UNMIGRATED_SURVEY_ID = "00000000-0000-4000-8000-000000000464";
 
 test.describe("Feature: The landing page of a quiz", () => {
   test.beforeEach(async ({ page }) => {
@@ -111,7 +112,7 @@ test.describe("Feature: The landing page of a quiz", () => {
     const examples = page.getByRole("group", { name: "Przykładowe wyniki" });
 
     await test.step("Given the landing page of an identity quiz", async () => {
-      await mockSurveyApi(page, resultSurveyFixture);
+      await mockSurveyApi(page, resultSurveyFixture, resultSectionsFixture);
       await openPage(page, LANDING_PATH);
     });
 
@@ -193,7 +194,7 @@ test.describe("Feature: The landing page of a quiz", () => {
 
     await test.step("Given a visitor opens the landing page on a phone", async () => {
       await page.setViewportSize({ width: 360, height: 740 });
-      await mockSurveyApi(page, resultSurveyFixture);
+      await mockSurveyApi(page, resultSurveyFixture, resultSectionsFixture);
       await openPage(page, LANDING_PATH);
     });
 
@@ -296,15 +297,10 @@ test.describe("Feature: The landing page of a quiz", () => {
   test("Scenario: A quiz that is not migrated has no pages in the app", async ({
     page,
   }) => {
-    await test.step("Given the API names a survey without result modules as the quiz's latest", async () => {
-      await page.route("**/v1/project/**", (route) =>
-        route.request().method() === "OPTIONS"
-          ? route.fulfill({ status: 204, headers: CORS_HEADERS })
-          : route.fulfill({
-              json: { id: "project", latestSurveyId: UNMIGRATED_SURVEY_ID },
-              headers: CORS_HEADERS,
-            }),
-      );
+    await test.step("Given the quiz names no project the app keeps a list for, and its result sections are empty", async () => {
+      const { projectId: _projectId, ...withoutProject } = surveyFixture;
+
+      await mockSurveyApi(page, withoutProject, []);
     });
 
     for (const path of [LANDING_PATH, SURVEY_PATH, LEGACY_SURVEY_PATH]) {
@@ -327,7 +323,7 @@ test.describe("Feature: The landing page of a quiz", () => {
 
     await test.step("Given a visitor opens the landing page of an identity quiz on a phone", async () => {
       await page.setViewportSize({ width: 360, height: 740 });
-      await mockSurveyApi(page, resultSurveyFixture);
+      await mockSurveyApi(page, resultSurveyFixture, resultSectionsFixture);
       await openPage(page, LANDING_PATH);
     });
 
@@ -372,7 +368,7 @@ test.describe("Feature: The landing page of a quiz", () => {
   }) => {
     await test.step("Given a visitor who asked the system for less motion opens the landing page", async () => {
       await page.emulateMedia({ reducedMotion: "reduce" });
-      await mockSurveyApi(page, resultSurveyFixture);
+      await mockSurveyApi(page, resultSurveyFixture, resultSectionsFixture);
       await openPage(page, LANDING_PATH);
     });
 

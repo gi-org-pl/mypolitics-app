@@ -13,2296 +13,2492 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/constants/checkpoint.ts:566
+#: src/constants/checkpoint.ts
 msgctxt "checkpoint-position-puzzle-miss"
 msgid "Najbliżej Ciebie jest inna postać. Która? To się okaże w wynikach."
 msgstr "Another character is closest to you. Which one? The results will tell."
 
-#. Ends the one-line preview of an explanation, right after the trigger phrase, e.g. 'Obraza uczuć religijnych to...'.
-#: src/components/survey/SurveyQuestion/SurveyQuestionExplanation/SurveyQuestionExplanation.constants.ts:15
-msgctxt "survey question: explanation preview ellipsis"
-msgid "..."
-msgstr "..."
-
-#: src/constants/checkpoint.ts:210
-msgctxt "checkpoint-axis-closeness-double"
-msgid "„{leading}” czy „{other}”? Na tym etapie quizu bliżej Ci do pierwszej z tych stron."
-msgstr "“{leading}” or “{other}”? At this stage of the quiz you are closer to the first of these sides."
-
-#: src/components/survey/SurveyCheckpointAxisPuzzle/utils/useAxisPuzzleDescription.ts:29
-msgid "„{start}” i „{end}”: bliżej Ci do strony „{leading}”"
-msgstr "“{start}” and “{end}”: you are closer to the “{leading}” side"
-
-#: src/components/survey/SurveyCheckpointAxisPuzzle/utils/useAxisPuzzleDescription.ts:25
-msgid "„{start}” i „{end}”: wynik ukryty"
-msgstr "“{start}” and “{end}”: the reading is hidden"
-
-#: src/components/survey/SurveyCheckpointAxisCloseness/utils/useAxisClosenessDescription.ts:29
-msgid "„{start}” i „{end}”: wyższy wynik po stronie „{leading}”"
-msgstr "“{start}” and “{end}”: the higher score is on the “{leading}” side"
-
-#: src/components/survey/SurveyCategorySelect/SurveyCategorySelectPrompt/SurveyCategorySelectPrompt.tsx:15
-msgid "{count, plural, one {Wybierz # najważniejszy dla Ciebie temat.} few {Wybierz # najważniejsze dla Ciebie tematy.} many {Wybierz # najważniejszych dla Ciebie tematów.} other {Wybierz # najważniejszych dla Ciebie tematów.}}"
-msgstr "{count, plural, one {Choose the # topic that matters most to you.} other {Choose the # topics that matter most to you.}}"
-
-#: src/components/quiz/QuizLandingBand/utils/useQuizFacts.ts:50
-msgid "{count}+ rozwiązań"
-msgstr "{count}+ completions"
-
-#: src/components/results/ResultsHeader/ResultsHeaderLinkButton/ResultsHeaderLinkButton.tsx:26
-msgid "{label} (otwiera się w nowej karcie)"
-msgstr "{label} (opens in a new tab)"
-
-#: src/components/survey/SurveyCheckpointPositionPuzzle/utils/usePositionPuzzleDescription.ts:25
-msgid "{name} jest blisko Ciebie"
-msgstr "{name} is close to you"
-
-#: src/components/account/SignInPanel/SignInPanelError/SignInPanelError.tsx:27
-msgid "{name} nie odpowiada"
-msgstr "{name} is not responding"
-
-#: src/components/survey/SurveyCheckpointStats/utils/useStatsDescription.ts:26
-msgid "{name}: {percent}%"
-msgstr "{name}: {percent}%"
-
-#: src/components/results/NolanChart/utils/useMapDescription.ts:53
-msgid "{name}: {quadrant}"
-msgstr "{name}: {quadrant}"
-
-#: src/components/shared/UniversalAxis/UniversalAxis.tsx:173
-msgid "{name}: {value}%"
-msgstr "{name}: {value}%"
-
-#: src/components/shared/UniversalAxis/UniversalAxis.tsx:173
-msgid "{name}: brak wyniku"
-msgstr "{name}: no result"
-
-#: src/components/survey/SurveyCheckpointHalfway/SurveyCheckpointHalfway.tsx:33
-msgid "{percent}%"
-msgstr "{percent}%"
-
-#: src/constants/checkpoint.ts:523
-msgctxt "checkpoint-position-puzzle-hit"
-msgid "{position} jest do Ciebie bardzo blisko na tym etapie quizu."
-msgstr "{position} is very close to you at this stage of the quiz."
-
-#: src/components/quiz/QuizLandingBand/utils/useQuizFacts.ts:27
-msgid "{questionCount, plural, one {# pytanie} few {# pytania} many {# pytań} other {# pytania}}"
-msgstr "{questionCount, plural, one {# question} other {# questions}}"
-
-#: src/components/results/DoubleAxisChart/utils/useDoubleAxisTitle.ts:48
-#: src/components/results/MultiAxisChart/utils/useGroupName.ts:15
-#: src/components/shared/OrientationChip/OrientationChipName/OrientationChipNamePair/OrientationChipNamePair.tsx:18
-msgid "{startName} / {endName}"
-msgstr "{startName} / {endName}"
-
-#: src/components/home/PartnersList/PartnersSection/PartnersSection.tsx:16
-msgid "{title}:"
-msgstr "{title}:"
-
-#: src/components/results/NolanChart/utils/useMapDescription.ts:41
-msgid "{title}. {xAxis}: {x}, {yAxis}: {y}"
-msgstr "{title}. {xAxis}: {x}, {yAxis}: {y}"
-
-#: src/components/shared/TraitPill/utils/useTraitDescription.ts:18
-msgid "{trait} - tylko {name}"
-msgstr "{trait} - only {name}"
-
-#: src/components/shared/TraitPill/utils/useTraitDescription.ts:19
-msgid "{trait} - wspólna z: {name}"
-msgstr "{trait} - shared with {name}"
-
-#: src/components/results/ResultsHeader/ResultsHeaderConfidence/ResultsHeaderConfidence.tsx:23
-msgid "{value}% pewności"
-msgstr "{value}% confidence"
-
-#: src/components/results/NolanChart/utils/useMapDescription.ts:42
-msgid "{xAxis}: {x}, {yAxis}: {y}"
-msgstr "{xAxis}: {x}, {yAxis}: {y}"
-
-#: src/components/shared/Footer/FooterLeft/FooterLeft.tsx:15
-msgid "© {currentYear}"
-msgstr "© {currentYear}"
-
-#: src/constants/home.ts:230
-msgid "+1.5M osób"
-msgstr "+1.5M people"
-
-#: src/constants/home.ts:274
-msgid "+10K osób"
-msgstr "+10K people"
-
-#: src/constants/home.ts:310
-msgid "+12K osób"
-msgstr "+12K people"
-
-#: src/constants/home.ts:283
-msgid "+15K osób"
-msgstr "+15K people"
-
-#: src/constants/home.ts:301
-msgid "+20K osób"
-msgstr "+20K people"
-
-#: src/constants/home.ts:265
-msgid "+25K osób"
-msgstr "+25K people"
-
-#: src/constants/home.ts:292
-msgid "+30K osób"
-msgstr "+30K people"
-
-#: src/constants/home.ts:69
-msgid "+4 000 000 osób"
-msgstr "+4,000,000 people"
-
-#: src/constants/home.ts:240
-#: src/constants/home.ts:248
-#: src/constants/home.ts:256
-msgid "+40K osób"
-msgstr "+40K people"
-
-#: src/components/results/AxisRow/AxisRow.tsx:29
-msgid "<0>{displayName} </0><1><2>—</2> {displayLeadName}</1>"
-msgstr "<0>{displayName} </0><1><2>—</2> {displayLeadName}</1>"
-
-#: src/constants/home.ts:300
-msgid "<0>Ateny, Sparta czy Kartagina?</0> Zobacz, w którym starożytnym państwie Twoje poglądy miałyby najwięcej zwolenników."
-msgstr "<0>Athens, Sparta or Carthage?</0> See in which ancient state your views would have had the most supporters."
-
-#: src/components/legal/LegalDocument/LegalDocumentContact/LegalDocumentContact.tsx:12
-msgid "<0>Masz pytania?</0> Zapraszamy do kontaktu!"
-msgstr "<0>Any questions?</0> Get in touch!"
-
-#: src/constants/home.ts:229
-msgid "<0>Najbardziej zaawansowany test poglądów politycznych.</0> Poznaj swoją tożsamość, najbliższą ideologię, partię i porównaj ze znajomymi!"
-msgstr "<0>The most advanced test of political views.</0> Discover your identity, your closest ideology and party, and compare with your friends!"
-
-#: src/constants/home.ts:282
-msgid "<0>Powiedz, czego słuchasz.</0> Dowiedz się, jakim typem słuchacza jesteś i z kim dzielisz gust."
-msgstr "<0>Tell us what you listen to.</0> Find out what kind of listener you are and who shares your taste."
-
-#: src/constants/home.ts:247
-msgid "<0>Poznaj najbliższe sobie europejskie frakcje!</0> Dowiesz się także, która z nich jest Tobie najbliższa w określonych tematach."
-msgstr "<0>Meet the European political groups closest to you!</0> You will also learn which of them is closest to you on particular topics."
-
-#: src/constants/home.ts:239
-msgid "<0>Poznaj najbliższe sobie komitety wyborcze!</0> Dowiesz się także, który z nich jest Tobie najbliższy w określonych tematach."
-msgstr "<0>Meet the electoral committees closest to you!</0> You will also learn which of them is closest to you on particular topics."
-
-#: src/constants/home.ts:255
-msgid "<0>Poznaj najbliższych sobie warszawskich polityków!</0> Dowiesz się także, który z nich jest Tobie najbliższy w określonych tematach."
-msgstr "<0>Meet the Warsaw politicians closest to you!</0> You will also learn which of them is closest to you on particular topics."
-
-#: src/constants/home.ts:273
-msgid "<0>Quiz dla wytrwałych.</0> Ponad 600 pytań, które prześwietlą Twoje poglądy w każdym szczególe."
-msgstr "<0>A quiz for the persistent.</0> Over 600 questions that examine your views in every detail."
-
-#: src/constants/home.ts:309
-msgid "<0>Quiz edukacyjny o tożsamości.</0> Poznaj czynniki, które według badań kształtują orientację."
-msgstr "<0>An educational quiz about identity.</0> Learn about the factors that, according to research, shape orientation."
-
-#: src/components/account/AccountSetupForm/AccountSetupFormConsents/AccountSetupFormConsents.tsx:67
-msgid "<0>Regulamin</0> i <1>Politykę prywatności</1>."
-msgstr "the <0>Terms</0> and the <1>Privacy policy</1>."
-
-#: src/constants/home.ts:291
-msgid "<0>Stoik, hedonista czy pragmatyk?</0> Odkryj nurt filozoficzny, który najlepiej opisuje Twoje podejście do życia."
-msgstr "<0>Stoic, hedonist or pragmatist?</0> Discover the school of philosophy that best describes your approach to life."
-
-#: src/constants/home.ts:264
-msgid "<0>Wróć do czasów transformacji!</0> Sprawdź, do której partii lat 90. byłoby Ci najbliżej."
-msgstr "<0>Go back to the years of transformation!</0> Check which party of the 1990s would have been closest to you."
-
-#: src/constants/home.ts:292
-msgid "10 min"
-msgstr "10 min"
-
-#: src/constants/home.ts:230
-msgid "15 min"
-msgstr "15 min"
-
-#: src/constants/home.ts:310
-msgid "5 min"
-msgstr "5 min"
-
-#: src/constants/home.ts:283
-msgid "6 min"
-msgstr "6 min"
-
-#: src/constants/home.ts:269
-msgid "600+ pytań"
-msgstr "600+ questions"
-
-#: src/constants/home.ts:301
-msgid "7 min"
-msgstr "7 min"
-
-#: src/constants/home.ts:265
-msgid "8 min"
-msgstr "8 min"
-
-#: src/constants/home.ts:240
-#: src/constants/home.ts:248
-#: src/constants/home.ts:256
-msgid "9 min"
-msgstr "9 min"
-
-#: src/constants/home.ts:274
-msgid "90 min"
-msgstr "90 min"
-
-#: src/constants/checkpoint.ts:452
-msgctxt "checkpoint-axis-puzzle-miss"
-msgid "A to ciekawe!"
-msgstr "Now that is interesting!"
-
-#: src/constants/checkpoint.ts:230
-msgctxt "checkpoint-new-trait"
-msgid "A to niespodzianka!"
-msgstr "Now that is a surprise!"
-
-#: src/components/account/SignInPanel/SignInPanel.tsx:51
-msgid "Adres {email} należy do konta założonego przez {ownerName}. Zaloguj się przez {ownerName}, a {addedName} dodamy jako drugi sposób logowania."
-msgstr "The address {email} belongs to an account created with {ownerName}. Sign in with {ownerName} and we will add {addedName} as a second way to sign in."
-
-#: src/components/survey/SurveyEmailCapture/SurveyEmailCaptureField/SurveyEmailCaptureField.tsx:50
-msgid "Adres e-mail"
-msgstr "E-mail address"
-
-#: src/components/editor/RichTextField/RichTextToolbar/RichTextLinkForm/RichTextLinkForm.tsx:28
-msgid "Adres linku"
-msgstr "Link address"
-
-#: src/components/account/AccountSetupForm/AccountSetupFormConsents/AccountSetupFormConsents.tsx:58
-msgid "Akceptuję"
-msgstr "I accept"
-
-#: src/components/editor/ImageDrop/ImageDrop.tsx:85
-msgid "albo przeciągnij tutaj"
-msgstr "or drag it here"
-
-#: src/constants/home.ts:77
-msgid "Algorytm jest jawny"
-msgstr "The algorithm is open"
-
-#: src/components/account/AccountSetupForm/AccountSetupForm.tsx:132
-#: src/components/editor/ConfirmDeleteModal/ConfirmDeleteModal.tsx:48
-msgid "Anuluj"
-msgstr "Cancel"
-
-#: src/constants/checkpoint.ts:439
-msgctxt "checkpoint-axis-puzzle-hit"
-msgid "Bez pudła"
-msgstr "Right on target"
-
-#: src/constants/quiz-draft.ts:43
-msgid "Biegun"
-msgstr "Pole"
-
-#: src/constants/quiz-draft.ts:43
-msgid "Bieguny"
-msgstr "Poles"
-
-#: src/components/results/Archetype/ArchetypeLeader/ArchetypeLeader.tsx:32
-#: src/components/results/ResultsHeader/ResultsHeader.tsx:34
-msgid "Brak dopasowania"
-msgstr "No match"
-
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonQuestions/QuestionList/QuestionRow/Side/Answer/Answer.tsx:33
-#: src/components/survey/SurveyCheckpointStats/utils/useStatsSliceNames.ts:12
-msgid "Brak odpowiedzi"
-msgstr "No answer"
-
-#: src/constants/comparison.ts:18
-msgid "Brak porównania"
-msgstr "No comparison"
-
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonQuestions/QuestionList/QuestionList.tsx:28
-msgid "Brak pytań do pokazania."
-msgstr "No questions to show."
-
-#: src/components/results/HorizontalBarChart/HorizontalBarChartCategories/HorizontalBarChartCategoryHeading/HorizontalBarChartCategoryHeading.tsx:28
-#: src/components/results/NolanChart/utils/useNolanTitle.ts:17
-#: src/components/shared/UniversalAxis/UniversalAxis.tsx:190
-msgid "Brak wyniku"
-msgstr "No result"
-
-#: src/components/results/Traits/Traits.tsx:43
-msgid "Brak zdobytych cech"
-msgstr "No traits earned"
-
-#: src/constants/checkpoint.ts:254
-msgctxt "checkpoint-new-trait"
-msgid "Cecha „{trait}” jest od teraz Twoja. Dobrze to czy źle? Ocena należy do Ciebie."
-msgstr "The trait “{trait}” is yours from now on. Good or bad? That is for you to judge."
-
-#: src/components/results/ModuleIllustration/TraitsIllustration/TraitsIllustration.tsx:17
-msgid "Cechy: zdobyte świecą w swoim kolorze, pozostałe zostają szare."
-msgstr "Traits: the earned ones light up in their colour, the others stay grey."
-
-#: src/components/quiz/QuizLearnSection/QuizLearnRow/QuizLearnRowIllustration/QuizLearnRowIllustration.tsx:32
-msgid "Centrum"
-msgstr "Centre"
-
-#: src/components/survey/SurveyCheckpoint/SurveyCheckpoint.tsx:69
-msgid "Checkpoint"
-msgstr "Checkpoint"
-
-#: src/constants/checkpoint.ts:263
-msgctxt "checkpoint-nolan-path-partial"
-msgid "Co ja tu robię?"
-msgstr "What am I doing here?"
-
-#: src/components/quiz/QuizLearnSection/QuizLearnSection.tsx:21
-msgid "Co się o sobie dowiesz"
-msgstr "What you will learn about yourself"
-
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/AgreementBar/AgreementBar.tsx:38
-msgid "Cofnij porównanie"
-msgstr "End the comparison"
-
-#: src/components/account/SignInPanel/SignInPanelError/SignInPanelError.tsx:16
-msgid "Coś poszło nie tak"
-msgstr "Something went wrong"
-
-#: src/constants/checkpoint.ts:506
-msgctxt "checkpoint-position-puzzle-ask"
-msgid "Czas na typowanie"
-msgstr "Time to pick"
-
-#: src/components/account/SignInPanel/SignInPanel.tsx:92
-msgid "Czekamy na {inflectedName}…"
-msgstr "Waiting for {inflectedName}…"
-
-#: src/components/account/SignInPanel/SignInPanel.tsx:57
-msgid "Czekamy na {ownerName}…"
-msgstr "Waiting for {ownerName}…"
-
-#: src/constants/checkpoint.ts:322
-msgctxt "checkpoint-nolan-path-full"
-msgid "Cztery ćwiartki kompasu zaliczone, a quiz jeszcze trwa."
-msgstr "Four quadrants of the compass done, and the quiz is still on."
-
-#: src/components/survey/SurveyControls/SurveyControlsResetModal/SurveyControlsResetModal.tsx:44
-msgid "Czy na pewno chcesz rozpocząć quiz {quizName} od nowa? Twoje odpowiedzi nie zostaną zapisane."
-msgstr "Are you sure you want to start the quiz {quizName} over? Your answers will not be saved."
-
-#: src/components/survey/SurveyControls/SurveyControlsResetModal/SurveyControlsResetModal.tsx:43
-msgid "Czy na pewno chcesz rozpocząć quiz od nowa? Twoje odpowiedzi nie zostaną zapisane."
-msgstr "Are you sure you want to start the quiz over? Your answers will not be saved."
-
-#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts:26
-msgid "Czytamy programy partii"
-msgstr "Reading the party programmes"
-
-#: src/components/survey/SurveyCheckpoint/SurveyCheckpoint.tsx:109
-msgid "Dalej"
-msgstr "Continue"
-
-#: src/components/survey/SurveyEmailCapture/SurveyEmailCaptureConsent/SurveyEmailCaptureConsent.tsx:44
-msgid "Dbamy o Twoją prywatność, Twoje dane osobowe (w tym adres e-mail) nigdy nie będą powiązane z danymi o Twoich poglądach."
-msgstr "We care about your privacy: your personal data (including your e-mail address) will never be linked to data about your views."
-
-#: src/components/account/AccountSetupForm/utils/useSetupTexts.ts:21
-msgid "Dbamy o Twoją prywatność. Dane z konta Google (w tym adres e-mail) nigdy nie będą powiązane z danymi o Twoich poglądach."
-msgstr "We care about your privacy. The data of your Google account (including your e-mail address) will never be linked to data about your views."
-
-#: src/components/account/AccountSetupForm/utils/useSetupTexts.ts:22
-msgid "Dbamy o Twoją prywatność. Dane z konta na Facebooku (w tym adres e-mail) nigdy nie będą powiązane z danymi o Twoich poglądach."
-msgstr "We care about your privacy. The data of your Facebook account (including your e-mail address) will never be linked to data about your views."
-
-#: src/components/account/AccountSetupForm/utils/useSetupTexts.ts:23
-msgid "Dbamy o Twoją prywatność. Dane z konta X (w tym adres e-mail) nigdy nie będą powiązane z danymi o Twoich poglądach."
-msgstr "We care about your privacy. The data of your X account (including your e-mail address) will never be linked to data about your views."
-
-#: src/components/shared/Header/HeaderNav/HeaderNav.constants.ts:15
-msgid "Debaty"
-msgstr "Debates"
-
-#: src/constants/checkpoint.ts:391
-msgctxt "checkpoint-axis-puzzle-ask"
-msgid "Do czego jest Tobie bliżej? Zgadnij teraz!"
-msgstr "Which are you closer to? Guess now!"
-
-#: src/constants/checkpoint.ts:488
-msgctxt "checkpoint-position-puzzle-ask"
-msgid "Do jednej z opcji jest Tobie bardzo blisko, zgadnij do której!"
-msgstr "You are very close to one of these options, guess which one!"
-
-#: src/constants/checkpoint.ts:155
-msgctxt "checkpoint-halfway"
-msgid "Do końca quizu zostało ok. {minutes} min."
-msgstr "About {minutes} min. left until the end of the quiz."
-
-#: src/constants/checkpoint.ts:244
-msgctxt "checkpoint-new-trait"
-msgid "Do Twojego profilu trafia cecha „{trait}”. Co Ty na to?"
-msgstr "The trait “{trait}” joins your profile. What do you make of it?"
-
-#: src/constants/checkpoint.ts:539
-msgctxt "checkpoint-position-puzzle-hit"
-msgid "Dobre oko"
-msgstr "Good eye"
-
-#: src/constants/quiz-draft.ts:261
-msgid "Dodaj moduł wyników"
-msgstr "Add a result module"
-
-#: src/constants/quiz-draft.ts:257
-msgid "Dodaj odpowiedzi"
-msgstr "Add answers"
-
-#: src/components/shared/OrientationSlot/OrientationSlotAdd/OrientationSlotAdd.tsx:23
-#: src/components/shared/OrientationSlot/OrientationSlotCompact/OrientationSlotCompact.tsx:27
-#: src/constants/quiz-draft.ts:254
-msgid "Dodaj orientację"
-msgstr "Add an orientation"
-
-#: src/components/shared/OrientationSlot/OrientationSlotAdd/OrientationSlotAdd.tsx:22
-#: src/components/shared/OrientationSlot/OrientationSlotCompact/OrientationSlotCompact.tsx:26
-msgid "Dodaj orientację: {targetName}"
-msgstr "Add an orientation: {targetName}"
-
-#: src/constants/quiz-draft.ts:255
-msgid "Dodaj pytania (min. 3)"
-msgstr "Add questions (at least 3)"
-
-#: src/constants/quiz-draft.ts:63
-msgid "Dół"
-msgstr "Bottom"
-
-#: src/constants/home.ts:53
-msgid "Dołącz na Discord Fundacji Generacja Innowacja"
-msgstr "Join the Discord of the Generacja Innowacja Foundation"
-
-#: src/constants/checkpoint.ts:308
-msgctxt "checkpoint-nolan-path-full"
-msgid "Dookoła kompasu"
-msgstr "Around the compass"
-
-#: src/components/quiz/QuizHowItWorks/QuizHowItWorks.tsx:32
-msgid "Dostajesz wynik"
-msgstr "You get a result"
-
-#: src/components/quiz/QuizLearnSection/utils/useLearnRowCopy.ts:17
-msgid "Dwie osie - gospodarka i światopogląd - i Twoje miejsce między nimi."
-msgstr "Two axes - the economy and worldview - and your place between them."
-
-#: src/components/survey/SurveyDemographics/SurveyDemographicsModal/SurveyDemographicsModal.tsx:38
-msgid "Dzięki Twoim odpowiedziom w tej sekcji będziemy mogli przeanalizować Twoje wyniki w przyszłości w celu poprawienia działania quizu, a także przygotowania analiz na data.mypolitics.pl."
-msgstr "Your answers in this section let us analyse results in the future, to improve the quiz and to prepare analyses on data.mypolitics.pl."
-
-#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts:21
-msgid "Dzielimy przez zero"
-msgstr "Dividing by zero"
-
-#: src/constants/home.ts:244
-msgid "Eurowyborczy 2024"
-msgstr "European Elections 2024"
-
-#. The provider's name after a preposition
-#: src/constants/auth.ts:36
-msgid "Facebooka"
-msgstr "Facebook"
-
-#: src/constants/home.ts:287
-msgid "Filozoficzny"
-msgstr "Philosophical"
-
-#: src/components/editor/RichTextField/RichTextToolbar/RichTextToolbar.tsx:25
-msgid "Formatowanie"
-msgstr "Formatting"
-
-#: src/components/shared/Footer/FooterLeft/FooterLeft.tsx:26
-msgid "Generacja Innowacja"
-msgstr "Generacja Innowacja"
-
-#. The provider's name after a preposition
-#: src/constants/auth.ts:26
-msgid "Google"
-msgstr "Google"
-
-#: src/constants/quiz-draft.ts:63
-msgid "Góra"
-msgstr "Top"
-
-#: src/components/account/AccountSetupForm/AccountSetupForm.tsx:123
-msgid "Gotowe"
-msgstr "Done"
-
-#. placeholder {0}: state.ticked.length
-#: src/components/shared/OrientationPicker/OrientationPicker.tsx:116
-msgid "Gotowe ({0})"
-msgstr "Done ({0})"
-
-#: src/components/results/ModuleIllustration/MultiAxisIllustration/MultiAxisIllustration.tsx:19
-msgid "Grupa osi: główna oś, a po otwarciu węższe osie tej samej grupy."
-msgstr "A group of axes: the main axis, and once opened, the narrower axes of the same group."
-
-#: src/components/legal/LegalDocument/LegalDocumentHistory/LegalDocumentHistory.tsx:21
-msgid "Historia wersji"
-msgstr "Version history"
-
-#: src/constants/quiz-draft.ts:37
-msgid "Idea"
-msgstr "Idea"
-
-#: src/constants/quiz-draft.ts:37
-msgid "Idee"
-msgstr "Ideas"
-
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/FriendForm/FriendForm.tsx:56
-msgid "Identyfikator wyników znajomego"
-msgstr "A friend's result identifier"
-
-#: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialog.constants.ts:11
-#~ msgid "Ideologia"
-#~ msgstr "Ideology"
-
-#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireCategorySelect/SurveyQuestionnaireCategorySelect.tsx:26
-msgid "Idziemy dalej"
-msgstr "Let's go"
-
-#: src/components/shared/Error404/Error404.tsx:14
-msgid "Ilustracja misia — błąd 404"
-msgstr "Teddy bear illustration — 404 error"
-
-#: src/components/results/ResultsColumns/ResultsColumn/ResultsModule/ModuleDrawing/ModuleInfoDialog/ModuleInfoDialog.tsx:44
-#: src/components/shared/ModuleWrapper/ModuleWrapper.tsx:66
-msgid "Informacje"
-msgstr "Information"
-
-#: src/components/shared/ModuleWrapper/ModuleWrapper.tsx:66
-msgid "Informacje: {name}"
-msgstr "Information: {name}"
-
-#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts:12
-msgid "Inna"
-msgstr "Other"
-
-#: src/constants/quiz-draft.ts:44
-#: src/constants/quiz-draft.ts:44
-msgid "Inne"
-msgstr "Other"
-
-#: src/components/legal/LegalDocument/LegalDocumentRelated/LegalDocumentRelated.tsx:15
-msgid "Inne dokumenty"
-msgstr "Other documents"
-
-#: src/constants/checkpoint.ts:221
-msgctxt "checkpoint-axis-closeness-double"
-msgid "Jak dotąd strona „{leading}” wyprzedza u Ciebie stronę „{other}”."
-msgstr "So far the “{leading}” side is ahead of the “{other}” side for you."
-
-#: src/constants/checkpoint.ts:433
-msgctxt "checkpoint-axis-puzzle-hit"
-msgid "Jak dotąd wygrywa u Ciebie strona „{leading}”."
-msgstr "So far the “{leading}” side is winning for you."
-
-#: src/constants/checkpoint.ts:387
-msgctxt "checkpoint-axis-puzzle-ask"
-msgid "Jak myślisz?"
-msgstr "What do you think?"
-
-#: src/constants/checkpoint.ts:484
-msgctxt "checkpoint-position-puzzle-ask"
-msgid "Jak myślisz?"
-msgstr "What do you think?"
-
-#: src/components/legal/LegalDocument/LegalDocumentRelated/LegalDocumentRelated.constants.ts:11
-msgid "Jak przetwarzamy dane?"
-msgstr "How we process data"
-
-#: src/components/quiz/QuizHowItWorks/QuizHowItWorks.tsx:22
-msgid "Jak to działa"
-msgstr "How it works"
-
-#: src/constants/home.ts:290
-msgid "Jaka filozofia Cię reprezentuje?"
-msgstr "Which philosophy represents you?"
-
-#: src/constants/home.ts:299
-msgid "Jakie miałbyś poglądy tysiące lat temu?"
-msgstr "What would your views have been thousands of years ago?"
-
-#: src/components/quiz/QuizLearnSection/utils/useLearnRowCopy.ts:22
-msgid "Jedna z {identityCount} tożsamości, z opisem i dopasowaniem w procentach."
-msgstr "One of {identityCount} identities, with a description and a match in percent."
-
-#: src/constants/checkpoint.ts:499
-msgctxt "checkpoint-position-puzzle-ask"
-msgid "Jedna z tych postaci jest teraz najbliżej Twoich odpowiedzi. Która?"
-msgstr "One of these characters is closest to your answers right now. Which one?"
-
-#: src/constants/checkpoint.ts:183
-msgctxt "checkpoint-axis-closeness-single"
-msgid "Jedno jest jasne"
-msgstr "One thing is clear"
-
-#: src/constants/quiz-draft.ts:70
-msgid "Jednokrotny wybór"
-msgstr "Single choice"
-
-#: src/constants/checkpoint.ts:529
-msgctxt "checkpoint-position-puzzle-hit"
-msgid "Jest!"
-msgstr "Got it!"
-
-#: src/constants/checkpoint.ts:133
-msgctxt "checkpoint-halfway"
-msgid "Jesteś na półmetku"
-msgstr "You are halfway there"
-
-#: src/constants/checkpoint.ts:375
-msgctxt "checkpoint-stats-against"
-msgid "Jesteś w małej grupie"
-msgstr "You are in a small group"
-
-#: src/constants/checkpoint.ts:345
-msgctxt "checkpoint-stats-for"
-msgid "Jesteś w małej grupie"
-msgstr "You are in a small group"
-
-#: src/constants/home.ts:78
-msgid "Jesteśmy w pełni transparentni, nie ukrywamy jak dopasowujemy użytkowników. <0>Sprawdź jak działa algorytm.</0>"
-msgstr "We are fully transparent and do not hide how we match users. <0>See how the algorithm works.</0>"
-
-#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts:25
-msgid "Jesteśmy za, a nawet przeciw"
-msgstr "We are for, and even against"
-
-#: src/components/quiz/QuizLearnIdentity/QuizLearnIdentity.tsx:41
-msgid "Kawałki w kolorach quizu składają się w awatar tożsamości, a pod nim pojawia się jej nazwa i dopasowanie."
-msgstr "Pieces in the quiz's colours come together into an identity's avatar, and its name and match appear under it."
-
-#: src/constants/home.ts:263
-msgid "Kiedyś to było... no właśnie, jak?"
-msgstr "Those were the days... but what were they like?"
-
-#: src/components/quiz/QuizIdentityGallery/QuizIdentityGallery.tsx:52
-msgid "Kim możesz być"
-msgstr "Who you can be"
-
-#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts:10
-msgid "Kobieta"
-msgstr "Woman"
-
-#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts:24
-msgid "Kolorujemy wykresy"
-msgstr "Colouring the charts"
-
-#: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialog.constants.ts:14
-#~ msgid "Kompas"
-#~ msgstr "Compass"
-
-#: src/components/results/ModuleIllustration/NolanIllustration/NolanIllustration.tsx:32
-msgid "Kompas: kropka pokazuje Twoje miejsce na dwóch osiach, a ćwiartka, w której stoi, je nazywa."
-msgstr "The compass: the dot shows where you stand on two axes, and the quadrant it stands in names it."
-
-#: src/components/survey/SurveyCheckpointNolanPath/utils/useNolanPathDescription.ts:29
-msgid "Kompas: trasa przeszła przez {count} z 4 ćwiartek. Twoja pozycja jest teraz blisko środka."
-msgstr "Compass: the route has passed through {count} of 4 quadrants. Your position is now near the centre."
-
-#: src/components/survey/SurveyCheckpointNolanPath/utils/useNolanPathDescription.ts:28
-msgid "Kompas: trasa przeszła przez {count} z 4 ćwiartek. Twoja pozycja jest teraz w podświetlonej ćwiartce."
-msgstr "Compass: the route has passed through {count} of 4 quadrants. Your position is now in the highlighted quadrant."
-
-#: src/constants/checkpoint.ts:318
-msgctxt "checkpoint-nolan-path-full"
-msgid "Komplet!"
-msgstr "Full set!"
-
-#: src/components/shared/Header/HeaderAccount/HeaderAccountMenu/HeaderAccountMenu.tsx:54
-msgid "Konto"
-msgstr "Account"
-
-#: src/components/account/AccountSetupForm/utils/useSetupTexts.ts:16
-msgid "Konto mogą założyć osoby, które mają ukończone 16 lat."
-msgstr "You need to be 16 or older to create an account."
-
-#: src/constants/auth.ts:40
-msgid "Kontynuuj z Facebookiem"
-msgstr "Continue with Facebook"
-
-#: src/constants/auth.ts:30
-msgid "Kontynuuj z Google"
-msgstr "Continue with Google"
-
-#: src/constants/auth.ts:50
-msgid "Kontynuuj z X"
-msgstr "Continue with X"
-
-#: src/constants/home.ts:296
-msgid "Kraje starożytne"
-msgstr "Ancient states"
-
-#: src/constants/checkpoint.ts:401
-msgctxt "checkpoint-axis-puzzle-ask"
-msgid "Która strona tej osi jest Ci bliższa? Wybierz jedną!"
-msgstr "Which side of this axis is closer to you? Pick one!"
-
-#: src/constants/checkpoint.ts:556
-msgctxt "checkpoint-position-puzzle-miss"
-msgid "Ktoś inny jest Tobie najbliższy. Kto? Teraz nie powiemy!"
-msgstr "Someone else is closest to you. Who? We are not telling yet!"
-
-#: src/components/editor/RichTextField/RichTextToolbar/RichTextToolbar.tsx:39
-msgid "Kursywa"
-msgstr "Italic"
-
-#: src/components/results/ModuleIllustration/NolanIllustration/NolanIllustration.constants.ts:43
-msgid "Lewa dolna ćwiartka"
-msgstr "Bottom left quadrant"
-
-#: src/components/results/ModuleIllustration/NolanIllustration/NolanIllustration.constants.ts:41
-msgid "Lewa górna ćwiartka"
-msgstr "Top left quadrant"
-
-#: src/constants/quiz-draft.ts:51
-#: src/constants/quiz-draft.ts:57
-msgid "Lewa strona"
-msgstr "Left side"
-
-#: src/components/survey/SurveyResultsCalculation/SurveyResultsCalculation.constants.ts:21
-msgid "Liczenie wyników trwa dłużej niż zwykle. Twoje odpowiedzi są zapisane. Spróbuj ponownie za chwilę."
-msgstr "Calculating your results is taking longer than usual. Your answers are saved. Try again in a moment."
-
-#: src/components/survey/SurveyResultsCalculation/SurveyResultsCalculation.tsx:35
-msgid "Liczymy Twoje wyniki"
-msgstr "We are calculating your results"
-
-#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts:19
-msgid "Liczymy, ale się cieszymy"
-msgstr "Counting, but happy about it"
-
-#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts:14
-msgid "Liczymy, nie oceniamy"
-msgstr "Counting, not judging"
-
-#: src/components/editor/RichTextField/RichTextToolbar/RichTextLinkForm/RichTextLinkForm.tsx:19
-#: src/components/editor/RichTextField/RichTextToolbar/RichTextToolbar.tsx:48
-msgid "Link"
-msgstr "Link"
-
-#: src/components/editor/RichTextField/RichTextToolbar/RichTextToolbar.tsx:62
-msgid "Lista"
-msgstr "List"
-
-#: src/root.tsx:66
-#: src/root.tsx:69
-msgid "Logo myPolitics"
-msgstr "myPolitics logo"
-
-#: src/components/account/SignInPanel/SignInPanelError/SignInPanelError.tsx:24
-msgid "Logowanie przerwane"
-msgstr "Sign-in interrupted"
-
-#: src/constants/checkpoint.ts:397
-msgctxt "checkpoint-axis-puzzle-ask"
-msgid "Mała zagadka"
-msgstr "A little puzzle"
-
-#: src/components/account/AccountSetupForm/AccountSetupFormConsents/AccountSetupFormConsents.tsx:39
-msgid "Mam ukończone 16 lat."
-msgstr "I am 16 or older."
-
-#: src/constants/checkpoint.ts:278
-msgctxt "checkpoint-nolan-path-partial"
-msgid "Masz już za sobą {count} ćwiartki kompasu, a quiz jeszcze trwa."
-msgstr "You already have {count} quadrants of the compass behind you, and the quiz is still on."
-
-#: src/constants/checkpoint.ts:234
-msgctxt "checkpoint-new-trait"
-msgid "Masz nową cechę: „{trait}”... to dobrze, niedobrze?"
-msgstr "You have a new trait: “{trait}”... good, bad?"
-
-#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts:11
-msgid "Mężczyzna"
-msgstr "Man"
-
-#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts:21
-msgid "Miasto do 50 tys. mieszkańców"
-msgstr "Town of up to 50,000 residents"
-
-#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts:23
-msgid "Miasto od 200 do 500 tys. mieszkańców"
-msgstr "City of 200,000 to 500,000 residents"
-
-#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts:22
-msgid "Miasto od 50 do 200 tys. mieszkańców"
-msgstr "City of 50,000 to 200,000 residents"
-
-#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts:24
-msgid "Miasto powyżej 500 tys. mieszkańców"
-msgstr "City of over 500,000 residents"
-
-#: src/constants/quiz-draft.ts:42
-msgid "Miejsca"
-msgstr "Places"
-
-#: src/constants/quiz-draft.ts:42
-msgid "Miejsce"
-msgstr "Place"
-
-#: src/constants/home.ts:70
-msgid "Milionom Polek i Polaków pomogliśmy poszerzyć świadomość polityczną poprzez quizy światopoglądowe."
-msgstr "We have helped millions of Poles broaden their political awareness through worldview quizzes."
-
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/FriendForm/FriendForm.tsx:50
-msgid "Mój identyfikator wyników"
-msgstr "My result identifier"
-
-#: src/components/shared/Error404/Error404.tsx:27
-msgid "My tym błędem otwieramy oczy niedowiarkom! Mówimy: to jest nasz błąd, przez nas zrobiony, i to nie jest nasze ostatnie słowo!"
-msgstr "With this error we open the eyes of the doubters! We say: this is our error, made by us, and it is not our last word!"
-
-#: src/components/shared/Footer/FooterLeft/FooterLeft.tsx:18
-#: src/constants/home.ts:225
-msgid "myPolitics"
-msgstr "myPolitics"
-
-#: src/constants/checkpoint.ts:177
-msgctxt "checkpoint-axis-closeness-single"
-msgid "Na skali „{orientation}” wypadasz wysoko."
-msgstr "On the “{orientation}” scale you score high."
-
-#: src/components/quiz/QuizHowItWorks/QuizHowItWorks.tsx:28
-msgid "Na tezy, w swoim tempie."
-msgstr "To statements, at your own pace."
-
-#: src/constants/checkpoint.ts:423
-msgctxt "checkpoint-axis-puzzle-hit"
-msgid "Na tym etapie quizu bliżej Ci do strony „{leading}”."
-msgstr "At this stage of the quiz you are closer to the “{leading}” side."
-
-#: src/constants/checkpoint.ts:466
-msgctxt "checkpoint-axis-puzzle-miss"
-msgid "Na tym etapie quizu bliżej Ci jednak do strony „{leading}”."
-msgstr "At this stage of the quiz you are in fact closer to the “{leading}” side."
-
-#: src/constants/checkpoint.ts:533
-msgctxt "checkpoint-position-puzzle-hit"
-msgid "Na tym etapie quizu najbliżej Ciebie jest {position}."
-msgstr "At this stage of the quiz the closest to you is {position}."
-
-#: src/constants/page-heads.ts:14
-msgid "Najbardziej zaawansowany test poglądów politycznych. Poznaj swoją tożsamość, najbliższą ideologię i partię, a wynik porównaj ze znajomymi."
-msgstr "The most advanced test of political views. Discover your identity, your closest ideology and party, and compare the result with friends."
-
-#: src/components/results/ModuleIllustration/ArchetypeIllustration/ArchetypeIllustration.tsx:22
-msgid "Najbliższa orientacja prowadzi, pozostałe są uszeregowane pod nią."
-msgstr "The closest orientation leads; the others are ranked below it."
-
-#: src/constants/home.ts:272
-msgid "Najdłuższy quiz na myPolitics!"
-msgstr "The longest quiz on myPolitics!"
-
-#: src/components/shared/AuthDialogProvider/AuthDialog/AuthDialog.tsx:48
-msgid "Najpierw zaloguj się"
-msgstr "Sign in first"
-
-#: src/components/legal/LegalSummary/LegalSummary.tsx:44
-msgid "Najważniejsze punkty"
-msgstr "Key points"
-
-#: src/components/legal/LegalSummary/LegalSummary.tsx:33
-msgid "Najważniejsze w skrócie"
-msgstr "Key points in brief"
-
-#: src/constants/checkpoint.ts:361
-msgctxt "checkpoint-stats-against"
-msgid "Należysz do {percent}% osób, które nie zgadzają się z tezą „{thesis}”."
-msgstr "You are among the {percent}% of people who disagree with the thesis “{thesis}”."
-
-#: src/constants/checkpoint.ts:331
-msgctxt "checkpoint-stats-for"
-msgid "Należysz do {percent}% osób, które popierają tezę „{thesis}”."
-msgstr "You are among the {percent}% of people who support the thesis “{thesis}”."
-
-#: src/components/quiz/QuizIdentityGallery/QuizIdentityGalleryButtons/QuizIdentityGalleryButtons.tsx:46
-msgid "Następne tożsamości"
-msgstr "Next identities"
-
-#: src/components/shared/Header/HeaderNav/HeaderNav.tsx:21
-msgid "Nawigacja główna"
-msgstr "Main navigation"
-
-#: src/components/shared/Footer/FooterLegal/FooterLegal.tsx:12
-msgid "Nawigacja w stopce"
-msgstr "Footer navigation"
-
-#: src/components/account/AccountSetupForm/AccountSetupForm.tsx:71
-msgid "Nazwa"
-msgstr "Name"
-
-#: src/components/account/AccountSetupForm/utils/useSetupTexts.ts:15
-msgid "Nazwa musi mieć co najmniej 2 znaki."
-msgstr "The name needs at least 2 characters."
-
-#: src/components/editor/OrientationPool/OrientationPool.tsx:74
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/OrientationList/OrientationList.tsx:38
-#: src/components/shared/OrientationPicker/OrientationPicker.tsx:105
-msgid "Nic nie pasuje do wyszukiwania."
-msgstr "Nothing matches the search."
-
-#. A word underlined in a quiz statement wherever it stands as a whole word. Translate it as the negation of the language.
-#: src/components/survey/SurveyQuestion/SurveyQuestionStatement/SurveyQuestionStatement.constants.ts:5
-msgctxt "survey question: emphasised phrase"
-msgid "nie"
-msgstr "not"
-
-#: src/components/home/QuizSection/QuizSectionList/QuizSectionList.tsx:24
-msgid "Nie ma jeszcze quizów tego rodzaju."
-msgstr "There are no quizzes of this kind yet."
-
-#: src/constants/checkpoint.ts:562
-msgctxt "checkpoint-position-puzzle-miss"
-msgid "Nie tym razem"
-msgstr "Not this time"
-
-#: src/components/editor/ImageDrop/ImageDropMessage/ImageDropMessage.tsx:25
-msgid "Nie udało się odczytać obrazu."
-msgstr "The image could not be read."
-
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/FriendForm/FriendFormIdentifier/FriendFormIdentifier.constants.ts:11
-msgid "Nie udało się skopiować. Zaznacz identyfikator i skopiuj go ręcznie."
-msgstr "Copying failed. Select the identifier and copy it by hand."
-
-#: src/components/quiz/QuizLanding/QuizLandingLoadError/QuizLandingLoadError.tsx:19
-#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireLoadError/SurveyQuestionnaireLoadError.tsx:16
-msgid "Nie udało się wczytać quizu"
-msgstr "The quiz could not be loaded"
-
-#: src/components/results/ResultsScreen/ResultsScreenNotice/ResultsScreenNotice.constants.ts:23
-msgid "Nie udało się wczytać wyniku"
-msgstr "The result could not be loaded"
-
-#: src/components/shared/Header/HeaderAccount/HeaderAccountMenu/HeaderAccountMenu.tsx:93
-#: src/components/shared/Header/HeaderAccount/HeaderAccountPhone/HeaderAccountPhone.tsx:52
-msgid "Nie udało się wylogować. Spróbuj jeszcze raz."
-msgstr "Signing out did not work. Please try again."
-
-#: src/components/survey/SurveyResultsCalculation/SurveyResultsCalculation.constants.ts:25
-msgid "Nie udało się wysłać linku na Twój e-mail. Twoje wyniki są gotowe. Zapisz adres strony z wynikami, żeby móc do nich wrócić."
-msgstr "We could not send the link to your e-mail. Your results are ready. Save the address of the results page to be able to come back to them."
-
-#: src/components/account/SignInPanel/SignInPanelError/SignInPanelError.tsx:28
-msgid "Nie udało się zalogować przez {inflectedName}. Spróbuj za chwilę albo wybierz inny sposób."
-msgstr "Signing in with {inflectedName} did not work. Try again in a moment or choose another way."
-
-#: src/components/account/SignInPanel/SignInPanelError/SignInPanelError.tsx:17
-msgid "Nie udało się zalogować. Spróbuj jeszcze raz."
-msgstr "Signing in did not work. Please try again."
-
-#: src/components/account/AccountSetupForm/AccountSetupForm.tsx:111
-msgid "Nie udało się zapisać konta. Spróbuj jeszcze raz."
-msgstr "Your account could not be saved. Please try again."
-
-#: src/components/survey/SurveyResultsCalculation/SurveyResultsCalculation.constants.ts:17
-msgid "Nie udało się zapisać Twoich odpowiedzi. Sprawdź połączenie i spróbuj ponownie."
-msgstr "Your answers could not be saved. Check your connection and try again."
-
-#: src/constants/quiz-draft.ts:84
-msgid "Nie zgadzam się"
-msgstr "Disagree"
-
-#: src/components/results/ResultsScreen/ResultsScreenNotice/ResultsScreenNotice.constants.ts:14
-msgid "Nie znaleźliśmy takiego wyniku"
-msgstr "We could not find this result"
-
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/FriendForm/FriendFormNotice/FriendFormNotice.constants.ts:13
-msgid "Nie znaleźliśmy takiego wyniku."
-msgstr "We could not find this result."
-
-#: src/constants/checkpoint.ts:462
-msgctxt "checkpoint-axis-puzzle-miss"
-msgid "Niespodzianka"
-msgstr "Surprise"
-
-#: src/constants/checkpoint.ts:338
-msgctxt "checkpoint-stats-for"
-msgid "Niewielu Was"
-msgstr "There are few of you"
-
-#: src/constants/comparison.ts:17
-msgid "Niezgodność"
-msgstr "Disagreement"
-
-#: src/constants/checkpoint.ts:274
-msgctxt "checkpoint-nolan-path-partial"
-msgid "Niezła wędrówka"
-msgstr "Quite a journey"
-
-#: src/constants/home.ts:73
-msgid "Nikt nas nie finansuje"
-msgstr "Nobody funds us"
-
-#: src/constants/checkpoint.ts:472
-msgctxt "checkpoint-axis-puzzle-miss"
-msgid "No proszę"
-msgstr "Well, look at that"
-
-#: src/components/editor/OrientationPool/OrientationPool.tsx:52
-msgid "Nowa"
-msgstr "New"
-
-#: src/components/editor/OrientationPool/OrientationPool.tsx:52
-msgid "Nowa orientacja"
-msgstr "New orientation"
-
-#: src/constants/checkpoint.ts:250
+#. placeholder {0}: error.width
+#. placeholder {1}: error.height
+#: src/components/editor/ImageDrop/ImageDropMessage/ImageDropMessage.tsx
+msgid "Ten obraz ma {0} × {1} px."
+msgstr "This image is {0} × {1} px."
+
+#: src/constants/checkpoint.ts
 msgctxt "checkpoint-new-trait"
 msgid "Nowość w kolekcji"
 msgstr "New in the collection"
 
-#: src/components/shared/Footer/FooterLegal/FooterLegal.constants.ts:8
-msgid "O nas"
-msgstr "About"
-
-#: src/components/legal/LegalDocument/LegalDocumentHeader/LegalDocumentHeader.tsx:29
-msgid "Obowiązuje od"
-msgstr "In force from"
-
-#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts:28
-msgid "Obradujemy przy okrągłym stole"
-msgstr "Deliberating at the round table"
-
-#: src/components/quiz/QuizHowItWorks/QuizHowItWorks.tsx:33
-msgid "Od razu, bez rejestracji."
-msgstr "Right away, without signing up."
-
-#: src/components/quiz/QuizHowItWorks/QuizHowItWorks.tsx:27
-msgid "Odpowiadasz"
-msgstr "You answer"
-
-#: src/components/quiz/QuizLearnMap/QuizLearnMap.tsx:39
-msgid "Odpowiedzi przesuwają kropkę po mapie poglądów, aż stanie blisko środka mapy."
-msgstr "Answers move the dot across the map of views until it settles near the middle of the map."
-
-#: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts:52
-msgid "Odwiedź nasz kanał na YouTube"
-msgstr "Visit our YouTube channel"
-
-#: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts:16
-msgid "Odwiedź nasz profil na Facebooku"
-msgstr "Visit our Facebook profile"
-
-#: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts:46
-msgid "Odwiedź nasz profil na GitHub"
-msgstr "Visit our GitHub profile"
-
-#: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts:28
-msgid "Odwiedź nasz profil na Instagramie"
-msgstr "Visit our Instagram profile"
-
-#: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts:34
-msgid "Odwiedź nasz profil na LinkedIn"
-msgstr "Visit our LinkedIn profile"
-
-#: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts:40
-msgid "Odwiedź nasz profil na Telegramie"
-msgstr "Visit our Telegram profile"
-
-#: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts:22
-msgid "Odwiedź nasz profil na X"
-msgstr "Visit our X profile"
-
-#: src/components/quiz/QuizLandingBand/utils/useQuizFacts.ts:41
-msgid "ok. {time} min"
-msgstr "about {time} min"
-
-#: src/components/account/SignInPanel/SignInPanelError/SignInPanelError.tsx:25
-msgid "Okno {inflectedName} zostało zamknięte przed końcem logowania. Spróbuj jeszcze raz."
-msgstr "The {inflectedName} window was closed before signing in finished. Please try again."
-
-#: src/constants/quiz-draft.ts:33
-msgid "Organizacja"
-msgstr "Organisation"
-
-#: src/constants/quiz-draft.ts:34
-msgid "Organizacje"
-msgstr "Organisations"
-
-#: src/components/shared/OrientationSlot/OrientationSlotAdd/OrientationSlotAdd.tsx:40
-msgid "Orientacja"
-msgstr "Orientation"
-
-#: src/constants/home.ts:305
-msgid "Orientacja seksualna"
-msgstr "Sexual orientation"
-
-#: src/components/editor/OrientationPool/OrientationPool.tsx:32
-#: src/components/editor/OrientationPool/OrientationPool.tsx:37
-msgid "Orientacje"
-msgstr "Orientations"
-
-#: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialog.constants.ts:15
-#~ msgid "Osoba"
-#~ msgstr "Person"
-
-#: src/components/legal/LegalDocument/LegalDocumentHeader/LegalDocumentHeader.tsx:34
-msgid "Ostatnia zmiana treści"
-msgstr "Last change of the text"
-
-#: src/components/shared/Header/Header.tsx:51
-msgid "Otwórz menu nawigacji"
-msgstr "Open navigation menu"
-
-#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts:16
-msgid "Panowie, liczymy głosy"
-msgstr "Gentlemen, we are counting the votes"
-
-#: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialog.constants.ts:12
-#~ msgid "Partia"
-#~ msgstr "Party"
-
-#: src/components/results/ModuleIllustration/DoubleAxisIllustration/DoubleAxisIllustration.tsx:31
-msgid "Pasek dzieli się między dwa bieguny osi: im bliżej Ci do jednego, tym większa jego część."
-msgstr "The bar splits between the two poles of the axis: the closer you are to one, the larger its part."
-
-#: src/components/results/ModuleIllustration/SingleAxisIllustration/SingleAxisIllustration.tsx:20
-msgid "Pasek wypełnia się do Twojego wyniku na osi."
-msgstr "The bar fills up to your score on the axis."
-
-#: src/components/survey/SurveyResultsCalculation/SurveyResultsCalculationActions/SurveyResultsCalculationActions.tsx:39
-msgid "Pełne wyniki"
-msgstr "Full results"
-
-#: src/components/results/Archetype/ArchetypeFoot/ArchetypeFoot.tsx:38
-msgid "Pełny opis"
-msgstr "Full description"
-
-#: src/components/quiz/QuizLearnSection/utils/useLearnRowCopy.ts:27
-msgid "Pełny ranking, od najbliższego do najdalszego, w procentach."
-msgstr "The full ranking, from the closest to the farthest, in percent."
-
-#: src/pages/login.tsx:31
-msgid "Pierwsze logowanie zakłada konto, w którym tworzysz quizy. Quizy rozwiążesz bez logowania."
-msgstr "Signing in for the first time creates the account you make quizzes in. You can take quizzes without signing in."
-
-#: src/constants/quiz-draft.ts:61
-msgid "Pionowa w kompasie"
-msgstr "Vertical in the compass"
-
-#: src/constants/home.ts:74
-msgid "Platformę tworzą wolontariusze ze wsparciem ekspertów. Nie przyjęliśmy ani złotówki ze środków publicznych ani zagranicznych."
-msgstr "The platform is built by volunteers with the support of experts. We have not accepted a single zloty of public or foreign funds."
-
-#: src/components/survey/SurveyDemographics/SurveyDemographics.constants.ts:7
-msgid "Płeć"
-msgstr "Gender"
-
-#: src/constants/checkpoint.ts:411
-msgctxt "checkpoint-axis-puzzle-ask"
-msgid "Po której stronie wypadasz na tym etapie quizu? Zgadnij!"
-msgstr "Which side do you land on at this stage of the quiz? Guess!"
-
-#: src/components/survey/SurveyResultsCalculation/SurveyResultsCalculationActions/SurveyResultsCalculationActions.tsx:31
-msgid "Pobierz"
-msgstr "Download"
-
-#: src/constants/checkpoint.ts:368
-msgctxt "checkpoint-stats-against"
-msgid "Pod prąd"
-msgstr "Against the current"
-
-#: src/components/quiz/FeaturedQuizBanner/FeaturedQuizBanner.tsx:33
-msgid "Podgląd wyników quizu myPolitics"
-msgstr "Preview of the myPolitics quiz results"
-
-#: src/components/quiz/QuizSimilarQuizzes/QuizSimilarQuizzes.tsx:53
-msgid "Podobne quizy"
-msgstr "Similar quizzes"
-
-#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts:28
-msgid "Podstawowe"
-msgstr "Primary"
-
-#: src/components/editor/RichTextField/RichTextToolbar/RichTextToolbar.tsx:30
-msgid "Pogrubienie"
-msgstr "Bold"
-
-#: src/components/quiz/QuizExampleResults/QuizExamplePoster/QuizExamplePosterFold/QuizExamplePosterFold.tsx:25
-msgid "Pokaż cały wynik"
-msgstr "Show the whole result"
-
-#: src/components/results/MultiAxisChart/GroupListItem/GroupListItem.tsx:51
-msgid "Pokaż grupę"
-msgstr "Show group"
-
-#: src/components/results/MultiAxisChart/GroupListItem/GroupListItem.tsx:51
-msgid "Pokaż grupę: {name}"
-msgstr "Show group: {name}"
-
-#: src/components/results/HorizontalBarChart/HorizontalBarChartCategories/HorizontalBarChartCategoryList/HorizontalBarChartCategoryList.tsx:33
-msgid "Pokaż kategorię"
-msgstr "Show category"
-
-#: src/components/results/HorizontalBarChart/HorizontalBarChartCategories/HorizontalBarChartCategoryList/HorizontalBarChartCategoryList.tsx:33
-msgid "Pokaż kategorię: {name}"
-msgstr "Show category: {name}"
-
-#: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialogBody/OrientationDetailsDialogBody.tsx:39
-msgid "Pokaż krótki opis"
-msgstr "Show the short description"
-
-#: src/components/quiz/QuizExampleResults/QuizExamplePoster/QuizExamplePosterFold/QuizExamplePosterFold.tsx:25
-#: src/components/results/HorizontalBarChart/HorizontalBarChartFlatList/HorizontalBarChartFlatList.tsx:33
-msgid "Pokaż mniej"
-msgstr "Show less"
-
-#: src/components/results/NolanChart/OpenControl/OpenControl.tsx:27
-msgid "Pokaż osie"
-msgstr "Show axes"
-
-#: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialogBody/OrientationDetailsDialogBody.tsx:39
-msgid "Pokaż pełny opis"
-msgstr "Show the full description"
-
-#: src/components/results/HorizontalBarChart/HorizontalBarChartFlatList/HorizontalBarChartFlatList.tsx:33
-msgid "Pokaż wszystkie"
-msgstr "Show all"
-
-#: src/components/account/SignInPanel/SignInPanel.tsx:118
-#: src/components/legal/LegalDocument/LegalDocumentRelated/LegalDocumentRelated.constants.ts:10
-#: src/components/legal/LegalDocument/LegalDocumentRelated/LegalDocumentRelatedLink/LegalDocumentRelatedLink.test.tsx:18
-msgid "Polityka prywatności"
-msgstr "Privacy policy"
-
-#: src/components/survey/SurveyEmailCapture/SurveyEmailCaptureConsent/SurveyEmailCaptureConsent.tsx:41
-msgid "Polityka prywatności."
-msgstr "Privacy policy."
-
-#: src/constants/checkpoint.ts:144
-msgctxt "checkpoint-halfway"
-msgid "Połowa za Tobą"
-msgstr "Half of it is behind you"
-
-#: src/constants/home.ts:260
-msgid "Polskie Lata 90."
-msgstr "Poland in the 1990s"
-
-#: src/components/survey/SurveyEmailCapture/SurveyEmailCapture.tsx:65
-#: src/components/survey/SurveyPhaseActions/SurveyPhaseActions.tsx:48
-#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireQuestions/SurveyQuestionnaireAnswers/SurveyQuestionnaireAnswers.tsx:53
-msgid "Pomiń"
-msgstr "Skip"
-
-#: src/components/survey/SurveyControls/SurveyControls.tsx:38
-msgid "Poprzednie pytanie"
-msgstr "Previous question"
-
-#: src/components/quiz/QuizIdentityGallery/QuizIdentityGalleryButtons/QuizIdentityGalleryButtons.tsx:32
-msgid "Poprzednie tożsamości"
-msgstr "Previous identities"
-
-#: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialogActions/OrientationDetailsDialogActions.tsx:31
-msgid "Porównaj"
-msgstr "Compare"
-
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ResultsComparison.tsx:7
-#~ msgid "Porównanie będzie dostępne wkrótce."
-#~ msgstr "Comparison is coming soon."
-
-#: src/components/shared/UniversalAxis/UniversalAxis.tsx:180
-msgid "porównanie z {name}"
-msgstr "compared with {name}"
-
-#: src/components/shared/UniversalAxis/UniversalAxis.tsx:182
-msgid "porównanie z {name}: {value}%"
-msgstr "compared with {name}: {value}%"
-
-#: src/components/quiz/QuizLearnSection/utils/useLearnRowCopy.ts:31
-msgid "Porównasz się ze znajomymi."
-msgstr "You will compare yourself with friends."
-
-#: src/components/quiz/QuizHowItWorks/QuizHowItWorks.tsx:37
-msgid "Porównujesz się"
-msgstr "You compare yourself"
-
-#: src/constants/quiz-draft.ts:41
-msgid "Postać"
-msgstr "Character"
-
-#: src/constants/checkpoint.ts:543
-msgctxt "checkpoint-position-puzzle-hit"
-msgid "Postać najbliższa Twoim odpowiedziom to jak dotąd {position}."
-msgstr "So far the character closest to your answers is {position}."
-
-#: src/constants/quiz-draft.ts:41
-msgid "Postacie"
-msgstr "Characters"
-
-#: src/components/survey/SurveySaturatedProgressBar/SurveySaturatedProgressBar.tsx:29
-msgid "Postęp quizu"
-msgstr "Quiz progress"
-
-#: src/components/survey/SurveyDemographics/SurveyDemographicsInfo/SurveyDemographicsInfo.tsx:9
-msgid "Powyższe dane w przyszłości pozwolą Ci porównać się z innymi!"
-msgstr "This will let you compare yourself with others in the future!"
-
-#: src/constants/quiz-draft.ts:55
-msgid "Pozioma w kompasie"
-msgstr "Horizontal in the compass"
-
-#: src/constants/home.ts:308
-msgid "Poznaj co wpływa na Twoją orientację"
-msgstr "Learn what shapes your orientation"
-
-#: src/components/quiz/QuizLearnSection/utils/useLearnRowCopy.ts:21
-msgid "Poznasz tożsamość, która najlepiej Cię opisuje."
-msgstr "You will meet the identity that describes you best."
-
-#: src/components/survey/SurveyControls/SurveyControlsPill/SurveyControlsCount/SurveyControlsCount.tsx:32
-msgid "Pozostałe pytania w kategorii: {count}"
-msgstr "Questions left in the category: {count}"
-
-#: src/components/results/ModuleIllustration/NolanIllustration/NolanIllustration.constants.ts:44
-msgid "Prawa dolna ćwiartka"
-msgstr "Bottom right quadrant"
-
-#: src/components/results/ModuleIllustration/NolanIllustration/NolanIllustration.constants.ts:42
-msgid "Prawa górna ćwiartka"
-msgstr "Top right quadrant"
-
-#: src/constants/quiz-draft.ts:51
-#: src/constants/quiz-draft.ts:57
-msgid "Prawa strona"
-msgstr "Right side"
-
-#: src/components/account/AccountSetupForm/AccountSetupForm.tsx:59
-#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireSession.constants.ts:38
-msgid "Prawie gotowe"
-msgstr "Almost ready"
-
-#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireSession.constants.ts:37
-msgid "Prawie koniec!"
-msgstr "Almost done!"
-
-#: src/constants/home.ts:278
-msgid "Preferencje muzyczne"
-msgstr "Music preferences"
-
-#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts:13
-msgid "Prostujemy osie"
-msgstr "Straightening the axes"
-
-#: src/constants/checkpoint.ts:240
-msgctxt "checkpoint-new-trait"
-msgid "Proszę, proszę"
-msgstr "Well, well"
-
-#: src/components/shared/Footer/FooterLegal/FooterLegal.constants.ts:7
-msgid "Prywatność"
-msgstr "Privacy"
-
-#: src/components/survey/SurveyCheckpointStats/utils/useStatsSliceNames.ts:11
-msgid "Przeciw"
-msgstr "Against"
-
-#: src/components/legal/LegalSummary/LegalSummary.tsx:39
-msgid "Przejdź do pełnego dokumentu"
-msgstr "Skip to the full document"
-
-#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts:18
-msgid "Przeliczamy jeszcze raz"
-msgstr "Counting once more"
-
-#: src/components/results/ModuleIllustration/DoubleAxisIllustration/DoubleAxisIllustration.tsx:50
-msgid "Przesuń wynik między biegunami"
-msgstr "Move the score between the poles"
-
-#: src/components/quiz/QuizExampleResults/QuizExampleChips/QuizExampleChip/QuizExampleChip.tsx:34
-msgid "Przykład {number}"
-msgstr "Example {number}"
-
-#: src/components/quiz/QuizExampleResults/QuizExampleChips/QuizExampleChips.tsx:25
-msgid "Przykładowe wyniki"
-msgstr "Example results"
-
-#: src/components/quiz/QuizExampleResults/QuizExampleResults.tsx:61
-msgid "Przykładowy wynik {number} z {count}"
-msgstr "Example result {number} of {count}"
-
-#: src/constants/checkpoint.ts:552
-msgctxt "checkpoint-position-puzzle-miss"
-msgid "Pudło!"
-msgstr "Missed!"
-
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonQuestions/QuestionList/QuestionList.tsx:31
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonViews.constants.ts:16
-msgid "Pytania"
-msgstr "Questions"
-
-#: src/constants/quiz-draft.ts:265
-msgid "Pytanie ma bardzo dużo odpowiedzi"
-msgstr "The question has very many answers"
-
-#: src/constants/quiz-draft.ts:268
-msgid "Quiz ma bardzo dużo kategorii"
-msgstr "The quiz has very many categories"
-
-#: src/constants/quiz-draft.ts:269
-msgid "Quiz ma bardzo dużo modułów wyników"
-msgstr "The quiz has very many result modules"
-
-#: src/constants/quiz-draft.ts:266
-msgid "Quiz ma bardzo dużo orientacji"
-msgstr "The quiz has very many orientations"
-
-#: src/constants/quiz-draft.ts:267
-msgid "Quiz ma bardzo dużo osi"
-msgstr "The quiz has very many axes"
-
-#: src/constants/quiz-draft.ts:264
-msgid "Quiz ma bardzo dużo pytań"
-msgstr "The quiz has very many questions"
-
-#: src/constants/page-heads.ts:25
-msgid "Quiz myPolitics"
-msgstr "myPolitics quiz"
-
-#: src/constants/page-heads.ts:17
-msgid "Quiz prezydencki 2025"
-msgstr "Presidential quiz 2025"
-
-#: src/constants/auth.ts:68
-msgid "Quiz zapiszemy na Twoim koncie. Pierwsze logowanie je zakłada."
-msgstr "We will save the quiz in your account. Signing in for the first time creates it."
-
-#: src/components/shared/Header/HeaderNav/HeaderNav.constants.ts:30
-msgid "Quizy"
-msgstr "Quizzes"
-
-#: src/components/results/Archetype/ArchetypeFoot/ArchetypeFoot.tsx:47
-msgid "Ranking"
-msgstr "Ranking"
-
-#: src/components/results/ModuleIllustration/HorizontalBarIllustration/HorizontalBarIllustration.tsx:15
-msgid "Ranking: paski od najbliższej do najdalszej orientacji."
-msgstr "A ranking: bars from the closest orientation to the farthest."
-
-#: src/components/account/SignInPanel/SignInPanel.tsx:109
-#: src/components/shared/Footer/FooterLegal/FooterLegal.constants.ts:6
-msgid "Regulamin"
-msgstr "Terms"
-
-#: src/components/legal/LegalDocument/LegalDocumentRelated/LegalDocumentRelated.constants.ts:9
-msgid "Regulamin serwisu"
-msgstr "Terms of service"
-
-#: src/components/results/DoubleAxisChart/utils/useDoubleAxisTitle.ts:41
-msgid "Remis"
-msgstr "Tie"
-
-#: src/components/survey/SurveyControls/SurveyControlsResetModal/SurveyControlsResetModal.tsx:60
-msgid "Resetuj quiz"
-msgstr "Reset quiz"
-
-#: src/constants/checkpoint.ts:145
-msgctxt "checkpoint-halfway"
-msgid "Reszta pytań zajmie ok. {minutes} min."
-msgstr "The rest of the questions will take about {minutes} min."
-
-#: src/components/home/QuizSection/QuizSectionTabs/QuizSectionTabs.tsx:23
-msgid "Rodzaje quizów"
-msgstr "Kinds of quizzes"
-
-#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts:22
-msgid "Rozdajemy 100 milionów"
-msgstr "Handing out 100 million"
-
-#: src/components/survey/SurveyControls/SurveyControlsResetModal/SurveyControlsResetModal.tsx:38
-msgid "Rozpocząć od nowa?"
-msgstr "Start over?"
-
-#: src/components/quiz/QuizCard/QuizCardHeader/QuizCardPlayButton/QuizCardPlayButton.tsx:46
-msgid "Rozpocznij"
-msgstr "Start"
-
-#: src/components/quiz/QuizCard/QuizCardHeader/QuizCardPlayButton/QuizCardPlayButton.tsx:35
-msgid "Rozpocznij quiz"
-msgstr "Start the quiz"
-
-#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts:17
-msgid "Rozpoczynamy trzecie czytanie"
-msgstr "Starting the third reading"
-
-#: src/components/quiz/QuizStartLink/QuizStartLink.tsx:30
-msgid "Rozwiąż quiz"
-msgstr "Take the quiz"
-
-#: src/constants/page-heads.ts:26
-msgid "Rozwiąż quiz myPolitics: odpowiedz na pytania, zobacz swój wynik od razu, bez rejestracji, i porównaj się ze znajomymi."
-msgstr "Take a myPolitics quiz: answer the questions, see your result right away without signing up, and compare yourself with friends."
-
-#: src/components/quiz/QuizCard/QuizCardHeader/QuizCardToggle/QuizCardToggle.tsx:29
-msgid "Rozwiń"
-msgstr "Expand"
-
-#: src/constants/checkpoint.ts:357
-msgctxt "checkpoint-stats-against"
-msgid "Rzadki okaz"
-msgstr "A rare specimen"
-
-#: src/constants/checkpoint.ts:330
-msgctxt "checkpoint-stats-for"
-msgid "Rzadki okaz"
-msgstr "A rare specimen"
-
-#: src/constants/checkpoint.ts:187
-msgctxt "checkpoint-axis-closeness-single"
-msgid "Skala „{orientation}”: jak dotąd wysoki wynik."
-msgstr "The “{orientation}” scale: a high score so far."
-
-#: src/components/survey/SurveyCheckpointAxisCloseness/utils/useAxisClosenessDescription.ts:22
-msgid "Skala „{orientation}”: wysoki wynik"
-msgstr "The “{orientation}” scale: a high score"
-
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/FriendForm/FriendFormIdentifier/FriendFormIdentifier.constants.ts:10
-msgid "Skopiowano identyfikator."
-msgstr "Identifier copied."
-
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/FriendForm/FriendFormIdentifier/FriendFormIdentifier.tsx:33
-msgid "Skopiuj identyfikator"
-msgstr "Copy the identifier"
-
-#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts:29
-msgid "Słuchamy wywiadów w telewizji"
-msgstr "Listening to interviews on TV"
-
-#: src/components/shared/Header/HeaderNav/HeaderNav.constants.ts:22
-msgid "Sondaże"
-msgstr "Polls"
-
-#: src/components/legal/LegalDocument/LegalDocumentToc/LegalDocumentToc.tsx:25
-#: src/components/legal/LegalDocument/LegalDocumentToc/LegalDocumentToc.tsx:35
-#: src/components/legal/LegalDocument/LegalDocumentToc/LegalDocumentToc.tsx:47
-msgid "Spis treści"
-msgstr "Contents"
-
-#: src/components/home/QuizSection/QuizSectionTabs/QuizSectionTabs.constants.ts:15
-msgid "Społecznościowe"
-msgstr "Community"
-
-#: src/components/quiz/QuizLanding/QuizLandingLoadError/QuizLandingLoadError.tsx:22
-#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireLoadError/SurveyQuestionnaireLoadError.tsx:19
-msgid "Sprawdź połączenie z internetem i spróbuj ponownie."
-msgstr "Check your internet connection and try again."
-
-#: src/components/survey/SurveyQuestion/SurveyQuestionExplanation/SurveyQuestionExplanation.constants.ts:13
-msgid "Sprawdź wyjaśnienie"
-msgstr "Check the explanation"
-
-#: src/components/results/ResultsScreen/ResultsScreenNotice/ResultsScreenNotice.constants.ts:15
-msgid "Sprawdź, czy adres jest pełny."
-msgstr "Check that the address is complete."
-
-#: src/components/quiz/QuizClosingBand/QuizClosingBand.tsx:31
-msgid "Sprawdź, gdzie jesteś"
-msgstr "See where you stand"
-
-#: src/constants/page-heads.ts:18
-msgid "Sprawdź, który kandydat w wyborach prezydenckich 2025 ma poglądy najbliższe Twoim, i porównaj z nimi swoje odpowiedzi."
-msgstr "See which candidate in the 2025 presidential election holds the views closest to yours, and compare your answers with theirs."
-
-#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts:20
-msgid "Sprawdzamy czy przekraczasz próg"
-msgstr "Checking whether you pass the threshold"
-
-#: src/constants/checkpoint.ts:407
-msgctxt "checkpoint-axis-puzzle-ask"
-msgid "Sprawdźmy intuicję"
-msgstr "Time to test your intuition"
-
-#: src/components/quiz/QuizLanding/QuizLandingLoadError/QuizLandingLoadError.tsx:31
-#: src/components/results/ResultsScreen/ResultsScreenNotice/ResultsScreenNotice.tsx:33
-#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireLoadError/SurveyQuestionnaireLoadError.tsx:28
-#: src/components/survey/SurveyResultsCalculation/SurveyResultsCalculation.constants.ts:8
-msgid "Spróbuj ponownie"
-msgstr "Try again"
-
-#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts:30
-msgid "Średnie"
-msgstr "Secondary"
-
-#: src/components/shared/ModuleWrapper/ModuleWrapper.tsx:65
-msgid "Statystyki"
-msgstr "Statistics"
-
-#: src/components/shared/ModuleWrapper/ModuleWrapper.tsx:65
-msgid "Statystyki: {name}"
-msgstr "Statistics: {name}"
-
-#: src/components/shared/Error404/Error404.tsx:39
-#: src/components/shared/Header/Header.tsx:30
-msgid "Strona główna"
-msgstr "Home page"
-
-#: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialogBody/OrientationDetailsDialogBody.tsx:43
-#~ msgid "Strona internetowa"
-#~ msgstr "Website"
-
-#: src/components/home/QuizSection/QuizSectionActions/QuizSectionActions.tsx:39
-msgid "Stwórz własny"
-msgstr "Create your own"
-
-#: src/constants/quiz-draft.ts:40
-msgid "Styl"
-msgstr "Style"
-
-#: src/constants/quiz-draft.ts:40
-msgid "Style"
-msgstr "Styles"
-
-#: src/constants/checkpoint.ts:217
-msgctxt "checkpoint-axis-closeness-double"
-msgid "Szala się przechyla"
-msgstr "The scales are tipping"
-
-#. placeholder {0}: details.name
-#: src/components/shared/UniversalAxis/UniversalAxisDetails/UniversalAxisDetailsMark/UniversalAxisDetailsMark.tsx:31
-msgid "Szczegóły: {0}"
-msgstr "Details: {0}"
-
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonQuestions/ComparisonQuestions.tsx:43
-msgid "Szukaj"
-msgstr "Search"
-
-#: src/components/editor/OrientationPool/OrientationPool.tsx:58
-#: src/components/shared/OrientationPicker/OrientationPicker.tsx:68
-msgid "Szukaj orientacji"
-msgstr "Search orientations"
-
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/OrientationList/OrientationList.tsx:30
-msgid "Szukaj po nazwie"
-msgstr "Search by name"
-
-#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts:15
-msgid "Szukamy Twojej ćwiartki"
-msgstr "Looking for your quadrant"
-
-#: src/components/quiz/QuizExampleResults/QuizExampleResults.tsx:46
-msgid "Tak może wyglądać Twój wynik"
-msgstr "This is what your result can look like"
-
-#: src/components/account/AccountSetupForm/AccountSetupForm.tsx:60
-msgid "Tak podpiszemy Twoje quizy. Nazwę zmienisz później w ustawieniach konta."
-msgstr "This is how we will sign your quizzes. You can change the name later in your account settings."
-
-#: src/constants/checkpoint.ts:443
-msgctxt "checkpoint-axis-puzzle-hit"
-msgid "Tak, na tym etapie quizu prowadzi u Ciebie strona „{leading}”."
-msgstr "Yes, at this stage of the quiz the “{leading}” side is in the lead for you."
-
-#: src/constants/checkpoint.ts:195
-msgctxt "checkpoint-axis-closeness-double"
-msgid "Tego już jesteśmy pewni"
-msgstr "Of this we are sure"
-
-#: src/components/editor/ImageDrop/ImageDropMessage/ImageDropMessage.tsx:15
-msgid "Ten format pliku nie pasuje."
-msgstr "This file format does not fit."
-
-#. placeholder {0}: error.width
-#. placeholder {1}: error.height
-#: src/components/editor/ImageDrop/ImageDropMessage/ImageDropMessage.tsx:23
-msgid "Ten obraz ma {0} × {1} px."
-msgstr "This image is {0} × {1} px."
-
-#: src/components/editor/ImageDrop/ImageDropMessage/ImageDropMessage.tsx:20
-msgid "Ten plik ma {megabytes} MB. Wybierz mniejszy."
-msgstr "This file is {megabytes} MB. Choose a smaller one."
-
-#: src/components/results/ResultsScreen/ResultsScreenNotice/ResultsScreenNotice.constants.ts:27
-msgid "Ten quiz nie ma jeszcze widoku wyników"
-msgstr "This quiz has no result view yet"
-
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/FriendForm/FriendFormNotice/FriendFormNotice.constants.ts:12
-msgid "Ten wynik pochodzi z innego quizu."
-msgstr "This result comes from another quiz."
-
-#. placeholder {0}: i18n.number(value, { maximumFractionDigits: 2 })
-#: src/components/editor/CategoryImportance/CategoryImportance.tsx:45
-msgid "Teraz {0}×"
-msgstr "Now {0}×"
-
-#: src/constants/checkpoint.ts:151
-msgctxt "checkpoint-halfway"
-msgid "Teraz już z górki"
-msgstr "Downhill from here"
-
-#: src/constants/page-heads.ts:13
-msgid "Test poglądów politycznych"
-msgstr "Political views test"
-
-#: src/constants/checkpoint.ts:369
-msgctxt "checkpoint-stats-against"
-msgid "Tezę „{thesis}” odrzuca tylko {percent}% osób. Ty też."
-msgstr "Only {percent}% of people reject the thesis “{thesis}”. So do you."
-
-#: src/constants/checkpoint.ts:339
-msgctxt "checkpoint-stats-for"
-msgid "Tezę „{thesis}” popiera tylko {percent}% osób. Ty też."
-msgstr "Only {percent}% of people support the thesis “{thesis}”. So do you."
-
-#. The word that ends the preview of an explanation: the preview is the explanation up to its first whole-word occurrence, e.g. 'Obraza uczuć religijnych to...'.
-#: src/components/survey/SurveyQuestion/SurveyQuestionExplanation/SurveyQuestionExplanation.constants.ts:5
-msgctxt "survey question: explanation trigger phrase"
-msgid "to"
-msgstr "is"
-
-#: src/components/shared/Error404/Error404.tsx:20
+#: src/components/shared/Error404/Error404.tsx
 msgid "To jest błąd 404 <0>na miarę naszych możliwości</0>!"
 msgstr "This is a 404 error <0>made to the best of our abilities</0>!"
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/FriendForm/FriendFormNotice/FriendFormNotice.constants.ts:11
-msgid "To jest Twój identyfikator."
-msgstr "This is your own identifier."
+#: src/components/editor/ConfirmDeleteModal/ConfirmDeleteModal.tsx
+msgid "Usunie się też z:"
+msgstr "It is also removed from:"
 
-#: src/constants/checkpoint.ts:137
-msgctxt "checkpoint-halfway"
-msgid "To już prawie koniec, pozostałe pytania zajmą ok. {minutes} min."
-msgstr "Almost done, the remaining questions will take about {minutes} min."
+#: src/components/quiz/QuizLearnSection/utils/useLearnRowCopy.ts
+msgid "Wymieńcie się identyfikatorami wyników i zobaczcie, gdzie się różnicie."
+msgstr "Swap the identifiers of your results and see where you differ."
 
-#: src/constants/checkpoint.ts:163
-msgctxt "checkpoint-axis-closeness-single"
-msgid "To już wiemy"
-msgstr "This much we know"
+#: src/components/survey/SurveyCheckpoint/SurveyCheckpoint.tsx
+msgid "Dalej"
+msgstr "Continue"
 
-#: src/components/account/SignInPanel/SignInPanel.tsx:50
-msgid "To konto już istnieje"
-msgstr "This account already exists"
+#: src/components/quiz/QuizCard/QuizCardHeader/QuizCardPlayButton/QuizCardPlayButton.tsx
+msgid "Rozpocznij"
+msgstr "Start"
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/FriendForm/FriendFormNotice/FriendFormNotice.constants.ts:10
-msgid "To nie jest identyfikator wyników."
-msgstr "This is not a result identifier."
+#: src/components/quiz/QuizCard/QuizCardHeader/QuizCardPlayButton/QuizCardPlayButton.tsx
+msgid "Rozpocznij quiz"
+msgstr "Start the quiz"
 
-#: src/constants/checkpoint.ts:577
-msgctxt "checkpoint-position-puzzle-miss"
-msgid "To nie ta opcja. Kto jest najbliżej? Odpowiedź czeka w wynikach."
-msgstr "It is not this option. Who is closest? The answer is waiting in the results."
+#: src/components/quiz/QuizLearnComparison/QuizLearnComparison.tsx
+msgid "Ty i dwoje znajomych zbliżacie się na dwóch osiach, a potem widać, w ilu procentach się zgadzacie."
+msgstr "You and two friends move closer on two axes, and then it shows how much you agree, in percent."
 
-#: src/components/legal/LegalSummary/LegalSummary.tsx:57
-msgid "To skrót najważniejszych informacji. Wiążąca jest pełna treść dokumentu poniżej."
-msgstr "This is a short version of the key information. The full document below is the binding one."
+#: src/components/quiz/QuizLearnSection/utils/useLearnRowCopy.ts
+msgid "Porównasz się ze znajomymi."
+msgstr "You will compare yourself with friends."
 
-#: src/constants/checkpoint.ts:206
-msgctxt "checkpoint-axis-closeness-double"
-msgid "To widać coraz wyraźniej"
-msgstr "It shows more and more clearly"
+#: src/components/account/SignInPanel/SignInPanelError/SignInPanelError.tsx
+msgid "Coś poszło nie tak"
+msgstr "Something went wrong"
 
-#: src/components/survey/SurveyDemographics/SurveyDemographicsInfo/SurveyDemographicsInfo.tsx:16
-msgid "To znaczy?"
-msgstr "Meaning?"
+#: src/components/quiz/QuizLanding/QuizLandingLoading/QuizLandingLoading.tsx
+#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireLoading/SurveyQuestionnaireLoading.tsx
+msgid "Wczytywanie quizu"
+msgstr "Loading the quiz"
 
-#: src/constants/quiz-draft.ts:38
-msgid "Tożsamość"
-msgstr "Identity"
+#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts
+msgid "Liczymy, ale się cieszymy"
+msgstr "Counting, but happy about it"
 
-#: src/constants/quiz-draft.ts:38
-msgid "Tożsamości"
-msgstr "Identities"
-
-#: src/components/quiz/QuizIdentityGallery/QuizIdentityGallery.tsx:64
-msgid "Tożsamości quizu"
-msgstr "The quiz's identities"
-
-#: src/constants/checkpoint.ts:419
-msgctxt "checkpoint-axis-puzzle-hit"
-msgid "Trafione!"
-msgstr "Spot on!"
-
-#: src/constants/checkpoint.ts:519
-msgctxt "checkpoint-position-puzzle-hit"
-msgid "Trafione!"
-msgstr "Spot on!"
-
-#: src/constants/checkpoint.ts:285
-msgctxt "checkpoint-nolan-path-partial"
-msgid "Trochę Cię nosi"
-msgstr "You do get around"
-
-#: src/components/results/ResultsHeader/ResultsHeaderTabs/ResultsHeaderTabs.tsx:28
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/ComparisonModeSelector.tsx:44
-msgid "Tryb porównania"
-msgstr "Comparison mode"
-
-#: src/constants/checkpoint.ts:173
-msgctxt "checkpoint-axis-closeness-single"
-msgid "Tu nie ma wątpliwości"
-msgstr "No doubt about this one"
-
-#: src/constants/checkpoint.ts:167
-msgctxt "checkpoint-axis-closeness-single"
-msgid "Twój wynik na skali „{orientation}” jest wysoki!"
-msgstr "Your score on the “{orientation}” scale is high!"
-
-#: src/constants/checkpoint.ts:199
-msgctxt "checkpoint-axis-closeness-double"
-msgid "Twój wynik po stronie „{leading}” jest wyższy niż po stronie „{other}”!"
-msgstr "Your score on the “{leading}” side is higher than on the “{other}” side!"
-
-#: src/components/survey/SurveyEmailCapture/SurveyEmailCaptureField/SurveyEmailCaptureField.tsx:51
-msgid "twoj@mail.com"
-msgstr "your@mail.com"
-
-#: src/constants/checkpoint.ts:312
-msgctxt "checkpoint-nolan-path-full"
-msgid "Twoja pozycja odwiedziła już każdą z czterech ćwiartek."
-msgstr "Your position has now visited each of the four quadrants."
-
-#: src/components/survey/SurveyDemographics/SurveyDemographicsHeader/SurveyDemographicsHeader.tsx:13
-msgid "Twoja tożsamość"
-msgstr "Your identity"
-
-#: src/components/survey/SurveyDemographics/SurveyDemographicsModal/SurveyDemographicsModal.tsx:46
-msgid "Twoje dane pozostaną całkowicie anonimowe."
-msgstr "Your data stays completely anonymous."
-
-#: src/constants/checkpoint.ts:289
-msgctxt "checkpoint-nolan-path-partial"
-msgid "Twoje odpowiedzi prowadzą już przez {count} ćwiartki kompasu."
-msgstr "Your answers have already led through {count} quadrants of the compass."
-
-#: src/constants/checkpoint.ts:476
+#: src/constants/checkpoint.ts
 msgctxt "checkpoint-axis-puzzle-miss"
 msgid "Twoje odpowiedzi wskazują jak dotąd na stronę „{leading}”."
 msgstr "So far your answers point to the “{leading}” side."
 
-#: src/components/results/ResultsHeader/ResultsHeaderTabs/ResultsHeaderTabs.tsx:27
-msgid "Twoje wyniki"
-msgstr "Your results"
+#. The word that ends the preview of an explanation: the preview is the explanation up to its first whole-word occurrence, e.g. 'Obraza uczuć religijnych to...'.
+#: src/components/survey/SurveyQuestion/SurveyQuestionExplanation/SurveyQuestionExplanation.constants.ts
+msgctxt "survey question: explanation trigger phrase"
+msgid "to"
+msgstr "is"
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonQuestions/QuestionList/QuestionRow/QuestionRow.tsx:67
-msgid "Ty"
-msgstr "You"
+#: src/components/quiz/QuizExampleResults/QuizExampleChips/QuizExampleChip/QuizExampleChip.tsx
+msgid "Przykład {number}"
+msgstr "Example {number}"
 
-#: src/components/quiz/QuizLearnComparison/QuizLearnComparison.tsx:50
-msgid "Ty i dwoje znajomych zbliżacie się na dwóch osiach, a potem widać, w ilu procentach się zgadzacie."
-msgstr "You and two friends move closer on two axes, and then it shows how much you agree, in percent."
+#: src/components/results/Archetype/ArchetypeFoot/ArchetypeFoot.tsx
+#: src/constants/glossary.ts
+msgid "Ranking"
+msgstr "Ranking"
 
-#: src/constants/checkpoint.ts:379
-msgctxt "checkpoint-stats-against"
-msgid "Tylko {percent}% osób jest przeciw tezie „{thesis}”."
-msgstr "Only {percent}% of people are against the thesis “{thesis}”."
+#: src/constants/home.ts
+msgid "Nikt nas nie finansuje"
+msgstr "Nobody funds us"
 
-#: src/constants/checkpoint.ts:349
-msgctxt "checkpoint-stats-for"
-msgid "Tylko {percent}% osób jest za tezą „{thesis}”."
-msgstr "Only {percent}% of people are for the thesis “{thesis}”."
+#: src/constants/home.ts
+msgid "+4 000 000 osób"
+msgstr "+4,000,000 people"
 
-#: src/constants/checkpoint.ts:510
+#: src/components/shared/UniversalAxis/UniversalAxis.tsx
+msgid "porównanie z {name}: {value}%"
+msgstr "compared with {name}: {value}%"
+
+#: src/components/quiz/QuizHowItWorks/QuizHowItWorks.tsx
+msgid "Jak to działa"
+msgstr "How it works"
+
+#: src/components/shared/GlossaryButton/GlossaryButton.tsx
+#: src/components/shared/GlossaryDrawer/GlossaryDrawer.tsx
+msgid "Słowniczek"
+msgstr "Glossary"
+
+#. The provider's name after a preposition
+#: src/constants/auth.ts
+msgid "X"
+msgstr "X"
+
+#: src/components/quiz/QuizExampleResults/QuizExampleChips/QuizExampleChips.tsx
+msgid "Przykładowe wyniki"
+msgstr "Example results"
+
+#: src/components/account/SignInPanel/SignInPanel.tsx
+msgid "Czekamy na {ownerName}…"
+msgstr "Waiting for {ownerName}…"
+
+#: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialogBody/OrientationDetailsDialogBody.tsx
+msgid "Pokaż krótki opis"
+msgstr "Show the short description"
+
+#: src/components/account/SignInPanel/SignInPanel.tsx
+msgid "Zaloguj się przez {ownerName}"
+msgstr "Sign in with {ownerName}"
+
+#: src/components/quiz/QuizLearnSection/utils/useLearnRowCopy.ts
+msgid "Zobaczysz, gdzie stoisz na mapie poglądów."
+msgstr "You will see where you stand on the map of views."
+
+#: src/constants/checkpoint.ts
 msgctxt "checkpoint-position-puzzle-ask"
-msgid "Tylko do jednej z tych opcji jest Ci naprawdę blisko. Wskaż ją!"
-msgstr "Only one of these options is really close to you. Point to it!"
+msgid "Czas na typowanie"
+msgstr "Time to pick"
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonQuestions/QuestionFilter/QuestionFilter.tsx:27
-msgid "Tylko niezgodność"
-msgstr "Only disagreements"
+#: src/components/editor/ImageDrop/ImageDropMessage/ImageDropMessage.tsx
+msgid "Ten format pliku nie pasuje."
+msgstr "This file format does not fit."
 
-#: src/components/editor/OrientationTypeSelect/OrientationTypeSelect.tsx:28
-#: src/components/shared/OrientationPicker/PickerFilter/PickerFilter.tsx:20
-msgid "Typ orientacji"
-msgstr "Orientation type"
+#: src/constants/glossary.ts
+msgid "Możliwy wynik quizu, np. organizacja, idea, tożsamość albo miejsce. Uczestnik dowiaduje się, do których orientacji mu najbliżej."
+msgstr "A possible result of the quiz, e.g. an organisation, an idea, an identity or a place. Participants learn which orientations they are closest to."
 
-#: src/components/results/NolanChart/OpenControl/OpenControl.tsx:27
-msgid "Ukryj osie"
-msgstr "Hide axes"
+#: src/constants/quiz-draft.ts
+msgid "Style"
+msgstr "Styles"
 
-#: src/components/survey/SurveyCheckpointPositionPuzzle/utils/usePositionPuzzleDescription.ts:21
-msgid "Ukryta postać jest blisko Ciebie"
-msgstr "A hidden character is close to you"
+#: src/components/shared/UniversalAxis/UniversalAxis.tsx
+msgid "porównanie z {name}"
+msgstr "compared with {name}"
 
-#: src/components/editor/ConfirmDeleteModal/ConfirmDeleteModal.tsx:56
-msgid "Usuń"
-msgstr "Delete"
+#: src/constants/home.ts
+msgid "Milionom Polek i Polaków pomogliśmy poszerzyć świadomość polityczną poprzez quizy światopoglądowe."
+msgstr "We have helped millions of Poles broaden their political awareness through worldview quizzes."
 
-#: src/components/editor/RichTextField/RichTextToolbar/RichTextLinkForm/RichTextLinkForm.tsx:45
-msgid "Usuń link"
-msgstr "Remove the link"
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-stats-against"
+msgid "Rzadki okaz"
+msgstr "A rare specimen"
 
-#: src/components/editor/ImageDrop/ImageDrop.tsx:63
-msgid "Usuń obraz"
-msgstr "Remove the image"
+#: src/components/survey/SurveyControls/SurveyControlsPill/SurveyControlsCount/SurveyControlsCount.tsx
+msgid "Pozostałe pytania w kategorii: {count}"
+msgstr "Questions left in the category: {count}"
 
-#: src/components/shared/OrientationPill/OrientationPillRemove/OrientationPillRemove.tsx:21
-msgid "Usuń: {name}"
-msgstr "Remove: {name}"
+#: src/components/survey/SurveyDemographics/SurveyDemographicsModal/SurveyDemographicsModal.tsx
+msgid "Zakres wykorzystania danych"
+msgstr "How the data is used"
 
-#: src/components/editor/ConfirmDeleteModal/ConfirmDeleteModal.tsx:67
-msgid "Usunie się też z:"
-msgstr "It is also removed from:"
+#: src/constants/glossary.ts
+msgid "Kompas"
+msgstr "Compass"
 
-#: src/constants/quiz-draft.ts:263
-msgid "Uzupełnij moduł wyników"
-msgstr "Complete the result module"
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-axis-puzzle-ask"
+msgid "Która strona tej osi jest Ci bliższa? Wybierz jedną!"
+msgstr "Which side of this axis is closer to you? Pick one!"
 
-#: src/constants/quiz-draft.ts:260
-msgid "Uzupełnij oś"
-msgstr "Complete the axis"
+#: src/components/quiz/QuizLearnSection/utils/useLearnRowCopy.ts
+msgid "Poznasz tożsamość, która najlepiej Cię opisuje."
+msgstr "You will meet the identity that describes you best."
 
-#: src/constants/checkpoint.ts:267
-msgctxt "checkpoint-nolan-path-partial"
-msgid "W trakcie wykonywania quizu Twoja pozycja przeszła już przez {count} ćwiartki kompasu!"
-msgstr "During the quiz your position has already passed through {count} quadrants of the compass!"
+#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts
+msgid "Kobieta"
+msgstr "Woman"
 
-#: src/components/survey/SurveyDemographics/SurveyDemographicsHeader/SurveyDemographicsHeader.tsx:25
-msgid "W tym teście otrzymasz dostosowaną pod siebie kartę tożsamości"
-msgstr "In this test you will get an identity card tailored to you"
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-new-trait"
+msgid "Cecha „{trait}” jest od teraz Twoja. Dobrze to czy źle? Ocena należy do Ciebie."
+msgstr "The trait “{trait}” is yours from now on. Good or bad? That is for you to judge."
 
-#: src/components/editor/WeightMenu/WeightMenu.tsx:32
-msgid "Waga"
-msgstr "Weight"
+#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts
+msgid "Podstawowe"
+msgstr "Primary"
 
-#: src/components/editor/WeightMenu/WeightMenuOptions/WeightMenuOptions.tsx:30
-#: src/components/editor/WeightMenu/WeightMenuOptions/WeightMenuOptions.tsx:34
-msgid "Waga odpowiedzi"
-msgstr "Answer weight"
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-axis-closeness-double"
+msgid "„{leading}” czy „{other}”? Na tym etapie quizu bliżej Ci do pierwszej z tych stron."
+msgstr "“{leading}” or “{other}”? At this stage of the quiz you are closer to the first of these sides."
 
-#: src/components/editor/WeightMenu/WeightMenu.tsx:28
-msgid "Waga odpowiedzi: ×{shown}"
-msgstr "Answer weight: ×{shown}"
+#: src/components/shared/TraitPill/utils/useTraitDescription.ts
+msgid "{trait} - wspólna z: {name}"
+msgstr "{trait} - shared with {name}"
 
-#: src/constants/home.ts:252
-msgid "Warszawski Radar Wyborczy"
-msgstr "Warsaw Election Radar"
+#. placeholder {0}: state.ticked.length
+#: src/components/shared/OrientationPicker/OrientationPicker.tsx
+msgid "Gotowe ({0})"
+msgstr "Done ({0})"
 
-#: src/constants/quiz-draft.ts:39
-msgid "Wartość"
-msgstr "Value"
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-halfway"
+msgid "Połowa za Tobą"
+msgstr "Half of it is behind you"
 
-#: src/constants/quiz-draft.ts:39
-msgid "Wartości"
-msgstr "Values"
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ResultsComparison.tsx
+#~ msgid "Porównanie będzie dostępne wkrótce."
+#~ msgstr "Comparison is coming soon."
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/FriendForm/FriendFormNotice/FriendFormNotice.constants.ts:9
-#: src/components/results/ResultsScreen/ResultsScreenSkeleton/ResultsScreenSkeleton.tsx:25
-msgid "Wczytujemy wynik…"
-msgstr "Loading the result…"
+#: src/constants/home.ts
+msgid "Polskie Lata 90."
+msgstr "Poland in the 1990s"
 
-#: src/components/quiz/QuizLanding/QuizLandingLoading/QuizLandingLoading.tsx:9
-#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireLoading/SurveyQuestionnaireLoading.tsx:14
-msgid "Wczytywanie quizu"
-msgstr "Loading the quiz"
+#: src/components/survey/SurveyControls/SurveyControlsResetModal/SurveyControlsResetModal.tsx
+msgid "Czy na pewno chcesz rozpocząć quiz {quizName} od nowa? Twoje odpowiedzi nie zostaną zapisane."
+msgstr "Are you sure you want to start the quiz {quizName} over? Your answers will not be saved."
 
-#: src/components/legal/LegalDocument/LegalDocumentHeader/LegalDocumentHeader.tsx:26
-msgid "Wersja"
-msgstr "Version"
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-axis-puzzle-hit"
+msgid "Trafione!"
+msgstr "Spot on!"
 
-#: src/components/legal/LegalDocument/LegalDocumentHistory/LegalDocumentHistoryEntry/LegalDocumentHistoryEntry.tsx:18
-msgid "Wersja {version} z {day}"
-msgstr "Version {version} of {day}"
+#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts
+msgid "Inna"
+msgstr "Other"
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonViews.tsx:39
-msgid "Widok porównania"
-msgstr "Comparison view"
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonQuestions/QuestionList/QuestionList.tsx
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonViews.constants.ts
+msgid "Pytania"
+msgstr "Questions"
 
-#: src/components/survey/SurveyDemographics/SurveyDemographics.constants.ts:6
-msgid "Wiek"
-msgstr "Age"
-
-#: src/constants/checkpoint.ts:298
-msgctxt "checkpoint-nolan-path-full"
-msgid "Wielka przeprawa!"
-msgstr "The great crossing!"
-
-#: src/components/survey/SurveyDemographics/SurveyDemographics.constants.ts:10
-msgid "Wielkość miejsca zamieszkania"
-msgstr "Size of the place you live in"
-
-#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts:20
-msgid "Wieś"
-msgstr "Village"
-
-#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts:13
-msgid "Wolę nie podawać"
-msgstr "I prefer not to say"
-
-#: src/components/account/AccountSetupForm/utils/useSetupTexts.ts:14
-msgid "Wpisz nazwę, którą podpiszemy Twoje quizy."
-msgstr "Enter the name we will sign your quizzes with."
-
-#: src/components/survey/SurveyEmailCapture/SurveyEmailCaptureField/SurveyEmailCaptureField.tsx:56
-msgid "Wpisz pełny adres e-mail, na przykład twoj@mail.com."
-msgstr "Enter a full e-mail address, for example your@mail.com."
-
-#: src/components/editor/RichTextField/RichTextToolbar/RichTextLinkForm/RichTextLinkForm.tsx:34
-msgid "Wpisz pełny adres zaczynający się od https://"
-msgstr "Enter a full address starting with https://"
-
-#: src/constants/quiz-draft.ts:258
-msgid "Wpisz treść odpowiedzi"
-msgstr "Enter the answer text"
-
-#: src/constants/quiz-draft.ts:256
-msgid "Wpisz treść pytania"
-msgstr "Enter the question text"
-
-#: src/constants/quiz-draft.ts:253
-msgid "Wpisz tytuł quizu"
-msgstr "Enter the quiz title"
-
-#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireSession.constants.ts:39
-msgid "Wróć"
-msgstr "Go back"
-
-#: src/components/results/MultiAxisChart/OpenGroup/OpenGroup.tsx:68
-msgid "Wróć do grup"
-msgstr "Back to groups"
-
-#: src/components/results/MultiAxisChart/OpenGroup/OpenGroup.tsx:68
-msgid "Wróć do grup, zamknij grupę: {name}"
-msgstr "Back to groups, close group: {name}"
-
-#: src/components/results/HorizontalBarChart/HorizontalBarChartCategories/HorizontalBarChartOpenCategory/HorizontalBarChartOpenCategory.tsx:51
-msgid "Wróć do kategorii"
-msgstr "Back to categories"
-
-#: src/constants/quiz-draft.ts:262
-msgid "Wskaż orientacje w nagłówku"
-msgstr "Choose the orientations of the header"
-
-#: src/components/home/QuizSection/QuizSectionTabs/QuizSectionTabs.constants.ts:13
-#: src/components/shared/OrientationPicker/PickerFilter/PickerFilter.tsx:30
-msgid "Wszystkie"
-msgstr "All"
-
-#: src/constants/checkpoint.ts:302
+#: src/constants/checkpoint.ts
 msgctxt "checkpoint-nolan-path-full"
 msgid "Wszystkie ćwiartki kompasu są już za Tobą."
 msgstr "All the quadrants of the compass are behind you now."
 
-#: src/components/account/SignInPanel/SignInPanel.tsx:70
-msgid "Wybierz inny sposób"
-msgstr "Choose another way"
+#: src/components/legal/LegalSummary/LegalSummary.tsx
+msgid "Przejdź do pełnego dokumentu"
+msgstr "Skip to the full document"
 
-#: src/components/editor/ImageDrop/ImageDrop.tsx:82
-msgid "Wybierz plik"
-msgstr "Choose a file"
+#: src/constants/quiz-draft.ts
+msgid "Postacie"
+msgstr "Characters"
 
-#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.tsx:30
-msgid "Wybierz wszystkie cztery pola albo pomiń"
-msgstr "Pick all four fields or skip"
+#: src/components/survey/SurveyDemographics/SurveyDemographicsHeader/SurveyDemographicsHeader.tsx
+msgid "Twoja tożsamość"
+msgstr "Your identity"
 
-#: src/components/home/QuizSection/QuizSectionTabs/QuizSectionTabs.constants.ts:14
-msgid "Wyborcze"
-msgstr "Electoral"
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-halfway"
+msgid "Jesteś na półmetku"
+msgstr "You are halfway there"
 
-#: src/constants/home.ts:236
-msgid "Wyborczy 2023"
-msgstr "Elections 2023"
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonViews.tsx
+msgid "Widok porównania"
+msgstr "Comparison view"
 
-#: src/components/survey/SurveyDemographics/SurveyDemographics.constants.ts:13
-msgid "Wykształcenie"
-msgstr "Education"
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-stats-against"
+msgid "Tezę „{thesis}” odrzuca tylko {percent}% osób. Ty też."
+msgstr "Only {percent}% of people reject the thesis “{thesis}”. So do you."
 
-#: src/components/survey/SurveyCheckpoint/SurveyCheckpoint.tsx:121
-msgid "Wyłącz checkpointy"
-msgstr "Turn off checkpoints"
+#: src/components/survey/SurveyCheckpointAxisCloseness/utils/useAxisClosenessDescription.ts
+msgid "Skala „{orientation}”: wysoki wynik"
+msgstr "The “{orientation}” scale: a high score"
 
-#: src/components/shared/Header/HeaderAccount/HeaderAccountMenu/HeaderAccountMenu.tsx:86
-#: src/components/shared/Header/HeaderAccount/HeaderAccountPhone/HeaderAccountPhone.tsx:45
-msgid "Wyloguj się"
-msgstr "Sign out"
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-axis-closeness-single"
+msgid "Na skali „{orientation}” wypadasz wysoko."
+msgstr "On the “{orientation}” scale you score high."
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/FriendForm/FriendFormNotice/FriendFormNotice.constants.ts:8
-msgid "Wymień się identyfikatorami wyników ze znajomym, aby porównać wzajemnie swoje odpowiedzi."
-msgstr "Swap result identifiers with a friend to compare your answers."
+#: src/constants/page-heads.ts
+msgid "Test poglądów politycznych"
+msgstr "Political views test"
 
-#: src/components/quiz/QuizLearnSection/utils/useLearnRowCopy.ts:32
-msgid "Wymieńcie się identyfikatorami wyników i zobaczcie, gdzie się różnicie."
-msgstr "Swap the identifiers of your results and see where you differ."
+#: src/constants/home.ts
+msgid "Jesteśmy w pełni transparentni, nie ukrywamy jak dopasowujemy użytkowników. <0>Sprawdź jak działa algorytm.</0>"
+msgstr "We are fully transparent and do not hide how we match users. <0>See how the algorithm works.</0>"
 
-#: src/components/results/ResultsScreen/ResultsScreenNotice/ResultsScreenNotice.constants.ts:19
-msgid "Wynik nie jest jeszcze gotowy"
-msgstr "The result is not ready yet"
+#: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialog.constants.ts
+#~ msgid "Ideologia"
+#~ msgstr "Ideology"
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonViews.constants.ts:15
-msgid "Wyniki"
-msgstr "Results"
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextToolbar.tsx
+msgid "Pogrubienie"
+msgstr "Bold"
 
-#: src/components/survey/SurveyEmailCapture/SurveyEmailCaptureConsent/SurveyEmailCaptureConsent.tsx:30
-msgid "Wyrażam zgodę na przetwarzanie moich danych osobowych w celu przesyłania mi treści marketingowych przez Fundację Generacja Innowacja."
-msgstr "I agree to the processing of my personal data for the purpose of sending me marketing content by the Generacja Innowacja Foundation."
+#: src/constants/glossary.ts
+msgid "Nagłówek"
+msgstr "Header"
 
-#: src/components/survey/SurveyEmailCapture/SurveyEmailCapture.tsx:41
-msgid "Wyślemy na Twój e-mail link do wyników, dzięki czemu łatwo do nich wrócisz."
-msgstr "We will e-mail you a link to your results, so you can easily come back to them."
+#. placeholder {0}: labelOf(active)
+#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts
+msgid "Odłożono: {0}."
+msgstr "Put back: {0}."
 
-#: src/components/survey/SurveyEmailCapture/SurveyEmailCapture.tsx:65
+#: src/components/shared/Error404/Error404.tsx
+msgid "My tym błędem otwieramy oczy niedowiarkom! Mówimy: to jest nasz błąd, przez nas zrobiony, i to nie jest nasze ostatnie słowo!"
+msgstr "With this error we open the eyes of the doubters! We say: this is our error, made by us, and it is not our last word!"
+
+#: src/components/survey/SurveyEmailCapture/SurveyEmailCapture.tsx
 msgid "Wyślij i zobacz wyniki"
 msgstr "Send and see results"
 
-#: src/constants/checkpoint.ts:456
-msgctxt "checkpoint-axis-puzzle-miss"
-msgid "Wyszło inaczej, niż się spodziewasz."
-msgstr "It came out differently than you expect."
+#: src/components/quiz/QuizLearnSection/utils/useLearnRowCopy.ts
+msgid "Jedna z {identityCount} tożsamości, z opisem i dopasowaniem w procentach."
+msgstr "One of {identityCount} identities, with a description and a match in percent."
 
-#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts:31
-msgid "Wyższe"
-msgstr "Higher"
+#: src/constants/home.ts
+msgid "<0>Stoik, hedonista czy pragmatyk?</0> Odkryj nurt filozoficzny, który najlepiej opisuje Twoje podejście do życia."
+msgstr "<0>Stoic, hedonist or pragmatist?</0> Discover the school of philosophy that best describes your approach to life."
 
-#. The provider's name after a preposition
-#: src/constants/auth.ts:46
-msgid "X"
-msgstr "X"
-
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/ComparisonModeSelector.constants.ts:16
-msgid "Z orientacją"
-msgstr "With an orientation"
-
-#: src/components/survey/SurveyCheckpointStats/utils/useStatsSliceNames.ts:10
-msgid "Za"
-msgstr "For"
-
-#: src/components/survey/SurveyControls/SurveyControls.tsx:59
-msgid "Zacznij od nowa"
-msgstr "Start over"
-
-#: src/constants/quiz-draft.ts:259
-msgid "Żadna odpowiedź nie wpływa na wynik"
-msgstr "No answer affects the result"
-
-#: src/constants/checkpoint.ts:573
+#: src/constants/checkpoint.ts
 msgctxt "checkpoint-position-puzzle-miss"
-msgid "Zagadka trwa"
-msgstr "The puzzle goes on"
+msgid "Ktoś inny jest Tobie najbliższy. Kto? Teraz nie powiemy!"
+msgstr "Someone else is closest to you. Who? We are not telling yet!"
 
-#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts:23
+#: src/pages/login.tsx
+msgid "Pierwsze logowanie zakłada konto, w którym tworzysz quizy. Quizy rozwiążesz bez logowania."
+msgstr "Signing in for the first time creates the account you make quizzes in. You can take quizzes without signing in."
+
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-nolan-path-full"
+msgid "Wielka przeprawa!"
+msgstr "The great crossing!"
+
+#: src/constants/glossary.ts
+msgid "Awatar"
+msgstr "Avatar"
+
+#: src/components/results/ResultsHeader/ResultsHeaderConfidence/ResultsHeaderConfidence.tsx
+msgid "{value}% pewności"
+msgstr "{value}% confidence"
+
+#: src/components/results/ModuleIllustration/DoubleAxisIllustration/DoubleAxisIllustration.tsx
+msgid "Pasek dzieli się między dwa bieguny osi: im bliżej Ci do jednego, tym większa jego część."
+msgstr "The bar splits between the two poles of the axis: the closer you are to one, the larger its part."
+
+#: src/components/quiz/QuizLearnSection/QuizLearnSection.tsx
+msgid "Co się o sobie dowiesz"
+msgstr "What you will learn about yourself"
+
+#: src/components/results/HorizontalBarChart/HorizontalBarChartCategories/HorizontalBarChartCategoryList/HorizontalBarChartCategoryList.tsx
+msgid "Pokaż kategorię: {name}"
+msgstr "Show category: {name}"
+
+#: src/components/quiz/QuizLandingBand/utils/useQuizFacts.ts
+msgid "{count}+ rozwiązań"
+msgstr "{count}+ completions"
+
+#: src/constants/home.ts
+msgid "Dołącz na Discord Fundacji Generacja Innowacja"
+msgstr "Join the Discord of the Generacja Innowacja Foundation"
+
+#: src/components/editor/ImageDrop/ImageDrop.tsx
+msgid "Wybierz plik"
+msgstr "Choose a file"
+
+#: src/components/survey/SurveyControls/SurveyControlsResetModal/SurveyControlsResetModal.tsx
+msgid "Rozpocząć od nowa?"
+msgstr "Start over?"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonQuestions/ComparisonQuestions.tsx
+msgid "Szukaj"
+msgstr "Search"
+
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-axis-closeness-single"
+msgid "Jedno jest jasne"
+msgstr "One thing is clear"
+
+#: src/constants/home.ts
+msgid "+30K osób"
+msgstr "+30K people"
+
+#: src/constants/glossary.ts
+msgid "Obrazek orientacji na kole w jej kolorze: postać, sylwetka albo emblemat. Pojawia się w nagłówku wyniku, w rankingu, na kompasie i w przyborniku."
+msgstr "The orientation's picture on a circle in its colour: a figure, a silhouette or an emblem. It appears in the result header, in the ranking, on the compass and in the toolbox."
+
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-position-puzzle-ask"
+msgid "Jedna z tych postaci jest teraz najbliżej Twoich odpowiedzi. Która?"
+msgstr "One of these characters is closest to your answers right now. Which one?"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/FriendForm/FriendFormNotice/FriendFormNotice.constants.ts
+#: src/components/results/ResultsScreen/ResultsScreenSkeleton/ResultsScreenSkeleton.tsx
+msgid "Wczytujemy wynik…"
+msgstr "Loading the result…"
+
+#: src/components/results/ResultsScreen/ResultsScreenNotice/ResultsScreenNotice.constants.ts
+msgid "Nie udało się wczytać wyniku"
+msgstr "The result could not be loaded"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonQuestions/QuestionList/QuestionList.tsx
+msgid "Brak pytań do pokazania."
+msgstr "No questions to show."
+
+#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts
+msgid "Miasto od 200 do 500 tys. mieszkańców"
+msgstr "City of 200,000 to 500,000 residents"
+
+#: src/components/shared/OrientationSlot/OrientationSlotAdd/OrientationSlotAdd.tsx
+#: src/components/shared/OrientationSlot/OrientationSlotCompact/OrientationSlotCompact.tsx
+msgid "Dodaj orientację: {targetName}"
+msgstr "Add an orientation: {targetName}"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/FriendForm/FriendFormNotice/FriendFormNotice.constants.ts
+msgid "To jest Twój identyfikator."
+msgstr "This is your own identifier."
+
+#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts
+msgid "Rozdajemy 100 milionów"
+msgstr "Handing out 100 million"
+
+#: src/constants/quiz-draft.ts
+msgid "Dół"
+msgstr "Bottom"
+
+#: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialogActions/OrientationDetailsDialogActions.tsx
+msgid "Porównaj"
+msgstr "Compare"
+
+#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts
 msgid "Zaglądamy do teczek"
 msgstr "Looking into the files"
 
-#: src/components/survey/SurveyDemographics/SurveyDemographicsModal/SurveyDemographicsModal.tsx:29
-msgid "Zakres wykorzystania danych"
-msgstr "How the data is used"
+#: src/constants/glossary.ts
+msgid "Wynik jednej orientacji na skali od 0 do 100%."
+msgstr "The score of one orientation on a scale from 0 to 100%."
 
-#: src/components/shared/Header/HeaderAccount/HeaderAccountSignIn/HeaderAccountSignIn.tsx:43
-msgid "Zaloguj się"
-msgstr "Sign in"
+#: src/components/legal/LegalSummary/LegalSummary.tsx
+msgid "Najważniejsze punkty"
+msgstr "Key points"
 
-#: src/pages/login.tsx:30
-msgid "Zaloguj się lub załóż konto"
-msgstr "Sign in or create an account"
+#: src/constants/glossary.ts
+msgid "Symbol"
+msgstr "Symbol"
 
-#: src/components/account/SignInPanel/SignInPanel.tsx:58
-msgid "Zaloguj się przez {ownerName}"
-msgstr "Sign in with {ownerName}"
+#: src/constants/glossary.ts
+msgid "Cechy"
+msgstr "Traits"
 
-#: src/constants/home.ts:281
+#: src/components/home/QuizSection/QuizSectionTabs/QuizSectionTabs.constants.ts
+msgid "Wyborcze"
+msgstr "Electoral"
+
+#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts
+msgid "Wieś"
+msgstr "Village"
+
+#: src/constants/home.ts
+msgid "Jakie miałbyś poglądy tysiące lat temu?"
+msgstr "What would your views have been thousands of years ago?"
+
+#: src/components/quiz/QuizHowItWorks/QuizHowItWorks.tsx
+msgid "Dostajesz wynik"
+msgstr "You get a result"
+
+#: src/components/editor/WeightMenu/WeightMenu.tsx
+msgid "Waga odpowiedzi: ×{shown}"
+msgstr "Answer weight: ×{shown}"
+
+#: src/components/quiz/QuizExampleResults/QuizExamplePoster/QuizExamplePosterFold/QuizExamplePosterFold.tsx
+#: src/components/results/HorizontalBarChart/HorizontalBarChartFlatList/HorizontalBarChartFlatList.tsx
+msgid "Pokaż mniej"
+msgstr "Show less"
+
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-nolan-path-partial"
+msgid "Co ja tu robię?"
+msgstr "What am I doing here?"
+
+#: src/constants/quiz-draft.ts
+msgid "Wartości"
+msgstr "Values"
+
+#. placeholder {0}: labelOf(active)
+#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts
+msgid "Anulowano przeciąganie: {0}."
+msgstr "Dragging cancelled: {0}."
+
+#: src/constants/home.ts
 msgid "Zamiast o politykę, pokłóćmy się o muzykę!"
 msgstr "Instead of politics, let's argue about music!"
 
-#: src/components/account/AuthCard/AuthCard.tsx:55
-#: src/components/results/ResultsColumns/ResultsColumn/ResultsModule/ModuleDrawing/ModuleInfoDialog/ModuleInfoDialog.tsx:54
-#: src/components/shared/OrientationPicker/OrientationPicker.tsx:57
-msgid "Zamknij"
-msgstr "Close"
+#: src/components/legal/LegalDocument/LegalDocumentRelated/LegalDocumentRelated.tsx
+msgid "Zobacz też:"
+msgstr "See also:"
 
-#: src/components/shared/Header/Header.tsx:51
-msgid "Zamknij menu nawigacji"
-msgstr "Close navigation menu"
+#: src/components/shared/Header/Header.tsx
+msgid "Otwórz menu nawigacji"
+msgstr "Open navigation menu"
 
-#: src/components/editor/RichTextField/RichTextToolbar/RichTextLinkForm/RichTextLinkForm.tsx:41
-msgid "Zapisz"
-msgstr "Save"
+#: src/components/quiz/QuizLearnSection/utils/useLearnRowCopy.ts
+msgid "Zobaczysz, co jest Ci najbliższe, i jak daleko do reszty."
+msgstr "You will see what is closest to you, and how far the rest is."
 
-#: src/components/survey/SurveyEmailCapture/SurveyEmailCapture.tsx:38
-msgid "Zapisz swoje wyniki!"
-msgstr "Save your results!"
+#: src/components/quiz/QuizLanding/QuizLandingLoadError/QuizLandingLoadError.tsx
+#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireLoadError/SurveyQuestionnaireLoadError.tsx
+msgid "Sprawdź połączenie z internetem i spróbuj ponownie."
+msgstr "Check your internet connection and try again."
 
-#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts:29
-msgid "Zasadnicze zawodowe"
-msgstr "Basic vocational"
+#: src/components/account/AccountSetupForm/AccountSetupFormConsents/AccountSetupFormConsents.tsx
+msgid "Akceptuję"
+msgstr "I accept"
 
-#: src/constants/quiz-draft.ts:86
-msgid "Zdecydowanie się nie zgadzam"
-msgstr "Strongly disagree"
+#: src/constants/home.ts
+msgid "<0>Quiz edukacyjny o tożsamości.</0> Poznaj czynniki, które według badań kształtują orientację."
+msgstr "<0>An educational quiz about identity.</0> Learn about the factors that, according to research, shape orientation."
 
-#: src/constants/quiz-draft.ts:79
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-axis-closeness-double"
+msgid "Twój wynik po stronie „{leading}” jest wyższy niż po stronie „{other}”!"
+msgstr "Your score on the “{leading}” side is higher than on the “{other}” side!"
+
+#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireSession.constants.ts
+msgid "Wróć"
+msgstr "Go back"
+
+#: src/constants/quiz-draft.ts
+msgid "Góra"
+msgstr "Top"
+
+#: src/components/shared/Error404/Error404.tsx
+#: src/components/shared/Header/Header.tsx
+msgid "Strona główna"
+msgstr "Home page"
+
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-stats-for"
+msgid "Tylko {percent}% osób jest za tezą „{thesis}”."
+msgstr "Only {percent}% of people are for the thesis “{thesis}”."
+
+#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts
+msgid "Miasto od 50 do 200 tys. mieszkańców"
+msgstr "City of 50,000 to 200,000 residents"
+
+#: src/components/quiz/QuizExampleResults/QuizExampleResults.tsx
+msgid "Tak może wyglądać Twój wynik"
+msgstr "This is what your result can look like"
+
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-axis-closeness-double"
+msgid "To widać coraz wyraźniej"
+msgstr "It shows more and more clearly"
+
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-position-puzzle-hit"
+msgid "Dobre oko"
+msgstr "Good eye"
+
+#: src/constants/home.ts
+msgid "8 min"
+msgstr "8 min"
+
+#: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialogBody/OrientationDetailsDialogBody.tsx
+#~ msgid "Strona internetowa"
+#~ msgstr "Website"
+
+#: src/constants/quiz-draft.ts
 msgid "Zdecydowanie się zgadzam"
 msgstr "Strongly agree"
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/ComparisonModeSelector.constants.ts:15
-msgid "Ze znajomym"
-msgstr "With a friend"
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-axis-puzzle-hit"
+msgid "Jak dotąd wygrywa u Ciebie strona „{leading}”."
+msgstr "So far the “{leading}” side is winning for you."
 
-#: src/components/quiz/QuizHowItWorks/QuizHowItWorks.tsx:38
-msgid "Ze znajomymi, kiedy chcesz."
-msgstr "With friends, whenever you want."
+#: src/components/survey/SurveyEmailCapture/SurveyEmailCapture.tsx
+msgid "Zapisz swoje wyniki!"
+msgstr "Save your results!"
 
-#: src/components/account/AccountSetupForm/utils/useSetupTexts.ts:17
-msgid "Żeby założyć konto, zaakceptuj Regulamin i Politykę prywatności."
-msgstr "To create an account, accept the Terms and the Privacy policy."
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-axis-puzzle-miss"
+msgid "Na tym etapie quizu bliżej Ci jednak do strony „{leading}”."
+msgstr "At this stage of the quiz you are in fact closer to the “{leading}” side."
 
-#: src/constants/checkpoint.ts:495
-msgctxt "checkpoint-position-puzzle-ask"
-msgid "Zgadnij, kto to"
-msgstr "Guess who"
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-axis-puzzle-hit"
+msgid "Bez pudła"
+msgstr "Right on target"
 
-#: src/constants/quiz-draft.ts:83
-msgid "Zgadzam się"
-msgstr "Agree"
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-position-puzzle-hit"
+msgid "Na tym etapie quizu najbliżej Ciebie jest {position}."
+msgstr "At this stage of the quiz the closest to you is {position}."
 
-#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts:27
-msgid "Zgłaszamy wniosek formalny"
-msgstr "Raising a point of order"
+#: src/components/editor/OrientationPool/OrientationPool.tsx
+msgid "Nowa"
+msgstr "New"
 
-#: src/components/quiz/QuizLearnComparison/QuizLearnComparison.tsx:68
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/AgreementBar/AgreementBar.tsx:23
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/AgreementBar/AgreementBar.tsx:28
-#: src/constants/comparison.ts:16
+#: src/components/quiz/QuizIdentityGallery/QuizIdentityGallery.tsx
+msgid "Tożsamości quizu"
+msgstr "The quiz's identities"
+
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-axis-closeness-double"
+msgid "Tego już jesteśmy pewni"
+msgstr "Of this we are sure"
+
+#: src/components/quiz/QuizLanding/QuizLandingLoadError/QuizLandingLoadError.tsx
+#: src/components/results/ResultsScreen/ResultsScreenNotice/ResultsScreenNotice.tsx
+#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireLoadError/SurveyQuestionnaireLoadError.tsx
+#: src/components/survey/SurveyResultsCalculation/SurveyResultsCalculation.constants.ts
+msgid "Spróbuj ponownie"
+msgstr "Try again"
+
+#: src/constants/glossary.ts
+msgid "Orientacje od najbliższej do najdalszej, każda z wynikiem w procentach."
+msgstr "Orientations from the closest to the farthest, each with its score in percent."
+
+#: src/components/quiz/QuizLearnComparison/QuizLearnComparison.tsx
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/AgreementBar/AgreementBar.tsx
+#: src/constants/comparison.ts
 msgid "Zgodność"
 msgstr "Agreement"
 
-#: src/components/shared/OrientationSlot/OrientationSlotCompact/OrientationSlotCompact.tsx:24
-msgid "Zmień orientację: {name}"
-msgstr "Change the orientation: {name}"
+#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts
+msgid "Panowie, liczymy głosy"
+msgstr "Gentlemen, we are counting the votes"
 
-#: src/components/editor/CategoryImportance/CategoryImportance.tsx:38
-msgid "Znaczenie kategorii"
-msgstr "Category importance"
+#: src/components/survey/SurveyEmailCapture/SurveyEmailCapture.tsx
+#: src/components/survey/SurveyPhaseActions/SurveyPhaseActions.tsx
+#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireQuestions/SurveyQuestionnaireAnswers/SurveyQuestionnaireAnswers.tsx
+msgid "Pomiń"
+msgstr "Skip"
 
-#: src/components/quiz/QuizLearnSection/QuizLearnRow/QuizLearnRowIllustration/QuizLearnRowIllustration.tsx:62
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/utils/hooks/useResultsComparison.ts:44
+#: src/components/survey/SurveyResultsCalculation/SurveyResultsCalculation.constants.ts
+msgid "Nie udało się wysłać linku na Twój e-mail. Twoje wyniki są gotowe. Zapisz adres strony z wynikami, żeby móc do nich wrócić."
+msgstr "We could not send the link to your e-mail. Your results are ready. Save the address of the results page to be able to come back to them."
+
+#: src/constants/home.ts
+msgid "Preferencje muzyczne"
+msgstr "Music preferences"
+
+#: src/components/editor/EditorSortableList/SortableItem/SortableItem.tsx
+#: src/utils/editor-dnd/useDragSource.ts
+msgid "Przeciągnij: {label}"
+msgstr "Drag: {label}"
+
+#: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts
+msgid "Odwiedź nasz profil na LinkedIn"
+msgstr "Visit our LinkedIn profile"
+
+#: src/components/survey/SurveyDemographics/SurveyDemographics.constants.ts
+msgid "Wiek"
+msgstr "Age"
+
+#: src/constants/quiz-draft.ts
+msgid "Zdecydowanie się nie zgadzam"
+msgstr "Strongly disagree"
+
+#: src/constants/auth.ts
+msgid "Quiz zapiszemy na Twoim koncie. Pierwsze logowanie je zakłada."
+msgstr "We will save the quiz in your account. Signing in for the first time creates it."
+
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-stats-for"
+msgid "Jesteś w małej grupie"
+msgstr "You are in a small group"
+
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-stats-for"
+msgid "Tezę „{thesis}” popiera tylko {percent}% osób. Ty też."
+msgstr "Only {percent}% of people support the thesis “{thesis}”. So do you."
+
+#: src/components/survey/SurveyEmailCapture/SurveyEmailCaptureField/SurveyEmailCaptureField.tsx
+msgid "twoj@mail.com"
+msgstr "your@mail.com"
+
+#: src/constants/home.ts
+msgid "Kraje starożytne"
+msgstr "Ancient states"
+
+#: src/components/legal/LegalDocument/LegalDocumentHeader/LegalDocumentHeader.tsx
+msgid "Wersja"
+msgstr "Version"
+
+#: src/components/survey/SurveyDemographics/SurveyDemographicsHeader/SurveyDemographicsHeader.tsx
+msgid "W tym teście otrzymasz dostosowaną pod siebie kartę tożsamości"
+msgstr "In this test you will get an identity card tailored to you"
+
+#: src/constants/comparison.ts
+msgid "Brak porównania"
+msgstr "No comparison"
+
+#: src/constants/quiz-draft.ts
+msgid "Tożsamości"
+msgstr "Identities"
+
+#: src/components/account/SignInPanel/SignInPanel.tsx
+msgid "To konto już istnieje"
+msgstr "This account already exists"
+
+#: src/components/survey/SurveyCheckpoint/SurveyCheckpoint.tsx
+msgid "Wyłącz checkpointy"
+msgstr "Turn off checkpoints"
+
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-axis-puzzle-hit"
+msgid "Na tym etapie quizu bliżej Ci do strony „{leading}”."
+msgstr "At this stage of the quiz you are closer to the “{leading}” side."
+
+#: src/components/editor/WeightMenu/WeightMenu.tsx
+msgid "Waga"
+msgstr "Weight"
+
+#: src/components/results/NolanChart/OpenControl/OpenControl.tsx
+msgid "Ukryj osie"
+msgstr "Hide axes"
+
+#: src/components/results/ModuleIllustration/ArchetypeIllustration/ArchetypeIllustration.tsx
+msgid "Najbliższa orientacja prowadzi, pozostałe są uszeregowane pod nią."
+msgstr "The closest orientation leads; the others are ranked below it."
+
+#: src/components/home/QuizSection/QuizSectionTabs/QuizSectionTabs.tsx
+msgid "Rodzaje quizów"
+msgstr "Kinds of quizzes"
+
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-axis-puzzle-miss"
+msgid "Niespodzianka"
+msgstr "Surprise"
+
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-axis-closeness-single"
+msgid "Tu nie ma wątpliwości"
+msgstr "No doubt about this one"
+
+#: src/components/shared/Error404/Error404.tsx
+msgid "Ilustracja misia — błąd 404"
+msgstr "Teddy bear illustration — 404 error"
+
+#: src/components/results/ModuleIllustration/MultiAxisIllustration/MultiAxisIllustration.tsx
+msgid "Grupa osi: główna oś, a po otwarciu węższe osie tej samej grupy."
+msgstr "A group of axes: the main axis, and once opened, the narrower axes of the same group."
+
+#: src/components/results/ModuleIllustration/NolanIllustration/NolanIllustration.constants.ts
+msgid "Lewa dolna ćwiartka"
+msgstr "Bottom left quadrant"
+
+#: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialog.constants.ts
+#~ msgid "Partia"
+#~ msgstr "Party"
+
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextLinkForm/RichTextLinkForm.tsx
+msgid "Wpisz pełny adres zaczynający się od https://"
+msgstr "Enter a full address starting with https://"
+
+#: src/constants/glossary.ts
+msgid "Kategoria i jej znaczenie"
+msgstr "Category and its importance"
+
+#: src/components/survey/SurveyDemographics/SurveyDemographicsInfo/SurveyDemographicsInfo.tsx
+msgid "To znaczy?"
+msgstr "Meaning?"
+
+#: src/components/editor/OrientationPool/OrientationPool.tsx
+msgid "Nowa orientacja"
+msgstr "New orientation"
+
+#: src/components/shared/OrientationSlot/OrientationSlotAdd/OrientationSlotAdd.tsx
+#: src/components/shared/OrientationSlot/OrientationSlotCompact/OrientationSlotCompact.tsx
+#: src/constants/quiz-draft.ts
+msgid "Dodaj orientację"
+msgstr "Add an orientation"
+
+#: src/components/account/SignInPanel/SignInPanel.tsx
+msgid "Wybierz inny sposób"
+msgstr "Choose another way"
+
+#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts
+msgid "Zgłaszamy wniosek formalny"
+msgstr "Raising a point of order"
+
+#: src/constants/glossary.ts
+msgid "Pierwszy moduł wyników: orientacja, do której uczestnikowi najbliżej, z jej awatarem i opisem."
+msgstr "The first result module: the orientation the participant is closest to, with its avatar and description."
+
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-nolan-path-partial"
+msgid "Masz już za sobą {count} ćwiartki kompasu, a quiz jeszcze trwa."
+msgstr "You already have {count} quadrants of the compass behind you, and the quiz is still on."
+
+#: src/components/account/SignInPanel/SignInPanelError/SignInPanelError.tsx
+msgid "Nie udało się zalogować przez {inflectedName}. Spróbuj za chwilę albo wybierz inny sposób."
+msgstr "Signing in with {inflectedName} did not work. Try again in a moment or choose another way."
+
+#: src/components/legal/LegalDocument/LegalDocumentToc/LegalDocumentToc.tsx
+msgid "Spis treści"
+msgstr "Contents"
+
+#: src/constants/home.ts
+msgid "<0>Poznaj najbliższych sobie warszawskich polityków!</0> Dowiesz się także, który z nich jest Tobie najbliższy w określonych tematach."
+msgstr "<0>Meet the Warsaw politicians closest to you!</0> You will also learn which of them is closest to you on particular topics."
+
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-new-trait"
+msgid "Proszę, proszę"
+msgstr "Well, well"
+
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-axis-puzzle-ask"
+msgid "Po której stronie wypadasz na tym etapie quizu? Zgadnij!"
+msgstr "Which side do you land on at this stage of the quiz? Guess!"
+
+#: src/constants/home.ts
+msgid "+12K osób"
+msgstr "+12K people"
+
+#: src/constants/home.ts
+msgid "Kiedyś to było... no właśnie, jak?"
+msgstr "Those were the days... but what were they like?"
+
+#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts
+msgid "Jesteśmy za, a nawet przeciw"
+msgstr "We are for, and even against"
+
+#: src/constants/home.ts
+msgid "Orientacja seksualna"
+msgstr "Sexual orientation"
+
+#: src/components/quiz/QuizLearnSection/QuizLearnRow/QuizLearnRowIllustration/QuizLearnRowIllustration.tsx
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/utils/hooks/useResultsComparison.ts
 msgid "Znajomy"
 msgstr "Friend"
 
-#: src/constants/checkpoint.ts:429
+#: src/constants/page-heads.ts
+msgid "Quiz myPolitics"
+msgstr "myPolitics quiz"
+
+#: src/components/quiz/QuizLearnIdentity/QuizLearnIdentity.tsx
+msgid "Kawałki w kolorach quizu składają się w awatar tożsamości, a pod nim pojawia się jej nazwa i dopasowanie."
+msgstr "Pieces in the quiz's colours come together into an identity's avatar, and its name and match appear under it."
+
+#: src/constants/glossary.ts
+msgid "Archetyp"
+msgstr "Archetype"
+
+#: src/components/shared/ModuleWrapper/ModuleWrapper.tsx
+msgid "Statystyki: {name}"
+msgstr "Statistics: {name}"
+
+#: src/constants/quiz-draft.ts
+msgid "Styl"
+msgstr "Style"
+
+#: src/components/results/MultiAxisChart/OpenGroup/OpenGroup.tsx
+msgid "Wróć do grup"
+msgstr "Back to groups"
+
+#. The provider's name after a preposition
+#: src/constants/auth.ts
+msgid "Google"
+msgstr "Google"
+
+#: src/components/shared/AuthDialogProvider/AuthDialog/AuthDialog.tsx
+msgid "Najpierw zaloguj się"
+msgstr "Sign in first"
+
+#: src/components/account/AccountSetupForm/utils/useSetupTexts.ts
+msgid "Wpisz nazwę, którą podpiszemy Twoje quizy."
+msgstr "Enter the name we will sign your quizzes with."
+
+#: src/components/shared/GlossaryDrawer/GlossaryDrawer.tsx
+msgid "Zobacz przykładowy quiz"
+msgstr "See a sample quiz"
+
+#: src/constants/quiz-draft.ts
+msgid "Inne"
+msgstr "Other"
+
+#: src/components/quiz/QuizExampleResults/QuizExamplePoster/QuizExamplePosterFold/QuizExamplePosterFold.tsx
+msgid "Pokaż cały wynik"
+msgstr "Show the whole result"
+
+#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts
+msgid "Sprawdzamy czy przekraczasz próg"
+msgstr "Checking whether you pass the threshold"
+
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextLinkForm/RichTextLinkForm.tsx
+msgid "Usuń link"
+msgstr "Remove the link"
+
+#. placeholder {0}: labelOf(active)
+#. placeholder {1}: labelOf(over)
+#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts
+msgid "{0} nad: {1}, już tu jest."
+msgstr "{0} over: {1}, already there."
+
+#: src/components/account/SignInPanel/SignInPanel.tsx
+msgid "Adres {email} należy do konta założonego przez {ownerName}. Zaloguj się przez {ownerName}, a {addedName} dodamy jako drugi sposób logowania."
+msgstr "The address {email} belongs to an account created with {ownerName}. Sign in with {ownerName} and we will add {addedName} as a second way to sign in."
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/FriendForm/FriendFormIdentifier/FriendFormIdentifier.constants.ts
+msgid "Nie udało się skopiować. Zaznacz identyfikator i skopiuj go ręcznie."
+msgstr "Copying failed. Select the identifier and copy it by hand."
+
+#: src/components/legal/LegalDocument/LegalDocumentContact/LegalDocumentContact.tsx
+msgid "<0>Masz pytania?</0> Zapraszamy do kontaktu!"
+msgstr "<0>Any questions?</0> Get in touch!"
+
+#: src/components/account/AccountSetupForm/utils/useSetupTexts.ts
+msgid "Dbamy o Twoją prywatność. Dane z konta Google (w tym adres e-mail) nigdy nie będą powiązane z danymi o Twoich poglądach."
+msgstr "We care about your privacy. The data of your Google account (including your e-mail address) will never be linked to data about your views."
+
+#: src/constants/glossary.ts
+msgid "Oś"
+msgstr "Axis"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/ComparisonModeSelector.constants.ts
+msgid "Z orientacją"
+msgstr "With an orientation"
+
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-position-puzzle-hit"
+msgid "Trafione!"
+msgstr "Spot on!"
+
+#: src/constants/glossary.ts
+msgid "Moduł wyniku"
+msgstr "Result module"
+
+#: src/components/editor/ImageDrop/ImageDrop.tsx
+msgid "Usuń obraz"
+msgstr "Remove the image"
+
+#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireCategorySelect/SurveyQuestionnaireCategorySelect.tsx
+msgid "Idziemy dalej"
+msgstr "Let's go"
+
+#: src/constants/auth.ts
+msgid "Kontynuuj z Google"
+msgstr "Continue with Google"
+
+#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts
+msgid "Miasto powyżej 500 tys. mieszkańców"
+msgstr "City of over 500,000 residents"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/FriendForm/FriendFormNotice/FriendFormNotice.constants.ts
+msgid "Nie znaleźliśmy takiego wyniku."
+msgstr "We could not find this result."
+
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-stats-for"
+msgid "Niewielu Was"
+msgstr "There are few of you"
+
+#: src/components/shared/Header/HeaderNav/HeaderNav.constants.ts
+msgid "Sondaże"
+msgstr "Polls"
+
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-position-puzzle-ask"
+msgid "Tylko do jednej z tych opcji jest Ci naprawdę blisko. Wskaż ją!"
+msgstr "Only one of these options is really close to you. Point to it!"
+
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-axis-puzzle-miss"
+msgid "A to ciekawe!"
+msgstr "Now that is interesting!"
+
+#: src/components/home/QuizSection/QuizSectionActions/QuizSectionActions.tsx
+msgid "Stwórz własny"
+msgstr "Create your own"
+
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-new-trait"
+msgid "A to niespodzianka!"
+msgstr "Now that is a surprise!"
+
+#: src/components/home/QuizSection/QuizSectionList/QuizSectionList.tsx
+msgid "Nie ma jeszcze quizów tego rodzaju."
+msgstr "There are no quizzes of this kind yet."
+
+#: src/components/survey/SurveyDemographics/SurveyDemographicsModal/SurveyDemographicsModal.tsx
+msgid "Twoje dane pozostaną całkowicie anonimowe."
+msgstr "Your data stays completely anonymous."
+
+#: src/components/results/NolanChart/utils/useMapDescription.ts
+msgid "{xAxis}: {x}, {yAxis}: {y}"
+msgstr "{xAxis}: {x}, {yAxis}: {y}"
+
+#: src/constants/glossary.ts
+msgid "Znak w znaczku awatara, np. rower albo liść. Biblioteka ma 60 symboli w 4 kategoriach; pierwsze pasują do nazwy orientacji."
+msgstr "The sign in the avatar's badge, e.g. a bike or a leaf. The library has 60 symbols in 4 categories; the first ones match the orientation's name."
+
+#: src/components/results/DoubleAxisChart/utils/useDoubleAxisTitle.ts
+msgid "Remis"
+msgstr "Tie"
+
+#: src/components/editor/OrientationPool/OrientationPool.tsx
+msgid "Orientacje"
+msgstr "Orientations"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/FriendForm/FriendFormIdentifier/FriendFormIdentifier.tsx
+msgid "Skopiuj identyfikator"
+msgstr "Copy the identifier"
+
+#: src/components/survey/SurveyEmailCapture/SurveyEmailCaptureConsent/SurveyEmailCaptureConsent.tsx
+msgid "Wyrażam zgodę na przetwarzanie moich danych osobowych w celu przesyłania mi treści marketingowych przez Fundację Generacja Innowacja."
+msgstr "I agree to the processing of my personal data for the purpose of sending me marketing content by the Generacja Innowacja Foundation."
+
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-position-puzzle-ask"
+msgid "Do jednej z opcji jest Tobie bardzo blisko, zgadnij do której!"
+msgstr "You are very close to one of these options, guess which one!"
+
+#: src/components/results/NolanChart/OpenControl/OpenControl.tsx
+msgid "Pokaż osie"
+msgstr "Show axes"
+
+#. placeholder {0}: details.name
+#: src/components/shared/UniversalAxis/UniversalAxisDetails/UniversalAxisDetailsMark/UniversalAxisDetailsMark.tsx
+msgid "Szczegóły: {0}"
+msgstr "Details: {0}"
+
+#: src/constants/quiz-draft.ts
+msgid "Tożsamość"
+msgstr "Identity"
+
+#: src/components/results/ResultsHeader/ResultsHeaderLinkButton/ResultsHeaderLinkButton.tsx
+msgid "{label} (otwiera się w nowej karcie)"
+msgstr "{label} (opens in a new tab)"
+
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-stats-against"
+msgid "Tylko {percent}% osób jest przeciw tezie „{thesis}”."
+msgstr "Only {percent}% of people are against the thesis “{thesis}”."
+
+#: src/components/shared/OrientationSlot/OrientationSlotCompact/OrientationSlotCompact.tsx
+msgid "Zmień orientację: {name}"
+msgstr "Change the orientation: {name}"
+
+#: src/components/account/AccountSetupForm/AccountSetupFormConsents/AccountSetupFormConsents.tsx
+msgid "Mam ukończone 16 lat."
+msgstr "I am 16 or older."
+
+#: src/constants/glossary.ts
+msgid "Mapa z dwóch osi: poziomej i pionowej. Uczestnik widzi swój punkt na mapie."
+msgstr "A map of two axes: horizontal and vertical. Participants see their point on the map."
+
+#: src/components/account/AccountSetupForm/AccountSetupForm.tsx
+msgid "Nie udało się zapisać konta. Spróbuj jeszcze raz."
+msgstr "Your account could not be saved. Please try again."
+
+#: src/components/results/ModuleIllustration/TraitsIllustration/TraitsIllustration.tsx
+msgid "Cechy: zdobyte świecą w swoim kolorze, pozostałe zostają szare."
+msgstr "Traits: the earned ones light up in their colour, the others stay grey."
+
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-axis-puzzle-ask"
+msgid "Sprawdźmy intuicję"
+msgstr "Time to test your intuition"
+
+#: src/components/account/SignInPanel/SignInPanel.tsx
+#: src/components/legal/LegalDocument/LegalDocumentRelated/LegalDocumentRelated.constants.ts
+#: src/components/legal/LegalDocument/LegalDocumentRelated/LegalDocumentRelatedLink/LegalDocumentRelatedLink.test.tsx
+msgid "Polityka prywatności"
+msgstr "Privacy policy"
+
+#: src/components/survey/SurveyEmailCapture/SurveyEmailCaptureConsent/SurveyEmailCaptureConsent.tsx
+msgid "Polityka prywatności."
+msgstr "Privacy policy."
+
+#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.tsx
+#: src/components/survey/SurveyResultsCalculation/SurveyResultsCalculation.constants.ts
+msgid "Zobacz wyniki"
+msgstr "See results"
+
+#: src/components/results/ResultsColumns/ResultsColumn/ResultsModule/ModuleDrawing/ModuleDrawing.tsx
+msgid "Zweryfikowany"
+msgstr "Verified"
+
+#: src/components/survey/SurveyCheckpointAxisCloseness/utils/useAxisClosenessDescription.ts
+msgid "„{start}” i „{end}”: wyższy wynik po stronie „{leading}”"
+msgstr "“{start}” and “{end}”: the higher score is on the “{leading}” side"
+
+#: src/components/results/DoubleAxisChart/utils/useDoubleAxisTitle.ts
+#: src/components/results/MultiAxisChart/utils/useGroupName.ts
+#: src/components/shared/OrientationChip/OrientationChipName/OrientationChipNamePair/OrientationChipNamePair.tsx
+msgid "{startName} / {endName}"
+msgstr "{startName} / {endName}"
+
+#: src/components/shared/ModuleWrapper/ModuleWrapper.tsx
+msgid "Informacje: {name}"
+msgstr "Information: {name}"
+
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-nolan-path-full"
+msgid "Cztery ćwiartki kompasu zaliczone, a quiz jeszcze trwa."
+msgstr "Four quadrants of the compass done, and the quiz is still on."
+
+#: src/components/account/AccountSetupForm/utils/useSetupTexts.ts
+msgid "Dbamy o Twoją prywatność. Dane z konta na Facebooku (w tym adres e-mail) nigdy nie będą powiązane z danymi o Twoich poglądach."
+msgstr "We care about your privacy. The data of your Facebook account (including your e-mail address) will never be linked to data about your views."
+
+#: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialog.constants.ts
+#~ msgid "Osoba"
+#~ msgstr "Person"
+
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-axis-puzzle-ask"
+msgid "Do czego jest Tobie bliżej? Zgadnij teraz!"
+msgstr "Which are you closer to? Guess now!"
+
+#: src/components/results/ModuleIllustration/NolanIllustration/NolanIllustration.constants.ts
+msgid "Prawa dolna ćwiartka"
+msgstr "Bottom right quadrant"
+
+#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts
+msgid "Słuchamy wywiadów w telewizji"
+msgstr "Listening to interviews on TV"
+
+#: src/constants/home.ts
+msgid "Poznaj co wpływa na Twoją orientację"
+msgstr "Learn what shapes your orientation"
+
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-position-puzzle-hit"
+msgid "Postać najbliższa Twoim odpowiedziom to jak dotąd {position}."
+msgstr "So far the character closest to your answers is {position}."
+
+#: src/components/account/AccountSetupForm/utils/useSetupTexts.ts
+msgid "Dbamy o Twoją prywatność. Dane z konta X (w tym adres e-mail) nigdy nie będą powiązane z danymi o Twoich poglądach."
+msgstr "We care about your privacy. The data of your X account (including your e-mail address) will never be linked to data about your views."
+
+#: src/constants/quiz-draft.ts
+msgid "Żadna odpowiedź nie wpływa na wynik"
+msgstr "No answer affects the result"
+
+#: src/constants/home.ts
+msgid "+20K osób"
+msgstr "+20K people"
+
+#: src/components/quiz/QuizHowItWorks/QuizHowItWorks.tsx
+msgid "Od razu, bez rejestracji."
+msgstr "Right away, without signing up."
+
+#: src/components/legal/LegalSummary/LegalSummary.tsx
+msgid "To skrót najważniejszych informacji. Wiążąca jest pełna treść dokumentu poniżej."
+msgstr "This is a short version of the key information. The full document below is the binding one."
+
+#: src/components/account/AccountSetupForm/AccountSetupForm.tsx
+msgid "Tak podpiszemy Twoje quizy. Nazwę zmienisz później w ustawieniach konta."
+msgstr "This is how we will sign your quizzes. You can change the name later in your account settings."
+
+#: src/components/home/PartnersList/PartnersSection/PartnersSection.tsx
+msgid "{title}:"
+msgstr "{title}:"
+
+#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts
+msgid "Wolę nie podawać"
+msgstr "I prefer not to say"
+
+#: src/components/quiz/QuizHowItWorks/QuizHowItWorks.tsx
+msgid "Porównujesz się"
+msgstr "You compare yourself"
+
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-stats-against"
+msgid "Należysz do {percent}% osób, które nie zgadzają się z tezą „{thesis}”."
+msgstr "You are among the {percent}% of people who disagree with the thesis “{thesis}”."
+
+#: src/constants/home.ts
+msgid "+15K osób"
+msgstr "+15K people"
+
+#: src/components/results/NolanChart/utils/useMapDescription.ts
+msgid "{title}. {xAxis}: {x}, {yAxis}: {y}"
+msgstr "{title}. {xAxis}: {x}, {yAxis}: {y}"
+
+#: src/components/survey/SurveyResultsCalculation/SurveyResultsCalculationActions/SurveyResultsCalculationActions.tsx
+msgid "Pełne wyniki"
+msgstr "Full results"
+
+#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts
+msgid "Czytamy programy partii"
+msgstr "Reading the party programmes"
+
+#: src/constants/glossary.ts
+msgid "Klocek strony z wynikami: nagłówek, ranking, pojedyncza oś, oś dwustronna, zestaw osi, kompas, archetyp albo cechy."
+msgstr "A block of the results page: a header, a ranking, a single axis, a two-sided axis, an axis set, a compass, an archetype or traits."
+
+#: src/constants/quiz-draft.ts
+msgid "Dodaj pytania (min. 3)"
+msgstr "Add questions (at least 3)"
+
+#: src/components/shared/ModuleWrapper/ModuleWrapper.tsx
+msgid "Statystyki"
+msgstr "Statistics"
+
+#: src/constants/quiz-draft.ts
+msgid "Wpisz treść odpowiedzi"
+msgstr "Enter the answer text"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/ComparisonModeSelector.constants.ts
+msgid "Ze znajomym"
+msgstr "With a friend"
+
+#: src/constants/home.ts
+msgid "Jaka filozofia Cię reprezentuje?"
+msgstr "Which philosophy represents you?"
+
+#: src/constants/quiz-draft.ts
+msgid "Biegun"
+msgstr "Pole"
+
+#: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts
+msgid "Odwiedź nasz profil na Instagramie"
+msgstr "Visit our Instagram profile"
+
+#: src/constants/glossary.ts
+msgid "Orientacja najbliższa uczestnikowi, pokazana jako postać z opisem."
+msgstr "The orientation closest to the participant, shown as a figure with a description."
+
+#: src/components/results/HorizontalBarChart/HorizontalBarChartCategories/HorizontalBarChartOpenCategory/HorizontalBarChartOpenCategory.tsx
+msgid "Wróć do kategorii"
+msgstr "Back to categories"
+
+#: src/components/shared/TraitPill/utils/useTraitDescription.ts
+msgid "{trait} - tylko {name}"
+msgstr "{trait} - only {name}"
+
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-stats-for"
+msgid "Należysz do {percent}% osób, które popierają tezę „{thesis}”."
+msgstr "You are among the {percent}% of people who support the thesis “{thesis}”."
+
+#: src/components/shared/Header/HeaderNav/HeaderNav.tsx
+msgid "Nawigacja główna"
+msgstr "Main navigation"
+
+#: src/components/survey/SurveyControls/SurveyControlsResetModal/SurveyControlsResetModal.tsx
+msgid "Resetuj quiz"
+msgstr "Reset quiz"
+
+#: src/components/survey/SurveyResultsCalculation/SurveyResultsCalculation.constants.ts
+msgid "Liczenie wyników trwa dłużej niż zwykle. Twoje odpowiedzi są zapisane. Spróbuj ponownie za chwilę."
+msgstr "Calculating your results is taking longer than usual. Your answers are saved. Try again in a moment."
+
+#: src/constants/home.ts
+msgid "<0>Ateny, Sparta czy Kartagina?</0> Zobacz, w którym starożytnym państwie Twoje poglądy miałyby najwięcej zwolenników."
+msgstr "<0>Athens, Sparta or Carthage?</0> See in which ancient state your views would have had the most supporters."
+
+#: src/constants/home.ts
+msgid "600+ pytań"
+msgstr "600+ questions"
+
+#: src/components/account/AccountSetupForm/utils/useSetupTexts.ts
+msgid "Żeby założyć konto, zaakceptuj Regulamin i Politykę prywatności."
+msgstr "To create an account, accept the Terms and the Privacy policy."
+
+#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts
+msgid "Dzielimy przez zero"
+msgstr "Dividing by zero"
+
+#: src/constants/glossary.ts
+msgid "Cechy orientacji, do których uczestnikowi najbliżej, wypisane jako krótkie hasła."
+msgstr "The traits of the orientations the participant is closest to, listed as short phrases."
+
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-halfway"
+msgid "Reszta pytań zajmie ok. {minutes} min."
+msgstr "The rest of the questions will take about {minutes} min."
+
+#: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts
+msgid "Odwiedź nasz profil na GitHub"
+msgstr "Visit our GitHub profile"
+
+#: src/components/survey/SurveyCheckpointPositionPuzzle/utils/usePositionPuzzleDescription.ts
+msgid "{name} jest blisko Ciebie"
+msgstr "{name} is close to you"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonViews.constants.ts
+msgid "Wyniki"
+msgstr "Results"
+
+#: src/components/quiz/QuizStartLink/QuizStartLink.tsx
+msgid "Rozwiąż quiz"
+msgstr "Take the quiz"
+
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-axis-closeness-single"
+msgid "To już wiemy"
+msgstr "This much we know"
+
+#: src/components/survey/SurveyDemographics/SurveyDemographics.constants.ts
+msgid "Wielkość miejsca zamieszkania"
+msgstr "Size of the place you live in"
+
+#: src/constants/quiz-draft.ts
+msgid "Zgadzam się"
+msgstr "Agree"
+
+#: src/components/shared/Footer/FooterLegal/FooterLegal.constants.ts
+msgid "Prywatność"
+msgstr "Privacy"
+
+#: src/constants/glossary.ts
+msgid "Zestaw osi"
+msgstr "Axis set"
+
+#: src/components/quiz/QuizCard/QuizCardHeader/QuizCardToggle/QuizCardToggle.tsx
+msgid "Zwiń"
+msgstr "Collapse"
+
+#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireSession.constants.ts
+msgid "Prawie koniec!"
+msgstr "Almost done!"
+
+#: src/constants/glossary.ts
+msgid "Dopasowanie"
+msgstr "Matching"
+
+#: src/components/shared/Header/HeaderAccount/HeaderAccountMenu/HeaderAccountMenu.tsx
+msgid "Konto"
+msgstr "Account"
+
+#: src/constants/checkpoint.ts
 msgctxt "checkpoint-axis-puzzle-hit"
 msgid "Znasz siebie"
 msgstr "You know yourself"
 
-#: src/components/legal/LegalDocument/LegalDocumentRelated/LegalDocumentRelated.tsx:19
-msgid "Zobacz też:"
-msgstr "See also:"
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/FriendForm/FriendFormNotice/FriendFormNotice.constants.ts
+msgid "Ten wynik pochodzi z innego quizu."
+msgstr "This result comes from another quiz."
 
-#: src/components/home/QuizSection/QuizSectionActions/QuizSectionActions.tsx:24
+#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts
+msgid "Prostujemy osie"
+msgstr "Straightening the axes"
+
+#: src/constants/home.ts
+msgid "9 min"
+msgstr "9 min"
+
+#: src/components/results/Traits/Traits.tsx
+msgid "Brak zdobytych cech"
+msgstr "No traits earned"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/FriendForm/FriendFormNotice/FriendFormNotice.constants.ts
+msgid "To nie jest identyfikator wyników."
+msgstr "This is not a result identifier."
+
+#: src/components/home/QuizSection/QuizSectionTabs/QuizSectionTabs.constants.ts
+#: src/components/shared/OrientationPicker/PickerFilter/PickerFilter.tsx
+msgid "Wszystkie"
+msgstr "All"
+
+#: src/components/quiz/QuizClosingBand/QuizClosingBand.tsx
+msgid "Sprawdź, gdzie jesteś"
+msgstr "See where you stand"
+
+#: src/components/shared/Header/Header.tsx
+msgid "Zamknij menu nawigacji"
+msgstr "Close navigation menu"
+
+#. placeholder {0}: labelOf(active)
+#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts
+msgid "{0} poza miejscem upuszczenia."
+msgstr "{0} is outside a drop place."
+
+#. placeholder {0}: i18n.number(value, { maximumFractionDigits: 2 })
+#: src/components/editor/CategoryImportance/CategoryImportance.tsx
+msgid "Teraz {0}×"
+msgstr "Now {0}×"
+
+#: src/components/editor/WeightMenu/WeightMenuOptions/WeightMenuOptions.tsx
+#: src/constants/glossary.ts
+msgid "Waga odpowiedzi"
+msgstr "Answer weight"
+
+#: src/components/quiz/QuizSimilarQuizzes/QuizSimilarQuizzes.tsx
+msgid "Podobne quizy"
+msgstr "Similar quizzes"
+
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-position-puzzle-ask"
+msgid "Jak myślisz?"
+msgstr "What do you think?"
+
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextLinkForm/RichTextLinkForm.tsx
+msgid "Adres linku"
+msgstr "Link address"
+
+#: src/components/account/AccountSetupForm/AccountSetupForm.tsx
+msgid "Nazwa"
+msgstr "Name"
+
+#: src/components/survey/SurveyControls/SurveyControls.tsx
+msgid "Zacznij od nowa"
+msgstr "Start over"
+
+#: src/components/survey/SurveyControls/SurveyControls.tsx
+msgid "Poprzednie pytanie"
+msgstr "Previous question"
+
+#: src/components/shared/Footer/FooterLeft/FooterLeft.tsx
+msgid "© {currentYear}"
+msgstr "© {currentYear}"
+
+#. placeholder {0}: labelOf(active)
+#. placeholder {1}: labelOf(over)
+#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts
+msgid "Upuszczono {0} na: {1}."
+msgstr "Dropped {0} on: {1}."
+
+#: src/constants/page-heads.ts
+msgid "Rozwiąż quiz myPolitics: odpowiedz na pytania, zobacz swój wynik od razu, bez rejestracji, i porównaj się ze znajomymi."
+msgstr "Take a myPolitics quiz: answer the questions, see your result right away without signing up, and compare yourself with friends."
+
+#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts
+msgid "Przeliczamy jeszcze raz"
+msgstr "Counting once more"
+
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-position-puzzle-miss"
+msgid "Zagadka trwa"
+msgstr "The puzzle goes on"
+
+#: src/components/shared/Footer/FooterLeft/FooterLeft.tsx
+#: src/constants/home.ts
+msgid "myPolitics"
+msgstr "myPolitics"
+
+#: src/components/account/AccountSetupForm/AccountSetupForm.tsx
+#: src/components/editor/ConfirmDeleteModal/ConfirmDeleteModal.tsx
+msgid "Anuluj"
+msgstr "Cancel"
+
+#: src/components/survey/SurveyControls/SurveyControlsResetModal/SurveyControlsResetModal.tsx
+msgid "Czy na pewno chcesz rozpocząć quiz od nowa? Twoje odpowiedzi nie zostaną zapisane."
+msgstr "Are you sure you want to start the quiz over? Your answers will not be saved."
+
+#: src/components/shared/UniversalAxis/UniversalAxis.tsx
+msgid "{name}: brak wyniku"
+msgstr "{name}: no result"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/FriendForm/FriendForm.tsx
+msgid "Identyfikator wyników znajomego"
+msgstr "A friend's result identifier"
+
+#: src/constants/quiz-draft.ts
+msgid "Pionowa w kompasie"
+msgstr "Vertical in the compass"
+
+#: src/components/quiz/QuizCard/QuizCardHeader/QuizCardToggle/QuizCardToggle.tsx
+msgid "Rozwiń"
+msgstr "Expand"
+
+#: src/constants/home.ts
+msgid "5 min"
+msgstr "5 min"
+
+#: src/components/survey/SurveyEmailCapture/SurveyEmailCaptureField/SurveyEmailCaptureField.tsx
+msgid "Adres e-mail"
+msgstr "E-mail address"
+
+#: src/constants/glossary.ts
+msgid "Od ×1 do ×4: ile punktów daje odpowiedź. Wynik orientacji to suma punktów podzielona przez największą sumę, jaką ta orientacja może zdobyć w tym quizie."
+msgstr "From ×1 to ×4: how many points an answer gives. An orientation's score is its sum of points divided by the largest sum it can get in this quiz."
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/FriendForm/FriendForm.tsx
+msgid "Mój identyfikator wyników"
+msgstr "My result identifier"
+
+#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts
+msgid "Szukamy Twojej ćwiartki"
+msgstr "Looking for your quadrant"
+
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-nolan-path-partial"
+msgid "Niezła wędrówka"
+msgstr "Quite a journey"
+
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-nolan-path-full"
+msgid "Dookoła kompasu"
+msgstr "Around the compass"
+
+#: src/constants/home.ts
+msgid "Platformę tworzą wolontariusze ze wsparciem ekspertów. Nie przyjęliśmy ani złotówki ze środków publicznych ani zagranicznych."
+msgstr "The platform is built by volunteers with the support of experts. We have not accepted a single zloty of public or foreign funds."
+
+#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts
+msgid "Mężczyzna"
+msgstr "Man"
+
+#: src/components/survey/SurveyCheckpointNolanPath/utils/useNolanPathDescription.ts
+msgid "Kompas: trasa przeszła przez {count} z 4 ćwiartek. Twoja pozycja jest teraz blisko środka."
+msgstr "Compass: the route has passed through {count} of 4 quadrants. Your position is now near the centre."
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/OrientationList/OrientationList.tsx
+msgid "Szukaj po nazwie"
+msgstr "Search by name"
+
+#: src/constants/home.ts
+msgid "6 min"
+msgstr "6 min"
+
+#: src/components/shared/UniversalAxis/UniversalAxis.tsx
+msgid "{name}: {value}%"
+msgstr "{name}: {value}%"
+
+#: src/constants/glossary.ts
+msgid "Oś dwustronna"
+msgstr "Two-sided axis"
+
+#: src/components/survey/SurveyShortcutKey/SurveyShortcutKey.tsx
+msgid "Spacja"
+msgstr "Space"
+
+#: src/components/survey/SurveyDemographics/SurveyDemographics.constants.ts
+msgid "Wykształcenie"
+msgstr "Education"
+
+#: src/components/account/SignInPanel/SignInPanelError/SignInPanelError.tsx
+msgid "Logowanie przerwane"
+msgstr "Sign-in interrupted"
+
+#. placeholder {0}: labelOf(active)
+#. placeholder {1}: labelOf(over)
+#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts
+msgid "{0} już jest w: {1}. Nic nie zmieniono."
+msgstr "{0} is already in: {1}. Nothing changed."
+
+#: src/components/editor/OrientationPool/OrientationPool.tsx
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/OrientationList/OrientationList.tsx
+#: src/components/shared/GlossaryDrawer/GlossaryDrawer.tsx
+#: src/components/shared/OrientationPicker/OrientationPicker.tsx
+msgid "Nic nie pasuje do wyszukiwania."
+msgstr "Nothing matches the search."
+
+#: src/components/account/SignInPanel/SignInPanel.tsx
+#: src/components/shared/Footer/FooterLegal/FooterLegal.constants.ts
+msgid "Regulamin"
+msgstr "Terms"
+
+#: src/components/quiz/QuizHowItWorks/QuizHowItWorks.tsx
+msgid "Odpowiadasz"
+msgstr "You answer"
+
+#: src/components/legal/LegalDocument/LegalDocumentHistory/LegalDocumentHistoryEntry/LegalDocumentHistoryEntry.tsx
+msgid "Wersja {version} z {day}"
+msgstr "Version {version} of {day}"
+
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-nolan-path-partial"
+msgid "W trakcie wykonywania quizu Twoja pozycja przeszła już przez {count} ćwiartki kompasu!"
+msgstr "During the quiz your position has already passed through {count} quadrants of the compass!"
+
+#: src/constants/home.ts
+msgid "<0>Wróć do czasów transformacji!</0> Sprawdź, do której partii lat 90. byłoby Ci najbliżej."
+msgstr "<0>Go back to the years of transformation!</0> Check which party of the 1990s would have been closest to you."
+
+#: src/components/shared/OrientationSlot/OrientationSlotAdd/OrientationSlotAdd.tsx
+#: src/constants/glossary.ts
+msgid "Orientacja"
+msgstr "Orientation"
+
+#: src/constants/glossary.ts
+msgid "Grupa pytań, np. Transport. Znaczenie mnoży punkty wszystkich pytań w kategorii: ¼× prawie się nie liczy, 2× liczy się podwójnie."
+msgstr "A group of questions, e.g. Transport. The importance multiplies the points of all questions in the category: ¼× barely counts, 2× counts double."
+
+#: src/constants/glossary.ts
+msgid "Quiz może mieć kilka wersji językowych. Główny język jest wersją, z której tłumaczysz."
+msgstr "A quiz can have several language versions. The main language is the version you translate from."
+
+#: src/components/quiz/QuizHowItWorks/QuizHowItWorks.tsx
+msgid "Na tezy, w swoim tempie."
+msgstr "To statements, at your own pace."
+
+#: src/components/results/ResultsScreen/ResultsScreenNotice/ResultsScreenNotice.constants.ts
+msgid "Wynik nie jest jeszcze gotowy"
+msgstr "The result is not ready yet"
+
+#: src/constants/home.ts
+msgid "Eurowyborczy 2024"
+msgstr "European Elections 2024"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonQuestions/QuestionList/QuestionRow/QuestionRow.tsx
+msgid "Ty"
+msgstr "You"
+
+#: src/components/survey/SurveyCheckpointNolanPath/utils/useNolanPathDescription.ts
+msgid "Kompas: trasa przeszła przez {count} z 4 ćwiartek. Twoja pozycja jest teraz w podświetlonej ćwiartce."
+msgstr "Compass: the route has passed through {count} of 4 quadrants. Your position is now in the highlighted quadrant."
+
+#: src/constants/home.ts
+msgid "<0>Poznaj najbliższe sobie europejskie frakcje!</0> Dowiesz się także, która z nich jest Tobie najbliższa w określonych tematach."
+msgstr "<0>Meet the European political groups closest to you!</0> You will also learn which of them is closest to you on particular topics."
+
+#. placeholder {0}: labelOf(active)
+#. placeholder {1}: labelOf(over)
+#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts
+msgid "{0} nad: {1}."
+msgstr "{0} over: {1}."
+
+#: src/components/legal/LegalDocument/LegalDocumentHistory/LegalDocumentHistory.tsx
+msgid "Historia wersji"
+msgstr "Version history"
+
+#: src/constants/quiz-draft.ts
+msgid "Organizacja"
+msgstr "Organisation"
+
+#: src/constants/comparison.ts
+msgid "Niezgodność"
+msgstr "Disagreement"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/FriendForm/FriendFormNotice/FriendFormNotice.constants.ts
+msgid "Wymień się identyfikatorami wyników ze znajomym, aby porównać wzajemnie swoje odpowiedzi."
+msgstr "Swap result identifiers with a friend to compare your answers."
+
+#: src/components/quiz/QuizHowItWorks/QuizHowItWorks.tsx
+msgid "Ze znajomymi, kiedy chcesz."
+msgstr "With friends, whenever you want."
+
+#: src/components/results/Archetype/ArchetypeFoot/ArchetypeFoot.tsx
+msgid "Pełny opis"
+msgstr "Full description"
+
+#: src/components/shared/Header/HeaderAccount/HeaderAccountSignIn/HeaderAccountSignIn.tsx
+msgid "Zaloguj się"
+msgstr "Sign in"
+
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-new-trait"
+msgid "Masz nową cechę: „{trait}”... to dobrze, niedobrze?"
+msgstr "You have a new trait: “{trait}”... good, bad?"
+
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-position-puzzle-miss"
+msgid "To nie ta opcja. Kto jest najbliżej? Odpowiedź czeka w wynikach."
+msgstr "It is not this option. Who is closest? The answer is waiting in the results."
+
+#: src/components/account/SignInPanel/SignInPanelError/SignInPanelError.tsx
+msgid "Nie udało się zalogować. Spróbuj jeszcze raz."
+msgstr "Signing in did not work. Please try again."
+
+#: src/components/results/ResultsScreen/ResultsScreenNotice/ResultsScreenNotice.constants.ts
+msgid "Ten quiz nie ma jeszcze widoku wyników"
+msgstr "This quiz has no result view yet"
+
+#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts
+msgid "Średnie"
+msgstr "Secondary"
+
+#: src/components/account/AccountSetupForm/AccountSetupForm.tsx
+msgid "Gotowe"
+msgstr "Done"
+
+#: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts
+msgid "Odwiedź nasz profil na Facebooku"
+msgstr "Visit our Facebook profile"
+
+#: src/components/survey/SurveySaturatedProgressBar/SurveySaturatedProgressBar.tsx
+msgid "Postęp quizu"
+msgstr "Quiz progress"
+
+#: src/components/shared/Header/HeaderAccount/HeaderAccountMenu/HeaderAccountMenu.tsx
+#: src/components/shared/Header/HeaderAccount/HeaderAccountPhone/HeaderAccountPhone.tsx
+msgid "Wyloguj się"
+msgstr "Sign out"
+
+#: src/constants/quiz-draft.ts
+msgid "Miejsca"
+msgstr "Places"
+
+#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts
+msgid "Aby podnieść, naciśnij spację albo Enter. Strzałki przesuwają, spacja albo Enter upuszcza, Escape anuluje."
+msgstr "To pick up, press Space or Enter. The arrows move, Space or Enter drops, Escape cancels."
+
+#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts
+msgid "Miasto do 50 tys. mieszkańców"
+msgstr "Town of up to 50,000 residents"
+
+#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts
+msgid "Obradujemy przy okrągłym stole"
+msgstr "Deliberating at the round table"
+
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-axis-closeness-single"
+msgid "Skala „{orientation}”: jak dotąd wysoki wynik."
+msgstr "The “{orientation}” scale: a high score so far."
+
+#: src/components/quiz/QuizIdentityGallery/QuizIdentityGalleryButtons/QuizIdentityGalleryButtons.tsx
+msgid "Poprzednie tożsamości"
+msgstr "Previous identities"
+
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-position-puzzle-hit"
+msgid "Jest!"
+msgstr "Got it!"
+
+#: src/components/survey/SurveyCheckpointStats/utils/useStatsSliceNames.ts
+msgid "Przeciw"
+msgstr "Against"
+
+#: src/constants/glossary.ts
+msgid "Kilka osi jedna pod drugą, każda ze znacznikiem wyniku uczestnika."
+msgstr "Several axes one under another, each with a marker of the participant's result."
+
+#: src/components/editor/ImageDrop/ImageDropMessage/ImageDropMessage.tsx
+msgid "Nie udało się odczytać obrazu."
+msgstr "The image could not be read."
+
+#: src/components/survey/SurveyDemographics/SurveyDemographicsInfo/SurveyDemographicsInfo.tsx
+msgid "Powyższe dane w przyszłości pozwolą Ci porównać się z innymi!"
+msgstr "This will let you compare yourself with others in the future!"
+
+#: src/components/account/SignInPanel/SignInPanelError/SignInPanelError.tsx
+msgid "Okno {inflectedName} zostało zamknięte przed końcem logowania. Spróbuj jeszcze raz."
+msgstr "The {inflectedName} window was closed before signing in finished. Please try again."
+
+#: src/constants/home.ts
+msgid "+40K osób"
+msgstr "+40K people"
+
+#: src/constants/quiz-draft.ts
+msgid "Pytanie ma bardzo dużo odpowiedzi"
+msgstr "The question has very many answers"
+
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-halfway"
+msgid "Do końca quizu zostało ok. {minutes} min."
+msgstr "About {minutes} min. left until the end of the quiz."
+
+#: src/components/editor/CategoryImportance/CategoryImportance.tsx
+msgid "Znaczenie kategorii"
+msgstr "Category importance"
+
+#: src/components/survey/SurveyCheckpointAxisPuzzle/utils/useAxisPuzzleDescription.ts
+msgid "„{start}” i „{end}”: bliżej Ci do strony „{leading}”"
+msgstr "“{start}” and “{end}”: you are closer to the “{leading}” side"
+
+#: src/components/results/ResultsColumns/ResultsColumn/ResultsModule/ModuleDrawing/ModuleInfoDialog/ModuleInfoDialog.tsx
+#: src/components/shared/ModuleWrapper/ModuleWrapper.tsx
+msgid "Informacje"
+msgstr "Information"
+
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-axis-puzzle-ask"
+msgid "Mała zagadka"
+msgstr "A little puzzle"
+
+#: src/components/results/MultiAxisChart/GroupListItem/GroupListItem.tsx
+msgid "Pokaż grupę: {name}"
+msgstr "Show group: {name}"
+
+#: src/components/editor/OrientationPool/OrientationPool.tsx
+#: src/components/shared/OrientationPicker/OrientationPicker.tsx
+msgid "Szukaj orientacji"
+msgstr "Search orientations"
+
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-position-puzzle-hit"
+msgid "{position} jest do Ciebie bardzo blisko na tym etapie quizu."
+msgstr "{position} is very close to you at this stage of the quiz."
+
+#: src/constants/home.ts
+msgid "+10K osób"
+msgstr "+10K people"
+
+#: src/constants/page-heads.ts
+msgid "Najbardziej zaawansowany test poglądów politycznych. Poznaj swoją tożsamość, najbliższą ideologię i partię, a wynik porównaj ze znajomymi."
+msgstr "The most advanced test of political views. Discover your identity, your closest ideology and party, and compare the result with friends."
+
+#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts
+msgid "Zasadnicze zawodowe"
+msgstr "Basic vocational"
+
+#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts
+msgid "Kolorujemy wykresy"
+msgstr "Colouring the charts"
+
+#: src/root.tsx
+msgid "Logo myPolitics"
+msgstr "myPolitics logo"
+
+#: src/constants/quiz-draft.ts
+msgid "Quiz ma bardzo dużo kategorii"
+msgstr "The quiz has very many categories"
+
+#: src/components/results/AxisRow/AxisRow.tsx
+msgid "<0>{displayName} </0><1><2>—</2> {displayLeadName}</1>"
+msgstr "<0>{displayName} </0><1><2>—</2> {displayLeadName}</1>"
+
+#: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts
+msgid "Odwiedź nasz profil na X"
+msgstr "Visit our X profile"
+
+#. The provider's name after a preposition
+#: src/constants/auth.ts
+msgid "Facebooka"
+msgstr "Facebook"
+
+#: src/components/results/ResultsScreen/ResultsScreenNotice/ResultsScreenNotice.constants.ts
+msgid "Sprawdź, czy adres jest pełny."
+msgstr "Check that the address is complete."
+
+#: src/components/results/ModuleIllustration/NolanIllustration/NolanIllustration.constants.ts
+msgid "Lewa górna ćwiartka"
+msgstr "Top left quadrant"
+
+#: src/constants/home.ts
+msgid "Algorytm jest jawny"
+msgstr "The algorithm is open"
+
+#: src/components/shared/Footer/FooterLeft/FooterLeft.tsx
+msgid "Generacja Innowacja"
+msgstr "Generacja Innowacja"
+
+#: src/constants/quiz-draft.ts
+msgid "Organizacje"
+msgstr "Organisations"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonQuestions/QuestionFilter/QuestionFilter.tsx
+msgid "Tylko niezgodność"
+msgstr "Only disagreements"
+
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-position-puzzle-miss"
+msgid "Nie tym razem"
+msgstr "Not this time"
+
+#: src/components/account/AccountSetupForm/utils/useSetupTexts.ts
+msgid "Nazwa musi mieć co najmniej 2 znaki."
+msgstr "The name needs at least 2 characters."
+
+#: src/constants/quiz-draft.ts
+msgid "Quiz ma bardzo dużo orientacji"
+msgstr "The quiz has very many orientations"
+
+#: src/components/results/Archetype/ArchetypeLeader/ArchetypeLeader.tsx
+#: src/components/results/ResultsHeader/ResultsHeader.tsx
+msgid "Brak dopasowania"
+msgstr "No match"
+
+#: src/components/legal/LegalDocument/LegalDocumentRelated/LegalDocumentRelated.constants.ts
+msgid "Jak przetwarzamy dane?"
+msgstr "How we process data"
+
+#: src/constants/auth.ts
+msgid "Kontynuuj z Facebookiem"
+msgstr "Continue with Facebook"
+
+#: src/components/results/HorizontalBarChart/HorizontalBarChartCategories/HorizontalBarChartCategoryList/HorizontalBarChartCategoryList.tsx
+msgid "Pokaż kategorię"
+msgstr "Show category"
+
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-stats-for"
+msgid "Rzadki okaz"
+msgstr "A rare specimen"
+
+#: src/constants/quiz-draft.ts
+msgid "Dodaj moduł wyników"
+msgstr "Add a result module"
+
+#: src/components/account/SignInPanel/SignInPanelError/SignInPanelError.tsx
+msgid "{name} nie odpowiada"
+msgstr "{name} is not responding"
+
+#: src/components/survey/SurveyCategorySelect/SurveyCategorySelectPrompt/SurveyCategorySelectPrompt.tsx
+msgid "{count, plural, one {Wybierz # najważniejszy dla Ciebie temat.} few {Wybierz # najważniejsze dla Ciebie tematy.} many {Wybierz # najważniejszych dla Ciebie tematów.} other {Wybierz # najważniejszych dla Ciebie tematów.}}"
+msgstr "{count, plural, one {Choose the # topic that matters most to you.} other {Choose the # topics that matter most to you.}}"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/AgreementBar/AgreementBar.tsx
+msgid "Cofnij porównanie"
+msgstr "End the comparison"
+
+#: src/components/survey/SurveyQuestion/SurveyQuestionExplanation/SurveyQuestionExplanation.constants.ts
+msgid "Sprawdź wyjaśnienie"
+msgstr "Check the explanation"
+
+#: src/constants/quiz-draft.ts
+msgid "Uzupełnij oś"
+msgstr "Complete the axis"
+
+#: src/constants/glossary.ts
+msgid "Grupuje orientacje: organizacja, idea, tożsamość, wartość, styl, postać, miejsce, biegun albo inne. Widzisz tylko typy, które mają orientacje."
+msgstr "Groups orientations: organisation, idea, identity, value, style, figure, place, pole or other. You only see the types that have orientations."
+
+#: src/constants/quiz-draft.ts
+msgid "Uzupełnij moduł wyników"
+msgstr "Complete the result module"
+
+#: src/components/account/AccountSetupForm/AccountSetupForm.tsx
+#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireSession.constants.ts
+msgid "Prawie gotowe"
+msgstr "Almost ready"
+
+#: src/components/results/ModuleIllustration/NolanIllustration/NolanIllustration.tsx
+msgid "Kompas: kropka pokazuje Twoje miejsce na dwóch osiach, a ćwiartka, w której stoi, je nazywa."
+msgstr "The compass: the dot shows where you stand on two axes, and the quadrant it stands in names it."
+
+#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts
+msgid "Liczymy, nie oceniamy"
+msgstr "Counting, not judging"
+
+#: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialogBody/OrientationDetailsDialogBody.tsx
+msgid "Pokaż pełny opis"
+msgstr "Show the full description"
+
+#: src/components/survey/SurveyResultsCalculation/SurveyResultsCalculation.constants.ts
+msgid "Nie udało się zapisać Twoich odpowiedzi. Sprawdź połączenie i spróbuj ponownie."
+msgstr "Your answers could not be saved. Check your connection and try again."
+
+#: src/components/shared/GlossaryDrawer/GlossaryDrawer.tsx
+msgid "Szukaj pojęcia"
+msgstr "Search terms"
+
+#: src/constants/glossary.ts
+#: src/constants/quiz-draft.ts
+msgid "Bieguny"
+msgstr "Poles"
+
+#: src/components/quiz/FeaturedQuizBanner/FeaturedQuizBanner.tsx
+msgid "Podgląd wyników quizu myPolitics"
+msgstr "Preview of the myPolitics quiz results"
+
+#: src/components/quiz/QuizLearnSection/QuizLearnRow/QuizLearnRowIllustration/QuizLearnRowIllustration.tsx
+msgid "Centrum"
+msgstr "Centre"
+
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-stats-against"
+msgid "Pod prąd"
+msgstr "Against the current"
+
+#: src/components/quiz/QuizExampleResults/QuizExampleResults.tsx
+msgid "Przykładowy wynik {number} z {count}"
+msgstr "Example result {number} of {count}"
+
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-axis-puzzle-ask"
+msgid "Jak myślisz?"
+msgstr "What do you think?"
+
+#: src/components/quiz/QuizLearnMap/QuizLearnMap.tsx
+msgid "Odpowiedzi przesuwają kropkę po mapie poglądów, aż stanie blisko środka mapy."
+msgstr "Answers move the dot across the map of views until it settles near the middle of the map."
+
+#: src/components/quiz/QuizLanding/QuizLandingLoadError/QuizLandingLoadError.tsx
+#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireLoadError/SurveyQuestionnaireLoadError.tsx
+msgid "Nie udało się wczytać quizu"
+msgstr "The quiz could not be loaded"
+
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-nolan-path-partial"
+msgid "Trochę Cię nosi"
+msgstr "You do get around"
+
+#: src/components/legal/LegalSummary/LegalSummary.tsx
+msgid "Najważniejsze w skrócie"
+msgstr "Key points in brief"
+
+#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.tsx
+msgid "Wybierz wszystkie cztery pola albo pomiń"
+msgstr "Pick all four fields or skip"
+
+#. Ends the one-line preview of an explanation, right after the trigger phrase, e.g. 'Obraza uczuć religijnych to...'.
+#: src/components/survey/SurveyQuestion/SurveyQuestionExplanation/SurveyQuestionExplanation.constants.ts
+msgctxt "survey question: explanation preview ellipsis"
+msgid "..."
+msgstr "..."
+
+#: src/constants/quiz-draft.ts
+msgid "Pozioma w kompasie"
+msgstr "Horizontal in the compass"
+
+#: src/components/results/MultiAxisChart/OpenGroup/OpenGroup.tsx
+msgid "Wróć do grup, zamknij grupę: {name}"
+msgstr "Back to groups, close group: {name}"
+
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-axis-puzzle-miss"
+msgid "Wyszło inaczej, niż się spodziewasz."
+msgstr "It came out differently than you expect."
+
+#: src/components/shared/Header/HeaderNav/HeaderNav.constants.ts
+msgid "Quizy"
+msgstr "Quizzes"
+
+#: src/constants/home.ts
+msgid "<0>Quiz dla wytrwałych.</0> Ponad 600 pytań, które prześwietlą Twoje poglądy w każdym szczególe."
+msgstr "<0>A quiz for the persistent.</0> Over 600 questions that examine your views in every detail."
+
+#. A word underlined in a quiz statement wherever it stands as a whole word. Translate it as the negation of the language.
+#: src/components/survey/SurveyQuestion/SurveyQuestionStatement/SurveyQuestionStatement.constants.ts
+msgctxt "survey question: emphasised phrase"
+msgid "nie"
+msgstr "not"
+
+#: src/constants/home.ts
+msgid "<0>Najbardziej zaawansowany test poglądów politycznych.</0> Poznaj swoją tożsamość, najbliższą ideologię, partię i porównaj ze znajomymi!"
+msgstr "<0>The most advanced test of political views.</0> Discover your identity, your closest ideology and party, and compare with your friends!"
+
+#: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts
+msgid "Odwiedź nasz profil na Telegramie"
+msgstr "Visit our Telegram profile"
+
+#: src/components/survey/SurveyCheckpoint/SurveyCheckpoint.tsx
+msgid "Checkpoint"
+msgstr "Checkpoint"
+
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-axis-closeness-double"
+msgid "Jak dotąd strona „{leading}” wyprzedza u Ciebie stronę „{other}”."
+msgstr "So far the “{leading}” side is ahead of the “{other}” side for you."
+
+#: src/constants/quiz-draft.ts
+msgid "Prawa strona"
+msgstr "Right side"
+
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextLinkForm/RichTextLinkForm.tsx
+msgid "Zapisz"
+msgstr "Save"
+
+#: src/constants/quiz-draft.ts
+msgid "Wpisz tytuł quizu"
+msgstr "Enter the quiz title"
+
+#: src/constants/quiz-draft.ts
+msgid "Idea"
+msgstr "Idea"
+
+#: src/components/editor/ImageDrop/ImageDrop.tsx
+msgid "albo przeciągnij tutaj"
+msgstr "or drag it here"
+
+#: src/components/quiz/QuizLearnSection/utils/useLearnRowCopy.ts
+msgid "Dwie osie - gospodarka i światopogląd - i Twoje miejsce między nimi."
+msgstr "Two axes - the economy and worldview - and your place between them."
+
+#: src/components/quiz/QuizLandingBand/utils/useQuizFacts.ts
+msgid "ok. {time} min"
+msgstr "about {time} min"
+
+#: src/components/survey/SurveyCheckpointAxisPuzzle/utils/useAxisPuzzleDescription.ts
+msgid "„{start}” i „{end}”: wynik ukryty"
+msgstr "“{start}” and “{end}”: the reading is hidden"
+
+#: src/constants/glossary.ts
+msgid "Orientacje na końcach osi. Na jednym końcu może być kilka orientacji."
+msgstr "The orientations at the ends of an axis. One end can have several orientations."
+
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-halfway"
+msgid "Teraz już z górki"
+msgstr "Downhill from here"
+
+#: src/components/legal/LegalDocument/LegalDocumentRelated/LegalDocumentRelated.tsx
+msgid "Inne dokumenty"
+msgstr "Other documents"
+
+#: src/constants/quiz-draft.ts
+msgid "Quiz ma bardzo dużo osi"
+msgstr "The quiz has very many axes"
+
+#: src/components/home/QuizSection/QuizSectionTabs/QuizSectionTabs.constants.ts
+msgid "Społecznościowe"
+msgstr "Community"
+
+#: src/constants/quiz-draft.ts
+msgid "Postać"
+msgstr "Character"
+
+#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts
+msgid "Rozpoczynamy trzecie czytanie"
+msgstr "Starting the third reading"
+
+#: src/constants/quiz-draft.ts
+msgid "Wpisz treść pytania"
+msgstr "Enter the question text"
+
+#: src/components/results/ResultsHeader/ResultsHeaderTabs/ResultsHeaderTabs.tsx
+msgid "Twoje wyniki"
+msgstr "Your results"
+
+#: src/components/editor/ImageDrop/ImageDropMessage/ImageDropMessage.tsx
+msgid "Ten plik ma {megabytes} MB. Wybierz mniejszy."
+msgstr "This file is {megabytes} MB. Choose a smaller one."
+
+#: src/constants/home.ts
+msgid "Warszawski Radar Wyborczy"
+msgstr "Warsaw Election Radar"
+
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-position-puzzle-ask"
+msgid "Zgadnij, kto to"
+msgstr "Guess who"
+
+#: src/constants/quiz-draft.ts
+msgid "Dodaj odpowiedzi"
+msgstr "Add answers"
+
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-position-puzzle-miss"
+msgid "Pudło!"
+msgstr "Missed!"
+
+#: src/constants/glossary.ts
+msgid "Para przeciwnych stron, np. Miasto pieszych - Miasto kierowców. Wynik pokazuje, do której strony uczestnikowi bliżej."
+msgstr "A pair of opposite sides, e.g. City of pedestrians - City of drivers. The result shows which side the participant is closer to."
+
+#: src/components/account/AccountSetupForm/utils/useSetupTexts.ts
+msgid "Konto mogą założyć osoby, które mają ukończone 16 lat."
+msgstr "You need to be 16 or older to create an account."
+
+#: src/constants/home.ts
+msgid "Filozoficzny"
+msgstr "Philosophical"
+
+#: src/components/legal/LegalDocument/LegalDocumentHeader/LegalDocumentHeader.tsx
+msgid "Obowiązuje od"
+msgstr "In force from"
+
+#: src/components/survey/SurveyCheckpointStats/utils/useStatsDescription.ts
+msgid "{name}: {percent}%"
+msgstr "{name}: {percent}%"
+
+#: src/constants/glossary.ts
+msgid "Pojedyncza oś"
+msgstr "Single axis"
+
+#: src/constants/home.ts
+msgid "Wyborczy 2023"
+msgstr "Elections 2023"
+
+#: src/components/survey/SurveyEmailCapture/SurveyEmailCaptureConsent/SurveyEmailCaptureConsent.tsx
+msgid "Dbamy o Twoją prywatność, Twoje dane osobowe (w tym adres e-mail) nigdy nie będą powiązane z danymi o Twoich poglądach."
+msgstr "We care about your privacy: your personal data (including your e-mail address) will never be linked to data about your views."
+
+#: src/constants/quiz-draft.ts
+msgid "Zwykła oś"
+msgstr "Regular axis"
+
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-stats-against"
+msgid "Jesteś w małej grupie"
+msgstr "You are in a small group"
+
+#: src/components/results/ModuleIllustration/HorizontalBarIllustration/HorizontalBarIllustration.tsx
+msgid "Ranking: paski od najbliższej do najdalszej orientacji."
+msgstr "A ranking: bars from the closest orientation to the farthest."
+
+#: src/components/quiz/QuizIdentityGallery/QuizIdentityGallery.tsx
+msgid "Kim możesz być"
+msgstr "Who you can be"
+
+#: src/components/survey/SurveyResultsCalculation/SurveyResultsCalculationActions/SurveyResultsCalculationActions.tsx
+msgid "Pobierz"
+msgstr "Download"
+
+#: src/constants/auth.ts
+msgid "Kontynuuj z X"
+msgstr "Continue with X"
+
+#: src/components/editor/ConfirmDeleteModal/ConfirmDeleteModal.tsx
+msgid "Usuń"
+msgstr "Delete"
+
+#: src/components/results/ModuleIllustration/SingleAxisIllustration/SingleAxisIllustration.tsx
+msgid "Pasek wypełnia się do Twojego wyniku na osi."
+msgstr "The bar fills up to your score on the axis."
+
+#: src/components/results/ResultsHeader/ResultsHeaderTabs/ResultsHeaderTabs.tsx
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/ComparisonModeSelector.tsx
+msgid "Tryb porównania"
+msgstr "Comparison mode"
+
+#: src/components/shared/Footer/FooterLegal/FooterLegal.constants.ts
+msgid "O nas"
+msgstr "About"
+
+#: src/constants/glossary.ts
+msgid "Jedna oś z dwoma przeciwnymi stronami. Znacznik pokazuje, do której strony uczestnikowi bliżej."
+msgstr "One axis with two opposite sides. The marker shows which side the participant is closer to."
+
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-nolan-path-partial"
+msgid "Twoje odpowiedzi prowadzą już przez {count} ćwiartki kompasu."
+msgstr "Your answers have already led through {count} quadrants of the compass."
+
+#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts
+msgid "Wyższe"
+msgstr "Higher"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonQuestions/QuestionList/QuestionRow/Side/Answer/Answer.tsx
+#: src/components/survey/SurveyCheckpointStats/utils/useStatsSliceNames.ts
+msgid "Brak odpowiedzi"
+msgstr "No answer"
+
+#: src/constants/quiz-draft.ts
+msgid "Quiz ma bardzo dużo pytań"
+msgstr "The quiz has very many questions"
+
+#: src/constants/quiz-draft.ts
+msgid "Miejsce"
+msgstr "Place"
+
+#: src/constants/home.ts
+msgid "<0>Powiedz, czego słuchasz.</0> Dowiedz się, jakim typem słuchacza jesteś i z kim dzielisz gust."
+msgstr "<0>Tell us what you listen to.</0> Find out what kind of listener you are and who shares your taste."
+
+#: src/components/legal/LegalDocument/LegalDocumentRelated/LegalDocumentRelated.constants.ts
+msgid "Regulamin serwisu"
+msgstr "Terms of service"
+
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-new-trait"
+msgid "Do Twojego profilu trafia cecha „{trait}”. Co Ty na to?"
+msgstr "The trait “{trait}” joins your profile. What do you make of it?"
+
+#: src/constants/quiz-draft.ts
+msgid "Quiz ma bardzo dużo modułów wyników"
+msgstr "The quiz has very many result modules"
+
+#: src/components/results/ModuleIllustration/NolanIllustration/NolanIllustration.constants.ts
+msgid "Prawa górna ćwiartka"
+msgstr "Top right quadrant"
+
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-halfway"
+msgid "To już prawie koniec, pozostałe pytania zajmą ok. {minutes} min."
+msgstr "Almost done, the remaining questions will take about {minutes} min."
+
+#: src/components/quiz/QuizLearnSection/utils/useLearnRowCopy.ts
+msgid "Pełny ranking, od najbliższego do najdalszego, w procentach."
+msgstr "The full ranking, from the closest to the farthest, in percent."
+
+#: src/constants/home.ts
+msgid "10 min"
+msgstr "10 min"
+
+#: src/pages/login.tsx
+msgid "Zaloguj się lub załóż konto"
+msgstr "Sign in or create an account"
+
+#: src/constants/quiz-draft.ts
+msgid "Wskaż orientacje w nagłówku"
+msgstr "Choose the orientations of the header"
+
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-axis-puzzle-miss"
+msgid "No proszę"
+msgstr "Well, look at that"
+
+#: src/constants/home.ts
+msgid "90 min"
+msgstr "90 min"
+
+#: src/constants/home.ts
+msgid "Najdłuższy quiz na myPolitics!"
+msgstr "The longest quiz on myPolitics!"
+
+#: src/constants/home.ts
+msgid "<0>Poznaj najbliższe sobie komitety wyborcze!</0> Dowiesz się także, który z nich jest Tobie najbliższy w określonych tematach."
+msgstr "<0>Meet the electoral committees closest to you!</0> You will also learn which of them is closest to you on particular topics."
+
+#: src/components/editor/OrientationTypeSelect/OrientationTypeSelect.tsx
+#: src/components/shared/OrientationPicker/PickerFilter/PickerFilter.tsx
+#: src/constants/glossary.ts
+msgid "Typ orientacji"
+msgstr "Orientation type"
+
+#: src/components/survey/SurveyDemographics/SurveyDemographics.constants.ts
+msgid "Płeć"
+msgstr "Gender"
+
+#: src/components/shared/OrientationPill/OrientationPillRemove/OrientationPillRemove.tsx
+msgid "Usuń: {name}"
+msgstr "Remove: {name}"
+
+#: src/components/survey/SurveyDemographics/SurveyDemographicsModal/SurveyDemographicsModal.tsx
+msgid "Dzięki Twoim odpowiedziom w tej sekcji będziemy mogli przeanalizować Twoje wyniki w przyszłości w celu poprawienia działania quizu, a także przygotowania analiz na data.mypolitics.pl."
+msgstr "Your answers in this section let us analyse results in the future, to improve the quiz and to prepare analyses on data.mypolitics.pl."
+
+#: src/components/survey/SurveyEmailCapture/SurveyEmailCaptureField/SurveyEmailCaptureField.tsx
+msgid "Wpisz pełny adres e-mail, na przykład twoj@mail.com."
+msgstr "Enter a full e-mail address, for example your@mail.com."
+
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-nolan-path-full"
+msgid "Twoja pozycja odwiedziła już każdą z czterech ćwiartek."
+msgstr "Your position has now visited each of the four quadrants."
+
+#: src/components/shared/Header/HeaderNav/HeaderNav.constants.ts
+msgid "Debaty"
+msgstr "Debates"
+
+#: src/constants/home.ts
+msgid "+1.5M osób"
+msgstr "+1.5M people"
+
+#: src/components/legal/LegalDocument/LegalDocumentHeader/LegalDocumentHeader.tsx
+msgid "Ostatnia zmiana treści"
+msgstr "Last change of the text"
+
+#: src/constants/glossary.ts
+msgid "Przypisanie orientacji do odpowiedzi. Kto wybierze tę odpowiedź, zbliża się do przypisanych orientacji."
+msgstr "Assigning orientations to an answer. Whoever picks that answer moves closer to the assigned orientations."
+
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-nolan-path-full"
+msgid "Komplet!"
+msgstr "Full set!"
+
+#: src/components/results/NolanChart/utils/useMapDescription.ts
+msgid "{name}: {quadrant}"
+msgstr "{name}: {quadrant}"
+
+#: src/components/survey/SurveyCheckpointPositionPuzzle/utils/usePositionPuzzleDescription.ts
+msgid "Ukryta postać jest blisko Ciebie"
+msgstr "A hidden character is close to you"
+
+#: src/constants/quiz-draft.ts
+msgid "Lewa strona"
+msgstr "Left side"
+
+#: src/constants/home.ts
+msgid "15 min"
+msgstr "15 min"
+
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextToolbar.tsx
+msgid "Formatowanie"
+msgstr "Formatting"
+
+#: src/components/survey/SurveyCheckpointStats/utils/useStatsSliceNames.ts
+msgid "Za"
+msgstr "For"
+
+#: src/components/quiz/QuizLandingBand/utils/useQuizFacts.ts
+msgid "{questionCount, plural, one {# pytanie} few {# pytania} many {# pytań} other {# pytania}}"
+msgstr "{questionCount, plural, one {# question} other {# questions}}"
+
+#: src/components/shared/Header/HeaderAccount/HeaderAccountMenu/HeaderAccountMenu.tsx
+#: src/components/shared/Header/HeaderAccount/HeaderAccountPhone/HeaderAccountPhone.tsx
+msgid "Nie udało się wylogować. Spróbuj jeszcze raz."
+msgstr "Signing out did not work. Please try again."
+
+#: src/components/quiz/QuizIdentityGallery/QuizIdentityGalleryButtons/QuizIdentityGalleryButtons.tsx
+msgid "Następne tożsamości"
+msgstr "Next identities"
+
+#: src/components/results/HorizontalBarChart/HorizontalBarChartCategories/HorizontalBarChartCategoryHeading/HorizontalBarChartCategoryHeading.tsx
+#: src/components/results/NolanChart/utils/useNolanTitle.ts
+#: src/components/shared/UniversalAxis/UniversalAxis.tsx
+msgid "Brak wyniku"
+msgstr "No result"
+
+#: src/constants/quiz-draft.ts
+msgid "Idee"
+msgstr "Ideas"
+
+#: src/components/results/ModuleIllustration/DoubleAxisIllustration/DoubleAxisIllustration.tsx
+msgid "Przesuń wynik między biegunami"
+msgstr "Move the score between the poles"
+
+#: src/constants/quiz-draft.ts
+msgid "Nie zgadzam się"
+msgstr "Disagree"
+
+#: src/components/account/AccountSetupForm/AccountSetupFormConsents/AccountSetupFormConsents.tsx
+msgid "<0>Regulamin</0> i <1>Politykę prywatności</1>."
+msgstr "the <0>Terms</0> and the <1>Privacy policy</1>."
+
+#: src/constants/page-heads.ts
+msgid "Quiz prezydencki 2025"
+msgstr "Presidential quiz 2025"
+
+#. placeholder {0}: labelOf(active)
+#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts
+msgid "Podniesiono: {0}."
+msgstr "Picked up: {0}."
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/FriendForm/FriendFormIdentifier/FriendFormIdentifier.constants.ts
+msgid "Skopiowano identyfikator."
+msgstr "Identifier copied."
+
+#: src/constants/home.ts
+msgid "+25K osób"
+msgstr "+25K people"
+
+#: src/constants/glossary.ts
+msgid "Języki quizu"
+msgstr "Quiz languages"
+
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-axis-closeness-double"
+msgid "Szala się przechyla"
+msgstr "The scales are tipping"
+
+#: src/constants/quiz-draft.ts
+msgid "Wartość"
+msgstr "Value"
+
+#: src/components/account/SignInPanel/SignInPanel.tsx
+msgid "Czekamy na {inflectedName}…"
+msgstr "Waiting for {inflectedName}…"
+
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextLinkForm/RichTextLinkForm.tsx
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextToolbar.tsx
+msgid "Link"
+msgstr "Link"
+
+#: src/components/results/HorizontalBarChart/HorizontalBarChartFlatList/HorizontalBarChartFlatList.tsx
+msgid "Pokaż wszystkie"
+msgstr "Show all"
+
+#: src/components/survey/SurveyCheckpointHalfway/SurveyCheckpointHalfway.tsx
+msgid "{percent}%"
+msgstr "{percent}%"
+
+#: src/components/survey/SurveyShortcutKey/SurveyShortcutKey.tsx
+msgid "Backspace"
+msgstr "Backspace"
+
+#: src/constants/quiz-draft.ts
+msgid "Jednokrotny wybór"
+msgstr "Single choice"
+
+#: src/constants/page-heads.ts
+msgid "Sprawdź, który kandydat w wyborach prezydenckich 2025 ma poglądy najbliższe Twoim, i porównaj z nimi swoje odpowiedzi."
+msgstr "See which candidate in the 2025 presidential election holds the views closest to yours, and compare your answers with theirs."
+
+#: src/components/survey/SurveyEmailCapture/SurveyEmailCapture.tsx
+msgid "Wyślemy na Twój e-mail link do wyników, dzięki czemu łatwo do nich wrócisz."
+msgstr "We will e-mail you a link to your results, so you can easily come back to them."
+
+#: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts
+msgid "Odwiedź nasz kanał na YouTube"
+msgstr "Visit our YouTube channel"
+
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextToolbar.tsx
+msgid "Kursywa"
+msgstr "Italic"
+
+#: src/components/results/MultiAxisChart/GroupListItem/GroupListItem.tsx
+msgid "Pokaż grupę"
+msgstr "Show group"
+
+#: src/constants/home.ts
+msgid "7 min"
+msgstr "7 min"
+
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-axis-closeness-single"
+msgid "Twój wynik na skali „{orientation}” jest wysoki!"
+msgstr "Your score on the “{orientation}” scale is high!"
+
+#: src/components/home/QuizSection/QuizSectionActions/QuizSectionActions.tsx
 msgid "Zobacz więcej"
 msgstr "See more"
 
-#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.tsx:28
-#: src/components/survey/SurveyResultsCalculation/SurveyResultsCalculation.constants.ts:26
-msgid "Zobacz wyniki"
-msgstr "See results"
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextToolbar.tsx
+msgid "Lista"
+msgstr "List"
 
-#: src/components/quiz/QuizLearnSection/utils/useLearnRowCopy.ts:26
-msgid "Zobaczysz, co jest Ci najbliższe, i jak daleko do reszty."
-msgstr "You will see what is closest to you, and how far the rest is."
+#: src/components/shared/Footer/FooterLegal/FooterLegal.tsx
+msgid "Nawigacja w stopce"
+msgstr "Footer navigation"
 
-#: src/components/quiz/QuizLearnSection/utils/useLearnRowCopy.ts:16
-msgid "Zobaczysz, gdzie stoisz na mapie poglądów."
-msgstr "You will see where you stand on the map of views."
+#: src/constants/checkpoint.ts
+msgctxt "checkpoint-axis-puzzle-hit"
+msgid "Tak, na tym etapie quizu prowadzi u Ciebie strona „{leading}”."
+msgstr "Yes, at this stage of the quiz the “{leading}” side is in the lead for you."
 
-#: src/components/results/ResultsColumns/ResultsColumn/ResultsModule/ModuleDrawing/ModuleDrawing.tsx:18
-msgid "Zweryfikowany"
-msgstr "Verified"
+#: src/components/account/AuthCard/AuthCard.tsx
+#: src/components/results/ResultsColumns/ResultsColumn/ResultsModule/ModuleDrawing/ModuleInfoDialog/ModuleInfoDialog.tsx
+#: src/components/shared/GlossaryDrawer/GlossaryDrawer.tsx
+#: src/components/shared/OrientationPicker/OrientationPicker.tsx
+msgid "Zamknij"
+msgstr "Close"
 
-#: src/components/quiz/QuizCard/QuizCardHeader/QuizCardToggle/QuizCardToggle.tsx:29
-msgid "Zwiń"
-msgstr "Collapse"
+#: src/components/results/ResultsScreen/ResultsScreenNotice/ResultsScreenNotice.constants.ts
+msgid "Nie znaleźliśmy takiego wyniku"
+msgstr "We could not find this result"
 
-#: src/constants/quiz-draft.ts:49
-msgid "Zwykła oś"
-msgstr "Regular axis"
+#: src/components/survey/SurveyResultsCalculation/SurveyResultsCalculation.tsx
+msgid "Liczymy Twoje wyniki"
+msgstr "We are calculating your results"
