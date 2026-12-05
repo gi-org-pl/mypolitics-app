@@ -24,6 +24,9 @@ export const loadEmojiFont = () => {
     const subset = name.slice(1, -1);
     const file = FILES[`${FOLDER}/noto-color-emoji-${subset}-400-normal.woff`];
 
+    // A subset without its file (renamed in a package update) is skipped
+    // rather than registered with a broken address.
+    if (!file) continue;
     document.fonts.add(
       new FontFace(EMOJI_FONT_FAMILY, `url("${file}") format("woff")`, {
         unicodeRange,

@@ -49,6 +49,29 @@ describe("loadEmojiFont()", () => {
       ).toBe(true);
       expect(faces.map(({ range }) => range)).toContain("U+1f1e6-1f1ff");
     });
+
+    it("skips a subset whose file is missing", async () => {
+      vi.doMock(
+        "@fontsource/noto-color-emoji/unicode.json",
+        async (importOriginal) => {
+          const { default: ranges } = await importOriginal<{
+            default: Record<string, string>;
+          }>();
+
+          return { default: { ...ranges, "[99]": "U+e000" } };
+        },
+      );
+      const loadEmojiFont = await loadFresh();
+
+      loadEmojiFont();
+      vi.doUnmock("@fontsource/noto-color-emoji/unicode.json");
+
+      expect(add).toHaveBeenCalledTimes(11);
+      expect(faces.some(({ source }) => source.includes("undefined"))).toBe(
+        false,
+      );
+      expect(faces.map(({ range }) => range)).not.toContain("U+e000");
+    });
   });
 
   describe("given no font loading", () => {
