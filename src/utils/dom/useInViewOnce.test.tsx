@@ -3,7 +3,9 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { useInViewOnce } from "./useInViewOnce";
 
-type Callback = (entries: { isIntersecting: boolean }[]) => void;
+type Callback = (
+  entries: { isIntersecting: boolean; intersectionRatio: number }[],
+) => void;
 
 // A stand-in IntersectionObserver whose sightings a test reports.
 const mockIntersectionObserver = () => {
@@ -33,8 +35,13 @@ const mockIntersectionObserver = () => {
 
   return {
     observers,
-    report: (isIntersecting: boolean) =>
-      act(() => observers.at(-1)?.callback([{ isIntersecting }])),
+    report: (
+      isIntersecting: boolean,
+      intersectionRatio = isIntersecting ? 0.5 : 0,
+    ) =>
+      act(() =>
+        observers.at(-1)?.callback([{ isIntersecting, intersectionRatio }]),
+      ),
   };
 };
 
@@ -72,6 +79,18 @@ describe("useInViewOnce()", () => {
 
       expect(container).toHaveTextContent("seen");
       expect(observers[0].isDisconnected).toBe(true);
+    });
+  });
+
+  describe("when less than half of it comes on screen", () => {
+    it("is not seen yet, and keeps watching", () => {
+      const { observers, report } = mockIntersectionObserver();
+      const { container } = render(<Probe />);
+
+      report(true, 0.2);
+
+      expect(container).toHaveTextContent("not seen");
+      expect(observers[0].isDisconnected).toBe(false);
     });
   });
 

@@ -50,7 +50,7 @@ describe("<QuizLearnSection />", () => {
         ROW_TITLES.comparison,
       ]);
       expect(
-        Array.from(container.querySelectorAll(".md\\:flex-row-reverse")),
+        Array.from(container.querySelectorAll(".lg\\:flex-row-reverse")),
       ).toHaveLength(1);
     });
   });

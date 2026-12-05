@@ -1,18 +1,18 @@
-import { type RefObject, useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 // A step of the buttons: this share of the row's visible width.
 const STEP_SHARE = 0.8;
 
 // Where the row can scroll to, kept up to date while it scrolls and while
-// it or its content changes size, and the steps of the buttons. The step
-// follows the page's scroll behaviour, so it is smooth only without reduced
-// motion (the row's CSS decides).
-export const useGalleryScroll = (rowRef: RefObject<HTMLElement | null>) => {
+// it or its content changes size, and the steps of the buttons. The row is
+// handed in through the returned ref, so a row that appears later is watched
+// as well. The step follows the page's scroll behaviour, so it is smooth only
+// without reduced motion (the row's CSS decides).
+export const useGalleryScroll = () => {
+  const [row, setRow] = useState<HTMLElement | null>(null);
   const [edges, setEdges] = useState({ canGoBack: false, canGoForward: false });
 
   useEffect(() => {
-    const row = rowRef.current;
-
     if (!row) return;
 
     const update = () => {
@@ -40,18 +40,16 @@ export const useGalleryScroll = (rowRef: RefObject<HTMLElement | null>) => {
       row.removeEventListener("scroll", update);
       observer?.disconnect();
     };
-  }, [rowRef]);
+  }, [row]);
 
   const step = useCallback(
-    (direction: -1 | 1) => {
-      const row = rowRef.current;
-
-      row?.scrollBy({ left: direction * row.clientWidth * STEP_SHARE });
-    },
-    [rowRef],
+    (direction: -1 | 1) =>
+      row?.scrollBy({ left: direction * row.clientWidth * STEP_SHARE }),
+    [row],
   );
 
   return {
+    rowRef: setRow,
     ...edges,
     goBack: useCallback(() => step(-1), [step]),
     goForward: useCallback(() => step(1), [step]),
