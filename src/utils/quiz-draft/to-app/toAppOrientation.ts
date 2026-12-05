@@ -3,6 +3,7 @@ import { APP_ORIENTATION_TYPES } from "@/constants/quiz-draft";
 import type { QuizOrientation } from "@/types/orientation";
 import type { OrientationDraft } from "@/types/quiz-draft";
 import { readAvatarConfig } from "@/utils/avatar/config/readAvatarConfig";
+import { suggestAvatarSymbols } from "@/utils/avatar/symbols/suggestAvatarSymbols";
 
 import { readSetting } from "./readSetting";
 import { readText } from "./readText";
@@ -40,7 +41,10 @@ export const toAppOrientation = (
     explanation: text("explanation"),
     linkedOrientationIds: orientation.linkedOrientationIds,
     avatar: orientation.config.some(({ key }) => key.startsWith("avatar."))
-      ? readAvatarConfig(orientation.config, AVATAR_DEFAULT_SYMBOL)
+      ? readAvatarConfig(
+          orientation.config,
+          suggestAvatarSymbols(text("name") ?? "")[0] ?? AVATAR_DEFAULT_SYMBOL,
+        )
       : undefined,
   };
 };

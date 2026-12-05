@@ -45,6 +45,10 @@ msgstr "“{start}” and “{end}”: the higher score is on the “{leading}�
 msgid "{count, plural, one {Wybierz # najważniejszy dla Ciebie temat.} few {Wybierz # najważniejsze dla Ciebie tematy.} many {Wybierz # najważniejszych dla Ciebie tematów.} other {Wybierz # najważniejszych dla Ciebie tematów.}}"
 msgstr "{count, plural, one {Choose the # topic that matters most to you.} other {Choose the # topics that matter most to you.}}"
 
+#: src/components/editor/SymbolPicker/SymbolTile/SymbolTile.tsx:23
+msgid "{label} (ma go inna orientacja)"
+msgstr "{label} (another orientation has it)"
+
 #: src/components/results/ResultsHeader/ResultsHeaderLinkButton/ResultsHeaderLinkButton.tsx:26
 msgid "{label} (otwiera się w nowej karcie)"
 msgstr "{label} (opens in a new tab)"
@@ -564,7 +568,7 @@ msgid "Gotowe"
 msgstr "Done"
 
 #. placeholder {0}: state.ticked.length
-#: src/components/shared/OrientationPicker/OrientationPicker.tsx:116
+#: src/components/shared/OrientationPicker/OrientationPicker.tsx:117
 msgid "Gotowe ({0})"
 msgstr "Done ({0})"
 
@@ -699,6 +703,10 @@ msgstr "We are fully transparent and do not hide how we match users. <0>See how 
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts:25
 msgid "Jesteśmy za, a nawet przeciw"
 msgstr "We are for, and even against"
+
+#: src/components/editor/SymbolPicker/SymbolPicker.tsx:32
+msgid "Kategoria symbolu"
+msgstr "Symbol category"
 
 #: src/constants/home.ts:263
 msgid "Kiedyś to było... no właśnie, jak?"
@@ -1021,7 +1029,7 @@ msgstr "The name needs at least 2 characters."
 
 #: src/components/editor/OrientationPool/OrientationPool.tsx:74
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/OrientationList/OrientationList.tsx:38
-#: src/components/shared/OrientationPicker/OrientationPicker.tsx:105
+#: src/components/shared/OrientationPicker/OrientationPicker.tsx:106
 msgid "Nic nie pasuje do wyszukiwania."
 msgstr "Nothing matches the search."
 
@@ -1242,6 +1250,11 @@ msgstr "The bar splits between the two poles of the axis: the closer you are to 
 #: src/components/results/ModuleIllustration/SingleAxisIllustration/SingleAxisIllustration.tsx:20
 msgid "Pasek wypełnia się do Twojego wyniku na osi."
 msgstr "The bar fills up to your score on the axis."
+
+#: src/components/editor/SymbolPicker/SymbolPicker.tsx:40
+#: src/components/editor/SymbolPicker/SymbolPicker.tsx:44
+msgid "Pasujące do nazwy „{name}”"
+msgstr "Matching the name “{name}”"
 
 #: src/components/survey/SurveyResultsCalculation/SurveyResultsCalculationActions/SurveyResultsCalculationActions.tsx:39
 msgid "Pełne wyniki"
@@ -1724,6 +1737,10 @@ msgstr "Styles"
 msgid "Sylwetka"
 msgstr "Silhouette"
 
+#: src/components/editor/SymbolPicker/SymbolPicker.tsx:55
+msgid "Symbole"
+msgstr "Symbols"
+
 #: src/constants/checkpoint.ts:217
 msgctxt "checkpoint-axis-closeness-double"
 msgid "Szala się przechyla"
@@ -1746,6 +1763,10 @@ msgstr "Search orientations"
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/OrientationList/OrientationList.tsx:30
 msgid "Szukaj po nazwie"
 msgstr "Search by name"
+
+#: src/components/editor/SymbolPicker/SymbolPicker.tsx:27
+msgid "Szukaj symbolu"
+msgstr "Search symbols"
 
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts:15
 msgid "Szukamy Twojej ćwiartki"
@@ -1958,7 +1979,7 @@ msgid "Tylko niezgodność"
 msgstr "Only disagreements"
 
 #: src/components/editor/OrientationTypeSelect/OrientationTypeSelect.tsx:28
-#: src/components/shared/OrientationPicker/PickerFilter/PickerFilter.tsx:20
+#: src/components/shared/OrientationPicker/OrientationPicker.tsx:73
 msgid "Typ orientacji"
 msgstr "Orientation type"
 
@@ -2128,7 +2149,7 @@ msgid "Wskaż orientacje w nagłówku"
 msgstr "Choose the orientations of the header"
 
 #: src/components/home/QuizSection/QuizSectionTabs/QuizSectionTabs.constants.ts:13
-#: src/components/shared/OrientationPicker/PickerFilter/PickerFilter.tsx:30
+#: src/components/shared/FilterChips/FilterChips.tsx:28
 msgid "Wszystkie"
 msgstr "All"
 
@@ -2223,6 +2244,13 @@ msgstr "For"
 #: src/components/survey/SurveyControls/SurveyControls.tsx:59
 msgid "Zacznij od nowa"
 msgstr "Start over"
+
+#. placeholder {0}: view.search.trim()
+#: src/components/editor/SymbolPicker/SymbolPicker.tsx:64
+
+#: src/components/editor/SymbolPicker/SymbolPicker.tsx:65
+msgid "Żaden symbol nie pasuje do „{searched}”."
+msgstr "No symbol matches “{searched}”."
 
 #: src/constants/quiz-draft.ts:259
 msgid "Żadna odpowiedź nie wpływa na wynik"

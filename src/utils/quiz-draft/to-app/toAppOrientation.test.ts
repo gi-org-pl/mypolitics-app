@@ -58,7 +58,7 @@ describe("toAppOrientation()", () => {
   });
 
   describe("given avatar keys", () => {
-    it("reads the avatar, falling back per key", () => {
+    it("reads the avatar, falling back per key - the symbol to the best match for the name", () => {
       const withAvatar: OrientationDraft = {
         ...orientation,
         config: [
@@ -69,11 +69,11 @@ describe("toAppOrientation()", () => {
       };
 
       expect(toAppOrientation(withAvatar, "pl", "pl").avatar).toEqual(
-        readAvatarConfig(withAvatar.config, "eu"),
+        readAvatarConfig(withAvatar.config, "bicycle"),
       );
       expect(toAppOrientation(withAvatar, "pl", "pl").avatar).toMatchObject({
         style: "01",
-        symbol: "eu",
+        symbol: "bicycle",
         parts: { face: "oval" },
       });
     });
