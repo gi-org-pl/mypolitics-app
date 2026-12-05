@@ -37,6 +37,9 @@ import { getComparisonSetup } from "./link/getComparisonSetup";
 import { toComparisonAddress } from "./link/toComparisonAddress";
 import { toComparisonIds } from "./link/toComparisonIds";
 import { toJoinPaths } from "./link/toJoinPaths";
+import { closePair } from "./pair/closePair";
+import { openPair } from "./pair/openPair";
+import { updateShownComparison } from "./pair/updateShownComparison";
 import { useComparisonReads } from "./useComparisonReads";
 
 // The comparison of one result: which state of the spec's table it is in, and
@@ -142,20 +145,38 @@ export const useResultsComparison = ({
   );
   const chooseView = useCallback(
     (view: ComparisonView) =>
-      setState((current) => chooseComparisonView(current, view)),
+      setState((current) =>
+        updateShownComparison(current, (shown) =>
+          chooseComparisonView(shown, view),
+        ),
+      ),
     [],
   );
   const end = useCallback(() => setState(endComparison), []);
   const showQuestions = useCallback(
     (filter: DifferenceFilter) =>
-      setState((current) => showComparisonQuestions(current, filter)),
+      setState((current) =>
+        updateShownComparison(current, (shown) =>
+          showComparisonQuestions(shown, filter),
+        ),
+      ),
     [],
   );
   const chooseFilter = useCallback(
     (filter: DifferenceFilter) =>
-      setState((current) => chooseQuestionFilter(current, filter)),
+      setState((current) =>
+        updateShownComparison(current, (shown) =>
+          chooseQuestionFilter(shown, filter),
+        ),
+      ),
     [],
   );
+  const openGroupPair = useCallback(
+    (first: number, second: number) =>
+      setState((current) => openPair(current, first, second, context)),
+    [context],
+  );
+  const closeGroupPair = useCallback(() => setState(closePair), []);
   const switchOrientation = useCallback(
     (orientationId: string) =>
       setState((current) =>
@@ -211,5 +232,7 @@ export const useResultsComparison = ({
     switchOrientation,
     showQuestions,
     chooseQuestionFilter: chooseFilter,
+    openPair: openGroupPair,
+    closePair: closeGroupPair,
   };
 };

@@ -33,6 +33,7 @@ export const ComparisonSummary = ({
   onRemove,
   onSaveLink,
   onEnd,
+  endLabel,
 }: ComparisonSummaryProps) => {
   const { t } = useLingui();
   const taker = toDrawnTaker(t`Ty`, linkedTaker);
@@ -55,6 +56,7 @@ export const ComparisonSummary = ({
             isLinkCopied={isLinkCopied}
             onSaveLink={onSaveLink}
             onEnd={onEnd}
+            endLabel={endLabel}
           />
         </div>
         {!isPair && onRename && onRemove && (

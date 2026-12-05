@@ -25,6 +25,7 @@ export const ComparisonViews = ({
   onViewChange,
   onShowQuestions,
   onQuestionFilterChange,
+  onPairOpen,
   ...taker
 }: ComparisonViewsProps) => {
   const { i18n, t } = useLingui();
@@ -70,6 +71,7 @@ export const ComparisonViews = ({
           {...taker}
           comparison={comparison}
           onQuestionFilterChange={onQuestionFilterChange}
+          onPairOpen={onPairOpen}
         />
       </div>
     </div>

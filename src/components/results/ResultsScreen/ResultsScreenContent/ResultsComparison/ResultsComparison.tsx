@@ -4,6 +4,7 @@ import { useFocusOnChange } from "@/utils/dom/useFocusOnChange";
 import { ComparisonJoin } from "./ComparisonJoin/ComparisonJoin";
 import { ComparisonMissing } from "./ComparisonMissing/ComparisonMissing";
 import { ComparisonModeSelector } from "./ComparisonModeSelector/ComparisonModeSelector";
+import { ComparisonPair } from "./ComparisonPair/ComparisonPair";
 import { ComparisonSummary } from "./ComparisonSummary/ComparisonSummary";
 import { ComparisonViews } from "./ComparisonViews/ComparisonViews";
 import { FriendEntry } from "./FriendEntry/FriendEntry";
@@ -14,6 +15,7 @@ import {
   ComparisonStatus,
   type ResultsComparisonProps,
 } from "./ResultsComparison.types";
+import { getShownKey } from "./utils/getShownKey";
 import { useComparisonLink } from "./utils/link/useComparisonLink";
 import { useEntryFocus } from "./utils/useEntryFocus";
 import { useResultsComparison } from "./utils/useResultsComparison";
@@ -31,7 +33,8 @@ import { useResultsComparison } from "./utils/useResultsComparison";
 // A comparison with friends is saved as a link; one the browser refuses to
 // copy is written out to copy by hand. A comparison opened from a link by
 // someone who is not in it has a card to join it, and people whose results
-// cannot be read are named.
+// cannot be read are named. A cell of the matrix of a group opens that pair
+// in place of the group, until the way back is chosen.
 //
 // When one takes the place of the other, the control that had the focus is
 // gone, so the focus is moved to the new content.
@@ -63,10 +66,11 @@ export const ResultsComparison = ({
     switchOrientation,
     showQuestions,
     chooseQuestionFilter,
+    openPair,
+    closePair,
   } = useResultsComparison({ survey, result, resolved, linkIds, onLinkUsed });
   const { outcome, save } = useComparisonLink(link);
-  const isComparing = state.status === ComparisonStatus.Comparing;
-  const content = useFocusOnChange<HTMLDivElement>(isComparing);
+  const content = useFocusOnChange<HTMLDivElement>(getShownKey(state));
   const { summaryRef, entryRef } = useEntryFocus(
     state.status === ComparisonStatus.Comparing && Boolean(state.entry),
   );
@@ -77,7 +81,15 @@ export const ResultsComparison = ({
       tabIndex={-1}
       className="flex w-full min-w-0 flex-col gap-4 outline-none @[44rem]:gap-6"
     >
-      {state.status === ComparisonStatus.Comparing ? (
+      {state.status === ComparisonStatus.Comparing && state.pair ? (
+        <ComparisonPair
+          pair={state.pair}
+          onBack={closePair}
+          onViewChange={chooseView}
+          onShowQuestions={showQuestions}
+          onQuestionFilterChange={chooseQuestionFilter}
+        />
+      ) : state.status === ComparisonStatus.Comparing ? (
         <>
           <div ref={summaryRef} tabIndex={-1} className="outline-none">
             <ComparisonSummary
@@ -122,6 +134,7 @@ export const ResultsComparison = ({
             onViewChange={chooseView}
             onShowQuestions={showQuestions}
             onQuestionFilterChange={chooseQuestionFilter}
+            onPairOpen={openPair}
           />
         </>
       ) : (

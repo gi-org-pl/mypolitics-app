@@ -16,4 +16,5 @@ export interface ComparisonSummaryProps {
   onRemove?: (id: string) => void; // absent = nobody is taken out here. Offered in a group only
   onSaveLink?: () => void; // absent = no link to save, as for an orientation
   onEnd: () => void; // the control that ends the comparison
+  endLabel?: string; // what the control that ends it says. Absent = it ends the comparison
 }
