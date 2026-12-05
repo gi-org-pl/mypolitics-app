@@ -857,7 +857,7 @@ msgstr "nie"
 msgid "Nie ma jeszcze quizów tego rodzaju."
 msgstr "Nie ma jeszcze quizów tego rodzaju."
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryScore/SummaryScore.tsx:16
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryScore/SummaryScore.tsx:23
 msgid "Nie ma pytań do porównania"
 msgstr "Nie ma pytań do porównania"
 
@@ -970,7 +970,7 @@ msgstr "Odpowiedzi"
 msgid "Odpowiedzi na {0} z {1} pytań"
 msgstr "Odpowiedzi na {0} z {1} pytań"
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryScore/SummaryScore.tsx:31
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryScore/SummaryScore.tsx:42
 msgid "Odpowiedzi na {answered} z {total} pytań"
 msgstr "Odpowiedzi na {answered} z {total} pytań"
 
@@ -1526,7 +1526,11 @@ msgstr "Trochę Cię nosi"
 msgid "Tryb porównania"
 msgstr "Tryb porównania"
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonInsights/ComparisonInsights.tsx:41
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonInsights/ComparisonInsights.constants.ts:27
+msgid "Tu najbardziej się różnią"
+msgstr "Tu najbardziej się różnią"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonInsights/ComparisonInsights.constants.ts:20
 msgid "Tu najbardziej się różnicie"
 msgstr "Tu najbardziej się różnicie"
 
@@ -1535,17 +1539,29 @@ msgctxt "checkpoint-axis-closeness-single"
 msgid "Tu nie ma wątpliwości"
 msgstr "Tu nie ma wątpliwości"
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonInsights/ComparisonInsights.tsx:41
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonInsights/ComparisonInsights.constants.ts:24
+msgid "Tu się różnią"
+msgstr "Tu się różnią"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonInsights/ComparisonInsights.constants.ts:17
 msgid "Tu się różnicie"
 msgstr "Tu się różnicie"
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonInsights/ComparisonInsights.tsx:34
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonInsights/ComparisonInsights.constants.ts:19
 msgid "Tu się wszyscy zgadzacie"
 msgstr "Tu się wszyscy zgadzacie"
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonInsights/ComparisonInsights.tsx:34
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonInsights/ComparisonInsights.constants.ts:26
+msgid "Tu się wszyscy zgadzają"
+msgstr "Tu się wszyscy zgadzają"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonInsights/ComparisonInsights.constants.ts:17
 msgid "Tu się zgadzacie"
 msgstr "Tu się zgadzacie"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonInsights/ComparisonInsights.constants.ts:24
+msgid "Tu się zgadzają"
+msgstr "Tu się zgadzają"
 
 #: src/constants/checkpoint.ts:167
 msgctxt "checkpoint-axis-closeness-single"
@@ -1590,7 +1606,7 @@ msgstr "Twoje wyniki"
 
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/ComparisonSummary.tsx:39
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryNames/SummaryNames.tsx:26
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonInsights/ComparisonInsights.tsx:27
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonInsights/ComparisonInsights.tsx:29
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonQuestions/ComparisonQuestions.tsx:65
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonQuestions/QuestionList/QuestionRow/QuestionRow.tsx:77
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonResults/ComparisonResults.tsx:36
@@ -1720,12 +1736,12 @@ msgid "Wszystkie ćwiartki kompasu są już za Tobą."
 msgstr "Wszystkie ćwiartki kompasu są już za Tobą."
 
 #. placeholder {0}: differ.count
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonInsights/ComparisonInsights.tsx:44
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonInsights/ComparisonInsights.tsx:50
 msgid "Wszystkie różnice ({0})"
 msgstr "Wszystkie różnice ({0})"
 
 #. placeholder {0}: agree.count
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonInsights/ComparisonInsights.tsx:37
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonInsights/ComparisonInsights.tsx:43
 msgid "Wszystkie zgodne ({0})"
 msgstr "Wszystkie zgodne ({0})"
 
@@ -1875,11 +1891,15 @@ msgctxt "checkpoint-position-puzzle-ask"
 msgid "Zgadnij, kto to"
 msgstr "Zgadnij, kto to"
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryScore/SummaryScore.tsx:21
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryScore/SummaryScore.tsx:30
 msgid "Zgadzacie się w {score}%"
 msgstr "Zgadzacie się w {score}%"
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryScore/SummaryScore.tsx:20
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryScore/SummaryScore.tsx:31
+msgid "Zgadzają się w {score}%"
+msgstr "Zgadzają się w {score}%"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryScore/SummaryScore.tsx:27
 msgid "Zgadzasz się w {score}%"
 msgstr "Zgadzasz się w {score}%"
 

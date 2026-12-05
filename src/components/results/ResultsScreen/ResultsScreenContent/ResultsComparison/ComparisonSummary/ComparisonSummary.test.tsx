@@ -192,6 +192,7 @@ describe("<ComparisonSummary />", () => {
       expect(getSummary().getByTestId("summary-names")).toHaveTextContent(
         "Znajomy A i 2 osoby",
       );
+      expect(getSummary().getByText("Zgadzają się w 67%")).toBeVisible();
       expect(
         getSummary()
           .getAllByTestId("person-avatar")

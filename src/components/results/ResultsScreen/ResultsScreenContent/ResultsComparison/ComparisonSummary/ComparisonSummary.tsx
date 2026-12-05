@@ -49,7 +49,12 @@ export const ComparisonSummary = ({
         />
         <div className="flex min-w-0 flex-1 basis-52 flex-col gap-1">
           <SummaryNames taker={taker} others={others} onRename={onRename} />
-          <SummaryScore mode={mode} score={score} counts={counts} />
+          <SummaryScore
+            mode={mode}
+            score={score}
+            counts={counts}
+            isViewerIn={linkedTaker === undefined}
+          />
         </div>
         <div className="order-last w-full @2xl:order-none @2xl:w-auto">
           <SummaryActions
