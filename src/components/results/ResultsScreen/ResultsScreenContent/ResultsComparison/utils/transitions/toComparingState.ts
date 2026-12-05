@@ -1,7 +1,7 @@
 import { ComparisonMode, type OtherSide } from "@/types/comparison";
 import { getAgreementScore } from "@/utils/comparison/agreement/getAgreementScore";
+import { getComparisonCounts } from "@/utils/comparison/agreement/getComparisonCounts";
 import { getComparedQuestions } from "@/utils/comparison/answers/getComparedQuestions";
-import { getComparisonCounts } from "@/utils/comparison/getComparisonCounts";
 import { getOrientationResult } from "@/utils/comparison/orientation/getOrientationResult";
 import { resolveModules } from "@/utils/result-modules/resolveModules";
 

@@ -10,12 +10,14 @@ interface TakerDotProps {
   dotPosition?: CompassMapPoint; // where the dot is drawn, when the marker layout moved it. Absent = the true point
   isOnDarkFill?: boolean; // a white ring keeps the dot apart from a dark quadrant
   layer?: MapLayer; // both = the halo and the dot. Default both
+  hasHalo?: boolean; // false when the map draws the region of the result in its place
 }
 
 export const TakerDot = ({
   position,
   dotPosition,
   isOnDarkFill = false,
+  hasHalo = true,
   layer = "both",
 }: TakerDotProps) => {
   const style = getPositionStyle(position);
@@ -23,7 +25,7 @@ export const TakerDot = ({
 
   return (
     <>
-      {layer !== "marker" && (
+      {hasHalo && layer !== "marker" && (
         <div className={MAP_CLIP_CLASS_NAME}>
           <div
             data-testid="nolan-chart-halo"
