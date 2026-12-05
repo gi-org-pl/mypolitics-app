@@ -179,4 +179,77 @@ test.describe("Feature: Pages served as HTML to crawlers", () => {
       expect(await readBlocks("/results/an-unknown-result")).toEqual([]);
     });
   });
+
+  test("Scenario: A language model reads /llms.txt and follows its links", async ({
+    request,
+  }) => {
+    let text = "";
+
+    await test.step("When it asks for /llms.txt", async () => {
+      const response = await request.get("/llms.txt");
+
+      expect(response.status()).toBe(200);
+      text = await response.text();
+    });
+
+    await test.step("Then it reads the name, the summary and the sections of the site", async () => {
+      expect(text.startsWith("# myPolitics\n\n> ")).toBe(true);
+      for (const section of [
+        "Quizy",
+        "Jak liczymy wyniki",
+        "Dokumenty",
+        "Optional",
+      ]) {
+        expect(text).toContain(`\n## ${section}\n`);
+      }
+      expect(text).not.toContain("/results");
+    });
+
+    await test.step("And every link to this site answers with its page or document", async () => {
+      const paths = [...text.matchAll(/\]\((https?:\/\/[^)]+)\)/g)]
+        .map(([, url]) => new URL(url))
+        .filter(
+          (url) =>
+            url.pathname.startsWith("/quizzes") || url.pathname.endsWith(".md"),
+        )
+        .map((url) => url.pathname);
+
+      expect(paths).toEqual(
+        expect.arrayContaining([
+          QUIZ_PATH,
+          "/terms.md",
+          "/privacy.md",
+          "/gdpr.md",
+        ]),
+      );
+      for (const path of paths) {
+        expect((await request.get(path)).status()).toBe(200);
+      }
+      expect(await (await request.get("/terms.md")).text()).toMatch(
+        /^# Regulamin/,
+      );
+    });
+  });
+
+  test("Scenario: robots.txt states the policy for the crawlers of language models", async ({
+    request,
+  }) => {
+    const robots = await (await request.get("/robots.txt")).text();
+
+    for (const crawler of [
+      "GPTBot",
+      "ClaudeBot",
+      "PerplexityBot",
+      "Google-Extended",
+    ]) {
+      expect(robots).toContain(`User-agent: ${crawler}`);
+    }
+    // Search engines may fetch everything; the crawlers of language models
+    // everything but sign-in, results included.
+    expect(robots.startsWith("User-agent: *\nAllow: /\n\n")).toBe(true);
+    expect(robots).toContain(
+      "User-agent: Applebot-Extended\nDisallow: /login\nAllow: /\n",
+    );
+    expect(robots).not.toContain("/results");
+  });
 });
