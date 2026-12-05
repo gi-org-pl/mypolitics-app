@@ -1127,19 +1127,28 @@ test.describe("Feature: Questionnaire", () => {
       await expectQuestion(page, FIRST_QUESTION);
     });
 
-    await test.step("When they press Backspace", async () => {
+    await test.step("Then Backspace does nothing while there is nothing to start again", async () => {
+      await waitForUnlock();
+      await expect(getButton(page, "Zacznij od nowa")).toBeDisabled();
+      await page.keyboard.press("Backspace");
+      await expect(page.getByRole("dialog")).toHaveCount(0);
+    });
+
+    await test.step("When they skip the question again and press Backspace", async () => {
+      await page.keyboard.press("ArrowRight");
+      await expectQuestion(page, SECOND_QUESTION);
       await waitForUnlock();
       await page.keyboard.press("Backspace");
     });
 
-    await test.step("Then the quiz asks before starting again, and starts again only when confirmed", async () => {
+    await test.step("Then the quiz asks before starting again, and the arrows do nothing behind the dialog", async () => {
       const dialog = page.getByRole("dialog", { name: "Rozpocząć od nowa?" });
 
       await expect(dialog).toBeVisible();
       await page.keyboard.press("ArrowLeft");
       await page.keyboard.press("Escape");
       await expect(page.getByRole("dialog")).toHaveCount(0);
-      await expectQuestion(page, FIRST_QUESTION);
+      await expectQuestion(page, SECOND_QUESTION);
     });
   });
 
