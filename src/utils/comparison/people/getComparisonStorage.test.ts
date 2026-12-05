@@ -29,6 +29,15 @@ describe("getComparisonStorage()", () => {
       expect(getComparisonStorage().getItem("key")).toEqual({ value: 1 });
     });
 
+    it("reads what another tab wrote since", async () => {
+      const getComparisonStorage = await loadGetComparisonStorage();
+
+      getComparisonStorage().setItem("key", { value: 1 });
+      localStorage.setItem("key", '{"value":2}');
+
+      expect(getComparisonStorage().getItem("key")).toEqual({ value: 2 });
+    });
+
     it("returns the same storage every time", async () => {
       const getComparisonStorage = await loadGetComparisonStorage();
 
