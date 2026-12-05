@@ -45,6 +45,23 @@ describe("getTopAnswers()", () => {
     });
   });
 
+  describe("given moves equal but for rounding noise", () => {
+    it("keeps the order of the quiz", () => {
+      const path = [
+        START,
+        // The later move is larger by rounding noise only.
+        createStep(1, { x: 0.3, y: 0 }),
+        createStep(2, { x: 0.1 + 0.2, y: 0 }),
+      ];
+
+      expect(
+        getTopAnswers(path, "horizontal").steps.map(
+          ({ questionNumber }) => questionNumber,
+        ),
+      ).toEqual([1, 2]);
+    });
+  });
+
   describe("given a path that moved nothing", () => {
     it("lists nothing", () => {
       expect(
