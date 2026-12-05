@@ -98,7 +98,18 @@ export interface QuizDraftNotice {
   path: string; // where, e.g. "questions.2.answers.0.effects.1"
 }
 
-export type QuizDraftReadError = "not-a-draft" | "duplicate-id" | "version";
+export type QuizDraftReadError =
+  | "not-a-draft"
+  | "duplicate-id"
+  | "version" // not the current version: migrate it first
+  | "newer-version" // saved by a newer app: open read-only, never save over it
+  | "migration-failed"; // a step threw or is missing: the stored copy is untouched
+
+// A step from version `n` to `n + 1`, keyed by `n`.
+export type QuizDraftMigrations = Record<
+  number,
+  (document: unknown) => Record<string, unknown>
+>;
 
 export type QuizDraftReadResult =
   | { ok: true; draft: QuizDraft; notices: QuizDraftNotice[] }
