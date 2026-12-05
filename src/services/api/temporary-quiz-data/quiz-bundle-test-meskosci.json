@@ -251,7 +251,7 @@
         "description": {
           "pl": "Simp"
         },
-        "color": "#757575",
+        "color": "13",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617647153757-simp.png",
         "avatar": "1;2;3:7;4:3;9:0;10:2;12:6;14:1;15:4;17:10",
         "explanation": null,
@@ -266,7 +266,7 @@
         "description": {
           "pl": "Mizogin"
         },
-        "color": "#757575",
+        "color": "14",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617647846512-mizogin.png",
         "avatar": "1;2;3:42;4:2;5:1;6:5;12:7;13:3;15:6;17:14",
         "explanation": null,
@@ -281,7 +281,7 @@
         "description": {
           "pl": "Galant"
         },
-        "color": "#757575",
+        "color": "3",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617649306071-gentleman.png",
         "avatar": "1;2;3:11;6:2;9:4;12:7;14:3;15:5;17:12",
         "explanation": null,
@@ -296,7 +296,7 @@
         "description": {
           "pl": "Dres"
         },
-        "color": "#757575",
+        "color": "5",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617649451608-Dres.png",
         "avatar": "1;2;3:19;4:2;5:1;6:4;15:6;17:13",
         "explanation": null,
@@ -311,7 +311,7 @@
         "description": {
           "pl": "Spermiarz"
         },
-        "color": "#757575",
+        "color": "25",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617651133550-spermiarz.png",
         "avatar": "1;2;3:31;4:4;6:3;9:5;12:4;14:4;15:6;17:19",
         "explanation": null,
@@ -326,7 +326,7 @@
         "description": {
           "pl": "Luzak"
         },
-        "color": "#757575",
+        "color": "7",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617651753247-calm.png",
         "avatar": "1;2;3:34;6:7;9:3;12:13;15:2;17:5",
         "explanation": null,

@@ -1986,7 +1986,7 @@
         "description": {
           "pl": "Minarchizm"
         },
-        "color": "#757575",
+        "color": "4",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1620090331830-Minarch_flag.png",
         "avatar": "1;3;1:20",
         "explanation": null,
@@ -2001,7 +2001,7 @@
         "description": {
           "pl": "Korwinizm"
         },
-        "color": "#757575",
+        "color": "35",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1620090359246-Korwin_flag.png",
         "avatar": "1;3;1:11",
         "explanation": null,
@@ -2044,7 +2044,7 @@
         "description": {
           "pl": "Marksizm"
         },
-        "color": "#757575",
+        "color": "14",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1620497346700-Orthmarx_flag.png",
         "avatar": "1;3;1:21",
         "explanation": null,
@@ -2059,7 +2059,7 @@
         "description": {
           "pl": "Anarchoprymitywizm"
         },
-        "color": "#757575",
+        "color": "32",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1620502311779-Anprim_flag.png",
         "avatar": "1;3;1:25",
         "explanation": null,
@@ -2074,7 +2074,7 @@
         "description": {
           "pl": "Anarchokomunizm"
         },
-        "color": "#757575",
+        "color": "1",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1620502338385-Ancom_flag.png",
         "avatar": "1;3;1:43",
         "explanation": null,
@@ -2089,7 +2089,7 @@
         "description": {
           "pl": "Anarchizm egoistyczny"
         },
-        "color": "#757575",
+        "color": "41",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1620817508281-Egoism_flag.png",
         "avatar": "1;3;1:30",
         "explanation": null,
@@ -2104,7 +2104,7 @@
         "description": {
           "pl": "Paleolibertarianizm"
         },
-        "color": "#757575",
+        "color": "30",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1621543200167-Paleobert_flag.png",
         "avatar": "1;3;1:20",
         "explanation": null,
@@ -2119,7 +2119,7 @@
         "description": {
           "pl": "Socjaldemokracja"
         },
-        "color": "#757575",
+        "color": "13",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1621548710640-Socdem_flag.png",
         "avatar": "1;3;1:1",
         "explanation": null,
@@ -2134,7 +2134,7 @@
         "description": {
           "pl": "Socjalliberalizm"
         },
-        "color": "#757575",
+        "color": "2",
         "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1643583237988-Soclib_flag.png",
         "avatar": "1;3;1:1",
         "explanation": null,
@@ -2163,7 +2163,7 @@
         "description": {
           "pl": "Klasyczny Liberalizm"
         },
-        "color": "#757575",
+        "color": "3",
         "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1643583229935-Classlib_flag.png",
         "avatar": "1;3;1:20",
         "explanation": null,
@@ -2192,7 +2192,7 @@
         "description": {
           "pl": "Agoryzm"
         },
-        "color": "#757575",
+        "color": "18",
         "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641892252824-Agorism_flag.svg.png",
         "avatar": "1;3;1:35",
         "explanation": null,
@@ -2277,7 +2277,7 @@
         "description": {
           "pl": "Anarchizm"
         },
-        "color": "#757575",
+        "color": "42",
         "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641918321455-1628318647879-Anarchism_flag.png",
         "avatar": "1;3;1:43",
         "explanation": null,
@@ -2292,7 +2292,7 @@
         "description": {
           "pl": "Socjalizm demokratyczny"
         },
-        "color": "#757575",
+        "color": "26",
         "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641892418854-2880px-Demsoc_flag.svg.png",
         "avatar": "1;3;1:1",
         "explanation": null,
@@ -2307,7 +2307,7 @@
         "description": {
           "pl": "Konserwatywny liberalizm"
         },
-        "color": "#757575",
+        "color": "22",
         "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641912338502-Conlib_flag.png",
         "avatar": "1;3;1:47",
         "explanation": null,
@@ -2322,7 +2322,7 @@
         "description": {
           "pl": "Mutualizm"
         },
-        "color": "#757575",
+        "color": "15",
         "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641892540939-2880px-Mutualism_flag.svg.png",
         "avatar": "1;3;1:39",
         "explanation": null,
@@ -2337,7 +2337,7 @@
         "description": {
           "pl": "Anarchosyndykalizm"
         },
-        "color": "#757575",
+        "color": "28",
         "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641892560554-2880px-Ansynd_flag2.svg.png",
         "avatar": "1;3;1:19",
         "explanation": null,
@@ -2352,7 +2352,7 @@
         "description": {
           "pl": "Socjalizm rynkowy"
         },
-        "color": "#757575",
+        "color": "16",
         "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641892621407-2880px-Marksoc_flag.svg.png",
         "avatar": "1;3;1:36",
         "explanation": null,
@@ -2367,7 +2367,7 @@
         "description": {
           "pl": "Narodowy kapitalizm"
         },
-        "color": "#757575",
+        "color": "34",
         "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641892665738-2880px-Nazcap_flag.svg.png",
         "avatar": "1;3;1:35",
         "explanation": null,
@@ -2382,7 +2382,7 @@
         "description": {
           "pl": "Paleokonserwatyzm"
         },
-        "color": "#757575",
+        "color": "36",
         "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641892762794-2880px-Paleocon_flag.svg.png",
         "avatar": "1;3;1:47",
         "explanation": null,
@@ -2397,7 +2397,7 @@
         "description": {
           "pl": "Neokonserwatyzm"
         },
-        "color": "#757575",
+        "color": "9",
         "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641892774951-2880px-Neocon_flag.svg.png",
         "avatar": "1;3;1:15",
         "explanation": null,
@@ -2440,7 +2440,7 @@
         "description": {
           "pl": "Marksizm-leninizm"
         },
-        "color": "#757575",
+        "color": "27",
         "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641892966282-2880px-ML_flag.svg.png",
         "avatar": "1;3;1:16",
         "explanation": null,
@@ -2553,7 +2553,7 @@
         "description": {
           "pl": "Minarchosocjalizm"
         },
-        "color": "#757575",
+        "color": "29",
         "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641893018183-2880px-Minsoc_flag.svg.png",
         "avatar": "1;3;1:20",
         "explanation": null,
@@ -2582,7 +2582,7 @@
         "description": {
           "pl": "Kapitalizm państwowy"
         },
-        "color": "#757575",
+        "color": "43",
         "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641893121451-2880px-Statecap_flag.svg.png",
         "avatar": "1;3;1:23",
         "explanation": null,
@@ -2597,7 +2597,7 @@
         "description": {
           "pl": "Stalinizm"
         },
-        "color": "#757575",
+        "color": "39",
         "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641893141158-2880px-Stalin_flag.svg.png",
         "avatar": "1;3;1:44",
         "explanation": null,
@@ -2654,7 +2654,7 @@
         "description": {
           "pl": "Hoppeanizm"
         },
-        "color": "#757575",
+        "color": "44",
         "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1644770480206-1280px-Hoppe_flag.svg.png",
         "avatar": "1;3;1:30",
         "explanation": null,
@@ -2725,7 +2725,7 @@
         "description": {
           "pl": "Monarcho-kapitalizm"
         },
-        "color": "#757575",
+        "color": "45",
         "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1645226862518-1280px-Moncap_flag.svg.png",
         "avatar": "1;3;1:28",
         "explanation": null,
@@ -2754,7 +2754,7 @@
         "description": {
           "pl": "Socjalautorytaryzm"
         },
-        "color": "#757575",
+        "color": "37",
         "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1645457593360-1280px-Socauth_flag.svg.png",
         "avatar": "1;3;1:44",
         "explanation": null,
@@ -2881,7 +2881,7 @@
         "description": {
           "pl": "Liberałtarianizm"
         },
-        "color": "#757575",
+        "color": "17",
         "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1649938071498-800px-Libbert_flag.svg.png",
         "avatar": "1;3;1:20",
         "explanation": null,
@@ -2896,7 +2896,7 @@
         "description": {
           "pl": "Wolnościowy socjalizm rynkowy"
         },
-        "color": "#757575",
+        "color": "5",
         "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1650138163053-1280px-Libms_flag.svg.png",
         "avatar": "1;3;1:36",
         "explanation": null,
@@ -2925,7 +2925,7 @@
         "description": {
           "pl": "Liberalizm amerykański"
         },
-        "color": "#757575",
+        "color": "21",
         "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1650299016473-1280px-Synclib_flag.svg.png",
         "avatar": "1;3;1:20",
         "explanation": null,
@@ -2940,7 +2940,7 @@
         "description": {
           "pl": "Socjalizm chrześcijański"
         },
-        "color": "#757575",
+        "color": "11",
         "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1650451753747-1280px-Christsoc_flag.svg.png",
         "avatar": "1;3;1:9",
         "explanation": null,
@@ -2955,7 +2955,7 @@
         "description": {
           "pl": "Chrześcijański komunizm"
         },
-        "color": "#757575",
+        "color": "24",
         "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1650452303663-1280px-Christcom_flag.svg.png",
         "avatar": "1;3;1:9",
         "explanation": null,
@@ -3068,7 +3068,7 @@
         "description": {
           "pl": "Neoluddyzm (niegotowe)"
         },
-        "color": "#757575",
+        "color": "31",
         "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1661963312878-Neoludd_flag.png",
         "avatar": "1;3;1:25",
         "explanation": null,
