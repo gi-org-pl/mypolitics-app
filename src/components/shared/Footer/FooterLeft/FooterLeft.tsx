@@ -13,7 +13,12 @@ export const FooterLeft = () => {
 
   return (
     <div className="flex items-center justify-center gap-2 md:justify-start">
-      <span className="text-sm leading-4 font-light whitespace-nowrap text-gi-primary">
+      {/* Prerendered pages carry the year of the build; the browser may be
+          in a later one, which is not a hydration error. */}
+      <span
+        suppressHydrationWarning
+        className="text-sm leading-4 font-light whitespace-nowrap text-gi-primary"
+      >
         {t`© ${currentYear}`}
       </span>
       <div className="h-3 w-px shrink-0 bg-gi-primary/25" />

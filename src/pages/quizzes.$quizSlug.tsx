@@ -1,12 +1,19 @@
-import { useNavigate, useParams } from "react-router";
+import { useEffect } from "react";
+import { type MetaArgs, useNavigate, useParams } from "react-router";
 
 import { Error404 } from "@/components/shared/Error404/Error404";
 import { SurveyQuestionnaire } from "@/components/survey/SurveyQuestionnaire/SurveyQuestionnaire";
 import { PATHS } from "@/constants/paths";
 import { SurveyLoadStatus } from "@/types/survey";
+import { useTrackEvent } from "@/utils/analytics/useTrackEvent";
+import { getQuizPageMeta } from "@/utils/document/getQuizPageMeta";
 import { getProjectId } from "@/utils/survey/getProjectId";
 import { isQuizMigrated } from "@/utils/survey/isQuizMigrated";
 import { useSurvey } from "@/utils/survey/useSurvey";
+
+// The name and description of the quiz, and its canonical address.
+export const meta = ({ params, matches }: MetaArgs) =>
+  getQuizPageMeta(params.quizSlug, matches);
 
 // The address a quiz is taken at: /quizzes/:quizSlug. The slug says which
 // quiz, and nothing else is ever in the address - not the phase, not the
@@ -18,10 +25,19 @@ import { useSurvey } from "@/utils/survey/useSurvey";
 //
 // The spacing around the screen is the page's, and so is its width: one
 // centred column at every width, never wider than a comfortable line of text.
+//
+// With analytics allowed, the page reports the quiz seen, once it is read,
+// and the quiz finished, by its slug alone.
 export default function QuizPage() {
   const { quizSlug } = useParams();
   const navigate = useNavigate();
   const { load, retry } = useSurvey(getProjectId(quizSlug));
+  const track = useTrackEvent();
+  const isReady = load.status === SurveyLoadStatus.Ready;
+
+  useEffect(() => {
+    if (isReady) track("quiz_view", { quiz: quizSlug });
+  }, [isReady, quizSlug, track]);
 
   if (
     load.status === SurveyLoadStatus.NotFound ||
@@ -35,7 +51,10 @@ export default function QuizPage() {
       <SurveyQuestionnaire
         load={load}
         onRetry={retry}
-        onResultOpen={(resultId) => navigate(PATHS.result(resultId))}
+        onResultOpen={(resultId) => {
+          track("survey_finish", { quiz: quizSlug });
+          navigate(PATHS.result(resultId));
+        }}
       />
     </div>
   );

@@ -57,6 +57,11 @@ msgstr "Start the quiz"
 msgid "Coś poszło nie tak"
 msgstr "Something went wrong"
 
+#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.tsx
+#: src/components/consent/ConsentDialog/ConsentQuestion/ConsentQuestion.tsx
+msgid "Odrzucam wszystkie"
+msgstr "Reject all"
+
 #: src/components/editor/EditorShell/EditorTitle/EditorTitle.tsx
 msgid "Tytuł quizu"
 msgstr "Quiz title"
@@ -106,6 +111,10 @@ msgstr "Glossary"
 #: src/constants/auth.ts
 msgid "X"
 msgstr "X"
+
+#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.tsx
+msgid "Cele przetwarzania Twoich danych"
+msgstr "Purposes of processing your data"
 
 #: src/components/editor/EditorShell/EditorTodo/EditorTodoList/utils/getIssueTitle.ts
 msgid "Moduł"
@@ -247,6 +256,10 @@ msgstr "Spot on!"
 msgid "wyraźnie"
 msgstr "clearly"
 
+#: src/components/editor/AxisCategory/AxisCategory.tsx
+msgid "Kategoria osi: {name}, ta oś nazywa grupę"
+msgstr "Axis category: {name}, this axis names the group"
+
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts
 msgid "Inna"
 msgstr "Other"
@@ -305,6 +318,10 @@ msgctxt "checkpoint-axis-closeness-single"
 msgid "Na skali „{orientation}” wypadasz wysoko."
 msgstr "On the “{orientation}” scale you score high."
 
+#: src/constants/page-heads.ts
+msgid "Test poglądów politycznych"
+msgstr "Political views test"
+
 #: src/constants/home.ts
 msgid "Jesteśmy w pełni transparentni, nie ukrywamy jak dopasowujemy użytkowników. <0>Sprawdź jak działa algorytm.</0>"
 msgstr "We are fully transparent and do not hide how we match users. <0>See how the algorithm works.</0>"
@@ -337,6 +354,10 @@ msgstr "Send and see results"
 #: src/constants/home.ts
 msgid "<0>Stoik, hedonista czy pragmatyk?</0> Odkryj nurt filozoficzny, który najlepiej opisuje Twoje podejście do życia."
 msgstr "<0>Stoic, hedonist or pragmatist?</0> Discover the school of philosophy that best describes your approach to life."
+
+#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.constants.ts
+msgid "Monitorowanie, analizowanie, optymalizacja ruchu, kliknięć na stronie i zachowania użytkownika"
+msgstr "Monitoring, analysing and optimising traffic, clicks on the site and user behaviour"
 
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-position-puzzle-miss"
@@ -379,6 +400,10 @@ msgstr "Show category: {name}"
 #: src/components/editor/SubmitForReview/SendForReviewModal/SendForReviewModal.tsx
 msgid "Do czasu decyzji quiz jest zablokowany. Jeśli zechcesz coś poprawić, wycofaj go - wróci do szkicu."
 msgstr "Until the decision the quiz is locked. If you want to change something, withdraw it - it goes back to a draft."
+
+#: src/constants/llms.ts
+msgid "Adres e-mail w sprawach serwisu i danych osobowych."
+msgstr "E-mail address for questions about the service and personal data."
 
 #: src/constants/home.ts
 msgid "Dołącz na Discord Fundacji Generacja Innowacja"
@@ -435,6 +460,14 @@ msgstr "The result could not be loaded"
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonQuestions/QuestionList/QuestionList.tsx
 msgid "Brak pytań do pokazania."
 msgstr "No questions to show."
+
+#: src/components/consent/ConsentDialog/ConsentQuestion/ConsentQuestion.tsx
+msgid "Ustawienia preferencji"
+msgstr "Preferences"
+
+#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.constants.ts
+msgid "Tworzenie eksperymentów A/B w celu testowania różnych wariantów i poprawy efektywności."
+msgstr "Running A/B experiments to test variants and improve effectiveness."
 
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts
 msgid "Miasto od 200 do 500 tys. mieszkańców"
@@ -600,6 +633,10 @@ msgstr "Good eye"
 msgid "8 min"
 msgstr "8 min"
 
+#: src/constants/llms.ts
+msgid "Jak działa algorytm myPolitics (PDF)"
+msgstr "How the myPolitics algorithm works (PDF)"
+
 #: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialogBody/OrientationDetailsDialogBody.tsx
 #~ msgid "Strona internetowa"
 #~ msgstr "Website"
@@ -651,6 +688,10 @@ msgstr "Try again"
 #~ msgid "Orientacje od najbliższej do najdalszej, każda z wynikiem w procentach."
 #~ msgstr "Orientations from the closest to the farthest, each with its score in percent."
 
+#: src/components/shared/Footer/FooterLegal/FooterConsentButton/FooterConsentButton.tsx
+msgid "Ustawienia cookies"
+msgstr "Cookie settings"
+
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/AgreementBar/AgreementBar.tsx
 #: src/constants/comparison.ts
 msgid "Zgodność"
@@ -669,6 +710,10 @@ msgstr "Skip"
 #: src/components/survey/SurveyResultsCalculation/SurveyResultsCalculation.constants.ts
 msgid "Nie udało się wysłać linku na Twój e-mail. Twoje wyniki są gotowe. Zapisz adres strony z wynikami, żeby móc do nich wrócić."
 msgstr "We could not send the link to your e-mail. Your results are ready. Save the address of the results page to be able to come back to them."
+
+#: src/components/consent/ConsentDialog/ConsentQuestion/ConsentQuestion.tsx
+msgid "Nasza strona internetowa używa plików cookies (tzw. ciasteczka) w celach statystycznych, reklamowych oraz funkcjonalnych. Dzięki nim możemy indywidualnie dostosować stronę do Twoich potrzeb. Podstawą przetwarzania cookies jest Twoja zgoda. W każdej chwili możesz cofnąć zgodę poprzez zmianę ustawień przeglądarki lub w sposób wskazany w naszej <0>polityce prywatności</0>."
+msgstr "Our website uses cookies for statistical, advertising and functional purposes. They let us adapt the site to your needs. Cookies are processed on the basis of your consent. You can withdraw it at any time by changing your browser settings or as described in our <0>privacy policy</0>."
 
 #: src/constants/home.ts
 msgid "Preferencje muzyczne"
@@ -703,6 +748,10 @@ msgstr "We will save the quiz in your account. Signing in for the first time cre
 msgctxt "checkpoint-stats-for"
 msgid "Jesteś w małej grupie"
 msgstr "You are in a small group"
+
+#: src/components/editor/AxisCategory/AxisCategoryMenu/AxisCategoryMenu.tsx
+msgid "Kategoria osi"
+msgstr "Axis category"
 
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-stats-for"
@@ -804,6 +853,10 @@ msgstr "Category and its importance"
 msgid "To znaczy?"
 msgstr "Meaning?"
 
+#: src/constants/llms.ts
+msgid "myPolitics to bezpłatne quizy polityczne Fundacji Generacja Innowacja. Pokazują, jakie masz poglądy: najbliższe ideologie i partie oraz miejsce na osiach i kompasie politycznym, i pozwalają porównać wynik ze znajomymi. Quiz rozwiązuje się bez zakładania konta."
+msgstr "myPolitics is the free political quizzes of the Generacja Innowacja Foundation. They show what views you hold: your closest ideologies and parties and your place on the axes and the political compass, and let you compare the result with friends. No account is needed to take a quiz."
+
 #: src/components/editor/OrientationPool/OrientationPool.tsx
 msgid "Nowa orientacja"
 msgstr "New orientation"
@@ -830,6 +883,10 @@ msgstr "Raising a point of order"
 msgctxt "checkpoint-nolan-path-partial"
 msgid "Masz już za sobą {count} ćwiartki kompasu, a quiz jeszcze trwa."
 msgstr "You already have {count} quadrants of the compass behind you, and the quiz is still on."
+
+#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.constants.ts
+msgid "Monitorowanie i analizowanie kliknięć na stronie i zachowania użytkownika"
+msgstr "Monitoring and analysing clicks on the site and user behaviour"
 
 #: src/components/account/SignInPanel/SignInPanelError/SignInPanelError.tsx
 msgid "Nie udało się zalogować przez {inflectedName}. Spróbuj za chwilę albo wybierz inny sposób."
@@ -986,6 +1043,10 @@ msgstr "Axis"
 msgid "Z orientacją"
 msgstr "With an orientation"
 
+#: src/components/consent/ConsentDialog/ConsentQuestion/ConsentQuestion.tsx
+msgid "Cenimy Twoją prywatność"
+msgstr "We value your privacy"
+
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-position-puzzle-hit"
 msgid "Trafione!"
@@ -1024,6 +1085,10 @@ msgctxt "checkpoint-stats-for"
 msgid "Niewielu Was"
 msgstr "There are few of you"
 
+#: src/utils/document/getQuizPageMeta.ts
+msgid "{name} - quiz myPolitics"
+msgstr "{name} - a myPolitics quiz"
+
 #: src/components/shared/Header/HeaderNav/HeaderNav.constants.ts
 msgid "Sondaże"
 msgstr "Polls"
@@ -1032,6 +1097,10 @@ msgstr "Polls"
 msgctxt "checkpoint-position-puzzle-ask"
 msgid "Tylko do jednej z tych opcji jest Ci naprawdę blisko. Wskaż ją!"
 msgstr "Only one of these options is really close to you. Point to it!"
+
+#: src/components/editor/AxisCategory/AxisCategory.tsx
+msgid "Kategoria osi: {name}"
+msgstr "Axis category: {name}"
 
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-axis-puzzle-miss"
@@ -1054,6 +1123,10 @@ msgstr "There are no quizzes of this kind yet."
 #: src/components/survey/SurveyDemographics/SurveyDemographicsModal/SurveyDemographicsModal.tsx
 msgid "Twoje dane pozostaną całkowicie anonimowe."
 msgstr "Your data stays completely anonymous."
+
+#: src/constants/page-heads.ts
+msgid "Tej strony nie ma w myPolitics. Wróć na stronę główną i wybierz quiz, który pokaże, jakie masz poglądy polityczne."
+msgstr "This page does not exist on myPolitics. Go back to the home page and pick a quiz that shows what your political views are."
 
 #. placeholder {0}: top.tiedCount
 #: src/components/results/NolanChart/ContributionsDialog/TopAnswersGroup/TopAnswersGroup.tsx
@@ -1101,6 +1174,10 @@ msgstr "Show axes"
 #: src/components/shared/UniversalAxis/UniversalAxisDetails/UniversalAxisDetailsMark/UniversalAxisDetailsMark.tsx
 msgid "Szczegóły: {0}"
 msgstr "Details: {0}"
+
+#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.tsx
+msgid "Akceptuję wybrane"
+msgstr "Accept selected"
 
 #: src/constants/quiz-draft.ts
 msgid "Tożsamość"
@@ -1172,6 +1249,10 @@ msgstr "See results"
 msgid "Zweryfikowany"
 msgstr "Verified"
 
+#: src/components/editor/AxisTypeSelect/AxisTypeSelect.tsx
+msgid "Typ osi"
+msgstr "Axis type"
+
 #: src/components/survey/SurveyCheckpointAxisCloseness/utils/useAxisClosenessDescription.ts
 msgid "„{start}” i „{end}”: wyższy wynik po stronie „{leading}”"
 msgstr "“{start}” and “{end}”: the higher score is on the “{leading}” side"
@@ -1189,6 +1270,10 @@ msgstr "Information: {name}"
 #: src/components/editor/EditorShell/EditorConflictModal/EditorConflictModal.tsx
 msgid "Zmiany z tej karty nie zostały zapisane. Wczytaj zapisany szkic albo najpierw wyeksportuj wersję z tej karty, żeby jej nie stracić."
 msgstr "The changes in this tab were not saved. Load the saved draft, or first export this tab's version so you do not lose it."
+
+#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.tsx
+msgid "Więcej o plikach cookies w <0>polityce prywatności</0>."
+msgstr "More about cookies in our <0>privacy policy</0>."
 
 #: src/components/editor/EditorShell/EditorSaveStatus/EditorSaveStatus.tsx
 msgid "Zapisywanie…"
@@ -1261,6 +1346,10 @@ msgstr "{title}:"
 msgid "Wolę nie podawać"
 msgstr "I prefer not to say"
 
+#: src/constants/llms.ts
+msgid "Jawny opis algorytmu, który dopasowuje odpowiedzi do poglądów."
+msgstr "The public description of the algorithm that matches answers to views."
+
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-stats-against"
 msgid "Należysz do {percent}% osób, które nie zgadzają się z tezą „{thesis}”."
@@ -1309,6 +1398,11 @@ msgstr "Enter the answer text"
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/ComparisonModeSelector.constants.ts
 msgid "Ze znajomym"
 msgstr "With a friend"
+
+#: src/components/editor/AxisCategory/AxisCategory.tsx
+#: src/components/editor/AxisCategory/AxisCategoryMenu/AxisCategoryMenu.tsx
+msgid "Bez kategorii"
+msgstr "No category"
 
 #: src/constants/home.ts
 msgid "Jaka filozofia Cię reprezentuje?"
@@ -1387,6 +1481,10 @@ msgstr "slightly"
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts
 msgid "Dzielimy przez zero"
 msgstr "Dividing by zero"
+
+#: src/constants/page-heads.ts
+msgid "Mój wynik w quizie myPolitics"
+msgstr "My result in the myPolitics quiz"
 
 #: src/constants/glossary.ts
 #~ msgid "Cechy orientacji, do których uczestnikowi najbliżej, wypisane jako krótkie hasła."
@@ -1551,6 +1649,10 @@ msgstr "The puzzle goes on"
 msgid "myPolitics"
 msgstr "myPolitics"
 
+#: src/constants/page-heads.ts
+msgid "Sprawdź swoje poglądy w darmowych quizach politycznych myPolitics. Poznaj swoją ideologię, najbliższą partię i porównaj wynik ze znajomymi."
+msgstr "Check your views in the free political quizzes of myPolitics. Discover your ideology and your closest party, and compare the result with friends."
+
 #: src/components/account/AccountSetupForm/AccountSetupForm.tsx
 #: src/components/editor/ConfirmDeleteModal/ConfirmDeleteModal.tsx
 #: src/components/editor/SubmitForReview/SendForReviewModal/SendForReviewModal.tsx
@@ -1658,6 +1760,10 @@ msgstr "Untitled"
 msgid "{0} już jest w: {1}. Nic nie zmieniono."
 msgstr "{0} is already in: {1}. Nothing changed."
 
+#: src/constants/llms.ts
+msgid "Dokumenty"
+msgstr "Documents"
+
 #: src/components/editor/OrientationPool/OrientationPool.tsx
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/OrientationList/OrientationList.tsx
 #: src/components/shared/GlossaryDrawer/GlossaryDrawer.tsx
@@ -1674,10 +1780,18 @@ msgstr "Terms"
 msgid "Wersja {version} z {day}"
 msgstr "Version {version} of {day}"
 
+#: src/constants/llms.ts
+msgid "Kontakt"
+msgstr "Contact"
+
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-nolan-path-partial"
 msgid "W trakcie wykonywania quizu Twoja pozycja przeszła już przez {count} ćwiartki kompasu!"
 msgstr "During the quiz your position has already passed through {count} quadrants of the compass!"
+
+#: src/constants/page-heads.ts
+msgid "myPolitics - quizy polityczne i test poglądów"
+msgstr "myPolitics - political quizzes and a test of your views"
 
 #: src/constants/home.ts
 msgid "<0>Wróć do czasów transformacji!</0> Sprawdź, do której partii lat 90. byłoby Ci najbliżej."
@@ -1687,6 +1801,10 @@ msgstr "<0>Go back to the years of transformation!</0> Check which party of the 
 #: src/components/results/NolanChart/ContributionsDialog/utils/useArrowMoves.ts
 msgid "w lewo"
 msgstr "left"
+
+#: src/components/editor/AxisCategory/AxisCategoryMenu/GroupLeadChoice/GroupLeadChoice.tsx
+msgid "Ta oś nazywa grupę"
+msgstr "This axis names the group"
 
 #: src/components/shared/OrientationSlot/OrientationSlotAdd/OrientationSlotAdd.tsx
 #: src/constants/glossary.ts
@@ -1756,6 +1874,7 @@ msgid "{blockingCount, plural, one {Uzupełnij # rzecz, aby wysłać} few {Uzupe
 msgstr "{blockingCount, plural, one {Complete # thing to send} few {Complete # things to send} many {Complete # things to send} other {Complete # things to send}}"
 
 #: src/components/shared/Header/HeaderAccount/HeaderAccountSignIn/HeaderAccountSignIn.tsx
+#: src/constants/page-heads.ts
 msgid "Zaloguj się"
 msgstr "Sign in"
 
@@ -1860,6 +1979,10 @@ msgstr "The {inflectedName} window was closed before signing in finished. Please
 msgid "+40K osób"
 msgstr "+40K people"
 
+#: src/components/consent/ConsentDialog/ConsentQuestion/ConsentQuestion.tsx
+msgid "Administratorem Twoich danych jest <0>Fundacja Generacja Innowacja</0>, ul. Twarda 18, 00-105 Warszawa, KRS 0001041229. Z pełnymi zasadami możesz zapoznać się w naszych dedykowanych klauzulach informacyjnych."
+msgstr "Your data is controlled by <0>Fundacja Generacja Innowacja</0>, ul. Twarda 18, 00-105 Warszawa, KRS 0001041229. The full rules are in our dedicated information clauses."
+
 #: src/constants/quiz-draft.ts
 msgid "Pytanie ma bardzo dużo odpowiedzi"
 msgstr "The question has very many answers"
@@ -1905,6 +2028,14 @@ msgstr "{position} is very close to you at this stage of the quiz."
 msgid "+10K osób"
 msgstr "+10K people"
 
+#: src/constants/page-heads.ts
+msgid "Najbardziej zaawansowany test poglądów politycznych. Poznaj swoją tożsamość, najbliższą ideologię i partię, a wynik porównaj ze znajomymi."
+msgstr "The most advanced test of political views. Discover your identity, your closest ideology and party, and compare the result with friends."
+
+#: src/constants/llms.ts
+msgid "Jak liczymy wyniki"
+msgstr "How results are calculated"
+
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts
 msgid "Zasadnicze zawodowe"
 msgstr "Basic vocational"
@@ -1913,7 +2044,7 @@ msgstr "Basic vocational"
 msgid "Kolorujemy wykresy"
 msgstr "Colouring the charts"
 
-#: src/root.tsx
+#: src/utils/document/getSiteMeta.ts
 msgid "Logo myPolitics"
 msgstr "myPolitics logo"
 
@@ -1950,9 +2081,14 @@ msgstr "The algorithm is open"
 msgid "Oś z dwiema przeciwnymi stronami. Każda strona ma swój procent: punkty zdobyte w odpowiedziach podzielone przez najwięcej punktów, jakie ta strona mogła zdobyć. Wynik jest bliżej tej strony, która ma wyższy procent."
 msgstr "An axis with two opposite sides. Each side has its percentage: the points earned in the answers divided by the most points that side could earn. The result leans towards the side with the higher percentage."
 
+#: src/components/consent/ConsentDialog/ConsentDialogFrame/ConsentDialogFrame.tsx
 #: src/components/shared/Footer/FooterLeft/FooterLeft.tsx
 msgid "Generacja Innowacja"
 msgstr "Generacja Innowacja"
+
+#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.constants.ts
+msgid "Publikowanie i zarządzanie kampaniami reklamowymi w celu docierania do odpowiednich odbiorców i promowania produktów lub usług."
+msgstr "Publishing and managing advertising campaigns to reach the right audiences and promote products or services."
 
 #: src/constants/quiz-draft.ts
 msgid "Organizacje"
@@ -2016,6 +2152,10 @@ msgstr "End the comparison"
 #: src/components/survey/SurveyQuestion/SurveyQuestionExplanation/SurveyQuestionExplanation.constants.ts
 msgid "Sprawdź wyjaśnienie"
 msgstr "Check the explanation"
+
+#: src/constants/page-heads.ts
+msgid "Zobacz mój wynik w quizie myPolitics i sprawdź, jakie poglądy polityczne masz Ty: ideologię, najbliższą partię i porównanie ze znajomymi."
+msgstr "See my result in the myPolitics quiz and find out what political views you hold: your ideology, closest party and a comparison with friends."
 
 #: src/constants/quiz-draft.ts
 msgid "Uzupełnij oś"
@@ -2110,6 +2250,7 @@ msgid "Wyszło inaczej, niż się spodziewasz."
 msgstr "It came out differently than you expect."
 
 #: src/components/shared/Header/HeaderNav/HeaderNav.constants.ts
+#: src/constants/llms.ts
 msgid "Quizy"
 msgstr "Quizzes"
 
@@ -2285,6 +2426,10 @@ msgstr "We care about your privacy: your personal data (including your e-mail ad
 msgid "Zwykła oś"
 msgstr "Regular axis"
 
+#: src/constants/llms.ts
+msgid "Fundacja, która prowadzi myPolitics."
+msgstr "The foundation that runs myPolitics."
+
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-stats-against"
 msgid "Jesteś w małej grupie"
@@ -2408,6 +2553,10 @@ msgstr "The longest quiz on myPolitics!"
 msgid "<0>Poznaj najbliższe sobie komitety wyborcze!</0> Dowiesz się także, który z nich jest Tobie najbliższy w określonych tematach."
 msgstr "<0>Meet the electoral committees closest to you!</0> You will also learn which of them is closest to you on particular topics."
 
+#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.constants.ts
+msgid "Monitorowanie, analizowanie i optymalizacja ruchu"
+msgstr "Monitoring, analysing and optimising traffic"
+
 #: src/components/editor/OrientationTypeSelect/OrientationTypeSelect.tsx
 #: src/components/shared/OrientationPicker/PickerFilter/PickerFilter.tsx
 #: src/constants/glossary.ts
@@ -2417,6 +2566,10 @@ msgstr "Orientation type"
 #: src/components/survey/SurveyDemographics/SurveyDemographics.constants.ts
 msgid "Płeć"
 msgstr "Gender"
+
+#: src/constants/page-heads.ts
+msgid "Nie znaleziono strony"
+msgstr "Page not found"
 
 #: src/components/shared/OrientationPill/OrientationPillRemove/OrientationPillRemove.tsx
 msgid "Usuń: {name}"
@@ -2515,6 +2668,10 @@ msgstr "Disagree"
 msgid "<0>Regulamin</0> i <1>Politykę prywatności</1>."
 msgstr "the <0>Terms</0> and the <1>Privacy policy</1>."
 
+#: src/constants/page-heads.ts
+msgid "Quiz prezydencki 2025"
+msgstr "Presidential quiz 2025"
+
 #: src/components/editor/SubmitForReview/SendForReviewModal/SendForReviewModal.tsx
 msgid "pytania są rzeczowe i nikogo nie obrażają"
 msgstr "the questions are factual and offend no one"
@@ -2578,6 +2735,14 @@ msgstr "Backspace"
 msgid "Jednokrotny wybór"
 msgstr "Single choice"
 
+#: src/constants/page-heads.ts
+msgid "Zaloguj się do myPolitics lub załóż konto, w którym tworzysz własne quizy. Quizy rozwiążesz bez logowania."
+msgstr "Sign in to myPolitics or create the account you make your own quizzes in. You can take quizzes without signing in."
+
+#: src/constants/page-heads.ts
+msgid "Sprawdź, który kandydat w wyborach prezydenckich 2025 ma poglądy najbliższe Twoim, i porównaj z nimi swoje odpowiedzi."
+msgstr "See which candidate in the 2025 presidential election holds the views closest to yours, and compare your answers with theirs."
+
 #: src/components/survey/SurveyEmailCapture/SurveyEmailCapture.tsx
 msgid "Wyślemy na Twój e-mail link do wyników, dzięki czemu łatwo do nich wrócisz."
 msgstr "We will e-mail you a link to your results, so you can easily come back to them."
@@ -2602,6 +2767,11 @@ msgstr "7 min"
 msgid "Oś: {name}"
 msgstr "Axis: {name}"
 
+#: src/components/consent/ConsentDialog/ConsentPreferences/ConsentPreferences.tsx
+#: src/components/consent/ConsentDialog/ConsentQuestion/ConsentQuestion.tsx
+msgid "Akceptuję wszystkie"
+msgstr "Accept all"
+
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-axis-closeness-single"
 msgid "Twój wynik na skali „{orientation}” jest wysoki!"
@@ -2625,6 +2795,7 @@ msgid "Tak, na tym etapie quizu prowadzi u Ciebie strona „{leading}”."
 msgstr "Yes, at this stage of the quiz the “{leading}” side is in the lead for you."
 
 #: src/components/account/AuthCard/AuthCard.tsx
+#: src/components/consent/ConsentDialog/ConsentDialogFrame/ConsentDialogFrame.tsx
 #: src/components/editor/EditorShell/EditorLocalNotice/EditorLocalNotice.tsx
 #: src/components/results/NolanChart/ContributionsDialog/ContributionsDialog.tsx
 #: src/components/results/ResultsColumns/ResultsColumn/ResultsModule/ModuleDrawing/ModuleInfoDialog/ModuleInfoDialog.tsx
