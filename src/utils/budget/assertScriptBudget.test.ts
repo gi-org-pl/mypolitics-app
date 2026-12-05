@@ -49,4 +49,21 @@ describe("assertScriptBudget()", () => {
       expect(log).toHaveBeenCalledTimes(1);
     });
   });
+
+  describe("given a page whose HTML names no script", () => {
+    it("fails instead of measuring 0 bytes", async () => {
+      await writeFile(path.join(directory, "empty.html"), "<p>No scripts</p>");
+      const log = vi.fn();
+
+      await expect(
+        assertScriptBudget(
+          directory,
+          ["index.html", "empty.html"],
+          100 * 1024,
+          log,
+        ),
+      ).rejects.toThrow(/No scripts found in empty\.html/);
+      expect(log).not.toHaveBeenCalled();
+    });
+  });
 });

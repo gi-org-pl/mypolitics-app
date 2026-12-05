@@ -15,6 +15,16 @@ export const assertScriptBudget = async (
   const sizes = await Promise.all(
     pages.map((page) => measureInitialScripts(directory, page)),
   );
+  const empty = sizes.filter((size) => size.files === 0);
+
+  // A page whose HTML names no script means the HTML or the asset paths
+  // changed shape, not that the page is light: fail instead of passing at 0.
+  if (empty.length > 0) {
+    throw new Error(
+      `No scripts found in ${empty.map((size) => size.htmlFile).join(", ")}: the budget cannot measure them`,
+    );
+  }
+
   const { report, isOver } = checkInitialScriptBudget(sizes, budgetBytes);
 
   log(`Initial JavaScript budget:\n${report}`);

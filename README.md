@@ -142,7 +142,7 @@ Build the project with `yarn build` and preview the production build locally wit
 
 The build checks the budget of JavaScript a page loads before it can run (#295): after the build, `buildEnd` in `react-router.config.ts` measures the scripts named by the built pages of `BUDGET_PAGES`, compressed with gzip, prints the numbers, and fails the build when a page goes over `INITIAL_SCRIPT_BUDGET_BYTES` (`src/constants/budget.ts`).
 
-The fonts (Roboto and Poppins) are served by the app from `@fontsource/roboto` and `@fontsource/poppins`, imported in `src/index.css`; no page requests Google Fonts. Raster pictures of the home page are WebP.
+The fonts (Roboto and Poppins) are served by the app from `@fontsource-variable/roboto` and `@fontsource/poppins`, imported in `src/index.css`; no page requests Google Fonts. Raster pictures of the home page are WebP.
 
 ## Dev site
 

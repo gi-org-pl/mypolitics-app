@@ -2,7 +2,11 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { QuizCardImage } from "./QuizCardImage";
-import { IMAGE_HIDDEN_ON_WIDE_SCREEN_CLASS_NAME } from "./QuizCardImage.constants";
+import {
+  EMPTY_IMAGE_SOURCE,
+  IMAGE_HIDDEN_ON_WIDE_SCREEN_CLASS_NAME,
+  WIDE_SCREEN_MEDIA,
+} from "./QuizCardImage.constants";
 import type { QuizCardImageProps } from "./QuizCardImage.types";
 
 const IMAGE_URL = "/assets/lata-90.png";
@@ -56,6 +60,27 @@ describe("<QuizCardImage />", () => {
 
       expect(image).toHaveAttribute("loading", "eager");
       expect(image).toHaveAttribute("fetchpriority", "high");
+    });
+
+    it("downloads it on every screen when every screen shows it", () => {
+      const { container } = renderImage({ isPriority: true });
+
+      expect(container.querySelector("source")).not.toBeInTheDocument();
+    });
+
+    it("gives wide screens an empty source when they hide it, so they do not download it", () => {
+      const { container } = renderImage({
+        isPriority: true,
+        isHiddenOnWideScreen: true,
+      });
+      const source = container.querySelector("picture > source");
+
+      expect(source).toHaveAttribute("media", WIDE_SCREEN_MEDIA);
+      expect(source).toHaveAttribute("srcset", EMPTY_IMAGE_SOURCE);
+      expect(screen.getByRole("presentation")).toHaveAttribute(
+        "src",
+        IMAGE_URL,
+      );
     });
   });
 
