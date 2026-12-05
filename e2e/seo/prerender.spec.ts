@@ -93,4 +93,33 @@ test.describe("Feature: Pages served as HTML to crawlers", () => {
       await expect(page).toHaveTitle(QUIZ_TITLE);
     });
   });
+
+  test("Scenario: A crawler reads the address of a result without running scripts", async ({
+    request,
+  }) => {
+    let html = "";
+
+    await test.step("When a crawler asks for the address of a result", async () => {
+      const response = await request.get("/results/an-unknown-result");
+
+      html = await response.text();
+    });
+
+    await test.step("Then the HTML asks not to be indexed and names the quiz, not a result", async () => {
+      expect(html).toMatch(/name="robots" content="noindex/);
+      expect(html).toContain("<title>Mój wynik w quizie myPolitics</title>");
+      expect(html).not.toContain('rel="canonical"');
+    });
+  });
+
+  test("Scenario: A crawler reads the sign-in page without running scripts", async ({
+    request,
+  }) => {
+    const response = await request.get("/login");
+    const html = await response.text();
+
+    expect(response.status()).toBe(200);
+    expect(html).toMatch(/name="robots" content="noindex/);
+    expect(html).toContain("<title>Zaloguj się | myPolitics</title>");
+  });
 });

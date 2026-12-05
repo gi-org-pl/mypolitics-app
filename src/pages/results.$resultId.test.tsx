@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { getResult } from "@/services/api/client/getResult";
 import { getSurvey } from "@/services/api/client/getSurvey";
 import { ResultLoadStatus, SurveyLoadStatus } from "@/types/survey";
+import { getSiteMeta } from "@/utils/document/getSiteMeta";
 import {
   identityQuizResult,
   identityResultQuiz,
@@ -128,15 +129,29 @@ describe("<ResultsPage />", () => {
   });
 
   describe("meta", () => {
-    it("asks search engines not to index the address, and keeps the title of the app", () => {
+    const tags = meta({
+      matches: [{ meta: getSiteMeta() }, { meta: [] }],
+    } as unknown as Parameters<typeof meta>[0]);
+
+    it("asks search engines not to index the address", () => {
+      expect(tags).toContainEqual({ name: "robots", content: "noindex" });
+    });
+
+    it("names the quiz, not the result, in the title and the preview", () => {
+      expect(tags).toEqual(
+        expect.arrayContaining([
+          { title: "Mój wynik w quizie myPolitics" },
+          { property: "og:title", content: "Mój wynik w quizie myPolitics" },
+        ]),
+      );
+      expect(tags.filter((tag) => "title" in tag)).toHaveLength(1);
+    });
+
+    it("gives the address of the result no canonical link", () => {
+      expect(tags.some((tag) => "rel" in tag)).toBe(false);
       expect(
-        meta({
-          matches: [{ meta: [{ title: "myPolitics" }] }, { meta: [] }],
-        } as unknown as Parameters<typeof meta>[0]),
-      ).toEqual([
-        { title: "myPolitics" },
-        { name: "robots", content: "noindex" },
-      ]);
+        tags.some((tag) => "property" in tag && tag.property === "og:url"),
+      ).toBe(false);
     });
   });
 });

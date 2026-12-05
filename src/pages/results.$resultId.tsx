@@ -1,13 +1,17 @@
 import { type MetaArgs, useParams } from "react-router";
 
 import { ResultsScreen } from "@/components/results/ResultsScreen/ResultsScreen";
-import { withParentMeta } from "@/utils/document/withParentMeta";
+import { RESULT_HEAD } from "@/constants/page-heads";
+import { getPageMeta } from "@/utils/document/getPageMeta";
 
 // The identifier of a result is a key: whoever has the address can read the
-// result. So the address is never to be indexed by a search engine. The
-// title of the app stays.
+// result. So the address is never to be indexed by a search engine, has no
+// canonical address, and its head names the quiz, never the result.
 export const meta = ({ matches }: MetaArgs) =>
-  withParentMeta(matches, [{ name: "robots", content: "noindex" }]);
+  getPageMeta(
+    { head: RESULT_HEAD, isTitleStandalone: true, noIndex: true },
+    matches,
+  );
 
 // The address a result is read at: /results/:resultId. The identifier says
 // which result, and it goes nowhere but to the API.
