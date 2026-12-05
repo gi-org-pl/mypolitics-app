@@ -1,0 +1,54 @@
+import { useMemo } from "react";
+
+import type { QuizDraft } from "@/types/quiz-draft";
+import { useEditorDraft } from "@/utils/editor/useEditorDraft";
+import { useEditorTab } from "@/utils/editor/useEditorTab";
+import { useExportDraft } from "@/utils/editor/useExportDraft";
+import { readCopy } from "@/utils/quiz-draft/keys/readCopy";
+import { setCopyValue } from "@/utils/quiz-draft/operations/setCopyValue";
+import { countIssuesByTab } from "@/utils/quiz-draft/validation/countIssuesByTab";
+import { isReadyToSend } from "@/utils/quiz-draft/validation/isReadyToSend";
+import { validateQuizDraft } from "@/utils/quiz-draft/validation/validateQuizDraft";
+
+import { useIssueJump } from "./useIssueJump";
+
+// Everything the shell shows about the open draft, derived from it on every
+// change, and what its controls do.
+export const useEditorShell = () => {
+  const { draft, status, apply, saveNow, reload, requestReview, withdraw } =
+    useEditorDraft();
+  const exportDraft = useExportDraft();
+  const [tab, setTab] = useEditorTab();
+  const jump = useIssueJump(tab, setTab);
+  const issues = useMemo(() => validateQuizDraft(draft), [draft]);
+  const lang = draft.languages.default;
+
+  return {
+    draft,
+    tab,
+    setTab,
+    jump,
+    issues,
+    counts: countIssuesByTab(issues),
+    blockingCount: issues.filter(({ blocking }) => blocking).length,
+    isReady: isReadyToSend(issues),
+    isReadOnly: draft.status !== "draft",
+    saveStatus: status,
+    title: readCopy(draft.copies, "title", lang, lang) ?? "",
+    rename: (title: string) =>
+      apply((each: QuizDraft) =>
+        setCopyValue(each, { entity: "quiz" }, "title", lang, title),
+      ),
+    requestReview,
+    withdraw,
+    retry: () => {
+      void saveNow();
+    },
+    reload: () => {
+      void reload();
+    },
+    exportDraft: () => {
+      void exportDraft();
+    },
+  };
+};
