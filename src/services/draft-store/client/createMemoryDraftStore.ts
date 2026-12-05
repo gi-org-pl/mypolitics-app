@@ -22,8 +22,16 @@ export const createMemoryDraftStore = (
   const drafts = new Map<string, Stored>();
   const assets = new Map<string, { draftId: string; file: Blob }>();
   const listeners = new Set<DraftChangeListener>();
+  // A listener that throws is its own problem: the write has happened, and
+  // every other listener is still told.
   const notify = (change: Parameters<DraftChangeListener>[0]) => {
-    for (const listener of listeners) listener(change);
+    for (const listener of listeners) {
+      try {
+        listener(change);
+      } catch {
+        // ignored on purpose
+      }
+    }
   };
 
   const write = (draft: QuizDraft, revision: number): DraftStoreResult => {
@@ -72,7 +80,13 @@ export const createMemoryDraftStore = (
         : { ok: false, error: "not-found" };
     },
 
-    create: async (draft) => write(draft, draft.revision),
+    create: async (draft) => {
+      const stored = drafts.get(draft.id);
+
+      return stored
+        ? { ok: false, error: "conflict", revision: stored.draft.revision }
+        : write(draft, draft.revision);
+    },
 
     save: async (draft, expectedRevision) => {
       const stored = drafts.get(draft.id);

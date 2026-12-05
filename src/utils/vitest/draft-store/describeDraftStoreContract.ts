@@ -53,6 +53,53 @@ export const describeDraftStoreContract = (
       });
     });
 
+    describe("when a draft is created with an id the store already has", () => {
+      it("answers a conflict and keeps the stored draft", async () => {
+        const store = await createWithDraft();
+
+        await store.save({ ...createTestDraft(), copies: [] }, 0);
+
+        expect(await store.create(createTestDraft())).toEqual({
+          ok: false,
+          error: "conflict",
+          revision: 1,
+        });
+
+        const loaded = await store.load(DRAFT_ID);
+
+        expect(
+          loaded.ok && [loaded.draft.revision, loaded.draft.copies],
+        ).toEqual([1, []]);
+      });
+    });
+
+    describe("given a subscriber that throws", () => {
+      it("does not stop the write, nor the other subscribers", async () => {
+        const store = createStore();
+        const heard: unknown[] = [];
+
+        store.subscribe(() => {
+          throw new Error("broken listener");
+        });
+        store.subscribe((change) => heard.push(change));
+
+        expect(await store.create(createTestDraft())).toEqual({
+          ok: true,
+          revision: 0,
+        });
+
+        const ref = await store.putAsset(DRAFT_ID, new Blob(["a"]));
+
+        await store.remove(DRAFT_ID);
+
+        expect(heard).toEqual([
+          { id: DRAFT_ID, revision: 0 },
+          { id: DRAFT_ID },
+        ]);
+        expect(await store.getAsset(ref.id)).toBeUndefined();
+      });
+    });
+
     describe("given an id the store does not have", () => {
       it("answers not-found", async () => {
         const store = createStore();
