@@ -160,9 +160,11 @@ export const PARTS_HEAD_CLASS_NAME = "flex w-full flex-wrap items-center gap-2";
 export const RANDOM_BUTTON_CLASS_NAME =
   "flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-gi-light-gray-dark bg-white px-3 text-sm leading-4.5 font-bold text-gi-primary hover:bg-gi-ash";
 
-// The tabs as pills in rows, 6 px apart, each as wide as its name.
+// The tabs as pills in rows, 6 px apart, each as wide as its name: the pill
+// look of the app's other tab lists (src/constants/tabs.ts) at the size of
+// the design's part chips - 32 px tall, 14 px type.
 export const PART_TABS_CLASS_NAME =
-  "flex! w-full! flex-wrap gap-1.5 [&>[role=tab]]:whitespace-nowrap";
+  "flex! w-full! flex-wrap gap-1.5 [&>[role=tab]]:whitespace-nowrap [&>[role=tab]]:rounded-full [&>[role=tab]]:border [&>[role=tab]]:border-gi-primary/10 [&>[role=tab]]:px-3 [&>[role=tab]]:py-1.5 [&>[role=tab]]:text-sm [&>[role=tab]]:leading-4.5 [&>[role=tab][aria-selected=false]:hover]:bg-gi-ash";
 
 // A row of thumbnails, 8 px apart, wrapping.
 export const THUMBNAILS_CLASS_NAME = "flex w-full flex-wrap gap-2";
@@ -199,3 +201,9 @@ export const PRESET_CHOICE_CLASS_NAME = "w-21 shrink-0";
 // Athena's Tabs names a tab "tab-<value>": the tabs of the part editor take
 // this prefix so their ids differ from any other tab of the page.
 export const TAB_VALUE_PREFIX = "avatar-part-";
+
+// A row of swatches with its name above it, 6 px apart.
+export const SWATCH_ROW_CLASS_NAME = "flex w-full flex-col gap-1.5";
+
+export const SWATCH_NAME_CLASS_NAME =
+  "text-sm leading-4.5 font-bold text-gi-primary/70";

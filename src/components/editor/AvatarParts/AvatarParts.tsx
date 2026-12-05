@@ -3,7 +3,6 @@ import { useLingui } from "@lingui/react/macro";
 import { useId, useState } from "react";
 
 import {
-  PILL_TAB_CLASS_NAME,
   PILL_TAB_FOCUS_CLASS_NAME,
   PILL_TAB_LIST_CLASS_NAME,
   SELECTED_PILL_TAB_CLASS_NAME,
@@ -49,7 +48,7 @@ export const AvatarParts = ({ config, color, onChange }: AvatarPartsProps) => {
           value: `${TAB_VALUE_PREFIX}${id}`,
           label: i18n._(label),
         }))}
-        className={`${PILL_TAB_LIST_CLASS_NAME} ${PART_TABS_CLASS_NAME} ${PILL_TAB_CLASS_NAME} ${SELECTED_PILL_TAB_CLASS_NAME} ${PILL_TAB_FOCUS_CLASS_NAME}`}
+        className={`${PILL_TAB_LIST_CLASS_NAME} ${PART_TABS_CLASS_NAME} ${SELECTED_PILL_TAB_CLASS_NAME} ${PILL_TAB_FOCUS_CLASS_NAME}`}
       />
       <AvatarPartsPanel
         tab={tab}

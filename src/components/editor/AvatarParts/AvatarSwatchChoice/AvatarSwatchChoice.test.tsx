@@ -72,6 +72,24 @@ describe("<AvatarSwatchChoice />", () => {
     });
   });
 
+  describe("given a tab with more than one colour", () => {
+    it("shows the row's name above the dots and names the group by it", () => {
+      renderWithI18n(
+        <AvatarSwatchChoice
+          slot="collar"
+          config={FIGURE}
+          isNamed
+          onChange={vi.fn()}
+        />,
+      );
+
+      expect(screen.getByText("Kolor kołnierzyka")).toBeVisible();
+      expect(
+        screen.getByRole("radiogroup", { name: "Kolor kołnierzyka" }),
+      ).toBeTruthy();
+    });
+  });
+
   describe("given a colour neither the avatar nor its preset sets", () => {
     it("marks nothing as chosen", () => {
       setup("trim");

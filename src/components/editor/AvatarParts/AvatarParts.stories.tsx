@@ -52,7 +52,11 @@ type Story = StoryObj<typeof meta>;
 const openTab =
   (name: string): Story["play"] =>
   async ({ canvasElement }) => {
-    await userEvent.click(within(canvasElement).getByRole("tab", { name }));
+    const tab = within(canvasElement).getByRole("tab", { name });
+
+    await userEvent.click(tab);
+    // A click leaves no keyboard focus ring in the picture.
+    tab.blur();
   };
 
 export const Face: Story = {};

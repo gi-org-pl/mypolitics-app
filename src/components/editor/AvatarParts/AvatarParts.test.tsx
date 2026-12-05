@@ -127,6 +127,16 @@ describe("<AvatarParts />", () => {
     });
   });
 
+  describe("given a tab with more than one colour", () => {
+    it("names each colour row above its dots", () => {
+      setup(avatarOf("01", "m", { top: "suit" }));
+      fireEvent.click(screen.getByRole("tab", { name: "Ubranie" }));
+
+      expect(screen.getByText("Kolor ubrania")).toBeVisible();
+      expect(screen.getByText("Kolor pod spodem")).toBeVisible();
+    });
+  });
+
   describe("given a silhouette (04)", () => {
     it("offers the face, the hair and, for M, facial hair - no colours", () => {
       const { unmount } = setup(avatarOf("04"));

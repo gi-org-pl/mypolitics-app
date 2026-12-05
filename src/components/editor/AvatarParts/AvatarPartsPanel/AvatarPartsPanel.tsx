@@ -36,6 +36,7 @@ export const AvatarPartsPanel = ({
           key={slot}
           slot={slot}
           config={config}
+          isNamed={tab.colors.length > 1}
           onChange={onChange}
         />
       ))}
