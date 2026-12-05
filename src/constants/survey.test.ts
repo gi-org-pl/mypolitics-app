@@ -77,7 +77,7 @@ describe("QUIZ_PROJECT_IDS", () => {
     expect(QUIZ_PROJECT_IDS).not.toHaveProperty("warszawski-radar-wyborczy");
   });
 
-  it("mocks the four electoral and the four worldview quizzes, each by the slug of the home page or its own", async () => {
+  it("mocks the four electoral, the four worldview and the three social quizzes, each by the slug of the home page or its own", async () => {
     const { MOCKED_QUIZ_PROJECT_IDS } = await loadSlugs("true");
 
     expect(Object.keys(MOCKED_QUIZ_PROJECT_IDS)).toEqual([
@@ -89,6 +89,9 @@ describe("QUIZ_PROJECT_IDS", () => {
       "600-pytan",
       "polskie-lata-90",
       "kraje-starozytne",
+      "preferencje-muzyczne",
+      "test-meskosci",
+      "filozoficzny",
     ]);
   });
 });

@@ -16,4 +16,13 @@ export const QUIZ_COMPARE_LABELS: Record<string, TranslatedText> = {
   "600-pytan": { pl: "Z ideologią", en: "With an ideology" },
   "polskie-lata-90": { pl: "Z partią", en: "With a party" },
   "kraje-starozytne": { pl: "Z państwem", en: "With a state" },
+  "preferencje-muzyczne": {
+    pl: "Z typem słuchacza",
+    en: "With a listener type",
+  },
+  "test-meskosci": { pl: "Z typem", en: "With a type" },
+  filozoficzny: {
+    pl: "Z nurtem filozoficznym",
+    en: "With a school of philosophy",
+  },
 };
