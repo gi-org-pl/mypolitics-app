@@ -1,23 +1,40 @@
 import { useEffect } from "react";
 
-// Brings the element named by the hash of the address into view once, when
-// the component first appears. A page opened at an address with an anchor
-// (`/privacy#uzywane-pliki-cookies`) is drawn by the scripts after the
-// browser has looked for the anchor, and React Router restores no position
-// on the first load, so without this the page would open at the top. A hash
-// that names no element, or cannot be decoded, changes nothing.
+const findHashTarget = (): HTMLElement | null => {
+  const { hash } = window.location;
+
+  if (hash.length < 2) return null;
+
+  try {
+    return document.getElementById(decodeURIComponent(hash.slice(1)));
+  } catch {
+    // A malformed escape in the hash: it names no element.
+    return null;
+  }
+};
+
+// Brings the element named by the hash of the address into view when the
+// component first appears. A page opened at an address with an anchor is
+// drawn by the scripts after the browser has looked for the anchor, and
+// React Router restores no position on the first load, so without this the
+// page would open at the top. The web fonts arrive later and change the
+// height of the text above the element, so it is brought into view again
+// once they have loaded. A hash that names no element changes nothing.
 export const useScrollToHash = (): void => {
   useEffect(() => {
-    const { hash } = window.location;
+    const target = findHashTarget();
 
-    if (hash.length < 2) return;
+    if (!target) return;
 
-    try {
-      document
-        .getElementById(decodeURIComponent(hash.slice(1)))
-        ?.scrollIntoView();
-    } catch {
-      // A malformed escape in the hash: there is nothing to scroll to.
-    }
+    let isMounted = true;
+
+    target.scrollIntoView();
+    document.fonts?.ready.then(() => {
+      if (isMounted) target.scrollIntoView();
+    });
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 };
