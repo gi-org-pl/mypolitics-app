@@ -3,7 +3,7 @@ import type {
   QuizBackgroundShape,
 } from "@/types/quiz-background";
 
-import { toCircle } from "../shapes/toCircle";
+import { toCircle } from "@/utils/quiz-background/shapes/toCircle";
 
 // Common ground: big discs on a staggered grid, each cut out of its
 // neighbours by a gap in the colour of the base.

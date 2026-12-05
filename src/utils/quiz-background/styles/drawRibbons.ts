@@ -4,7 +4,7 @@ import type {
 } from "@/types/quiz-background";
 import { roundToTenth } from "@/utils/number/roundToTenth";
 
-import { toPath } from "../shapes/toPath";
+import { toPath } from "@/utils/quiz-background/shapes/toPath";
 
 // Ribbons: broad smooth ribbons crossing the whole width, as many as the
 // height takes.

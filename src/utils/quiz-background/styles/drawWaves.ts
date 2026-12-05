@@ -4,7 +4,7 @@ import type {
 } from "@/types/quiz-background";
 import { roundToTenth } from "@/utils/number/roundToTenth";
 
-import { toPath } from "../shapes/toPath";
+import { toPath } from "@/utils/quiz-background/shapes/toPath";
 
 // How far from its centre a bell counts, in spreads: beyond it the curve
 // lies within about 1% of its height of the floor.

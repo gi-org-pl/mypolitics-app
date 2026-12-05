@@ -3,7 +3,7 @@ import type {
   QuizBackgroundShape,
 } from "@/types/quiz-background";
 
-import { toCircle } from "../shapes/toCircle";
+import { toCircle } from "@/utils/quiz-background/shapes/toCircle";
 
 // Dot gradient: big dots over the whole field, largest at the focus and
 // shrinking away from it.

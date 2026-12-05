@@ -3,7 +3,7 @@ import type {
   QuizBackgroundShape,
 } from "@/types/quiz-background";
 
-import { toCircle } from "../shapes/toCircle";
+import { toCircle } from "@/utils/quiz-background/shapes/toCircle";
 
 // The width of the pile, as the spread of a bell curve over the canvas.
 const PILE_SPREAD = 0.18;

@@ -3,10 +3,10 @@ import type {
   QuizBackgroundShape,
 } from "@/types/quiz-background";
 
-import { createJitteredField } from "../shapes/createJitteredField";
-import { toCircle } from "../shapes/toCircle";
-import { toPath } from "../shapes/toPath";
-import { toSmoothPath } from "../shapes/toSmoothPath";
+import { createJitteredField } from "@/utils/quiz-background/shapes/createJitteredField";
+import { toCircle } from "@/utils/quiz-background/shapes/toCircle";
+import { toPath } from "@/utils/quiz-background/shapes/toPath";
+import { toSmoothPath } from "@/utils/quiz-background/shapes/toSmoothPath";
 
 // Emerging shape: discs across the whole field, growing and gathering
 // towards a soft blob at the focus.

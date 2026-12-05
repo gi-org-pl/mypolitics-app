@@ -3,7 +3,7 @@ import type {
   QuizBackgroundShape,
 } from "@/types/quiz-background";
 
-import { toRect } from "../shapes/toRect";
+import { toRect } from "@/utils/quiz-background/shapes/toRect";
 
 // Stepping stones: rows of pebbles crossing the canvas on gentle arcs,
 // growing towards one end.

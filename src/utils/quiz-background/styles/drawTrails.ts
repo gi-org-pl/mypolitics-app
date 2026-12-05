@@ -5,9 +5,9 @@ import type {
 } from "@/types/quiz-background";
 import { roundToTenth } from "@/utils/number/roundToTenth";
 
-import { toCircle } from "../shapes/toCircle";
-import { toPath } from "../shapes/toPath";
-import { toSmoothPath } from "../shapes/toSmoothPath";
+import { toCircle } from "@/utils/quiz-background/shapes/toCircle";
+import { toPath } from "@/utils/quiz-background/shapes/toPath";
+import { toSmoothPath } from "@/utils/quiz-background/shapes/toSmoothPath";
 
 // Dotted trails: smooth trails of big dots crossing the whole width, one
 // every few units of height, each with a big dot where it ends up.

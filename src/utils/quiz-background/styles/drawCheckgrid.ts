@@ -3,9 +3,9 @@ import type {
   QuizBackgroundShape,
 } from "@/types/quiz-background";
 
-import { toLineData } from "../shapes/toLineData";
-import { toPath } from "../shapes/toPath";
-import { toRect } from "../shapes/toRect";
+import { toLineData } from "@/utils/quiz-background/shapes/toLineData";
+import { toPath } from "@/utils/quiz-background/shapes/toPath";
+import { toRect } from "@/utils/quiz-background/shapes/toRect";
 
 // Answer grid: big rounded boxes over the whole canvas, empty far from the
 // focus, filled and ticked towards it.

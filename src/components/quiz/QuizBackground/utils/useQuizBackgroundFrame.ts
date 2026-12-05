@@ -4,6 +4,7 @@ import { QUIZ_BACKGROUND_DEFAULT_FRAME } from "@/constants/quiz-background";
 
 import type { QuizBackgroundFrame } from "../QuizBackground.types";
 import { getTextZone } from "./getTextZone";
+import { isSameFrame } from "./isSameFrame";
 
 // The size of the band the background fills and the zone of the band's text,
 // measured after layout and again whenever either changes size (a
@@ -29,11 +30,14 @@ export const useQuizBackgroundFrame = (
 
       if (box.width < 1 || box.height < 1) return;
 
-      setFrame({
+      const next = {
         width: Math.round(box.width),
         height: Math.round(box.height),
         safe: text === undefined ? undefined : getTextZone(box, text),
-      });
+      };
+
+      // The same measurement again keeps the picture as it is.
+      setFrame((previous) => (isSameFrame(previous, next) ? previous : next));
     };
 
     const observer = new ResizeObserver(measure);
