@@ -1,4 +1,4 @@
-import { OrientationAvatar } from "@/components/results/OrientationAvatar/OrientationAvatar";
+import { OrientationAvatar } from "@/components/shared/OrientationAvatar/OrientationAvatar";
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import { toSingleLine } from "@/utils/text/toSingleLine";
 

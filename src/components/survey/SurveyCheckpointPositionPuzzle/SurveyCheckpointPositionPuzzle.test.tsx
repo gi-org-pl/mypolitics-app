@@ -158,6 +158,8 @@ const getBarColor = (): string =>
 const getRowImages = () =>
   screen.getAllByTestId("survey-checkpoint-options-image");
 
+const getRowDiscs = () => screen.getAllByTestId("orientation-avatar");
+
 const pick = (name: string) => fireEvent.click(getButton(name));
 
 // The whole of an asking card, as a miss has to leave it.
@@ -228,13 +230,13 @@ describe("<SurveyCheckpointPositionPuzzle />", () => {
     });
 
     it("draws no image on the cap", () => {
-      const { container } = renderCard();
+      renderCard();
 
       expect(getCap()).toBeEmptyDOMElement();
       expect(getCap().style.getPropertyValue("--axis-color")).toBe(
         HIDDEN_BAR_COLOR,
       );
-      expect(container.querySelector("img")).toBeNull();
+      expect(getBar().querySelector("img")).toBeNull();
       // The image of the leader is on its row, as the images of the other
       // two are on theirs, and nowhere on the bar.
       expect(getBar().innerHTML).not.toContain(LEADER_IMAGE);
@@ -732,9 +734,10 @@ describe("<SurveyCheckpointPositionPuzzle />", () => {
 
       expect(getRowImages()).toHaveLength(3);
 
-      for (const image of getRowImages()) {
-        expect(image).toHaveClass("bg-gi-dark-gray");
-        expect(image).not.toHaveAttribute("style");
+      for (const disc of getRowDiscs()) {
+        expect(disc).toHaveClass("bg-gi-dark-gray");
+        expect(disc).not.toHaveAttribute("style");
+        expect(disc).toBeEmptyDOMElement();
       }
     });
 
@@ -756,10 +759,12 @@ describe("<SurveyCheckpointPositionPuzzle />", () => {
     it("shows no archetype's own colour in a row", () => {
       const { container } = renderCard();
 
-      for (const image of getRowImages()) {
-        expect(image).toHaveClass("bg-gi-dark-gray");
-        expect(image.style.backgroundColor).toBe("");
-        expect(image.style.backgroundImage).toContain("https://example.com/");
+      for (const disc of getRowDiscs()) {
+        expect(disc).toHaveClass("bg-gi-dark-gray");
+        expect(disc).not.toHaveAttribute("style");
+        expect(disc.querySelector("img")?.getAttribute("src")).toContain(
+          "https://example.com/",
+        );
       }
 
       for (const { color } of [LEADER, SECOND, THIRD]) {

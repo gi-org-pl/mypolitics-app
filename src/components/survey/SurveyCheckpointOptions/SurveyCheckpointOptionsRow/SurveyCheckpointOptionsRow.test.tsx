@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
@@ -17,6 +17,8 @@ const getRow = () => screen.getByRole("button");
 
 const getImage = () => screen.getByTestId("survey-checkpoint-options-image");
 
+const getDisc = () => screen.getByTestId("orientation-avatar");
+
 describe("<SurveyCheckpointOptionsRow />", () => {
   describe("given an orientation with an image, a colour and a name", () => {
     it("is a button named by the name alone", () => {
@@ -34,7 +36,7 @@ describe("<SurveyCheckpointOptionsRow />", () => {
       expect(screen.queryByRole("img")).not.toBeInTheDocument();
     });
 
-    it("shows the image on the colour", () => {
+    it("shows the mark of the orientation, as every list of orientations does: its image on its colour, 24 px", () => {
       render(
         <SurveyCheckpointOptionsRow
           orientation={freeMarket}
@@ -42,15 +44,46 @@ describe("<SurveyCheckpointOptionsRow />", () => {
         />,
       );
 
-      expect(getImage()).toHaveStyle({
-        backgroundColor: "#2ecc71",
-        backgroundImage: `url("${IMAGE_URL}")`,
-      });
-      expect(getImage()).toHaveClass("size-6", "rounded-full", "bg-cover");
+      expect(getDisc()).toHaveClass(
+        "size-6",
+        "rounded-full",
+        "bg-(--avatar-color)",
+      );
+      expect(getDisc().style.getPropertyValue("--avatar-color")).toBe(
+        "#2ecc71",
+      );
+      expect(getDisc().querySelector("img")).toHaveAttribute("src", IMAGE_URL);
       expect(
         getImage().compareDocumentPosition(screen.getByText("Wolny rynek")) &
           Node.DOCUMENT_POSITION_FOLLOWING,
       ).toBeTruthy();
+    });
+
+    it("draws an icon whole and at its own size, never enlarged to cover the disc", () => {
+      render(
+        <SurveyCheckpointOptionsRow
+          orientation={freeMarket}
+          onSelect={vi.fn()}
+        />,
+      );
+
+      expect(getDisc().querySelector("img")).toHaveClass("object-scale-down");
+      expect(getDisc().querySelector("img")).not.toHaveClass("object-cover");
+      expect(getImage().className).not.toMatch(/bg-cover/);
+    });
+
+    it("lets a picture cover the disc", () => {
+      render(
+        <SurveyCheckpointOptionsRow
+          orientation={{
+            ...freeMarket,
+            imageUrl: "https://example.com/leader.jpg",
+          }}
+          onSelect={vi.fn()}
+        />,
+      );
+
+      expect(getDisc().querySelector("img")).toHaveClass("object-cover");
     });
 
     it("meets the minimum touch target and shows a focus state", () => {
@@ -92,26 +125,28 @@ describe("<SurveyCheckpointOptionsRow />", () => {
         />,
       );
 
-      expect(getImage()).toHaveStyle({ backgroundColor: "#2ecc71" });
-      expect(getImage().style.backgroundImage).toBe("");
+      expect(getDisc().style.getPropertyValue("--avatar-color")).toBe(
+        "#2ecc71",
+      );
+      expect(getDisc()).toBeEmptyDOMElement();
     });
   });
 
   describe("given an image that fails to load", () => {
     it("shows what a row without an image shows", () => {
-      const { container } = render(
+      render(
         <SurveyCheckpointOptionsRow
           orientation={{ ...freeMarket, imageUrl: "https://example.com/gone" }}
           onSelect={vi.fn()}
         />,
       );
 
-      // The image is painted over the colour of the same disc and is no
-      // element of its own: nothing is left to show as broken, and the
-      // colour under it is what stays.
-      expect(container.querySelector("img")).toBeNull();
-      expect(getImage()).toBeEmptyDOMElement();
-      expect(getImage()).toHaveStyle({ backgroundColor: "#2ecc71" });
+      fireEvent.error(getDisc().querySelector("img") as HTMLImageElement);
+
+      expect(getDisc()).toBeEmptyDOMElement();
+      expect(getDisc().style.getPropertyValue("--avatar-color")).toBe(
+        "#2ecc71",
+      );
     });
   });
 
@@ -124,11 +159,8 @@ describe("<SurveyCheckpointOptionsRow />", () => {
         />,
       );
 
-      expect(getImage()).toHaveClass("bg-gi-dark-gray");
-      expect(getImage().style.backgroundColor).toBe("");
-      expect(getImage()).toHaveStyle({
-        backgroundImage: `url("${IMAGE_URL}")`,
-      });
+      expect(getDisc()).toHaveClass("bg-gi-dark-gray");
+      expect(getDisc().querySelector("img")).toHaveAttribute("src", IMAGE_URL);
 
       unmount();
       render(
@@ -138,8 +170,7 @@ describe("<SurveyCheckpointOptionsRow />", () => {
         />,
       );
 
-      expect(getImage()).toHaveClass("bg-gi-dark-gray");
-      expect(getImage().style.backgroundColor).toBe("");
+      expect(getDisc()).toHaveClass("bg-gi-dark-gray");
     });
   });
 
@@ -152,8 +183,8 @@ describe("<SurveyCheckpointOptionsRow />", () => {
         />,
       );
 
-      expect(getImage()).toHaveClass("bg-gi-dark-gray");
-      expect(getImage()).not.toHaveAttribute("style");
+      expect(getDisc()).toHaveClass("bg-gi-dark-gray");
+      expect(getDisc()).toBeEmptyDOMElement();
       expect(getRow()).toHaveAccessibleName("Wolny rynek");
     });
   });

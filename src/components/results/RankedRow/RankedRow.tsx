@@ -1,4 +1,4 @@
-import { OrientationAvatar } from "@/components/results/OrientationAvatar/OrientationAvatar";
+import { OrientationAvatar } from "@/components/shared/OrientationAvatar/OrientationAvatar";
 import { UniversalAxis } from "@/components/shared/UniversalAxis/UniversalAxis";
 import { isNumber } from "@/utils/number/isNumber";
 import { toSingleLine } from "@/utils/text/toSingleLine";
