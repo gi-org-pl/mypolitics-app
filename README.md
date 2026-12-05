@@ -248,10 +248,11 @@ Events are sent with `useTrackEvent` (`src/utils/analytics/`), never straight to
 
 ## Internationalization
 
-This project uses LinguiJS for internationalization. The source locale is Polish (`pl`) and the supported locales are `pl` and `en`. Message catalogs are stored as `.po` files in `src/locales/{locale}/messages.po`.
+This project uses LinguiJS for internationalization. The source locale is Polish (`pl`) and the supported locales are `pl` and `en`. Message catalogs are stored as `.po` files in `src/locales/{locale}/messages.po`. Only `src/locales/en/messages.po` is committed and translated by hand: `pl` is the source locale, so its catalog only repeats the message ids and is generated (and gitignored) by `yarn i18n:compile`.
 
 - **Message extraction**: Scans source files for `` t`...` `` macros and `Trans` components and updates the `.po` catalogs
-- **Compilation**: Compiles `.po` catalogs into optimized TypeScript message files used at runtime
+- **Compilation**: Generates the `pl` catalog, then compiles `.po` catalogs into optimized TypeScript message files used at runtime
+- **Merge conflicts**: `.gitattributes` merges the catalogs with the `union` driver and the `pre-merge-commit` hook runs the extraction, so merging `main` locally rarely conflicts. GitHub does not use merge drivers, so its conflict check can still report one; see AGENTS.md section 8.2 for the recipe
 - **Pre-commit hook**: Extraction runs automatically on staged files before each commit
 
 Run i18n commands with:

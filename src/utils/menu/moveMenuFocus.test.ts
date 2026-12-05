@@ -62,6 +62,21 @@ describe("moveMenuFocus()", () => {
     });
   });
 
+  describe("given a menu laid out in a row", () => {
+    it("moves with the left and right arrows, not with up and down", () => {
+      const menu = createMenu(THREE_ITEMS);
+
+      menu.setAttribute("aria-orientation", "horizontal");
+
+      expect(moveMenuFocus(menu, "ArrowDown")).toBe(false);
+      expect(moveMenuFocus(menu, "ArrowRight")).toBe(true);
+      expect(focusedText()).toBe("A");
+
+      moveMenuFocus(menu, "ArrowLeft");
+      expect(focusedText()).toBe("C");
+    });
+  });
+
   describe("given another key", () => {
     it("does nothing and says the key is not the menu's", () => {
       const menu = createMenu(THREE_ITEMS);
