@@ -1,14 +1,10 @@
 import { MAP_CLIP_CLASS_NAME } from "../CompassMap.constants";
-import type { CompassMapPoint } from "../CompassMap.types";
 import {
   REGION_CLASS_NAME,
   REGION_VIEW_SIZE,
 } from "./CompassMapRegion.constants";
+import type { CompassMapRegionProps } from "./CompassMapRegion.types";
 import { getRegionPath } from "./utils/getRegionPath";
-
-interface CompassMapRegionProps {
-  region: readonly CompassMapPoint[];
-}
 
 // The uncertainty region around the taker's dot, in place of the fixed halo:
 // one smooth closed shape through the points of the region, filled like the

@@ -190,9 +190,6 @@ const THRESHOLD_POSITION: CompassMapPosition = {
   quadrant: "topLeft",
 };
 
-// The width of the map in the design of the result module.
-const DESIGN_WIDTH_CLASS_NAME = "w-[245px]";
-
 const meta = {
   title: "Shared/CompassMap",
   component: CompassMap,
@@ -277,23 +274,14 @@ export const NoQuadrantColours: Story = {
 
 export const RegionWide: Story = {
   args: { position: WIDE_POSITION, region: WIDE_REGION },
-  decorators: [
-    (Story) => (
-      <div className={DESIGN_WIDTH_CLASS_NAME}>
-        <Story />
-      </div>
-    ),
-  ],
 };
 
 export const RegionAcrossTheVerticalAxis: Story = {
   args: { position: AXIS_POSITION, region: AXIS_REGION },
-  decorators: RegionWide.decorators,
 };
 
 export const RegionAcrossTheCentreThreshold: Story = {
   args: { position: THRESHOLD_POSITION, region: THRESHOLD_REGION },
-  decorators: RegionWide.decorators,
 };
 
 // A region smaller than the halo is not passed: the map draws the halo.
@@ -307,7 +295,6 @@ export const RegionSmallerThanTheHalo: Story = {
     },
     region: null,
   },
-  decorators: RegionWide.decorators,
 };
 
 export const RegionOnAPhone: Story = {
