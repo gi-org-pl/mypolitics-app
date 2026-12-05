@@ -11,23 +11,17 @@ import {
   AVATAR_IMAGE_FIT_CLASS_NAMES,
   AVATAR_WITHOUT_PLACEHOLDER_CLASS_NAME,
 } from "@/constants/image";
-import {
-  FILL_CLASS_NAME,
-  FILL_FROM_END_CLASS_NAME,
-  FILL_FROM_START_CLASS_NAME,
-  MOVE_CLASS_NAME,
-} from "@/constants/motion";
+import { FILL_CLASS_NAME, MOVE_CLASS_NAME } from "@/constants/motion";
 import type { AxisLayout, AxisSideLayout } from "@/types/axis";
 import { getAxisLayout } from "@/utils/axis/getAxisLayout";
 import { isLightColor } from "@/utils/color/isLightColor";
 import { getImageKind } from "@/utils/url/getImageKind";
 
 import { LABEL_CLASS_NAME } from "./UniversalAxis.constants";
-import type { UniversalAxisProps } from "./UniversalAxis.types";
+import type { AxisSide, UniversalAxisProps } from "./UniversalAxis.types";
 import { UniversalAxisDetails } from "./UniversalAxisDetails/UniversalAxisDetails";
 import { getTextClassName } from "./utils/getTextClassName";
-
-type AxisSide = "start" | "end";
+import { useUncoverLateFill } from "./utils/useUncoverLateFill";
 
 const VALUE_CLASS_NAME = "text-xs leading-none font-bold whitespace-nowrap";
 
@@ -42,13 +36,16 @@ const getPositionStyle = (position: number): CSSProperties =>
 const getBackgroundClassName = (color?: string): string =>
   color ? "bg-(--axis-color)" : "bg-gi-dark-gray";
 
-const renderFill = (side: AxisSide, entry: AxisSideLayout) => (
+const renderFill = (
+  side: AxisSide,
+  entry: AxisSideLayout,
+  ref: (element: HTMLDivElement | null) => void,
+) => (
   <div
+    ref={ref}
     data-testid={`universal-axis-fill-${side}`}
     className={`absolute inset-y-0 flex items-center bg-linear-to-r from-black/20 to-black/20 ${FILL_CLASS_NAME} ${
-      side === "start"
-        ? `left-0 justify-start ${FILL_FROM_START_CLASS_NAME}`
-        : `right-0 justify-end ${FILL_FROM_END_CLASS_NAME}`
+      side === "start" ? "left-0 justify-start" : "right-0 justify-end"
     } ${getBackgroundClassName(entry.color)}`}
     style={{ ...getColorStyle(entry.color), width: toPercent(entry.width) }}
   >
@@ -147,6 +144,7 @@ export const UniversalAxis = ({
   description,
 }: UniversalAxisProps) => {
   const { t } = useLingui();
+  const fillRefs = useUncoverLateFill();
   const layout = getAxisLayout({
     start,
     end,
@@ -203,8 +201,10 @@ export const UniversalAxis = ({
             data-testid="universal-axis-track"
             className={`${trackShapeClassName} border-gi-primary/30 bg-white`}
           >
-            {layout.start?.hasValue && renderFill("start", layout.start)}
-            {layout.end?.hasValue && renderFill("end", layout.end)}
+            {layout.start?.hasValue &&
+              renderFill("start", layout.start, fillRefs.start)}
+            {layout.end?.hasValue &&
+              renderFill("end", layout.end, fillRefs.end)}
             {layout.start?.valuePlacement === "outside" &&
               renderOutsideValue("start", layout.start)}
             {layout.end?.valuePlacement === "outside" &&

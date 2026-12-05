@@ -65,11 +65,11 @@ msgstr "{name}: {percent}%"
 msgid "{name}: {quadrant}"
 msgstr "{name}: {quadrant}"
 
-#: src/components/shared/UniversalAxis/UniversalAxis.tsx:175
+#: src/components/shared/UniversalAxis/UniversalAxis.tsx:173
 msgid "{name}: {value}%"
 msgstr "{name}: {value}%"
 
-#: src/components/shared/UniversalAxis/UniversalAxis.tsx:175
+#: src/components/shared/UniversalAxis/UniversalAxis.tsx:173
 msgid "{name}: brak wyniku"
 msgstr "{name}: brak wyniku"
 
@@ -295,7 +295,7 @@ msgstr "Brak pytań do pokazania."
 
 #: src/components/results/HorizontalBarChart/HorizontalBarChartCategories/HorizontalBarChartCategoryHeading/HorizontalBarChartCategoryHeading.tsx:28
 #: src/components/results/NolanChart/utils/useNolanTitle.ts:17
-#: src/components/shared/UniversalAxis/UniversalAxis.tsx:192
+#: src/components/shared/UniversalAxis/UniversalAxis.tsx:190
 msgid "Brak wyniku"
 msgstr "Brak wyniku"
 
@@ -307,6 +307,10 @@ msgstr "Brak zdobytych cech"
 msgctxt "checkpoint-new-trait"
 msgid "Cecha „{trait}” jest od teraz Twoja. Dobrze to czy źle? Ocena należy do Ciebie."
 msgstr "Cecha „{trait}” jest od teraz Twoja. Dobrze to czy źle? Ocena należy do Ciebie."
+
+#: src/components/results/ModuleIllustration/TraitsIllustration/TraitsIllustration.tsx:17
+msgid "Cechy: zdobyte świecą w swoim kolorze, pozostałe zostają szare."
+msgstr "Cechy: zdobyte świecą w swoim kolorze, pozostałe zostają szare."
 
 #: src/components/survey/SurveyCheckpoint/SurveyCheckpoint.tsx:69
 msgid "Checkpoint"
@@ -447,6 +451,10 @@ msgstr "Google"
 msgid "Gotowe"
 msgstr "Gotowe"
 
+#: src/components/results/ModuleIllustration/MultiAxisIllustration/MultiAxisIllustration.tsx:19
+msgid "Grupa osi: główna oś, a po otwarciu węższe osie tej samej grupy."
+msgstr "Grupa osi: główna oś, a po otwarciu węższe osie tej samej grupy."
+
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/FriendForm/FriendForm.tsx:56
 msgid "Identyfikator wyników znajomego"
 msgstr "Identyfikator wyników znajomego"
@@ -463,7 +471,7 @@ msgstr "Idziemy dalej"
 msgid "Ilustracja misia — błąd 404"
 msgstr "Ilustracja misia — błąd 404"
 
-#: src/components/results/ResultsColumns/ResultsColumn/ResultsModule/ModuleDrawing/ModuleInfoDialog/ModuleInfoDialog.tsx:39
+#: src/components/results/ResultsColumns/ResultsColumn/ResultsModule/ModuleDrawing/ModuleInfoDialog/ModuleInfoDialog.tsx:44
 #: src/components/shared/ModuleWrapper/ModuleWrapper.tsx:66
 msgid "Informacje"
 msgstr "Informacje"
@@ -558,6 +566,10 @@ msgstr "Kolorujemy wykresy"
 msgid "Kompas"
 msgstr "Kompas"
 
+#: src/components/results/ModuleIllustration/NolanIllustration/NolanIllustration.tsx:32
+msgid "Kompas: kropka pokazuje Twoje miejsce na dwóch osiach, a ćwiartka, w której stoi, je nazywa."
+msgstr "Kompas: kropka pokazuje Twoje miejsce na dwóch osiach, a ćwiartka, w której stoi, je nazywa."
+
 #: src/components/survey/SurveyCheckpointNolanPath/utils/useNolanPathDescription.ts:29
 msgid "Kompas: trasa przeszła przez {count} z 4 ćwiartek. Twoja pozycja jest teraz blisko środka."
 msgstr "Kompas: trasa przeszła przez {count} z 4 ćwiartek. Twoja pozycja jest teraz blisko środka."
@@ -604,6 +616,14 @@ msgstr "Która strona tej osi jest Ci bliższa? Wybierz jedną!"
 msgctxt "checkpoint-position-puzzle-miss"
 msgid "Ktoś inny jest Tobie najbliższy. Kto? Teraz nie powiemy!"
 msgstr "Ktoś inny jest Tobie najbliższy. Kto? Teraz nie powiemy!"
+
+#: src/components/results/ModuleIllustration/NolanIllustration/NolanIllustration.constants.ts:43
+msgid "Lewa dolna ćwiartka"
+msgstr "Lewa dolna ćwiartka"
+
+#: src/components/results/ModuleIllustration/NolanIllustration/NolanIllustration.constants.ts:41
+msgid "Lewa górna ćwiartka"
+msgstr "Lewa górna ćwiartka"
 
 #: src/components/survey/SurveyResultsCalculation/SurveyResultsCalculation.constants.ts:21
 msgid "Liczenie wyników trwa dłużej niż zwykle. Twoje odpowiedzi są zapisane. Spróbuj ponownie za chwilę."
@@ -705,6 +725,10 @@ msgstr "Na tym etapie quizu bliżej Ci jednak do strony „{leading}”."
 msgctxt "checkpoint-position-puzzle-hit"
 msgid "Na tym etapie quizu najbliżej Ciebie jest {position}."
 msgstr "Na tym etapie quizu najbliżej Ciebie jest {position}."
+
+#: src/components/results/ModuleIllustration/ArchetypeIllustration/ArchetypeIllustration.tsx:22
+msgid "Najbliższa orientacja prowadzi, pozostałe są uszeregowane pod nią."
+msgstr "Najbliższa orientacja prowadzi, pozostałe są uszeregowane pod nią."
 
 #: src/constants/home.ts:272
 msgid "Najdłuższy quiz na myPolitics!"
@@ -885,7 +909,7 @@ msgstr "Orientacja seksualna"
 msgid "Osoba"
 msgstr "Osoba"
 
-#: src/components/shared/Header/Header.tsx:46
+#: src/components/shared/Header/Header.tsx:51
 msgid "Otwórz menu nawigacji"
 msgstr "Otwórz menu nawigacji"
 
@@ -896,6 +920,14 @@ msgstr "Panowie, liczymy głosy"
 #: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialog.constants.ts:12
 msgid "Partia"
 msgstr "Partia"
+
+#: src/components/results/ModuleIllustration/DoubleAxisIllustration/DoubleAxisIllustration.tsx:31
+msgid "Pasek dzieli się między dwa bieguny osi: im bliżej Ci do jednego, tym większa jego część."
+msgstr "Pasek dzieli się między dwa bieguny osi: im bliżej Ci do jednego, tym większa jego część."
+
+#: src/components/results/ModuleIllustration/SingleAxisIllustration/SingleAxisIllustration.tsx:20
+msgid "Pasek wypełnia się do Twojego wyniku na osi."
+msgstr "Pasek wypełnia się do Twojego wyniku na osi."
 
 #: src/components/survey/SurveyResultsCalculation/SurveyResultsCalculationActions/SurveyResultsCalculationActions.tsx:39
 msgid "Pełne wyniki"
@@ -986,7 +1018,7 @@ msgstr "Polskie Lata 90."
 
 #: src/components/survey/SurveyEmailCapture/SurveyEmailCapture.tsx:65
 #: src/components/survey/SurveyPhaseActions/SurveyPhaseActions.tsx:48
-#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireQuestions/SurveyQuestionnaireAnswers/SurveyQuestionnaireAnswers.tsx:46
+#: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireQuestions/SurveyQuestionnaireAnswers/SurveyQuestionnaireAnswers.tsx:53
 msgid "Pomiń"
 msgstr "Pomiń"
 
@@ -1002,11 +1034,11 @@ msgstr "Porównaj"
 #~ msgid "Porównanie będzie dostępne wkrótce."
 #~ msgstr "Porównanie będzie dostępne wkrótce."
 
-#: src/components/shared/UniversalAxis/UniversalAxis.tsx:182
+#: src/components/shared/UniversalAxis/UniversalAxis.tsx:180
 msgid "porównanie z {name}"
 msgstr "porównanie z {name}"
 
-#: src/components/shared/UniversalAxis/UniversalAxis.tsx:184
+#: src/components/shared/UniversalAxis/UniversalAxis.tsx:182
 msgid "porównanie z {name}: {value}%"
 msgstr "porównanie z {name}: {value}%"
 
@@ -1030,6 +1062,14 @@ msgstr "Poznaj co wpływa na Twoją orientację"
 #: src/components/survey/SurveyControls/SurveyControlsPill/SurveyControlsCount/SurveyControlsCount.tsx:32
 msgid "Pozostałe pytania w kategorii: {count}"
 msgstr "Pozostałe pytania w kategorii: {count}"
+
+#: src/components/results/ModuleIllustration/NolanIllustration/NolanIllustration.constants.ts:44
+msgid "Prawa dolna ćwiartka"
+msgstr "Prawa dolna ćwiartka"
+
+#: src/components/results/ModuleIllustration/NolanIllustration/NolanIllustration.constants.ts:42
+msgid "Prawa górna ćwiartka"
+msgstr "Prawa górna ćwiartka"
 
 #: src/components/account/AccountSetupForm/AccountSetupForm.tsx:59
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireSession.constants.ts:38
@@ -1065,6 +1105,10 @@ msgstr "Przeciw"
 msgid "Przeliczamy jeszcze raz"
 msgstr "Przeliczamy jeszcze raz"
 
+#: src/components/results/ModuleIllustration/DoubleAxisIllustration/DoubleAxisIllustration.tsx:50
+msgid "Przesuń wynik między biegunami"
+msgstr "Przesuń wynik między biegunami"
+
 #: src/constants/checkpoint.ts:552
 msgctxt "checkpoint-position-puzzle-miss"
 msgid "Pudło!"
@@ -1086,6 +1130,10 @@ msgstr "Quizy"
 #: src/components/results/Archetype/ArchetypeFoot/ArchetypeFoot.tsx:47
 msgid "Ranking"
 msgstr "Ranking"
+
+#: src/components/results/ModuleIllustration/HorizontalBarIllustration/HorizontalBarIllustration.tsx:15
+msgid "Ranking: paski od najbliższej do najdalszej orientacji."
+msgstr "Ranking: paski od najbliższej do najdalszej orientacji."
 
 #: src/components/account/SignInPanel/SignInPanel.tsx:109
 #: src/components/shared/Footer/FooterLegal/FooterLegal.constants.ts:6
@@ -1212,7 +1260,7 @@ msgid "Statystyki: {name}"
 msgstr "Statystyki: {name}"
 
 #: src/components/shared/Error404/Error404.tsx:39
-#: src/components/shared/Header/Header.tsx:27
+#: src/components/shared/Header/Header.tsx:30
 msgid "Strona główna"
 msgstr "Strona główna"
 
@@ -1619,12 +1667,12 @@ msgid "Zamiast o politykę, pokłóćmy się o muzykę!"
 msgstr "Zamiast o politykę, pokłóćmy się o muzykę!"
 
 #: src/components/account/AuthCard/AuthCard.tsx:55
-#: src/components/results/ResultsColumns/ResultsColumn/ResultsModule/ModuleDrawing/ModuleInfoDialog/ModuleInfoDialog.tsx:49
+#: src/components/results/ResultsColumns/ResultsColumn/ResultsModule/ModuleDrawing/ModuleInfoDialog/ModuleInfoDialog.tsx:54
 #: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialog.tsx:93
 msgid "Zamknij"
 msgstr "Zamknij"
 
-#: src/components/shared/Header/Header.tsx:46
+#: src/components/shared/Header/Header.tsx:51
 msgid "Zamknij menu nawigacji"
 msgstr "Zamknij menu nawigacji"
 

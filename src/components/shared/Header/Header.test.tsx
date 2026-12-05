@@ -296,5 +296,49 @@ describe("<Header />", () => {
 
       expect(getLogo()).not.toHaveAttribute("data-playing");
     });
+
+    const getLink = () => screen.getByRole("link", { name: "Strona główna" });
+
+    const playToTheEnd = () => {
+      act(() => {
+        vi.advanceTimersByTime(3000);
+      });
+    };
+
+    it("plays again when the pointer enters it, once per entry", () => {
+      renderHeader(PATHS.home, undefined, HOME_ROUTE_ID).unmount();
+      renderHeader(PATHS.home, undefined, HOME_ROUTE_ID);
+      playFrames();
+      expect(getLogo()).not.toHaveAttribute("data-playing");
+
+      fireEvent.pointerEnter(getLink());
+      playFrames();
+      expect(getLogo()).toHaveAttribute("data-playing", "true");
+
+      playToTheEnd();
+      expect(getLogo()).not.toHaveAttribute("data-playing");
+    });
+
+    it("plays again when the focus reaches it", () => {
+      renderHeader(PATHS.home);
+
+      fireEvent.focus(getLink());
+      playFrames();
+
+      expect(getLogo()).toHaveAttribute("data-playing", "true");
+    });
+
+    it("does not move on entry for a person who asked for reduced motion", () => {
+      vi.stubGlobal(
+        "matchMedia",
+        vi.fn(() => ({ matches: true })),
+      );
+      renderHeader(PATHS.home);
+
+      fireEvent.pointerEnter(getLink());
+      playFrames();
+
+      expect(getLogo()).not.toHaveAttribute("data-playing");
+    });
   });
 });

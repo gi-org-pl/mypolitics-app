@@ -3,6 +3,8 @@ import { Trans } from "@lingui/react/macro";
 
 import { SurveyAnswer } from "@/components/survey/SurveyAnswer/SurveyAnswer";
 import { isButtonPress } from "@/utils/event/isButtonPress";
+import { getAnswerShortcut } from "@/utils/survey/shortcuts/getAnswerShortcut";
+import { useAnswerShortcuts } from "@/utils/survey/shortcuts/useAnswerShortcuts";
 import { SKIP_CLASS_NAME } from "./SurveyQuestionnaireAnswers.constants";
 import type { SurveyQuestionnaireAnswersProps } from "./SurveyQuestionnaireAnswers.types";
 import { useAnswersToDraw } from "./utils/useAnswersToDraw";
@@ -11,7 +13,8 @@ import { useAnswersToDraw } from "./utils/useAnswersToDraw";
 // button under the last one. An answer reports its press only when its
 // acknowledgement has played, so the press is caught here, on the group, at
 // the moment it happens. An answer of a question is never drawn disabled and
-// never drawn selected.
+// never drawn selected. Keys 1-9 choose the answers in their order, and the
+// numbers show while Ctrl or Meta is held (`useAnswerShortcuts`).
 export const SurveyQuestionnaireAnswers = ({
   question,
   onPress,
@@ -19,20 +22,24 @@ export const SurveyQuestionnaireAnswers = ({
   onSkip,
 }: SurveyQuestionnaireAnswersProps) => {
   const answers = useAnswersToDraw(question);
+  const { listRef, isHintShown } = useAnswerShortcuts<HTMLDivElement>();
 
   return (
     <div className="flex w-full flex-col gap-4">
       <div
+        ref={listRef}
         role="group"
         aria-label={question.text}
         onClick={(event) => isButtonPress(event) && onPress()}
         className="flex w-full flex-col gap-2"
       >
-        {answers.map(({ id, label, kind }) => (
+        {answers.map(({ id, label, kind }, index) => (
           <SurveyAnswer
             key={id}
             title={label}
             type={kind}
+            shortcut={getAnswerShortcut(index)}
+            isShortcutShown={isHintShown}
             onClick={() => onAnswer(id)}
           />
         ))}

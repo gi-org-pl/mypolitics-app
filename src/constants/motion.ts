@@ -13,16 +13,24 @@ export const FADE_IN_CLASS_NAME =
 export const TURN_CLASS_NAME =
   "transition-transform duration-300 ease-in-out motion-reduce:transition-none";
 
-// A mark that moves along a bar or across a map when its value changes, and
-// fades in when it first appears.
+// A mark that moves along a bar or across a map when its value changes. It
+// is drawn in place at once when it first appears - also when its panel is
+// shown again - and moves only from one value to the next.
 export const MOVE_CLASS_NAME =
-  "transition-[left,right,top,width,opacity] duration-300 ease-in-out motion-reduce:transition-none starting:opacity-0";
+  "transition-[left,right,top,width] duration-300 ease-in-out motion-reduce:transition-none";
 
-// The fill of a bar: it grows to a new value, and is uncovered from its own
-// end when it first appears (a wipe, so the number inside is never squeezed).
+// The fill of a bar: it grows or shrinks to a new value. Like a mark, it is
+// drawn at its value at once when it first appears; only a fill that appears
+// in an axis already on screen is uncovered (see `FILL_UNCOVER`).
 export const FILL_CLASS_NAME =
-  "transition-[width,clip-path] duration-300 ease-in-out motion-reduce:transition-none [clip-path:inset(0)]";
-export const FILL_FROM_START_CLASS_NAME =
-  "starting:[clip-path:inset(0_100%_0_0)]";
-export const FILL_FROM_END_CLASS_NAME =
-  "starting:[clip-path:inset(0_0_0_100%)]";
+  "transition-[width] duration-300 ease-in-out motion-reduce:transition-none";
+
+// How a fill that appears in an axis already on screen - a masked bar
+// uncovered after a guess - is uncovered from its own end: a wipe, so the
+// number inside is never squeezed.
+export const FILL_UNCOVER = {
+  durationMs: 300,
+  easing: "ease-in-out",
+  from: { start: "inset(0 100% 0 0)", end: "inset(0 0 0 100%)" },
+  to: "inset(0)",
+} as const;

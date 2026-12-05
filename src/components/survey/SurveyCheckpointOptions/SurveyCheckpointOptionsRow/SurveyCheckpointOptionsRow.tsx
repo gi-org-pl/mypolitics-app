@@ -1,4 +1,5 @@
 import { OrientationAvatar } from "@/components/shared/OrientationAvatar/OrientationAvatar";
+import { SurveyAnswerShortcut } from "@/components/survey/SurveyAnswerShortcut/SurveyAnswerShortcut";
 import { toSingleLine } from "@/utils/text/toSingleLine";
 
 import { ROW_CLASS_NAME } from "./SurveyCheckpointOptionsRow.constants";
@@ -14,9 +15,12 @@ import type { SurveyCheckpointOptionsRowProps } from "./SurveyCheckpointOptionsR
 export const SurveyCheckpointOptionsRow = ({
   orientation,
   onSelect,
+  shortcut,
+  isShortcutShown = false,
 }: SurveyCheckpointOptionsRowProps) => (
   <button
     type="button"
+    aria-keyshortcuts={shortcut === undefined ? undefined : String(shortcut)}
     className={ROW_CLASS_NAME}
     onClick={() => onSelect(orientation)}
   >
@@ -33,5 +37,8 @@ export const SurveyCheckpointOptionsRow = ({
     <span className="min-w-0 grow wrap-break-word">
       {toSingleLine(orientation.name)}
     </span>
+    {isShortcutShown && shortcut !== undefined && (
+      <SurveyAnswerShortcut digit={shortcut} />
+    )}
   </button>
 );

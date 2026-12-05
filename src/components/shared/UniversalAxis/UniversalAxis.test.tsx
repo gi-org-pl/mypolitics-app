@@ -1,19 +1,14 @@
 import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
-import { fireEvent, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
 
 import {
   AXIS_LINE_BACKGROUND_CLASS_NAME,
   AXIS_LINE_BORDER_CLASS_NAME,
 } from "@/constants/axis";
 import { GLYPH_ADDRESS, PORTRAIT_ADDRESS } from "@/constants/image.fixtures";
-import {
-  FILL_CLASS_NAME,
-  FILL_FROM_END_CLASS_NAME,
-  FILL_FROM_START_CLASS_NAME,
-  MOVE_CLASS_NAME,
-} from "@/constants/motion";
+import { FILL_CLASS_NAME, MOVE_CLASS_NAME } from "@/constants/motion";
 import type { AxisEntry } from "@/types/axis";
 import type { Orientation } from "@/types/orientation";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
@@ -1534,16 +1529,95 @@ describe("<UniversalAxis /> - motion", () => {
     });
   });
 
-  describe("given a fill that appears - a result drawn, a masked bar uncovered", () => {
-    it("uncovers each fill from its own end", () => {
-      renderWithI18n(<UniversalAxis start={entryA(69)} end={entryB(31)} />);
+  describe("given an axis drawn with its value", () => {
+    it("draws the fill at its value at once: no starting style, no animation", () => {
+      const animate = vi.fn();
+      HTMLElement.prototype.animate = animate;
+      vi.stubGlobal(
+        "matchMedia",
+        vi.fn(() => ({ matches: false })),
+      );
 
-      expect(screen.getByTestId("universal-axis-fill-start")).toHaveClass(
-        FILL_FROM_START_CLASS_NAME,
+      try {
+        const { unmount } = renderWithI18n(
+          <UniversalAxis start={entryA(69)} end={entryB(31)} />,
+        );
+
+        for (const side of ["start", "end"]) {
+          expect(
+            screen.getByTestId(`universal-axis-fill-${side}`).className,
+          ).not.toMatch(/starting:|clip-path/);
+        }
+
+        unmount();
+        renderWithI18n(<UniversalAxis start={entryA(69)} end={entryB(31)} />);
+
+        expect(animate).not.toHaveBeenCalled();
+      } finally {
+        Reflect.deleteProperty(HTMLElement.prototype, "animate");
+        vi.unstubAllGlobals();
+      }
+    });
+  });
+
+  describe("given a masked axis on screen, when it is uncovered", () => {
+    const masked = (isMasked: boolean) => (
+      <I18nProvider i18n={i18n}>
+        <UniversalAxis
+          start={entryA(69)}
+          end={entryB(31)}
+          isMasked={isMasked}
+        />
+      </I18nProvider>
+    );
+
+    it("uncovers each fill from its own end, once", () => {
+      const animate = vi.fn();
+      HTMLElement.prototype.animate = animate;
+      vi.stubGlobal(
+        "matchMedia",
+        vi.fn(() => ({ matches: false })),
       );
-      expect(screen.getByTestId("universal-axis-fill-end")).toHaveClass(
-        FILL_FROM_END_CLASS_NAME,
+
+      try {
+        const { rerender } = render(masked(true));
+
+        rerender(masked(false));
+        rerender(masked(false));
+
+        expect(animate).toHaveBeenCalledTimes(2);
+        expect(animate).toHaveBeenCalledWith(
+          [{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0)" }],
+          { duration: 300, easing: "ease-in-out" },
+        );
+        expect(animate).toHaveBeenCalledWith(
+          [{ clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0)" }],
+          { duration: 300, easing: "ease-in-out" },
+        );
+      } finally {
+        Reflect.deleteProperty(HTMLElement.prototype, "animate");
+        vi.unstubAllGlobals();
+      }
+    });
+
+    it("does not move under reduced motion", () => {
+      const animate = vi.fn();
+      HTMLElement.prototype.animate = animate;
+      vi.stubGlobal(
+        "matchMedia",
+        vi.fn(() => ({ matches: true })),
       );
+
+      try {
+        const { rerender } = render(masked(true));
+
+        rerender(masked(false));
+
+        expect(animate).not.toHaveBeenCalled();
+      } finally {
+        Reflect.deleteProperty(HTMLElement.prototype, "animate");
+        vi.unstubAllGlobals();
+      }
     });
   });
 

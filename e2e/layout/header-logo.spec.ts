@@ -101,6 +101,77 @@ test.describe("Feature: The header logo on the first visit of a view", () => {
     });
   });
 
+  test("Scenario: The logo moves when the pointer enters it, once per entry", async ({
+    page,
+  }) => {
+    await test.step("Given a user whose logo has come to rest after the first visit", async () => {
+      await openWithStoppedClock(page, HOME_PATH);
+      await expectLogoToMove(page);
+      await page.clock.runFor(ANIMATION_MS);
+      await expect(getLogo(page)).not.toHaveAttribute("data-playing");
+    });
+
+    await test.step("When they point at the logo", async () => {
+      await getLogo(page).hover();
+    });
+
+    await test.step("Then the sign moves once and comes to rest, though the pointer stays", async () => {
+      await expectLogoToMove(page);
+      await page.clock.runFor(ANIMATION_MS);
+      await expect(getLogo(page)).not.toHaveAttribute("data-playing");
+
+      for (let step = 0; step < 5; step += 1) {
+        await page.clock.runFor(FRAME_MS);
+        await expect(getLogo(page)).not.toHaveAttribute("data-playing");
+      }
+      expect(await getLogoPaths(page)).toEqual(BRAND_PATHS);
+    });
+
+    await test.step("When the pointer leaves and comes back", async () => {
+      await page.mouse.move(0, 400);
+      await getLogo(page).hover();
+    });
+
+    await test.step("Then the sign moves again", async () => {
+      await expectLogoToMove(page);
+    });
+  });
+
+  test("Scenario: The logo moves when the keyboard reaches it", async ({
+    page,
+  }) => {
+    const link = page
+      .getByRole("banner")
+      .getByRole("link", { name: HOME_LINK_NAME });
+
+    await test.step("Given a user whose logo has come to rest after the first visit", async () => {
+      await openWithStoppedClock(page, HOME_PATH);
+      await expectLogoToMove(page);
+      await page.clock.runFor(ANIMATION_MS);
+      await expect(getLogo(page)).not.toHaveAttribute("data-playing");
+    });
+
+    await test.step("When they press Tab until the logo link has the focus, without pointing at it", async () => {
+      await page.mouse.move(0, 600);
+      for (let step = 0; step < 5; step += 1) {
+        if (
+          await link.evaluate((element) => element === document.activeElement)
+        ) {
+          break;
+        }
+        await page.keyboard.press("Tab");
+      }
+      await expect(link).toBeFocused();
+    });
+
+    await test.step("Then the sign moves once and comes to rest", async () => {
+      await expectLogoToMove(page);
+      await page.clock.runFor(ANIMATION_MS);
+      await expect(getLogo(page)).not.toHaveAttribute("data-playing");
+      expect(await getLogoPaths(page)).toEqual(BRAND_PATHS);
+    });
+  });
+
   test("Scenario: The logo does not move for a person who asked for less motion", async ({
     page,
   }) => {
