@@ -1,0 +1,71 @@
+// @vitest-environment node
+import { renderToString } from "react-dom/server";
+import { createRoutesStub } from "react-router";
+import { describe, expect, it } from "vitest";
+
+import { LLMS_PATHS, PRERENDER_PATHS } from "@/constants/seo";
+import App from "@/root";
+import HomePage from "./_index";
+import NotFound from "./$";
+import GdprPage from "./gdpr";
+import SignInPage from "./login";
+import PrivacyPage from "./privacy";
+import QuizPage from "./quizzes.$quizSlug";
+import TermsPage from "./terms";
+
+// The build renders every prerendered page in Node, where there is no
+// window, no document and no storage. A component that reaches for one of
+// them while rendering breaks the build, so each page is rendered here the
+// same way: to a string, in an environment without a DOM.
+const renderPage = (path: string) => {
+  const Stub = createRoutesStub([
+    {
+      path: "/",
+      Component: App,
+      children: [
+        { index: true, Component: HomePage },
+        { path: "quizzes/:quizSlug", Component: QuizPage },
+        { path: "login", Component: SignInPage },
+        { path: "terms", Component: TermsPage },
+        { path: "privacy", Component: PrivacyPage },
+        { path: "gdpr", Component: GdprPage },
+        { path: "*", Component: NotFound },
+      ],
+    },
+  ]);
+
+  return renderToString(<Stub initialEntries={[path]} />);
+};
+
+describe("prerendered pages", () => {
+  it("run in an environment without a DOM", () => {
+    expect(typeof window).toBe("undefined");
+  });
+
+  // The files for language models are not pages (they have a test of
+  // their own, `llms-files.test.ts`).
+  describe.each(
+    PRERENDER_PATHS.filter((path) => !LLMS_PATHS.includes(path)),
+  )("given the page %s", (path) => {
+    it("renders to HTML without a browser", () => {
+      const html = renderPage(path);
+
+      expect(html).toContain("<main");
+      expect(html).toContain("<footer");
+    });
+  });
+
+  describe("given the page of a quiz", () => {
+    it("renders the loading state of the quiz, which hydration starts from", () => {
+      expect(renderPage("/quizzes/mypolitics")).toContain('role="status"');
+    });
+  });
+
+  describe("given the home page", () => {
+    it("renders its content, the featured quiz included, into the HTML", () => {
+      expect(renderPage("/")).toContain(
+        "Najbardziej zaawansowany test poglądów politycznych.",
+      );
+    });
+  });
+});

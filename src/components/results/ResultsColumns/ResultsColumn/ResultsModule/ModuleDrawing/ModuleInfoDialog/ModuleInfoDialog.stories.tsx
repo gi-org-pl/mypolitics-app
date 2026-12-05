@@ -3,7 +3,9 @@ import { fn } from "storybook/test";
 
 import { ModuleInfoDialog } from "./ModuleInfoDialog";
 
-// The explanation of a result module. Fixture text in the source language.
+// The explanation of a result module: what its type computes and how to read
+// it, and the author's description when there is one. Fixture text in the
+// source language.
 const meta = {
   title: "Results/ModuleInfoDialog",
   component: ModuleInfoDialog,
@@ -24,4 +26,12 @@ export const AuthorDescription: Story = {
     description:
       "W quizie tożsamościowym nie dopasowujemy partii do Twoich wyników według odpowiedzi.",
   },
+};
+
+// No description from the author: the explanation of the type alone.
+export const TypeExplanationOnly: Story = {};
+
+// The compass, whose explanation is the longest.
+export const Compass: Story = {
+  args: { type: "nolan_chart", title: "Kompas" },
 };

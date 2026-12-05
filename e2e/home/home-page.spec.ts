@@ -128,7 +128,7 @@ test.describe("Feature: Home page", () => {
 
       await expect(featured).toHaveCount(1);
       await expect(
-        featured.getByRole("button", { name: "Rozpocznij quiz" }),
+        featured.getByRole("link", { name: "Rozpocznij quiz" }),
       ).toHaveText("Rozpocznij");
       await expect(featured.getByText(FEATURED_LEAD)).toBeVisible();
     });

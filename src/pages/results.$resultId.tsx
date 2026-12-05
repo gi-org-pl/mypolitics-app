@@ -2,14 +2,23 @@ import { useEffect } from "react";
 import { type MetaArgs, useParams } from "react-router";
 
 import { ResultsScreen } from "@/components/results/ResultsScreen/ResultsScreen";
+import { RESULT_HEAD } from "@/constants/page-heads";
+import { PATHS } from "@/constants/paths";
 import { useTrackEvent } from "@/utils/analytics/useTrackEvent";
-import { withParentMeta } from "@/utils/document/withParentMeta";
+import { getPageMeta } from "@/utils/document/getPageMeta";
 
-// The identifier of a result is a key: whoever has the address can read the
-// result. So the address is never to be indexed by a search engine. The
-// title of the app stays.
-export const meta = ({ matches }: MetaArgs) =>
-  withParentMeta(matches, [{ name: "robots", content: "noindex" }]);
+// A result may be indexed (owner, 2026-12-05: "indeksować też wyniki, nie
+// zawierają danych osobowych"): its own address is its canonical one, and
+// its head names the quiz, never the result.
+export const meta = ({ params, matches }: MetaArgs) =>
+  getPageMeta(
+    {
+      head: RESULT_HEAD,
+      path: PATHS.result(params.resultId ?? ""),
+      isTitleStandalone: true,
+    },
+    matches,
+  );
 
 // The address a result is read at: /results/:resultId. The identifier says
 // which result, and it goes nowhere but to the API.

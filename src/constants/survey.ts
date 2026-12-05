@@ -9,6 +9,8 @@ import type {
 } from "@/types/survey";
 import { getResultLinkUrl } from "@/utils/survey/email-capture/getResultLinkUrl";
 
+import { QUIZ_PROJECT_IDS as API_QUIZ_PROJECT_IDS } from "./quiz";
+
 // The quizzes of the old site that are not in the API yet and are answered
 // by the mock in a build with VITE_QUIZ_MOCKS=true, from their slug to the
 // identifier of the project the mock makes for them (their data is
@@ -27,15 +29,13 @@ export const MOCKED_QUIZ_PROJECT_IDS: Record<string, string> = {
   filozoficzny: "606cc9a7-9e9c-4380-8006-36dd8e000001",
 };
 
-// The API has no slugs, so the map is kept by hand: one entry per quiz that
-// has a project in this API, from its slug to the identifier of the project.
-// The slugs are predefined here until the API has them. The survey to read
-// is the one the project names as its latest (`getLatestSurvey`), so a new
-// version of a quiz needs no change here. The mocked quizzes are among them
-// only in a build with the mocks; in any other their slugs are unknown.
+// Every quiz the app can open, from its slug to the identifier of its
+// project: the quizzes with a project in the API (`API_QUIZ_PROJECT_IDS`,
+// `src/constants/quiz.ts`, which also lists the pages to prerender and the
+// sitemap), and the mocked quizzes only in a build with the mocks; in any
+// other their slugs are unknown.
 export const QUIZ_PROJECT_IDS: Record<string, string> = {
-  mypolitics: "5ab50822-e95e-4c7c-a1d6-14aceb68f108",
-  prezydencki2025: "69ef6c38-7292-4096-a9ef-a58e682dbfde",
+  ...API_QUIZ_PROJECT_IDS,
   ...(import.meta.env.VITE_QUIZ_MOCKS === "true"
     ? MOCKED_QUIZ_PROJECT_IDS
     : {}),

@@ -1,10 +1,12 @@
 import { Button } from "@gi-org-pl/athena";
 import { Trans, useLingui } from "@lingui/react/macro";
+import { Link } from "react-router";
 
 import playIcon from "@/assets/icons/play.svg";
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import { BUTTON_ICON_MASK_CLASS_NAME } from "@/constants/icon";
 import { withoutPropagation } from "@/utils/event/withoutPropagation";
+import { doNothing } from "@/utils/function/doNothing";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 
 import {
@@ -19,12 +21,21 @@ export const QuizCardPlayButton = ({
   isLight,
   isShowStartText,
   isLoading,
-  onClick,
+  href,
+  onClick = doNothing,
 }: QuizCardPlayButtonProps) => {
   const { t } = useLingui();
+  const startText = isShowStartText && (
+    <span className={START_TEXT_CLASS_NAME}>
+      <Trans>Rozpocznij</Trans>
+    </span>
+  );
 
+  // With an address the control is a link that looks like the button: one
+  // control either way, and a page a crawler can follow.
   return (
     <Button
+      asChild={href !== undefined}
       type="primary"
       variant="primary"
       isIconButton={!isShowStartText}
@@ -41,11 +52,7 @@ export const QuizCardPlayButton = ({
       }
       onClick={withoutPropagation(onClick)}
     >
-      {isShowStartText && (
-        <span className={START_TEXT_CLASS_NAME}>
-          <Trans>Rozpocznij</Trans>
-        </span>
-      )}
+      {href === undefined ? startText : <Link to={href}>{startText}</Link>}
     </Button>
   );
 };
