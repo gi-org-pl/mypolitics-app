@@ -15,7 +15,15 @@ type Story = StoryObj<typeof meta>;
 
 export const Closed: Story = {};
 
+// On an answer the pill sits at the right end of the row, and the menu
+// opens aligned to its right edge: the story puts it there too. The wrapper
+// adds no background, padding or size.
 export const Open: Story = {
+  render: (args) => (
+    <div className="flex justify-end">
+      <WeightMenu {...args} />
+    </div>
+  ),
   play: async ({ canvasElement }) => {
     await userEvent.click(within(canvasElement).getByRole("button"));
   },
