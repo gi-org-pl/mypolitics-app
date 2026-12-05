@@ -15,7 +15,7 @@ describe("trackPageView()", () => {
 
       const [setCommand, event] = window.dataLayer;
 
-      expect([...(setCommand as ArrayLike<unknown>)]).toEqual([
+      expect(Array.from(setCommand as ArrayLike<unknown>)).toEqual([
         "set",
         { page_location: "https://mypolitics.pl/results/:resultId" },
       ]);

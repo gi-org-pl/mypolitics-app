@@ -7,7 +7,7 @@ import { startAnalytics } from "./startAnalytics";
 const toCommands = () =>
   (window.dataLayer ?? []).map((entry) =>
     Object.prototype.toString.call(entry) === "[object Arguments]"
-      ? [...(entry as ArrayLike<unknown>)]
+      ? Array.from(entry as ArrayLike<unknown>)
       : entry,
   );
 

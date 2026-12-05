@@ -16,7 +16,7 @@ describe("gtag()", () => {
       expect(Object.prototype.toString.call(command)).toBe(
         "[object Arguments]",
       );
-      expect([...(command as ArrayLike<unknown>)]).toEqual([
+      expect(Array.from(command as ArrayLike<unknown>)).toEqual([
         "consent",
         "default",
         { analytics_storage: "denied" },

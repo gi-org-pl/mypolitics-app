@@ -17,7 +17,9 @@ describe("stopAnalytics()", () => {
 
       stopAnalytics();
 
-      expect([...(window.dataLayer?.at(-1) as ArrayLike<unknown>)]).toEqual([
+      expect(
+        Array.from(window.dataLayer?.at(-1) as ArrayLike<unknown>),
+      ).toEqual([
         "consent",
         "update",
         {
