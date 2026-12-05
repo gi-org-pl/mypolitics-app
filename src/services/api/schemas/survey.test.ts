@@ -49,12 +49,17 @@ describe("surveyResponseSchema", () => {
           isPublic: true,
           logoUrl: "https://example.com/logo.png",
           imageUrl: "https://example.com/image.svg",
-          projectId: "5ab50822",
           version: "mp-qt-1",
           authors: [],
           questions: [],
         }),
       ).toEqual({ questions: [] });
+    });
+
+    it("carries the project the quiz belongs to", () => {
+      expect(
+        surveyResponseSchema.parse({ projectId: "5ab50822", questions: [] }),
+      ).toEqual({ projectId: "5ab50822", questions: [] });
     });
   });
 
