@@ -215,6 +215,10 @@ msgstr "Trafione!"
 msgid "wyraźnie"
 msgstr "wyraźnie"
 
+#: src/components/editor/AxisCategory/AxisCategory.tsx
+msgid "Kategoria osi: {name}, ta oś nazywa grupę"
+msgstr "Kategoria osi: {name}, ta oś nazywa grupę"
+
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts
 msgid "Inna"
 msgstr "Inna"
@@ -655,6 +659,10 @@ msgctxt "checkpoint-stats-for"
 msgid "Jesteś w małej grupie"
 msgstr "Jesteś w małej grupie"
 
+#: src/components/editor/AxisCategory/AxisCategoryMenu/AxisCategoryMenu.tsx
+msgid "Kategoria osi"
+msgstr "Kategoria osi"
+
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-stats-for"
 msgid "Tezę „{thesis}” popiera tylko {percent}% osób. Ty też."
@@ -963,6 +971,10 @@ msgctxt "checkpoint-position-puzzle-ask"
 msgid "Tylko do jednej z tych opcji jest Ci naprawdę blisko. Wskaż ją!"
 msgstr "Tylko do jednej z tych opcji jest Ci naprawdę blisko. Wskaż ją!"
 
+#: src/components/editor/AxisCategory/AxisCategory.tsx
+msgid "Kategoria osi: {name}"
+msgstr "Kategoria osi: {name}"
+
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-axis-puzzle-miss"
 msgid "A to ciekawe!"
@@ -1214,6 +1226,11 @@ msgstr "Wpisz treść odpowiedzi"
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/ComparisonModeSelector.constants.ts
 msgid "Ze znajomym"
 msgstr "Ze znajomym"
+
+#: src/components/editor/AxisCategory/AxisCategory.tsx
+#: src/components/editor/AxisCategory/AxisCategoryMenu/AxisCategoryMenu.tsx
+msgid "Bez kategorii"
+msgstr "Bez kategorii"
 
 #: src/constants/home.ts
 msgid "Jaka filozofia Cię reprezentuje?"
@@ -1583,6 +1600,10 @@ msgstr "<0>Wróć do czasów transformacji!</0> Sprawdź, do której partii lat 
 #: src/components/results/NolanChart/ContributionsDialog/utils/useArrowMoves.ts
 msgid "w lewo"
 msgstr "w lewo"
+
+#: src/components/editor/AxisCategory/AxisCategoryMenu/GroupLeadChoice/GroupLeadChoice.tsx
+msgid "Ta oś nazywa grupę"
+msgstr "Ta oś nazywa grupę"
 
 #: src/components/shared/OrientationSlot/OrientationSlotAdd/OrientationSlotAdd.tsx
 #: src/constants/glossary.ts

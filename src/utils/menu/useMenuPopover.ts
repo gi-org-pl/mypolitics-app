@@ -7,9 +7,13 @@ import {
   useState,
 } from "react";
 
-// The open state of the weight menu: it closes on a press outside it and on
-// Escape, which gives the focus back to the pill that opened it.
-export const useWeightMenu = () => {
+import { moveMenuFocus } from "./moveMenuFocus";
+
+// The open state of a menu that a pill opens over the page: it closes on a
+// press outside it and on Escape, which gives the focus back to the pill.
+// While it is open, the arrow keys, Home and End move the focus between its
+// items.
+export const useMenuPopover = () => {
   const menuId = useId();
   const [isOpen, setIsOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement | null>(null);
@@ -46,10 +50,15 @@ export const useWeightMenu = () => {
       buttonRef.current?.focus();
     },
     onKeyDown: (event: KeyboardEvent) => {
-      if (event.key !== "Escape" || !isOpen) return;
+      if (!isOpen) return;
 
-      setIsOpen(false);
-      buttonRef.current?.focus();
+      if (event.key === "Escape") {
+        setIsOpen(false);
+        buttonRef.current?.focus();
+        return;
+      }
+
+      if (moveMenuFocus(menuRef.current, event.key)) event.preventDefault();
     },
   };
 };

@@ -215,6 +215,10 @@ msgstr "Spot on!"
 msgid "wyraźnie"
 msgstr "clearly"
 
+#: src/components/editor/AxisCategory/AxisCategory.tsx
+msgid "Kategoria osi: {name}, ta oś nazywa grupę"
+msgstr "Axis category: {name}, this axis names the group"
+
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts
 msgid "Inna"
 msgstr "Other"
@@ -655,6 +659,10 @@ msgctxt "checkpoint-stats-for"
 msgid "Jesteś w małej grupie"
 msgstr "You are in a small group"
 
+#: src/components/editor/AxisCategory/AxisCategoryMenu/AxisCategoryMenu.tsx
+msgid "Kategoria osi"
+msgstr "Axis category"
+
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-stats-for"
 msgid "Tezę „{thesis}” popiera tylko {percent}% osób. Ty też."
@@ -963,6 +971,10 @@ msgctxt "checkpoint-position-puzzle-ask"
 msgid "Tylko do jednej z tych opcji jest Ci naprawdę blisko. Wskaż ją!"
 msgstr "Only one of these options is really close to you. Point to it!"
 
+#: src/components/editor/AxisCategory/AxisCategory.tsx
+msgid "Kategoria osi: {name}"
+msgstr "Axis category: {name}"
+
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-axis-puzzle-miss"
 msgid "A to ciekawe!"
@@ -1214,6 +1226,11 @@ msgstr "Enter the answer text"
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/ComparisonModeSelector.constants.ts
 msgid "Ze znajomym"
 msgstr "With a friend"
+
+#: src/components/editor/AxisCategory/AxisCategory.tsx
+#: src/components/editor/AxisCategory/AxisCategoryMenu/AxisCategoryMenu.tsx
+msgid "Bez kategorii"
+msgstr "No category"
 
 #: src/constants/home.ts
 msgid "Jaka filozofia Cię reprezentuje?"
@@ -1583,6 +1600,10 @@ msgstr "<0>Go back to the years of transformation!</0> Check which party of the 
 #: src/components/results/NolanChart/ContributionsDialog/utils/useArrowMoves.ts
 msgid "w lewo"
 msgstr "left"
+
+#: src/components/editor/AxisCategory/AxisCategoryMenu/GroupLeadChoice/GroupLeadChoice.tsx
+msgid "Ta oś nazywa grupę"
+msgstr "This axis names the group"
 
 #: src/components/shared/OrientationSlot/OrientationSlotAdd/OrientationSlotAdd.tsx
 #: src/constants/glossary.ts
