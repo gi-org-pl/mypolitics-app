@@ -36,6 +36,25 @@ describe("<QuizIdentityGallery />", () => {
     });
   });
 
+  describe("given the row of the gallery", () => {
+    it("lines its first figure up with the page column by the row's width, not the viewport's", () => {
+      renderWithI18n(
+        <QuizIdentityGallery
+          survey={identityQuiz}
+          slug="mypolitics"
+          colors={COLORS}
+        />,
+      );
+
+      const row = screen.getByRole("region", { name: "Tożsamości quizu" });
+      const list = row.querySelector("ul");
+
+      expect(row).toHaveClass("@container");
+      expect(list?.className).toContain("100cqw");
+      expect(list?.className).not.toContain("100vw");
+    });
+  });
+
   describe("given a quiz without identities", () => {
     it("shows no section", () => {
       const { container } = renderWithI18n(

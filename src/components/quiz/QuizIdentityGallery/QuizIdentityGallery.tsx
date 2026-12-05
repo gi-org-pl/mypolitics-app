@@ -62,11 +62,14 @@ export const QuizIdentityGallery = ({
           role="region"
           aria-label={t`Tożsamości quizu`}
           // A row that scrolls takes the focus, so it can be scrolled with
-          // the keyboard.
+          // the keyboard. It is the container of its list, whose padding
+          // lines the first figure up with the page column: measured on the
+          // row (`cqw`), not the viewport, so a page scrollbar does not shift
+          // it.
           tabIndex={0}
-          className="w-full snap-x snap-mandatory scroll-px-[max(1rem,calc((100%-75rem)/2))] overflow-x-auto scroll-smooth [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gi-primary motion-reduce:scroll-auto md:snap-none md:scroll-px-[max(2rem,calc((100%-75rem)/2))]"
+          className="@container w-full snap-x snap-mandatory scroll-px-[max(1rem,calc((100%-75rem)/2))] overflow-x-auto scroll-smooth [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gi-primary motion-reduce:scroll-auto md:snap-none md:scroll-px-[max(2rem,calc((100%-75rem)/2))]"
         >
-          <ul className="flex w-max gap-8 px-[max(1rem,calc((100vw-75rem)/2))] md:px-[max(2rem,calc((100vw-75rem)/2))]">
+          <ul className="flex w-max gap-8 px-[max(1rem,calc((100cqw-75rem)/2))] md:px-[max(2rem,calc((100cqw-75rem)/2))]">
             {identities.map((orientation) => (
               <QuizIdentityGalleryFigure
                 key={orientation.id}

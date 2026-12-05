@@ -51,9 +51,3 @@ export type PageHeadInput = Omit<PageMetaInput, "title" | "description"> & {
 export interface MetaMatch {
   meta: MetaDescriptor[];
 }
-
-// The title and description of a page, before they are translated.
-export interface PageHead {
-  title: MessageDescriptor;
-  description: MessageDescriptor;
-}

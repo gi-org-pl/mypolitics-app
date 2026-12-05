@@ -39,12 +39,16 @@ test.describe("Feature: The landing page of a quiz", () => {
       await expect(
         page.getByRole("main").getByRole("list").first().getByRole("listitem"),
       ).toHaveText(["4 pytania", "ok. 1 min"]);
-      // The build knows no other quiz the page could offer (only the API's
-      // two quizzes, and the other one is not on the home page), so there is
-      // no section of similar quizzes.
+      // The e2e build has the mocks on, so the mocked quizzes of the home
+      // page are known and three of them are offered as similar quizzes.
       await expect(
-        page.getByRole("heading", { level: 2, name: "Podobne quizy" }),
-      ).toHaveCount(0);
+        page
+          .locator("section")
+          .filter({
+            has: page.getByRole("heading", { level: 2, name: "Podobne quizy" }),
+          })
+          .getByRole("article"),
+      ).toHaveCount(3);
       // Under the example result and in the closing band.
       await expect(
         page.getByRole("link", { name: "Rozwiąż quiz" }),
@@ -240,12 +244,18 @@ test.describe("Feature: The landing page of a quiz", () => {
       await openPage(page, "/quizzes/prezydencki2025");
     });
 
-    await test.step("Then the identity quiz is offered as a similar quiz", async () => {
-      await expect(similar.getByRole("article")).toHaveCount(1);
+    // The e2e build has the mocks on, so the mocked quizzes of the home page
+    // are known too and three quizzes are offered, the identity quiz first.
+    await test.step("Then three quizzes are offered, the identity quiz first", async () => {
+      await expect(similar.getByRole("article")).toHaveCount(3);
     });
 
     await test.step("When they start it", async () => {
-      await similar.getByRole("link", { name: "Rozpocznij quiz" }).click();
+      await similar
+        .getByRole("article")
+        .first()
+        .getByRole("link", { name: "Rozpocznij quiz" })
+        .click();
     });
 
     await test.step("Then its landing page opens", async () => {
@@ -281,7 +291,7 @@ test.describe("Feature: The landing page of a quiz", () => {
         "content",
         "https://mypolitics.pl/quizzes/mypolitics",
       );
-      await expect(robots).toHaveCount(0);
+      await expect(robots).toHaveAttribute("content", "index, follow");
     });
 
     await test.step("When its questionnaire is opened", async () => {
@@ -331,6 +341,8 @@ test.describe("Feature: The landing page of a quiz", () => {
     });
 
     await test.step("Then the example chips stand in one row that scrolls", async () => {
+      await expect(examples.getByRole("button")).toHaveCount(3);
+
       const tops = await examples
         .getByRole("button")
         .evaluateAll((chips) =>
