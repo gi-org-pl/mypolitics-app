@@ -22,6 +22,7 @@ import { GlossaryProvider } from "./components/shared/GlossaryProvider/GlossaryP
 import { Header } from "./components/shared/Header/Header";
 import { DEFAULT_LANGUAGE } from "./constants/common";
 import { SITE_NAME } from "./constants/document";
+import { FONT_PRELOAD_LINKS } from "./constants/fonts";
 import { getSiteMeta } from "./utils/document/getSiteMeta";
 
 import "./index.css";
@@ -29,6 +30,8 @@ import "./index.css";
 i18n.load({ en: enMessages, pl: plMessages });
 i18n.activate(DEFAULT_LANGUAGE);
 
+// The fonts of the first screen, fetched at once (`FONT_PRELOAD_LINKS`).
+export const links = () => FONT_PRELOAD_LINKS;
 // The title of the document and of its link preview: the name of the site,
 // until a page gives its own through its `meta`.
 export const meta = getSiteMeta;

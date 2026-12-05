@@ -65,6 +65,20 @@ describe("<ErrorBoundary />", () => {
       expect(onError).toHaveBeenCalledTimes(1);
     });
 
+    it("reports what the card threw", () => {
+      const onError = vi.fn();
+
+      render(
+        <ErrorBoundary onError={onError}>
+          <Card isBroken />
+        </ErrorBoundary>,
+      );
+
+      expect(onError).toHaveBeenCalledWith(
+        new Error("The chart cannot be drawn"),
+      );
+    });
+
     it("does not try the card again", () => {
       const { container, rerender } = render(
         <ErrorBoundary onError={vi.fn()}>
