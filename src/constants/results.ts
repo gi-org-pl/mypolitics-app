@@ -34,6 +34,18 @@ export const MAP_EXTREME_RADIUS = 1;
 
 export const LEVEL_TOLERANCE = 1e-9;
 
+// How the answers built a compass position (the dialog that explains it): the
+// move from which a category gets an arrow and a move along one axis is
+// named, the move from which it is a clear one rather than a slight one, how
+// many answers are listed per axis, and the window of the zoomed map - the
+// margin around what it shows and the least it shows each way from its
+// centre, in compass units.
+export const CONTRIBUTION_MOVE_MIN = 0.02;
+export const CONTRIBUTION_CLEAR_MOVE_MIN = 0.08;
+export const TOP_ANSWERS_COUNT = 3;
+export const ZOOM_WINDOW_MARGIN = 1.6;
+export const ZOOM_WINDOW_MIN_HALF = 0.3;
+
 export const QUADRANT_BY_POLES: Record<
   NolanPoleSide,
   Record<NolanPoleSide, NolanQuadrantKey>
