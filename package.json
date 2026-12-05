@@ -58,6 +58,7 @@
     "@chromatic-com/storybook": "4.1.4",
     "@lingui/babel-plugin-lingui-macro": "^6.10.0",
     "@lingui/cli": "^6.10.0",
+    "@lingui/format-po": "6.10.0",
     "@lingui/vite-plugin": "^6.10.0",
     "@playwright/test": "^1.64.1",
     "@react-router/dev": "^7.18.4",
