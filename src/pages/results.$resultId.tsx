@@ -22,9 +22,11 @@ export default function ResultsPage() {
   const { resultId = "" } = useParams();
   const track = useTrackEvent();
 
+  // Every result opened counts, also one reached from another result; the
+  // identifier itself is never sent.
   useEffect(() => {
-    track("results_view");
-  }, [track]);
+    if (resultId) track("results_view");
+  }, [resultId, track]);
 
   return (
     <div className="mx-auto box-content max-w-178 px-4 pt-4 pb-8 md:pt-8 md:pb-24">

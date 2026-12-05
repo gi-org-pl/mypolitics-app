@@ -9,12 +9,12 @@ import { createConsentValue } from "@/utils/vitest/consent/createConsentValue";
 import { useTrackEvent } from "./useTrackEvent";
 
 const withConsent =
-  (analytics: boolean) =>
+  (isAllowed: () => boolean) =>
   ({ children }: { children: ReactNode }) => (
     <ConsentContext
       value={createConsentValue({
         hasConsent: (category: ConsentCategory) =>
-          category === "necessary" || analytics,
+          category === "necessary" || isAllowed(),
       })}
     >
       {children}
@@ -33,7 +33,7 @@ describe("useTrackEvent()", () => {
   describe("given a container and analytics allowed", () => {
     it("sends the event", () => {
       const { result } = renderHook(() => useTrackEvent("GTM-TEST1"), {
-        wrapper: withConsent(true),
+        wrapper: withConsent(() => true),
       });
 
       result.current("quiz_view", { quiz: "mypolitics" });
@@ -44,10 +44,27 @@ describe("useTrackEvent()", () => {
     });
   });
 
+  describe("when the consent is withdrawn before a kept callback is called", () => {
+    it("sends nothing", () => {
+      let isAllowed = true;
+      const { result, rerender } = renderHook(
+        () => useTrackEvent("GTM-TEST1"),
+        { wrapper: withConsent(() => isAllowed) },
+      );
+      const kept = result.current;
+
+      isAllowed = false;
+      rerender();
+      kept("sign_in_complete");
+
+      expect(window.dataLayer).toEqual([]);
+    });
+  });
+
   describe("given analytics refused", () => {
     it("sends nothing", () => {
       const { result } = renderHook(() => useTrackEvent("GTM-TEST1"), {
-        wrapper: withConsent(false),
+        wrapper: withConsent(() => false),
       });
 
       result.current("quiz_view");
@@ -59,7 +76,7 @@ describe("useTrackEvent()", () => {
   describe("given no container in the build", () => {
     it("sends nothing, whatever the consent", () => {
       const { result } = renderHook(() => useTrackEvent(undefined), {
-        wrapper: withConsent(true),
+        wrapper: withConsent(() => true),
       });
 
       result.current("quiz_view");

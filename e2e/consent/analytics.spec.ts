@@ -1,6 +1,8 @@
 import { expect, test } from "@playwright/test";
 
 import { openPage } from "../layout/openPage";
+import { mockResultsApi } from "../results/mockResultsApi";
+import { RESULT_ID } from "../results/result.fixture";
 import { mockSurveyApi } from "../survey/mockSurveyApi";
 import { mockAnalytics, readEvents } from "./mockAnalytics";
 
@@ -56,6 +58,51 @@ test.describe("Feature: Analytics behind cookie consent", () => {
     await test.step("Then Google Tag Manager loads and the quiz view is queued", async () => {
       await expect.poll(() => requests.length).toBeGreaterThan(0);
       await expect.poll(() => readEvents(page)).toContain("quiz_view");
+    });
+  });
+
+  test("Scenario: Opening a result is measured, never which result", async ({
+    page,
+  }) => {
+    await mockAnalytics(page);
+
+    await test.step("Given a visitor opens a shared result and accepts all cookies", async () => {
+      await mockResultsApi(page);
+      await openPage(page, `/results/${RESULT_ID}`);
+      await page
+        .getByRole("region", { name: "Pliki cookies" })
+        .getByRole("button", { name: "Akceptuję wszystkie" })
+        .click();
+    });
+
+    await test.step("Then the result view is queued, and nothing queued names the result", async () => {
+      await expect.poll(() => readEvents(page)).toContain("results_view");
+      expect(
+        await page.evaluate(() => JSON.stringify(window.dataLayer ?? [])),
+      ).not.toContain(RESULT_ID);
+    });
+  });
+
+  test("Scenario: A finished sign-in is measured", async ({ page }) => {
+    await mockAnalytics(page);
+
+    await test.step("Given a visitor accepts all cookies on the sign-in page", async () => {
+      await openPage(page, "/login");
+      await page
+        .getByRole("region", { name: "Pliki cookies" })
+        .getByRole("button", { name: "Akceptuję wszystkie" })
+        .click();
+    });
+
+    await test.step("When they sign up with X and complete the last step", async () => {
+      await page.getByRole("button", { name: "Kontynuuj z X" }).click();
+      await page.getByRole("checkbox", { name: /16 lat/ }).click();
+      await page.getByRole("checkbox", { name: /Akceptuję/ }).click();
+      await page.getByRole("button", { name: "Gotowe" }).click();
+    });
+
+    await test.step("Then the finished sign-in is queued", async () => {
+      await expect.poll(() => readEvents(page)).toContain("sign_in_complete");
     });
   });
 });
