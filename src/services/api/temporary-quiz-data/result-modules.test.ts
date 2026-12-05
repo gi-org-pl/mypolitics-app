@@ -34,6 +34,10 @@ const MOCKED_SLUGS = [
   "warszawski-radar-wyborczy",
   "eurowyborczy-2024",
   "polityka-usa",
+  "2137values",
+  "600-pytan",
+  "polskie-lata-90",
+  "kraje-starozytne",
 ] as const;
 
 const SURVEYS = [
@@ -627,6 +631,42 @@ describe("the lists of the mocked quizzes", () => {
         ["multi_axis", "end", "Osie poglądów", undefined],
       ],
     ],
+    [
+      "2137values",
+      [
+        ["multi_axis", "start", "Osie poglądów", undefined],
+        ["horizontal_bar", "end", "Dominujące wartości", 10],
+      ],
+    ],
+    [
+      "600-pytan",
+      [
+        ["header", undefined, undefined, undefined],
+        ["multi_axis", "start", "Osie poglądów", undefined],
+        ["horizontal_bar", "end", "Ideologie", 10],
+        ["horizontal_bar", "end", "Partie", 5],
+        ["horizontal_bar", "end", "Osoby publiczne", 5],
+        ["traits", "start", "Cechy", undefined],
+      ],
+    ],
+    [
+      "polskie-lata-90",
+      [
+        ["header", undefined, undefined, undefined],
+        ["multi_axis", "start", "Poglądy", undefined],
+        ["horizontal_bar", "end", "Partie", 5],
+        ["traits", "end", "Cechy", undefined],
+      ],
+    ],
+    [
+      "kraje-starozytne",
+      [
+        ["header", undefined, undefined, undefined],
+        ["multi_axis", "start", "Poglądy", undefined],
+        ["archetype", "end", "Państwo", undefined],
+        ["horizontal_bar", "end", "Państwa", 4],
+      ],
+    ],
   ])("given the list of %s, is the header and the modules chosen for it, in order", (slug, modules) => {
     const records = TEMPORARY_RESULT_MODULE_LISTS[slug];
 
@@ -647,6 +687,94 @@ describe("the lists of the mocked quizzes", () => {
     const [, , profiles] = TEMPORARY_RESULT_MODULE_LISTS["polityka-usa"];
 
     expect(findValue(profiles, "lowMatch")).toBe("named");
+  });
+
+  it.each([
+    ["600-pytan", "żadnej ideologii"],
+    ["kraje-starozytne", "żadnego z państw"],
+  ])("names the closest orientation of %s below a partial match as well, with a notice", (slug, notice) => {
+    const [header] = TEMPORARY_RESULT_MODULE_LISTS[slug];
+
+    expect(header.type).toBe("header");
+    expect(findValue(header, "lowMatch")).toBe("named");
+    expect(findValue(header, "label.lowMatch")).toMatchObject({
+      pl: expect.stringContaining(notice),
+    });
+  });
+
+  // The worldview quizzes, read against the orientations of their bundles: a
+  // module names what the quiz has of one kind, all of it, in its order.
+  describe("given the worldview quizzes and their bundles", () => {
+    const loadOrientations = async (slug: string) =>
+      quizBundleSchema.parse(await TEMPORARY_MOCKED_QUIZZES[slug].load()).survey
+        .orientations;
+    const findRecord = (slug: string, title: string) =>
+      TEMPORARY_RESULT_MODULE_LISTS[slug].find(
+        (record) =>
+          (findValue(record, "title") as { pl: string } | undefined)?.pl ===
+          title,
+      );
+
+    it("draws every axis of 2137values and ranks every value at their ends", async () => {
+      const [axes, values] = TEMPORARY_RESULT_MODULE_LISTS["2137values"];
+
+      expect(axes.axisIds).toEqual(MOCKED_QUIZ_IDS["2137values"].axisIds);
+      expect(values.orientationIds).toEqual(
+        (await loadOrientations("2137values")).map(({ id }) => id),
+      );
+    });
+
+    it("compares a taker of the quiz of the 1990s with its twelve parties, and shows its five traits", async () => {
+      const orientations = await loadOrientations("polskie-lata-90");
+      const parties = orientations
+        .filter(({ type }) => type === "PARTY")
+        .map(({ id }) => id);
+      const [header] = TEMPORARY_RESULT_MODULE_LISTS["polskie-lata-90"];
+
+      expect(parties).toHaveLength(12);
+      expect(header.orientationIds).toEqual(parties);
+      expect(findRecord("polskie-lata-90", "Partie")?.orientationIds).toEqual(
+        parties,
+      );
+      expect(findRecord("polskie-lata-90", "Cechy")?.orientationIds).toEqual([
+        "604d2ef3-4e81-4ee0-8006-50772e000000",
+        "604d3ba8-4cb5-45b0-8006-8e4139000000",
+        "604d54ce-4cb5-45b0-8006-8fd19a000000",
+        "604dd9db-4cb5-45b0-8006-925048000000",
+        "604d564b-4cb5-45b0-8006-8fe605000000",
+      ]);
+    });
+
+    it("splits the old site's parties of the quiz of 600+ questions into ideologies, parties and public figures, and leaves out the unfinished ones", async () => {
+      const orientations = await loadOrientations("600-pytan");
+      const nameOf = new Map(
+        orientations.map(({ id, generalName }) => [id, generalName.pl]),
+      );
+      const [header] = TEMPORARY_RESULT_MODULE_LISTS["600-pytan"];
+      const groups = ["Ideologie", "Partie", "Osoby publiczne"].map(
+        (title) => findRecord("600-pytan", title)?.orientationIds ?? [],
+      );
+      const listed = groups.flat();
+      const oldParties = orientations
+        .filter(({ type }) => type === "PARTY")
+        .map(({ id }) => id);
+
+      expect(groups.map((ids) => ids.length)).toEqual([57, 27, 26]);
+      expect(header.orientationIds).toEqual(groups[0]);
+      expect(new Set(listed).size).toBe(listed.length);
+      expect(
+        oldParties
+          .filter((id) => !listed.includes(id))
+          .map((id) => nameOf.get(id)),
+      ).toEqual([
+        "Socjalizm XXI wieku (niegotowe)",
+        "Konserwatywny libertarianizm (niegotowe)",
+        "Autorytarny Libertarianizm (niegotowe)",
+        "Neoluddyzm (niegotowe)",
+      ]);
+      expect(listed.every((id) => oldParties.includes(id))).toBe(true);
+      expect(findRecord("600-pytan", "Cechy")?.orientationIds?.length).toBe(55);
+    });
   });
 
   describe.each(MOCKED_SLUGS)("given the mock of %s", (slug) => {
@@ -683,10 +811,14 @@ describe("the lists of the mocked quizzes", () => {
         ),
       };
 
+      const hasHeader = TEMPORARY_RESULT_MODULE_LISTS[slug].some(
+        ({ type }) => type === "header",
+      );
+
       for (const survey of [read.survey, ownList]) {
         const { header, modules } = resolveResult(survey, answerFirst(survey));
 
-        expect(header?.orientation).toBeDefined();
+        expect(header?.orientation !== undefined).toBe(hasHeader);
         expect(modules.map(({ position }) => position)).toEqual(
           TEMPORARY_RESULT_MODULE_LISTS[slug]
             .filter(({ type }) => type !== "header")
@@ -702,9 +834,11 @@ describe("the lists of the mocked quizzes", () => {
 });
 
 describe("the comparison names of the lists", () => {
-  it("names the comparison of every quiz with a list (QUIZ_COMPARE_LABELS)", () => {
+  it("names the comparison of every quiz whose list has a header, and of no other (QUIZ_COMPARE_LABELS)", () => {
     expect(Object.keys(QUIZ_COMPARE_LABELS)).toEqual(
-      Object.keys(TEMPORARY_RESULT_MODULE_LISTS),
+      Object.entries(TEMPORARY_RESULT_MODULE_LISTS)
+        .filter(([, records]) => records.some(({ type }) => type === "header"))
+        .map(([slug]) => slug),
     );
   });
 });

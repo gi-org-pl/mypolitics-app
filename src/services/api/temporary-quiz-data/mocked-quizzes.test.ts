@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import axios from "axios";
 import { describe, expect, it, vi } from "vitest";
 
@@ -6,6 +8,7 @@ import {
   MOCKED_QUIZ_PROJECT_IDS,
   SURVEY_SCALE_ANSWER_KINDS_BY_LANGUAGE,
 } from "@/constants/survey";
+import { legacyEffectsSchema } from "@/services/api/schemas/legacyQuiz";
 import { surveyResponseSchema } from "@/services/api/schemas/survey";
 import { createMockAdapter } from "@/services/api/utils/mock/createMockAdapter";
 import { toMockId } from "@/services/api/utils/mock/toMockId";
@@ -17,6 +20,28 @@ import { createApiReply } from "@/utils/vitest/api/createApiReply";
 
 import { loadTemporaryMockedQuizzes } from "./index";
 import { TEMPORARY_MOCKED_QUIZZES } from "./mocked-quizzes";
+
+// The questions whose effects on the old site feed nothing at all, by the
+// identifiers the mock gives them: the old site asked them, and so does the
+// mock, but no answer to them moves a result.
+const readQuestionsWithNoEffect = (slug: string): string[] =>
+  legacyEffectsSchema
+    .parse(
+      JSON.parse(
+        readFileSync(
+          resolve(`src/services/api/temporary-quiz-data/legacy-${slug}.json`),
+          "utf8",
+        ),
+      ).effects,
+    )
+    .questions.filter(({ effects: { agree, disagree, custom } }) =>
+      [agree, disagree, ...(custom ?? [])].every(
+        (side) =>
+          (side.ideologies ?? []).length === 0 &&
+          (side.parties ?? []).length === 0,
+      ),
+    )
+    .map(({ id }) => toMockId(id));
 
 describe("TEMPORARY_MOCKED_QUIZZES", () => {
   it("names the quizzes of MOCKED_QUIZ_PROJECT_IDS, each with the project the mock makes for it", () => {
@@ -43,7 +68,7 @@ describe("TEMPORARY_MOCKED_QUIZZES", () => {
   // of the answers handed in.
   describe.each(
     Object.entries(TEMPORARY_MOCKED_QUIZZES),
-  )("given the mocked quiz %s", (_, { legacySurveyId }) => {
+  )("given the mocked quiz %s", (slug, { legacySurveyId }) => {
     const surveyId = toMockId(legacySurveyId);
     const projectId = toMockId(legacySurveyId, MOCK_ID_SUFFIXES.project);
     const realAdapter = vi.fn(createApiReply(404));
@@ -105,8 +130,11 @@ describe("TEMPORARY_MOCKED_QUIZZES", () => {
       expect(realAdapter).not.toHaveBeenCalled();
     });
 
+    // A question whose effects on the old site feed nothing is asked as it
+    // was there, and none of its steps feeds anything.
     it("has the four steps of the scale on every agree-or-disagree question, fed by the effects of the old site", async () => {
       const { data } = await client.get(`/v1/survey/${surveyId}`);
+      const withNoEffect = readQuestionsWithNoEffect(slug);
       const scaleQuestions = data.questions.filter(
         ({ answerType }: { answerType: string }) =>
           answerType === "AGREE_OR_DISAGREE",
@@ -114,7 +142,7 @@ describe("TEMPORARY_MOCKED_QUIZZES", () => {
 
       expect(scaleQuestions.length).toBeGreaterThan(0);
 
-      for (const { possibleAnswers } of scaleQuestions) {
+      for (const { id, possibleAnswers } of scaleQuestions) {
         expect(
           possibleAnswers.map(({ text }: { text: string }) =>
             SURVEY_SCALE_ANSWER_KINDS_BY_LANGUAGE.pl.get(text.toLowerCase()),
@@ -125,7 +153,7 @@ describe("TEMPORARY_MOCKED_QUIZZES", () => {
             ({ orientationIds }: { orientationIds: string[] }) =>
               orientationIds.length > 0,
           ),
-        ).toBe(true);
+        ).toBe(!withNoEffect.includes(id));
       }
     });
   });

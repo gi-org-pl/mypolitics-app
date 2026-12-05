@@ -32,4 +32,22 @@ export const TEMPORARY_MOCKED_QUIZZES: Record<string, MockedQuizSource> = {
     legacySurveyId: "604d5c724cb55b0006901e9b",
     load: async () => (await import("./quiz-bundle-polityka-usa.json")).default,
   },
+  "2137values": {
+    legacySurveyId: "6050b1e94cb55b0006bdebdf",
+    load: async () => (await import("./quiz-bundle-2137values.json")).default,
+  },
+  "600-pytan": {
+    legacySurveyId: "604cdf356ab38a000755286e",
+    load: async () => (await import("./quiz-bundle-600-pytan.json")).default,
+  },
+  "polskie-lata-90": {
+    legacySurveyId: "604d27cc4e81ee00064fc505",
+    load: async () =>
+      (await import("./quiz-bundle-polskie-lata-90.json")).default,
+  },
+  "kraje-starozytne": {
+    legacySurveyId: "606d83eb9e9c380006447f27",
+    load: async () =>
+      (await import("./quiz-bundle-kraje-starozytne.json")).default,
+  },
 };

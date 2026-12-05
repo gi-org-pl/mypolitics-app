@@ -20,6 +20,11 @@ API (`api.mypolitics.pl`). It is not part of the app's code: once the API serves
 | `mypolitics` (the identity quiz) | yes, without result sections | its list |
 | `prezydencki2025` (Prezydencki 2025) | yes, without result sections | its list |
 | `wyborczy-2023`, `warszawski-radar-wyborczy`, `eurowyborczy-2024`, `polityka-usa` | no | its list, its bundle (made from the list and the legacy data) and its legacy data |
+| `2137values`, `600-pytan`, `polskie-lata-90`, `kraje-starozytne` | no | the same |
+
+`legacy-600-pytan.json` and `quiz-bundle-600-pytan.json` (625 questions, 209 orientations) are larger than the 1 MiB
+Biome formats, so `yarn lint:fix` leaves them as the generator writes them (`JSON.stringify` with two spaces); the test
+compares the parsed JSON, so that is enough.
 
 ## Rules
 
@@ -45,7 +50,7 @@ when a committed bundle is not what its sources give, so a list changed without 
 
 To add a mocked quiz: its `legacy-<slug>.json`, its `result-modules-<slug>.ts` (registered in
 `TEMPORARY_RESULT_MODULE_LISTS`), its entry in `TEMPORARY_MOCKED_QUIZZES` and in `MOCKED_QUIZ_PROJECT_IDS`, its name
-in `QUIZ_COMPARE_LABELS`, an empty `quiz-bundle-<slug>.json`, then the commands above.
+in `QUIZ_COMPARE_LABELS` (when its list has a header), an empty `quiz-bundle-<slug>.json`, then the commands above.
 
 ## Uploading
 
