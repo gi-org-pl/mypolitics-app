@@ -71,8 +71,17 @@ export const createLocalDraftStore = (
     return database;
   };
 
+  // A listener that throws is its own problem: the write has happened, and
+  // every other listener, and every other tab, is still told.
   const notify = (change: Change, fromOtherTab = false) => {
-    for (const listener of listeners) listener(change);
+    for (const listener of listeners) {
+      try {
+        listener(change);
+      } catch {
+        // ignored on purpose
+      }
+    }
+
     if (!fromOtherTab) channel?.postMessage(change);
   };
 
@@ -168,11 +177,25 @@ export const createLocalDraftStore = (
 
     create: async (draft) => {
       try {
-        await (await open()).put("drafts", {
+        const transaction = (await open()).transaction("drafts", "readwrite");
+        const stored = await transaction.store.get(draft.id);
+
+        if (stored) {
+          await transaction.done;
+
+          return {
+            ok: false,
+            error: "conflict",
+            revision: readDraft(stored.document)?.revision,
+          };
+        }
+
+        await transaction.store.add({
           id: draft.id,
           document: draft,
           updatedAt: now().toISOString(),
         });
+        await transaction.done;
         notify({ id: draft.id, revision: draft.revision });
 
         return { ok: true, revision: draft.revision };

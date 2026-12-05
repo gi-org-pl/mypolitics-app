@@ -87,6 +87,9 @@ describe("createLocalDraftStore()", () => {
       vi.spyOn(IDBObjectStore.prototype, "put").mockImplementation(() => {
         throw new DOMException("Quota exceeded", "QuotaExceededError");
       });
+      vi.spyOn(IDBObjectStore.prototype, "add").mockImplementation(() => {
+        throw new DOMException("Quota exceeded", "QuotaExceededError");
+      });
 
       expect(await store.save({ ...createTestDraft(), copies: [] }, 0)).toEqual(
         {
