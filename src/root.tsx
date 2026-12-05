@@ -20,6 +20,7 @@ import { Header } from "./components/shared/Header/Header";
 import { DEFAULT_LANGUAGE } from "./constants/common";
 import { SHARE_IMAGE, SITE_NAME } from "./constants/document";
 import { FONT_PRELOAD_LINKS } from "./constants/fonts";
+import { getSiteMeta } from "./utils/document/getSiteMeta";
 
 import "./index.css";
 
@@ -28,6 +29,9 @@ i18n.activate(DEFAULT_LANGUAGE);
 
 // The fonts of the first screen, fetched at once (`FONT_PRELOAD_LINKS`).
 export const links = () => FONT_PRELOAD_LINKS;
+// The title of the document and of its link preview: the name of the site,
+// until a page gives its own through its `meta`.
+export const meta = getSiteMeta;
 
 /**
  * The HTML document. React Router renders this export around the app and
@@ -38,7 +42,7 @@ export const links = () => FONT_PRELOAD_LINKS;
  * `public/`; the SVG favicon is the myPolitics logomark as the brand book
  * ships it, and the raster files are rendered from it. What a route asks of
  * the document through its `meta` - not to be indexed, for one - is put into
- * the head here.
+ * the head here, the title included.
  */
 export function Layout({ children }: { children: ReactNode }) {
   return (
@@ -46,7 +50,6 @@ export function Layout({ children }: { children: ReactNode }) {
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>{SITE_NAME}</title>
         <Meta />
         <link
           rel="icon"
@@ -59,7 +62,6 @@ export function Layout({ children }: { children: ReactNode }) {
         <link rel="manifest" href="/site.webmanifest" />
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content={SITE_NAME} />
-        <meta property="og:title" content={SITE_NAME} />
         <meta property="og:image" content={SHARE_IMAGE.url} />
         <meta property="og:image:type" content={SHARE_IMAGE.type} />
         <meta property="og:image:width" content={String(SHARE_IMAGE.width)} />
@@ -97,7 +99,7 @@ export default function App() {
         <AuthDialogProvider>
           <div className="flex min-h-dvh flex-col">
             <Header routeId={routeId} />
-            <main className="flex-1">
+            <main className="flex-1 has-[>[data-fills-main]]:flex has-[>[data-fills-main]]:flex-col">
               <Outlet />
             </main>
             <Footer />

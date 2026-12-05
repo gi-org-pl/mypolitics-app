@@ -4,10 +4,12 @@ import myPoliticsLogo from "@/assets/icons/mypolitics-primary-colour-on-light.sv
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import { PATHS } from "@/constants/paths";
 
-// Both logos stand at the smallest height their brand books allow on screen:
-// 24 px for the myPolitics primary logo and 20 px for the GI short logo. Their
-// width and height in the markup are that size, in the proportion of each
-// file, so the footer keeps their place before they arrive.
+// The footer is a secondary row, so the logos are smaller than in the header.
+// Both stand at 20 px: the GI short logo is at the minimum its brand book
+// allows on screen (below that the logomark is used instead), and the
+// myPolitics logo is matched to it. Their width and height in the markup are
+// that size, in the proportion of each file, so the footer keeps their place
+// before they arrive.
 export const FooterLeft = () => {
   const currentYear = new Date().getFullYear();
 
@@ -20,9 +22,9 @@ export const FooterLeft = () => {
       <img
         src={myPoliticsLogo}
         alt={t`myPolitics`}
-        width={146}
-        height={24}
-        className="h-6 w-auto"
+        width={122}
+        height={20}
+        className="h-5 w-auto"
       />
       <div className="h-3 w-px shrink-0 bg-gi-primary/25" />
       <a

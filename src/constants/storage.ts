@@ -3,3 +3,8 @@
 // the first visit of each.
 export const VIEW_VISIT_STORAGE_KEY_PREFIX = "mypolitics:view-visited:";
 export const VIEW_VISITED = "1";
+
+// The comparisons a person made in this browser: one key per result of the
+// taker, holding a `StoredComparison` as JSON. Shared between tabs and kept
+// after the browser is closed.
+export const COMPARISON_STORAGE_KEY_PREFIX = "mypolitics:comparison:";

@@ -140,6 +140,8 @@ This project uses Vite and React Router for building and serving the application
 
 Build the project with `yarn build` and preview the production build locally with `yarn preview`.
 
+The app is built in SPA mode: `build/client/index.html` is an empty shell that serves every address. The pages listed under `prerender` in `react-router.config.ts` are also written out as HTML, with their text and head tags, so search engines and link previews read them without running the scripts: for now the legal documents (`terms/index.html`, `privacy/index.html`, `gdpr/index.html`).
+
 The build checks the budget of JavaScript a page loads before it can run (#295): after the build, `buildEnd` in `react-router.config.ts` measures the scripts named by the built pages of `BUDGET_PAGES`, compressed with gzip, prints the numbers, and fails the build when a page goes over `INITIAL_SCRIPT_BUDGET_BYTES` (`src/constants/budget.ts`).
 
 The fonts (Roboto and Poppins) are served by the app from `@fontsource-variable/roboto` and `@fontsource/poppins`, imported in `src/index.css`; no page requests Google Fonts. Raster pictures of the home page are WebP.
@@ -150,6 +152,7 @@ The fonts (Roboto and Poppins) are served by the app from `@fontsource-variable/
 
 - **When** - on every push to `main`. To publish something else, start the workflow by hand from the Actions tab on `main` and give it a branch, a tag or a commit in the `ref` field: the dev site then shows that code until the next deployment.
 - **What** - the static build of `yarn build`, with a copy of the entry page as `404.html`, so an address the build has no file for (a quiz, a result) opens the app.
+- **Storybook** - the same deployment carries the component library at <https://dev.mypolitics.pl/storybook/>. The workflow builds it with `yarn storybook:build --quiet --output-dir build/client/storybook` after the app build and before the artifact is uploaded. It is covered by the same `robots.txt`, and its pages carry a `noindex` meta.
 - **Where it points** - the build takes its addresses from repository variables (Settings, Secrets and variables, Actions, Variables): `DEV_API_URL`, `DEV_RESULTS_EMAIL_URL` and `DEV_ANSWER_COUNTS_URL` become `VITE_API_URL`, `VITE_RESULTS_EMAIL_URL` and `VITE_ANSWER_COUNTS_URL`. Unset, each has the default of the [table above](#environment-variables).
 - **One site** - Pages has one site per repository, built for the root of a domain. There is no preview per pull request, and the app does not work under `gi-org-pl.github.io/mypolitics-app/`.
 
@@ -232,6 +235,32 @@ yarn i18n:compile     # Compile .po catalogs into TypeScript message files
 ```
 
 The project is configured in `lingui.config.js`.
+
+## Legal documents
+
+The terms of service (`/terms`), the privacy policy (`/privacy`) and the page on how data is processed (`/gdpr`) are Markdown files in `content/legal/`, one per document and language: `terms.pl.md`, `privacy.pl.md`, `gdpr.pl.md` (an English text would be `terms.en.md`). The app turns them into HTML when it is built (`src/utils/legal/legalDocumentPlugin.ts`, with [marked](https://marked.js.org/)), so the browser gets the finished text and no Markdown parser. The folder sits at the root of the repository, outside `src/`: it holds content, not code, and is versioned with it.
+
+Each file starts with a front matter block of `key: value` lines:
+
+```md
+---
+title: Regulamin serwisu
+version: "1.1"
+lastUpdated: 2026-12-01
+effectiveFrom: 2026-12-15
+history: 1.1 | 2026-12-01 | What changed in this version
+history: 1.0 | 2023-09-17 | What the previous version was
+---
+
+## I. First section
+```
+
+- `version` is the version in force; it has to be one of the `history` lines.
+- `lastUpdated` is the date the text last changed, `effectiveFrom` the date the version takes effect. Set `effectiveFrom` when the version is published; until then the page leaves it out.
+- `history` is one line per version, newest first: `version | date | what changed`. The earlier texts are the history of the file in Git.
+- The body starts at `##`: the title of the page is the only first-level heading. Every heading gets an anchor made from its text (`## Używane pliki cookies` becomes `#uzywane-pliki-cookies`), and the table of contents is built from the headings. Renaming a heading changes its anchor, so check the links to it.
+
+A file that breaks these rules stops the build. `yarn test` also checks each document.
 
 ## Working with Athena
 

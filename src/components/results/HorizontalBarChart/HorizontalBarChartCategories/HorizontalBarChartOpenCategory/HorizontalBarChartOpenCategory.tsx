@@ -1,8 +1,8 @@
 import { useLingui } from "@lingui/react/macro";
 import type { Ref } from "react";
+import { ModuleFootControl } from "@/components/shared/ModuleFootControl/ModuleFootControl";
 import { FADE_IN_CLASS_NAME } from "@/constants/motion";
 import type { RankedComparison } from "@/types/results";
-import { HorizontalBarChartControl } from "../../HorizontalBarChartControl/HorizontalBarChartControl";
 import { HorizontalBarChartRows } from "../../HorizontalBarChartRows/HorizontalBarChartRows";
 import type { CategoryItem } from "../HorizontalBarChartCategories.types";
 import { HorizontalBarChartCategoryHeading } from "../HorizontalBarChartCategoryHeading/HorizontalBarChartCategoryHeading";
@@ -46,7 +46,7 @@ export const HorizontalBarChartOpenCategory = ({
         </ol>
       </div>
       <div className="-mx-4 -mb-4 flex">
-        <HorizontalBarChartControl
+        <ModuleFootControl
           ref={controlRef}
           label={t`Wróć do kategorii`}
           isExpanded

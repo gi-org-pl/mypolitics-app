@@ -398,8 +398,9 @@ assumptions about the frame it was drawn in.
 
 - **Biome** (Rust-based) replaces ESLint + Prettier. Base ruleset + **Unicorn** overrides.
 - Lint runs on every commit and in CI.
-- CI pipeline jobs (build, lint, test) must all pass before merge. E2E is not one of them: the
-  author runs it locally, and the full suite runs once a day on `main` (§4.6).
+- CI pipeline jobs (build, lint, typecheck, test) must all pass before merge. E2E is not one of them: the
+  author runs it locally or with the `e2e` label, and the full suite runs once a day on `main`
+  (§4.6).
 
 ### 4.6 Testing
 
@@ -418,13 +419,16 @@ assumptions about the frame it was drawn in.
 - **Where e2e runs.** `yarn e2e` builds the app and serves the build by itself (`webServer` in
   `playwright.config.ts`), in Chromium, Firefox and WebKit; `yarn e2e:local` does the same in
   Chromium only.
-  - **Locally, by the author.** A PR that changes something reachable from a route is preceded by
-    `CI=1 yarn e2e:local` on the head that is pushed, and the run is repeated after every later
-    change that can affect a route. `CI=1` makes Playwright build and serve its own app instead of
-    reusing whatever answers on the port. The PR description states the result: the command, the
-    number of scenarios that passed, and the commit. Without that line such a PR is not ready for
-    review.
-  - **Not on pull requests.** The pull request workflow has no e2e job.
+  - **By the author, locally or on GitHub.** A PR that changes something reachable from a route is
+    preceded by an e2e run on the head that is pushed, and the run is repeated after every later
+    change that can affect a route. Either `CI=1 yarn e2e:local` locally (`CI=1` makes Playwright
+    build and serve its own app instead of reusing whatever answers on the port), or the `e2e`
+    label on the PR: `.github/workflows/e2e.yml` then runs the full suite, in all three browsers,
+    when the label is added and on every later push while it is on, as a check of the PR. The PR
+    description states the result: the command or the check, the number of scenarios that passed,
+    and the commit. Without that line such a PR is not ready for review.
+  - **Not on every pull request.** The pull request workflow has no e2e job; only the label starts
+    one.
   - **Once a day on `main`.** `.github/workflows/e2e.yml` runs the full suite, in all three browsers,
     on a schedule. A run is skipped when `main` has no commit since the last one that passed, and
     one can be started by hand on any branch from the Actions tab.
@@ -461,7 +465,7 @@ assumptions about the frame it was drawn in.
 - [ ] Component files hold one component: no `renderX()` functions, no helpers — subcomponents, local `utils/`, local hooks instead
 - [ ] Nothing imported from another component's `utils/`, constants or subcomponents; shared and general-purpose code promoted to src/utils, src/types, src/constants
 - [ ] Unit tests added/updated, BDD style, coverage ≥95% on changed files; every subcomponent, util and hook has its own test file
-- [ ] If the flow is reachable through a route: Playwright happy-path e2e added/updated (Gherkin) and run locally (`CI=1 yarn e2e:local`), with the command, the number of scenarios passed and the commit stated in the PR; otherwise PR states "No e2e: not mounted on any route"
+- [ ] If the flow is reachable through a route: Playwright happy-path e2e added/updated (Gherkin) and run (`CI=1 yarn e2e:local` or the `e2e` label), with the command or check, the number of scenarios passed and the commit stated in the PR; otherwise PR states "No e2e: not mounted on any route"
 - [ ] Component fills its parent's width, height is automatic, no sizes copied from the Figma frame
 - [ ] Stories checked at 320 / 360 / 800px: no horizontal scroll, primary text wraps instead of truncating, data marks not clipped
 - [ ] Biome lint clean (no disabled rules without justification)
@@ -471,7 +475,7 @@ assumptions about the frame it was drawn in.
 - [ ] State escalation to Zustand justified in PR description (if applicable)
 - [ ] All user-visible strings wrapped in Lingui macros (`<Trans>`, `t`, `msg`) — no hardcoded literals
 - [ ] `yarn i18n:extract` run after adding/changing strings; `.po` files committed
-- [ ] CI green: build, lint, test — or, where CI did not run on the PR, local results listed in the PR (e2e never runs on a PR, §4.6)
+- [ ] CI green: build, lint, typecheck, test — or, where CI did not run on the PR, local results listed in the PR (e2e runs on a PR only with the `e2e` label, §4.6)
 - [ ] PR description lists decisions and deviations from the ticket/spec; only files belonging to the task are committed
 ```
 
@@ -561,11 +565,11 @@ assumptions about the frame it was drawn in.
     reason (including "the ticket named a path outside the §2 layout").
   - **Verification** — the commands you ran and their results (tests passed, coverage of changed
     files), and the viewport widths you checked.
-- CI is only set up for PRs that target `main` or `develop`. A stacked PR (targeting another
-  feature branch) may get no checks at all, so before opening it run `yarn lint`,
-  `yarn test:coverage` and `yarn build` locally and state the results in the PR. E2E is local for
-  every PR, stacked or not (§4.6). Look at the PR's checks afterwards and
-  never describe a PR as "CI green" when CI did not run on it.
+- CI (`.github/workflows/build-frontend.yml`: lint, typecheck, unit tests with coverage, build)
+  runs on every PR, whatever its base branch, so a stacked PR gets the same checks as one into
+  `main`. `yarn typecheck` is the same type check locally. E2E is run by the author for every PR,
+  stacked or not, locally or with the `e2e` label (§4.6). Look at the PR's checks afterwards and
+  never describe a PR as "CI green" when CI did not run on it or did not finish.
 - Every PR from a branch of this repository that is ready for review, stacked or not, gets the AI
   pre-check (`.github/workflows/frontend-pre-check.yml`; process in gi-org-pl/frontend-workflows
   `docs/pre-check/PROCESS.md`). It checks the PR against this file as it is on the base branch.
@@ -575,6 +579,17 @@ assumptions about the frame it was drawn in.
   must carry screenshots of every changed view compared with the Figma frames (viewport and commit
   named), or the pre-check reports the comparison as missing - blocking for a visible change with no
   screenshot at all. Tests are left out of its diff; it judges test coverage by the test file names.
+- **Screenshots without a local build.** The `screenshots` label on a PR from a branch of this
+  repository runs `.github/workflows/screenshots.yml` (the reusable `frontend-screenshots.yml` of
+  gi-org-pl/frontend-workflows): it builds Storybook and/or the app, takes every story and route
+  named in a fenced `screenshots` block of the description (`stories:`, `routes:` and
+  `viewports:` lines, comma-separated; without a block, the stories in the folders the PR changes)
+  at 360, 768 and 1440px, with routes answered by `e2e/screenshots/mockScreenshotApi.ts`, commits
+  the pictures to the `pr-assets` branch and writes them into the description between
+  `<!-- screenshots:start -->` and `<!-- screenshots:end -->` (put the markers where the section
+  belongs; without them it is added at the end). It runs again on every push while the label is
+  on. The comparison with the Figma frames is still the author's. PRs from forks cannot use it:
+  publishing needs a write token, which GitHub does not give a fork's run.
 
 ### 8.4 Review feedback
 

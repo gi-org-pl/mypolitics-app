@@ -5,7 +5,8 @@ import { SITE_NAME } from "./constants/document";
 import { FONT_PRELOAD_LINKS } from "./constants/fonts";
 import { PATHS } from "./constants/paths";
 import { VIEW_VISIT_STORAGE_KEY_PREFIX } from "./constants/storage";
-import App, { HydrateFallback, Layout, links } from "./root";
+import App, { HydrateFallback, Layout, links, meta } from "./root";
+import { withParentMeta } from "./utils/document/withParentMeta";
 
 // The session is not what these tests are about: a client that never answers
 // keeps it unknown, so no update arrives after a test has finished.
@@ -43,12 +44,14 @@ const renderRoot = () => {
     {
       path: "/",
       Component: Root,
+      meta,
       children: [
         { index: true, Component: RouteContent },
         {
           path: PATHS.terms,
           Component: NextRouteContent,
-          meta: () => [{ name: "robots", content: "noindex" }],
+          meta: ({ matches }) =>
+            withParentMeta(matches, [{ name: "robots", content: "noindex" }]),
         },
       ],
     },
@@ -162,10 +165,17 @@ describe("root Layout", () => {
       ).toHaveAttribute("content", "width=device-width, initial-scale=1");
     });
 
-    it("titles the document", () => {
+    it("titles the document and its link preview with the name of the site", () => {
       renderRoot();
 
       expect(document.title).toBe("myPolitics");
+      expect(document.head.querySelectorAll("title")).toHaveLength(1);
+      expect(
+        document.head.querySelectorAll('meta[property="og:title"]'),
+      ).toHaveLength(1);
+      expect(
+        document.head.querySelector('meta[property="og:title"]'),
+      ).toHaveAttribute("content", "myPolitics");
     });
 
     it("links the favicon as an SVG and as an icon file with three sizes", () => {
