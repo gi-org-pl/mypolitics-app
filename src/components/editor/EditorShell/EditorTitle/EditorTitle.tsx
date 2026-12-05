@@ -23,7 +23,7 @@ export const EditorTitle = ({
   return (
     <label
       {...{ [EDITOR_ENTITY_ATTRIBUTE]: "quiz.title" }}
-      className={`flex h-10 max-w-full min-w-0 items-center gap-2 rounded-xl border px-3 text-gi-primary md:h-auto md:gap-2.5 md:px-3.5 md:py-1.5 ${isReadOnly ? "border-transparent" : "cursor-text border-gi-ash focus-within:border-gi-primary"}`}
+      className={`flex h-10 max-w-full min-w-0 items-center overflow-hidden gap-2 rounded-xl border px-3 text-gi-primary md:h-auto md:gap-2.5 md:px-3.5 md:py-1.5 ${isReadOnly ? "border-transparent" : "cursor-text border-gi-ash focus-within:border-gi-primary"}`}
     >
       <input
         type="text"
