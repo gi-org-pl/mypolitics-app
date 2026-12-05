@@ -1,0 +1,1914 @@
+{
+  "project": {
+    "name": {
+      "pl": "Test na politykę w USA"
+    },
+    "defaultLanguage": "pl",
+    "supportedLanguages": ["pl"]
+  },
+  "survey": {
+    "title": {
+      "pl": "Test na politykę w USA"
+    },
+    "description": {
+      "pl": "Sprawdź do jakiej partii ze Stanów Zjednoczonych pasujesz najlepiej! (nie liczymy third parties, tylko 2 główne partie)"
+    },
+    "type": "COMMUNITY",
+    "isPublic": true,
+    "logoUrl": null,
+    "imageUrl": null,
+    "averageFinishTime": 13,
+    "categories": [],
+    "orientations": [
+      {
+        "id": "604d5e9c-4cb5-45b0-8006-902d03000000",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "Leseferyzm"
+        },
+        "description": {
+          "pl": "Wolność gospodarcza"
+        },
+        "color": "#009688",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615683215525-leseferyzm.png",
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "604d5eb8-4cb5-45b0-8006-902d6b000000",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "Interwencjonizm"
+        },
+        "description": {
+          "pl": "Ingerencja państwa w rynek: regulacje, podatki, obostrzenia"
+        },
+        "color": "#f44336",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615683236442-bank.png",
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "604d5f1a-4cb5-45b0-8006-90304f000000",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "Progresywizm"
+        },
+        "description": {
+          "pl": "Porzucenie tradycji"
+        },
+        "color": "#03a9f4",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615683344692-progress.png",
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "604d5f2c-4cb5-45b0-8006-9030ea000000",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "Tradycjonalizm"
+        },
+        "description": {
+          "pl": "Trzymanie się tradycji"
+        },
+        "color": "#e91e63",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615683365227-balance.png",
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "604d5fad-4cb5-45b0-8006-9033cc000000",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "Ekologia"
+        },
+        "description": {
+          "pl": "Dbanie o środowisko, nawet kosztem dobrobytu"
+        },
+        "color": "#4caf50",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615683500103-ecologism.png",
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "604d5fc2-4cb5-45b0-8006-903504000000",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "Industrializm"
+        },
+        "description": {
+          "pl": "Stawianie dobrobytu nad środowiskiem"
+        },
+        "color": "#ff9800",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615683509013-industrialism.png",
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "604d64e0-4cb5-45b0-8006-9056dc000000",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "DSA"
+        },
+        "description": {
+          "pl": "DSA"
+        },
+        "color": "#ff1d10",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615684805107-desoc.png",
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "604d6500-4cb5-45b0-8006-905822000000",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "Libertarian Party"
+        },
+        "description": {
+          "pl": "Libertarian Party"
+        },
+        "color": "#ffeb3b",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615684860811-libertarian.png",
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "604d6558-4cb5-45b0-8006-905b5a000000",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "Green New Deal"
+        },
+        "description": {
+          "pl": "Green New Deal"
+        },
+        "color": "#009688",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615684946854-gnde.png",
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "604d5de6-4cb5-45b0-8006-9029d8000000",
+        "type": "PARTY",
+        "generalName": {
+          "pl": "Partia Demokratyczna"
+        },
+        "description": {
+          "pl": "Partia Demokratyczna"
+        },
+        "color": "#757575",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615683027714-democrat.png",
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "604d5f58-4cb5-45b0-8006-903223000000",
+        "type": "PARTY",
+        "generalName": {
+          "pl": "Partia Republikańska"
+        },
+        "description": {
+          "pl": "Partia Republikańska"
+        },
+        "color": "#757575",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615683416151-republican.png",
+        "explanation": null,
+        "linkedOrientations": []
+      }
+    ],
+    "questions": [
+      {
+        "id": "604d5fe2-4cb5-45b0-8006-903529000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Popieram ekstensywne regulacje środowiskowe: Green New Deal"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604d5fad-4cb5-45b0-8006-9033cc000000",
+              "604d5eb8-4cb5-45b0-8006-902d6b000000",
+              "604d6558-4cb5-45b0-8006-905b5a000000",
+              "604d5de6-4cb5-45b0-8006-9029d8000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604d5fad-4cb5-45b0-8006-9033cc000000",
+              "604d5eb8-4cb5-45b0-8006-902d6b000000",
+              "604d6558-4cb5-45b0-8006-905b5a000000",
+              "604d5de6-4cb5-45b0-8006-9029d8000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604d5e9c-4cb5-45b0-8006-902d03000000",
+              "604d5fc2-4cb5-45b0-8006-903504000000",
+              "604d5f58-4cb5-45b0-8006-903223000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604d5e9c-4cb5-45b0-8006-902d03000000",
+              "604d5fc2-4cb5-45b0-8006-903504000000",
+              "604d5f58-4cb5-45b0-8006-903223000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "604d5ffb-4cb5-45b0-8006-90367b000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Popieram płacę minimalną w wysokości $15 (obecna płaca minimalna wynosi $7.5)"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604d5eb8-4cb5-45b0-8006-902d6b000000",
+              "604d5de6-4cb5-45b0-8006-9029d8000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604d5eb8-4cb5-45b0-8006-902d6b000000",
+              "604d5de6-4cb5-45b0-8006-9029d8000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604d5e9c-4cb5-45b0-8006-902d03000000",
+              "604d5f58-4cb5-45b0-8006-903223000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604d5e9c-4cb5-45b0-8006-902d03000000",
+              "604d5f58-4cb5-45b0-8006-903223000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "604d6016-4cb5-45b0-8006-9036c7000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Popieram Lockdown"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604d5eb8-4cb5-45b0-8006-902d6b000000",
+              "604d5de6-4cb5-45b0-8006-9029d8000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604d5eb8-4cb5-45b0-8006-902d6b000000",
+              "604d5de6-4cb5-45b0-8006-9029d8000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604d5e9c-4cb5-45b0-8006-902d03000000",
+              "604d5f58-4cb5-45b0-8006-903223000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604d5e9c-4cb5-45b0-8006-902d03000000",
+              "604d5f58-4cb5-45b0-8006-903223000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "604d602d-4cb5-45b0-8006-90383e000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Podatki dla bogatych powinny być zwiększone"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604d5eb8-4cb5-45b0-8006-902d6b000000",
+              "604d5de6-4cb5-45b0-8006-9029d8000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604d5eb8-4cb5-45b0-8006-902d6b000000",
+              "604d5de6-4cb5-45b0-8006-9029d8000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604d5e9c-4cb5-45b0-8006-902d03000000",
+              "604d5f58-4cb5-45b0-8006-903223000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604d5e9c-4cb5-45b0-8006-902d03000000",
+              "604d5f58-4cb5-45b0-8006-903223000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "604d6045-4cb5-45b0-8006-903899000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Popieram organizację typu BLM i Antifa"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604d5f1a-4cb5-45b0-8006-90304f000000",
+              "604d5eb8-4cb5-45b0-8006-902d6b000000",
+              "604d5de6-4cb5-45b0-8006-9029d8000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604d5f1a-4cb5-45b0-8006-90304f000000",
+              "604d5eb8-4cb5-45b0-8006-902d6b000000",
+              "604d5de6-4cb5-45b0-8006-9029d8000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604d5f2c-4cb5-45b0-8006-9030ea000000",
+              "604d5e9c-4cb5-45b0-8006-902d03000000",
+              "604d5f58-4cb5-45b0-8006-903223000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604d5f2c-4cb5-45b0-8006-9030ea000000",
+              "604d5e9c-4cb5-45b0-8006-902d03000000",
+              "604d5f58-4cb5-45b0-8006-903223000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "604d6064-4cb5-45b0-8006-903919000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Popieram dodruk pieniądza fiducjarnego w razie kryzysu"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604d5eb8-4cb5-45b0-8006-902d6b000000",
+              "604d5de6-4cb5-45b0-8006-9029d8000000",
+              "604d5f58-4cb5-45b0-8006-903223000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604d5eb8-4cb5-45b0-8006-902d6b000000",
+              "604d5de6-4cb5-45b0-8006-9029d8000000",
+              "604d5f58-4cb5-45b0-8006-903223000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["604d5e9c-4cb5-45b0-8006-902d03000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["604d5e9c-4cb5-45b0-8006-902d03000000"]
+          }
+        ]
+      },
+      {
+        "id": "604d6077-4cb5-45b0-8006-9039a0000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Popieram cięcie wydatków państwa"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["604d5e9c-4cb5-45b0-8006-902d03000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["604d5e9c-4cb5-45b0-8006-902d03000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604d5eb8-4cb5-45b0-8006-902d6b000000",
+              "604d5f58-4cb5-45b0-8006-903223000000",
+              "604d5de6-4cb5-45b0-8006-9029d8000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604d5eb8-4cb5-45b0-8006-902d6b000000",
+              "604d5f58-4cb5-45b0-8006-903223000000",
+              "604d5de6-4cb5-45b0-8006-9029d8000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "604d60bf-4cb5-45b0-8006-903b9c000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Akcje afirmacyjne dla mniejszości wyrządzają więcej zła, niż dobra"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604d5f2c-4cb5-45b0-8006-9030ea000000",
+              "604d5e9c-4cb5-45b0-8006-902d03000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604d5f2c-4cb5-45b0-8006-9030ea000000",
+              "604d5e9c-4cb5-45b0-8006-902d03000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604d5eb8-4cb5-45b0-8006-902d6b000000",
+              "604d5f1a-4cb5-45b0-8006-90304f000000",
+              "604d5de6-4cb5-45b0-8006-9029d8000000",
+              "604d5f58-4cb5-45b0-8006-903223000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604d5eb8-4cb5-45b0-8006-902d6b000000",
+              "604d5f1a-4cb5-45b0-8006-90304f000000",
+              "604d5de6-4cb5-45b0-8006-9029d8000000",
+              "604d5f58-4cb5-45b0-8006-903223000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "604d60ee-4cb5-45b0-8006-903c92000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Fox News to obiektywne źródło informacji"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604d5f2c-4cb5-45b0-8006-9030ea000000",
+              "604d5f58-4cb5-45b0-8006-903223000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604d5f2c-4cb5-45b0-8006-9030ea000000",
+              "604d5f58-4cb5-45b0-8006-903223000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604d5f1a-4cb5-45b0-8006-90304f000000",
+              "604d5de6-4cb5-45b0-8006-9029d8000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604d5f1a-4cb5-45b0-8006-90304f000000",
+              "604d5de6-4cb5-45b0-8006-9029d8000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "604d60fe-4cb5-45b0-8006-903cce000000",
+        "categoryId": null,
+        "text": {
+          "pl": "MSNBC to obiektywne źródło informacji"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604d5f1a-4cb5-45b0-8006-90304f000000",
+              "604d5de6-4cb5-45b0-8006-9029d8000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604d5f1a-4cb5-45b0-8006-90304f000000",
+              "604d5de6-4cb5-45b0-8006-9029d8000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604d5f2c-4cb5-45b0-8006-9030ea000000",
+              "604d5f58-4cb5-45b0-8006-903223000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604d5f2c-4cb5-45b0-8006-9030ea000000",
+              "604d5f58-4cb5-45b0-8006-903223000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "604d6113-4cb5-45b0-8006-903cea000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Rasistowskie żarty nie są złe, o ile są wyczulone"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["604d5f2c-4cb5-45b0-8006-9030ea000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["604d5f2c-4cb5-45b0-8006-9030ea000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604d5f1a-4cb5-45b0-8006-90304f000000",
+              "604d5de6-4cb5-45b0-8006-9029d8000000",
+              "604d5f58-4cb5-45b0-8006-903223000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604d5f1a-4cb5-45b0-8006-90304f000000",
+              "604d5de6-4cb5-45b0-8006-9029d8000000",
+              "604d5f58-4cb5-45b0-8006-903223000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "604d6142-4cb5-45b0-8006-903ec4000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Trump to faszysta"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604d5f1a-4cb5-45b0-8006-90304f000000",
+              "604d5de6-4cb5-45b0-8006-9029d8000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604d5f1a-4cb5-45b0-8006-90304f000000",
+              "604d5de6-4cb5-45b0-8006-9029d8000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["604d5f58-4cb5-45b0-8006-903223000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["604d5f58-4cb5-45b0-8006-903223000000"]
+          }
+        ]
+      },
+      {
+        "id": "604d6156-4cb5-45b0-8006-903efb000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Popieram drastyczne cięcie regulacji"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["604d5e9c-4cb5-45b0-8006-902d03000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["604d5e9c-4cb5-45b0-8006-902d03000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604d5eb8-4cb5-45b0-8006-902d6b000000",
+              "604d5de6-4cb5-45b0-8006-9029d8000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604d5eb8-4cb5-45b0-8006-902d6b000000",
+              "604d5de6-4cb5-45b0-8006-9029d8000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "604d6175-4cb5-45b0-8006-903f64000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Wydatki wojskowe powinny być zmniejszone"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604d5e9c-4cb5-45b0-8006-902d03000000",
+              "604d5de6-4cb5-45b0-8006-9029d8000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604d5e9c-4cb5-45b0-8006-902d03000000",
+              "604d5de6-4cb5-45b0-8006-9029d8000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604d5eb8-4cb5-45b0-8006-902d6b000000",
+              "604d5f58-4cb5-45b0-8006-903223000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604d5eb8-4cb5-45b0-8006-902d6b000000",
+              "604d5f58-4cb5-45b0-8006-903223000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "604d6186-4cb5-45b0-8006-903f94000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Należy spłacić dług"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["604d5e9c-4cb5-45b0-8006-902d03000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["604d5e9c-4cb5-45b0-8006-902d03000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604d5eb8-4cb5-45b0-8006-902d6b000000",
+              "604d5f58-4cb5-45b0-8006-903223000000",
+              "604d5de6-4cb5-45b0-8006-9029d8000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604d5eb8-4cb5-45b0-8006-902d6b000000",
+              "604d5f58-4cb5-45b0-8006-903223000000",
+              "604d5de6-4cb5-45b0-8006-9029d8000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "604d619d-4cb5-45b0-8006-9040d6000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Popieram progresywne polityki środowiskowe, jak np. w Kaliforni i Minneapolis"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604d5fad-4cb5-45b0-8006-9033cc000000",
+              "604d5eb8-4cb5-45b0-8006-902d6b000000",
+              "604d5de6-4cb5-45b0-8006-9029d8000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604d5fad-4cb5-45b0-8006-9033cc000000",
+              "604d5eb8-4cb5-45b0-8006-902d6b000000",
+              "604d5de6-4cb5-45b0-8006-9029d8000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604d5fc2-4cb5-45b0-8006-903504000000",
+              "604d5e9c-4cb5-45b0-8006-902d03000000",
+              "604d5f58-4cb5-45b0-8006-903223000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604d5fc2-4cb5-45b0-8006-903504000000",
+              "604d5e9c-4cb5-45b0-8006-902d03000000",
+              "604d5f58-4cb5-45b0-8006-903223000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "604d61c9-4cb5-45b0-8006-90417d000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Lobbying jest czymś złym, gdyż daje firmom nieuczciwą przewagę na rynku"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["604d5e9c-4cb5-45b0-8006-902d03000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["604d5e9c-4cb5-45b0-8006-902d03000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604d5eb8-4cb5-45b0-8006-902d6b000000",
+              "604d5de6-4cb5-45b0-8006-9029d8000000",
+              "604d5f58-4cb5-45b0-8006-903223000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604d5eb8-4cb5-45b0-8006-902d6b000000",
+              "604d5de6-4cb5-45b0-8006-9029d8000000",
+              "604d5f58-4cb5-45b0-8006-903223000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "604d61e7-4cb5-45b0-8006-90433f000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Do 2030 powinniśmy ograniczyć przemysłową emisję CO2 do zera"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604d5eb8-4cb5-45b0-8006-902d6b000000",
+              "604d5fad-4cb5-45b0-8006-9033cc000000",
+              "604d5de6-4cb5-45b0-8006-9029d8000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604d5eb8-4cb5-45b0-8006-902d6b000000",
+              "604d5fad-4cb5-45b0-8006-9033cc000000",
+              "604d5de6-4cb5-45b0-8006-9029d8000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604d5e9c-4cb5-45b0-8006-902d03000000",
+              "604d5fc2-4cb5-45b0-8006-903504000000",
+              "604d5f58-4cb5-45b0-8006-903223000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604d5e9c-4cb5-45b0-8006-902d03000000",
+              "604d5fc2-4cb5-45b0-8006-903504000000",
+              "604d5f58-4cb5-45b0-8006-903223000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "604d6211-4cb5-45b0-8006-9043c8000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Uważam siebie za demokratycznego socjalistę"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604d5eb8-4cb5-45b0-8006-902d6b000000",
+              "604d64e0-4cb5-45b0-8006-9056dc000000",
+              "604d5de6-4cb5-45b0-8006-9029d8000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604d5eb8-4cb5-45b0-8006-902d6b000000",
+              "604d64e0-4cb5-45b0-8006-9056dc000000",
+              "604d5de6-4cb5-45b0-8006-9029d8000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["604d5f58-4cb5-45b0-8006-903223000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["604d5f58-4cb5-45b0-8006-903223000000"]
+          }
+        ]
+      },
+      {
+        "id": "604d6221-4cb5-45b0-8006-904419000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Gender pay gap jest realnym problemem"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604d5eb8-4cb5-45b0-8006-902d6b000000",
+              "604d5de6-4cb5-45b0-8006-9029d8000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604d5eb8-4cb5-45b0-8006-902d6b000000",
+              "604d5de6-4cb5-45b0-8006-9029d8000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604d5e9c-4cb5-45b0-8006-902d03000000",
+              "604d5f58-4cb5-45b0-8006-903223000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604d5e9c-4cb5-45b0-8006-902d03000000",
+              "604d5f58-4cb5-45b0-8006-903223000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "604d623f-4cb5-45b0-8006-904511000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Popieram dużą część pomysłów partii libertariańskiej"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604d5e9c-4cb5-45b0-8006-902d03000000",
+              "604d5f1a-4cb5-45b0-8006-90304f000000",
+              "604d6500-4cb5-45b0-8006-905822000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604d5e9c-4cb5-45b0-8006-902d03000000",
+              "604d5f1a-4cb5-45b0-8006-90304f000000",
+              "604d6500-4cb5-45b0-8006-905822000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604d5f2c-4cb5-45b0-8006-9030ea000000",
+              "604d5eb8-4cb5-45b0-8006-902d6b000000",
+              "604d5de6-4cb5-45b0-8006-9029d8000000",
+              "604d5f58-4cb5-45b0-8006-903223000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604d5f2c-4cb5-45b0-8006-9030ea000000",
+              "604d5eb8-4cb5-45b0-8006-902d6b000000",
+              "604d5de6-4cb5-45b0-8006-9029d8000000",
+              "604d5f58-4cb5-45b0-8006-903223000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "604d6277-4cb5-45b0-8006-9045c6000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Rasizm jest wciąż obecny w USA"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604d5f1a-4cb5-45b0-8006-90304f000000",
+              "604d5de6-4cb5-45b0-8006-9029d8000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604d5f1a-4cb5-45b0-8006-90304f000000",
+              "604d5de6-4cb5-45b0-8006-9029d8000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604d5f2c-4cb5-45b0-8006-9030ea000000",
+              "604d5f58-4cb5-45b0-8006-903223000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604d5f2c-4cb5-45b0-8006-9030ea000000",
+              "604d5f58-4cb5-45b0-8006-903223000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "604d6293-4cb5-45b0-8006-9046a0000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Obie partie są skorumpowane"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["604d5e9c-4cb5-45b0-8006-902d03000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["604d5e9c-4cb5-45b0-8006-902d03000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604d5eb8-4cb5-45b0-8006-902d6b000000",
+              "604d5f58-4cb5-45b0-8006-903223000000",
+              "604d5de6-4cb5-45b0-8006-9029d8000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604d5eb8-4cb5-45b0-8006-902d6b000000",
+              "604d5f58-4cb5-45b0-8006-903223000000",
+              "604d5de6-4cb5-45b0-8006-9029d8000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "604d62a1-4cb5-45b0-8006-9046e1000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Odnawialne źródła energii nie są dostatecznie efektywne, by je zastosować"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604d5fc2-4cb5-45b0-8006-903504000000",
+              "604d5e9c-4cb5-45b0-8006-902d03000000",
+              "604d5f58-4cb5-45b0-8006-903223000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604d5fc2-4cb5-45b0-8006-903504000000",
+              "604d5e9c-4cb5-45b0-8006-902d03000000",
+              "604d5f58-4cb5-45b0-8006-903223000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604d5fad-4cb5-45b0-8006-9033cc000000",
+              "604d5eb8-4cb5-45b0-8006-902d6b000000",
+              "604d5de6-4cb5-45b0-8006-9029d8000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604d5fad-4cb5-45b0-8006-9033cc000000",
+              "604d5eb8-4cb5-45b0-8006-902d6b000000",
+              "604d5de6-4cb5-45b0-8006-9029d8000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "604d62bf-4cb5-45b0-8006-904857000000",
+        "categoryId": null,
+        "text": {
+          "pl": "\"Hate Speech\" to poważny problem"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604d5f1a-4cb5-45b0-8006-90304f000000",
+              "604d5de6-4cb5-45b0-8006-9029d8000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604d5f1a-4cb5-45b0-8006-90304f000000",
+              "604d5de6-4cb5-45b0-8006-9029d8000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604d5f2c-4cb5-45b0-8006-9030ea000000",
+              "604d5f58-4cb5-45b0-8006-903223000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604d5f2c-4cb5-45b0-8006-9030ea000000",
+              "604d5f58-4cb5-45b0-8006-903223000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "604d6301-4cb5-45b0-8006-904963000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Widać, że progresywne polityki w Kaliforni się nie sprawdzają, gdyż miliony ludzi wyjeżdża z tego stanu"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604d5fc2-4cb5-45b0-8006-903504000000",
+              "604d5f2c-4cb5-45b0-8006-9030ea000000",
+              "604d5e9c-4cb5-45b0-8006-902d03000000",
+              "604d5f58-4cb5-45b0-8006-903223000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604d5fc2-4cb5-45b0-8006-903504000000",
+              "604d5f2c-4cb5-45b0-8006-9030ea000000",
+              "604d5e9c-4cb5-45b0-8006-902d03000000",
+              "604d5f58-4cb5-45b0-8006-903223000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604d5fad-4cb5-45b0-8006-9033cc000000",
+              "604d5eb8-4cb5-45b0-8006-902d6b000000",
+              "604d5f1a-4cb5-45b0-8006-90304f000000",
+              "604d5de6-4cb5-45b0-8006-9029d8000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604d5fad-4cb5-45b0-8006-9033cc000000",
+              "604d5eb8-4cb5-45b0-8006-902d6b000000",
+              "604d5f1a-4cb5-45b0-8006-90304f000000",
+              "604d5de6-4cb5-45b0-8006-9029d8000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "604d6345-4cb5-45b0-8006-904ae3000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Prezydenturę Donalda Trumpa oceniam bardzo negatywnie"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["604d5de6-4cb5-45b0-8006-9029d8000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["604d5de6-4cb5-45b0-8006-9029d8000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604d5f2c-4cb5-45b0-8006-9030ea000000",
+              "604d5f58-4cb5-45b0-8006-903223000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604d5f2c-4cb5-45b0-8006-9030ea000000",
+              "604d5f58-4cb5-45b0-8006-903223000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "604d636d-4cb5-45b0-8006-904ccb000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Prezydenturę Baracka Obamy oceniam bardzo negatywnie"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604d5e9c-4cb5-45b0-8006-902d03000000",
+              "604d5f2c-4cb5-45b0-8006-9030ea000000",
+              "604d5f58-4cb5-45b0-8006-903223000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604d5e9c-4cb5-45b0-8006-902d03000000",
+              "604d5f2c-4cb5-45b0-8006-9030ea000000",
+              "604d5f58-4cb5-45b0-8006-903223000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604d5eb8-4cb5-45b0-8006-902d6b000000",
+              "604d5f1a-4cb5-45b0-8006-90304f000000",
+              "604d5de6-4cb5-45b0-8006-9029d8000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604d5eb8-4cb5-45b0-8006-902d6b000000",
+              "604d5f1a-4cb5-45b0-8006-90304f000000",
+              "604d5de6-4cb5-45b0-8006-9029d8000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "604d63a4-4cb5-45b0-8006-904de5000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Prezydenturę republikańskich prezydentów oceniam średnio lepiej od prezydentur demokratów"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["604d5f58-4cb5-45b0-8006-903223000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["604d5f58-4cb5-45b0-8006-903223000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["604d5de6-4cb5-45b0-8006-9029d8000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["604d5de6-4cb5-45b0-8006-9029d8000000"]
+          }
+        ]
+      },
+      {
+        "id": "604d656b-4cb5-45b0-8006-905b89000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Popieram kandydaturę Jo Jorgensen"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604d5e9c-4cb5-45b0-8006-902d03000000",
+              "604d5f1a-4cb5-45b0-8006-90304f000000",
+              "604d6500-4cb5-45b0-8006-905822000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604d5e9c-4cb5-45b0-8006-902d03000000",
+              "604d5f1a-4cb5-45b0-8006-90304f000000",
+              "604d6500-4cb5-45b0-8006-905822000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604d5eb8-4cb5-45b0-8006-902d6b000000",
+              "604d5de6-4cb5-45b0-8006-9029d8000000",
+              "604d5f58-4cb5-45b0-8006-903223000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604d5eb8-4cb5-45b0-8006-902d6b000000",
+              "604d5de6-4cb5-45b0-8006-9029d8000000",
+              "604d5f58-4cb5-45b0-8006-903223000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "604d6582-4cb5-45b0-8006-905bf4000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Popieram kandydaturę Berniego Sandersa"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604d5eb8-4cb5-45b0-8006-902d6b000000",
+              "604d5f1a-4cb5-45b0-8006-90304f000000",
+              "604d64e0-4cb5-45b0-8006-9056dc000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604d5eb8-4cb5-45b0-8006-902d6b000000",
+              "604d5f1a-4cb5-45b0-8006-90304f000000",
+              "604d64e0-4cb5-45b0-8006-9056dc000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": ["604d5f58-4cb5-45b0-8006-903223000000"]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": ["604d5f58-4cb5-45b0-8006-903223000000"]
+          }
+        ]
+      },
+      {
+        "id": "604d66af-4cb5-45b0-8006-906365000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Gdybym mieszkał w Swing State, zagłosowałbym na demokratów"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604d5f1a-4cb5-45b0-8006-90304f000000",
+              "604d5eb8-4cb5-45b0-8006-902d6b000000",
+              "604d5de6-4cb5-45b0-8006-9029d8000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604d5f1a-4cb5-45b0-8006-90304f000000",
+              "604d5eb8-4cb5-45b0-8006-902d6b000000",
+              "604d5de6-4cb5-45b0-8006-9029d8000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604d5f2c-4cb5-45b0-8006-9030ea000000",
+              "604d5e9c-4cb5-45b0-8006-902d03000000",
+              "604d5f58-4cb5-45b0-8006-903223000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604d5f2c-4cb5-45b0-8006-9030ea000000",
+              "604d5e9c-4cb5-45b0-8006-902d03000000",
+              "604d5f58-4cb5-45b0-8006-903223000000"
+            ]
+          }
+        ]
+      }
+    ],
+    "supportedLanguages": ["pl"],
+    "defaultLanguage": "pl"
+  },
+  "axes": [
+    {
+      "id": "6127da62-dbf2-4490-8006-703603000000",
+      "name": "Leseferyzm-Interwencjonizm",
+      "description": "Leseferyzm-Interwencjonizm",
+      "type": "axis",
+      "positiveOrientations": ["604d5eb8-4cb5-45b0-8006-902d6b000000"],
+      "negativeOrientations": ["604d5e9c-4cb5-45b0-8006-902d03000000"]
+    },
+    {
+      "id": "6127da62-dbf2-4490-8006-703604000000",
+      "name": "Progresywizm-Tradycjonalizm",
+      "description": "Progresywizm-Tradycjonalizm",
+      "type": "axis",
+      "positiveOrientations": ["604d5f2c-4cb5-45b0-8006-9030ea000000"],
+      "negativeOrientations": ["604d5f1a-4cb5-45b0-8006-90304f000000"]
+    },
+    {
+      "id": "6127da62-dbf2-4490-8006-703605000000",
+      "name": "Ekologia-Industrializm",
+      "description": "Ekologia-Industrializm",
+      "type": "axis",
+      "positiveOrientations": ["604d5fc2-4cb5-45b0-8006-903504000000"],
+      "negativeOrientations": ["604d5fad-4cb5-45b0-8006-9033cc000000"]
+    }
+  ],
+  "resultSections": [
+    {
+      "type": "header",
+      "position": 0,
+      "orientationIds": [
+        "604d5de6-4cb5-45b0-8006-9029d8000000",
+        "604d5f58-4cb5-45b0-8006-903223000000"
+      ],
+      "axisIds": []
+    },
+    {
+      "type": "horizontal_bar",
+      "position": 1,
+      "column": "start",
+      "orientationIds": [
+        "604d5de6-4cb5-45b0-8006-9029d8000000",
+        "604d5f58-4cb5-45b0-8006-903223000000"
+      ],
+      "axisIds": [],
+      "copies": [
+        {
+          "key": "title",
+          "value": {
+            "pl": "Partie",
+            "en": "Parties"
+          }
+        }
+      ]
+    },
+    {
+      "type": "archetype",
+      "position": 2,
+      "column": "start",
+      "orientationIds": [
+        "604d64e0-4cb5-45b0-8006-9056dc000000",
+        "604d6500-4cb5-45b0-8006-905822000000",
+        "604d6558-4cb5-45b0-8006-905b5a000000"
+      ],
+      "axisIds": [],
+      "config": [
+        {
+          "key": "lowMatch",
+          "value": "named"
+        }
+      ],
+      "copies": [
+        {
+          "key": "title",
+          "value": {
+            "pl": "Dominujący profil",
+            "en": "Top profile"
+          }
+        }
+      ]
+    },
+    {
+      "type": "multi_axis",
+      "position": 3,
+      "column": "end",
+      "orientationIds": [],
+      "axisIds": [
+        "6127da62-dbf2-4490-8006-703603000000",
+        "6127da62-dbf2-4490-8006-703604000000",
+        "6127da62-dbf2-4490-8006-703605000000"
+      ],
+      "copies": [
+        {
+          "key": "title",
+          "value": {
+            "pl": "Osie poglądów",
+            "en": "Axes"
+          }
+        },
+        {
+          "key": "description",
+          "value": {
+            "pl": "Każda oś zestawia przeciwstawne podejścia w wybranym obszarze na podstawie Twoich odpowiedzi.",
+            "en": "Each axis compares opposing approaches in a given area based on your answers."
+          }
+        }
+      ]
+    }
+  ]
+}

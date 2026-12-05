@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { OWN_RECORD_IDS } from "@/constants/result-modules.fixtures";
 import { PARTIAL_MATCH_FROM } from "@/constants/results";
+import { OWN_RECORD_IDS } from "@/services/api/temporary-quiz-data/result-modules.fixtures";
+import { readResultModules } from "@/services/api/utils/result-module/readResultModules";
 import type {
   QuizResult,
   ResolvedModule,
@@ -52,6 +53,34 @@ const resolveRecord = (
 const withScores = (scores: QuizResult["scores"]): QuizResult => ({
   ...moduleQuizResult,
   scores: { ...moduleQuizResult.scores, ...scores },
+});
+
+// A record of the quiz as the API sends it from the result sections: its
+// settings and its texts as lists of pairs, the texts in one language.
+const toSectionReply = (
+  { config, copies, ...record }: ResultModule,
+  withCopies = true,
+) => ({
+  ...record,
+  config: Object.entries(config).map(([key, value]) => ({ key, value })),
+  copies: withCopies
+    ? Object.entries(copies).map(([key, value]) => ({ key, value }))
+    : [],
+});
+
+// The quiz with the records it is given as the API would send them, read the
+// way the app reads the result sections.
+const readFromSections = (withCopies: boolean): Survey => ({
+  ...moduleQuiz,
+  resultModules: readResultModules(
+    moduleQuiz.resultModules.map((record) =>
+      toSectionReply(record, withCopies),
+    ),
+    {
+      orientationIds: new Set(moduleQuiz.orientations.map(({ id }) => id)),
+      axisIds: new Set(moduleQuiz.axes.map(({ id }) => id)),
+    },
+  ),
 });
 
 const findModule = (id: string): ResolvedModule | undefined =>
@@ -261,7 +290,7 @@ describe("resolveResult()", () => {
       expect(
         resolveRecord("horizontal_bar", {
           orientationIds: ["liberal"],
-          values: { groupBy: "category" },
+          config: { groupBy: "category" },
         }),
       ).toMatchObject({
         categories: [
@@ -367,7 +396,7 @@ describe("resolveResult()", () => {
           header(["liberal", "socialist"]),
           createResultModule("parties", "horizontal_bar", {
             orientationIds: ["party-left", "party-green"],
-            values: { selection: "linked_to_leader" },
+            config: { selection: "linked_to_leader" },
           }),
         ],
         withScores({
@@ -401,7 +430,7 @@ describe("resolveResult()", () => {
       expect(
         resolveWith([
           createResultModule("header", "header", {
-            values: { "label.link": "Strona partii" },
+            copies: { "label.link": "Strona partii" },
           }),
         ]).header?.linkLabel,
       ).toBe("Strona partii");
@@ -420,7 +449,7 @@ describe("resolveResult()", () => {
       expect(
         resolveRecord("horizontal_bar", {
           orientationIds,
-          values: { selection: "all" },
+          config: { selection: "all" },
         }),
       ).toMatchObject({
         entries: [
@@ -435,7 +464,7 @@ describe("resolveResult()", () => {
       expect(
         resolveRecord("horizontal_bar", {
           orientationIds,
-          values: { selection: "linked_to_leader" },
+          config: { selection: "linked_to_leader" },
         }),
       ).toMatchObject({
         entries: [
@@ -450,14 +479,14 @@ describe("resolveResult()", () => {
         resolveWith([
           createResultModule("parties", "horizontal_bar", {
             orientationIds,
-            values: { selection: "linked_to_leader" },
+            config: { selection: "linked_to_leader" },
           }),
         ]).modules,
       ).toEqual([]);
       expect(
         resolveRecord(
           "horizontal_bar",
-          { orientationIds, values: { selection: "linked_to_leader" } },
+          { orientationIds, config: { selection: "linked_to_leader" } },
           NO_RESULT,
         ),
       ).toBeUndefined();
@@ -468,7 +497,7 @@ describe("resolveResult()", () => {
     it("groups a multi axis record by the categories of the quiz that are not hidden, in the quiz's order", () => {
       const resolved = resolveRecord("multi_axis", {
         axisIds: ["society-axis", "mixed", "economy-axis"],
-        values: { groupBy: "category" },
+        config: { groupBy: "category" },
       });
 
       expect(resolved).toMatchObject({
@@ -485,7 +514,7 @@ describe("resolveResult()", () => {
     it("puts an axis whose category matches no category of the quiz in a last group with no name", () => {
       const resolved = resolveRecord("multi_axis", {
         axisIds: ["loose", "economy-axis"],
-        values: { groupBy: "category" },
+        config: { groupBy: "category" },
       });
 
       expect(resolved).toMatchObject({
@@ -500,7 +529,7 @@ describe("resolveResult()", () => {
     it("puts every axis of a multi axis record in one group with no name, with none", () => {
       const resolved = resolveRecord("multi_axis", {
         axisIds: ["society-axis", "loose", "economy-axis"],
-        values: { groupBy: "none" },
+        config: { groupBy: "none" },
       });
 
       expect(resolved).toMatchObject({
@@ -521,7 +550,7 @@ describe("resolveResult()", () => {
       expect(
         resolveRecord("horizontal_bar", {
           orientationIds: ["liberal", "socialist"],
-          values: { groupBy: "category" },
+          config: { groupBy: "category" },
         }),
       ).toMatchObject({
         categories: [
@@ -548,7 +577,7 @@ describe("resolveResult()", () => {
     it("keeps a category in which none of the record's orientations has a value, with its entries and no values", () => {
       const resolved = resolveRecord("horizontal_bar", {
         orientationIds: ["party-left", "party-green"],
-        values: { selection: "linked_to_leader", groupBy: "category" },
+        config: { selection: "linked_to_leader", groupBy: "category" },
       });
 
       expect(resolved).toMatchObject({
@@ -582,7 +611,7 @@ describe("resolveResult()", () => {
     it("gives a horizontal bar record entries with their values, with none", () => {
       const resolved = resolveRecord("horizontal_bar", {
         orientationIds: ["liberal", "party-left"],
-        values: { groupBy: "none" },
+        config: { groupBy: "none" },
       });
 
       expect(resolved).toMatchObject({
@@ -614,7 +643,7 @@ describe("resolveResult()", () => {
       expect(
         resolveRecord("horizontal_bar", {
           orientationIds: ["party-right"],
-          values: { selection: "linked_to_leader" },
+          config: { selection: "linked_to_leader" },
         }),
       ).toBeUndefined();
     });
@@ -623,8 +652,10 @@ describe("resolveResult()", () => {
       expect(
         resolveRecord("horizontal_bar", {
           orientationIds: ["party-right"],
-          values: {
+          config: {
             selection: "linked_to_leader",
+          },
+          copies: {
             "label.empty": "Brak najbliższej partii",
           },
         }),
@@ -641,7 +672,7 @@ describe("resolveResult()", () => {
       expect(
         resolveRecord(
           "horizontal_bar",
-          { orientationIds: ["liberal"], values: { groupBy: "category" } },
+          { orientationIds: ["liberal"], config: { groupBy: "category" } },
           moduleQuizResult,
           { ...moduleQuiz, categories: [control] },
         ),
@@ -663,7 +694,7 @@ describe("resolveResult()", () => {
       expect(
         resolveRecord("multi_axis", {
           axisIds: ["one-sided"],
-          values: { groupBy: "category" },
+          config: { groupBy: "category" },
         }),
       ).toBeUndefined();
     });
@@ -678,7 +709,7 @@ describe("resolveResult()", () => {
           "multi_axis",
           {
             axisIds: ["lone", "one-sided", "economy-axis"],
-            values: { groupBy: "category" },
+            config: { groupBy: "category" },
           },
           moduleQuizResult,
           { ...moduleQuiz, axes: [...moduleQuiz.axes, society] },
@@ -978,6 +1009,61 @@ describe("resolveResult()", () => {
       expect(resolved.modules.at(-1)).toMatchObject({
         entries: [],
         emptyLabel: "Brak najbliższej partii",
+      });
+    });
+  });
+
+  describe("given the records of the quiz as the API sends them from the result sections", () => {
+    it("resolves them exactly as the records the app holds", () => {
+      expect(resolveResult(readFromSections(true), moduleQuizResult)).toEqual(
+        resolveResult(moduleQuiz, moduleQuizResult),
+      );
+    });
+
+    describe("when the sections send no texts, as for a language none of them is written in", () => {
+      const withTexts = resolveResult(moduleQuiz, moduleQuizResult);
+      const withoutTexts = resolveResult(
+        readFromSections(false),
+        moduleQuizResult,
+      );
+
+      it("still draws every module, in the same order", () => {
+        expect(withoutTexts.modules.map(({ id, type }) => [id, type])).toEqual(
+          withTexts.modules.map(({ id, type }) => [id, type]),
+        );
+      });
+
+      it("gives no module a title or a description, so that each says what it says by itself", () => {
+        for (const module of withoutTexts.modules) {
+          expect(module.title).toBeUndefined();
+          expect(module.description).toBeUndefined();
+        }
+      });
+
+      it("keeps the settings of every module", () => {
+        expect(
+          withoutTexts.modules.map((module) => ({
+            ...module,
+            title: undefined,
+            description: undefined,
+            ...(module.type === "nolan_chart" ? { labels: {} } : {}),
+          })),
+        ).toEqual(
+          withTexts.modules.map((module) => ({
+            ...module,
+            title: undefined,
+            description: undefined,
+            ...(module.type === "nolan_chart" ? { labels: {} } : {}),
+          })),
+        );
+      });
+
+      it("leaves the header without a link label or a name for the comparison: the app uses its own", () => {
+        expect(withoutTexts.header).toMatchObject({
+          orientation: withTexts.header?.orientation,
+        });
+        expect(withoutTexts.header?.linkLabel).toBeUndefined();
+        expect(withoutTexts.header?.compareLabel).toBeUndefined();
       });
     });
   });

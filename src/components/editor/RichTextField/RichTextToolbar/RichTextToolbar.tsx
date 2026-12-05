@@ -3,6 +3,7 @@ import { useState } from "react";
 
 import alignLeftIcon from "@/assets/icons/align-left.svg";
 import linkIcon from "@/assets/icons/link.svg";
+import { AnimatedHeight } from "@/components/shared/AnimatedHeight/AnimatedHeight";
 import { ICON_MASK_CLASS_NAME } from "@/constants/icon";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 
@@ -12,7 +13,8 @@ import { getToolbarButtonClassName } from "./utils/getToolbarButtonClassName";
 import { useToolbarState } from "./utils/useToolbarState";
 
 // The four formats over the text, each pressed while the selection has it.
-// The link opens a small form under the bar for its address.
+// The link opens a small form under the bar for its address; the field
+// grows to it and the form fades in.
 export const RichTextToolbar = ({ editor }: RichTextToolbarProps) => {
   const { t } = useLingui();
   const state = useToolbarState(editor);
@@ -71,28 +73,30 @@ export const RichTextToolbar = ({ editor }: RichTextToolbarProps) => {
           />
         </button>
       </div>
-      {isLinkOpen && (
-        <RichTextLinkForm
-          // Another link selected while the form is open starts it afresh
-          // with that link's address.
-          key={state.href}
-          href={state.href}
-          onSave={(href) => {
-            editor
-              .chain()
-              .focus()
-              .extendMarkRange("link")
-              .setLink({ href })
-              .run();
-            setIsLinkOpen(false);
-          }}
-          onRemove={() => {
-            editor.chain().focus().extendMarkRange("link").unsetLink().run();
-            setIsLinkOpen(false);
-          }}
-          onCancel={() => setIsLinkOpen(false)}
-        />
-      )}
+      <AnimatedHeight>
+        {isLinkOpen && (
+          <RichTextLinkForm
+            // Another link selected while the form is open starts it afresh
+            // with that link's address.
+            key={state.href}
+            href={state.href}
+            onSave={(href) => {
+              editor
+                .chain()
+                .focus()
+                .extendMarkRange("link")
+                .setLink({ href })
+                .run();
+              setIsLinkOpen(false);
+            }}
+            onRemove={() => {
+              editor.chain().focus().extendMarkRange("link").unsetLink().run();
+              setIsLinkOpen(false);
+            }}
+            onCancel={() => setIsLinkOpen(false)}
+          />
+        )}
+      </AnimatedHeight>
     </>
   );
 };

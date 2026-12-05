@@ -19,6 +19,7 @@ import { ConsentProvider } from "./components/consent/ConsentProvider/ConsentPro
 import { AuthDialogProvider } from "./components/shared/AuthDialogProvider/AuthDialogProvider";
 import { AuthSessionProvider } from "./components/shared/AuthSessionProvider/AuthSessionProvider";
 import { Footer } from "./components/shared/Footer/Footer";
+import { GlossaryProvider } from "./components/shared/GlossaryProvider/GlossaryProvider";
 import { Header } from "./components/shared/Header/Header";
 import { DEFAULT_LANGUAGE } from "./constants/common";
 import { SHARE_IMAGE, SITE_NAME } from "./constants/document";
@@ -99,13 +100,15 @@ export default function App() {
         <AnalyticsLoader />
         <AuthSessionProvider>
           <AuthDialogProvider>
-            <div className="flex min-h-dvh flex-col">
-              <Header routeId={routeId} />
-              <main className="flex-1 has-[>[data-fills-main]]:flex has-[>[data-fills-main]]:flex-col">
-                <Outlet />
-              </main>
-              <Footer />
-            </div>
+            <GlossaryProvider>
+              <div className="flex min-h-dvh flex-col">
+                <Header routeId={routeId} />
+                <main className="flex-1 has-[>[data-fills-main]]:flex has-[>[data-fills-main]]:flex-col">
+                  <Outlet />
+                </main>
+                <Footer />
+              </div>
+            </GlossaryProvider>
             <ConsentDialog />
           </AuthDialogProvider>
         </AuthSessionProvider>

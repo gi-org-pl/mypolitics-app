@@ -8,6 +8,10 @@ interface ImportMetaEnv {
   readonly VITE_ANSWER_COUNTS_URL?: string;
   // The Google Tag Manager container, `GTM-...`. Unset = no analytics.
   readonly VITE_GTM_ID?: string;
+  // "true" = the quizzes of the old site that are not in the API yet are
+  // answered by a mock in the browser (local development and the dev site).
+  // Anything else = no mock: every request goes to the API.
+  readonly VITE_QUIZ_MOCKS?: string;
 }
 
 interface ImportMeta {
