@@ -229,17 +229,33 @@ describe("<SurveyQuestionnaireAnswers />", () => {
           .getAllByRole("button")
           .map((answer) => answer.getAttribute("aria-keyshortcuts")),
       ).toEqual(["1", "2", "3", "4"]);
-      expect(getSkipButton()).not.toHaveAttribute("aria-keyshortcuts");
+      expect(getSkipButton()).toHaveAttribute(
+        "aria-keyshortcuts",
+        "ArrowRight",
+      );
+    });
+  });
+
+  describe("when the right arrow is pressed", () => {
+    it("skips the question", () => {
+      const { onSkip } = renderAnswers();
+
+      fireEvent.keyDown(window, { key: "ArrowRight", code: "ArrowRight" });
+
+      expect(onSkip).toHaveBeenCalledTimes(1);
     });
   });
 
   describe("while Ctrl is held", () => {
-    it("shows the numbers of the answers", () => {
+    it("shows the numbers of the answers and the key of the skip button", () => {
       renderAnswers();
 
       fireEvent.keyDown(window, { key: "Control", code: "ControlLeft" });
 
-      expect(screen.getAllByTestId("survey-answer-shortcut")).toHaveLength(4);
+      expect(screen.getAllByTestId("survey-answer-shortcut")).toHaveLength(5);
+      expect(
+        within(getSkipButton()).getByTestId("survey-answer-shortcut"),
+      ).toBeInTheDocument();
     });
   });
 });
