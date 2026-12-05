@@ -17,15 +17,15 @@ describe("<FooterLeft />", () => {
       );
     });
 
-    it("renders both logos at the height of the footer text line", () => {
+    it("renders both logos at the same height, the GI brand book minimum", () => {
       renderWithI18n(<FooterLeft />);
 
       expect(screen.getByRole("img", { name: "myPolitics" })).toHaveClass(
-        "h-4",
+        "h-5",
       );
       expect(
         screen.getByRole("img", { name: "Generacja Innowacja" }),
-      ).toHaveClass("h-4");
+      ).toHaveClass("h-5");
     });
 
     it("renders the Generacja Innowacja logo as a link named after it", () => {
