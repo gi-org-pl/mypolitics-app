@@ -267,6 +267,7 @@ msgid "Algorytm jest jawny"
 msgstr "Algorytm jest jawny"
 
 #: src/components/account/AccountSetupForm/AccountSetupForm.tsx:132
+#: src/components/editor/ConfirmDeleteModal/ConfirmDeleteModal.tsx:40
 msgid "Anuluj"
 msgstr "Anuluj"
 
@@ -1444,6 +1445,14 @@ msgstr "Ukryj osie"
 #: src/components/survey/SurveyCheckpointPositionPuzzle/utils/usePositionPuzzleDescription.ts:21
 msgid "Ukryta postać jest blisko Ciebie"
 msgstr "Ukryta postać jest blisko Ciebie"
+
+#: src/components/editor/ConfirmDeleteModal/ConfirmDeleteModal.tsx:43
+msgid "Usuń"
+msgstr "Usuń"
+
+#: src/components/editor/ConfirmDeleteModal/ConfirmDeleteModal.tsx:51
+msgid "Usunie się też z:"
+msgstr "Usunie się też z:"
 
 #: src/constants/checkpoint.ts:267
 msgctxt "checkpoint-nolan-path-partial"
