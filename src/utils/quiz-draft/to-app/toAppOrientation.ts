@@ -4,6 +4,7 @@ import type { QuizOrientation } from "@/types/orientation";
 import type { OrientationDraft } from "@/types/quiz-draft";
 import { readAvatarConfig } from "@/utils/avatar/config/readAvatarConfig";
 import { suggestAvatarSymbols } from "@/utils/avatar/symbols/suggestAvatarSymbols";
+import { toOrientationColor } from "@/utils/orientation/toOrientationColor";
 
 import { readSetting } from "./readSetting";
 import { readText } from "./readText";
@@ -31,7 +32,10 @@ export const toAppOrientation = (
     nameForms: toForms(text("name.m"), text("name.f")),
     imageUrl: setting("image"),
     imageUrlForms: toForms(setting("image.m"), setting("image.f")),
-    color: setting("color"),
+    color: toOrientationColor(
+      setting("color") ??
+        readSetting<number>(orientation.config, "color", "number"),
+    ),
     description: text("description"),
     fullDescription: text("fullDescription"),
     slogan: text("slogan"),
