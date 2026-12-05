@@ -1301,8 +1301,8 @@ msgstr "Pasek dzieli się między dwa bieguny osi: im bliżej Ci do jednego, tym
 msgid "Pasek wypełnia się do Twojego wyniku na osi."
 msgstr "Pasek wypełnia się do Twojego wyniku na osi."
 
-#: src/components/editor/SymbolPicker/SymbolPicker.tsx:40
-#: src/components/editor/SymbolPicker/SymbolPicker.tsx:44
+#: src/components/editor/SymbolPicker/SymbolSuggestions/SymbolSuggestions.tsx:22
+#: src/components/editor/SymbolPicker/SymbolSuggestions/SymbolSuggestions.tsx:26
 msgid "Pasujące do nazwy „{name}”"
 msgstr "Pasujące do nazwy „{name}”"
 
@@ -1805,7 +1805,7 @@ msgstr "Style"
 msgid "Sylwetka"
 msgstr "Sylwetka"
 
-#: src/components/editor/SymbolPicker/SymbolPicker.tsx:55
+#: src/components/editor/SymbolPicker/SymbolResults/SymbolResults.tsx:27
 msgid "Symbole"
 msgstr "Symbole"
 
@@ -2332,7 +2332,7 @@ msgstr "Za"
 msgid "Zacznij od nowa"
 msgstr "Zacznij od nowa"
 
-#: src/components/editor/SymbolPicker/SymbolPicker.tsx:65
+#: src/components/editor/SymbolPicker/SymbolResults/SymbolResults.tsx:21
 msgid "Żaden symbol nie pasuje do „{searched}”."
 msgstr "Żaden symbol nie pasuje do „{searched}”."
 
