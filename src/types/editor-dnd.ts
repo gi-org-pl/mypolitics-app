@@ -2,7 +2,7 @@
 // a list being put in order. `label` is how a screen reader names it.
 export type EditorDragData =
   | { kind: "orientation"; orientationId: string; label: string }
-  | { kind: "item"; listId: string; label: string };
+  | { kind: "item"; listId: string; itemId: string; label: string };
 
 // Where an orientation can be dropped: a slot - an answer, an axis end, a
 // module. `targetId` is the caller's own name for it.

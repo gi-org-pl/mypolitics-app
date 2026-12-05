@@ -14,7 +14,7 @@ const slot = entry("slot-1", {
   label: "Zgadzam się",
 });
 const item = (id: string, listId = "questions") =>
-  entry(id, { kind: "item", listId, label: id });
+  entry(`${listId}:${id}`, { kind: "item", listId, itemId: id, label: id });
 
 describe("toDropAction()", () => {
   describe("given an orientation dropped on a slot", () => {
@@ -39,7 +39,7 @@ describe("toDropAction()", () => {
   });
 
   describe("given a drop that means nothing", () => {
-    it("asks for nothing", () => {
+    it("asks for nothing - also for the same item id in another list", () => {
       expect(toDropAction({ active: pill, over: null })).toBeNull();
       expect(toDropAction({ active: entry("x"), over: slot })).toBeNull();
       expect(toDropAction({ active: pill, over: entry("y") })).toBeNull();

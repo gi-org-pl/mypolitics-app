@@ -4,6 +4,7 @@ import {
 } from "@dnd-kit/sortable";
 
 import { moveItem } from "@/utils/array/moveItem";
+import { toSortableId } from "@/utils/editor-dnd/toSortableId";
 
 import type { EditorSortableListProps } from "./EditorSortableList.types";
 import { SortableItem } from "./SortableItem/SortableItem";
@@ -21,7 +22,7 @@ export const EditorSortableList = ({
 }: EditorSortableListProps) => (
   <SortableContext
     id={listId}
-    items={[...ids]}
+    items={ids.map((id) => toSortableId(listId, id))}
     strategy={verticalListSortingStrategy}
   >
     {ids.map((id, index) => (

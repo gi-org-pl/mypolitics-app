@@ -37,13 +37,13 @@ export const toDropAction = ({
     source.kind === "item" &&
     target.kind === "item" &&
     source.listId === target.listId &&
-    active.id !== over.id
+    source.itemId !== target.itemId
   ) {
     return {
       type: "reorder",
       listId: source.listId,
-      activeId: String(active.id),
-      overId: String(over.id),
+      activeId: source.itemId,
+      overId: target.itemId,
     };
   }
 

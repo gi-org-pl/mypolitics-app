@@ -2,6 +2,8 @@ import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { useLingui } from "@lingui/react/macro";
 
+import { toSortableId } from "@/utils/editor-dnd/toSortableId";
+
 import type { SortableItemProps } from "./SortableItem.types";
 
 // One item of a sortable list: where it is while the list makes room, and
@@ -22,8 +24,8 @@ export const SortableItem = ({
     transition,
     isDragging,
   } = useSortable({
-    id,
-    data: { kind: "item", listId, label },
+    id: toSortableId(listId, id),
+    data: { kind: "item", listId, itemId: id, label },
   });
 
   return children({

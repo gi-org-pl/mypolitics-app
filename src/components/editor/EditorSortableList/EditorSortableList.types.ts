@@ -12,7 +12,7 @@ export interface SortableItemControls {
 }
 
 export interface EditorSortableListProps {
-  listId: string; // "questions", "answers:q1", "axes", "modules"
+  listId: string; // "questions", "answers:q1", "axes", "modules"; item ids need only be unique in their list
   ids: readonly string[];
   getLabel: (id: string) => string; // how a screen reader names an item
   onReorder: (ids: string[]) => void;
