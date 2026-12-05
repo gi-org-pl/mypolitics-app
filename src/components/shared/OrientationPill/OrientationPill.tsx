@@ -39,6 +39,7 @@ export const OrientationPill = ({
       )}
       <OrientationAvatar
         imageUrl={orientation.imageUrl}
+        avatar={orientation.avatar}
         color={orientation.color}
         size="pill"
       />

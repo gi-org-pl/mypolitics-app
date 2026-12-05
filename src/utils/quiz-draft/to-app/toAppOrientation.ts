@@ -1,12 +1,16 @@
+import { AVATAR_DEFAULT_SYMBOL } from "@/constants/avatar/avatarSymbols";
 import { APP_ORIENTATION_TYPES } from "@/constants/quiz-draft";
 import type { QuizOrientation } from "@/types/orientation";
 import type { OrientationDraft } from "@/types/quiz-draft";
+import { readAvatarConfig } from "@/utils/avatar/config/readAvatarConfig";
 
 import { readSetting } from "./readSetting";
 import { readText } from "./readText";
 import { toForms } from "./toForms";
 
-// An orientation of the draft as the app's orientation, in one language.
+// An orientation of the draft as the app's orientation, in one language. An
+// orientation with any avatar key is drawn with its avatar, read with a
+// fallback per key.
 export const toAppOrientation = (
   orientation: OrientationDraft,
   lang: string,
@@ -35,5 +39,8 @@ export const toAppOrientation = (
     isHidden: flag("hidden") ?? false,
     explanation: text("explanation"),
     linkedOrientationIds: orientation.linkedOrientationIds,
+    avatar: orientation.config.some(({ key }) => key.startsWith("avatar."))
+      ? readAvatarConfig(orientation.config, AVATAR_DEFAULT_SYMBOL)
+      : undefined,
   };
 };

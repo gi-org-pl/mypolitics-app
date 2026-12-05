@@ -27,6 +27,7 @@ export const SingleAxisChart = ({
             name={name}
             imageUrl={orientation.imageUrl}
             color={orientation.color}
+            avatar={orientation.avatar}
             look={isAxisEmphasised(entry, marker) ? "emphasised" : "quiet"}
           />
         ) : undefined

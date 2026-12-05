@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 
+import { AvatarRenderer } from "@/components/shared/AvatarRenderer/AvatarRenderer";
 import { IMAGE_FIT_CLASS_NAMES } from "@/constants/image";
 import { getSafeColor } from "@/utils/color/getSafeColor";
 import { isLightColor } from "@/utils/color/isLightColor";
@@ -15,6 +16,7 @@ export const OrientationChip = ({
   name,
   imageUrl,
   color,
+  avatar,
   look = "emphasised",
   secondName,
   shortName,
@@ -24,7 +26,9 @@ export const OrientationChip = ({
   const displayImageUrl =
     look === "neutral" || hasFailed ? undefined : imageUrl;
 
-  if (!displayName && !displayImageUrl) return null;
+  const displayAvatar = look === "neutral" ? undefined : avatar;
+
+  if (!displayName && !displayImageUrl && !displayAvatar) return null;
 
   const safeColor = look === "emphasised" ? getSafeColor(color) : undefined;
   const isLight = isLightColor(safeColor);
@@ -39,7 +43,15 @@ export const OrientationChip = ({
         safeColor ? ({ "--chip-color": safeColor } as CSSProperties) : undefined
       }
     >
-      {displayImageUrl && (
+      {displayAvatar && (
+        <span
+          data-testid="orientation-chip-avatar"
+          className={`-mx-2 flex shrink-0 ${look === "quiet" ? "opacity-40 grayscale" : ""}`}
+        >
+          <AvatarRenderer config={displayAvatar} color={color} size={28} />
+        </span>
+      )}
+      {!displayAvatar && displayImageUrl && (
         <img
           data-testid="orientation-chip-image"
           onError={markFailed}

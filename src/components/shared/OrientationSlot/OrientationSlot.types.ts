@@ -2,7 +2,7 @@ import type { Orientation } from "@/types/orientation";
 
 export type SlotOrientation = Pick<
   Orientation,
-  "id" | "name" | "imageUrl" | "color"
+  "id" | "name" | "imageUrl" | "color" | "avatar"
 >;
 
 export interface OrientationSlotProps {
