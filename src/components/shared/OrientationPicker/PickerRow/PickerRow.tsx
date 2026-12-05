@@ -5,7 +5,8 @@ import type { PickerRowProps } from "./PickerRow.types";
 
 // One orientation of the picker: its avatar, its name, and a checkbox - or
 // a radio on a regular axis end. The whole row is the control; pressing the
-// checked radio picks it again.
+// checked radio picks it again. Its background fades in and out with the
+// tick, in the 300 ms of the app's other selections.
 export const PickerRow = ({
   orientation,
   type,
@@ -13,7 +14,7 @@ export const PickerRow = ({
   onChange,
 }: PickerRowProps) => (
   <label
-    className={`flex min-h-12 cursor-pointer items-center gap-3 rounded-2xl px-2 py-1.5 hover:bg-gi-ash ${isChecked ? "bg-gi-ash" : ""}`}
+    className={`flex min-h-12 cursor-pointer items-center gap-3 rounded-2xl px-2 py-1.5 transition-colors duration-300 ease-in-out hover:bg-gi-ash motion-reduce:transition-none ${isChecked ? "bg-gi-ash" : ""}`}
   >
     <OrientationAvatar
       imageUrl={orientation.imageUrl}
