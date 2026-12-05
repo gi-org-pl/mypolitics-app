@@ -3,8 +3,8 @@ import { userEvent, within } from "storybook/test";
 
 import { PoolAndAnswers } from "./EditorDragAndDrop.fixtures";
 
-// Drag a pill by its grip onto an answer - with a mouse, a finger, or the
-// keyboard: Space on the grip, arrows, Space.
+// Drag a pill onto an answer, taking it anywhere on the pill - with a mouse,
+// a finger, or the keyboard: Space on the pill, arrows, Space.
 const meta = {
   title: "Editor/EditorDragAndDrop",
   component: PoolAndAnswers,
@@ -20,13 +20,29 @@ export const Playground: Story = {};
 // arrow, which marks its plus.
 export const DraggingOverASlot: Story = {
   play: async ({ canvasElement }) => {
-    const grip = within(canvasElement).getByRole("button", {
+    const pill = within(canvasElement).getByRole("button", {
       name: "Przeciągnij: Rowerzysta",
     });
 
-    grip.focus();
+    pill.focus();
     await userEvent.keyboard(" ");
     // The keyboard sensor listens from the next tick after the pick-up.
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    await userEvent.keyboard("{ArrowRight}");
+  },
+};
+
+// Kierowca is on the first answer already; picked up with the keyboard and
+// moved over it, the answer is not marked, and a drop there changes nothing.
+export const OverAnAnswerThatHoldsIt: Story = {
+  args: { initialPlaced: { agree: ["b"], disagree: [] } },
+  play: async ({ canvasElement }) => {
+    const pill = within(canvasElement).getByRole("button", {
+      name: "Przeciągnij: Kierowca",
+    });
+
+    pill.focus();
+    await userEvent.keyboard(" ");
     await new Promise((resolve) => setTimeout(resolve, 50));
     await userEvent.keyboard("{ArrowRight}");
   },

@@ -11,6 +11,7 @@ import { readSurvey } from "@/services/api/utils/survey/readSurvey";
 import { SurveyLoadStatus } from "@/types/survey";
 import { createApiError } from "@/utils/vitest/api/createApiError";
 import { createApiReply } from "@/utils/vitest/api/createApiReply";
+import { routeResultSections } from "@/utils/vitest/api/routeResultSections";
 
 import { apiClient } from "./apiClient";
 import { getLatestSurvey } from "./getLatestSurvey";
@@ -37,7 +38,10 @@ const surveyResponse = {
   ],
 };
 
+// The adapter of the quiz, and the one of its result sections, which are
+// asked for at the same time.
 const adapter = vi.fn<AxiosAdapter>();
+const sectionsAdapter = vi.fn<AxiosAdapter>();
 const defaultAdapter = apiClient.defaults.adapter;
 
 const getRequests = (): unknown[] =>
@@ -54,7 +58,9 @@ const getAddresses = (): unknown[] =>
 describe("getLatestSurvey()", () => {
   beforeEach(() => {
     adapter.mockReset();
-    apiClient.defaults.adapter = adapter;
+    sectionsAdapter.mockReset();
+    sectionsAdapter.mockImplementation(createApiReply(200, []));
+    apiClient.defaults.adapter = routeResultSections(adapter, sectionsAdapter);
   });
 
   afterAll(() => {
@@ -147,7 +153,7 @@ describe("getLatestSurvey()", () => {
 
       const result = await getLatestSurvey(PROJECT_ID, "pl");
 
-      expect(result).toEqual(readSurvey(surveyResponse, SURVEY_ID, "pl"));
+      expect(result).toEqual(readSurvey(surveyResponse, [], SURVEY_ID, "pl"));
       expect(result).toMatchObject({
         status: SurveyLoadStatus.Ready,
         survey: {
@@ -212,7 +218,7 @@ describe("getLatestSurvey()", () => {
         .mockImplementationOnce(createApiReply(200, surveyResponse));
 
       expect(await getLatestSurvey(PROJECT_ID, "en")).toEqual(
-        readSurvey(surveyResponse, SURVEY_ID, "en"),
+        readSurvey(surveyResponse, [], SURVEY_ID, "en"),
       );
       expect(getRequests()).toEqual([
         {

@@ -101,8 +101,8 @@ const longCornerNameQuiz: Survey = {
     record.type === "nolan_chart"
       ? {
           ...record,
-          values: {
-            ...record.values,
+          copies: {
+            ...record.copies,
             "label.topLeftModerate": LONG_CORNER_NAME,
             "label.topLeftExtreme": LONG_CORNER_NAME,
           },
@@ -268,18 +268,19 @@ const candidateQuiz: Survey = createSurvey({
   resultModules: [
     createResultModule("candidate-header", "header", {
       orientationIds: candidateIds,
-      values: { "label.link": "Program", "label.compare": "Z kandydatem" },
+      copies: { "label.link": "Program", "label.compare": "Z kandydatem" },
     }),
     createResultModule("candidate-ranking", "horizontal_bar", {
       position: 1,
       orientationIds: candidateIds,
-      values: { title: "Kandydaci", visibleRows: candidateIds.length },
+      config: { visibleRows: candidateIds.length },
+      copies: { title: "Kandydaci" },
     }),
     createResultModule("candidate-president", "archetype", {
       position: 2,
       column: "end",
       orientationIds: presidentIds,
-      values: {
+      copies: {
         title: "Prezydent",
         description:
           "Prezydent to typ głowy państwa, do którego jest Ci najbliżej.\nNie jest to żaden z kandydatów.",
@@ -289,7 +290,8 @@ const candidateQuiz: Survey = createSurvey({
       position: 3,
       column: "end",
       orientationIds: candidateIds,
-      values: { title: "Kategorie", groupBy: "category" },
+      config: { groupBy: "category" },
+      copies: { title: "Kategorie" },
     }),
   ],
 });
@@ -319,12 +321,12 @@ const longNamesQuiz: Survey = {
   })),
   resultModules: candidateQuiz.resultModules.map((record) => ({
     ...record,
-    values: {
-      ...record.values,
-      ...(record.values.title
-        ? { title: `${record.values.title} ${LONG}` }
+    copies: {
+      ...record.copies,
+      ...(record.copies.title
+        ? { title: `${record.copies.title} ${LONG}` }
         : {}),
-      ...(record.values["label.link"]
+      ...(record.copies["label.link"]
         ? { "label.link": `Program ${LONG}` }
         : {}),
     },

@@ -34,7 +34,6 @@ describe("surveyResponseSchema", () => {
         categories: [{ id: "9ccd7638" }],
         axis: [{ id: "94e03d6a" }],
         questions: [question],
-        resultModules: [{ id: "f0a1", type: "header", position: 0 }],
       };
 
       expect(surveyResponseSchema.parse(survey)).toEqual(survey);
@@ -49,7 +48,6 @@ describe("surveyResponseSchema", () => {
           isPublic: true,
           logoUrl: "https://example.com/logo.png",
           imageUrl: "https://example.com/image.svg",
-          projectId: "5ab50822",
           version: "mp-qt-1",
           authors: [],
           questions: [],
@@ -74,18 +72,14 @@ describe("surveyResponseSchema", () => {
     });
   });
 
-  describe("given result modules", () => {
-    it.each([
-      [[undefined, null, 7, "a", {}, { id: "f0a1" }]],
-      [null],
-      ["resultModules"],
-      [7],
-      [{}],
-    ])("leaves %j as sent", (resultModules) => {
+  describe("given result modules in the reply", () => {
+    it("does not read them: they come from the result sections endpoint", () => {
       expect(
-        surveyResponseSchema.parse({ questions: [], resultModules })
-          .resultModules,
-      ).toEqual(resultModules);
+        surveyResponseSchema.parse({
+          questions: [],
+          resultModules: [{ id: "f0a1", type: "header", position: 0 }],
+        }),
+      ).not.toHaveProperty("resultModules");
     });
   });
 

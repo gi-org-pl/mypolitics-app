@@ -1,0 +1,169 @@
+import { readFileSync, writeFileSync } from "node:fs";
+import { resolve } from "node:path";
+import process from "node:process";
+import { describe, expect, it } from "vitest";
+import { quizBundleSchema } from "@/services/api/schemas/quizBundle";
+import { TEMPORARY_RESULT_MODULE_LISTS } from "@/services/api/temporary-quiz-data";
+import { TEMPORARY_MOCKED_QUIZZES } from "@/services/api/temporary-quiz-data/mocked-quizzes";
+import type { OwnResultModule } from "@/types/results";
+
+import {
+  LEGACY_IDS,
+  legacyEffects,
+  legacyQuiz,
+  legacyQuizFiles,
+  MOCK_IDS,
+} from "./legacyQuiz.fixtures";
+import { toQuizBundle } from "./toQuizBundle";
+
+// The generator of the bundles the mock serves: run with
+// UPDATE_QUIZ_BUNDLES=true, it writes the bundle of every mocked quiz from the
+// data of the old site (`legacy-<slug>.json`: the export of
+// quiz-conversion-bot and the effects read from the old GraphQL API) and the
+// app's own list of the quiz. Without it, it checks that every committed
+// bundle is still what its sources give. All of them are temporary data,
+// in `TEMPORARY_QUIZ_DATA`.
+const isUpdate = process.env.UPDATE_QUIZ_BUNDLES === "true";
+const TEMPORARY_QUIZ_DATA = "src/services/api/temporary-quiz-data";
+const toLegacyPath = (slug: string) =>
+  resolve(`${TEMPORARY_QUIZ_DATA}/legacy-${slug}.json`);
+const toBundlePath = (slug: string) =>
+  resolve(`${TEMPORARY_QUIZ_DATA}/quiz-bundle-${slug}.json`);
+
+const section: OwnResultModule = {
+  id: "e7a3dbe2-b263-444a-b686-f7c801c17879",
+  type: "header",
+  position: 0,
+  orientationIds: [MOCK_IDS.left, MOCK_IDS.right],
+  copies: [{ key: "label.link", value: { pl: "Program", en: "Programme" } }],
+};
+
+describe("toQuizBundle", () => {
+  describe("given the files of a quiz of the old site and its own list", () => {
+    const bundle = toQuizBundle(legacyQuizFiles, [section]);
+
+    it("is a bundle the API takes", () => {
+      expect(quizBundleSchema.safeParse(bundle).success).toBe(true);
+    });
+
+    it("names the project after the quiz, in its language", () => {
+      expect(bundle.project).toEqual({
+        name: { pl: "Test na kraje testowe" },
+        defaultLanguage: "pl",
+        supportedLanguages: ["pl"],
+      });
+    });
+
+    it("sends the axes on their own, with their own identifiers", () => {
+      expect(bundle.axes).toEqual([
+        {
+          id: MOCK_IDS.axis,
+          name: "Lewica-Prawica",
+          description: "Lewica-Prawica",
+          type: "axis",
+          positiveOrientations: [MOCK_IDS.right],
+          negativeOrientations: [MOCK_IDS.left],
+        },
+      ]);
+      expect(bundle.survey).not.toHaveProperty("axis");
+    });
+
+    it("holds the list as result sections, each without its identifier", () => {
+      expect(bundle.resultSections).toEqual([
+        {
+          type: "header",
+          position: 0,
+          orientationIds: [MOCK_IDS.left, MOCK_IDS.right],
+          copies: [
+            { key: "label.link", value: { pl: "Program", en: "Programme" } },
+          ],
+        },
+      ]);
+    });
+  });
+
+  describe("given an axis whose pole the quiz does not have, or one repeated", () => {
+    it("leaves it out, and keeps the first of two", () => {
+      const [axis] = legacyQuiz.axes;
+
+      expect(
+        toQuizBundle(
+          {
+            quiz: {
+              ...legacyQuiz,
+              axes: [
+                axis,
+                { ...axis, name: { pl: "Kopia" } },
+                {
+                  ...axis,
+                  id: "61b3dcb6a18edb0007035a0b",
+                  negativeOrientations: "aaaaaaaaaaaaaaaaaaaaaaaa",
+                },
+              ],
+            },
+            effects: legacyEffects,
+          },
+          [],
+        ).axes.map(({ id, name }) => [id, name]),
+      ).toEqual([[MOCK_IDS.axis, "Lewica-Prawica"]]);
+    });
+  });
+
+  describe("given a quiz with no axes", () => {
+    it("sends none", () => {
+      expect(
+        toQuizBundle(
+          { quiz: { ...legacyQuiz, axes: null }, effects: legacyEffects },
+          [],
+        ).axes,
+      ).toEqual([]);
+    });
+  });
+
+  describe("given files that do not fit their schemas", () => {
+    it("throws", () => {
+      expect(() =>
+        toQuizBundle(
+          { quiz: { ...legacyQuiz, id: "1" }, effects: legacyEffects },
+          [],
+        ),
+      ).toThrow();
+      expect(() =>
+        toQuizBundle({ quiz: legacyQuiz, effects: { parties: [] } }, []),
+      ).toThrow();
+    });
+  });
+
+  describe("given a list the API would not take as sections", () => {
+    it("throws", () => {
+      expect(() =>
+        toQuizBundle(legacyQuizFiles, [
+          { ...section, orientationIds: [LEGACY_IDS.left] },
+        ]),
+      ).toThrow();
+    });
+  });
+
+  describe.each(
+    Object.keys(TEMPORARY_MOCKED_QUIZZES),
+  )("given the data of the mocked quiz %s on the old site", (slug) => {
+    const bundle = toQuizBundle(
+      JSON.parse(readFileSync(toLegacyPath(slug), "utf8")),
+      TEMPORARY_RESULT_MODULE_LISTS[slug],
+    );
+
+    if (isUpdate) {
+      writeFileSync(
+        toBundlePath(slug),
+        `${JSON.stringify(bundle, null, 2)}\n`,
+        "utf8",
+      );
+    }
+
+    it("is the bundle the mock serves for it", () => {
+      expect(JSON.parse(readFileSync(toBundlePath(slug), "utf8"))).toEqual(
+        bundle,
+      );
+    });
+  });
+});

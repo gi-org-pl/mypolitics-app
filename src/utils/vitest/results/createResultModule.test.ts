@@ -11,7 +11,8 @@ describe("createResultModule()", () => {
       column: "start",
       orientationIds: [],
       axisIds: [],
-      values: {},
+      config: {},
+      copies: {},
     });
   });
 
@@ -20,7 +21,7 @@ describe("createResultModule()", () => {
       position: 4,
       column: "end",
       orientationIds: ["left"],
-      values: { description: "Kto jest najbliżej.", "label.link": "Strona" },
+      copies: { description: "Kto jest najbliżej.", "label.link": "Strona" },
     });
 
     expect(record).toMatchObject({
@@ -29,7 +30,7 @@ describe("createResultModule()", () => {
       position: 4,
       column: "end",
       orientationIds: ["left"],
-      values: { description: "Kto jest najbliżej.", "label.link": "Strona" },
+      copies: { description: "Kto jest najbliżej.", "label.link": "Strona" },
     });
     expect(record.axisIds).toEqual([]);
   });

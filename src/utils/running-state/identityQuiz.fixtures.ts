@@ -1251,6 +1251,7 @@ export const identityQuizResponse = {
 export const identityQuiz = (
   readSurvey(
     identityQuizResponse,
+    undefined,
     IDENTITY_QUIZ_ID,
     DEFAULT_LANGUAGE,
   ) as Extract<SurveyLoadResult, { status: typeof SurveyLoadStatus.Ready }>
