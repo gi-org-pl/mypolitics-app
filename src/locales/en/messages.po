@@ -1159,6 +1159,9 @@ msgstr "{name} is close to you"
 msgid "Wyniki"
 msgstr "Results"
 
+msgid "Rozwiąż quiz"
+msgstr "Take the quiz"
+
 msgctxt "checkpoint-axis-closeness-single"
 msgid "To już wiemy"
 msgstr "This much we know"

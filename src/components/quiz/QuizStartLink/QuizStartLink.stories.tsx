@@ -1,0 +1,24 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { MemoryRouter } from "react-router";
+
+import { QuizStartLink } from "./QuizStartLink";
+
+const meta = {
+  title: "Quiz/QuizStartLink",
+  component: QuizStartLink,
+  // The link needs a router; the decorator adds nothing visible.
+  decorators: [
+    (Story) => (
+      <MemoryRouter>
+        <Story />
+      </MemoryRouter>
+    ),
+  ],
+  args: { slug: "mypolitics" },
+} satisfies Meta<typeof QuizStartLink>;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {};

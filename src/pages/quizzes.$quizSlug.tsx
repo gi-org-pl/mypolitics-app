@@ -1,9 +1,8 @@
 import { useEffect } from "react";
-import { type MetaArgs, useNavigate, useParams } from "react-router";
+import { type MetaArgs, useParams } from "react-router";
 
+import { QuizLanding } from "@/components/quiz/QuizLanding/QuizLanding";
 import { Error404 } from "@/components/shared/Error404/Error404";
-import { SurveyQuestionnaire } from "@/components/survey/SurveyQuestionnaire/SurveyQuestionnaire";
-import { PATHS } from "@/constants/paths";
 import { SurveyLoadStatus } from "@/types/survey";
 import { useTrackEvent } from "@/utils/analytics/useTrackEvent";
 import { getQuizPageMeta } from "@/utils/document/getQuizPageMeta";
@@ -15,22 +14,16 @@ import { useSurvey } from "@/utils/survey/useSurvey";
 export const meta = ({ params, matches }: MetaArgs) =>
   getQuizPageMeta(params.quizSlug, matches);
 
-// The address a quiz is taken at: /quizzes/:quizSlug. The slug says which
-// quiz, and nothing else is ever in the address - not the phase, not the
-// question, not the session. A slug the app does not know, a quiz the API
-// does not have and a quiz that is not migrated - read, but with no result
-// modules (`isQuizMigrated`) - all end on the not-found page of the site. A
-// taker whose result is calculated is taken to the address of that result,
-// inside the app.
+// The landing page of a quiz: /quizzes/:quizSlug. It shows what the quiz is
+// and what a taker gets from it; its action opens the questionnaire at
+// /surveys/:quizSlug. A slug the app does not know, a quiz the API does not
+// have and a quiz that is not migrated all end on the not-found page: such a
+// quiz has no landing page in this app.
 //
-// The spacing around the screen is the page's, and so is its width: one
-// centred column at every width, never wider than a comfortable line of text.
-//
-// With analytics allowed, the page reports the quiz seen, once it is read,
-// and the quiz finished, by its slug alone.
-export default function QuizPage() {
-  const { quizSlug } = useParams();
-  const navigate = useNavigate();
+// With analytics allowed, the page reports the quiz seen, by its slug alone,
+// once it is read; the questionnaire reports the quiz finished.
+export default function QuizLandingPage() {
+  const { quizSlug = "" } = useParams();
   const { load, retry } = useSurvey(getProjectId(quizSlug));
   const track = useTrackEvent();
   const isReady = load.status === SurveyLoadStatus.Ready;
@@ -46,16 +39,5 @@ export default function QuizPage() {
     return <Error404 />;
   }
 
-  return (
-    <div className="mx-auto box-content max-w-120 px-4 pt-4 pb-8 md:pt-8 md:pb-24">
-      <SurveyQuestionnaire
-        load={load}
-        onRetry={retry}
-        onResultOpen={(resultId) => {
-          track("survey_finish", { quiz: quizSlug });
-          navigate(PATHS.result(resultId));
-        }}
-      />
-    </div>
-  );
+  return <QuizLanding load={load} slug={quizSlug} onRetry={retry} />;
 }
