@@ -44,3 +44,32 @@ export interface ComparedQuestion {
   otherAnswers: SurveyPossibleAnswer[]; // the other side's: the one a friend chose, or every one that lists the orientation
   agreement: Agreement;
 }
+
+// The agreement of two people of a comparison. People are named by their
+// place in the list of the comparison, the taker first; `first` comes before
+// `second` in that list. The score is the agreement score of the two, 0-100,
+// computed as for a friend today. Absent = no question both answered.
+export interface PairAgreement {
+  first: number;
+  second: number;
+  score?: number;
+}
+
+// Where a score of a pair stands, from a clear difference to a clear
+// agreement, in five steps. An enum, like ComparisonMode.
+export const AgreementLevel = {
+  StrongDifference: "strong-difference",
+  Difference: "difference",
+  Even: "even",
+  Agreement: "agreement",
+  StrongAgreement: "strong-agreement",
+} as const;
+
+export type AgreementLevel =
+  (typeof AgreementLevel)[keyof typeof AgreementLevel];
+
+// One cell of the matrix of pairs: a pair, and the step its score is on.
+// Absent level = the pair has no score.
+export interface PairMatrixCell extends PairAgreement {
+  level?: AgreementLevel;
+}

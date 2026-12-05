@@ -1,10 +1,9 @@
 import type { ComparedQuestion, OtherSide } from "@/types/comparison";
 import type { ResultAnswer } from "@/types/results";
 import type { Survey } from "@/types/survey";
-
+import { getQuestionAgreement } from "@/utils/comparison/agreement/getQuestionAgreement";
 import { getChosenAnswer } from "./getChosenAnswer";
 import { getOtherAnswers } from "./getOtherAnswers";
-import { getQuestionAgreement } from "./getQuestionAgreement";
 
 // Every question of the quiz, in the order of the quiz, with what each side
 // answers it and how the two stand on it. An answer of either side that names

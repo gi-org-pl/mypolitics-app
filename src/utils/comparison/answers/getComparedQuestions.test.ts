@@ -7,7 +7,7 @@ import {
   friendSide,
   leftSide,
   takerAnswers,
-} from "./comparison.fixtures";
+} from "@/utils/comparison/comparison.fixtures";
 import { getComparedQuestions } from "./getComparedQuestions";
 
 const toIds = (answers: { id: string }[]) => answers.map(({ id }) => id);
