@@ -24,8 +24,8 @@ test.describe("Feature: Analytics behind cookie consent", () => {
 
     await test.step("When they refuse what is optional", async () => {
       await page
-        .getByRole("region", { name: "Pliki cookies" })
-        .getByRole("button", { name: "Odrzucam opcjonalne" })
+        .getByRole("dialog", { name: "Cenimy Twoją prywatność" })
+        .getByRole("button", { name: "Odrzucam wszystkie" })
         .click();
     });
 
@@ -50,7 +50,7 @@ test.describe("Feature: Analytics behind cookie consent", () => {
 
     await test.step("When they accept all cookies", async () => {
       await page
-        .getByRole("region", { name: "Pliki cookies" })
+        .getByRole("dialog", { name: "Cenimy Twoją prywatność" })
         .getByRole("button", { name: "Akceptuję wszystkie" })
         .click();
     });
@@ -70,7 +70,7 @@ test.describe("Feature: Analytics behind cookie consent", () => {
       await mockResultsApi(page);
       await openPage(page, `/results/${RESULT_ID}`);
       await page
-        .getByRole("region", { name: "Pliki cookies" })
+        .getByRole("dialog", { name: "Cenimy Twoją prywatność" })
         .getByRole("button", { name: "Akceptuję wszystkie" })
         .click();
     });
@@ -89,7 +89,7 @@ test.describe("Feature: Analytics behind cookie consent", () => {
     await test.step("Given a visitor accepts all cookies on the sign-in page", async () => {
       await openPage(page, "/login");
       await page
-        .getByRole("region", { name: "Pliki cookies" })
+        .getByRole("dialog", { name: "Cenimy Twoją prywatność" })
         .getByRole("button", { name: "Akceptuję wszystkie" })
         .click();
     });

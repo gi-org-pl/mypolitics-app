@@ -4,13 +4,13 @@ import { MemoryRouter } from "react-router";
 import { ConsentProvider } from "@/components/consent/ConsentProvider/ConsentProvider";
 import { createMemoryStorage } from "@/utils/storage/createMemoryStorage";
 
-import { ConsentSettingsForm } from "./ConsentSettingsForm";
+import { ConsentDialog } from "./ConsentDialog";
 
-// The component with a consent of its own, kept in memory: nothing the
-// story does is stored in the browser.
-const meta: Meta<typeof ConsentSettingsForm> = {
-  title: "Consent/ConsentSettingsForm",
-  component: ConsentSettingsForm,
+// The dialog with a consent of its own, kept in memory: nothing the story
+// does is stored in the browser. It opens as on a first visit.
+const meta: Meta<typeof ConsentDialog> = {
+  title: "Consent/ConsentDialog",
+  component: ConsentDialog,
   decorators: [
     (Story) => (
       <MemoryRouter>
@@ -27,7 +27,7 @@ const meta: Meta<typeof ConsentSettingsForm> = {
 
 export default meta;
 
-type Story = StoryObj<typeof ConsentSettingsForm>;
+type Story = StoryObj<typeof ConsentDialog>;
 
 export const Desktop: Story = {};
 

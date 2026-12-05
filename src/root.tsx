@@ -14,9 +14,8 @@ import {
 import { messages as enMessages } from "../src/locales/en/messages";
 import { messages as plMessages } from "../src/locales/pl/messages";
 import { AnalyticsLoader } from "./components/consent/AnalyticsLoader/AnalyticsLoader";
-import { ConsentBanner } from "./components/consent/ConsentBanner/ConsentBanner";
+import { ConsentDialog } from "./components/consent/ConsentDialog/ConsentDialog";
 import { ConsentProvider } from "./components/consent/ConsentProvider/ConsentProvider";
-import { ConsentSettings } from "./components/consent/ConsentSettings/ConsentSettings";
 import { AuthDialogProvider } from "./components/shared/AuthDialogProvider/AuthDialogProvider";
 import { AuthSessionProvider } from "./components/shared/AuthSessionProvider/AuthSessionProvider";
 import { Footer } from "./components/shared/Footer/Footer";
@@ -103,14 +102,8 @@ export default function App() {
                 <Outlet />
               </main>
               <Footer />
-              {/* The cookie question stays at the bottom of the window while
-                  the page scrolls, and comes to rest after the footer, so it
-                  never hides the end of the page for good. */}
-              <div className="sticky bottom-0 z-40">
-                <ConsentBanner />
-              </div>
             </div>
-            <ConsentSettings />
+            <ConsentDialog />
           </AuthDialogProvider>
         </AuthSessionProvider>
       </ConsentProvider>
