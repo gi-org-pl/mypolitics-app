@@ -165,3 +165,14 @@ describe("<ResultsPage />", () => {
     });
   });
 });
+
+describe("structured data of the result page", () => {
+  it("has none", () => {
+    const tags = meta({
+      params: { resultId: "abc123" },
+      matches: [{ meta: getSiteMeta() }, { meta: [] }],
+    } as unknown as Parameters<typeof meta>[0]);
+
+    expect(tags.some((tag) => "script:ld+json" in tag)).toBe(false);
+  });
+});

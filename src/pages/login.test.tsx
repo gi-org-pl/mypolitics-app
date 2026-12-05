@@ -185,3 +185,13 @@ describe("meta of the sign-in page", () => {
     expect(tags).toContainEqual({ name: "robots", content: "noindex" });
   });
 });
+
+describe("structured data of the sign-in page", () => {
+  it("has none", () => {
+    const tags = meta({
+      matches: [{ meta: getSiteMeta() }, { meta: [] }],
+    } as unknown as Parameters<typeof meta>[0]);
+
+    expect(tags.some((tag) => "script:ld+json" in tag)).toBe(false);
+  });
+});
