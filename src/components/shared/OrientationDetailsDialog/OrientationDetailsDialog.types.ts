@@ -15,7 +15,8 @@ export interface OrientationDetailsDialogTitleProps {
 
 export interface OrientationDetailsDialogBodyProps {
   descriptionId: string; // the dialog is described by the block of that id
-  details: OrientationDetails;
+  shortText: string;
+  longText?: string; // given: the foot control unfolds it
 }
 
 export interface OrientationDetailsDialogActionsProps {

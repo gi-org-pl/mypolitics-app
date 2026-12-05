@@ -44,21 +44,21 @@ describe("getOrientationDetails()", () => {
     ).toEqual({ name: "Liberał", shortText: "To samo." });
   });
 
+  it("has the name alone when there is no description", () => {
+    expect(
+      getOrientationDetails(
+        createOrientation("a", "Liberał", {
+          description: " ",
+          slogan: "Wolność",
+        }),
+      ),
+    ).toEqual({ name: "Liberał" });
+  });
+
   it.each([
     ["no orientation", undefined],
     ["no name", createOrientation("a", undefined, { description: "Opis" })],
     ["a blank name", createOrientation("a", "  ", { description: "Opis" })],
-    [
-      "no description",
-      createOrientation("a", "Liberał", { slogan: "Wolność" }),
-    ],
-    [
-      "blank descriptions",
-      createOrientation("a", "Liberał", {
-        description: " ",
-        fullDescription: " ",
-      }),
-    ],
   ])("is none for %s", (_, orientation) => {
     expect(getOrientationDetails(orientation)).toBeUndefined();
   });

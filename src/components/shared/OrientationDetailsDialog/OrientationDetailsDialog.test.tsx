@@ -72,6 +72,23 @@ describe("<OrientationDetailsDialog />", () => {
     });
   });
 
+  describe("given an orientation with no description", () => {
+    it('is the head and "Porównaj" alone: no description box, no control, no description', () => {
+      renderDialog({ details: { name: "Liberał" }, onCompare: vi.fn() });
+
+      expect(
+        screen.getByRole("dialog", { name: "Liberał" }),
+      ).not.toHaveAttribute("aria-describedby");
+      expect(
+        screen.queryByTestId("orientation-details-body"),
+      ).not.toBeInTheDocument();
+      expect(
+        screen.queryByRole("button", { name: "Pokaż pełny opis" }),
+      ).not.toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Porównaj" })).toBeVisible();
+    });
+  });
+
   describe("given it cannot", () => {
     it('has no "Porównaj"', () => {
       renderDialog();

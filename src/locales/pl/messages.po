@@ -1286,7 +1286,7 @@ msgid "Szala się przechyla"
 msgstr "Szala się przechyla"
 
 #. placeholder {0}: details.name
-#: src/components/shared/UniversalAxis/UniversalAxisDetails/UniversalAxisDetailsMark/UniversalAxisDetailsMark.tsx:25
+#: src/components/shared/UniversalAxis/UniversalAxisDetails/UniversalAxisDetailsMark/UniversalAxisDetailsMark.tsx:31
 msgid "Szczegóły: {0}"
 msgstr "Szczegóły: {0}"
 

@@ -14,7 +14,8 @@ import { OrientationDetailsDialogTitle } from "./OrientationDetailsDialogTitle/O
 // a result module - beside the round close button of the dialog; then its
 // description in a box whose foot control unfolds the long description, where
 // there is one; and at the foot "Porównaj", where the result can be compared
-// with it. The texts are the author's, drawn as text. Closing hands the focus
+// with it. An orientation with no description has no box: its card is the
+// head and "Porównaj". The texts are the author's, drawn as text. Closing hands the focus
 // back to the mark that opened it.
 export const OrientationDetailsDialog = ({
   orientation,
@@ -30,7 +31,7 @@ export const OrientationDetailsDialog = ({
       <Modal
         isOpen={isOpen}
         onClose={onClose}
-        aria-describedby={descriptionId}
+        aria-describedby={details.shortText ? descriptionId : undefined}
         className={INFO_DIALOG_CLASS_NAME}
         title={
           <OrientationDetailsDialogTitle
@@ -42,10 +43,13 @@ export const OrientationDetailsDialog = ({
           onCompare && <OrientationDetailsDialogActions onCompare={onCompare} />
         }
       >
-        <OrientationDetailsDialogBody
-          descriptionId={descriptionId}
-          details={details}
-        />
+        {details.shortText && (
+          <OrientationDetailsDialogBody
+            descriptionId={descriptionId}
+            shortText={details.shortText}
+            longText={details.longText}
+          />
+        )}
       </Modal>
     </DialogPortal>
   );

@@ -13,12 +13,12 @@ import type { OrientationDetailsDialogBodyProps } from "../OrientationDetailsDia
 // describes the dialog; it is the author's, drawn as text, line breaks kept.
 export const OrientationDetailsDialogBody = ({
   descriptionId,
-  details,
+  shortText,
+  longText,
 }: OrientationDetailsDialogBodyProps) => {
   const { t } = useLingui();
   const [isExpanded, setExpanded] = useState(false);
-  const text =
-    isExpanded && details.longText ? details.longText : details.shortText;
+  const text = isExpanded && longText ? longText : shortText;
 
   return (
     <div
@@ -33,7 +33,7 @@ export const OrientationDetailsDialogBody = ({
           {text}
         </p>
       </AnimatedHeight>
-      {details.longText && (
+      {longText && (
         <div className="flex border-t border-gi-ash">
           <ModuleFootControl
             label={isExpanded ? t`Pokaż krótki opis` : t`Pokaż pełny opis`}

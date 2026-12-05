@@ -1286,7 +1286,7 @@ msgid "Szala się przechyla"
 msgstr "The scales are tipping"
 
 #. placeholder {0}: details.name
-#: src/components/shared/UniversalAxis/UniversalAxisDetails/UniversalAxisDetailsMark/UniversalAxisDetailsMark.tsx:25
+#: src/components/shared/UniversalAxis/UniversalAxisDetails/UniversalAxisDetailsMark/UniversalAxisDetailsMark.tsx:31
 msgid "Szczegóły: {0}"
 msgstr "Details: {0}"
 

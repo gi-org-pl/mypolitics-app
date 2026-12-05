@@ -14,11 +14,8 @@ describe("<OrientationDetailsDialogBody />", () => {
       const { container } = renderWithI18n(
         <OrientationDetailsDialogBody
           descriptionId="opis"
-          details={{
-            name: "Zieloni",
-            shortText: "Krótko.",
-            longText: "Długo.",
-          }}
+          shortText="Krótko."
+          longText="Długo."
         />,
       );
 
@@ -44,7 +41,7 @@ describe("<OrientationDetailsDialogBody />", () => {
       const { container } = renderWithI18n(
         <OrientationDetailsDialogBody
           descriptionId="opis"
-          details={{ name: "Inna", shortText: "Pierwszy wiersz." }}
+          shortText="Pierwszy wiersz."
         />,
       );
 
@@ -56,10 +53,7 @@ describe("<OrientationDetailsDialogBody />", () => {
 
   it("stands in the frame of a module card", () => {
     renderWithI18n(
-      <OrientationDetailsDialogBody
-        descriptionId="opis"
-        details={{ name: "Inna", shortText: "Opis." }}
-      />,
+      <OrientationDetailsDialogBody descriptionId="opis" shortText="Opis." />,
     );
 
     expect(screen.getByTestId("orientation-details-body")).toHaveClass(

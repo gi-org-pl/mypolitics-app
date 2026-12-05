@@ -2,6 +2,7 @@ import { fireEvent, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
+import { OrientationComparisonContext } from "@/utils/comparison/useOrientationComparison";
 import { createOrientation } from "@/utils/vitest/createOrientation";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
@@ -58,9 +59,54 @@ describe("<UniversalAxisDetailsMark />", () => {
     });
   });
 
+  describe("given an orientation with no description", () => {
+    const bare = createOrientation("bare", "Bez opisu");
+
+    it("is a button on a result screen that can compare with it", () => {
+      renderWithI18n(
+        <OrientationComparisonContext.Provider
+          value={{ canCompare: (id) => id === "bare", compare: vi.fn() }}
+        >
+          <UniversalAxisDetailsMark
+            side="end"
+            orientation={bare}
+            onOpen={vi.fn()}
+          />
+        </OrientationComparisonContext.Provider>,
+      );
+
+      expect(
+        screen.getByRole("button", { name: "Szczegóły: Bez opisu" }),
+      ).toBeInTheDocument();
+    });
+
+    it("draws nothing where it cannot be compared with", () => {
+      const { container } = renderWithI18n(
+        <OrientationComparisonContext.Provider
+          value={{ canCompare: () => false, compare: vi.fn() }}
+        >
+          <UniversalAxisDetailsMark
+            side="end"
+            orientation={bare}
+            onOpen={vi.fn()}
+          />
+        </OrientationComparisonContext.Provider>,
+      );
+
+      expect(container).toBeEmptyDOMElement();
+    });
+  });
+
   describe("given an orientation without details, or none", () => {
     it.each([
-      ["without details", createOrientation("bare", "Bez opisu")],
+      [
+        "without a description, outside a result screen",
+        createOrientation("bare", "Bez opisu"),
+      ],
+      [
+        "without a name",
+        createOrientation("anon", undefined, { description: "Opis" }),
+      ],
       ["none", undefined],
     ])("draws nothing: %s", (_, orientation) => {
       const { container } = renderWithI18n(

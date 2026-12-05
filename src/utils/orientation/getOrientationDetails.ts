@@ -4,8 +4,8 @@ import { toTrimmedText } from "@/utils/text/toTrimmedText";
 
 // What the card of an orientation tells: its name, its short description,
 // and its long one to unfold. An orientation with only one of the two shows
-// that one, with nothing to unfold. One with no name or no description has
-// no card.
+// that one, with nothing to unfold; one with neither has its name alone. One
+// with no name has no card.
 export const getOrientationDetails = (
   orientation?: Orientation,
 ): OrientationDetails | undefined => {
@@ -14,7 +14,8 @@ export const getOrientationDetails = (
   const long = toTrimmedText(orientation?.fullDescription);
   const shortText = short ?? long;
 
-  if (name === "" || shortText === undefined) return undefined;
+  if (name === "") return undefined;
+  if (shortText === undefined) return { name };
 
   return short && long && long !== short
     ? { name, shortText, longText: long }
