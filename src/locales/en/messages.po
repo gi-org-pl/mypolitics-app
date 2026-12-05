@@ -451,6 +451,11 @@ msgstr "Google"
 msgid "Gotowe"
 msgstr "Done"
 
+#. placeholder {0}: state.ticked.length
+#: src/components/shared/OrientationPicker/OrientationPicker.tsx:107
+msgid "Gotowe ({0})"
+msgstr "Done ({0})"
+
 #: src/components/results/ModuleIllustration/MultiAxisIllustration/MultiAxisIllustration.tsx:19
 msgid "Grupa osi: główna oś, a po otwarciu węższe osie tej samej grupy."
 msgstr "A group of axes: the main axis, and once opened, the narrower axes of the same group."
@@ -756,7 +761,9 @@ msgstr "Name"
 msgid "Nazwa musi mieć co najmniej 2 znaki."
 msgstr "The name needs at least 2 characters."
 
+#: src/components/editor/OrientationPool/OrientationPool.tsx:57
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/OrientationList/OrientationList.tsx:38
+#: src/components/shared/OrientationPicker/OrientationPicker.tsx:96
 msgid "Nic nie pasuje do wyszukiwania."
 msgstr "Nothing matches the search."
 
@@ -848,6 +855,14 @@ msgctxt "checkpoint-axis-puzzle-miss"
 msgid "No proszę"
 msgstr "Well, look at that"
 
+#: src/components/editor/OrientationPool/OrientationPool.tsx:40
+msgid "Nowa"
+msgstr "New"
+
+#: src/components/editor/OrientationPool/OrientationPool.tsx:40
+msgid "Nowa orientacja"
+msgstr "New orientation"
+
 #: src/constants/checkpoint.ts:250
 msgctxt "checkpoint-new-trait"
 msgid "Nowość w kolekcji"
@@ -896,6 +911,11 @@ msgstr "The {inflectedName} window was closed before signing in finished. Please
 #: src/constants/home.ts:305
 msgid "Orientacja seksualna"
 msgstr "Sexual orientation"
+
+#: src/components/editor/OrientationPool/OrientationPool.tsx:30
+#: src/components/editor/OrientationPool/OrientationPool.tsx:32
+msgid "Orientacje"
+msgstr "Orientations"
 
 #: src/components/shared/Header/Header.tsx:51
 msgid "Otwórz menu nawigacji"
@@ -1257,6 +1277,11 @@ msgstr "The scales are tipping"
 msgid "Szukaj"
 msgstr "Search"
 
+#: src/components/editor/OrientationPool/OrientationPool.tsx:45
+#: src/components/shared/OrientationPicker/OrientationPicker.tsx:60
+msgid "Szukaj orientacji"
+msgstr "Search orientations"
+
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/OrientationList/OrientationList.tsx:30
 msgid "Szukaj po nazwie"
 msgstr "Search by name"
@@ -1437,6 +1462,10 @@ msgstr "Only one of these options is really close to you. Point to it!"
 msgid "Tylko niezgodność"
 msgstr "Only disagreements"
 
+#: src/components/shared/OrientationPicker/PickerFilter/PickerFilter.tsx:18
+msgid "Typ orientacji"
+msgstr "Orientation type"
+
 #: src/components/results/NolanChart/OpenControl/OpenControl.tsx:27
 msgid "Ukryj osie"
 msgstr "Hide axes"
@@ -1445,7 +1474,7 @@ msgstr "Hide axes"
 msgid "Ukryta postać jest blisko Ciebie"
 msgstr "A hidden character is close to you"
 
-#: src/components/shared/OrientationPill/OrientationPillRemove/OrientationPillRemove.tsx:20
+#: src/components/shared/OrientationPill/OrientationPillRemove/OrientationPillRemove.tsx:21
 msgid "Usuń: {name}"
 msgstr "Remove: {name}"
 
@@ -1521,6 +1550,7 @@ msgid "Wróć do kategorii"
 msgstr "Back to categories"
 
 #: src/components/home/QuizSection/QuizSectionTabs/QuizSectionTabs.constants.ts:13
+#: src/components/shared/OrientationPicker/PickerFilter/PickerFilter.tsx:27
 msgid "Wszystkie"
 msgstr "All"
 
@@ -1639,6 +1669,7 @@ msgstr "Instead of politics, let's argue about music!"
 
 #: src/components/account/AuthCard/AuthCard.tsx:55
 #: src/components/results/ResultsColumns/ResultsColumn/ResultsModule/ModuleDrawing/ModuleInfoDialog/ModuleInfoDialog.tsx:54
+#: src/components/shared/OrientationPicker/OrientationPicker.tsx:49
 msgid "Zamknij"
 msgstr "Close"
 
