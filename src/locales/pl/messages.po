@@ -341,6 +341,10 @@ msgstr "Wielka przeprawa!"
 msgid "Awatar"
 msgstr "Awatar"
 
+#: src/components/editor/SymbolPicker/SymbolPicker.tsx
+msgid "Szukaj symbolu"
+msgstr "Szukaj symbolu"
+
 #: src/components/results/ResultsHeader/ResultsHeaderConfidence/ResultsHeaderConfidence.tsx
 msgid "{value}% pewności"
 msgstr "{value}% pewności"
@@ -399,6 +403,10 @@ msgstr "Nie udało się wczytać wyniku"
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonQuestions/QuestionList/QuestionList.tsx
 msgid "Brak pytań do pokazania."
 msgstr "Brak pytań do pokazania."
+
+#: src/components/editor/SymbolPicker/SymbolResults/SymbolResults.tsx
+msgid "Żaden symbol nie pasuje do „{searched}”."
+msgstr "Żaden symbol nie pasuje do „{searched}”."
 
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts
 msgid "Miasto od 200 do 500 tys. mieszkańców"
@@ -500,6 +508,10 @@ msgstr "Akceptuję"
 msgid "<0>Quiz edukacyjny o tożsamości.</0> Poznaj czynniki, które według badań kształtują orientację."
 msgstr "<0>Quiz edukacyjny o tożsamości.</0> Poznaj czynniki, które według badań kształtują orientację."
 
+#: src/components/editor/SymbolPicker/SymbolResults/SymbolResults.tsx
+msgid "Symbole"
+msgstr "Symbole"
+
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-axis-closeness-double"
 msgid "Twój wynik po stronie „{leading}” jest wyższy niż po stronie „{other}”!"
@@ -566,6 +578,10 @@ msgctxt "checkpoint-axis-puzzle-hit"
 msgid "Jak dotąd wygrywa u Ciebie strona „{leading}”."
 msgstr "Jak dotąd wygrywa u Ciebie strona „{leading}”."
 
+#: src/components/editor/SymbolPicker/SymbolTile/SymbolTile.tsx
+msgid "{label} (ma go inna orientacja)"
+msgstr "{label} (ma go inna orientacja)"
+
 #: src/components/survey/SurveyEmailCapture/SurveyEmailCapture.tsx
 msgid "Zapisz swoje wyniki!"
 msgstr "Zapisz swoje wyniki!"
@@ -603,6 +619,10 @@ msgstr "Tego już jesteśmy pewni"
 #: src/components/survey/SurveyResultsCalculation/SurveyResultsCalculation.constants.ts
 msgid "Spróbuj ponownie"
 msgstr "Spróbuj ponownie"
+
+#: src/components/editor/SymbolPicker/SymbolPicker.tsx
+msgid "Kategoria symbolu"
+msgstr "Kategoria symbolu"
 
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/AgreementBar/AgreementBar.tsx
 #: src/constants/comparison.ts
@@ -791,6 +811,10 @@ msgstr "Masz już za sobą {count} ćwiartki kompasu, a quiz jeszcze trwa."
 #: src/components/account/SignInPanel/SignInPanelError/SignInPanelError.tsx
 msgid "Nie udało się zalogować przez {inflectedName}. Spróbuj za chwilę albo wybierz inny sposób."
 msgstr "Nie udało się zalogować przez {inflectedName}. Spróbuj za chwilę albo wybierz inny sposób."
+
+#: src/components/editor/SymbolPicker/SymbolSuggestions/SymbolSuggestions.tsx
+msgid "Pasujące do nazwy „{name}”"
+msgstr "Pasujące do nazwy „{name}”"
 
 #: src/components/legal/LegalDocument/LegalDocumentToc/LegalDocumentToc.tsx
 msgid "Spis treści"
@@ -1354,7 +1378,7 @@ msgid "To nie jest identyfikator wyników."
 msgstr "To nie jest identyfikator wyników."
 
 #: src/components/home/QuizSection/QuizSectionTabs/QuizSectionTabs.constants.ts
-#: src/components/shared/OrientationPicker/PickerFilter/PickerFilter.tsx
+#: src/components/shared/FilterChips/FilterChips.tsx
 msgid "Wszystkie"
 msgstr "Wszystkie"
 
@@ -2230,7 +2254,7 @@ msgid "waga"
 msgstr "waga"
 
 #: src/components/editor/OrientationTypeSelect/OrientationTypeSelect.tsx
-#: src/components/shared/OrientationPicker/PickerFilter/PickerFilter.tsx
+#: src/components/shared/OrientationPicker/OrientationPicker.tsx
 msgid "Typ orientacji"
 msgstr "Typ orientacji"
 
