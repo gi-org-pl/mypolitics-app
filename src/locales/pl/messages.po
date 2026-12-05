@@ -43,24 +43,24 @@ msgstr "„{start}” i „{end}”: wyższy wynik po stronie „{leading}”"
 
 #. placeholder {0}: labelOf(active)
 #. placeholder {1}: labelOf(over)
-#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:44
+#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:45
 msgid "{0} już jest w: {1}. Nic nie zmieniono."
 msgstr "{0} już jest w: {1}. Nic nie zmieniono."
 
 #. placeholder {0}: labelOf(active)
 #. placeholder {1}: labelOf(over)
-#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:37
+#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:38
 msgid "{0} nad: {1}, już tu jest."
 msgstr "{0} nad: {1}, już tu jest."
 
 #. placeholder {0}: labelOf(active)
 #. placeholder {1}: labelOf(over)
-#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:38
+#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:39
 msgid "{0} nad: {1}."
 msgstr "{0} nad: {1}."
 
 #. placeholder {0}: labelOf(active)
-#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:34
+#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:35
 msgid "{0} poza miejscem upuszczenia."
 msgstr "{0} poza miejscem upuszczenia."
 
@@ -277,7 +277,7 @@ msgctxt "checkpoint-new-trait"
 msgid "A to niespodzianka!"
 msgstr "A to niespodzianka!"
 
-#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:29
+#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:30
 msgid "Aby podnieść, naciśnij spację albo Enter. Strzałki przesuwają, spacja albo Enter upuszcza, Escape anuluje."
 msgstr "Aby podnieść, naciśnij spację albo Enter. Strzałki przesuwają, spacja albo Enter upuszcza, Escape anuluje."
 
@@ -306,7 +306,7 @@ msgid "Algorytm jest jawny"
 msgstr "Algorytm jest jawny"
 
 #. placeholder {0}: labelOf(active)
-#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:48
+#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:49
 msgid "Anulowano przeciąganie: {0}."
 msgstr "Anulowano przeciąganie: {0}."
 
@@ -1052,7 +1052,7 @@ msgid "Obradujemy przy okrągłym stole"
 msgstr "Obradujemy przy okrągłym stole"
 
 #. placeholder {0}: labelOf(active)
-#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:41
+#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:42
 msgid "Odłożono: {0}."
 msgstr "Odłożono: {0}."
 
@@ -1180,7 +1180,7 @@ msgid "Podgląd wyników quizu myPolitics"
 msgstr "Podgląd wyników quizu myPolitics"
 
 #. placeholder {0}: labelOf(active)
-#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:32
+#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:33
 msgid "Podniesiono: {0}."
 msgstr "Podniesiono: {0}."
 
@@ -1820,7 +1820,7 @@ msgstr "Ukryta postać jest blisko Ciebie"
 
 #. placeholder {0}: labelOf(active)
 #. placeholder {1}: labelOf(over)
-#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:45
+#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:46
 msgid "Upuszczono {0} na: {1}."
 msgstr "Upuszczono {0} na: {1}."
 
