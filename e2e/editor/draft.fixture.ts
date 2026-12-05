@@ -94,7 +94,7 @@ const createDraft = (id: string, questionTexts: string[]) => ({
   ],
 });
 
-// The second question has no text: "Do uzupełnienia" lists it.
+// The second question has no text: the list of what is left names it.
 export const draftWithItems = createDraft(DRAFT_ID, [
   QUESTION_TEXTS[0] as string,
   "",
