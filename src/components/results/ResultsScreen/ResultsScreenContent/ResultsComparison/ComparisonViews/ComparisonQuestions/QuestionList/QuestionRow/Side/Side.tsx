@@ -1,4 +1,4 @@
-import { OrientationAvatar } from "@/components/results/OrientationAvatar/OrientationAvatar";
+import { OrientationAvatar } from "@/components/shared/OrientationAvatar/OrientationAvatar";
 import { toSingleLine } from "@/utils/text/toSingleLine";
 
 import { Answer } from "./Answer/Answer";

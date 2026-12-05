@@ -1,20 +1,16 @@
+import { OrientationAvatar } from "@/components/shared/OrientationAvatar/OrientationAvatar";
 import { toSingleLine } from "@/utils/text/toSingleLine";
 
-import {
-  ROW_CLASS_NAME,
-  ROW_IMAGE_CLASS_NAME,
-} from "./SurveyCheckpointOptionsRow.constants";
+import { ROW_CLASS_NAME } from "./SurveyCheckpointOptionsRow.constants";
 import type { SurveyCheckpointOptionsRowProps } from "./SurveyCheckpointOptionsRow.types";
-import { getRowImageStyle } from "./utils/getRowImageStyle";
 
-// One option of a puzzle: a button with the image of an orientation on its
-// colour, then its name. The name is the whole name of the button - the image
-// is decoration and is hidden from assistive technology. A long name wraps
-// and is never cut.
+// One option of a puzzle: a button with the mark of an orientation, then its
+// name. The name is the whole name of the button - the mark is decoration and
+// is hidden from assistive technology. A long name wraps and is never cut.
 //
-// The image is the background of the coloured disc and not an element of its
-// own: while it loads, and when it does not load at all, the disc shows the
-// colour alone, which is what a row without an image shows.
+// The mark is the one every list of orientations draws (`OrientationAvatar`,
+// 24 px): an icon whole and at its own size on the colour, a picture covering
+// it, and the colour alone while the image loads or when it fails.
 export const SurveyCheckpointOptionsRow = ({
   orientation,
   onSelect,
@@ -27,9 +23,13 @@ export const SurveyCheckpointOptionsRow = ({
     <span
       aria-hidden="true"
       data-testid="survey-checkpoint-options-image"
-      className={ROW_IMAGE_CLASS_NAME}
-      style={getRowImageStyle(orientation)}
-    />
+      className="flex shrink-0"
+    >
+      <OrientationAvatar
+        imageUrl={orientation.imageUrl}
+        color={orientation.color}
+      />
+    </span>
     <span className="min-w-0 grow wrap-break-word">
       {toSingleLine(orientation.name)}
     </span>

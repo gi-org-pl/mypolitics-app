@@ -629,12 +629,17 @@ describe("<SurveyCheckpointAxisPuzzle />", () => {
       expect(within(getRegion()).queryByRole("presentation")).toBeNull();
       expect(startCap).toBeEmptyDOMElement();
       expect(startCap.style.getPropertyValue("--axis-color")).toBe("#9b59b6");
-      expect(startImage).toHaveStyle({ backgroundColor: "#9b59b6" });
-      expect(startImage.style.backgroundImage).toBe("");
+      const startDisc = within(startImage).getByTestId("orientation-avatar");
+      const endDisc = within(endImage).getByTestId("orientation-avatar");
+
+      expect(startDisc.style.getPropertyValue("--avatar-color")).toBe(
+        "#9b59b6",
+      );
+      expect(startDisc).toBeEmptyDOMElement();
       expect(endCap).toHaveClass("bg-gi-dark-gray");
       expect(endCap).not.toHaveAttribute("style");
-      expect(endImage).toHaveClass("bg-gi-dark-gray");
-      expect(endImage).not.toHaveAttribute("style");
+      expect(endDisc).toHaveClass("bg-gi-dark-gray");
+      expect(endDisc).not.toHaveAttribute("style");
 
       pick(END_NAME);
 

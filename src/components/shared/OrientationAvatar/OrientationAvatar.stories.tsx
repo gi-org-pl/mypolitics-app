@@ -9,7 +9,7 @@ const glyphUrl = `data:image/svg+xml,${encodeURIComponent(
 )}`;
 
 const meta = {
-  title: "Results/OrientationAvatar",
+  title: "Shared/OrientationAvatar",
   component: OrientationAvatar,
   args: {
     color: "#9b59b6",
