@@ -1,3 +1,5 @@
+import { i18n } from "@lingui/core";
+import { I18nProvider } from "@lingui/react";
 import {
   act,
   fireEvent,
@@ -15,6 +17,7 @@ import { ResultsComparison } from "./ResultsComparison";
 import {
   FRIEND_ID,
   moduleFriendResult,
+  moduleOrientations,
   moduleTaker,
   TAKER_ID,
 } from "./ResultsComparison.fixtures";
@@ -546,6 +549,31 @@ describe("<ResultsComparison />", () => {
       );
 
       expect(container.firstElementChild).toHaveFocus();
+    });
+
+    it("moves the focus to a comparison asked for from a card, also when it replaces one that runs", async () => {
+      const { container, rerender } = renderComparison();
+      const ask = (count: number) =>
+        rerender(
+          <I18nProvider i18n={i18n}>
+            <ResultsComparison
+              {...moduleTaker}
+              request={{
+                orientationId: moduleOrientations[count - 1].id,
+                count,
+              }}
+            />
+          </I18nProvider>,
+        );
+
+      ask(1);
+      await waitFor(() => expect(queryBar()).toBeInTheDocument());
+      expect(container.firstElementChild).toHaveFocus();
+
+      (document.activeElement as HTMLElement).blur();
+      ask(2);
+
+      await waitFor(() => expect(container.firstElementChild).toHaveFocus());
     });
 
     it("leaves the focus alone when the tab is first drawn", () => {
