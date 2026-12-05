@@ -40,7 +40,7 @@ export const QuizIdentityGallery = ({
         mode="light"
         textRef={headingRef}
       />
-      <div className="relative flex flex-col gap-10">
+      <div className="relative space-y-10">
         <div
           className={`${QUIZ_LANDING_CONTAINER_CLASS_NAME} flex items-end justify-between gap-4`}
         >
