@@ -33,7 +33,10 @@ export const getModuleView = (
   const other = comparison && findComparedModule(module, comparison.modules);
   const props = toProps(module, texts);
   // A friend whose result does not draw the module, or has no value on it,
-  // is left out of the group; the others are drawn all the same.
+  // is left out of the group; the others are drawn all the same. Whether it
+  // is a group is decided by the people asked for, not by those left, so a
+  // group with one friend left still draws that friend rather than falling
+  // back to the first, who may be the one left out.
   const comparisons = GROUP_MODULE_TYPES.has(module.type)
     ? group.flatMap((side) => {
         const sideModule = findComparedModule(module, side.modules);
@@ -42,7 +45,7 @@ export const getModuleView = (
         return entry === undefined ? [] : [entry];
       })
     : [];
-  const isGroup = comparisons.length > 1;
+  const isGroup = group.length > 1 && comparisons.length > 0;
 
   return {
     Component,
