@@ -1085,6 +1085,10 @@ msgstr "Details: {0}"
 msgid "Akceptuję wybrane"
 msgstr "Accept selected"
 
+#: src/components/editor/LanguagesSection/LanguageRow/LanguageRow.tsx
+msgid "główny"
+msgstr "main"
+
 #: src/constants/quiz-draft.ts
 msgid "Tożsamość"
 msgstr "Identity"
@@ -1214,6 +1218,10 @@ msgstr "No answer affects the result"
 #: src/constants/home.ts
 msgid "+20K osób"
 msgstr "+20K people"
+
+#: src/components/editor/LanguagesSection/LanguagesSection.tsx
+msgid "Wszystkie teksty quizu w tym języku"
+msgstr "All the quiz's texts in this language"
 
 #: src/components/legal/LegalSummary/LegalSummary.tsx
 msgid "To skrót najważniejszych informacji. Wiążąca jest pełna treść dokumentu poniżej."
@@ -1930,6 +1938,10 @@ msgstr "Generacja Innowacja"
 msgid "Publikowanie i zarządzanie kampaniami reklamowymi w celu docierania do odpowiednich odbiorców i promowania produktów lub usług."
 msgstr "Publishing and managing advertising campaigns to reach the right audiences and promote products or services."
 
+#: src/components/editor/LanguagesSection/LanguageAdd/LanguageAdd.tsx
+msgid "Dodaj język"
+msgstr "Add a language"
+
 #: src/constants/quiz-draft.ts
 msgid "Organizacje"
 msgstr "Organisations"
@@ -2154,6 +2166,10 @@ msgstr "“{start}” and “{end}”: the reading is hidden"
 msgid "Orientacje na końcach osi. Na jednym końcu może być kilka orientacji."
 msgstr "The orientations at the ends of an axis. One end can have several orientations."
 
+#: src/components/editor/LanguagesSection/LanguagesSection.tsx
+msgid "Języki"
+msgstr "Languages"
+
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-halfway"
 msgid "Teraz już z górki"
@@ -2225,6 +2241,10 @@ msgstr "up"
 #: src/constants/home.ts
 msgid "Filozoficzny"
 msgstr "Philosophical"
+
+#: src/components/editor/LanguagesSection/LanguagesSection.tsx
+msgid "Usunąć język „{removedName}”?"
+msgstr "Remove the language “{removedName}”?"
 
 #: src/components/legal/LegalDocument/LegalDocumentHeader/LegalDocumentHeader.tsx
 msgid "Obowiązuje od"
@@ -2394,7 +2414,7 @@ msgstr "Gender"
 msgid "Nie znaleziono strony"
 msgstr "Page not found"
 
-#: src/components/shared/OrientationPill/OrientationPillRemove/OrientationPillRemove.tsx
+#: src/components/shared/RemoveButton/RemoveButton.tsx
 msgid "Usuń: {name}"
 msgstr "Remove: {name}"
 
