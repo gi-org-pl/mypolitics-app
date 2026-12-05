@@ -77,8 +77,14 @@ jobs:
           test -f storybook/index.html
           # Storybook is served from /storybook/, so its files must be
           # referenced relatively; an absolute path would break it here.
-          grep -q 'src="./sb-manager\|href="./sb-manager' storybook/index.html
-          ! grep -Eq '(src|href)="/' storybook/index.html
+          if ! grep -Eq '(src|href)="\./sb-manager' storybook/index.html; then
+            echo 'storybook/index.html does not reference ./sb-manager relatively' >&2
+            exit 1
+          fi
+          if grep -Eq '(src|href)="/' storybook/index.html; then
+            echo 'storybook/index.html references an absolute path' >&2
+            exit 1
+          fi
           cp index.html 404.html
           printf 'User-agent: *\nDisallow: /\n' > robots.txt
 
