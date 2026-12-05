@@ -262,7 +262,7 @@ msgstr "The address {email} belongs to an account created with {ownerName}. Sign
 msgid "Adres e-mail"
 msgstr "E-mail address"
 
-#: src/components/editor/RichTextField/RichTextLinkForm/RichTextLinkForm.tsx:38
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextLinkForm/RichTextLinkForm.tsx:28
 msgid "Adres linku"
 msgstr "Link address"
 
@@ -740,7 +740,7 @@ msgstr "Counting, but happy about it"
 msgid "Liczymy, nie oceniamy"
 msgstr "Counting, not judging"
 
-#: src/components/editor/RichTextField/RichTextLinkForm/RichTextLinkForm.tsx:23
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextLinkForm/RichTextLinkForm.tsx:19
 #: src/components/editor/RichTextField/RichTextToolbar/RichTextToolbar.tsx:48
 msgid "Link"
 msgstr "Link"
@@ -917,6 +917,7 @@ msgstr "The image could not be read."
 msgid "Nie udało się skopiować. Zaznacz identyfikator i skopiuj go ręcznie."
 msgstr "Copying failed. Select the identifier and copy it by hand."
 
+#: src/components/quiz/QuizLanding/QuizLandingLoadError/QuizLandingLoadError.tsx:19
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireLoadError/SurveyQuestionnaireLoadError.tsx:16
 msgid "Nie udało się wczytać quizu"
 msgstr "The quiz could not be loaded"
@@ -1411,6 +1412,10 @@ msgstr "Start the quiz"
 msgid "Rozpoczynamy trzecie czytanie"
 msgstr "Starting the third reading"
 
+#: src/components/quiz/QuizStartLink/QuizStartLink.tsx:21
+msgid "Rozwiąż quiz"
+msgstr "Take the quiz"
+
 #: src/components/quiz/QuizCard/QuizCardHeader/QuizCardToggle/QuizCardToggle.tsx:29
 msgid "Rozwiń"
 msgstr "Expand"
@@ -1460,6 +1465,7 @@ msgstr "Contents"
 msgid "Społecznościowe"
 msgstr "Community"
 
+#: src/components/quiz/QuizLanding/QuizLandingLoadError/QuizLandingLoadError.tsx:22
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireLoadError/SurveyQuestionnaireLoadError.tsx:19
 msgid "Sprawdź połączenie z internetem i spróbuj ponownie."
 msgstr "Check your internet connection and try again."
@@ -1481,6 +1487,7 @@ msgctxt "checkpoint-axis-puzzle-ask"
 msgid "Sprawdźmy intuicję"
 msgstr "Time to test your intuition"
 
+#: src/components/quiz/QuizLanding/QuizLandingLoadError/QuizLandingLoadError.tsx:31
 #: src/components/results/ResultsScreen/ResultsScreenNotice/ResultsScreenNotice.tsx:33
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireLoadError/SurveyQuestionnaireLoadError.tsx:28
 #: src/components/survey/SurveyResultsCalculation/SurveyResultsCalculation.constants.ts:8
@@ -1767,7 +1774,7 @@ msgstr "A hidden character is close to you"
 msgid "Usuń"
 msgstr "Delete"
 
-#: src/components/editor/RichTextField/RichTextLinkForm/RichTextLinkForm.tsx:58
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextLinkForm/RichTextLinkForm.tsx:45
 msgid "Usuń link"
 msgstr "Remove the link"
 
@@ -1830,6 +1837,7 @@ msgstr "Values"
 msgid "Wczytujemy wynik…"
 msgstr "Loading the result…"
 
+#: src/components/quiz/QuizLanding/QuizLandingLoading/QuizLandingLoading.tsx:9
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireLoading/SurveyQuestionnaireLoading.tsx:14
 msgid "Wczytywanie quizu"
 msgstr "Loading the quiz"
@@ -1875,7 +1883,7 @@ msgstr "Enter the name we will sign your quizzes with."
 msgid "Wpisz pełny adres e-mail, na przykład twoj@mail.com."
 msgstr "Enter a full e-mail address, for example your@mail.com."
 
-#: src/components/editor/RichTextField/RichTextLinkForm/RichTextLinkForm.tsx:44
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextLinkForm/RichTextLinkForm.tsx:34
 msgid "Wpisz pełny adres zaczynający się od https://"
 msgstr "Enter a full address starting with https://"
 
@@ -2047,7 +2055,7 @@ msgstr "Close"
 msgid "Zamknij menu nawigacji"
 msgstr "Close navigation menu"
 
-#: src/components/editor/RichTextField/RichTextLinkForm/RichTextLinkForm.tsx:54
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextLinkForm/RichTextLinkForm.tsx:41
 msgid "Zapisz"
 msgstr "Save"
 

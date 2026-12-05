@@ -22,7 +22,7 @@ import {
 } from "./result.fixture";
 
 const RESULT_PATH = `/results/${RESULT_ID}`;
-const QUIZ_PATH = "/quizzes/mypolitics";
+const QUIZ_PATH = "/surveys/mypolitics";
 const NARROW_VIEWPORT = { width: 360, height: 800 };
 // Longer than the stay of the loader, 6 seconds.
 const LEAVE_TIMEOUT_MS = 20_000;

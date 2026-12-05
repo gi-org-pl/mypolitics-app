@@ -47,8 +47,9 @@ import {
 import { singleCategorySurveyFixture } from "./survey-single-category.fixture";
 
 const HOME_PATH = "/";
-const QUIZ_PATH = "/quizzes/mypolitics";
-const UNKNOWN_QUIZ_PATH = "/quizzes/nie-ma-takiego-quizu";
+const LANDING_PATH = "/quizzes/mypolitics";
+const QUIZ_PATH = "/surveys/mypolitics";
+const UNKNOWN_QUIZ_PATH = "/surveys/nie-ma-takiego-quizu";
 const RESULTS_PATH = "/results/";
 const FEATURED_QUIZ = "myPolitics";
 const CATEGORIES_PROMPT = "Wybierz 1 najważniejszy dla Ciebie temat.";
@@ -301,7 +302,18 @@ test.describe("Feature: Questionnaire", () => {
         .click();
     });
 
-    await test.step('Then they are on the address of that quiz and see the categories to pick, with "Idziemy dalej" off', async () => {
+    await test.step("Then they are on the landing page of that quiz", async () => {
+      await expect(page).toHaveURL(LANDING_PATH);
+      await expect(
+        page.getByRole("heading", { level: 1, name: QUIZ_NAME }),
+      ).toBeVisible();
+    });
+
+    await test.step('When they press "Rozwiąż quiz"', async () => {
+      await page.getByRole("link", { name: "Rozwiąż quiz" }).click();
+    });
+
+    await test.step('Then they are on the questionnaire of that quiz and see the categories to pick, with "Idziemy dalej" off', async () => {
       await expect(page).toHaveURL(QUIZ_PATH);
       await expect(getCategoryGroup(page).getByRole("button")).toHaveText([
         "Gospodarka",
@@ -313,11 +325,16 @@ test.describe("Feature: Questionnaire", () => {
       await expect(
         page.getByRole("main").getByText(QUIZ_NAME, { exact: true }),
       ).toBeVisible();
-      expect(api.projectRequests).toHaveLength(1);
-      expect(api.projectRequests[0]).toContain(`/v1/project/${PROJECT_ID}`);
-      expect(api.surveyRequests).toHaveLength(1);
-      expect(api.surveyRequests[0]).toContain(`/v1/survey/${SURVEY_ID}`);
-      expect(api.surveyRequests[0]).toContain("lang=pl");
+      // Read once by the landing page and once by the questionnaire.
+      expect(api.projectRequests).toHaveLength(2);
+      for (const address of api.projectRequests) {
+        expect(address).toContain(`/v1/project/${PROJECT_ID}`);
+      }
+      expect(api.surveyRequests).toHaveLength(2);
+      for (const address of api.surveyRequests) {
+        expect(address).toContain(`/v1/survey/${SURVEY_ID}`);
+        expect(address).toContain("lang=pl");
+      }
     });
 
     await test.step("When they pick a category and continue", async () => {
