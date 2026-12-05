@@ -44,6 +44,7 @@ export const TopAnswerCard = ({ answer, axis }: TopAnswerCardProps) => {
         </span>
         <span className="flex items-center gap-1.5">
           <svg
+            aria-hidden="true"
             width="14"
             height="14"
             viewBox="0 0 14 14"

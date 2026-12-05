@@ -35,4 +35,15 @@ describe("<TopAnswerCard />", () => {
       expect(screen.getByText("w górę o 0.03")).toBeInTheDocument();
     });
   });
+
+  it("hides the direction icon: the direction is in the text", () => {
+    const { container } = renderWithI18n(
+      <TopAnswerCard answer={LEFT} axis="horizontal" />,
+    );
+
+    expect(container.querySelector("svg")).toHaveAttribute(
+      "aria-hidden",
+      "true",
+    );
+  });
 });

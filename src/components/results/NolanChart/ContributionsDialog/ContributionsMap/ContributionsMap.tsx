@@ -17,6 +17,7 @@ interface ContributionsMapProps {
   arrows: ResolvedCategoryArrow[];
   position: CompassPlanePoint; // the result, where the dot is drawn
   quadrants?: CompassMapQuadrants;
+  description: string; // what the map shows, for those who cannot see it
 }
 
 // How far beyond the drawing the quadrants and the axis lines reach, so that
@@ -41,12 +42,14 @@ const toPoints = (points: CompassPlanePoint[]): string =>
 // arrow per category that moved the position, in the category's colour and
 // numbered, the start ring at the centre and the dot of the result. The
 // zoom window says which part of the map is shown and how much it is
-// magnified; the magnification is written in a corner.
+// magnified; the magnification is written in a corner. The map is one image
+// with the description it is given.
 export const ContributionsMap = ({
   zoomWindow,
   arrows,
   position,
   quadrants,
+  description,
 }: ContributionsMapProps) => {
   const { t } = useLingui();
   const origin = toWindowPoint({ x: 0, y: 0 }, zoomWindow);
@@ -74,6 +77,8 @@ export const ContributionsMap = ({
   return (
     <div
       data-testid="contributions-map"
+      role="img"
+      aria-label={description}
       className="relative aspect-square w-full min-w-0 overflow-hidden rounded-xl bg-white"
     >
       <svg

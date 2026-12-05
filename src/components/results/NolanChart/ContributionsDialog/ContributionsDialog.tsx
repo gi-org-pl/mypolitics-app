@@ -13,6 +13,7 @@ import { CategoryStops } from "./CategoryStops/CategoryStops";
 import type { ContributionsDialogProps } from "./ContributionsDialog.types";
 import { ContributionsMap } from "./ContributionsMap/ContributionsMap";
 import { TopAnswerCard } from "./TopAnswerCard/TopAnswerCard";
+import { useArrowMoves } from "./utils/useArrowMoves";
 
 const toHeading = (name: string): string =>
   name.charAt(0).toLocaleUpperCase() + name.slice(1);
@@ -31,6 +32,16 @@ export const ContributionsDialog = ({
   onClose,
 }: ContributionsDialogProps) => {
   const { t } = useLingui();
+  const toMoves = useArrowMoves();
+  const arrowLines = contributions.arrows
+    .filter(({ kind }) => kind === "arrow")
+    .map(
+      (arrow) => t`${arrow.number}. ${arrow.categoryName}: ${toMoves(arrow)}.`,
+    );
+  const mapDescription =
+    arrowLines.length > 0
+      ? arrowLines.join(" ")
+      : t`Odpowiedzi prawie nie przesunęły pozycji.`;
   const axes: ["horizontal" | "vertical", string, ResolvedTopAnswers][] = [
     ["horizontal", horizontalName, contributions.horizontal],
     ["vertical", verticalName, contributions.vertical],
@@ -65,6 +76,7 @@ export const ContributionsDialog = ({
             arrows={contributions.arrows}
             position={contributions.position}
             quadrants={quadrants}
+            description={mapDescription}
           />
           <CategoryStops arrows={contributions.arrows} />
           {hasAnswers && (
@@ -77,16 +89,16 @@ export const ContributionsDialog = ({
                 ([axis, name, top]) =>
                   top.answers.length > 0 && (
                     <div key={axis} className="flex flex-col gap-2">
-                      <p className="text-xs leading-4 text-gi-dark-gray">
+                      <h4 className="text-xs leading-4 font-normal text-gi-dark-gray">
                         {toHeading(name)}
-                      </p>
-                      {top.answers.map((answer) => (
-                        <TopAnswerCard
-                          key={answer.questionNumber}
-                          answer={answer}
-                          axis={axis}
-                        />
-                      ))}
+                      </h4>
+                      <ul className="flex flex-col gap-2">
+                        {top.answers.map((answer) => (
+                          <li key={answer.questionNumber}>
+                            <TopAnswerCard answer={answer} axis={axis} />
+                          </li>
+                        ))}
+                      </ul>
                       {top.tiedCount > 0 && (
                         <p className="text-xs leading-4 text-gi-dark-gray">
                           <Plural
