@@ -4,6 +4,7 @@ import { ErrorBoundary } from "@/components/shared/ErrorBoundary/ErrorBoundary";
 import { AuthDialogContext } from "@/utils/auth/authDialogContext";
 
 import type { AuthDialogProviderProps } from "./AuthDialogProvider.types";
+import { isAuthDialogLoadError } from "./utils/isAuthDialogLoadError";
 import { loadAuthDialog } from "./utils/loadAuthDialog";
 import { useAuthRequest } from "./utils/useAuthRequest";
 
@@ -21,20 +22,35 @@ const createAuthDialog = () => lazy(loadAuthDialog);
 // downloaded when it is first asked for: until then nothing stands in for it.
 // When the download fails - offline, or a new release removed the file - the
 // request is cancelled and the page stays as it was, instead of the error
-// screen taking its place; the next request downloads the dialog again.
+// screen taking its place; the next request downloads the dialog again. An
+// error inside the dialog is not hidden that way: it is thrown on, to the
+// error screen of the route, as any other error of the app.
 export const AuthDialogProvider = ({ children }: AuthDialogProviderProps) => {
   const { request, requireAuth, cancel } = useAuthRequest();
   const [AuthDialog, setAuthDialog] = useState(createAuthDialog);
-  const handleLoadError = useCallback(() => {
-    setAuthDialog(createAuthDialog);
-    cancel();
-  }, [cancel]);
+  const [dialogError, setDialogError] = useState<{ error: unknown }>();
+  const handleDialogError = useCallback(
+    (error: unknown) => {
+      cancel();
+
+      if (isAuthDialogLoadError(error)) {
+        setAuthDialog(createAuthDialog);
+      } else {
+        setDialogError({ error });
+      }
+    },
+    [cancel],
+  );
+
+  if (dialogError) {
+    throw dialogError.error;
+  }
 
   return (
     <AuthDialogContext value={requireAuth}>
       {children}
       {request && (
-        <ErrorBoundary onError={handleLoadError}>
+        <ErrorBoundary onError={handleDialogError}>
           <Suspense fallback={null}>
             <AuthDialog intent={request.intent} onClose={cancel} />
           </Suspense>
