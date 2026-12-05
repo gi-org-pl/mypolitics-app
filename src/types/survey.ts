@@ -13,6 +13,7 @@ export interface SurveyPossibleAnswer {
   text: string;
   weight: number; // 0 when missing or not a number
   orientationIds: string[]; // only orientations the quiz has
+  step?: SurveyAnswerKind; // the scale step a quiz draft names; read before the text
 }
 
 export interface SurveyQuestion {
