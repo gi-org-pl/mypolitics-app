@@ -2,6 +2,10 @@ import { z } from "zod";
 
 // The utils of the legal documents also run inside the Vite config, which
 // does not resolve the `@` alias, so they import each other by relative paths.
+import {
+  LEGAL_SUMMARY_ICON_NAMES,
+  LEGAL_SUMMARY_SIZE,
+} from "../../constants/legal";
 import { trimmedTextSchema } from "../zod/trimmedTextSchema";
 
 // A day of the calendar written as YYYY-MM-DD: 2023-02-30 has the form but
@@ -38,6 +42,31 @@ const historyLineSchema = z
     }),
   );
 
+// One `summary` line: "icon | heading | text | anchor of the section".
+const summaryLineSchema = z
+  .string()
+  .transform((line) => {
+    const [icon, heading, ...rest] = line.split("|").map((part) => part.trim());
+
+    return {
+      icon,
+      heading,
+      text: rest.slice(0, -1).join(" | "),
+      section: rest.at(-1),
+    };
+  })
+  .pipe(
+    z.object({
+      icon: z.enum(LEGAL_SUMMARY_ICON_NAMES),
+      heading: trimmedTextSchema,
+      text: trimmedTextSchema,
+      section: trimmedTextSchema,
+    }),
+  );
+
+const toLines = (value?: string | string[]): string[] =>
+  value === undefined ? [] : Array.isArray(value) ? value : [value];
+
 // The front matter of a legal document. The version in force has to be in
 // its history, so that the list of versions on the page always shows it.
 export const legalFrontMatterSchema = z
@@ -53,6 +82,21 @@ export const legalFrontMatterSchema = z
       .union([z.string(), z.array(z.string())])
       .transform((value) => (Array.isArray(value) ? value : [value]))
       .pipe(z.array(historyLineSchema).min(1)),
+    summary: z
+      .union([z.string(), z.array(z.string())])
+      .optional()
+      .transform(toLines)
+      .pipe(
+        z
+          .array(summaryLineSchema)
+          .refine(
+            (items) =>
+              items.length === 0 ||
+              (items.length >= LEGAL_SUMMARY_SIZE.min &&
+                items.length <= LEGAL_SUMMARY_SIZE.max),
+            `A summary has ${LEGAL_SUMMARY_SIZE.min} to ${LEGAL_SUMMARY_SIZE.max} points`,
+          ),
+      ),
   })
   .refine(
     ({ version, history }) =>

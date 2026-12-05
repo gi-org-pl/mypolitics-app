@@ -7,6 +7,12 @@ description: Polityka prywatności myPolitics: jakie dane zbieramy, w jakim celu
 version: "1.0"
 lastUpdated: 2023-09-17
 history: 1.0 | 2023-09-17 | Treść przeniesiona bez zmian z poprzedniej wersji serwisu.
+# The summary is a draft awaiting the owner's approval (#300). Not binding.
+summary: data | Jakie dane zbieramy | Przy zakładaniu konta m.in. dane kontaktowe i dane logowania, a z ankiet opinie w formie zagregowanej i anonimowej. Poza danymi niezbędnymi to Ty decydujesz, ile danych podajesz. | jakie-dane-sa-gromadzone
+summary: purpose | Po co je przetwarzamy | Do prowadzenia kont, rozwijania serwisu, anonimowych badań i statystyk, obowiązków prawnych i celów technicznych. Komunikacja marketingowa tylko za osobną zgodą. | cele-przetwarzania-danych
+summary: time | Jak długo je przechowujemy | Tak długo, jak to konieczne według tej polityki i przepisów prawa. | jakie-dane-sa-gromadzone
+summary: protection | Poglądy i inne dane szczególne | Ich przetwarzanie wymaga osobnej zgody, którą może wyrazić osoba po 16. roku życia. Zgodę możesz wycofać w każdej chwili. | czym-sa-specjalne-kategorie-danych
+summary: rights | Twoje prawa | Możesz żądać dostępu do danych, ich poprawienia, usunięcia, ograniczenia przetwarzania i wnieść sprzeciw. Pytania o dane wyślij na biuro@mypolitics.pl. | prawa-uzytkownika
 ---
 
 *myPolitics* jest inicjatywą, która dba o transparentność funkcjonowania, bezpieczeństwo danych i społeczną odpowiedzialność przetwarzania informacji. Bez zaufania osób korzystających z platformy, nie moglibyśmy tworzyć badań, które pomagają w podejmowaniu trafniejszych decyzji i odpowiadają na pytania dotyczące m.in. trendów społecznych.

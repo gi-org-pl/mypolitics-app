@@ -58,6 +58,17 @@ describe("getLegalDocument()", () => {
       }
     });
 
+    it("has a summary of four to six points, each leading to a section", () => {
+      const ids = document.headings.map((heading) => heading.id);
+
+      expect(document.summary.length).toBeGreaterThanOrEqual(4);
+      expect(document.summary.length).toBeLessThanOrEqual(6);
+
+      for (const item of document.summary) {
+        expect(ids).toContain(item.section);
+      }
+    });
+
     it("leaves the first heading level to the title of the page", () => {
       expect(document.html).not.toMatch(/<h1\b/);
     });
