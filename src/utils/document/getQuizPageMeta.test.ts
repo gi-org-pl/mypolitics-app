@@ -105,3 +105,35 @@ describe("structured data of the page of a quiz", () => {
     expect(blocks("wyborczy-2023")).toEqual([]);
   });
 });
+
+describe("share image of the page of a quiz", () => {
+  it("is the quiz's own image, by its absolute address, type, size and text", () => {
+    expect(getQuizPageMeta("prezydencki2025", MATCHES)).toEqual(
+      expect.arrayContaining([
+        {
+          property: "og:image",
+          content: "https://mypolitics.pl/quizzes/prezydencki2025/share.png",
+        },
+        { property: "og:image:type", content: "image/png" },
+        { property: "og:image:width", content: "1200" },
+        { property: "og:image:height", content: "630" },
+        {
+          property: "og:image:alt",
+          content: "Quiz prezydencki 2025 - quiz myPolitics",
+        },
+        {
+          name: "twitter:image",
+          content: "https://mypolitics.pl/quizzes/prezydencki2025/share.png",
+        },
+      ]),
+    );
+  });
+
+  it("names each image tag once, replacing the image of the site", () => {
+    const images = getQuizPageMeta("mypolitics", MATCHES).filter(
+      (tag) => "property" in tag && tag.property === "og:image",
+    );
+
+    expect(images).toHaveLength(1);
+  });
+});

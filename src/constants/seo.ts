@@ -47,14 +47,21 @@ export const AI_CRAWLERS: readonly string[] = [
 // "indeksować też wyniki, nie zawierają danych osobowych").
 export const AI_CRAWLER_DISALLOWED_PATHS: readonly string[] = [PATHS.signIn()];
 
+// The link preview image of every quiz the app has a page for, drawn when the
+// app is built.
+export const SHARE_IMAGE_PATHS: readonly string[] = Object.keys(
+  QUIZ_PROJECT_IDS,
+).map((slug) => PATHS.quizShareImage(slug));
+
 // What is written out when the app is built: the indexable pages as HTML,
 // the sign-in page, which is not indexed but whose head - its title and its
-// `noindex` - still has to reach a crawler that runs no scripts, and the
-// files for language models. A result cannot be prerendered: it is created
-// after the build.
+// `noindex` - still has to reach a crawler that runs no scripts, the share
+// images and the files for language models. A result cannot be prerendered:
+// it is created after the build.
 export const PRERENDER_PATHS: readonly string[] = [
   ...INDEXABLE_PATHS,
   PATHS.signIn(),
+  ...SHARE_IMAGE_PATHS,
   ...LLMS_PATHS,
 ];
 

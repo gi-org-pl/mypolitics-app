@@ -49,6 +49,10 @@ msgstr "{count, plural, one {Wybierz # najważniejszy dla Ciebie temat.} few {Wy
 msgid "{label} (otwiera się w nowej karcie)"
 msgstr "{label} (otwiera się w nowej karcie)"
 
+#: src/utils/document/getQuizPageMeta.ts:52
+msgid "{name} - quiz myPolitics"
+msgstr "{name} - quiz myPolitics"
+
 #: src/components/survey/SurveyCheckpointPositionPuzzle/utils/usePositionPuzzleDescription.ts:25
 msgid "{name} jest blisko Ciebie"
 msgstr "{name} jest blisko Ciebie"
