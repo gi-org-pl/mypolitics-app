@@ -52,7 +52,6 @@ export const SortableQuestions = ({
             >
               <button
                 type="button"
-                aria-label={`Przeciągnij: ${QUESTIONS[id]}`}
                 {...item.handleProps}
                 className="flex size-8 cursor-grab items-center justify-center rounded-full text-gi-gray hover:bg-gi-ash"
               >

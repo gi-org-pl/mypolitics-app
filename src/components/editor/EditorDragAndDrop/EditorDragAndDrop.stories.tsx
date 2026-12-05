@@ -20,9 +20,9 @@ export const Playground: Story = {};
 // its plus.
 export const DraggingOverASlot: Story = {
   play: async ({ canvasElement }) => {
-    const grip = within(canvasElement).getAllByRole("button", {
-      name: /Rowerzysta/,
-    })[0];
+    const grip = within(canvasElement).getByRole("button", {
+      name: "Przeciągnij: Rowerzysta",
+    });
 
     grip.focus();
     await userEvent.keyboard(" ");

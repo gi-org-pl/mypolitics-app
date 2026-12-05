@@ -15,6 +15,9 @@ describe("<EditorDragAndDrop />", () => {
       );
 
       expect(grips).toHaveLength(2);
+      expect(
+        screen.getByRole("button", { name: "Przeciągnij: Kierowca" }),
+      ).toBe(grips[1]);
       expect(screen.getByText(/Aby podnieść, naciśnij spację/)).toBeTruthy();
     });
 

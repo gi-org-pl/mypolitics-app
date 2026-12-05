@@ -43,12 +43,12 @@ msgstr "„{start}” i „{end}”: wyższy wynik po stronie „{leading}”"
 
 #. placeholder {0}: labelOf(active)
 #. placeholder {1}: labelOf(over)
-#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:22
+#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:23
 msgid "{0} nad: {1}."
 msgstr "{0} nad: {1}."
 
 #. placeholder {0}: labelOf(active)
-#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:22
+#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:24
 msgid "{0} poza miejscem upuszczenia."
 msgstr "{0} poza miejscem upuszczenia."
 
@@ -286,7 +286,7 @@ msgid "Algorytm jest jawny"
 msgstr "Algorytm jest jawny"
 
 #. placeholder {0}: labelOf(active)
-#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:25
+#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:30
 msgid "Anulowano przeciąganie: {0}."
 msgstr "Anulowano przeciąganie: {0}."
 
@@ -924,7 +924,7 @@ msgid "Obradujemy przy okrągłym stole"
 msgstr "Obradujemy przy okrągłym stole"
 
 #. placeholder {0}: labelOf(active)
-#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:24
+#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:28
 msgid "Odłożono: {0}."
 msgstr "Odłożono: {0}."
 
@@ -1177,6 +1177,11 @@ msgstr "Proszę, proszę"
 #: src/components/shared/Footer/FooterLegal/FooterLegal.constants.ts:7
 msgid "Prywatność"
 msgstr "Prywatność"
+
+#: src/components/editor/EditorSortableList/SortableItem/SortableItem.tsx:36
+#: src/utils/editor-dnd/useDragSource.ts:21
+msgid "Przeciągnij: {label}"
+msgstr "Przeciągnij: {label}"
 
 #: src/components/survey/SurveyCheckpointStats/utils/useStatsSliceNames.ts:11
 msgid "Przeciw"
@@ -1584,7 +1589,7 @@ msgstr "Ukryta postać jest blisko Ciebie"
 
 #. placeholder {0}: labelOf(active)
 #. placeholder {1}: labelOf(over)
-#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:24
+#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:27
 msgid "Upuszczono {0} na: {1}."
 msgstr "Upuszczono {0} na: {1}."
 
