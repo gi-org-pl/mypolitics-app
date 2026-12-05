@@ -8,6 +8,9 @@ import { DEBUG_ON, DEBUG_STORAGE_KEY } from "@/constants/debug";
 
 import { DebugMode } from "./DebugMode";
 
+// The badge is a chunk of its own; its first load in a test can take a while.
+const LAZY_LOAD_MS = 10_000;
+
 const renderAt = (entry: string) =>
   render(
     <I18nProvider i18n={i18n}>
@@ -24,7 +27,9 @@ describe("<DebugMode />", () => {
     it("shows the badge", async () => {
       renderAt("/?debug");
 
-      expect(await screen.findByRole("status")).toHaveTextContent("Debug");
+      expect(
+        await screen.findByRole("status", {}, { timeout: LAZY_LOAD_MS }),
+      ).toHaveTextContent("Debug");
     });
   });
 
@@ -34,7 +39,9 @@ describe("<DebugMode />", () => {
 
       renderAt("/results/abc");
 
-      expect(await screen.findByRole("status")).toBeInTheDocument();
+      expect(
+        await screen.findByRole("status", {}, { timeout: LAZY_LOAD_MS }),
+      ).toBeInTheDocument();
     });
   });
 
@@ -50,9 +57,11 @@ describe("<DebugMode />", () => {
     it("turns the mode off and the badge goes", async () => {
       renderAt("/?debug=1");
 
-      const button = await screen.findByRole("button", {
-        name: "Wyłącz tryb debugowania",
-      });
+      const button = await screen.findByRole(
+        "button",
+        { name: "Wyłącz tryb debugowania" },
+        { timeout: LAZY_LOAD_MS },
+      );
 
       act(() => fireEvent.click(button));
 

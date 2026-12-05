@@ -1,5 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import type { ReactNode } from "react";
+import { renderToString } from "react-dom/server";
 import { MemoryRouter, useLocation } from "react-router";
 import { afterEach, describe, expect, it } from "vitest";
 
@@ -23,6 +24,20 @@ describe("useDebugMode()", () => {
 
       expect(result.current.mode.isActive).toBe(true);
       expect(sessionStorage.getItem(DEBUG_STORAGE_KEY)).toBe(DEBUG_ON);
+    });
+  });
+
+  describe("given a render before mount, as when a page is written to HTML", () => {
+    it("is off, so that the first render in the browser matches the page", () => {
+      const Probe = () => <p>{String(useDebugMode().isActive)}</p>;
+
+      expect(
+        renderToString(
+          <MemoryRouter initialEntries={["/?debug"]}>
+            <Probe />
+          </MemoryRouter>,
+        ),
+      ).toBe("<p>false</p>");
     });
   });
 

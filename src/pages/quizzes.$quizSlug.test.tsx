@@ -30,6 +30,8 @@ const NOT_FOUND_HEADING = /to jest błąd 404/i;
 const PROMPT = "Wybierz 1 najważniejszy dla Ciebie temat.";
 const RESULT_PAGE = "Strona wyniku";
 const DEBUG_PANEL = "Panel debugowania";
+// The debug panel is a chunk of its own; its first load in a test takes a while.
+const LAZY_LOAD_MS = 10_000;
 // The stay of the loader: five lines, one every 1.2 seconds.
 const LOADER_STAY_MS = 5 * 1200;
 
@@ -184,7 +186,11 @@ describe("<QuizPage />", () => {
       renderPage("/quizzes/mypolitics?debug");
 
       expect(
-        await screen.findByRole("complementary", { name: DEBUG_PANEL }),
+        await screen.findByRole(
+          "complementary",
+          { name: DEBUG_PANEL },
+          { timeout: LAZY_LOAD_MS },
+        ),
       ).toBeInTheDocument();
       expect(screen.getByRole("group", { name: PROMPT })).toBeInTheDocument();
     });

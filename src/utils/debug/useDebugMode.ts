@@ -1,4 +1,4 @@
-import { useCallback, useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 
 import { DEBUG_ON, DEBUG_PARAM, DEBUG_STORAGE_KEY } from "@/constants/debug";
@@ -15,23 +15,31 @@ interface DebugMode {
 // written to the tab's storage, so the mode outlives the address; turning it
 // off puts the off value into the address, which every reader of the mode
 // sees at once.
+//
+// The mode is off on the first render and read after mount: a page written to
+// HTML at build time (the legal documents) is rendered first without the
+// address's parameters or the tab's storage, and the first render in the
+// browser has to match it.
 export const useDebugMode = (): DebugMode => {
   const { pathname, search, hash } = useLocation();
   const navigate = useNavigate();
-  const isActive = readDebugMode(search, getSafeSessionStorage());
+  const [isMounted, setIsMounted] = useState(false);
+  const isRequested = readDebugMode(search, getSafeSessionStorage());
   const hasParam = new URLSearchParams(search).has(DEBUG_PARAM);
+
+  useEffect(() => setIsMounted(true), []);
 
   useEffect(() => {
     if (!hasParam) return;
 
     const storage = getSafeSessionStorage();
 
-    if (isActive) {
+    if (isRequested) {
       storage?.setItem(DEBUG_STORAGE_KEY, DEBUG_ON);
     } else {
       storage?.removeItem(DEBUG_STORAGE_KEY);
     }
-  }, [hasParam, isActive]);
+  }, [hasParam, isRequested]);
 
   const turnOff = useCallback(() => {
     const params = new URLSearchParams(search);
@@ -41,5 +49,5 @@ export const useDebugMode = (): DebugMode => {
     navigate({ pathname, search: params.toString(), hash }, { replace: true });
   }, [hash, navigate, pathname, search]);
 
-  return { isActive, turnOff };
+  return { isActive: isMounted && isRequested, turnOff };
 };

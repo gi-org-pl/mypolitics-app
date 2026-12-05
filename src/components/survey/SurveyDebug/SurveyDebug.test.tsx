@@ -10,6 +10,9 @@ import { createStartedSession } from "@/utils/vitest/survey/createStartedSession
 
 import { SurveyDebug } from "./SurveyDebug";
 
+// The panel is a chunk of its own; its first load in a test takes a while.
+const LAZY_LOAD_MS = 10_000;
+
 const renderAt = (entry: string) => {
   getSurveySessionStore(debugSurvey).setState(
     createStartedSession(debugSurvey),
@@ -33,7 +36,11 @@ describe("<SurveyDebug />", () => {
       renderAt("/quizzes/mypolitics?debug");
 
       expect(
-        await screen.findByRole("complementary", { name: "Panel debugowania" }),
+        await screen.findByRole(
+          "complementary",
+          { name: "Panel debugowania" },
+          { timeout: LAZY_LOAD_MS },
+        ),
       ).toBeInTheDocument();
     });
   });
