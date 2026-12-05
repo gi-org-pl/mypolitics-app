@@ -50,9 +50,9 @@ describe("<LegalDocument />", () => {
           .getAllByRole("link", { hidden: true })
           .map((link) => link.getAttribute("href")),
       ).toEqual([
-        "#cele-przetwarzania-danych",
-        "#szczegoly",
-        "#uzywane-pliki-cookies",
+        "/#cele-przetwarzania-danych",
+        "/#szczegoly",
+        "/#uzywane-pliki-cookies",
       ]);
     });
 
