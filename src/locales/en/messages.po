@@ -873,7 +873,7 @@ msgstr "The {inflectedName} window was closed before signing in finished. Please
 msgid "Orientacja seksualna"
 msgstr "Sexual orientation"
 
-#: src/components/shared/Header/Header.tsx:46
+#: src/components/shared/Header/Header.tsx:51
 msgid "Otwórz menu nawigacji"
 msgstr "Open navigation menu"
 
@@ -1192,7 +1192,7 @@ msgid "Statystyki: {name}"
 msgstr "Statistics: {name}"
 
 #: src/components/shared/Error404/Error404.tsx:39
-#: src/components/shared/Header/Header.tsx:27
+#: src/components/shared/Header/Header.tsx:30
 msgid "Strona główna"
 msgstr "Home page"
 
@@ -1590,7 +1590,7 @@ msgstr "Instead of politics, let's argue about music!"
 msgid "Zamknij"
 msgstr "Close"
 
-#: src/components/shared/Header/Header.tsx:46
+#: src/components/shared/Header/Header.tsx:51
 msgid "Zamknij menu nawigacji"
 msgstr "Close navigation menu"
 
