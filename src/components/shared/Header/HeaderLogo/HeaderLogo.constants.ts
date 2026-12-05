@@ -1,4 +1,9 @@
-import type { LogoBeat, LogoRestPiece, LogoRow } from "./HeaderLogo.types";
+import type {
+  LogoBeat,
+  LogoColourFamily,
+  LogoRestPiece,
+  LogoRow,
+} from "./HeaderLogo.types";
 
 // The drawing of mypolitics-primary-blue-on-light.svg from gi-org-pl/product
 // (mypolitics/assets/visual-identity/logo/), the logo the header rests on. The
@@ -100,9 +105,10 @@ export const LOGO_ROWS: readonly LogoRow[] = [
 
 // The animation, about 2 s. Every bar starts from the logo at rest and plays
 // the same three movements; each bar starts a little after the one above it.
-// The gaps swing to the mirrored places while the pieces take the quiz
-// colours, meet in the middle, and slide back home while the pieces take the
-// blue colours again - so the animation begins and ends on the logo at rest.
+// The gaps swing to the mirrored places while the pieces fade to the quiz
+// colours, meet in the middle, and slide back home while the pieces fade to
+// the blue colours again - so the animation begins and ends on the logo at
+// rest.
 export const LOGO_ROW_DELAY_MS = 80;
 export const LOGO_BEATS: readonly LogoBeat[] = [
   { startMs: 0, durationMs: 450, gapByRow: [72, 36, 72], family: "quiz" },
@@ -115,6 +121,25 @@ export const LOGO_BEATS: readonly LogoBeat[] = [
   },
 ];
 export const LOGO_ANIMATION_MS = 1960;
+
+// Where each colour family lies on the way from blue to quiz.
+export const LOGO_FAMILY_QUIZ_SHARE: Readonly<
+  Record<LogoColourFamily, number>
+> = {
+  blue: 0,
+  quiz: 1,
+};
+
+// How a fill class names its token: Tailwind reads `fill-mp-red` from
+// `--color-mp-red`. A blend is written with the tokens themselves, so that it
+// takes the colours of the palette as the classes do.
+export const LOGO_FILL_CLASS_PREFIX = "fill-";
+export const LOGO_COLOUR_TOKEN_PREFIX = "--color-";
+
+// The colour space two fills are blended in. Oklab is even to the eye, so
+// the middle of a blend looks halfway between its ends; sRGB would give a
+// darker, muddier middle.
+export const LOGO_BLEND_COLOUR_SPACE = "oklab";
 
 // How far along a corner its curve handles reach, as a share of the radius:
 // the usual cubic approximation of a quarter circle, which the brand file
