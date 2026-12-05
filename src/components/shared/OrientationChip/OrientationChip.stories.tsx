@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { GLYPHS } from "@/constants/image.fixtures";
+import { AVATAR_IDENTITIES } from "@/utils/avatar/config/avatarIdentities.fixtures";
 import { OrientationChip } from "./OrientationChip";
 
 const iconUrl = `data:image/svg+xml,${encodeURIComponent(
@@ -124,5 +125,21 @@ export const Glyph: Story = {
     name: "Tradycjonalizm",
     imageUrl: GLYPHS.traditionalism,
     color: "#1ABC9C",
+  },
+};
+
+// An orientation of a quiz made in the editor: its avatar beside the name.
+export const Avatar: Story = {
+  args: {
+    avatar: { kind: "drawing" as const, config: AVATAR_IDENTITIES[0].config },
+    color: AVATAR_IDENTITIES[0].disc,
+  },
+};
+
+export const QuietAvatar: Story = {
+  args: {
+    avatar: { kind: "drawing" as const, config: AVATAR_IDENTITIES[0].config },
+    color: AVATAR_IDENTITIES[0].disc,
+    look: "quiet",
   },
 };

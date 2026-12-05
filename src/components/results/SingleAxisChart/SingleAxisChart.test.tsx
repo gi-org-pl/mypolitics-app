@@ -1,7 +1,7 @@
-import { fireEvent, screen } from "@testing-library/react";
+import { fireEvent, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-
 import type { Orientation } from "@/types/orientation";
+import { AVATAR_IDENTITIES } from "@/utils/avatar/config/avatarIdentities.fixtures";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { SingleAxisChart } from "./SingleAxisChart";
@@ -455,6 +455,26 @@ describe("<SingleAxisChart />", () => {
       expect(
         screen.getByRole("region", { name: "Radykalizm" }),
       ).toBeInTheDocument();
+    });
+  });
+
+  describe("given avatar keys", () => {
+    it("draws the avatar in the title chip", () => {
+      renderWithI18n(
+        <SingleAxisChart
+          orientation={{
+            ...radicalism,
+            avatar: { kind: "drawing", config: AVATAR_IDENTITIES[0].config },
+          }}
+          value={69}
+        />,
+      );
+
+      expect(
+        within(screen.getByTestId("orientation-chip")).getByTestId(
+          "avatar-renderer",
+        ),
+      ).toBeTruthy();
     });
   });
 });

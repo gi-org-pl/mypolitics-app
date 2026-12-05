@@ -31,6 +31,7 @@
         },
         "color": "#009688",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615683215525-leseferyzm.png",
+        "avatar": "1;3;1:20",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -45,6 +46,7 @@
         },
         "color": "#f44336",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615683236442-bank.png",
+        "avatar": "1;3;1:22",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -59,6 +61,7 @@
         },
         "color": "#03a9f4",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615683344692-progress.png",
+        "avatar": "1;3;1:53",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -73,6 +76,7 @@
         },
         "color": "#e91e63",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615683365227-balance.png",
+        "avatar": "1;3;1:47",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -87,6 +91,7 @@
         },
         "color": "#4caf50",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615683500103-ecologism.png",
+        "avatar": "1;3;1:2",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -101,6 +106,7 @@
         },
         "color": "#ff9800",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615683509013-industrialism.png",
+        "avatar": "1;3;1:23",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -115,6 +121,7 @@
         },
         "color": "#ff1d10",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615684805107-desoc.png",
+        "avatar": "1;3;1:1",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -129,6 +136,7 @@
         },
         "color": "#ffeb3b",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615684860811-libertarian.png",
+        "avatar": "1;3;1:20",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -143,6 +151,7 @@
         },
         "color": "#009688",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615684946854-gnde.png",
+        "avatar": "1;3;1:2",
         "explanation": null,
         "linkedOrientations": []
       },

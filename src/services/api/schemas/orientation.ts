@@ -41,7 +41,9 @@ export const orientationResponseSchema = z.object({
   type: orientationTypeResponseSchema.optional().catch(undefined),
   generalName: packedTextSchema(packedNameResponseSchema),
   logoUrl: packedTextSchema(packedImageResponseSchema),
-  color: text,
+  // A colour or a palette id; the id may come as a number.
+  color: z.union([trimmedTextSchema, z.number()]).optional().catch(undefined),
+  avatar: text, // the avatar string, see constants/avatar/avatarRegistry
   description: packedTextSchema(packedDescriptionResponseSchema),
   explanation: text,
   linkedOrientations: z.array(z.unknown()).optional().catch(undefined),
