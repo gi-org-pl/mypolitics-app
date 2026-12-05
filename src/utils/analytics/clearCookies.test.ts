@@ -7,6 +7,10 @@ import {
 
 import { clearCookies } from "./clearCookies";
 
+// The cookies of the document by name, in no particular order: browsers do
+// not keep the order in which cookies were set or removed.
+const readCookies = () => document.cookie.split("; ").filter(Boolean).sort();
+
 const setCookie = (pair: string) => {
   // biome-ignore lint/suspicious/noDocumentCookie: the test sets the cookies it then expects to be removed.
   document.cookie = `${pair}; path=/`;
@@ -37,7 +41,7 @@ describe("clearCookies()", () => {
 
       clearCookies(ANALYTICS_COOKIE_PATTERN);
 
-      expect(document.cookie).toBe("_gcl_au=1.1.1; theme=dark");
+      expect(readCookies()).toEqual(["_gcl_au=1.1.1", "theme=dark"]);
     });
   });
 
@@ -50,7 +54,7 @@ describe("clearCookies()", () => {
 
       clearCookies(AD_COOKIE_PATTERN);
 
-      expect(document.cookie).toBe("_ga=GA1.1.1; theme=dark");
+      expect(readCookies()).toEqual(["_ga=GA1.1.1", "theme=dark"]);
     });
   });
 

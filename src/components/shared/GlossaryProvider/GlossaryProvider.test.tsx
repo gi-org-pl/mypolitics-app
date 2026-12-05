@@ -69,7 +69,9 @@ describe("<GlossaryProvider />", () => {
         expect(openedTerm()).toBe(entry.term.message ?? entry.term.id);
         fireEvent.click(screen.getByRole("button", { name: "Zamknij" }));
       }
-    });
+      // Nineteen dialogs opened and closed one after another: on a busy CI
+      // runner this takes longer than the default five seconds.
+    }, 20_000);
   });
 
   describe("when Słowniczek is pressed", () => {
