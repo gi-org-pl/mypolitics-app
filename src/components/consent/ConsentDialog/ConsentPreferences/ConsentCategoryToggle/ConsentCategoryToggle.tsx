@@ -18,9 +18,9 @@ export const ConsentCategoryToggle = ({
   const descriptionId = useId();
 
   return (
-    <div data-script={id} className="flex flex-col gap-2 text-[0.8rem]">
+    <div data-script={id} className="flex flex-col gap-2 leading-[1.3]">
       <div className="flex w-full max-w-60 items-center justify-between gap-4">
-        <label htmlFor={switchId} className="text-base font-bold">
+        <label htmlFor={switchId} className="text-base leading-[1.3] font-bold">
           {name}
         </label>
         <Switch

@@ -23,7 +23,10 @@ export const ConsentQuestion = ({ titleId }: ConsentQuestionProps) => {
   return (
     <div className="flex max-h-[66vh] flex-col">
       <div className="mb-4 flex max-w-full flex-col gap-3 overflow-y-auto text-[0.8rem]">
-        <h2 id={titleId} className={CONSENT_DIALOG_TITLE_CLASS_NAME}>
+        <h2
+          id={titleId}
+          className={`${CONSENT_DIALOG_TITLE_CLASS_NAME} text-[1.2rem]`}
+        >
           <Trans>Cenimy Twoją prywatność</Trans>
         </h2>
         <p>

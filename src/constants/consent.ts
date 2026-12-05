@@ -36,6 +36,7 @@ export const CONSENT_POLICY_PATH = `${PATHS.privacy}#uzywane-pliki-cookies`;
 export const CONSENT_DIALOG_BUTTONS_CLASS_NAME =
   "flex shrink-0 flex-col gap-2 md:flex-row md:justify-end";
 
-// The title of each view of the cookie dialog.
+// The title of each view of the cookie dialog. Each view sets its own size,
+// as the legacy app did.
 export const CONSENT_DIALOG_TITLE_CLASS_NAME =
-  "font-(family-name:--font-family-poppins) text-xl leading-tight font-bold text-gi-light-primary";
+  "leading-[1.3] font-bold text-gi-light-primary";
