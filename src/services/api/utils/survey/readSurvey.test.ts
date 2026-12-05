@@ -33,13 +33,16 @@ const createQuestion = (
   ...overrides,
 });
 
+// A test writes the result sections beside the quiz, as `resultModules`; they
+// are handed over as the reply of their own endpoint.
 const read = (
-  response: Record<string, unknown>,
+  { resultModules, ...response }: Record<string, unknown>,
   surveyId = SURVEY_ID,
   language = LANGUAGE,
 ): Survey => {
   const result = readSurvey(
     { questions: [createQuestion("q1")], ...response },
+    resultModules,
     surveyId,
     language,
   );
@@ -72,7 +75,7 @@ describe("readSurvey()", () => {
       [{ questions: "questions" }],
       [{ message: "Survey with given ID not found.", statusCode: 404 }],
     ])("returns failed for %j", (response) => {
-      expect(readSurvey(response, SURVEY_ID, LANGUAGE)).toEqual({
+      expect(readSurvey(response, undefined, SURVEY_ID, LANGUAGE)).toEqual({
         status: SurveyLoadStatus.Failed,
       });
     });
@@ -689,7 +692,9 @@ describe("readSurvey()", () => {
     });
 
     it("returns not-found when no question is left", () => {
-      expect(readSurvey({ questions: [] }, SURVEY_ID, LANGUAGE)).toEqual({
+      expect(
+        readSurvey({ questions: [] }, undefined, SURVEY_ID, LANGUAGE),
+      ).toEqual({
         status: SurveyLoadStatus.NotFound,
       });
       expect(
@@ -704,6 +709,7 @@ describe("readSurvey()", () => {
               null,
             ],
           },
+          undefined,
           SURVEY_ID,
           LANGUAGE,
         ),
@@ -734,7 +740,7 @@ describe("readSurvey()", () => {
       ];
 
       expect(() =>
-        readSurvey({ questions }, SURVEY_ID, LANGUAGE),
+        readSurvey({ questions }, undefined, SURVEY_ID, LANGUAGE),
       ).not.toThrow();
       expect(read({ questions }).questions).toEqual([
         {
@@ -757,7 +763,9 @@ describe("readSurvey()", () => {
         questions: [createQuestion("a")],
       };
 
-      expect(() => readSurvey(response, SURVEY_ID, LANGUAGE)).not.toThrow();
+      expect(() =>
+        readSurvey(response, undefined, SURVEY_ID, LANGUAGE),
+      ).not.toThrow();
       expect(read(response)).toMatchObject({
         orientations: [],
         categories: [],

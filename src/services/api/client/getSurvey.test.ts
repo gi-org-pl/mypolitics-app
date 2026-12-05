@@ -7,6 +7,7 @@ import { readSurvey } from "@/services/api/utils/survey/readSurvey";
 import { SurveyLoadStatus } from "@/types/survey";
 import { createApiError } from "@/utils/vitest/api/createApiError";
 import { createApiReply } from "@/utils/vitest/api/createApiReply";
+import { routeResultSections } from "@/utils/vitest/api/routeResultSections";
 import { apiClient } from "./apiClient";
 import { getSurvey } from "./getSurvey";
 
@@ -29,7 +30,10 @@ const surveyResponse = {
   ],
 };
 
+// The adapter of the quiz, and the one of its result sections, which are
+// asked for at the same time.
 const adapter = vi.fn<AxiosAdapter>();
+const sectionsAdapter = vi.fn<AxiosAdapter>();
 const defaultAdapter = apiClient.defaults.adapter;
 
 const getRequests = (): unknown[] =>
@@ -43,7 +47,9 @@ const getRequests = (): unknown[] =>
 describe("getSurvey()", () => {
   beforeEach(() => {
     adapter.mockReset();
-    apiClient.defaults.adapter = adapter;
+    sectionsAdapter.mockReset();
+    sectionsAdapter.mockImplementation(createApiReply(200, []));
+    apiClient.defaults.adapter = routeResultSections(adapter, sectionsAdapter);
   });
 
   afterAll(() => {
@@ -107,7 +113,7 @@ describe("getSurvey()", () => {
 
       const result = await getSurvey(SURVEY_ID, "pl");
 
-      expect(result).toEqual(readSurvey(surveyResponse, SURVEY_ID, "pl"));
+      expect(result).toEqual(readSurvey(surveyResponse, [], SURVEY_ID, "pl"));
       expect(result).toMatchObject({
         status: SurveyLoadStatus.Ready,
         survey: {
@@ -127,7 +133,9 @@ describe("getSurvey()", () => {
 
       const result = await getSurvey(SURVEY_ID, language);
 
-      expect(result).toEqual(readSurvey(surveyResponse, SURVEY_ID, language));
+      expect(result).toEqual(
+        readSurvey(surveyResponse, [], SURVEY_ID, language),
+      );
       expect(result).toMatchObject({
         survey: {
           resultModules: [
@@ -196,7 +204,7 @@ describe("getSurvey()", () => {
         .mockImplementationOnce(createApiReply(200, surveyResponse));
 
       expect(await getSurvey(SURVEY_ID, "en")).toEqual(
-        readSurvey(surveyResponse, SURVEY_ID, "en"),
+        readSurvey(surveyResponse, [], SURVEY_ID, "en"),
       );
     });
 
@@ -277,6 +285,100 @@ describe("getSurvey()", () => {
         [signal, 5000],
         [signal, 5000],
       ]);
+    });
+  });
+
+  describe("given the result sections of the quiz", () => {
+    const sectionsUrl = `${SURVEY_URL}/result-sections`;
+    const sections = [
+      {
+        id: "e7a3dbe2-b263-444a-b686-f7c801c17879",
+        type: "multi_axis",
+        position: 0,
+        copies: [{ key: "title", value: "Osie z API" }],
+      },
+    ];
+
+    it("asks for them at the same time as for the quiz, in the same language, with the same signal and time limit", async () => {
+      const { signal } = new AbortController();
+      let askForSections = () => {};
+      const sectionsAsked = new Promise<void>((resolve) => {
+        askForSections = resolve;
+      });
+
+      // The quiz is answered only once its sections were asked for.
+      adapter.mockImplementationOnce(async (config) => {
+        await sectionsAsked;
+
+        return createApiReply(200, surveyResponse)(config);
+      });
+      sectionsAdapter.mockImplementationOnce((config) => {
+        askForSections();
+
+        return createApiReply(200, [])(config);
+      });
+
+      await getSurvey(SURVEY_ID, "pl", { signal, timeoutMs: 5000 });
+
+      expect(
+        sectionsAdapter.mock.calls.map(([{ url, params, signal, timeout }]) => [
+          url,
+          params,
+          signal,
+          timeout,
+        ]),
+      ).toEqual([[sectionsUrl, { lang: "pl" }, signal, 5000]]);
+    });
+
+    it("reads the modules the API sends in place of the app's own list", async () => {
+      adapter.mockImplementationOnce(createApiReply(200, surveyResponse));
+      sectionsAdapter.mockImplementationOnce(createApiReply(200, sections));
+
+      const result = await getSurvey(SURVEY_ID, "pl");
+
+      expect(result).toEqual(
+        readSurvey(surveyResponse, sections, SURVEY_ID, "pl"),
+      );
+      expect(result).toMatchObject({
+        survey: { resultModules: [{ copies: { title: "Osie z API" } }] },
+      });
+    });
+
+    it("asks for them once more without a language when the language is refused", async () => {
+      adapter.mockImplementationOnce(createApiReply(200, surveyResponse));
+      sectionsAdapter
+        .mockImplementationOnce(createApiReply(400))
+        .mockImplementationOnce(createApiReply(200, sections));
+
+      expect(await getSurvey(SURVEY_ID, "en")).toMatchObject({
+        survey: { resultModules: [{ copies: { title: "Osie z API" } }] },
+      });
+      expect(sectionsAdapter.mock.calls.map(([{ params }]) => params)).toEqual([
+        { lang: "en" },
+        undefined,
+      ]);
+    });
+
+    it.each([
+      ["no connection", createApiError(AxiosError.ERR_NETWORK)],
+      ["a server error", createApiReply(500)],
+      ["a reply that is not a list", createApiReply(200, { id: "a" })],
+    ])("reads the quiz with the app's own list after %s", async (_, reply) => {
+      adapter.mockImplementationOnce(createApiReply(200, surveyResponse));
+      sectionsAdapter.mockImplementation(reply);
+
+      expect(await getSurvey(SURVEY_ID, "pl")).toEqual(
+        readSurvey(surveyResponse, undefined, SURVEY_ID, "pl"),
+      );
+    });
+
+    it("resolves not-found when the quiz is not found, whatever the sections", async () => {
+      adapter.mockImplementationOnce(createApiReply(404));
+      sectionsAdapter.mockImplementationOnce(createApiReply(200, sections));
+
+      expect(await getSurvey(SURVEY_ID, "pl")).toEqual({
+        status: SurveyLoadStatus.NotFound,
+      });
     });
   });
 
@@ -381,6 +483,7 @@ describe("getSurvey()", () => {
         getSurvey(SURVEY_ID, "pl", { signal: AbortSignal.abort() }),
       ).resolves.toEqual({ status: SurveyLoadStatus.Failed });
       expect(adapter).not.toHaveBeenCalled();
+      expect(sectionsAdapter).not.toHaveBeenCalled();
     });
 
     it("does not ask once more when it was cancelled after a refusal", async () => {

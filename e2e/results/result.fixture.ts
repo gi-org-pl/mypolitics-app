@@ -215,48 +215,70 @@ export const resultSurveyFixture = {
     },
   ],
   questions: RESULT_QUESTIONS,
-  resultModules: [
-    {
-      id: "result-header",
-      type: "header",
-      position: 0,
-      orientationIds: [IDS.green, IDS.conservative, IDS.centrist],
-      config: [{ key: "lowMatch", value: "named" }],
-      copies: [{ key: "label.lowMatch", value: LOW_MATCH_NOTICE }],
-    },
-    {
-      id: "result-ideologies",
-      type: "multi_axis",
-      position: 1,
-      column: "start",
-      axisIds: [AXIS_IDS.economy, AXIS_IDS.worldview],
-      config: [{ key: "groupBy", value: "category" }],
-      copies: [{ key: "title", value: "Ideologie" }],
-    },
-    {
-      id: "result-identity",
-      type: "archetype",
-      position: 2,
-      column: "end",
-      orientationIds: [IDS.green, IDS.conservative],
-      config: [{ key: "lowMatch", value: "named" }],
-      copies: [{ key: "title", value: "Tożsamość" }],
-    },
-    {
-      id: "result-parties",
-      type: "horizontal_bar",
-      position: 3,
-      column: "start",
-      orientationIds: [IDS.greens, IDS.newLeft, IDS.right],
-      config: [{ key: "selection", value: "linked_to_leader" }],
-      copies: [
-        { key: "title", value: "Partie" },
-        { key: "description", value: PARTIES_DESCRIPTION },
-        { key: "label.empty", value: NO_PARTY_LABEL },
-      ],
-    },
-  ],
 };
+
+// The result sections of that quiz, as the API sends them from their own
+// endpoint: its settings and its texts, the texts in Polish.
+export const resultSectionsFixture = [
+  {
+    id: "result-header",
+    type: "header",
+    position: 0,
+    orientationIds: [IDS.green, IDS.conservative, IDS.centrist],
+    config: [{ key: "lowMatch", value: "named" }],
+    copies: [{ key: "label.lowMatch", value: LOW_MATCH_NOTICE }],
+  },
+  {
+    id: "result-ideologies",
+    type: "multi_axis",
+    position: 1,
+    column: "start",
+    axisIds: [AXIS_IDS.economy, AXIS_IDS.worldview],
+    config: [{ key: "groupBy", value: "category" }],
+    copies: [{ key: "title", value: "Ideologie" }],
+  },
+  {
+    id: "result-identity",
+    type: "archetype",
+    position: 2,
+    column: "end",
+    orientationIds: [IDS.green, IDS.conservative],
+    config: [{ key: "lowMatch", value: "named" }],
+    copies: [{ key: "title", value: "Tożsamość" }],
+  },
+  {
+    id: "result-parties",
+    type: "horizontal_bar",
+    position: 3,
+    column: "start",
+    orientationIds: [IDS.greens, IDS.newLeft, IDS.right],
+    config: [{ key: "selection", value: "linked_to_leader" }],
+    copies: [
+      { key: "title", value: "Partie" },
+      { key: "description", value: PARTIES_DESCRIPTION },
+      { key: "label.empty", value: NO_PARTY_LABEL },
+    ],
+  },
+];
+
+// A module only the result sections hold - the app keeps no list of its own
+// for the quiz - with a title of its own: the identities of the quiz again,
+// in the second column.
+export const API_ONLY_MODULE_TITLE = "Tożsamości z API";
+
+export const resultSectionsWithApiOnlyModuleFixture = [
+  ...resultSectionsFixture,
+  {
+    id: "result-api-identities",
+    type: "horizontal_bar",
+    position: 4,
+    column: "end",
+    orientationIds: [IDS.green, IDS.conservative, IDS.centrist],
+    axisIds: [],
+    config: [],
+    copies: [{ key: "title", value: API_ONLY_MODULE_TITLE }],
+  },
+];
 
 const toScore = (id: string, points: number) => ({
   id,
