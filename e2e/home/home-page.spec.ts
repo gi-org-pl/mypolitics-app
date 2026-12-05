@@ -275,10 +275,9 @@ test.describe("Feature: Home page", () => {
       await card.getByRole("button", { name: "Rozwiń" }).click();
     });
 
-    await test.step("Then they read its description and its tags, led by the one that says it comes soon", async () => {
+    await test.step("Then they read its description and its tags", async () => {
       await expect(card.getByText(QUIZ_DESCRIPTION)).toBeVisible();
       await expect(card.getByRole("listitem")).toHaveText([
-        "Wkrótce",
         "+40K osób",
         "9 min",
       ]);

@@ -25,14 +25,14 @@ describe("<FooterLegal />", () => {
       ).toBeInTheDocument();
     });
 
-    it("lists the terms and privacy links in that order, and no page that does not exist yet", () => {
+    it("lists the terms, privacy and about links in that order", () => {
       renderLegal();
 
       expect(
         within(screen.getByRole("navigation"))
           .getAllByRole("link")
           .map((link) => link.textContent),
-      ).toEqual(["Regulamin", "Prywatność"]);
+      ).toEqual(["Regulamin", "Prywatność", "O nas"]);
     });
 
     it("links each of them to its page", () => {
@@ -45,6 +45,10 @@ describe("<FooterLegal />", () => {
       expect(screen.getByRole("link", { name: "Prywatność" })).toHaveAttribute(
         "href",
         PATHS.privacy,
+      );
+      expect(screen.getByRole("link", { name: "O nas" })).toHaveAttribute(
+        "href",
+        PATHS.about,
       );
     });
 
