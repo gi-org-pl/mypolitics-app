@@ -1,14 +1,8 @@
-import type {
-  ConfigPair,
-  Copy,
-  DraftEntityRef,
-  QuizDraft,
-} from "@/types/quiz-draft";
+import type { DraftEntityRef, KeyLists, QuizDraft } from "@/types/quiz-draft";
 
+import { applyKeyListsChange } from "./applyKeyListsChange";
 import { updateAnswer } from "./updateAnswer";
 import { updateQuestion } from "./updateQuestion";
-
-type KeyLists = { config: ConfigPair[]; copies: Copy[] };
 
 const LIST_OF = {
   orientation: "orientations",
@@ -22,20 +16,19 @@ export const updateEntityKeys = (
   ref: DraftEntityRef,
   change: (lists: KeyLists) => KeyLists,
 ): QuizDraft => {
-  const apply = <Item extends KeyLists>(item: Item): Item => ({
-    ...item,
-    ...change({ config: item.config, copies: item.copies }),
-  });
-
   switch (ref.entity) {
     case "quiz": {
-      return apply(draft);
+      return applyKeyListsChange(draft, change);
     }
     case "question": {
-      return updateQuestion(draft, ref.id, apply);
+      return updateQuestion(draft, ref.id, (question) =>
+        applyKeyListsChange(question, change),
+      );
     }
     case "answer": {
-      return updateAnswer(draft, ref.questionId, ref.id, apply);
+      return updateAnswer(draft, ref.questionId, ref.id, (answer) =>
+        applyKeyListsChange(answer, change),
+      );
     }
     default: {
       const list = LIST_OF[ref.entity];
@@ -43,7 +36,7 @@ export const updateEntityKeys = (
       return {
         ...draft,
         [list]: draft[list].map((item: KeyLists & { id: string }) =>
-          item.id === ref.id ? apply(item) : item,
+          item.id === ref.id ? applyKeyListsChange(item, change) : item,
         ),
       };
     }

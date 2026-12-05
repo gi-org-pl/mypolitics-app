@@ -1,7 +1,6 @@
 import type { QuizDraft } from "@/types/quiz-draft";
+import { withPositions } from "@/utils/array/withPositions";
 import { createDraftId } from "@/utils/quiz-draft/createDraftId";
-
-import { withPositions } from "./withPositions";
 
 // A copy of a question right after it, with new ids for it and its answers.
 // Its texts, settings, category and effects are copied.

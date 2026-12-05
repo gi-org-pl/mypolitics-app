@@ -121,3 +121,6 @@ export type DraftEntityRef =
   | { entity: "quiz" }
   | { entity: "orientation" | "category" | "question" | "axis"; id: string }
   | { entity: "answer"; questionId: string; id: string };
+
+// The two key lists every entity but a result module has.
+export type KeyLists = { config: ConfigPair[]; copies: Copy[] };

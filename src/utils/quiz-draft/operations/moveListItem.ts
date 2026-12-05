@@ -1,6 +1,6 @@
 import type { DraftList, QuizDraft } from "@/types/quiz-draft";
 
-import { withPositions } from "./withPositions";
+import { withPositions } from "@/utils/array/withPositions";
 
 // Moves an item of a list to `toIndex` (clamped to the list); positions run
 // from 0 again. An unknown id leaves the draft unchanged.

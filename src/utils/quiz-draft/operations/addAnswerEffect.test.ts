@@ -3,10 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   ANSWER_CUSTOM,
   ANSWER_SCALE,
-  AXIS_ID,
-  CATEGORY_ID,
   createTestDraft,
-  MODULE_ID,
   ORIENTATION_A,
   ORIENTATION_B,
   QUESTION_ID,

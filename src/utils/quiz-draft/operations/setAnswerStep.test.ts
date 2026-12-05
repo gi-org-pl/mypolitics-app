@@ -3,12 +3,8 @@ import { describe, expect, it } from "vitest";
 import {
   ANSWER_CUSTOM,
   ANSWER_SCALE,
-  AXIS_ID,
-  CATEGORY_ID,
   createTestDraft,
-  MODULE_ID,
   ORIENTATION_A,
-  ORIENTATION_B,
   QUESTION_ID,
 } from "@/utils/quiz-draft/quizDraft.fixtures";
 
@@ -24,7 +20,10 @@ describe("setAnswerStep()", () => {
         "disagree",
       ).questions[0].answers[1];
 
-      expect(answer.config).toEqual([{ key: "step", value: "disagree" }]);
+      expect(answer.config).toEqual([
+        { key: "step", value: "disagree" },
+        { key: "weight", value: 1 },
+      ]);
     });
   });
 
@@ -38,6 +37,31 @@ describe("setAnswerStep()", () => {
       ).questions[0].answers[0];
 
       expect(answer.config).toEqual([{ key: "weight", value: 2 }]);
+    });
+  });
+
+  describe("given a matched answer without its own weight", () => {
+    it("gives it the new step's weight, and every effect takes it", () => {
+      const base = createTestDraft();
+
+      base.questions[0].answers[1].effects = [
+        { orientationId: ORIENTATION_A, weight: 1 },
+      ];
+
+      const answer = setAnswerStep(
+        base,
+        QUESTION_ID,
+        ANSWER_CUSTOM,
+        "agree_strongly",
+      ).questions[0].answers[1];
+
+      expect(answer.config).toEqual([
+        { key: "step", value: "agree_strongly" },
+        { key: "weight", value: 2 },
+      ]);
+      expect(answer.effects).toEqual([
+        { orientationId: ORIENTATION_A, weight: 2 },
+      ]);
     });
   });
 

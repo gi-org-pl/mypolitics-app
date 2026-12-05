@@ -1,7 +1,6 @@
 import type { QuizDraft } from "@/types/quiz-draft";
-
+import { withPositions } from "@/utils/array/withPositions";
 import { updateQuestion } from "./updateQuestion";
-import { withPositions } from "./withPositions";
 
 // Moves an answer of a question to `toIndex`, clamped to its answers.
 export const moveAnswer = (

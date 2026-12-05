@@ -1,9 +1,8 @@
 import type { DraftList, QuizDraft } from "@/types/quiz-draft";
+import { withoutValue } from "@/utils/array/withoutValue";
+import { withPositions } from "@/utils/array/withPositions";
 
-import { withPositions } from "./withPositions";
-
-const without = (ids: readonly string[], id: string): string[] =>
-  ids.filter((each) => each !== id);
+import { uncategorise } from "./uncategorise";
 
 // Removes an item of a list and every reference to it, in one step:
 // - an orientation leaves every answer's effects, axis side, module and link;
@@ -30,7 +29,10 @@ export const removeListItem = (
         ...next,
         orientations: next.orientations.map((orientation) => ({
           ...orientation,
-          linkedOrientationIds: without(orientation.linkedOrientationIds, id),
+          linkedOrientationIds: withoutValue(
+            orientation.linkedOrientationIds,
+            id,
+          ),
         })),
         questions: next.questions.map((question) => ({
           ...question,
@@ -44,13 +46,13 @@ export const removeListItem = (
         axes: next.axes.map((axis) => ({
           ...axis,
           sides: {
-            start: without(axis.sides.start, id),
-            end: without(axis.sides.end, id),
+            start: withoutValue(axis.sides.start, id),
+            end: withoutValue(axis.sides.end, id),
           },
         })),
         resultModules: next.resultModules.map((module) => ({
           ...module,
-          orientationIds: without(module.orientationIds, id),
+          orientationIds: withoutValue(module.orientationIds, id),
         })),
       };
     }
@@ -59,20 +61,15 @@ export const removeListItem = (
         ...next,
         resultModules: next.resultModules.map((module) => ({
           ...module,
-          axisIds: without(module.axisIds, id),
+          axisIds: withoutValue(module.axisIds, id),
         })),
       };
     }
     case "categories": {
-      const uncategorise = <Item extends { categoryId: string | null }>(
-        item: Item,
-      ): Item =>
-        item.categoryId === id ? { ...item, categoryId: null } : item;
-
       return {
         ...next,
-        questions: next.questions.map(uncategorise),
-        axes: next.axes.map(uncategorise),
+        questions: next.questions.map((question) => uncategorise(question, id)),
+        axes: next.axes.map((axis) => uncategorise(axis, id)),
       };
     }
     default: {

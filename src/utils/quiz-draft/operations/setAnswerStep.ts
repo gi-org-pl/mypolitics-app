@@ -1,5 +1,6 @@
 import { ANSWER_STEPS } from "@/constants/quiz-draft";
 import type { QuizDraft } from "@/types/quiz-draft";
+import { getAnswerWeight } from "@/utils/quiz-draft/answers/getAnswerWeight";
 
 import { updateAnswer } from "./updateAnswer";
 
@@ -18,11 +19,25 @@ export const setAnswerStep = (
 
   return updateAnswer(draft, questionId, answerId, (answer) => {
     const config = answer.config.filter(({ key }) => key !== "step");
-
-    return {
+    const next = {
       ...answer,
       config:
         step === null ? config : [...config, { key: "step", value: step }],
+    };
+
+    if (config.some(({ key }) => key === "weight")) {
+      return next;
+    }
+
+    // Without its own weight, the answer counts as its step's default: the
+    // new default becomes its weight, and every effect takes it, so an
+    // orientation matched before the change counts the same as one after.
+    const weight = getAnswerWeight(next);
+
+    return {
+      ...next,
+      config: [...next.config, { key: "weight", value: weight }],
+      effects: answer.effects.map((effect) => ({ ...effect, weight })),
     };
   });
 };

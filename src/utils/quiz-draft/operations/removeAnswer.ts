@@ -1,7 +1,6 @@
 import type { QuizDraft } from "@/types/quiz-draft";
-
+import { withPositions } from "@/utils/array/withPositions";
 import { updateQuestion } from "./updateQuestion";
-import { withPositions } from "./withPositions";
 
 // Removes an answer of a question; the positions of the others run from 0.
 export const removeAnswer = (
