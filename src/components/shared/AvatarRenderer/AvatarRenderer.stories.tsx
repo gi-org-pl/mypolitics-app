@@ -83,3 +83,26 @@ export const Fallback: Story = {
     color: "rgb(0 0 0)",
   },
 };
+
+// An emoji avatar on the orientation colour, at every size: the emoji is
+// drawn in the device's colour emoji font.
+export const Emoji: Story = {
+  args: { config: undefined, emoji: "\u{1f6b2}" },
+  render: EverySize.render,
+};
+
+// A flag (two regional indicators) and a ZWJ sequence with a skin tone.
+export const EmojiSequences: Story = {
+  args: { config: undefined },
+  render: (args) => (
+    <div className="flex items-end gap-4">
+      <AvatarRenderer {...args} emoji={"\u{1f1f5}\u{1f1f1}"} />
+      <AvatarRenderer {...args} emoji={"\u{1f469}\u{1f3fd}\u200d\u{1f33e}"} />
+    </div>
+  ),
+};
+
+// No orientation colour: the dark grey disc of the palette.
+export const EmojiWithoutColour: Story = {
+  args: { config: undefined, emoji: "\u{1f6b2}", color: undefined },
+};

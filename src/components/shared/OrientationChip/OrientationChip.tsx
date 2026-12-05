@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 
 import { AvatarRenderer } from "@/components/shared/AvatarRenderer/AvatarRenderer";
 import { IMAGE_FIT_CLASS_NAMES } from "@/constants/image";
+import { toAvatarRendererProps } from "@/utils/avatar/toAvatarRendererProps";
 import { getSafeColor } from "@/utils/color/getSafeColor";
 import { isLightColor } from "@/utils/color/isLightColor";
 import { toSingleLine } from "@/utils/text/toSingleLine";
@@ -48,7 +49,11 @@ export const OrientationChip = ({
           data-testid="orientation-chip-avatar"
           className={`-mx-2 flex shrink-0 ${look === "quiet" ? "opacity-40 grayscale" : ""}`}
         >
-          <AvatarRenderer config={displayAvatar} color={color} size={28} />
+          <AvatarRenderer
+            {...toAvatarRendererProps(displayAvatar)}
+            color={color}
+            size={28}
+          />
         </span>
       )}
       {!displayAvatar && displayImageUrl && (

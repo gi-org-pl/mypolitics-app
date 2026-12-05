@@ -66,15 +66,28 @@ export const Large: Story = {
 // is not.
 export const AvatarKeys: Story = {
   args: {
-    avatar: AVATAR_IDENTITIES[0].config,
+    avatar: { kind: "drawing" as const, config: AVATAR_IDENTITIES[0].config },
     color: AVATAR_IDENTITIES[0].disc,
+    size: "large",
+  },
+};
+
+// An emoji avatar (from the API's avatar string or the editor): the emoji
+// on the orientation colour, in place of the image.
+export const AvatarEmoji: Story = {
+  args: {
+    avatar: { kind: "emoji", emoji: "\u{1f6b2}" },
+    color: AVATAR_IDENTITIES[2].disc,
     size: "large",
   },
 };
 
 export const AvatarKeysEmblem: Story = {
   args: {
-    avatar: { ...AVATAR_IDENTITIES[2].config, style: "05" },
+    avatar: {
+      kind: "drawing",
+      config: { ...AVATAR_IDENTITIES[2].config, style: "05" },
+    },
     color: AVATAR_IDENTITIES[2].disc,
     size: "regular",
   },
@@ -106,7 +119,7 @@ const AvatarStrings = ({
           <OrientationAvatar
             imageUrl={glyphUrl}
             color={color}
-            avatar={avatar?.kind === "drawing" ? avatar.config : undefined}
+            avatar={avatar}
             size="regular"
           />
           <span className="text-center text-xs">{name}</span>

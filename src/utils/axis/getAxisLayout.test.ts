@@ -1068,7 +1068,10 @@ describe("getAxisLayout() - isMasked", () => {
 
   describe("given orientations with avatars", () => {
     it("carries the avatar of each side and of the comparison", () => {
-      const avatar = AVATAR_IDENTITIES[0].config;
+      const avatar = {
+        kind: "drawing" as const,
+        config: AVATAR_IDENTITIES[0].config,
+      };
       const layout = getAxisLayout({
         start: { orientation: { ...orientationA, avatar }, value: 60 },
         comparison: { orientation: { ...friend, avatar }, value: 30 },

@@ -184,7 +184,10 @@ describe("TEMPORARY_MOCKED_QUIZZES", () => {
         ({ name }) => name === "Pro-Euro",
       );
 
-      expect(proEuro?.avatar).toMatchObject({ style: "05", symbol: "eu" });
+      expect(proEuro?.avatar).toMatchObject({
+        kind: "drawing",
+        config: { style: "05", symbol: "eu" },
+      });
       expect(proEuro?.imageUrl).toMatch(/pro_euro/);
 
       render(

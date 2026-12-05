@@ -13,6 +13,7 @@ import {
 } from "@/constants/image";
 import { FILL_CLASS_NAME, MOVE_CLASS_NAME } from "@/constants/motion";
 import type { AxisLayout, AxisSideLayout } from "@/types/axis";
+import { toAvatarRendererProps } from "@/utils/avatar/toAvatarRendererProps";
 import { getAxisLayout } from "@/utils/axis/getAxisLayout";
 import { isLightColor } from "@/utils/color/isLightColor";
 import { getImageKind } from "@/utils/url/getImageKind";
@@ -90,7 +91,11 @@ const renderCap = (
         data-testid={`universal-axis-cap-${side}`}
         className={`${capClassName} flex overflow-hidden`}
       >
-        <AvatarRenderer config={entry.avatar} color={entry.color} size="fill" />
+        <AvatarRenderer
+          {...toAvatarRendererProps(entry.avatar)}
+          color={entry.color}
+          size="fill"
+        />
       </span>
     );
   }
@@ -131,7 +136,7 @@ const renderComparison = (
           style={imageStyle}
         >
           <AvatarRenderer
-            config={comparison.avatar}
+            {...toAvatarRendererProps(comparison.avatar)}
             color={comparison.color}
             size="fill"
           />

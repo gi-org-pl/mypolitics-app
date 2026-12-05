@@ -33,7 +33,7 @@ describe("<PickerRow />", () => {
           orientation={{
             id: "a",
             name: "Wolny rynek",
-            avatar: AVATAR_IDENTITIES[0].config,
+            avatar: { kind: "drawing", config: AVATAR_IDENTITIES[0].config },
           }}
           type="checkbox"
           isChecked={false}

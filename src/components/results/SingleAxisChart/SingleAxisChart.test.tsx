@@ -462,7 +462,10 @@ describe("<SingleAxisChart />", () => {
     it("draws the avatar in the title chip", () => {
       renderWithI18n(
         <SingleAxisChart
-          orientation={{ ...radicalism, avatar: AVATAR_IDENTITIES[0].config }}
+          orientation={{
+            ...radicalism,
+            avatar: { kind: "drawing", config: AVATAR_IDENTITIES[0].config },
+          }}
           value={69}
         />,
       );

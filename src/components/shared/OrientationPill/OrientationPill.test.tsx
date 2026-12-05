@@ -169,7 +169,10 @@ describe("<OrientationPill />", () => {
     it("draws the avatar in its mark", () => {
       renderWithI18n(
         <OrientationPill
-          orientation={{ ...orientation, avatar: AVATAR_IDENTITIES[0].config }}
+          orientation={{
+            ...orientation,
+            avatar: { kind: "drawing", config: AVATAR_IDENTITIES[0].config },
+          }}
         />,
       );
 

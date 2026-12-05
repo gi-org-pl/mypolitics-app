@@ -158,7 +158,13 @@ describe("<OrientationMarker />", () => {
   it("draws an orientation's avatar in the marker, in place of its image", () => {
     render(
       <OrientationMarker
-        orientation={{ ...friend, avatar: AVATAR_IDENTITIES[0].config }}
+        orientation={{
+          ...friend,
+          avatar: {
+            kind: "drawing" as const,
+            config: AVATAR_IDENTITIES[0].config,
+          },
+        }}
         position={at(0.5, 0.5)}
       />,
     );

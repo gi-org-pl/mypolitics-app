@@ -35,7 +35,7 @@ describe("<OrientationDetailsDialogTitle />", () => {
       <OrientationDetailsDialogTitle
         orientation={createOrientation("greens", "Zieloni", {
           color: "#249668",
-          avatar: AVATAR_IDENTITIES[0].config,
+          avatar: { kind: "drawing", config: AVATAR_IDENTITIES[0].config },
         })}
         name="Zieloni"
       />,

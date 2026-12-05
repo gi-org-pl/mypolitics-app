@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { GLYPH_ADDRESS, PORTRAIT_ADDRESS } from "@/constants/image.fixtures";
+import type { AvatarValue } from "@/types/avatar";
 import { AVATAR_IDENTITIES } from "@/utils/avatar/config/avatarIdentities.fixtures";
 import { createOrientation } from "@/utils/vitest/createOrientation";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
@@ -490,7 +491,10 @@ describe("<OrientationChip />", () => {
   });
 
   describe("given an avatar", () => {
-    const avatar = AVATAR_IDENTITIES[0].config;
+    const avatar: AvatarValue = {
+      kind: "drawing",
+      config: AVATAR_IDENTITIES[0].config,
+    };
 
     it("draws the avatar beside the name instead of the image", () => {
       render(
