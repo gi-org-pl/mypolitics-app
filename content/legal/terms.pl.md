@@ -2,9 +2,9 @@
 # Migrated from the "documents" entry of the legacy CMS
 # (gql.mypolitics.pl, last changed there on 2023-09-17) word for word,
 # except the address of the foundation (owner, 2026-12-05).
-# effectiveFrom is set when this version is published in the new app.
 title: Regulamin serwisu
 version: "1.0"
+effectiveFrom: 2026-12-05
 lastUpdated: 2026-12-05
 history: 1.0 | 2026-12-05 | Treść przeniesiona z poprzedniej wersji serwisu; zaktualizowano adres Fundacji.
 ---

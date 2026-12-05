@@ -4,7 +4,7 @@ import { LegalDocument } from "@/components/legal/LegalDocument/LegalDocument";
 import { getLegalDocument } from "@/utils/legal/getLegalDocument";
 
 // The privacy policy, at /privacy. The text is the Markdown of
-// `src/assets/legal/privacy.<language>.md`, in the language of the app.
+// `content/legal/privacy.<language>.md`, in the language of the app.
 export default function PrivacyPage() {
   const { i18n } = useLingui();
 
