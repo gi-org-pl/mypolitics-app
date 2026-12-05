@@ -194,7 +194,8 @@ test.describe("Feature: Application shell", () => {
     });
 
     await test.step("Then the app is at the sign-in address", async () => {
-      await expect(page).toHaveURL(SIGN_IN_PATH);
+      // The sign-in link carries the page to come back to (`?next=`).
+      await expect(page).toHaveURL((url) => url.pathname === SIGN_IN_PATH);
     });
 
     await test.step("And the menu is closed again", async () => {
