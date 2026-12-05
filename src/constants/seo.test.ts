@@ -94,8 +94,8 @@ describe("AI_CRAWLERS", () => {
 });
 
 describe("AI_CRAWLER_DISALLOWED_PATHS", () => {
-  it("closes the results and sign-in to the crawlers of language models", () => {
-    expect(AI_CRAWLER_DISALLOWED_PATHS).toEqual(["/results/", "/login"]);
+  it("closes sign-in to the crawlers of language models, and not the results", () => {
+    expect(AI_CRAWLER_DISALLOWED_PATHS).toEqual(["/login"]);
   });
 
   it("closes no page that may be indexed", () => {

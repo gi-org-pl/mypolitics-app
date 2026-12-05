@@ -40,15 +40,12 @@ export const AI_CRAWLERS: readonly string[] = [
   "Applebot-Extended",
 ];
 
-// What the crawlers of language models may not fetch: the results, whose
-// address is a key to a person's political views, and sign-in with the
-// account it leads to. Search engines may fetch them, so that they read the
-// `noindex` there (#288); crawlers that collect text for models do not
-// reliably honour a `noindex`, so for them the addresses are closed.
-export const AI_CRAWLER_DISALLOWED_PATHS: readonly string[] = [
-  "/results/",
-  PATHS.signIn(),
-];
+// What the crawlers of language models may not fetch: sign-in and the
+// accounts it leads to, which are never indexed and which these crawlers do
+// not reliably keep out of what they collect when only a `noindex` says so.
+// Results are open to them like to search engines (owner, 2026-12-05:
+// "indeksować też wyniki, nie zawierają danych osobowych").
+export const AI_CRAWLER_DISALLOWED_PATHS: readonly string[] = [PATHS.signIn()];
 
 // What is written out when the app is built: the indexable pages as HTML,
 // the sign-in page, which is not indexed but whose head - its title and its

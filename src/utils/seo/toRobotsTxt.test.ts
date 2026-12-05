@@ -27,7 +27,7 @@ describe("toRobotsTxt()", () => {
       ).toBe(true);
     });
 
-    it("does not disallow the results to search engines, whose noindex has to be read", () => {
+    it("lets search engines read everything, results included", () => {
       expect(groupOf(robots, "*")).toEqual(["Allow: /"]);
     });
 
@@ -46,14 +46,14 @@ describe("toRobotsTxt()", () => {
       }
     });
 
-    it("keeps the results and sign-in away from every crawler of language models", () => {
+    it("keeps sign-in away from every crawler of language models, and lets them read results", () => {
       for (const crawler of AI_CRAWLERS) {
         expect(groupOf(robots, crawler)).toEqual([
-          "Disallow: /results/",
           "Disallow: /login",
           "Allow: /",
         ]);
       }
+      expect(robots).not.toContain("/results");
     });
   });
 
