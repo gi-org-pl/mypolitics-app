@@ -1,9 +1,10 @@
 import type { TextStorage } from "@/types/storage";
 import { safely } from "@/utils/function/safely";
 
-// The storage the browser keeps between visits, with calls that never throw
-// - or nothing, when the browser refuses it or there is no browser. A read
-// that fails finds nothing and a write that fails is dropped.
+// The storage shared by the tabs of the browser and kept after it is closed,
+// with calls that never throw - or nothing, when the browser refuses it or
+// there is no browser. A read that fails finds nothing and a write that fails
+// is dropped, so the caller goes on in memory.
 export const getSafeLocalStorage = (): TextStorage | undefined => {
   const storage = safely<Storage | undefined>(
     () => globalThis.localStorage,
