@@ -18,10 +18,10 @@ import { AvatarPartsHead } from "./AvatarPartsHead/AvatarPartsHead";
 import { AvatarPartsPanel } from "./AvatarPartsPanel/AvatarPartsPanel";
 import { getAvatarPartTabs } from "./utils/getAvatarPartTabs";
 
-// "Wygląd postaci": the parts and colours of a figure (style 01) or a
+// The look of the figure: the parts and colours of a figure (style 01) or a
 // silhouette (04), a tab per part with the real avatar as each thumbnail and
-// the colours last; the M / K presets and "Losuj" above. The emblem (05) has
-// no parts, so nothing is drawn for it.
+// the colours last; the presets and the random action above. The emblem (05)
+// has no parts, so nothing is drawn for it.
 export const AvatarParts = ({ config, color, onChange }: AvatarPartsProps) => {
   const { i18n, t } = useLingui();
   const headingId = useId();

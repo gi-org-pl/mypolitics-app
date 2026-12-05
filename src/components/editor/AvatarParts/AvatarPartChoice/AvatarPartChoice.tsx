@@ -18,7 +18,7 @@ import { withAvatarPart } from "../utils/withAvatarPart";
 import type { AvatarPartChoiceProps } from "./AvatarPartChoice.types";
 
 // One part of the figure, chosen by looking: a thumbnail per option, each
-// the real avatar with only this part changed ("Brak" first for a part that
+// the real avatar with only this part changed (the none option first for a part that
 // may be left out). It is Athena's radio group with each radio hidden in its
 // thumbnail.
 export const AvatarPartChoice = ({

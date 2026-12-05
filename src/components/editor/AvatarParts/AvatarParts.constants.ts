@@ -151,10 +151,12 @@ export const AVATAR_SWATCH_LABELS: Readonly<Record<string, MessageDescriptor>> =
     athRed: msg`Czerwony`,
   };
 
-// The head: the name of the look on the left, M / K and "Losuj" on the right.
+// The head: the name of the look on the left, the presets and the random
+// action on the right.
 export const PARTS_HEAD_CLASS_NAME = "flex w-full flex-wrap items-center gap-2";
 
-// "Losuj": the outlined pill of the editor's other actions, 36 px tall.
+// The random action: the outlined pill of the editor's other actions, 36 px
+// tall.
 export const RANDOM_BUTTON_CLASS_NAME =
   "flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-gi-light-gray-dark bg-white px-3 text-sm leading-4.5 font-bold text-gi-primary hover:bg-gi-ash";
 

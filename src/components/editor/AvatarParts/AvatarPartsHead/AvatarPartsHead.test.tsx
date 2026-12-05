@@ -34,9 +34,10 @@ describe("<AvatarPartsHead />", () => {
       expect(
         screen.getByRole("radiogroup", { name: "Postać jako" }),
       ).toBeTruthy();
-      expect(
-        screen.getByRole("radio", { name: "mężczyzna" }),
-      ).toHaveAttribute("aria-checked", "true");
+      expect(screen.getByRole("radio", { name: "mężczyzna" })).toHaveAttribute(
+        "aria-checked",
+        "true",
+      );
       expect(screen.getByRole("button", { name: "Losuj" })).toBeTruthy();
     });
   });

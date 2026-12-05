@@ -18,7 +18,7 @@ import {
 import type { AvatarPartsHeadProps } from "./AvatarPartsHead.types";
 
 // The head of the part editor: its name, the M / K presets (choosing one
-// applies its parts and colours) and "Losuj" (random parts and colours; the
+// applies its parts and colours) and the random action (random parts and colours; the
 // style, the preset and the symbol stay).
 export const AvatarPartsHead = ({
   headingId,
