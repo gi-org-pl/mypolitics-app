@@ -18,6 +18,12 @@ import ResultsPage, { meta } from "./results.$resultId";
 vi.mock("@/services/api/client/getResult");
 vi.mock("@/services/api/client/getSurvey");
 
+const { track } = vi.hoisted(() => ({ track: vi.fn() }));
+
+vi.mock("@/utils/analytics/useTrackEvent", () => ({
+  useTrackEvent: () => track,
+}));
+
 const RESULT_ID = "3f0c2a52-6f7b-4d53-9a55-0d5f1b9f3c11";
 const OTHER_RESULT_ID = "0b9f3c1e-5a7d-4e2b-9c41-7f6a2d8e1b35";
 
@@ -104,6 +110,18 @@ describe("<ResultsPage />", () => {
         }),
       ).toBeInTheDocument();
       expect(getResultMock).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("given analytics", () => {
+    it("counts each result opened, without its identifier", async () => {
+      const router = renderPage(`/results/${RESULT_ID}`);
+
+      await screen.findByRole("heading", { level: 1 });
+      getResultMock.mockResolvedValue({ status: ResultLoadStatus.NotFound });
+      await act(() => router.navigate(`/results/${OTHER_RESULT_ID}`));
+
+      expect(track.mock.calls).toEqual([["results_view"], ["results_view"]]);
     });
   });
 

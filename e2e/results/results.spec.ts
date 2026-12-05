@@ -1,5 +1,6 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
 
+import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
 import { openPage } from "../layout/openPage";
 import { mockSurveyApi } from "../survey/mockSurveyApi";
 import { SURVEY_ID } from "../survey/survey.fixture";
@@ -23,6 +24,8 @@ import {
   resultSectionsWithApiOnlyModuleFixture,
   resultSurveyFixture,
 } from "./result.fixture";
+
+startWithDecidedConsent();
 
 const RESULT_PATH = `/results/${RESULT_ID}`;
 const QUIZ_PATH = "/quizzes/mypolitics";

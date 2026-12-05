@@ -12,6 +12,12 @@ import { mockResizeObserver } from "@/utils/vitest/mockResizeObserver";
 
 import SignInPage, { meta } from "./login";
 
+const { track } = vi.hoisted(() => ({ track: vi.fn() }));
+
+vi.mock("@/utils/analytics/useTrackEvent", () => ({
+  useTrackEvent: () => track,
+}));
+
 const HEADING = "Zaloguj się lub załóż konto";
 
 // The page at /login next to a stand-in for the page it sends people to.
@@ -82,6 +88,7 @@ describe("SignInPage", () => {
 
       expect(await screen.findByText("Strona quizu")).toBeInTheDocument();
       expect(router.state.location.pathname).toBe("/quizzes/mypolitics");
+      expect(track).toHaveBeenCalledWith("sign_in_complete");
     });
 
     it("asks the client to come back to this very page", async () => {

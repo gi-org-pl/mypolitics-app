@@ -12,6 +12,9 @@ import {
 
 import { messages as enMessages } from "../src/locales/en/messages";
 import { messages as plMessages } from "../src/locales/pl/messages";
+import { AnalyticsLoader } from "./components/consent/AnalyticsLoader/AnalyticsLoader";
+import { ConsentDialog } from "./components/consent/ConsentDialog/ConsentDialog";
+import { ConsentProvider } from "./components/consent/ConsentProvider/ConsentProvider";
 import { AuthDialogProvider } from "./components/shared/AuthDialogProvider/AuthDialogProvider";
 import { AuthSessionProvider } from "./components/shared/AuthSessionProvider/AuthSessionProvider";
 import { DebugMode } from "./components/shared/DebugMode/DebugMode";
@@ -86,20 +89,24 @@ export default function App() {
 
   return (
     <I18nProvider i18n={i18n}>
-      <AuthSessionProvider>
-        <AuthDialogProvider>
-          <GlossaryProvider>
-            <div className="flex min-h-dvh flex-col">
-              <Header routeId={routeId} />
-              <main className="flex-1 has-[>[data-fills-main]]:flex has-[>[data-fills-main]]:flex-col">
-                <Outlet />
-              </main>
-              <Footer />
-              <DebugMode />
-            </div>
-          </GlossaryProvider>
-        </AuthDialogProvider>
-      </AuthSessionProvider>
+      <ConsentProvider>
+        <AnalyticsLoader />
+        <AuthSessionProvider>
+          <AuthDialogProvider>
+            <GlossaryProvider>
+              <div className="flex min-h-dvh flex-col">
+                <Header routeId={routeId} />
+                <main className="flex-1 has-[>[data-fills-main]]:flex has-[>[data-fills-main]]:flex-col">
+                  <Outlet />
+                </main>
+                <Footer />
+                <DebugMode />
+              </div>
+            </GlossaryProvider>
+            <ConsentDialog />
+          </AuthDialogProvider>
+        </AuthSessionProvider>
+      </ConsentProvider>
     </I18nProvider>
   );
 }

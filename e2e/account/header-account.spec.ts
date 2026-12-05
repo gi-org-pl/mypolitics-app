@@ -1,6 +1,9 @@
 import { expect, test } from "@playwright/test";
 
+import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
 import { openPage } from "../layout/openPage";
+
+startWithDecidedConsent();
 
 // The app signs in through a stand-in until the API has accounts: it opens
 // no provider window, waits a moment and answers as a provider would.

@@ -10,4 +10,5 @@ export interface SegmentedChoiceProps {
   options: readonly SegmentedChoiceOption[];
   value?: string; // the chosen option; none: nothing is chosen (a value from outside the options)
   onChange: (id: string) => void;
+  isDisabled?: boolean; // shown, but nothing can be chosen
 }
