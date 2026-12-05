@@ -1,0 +1,80 @@
+name: screenshots
+
+# Takes the screenshots a pull request shows in its description (AGENTS.md
+# 8.3): stories from a static Storybook build and routes from a build of the
+# app, at a few viewport widths. The workflow, its scripts and its docs live
+# in gi-org-pl/frontend-workflows (docs/screenshots/SCREENSHOTS.md); this file
+# only says when it runs and with what. Two ways to start it:
+#
+# - The `screenshots` label on a pull request from a branch of this
+#   repository: a run when the label is added and on every push while it is
+#   on. What to capture comes from a fenced `screenshots` block in the
+#   description, or else from the stories in the folders it changes.
+# - By hand from the Actions tab or `gh workflow run screenshots.yml`, on any
+#   branch, with the inputs below.
+#
+# It runs on GitHub-hosted runners, and only for a run by hand or a pull
+# request from a branch of this repository: publishing needs a write token,
+# which GitHub does not give the run of a fork.
+on:
+  pull_request:
+    types: [labeled, synchronize]
+  workflow_dispatch:
+    inputs:
+      stories:
+        description: "Storybook story ids, comma-separated, e.g. account-accountsetupform--default"
+        type: string
+        default: ""
+      routes:
+        description: "App paths, comma-separated, e.g. /, /results/3f0c2a52-6f7b-4d53-9a55-0d5f1b9f3c11 (the e2e fixtures answer the API)"
+        type: string
+        default: ""
+      viewports:
+        description: "Viewport widths in px, comma-separated"
+        type: string
+        default: "360,768,1440"
+      pr:
+        description: "Number of the pull request of this branch to publish to; empty: artifact only"
+        type: string
+        default: ""
+
+permissions: {}
+
+# One run per branch: a newer run replaces the one in progress. An event this
+# workflow does nothing for (another label, a push without the label) gets a
+# group of its own, so it never cancels a run that matters.
+concurrency:
+  group: >-
+    screenshots-${{ github.event.pull_request.head.ref || github.ref_name }}-${{
+      (github.event_name == 'workflow_dispatch' ||
+        (contains(github.event.pull_request.labels.*.name, 'screenshots') &&
+          (github.event.action != 'labeled' || github.event.label.name == 'screenshots')))
+      && 'run' || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  screenshots:
+    # The capture job reads the pull request; the publishing job commits to
+    # pr-assets and writes the description. Each job takes only its part.
+    permissions:
+      contents: write
+      pull-requests: write
+    # A full commit SHA: the reusable workflow takes its scripts from the same
+    # commit, so this pins all of it. Bump it in a reviewed pull request.
+    uses: gi-org-pl/frontend-workflows/.github/workflows/frontend-screenshots.yml@e3c5b622bc7bd3dd3966ec2e4caf440eea575d0e # main (frontend-workflows#20), no release tag yet
+    with:
+      stories: ${{ inputs.stories }}
+      routes: ${{ inputs.routes }}
+      viewports: ${{ inputs.viewports }}
+      pr: ${{ inputs.pr }}
+      # Without install scripts: the build needs none, and the husky hook of
+      # `prepare` has no place in CI.
+      install_args: --network-concurrency 1 --ignore-scripts
+      # The same addresses as the e2e build (playwright.config.ts): under the
+      # reserved .test domain, answered by the mocks of the capture.
+      build_env: |
+        VITE_RESULTS_EMAIL_URL=https://link.mypolitics.test/v1/result-link
+        VITE_ANSWER_COUNTS_URL=https://counts.mypolitics.test/v1/answer-counts
+      mocks_module: e2e/screenshots/mockScreenshotApi.ts
+      locale: pl-PL
+      timezone: Europe/Warsaw
