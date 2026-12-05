@@ -73,7 +73,7 @@ describe("toAppOrientation()", () => {
   });
 
   describe("given avatar keys", () => {
-    it("reads the avatar, falling back per key", () => {
+    it("reads the avatar, falling back per key - the symbol to the best match for the name", () => {
       const withAvatar: OrientationDraft = {
         ...orientation,
         config: [
@@ -85,10 +85,10 @@ describe("toAppOrientation()", () => {
 
       expect(toAppOrientation(withAvatar, "pl", "pl").avatar).toEqual({
         kind: "drawing",
-        config: readAvatarConfig(withAvatar.config, "eu"),
+        config: readAvatarConfig(withAvatar.config, "bicycle"),
       });
       expect(toAppOrientation(withAvatar, "pl", "pl").avatar).toMatchObject({
-        config: { style: "01", symbol: "eu", parts: { face: "oval" } },
+        config: { style: "01", symbol: "bicycle", parts: { face: "oval" } },
       });
     });
 
@@ -112,6 +112,31 @@ describe("toAppOrientation()", () => {
   describe("given no avatar key", () => {
     it("has no avatar - the image is drawn", () => {
       expect(toAppOrientation(orientation, "pl", "pl").avatar).toBeUndefined();
+    });
+  });
+
+  describe("given avatar keys and a name no symbol fits, or no name", () => {
+    it("gives the default symbol", () => {
+      const keys = [{ key: "avatar.style", value: "05" }];
+
+      expect(
+        toAppOrientation(
+          {
+            ...orientation,
+            config: keys,
+            copies: [{ key: "name", lang: "pl", value: "Kot" }],
+          },
+          "pl",
+          "pl",
+        ).avatar,
+      ).toMatchObject({ config: { symbol: "eu" } });
+      expect(
+        toAppOrientation(
+          { ...orientation, config: keys, copies: [] },
+          "pl",
+          "pl",
+        ).avatar,
+      ).toMatchObject({ config: { symbol: "eu" } });
     });
   });
 });

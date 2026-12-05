@@ -5,25 +5,30 @@ import {
   AVATAR_IMAGE_FIT_CLASS_NAMES,
   AVATAR_WITHOUT_PLACEHOLDER_CLASS_NAME,
 } from "@/constants/image";
+import { MATCH_BAND_CLASS_NAMES } from "@/constants/results";
 import { toAvatarRendererProps } from "@/utils/avatar/toAvatarRendererProps";
 import { getImageKind } from "@/utils/url/getImageKind";
 
 import {
-  BAND_CLASS_NAME,
   RING_IMAGE_CLASS_NAME,
   RING_OVERLAP,
   RING_TRACK_CLASS_NAME,
-} from "../ResultsHeader.constants";
-import type { ResultsHeaderRingProps } from "./ResultsHeaderRing.types";
+} from "./ResultRing.constants";
+import type { ResultRingProps } from "./ResultRing.types";
 
-export const ResultsHeaderRing = ({
+// The ring around a result's image: an arc as long as the confidence, in the
+// colour of its band, over a track, with the orientation's avatar or image
+// inside - in the result header and wherever a result is previewed.
+export const ResultRing = ({
   confidence,
   band,
   imageUrl,
   avatar,
   color,
-}: ResultsHeaderRingProps) => (
-  <div className={`relative size-[65px] shrink-0 ${BAND_CLASS_NAME[band]}`}>
+}: ResultRingProps) => (
+  <div
+    className={`relative size-[65px] shrink-0 ${MATCH_BAND_CLASS_NAMES[band]}`}
+  >
     {avatar ? (
       <div
         data-testid="results-header-avatar"

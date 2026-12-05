@@ -2,18 +2,18 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { GLYPH_ADDRESS, PORTRAIT_ADDRESS } from "@/constants/image.fixtures";
 import { AVATAR_IDENTITIES } from "@/utils/avatar/config/avatarIdentities.fixtures";
+import { ResultRing } from "./ResultRing";
 import {
   RING_IMAGE_CLASS_NAME,
   RING_TRACK_CLASS_NAME,
-} from "../ResultsHeader.constants";
-import { ResultsHeaderRing } from "./ResultsHeaderRing";
+} from "./ResultRing.constants";
 
 const IMAGE_URL = "https://example.org/liberalism.png";
 
-describe("<ResultsHeaderRing />", () => {
+describe("<ResultRing />", () => {
   describe("given a confidence", () => {
     it("draws an arc as long as the confidence", () => {
-      render(<ResultsHeaderRing confidence={86.6} band="match" />);
+      render(<ResultRing confidence={86.6} band="match" />);
 
       const arc = screen.getByTestId("results-header-ring-arc");
 
@@ -22,7 +22,7 @@ describe("<ResultsHeaderRing />", () => {
     });
 
     it("draws the track over the rest of the circle, running on under both ends of the arc", () => {
-      render(<ResultsHeaderRing confidence={75} band="partial" />);
+      render(<ResultRing confidence={75} band="partial" />);
 
       const track = screen.getByTestId("results-header-ring-track");
 
@@ -33,7 +33,7 @@ describe("<ResultsHeaderRing />", () => {
     });
 
     it("draws the track in an opaque colour, without a fill", () => {
-      render(<ResultsHeaderRing confidence={80} band="match" />);
+      render(<ResultRing confidence={80} band="match" />);
 
       const track = screen.getByTestId("results-header-ring-track");
 
@@ -44,7 +44,7 @@ describe("<ResultsHeaderRing />", () => {
     });
 
     it("hides the decorative ring from assistive technology", () => {
-      render(<ResultsHeaderRing confidence={80} band="match" />);
+      render(<ResultRing confidence={80} band="match" />);
 
       expect(screen.getByTestId("results-header-ring")).toHaveAttribute(
         "aria-hidden",
@@ -55,7 +55,7 @@ describe("<ResultsHeaderRing />", () => {
 
   describe("given the match band", () => {
     it("draws the ring in the match colour", () => {
-      render(<ResultsHeaderRing confidence={80} band="match" />);
+      render(<ResultRing confidence={80} band="match" />);
 
       expect(
         screen.getByTestId("results-header-ring").parentElement,
@@ -65,7 +65,7 @@ describe("<ResultsHeaderRing />", () => {
 
   describe("given the partial band", () => {
     it("draws the ring in the partial colour", () => {
-      render(<ResultsHeaderRing confidence={75} band="partial" />);
+      render(<ResultRing confidence={75} band="partial" />);
 
       expect(
         screen.getByTestId("results-header-ring").parentElement,
@@ -75,9 +75,7 @@ describe("<ResultsHeaderRing />", () => {
 
   describe("given an image", () => {
     it("renders it inside the ring", () => {
-      render(
-        <ResultsHeaderRing confidence={80} band="match" imageUrl={IMAGE_URL} />,
-      );
+      render(<ResultRing confidence={80} band="match" imageUrl={IMAGE_URL} />);
 
       expect(
         screen.getByTestId("results-header-image").querySelector("img"),
@@ -88,9 +86,7 @@ describe("<ResultsHeaderRing />", () => {
     });
 
     it("draws the dark base only while it draws the image", () => {
-      render(
-        <ResultsHeaderRing confidence={80} band="match" imageUrl={IMAGE_URL} />,
-      );
+      render(<ResultRing confidence={80} band="match" imageUrl={IMAGE_URL} />);
 
       expect(screen.getByTestId("results-header-image")).toHaveClass(
         "bg-gi-dark-ash",
@@ -99,9 +95,7 @@ describe("<ResultsHeaderRing />", () => {
     });
 
     it("looks like the placeholder when the image fails to load", () => {
-      render(
-        <ResultsHeaderRing confidence={80} band="match" imageUrl={IMAGE_URL} />,
-      );
+      render(<ResultRing confidence={80} band="match" imageUrl={IMAGE_URL} />);
 
       const image = screen.getByTestId("results-header-image");
 
@@ -118,9 +112,7 @@ describe("<ResultsHeaderRing />", () => {
     });
 
     it("draws the ring over the edge of the image", () => {
-      render(
-        <ResultsHeaderRing confidence={80} band="match" imageUrl={IMAGE_URL} />,
-      );
+      render(<ResultRing confidence={80} band="match" imageUrl={IMAGE_URL} />);
 
       const image = screen.getByTestId("results-header-image");
       const ring = screen.getByTestId("results-header-ring");
@@ -135,7 +127,7 @@ describe("<ResultsHeaderRing />", () => {
 
   describe("given no image", () => {
     it("renders a neutral placeholder inside the ring", () => {
-      render(<ResultsHeaderRing confidence={80} band="match" />);
+      render(<ResultRing confidence={80} band="match" />);
 
       expect(
         screen.getByTestId("results-header-image-placeholder").parentElement,
@@ -146,7 +138,7 @@ describe("<ResultsHeaderRing />", () => {
     });
 
     it("draws the ring over the edge of the placeholder", () => {
-      render(<ResultsHeaderRing confidence={80} band="match" />);
+      render(<ResultRing confidence={80} band="match" />);
 
       const placeholder = screen.getByTestId(
         "results-header-image-placeholder",
@@ -162,15 +154,11 @@ describe("<ResultsHeaderRing />", () => {
   });
 });
 
-describe("<ResultsHeaderRing />", () => {
+describe("<ResultRing />", () => {
   describe("given an image that is a glyph", () => {
     it("draws it whole inside the ring, at its own size", () => {
       render(
-        <ResultsHeaderRing
-          confidence={60}
-          band="partial"
-          imageUrl={GLYPH_ADDRESS}
-        />,
+        <ResultRing confidence={60} band="partial" imageUrl={GLYPH_ADDRESS} />,
       );
 
       expect(screen.getByTestId("results-header-image")).toHaveClass(
@@ -182,7 +170,7 @@ describe("<ResultsHeaderRing />", () => {
   describe("given an image that is a picture", () => {
     it("lets it cover the inside of the ring", () => {
       render(
-        <ResultsHeaderRing
+        <ResultRing
           confidence={60}
           band="partial"
           imageUrl={PORTRAIT_ADDRESS}
@@ -197,9 +185,7 @@ describe("<ResultsHeaderRing />", () => {
 
   describe("given a confidence below a partial match", () => {
     it("draws the ring in the colour of that band", () => {
-      const { container } = render(
-        <ResultsHeaderRing confidence={44} band="none" />,
-      );
+      const { container } = render(<ResultRing confidence={44} band="none" />);
 
       expect(container.firstElementChild).toHaveClass("text-gi-red");
       expect(screen.getByTestId("results-header-ring-arc")).toHaveAttribute(
@@ -212,7 +198,7 @@ describe("<ResultsHeaderRing />", () => {
   describe("given an avatar", () => {
     it("draws it inside the ring in place of the image", () => {
       render(
-        <ResultsHeaderRing
+        <ResultRing
           confidence={80}
           band="match"
           imageUrl={IMAGE_URL}

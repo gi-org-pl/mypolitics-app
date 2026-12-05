@@ -3,23 +3,23 @@ import { describe, expect, it, vi } from "vitest";
 
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
-import { PickerFilter } from "./PickerFilter";
+import { FilterChips } from "./FilterChips";
 
-describe("<PickerFilter />", () => {
+describe("<FilterChips />", () => {
   describe("given kinds", () => {
     it("presses Wszystkie by default, and hands on a kind or none", () => {
       const onChange = vi.fn();
 
       renderWithI18n(
-        <PickerFilter
-          groups={[
+        <FilterChips
+          label="Typ orientacji"
+          chips={[
             {
               id: "idea",
               label: "Idee",
               iconUrl: "bulb.svg",
-              orientations: [],
             },
-            { id: "other", label: "Inne", orientations: [] },
+            { id: "other", label: "Inne" },
           ]}
           onChange={onChange}
         />,

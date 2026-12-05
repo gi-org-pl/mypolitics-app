@@ -1,3 +1,4 @@
+import type { AvatarValue } from "@/types/avatar";
 import type { Orientation } from "@/types/orientation";
 
 export interface AxisEntry {
@@ -21,6 +22,7 @@ export type AxisValuePlacement = "inside" | "outside" | "hidden";
 export interface AxisSideLayout {
   name: string;
   imageUrl?: string;
+  avatar?: AvatarValue; // drawn in place of the image
   color?: string;
   hasValue: boolean;
   value: number;
@@ -37,6 +39,7 @@ export interface AxisBand {
 export interface AxisComparisonLayout {
   name: string;
   imageUrl?: string;
+  avatar?: AvatarValue; // drawn in place of the image
   color?: string;
   value: number;
   displayValue: number;
