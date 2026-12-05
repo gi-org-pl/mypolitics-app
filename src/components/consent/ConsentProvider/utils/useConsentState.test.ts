@@ -1,0 +1,127 @@
+import { act, renderHook } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+import {
+  CONSENT_POLICY_VERSION,
+  CONSENT_STORAGE_KEY,
+} from "@/constants/consent";
+import { createMemoryStorage } from "@/utils/storage/createMemoryStorage";
+
+import { useConsentState } from "./useConsentState";
+
+const NOW = "2026-12-05T10:00:00.000Z";
+
+const storedChoice = (analytics: boolean) => {
+  const storage = createMemoryStorage();
+
+  storage.setItem(
+    CONSENT_STORAGE_KEY,
+    JSON.stringify({
+      version: CONSENT_POLICY_VERSION,
+      decidedAt: "2026-11-01T10:00:00.000Z",
+      categories: { analytics },
+    }),
+  );
+
+  return storage;
+};
+
+describe("useConsentState()", () => {
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date(NOW));
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  describe("given no stored choice", () => {
+    it("is undecided once the storage is read, and allows only the necessary", () => {
+      const { result } = renderHook(() =>
+        useConsentState(createMemoryStorage()),
+      );
+
+      expect(result.current.state).toEqual({ status: "undecided" });
+      expect(result.current.hasConsent("necessary")).toBe(true);
+      expect(result.current.hasConsent("analytics")).toBe(false);
+    });
+  });
+
+  describe("given a stored choice that allows analytics", () => {
+    it("is decided and allows analytics", () => {
+      const { result } = renderHook(() => useConsentState(storedChoice(true)));
+
+      expect(result.current.state.status).toBe("decided");
+      expect(result.current.hasConsent("analytics")).toBe(true);
+    });
+  });
+
+  describe("given no storage", () => {
+    it("is undecided, and a choice still holds for the page", () => {
+      const { result } = renderHook(() => useConsentState(undefined));
+
+      act(() => result.current.acceptAll());
+
+      expect(result.current.hasConsent("analytics")).toBe(true);
+    });
+  });
+
+  describe("when the person accepts all", () => {
+    it("allows analytics and stores the choice with the version and the time", () => {
+      const storage = createMemoryStorage();
+      const { result } = renderHook(() => useConsentState(storage));
+
+      act(() => result.current.acceptAll());
+
+      expect(result.current.hasConsent("analytics")).toBe(true);
+      expect(JSON.parse(storage.getItem(CONSENT_STORAGE_KEY) ?? "")).toEqual({
+        version: CONSENT_POLICY_VERSION,
+        decidedAt: NOW,
+        categories: { analytics: true },
+      });
+    });
+  });
+
+  describe("when the person rejects what is optional", () => {
+    it("refuses analytics and stores that", () => {
+      const storage = storedChoice(true);
+      const { result } = renderHook(() => useConsentState(storage));
+
+      act(() => result.current.rejectOptional());
+
+      expect(result.current.hasConsent("analytics")).toBe(false);
+      expect(
+        JSON.parse(storage.getItem(CONSENT_STORAGE_KEY) ?? "").categories,
+      ).toEqual({ analytics: false });
+    });
+  });
+
+  describe("when the settings are opened and a choice is saved", () => {
+    it("closes them again", () => {
+      const { result } = renderHook(() =>
+        useConsentState(createMemoryStorage()),
+      );
+
+      act(() => result.current.openSettings());
+      expect(result.current.isSettingsOpen).toBe(true);
+
+      act(() => result.current.save({ analytics: true }));
+
+      expect(result.current.isSettingsOpen).toBe(false);
+      expect(result.current.hasConsent("analytics")).toBe(true);
+    });
+
+    it("closes them without a choice when asked to", () => {
+      const { result } = renderHook(() =>
+        useConsentState(createMemoryStorage()),
+      );
+
+      act(() => result.current.openSettings());
+      act(() => result.current.closeSettings());
+
+      expect(result.current.isSettingsOpen).toBe(false);
+      expect(result.current.state).toEqual({ status: "undecided" });
+    });
+  });
+});

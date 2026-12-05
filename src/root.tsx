@@ -13,6 +13,9 @@ import {
 
 import { messages as enMessages } from "../src/locales/en/messages";
 import { messages as plMessages } from "../src/locales/pl/messages";
+import { ConsentBanner } from "./components/consent/ConsentBanner/ConsentBanner";
+import { ConsentProvider } from "./components/consent/ConsentProvider/ConsentProvider";
+import { ConsentSettings } from "./components/consent/ConsentSettings/ConsentSettings";
 import { AuthDialogProvider } from "./components/shared/AuthDialogProvider/AuthDialogProvider";
 import { AuthSessionProvider } from "./components/shared/AuthSessionProvider/AuthSessionProvider";
 import { Footer } from "./components/shared/Footer/Footer";
@@ -89,17 +92,26 @@ export default function App() {
 
   return (
     <I18nProvider i18n={i18n}>
-      <AuthSessionProvider>
-        <AuthDialogProvider>
-          <div className="flex min-h-dvh flex-col">
-            <Header routeId={routeId} />
-            <main className="flex-1">
-              <Outlet />
-            </main>
-            <Footer />
-          </div>
-        </AuthDialogProvider>
-      </AuthSessionProvider>
+      <ConsentProvider>
+        <AuthSessionProvider>
+          <AuthDialogProvider>
+            <div className="flex min-h-dvh flex-col">
+              <Header routeId={routeId} />
+              <main className="flex-1">
+                <Outlet />
+              </main>
+              <Footer />
+              {/* The cookie question stays at the bottom of the window while
+                  the page scrolls, and comes to rest after the footer, so it
+                  never hides the end of the page for good. */}
+              <div className="sticky bottom-0 z-40">
+                <ConsentBanner />
+              </div>
+            </div>
+            <ConsentSettings />
+          </AuthDialogProvider>
+        </AuthSessionProvider>
+      </ConsentProvider>
     </I18nProvider>
   );
 }
