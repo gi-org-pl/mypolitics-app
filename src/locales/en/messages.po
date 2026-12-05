@@ -41,6 +41,17 @@ msgstr "“{start}” and “{end}”: the reading is hidden"
 msgid "„{start}” i „{end}”: wyższy wynik po stronie „{leading}”"
 msgstr "“{start}” and “{end}”: the higher score is on the “{leading}” side"
 
+#. placeholder {0}: labelOf(active)
+#. placeholder {1}: labelOf(over)
+#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:23
+msgid "{0} nad: {1}."
+msgstr "{0} over: {1}."
+
+#. placeholder {0}: labelOf(active)
+#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:24
+msgid "{0} poza miejscem upuszczenia."
+msgstr "{0} is outside a drop place."
+
 #: src/components/survey/SurveyCategorySelect/SurveyCategorySelectPrompt/SurveyCategorySelectPrompt.tsx:15
 msgid "{count, plural, one {Wybierz # najważniejszy dla Ciebie temat.} few {Wybierz # najważniejsze dla Ciebie tematy.} many {Wybierz # najważniejszych dla Ciebie tematów.} other {Wybierz # najważniejszych dla Ciebie tematów.}}"
 msgstr "{count, plural, one {Choose the # topic that matters most to you.} other {Choose the # topics that matter most to you.}}"
@@ -254,6 +265,10 @@ msgctxt "checkpoint-new-trait"
 msgid "A to niespodzianka!"
 msgstr "Now that is a surprise!"
 
+#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:17
+msgid "Aby podnieść, naciśnij spację albo Enter. Strzałki przesuwają, spacja albo Enter upuszcza, Escape anuluje."
+msgstr "To pick up, press Space or Enter. The arrows move, Space or Enter drops, Escape cancels."
+
 #: src/components/account/SignInPanel/SignInPanel.tsx:51
 msgid "Adres {email} należy do konta założonego przez {ownerName}. Zaloguj się przez {ownerName}, a {addedName} dodamy jako drugi sposób logowania."
 msgstr "The address {email} belongs to an account created with {ownerName}. Sign in with {ownerName} and we will add {addedName} as a second way to sign in."
@@ -277,6 +292,11 @@ msgstr "or drag it here"
 #: src/constants/home.ts:77
 msgid "Algorytm jest jawny"
 msgstr "The algorithm is open"
+
+#. placeholder {0}: labelOf(active)
+#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:30
+msgid "Anulowano przeciąganie: {0}."
+msgstr "Dragging cancelled: {0}."
 
 #: src/components/account/AccountSetupForm/AccountSetupForm.tsx:132
 #: src/components/editor/ConfirmDeleteModal/ConfirmDeleteModal.tsx:48
@@ -1019,6 +1039,11 @@ msgstr "In force from"
 msgid "Obradujemy przy okrągłym stole"
 msgstr "Deliberating at the round table"
 
+#. placeholder {0}: labelOf(active)
+#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:28
+msgid "Odłożono: {0}."
+msgstr "Put back: {0}."
+
 #: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts:52
 msgid "Odwiedź nasz kanał na YouTube"
 msgstr "Visit our YouTube channel"
@@ -1141,6 +1166,11 @@ msgstr "Against the current"
 #: src/components/quiz/FeaturedQuizBanner/FeaturedQuizBanner.tsx:33
 msgid "Podgląd wyników quizu myPolitics"
 msgstr "Preview of the myPolitics quiz results"
+
+#. placeholder {0}: labelOf(active)
+#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:20
+msgid "Podniesiono: {0}."
+msgstr "Picked up: {0}."
 
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts:28
 msgid "Podstawowe"
@@ -1302,6 +1332,11 @@ msgstr "Well, well"
 #: src/components/shared/Footer/FooterLegal/FooterLegal.constants.ts:7
 msgid "Prywatność"
 msgstr "Privacy"
+
+#: src/components/editor/EditorSortableList/SortableItem/SortableItem.tsx:36
+#: src/utils/editor-dnd/useDragSource.ts:21
+msgid "Przeciągnij: {label}"
+msgstr "Drag: {label}"
 
 #: src/components/survey/SurveyCheckpointStats/utils/useStatsSliceNames.ts:11
 msgid "Przeciw"
@@ -1770,6 +1805,12 @@ msgstr "Hide axes"
 #: src/components/survey/SurveyCheckpointPositionPuzzle/utils/usePositionPuzzleDescription.ts:21
 msgid "Ukryta postać jest blisko Ciebie"
 msgstr "A hidden character is close to you"
+
+#. placeholder {0}: labelOf(active)
+#. placeholder {1}: labelOf(over)
+#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:27
+msgid "Upuszczono {0} na: {1}."
+msgstr "Dropped {0} on: {1}."
 
 #: src/components/editor/ConfirmDeleteModal/ConfirmDeleteModal.tsx:56
 msgid "Usuń"

@@ -41,6 +41,17 @@ msgstr "„{start}” i „{end}”: wynik ukryty"
 msgid "„{start}” i „{end}”: wyższy wynik po stronie „{leading}”"
 msgstr "„{start}” i „{end}”: wyższy wynik po stronie „{leading}”"
 
+#. placeholder {0}: labelOf(active)
+#. placeholder {1}: labelOf(over)
+#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:23
+msgid "{0} nad: {1}."
+msgstr "{0} nad: {1}."
+
+#. placeholder {0}: labelOf(active)
+#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:24
+msgid "{0} poza miejscem upuszczenia."
+msgstr "{0} poza miejscem upuszczenia."
+
 #: src/components/survey/SurveyCategorySelect/SurveyCategorySelectPrompt/SurveyCategorySelectPrompt.tsx:15
 msgid "{count, plural, one {Wybierz # najważniejszy dla Ciebie temat.} few {Wybierz # najważniejsze dla Ciebie tematy.} many {Wybierz # najważniejszych dla Ciebie tematów.} other {Wybierz # najważniejszych dla Ciebie tematów.}}"
 msgstr "{count, plural, one {Wybierz # najważniejszy dla Ciebie temat.} few {Wybierz # najważniejsze dla Ciebie tematy.} many {Wybierz # najważniejszych dla Ciebie tematów.} other {Wybierz # najważniejszych dla Ciebie tematów.}}"
@@ -254,6 +265,10 @@ msgctxt "checkpoint-new-trait"
 msgid "A to niespodzianka!"
 msgstr "A to niespodzianka!"
 
+#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:17
+msgid "Aby podnieść, naciśnij spację albo Enter. Strzałki przesuwają, spacja albo Enter upuszcza, Escape anuluje."
+msgstr "Aby podnieść, naciśnij spację albo Enter. Strzałki przesuwają, spacja albo Enter upuszcza, Escape anuluje."
+
 #: src/components/account/SignInPanel/SignInPanel.tsx:51
 msgid "Adres {email} należy do konta założonego przez {ownerName}. Zaloguj się przez {ownerName}, a {addedName} dodamy jako drugi sposób logowania."
 msgstr "Adres {email} należy do konta założonego przez {ownerName}. Zaloguj się przez {ownerName}, a {addedName} dodamy jako drugi sposób logowania."
@@ -277,6 +292,11 @@ msgstr "albo przeciągnij tutaj"
 #: src/constants/home.ts:77
 msgid "Algorytm jest jawny"
 msgstr "Algorytm jest jawny"
+
+#. placeholder {0}: labelOf(active)
+#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:30
+msgid "Anulowano przeciąganie: {0}."
+msgstr "Anulowano przeciąganie: {0}."
 
 #: src/components/account/AccountSetupForm/AccountSetupForm.tsx:132
 #: src/components/editor/ConfirmDeleteModal/ConfirmDeleteModal.tsx:48
@@ -1019,6 +1039,11 @@ msgstr "Obowiązuje od"
 msgid "Obradujemy przy okrągłym stole"
 msgstr "Obradujemy przy okrągłym stole"
 
+#. placeholder {0}: labelOf(active)
+#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:28
+msgid "Odłożono: {0}."
+msgstr "Odłożono: {0}."
+
 #: src/components/shared/Footer/FooterSocials/FooterSocials.constants.ts:52
 msgid "Odwiedź nasz kanał na YouTube"
 msgstr "Odwiedź nasz kanał na YouTube"
@@ -1141,6 +1166,11 @@ msgstr "Pod prąd"
 #: src/components/quiz/FeaturedQuizBanner/FeaturedQuizBanner.tsx:33
 msgid "Podgląd wyników quizu myPolitics"
 msgstr "Podgląd wyników quizu myPolitics"
+
+#. placeholder {0}: labelOf(active)
+#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:20
+msgid "Podniesiono: {0}."
+msgstr "Podniesiono: {0}."
 
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts:28
 msgid "Podstawowe"
@@ -1302,6 +1332,11 @@ msgstr "Proszę, proszę"
 #: src/components/shared/Footer/FooterLegal/FooterLegal.constants.ts:7
 msgid "Prywatność"
 msgstr "Prywatność"
+
+#: src/components/editor/EditorSortableList/SortableItem/SortableItem.tsx:36
+#: src/utils/editor-dnd/useDragSource.ts:21
+msgid "Przeciągnij: {label}"
+msgstr "Przeciągnij: {label}"
 
 #: src/components/survey/SurveyCheckpointStats/utils/useStatsSliceNames.ts:11
 msgid "Przeciw"
@@ -1770,6 +1805,12 @@ msgstr "Ukryj osie"
 #: src/components/survey/SurveyCheckpointPositionPuzzle/utils/usePositionPuzzleDescription.ts:21
 msgid "Ukryta postać jest blisko Ciebie"
 msgstr "Ukryta postać jest blisko Ciebie"
+
+#. placeholder {0}: labelOf(active)
+#. placeholder {1}: labelOf(over)
+#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts:27
+msgid "Upuszczono {0} na: {1}."
+msgstr "Upuszczono {0} na: {1}."
 
 #: src/components/editor/ConfirmDeleteModal/ConfirmDeleteModal.tsx:56
 msgid "Usuń"
