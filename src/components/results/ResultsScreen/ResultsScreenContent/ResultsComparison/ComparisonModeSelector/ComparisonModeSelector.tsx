@@ -4,12 +4,12 @@ import { PillTabs } from "@/components/results/PillTabs/PillTabs";
 import { ComparisonMode } from "@/types/comparison";
 import { getTabPanelIdentity } from "@/utils/dom/getTabPanelIdentity";
 import { toTrimmedText } from "@/utils/text/toTrimmedText";
+import { FriendForm } from "../FriendForm/FriendForm";
 import {
   COMPARISON_MODE_LABELS,
   COMPARISON_MODES,
 } from "./ComparisonModeSelector.constants";
 import type { ComparisonModeSelectorProps } from "./ComparisonModeSelector.types";
-import { FriendForm } from "./FriendForm/FriendForm";
 import { OrientationList } from "./OrientationList/OrientationList";
 import { getFriendNotice } from "./utils/getFriendNotice";
 
