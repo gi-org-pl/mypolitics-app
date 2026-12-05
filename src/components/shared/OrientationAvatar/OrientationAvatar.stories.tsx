@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import personAvatar from "@/assets/icons/person-avatar.svg";
 import { AVATAR_DEFAULT_SYMBOL } from "@/constants/avatar/avatarSymbols";
+import { ORIENTATION_PALETTE } from "@/constants/color";
 import { GLYPHS } from "@/constants/image.fixtures";
 import { AVATAR_IDENTITIES } from "@/utils/avatar/config/avatarIdentities.fixtures";
 import { readAvatarString } from "@/utils/avatar/string/readAvatarString";
@@ -90,81 +91,40 @@ export const Fallback: Story = {
   args: { imageUrl: "not-an-image", size: "large" },
 };
 
-// Orientations of a quiz from the API, each with its name, its colour and
-// its avatar string, drawn the way a list draws them.
-const AvatarStrings = ({
-  orientations,
-}: {
-  orientations: readonly (readonly [string, string, string])[];
-}) => (
-  <ul className="flex flex-wrap gap-4">
-    {orientations.map(([name, text, color]) => {
-      const avatar = readAvatarString(text, AVATAR_DEFAULT_SYMBOL);
+// An orientation of a quiz from the API with an avatar string, drawn from
+// it over the image: here strings the old quizzes have in place of their
+// icons (#542), on the colours they got (#550).
+const fromAvatarString = (text: string) => {
+  const avatar = readAvatarString(text, AVATAR_DEFAULT_SYMBOL);
 
-      return (
-        <li key={name} className="flex w-24 flex-col items-center gap-1">
-          <OrientationAvatar
-            imageUrl={glyphUrl}
-            color={color}
-            avatar={avatar?.kind === "drawing" ? avatar.config : undefined}
-            size="regular"
-          />
-          <span className="text-center text-xs">{name}</span>
-        </li>
-      );
-    })}
-  </ul>
-);
-
-// Symbols from avatar strings, as the old quizzes have them in place of
-// their icons (#542): ideologies of 2137values and of the philosophical quiz.
-export const AvatarStringSymbols: Story = {
-  render: () => (
-    <AvatarStrings
-      orientations={[
-        ["Wolność", "1;3;1:20", "#ffdf00"],
-        ["Bezpieczeństwo", "1;3;1:27", "#014598"],
-        ["Regulacjonizm", "1;3;1:22", "#d72400"],
-        ["Socjalizm", "1;3;1:19", "#d72400"],
-        ["Kapitalizm", "1;3;1:35", "#00dc7b"],
-        ["Spirytyzm", "1;3;1:32", "#e91e63"],
-        ["Egoizm", "1;3;1:30", "#9c27b0"],
-        ["Altruizm", "1;3;1:7", "#ffc107"],
-      ]}
-    />
-  ),
+  return avatar?.kind === "drawing" ? avatar.config : undefined;
 };
 
-// People from avatar strings: the six types of man of the masculinity quiz,
-// on the grey the old site's parties get when they have no colour.
-export const AvatarStringPeople: Story = {
-  render: () => (
-    <AvatarStrings
-      orientations={[
-        ["Simp", "1;2;3:7;4:3;9:0;10:2;12:6;14:1;15:4;17:10", "#757575"],
-        ["Mizogin", "1;2;3:42;4:2;5:1;6:5;12:7;13:3;15:6;17:14", "#757575"],
-        ["Galant", "1;2;3:11;6:2;9:4;12:7;14:3;15:5;17:12", "#757575"],
-        ["Dres", "1;2;3:19;4:2;5:1;6:4;15:6;17:13", "#757575"],
-        ["Spermiarz", "1;2;3:31;4:4;6:3;9:5;12:4;14:4;15:6;17:19", "#757575"],
-        ["Luzak", "1;2;3:34;6:7;9:3;12:13;15:2;17:5", "#757575"],
-      ]}
-    />
-  ),
+// A symbol: the ideology of freedom of 2137values, on its colour from the
+// old site.
+export const AvatarStringSymbol: Story = {
+  args: {
+    avatar: fromAvatarString("1;3;1:20"),
+    color: "#ffdf00",
+    size: "large",
+  },
 };
 
-// Symbols in place of the ideology flags of the 600-question quiz, on the
-// same grey.
-export const AvatarStringFlags: Story = {
-  render: () => (
-    <AvatarStrings
-      orientations={[
-        ["Minarchizm", "1;3;1:20", "#757575"],
-        ["Korwinizm", "1;3;1:11", "#757575"],
-        ["Marksizm", "1;3;1:21", "#757575"],
-        ["Anarchoprymitywizm", "1;3;1:25", "#757575"],
-        ["Anarchokomunizm", "1;3;1:43", "#757575"],
-        ["Anarchizm egoistyczny", "1;3;1:30", "#757575"],
-      ]}
-    />
-  ),
+// A symbol in place of an ideology flag: the bow tie of the Korwin ideology
+// of 600-pytan, on palette colour 35.
+export const AvatarStringFlag: Story = {
+  args: {
+    avatar: fromAvatarString("1;3;1:11"),
+    color: ORIENTATION_PALETTE[34],
+    size: "large",
+  },
+};
+
+// A person: the first type of man of test-meskosci, on palette colour 13.
+export const AvatarStringPerson: Story = {
+  args: {
+    avatar: fromAvatarString("1;2;3:7;4:3;9:0;10:2;12:6;14:1;15:4;17:10"),
+    color: ORIENTATION_PALETTE[12],
+    size: "large",
+  },
 };
