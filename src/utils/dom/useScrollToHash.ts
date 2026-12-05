@@ -1,0 +1,30 @@
+import { useEffect } from "react";
+
+import { getHashTarget } from "./getHashTarget";
+
+// Brings the element named by the hash of the address into view when the
+// component first appears. A page opened at an address with an anchor is
+// drawn by the scripts after the browser has looked for the anchor, and
+// React Router restores no position on the first load, so without this the
+// page would open at the top. The web fonts arrive later and change the
+// height of the text above the element, so it is brought into view again
+// once they have loaded - unless the person has gone to another anchor of
+// the page meanwhile. A hash that names no element changes nothing.
+export const useScrollToHash = (): void => {
+  useEffect(() => {
+    const target = getHashTarget();
+
+    if (!target) return;
+
+    let isMounted = true;
+
+    target.scrollIntoView();
+    document.fonts?.ready.then(() => {
+      if (isMounted && getHashTarget() === target) target.scrollIntoView();
+    });
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+};
