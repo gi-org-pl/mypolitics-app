@@ -2,8 +2,7 @@ import { useNavigate, useParams, useSearchParams } from "react-router";
 
 import { Error404 } from "@/components/shared/Error404/Error404";
 import { SurveyQuestionnaire } from "@/components/survey/SurveyQuestionnaire/SurveyQuestionnaire";
-import { COMPARISON_LINK_PARAM } from "@/constants/comparison";
-import { PATHS } from "@/constants/paths";
+import { COMPARISON_LINK_PARAM, PATHS } from "@/constants/paths";
 import { SurveyLoadStatus } from "@/types/survey";
 import { decodeComparisonLink } from "@/utils/comparison/link/decodeComparisonLink";
 import { toJoinedLink } from "@/utils/comparison/link/toJoinedLink";
