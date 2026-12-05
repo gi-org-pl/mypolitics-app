@@ -124,3 +124,7 @@ export const MAP_MARKER_PASSES = 50;
 // How close two pixel positions may be and still count as touching: the
 // arithmetic of moving markers leaves rounding errors far below a pixel.
 export const PIXEL_EPSILON = 1e-6;
+
+// The stops of the scale of an agree-or-disagree question, as the question
+// list draws them: strongly agree, agree, disagree, strongly disagree.
+export const SCALE_STOP_COUNT = 4;

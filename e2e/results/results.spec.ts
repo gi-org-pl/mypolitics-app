@@ -731,10 +731,8 @@ test.describe("Feature: Results", () => {
       await expect(getQuestionRows(page)).toHaveCount(RESULT_QUESTIONS.length);
     });
 
-    await test.step('When they turn on "Tylko niezgodność"', async () => {
-      await page
-        .getByRole("switch", { name: "Tylko niezgodność", exact: true })
-        .click();
+    await test.step('When they choose "Różnice"', async () => {
+      await page.getByRole("button", { name: /^Różnice/ }).click();
     });
 
     await test.step("Then only the question they disagree on is listed, collapsed", async () => {
@@ -785,10 +783,8 @@ test.describe("Feature: Results", () => {
       await expect(getQuestions(page)).toHaveCount(0);
     });
 
-    await test.step('When they turn "Tylko niezgodność" off', async () => {
-      await page
-        .getByRole("switch", { name: "Tylko niezgodność", exact: true })
-        .click();
+    await test.step('When they choose "Wszystkie"', async () => {
+      await page.getByRole("button", { name: /^Wszystkie \d/ }).click();
     });
 
     await test.step("Then the question they searched for is listed, and nothing was asked of the API", async () => {

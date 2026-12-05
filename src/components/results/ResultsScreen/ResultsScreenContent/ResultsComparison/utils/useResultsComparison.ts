@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
-import { ComparisonMode } from "@/types/comparison";
+import { ComparisonMode, type DifferenceFilter } from "@/types/comparison";
 import { getOfferedOrientations } from "@/utils/comparison/getOfferedOrientations";
 import { toOrientationChoice } from "@/utils/comparison/orientation/toOrientationChoice";
 import { createStoredComparison } from "@/utils/comparison/people/createStoredComparison";
@@ -19,10 +19,12 @@ import {
 } from "../ResultsComparison.types";
 import { chooseComparisonMode } from "./choice/chooseComparisonMode";
 import { chooseComparisonView } from "./choice/chooseComparisonView";
+import { chooseQuestionFilter } from "./choice/chooseQuestionFilter";
 import { endComparison } from "./choice/endComparison";
 import { enterFriendId } from "./choice/enterFriendId";
 import { getInitialComparisonState } from "./choice/getInitialComparisonState";
 import { pickComparisonOrientation } from "./choice/pickComparisonOrientation";
+import { showComparisonQuestions } from "./choice/showComparisonQuestions";
 import { switchComparisonOrientation } from "./choice/switchComparisonOrientation";
 import { closeFriendEntry } from "./friends/closeFriendEntry";
 import { enterAnotherFriendId } from "./friends/enterAnotherFriendId";
@@ -113,6 +115,16 @@ export const useResultsComparison = ({
     [],
   );
   const end = useCallback(() => setState(endComparison), []);
+  const showQuestions = useCallback(
+    (filter: DifferenceFilter) =>
+      setState((current) => showComparisonQuestions(current, filter)),
+    [],
+  );
+  const chooseFilter = useCallback(
+    (filter: DifferenceFilter) =>
+      setState((current) => chooseQuestionFilter(current, filter)),
+    [],
+  );
   const switchOrientation = useCallback(
     (orientationId: string) =>
       setState((current) =>
@@ -164,5 +176,7 @@ export const useResultsComparison = ({
     renameFriend: rename,
     removeFriend: remove,
     switchOrientation,
+    showQuestions,
+    chooseQuestionFilter: chooseFilter,
   };
 };

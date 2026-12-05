@@ -23,6 +23,8 @@ import type { ComparisonViewsProps } from "./ComparisonViews.types";
 export const ComparisonViews = ({
   comparison,
   onViewChange,
+  onShowQuestions,
+  onQuestionFilterChange,
   ...taker
 }: ComparisonViewsProps) => {
   const { i18n, t } = useLingui();
@@ -39,7 +41,9 @@ export const ComparisonViews = ({
       <ComparisonInsights
         {...taker}
         comparison={comparison}
-        onShowQuestions={() => onViewChange(ComparisonView.Questions)}
+        onShowQuestions={
+          onShowQuestions ?? (() => onViewChange(ComparisonView.Questions))
+        }
       />
       {hasSwitch && (
         <>
@@ -62,7 +66,11 @@ export const ComparisonViews = ({
         aria-labelledby={hasSwitch ? labelledBy : undefined}
         className={`min-w-0 ${FADE_IN_CLASS_NAME}`}
       >
-        <View {...taker} comparison={comparison} />
+        <View
+          {...taker}
+          comparison={comparison}
+          onQuestionFilterChange={onQuestionFilterChange}
+        />
       </div>
     </div>
   );

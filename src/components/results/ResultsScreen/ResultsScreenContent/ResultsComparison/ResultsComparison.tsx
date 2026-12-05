@@ -47,6 +47,8 @@ export const ResultsComparison = ({
     renameFriend,
     removeFriend,
     switchOrientation,
+    showQuestions,
+    chooseQuestionFilter,
   } = useResultsComparison({ survey, result, resolved });
   const isComparing = state.status === ComparisonStatus.Comparing;
   const content = useFocusOnChange<HTMLDivElement>(isComparing);
@@ -97,6 +99,8 @@ export const ResultsComparison = ({
             resolved={resolved}
             comparison={state}
             onViewChange={chooseView}
+            onShowQuestions={showQuestions}
+            onQuestionFilterChange={chooseQuestionFilter}
           />
         </>
       ) : (

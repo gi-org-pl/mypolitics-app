@@ -2,6 +2,7 @@ import type { Dispatch, RefObject, SetStateAction } from "react";
 import type {
   ComparisonCounts,
   ComparisonMode,
+  DifferenceFilter,
   DrawnPerson,
   FriendSide,
   OrientationChoice,
@@ -102,6 +103,7 @@ export interface ComparingState {
   friends: FriendSide[]; // every friend, in the order they were added; the first is the other side. None for an orientation
   stored?: StoredComparison; // the friends as this browser keeps them: their slots and names. Absent for an orientation
   entry?: FriendEntry; // the entry of one more friend, while it is open
+  questionFilter?: DifferenceFilter; // which questions the questions view lists. Absent = all of them
 }
 
 // One state at a time: what the tab draws follows from it alone.
@@ -128,6 +130,8 @@ export interface ComparisonActions {
   renameFriend: (resultId: string, name: string) => void; // an empty name gives back the default one
   removeFriend: (resultId: string) => void;
   switchOrientation: (orientationId: string) => void; // the quick switch of a comparison with an orientation
+  showQuestions: (filter: DifferenceFilter) => void; // the questions view, with a filter: the footer of a card
+  chooseQuestionFilter: (filter: DifferenceFilter) => void;
 }
 
 export interface ResultsComparisonControls extends ComparisonActions {
@@ -149,6 +153,7 @@ export type ComparisonContext = ResultsComparisonProps;
 // a component that takes exactly this.
 export interface ComparisonViewProps extends ResultsComparisonProps {
   comparison: ComparingState;
+  onQuestionFilterChange?: (filter: DifferenceFilter) => void; // the filter of the questions view changed
 }
 
 // What the reads of a comparison work with: the state they hand results to.
