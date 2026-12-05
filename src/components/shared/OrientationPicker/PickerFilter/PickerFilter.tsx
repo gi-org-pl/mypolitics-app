@@ -1,10 +1,12 @@
 import { useLingui } from "@lingui/react/macro";
 
+import gridIcon from "@/assets/icons/grid.svg";
+import { PickerChipIcon } from "./PickerChipIcon/PickerChipIcon";
 import type { PickerFilterProps } from "./PickerFilter.types";
 import { getChipClassName } from "./utils/getChipClassName";
 
 // The kinds to narrow the picker to: "Wszystkie", then one chip per kind
-// that has orientations. One is pressed at a time.
+// that has orientations, each with its icon. One is pressed at a time.
 export const PickerFilter = ({
   groups,
   groupId,
@@ -24,6 +26,7 @@ export const PickerFilter = ({
         onClick={() => onChange(undefined)}
         className={getChipClassName(groupId === undefined)}
       >
+        <PickerChipIcon iconUrl={gridIcon} />
         {t`Wszystkie`}
       </button>
       {groups.map((group) => (
@@ -34,6 +37,7 @@ export const PickerFilter = ({
           onClick={() => onChange(group.id)}
           className={getChipClassName(groupId === group.id)}
         >
+          {group.iconUrl && <PickerChipIcon iconUrl={group.iconUrl} />}
           {group.label}
         </button>
       ))}

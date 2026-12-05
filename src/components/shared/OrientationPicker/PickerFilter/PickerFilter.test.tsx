@@ -12,7 +12,15 @@ describe("<PickerFilter />", () => {
 
       renderWithI18n(
         <PickerFilter
-          groups={[{ id: "idea", label: "Idee", orientations: [] }]}
+          groups={[
+            {
+              id: "idea",
+              label: "Idee",
+              iconUrl: "bulb.svg",
+              orientations: [],
+            },
+            { id: "other", label: "Inne", orientations: [] },
+          ]}
           onChange={onChange}
         />,
       );
@@ -26,6 +34,16 @@ describe("<PickerFilter />", () => {
       fireEvent.click(screen.getByRole("button", { name: "Wszystkie" }));
 
       expect(onChange.mock.calls).toEqual([["idea"], [undefined]]);
+      expect(
+        screen
+          .getByRole("button", { name: "Idee" })
+          .querySelector("[aria-hidden]"),
+      ).toBeTruthy();
+      expect(
+        screen
+          .getByRole("button", { name: "Inne" })
+          .querySelector("[aria-hidden]"),
+      ).toBeNull();
     });
   });
 });
