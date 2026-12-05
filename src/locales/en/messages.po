@@ -287,6 +287,10 @@ msgstr "atom"
 msgid "autobus"
 msgstr "bus"
 
+#: src/components/editor/AvatarStyleSelect/AvatarStyleSelect.stories.tsx:35
+msgid "Awatar"
+msgstr "Avatar"
+
 #: src/constants/checkpoint.ts:439
 msgctxt "checkpoint-axis-puzzle-hit"
 msgid "Bez pudła"
@@ -488,6 +492,10 @@ msgstr "Your answers in this section let us analyse results in the future, to im
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts:21
 msgid "Dzielimy przez zero"
 msgstr "Dividing by zero"
+
+#: src/components/editor/AvatarStyleSelect/AvatarStyleSelect.constants.ts:13
+msgid "Emblemat"
+msgstr "Emblem"
 
 #: src/constants/home.ts:244
 msgid "Eurowyborczy 2024"
@@ -1386,6 +1394,7 @@ msgstr "compared with {name}"
 msgid "porównanie z {name}: {value}%"
 msgstr "compared with {name}: {value}%"
 
+#: src/components/editor/AvatarStyleSelect/AvatarStyleSelect.constants.ts:11
 #: src/constants/quiz-draft.ts:41
 msgid "Postać"
 msgstr "Character"
@@ -1710,6 +1719,10 @@ msgstr "Style"
 #: src/constants/quiz-draft.ts:40
 msgid "Style"
 msgstr "Styles"
+
+#: src/components/editor/AvatarStyleSelect/AvatarStyleSelect.constants.ts:12
+msgid "Sylwetka"
+msgstr "Silhouette"
 
 #: src/constants/checkpoint.ts:217
 msgctxt "checkpoint-axis-closeness-double"
