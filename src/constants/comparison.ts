@@ -1,7 +1,7 @@
 import type { MessageDescriptor } from "@lingui/core";
 import { msg } from "@lingui/core/macro";
 
-import { Agreement } from "@/types/comparison";
+import { Agreement, AgreementLevel } from "@/types/comparison";
 
 // How two sides stand on a question, in a word. Wherever a comparison shows
 // agreement by a tint or a mark, this word says the same to someone who
@@ -11,3 +11,15 @@ export const AGREEMENT_LABELS: Record<Agreement, MessageDescriptor> = {
   [Agreement.Disagree]: msg`Niezgodność`,
   [Agreement.Neither]: msg`Brak porównania`,
 };
+
+// The lowest score of each step of the matrix of pairs, from the clear
+// agreement down. A score is on the first step whose floor it reaches.
+export const AGREEMENT_LEVEL_FLOORS: ReadonlyArray<
+  readonly [AgreementLevel, number]
+> = [
+  [AgreementLevel.StrongAgreement, 66],
+  [AgreementLevel.Agreement, 56],
+  [AgreementLevel.Even, 46],
+  [AgreementLevel.Difference, 36],
+  [AgreementLevel.StrongDifference, 0],
+];

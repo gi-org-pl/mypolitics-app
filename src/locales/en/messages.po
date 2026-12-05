@@ -267,6 +267,7 @@ msgid "Algorytm jest jawny"
 msgstr "The algorithm is open"
 
 #: src/components/account/AccountSetupForm/AccountSetupForm.tsx:132
+#: src/components/editor/ConfirmDeleteModal/ConfirmDeleteModal.tsx:40
 msgid "Anuluj"
 msgstr "Cancel"
 
@@ -1445,6 +1446,14 @@ msgstr "Hide axes"
 msgid "Ukryta postać jest blisko Ciebie"
 msgstr "A hidden character is close to you"
 
+#: src/components/editor/ConfirmDeleteModal/ConfirmDeleteModal.tsx:43
+msgid "Usuń"
+msgstr "Delete"
+
+#: src/components/editor/ConfirmDeleteModal/ConfirmDeleteModal.tsx:51
+msgid "Usunie się też z:"
+msgstr "It is also removed from:"
+
 #: src/constants/checkpoint.ts:267
 msgctxt "checkpoint-nolan-path-partial"
 msgid "W trakcie wykonywania quizu Twoja pozycja przeszła już przez {count} ćwiartki kompasu!"
@@ -1453,6 +1462,19 @@ msgstr "During the quiz your position has already passed through {count} quadran
 #: src/components/survey/SurveyDemographics/SurveyDemographicsHeader/SurveyDemographicsHeader.tsx:25
 msgid "W tym teście otrzymasz dostosowaną pod siebie kartę tożsamości"
 msgstr "In this test you will get an identity card tailored to you"
+
+#: src/components/editor/WeightMenu/WeightMenu.tsx:33
+msgid "Waga"
+msgstr "Weight"
+
+#: src/components/editor/WeightMenu/WeightMenuOptions/WeightMenuOptions.tsx:28
+#: src/components/editor/WeightMenu/WeightMenuOptions/WeightMenuOptions.tsx:32
+msgid "Waga odpowiedzi"
+msgstr "Answer weight"
+
+#: src/components/editor/WeightMenu/WeightMenu.tsx:29
+msgid "Waga odpowiedzi: ×{shown}"
+msgstr "Answer weight: ×{shown}"
 
 #: src/constants/home.ts:252
 msgid "Warszawski Radar Wyborczy"

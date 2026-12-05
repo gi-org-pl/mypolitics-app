@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 
-import { comparisonQuiz, friendSide } from "./comparison.fixtures";
+import {
+  comparisonQuiz,
+  friendSide,
+} from "@/utils/comparison/comparison.fixtures";
 import { getFriendAnswers } from "./getFriendAnswers";
 
 const [q1, , q3] = comparisonQuiz.questions;
