@@ -820,6 +820,12 @@ msgstr "Checking whether you pass the threshold"
 msgid "Usuń link"
 msgstr "Remove the link"
 
+#. placeholder {0}: labelOf(active)
+#. placeholder {1}: labelOf(over)
+#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts
+msgid "{0} nad: {1}, już tu jest."
+msgstr "{0} over: {1}, already there."
+
 #: src/components/account/SignInPanel/SignInPanel.tsx
 msgid "Adres {email} należy do konta założonego przez {ownerName}. Zaloguj się przez {ownerName}, a {addedName} dodamy jako drugi sposób logowania."
 msgstr "The address {email} belongs to an account created with {ownerName}. Sign in with {ownerName} and we will add {addedName} as a second way to sign in."
@@ -1425,6 +1431,12 @@ msgstr "Education"
 #: src/components/account/SignInPanel/SignInPanelError/SignInPanelError.tsx
 msgid "Logowanie przerwane"
 msgstr "Sign-in interrupted"
+
+#. placeholder {0}: labelOf(active)
+#. placeholder {1}: labelOf(over)
+#: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts
+msgid "{0} już jest w: {1}. Nic nie zmieniono."
+msgstr "{0} is already in: {1}. Nothing changed."
 
 #: src/components/editor/OrientationPool/OrientationPool.tsx
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/OrientationList/OrientationList.tsx

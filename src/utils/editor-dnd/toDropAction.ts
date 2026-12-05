@@ -4,6 +4,8 @@ import type {
   EditorDropData,
 } from "@/types/editor-dnd";
 
+import { isAlreadyPlaced } from "./isAlreadyPlaced";
+
 interface DragEnd {
   active: { id: string | number; data: { current?: unknown } };
   over: { id: string | number; data: { current?: unknown } } | null;
@@ -11,8 +13,9 @@ interface DragEnd {
 
 // What a finished drag asks for: an orientation dropped on a slot is placed
 // there; an item dropped on another item of its own list moves there.
-// Anything else - no target, the item onto itself, an orientation onto a
-// list, an item onto another list - asks for nothing.
+// Anything else - no target, an orientation onto a slot that holds it
+// already, the item onto itself, an orientation onto a list, an item onto
+// another list - asks for nothing.
 export const toDropAction = ({
   active,
   over,
@@ -25,7 +28,11 @@ export const toDropAction = ({
 
   if (!source || !over || !target) return null;
 
-  if (source.kind === "orientation" && target.kind === "slot") {
+  if (
+    source.kind === "orientation" &&
+    target.kind === "slot" &&
+    !isAlreadyPlaced(source, target)
+  ) {
     return {
       type: "place",
       orientationId: source.orientationId,
