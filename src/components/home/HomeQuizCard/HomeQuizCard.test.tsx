@@ -94,14 +94,14 @@ describe("<HomeQuizCard />", () => {
       ).toBeInTheDocument();
     });
 
-    it("renders one chip per tag, in the given order, after the one that says it comes soon", () => {
+    it("renders one chip per tag, in the given order", () => {
       renderCard({ quiz: LOGO_QUIZ });
 
       expect(
         within(screen.getByRole("list"))
           .getAllByRole("listitem")
           .map((chip) => chip.textContent),
-      ).toEqual(["Wkrótce", "+40K osób", "9 min"]);
+      ).toEqual(["+40K osób", "9 min"]);
     });
 
     it("passes no image and no badge to the card", () => {
@@ -132,7 +132,7 @@ describe("<HomeQuizCard />", () => {
       expect(getCardProps()).toMatchObject({
         backgroundUrl: BACKGROUND_URL,
         description: undefined,
-        tags: ["Wkrótce"],
+        tags: [],
       });
     });
   });
@@ -201,26 +201,16 @@ describe("<HomeQuizCard />", () => {
 
       expect(await screen.findByText(QUIZ_PAGE_TEXT)).toBeInTheDocument();
     });
-
-    it("has no chip that says it comes soon", () => {
-      renderCard({ quiz: AVAILABLE_QUIZ });
-
-      expect(screen.queryByText("Wkrótce")).toBeNull();
-    });
   });
 
   describe("given a quiz the app has no page for yet", () => {
-    it("has no start control and no link", () => {
+    it("still links its card to the address of the quiz", () => {
       renderCard({ quiz: LOGO_QUIZ });
 
-      expect(screen.queryByRole("link")).toBeNull();
-      expect(screen.queryByRole("button", { name: PLAY_NAME })).toBeNull();
-    });
-
-    it("says that it comes soon", () => {
-      renderCard({ quiz: LOGO_QUIZ });
-
-      expect(screen.getByText("Wkrótce")).toBeInTheDocument();
+      expect(screen.getByRole("link", { name: PLAY_NAME })).toHaveAttribute(
+        "href",
+        "/quizzes/wyborczy-2023",
+      );
     });
   });
 });
