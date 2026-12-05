@@ -13,7 +13,12 @@ import { getResultLinkUrl } from "@/utils/survey/email-capture/getResultLinkUrl"
 // by the mock in a build with VITE_QUIZ_MOCKS=true, from their slug to the
 // identifier of the project the mock makes for them (their data is
 // `TEMPORARY_MOCKED_QUIZZES` in `src/services/api/temporary-quiz-data/`).
-export const MOCKED_QUIZ_PROJECT_IDS: Record<string, string> = {};
+export const MOCKED_QUIZ_PROJECT_IDS: Record<string, string> = {
+  "wyborczy-2023": "64ff8941-0de1-4e01-8720-325717000001",
+  "warszawski-radar-wyborczy": "6604a631-7ccf-4d00-8008-1658cf000001",
+  "eurowyborczy-2024": "664b9e84-21aa-4a90-8007-ed7bdd000001",
+  "polityka-usa": "604d5c72-4cb5-45b0-8006-901e9b000001",
+};
 
 // The API has no slugs, so the map is kept by hand: one entry per quiz that
 // has a project in this API, from its slug to the identifier of the project.

@@ -11,6 +11,7 @@ import { createResult } from "@/services/api/client/createResult";
 import { getLatestSurvey } from "@/services/api/client/getLatestSurvey";
 import { getResult } from "@/services/api/client/getResult";
 import { readProject } from "@/services/api/utils/project/readProject";
+import { MOCK_IDS } from "@/services/api/utils/quiz-bundle/legacyQuiz.fixtures";
 import { readSurvey } from "@/services/api/utils/survey/readSurvey";
 import type { MockedQuizSource } from "@/types/quiz-mock";
 import type { TextStorage } from "@/types/storage";
@@ -24,10 +25,10 @@ import { createApiReply } from "@/utils/vitest/api/createApiReply";
 
 import { createMockAdapter } from "./createMockAdapter";
 import {
-  legacyQuizFiles,
-  MOCK_IDS,
+  MOCK_SECTION_IDS,
   mockedQuizSource,
-} from "./legacyQuiz.fixtures";
+  quizBundle,
+} from "./quizBundle.fixtures";
 
 const SESSION_ID = "3f0c2a52-0c43-4a3b-9a55-1f6c2f1f0b7e";
 const OTHER_SURVEY_ID = "60beb898-a4e4-4160-88c4-07a9931ab499";
@@ -114,14 +115,22 @@ describe("createMockAdapter", () => {
   });
 
   describe("given a request for the result sections of a mock quiz", () => {
-    it("answers with none, so that the app's own list of the quiz applies", async () => {
+    it("answers with the sections of its bundle, in Polish", async () => {
       const { status, data } = await client.get(
         `/v1/survey/${MOCK_IDS.survey}/result-sections`,
         { params: { lang: "pl" } },
       );
 
       expect(status).toBe(200);
-      expect(data).toEqual([]);
+      expect(data).toMatchObject([
+        {
+          id: MOCK_SECTION_IDS[0],
+          type: "header",
+          copies: [{ key: "label.link", value: "Program" }],
+        },
+        { id: MOCK_SECTION_IDS[1], type: "single_axis" },
+      ]);
+      expect(realAdapter).not.toHaveBeenCalled();
     });
 
     it("refuses a language the quiz is not written in", async () => {
@@ -136,7 +145,7 @@ describe("createMockAdapter", () => {
   });
 
   describe("given a mock quiz that is asked for again", () => {
-    it("loads its files once", async () => {
+    it("loads its bundle once", async () => {
       const load = vi.fn(mockedQuizSource.load);
       const mocked = createClient(
         createMockAdapter(realAdapter, {
@@ -151,10 +160,10 @@ describe("createMockAdapter", () => {
     });
   });
 
-  describe("given a mock quiz whose files cannot be read", () => {
+  describe("given a mock quiz whose bundle cannot be read", () => {
     const broken: MockedQuizSource = {
       ...mockedQuizSource,
-      load: async () => ({ ...legacyQuizFiles, effects: null }),
+      load: async () => ({ ...quizBundle, axes: null }),
     };
 
     it("answers as a failed API", async () => {

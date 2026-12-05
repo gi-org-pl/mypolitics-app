@@ -7,6 +7,13 @@ describe("QUIZ_COMPARE_LABELS", () => {
     expect(QUIZ_COMPARE_LABELS).toEqual({
       mypolitics: { pl: "Z tożsamością", en: "With an identity" },
       prezydencki2025: { pl: "Z kandydatem", en: "With a candidate" },
+      "wyborczy-2023": { pl: "Z komitetem", en: "With a committee" },
+      "warszawski-radar-wyborczy": {
+        pl: "Z kandydatem",
+        en: "With a candidate",
+      },
+      "eurowyborczy-2024": { pl: "Z komitetem", en: "With a committee" },
+      "polityka-usa": { pl: "Z partią", en: "With a party" },
     });
   });
 });

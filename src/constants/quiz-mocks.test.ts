@@ -5,22 +5,15 @@ import { SURVEY_SCALE_ANSWER_KINDS_BY_LANGUAGE } from "./survey";
 
 describe("the constants of the mocks of whole quizzes", () => {
   describe("MOCK_ID_SUFFIXES", () => {
-    it("keeps the identifiers made from one parent apart", () => {
-      // The parent itself (no suffix), its project, the steps of the scale
-      // and the first answer of the author's own.
-      const suffixes = [
-        0,
+    it("keeps the identifiers made from a survey apart: the survey, its project and its sections", () => {
+      expect(MOCK_ID_SUFFIXES.project).toBeGreaterThan(0);
+      expect(MOCK_ID_SUFFIXES.resultSection).toBeGreaterThan(
         MOCK_ID_SUFFIXES.project,
-        ...MOCK_SCALE_ANSWERS.map(
-          (_, index) => MOCK_ID_SUFFIXES.scaleAnswer + index,
-        ),
-        MOCK_ID_SUFFIXES.customAnswer,
-      ];
-
-      expect(new Set(suffixes).size).toBe(suffixes.length);
-      expect(Math.max(...suffixes.slice(0, -1))).toBeLessThan(
-        MOCK_ID_SUFFIXES.customAnswer,
       );
+    });
+
+    it("keeps the identifiers made from a question apart: the question and its answers", () => {
+      expect(MOCK_ID_SUFFIXES.answer).toBeGreaterThan(0);
     });
   });
 

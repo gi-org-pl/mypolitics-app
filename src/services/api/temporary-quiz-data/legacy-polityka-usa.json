@@ -1,0 +1,2209 @@
+{
+  "quiz": {
+    "id": "604d5c724cb55b0006901e9b",
+    "title": {
+      "pl": "Test na politykę w USA",
+      "en": null,
+      "fr": null,
+      "pt": null,
+      "ru": null,
+      "sr": null
+    },
+    "description": {
+      "pl": "Sprawdź do jakiej partii ze Stanów Zjednoczonych pasujesz najlepiej! (nie liczymy third parties, tylko 2 główne partie)",
+      "en": null,
+      "fr": null,
+      "pt": null,
+      "ru": null,
+      "sr": null
+    },
+    "createdAt": "2021-03-14T00:44:34.233Z",
+    "hidden": false,
+    "logoUrl": "",
+    "type": "COMMUNITY",
+    "isPublic": true,
+    "imageUrl": null,
+    "averageFinishTime": 13,
+    "projectId": null,
+    "version": null,
+    "algorithm": null,
+    "defaultLanguage": null,
+    "supportedLanguages": ["POLISH"],
+    "orientations": [
+      {
+        "id": "604d5e9c4cb55b0006902d03",
+        "description": {
+          "pl": "Wolność gospodarcza",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "IDEOLOGY",
+        "color": "#009688",
+        "generalName": {
+          "pl": "Leseferyzm",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": null,
+        "linkedOrientations": [],
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615683215525-leseferyzm.png",
+        "surveyId": ""
+      },
+      {
+        "id": "604d5eb84cb55b0006902d6b",
+        "description": {
+          "pl": "Ingerencja państwa w rynek: regulacje, podatki, obostrzenia",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "IDEOLOGY",
+        "color": "#f44336",
+        "generalName": {
+          "pl": "Interwencjonizm",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": null,
+        "linkedOrientations": [],
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615683236442-bank.png",
+        "surveyId": ""
+      },
+      {
+        "id": "604d5f1a4cb55b000690304f",
+        "description": {
+          "pl": "Porzucenie tradycji",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "IDEOLOGY",
+        "color": "#03a9f4",
+        "generalName": {
+          "pl": "Progresywizm",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": null,
+        "linkedOrientations": [],
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615683344692-progress.png",
+        "surveyId": ""
+      },
+      {
+        "id": "604d5f2c4cb55b00069030ea",
+        "description": {
+          "pl": "Trzymanie się tradycji",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "IDEOLOGY",
+        "color": "#e91e63",
+        "generalName": {
+          "pl": "Tradycjonalizm",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": null,
+        "linkedOrientations": [],
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615683365227-balance.png",
+        "surveyId": ""
+      },
+      {
+        "id": "604d5fad4cb55b00069033cc",
+        "description": {
+          "pl": "Dbanie o środowisko, nawet kosztem dobrobytu",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "IDEOLOGY",
+        "color": "#4caf50",
+        "generalName": {
+          "pl": "Ekologia",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": null,
+        "linkedOrientations": [],
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615683500103-ecologism.png",
+        "surveyId": ""
+      },
+      {
+        "id": "604d5fc24cb55b0006903504",
+        "description": {
+          "pl": "Stawianie dobrobytu nad środowiskiem",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "IDEOLOGY",
+        "color": "#ff9800",
+        "generalName": {
+          "pl": "Industrializm",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": null,
+        "linkedOrientations": [],
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615683509013-industrialism.png",
+        "surveyId": ""
+      },
+      {
+        "id": "604d64e04cb55b00069056dc",
+        "description": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "IDEOLOGY",
+        "color": "#ff1d10",
+        "generalName": {
+          "pl": "DSA",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": null,
+        "linkedOrientations": [],
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615684805107-desoc.png",
+        "surveyId": ""
+      },
+      {
+        "id": "604d65004cb55b0006905822",
+        "description": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "IDEOLOGY",
+        "color": "#ffeb3b",
+        "generalName": {
+          "pl": "Libertarian Party",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": null,
+        "linkedOrientations": [],
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615684860811-libertarian.png",
+        "surveyId": ""
+      },
+      {
+        "id": "604d65584cb55b0006905b5a",
+        "description": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "IDEOLOGY",
+        "color": "#009688",
+        "generalName": {
+          "pl": "Green New Deal",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": null,
+        "linkedOrientations": [],
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615684946854-gnde.png",
+        "surveyId": ""
+      }
+    ],
+    "categories": [],
+    "axes": [
+      {
+        "id": "6127da62dbf2490006703603",
+        "name": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "axis",
+        "description": null,
+        "positiveOrientations": "604d5e9c4cb55b0006902d03",
+        "negativeOrientations": "604d5eb84cb55b0006902d6b"
+      },
+      {
+        "id": "6127da62dbf2490006703604",
+        "name": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "axis",
+        "description": null,
+        "positiveOrientations": "604d5f1a4cb55b000690304f",
+        "negativeOrientations": "604d5f2c4cb55b00069030ea"
+      },
+      {
+        "id": "6127da62dbf2490006703605",
+        "name": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "axis",
+        "description": null,
+        "positiveOrientations": "604d5fad4cb55b00069033cc",
+        "negativeOrientations": "604d5fc24cb55b0006903504"
+      }
+    ],
+    "authors": [
+      {
+        "id": "604c0cc08fc7d400069ea794",
+        "email": null,
+        "name": null
+      }
+    ],
+    "questions": [
+      {
+        "id": "604d5fe24cb55b0006903529",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Popieram ekstensywne regulacje środowiskowe: Green New Deal",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "604d5ffb4cb55b000690367b",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Popieram płacę minimalną w wysokości $15 (obecna płaca minimalna wynosi $7.5)",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "604d60164cb55b00069036c7",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Popieram Lockdown",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "604d602d4cb55b000690383e",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Podatki dla bogatych powinny być zwiększone",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "604d60454cb55b0006903899",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Popieram organizację typu BLM i Antifa",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "604d60644cb55b0006903919",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Popieram dodruk pieniądza fiducjarnego w razie kryzysu",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "604d60774cb55b00069039a0",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Popieram cięcie wydatków państwa",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "604d60bf4cb55b0006903b9c",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Akcje afirmacyjne dla mniejszości wyrządzają więcej zła, niż dobra",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "604d60ee4cb55b0006903c92",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Fox News to obiektywne źródło informacji",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "604d60fe4cb55b0006903cce",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "MSNBC to obiektywne źródło informacji",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "604d61134cb55b0006903cea",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Rasistowskie żarty nie są złe, o ile są wyczulone",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "604d61424cb55b0006903ec4",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Trump to faszysta",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "604d61564cb55b0006903efb",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Popieram drastyczne cięcie regulacji",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "604d61754cb55b0006903f64",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Wydatki wojskowe powinny być zmniejszone",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "604d61864cb55b0006903f94",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Należy spłacić dług",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "604d619d4cb55b00069040d6",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Popieram progresywne polityki środowiskowe, jak np. w Kaliforni i Minneapolis",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "604d61c94cb55b000690417d",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Lobbying jest czymś złym, gdyż daje firmom nieuczciwą przewagę na rynku",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "604d61e74cb55b000690433f",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Do 2030 powinniśmy ograniczyć przemysłową emisję CO2 do zera",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "604d62114cb55b00069043c8",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Uważam siebie za demokratycznego socjalistę",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "604d62214cb55b0006904419",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Gender pay gap jest realnym problemem",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "604d623f4cb55b0006904511",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Popieram dużą część pomysłów partii libertariańskiej",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "604d62774cb55b00069045c6",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Rasizm jest wciąż obecny w USA",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "604d62934cb55b00069046a0",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Obie partie są skorumpowane",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "604d62a14cb55b00069046e1",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Odnawialne źródła energii nie są dostatecznie efektywne, by je zastosować",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "604d62bf4cb55b0006904857",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "\"Hate Speech\" to poważny problem",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "604d63014cb55b0006904963",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Widać, że progresywne polityki w Kaliforni się nie sprawdzają, gdyż miliony ludzi wyjeżdża z tego stanu",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "604d63454cb55b0006904ae3",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Prezydenturę Donalda Trumpa oceniam bardzo negatywnie",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "604d636d4cb55b0006904ccb",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Prezydenturę Baracka Obamy oceniam bardzo negatywnie",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "604d63a44cb55b0006904de5",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Prezydenturę republikańskich prezydentów oceniam średnio lepiej od prezydentur demokratów",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "604d656b4cb55b0006905b89",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Popieram kandydaturę Jo Jorgensen",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "604d65824cb55b0006905bf4",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Popieram kandydaturę Berniego Sandersa",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "604d66af4cb55b0006906365",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Gdybym mieszkał w Swing State, zagłosowałbym na demokratów",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      }
+    ],
+    "traits": [
+      {
+        "id": "604d64e04cb55b00069056dc",
+        "createdAt": "2021-03-14T01:20:32.247Z",
+        "name": {
+          "pl": "DSA",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "color": "#ff1d10",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615684805107-desoc.png",
+        "description": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        }
+      },
+      {
+        "id": "604d65004cb55b0006905822",
+        "createdAt": "2021-03-14T01:21:04.099Z",
+        "name": {
+          "pl": "Libertarian Party",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "color": "#ffeb3b",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615684860811-libertarian.png",
+        "description": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        }
+      },
+      {
+        "id": "604d65584cb55b0006905b5a",
+        "createdAt": "2021-03-14T01:22:32.383Z",
+        "name": {
+          "pl": "Green New Deal",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "color": "#009688",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615684946854-gnde.png",
+        "description": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        }
+      }
+    ]
+  },
+  "effects": {
+    "parties": [
+      {
+        "id": "604d5de64cb55b00069029d8",
+        "name": "Partia Demokratyczna",
+        "color": null,
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615683027714-democrat.png"
+      },
+      {
+        "id": "604d5f584cb55b0006903223",
+        "name": "Partia Republikańska",
+        "color": null,
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615683416151-republican.png"
+      }
+    ],
+    "questions": [
+      {
+        "id": "604d5fe24cb55b0006903529",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "604d5fad4cb55b00069033cc"
+              },
+              {
+                "id": "604d5eb84cb55b0006902d6b"
+              },
+              {
+                "id": "604d65584cb55b0006905b5a"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604d5de64cb55b00069029d8"
+              }
+            ]
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "604d5e9c4cb55b0006902d03"
+              },
+              {
+                "id": "604d5fc24cb55b0006903504"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604d5f584cb55b0006903223"
+              }
+            ]
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "604d5ffb4cb55b000690367b",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "604d5eb84cb55b0006902d6b"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604d5de64cb55b00069029d8"
+              }
+            ]
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "604d5e9c4cb55b0006902d03"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604d5f584cb55b0006903223"
+              }
+            ]
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "604d60164cb55b00069036c7",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "604d5eb84cb55b0006902d6b"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604d5de64cb55b00069029d8"
+              }
+            ]
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "604d5e9c4cb55b0006902d03"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604d5f584cb55b0006903223"
+              }
+            ]
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "604d602d4cb55b000690383e",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "604d5eb84cb55b0006902d6b"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604d5de64cb55b00069029d8"
+              }
+            ]
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "604d5e9c4cb55b0006902d03"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604d5f584cb55b0006903223"
+              }
+            ]
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "604d60454cb55b0006903899",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "604d5f1a4cb55b000690304f"
+              },
+              {
+                "id": "604d5eb84cb55b0006902d6b"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604d5de64cb55b00069029d8"
+              }
+            ]
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "604d5f2c4cb55b00069030ea"
+              },
+              {
+                "id": "604d5e9c4cb55b0006902d03"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604d5f584cb55b0006903223"
+              }
+            ]
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "604d60644cb55b0006903919",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "604d5eb84cb55b0006902d6b"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604d5de64cb55b00069029d8"
+              },
+              {
+                "id": "604d5f584cb55b0006903223"
+              }
+            ]
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "604d5e9c4cb55b0006902d03"
+              }
+            ],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "604d60774cb55b00069039a0",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "604d5e9c4cb55b0006902d03"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "604d5eb84cb55b0006902d6b"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604d5f584cb55b0006903223"
+              },
+              {
+                "id": "604d5de64cb55b00069029d8"
+              }
+            ]
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "604d60bf4cb55b0006903b9c",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "604d5f2c4cb55b00069030ea"
+              },
+              {
+                "id": "604d5e9c4cb55b0006902d03"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "604d5eb84cb55b0006902d6b"
+              },
+              {
+                "id": "604d5f1a4cb55b000690304f"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604d5de64cb55b00069029d8"
+              },
+              {
+                "id": "604d5f584cb55b0006903223"
+              }
+            ]
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "604d60ee4cb55b0006903c92",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "604d5f2c4cb55b00069030ea"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604d5f584cb55b0006903223"
+              }
+            ]
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "604d5f1a4cb55b000690304f"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604d5de64cb55b00069029d8"
+              }
+            ]
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "604d60fe4cb55b0006903cce",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "604d5f1a4cb55b000690304f"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604d5de64cb55b00069029d8"
+              }
+            ]
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "604d5f2c4cb55b00069030ea"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604d5f584cb55b0006903223"
+              }
+            ]
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "604d61134cb55b0006903cea",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "604d5f2c4cb55b00069030ea"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "604d5f1a4cb55b000690304f"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604d5de64cb55b00069029d8"
+              },
+              {
+                "id": "604d5f584cb55b0006903223"
+              }
+            ]
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "604d61424cb55b0006903ec4",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "604d5f1a4cb55b000690304f"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604d5de64cb55b00069029d8"
+              }
+            ]
+          },
+          "disagree": {
+            "ideologies": [],
+            "parties": [
+              {
+                "id": "604d5f584cb55b0006903223"
+              }
+            ]
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "604d61564cb55b0006903efb",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "604d5e9c4cb55b0006902d03"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "604d5eb84cb55b0006902d6b"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604d5de64cb55b00069029d8"
+              }
+            ]
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "604d61754cb55b0006903f64",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "604d5e9c4cb55b0006902d03"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604d5de64cb55b00069029d8"
+              }
+            ]
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "604d5eb84cb55b0006902d6b"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604d5f584cb55b0006903223"
+              }
+            ]
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "604d61864cb55b0006903f94",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "604d5e9c4cb55b0006902d03"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "604d5eb84cb55b0006902d6b"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604d5f584cb55b0006903223"
+              },
+              {
+                "id": "604d5de64cb55b00069029d8"
+              }
+            ]
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "604d619d4cb55b00069040d6",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "604d5fad4cb55b00069033cc"
+              },
+              {
+                "id": "604d5eb84cb55b0006902d6b"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604d5de64cb55b00069029d8"
+              }
+            ]
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "604d5fc24cb55b0006903504"
+              },
+              {
+                "id": "604d5e9c4cb55b0006902d03"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604d5f584cb55b0006903223"
+              }
+            ]
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "604d61c94cb55b000690417d",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "604d5e9c4cb55b0006902d03"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "604d5eb84cb55b0006902d6b"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604d5de64cb55b00069029d8"
+              },
+              {
+                "id": "604d5f584cb55b0006903223"
+              }
+            ]
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "604d61e74cb55b000690433f",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "604d5eb84cb55b0006902d6b"
+              },
+              {
+                "id": "604d5fad4cb55b00069033cc"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604d5de64cb55b00069029d8"
+              }
+            ]
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "604d5e9c4cb55b0006902d03"
+              },
+              {
+                "id": "604d5fc24cb55b0006903504"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604d5f584cb55b0006903223"
+              }
+            ]
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "604d62114cb55b00069043c8",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "604d5eb84cb55b0006902d6b"
+              },
+              {
+                "id": "604d64e04cb55b00069056dc"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604d5de64cb55b00069029d8"
+              }
+            ]
+          },
+          "disagree": {
+            "ideologies": [],
+            "parties": [
+              {
+                "id": "604d5f584cb55b0006903223"
+              }
+            ]
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "604d62214cb55b0006904419",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "604d5eb84cb55b0006902d6b"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604d5de64cb55b00069029d8"
+              }
+            ]
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "604d5e9c4cb55b0006902d03"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604d5f584cb55b0006903223"
+              }
+            ]
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "604d623f4cb55b0006904511",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "604d5e9c4cb55b0006902d03"
+              },
+              {
+                "id": "604d5f1a4cb55b000690304f"
+              },
+              {
+                "id": "604d65004cb55b0006905822"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "604d5f2c4cb55b00069030ea"
+              },
+              {
+                "id": "604d5eb84cb55b0006902d6b"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604d5de64cb55b00069029d8"
+              },
+              {
+                "id": "604d5f584cb55b0006903223"
+              }
+            ]
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "604d62774cb55b00069045c6",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "604d5f1a4cb55b000690304f"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604d5de64cb55b00069029d8"
+              }
+            ]
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "604d5f2c4cb55b00069030ea"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604d5f584cb55b0006903223"
+              }
+            ]
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "604d62934cb55b00069046a0",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "604d5e9c4cb55b0006902d03"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "604d5eb84cb55b0006902d6b"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604d5f584cb55b0006903223"
+              },
+              {
+                "id": "604d5de64cb55b00069029d8"
+              }
+            ]
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "604d62a14cb55b00069046e1",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "604d5fc24cb55b0006903504"
+              },
+              {
+                "id": "604d5e9c4cb55b0006902d03"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604d5f584cb55b0006903223"
+              }
+            ]
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "604d5fad4cb55b00069033cc"
+              },
+              {
+                "id": "604d5eb84cb55b0006902d6b"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604d5de64cb55b00069029d8"
+              }
+            ]
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "604d62bf4cb55b0006904857",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "604d5f1a4cb55b000690304f"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604d5de64cb55b00069029d8"
+              }
+            ]
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "604d5f2c4cb55b00069030ea"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604d5f584cb55b0006903223"
+              }
+            ]
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "604d63014cb55b0006904963",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "604d5fc24cb55b0006903504"
+              },
+              {
+                "id": "604d5f2c4cb55b00069030ea"
+              },
+              {
+                "id": "604d5e9c4cb55b0006902d03"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604d5f584cb55b0006903223"
+              }
+            ]
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "604d5fad4cb55b00069033cc"
+              },
+              {
+                "id": "604d5eb84cb55b0006902d6b"
+              },
+              {
+                "id": "604d5f1a4cb55b000690304f"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604d5de64cb55b00069029d8"
+              }
+            ]
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "604d63454cb55b0006904ae3",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [],
+            "parties": [
+              {
+                "id": "604d5de64cb55b00069029d8"
+              }
+            ]
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "604d5f2c4cb55b00069030ea"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604d5f584cb55b0006903223"
+              }
+            ]
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "604d636d4cb55b0006904ccb",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "604d5e9c4cb55b0006902d03"
+              },
+              {
+                "id": "604d5f2c4cb55b00069030ea"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604d5f584cb55b0006903223"
+              }
+            ]
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "604d5eb84cb55b0006902d6b"
+              },
+              {
+                "id": "604d5f1a4cb55b000690304f"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604d5de64cb55b00069029d8"
+              }
+            ]
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "604d63a44cb55b0006904de5",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [],
+            "parties": [
+              {
+                "id": "604d5f584cb55b0006903223"
+              }
+            ]
+          },
+          "disagree": {
+            "ideologies": [],
+            "parties": [
+              {
+                "id": "604d5de64cb55b00069029d8"
+              }
+            ]
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "604d656b4cb55b0006905b89",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "604d5e9c4cb55b0006902d03"
+              },
+              {
+                "id": "604d5f1a4cb55b000690304f"
+              },
+              {
+                "id": "604d65004cb55b0006905822"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "604d5eb84cb55b0006902d6b"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604d5de64cb55b00069029d8"
+              },
+              {
+                "id": "604d5f584cb55b0006903223"
+              }
+            ]
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "604d65824cb55b0006905bf4",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "604d5eb84cb55b0006902d6b"
+              },
+              {
+                "id": "604d5f1a4cb55b000690304f"
+              },
+              {
+                "id": "604d64e04cb55b00069056dc"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [],
+            "parties": [
+              {
+                "id": "604d5f584cb55b0006903223"
+              }
+            ]
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "604d66af4cb55b0006906365",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "604d5f1a4cb55b000690304f"
+              },
+              {
+                "id": "604d5eb84cb55b0006902d6b"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604d5de64cb55b00069029d8"
+              }
+            ]
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "604d5f2c4cb55b00069030ea"
+              },
+              {
+                "id": "604d5e9c4cb55b0006902d03"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604d5f584cb55b0006903223"
+              }
+            ]
+          },
+          "custom": []
+        }
+      }
+    ]
+  }
+}

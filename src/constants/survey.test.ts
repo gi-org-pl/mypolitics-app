@@ -73,6 +73,19 @@ describe("QUIZ_PROJECT_IDS", () => {
         (slug) => slug in QUIZ_PROJECT_IDS,
       ),
     ).toEqual([]);
+    expect(QUIZ_PROJECT_IDS).not.toHaveProperty("wyborczy-2023");
+    expect(QUIZ_PROJECT_IDS).not.toHaveProperty("warszawski-radar-wyborczy");
+  });
+
+  it("mocks the four electoral quizzes, each by the slug of the home page or its own", async () => {
+    const { MOCKED_QUIZ_PROJECT_IDS } = await loadSlugs("true");
+
+    expect(Object.keys(MOCKED_QUIZ_PROJECT_IDS)).toEqual([
+      "wyborczy-2023",
+      "warszawski-radar-wyborczy",
+      "eurowyborczy-2024",
+      "polityka-usa",
+    ]);
   });
 });
 

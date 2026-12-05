@@ -115,12 +115,16 @@ export const legacyEffectSideSchema = z.object({
   parties: z.array(legacyReferenceSchema).nullish(),
 });
 
+// The effects of a question: the orientations agreeing and disagreeing feed,
+// and those each of the author's own answers feeds, in the order of the
+// answers (quiz-conversion-bot exports the answers, not what they feed).
 export const legacyQuestionEffectsSchema = z.object({
   id: legacyIdSchema,
   effects: z.object({
     type: z.string().nullish(),
     agree: legacyEffectSideSchema,
     disagree: legacyEffectSideSchema,
+    custom: z.array(legacyEffectSideSchema).nullish(),
   }),
 });
 

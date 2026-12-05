@@ -5,15 +5,18 @@
 // holds any of it. The quizzes themselves are temporary data:
 // `TEMPORARY_MOCKED_QUIZZES` in `src/services/api/temporary-quiz-data/`.
 
-// The identifiers the old site does not have are made from their parent's
-// (`toMockId`) with a fixed ending: the project from its survey, the answers
-// from their question - the steps of the scale by their place on it, the
-// author's own answers by their place among them.
+// The identifiers the bundle does not hold are made from their parent's
+// (`toMockId`) with a fixed ending: from the survey, its project and its
+// result sections by their place; from a question, its answers by their
+// place. The API makes its own for them when the bundle is sent.
 export const MOCK_ID_SUFFIXES = {
   project: 0x1,
-  scaleAnswer: 0x1_00,
-  customAnswer: 0x2_00,
+  resultSection: 0x1_00,
+  answer: 0x1_00,
 } as const;
+
+// The colour of an orientation the old site gave none, which the API needs.
+export const MOCK_DEFAULT_COLOR = "#757575";
 
 // The four steps of the scale of a question of the old site, in the order
 // they are drawn, in the wordings of the identity quiz. Each feeds the
