@@ -250,7 +250,7 @@ describe("<NolanMap />", () => {
         screen
           .getByTestId("nolan-chart-dot")
           .compareDocumentPosition(
-            screen.getByTestId("nolan-chart-comparison"),
+            screen.getByTestId("nolan-chart-comparison-marker"),
           ) & Node.DOCUMENT_POSITION_FOLLOWING,
       ).toBeTruthy();
       expect(getFilled()).toEqual([]);

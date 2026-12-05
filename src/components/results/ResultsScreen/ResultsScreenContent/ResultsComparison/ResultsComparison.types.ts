@@ -2,8 +2,10 @@ import type { Dispatch, RefObject, SetStateAction } from "react";
 import type {
   ComparisonCounts,
   ComparisonMode,
+  DifferenceFilter,
   DrawnPerson,
   FriendSide,
+  OrientationChoice,
   OtherSide,
   StoredComparison,
 } from "@/types/comparison";
@@ -15,10 +17,16 @@ import type { ReadyResults } from "../../ResultsScreen.types";
 
 // The side of the taker: the quiz, the result with its identifier, and what
 // it was resolved to. The same as the screen draws "Your results" from.
-export type ResultsComparisonProps = Pick<
+export type ComparisonContext = Pick<
   ReadyResults,
   "survey" | "result" | "resolved"
 >;
+
+export interface ResultsComparisonProps extends ComparisonContext {
+  linkIds?: string[]; // the people of a comparison link the result was opened with, the result first. Absent = no link
+  onLinkUsed?: () => void; // the link was added to the comparison this browser keeps for its own result, and has nothing more to say
+  request?: ComparisonRequest; // a comparison with an orientation asked for from outside the tab. Absent = none
+}
 
 // A comparison with an orientation asked for from outside the tab - the
 // details of an orientation on a bar. A new request has a new `count`.
@@ -68,6 +76,7 @@ interface ChoiceState {
 
 export interface ChoosingState extends ChoiceState {
   status: typeof ComparisonStatus.Choosing;
+  missing?: string[]; // the people kept for a comparison whose results could not be read, by name. Absent = none
 }
 
 export interface FetchingState extends ChoiceState {
@@ -108,6 +117,19 @@ export interface ComparingState {
   friends: FriendSide[]; // every friend, in the order they were added; the first is the other side. None for an orientation
   stored?: StoredComparison; // the friends as this browser keeps them: their slots and names. Absent for an orientation
   entry?: FriendEntry; // the entry of one more friend, while it is open
+  questionFilter?: DifferenceFilter; // which questions the questions view lists. Absent = all of them
+  taker?: DrawnPerson; // who the result of the page is, when it is not the viewer's: a person of a link opened by someone who is not in it. Absent = the viewer, "you"
+  missing?: string[]; // the people kept for the comparison whose results could not be read, by name. Absent = none
+  pair?: OpenedPair; // a pair of the group opened from its matrix, shown in place of the group. Absent = the group is shown
+}
+
+// A pair of a group opened from the matrix: the two compared on their own,
+// the first of them in the place of the taker.
+export interface OpenedPair {
+  first: number; // the place of the first of the two in the list of the group, the taker first
+  second: number; // the place of the second, after the first
+  context: ComparisonContext; // the side of the first of the two: their result, laid out
+  comparison: ComparingState; // the two compared, with the first as `taker` when it is not the viewer
 }
 
 // One state at a time: what the tab draws follows from it alone.
@@ -134,6 +156,11 @@ export interface ComparisonActions {
   enterAnotherFriendId: (text: string) => void; // the field of the entry changed
   renameFriend: (resultId: string, name: string) => void; // an empty name gives back the default one
   removeFriend: (resultId: string) => void;
+  switchOrientation: (orientationId: string) => void; // the quick switch of a comparison with an orientation
+  showQuestions: (filter: DifferenceFilter) => void; // the questions view, with a filter: the footer of a card
+  chooseQuestionFilter: (filter: DifferenceFilter) => void;
+  openPair: (first: number, second: number) => void; // a cell of the matrix of a group, by the places of the two in the list, the taker first
+  closePair: () => void; // back from a pair to its group
 }
 
 export interface ResultsComparisonControls extends ComparisonActions {
@@ -141,19 +168,29 @@ export interface ResultsComparisonControls extends ComparisonActions {
   orientations: Orientation[]; // the offered orientations. None = the orientation mode is not offered
   people: DrawnPerson[]; // the others of a running comparison as they are drawn. None while none runs
   canAddFriend: boolean; // a running comparison with friends has room for one more
+  link?: string; // the address of the running comparison with friends, to pass on. Absent = nothing to pass on
+  join?: ComparisonJoin; // how the viewer can join a comparison opened from a link they are not in. Absent = they are in it
+  orientationChoices: OrientationChoice[]; // the offered orientations with what a comparison would give, in the order of the quiz
+}
+
+// Where the viewer goes to join a comparison opened from a link: their own
+// result of the quiz, known to this browser, compared with everyone of it;
+// or the quiz, to come back with a result. Absent = not offered.
+export interface ComparisonJoin {
+  ownPath?: string;
+  quizPath?: string;
 }
 
 // The name a friend goes by until the taker gives one: by the letter of their
 // slot once the comparison has had two friends, and without one before.
 export type FriendNamer = (letter?: string) => string;
 
-// What a comparison is worked out from: the side of the taker.
-export type ComparisonContext = ResultsComparisonProps;
-
 // What every view of a running comparison is given. The content of a view is
 // a component that takes exactly this.
-export interface ComparisonViewProps extends ResultsComparisonProps {
+export interface ComparisonViewProps extends ComparisonContext {
   comparison: ComparingState;
+  onPairOpen?: (first: number, second: number) => void; // a cell of the matrix of a group was chosen. Absent = the cells are not controls
+  onQuestionFilterChange?: (filter: DifferenceFilter) => void; // the filter of the questions view changed
 }
 
 // What the reads of a comparison work with: the state they hand results to.

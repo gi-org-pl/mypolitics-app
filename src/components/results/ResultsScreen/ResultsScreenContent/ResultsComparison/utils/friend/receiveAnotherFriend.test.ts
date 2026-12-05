@@ -1,10 +1,12 @@
 import { describe, expect, it } from "vitest";
 
+import { ComparisonMode } from "@/types/comparison";
 import { type ResultLoadResult, ResultLoadStatus } from "@/types/survey";
 
 import {
   friendComparison,
   groupComparison,
+  linkedComparison,
   moduleSecondFriendResult,
   moduleTaker,
   nameFriend,
@@ -53,6 +55,48 @@ describe("receiveAnotherFriend()", () => {
           refusal: FriendRefusal.Unreadable,
         },
       });
+    });
+  });
+
+  describe("given a comparison that is full or nearly full", () => {
+    // Friends already compared, as many as asked for, none of them the one
+    // being added.
+    const withFriends = (
+      state: ComparingState,
+      count: number,
+    ): ComparingState => ({
+      ...state,
+      stored: {
+        mode: ComparisonMode.Friend,
+        people: Array.from({ length: count }, (_, slot) => ({
+          resultId: `00000000-0000-4000-8000-00000000000${slot}`,
+          slot,
+        })),
+        isLettered: true,
+      },
+    });
+    const viewer = (count: number) => withFriends(waiting, count);
+    // A link opened by someone who is not in it: nobody is the taker.
+    const guest = (count: number) =>
+      withFriends({ ...waiting, taker: linkedComparison.taker }, count);
+    const countPeople = (state: ComparingState) =>
+      (receive(READY, state) as ComparingState).stored?.people.length;
+
+    it("adds one more to the viewer's comparison below its limit of five others", () => {
+      expect(countPeople(viewer(4))).toBe(5);
+    });
+
+    it("keeps the viewer's comparison at five others, the viewer making six", () => {
+      expect(countPeople(viewer(5))).toBe(5);
+    });
+
+    it("adds a sixth to a comparison opened from a link, where nobody is the viewer", () => {
+      expect(linkedComparison.taker).toBeDefined();
+      expect(countPeople(guest(5))).toBe(6);
+    });
+
+    it("keeps a comparison opened from a link at six", () => {
+      expect(countPeople(guest(6))).toBe(6);
     });
   });
 

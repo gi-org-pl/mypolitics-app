@@ -10,13 +10,18 @@ import { useModuleInfo } from "./utils/useModuleInfo";
 // action, which opens the explanation; no module offers statistics, since
 // there is no source of them. With a comparison the component is handed the
 // other side as well.
-export const ModuleDrawing = ({ module, comparison }: ModuleDrawingProps) => {
+export const ModuleDrawing = ({
+  module,
+  comparison,
+  group,
+}: ModuleDrawingProps) => {
   const { t } = useLingui();
   const info = useModuleInfo(module.description);
   const { Component, props } = getModuleView(
     module,
     { verifiedLabel: t`Zweryfikowany` },
     comparison,
+    group,
   );
 
   return (

@@ -3,7 +3,13 @@ import { describe, expect, it, vi } from "vitest";
 
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
-import { liberal, oneFriend, toFriends } from "../ComparisonSummary.fixtures";
+import {
+  liberal,
+  linkedFriends,
+  linkedTaker,
+  oneFriend,
+  toFriends,
+} from "../ComparisonSummary.fixtures";
 import { SummaryNames } from "./SummaryNames";
 
 describe("<SummaryNames />", () => {
@@ -69,6 +75,18 @@ describe("<SummaryNames />", () => {
 
       expect(screen.getByTestId("summary-names")).toHaveTextContent(text);
       expect(screen.queryByRole("button")).not.toBeInTheDocument();
+    });
+  });
+
+  describe("given the person of a link for the result of the page", () => {
+    it("names that person in place of Ty", () => {
+      renderWithI18n(
+        <SummaryNames taker={linkedTaker} others={linkedFriends.slice(0, 1)} />,
+      );
+
+      expect(screen.getByTestId("summary-names")).toHaveTextContent(
+        "Znajomy A i Znajomy B",
+      );
     });
   });
 });

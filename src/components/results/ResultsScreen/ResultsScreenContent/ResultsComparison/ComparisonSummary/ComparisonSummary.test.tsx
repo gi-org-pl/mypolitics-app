@@ -8,6 +8,8 @@ import { ComparisonSummary } from "./ComparisonSummary";
 import {
   coveredCounts,
   liberal,
+  linkedFriends,
+  linkedTaker,
   oneFriend,
   pairCounts,
   toFriends,
@@ -180,6 +182,23 @@ describe("<ComparisonSummary />", () => {
       expect(
         screen.getByRole("button", { name: "Link skopiowany" }),
       ).toBeVisible();
+    });
+  });
+
+  describe("given a link opened by someone who is not in it", () => {
+    it("draws and names the result of the page as its person, not as Ty", () => {
+      renderSummary({ taker: linkedTaker, others: linkedFriends });
+
+      expect(getSummary().getByTestId("summary-names")).toHaveTextContent(
+        "Znajomy A i 2 osoby",
+      );
+      expect(getSummary().getByText("Zgadzają się w 67%")).toBeVisible();
+      expect(
+        getSummary()
+          .getAllByTestId("person-avatar")
+          .slice(0, 3)
+          .map((avatar) => avatar.getAttribute("aria-label")),
+      ).toEqual(["Znajomy A", "Znajomy B", "Znajomy C"]);
     });
   });
 });
