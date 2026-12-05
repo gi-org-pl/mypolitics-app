@@ -1,17 +1,22 @@
 import { GTM_SCRIPT_ID } from "@/constants/analytics";
+import type { ConsentSignals } from "@/types/analytics";
 
 import { gtag } from "./gtag";
 import { toAnalyticsLocation } from "./toAnalyticsLocation";
+import { toConsentModeUpdate } from "./toConsentModeUpdate";
 
-// Starts Google Tag Manager once the person has allowed analytics. Consent
-// Mode v2 is set first, everything denied, and analytics storage is then
-// granted - nothing else is: the app shows no ads. The address and the
-// referrer are set as analytics may see them (`toAnalyticsLocation`). GTM is loaded once per
-// page; a later call, after consent was withdrawn and given again, only
-// grants analytics storage again.
-export const startAnalytics = (gtmId: string): void => {
+// Starts Google Tag Manager once the person has allowed Google Analytics 4
+// or Ads by Google. Consent Mode v2 is set first, everything denied, and
+// then granted as the person chose (`toConsentModeUpdate`). The address and
+// the referrer are set as analytics may see them (`toAnalyticsLocation`).
+// GTM is loaded once per page; a later call, after a change of the choice,
+// only updates the consent.
+export const startAnalytics = (
+  gtmId: string,
+  signals: ConsentSignals,
+): void => {
   if (document.getElementById(GTM_SCRIPT_ID)) {
-    gtag("consent", "update", { analytics_storage: "granted" });
+    gtag("consent", "update", toConsentModeUpdate(signals));
 
     return;
   }
@@ -22,7 +27,7 @@ export const startAnalytics = (gtmId: string): void => {
     ad_user_data: "denied",
     ad_personalization: "denied",
   });
-  gtag("consent", "update", { analytics_storage: "granted" });
+  gtag("consent", "update", toConsentModeUpdate(signals));
   // Before the container runs, so no hit of it reports the address as it
   // is: the identifier of a result in it is a key to the result.
   gtag("set", {

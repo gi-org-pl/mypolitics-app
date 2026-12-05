@@ -10,7 +10,7 @@ describe("stopAnalytics()", () => {
   });
 
   describe("given analytics started on the page", () => {
-    it("denies analytics storage and removes the cookies of Google Analytics", () => {
+    it("denies every storage and removes the cookies of Google Analytics", () => {
       window.dataLayer = [];
       // biome-ignore lint/suspicious/noDocumentCookie: the cookie the test expects to be removed.
       document.cookie = "_ga=GA1.1.1; path=/";
@@ -20,7 +20,12 @@ describe("stopAnalytics()", () => {
       expect([...(window.dataLayer?.at(-1) as ArrayLike<unknown>)]).toEqual([
         "consent",
         "update",
-        { analytics_storage: "denied" },
+        {
+          analytics_storage: "denied",
+          ad_storage: "denied",
+          ad_user_data: "denied",
+          ad_personalization: "denied",
+        },
       ]);
       expect(document.cookie).toBe("");
     });

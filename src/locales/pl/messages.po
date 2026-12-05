@@ -655,8 +655,8 @@ msgstr "Liczymy, ale się cieszymy"
 msgid "Liczymy, nie oceniamy"
 msgstr "Liczymy, nie oceniamy"
 
-#: src/root.tsx:65
-#: src/root.tsx:68
+#: src/root.tsx:66
+#: src/root.tsx:69
 msgid "Logo myPolitics"
 msgstr "Logo myPolitics"
 
@@ -965,7 +965,7 @@ msgstr "Pełne wyniki"
 msgid "Pełny opis"
 msgstr "Pełny opis"
 
-#: src/pages/login.tsx:31
+#: src/pages/login.tsx:33
 msgid "Pierwsze logowanie zakłada konto, w którym tworzysz quizy. Quizy rozwiążesz bez logowania."
 msgstr "Pierwsze logowanie zakłada konto, w którym tworzysz quizy. Quizy rozwiążesz bez logowania."
 
@@ -1681,7 +1681,7 @@ msgstr "Zakres wykorzystania danych"
 msgid "Zaloguj się"
 msgstr "Zaloguj się"
 
-#: src/pages/login.tsx:30
+#: src/pages/login.tsx:32
 msgid "Zaloguj się lub załóż konto"
 msgstr "Zaloguj się lub załóż konto"
 

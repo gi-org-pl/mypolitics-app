@@ -11,6 +11,8 @@ const toCommands = () =>
       : entry,
   );
 
+const ANALYTICS_ONLY = { analytics: true, ads: false };
+
 describe("startAnalytics()", () => {
   afterEach(() => {
     delete window.dataLayer;
@@ -19,7 +21,7 @@ describe("startAnalytics()", () => {
 
   describe("given consent on a page without Google Tag Manager", () => {
     it("denies everything, then grants analytics storage alone, before GTM starts", () => {
-      startAnalytics("GTM-TEST1");
+      startAnalytics("GTM-TEST1", ANALYTICS_ONLY);
 
       expect(toCommands()).toEqual([
         [
@@ -32,7 +34,16 @@ describe("startAnalytics()", () => {
             ad_personalization: "denied",
           },
         ],
-        ["consent", "update", { analytics_storage: "granted" }],
+        [
+          "consent",
+          "update",
+          {
+            analytics_storage: "granted",
+            ad_storage: "denied",
+            ad_user_data: "denied",
+            ad_personalization: "denied",
+          },
+        ],
         [
           "set",
           {
@@ -45,7 +56,7 @@ describe("startAnalytics()", () => {
     });
 
     it("loads the container once, asynchronously", () => {
-      startAnalytics("GTM-TEST1");
+      startAnalytics("GTM-TEST1", ANALYTICS_ONLY);
 
       const script = document.getElementById(GTM_SCRIPT_ID);
 
@@ -61,7 +72,7 @@ describe("startAnalytics()", () => {
     it("sets the address without the identifier before GTM starts", () => {
       window.history.replaceState(null, "", "/results/3f0c2a52?compare=1");
 
-      startAnalytics("GTM-TEST1");
+      startAnalytics("GTM-TEST1", ANALYTICS_ONLY);
 
       expect(toCommands()[2]).toEqual([
         "set",
@@ -76,14 +87,19 @@ describe("startAnalytics()", () => {
 
   describe("given consent given again on the same page", () => {
     it("grants analytics storage again without a second GTM", () => {
-      startAnalytics("GTM-TEST1");
-      startAnalytics("GTM-TEST1");
+      startAnalytics("GTM-TEST1", ANALYTICS_ONLY);
+      startAnalytics("GTM-TEST1", ANALYTICS_ONLY);
 
       expect(document.querySelectorAll(`#${GTM_SCRIPT_ID}`)).toHaveLength(1);
       expect(toCommands().at(-1)).toEqual([
         "consent",
         "update",
-        { analytics_storage: "granted" },
+        {
+          analytics_storage: "granted",
+          ad_storage: "denied",
+          ad_user_data: "denied",
+          ad_personalization: "denied",
+        },
       ]);
     });
   });

@@ -9,7 +9,7 @@ import { useConsent } from "@/utils/consent/useConsent";
 export const useAnalyticsPageView = (gtmId: string | undefined): void => {
   const { pathname } = useLocation();
   const { hasConsent } = useConsent();
-  const isActive = Boolean(gtmId) && hasConsent("analytics");
+  const isActive = Boolean(gtmId) && hasConsent("ga4");
 
   useEffect(() => {
     if (isActive && pathname) trackPageView(window.location.href);

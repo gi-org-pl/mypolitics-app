@@ -15,13 +15,17 @@ vi.mock("@/utils/analytics/startAnalytics", () => ({
 }));
 vi.mock("@/utils/analytics/stopAnalytics", () => ({ stopAnalytics: vi.fn() }));
 
-const renderLoader = (gtmId: string | undefined, analytics: boolean) => {
-  let isAllowed = analytics;
+// The hook with the scripts the person allowed, and the way to change them.
+const renderLoader = (
+  gtmId: string | undefined,
+  allowed: ConsentCategory[],
+) => {
+  let current = allowed;
   const wrapper = ({ children }: { children: ReactNode }) => (
     <ConsentContext
       value={createConsentValue({
         hasConsent: (category: ConsentCategory) =>
-          category === "necessary" || isAllowed,
+          category === "necessary" || current.includes(category),
       })}
     >
       {children}
@@ -30,8 +34,8 @@ const renderLoader = (gtmId: string | undefined, analytics: boolean) => {
   const view = renderHook(() => useAnalyticsLoader(gtmId), { wrapper });
 
   return {
-    change: (next: boolean) => {
-      isAllowed = next;
+    change: (next: ConsentCategory[]) => {
+      current = next;
       view.rerender();
     },
   };
@@ -43,17 +47,31 @@ describe("useAnalyticsLoader()", () => {
     vi.mocked(stopAnalytics).mockClear();
   });
 
-  describe("given a container and analytics allowed", () => {
-    it("starts analytics with it", () => {
-      renderLoader("GTM-TEST1", true);
+  describe("given a container and Google Analytics 4 allowed", () => {
+    it("starts with analytics granted and advertising denied", () => {
+      renderLoader("GTM-TEST1", ["ga4"]);
 
-      expect(startAnalytics).toHaveBeenCalledWith("GTM-TEST1");
+      expect(startAnalytics).toHaveBeenCalledWith("GTM-TEST1", {
+        analytics: true,
+        ads: false,
+      });
     });
   });
 
-  describe("given analytics refused", () => {
+  describe("given Ads by Google allowed alone", () => {
+    it("starts with the advertising signals granted", () => {
+      renderLoader("GTM-TEST1", ["adsbygoogle"]);
+
+      expect(startAnalytics).toHaveBeenCalledWith("GTM-TEST1", {
+        analytics: false,
+        ads: true,
+      });
+    });
+  });
+
+  describe("given a script the app does not load allowed alone", () => {
     it("starts nothing", () => {
-      renderLoader("GTM-TEST1", false);
+      renderLoader("GTM-TEST1", ["hotjar"]);
 
       expect(startAnalytics).not.toHaveBeenCalled();
     });
@@ -61,9 +79,9 @@ describe("useAnalyticsLoader()", () => {
 
   describe("when the person takes the consent back", () => {
     it("withdraws analytics", () => {
-      const loader = renderLoader("GTM-TEST1", true);
+      const loader = renderLoader("GTM-TEST1", ["ga4"]);
 
-      loader.change(false);
+      loader.change([]);
 
       expect(stopAnalytics).toHaveBeenCalledOnce();
     });
@@ -71,7 +89,7 @@ describe("useAnalyticsLoader()", () => {
 
   describe("given no container", () => {
     it("neither starts nor withdraws anything", () => {
-      renderLoader(undefined, true);
+      renderLoader(undefined, ["ga4", "adsbygoogle"]);
 
       expect(startAnalytics).not.toHaveBeenCalled();
       expect(stopAnalytics).not.toHaveBeenCalled();

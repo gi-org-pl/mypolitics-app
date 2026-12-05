@@ -20,7 +20,7 @@ export const useTrackEvent = (
   gtmId: string | undefined = GTM_ID,
 ): ((name: AnalyticsEventName, params?: AnalyticsEventParams) => void) => {
   const consent = useContext(ConsentContext);
-  const isAllowed = Boolean(gtmId) && consent?.hasConsent("analytics") === true;
+  const isAllowed = Boolean(gtmId) && consent?.hasConsent("ga4") === true;
   const isAllowedNow = useRef(isAllowed);
 
   useEffect(() => {
