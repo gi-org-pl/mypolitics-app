@@ -1,4 +1,5 @@
 import { render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router";
 import { describe, expect, it } from "vitest";
 
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
@@ -7,15 +8,17 @@ import { LegalSummaryItem } from "./LegalSummaryItem";
 
 const renderItem = () =>
   render(
-    <ul>
-      <LegalSummaryItem
-        icon="rights"
-        heading="Twoje prawa"
-        text="Możesz żądać dostępu do danych."
-        section="prawa-uzytkownika"
-        sectionTitle="Prawa użytkownika"
-      />
-    </ul>,
+    <MemoryRouter>
+      <ul>
+        <LegalSummaryItem
+          icon="rights"
+          heading="Twoje prawa"
+          text="Możesz żądać dostępu do danych."
+          section="prawa-uzytkownika"
+          sectionTitle="Prawa użytkownika"
+        />
+      </ul>
+    </MemoryRouter>,
   );
 
 describe("<LegalSummaryItem />", () => {
@@ -36,7 +39,7 @@ describe("<LegalSummaryItem />", () => {
 
       expect(
         screen.getByRole("link", { name: "Prawa użytkownika" }),
-      ).toHaveAttribute("href", "#prawa-uzytkownika");
+      ).toHaveAttribute("href", "/#prawa-uzytkownika");
     });
 
     it("shows keyboard focus on the link as the shared outline", () => {

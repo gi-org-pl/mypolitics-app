@@ -833,11 +833,11 @@ msgstr "Najdłuższy quiz na myPolitics!"
 msgid "Najpierw zaloguj się"
 msgstr "Najpierw zaloguj się"
 
-#: src/components/legal/LegalSummary/LegalSummary.tsx:43
+#: src/components/legal/LegalSummary/LegalSummary.tsx:44
 msgid "Najważniejsze punkty"
 msgstr "Najważniejsze punkty"
 
-#: src/components/legal/LegalSummary/LegalSummary.tsx:32
+#: src/components/legal/LegalSummary/LegalSummary.tsx:33
 msgid "Najważniejsze w skrócie"
 msgstr "Najważniejsze w skrócie"
 
@@ -1278,7 +1278,7 @@ msgstr "Prywatność"
 msgid "Przeciw"
 msgstr "Przeciw"
 
-#: src/components/legal/LegalSummary/LegalSummary.tsx:38
+#: src/components/legal/LegalSummary/LegalSummary.tsx:39
 msgid "Przejdź do pełnego dokumentu"
 msgstr "Przejdź do pełnego dokumentu"
 
@@ -1610,7 +1610,7 @@ msgctxt "checkpoint-position-puzzle-miss"
 msgid "To nie ta opcja. Kto jest najbliżej? Odpowiedź czeka w wynikach."
 msgstr "To nie ta opcja. Kto jest najbliżej? Odpowiedź czeka w wynikach."
 
-#: src/components/legal/LegalSummary/LegalSummary.tsx:56
+#: src/components/legal/LegalSummary/LegalSummary.tsx:57
 msgid "To skrót najważniejszych informacji. Wiążąca jest pełna treść dokumentu poniżej."
 msgstr "To skrót najważniejszych informacji. Wiążąca jest pełna treść dokumentu poniżej."
 

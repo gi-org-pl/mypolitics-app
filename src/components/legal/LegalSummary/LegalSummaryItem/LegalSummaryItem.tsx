@@ -1,10 +1,14 @@
+import { Link } from "react-router";
+
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
 
 import { LegalSummaryIcon } from "./LegalSummaryIcon/LegalSummaryIcon";
 import type { LegalSummaryItemProps } from "./LegalSummaryItem.types";
 
 // One point of the summary: its icon and heading, a sentence or two, and a
-// link to the section of the document it sums up, named by that section.
+// link to the section of the document it sums up, named by that section. A
+// router link, as in the table of contents: a plain fragment link loses the
+// position in Firefox and Safari.
 export const LegalSummaryItem = ({
   icon,
   heading,
@@ -18,8 +22,8 @@ export const LegalSummaryItem = ({
       <h3 className="text-base leading-tight font-bold">{heading}</h3>
     </div>
     <p className="text-sm leading-normal">{text}</p>
-    <a
-      href={`#${section}`}
+    <Link
+      to={`#${section}`}
       className={`mt-auto flex items-start gap-1 self-start rounded-sm text-sm leading-normal font-bold underline ${FOCUS_CLASS_NAME}`}
     >
       <svg
@@ -37,6 +41,6 @@ export const LegalSummaryItem = ({
         <path d="m13 6 6 6-6 6" />
       </svg>
       {sectionTitle}
-    </a>
+    </Link>
   </li>
 );

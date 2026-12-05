@@ -1,5 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useId } from "react";
+import { Link } from "react-router";
 
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import { LEGAL_DOCUMENT_TEXT_ID } from "@/constants/legal";
@@ -10,7 +11,7 @@ import { getSectionTitle } from "./utils/getSectionTitle";
 
 // The points of a legal document in plain language, above the table of
 // contents: one card per point, one column on a phone, two from `md` and
-// three from `lg`. A link skips them to the full text, and the line below
+// three from `lg`. A router link skips them to the full text, and the line below
 // says that only the full text is binding. Plain HTML: it works before the
 // scripts load. A document without a summary shows nothing.
 export const LegalSummary = ({ items, headings }: LegalSummaryProps) => {
@@ -31,12 +32,12 @@ export const LegalSummary = ({ items, headings }: LegalSummaryProps) => {
         >
           <Trans>Najważniejsze w skrócie</Trans>
         </h2>
-        <a
-          href={`#${LEGAL_DOCUMENT_TEXT_ID}`}
+        <Link
+          to={`#${LEGAL_DOCUMENT_TEXT_ID}`}
           className={`rounded-sm text-sm leading-normal underline ${FOCUS_CLASS_NAME}`}
         >
           <Trans>Przejdź do pełnego dokumentu</Trans>
-        </a>
+        </Link>
       </div>
 
       <ul
