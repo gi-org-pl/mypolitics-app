@@ -1,0 +1,59 @@
+import { describe, expect, it } from "vitest";
+
+import type { OrientationDraft } from "@/types/quiz-draft";
+
+import { toAppOrientation } from "./toAppOrientation";
+
+const orientation: OrientationDraft = {
+  id: "00000000-0000-4000-8000-0000000000a1",
+  kind: "identity",
+  position: 0,
+  linkedOrientationIds: [],
+  config: [
+    { key: "color", value: "#4E8EAC" },
+    { key: "image.f", value: "https://example.org/f.png" },
+    { key: "hidden", value: true },
+  ],
+  copies: [
+    { key: "name", lang: "pl", value: "Rowerzysta" },
+    { key: "name.f", lang: "pl", value: "Rowerzystka" },
+    { key: "slogan", lang: "en", value: "On two wheels" },
+  ],
+};
+
+describe("toAppOrientation()", () => {
+  describe("given an orientation with forms and marks", () => {
+    it("returns the app's orientation in that language", () => {
+      expect(toAppOrientation(orientation, "en", "pl")).toEqual({
+        id: orientation.id,
+        type: "identity",
+        name: "Rowerzysta",
+        nameForms: { masculine: undefined, feminine: "Rowerzystka" },
+        imageUrl: undefined,
+        imageUrlForms: {
+          masculine: undefined,
+          feminine: "https://example.org/f.png",
+        },
+        color: "#4E8EAC",
+        description: undefined,
+        fullDescription: undefined,
+        slogan: "On two wheels",
+        websiteUrl: undefined,
+        isOfficial: false,
+        isHidden: true,
+        explanation: undefined,
+        linkedOrientationIds: [],
+      });
+    });
+  });
+
+  describe("given each kind", () => {
+    it("maps the four kinds the app knows, and others to other", () => {
+      expect(
+        ["organisation", "idea", "identity", "pole", "value", "character"].map(
+          (kind) => toAppOrientation({ ...orientation, kind }, "pl", "pl").type,
+        ),
+      ).toEqual(["party", "ideology", "identity", "compass", "other", "other"]);
+    });
+  });
+});
