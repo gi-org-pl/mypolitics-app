@@ -5,6 +5,7 @@ import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 import { toSingleLine } from "@/utils/text/toSingleLine";
 
 import { OrientationAvatar } from "../OrientationAvatar/OrientationAvatar";
+import { RemoveButton } from "../RemoveButton/RemoveButton";
 import {
   DRAG_SOURCE_CLASS_NAME,
   PILL_MOTION_CLASS_NAMES,
@@ -12,7 +13,6 @@ import {
   VARIANTS_WITH_GRIP,
 } from "./OrientationPill.constants";
 import type { OrientationPillProps } from "./OrientationPill.types";
-import { OrientationPillRemove } from "./OrientationPillRemove/OrientationPillRemove";
 
 // One orientation the way the editor shows it everywhere - in the pool, on
 // an answer, at an axis end, in a module: its avatar and its name. The name
@@ -52,7 +52,7 @@ export const OrientationPill = ({
         {name}
       </span>
       {variant === "target" && onRemove && (
-        <OrientationPillRemove name={name} onRemove={onRemove} />
+        <RemoveButton name={name} onRemove={onRemove} />
       )}
     </span>
   );

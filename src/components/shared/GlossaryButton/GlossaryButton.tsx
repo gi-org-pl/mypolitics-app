@@ -5,9 +5,12 @@ import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import { ICON_MASK_CLASS_NAME } from "@/constants/icon";
 import { useOpenGlossary } from "@/utils/glossary/useOpenGlossary";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
+import type { GlossaryButtonProps } from "./GlossaryButton.types";
 
 // "Słowniczek" in the editor's header: opens the glossary on the full list.
-export const GlossaryButton = () => {
+export const GlossaryButton = ({
+  isCompactOnPhone = false,
+}: GlossaryButtonProps) => {
   const { t } = useLingui();
   const openGlossary = useOpenGlossary();
 
@@ -16,14 +19,16 @@ export const GlossaryButton = () => {
       type="button"
       aria-haspopup="dialog"
       onClick={() => openGlossary()}
-      className={`flex h-10 items-center gap-2 rounded-full text-base leading-5 font-bold text-gi-primary ${FOCUS_CLASS_NAME}`}
+      className={`flex h-10 items-center gap-2 rounded-full text-base leading-5 font-bold text-gi-primary ${isCompactOnPhone ? "w-10 shrink-0 justify-center md:w-auto" : ""} ${FOCUS_CLASS_NAME}`}
     >
       <span
         aria-hidden
         className={`${ICON_MASK_CLASS_NAME} size-4 mask-contain`}
         style={getIconMaskStyle(bookIcon)}
       />
-      {t`Słowniczek`}
+      <span className={isCompactOnPhone ? "sr-only md:not-sr-only" : ""}>
+        {t`Słowniczek`}
+      </span>
     </button>
   );
 };
