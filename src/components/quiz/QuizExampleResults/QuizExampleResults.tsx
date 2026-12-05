@@ -12,9 +12,9 @@ import { PHONE_MEDIA_QUERY } from "./QuizExampleResults.constants";
 import type { QuizExampleResultsProps } from "./QuizExampleResults.types";
 import { getQuizExamples } from "./utils/getQuizExamples";
 
-// "Tak może wyglądać Twój wynik": real results of the quiz, computed from
-// random answer sets seeded by the quiz's slug and drawn by the result
-// modules, on a light band. Chips switch between the examples in place; the
+// The example results of a quiz's landing page: real results of the quiz,
+// computed from random answer sets seeded by the quiz's slug and drawn by the
+// result modules, on a light band. Chips switch between the examples in place; the
 // page's primary action stands under the poster.
 export const QuizExampleResults = ({
   survey,
