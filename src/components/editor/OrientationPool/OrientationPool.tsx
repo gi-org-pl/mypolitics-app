@@ -1,0 +1,78 @@
+import { useLingui } from "@lingui/react/macro";
+
+import plusIcon from "@/assets/icons/plus.svg";
+import { SearchField } from "@/components/results/SearchField/SearchField";
+import { FOCUS_CLASS_NAME } from "@/constants/focus";
+import { ICON_MASK_CLASS_NAME } from "@/constants/icon";
+import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
+
+import type { OrientationPoolProps } from "./OrientationPool.types";
+import { PoolGroup } from "./PoolGroup/PoolGroup";
+import { usePoolState } from "./utils/usePoolState";
+
+// The quiz's orientations to drag onto answers and axis ends, the same in
+// Podstawy and Pytania: the title with the count, "+ Nowa", the search, and
+// the orientations grouped by kind, each group collapsible. Kinds with no
+// orientation are not passed in, so they are not shown. With no orientation
+// at all, only "+ Nowa orientacja" is left.
+export const OrientationPool = ({
+  groups,
+  title,
+  defaultCollapsedIds = [],
+  draggedId,
+  getHandleProps,
+  onCreate,
+}: OrientationPoolProps) => {
+  const { t } = useLingui();
+  const pool = usePoolState(groups, defaultCollapsedIds);
+
+  return (
+    <section
+      aria-label={t`Orientacje`}
+      className="flex w-full flex-col gap-4 rounded-2xl bg-white p-4"
+    >
+      <header className="flex min-h-8 items-center gap-2">
+        <h2 className="text-base leading-5 font-bold text-gi-primary">
+          {title ?? t`Orientacje`}
+        </h2>
+        <span className="text-base leading-5 text-gi-primary/50">
+          {pool.total}
+        </span>
+        <button
+          type="button"
+          onClick={onCreate}
+          className={`ml-auto flex h-10 shrink-0 items-center gap-2 rounded-full border border-gi-light-gray-dark bg-white px-4 text-base leading-5 font-bold text-gi-primary hover:bg-gi-ash ${FOCUS_CLASS_NAME}`}
+        >
+          <span
+            aria-hidden
+            className={`${ICON_MASK_CLASS_NAME} size-3 mask-contain`}
+            style={getIconMaskStyle(plusIcon)}
+          />
+          {pool.total === 0 ? t`Nowa orientacja` : t`Nowa`}
+        </button>
+      </header>
+      {pool.total > 0 && (
+        <>
+          <SearchField
+            label={t`Szukaj orientacji`}
+            value={pool.search}
+            onChange={pool.setSearch}
+          />
+          {pool.shown.map((group) => (
+            <PoolGroup
+              key={group.id}
+              group={group}
+              isCollapsed={pool.isCollapsed(group.id)}
+              draggedId={draggedId}
+              getHandleProps={getHandleProps}
+              onToggle={() => pool.toggle(group.id)}
+            />
+          ))}
+          {pool.shown.length === 0 && (
+            <p className="text-sm leading-5 text-gi-dark-gray">{t`Nic nie pasuje do wyszukiwania.`}</p>
+          )}
+        </>
+      )}
+    </section>
+  );
+};
