@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { ComparisonMode } from "@/types/comparison";
 import { type ResultLoadResult, ResultLoadStatus } from "@/types/survey";
+import { createLinkedComparison } from "@/utils/comparison/link/createLinkedComparison";
 import { addComparedPerson } from "@/utils/comparison/people/addComparedPerson";
 import { createStoredComparison } from "@/utils/comparison/people/createStoredComparison";
 import { renameComparedPerson } from "@/utils/comparison/people/renameComparedPerson";
@@ -15,6 +16,7 @@ import {
   moduleTaker,
   nameFriend,
   SECOND_FRIEND_ID,
+  TAKER_ID,
 } from "../../ResultsComparison.fixtures";
 import {
   type ComparingState,
@@ -85,16 +87,72 @@ describe("receiveStoredFriends()", () => {
       expect(state.stored?.people).toEqual([kept.people[1]]);
       expect(state.other.orientation.name).toBe("Ola");
     });
+
+    it("names that friend among the missing", () => {
+      const state = receive([
+        { status: ResultLoadStatus.NotFound },
+        ready(moduleSecondFriendResult),
+      ]) as ComparingState;
+
+      expect(state.missing).toEqual(["Znajomy A"]);
+    });
+  });
+
+  describe("given every result read again", () => {
+    it("names nobody among the missing", () => {
+      const state = receive([
+        ready(moduleFriendResult),
+        ready(moduleSecondFriendResult),
+      ]) as ComparingState;
+
+      expect(state.missing).toBeUndefined();
+    });
   });
 
   describe("given no result that can be read", () => {
-    it("opens the mode selector", () => {
+    it("opens the mode selector, and names who could not be read", () => {
       expect(
         receive([
           { status: ResultLoadStatus.Failed },
           { status: ResultLoadStatus.NotFound },
         ]),
-      ).toBe(INITIAL_COMPARISON_STATE);
+      ).toEqual({ ...INITIAL_COMPARISON_STATE, missing: ["Znajomy A", "Ola"] });
+    });
+  });
+
+  describe("given a link opened by someone who is not in it", () => {
+    const linked: RestoringState = {
+      ...restoring,
+      stored: createLinkedComparison([TAKER_ID, FRIEND_ID, SECOND_FRIEND_ID]),
+    };
+
+    it("keeps the result of the page as the first person of the link", () => {
+      const state = receive(
+        [ready(moduleFriendResult), ready(moduleSecondFriendResult)],
+        linked,
+      ) as ComparingState;
+
+      expect(state.taker?.name).toBe("Znajomy A");
+      expect(state.friends.map(({ orientation }) => orientation.name)).toEqual([
+        "Znajomy B",
+        "Znajomy C",
+      ]);
+    });
+
+    it("keeps it when another person cannot be read", () => {
+      const state = receive(
+        [
+          { status: ResultLoadStatus.NotFound },
+          ready(moduleSecondFriendResult),
+        ],
+        linked,
+      ) as ComparingState;
+
+      expect(state.stored?.people.map(({ resultId }) => resultId)).toEqual([
+        TAKER_ID,
+        SECOND_FRIEND_ID,
+      ]);
+      expect(state.missing).toEqual(["Znajomy B"]);
     });
   });
 

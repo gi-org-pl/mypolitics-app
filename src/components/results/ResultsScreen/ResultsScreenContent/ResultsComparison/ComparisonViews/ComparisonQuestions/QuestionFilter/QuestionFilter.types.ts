@@ -1,4 +1,7 @@
+import type { DifferenceFilter } from "@/types/comparison";
+
 export interface QuestionFilterProps {
-  isOn: boolean; // whether only the questions the two sides disagree on are listed
-  onChange: (isOn: boolean) => void;
+  filter: DifferenceFilter; // which questions are listed
+  counts: Record<DifferenceFilter, number>; // how many each filter lists
+  onChange: (filter: DifferenceFilter) => void;
 }

@@ -1,31 +1,42 @@
-import { Switch } from "@gi-org-pl/athena";
-import { Trans } from "@lingui/react/macro";
-import { useId } from "react";
+import { useLingui } from "@lingui/react/macro";
 
-import { FILTER_SWITCH_CLASS_NAME } from "./QuestionFilter.constants";
+import { FOCUS_CLASS_NAME } from "@/constants/focus";
+import { DifferenceFilter } from "@/types/comparison";
+
+import { FILTER_ORDER } from "./QuestionFilter.constants";
 import type { QuestionFilterProps } from "./QuestionFilter.types";
 
-// The filter of the list of questions: a switch that keeps only the
-// questions the two sides disagree on. It is named by the text beside it,
-// and the text switches it too. It keeps nothing itself: whether it is on is
-// up to whoever draws the list.
-export const QuestionFilter = ({ isOn, onChange }: QuestionFilterProps) => {
-  const switchId = useId();
+// Which questions the list shows: the differences, the agreements or all of
+// them, as three pills with their counts; the one chosen is pressed.
+export const QuestionFilter = ({
+  filter,
+  counts,
+  onChange,
+}: QuestionFilterProps) => {
+  const { t } = useLingui();
+  const labels: Record<DifferenceFilter, string> = {
+    [DifferenceFilter.Difference]: t`Różnice ${counts[DifferenceFilter.Difference]}`,
+    [DifferenceFilter.Agreement]: t`Zgodne ${counts[DifferenceFilter.Agreement]}`,
+    [DifferenceFilter.All]: t`Wszystkie ${counts[DifferenceFilter.All]}`,
+  };
 
   return (
-    <div className="flex min-w-0 items-center gap-2">
-      <Switch
-        id={switchId}
-        checked={isOn}
-        className={FILTER_SWITCH_CLASS_NAME}
-        onCheckedChange={onChange}
-      />
-      <label
-        htmlFor={switchId}
-        className="min-w-0 cursor-pointer text-sm leading-none font-medium wrap-break-word text-gi-primary"
-      >
-        <Trans>Tylko niezgodność</Trans>
-      </label>
+    <div
+      role="group"
+      aria-label={t`Które pytania`}
+      className="flex min-w-0 flex-wrap gap-1 rounded-full bg-gi-ash p-1"
+    >
+      {FILTER_ORDER.map((option) => (
+        <button
+          key={option}
+          type="button"
+          aria-pressed={option === filter}
+          className={`h-8 cursor-pointer rounded-full px-3 text-sm leading-5 font-bold whitespace-nowrap text-gi-primary ${option === filter ? "bg-white" : "hover:bg-gi-ash-hover"} ${FOCUS_CLASS_NAME}`}
+          onClick={() => onChange(option)}
+        >
+          {labels[option]}
+        </button>
+      ))}
     </div>
   );
 };

@@ -1,7 +1,13 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
 
-import { liberal, oneFriend, toFriends } from "../ComparisonSummary.fixtures";
+import {
+  liberal,
+  linkedFriends,
+  linkedTaker,
+  oneFriend,
+  toFriends,
+} from "../ComparisonSummary.fixtures";
 import { SummaryNames } from "./SummaryNames";
 
 const meta = {
@@ -29,6 +35,14 @@ export const Group: Story = {
 
 export const GroupOfSix: Story = {
   args: { others: toFriends(5) },
+};
+
+export const OpenedFromLink: Story = {
+  args: { taker: linkedTaker, others: linkedFriends.slice(0, 1) },
+};
+
+export const OpenedFromLinkGroup: Story = {
+  args: { taker: linkedTaker, others: linkedFriends },
 };
 
 export const Orientation: Story = {
