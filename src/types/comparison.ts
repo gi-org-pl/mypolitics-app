@@ -1,4 +1,4 @@
-import type { Orientation } from "@/types/orientation";
+import type { Orientation, OrientationType } from "@/types/orientation";
 import type {
   SurveyPossibleAnswer,
   SurveyQuestion,
@@ -70,6 +70,13 @@ export interface StoredComparison {
   mode: ComparisonMode; // the kind of the other side
   people: ComparedPerson[]; // the others, in the order of adding
   isLettered: boolean; // the friends are told apart by letters: set once there are two, kept until none is left
+}
+
+// A result handed in from this browser: the quiz it was handed in for, and
+// its identifier. The comparisons opened from a link offer to join with it.
+export interface OwnResult {
+  surveyId: string;
+  resultId: string;
 }
 
 // A friend as the other side: the person they are drawn as, and their result.
@@ -228,6 +235,20 @@ export interface InsightSide {
 export interface ComparisonInsights {
   agree: InsightSide;
   differ: InsightSide;
+}
+
+// An orientation the taker can pick, with what the comparison would give:
+// the agreement, and how much of the quiz it has answers to.
+export interface OrientationChoice {
+  orientation: Orientation;
+  score?: number; // 0-100. Absent = no question can be compared
+  coverage: OrientationCoverage;
+}
+
+// The choices of one orientation type, in the order of the quiz.
+export interface OrientationTypeGroup<Item> {
+  type: OrientationType;
+  items: Item[];
 }
 
 // What a result screen offers to the marks of its bars: whether an

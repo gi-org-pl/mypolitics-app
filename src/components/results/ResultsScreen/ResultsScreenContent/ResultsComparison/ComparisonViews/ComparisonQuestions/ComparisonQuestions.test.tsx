@@ -1,5 +1,7 @@
 import { fireEvent, screen, within } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+
+import { DifferenceFilter } from "@/types/comparison";
 
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
@@ -23,8 +25,31 @@ const renderView = (props: ComparisonViewProps = exampleOrientationView) =>
   renderWithI18n(<ComparisonQuestions {...props} />);
 
 const getSearch = () => screen.getByRole("searchbox", { name: "Szukaj" });
-const getFilter = () =>
-  screen.getByRole("switch", { name: "Tylko niezgodność" });
+// A view whose comparison lists the questions of a filter.
+const withFilter = (
+  view: ComparisonViewProps,
+  questionFilter: DifferenceFilter,
+): ComparisonViewProps => ({
+  ...view,
+  comparison: { ...view.comparison, questionFilter },
+});
+
+// The word each row says for its agreement, by the text of its question:
+// the list is sorted by difference, so rows are compared by question.
+const getWordsByText = () =>
+  Object.fromEntries(
+    getRows().map((row) => [
+      row.firstElementChild?.firstChild?.textContent,
+      row.querySelector(".sr-only")?.textContent,
+    ]),
+  );
+
+// The same, from the words of the questions in the order of the quiz.
+const toWordsByText = (words: string[]) =>
+  Object.fromEntries(EVERY_TEXT.map((text, index) => [text, words[index]]));
+
+// The texts, in no particular order: the list is sorted by difference.
+const sorted = (texts: (string | null | undefined)[]) => [...texts].sort();
 const queryList = () => screen.queryByRole("list", { name: "Pytania" });
 
 const getRows = () =>
@@ -58,10 +83,10 @@ describe("<ComparisonQuestions />", () => {
     it.each([
       ["an orientation", exampleOrientationView],
       ["a friend", exampleFriendView],
-    ])("lists every question of the quiz, in the order of the quiz, each a collapsed row with its text: %s", (_, view) => {
+    ])("lists every question of the quiz, each a collapsed row with its text: %s", (_, view) => {
       renderView(view);
 
-      expect(getTexts()).toEqual(EVERY_TEXT);
+      expect(sorted(getTexts())).toEqual(sorted(EVERY_TEXT));
       expect(
         getRows().every((row) => row.getAttribute("aria-expanded") === "false"),
       ).toBe(true);
@@ -76,11 +101,37 @@ describe("<ComparisonQuestions />", () => {
       ).toHaveLength(exampleQuiz.questions.length);
     });
 
-    it("stands under a search field with a label and a switch, with nothing searched for and the switch off", () => {
+    it("stands under a search field with a label, with nothing searched for", () => {
       renderView();
 
       expect(getSearch()).toHaveValue("");
-      expect(getFilter()).toHaveAttribute("aria-checked", "false");
+    });
+
+    it("stands beside the pills of the filter, with their counts, when the filter can be changed", () => {
+      const onQuestionFilterChange = vi.fn();
+
+      renderView({ ...exampleOrientationView, onQuestionFilterChange });
+
+      const pills = within(
+        screen.getByRole("group", { name: "Które pytania" }),
+      );
+
+      expect(pills.getByRole("button", { name: /^Wszystkie/ })).toHaveAttribute(
+        "aria-pressed",
+        "true",
+      );
+
+      fireEvent.click(pills.getByRole("button", { name: /^Różnice/ }));
+
+      expect(onQuestionFilterChange).toHaveBeenCalledWith(
+        DifferenceFilter.Difference,
+      );
+    });
+
+    it("draws everyone's answers under each question, readable in words", () => {
+      renderView(exampleFriendView);
+
+      expect(screen.getAllByTestId("answer-scale").length).toBeGreaterThan(0);
     });
 
     it("lists every question of a long quiz", () => {
@@ -94,38 +145,38 @@ describe("<ComparisonQuestions />", () => {
     it("is tinted by its agreement with an orientation, and says it in a word: agree, disagree, or neither", () => {
       renderView();
 
-      expect(
-        getRows().map((row) => row.querySelector(".sr-only")?.textContent),
-      ).toEqual([
-        "Zgodność",
-        "Zgodność",
-        "Niezgodność",
-        "Niezgodność",
-        "Brak porównania",
-        "Zgodność",
-        "Zgodność",
-        "Brak porównania",
-      ]);
-      expect(getRows()[0]).toHaveClass("bg-emerald-600/5");
-      expect(getRows()[2]).toHaveClass("bg-gi-red/5");
-      expect(getRows()[4].className).not.toContain("bg-");
+      expect(getWordsByText()).toEqual(
+        toWordsByText([
+          "Zgodność",
+          "Zgodność",
+          "Niezgodność",
+          "Niezgodność",
+          "Brak porównania",
+          "Zgodność",
+          "Zgodność",
+          "Brak porównania",
+        ]),
+      );
+      expect(getRow(EVERY_TEXT[0])).toHaveClass("bg-emerald-600/5");
+      expect(getRow(EVERY_TEXT[2])).toHaveClass("bg-gi-red/5");
+      expect(getRow(EVERY_TEXT[4]).className).not.toContain("bg-");
     });
 
     it("is tinted by its agreement with a friend, and says it in a word", () => {
       renderView(exampleFriendView);
 
-      expect(
-        getRows().map((row) => row.querySelector(".sr-only")?.textContent),
-      ).toEqual([
-        "Zgodność",
-        "Niezgodność",
-        "Zgodność",
-        "Niezgodność",
-        "Brak porównania",
-        "Niezgodność",
-        "Zgodność",
-        "Brak porównania",
-      ]);
+      expect(getWordsByText()).toEqual(
+        toWordsByText([
+          "Zgodność",
+          "Niezgodność",
+          "Zgodność",
+          "Niezgodność",
+          "Brak porównania",
+          "Niezgodność",
+          "Zgodność",
+          "Brak porównania",
+        ]),
+      );
     });
   });
 
@@ -251,7 +302,7 @@ describe("<ComparisonQuestions />", () => {
       search("unia");
       search("");
 
-      expect(getTexts()).toEqual(EVERY_TEXT);
+      expect(sorted(getTexts())).toEqual(sorted(EVERY_TEXT));
     });
 
     it("keeps an opened row open when the search takes it off the list and back", () => {
@@ -268,47 +319,40 @@ describe("<ComparisonQuestions />", () => {
     });
   });
 
-  describe('when "only disagreements" is on', () => {
-    it("lists only the rows that disagree with an orientation", () => {
-      renderView();
+  describe("given the filter of differences", () => {
+    it("lists only the rows where the answers differ from an orientation", () => {
+      renderView(
+        withFilter(exampleOrientationView, DifferenceFilter.Difference),
+      );
 
-      fireEvent.click(getFilter());
-
-      expect(getFilter()).toHaveAttribute("aria-checked", "true");
-      expect(getTexts()).toEqual([
-        "W większości przypadków mężczyzna powinien być głównym żywicielem rodziny.",
-        HOUSING,
-      ]);
+      expect(sorted(getTexts())).toEqual(
+        sorted([
+          "W większości przypadków mężczyzna powinien być głównym żywicielem rodziny.",
+          HOUSING,
+        ]),
+      );
     });
 
-    it("lists only the rows that disagree with a friend", () => {
-      renderView(exampleFriendView);
+    it("lists only the rows where the answers differ from a friend", () => {
+      renderView(withFilter(exampleFriendView, DifferenceFilter.Difference));
 
-      fireEvent.click(getFilter());
-
-      expect(getTexts()).toEqual([
-        "Jaka powinna być przyszłość Polski w Unii Europejskiej?",
-        HOUSING,
-        "Co najszybciej obniży ceny mieszkań?",
-      ]);
-    });
-
-    it("lists every question again when it is turned off", () => {
-      renderView();
-
-      fireEvent.click(getFilter());
-      fireEvent.click(getFilter());
-
-      expect(getTexts()).toEqual(EVERY_TEXT);
+      expect(sorted(getTexts())).toEqual(
+        sorted([
+          "Jaka powinna być przyszłość Polski w Unii Europejskiej?",
+          HOUSING,
+          "Co najszybciej obniży ceny mieszkań?",
+        ]),
+      );
     });
   });
 
-  describe("when the search and the switch are both on", () => {
+  describe("when the search and the filter are both set", () => {
     it("lists only the rows that pass both", () => {
-      renderView();
+      renderView(
+        withFilter(exampleOrientationView, DifferenceFilter.Difference),
+      );
 
       search("mieszka");
-      fireEvent.click(getFilter());
 
       expect(getTexts()).toEqual([HOUSING]);
     });
@@ -326,11 +370,12 @@ describe("<ComparisonQuestions />", () => {
       expect(queryList()).not.toBeInTheDocument();
     });
 
-    it("says so when no row passes both the search and the switch", () => {
-      renderView();
+    it("says so when no row passes both the search and the filter", () => {
+      renderView(
+        withFilter(exampleOrientationView, DifferenceFilter.Difference),
+      );
 
       search("unia");
-      fireEvent.click(getFilter());
 
       expect(screen.getByRole("status")).toHaveTextContent(
         "Brak pytań do pokazania.",
