@@ -140,12 +140,16 @@ test.describe("Feature: The landing page of a quiz", () => {
         "true",
       );
       await expect(
-        page.getByRole("heading", {
-          level: 1,
-          name: "Narodowy konserwatysta",
-        }),
+        page
+          .getByRole("heading", {
+            level: 3,
+            name: "Narodowy konserwatysta",
+          })
+          .first(),
       ).toBeVisible();
       await expect(page.getByText("Przykładowy wynik 1 z 3")).toBeVisible();
+      // The quiz's name is the page's one h1; the example's is below it.
+      await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
     });
 
     await test.step("When they choose the third example", async () => {
@@ -156,10 +160,12 @@ test.describe("Feature: The landing page of a quiz", () => {
 
     await test.step("Then its result is shown in place, without leaving the page", async () => {
       await expect(
-        page.getByRole("heading", {
-          level: 1,
-          name: "Pragmatyczny centrysta",
-        }),
+        page
+          .getByRole("heading", {
+            level: 3,
+            name: "Pragmatyczny centrysta",
+          })
+          .first(),
       ).toBeVisible();
       await expect(page.getByText("Przykładowy wynik 3 z 3")).toBeVisible();
       await expect(page).toHaveURL(LANDING_PATH);
