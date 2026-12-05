@@ -11,8 +11,9 @@ export const QuizLearnRow = ({
   survey,
   example,
 }: QuizLearnRowProps) => {
+  // The identities a taker can get: the ones the gallery shows.
   const identityCount = survey.orientations.filter(
-    ({ type }) => type === "identity",
+    ({ type, isHidden }) => type === "identity" && !isHidden,
   ).length;
   const { title, text } = useLearnRowCopy(kind, identityCount);
 

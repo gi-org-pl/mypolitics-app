@@ -47,12 +47,29 @@ describe("useCountUp()", () => {
   });
 
   describe("under reduced motion", () => {
-    it("is the target at once", () => {
+    it("is the target from the first render on, never 0", () => {
       stubReducedMotion(true);
 
-      expect(renderHook(() => useCountUp(78, true, 1200)).result.current).toBe(
-        78,
+      const values: number[] = [];
+
+      renderHook(() => values.push(useCountUp(78, true, 1200)));
+
+      expect(values).not.toContain(0);
+      expect(values.at(0)).toBe(78);
+    });
+
+    it("is the target from the render where it is told to run", () => {
+      stubReducedMotion(true);
+
+      const values: number[] = [];
+      const { rerender } = renderHook(
+        ({ isRunning }) => values.push(useCountUp(78, isRunning, 1200)),
+        { initialProps: { isRunning: false } },
       );
+
+      rerender({ isRunning: true });
+
+      expect(values).toEqual([0, 78]);
     });
   });
 });

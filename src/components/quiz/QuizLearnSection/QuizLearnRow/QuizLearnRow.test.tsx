@@ -24,7 +24,7 @@ describe("<QuizLearnRow />", () => {
   describe("given the identity row", () => {
     it("shows its illustration, its sentence and a line counting the identities", () => {
       const count = identityResultQuiz.orientations.filter(
-        ({ type }) => type === "identity",
+        ({ type, isHidden }) => type === "identity" && !isHidden,
       ).length;
 
       renderWithI18n(
