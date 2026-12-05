@@ -1,0 +1,50 @@
+import type {
+  QuizBackground,
+  QuizBackgroundInput,
+} from "@/types/quiz-background";
+import { createMulberry32 } from "@/utils/number/createMulberry32";
+import { getFnv1aHash } from "@/utils/text/getFnv1aHash";
+
+import { createQuizBackgroundCanvas } from "./canvas/createQuizBackgroundCanvas";
+import { getQuizBackgroundBase } from "./getQuizBackgroundBase";
+import { getQuizBackgroundStyle } from "./getQuizBackgroundStyle";
+import { getQuizPalette } from "./getQuizPalette";
+import { drawQuizBackgroundStyle } from "./styles/drawQuizBackgroundStyle";
+
+// The background of a band of a quiz's landing page: big, rounded, flat
+// shapes in the quiz's colours over the whole band, calm where the text
+// stands. Pure and deterministic - the slug picks the style and, with the
+// style and the size, seeds every random choice - so the server, the
+// prerender and the browser draw the same picture.
+export const getQuizBackground = ({
+  slug,
+  colors,
+  width,
+  height,
+  safe,
+  mode,
+}: QuizBackgroundInput): QuizBackground => {
+  const style = getQuizBackgroundStyle(slug);
+  const palette = getQuizPalette(slug, colors);
+  const base = getQuizBackgroundBase(palette, mode);
+  const random = createMulberry32(
+    getFnv1aHash(`${slug}:${style}:${width}x${height}`),
+  );
+  const canvas = createQuizBackgroundCanvas({
+    width,
+    height,
+    base,
+    palette,
+    safe,
+    mode,
+    random,
+  });
+
+  return {
+    style,
+    base,
+    width,
+    height,
+    shapes: drawQuizBackgroundStyle(style, canvas),
+  };
+};
