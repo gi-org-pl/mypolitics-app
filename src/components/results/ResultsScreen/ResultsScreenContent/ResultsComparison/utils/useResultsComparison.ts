@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { ComparisonMode } from "@/types/comparison";
 import { getOfferedOrientations } from "@/utils/comparison/getOfferedOrientations";
+import { toOrientationChoice } from "@/utils/comparison/orientation/toOrientationChoice";
 import { createStoredComparison } from "@/utils/comparison/people/createStoredComparison";
 import { getComparisonStorage } from "@/utils/comparison/people/getComparisonStorage";
 import { readStoredComparison } from "@/utils/comparison/people/readStoredComparison";
@@ -22,6 +23,7 @@ import { endComparison } from "./choice/endComparison";
 import { enterFriendId } from "./choice/enterFriendId";
 import { getInitialComparisonState } from "./choice/getInitialComparisonState";
 import { pickComparisonOrientation } from "./choice/pickComparisonOrientation";
+import { switchComparisonOrientation } from "./choice/switchComparisonOrientation";
 import { closeFriendEntry } from "./friends/closeFriendEntry";
 import { enterAnotherFriendId } from "./friends/enterAnotherFriendId";
 import { openFriendEntry } from "./friends/openFriendEntry";
@@ -52,6 +54,13 @@ export const useResultsComparison = ({
     ),
   );
   const orientations = useMemo(() => getOfferedOrientations(survey), [survey]);
+  const orientationChoices = useMemo(
+    () =>
+      orientations.map((orientation) =>
+        toOrientationChoice(survey, result.answers, orientation),
+      ),
+    [orientations, survey, result.answers],
+  );
   const context = useMemo(
     () => ({ survey, result, resolved }),
     [survey, result, resolved],
@@ -104,6 +113,18 @@ export const useResultsComparison = ({
     [],
   );
   const end = useCallback(() => setState(endComparison), []);
+  const switchOrientation = useCallback(
+    (orientationId: string) =>
+      setState((current) =>
+        switchComparisonOrientation(
+          current,
+          orientationId,
+          orientations,
+          context,
+        ),
+      ),
+    [orientations, context],
+  );
   const openEntry = useCallback(() => setState(openFriendEntry), []);
   const closeEntry = useCallback(() => setState(closeFriendEntry), []);
   const enterAnotherId = useCallback(
@@ -131,6 +152,7 @@ export const useResultsComparison = ({
     orientations,
     people: toDrawnOthers(state),
     canAddFriend: openFriendEntry(state) !== state,
+    orientationChoices,
     chooseMode,
     enterFriendId: enterId,
     pickOrientation,
@@ -141,5 +163,6 @@ export const useResultsComparison = ({
     enterAnotherFriendId: enterAnotherId,
     renameFriend: rename,
     removeFriend: remove,
+    switchOrientation,
   };
 };

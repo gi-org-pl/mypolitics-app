@@ -288,8 +288,12 @@ describe("<ResultsComparison />", () => {
         expect(
           screen.getByRole("searchbox", { name: "Szukaj po nazwie" }),
         ).toBeVisible();
+        // The closest first: the taker answers as the socialist on three
+        // questions of three, and as the liberal on one of four.
         expect(
-          screen.getAllByRole("listitem").map((item) => item.textContent),
+          screen
+            .getAllByTestId("orientation-name")
+            .map((name) => name.textContent),
         ).toEqual(["Socjalista", "Liberał"]);
       });
 
@@ -321,7 +325,9 @@ describe("<ResultsComparison />", () => {
         });
 
         expect(
-          screen.getAllByRole("listitem").map((item) => item.textContent),
+          screen
+            .getAllByTestId("orientation-name")
+            .map((name) => name.textContent),
         ).toEqual(["Liberał"]);
       });
     });
@@ -461,10 +467,47 @@ describe("<ResultsComparison />", () => {
         ).toBeNull();
       });
 
-      it("shows the questions only, with no choice of view, and no module", () => {
+      it("lays an orientation that answers at least 80% of the quiz over the modules, with both views", () => {
         renderComparison();
 
         pick("Liberał");
+
+        expect(
+          screen.getAllByRole("tab").map((tab) => tab.textContent),
+        ).toEqual(["Wyniki", "Pytania"]);
+        expect(getTab("Wyniki")).toHaveAttribute("aria-selected", "true");
+      });
+
+      it("offers the closest other orientations of its type as a quick switch, and the picker", () => {
+        renderComparison();
+
+        pick("Liberał");
+
+        const quick = within(
+          screen.getByRole("navigation", { name: "Inne orientacje" }),
+        );
+
+        expect(quick.getByRole("button", { name: /^Liberał/ })).toHaveAttribute(
+          "aria-pressed",
+          "true",
+        );
+
+        fireEvent.click(quick.getByRole("button", { name: /^Socjalista/ }));
+
+        expect(
+          within(queryBar() as HTMLElement).getByText("Socjalista"),
+        ).toBeVisible();
+
+        fireEvent.click(screen.getByRole("button", { name: "Wszystkie" }));
+
+        expect(queryBar()).not.toBeInTheDocument();
+        expect(getTab("Z orientacją")).toHaveAttribute("aria-selected", "true");
+      });
+
+      it("shows the questions only, with no choice of view, and no module, below 80%", () => {
+        renderComparison();
+
+        pick("Socjalista");
 
         expect(
           screen.getAllByRole("region").map((region) => region.ariaLabel),
@@ -478,10 +521,10 @@ describe("<ResultsComparison />", () => {
       it("shows the answers the orientation stands for beside the answer of the taker, when a question is opened", () => {
         renderComparison();
 
-        pick("Liberał");
+        pick("Socjalista");
         fireEvent.click(getQuestionRows()[0]);
 
-        expect(screen.getByRole("group", { name: "Liberał" })).toBeVisible();
+        expect(screen.getByRole("group", { name: "Socjalista" })).toBeVisible();
         expect(screen.getByRole("group", { name: "Ty" })).toBeVisible();
       });
     });

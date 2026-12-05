@@ -2,6 +2,7 @@ import type { MessageDescriptor } from "@lingui/core";
 import { msg } from "@lingui/core/macro";
 
 import { Agreement, AgreementLevel } from "@/types/comparison";
+import type { OrientationType } from "@/types/orientation";
 
 // How far apart two different answers to a question without a scale are (a
 // one-of-many question): as far as the two ends of the four-step scale of an
@@ -94,3 +95,23 @@ export const ORIENTATION_COVERAGE_THRESHOLD = 0.8;
 // How many orientations and how many questions each card of a comparison
 // picks.
 export const INSIGHT_COUNT = 3;
+
+// The name of a group of the orientation picker, by the type of its
+// orientations. The types are the app's; which of them a quiz has, and in
+// what order, is the quiz's.
+export const ORIENTATION_TYPE_LABELS: Record<
+  OrientationType,
+  MessageDescriptor
+> = {
+  ideology: msg`Ideologie`,
+  party: msg`Partie`,
+  identity: msg`Tożsamości`,
+  compass: msg`Kompas`,
+  person: msg`Osoby`,
+  other: msg`Inne`,
+};
+
+// How many orientations a group of the picker shows before "Pokaż wszystkie",
+// and how many closest others the quick switch of a comparison offers.
+export const ORIENTATION_GROUP_PREVIEW = 4;
+export const ORIENTATION_SWITCH_COUNT = 3;

@@ -97,9 +97,20 @@ export const groupComparison: ComparingState = toFriendsState(
   nameFriend,
 );
 
-// The taker compared with the first offered orientation of that quiz.
+// An orientation of that quiz with answers to 3 of its 5 questions: below
+// 80%, compared question by question only.
+export const partialOrientation = moduleOrientations.find(
+  ({ id }) => id === "socialist",
+) as Orientation;
+
+// One with answers to 4 of the 5: placed on the modules by its answers.
+export const coveredOrientation = moduleOrientations.find(
+  ({ id }) => id === "liberal",
+) as Orientation;
+
+// The taker compared with the partial orientation.
 export const orientationComparison: ComparingState = toComparingState(
-  { mode: ComparisonMode.Orientation, orientation: moduleOrientations[0] },
+  { mode: ComparisonMode.Orientation, orientation: partialOrientation },
   moduleTaker,
 );
 

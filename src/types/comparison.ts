@@ -1,4 +1,4 @@
-import type { Orientation } from "@/types/orientation";
+import type { Orientation, OrientationType } from "@/types/orientation";
 import type { QuizResult } from "@/types/results";
 import type { SurveyPossibleAnswer, SurveyQuestion } from "@/types/survey";
 
@@ -186,4 +186,18 @@ export interface InsightSide {
 export interface ComparisonInsights {
   agree: InsightSide;
   differ: InsightSide;
+}
+
+// An orientation the taker can pick, with what the comparison would give:
+// the agreement, and how much of the quiz it has answers to.
+export interface OrientationChoice {
+  orientation: Orientation;
+  score?: number; // 0-100. Absent = no question can be compared
+  coverage: OrientationCoverage;
+}
+
+// The choices of one orientation type, in the order of the quiz.
+export interface OrientationTypeGroup<Item> {
+  type: OrientationType;
+  items: Item[];
 }

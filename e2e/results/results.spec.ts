@@ -679,14 +679,18 @@ test.describe("Feature: Results", () => {
       expect(api.requests).toHaveLength(2);
     });
 
-    await test.step("And every question of the quiz under the bar, with no choice of view and no module", async () => {
+    await test.step("And, as it answers every question, the modules with the orientation on them, and the questions in their own view", async () => {
+      await expect(
+        page.getByRole("tablist", { name: "Widok porównania" }),
+      ).toBeVisible();
+      await expect(getModule(page, "Ideologie")).toBeVisible();
+      await page
+        .getByRole("tablist", { name: "Widok porównania" })
+        .getByRole("tab", { name: "Pytania", exact: true })
+        .click();
       await expect(getQuestionRows(page)).toHaveText(
         RESULT_QUESTIONS.map(({ text }) => new RegExp(`^${text}`)),
       );
-      await expect(
-        page.getByRole("tablist", { name: "Widok porównania" }),
-      ).toHaveCount(0);
-      await expect(getModule(page, "Ideologie")).toHaveCount(0);
     });
 
     await test.step("When they end the comparison", async () => {
@@ -717,6 +721,13 @@ test.describe("Feature: Results", () => {
         .click();
       await getModeTab(page, "Z orientacją").click();
       await getButton(page, "Pragmatyczny centrysta").click();
+      // An orientation that answers enough of the quiz opens on the results;
+      // the questions are the other view.
+      const views = page.getByRole("tablist", { name: "Widok porównania" });
+
+      if ((await views.count()) > 0) {
+        await views.getByRole("tab", { name: "Pytania", exact: true }).click();
+      }
       await expect(getQuestionRows(page)).toHaveCount(RESULT_QUESTIONS.length);
     });
 

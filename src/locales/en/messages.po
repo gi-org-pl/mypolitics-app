@@ -315,7 +315,7 @@ msgstr "No match"
 msgid "Brak odpowiedzi"
 msgstr "No answer"
 
-#: src/constants/comparison.ts:18
+#: src/constants/comparison.ts:19
 msgid "Brak porównania"
 msgstr "No comparison"
 
@@ -506,6 +506,10 @@ msgstr "and <0>{0}</0>"
 msgid "Identyfikator wyników znajomego"
 msgstr "A friend's result identifier"
 
+#: src/constants/comparison.ts:106
+msgid "Ideologie"
+msgstr "Ideologies"
+
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireCategorySelect/SurveyQuestionnaireCategorySelect.tsx:26
 msgid "Idziemy dalej"
 msgstr "Let's go"
@@ -526,6 +530,14 @@ msgstr "Information: {name}"
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts:12
 msgid "Inna"
 msgstr "Other"
+
+#: src/constants/comparison.ts:111
+msgid "Inne"
+msgstr "Other"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/OrientationSwitch/OrientationSwitch.tsx:26
+msgid "Inne orientacje"
+msgstr "Other orientations"
 
 #: src/constants/checkpoint.ts:221
 msgctxt "checkpoint-axis-closeness-double"
@@ -604,6 +616,10 @@ msgstr "Woman"
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts:24
 msgid "Kolorujemy wykresy"
 msgstr "Colouring the charts"
+
+#: src/constants/comparison.ts:109
+msgid "Kompas"
+msgstr "Compass"
 
 #: src/components/results/ModuleIllustration/NolanIllustration/NolanIllustration.tsx:32
 msgid "Kompas: kropka pokazuje Twoje miejsce na dwóch osiach, a ćwiartka, w której stoi, je nazywa."
@@ -811,7 +827,7 @@ msgstr "The name needs at least 2 characters."
 msgid "Nazwa: {name}"
 msgstr "Name: {name}"
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/OrientationList/OrientationList.tsx:38
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/OrientationList/OrientationList.tsx:47
 msgid "Nic nie pasuje do wyszukiwania."
 msgstr "Nothing matches the search."
 
@@ -889,7 +905,7 @@ msgctxt "checkpoint-stats-for"
 msgid "Niewielu Was"
 msgstr "There are few of you"
 
-#: src/constants/comparison.ts:17
+#: src/constants/comparison.ts:18
 msgid "Niezgodność"
 msgstr "Disagreement"
 
@@ -923,6 +939,12 @@ msgstr "Deliberating at the round table"
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonInsights/InsightCard/InsightQuestionRow/InsightQuestionRow.tsx:20
 msgid "Odpowiedzi"
 msgstr "Answers"
+
+#. placeholder {0}: coverage.answered
+#. placeholder {1}: coverage.total
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/OrientationList/OrientationListItem/OrientationListItem.tsx:50
+msgid "Odpowiedzi na {0} z {1} pytań"
+msgstr "Answers to {0} of {1} questions"
 
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryScore/SummaryScore.tsx:31
 msgid "Odpowiedzi na {answered} z {total} pytań"
@@ -968,6 +990,10 @@ msgstr "Sexual orientation"
 msgid "Orientacje"
 msgstr "Orientations"
 
+#: src/constants/comparison.ts:110
+msgid "Osoby"
+msgstr "People"
+
 #: src/components/shared/Header/Header.tsx:51
 msgid "Otwórz menu nawigacji"
 msgstr "Open navigation menu"
@@ -975,6 +1001,10 @@ msgstr "Open navigation menu"
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts:16
 msgid "Panowie, liczymy głosy"
 msgstr "Gentlemen, we are counting the votes"
+
+#: src/constants/comparison.ts:107
+msgid "Partie"
+msgstr "Parties"
 
 #: src/components/results/ModuleIllustration/DoubleAxisIllustration/DoubleAxisIllustration.tsx:31
 msgid "Pasek dzieli się między dwa bieguny osi: im bliżej Ci do jednego, tym większa jego część."
@@ -1053,6 +1083,11 @@ msgstr "Show axes"
 #: src/components/results/HorizontalBarChart/HorizontalBarChartFlatList/HorizontalBarChartFlatList.tsx:35
 msgid "Pokaż wszystkie"
 msgstr "Show all"
+
+#. placeholder {0}: entries.length
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/OrientationList/OrientationGroup/OrientationGroup.tsx:51
+msgid "Pokaż wszystkie ({0})"
+msgstr "Show all ({0})"
 
 #: src/components/account/SignInPanel/SignInPanel.tsx:118
 msgid "Polityka prywatności"
@@ -1339,7 +1374,7 @@ msgstr "The scales are tipping"
 msgid "Szukaj"
 msgstr "Search"
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/OrientationList/OrientationList.tsx:30
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/OrientationList/OrientationList.tsx:39
 msgid "Szukaj po nazwie"
 msgstr "Search by name"
 
@@ -1434,6 +1469,10 @@ msgstr "It shows more and more clearly"
 msgid "To znaczy?"
 msgstr "Meaning?"
 
+#: src/constants/comparison.ts:108
+msgid "Tożsamości"
+msgstr "Identities"
+
 #: src/constants/checkpoint.ts:419
 msgctxt "checkpoint-axis-puzzle-hit"
 msgid "Trafione!"
@@ -1450,7 +1489,7 @@ msgid "Trochę Cię nosi"
 msgstr "You do get around"
 
 #: src/components/results/ResultsHeader/ResultsHeaderTabs/ResultsHeaderTabs.tsx:28
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/ComparisonModeSelector.tsx:44
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/ComparisonModeSelector.tsx:45
 msgid "Tryb porównania"
 msgstr "Comparison mode"
 
@@ -1628,6 +1667,7 @@ msgid "Wróć do kategorii"
 msgstr "Back to categories"
 
 #: src/components/home/QuizSection/QuizSectionTabs/QuizSectionTabs.constants.ts:13
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/OrientationSwitch/OrientationSwitch.tsx:46
 msgid "Wszystkie"
 msgstr "All"
 
@@ -1809,7 +1849,7 @@ msgid "Zgoda"
 msgstr "Agreement"
 
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/ComparisonSummary.tsx:37
-#: src/constants/comparison.ts:16
+#: src/constants/comparison.ts:17
 msgid "Zgodność"
 msgstr "Agreement"
 
@@ -1831,11 +1871,11 @@ msgstr "Rename: {name}"
 msgid "Znajomi w porównaniu"
 msgstr "Friends in the comparison"
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/utils/useResultsComparison.ts:60
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/utils/useResultsComparison.ts:69
 msgid "Znajomy"
 msgstr "Friend"
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/utils/useResultsComparison.ts:60
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/utils/useResultsComparison.ts:69
 msgid "Znajomy {letter}"
 msgstr "Friend {letter}"
 

@@ -4,6 +4,7 @@ import type {
   ComparisonMode,
   DrawnPerson,
   FriendSide,
+  OrientationChoice,
   OtherSide,
   StoredComparison,
 } from "@/types/comparison";
@@ -126,6 +127,7 @@ export interface ComparisonActions {
   enterAnotherFriendId: (text: string) => void; // the field of the entry changed
   renameFriend: (resultId: string, name: string) => void; // an empty name gives back the default one
   removeFriend: (resultId: string) => void;
+  switchOrientation: (orientationId: string) => void; // the quick switch of a comparison with an orientation
 }
 
 export interface ResultsComparisonControls extends ComparisonActions {
@@ -133,6 +135,7 @@ export interface ResultsComparisonControls extends ComparisonActions {
   orientations: Orientation[]; // the offered orientations. None = the orientation mode is not offered
   people: DrawnPerson[]; // the others of a running comparison as they are drawn. None while none runs
   canAddFriend: boolean; // a running comparison with friends has room for one more
+  orientationChoices: OrientationChoice[]; // the offered orientations with what a comparison would give, in the order of the quiz
 }
 
 // The name a friend goes by until the taker gives one: by the letter of their

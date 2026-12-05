@@ -1,9 +1,11 @@
+import { ComparisonMode } from "@/types/comparison";
 import { useFocusOnChange } from "@/utils/dom/useFocusOnChange";
-
 import { ComparisonModeSelector } from "./ComparisonModeSelector/ComparisonModeSelector";
 import { ComparisonSummary } from "./ComparisonSummary/ComparisonSummary";
 import { ComparisonViews } from "./ComparisonViews/ComparisonViews";
 import { FriendEntry } from "./FriendEntry/FriendEntry";
+import { OrientationSwitch } from "./OrientationSwitch/OrientationSwitch";
+
 import {
   ComparisonStatus,
   type ResultsComparisonProps,
@@ -33,6 +35,7 @@ export const ResultsComparison = ({
     orientations,
     people,
     canAddFriend,
+    orientationChoices,
     chooseMode,
     enterFriendId,
     pickOrientation,
@@ -43,6 +46,7 @@ export const ResultsComparison = ({
     enterAnotherFriendId,
     renameFriend,
     removeFriend,
+    switchOrientation,
   } = useResultsComparison({ survey, result, resolved });
   const isComparing = state.status === ComparisonStatus.Comparing;
   const content = useFocusOnChange<HTMLDivElement>(isComparing);
@@ -70,6 +74,14 @@ export const ResultsComparison = ({
               onEnd={end}
             />
           </div>
+          {state.other.mode === ComparisonMode.Orientation && (
+            <OrientationSwitch
+              choices={orientationChoices}
+              currentId={state.other.orientation.id}
+              onSwitch={switchOrientation}
+              onShowAll={end}
+            />
+          )}
           {state.entry && (
             <FriendEntry
               ref={entryRef}
@@ -92,6 +104,7 @@ export const ResultsComparison = ({
           state={state}
           resultId={result.id}
           orientations={orientations}
+          choices={orientationChoices}
           orientationLabel={resolved.header?.compareLabel}
           onModeChange={chooseMode}
           onFriendIdChange={enterFriendId}
