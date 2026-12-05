@@ -2,6 +2,45 @@ import type { Orientation, OrientationType } from "@/types/orientation";
 import type { QuizResult } from "@/types/results";
 import type { SurveyPossibleAnswer, SurveyQuestion } from "@/types/survey";
 
+// A point on a drawing, in pixels from its top left corner.
+export interface PixelPoint {
+  x: number;
+  y: number;
+}
+
+// A rectangle on a drawing, in pixels from its top left corner.
+export interface PixelBox {
+  left: number;
+  top: number;
+  right: number;
+  bottom: number;
+}
+
+// How the markers of a comparison are spread along an axis: each one is a
+// circle of `size`, with at least `gap` between two of them, and its centre
+// stays between `min` and `max` (pixels along the track).
+export interface AxisMarkerOptions {
+  size: number;
+  gap: number;
+  min: number;
+  max: number;
+}
+
+// Markers of an axis drawn next to each other, `step` apart, because their
+// true positions are too close.
+export interface MarkerRun {
+  indexes: number[]; // the markers of the run, from left to right
+  values: number[]; // their true positions, in the same order
+  start: number; // where the first of them is drawn
+}
+
+// How the markers of a comparison are spread on a map (the compass): no two
+// centres closer than `minDistance`, every centre inside `bounds` when given.
+export interface MapMarkerOptions {
+  minDistance: number;
+  bounds?: PixelBox;
+}
+
 // What kind the other side of a comparison is. An enum, written as a constant
 // with a type of the same name - see ApiFailureKind in types/api.ts.
 export const ComparisonMode = {

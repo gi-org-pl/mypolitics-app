@@ -115,3 +115,12 @@ export const ORIENTATION_TYPE_LABELS: Record<
 // and how many closest others the quick switch of a comparison offers.
 export const ORIENTATION_GROUP_PREVIEW = 4;
 export const ORIENTATION_SWITCH_COUNT = 3;
+
+// The most times the markers of a map are pushed apart. Each pass moves every
+// pair that is too close; a few are enough for six markers, and the limit
+// keeps a map too small for all of them from being worked on for ever.
+export const MAP_MARKER_PASSES = 50;
+
+// How close two pixel positions may be and still count as touching: the
+// arithmetic of moving markers leaves rounding errors far below a pixel.
+export const PIXEL_EPSILON = 1e-6;
