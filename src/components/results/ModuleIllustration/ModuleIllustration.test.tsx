@@ -65,27 +65,30 @@ describe("<ModuleIllustration />", () => {
         <ModuleIllustration type="nolan_chart" />,
       );
 
-      expect(
-        screen.getByTestId("module-illustration").firstElementChild,
-      ).toHaveClass("mx-auto", "max-w-56");
+      expect(screen.getByTestId("module-illustration")).toHaveClass(
+        "mx-auto",
+        "max-w-56",
+      );
 
       unmount();
       renderWithI18n(<ModuleIllustration type="traits" />);
 
-      expect(
-        screen.getByTestId("module-illustration").firstElementChild,
-      ).not.toHaveClass("max-w-56");
+      expect(screen.getByTestId("module-illustration")).not.toHaveClass(
+        "max-w-56",
+      );
     });
   });
 
   describe("given any illustration", () => {
-    it("stands on a flat panel as wide as its parent", () => {
+    it("takes the width of its parent and draws no surface of its own", () => {
       renderWithI18n(<ModuleIllustration type="traits" />);
 
       expect(screen.getByTestId("module-illustration")).toHaveClass(
         "w-full",
-        "rounded-2xl",
-        "bg-gi-light-gray",
+        "min-w-0",
+      );
+      expect(screen.getByTestId("module-illustration").className).not.toMatch(
+        /bg-|p-4|rounded/,
       );
     });
   });

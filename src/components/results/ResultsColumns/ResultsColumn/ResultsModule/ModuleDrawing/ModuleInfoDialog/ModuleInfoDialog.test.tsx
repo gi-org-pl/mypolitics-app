@@ -104,6 +104,12 @@ describe("<ModuleInfoDialog />", () => {
       const illustration = screen.getByTestId("module-illustration");
 
       expect(screen.getByRole("dialog")).toContainElement(illustration);
+      expect(illustration.parentElement).toHaveClass(
+        "rounded-2xl",
+        "bg-gi-light-gray",
+        "p-4",
+        "empty:hidden",
+      );
       expect(
         within(illustration).getByRole("list", {
           name: "Ranking: paski od najbliższej do najdalszej orientacji.",

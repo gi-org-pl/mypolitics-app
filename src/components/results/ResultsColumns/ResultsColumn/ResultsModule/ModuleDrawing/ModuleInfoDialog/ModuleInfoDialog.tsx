@@ -56,7 +56,12 @@ export const ModuleInfoDialog = ({
         }
       >
         <div className="flex w-full min-w-0 flex-col gap-4">
-          {isOpen && <ModuleIllustration type={type} />}
+          <div
+            data-testid="module-info-illustration"
+            className="w-full min-w-0 rounded-2xl bg-gi-light-gray p-4 empty:hidden"
+          >
+            {isOpen && <ModuleIllustration type={type} />}
+          </div>
           <p
             id={descriptionId}
             className={`${INFO_DIALOG_TEXT_CLASS_NAME} whitespace-pre-line`}
