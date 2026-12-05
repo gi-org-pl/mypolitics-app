@@ -18,7 +18,7 @@ import { ORIENTATION_TYPE_LABELS } from "./OrientationDetailsDialog.constants";
 import type { OrientationDetailsDialogProps } from "./OrientationDetailsDialog.types";
 
 // The card of an orientation, in the dialog a module explains itself in: a
-// band in the colour of the orientation with its mark, its kind and its
+// tinted block in the colour of the orientation with its mark, its kind and its
 // name, then its slogan, its description and its web page. The texts are
 // written by a quiz author, so they are drawn as text and never as markup;
 // the line breaks of the description are kept. The dialog is named by the
@@ -47,7 +47,7 @@ export const OrientationDetailsDialog = ({
         title={
           <span
             data-testid="orientation-details-band"
-            className={`-mx-[23px] -mt-[23px] mb-1 flex items-center gap-3 rounded-t-4xl px-[23px] py-4 ${color ? "bg-(--orientation-color)/10" : "bg-gi-ash"} ${INFO_DIALOG_TITLE_CLASS_NAME}`}
+            className={`flex items-center gap-3 rounded-2xl p-3 ${color ? "bg-(--orientation-color)/10" : "bg-gi-ash"} ${INFO_DIALOG_TITLE_CLASS_NAME}`}
             style={
               color
                 ? ({ "--orientation-color": color } as CSSProperties)
