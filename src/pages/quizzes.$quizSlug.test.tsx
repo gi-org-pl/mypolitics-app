@@ -16,6 +16,7 @@ import {
 import { FRIEND_IDS } from "@/utils/comparison/people/people.fixtures";
 import { getSurveySessionStore } from "@/utils/survey/session/getSurveySessionStore";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
+import { createResultModule } from "@/utils/vitest/results/createResultModule";
 import { createResultLoad } from "@/utils/vitest/survey/createResultLoad";
 import { createStartedSession } from "@/utils/vitest/survey/createStartedSession";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
@@ -33,6 +34,13 @@ const RESULT_PAGE = "Strona wyniku";
 const LOADER_STAY_MS = 5 * 1200;
 
 const getLatestSurveyMock = vi.mocked(getLatestSurvey);
+
+// A quiz that is migrated: it has a result module.
+const createMigratedSurvey = () =>
+  createSurvey({
+    id: crypto.randomUUID(),
+    resultModules: [createResultModule("header", "header")],
+  });
 
 // A reading that the test ends by hand.
 const holdReading = () => {
@@ -144,7 +152,7 @@ describe("<QuizPage />", () => {
 
       await finish({
         status: SurveyLoadStatus.Ready,
-        survey: createSurvey({ id: crypto.randomUUID() }),
+        survey: createMigratedSurvey(),
       });
 
       expect(screen.getByRole("group", { name: PROMPT })).toBeInTheDocument();
@@ -153,7 +161,7 @@ describe("<QuizPage />", () => {
     it("shows the screen when the quiz is ready", async () => {
       getLatestSurveyMock.mockResolvedValue({
         status: SurveyLoadStatus.Ready,
-        survey: createSurvey({ id: crypto.randomUUID() }),
+        survey: createMigratedSurvey(),
       });
 
       renderPage("/quizzes/mypolitics");
@@ -179,6 +187,25 @@ describe("<QuizPage />", () => {
       ).toBeInTheDocument();
       expect(screen.queryByRole("status")).not.toBeInTheDocument();
     });
+
+    it("shows the not-found page when the quiz is read but has no result modules: it is not migrated", async () => {
+      getLatestSurveyMock.mockResolvedValue({
+        status: SurveyLoadStatus.Ready,
+        survey: createSurvey({ id: crypto.randomUUID(), resultModules: [] }),
+      });
+
+      renderPage("/quizzes/mypolitics");
+
+      expect(
+        await screen.findByRole("heading", {
+          level: 1,
+          name: NOT_FOUND_HEADING,
+        }),
+      ).toBeInTheDocument();
+      expect(
+        screen.queryByRole("group", { name: PROMPT }),
+      ).not.toBeInTheDocument();
+    });
   });
 
   describe("when the result of the taker is calculated", () => {
@@ -189,7 +216,7 @@ describe("<QuizPage />", () => {
         createResultLoad({ isCalculated: true }),
       );
 
-      const survey = createSurvey({ id: crypto.randomUUID() });
+      const survey = createMigratedSurvey();
       const store = getSurveySessionStore(survey);
 
       store.setState(
@@ -233,7 +260,7 @@ describe("<QuizPage />", () => {
         createResultLoad({ isCalculated: true }),
       );
 
-      const survey = createSurvey({ id: crypto.randomUUID() });
+      const survey = createMigratedSurvey();
       const store = getSurveySessionStore(survey);
 
       store.setState(
@@ -276,7 +303,7 @@ describe("<QuizPage />", () => {
         createResultLoad({ isCalculated: true }),
       );
 
-      const survey = createSurvey({ id: crypto.randomUUID() });
+      const survey = createMigratedSurvey();
       const store = getSurveySessionStore(survey);
 
       store.setState(

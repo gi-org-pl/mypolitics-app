@@ -1,6 +1,6 @@
 import { useId, useRef, useState } from "react";
 
-import { useDialogFocus } from "./useDialogFocus";
+import { useDialogFocus } from "@/utils/dom/useDialogFocus";
 
 // The dialog's identifiers, its focus, and closing it - which is refused
 // while the account is being saved, so the save cannot be left half-done.

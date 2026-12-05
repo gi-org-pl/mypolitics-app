@@ -1,11 +1,12 @@
 import { QUIZ_PROJECT_IDS } from "@/constants/survey";
 
-// The slug a quiz is taken at, by the project it belongs to: the way back
-// from a result to its quiz. Nothing for a project the app has no address
-// for.
-export const getQuizSlug = (projectId?: string): string | undefined =>
-  projectId === undefined
-    ? undefined
-    : Object.entries(QUIZ_PROJECT_IDS).find(
-        ([, knownId]) => knownId.toLowerCase() === projectId.toLowerCase(),
-      )?.[0];
+// The slug of the quiz a project is, by the map of slugs: the one entry whose
+// project it is. The API compares identifiers in lower case, and so does
+// this.
+export const getQuizSlug = (projectId?: string): string | undefined => {
+  const wantedId = projectId?.toLowerCase();
+
+  return Object.entries(QUIZ_PROJECT_IDS).find(
+    ([, knownId]) => knownId.toLowerCase() === wantedId,
+  )?.[0];
+};

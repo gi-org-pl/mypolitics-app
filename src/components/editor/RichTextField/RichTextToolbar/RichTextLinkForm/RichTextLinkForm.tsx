@@ -1,5 +1,8 @@
 import { Button, Input } from "@gi-org-pl/athena";
 import { useLingui } from "@lingui/react/macro";
+
+import { FADE_IN_CLASS_NAME } from "@/constants/motion";
+
 import type { RichTextLinkFormProps } from "./RichTextLinkForm.types";
 import { useLinkForm } from "./utils/useLinkForm";
 
@@ -17,7 +20,7 @@ export const RichTextLinkForm = ({
   return (
     <form
       aria-label={t`Link`}
-      className="flex flex-wrap items-start gap-2 border-b border-gi-ash px-3 py-2"
+      className={`flex flex-wrap items-start gap-2 border-b border-gi-ash px-3 py-2 ${FADE_IN_CLASS_NAME}`}
       onKeyDown={(event) => {
         if (event.key === "Escape") onCancel();
       }}

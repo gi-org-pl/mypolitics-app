@@ -57,6 +57,9 @@ jobs:
           VITE_API_URL: ${{ vars.DEV_API_URL }}
           VITE_RESULTS_EMAIL_URL: ${{ vars.DEV_RESULTS_EMAIL_URL }}
           VITE_ANSWER_COUNTS_URL: ${{ vars.DEV_ANSWER_COUNTS_URL }}
+          # The quizzes of the old site that are not in the API yet are
+          # answered by a mock in the browser; never in a production build.
+          VITE_QUIZ_MOCKS: "true"
 
       # Storybook goes into the same artifact, at /storybook/, so the editor
       # components can be clicked through before their screens are routed. Its

@@ -65,17 +65,16 @@ export const questionResponseSchema = z.object({
 // never costs the quiz its others.
 export const surveyResponseSchema = z.object({
   title: text,
-  projectId: text,
   type: text,
   averageFinishTime: z.number().min(0).optional().catch(undefined),
   algorithm: text,
+  projectId: text,
   defaultLanguage: text,
   supportedLanguages: list,
   orientations: z.unknown(),
   categories: list,
   axis: list,
   questions: z.array(z.unknown()),
-  resultModules: z.unknown(),
 });
 
 export type CategoryResponse = z.infer<typeof categoryResponseSchema>;

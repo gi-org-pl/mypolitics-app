@@ -9,7 +9,9 @@ const meta: Meta<typeof Error404> = {
   decorators: [
     (Story) => (
       <MemoryRouter>
-        <Story />
+        <div className="flex min-h-dvh flex-col">
+          <Story />
+        </div>
       </MemoryRouter>
     ),
   ],

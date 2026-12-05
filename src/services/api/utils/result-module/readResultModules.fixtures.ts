@@ -22,7 +22,7 @@ export const resultModulesResponse: unknown = [
     column: "start",
     orientationIds: ["socialist", "liberal", "conservative"],
     axisIds: [],
-    values: [
+    copies: [
       { key: "description", value: "Tożsamość, do której jest ci najbliżej." },
       { key: "label.link", value: "Zobacz stronę" },
     ],
@@ -34,7 +34,7 @@ export const resultModulesResponse: unknown = [
     column: "start",
     orientationIds: ["green"],
     axisIds: [],
-    values: [{ key: "marker", value: 60 }],
+    config: [{ key: "marker", value: 60 }],
   },
   {
     id: "module-double-axis",
@@ -43,9 +43,9 @@ export const resultModulesResponse: unknown = [
     column: "end",
     orientationIds: [],
     axisIds: ["economy"],
-    values: [
+    config: [{ key: "marker", value: "none" }],
+    copies: [
       { key: "description", value: "Jak blisko ci do każdej ze stron osi." },
-      { key: "marker", value: "none" },
     ],
   },
   {
@@ -55,10 +55,8 @@ export const resultModulesResponse: unknown = [
     column: "start",
     orientationIds: [],
     axisIds: ["economy", "society"],
-    values: [
-      { key: "title", value: "Ideologie" },
-      { key: "groupBy", value: "category" },
-    ],
+    config: [{ key: "groupBy", value: "category" }],
+    copies: [{ key: "title", value: "Ideologie" }],
   },
   {
     id: "module-horizontal-bar",
@@ -67,11 +65,13 @@ export const resultModulesResponse: unknown = [
     column: "end",
     orientationIds: ["party-left", "party-right"],
     axisIds: [],
-    values: [
-      { key: "title", value: "Partie" },
-      { key: "description", value: "Partie powiązane z twoją tożsamością." },
+    config: [
       { key: "selection", value: "linked_to_leader" },
       { key: "visibleRows", value: 5 },
+    ],
+    copies: [
+      { key: "title", value: "Partie" },
+      { key: "description", value: "Partie powiązane z twoją tożsamością." },
     ],
   },
   {
@@ -81,17 +81,19 @@ export const resultModulesResponse: unknown = [
     column: "start",
     orientationIds: [],
     axisIds: ["compass-x", "compass-y"],
-    values: [
+    config: [
+      { key: "color.topLeft", value: "#ef4444" },
+      { key: "color.topRight", value: "oklch(74.6% 0.16 232.661)" },
+      { key: "color.bottomLeft", value: "rgb(16 185 129)" },
+      { key: "color.bottomRight", value: "#7c3aed" },
+    ],
+    copies: [
       { key: "label.centre", value: "Centrum" },
       { key: "label.horizontalStartModerate", value: "Umiarkowany socjalizm" },
       { key: "label.horizontalEndExtreme", value: "Wolny rynek" },
       { key: "label.verticalEndModerate", value: "Umiarkowany konserwatyzm" },
       { key: "label.topLeftExtreme", value: "Autorytarna lewica" },
       { key: "label.topLeftExtremeShort", value: "Aut. lewica" },
-      { key: "color.topLeft", value: "#ef4444" },
-      { key: "color.topRight", value: "oklch(74.6% 0.16 232.661)" },
-      { key: "color.bottomLeft", value: "rgb(16 185 129)" },
-      { key: "color.bottomRight", value: "#7c3aed" },
     ],
   },
   {
@@ -101,7 +103,7 @@ export const resultModulesResponse: unknown = [
     column: "end",
     orientationIds: ["socialist", "liberal", "conservative"],
     axisIds: [],
-    values: [{ key: "title", value: "Tożsamość" }],
+    copies: [{ key: "title", value: "Tożsamość" }],
   },
   {
     id: "module-traits",
@@ -110,6 +112,6 @@ export const resultModulesResponse: unknown = [
     column: "start",
     orientationIds: ["green", "hidden"],
     axisIds: [],
-    values: [{ key: "title", value: "Cechy" }],
+    copies: [{ key: "title", value: "Cechy" }],
   },
 ];

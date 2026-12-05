@@ -46,3 +46,9 @@ jobs:
     uses: gi-org-pl/frontend-workflows/.github/workflows/frontend-pre-check.yml@08a4fc357e1bd27fd889fad434e26ebc3806b142 # v2.1.0
     secrets:
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+    with:
+      # Stacked pull requests merged child-first start many runs in a short time
+      # (each merge into a parent, base change and description edit counts), and
+      # the default of 8 left them unchecked for an hour. Each run is a paid model
+      # call, so the limit stays finite.
+      max_runs_per_hour: 20
