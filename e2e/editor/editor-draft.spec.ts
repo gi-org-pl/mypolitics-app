@@ -140,5 +140,13 @@ test.describe("Feature: A draft in the editor", () => {
         () => document.documentElement.scrollWidth <= window.innerWidth,
       ),
     ).toBe(true);
+
+    // And at the very end of the page the footer is not under the bar
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    const footer = await page.locator("footer").last().boundingBox();
+    const bar = await send.boundingBox();
+    expect(
+      Math.round((footer?.y ?? 0) + (footer?.height ?? 0)),
+    ).toBeLessThanOrEqual(Math.round(bar?.y ?? 0));
   });
 });
