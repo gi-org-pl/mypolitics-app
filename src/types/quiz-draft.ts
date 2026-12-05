@@ -103,3 +103,33 @@ export type QuizDraftReadError = "not-a-draft" | "duplicate-id" | "version";
 export type QuizDraftReadResult =
   | { ok: true; draft: QuizDraft; notices: QuizDraftNotice[] }
   | { ok: false; error: QuizDraftReadError; version?: number };
+
+export type QuizDraftIssueCode =
+  | "quiz.title"
+  | "orientations.none"
+  | "questions.few"
+  | "question.text"
+  | "question.answers"
+  | "answer.text"
+  | "question.unmatched"
+  | "axis.side"
+  | "modules.none"
+  | "header.orientations"
+  | "module.references"
+  | "limit.questions"
+  | "limit.answers"
+  | "limit.orientations"
+  | "limit.axes"
+  | "limit.categories"
+  | "limit.modules";
+
+export type QuizDraftTab = "basics" | "questions" | "results";
+
+// One thing "Do uzupełnienia" lists: what, on which tab, and on which entity,
+// so that a click can open the tab and focus the field.
+export interface QuizDraftIssue {
+  code: QuizDraftIssueCode;
+  tab: QuizDraftTab;
+  entityId?: string;
+  blocking: boolean; // false for a soft limit: it warns, it does not stop sending
+}
