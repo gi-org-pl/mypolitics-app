@@ -18,6 +18,7 @@ const renderSection = () =>
         examples={examples}
         slug="mypolitics"
         colors={COLORS}
+        start={{ type: "survey", slug: "mypolitics" }}
       />
     </MemoryRouter>,
   );

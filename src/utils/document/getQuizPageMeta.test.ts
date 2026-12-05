@@ -83,4 +83,21 @@ describe("getQuizPageMeta()", () => {
       expect(meta.some((descriptor) => "rel" in descriptor)).toBe(false);
     });
   });
+
+  describe("given a quiz of the home page the app knows no project of", () => {
+    it("names and describes it as the home page does, with its canonical address", () => {
+      const meta = getQuizPageMeta("Filozoficzny", MATCHES);
+
+      expect(meta).toContainEqual({ title: `Filozoficzny | ${SITE_NAME}` });
+      expect(meta).toContainEqual({
+        name: "description",
+        content: expect.stringMatching(/^Stoik, hedonista czy pragmatyk\? /),
+      });
+      expect(meta).toContainEqual({
+        tagName: "link",
+        rel: "canonical",
+        href: `${SITE_URL}/quizzes/filozoficzny`,
+      });
+    });
+  });
 });

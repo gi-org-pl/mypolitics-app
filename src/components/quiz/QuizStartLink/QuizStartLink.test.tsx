@@ -10,7 +10,10 @@ import type { QuizStartLinkProps } from "./QuizStartLink.types";
 const renderLink = (props: Partial<QuizStartLinkProps> = {}) =>
   renderWithI18n(
     <MemoryRouter>
-      <QuizStartLink slug="mypolitics" {...props} />
+      <QuizStartLink
+        start={{ type: "survey", slug: "mypolitics" }}
+        {...props}
+      />
     </MemoryRouter>,
   );
 
@@ -46,6 +49,23 @@ describe("<QuizStartLink />", () => {
 
       expect(getLink()).toHaveClass("h-12", "w-full");
       expect(getLink()).not.toHaveAttribute("data-quiz-start");
+    });
+  });
+
+  describe("given a quiz taken in the legacy app", () => {
+    it("is a link to its page there", () => {
+      renderLink({
+        start: {
+          type: "legacy",
+          url: "https://mypolitics.pl/quizzes/wyborczy2023",
+        },
+      });
+
+      expect(getLink()).toHaveAttribute(
+        "href",
+        "https://mypolitics.pl/quizzes/wyborczy2023",
+      );
+      expect(getLink()).toHaveAttribute("data-quiz-start");
     });
   });
 });

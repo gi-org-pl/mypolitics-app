@@ -11,7 +11,7 @@ import { useStickyRoom } from "./utils/useStickyRoom";
 // another start link of the page is on screen - under the example result or
 // in the closing band - and cannot be reached while away. The page keeps
 // room for it at the bottom. From the tablet up there is no bar.
-export const QuizStickyStart = ({ slug }: QuizStickyStartProps) => {
+export const QuizStickyStart = ({ start }: QuizStickyStartProps) => {
   const isAway = useStartLinksInView(QUIZ_START_WATCHED_ATTRIBUTE);
 
   useStickyRoom(STICKY_ROOM_CLASS_NAME);
@@ -22,7 +22,7 @@ export const QuizStickyStart = ({ slug }: QuizStickyStartProps) => {
       data-away={isAway}
       className={`fixed inset-x-0 bottom-0 z-40 border-t border-gi-dark-ash bg-white/95 p-3 transition-transform duration-300 ease-in-out motion-reduce:transition-none md:hidden ${isAway ? "translate-y-full" : ""}`}
     >
-      <QuizStartLink slug={slug} appearance="bar" isWatched={false} />
+      <QuizStartLink start={start} appearance="bar" isWatched={false} />
     </div>
   );
 };

@@ -20,7 +20,11 @@ const meta = {
     layout: "fullscreen",
     viewport: { options: INITIAL_VIEWPORTS },
   },
-  args: { slug: "mypolitics", colors: ["#945BA4", "#4EB96F", "#0092B8"] },
+  args: {
+    slug: "mypolitics",
+    colors: ["#945BA4", "#4EB96F", "#0092B8"],
+    start: { type: "survey", slug: "mypolitics" },
+  },
 } satisfies Meta<typeof QuizClosingBand>;
 
 export default meta;

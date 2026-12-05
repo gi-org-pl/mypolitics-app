@@ -5,7 +5,7 @@ import { useNavigate } from "react-router";
 import { HomeQuizCard } from "@/components/home/HomeQuizCard/HomeQuizCard";
 import { PATHS } from "@/constants/paths";
 import { QUIZ_LANDING_CONTAINER_CLASS_NAME } from "@/constants/quiz-landing";
-import { isQuizListed } from "@/utils/survey/isQuizListed";
+import { hasQuizLanding } from "@/utils/survey/hasQuizLanding";
 
 import { QuizBackground } from "../QuizBackground/QuizBackground";
 import { SIMILAR_QUIZ_CANDIDATES } from "./QuizSimilarQuizzes.constants";
@@ -27,7 +27,7 @@ export const QuizSimilarQuizzes = ({
   const quizzes = getSimilarQuizzes(
     SIMILAR_QUIZ_CANDIDATES,
     slug,
-    isQuizListed,
+    hasQuizLanding,
   );
 
   if (quizzes.length === 0) return null;

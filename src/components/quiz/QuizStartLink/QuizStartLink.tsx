@@ -9,25 +9,33 @@ import { START_LINK_CLASS_NAMES } from "./QuizStartLink.constants";
 import type { QuizStartLinkProps } from "./QuizStartLink.types";
 
 // The primary action of the landing page of a quiz: a pill that opens the
-// questionnaire. It is a real link, so the address is in the HTML. Every one
-// but the sticky bar's own is marked, so the bar gives way while one is on
-// screen.
+// questionnaire of a migrated quiz in this app, or the quiz in the legacy
+// app. It is a real link, so the address is in the HTML. Every one but the
+// sticky bar's own is marked, so the bar gives way while one is on screen.
 export const QuizStartLink = ({
-  slug,
+  start,
   appearance = "primary",
   isWatched = true,
-}: QuizStartLinkProps) => (
-  <Button
-    asChild
-    type={appearance === "light" ? "outlined" : "primary"}
-    variant="primary"
-    className={START_LINK_CLASS_NAMES[appearance]}
-  >
-    <Link
-      to={PATHS.survey(slug)}
-      {...(isWatched && { [QUIZ_START_WATCHED_ATTRIBUTE]: "" })}
+}: QuizStartLinkProps) => {
+  const watched = isWatched ? { [QUIZ_START_WATCHED_ATTRIBUTE]: "" } : {};
+  const label = <Trans>Rozwiąż quiz</Trans>;
+
+  return (
+    <Button
+      asChild
+      type={appearance === "light" ? "outlined" : "primary"}
+      variant="primary"
+      className={START_LINK_CLASS_NAMES[appearance]}
     >
-      <Trans>Rozwiąż quiz</Trans>
-    </Link>
-  </Button>
-);
+      {start.type === "survey" ? (
+        <Link to={PATHS.survey(start.slug)} {...watched}>
+          {label}
+        </Link>
+      ) : (
+        <a href={start.url} {...watched}>
+          {label}
+        </a>
+      )}
+    </Button>
+  );
+};

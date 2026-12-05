@@ -12,7 +12,7 @@ vi.mock("./utils/useStartLinksInView");
 const renderBar = () =>
   renderWithI18n(
     <MemoryRouter>
-      <QuizStickyStart slug="mypolitics" />
+      <QuizStickyStart start={{ type: "survey", slug: "mypolitics" }} />
     </MemoryRouter>,
   );
 

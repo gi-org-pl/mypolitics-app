@@ -6,8 +6,8 @@ import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { QuizSimilarQuizzes } from "./QuizSimilarQuizzes";
 
-vi.mock("@/utils/survey/isQuizListed", () => ({
-  isQuizListed: (slug: string) =>
+vi.mock("@/utils/survey/hasQuizLanding", () => ({
+  hasQuizLanding: (slug: string) =>
     [
       "mypolitics",
       "filozoficzny",
