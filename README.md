@@ -229,6 +229,32 @@ yarn i18n:compile     # Compile .po catalogs into TypeScript message files
 
 The project is configured in `lingui.config.js`.
 
+## Legal documents
+
+The terms of service (`/terms`), the privacy policy (`/privacy`) and the page on how data is processed (`/gdpr`) are Markdown files in `src/assets/legal/`, one per document and language: `terms.pl.md`, `privacy.pl.md`, `gdpr.pl.md` (an English text would be `terms.en.md`). The app turns them into HTML when it is built (`src/utils/legal/legalDocumentPlugin.ts`, with [marked](https://marked.js.org/)), so the browser gets the finished text and no Markdown parser.
+
+Each file starts with a front matter block of `key: value` lines:
+
+```md
+---
+title: Regulamin serwisu
+version: "1.1"
+lastUpdated: 2026-12-01
+effectiveFrom: 2026-12-15
+history: 1.1 | 2026-12-01 | What changed in this version
+history: 1.0 | 2023-09-17 | What the previous version was
+---
+
+## I. First section
+```
+
+- `version` is the version in force; it has to be one of the `history` lines.
+- `lastUpdated` is the date the text last changed, `effectiveFrom` the date the version takes effect. Set `effectiveFrom` when the version is published; until then the page leaves it out.
+- `history` is one line per version, newest first: `version | date | what changed`. The earlier texts are the history of the file in Git.
+- The body starts at `##`: the title of the page is the only first-level heading. Every heading gets an anchor made from its text (`## Używane pliki cookies` becomes `#uzywane-pliki-cookies`), and the table of contents is built from the headings. Renaming a heading changes its anchor, so check the links to it.
+
+A file that breaks these rules stops the build. `yarn test` also checks each document.
+
 ## Working with Athena
 
 `@gi-org-pl/athena` exports all ours reusable components. If you need new reusable component, please update athena package instead of creating a new component in the project. Create new components in the project only if they will be used only in this specific project.

@@ -162,6 +162,10 @@ msgstr "<0>{displayName} </0><1><2>—</2> {displayLeadName}</1>"
 msgid "<0>Ateny, Sparta czy Kartagina?</0> Zobacz, w którym starożytnym państwie Twoje poglądy miałyby najwięcej zwolenników."
 msgstr "<0>Ateny, Sparta czy Kartagina?</0> Zobacz, w którym starożytnym państwie Twoje poglądy miałyby najwięcej zwolenników."
 
+#: src/components/legal/LegalDocument/LegalDocumentContact/LegalDocumentContact.tsx:12
+msgid "<0>Masz pytania?</0> Zapraszamy do kontaktu!"
+msgstr "<0>Masz pytania?</0> Zapraszamy do kontaktu!"
+
 #: src/constants/home.ts:229
 msgid "<0>Najbardziej zaawansowany test poglądów politycznych.</0> Poznaj swoją tożsamość, najbliższą ideologię, partię i porównaj ze znajomymi!"
 msgstr "<0>Najbardziej zaawansowany test poglądów politycznych.</0> Poznaj swoją tożsamość, najbliższą ideologię, partię i porównaj ze znajomymi!"
@@ -455,6 +459,10 @@ msgstr "Gotowe"
 msgid "Grupa osi: główna oś, a po otwarciu węższe osie tej samej grupy."
 msgstr "Grupa osi: główna oś, a po otwarciu węższe osie tej samej grupy."
 
+#: src/components/legal/LegalDocument/LegalDocumentHistory/LegalDocumentHistory.tsx:21
+msgid "Historia wersji"
+msgstr "Historia wersji"
+
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/FriendForm/FriendForm.tsx:56
 msgid "Identyfikator wyników znajomego"
 msgstr "Identyfikator wyników znajomego"
@@ -480,6 +488,10 @@ msgstr "Informacje: {name}"
 msgid "Inna"
 msgstr "Inna"
 
+#: src/components/legal/LegalDocument/LegalDocumentRelated/LegalDocumentRelated.tsx:17
+msgid "Inne dokumenty"
+msgstr "Inne dokumenty"
+
 #: src/constants/checkpoint.ts:221
 msgctxt "checkpoint-axis-closeness-double"
 msgid "Jak dotąd strona „{leading}” wyprzedza u Ciebie stronę „{other}”."
@@ -499,6 +511,10 @@ msgstr "Jak myślisz?"
 msgctxt "checkpoint-position-puzzle-ask"
 msgid "Jak myślisz?"
 msgstr "Jak myślisz?"
+
+#: src/components/legal/LegalDocument/LegalDocumentRelated/LegalDocumentRelated.constants.ts:11
+msgid "Jak przetwarzamy dane?"
+msgstr "Jak przetwarzamy dane?"
 
 #: src/constants/home.ts:290
 msgid "Jaka filozofia Cię reprezentuje?"
@@ -857,6 +873,10 @@ msgstr "Nowość w kolekcji"
 msgid "O nas"
 msgstr "O nas"
 
+#: src/components/legal/LegalDocument/LegalDocumentHeader/LegalDocumentHeader.tsx:37
+msgid "Obowiązuje od"
+msgstr "Obowiązuje od"
+
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts:28
 msgid "Obradujemy przy okrągłym stole"
 msgstr "Obradujemy przy okrągłym stole"
@@ -896,6 +916,10 @@ msgstr "Okno {inflectedName} zostało zamknięte przed końcem logowania. Sprób
 #: src/constants/home.ts:305
 msgid "Orientacja seksualna"
 msgstr "Orientacja seksualna"
+
+#: src/components/legal/LegalDocument/LegalDocumentHeader/LegalDocumentHeader.tsx:47
+msgid "Ostatnia zmiana treści"
+msgstr "Ostatnia zmiana treści"
 
 #: src/components/shared/Header/Header.tsx:51
 msgid "Otwórz menu nawigacji"
@@ -984,6 +1008,7 @@ msgid "Pokaż wszystkie"
 msgstr "Pokaż wszystkie"
 
 #: src/components/account/SignInPanel/SignInPanel.tsx:118
+#: src/components/legal/LegalDocument/LegalDocumentRelated/LegalDocumentRelated.constants.ts:10
 msgid "Polityka prywatności"
 msgstr "Polityka prywatności"
 
@@ -1120,6 +1145,10 @@ msgstr "Ranking: paski od najbliższej do najdalszej orientacji."
 msgid "Regulamin"
 msgstr "Regulamin"
 
+#: src/components/legal/LegalDocument/LegalDocumentRelated/LegalDocumentRelated.constants.ts:9
+msgid "Regulamin serwisu"
+msgstr "Regulamin serwisu"
+
 #: src/components/results/DoubleAxisChart/utils/useDoubleAxisTitle.ts:41
 msgid "Remis"
 msgstr "Remis"
@@ -1195,6 +1224,12 @@ msgstr "Słuchamy wywiadów w telewizji"
 #: src/components/shared/Header/HeaderNav/HeaderNav.constants.ts:22
 msgid "Sondaże"
 msgstr "Sondaże"
+
+#: src/components/legal/LegalDocument/LegalDocumentToc/LegalDocumentToc.tsx:24
+#: src/components/legal/LegalDocument/LegalDocumentToc/LegalDocumentToc.tsx:34
+#: src/components/legal/LegalDocument/LegalDocumentToc/LegalDocumentToc.tsx:46
+msgid "Spis treści"
+msgstr "Spis treści"
 
 #: src/components/home/QuizSection/QuizSectionTabs/QuizSectionTabs.constants.ts:15
 msgid "Społecznościowe"
@@ -1467,6 +1502,14 @@ msgstr "Wczytujemy wynik…"
 msgid "Wczytywanie quizu"
 msgstr "Wczytywanie quizu"
 
+#: src/components/legal/LegalDocument/LegalDocumentHeader/LegalDocumentHeader.tsx:29
+msgid "Wersja"
+msgstr "Wersja"
+
+#: src/components/legal/LegalDocument/LegalDocumentHistory/LegalDocumentHistoryEntry/LegalDocumentHistoryEntry.tsx:18
+msgid "Wersja {version} z {day}"
+msgstr "Wersja {version} z {day}"
+
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonViews.tsx:39
 msgid "Widok porównania"
 msgstr "Widok porównania"
@@ -1681,6 +1724,10 @@ msgstr "Znajomy"
 msgctxt "checkpoint-axis-puzzle-hit"
 msgid "Znasz siebie"
 msgstr "Znasz siebie"
+
+#: src/components/legal/LegalDocument/LegalDocumentRelated/LegalDocumentRelated.tsx:21
+msgid "Zobacz też:"
+msgstr "Zobacz też:"
 
 #: src/components/home/QuizSection/QuizSectionActions/QuizSectionActions.tsx:24
 msgid "Zobacz więcej"

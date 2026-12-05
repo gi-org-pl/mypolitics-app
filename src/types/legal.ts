@@ -1,0 +1,32 @@
+// The legal documents of the app. Each one is a Markdown file per language in
+// `src/assets/legal/` (`terms.pl.md`), turned into this shape when the app is
+// built, so the browser gets finished HTML and no Markdown parser.
+export type LegalDocumentKind = "terms" | "privacy" | "gdpr";
+
+// A heading of the document body: its anchor, its text without markup and
+// its level (2 for the sections, 3 for their parts).
+export interface LegalHeading {
+  id: string;
+  text: string;
+  level: number;
+}
+
+// One published version: its number, the date it took effect and what
+// changed, in the language of the document.
+export interface LegalHistoryEntry {
+  version: string;
+  date: string;
+  note: string;
+}
+
+export interface LegalDocumentData {
+  title: string;
+  version: string;
+  // ISO dates (YYYY-MM-DD). The date a version takes effect is set when it is
+  // published, so a version that is not published yet has none.
+  lastUpdated: string;
+  effectiveFrom?: string;
+  history: LegalHistoryEntry[];
+  html: string;
+  headings: LegalHeading[];
+}
