@@ -5,12 +5,14 @@ import { toNolanAxis } from "./toNolanAxis";
 import { toNolanQuadrant } from "./toNolanQuadrant";
 
 // The two axes with their names, and the labels and colours of the record by
-// slot: into the names of the poles, the four corners and the middle.
+// slot: into the names of the poles, the four corners and the middle. How the
+// answers built the position goes along when the module has it.
 export const toNolanChartProps = ({
   horizontal,
   vertical,
   labels,
   colors,
+  contributions,
 }: ResolvedModuleOf<"nolan_chart">): NolanChartProps => ({
   horizontal: toNolanAxis(horizontal, "horizontal", labels),
   vertical: toNolanAxis(vertical, "vertical", labels),
@@ -21,4 +23,5 @@ export const toNolanChartProps = ({
     bottomRight: toNolanQuadrant("bottomRight", labels, colors),
   },
   centreName: labels.centre,
+  ...(contributions ? { contributions } : {}),
 });
