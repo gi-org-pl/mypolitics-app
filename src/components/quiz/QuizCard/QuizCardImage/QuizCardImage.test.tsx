@@ -1,3 +1,6 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
+
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
@@ -111,6 +114,23 @@ describe("<QuizCardImage />", () => {
         "src",
         IMAGE_URL,
       );
+    });
+  });
+
+  describe("the wide screen of its empty source", () => {
+    // The source is a media query, the hiding is Tailwind's `md:hidden`: the
+    // two have to start at the same width, or a wide screen downloads the
+    // hidden picture, or a narrow one loses it.
+    it("starts where Tailwind's md breakpoint does, which the app does not change", () => {
+      const read = (file: string) =>
+        readFileSync(path.join(process.cwd(), file), "utf8");
+      const [, tailwindMd] =
+        read("node_modules/tailwindcss/theme.css").match(
+          /--breakpoint-md:\s*([^;]+);/,
+        ) ?? [];
+
+      expect(WIDE_SCREEN_MEDIA).toBe(`(min-width: ${tailwindMd})`);
+      expect(read("src/index.css")).not.toMatch(/--breakpoint-md/);
     });
   });
 });

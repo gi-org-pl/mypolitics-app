@@ -3,7 +3,8 @@
 // is the same on the server and in the browser.
 export const IMAGE_HIDDEN_ON_WIDE_SCREEN_CLASS_NAME = "md:hidden";
 
-// The wide breakpoint of `md:hidden` (Tailwind's `md`, 48rem), as a media
+// The wide breakpoint of `md:hidden` (Tailwind's `md`, 48rem, which the app
+// keeps; a test fails if the two drift apart), as a media
 // query for the markup.
 export const WIDE_SCREEN_MEDIA = "(min-width: 48rem)";
 
