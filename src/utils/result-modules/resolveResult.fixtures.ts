@@ -131,52 +131,58 @@ export const moduleQuiz: Survey = createSurvey({
   resultModules: [
     createResultModule("header", "header", {
       orientationIds: ["liberal", "socialist", "anarchist"],
-      values: { "label.link": "Zobacz stronę" },
+      copies: { "label.link": "Zobacz stronę" },
     }),
     createResultModule("identity", "archetype", {
       position: 1,
       column: "end",
       orientationIds: ["liberal", "socialist", "anarchist"],
-      values: { title: "Tożsamość" },
+      copies: { title: "Tożsamość" },
     }),
     createResultModule("ecology", "single_axis", {
       position: 2,
       orientationIds: ["green"],
-      values: { marker: 60 },
+      config: { marker: 60 },
     }),
     createResultModule("economy", "double_axis", {
       position: 3,
       column: "end",
       axisIds: ["economy-axis"],
-      values: {
-        description: "Jak blisko ci do każdej ze stron osi.",
+      config: {
         marker: "none",
+      },
+      copies: {
+        description: "Jak blisko ci do każdej ze stron osi.",
       },
     }),
     createResultModule("ideologies", "multi_axis", {
       position: 4,
       axisIds: ["society-axis", "economy-axis"],
-      values: { title: "Ideologie", groupBy: "category" },
+      config: { groupBy: "category" },
+      copies: { title: "Ideologie" },
     }),
     createResultModule("parties", "horizontal_bar", {
       position: 5,
       orientationIds: ["party-left", "party-right", "party-green"],
-      values: {
-        title: "Partie",
+      config: {
         selection: "linked_to_leader",
         visibleRows: 2,
+      },
+      copies: {
+        title: "Partie",
       },
     }),
     createResultModule("compass", "nolan_chart", {
       position: 6,
       column: "end",
       axisIds: ["compass-x", "compass-y"],
-      values: { "label.centre": "Centrum", "color.topLeft": "#ff0000" },
+      config: { "color.topLeft": "#ff0000" },
+      copies: { "label.centre": "Centrum" },
     }),
     createResultModule("traits", "traits", {
       position: 7,
       orientationIds: ["brave", "calm"],
-      values: { title: "Cechy" },
+      copies: { title: "Cechy" },
     }),
   ],
 });

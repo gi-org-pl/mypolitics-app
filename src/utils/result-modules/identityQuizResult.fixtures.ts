@@ -78,8 +78,8 @@ const resultModules = [
     type: "header",
     position: 0,
     orientationIds: identityIds,
-    values: [
-      { key: "lowMatch", value: "named" },
+    config: [{ key: "lowMatch", value: "named" }],
+    copies: [
       {
         key: "label.lowMatch",
         value:
@@ -98,14 +98,14 @@ const resultModules = [
       AXIS_IDS.greenEconomy,
       AXIS_IDS.economicSolidarity,
     ],
-    values: [
+    config: [{ key: "groupBy", value: "category" }],
+    copies: [
       { key: "title", value: "Ideologie" },
       {
         key: "description",
         value:
           "Oś określa bliskość do ideologii. Dodatkowe osie opisują Twoje poglądy na węższych płaszczyznach niż osie główne (widoczne domyślnie). Ich zadaniem jest opisać Twoje poglądy w bardziej precyzyjny sposób.",
       },
-      { key: "groupBy", value: "category" },
     ],
   },
   {
@@ -114,10 +114,8 @@ const resultModules = [
     position: 2,
     column: "end",
     orientationIds: identityIds,
-    values: [
-      { key: "title", value: "Tożsamość" },
-      { key: "lowMatch", value: "named" },
-    ],
+    config: [{ key: "lowMatch", value: "named" }],
+    copies: [{ key: "title", value: "Tożsamość" }],
   },
   {
     id: OWN_RECORD_IDS.identityCompass,
@@ -125,7 +123,7 @@ const resultModules = [
     position: 3,
     column: "end",
     axisIds: [AXIS_IDS.compassHorizontal, AXIS_IDS.compassVertical],
-    values: [
+    copies: [
       { key: "label.centre", value: "Centrowy" },
       { key: "label.horizontalStartModerate", value: "Lewicowy gospodarczo" },
       { key: "label.horizontalEndModerate", value: "Prawicowy gospodarczo" },
@@ -153,14 +151,14 @@ const resultModules = [
     position: 4,
     column: "end",
     orientationIds: Object.values(PARTY_IDS),
-    values: [
+    config: [{ key: "selection", value: "linked_to_leader" }],
+    copies: [
       { key: "title", value: "Partie" },
       {
         key: "description",
         value:
           "Te partie zazwyczaj wybierają osoby o poglądach podobnych do Twoich. W quizie tożsamościowym nie dopasowujemy partii do Twoich wyników według odpowiedzi. Zamiast tego najpierw określamy najbliższą tożsamość, a później to, jak ta tożsamość prawdopodobnie zagłosowałaby w wyborach.",
       },
-      { key: "selection", value: "linked_to_leader" },
       { key: "label.empty", value: "Brak najbliższej partii" },
     ],
   },

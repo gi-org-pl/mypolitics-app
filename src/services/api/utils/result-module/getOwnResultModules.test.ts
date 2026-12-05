@@ -12,7 +12,7 @@ import { toSingleLanguageModule } from "./toSingleLanguageModule";
 // The title each record of a list holds, read in one language.
 const getTitles = (surveyId: string, language: string) =>
   getOwnResultModules(surveyId, language).map(
-    ({ values }) => values.find(({ key }) => key === "title")?.value,
+    ({ copies }) => copies.find(({ key }) => key === "title")?.value,
   );
 
 describe("getOwnResultModules()", () => {
@@ -47,13 +47,13 @@ describe("getOwnResultModules()", () => {
 
     it("holds the label of the link and the name of the comparison of the presidential quiz in Polish and in English", () => {
       expect(
-        getOwnResultModules(PRESIDENTIAL_SURVEY_ID, "pl")[0].values,
+        getOwnResultModules(PRESIDENTIAL_SURVEY_ID, "pl")[0].copies,
       ).toEqual([
         { key: "label.link", value: "Program" },
         { key: "label.compare", value: "Z kandydatem" },
       ]);
       expect(
-        getOwnResultModules(PRESIDENTIAL_SURVEY_ID, "en")[0].values,
+        getOwnResultModules(PRESIDENTIAL_SURVEY_ID, "en")[0].copies,
       ).toEqual([
         { key: "label.link", value: "Programme" },
         { key: "label.compare", value: "With a candidate" },
@@ -66,13 +66,13 @@ describe("getOwnResultModules()", () => {
       );
     });
 
-    it("leaves a plain value as it is in every language", () => {
+    it("leaves a setting as it is in every language", () => {
       for (const language of ["pl", "en"]) {
         expect(
-          getOwnResultModules(PRESIDENTIAL_SURVEY_ID, language)[1].values,
+          getOwnResultModules(PRESIDENTIAL_SURVEY_ID, language)[1].config,
         ).toContainEqual({ key: "visibleRows", value: 13 });
         expect(
-          getOwnResultModules(IDENTITY_SURVEY_ID, language)[4].values,
+          getOwnResultModules(IDENTITY_SURVEY_ID, language)[4].config,
         ).toContainEqual({ key: "selection", value: "linked_to_leader" });
       }
     });

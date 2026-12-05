@@ -221,10 +221,8 @@ export const resultSurveyFixture = {
       type: "header",
       position: 0,
       orientationIds: [IDS.green, IDS.conservative, IDS.centrist],
-      values: [
-        { key: "lowMatch", value: "named" },
-        { key: "label.lowMatch", value: LOW_MATCH_NOTICE },
-      ],
+      config: [{ key: "lowMatch", value: "named" }],
+      copies: [{ key: "label.lowMatch", value: LOW_MATCH_NOTICE }],
     },
     {
       id: "result-ideologies",
@@ -232,10 +230,8 @@ export const resultSurveyFixture = {
       position: 1,
       column: "start",
       axisIds: [AXIS_IDS.economy, AXIS_IDS.worldview],
-      values: [
-        { key: "title", value: "Ideologie" },
-        { key: "groupBy", value: "category" },
-      ],
+      config: [{ key: "groupBy", value: "category" }],
+      copies: [{ key: "title", value: "Ideologie" }],
     },
     {
       id: "result-identity",
@@ -243,10 +239,8 @@ export const resultSurveyFixture = {
       position: 2,
       column: "end",
       orientationIds: [IDS.green, IDS.conservative],
-      values: [
-        { key: "title", value: "Tożsamość" },
-        { key: "lowMatch", value: "named" },
-      ],
+      config: [{ key: "lowMatch", value: "named" }],
+      copies: [{ key: "title", value: "Tożsamość" }],
     },
     {
       id: "result-parties",
@@ -254,10 +248,10 @@ export const resultSurveyFixture = {
       position: 3,
       column: "start",
       orientationIds: [IDS.greens, IDS.newLeft, IDS.right],
-      values: [
+      config: [{ key: "selection", value: "linked_to_leader" }],
+      copies: [
         { key: "title", value: "Partie" },
         { key: "description", value: PARTIES_DESCRIPTION },
-        { key: "selection", value: "linked_to_leader" },
         { key: "label.empty", value: NO_PARTY_LABEL },
       ],
     },

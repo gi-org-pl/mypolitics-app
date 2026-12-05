@@ -132,10 +132,10 @@ describe("getSurvey()", () => {
         survey: {
           resultModules: [
             { id: OWN_RECORD_IDS.identityHeader },
-            { values: { title: titles[0] } },
-            { values: { title: titles[1] } },
+            { copies: { title: titles[0] } },
+            { copies: { title: titles[1] } },
             { id: OWN_RECORD_IDS.identityCompass },
-            { values: { title: titles[2] } },
+            { copies: { title: titles[2] } },
           ],
         },
       });
@@ -211,16 +211,16 @@ describe("getSurvey()", () => {
             { id: OWN_RECORD_IDS.identityHeader },
             {
               id: OWN_RECORD_IDS.identityIdeologies,
-              values: { title: "Ideologies" },
+              copies: { title: "Ideologies" },
             },
             {
               id: OWN_RECORD_IDS.identityArchetype,
-              values: { title: "Identity" },
+              copies: { title: "Identity" },
             },
             { id: OWN_RECORD_IDS.identityCompass },
             {
               id: OWN_RECORD_IDS.identityParties,
-              values: { title: "Parties" },
+              copies: { title: "Parties" },
             },
           ],
         },

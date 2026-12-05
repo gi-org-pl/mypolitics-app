@@ -60,7 +60,7 @@ describe("readSurveyResultModules()", () => {
           undefined,
           { id: IDENTITY_SURVEY_ID, language },
           known,
-        ).flatMap(({ values }) => values.title ?? []),
+        ).flatMap(({ copies }) => copies.title ?? []),
       ).toEqual(titles);
     });
 

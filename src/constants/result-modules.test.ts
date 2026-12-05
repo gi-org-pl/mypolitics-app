@@ -37,9 +37,15 @@ const FIELDS_BEFORE = [
 // The keys that are settings: the ones the old result pages had in code.
 const SETTINGS = ["selection", "groupBy", "marker", "visibleRows", "lowMatch"];
 
+// Every setting and every text of a record of a list, settings first.
+const toPairs = ({ config = [], copies = [] }: OwnResultModule) => [
+  ...config,
+  ...copies,
+];
+
 // What a record of a list holds under a key.
 const findValue = (record: OwnResultModule, key: string) =>
-  record.values.find((pair) => pair.key === key)?.value;
+  toPairs(record).find((pair) => pair.key === key)?.value;
 
 // The same value with every orientation written as its identifier, and every
 // field that has no value left out: the form the values resolved before this
@@ -187,7 +193,7 @@ describe("OWN_RESULT_MODULES", () => {
         en: "Centrist",
       });
       expect(
-        map.values.filter(
+        toPairs(map).filter(
           ({ key }) => key.endsWith("Short") || key.startsWith("color."),
         ),
       ).toEqual([]);
@@ -213,7 +219,8 @@ describe("OWN_RESULT_MODULES", () => {
     it("names the link of the header in both languages", () => {
       const [header] = OWN_RESULT_MODULES[PRESIDENTIAL_SURVEY_ID];
 
-      expect(header.values).toEqual([
+      expect(header.config).toBeUndefined();
+      expect(header.copies).toEqual([
         { key: "label.link", value: { pl: "Program", en: "Programme" } },
         {
           key: "label.compare",
@@ -234,9 +241,11 @@ describe("OWN_RESULT_MODULES", () => {
       axisIds: new Set(LIVE_QUIZ_IDS[surveyId].axisIds),
     });
 
-    it("writes every record with a list of pairs, and none of what a record held as a field before", () => {
+    it("writes every record with lists of pairs, and none of what a record held as a field before", () => {
       for (const record of OWN_RESULT_MODULES[surveyId]) {
-        expect(Array.isArray(record.values)).toBe(true);
+        expect(Array.isArray(record.config ?? [])).toBe(true);
+        expect(Array.isArray(record.copies ?? [])).toBe(true);
+        expect(record).not.toHaveProperty("values");
         expect(
           Object.keys(record).filter((field) => FIELDS_BEFORE.includes(field)),
         ).toEqual([]);
@@ -244,8 +253,8 @@ describe("OWN_RESULT_MODULES", () => {
     });
 
     it("holds a key once in a record", () => {
-      for (const { values } of OWN_RESULT_MODULES[surveyId]) {
-        const keys = values.map(({ key }) => key);
+      for (const record of OWN_RESULT_MODULES[surveyId]) {
+        const keys = toPairs(record).map(({ key }) => key);
 
         expect(new Set(keys).size).toBe(keys.length);
       }
@@ -254,7 +263,10 @@ describe("OWN_RESULT_MODULES", () => {
     it("sets only keys the type of the record reads", () => {
       for (const record of records) {
         expect(Object.keys(getModuleValues(record))).toEqual(
-          expect.arrayContaining(Object.keys(record.values)),
+          expect.arrayContaining([
+            ...Object.keys(record.config),
+            ...Object.keys(record.copies),
+          ]),
         );
       }
     });
@@ -264,10 +276,14 @@ describe("OWN_RESULT_MODULES", () => {
         const set: Record<string, unknown> = getModuleValues(record);
         const defaults: Record<string, unknown> = getModuleValues({
           ...record,
-          values: {},
+          config: {},
+          copies: {},
         });
 
-        for (const key of Object.keys(record.values)) {
+        for (const key of [
+          ...Object.keys(record.config),
+          ...Object.keys(record.copies),
+        ]) {
           expect([key, set[key]]).not.toEqual([key, defaults[key]]);
         }
       }
@@ -277,10 +293,10 @@ describe("OWN_RESULT_MODULES", () => {
   it("sets the settings the old result pages had in code, and no other", () => {
     expect(
       Object.values(OWN_RESULT_MODULES).flatMap((records) =>
-        records.flatMap(({ id, values }) =>
-          values
+        records.flatMap((record) =>
+          toPairs(record)
             .filter(({ key }) => SETTINGS.includes(key))
-            .map(({ key, value }) => [id, key, value]),
+            .map(({ key, value }) => [record.id, key, value]),
         ),
       ),
     ).toEqual([
@@ -348,18 +364,18 @@ describe("OWN_RESULT_MODULES", () => {
         );
       });
 
-      it("holds every pair by its key: a text in that language, a plain value as it is", () => {
-        expect(modules.map(({ values }) => values)).toEqual(
-          records.map(({ values }) =>
-            Object.fromEntries(
-              values.map(({ key, value }) => [
-                key,
-                typeof value === "object" && value !== null
-                  ? value[language]
-                  : value,
-              ]),
+      it("holds every setting by its key as it is, and every text by its key in that language", () => {
+        expect(
+          modules.map(({ config, copies }) => ({ config, copies })),
+        ).toEqual(
+          records.map(({ config = [], copies = [] }) => ({
+            config: Object.fromEntries(
+              config.map(({ key, value }) => [key, value]),
             ),
-          ),
+            copies: Object.fromEntries(
+              copies.map(({ key, value }) => [key, value[language]]),
+            ),
+          })),
         );
       });
     });

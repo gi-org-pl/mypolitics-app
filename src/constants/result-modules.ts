@@ -10,10 +10,11 @@ import type { OwnResultModule } from "@/types/results";
 // header of each also names the comparison after what it compares with - the
 // identities of one quiz, the candidates of the other - as the old site did.
 //
-// A record is written as the API would send it - its identifier a UUID, its
-// values a list of pairs of a key and a value - except that a text is a value
-// that holds each language. The comment beside an identifier says which
-// record it is. A list from the API wins over the one here.
+// A record is written as the body the API takes to create it, with its
+// identifier: a UUID, its settings in `config` and its texts in `copies`,
+// each a list of pairs of a key and a value, a text holding each language.
+// The comment beside an identifier says which record it is. A list from the
+// API wins over the one here.
 export const OWN_RESULT_MODULES: Record<string, OwnResultModule[]> = {
   "60beb898-a4e4-4160-88c4-07a9931ab499": [
     {
@@ -38,11 +39,13 @@ export const OWN_RESULT_MODULES: Record<string, OwnResultModule[]> = {
         "010a5a3d-0729-4315-b231-c9dd081d0d55",
       ],
       axisIds: [],
-      values: [
+      config: [
         {
           key: "lowMatch",
           value: "named",
         },
+      ],
+      copies: [
         {
           key: "label.lowMatch",
           value: {
@@ -83,7 +86,13 @@ export const OWN_RESULT_MODULES: Record<string, OwnResultModule[]> = {
         "c1ffca92-311c-4f09-b41e-81f5961198e4",
       ],
       orientationIds: [],
-      values: [
+      config: [
+        {
+          key: "groupBy",
+          value: "category",
+        },
+      ],
+      copies: [
         {
           key: "title",
           value: {
@@ -97,10 +106,6 @@ export const OWN_RESULT_MODULES: Record<string, OwnResultModule[]> = {
             pl: "Oś określa bliskość do ideologii. Dodatkowe osie opisują Twoje poglądy na węższych płaszczyznach niż osie główne (widoczne domyślnie). Ich zadaniem jest opisać Twoje poglądy w bardziej precyzyjny sposób.",
             en: "An axis shows how close you are to an ideology. The additional axes describe your views on narrower planes than the main axes (the ones shown by default). Their job is to describe your views more precisely.",
           },
-        },
-        {
-          key: "groupBy",
-          value: "category",
         },
       ],
     },
@@ -127,17 +132,19 @@ export const OWN_RESULT_MODULES: Record<string, OwnResultModule[]> = {
         "010a5a3d-0729-4315-b231-c9dd081d0d55",
       ],
       axisIds: [],
-      values: [
+      config: [
+        {
+          key: "lowMatch",
+          value: "named",
+        },
+      ],
+      copies: [
         {
           key: "title",
           value: {
             pl: "Tożsamość",
             en: "Identity",
           },
-        },
-        {
-          key: "lowMatch",
-          value: "named",
         },
       ],
     },
@@ -151,7 +158,7 @@ export const OWN_RESULT_MODULES: Record<string, OwnResultModule[]> = {
         "092ea01d-2d31-4ee2-ae30-deffa1c7c096",
       ],
       orientationIds: [],
-      values: [
+      copies: [
         {
           key: "description",
           value: {
@@ -299,7 +306,13 @@ export const OWN_RESULT_MODULES: Record<string, OwnResultModule[]> = {
         "9d67d502-a832-489e-aa5d-af8ef69b72aa",
       ],
       axisIds: [],
-      values: [
+      config: [
+        {
+          key: "selection",
+          value: "linked_to_leader",
+        },
+      ],
+      copies: [
         {
           key: "title",
           value: {
@@ -313,10 +326,6 @@ export const OWN_RESULT_MODULES: Record<string, OwnResultModule[]> = {
             pl: "Te partie zazwyczaj wybierają osoby o poglądach podobnych do Twoich. W quizie tożsamościowym nie dopasowujemy partii do Twoich wyników według odpowiedzi. Zamiast tego najpierw określamy najbliższą tożsamość, a później to, jak ta tożsamość prawdopodobnie zagłosowałaby w wyborach.",
             en: "These parties are usually chosen by people with views similar to yours. The identity quiz does not match parties to your answers. It first finds your closest identity, and then how that identity would probably vote.",
           },
-        },
-        {
-          key: "selection",
-          value: "linked_to_leader",
         },
         {
           key: "label.empty",
@@ -349,7 +358,7 @@ export const OWN_RESULT_MODULES: Record<string, OwnResultModule[]> = {
         "176a1292-3630-4d2d-ae5f-f703de6dff51",
       ],
       axisIds: [],
-      values: [
+      copies: [
         {
           key: "label.link",
           value: {
@@ -387,17 +396,19 @@ export const OWN_RESULT_MODULES: Record<string, OwnResultModule[]> = {
         "176a1292-3630-4d2d-ae5f-f703de6dff51",
       ],
       axisIds: [],
-      values: [
+      config: [
+        {
+          key: "visibleRows",
+          value: 13,
+        },
+      ],
+      copies: [
         {
           key: "title",
           value: {
             pl: "Kandydaci",
             en: "Candidates",
           },
-        },
-        {
-          key: "visibleRows",
-          value: 13,
         },
       ],
     },
@@ -419,7 +430,7 @@ export const OWN_RESULT_MODULES: Record<string, OwnResultModule[]> = {
         "a309edcc-327c-40ae-8ce7-a7528619a3c1",
       ],
       axisIds: [],
-      values: [
+      copies: [
         {
           key: "title",
           value: {
@@ -450,17 +461,19 @@ export const OWN_RESULT_MODULES: Record<string, OwnResultModule[]> = {
         "176a1292-3630-4d2d-ae5f-f703de6dff51",
       ],
       axisIds: [],
-      values: [
+      config: [
+        {
+          key: "groupBy",
+          value: "category",
+        },
+      ],
+      copies: [
         {
           key: "title",
           value: {
             pl: "Kategorie",
             en: "Categories",
           },
-        },
-        {
-          key: "groupBy",
-          value: "category",
         },
       ],
     },

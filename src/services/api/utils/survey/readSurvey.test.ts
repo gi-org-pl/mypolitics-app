@@ -230,7 +230,7 @@ describe("readSurvey()", () => {
             type: "header",
             position: 5,
             orientationIds: ["right", "left"],
-            values: [{ key: "label.link", value: " Zobacz stronę " }],
+            copies: [{ key: "label.link", value: " Zobacz stronę " }],
           },
           {
             id: "ranking",
@@ -238,11 +238,11 @@ describe("readSurvey()", () => {
             position: 1,
             column: "end",
             orientationIds: ["party"],
-            values: [
-              { key: "title", value: "Partie" },
+            config: [
               { key: "selection", value: "linked_to_leader" },
               { key: "marker", value: "none" },
             ],
+            copies: [{ key: "title", value: "Partie" }],
           },
         ];
 
@@ -262,7 +262,8 @@ describe("readSurvey()", () => {
             column: "start",
             orientationIds: ["right", "left"],
             axisIds: [],
-            values: { "label.link": " Zobacz stronę " },
+            config: {},
+            copies: { "label.link": " Zobacz stronę " },
           },
           {
             id: "ranking",
@@ -271,10 +272,12 @@ describe("readSurvey()", () => {
             column: "end",
             orientationIds: ["party"],
             axisIds: [],
-            values: {
-              title: "Partie",
+            config: {
               selection: "linked_to_leader",
               marker: "none",
+            },
+            copies: {
+              title: "Partie",
             },
           },
           {
@@ -284,7 +287,8 @@ describe("readSurvey()", () => {
             column: "start",
             orientationIds: [],
             axisIds: ["economy"],
-            values: {},
+            config: {},
+            copies: {},
           },
         ]);
       });
@@ -379,13 +383,13 @@ describe("readSurvey()", () => {
       it("holds its texts in the language the quiz was asked for", () => {
         const [polish, english] = [LANGUAGE, "en"].map((language) =>
           read(liveQuiz, surveyId, language).resultModules.map(
-            ({ values }) => values,
+            ({ copies }) => copies,
           ),
         );
 
         expect(english).toEqual(
           readResultModules(getOwnResultModules(surveyId, "en"), known).map(
-            ({ values }) => values,
+            ({ copies }) => copies,
           ),
         );
         expect(english).not.toEqual(polish);

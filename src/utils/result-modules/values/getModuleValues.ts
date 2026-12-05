@@ -9,13 +9,16 @@ import type {
   ResultModuleValuesOf,
 } from "@/types/results";
 
+import { isCopyKind } from "./isCopyKind";
 import { readValue } from "./readValue";
 
 // The values of a record as the app works with them: the keys its type reads,
-// each read by its definition. A key the record leaves out, or holds a value
-// its definition does not allow for, has its default, or nothing when it has
-// none. Every other key on the record - one of another type, or one nobody
-// defines - is left where it is and is not in the result.
+// each read by its definition from the list its kind belongs to - a text the
+// author writes from the copies, everything else from the config. A key the
+// record leaves out, holds in the other list, or holds a value its definition
+// does not allow for, has its default, or nothing when it has none. Every
+// other key on the record - one of another type, or one nobody defines - is
+// left where it is and is not in the result.
 export const getModuleValues = <Type extends ResultModuleType>(
   module: ResultModuleOf<Type>,
 ): ResultModuleValuesOf<Type> => {
@@ -25,9 +28,11 @@ export const getModuleValues = <Type extends ResultModuleType>(
   // derived from. TypeScript cannot follow an object built key by key, so
   // this is the one place that says so.
   return Object.fromEntries(
-    keys.map((key) => [
-      key,
-      readValue(RESULT_MODULE_VALUE_DEFINITIONS[key], module.values[key]),
-    ]),
+    keys.map((key) => {
+      const definition = RESULT_MODULE_VALUE_DEFINITIONS[key];
+      const list = isCopyKind(definition) ? module.copies : module.config;
+
+      return [key, readValue(definition, list[key])];
+    }),
   ) as ResultModuleValuesOf<Type>;
 };
