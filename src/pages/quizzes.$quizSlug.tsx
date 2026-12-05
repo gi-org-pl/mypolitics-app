@@ -3,6 +3,7 @@ import { useNavigate, useParams } from "react-router";
 import { Error404 } from "@/components/shared/Error404/Error404";
 import { SurveyQuestionnaire } from "@/components/survey/SurveyQuestionnaire/SurveyQuestionnaire";
 import { PATHS } from "@/constants/paths";
+import { SurveyLoadStatus } from "@/types/survey";
 import { getProjectId } from "@/utils/survey/getProjectId";
 import { isQuizMigrated } from "@/utils/survey/isQuizMigrated";
 import { useSurvey } from "@/utils/survey/useSurvey";
@@ -22,7 +23,10 @@ export default function QuizPage() {
   const navigate = useNavigate();
   const { load, retry } = useSurvey(getProjectId(quizSlug));
 
-  if (isQuizMigrated(load) === false) {
+  if (
+    load.status === SurveyLoadStatus.NotFound ||
+    isQuizMigrated(load) === false
+  ) {
     return <Error404 />;
   }
 
