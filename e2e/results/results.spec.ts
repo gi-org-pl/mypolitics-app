@@ -445,11 +445,13 @@ test.describe("Feature: Results", () => {
       await expect(
         page.getByRole("tab", { name: "Tryb porównania", exact: true }),
       ).toHaveAttribute("aria-selected", "true");
+      // The summary of #317 in place of the agreement bar: the two names and
+      // the score said to the taker.
+      await expect(getAgreementBar(page)).toContainText(
+        "Ty i Narodowy konserwatysta",
+      );
       await expect(
-        getAgreementBar(page).getByRole("img", {
-          name: "Narodowy konserwatysta: 0%",
-          exact: true,
-        }),
+        getAgreementBar(page).getByText("Zgadzasz się w 0%", { exact: true }),
       ).toBeVisible();
       await expect(getButton(page, "Cofnij porównanie")).toBeVisible();
     });
