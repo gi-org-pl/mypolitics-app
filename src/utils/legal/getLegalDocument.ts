@@ -11,14 +11,6 @@ const DOCUMENTS = import.meta.glob<LegalDocumentData>(
   },
 );
 
-const findDocument = (
-  kind: LegalDocumentKind,
-  language: string,
-): LegalDocumentData | undefined =>
-  Object.entries(DOCUMENTS).find(([path]) =>
-    path.endsWith(`/${kind}.${language}.md`),
-  )?.[1];
-
 // A legal document in a language. The language is part of the file name
 // (`terms.pl.md`, later `terms.en.md`); a language the document is not
 // written in gets the default one.
@@ -27,7 +19,8 @@ export const getLegalDocument = (
   language: string = DEFAULT_LANGUAGE,
 ): LegalDocumentData => {
   const document =
-    findDocument(kind, language) ?? findDocument(kind, DEFAULT_LANGUAGE);
+    DOCUMENTS[`/src/assets/legal/${kind}.${language}.md`] ??
+    DOCUMENTS[`/src/assets/legal/${kind}.${DEFAULT_LANGUAGE}.md`];
 
   if (!document) throw new Error(`No legal document "${kind}"`);
 

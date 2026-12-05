@@ -2,19 +2,8 @@ import { z } from "zod";
 
 // The utils of the legal documents also run inside the Vite config, which
 // does not resolve the `@` alias, so they import each other by relative paths.
+import { isCalendarDay } from "../date/isCalendarDay";
 import { trimmedTextSchema } from "../zod/trimmedTextSchema";
-
-// A day of the calendar written as YYYY-MM-DD: 2023-02-30 has the form but
-// is no day, and the date the browser reads it as would be 2023-03-02.
-const isCalendarDay = (date: string): boolean => {
-  const time = Date.parse(`${date}T00:00:00Z`);
-
-  return (
-    /^\d{4}-\d{2}-\d{2}$/.test(date) &&
-    !Number.isNaN(time) &&
-    new Date(time).toISOString().startsWith(date)
-  );
-};
 
 const isoDateSchema = z
   .string()

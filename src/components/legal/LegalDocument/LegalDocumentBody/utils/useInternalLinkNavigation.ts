@@ -1,8 +1,7 @@
 import type { MouseEvent } from "react";
 import { useNavigate } from "react-router";
 
-const hasModifier = (event: MouseEvent): boolean =>
-  event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
+import { isModifiedClick } from "@/utils/event/isModifiedClick";
 
 // A click handler for a block of HTML whose links to pages of the app should
 // open them as the app's own links do, without loading the whole app again.
@@ -14,9 +13,7 @@ export const useInternalLinkNavigation = () => {
   const navigate = useNavigate();
 
   return (event: MouseEvent<HTMLElement>) => {
-    if (event.defaultPrevented || event.button !== 0 || hasModifier(event)) {
-      return;
-    }
+    if (event.defaultPrevented || isModifiedClick(event)) return;
 
     // React hands an element as the target of a click, also when the click
     // lands on text.

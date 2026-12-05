@@ -19,6 +19,14 @@ export interface LegalHistoryEntry {
   note: string;
 }
 
+// The front matter of a legal document as read from its file, before it is
+// validated, and the Markdown after it. A key given once holds its text; a
+// key given more than once holds the list of its texts, in order.
+export interface FrontMatter {
+  data: Record<string, string | string[]>;
+  body: string;
+}
+
 export interface LegalDocumentData {
   title: string;
   // What the document is about, for search results and link previews.
