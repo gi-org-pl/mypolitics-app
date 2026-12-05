@@ -21,11 +21,12 @@ const parse = (text: string): unknown => {
 
 // Reads a draft file - from a file or pasted text - and stores it: as a new
 // draft with a new id, or, with `replace`, over the draft it names, keeping
-// that id and continuing its revision. The document is migrated and checked
+// that id, its status and continuing its revision; the draft returned is the
+// one stored. The document is migrated and checked
 // first; its images get new ids, owned by the stored draft only.
 export const importDraftFile = async (
   text: string,
-  store: Pick<QuizDraftStore, "create" | "save" | "putAsset">,
+  store: Pick<QuizDraftStore, "create" | "save" | "load" | "putAsset">,
   options: DraftImportOptions = {},
   createId: () => string = createDraftId,
 ): Promise<DraftImportResult> => {
@@ -70,9 +71,17 @@ export const importDraftFile = async (
   if (replace) {
     const saved = await store.save(draft, replace.expectedRevision);
 
-    return saved.ok
-      ? { ok: true, draft: { ...draft, revision: saved.revision } }
-      : { ok: false, error: saved.error };
+    if (!saved.ok) {
+      return { ok: false, error: saved.error };
+    }
+
+    // The store keeps the replaced draft's status: what comes back is the
+    // draft as it is stored, not as it was sent.
+    const stored = await store.load(id);
+
+    return stored.ok
+      ? { ok: true, draft: stored.draft }
+      : { ok: true, draft: { ...draft, revision: saved.revision } };
   }
 
   const created = await store.create({ ...draft, revision: 0 });

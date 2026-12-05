@@ -124,6 +124,40 @@ describe("importDraftFile()", () => {
       ).toEqual([DRAFT_ID, 1, []]);
     });
 
+    it("keeps the replaced draft's status and returns the draft as stored", async () => {
+      const store = createMemoryDraftStore();
+
+      await store.create({ ...createTestDraft(), status: "approved" });
+
+      const result = await importDraftFile(
+        JSON.stringify(createTestDraft()),
+        store,
+        {
+          replace: { id: DRAFT_ID, expectedRevision: 0 },
+        },
+      );
+      const loaded = await store.load(DRAFT_ID);
+
+      expect(result.ok && result.draft.status).toBe("approved");
+      expect(result.ok && loaded.ok && result.draft).toEqual(
+        loaded.ok && loaded.draft,
+      );
+    });
+
+    it("returns the draft it sent when the store cannot read it back", async () => {
+      const store = createMemoryDraftStore();
+
+      await store.create(createTestDraft());
+
+      const result = await importDraftFile(
+        JSON.stringify(createTestDraft()),
+        { ...store, load: async () => ({ ok: false, error: "not-found" }) },
+        { replace: { id: DRAFT_ID, expectedRevision: 0 } },
+      );
+
+      expect(result.ok && result.draft.revision).toBe(1);
+    });
+
     it("answers a conflict when the draft was saved in the meantime", async () => {
       const store = createMemoryDraftStore();
 
