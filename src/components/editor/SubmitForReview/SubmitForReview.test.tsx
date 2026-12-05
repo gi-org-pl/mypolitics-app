@@ -1,0 +1,106 @@
+import { act, fireEvent, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+
+import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
+
+import { SubmitForReview } from "./SubmitForReview";
+import type { SubmitForReviewProps } from "./SubmitForReview.types";
+
+const renderSubmit = (props: Partial<SubmitForReviewProps> = {}) => {
+  const onRequestReview = vi.fn(async () => true);
+  const onWithdraw = vi.fn(async () => true);
+
+  renderWithI18n(
+    <SubmitForReview
+      status="draft"
+      blockingCount={0}
+      onRequestReview={onRequestReview}
+      onWithdraw={onWithdraw}
+      {...props}
+    />,
+  );
+
+  return { onRequestReview, onWithdraw };
+};
+
+// Athena's Modal leaves the page when its closing transition ends, which
+// jsdom never plays.
+const closeTransition = () => {
+  const overlay = screen.queryByRole("dialog")?.parentElement;
+
+  if (overlay) fireEvent.transitionEnd(overlay);
+};
+
+describe("<SubmitForReview />", () => {
+  describe("given a draft ready to send", () => {
+    it("asks first, then sends", async () => {
+      const { onRequestReview } = renderSubmit();
+
+      fireEvent.click(
+        screen.getByRole("button", { name: "Wyślij do sprawdzenia" }),
+      );
+      expect(screen.getByText("Wysłać quiz do sprawdzenia?")).toBeVisible();
+      expect(onRequestReview).not.toHaveBeenCalled();
+
+      const buttons = screen.getAllByRole("button", {
+        name: "Wyślij do sprawdzenia",
+      });
+      await act(async () => {
+        fireEvent.click(buttons[buttons.length - 1] as HTMLElement);
+      });
+
+      expect(onRequestReview).toHaveBeenCalledTimes(1);
+      closeTransition();
+      expect(screen.queryByRole("dialog")).toBeNull();
+    });
+
+    it("sends nothing when the confirmation is cancelled", async () => {
+      const { onRequestReview } = renderSubmit();
+
+      fireEvent.click(
+        screen.getByRole("button", { name: "Wyślij do sprawdzenia" }),
+      );
+      fireEvent.click(screen.getByRole("button", { name: "Anuluj" }));
+
+      expect(onRequestReview).not.toHaveBeenCalled();
+      closeTransition();
+      expect(screen.queryByRole("dialog")).toBeNull();
+    });
+  });
+
+  describe("given a draft with things that block sending", () => {
+    it("cannot be sent", () => {
+      renderSubmit({ blockingCount: 2 });
+
+      expect(
+        screen.getByRole("button", { name: "Wyślij do sprawdzenia" }),
+      ).toBeDisabled();
+    });
+  });
+
+  describe("given a quiz waiting for review", () => {
+    it("offers to withdraw it, after a confirmation", async () => {
+      const { onWithdraw } = renderSubmit({ status: "in_review" });
+
+      expect(
+        screen.queryByRole("button", { name: "Wyślij do sprawdzenia" }),
+      ).toBeNull();
+      fireEvent.click(
+        screen.getByRole("button", { name: "Wycofaj, aby edytować" }),
+      );
+      await act(async () => {
+        fireEvent.click(screen.getByRole("button", { name: "Wycofaj" }));
+      });
+
+      expect(onWithdraw).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  describe("given an approved quiz", () => {
+    it("offers neither", () => {
+      renderSubmit({ status: "approved" });
+
+      expect(screen.queryByRole("button")).toBeNull();
+    });
+  });
+});

@@ -59,3 +59,35 @@ describe("PATHS.result()", () => {
     });
   });
 });
+
+describe("PATHS.editorDraft()", () => {
+  describe("given a draft id", () => {
+    it("returns the address of the draft in the editor", () => {
+      expect(PATHS.editorDraft("d1")).toBe("/editor/d1");
+    });
+  });
+
+  describe("given a draft id and a tab", () => {
+    it("opens the draft on that tab", () => {
+      expect(PATHS.editorDraft("a/b", "results")).toBe(
+        "/editor/a%2Fb?tab=results",
+      );
+    });
+  });
+});
+
+describe("PATHS.editorTry()", () => {
+  describe("given a draft id", () => {
+    it("returns the address of trying the draft", () => {
+      expect(PATHS.editorTry("d1")).toBe("/editor/d1/try");
+    });
+  });
+
+  describe("given a draft id and the tab it is tried from", () => {
+    it("keeps the tab to come back to", () => {
+      expect(PATHS.editorTry("d1", "questions")).toBe(
+        "/editor/d1/try?tab=questions",
+      );
+    });
+  });
+});
