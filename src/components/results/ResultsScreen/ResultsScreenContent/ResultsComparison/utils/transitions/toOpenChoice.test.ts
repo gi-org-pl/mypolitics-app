@@ -31,4 +31,19 @@ describe("toOpenChoice()", () => {
       endComparison(INITIAL_COMPARISON_STATE),
     );
   });
+
+  it("gives up the read of the friends kept in this browser", () => {
+    const restoring = {
+      status: ComparisonStatus.Restoring,
+      mode: ComparisonMode.Friend,
+      friendId: "",
+      stored: { mode: ComparisonMode.Friend, people: [], isLettered: false },
+    } as ComparisonState;
+
+    expect(toOpenChoice(restoring)).toEqual({
+      status: ComparisonStatus.Choosing,
+      mode: ComparisonMode.Friend,
+      friendId: "",
+    });
+  });
 });
