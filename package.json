@@ -21,7 +21,7 @@
     "storybook": "yarn prebuild && storybook dev -p 6006",
     "storybook:build": "yarn prebuild && storybook build",
     "i18n:extract": "lingui extract",
-    "i18n:compile": "lingui compile --typescript",
+    "i18n:compile": "lingui extract --locale pl && lingui compile --typescript",
     "preview": "vite preview",
     "prepare": "husky"
   },
