@@ -10,6 +10,7 @@ export const DoubleAxisChart = ({
   end,
   marker,
   comparison,
+  comparisons,
   onStatsClick,
   onInfoClick,
 }: DoubleAxisChartProps) => {
@@ -26,6 +27,7 @@ export const DoubleAxisChart = ({
         start={start}
         end={end}
         comparison={comparison}
+        group={comparisons}
         marker={marker}
         showLabels
       />

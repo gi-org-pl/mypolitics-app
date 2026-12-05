@@ -1654,4 +1654,89 @@ describe("<UniversalAxis /> - motion", () => {
       expect(screen.getByTestId("universal-axis-marker")).toHaveClass(...MOVE);
     });
   });
+
+  describe("given a group", () => {
+    const friends: AxisEntry[] = [30, 32, 80].map((value, index) => ({
+      orientation: {
+        id: `friend-${index}`,
+        type: "person",
+        name: `Znajomy ${"ABC"[index]}`,
+        color: "#00d492",
+      },
+      value,
+    }));
+
+    it("draws a marker for each, and no tick or hatch of a single comparison", () => {
+      renderWithI18n(
+        <UniversalAxis
+          start={{ orientation: orientationA, value: 40 }}
+          comparison={{ orientation: friend, value: 60 }}
+          group={friends}
+        />,
+      );
+
+      expect(screen.getAllByTestId("universal-axis-group-marker")).toHaveLength(
+        3,
+      );
+      expect(
+        screen.queryByTestId("universal-axis-comparison-line"),
+      ).not.toBeInTheDocument();
+      expect(
+        screen.queryByTestId("universal-axis-band"),
+      ).not.toBeInTheDocument();
+    });
+
+    it("draws close markers apart", () => {
+      renderWithI18n(
+        <UniversalAxis
+          start={{ orientation: orientationA, value: 40 }}
+          group={friends}
+        />,
+      );
+
+      const positions = screen
+        .getAllByTestId("universal-axis-group-marker")
+        .map((marker) =>
+          Number.parseFloat(marker.style.getPropertyValue("--axis-position")),
+        );
+
+      expect(positions[1] - positions[0]).toBeGreaterThanOrEqual(9);
+      expect(positions[2]).toBe(80);
+    });
+
+    it("names everyone in its description", () => {
+      renderWithI18n(
+        <UniversalAxis
+          start={{ orientation: orientationA, value: 40 }}
+          group={friends}
+        />,
+      );
+
+      expect(screen.getByRole("img")).toHaveAccessibleName(
+        "Orientation A: 40%, porównanie z Znajomy A: 30%, porównanie z Znajomy B: 32%, porównanie z Znajomy C: 80%",
+      );
+    });
+
+    it("does not write a number a marker would cover", () => {
+      renderWithI18n(
+        <UniversalAxis
+          start={{ orientation: orientationA, value: 40 }}
+          group={[{ ...friends[0], value: 38 }, friends[2]]}
+        />,
+      );
+
+      expect(screen.queryByText("40%")).not.toBeInTheDocument();
+    });
+
+    it("writes the number when no marker is near it", () => {
+      renderWithI18n(
+        <UniversalAxis
+          start={{ orientation: orientationA, value: 40 }}
+          group={[friends[2]]}
+        />,
+      );
+
+      expect(screen.getByText("40%")).toBeInTheDocument();
+    });
+  });
 });

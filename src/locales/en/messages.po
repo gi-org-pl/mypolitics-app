@@ -94,11 +94,11 @@ msgstr "{name}: {percent}%"
 msgid "{name}: {quadrant}"
 msgstr "{name}: {quadrant}"
 
-#: src/components/shared/UniversalAxis/UniversalAxis.tsx:171
+#: src/components/shared/UniversalAxis/UniversalAxis.tsx:197
 msgid "{name}: {value}%"
 msgstr "{name}: {value}%"
 
-#: src/components/shared/UniversalAxis/UniversalAxis.tsx:171
+#: src/components/shared/UniversalAxis/UniversalAxis.tsx:197
 msgid "{name}: brak wyniku"
 msgstr "{name}: no result"
 
@@ -183,7 +183,7 @@ msgstr "+4,000,000 people"
 msgid "+40K osób"
 msgstr "+40K people"
 
-#: src/components/results/AxisRow/AxisRow.tsx:29
+#: src/components/results/AxisRow/AxisRow.tsx:30
 msgid "<0>{displayName} </0><1><2>—</2> {displayLeadName}</1>"
 msgstr "<0>{displayName} </0><1><2>—</2> {displayLeadName}</1>"
 
@@ -325,7 +325,7 @@ msgstr "No questions to show."
 
 #: src/components/results/HorizontalBarChart/HorizontalBarChartCategories/HorizontalBarChartCategoryHeading/HorizontalBarChartCategoryHeading.tsx:28
 #: src/components/results/NolanChart/utils/useNolanTitle.ts:17
-#: src/components/shared/UniversalAxis/UniversalAxis.tsx:188
+#: src/components/shared/UniversalAxis/UniversalAxis.tsx:223
 msgid "Brak wyniku"
 msgstr "No result"
 
@@ -1026,11 +1026,11 @@ msgstr "Preview of the myPolitics quiz results"
 msgid "Podstawowe"
 msgstr "Primary"
 
-#: src/components/results/MultiAxisChart/GroupListItem/GroupListItem.tsx:51
+#: src/components/results/MultiAxisChart/GroupListItem/GroupListItem.tsx:55
 msgid "Pokaż grupę"
 msgstr "Show group"
 
-#: src/components/results/MultiAxisChart/GroupListItem/GroupListItem.tsx:51
+#: src/components/results/MultiAxisChart/GroupListItem/GroupListItem.tsx:55
 msgid "Pokaż grupę: {name}"
 msgstr "Show group: {name}"
 
@@ -1085,11 +1085,17 @@ msgstr "Previous question"
 #~ msgid "Porównanie będzie dostępne wkrótce."
 #~ msgstr "Comparison is coming soon."
 
-#: src/components/shared/UniversalAxis/UniversalAxis.tsx:178
+#: src/components/shared/UniversalAxis/UniversalAxis.tsx:204
+#: src/components/shared/UniversalAxis/UniversalAxis.tsx:214
 msgid "porównanie z {name}"
 msgstr "compared with {name}"
 
-#: src/components/shared/UniversalAxis/UniversalAxis.tsx:180
+#. placeholder {0}: Math.round(value)
+#: src/components/shared/UniversalAxis/UniversalAxis.tsx:213
+msgid "porównanie z {name}: {0}%"
+msgstr "compared with {name}: {0}%"
+
+#: src/components/shared/UniversalAxis/UniversalAxis.tsx:206
 msgid "porównanie z {name}: {value}%"
 msgstr "compared with {name}: {value}%"
 
@@ -1514,7 +1520,7 @@ msgstr "Your results"
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryNames/SummaryNames.tsx:20
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonInsights/ComparisonInsights.tsx:27
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonQuestions/QuestionList/QuestionRow/QuestionRow.tsx:67
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonResults/ComparisonResults.tsx:32
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonResults/ComparisonResults.tsx:34
 msgid "Ty"
 msgstr "You"
 
@@ -1609,11 +1615,11 @@ msgstr "Enter a full e-mail address, for example your@mail.com."
 msgid "Wróć"
 msgstr "Go back"
 
-#: src/components/results/MultiAxisChart/OpenGroup/OpenGroup.tsx:68
+#: src/components/results/MultiAxisChart/OpenGroup/OpenGroup.tsx:73
 msgid "Wróć do grup"
 msgstr "Back to groups"
 
-#: src/components/results/MultiAxisChart/OpenGroup/OpenGroup.tsx:68
+#: src/components/results/MultiAxisChart/OpenGroup/OpenGroup.tsx:73
 msgid "Wróć do grup, zamknij grupę: {name}"
 msgstr "Back to groups, close group: {name}"
 
@@ -1847,7 +1853,7 @@ msgstr "See more"
 msgid "Zobacz wyniki"
 msgstr "See results"
 
-#: src/components/results/ResultsColumns/ResultsColumn/ResultsModule/ModuleDrawing/ModuleDrawing.tsx:18
+#: src/components/results/ResultsColumns/ResultsColumn/ResultsModule/ModuleDrawing/ModuleDrawing.tsx:22
 msgid "Zweryfikowany"
 msgstr "Verified"
 
