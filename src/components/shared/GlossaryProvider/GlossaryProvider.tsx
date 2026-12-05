@@ -4,8 +4,10 @@ import { GlossaryContext } from "@/utils/glossary/glossaryContext";
 import type { GlossaryProviderProps } from "./GlossaryProvider.types";
 import { useGlossaryState } from "./utils/useGlossaryState";
 
-// Lets any term or button of the editor open the glossary, with
-// useOpenGlossary, and shows it while it is open.
+// Lets any term or button of the app open the glossary, with
+// useOpenGlossary, and shows it while it is open. The root of the app puts
+// it around every page, so a term works in the editor and in the results
+// alike.
 export const GlossaryProvider = ({
   children,
   sampleQuizHref,

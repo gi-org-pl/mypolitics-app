@@ -36,7 +36,7 @@ describe("<GlossaryProvider />", () => {
   });
 
   describe("when a term is pressed", () => {
-    it("opens the glossary on its entry, for every entry of the spec", () => {
+    it("opens the glossary on its entry, for every entry of the app's glossary", () => {
       setup();
 
       expect(GLOSSARY_ENTRIES.map(({ id }) => id)).toEqual([
@@ -52,6 +52,13 @@ describe("<GlossaryProvider />", () => {
         "compass",
         "result-module",
         "quiz-languages",
+        "module-header",
+        "module-ranking",
+        "module-single-axis",
+        "module-two-sided-axis",
+        "module-axis-set",
+        "module-archetype",
+        "module-traits",
       ]);
 
       for (const entry of GLOSSARY_ENTRIES) {
@@ -72,7 +79,7 @@ describe("<GlossaryProvider />", () => {
       fireEvent.click(screen.getByRole("button", { name: "Słowniczek" }));
 
       expect(screen.getByRole("dialog", { name: "Słowniczek" })).toBeTruthy();
-      expect(screen.getAllByRole("term")).toHaveLength(12);
+      expect(screen.getAllByRole("term")).toHaveLength(19);
       expect(document.querySelector("[data-opened]")).toBeNull();
     });
   });

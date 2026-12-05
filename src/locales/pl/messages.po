@@ -270,7 +270,11 @@ msgstr "Algorytm jest jawny"
 msgid "Anuluj"
 msgstr "Anuluj"
 
-#: src/constants/glossary.ts:19
+#: src/constants/glossary.ts:114
+msgid "Archetyp"
+msgstr "Archetyp"
+
+#: src/constants/glossary.ts:24
 msgid "Awatar"
 msgstr "Awatar"
 
@@ -279,7 +283,7 @@ msgctxt "checkpoint-axis-puzzle-hit"
 msgid "Bez pudła"
 msgstr "Bez pudła"
 
-#: src/constants/glossary.ts:49
+#: src/constants/glossary.ts:60
 msgid "Bieguny"
 msgstr "Bieguny"
 
@@ -315,6 +319,14 @@ msgstr "Brak zdobytych cech"
 msgctxt "checkpoint-new-trait"
 msgid "Cecha „{trait}” jest od teraz Twoja. Dobrze to czy źle? Ocena należy do Ciebie."
 msgstr "Cecha „{trait}” jest od teraz Twoja. Dobrze to czy źle? Ocena należy do Ciebie."
+
+#: src/constants/glossary.ts:120
+msgid "Cechy"
+msgstr "Cechy"
+
+#: src/constants/glossary.ts:121
+msgid "Cechy orientacji, do których uczestnikowi najbliżej, wypisane jako krótkie hasła."
+msgstr "Cechy orientacji, do których uczestnikowi najbliżej, wypisane jako krótkie hasła."
 
 #: src/components/results/ModuleIllustration/TraitsIllustration/TraitsIllustration.tsx:17
 msgid "Cechy: zdobyte świecą w swoim kolorze, pozostałe zostają szare."
@@ -425,7 +437,7 @@ msgctxt "checkpoint-nolan-path-full"
 msgid "Dookoła kompasu"
 msgstr "Dookoła kompasu"
 
-#: src/constants/glossary.ts:29
+#: src/constants/glossary.ts:36
 msgid "Dopasowanie"
 msgstr "Dopasowanie"
 
@@ -467,11 +479,11 @@ msgstr "Gotowe"
 msgid "Grupa osi: główna oś, a po otwarciu węższe osie tej samej grupy."
 msgstr "Grupa osi: główna oś, a po otwarciu węższe osie tej samej grupy."
 
-#: src/constants/glossary.ts:40
+#: src/constants/glossary.ts:49
 msgid "Grupa pytań, np. Transport. Znaczenie mnoży punkty wszystkich pytań w kategorii: ¼× prawie się nie liczy, 2× liczy się podwójnie."
 msgstr "Grupa pytań, np. Transport. Znaczenie mnoży punkty wszystkich pytań w kategorii: ¼× prawie się nie liczy, 2× liczy się podwójnie."
 
-#: src/constants/glossary.ts:15
+#: src/constants/glossary.ts:19
 msgid "Grupuje orientacje: organizacja, idea, tożsamość, wartość, styl, postać, miejsce, biegun albo inne. Widzisz tylko typy, które mają orientacje."
 msgstr "Grupuje orientacje: organizacja, idea, tożsamość, wartość, styl, postać, miejsce, biegun albo inne. Widzisz tylko typy, które mają orientacje."
 
@@ -487,7 +499,7 @@ msgstr "Idziemy dalej"
 msgid "Ilustracja misia — błąd 404"
 msgstr "Ilustracja misia — błąd 404"
 
-#: src/components/results/ResultsColumns/ResultsColumn/ResultsModule/ModuleDrawing/ModuleInfoDialog/ModuleInfoDialog.tsx:44
+#: src/components/results/ResultsColumns/ResultsColumn/ResultsModule/ModuleDrawing/ModuleInfoDialog/ModuleInfoDialog.tsx:51
 #: src/components/shared/ModuleWrapper/ModuleWrapper.tsx:66
 msgid "Informacje"
 msgstr "Informacje"
@@ -528,6 +540,10 @@ msgstr "Jaka filozofia Cię reprezentuje?"
 msgid "Jakie miałbyś poglądy tysiące lat temu?"
 msgstr "Jakie miałbyś poglądy tysiące lat temu?"
 
+#: src/constants/glossary.ts:103
+msgid "Jedna oś z dwoma przeciwnymi stronami. Znacznik pokazuje, do której strony uczestnikowi bliżej."
+msgstr "Jedna oś z dwoma przeciwnymi stronami. Znacznik pokazuje, do której strony uczestnikowi bliżej."
+
 #: src/constants/checkpoint.ts:499
 msgctxt "checkpoint-position-puzzle-ask"
 msgid "Jedna z tych postaci jest teraz najbliżej Twoich odpowiedzi. Która?"
@@ -566,11 +582,11 @@ msgstr "Jesteśmy w pełni transparentni, nie ukrywamy jak dopasowujemy użytkow
 msgid "Jesteśmy za, a nawet przeciw"
 msgstr "Jesteśmy za, a nawet przeciw"
 
-#: src/constants/glossary.ts:64
+#: src/constants/glossary.ts:78
 msgid "Języki quizu"
 msgstr "Języki quizu"
 
-#: src/constants/glossary.ts:39
+#: src/constants/glossary.ts:48
 msgid "Kategoria i jej znaczenie"
 msgstr "Kategoria i jej znaczenie"
 
@@ -578,9 +594,13 @@ msgstr "Kategoria i jej znaczenie"
 msgid "Kiedyś to było... no właśnie, jak?"
 msgstr "Kiedyś to było... no właśnie, jak?"
 
-#: src/constants/glossary.ts:60
-msgid "Klocek strony z wynikami: nagłówek z liderem, ranking, oś, kompas, archetyp albo cechy."
-msgstr "Klocek strony z wynikami: nagłówek z liderem, ranking, oś, kompas, archetyp albo cechy."
+#: src/constants/glossary.ts:109
+msgid "Kilka osi jedna pod drugą, każda ze znacznikiem wyniku uczestnika."
+msgstr "Kilka osi jedna pod drugą, każda ze znacznikiem wyniku uczestnika."
+
+#: src/constants/glossary.ts:73
+msgid "Klocek strony z wynikami: nagłówek, ranking, pojedyncza oś, oś dwustronna, zestaw osi, kompas, archetyp albo cechy."
+msgstr "Klocek strony z wynikami: nagłówek, ranking, pojedyncza oś, oś dwustronna, zestaw osi, kompas, archetyp albo cechy."
 
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts:10
 msgid "Kobieta"
@@ -590,7 +610,7 @@ msgstr "Kobieta"
 msgid "Kolorujemy wykresy"
 msgstr "Kolorujemy wykresy"
 
-#: src/constants/glossary.ts:54
+#: src/constants/glossary.ts:66
 msgid "Kompas"
 msgstr "Kompas"
 
@@ -669,8 +689,8 @@ msgstr "Liczymy, ale się cieszymy"
 msgid "Liczymy, nie oceniamy"
 msgstr "Liczymy, nie oceniamy"
 
-#: src/root.tsx:63
-#: src/root.tsx:66
+#: src/root.tsx:64
+#: src/root.tsx:67
 msgid "Logo myPolitics"
 msgstr "Logo myPolitics"
 
@@ -687,7 +707,7 @@ msgstr "Mała zagadka"
 msgid "Mam ukończone 16 lat."
 msgstr "Mam ukończone 16 lat."
 
-#: src/constants/glossary.ts:55
+#: src/constants/glossary.ts:67
 msgid "Mapa z dwóch osi: poziomej i pionowej. Uczestnik widzi swój punkt na mapie."
 msgstr "Mapa z dwóch osi: poziomej i pionowej. Uczestnik widzi swój punkt na mapie."
 
@@ -725,7 +745,7 @@ msgstr "Miasto powyżej 500 tys. mieszkańców"
 msgid "Milionom Polek i Polaków pomogliśmy poszerzyć świadomość polityczną poprzez quizy światopoglądowe."
 msgstr "Milionom Polek i Polaków pomogliśmy poszerzyć świadomość polityczną poprzez quizy światopoglądowe."
 
-#: src/constants/glossary.ts:59
+#: src/constants/glossary.ts:72
 msgid "Moduł wyniku"
 msgstr "Moduł wyniku"
 
@@ -733,7 +753,7 @@ msgstr "Moduł wyniku"
 msgid "Mój identyfikator wyników"
 msgstr "Mój identyfikator wyników"
 
-#: src/constants/glossary.ts:10
+#: src/constants/glossary.ts:13
 msgid "Możliwy wynik quizu, np. organizacja, idea, tożsamość albo miejsce. Uczestnik dowiaduje się, do których orientacji mu najbliżej."
 msgstr "Możliwy wynik quizu, np. organizacja, idea, tożsamość albo miejsce. Uczestnik dowiaduje się, do których orientacji mu najbliżej."
 
@@ -765,6 +785,10 @@ msgstr "Na tym etapie quizu bliżej Ci jednak do strony „{leading}”."
 msgctxt "checkpoint-position-puzzle-hit"
 msgid "Na tym etapie quizu najbliżej Ciebie jest {position}."
 msgstr "Na tym etapie quizu najbliżej Ciebie jest {position}."
+
+#: src/constants/glossary.ts:84
+msgid "Nagłówek"
+msgstr "Nagłówek"
 
 #: src/components/results/ModuleIllustration/ArchetypeIllustration/ArchetypeIllustration.tsx:22
 msgid "Najbliższa orientacja prowadzi, pozostałe są uszeregowane pod nią."
@@ -805,7 +829,7 @@ msgid "Nazwa musi mieć co najmniej 2 znaki."
 msgstr "Nazwa musi mieć co najmniej 2 znaki."
 
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/OrientationList/OrientationList.tsx:38
-#: src/components/shared/GlossaryDrawer/GlossaryDrawer.tsx:71
+#: src/components/shared/GlossaryDrawer/GlossaryDrawer.tsx:87
 msgid "Nic nie pasuje do wyszukiwania."
 msgstr "Nic nie pasuje do wyszukiwania."
 
@@ -910,11 +934,11 @@ msgstr "O nas"
 msgid "Obradujemy przy okrągłym stole"
 msgstr "Obradujemy przy okrągłym stole"
 
-#: src/constants/glossary.ts:20
+#: src/constants/glossary.ts:25
 msgid "Obrazek orientacji na kole w jej kolorze: postać, sylwetka albo emblemat. Pojawia się w nagłówku wyniku, w rankingu, na kompasie i w przyborniku."
 msgstr "Obrazek orientacji na kole w jej kolorze: postać, sylwetka albo emblemat. Pojawia się w nagłówku wyniku, w rankingu, na kompasie i w przyborniku."
 
-#: src/constants/glossary.ts:35
+#: src/constants/glossary.ts:43
 msgid "Od ×1 do ×4: ile punktów daje odpowiedź. Wynik orientacji to suma punktów podzielona przez największą sumę, jaką ta orientacja może zdobyć w tym quizie."
 msgstr "Od ×1 do ×4: ile punktów daje odpowiedź. Wynik orientacji to suma punktów podzielona przez największą sumę, jaką ta orientacja może zdobyć w tym quizie."
 
@@ -950,21 +974,33 @@ msgstr "Odwiedź nasz profil na X"
 msgid "Okno {inflectedName} zostało zamknięte przed końcem logowania. Spróbuj jeszcze raz."
 msgstr "Okno {inflectedName} zostało zamknięte przed końcem logowania. Spróbuj jeszcze raz."
 
-#: src/constants/glossary.ts:9
+#: src/constants/glossary.ts:12
 msgid "Orientacja"
 msgstr "Orientacja"
+
+#: src/constants/glossary.ts:115
+msgid "Orientacja najbliższa uczestnikowi, pokazana jako postać z opisem."
+msgstr "Orientacja najbliższa uczestnikowi, pokazana jako postać z opisem."
 
 #: src/constants/home.ts:305
 msgid "Orientacja seksualna"
 msgstr "Orientacja seksualna"
 
-#: src/constants/glossary.ts:50
+#: src/constants/glossary.ts:61
 msgid "Orientacje na końcach osi. Na jednym końcu może być kilka orientacji."
 msgstr "Orientacje na końcach osi. Na jednym końcu może być kilka orientacji."
 
-#: src/constants/glossary.ts:44
+#: src/constants/glossary.ts:91
+msgid "Orientacje od najbliższej do najdalszej, każda z wynikiem w procentach."
+msgstr "Orientacje od najbliższej do najdalszej, każda z wynikiem w procentach."
+
+#: src/constants/glossary.ts:54
 msgid "Oś"
 msgstr "Oś"
+
+#: src/constants/glossary.ts:102
+msgid "Oś dwustronna"
+msgstr "Oś dwustronna"
 
 #: src/components/shared/Header/Header.tsx:51
 msgid "Otwórz menu nawigacji"
@@ -974,7 +1010,7 @@ msgstr "Otwórz menu nawigacji"
 msgid "Panowie, liczymy głosy"
 msgstr "Panowie, liczymy głosy"
 
-#: src/constants/glossary.ts:45
+#: src/constants/glossary.ts:55
 msgid "Para przeciwnych stron, np. Miasto pieszych - Miasto kierowców. Wynik pokazuje, do której strony uczestnikowi bliżej."
 msgstr "Para przeciwnych stron, np. Miasto pieszych - Miasto kierowców. Wynik pokazuje, do której strony uczestnikowi bliżej."
 
@@ -997,6 +1033,10 @@ msgstr "Pełny opis"
 #: src/pages/login.tsx:31
 msgid "Pierwsze logowanie zakłada konto, w którym tworzysz quizy. Quizy rozwiążesz bez logowania."
 msgstr "Pierwsze logowanie zakłada konto, w którym tworzysz quizy. Quizy rozwiążesz bez logowania."
+
+#: src/constants/glossary.ts:85
+msgid "Pierwszy moduł wyników: orientacja, do której uczestnikowi najbliżej, z jej awatarem i opisem."
+msgstr "Pierwszy moduł wyników: orientacja, do której uczestnikowi najbliżej, z jej awatarem i opisem."
 
 #: src/constants/home.ts:74
 msgid "Platformę tworzą wolontariusze ze wsparciem ekspertów. Nie przyjęliśmy ani złotówki ze środków publicznych ani zagranicznych."
@@ -1027,6 +1067,10 @@ msgstr "Podgląd wyników quizu myPolitics"
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts:28
 msgid "Podstawowe"
 msgstr "Podstawowe"
+
+#: src/constants/glossary.ts:96
+msgid "Pojedyncza oś"
+msgstr "Pojedyncza oś"
 
 #: src/components/results/MultiAxisChart/GroupListItem/GroupListItem.tsx:51
 msgid "Pokaż grupę"
@@ -1162,7 +1206,7 @@ msgstr "Przeliczamy jeszcze raz"
 msgid "Przesuń wynik między biegunami"
 msgstr "Przesuń wynik między biegunami"
 
-#: src/constants/glossary.ts:30
+#: src/constants/glossary.ts:37
 msgid "Przypisanie orientacji do odpowiedzi. Kto wybierze tę odpowiedź, zbliża się do przypisanych orientacji."
 msgstr "Przypisanie orientacji do odpowiedzi. Kto wybierze tę odpowiedź, zbliża się do przypisanych orientacji."
 
@@ -1176,7 +1220,7 @@ msgstr "Pudło!"
 msgid "Pytania"
 msgstr "Pytania"
 
-#: src/constants/glossary.ts:65
+#: src/constants/glossary.ts:79
 msgid "Quiz może mieć kilka wersji językowych. Główny język jest wersją, z której tłumaczysz."
 msgstr "Quiz może mieć kilka wersji językowych. Główny język jest wersją, z której tłumaczysz."
 
@@ -1189,6 +1233,7 @@ msgid "Quizy"
 msgstr "Quizy"
 
 #: src/components/results/Archetype/ArchetypeFoot/ArchetypeFoot.tsx:47
+#: src/constants/glossary.ts:90
 msgid "Ranking"
 msgstr "Ranking"
 
@@ -1269,8 +1314,8 @@ msgstr "Skopiowano identyfikator."
 msgid "Skopiuj identyfikator"
 msgstr "Skopiuj identyfikator"
 
-#: src/components/shared/GlossaryButton/GlossaryButton.tsx:22
-#: src/components/shared/GlossaryDrawer/GlossaryDrawer.tsx:47
+#: src/components/shared/GlossaryButton/GlossaryButton.tsx:26
+#: src/components/shared/GlossaryDrawer/GlossaryDrawer.tsx:56
 msgid "Słowniczek"
 msgstr "Słowniczek"
 
@@ -1334,7 +1379,7 @@ msgstr "Strona główna"
 msgid "Stwórz własny"
 msgstr "Stwórz własny"
 
-#: src/constants/glossary.ts:24
+#: src/constants/glossary.ts:30
 msgid "Symbol"
 msgstr "Symbol"
 
@@ -1351,7 +1396,7 @@ msgstr "Szukaj"
 msgid "Szukaj po nazwie"
 msgstr "Szukaj po nazwie"
 
-#: src/components/shared/GlossaryDrawer/GlossaryDrawer.tsx:58
+#: src/components/shared/GlossaryDrawer/GlossaryDrawer.tsx:71
 msgid "Szukaj pojęcia"
 msgstr "Szukaj pojęcia"
 
@@ -1531,7 +1576,7 @@ msgstr "Tylko do jednej z tych opcji jest Ci naprawdę blisko. Wskaż ją!"
 msgid "Tylko niezgodność"
 msgstr "Tylko niezgodność"
 
-#: src/constants/glossary.ts:14
+#: src/constants/glossary.ts:18
 msgid "Typ orientacji"
 msgstr "Typ orientacji"
 
@@ -1552,7 +1597,7 @@ msgstr "W trakcie wykonywania quizu Twoja pozycja przeszła już przez {count} �
 msgid "W tym teście otrzymasz dostosowaną pod siebie kartę tożsamości"
 msgstr "W tym teście otrzymasz dostosowaną pod siebie kartę tożsamości"
 
-#: src/constants/glossary.ts:34
+#: src/constants/glossary.ts:42
 msgid "Waga odpowiedzi"
 msgstr "Waga odpowiedzi"
 
@@ -1660,6 +1705,10 @@ msgstr "Wyloguj się"
 msgid "Wymień się identyfikatorami wyników ze znajomym, aby porównać wzajemnie swoje odpowiedzi."
 msgstr "Wymień się identyfikatorami wyników ze znajomym, aby porównać wzajemnie swoje odpowiedzi."
 
+#: src/constants/glossary.ts:97
+msgid "Wynik jednej orientacji na skali od 0 do 100%."
+msgstr "Wynik jednej orientacji na skali od 0 do 100%."
+
 #: src/components/results/ResultsScreen/ResultsScreenNotice/ResultsScreenNotice.constants.ts:19
 msgid "Wynik nie jest jeszcze gotowy"
 msgstr "Wynik nie jest jeszcze gotowy"
@@ -1736,8 +1785,8 @@ msgid "Zamiast o politykę, pokłóćmy się o muzykę!"
 msgstr "Zamiast o politykę, pokłóćmy się o muzykę!"
 
 #: src/components/account/AuthCard/AuthCard.tsx:55
-#: src/components/results/ResultsColumns/ResultsColumn/ResultsModule/ModuleDrawing/ModuleInfoDialog/ModuleInfoDialog.tsx:54
-#: src/components/shared/GlossaryDrawer/GlossaryDrawer.tsx:51
+#: src/components/results/ResultsColumns/ResultsColumn/ResultsModule/ModuleDrawing/ModuleInfoDialog/ModuleInfoDialog.tsx:61
+#: src/components/shared/GlossaryDrawer/GlossaryDrawer.tsx:60
 msgid "Zamknij"
 msgstr "Zamknij"
 
@@ -1761,6 +1810,10 @@ msgstr "Ze znajomym"
 msgid "Żeby założyć konto, zaakceptuj Regulamin i Politykę prywatności."
 msgstr "Żeby założyć konto, zaakceptuj Regulamin i Politykę prywatności."
 
+#: src/constants/glossary.ts:108
+msgid "Zestaw osi"
+msgstr "Zestaw osi"
+
 #: src/constants/checkpoint.ts:495
 msgctxt "checkpoint-position-puzzle-ask"
 msgid "Zgadnij, kto to"
@@ -1780,7 +1833,7 @@ msgstr "Zgodność"
 msgid "Znajomy"
 msgstr "Znajomy"
 
-#: src/constants/glossary.ts:25
+#: src/constants/glossary.ts:31
 msgid "Znak w znaczku awatara, np. rower albo liść. Biblioteka ma 60 symboli w 4 kategoriach; pierwsze pasują do nazwy orientacji."
 msgstr "Znak w znaczku awatara, np. rower albo liść. Biblioteka ma 60 symboli w 4 kategoriach; pierwsze pasują do nazwy orientacji."
 
@@ -1789,7 +1842,7 @@ msgctxt "checkpoint-axis-puzzle-hit"
 msgid "Znasz siebie"
 msgstr "Znasz siebie"
 
-#: src/components/shared/GlossaryDrawer/GlossaryDrawer.tsx:79
+#: src/components/shared/GlossaryDrawer/GlossaryDrawer.tsx:98
 msgid "Zobacz przykładowy quiz"
 msgstr "Zobacz przykładowy quiz"
 
