@@ -31,6 +31,7 @@
         },
         "color": "#cccccc",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617577617617-lily.png",
+        "avatar": "1;3;1:30",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -45,6 +46,7 @@
         },
         "color": "#444444",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617577590521-seks.png",
+        "avatar": "1;3;1:31",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -59,6 +61,7 @@
         },
         "color": "#ff9800",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617449008870-control.png",
+        "avatar": "1;3;1:30",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -73,6 +76,7 @@
         },
         "color": "#e91e63",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617449175307-loss.png",
+        "avatar": "1;3;1:42",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -115,6 +119,7 @@
         },
         "color": "#000000",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617451551956-white%2520knight.png",
+        "avatar": "1;3;1:27",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -129,6 +134,7 @@
         },
         "color": "#ff0000",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617565253781-disrespect.png",
+        "avatar": "1;3;1:42",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -143,6 +149,7 @@
         },
         "color": "#2196f3",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617565245007-rispect.png",
+        "avatar": "1;3;1:7",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -157,6 +164,7 @@
         },
         "color": "#00bcd4",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617568075621-masculinity.png",
+        "avatar": "1;3;1:27",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -185,6 +193,7 @@
         },
         "color": "#cecdcd",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617576474021-gentleman.png",
+        "avatar": "1;3;1:11",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -199,6 +208,7 @@
         },
         "color": "#444444",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617653263036-fighter.png",
+        "avatar": "1;3;1:27",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -213,6 +223,7 @@
         },
         "color": "#8bc34a",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617653389299-pacyfista.png",
+        "avatar": "1;3;1:17",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -227,6 +238,7 @@
         },
         "color": "#cf9595",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617653599073-fetus.png",
+        "avatar": "1;3;1:38",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -241,6 +253,7 @@
         },
         "color": "#757575",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617647153757-simp.png",
+        "avatar": "1;2;3:7;4:3;9:0;10:2;12:6;14:1;15:4;17:10",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -255,6 +268,7 @@
         },
         "color": "#757575",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617647846512-mizogin.png",
+        "avatar": "1;2;3:42;4:2;5:1;6:5;12:7;13:3;15:6;17:14",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -269,6 +283,7 @@
         },
         "color": "#757575",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617649306071-gentleman.png",
+        "avatar": "1;2;3:11;6:2;9:4;12:7;14:3;15:5;17:12",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -283,6 +298,7 @@
         },
         "color": "#757575",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617649451608-Dres.png",
+        "avatar": "1;2;3:19;4:2;5:1;6:4;15:6;17:13",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -297,6 +313,7 @@
         },
         "color": "#757575",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617651133550-spermiarz.png",
+        "avatar": "1;2;3:31;4:4;6:3;9:5;12:4;14:4;15:6;17:19",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -311,6 +328,7 @@
         },
         "color": "#757575",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617651753247-calm.png",
+        "avatar": "1;2;3:34;6:7;9:3;12:13;15:2;17:5",
         "explanation": null,
         "linkedOrientations": []
       }

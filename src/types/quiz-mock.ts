@@ -1,6 +1,17 @@
+import type { AvatarValue } from "@/types/avatar";
+
 // The mocks of whole quizzes: quizzes of the old site that are not in the API
 // yet, served in the browser in the API's own shapes when the build has
 // `VITE_QUIZ_MOCKS=true`.
+
+// The avatars a quiz of the old site gets in its bundle in place of its
+// images, by orientation type, then by the orientation's Polish name.
+export type QuizBundleAvatars = Partial<
+  Record<
+    "IDEOLOGY" | "PARTY" | "IDENTITY" | "COMPASS",
+    Readonly<Record<string, AvatarValue>>
+  >
+>;
 
 // The files of one quiz of the old site: the export of quiz-conversion-bot and
 // the effects of its questions. Its upload bundle is made from them
@@ -29,7 +40,7 @@ export interface MockOrientationReply {
   description: string | null;
   color: string | null;
   logoUrl: string | null;
-  avatar: null;
+  avatar: string | null;
   explanation: string | null;
   linkedOrientations: string[];
   surveyId: string;

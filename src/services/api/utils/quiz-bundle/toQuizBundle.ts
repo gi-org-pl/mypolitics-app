@@ -6,10 +6,11 @@ import {
   type QuizBundle,
   quizBundleSchema,
 } from "@/services/api/schemas/quizBundle";
-import type { LegacyQuizFiles } from "@/types/quiz-mock";
+import type { LegacyQuizFiles, QuizBundleAvatars } from "@/types/quiz-mock";
 import type { OwnResultModule } from "@/types/results";
 import { uniqueBy } from "@/utils/array/uniqueBy";
 
+import { toBundleAvatars } from "./toBundleAvatars";
 import { toBundleAxis } from "./toBundleAxis";
 import { toBundleSurvey } from "./toBundleSurvey";
 
@@ -17,15 +18,24 @@ import { toBundleSurvey } from "./toBundleSurvey";
 // the API, made from the export of quiz-conversion-bot and the effects of its
 // questions, with the app's own list of the quiz as its result sections (each
 // without its identifier, which the API gives). The project is named after
-// the quiz. An axis whose pole the quiz does not have is left out; of two
-// axes with one identifier the first is kept. Files that do not fit their
-// schemas, and a bundle the API would not take, throw.
+// the quiz, and its orientations get the avatars given for them
+// (`toBundleAvatars`). An axis whose pole the quiz does not have is left out;
+// of two axes with one identifier the first is kept. Files that do not fit
+// their schemas, and a bundle the API would not take, throw.
 export const toQuizBundle = (
   { quiz, effects }: LegacyQuizFiles,
   resultModules: readonly OwnResultModule[],
+  avatars: QuizBundleAvatars = {},
 ): QuizBundle => {
   const legacyQuiz = legacyQuizSchema.parse(quiz);
-  const survey = toBundleSurvey(legacyQuiz, legacyEffectsSchema.parse(effects));
+  const bundleSurvey = toBundleSurvey(
+    legacyQuiz,
+    legacyEffectsSchema.parse(effects),
+  );
+  const survey = {
+    ...bundleSurvey,
+    orientations: toBundleAvatars(bundleSurvey.orientations, avatars),
+  };
   const namesById = new Map(
     survey.orientations.map(({ id, generalName }) => [id, generalName.pl]),
   );
