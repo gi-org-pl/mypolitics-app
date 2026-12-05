@@ -77,7 +77,7 @@ describe("resolveHeader()", () => {
       const header = resolveWith([
         toHeader({
           orientationIds: ["party-left", "party-right"],
-          values: { "label.link": "Zobacz stronę" },
+          copies: { "label.link": "Zobacz stronę" },
         }),
       ]);
 
@@ -100,7 +100,7 @@ describe("resolveHeader()", () => {
         resolveWith([
           toHeader({
             orientationIds: ["socialist"],
-            values: { "label.compare": "Z kandydatem" },
+            copies: { "label.compare": "Z kandydatem" },
           }),
         ])?.compareLabel,
       ).toBe("Z kandydatem");
@@ -137,8 +137,10 @@ describe("resolveHeader()", () => {
         resolveWith([
           toHeader({
             orientationIds: ["socialist"],
-            values: {
+            config: {
               lowMatch: "named",
+            },
+            copies: {
               "label.lowMatch":
                 "Żadna tożsamość nie jest wystarczająco blisko.",
             },
@@ -164,7 +166,7 @@ describe("resolveHeader()", () => {
           [
             toHeader({
               orientationIds: ["socialist"],
-              values: { lowMatch: "named" },
+              config: { lowMatch: "named" },
             }),
           ],
           result,

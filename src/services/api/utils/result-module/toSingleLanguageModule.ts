@@ -1,16 +1,15 @@
 import type { OwnResultModule } from "@/types/results";
-
-import { toSingleLanguageValue } from "./toSingleLanguageValue";
+import { pickTranslation } from "@/utils/text/pickTranslation";
 
 // A record of the app's own list as the API would send it for one language:
-// every value that holds each language is the text of that language.
+// every text is the text of that language, and the settings stay as they are.
 export const toSingleLanguageModule = (
   record: OwnResultModule,
   language: string,
 ) => ({
   ...record,
-  values: record.values.map(({ key, value }) => ({
+  copies: (record.copies ?? []).map(({ key, value }) => ({
     key,
-    value: toSingleLanguageValue(value, language),
+    value: pickTranslation(value, language),
   })),
 });

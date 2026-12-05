@@ -53,10 +53,12 @@ describe("resolveNolanChart()", () => {
       expect(
         resolve({
           axisIds: ["compass-x", "compass-y"],
-          values: {
+          config: {
+            "color.topLeft": "#ff0000",
+          },
+          copies: {
             "label.centre": "Centrum",
             "label.topLeftModerate": "Lewica",
-            "color.topLeft": "#ff0000",
           },
         }),
       ).toMatchObject({ labels, colors });
@@ -65,17 +67,19 @@ describe("resolveNolanChart()", () => {
     it("returns each label and each colour by the name behind the prefix of its key, and no other", () => {
       const resolved = resolve({
         axisIds: ["compass-x", "compass-y"],
-        values: {
+        config: {
+          marker: 20,
+          "color.topLeft": " #ff0000 ",
+          "color.bottomRight": "#7c3aed",
+          "color.centre": "#000000",
+        },
+        copies: {
           description: "Dwie osie.",
           title: "Kompas",
-          marker: 20,
           "label.link": "Strona",
           "label.centre": "  Centrum\n",
           "label.topLeftExtremeShort": "Aut. lewica",
           "label.note": "Uwaga",
-          "color.topLeft": " #ff0000 ",
-          "color.bottomRight": "#7c3aed",
-          "color.centre": "#000000",
         },
       });
 
@@ -89,18 +93,20 @@ describe("resolveNolanChart()", () => {
       });
     });
 
-    it("leaves out a label that is blank or is not a text, and a colour that does not pass the colour check", () => {
+    it("leaves out a label that is blank, and a colour that does not pass the colour check", () => {
       const resolved = resolve({
         axisIds: ["compass-x", "compass-y"],
-        values: {
-          "label.centre": " \n ",
-          "label.topLeftModerate": 7,
-          "label.topRightModerate": 8,
-          "label.bottomLeftModerate": "Lewica wolnościowa",
+        config: {
           "color.topLeft": "red",
           "color.topRight": "var(--gi-red)",
           "color.bottomLeft": 7,
           "color.bottomRight": "#7c3aed",
+        },
+        copies: {
+          "label.centre": " \n ",
+          "label.topLeftModerate": "",
+          "label.topRightModerate": "\t",
+          "label.bottomLeftModerate": "Lewica wolnościowa",
         },
       });
 
@@ -185,6 +191,64 @@ describe("resolveNolanChart()", () => {
           { ...moduleQuizContext, survey },
         ),
       ).toBeUndefined();
+    });
+  });
+
+  describe("given a result with answers", () => {
+    it("adds how the answers built the position, on the record's own axes", () => {
+      const resolved = resolve({ axisIds: ["compass-x", "compass-y"] });
+
+      expect(resolved?.contributions).toBeDefined();
+      expect(Array.isArray(resolved?.contributions?.arrows)).toBe(true);
+    });
+  });
+
+  // q1 and q2 both score the horizontal axis, from two categories: the first
+  // answer of q1 goes left, the second answer of q2 goes right. A prioritised
+  // economy counts twice.
+  describe("given a result whose taker prioritised a category", () => {
+    const survey = {
+      ...moduleQuiz,
+      categories: moduleQuiz.categories.map((category) =>
+        category.id === "economy" ? { ...category, weight: 2 } : category,
+      ),
+      questions: moduleQuiz.questions.map((question) =>
+        question.id === "q2"
+          ? { ...question, categoryId: "society" }
+          : question,
+      ),
+    };
+    const answers = [
+      { questionId: "q1", answerId: "q1-a1" },
+      { questionId: "q2", answerId: "q2-a2" },
+    ];
+    const resolveWith = (prioritizedCategoryIds?: string[]) =>
+      resolve(
+        { axisIds: ["compass-x", "compass-y"] },
+        { survey, result: { scores: {}, answers, prioritizedCategoryIds } },
+      )?.contributions?.position;
+
+    it("weighs the questions of that category in how the position was built", () => {
+      const plain = resolveWith();
+      const weighed = resolveWith(["economy"]);
+
+      expect(plain).toBeDefined();
+      expect(weighed?.x).toBeLessThan(plain?.x ?? 0);
+    });
+  });
+
+  describe("given a result without answers", () => {
+    it("adds nothing about how the position was built", () => {
+      const resolved = resolve(
+        { axisIds: ["compass-x", "compass-y"] },
+        {
+          ...moduleQuizContext,
+          result: { ...moduleQuizContext.result, answers: [] },
+        },
+      );
+
+      expect(resolved).toBeDefined();
+      expect(resolved).not.toHaveProperty("contributions");
     });
   });
 });

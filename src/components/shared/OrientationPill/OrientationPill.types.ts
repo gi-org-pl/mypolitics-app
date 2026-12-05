@@ -21,5 +21,5 @@ export interface OrientationPillProps {
   orientation: Pick<Orientation, "name" | "imageUrl" | "color" | "avatar">;
   variant?: OrientationPillVariant;
   onRemove?: () => void; // target only: the remove button
-  handleProps?: HTMLAttributes<HTMLSpanElement>; // pool and panel: what the drag layer puts on the grip
+  handleProps?: HTMLAttributes<HTMLSpanElement>; // pool and panel: what the drag layer puts on the pill, which is then picked up anywhere on it
 }

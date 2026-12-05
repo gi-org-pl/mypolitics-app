@@ -1,6 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 import type { CSSProperties } from "react";
 
+import { ResultRing } from "@/components/shared/ResultRing/ResultRing";
 import { getLongestWordLength } from "@/utils/text/getLongestWordLength";
 import { toSingleLine } from "@/utils/text/toSingleLine";
 
@@ -13,7 +14,6 @@ import { ResultsHeaderConfidence } from "./ResultsHeaderConfidence/ResultsHeader
 import { ResultsHeaderLinkButton } from "./ResultsHeaderLinkButton/ResultsHeaderLinkButton";
 import { ResultsHeaderLowMatchNotice } from "./ResultsHeaderLowMatchNotice/ResultsHeaderLowMatchNotice";
 import { ResultsHeaderNoMatchMark } from "./ResultsHeaderNoMatchMark/ResultsHeaderNoMatchMark";
-import { ResultsHeaderRing } from "./ResultsHeaderRing/ResultsHeaderRing";
 import { ResultsHeaderSlogan } from "./ResultsHeaderSlogan/ResultsHeaderSlogan";
 import { ResultsHeaderTabs } from "./ResultsHeaderTabs/ResultsHeaderTabs";
 import { getHeaderResult } from "./utils/getHeaderResult";
@@ -45,7 +45,7 @@ export const ResultsHeader = ({
         <div className="flex flex-col gap-6 @xl:min-h-[79px] @xl:flex-row @xl:items-center @xl:justify-between @xl:gap-2.5">
           <div className="flex min-h-[67px] min-w-0 items-center gap-4">
             {result ? (
-              <ResultsHeaderRing
+              <ResultRing
                 confidence={result.confidence}
                 band={result.band}
                 imageUrl={result.imageUrl}

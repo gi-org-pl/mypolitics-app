@@ -71,3 +71,24 @@ export interface AvatarSymbolOutfit {
   chest?: string;
   neck?: { part: string; color?: string };
 }
+
+// One key of a kind of the avatar string: the avatar field it sets
+// ("style", "preset", "symbol", "part.<slot>", "color.<slot>", "emoji") and,
+// for a field of ids, its values - value n is `values[n - 1]`. Values are
+// only ever appended: a number once given keeps its meaning for good.
+export interface AvatarRegistryKey {
+  field: string;
+  values?: readonly string[];
+}
+
+// A kind of avatar the string can describe, with its keys by number.
+export interface AvatarRegistryKind {
+  name: string;
+  keys: Readonly<Record<number, AvatarRegistryKey>>;
+}
+
+// An orientation's avatar as the string carries it: an emoji, or a drawing
+// from the avatar system (a person of style 01 or 04, a symbol of style 05).
+export type AvatarValue =
+  | { kind: "emoji"; emoji: string }
+  | { kind: "drawing"; config: AvatarConfig };

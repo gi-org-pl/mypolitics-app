@@ -2,7 +2,6 @@ import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-
 import {
   AXIS_LINE_BACKGROUND_CLASS_NAME,
   AXIS_LINE_BORDER_CLASS_NAME,
@@ -11,6 +10,7 @@ import { GLYPH_ADDRESS, PORTRAIT_ADDRESS } from "@/constants/image.fixtures";
 import { FILL_CLASS_NAME, MOVE_CLASS_NAME } from "@/constants/motion";
 import type { AxisEntry } from "@/types/axis";
 import type { Orientation } from "@/types/orientation";
+import { AVATAR_IDENTITIES } from "@/utils/avatar/config/avatarIdentities.fixtures";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 import { UniversalAxis } from "./UniversalAxis";
 
@@ -1702,5 +1702,31 @@ describe("<UniversalAxis /> - the details of an orientation", () => {
       screen.getByRole("button", { name: "Szczegóły: Orientation A" }),
     ).toBeInTheDocument();
     expect(screen.getAllByRole("button")).toHaveLength(1);
+  });
+
+  describe("given orientations with avatars", () => {
+    const avatar = AVATAR_IDENTITIES[0].config;
+
+    it("draws each side's cap and the comparison as the avatar, not the image", () => {
+      renderWithI18n(
+        <UniversalAxis
+          start={{ orientation: { ...orientationA, avatar }, value: 60 }}
+          end={{ orientation: { ...orientationB, avatar }, value: 40 }}
+          comparison={{ orientation: { ...friend, avatar }, value: 30 }}
+        />,
+      );
+
+      for (const id of [
+        "universal-axis-cap-start",
+        "universal-axis-cap-end",
+        "universal-axis-comparison-image",
+      ]) {
+        const place = screen.getByTestId(id);
+
+        expect(
+          place.querySelector("[data-testid=avatar-renderer]"),
+        ).toHaveClass("size-full");
+      }
+    });
   });
 });
