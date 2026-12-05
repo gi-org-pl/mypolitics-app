@@ -294,6 +294,10 @@ msgstr "The address {email} belongs to an account created with {ownerName}. Sign
 msgid "Adres e-mail"
 msgstr "E-mail address"
 
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextLinkForm/RichTextLinkForm.tsx:28
+msgid "Adres linku"
+msgstr "Link address"
+
 #: src/components/account/AccountSetupForm/AccountSetupFormConsents/AccountSetupFormConsents.tsx:58
 msgid "Akceptuję"
 msgstr "I accept"
@@ -513,6 +517,10 @@ msgstr "Facebook"
 #: src/constants/home.ts:287
 msgid "Filozoficzny"
 msgstr "Philosophical"
+
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextToolbar.tsx:25
+msgid "Formatowanie"
+msgstr "Formatting"
 
 #: src/components/shared/Footer/FooterLeft/FooterLeft.tsx:26
 msgid "Generacja Innowacja"
@@ -741,6 +749,10 @@ msgctxt "checkpoint-position-puzzle-miss"
 msgid "Ktoś inny jest Tobie najbliższy. Kto? Teraz nie powiemy!"
 msgstr "Someone else is closest to you. Who? We are not telling yet!"
 
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextToolbar.tsx:39
+msgid "Kursywa"
+msgstr "Italic"
+
 #: src/components/results/NolanChart/ContributionsDialog/utils/useArrowMoves.ts:16
 msgid "lekko"
 msgstr "slightly"
@@ -773,6 +785,15 @@ msgstr "Counting, but happy about it"
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts:14
 msgid "Liczymy, nie oceniamy"
 msgstr "Counting, not judging"
+
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextLinkForm/RichTextLinkForm.tsx:19
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextToolbar.tsx:48
+msgid "Link"
+msgstr "Link"
+
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextToolbar.tsx:62
+msgid "Lista"
+msgstr "List"
 
 #: src/root.tsx:66
 #: src/root.tsx:69
@@ -1174,6 +1195,10 @@ msgstr "Preview of the myPolitics quiz results"
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts:28
 msgid "Podstawowe"
 msgstr "Primary"
+
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextToolbar.tsx:30
+msgid "Pogrubienie"
+msgstr "Bold"
 
 #: src/components/results/MultiAxisChart/GroupListItem/GroupListItem.tsx:51
 msgid "Pokaż grupę"
@@ -1804,6 +1829,10 @@ msgstr "A hidden character is close to you"
 msgid "Usuń"
 msgstr "Delete"
 
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextLinkForm/RichTextLinkForm.tsx:45
+msgid "Usuń link"
+msgstr "Remove the link"
+
 #: src/components/editor/ImageDrop/ImageDrop.tsx:63
 msgid "Usuń obraz"
 msgstr "Remove the image"
@@ -1927,6 +1956,10 @@ msgstr "Enter the name we will sign your quizzes with."
 #: src/components/survey/SurveyEmailCapture/SurveyEmailCaptureField/SurveyEmailCaptureField.tsx:56
 msgid "Wpisz pełny adres e-mail, na przykład twoj@mail.com."
 msgstr "Enter a full e-mail address, for example your@mail.com."
+
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextLinkForm/RichTextLinkForm.tsx:34
+msgid "Wpisz pełny adres zaczynający się od https://"
+msgstr "Enter a full address starting with https://"
 
 #: src/constants/quiz-draft.ts:258
 msgid "Wpisz treść odpowiedzi"
@@ -2100,6 +2133,10 @@ msgstr "Close"
 #: src/components/shared/Header/Header.tsx:51
 msgid "Zamknij menu nawigacji"
 msgstr "Close navigation menu"
+
+#: src/components/editor/RichTextField/RichTextToolbar/RichTextLinkForm/RichTextLinkForm.tsx:41
+msgid "Zapisz"
+msgstr "Save"
 
 #: src/components/survey/SurveyEmailCapture/SurveyEmailCapture.tsx:38
 msgid "Zapisz swoje wyniki!"
