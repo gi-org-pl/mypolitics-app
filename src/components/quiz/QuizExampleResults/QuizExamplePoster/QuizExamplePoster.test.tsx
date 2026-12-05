@@ -18,10 +18,10 @@ describe("<QuizExamplePoster />", () => {
       );
 
       expect(
-        screen.getByRole("heading", {
-          level: 1,
+        screen.getAllByRole("heading", {
+          level: 3,
           name: example.leader?.name,
-        }),
+        })[0],
       ).toBeInTheDocument();
       expect(container.firstElementChild?.className).toContain(
         "[&_[role=tablist]]:hidden",
