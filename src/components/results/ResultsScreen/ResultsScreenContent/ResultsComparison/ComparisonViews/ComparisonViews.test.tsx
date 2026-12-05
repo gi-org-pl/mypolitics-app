@@ -42,7 +42,10 @@ describe("<ComparisonViews />", () => {
       renderViews(orientationComparison);
 
       expect(queryQuestions()).toBeVisible();
-      expect(screen.queryByRole("region")).not.toBeInTheDocument();
+      // No module: only the two cards of where they agree and differ.
+      expect(
+        screen.getAllByRole("region").map((region) => region.ariaLabel),
+      ).toEqual(["Tu się zgadzacie", "Tu się różnicie"]);
     });
 
     it("draws no switch, and is no tab panel", () => {
@@ -92,8 +95,9 @@ describe("<ComparisonViews />", () => {
       expect(panel).toContainElement(
         screen.getByRole("region", { name: "Tożsamość" }),
       );
+      // Every module, and the two cards of where the two agree and differ.
       expect(screen.getAllByRole("region")).toHaveLength(
-        moduleTaker.resolved.modules.length,
+        moduleTaker.resolved.modules.length + 2,
       );
       expect(
         screen.getAllByRole("img", { name: /porównanie z Znajomy/ }).length,
@@ -127,7 +131,10 @@ describe("<ComparisonViews />", () => {
 
       expect(panel).toHaveAttribute("id", "panel-compared-questions");
       expect(panel).toContainElement(queryQuestions());
-      expect(screen.queryByRole("region")).not.toBeInTheDocument();
+      // No module: only the two cards of where they agree and differ.
+      expect(
+        screen.getAllByRole("region").map((region) => region.ariaLabel),
+      ).toEqual(["Tu się zgadzacie", "Tu się różnicie"]);
     });
   });
 

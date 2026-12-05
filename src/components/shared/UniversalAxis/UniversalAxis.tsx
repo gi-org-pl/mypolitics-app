@@ -15,11 +15,19 @@ import { FILL_CLASS_NAME, MOVE_CLASS_NAME } from "@/constants/motion";
 import type { AxisLayout, AxisSideLayout } from "@/types/axis";
 import { getAxisLayout } from "@/utils/axis/getAxisLayout";
 import { isLightColor } from "@/utils/color/isLightColor";
+import { layoutAxisMarkers } from "@/utils/comparison/markers/layoutAxisMarkers";
 import { getImageKind } from "@/utils/url/getImageKind";
 
-import { LABEL_CLASS_NAME } from "./UniversalAxis.constants";
+import { AxisGroupMarker } from "./AxisGroupMarker/AxisGroupMarker";
+import {
+  GROUP_MARKER_GAP,
+  GROUP_MARKER_SIZE,
+  LABEL_CLASS_NAME,
+  VALUE_CLEARANCE,
+} from "./UniversalAxis.constants";
 import type { AxisSide, UniversalAxisProps } from "./UniversalAxis.types";
 import { getTextClassName } from "./utils/getTextClassName";
+import { isValueCovered } from "./utils/isValueCovered";
 import { useUncoverLateFill } from "./utils/useUncoverLateFill";
 
 const VALUE_CLASS_NAME = "text-xs leading-none font-bold whitespace-nowrap";
@@ -140,17 +148,35 @@ export const UniversalAxis = ({
   isMasked = false,
   showLabels = false,
   description,
+  group = [],
 }: UniversalAxisProps) => {
   const { t } = useLingui();
   const fillRefs = useUncoverLateFill();
-  const layout = getAxisLayout({
+  const isGroup = group.length > 0;
+  const axisLayout = getAxisLayout({
     start,
     end,
-    comparison,
+    comparison: isGroup ? undefined : comparison,
     marker,
     showValues,
     isMasked,
   });
+  const groupPositions = layoutAxisMarkers(
+    group.map(({ value }) => value ?? 0),
+    { size: GROUP_MARKER_SIZE, gap: GROUP_MARKER_GAP, min: 0, max: 100 },
+  );
+  // A number a marker of a group would cover is not written.
+  const uncover = (side: AxisSide, entry: AxisSideLayout | null) =>
+    entry && isValueCovered(side, entry.width, groupPositions, VALUE_CLEARANCE)
+      ? { ...entry, valuePlacement: "hidden" as const }
+      : entry;
+  const layout = isGroup
+    ? {
+        ...axisLayout,
+        start: uncover("start", axisLayout.start),
+        end: uncover("end", axisLayout.end),
+      }
+    : axisLayout;
 
   const hasStartAnchor = layout.mode === "empty" || layout.start !== null;
   const hasEndAnchor = layout.end !== null;
@@ -179,10 +205,19 @@ export const UniversalAxis = ({
 
     return t`porównanie z ${name}: ${value}%`;
   };
+  const describeGroup = () =>
+    group.map(({ orientation, value }) => {
+      const name = orientation.name ?? "";
+
+      return showValues && value !== undefined
+        ? t`porównanie z ${name}: ${Math.round(value)}%`
+        : t`porównanie z ${name}`;
+    });
   const descriptionParts = [
     describeEntry(layout.start),
     describeEntry(layout.end),
     describeComparison(layout.comparison),
+    ...describeGroup(),
   ].filter((part) => part !== null);
   const ownDescription =
     descriptionParts.length > 0 ? descriptionParts.join(", ") : t`Brak wyniku`;
@@ -246,6 +281,18 @@ export const UniversalAxis = ({
         )}
         {layout.start && renderCap("start", layout.start, !isDoubleSided)}
         {layout.end && renderCap("end", layout.end, !isDoubleSided)}
+
+        {isGroup && (
+          <div className={`absolute inset-y-0 ${laneClassName}`}>
+            {group.map(({ orientation }, index) => (
+              <AxisGroupMarker
+                key={orientation.id}
+                orientation={orientation}
+                position={groupPositions[index]}
+              />
+            ))}
+          </div>
+        )}
 
         {layout.comparison && (
           <div

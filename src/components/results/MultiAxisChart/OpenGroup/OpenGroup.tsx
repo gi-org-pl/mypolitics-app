@@ -7,6 +7,7 @@ import { FADE_IN_CLASS_NAME } from "@/constants/motion";
 import { GROUP_CONTROL_CLASS_NAME } from "../MultiAxisChart.constants";
 import type { AxisComparison, AxisGroup } from "../MultiAxisChart.types";
 import { getAxisComparison } from "../utils/getAxisComparison";
+import { getAxisGroup } from "../utils/getAxisGroup";
 import { getLeadName } from "../utils/getLeadName";
 import { useGroupName } from "../utils/useGroupName";
 import { GroupMarker } from "./GroupMarker/GroupMarker";
@@ -15,6 +16,7 @@ interface OpenGroupProps {
   group: AxisGroup;
   marker?: number | false;
   comparison?: AxisComparison;
+  comparisons?: AxisComparison[]; // every other of a group
   onClose: () => void;
   onCloseControlFocusChange?: (isFocused: boolean) => void;
 }
@@ -23,6 +25,7 @@ export const OpenGroup = ({
   group,
   marker,
   comparison,
+  comparisons,
   onClose,
   onCloseControlFocusChange,
 }: OpenGroupProps) => {
@@ -44,6 +47,7 @@ export const OpenGroup = ({
           end={headline.end}
           marker={false}
           comparison={getAxisComparison(headline, comparison)}
+          group={getAxisGroup(headline, comparisons)}
           showLabels
         />
         <div className="relative flex flex-col gap-3">
@@ -55,6 +59,7 @@ export const OpenGroup = ({
               end={axis.end}
               marker={false}
               comparison={getAxisComparison(axis, comparison)}
+              group={getAxisGroup(axis, comparisons)}
               showLabels
             />
           ))}

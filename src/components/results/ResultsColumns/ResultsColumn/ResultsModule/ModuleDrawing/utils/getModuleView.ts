@@ -1,7 +1,7 @@
 import type { DrawnModuleType, ResolvedModule } from "@/types/results";
 
 import type { ModulesComparison } from "../../../../ResultsColumns.types";
-import { MODULE_DRAWERS } from "../ModuleDrawing.constants";
+import { GROUP_MODULE_TYPES, MODULE_DRAWERS } from "../ModuleDrawing.constants";
 import type {
   ModuleDrawer,
   ModuleProps,
@@ -16,11 +16,13 @@ import { findComparedModule } from "./comparison/findComparedModule";
 // With a comparison the props carry the other side as well: what the row of
 // the table makes out of the same module resolved from the other result.
 // When the other result does not draw that module, it is drawn for one side
-// alone.
+// alone. With a group, the module types that can draw several people are
+// also handed every other of the group, as `comparisons`.
 export const getModuleView = (
   module: ResolvedModule,
   texts: ModuleTexts,
   comparison?: ModulesComparison,
+  group: readonly ModulesComparison[] = [],
 ): ModuleView => {
   // Each row of the table pairs a component with the mappers of its own
   // type. A lookup by the type of a module that can be of any type cannot
@@ -30,6 +32,13 @@ export const getModuleView = (
   ] as ModuleDrawer<DrawnModuleType>;
   const other = comparison && findComparedModule(module, comparison.modules);
   const props = toProps(module, texts);
+  const comparisons = GROUP_MODULE_TYPES.has(module.type)
+    ? group.flatMap((side) => {
+        const sideModule = findComparedModule(module, side.modules);
+
+        return sideModule ? [toComparison(sideModule, side.orientation)] : [];
+      })
+    : [];
 
   return {
     Component,
@@ -37,6 +46,7 @@ export const getModuleView = (
       ? ({
           ...props,
           comparison: toComparison(other, comparison.orientation),
+          ...(comparisons.length > 1 ? { comparisons } : {}),
         } as ModuleProps)
       : props,
   };

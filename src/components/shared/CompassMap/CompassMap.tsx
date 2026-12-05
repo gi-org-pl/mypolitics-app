@@ -6,13 +6,18 @@ import { CompassMapTrail } from "./CompassMapTrail/CompassMapTrail";
 import { OrientationMarker } from "./OrientationMarker/OrientationMarker";
 import { QuadrantGrid } from "./QuadrantGrid/QuadrantGrid";
 import { TakerDot } from "./TakerDot/TakerDot";
+import { getMarkerPositions } from "./utils/getMarkerPositions";
 
 // The square map of a compass: four quadrants, the one the taker stands in
 // filled when the position is moderate or extreme, the route travelled so
-// far as a dotted line, the taker's dot with its halo, and the other side of
-// a comparison - in that order, the last on top. On a filled quadrant that
-// is dark, or has no colour of its own, the dot gets a white ring. It is as wide as its parent
-// and always square. Nothing on it can be pressed, hovered or focused.
+// far as a dotted line, then every halo - the taker's, and the hatched disc
+// of each other side of a comparison at its true point - and above all of
+// them the taker's dot and the mark of every other side. The dot and the
+// marks are placed by the marker layout, so none covers another; the halos
+// stay on the true points and may overlap. On a filled quadrant that is
+// dark, or has no colour of its own, the dot gets a white ring. It is as wide
+// as its parent and always square. Nothing on it can be pressed, hovered or
+// focused.
 //
 // With a description the map is one image. Without one it has no role and no
 // name of its own, and the parent describes it.
@@ -22,10 +27,26 @@ export const CompassMap = ({
   trail,
   otherOrientation,
   otherPosition,
+  others,
   description,
 }: CompassMapProps) => {
   const filledQuadrant =
     position && position.level !== "centre" ? position.quadrant : null;
+  const sides =
+    others ??
+    (otherPosition
+      ? [{ orientation: otherOrientation, position: otherPosition }]
+      : []);
+  const points = [
+    ...(position ? [position] : []),
+    ...sides.map((side) => side.position),
+  ];
+  // Alone, the taker's dot stands exactly on its point.
+  const marks = sides.length > 0 ? getMarkerPositions(points) : points;
+  const sideMarks = position ? marks.slice(1) : marks;
+  const isOnDarkFill =
+    filledQuadrant !== null &&
+    isDarkFill(getSafeColor(quadrants?.[filledQuadrant]?.color));
 
   return (
     <div
@@ -39,18 +60,35 @@ export const CompassMap = ({
       {position && (
         <TakerDot
           position={position}
-          isOnDarkFill={
-            filledQuadrant !== null &&
-            isDarkFill(getSafeColor(quadrants?.[filledQuadrant]?.color))
-          }
+          isOnDarkFill={isOnDarkFill}
+          layer="halo"
         />
       )}
-      {otherPosition && (
+      {sides.map((side, index) => (
         <OrientationMarker
-          orientation={otherOrientation}
-          position={otherPosition}
+          key={side.orientation?.id ?? index}
+          orientation={side.orientation}
+          position={side.position}
+          layer="halo"
+        />
+      ))}
+      {position && (
+        <TakerDot
+          position={position}
+          dotPosition={marks[0]}
+          isOnDarkFill={isOnDarkFill}
+          layer="marker"
         />
       )}
+      {sides.map((side, index) => (
+        <OrientationMarker
+          key={side.orientation?.id ?? index}
+          orientation={side.orientation}
+          position={side.position}
+          markerPosition={sideMarks[index]}
+          layer="marker"
+        />
+      ))}
     </div>
   );
 };

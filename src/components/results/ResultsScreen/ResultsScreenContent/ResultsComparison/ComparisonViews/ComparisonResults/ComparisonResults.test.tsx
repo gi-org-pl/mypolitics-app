@@ -5,6 +5,7 @@ import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import {
   friendComparison,
+  groupComparison,
   moduleTaker,
   orientationComparison,
 } from "../../ResultsComparison.fixtures";
@@ -122,6 +123,28 @@ describe("<ComparisonResults />", () => {
         moduleTaker.resolved.modules.length,
       );
       expect(getMarks()).toHaveLength(0);
+    });
+  });
+
+  describe("given a group", () => {
+    it("draws the matrix of pairs first, then every module", () => {
+      renderResults({ comparison: groupComparison });
+
+      expect(getRegionNames()[0]).toBe("Zgodność par");
+      expect(screen.getAllByRole("region")).toHaveLength(
+        moduleTaker.resolved.modules.length + 1,
+      );
+      expect(screen.getAllByTestId("pair-matrix-cell")).toHaveLength(3);
+    });
+  });
+
+  describe("given one friend", () => {
+    it("draws no matrix", () => {
+      renderResults();
+
+      expect(
+        screen.queryByRole("region", { name: "Zgodność par" }),
+      ).not.toBeInTheDocument();
     });
   });
 });

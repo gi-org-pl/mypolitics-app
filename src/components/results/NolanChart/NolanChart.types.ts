@@ -62,6 +62,7 @@ export interface NolanChartProps {
   quadrants: NolanQuadrants;
   centreName?: string;
   comparison?: NolanComparison;
+  comparisons?: NolanComparison[]; // every other of a group, each a mark on the map
   onStatsClick?: () => void;
   onInfoClick?: () => void;
 }

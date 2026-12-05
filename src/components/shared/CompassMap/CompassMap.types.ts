@@ -16,11 +16,22 @@ export type CompassMapQuadrants = Partial<
   Record<NolanQuadrantKey, { color?: string }>
 >;
 
+// Which marks of a point a component draws: both its halo and its mark, or
+// one of the two, when a map draws every halo below every mark.
+export type MapLayer = "both" | "halo" | "marker";
+
+// One other of a comparison on the map: who they are and their true point.
+export interface CompassMapOther {
+  orientation?: Orientation;
+  position: CompassMapPoint;
+}
+
 export interface CompassMapProps {
   quadrants?: CompassMapQuadrants;
   position: CompassMapPosition | null; // the taker: the dot, its halo and the filled quadrant. null = none of the three
   trail?: CompassMapPoint[]; // the route, oldest point first: a dotted line through the points. Fewer than two distinct points = no line
   otherOrientation?: Orientation; // the other side of a comparison
   otherPosition?: CompassMapPoint | null;
+  others?: CompassMapOther[]; // the others of a group. Given = otherOrientation and otherPosition are not drawn
   description?: string; // given: the map is one image with this description. Absent: the parent describes it
 }

@@ -22,6 +22,7 @@ export const IS_CHOICE_OPEN: Record<ComparisonStatus, boolean> = {
   [ComparisonStatus.Fetching]: false,
   [ComparisonStatus.Refused]: true,
   [ComparisonStatus.Comparing]: false,
+  [ComparisonStatus.Restoring]: false,
 };
 
 // The views of a comparison, by what kind the other side is, in the order of
