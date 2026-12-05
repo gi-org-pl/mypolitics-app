@@ -113,7 +113,7 @@ export function SurveyAnswer({
         {title}
       </span>
       {isShortcutShown && shortcut !== undefined && (
-        <SurveyAnswerShortcut digit={shortcut} />
+        <SurveyAnswerShortcut label={shortcut} />
       )}
     </button>
   );

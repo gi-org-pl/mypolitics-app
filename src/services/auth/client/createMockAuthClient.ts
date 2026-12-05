@@ -5,7 +5,6 @@ import {
 } from "@/services/auth/schemas/mockAuthState";
 import { toAccount } from "@/services/auth/utils/toAccount";
 import type {
-  AuthAccount,
   AuthClient,
   IdentityProvider,
   SignInOptions,

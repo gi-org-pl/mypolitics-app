@@ -1,5 +1,5 @@
 import { i18n } from "@lingui/core";
-import { cleanup, screen } from "@testing-library/react";
+import { cleanup, fireEvent, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it } from "vitest";
 
@@ -292,6 +292,33 @@ describe("<SurveyQuestionExplanation />", () => {
       expect(
         screen.getByRole("button", { name: "A concordat is…" }),
       ).toBeVisible();
+    });
+  });
+
+  describe("when Space is pressed", () => {
+    it("opens the explanation, and closes it on the next press", () => {
+      renderExplanation();
+      const toggle = screen.getByRole("button", { name: PREVIEW });
+
+      expect(toggle).toHaveAttribute("aria-keyshortcuts", "Space");
+
+      fireEvent.keyDown(window, { key: " ", code: "Space" });
+      expect(toggle).toHaveAttribute("aria-expanded", "true");
+
+      fireEvent.keyDown(window, { key: " ", code: "Space" });
+      expect(toggle).toHaveAttribute("aria-expanded", "false");
+    });
+  });
+
+  describe("while Ctrl is held", () => {
+    it("shows Space below the explanation", () => {
+      renderExplanation();
+
+      fireEvent.keyDown(window, { key: "Control", code: "ControlLeft" });
+
+      expect(screen.getByTestId("survey-shortcut-below")).toHaveTextContent(
+        "Spacja",
+      );
     });
   });
 });
