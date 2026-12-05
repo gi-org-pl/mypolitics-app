@@ -159,10 +159,16 @@ export const useDraftAutosave = (
   // Sending for review and withdrawing: the pending save is flushed and
   // awaited, then the store changes the status at the revision it saved. A
   // failed save or a refused change leaves the draft as it was. A review note
-  // is shown until the next send, so sending takes it out first.
+  // is shown until the next send, so sending takes it out first - and puts it
+  // back in memory when the send fails, for the next save to keep.
   const changeReview = useCallback(
     async (action: "requestReview" | "withdraw"): Promise<boolean> => {
       const current = draftRef.current;
+      const keepNote = () => {
+        if (current.review?.note === undefined) return;
+        draftRef.current = { ...draftRef.current, review: current.review };
+        setDraft(draftRef.current);
+      };
 
       if (action === "requestReview" && current.review?.note !== undefined) {
         draftRef.current = {
@@ -173,7 +179,11 @@ export const useDraftAutosave = (
         changeStatus("unsaved");
       }
 
-      if (!(await saveNow())) return false;
+      if (!(await saveNow())) {
+        keepNote();
+
+        return false;
+      }
 
       ownRevisionRef.current = revisionRef.current + 1;
 
@@ -189,6 +199,8 @@ export const useDraftAutosave = (
           result.error === "conflict" ? "conflict" : "failed",
           result.error,
         );
+
+        keepNote();
 
         return false;
       }

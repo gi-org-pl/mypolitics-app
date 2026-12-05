@@ -39,6 +39,25 @@ describe("useReviewFlow", () => {
     });
   });
 
+  describe("when the action throws", () => {
+    it("is no longer busy and closes the confirmation", async () => {
+      const { result } = renderHook(() =>
+        useReviewFlow(
+          vi.fn(() => Promise.reject(new Error("blocked"))),
+          vi.fn(async () => true),
+        ),
+      );
+
+      act(() => result.current.open("send"));
+      await act(() => result.current.confirm());
+
+      expect([result.current.modal, result.current.isBusy]).toEqual([
+        undefined,
+        false,
+      ]);
+    });
+  });
+
   describe("when withdrawing is confirmed", () => {
     it("withdraws", async () => {
       const onWithdraw = vi.fn(async () => true);

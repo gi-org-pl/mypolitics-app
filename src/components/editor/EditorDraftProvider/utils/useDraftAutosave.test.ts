@@ -339,6 +339,34 @@ describe("useDraftAutosave()", () => {
       expect((await storedDraft(store))?.review?.note).toBeUndefined();
     });
 
+    it.each([
+      ["the store refuses the send", "requestReview"],
+      ["the pending save fails", "save"],
+    ] as const)("keeps the review note when %s", async (_, refused) => {
+      const store = createMemoryDraftStore();
+      const noted: QuizDraft = {
+        ...createTestDraft(),
+        review: { note: "Popraw pytanie 2" },
+      };
+
+      await store.create(noted);
+      const refusing = {
+        ...store,
+        [refused]: () =>
+          Promise.resolve({ ok: false as const, error: "storage" as const }),
+      };
+      const hook = renderHook(() => useDraftAutosave(refusing, noted));
+
+      let sent = true;
+      await act(async () => {
+        sent = await hook.result.current.requestReview();
+      });
+
+      expect(sent).toBe(false);
+      expect(hook.result.current.draft.review?.note).toBe("Popraw pytanie 2");
+      expect(hook.result.current.status).toBe("failed");
+    });
+
     it("can be withdrawn back to a draft", async () => {
       const { store, hook } = await setup();
 
