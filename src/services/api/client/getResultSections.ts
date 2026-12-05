@@ -10,8 +10,9 @@ import { apiClient } from "./apiClient";
 // reply is handed on as it came, to be read record by record. The API refuses
 // a language the survey is not written in; asked once more without one, it
 // sends the sections in the survey's default language. A request that fails
-// for any other reason answers with nothing: the quiz is still read, with
-// the app's own list of modules for it, if it has one.
+// for any other reason answers with nothing (`undefined`, which a reply never
+// is): the quiz is then read with the app's own list of modules for it, and
+// `getSurvey` reports a failed reading when there is no such list.
 export const getResultSections = async (
   surveyId: string,
   language: string,

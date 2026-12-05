@@ -373,6 +373,32 @@ describe("getSurvey()", () => {
       );
     });
 
+    describe("for a quiz the app keeps no list for", () => {
+      const { projectId: _projectId, ...withoutProject } = surveyResponse;
+
+      it.each([
+        ["no connection", createApiError(AxiosError.ERR_NETWORK)],
+        ["a server error", createApiReply(500)],
+      ])("resolves failed after %s, so that the taker can retry: no modules only because a request failed", async (_, reply) => {
+        adapter.mockImplementationOnce(createApiReply(200, withoutProject));
+        sectionsAdapter.mockImplementation(reply);
+
+        expect(await getSurvey(SURVEY_ID, "pl")).toEqual({
+          status: SurveyLoadStatus.Failed,
+        });
+      });
+
+      it("resolves ready without modules when the sections reply is empty", async () => {
+        adapter.mockImplementationOnce(createApiReply(200, withoutProject));
+        sectionsAdapter.mockImplementationOnce(createApiReply(200, []));
+
+        expect(await getSurvey(SURVEY_ID, "pl")).toMatchObject({
+          status: SurveyLoadStatus.Ready,
+          survey: { resultModules: [] },
+        });
+      });
+    });
+
     it("resolves not-found when the quiz is not found, whatever the sections", async () => {
       adapter.mockImplementationOnce(createApiReply(404));
       sectionsAdapter.mockImplementationOnce(createApiReply(200, sections));
