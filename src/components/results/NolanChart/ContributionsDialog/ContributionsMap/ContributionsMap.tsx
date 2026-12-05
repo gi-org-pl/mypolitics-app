@@ -1,11 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 import type { CSSProperties } from "react";
 
-import type {
-  CompassPlanePoint,
-  CompassZoomWindow,
-  ResolvedCategoryArrow,
-} from "@/types/results";
+import type { CompassPlanePoint } from "@/types/results";
 import { getSafeColor } from "@/utils/color/getSafeColor";
 
 import type { ContributionsMapProps } from "./ContributionsMap.types";
