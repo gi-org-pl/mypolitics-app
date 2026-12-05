@@ -43,7 +43,7 @@ export const toMockSurveyReply = (
       description: read(orientation.description),
       color: orientation.color,
       logoUrl: orientation.logoUrl,
-      avatar: null,
+      avatar: orientation.avatar ?? null,
       explanation: readOptional(orientation.explanation),
       linkedOrientations: orientation.linkedOrientations,
       surveyId: ids.surveyId,

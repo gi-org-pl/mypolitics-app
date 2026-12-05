@@ -29,6 +29,10 @@ msgctxt "checkpoint-new-trait"
 msgid "Nowość w kolekcji"
 msgstr "New in the collection"
 
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Turkusowy"
+msgstr "Turquoise"
+
 #: src/constants/avatar/avatarSymbols.ts
 msgid "kotwica"
 msgstr "anchor"
@@ -36,6 +40,10 @@ msgstr "anchor"
 #: src/components/shared/Error404/Error404.tsx
 msgid "To jest błąd 404 <0>na miarę naszych możliwości</0>!"
 msgstr "This is a 404 error <0>made to the best of our abilities</0>!"
+
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Pomalowane"
+msgstr "Lipstick"
 
 #: src/components/editor/ConfirmDeleteModal/ConfirmDeleteModal.tsx
 msgid "Usunie się też z:"
@@ -45,6 +53,10 @@ msgstr "It is also removed from:"
 msgid "Dalej"
 msgstr "Continue"
 
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Zarost"
+msgstr "Facial hair"
+
 #: src/components/quiz/QuizCard/QuizCardHeader/QuizCardPlayButton/QuizCardPlayButton.tsx
 msgid "Rozpocznij"
 msgstr "Start"
@@ -52,6 +64,10 @@ msgstr "Start"
 #: src/components/quiz/QuizCard/QuizCardHeader/QuizCardPlayButton/QuizCardPlayButton.tsx
 msgid "Rozpocznij quiz"
 msgstr "Start the quiz"
+
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Jasnoszary"
+msgstr "Light grey"
 
 #: src/components/account/SignInPanel/SignInPanelError/SignInPanelError.tsx
 msgid "Coś poszło nie tak"
@@ -76,10 +92,22 @@ msgctxt "survey question: explanation trigger phrase"
 msgid "to"
 msgstr "is"
 
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Szpakowaty"
+msgstr "Salt and pepper"
+
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Długie"
+msgstr "Long"
+
 #: src/components/results/Archetype/ArchetypeFoot/ArchetypeFoot.tsx
 #: src/constants/glossary.ts
 msgid "Ranking"
 msgstr "Ranking"
+
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Ciemny blond"
+msgstr "Dark blonde"
 
 #: src/constants/home.ts
 msgid "Nikt nas nie finansuje"
@@ -97,6 +125,10 @@ msgstr "compared with {name}: {value}%"
 #: src/components/shared/GlossaryDrawer/GlossaryDrawer.tsx
 msgid "Słowniczek"
 msgstr "Glossary"
+
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Kolor krawata lub muchy"
+msgstr "Tie or bow tie colour"
 
 #. The provider's name after a preposition
 #: src/constants/auth.ts
@@ -123,6 +155,10 @@ msgstr "Show the short description"
 msgid "Zaloguj się przez {ownerName}"
 msgstr "Sign in with {ownerName}"
 
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Kolor kołnierzyka"
+msgstr "Collar colour"
+
 #: src/constants/avatar/avatarSymbols.ts
 msgid "kompas"
 msgstr "compass"
@@ -139,6 +175,10 @@ msgstr "This file format does not fit."
 #: src/constants/avatar/avatarSymbols.ts
 msgid "kotylion"
 msgstr "cockade"
+
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Z zakolami"
+msgstr "Receding"
 
 #: src/constants/glossary.ts
 msgid "Możliwy wynik quizu, np. organizacja, idea, tożsamość albo miejsce. Uczestnik dowiaduje się, do których orientacji mu najbliżej."
@@ -189,6 +229,10 @@ msgstr "Compass"
 msgctxt "checkpoint-axis-puzzle-ask"
 msgid "Która strona tej osi jest Ci bliższa? Wybierz jedną!"
 msgstr "Which side of this axis is closer to you? Pick one!"
+
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Kok"
+msgstr "Bun"
 
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts
 msgid "Kobieta"
@@ -247,9 +291,17 @@ msgctxt "checkpoint-axis-puzzle-hit"
 msgid "Trafione!"
 msgstr "Spot on!"
 
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Beżowy"
+msgstr "Beige"
+
 #: src/components/results/NolanChart/ContributionsDialog/utils/useArrowMoves.ts
 msgid "wyraźnie"
 msgstr "clearly"
+
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Jasnobrązowy"
+msgstr "Light brown"
 
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts
 msgid "Inna"
@@ -281,6 +333,10 @@ msgstr "Characters"
 msgid "Twoja tożsamość"
 msgstr "Your identity"
 
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Krawat"
+msgstr "Tie"
+
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-halfway"
 msgid "Jesteś na półmetku"
@@ -303,10 +359,18 @@ msgstr "flame"
 msgid "Skala „{orientation}”: wysoki wynik"
 msgstr "The “{orientation}” scale: a high score"
 
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Uśmiech"
+msgstr "Smile"
+
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-axis-closeness-single"
 msgid "Na skali „{orientation}” wypadasz wysoko."
 msgstr "On the “{orientation}” scale you score high."
+
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Twarz"
+msgstr "Face"
 
 #: src/constants/home.ts
 msgid "Jesteśmy w pełni transparentni, nie ukrywamy jak dopasowujemy użytkowników. <0>Sprawdź jak działa algorytm.</0>"
@@ -350,6 +414,10 @@ msgctxt "checkpoint-position-puzzle-miss"
 msgid "Ktoś inny jest Tobie najbliższy. Kto? Teraz nie powiemy!"
 msgstr "Someone else is closest to you. Who? We are not telling yet!"
 
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Średni"
+msgstr "Medium"
+
 #: src/pages/login.tsx
 msgid "Pierwsze logowanie zakłada konto, w którym tworzysz quizy. Quizy rozwiążesz bez logowania."
 msgstr "Signing in for the first time creates the account you make quizzes in. You can take quizzes without signing in."
@@ -376,9 +444,21 @@ msgstr "{value}% confidence"
 msgid "Pasek dzieli się między dwa bieguny osi: im bliżej Ci do jednego, tym większa jego część."
 msgstr "The bar splits between the two poles of the axis: the closer you are to one, the larger its part."
 
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Niebieski"
+msgstr "Blue"
+
 #: src/constants/avatar/avatarSymbols.ts
 msgid "autobus"
 msgstr "bus"
+
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Bob"
+msgstr "Bob"
+
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Koszula w kratkę"
+msgstr "Gingham shirt"
 
 #: src/components/results/HorizontalBarChart/HorizontalBarChartCategories/HorizontalBarChartCategoryList/HorizontalBarChartCategoryList.tsx
 msgid "Pokaż kategorię: {name}"
@@ -418,6 +498,10 @@ msgstr "+30K people"
 msgid "Obrazek orientacji na kole w jej kolorze: postać, sylwetka albo emblemat. Pojawia się w nagłówku wyniku, w rankingu, na kompasie i w przyborniku."
 msgstr "The orientation's picture on a circle in its colour: a figure, a silhouette or an emblem. It appears in the result header, in the ranking, on the compass and in the toolbox."
 
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Krótka broda"
+msgstr "Short beard"
+
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-position-puzzle-ask"
 msgid "Jedna z tych postaci jest teraz najbliżej Twoich odpowiedzi. Która?"
@@ -439,6 +523,10 @@ msgstr "No questions to show."
 #: src/components/editor/SymbolPicker/SymbolResults/SymbolResults.tsx
 msgid "Żaden symbol nie pasuje do „{searched}”."
 msgstr "No symbol matches “{searched}”."
+
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Falowane"
+msgstr "Wavy"
 
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts
 msgid "Miasto od 200 do 500 tys. mieszkańców"
@@ -469,6 +557,10 @@ msgstr "family"
 msgid "Porównaj"
 msgstr "Compare"
 
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Zielony"
+msgstr "Green"
+
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts
 msgid "Zaglądamy do teczek"
 msgstr "Looking into the files"
@@ -480,6 +572,14 @@ msgstr "key"
 #: src/constants/glossary.ts
 msgid "Wynik jednej orientacji na skali od 0 do 100%."
 msgstr "The score of one orientation on a scale from 0 to 100%."
+
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Oliwkowy"
+msgstr "Olive"
+
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Ciemniejszy"
+msgstr "Darker"
 
 #: src/components/legal/LegalSummary/LegalSummary.tsx
 msgid "Najważniejsze punkty"
@@ -536,6 +636,10 @@ msgstr "Dragging cancelled: {0}."
 msgid "Zamiast o politykę, pokłóćmy się o muzykę!"
 msgstr "Instead of politics, let's argue about music!"
 
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Z przedziałkiem"
+msgstr "Side parting"
+
 #: src/components/legal/LegalDocument/LegalDocumentRelated/LegalDocumentRelated.tsx
 msgid "Zobacz też:"
 msgstr "See also:"
@@ -577,6 +681,10 @@ msgstr "Go back"
 msgid "parlament"
 msgstr "parliament"
 
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Odcień skóry"
+msgstr "Skin tone"
+
 #: src/constants/quiz-draft.ts
 msgid "Góra"
 msgstr "Top"
@@ -595,6 +703,10 @@ msgctxt "checkpoint-stats-for"
 msgid "Tylko {percent}% osób jest za tezą „{thesis}”."
 msgstr "Only {percent}% of people are for the thesis “{thesis}”."
 
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Wkręty"
+msgstr "Studs"
+
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts
 msgid "Miasto od 50 do 200 tys. mieszkańców"
 msgstr "City of 50,000 to 200,000 residents"
@@ -603,10 +715,22 @@ msgstr "City of 50,000 to 200,000 residents"
 msgid "{minor}: prawie bez wpływu."
 msgstr "{minor}: hardly any effect."
 
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Mucha"
+msgstr "Bow tie"
+
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-axis-closeness-double"
 msgid "To widać coraz wyraźniej"
 msgstr "It shows more and more clearly"
+
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Ciemny krawat"
+msgstr "Dark tie"
+
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Wąsy"
+msgstr "Moustache"
 
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-position-puzzle-hit"
@@ -648,6 +772,10 @@ msgctxt "checkpoint-axis-puzzle-hit"
 msgid "Bez pudła"
 msgstr "Right on target"
 
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Grzywka"
+msgstr "Fringe"
+
 #: src/constants/avatar/avatarSymbols.ts
 msgid "wykres"
 msgstr "chart"
@@ -671,6 +799,10 @@ msgstr "Of this we are sure"
 #: src/components/survey/SurveyResultsCalculation/SurveyResultsCalculation.constants.ts
 msgid "Spróbuj ponownie"
 msgstr "Try again"
+
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Krawat w paski"
+msgstr "Striped tie"
 
 #: src/constants/glossary.ts
 msgid "Orientacje od najbliższej do najdalszej, każda z wynikiem w procentach."
@@ -742,6 +874,10 @@ msgctxt "checkpoint-stats-for"
 msgid "Tezę „{thesis}” popiera tylko {percent}% osób. Ty też."
 msgstr "Only {percent}% of people support the thesis “{thesis}”. So do you."
 
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Włosy z tyłu"
+msgstr "Hair at the back"
+
 #: src/components/survey/SurveyEmailCapture/SurveyEmailCaptureField/SurveyEmailCaptureField.tsx
 msgid "twoj@mail.com"
 msgstr "your@mail.com"
@@ -783,6 +919,10 @@ msgctxt "checkpoint-axis-puzzle-hit"
 msgid "Na tym etapie quizu bliżej Ci do strony „{leading}”."
 msgstr "At this stage of the quiz you are closer to the “{leading}” side."
 
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Bez własnego koloru"
+msgstr "No colour of its own"
+
 #: src/components/editor/WeightMenu/WeightMenu.tsx
 msgid "Waga"
 msgstr "Weight"
@@ -799,6 +939,10 @@ msgstr "Hide axes"
 msgid "Najbliższa orientacja prowadzi, pozostałe są uszeregowane pod nią."
 msgstr "The closest orientation leads; the others are ranked below it."
 
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Skóra"
+msgstr "Skin"
+
 #: src/constants/avatar/avatarSymbols.ts
 msgid "fala"
 msgstr "wave"
@@ -811,6 +955,10 @@ msgstr "Kinds of quizzes"
 msgctxt "checkpoint-axis-puzzle-miss"
 msgid "Niespodzianka"
 msgstr "Surprise"
+
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "T-shirt w serek"
+msgstr "V-neck T-shirt"
 
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-axis-closeness-single"
@@ -837,13 +985,25 @@ msgstr "Bottom left quadrant"
 msgid "Wpisz pełny adres zaczynający się od https://"
 msgstr "Enter a full address starting with https://"
 
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Rozpięta koszula"
+msgstr "Open shirt"
+
 #: src/constants/glossary.ts
 msgid "Kategoria i jej znaczenie"
 msgstr "Category and its importance"
 
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Koszula wierzchnia"
+msgstr "Overshirt"
+
 #: src/components/survey/SurveyDemographics/SurveyDemographicsInfo/SurveyDemographicsInfo.tsx
 msgid "To znaczy?"
 msgstr "Meaning?"
+
+#: src/components/editor/AvatarParts/AvatarParts.tsx
+msgid "Części postaci"
+msgstr "Character parts"
 
 #: src/components/editor/OrientationPool/OrientationPool.tsx
 msgid "Nowa orientacja"
@@ -883,6 +1043,10 @@ msgstr "Matching the name “{name}”"
 #: src/components/legal/LegalDocument/LegalDocumentToc/LegalDocumentToc.tsx
 msgid "Spis treści"
 msgstr "Contents"
+
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Kolczyki"
+msgstr "Earrings"
 
 #: src/constants/home.ts
 msgid "<0>Poznaj najbliższych sobie warszawskich polityków!</0> Dowiesz się także, który z nich jest Tobie najbliższy w określonych tematach."
@@ -931,6 +1095,14 @@ msgstr "Sexual orientation"
 msgid "Znajomy"
 msgstr "Friend"
 
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Najciemniejszy"
+msgstr "Darkest"
+
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Strój ludowy"
+msgstr "Folk costume"
+
 #: src/components/results/NolanChart/ContributionsDialog/TopAnswersGroup/TopAnswerCard/TopAnswerCard.tsx
 msgid "{direction} o {amount}"
 msgstr "{direction} by {amount}"
@@ -950,6 +1122,14 @@ msgstr "Style"
 #: src/components/editor/AvatarStyleSelect/AvatarStyleSelect.constants.ts
 msgid "Emblemat"
 msgstr "Emblem"
+
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Kolor włosów"
+msgstr "Hair colour"
+
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Złoty"
+msgstr "Gold"
 
 #: src/components/results/MultiAxisChart/OpenGroup/OpenGroup.tsx
 msgid "Wróć do grup"
@@ -1006,6 +1186,14 @@ msgstr "Copying failed. Select the identifier and copy it by hand."
 msgid "<0>Masz pytania?</0> Zapraszamy do kontaktu!"
 msgstr "<0>Any questions?</0> Get in touch!"
 
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Prostokątne"
+msgstr "Rectangular"
+
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Ciemnooliwkowy"
+msgstr "Dark olive"
+
 #: src/components/account/AccountSetupForm/utils/useSetupTexts.ts
 msgid "Dbamy o Twoją prywatność. Dane z konta Google (w tym adres e-mail) nigdy nie będą powiązane z danymi o Twoich poglądach."
 msgstr "We care about your privacy. The data of your Google account (including your e-mail address) will never be linked to data about your views."
@@ -1017,6 +1205,10 @@ msgstr "Axis"
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/ComparisonModeSelector.constants.ts
 msgid "Z orientacją"
 msgstr "With an orientation"
+
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Mundur"
+msgstr "Uniform"
 
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-position-puzzle-hit"
@@ -1058,6 +1250,10 @@ msgstr "City of over 500,000 residents"
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/FriendForm/FriendFormNotice/FriendFormNotice.constants.ts
 msgid "Nie znaleźliśmy takiego wyniku."
 msgstr "We could not find this result."
+
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Marynarka"
+msgstr "Blazer"
 
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-stats-for"
@@ -1150,6 +1346,10 @@ msgstr "Details: {0}"
 msgid "Tożsamość"
 msgstr "Identity"
 
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Platynowy"
+msgstr "Platinum"
+
 #: src/constants/avatar/avatarSymbols.ts
 msgid "pinezka"
 msgstr "pin"
@@ -1157,6 +1357,14 @@ msgstr "pin"
 #: src/components/results/ResultsHeader/ResultsHeaderLinkButton/ResultsHeaderLinkButton.tsx
 msgid "{label} (otwiera się w nowej karcie)"
 msgstr "{label} (opens in a new tab)"
+
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Garnitur"
+msgstr "Suit"
+
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Żółty"
+msgstr "Yellow"
 
 #: src/components/results/NolanChart/ContributionsDialog/CategoryStops/CategoryStops.tsx
 msgid "{none}: nie wpływa na kompas."
@@ -1170,6 +1378,10 @@ msgstr "Only {percent}% of people are against the thesis “{thesis}”."
 #: src/components/shared/OrientationSlot/OrientationSlotCompact/OrientationSlotCompact.tsx
 msgid "Zmień orientację: {name}"
 msgstr "Change the orientation: {name}"
+
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Piaskowy"
+msgstr "Sand"
 
 #: src/components/account/AccountSetupForm/AccountSetupFormConsents/AccountSetupFormConsents.tsx
 msgid "Mam ukończone 16 lat."
@@ -1187,6 +1399,10 @@ msgstr "Your account could not be saved. Please try again."
 msgid "Cechy: zdobyte świecą w swoim kolorze, pozostałe zostają szare."
 msgstr "Traits: the earned ones light up in their colour, the others stay grey."
 
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Usta"
+msgstr "Mouth"
+
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-axis-puzzle-ask"
 msgid "Sprawdźmy intuicję"
@@ -1202,6 +1418,10 @@ msgstr "Privacy policy"
 msgid "Polityka prywatności."
 msgstr "Privacy policy."
 
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Przedziałek"
+msgstr "Parting"
+
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.tsx
 #: src/components/survey/SurveyResultsCalculation/SurveyResultsCalculation.constants.ts
 msgid "Zobacz wyniki"
@@ -1210,6 +1430,10 @@ msgstr "See results"
 #: src/components/results/ResultsColumns/ResultsColumn/ResultsModule/ModuleDrawing/ModuleDrawing.tsx
 msgid "Zweryfikowany"
 msgstr "Verified"
+
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Kolor wykończenia"
+msgstr "Trim colour"
 
 #: src/constants/avatar/avatarSymbols.ts
 msgid "gołąb"
@@ -1228,6 +1452,14 @@ msgstr "{startName} / {endName}"
 #: src/components/shared/ModuleWrapper/ModuleWrapper.tsx
 msgid "Informacje: {name}"
 msgstr "Information: {name}"
+
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Blond"
+msgstr "Blonde"
+
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Granatowy"
+msgstr "Navy"
 
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-nolan-path-full"
@@ -1276,6 +1508,11 @@ msgstr "No answer affects the result"
 msgid "+20K osób"
 msgstr "+20K people"
 
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+#: src/components/editor/AvatarParts/AvatarPartsPanel/AvatarPartsPanel.test.tsx
+msgid "Włosy"
+msgstr "Hair"
+
 #: src/components/legal/LegalSummary/LegalSummary.tsx
 msgid "To skrót najważniejszych informacji. Wiążąca jest pełna treść dokumentu poniżej."
 msgstr "This is a short version of the key information. The full document below is the binding one."
@@ -1292,6 +1529,14 @@ msgstr "{title}:"
 msgid "Wolę nie podawać"
 msgstr "I prefer not to say"
 
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Kilkudniowy"
+msgstr "Stubble"
+
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Biały"
+msgstr "White"
+
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-stats-against"
 msgid "Należysz do {percent}% osób, które nie zgadzają się z tezą „{thesis}”."
@@ -1305,6 +1550,10 @@ msgstr "+15K people"
 msgid "{title}. {xAxis}: {x}, {yAxis}: {y}"
 msgstr "{title}. {xAxis}: {x}, {yAxis}: {y}"
 
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Okulary"
+msgstr "Glasses"
+
 #: src/components/survey/SurveyResultsCalculation/SurveyResultsCalculationActions/SurveyResultsCalculationActions.tsx
 msgid "Pełne wyniki"
 msgstr "Full results"
@@ -1312,6 +1561,14 @@ msgstr "Full results"
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts
 msgid "Czytamy programy partii"
 msgstr "Reading the party programmes"
+
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Podkręcone wąsy"
+msgstr "Handlebar moustache"
+
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Błękitny"
+msgstr "Light blue"
 
 #: src/constants/avatar/avatarSymbols.ts
 msgid "samochód"
@@ -1340,6 +1597,10 @@ msgstr "Enter the answer text"
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/ComparisonModeSelector.constants.ts
 msgid "Ze znajomym"
 msgstr "With a friend"
+
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Z czubem"
+msgstr "Quiff"
 
 #: src/constants/home.ts
 msgid "Jaka filozofia Cię reprezentuje?"
@@ -1386,6 +1647,10 @@ msgstr "Main navigation"
 msgid "moneta"
 msgstr "coin"
 
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Kształt twarzy"
+msgstr "Face shape"
+
 #: src/components/survey/SurveyControls/SurveyControlsResetModal/SurveyControlsResetModal.tsx
 msgid "Resetuj quiz"
 msgstr "Reset quiz"
@@ -1402,6 +1667,10 @@ msgstr "Calculating your results is taking longer than usual. Your answers are s
 #: src/constants/home.ts
 msgid "<0>Ateny, Sparta czy Kartagina?</0> Zobacz, w którym starożytnym państwie Twoje poglądy miałyby najwięcej zwolenników."
 msgstr "<0>Athens, Sparta or Carthage?</0> See in which ancient state your views would have had the most supporters."
+
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Brązowy"
+msgstr "Brown"
 
 #: src/constants/home.ts
 msgid "600+ pytań"
@@ -1422,6 +1691,10 @@ msgstr "Dividing by zero"
 #: src/constants/avatar/avatarSymbols.ts
 msgid "pięść"
 msgstr "fist"
+
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Koszula"
+msgstr "Shirt"
 
 #: src/constants/glossary.ts
 msgid "Cechy orientacji, do których uczestnikowi najbliżej, wypisane jako krótkie hasła."
@@ -1620,6 +1893,14 @@ msgstr "wind turbine"
 msgid "Pionowa w kompasie"
 msgstr "Vertical in the compass"
 
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Kwadratowa"
+msgstr "Square"
+
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Jasny"
+msgstr "Light"
+
 #: src/components/quiz/QuizCard/QuizCardHeader/QuizCardToggle/QuizCardToggle.tsx
 msgid "Rozwiń"
 msgstr "Expand"
@@ -1644,6 +1925,10 @@ msgstr "megaphone"
 msgid "Mój identyfikator wyników"
 msgstr "My result identifier"
 
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Na szyi"
+msgstr "Around the neck"
+
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts
 msgid "Szukamy Twojej ćwiartki"
 msgstr "Looking for your quadrant"
@@ -1665,6 +1950,10 @@ msgstr "The platform is built by volunteers with the support of experts. We have
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts
 msgid "Mężczyzna"
 msgstr "Man"
+
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Brak"
+msgstr "None"
 
 #: src/components/survey/SurveyCheckpointNolanPath/utils/useNolanPathDescription.ts
 msgid "Kompas: trasa przeszła przez {count} z 4 ćwiartek. Twoja pozycja jest teraz blisko środka."
@@ -1711,6 +2000,10 @@ msgstr "{0} is already in: {1}. Nothing changed."
 msgid "Nic nie pasuje do wyszukiwania."
 msgstr "Nothing matches the search."
 
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Khaki"
+msgstr "Khaki"
+
 #: src/constants/avatar/avatarSymbols.ts
 msgid "dom"
 msgstr "house"
@@ -1727,6 +2020,10 @@ msgstr "olive branch"
 #: src/components/legal/LegalDocument/LegalDocumentHistory/LegalDocumentHistoryEntry/LegalDocumentHistoryEntry.tsx
 msgid "Wersja {version} z {day}"
 msgstr "Version {version} of {day}"
+
+#: src/components/editor/AvatarParts/AvatarPartsHead/AvatarPartsHead.tsx
+msgid "K"
+msgstr "W"
 
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-nolan-path-partial"
@@ -1785,6 +2082,10 @@ msgstr "{0} over: {1}."
 msgid "×{scale}"
 msgstr "×{scale}"
 
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Na jeża"
+msgstr "Buzz cut"
+
 #: src/components/legal/LegalDocument/LegalDocumentHistory/LegalDocumentHistory.tsx
 msgid "Historia wersji"
 msgstr "Version history"
@@ -1812,6 +2113,10 @@ msgstr "Full description"
 #: src/components/shared/Header/HeaderAccount/HeaderAccountSignIn/HeaderAccountSignIn.tsx
 msgid "Zaloguj się"
 msgstr "Sign in"
+
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Szyja"
+msgstr "Neck"
 
 #: src/components/results/NolanChart/ContributionsDialog/utils/useArrowMoves.ts
 msgid " i "
@@ -1842,6 +2147,10 @@ msgstr "This quiz has no result view yet"
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts
 msgid "Średnie"
 msgstr "Secondary"
+
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Czarny"
+msgstr "Black"
 
 #: src/components/account/AccountSetupForm/AccountSetupForm.tsx
 msgid "Gotowe"
@@ -1902,6 +2211,14 @@ msgstr "Several axes one under another, each with a marker of the participant's 
 msgid "Nie udało się odczytać obrazu."
 msgstr "The image could not be read."
 
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Siwy"
+msgstr "Grey"
+
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Kolor kolczyków"
+msgstr "Earring colour"
+
 #: src/components/survey/SurveyDemographics/SurveyDemographicsInfo/SurveyDemographicsInfo.tsx
 msgid "Powyższe dane w przyszłości pozwolą Ci porównać się z innymi!"
 msgstr "This will let you compare yourself with others in the future!"
@@ -1917,6 +2234,10 @@ msgstr "The {inflectedName} window was closed before signing in finished. Please
 #: src/constants/home.ts
 msgid "+40K osób"
 msgstr "+40K people"
+
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Fryzura"
+msgstr "Hairstyle"
 
 #: src/constants/quiz-draft.ts
 msgid "Pytanie ma bardzo dużo odpowiedzi"
@@ -1963,9 +2284,17 @@ msgstr "{position} is very close to you at this stage of the quiz."
 msgid "+10K osób"
 msgstr "+10K people"
 
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Bluzka z dekoltem"
+msgstr "Scoop-neck top"
+
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts
 msgid "Zasadnicze zawodowe"
 msgstr "Basic vocational"
+
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Czerwony"
+msgstr "Red"
 
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts
 msgid "Kolorujemy wykresy"
@@ -1992,9 +2321,17 @@ msgstr "Visit our X profile"
 msgid "Facebooka"
 msgstr "Facebook"
 
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Zaczesane na bok"
+msgstr "Swept to the side"
+
 #: src/components/results/ResultsScreen/ResultsScreenNotice/ResultsScreenNotice.constants.ts
 msgid "Sprawdź, czy adres jest pełny."
 msgstr "Check that the address is complete."
+
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Pociągła"
+msgstr "Long"
 
 #: src/components/results/ModuleIllustration/NolanIllustration/NolanIllustration.constants.ts
 msgid "Lewa górna ćwiartka"
@@ -2016,6 +2353,10 @@ msgstr "Organisations"
 msgid "Tylko niezgodność"
 msgstr "Only disagreements"
 
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Pixie"
+msgstr "Pixie"
+
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-position-puzzle-miss"
 msgid "Nie tym razem"
@@ -2029,9 +2370,21 @@ msgstr "eye"
 msgid "Nazwa musi mieć co najmniej 2 znaki."
 msgstr "The name needs at least 2 characters."
 
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Krótkie"
+msgstr "Short"
+
 #: src/constants/quiz-draft.ts
 msgid "Quiz ma bardzo dużo orientacji"
 msgstr "The quiz has very many orientations"
+
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Kolor pod spodem"
+msgstr "Colour underneath"
+
+#: src/components/editor/AvatarParts/AvatarPartsHead/AvatarPartsHead.tsx
+msgid "kobieta"
+msgstr "woman"
 
 #: src/components/results/Archetype/ArchetypeLeader/ArchetypeLeader.tsx
 #: src/components/results/ResultsHeader/ResultsHeader.tsx
@@ -2049,6 +2402,10 @@ msgstr "Continue with Facebook"
 #: src/components/results/HorizontalBarChart/HorizontalBarChartCategories/HorizontalBarChartCategoryList/HorizontalBarChartCategoryList.tsx
 msgid "Pokaż kategorię"
 msgstr "Show category"
+
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Włosy z przodu"
+msgstr "Hair at the front"
 
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-stats-for"
@@ -2108,6 +2465,10 @@ msgstr "Counting, not judging"
 msgid "Pokaż pełny opis"
 msgstr "Show the full description"
 
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Ciemne khaki"
+msgstr "Dark khaki"
+
 #: src/components/survey/SurveyResultsCalculation/SurveyResultsCalculation.constants.ts
 msgid "Nie udało się zapisać Twoich odpowiedzi. Sprawdź połączenie i spróbuj ponownie."
 msgstr "Your answers could not be saved. Check your connection and try again."
@@ -2158,9 +2519,17 @@ msgctxt "survey question: explanation preview ellipsis"
 msgid "..."
 msgstr "..."
 
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Grafitowy"
+msgstr "Slate"
+
 #: src/constants/quiz-draft.ts
 msgid "Pozioma w kompasie"
 msgstr "Horizontal in the compass"
+
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Najjaśniejszy"
+msgstr "Lightest"
 
 #: src/components/results/MultiAxisChart/OpenGroup/OpenGroup.tsx
 msgid "Wróć do grup, zamknij grupę: {name}"
@@ -2198,9 +2567,25 @@ msgstr "<0>The most advanced test of political views.</0> Discover your identity
 msgid "Odwiedź nasz profil na Telegramie"
 msgstr "Visit our Telegram profile"
 
+#: src/components/editor/AvatarParts/AvatarPartsHead/AvatarPartsHead.tsx
+msgid "M"
+msgstr "M"
+
 #: src/components/survey/SurveyCheckpoint/SurveyCheckpoint.tsx
 msgid "Checkpoint"
 msgstr "Checkpoint"
+
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Kucyk"
+msgstr "Ponytail"
+
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Okrągłe"
+msgstr "Round"
+
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Polo"
+msgstr "Polo"
 
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-axis-closeness-double"
@@ -2230,6 +2615,14 @@ msgstr "or drag it here"
 #: src/components/survey/SurveyCheckpointAxisPuzzle/utils/useAxisPuzzleDescription.ts
 msgid "„{start}” i „{end}”: wynik ukryty"
 msgstr "“{start}” and “{end}”: the reading is hidden"
+
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Okrągła"
+msgstr "Round"
+
+#: src/components/editor/AvatarParts/AvatarPartsHead/AvatarPartsHead.tsx
+msgid "mężczyzna"
+msgstr "man"
 
 #: src/constants/glossary.ts
 msgid "Orientacje na końcach osi. Na jednym końcu może być kilka orientacji."
@@ -2291,6 +2684,10 @@ msgctxt "checkpoint-position-puzzle-miss"
 msgid "Pudło!"
 msgstr "Missed!"
 
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "T-shirt"
+msgstr "T-shirt"
+
 #: src/constants/glossary.ts
 msgid "Para przeciwnych stron, np. Miasto pieszych - Miasto kierowców. Wynik pokazuje, do której strony uczestnikowi bliżej."
 msgstr "A pair of opposite sides, e.g. City of pedestrians - City of drivers. The result shows which side the participant is closer to."
@@ -2343,9 +2740,17 @@ msgstr "hourglass"
 msgid "Dbamy o Twoją prywatność, Twoje dane osobowe (w tym adres e-mail) nigdy nie będą powiązane z danymi o Twoich poglądach."
 msgstr "We care about your privacy: your personal data (including your e-mail address) will never be linked to data about your views."
 
+#: src/components/editor/AvatarParts/AvatarPartsHead/AvatarPartsHead.tsx
+msgid "Losuj"
+msgstr "Shuffle"
+
 #: src/constants/quiz-draft.ts
 msgid "Zwykła oś"
 msgstr "Regular axis"
+
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Owalna"
+msgstr "Oval"
 
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-stats-against"
@@ -2356,6 +2761,10 @@ msgstr "You are in a small group"
 msgid "Ranking: paski od najbliższej do najdalszej orientacji."
 msgstr "A ranking: bars from the closest orientation to the farthest."
 
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Kremowy"
+msgstr "Cream"
+
 #: src/constants/avatar/avatarSymbols.ts
 msgid "kłódka"
 msgstr "padlock"
@@ -2363,6 +2772,14 @@ msgstr "padlock"
 #: src/components/survey/SurveyResultsCalculation/SurveyResultsCalculationActions/SurveyResultsCalculationActions.tsx
 msgid "Pobierz"
 msgstr "Download"
+
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Zaczesane do tyłu"
+msgstr "Slicked back"
+
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Kolor zarostu"
+msgstr "Facial hair colour"
 
 #: src/constants/avatar/avatarSymbols.ts
 msgid "słońce"
@@ -2461,10 +2878,18 @@ msgstr "Sign in or create an account"
 msgid "Wskaż orientacje w nagłówku"
 msgstr "Choose the orientations of the header"
 
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Wiszące"
+msgstr "Drops"
+
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-axis-puzzle-miss"
 msgid "No proszę"
 msgstr "Well, look at that"
+
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Kolor ubrania"
+msgstr "Clothes colour"
 
 #: src/constants/home.ts
 msgid "90 min"
@@ -2521,6 +2946,10 @@ msgstr "+1.5M people"
 msgid "Ostatnia zmiana treści"
 msgstr "Last change of the text"
 
+#: src/components/editor/AvatarParts/AvatarPartsHead/AvatarPartsHead.tsx
+msgid "Wygląd postaci"
+msgstr "Character look"
+
 #: src/constants/glossary.ts
 msgid "Przypisanie orientacji do odpowiedzi. Kto wybierze tę odpowiedź, zbliża się do przypisanych orientacji."
 msgstr "Assigning orientations to an answer. Whoever picks that answer moves closer to the assigned orientations."
@@ -2529,6 +2958,14 @@ msgstr "Assigning orientations to an answer. Whoever picks that answer moves clo
 msgctxt "checkpoint-nolan-path-full"
 msgid "Komplet!"
 msgstr "Full set!"
+
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Sweter"
+msgstr "Sweater"
+
+#: src/components/editor/AvatarParts/AvatarPartsHead/AvatarPartsHead.tsx
+msgid "Postać jako"
+msgstr "Character as"
 
 #: src/components/results/NolanChart/utils/useMapDescription.ts
 msgid "{name}: {quadrant}"
@@ -2550,9 +2987,17 @@ msgstr "Left side"
 msgid "15 min"
 msgstr "15 min"
 
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Neutralne"
+msgstr "Neutral"
+
 #: src/components/editor/RichTextField/RichTextToolbar/RichTextToolbar.tsx
 msgid "Formatowanie"
 msgstr "Formatting"
+
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Gładko ułożone"
+msgstr "Sleek"
 
 #: src/components/survey/SurveyCheckpointStats/utils/useStatsSliceNames.ts
 msgid "Za"
@@ -2585,6 +3030,10 @@ msgstr "Disagree"
 msgid "<0>Regulamin</0> i <1>Politykę prywatności</1>."
 msgstr "the <0>Terms</0> and the <1>Privacy policy</1>."
 
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Broda"
+msgstr "Beard"
+
 #. placeholder {0}: labelOf(active)
 #: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts
 msgid "Podniesiono: {0}."
@@ -2606,6 +3055,10 @@ msgstr "Quiz languages"
 msgctxt "checkpoint-axis-closeness-double"
 msgid "Szala się przechyla"
 msgstr "The scales are tipping"
+
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Ubranie"
+msgstr "Clothes"
 
 #: src/constants/quiz-draft.ts
 msgid "Wartość"
@@ -2705,6 +3158,10 @@ msgstr "Close"
 #: src/components/results/ResultsScreen/ResultsScreenNotice/ResultsScreenNotice.constants.ts
 msgid "Nie znaleźliśmy takiego wyniku"
 msgstr "We could not find this result"
+
+#: src/components/editor/AvatarParts/AvatarParts.constants.ts
+msgid "Ciemny"
+msgstr "Dark"
 
 #: src/components/survey/SurveyResultsCalculation/SurveyResultsCalculation.tsx
 msgid "Liczymy Twoje wyniki"
