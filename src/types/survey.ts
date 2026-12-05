@@ -13,6 +13,7 @@ export interface SurveyPossibleAnswer {
   text: string;
   weight: number; // 0 when missing or not a number
   orientationIds: string[]; // only orientations the quiz has
+  step?: SurveyAnswerKind; // the scale step a quiz draft names; read before the text
 }
 
 export interface SurveyQuestion {
@@ -131,6 +132,7 @@ export interface SurveyResult extends QuizResult {
   id: string; // the identifier the result was asked for by
   isCalculated: boolean;
   surveyId?: string; // the survey the result was handed in for
+  prioritizedCategoryIds?: string[]; // the categories the taker prioritised, which weigh their questions; absent = none
 }
 
 // How reading a result ended. An enum, like SurveyLoadStatus.

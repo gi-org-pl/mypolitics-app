@@ -26,6 +26,7 @@ describe("legalFrontMatterSchema", () => {
             note: "Treść przeniesiona bez zmian",
           },
         ],
+        summary: [],
       });
     });
   });
@@ -82,6 +83,60 @@ describe("legalFrontMatterSchema", () => {
     ])("rejects %s", (description) => {
       expect(
         legalFrontMatterSchema.safeParse({ ...FIELDS, description }).success,
+      ).toBe(false);
+    });
+  });
+
+  describe("given four to six summary lines", () => {
+    const line = (index: number) =>
+      `rights | Punkt ${index} | Tekst punktu ${index}. | sekcja-${index}`;
+
+    it("parses each into an icon, a heading, a text and a section", () => {
+      const result = legalFrontMatterSchema.parse({
+        ...FIELDS,
+        summary: [1, 2, 3, 4].map(line),
+      });
+
+      expect(result.summary[0]).toEqual({
+        icon: "rights",
+        heading: "Punkt 1",
+        text: "Tekst punktu 1.",
+        section: "sekcja-1",
+      });
+      expect(result.summary).toHaveLength(4);
+    });
+
+    it.each([
+      [[1, 2, 3]],
+      [[1, 2, 3, 4, 5, 6, 7]],
+      [[1]],
+    ])("rejects a summary of %j points", (indexes) => {
+      expect(
+        legalFrontMatterSchema.safeParse({
+          ...FIELDS,
+          summary: indexes.map(line),
+        }).success,
+      ).toBe(false);
+    });
+
+    it("rejects a single line given once", () => {
+      expect(
+        legalFrontMatterSchema.safeParse({ ...FIELDS, summary: line(1) })
+          .success,
+      ).toBe(false);
+    });
+
+    it.each([
+      "rocket | Punkt | Tekst. | sekcja",
+      "rights",
+      "rights | Punkt | Tekst.",
+      "rights | | Tekst. | sekcja",
+    ])("rejects the line %s", (bad) => {
+      expect(
+        legalFrontMatterSchema.safeParse({
+          ...FIELDS,
+          summary: [bad, line(2), line(3), line(4)],
+        }).success,
       ).toBe(false);
     });
   });

@@ -1,4 +1,5 @@
 import { render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router";
 import { describe, expect, it } from "vitest";
 
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
@@ -7,9 +8,15 @@ import { LegalDocumentTocItem } from "./LegalDocumentTocItem";
 
 const renderItem = (level: number) =>
   render(
-    <ul>
-      <LegalDocumentTocItem id="prawa" text="Prawa użytkownika" level={level} />
-    </ul>,
+    <MemoryRouter initialEntries={["/privacy"]}>
+      <ul>
+        <LegalDocumentTocItem
+          id="prawa"
+          text="Prawa użytkownika"
+          level={level}
+        />
+      </ul>
+    </MemoryRouter>,
   );
 
 describe("<LegalDocumentTocItem />", () => {
@@ -19,7 +26,7 @@ describe("<LegalDocumentTocItem />", () => {
 
       expect(
         screen.getByRole("link", { name: "Prawa użytkownika" }),
-      ).toHaveAttribute("href", "#prawa");
+      ).toHaveAttribute("href", "/privacy#prawa");
     });
 
     it("is not indented", () => {

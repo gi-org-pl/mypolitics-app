@@ -5,9 +5,11 @@ import { mockSurveyApi } from "../survey/mockSurveyApi";
 import { SURVEY_ID } from "../survey/survey.fixture";
 import { mockResultRead, mockResultsApi } from "./mockResultsApi";
 import {
+  CONSERVATIVE_DESCRIPTION,
   createResultResponse,
   FRIEND_RESULT_ID,
   IDENTITY_NAMES,
+  INTERVENTIONISM_DESCRIPTION,
   LEADER_NAME,
   LOW_MATCH_NOTICE,
   LOW_MATCH_RESULT_ID,
@@ -367,6 +369,93 @@ test.describe("Feature: Results", () => {
     await test.step("Then nothing in the card moves: the ranking is there at once", async () => {
       expect(await countMoving(identity)).toBe(0);
       await expect(identity.getByText("Narodowy konserwatysta")).toBeVisible();
+    });
+  });
+
+  test("Scenario: A user reads the details of an orientation on a bar", async ({
+    page,
+  }) => {
+    const mark = () =>
+      getModule(page, "Ideologie").getByRole("button", {
+        name: "Szczegóły: Interwencjonizm",
+      });
+
+    await test.step("Given a user reads their result", async () => {
+      await mockResultsApi(page);
+      await openPage(page, RESULT_PATH);
+      await expectResult(page);
+    });
+
+    await test.step('When they press the mark of "Interwencjonizm" on the economic axis', async () => {
+      await mark().click();
+    });
+
+    await test.step("Then a dialog shows its name and its description", async () => {
+      const dialog = page.getByRole("dialog", { name: "Interwencjonizm" });
+
+      await expect(dialog).toBeVisible();
+      await expect(dialog.getByText(INTERVENTIONISM_DESCRIPTION)).toBeVisible();
+    });
+
+    await test.step("When they close it with Escape, the focus is back on the mark", async () => {
+      await page.keyboard.press("Escape");
+      await expect(page.getByRole("dialog")).toHaveCount(0);
+      await expect(mark()).toBeFocused();
+    });
+  });
+
+  test("Scenario: A user compares their result with an orientation from its card", async ({
+    page,
+  }) => {
+    const identity = getModule(page, "Tożsamość");
+
+    await test.step("Given a user reads their result with the ranking of identities open", async () => {
+      await mockResultsApi(page);
+      await openPage(page, RESULT_PATH);
+      await expectResult(page);
+      await identity.getByRole("button", { name: "Ranking" }).click();
+    });
+
+    await test.step('When they reach the mark of "Narodowy konserwatysta" with the keyboard and open it', async () => {
+      const mark = identity.getByRole("button", {
+        name: "Szczegóły: Narodowy konserwatysta",
+      });
+
+      await mark.focus();
+      await page.keyboard.press("Enter");
+    });
+
+    await test.step('Then its card shows its name and description, and offers "Porównaj"', async () => {
+      const card = page.getByRole("dialog", {
+        name: "Narodowy konserwatysta",
+      });
+
+      await expect(card).toBeVisible();
+      await expect(card.getByText(CONSERVATIVE_DESCRIPTION)).toBeVisible();
+      await expect(
+        card.getByRole("button", { name: "Porównaj" }),
+      ).toBeVisible();
+    });
+
+    await test.step('When they press "Porównaj"', async () => {
+      await page
+        .getByRole("dialog")
+        .getByRole("button", { name: "Porównaj" })
+        .click();
+    });
+
+    await test.step("Then the comparison tab shows the comparison with that identity", async () => {
+      await expect(page.getByRole("dialog")).toHaveCount(0);
+      await expect(
+        page.getByRole("tab", { name: "Tryb porównania", exact: true }),
+      ).toHaveAttribute("aria-selected", "true");
+      await expect(
+        getAgreementBar(page).getByRole("img", {
+          name: "Narodowy konserwatysta: 0%",
+          exact: true,
+        }),
+      ).toBeVisible();
+      await expect(getButton(page, "Cofnij porównanie")).toBeVisible();
     });
   });
 
