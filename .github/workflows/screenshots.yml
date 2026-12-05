@@ -61,7 +61,7 @@ jobs:
       pull-requests: write
     # A full commit SHA: the reusable workflow takes its scripts from the same
     # commit, so this pins all of it. Bump it in a reviewed pull request.
-    uses: gi-org-pl/frontend-workflows/.github/workflows/frontend-screenshots.yml@20c423dee93cbc76988ee739f9eb37082163a47e # feat/screenshots-workflow, not released yet
+    uses: gi-org-pl/frontend-workflows/.github/workflows/frontend-screenshots.yml@e3c5b622bc7bd3dd3966ec2e4caf440eea575d0e # main (frontend-workflows#20), no release tag yet
     with:
       stories: ${{ inputs.stories }}
       routes: ${{ inputs.routes }}
