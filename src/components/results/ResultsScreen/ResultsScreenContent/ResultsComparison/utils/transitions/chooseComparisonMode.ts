@@ -3,7 +3,7 @@ import type { ComparisonMode } from "@/types/comparison";
 import {
   type ComparisonState,
   ComparisonStatus,
-} from "../ResultsComparison.types";
+} from "../../ResultsComparison.types";
 import { isChoiceOpen } from "./isChoiceOpen";
 
 // The taker picks a mode: the mode selector shows it. A text that was being

@@ -4,8 +4,11 @@ import personAvatar from "@/assets/icons/person-avatar.svg";
 import { SAFE_COLOR_PATTERN } from "@/constants/color";
 import { ComparisonMode } from "@/types/comparison";
 
-import { FRIEND_COLOR } from "../ResultsComparison.constants";
-import { FRIEND_ID, moduleFriendResult } from "../ResultsComparison.fixtures";
+import { FRIEND_COLOR } from "../../ResultsComparison.constants";
+import {
+  FRIEND_ID,
+  moduleFriendResult,
+} from "../../ResultsComparison.fixtures";
 import { toFriendSide } from "./toFriendSide";
 
 describe("toFriendSide()", () => {

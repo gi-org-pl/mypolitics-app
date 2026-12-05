@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-import type { ComparisonRequest } from "../ResultsComparison.types";
+import type { ComparisonRequest } from "../../ResultsComparison.types";
 
 // Starts the comparison asked for from outside the tab, once per request.
 export const useComparisonRequest = (

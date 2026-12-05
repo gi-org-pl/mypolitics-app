@@ -11,12 +11,12 @@ import {
   moduleFriendResult,
   moduleTaker,
   refusedOwn,
-} from "../ResultsComparison.fixtures";
+} from "../../ResultsComparison.fixtures";
 import {
   type ComparisonState,
   ComparisonStatus,
   FriendRefusal,
-} from "../ResultsComparison.types";
+} from "../../ResultsComparison.types";
 import { receiveFriendResult } from "./receiveFriendResult";
 
 const READY: ResultLoadResult = {

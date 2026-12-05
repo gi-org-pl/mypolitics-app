@@ -1,7 +1,7 @@
 import { renderHook } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
-import type { ComparisonRequest } from "../ResultsComparison.types";
+import type { ComparisonRequest } from "../../ResultsComparison.types";
 import { useComparisonRequest } from "./useComparisonRequest";
 
 type Props = { request?: ComparisonRequest };

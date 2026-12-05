@@ -5,10 +5,10 @@ import {
   type ComparisonContext,
   type ComparisonState,
   ComparisonStatus,
-} from "../ResultsComparison.types";
-import { readFriendResult } from "./readFriendResult";
+} from "../../ResultsComparison.types";
+import { readFriendResult } from "../friend/readFriendResult";
+import { toFriendSide } from "../friend/toFriendSide";
 import { toComparingState } from "./toComparingState";
-import { toFriendSide } from "./toFriendSide";
 
 // The read of the result of a friend ended: the comparison starts when the
 // result can be used, and it is refused when it cannot. A read that was not

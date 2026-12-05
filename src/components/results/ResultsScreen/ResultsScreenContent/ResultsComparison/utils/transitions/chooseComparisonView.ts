@@ -2,7 +2,7 @@ import {
   type ComparisonState,
   ComparisonStatus,
   type ComparisonView,
-} from "../ResultsComparison.types";
+} from "../../ResultsComparison.types";
 
 // The taker picks a view of the running comparison. Only a view this
 // comparison has can be shown.

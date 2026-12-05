@@ -5,7 +5,7 @@ import { findOrientation } from "@/utils/orientation/findOrientation";
 import type {
   ComparisonContext,
   ComparisonState,
-} from "../ResultsComparison.types";
+} from "../../ResultsComparison.types";
 import { isChoiceOpen } from "./isChoiceOpen";
 import { toComparingState } from "./toComparingState";
 

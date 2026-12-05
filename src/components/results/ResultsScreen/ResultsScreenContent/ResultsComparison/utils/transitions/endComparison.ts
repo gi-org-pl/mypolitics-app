@@ -1,7 +1,7 @@
 import {
   type ComparisonState,
   ComparisonStatus,
-} from "../ResultsComparison.types";
+} from "../../ResultsComparison.types";
 
 // The taker ends the comparison: the mode selector again, with the mode last
 // used. Nothing of the other side is kept - the field of the friend is empty.

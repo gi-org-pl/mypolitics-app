@@ -5,21 +5,21 @@ import { getResult } from "@/services/api/client/getResult";
 import type { ComparisonMode } from "@/types/comparison";
 import { getOfferedOrientations } from "@/utils/comparison/getOfferedOrientations";
 
-import { INITIAL_COMPARISON_STATE } from "../ResultsComparison.constants";
+import { INITIAL_COMPARISON_STATE } from "../../ResultsComparison.constants";
 import {
   type ComparisonContext,
   type ComparisonState,
   ComparisonStatus,
   type ComparisonView,
   type ResultsComparisonControls,
-} from "../ResultsComparison.types";
-import { chooseComparisonMode } from "./chooseComparisonMode";
-import { chooseComparisonView } from "./chooseComparisonView";
-import { endComparison } from "./endComparison";
-import { enterFriendId } from "./enterFriendId";
-import { pickComparisonOrientation } from "./pickComparisonOrientation";
-import { receiveFriendResult } from "./receiveFriendResult";
-import { toOpenChoice } from "./toOpenChoice";
+} from "../../ResultsComparison.types";
+import { chooseComparisonMode } from "../transitions/chooseComparisonMode";
+import { chooseComparisonView } from "../transitions/chooseComparisonView";
+import { endComparison } from "../transitions/endComparison";
+import { enterFriendId } from "../transitions/enterFriendId";
+import { pickComparisonOrientation } from "../transitions/pickComparisonOrientation";
+import { receiveFriendResult } from "../transitions/receiveFriendResult";
+import { toOpenChoice } from "../transitions/toOpenChoice";
 
 // The comparison of one result: which state of the spec's table it is in, and
 // what the taker can do. One other side at a time; starting a comparison is

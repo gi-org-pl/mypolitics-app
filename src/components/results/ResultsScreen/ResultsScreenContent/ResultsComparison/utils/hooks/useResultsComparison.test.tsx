@@ -8,7 +8,7 @@ import { getResult } from "@/services/api/client/getResult";
 import { ComparisonMode } from "@/types/comparison";
 import { type ResultLoadResult, ResultLoadStatus } from "@/types/survey";
 
-import { INITIAL_COMPARISON_STATE } from "../ResultsComparison.constants";
+import { INITIAL_COMPARISON_STATE } from "../../ResultsComparison.constants";
 import {
   FRIEND_ID,
   friendComparison,
@@ -17,12 +17,12 @@ import {
   moduleTaker,
   orientationComparison,
   TAKER_ID,
-} from "../ResultsComparison.fixtures";
+} from "../../ResultsComparison.fixtures";
 import {
   ComparisonStatus,
   ComparisonView,
   FriendRefusal,
-} from "../ResultsComparison.types";
+} from "../../ResultsComparison.types";
 import { useResultsComparison } from "./useResultsComparison";
 
 vi.mock("@/services/api/client/getResult");

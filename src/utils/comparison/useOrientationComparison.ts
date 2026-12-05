@@ -1,11 +1,6 @@
 import { createContext, useContext } from "react";
 
-// What a result screen offers to the marks of its bars: whether an
-// orientation can be compared with, and the way to start that comparison.
-export interface OrientationComparison {
-  canCompare: (orientationId: string) => boolean;
-  compare: (orientationId: string) => void; // shows the comparison tab, comparing with that orientation
-}
+import type { OrientationComparison } from "@/types/comparison";
 
 export const OrientationComparisonContext = createContext<
   OrientationComparison | undefined

@@ -1264,7 +1264,7 @@ msgstr "Statystyki: {name}"
 msgid "Strona główna"
 msgstr "Strona główna"
 
-#: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialog.tsx:102
+#: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialog.tsx:76
 msgid "Strona internetowa"
 msgstr "Strona internetowa"
 
@@ -1707,7 +1707,7 @@ msgstr "Zgłaszamy wniosek formalny"
 msgid "Zgodność"
 msgstr "Zgodność"
 
-#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/utils/useResultsComparison.ts:44
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/utils/hooks/useResultsComparison.ts:44
 msgid "Znajomy"
 msgstr "Znajomy"
 

@@ -5,7 +5,7 @@ import {
   type ComparisonState,
   ComparisonStatus,
   FriendRefusal,
-} from "../ResultsComparison.types";
+} from "../../ResultsComparison.types";
 import { isChoiceOpen } from "./isChoiceOpen";
 
 // The field of the friend changed. The text is kept as typed. When it holds

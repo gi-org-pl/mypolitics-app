@@ -4,7 +4,7 @@ import {
   type SurveyResult,
 } from "@/types/survey";
 
-import { FriendRefusal } from "../ResultsComparison.types";
+import { FriendRefusal } from "../../ResultsComparison.types";
 
 // The result of a friend that can be compared with, or why it cannot.
 export type FriendRead =

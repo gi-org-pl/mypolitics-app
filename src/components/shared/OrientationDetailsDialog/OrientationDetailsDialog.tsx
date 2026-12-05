@@ -1,21 +1,18 @@
 import { Modal } from "@gi-org-pl/athena";
 import { useLingui } from "@lingui/react/macro";
-import type { CSSProperties } from "react";
 import { useId } from "react";
 
 import { DialogPortal } from "@/components/shared/DialogPortal/DialogPortal";
-import { OrientationAvatar } from "@/components/shared/OrientationAvatar/OrientationAvatar";
 import {
   INFO_DIALOG_CLASS_NAME,
   INFO_DIALOG_TEXT_CLASS_NAME,
-  INFO_DIALOG_TITLE_CLASS_NAME,
 } from "@/constants/dialog";
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
-import { getSafeColor } from "@/utils/color/getSafeColor";
 
 import { ORIENTATION_TYPE_LABELS } from "./OrientationDetailsDialog.constants";
 import type { OrientationDetailsDialogProps } from "./OrientationDetailsDialog.types";
 import { OrientationDetailsDialogActions } from "./OrientationDetailsDialogActions/OrientationDetailsDialogActions";
+import { OrientationDetailsDialogTitle } from "./OrientationDetailsDialogTitle/OrientationDetailsDialogTitle";
 
 // The card of an orientation, in the dialog a module explains itself in: a
 // tinted block in the colour of the orientation with its mark, its kind and its
@@ -35,7 +32,6 @@ export const OrientationDetailsDialog = ({
   const { i18n, t } = useLingui();
   const descriptionId = useId();
   const typeLabel = ORIENTATION_TYPE_LABELS[orientation.type];
-  const color = getSafeColor(orientation.color);
 
   return (
     <DialogPortal>
@@ -45,32 +41,10 @@ export const OrientationDetailsDialog = ({
         aria-describedby={descriptionId}
         className={INFO_DIALOG_CLASS_NAME}
         title={
-          <span
-            data-testid="orientation-details-band"
-            className={`flex items-center gap-3 rounded-2xl p-3 ${color ? "bg-(--orientation-color)/10" : "bg-gi-ash"} ${INFO_DIALOG_TITLE_CLASS_NAME}`}
-            style={
-              color
-                ? ({ "--orientation-color": color } as CSSProperties)
-                : undefined
-            }
-          >
-            <OrientationAvatar
-              imageUrl={orientation.imageUrl}
-              color={orientation.color}
-              size="regular"
-            />
-            <span className="flex min-w-0 flex-col">
-              {typeLabel && (
-                <span
-                  aria-hidden="true"
-                  className="text-xs leading-4 font-bold text-gi-dark-gray uppercase"
-                >
-                  {i18n._(typeLabel)}
-                </span>
-              )}
-              <span className="min-w-0 wrap-break-word">{details.name}</span>
-            </span>
-          </span>
+          <OrientationDetailsDialogTitle
+            orientation={orientation}
+            name={details.name}
+          />
         }
         actions={
           <OrientationDetailsDialogActions

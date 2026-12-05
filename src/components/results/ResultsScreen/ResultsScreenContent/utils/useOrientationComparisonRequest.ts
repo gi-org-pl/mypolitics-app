@@ -1,9 +1,9 @@
 import { useMemo, useState } from "react";
 
 import type { ResultsTab } from "@/components/results/ResultsHeader/ResultsHeader.types";
+import type { OrientationComparison } from "@/types/comparison";
 import type { Survey } from "@/types/survey";
 import { getOfferedOrientations } from "@/utils/comparison/getOfferedOrientations";
-import type { OrientationComparison } from "@/utils/comparison/useOrientationComparison";
 
 import type { ComparisonRequest } from "../ResultsComparison/ResultsComparison.types";
 

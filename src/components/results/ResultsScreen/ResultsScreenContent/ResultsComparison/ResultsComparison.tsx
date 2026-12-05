@@ -8,8 +8,8 @@ import {
   ComparisonStatus,
   type ResultsComparisonProps,
 } from "./ResultsComparison.types";
-import { useComparisonRequest } from "./utils/useComparisonRequest";
-import { useResultsComparison } from "./utils/useResultsComparison";
+import { useComparisonRequest } from "./utils/hooks/useComparisonRequest";
+import { useResultsComparison } from "./utils/hooks/useResultsComparison";
 
 // The content of the comparison tab: the result of the taker held up against
 // a friend's, or against an orientation of the quiz.

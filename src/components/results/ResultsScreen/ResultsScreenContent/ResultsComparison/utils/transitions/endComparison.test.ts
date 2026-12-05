@@ -8,8 +8,8 @@ import {
   friendComparison,
   orientationComparison,
   refusedOwn,
-} from "../ResultsComparison.fixtures";
-import { ComparisonStatus } from "../ResultsComparison.types";
+} from "../../ResultsComparison.fixtures";
+import { ComparisonStatus } from "../../ResultsComparison.types";
 import { endComparison } from "./endComparison";
 
 describe("endComparison()", () => {

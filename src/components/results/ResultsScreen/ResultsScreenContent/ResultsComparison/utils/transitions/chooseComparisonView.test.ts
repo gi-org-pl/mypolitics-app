@@ -4,8 +4,8 @@ import {
   choosingFriend,
   friendComparison,
   orientationComparison,
-} from "../ResultsComparison.fixtures";
-import { ComparisonView } from "../ResultsComparison.types";
+} from "../../ResultsComparison.fixtures";
+import { ComparisonView } from "../../ResultsComparison.types";
 import { chooseComparisonView } from "./chooseComparisonView";
 
 describe("chooseComparisonView()", () => {

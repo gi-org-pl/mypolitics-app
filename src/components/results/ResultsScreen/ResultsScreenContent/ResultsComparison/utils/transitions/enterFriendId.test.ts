@@ -10,8 +10,8 @@ import {
   friendComparison,
   refusedUnreadable,
   TAKER_ID,
-} from "../ResultsComparison.fixtures";
-import { ComparisonStatus, FriendRefusal } from "../ResultsComparison.types";
+} from "../../ResultsComparison.fixtures";
+import { ComparisonStatus, FriendRefusal } from "../../ResultsComparison.types";
 import { enterFriendId } from "./enterFriendId";
 
 describe("enterFriendId()", () => {

@@ -10,8 +10,8 @@ import {
   moduleTaker,
   orientationComparison,
   refusedOwn,
-} from "../ResultsComparison.fixtures";
-import type { ComparisonState } from "../ResultsComparison.types";
+} from "../../ResultsComparison.fixtures";
+import type { ComparisonState } from "../../ResultsComparison.types";
 import { pickComparisonOrientation } from "./pickComparisonOrientation";
 
 const [first, second] = moduleOrientations;

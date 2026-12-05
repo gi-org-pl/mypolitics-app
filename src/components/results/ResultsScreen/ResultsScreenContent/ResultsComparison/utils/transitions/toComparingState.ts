@@ -2,12 +2,12 @@ import { ComparisonMode, type OtherSide } from "@/types/comparison";
 import { getAgreementScore } from "@/utils/comparison/getAgreementScore";
 import { resolveModules } from "@/utils/result-modules/resolveModules";
 
-import { COMPARISON_VIEWS } from "../ResultsComparison.constants";
+import { COMPARISON_VIEWS } from "../../ResultsComparison.constants";
 import {
   type ComparingState,
   type ComparisonContext,
   ComparisonStatus,
-} from "../ResultsComparison.types";
+} from "../../ResultsComparison.types";
 
 // A comparison that starts: the other side, how much the two agree, and what
 // the comparison can show, with its first view shown.

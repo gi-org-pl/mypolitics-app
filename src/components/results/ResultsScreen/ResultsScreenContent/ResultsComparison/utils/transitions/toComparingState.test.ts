@@ -9,10 +9,13 @@ import {
   moduleFriendResult,
   moduleOrientations,
   moduleTaker,
-} from "../ResultsComparison.fixtures";
-import { ComparisonStatus, ComparisonView } from "../ResultsComparison.types";
+} from "../../ResultsComparison.fixtures";
+import {
+  ComparisonStatus,
+  ComparisonView,
+} from "../../ResultsComparison.types";
+import { toFriendSide } from "../friend/toFriendSide";
 import { toComparingState } from "./toComparingState";
-import { toFriendSide } from "./toFriendSide";
 
 const friend = toFriendSide(moduleFriendResult, "Znajomy");
 const orientation: OrientationSide = {

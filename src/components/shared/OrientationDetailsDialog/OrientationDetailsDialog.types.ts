@@ -12,3 +12,8 @@ export type OrientationDetailsDialogActionsProps = Pick<
   OrientationDetailsDialogProps,
   "onClose" | "onCompare"
 >;
+
+export interface OrientationDetailsDialogTitleProps {
+  orientation: Orientation; // for its mark, its colour and its kind
+  name: string;
+}

@@ -9,8 +9,8 @@ import {
   friendComparison,
   refusedOwn,
   refusedUnreadable,
-} from "../ResultsComparison.fixtures";
-import { ComparisonStatus } from "../ResultsComparison.types";
+} from "../../ResultsComparison.fixtures";
+import { ComparisonStatus } from "../../ResultsComparison.types";
 import { chooseComparisonMode } from "./chooseComparisonMode";
 
 describe("chooseComparisonMode()", () => {

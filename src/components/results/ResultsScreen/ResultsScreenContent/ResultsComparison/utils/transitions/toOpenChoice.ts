@@ -1,7 +1,7 @@
 import {
   type ComparisonState,
   ComparisonStatus,
-} from "../ResultsComparison.types";
+} from "../../ResultsComparison.types";
 import { endComparison } from "./endComparison";
 
 // The state from which another comparison can be started at once: a running

@@ -5,7 +5,7 @@ import {
   fetchingFriend,
   friendComparison,
   refusedOwn,
-} from "../ResultsComparison.fixtures";
+} from "../../ResultsComparison.fixtures";
 import { isChoiceOpen } from "./isChoiceOpen";
 
 describe("isChoiceOpen()", () => {

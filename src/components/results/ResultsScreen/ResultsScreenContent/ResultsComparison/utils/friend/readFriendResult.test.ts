@@ -3,8 +3,8 @@ import { describe, expect, it } from "vitest";
 import { ResultLoadStatus } from "@/types/survey";
 import { createResultLoad } from "@/utils/vitest/survey/createResultLoad";
 
-import { FRIEND_ID } from "../ResultsComparison.fixtures";
-import { FriendRefusal } from "../ResultsComparison.types";
+import { FRIEND_ID } from "../../ResultsComparison.fixtures";
+import { FriendRefusal } from "../../ResultsComparison.types";
 import { readFriendResult } from "./readFriendResult";
 
 const SURVEY_ID = "survey";

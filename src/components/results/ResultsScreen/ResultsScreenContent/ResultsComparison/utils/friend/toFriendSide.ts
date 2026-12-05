@@ -3,7 +3,7 @@ import { ComparisonMode, type FriendSide } from "@/types/comparison";
 import type { SurveyResult } from "@/types/survey";
 import { createPersonOrientation } from "@/utils/orientation/createPersonOrientation";
 
-import { FRIEND_COLOR } from "../ResultsComparison.constants";
+import { FRIEND_COLOR } from "../../ResultsComparison.constants";
 
 // A friend as the other side of a comparison: a person whose identifier is
 // the identifier of their result. The app knows no name and no image of a

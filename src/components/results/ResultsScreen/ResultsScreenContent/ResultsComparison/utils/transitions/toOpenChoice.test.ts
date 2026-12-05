@@ -2,11 +2,11 @@ import { describe, expect, it } from "vitest";
 
 import { ComparisonMode } from "@/types/comparison";
 
-import { INITIAL_COMPARISON_STATE } from "../ResultsComparison.constants";
+import { INITIAL_COMPARISON_STATE } from "../../ResultsComparison.constants";
 import {
   type ComparisonState,
   ComparisonStatus,
-} from "../ResultsComparison.types";
+} from "../../ResultsComparison.types";
 import { endComparison } from "./endComparison";
 import { toOpenChoice } from "./toOpenChoice";
 

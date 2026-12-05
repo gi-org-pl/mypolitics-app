@@ -44,3 +44,10 @@ export interface ComparedQuestion {
   otherAnswers: SurveyPossibleAnswer[]; // the other side's: the one a friend chose, or every one that lists the orientation
   agreement: Agreement;
 }
+
+// What a result screen offers to the marks of its bars: whether an
+// orientation can be compared with, and the way to start that comparison.
+export interface OrientationComparison {
+  canCompare: (orientationId: string) => boolean;
+  compare: (orientationId: string) => void; // shows the comparison tab, comparing with that orientation
+}
