@@ -65,11 +65,11 @@ msgstr "{name}: {percent}%"
 msgid "{name}: {quadrant}"
 msgstr "{name}: {quadrant}"
 
-#: src/components/shared/UniversalAxis/UniversalAxis.tsx:173
+#: src/components/shared/UniversalAxis/UniversalAxis.tsx:171
 msgid "{name}: {value}%"
 msgstr "{name}: {value}%"
 
-#: src/components/shared/UniversalAxis/UniversalAxis.tsx:173
+#: src/components/shared/UniversalAxis/UniversalAxis.tsx:171
 msgid "{name}: brak wyniku"
 msgstr "{name}: no result"
 
@@ -295,7 +295,7 @@ msgstr "No questions to show."
 
 #: src/components/results/HorizontalBarChart/HorizontalBarChartCategories/HorizontalBarChartCategoryHeading/HorizontalBarChartCategoryHeading.tsx:28
 #: src/components/results/NolanChart/utils/useNolanTitle.ts:17
-#: src/components/shared/UniversalAxis/UniversalAxis.tsx:190
+#: src/components/shared/UniversalAxis/UniversalAxis.tsx:188
 msgid "Brak wyniku"
 msgstr "No result"
 
@@ -982,11 +982,11 @@ msgstr "Previous question"
 #~ msgid "Porównanie będzie dostępne wkrótce."
 #~ msgstr "Comparison is coming soon."
 
-#: src/components/shared/UniversalAxis/UniversalAxis.tsx:180
+#: src/components/shared/UniversalAxis/UniversalAxis.tsx:178
 msgid "porównanie z {name}"
 msgstr "compared with {name}"
 
-#: src/components/shared/UniversalAxis/UniversalAxis.tsx:182
+#: src/components/shared/UniversalAxis/UniversalAxis.tsx:180
 msgid "porównanie z {name}: {value}%"
 msgstr "compared with {name}: {value}%"
 
