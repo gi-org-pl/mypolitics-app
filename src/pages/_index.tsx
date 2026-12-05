@@ -34,9 +34,9 @@ export const meta = ({ matches }: MetaArgs) =>
   );
 
 // The spacing around and between the sections belongs to the page: the shell
-// adds none. A quiz card is a link to the page of its quiz, which opens inside
-// the app without a full page load; a quiz the app has no page for yet has no
-// link (`HomeQuizCard`).
+// adds none. Every quiz card is a link to the address of its quiz, which
+// opens inside the app without a full page load; a quiz the app has no
+// survey for yet ends on the not-found page (`HomeQuizCard`).
 // Creating a quiz needs an account, so it asks for one first; behind it there
 // is nothing yet - the editor starts there once it exists. Showing more
 // quizzes has nothing behind it yet either.
