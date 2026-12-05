@@ -4,12 +4,9 @@ import type {
   QuizDraftReadResult,
 } from "@/types/quiz-draft";
 import { readQuizDraft } from "@/utils/quiz-draft/read/readQuizDraft";
-import { QUIZ_DRAFT_MIGRATIONS } from "./quizDraftMigrations";
 
-const readVersion = (input: unknown): unknown =>
-  typeof input === "object" && input !== null && "schemaVersion" in input
-    ? input.schemaVersion
-    : undefined;
+import { QUIZ_DRAFT_MIGRATIONS } from "./quizDraftMigrations";
+import { readSchemaVersion } from "./readSchemaVersion";
 
 // Opens a stored or imported document of any version this app knows. An older
 // document goes through every migration step in order, from its version to the
@@ -20,7 +17,7 @@ export const migrateQuizDraft = (
   migrations: QuizDraftMigrations = QUIZ_DRAFT_MIGRATIONS,
   currentVersion: number = QUIZ_DRAFT_SCHEMA_VERSION,
 ): QuizDraftReadResult => {
-  const version = readVersion(input);
+  const version = readSchemaVersion(input);
 
   if (
     typeof version !== "number" ||
