@@ -18,7 +18,8 @@ import { usePickerState } from "./utils/usePickerState";
 // from a searchable list grouped by kind. Several are ticked and confirmed
 // with "Gotowe (n)"; on a regular axis end one is picked with a click, which
 // closes. A 360 px popover on a computer, a bottom sheet with a grab bar on
-// a phone.
+// a phone. Rows stand 4 px apart, so ticked rows next to each other stay
+// separate; groups stand 8 px apart.
 export const OrientationPicker = ({
   heading,
   targetName,
@@ -80,7 +81,7 @@ export const OrientationPicker = ({
             key={group.id}
             role="group"
             aria-label={group.label}
-            className="flex flex-col"
+            className="flex flex-col gap-1"
           >
             <span className="flex items-center gap-2 px-2 py-1 text-sm leading-5 font-bold text-gi-dark-gray">
               {group.iconUrl && <PickerKindIcon iconUrl={group.iconUrl} />}

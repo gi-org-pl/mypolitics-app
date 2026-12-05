@@ -24,4 +24,23 @@ describe("<PickerRow />", () => {
       );
     });
   });
+
+  describe("when it is ticked or unticked", () => {
+    it("fades its background in 300 ms, and at once under reduced motion", () => {
+      render(
+        <PickerRow
+          orientation={{ id: "a", name: "Wolny rynek" }}
+          type="checkbox"
+          isChecked
+          onChange={vi.fn()}
+        />,
+      );
+      const row = screen.getByText("Wolny rynek").closest("label");
+
+      expect(row?.className).toContain("bg-gi-ash");
+      expect(row?.className).toContain("transition-colors");
+      expect(row?.className).toContain("duration-300");
+      expect(row?.className).toContain("motion-reduce:transition-none");
+    });
+  });
 });
