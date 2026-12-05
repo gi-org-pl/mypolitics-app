@@ -15,7 +15,8 @@ import { useImageDrop } from "./utils/useImageDrop";
 // tall, to choose a file in or drop one on, with its requirements written
 // inside. A file that
 // breaks a rule is not taken, and the field says why. A chosen image is
-// shown with a way to remove it.
+// shown with a way to remove it. The file input is named by the field's
+// label, and described by the requirements and the error.
 export const ImageDrop = ({
   label,
   shape = "wide",
@@ -28,6 +29,8 @@ export const ImageDrop = ({
 }: ImageDropProps) => {
   const inputId = useId();
   const errorId = useId();
+  const labelId = useId();
+  const hintId = useId();
   const { isOver, error, take, dragProps } = useImageDrop({
     rules,
     onFile,
@@ -38,7 +41,10 @@ export const ImageDrop = ({
     <div
       className={`flex flex-col gap-1.5 ${IMAGE_DROP_WIDTH_CLASS_NAME[shape]}`}
     >
-      <span className="text-sm leading-5 font-medium text-gi-primary">
+      <span
+        id={labelId}
+        className="text-sm leading-5 font-medium text-gi-primary"
+      >
         {label}
       </span>
       {previewUrl ? (
@@ -78,7 +84,7 @@ export const ImageDrop = ({
           <span className="text-xs leading-4 text-gi-primary/60">
             <Trans>albo przeciągnij tutaj</Trans>
           </span>
-          <span className="text-xs leading-4 text-gi-primary/60">
+          <span id={hintId} className="text-xs leading-4 text-gi-primary/60">
             {requirements}
           </span>
           {error && <ImageDropMessage id={errorId} error={error} />}
@@ -86,7 +92,8 @@ export const ImageDrop = ({
             id={inputId}
             type="file"
             accept={rules.types.join(",")}
-            aria-describedby={error ? errorId : undefined}
+            aria-labelledby={labelId}
+            aria-describedby={error ? `${hintId} ${errorId}` : hintId}
             className="sr-only"
             onChange={(event) => {
               void take(event.target.files?.[0]);

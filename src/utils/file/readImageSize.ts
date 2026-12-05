@@ -1,6 +1,24 @@
+import { readBlobText } from "./readBlobText";
+import { readSvgSize } from "./readSvgSize";
+
 // The width and height of an image file in pixels, read by letting the
-// browser decode it. Rejects when the file is not an image it can decode.
-export const readImageSize = (
+// browser decode it - or, for an SVG, the size it declares. Rejects when the
+// file is not an image it can decode, or an SVG that declares no size.
+export const readImageSize = async (
+  file: Blob,
+): Promise<{ width: number; height: number }> => {
+  if (file.type === "image/svg+xml") {
+    const size = readSvgSize(await readBlobText(file));
+
+    if (!size) throw new Error("The SVG declares no size");
+
+    return size;
+  }
+
+  return decodeImageSize(file);
+};
+
+const decodeImageSize = (
   file: Blob,
 ): Promise<{ width: number; height: number }> =>
   new Promise((resolve, reject) => {

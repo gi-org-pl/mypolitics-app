@@ -38,6 +38,28 @@ describe("readImageSize()", () => {
     });
   });
 
+  describe("given an SVG", () => {
+    it("returns the size it declares, without decoding it", async () => {
+      stubImage("error");
+      const file = (content: string) =>
+        new Blob([content], { type: "image/svg+xml" });
+
+      expect(
+        await readImageSize(
+          file(
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"/>',
+          ),
+        ),
+      ).toEqual({
+        width: 512,
+        height: 512,
+      });
+      await expect(
+        readImageSize(file('<svg xmlns="http://www.w3.org/2000/svg"/>')),
+      ).rejects.toThrow();
+    });
+  });
+
   describe("given a file it cannot decode", () => {
     it("rejects and frees the address", async () => {
       stubImage("error");

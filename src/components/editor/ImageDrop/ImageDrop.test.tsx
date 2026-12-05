@@ -24,11 +24,25 @@ const setup = (size = { width: 1200, height: 630 }) => {
 };
 
 const choose = (file: File) =>
-  fireEvent.change(screen.getByLabelText(/Wybierz plik/), {
+  fireEvent.change(screen.getByLabelText("Baner"), {
     target: { files: [file] },
   });
 
 describe("<ImageDrop />", () => {
+  describe("given two fields on a page", () => {
+    it("names each file input by its own label, described by its requirements", () => {
+      setup();
+
+      const input = screen.getByLabelText("Baner");
+
+      expect(input.getAttribute("type")).toBe("file");
+      expect(
+        document.getElementById(input.getAttribute("aria-describedby") ?? "")
+          ?.textContent,
+      ).toBe("PNG · 1200 × 630 px");
+    });
+  });
+
   describe("given no image", () => {
     it("shows the field with its requirements inside", () => {
       setup();
@@ -88,6 +102,23 @@ describe("<ImageDrop />", () => {
 
       expect(onFile).not.toHaveBeenCalled();
       expect(screen.queryByRole("alert")).toBeNull();
+    });
+
+    it("keeps marking it while the file moves over its own texts", () => {
+      setup();
+      const field = screen.getByTestId("image-drop");
+
+      fireEvent.dragOver(field);
+      // jsdom builds drag events without a related target: a mouse event of
+      // the same type carries it.
+      field.dispatchEvent(
+        new MouseEvent("dragleave", {
+          bubbles: true,
+          relatedTarget: screen.getByText("Wybierz plik"),
+        }),
+      );
+
+      expect(field.getAttribute("data-over")).toBe("true");
     });
 
     it("stops marking it when the file leaves", () => {

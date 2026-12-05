@@ -38,7 +38,11 @@ export const useImageDrop = ({
         event.preventDefault();
         setIsOver(true);
       },
-      onDragLeave: () => setIsOver(false),
+      // Moving over the field's own icon and texts is not leaving it.
+      onDragLeave: (event: DragEvent) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null))
+          setIsOver(false);
+      },
       onDrop: (event: DragEvent) => {
         event.preventDefault();
         setIsOver(false);
