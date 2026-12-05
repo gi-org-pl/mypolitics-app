@@ -1,7 +1,7 @@
 import type { MessageDescriptor } from "@lingui/core";
 
-export type AvatarStyle = "01" | "04" | "05"; // Postać, Sylwetka, Emblemat
-export type AvatarPreset = "m" | "f"; // the starting point of the parts: M or K
+export type AvatarStyle = "01" | "04" | "05"; // the figure, the silhouette, the emblem
+export type AvatarPreset = "m" | "f"; // the starting point of the parts: male or female
 
 // An orientation's avatar as the app draws it: its style, its symbol, and
 // its parts and colours by slot name ("face" -> "oval", "hair" -> "brown").
@@ -17,7 +17,7 @@ export interface AvatarConfig {
 // A part of the figure: which styles draw it, for which preset, the ids it
 // may take, and whether it may be left out (glasses, a tie).
 export interface AvatarPartSlot {
-  tab: string; // the tab of "Wygląd postaci" it is chosen in
+  tab: string; // the tab of the part editor it is chosen in
   styles: readonly AvatarStyle[];
   presets: readonly AvatarPreset[];
   options: readonly string[];

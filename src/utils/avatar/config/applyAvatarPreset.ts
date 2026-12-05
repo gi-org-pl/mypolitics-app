@@ -1,7 +1,7 @@
 import { AVATAR_PRESETS } from "@/constants/avatar/avatarPresets";
 import type { AvatarConfig, AvatarPreset } from "@/types/avatar";
 
-// "M" or "K": the preset's parts and colours, keeping the style and the
+// Choosing a preset (m or f): its parts and colours, keeping the style and the
 // symbol.
 export const applyAvatarPreset = (
   config: AvatarConfig,

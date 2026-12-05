@@ -1,6 +1,6 @@
 import type { AvatarConfig } from "@/types/avatar";
 
-// The identities of the approved avatar system (15, as M and K), as the
+// The identities of the approved avatar system (15, each as m and f), as the
 // avatar keys describe them. Test data: the generator they come from draws
 // them the same way.
 export const AVATAR_IDENTITIES: readonly {
