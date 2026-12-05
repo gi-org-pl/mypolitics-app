@@ -1,7 +1,7 @@
-import { Button } from "@gi-org-pl/athena";
 import { Trans } from "@lingui/react/macro";
 
 import { SurveyAnswer } from "@/components/survey/SurveyAnswer/SurveyAnswer";
+import { SurveyShortcutButton } from "@/components/survey/SurveyShortcutButton/SurveyShortcutButton";
 import { isButtonPress } from "@/utils/event/isButtonPress";
 import { getAnswerShortcut } from "@/utils/survey/shortcuts/getAnswerShortcut";
 import { useAnswerShortcuts } from "@/utils/survey/shortcuts/useAnswerShortcuts";
@@ -14,7 +14,8 @@ import { useAnswersToDraw } from "./utils/useAnswersToDraw";
 // acknowledgement has played, so the press is caught here, on the group, at
 // the moment it happens. An answer of a question is never drawn disabled and
 // never drawn selected. Keys 1-9 choose the answers in their order, and the
-// numbers show while Ctrl or Meta is held (`useAnswerShortcuts`).
+// numbers show while Ctrl or Meta is held (`useAnswerShortcuts`); the right
+// arrow skips the question.
 export const SurveyQuestionnaireAnswers = ({
   question,
   onPress,
@@ -44,14 +45,15 @@ export const SurveyQuestionnaireAnswers = ({
           />
         ))}
       </div>
-      <Button
+      <SurveyShortcutButton
+        shortcut="ArrowRight"
         type="ghost"
         variant="primary"
         onClick={onSkip}
         className={SKIP_CLASS_NAME}
       >
         <Trans>Pomiń</Trans>
-      </Button>
+      </SurveyShortcutButton>
     </div>
   );
 };
