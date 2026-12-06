@@ -21,14 +21,13 @@ import { MODULE_SETTINGS_FIELDS } from "./ModuleSettingsPanel.constants";
 import type { ModuleSettingsPanelProps } from "./ModuleSettingsPanel.types";
 import { getModuleSettingsName } from "./utils/getModuleSettingsName";
 
-// The settings of one result module, built from the results configuration:
-// "Ustawienia: {type}" with a cross, then the fields its type has, in the
-// order of the frames, and "Usuń moduł", which asks first with the shared
-// slider. On a computer a white panel beside the canvas; on a phone a sheet
-// from the bottom over the dimmed editor. It takes the focus when it opens;
-// the cross and Escape close it, and on a phone a press on the dimmed
-// editor. A value the key table refuses is said in its field and not
-// written.
+// The settings of one result module, built from the results configuration: a
+// heading that names the module type, with a cross, then the fields its type
+// has, in the order of the frames, and the delete button, which asks first with
+// the shared slider. On a computer a white panel beside the canvas; on a phone
+// a sheet from the bottom over the dimmed editor. It takes the focus when it
+// opens; the cross and Escape close it, and on a phone a press on the dimmed
+// editor. A value the key table refuses is said in its field and not written.
 export const ModuleSettingsPanel = ({
   onDelete,
   onClose,

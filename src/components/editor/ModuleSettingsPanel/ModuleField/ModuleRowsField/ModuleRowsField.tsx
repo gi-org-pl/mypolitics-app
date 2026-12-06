@@ -15,7 +15,7 @@ import type { ModuleRowsFieldProps } from "./ModuleRowsField.types";
 
 const STEP_CLASS_NAME = `flex size-8 shrink-0 items-center justify-center rounded-full border border-gi-light-gray-dark bg-white text-gi-primary hover:bg-gi-ash disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-white ${TINT_CLASS_NAME} ${FOCUS_CLASS_NAME}`;
 
-// "Widoczne wiersze": how many rows a ranking shows before its fold, with a
+// The visible rows: how many rows a ranking shows before its fold, with a
 // minus and a plus beside it on the label's line. The minus stops at one
 // row, the least the key table takes.
 export const ModuleRowsField = ({ module, onChange }: ModuleRowsFieldProps) => {

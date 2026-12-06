@@ -1,7 +1,7 @@
-import { ButtonSelect } from "@gi-org-pl/athena";
 import { useLingui } from "@lingui/react/macro";
 import { useId } from "react";
 
+import { SegmentedChoice } from "@/components/shared/SegmentedChoice/SegmentedChoice";
 import { RESULT_MODULE_VALUE_DEFINITIONS } from "@/constants/results";
 import { readChoiceValue } from "@/utils/result-modules/values/readChoiceValue";
 
@@ -10,9 +10,9 @@ import { SettingsField } from "../../SettingsField/SettingsField";
 import { findModuleValue } from "../../utils/findModuleValue";
 import type { ModuleChoiceFieldProps } from "./ModuleChoiceField.types";
 
-// A key with a few choices - "Słaby wynik", "Wybór", "Grupuj" - as Athena's
-// button select over the width of the panel. A module that leaves the key
-// out shows the key's default chosen.
+// A key with a few choices - a weak result, the selection, the grouping - as
+// segments of a grey track over the width of the panel, the chosen one lifted
+// in white. A module that leaves the key out shows the key's default chosen.
 export const ModuleChoiceField = ({
   choiceKey,
   module,
@@ -30,14 +30,14 @@ export const ModuleChoiceField = ({
 
   return (
     <SettingsField label={i18n._(label)} labelId={labelId}>
-      <ButtonSelect
-        aria-labelledby={labelId}
-        isFullWidth
-        selectedOptionId={value}
-        onSelectedOptionIdChange={onChange}
+      <SegmentedChoice
+        labelledBy={labelId}
+        look="raised"
+        value={value}
+        onChange={onChange}
         options={definition.choices.map((choice) => ({
           id: choice,
-          text: i18n._(choices[choice as keyof typeof choices]),
+          label: i18n._(choices[choice as keyof typeof choices]),
         }))}
       />
     </SettingsField>

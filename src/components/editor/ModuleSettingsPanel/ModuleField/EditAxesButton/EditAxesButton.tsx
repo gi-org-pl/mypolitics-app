@@ -8,8 +8,9 @@ import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 
 import type { EditAxesButtonProps } from "./EditAxesButton.types";
 
-// "Edytuj oś" / "Edytuj osie": an outlined pill with a pencil that opens the
-// drawer with the axes the module shows, as Podstawy edits them.
+// The button that edits the axes a module shows (one or several): an outlined
+// pill with a pencil that opens the drawer with the axes the module shows, as
+// Podstawy edits them.
 export const EditAxesButton = ({ isSingle, onClick }: EditAxesButtonProps) => {
   const { t } = useLingui();
 

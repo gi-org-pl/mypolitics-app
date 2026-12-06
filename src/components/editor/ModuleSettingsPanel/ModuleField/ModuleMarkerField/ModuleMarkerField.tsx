@@ -9,7 +9,7 @@ import { findModuleValue } from "../../utils/findModuleValue";
 import type { ModuleMarkerFieldProps } from "./ModuleMarkerField.types";
 import { useMarkerField } from "./utils/useMarkerField";
 
-// "Znacznik": the reference line on the module's bars - its place in a small
+// The marker: the reference line on the module's bars - its place in a small
 // box, and the switch that shows it. A place the key table refuses (not a
 // whole number from 0 to 100) is said under the box and not written. While
 // the marker is off, the box keeps its place and cannot be typed in.

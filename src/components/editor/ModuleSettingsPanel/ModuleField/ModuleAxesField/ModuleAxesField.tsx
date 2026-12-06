@@ -12,8 +12,8 @@ import { SettingsField } from "../../SettingsField/SettingsField";
 import { AxisChoiceRow } from "./AxisChoiceRow/AxisChoiceRow";
 import type { ModuleAxesFieldProps } from "./ModuleAxesField.types";
 
-// "Osie" of a set of axes: a row per axis the module shows, each with a
-// cross that takes it out, and "Dodaj oś" under them - a dashed row that
+// The axes of a set of axes: a row per axis the module shows, each with a
+// cross that takes it out, and the add button under them - a dashed row that
 // opens the list of the quiz's other axes. It is gone once the module shows
 // every axis.
 export const ModuleAxesField = ({
@@ -59,7 +59,7 @@ export const ModuleAxesField = ({
                   <Trans>Dodaj oś</Trans>
                 </span>
               }
-              className="h-10 w-full rounded-full border border-dashed border-gi-light-gray-dark bg-white px-4 text-sm leading-4.5 hover:bg-gi-ash focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gi-primary [&>svg]:hidden"
+              className="h-10 w-full rounded-full border border-dashed border-gi-light-gray-dark bg-white px-4 text-base leading-5 hover:bg-gi-ash focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gi-primary [&>svg]:hidden"
             >
               <ActionList
                 className={EDITOR_SELECT_LIST_CLASS_NAME}

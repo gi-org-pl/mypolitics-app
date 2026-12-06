@@ -3,7 +3,7 @@ import { toSingleLine } from "@/utils/text/toSingleLine";
 
 import type { OrientationOptionProps } from "./OrientationOption.types";
 
-// An orientation as the select names it: its avatar, then its name.
+// An orientation as the select names it: its avatar, then its name in bold.
 export const OrientationOption = ({ orientation }: OrientationOptionProps) => (
   <span className="flex min-w-0 items-center gap-3 text-gi-primary">
     <OrientationAvatar
@@ -11,6 +11,6 @@ export const OrientationOption = ({ orientation }: OrientationOptionProps) => (
       color={orientation.color}
       size="small"
     />
-    <span className="truncate">{toSingleLine(orientation.name)}</span>
+    <span className="truncate font-bold">{toSingleLine(orientation.name)}</span>
   </span>
 );

@@ -5,5 +5,5 @@ export interface ModuleKindSelectProps {
   groups: readonly OrientationGroup[]; // the kinds the quiz has orientations of
   kind?: string; // the kind whose every orientation the module shows, and only those
   hasPick: boolean; // the module shows orientations picked one by one
-  onChange: (kind: string) => void;
+  onChange: (ids: string[]) => void; // every orientation of the picked kind
 }

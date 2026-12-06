@@ -12,7 +12,7 @@ import { SettingsField } from "../../SettingsField/SettingsField";
 import type { ModuleOrientationSelectProps } from "./ModuleOrientationSelect.types";
 import { OrientationOption } from "./OrientationOption/OrientationOption";
 
-// "Orientacja" of a single axis: Athena's select of every orientation of the
+// The orientation of a single axis: Athena's select of every orientation of the
 // quiz, each with its avatar, kind after kind.
 export const ModuleOrientationSelect = ({
   groups,

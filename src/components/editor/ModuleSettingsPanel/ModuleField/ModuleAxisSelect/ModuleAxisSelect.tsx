@@ -12,7 +12,7 @@ import { isBlank } from "@/utils/text/isBlank";
 import { SettingsField } from "../../SettingsField/SettingsField";
 import type { ModuleAxisSelectProps } from "./ModuleAxisSelect.types";
 
-// "Oś" of a double axis: Athena's select of every axis of the quiz, by its
+// The axis of a double axis: Athena's select of every axis of the quiz, by its
 // name.
 export const ModuleAxisSelect = ({
   axes,

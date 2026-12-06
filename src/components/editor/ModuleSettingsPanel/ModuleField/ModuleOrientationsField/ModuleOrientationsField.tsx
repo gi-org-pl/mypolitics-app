@@ -43,13 +43,7 @@ export const ModuleOrientationsField = ({
           groups={groups}
           kind={findWholeKind(groups, ids)}
           hasPick={ids.length > 0}
-          onChange={(kind) =>
-            onChange(
-              groups
-                .find((group) => group.id === kind)
-                ?.orientations.map(({ id }) => id) ?? [],
-            )
-          }
+          onChange={onChange}
         />
         <OrientationSlot
           orientations={orientations}

@@ -14,7 +14,8 @@ import type { ModuleKindSelectProps } from "./ModuleKindSelect.types";
 // The kind a module's orientations are picked by: Athena's select of the
 // kinds the quiz has orientations of, each with its icon, as the orientation
 // form names them in the plural. A module that shows a pick of its own says
-// so; one that shows none asks for a kind.
+// so; one that shows none asks for a kind. Picking a kind gives every
+// orientation of it, in the kind's order.
 export const ModuleKindSelect = ({
   labelledBy,
   groups,
@@ -52,7 +53,7 @@ export const ModuleKindSelect = ({
               />
             ),
             isSelected: group.id === kind,
-            onClick: () => onChange(group.id),
+            onClick: () => onChange(group.orientations.map(({ id }) => id)),
           }))}
         />
       </Select>
