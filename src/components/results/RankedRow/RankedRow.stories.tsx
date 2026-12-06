@@ -83,6 +83,26 @@ export const Comparison: Story = {
   },
 };
 
+export const Group: Story = {
+  args: {
+    group: [
+      { orientation: friend, value: 55 },
+      { orientation: { ...friend, id: "bartek", name: "Bartek" }, value: 30 },
+      { orientation: { ...friend, id: "celina", name: "Celina" }, value: 92 },
+    ],
+  },
+};
+
+export const GroupAtTheEnds: Story = {
+  args: {
+    entry: { orientation, value: 50 },
+    group: [
+      { orientation: friend, value: 0 },
+      { orientation: { ...friend, id: "bartek", name: "Bartek" }, value: 100 },
+    ],
+  },
+};
+
 export const OverriddenColor: Story = {
   args: {
     entry: { orientation: { ...orientation, color: "#f9c200" }, value: 60 },

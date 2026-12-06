@@ -19,29 +19,34 @@ export const HorizontalBarChartCategoryList = ({
 
   return (
     <ul className={`-mb-4 flex flex-col gap-4 ${FADE_IN_CLASS_NAME}`}>
-      {categories.map(({ key, name, leader, ranking, comparison }) => (
-        <li key={key} data-testid="horizontal-bar-chart-category">
-          <HorizontalBarChartCategoryHeading
-            name={name}
-            leader={leader}
-            comparison={comparison}
-          />
-          {ranking.length > 1 ? (
-            <div className="-mx-4 flex">
-              <ModuleFootControl
-                ref={registerControl?.(key)}
-                label={name ? t`Pokaż kategorię: ${name}` : t`Pokaż kategorię`}
-                isExpanded={false}
-                isQuiet
-                hasDivider
-                onClick={() => onOpen(key)}
-              />
-            </div>
-          ) : (
-            <div className="-mx-4 h-4 rounded-b-2xl border-b border-gi-ash" />
-          )}
-        </li>
-      ))}
+      {categories.map(
+        ({ key, name, leader, ranking, comparison, comparisons }) => (
+          <li key={key} data-testid="horizontal-bar-chart-category">
+            <HorizontalBarChartCategoryHeading
+              name={name}
+              leader={leader}
+              comparison={comparison}
+              comparisons={comparisons}
+            />
+            {ranking.length > 1 ? (
+              <div className="-mx-4 flex">
+                <ModuleFootControl
+                  ref={registerControl?.(key)}
+                  label={
+                    name ? t`Pokaż kategorię: ${name}` : t`Pokaż kategorię`
+                  }
+                  isExpanded={false}
+                  isQuiet
+                  hasDivider
+                  onClick={() => onOpen(key)}
+                />
+              </div>
+            ) : (
+              <div className="-mx-4 h-4 rounded-b-2xl border-b border-gi-ash" />
+            )}
+          </li>
+        ),
+      )}
     </ul>
   );
 };

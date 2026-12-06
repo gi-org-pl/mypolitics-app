@@ -127,6 +127,33 @@ describe("<ArchetypeLeader />", () => {
       ).not.toBeInTheDocument();
     });
 
+    it("draws everyone of a group with a value for the leader as a marker, and no single comparison", () => {
+      renderWithI18n(
+        <ArchetypeLeader
+          leader={leader(85)}
+          isMatched
+          comparison={COMPARISON}
+          comparisons={[
+            COMPARISON,
+            {
+              orientation: createOrientation("bartek", "Bartek", {
+                type: "person",
+              }),
+              values: { alfa: 30 },
+            },
+            { orientation: FRIEND, values: {} },
+          ]}
+        />,
+      );
+
+      expect(screen.getAllByTestId("universal-axis-group-marker")).toHaveLength(
+        2,
+      );
+      expect(
+        screen.queryByTestId("universal-axis-comparison-line"),
+      ).not.toBeInTheDocument();
+    });
+
     it("draws an empty track when the match is not a number", () => {
       renderWithI18n(<ArchetypeLeader leader={leader()} isMatched />);
 
@@ -154,10 +181,14 @@ describe("<ArchetypeLeader />", () => {
           leader={leader(45)}
           isMatched={false}
           comparison={COMPARISON}
+          comparisons={[COMPARISON]}
         />,
       );
 
       expect(screen.getByRole("img", { name: "Brak wyniku" })).toBeVisible();
+      expect(
+        screen.queryByTestId("universal-axis-group-marker"),
+      ).not.toBeInTheDocument();
       expect(
         screen.queryByTestId("universal-axis-fill-start"),
       ).not.toBeInTheDocument();
