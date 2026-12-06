@@ -1123,10 +1123,11 @@ msgstr "Enter a full address starting with https://"
 msgid "Eksportuj do pliku"
 msgstr "Export to a file"
 
-msgid "Filtry"
-msgstr "Filters"
 msgid "Typ"
 msgstr "Type"
+
+msgid "Filtry"
+msgstr "Filters"
 
 msgid "Kategoria i jej znaczenie"
 msgstr "Category and its importance"
@@ -2388,10 +2389,11 @@ msgstr "Most popular"
 msgid "{name}: {value}%"
 msgstr "{name}: {value}%"
 
-msgid "Najkrótsze"
-msgstr "Shortest"
 msgid "Status quizu zmienił się w międzyczasie. Pokazujemy aktualny."
 msgstr "The status of the quiz changed in the meantime. This is the current one."
+
+msgid "Najkrótsze"
+msgstr "Shortest"
 
 msgid "Oś dwustronna"
 msgstr "Two-sided axis"
@@ -2638,10 +2640,11 @@ msgstr "The best result as a character with a description"
 msgid "Odpowiedzi prawie nie przesunęły pozycji."
 msgstr "The answers hardly moved the position."
 
-msgid "Szukaj quizów"
-msgstr "Search the quizzes"
 msgid "Jak chcesz zacząć?"
 msgstr "How do you want to start?"
+
+msgid "Szukaj quizów"
+msgstr "Search the quizzes"
 
 msgid "Aby podnieść, naciśnij spację albo Enter. Strzałki przesuwają, spacja albo Enter upuszcza, Escape anuluje."
 msgstr "To pick up, press Space or Enter. The arrows move, Space or Enter drops, Escape cancels."
@@ -3021,6 +3024,7 @@ msgstr "Answers move the dot across the map of views until it settles near the m
 #. placeholder {0}: home.count
 msgid "{0, plural, one {Pasuje # quiz} few {Pasują # quizy} many {Pasuje # quizów} other {Pasuje # quizu}}"
 msgstr "{0, plural, one {# quiz matches} other {# quizzes match}}"
+
 msgid "Purpurowy"
 msgstr "Purple"
 
@@ -3761,13 +3765,11 @@ msgctxt "checkpoint-axis-closeness-single"
 msgid "Twój wynik na skali „{orientation}” jest wysoki!"
 msgstr "Your score on the “{orientation}” scale is high!"
 
-#~ msgid "Zobacz więcej"
-#~ msgstr "See more"
 msgid "Jasny ceglasty"
 msgstr "Light brick"
 
-msgid "Zobacz więcej"
-msgstr "See more"
+#~ msgid "Zobacz więcej"
+#~ msgstr "See more"
 
 msgid "Lista"
 msgstr "List"

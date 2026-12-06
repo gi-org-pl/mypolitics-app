@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useId } from "react";
 
-import { SearchField } from "@/components/results/SearchField/SearchField";
+import { SearchField } from "@/components/shared/SearchField/SearchField";
 import { filterSources } from "../../utils/filterSources";
 import type { StartSourceListProps } from "./StartSourceList.types";
 import { StartSourceRow } from "./StartSourceRow/StartSourceRow";
