@@ -29,6 +29,9 @@ msgctxt "checkpoint-new-trait"
 msgid "Nowość w kolekcji"
 msgstr "New in the collection"
 
+msgid "Kategorie"
+msgstr "Categories"
+
 msgid "Nie ma takiego szkicu"
 msgstr "There is no such draft"
 
@@ -258,8 +261,15 @@ msgctxt "checkpoint-nolan-path-full"
 msgid "Wszystkie ćwiartki kompasu są już za Tobą."
 msgstr "All the quadrants of the compass are behind you now."
 
+#. placeholder {0}: category.questionCount
+msgid "Pytania w kategorii: {0}"
+msgstr "Questions in the category: {0}"
+
 msgid "Przejdź do pełnego dokumentu"
 msgstr "Skip to the full document"
+
+msgid "Wpisz treść nowego pytania"
+msgstr "Type the text of a new question"
 
 msgid "Postacie"
 msgstr "Characters"
@@ -362,6 +372,9 @@ msgstr "What you will learn about yourself"
 
 msgid "Podstawy"
 msgstr "Basics"
+
+msgid "{questionCount, plural, one {Ma # pytanie.} few {Ma # pytania.} many {Ma # pytań.} other {Ma # pytania.}}"
+msgstr "{questionCount, plural, one {It has # question.} other {It has # questions.}}"
 
 msgid "Pokaż kategorię: {name}"
 msgstr "Show category: {name}"
@@ -526,6 +539,9 @@ msgstr "Go back"
 
 msgid "Stopień odpowiedzi: {name}"
 msgstr "Answer step: {name}"
+
+msgid "Kategoria"
+msgstr "Category"
 
 msgid "Pasek od 0 do 100% dla jednego możliwego wyniku quizu. Jego długość to punkty zdobyte w odpowiedziach podzielone przez najwięcej punktów, jakie ten wynik mógł zdobyć. Pionowa kreska, jeśli jest, to punkt odniesienia wybrany przez autora quizu."
 msgstr "A bar from 0 to 100% for one possible result of the quiz. Its length is the points earned in the answers divided by the most points this result could earn. A vertical line, if there is one, is a reference point the quiz author chose."
@@ -804,6 +820,9 @@ msgstr "+12K people"
 msgid "Kiedyś to było... no właśnie, jak?"
 msgstr "Those were the days... but what were they like?"
 
+msgid "Usuń kategorię: {name}"
+msgstr "Delete category: {name}"
+
 msgid "Jesteśmy za, a nawet przeciw"
 msgstr "We are for, and even against"
 
@@ -824,6 +843,9 @@ msgstr "Friend"
 
 msgid "Szkic zmienił się w innej karcie"
 msgstr "The draft changed in another tab"
+
+msgid "Widoczna dla uczestnika: {name}"
+msgstr "Shown to the taker: {name}"
 
 msgid "To nie są odpowiedzi w formacie JSON."
 msgstr "These are not answers in JSON."
@@ -974,6 +996,9 @@ msgstr "Now that is interesting!"
 msgid "Stwórz własny"
 msgstr "Create your own"
 
+msgid "Treść nowego pytania"
+msgstr "New question text"
+
 msgctxt "checkpoint-new-trait"
 msgid "A to niespodzianka!"
 msgstr "Now that is a surprise!"
@@ -1036,6 +1061,9 @@ msgstr "Identity"
 msgid "Pytanie {0}"
 msgstr "Question {0}"
 
+msgid "bez nazwy"
+msgstr "unnamed"
+
 msgid "{label} (otwiera się w nowej karcie)"
 msgstr "{label} (opens in a new tab)"
 
@@ -1060,6 +1088,10 @@ msgstr "Your account could not be saved. Please try again."
 
 msgid "Cechy: zdobyte świecą w swoim kolorze, pozostałe zostają szare."
 msgstr "Traits: the earned ones light up in their colour, the others stay grey."
+
+#. placeholder {0}: deleted.name
+msgid "Usunąć kategorię „{0}”?"
+msgstr "Delete the category “{0}”?"
 
 msgctxt "checkpoint-axis-puzzle-ask"
 msgid "Sprawdźmy intuicję"
@@ -1143,6 +1175,9 @@ msgstr "So far the character closest to your answers is {position}."
 msgid "Dbamy o Twoją prywatność. Dane z konta X (w tym adres e-mail) nigdy nie będą powiązane z danymi o Twoich poglądach."
 msgstr "We care about your privacy. The data of your X account (including your e-mail address) will never be linked to data about your views."
 
+msgid "Pytania zostaną, ale bez kategorii - wybierzesz im nową."
+msgstr "The questions stay, without a category - you will pick a new one for them."
+
 msgid "Przejdź"
 msgstr "Go"
 
@@ -1207,6 +1242,9 @@ msgstr "Results: {type}"
 
 msgid "Wypróbuj"
 msgstr "Try it"
+
+msgid "Dodaj kategorię"
+msgstr "Add a category"
 
 msgid "Klocek strony z wynikami: nagłówek, ranking, pojedyncza oś, oś dwustronna, zestaw osi, kompas, archetyp albo cechy."
 msgstr "A block of the results page: a header, a ranking, a single axis, a two-sided axis, an axis set, a compass, an archetype or traits."
@@ -1288,6 +1326,9 @@ msgstr "To create an account, accept the Terms and the Privacy policy."
 msgid "lekko"
 msgstr "slightly"
 
+msgid "Nazwa kategorii"
+msgstr "Category name"
+
 msgid "Dzielimy przez zero"
 msgstr "Dividing by zero"
 
@@ -1309,6 +1350,9 @@ msgstr "{name} is close to you"
 
 msgid "Odpowiadaj jako"
 msgstr "Answer as"
+
+msgid "Kategoria nowego pytania: {name}"
+msgstr "New question's category: {name}"
 
 msgid "Wyniki"
 msgstr "Results"
@@ -1542,6 +1586,9 @@ msgstr "Nothing matches the search."
 msgid "Regulamin"
 msgstr "Terms"
 
+msgid "Usunąć kategorię bez nazwy?"
+msgstr "Delete the unnamed category?"
+
 msgid "Odpowiadasz"
 msgstr "You answer"
 
@@ -1628,6 +1675,9 @@ msgstr "{blockingCount, plural, one {Complete # thing to send} few {Complete # t
 
 msgid "Zaloguj się"
 msgstr "Sign in"
+
+msgid "Kategoria nowego pytania"
+msgstr "New question's category"
 
 msgid " i "
 msgstr " and "
@@ -1721,6 +1771,9 @@ msgstr "About {minutes} min. left until the end of the quiz."
 msgid "Znaczenie kategorii"
 msgstr "Category importance"
 
+msgid "Pytania i osie zostaną, ale bez kategorii - wybierzesz im nową."
+msgstr "The questions and axes stay, without a category - you will pick a new one for them."
+
 msgid "Dodaj skalę zgadzam się / nie zgadzam"
 msgstr "Add the agree / disagree scale"
 
@@ -1812,6 +1865,9 @@ msgctxt "checkpoint-position-puzzle-miss"
 msgid "Nie tym razem"
 msgstr "Not this time"
 
+msgid "Ukryta przed uczestnikiem"
+msgstr "Hidden from the taker"
+
 msgid "Nazwa musi mieć co najmniej 2 znaki."
 msgstr "The name needs at least 2 characters."
 
@@ -1845,6 +1901,9 @@ msgstr "{count, plural, one {Choose the # topic that matters most to you.} other
 
 msgid "Cofnij porównanie"
 msgstr "End the comparison"
+
+msgid "Pytanie {number}"
+msgstr "Question {number}"
 
 msgid "Sprawdź wyjaśnienie"
 msgstr "Check the explanation"
@@ -2093,6 +2152,9 @@ msgctxt "checkpoint-stats-against"
 msgid "Jesteś w małej grupie"
 msgstr "You are in a small group"
 
+msgid "Zamknij kategorie"
+msgstr "Close categories"
+
 msgid "Ranking: paski od najbliższej do najdalszej orientacji."
 msgstr "A ranking: bars from the closest orientation to the farthest."
 
@@ -2101,6 +2163,9 @@ msgstr "Who you can be"
 
 msgid "Pobierz"
 msgstr "Download"
+
+msgid "Nie ma w niej pytań ani osi."
+msgstr "It has no questions or axes."
 
 msgid "Kontynuuj z X"
 msgstr "Continue with X"
@@ -2162,6 +2227,9 @@ msgstr "The quiz has very many result modules"
 msgid "Prawa górna ćwiartka"
 msgstr "Top right quadrant"
 
+msgid "Widoczna dla uczestnika"
+msgstr "Shown to the taker"
+
 msgid "{count} do uzupełnienia"
 msgstr "{count} to do"
 
@@ -2180,6 +2248,9 @@ msgstr "Sign in or create an account"
 
 msgid "Wskaż orientacje w nagłówku"
 msgstr "Choose the orientations of the header"
+
+msgid "Osie zostaną, ale bez kategorii."
+msgstr "The axes stay, without a category."
 
 msgctxt "checkpoint-axis-puzzle-miss"
 msgid "No proszę"
@@ -2317,6 +2388,9 @@ msgstr "The scales are tipping"
 
 msgid "Brakuje"
 msgstr "Missing"
+
+msgid "{axisCount, plural, one {Należy do niej # oś.} few {Należą do niej # osie.} many {Należy do niej # osi.} other {Należy do niej # osi.}}"
+msgstr "{axisCount, plural, one {# axis belongs to it.} other {# axes belong to it.}}"
 
 msgid "Wartość"
 msgstr "Value"

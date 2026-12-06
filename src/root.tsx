@@ -10,8 +10,6 @@ import {
   useMatches,
 } from "react-router";
 
-import { messages as enMessages } from "../src/locales/en/messages";
-import { messages as plMessages } from "../src/locales/pl/messages";
 import { AnalyticsLoader } from "./components/consent/AnalyticsLoader/AnalyticsLoader";
 import { ConsentDialog } from "./components/consent/ConsentDialog/ConsentDialog";
 import { ConsentProvider } from "./components/consent/ConsentProvider/ConsentProvider";
@@ -25,11 +23,19 @@ import { DEFAULT_LANGUAGE } from "./constants/common";
 import { SITE_NAME } from "./constants/document";
 import { FONT_PRELOAD_LINKS } from "./constants/fonts";
 import { PAGE_FRAME_CLASS_NAME } from "./constants/layout";
+import { messages as plMessages } from "./locales/pl/messages";
 import { getSiteMeta } from "./utils/document/getSiteMeta";
 
 import "./index.css";
 
-i18n.load({ en: enMessages, pl: plMessages });
+// Only the catalogue of the language the app is in goes into the shell: it is
+// imported here, so the prerendered pages and the first paint have their text
+// with no wait and nothing changes on hydration. The app is in Polish only
+// for now. Every catalogue weighs as much as the messages of the whole app
+// (the English one about 14 KB gzip), so a language added to the app is
+// loaded when it is chosen - `await import(`./locales/${locale}/messages`)`,
+// then `i18n.loadAndActivate` - and never put into the shell next to this.
+i18n.load(DEFAULT_LANGUAGE, plMessages);
 i18n.activate(DEFAULT_LANGUAGE);
 
 // The fonts of the first screen, fetched at once (`FONT_PRELOAD_LINKS`).

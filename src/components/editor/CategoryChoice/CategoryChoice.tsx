@@ -5,7 +5,7 @@ import { TINT_CLASS_NAME } from "@/constants/motion";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 import type { CategoryChoiceProps } from "./CategoryChoice.types";
 
-// One choice of the category menu: the name, wrapped when it is long, and a
+// One choice of a category menu: the name, wrapped when it is long, and a
 // tick at the end of the current one, which is also bold on a grey fill.
 export const CategoryChoice = ({
   name,

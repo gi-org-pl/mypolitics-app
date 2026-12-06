@@ -68,3 +68,22 @@ export const AUTH_INTENTS = {
     line: msg`Quiz zapiszemy na Twoim koncie. Pierwsze logowanie je zakłada.`,
   },
 } satisfies Record<string, AuthIntent>;
+
+// The version of the terms the API holds as current (its TERMS_VERSION). The
+// API has no endpoint to read it, so the app sends this one; when the API
+// answers that the version is not current, the person is asked to reload.
+export const ACCOUNT_TERMS_VERSION = "2026-10-01";
+
+// The account endpoints of the API, relative to its base address.
+export const ACCOUNT_ENDPOINTS = {
+  currentAccount: "/v1/account/me",
+  terms: "/v1/account/me/terms",
+  register: "/v1/account",
+  verification: "/v1/account/verification",
+  resendVerification: "/v1/account/verification/resend",
+  session: "/v1/session",
+  mfaSession: "/v1/session/mfa",
+  googleSession: "/v1/session/google",
+  passwordReset: "/v1/password-reset",
+  confirmPasswordReset: "/v1/password-reset/confirm",
+} as const;
