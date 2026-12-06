@@ -4,9 +4,9 @@ import pencilIcon from "@/assets/icons/pencil.svg";
 import { EDITOR_ENTITY_ATTRIBUTE } from "@/constants/editor";
 import { ICON_MASK_CLASS_NAME } from "@/constants/icon";
 import { QUIZ_TITLE_MAX_LENGTH } from "@/constants/quiz-draft";
+import { useTitleField } from "@/utils/editor/useTitleField";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 import type { EditorTitleProps } from "./EditorTitle.types";
-import { useTitleField } from "./utils/useTitleField";
 
 // The quiz's title, typed in place: it looks like the heading of the editor
 // with a pencil, and is a field. Enter or leaving it saves, Escape puts the
