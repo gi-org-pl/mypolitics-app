@@ -16,8 +16,8 @@ export const MyQuizRow = ({
   quiz,
   preview,
   action,
-  isCopying,
-  onCopy,
+  busy,
+  handlers,
 }: MyQuizRowProps) => {
   const titleId = useId();
 
@@ -32,8 +32,8 @@ export const MyQuizRow = ({
           id={titleId}
           title={quiz.title}
           action={action}
-          isCopying={isCopying}
-          onCopy={onCopy}
+          isCopying={busy === "copy"}
+          onCopy={handlers.onCopy}
           layout="row"
         />
         <MyQuizStatus
@@ -42,7 +42,12 @@ export const MyQuizRow = ({
           layout="row"
         />
       </div>
-      <MyQuizMenu quiz={quiz} layout="row" onCopy={onCopy} />
+      <MyQuizMenu
+        quiz={quiz}
+        layout="row"
+        isBusy={busy !== undefined}
+        handlers={handlers}
+      />
     </article>
   );
 };

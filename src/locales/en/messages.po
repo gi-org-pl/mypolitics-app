@@ -72,6 +72,9 @@ msgstr "JPG or PNG · 1200 × 630 px · up to 2 MB"
 msgid "Pasek od 0 do 100% dla jednej orientacji"
 msgstr "A bar from 0 to 100% for one orientation"
 
+msgid "Nie udało się wysłać quizu do sprawdzenia."
+msgstr "The quiz could not be sent for review."
+
 msgid "Wróć do logowania"
 msgstr "Back to sign-in"
 
@@ -263,6 +266,9 @@ msgstr "Type the 6-digit code from your authenticator app."
 msgid "Poznasz tożsamość, która najlepiej Cię opisuje."
 msgstr "You will meet the identity that describes you best."
 
+msgid "{questionCount, plural, one {# pytanie} few {# pytania} many {# pytań} other {# pytania}} i {orientationCount, plural, one {# wynik} few {# wyniki} many {# wyników} other {# wyniku}} zostaną usunięte z tego urządzenia."
+msgstr "{questionCount, plural, one {# question} other {# questions}} and {orientationCount, plural, one {# result} other {# results}} will be deleted from this device."
+
 msgid "Wycofać quiz ze sprawdzania?"
 msgstr "Withdraw the quiz from review?"
 
@@ -354,6 +360,9 @@ msgstr "Type the text of a new question"
 msgid "Postacie"
 msgstr "Characters"
 
+msgid "Nie udało się zduplikować quizu."
+msgstr "The quiz could not be duplicated."
+
 msgid "Twoja tożsamość"
 msgstr "Your identity"
 
@@ -403,6 +412,9 @@ msgstr "Answers and their effects"
 
 msgid "Skala „{orientation}”: wysoki wynik"
 msgstr "The “{orientation}” scale: a high score"
+
+msgid "Szkic zostanie usunięty z tego urządzenia."
+msgstr "The draft will be deleted from this device."
 
 msgctxt "checkpoint-axis-closeness-single"
 msgid "Na skali „{orientation}” wypadasz wysoko."
@@ -627,6 +639,9 @@ msgstr "Question {first} moved you {moves}."
 msgid "Obrazy"
 msgstr "Images"
 
+msgid "Ten plik zapisała nowsza wersja edytora. Odśwież stronę i spróbuj jeszcze raz."
+msgstr "This file was saved by a newer version of the editor. Refresh the page and try again."
+
 msgid "Wieś"
 msgstr "Village"
 
@@ -648,6 +663,9 @@ msgstr "Show less"
 msgctxt "checkpoint-nolan-path-partial"
 msgid "Co ja tu robię?"
 msgstr "What am I doing here?"
+
+msgid "Importuj z pliku"
+msgstr "Import from a file"
 
 msgid "Wartości"
 msgstr "Values"
@@ -683,6 +701,9 @@ msgstr "Add an answer"
 
 msgid "<0>Quiz edukacyjny o tożsamości.</0> Poznaj czynniki, które według badań kształtują orientację."
 msgstr "<0>An educational quiz about identity.</0> Learn about the factors that, according to research, shape orientation."
+
+msgid "{title} (kopia)"
+msgstr "{title} (copy)"
 
 msgctxt "checkpoint-axis-closeness-double"
 msgid "Twój wynik po stronie „{leading}” jest wyższy niż po stronie „{other}”!"
@@ -734,6 +755,9 @@ msgstr "Shows the possible result of the quiz with the highest match, with its p
 msgctxt "checkpoint-axis-closeness-double"
 msgid "To widać coraz wyraźniej"
 msgstr "It shows more and more clearly"
+
+msgid "Usunąć quiz „{title}”?"
+msgstr "Delete the quiz “{title}”?"
 
 msgid "Przejdź do pytania"
 msgstr "Go to question"
@@ -963,6 +987,9 @@ msgstr "Bottom left quadrant"
 msgid "Wpisz pełny adres zaczynający się od https://"
 msgstr "Enter a full address starting with https://"
 
+msgid "Eksportuj do pliku"
+msgstr "Export to a file"
+
 msgid "Kategoria i jej znaczenie"
 msgstr "Category and its importance"
 
@@ -1073,6 +1100,9 @@ msgstr "yes"
 
 msgid "Znajomy"
 msgstr "Friend"
+
+msgid "Duplikuj"
+msgstr "Duplicate"
 
 msgid "Szkic zmienił się w innej karcie"
 msgstr "The draft changed in another tab"
@@ -1241,6 +1271,9 @@ msgstr "Remove the image"
 msgid "Idziemy dalej"
 msgstr "Let's go"
 
+msgid "Nie udało się wycofać quizu ze sprawdzania."
+msgstr "The quiz could not be withdrawn from review."
+
 msgid "Kontynuuj z Google"
 msgstr "Continue with Google"
 
@@ -1374,6 +1407,9 @@ msgstr "Accept selected"
 
 msgid "główny"
 msgstr "main"
+
+msgid "Wyślij ponownie"
+msgstr "Send again"
 
 msgid "Tożsamość"
 msgstr "Identity"
@@ -1679,6 +1715,9 @@ msgstr "It is used in the module {modules}. It will disappear from it. The orien
 
 msgid "wyniki da się uczciwie policzyć"
 msgstr "the results can be counted fairly"
+
+msgid "Przeglądarka nie zapisała quizu. Zwolnij trochę miejsca i spróbuj jeszcze raz."
+msgstr "The browser did not save the quiz. Free up some space and try again."
 
 msgid "opis i obrazy pasują do tematu"
 msgstr "the description and images fit the topic"
@@ -2143,6 +2182,9 @@ msgstr "Organisation"
 msgid "Niezgodność"
 msgstr "Disagreement"
 
+msgid "Nie udało się usunąć quizu."
+msgstr "The quiz could not be deleted."
+
 msgid "Wymień się identyfikatorami wyników ze znajomym, aby porównać wzajemnie swoje odpowiedzi."
 msgstr "Swap result identifiers with a friend to compare your answers."
 
@@ -2245,6 +2287,9 @@ msgstr "Copying failed. Select the link and copy it by hand."
 
 msgid "Nie udało się odczytać obrazu."
 msgstr "The image could not be read."
+
+msgid "Nie udało się zapisać quizu do pliku."
+msgstr "The quiz could not be saved to a file."
 
 msgid "Powyższe dane w przyszłości pozwolą Ci porównać się z innymi!"
 msgstr "This will let you compare yourself with others in the future!"
@@ -2385,6 +2430,9 @@ msgstr "Add a language"
 
 msgid "Organizacje"
 msgstr "Organisations"
+
+msgid "Nie udało się skopiować quizu na to urządzenie."
+msgstr "The quiz could not be copied to this device."
 
 #~ msgid "Tylko niezgodność"
 #~ msgstr "Only disagreements"
@@ -2583,8 +2631,8 @@ msgctxt "survey question: emphasised phrase"
 msgid "nie"
 msgstr "not"
 
-msgid "Nie udało się skopiować quizu na to urządzenie. Spróbuj jeszcze raz."
-msgstr "The quiz could not be copied to this device. Try again."
+#~ msgid "Nie udało się skopiować quizu na to urządzenie. Spróbuj jeszcze raz."
+#~ msgstr "The quiz could not be copied to this device. Try again."
 
 #. placeholder {0}: differ.count
 msgid "Wszystkie różnice ({0})"
@@ -2623,6 +2671,9 @@ msgstr "Idea"
 
 msgid "albo przeciągnij tutaj"
 msgstr "or drag it here"
+
+msgid "Ten plik nie jest quizem z edytora."
+msgstr "This file is not a quiz from the editor."
 
 msgid "Dwie osie - gospodarka i światopogląd - i Twoje miejsce między nimi."
 msgstr "Two axes - the economy and worldview - and your place between them."
@@ -2781,8 +2832,8 @@ msgstr "Create an account"
 #~ msgid "Kontynuuj z X"
 #~ msgstr "Continue with X"
 
-#~ msgid "Usuń"
-#~ msgstr "Delete"
+msgid "Usuń"
+msgstr "Delete"
 
 msgid "Pasek wypełnia się do Twojego wyniku na osi."
 msgstr "The bar fills up to your score on the axis."
@@ -2843,6 +2894,9 @@ msgstr "Top right quadrant"
 
 msgid "Ten wynik jest już w porównaniu."
 msgstr "This result is already in the comparison."
+
+msgid "Wycofaj ze sprawdzania"
+msgstr "Withdraw from review"
 
 msgid "Widoczna dla uczestnika"
 msgstr "Shown to the taker"
