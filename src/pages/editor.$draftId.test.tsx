@@ -3,8 +3,8 @@ import { createMemoryRouter, RouterProvider } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { GlossaryProvider } from "@/components/shared/GlossaryProvider/GlossaryProvider";
-import { createBrowserDraftStore } from "@/services/draft-store/client/createBrowserDraftStore";
 import { createMemoryDraftStore } from "@/services/draft-store/client/createMemoryDraftStore";
+import { getDraftStore } from "@/services/draft-store/client/getDraftStore";
 import {
   createTestDraft,
   DRAFT_ID,
@@ -13,7 +13,7 @@ import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import EditorDraftRoute, { meta } from "./editor.$draftId";
 
-vi.mock("@/services/draft-store/client/createBrowserDraftStore");
+vi.mock("@/services/draft-store/client/getDraftStore");
 
 const renderPage = (address: string) => {
   const router = createMemoryRouter(
@@ -33,7 +33,7 @@ describe("<EditorDraftRoute />", () => {
     const store = createMemoryDraftStore();
 
     await store.create(createTestDraft());
-    vi.mocked(createBrowserDraftStore).mockReturnValue({
+    vi.mocked(getDraftStore).mockReturnValue({
       store,
       isPersistent: true,
     });
