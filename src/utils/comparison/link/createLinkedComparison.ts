@@ -1,15 +1,21 @@
-import { ComparisonMode, type StoredComparison } from "@/types/comparison";
+import {
+  ComparisonMode,
+  type LinkedPerson,
+  type StoredComparison,
+} from "@/types/comparison";
 
 // A comparison opened from a link by someone who is not in it: everyone of
 // the link, in its order, each in the slot of their place - the letter A is
-// the first's - and told apart by letters however many they are.
+// the first's - under the name the link gives them, and told apart by
+// letters however many they are.
 export const createLinkedComparison = (
-  ids: readonly string[],
+  people: readonly LinkedPerson[],
 ): StoredComparison => ({
   mode: ComparisonMode.Friend,
-  people: ids.map((resultId, slot) => ({
+  people: people.map(({ resultId, name }, slot) => ({
     resultId: resultId.toLowerCase(),
     slot,
+    ...(name && { name }),
   })),
   isLettered: true,
 });

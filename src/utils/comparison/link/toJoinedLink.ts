@@ -1,21 +1,23 @@
 import { MAX_COMPARED_PEOPLE } from "@/constants/comparison";
+import type { LinkedPerson } from "@/types/comparison";
 
-import { encodeComparisonLink } from "./encodeComparisonLink";
+import { toComparisonParams } from "./toComparisonParams";
 
 // The link of a comparison someone joins with their own result: theirs
-// first - the result the comparison is then read on - and the people of the
-// comparison after it, as many as a comparison holds. Nothing when the
-// identifiers cannot make a link.
+// first - the result the comparison is then read on, with no name, as it is
+// "you" there - and the people of the comparison after it, with their names,
+// as many as a comparison holds. Nothing when the identifiers cannot make a
+// link.
 export const toJoinedLink = (
   ownId: string,
-  ids: readonly string[],
-): string | undefined => {
+  people: readonly LinkedPerson[],
+): URLSearchParams | undefined => {
   const own = ownId.trim().toLowerCase();
 
-  return encodeComparisonLink(
-    [own, ...ids.filter((id) => id.trim().toLowerCase() !== own)].slice(
-      0,
-      MAX_COMPARED_PEOPLE,
-    ),
+  return toComparisonParams(
+    [
+      { resultId: own },
+      ...people.filter(({ resultId }) => resultId.trim().toLowerCase() !== own),
+    ].slice(0, MAX_COMPARED_PEOPLE),
   );
 };
