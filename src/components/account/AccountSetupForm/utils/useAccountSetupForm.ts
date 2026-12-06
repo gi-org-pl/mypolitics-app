@@ -1,4 +1,4 @@
-import { type FormEvent, useId, useRef } from "react";
+import { type FormEvent, useId } from "react";
 
 import type { AccountSetup } from "@/types/auth";
 
@@ -6,25 +6,20 @@ import type { AccountSetupIssue } from "../AccountSetupForm.types";
 import { useAccountSetup } from "./useAccountSetup";
 
 interface AccountSetupFormOptions {
-  suggestedName?: string;
-  isSaving: boolean;
+  isWaiting: boolean;
   onSubmit: (setup: AccountSetup) => void;
 }
 
 // The step as a form: the identifiers its controls are tied by, and the
 // submit that either hands a complete setup out or moves focus to the first
-// thing that is missing. A submit while the account is being saved does
-// nothing.
+// thing that is missing. A submit while the page is leaving does nothing.
 export const useAccountSetupForm = ({
-  suggestedName,
-  isSaving,
+  isWaiting,
   onSubmit,
 }: AccountSetupFormOptions) => {
-  const setup = useAccountSetup(suggestedName);
+  const setup = useAccountSetup();
   const baseId = useId();
-  const nameRef = useRef<HTMLInputElement>(null);
   const ids = {
-    name: `${baseId}-name`,
     age: `${baseId}-age`,
     ageMessage: `${baseId}-age-message`,
     terms: `${baseId}-terms`,
@@ -33,15 +28,14 @@ export const useAccountSetupForm = ({
   };
 
   const focusIssue = (issue: AccountSetupIssue) => {
-    if (issue === "age-not-declared") document.getElementById(ids.age)?.focus();
-    else if (issue === "terms-not-accepted")
-      document.getElementById(ids.terms)?.focus();
-    else nameRef.current?.focus();
+    document
+      .getElementById(issue === "age-not-declared" ? ids.age : ids.terms)
+      ?.focus();
   };
 
   const submit = (event?: FormEvent) => {
     event?.preventDefault();
-    if (isSaving) return;
+    if (isWaiting) return;
 
     const result = setup.submit();
 
@@ -49,13 +43,5 @@ export const useAccountSetupForm = ({
     else onSubmit(result);
   };
 
-  return {
-    ...setup,
-    ids,
-    nameRef,
-    nameIssue: setup.issues.find(
-      (issue) => issue === "name-missing" || issue === "name-too-short",
-    ),
-    submit,
-  };
+  return { ...setup, ids, submit };
 };

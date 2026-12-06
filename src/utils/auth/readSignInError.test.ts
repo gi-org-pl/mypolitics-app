@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import { readSignInError } from "./readSignInError";
+import {
+  readSignInCode,
+  readSignInError,
+  TERMS_REQUIRED_CODE,
+} from "./readSignInError";
 
 describe("readSignInError()", () => {
   describe("given a code of the API", () => {
@@ -31,6 +35,13 @@ describe("readSignInError()", () => {
         kind: "provider-failed",
         provider: "google",
       });
+    });
+  });
+
+  describe("given the code that asks for the declarations", () => {
+    it("is no error: the step asks for them", () => {
+      expect(readSignInError("#error=terms_required")).toBeUndefined();
+      expect(readSignInCode("#error=terms_required")).toBe(TERMS_REQUIRED_CODE);
     });
   });
 

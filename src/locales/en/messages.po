@@ -63,6 +63,9 @@ msgstr "Debug panel"
 msgid "Usuń oś: {name}"
 msgstr "Delete axis: {name}"
 
+msgid "JPG lub PNG · 1200 × 630 px · do 2 MB"
+msgstr "JPG or PNG · 1200 × 630 px · up to 2 MB"
+
 msgid "Pasek od 0 do 100% dla jednej orientacji"
 msgstr "A bar from 0 to 100% for one orientation"
 
@@ -595,6 +598,9 @@ msgstr "Electoral"
 msgid "Pytanie {first} przesunęło Cię {moves}."
 msgstr "Question {first} moved you {moves}."
 
+msgid "Obrazy"
+msgstr "Images"
+
 msgid "Wieś"
 msgstr "Village"
 
@@ -847,6 +853,9 @@ msgstr "No comparison"
 msgid "Tożsamości"
 msgstr "Identities"
 
+msgid "Opis"
+msgstr "Description"
+
 #~ msgid "To konto już istnieje"
 #~ msgstr "This account already exists"
 
@@ -925,8 +934,8 @@ msgstr "Meaning?"
 msgid "myPolitics to bezpłatne quizy polityczne Fundacji Generacja Innowacja. Pokazują, jakie masz poglądy: najbliższe ideologie i partie oraz miejsce na osiach i kompasie politycznym, i pozwalają porównać wynik ze znajomymi. Quiz rozwiązuje się bez zakładania konta."
 msgstr "myPolitics is the free political quizzes of the Generacja Innowacja Foundation. They show what views you hold: your closest ideologies and parties and your place on the axes and the political compass, and let you compare the result with friends. No account is needed to take a quiz."
 
-msgid "Nowa orientacja"
-msgstr "New orientation"
+#~ msgid "Nowa orientacja"
+#~ msgstr "New orientation"
 
 msgid "Wczytaj szkic zapisany w pliku albo wklej jego treść."
 msgstr "Load a draft saved in a file or paste its content."
@@ -1076,14 +1085,17 @@ msgstr "Module title"
 msgid "Najpierw zaloguj się"
 msgstr "Sign in first"
 
-msgid "Wpisz nazwę, którą podpiszemy Twoje quizy."
-msgstr "Enter the name we will sign your quizzes with."
+#~ msgid "Wpisz nazwę, którą podpiszemy Twoje quizy."
+#~ msgstr "Enter the name we will sign your quizzes with."
 
 msgid "Zobacz przykładowy quiz"
 msgstr "See a sample quiz"
 
 msgid "Inne orientacje"
 msgstr "Other orientations"
+
+msgid "Tytuł nowej osi"
+msgstr "Title of a new axis"
 
 msgid "Inne"
 msgstr "Other"
@@ -1315,8 +1327,8 @@ msgstr "I am 16 or older."
 #~ msgid "Mapa z dwóch osi: poziomej i pionowej. Uczestnik widzi swój punkt na mapie."
 #~ msgstr "A map of two axes: horizontal and vertical. Participants see their point on the map."
 
-msgid "Nie udało się zapisać konta. Spróbuj jeszcze raz."
-msgstr "Your account could not be saved. Please try again."
+#~ msgid "Nie udało się zapisać konta. Spróbuj jeszcze raz."
+#~ msgstr "Your account could not be saved. Please try again."
 
 msgid "Cechy: zdobyte świecą w swoim kolorze, pozostałe zostają szare."
 msgstr "Traits: the earned ones light up in their colour, the others stay grey."
@@ -1454,8 +1466,8 @@ msgstr "US politics"
 msgid "porównanie z {name}: {0}%"
 msgstr "compared with {name}: {0}%"
 
-msgid "Tak podpiszemy Twoje quizy. Nazwę zmienisz później w ustawieniach konta."
-msgstr "This is how we will sign your quizzes. You can change the name later in your account settings."
+#~ msgid "Tak podpiszemy Twoje quizy. Nazwę zmienisz później w ustawieniach konta."
+#~ msgstr "This is how we will sign your quizzes. You can change the name later in your account settings."
 
 msgid "{title}:"
 msgstr "{title}:"
@@ -1496,6 +1508,9 @@ msgstr "Try it"
 
 msgid "Dodaj kategorię"
 msgstr "Add a category"
+
+msgid "Baner (opcjonalnie)"
+msgstr "Banner (optional)"
 
 msgid "Klocek strony z wynikami: nagłówek, ranking, pojedyncza oś, oś dwustronna, zestaw osi, kompas, archetyp albo cechy."
 msgstr "A block of the results page: a header, a ranking, a single axis, a two-sided axis, an axis set, a compass, an archetype or traits."
@@ -1763,8 +1778,8 @@ msgstr "What do you think?"
 msgid "Adres linku"
 msgstr "Link address"
 
-msgid "Nazwa"
-msgstr "Name"
+#~ msgid "Nazwa"
+#~ msgstr "Name"
 
 msgid "Zacznij od nowa"
 msgstr "Start over"
@@ -1789,6 +1804,9 @@ msgstr "Differences {0}"
 
 msgid "Przeliczamy jeszcze raz"
 msgstr "Counting once more"
+
+msgid "Logo (opcjonalnie)"
+msgstr "Logo (optional)"
 
 msgctxt "checkpoint-position-puzzle-miss"
 msgid "Zagadka trwa"
@@ -2259,8 +2277,8 @@ msgstr "Hidden from the taker"
 msgid "Inne konto {name}"
 msgstr "Another {name} account"
 
-msgid "Nazwa musi mieć co najmniej 2 znaki."
-msgstr "The name needs at least 2 characters."
+#~ msgid "Nazwa musi mieć co najmniej 2 znaki."
+#~ msgstr "The name needs at least 2 characters."
 
 msgid "Quiz ma bardzo dużo orientacji"
 msgstr "The quiz has very many orientations"
@@ -2823,6 +2841,9 @@ msgstr "No result"
 msgid "grupy pytań"
 msgstr "groups of questions"
 
+msgid "SVG lub PNG · 512 × 512 px"
+msgstr "SVG or PNG · 512 × 512 px"
+
 msgid "Idee"
 msgstr "Ideas"
 
@@ -2939,6 +2960,9 @@ msgstr "Accept all"
 msgid "Postęp"
 msgstr "Progress"
 
+msgid "Zanim założymy konto, potwierdź dwie rzeczy."
+msgstr "Before we create your account, confirm two things."
+
 msgctxt "checkpoint-axis-closeness-single"
 msgid "Twój wynik na skali „{orientation}” jest wysoki!"
 msgstr "Your score on the “{orientation}” scale is high!"
@@ -2970,6 +2994,9 @@ msgstr "We could not find this result"
 
 msgid "Mapa z dwóch osi"
 msgstr "A map of two axes"
+
+msgid "Orientacje to możliwe wyniki quizu, np. organizacje, idee albo miejsca. Dodaj pierwszą."
+msgstr "Orientations are the possible results of a quiz, such as organisations, ideas or places. Add the first one."
 
 msgid "Liczymy Twoje wyniki"
 msgstr "We are calculating your results"

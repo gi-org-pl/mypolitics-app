@@ -1,9 +1,7 @@
 import { useState } from "react";
-
+import { AXIS_SIDES } from "@/constants/axis";
 import { AXIS_KINDS } from "@/constants/quiz-draft";
 import type { AxisSide } from "@/types/quiz-draft";
-
-import { AXIS_SIDES } from "../AxisRow.constants";
 import type { AxisRowAxis } from "../AxisRow.types";
 
 // A change of an axis's type. A type that takes fewer orientations per end
