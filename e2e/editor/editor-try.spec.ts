@@ -146,4 +146,33 @@ test.describe("Feature: Trying a draft", () => {
         .getByRole("tab", { name: /^Pytania/ }),
     ).toHaveAttribute("aria-selected", "true");
   });
+
+  test("Scenario: An author renames the draft and opens Wypróbuj at once", async ({
+    page,
+  }) => {
+    const title = "Miasto dla ludzi";
+
+    // Given a draft open on its Pytania tab
+    await openQuestionsTab(page);
+
+    // When the author renames it and opens "Wypróbuj" before the save's delay
+    const field = page.getByRole("textbox", {
+      name: "Tytuł quizu",
+      exact: true,
+    });
+    await field.fill(title);
+    await field.press("Enter");
+    await page.getByRole("link", { name: "Wypróbuj" }).click();
+
+    // Then the questionnaire runs on the new title
+    await expect(
+      page.getByRole("heading", { level: 1, name: title }),
+    ).toBeVisible();
+
+    // And the editor still has it after going back and reloading
+    await page.getByRole("link", { name: "Wróć do edycji" }).click();
+    await expect(field).toHaveValue(title);
+    await page.reload();
+    await expect(field).toHaveValue(title);
+  });
 });
