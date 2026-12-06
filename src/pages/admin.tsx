@@ -21,16 +21,18 @@ export const meta = ({ matches }: MetaArgs) =>
 // part of the address. Anyone else is sent to sign in, refused, or asked for
 // Google (which brings them back home: the API has no return address yet).
 // The part reports the answers of its requests, so a refusal later in the
-// visit leads to the same place.
+// visit leads to the same place, and learns who the admin is, so it can
+// hold back steps on their own account.
 export default function AdminLayout() {
   const { access, retry, refuse } = useAdminAccess();
   const { pathname, search } = useLocation();
   const navigate = useNavigate();
   const { i18n } = useLingui();
   const [isGoogleWaiting, setIsGoogleWaiting] = useState(false);
+  const account = access.status === "granted" ? access.account : undefined;
   const context = useMemo<AdminOutletContext>(
-    () => ({ onRefusal: refuse }),
-    [refuse],
+    () => ({ onRefusal: refuse, account }),
+    [refuse, account],
   );
 
   return (
