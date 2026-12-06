@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import { MATCH_BAND_COLORS } from "@/constants/results";
 import type { Orientation } from "@/types/orientation";
+import type { RankedComparison } from "@/types/results";
 import { createOrientation } from "@/utils/vitest/createOrientation";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
@@ -605,6 +606,33 @@ describe("<Archetype />", () => {
         "Alfa",
       );
       expect(getRowNames()).toEqual(["Beta", "Gamma", "Delta", "Echo"]);
+    });
+  });
+
+  describe("given a group", () => {
+    const comparisons: RankedComparison[] = [
+      { orientation: FRIEND, values: { alfa: 60, gamma: 90 } },
+      {
+        orientation: createOrientation("bartek", "Bartek", { type: "person" }),
+        values: { alfa: 20, beta: 40 },
+      },
+    ];
+
+    it("draws everyone of the group on the leader and on the rows of the ranking", () => {
+      renderArchetype({ comparison: comparisons[0], comparisons });
+
+      expect(screen.getAllByTestId("universal-axis-group-marker")).toHaveLength(
+        2,
+      );
+      expect(
+        screen.queryByTestId("universal-axis-comparison-line"),
+      ).not.toBeInTheDocument();
+
+      press("Ranking");
+
+      expect(screen.getAllByTestId("universal-axis-group-marker")).toHaveLength(
+        4,
+      );
     });
   });
 

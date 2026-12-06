@@ -99,4 +99,28 @@ describe("<HorizontalBarChartFlatList />", () => {
       ).toBeInTheDocument();
     });
   });
+
+  describe("given a group", () => {
+    it("passes it to the rows", () => {
+      renderWithI18n(
+        <HorizontalBarChartFlatList
+          ranking={RANKING}
+          comparisons={[
+            {
+              orientation: { id: "ania", type: "person", name: "Ania" },
+              values: { alfa: 30 },
+            },
+            {
+              orientation: { id: "bartek", type: "person", name: "Bartek" },
+              values: { alfa: 50 },
+            },
+          ]}
+        />,
+      );
+
+      expect(screen.getAllByTestId("universal-axis-group-marker")).toHaveLength(
+        2,
+      );
+    });
+  });
 });

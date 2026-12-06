@@ -619,6 +619,47 @@ describe("<HorizontalBarChart />", () => {
     });
   });
 
+  describe("given a group", () => {
+    const BARTEK = createOrientation("bartek", "Bartek", { type: "person" });
+
+    it("draws everyone of the group as a marker on the rows they have a value for", () => {
+      renderChart({
+        entries: ENTRIES,
+        comparison: { orientation: FRIEND, values: { alfa: 30 } },
+        comparisons: [
+          { orientation: FRIEND, values: { alfa: 30 } },
+          { orientation: BARTEK, values: { alfa: 60, beta: 15 } },
+        ],
+      });
+
+      const [alfa, beta] = screen.getAllByRole("listitem");
+
+      expect(
+        within(alfa).getAllByTestId("universal-axis-group-marker"),
+      ).toHaveLength(2);
+      expect(
+        within(beta).getAllByTestId("universal-axis-group-marker"),
+      ).toHaveLength(1);
+      expect(
+        screen.queryByTestId("universal-axis-comparison-image"),
+      ).not.toBeInTheDocument();
+    });
+
+    it("draws everyone of the group on a list by category", () => {
+      renderChart({
+        categories: CATEGORIES,
+        comparisons: [
+          { orientation: FRIEND, values: { beta: 20 } },
+          { orientation: BARTEK, values: { beta: 80 } },
+        ],
+      });
+
+      expect(screen.getAllByTestId("universal-axis-group-marker")).toHaveLength(
+        2,
+      );
+    });
+  });
+
   describe("given a comparison with values by category", () => {
     const categories: RankedCategory[] = [
       { id: "economy", name: "Gospodarka", entries: [entry("Beta", 65)] },

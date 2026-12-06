@@ -54,6 +54,32 @@ test.describe("Feature: The sign-in page", () => {
     });
   });
 
+  test("Scenario: A visitor new to myPolitics confirms the age and the terms after Google", async ({
+    page,
+  }) => {
+    const api = await mockAuthApi(page);
+
+    await test.step("Given the API sends a new Google identity back asking for the declarations", async () => {
+      await openPage(page, "/sign-in#error=terms_required");
+      await expect(
+        page.getByRole("heading", { level: 1, name: "Prawie gotowe" }),
+      ).toBeVisible();
+    });
+
+    await test.step("When they tick both boxes and press the done button", async () => {
+      await page.getByRole("checkbox", { name: /16 lat/ }).click();
+      await page.getByRole("checkbox", { name: /Akceptuję/ }).click();
+      await page.getByRole("button", { name: "Gotowe" }).click();
+    });
+
+    await test.step("Then Google starts again with both, and they come back signed in", async () => {
+      await expect(page).toHaveURL(/\/$/);
+      const start = new URL(api.googleStarts[0]);
+      expect(start.searchParams.get("termsVersion")).toBe("2026-10-01");
+      expect(start.searchParams.get("isAtLeast16")).toBe("true");
+    });
+  });
+
   test("Scenario: An old link to the sign-in page still works", async ({
     page,
   }) => {

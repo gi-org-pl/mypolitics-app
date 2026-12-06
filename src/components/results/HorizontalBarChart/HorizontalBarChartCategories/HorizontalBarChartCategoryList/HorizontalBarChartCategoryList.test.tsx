@@ -291,6 +291,42 @@ describe("<HorizontalBarChartCategoryList />", () => {
       ).toBeInTheDocument();
     });
 
+    it("passes the group of each category to its leader bar", () => {
+      const ania = createOrientation("ania", "Ania", { type: "person" });
+      const bartek = createOrientation("bartek", "Bartek", { type: "person" });
+      const [economy, views] = CATEGORIES;
+
+      renderWithI18n(
+        <HorizontalBarChartCategoryList
+          categories={[
+            {
+              ...economy,
+              comparisons: [
+                { orientation: ania, values: { beta: 40 } },
+                { orientation: bartek, values: { beta: 60 } },
+              ],
+            },
+            {
+              ...views,
+              comparisons: [{ orientation: bartek, values: { delta: 10 } }],
+            },
+          ]}
+          onOpen={vi.fn()}
+        />,
+      );
+
+      const [first, second] = screen.getAllByTestId(
+        "horizontal-bar-chart-category",
+      );
+
+      expect(
+        within(first).getAllByTestId("universal-axis-group-marker"),
+      ).toHaveLength(2);
+      expect(
+        within(second).getAllByTestId("universal-axis-group-marker"),
+      ).toHaveLength(1);
+    });
+
     it("draws a category without one with no overlay", () => {
       renderWithI18n(
         <HorizontalBarChartCategoryList

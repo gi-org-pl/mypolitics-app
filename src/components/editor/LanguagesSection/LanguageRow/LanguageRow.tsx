@@ -5,8 +5,8 @@ import { getLanguageName } from "@/utils/language/getLanguageName";
 import { LanguageFlag } from "../LanguageFlag/LanguageFlag";
 import type { LanguageRowProps } from "./LanguageRow.types";
 
-// One language of the quiz: its flag and name, the main-language mark after the default
-// one, and the remove button at the end of every other one.
+// One language of the quiz: its flag and name, and at the end of the row the
+// main-language mark of the default one or the remove button of every other.
 export const LanguageRow = ({
   code,
   isDefault,
@@ -24,7 +24,7 @@ export const LanguageRow = ({
         {name}
       </span>
       {isDefault ? (
-        <span className="text-sm leading-4.5 text-gi-primary/50">
+        <span className="ms-auto text-sm leading-4.5 text-gi-primary/50">
           <Trans>główny</Trans>
         </span>
       ) : (
