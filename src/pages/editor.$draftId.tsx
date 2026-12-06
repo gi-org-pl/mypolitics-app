@@ -1,9 +1,8 @@
-import { useState } from "react";
 import { type MetaArgs, useParams } from "react-router";
 
 import { EditorDraftPage } from "@/components/editor/EditorDraftPage/EditorDraftPage";
 import { Error404 } from "@/components/shared/Error404/Error404";
-import { createBrowserDraftStore } from "@/services/draft-store/client/createBrowserDraftStore";
+import { getDraftStore } from "@/services/draft-store/client/getDraftStore";
 import { withParentMeta } from "@/utils/document/withParentMeta";
 import { isEditorEnabled } from "@/utils/editor/isEditorEnabled";
 
@@ -14,13 +13,14 @@ export const meta = ({ matches }: MetaArgs) =>
 
 // A draft in the editor: /editor/:draftId. Only in a build with the editor
 // (VITE_EDITOR=true); otherwise the address is one the app does not have.
-// The store is the browser's, made once for the page.
+// The store is the app's one draft store, shared with the other editor
+// pages.
 //
 // On a computer the editor is one centred card, never wider than the 1200 px
 // of the design; on a phone it fills the width.
 export default function EditorDraftRoute() {
   const { draftId = "" } = useParams();
-  const [store] = useState(() => createBrowserDraftStore().store);
+  const { store } = getDraftStore();
 
   if (!isEditorEnabled()) return <Error404 />;
 
