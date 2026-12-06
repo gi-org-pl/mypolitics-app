@@ -1,8 +1,12 @@
-import type { AuthClient } from "@/types/auth";
+import type { AccountClient } from "@/types/auth";
 
-import { createMockAuthClient } from "./createMockAuthClient";
+import { createLazyAuthClient } from "./createLazyAuthClient";
 
-// The client the app signs in with. Today it is the stand-in, because the
-// API has no accounts yet; the task that connects the API (issue #207)
-// changes this line and nothing else.
-export const authClient: AuthClient = createMockAuthClient();
+// The client the app signs in with: the accounts of the API, at the address
+// the build names (VITE_API_URL) or the default one. Its code is downloaded
+// on the first request, not with the first page (the budget of #295).
+export const authClient: AccountClient = createLazyAuthClient(() =>
+  import("./createApiAuthClient").then(({ createApiAuthClient }) =>
+    createApiAuthClient(),
+  ),
+);

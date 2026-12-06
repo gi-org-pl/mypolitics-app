@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 
-import type { AuthClient } from "@/types/auth";
+import type { AccountClient } from "@/types/auth";
 
 export interface AuthSessionProviderProps {
-  client?: AuthClient; // default: the app's client
+  client?: AccountClient; // default: the app's client
   children: ReactNode;
 }

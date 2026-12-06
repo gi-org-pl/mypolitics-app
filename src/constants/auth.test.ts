@@ -7,7 +7,7 @@ import { AUTH_PROVIDERS, getAuthProvider } from "./auth";
 describe("getAuthProvider()", () => {
   describe("given a known provider", () => {
     it("returns its entry", () => {
-      expect(getAuthProvider("x").name).toBe("X");
+      expect(getAuthProvider("google").name).toBe("Google");
     });
   });
 

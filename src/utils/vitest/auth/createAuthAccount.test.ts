@@ -4,12 +4,17 @@ import { createAuthAccount } from "./createAuthAccount";
 
 describe("createAuthAccount()", () => {
   describe("given nothing", () => {
-    it("is a Google account of Ala Nowak with an address", () => {
+    it("is the Google account of Ala Nowak, a creator", () => {
       expect(createAuthAccount()).toEqual({
         id: "account-1",
-        displayName: "Ala Nowak",
         email: "ala.nowak@example.com",
-        provider: "google",
+        name: "Ala Nowak",
+        language: "pl",
+        emailVerified: true,
+        signedInWith: "google",
+        termsUpToDate: true,
+        mfaEnabled: false,
+        roles: ["CREATOR"],
       });
     });
   });
@@ -17,8 +22,12 @@ describe("createAuthAccount()", () => {
   describe("given overrides", () => {
     it("takes them over the defaults", () => {
       expect(
-        createAuthAccount({ provider: "x", email: undefined }),
-      ).toMatchObject({ provider: "x", email: undefined, id: "account-1" });
+        createAuthAccount({ signedInWith: "password", name: "Ola" }),
+      ).toMatchObject({
+        signedInWith: "password",
+        name: "Ola",
+        id: "account-1",
+      });
     });
   });
 });
