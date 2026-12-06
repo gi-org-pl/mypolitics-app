@@ -39,30 +39,11 @@ import wojnaIdeiLogo from "@/assets/images/partners/wojna-idei.png";
 import wpWiadomosciLogo from "@/assets/images/partners/wp-wiadomosci.png";
 import wprostLogo from "@/assets/images/partners/wprost.png";
 import zgrzytLogo from "@/assets/images/partners/zgrzyt.png";
-import promotionDesktop from "@/assets/images/promotions/banner-desktop.webp";
-import promotionMobile from "@/assets/images/promotions/banner-mobile.webp";
-import promotionTablet from "@/assets/images/promotions/banner-tablet.webp";
 import type { PartnerSection } from "@/components/home/PartnersList/PartnersList.types";
 import { PATHS } from "@/constants/paths";
-import type { HomeFeature, HomePromotion, HomeQuiz } from "@/types/home";
+import type { HomeFeature, HomeQuiz } from "@/types/home";
 
 // The content of the home page is static until the API that serves it exists.
-
-export const HOME_PROMOTIONS: HomePromotion[] = [
-  {
-    name: msg`Dołącz na Discord Fundacji Generacja Innowacja`,
-    url: "https://discord.gg/5TqZZ57KhQ",
-    date: {
-      start: new Date("2024-01-01T00:00:00.000Z"),
-      end: new Date("2099-12-31T23:59:59.999Z"),
-    },
-    imageUrl: {
-      mobile: promotionMobile,
-      tablet: promotionTablet,
-      desktop: promotionDesktop,
-    },
-  },
-];
 
 export const HOME_FEATURES: HomeFeature[] = [
   {
@@ -220,6 +201,32 @@ export const HOME_PARTNER_SECTIONS: PartnerSection[] = [
   },
 ];
 
+// The quiz the home page features above the others, in its hero.
+export const HOME_FEATURED_QUIZ_SLUG = "mypolitics";
+
+// The quizzes of the "Wyróżnione" section under the hero, in this order: the
+// presidential quiz and "Polskie Lata 90." (the design of #618). The list
+// below the section leaves them out.
+export const HOME_HIGHLIGHTED_QUIZ_SLUGS: readonly string[] = [
+  "prezydencki2025",
+  "polskie-lata-90",
+];
+
+// The hero's picture is the identity quiz's own pattern drawn in the
+// myPolitics blues instead of the quiz's colours (the owner's decision,
+// #617): `--color-mp-light-blue`, `--color-mp-blue`, `--color-mp-dark-blue`
+// and `--color-mp-grey-blue` of `src/index.css`. The generator takes colour
+// values, not CSS tokens. Its base comes out about #00596D, under which white
+// text has 7.9:1.
+export const HOME_HERO_COLORS: readonly string[] = [
+  "#00B3DB",
+  "#0092B8",
+  "#00718F",
+  "#4E8EAC",
+];
+
+// The quizzes of the home page before the catalogue (#615): the landing pages
+// of the quizzes the catalogue does not hold yet still read them.
 export const FEATURED_QUIZ: HomeQuiz = {
   id: "mypolitics",
   name: msg`myPolitics`,

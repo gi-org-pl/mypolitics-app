@@ -270,4 +270,31 @@ describe("<HorizontalBarChartCategories />", () => {
       expect(getNames()).toEqual(["Temat — Delta", "Alfa"]);
     });
   });
+
+  describe("given a group", () => {
+    const ania = createOrientation("ania", "Ania", { type: "person" });
+    const bartek = createOrientation("bartek", "Bartek", { type: "person" });
+
+    it("draws everyone of the group on the leaders, and on the rows of an opened category", () => {
+      renderWithI18n(
+        <HorizontalBarChartCategories
+          categories={[ECONOMY, VIEWS]}
+          comparisons={[
+            { orientation: ania, values: { beta: 20, delta: 40, alfa: 10 } },
+            { orientation: bartek, values: { beta: 30, alfa: 70 } },
+          ]}
+        />,
+      );
+
+      expect(screen.getAllByTestId("universal-axis-group-marker")).toHaveLength(
+        3,
+      );
+
+      press("Pokaż kategorię: Światopogląd");
+
+      expect(screen.getAllByTestId("universal-axis-group-marker")).toHaveLength(
+        3,
+      );
+    });
+  });
 });

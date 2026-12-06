@@ -31,7 +31,12 @@ export const MfaCodeForm = ({
   onBack,
 }: MfaCodeFormProps) => {
   const { t } = useLingui();
-  const form = useMfaCodeForm({ method, isLocked: isSubmitting, onSubmit });
+  const form = useMfaCodeForm({
+    method,
+    isLocked: isSubmitting,
+    error,
+    onSubmit,
+  });
   const texts = useMfaTexts(method, form.issue, error);
   const isApp = method === "app";
 

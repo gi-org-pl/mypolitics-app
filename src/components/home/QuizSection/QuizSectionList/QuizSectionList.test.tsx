@@ -2,8 +2,8 @@ import { screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { describe, expect, it } from "vitest";
 
-import type { HomeQuiz } from "@/types/home";
-import { createMessage } from "@/utils/vitest/createMessage";
+import type { QuizCatalogueEntry } from "@/types/quiz-catalogue";
+import { createCatalogueQuiz } from "@/utils/vitest/createCatalogueQuiz";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { QuizSectionList } from "./QuizSectionList";
@@ -11,22 +11,12 @@ import { QuizSectionList } from "./QuizSectionList";
 const PANEL = { id: "panel-all", labelledBy: "tab-all" };
 const EMPTY_TEXT = "Nie ma jeszcze quizów tego rodzaju.";
 
-const QUIZZES: HomeQuiz[] = [
-  {
-    id: "polskie-lata-90",
-    name: createMessage("Polskie Lata 90."),
-    categories: ["social"],
-    tags: [],
-  },
-  {
-    id: "600-pytan",
-    name: createMessage("600+ pytań"),
-    categories: ["social"],
-    tags: [],
-  },
+const QUIZZES = [
+  createCatalogueQuiz({ slug: "polskie-lata-90", name: "Polskie Lata 90." }),
+  createCatalogueQuiz({ slug: "600-pytan", name: "600+ pytań" }),
 ];
 
-const renderList = (quizzes: HomeQuiz[] = QUIZZES) =>
+const renderList = (quizzes: QuizCatalogueEntry[] = QUIZZES) =>
   renderWithI18n(
     <MemoryRouter>
       <span id={PANEL.labelledBy}>Wszystkie</span>
@@ -54,34 +44,13 @@ describe("<QuizSectionList />", () => {
       ).toEqual(["Polskie Lata 90.", "600+ pytań"]);
       expect(screen.queryByText(EMPTY_TEXT)).not.toBeInTheDocument();
     });
-  });
 
-  describe("given a quiz the app has a page for", () => {
-    it("links its card to the page of that quiz", () => {
-      renderList([
-        ...QUIZZES,
-        {
-          id: "mypolitics",
-          name: createMessage("myPolitics"),
-          categories: [],
-          tags: [],
-        },
-      ]);
-      const [, , thirdCard] = within(getPanel()).getAllByRole("article");
-
-      expect(
-        within(thirdCard).getByRole("link", { name: "Rozpocznij quiz" }),
-      ).toHaveAttribute("href", "/quizzes/mypolitics");
-    });
-  });
-
-  describe("given quizzes the app has no page for yet", () => {
-    it("links their cards to the addresses of the quizzes too", () => {
+    it("makes each card a link to the page of its quiz", () => {
       renderList();
 
       expect(
         within(getPanel())
-          .getAllByRole("link", { name: "Rozpocznij quiz" })
+          .getAllByRole("link")
           .map((link) => link.getAttribute("href")),
       ).toEqual(["/quizzes/polskie-lata-90", "/quizzes/600-pytan"]);
     });

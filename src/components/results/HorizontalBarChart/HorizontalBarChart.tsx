@@ -15,6 +15,7 @@ export const HorizontalBarChart = ({
   visibleRows,
   emptyLabel,
   comparison,
+  comparisons,
   onStatsClick,
   onInfoClick,
 }: HorizontalBarChartProps) => {
@@ -33,6 +34,7 @@ export const HorizontalBarChart = ({
           <HorizontalBarChartCategories
             categories={categories}
             comparison={comparison}
+            comparisons={comparisons}
           />
         )
       ) : ranking.length > 0 ? (
@@ -40,6 +42,7 @@ export const HorizontalBarChart = ({
           ranking={ranking}
           visibleRows={visibleRows}
           comparison={comparison}
+          comparisons={comparisons}
         />
       ) : (
         emptyText !== "" && <HorizontalBarChartEmpty text={emptyText} />

@@ -10,11 +10,23 @@ const PREFERENCES = "Cele przetwarzania Twoich danych";
 // The fonts of the app come from Google Fonts on every page, whatever the
 // choice; they set no cookies and are not part of the consent.
 const FONT_HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com"];
+// The images of the quizzes' orientations (identities, parties, candidates)
+// that the quiz cards show are stored on these hosts, as the quizzes' data
+// names them; they are content of the page, set no cookies and are not part
+// of the consent either.
+const QUIZ_IMAGE_HOSTS = [
+  "files.mypolitics.pl",
+  "fra1.digitaloceanspaces.com",
+  "orlow.fra1.digitaloceanspaces.com",
+  "orlow.fra1.cdn.digitaloceanspaces.com",
+  "mypolitics-cdn.s3-eu-central-1.amazonaws.com",
+];
 
 const getDialog = (page: Page, name: string) =>
   page.getByRole("dialog", { name });
 
-// Every request of the page to another site than the app and its fonts.
+// Every request of the page to another site than the app, its fonts and the
+// images of its quizzes.
 const recordThirdPartyRequests = (page: Page) => {
   const requests: string[] = [];
 
@@ -27,7 +39,12 @@ const recordThirdPartyRequests = (page: Page) => {
       hostname === "127.0.0.1" ||
       hostname === "api.mypolitics.pl";
 
-    if (!isApp && !FONT_HOSTS.includes(hostname)) requests.push(request.url());
+    if (
+      !isApp &&
+      !FONT_HOSTS.includes(hostname) &&
+      !QUIZ_IMAGE_HOSTS.includes(hostname)
+    )
+      requests.push(request.url());
   });
 
   return requests;

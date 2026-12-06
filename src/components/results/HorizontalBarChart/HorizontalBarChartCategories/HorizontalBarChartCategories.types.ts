@@ -12,4 +12,5 @@ export interface CategoryRanking {
 export interface CategoryItem extends CategoryRanking {
   key: string;
   comparison?: RankedComparison; // the other party over the rows of this category
+  comparisons?: RankedComparison[]; // every other of a group over the rows of this category
 }

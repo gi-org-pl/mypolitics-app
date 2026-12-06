@@ -8,6 +8,11 @@ startWithDecidedConsent();
 const QUIZ_PATH = "/quizzes/mypolitics";
 const QUIZ_TITLE = "Test poglądów politycznych | myPolitics";
 const HOME_TITLE = "myPolitics - quizy polityczne i test poglądów";
+// A quiz of the home page's list: the identity quiz is the hero, which
+// starts its questionnaire instead of opening its page.
+const FEATURED_QUIZ = "Quiz Prezydencki 2025";
+const FEATURED_QUIZ_PATH = "/quizzes/prezydencki2025";
+const HERO_START_PATH = "/surveys/mypolitics";
 
 // The messages React writes to the console when the HTML of the server and
 // the first render in the browser differ.
@@ -83,17 +88,15 @@ test.describe("Feature: Pages served as HTML to crawlers", () => {
       expect(errors.filter((error) => HYDRATION_ERROR.test(error))).toEqual([]);
     });
 
-    await test.step("When they open a quiz from the home page", async () => {
+    await test.step("When they open a featured quiz on the home page", async () => {
       await page
         .getByRole("main")
-        .getByRole("link", { name: "Rozpocznij quiz" })
-        .first()
+        .getByRole("link", { name: FEATURED_QUIZ, exact: true })
         .click();
     });
 
     await test.step("Then the quiz opens inside the app", async () => {
-      await expect(page).toHaveURL(QUIZ_PATH);
-      await expect(page).toHaveTitle(QUIZ_TITLE);
+      await expect(page).toHaveURL(FEATURED_QUIZ_PATH);
     });
   });
 
@@ -140,11 +143,15 @@ test.describe("Feature: Pages served as HTML to crawlers", () => {
     });
 
     await test.step("Then every quiz card of the page is a link to the address of its quiz", async () => {
-      expect(internalLinks).toContain(QUIZ_PATH);
       expect(internalLinks).toContain("/quizzes/wyborczy-2023");
+      // The twelve quizzes of the list; the identity quiz is the hero.
       expect(
         internalLinks.filter((href) => href.startsWith("/quizzes/")),
-      ).toHaveLength(10);
+      ).toHaveLength(12);
+    });
+
+    await test.step("And the hero links to the questionnaire of the identity quiz", async () => {
+      expect(internalLinks).toContain(HERO_START_PATH);
     });
   });
 

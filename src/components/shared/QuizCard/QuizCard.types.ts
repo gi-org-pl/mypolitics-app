@@ -1,37 +1,11 @@
-import type { ReactNode } from "react";
+import type { QuizCatalogueEntry } from "@/types/quiz-catalogue";
 
-export type QuizCardLogoHeight = 24 | 32;
+// tile: the card of a grid. row: the row of a list on a phone. featured: a
+// card with a picture of its own beside the text (above it on a phone), for
+// the quizzes the home page puts forward.
+export type QuizCardLayout = "tile" | "row" | "featured";
 
 export interface QuizCardProps {
-  title?: string;
-  logoUrl?: string;
-  logoHeight?: QuizCardLogoHeight;
-  backgroundUrl?: string;
-  cta?: string;
-  description: ReactNode;
-  tags: string[];
-  isHighlighted?: boolean;
-  isAlwaysExpanded?: boolean;
-  isImageHiddenOnWide?: boolean;
-  isShowStartText?: boolean;
-  isButtonLoading?: boolean;
-  isButtonDisabled?: boolean;
-  // The page of the quiz: the start control is then a link to it.
-  buttonHref?: string;
-  onButtonClick?: () => void;
-  onCardClick?: () => void;
+  quiz: QuizCatalogueEntry;
+  layout?: QuizCardLayout;
 }
-
-export type QuizCardViewInput = Pick<
-  QuizCardProps,
-  | "title"
-  | "logoUrl"
-  | "backgroundUrl"
-  | "cta"
-  | "description"
-  | "tags"
-  | "isHighlighted"
-  | "isAlwaysExpanded"
-  | "isImageHiddenOnWide"
-  | "onCardClick"
->;

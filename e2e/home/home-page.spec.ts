@@ -1,4 +1,4 @@
-import { expect, type Locator, type Page, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 
 import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
 import { openPage } from "../layout/openPage";
@@ -7,10 +7,11 @@ startWithDecidedConsent();
 
 const HOME_PATH = "/";
 const PROMOTION_NAME = "Dołącz na Discord Fundacji Generacja Innowacja";
-const PROMOTION_ADDRESS = "https://discord.gg/5TqZZ57KhQ";
-const FEATURED_QUIZ = "myPolitics";
-const FEATURED_LEAD = "Najbardziej zaawansowany test poglądów politycznych.";
-const BANNER_NAME = "Podgląd wyników quizu myPolitics";
+const HERO_QUIZ = "Quiz Tożsamościowy";
+const HERO_START = "Rozpocznij quiz";
+const HERO_START_ADDRESS = "/surveys/mypolitics";
+const HERO_FACTS = ["102 pytania", "ok. 15 min"];
+const SAMPLE_RESULT = "Przykładowy wynik";
 const FEATURES = [
   "+4 000 000 osób",
   "Nikt nas nie finansuje",
@@ -23,21 +24,27 @@ const TAB_LIST_NAME = "Rodzaje quizów";
 const ALL_TAB = "Wszystkie";
 const ELECTORAL_TAB = "Wyborcze";
 const SOCIAL_TAB = "Społecznościowe";
+// The two quizzes featured under the hero, and the quizzes of the catalogue
+// without them and the one of the hero.
+const FEATURED_SECTION = "Wyróżnione";
+const FEATURED_QUIZZES = ["Quiz Prezydencki 2025", "Polskie Lata 90."];
+const FEATURED_QUIZ_ADDRESS = "/quizzes/prezydencki2025";
 const ELECTORAL_QUIZZES = [
   "Wyborczy 2023",
   "Eurowyborczy 2024",
   "Warszawski Radar Wyborczy",
 ];
 const SOCIAL_QUIZZES = [
-  "Polskie Lata 90.",
   "600+ pytań",
-  "Preferencje muzyczne",
+  "Test preferencji muzycznych",
   "Filozoficzny",
   "Kraje starożytne",
-  "Orientacja seksualna",
+  "2137values",
+  "Polityka USA",
+  "Test męskości",
 ];
 const ALL_QUIZZES = [...ELECTORAL_QUIZZES, ...SOCIAL_QUIZZES];
-const QUIZ_DESCRIPTION = "Poznaj najbliższe sobie komitety wyborcze!";
+const LOGO_QUIZ_ADDRESS = "/quizzes/wyborczy-2023";
 const WIDE_WINDOW = { width: 1280, height: 900 };
 const NARROW_WINDOW = { width: 360, height: 740 };
 // Twice the regular gap between two tabs: more than that is a hole in the row.
@@ -47,7 +54,7 @@ const WIDEST_TAB_GAP = 16;
 // that arrives late moves everything below it, and a click made at that moment
 // misses. A picture that is not displayed at this width is never downloaded,
 // and a lazy one far below the window is not downloaded yet: the pictures of
-// the quiz cards are lazy and their height is fixed, so they move nothing.
+// the quiz cards are fixed in size, so they move nothing.
 const openHomePage = async (page: Page) => {
   await openPage(page, HOME_PATH);
   await expect
@@ -83,10 +90,39 @@ const getGapsBetweenTabsInARow = (page: Page) =>
       );
   });
 
-const getQuizCard = (page: Page, name: string): Locator =>
-  page.getByRole("article").filter({
-    has: page.getByRole("heading", { level: 2, name, exact: true }),
+// A quiz card is one link, named by its quiz.
+const getQuizCard = (page: Page, name: string) =>
+  page.getByRole("link", { name, exact: true });
+
+// How far the centre of the first and of the last orientation of a featured
+// card's picture stands from the picture's left and right edges, in pixels:
+// 0 when the picture cuts each of them at half.
+const getOuterOrientationOffsets = (page: Page, name: string) =>
+  getQuizCard(page, name).evaluate((card) => {
+    const picture = card.querySelector("[aria-hidden='true']");
+    const box = picture?.getBoundingClientRect();
+    const centres = Array.from(
+      picture?.querySelectorAll("[data-testid='orientation-avatar']") ?? [],
+      (avatar) => {
+        const { left, width } = avatar.getBoundingClientRect();
+
+        return left + width / 2;
+      },
+    );
+    const nearest = (edge: number) =>
+      Math.min(...centres.map((centre) => Math.abs(centre - edge)));
+
+    return box ? [nearest(box.left), nearest(box.right)] : [];
   });
+
+const expectOuterOrientationsCutAtHalf = async (page: Page) => {
+  for (const name of FEATURED_QUIZZES) {
+    const offsets = await getOuterOrientationOffsets(page, name);
+
+    expect(offsets).toHaveLength(2);
+    for (const offset of offsets) expect(offset).toBeLessThan(1);
+  }
+};
 
 const expectListedQuizzes = async (
   page: Page,
@@ -95,12 +131,10 @@ const expectListedQuizzes = async (
 ) => {
   const panel = page.getByRole("tabpanel", { name: tabName });
 
-  await expect(panel.getByRole("article")).toHaveCount(quizzes.length);
+  await expect(panel.getByRole("link")).toHaveCount(quizzes.length);
 
   for (const name of quizzes) {
-    await expect(
-      panel.getByRole("heading", { level: 2, name, exact: true }),
-    ).toBeVisible();
+    await expect(panel.getByRole("link", { name, exact: true })).toBeVisible();
   }
 };
 
@@ -111,36 +145,60 @@ test.describe("Feature: Home page", () => {
     const main = page.getByRole("main");
 
     await test.step("Given a user opens the home page in a wide window", async () => {
+      // The featured rows stand still, so their places can be measured.
+      await page.emulateMedia({ reducedMotion: "reduce" });
       await page.setViewportSize(WIDE_WINDOW);
       await openHomePage(page);
     });
 
-    await test.step("Then they see the promotion, which leads outside the app in a new tab", async () => {
-      const promotion = main.getByRole("link", { name: PROMOTION_NAME });
-
-      await expect(promotion).toBeVisible();
-      await expect(promotion).toHaveAttribute("href", PROMOTION_ADDRESS);
-      await expect(promotion).toHaveAttribute("target", "_blank");
-    });
-
-    await test.step("And the featured quiz once, with its start button and its description", async () => {
-      const featured = getQuizCard(page, FEATURED_QUIZ);
-
-      await expect(featured).toHaveCount(1);
+    await test.step("Then the page opens with the hero of the identity quiz, its logo the one heading of level 1", async () => {
+      await expect(main.getByRole("heading", { level: 1 })).toHaveCount(1);
       await expect(
-        featured.getByRole("link", { name: "Rozpocznij quiz" }),
-      ).toHaveText("Rozpocznij");
-      await expect(featured.getByText(FEATURED_LEAD)).toBeVisible();
+        main.getByRole("heading", { level: 1, name: HERO_QUIZ }),
+      ).toBeVisible();
     });
 
-    await test.step("And the preview of the featured quiz beside it", async () => {
-      await expect(main.getByRole("img", { name: BANNER_NAME })).toBeVisible();
+    await test.step("And the hero shows the quiz's facts, an example result and the start of the quiz", async () => {
+      // The hero comes first; a card of the list may share a fact with it.
+      for (const fact of HERO_FACTS) {
+        await expect(
+          main.getByText(fact, { exact: true }).first(),
+        ).toBeAttached();
+      }
+      await expect(
+        main.getByRole("figure", { name: SAMPLE_RESULT }),
+      ).toBeVisible();
+      await expect(
+        main.getByRole("link", { name: HERO_START }),
+      ).toHaveAttribute("href", HERO_START_ADDRESS);
+    });
+
+    await test.step("And there is no promotion banner and no card of the identity quiz", async () => {
+      await expect(
+        main.getByRole("link", { name: PROMOTION_NAME }),
+      ).toHaveCount(0);
+      await expect(getQuizCard(page, HERO_QUIZ)).toHaveCount(0);
+    });
+
+    await test.step("And two featured quizzes under it, each a link to its page, their outer orientations cut at half", async () => {
+      const featured = main.getByRole("region", { name: FEATURED_SECTION });
+
+      await expect(featured.getByRole("link")).toHaveCount(
+        FEATURED_QUIZZES.length,
+      );
+      await expect(getQuizCard(page, FEATURED_QUIZZES[0])).toHaveAttribute(
+        "href",
+        FEATURED_QUIZ_ADDRESS,
+      );
+      await expectOuterOrientationsCutAtHalf(page);
     });
 
     await test.step("And the three features of the platform, with the way to the algorithm", async () => {
-      await expect(main.getByRole("heading", { level: 3 })).toHaveText(
-        FEATURES,
-      );
+      for (const feature of FEATURES) {
+        await expect(
+          main.getByRole("heading", { level: 3, name: feature }),
+        ).toBeVisible();
+      }
       await expect(
         main.getByRole("link", { name: ALGORITHM_LINK }),
       ).toHaveAttribute("href", WHITE_PAPER_ADDRESS);
@@ -154,19 +212,16 @@ test.describe("Feature: Home page", () => {
       await expect(partners.getByRole("img")).toHaveCount(PARTNER_COUNT);
     });
 
-    await test.step("And every quiz under the tab of all quizzes, open without a toggle where it has no picture", async () => {
+    await test.step("And every quiz under the tab of all quizzes, each card a link to its page", async () => {
       await expect(getTab(page, ALL_TAB)).toHaveAttribute(
         "aria-selected",
         "true",
       );
       await expectListedQuizzes(page, ALL_TAB, ALL_QUIZZES);
-
-      const logoCard = getQuizCard(page, ELECTORAL_QUIZZES[0]);
-
-      await expect(logoCard.getByText(QUIZ_DESCRIPTION)).toBeVisible();
-      await expect(
-        logoCard.getByRole("button", { name: "Rozwiń" }),
-      ).toBeHidden();
+      await expect(getQuizCard(page, ELECTORAL_QUIZZES[0])).toHaveAttribute(
+        "href",
+        LOGO_QUIZ_ADDRESS,
+      );
     });
 
     await test.step("And the actions for more quizzes and for an own quiz", async () => {
@@ -234,12 +289,12 @@ test.describe("Feature: Home page", () => {
     });
   });
 
-  test("Scenario: A visitor reads about a quiz in a narrow window", async ({
+  test("Scenario: A visitor sees the quizzes in a narrow window", async ({
     page,
   }) => {
-    const card = getQuizCard(page, ELECTORAL_QUIZZES[0]);
-
     await test.step("Given a user opens the home page in a narrow window", async () => {
+      // The featured rows stand still, so their places can be measured.
+      await page.emulateMedia({ reducedMotion: "reduce" });
       await page.setViewportSize(NARROW_WINDOW);
       await openHomePage(page);
     });
@@ -254,12 +309,13 @@ test.describe("Feature: Home page", () => {
       ).toBe(true);
     });
 
-    await test.step("And they see the featured quiz once, without the separate preview", async () => {
-      await expect(getQuizCard(page, FEATURED_QUIZ)).toHaveCount(1);
+    await test.step("And the logo of the hero and its start are on the first screen", async () => {
       await expect(
-        getQuizCard(page, FEATURED_QUIZ).getByText(FEATURED_LEAD),
-      ).toBeVisible();
-      await expect(page.getByRole("img", { name: BANNER_NAME })).toBeHidden();
+        page.getByRole("heading", { level: 1, name: HERO_QUIZ }),
+      ).toBeInViewport();
+      await expect(
+        page.getByRole("link", { name: HERO_START }),
+      ).toBeInViewport();
     });
 
     await test.step("And the quiz tabs that share a row stand next to each other", async () => {
@@ -269,32 +325,20 @@ test.describe("Feature: Home page", () => {
       expect(Math.max(...gaps)).toBeLessThan(WIDEST_TAB_GAP);
     });
 
-    await test.step("And every quiz is listed, collapsed to its name", async () => {
+    await test.step("And the featured quizzes, their outer orientations cut at half", async () => {
+      await expectOuterOrientationsCutAtHalf(page);
+    });
+
+    await test.step("And every quiz is listed, its whole name on its card", async () => {
       await expectListedQuizzes(page, ALL_TAB, ALL_QUIZZES);
-      await expect(card.getByText(QUIZ_DESCRIPTION)).toBeHidden();
     });
 
-    await test.step("When they expand a quiz", async () => {
-      await card.getByRole("button", { name: "Rozwiń" }).click();
+    await test.step("When they open a quiz of the list", async () => {
+      await getQuizCard(page, ELECTORAL_QUIZZES[0]).click();
     });
 
-    await test.step("Then they read its description and its tags", async () => {
-      await expect(card.getByText(QUIZ_DESCRIPTION)).toBeVisible();
-      await expect(card.getByRole("listitem")).toHaveText([
-        "+40K osób",
-        "9 min",
-      ]);
-    });
-
-    await test.step("When they collapse it again", async () => {
-      await card.getByRole("button", { name: "Zwiń" }).click();
-    });
-
-    await test.step("Then the description is hidden again", async () => {
-      await expect(card.getByText(QUIZ_DESCRIPTION)).toBeHidden();
-      await expect(
-        card.getByRole("button", { name: "Rozwiń" }),
-      ).toHaveAttribute("aria-expanded", "false");
+    await test.step("Then they are on the page of that quiz", async () => {
+      await expect(page).toHaveURL(LOGO_QUIZ_ADDRESS);
     });
   });
 });

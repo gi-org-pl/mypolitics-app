@@ -6,6 +6,7 @@ import {
   ComparisonView,
   type ComparisonViewProps,
 } from "../ResultsComparison.types";
+import { ComparisonOverview } from "./ComparisonOverview/ComparisonOverview";
 import { ComparisonQuestions } from "./ComparisonQuestions/ComparisonQuestions";
 import { ComparisonResults } from "./ComparisonResults/ComparisonResults";
 
@@ -14,6 +15,7 @@ export const COMPARISON_VIEW_LABELS: Record<ComparisonView, MessageDescriptor> =
   {
     [ComparisonView.Results]: msg`Wyniki`,
     [ComparisonView.Questions]: msg`Pytania`,
+    [ComparisonView.Overview]: msg`Podsumowanie`,
   };
 
 // What draws each view. A new view is one more row here, and in the table
@@ -24,4 +26,5 @@ export const COMPARISON_VIEW_CONTENT: Record<
 > = {
   [ComparisonView.Results]: ComparisonResults,
   [ComparisonView.Questions]: ComparisonQuestions,
+  [ComparisonView.Overview]: ComparisonOverview,
 };

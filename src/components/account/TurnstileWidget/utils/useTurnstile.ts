@@ -7,11 +7,12 @@ interface TurnstileOptions {
   language: string;
   resetKey: number; // a new value asks for a new token
   onTokenChange: (token: string | undefined) => void;
-  onUnavailable: () => void; // the script could not be loaded
+  onUnavailable: () => void; // the script could not be loaded, or the widget failed
 }
 
 // Draws Cloudflare's widget into the returned element and passes its token
-// on: a token when the check passed, nothing when it expired or failed. A
+// on: a token when the check passed, nothing when it expired or failed - a
+// failure also says the captcha is unavailable. A
 // new resetKey resets the widget - a token is good for one request only -
 // and the widget is removed with the element.
 export const useTurnstile = ({
@@ -39,7 +40,13 @@ export const useTurnstile = ({
           language,
           callback: (token) => callbacks.current.onTokenChange(token),
           "expired-callback": () => callbacks.current.onTokenChange(undefined),
-          "error-callback": () => callbacks.current.onTokenChange(undefined),
+          // An error after the script loaded (a blocked challenge, no
+          // network) leaves no token: the card says the captcha is not
+          // working, instead of a button that stays disabled in silence.
+          "error-callback": () => {
+            callbacks.current.onTokenChange(undefined);
+            callbacks.current.onUnavailable();
+          },
         });
         widget.current = { api, id };
       },
