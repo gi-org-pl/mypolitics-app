@@ -47,7 +47,19 @@ export const FriendQuestionsNarrow: Story = {
   globals: { viewport: { value: "iphone5" } },
 };
 
-// An orientation: the questions alone, with no switch.
+// A friend on the overview: the closest results and the two cards.
+export const FriendOverview: Story = {
+  args: {
+    comparison: { ...identityFriendComparison, view: ComparisonView.Overview },
+  },
+};
+
+export const FriendOverviewNarrow: Story = {
+  args: FriendOverview.args,
+  globals: { viewport: { value: "iphone5" } },
+};
+
+// An orientation, on the questions.
 export const OrientationQuestions: Story = {
   args: { comparison: identityOrientationComparison },
 };
