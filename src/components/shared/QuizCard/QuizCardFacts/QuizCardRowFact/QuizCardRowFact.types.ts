@@ -1,5 +1,5 @@
-import type { QuizCardFact } from "../../QuizCard.types";
+import type { QuizCatalogueFact } from "@/types/quiz-catalogue";
 
 export interface QuizCardRowFactProps {
-  fact: QuizCardFact;
+  fact: QuizCatalogueFact;
 }
