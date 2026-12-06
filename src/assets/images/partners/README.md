@@ -20,7 +20,7 @@ is found (most are 16 px high).
 | `kadeci-rp.png` | Związek Kadetów Rzeczypospolitej Polskiej | https://data.mypolitics.pl/assets/mlodzi-wyborcy/kadeci-rp.png | the file GI uses for its report partners; trimmed and scaled to 56 px high |
 | `mlode-kresy.png` | Młode Kresy | https://data.mypolitics.pl/assets/mlodzi-wyborcy/mlode-kresy.png | the file GI uses for its report partners; square mark, trimmed and scaled to 90 px |
 | `nam-zalezy.svg` | Nam Zależy | https://namzalezy.pl/wp-content/uploads/2024/02/NamZalezy-logo.svg (2026-12-06) | official, unchanged |
-| `nowy-lad.svg` | Nowy Ład | https://nlad.pl/wp-content/themes/nl/assets/brand/logo.svg (2026-12-06) | official, unchanged |
+| `nowy-lad.svg` | Nowy Ład | https://nlad.pl/wp-content/themes/nl/assets/brand/logo.svg (2026-12-06) | official; only the `viewBox` trimmed to the drawing (the file has wide empty margins) |
 | `obserwator-gospodarczy.png` | Obserwator Gospodarczy | earlier file | the site publishes a small icon only |
 | `onet.png` | Onet | earlier file | onet.pl publishes favicons only |
 | `orb.png` | ORB | earlier file | YouTube channel |
