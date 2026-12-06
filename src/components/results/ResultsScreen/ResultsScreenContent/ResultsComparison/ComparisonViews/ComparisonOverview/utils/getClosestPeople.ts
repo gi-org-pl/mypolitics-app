@@ -11,9 +11,10 @@ import type { ClosestPerson } from "../ClosestResults/ClosestResults.types";
 
 // What the header of each person's own result names: the taker's, as the
 // page resolved it, then every friend's, or the orientation's, resolved from
-// the result its answers place it at. An orientation that answered too
-// little of the quiz has no result and is left out. A quiz with no header
-// has nothing to name, for anyone.
+// the result its answers place it at, with how close in whole percent, as
+// the header shows it. An orientation that answered too little of the quiz
+// has no result and is left out. A quiz with no header has nothing to name,
+// for anyone.
 export const getClosestPeople = (
   survey: Survey,
   resolved: Pick<ResolvedResult, "header">,
@@ -44,7 +45,7 @@ export const getClosestPeople = (
 
     return [
       isNamed
-        ? { person, entry: { orientation, value: confidence } }
+        ? { person, entry: { orientation, value: Math.round(confidence) } }
         : { person },
     ];
   });

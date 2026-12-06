@@ -21,7 +21,7 @@ describe("<PairMatrix />", () => {
       renderMatrix(4);
 
       expect(
-        screen.getByRole("region", { name: "Zgodność par" }),
+        screen.getByRole("region", { name: "Matryca zgodności" }),
       ).toBeVisible();
     });
 

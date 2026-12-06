@@ -98,6 +98,29 @@ export const groupComparison: ComparingState = toFriendsState(
   nameFriend,
 );
 
+// The taker with five friends, the most a comparison takes: "Znajomy A" to
+// "E", answering in turn as the first friend and as the taker did.
+const LARGE_GROUP_IDS = [
+  FRIEND_ID,
+  SECOND_FRIEND_ID,
+  "7c1d2e3f-4a5b-4c6d-8e7f-9a0b1c2d3e4f",
+  "8d2e3f4a-5b6c-4d7e-9f8a-0b1c2d3e4f5a",
+  "9e3f4a5b-6c7d-4e8f-8a9b-1c2d3e4f5a6b",
+];
+
+export const largeGroupComparison: ComparingState = toFriendsState(
+  LARGE_GROUP_IDS.map((id, index) =>
+    toResult(
+      moduleQuiz,
+      index % 2 === 0 ? friendQuizResult : moduleQuizResult,
+      id,
+    ),
+  ),
+  toStored(LARGE_GROUP_IDS),
+  moduleTaker,
+  nameFriend,
+);
+
 // A link of the taker and both friends opened by someone who is not in it:
 // the result of the page goes by the letter A, the friends by B and C.
 export const linkedComparison: ComparingState = toFriendsState(

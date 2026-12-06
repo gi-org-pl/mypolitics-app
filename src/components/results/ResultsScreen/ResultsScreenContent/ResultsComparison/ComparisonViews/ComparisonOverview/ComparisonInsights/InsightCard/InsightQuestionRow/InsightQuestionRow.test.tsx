@@ -1,55 +1,64 @@
-import { screen, within } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import {
+  choiceDiffer,
   groupDiffer,
   pairAgree,
   people,
 } from "../../ComparisonInsights.fixtures";
 import { InsightQuestionRow } from "./InsightQuestionRow";
 
-const renderRow = (insight = pairAgree.questions[0]) =>
+const renderRow = (insight = pairAgree.questions[0], drawn = people) =>
   renderWithI18n(
     <ul>
-      <InsightQuestionRow insight={insight} people={people} />
+      <InsightQuestionRow insight={insight} people={drawn} />
     </ul>,
   );
 
-const getAnswers = () =>
-  within(screen.getByRole("list", { name: "Odpowiedzi" })).getAllByRole(
-    "listitem",
-  );
+const getWords = () => screen.getByTestId("answer-words").textContent?.trim();
 
 describe("<InsightQuestionRow />", () => {
-  describe("given an answer both chose", () => {
-    it("shows the question and one chip with both icons", () => {
-      renderRow();
+  describe("given a question of a pair on the scale", () => {
+    it("shows the question as an item of the list", () => {
+      renderRow(pairAgree.questions[0], people.slice(0, 2));
 
-      expect(
-        screen.getByText(
-          "Władza sądownicza powinna być niezależna od parlamentu.",
-        ),
-      ).toBeVisible();
-      expect(getAnswers()).toHaveLength(1);
-      expect(
-        within(getAnswers()[0])
-          .getAllByRole("img")
-          .map((icon) => icon.getAttribute("aria-label")),
-      ).toEqual(["Ty", "Znajomy A"]);
+      expect(screen.getByRole("listitem")).toHaveTextContent(
+        "Władza sądownicza powinna być niezależna od parlamentu.",
+      );
+    });
+
+    it("draws both on the stops of the scale, and says their answers in words", () => {
+      renderRow(pairAgree.questions[0], people.slice(0, 2));
+
+      expect(screen.getByText("Częściowo przeciw")).toBeInTheDocument();
+      expect(getWords()).toBe(
+        "Ty: Zdecydowanie za. Znajomy A: Zdecydowanie za.",
+      );
     });
   });
 
   describe("given a split group", () => {
-    it("shows a chip for each answer, with who chose it", () => {
+    it("gives each person the answer they chose", () => {
       renderRow(groupDiffer.questions[0]);
 
-      expect(getAnswers().map((answer) => answer.textContent)).toEqual([
-        "Zdecydowanie za",
-        "Zdecydowanie przeciw",
-      ]);
-      expect(within(getAnswers()[0]).getAllByRole("img")).toHaveLength(2);
+      expect(getWords()).toBe(
+        "Ty: Zdecydowanie za. Znajomy A: Zdecydowanie przeciw. Znajomy B: Zdecydowanie za.",
+      );
+    });
+  });
+
+  describe("given a question with no scale", () => {
+    it("draws a chip per answer", () => {
+      renderRow(choiceDiffer);
+
+      expect(
+        screen.getByText("Budować mieszkania komunalne"),
+      ).toBeInTheDocument();
+      expect(screen.getByText("Obniżyć podatki")).toBeInTheDocument();
+      expect(screen.queryByText("Częściowo przeciw")).not.toBeInTheDocument();
     });
   });
 });

@@ -1,5 +1,6 @@
 import {
   type DrawnPerson,
+  type InsightQuestion,
   type InsightSide,
   PersonKind,
 } from "@/types/comparison";
@@ -33,10 +34,25 @@ export const others: Orientation[] = people
 
 const question = createSurveyQuestion(
   "q1",
-  ["Zdecydowanie za", "Zdecydowanie przeciw"],
+  [
+    "Zdecydowanie za",
+    "Częściowo za",
+    "Częściowo przeciw",
+    "Zdecydowanie przeciw",
+  ],
   { text: "Władza sądownicza powinna być niezależna od parlamentu." },
 );
-const [stronglyAgree, stronglyDisagree] = question.possibleAnswers;
+const [stronglyAgree, , , stronglyDisagree] = question.possibleAnswers;
+
+const choiceQuestion = createSurveyQuestion(
+  "q2",
+  ["Budować mieszkania komunalne", "Obniżyć podatki"],
+  {
+    answerType: "one-of-many",
+    text: "Jaki jest najlepszy sposób na walkę z kryzysem mieszkaniowym?",
+  },
+);
+const [council, taxes] = choiceQuestion.possibleAnswers;
 
 const prounion = createOrientation("prounion", "Prounijność", {
   color: "#324c52",
@@ -74,6 +90,17 @@ export const groupDiffer: InsightSide = {
     },
   ],
   count: 58,
+};
+
+// A question of the differing card of a group with no scale: its answers
+// are chips.
+export const choiceDiffer: InsightQuestion = {
+  question: choiceQuestion,
+  answers: [
+    { answer: council, people: [0] },
+    { answer: taxes, people: [1, 2] },
+  ],
+  spread: 3,
 };
 
 // A card of an orientation that answered too little of the quiz: questions

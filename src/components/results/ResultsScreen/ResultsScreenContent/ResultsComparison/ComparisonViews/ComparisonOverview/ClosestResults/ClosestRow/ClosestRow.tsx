@@ -24,6 +24,7 @@ export const ClosestRow = ({ group }: ClosestRowProps) => {
       />
       <div className="flex min-w-0 grow flex-col gap-1.5">
         <p
+          data-testid="closest-row-name"
           className={`text-base leading-5 font-bold wrap-break-word ${orientation ? "text-gi-primary" : "text-gi-primary/50"}`}
         >
           {name}

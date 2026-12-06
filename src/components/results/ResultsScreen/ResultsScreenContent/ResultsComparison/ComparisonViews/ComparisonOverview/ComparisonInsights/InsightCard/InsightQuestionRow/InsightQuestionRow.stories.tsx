@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import {
+  choiceDiffer,
   groupDiffer,
   pairAgree,
   people,
@@ -13,7 +14,7 @@ const meta = {
   component: InsightQuestionRow,
   args: {
     insight: pairAgree.questions[0],
-    people,
+    people: people.slice(0, 2),
   },
 } satisfies Meta<typeof InsightQuestionRow>;
 
@@ -24,5 +25,9 @@ type Story = StoryObj<typeof meta>;
 export const SameAnswer: Story = {};
 
 export const SplitGroup: Story = {
-  args: { insight: groupDiffer.questions[0] },
+  args: { insight: groupDiffer.questions[0], people },
+};
+
+export const NoScale: Story = {
+  args: { insight: choiceDiffer, people },
 };
