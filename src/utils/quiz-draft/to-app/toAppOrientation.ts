@@ -1,9 +1,8 @@
-import { AVATAR_DEFAULT_SYMBOL } from "@/constants/avatar/avatarSymbols";
 import { APP_ORIENTATION_TYPES } from "@/constants/quiz-draft";
 import type { QuizOrientation } from "@/types/orientation";
 import type { OrientationDraft } from "@/types/quiz-draft";
 import { readAvatarKeys } from "@/utils/avatar/config/readAvatarKeys";
-import { suggestAvatarSymbols } from "@/utils/avatar/symbols/suggestAvatarSymbols";
+import { getNameSymbol } from "@/utils/avatar/symbols/getNameSymbol";
 import { toOrientationColor } from "@/utils/orientation/toOrientationColor";
 
 import { readSetting } from "./readSetting";
@@ -46,7 +45,7 @@ export const toAppOrientation = (
     linkedOrientationIds: orientation.linkedOrientationIds,
     avatar: readAvatarKeys(
       orientation.config,
-      suggestAvatarSymbols(text("name") ?? "")[0] ?? AVATAR_DEFAULT_SYMBOL,
+      getNameSymbol(text("name") ?? ""),
     ),
   };
 };

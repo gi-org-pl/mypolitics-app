@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import type { OrientationFormValues } from "@/types/editor";
 import type { QuizDraft } from "@/types/quiz-draft";
+import { readAvatarConfig } from "@/utils/avatar/config/readAvatarConfig";
 import {
   createTestDraft,
   ORIENTATION_A,
@@ -17,6 +18,7 @@ const valuesOfA: OrientationFormValues = {
   description: "",
   fullDescription: "",
   website: "",
+  avatar: readAvatarConfig([], ""),
 };
 
 const orientationOf = (draft: QuizDraft, id = ORIENTATION_A) =>
@@ -53,6 +55,7 @@ describe("updateOrientation()", () => {
           description: "Jeździ rowerem",
           fullDescription: "Codziennie",
           website: " https://example.org ",
+          avatar: readAvatarConfig([], ""),
         },
         "pl",
       );
@@ -154,6 +157,51 @@ describe("updateOrientation()", () => {
       expect(
         orientationOf(next)?.config.some(({ key }) => key === "website"),
       ).toBe(false);
+    });
+  });
+  describe("given a changed avatar", () => {
+    it("writes the avatar keys", () => {
+      const next = updateOrientation(
+        createTestDraft(),
+        ORIENTATION_A,
+        {
+          ...valuesOfA,
+          avatar: { ...valuesOfA.avatar, style: "01", symbol: "bicycle" },
+        },
+        "pl",
+      );
+
+      expect(orientationOf(next)?.config).toContainEqual({
+        key: "avatar.style",
+        value: "01",
+      });
+      expect(orientationOf(next)?.config).toContainEqual({
+        key: "avatar.symbol",
+        value: "bicycle",
+      });
+    });
+  });
+
+  describe("given an orientation drawn with an emoji and an avatar left as it opened", () => {
+    it("keeps the emoji", () => {
+      const draft = createTestDraft();
+      const withEmoji: QuizDraft = {
+        ...draft,
+        orientations: draft.orientations.map((item) =>
+          item.id === ORIENTATION_A
+            ? {
+                ...item,
+                config: [...item.config, { key: "avatar.emoji", value: "🚲" }],
+              }
+            : item,
+        ),
+      };
+
+      expect(
+        orientationOf(
+          updateOrientation(withEmoji, ORIENTATION_A, valuesOfA, "pl"),
+        )?.config,
+      ).toContainEqual({ key: "avatar.emoji", value: "🚲" });
     });
   });
 });

@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 
 import type { OrientationDraft } from "@/types/quiz-draft";
 
+import { readAvatarConfig } from "@/utils/avatar/config/readAvatarConfig";
+
 import { toOrientationFormValues } from "./toOrientationFormValues";
 
 const orientation: OrientationDraft = {
@@ -31,7 +33,34 @@ describe("toOrientationFormValues()", () => {
         description: "Krótko",
         fullDescription: "Długo",
         website: "https://example.org",
+        avatar: readAvatarConfig([], ""),
       });
+    });
+  });
+
+  describe("given an orientation with avatar keys", () => {
+    it("reads the drawing they describe", () => {
+      const values = toOrientationFormValues(
+        {
+          ...orientation,
+          config: [
+            { key: "avatar.style", value: "01" },
+            { key: "avatar.symbol", value: "coin" },
+          ],
+        },
+        "pl",
+      );
+
+      expect(values.avatar).toMatchObject({ style: "01", symbol: "coin" });
+    });
+
+    it("leaves a symbol it does not store empty, for the name to choose", () => {
+      const values = toOrientationFormValues(
+        { ...orientation, config: [{ key: "avatar.style", value: "04" }] },
+        "pl",
+      );
+
+      expect(values.avatar).toMatchObject({ style: "04", symbol: "" });
     });
   });
 
