@@ -10,6 +10,7 @@ import { HorizontalBarChartCategoryHeading } from "../HorizontalBarChartCategory
 interface HorizontalBarChartOpenCategoryProps {
   category: CategoryItem;
   comparison?: RankedComparison;
+  comparisons?: RankedComparison[];
   controlRef?: Ref<HTMLButtonElement>;
   onClose: () => void;
 }
@@ -19,6 +20,7 @@ const DIVIDER_CLASS_NAME = "-mx-4 -mb-px border-b border-gi-ash px-4 pb-3";
 export const HorizontalBarChartOpenCategory = ({
   category: { name, leader, rest },
   comparison,
+  comparisons,
   controlRef,
   onClose,
 }: HorizontalBarChartOpenCategoryProps) => {
@@ -39,10 +41,15 @@ export const HorizontalBarChartOpenCategory = ({
                 name={name}
                 leader={leader}
                 comparison={comparison}
+                comparisons={comparisons}
               />
             </li>
           )}
-          <HorizontalBarChartRows ranking={rest} comparison={comparison} />
+          <HorizontalBarChartRows
+            ranking={rest}
+            comparison={comparison}
+            comparisons={comparisons}
+          />
         </ol>
       </div>
       <div className="-mx-4 -mb-4 flex">

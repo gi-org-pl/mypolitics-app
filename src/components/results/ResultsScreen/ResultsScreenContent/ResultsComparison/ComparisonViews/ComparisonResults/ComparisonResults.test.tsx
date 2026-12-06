@@ -149,6 +149,30 @@ describe("<ComparisonResults />", () => {
     });
   });
 
+  describe("given a group, on the rows of a ranking", () => {
+    it("draws a marker per friend with a value on the row, and no single comparison", () => {
+      renderResults({ comparison: groupComparison });
+
+      // The ranking lists the parties linked to the identity, with no values
+      // of the taker's; the first friend has a value on both, the second
+      // answered as the taker did and has none.
+      const rows = screen
+        .getAllByTestId("ranked-row-name")
+        .map((name) => within(name.closest("li") as HTMLElement));
+
+      expect(
+        rows.map(
+          (row) => row.queryAllByTestId("universal-axis-group-marker").length,
+        ),
+      ).toEqual([1, 1]);
+      expect(
+        rows.flatMap((row) =>
+          row.queryAllByTestId("universal-axis-comparison-image"),
+        ),
+      ).toEqual([]);
+    });
+  });
+
   describe("given one friend", () => {
     it("draws no matrix", () => {
       renderResults();

@@ -154,6 +154,38 @@ describe("<HorizontalBarChartOpenCategory />", () => {
     });
   });
 
+  describe("given a group", () => {
+    it("passes it to the leader and to the rest", () => {
+      renderWithI18n(
+        <HorizontalBarChartOpenCategory
+          category={CATEGORY}
+          comparisons={[
+            COMPARISON,
+            {
+              orientation: createOrientation("bartek", "Bartek", {
+                type: "person",
+              }),
+              values: { beta: 70, alfa: 5 },
+            },
+          ]}
+          onClose={vi.fn()}
+        />,
+      );
+
+      const rows = screen.getAllByRole("listitem");
+
+      expect(
+        within(rows[0]).getAllByTestId("universal-axis-group-marker"),
+      ).toHaveLength(2);
+      expect(
+        within(rows[1]).getAllByTestId("universal-axis-group-marker"),
+      ).toHaveLength(1);
+      expect(
+        within(rows[2]).getAllByTestId("universal-axis-group-marker"),
+      ).toHaveLength(1);
+    });
+  });
+
   describe("given controlRef", () => {
     it("passes it to the return control", () => {
       const ref = createRef<HTMLButtonElement>();

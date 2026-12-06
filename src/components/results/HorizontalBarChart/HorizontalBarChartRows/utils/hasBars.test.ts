@@ -38,6 +38,23 @@ describe("hasBars()", () => {
       expect(hasBars([entry("a"), entry("b")], comparison)).toBe(true);
     });
 
+    it("draws bars when someone of a group has a value on one of its entries", () => {
+      expect(
+        hasBars([entry("a"), entry("b")], undefined, [
+          { orientation: friend, values: { c: 30 } },
+          { orientation: friend, values: { b: 0 } },
+        ]),
+      ).toBe(true);
+    });
+
+    it("draws no bars when nobody of a group has a value on any of them", () => {
+      expect(
+        hasBars([entry("a")], undefined, [
+          { orientation: friend, values: { c: 30 } },
+        ]),
+      ).toBe(false);
+    });
+
     it("draws no bars when the other side has no value on any of them", () => {
       const comparison: RankedComparison = {
         orientation: friend,
