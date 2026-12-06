@@ -15,6 +15,9 @@ export const readProject = (
     project: {
       id: projectId,
       latestSurveyId: data.latestSurveyId ?? undefined,
+      ...(data.totalSolvedSurveys !== undefined && {
+        totalSolvedSurveys: data.totalSolvedSurveys,
+      }),
     },
   };
 };

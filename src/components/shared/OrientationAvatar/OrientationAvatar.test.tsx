@@ -49,6 +49,22 @@ describe("<OrientationAvatar />", () => {
     });
   });
 
+  describe("given the portrait size", () => {
+    it("is 96 px", () => {
+      renderAvatar({ ...AVATAR, size: "portrait" });
+
+      expect(getAvatar()).toHaveClass("size-24");
+    });
+  });
+
+  describe("given the hero size", () => {
+    it("is 128 px, and 160 px from the tablet up", () => {
+      renderAvatar({ ...AVATAR, size: "hero" });
+
+      expect(getAvatar()).toHaveClass("size-32", "md:size-40");
+    });
+  });
+
   describe("given the regular size", () => {
     it("draws a 32 px disc", () => {
       renderAvatar({ ...AVATAR, size: "regular" });

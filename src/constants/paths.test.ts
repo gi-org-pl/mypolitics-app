@@ -25,6 +25,25 @@ describe("PATHS.quiz()", () => {
   });
 });
 
+describe("PATHS.survey()", () => {
+  describe("given a slug", () => {
+    it("returns the address of the questionnaire of a quiz", () => {
+      expect(PATHS.survey("mypolitics")).toBe("/surveys/mypolitics");
+      expect(PATHS.survey("MyPolitics")).toBe("/surveys/MyPolitics");
+    });
+
+    it("is not the address of the landing page of the quiz", () => {
+      expect(PATHS.survey("mypolitics")).not.toBe(PATHS.quiz("mypolitics"));
+    });
+  });
+
+  describe("given a slug with characters an address gives a meaning to", () => {
+    it("keeps them from changing the address", () => {
+      expect(PATHS.survey("a/b?c#d e")).toBe("/surveys/a%2Fb%3Fc%23d%20e");
+    });
+  });
+});
+
 describe("PATHS.result()", () => {
   describe("given a result identifier", () => {
     it("returns the address of a result", () => {
