@@ -12,7 +12,7 @@ import {
   ORIENTATION_A,
 } from "@/utils/quiz-draft/quizDraft.fixtures";
 
-import { BasicsScene } from "../../EditorBasicsTab.fixtures";
+import { EditorDraftScene } from "@/utils/vitest/editor/EditorDraftScene";
 import { useBasicsAxes } from "./useBasicsAxes";
 
 const ORIENTATIONS = new Map([
@@ -24,9 +24,9 @@ const setup = () => {
   const { result } = renderHook(() => useBasicsAxes(ORIENTATIONS), {
     wrapper: ({ children }: { children: ReactNode }) => (
       <I18nProvider i18n={i18n}>
-        <BasicsScene draft={createTestDraft()} onChange={onChange}>
+        <EditorDraftScene draft={createTestDraft()} onChange={onChange}>
           {children}
-        </BasicsScene>
+        </EditorDraftScene>
       </I18nProvider>
     ),
   });

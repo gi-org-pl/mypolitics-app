@@ -20,15 +20,17 @@ export const meta = ({ matches }: MetaArgs) =>
 // part of the address. Anyone else is sent to sign in, refused, or asked for
 // Google, which brings them back to the same page of the panel.
 // The part reports the answers of its requests, so a refusal later in the
-// visit leads to the same place.
+// visit leads to the same place, and learns who the admin is, so it can
+// hold back steps on their own account.
 export default function AdminLayout() {
   const { access, retry, refuse } = useAdminAccess();
   const { pathname, search } = useLocation();
   const navigate = useNavigate();
   const google = useAdminGoogleSignIn();
+  const account = access.status === "granted" ? access.account : undefined;
   const context = useMemo<AdminOutletContext>(
-    () => ({ onRefusal: refuse }),
-    [refuse],
+    () => ({ onRefusal: refuse, account }),
+    [refuse, account],
   );
 
   return (

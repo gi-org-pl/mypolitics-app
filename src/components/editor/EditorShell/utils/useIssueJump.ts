@@ -3,32 +3,30 @@ import { useCallback, useEffect, useState } from "react";
 import type { QuizDraftIssue, QuizDraftTab } from "@/types/quiz-draft";
 import { focusEditorEntity } from "@/utils/editor/focusEditorEntity";
 
-interface Jump {
-  tab: QuizDraftTab;
-  target: string;
-}
-
 // Going to the place of an item of "Do uzupełnienia": its tab opens, and once
 // that tab is drawn the place of its entity - or, for the quiz as a whole,
 // the place marked with the issue's code - comes into view with the focus.
+// Until then the item is `pending`, so the tab can show a place it hides.
 export const useIssueJump = (
   tab: QuizDraftTab,
   setTab: (tab: QuizDraftTab) => void,
 ) => {
-  const [jump, setJump] = useState<Jump>();
+  const [pending, setPending] = useState<QuizDraftIssue>();
 
   useEffect(() => {
-    if (!jump || jump.tab !== tab) return;
+    if (!pending || pending.tab !== tab) return;
 
-    focusEditorEntity(jump.target);
-    setJump(undefined);
-  }, [jump, tab]);
+    focusEditorEntity(pending.entityId ?? pending.code);
+    setPending(undefined);
+  }, [pending, tab]);
 
-  return useCallback(
+  const jump = useCallback(
     (issue: QuizDraftIssue) => {
       setTab(issue.tab);
-      setJump({ tab: issue.tab, target: issue.entityId ?? issue.code });
+      setPending(issue);
     },
     [setTab],
   );
+
+  return { jump, pending };
 };
