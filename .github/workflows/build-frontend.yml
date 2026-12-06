@@ -33,3 +33,7 @@ jobs:
     uses: gi-org-pl/frontend-workflows/.github/workflows/frontend-ci.yml@63a12350b08cefb69c9afe6d570c0d20719c009d # v2.2.0
     with:
       install_args: --network-concurrency 1
+      # The unit suite takes about 13 minutes on a hosted runner and hit the
+      # default 15-minute limit on main (2026-12-06); 25 gives it room until
+      # the suite is split into shards.
+      timeout_minutes: 25
