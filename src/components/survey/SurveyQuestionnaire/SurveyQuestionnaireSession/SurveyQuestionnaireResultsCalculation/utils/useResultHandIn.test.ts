@@ -1,4 +1,5 @@
 import { act, renderHook } from "@testing-library/react";
+import { createElement, type ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { RESULT_READ_INTERVAL_MS, RESULT_WAIT_MS } from "@/constants/survey";
 import { createResult } from "@/services/api/client/createResult";
@@ -10,7 +11,9 @@ import {
   SurveyResultState,
 } from "@/types/survey";
 import { buildResultInput } from "@/utils/survey/result/buildResultInput";
+import { createLocalSessionStore } from "@/utils/survey/session/createLocalSessionStore";
 import { getSurveySessionStore } from "@/utils/survey/session/getSurveySessionStore";
+import { LocalSessionContext } from "@/utils/survey/session/localSessionContext";
 import { useSurveySession } from "@/utils/survey/session/useSurveySession";
 import { createResultLoad } from "@/utils/vitest/survey/createResultLoad";
 import { createStartedSession } from "@/utils/vitest/survey/createStartedSession";
@@ -389,6 +392,57 @@ describe("useResultHandIn()", () => {
       expect(result.current.session.resultState).toBe(
         SurveyResultState.Created,
       );
+    });
+  });
+
+  describe("given a local run", () => {
+    const renderLocalHandIn = () => {
+      const survey: Survey = createSurvey({ id: crypto.randomUUID() });
+      const store = createLocalSessionStore(survey);
+
+      store.setState(
+        {
+          ...createStartedSession(survey, survey.questions.length),
+          phase: "results-calculation",
+        },
+        true,
+      );
+
+      return renderHook(
+        ({ run }) => {
+          const api = useSurveySession(survey);
+
+          return {
+            session: api.session,
+            handIn: useResultHandIn({ survey, session: api }, run),
+          };
+        },
+        {
+          initialProps: { run: 0 },
+          wrapper: ({ children }: { children: ReactNode }) =>
+            createElement(LocalSessionContext, { value: store }, children),
+        },
+      );
+    };
+
+    it("is calculated at once, with the result state set to calculated", () => {
+      const { result } = renderLocalHandIn();
+
+      expect(result.current.handIn).toBe(HandInState.Calculated);
+      expect(result.current.session.resultState).toBe(
+        SurveyResultState.Calculated,
+      );
+    });
+
+    it("hands nothing in and reads nothing", async () => {
+      const { rerender } = renderLocalHandIn();
+
+      rerender({ run: 1 });
+      await pass(RESULT_WAIT_MS);
+
+      expect(createResultMock).not.toHaveBeenCalled();
+      expect(getResultMock).not.toHaveBeenCalled();
+      expect(vi.getTimerCount()).toBe(0);
     });
   });
 });

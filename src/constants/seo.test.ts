@@ -17,6 +17,10 @@ describe("INDEXABLE_PATHS", () => {
     expect(INDEXABLE_PATHS).toContain("/");
   });
 
+  it("lists the list of all quizzes", () => {
+    expect(INDEXABLE_PATHS).toContain("/quizzes");
+  });
+
   it("lists the page of every quiz the app knows", () => {
     for (const slug of Object.keys(QUIZ_PROJECT_IDS)) {
       expect(INDEXABLE_PATHS).toContain(`/quizzes/${slug}`);

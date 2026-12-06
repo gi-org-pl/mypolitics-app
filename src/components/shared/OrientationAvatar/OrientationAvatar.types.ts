@@ -10,6 +10,7 @@ export type OrientationAvatarSize =
   | "example"
   | "card"
   | "thumbnail"
+  | "smallThumbnail"
   | "band"
   | "sample"
   | "fill";

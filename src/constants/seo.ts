@@ -6,7 +6,8 @@ import { PATHS } from "./paths";
 import { QUIZ_PROJECT_IDS } from "./quiz";
 
 // The pages search engines may index, as addresses inside the site: home,
-// the page of every quiz the app knows and the legal documents. The sitemap
+// the list of all quizzes, the page of every quiz the app knows and the
+// legal documents. The sitemap
 // lists exactly these, and each of them is prerendered, so the list of the
 // sitemap and the list of prerendered pages cannot drift apart. A quiz added
 // to `QUIZ_PROJECT_IDS` is added here without a change of this file; it also
@@ -15,6 +16,7 @@ import { QUIZ_PROJECT_IDS } from "./quiz";
 // `page-heads.ts` fails until both maps name the same quizzes.
 export const INDEXABLE_PATHS: readonly string[] = [
   PATHS.home,
+  PATHS.quizzes,
   ...Object.keys(QUIZ_PROJECT_IDS).map((slug) => PATHS.quiz(slug)),
   ...Object.values(LEGAL_DOCUMENT_PATHS),
 ];

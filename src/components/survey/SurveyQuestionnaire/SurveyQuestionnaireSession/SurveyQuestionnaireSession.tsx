@@ -1,12 +1,13 @@
+import { use } from "react";
+
 import { AnimatedHeight } from "@/components/shared/AnimatedHeight/AnimatedHeight";
+import { LocalSessionContext } from "@/utils/survey/session/localSessionContext";
 import { useSurveySession } from "@/utils/survey/session/useSurveySession";
 import { SurveyQuestionnaireFrame } from "./SurveyQuestionnaireFrame/SurveyQuestionnaireFrame";
-import {
-  CONTENT_CHANGE_MS,
-  SURVEY_PHASE_CONTENT,
-} from "./SurveyQuestionnaireSession.constants";
+import { CONTENT_CHANGE_MS } from "./SurveyQuestionnaireSession.constants";
 import type { SurveyQuestionnaireSessionProps } from "./SurveyQuestionnaireSession.types";
 import { SurveyQuestionnaireTransition } from "./SurveyQuestionnaireTransition/SurveyQuestionnaireTransition";
+import { getPhaseContent } from "./utils/getPhaseContent";
 import { getPhaseKey } from "./utils/getPhaseKey";
 import { getSurveyFrame } from "./utils/getSurveyFrame";
 import { useContentChange } from "./utils/useContentChange";
@@ -34,7 +35,10 @@ export const SurveyQuestionnaireSession = ({
   const { isLocked, lock } = useScreenLock(contentKey);
   const { topRef, contentRef } = usePhaseFocus(contentKey);
   const leave = useLeave(session, onResultOpen);
-  const Content = SURVEY_PHASE_CONTENT[session.session.phase];
+  const Content = getPhaseContent(
+    session.session.phase,
+    use(LocalSessionContext) !== undefined,
+  );
 
   useUndrawnPhase(session, Content !== undefined);
 
