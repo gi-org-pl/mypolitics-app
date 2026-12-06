@@ -1,6 +1,6 @@
 import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { describe, expect, it, vi } from "vitest";
 import { AuthSessionProvider } from "@/components/shared/AuthSessionProvider/AuthSessionProvider";
@@ -48,6 +48,27 @@ describe("VerifyEmailPage", () => {
           name: "Link przestał działać",
         }),
       ).toBeInTheDocument();
+    });
+  });
+  describe("given the link of the e-mail opened while the page is open", () => {
+    it("starts the card over with the new token", async () => {
+      const router = renderPage("/account/verify");
+      expect(
+        screen.getByRole("heading", {
+          level: 1,
+          name: "Link przestał działać",
+        }),
+      ).toBeInTheDocument();
+
+      await act(() => router.navigate("/account/verify#token=t-2"));
+
+      expect(
+        await screen.findByRole("heading", {
+          level: 1,
+          name: "Potwierdź adres",
+        }),
+      ).toBeInTheDocument();
+      await vi.waitFor(() => expect(router.state.location.hash).toBe(""));
     });
   });
 });

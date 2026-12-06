@@ -48,6 +48,29 @@ describe("useHashToken", () => {
     });
   });
 
+  describe("given a link opened while the page is open", () => {
+    it("reads the new token and takes it out of the address", async () => {
+      const router = renderAt("/page");
+      expect(await screen.findByText("brak")).toBeInTheDocument();
+
+      await act(() => router.navigate("/page#token=t-2"));
+
+      expect(await screen.findByText("t-2")).toBeInTheDocument();
+      await vi.waitFor(() => expect(router.state.location.hash).toBe(""));
+    });
+
+    it("keeps the token it has when the new hash holds none", async () => {
+      const router = renderAt("/page#token=t-1");
+      expect(await screen.findByText("t-1")).toBeInTheDocument();
+      await vi.waitFor(() => expect(router.state.location.hash).toBe(""));
+
+      await act(() => router.navigate("/page#section"));
+
+      await vi.waitFor(() => expect(router.state.location.hash).toBe(""));
+      expect(screen.getByText("t-1")).toBeInTheDocument();
+    });
+  });
+
   describe("given the page is prerendered and opened with a token", () => {
     afterEach(() => {
       vi.restoreAllMocks();
