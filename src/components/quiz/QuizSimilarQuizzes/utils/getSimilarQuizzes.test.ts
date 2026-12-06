@@ -1,50 +1,44 @@
 import { describe, expect, it } from "vitest";
 
-import type { HomeQuiz } from "@/types/home";
+import type { QuizCategory } from "@/types/home";
+import { createCatalogueQuiz } from "@/utils/vitest/createCatalogueQuiz";
 
 import { getSimilarQuizzes } from "./getSimilarQuizzes";
 
-const quiz = (
-  id: string,
-  categories: HomeQuiz["categories"] = [],
-): HomeQuiz => ({
-  id,
-  name: { id },
-  categories,
-  tags: [],
-});
+const quiz = (slug: string, category: QuizCategory) =>
+  createCatalogueQuiz({ slug, category });
 
 const QUIZZES = [
-  quiz("mypolitics"),
-  quiz("wyborczy-2023", ["electoral"]),
-  quiz("eurowyborczy-2024", ["electoral"]),
-  quiz("filozoficzny", ["social"]),
-  quiz("preferencje-muzyczne", ["social"]),
-  quiz("kraje-starozytne", ["social"]),
-  quiz("orientacja-seksualna", ["social"]),
+  quiz("mypolitics", "social"),
+  quiz("wyborczy-2023", "electoral"),
+  quiz("eurowyborczy-2024", "electoral"),
+  quiz("filozoficzny", "social"),
+  quiz("preferencje-muzyczne", "social"),
+  quiz("kraje-starozytne", "social"),
 ];
 const ALL = () => true;
+const slugs = (quizzes: { slug: string }[]) => quizzes.map(({ slug }) => slug);
 
 describe("getSimilarQuizzes()", () => {
   describe("given a quiz of a category", () => {
     it("offers the others of its category first, then the rest, three at most", () => {
-      expect(
-        getSimilarQuizzes(QUIZZES, "filozoficzny", ALL).map(({ id }) => id),
-      ).toEqual([
+      expect(slugs(getSimilarQuizzes(QUIZZES, "filozoficzny", ALL))).toEqual([
+        "mypolitics",
         "preferencje-muzyczne",
         "kraje-starozytne",
-        "orientacja-seksualna",
       ]);
-      expect(
-        getSimilarQuizzes(QUIZZES, "wyborczy-2023", ALL).map(({ id }) => id),
-      ).toEqual(["eurowyborczy-2024", "mypolitics", "filozoficzny"]);
+      expect(slugs(getSimilarQuizzes(QUIZZES, "wyborczy-2023", ALL))).toEqual([
+        "eurowyborczy-2024",
+        "mypolitics",
+        "filozoficzny",
+      ]);
     });
   });
 
   describe("given the identity quiz", () => {
     it("never offers the quiz itself, whatever the letter case", () => {
       expect(
-        getSimilarQuizzes(QUIZZES, "MyPolitics", ALL).map(({ id }) => id),
+        slugs(getSimilarQuizzes(QUIZZES, "MyPolitics", ALL)),
       ).not.toContain("mypolitics");
     });
   });
@@ -58,10 +52,12 @@ describe("getSimilarQuizzes()", () => {
       ]);
 
       expect(
-        getSimilarQuizzes(QUIZZES, "filozoficzny", (id) => listed.has(id)).map(
-          ({ id }) => id,
+        slugs(
+          getSimilarQuizzes(QUIZZES, "filozoficzny", (slug) =>
+            listed.has(slug),
+          ),
         ),
-      ).toEqual(["kraje-starozytne", "mypolitics"]);
+      ).toEqual(["mypolitics", "kraje-starozytne"]);
     });
 
     it("offers nothing when no other quiz may be linked to", () => {
@@ -69,11 +65,11 @@ describe("getSimilarQuizzes()", () => {
     });
   });
 
-  describe("given a slug the home page does not list", () => {
-    it("offers the listed quizzes in the home page's order", () => {
-      expect(
-        getSimilarQuizzes(QUIZZES, "prezydencki2025", ALL).map(({ id }) => id),
-      ).toEqual(["mypolitics", "wyborczy-2023", "eurowyborczy-2024"]);
+  describe("given a slug the catalogue does not list", () => {
+    it("offers the listed quizzes in the order of the list", () => {
+      expect(slugs(getSimilarQuizzes(QUIZZES, "prezydencki2025", ALL))).toEqual(
+        ["mypolitics", "wyborczy-2023", "eurowyborczy-2024"],
+      );
     });
   });
 });

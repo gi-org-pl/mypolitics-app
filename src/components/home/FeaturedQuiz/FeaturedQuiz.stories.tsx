@@ -1,9 +1,14 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { MemoryRouter } from "react-router";
 
-import { FEATURED_QUIZ } from "@/constants/home";
+import { HOME_FEATURED_QUIZ_SLUG } from "@/constants/home";
+import { QUIZ_CATALOGUE } from "@/constants/quiz-catalogue";
 
 import { FeaturedQuiz } from "./FeaturedQuiz";
+
+const FEATURED = QUIZ_CATALOGUE.find(
+  ({ slug }) => slug === HOME_FEATURED_QUIZ_SLUG,
+);
 
 const meta = {
   title: "Home/FeaturedQuiz",
@@ -11,7 +16,7 @@ const meta = {
   parameters: {
     layout: "fullscreen",
   },
-  // The start control of a quiz with a page is a link, which needs a router.
+  // The card is a link to the quiz's page, which needs a router.
   decorators: [
     (Story) => (
       <MemoryRouter>
@@ -20,7 +25,7 @@ const meta = {
     ),
   ],
   args: {
-    quiz: FEATURED_QUIZ,
+    quiz: FEATURED ?? QUIZ_CATALOGUE[0],
   },
 } satisfies Meta<typeof FeaturedQuiz>;
 
@@ -29,16 +34,3 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
-
-export const LongDescription: Story = {
-  args: {
-    quiz: {
-      ...FEATURED_QUIZ,
-      description: {
-        id: "story.featured-quiz.long-description",
-        message:
-          "<0>Najbardziej zaawansowany test poglądów politycznych w Polsce i w całej Europie Środkowej.</0> Poznaj swoją tożsamość, najbliższą ideologię, partię, polityków i porównaj swoje wyniki ze znajomymi, rodziną oraz milionami innych osób, które wypełniły quiz!",
-      },
-    },
-  },
-};

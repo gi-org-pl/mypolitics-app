@@ -4,13 +4,11 @@ import { useLingui } from "@lingui/react/macro";
 import {
   QUIET_BUTTON_CLASS_NAME,
   TALL_BUTTON_CLASS_NAME,
+  WAITING_BUTTON_CLASS_NAME,
+  WAITING_QUIET_BUTTON_CLASS_NAME,
 } from "@/constants/button";
 
 import { AuthCard } from "../AuthCard/AuthCard";
-import {
-  CANCEL_CLASS_NAME,
-  DONE_CLASS_NAME,
-} from "./AccountSetupForm.constants";
 import type { AccountSetupFormProps } from "./AccountSetupForm.types";
 import { AccountSetupFormConsents } from "./AccountSetupFormConsents/AccountSetupFormConsents";
 import { useAccountSetupForm } from "./utils/useAccountSetupForm";
@@ -86,7 +84,7 @@ export const AccountSetupForm = ({
             variant="primary"
             htmlType="submit"
             isLoading={isWaiting}
-            className={`${TALL_BUTTON_CLASS_NAME} ${DONE_CLASS_NAME}`}
+            className={`${TALL_BUTTON_CLASS_NAME} ${WAITING_BUTTON_CLASS_NAME}`}
           >
             {t`Gotowe`}
           </Button>
@@ -94,7 +92,7 @@ export const AccountSetupForm = ({
             type="ghost"
             variant="primary"
             disabled={isWaiting}
-            className={`${QUIET_BUTTON_CLASS_NAME} ${CANCEL_CLASS_NAME}`}
+            className={`${QUIET_BUTTON_CLASS_NAME} ${WAITING_QUIET_BUTTON_CLASS_NAME}`}
             onClick={onCancel}
           >
             {t`Anuluj`}
