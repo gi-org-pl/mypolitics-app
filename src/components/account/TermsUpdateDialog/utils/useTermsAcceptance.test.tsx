@@ -2,6 +2,7 @@ import { act, renderHook } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import type { AuthSessionValue } from "@/types/auth";
+import { createAuthAccount } from "@/utils/vitest/auth/createAuthAccount";
 import { createFakeAuthClient } from "@/utils/vitest/auth/createFakeAuthClient";
 import { createSessionValue } from "@/utils/vitest/auth/createSessionValue";
 import { SessionWrapper } from "@/utils/vitest/auth/SessionWrapper";
@@ -31,6 +32,26 @@ describe("useTermsAcceptance", () => {
       expect(value.client.acceptTerms).toHaveBeenCalledWith("2026-10-01");
       expect(value.refresh).toHaveBeenCalledOnce();
       expect(result.current.error).toBeUndefined();
+      expect(result.current.isBusy).toBe(false);
+    });
+  });
+
+  describe("given the session read again still says the terms are outdated", () => {
+    it("says it did not work instead of staying as it was", async () => {
+      const { result, value } = renderAcceptance({
+        session: {
+          status: "signed-in",
+          account: createAuthAccount({ termsUpToDate: false }),
+        },
+        client: createFakeAuthClient({
+          acceptTerms: vi.fn().mockResolvedValue({ kind: "done" }),
+        }),
+      });
+
+      await act(() => result.current.accept());
+
+      expect(value.refresh).toHaveBeenCalledOnce();
+      expect(result.current.error).toBe("failed");
       expect(result.current.isBusy).toBe(false);
     });
   });

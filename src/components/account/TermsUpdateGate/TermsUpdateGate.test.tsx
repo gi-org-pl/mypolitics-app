@@ -1,6 +1,6 @@
 import { screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 
 import type { AuthSession } from "@/types/auth";
 import { createAuthAccount } from "@/utils/vitest/auth/createAuthAccount";
@@ -21,6 +21,13 @@ const renderGate = (session: AuthSession, path: string) =>
     </MemoryRouter>,
     createSessionValue({ session }),
   );
+
+// The dialog is downloaded on demand; in a busy test run its first import
+// can take longer than a query waits, so it is imported once up front, as a
+// browser that has it in its cache would.
+beforeAll(async () => {
+  await import("@/components/account/TermsUpdateDialog/TermsUpdateDialog");
+});
 
 describe("TermsUpdateGate", () => {
   describe("given an account with terms that changed, on the editor", () => {
