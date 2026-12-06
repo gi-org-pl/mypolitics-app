@@ -39,4 +39,17 @@ describe("<QuizCard />", () => {
       ).not.toBeInTheDocument();
     });
   });
+
+  describe("given the featured layout", () => {
+    it("is the featured card, with its picture", () => {
+      renderCard("featured");
+
+      expect(
+        screen.getByTestId("quiz-card-featured-track"),
+      ).toBeInTheDocument();
+      expect(
+        screen.queryByTestId("quiz-orientation-row"),
+      ).not.toBeInTheDocument();
+    });
+  });
 });

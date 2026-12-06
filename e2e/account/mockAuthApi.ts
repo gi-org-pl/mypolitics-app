@@ -49,10 +49,13 @@ const answer = (route: Route, status: number, body?: unknown) =>
 
 export const mockAuthApi = async (
   page: Page,
-  { signedIn = false }: { signedIn?: boolean } = {},
+  {
+    signedIn = false,
+    termsUpToDate = true,
+  }: { signedIn?: boolean; termsUpToDate?: boolean } = {},
 ): Promise<AuthApiMock> => {
   let session = signedIn;
-  let account = { ...MOCK_ACCOUNT };
+  let account = { ...MOCK_ACCOUNT, termsUpToDate };
   const googleStarts: string[] = [];
   const changes: unknown[] = [];
   const unauthorized = (route: Route) =>
@@ -81,6 +84,17 @@ export const mockAuthApi = async (
     session = false;
 
     return answer(route, 204);
+  });
+
+  // Accepting the current terms makes them the account's.
+  await page.route("**/v1/account/me/terms", (route) => {
+    const method = route.request().method();
+
+    if (method === "OPTIONS") return answer(route, 204);
+    if (method !== "PUT" || !session) return answer(route, 401);
+    account = { ...account, termsUpToDate: true };
+
+    return answer(route, 200, account);
   });
 
   await page.route("**/v1/session", (route) => {

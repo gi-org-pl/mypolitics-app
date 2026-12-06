@@ -10,8 +10,8 @@ const QUIZ_TITLE = "Test poglądów politycznych | myPolitics";
 const HOME_TITLE = "myPolitics - quizy polityczne i test poglądów";
 // A quiz of the home page's list: the identity quiz is the hero, which
 // starts its questionnaire instead of opening its page.
-const LIST_QUIZ = "Quiz Prezydencki 2025";
-const LIST_QUIZ_PATH = "/quizzes/prezydencki2025";
+const FEATURED_QUIZ = "Quiz Prezydencki 2025";
+const FEATURED_QUIZ_PATH = "/quizzes/prezydencki2025";
 const HERO_START_PATH = "/surveys/mypolitics";
 
 // The messages React writes to the console when the HTML of the server and
@@ -88,15 +88,15 @@ test.describe("Feature: Pages served as HTML to crawlers", () => {
       expect(errors.filter((error) => HYDRATION_ERROR.test(error))).toEqual([]);
     });
 
-    await test.step("When they open a quiz of the list on the home page", async () => {
+    await test.step("When they open a featured quiz on the home page", async () => {
       await page
         .getByRole("main")
-        .getByRole("link", { name: LIST_QUIZ, exact: true })
+        .getByRole("link", { name: FEATURED_QUIZ, exact: true })
         .click();
     });
 
     await test.step("Then the quiz opens inside the app", async () => {
-      await expect(page).toHaveURL(LIST_QUIZ_PATH);
+      await expect(page).toHaveURL(FEATURED_QUIZ_PATH);
     });
   });
 

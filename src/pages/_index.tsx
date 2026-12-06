@@ -1,11 +1,13 @@
 import type { MetaArgs } from "react-router";
 
 import { FeaturesList } from "@/components/home/FeaturesList/FeaturesList";
+import { HomeFeatured } from "@/components/home/HomeFeatured/HomeFeatured";
 import { HomeHero } from "@/components/home/HomeHero/HomeHero";
 import { PartnersList } from "@/components/home/PartnersList/PartnersList";
 import { QuizSection } from "@/components/home/QuizSection/QuizSection";
 import {
   HOME_FEATURED_QUIZ_SLUG,
+  HOME_HIGHLIGHTED_QUIZ_SLUGS,
   HOME_PARTNER_SECTIONS,
 } from "@/constants/home";
 import { HOME_HEAD } from "@/constants/page-heads";
@@ -17,6 +19,7 @@ import { doNothing } from "@/utils/function/doNothing";
 import { useHomeContent } from "@/utils/home/useHomeContent";
 import { sortQuizzes } from "@/utils/quiz-catalogue/sortQuizzes";
 import { splitFeaturedQuiz } from "@/utils/quiz-catalogue/splitFeaturedQuiz";
+import { splitHighlightedQuizzes } from "@/utils/quiz-catalogue/splitHighlightedQuizzes";
 import { toOrganizationJsonLd } from "@/utils/structured-data/toOrganizationJsonLd";
 import { toWebSiteJsonLd } from "@/utils/structured-data/toWebSiteJsonLd";
 
@@ -34,11 +37,16 @@ export const meta = ({ matches }: MetaArgs) =>
     matches,
   );
 
-// The identity quiz is the hero; the list holds the other quizzes of the
-// catalogue, the most popular first.
-const { featured, others } = splitFeaturedQuiz(
+// The identity quiz is the hero and two more are featured under it; the list
+// holds the other quizzes of the catalogue, the most popular first, so that
+// each quiz is on the page once.
+const { featured, others: notInHero } = splitFeaturedQuiz(
   sortQuizzes(QUIZ_CATALOGUE, "popular"),
   HOME_FEATURED_QUIZ_SLUG,
+);
+const { highlighted, others } = splitHighlightedQuizzes(
+  notInHero,
+  HOME_HIGHLIGHTED_QUIZ_SLUGS,
 );
 
 // The spacing around and between the sections belongs to the page: the shell
@@ -54,6 +62,8 @@ export default function HomePage() {
   return (
     <div className="mx-auto box-content flex max-w-300 flex-col gap-4 px-4 pt-4 pb-8 md:gap-8 md:pt-8 md:pb-24">
       {featured && <HomeHero quiz={featured} />}
+
+      <HomeFeatured quizzes={highlighted} />
 
       <FeaturesList features={features} />
 

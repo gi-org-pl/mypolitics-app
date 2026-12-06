@@ -10,15 +10,18 @@ import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 
 import type { PoolGroupProps } from "./PoolGroup.types";
 import { PoolPill } from "./PoolPill/PoolPill";
+import { PoolPillButton } from "./PoolPillButton/PoolPillButton";
 
 // One kind in the pool: its icon, name and count, which collapse and open
-// it, then its orientations as pills to drag - or, on a phone, to read. The
+// it, then its orientations as pills to drag - or, on a phone, to press,
+// which opens the orientation; without a form to open, to read. The
 // group grows and shrinks to its pills, which fade in when it opens.
 export const PoolGroup = ({
   group,
   isCollapsed,
   isDraggable = true,
   draggedId,
+  onOpen,
   onToggle,
 }: PoolGroupProps) => {
   const listId = useId();
@@ -60,6 +63,12 @@ export const PoolGroup = ({
                   <PoolPill
                     orientation={orientation}
                     isTrace={orientation.id === draggedId}
+                    onOpen={onOpen && (() => onOpen(orientation.id))}
+                  />
+                ) : onOpen ? (
+                  <PoolPillButton
+                    orientation={orientation}
+                    onOpen={() => onOpen(orientation.id)}
                   />
                 ) : (
                   <OrientationPill
