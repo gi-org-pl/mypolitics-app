@@ -27,7 +27,11 @@ export interface AuthApiMock {
   isSignedIn: () => boolean;
   googleStarts: string[]; // the addresses a Google sign-in was started at
   registrations: unknown[]; // the bodies of the registrations sent
+  resetRequests: string[]; // the addresses a new password was asked for
 }
+
+// The token of an e-mail link that works; any other is expired.
+export const MOCK_LINK_TOKEN = "valid-token";
 
 // A credentialed request is answered only with its own origin named, never
 // with "*".
@@ -53,6 +57,7 @@ export const mockAuthApi = async (
   let session = signedIn;
   const googleStarts: string[] = [];
   const registrations: unknown[] = [];
+  const resetRequests: string[] = [];
 
   await page.route("**/v1/account/me", (route) => {
     if (route.request().method() === "OPTIONS") return answer(route, 204);
@@ -100,6 +105,42 @@ export const mockAuthApi = async (
     return answer(route, 202);
   });
 
+  // The e-mail links: a request for a link is accepted for any address, and
+  // a token works when it is MOCK_LINK_TOKEN.
+  const linkRoute =
+    (accept: (body: Record<string, unknown>) => number) => (route: Route) => {
+      const method = route.request().method();
+
+      if (method === "OPTIONS") return answer(route, 204);
+      if (method !== "POST") return answer(route, 404);
+
+      const status = accept(route.request().postDataJSON() ?? {});
+
+      return status === 400
+        ? answer(route, 400, {
+            statusCode: 400,
+            error: "Bad Request",
+            message: "Token is invalid or has expired.",
+          })
+        : answer(route, status);
+    };
+  const byToken = (body: Record<string, unknown>) =>
+    body.token === MOCK_LINK_TOKEN ? 204 : 400;
+
+  await page.route("**/v1/account/verification", linkRoute(byToken));
+  await page.route(
+    "**/v1/account/verification/resend",
+    linkRoute(() => 202),
+  );
+  await page.route(
+    "**/v1/password-reset",
+    linkRoute((body) => {
+      resetRequests.push(String(body.email));
+      return 202;
+    }),
+  );
+  await page.route("**/v1/password-reset/confirm", linkRoute(byToken));
+
   // The API's page that leads to Google and back: here it signs in at once
   // and sends the browser to the site's home, as the API's callback does.
   // WebKit cannot be answered with a redirect status by a route, so the page
@@ -118,5 +159,10 @@ export const mockAuthApi = async (
     });
   });
 
-  return { isSignedIn: () => session, googleStarts, registrations };
+  return {
+    isSignedIn: () => session,
+    googleStarts,
+    registrations,
+    resetRequests,
+  };
 };

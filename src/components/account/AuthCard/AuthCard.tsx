@@ -64,9 +64,14 @@ export const AuthCard = ({
               </Button>
             )}
           </div>
-          <p id={descriptionId} className="text-base leading-6 wrap-break-word">
-            {description}
-          </p>
+          {description && (
+            <p
+              id={descriptionId}
+              className="text-base leading-6 wrap-break-word"
+            >
+              {description}
+            </p>
+          )}
         </div>
         {children}
       </div>

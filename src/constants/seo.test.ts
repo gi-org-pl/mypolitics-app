@@ -79,7 +79,7 @@ describe("PRERENDER_PATHS", () => {
 
   it("prerenders nothing else", () => {
     expect(PRERENDER_PATHS).toHaveLength(
-      INDEXABLE_PATHS.length + 2 + SHARE_IMAGE_PATHS.length + LLMS_PATHS.length,
+      INDEXABLE_PATHS.length + 4 + SHARE_IMAGE_PATHS.length + LLMS_PATHS.length,
     );
   });
 });
@@ -113,6 +113,8 @@ describe("AI_CRAWLER_DISALLOWED_PATHS", () => {
       "/sign-in",
       "/login",
       "/sign-up",
+      "/password-reset",
+      "/account/verify",
     ]);
   });
 

@@ -64,4 +64,12 @@ describe("AuthEmailSentCard", () => {
       );
     });
   });
+
+  describe("given something to stand under the buttons", () => {
+    it("draws it", () => {
+      renderCard({ children: <p>Google</p> });
+
+      expect(screen.getByText("Google")).toBeInTheDocument();
+    });
+  });
 });

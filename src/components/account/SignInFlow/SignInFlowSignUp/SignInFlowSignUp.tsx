@@ -3,9 +3,9 @@ import { AuthEmailSentCard } from "@/components/account/AuthEmailSentCard/AuthEm
 import { SignUpPanel } from "@/components/account/SignUpPanel/SignUpPanel";
 import { TURNSTILE_SITE_KEY } from "@/constants/auth";
 import { PATHS } from "@/constants/paths";
+import { useResendNotice } from "@/utils/account/useResendNotice";
 import type { SignInFlowSignUpProps } from "./SignInFlowSignUp.types";
 import { useRegistration } from "./utils/useRegistration";
-import { useResendNotice } from "./utils/useResendNotice";
 
 // The registration of the flow: the card with Google and the form, then
 // "Sprawdź e-mail" once the API accepted it. Google is the flow's, as on the
