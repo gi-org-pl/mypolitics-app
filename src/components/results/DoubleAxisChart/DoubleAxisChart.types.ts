@@ -6,6 +6,7 @@ export interface DoubleAxisChartProps {
   end: ResultEntry;
   marker?: number | false;
   comparison?: AxisEntry;
+  comparisons?: AxisEntry[]; // every other of a group, drawn as markers only
   onStatsClick?: () => void;
   onInfoClick?: () => void;
 }

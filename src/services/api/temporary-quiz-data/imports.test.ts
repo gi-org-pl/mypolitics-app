@@ -68,9 +68,10 @@ describe("the imports of the temporary quiz data", () => {
     ).toEqual([]);
   });
 
-  it("are the API client's and the reader of the app's own lists", () => {
+  it("are the API client's, the landing pages' reader and the reader of the app's own lists", () => {
     expect(importers.map(({ path }) => path).sort()).toEqual([
       "services/api/client/apiClient.ts",
+      "services/api/client/getTemporaryQuizSurvey.ts",
       "services/api/utils/result-module/getOwnResultModules.ts",
     ]);
   });

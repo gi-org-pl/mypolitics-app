@@ -25,10 +25,12 @@ export const ResultsHeader = ({
   linkLabel,
   lowMatch,
   lowMatchLabel,
+  headingLevel = 1,
   activeTab,
   onTabChange,
 }: ResultsHeaderProps) => {
   const { t } = useLingui();
+  const Heading = `h${headingLevel}` as const;
 
   const result = getHeaderResult(orientation, confidence, lowMatch);
   const name = result ? result.name : t`Brak dopasowania`;
@@ -54,7 +56,7 @@ export const ResultsHeader = ({
               <ResultsHeaderNoMatchMark />
             )}
             <div className="min-w-0">
-              <h1
+              <Heading
                 className={`line-clamp-2 leading-[1.5] font-bold wrap-break-word text-gi-primary ${NAME_SIZE_CLASS_NAME} ${hasExtras ? NAME_SIZE_BESIDE_EXTRAS_CLASS_NAME : ""}`}
                 style={
                   {
@@ -63,7 +65,7 @@ export const ResultsHeader = ({
                 }
               >
                 {name}
-              </h1>
+              </Heading>
               {result && (
                 <ResultsHeaderConfidence
                   confidence={result.confidence}
@@ -89,7 +91,9 @@ export const ResultsHeader = ({
         </div>
         {noticeText !== "" && <ResultsHeaderLowMatchNotice text={noticeText} />}
       </div>
-      <ResultsHeaderTabs activeTab={activeTab} onTabChange={onTabChange} />
+      {activeTab && onTabChange && (
+        <ResultsHeaderTabs activeTab={activeTab} onTabChange={onTabChange} />
+      )}
     </div>
   );
 };

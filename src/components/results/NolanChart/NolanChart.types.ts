@@ -41,6 +41,7 @@ export interface NolanComparison {
   orientation: Orientation;
   horizontal: NolanAxisValues;
   vertical: NolanAxisValues;
+  region?: CompassMapPoint[]; // the uncertainty region of the other's position; absent = their halo
 }
 
 export interface NolanAxisLevel {
@@ -64,6 +65,7 @@ export interface NolanChartProps {
   quadrants: NolanQuadrants;
   centreName?: string;
   comparison?: NolanComparison;
+  comparisons?: NolanComparison[]; // every other of a group, each a mark on the map
   contributions?: ResolvedNolanContributions; // how the answers built the position; given, the header offers the dialog that shows it
   region?: CompassMapPoint[] | null; // the uncertainty region of the taker's position (getCompassRegion); absent or null = the standard halo
   onStatsClick?: () => void;

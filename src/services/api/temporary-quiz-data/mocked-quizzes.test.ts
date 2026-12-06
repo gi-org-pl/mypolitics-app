@@ -92,7 +92,11 @@ describe("TEMPORARY_MOCKED_QUIZZES", () => {
 
       expect(readProject(project.data, projectId)).toEqual({
         status: SurveyLoadStatus.Ready,
-        project: { id: projectId, latestSurveyId: surveyId },
+        project: {
+          id: projectId,
+          latestSurveyId: surveyId,
+          totalSolvedSurveys: 0,
+        },
       });
       expect(surveyResponseSchema.safeParse(survey.data).success).toBe(true);
       expect(sections.data.length).toBeGreaterThan(0);

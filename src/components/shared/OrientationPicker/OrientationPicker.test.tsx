@@ -60,6 +60,16 @@ describe("<OrientationPicker />", () => {
     });
   });
 
+  describe("given ticked rows next to each other", () => {
+    it("keeps a 4 px gap between the rows of a group", () => {
+      setup({ selectedIds: ["a", "b"] });
+
+      expect(
+        screen.getByRole("group", { name: "Organizacje" }).className,
+      ).toContain("gap-1");
+    });
+  });
+
   describe("when orientations are ticked and Gotowe pressed", () => {
     it("hands on the ticked ones, counted on the button", () => {
       const { onDone } = setup({ selectedIds: ["a"] });
@@ -146,6 +156,33 @@ describe("<OrientationPicker />", () => {
       expect(screen.getByTestId("orientation-picker").className).toContain(
         "starting:translate-y-full",
       );
+    });
+  });
+
+  describe("in single mode with a way to clear the pick", () => {
+    it("offers Usuń orientację once one is picked, and clears it", () => {
+      const onClear = vi.fn();
+
+      setup({ mode: "single", selectedIds: ["c"], onClear, variant: "sheet" });
+      fireEvent.click(screen.getByRole("button", { name: "Usuń orientację" }));
+
+      expect(onClear).toHaveBeenCalledTimes(1);
+    });
+
+    it("keeps the button to its content in a popover", () => {
+      setup({ mode: "single", selectedIds: ["c"], onClear: vi.fn() });
+
+      expect(
+        screen.getByRole("button", { name: "Usuń orientację" }).className,
+      ).not.toContain("w-full");
+    });
+
+    it("offers nothing to clear while nothing is picked", () => {
+      setup({ mode: "single", onClear: vi.fn() });
+
+      expect(
+        screen.queryByRole("button", { name: "Usuń orientację" }),
+      ).toBeNull();
     });
   });
 });

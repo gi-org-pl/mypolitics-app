@@ -312,27 +312,54 @@ describe("<CompassMap />", () => {
   });
 
   describe("given the other side of a comparison", () => {
-    it("renders its image on the hatched disc", () => {
+    it("draws its hatched halo at its true point, and its mark - a friend as the person glyph", () => {
       renderMap({ otherOrientation: friend, otherPosition: EXTREME });
 
       const disc = screen.getByTestId("nolan-chart-comparison");
 
       expect(disc.style.getPropertyValue("--nolan-x")).toBe("100%");
       expect(disc.style.getPropertyValue("--nolan-y")).toBe("0%");
+      expect(disc).toBeEmptyDOMElement();
+      expect(
+        screen.getByTestId("nolan-chart-comparison-marker"),
+      ).toContainElement(screen.getByTestId("nolan-chart-comparison-image"));
       expect(
         screen.getByTestId("nolan-chart-comparison-image").querySelector("img"),
-      ).toHaveAttribute("src", friend.imageUrl);
+      ).toBeNull();
     });
 
-    it("draws it on top of everything", () => {
+    it("draws every halo below the taker's dot, and the mark above it", () => {
       renderMap({ otherOrientation: friend, otherPosition: EXTREME });
 
       expect(
         isBefore(
-          screen.getByTestId("nolan-chart-dot"),
           screen.getByTestId("nolan-chart-comparison"),
+          screen.getByTestId("nolan-chart-dot"),
         ),
       ).toBe(true);
+      expect(
+        isBefore(
+          screen.getByTestId("nolan-chart-dot"),
+          screen.getByTestId("nolan-chart-comparison-marker"),
+        ),
+      ).toBe(true);
+    });
+
+    it("moves the dot and the mark apart when the two stand together, and keeps the halos on the point", () => {
+      renderMap({ otherOrientation: friend, otherPosition: MODERATE });
+
+      const dot = screen.getByTestId("nolan-chart-dot");
+      const mark = screen.getByTestId("nolan-chart-comparison-marker");
+      const halo = screen.getByTestId("nolan-chart-halo");
+
+      expect(dot.style.getPropertyValue("--nolan-x")).not.toBe(
+        mark.style.getPropertyValue("--nolan-x"),
+      );
+      expect(halo.style.getPropertyValue("--nolan-x")).toBe(
+        screen
+          .getByTestId("nolan-chart-comparison")
+          .style.getPropertyValue("--nolan-x"),
+      );
     });
 
     it("still fills only the quadrant of the position", () => {
@@ -353,6 +380,89 @@ describe("<CompassMap />", () => {
       });
 
       expect(getFilled()).toEqual([]);
+    });
+  });
+
+  describe("given a group", () => {
+    const toOther = (id: string, x: number) => ({
+      orientation: createOrientation(id, id, { type: "person" }),
+      position: { x, y: 0 },
+    });
+
+    it("draws a halo and a mark for each, and nothing of a single other side", () => {
+      renderMap({
+        otherOrientation: friend,
+        otherPosition: EXTREME,
+        others: [toOther("a", -0.5), toOther("b", 0), toOther("c", 0.5)],
+      });
+
+      expect(screen.getAllByTestId("nolan-chart-comparison")).toHaveLength(3);
+      expect(
+        screen.getAllByTestId("nolan-chart-comparison-marker"),
+      ).toHaveLength(3);
+    });
+  });
+
+  describe("given a group whose people have regions", () => {
+    const toRegion = (x: number) => [
+      { x: x - 0.2, y: 0.2 },
+      { x: x + 0.2, y: 0.2 },
+      { x: x + 0.2, y: -0.2 },
+      { x: x - 0.2, y: -0.2 },
+    ];
+    const OTHERS = [
+      {
+        orientation: createOrientation("a", "a", {
+          type: "person",
+          color: "#00d492",
+        }),
+        position: { x: -0.5, y: 0 },
+        region: toRegion(-0.5),
+      },
+      {
+        orientation: createOrientation("b", "b", {
+          type: "person",
+          color: "#ff8904",
+        }),
+        position: { x: 0.5, y: 0 },
+      },
+    ];
+
+    it("draws each region in the person's colour in place of their halo", () => {
+      renderMap({ others: OTHERS });
+
+      const [region] = screen.getAllByTestId("nolan-chart-comparison-region");
+
+      expect(
+        screen.getAllByTestId("nolan-chart-comparison-region"),
+      ).toHaveLength(1);
+      expect(region).toHaveAttribute("fill", "#00d492");
+      expect(screen.getAllByTestId("nolan-chart-comparison")).toHaveLength(1);
+      expect(
+        screen.getAllByTestId("nolan-chart-comparison-marker"),
+      ).toHaveLength(2);
+    });
+
+    it("outlines the taker's region beside theirs, and draws theirs below it", () => {
+      renderMap({ others: OTHERS, region: toRegion(0) });
+
+      const takerRegion = screen.getByTestId("nolan-chart-region");
+
+      expect(takerRegion).toHaveAttribute("stroke-width", "1.5");
+      expect(
+        isBefore(
+          screen.getByTestId("nolan-chart-comparison-region"),
+          takerRegion,
+        ),
+      ).toBe(true);
+    });
+
+    it("draws the taker's region alone without an outline", () => {
+      renderMap({ region: toRegion(0) });
+
+      expect(screen.getByTestId("nolan-chart-region")).not.toHaveAttribute(
+        "stroke-width",
+      );
     });
   });
 

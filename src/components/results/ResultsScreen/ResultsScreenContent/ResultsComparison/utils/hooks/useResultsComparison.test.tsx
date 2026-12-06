@@ -14,8 +14,11 @@ import {
   friendComparison,
   moduleFriendResult,
   moduleOrientations,
+  moduleSecondFriendResult,
   moduleTaker,
   orientationComparison,
+  partialOrientation,
+  SECOND_FRIEND_ID,
   TAKER_ID,
 } from "../../ResultsComparison.fixtures";
 import {
@@ -57,6 +60,7 @@ const deferRead = () => {
 
 describe("useResultsComparison()", () => {
   beforeEach(() => {
+    localStorage.clear();
     getResultMock.mockReset();
     getResultMock.mockResolvedValue(READY);
   });
@@ -123,7 +127,7 @@ describe("useResultsComparison()", () => {
 
       act(() => result.current.chooseMode(ComparisonMode.Orientation));
       act(() => result.current.enterFriendId(OTHER_ID));
-      act(() => result.current.pickOrientation(moduleOrientations[0].id));
+      act(() => result.current.pickOrientation(partialOrientation.id));
       act(() => result.current.end());
 
       expect(result.current.state).toBe(fetching);
@@ -247,7 +251,7 @@ describe("useResultsComparison()", () => {
       const { result } = renderComparison();
 
       act(() => result.current.chooseMode(ComparisonMode.Orientation));
-      act(() => result.current.pickOrientation(moduleOrientations[0].id));
+      act(() => result.current.pickOrientation(partialOrientation.id));
 
       expect(result.current.state).toEqual(orientationComparison);
       expect(getResultMock).not.toHaveBeenCalled();
@@ -303,7 +307,7 @@ describe("useResultsComparison()", () => {
         expect(result.current.state).toEqual(friendComparison),
       );
 
-      act(() => result.current.pickOrientation(moduleOrientations[0].id));
+      act(() => result.current.pickOrientation(partialOrientation.id));
       act(() => result.current.enterFriendId(OTHER_ID));
 
       expect(result.current.state).toEqual(friendComparison);
@@ -334,7 +338,7 @@ describe("useResultsComparison()", () => {
       const { result } = renderComparison();
 
       act(() => result.current.chooseMode(ComparisonMode.Orientation));
-      act(() => result.current.pickOrientation(moduleOrientations[0].id));
+      act(() => result.current.pickOrientation(partialOrientation.id));
       act(() => result.current.chooseView(ComparisonView.Results));
 
       expect(result.current.state).toMatchObject({
@@ -349,7 +353,7 @@ describe("useResultsComparison()", () => {
       const { result } = renderComparison();
 
       act(() => result.current.chooseMode(ComparisonMode.Orientation));
-      act(() => result.current.pickOrientation(moduleOrientations[0].id));
+      act(() => result.current.pickOrientation(partialOrientation.id));
       act(() => result.current.end());
 
       expect(result.current.state).toEqual({
@@ -405,8 +409,8 @@ describe("useResultsComparison()", () => {
     });
   });
 
-  describe("nothing about the other side", () => {
-    it("is put in the storage of the browser or in the address", async () => {
+  describe("the other side", () => {
+    it("is kept in this browser by its identifier only, and never put in the address", async () => {
       const address = window.location.href;
       const { result } = renderComparison();
 
@@ -415,9 +419,104 @@ describe("useResultsComparison()", () => {
         expect(result.current.state).toEqual(friendComparison),
       );
 
-      expect(window.localStorage).toHaveLength(0);
+      expect(window.localStorage).toHaveLength(1);
+      expect(
+        window.localStorage.getItem(`mypolitics:comparison:${TAKER_ID}`),
+      ).not.toContain("answers");
       expect(window.sessionStorage).toHaveLength(0);
       expect(window.location.href).toBe(address);
+    });
+  });
+
+  describe("with friends kept in this browser", () => {
+    const STORAGE_KEY = `mypolitics:comparison:${TAKER_ID}`;
+    const readKept = () =>
+      JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "null");
+
+    beforeEach(() => {
+      getResultMock.mockImplementation(async (id) => ({
+        status: ResultLoadStatus.Ready,
+        result:
+          id === SECOND_FRIEND_ID
+            ? moduleSecondFriendResult
+            : moduleFriendResult,
+      }));
+    });
+
+    const startWithFriend = async () => {
+      const rendered = renderComparison();
+
+      act(() => rendered.result.current.enterFriendId(FRIEND_ID));
+      await waitFor(() =>
+        expect(rendered.result.current.state.status).toBe(
+          ComparisonStatus.Comparing,
+        ),
+      );
+
+      return rendered;
+    };
+
+    it("keeps the friend of a comparison that starts, and never their result", async () => {
+      await startWithFriend();
+
+      expect(readKept()).toEqual({
+        mode: ComparisonMode.Friend,
+        people: [{ resultId: FRIEND_ID, slot: 0 }],
+        isLettered: false,
+      });
+    });
+
+    it("adds one more friend through the entry, by the letters and the place for one more", async () => {
+      const { result } = await startWithFriend();
+
+      expect(result.current.canAddFriend).toBe(true);
+
+      act(() => result.current.openFriendEntry());
+      act(() => result.current.enterAnotherFriendId(SECOND_FRIEND_ID));
+
+      await waitFor(() =>
+        expect(result.current.people.map(({ name }) => name)).toEqual([
+          "Znajomy A",
+          "Znajomy B",
+        ]),
+      );
+      expect(readKept().people).toHaveLength(2);
+    });
+
+    it("keeps a name given to a friend, and gives the default back for an empty one", async () => {
+      const { result } = await startWithFriend();
+
+      act(() => result.current.renameFriend(FRIEND_ID, "Ola"));
+
+      expect(result.current.people[0].name).toBe("Ola");
+      expect(readKept().people[0].name).toBe("Ola");
+
+      act(() => result.current.renameFriend(FRIEND_ID, ""));
+
+      expect(result.current.people[0].name).toBe("Znajomy");
+    });
+
+    it("reads the friends again when the tab opens, with their names", async () => {
+      const first = await startWithFriend();
+
+      act(() => first.result.current.renameFriend(FRIEND_ID, "Ola"));
+      first.unmount();
+
+      const { result } = renderComparison();
+
+      expect(result.current.state.status).toBe(ComparisonStatus.Restoring);
+
+      await waitFor(() =>
+        expect(result.current.people.map(({ name }) => name)).toEqual(["Ola"]),
+      );
+    });
+
+    it("forgets the friends when the comparison ends", async () => {
+      const { result } = await startWithFriend();
+
+      act(() => result.current.end());
+
+      expect(localStorage.getItem(STORAGE_KEY)).toBeNull();
     });
   });
 });

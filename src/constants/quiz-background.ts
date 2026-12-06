@@ -1,0 +1,110 @@
+import type {
+  QuizBackgroundMode,
+  QuizBackgroundStyle,
+} from "@/types/quiz-background";
+
+// The procedural background of the landing bands (#456). Every colour here is
+// a colour of the palette written as hex, because the generator computes
+// contrast with it: the dark base is `mp-dark-teal`, the dark text is
+// `gi-primary`, the fallback family is the `mp-*` colour family of the
+// quizzes (src/index.css). The light base is the tonal band of the landing
+// design (Figma 7263:2), a step lighter than `gi-ash`.
+
+export const QUIZ_BACKGROUND_STYLES: readonly QuizBackgroundStyle[] = [
+  "converge",
+  "branches",
+  "condense",
+  "ripples",
+  "constellation",
+  "waves",
+  "checkgrid",
+  "spiral",
+  "cells",
+  "orbits",
+  "mosaic",
+  "trails",
+  "overlaps",
+  "halftone",
+  "stones",
+  "ribbons",
+  "answers",
+  "meeting",
+  "dotpile",
+  "flowfield",
+];
+
+// A quiz without orientation colours gets the brand's family, rotated by its
+// hash so that two such quizzes still differ.
+export const QUIZ_BACKGROUND_FALLBACK_PALETTE: readonly string[] = [
+  "#E54C3C",
+  "#4EB96F",
+  "#4E8EAC",
+  "#F89D37",
+  "#945BA4",
+  "#27B899",
+];
+
+// Colours of orientations that are never used: white, black and the paper
+// white of the legacy quizzes.
+export const QUIZ_BACKGROUND_EXCLUDED_COLORS: readonly string[] = [
+  "#FFFFFF",
+  "#000000",
+  "#FFFEFC",
+];
+
+export const QUIZ_BACKGROUND_DARK_BASE = "#003642";
+export const QUIZ_BACKGROUND_LIGHT_BASE = "#F3F6F7";
+
+// The colour of the text that stands on a band, and of its tonal shapes.
+export const QUIZ_BACKGROUND_TEXT_COLORS: Record<QuizBackgroundMode, string> = {
+  dark: "#FFFFFF",
+  light: "#004554",
+};
+
+// The dark base is tinted by the quiz's first colour (the owner's decision of
+// 2026-12-05): this share at most, lowered in steps until white text keeps
+// the minimum contrast on it.
+export const QUIZ_BACKGROUND_TINT_SHARE = 0.28;
+export const QUIZ_BACKGROUND_TINT_STEP = 0.04;
+
+// The text keeps WCAG AA on the base and on every shape; shapes are checked
+// against a reserve above it.
+export const QUIZ_BACKGROUND_MIN_TEXT_CONTRAST = 4.5;
+export const QUIZ_BACKGROUND_TEXT_CONTRAST_RESERVE = 4.7;
+
+// How far a shape may stand out from the base, as a luminance ratio: in the
+// text zone and elsewhere.
+export const QUIZ_BACKGROUND_LIMITS: Record<
+  QuizBackgroundMode,
+  { zone: number; far: number }
+> = {
+  dark: { zone: 1.12, far: 1.6 },
+  light: { zone: 1.05, far: 1.12 },
+};
+
+// Every strength is scaled by this first, so the whole picture stays tonal.
+export const QUIZ_BACKGROUND_GAIN = 0.6;
+// Near the text the share of a colour is also capped outright: a colour as
+// bright as the base but saturated passes the luminance rule and still
+// competes with the text.
+export const QUIZ_BACKGROUND_NEAR_SHARE = 0.14;
+// The limit eases from the text zone outwards over this many units.
+export const QUIZ_BACKGROUND_FADE_UNITS = 7;
+// A tonal shape takes this part of its strength, and never more than the cap.
+export const QUIZ_BACKGROUND_TONE_FACTOR = 0.35;
+export const QUIZ_BACKGROUND_TONE_CAP = 0.16;
+// The strengths of the faint tonal shapes.
+export const QUIZ_BACKGROUND_QUIET_STRENGTH = 0.2;
+export const QUIZ_BACKGROUND_MUTED_STRENGTH = 0.32;
+// At most this many colours of the palette in one picture.
+export const QUIZ_BACKGROUND_ACCENT_COUNT = 3;
+// The unit: this share of the shorter side, or of the longer side when that
+// is more, so shapes stay big on a phone and on a wide desktop.
+export const QUIZ_BACKGROUND_UNIT_SHORT_SHARE = 0.11;
+export const QUIZ_BACKGROUND_UNIT_LONG_SHARE = 0.03;
+// The margin around the text of a band that counts as the text zone.
+export const QUIZ_BACKGROUND_SAFE_MARGIN = 16;
+// The frame drawn before the band is measured (and in the prerender).
+export const QUIZ_BACKGROUND_DEFAULT_FRAME = { width: 1440, height: 400 };
+// The marker of the tonal slot of the palette.
+export const QUIZ_BACKGROUND_TONE = "tone";

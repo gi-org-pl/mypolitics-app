@@ -47,7 +47,11 @@ describe("toMockedQuiz", () => {
     it("has a project the app reads", () => {
       expect(readProject(quiz.project, MOCK_IDS.project)).toEqual({
         status: SurveyLoadStatus.Ready,
-        project: { id: MOCK_IDS.project, latestSurveyId: MOCK_IDS.survey },
+        project: {
+          id: MOCK_IDS.project,
+          latestSurveyId: MOCK_IDS.survey,
+          totalSolvedSurveys: 0,
+        },
       });
     });
 

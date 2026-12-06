@@ -3,6 +3,9 @@ import type { Orientation } from "@/types/orientation";
 import type { QuizResult } from "@/types/results";
 import type { Survey, SurveyResult } from "@/types/survey";
 import { getOfferedOrientations } from "@/utils/comparison/getOfferedOrientations";
+import { createLinkedComparison } from "@/utils/comparison/link/createLinkedComparison";
+import { addComparedPerson } from "@/utils/comparison/people/addComparedPerson";
+import { createStoredComparison } from "@/utils/comparison/people/createStoredComparison";
 import {
   identityFriendResult,
   identityQuizResult,
@@ -22,10 +25,11 @@ import {
   type ComparisonContext,
   ComparisonStatus,
   type FetchingState,
+  type FriendNamer,
   FriendRefusal,
   type RefusedState,
 } from "./ResultsComparison.types";
-import { toFriendSide } from "./utils/friend/toFriendSide";
+import { toFriendsState } from "./utils/friend/toFriendsState";
 import { toComparingState } from "./utils/transitions/toComparingState";
 
 // Two sides of a comparison for the stories and the tests of the tab. Nothing
@@ -34,6 +38,18 @@ import { toComparingState } from "./utils/transitions/toComparingState";
 export const TAKER_ID = "3f0c2a52-6f7b-4d53-9a55-0d5f1b9f3c11";
 export const FRIEND_ID = "5218cde2-beac-4234-a0a7-c72f46e979a8";
 export const FRIEND_NAME = "Znajomy";
+export const SECOND_FRIEND_ID = "0b9f3c1e-5a7d-4e2b-9c41-7f6a2d8e1b35";
+
+// The default names of friends, as the app gives them in Polish.
+export const nameFriend: FriendNamer = (letter) =>
+  letter ? `${FRIEND_NAME} ${letter}` : FRIEND_NAME;
+
+// Friends as this browser keeps them, in the order of the identifiers.
+const toStored = (ids: string[]) =>
+  ids.reduce(
+    (stored, id) => addComparedPerson(stored, id, 5),
+    createStoredComparison(ComparisonMode.Friend),
+  );
 
 const toResult = (
   survey: Survey,
@@ -60,14 +76,51 @@ export const moduleFriendResult = toResult(
 export const moduleOrientations: Orientation[] =
   getOfferedOrientations(moduleQuiz);
 
-export const friendComparison: ComparingState = toComparingState(
-  toFriendSide(moduleFriendResult, FRIEND_NAME),
-  moduleTaker,
+// A second friend of that quiz, who answered as the taker did.
+export const moduleSecondFriendResult = toResult(
+  moduleQuiz,
+  moduleQuizResult,
+  SECOND_FRIEND_ID,
 );
 
-// The taker compared with the first offered orientation of that quiz.
+export const friendComparison: ComparingState = toFriendsState(
+  [moduleFriendResult],
+  toStored([FRIEND_ID]),
+  moduleTaker,
+  nameFriend,
+);
+
+// The taker compared with both friends: "Znajomy A" and "Znajomy B".
+export const groupComparison: ComparingState = toFriendsState(
+  [moduleFriendResult, moduleSecondFriendResult],
+  toStored([FRIEND_ID, SECOND_FRIEND_ID]),
+  moduleTaker,
+  nameFriend,
+);
+
+// A link of the taker and both friends opened by someone who is not in it:
+// the result of the page goes by the letter A, the friends by B and C.
+export const linkedComparison: ComparingState = toFriendsState(
+  [moduleFriendResult, moduleSecondFriendResult],
+  createLinkedComparison([TAKER_ID, FRIEND_ID, SECOND_FRIEND_ID]),
+  moduleTaker,
+  nameFriend,
+);
+
+// An orientation of that quiz with answers to 3 of its 5 questions: below
+// 80%, compared question by question only.
+export const partialOrientation = moduleOrientations.find(
+  ({ id }) => id === "socialist",
+) as Orientation;
+
+// One with answers to 4 of the 5: placed on the modules by its answers.
+export const coveredOrientation = moduleOrientations.find(
+  ({ id }) => id === "liberal",
+) as Orientation;
+
+// The taker compared with the partial orientation.
 export const orientationComparison: ComparingState = toComparingState(
-  { mode: ComparisonMode.Orientation, orientation: moduleOrientations[0] },
+  { mode: ComparisonMode.Orientation, orientation: partialOrientation },
   moduleTaker,
 );
 
@@ -78,12 +131,11 @@ export const identityTaker = toTaker(identityResultQuiz, identityQuizResult);
 export const identityOrientations: Orientation[] =
   getOfferedOrientations(identityResultQuiz);
 
-export const identityFriendComparison: ComparingState = toComparingState(
-  toFriendSide(
-    toResult(identityResultQuiz, identityFriendResult, FRIEND_ID),
-    FRIEND_NAME,
-  ),
+export const identityFriendComparison: ComparingState = toFriendsState(
+  [toResult(identityResultQuiz, identityFriendResult, FRIEND_ID)],
+  toStored([FRIEND_ID]),
   identityTaker,
+  nameFriend,
 );
 
 // The taker of the identity quiz compared with the first orientation the quiz

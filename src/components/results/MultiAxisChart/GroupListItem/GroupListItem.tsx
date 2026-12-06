@@ -6,6 +6,7 @@ import { AxisRow } from "@/components/results/AxisRow/AxisRow";
 import { GROUP_CONTROL_CLASS_NAME } from "../MultiAxisChart.constants";
 import type { AxisComparison, AxisGroup } from "../MultiAxisChart.types";
 import { getAxisComparison } from "../utils/getAxisComparison";
+import { getAxisGroup } from "../utils/getAxisGroup";
 import { getLeadName } from "../utils/getLeadName";
 import { useGroupName } from "../utils/useGroupName";
 import { PreviewIcons } from "./PreviewIcons/PreviewIcons";
@@ -14,6 +15,7 @@ interface GroupListItemProps {
   group: AxisGroup;
   marker?: number | false;
   comparison?: AxisComparison;
+  comparisons?: AxisComparison[]; // every other of a group
   onOpen: (groupId: string) => void;
 }
 
@@ -23,6 +25,7 @@ export const GroupListItem = ({
   group,
   marker,
   comparison,
+  comparisons,
   onOpen,
 }: GroupListItemProps) => {
   const { t } = useLingui();
@@ -40,6 +43,7 @@ export const GroupListItem = ({
           end={headline.end}
           marker={marker}
           comparison={getAxisComparison(headline, comparison)}
+          group={getAxisGroup(headline, comparisons)}
           showLabels
         />
       </div>

@@ -17,6 +17,7 @@ import type { ResultsColumnsProps } from "./ResultsColumns.types";
 export const ResultsColumns = ({
   modules,
   comparison,
+  group,
 }: ResultsColumnsProps) => (
   <div className="flex w-full min-w-0 flex-col gap-4 @[44rem]:grid @[44rem]:auto-cols-fr @[44rem]:grid-flow-col @[44rem]:items-start @[44rem]:gap-6">
     {RESULT_MODULE_COLUMNS.map((column) => (
@@ -25,6 +26,7 @@ export const ResultsColumns = ({
         column={column}
         modules={modules}
         comparison={comparison}
+        group={group}
       />
     ))}
   </div>

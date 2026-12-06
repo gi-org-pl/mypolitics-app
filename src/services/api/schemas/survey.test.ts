@@ -54,6 +54,12 @@ describe("surveyResponseSchema", () => {
         }),
       ).toEqual({ questions: [] });
     });
+
+    it("carries the project the quiz belongs to", () => {
+      expect(
+        surveyResponseSchema.parse({ projectId: "5ab50822", questions: [] }),
+      ).toEqual({ projectId: "5ab50822", questions: [] });
+    });
   });
 
   describe("given only a list of questions", () => {

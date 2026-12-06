@@ -1,9 +1,8 @@
 import { useLingui } from "@lingui/react/macro";
 import { useEffect } from "react";
-
+import { CategoryChoice } from "@/components/editor/CategoryChoice/CategoryChoice";
 import { POP_IN_CLASS_NAME } from "@/constants/motion";
 import type { AxisCategoryMenuProps } from "./AxisCategoryMenu.types";
-import { CategoryChoice } from "./CategoryChoice/CategoryChoice";
 import { GroupLeadChoice } from "./GroupLeadChoice/GroupLeadChoice";
 
 // The menu under the category pill: one choice per category, then "no
