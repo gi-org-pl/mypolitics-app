@@ -225,6 +225,9 @@ msgstr "All the quadrants of the compass are behind you now."
 msgid "Przejdź do pełnego dokumentu"
 msgstr "Skip to the full document"
 
+msgid "Wpisz treść nowego pytania"
+msgstr "Type the text of a new question"
+
 msgid "Postacie"
 msgstr "Characters"
 
@@ -469,6 +472,9 @@ msgstr "Go back"
 
 msgid "Stopień odpowiedzi: {name}"
 msgstr "Answer step: {name}"
+
+msgid "Kategoria"
+msgstr "Category"
 
 msgid "Pasek od 0 do 100% dla jednego możliwego wyniku quizu. Jego długość to punkty zdobyte w odpowiedziach podzielone przez najwięcej punktów, jakie ten wynik mógł zdobyć. Pionowa kreska, jeśli jest, to punkt odniesienia wybrany przez autora quizu."
 msgstr "A bar from 0 to 100% for one possible result of the quiz. Its length is the points earned in the answers divided by the most points this result could earn. A vertical line, if there is one, is a reference point the quiz author chose."
@@ -869,6 +875,9 @@ msgstr "Now that is interesting!"
 msgid "Stwórz własny"
 msgstr "Create your own"
 
+msgid "Treść nowego pytania"
+msgstr "New question text"
+
 msgctxt "checkpoint-new-trait"
 msgid "A to niespodzianka!"
 msgstr "Now that is a surprise!"
@@ -1171,6 +1180,12 @@ msgstr "Visit our GitHub profile"
 msgid "{name} jest blisko Ciebie"
 msgstr "{name} is close to you"
 
+msgid "Odpowiadaj jako"
+msgstr "Answer as"
+
+msgid "Kategoria nowego pytania: {name}"
+msgstr "New question's category: {name}"
+
 msgid "Wyniki"
 msgstr "Results"
 
@@ -1451,6 +1466,9 @@ msgstr "{blockingCount, plural, one {Complete # thing to send} few {Complete # t
 msgid "Zaloguj się"
 msgstr "Sign in"
 
+msgid "Kategoria nowego pytania"
+msgstr "New question's category"
+
 msgid " i "
 msgstr " and "
 
@@ -1658,6 +1676,9 @@ msgstr "{count, plural, one {Choose the # topic that matters most to you.} other
 
 msgid "Cofnij porównanie"
 msgstr "End the comparison"
+
+msgid "Pytanie {number}"
+msgstr "Question {number}"
 
 msgid "Sprawdź wyjaśnienie"
 msgstr "Check the explanation"
