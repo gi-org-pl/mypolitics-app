@@ -36,7 +36,7 @@ describe("INDEXABLE_PATHS", () => {
   it("lists no result (created after the build) and no sign-in page (never indexed)", () => {
     expect(
       INDEXABLE_PATHS.filter(
-        (path) => path.startsWith("/results") || path.startsWith("/login"),
+        (path) => path.startsWith("/results") || path.startsWith("/sign-in"),
       ),
     ).toEqual([]);
   });
@@ -105,7 +105,7 @@ describe("AI_CRAWLERS", () => {
 
 describe("AI_CRAWLER_DISALLOWED_PATHS", () => {
   it("closes sign-in to the crawlers of language models, and not the results", () => {
-    expect(AI_CRAWLER_DISALLOWED_PATHS).toEqual(["/login"]);
+    expect(AI_CRAWLER_DISALLOWED_PATHS).toEqual(["/sign-in", "/login"]);
   });
 
   it("closes no page that may be indexed", () => {
