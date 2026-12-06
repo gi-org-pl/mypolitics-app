@@ -132,7 +132,9 @@ export const STORY_PREVIEWS: Record<string, MyQuizPreview> = {
   ),
 };
 
-export const loadStoryPreview = async (quiz: MyQuiz) => STORY_PREVIEWS[quiz.id];
+export const loadStoryPreview = async (
+  quiz: MyQuiz,
+): Promise<MyQuizPreview | undefined> => STORY_PREVIEWS[quiz.id];
 
 export const createStoryState = (
   overrides: Partial<MyQuizzesState> = {},
