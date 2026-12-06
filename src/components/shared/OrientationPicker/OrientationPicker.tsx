@@ -3,6 +3,8 @@ import { useLingui } from "@lingui/react/macro";
 
 import closeIcon from "@/assets/icons/close.svg";
 import { SearchField } from "@/components/shared/SearchField/SearchField";
+import { FilterChips } from "@/components/shared/FilterChips/FilterChips";
+import { KindIcon } from "@/components/shared/KindIcon/KindIcon";
 import {
   TALL_BUTTON_CLASS_NAME,
   TALL_OUTLINED_BUTTON_CLASS_NAME,
@@ -18,8 +20,6 @@ import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 
 import { OrientationChoiceRow } from "../OrientationChoiceRow/OrientationChoiceRow";
 import type { OrientationPickerProps } from "./OrientationPicker.types";
-import { PickerFilter } from "./PickerFilter/PickerFilter";
-import { PickerKindIcon } from "./PickerKindIcon/PickerKindIcon";
 import { usePickerState } from "./utils/usePickerState";
 
 // Picking orientations for one place - an answer, an axis end, a module -
@@ -81,9 +81,10 @@ export const OrientationPicker = ({
         value={state.search}
         onChange={state.setSearch}
       />
-      <PickerFilter
-        groups={groups}
-        groupId={state.groupId}
+      <FilterChips
+        label={t`Typ orientacji`}
+        chips={groups}
+        value={state.groupId}
         onChange={state.setGroupId}
       />
       <div className="flex max-h-96 flex-col gap-2 overflow-y-auto">
@@ -95,7 +96,7 @@ export const OrientationPicker = ({
             className="flex flex-col gap-1"
           >
             <span className="flex items-center gap-2 px-2 py-1 text-sm leading-5 font-bold text-gi-dark-gray">
-              {group.iconUrl && <PickerKindIcon iconUrl={group.iconUrl} />}
+              {group.iconUrl && <KindIcon iconUrl={group.iconUrl} />}
               {group.label}
             </span>
             {group.orientations.map((orientation) => (
