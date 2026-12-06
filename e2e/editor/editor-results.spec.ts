@@ -42,15 +42,15 @@ test.describe("Feature: Wyniki of a quiz", () => {
     await page.getByRole("menuitemradio", { name: "Transport" }).click();
 
     // Then the module shows it
-    await expect(
-      page.getByText("Miasto pieszych").first(),
-    ).toBeVisible();
+    await expect(page.getByText("Miasto pieszych").first()).toBeVisible();
 
     // When the author renames the axis in the drawer
     await settings.getByRole("button", { name: "Edytuj oś" }).click();
     const drawer = page.getByRole("dialog", { name: "Oś modułu" });
     await expect(drawer).toBeVisible();
-    await drawer.getByRole("textbox", { name: "Nazwa osi" }).fill("Komunikacja");
+    await drawer
+      .getByRole("textbox", { name: "Nazwa osi" })
+      .fill("Komunikacja");
     await page.keyboard.press("Tab");
     await drawer.getByRole("button", { name: "Zamknij" }).click();
 
