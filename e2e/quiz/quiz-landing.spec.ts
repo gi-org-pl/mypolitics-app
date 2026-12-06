@@ -443,21 +443,21 @@ test.describe("Feature: The landing page of a quiz", () => {
     });
 
     await test.step("When they open the landing page of a quiz the app holds no data for yet", async () => {
-      await openPage(page, "/quizzes/filozoficzny");
+      await openPage(page, "/quizzes/orientacja-seksualna");
     });
 
     await test.step("Then they see its name and a start that leads to the legacy app", async () => {
       await expect(
-        page.getByRole("heading", { level: 1, name: "Filozoficzny" }),
+        page.getByRole("heading", { level: 1, name: "Orientacja seksualna" }),
       ).toBeVisible();
       await expect(starts.first()).toHaveAttribute(
         "href",
-        "https://mypolitics.pl/quizzes/yH_h8rnNix",
+        "https://mypolitics.pl/quizzes/EYAL5MGNw8",
       );
     });
 
     await test.step("And its questionnaire in this app is not found", async () => {
-      await openPage(page, "/surveys/filozoficzny");
+      await openPage(page, "/surveys/orientacja-seksualna");
       await expect(
         page.getByRole("heading", { level: 1, name: NOT_FOUND_HEADING }),
       ).toBeVisible();

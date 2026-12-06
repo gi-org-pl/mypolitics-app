@@ -12,10 +12,10 @@ import {
   SHARE_IMAGE_WIDTH,
 } from "@/constants/share";
 import type { MetaMatch } from "@/types/document";
+import { findHomeQuiz } from "@/utils/home/findHomeQuiz";
 import { toOrganizationJsonLd } from "@/utils/structured-data/toOrganizationJsonLd";
 import { toQuizJsonLd } from "@/utils/structured-data/toQuizJsonLd";
 import { toWebPageJsonLd } from "@/utils/structured-data/toWebPageJsonLd";
-import { findHomeQuiz } from "@/utils/home/findHomeQuiz";
 import { findQuizSlug } from "@/utils/survey/findQuizSlug";
 import { stripMessageTags } from "@/utils/text/stripMessageTags";
 

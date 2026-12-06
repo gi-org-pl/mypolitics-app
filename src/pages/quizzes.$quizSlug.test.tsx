@@ -109,17 +109,20 @@ describe("<QuizLandingPage />", () => {
 
   describe("given a quiz of the home page the API does not have yet", () => {
     it("shows its landing page from what the app holds, and starts it in the legacy app", async () => {
-      renderPage("/quizzes/filozoficzny");
+      renderPage("/quizzes/orientacja-seksualna");
 
       expect(
-        await screen.findByRole("heading", { level: 1, name: "Filozoficzny" }),
+        await screen.findByRole("heading", {
+          level: 1,
+          name: "Orientacja seksualna",
+        }),
       ).toBeInTheDocument();
       for (const link of screen.getAllByRole("link", {
         name: "Rozwiąż quiz",
       })) {
         expect(link).toHaveAttribute(
           "href",
-          "https://mypolitics.pl/quizzes/yH_h8rnNix",
+          "https://mypolitics.pl/quizzes/EYAL5MGNw8",
         );
       }
       expect(getLatestSurveyMock).not.toHaveBeenCalled();

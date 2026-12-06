@@ -38,7 +38,9 @@ describe("getTemporaryQuizSurvey()", () => {
 
   describe("given a quiz without temporary data", () => {
     it("is not found", async () => {
-      expect(await getTemporaryQuizSurvey("filozoficzny", "pl")).toEqual({
+      expect(
+        await getTemporaryQuizSurvey("orientacja-seksualna", "pl"),
+      ).toEqual({
         status: SurveyLoadStatus.NotFound,
       });
     });

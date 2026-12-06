@@ -119,7 +119,7 @@ describe("structured data of the page of a quiz", () => {
   });
 
   it("has none for a quiz the app does not know", () => {
-    expect(blocks("wyborczy-2023")).toEqual([]);
+    expect(blocks("nie-ma-takiego-quizu")).toEqual([]);
   });
 });
 
