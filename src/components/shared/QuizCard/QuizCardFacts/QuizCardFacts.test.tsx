@@ -37,7 +37,11 @@ describe("<QuizCardFacts />", () => {
     it("lists the facts as chips in the brand's colour, pinned to the bottom", () => {
       render(<QuizCardFacts id="facts" facts={FACTS} layout="featured" />);
 
-      expect(screen.getByRole("list")).toHaveClass("mt-auto");
+      expect(screen.getByRole("list")).toHaveClass(
+        "mt-auto",
+        "gap-1.5",
+        "md:gap-2",
+      );
       expect(screen.getAllByRole("listitem")[0]).toHaveClass(
         "rounded-full",
         "text-gi-primary",

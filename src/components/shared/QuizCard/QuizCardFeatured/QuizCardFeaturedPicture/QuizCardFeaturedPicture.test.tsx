@@ -67,7 +67,11 @@ describe("<QuizCardFeaturedPicture />", () => {
     it("sizes the row by the picture's width, a container of its own", () => {
       const { container } = renderPicture();
 
-      expect(container.firstElementChild).toHaveClass("@container");
+      expect(container.firstElementChild).toHaveClass(
+        "@container",
+        "md:w-[42%]",
+        "md:max-w-80",
+      );
       expect(
         screen.getByTestId("quiz-card-featured-track").parentElement,
       ).toHaveClass(

@@ -14,7 +14,9 @@ import type { QuizCardFeaturedPictureProps } from "./QuizCardFeaturedPicture.typ
 // width so that the two outer ones are cut by its edges at exactly half -
 // two whole ones between them from the tablet up, three on a phone. When the
 // row moves, it slides right by `lead` places and the orientations waiting
-// beyond the left edge come in. Decoration: the card's text says what it is.
+// beyond the left edge come in. Beside the text it is at most 320 px wide, so
+// on a card wider than the page's columns the orientations (then 96 px)
+// still fit its height. Decoration: the card's text says what it is.
 export const QuizCardFeaturedPicture = ({
   slug,
   colors,
@@ -31,7 +33,7 @@ export const QuizCardFeaturedPicture = ({
   return (
     <span
       aria-hidden="true"
-      className="@container relative block h-30 w-full shrink-0 overflow-hidden bg-mp-dark-teal md:h-auto md:min-h-50 md:w-[42%]"
+      className="@container relative block h-30 w-full shrink-0 overflow-hidden bg-mp-dark-teal md:h-auto md:min-h-50 md:w-[42%] md:max-w-80"
     >
       <QuizBackground slug={slug} colors={colors} mode="dark" />
       {cells.length > 0 && (
