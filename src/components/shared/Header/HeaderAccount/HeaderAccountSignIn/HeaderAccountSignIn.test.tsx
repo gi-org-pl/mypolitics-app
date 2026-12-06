@@ -26,7 +26,7 @@ describe("HeaderAccountSignIn", () => {
 
       expect(link).toHaveAttribute(
         "href",
-        "/login?next=%2Fquizzes%2Fmypolitics%3Ftab%3Dall%23results",
+        "/sign-in?next=%2Fquizzes%2Fmypolitics%3Ftab%3Dall%23results",
       );
       expect(link).not.toHaveAttribute("aria-current");
     });
@@ -42,10 +42,10 @@ describe("HeaderAccountSignIn", () => {
 
   describe("given the sign-in page is open", () => {
     it("is the current page, filled, and links to the page as it is, keeping next", () => {
-      const { link } = renderSignIn("/login?next=%2Fquizzes");
+      const { link } = renderSignIn("/sign-in?next=%2Fquizzes");
 
       expect(link).toHaveAttribute("aria-current", "page");
-      expect(link).toHaveAttribute("href", "/login?next=%2Fquizzes");
+      expect(link).toHaveAttribute("href", "/sign-in?next=%2Fquizzes");
       expect(link.className).toContain("bg-gi-light-primary ");
     });
   });
