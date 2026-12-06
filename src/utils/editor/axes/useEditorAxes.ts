@@ -17,8 +17,9 @@ import { getAxisUsers } from "./getAxisUsers";
 import { toAxisRowAxis } from "./toAxisRowAxis";
 
 // The axes of the draft as their rows show them, the quiz's categories for
-// their menus, and what each control of a row changes in the draft.
-export const useBasicsAxes = (
+// their menus, and what each control of a row changes in the draft - for the
+// axes of the basics tab and of the axis drawer of the results tab alike.
+export const useEditorAxes = (
   orientations: ReadonlyMap<string, ListedOrientation>,
 ) => {
   const { i18n } = useLingui();
