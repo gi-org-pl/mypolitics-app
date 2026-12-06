@@ -3,6 +3,7 @@ import { useState } from "react";
 import type { SignUpValues } from "@/components/account/SignUpForm/SignUpForm.types";
 import { ACCOUNT_TERMS_VERSION } from "@/constants/auth";
 import type { RegisterOutcome, SignUpError } from "@/types/auth";
+import { settleRequest } from "@/utils/account/settleRequest";
 import { toAccountLanguage } from "@/utils/auth/toAccountLanguage";
 import { useAuthSession } from "@/utils/auth/useAuthSession";
 import type { RegistrationState } from "../SignInFlowSignUp.types";
@@ -43,12 +44,14 @@ export const useRegistration = () => {
     const { captchaResetKey } = state;
     setState({ step: "form", isSubmitting: true, captchaResetKey });
 
-    const outcome = await client.register({
-      ...values,
-      language: toAccountLanguage(i18n.locale),
-      termsVersion: ACCOUNT_TERMS_VERSION,
-      isAtLeast16: true,
-    });
+    const outcome: RegisterOutcome = await settleRequest(() =>
+      client.register({
+        ...values,
+        language: toAccountLanguage(i18n.locale),
+        termsVersion: ACCOUNT_TERMS_VERSION,
+        isAtLeast16: true,
+      }),
+    );
 
     if (outcome.kind === "accepted") {
       setState({ step: "sent", email: values.email, isResending: false });
@@ -68,7 +71,9 @@ export const useRegistration = () => {
     if (state.step !== "sent" || state.isResending) return;
     setState({ ...state, isResending: true });
 
-    const outcome = await client.resendVerification(state.email);
+    const outcome = await settleRequest(() =>
+      client.resendVerification(state.email),
+    );
 
     setState({
       step: "sent",
