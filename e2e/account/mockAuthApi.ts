@@ -70,14 +70,20 @@ export const mockAuthApi = async (
 
   // The API's page that leads to Google and back: here it signs in at once
   // and sends the browser to the site's home, as the API's callback does.
+  // WebKit cannot be answered with a redirect status by a route, so the page
+  // sends the browser on by itself.
   await page.route("**/v1/session/google**", (route) => {
     const address = route.request().url();
     googleStarts.push(address);
     session = true;
 
-    const home = new URL("/", page.url()).toString();
+    const home = JSON.stringify(new URL("/", page.url()).toString());
 
-    return route.fulfill({ status: 302, headers: { location: home } });
+    return route.fulfill({
+      status: 200,
+      contentType: "text/html",
+      body: `<!doctype html><script>location.replace(${home});</script>`,
+    });
   });
 
   return { isSignedIn: () => session, googleStarts };

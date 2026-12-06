@@ -20,7 +20,12 @@ const recordThirdPartyRequests = (page: Page) => {
 
   page.on("request", (request: Request) => {
     const { hostname } = new URL(request.url());
-    const isApp = hostname === "localhost" || hostname === "127.0.0.1";
+    // The app's own API is not a third party: the session is read from it
+    // on every page, before and without any consent.
+    const isApp =
+      hostname === "localhost" ||
+      hostname === "127.0.0.1" ||
+      hostname === "api.mypolitics.pl";
 
     if (!isApp && !FONT_HOSTS.includes(hostname)) requests.push(request.url());
   });
