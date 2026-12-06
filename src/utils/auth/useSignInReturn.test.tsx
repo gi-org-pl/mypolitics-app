@@ -18,7 +18,7 @@ vi.mock("@/utils/analytics/useTrackEvent", () => ({
 
 const SIGNED_IN: AuthSession = {
   status: "signed-in",
-  account: createAuthAccount(),
+  account: createAuthAccount({ signedInWith: "google" }),
 };
 
 const Probe = () => {
@@ -53,7 +53,7 @@ describe("useSignInReturn()", () => {
   });
 
   describe("given a Google sign-in brought the person home, signed in", () => {
-    it("reports it and goes on to the remembered page, replacing home", async () => {
+    it("reports it with Google and goes on to the remembered page, replacing home", async () => {
       rememberSignInReturn("/quizzes/mypolitics");
 
       const state = renderReturn(SIGNED_IN);
@@ -62,7 +62,9 @@ describe("useSignInReturn()", () => {
         expect(state().location.pathname).toBe("/quizzes/mypolitics"),
       );
       expect(state().historyAction).toBe("REPLACE");
-      expect(track).toHaveBeenCalledWith("sign_in_complete");
+      expect(track).toHaveBeenCalledWith("sign_in_complete", {
+        method: "google",
+      });
       expect(peekSignInReturn()).toBeUndefined();
     });
 

@@ -4,7 +4,7 @@ import type { Page, Request, Route } from "@playwright/test";
 // a flag of this mock, as the API's cookie would be: Google signs the person
 // in and sends them back to the site's home, as the API does, MOCK_PASSWORD
 // with the account's address signs in on the spot, and signing out ends it.
-// Fictional account.
+// The account says which of the two started the session. Fictional account.
 export const MOCK_ACCOUNT = {
   id: "0b6f3c4e-2d1a-4c55-9a3e-6f1d2b7c8e90",
   email: "ala.nowak@example.com",
@@ -55,6 +55,7 @@ export const mockAuthApi = async (
   { signedIn = false }: { signedIn?: boolean } = {},
 ): Promise<AuthApiMock> => {
   let session = signedIn;
+  let signedInWith = MOCK_ACCOUNT.signedInWith;
   const googleStarts: string[] = [];
   const registrations: unknown[] = [];
   const resetRequests: string[] = [];
@@ -63,7 +64,7 @@ export const mockAuthApi = async (
     if (route.request().method() === "OPTIONS") return answer(route, 204);
 
     return session
-      ? answer(route, 200, MOCK_ACCOUNT)
+      ? answer(route, 200, { ...MOCK_ACCOUNT, signedInWith })
       : answer(route, 401, { statusCode: 401, message: "Unauthorized" });
   });
 
@@ -84,6 +85,7 @@ export const mockAuthApi = async (
         });
       }
       session = true;
+      signedInWith = "password";
 
       return answer(route, 204);
     }
@@ -149,6 +151,7 @@ export const mockAuthApi = async (
     const address = route.request().url();
     googleStarts.push(address);
     session = true;
+    signedInWith = "google";
 
     const home = JSON.stringify(new URL("/", page.url()).toString());
 

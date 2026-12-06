@@ -1,5 +1,5 @@
 import { act, renderHook } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { AccountClient } from "@/types/auth";
 import { createFakeAuthClient } from "@/utils/vitest/auth/createFakeAuthClient";
@@ -7,6 +7,12 @@ import { createSessionValue } from "@/utils/vitest/auth/createSessionValue";
 import { SessionWrapper } from "@/utils/vitest/auth/SessionWrapper";
 
 import { useRegistration } from "./useRegistration";
+
+const { track } = vi.hoisted(() => ({ track: vi.fn() }));
+
+vi.mock("@/utils/analytics/useTrackEvent", () => ({
+  useTrackEvent: () => track,
+}));
 
 const VALUES = {
   name: "Ala",
@@ -29,8 +35,12 @@ const accepted = {
 };
 
 describe("useRegistration", () => {
+  beforeEach(() => {
+    track.mockClear();
+  });
+
   describe("given an accepted registration", () => {
-    it("sends the declarations with the fields and says where the link went", async () => {
+    it("sends the declarations with the fields, says where the link went and reports it once", async () => {
       const { result, value } = renderRegistration(accepted);
 
       await act(() => result.current.register(VALUES));
@@ -41,6 +51,7 @@ describe("useRegistration", () => {
         termsVersion: "2026-10-01",
         isAtLeast16: true,
       });
+      expect(track).toHaveBeenCalledExactlyOnceWith("sign_up_submitted");
       expect(result.current.state).toEqual({
         step: "sent",
         email: VALUES.email,
@@ -97,6 +108,7 @@ describe("useRegistration", () => {
         captchaResetKey: 1,
         apiIssues: { email: "email-malformed" },
       });
+      expect(track).not.toHaveBeenCalled();
     });
   });
 

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { settleRequest } from "@/utils/account/settleRequest";
+import { useTrackEvent } from "@/utils/analytics/useTrackEvent";
 import { useAuthSession } from "@/utils/auth/useAuthSession";
 import type { EmailVerificationState } from "../EmailVerificationFlow.types";
 
@@ -9,8 +10,10 @@ import type { EmailVerificationState } from "../EmailVerificationFlow.types";
 // sign the person in. A link that no longer works (24 hours, used, or the
 // account removed after 7 days) asks for the address and sends a new one;
 // the API accepts any address, so nobody learns whether it has an account.
+// A confirmed address is reported (with analytics allowed, without who).
 export const useEmailVerification = (token: string | undefined) => {
   const { client } = useAuthSession();
+  const track = useTrackEvent();
   const [state, setState] = useState<EmailVerificationState>(
     token
       ? { step: "password", isSubmitting: false }
@@ -26,6 +29,7 @@ export const useEmailVerification = (token: string | undefined) => {
     );
 
     if (outcome.kind === "done") {
+      track("email_verified");
       setState({ step: "done" });
     } else if (outcome.kind === "invalid-token") {
       setState({ step: "expired", isSubmitting: false });

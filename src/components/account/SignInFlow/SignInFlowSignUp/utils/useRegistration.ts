@@ -4,6 +4,7 @@ import type { SignUpValues } from "@/components/account/SignUpForm/SignUpForm.ty
 import { ACCOUNT_TERMS_VERSION } from "@/constants/auth";
 import type { RegisterOutcome, SignUpError } from "@/types/auth";
 import { settleRequest } from "@/utils/account/settleRequest";
+import { useTrackEvent } from "@/utils/analytics/useTrackEvent";
 import { toAccountLanguage } from "@/utils/auth/toAccountLanguage";
 import { useAuthSession } from "@/utils/auth/useAuthSession";
 import type { RegistrationState } from "../SignInFlowSignUp.types";
@@ -29,10 +30,12 @@ const toSignUpError = (outcome: RegisterOutcome): SignUpError => {
 // can take - one that has an account too, so nobody learns which addresses
 // have one - and the card then says where the link went. Anything else
 // stays on the form with the reason, and the captcha is reset, as its token
-// is good for one request only.
+// is good for one request only. An accepted form is reported (with analytics
+// allowed, without who).
 export const useRegistration = () => {
   const { client } = useAuthSession();
   const { i18n } = useLingui();
+  const track = useTrackEvent();
   const [state, setState] = useState<RegistrationState>({
     step: "form",
     isSubmitting: false,
@@ -54,6 +57,7 @@ export const useRegistration = () => {
     );
 
     if (outcome.kind === "accepted") {
+      track("sign_up_submitted");
       setState({ step: "sent", email: values.email, isResending: false });
       return;
     }

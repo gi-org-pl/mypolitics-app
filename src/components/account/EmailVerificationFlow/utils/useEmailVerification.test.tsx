@@ -1,5 +1,5 @@
 import { act, renderHook } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { AccountClient } from "@/types/auth";
 import { createFakeAuthClient } from "@/utils/vitest/auth/createFakeAuthClient";
@@ -7,6 +7,12 @@ import { createSessionValue } from "@/utils/vitest/auth/createSessionValue";
 import { SessionWrapper } from "@/utils/vitest/auth/SessionWrapper";
 
 import { useEmailVerification } from "./useEmailVerification";
+
+const { track } = vi.hoisted(() => ({ track: vi.fn() }));
+
+vi.mock("@/utils/analytics/useTrackEvent", () => ({
+  useTrackEvent: () => track,
+}));
 
 const renderVerification = (
   token: string | undefined,
@@ -21,6 +27,10 @@ const renderVerification = (
 };
 
 describe("useEmailVerification", () => {
+  beforeEach(() => {
+    track.mockClear();
+  });
+
   describe("given a link with a token", () => {
     it("asks for the password first", () => {
       const { result } = renderVerification("t-1");
@@ -43,6 +53,7 @@ describe("useEmailVerification", () => {
         password: "a-long-password",
       });
       expect(result.current.state).toEqual({ step: "done" });
+      expect(track).toHaveBeenCalledExactlyOnceWith("email_verified");
     });
 
     it("asks for a new link when the token no longer works", async () => {
@@ -68,6 +79,7 @@ describe("useEmailVerification", () => {
         isSubmitting: false,
         failure: { kind: "failed" },
       });
+      expect(track).not.toHaveBeenCalled();
     });
   });
 

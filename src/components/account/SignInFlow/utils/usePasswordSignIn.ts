@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { MFA_CODE_ATTEMPTS } from "@/constants/auth";
 import type {
+  Account,
   MfaCode,
   MfaSignInOutcome,
   PasswordCredentials,
@@ -8,6 +9,7 @@ import type {
   SignInError,
 } from "@/types/auth";
 import { settleRequest } from "@/utils/account/settleRequest";
+import { useTrackEvent } from "@/utils/analytics/useTrackEvent";
 import { useAuthSession } from "@/utils/auth/useAuthSession";
 import type { PasswordSignInState } from "../SignInFlow.types";
 
@@ -42,12 +44,14 @@ const toSignInError = (
 
 // The sign-in with an e-mail address and a password, and its code step for
 // an account with two-step sign-in. A sign-in that works hands the account
-// to the session (setSignedIn): the page or the dialog goes on from there.
+// to the session (setSignedIn): the page or the dialog goes on from there;
+// it is reported once (with analytics allowed, without who).
 // One that does not says why on the card; an address not confirmed yet can
 // ask for a new link from there. A code that came too late, or the last of
 // the wrong ones, gives the card back with the reason.
 export const usePasswordSignIn = () => {
   const { client, setSignedIn } = useAuthSession();
+  const track = useTrackEvent();
   const [state, setState] = useState<PasswordSignInState>(FORM);
   // A request that ends after the card went away (the dialog closed, the
   // person followed a link) changes nothing: nobody is signed in behind
@@ -60,6 +64,11 @@ export const usePasswordSignIn = () => {
     };
   }, []);
 
+  const finish = (account: Account) => {
+    track("sign_in_complete", { method: account.signedInWith });
+    setSignedIn(account);
+  };
+
   const signIn = async (credentials: PasswordCredentials) => {
     if (state.step !== "form" || state.isSubmitting) return;
     setState({ ...FORM, isSubmitting: true, hasTried: true });
@@ -70,7 +79,7 @@ export const usePasswordSignIn = () => {
     if (!isMounted.current) return;
 
     if (outcome.kind === "signed-in") {
-      setSignedIn(outcome.account);
+      finish(outcome.account);
     } else if (outcome.kind === "mfa-required") {
       setState({
         step: "mfa",
@@ -125,7 +134,7 @@ export const usePasswordSignIn = () => {
     if (!isMounted.current) return;
 
     if (outcome.kind === "signed-in") {
-      setSignedIn(outcome.account);
+      finish(outcome.account);
       return;
     }
     if (outcome.kind === "invalid-code") {
