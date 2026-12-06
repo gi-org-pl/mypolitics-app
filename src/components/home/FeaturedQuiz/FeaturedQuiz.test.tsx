@@ -3,6 +3,7 @@ import { MemoryRouter } from "react-router";
 import { describe, expect, it } from "vitest";
 
 import { createCatalogueQuiz } from "@/utils/vitest/createCatalogueQuiz";
+import { createMessage } from "@/utils/vitest/createMessage";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { FeaturedQuiz } from "./FeaturedQuiz";
@@ -25,6 +26,22 @@ describe("<FeaturedQuiz />", () => {
       expect(
         screen.getByRole("link", { name: "Quiz Tożsamościowy" }),
       ).toHaveAttribute("href", "/quizzes/mypolitics");
+    });
+
+    it("says what the quiz is under the card", () => {
+      renderWithI18n(
+        <MemoryRouter>
+          <FeaturedQuiz
+            quiz={createCatalogueQuiz({
+              description: createMessage("Najbardziej zaawansowany test."),
+            })}
+          />
+        </MemoryRouter>,
+      );
+
+      expect(
+        screen.getByText("Najbardziej zaawansowany test."),
+      ).toBeInTheDocument();
     });
 
     it("renders the banner with the preview of the quiz beside the card", () => {

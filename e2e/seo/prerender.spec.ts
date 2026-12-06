@@ -86,8 +86,7 @@ test.describe("Feature: Pages served as HTML to crawlers", () => {
     await test.step("When they open a quiz from the home page", async () => {
       await page
         .getByRole("main")
-        .getByRole("link", { name: "Rozpocznij quiz" })
-        .first()
+        .getByRole("link", { name: "Quiz Tożsamościowy", exact: true })
         .click();
     });
 
@@ -142,9 +141,11 @@ test.describe("Feature: Pages served as HTML to crawlers", () => {
     await test.step("Then every quiz card of the page is a link to the address of its quiz", async () => {
       expect(internalLinks).toContain(QUIZ_PATH);
       expect(internalLinks).toContain("/quizzes/wyborczy-2023");
+      // The featured quiz and the twelve of the list: every quiz of the
+      // catalogue once.
       expect(
         internalLinks.filter((href) => href.startsWith("/quizzes/")),
-      ).toHaveLength(10);
+      ).toHaveLength(13);
     });
   });
 

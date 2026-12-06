@@ -1588,6 +1588,9 @@ msgstr "Collapse"
 msgid "{0, plural, one {i # osoba} few {i # osoby} many {i # osób} other {i # osoby}}"
 msgstr "{0, plural, one {and # person} other {and # people}}"
 
+msgid "Najbardziej zaawansowany test poglądów politycznych. Poznaj swoją tożsamość, najbliższą ideologię, partię i porównaj ze znajomymi!"
+msgstr "The most advanced test of political views. Discover your identity, your closest ideology and party, and compare with your friends!"
+
 msgid "Prawie koniec!"
 msgstr "Almost done!"
 
