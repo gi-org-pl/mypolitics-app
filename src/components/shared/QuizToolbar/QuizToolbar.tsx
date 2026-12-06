@@ -9,12 +9,14 @@ import { QuizToolbarSort } from "./QuizToolbarSort/QuizToolbarSort";
 import { QuizToolbarTabs } from "./QuizToolbarTabs/QuizToolbarTabs";
 
 // The one search and filter bar of the quiz lists (the home page and
-// /quizzes), every control 40 px high. From the tablet up one row: the
+// /quizzes), every control 40 px high. On a wide screen one row: the
 // search, the category tabs, and at the right "Filtry" and the order. On a
-// phone two rows: the search beside the "Filtry" icon, then the tabs, which
-// scroll sideways when they do not fit; the order is in the filters there.
-// It holds no state but the text of the search as it is typed: the filters
-// come in and every change goes out.
+// tablet two rows, as one row does not hold them all there: the search,
+// "Filtry" and the order, then the tabs. On a phone two rows: the search
+// beside the "Filtry" icon, then the tabs, which scroll sideways when they
+// do not fit; the order is in the filters there. It holds no state but the
+// text of the search as it is typed: the filters come in and every change
+// goes out.
 export const QuizToolbar = ({
   filters,
   counts,
@@ -32,14 +34,14 @@ export const QuizToolbar = ({
       aria-label={t`Szukaj quizów`}
       className="flex w-full flex-wrap items-center gap-2"
     >
-      <div className="min-w-0 flex-1 md:w-80 md:flex-none">
+      <div className="min-w-0 flex-1 xl:w-80 xl:flex-none">
         <SearchField
           label={t`Szukaj`}
           value={search.draft}
           onChange={search.change}
         />
       </div>
-      <div className="max-md:order-last max-md:w-full md:min-w-0 md:flex-1">
+      <div className="max-xl:order-last max-xl:w-full xl:min-w-0 xl:flex-1">
         <QuizToolbarTabs
           value={filters.category}
           onChange={(category) => onChange({ category })}

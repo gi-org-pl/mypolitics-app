@@ -61,6 +61,7 @@ const FILTERS_WITH_ONE = /^Filtry.*wybrane: 1$/;
 const IDENTITY_QUIZZES = ["Quiz Tożsamościowy"];
 const WIDE_WINDOW = { width: 1280, height: 900 };
 const NARROW_WINDOW = { width: 360, height: 740 };
+const TABLET_WINDOW = { width: 768, height: 1024 };
 // Twice the regular gap between two tabs: more than that is a hole in the row.
 const WIDEST_TAB_GAP = 16;
 
@@ -387,6 +388,45 @@ test.describe("Feature: Home page", () => {
 
     await test.step("Then the address of all quizzes carries the filter", async () => {
       await expect(page).toHaveURL("/quizzes?wynik=identity");
+    });
+  });
+
+  test("Scenario: A visitor sees the toolbar on a tablet", async ({ page }) => {
+    const main = page.getByRole("main");
+
+    await test.step("Given a user opens the home page on a tablet", async () => {
+      await page.setViewportSize(TABLET_WINDOW);
+      await openHomePage(page);
+    });
+
+    await test.step("Then the search, Filtry and the order share a row and the tabs stand whole in the row under it", async () => {
+      const search = await main
+        .getByRole("search")
+        .locator(":scope > div")
+        .first()
+        .boundingBox();
+      const filters = await main
+        .getByRole("button", { name: FILTERS })
+        .boundingBox();
+      const sort = await main
+        .getByRole("button", { name: /^Sortuj:/ })
+        .boundingBox();
+      const tabList = await page
+        .getByRole("tablist", { name: TAB_LIST_NAME })
+        .boundingBox();
+
+      expect(filters?.y).toBeCloseTo(search?.y ?? -1, 0);
+      expect(sort?.y).toBeCloseTo(search?.y ?? -1, 0);
+      for (const name of [ALL_TAB, ELECTORAL_TAB, SOCIAL_TAB]) {
+        const tab = await getTab(page, name).boundingBox();
+
+        expect(tab?.y ?? 0).toBeGreaterThan(
+          (search?.y ?? 0) + (search?.height ?? 0),
+        );
+        expect((tab?.x ?? 0) + (tab?.width ?? 0)).toBeLessThanOrEqual(
+          (tabList?.x ?? 0) + (tabList?.width ?? 0) + 0.5,
+        );
+      }
     });
   });
 
