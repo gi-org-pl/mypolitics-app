@@ -11,7 +11,9 @@ import {
 import type { QuizIdentityGalleryButtonsProps } from "./QuizIdentityGalleryButtons.types";
 
 // The previous and next buttons of the gallery, from the tablet up and only
-// while the row overflows; a button with nowhere to go is off.
+// while the row overflows. A button with nowhere to go is off but stays
+// focusable (`aria-disabled`, a press does nothing), so a keyboard user who
+// steps the row to its end keeps the focus on the button they pressed.
 export const QuizIdentityGalleryButtons = ({
   canGoBack,
   canGoForward,
@@ -29,9 +31,11 @@ export const QuizIdentityGalleryButtons = ({
         variant="primary"
         isIconButton
         aria-label={t`Poprzednie tożsamości`}
-        disabled={!canGoBack}
+        aria-disabled={!canGoBack}
         className={BUTTON_CLASS_NAME}
-        onClick={onBack}
+        onClick={() => {
+          if (canGoBack) onBack();
+        }}
       >
         <span
           className={ICON_CLASS_NAME}
@@ -43,9 +47,11 @@ export const QuizIdentityGalleryButtons = ({
         variant="primary"
         isIconButton
         aria-label={t`Następne tożsamości`}
-        disabled={!canGoForward}
+        aria-disabled={!canGoForward}
         className={BUTTON_CLASS_NAME}
-        onClick={onForward}
+        onClick={() => {
+          if (canGoForward) onForward();
+        }}
       >
         <span
           className={`${ICON_CLASS_NAME} rotate-180`}

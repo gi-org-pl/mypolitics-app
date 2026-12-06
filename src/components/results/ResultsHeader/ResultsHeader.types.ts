@@ -18,8 +18,10 @@ export interface ResultsHeaderProps {
   // The level of the heading that names the result: 1 on the result's own
   // page, lower where the header stands under another page's heading.
   headingLevel?: ResultsHeadingLevel;
-  activeTab: ResultsTab;
-  onTabChange: (tab: ResultsTab) => void;
+  // The tabs of the result and the comparison; without them (the editor's
+  // module canvas) the header has no tabs.
+  activeTab?: ResultsTab;
+  onTabChange?: (tab: ResultsTab) => void;
 }
 
 // The band of a result the header names. It is "none" only for an orientation

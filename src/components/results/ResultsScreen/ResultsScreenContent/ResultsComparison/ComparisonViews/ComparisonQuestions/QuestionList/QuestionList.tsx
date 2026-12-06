@@ -15,6 +15,7 @@ export const QuestionList = ({
   other,
   openIds,
   onToggle,
+  people,
 }: QuestionListProps) => {
   const { t } = useLingui();
   const isEmpty = questions.length === 0;
@@ -36,6 +37,7 @@ export const QuestionList = ({
                 other={other}
                 isOpen={openIds.includes(compared.question.id)}
                 onToggle={onToggle}
+                people={people}
               />
             </li>
           ))}

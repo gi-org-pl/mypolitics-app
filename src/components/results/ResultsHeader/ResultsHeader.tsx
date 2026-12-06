@@ -91,7 +91,9 @@ export const ResultsHeader = ({
         </div>
         {noticeText !== "" && <ResultsHeaderLowMatchNotice text={noticeText} />}
       </div>
-      <ResultsHeaderTabs activeTab={activeTab} onTabChange={onTabChange} />
+      {activeTab && onTabChange && (
+        <ResultsHeaderTabs activeTab={activeTab} onTabChange={onTabChange} />
+      )}
     </div>
   );
 };

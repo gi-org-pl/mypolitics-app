@@ -1,37 +1,47 @@
 import { useCallback, useMemo, useState } from "react";
 
-import type { OtherSide } from "@/types/comparison";
+import type { DifferenceFilter } from "@/types/comparison";
 import type { ResultAnswer } from "@/types/results";
 import type { Survey } from "@/types/survey";
 import { toggleItem } from "@/utils/array/toggleItem";
 import { getComparedQuestions } from "@/utils/comparison/answers/getComparedQuestions";
+import { countByDifferenceFilter } from "@/utils/comparison/difference/countByDifferenceFilter";
+import { containsText } from "@/utils/text/containsText";
 
+import type { ComparingState } from "../../../ResultsComparison.types";
 import type { ComparisonQuestionsControls } from "../ComparisonQuestions.types";
 import { filterComparedQuestions } from "./filterComparedQuestions";
+import { toListedQuestions } from "./toListedQuestions";
 
-// The view of the questions of one comparison: what is searched for, whether
-// only disagreement is listed, which rows are open - and, from those, the
-// questions to list. All of it lives here and nowhere else, and lasts as long
-// as the view is shown.
-//
-// The questions are compared once per comparison, not on every key pressed,
-// and a row stays open while the search or the filter takes it off the list:
-// it is open again when it is back.
+// What the questions view lists and keeps: the search, which rows are open,
+// and the questions that pass the search and the filter, furthest apart
+// first, with how many each filter would list. The filter itself belongs to
+// the comparison, so the cards can set it.
 export const useComparisonQuestions = (
   survey: Pick<Survey, "questions">,
   answers: readonly ResultAnswer[],
-  other: OtherSide,
+  { other, friends }: Pick<ComparingState, "other" | "friends">,
+  filter: DifferenceFilter,
 ): ComparisonQuestionsControls => {
   const [search, setSearch] = useState("");
-  const [isOnlyDisagreement, setIsOnlyDisagreement] = useState(false);
   const [openIds, setOpenIds] = useState<string[]>([]);
   const questions = useMemo(
-    () => getComparedQuestions(survey, answers, other),
-    [survey, answers, other],
+    () =>
+      toListedQuestions(getComparedQuestions(survey, answers, other), friends),
+    [survey, answers, other, friends],
+  );
+  const counts = useMemo(
+    () =>
+      countByDifferenceFilter(
+        questions
+          .filter(({ question }) => containsText(question.text, search))
+          .map(({ distance }) => distance),
+      ),
+    [questions, search],
   );
   const listed = useMemo(
-    () => filterComparedQuestions(questions, { search, isOnlyDisagreement }),
-    [questions, search, isOnlyDisagreement],
+    () => filterComparedQuestions(questions, search, filter),
+    [questions, search, filter],
   );
   const toggleQuestion = useCallback(
     (questionId: string) =>
@@ -39,13 +49,5 @@ export const useComparisonQuestions = (
     [],
   );
 
-  return {
-    search,
-    isOnlyDisagreement,
-    listed,
-    openIds,
-    setSearch,
-    setIsOnlyDisagreement,
-    toggleQuestion,
-  };
+  return { search, listed, counts, openIds, setSearch, toggleQuestion };
 };

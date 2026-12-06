@@ -21,7 +21,7 @@ describe("<QuizIdentityGalleryButtons />", () => {
 
       expect(
         screen.getByRole("button", { name: "Poprzednie tożsamości" }),
-      ).toBeDisabled();
+      ).toHaveAttribute("aria-disabled", "true");
       fireEvent.click(
         screen.getByRole("button", { name: "Następne tożsamości" }),
       );
@@ -49,7 +49,29 @@ describe("<QuizIdentityGalleryButtons />", () => {
       expect(onBack).toHaveBeenCalledTimes(1);
       expect(
         screen.getByRole("button", { name: "Następne tożsamości" }),
-      ).toBeDisabled();
+      ).toHaveAttribute("aria-disabled", "true");
+    });
+
+    it("keeps the focus on the button with nowhere to go, and a press does nothing", () => {
+      const onForward = vi.fn();
+
+      renderWithI18n(
+        <QuizIdentityGalleryButtons
+          canGoBack
+          canGoForward={false}
+          onBack={vi.fn()}
+          onForward={onForward}
+        />,
+      );
+
+      const next = screen.getByRole("button", { name: "Następne tożsamości" });
+
+      next.focus();
+      fireEvent.click(next);
+
+      expect(next).toHaveFocus();
+      expect(next).toBeEnabled();
+      expect(onForward).not.toHaveBeenCalled();
     });
   });
 

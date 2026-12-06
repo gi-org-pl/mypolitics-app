@@ -495,6 +495,12 @@ describe("<ResultsHeader />", () => {
   });
 
   describe("tabs", () => {
+    it("renders none without a tab to show (the editor's canvas)", () => {
+      renderHeader({ activeTab: undefined, onTabChange: undefined });
+
+      expect(screen.queryByRole("tablist")).not.toBeInTheDocument();
+    });
+
     it("renders both tabs, results first", () => {
       renderHeader();
 

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { createResultModule } from "@/utils/vitest/results/createResultModule";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
 
 import { createExampleAnswers } from "./createExampleAnswers";
@@ -45,11 +46,42 @@ describe("createExampleAnswers()", () => {
 
       expect(
         createExampleAnswers(
-          { questions: [{ ...first, possibleAnswers: [] }, ...rest] },
+          {
+            questions: [{ ...first, possibleAnswers: [] }, ...rest],
+            resultModules: [],
+          },
           "mypolitics",
           0,
         ).map(({ questionId }) => questionId),
       ).not.toContain(first.id);
+    });
+  });
+
+  describe("given a quiz whose header names orientations", () => {
+    it("leans towards one of them: most answers are its strongest ones", () => {
+      const lean = createSurvey({
+        questions: survey.questions.map((question) => ({
+          ...question,
+          possibleAnswers: question.possibleAnswers.map((answer, index) => ({
+            ...answer,
+            orientationIds: index === 0 ? ["a"] : ["b"],
+          })),
+        })),
+        resultModules: [
+          createResultModule("header", "header", { orientationIds: ["a"] }),
+        ],
+      });
+      const answers = Array.from({ length: 20 }, (_, seed) =>
+        createExampleAnswers(lean, "mypolitics", seed),
+      ).flat();
+      const firstAnswers = answers.filter(
+        ({ questionId, answerId }) =>
+          answerId ===
+          lean.questions.find(({ id }) => id === questionId)?.possibleAnswers[0]
+            .id,
+      );
+
+      expect(firstAnswers.length / answers.length).toBeGreaterThan(0.6);
     });
   });
 });

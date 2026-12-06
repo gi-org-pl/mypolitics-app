@@ -13,6 +13,7 @@ import {
   type SurveyLoadResult,
   SurveyLoadStatus,
 } from "@/types/survey";
+import { FRIEND_IDS } from "@/utils/comparison/people/people.fixtures";
 import { getSurveySessionStore } from "@/utils/survey/session/getSurveySessionStore";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 import { createResultModule } from "@/utils/vitest/results/createResultModule";
@@ -281,6 +282,88 @@ describe("<SurveyPage />", () => {
       expect(track).toHaveBeenCalledWith("survey_finish", {
         quiz: "mypolitics",
       });
+    });
+  });
+
+  describe("when the result of a taker who joins a comparison is calculated", () => {
+    it("opens that result compared with the people of the link", async () => {
+      vi.useFakeTimers();
+      vi.mocked(createResult).mockResolvedValue(CreateResultOutcome.Stored);
+      vi.mocked(getResult).mockResolvedValue(
+        createResultLoad({ isCalculated: true }),
+      );
+
+      const survey = createMigratedSurvey();
+      const store = getSurveySessionStore(survey);
+
+      store.setState(
+        {
+          ...createStartedSession(survey, survey.questions.length),
+          phase: "results-calculation",
+        },
+        true,
+      );
+
+      const { id } = store.getState();
+
+      getLatestSurveyMock.mockResolvedValue({
+        status: SurveyLoadStatus.Ready,
+        survey,
+      });
+
+      const router = renderPage(
+        `/surveys/mypolitics?porownaj=${FRIEND_IDS[0]}.${FRIEND_IDS[1]}`,
+      );
+
+      await act(async () => undefined);
+
+      for (let elapsed = 0; elapsed < LOADER_STAY_MS; elapsed += 1200) {
+        await act(() => vi.advanceTimersByTimeAsync(1200));
+      }
+
+      expect(router.state.location.pathname).toBe(PATHS.result(id));
+      expect(router.state.location.search).toBe(
+        `?porownaj=${id}.${FRIEND_IDS[0]}.${FRIEND_IDS[1]}`,
+      );
+    });
+  });
+
+  describe("given a comparison link that cannot be read", () => {
+    it("opens the result alone", async () => {
+      vi.useFakeTimers();
+      vi.mocked(createResult).mockResolvedValue(CreateResultOutcome.Stored);
+      vi.mocked(getResult).mockResolvedValue(
+        createResultLoad({ isCalculated: true }),
+      );
+
+      const survey = createMigratedSurvey();
+      const store = getSurveySessionStore(survey);
+
+      store.setState(
+        {
+          ...createStartedSession(survey, survey.questions.length),
+          phase: "results-calculation",
+        },
+        true,
+      );
+
+      const { id } = store.getState();
+
+      getLatestSurveyMock.mockResolvedValue({
+        status: SurveyLoadStatus.Ready,
+        survey,
+      });
+
+      const router = renderPage("/surveys/mypolitics?porownaj=//evil.example");
+
+      await act(async () => undefined);
+
+      for (let elapsed = 0; elapsed < LOADER_STAY_MS; elapsed += 1200) {
+        await act(() => vi.advanceTimersByTimeAsync(1200));
+      }
+
+      expect(router.state.location.pathname).toBe(PATHS.result(id));
+      expect(router.state.location.search).toBe("");
     });
   });
 
