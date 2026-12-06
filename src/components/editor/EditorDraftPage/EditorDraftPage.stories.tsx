@@ -5,7 +5,7 @@ import { INITIAL_VIEWPORTS } from "storybook/viewport";
 import { GlossaryProvider } from "@/components/shared/GlossaryProvider/GlossaryProvider";
 import { createMemoryDraftStore } from "@/services/draft-store/client/createMemoryDraftStore";
 import type { QuizDraftStore } from "@/types/draft-store";
-import { createSampleQuiz } from "@/utils/quiz-draft/sampleQuiz.fixtures";
+import { createSampleQuiz } from "@/utils/quiz-draft/sampleQuiz";
 
 import { EditorDraftPage } from "./EditorDraftPage";
 

@@ -1,15 +1,6 @@
-import type { MyQuiz, MyQuizStatus, OwnedQuiz } from "@/types/my-quizzes";
+import type { MyQuiz, OwnedQuiz } from "@/types/my-quizzes";
 
-const toStatus = (quiz: OwnedQuiz, note?: string): MyQuizStatus => {
-  switch (quiz.status) {
-    case "DRAFT":
-      return note ? "returned" : "draft";
-    case "IN_REVIEW":
-      return "in-review";
-    case "APPROVED":
-      return quiz.isPublic ? "published" : "unlisted";
-  }
-};
+import { toMyQuizStatus } from "./toMyQuizStatus";
 
 // A quiz of the account as an entry of the author's quiz list. The API gives no time of
 // the last change yet, so the quiz counts as changed when it was created.
@@ -20,7 +11,7 @@ export const toMyQuizFromOwned = (quiz: OwnedQuiz): MyQuiz => {
     id: quiz.id,
     source: "account",
     title: quiz.title.trim() || undefined,
-    status: toStatus(quiz, reviewNote),
+    status: toMyQuizStatus(quiz.status, quiz.isPublic, reviewNote),
     reviewNote,
     changedAt: quiz.createdAt,
   };
