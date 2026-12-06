@@ -227,13 +227,14 @@ msgstr "compared with {name}"
 msgid "Wczytaj zapisany szkic"
 msgstr "Load the saved draft"
 
-msgid "Przesuń, aby zawiesić"
-msgstr "Slide to suspend"
 msgid "Wyślij link ponownie"
 msgstr "Send the link again"
 
 msgid "Sprawdź skrzynkę {sentTo}, również w spamie. Link będzie aktywny 24 godziny."
 msgstr "Check the inbox of {sentTo}, the spam folder too. The link works for 24 hours."
+
+msgid "Przesuń, aby zawiesić"
+msgstr "Slide to suspend"
 
 msgid "Milionom Polek i Polaków pomogliśmy poszerzyć świadomość polityczną poprzez quizy światopoglądowe."
 msgstr "We have helped millions of Poles broaden their political awareness through worldview quizzes."
@@ -519,7 +520,6 @@ msgid "Awatar"
 msgstr "Avatar"
 
 msgid "E-mail"
-msgstr "E-mail"
 msgstr "Email"
 
 msgid "Kategoria pytania {number}"
@@ -742,6 +742,7 @@ msgstr "Meets the myPolitics rules."
 
 msgid "brak"
 msgstr "none"
+
 msgid "Importuj z pliku"
 msgstr "Import from a file"
 
@@ -1116,13 +1117,14 @@ msgstr "myPolitics is the free political quizzes of the Generacja Innowacja Foun
 #~ msgid "Nowa orientacja"
 #~ msgstr "New orientation"
 
-msgid "Konto zmieniło się w międzyczasie. Pokazujemy aktualne."
-msgstr "The account changed in the meantime. This is the current one."
 msgid "Wczytaj szkic zapisany w pliku albo wklej jego treść."
 msgstr "Load a draft saved in a file or paste its content."
 
 msgid "Nie pamiętasz hasła?"
 msgstr "Forgot your password?"
+
+msgid "Konto zmieniło się w międzyczasie. Pokazujemy aktualne."
+msgstr "The account changed in the meantime. This is the current one."
 
 msgid "Dodaj orientację"
 msgstr "Add an orientation"
@@ -1204,6 +1206,7 @@ msgstr "Delete category: {name}"
 
 msgid "Zatwierdzono quiz „{quiz}”"
 msgstr "Approved the quiz “{quiz}”"
+
 msgid "Z pliku"
 msgstr "From a file"
 
@@ -1360,6 +1363,7 @@ msgstr "<0>Any questions?</0> Get in touch!"
 
 msgid "Wyłącz logowanie dwuetapowe"
 msgstr "Turn off two-step sign-in"
+
 msgid "Nieprawidłowy kod."
 msgstr "Wrong code."
 
@@ -2150,6 +2154,7 @@ msgstr "Close navigation menu"
 
 msgid "Wczytujemy konto"
 msgstr "Loading the account"
+
 msgid "Nie udało się sprawdzić kodu. Spróbuj jeszcze raz."
 msgstr "We could not check the code. Try again."
 
@@ -2679,8 +2684,6 @@ msgstr "Show group: {name}"
 msgid "Role z Google: {previous} {arrow} {next}"
 msgstr "Roles from Google: {previous} {arrow} {next}"
 
-msgid "Przywrócono"
-msgstr "Reinstated"
 msgid "Spróbuj ponownie za {minutes} min."
 msgstr "Try again in {minutes} min."
 
@@ -2689,6 +2692,9 @@ msgstr "We sent the link in an email."
 
 msgid "Przykładowy wynik"
 msgstr "Sample result"
+
+msgid "Przywrócono"
+msgstr "Reinstated"
 
 msgid "Szukaj orientacji"
 msgstr "Search orientations"
@@ -3191,6 +3197,7 @@ msgstr "Regular axis"
 
 msgid "Przypisano quiz"
 msgstr "Assigned a quiz"
+
 msgid "możliwe wyniki"
 msgstr "possible results"
 
