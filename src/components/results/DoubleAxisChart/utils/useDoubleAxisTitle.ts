@@ -30,6 +30,7 @@ export const useDoubleAxisTitle = (
             name,
             imageUrl: orientation.imageUrl,
             color: orientation.color,
+            avatar: orientation.avatar,
             look: "emphasised",
           }
         : undefined,

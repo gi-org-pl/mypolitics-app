@@ -1,7 +1,7 @@
 import { Avatar } from "@gi-org-pl/athena";
 import { useLingui } from "@lingui/react/macro";
 import type { CSSProperties } from "react";
-
+import { AvatarRenderer } from "@/components/shared/AvatarRenderer/AvatarRenderer";
 import {
   AXIS_LINE_BACKGROUND_CLASS_NAME,
   AXIS_LINE_BORDER_CLASS_NAME,
@@ -13,6 +13,7 @@ import {
 } from "@/constants/image";
 import { FILL_CLASS_NAME, MOVE_CLASS_NAME } from "@/constants/motion";
 import type { AxisLayout, AxisSideLayout } from "@/types/axis";
+import { toAvatarRendererProps } from "@/utils/avatar/toAvatarRendererProps";
 import { getAxisLayout } from "@/utils/axis/getAxisLayout";
 import { isLightColor } from "@/utils/color/isLightColor";
 import { layoutAxisMarkers } from "@/utils/comparison/markers/layoutAxisMarkers";
@@ -93,6 +94,21 @@ const renderCap = (
     : "";
   const capClassName = `absolute top-0 size-8 rounded-full ${borderClassName} ${positionClassName} ${getBackgroundClassName(entry.color)}`;
 
+  if (entry.avatar) {
+    return (
+      <span
+        data-testid={`universal-axis-cap-${side}`}
+        className={`${capClassName} flex overflow-hidden`}
+      >
+        <AvatarRenderer
+          {...toAvatarRendererProps(entry.avatar)}
+          color={entry.color}
+          size="fill"
+        />
+      </span>
+    );
+  }
+
   return entry.imageUrl ? (
     <Avatar
       size="small"
@@ -127,6 +143,18 @@ const renderComparison = (
           color={comparison.color}
           testId="universal-axis-comparison-image"
         />
+      ) : comparison.avatar ? (
+        <span
+          data-testid="universal-axis-comparison-image"
+          className={`${imageClassName} flex overflow-hidden`}
+          style={imageStyle}
+        >
+          <AvatarRenderer
+            {...toAvatarRendererProps(comparison.avatar)}
+            color={comparison.color}
+            size="fill"
+          />
+        </span>
       ) : comparison.imageUrl ? (
         <Avatar
           size="small"
