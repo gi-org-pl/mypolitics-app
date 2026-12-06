@@ -96,6 +96,15 @@ describe("SignInPage", () => {
       await vi.waitFor(() => expect(router.state.location.hash).toBe(""));
     });
 
+    it("asks for the declarations of a new account when Google needs them", async () => {
+      const router = renderPage(signedOut(), "/sign-in#error=terms_required");
+
+      expect(
+        await screen.findByRole("heading", { level: 1, name: "Prawie gotowe" }),
+      ).toBeInTheDocument();
+      await vi.waitFor(() => expect(router.state.location.hash).toBe(""));
+    });
+
     it("goes on to the page a Google sign-in left in the tab once signed in", async () => {
       rememberSignInReturn("/quizzes/mypolitics");
 

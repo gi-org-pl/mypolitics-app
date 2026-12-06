@@ -1030,8 +1030,8 @@ msgstr "Module title"
 msgid "Najpierw zaloguj się"
 msgstr "Sign in first"
 
-msgid "Wpisz nazwę, którą podpiszemy Twoje quizy."
-msgstr "Enter the name we will sign your quizzes with."
+#~ msgid "Wpisz nazwę, którą podpiszemy Twoje quizy."
+#~ msgstr "Enter the name we will sign your quizzes with."
 
 msgid "Zobacz przykładowy quiz"
 msgstr "See a sample quiz"
@@ -1266,8 +1266,8 @@ msgstr "I am 16 or older."
 #~ msgid "Mapa z dwóch osi: poziomej i pionowej. Uczestnik widzi swój punkt na mapie."
 #~ msgstr "A map of two axes: horizontal and vertical. Participants see their point on the map."
 
-msgid "Nie udało się zapisać konta. Spróbuj jeszcze raz."
-msgstr "Your account could not be saved. Please try again."
+#~ msgid "Nie udało się zapisać konta. Spróbuj jeszcze raz."
+#~ msgstr "Your account could not be saved. Please try again."
 
 msgid "Cechy: zdobyte świecą w swoim kolorze, pozostałe zostają szare."
 msgstr "Traits: the earned ones light up in their colour, the others stay grey."
@@ -1402,8 +1402,8 @@ msgstr "US politics"
 msgid "porównanie z {name}: {0}%"
 msgstr "compared with {name}: {0}%"
 
-msgid "Tak podpiszemy Twoje quizy. Nazwę zmienisz później w ustawieniach konta."
-msgstr "This is how we will sign your quizzes. You can change the name later in your account settings."
+#~ msgid "Tak podpiszemy Twoje quizy. Nazwę zmienisz później w ustawieniach konta."
+#~ msgstr "This is how we will sign your quizzes. You can change the name later in your account settings."
 
 msgid "{title}:"
 msgstr "{title}:"
@@ -1689,8 +1689,8 @@ msgstr "What do you think?"
 msgid "Adres linku"
 msgstr "Link address"
 
-msgid "Nazwa"
-msgstr "Name"
+#~ msgid "Nazwa"
+#~ msgstr "Name"
 
 msgid "Zacznij od nowa"
 msgstr "Start over"
@@ -2145,8 +2145,8 @@ msgstr "Hidden from the taker"
 msgid "Inne konto {name}"
 msgstr "Another {name} account"
 
-msgid "Nazwa musi mieć co najmniej 2 znaki."
-msgstr "The name needs at least 2 characters."
+#~ msgid "Nazwa musi mieć co najmniej 2 znaki."
+#~ msgstr "The name needs at least 2 characters."
 
 msgid "Quiz ma bardzo dużo orientacji"
 msgstr "The quiz has very many orientations"
@@ -2800,6 +2800,9 @@ msgstr "Accept all"
 
 msgid "Postęp"
 msgstr "Progress"
+
+msgid "Zanim założymy konto, potwierdź dwie rzeczy."
+msgstr "Before we create your account, confirm two things."
 
 msgctxt "checkpoint-axis-closeness-single"
 msgid "Twój wynik na skali „{orientation}” jest wysoki!"
