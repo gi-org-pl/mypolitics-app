@@ -201,6 +201,7 @@ msgstr "You will see where you stand on the map of views."
 
 msgid "Wylogować ze wszystkich urządzeń?"
 msgstr "Sign out on every device?"
+
 msgid "Jasny pomarańczowy"
 msgstr "Light orange"
 
@@ -247,10 +248,11 @@ msgstr "Unconfirmed e-mail"
 msgid "{questions, plural, one {# pytanie} few {# pytania} many {# pytań} other {# pytania}}"
 msgstr "{questions, plural, one {# question} other {# questions}}"
 
-msgid "Twoje konto"
-msgstr "Your account"
 msgid "Limonkowy"
 msgstr "Lime"
+
+msgid "Twoje konto"
+msgstr "Your account"
 
 #. placeholder {0}: axis.name
 msgid "Usunąć oś „{0}”?"
@@ -751,6 +753,7 @@ msgstr "This file was saved by a newer version of the editor. Refresh the page a
 
 msgid "Wyloguj wszędzie"
 msgstr "Sign out everywhere"
+
 msgid "Ciemny niebieski"
 msgstr "Dark blue"
 
