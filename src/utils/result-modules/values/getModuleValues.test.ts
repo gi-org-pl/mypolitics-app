@@ -102,17 +102,39 @@ const EVERY_KEY: Record<string, ResultModuleValue> = {
 
 type Values = Record<string, ResultModuleValue>;
 
+// Whether the API keeps a key among the texts of a record.
+const isCopyKey = (key: string) =>
+  key === "title" || key === "description" || key.startsWith("label.");
+
+// Every value where the API keeps it: a text among the copies, anything else
+// in the config. A test may hand a text a value that is not one, to see that
+// it is not read.
+const toLists = (values: Values) => ({
+  config: Object.fromEntries(
+    Object.entries(values).filter(([key]) => !isCopyKey(key)),
+  ),
+  copies: Object.fromEntries(
+    Object.entries(values).filter(([key]) => isCopyKey(key)),
+  ) as Record<string, string>,
+});
+
 const readBar = (values: Values) =>
-  getModuleValues(createResultModule("ranking", "horizontal_bar", { values }));
+  getModuleValues(
+    createResultModule("ranking", "horizontal_bar", toLists(values)),
+  );
 
 const readAxes = (values: Values) =>
-  getModuleValues(createResultModule("ideologies", "multi_axis", { values }));
+  getModuleValues(
+    createResultModule("ideologies", "multi_axis", toLists(values)),
+  );
 
 const readHeader = (values: Values) =>
-  getModuleValues(createResultModule("header", "header", { values }));
+  getModuleValues(createResultModule("header", "header", toLists(values)));
 
 const readMap = (values: Values) =>
-  getModuleValues(createResultModule("compass", "nolan_chart", { values }));
+  getModuleValues(
+    createResultModule("compass", "nolan_chart", toLists(values)),
+  );
 
 describe("getModuleValues()", () => {
   describe.each(
@@ -122,7 +144,7 @@ describe("getModuleValues()", () => {
       it("returns the values as set", () => {
         expect(
           getModuleValues(
-            createResultModule("record", type, { values: SET[type] }),
+            createResultModule("record", type, toLists(SET[type])),
           ),
         ).toStrictEqual(SET[type]);
       });
@@ -141,7 +163,7 @@ describe("getModuleValues()", () => {
         expect(
           Object.keys(
             getModuleValues(
-              createResultModule("record", type, { values: EVERY_KEY }),
+              createResultModule("record", type, toLists(EVERY_KEY)),
             ),
           ).sort(),
         ).toEqual(Object.keys(SET[type]).sort());
@@ -375,13 +397,13 @@ describe("getModuleValues()", () => {
 
       const { getModuleValues: read } = await import("./getModuleValues");
       const record = createResultModule("traits", "traits", {
-        values: EVERY_KEY,
+        ...toLists(EVERY_KEY),
       });
 
       expect(read(record)).toStrictEqual({
         description: EVERY_KEY.description,
       });
-      expect(read({ ...record, values: {} })).toStrictEqual({
+      expect(read({ ...record, config: {}, copies: {} })).toStrictEqual({
         description: undefined,
       });
     });
@@ -389,11 +411,13 @@ describe("getModuleValues()", () => {
 
   describe("given a horizontal bar record that also holds a marker, a label of the map and a key nobody defines", () => {
     const record = createResultModule("ranking", "horizontal_bar", {
-      values: {
+      config: {
         visibleRows: 7,
         marker: 20,
-        "label.centre": "Centrum",
         sortBy: "name",
+      },
+      copies: {
+        "label.centre": "Centrum",
       },
     });
     const values = getModuleValues(record);
@@ -413,12 +437,12 @@ describe("getModuleValues()", () => {
     });
 
     it("leaves all three on the record", () => {
-      expect(record.values).toStrictEqual({
+      expect(record.config).toStrictEqual({
         visibleRows: 7,
         marker: 20,
-        "label.centre": "Centrum",
         sortBy: "name",
       });
+      expect(record.copies).toStrictEqual({ "label.centre": "Centrum" });
     });
   });
 
@@ -435,8 +459,9 @@ describe("getModuleValues()", () => {
       expect(readAxes(values).title).toBe(readBar(values).title);
       expect(readAxes(values).description).toBe(readHeader(values).description);
       expect(readAxes(values).marker).toBe(
-        getModuleValues(createResultModule("axis", "single_axis", { values }))
-          .marker,
+        getModuleValues(
+          createResultModule("axis", "single_axis", toLists(values)),
+        ).marker,
       );
     });
   });
@@ -523,6 +548,19 @@ describe("getModuleValues()", () => {
       expect(values.description).toBeUndefined();
       // @ts-expect-error The record may be of a type that reads no marker.
       expect(values.marker).toBe(50);
+    });
+  });
+
+  describe("given a key in the list its kind does not belong to", () => {
+    it("does not read a text from the config, nor a setting from the copies", () => {
+      const record = createResultModule("ranking", "horizontal_bar", {
+        config: { title: "Partie", "label.empty": "Brak" },
+        copies: { selection: "linked_to_leader", visibleRows: "7" },
+      });
+
+      expect(getModuleValues(record)).toStrictEqual(
+        getModuleValues(createResultModule("ranking", "horizontal_bar")),
+      );
     });
   });
 });

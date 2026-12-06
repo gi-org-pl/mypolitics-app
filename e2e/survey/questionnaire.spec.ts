@@ -1,5 +1,6 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
 
+import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
 import { openPage } from "../layout/openPage";
 import {
   COUNTS_DESCRIPTION,
@@ -20,6 +21,7 @@ import {
   QUESTIONS,
   QUIZ_NAME,
   SURVEY_ID,
+  surveyFixture,
 } from "./survey.fixture";
 import {
   ARCHETYPE_NAMES,
@@ -45,6 +47,8 @@ import {
   compassSurveyFixture,
 } from "./survey-compass.fixture";
 import { singleCategorySurveyFixture } from "./survey-single-category.fixture";
+
+startWithDecidedConsent();
 
 const HOME_PATH = "/";
 const QUIZ_PATH = "/quizzes/mypolitics";
@@ -297,7 +301,7 @@ test.describe("Feature: Questionnaire", () => {
             exact: true,
           }),
         })
-        .getByRole("button", { name: "Rozpocznij quiz" })
+        .getByRole("link", { name: "Rozpocznij quiz" })
         .click();
     });
 
@@ -943,6 +947,32 @@ test.describe("Feature: Questionnaire", () => {
       await expect(page).toHaveURL(UNKNOWN_QUIZ_PATH);
       expect(api.projectRequests).toHaveLength(0);
       expect(api.surveyRequests).toHaveLength(0);
+    });
+  });
+
+  test("Scenario: A quiz that is read but has no result modules is not available", async ({
+    page,
+  }) => {
+    // The quiz names no project the app keeps a list for, and its result
+    // sections are empty: it is not migrated.
+    const { projectId: _projectId, ...withoutProject } = surveyFixture;
+    const notMigrated = await mockSurveyApi(page, withoutProject, []);
+
+    await test.step("When a user opens the address of that quiz", async () => {
+      await openPage(page, QUIZ_PATH);
+    });
+
+    await test.step("Then they see the not-found page inside the shell, and no question", async () => {
+      await expect(
+        page.getByRole("heading", { level: 1, name: NOT_FOUND_HEADING }),
+      ).toBeVisible();
+      await expect(page.getByRole("banner")).toBeVisible();
+      await expect(page).toHaveURL(QUIZ_PATH);
+      await expect(page.getByRole("group", { name: /^Wybierz / })).toHaveCount(
+        0,
+      );
+      expect(notMigrated.surveyRequests).toHaveLength(1);
+      expect(notMigrated.sectionsRequests).toHaveLength(1);
     });
   });
 

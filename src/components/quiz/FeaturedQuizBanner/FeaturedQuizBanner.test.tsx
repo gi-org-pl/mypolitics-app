@@ -1,7 +1,7 @@
 import { screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
-import quizBannerBackground from "@/assets/images/home/quiz-banner-bg.png";
+import quizBannerBackground from "@/assets/images/home/quiz-banner-bg.webp";
 import quizBannerContent from "@/assets/images/home/quiz-banner-content.png";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 

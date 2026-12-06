@@ -96,4 +96,17 @@ describe("<WeightMenu />", () => {
       ).toBe(true);
     });
   });
+
+  describe("when it opens", () => {
+    it("turns its chevron and pops the menu in from its top right corner", () => {
+      renderWithI18n(<WeightMenu value={2} onChange={vi.fn()} />);
+      const pill = screen.getByRole("button", { name: "Waga odpowiedzi: ×2" });
+
+      fireEvent.click(pill);
+
+      expect(pill.querySelector(".rotate-180")).toBeTruthy();
+      expect(screen.getByRole("menu").className).toContain("starting:scale-95");
+      expect(screen.getByRole("menu").className).toContain("origin-top-right");
+    });
+  });
 });

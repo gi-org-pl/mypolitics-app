@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { DEFAULT_LANGUAGE } from "@/constants/common";
 import { PATHS } from "@/constants/paths";
-import { QUIZ_PROJECT_IDS } from "@/constants/survey";
+import { QUIZ_PROJECT_IDS } from "@/constants/quiz";
 import { createResult } from "@/services/api/client/createResult";
 import { getLatestSurvey } from "@/services/api/client/getLatestSurvey";
 import { getResult } from "@/services/api/client/getResult";
@@ -13,17 +13,26 @@ import {
   type SurveyLoadResult,
   SurveyLoadStatus,
 } from "@/types/survey";
+import { getQuizPageMeta } from "@/utils/document/getQuizPageMeta";
+import { getSiteMeta } from "@/utils/document/getSiteMeta";
 import { getSurveySessionStore } from "@/utils/survey/session/getSurveySessionStore";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
+import { createResultModule } from "@/utils/vitest/results/createResultModule";
 import { createResultLoad } from "@/utils/vitest/survey/createResultLoad";
 import { createStartedSession } from "@/utils/vitest/survey/createStartedSession";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
 
-import QuizPage from "./quizzes.$quizSlug";
+import QuizPage, { meta } from "./quizzes.$quizSlug";
 
 vi.mock("@/services/api/client/createResult");
 vi.mock("@/services/api/client/getLatestSurvey");
 vi.mock("@/services/api/client/getResult");
+
+const { track } = vi.hoisted(() => ({ track: vi.fn() }));
+
+vi.mock("@/utils/analytics/useTrackEvent", () => ({
+  useTrackEvent: () => track,
+}));
 
 const NOT_FOUND_HEADING = /to jest błąd 404/i;
 const PROMPT = "Wybierz 1 najważniejszy dla Ciebie temat.";
@@ -32,6 +41,13 @@ const RESULT_PAGE = "Strona wyniku";
 const LOADER_STAY_MS = 5 * 1200;
 
 const getLatestSurveyMock = vi.mocked(getLatestSurvey);
+
+// A quiz that is migrated: it has a result module.
+const createMigratedSurvey = () =>
+  createSurvey({
+    id: crypto.randomUUID(),
+    resultModules: [createResultModule("header", "header")],
+  });
 
 // A reading that the test ends by hand.
 const holdReading = () => {
@@ -143,7 +159,7 @@ describe("<QuizPage />", () => {
 
       await finish({
         status: SurveyLoadStatus.Ready,
-        survey: createSurvey({ id: crypto.randomUUID() }),
+        survey: createMigratedSurvey(),
       });
 
       expect(screen.getByRole("group", { name: PROMPT })).toBeInTheDocument();
@@ -152,7 +168,7 @@ describe("<QuizPage />", () => {
     it("shows the screen when the quiz is ready", async () => {
       getLatestSurveyMock.mockResolvedValue({
         status: SurveyLoadStatus.Ready,
-        survey: createSurvey({ id: crypto.randomUUID() }),
+        survey: createMigratedSurvey(),
       });
 
       renderPage("/quizzes/mypolitics");
@@ -161,6 +177,7 @@ describe("<QuizPage />", () => {
         await screen.findByRole("group", { name: PROMPT }),
       ).toBeInTheDocument();
       expect(screen.getByText("Quiz testowy")).toBeVisible();
+      expect(track).toHaveBeenCalledWith("quiz_view", { quiz: "mypolitics" });
     });
 
     it("shows the not-found page when the quiz does not exist", async () => {
@@ -178,6 +195,25 @@ describe("<QuizPage />", () => {
       ).toBeInTheDocument();
       expect(screen.queryByRole("status")).not.toBeInTheDocument();
     });
+
+    it("shows the not-found page when the quiz is read but has no result modules: it is not migrated", async () => {
+      getLatestSurveyMock.mockResolvedValue({
+        status: SurveyLoadStatus.Ready,
+        survey: createSurvey({ id: crypto.randomUUID(), resultModules: [] }),
+      });
+
+      renderPage("/quizzes/mypolitics");
+
+      expect(
+        await screen.findByRole("heading", {
+          level: 1,
+          name: NOT_FOUND_HEADING,
+        }),
+      ).toBeInTheDocument();
+      expect(
+        screen.queryByRole("group", { name: PROMPT }),
+      ).not.toBeInTheDocument();
+    });
   });
 
   describe("when the result of the taker is calculated", () => {
@@ -188,7 +224,7 @@ describe("<QuizPage />", () => {
         createResultLoad({ isCalculated: true }),
       );
 
-      const survey = createSurvey({ id: crypto.randomUUID() });
+      const survey = createMigratedSurvey();
       const store = getSurveySessionStore(survey);
 
       store.setState(
@@ -221,6 +257,9 @@ describe("<QuizPage />", () => {
       expect(router.state.location.pathname).toBe(`/results/${id}`);
       expect(router.state.historyAction).toBe("PUSH");
       expect(screen.getByText(RESULT_PAGE)).toBeInTheDocument();
+      expect(track).toHaveBeenCalledWith("survey_finish", {
+        quiz: "mypolitics",
+      });
     });
   });
 
@@ -239,5 +278,18 @@ describe("<QuizPage />", () => {
         ),
       );
     });
+  });
+});
+
+describe("meta of the page of a quiz", () => {
+  it("gives the head tags of the quiz in the address", () => {
+    const matches = [{ meta: getSiteMeta() }, { meta: [] }];
+
+    expect(
+      meta({
+        params: { quizSlug: "mypolitics" },
+        matches,
+      } as unknown as Parameters<typeof meta>[0]),
+    ).toEqual(getQuizPageMeta("mypolitics", matches));
   });
 });

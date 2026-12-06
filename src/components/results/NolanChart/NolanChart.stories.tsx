@@ -3,6 +3,7 @@ import { fn, userEvent, within } from "storybook/test";
 
 import type { Orientation } from "@/types/orientation";
 
+import { RESULT_CONTRIBUTIONS } from "./ContributionsDialog/ContributionsDialog.fixtures";
 import { NolanChart } from "./NolanChart";
 import type {
   NolanAxis,
@@ -439,4 +440,21 @@ export const LongNames: Story = {
     },
   },
   play: openCard,
+};
+
+// With how the answers built the position: the header offers the dialog
+// that shows it, first among its actions.
+export const WithContributions: Story = {
+  args: { contributions: RESULT_CONTRIBUTIONS },
+};
+
+export const WithContributionsOpen: Story = {
+  args: { contributions: RESULT_CONTRIBUTIONS },
+  play: async ({ canvasElement }) => {
+    await userEvent.click(
+      within(canvasElement).getByRole("button", {
+        name: /^Jak doszedłeś do wyniku/,
+      }),
+    );
+  },
 };

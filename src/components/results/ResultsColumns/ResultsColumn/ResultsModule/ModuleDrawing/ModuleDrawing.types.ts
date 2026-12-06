@@ -77,6 +77,6 @@ export interface ModuleView {
 // The explanation of a module: what its info action opens.
 export interface ModuleInfo {
   isOpen: boolean;
-  open?: () => void; // absent = the module has no description, so no info action
+  open: () => void;
   close: () => void;
 }

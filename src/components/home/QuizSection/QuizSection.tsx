@@ -11,7 +11,6 @@ import { getVisibleQuizzes } from "./utils/getVisibleQuizzes";
 
 export const QuizSection = ({
   quizzes,
-  onQuizStart,
   onShowMore,
   onCreate,
 }: QuizSectionProps) => {
@@ -24,7 +23,6 @@ export const QuizSection = ({
       <QuizSectionList
         panel={getTabPanelIdentity(activeTab)}
         quizzes={getVisibleQuizzes(quizzes, activeTab)}
-        onQuizStart={onQuizStart}
       />
 
       <QuizSectionActions onShowMore={onShowMore} onCreate={onCreate} />

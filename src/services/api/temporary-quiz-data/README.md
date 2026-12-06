@@ -1,0 +1,88 @@
+# Temporary quiz data
+
+**Everything in this folder is temporary.** It is quiz data the app holds only until the quizzes are uploaded to the
+API (`api.mypolitics.pl`). It is not part of the app's code: once the API serves a quiz, its data here is dead, and
+#479 deletes this folder together with everything only it needs.
+
+## What is here
+
+| File | What it is |
+|---|---|
+| `index.ts` | The only entry. `TEMPORARY_RESULT_MODULE_LISTS` (the result-module lists by quiz slug) and `loadTemporaryMockedQuizzes` (loads the registry below, only in a build with `VITE_QUIZ_MOCKS=true`) |
+| `result-modules-<slug>.ts` | The result-module list of one quiz, each record the body of `POST /v1/survey/{surveyId}/result-sections` plus its `id` |
+| `mocked-quizzes.ts` | `TEMPORARY_MOCKED_QUIZZES`: the quizzes the mock of whole quizzes serves (`src/services/api/utils/mock/`), by slug, each with the loader of its bundle |
+| `quiz-bundle-<slug>.json` | The upload bundle of a quiz that is not in the API: `{ project, survey, axes, resultSections }`, the create bodies (`quizBundleSchema`). The mock serves it, and it is what gets uploaded. Generated - do not edit by hand |
+| `legacy-<slug>.json` | The old site's data a bundle is made from: `{ quiz, effects }`, the quiz-conversion-bot export and the effects read from the old GraphQL API |
+| `*.test.ts`, `*.fixtures.ts` | The tests of the data: the lists against the API's rules and the results they resolve to, every mocked quiz served end to end, the registry against `MOCKED_QUIZ_PROJECT_IDS`, and `imports.test.ts` |
+
+| Quiz (slug) | In the API | Data here |
+|---|---|---|
+| `mypolitics` (the identity quiz) | yes, without result sections | its list |
+| `prezydencki2025` (Prezydencki 2025) | yes, without result sections | its list |
+| `wyborczy-2023`, `warszawski-radar-wyborczy`, `eurowyborczy-2024`, `polityka-usa` | no | its list, its bundle (made from the list and the legacy data) and its legacy data |
+| `2137values`, `600-pytan`, `polskie-lata-90`, `kraje-starozytne` | no | the same |
+| `preferencje-muzyczne`, `test-meskosci`, `filozoficzny` | no | the same |
+
+`legacy-600-pytan.json` and `quiz-bundle-600-pytan.json` (625 questions, 209 orientations) are larger than the 1 MiB
+Biome formats, so `yarn lint:fix` leaves them as the generator writes them (`JSON.stringify` with two spaces); the test
+compares the parsed JSON, so that is enough.
+
+## Rules
+
+- Only the API service (`src/services/api/`) imports this folder, and only through `index.ts`
+  (`@/services/api/temporary-quiz-data`). `imports.test.ts` fails otherwise. Tests and fixtures elsewhere may read the
+  data; they reach no build.
+- What the app keeps for good stays out of this folder: `QUIZ_COMPARE_LABELS` (`src/constants/result-modules.ts`),
+  `QUIZ_PROJECT_IDS` and `MOCKED_QUIZ_PROJECT_IDS` (`src/constants/survey.ts`), the mock code
+  (`src/services/api/utils/mock/`) and the bundle generator (`src/services/api/utils/quiz-bundle/`).
+- A list from the API wins over the list here (`readSurveyResultModules`), so a quiz whose sections are uploaded stops
+  using its list at once, before the list is deleted.
+
+## Regenerating a bundle
+
+```sh
+UPDATE_QUIZ_BUNDLES=true yarn vitest run src/services/api/utils/quiz-bundle/toQuizBundle.test.ts
+yarn lint:fix
+```
+
+The first command writes `quiz-bundle-<slug>.json` for every quiz in `TEMPORARY_MOCKED_QUIZZES`, from
+`legacy-<slug>.json` and the quiz's list. The second formats the bundles. Without the variable the same test fails
+when a committed bundle is not what its sources give, so a list changed without regenerating its bundle fails CI.
+
+To add a mocked quiz: its `legacy-<slug>.json`, its `result-modules-<slug>.ts` (registered in
+`TEMPORARY_RESULT_MODULE_LISTS`), its entry in `TEMPORARY_MOCKED_QUIZZES` and in `MOCKED_QUIZ_PROJECT_IDS`, its name
+in `QUIZ_COMPARE_LABELS` (when its list has a header), an empty `quiz-bundle-<slug>.json`, then the commands above.
+
+## Uploading
+
+Steps 1, 2 and 5 need an admin; step 4 needs the owner of a draft or an admin.
+
+### A quiz that is not in the API (a bundle)
+
+1. `POST /api/v1/project` with `bundle.project`; it returns the project id.
+2. `POST /api/v1/survey` with `{ ...bundle.survey, projectId }`. The API makes the survey id and the answer ids; it
+   keeps the orientation, category and question ids of the bundle.
+3. `POST /api/v1/survey/{surveyId}/axis` once for each `bundle.axes[i]`, with its `id`. This needs
+   gi-org-pl/mypolitics-survey-producer-api#488: without it the API refuses the `id` field.
+4. `POST /api/v1/survey/{surveyId}/result-sections` once for each `bundle.resultSections[i]`, in order.
+5. `PATCH /api/v1/project/{projectId}` with `{ "latestSurveyId": surveyId }`.
+
+Then put the new project id in `QUIZ_PROJECT_IDS` (`src/constants/survey.ts`), and delete the quiz's entries in
+`MOCKED_QUIZ_PROJECT_IDS` and `TEMPORARY_MOCKED_QUIZZES` and its files here. Before uploading Wyborczy 2023 or
+Warszawski Radar Wyborczy 2024, decide whether to reuse the projects the API already has for them (skip step 1) - see
+the open points of #505.
+
+### A quiz that is in the API (a list only)
+
+Step 4 alone: each record of `result-modules-<slug>.ts`, in order, without its `id` (the API gives the id), to the
+project's latest survey (`GET /api/v1/project/{projectId}`, `latestSurveyId`; the project ids are in
+`QUIZ_PROJECT_IDS`). Then check that `GET /api/v1/survey/{surveyId}/result-sections?lang=pl` returns the list, and
+delete the quiz's file and its entry in `TEMPORARY_RESULT_MODULE_LISTS`.
+
+## Removal (#479)
+
+Delete this folder once every quiz in it is in the API, then remove what only it needed: the own-list fallback
+(`src/services/api/utils/result-module/getOwnResultModules.ts` and its use), the mock of whole quizzes (the mock
+branch of `src/services/api/client/apiClient.ts`, `src/services/api/utils/mock/`, `MOCKED_QUIZ_PROJECT_IDS`,
+`VITE_QUIZ_MOCKS`), the bundle generator (`src/services/api/utils/quiz-bundle/`, `quizBundleSchema`), and the tests and
+fixtures outside the folder that read the data.

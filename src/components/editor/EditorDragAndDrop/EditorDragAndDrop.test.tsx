@@ -7,17 +7,18 @@ import { PoolAndAnswers } from "./EditorDragAndDrop.fixtures";
 
 describe("<EditorDragAndDrop />", () => {
   describe("given pills to drag and answers to drop on", () => {
-    it("puts the drag listeners on each pill's grip, named for a screen reader", () => {
+    it("puts the drag listeners on each whole pill, named for a screen reader", () => {
       renderWithI18n(<PoolAndAnswers />);
 
-      const grips = document.querySelectorAll(
+      const pills = document.querySelectorAll(
         "[aria-roledescription='draggable']",
       );
 
-      expect(grips).toHaveLength(2);
+      expect(pills).toHaveLength(2);
       expect(
         screen.getByRole("button", { name: "Przeciągnij: Kierowca" }),
-      ).toBe(grips[1]);
+      ).toBe(pills[1]);
+      expect(pills[1]).toBe(screen.getAllByTestId("orientation-pill")[1]);
       expect(screen.getByText(/Aby podnieść, naciśnij spację/)).toBeTruthy();
     });
 
@@ -47,12 +48,12 @@ describe("<EditorDragAndDrop />", () => {
       };
 
       renderWithI18n(<PoolAndAnswers onDrop={onDrop} />);
-      const grip = document.querySelectorAll<HTMLElement>(
+      const pill = document.querySelectorAll<HTMLElement>(
         "[aria-roledescription='draggable']",
       )[0];
 
-      grip.focus();
-      await press(grip, "Space", " ");
+      pill.focus();
+      await press(pill, "Space", " ");
       expect(screen.getAllByText("Rowerzysta")).toHaveLength(2);
 
       await press(document, "Space", " ");

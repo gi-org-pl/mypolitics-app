@@ -29,6 +29,73 @@ const loadConstants = async (
   return import("./survey");
 };
 
+// The slugs of the mocked quizzes are a value of the build as well.
+const loadSlugs = async (
+  quizMocks?: string,
+): Promise<typeof import("./survey")> => {
+  vi.resetModules();
+  vi.stubEnv("VITE_QUIZ_MOCKS", quizMocks);
+
+  return import("./survey");
+};
+
+const API_QUIZ_PROJECT_IDS = {
+  mypolitics: "5ab50822-e95e-4c7c-a1d6-14aceb68f108",
+  prezydencki2025: "69ef6c38-7292-4096-a9ef-a58e682dbfde",
+};
+
+describe("QUIZ_PROJECT_IDS", () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
+  it("holds the quizzes of the API and every mocked one in a build with VITE_QUIZ_MOCKS=true", async () => {
+    const { QUIZ_PROJECT_IDS, MOCKED_QUIZ_PROJECT_IDS } =
+      await loadSlugs("true");
+
+    expect(QUIZ_PROJECT_IDS).toEqual({
+      ...API_QUIZ_PROJECT_IDS,
+      ...MOCKED_QUIZ_PROJECT_IDS,
+    });
+  });
+
+  it.each([
+    ["unset", undefined],
+    ["empty", ""],
+    ["anything but true", "1"],
+  ])("holds the quizzes of the API only when VITE_QUIZ_MOCKS is %s", async (_, value) => {
+    const { QUIZ_PROJECT_IDS, MOCKED_QUIZ_PROJECT_IDS } =
+      await loadSlugs(value);
+
+    expect(QUIZ_PROJECT_IDS).toEqual(API_QUIZ_PROJECT_IDS);
+    expect(
+      Object.keys(MOCKED_QUIZ_PROJECT_IDS).filter(
+        (slug) => slug in QUIZ_PROJECT_IDS,
+      ),
+    ).toEqual([]);
+    expect(QUIZ_PROJECT_IDS).not.toHaveProperty("wyborczy-2023");
+    expect(QUIZ_PROJECT_IDS).not.toHaveProperty("warszawski-radar-wyborczy");
+  });
+
+  it("mocks the four electoral, the four worldview and the three social quizzes, each by the slug of the home page or its own", async () => {
+    const { MOCKED_QUIZ_PROJECT_IDS } = await loadSlugs("true");
+
+    expect(Object.keys(MOCKED_QUIZ_PROJECT_IDS)).toEqual([
+      "wyborczy-2023",
+      "warszawski-radar-wyborczy",
+      "eurowyborczy-2024",
+      "polityka-usa",
+      "2137values",
+      "600-pytan",
+      "polskie-lata-90",
+      "kraje-starozytne",
+      "preferencje-muzyczne",
+      "test-meskosci",
+      "filozoficzny",
+    ]);
+  });
+});
+
 describe("the constants of the survey session", () => {
   afterEach(() => {
     vi.unstubAllEnvs();

@@ -1,0 +1,168 @@
+import { expect, type Page, test } from "@playwright/test";
+
+import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
+import { openPage } from "../layout/openPage";
+import { ANSWER_COUNTS_ADDRESS, RESULT_LINK_ADDRESS } from "./mockSurveyApi";
+
+startWithDecidedConsent();
+
+// A quiz of the old site that the API does not have: the build the tests run
+// against has VITE_QUIZ_MOCKS=true (`playwright.config.ts`), so the app
+// answers it in the browser from its upload bundle
+// (`src/services/api/temporary-quiz-data/quiz-bundle-eurowyborczy-2024.json`),
+// and nothing about it may reach the API.
+const QUIZ_PATH = "/quizzes/eurowyborczy-2024";
+const QUIZ_NAME =
+  "#EuroWyborczy2024. Test poglądów na wybory europarlamentarne";
+const CATEGORIES = ["Ustrój", "Energetyka", "Klimat", "Migracja", "Obronność"];
+const QUESTION_COUNT = 30;
+const STRONGLY_AGREE = "Zdecydowanie za";
+// The committee every strongly agreeing answer leads to, as the quiz's
+// effects on the old site give it.
+const LEADER_NAME = "Lewica";
+const API_ADDRESS = "https://api.mypolitics.pl/**";
+const RESULT_ADDRESS = /\/results\/[0-9a-f-]{36}$/;
+// Longer than the stay of the loader, 6 seconds.
+const LEAVE_TIMEOUT_MS = 20_000;
+
+const getButton = (page: Page, name: string) =>
+  page.getByRole("main").getByRole("button", { name, exact: true });
+
+const getModule = (page: Page, name: string | RegExp) =>
+  page.getByRole("main").getByRole("region", { name, exact: true });
+
+// Every request to the API, which is never answered, and no answer counts or
+// result link either: the e-mail is skipped and the counts are optional.
+const blockApi = async (page: Page): Promise<string[]> => {
+  const requests: string[] = [];
+
+  await page.route(API_ADDRESS, (route) => {
+    requests.push(route.request().url());
+
+    return route.abort();
+  });
+  await page.route(`${ANSWER_COUNTS_ADDRESS}**`, (route) => route.abort());
+  await page.route(RESULT_LINK_ADDRESS, (route) => route.abort());
+
+  return requests;
+};
+
+// Answers every question with the strongest agreement, in the order the quiz
+// asks them, and turns the checkpoints off at the first one that appears. A
+// question is answered once its statement has left the screen.
+const answerEveryQuestion = async (page: Page) => {
+  const answers = page
+    .getByRole("main")
+    .getByRole("group")
+    .filter({
+      has: page.getByRole("button", { name: STRONGLY_AGREE, exact: true }),
+    });
+  const turnOff = getButton(page, "Wyłącz checkpointy");
+  const asked: string[] = [];
+
+  while (asked.length < QUESTION_COUNT) {
+    await expect(answers.or(turnOff).first()).toBeVisible();
+
+    if (await turnOff.isVisible()) {
+      await turnOff.click();
+      await expect(turnOff).toHaveCount(0);
+      continue;
+    }
+
+    const statement = (await answers.first().getAttribute("aria-label")) ?? "";
+
+    expect(asked).not.toContain(statement);
+    await answers
+      .first()
+      .getByRole("button", { name: STRONGLY_AGREE, exact: true })
+      .click();
+    asked.push(statement);
+    await expect(
+      page.getByRole("group", { name: statement, exact: true }),
+    ).toHaveCount(0);
+  }
+};
+
+const expectResult = async (page: Page) => {
+  await expect(
+    page.getByRole("heading", { level: 1, name: LEADER_NAME, exact: true }),
+  ).toBeVisible();
+
+  for (const name of [
+    "Komitety wyborcze",
+    "Ideologie",
+    /^(Federalizm|Eurosceptycyzm)/,
+  ]) {
+    await expect(getModule(page, name)).toBeVisible();
+  }
+
+  await expect(
+    getModule(page, "Komitety wyborcze").getByText(LEADER_NAME, {
+      exact: true,
+    }),
+  ).toBeVisible();
+};
+
+test.describe("Feature: A mocked quiz of the old site", () => {
+  // The scenario answers thirty questions and waits out the loader.
+  test.describe.configure({ timeout: 120_000 });
+
+  test("Scenario: A taker takes a mocked quiz and reads its result", async ({
+    page,
+  }) => {
+    let apiRequests: string[] = [];
+
+    await test.step("Given the API does not answer", async () => {
+      apiRequests = await blockApi(page);
+    });
+
+    await test.step("When the user opens the address of the European election quiz", async () => {
+      await openPage(page, QUIZ_PATH);
+    });
+
+    await test.step("Then they see the quiz and its categories to pick", async () => {
+      await expect(
+        page.getByRole("main").getByText(QUIZ_NAME, { exact: true }),
+      ).toBeVisible();
+
+      for (const category of CATEGORIES) {
+        await expect(getButton(page, category)).toBeVisible();
+      }
+    });
+
+    await test.step(`When they skip the categories and answer every question "${STRONGLY_AGREE}"`, async () => {
+      await getButton(page, "Pomiń").click();
+      await answerEveryQuestion(page);
+    });
+
+    await test.step("And they skip the demographics and the e-mail", async () => {
+      await expect(
+        page.getByRole("heading", { name: "Twoja tożsamość" }),
+      ).toBeVisible();
+      await getButton(page, "Pomiń").click();
+      await expect(
+        page.getByRole("heading", { name: "Zapisz swoje wyniki!" }),
+      ).toBeVisible();
+      await getButton(page, "Pomiń").click();
+    });
+
+    await test.step(`Then they land on their result, led by "${LEADER_NAME}", with the committees, the ideologies and the axis`, async () => {
+      await expect(page).toHaveURL(RESULT_ADDRESS, {
+        timeout: LEAVE_TIMEOUT_MS,
+      });
+      await expectResult(page);
+    });
+
+    await test.step("When they reload the result", async () => {
+      await page.reload();
+    });
+
+    await test.step("Then they see the same result", async () => {
+      await expectResult(page);
+    });
+
+    await test.step("And nothing was asked of the API", async () => {
+      expect(apiRequests).toEqual([]);
+    });
+  });
+});

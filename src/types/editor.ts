@@ -20,5 +20,16 @@ export interface EditorDraftValue {
   apply: (operation: DraftOperation) => void; // an operation of `utils/quiz-draft/operations`
   saveNow: () => Promise<boolean>; // saves at once; true when the stored draft is the one in memory
   reload: () => Promise<void>; // replaces the draft in memory with the stored one
+  // Send the draft for review or withdraw it: the pending save first, then
+  // the status at that revision; false when the save or the change failed.
+  requestReview: () => Promise<boolean>;
+  withdraw: () => Promise<boolean>;
   store: QuizDraftStore;
 }
+
+// Where the editor's page stands with reading its draft.
+export type DraftLoadState =
+  | { status: "loading" }
+  | { status: "ready"; draft: QuizDraft }
+  | { status: "not-found" } // no draft with this id in the store
+  | { status: "unreadable" }; // stored, but not readable by this app

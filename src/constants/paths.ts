@@ -12,7 +12,18 @@ export const PATHS = {
     next ? `/login?next=${encodeURIComponent(next)}` : "/login",
   quizzes: "/quizzes",
   quiz: (slug: string) => `/quizzes/${encodeURIComponent(slug)}`,
+  // The image of the link preview of a quiz, written when the app is built.
+  quizShareImage: (slug: string) =>
+    `/quizzes/${encodeURIComponent(slug)}/share.png`,
   result: (resultId: string) => `/results/${encodeURIComponent(resultId)}`,
+  // The quiz editor: the author's quizzes, a new one, a draft (with the tab
+  // open in it) and "Wypróbuj" of a draft.
+  editor: "/editor",
+  editorNew: "/editor/new",
+  editorDraft: (draftId: string, tab?: string) =>
+    `/editor/${encodeURIComponent(draftId)}${tab ? `?tab=${encodeURIComponent(tab)}` : ""}`,
+  editorTry: (draftId: string, tab?: string) =>
+    `/editor/${encodeURIComponent(draftId)}/try${tab ? `?tab=${encodeURIComponent(tab)}` : ""}`,
   debates: "/debates",
   polls: "https://polls.mypolitics.pl", // external
   whitepaperPDF: "https://mypolitics.pl/static/whitepaper.pdf", // external
