@@ -4,8 +4,9 @@ import type { Page, Request, Route } from "@playwright/test";
 // a flag of this mock, as the API's cookie would be: Google signs the person
 // in and sends them back to the site's home, as the API does, MOCK_PASSWORD
 // with the account's address signs in on the spot, and signing out ends it -
-// here or on every device. A change of the name or the language is kept.
-// Fictional account.
+// here or on every device. A change of the name or the language is kept, and
+// the account says which of the two ways started the session. Fictional
+// account.
 export const MOCK_ACCOUNT = {
   id: "0b6f3c4e-2d1a-4c55-9a3e-6f1d2b7c8e90",
   email: "ala.nowak@example.com",
@@ -121,6 +122,7 @@ export const mockAuthApi = async (
         });
       }
       session = true;
+      account = { ...account, signedInWith: "password" };
 
       return answer(route, 204);
     }
@@ -186,6 +188,7 @@ export const mockAuthApi = async (
     const address = route.request().url();
     googleStarts.push(address);
     session = true;
+    account = { ...account, signedInWith: "google" };
 
     const home = JSON.stringify(new URL("/", page.url()).toString());
 
