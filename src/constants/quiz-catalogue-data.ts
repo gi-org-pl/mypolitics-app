@@ -37,77 +37,77 @@ export const QUIZ_CATALOGUE_DATA: Record<string, QuizCatalogueData> = {
       {
         name: "Międzynarodowa socjalistka",
         imageUrl:
-          "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/identities/miedzynarodowy-socjalista-f.png",
+          "https://files.mypolitics.pl/frontend/public/icons/v2/identities/miedzynarodowy-socjalista-f.png",
       },
       {
         name: "Zielony postępowiec",
         imageUrl:
-          "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/identities/zielony-postepowiec-m.png",
+          "https://files.mypolitics.pl/frontend/public/icons/v2/identities/zielony-postepowiec-m.png",
       },
       {
         name: "Postępowa obywatelka",
         imageUrl:
-          "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/identities/postepowy-obywatel-f.png",
+          "https://files.mypolitics.pl/frontend/public/icons/v2/identities/postepowy-obywatel-f.png",
       },
       {
         name: "Postępowy pragmatyk",
         imageUrl:
-          "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/identities/postepowy-pragmatyk-m.png",
+          "https://files.mypolitics.pl/frontend/public/icons/v2/identities/postepowy-pragmatyk-m.png",
       },
       {
         name: "Euroentuzjastka",
         imageUrl:
-          "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/identities/euroentuzjasta-f.png",
+          "https://files.mypolitics.pl/frontend/public/icons/v2/identities/euroentuzjasta-f.png",
       },
       {
         name: "Centrowy demokrata",
         imageUrl:
-          "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/identities/centrowy-demokrata-m.png",
+          "https://files.mypolitics.pl/frontend/public/icons/v2/identities/centrowy-demokrata-m.png",
       },
       {
         name: "Społeczna patriotka",
         imageUrl:
-          "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/identities/spoleczny-patriota-f.png",
+          "https://files.mypolitics.pl/frontend/public/icons/v2/identities/spoleczny-patriota-f.png",
       },
       {
         name: "Demokratyczny libertarianin",
         imageUrl:
-          "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/identities/libertarianin-m.png",
+          "https://files.mypolitics.pl/frontend/public/icons/v2/identities/libertarianin-m.png",
       },
       {
         name: "Obrończyni tradycji",
         imageUrl:
-          "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/identities/obronca-tradycji-f.png",
+          "https://files.mypolitics.pl/frontend/public/icons/v2/identities/obronca-tradycji-f.png",
       },
       {
         name: "Narodowy egalitarysta",
         imageUrl:
-          "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/identities/narodowy-egalitarysta-m.png",
+          "https://files.mypolitics.pl/frontend/public/icons/v2/identities/narodowy-egalitarysta-m.png",
       },
       {
         name: "Konserwatywna wolnościowczni",
         imageUrl:
-          "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/identities/konserwatywny-wolnosciowiec-f.png",
+          "https://files.mypolitics.pl/frontend/public/icons/v2/identities/konserwatywny-wolnosciowiec-f.png",
       },
       {
         name: "Radykalny patriota",
         imageUrl:
-          "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/identities/radykalny-patriota-m.png",
+          "https://files.mypolitics.pl/frontend/public/icons/v2/identities/radykalny-patriota-m.png",
       },
       {
         name: "Narodowa konserwatystka",
         imageUrl:
-          "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/identities/narodowy-konserwatysta-f.png",
+          "https://files.mypolitics.pl/frontend/public/icons/v2/identities/narodowy-konserwatysta-f.png",
       },
       {
         name: "Suwerenny patriota",
         imageUrl:
-          "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/identities/suwerenny-patriota-m.png",
+          "https://files.mypolitics.pl/frontend/public/icons/v2/identities/suwerenny-patriota-m.png",
       },
       {
         name: "Skrajna tradycjonalistka",
         imageUrl:
-          "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/identities/skrajny-tradycjonalista-f.png",
+          "https://files.mypolitics.pl/frontend/public/icons/v2/identities/skrajny-tradycjonalista-f.png",
       },
     ],
   },
@@ -137,67 +137,67 @@ export const QUIZ_CATALOGUE_DATA: Record<string, QuizCatalogueData> = {
         name: "Maciej Maciak",
         color: "#7C1515",
         imageUrl:
-          "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/prezydencki2025/2/maciak.png",
+          "https://files.mypolitics.pl/frontend/public/icons/v2/prezydencki2025/2/maciak.png",
       },
       {
         name: "Artur Bartoszewicz",
         color: "#FF0000",
         imageUrl:
-          "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/prezydencki2025/2/bartoszewicz.png",
+          "https://files.mypolitics.pl/frontend/public/icons/v2/prezydencki2025/2/bartoszewicz.png",
       },
       {
         name: "Joanna Senyszyn",
         color: "#B30C06",
         imageUrl:
-          "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/prezydencki2025/2/senyszyn.png",
+          "https://files.mypolitics.pl/frontend/public/icons/v2/prezydencki2025/2/senyszyn.png",
       },
       {
         name: "Rafał Trzaskowski",
         color: "#D5213D",
         imageUrl:
-          "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/prezydencki2025/2/trzaskowski.png",
+          "https://files.mypolitics.pl/frontend/public/icons/v2/prezydencki2025/2/trzaskowski.png",
       },
       {
         name: "Magdalena Biejat",
         color: "#8ACE00",
         imageUrl:
-          "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/prezydencki2025/2/biejat.png",
+          "https://files.mypolitics.pl/frontend/public/icons/v2/prezydencki2025/2/biejat.png",
       },
       {
         name: "Karol Nawrocki",
         color: "#133970",
         imageUrl:
-          "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/prezydencki2025/2/nawrocki.png",
+          "https://files.mypolitics.pl/frontend/public/icons/v2/prezydencki2025/2/nawrocki.png",
       },
       {
         name: "Sławomir Mentzen",
         color: "#09162B",
         imageUrl:
-          "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/prezydencki2025/2/mentzen.png",
+          "https://files.mypolitics.pl/frontend/public/icons/v2/prezydencki2025/2/mentzen.png",
       },
       {
         name: "Adrian Zandberg",
         color: "#720546",
         imageUrl:
-          "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/prezydencki2025/2/zandberg.png",
+          "https://files.mypolitics.pl/frontend/public/icons/v2/prezydencki2025/2/zandberg.png",
       },
       {
         name: "Szymon Hołownia",
         color: "#F9C300",
         imageUrl:
-          "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/prezydencki2025/2/holownia.png",
+          "https://files.mypolitics.pl/frontend/public/icons/v2/prezydencki2025/2/holownia.png",
       },
       {
         name: "Marek Jakubiak",
         color: "#2C2666",
         imageUrl:
-          "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/prezydencki2025/2/jakubiak.png",
+          "https://files.mypolitics.pl/frontend/public/icons/v2/prezydencki2025/2/jakubiak.png",
       },
       {
         name: "Grzegorz Braun",
         color: "#A2781B",
         imageUrl:
-          "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/prezydencki2025/2/braun.png",
+          "https://files.mypolitics.pl/frontend/public/icons/v2/prezydencki2025/2/braun.png",
       },
     ],
   },
@@ -255,55 +255,55 @@ export const QUIZ_CATALOGUE_DATA: Record<string, QuizCatalogueData> = {
         name: "Gospodarcza prawica",
         color: "#9c27b0",
         imageUrl:
-          "https://fra1.digitaloceanspaces.com/orlow/frontend/public/icons/1696352330407-right-3.jpg",
+          "https://files.mypolitics.pl/frontend/public/icons/1696352330407-right-3.jpg",
       },
       {
         name: "Obyczajowa prawica",
         color: "#9c27b0",
         imageUrl:
-          "https://fra1.digitaloceanspaces.com/orlow/frontend/public/icons/1696352229033-2486.png",
+          "https://files.mypolitics.pl/frontend/public/icons/1696352229033-2486.png",
       },
       {
         name: "Prawica",
         color: "#03a9f4",
         imageUrl:
-          "https://fra1.digitaloceanspaces.com/orlow/frontend/public/icons/1696352265804-right-3.jpg",
+          "https://files.mypolitics.pl/frontend/public/icons/1696352265804-right-3.jpg",
       },
       {
         name: "Gospodarcza lewica",
         color: "#9c27b0",
         imageUrl:
-          "https://fra1.digitaloceanspaces.com/orlow/frontend/public/icons/1696352300656-sf_c3.jpg",
+          "https://files.mypolitics.pl/frontend/public/icons/1696352300656-sf_c3.jpg",
       },
       {
         name: "Obyczajowa lewica",
         color: "#9c27b0",
         imageUrl:
-          "https://fra1.digitaloceanspaces.com/orlow/frontend/public/icons/1696352309638-pobrane.png",
+          "https://files.mypolitics.pl/frontend/public/icons/1696352309638-pobrane.png",
       },
       {
         name: "Lewica",
         color: "#03a9f4",
         imageUrl:
-          "https://fra1.digitaloceanspaces.com/orlow/frontend/public/icons/1696352337411-sf_c3.jpg",
+          "https://files.mypolitics.pl/frontend/public/icons/1696352337411-sf_c3.jpg",
       },
       {
         name: "Konfederacja",
         color: "#0E223D",
         imageUrl:
-          "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/cdnv2-75302630_2113492512290681_1136577135410937856_n_5b73ff0615.png",
+          "https://files.mypolitics.pl/mypolitics2/cdnv2-75302630_2113492512290681_1136577135410937856_n_5b73ff0615.png",
       },
       {
         name: "Prawo i Sprawiedliwość",
         color: "#012B7F",
         imageUrl:
-          "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/cdnv2-pis_7f88c3bc85.png",
+          "https://files.mypolitics.pl/mypolitics2/cdnv2-pis_7f88c3bc85.png",
       },
       {
         name: "Trzecia Droga",
         color: "#45596B",
         imageUrl:
-          "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-Frame_166_cb73c708d3.png",
+          "https://files.mypolitics.pl/mypolitics2/public-Frame_166_cb73c708d3.png",
       },
     ],
   },
@@ -326,73 +326,73 @@ export const QUIZ_CATALOGUE_DATA: Record<string, QuizCatalogueData> = {
         name: "Tobiasz Bocheński",
         color: "#133970",
         imageUrl:
-          "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-bochenski_058334a9df.png",
+          "https://files.mypolitics.pl/mypolitics2/public-bochenski_058334a9df.png",
       },
       {
         name: "Magdalena Biejat",
         color: "#B5123F",
         imageUrl:
-          "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-biejat_6a5bce9957.png",
+          "https://files.mypolitics.pl/mypolitics2/public-biejat_6a5bce9957.png",
       },
       {
         name: "Przemysław Wipler",
         color: "#15253F",
         imageUrl:
-          "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-wipler_5f09d6c415.png",
+          "https://files.mypolitics.pl/mypolitics2/public-wipler_5f09d6c415.png",
       },
       {
         name: "Janusz Korwin-Mikke",
         color: "#0A0428",
         imageUrl:
-          "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-korwin_4d26147959.png",
+          "https://files.mypolitics.pl/mypolitics2/public-korwin_4d26147959.png",
       },
       {
         name: "Romuald Starosielec",
         color: "#86181B",
         imageUrl:
-          "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-starosielec_a44ca00ac7.png?315042.1999999881",
+          "https://files.mypolitics.pl/mypolitics2/public-starosielec_a44ca00ac7.png",
       },
       {
         name: "Lewica",
         color: "#B5123F",
         imageUrl:
-          "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-lewica_ca064d9efd.png?2906695.699999988",
+          "https://files.mypolitics.pl/mypolitics2/public-lewica_ca064d9efd.png",
       },
       {
         name: "Prawo i Sprawiedliwość",
         color: "#133970",
         imageUrl:
-          "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-pis_5afbad62f5.png?2924721",
+          "https://files.mypolitics.pl/mypolitics2/public-pis_5afbad62f5.png",
       },
       {
         name: "Koalicja Obywatelska",
         color: "#D5213D",
         imageUrl:
-          "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-ko_1_312ff88dae.png?2953781",
+          "https://files.mypolitics.pl/mypolitics2/public-ko_1_312ff88dae.png",
       },
       {
         name: "Konfederacja i Bezpartyjni",
         color: "#15253F",
         imageUrl:
-          "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-kib_133001c308.png?3060688.4000000358",
+          "https://files.mypolitics.pl/mypolitics2/public-kib_133001c308.png",
       },
       {
         name: "Ruch Naprawy Polski",
         color: "#86181B",
         imageUrl:
-          "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-rnp_d17ffd444b.png?3018371.600000024",
+          "https://files.mypolitics.pl/mypolitics2/public-rnp_d17ffd444b.png",
       },
       {
         name: "KORWiN",
         color: "#0A0428",
         imageUrl:
-          "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-ge_B_Qp_IMG_400x400_a1142e5503.jpg?3179975.199999988",
+          "https://files.mypolitics.pl/mypolitics2/public-ge_B_Qp_IMG_400x400_a1142e5503.jpg",
       },
       {
         name: "Rafał Trzaskowski",
         color: "#757575",
         imageUrl:
-          "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-trzaskowski_b8683368d0.png?5219280.900000036",
+          "https://files.mypolitics.pl/mypolitics2/public-trzaskowski_b8683368d0.png",
       },
     ],
   },
@@ -420,73 +420,73 @@ export const QUIZ_CATALOGUE_DATA: Record<string, QuizCatalogueData> = {
         name: "Pro-Euro",
         color: "#d7c314",
         imageUrl:
-          "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-pro_euro_762c7f1d08.png",
+          "https://files.mypolitics.pl/mypolitics2/public-pro_euro_762c7f1d08.png",
       },
       {
         name: "Anty-Euro",
         color: "#f44336",
         imageUrl:
-          "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-anty_euro_f4e4da13d0.png",
+          "https://files.mypolitics.pl/mypolitics2/public-anty_euro_f4e4da13d0.png",
       },
       {
         name: "Federalizm",
         color: "#3f51b5",
         imageUrl:
-          "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-federacja_c96aac7bff.png",
+          "https://files.mypolitics.pl/mypolitics2/public-federacja_c96aac7bff.png",
       },
       {
         name: "Paneuropeizm",
         color: "#03a9f4",
         imageUrl:
-          "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-paneuropeizm_9e054c64de.png",
+          "https://files.mypolitics.pl/mypolitics2/public-paneuropeizm_9e054c64de.png",
       },
       {
         name: "Eurosceptycyzm",
         color: "#795548",
         imageUrl:
-          "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-eurosceptyzm_8a826bb682.png",
+          "https://files.mypolitics.pl/mypolitics2/public-eurosceptyzm_8a826bb682.png",
       },
       {
         name: "Prawo i Sprawiedliwość",
         color: "#133970",
         imageUrl:
-          "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-pis_5afbad62f5.png",
+          "https://files.mypolitics.pl/mypolitics2/public-pis_5afbad62f5.png",
       },
       {
         name: "Koalicja Obywatelska",
         color: "#D5213D",
         imageUrl:
-          "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-ko_1_312ff88dae.png",
+          "https://files.mypolitics.pl/mypolitics2/public-ko_1_312ff88dae.png",
       },
       {
         name: "Konfederacja",
         color: "#081325",
         imageUrl:
-          "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/cdnv2-75302630_2113492512290681_1136577135410937856_n_5b73ff0615.png",
+          "https://files.mypolitics.pl/mypolitics2/cdnv2-75302630_2113492512290681_1136577135410937856_n_5b73ff0615.png",
       },
       {
         name: "Lewica",
         color: "#B5123F",
         imageUrl:
-          "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-lewica_ca064d9efd.png",
+          "https://files.mypolitics.pl/mypolitics2/public-lewica_ca064d9efd.png",
       },
       {
         name: "Trzecia Droga",
         color: "#2F4A5F",
         imageUrl:
-          "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-td_3a9b4b45b8.png",
+          "https://files.mypolitics.pl/mypolitics2/public-td_3a9b4b45b8.png",
       },
       {
         name: "PolExit",
         color: "#3FBF5A",
         imageUrl:
-          "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-pe_c7cdef26a8.png",
+          "https://files.mypolitics.pl/mypolitics2/public-pe_c7cdef26a8.png",
       },
       {
         name: "Bezpartyjni Samorządowcy",
         color: "#342D56",
         imageUrl:
-          "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-bp_02e6fef61d.png",
+          "https://files.mypolitics.pl/mypolitics2/public-bp_02e6fef61d.png",
       },
     ],
   },
@@ -595,97 +595,97 @@ export const QUIZ_CATALOGUE_DATA: Record<string, QuizCatalogueData> = {
         name: "Wolność",
         color: "#ffdf00",
         imageUrl:
-          "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453129331-wolnosc.png",
+          "https://files.mypolitics.pl/frontend/public/icons/1629453129331-wolnosc.png",
       },
       {
         name: "Bezpieczeństwo",
         color: "#014598",
         imageUrl:
-          "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453756404-slavery.png",
+          "https://files.mypolitics.pl/frontend/public/icons/1629453756404-slavery.png",
       },
       {
         name: "Leseferyzm",
         color: "#00dc7b",
         imageUrl:
-          "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453155653-demand.png",
+          "https://files.mypolitics.pl/frontend/public/icons/1629453155653-demand.png",
       },
       {
         name: "Regulacjonizm",
         color: "#d72400",
         imageUrl:
-          "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453187312-Regulacjonizm.png",
+          "https://files.mypolitics.pl/frontend/public/icons/1629453187312-Regulacjonizm.png",
       },
       {
         name: "Socjalizm",
         color: "#d72400",
         imageUrl:
-          "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453209123-Komunizm.png",
+          "https://files.mypolitics.pl/frontend/public/icons/1629453209123-Komunizm.png",
       },
       {
         name: "Kapitalizm",
         color: "#00dc7b",
         imageUrl:
-          "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453222993-Kapitalizm2.png",
+          "https://files.mypolitics.pl/frontend/public/icons/1629453222993-Kapitalizm2.png",
       },
       {
         name: "Wolny handel",
         color: "#00dc7b",
         imageUrl:
-          "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453271510-external-content.duckduckgo.png",
+          "https://files.mypolitics.pl/frontend/public/icons/1629453271510-external-content.duckduckgo.png",
       },
       {
         name: "Protekcjonizm",
         color: "#d72400",
         imageUrl:
-          "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453283738-Protekcjonizm.png",
+          "https://files.mypolitics.pl/frontend/public/icons/1629453283738-Protekcjonizm.png",
       },
       {
         name: "Decentralizacja",
         color: "#00dc7b",
         imageUrl:
-          "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453324580-Leseferyzm.png",
+          "https://files.mypolitics.pl/frontend/public/icons/1629453324580-Leseferyzm.png",
       },
       {
         name: "Centralizacja",
         color: "#d72400",
         imageUrl:
-          "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453354869-Etatyzm.png",
+          "https://files.mypolitics.pl/frontend/public/icons/1629453354869-Etatyzm.png",
       },
       {
         name: "Federalizm",
         color: "#ffdf00",
         imageUrl:
-          "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453371578-federal.png",
+          "https://files.mypolitics.pl/frontend/public/icons/1629453371578-federal.png",
       },
       {
         name: "Unitaryzm",
         color: "#014598",
         imageUrl:
-          "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453384595-unitary.png",
+          "https://files.mypolitics.pl/frontend/public/icons/1629453384595-unitary.png",
       },
       {
         name: "Indywidualizm",
         color: "#ffdf00",
         imageUrl:
-          "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453402279-individual.png",
+          "https://files.mypolitics.pl/frontend/public/icons/1629453402279-individual.png",
       },
       {
         name: "Kolektywizm",
         color: "#014598",
         imageUrl:
-          "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453416373-Rehabilitacja.png",
+          "https://files.mypolitics.pl/frontend/public/icons/1629453416373-Rehabilitacja.png",
       },
       {
         name: "Demokracja",
         color: "#ffdf00",
         imageUrl:
-          "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453488171-Demokracja.png",
+          "https://files.mypolitics.pl/frontend/public/icons/1629453488171-Demokracja.png",
       },
       {
         name: "Autorytaryzm",
         color: "#014598",
         imageUrl:
-          "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453515478-Autorytaryzm.png",
+          "https://files.mypolitics.pl/frontend/public/icons/1629453515478-Autorytaryzm.png",
       },
     ],
   },
@@ -781,13 +781,13 @@ export const QUIZ_CATALOGUE_DATA: Record<string, QuizCatalogueData> = {
         name: "Monarchizm",
         color: "#7851a9",
         imageUrl:
-          "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1642951672665-Monarchia%25202.png",
+          "https://files.mypolitics.pl/frontend/public/icons/1642951672665-Monarchia%25202.png",
       },
       {
         name: "Transhumanizm",
         color: "#0d6699",
         imageUrl:
-          "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641908892586-transhumanizm%25202.png",
+          "https://files.mypolitics.pl/frontend/public/icons/1641908892586-transhumanizm%25202.png",
       },
       {
         name: "Komunizm",
@@ -811,7 +811,7 @@ export const QUIZ_CATALOGUE_DATA: Record<string, QuizCatalogueData> = {
         name: "Socjalizm",
         color: "#e22f2c",
         imageUrl:
-          "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641907906840-Socjalizm%25202.png",
+          "https://files.mypolitics.pl/frontend/public/icons/1641907906840-Socjalizm%25202.png",
       },
       {
         name: "Kapitalizm",
@@ -823,13 +823,13 @@ export const QUIZ_CATALOGUE_DATA: Record<string, QuizCatalogueData> = {
         name: "Regulacjonizm",
         color: "#260099",
         imageUrl:
-          "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1642092912192-Regulacjonizm%25204.png",
+          "https://files.mypolitics.pl/frontend/public/icons/1642092912192-Regulacjonizm%25204.png",
       },
       {
         name: "Leseferyzm",
         color: "#aa51db",
         imageUrl:
-          "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1644831538000-Leseferyzm%25203.png",
+          "https://files.mypolitics.pl/frontend/public/icons/1644831538000-Leseferyzm%25203.png",
       },
       {
         name: "Wolność",
@@ -871,7 +871,7 @@ export const QUIZ_CATALOGUE_DATA: Record<string, QuizCatalogueData> = {
         name: "Progresywizm",
         color: "#9b59b6",
         imageUrl:
-          "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1647626424491-progresywizm%25203.png",
+          "https://files.mypolitics.pl/frontend/public/icons/1647626424491-progresywizm%25203.png",
       },
     ],
   },

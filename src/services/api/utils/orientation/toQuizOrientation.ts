@@ -4,6 +4,7 @@ import type {
 } from "@/services/api/schemas/orientation";
 import type { OrientationType, QuizOrientation } from "@/types/orientation";
 import { toOrientationColor } from "@/utils/orientation/toOrientationColor";
+import { toOwnImageUrl } from "@/utils/url/toOwnImageUrl";
 import { toWebAddress } from "@/utils/url/toWebAddress";
 
 import { toOrientationForms } from "./toOrientationForms";
@@ -14,6 +15,10 @@ const ORIENTATION_TYPES: Record<OrientationTypeResponse, OrientationType> = {
   IDENTITY: "identity",
   COMPASS: "compass",
 };
+
+// The images are read from the app's own image host (`toOwnImageUrl`).
+const toImageUrl = (address?: string): string | undefined =>
+  toOwnImageUrl(toWebAddress(address));
 
 export const toQuizOrientation = (
   response: OrientationResponse,
@@ -33,8 +38,8 @@ export const toQuizOrientation = (
 
   const nameForms = toOrientationForms(packedName?.m, packedName?.f);
   const imageUrlForms = toOrientationForms(
-    toWebAddress(packedImage?.m),
-    toWebAddress(packedImage?.f),
+    toImageUrl(packedImage?.m),
+    toImageUrl(packedImage?.f),
   );
 
   return {
@@ -42,7 +47,7 @@ export const toQuizOrientation = (
     type: response.type ? ORIENTATION_TYPES[response.type] : "other",
     name: nameForms ? undefined : (plainName ?? packedName?.name),
     nameForms,
-    imageUrl: imageUrlForms ? undefined : toWebAddress(plainImage),
+    imageUrl: imageUrlForms ? undefined : toImageUrl(plainImage),
     imageUrlForms,
     color: toOrientationColor(response.color),
     description:

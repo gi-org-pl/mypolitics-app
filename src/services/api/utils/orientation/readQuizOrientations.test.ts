@@ -217,9 +217,9 @@ describe("readQuizOrientations()", () => {
         },
         imageUrlForms: {
           masculine:
-            "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/identities/miedzynarodowy-socjalista-m.png",
+            "https://files.mypolitics.pl/frontend/public/icons/v2/identities/miedzynarodowy-socjalista-m.png",
           feminine:
-            "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/identities/miedzynarodowy-socjalista-f.png",
+            "https://files.mypolitics.pl/frontend/public/icons/v2/identities/miedzynarodowy-socjalista-f.png",
         },
         description: expect.stringMatching(
           /^Twoje poglądy opierają się na .* współpracę międzynarodową\.$/,
@@ -237,7 +237,7 @@ describe("readQuizOrientations()", () => {
         type: "party",
         name: "Razem",
         imageUrl:
-          "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/razem.png",
+          "https://files.mypolitics.pl/frontend/public/icons/v2/razem.png",
         color: "#870F57",
         description: expect.stringMatching(
           /^Partia Razem to .*\n\nWspółprzewodniczącymi .* Młodzi Razem\.$/s,
@@ -251,7 +251,7 @@ describe("readQuizOrientations()", () => {
         type: "ideology",
         name: "Zielona Gospodarka",
         imageUrl:
-          "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/zielona-gospodarka.svg",
+          "https://files.mypolitics.pl/frontend/public/icons/v2/zielona-gospodarka.svg",
         description: expect.stringMatching(/^Zielona gospodarka to podejście/),
         isOfficial: false,
         isHidden: false,
@@ -270,7 +270,7 @@ describe("readQuizOrientations()", () => {
         type: "party",
         name: "Artur Bartoszewicz",
         imageUrl:
-          "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/prezydencki2025/2/bartoszewicz.png",
+          "https://files.mypolitics.pl/frontend/public/icons/v2/prezydencki2025/2/bartoszewicz.png",
         color: "#FF0000",
         description:
           'Ekonomista, doktor nauk ekonomicznych, wykładowca akademicki, ekspert w zakresie polityki publicznej. Kandydat bezpartyjny, proponuje program oparty na tzw. "trzech siódemkach".',
@@ -302,7 +302,7 @@ describe("readQuizOrientations()", () => {
         type: "identity",
         name: "Konserwatywny państwowiec",
         imageUrl:
-          "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/identities/konserwatywny-panstwowiec.png",
+          "https://files.mypolitics.pl/frontend/public/icons/v2/identities/konserwatywny-panstwowiec.png",
         description: expect.stringMatching(
           /^Twój wymarzony prezydent to lider, .*\. \n\nStawia na bliską .* narodowy interes\.$/s,
         ),

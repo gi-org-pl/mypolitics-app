@@ -1,4 +1,4 @@
-import type { ImageKind } from "@/types/common";
+import type { ImageKind, ImageStore } from "@/types/common";
 
 // Athena's Avatar draws a person in place of an image that fails to load. An
 // orientation is not a person, and where it has no image the modules draw
@@ -24,3 +24,25 @@ export const AVATAR_IMAGE_FIT_CLASS_NAMES: Record<ImageKind, string> = {
   picture: "",
   glyph: "[&>img]:object-scale-down",
 };
+
+// The host the app loads the images of quizzes from: a host of the app's own
+// domain, so that showing a quiz sends nothing to another company before the
+// visitor has chosen in the cookie settings. It serves the storage space the
+// images were uploaded to (`orlow`, DigitalOcean Spaces, fra1) under the same
+// object keys.
+export const OWN_IMAGE_ORIGIN = "https://files.mypolitics.pl";
+
+// Where the data of quizzes says their images are: each place by its host and
+// the path its object keys start after. An image there is read from
+// `OWN_IMAGE_ORIGIN` at the same key. These are the own host itself, the
+// space `orlow` under its three addresses, and two older copies - the space
+// `mypolitics-cdn` of the same region and the S3 bucket of that name - whose
+// every image the space `orlow` holds under the same key.
+export const IMAGE_STORES: readonly ImageStore[] = [
+  { host: "files.mypolitics.pl", pathPrefix: "/" },
+  { host: "orlow.fra1.cdn.digitaloceanspaces.com", pathPrefix: "/" },
+  { host: "orlow.fra1.digitaloceanspaces.com", pathPrefix: "/" },
+  { host: "fra1.digitaloceanspaces.com", pathPrefix: "/orlow/" },
+  { host: "fra1.digitaloceanspaces.com", pathPrefix: "/mypolitics-cdn/" },
+  { host: "mypolitics-cdn.s3-eu-central-1.amazonaws.com", pathPrefix: "/" },
+];
