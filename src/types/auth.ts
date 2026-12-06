@@ -144,3 +144,143 @@ export interface AuthIntent {
 // The actions that need an account are the keys of AUTH_INTENTS: adding one
 // is one entry there.
 export type AuthIntentKey = keyof typeof AUTH_INTENTS;
+
+// The accounts of the API (mypolitics-survey-producer-api): Google, or an
+// e-mail address and a password. The provider-only types above belong to the
+// stand-in client and leave once the app runs on the API.
+
+export type AccountLanguage = "pl" | "en"; // the language of the account's e-mails
+export type AccountRole = "CREATOR" | "REVIEWER" | "ADMIN";
+export type SignInMethod = "password" | "google"; // how the current session started
+
+// The account of the session, as the API describes it. The name is private:
+// the API uses it only in e-mails to the person. There is no photo.
+export interface Account {
+  id: string;
+  email: string;
+  name: string;
+  language: AccountLanguage;
+  emailVerified: boolean;
+  signedInWith: SignInMethod;
+  termsUpToDate: boolean; // false: the person has to accept the current terms
+  mfaEnabled: boolean;
+  roles: AccountRole[];
+}
+
+export interface PasswordCredentials {
+  email: string;
+  password: string;
+}
+
+// A new account with an e-mail address and a password. The two declarations
+// are part of the type, so a registration can never be sent without them.
+export interface Registration {
+  name: string;
+  email: string;
+  password: string;
+  language: AccountLanguage;
+  termsVersion: string;
+  isAtLeast16: true;
+  captchaToken?: string; // sent only when the page has a captcha
+}
+
+// The token of an e-mail link (address confirmation, password reset) and the
+// password the person sets with it.
+export interface EmailLinkSubmission {
+  token: string;
+  password: string;
+}
+
+export type MfaCode = { code: string } | { recoveryCode: string };
+
+// Where the browser starts a Google sign-in. The terms version and the
+// declaration of age let the API create an account for a Google identity it
+// does not know yet; without them it sends the person back with
+// `terms_required`.
+export interface GoogleSignInOptions {
+  language: AccountLanguage;
+  termsVersion?: string;
+  isAtLeast16?: true;
+}
+
+// How a request of the account client failed, besides its own outcomes.
+export type AccountRequestFailure =
+  | { kind: "rate-limited"; retryAfterSeconds?: number }
+  | { kind: "failed" };
+
+export type PasswordSignInOutcome =
+  | { kind: "signed-in"; account: Account }
+  | { kind: "mfa-required"; challenge: string }
+  | { kind: "invalid-credentials" }
+  | { kind: "email-not-verified" }
+  | { kind: "suspended" }
+  | AccountRequestFailure;
+
+export type MfaSignInOutcome =
+  | { kind: "signed-in"; account: Account }
+  | { kind: "invalid-code" }
+  | { kind: "expired" } // the challenge is gone: sign in with the password again
+  | AccountRequestFailure;
+
+export type RegisterOutcome =
+  | { kind: "accepted" } // also for an address that has an account
+  | { kind: "invalid"; fields: string[] } // the fields the API refused
+  | { kind: "terms-outdated"; currentTermsVersion?: string }
+  | { kind: "captcha-failed" }
+  | { kind: "captcha-unavailable" }
+  | AccountRequestFailure;
+
+// A request that sends an e-mail: the API accepts it whether or not an
+// account has the address.
+export type EmailRequestOutcome = { kind: "accepted" } | AccountRequestFailure;
+
+export type EmailLinkOutcome =
+  | { kind: "done" }
+  | { kind: "invalid-token" } // wrong, used or expired
+  | AccountRequestFailure;
+
+export type AcceptTermsOutcome =
+  | { kind: "done" }
+  | { kind: "terms-outdated"; currentTermsVersion?: string }
+  | { kind: "failed" };
+
+// A failed request to the account endpoints, as far as the app reads it.
+export type AccountFailure =
+  | {
+      kind: "reply";
+      status: number;
+      reason?: string; // context.reason of the API
+      message?: string;
+      retryAfterSeconds?: number;
+      currentTermsVersion?: string;
+      invalidFields: string[];
+    }
+  | { kind: "no-reply" }; // no connection, a timeout, or an aborted request
+
+// Everything the app asks of the API's accounts. Every call but getSession
+// and signOut settles with an outcome and never rejects.
+export interface AccountClient {
+  // The account of this browser's session, or null without one. Rejects
+  // when the API cannot be reached or answers what cannot be read.
+  getSession: () => Promise<Account | null>;
+  signInWithPassword: (
+    credentials: PasswordCredentials,
+  ) => Promise<PasswordSignInOutcome>;
+  completeMfaSignIn: (
+    challenge: string,
+    code: MfaCode,
+  ) => Promise<MfaSignInOutcome>;
+  // The address the browser opens to sign in with Google. It is a page of
+  // the API that leads to Google and back, never a request of the app.
+  getGoogleSignInUrl: (options: GoogleSignInOptions) => string;
+  register: (registration: Registration) => Promise<RegisterOutcome>;
+  resendVerification: (email: string) => Promise<EmailRequestOutcome>;
+  verifyEmail: (submission: EmailLinkSubmission) => Promise<EmailLinkOutcome>;
+  requestPasswordReset: (email: string) => Promise<EmailRequestOutcome>;
+  confirmPasswordReset: (
+    submission: EmailLinkSubmission,
+  ) => Promise<EmailLinkOutcome>;
+  acceptTerms: (termsVersion: string) => Promise<AcceptTermsOutcome>;
+  // Rejects when the session could not be ended.
+  signOut: () => Promise<void>;
+}

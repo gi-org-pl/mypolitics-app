@@ -1,13 +1,13 @@
 import axios from "axios";
 
-import { API_TIMEOUT_MS, DEFAULT_API_URL } from "@/constants/api";
+import { API_TIMEOUT_MS } from "@/constants/api";
 import { loadTemporaryMockedQuizzes } from "@/services/api/temporary-quiz-data";
 import { toApiFailure } from "@/services/api/utils/error/toApiFailure";
 import { createLazyAdapter } from "@/services/api/utils/request/createLazyAdapter";
-import { toTrimmedText } from "@/utils/text/toTrimmedText";
+import { toApiBaseUrl } from "@/services/api/utils/request/toApiBaseUrl";
 
 export const apiClient = axios.create({
-  baseURL: toTrimmedText(import.meta.env.VITE_API_URL) ?? DEFAULT_API_URL,
+  baseURL: toApiBaseUrl(import.meta.env.VITE_API_URL),
   timeout: API_TIMEOUT_MS,
   transitional: { clarifyTimeoutError: true },
 });
