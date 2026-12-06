@@ -36,11 +36,15 @@ export const SingleMode: Story = {
 };
 
 export const PhoneCompactEmpty: Story = {
-  args: { isCompact: true },
+  args: { isCompact: true, isSingle: true },
 };
 
 export const PhoneCompactFilled: Story = {
-  args: { isCompact: true, orientations: [investments] },
+  args: { isCompact: true, isSingle: true, orientations: [investments] },
+};
+
+export const CompactRow: Story = {
+  args: { isCompact: true, orientations: [investments, committee] },
 };
 
 export const StackedAtTheEnd: Story = {

@@ -1,7 +1,7 @@
 import { Input } from "@gi-org-pl/athena";
 import { useLingui } from "@lingui/react/macro";
 
-import { ORIENTATION_INPUT_CLASS_NAME } from "../OrientationForm.constants";
+import { EDITOR_INPUT_CLASS_NAME } from "@/constants/editor";
 import type { OrientationNameFieldProps } from "./OrientationNameField.types";
 
 // "Nazwa" of the orientation form. Under it, at most one line: what is
@@ -33,7 +33,7 @@ export const OrientationNameField = ({
       isError={isMissing}
       errorText={isMissing ? t`Podaj nazwę orientacji.` : undefined}
       helper={hint}
-      className={ORIENTATION_INPUT_CLASS_NAME}
+      className={EDITOR_INPUT_CLASS_NAME}
       onChange={onChange}
     />
   );
