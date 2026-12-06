@@ -90,6 +90,20 @@ yarn dev
 
 Open [http://localhost:5173](http://localhost:5173) with your browser to see the result.
 
+### Signing in locally
+
+The session is a cookie of the API that the page cannot read, so every account request is sent with credentials, and the API has to answer it with CORS for the page's own origin. The production API (`https://api.mypolitics.pl`, the default `VITE_API_URL`) allows only `https://mypolitics.pl` and `https://dev.mypolitics.pl`, and its cookie is not sent from `localhost` anyway, so `yarn dev` against it always shows the signed-out state.
+
+To sign in on your machine, run the API locally (mypolitics-survey-producer-api, at `http://localhost`) and point the app at it:
+
+```bash
+VITE_API_URL=http://localhost/api yarn dev
+```
+
+Outside production the API's cookie is `mp_session` without `Secure`, and `localhost:5173` and `localhost` are the same site, so the cookie travels; the API also has to allow the origin `http://localhost:5173` in CORS (asked of the API; until then it allows `http://localhost` only). In the API's `.env`, `FRONTEND_URL=http://localhost:5173` brings a Google sign-in back to the development server, and `USE_GOOGLE_CONNECTION=false` signs in through the API's local stand-in of Google.
+
+The unit tests use fakes of the client (`src/utils/vitest/auth/`), the stories a client that reaches no server (`createOfflineAuthClient`), and the end-to-end tests answer the account endpoints in the browser (`e2e/account/mockAuthApi.ts`).
+
 ## Environment variables
 
 The app is configured at build time with Vite variables. Every variable is optional: a variable that is unset, empty or blank falls back to its default.
