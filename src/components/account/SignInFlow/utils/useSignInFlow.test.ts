@@ -75,4 +75,36 @@ describe("useSignInFlow()", () => {
       expect(goToUrl).toHaveBeenCalledOnce();
     });
   });
+
+  describe("given the page comes back from the browser's cache", () => {
+    const pageShow = (persisted: boolean) =>
+      Object.assign(new Event("pageshow"), { persisted });
+
+    it("is ready for a new press and no longer busy", () => {
+      const { result, onBusyChange } = renderFlow();
+      act(() => result.current.chooseProvider("google"));
+
+      act(() => {
+        window.dispatchEvent(pageShow(true));
+      });
+
+      expect(result.current.state).toEqual({});
+      expect(onBusyChange).toHaveBeenLastCalledWith(false);
+
+      act(() => result.current.chooseProvider("google"));
+
+      expect(goToUrl).toHaveBeenCalledTimes(2);
+    });
+
+    it("keeps waiting on a page that was loaded anew", () => {
+      const { result } = renderFlow();
+      act(() => result.current.chooseProvider("google"));
+
+      act(() => {
+        window.dispatchEvent(pageShow(false));
+      });
+
+      expect(result.current.state).toEqual({ waitingFor: "google" });
+    });
+  });
 });

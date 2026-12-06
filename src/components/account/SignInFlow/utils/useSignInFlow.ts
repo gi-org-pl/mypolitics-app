@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import type { IdentityProvider } from "@/types/auth";
 import { toAccountLanguage } from "@/utils/auth/toAccountLanguage";
@@ -21,6 +21,22 @@ export const useSignInFlow = ({
   const { client } = useAuthSession();
   const { i18n } = useLingui();
   const [state, setState] = useState<SignInFlowState>({});
+
+  // A browser that kept the page in its cache shows it again as it was left
+  // when the person comes back from the provider with the back button: the
+  // card is ready for a new press, not waiting.
+  useEffect(() => {
+    const onPageShow = (event: PageTransitionEvent) => {
+      if (!event.persisted) return;
+
+      setState({});
+      onBusyChange?.(false);
+    };
+
+    window.addEventListener("pageshow", onPageShow);
+
+    return () => window.removeEventListener("pageshow", onPageShow);
+  }, [onBusyChange]);
 
   const chooseProvider = (provider: IdentityProvider) => {
     if (state.waitingFor) return;

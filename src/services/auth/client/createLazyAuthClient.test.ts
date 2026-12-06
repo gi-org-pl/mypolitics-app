@@ -94,6 +94,19 @@ describe("createLazyAuthClient()", () => {
 
       await expect(client.getSession()).rejects.toThrow("offline");
     });
+
+    it("downloads it again on the next request", async () => {
+      const { real } = createLoaded();
+      const load = vi
+        .fn<() => Promise<AccountClient>>()
+        .mockRejectedValueOnce(new Error("offline"))
+        .mockResolvedValueOnce(real);
+      const client = createLazyAuthClient(load, "https://api.test");
+
+      await expect(client.getSession()).rejects.toThrow("offline");
+      await expect(client.getSession()).resolves.toEqual(createAuthAccount());
+      expect(load).toHaveBeenCalledTimes(2);
+    });
   });
 
   describe("given no base address", () => {
