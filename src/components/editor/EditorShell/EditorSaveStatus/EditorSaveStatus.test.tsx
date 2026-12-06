@@ -82,4 +82,59 @@ describe("<EditorSaveStatus />", () => {
       expect(screen.queryByRole("button")).toBeNull();
     });
   });
+
+  describe("given a send the API did not take", () => {
+    it("says it was not sent, and not that the draft is saved", () => {
+      renderStatus({ error: "remote", isReady: true });
+
+      expect(screen.getByRole("status")).toHaveTextContent(
+        "Nie wysłano do sprawdzenia - spróbuj za chwilę",
+      );
+      expect(screen.getByRole("status")).not.toHaveTextContent("zapisano");
+    });
+  });
+
+  describe("given a send refused for a language the API does not have", () => {
+    it("says German cannot be sent yet", () => {
+      renderStatus({ error: "unsupported-language" });
+
+      expect(screen.getByRole("status")).toHaveTextContent(
+        "Nie wysłano: języka niemieckiego nie da się jeszcze wysłać",
+      );
+    });
+  });
+
+  describe("given an error that is not a refused send", () => {
+    it("still says the draft is saved", () => {
+      renderStatus({ error: "storage" });
+
+      expect(screen.getByRole("status")).toHaveTextContent("Szkic · zapisano");
+    });
+
+    it("does not say a send failed while the draft is still being saved", () => {
+      renderStatus({ error: "remote", saveStatus: "saving" });
+
+      expect(screen.getByRole("status")).toHaveTextContent("Zapisywanie…");
+      expect(screen.getByRole("status")).not.toHaveTextContent("Nie wysłano");
+    });
+  });
+
+  describe("given a withdrawal the API did not take", () => {
+    it("says the quiz still waits", () => {
+      renderStatus({ quizStatus: "in_review", error: "remote" });
+
+      expect(screen.getByRole("status")).toHaveTextContent(
+        "Czeka na sprawdzenie",
+      );
+      expect(screen.getByRole("status")).toHaveTextContent(
+        "Nie wycofano - spróbuj za chwilę",
+      );
+    });
+
+    it("says nothing of a withdrawal for another error", () => {
+      renderStatus({ quizStatus: "in_review", error: "unsupported-language" });
+
+      expect(screen.getByRole("status")).not.toHaveTextContent("Nie wycofano");
+    });
+  });
 });

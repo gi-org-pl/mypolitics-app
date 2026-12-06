@@ -16,6 +16,7 @@ export const AuthEmailSentCard = ({
   isResending,
   signInHref,
   headingLevel,
+  children,
   onResend,
 }: AuthEmailSentCardProps) => {
   const { t } = useLingui();
@@ -39,6 +40,7 @@ export const AuthEmailSentCard = ({
         </Button>
         <AuthSwitchLink label={t`Wróć do logowania`} to={signInHref} />
       </div>
+      {children}
     </AuthCard>
   );
 };

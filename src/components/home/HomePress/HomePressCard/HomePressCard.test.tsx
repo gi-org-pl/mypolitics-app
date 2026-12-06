@@ -56,6 +56,19 @@ describe("<HomePressCard />", () => {
     });
   });
 
+  describe("given an outlet without a logo file", () => {
+    it("shows no picture, the outlet named under the headline", () => {
+      const { container } = renderWithI18n(
+        <HomePressCard
+          entry={{ ...ARTICLE, outlet: "Antyweb", logoUrl: undefined }}
+        />,
+      );
+
+      expect(container.querySelector("img")).toBeNull();
+      expect(screen.getByText("Antyweb")).toBeInTheDocument();
+    });
+  });
+
   describe("given a video", () => {
     it("says it is a video next to the outlet and in the link's name", () => {
       renderWithI18n(

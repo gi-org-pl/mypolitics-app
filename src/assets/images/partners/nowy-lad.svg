@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="YT_AUDIOTEKA" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="227.77 215.44 1464.7 325.27">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #1d1d1b;
+      }
+
+      .cls-2 {
+        fill: url(#Gradient_bez_nazwy_49-2);
+      }
+
+      .cls-3 {
+        fill: url(#Gradient_bez_nazwy_49);
+      }
+
+      .cls-4 {
+        fill: url(#Gradient_bez_nazwy_122);
+      }
+    </style>
+    <linearGradient id="Gradient_bez_nazwy_49" data-name="Gradient bez nazwy 49" x1="732.93" y1="456.24" x2="822.09" y2="301.82" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1d1d1b" stop-opacity="0"/>
+      <stop offset=".38" stop-color="#1d1d1b" stop-opacity=".07"/>
+      <stop offset=".44" stop-color="#1d1d1b" stop-opacity=".27"/>
+      <stop offset=".64" stop-color="#1d1d1b" stop-opacity=".81"/>
+      <stop offset=".79" stop-color="#1d1d1b"/>
+    </linearGradient>
+    <linearGradient id="Gradient_bez_nazwy_49-2" data-name="Gradient bez nazwy 49" x1="847.91" y1="462.73" x2="940.56" y2="302.27" xlink:href="#Gradient_bez_nazwy_49"/>
+    <linearGradient id="Gradient_bez_nazwy_122" data-name="Gradient bez nazwy 122" x1="970.85" y1="460.28" x2="1091.21" y2="274.93" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1d1d1b" stop-opacity="0"/>
+      <stop offset=".3" stop-color="#1d1d1b" stop-opacity=".07"/>
+      <stop offset=".49" stop-color="#1d1d1b" stop-opacity=".71"/>
+      <stop offset=".63" stop-color="#1d1d1b"/>
+    </linearGradient>
+  </defs>
+  <polygon class="cls-1" points="379.84 228.11 379.84 359.59 305.28 228.11 291.13 228.11 227.77 228.11 227.77 456.23 291.13 456.23 291.13 326.53 374.64 456.23 379.84 456.23 434.65 456.23 443.21 456.23 443.21 228.11 379.84 228.11"/>
+  <polygon class="cls-1" points="789.73 456.23 723.05 456.23 658.45 278.81 725.15 278.81 789.73 456.23"/>
+  <polygon class="cls-3" points="720.3 448.94 786.08 456.23 836.82 316.82 782.23 278.81 720.3 448.94"/>
+  <polygon class="cls-2" points="836.65 456.23 904.27 456.23 955 316.82 901.11 279.49 836.65 456.23"/>
+  <polygon class="cls-4" points="964.08 455.88 1032.61 456.23 1097.18 278.81 1029.56 278.81 964.08 455.88"/>
+  <polygon class="cls-1" points="913.2 456.23 846.83 456.23 782.23 278.81 848.62 278.81 913.2 456.23"/>
+  <polygon class="cls-1" points="1261.89 399.48 1185.74 399.48 1185.74 354.54 1236.43 319.31 1236.43 266.09 1185.74 301.59 1185.74 228.11 1122.37 228.11 1122.37 347.83 1097.18 365.34 1097.18 418.19 1122.37 400.55 1122.37 456.23 1185.74 456.23 1185.74 456.22 1261.89 456.2 1261.89 399.48"/>
+  <polygon class="cls-1" points="967.83 279.02 901.11 279.49 965.47 456.23 934.29 540.71 1001.86 540.71 1032.61 456.23 967.83 279.02"/>
+  <path class="cls-1" d="M563.4,266.13c-66.2,0-107.72,31.62-107.72,101.38s41.53,101.38,107.72,101.38,107.72-31.62,107.72-101.38-41.53-101.38-107.72-101.38ZM563.4,418.21c-33.24,0-44.36-20-44.36-50.69s11.12-50.69,44.36-50.69,44.36,20,44.36,50.69-11.12,50.69-44.36,50.69Z"/>
+  <path class="cls-1" d="M1473.68,278.81h-63.37l.7,14.64c-15.84-15.8-36.77-26.33-61.15-26.09h0c-45.81,0-88.21,30.4-88.21,100.16h0c0,69.76,42.4,100.16,88.21,100.16h0c24.38.25,45.31-10.28,61.15-26.09l-.7,14.64h63.37l-.61-88.71.61-88.71ZM1372,418.21c-33.24,0-44.36-20-44.36-50.69,0-30.69,11.12-50.69,44.36-50.69s44.36,20,44.36,50.69-11.12,50.69-44.36,50.69Z"/>
+  <path class="cls-1" d="M1692.47,215.44h-63.36l1.85,79.16c-15.97-16.44-37.33-27.5-62.3-27.24h0c-45.81,0-88.21,30.4-88.21,100.16h0c0,69.76,42.4,100.16,88.21,100.16h0c24.38.25,45.31-10.28,61.15-26.09l-.7,14.64h63.36l-.61-88.71.61-152.07ZM1590.79,418.21c-33.24,0-44.36-20-44.36-50.69,0-30.69,11.12-50.69,44.36-50.69s44.36,20,44.36,50.69-11.12,50.69-44.36,50.69Z"/>
+</svg>

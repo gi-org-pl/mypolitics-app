@@ -1,6 +1,7 @@
 import type { MetaArgs } from "react-router";
 
 import { FeaturesList } from "@/components/home/FeaturesList/FeaturesList";
+import { HomeContact } from "@/components/home/HomeContact/HomeContact";
 import { HomeEditorPromo } from "@/components/home/HomeEditorPromo/HomeEditorPromo";
 import { HomeFeatured } from "@/components/home/HomeFeatured/HomeFeatured";
 import { HomeHero } from "@/components/home/HomeHero/HomeHero";
@@ -68,13 +69,15 @@ export default function HomePage() {
 
       <FeaturesList features={features} />
 
-      <PartnersList sections={HOME_PARTNER_SECTIONS} />
-
       <HomeQuizzes quizzes={others} catalogue={QUIZ_CATALOGUE} />
 
       <HomeEditorPromo onOpen={openEditor} />
 
       <HomePress entries={HOME_PRESS} />
+
+      <PartnersList sections={HOME_PARTNER_SECTIONS} />
+
+      <HomeContact />
     </div>
   );
 }

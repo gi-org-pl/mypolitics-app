@@ -319,4 +319,20 @@ describe("<EditorShell />", () => {
       expect(screen.getAllByRole("link", { name: "Wypróbuj" })).toHaveLength(1);
     });
   });
+
+  describe("given a send the API did not take", () => {
+    it("tells the author in the status line", () => {
+      renderWithI18n(
+        <EditorShellScene
+          value={createEditorDraftValue(createTestDraft(), "saved", "remote")}
+        >
+          <EditorShell panels={PANELS} />
+        </EditorShellScene>,
+      );
+
+      expect(screen.getByRole("status")).toHaveTextContent(
+        "Nie wysłano do sprawdzenia - spróbuj za chwilę",
+      );
+    });
+  });
 });

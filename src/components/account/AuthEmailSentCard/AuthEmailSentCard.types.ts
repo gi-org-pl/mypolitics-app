@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { AuthNoticeProps } from "@/components/account/AuthNotice/AuthNotice.types";
 
 export interface AuthEmailSentCardProps {
@@ -7,5 +8,6 @@ export interface AuthEmailSentCardProps {
   isResending: boolean;
   signInHref: string;
   headingLevel?: 1 | 2;
+  children?: ReactNode; // what stands under the buttons (Google)
   onResend: () => void;
 }

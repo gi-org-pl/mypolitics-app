@@ -177,10 +177,18 @@ export const useDraftAutosave = (
       ownRevisionRef.current = undefined;
 
       if (!result.ok) {
-        changeStatus(
-          result.error === "conflict" ? "conflict" : "failed",
-          result.error,
-        );
+        // The API did not take the change: the draft is saved and stays as
+        // it was, only the reason is kept for the status line.
+        if (
+          result.error === "remote" ||
+          result.error === "unsupported-language"
+        )
+          changeStatus(statusRef.current, result.error);
+        else
+          changeStatus(
+            result.error === "conflict" ? "conflict" : "failed",
+            result.error,
+          );
 
         return false;
       }
