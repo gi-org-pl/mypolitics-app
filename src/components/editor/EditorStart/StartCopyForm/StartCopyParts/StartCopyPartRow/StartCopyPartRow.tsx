@@ -17,7 +17,7 @@ export const StartCopyPartRow = ({
   return (
     <div className="flex flex-col gap-1.5">
       <label className="flex min-h-12 cursor-pointer items-center gap-2.5 rounded-xl border border-gi-ash px-3 py-2 hover:bg-gi-ash">
-        <Checkbox checked={isChecked} onCheckedChange={onToggle} />
+        <Checkbox size="big" checked={isChecked} onCheckedChange={onToggle} />
         <span className="min-w-0 flex-1 text-base leading-5 text-gi-primary">
           {name}
         </span>

@@ -10,7 +10,7 @@ export const StartQuestionOption = ({
 }: StartQuestionOptionProps) => (
   <li>
     <label className="flex cursor-pointer items-start gap-2.5 rounded-lg px-1 py-1.5 hover:bg-gi-ash">
-      <Checkbox checked={isChecked} onCheckedChange={onToggle} />
+      <Checkbox size="big" checked={isChecked} onCheckedChange={onToggle} />
       <span className="min-w-0 flex-1 text-sm leading-5 wrap-break-word text-gi-primary">
         {text}
       </span>

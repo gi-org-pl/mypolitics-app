@@ -56,7 +56,7 @@ export const StartFileForm = ({
           </span>
         )}
       </div>
-      <label htmlFor={textId} className="text-sm leading-5 font-medium">
+      <label htmlFor={textId} className="text-sm leading-5 font-medium text-gi-primary">
         <Trans>albo wklej treść pliku</Trans>
       </label>
       <textarea
