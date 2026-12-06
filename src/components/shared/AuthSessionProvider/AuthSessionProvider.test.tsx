@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
-import type { AuthClient } from "@/types/auth";
+import type { AccountClient } from "@/types/auth";
 import { useAuthSession } from "@/utils/auth/useAuthSession";
 import { createAuthAccount } from "@/utils/vitest/auth/createAuthAccount";
 import { createFakeAuthClient } from "@/utils/vitest/auth/createFakeAuthClient";
@@ -15,14 +15,12 @@ const SessionProbe = () => {
 
   return (
     <p>
-      {session.status === "signed-in"
-        ? session.account.displayName
-        : session.status}
+      {session.status === "signed-in" ? session.account.name : session.status}
     </p>
   );
 };
 
-const renderProvider = (client?: AuthClient) =>
+const renderProvider = (client?: AccountClient) =>
   render(
     <AuthSessionProvider client={client}>
       <SessionProbe />
@@ -33,18 +31,18 @@ vi.mock("@/services/auth/client/authClient", async () => {
   const { createFakeAuthClient: createDefault } = await import(
     "@/utils/vitest/auth/createFakeAuthClient"
   );
+  const { createAuthAccount: createDefaultAccount } = await import(
+    "@/utils/vitest/auth/createAuthAccount"
+  );
 
   return {
     authClient: createDefault({
-      getSession: () => Promise.resolve(createAuthAccountName("Domyślny")),
+      getSession: () =>
+        Promise.resolve(
+          createDefaultAccount({ id: "default", name: "Domyślny" }),
+        ),
     }),
   };
-});
-
-const createAuthAccountName = (displayName: string) => ({
-  id: "default",
-  displayName,
-  provider: "google" as const,
 });
 
 describe("AuthSessionProvider", () => {

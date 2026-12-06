@@ -1,5 +1,6 @@
 import type { Page } from "@playwright/test";
 
+import { mockAuthApi } from "../account/mockAuthApi";
 import { mockResultsApi } from "../results/mockResultsApi";
 import { mockSurveyApi } from "../survey/mockSurveyApi";
 
@@ -7,12 +8,14 @@ import { mockSurveyApi } from "../survey/mockSurveyApi";
 // a route is answered by the API mocks of the e2e suite, so a picture only
 // ever shows its fixtures - the result of /results/<RESULT_ID> of
 // e2e/results/result.fixture.ts, and the quiz of e2e/survey/survey.fixture.ts
-// everywhere else. A story needs no API.
+// everywhere else, signed out. A story needs no API.
 const mockScreenshotApi = async (
   page: Page,
   shot: { kind: "story" | "route"; target: string },
 ) => {
   if (shot.kind !== "route") return;
+
+  await mockAuthApi(page);
 
   if (shot.target.startsWith("/results/")) {
     await mockResultsApi(page);

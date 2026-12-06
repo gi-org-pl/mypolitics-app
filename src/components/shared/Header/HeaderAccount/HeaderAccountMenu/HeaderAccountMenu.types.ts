@@ -1,5 +1,5 @@
-import type { AuthAccount } from "@/types/auth";
+import type { Account } from "@/types/auth";
 
 export interface HeaderAccountMenuProps {
-  account: AuthAccount;
+  account: Account;
 }

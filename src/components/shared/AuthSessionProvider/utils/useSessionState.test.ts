@@ -1,7 +1,7 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
-import type { AuthAccount, AuthClient } from "@/types/auth";
+import type { Account, AccountClient } from "@/types/auth";
 import { createAuthAccount } from "@/utils/vitest/auth/createAuthAccount";
 import { createFakeAuthClient } from "@/utils/vitest/auth/createFakeAuthClient";
 
@@ -18,10 +18,10 @@ const deferred = <Value>() => {
   return { promise, resolve, reject };
 };
 
-const renderState = (client: AuthClient) =>
+const renderState = (client: AccountClient) =>
   renderHook(() => useSessionState(client));
 
-const signedInClient = (overrides: Partial<AuthClient> = {}) =>
+const signedInClient = (overrides: Partial<AccountClient> = {}) =>
   createFakeAuthClient({
     getSession: vi.fn().mockResolvedValue(createAuthAccount()),
     ...overrides,
@@ -32,7 +32,7 @@ describe("useSessionState()", () => {
     it("holds an unknown session", () => {
       const { result } = renderState(
         createFakeAuthClient({
-          getSession: () => new Promise<AuthAccount | null>(() => undefined),
+          getSession: () => new Promise<Account | null>(() => undefined),
         }),
       );
 
@@ -122,12 +122,10 @@ describe("useSessionState()", () => {
         expect(result.current.session.status).toBe("signed-out"),
       );
 
-      act(() =>
-        result.current.setSignedIn(createAuthAccount({ displayName: "Ola" })),
-      );
+      act(() => result.current.setSignedIn(createAuthAccount({ name: "Ola" })));
 
       expect(result.current.session).toMatchObject({
-        account: { displayName: "Ola" },
+        account: { name: "Ola" },
       });
     });
 
@@ -166,18 +164,16 @@ describe("useSessionState()", () => {
 
   describe("given a sign-in finishes before the first answer of the client", () => {
     it("keeps the sign-in when the late answer says signed out", async () => {
-      const first = deferred<AuthAccount | null>();
+      const first = deferred<Account | null>();
       const { result } = renderState(
         createFakeAuthClient({ getSession: () => first.promise }),
       );
 
-      act(() =>
-        result.current.setSignedIn(createAuthAccount({ displayName: "Ola" })),
-      );
+      act(() => result.current.setSignedIn(createAuthAccount({ name: "Ola" })));
       await act(async () => first.resolve(null));
 
       expect(result.current.session).toMatchObject({
-        account: { displayName: "Ola" },
+        account: { name: "Ola" },
       });
     });
   });
@@ -196,16 +192,14 @@ describe("useSessionState()", () => {
       act(() => {
         signOut = result.current.signOut();
       });
-      act(() =>
-        result.current.setSignedIn(createAuthAccount({ displayName: "Ola" })),
-      );
+      act(() => result.current.setSignedIn(createAuthAccount({ name: "Ola" })));
       await act(async () => {
         ending.resolve();
         await signOut;
       });
 
       expect(result.current.session).toMatchObject({
-        account: { displayName: "Ola" },
+        account: { name: "Ola" },
       });
     });
   });

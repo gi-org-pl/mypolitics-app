@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import type { AuthAccount, AuthClient } from "@/types/auth";
+import type { Account, AccountClient } from "@/types/auth";
 import { useAuthSession } from "@/utils/auth/useAuthSession";
 
 import { AuthSessionProvider } from "./AuthSessionProvider";
@@ -8,21 +8,31 @@ import { AuthSessionProvider } from "./AuthSessionProvider";
 // The provider draws nothing of its own. The stories show what it holds for
 // the components inside it, with a client that answers at once.
 
-const ACCOUNT: AuthAccount = {
+const ACCOUNT: Account = {
   id: "story-account",
-  displayName: "Ala Nowak",
   email: "ala.nowak@example.com",
-  provider: "google",
+  name: "Ala Nowak",
+  language: "pl",
+  emailVerified: true,
+  signedInWith: "google",
+  termsUpToDate: true,
+  mfaEnabled: false,
+  roles: ["CREATOR"],
 };
 
 const createStoryClient = (
-  getSession: AuthClient["getSession"],
-): AuthClient => ({
+  getSession: AccountClient["getSession"],
+): AccountClient => ({
   getSession,
-  signIn: async () => ({ kind: "failed" }),
-  resumeSignIn: async () => null,
-  completeSignUp: async () => ({ kind: "failed" }),
-  cancelPending: async () => undefined,
+  signInWithPassword: async () => ({ kind: "failed" }),
+  completeMfaSignIn: async () => ({ kind: "failed" }),
+  getGoogleSignInUrl: () => "#google",
+  register: async () => ({ kind: "failed" }),
+  resendVerification: async () => ({ kind: "failed" }),
+  verifyEmail: async () => ({ kind: "failed" }),
+  requestPasswordReset: async () => ({ kind: "failed" }),
+  confirmPasswordReset: async () => ({ kind: "failed" }),
+  acceptTerms: async () => ({ kind: "failed" }),
   signOut: async () => undefined,
 });
 
@@ -37,8 +47,8 @@ const SessionState = () => {
       {session.status === "signed-in" && (
         <>
           <p>
-            <strong>account:</strong> {session.account.displayName} (
-            {session.account.provider})
+            <strong>account:</strong> {session.account.name} (
+            {session.account.signedInWith})
           </p>
           <button
             type="button"

@@ -87,8 +87,8 @@ msgid "Słowniczek"
 msgstr "Glossary"
 
 #. The provider's name after a preposition
-msgid "X"
-msgstr "X"
+#~ msgid "X"
+#~ msgstr "X"
 
 msgid "Cele przetwarzania Twoich danych"
 msgstr "Purposes of processing your data"
@@ -96,8 +96,8 @@ msgstr "Purposes of processing your data"
 msgid "Moduł"
 msgstr "Module"
 
-msgid "Czekamy na {ownerName}…"
-msgstr "Waiting for {ownerName}…"
+#~ msgid "Czekamy na {ownerName}…"
+#~ msgstr "Waiting for {ownerName}…"
 
 msgid "Gotowe do wysłania · zapisano"
 msgstr "Ready to send · saved"
@@ -105,8 +105,8 @@ msgstr "Ready to send · saved"
 msgid "Pokaż krótki opis"
 msgstr "Show the short description"
 
-msgid "Zaloguj się przez {ownerName}"
-msgstr "Sign in with {ownerName}"
+#~ msgid "Zaloguj się przez {ownerName}"
+#~ msgstr "Sign in with {ownerName}"
 
 msgctxt "checkpoint-position-puzzle-ask"
 msgid "Czas na typowanie"
@@ -606,8 +606,8 @@ msgstr "No comparison"
 msgid "Tożsamości"
 msgstr "Identities"
 
-msgid "To konto już istnieje"
-msgstr "This account already exists"
+#~ msgid "To konto już istnieje"
+#~ msgstr "This account already exists"
 
 msgid "Wyłącz checkpointy"
 msgstr "Turn off checkpoints"
@@ -669,8 +669,8 @@ msgstr "New orientation"
 msgid "Dodaj orientację"
 msgstr "Add an orientation"
 
-msgid "Wybierz inny sposób"
-msgstr "Choose another way"
+#~ msgid "Wybierz inny sposób"
+#~ msgstr "Choose another way"
 
 msgid "Zgłaszamy wniosek formalny"
 msgstr "Raising a point of order"
@@ -784,8 +784,8 @@ msgstr "Remove the link"
 msgid "{0} nad: {1}, już tu jest."
 msgstr "{0} over: {1}, already there."
 
-msgid "Adres {email} należy do konta założonego przez {ownerName}. Zaloguj się przez {ownerName}, a {addedName} dodamy jako drugi sposób logowania."
-msgstr "The address {email} belongs to an account created with {ownerName}. Sign in with {ownerName} and we will add {addedName} as a second way to sign in."
+#~ msgid "Adres {email} należy do konta założonego przez {ownerName}. Zaloguj się przez {ownerName}, a {addedName} dodamy jako drugi sposób logowania."
+#~ msgstr "The address {email} belongs to an account created with {ownerName}. Sign in with {ownerName} and we will add {addedName} as a second way to sign in."
 
 msgid "Nie udało się skopiować. Zaznacz identyfikator i skopiuj go ręcznie."
 msgstr "Copying failed. Select the identifier and copy it by hand."
@@ -988,8 +988,8 @@ msgctxt "checkpoint-nolan-path-full"
 msgid "Cztery ćwiartki kompasu zaliczone, a quiz jeszcze trwa."
 msgstr "Four quadrants of the compass done, and the quiz is still on."
 
-msgid "Dbamy o Twoją prywatność. Dane z konta na Facebooku (w tym adres e-mail) nigdy nie będą powiązane z danymi o Twoich poglądach."
-msgstr "We care about your privacy. The data of your Facebook account (including your e-mail address) will never be linked to data about your views."
+#~ msgid "Dbamy o Twoją prywatność. Dane z konta na Facebooku (w tym adres e-mail) nigdy nie będą powiązane z danymi o Twoich poglądach."
+#~ msgstr "We care about your privacy. The data of your Facebook account (including your e-mail address) will never be linked to data about your views."
 
 #~ msgid "Osoba"
 #~ msgstr "Person"
@@ -1011,8 +1011,8 @@ msgctxt "checkpoint-position-puzzle-hit"
 msgid "Postać najbliższa Twoim odpowiedziom to jak dotąd {position}."
 msgstr "So far the character closest to your answers is {position}."
 
-msgid "Dbamy o Twoją prywatność. Dane z konta X (w tym adres e-mail) nigdy nie będą powiązane z danymi o Twoich poglądach."
-msgstr "We care about your privacy. The data of your X account (including your e-mail address) will never be linked to data about your views."
+#~ msgid "Dbamy o Twoją prywatność. Dane z konta X (w tym adres e-mail) nigdy nie będą powiązane z danymi o Twoich poglądach."
+#~ msgstr "We care about your privacy. The data of your X account (including your e-mail address) will never be linked to data about your views."
 
 msgid "Żadna odpowiedź nie wpływa na wynik"
 msgstr "No answer affects the result"
@@ -1576,8 +1576,8 @@ msgid "Odwiedź nasz profil na X"
 msgstr "Visit our X profile"
 
 #. The provider's name after a preposition
-msgid "Facebooka"
-msgstr "Facebook"
+#~ msgid "Facebooka"
+#~ msgstr "Facebook"
 
 msgid "Sprawdź, czy adres jest pełny."
 msgstr "Check that the address is complete."
@@ -1622,8 +1622,8 @@ msgstr "No match"
 msgid "Jak przetwarzamy dane?"
 msgstr "How we process data"
 
-msgid "Kontynuuj z Facebookiem"
-msgstr "Continue with Facebook"
+#~ msgid "Kontynuuj z Facebookiem"
+#~ msgstr "Continue with Facebook"
 
 msgid "Pokaż kategorię"
 msgstr "Show category"
@@ -1870,8 +1870,8 @@ msgstr "A ranking: bars from the closest orientation to the farthest."
 msgid "Pobierz"
 msgstr "Download"
 
-msgid "Kontynuuj z X"
-msgstr "Continue with X"
+#~ msgid "Kontynuuj z X"
+#~ msgstr "Continue with X"
 
 #~ msgid "Usuń"
 #~ msgstr "Delete"

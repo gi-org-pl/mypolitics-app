@@ -34,7 +34,7 @@ describe("HeaderAccountPhone", () => {
       renderWithSession(
         <HeaderAccountPhone
           account={createAuthAccount({
-            displayName: "Aleksandra Konstantynopolitańczykiewiczówna",
+            name: "Aleksandra Konstantynopolitańczykiewiczówna",
           })}
         />,
         createSessionValue(),

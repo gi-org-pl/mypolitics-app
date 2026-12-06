@@ -2,11 +2,12 @@ import { expect, type Page, test } from "@playwright/test";
 
 import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
 import { openPage } from "../layout/openPage";
+import { mockAuthApi } from "./mockAuthApi";
 
 startWithDecidedConsent();
 
-// The app signs in through a stand-in until the API has accounts: it opens
-// no provider window, waits a moment and answers as a provider would.
+// The account endpoints of the API are answered by mockAuthApi: Google signs
+// in at once and sends the browser back to the home page.
 const CREATE = "Stwórz własny";
 const DIALOG = "Najpierw zaloguj się";
 const LINE = "Quiz zapiszemy na Twoim koncie. Pierwsze logowanie je zakłada.";
@@ -22,9 +23,11 @@ const openCreateDialog = async (page: Page) => {
 };
 
 test.describe("Feature: Asking for an account before creating a quiz", () => {
-  test('Scenario: A visitor signs up from "Stwórz własny"', async ({
+  test('Scenario: A visitor signs in with Google from "Stwórz własny"', async ({
     page,
   }) => {
+    await mockAuthApi(page);
+
     const dialog =
       await test.step("Given a signed-out visitor on the home page", async () => {
         await page.setViewportSize({ width: 1280, height: 900 });
@@ -37,18 +40,15 @@ test.describe("Feature: Asking for an account before creating a quiz", () => {
       await expect(dialog).toContainText(LINE);
     });
 
-    await test.step("When they continue with Google and complete the last step", async () => {
+    await test.step("When they continue with Google", async () => {
       await dialog.getByRole("button", { name: "Kontynuuj z Google" }).click();
-      await expect(
-        dialog.getByRole("heading", { name: "Prawie gotowe" }),
-      ).toBeVisible();
-      await dialog.getByRole("checkbox", { name: /16 lat/ }).click();
-      await dialog.getByRole("checkbox", { name: /Akceptuję/ }).click();
-      await dialog.getByRole("button", { name: "Gotowe" }).click();
     });
 
-    await test.step("Then the dialog closes, and creating asks for nothing more", async () => {
-      await expect(dialog).toBeHidden();
+    await test.step("Then the API brings them back signed in, and creating asks for nothing more", async () => {
+      await expect(page).toHaveURL(/\/$/);
+      await expect(
+        page.getByRole("banner").getByRole("button", { name: "Ala Nowak" }),
+      ).toBeVisible();
       await page
         .getByRole("main")
         .getByRole("button", { name: CREATE })
@@ -58,6 +58,8 @@ test.describe("Feature: Asking for an account before creating a quiz", () => {
   });
 
   test("Scenario: A visitor closes the dialog", async ({ page }) => {
+    await mockAuthApi(page);
+
     const dialog =
       await test.step('Given the dialog opened from "Stwórz własny" on a phone', async () => {
         await page.setViewportSize({ width: 360, height: 740 });
