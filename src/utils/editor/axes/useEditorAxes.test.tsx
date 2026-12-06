@@ -13,7 +13,7 @@ import {
 } from "@/utils/quiz-draft/quizDraft.fixtures";
 
 import { EditorDraftScene } from "@/utils/vitest/editor/EditorDraftScene";
-import { useBasicsAxes } from "./useBasicsAxes";
+import { useEditorAxes } from "./useEditorAxes";
 
 const ORIENTATIONS = new Map([
   [ORIENTATION_A, { id: ORIENTATION_A, name: "Miasto pieszych" }],
@@ -21,7 +21,7 @@ const ORIENTATIONS = new Map([
 
 const setup = () => {
   const onChange = vi.fn();
-  const { result } = renderHook(() => useBasicsAxes(ORIENTATIONS), {
+  const { result } = renderHook(() => useEditorAxes(ORIENTATIONS), {
     wrapper: ({ children }: { children: ReactNode }) => (
       <I18nProvider i18n={i18n}>
         <EditorDraftScene draft={createTestDraft()} onChange={onChange}>
@@ -37,7 +37,7 @@ const setup = () => {
   };
 };
 
-describe("useBasicsAxes()", () => {
+describe("useEditorAxes()", () => {
   describe("given the draft's axes", () => {
     it("shows them as rows with the quiz's categories", () => {
       const { result } = setup();
