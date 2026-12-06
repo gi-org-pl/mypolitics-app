@@ -51,6 +51,7 @@ describe("toRobotsTxt()", () => {
         expect(groupOf(robots, crawler)).toEqual([
           "Disallow: /sign-in",
           "Disallow: /login",
+          "Disallow: /sign-up",
           "Allow: /",
         ]);
       }

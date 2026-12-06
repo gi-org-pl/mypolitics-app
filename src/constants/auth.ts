@@ -3,6 +3,7 @@ import { msg } from "@lingui/core/macro";
 
 import googleMark from "@/assets/icons/google-mark.svg";
 import type { AuthIntent, IdentityProvider } from "@/types/auth";
+import { toTrimmedText } from "@/utils/text/toTrimmedText";
 
 export interface AuthProviderEntry {
   id: IdentityProvider;
@@ -75,3 +76,15 @@ export const ACCOUNT_ENDPOINTS = {
   passwordReset: "/v1/password-reset",
   confirmPasswordReset: "/v1/password-reset/confirm",
 } as const;
+
+// The site key of the registration's Turnstile widget, from the build
+// (VITE_TURNSTILE_SITE_KEY). Without one the form has no widget and sends no
+// captcha token.
+export const TURNSTILE_SITE_KEY: string | undefined = toTrimmedText(
+  import.meta.env.VITE_TURNSTILE_SITE_KEY,
+);
+
+// The script of the widget, loaded only with the registration form: it
+// draws the widget where the form asks for it.
+export const TURNSTILE_SCRIPT_URL =
+  "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";

@@ -8,15 +8,15 @@ import {
 
 import { TEXT_LINK_CLASS_NAME } from "@/constants/link";
 
-import { MESSAGE_CLASS_NAME } from "./AccountSetupFormConsents.constants";
-import type { AccountSetupFormConsentsProps } from "./AccountSetupFormConsents.types";
+import { MESSAGE_CLASS_NAME } from "./AccountConsents.constants";
+import type { AccountConsentsProps } from "./AccountConsents.types";
 
 // The two declarations of the step, drawn like the consent of the e-mail
 // card. The terms sentence holds two links; they stand outside the label, so
 // pressing one never ticks the box, and the box is named by the whole
 // sentence. A message under a box stands outside the sentence, so it is not
 // part of the box's name, and is tied to the box as its description.
-export const AccountSetupFormConsents = ({
+export const AccountConsents = ({
   ids,
   isAgeDeclared,
   hasAcceptedTerms,
@@ -27,7 +27,7 @@ export const AccountSetupFormConsents = ({
   privacyHref,
   onAgeChange,
   onTermsChange,
-}: AccountSetupFormConsentsProps) => {
+}: AccountConsentsProps) => {
   const { t } = useLingui();
 
   return (

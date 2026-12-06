@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 
 import googleMark from "@/assets/icons/google-mark.svg";
-import { SignInProviderButton } from "@/components/account/SignInPanel/SignInProviderButton/SignInProviderButton";
+import { SignInProviderButton } from "@/components/account/SignInProviderButton/SignInProviderButton";
 import { NOTICE_CARD_CLASS_NAME } from "@/constants/notice";
 
 import type { AdminGoogleRequiredProps } from "./AdminGoogleRequired.types";

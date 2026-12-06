@@ -27,6 +27,7 @@ export const MOCK_PASSWORD = "dobre-haslo-123";
 export interface AuthApiMock {
   isSignedIn: () => boolean;
   googleStarts: string[]; // the addresses a Google sign-in was started at
+  registrations: unknown[]; // the bodies of the registrations sent
   changes: unknown[]; // the bodies of PATCH /v1/account/me
 }
 
@@ -57,6 +58,7 @@ export const mockAuthApi = async (
   let session = signedIn;
   let account = { ...MOCK_ACCOUNT, termsUpToDate };
   const googleStarts: string[] = [];
+  const registrations: unknown[] = [];
   const changes: unknown[] = [];
   const unauthorized = (route: Route) =>
     answer(route, 401, { statusCode: 401, message: "Unauthorized" });
@@ -124,6 +126,17 @@ export const mockAuthApi = async (
     return answer(route, 204);
   });
 
+  // A registration is accepted whatever the address, as the API does.
+  await page.route("**/v1/account", (route) => {
+    const method = route.request().method();
+
+    if (method === "OPTIONS") return answer(route, 204);
+    if (method !== "POST") return answer(route, 404);
+    registrations.push(route.request().postDataJSON());
+
+    return answer(route, 202);
+  });
+
   // The API's page that leads to Google and back: here it signs in at once
   // and sends the browser to the site's home, as the API's callback does.
   // WebKit cannot be answered with a redirect status by a route, so the page
@@ -142,5 +155,10 @@ export const mockAuthApi = async (
     });
   });
 
-  return { isSignedIn: () => session, googleStarts, changes };
+  return {
+    isSignedIn: () => session,
+    googleStarts,
+    registrations,
+    changes,
+  };
 };

@@ -65,4 +65,19 @@ describe("AuthSwitchLink", () => {
       expect(onPress).toHaveBeenCalledOnce();
     });
   });
+
+  describe("given no question", () => {
+    it("draws the pill alone", () => {
+      const { container } = renderWithI18n(
+        <MemoryRouter>
+          <AuthSwitchLink label="Wróć do logowania" to="/sign-in" />
+        </MemoryRouter>,
+      );
+
+      expect(container.querySelector("p")).toBeNull();
+      expect(
+        screen.getByRole("link", { name: "Wróć do logowania" }),
+      ).toBeInTheDocument();
+    });
+  });
 });
