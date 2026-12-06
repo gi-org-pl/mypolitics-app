@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { useNavigate } from "react-router";
 
 import { PATHS } from "@/constants/paths";
@@ -22,7 +22,9 @@ interface MyQuizHandlersOptions {
 
 // What the "more" menu and the main actions of the author's quizzes do. A
 // quiz of the account is copied into this browser and opened in the editor -
-// or, when this browser already has its copy, the copy opens. A duplicate,
+// or, when this browser already has its copy, the copy opens; a copy that
+// finishes after the author has left the list stays saved and opens nothing,
+// so nobody is pulled back into the editor. A duplicate,
 // a file, a deletion and a draft taken back from review show on the list
 // through the store. Sending or taking back a quiz of the account changes
 // its card in place; when the API says its status had already changed, the
@@ -34,6 +36,7 @@ export const useMyQuizHandlers = ({
   onStale,
 }: MyQuizHandlersOptions) => {
   const navigate = useNavigate();
+  const isOnList = useRef(true);
   const { busy, failure, run, dismiss } = useMyQuizTask();
   const statuses = useStatusOverrides(quizzes);
   const deletion = useDeleteConfirmation((quizId) =>
@@ -43,6 +46,14 @@ export const useMyQuizHandlers = ({
   );
   const { record } = statuses;
   const { ask } = deletion;
+
+  useEffect(() => {
+    isOnList.current = true;
+
+    return () => {
+      isOnList.current = false;
+    };
+  }, []);
 
   const handlers = useMemo((): MyQuizHandlers => {
     const isOnDevice = (quizId: string) =>
@@ -79,7 +90,7 @@ export const useMyQuizHandlers = ({
 
           if (draftId === undefined) return false;
 
-          navigate(PATHS.editorDraft(draftId));
+          if (isOnList.current) navigate(PATHS.editorDraft(draftId));
           return true;
         }),
       onDuplicate: (quizId) =>

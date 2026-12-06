@@ -91,6 +91,29 @@ describe("useMyQuizHandlers()", () => {
       expect(navigate).toHaveBeenCalledWith("/editor/a1");
     });
 
+    it("opens nothing when the author has left the list meanwhile", async () => {
+      let finish: (draftId: string) => void = () => undefined;
+      const copyToDevice = vi.fn(
+        () =>
+          new Promise<string>((resolve) => {
+            finish = resolve;
+          }),
+      );
+      const { result, unmount } = render({ copyToDevice });
+
+      let copying: void | Promise<void> = undefined;
+      act(() => {
+        copying = result.current.handlers.onCopy("a1");
+      });
+      unmount();
+      await act(async () => {
+        finish("new-draft");
+        await copying;
+      });
+
+      expect(navigate).not.toHaveBeenCalled();
+    });
+
     it("leaves a failure on the account's quiz when no copy is made", async () => {
       const { result } = render({
         copyToDevice: vi.fn().mockResolvedValue(undefined),
