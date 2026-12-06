@@ -1,4 +1,16 @@
-import type { MyQuizStatus } from "@/types/my-quizzes";
+import type { MessageDescriptor } from "@lingui/core";
+import { msg } from "@lingui/core/macro";
+
+import checkIcon from "@/assets/icons/check.svg";
+import clockIcon from "@/assets/icons/clock.svg";
+import linkIcon from "@/assets/icons/link.svg";
+import pencilIcon from "@/assets/icons/pencil.svg";
+import warningIcon from "@/assets/icons/warning.svg";
+import type {
+  MyQuizStatus,
+  MyQuizzesFilter,
+  MyQuizzesSort,
+} from "@/types/my-quizzes";
 
 // The endpoints of the quizzes a signed-in person owns. The list and the
 // status change go with the session cookie; the result count is public.
@@ -19,3 +31,103 @@ export const MY_QUIZ_STATUS_ORDER: readonly MyQuizStatus[] = [
   "published",
   "unlisted",
 ];
+
+// The status filters and the sort menu appear from this many quizzes: with
+// fewer, every quiz is in view anyway.
+export const MY_QUIZZES_FILTER_MIN_COUNT = 4;
+
+// The filter group of each status: approved quizzes are one group, listed or
+// not.
+export const MY_QUIZ_STATUS_FILTERS: Record<
+  MyQuizStatus,
+  Exclude<MyQuizzesFilter, "all">
+> = {
+  returned: "returned",
+  draft: "draft",
+  "in-review": "in-review",
+  published: "published",
+  unlisted: "published",
+};
+
+// The filters in the order of the list: everything, then the status groups.
+export const MY_QUIZZES_FILTERS: readonly MyQuizzesFilter[] = [
+  "all",
+  "returned",
+  "draft",
+  "in-review",
+  "published",
+];
+
+export const MY_QUIZZES_SORTS: readonly MyQuizzesSort[] = [
+  "status",
+  "changed",
+  "title",
+];
+
+// How the author's list shows a status: its icon in its own colour and its
+// name - the words the editor's review banner and moderation use.
+export const MY_QUIZ_STATUS_LOOK: Record<
+  MyQuizStatus,
+  { icon: string; colorClassName: string; label: MessageDescriptor }
+> = {
+  returned: {
+    icon: warningIcon,
+    colorClassName: "text-mp-orange",
+    label: msg`Do poprawy`,
+  },
+  draft: {
+    icon: pencilIcon,
+    colorClassName: "text-gi-primary",
+    label: msg`Szkic`,
+  },
+  "in-review": {
+    icon: clockIcon,
+    colorClassName: "text-mp-blue",
+    label: msg`Czeka na sprawdzenie`,
+  },
+  published: {
+    icon: checkIcon,
+    colorClassName: "text-mp-green",
+    label: msg`Opublikowany`,
+  },
+  unlisted: {
+    icon: linkIcon,
+    colorClassName: "text-mp-grey-blue",
+    label: msg`Tylko z linkiem`,
+  },
+};
+
+// The name of each filter: a group of quizzes, so in the plural.
+export const MY_QUIZZES_FILTER_LABELS: Record<
+  MyQuizzesFilter,
+  MessageDescriptor
+> = {
+  all: msg`Wszystkie`,
+  returned: msg`Do poprawy`,
+  draft: msg`Szkice`,
+  "in-review": msg`Czekają`,
+  published: msg`Opublikowane`,
+};
+
+// The name of each order of the sort menu.
+export const MY_QUIZZES_SORT_LABELS: Record<MyQuizzesSort, MessageDescriptor> =
+  {
+    status: msg`Według statusu`,
+    changed: msg`Ostatnio zmienione`,
+    title: msg`Nazwa`,
+  };
+
+// The main action of a quiz of the list is its title, stretched over the
+// whole card or row, so the card is one link with the title as its name and
+// the "more" button stays a button of its own. The card or row is `relative`
+// and draws the focus of the action as its own outline.
+export const MY_QUIZ_ACTION_CLASS_NAME =
+  "text-left after:absolute after:inset-0 after:content-[''] focus-visible:outline-none";
+
+export const MY_QUIZ_ACTION_FOCUS_CLASS_NAME =
+  "has-[[data-my-quiz-action]:focus-visible]:outline-2 has-[[data-my-quiz-action]:focus-visible]:outline-offset-2 has-[[data-my-quiz-action]:focus-visible]:outline-solid has-[[data-my-quiz-action]:focus-visible]:outline-gi-primary";
+
+// A quiz with no colours yet (none read, or none chosen) gets the plain
+// picture; one array for all of them keeps its background from being drawn
+// again on every render.
+export const MY_QUIZ_NO_COLORS: readonly string[] = [];

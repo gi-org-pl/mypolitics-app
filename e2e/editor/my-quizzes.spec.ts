@@ -1,0 +1,174 @@
+import { expect, type Page, type Route, test } from "@playwright/test";
+
+import { mockAuthApi } from "../account/mockAuthApi";
+import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
+import { openPage } from "../layout/openPage";
+import { DRAFT_TITLE, draftWithItems, readyDraft } from "./draft.fixture";
+import { seedDrafts } from "./seedDrafts";
+
+startWithDecidedConsent();
+
+// Fictional quizzes of the signed-in author's account, as the API lists them.
+const OWNED_QUIZZES = [
+  {
+    id: "7c1d2e3f-4a5b-4c6d-8e7f-000000000a01",
+    createdAt: "2026-12-04T09:00:00.000Z",
+    algorithm: "default",
+    version: 1,
+    defaultLanguage: "pl",
+    title: "Samorząd od podszewki",
+    type: "COMMUNITY",
+    isPublic: true,
+    status: "APPROVED",
+    reviewNote: null,
+  },
+  {
+    id: "7c1d2e3f-4a5b-4c6d-8e7f-000000000a02",
+    createdAt: "2026-12-03T09:00:00.000Z",
+    algorithm: "default",
+    version: 1,
+    defaultLanguage: "pl",
+    title: "Miasto, w którym chcę żyć",
+    type: "COMMUNITY",
+    isPublic: false,
+    status: "DRAFT",
+    reviewNote: "Pytanie 4 podpowiada odpowiedź.",
+  },
+];
+
+const answer = (route: Route, status: number, body?: unknown) =>
+  route.fulfill({
+    status,
+    headers: {
+      "access-control-allow-origin": route.request().headers().origin ?? "*",
+      "access-control-allow-credentials": "true",
+      "access-control-allow-methods": "GET, OPTIONS",
+      "access-control-allow-headers": "Content-Type, Authorization",
+    },
+    contentType: "application/json",
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+
+// The account's list, and nothing more about its quizzes: their cards keep
+// the plain picture.
+const mockOwnedQuizzes = async (page: Page) => {
+  await page.route("**/v1/account/me/surveys**", (route) =>
+    route.request().method() === "OPTIONS"
+      ? answer(route, 204)
+      : answer(route, 200, OWNED_QUIZZES),
+  );
+  await page.route("**/v1/survey/**", (route) =>
+    route.request().method() === "OPTIONS"
+      ? answer(route, 204)
+      : answer(route, 404, { statusCode: 404, message: "Not Found" }),
+  );
+};
+
+// Drafts live in the browser: the scenario puts them there from a page of the
+// app, then opens the list.
+const openListWithDrafts = async (page: Page) => {
+  await openPage(page, "/editor");
+  await seedDrafts(page, [draftWithItems, readyDraft]);
+  await openPage(page, "/editor");
+};
+
+const cards = (page: Page) => page.getByRole("main").getByRole("article");
+
+test.describe("Feature: The author's quizzes", () => {
+  test("Scenario: A signed-out author finds the drafts of this browser and opens one", async ({
+    page,
+  }) => {
+    await mockAuthApi(page);
+
+    await test.step("Given two drafts saved in this browser", async () => {
+      await page.setViewportSize({ width: 1280, height: 900 });
+      await openListWithDrafts(page);
+    });
+
+    await test.step("Then both are listed as drafts of this device, with the way to sign in", async () => {
+      await expect(page.getByText("2 quizy")).toBeVisible();
+      await expect(cards(page)).toHaveCount(2);
+      await expect(
+        cards(page).first().getByText("Na tym urządzeniu"),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("main").getByRole("link", { name: "Zaloguj się" }),
+      ).toHaveAttribute("href", "/login?next=%2Feditor");
+    });
+
+    await test.step("When the author opens one of them", async () => {
+      await page
+        .getByRole("main")
+        .getByRole("link", { name: DRAFT_TITLE })
+        .first()
+        .click();
+    });
+
+    await test.step("Then the editor opens it", async () => {
+      await expect(page).toHaveURL(/\/editor\/[0-9a-f-]+$/);
+      await expect(
+        page.getByRole("textbox", { name: "Tytuł quizu", exact: true }),
+      ).toHaveValue(DRAFT_TITLE);
+    });
+  });
+
+  test("Scenario: A signed-in author sees the returned quiz first and filters the list", async ({
+    page,
+  }) => {
+    await mockAuthApi(page, { signedIn: true });
+    await mockOwnedQuizzes(page);
+
+    await test.step("Given two drafts in this browser and two quizzes on the account", async () => {
+      await page.setViewportSize({ width: 1280, height: 900 });
+      await openListWithDrafts(page);
+      await expect(cards(page)).toHaveCount(4);
+    });
+
+    await test.step("Then the returned quiz comes first with the reviewer's note, the published one last", async () => {
+      await expect(cards(page).first()).toContainText(
+        "Miasto, w którym chcę żyć",
+      );
+      await expect(
+        page.getByText("Pytanie 4 podpowiada odpowiedź."),
+      ).toBeVisible();
+      await expect(cards(page).last()).toContainText("Samorząd od podszewki");
+    });
+
+    await test.step('When the author chooses the filter "Do poprawy"', async () => {
+      await page
+        .getByRole("group", { name: "Pokaż quizy" })
+        .getByRole("button", { name: /^Do poprawy/ })
+        .click();
+    });
+
+    await test.step("Then only the returned quiz is listed", async () => {
+      await expect(cards(page)).toHaveCount(1);
+      await expect(cards(page)).toContainText("Miasto, w którym chcę żyć");
+    });
+  });
+
+  test("Scenario: An author on a phone sees the drafts as rows", async ({
+    page,
+  }) => {
+    await mockAuthApi(page);
+
+    await test.step("Given two drafts on a phone", async () => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await openListWithDrafts(page);
+    });
+
+    await test.step("Then each is a row with the device as an icon and its menu", async () => {
+      await expect(cards(page)).toHaveCount(2);
+      await expect(
+        cards(page).first().getByRole("img", { name: "Na tym urządzeniu" }),
+      ).toBeVisible();
+      await cards(page)
+        .first()
+        .getByRole("button", { name: `Więcej: ${DRAFT_TITLE}` })
+        .click();
+      await expect(
+        page.getByRole("menuitem", { name: "Wypróbuj" }),
+      ).toHaveAttribute("href", new RegExp(`/editor/.+/try$`));
+    });
+  });
+});

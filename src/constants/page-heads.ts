@@ -17,6 +17,11 @@ export const LOGIN_HEAD: PageHead = {
   description: msg`Zaloguj się do myPolitics lub załóż konto, w którym tworzysz własne quizy. Quizy rozwiążesz bez logowania.`,
 };
 
+export const MY_QUIZZES_HEAD: PageHead = {
+  title: msg`Moje quizy`,
+  description: msg`Twoje quizy w jednym miejscu: szkice z tej przeglądarki i quizy z konta, z ich stanem - do poprawy, czekające na sprawdzenie i opublikowane.`,
+};
+
 export const NOT_FOUND_HEAD: PageHead = {
   title: msg`Nie znaleziono strony`,
   description: msg`Tej strony nie ma w myPolitics. Wróć na stronę główną i wybierz quiz, który pokaże, jakie masz poglądy polityczne.`,
