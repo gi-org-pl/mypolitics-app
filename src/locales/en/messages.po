@@ -120,6 +120,9 @@ msgstr "Ready to send · saved"
 msgid "Pokaż krótki opis"
 msgstr "Show the short description"
 
+msgid "Strona wyniku ma tylko nagłówek"
+msgstr "The result page has only its header"
+
 msgid "Zaloguj się przez {ownerName}"
 msgstr "Sign in with {ownerName}"
 
@@ -151,6 +154,9 @@ msgstr "A rare specimen"
 
 msgid "Lider"
 msgstr "Leader"
+
+msgid "Ustawienia modułu: {name}"
+msgstr "Module settings: {name}"
 
 msgid "Pozostałe pytania w kategorii: {count}"
 msgstr "Questions left in the category: {count}"
@@ -215,6 +221,9 @@ msgctxt "checkpoint-axis-puzzle-hit"
 msgid "Trafione!"
 msgstr "Spot on!"
 
+msgid "Brakuje: wybierz orientacje"
+msgstr "Missing: pick orientations"
+
 msgid "Tego szkicu nie da się otworzyć"
 msgstr "This draft cannot be opened"
 
@@ -262,6 +271,9 @@ msgstr "Loading the draft…"
 msgctxt "checkpoint-stats-against"
 msgid "Tezę „{thesis}” odrzuca tylko {percent}% osób. Ty też."
 msgstr "Only {percent}% of people reject the thesis “{thesis}”. So do you."
+
+msgid "Brakuje: wybierz oś poziomą i pionową"
+msgstr "Missing: pick a horizontal and a vertical axis"
 
 msgid "Możliwy wynik quizu z najwyższym procentem dopasowania, pokazany jako postać z opisem. Od 80% to dopasowanie, od 50% dopasowanie częściowe. Pozostałe wyniki z ich procentami można rozwinąć w rankingu."
 msgstr "The possible result of the quiz with the highest match, shown as a character with a description. From 80% it is a match, from 50% a partial match. The other results, with their percentages, can be opened in the ranking."
@@ -406,6 +418,9 @@ msgstr "This is your own identifier."
 
 msgid "Rozdajemy 100 milionów"
 msgstr "Handing out 100 million"
+
+msgid "Dodaj moduły, np. ranking orientacji albo kompas."
+msgstr "Add modules, e.g. a ranking of orientations or a compass."
 
 msgid "Dół"
 msgstr "Bottom"
@@ -739,6 +754,9 @@ msgstr "Signing in with {inflectedName} did not work. Try again in a moment or c
 msgid "Spis treści"
 msgstr "Contents"
 
+msgid "Brak osi kompasu"
+msgstr "No compass axes"
+
 msgid "Osie"
 msgstr "Axes"
 
@@ -817,6 +835,9 @@ msgstr "Google"
 msgid "Wycofaj, aby edytować"
 msgstr "Withdraw to edit"
 
+msgid "Tytuł modułu"
+msgstr "Module title"
+
 msgid "Najpierw zaloguj się"
 msgstr "Sign in first"
 
@@ -865,6 +886,9 @@ msgstr "We care about your privacy. The data of your Google account (including y
 msgid "Oś"
 msgstr "Axis"
 
+msgid "Strona wyniku nie ma jeszcze modułów"
+msgstr "The result page has no modules yet"
+
 msgid "Z orientacją"
 msgstr "With an orientation"
 
@@ -905,6 +929,9 @@ msgstr "We could not find this result."
 msgctxt "checkpoint-stats-for"
 msgid "Niewielu Was"
 msgstr "There are few of you"
+
+msgid "Dodaj moduł"
+msgstr "Add a module"
 
 msgid "Wszystkie pytania są za Tobą."
 msgstr "Every question is done."
@@ -1169,6 +1196,9 @@ msgstr "Add questions (at least 3)"
 msgid "Statystyki"
 msgstr "Statistics"
 
+msgid "Brakuje: wybierz osie"
+msgstr "Missing: pick axes"
+
 msgid "Wpisz treść odpowiedzi"
 msgstr "Enter the answer text"
 
@@ -1418,11 +1448,17 @@ msgstr "Expand"
 msgid "5 min"
 msgstr "5 min"
 
+msgid "Brak osi"
+msgstr "No axes"
+
 msgid "Adres e-mail"
 msgstr "E-mail address"
 
 msgid "Od ×1 do ×4: ile punktów daje odpowiedź. Wynik orientacji to suma punktów podzielona przez największą sumę, jaką ta orientacja może zdobyć w tym quizie."
 msgstr "From ×1 to ×4: how many points an answer gives. An orientation's score is its sum of points divided by the largest sum it can get in this quiz."
+
+msgid "Przenieś moduł: {name}"
+msgstr "Move module: {name}"
 
 msgid "Mój identyfikator wyników"
 msgstr "My result identifier"
@@ -2133,6 +2169,9 @@ msgstr "Remove: {name}"
 
 msgid "Dzięki Twoim odpowiedziom w tej sekcji będziemy mogli przeanalizować Twoje wyniki w przyszłości w celu poprawienia działania quizu, a także przygotowania analiz na data.mypolitics.pl."
 msgstr "Your answers in this section let us analyse results in the future, to improve the quiz and to prepare analyses on data.mypolitics.pl."
+
+msgid "Brak orientacji"
+msgstr "No orientations"
 
 msgid "Wpisz pełny adres e-mail, na przykład twoj@mail.com."
 msgstr "Enter a full e-mail address, for example your@mail.com."

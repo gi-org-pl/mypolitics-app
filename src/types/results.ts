@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 import type {
   RESULT_MODULE_KEYS,
   RESULT_MODULE_VALUE_DEFINITIONS,
@@ -406,4 +408,15 @@ export type ModuleResolver<Type extends ResultModuleType = ResultModuleType> = (
 export interface ModulesComparison {
   orientation: Orientation;
   modules: ResolvedModule[]; // resolved from the other result as the modules that are drawn are. A module with none here is drawn with no overlay
+}
+
+// What the editor puts around a module card in place of the card's own head:
+// the module drawn as a taker sees it, framed for composing. Absent on the
+// result screen.
+export interface ModuleFrame {
+  handle?: ReactNode; // before the title: the grip that moves the module
+  title?: ReactNode; // in place of the module's own title: the field that edits it
+  actions: ReactNode; // in place of statistics and information: the settings
+  notice?: ReactNode; // under the head: what the module is missing
+  isSelected: boolean; // its settings are open
 }

@@ -6,10 +6,10 @@ import {
   useState,
 } from "react";
 
-// The title typed in place: what is typed stays in the field until Enter or
-// leaving the field saves it, trimmed, when it changed; Escape puts back the
-// saved title. A title changed from outside (a reload) shows up as long as
-// the author is not typing.
+// A title typed in place - the quiz's, a result module's: what is typed
+// stays in the field until Enter or leaving the field saves it, trimmed,
+// when it changed; Escape puts back the saved title. A title changed from
+// outside (a reload) shows up as long as the author is not typing.
 export const useTitleField = (
   title: string,
   onRename: (title: string) => void,
