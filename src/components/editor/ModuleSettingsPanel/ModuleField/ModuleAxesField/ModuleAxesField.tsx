@@ -3,12 +3,11 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { useId } from "react";
 
 import plusIcon from "@/assets/icons/plus.svg";
+import { SettingsField } from "@/components/editor/SettingsField/SettingsField";
 import { EDITOR_SELECT_LIST_CLASS_NAME } from "@/constants/editor";
 import { BUTTON_ICON_MASK_CLASS_NAME } from "@/constants/icon";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 import { isBlank } from "@/utils/text/isBlank";
-
-import { SettingsField } from "../../SettingsField/SettingsField";
 import { AxisChoiceRow } from "./AxisChoiceRow/AxisChoiceRow";
 import type { ModuleAxesFieldProps } from "./ModuleAxesField.types";
 

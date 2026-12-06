@@ -1,17 +1,15 @@
 import { Input, TextArea } from "@gi-org-pl/athena";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useId } from "react";
-
+import { SettingsField } from "@/components/editor/SettingsField/SettingsField";
 import {
   EDITOR_INPUT_CLASS_NAME,
   EDITOR_LONG_TEXT_AREA_CLASS_NAME,
   EDITOR_TEXT_AREA_WRAPPER_CLASS_NAME,
 } from "@/constants/editor";
-
-import { SettingsField } from "../../SettingsField/SettingsField";
-import { findModuleValue } from "../../utils/findModuleValue";
-import { readModuleText } from "../../utils/readModuleText";
-import { withModuleText } from "../../utils/withModuleText";
+import { findModuleValue } from "@/utils/quiz-draft/keys/findModuleValue";
+import { readModuleText } from "@/utils/quiz-draft/keys/readModuleText";
+import { withModuleText } from "@/utils/quiz-draft/keys/withModuleText";
 import { MODULE_TEXT_FIELDS } from "./ModuleTextField.constants";
 import type { ModuleTextFieldProps } from "./ModuleTextField.types";
 

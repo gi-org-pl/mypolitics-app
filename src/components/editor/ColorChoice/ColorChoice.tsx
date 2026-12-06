@@ -17,22 +17,27 @@ import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 
 import type { ColorChoiceProps } from "./ColorChoice.types";
 
-// The palette to pick an orientation's colour from, every colour a swatch
-// named by its colour. On a computer a popover under the field: "Kolor",
+// The palette to pick a colour from (an orientation's, a compass corner's),
+// every colour a swatch named by its colour. On a computer a popover under
+// the field: its title (the plain word for colour unless it says what the
+// colour is for),
 // then rows of 13 - light, middle and dark tones of the same hues - and the
-// neutrals. On a phone a sheet from the bottom with its grab bar, "Kolor"
-// and a cross, in rows of 7 larger swatches. The current colour has a ring;
+// neutrals. On a phone a sheet from the bottom with its grab bar, the
+// title and a cross, in rows of 7 larger swatches. The current colour has a ring;
 // it takes the focus when the choice opens, and a click picks a colour.
 export const ColorChoice = ({
   menuId,
   menuRef,
+  title,
   selectedId,
   variant = "popover",
+  align = "start",
   onPick,
   onClose,
 }: ColorChoiceProps) => {
   const { t, i18n } = useLingui();
   const isSheet = variant === "sheet";
+  const name = title ?? t`Kolor`;
 
   useEffect(() => {
     const items = menuRef.current?.querySelectorAll<HTMLButtonElement>(
@@ -50,12 +55,12 @@ export const ColorChoice = ({
       ref={menuRef}
       id={menuId}
       role="menu"
-      aria-label={t`Kolor`}
+      aria-label={name}
       aria-orientation="horizontal"
       className={
         isSheet
           ? `fixed inset-x-0 bottom-0 z-50 flex flex-col gap-3 rounded-t-3xl bg-white px-4 pt-3 pb-6 ${SLIDE_UP_CLASS_NAME}`
-          : `absolute top-full left-0 z-20 mt-1 flex origin-top-left flex-col gap-2 rounded-2xl border border-gi-light-gray-dark bg-white p-4 shadow-lg ${POP_IN_CLASS_NAME}`
+          : `absolute top-full z-20 mt-1 flex flex-col ${align === "end" ? "right-0 origin-top-right" : "left-0 origin-top-left"} gap-2 rounded-2xl border border-gi-light-gray-dark bg-white p-4 shadow-lg ${POP_IN_CLASS_NAME}`
       }
     >
       {isSheet ? (
@@ -69,7 +74,7 @@ export const ColorChoice = ({
               aria-hidden
               className="text-base leading-5 font-bold text-gi-primary"
             >
-              {t`Kolor`}
+              {name}
             </span>
             <button
               type="button"
@@ -89,7 +94,7 @@ export const ColorChoice = ({
           aria-hidden
           className="text-sm leading-4.5 font-bold text-gi-primary/60"
         >
-          {t`Kolor`}
+          {name}
         </span>
       )}
       <div

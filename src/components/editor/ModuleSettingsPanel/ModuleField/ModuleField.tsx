@@ -1,9 +1,8 @@
 import { useLingui } from "@lingui/react/macro";
-
+import { AxisSelect } from "@/components/editor/AxisSelect/AxisSelect";
+import { PencilButton } from "@/components/editor/PencilButton/PencilButton";
 import { MODULE_ORIENTATIONS_LABELS } from "../ModuleSettingsPanel.constants";
-import { EditAxesButton } from "./EditAxesButton/EditAxesButton";
 import { ModuleAxesField } from "./ModuleAxesField/ModuleAxesField";
-import { ModuleAxisSelect } from "./ModuleAxisSelect/ModuleAxisSelect";
 import { ModuleChoiceField } from "./ModuleChoiceField/ModuleChoiceField";
 import type { ModuleFieldProps } from "./ModuleField.types";
 import { ModuleMarkerField } from "./ModuleMarkerField/ModuleMarkerField";
@@ -57,7 +56,8 @@ export const ModuleField = ({
     }
     case "axis": {
       return (
-        <ModuleAxisSelect
+        <AxisSelect
+          label={t`Oś`}
           axes={axes}
           id={module.axisIds[0]}
           onChange={(id) => onAxesChange([id])}
@@ -78,10 +78,9 @@ export const ModuleField = ({
     }
     case "editAxes": {
       return (
-        <EditAxesButton
-          isSingle={module.type === "double_axis"}
-          onClick={onEditAxes}
-        />
+        <PencilButton onClick={onEditAxes}>
+          {module.type === "double_axis" ? t`Edytuj oś` : t`Edytuj osie`}
+        </PencilButton>
       );
     }
     case "lowMatch":

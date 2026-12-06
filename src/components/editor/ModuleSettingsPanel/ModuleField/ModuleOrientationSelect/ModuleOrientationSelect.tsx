@@ -1,14 +1,12 @@
 import { ActionList, Select } from "@gi-org-pl/athena";
 import { useLingui } from "@lingui/react/macro";
 import { useId } from "react";
-
+import { SettingsField } from "@/components/editor/SettingsField/SettingsField";
 import {
   EDITOR_SELECT_CLASS_NAME,
   EDITOR_SELECT_LIST_CLASS_NAME,
   EDITOR_SELECT_WRAPPER_CLASS_NAME,
 } from "@/constants/editor";
-
-import { SettingsField } from "../../SettingsField/SettingsField";
 import type { ModuleOrientationSelectProps } from "./ModuleOrientationSelect.types";
 import { OrientationOption } from "./OrientationOption/OrientationOption";
 

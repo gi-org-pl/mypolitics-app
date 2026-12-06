@@ -7,10 +7,9 @@ import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import { BUTTON_ICON_MASK_CLASS_NAME } from "@/constants/icon";
 import { TINT_CLASS_NAME } from "@/constants/motion";
 import { RESULT_MODULE_VALUE_DEFINITIONS } from "@/constants/results";
+import { findModuleValue } from "@/utils/quiz-draft/keys/findModuleValue";
 import { readNumberValue } from "@/utils/result-modules/values/readNumberValue";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
-
-import { findModuleValue } from "../../utils/findModuleValue";
 import type { ModuleRowsFieldProps } from "./ModuleRowsField.types";
 
 const STEP_CLASS_NAME = `flex size-8 shrink-0 items-center justify-center rounded-full border border-gi-light-gray-dark bg-white text-gi-primary hover:bg-gi-ash disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-white ${TINT_CLASS_NAME} ${FOCUS_CLASS_NAME}`;

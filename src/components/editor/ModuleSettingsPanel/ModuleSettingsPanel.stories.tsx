@@ -3,10 +3,12 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import { fn } from "storybook/test";
 
+import type { ResultModuleDraftValue } from "@/types/quiz-draft";
 import { removeModuleValue } from "@/utils/quiz-draft/operations/removeModuleValue";
 import { setModuleReferences } from "@/utils/quiz-draft/operations/setModuleReferences";
 import { setModuleValue } from "@/utils/quiz-draft/operations/setModuleValue";
 
+import { CompassSettings } from "../CompassSettings/CompassSettings";
 import { ModuleSettingsPanel } from "./ModuleSettingsPanel";
 import {
   createSettingsDraft,
@@ -41,32 +43,49 @@ const meta = {
     const moduleId = args.module.id;
     const module =
       current.resultModules.find(({ id }) => id === moduleId) ?? args.module;
+    const data = toSettingsData(current, i18n);
+    const onValueChange = (key: string, value: ResultModuleDraftValue) => {
+      setCurrent((each) => setModuleValue(each, moduleId, key, value));
+      args.onValueChange(key, value);
+    };
+    const onValueRemove = (key: string) => {
+      setCurrent((each) => removeModuleValue(each, moduleId, key));
+      args.onValueRemove(key);
+    };
+    const onAxesChange = (ids: string[]) => {
+      setCurrent((each) => setModuleReferences(each, moduleId, "axisIds", ids));
+      args.onAxesChange(ids);
+    };
 
     return (
       <ModuleSettingsPanel
         {...args}
-        {...toSettingsData(current, i18n)}
+        {...data}
         module={module}
-        onValueChange={(key, value) => {
-          setCurrent((each) => setModuleValue(each, moduleId, key, value));
-          args.onValueChange(key, value);
-        }}
-        onValueRemove={(key) => {
-          setCurrent((each) => removeModuleValue(each, moduleId, key));
-          args.onValueRemove(key);
-        }}
+        compassSettings={
+          module.type === "nolan_chart" && (
+            <CompassSettings
+              module={module}
+              lang={data.lang}
+              axes={data.axes.map((axis, index) => ({
+                ...axis,
+                kind: current.axes[index].kind,
+              }))}
+              onValueChange={onValueChange}
+              onValueRemove={onValueRemove}
+              onAxesChange={onAxesChange}
+            />
+          )
+        }
+        onValueChange={onValueChange}
+        onValueRemove={onValueRemove}
         onOrientationsChange={(ids) => {
           setCurrent((each) =>
             setModuleReferences(each, moduleId, "orientationIds", ids),
           );
           args.onOrientationsChange(ids);
         }}
-        onAxesChange={(ids) => {
-          setCurrent((each) =>
-            setModuleReferences(each, moduleId, "axisIds", ids),
-          );
-          args.onAxesChange(ids);
-        }}
+        onAxesChange={onAxesChange}
       />
     );
   },
@@ -102,8 +121,8 @@ export const Traits: Story = {
   args: { module: findSettingsModule(draft, "traits") },
 };
 
-// The compass: its own settings come with "CompassSettings"; until then the
-// panel has its axis button and description.
+// The compass: its own settings ("CompassSettings") over its axis button and
+// description.
 export const Compass: Story = {
   args: { module: findSettingsModule(draft, "nolan_chart") },
 };

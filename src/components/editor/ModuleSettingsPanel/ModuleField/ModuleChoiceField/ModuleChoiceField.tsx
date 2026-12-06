@@ -1,13 +1,11 @@
 import { useLingui } from "@lingui/react/macro";
 import { useId } from "react";
-
+import { SettingsField } from "@/components/editor/SettingsField/SettingsField";
 import { SegmentedChoice } from "@/components/shared/SegmentedChoice/SegmentedChoice";
 import { RESULT_MODULE_VALUE_DEFINITIONS } from "@/constants/results";
+import { findModuleValue } from "@/utils/quiz-draft/keys/findModuleValue";
 import { readChoiceValue } from "@/utils/result-modules/values/readChoiceValue";
-
 import { MODULE_CHOICE_FIELDS } from "../../ModuleSettingsPanel.constants";
-import { SettingsField } from "../../SettingsField/SettingsField";
-import { findModuleValue } from "../../utils/findModuleValue";
 import type { ModuleChoiceFieldProps } from "./ModuleChoiceField.types";
 
 // A key with a few choices - a weak result, the selection, the grouping - as

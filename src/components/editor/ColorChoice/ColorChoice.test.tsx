@@ -55,6 +55,46 @@ describe("<ColorChoice />", () => {
     });
   });
 
+  describe("given a title", () => {
+    it("heads and names the menu with it instead of Kolor", () => {
+      renderChoice({ title: "Kolor ćwiartki: lewa góra" });
+
+      expect(
+        screen.getByRole("menu", { name: "Kolor ćwiartki: lewa góra" }),
+      ).toBeInTheDocument();
+      expect(screen.getByText("Kolor ćwiartki: lewa góra")).toBeInTheDocument();
+      expect(screen.queryByRole("menu", { name: "Kolor" })).toBeNull();
+    });
+
+    it("heads the sheet with it too", () => {
+      renderChoice({ title: "Kolor ćwiartki: lewy dół", variant: "sheet" });
+
+      expect(
+        screen.getByRole("menu", { name: "Kolor ćwiartki: lewy dół" }),
+      ).toBeInTheDocument();
+      expect(screen.getByText("Kolor ćwiartki: lewy dół")).toBeInTheDocument();
+    });
+  });
+
+  describe("given the alignment of the popover", () => {
+    it("opens from the left edge of its anchor by default", () => {
+      renderChoice();
+
+      expect(screen.getByRole("menu")).toHaveClass("left-0", "origin-top-left");
+      expect(screen.getByRole("menu")).not.toHaveClass("right-0");
+    });
+
+    it("opens from the right edge when it is end", () => {
+      renderChoice({ align: "end" });
+
+      expect(screen.getByRole("menu")).toHaveClass(
+        "right-0",
+        "origin-top-right",
+      );
+      expect(screen.getByRole("menu")).not.toHaveClass("left-0");
+    });
+  });
+
   describe("when a colour is clicked", () => {
     it("picks its palette id", () => {
       const { onPick } = renderChoice();
