@@ -122,7 +122,10 @@ describe("<ResultsScreenContent />", () => {
       });
       renderContent({
         ...identityResults,
-        linkIds: [identityResults.result.id, FRIEND_LINK_ID],
+        linkPeople: [
+          { resultId: identityResults.result.id },
+          { resultId: FRIEND_LINK_ID },
+        ],
       });
 
       expect(getTab("Tryb porównania")).toHaveAttribute(

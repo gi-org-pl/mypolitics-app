@@ -14,8 +14,8 @@ const meta = {
     ),
   ],
   args: {
-    ownPath: "/results/own?porownaj=own.a.b",
-    quizPath: "/surveys/mypolitics?porownaj=a.b",
+    ownPath: "/results/own?compare=own.a.b",
+    quizPath: "/surveys/mypolitics?compare=a.b",
   },
 } satisfies Meta<typeof ComparisonJoin>;
 

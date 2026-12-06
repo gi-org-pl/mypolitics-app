@@ -763,7 +763,7 @@ describe("<ResultsComparison />", () => {
       );
 
       expect(writeText).toHaveBeenCalledWith(
-        `${window.location.origin}/results/${TAKER_ID}?porownaj=${TAKER_ID}.${FRIEND_ID}`,
+        `${window.location.origin}/results/${TAKER_ID}?compare=${TAKER_ID}.${FRIEND_ID}`,
       );
       expect(
         screen.getByRole("button", { name: "Link skopiowany" }),
@@ -789,7 +789,7 @@ describe("<ResultsComparison />", () => {
 
       expect(
         screen.getByText(
-          `${window.location.origin}/results/${TAKER_ID}?porownaj=${TAKER_ID}.${FRIEND_ID}`,
+          `${window.location.origin}/results/${TAKER_ID}?compare=${TAKER_ID}.${FRIEND_ID}`,
         ),
       ).toBeVisible();
       expect(
@@ -810,7 +810,8 @@ describe("<ResultsComparison />", () => {
   });
 
   describe("given a link opened by someone who is not in it", () => {
-    const LINK = [TAKER_ID, FRIEND_ID, SECOND_FRIEND_ID];
+    const LINK_IDS = [TAKER_ID, FRIEND_ID, SECOND_FRIEND_ID];
+    const LINK = LINK_IDS.map((resultId) => ({ resultId }));
 
     beforeEach(() => {
       getResultMock.mockImplementation(async (id) =>
@@ -826,7 +827,7 @@ describe("<ResultsComparison />", () => {
     const renderLink = (props: Partial<ResultsComparisonProps> = {}) =>
       renderWithI18n(
         <MemoryRouter>
-          <ResultsComparison {...moduleTaker} linkIds={LINK} {...props} />
+          <ResultsComparison {...moduleTaker} linkPeople={LINK} {...props} />
         </MemoryRouter>,
       );
 
@@ -851,13 +852,34 @@ describe("<ResultsComparison />", () => {
       );
     });
 
+    it("calls the people by the names the link gives them", async () => {
+      renderLink({
+        linkPeople: [
+          { resultId: TAKER_ID },
+          { resultId: FRIEND_ID, name: "Ola" },
+          { resultId: SECOND_FRIEND_ID },
+        ],
+      });
+
+      await waitFor(() => expect(queryBar()).toBeInTheDocument());
+
+      expect(
+        within(queryBar() as HTMLElement)
+          .getAllByTestId("person-avatar")
+          .slice(0, 3)
+          .map((avatar) => avatar.getAttribute("aria-label")),
+      ).toEqual(["Znajomy A", "Ola", "Znajomy C"]);
+    });
+
     it("keeps its copy under the link, not under the result", async () => {
       renderLink();
 
       await waitFor(() => expect(queryBar()).toBeInTheDocument());
 
       expect(
-        localStorage.getItem(`mypolitics:comparison:link:${LINK.join(".")}`),
+        localStorage.getItem(
+          `mypolitics:comparison:link:${LINK_IDS.join(".")}`,
+        ),
       ).not.toBeNull();
       expect(
         localStorage.getItem(`mypolitics:comparison:${TAKER_ID}`),
@@ -881,7 +903,7 @@ describe("<ResultsComparison />", () => {
         ).getByRole("link", { name: "Dodaj swój wynik" }),
       ).toHaveAttribute(
         "href",
-        `/results/${ownId}?porownaj=${ownId}.${LINK.join(".")}`,
+        `/results/${ownId}?compare=${ownId}.${LINK_IDS.join(".")}`,
       );
     });
 
@@ -894,7 +916,7 @@ describe("<ResultsComparison />", () => {
               ...moduleTaker.survey,
               projectId: QUIZ_PROJECT_IDS.mypolitics,
             }}
-            linkIds={LINK}
+            linkPeople={LINK}
           />
         </MemoryRouter>,
       );
@@ -905,7 +927,7 @@ describe("<ResultsComparison />", () => {
         screen.getByRole("link", { name: "Rozwiąż quiz i dołącz" }),
       ).toHaveAttribute(
         "href",
-        `/surveys/mypolitics?porownaj=${LINK.join(".")}`,
+        `/surveys/mypolitics?compare=${LINK_IDS.join(".")}`,
       );
     });
 
@@ -941,7 +963,10 @@ describe("<ResultsComparison />", () => {
         surveyId: moduleTaker.survey.id,
         resultId: TAKER_ID,
       });
-      renderComparison({ linkIds: [TAKER_ID, FRIEND_ID], onLinkUsed });
+      renderComparison({
+        linkPeople: [{ resultId: TAKER_ID }, { resultId: FRIEND_ID }],
+        onLinkUsed,
+      });
 
       await waitFor(() => expect(queryBar()).toBeInTheDocument());
 

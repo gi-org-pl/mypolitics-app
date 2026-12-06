@@ -5,6 +5,7 @@ import type {
   DifferenceFilter,
   DrawnPerson,
   FriendSide,
+  LinkedPerson,
   OrientationChoice,
   OtherSide,
   StoredComparison,
@@ -23,7 +24,7 @@ export type ComparisonContext = Pick<
 >;
 
 export interface ResultsComparisonProps extends ComparisonContext {
-  linkIds?: string[]; // the people of a comparison link the result was opened with, the result first. Absent = no link
+  linkPeople?: LinkedPerson[]; // the people of a comparison link the result was opened with, the result first. Absent = no link
   onLinkUsed?: () => void; // the link was added to the comparison this browser keeps for its own result, and has nothing more to say
   request?: ComparisonRequest; // a comparison with an orientation asked for from outside the tab. Absent = none
 }
