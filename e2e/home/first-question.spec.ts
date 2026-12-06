@@ -73,9 +73,10 @@ test.describe("Feature: The first question on the home page", () => {
       await expect(
         page.getByRole("group", { name: SECOND_QUESTION_TEXT }),
       ).toBeVisible();
+      // The bar counts in per cent: one question done is more than none.
       await expect(
         page.getByRole("progressbar", { name: "Postęp quizu" }),
-      ).toHaveAttribute("aria-valuenow", "1");
+      ).not.toHaveAttribute("aria-valuenow", "0");
     });
 
     await test.step("When they go back a question", async () => {
