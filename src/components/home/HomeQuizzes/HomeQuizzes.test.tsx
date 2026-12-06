@@ -1,0 +1,165 @@
+import { i18n } from "@lingui/core";
+import { I18nProvider } from "@lingui/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { MemoryRouter } from "react-router";
+import { describe, expect, it, vi } from "vitest";
+
+import { createCatalogueQuiz } from "@/utils/vitest/createCatalogueQuiz";
+
+import { HomeQuizzes } from "./HomeQuizzes";
+
+const HERO = createCatalogueQuiz({
+  slug: "polskie-lata-90",
+  name: "Polskie Lata 90.",
+  takers: 1000,
+});
+const REST = [
+  "Filozoficzny",
+  "Kraje starożytne",
+  "Test preferencji muzycznych",
+  "Polityka USA",
+  "Test męskości",
+  "2137values",
+].map((name, index) =>
+  createCatalogueQuiz({
+    slug: `quiz-${index}`,
+    name,
+    takers: 100 - index,
+    category: index === 0 ? "electoral" : "social",
+  }),
+);
+
+const renderSection = (address = "/", onCreate = vi.fn()) => {
+  render(
+    <I18nProvider i18n={i18n}>
+      <MemoryRouter initialEntries={[address]}>
+        <HomeQuizzes
+          quizzes={REST}
+          catalogue={[HERO, ...REST]}
+          onCreate={onCreate}
+        />
+      </MemoryRouter>
+    </I18nProvider>,
+  );
+
+  return onCreate;
+};
+
+// The cards of the grid: the links to a quiz's page.
+const quizLinksOf = (panel: HTMLElement) =>
+  within(panel)
+    .getAllByRole("link")
+    .filter((link) => link.getAttribute("href")?.startsWith("/quizzes/"));
+
+const tile = () => screen.getByRole("link", { name: /^Wszystkie quizy/ });
+
+describe("<HomeQuizzes />", () => {
+  describe("given nothing narrowed", () => {
+    it('is the "Quizy" section with the toolbar, five quizzes and the tile of all quizzes', () => {
+      renderSection();
+
+      const section = screen.getByRole("region", { name: "Quizy" });
+      const panel = within(section).getByRole("tabpanel", {
+        name: "Wszystkie",
+      });
+
+      expect(
+        within(section).getByRole("search", { name: "Szukaj quizów" }),
+      ).toBeInTheDocument();
+      expect(quizLinksOf(panel)).toHaveLength(5);
+      expect(
+        within(panel).queryByRole("link", { name: "Polskie Lata 90." }),
+      ).toBeNull();
+      expect(tile()).toHaveAttribute("href", "/quizzes");
+      expect(tile()).toHaveTextContent("7 quizów");
+      expect(screen.getByRole("status")).toHaveTextContent("Pasuje 7 quizów");
+    });
+  });
+
+  describe("when a search is typed", () => {
+    it("lists the matching quizzes of the whole catalogue and the tile carries the search", () => {
+      renderSection();
+
+      fireEvent.change(screen.getByRole("searchbox", { name: "Szukaj" }), {
+        target: { value: "lata" },
+      });
+
+      const panel = screen.getByRole("tabpanel");
+
+      expect(
+        within(panel).getByRole("link", { name: "Polskie Lata 90." }),
+      ).toHaveAttribute("href", "/quizzes/polskie-lata-90");
+      expect(quizLinksOf(panel)).toHaveLength(1);
+      expect(tile()).toHaveAttribute("href", "/quizzes?q=lata");
+      expect(screen.getByRole("status")).toHaveTextContent("Pasuje 1 quiz");
+    });
+  });
+
+  describe("when a search of two words is typed key by key", () => {
+    it("keeps the space between them and searches for both", async () => {
+      renderSection();
+
+      await userEvent
+        .setup()
+        .type(
+          screen.getByRole("searchbox", { name: "Szukaj" }),
+          "polskie lata",
+        );
+
+      expect(screen.getByRole("searchbox")).toHaveValue("polskie lata");
+      expect(
+        within(screen.getByRole("tabpanel")).getByRole("link", {
+          name: "Polskie Lata 90.",
+        }),
+      ).toBeInTheDocument();
+      expect(tile()).toHaveAttribute("href", "/quizzes?q=polskie+lata");
+    });
+  });
+
+  describe("when a category tab is chosen", () => {
+    it("is the panel of that tab with its quizzes", () => {
+      renderSection();
+
+      fireEvent.click(screen.getByRole("tab", { name: "Wyborcze" }));
+
+      const panel = screen.getByRole("tabpanel", { name: "Wyborcze" });
+
+      expect(
+        within(panel).getByRole("link", { name: "Filozoficzny" }),
+      ).toBeInTheDocument();
+      expect(quizLinksOf(panel)).toHaveLength(1);
+      expect(tile()).toHaveAttribute("href", "/quizzes?kategoria=electoral");
+    });
+  });
+
+  describe("given a search nothing matches", () => {
+    it("shows the empty state, which clears the search", () => {
+      renderSection("/?q=kompas");
+
+      expect(
+        screen.getByRole("heading", {
+          name: "Nie znaleźliśmy quizu „kompas”",
+        }),
+      ).toBeInTheDocument();
+      expect(screen.queryByRole("list")).toBeNull();
+
+      fireEvent.click(
+        screen.getByRole("button", { name: "Wyczyść wyszukiwanie i filtry" }),
+      );
+
+      expect(screen.getByRole("searchbox")).toHaveValue("");
+      expect(tile()).toHaveAttribute("href", "/quizzes");
+    });
+  });
+
+  describe('when "Stwórz własny" is pressed', () => {
+    it("asks to create a quiz", () => {
+      const onCreate = renderSection();
+
+      fireEvent.click(screen.getByRole("button", { name: "Stwórz własny" }));
+
+      expect(onCreate).toHaveBeenCalledTimes(1);
+    });
+  });
+});

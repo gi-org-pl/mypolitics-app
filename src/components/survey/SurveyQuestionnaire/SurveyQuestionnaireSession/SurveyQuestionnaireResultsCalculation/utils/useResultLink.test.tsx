@@ -12,8 +12,10 @@ import {
   type SurveyEmail,
   type SurveySession,
 } from "@/types/survey";
+import { createLocalSessionStore } from "@/utils/survey/session/createLocalSessionStore";
 import { getSessionStorageKey } from "@/utils/survey/session/getSessionStorageKey";
 import { getSurveySessionStore } from "@/utils/survey/session/getSurveySessionStore";
+import { LocalSessionContext } from "@/utils/survey/session/localSessionContext";
 import { useSurveySession } from "@/utils/survey/session/useSurveySession";
 import { createStartedSession } from "@/utils/vitest/survey/createStartedSession";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
@@ -326,6 +328,44 @@ describe("useResultLink()", () => {
 
       expect(second.result.current).toBe(ResultLinkState.None);
       expect(requestResultLinkMock).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  describe("given a local run", () => {
+    it("never asks for a link, though the e-mail is there and the hand-in is over", async () => {
+      const survey: Survey = createSurvey({ id: crypto.randomUUID() });
+      const store = createLocalSessionStore(survey);
+
+      store.setState(
+        {
+          ...createStartedSession(survey, survey.questions.length),
+          phase: "results-calculation",
+          email: EMAIL,
+        },
+        true,
+      );
+
+      const { result, rerender } = renderHook(
+        ({ handIn }) => useResultLink(useSurveySession(survey), handIn),
+        {
+          initialProps: { handIn: HandInState.Sending as HandInState },
+          wrapper: ({ children }: { children: ReactNode }) => (
+            <I18nProvider i18n={i18n}>
+              <LocalSessionContext value={store}>
+                {children}
+              </LocalSessionContext>
+            </I18nProvider>
+          ),
+        },
+      );
+
+      rerender({ handIn: HandInState.Created });
+      rerender({ handIn: HandInState.Calculated });
+      await finishRequests();
+
+      expect(result.current).toBe(ResultLinkState.None);
+      expect(requestResultLinkMock).not.toHaveBeenCalled();
+      expect(store.getState().email).toEqual(EMAIL);
     });
   });
 });

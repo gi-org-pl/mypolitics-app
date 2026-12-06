@@ -12,6 +12,12 @@ export const HOME_HEAD: PageHead = {
   description: msg`Sprawdź swoje poglądy w darmowych quizach politycznych myPolitics. Poznaj swoją ideologię, najbliższą partię i porównaj wynik ze znajomymi.`,
 };
 
+// Every quiz of the site in one list, with its search and filters.
+export const QUIZ_LIST_HEAD: PageHead = {
+  title: msg`Wszystkie quizy`,
+  description: msg`Wszystkie quizy myPolitics w jednym miejscu: wyborcze i społecznościowe. Wyszukaj quiz, wybierz, czego chcesz się dowiedzieć i ile masz czasu.`,
+};
+
 export const LOGIN_HEAD: PageHead = {
   title: msg`Zaloguj się`,
   description: msg`Zaloguj się do myPolitics lub załóż konto, w którym tworzysz własne quizy. Quizy rozwiążesz bez logowania.`,
