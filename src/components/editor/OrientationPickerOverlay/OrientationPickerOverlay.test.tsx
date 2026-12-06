@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
-import { AxisEndPicker } from "./AxisEndPicker";
+import { OrientationPickerOverlay } from "./OrientationPickerOverlay";
 
 const GROUPS = [
   {
@@ -17,14 +17,16 @@ const GROUPS = [
   },
 ];
 
-const setup = (props: Partial<Parameters<typeof AxisEndPicker>[0]> = {}) => {
+const setup = (
+  props: Partial<Parameters<typeof OrientationPickerOverlay>[0]> = {},
+) => {
   const handlers = { onDone: vi.fn(), onClose: vi.fn() };
   const pickerRef = createRef<HTMLElement>();
 
   renderWithI18n(
-    <AxisEndPicker
+    <OrientationPickerOverlay
       pickerRef={pickerRef}
-      side="end"
+      align="end"
       targetName="Kto decyduje? · Prawa strona"
       groups={GROUPS}
       excludedIds={["a"]}
@@ -39,7 +41,7 @@ const setup = (props: Partial<Parameters<typeof AxisEndPicker>[0]> = {}) => {
   return { ...handlers, pickerRef };
 };
 
-describe("<AxisEndPicker />", () => {
+describe("<OrientationPickerOverlay />", () => {
   describe("on a computer, for a regular end", () => {
     it("is a focused popover at the end's edge, picking one, without the other end's orientation", () => {
       const { onDone, pickerRef } = setup();
@@ -58,7 +60,7 @@ describe("<AxisEndPicker />", () => {
     });
 
     it("keeps to the start edge at the start", () => {
-      const { pickerRef } = setup({ side: "start" });
+      const { pickerRef } = setup({ align: "start" });
 
       expect(pickerRef.current?.className).toContain("start-0");
     });
@@ -93,7 +95,7 @@ describe("<AxisEndPicker />", () => {
     it("is a sheet over a dimmed page that closes when pressed", () => {
       const { onClose } = setup({ isPhone: true });
 
-      fireEvent.click(screen.getByTestId("axis-end-picker-backdrop"));
+      fireEvent.click(screen.getByTestId("orientation-picker-backdrop"));
 
       expect(onClose).toHaveBeenCalledTimes(1);
     });

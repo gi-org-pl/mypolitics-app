@@ -1,10 +1,9 @@
 import { useLingui } from "@lingui/react/macro";
-
+import { AnswerStepIcon } from "@/components/editor/AnswerStepIcon/AnswerStepIcon";
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import { TINT_CLASS_NAME } from "@/constants/motion";
 import { ANSWER_STEPS } from "@/constants/quiz-draft";
 import { useMenuPopover } from "@/utils/menu/useMenuPopover";
-import { AnswerStepIcon } from "./AnswerStepIcon/AnswerStepIcon";
 import type { AnswerStepMenuProps } from "./AnswerStepMenu.types";
 import { AnswerStepOptions } from "./AnswerStepOptions/AnswerStepOptions";
 import { getStepChoices } from "./utils/getStepChoices";
