@@ -87,7 +87,7 @@ export const useRegistration = () => {
     });
   };
 
-  // The captcha's script could not be loaded: the form cannot be sent.
+  // The captcha could not be loaded or failed: the form cannot be sent.
   const markCaptchaUnavailable = () => {
     setState((current) =>
       current.step === "form"

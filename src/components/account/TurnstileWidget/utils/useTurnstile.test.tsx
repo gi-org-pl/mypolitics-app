@@ -51,7 +51,7 @@ describe("useTurnstile", () => {
     it("draws the widget with the key and the language, and passes the token on", async () => {
       const { api, rendered } = createApi();
       vi.mocked(loadTurnstile).mockResolvedValue(api);
-      const { onTokenChange, container } = renderTurnstile();
+      const { onTokenChange, onUnavailable, container } = renderTurnstile();
 
       await waitFor(() => expect(api.render).toHaveBeenCalled());
       expect(vi.mocked(api.render).mock.calls[0][0]).toBe(container);
@@ -65,9 +65,11 @@ describe("useTurnstile", () => {
 
       rendered[0]["expired-callback"]();
       expect(onTokenChange).toHaveBeenLastCalledWith(undefined);
+      expect(onUnavailable).not.toHaveBeenCalled();
 
       rendered[0]["error-callback"]();
       expect(onTokenChange).toHaveBeenLastCalledWith(undefined);
+      expect(onUnavailable).toHaveBeenCalledOnce();
     });
 
     it("resets the widget for a new token when asked", async () => {
