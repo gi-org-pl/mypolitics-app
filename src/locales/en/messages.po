@@ -423,6 +423,9 @@ msgstr "The bar splits between the two poles of the axis: the closer you are to 
 msgid "Co się o sobie dowiesz"
 msgstr "What you will learn about yourself"
 
+msgid "Adres e-mail niepotwierdzony"
+msgstr "Email address not confirmed"
+
 msgid "Cechy zdobyte w odpowiedziach"
 msgstr "Traits earned in the answers"
 
@@ -813,6 +816,9 @@ msgstr "Identities"
 #~ msgid "To konto już istnieje"
 #~ msgstr "This account already exists"
 
+msgid "Logowanie przez {inflectedName} zostało przerwane. Spróbuj jeszcze raz."
+msgstr "Signing in with {inflectedName} was stopped. Try again."
+
 msgid "Wyłącz checkpointy"
 msgstr "Turn off checkpoints"
 
@@ -829,6 +835,9 @@ msgstr "Weight"
 msgid "Kilka osi jedna pod drugą"
 msgstr "Several axes, one under another"
 
+msgid "{name} nie potwierdził adresu e-mail tego konta, więc nie możemy go użyć do logowania."
+msgstr "{name} has not confirmed the email address of this account, so we cannot use it to sign you in."
+
 msgid "Mapa z dwóch osi: poziomej i pionowej. Na każdej osi procent jednej strony odejmuje się od procentu drugiej i to wyznacza położenie punktu. Im dalej od środka leży punkt, tym wyraźniej wynik skłania się ku stronom osi, a ćwiartka mówi, ku którym."
 msgstr "A map made of two axes: horizontal and vertical. On each axis, the percentage of one side is subtracted from that of the other, and this places the point. The farther the point is from the centre, the more clearly the result leans towards the sides of the axes; the quarter tells which ones."
 
@@ -843,6 +852,9 @@ msgstr "Identity Quiz"
 
 msgid "Rodzaje quizów"
 msgstr "Kinds of quizzes"
+
+msgid "Ten adres e-mail jest już połączony z innym kontem {name}. Zaloguj się tamtym kontem."
+msgstr "This email address is already linked to another {name} account. Sign in with that account."
 
 msgctxt "checkpoint-axis-puzzle-miss"
 msgid "Niespodzianka"
@@ -901,14 +913,17 @@ msgstr "You already have {count} quadrants of the compass behind you, and the qu
 msgid "Monitorowanie i analizowanie kliknięć na stronie i zachowania użytkownika"
 msgstr "Monitoring and analysing clicks on the site and user behaviour"
 
-msgid "Nie udało się zalogować przez {inflectedName}. Spróbuj za chwilę albo wybierz inny sposób."
-msgstr "Signing in with {inflectedName} did not work. Try again in a moment or choose another way."
+#~ msgid "Nie udało się zalogować przez {inflectedName}. Spróbuj za chwilę albo wybierz inny sposób."
+#~ msgstr "Signing in with {inflectedName} did not work. Try again in a moment or choose another way."
 
 msgid "Spis treści"
 msgstr "Contents"
 
 msgid "Brak osi kompasu"
 msgstr "No compass axes"
+
+msgid "Konto zawieszone"
+msgstr "Account suspended"
 
 msgid "Osie"
 msgstr "Axes"
@@ -1021,8 +1036,8 @@ msgstr "Module title"
 msgid "Najpierw zaloguj się"
 msgstr "Sign in first"
 
-msgid "Wpisz nazwę, którą podpiszemy Twoje quizy."
-msgstr "Enter the name we will sign your quizzes with."
+#~ msgid "Wpisz nazwę, którą podpiszemy Twoje quizy."
+#~ msgstr "Enter the name we will sign your quizzes with."
 
 msgid "Zobacz przykładowy quiz"
 msgstr "See a sample quiz"
@@ -1063,6 +1078,9 @@ msgstr "({score} pts)"
 msgid "Nie udało się skopiować. Zaznacz identyfikator i skopiuj go ręcznie."
 msgstr "Copying failed. Select the identifier and copy it by hand."
 
+msgid "Logowanie dwuetapowe"
+msgstr "Two-step sign-in"
+
 msgid "<0>Masz pytania?</0> Zapraszamy do kontaktu!"
 msgstr "<0>Any questions?</0> Get in touch!"
 
@@ -1071,6 +1089,9 @@ msgstr "We care about your privacy. The data of your Google account (including y
 
 #~ msgid "Odpowiedzi"
 #~ msgstr "Answers"
+
+msgid "Nie udało się zalogować przez {inflectedName}. Spróbuj za chwilę."
+msgstr "Signing in with {inflectedName} did not work. Try again in a moment."
 
 msgid "Oś"
 msgstr "Axis"
@@ -1251,8 +1272,8 @@ msgstr "I am 16 or older."
 #~ msgid "Mapa z dwóch osi: poziomej i pionowej. Uczestnik widzi swój punkt na mapie."
 #~ msgstr "A map of two axes: horizontal and vertical. Participants see their point on the map."
 
-msgid "Nie udało się zapisać konta. Spróbuj jeszcze raz."
-msgstr "Your account could not be saved. Please try again."
+#~ msgid "Nie udało się zapisać konta. Spróbuj jeszcze raz."
+#~ msgstr "Your account could not be saved. Please try again."
 
 msgid "Cechy: zdobyte świecą w swoim kolorze, pozostałe zostają szare."
 msgstr "Traits: the earned ones light up in their colour, the others stay grey."
@@ -1309,6 +1330,9 @@ msgstr "More about cookies in our <0>privacy policy</0>."
 
 msgid "Zapisywanie…"
 msgstr "Saving…"
+
+msgid "To konto jest zawieszone. Napisz do nas: biuro@mypolitics.pl."
+msgstr "This account is suspended. Write to us: biuro@mypolitics.pl."
 
 msgctxt "checkpoint-nolan-path-full"
 msgid "Cztery ćwiartki kompasu zaliczone, a quiz jeszcze trwa."
@@ -1384,8 +1408,8 @@ msgstr "US politics"
 msgid "porównanie z {name}: {0}%"
 msgstr "compared with {name}: {0}%"
 
-msgid "Tak podpiszemy Twoje quizy. Nazwę zmienisz później w ustawieniach konta."
-msgstr "This is how we will sign your quizzes. You can change the name later in your account settings."
+#~ msgid "Tak podpiszemy Twoje quizy. Nazwę zmienisz później w ustawieniach konta."
+#~ msgstr "This is how we will sign your quizzes. You can change the name later in your account settings."
 
 msgid "{title}:"
 msgstr "{title}:"
@@ -1638,6 +1662,9 @@ msgstr "Answer without text"
 #~ msgid "Sprawdź, gdzie jesteś"
 #~ msgstr "See where you stand"
 
+msgid "To konto ma logowanie dwuetapowe, więc nie można się do niego zalogować przez {inflectedName}."
+msgstr "This account uses two-step sign-in, so you cannot sign in to it with {inflectedName}."
+
 msgid "Zamknij menu nawigacji"
 msgstr "Close navigation menu"
 
@@ -1671,8 +1698,8 @@ msgstr "What do you think?"
 msgid "Adres linku"
 msgstr "Link address"
 
-msgid "Nazwa"
-msgstr "Name"
+#~ msgid "Nazwa"
+#~ msgstr "Name"
 
 msgid "Zacznij od nowa"
 msgstr "Start over"
@@ -1998,8 +2025,8 @@ msgstr "The image could not be read."
 msgid "Powyższe dane w przyszłości pozwolą Ci porównać się z innymi!"
 msgstr "This will let you compare yourself with others in the future!"
 
-msgid "Okno {inflectedName} zostało zamknięte przed końcem logowania. Spróbuj jeszcze raz."
-msgstr "The {inflectedName} window was closed before signing in finished. Please try again."
+#~ msgid "Okno {inflectedName} zostało zamknięte przed końcem logowania. Spróbuj jeszcze raz."
+#~ msgstr "The {inflectedName} window was closed before signing in finished. Please try again."
 
 msgid "+40K osób"
 msgstr "+40K people"
@@ -2124,8 +2151,11 @@ msgstr "Not this time"
 msgid "Ukryta przed uczestnikiem"
 msgstr "Hidden from the taker"
 
-msgid "Nazwa musi mieć co najmniej 2 znaki."
-msgstr "The name needs at least 2 characters."
+msgid "Inne konto {name}"
+msgstr "Another {name} account"
+
+#~ msgid "Nazwa musi mieć co najmniej 2 znaki."
+#~ msgstr "The name needs at least 2 characters."
 
 msgid "Quiz ma bardzo dużo orientacji"
 msgstr "The quiz has very many orientations"
@@ -2779,6 +2809,9 @@ msgstr "Accept all"
 
 msgid "Postęp"
 msgstr "Progress"
+
+msgid "Zanim założymy konto, potwierdź dwie rzeczy."
+msgstr "Before we create your account, confirm two things."
 
 msgctxt "checkpoint-axis-closeness-single"
 msgid "Twój wynik na skali „{orientation}” jest wysoki!"
