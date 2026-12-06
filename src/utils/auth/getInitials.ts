@@ -1,11 +1,10 @@
-// The initials an avatar shows without a photo: the first letters of the
-// first two words of the name, in capitals ("Ala Nowak" - "AN"), or the
-// first letter alone for a one-word name.
-export const getInitials = (name: string): string =>
-  name
-    .trim()
-    .split(/\s+/u)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((word) => Array.from(word)[0].toLocaleUpperCase())
-    .join("");
+// The initials an avatar shows: the first letter of the first word and the
+// first letter of the last word of the name, in capitals ("Anna Maria
+// Kowalska" - "AK"), or the first letter alone for a one-word name. Never
+// more than two letters.
+export const getInitials = (name: string): string => {
+  const words = name.trim().split(/\s+/u).filter(Boolean);
+  const edges = words.length > 1 ? [words[0], words[words.length - 1]] : words;
+
+  return edges.map((word) => Array.from(word)[0].toLocaleUpperCase()).join("");
+};

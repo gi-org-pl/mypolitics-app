@@ -6,15 +6,11 @@ export type SignInError =
   | { kind: "provider-failed"; provider: IdentityProvider }
   | { kind: "failed" };
 
-export type SignInPanelView =
-  | { kind: "choose"; waitingFor?: IdentityProvider; error?: SignInError }
-  | {
-      kind: "account-exists";
-      provider: IdentityProvider; // the provider the person just used
-      ownerProvider: IdentityProvider; // the provider the account was made with
-      email: string;
-      isWaiting?: boolean;
-    };
+export type SignInPanelView = {
+  kind: "choose";
+  waitingFor?: IdentityProvider;
+  error?: SignInError;
+};
 
 export interface SignInPanelProps {
   heading: string; // the page's or the action's heading, for the choose view
@@ -28,5 +24,4 @@ export interface SignInPanelProps {
   descriptionId?: string;
   onClose?: () => void;
   onProviderSelect: (provider: IdentityProvider) => void;
-  onChooseAnother: () => void;
 }

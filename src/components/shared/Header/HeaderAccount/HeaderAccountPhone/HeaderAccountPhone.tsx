@@ -26,13 +26,12 @@ export const HeaderAccountPhone = ({
         className={`flex min-h-10 items-center justify-center gap-2 rounded-3xl py-1 pl-1 ${HEADER_PILL_CLASS_NAME} ${HEADER_PILL_IDLE_CLASS_NAME} hover:bg-gi-light-primary/10`}
       >
         <AccountAvatar
-          displayName={account.displayName}
-          avatarUrl={account.avatarUrl}
+          displayName={account.name}
           size="small"
           className="bg-white"
         />
         <span className="min-w-0 text-center leading-[1.2] wrap-break-word">
-          {account.displayName}
+          {account.name}
         </span>
       </div>
       <Button
