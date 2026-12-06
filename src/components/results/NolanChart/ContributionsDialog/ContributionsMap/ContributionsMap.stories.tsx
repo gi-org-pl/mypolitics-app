@@ -7,6 +7,8 @@ import {
   AT_THE_TOP_RIGHT,
   NOTHING_MOVED,
   RESULT_CONTRIBUTIONS,
+  RESULT_REGION,
+  RESULT_WITH_REGION,
 } from "../ContributionsDialog.fixtures";
 import { ContributionsMap } from "./ContributionsMap";
 
@@ -28,6 +30,10 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Result: Story = {};
+
+export const WithRegion: Story = {
+  args: { zoomWindow: RESULT_WITH_REGION.window, region: RESULT_REGION },
+};
 
 export const NothingMoved: Story = {
   args: {

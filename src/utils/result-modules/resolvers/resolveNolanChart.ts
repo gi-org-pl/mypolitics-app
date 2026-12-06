@@ -3,6 +3,7 @@ import type { ModuleResolver } from "@/types/results";
 import { toNolanContributions } from "@/utils/compass/contributions/toNolanContributions";
 import { getRecordAxes } from "@/utils/result-modules/axes/getRecordAxes";
 import { toResolvedAxis } from "@/utils/result-modules/axes/toResolvedAxis";
+import { toNolanRegion } from "@/utils/result-modules/compass/toNolanRegion";
 import { getModuleValues } from "@/utils/result-modules/values/getModuleValues";
 import { getValuesByPrefix } from "@/utils/result-modules/values/getValuesByPrefix";
 import { getCompassAxes } from "@/utils/running-state/compass/getCompassAxes";
@@ -15,7 +16,9 @@ import { getCompassAxes } from "@/utils/running-state/compass/getCompassAxes";
 // The map is given the labels and the colours its record sets, each by the
 // name behind the prefix of its key, and - when the result has answers - how
 // those answers built the position (`toNolanContributions`), weighed by the
-// categories the taker prioritised, for the dialog that explains it.
+// categories the taker prioritised, for the dialog that explains it, and
+// the uncertainty region of the position (`toNolanRegion`), which the map
+// draws in place of its halo. Both are computed here, once per result.
 export const resolveNolanChart: ModuleResolver<"nolan_chart"> = (
   record,
   context,
@@ -29,12 +32,16 @@ export const resolveNolanChart: ModuleResolver<"nolan_chart"> = (
   const horizontal = axes && toResolvedAxis(axes.horizontal, context);
   const vertical = axes && toResolvedAxis(axes.vertical, context);
   const values = getModuleValues(record);
+  const compassSurvey = { ...survey, axes: recordAxes };
+  const region =
+    horizontal && vertical ? toNolanRegion(compassSurvey, result) : null;
   const contributions =
     horizontal && vertical
       ? toNolanContributions(
-          { ...survey, axes: recordAxes },
+          compassSurvey,
           result.answers,
           result.prioritizedCategoryIds ?? [],
+          region ?? [],
         )
       : undefined;
 
@@ -46,6 +53,7 @@ export const resolveNolanChart: ModuleResolver<"nolan_chart"> = (
         labels: getValuesByPrefix(values, LABEL_KEY_PREFIX),
         colors: getValuesByPrefix(values, COLOR_KEY_PREFIX),
         ...(contributions ? { contributions } : {}),
+        ...(region ? { region } : {}),
       }
     : undefined;
 };
