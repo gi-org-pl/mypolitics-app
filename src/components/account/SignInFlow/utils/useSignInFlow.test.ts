@@ -12,12 +12,17 @@ vi.mock("@/utils/url/goToUrl", () => ({ goToUrl: vi.fn() }));
 
 const GOOGLE_URL = "https://api.mypolitics.test/api/v1/session/google";
 
-const renderFlow = (onBusyChange = vi.fn()) => {
+const renderFlow = (onBusyChange = vi.fn(), isSetupAsked = false) => {
   const client = createFakeAuthClient({
     getGoogleSignInUrl: vi.fn().mockReturnValue(GOOGLE_URL),
   });
   const view = renderHook(
-    () => useSignInFlow({ returnTo: "/quizzes/mypolitics", onBusyChange }),
+    () =>
+      useSignInFlow({
+        returnTo: "/quizzes/mypolitics",
+        isSetupAsked,
+        onBusyChange,
+      }),
     {
       wrapper: SessionWrapper(createSessionValue({ client })),
     },
@@ -34,7 +39,7 @@ describe("useSignInFlow()", () => {
 
   describe("given the card is shown", () => {
     it("waits for no provider", () => {
-      expect(renderFlow().result.current.state).toEqual({});
+      expect(renderFlow().result.current.state).toEqual({ step: "choose" });
     });
   });
 
@@ -55,7 +60,10 @@ describe("useSignInFlow()", () => {
 
       act(() => result.current.chooseProvider("google"));
 
-      expect(result.current.state).toEqual({ waitingFor: "google" });
+      expect(result.current.state).toEqual({
+        step: "choose",
+        waitingFor: "google",
+      });
       expect(onBusyChange).toHaveBeenCalledWith(true);
     });
 
@@ -101,7 +109,7 @@ describe("useSignInFlow()", () => {
         window.dispatchEvent(pageShow(true));
       });
 
-      expect(result.current.state).toEqual({});
+      expect(result.current.state).toEqual({ step: "choose" });
       expect(onBusyChange).toHaveBeenLastCalledWith(false);
 
       act(() => result.current.chooseProvider("google"));
@@ -117,7 +125,86 @@ describe("useSignInFlow()", () => {
         window.dispatchEvent(pageShow(false));
       });
 
-      expect(result.current.state).toEqual({ waitingFor: "google" });
+      expect(result.current.state).toEqual({
+        step: "choose",
+        waitingFor: "google",
+      });
+    });
+  });
+
+  describe("given the API asked for the declarations of a new account", () => {
+    const SETUP = { isAgeDeclared: true, hasAcceptedTerms: true } as const;
+
+    it("opens on the step", () => {
+      expect(renderFlow(vi.fn(), true).result.current.state).toEqual({
+        step: "setup",
+        isWaiting: false,
+      });
+    });
+
+    it("starts Google again with the terms version and the age, in the app's language", () => {
+      const { result, client, onBusyChange } = renderFlow(vi.fn(), true);
+
+      act(() => result.current.completeSetup(SETUP));
+
+      expect(client.getGoogleSignInUrl).toHaveBeenCalledWith({
+        language: "pl",
+        termsVersion: "2026-10-01",
+        isAtLeast16: true,
+      });
+      expect(goToUrl).toHaveBeenCalledWith(GOOGLE_URL);
+      expect(result.current.state).toEqual({ step: "setup", isWaiting: true });
+      expect(onBusyChange).toHaveBeenCalledWith(true);
+      expect(peekSignInReturn()).toBe("/quizzes/mypolitics");
+    });
+
+    it("ignores a second press while the page is leaving", () => {
+      const { result } = renderFlow(vi.fn(), true);
+
+      act(() => result.current.completeSetup(SETUP));
+      act(() => result.current.completeSetup(SETUP));
+      act(() => result.current.cancelSetup());
+
+      expect(goToUrl).toHaveBeenCalledOnce();
+      expect(result.current.state).toEqual({ step: "setup", isWaiting: true });
+    });
+
+    it("goes back to the card on cancel", () => {
+      const { result } = renderFlow(vi.fn(), true);
+
+      act(() => result.current.cancelSetup());
+
+      expect(result.current.state).toEqual({ step: "choose" });
+    });
+
+    it("is ready on the step again when the page comes back from the cache", () => {
+      const { result } = renderFlow(vi.fn(), true);
+      act(() => result.current.completeSetup(SETUP));
+
+      act(() => {
+        window.dispatchEvent(
+          Object.assign(new Event("pageshow"), { persisted: true }),
+        );
+      });
+
+      expect(result.current.state).toEqual({ step: "setup", isWaiting: false });
+    });
+  });
+
+  describe("given the card", () => {
+    it("ignores the step's actions", () => {
+      const { result } = renderFlow();
+
+      act(() =>
+        result.current.completeSetup({
+          isAgeDeclared: true,
+          hasAcceptedTerms: true,
+        }),
+      );
+      act(() => result.current.cancelSetup());
+
+      expect(goToUrl).not.toHaveBeenCalled();
+      expect(result.current.state).toEqual({ step: "choose" });
     });
   });
 
@@ -134,12 +221,15 @@ describe("useSignInFlow()", () => {
       act(() => {
         vi.advanceTimersByTime(LEAVE_TIMEOUT_MS - 1);
       });
-      expect(result.current.state).toEqual({ waitingFor: "google" });
+      expect(result.current.state).toEqual({
+        step: "choose",
+        waitingFor: "google",
+      });
 
       act(() => {
         vi.advanceTimersByTime(1);
       });
-      expect(result.current.state).toEqual({});
+      expect(result.current.state).toEqual({ step: "choose" });
       expect(onBusyChange).toHaveBeenLastCalledWith(false);
 
       act(() => result.current.chooseProvider("google"));
@@ -157,6 +247,29 @@ describe("useSignInFlow()", () => {
       });
 
       expect(onBusyChange).not.toHaveBeenCalledWith(false);
+    });
+  });
+
+  describe("given the browser never leaves after the step", () => {
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+
+    it("gives the step back after a while", () => {
+      vi.useFakeTimers();
+      const { result } = renderFlow(vi.fn(), true);
+      act(() =>
+        result.current.completeSetup({
+          isAgeDeclared: true,
+          hasAcceptedTerms: true,
+        }),
+      );
+
+      act(() => {
+        vi.advanceTimersByTime(LEAVE_TIMEOUT_MS);
+      });
+
+      expect(result.current.state).toEqual({ step: "setup", isWaiting: false });
     });
   });
 });

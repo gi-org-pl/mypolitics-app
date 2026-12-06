@@ -39,6 +39,12 @@ export const GoogleCancelled: Story = {
   args: { error: { kind: "cancelled", provider: "google" } },
 };
 
+// The API sent a new Google identity back asking for the declarations of a
+// new account: the flow opens on the step.
+export const SetupAsked: Story = {
+  args: { isSetupAsked: true },
+};
+
 export const Phone: Story = {
   globals: { viewport: { value: "mobile1" } },
 };
