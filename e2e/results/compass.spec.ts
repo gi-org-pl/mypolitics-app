@@ -9,12 +9,15 @@ import {
   compassSectionsFixture,
   compassSurveyFixture,
   createCompassResultResponse,
+  createSpreadResultResponse,
+  SPREAD_RESULT_ID,
 } from "./compass-result.fixture";
 import { mockResultRead, mockResultsApi } from "./mockResultsApi";
 
 startWithDecidedConsent();
 
 const COMPASS_PATH = `/results/${COMPASS_RESULT_ID}`;
+const SPREAD_PATH = `/results/${SPREAD_RESULT_ID}`;
 const NARROW_VIEWPORT = { width: 360, height: 800 };
 const SURVEY_ADDRESS = "**/v1/survey/**";
 // The result sections are asked of an address under the quiz's; they are
@@ -22,7 +25,7 @@ const SURVEY_ADDRESS = "**/v1/survey/**";
 const SECTIONS_PATH = "/result-sections";
 
 // The API of the result screen, with the quiz that has a compass, its result
-// sections and a result of it. Routes registered later are asked first, so
+// sections and two results of it. Routes registered later are asked first, so
 // these answer before the ones of `mockResultsApi`.
 const mockCompassApi = async (page: Page) => {
   await mockResultsApi(page, { sections: compassSectionsFixture });
@@ -35,9 +38,12 @@ const mockCompassApi = async (page: Page) => {
       ? route.fulfill({ status: 204, headers: CORS_HEADERS })
       : route.fulfill({ json: compassSurveyFixture, headers: CORS_HEADERS });
   });
-  await mockResultRead(page, (resultId) =>
-    resultId === COMPASS_RESULT_ID ? createCompassResultResponse() : undefined,
-  );
+  await mockResultRead(page, (resultId) => {
+    if (resultId === COMPASS_RESULT_ID) return createCompassResultResponse();
+    if (resultId === SPREAD_RESULT_ID) return createSpreadResultResponse();
+
+    return undefined;
+  });
 };
 
 const getHowAction = (page: Page) =>
@@ -73,14 +79,14 @@ test.describe("Feature: How you got your result", () => {
         dialog.getByRole("img", { name: COMPASS_MAP_DESCRIPTION }),
       ).toBeVisible();
 
-      // And the answer that moved them along each axis, under the axis
+      // And the answers that moved them most along each axis, under the axis
       await expect(
         dialog.getByRole("heading", { level: 4, name: "Gospodarczo" }),
       ).toBeVisible();
       await expect(
         dialog.getByRole("heading", { level: 4, name: "Światopoglądowo" }),
       ).toBeVisible();
-      await expect(dialog.getByRole("listitem")).toHaveCount(2);
+      await expect(dialog.getByRole("listitem")).toHaveCount(6);
 
       // When they close it
       await dialog.getByRole("button", { name: "Zamknij" }).click();
@@ -91,37 +97,58 @@ test.describe("Feature: How you got your result", () => {
     });
   }
 
-  test.fixme(
-    "Scenario: A result whose answers are spread shows the computed region",
-    async ({ page }) => {
-      // getCompassRegion (#414) and the drawing of the region (#415) are on
-      // main; the result module does not compute the region for the chart
-      // yet, so there is nothing to see until that wiring lands.
-      await mockCompassApi(page);
-      await openPage(page, COMPASS_PATH);
+  test("Scenario: A result whose answers are spread shows its region", async ({
+    page,
+  }) => {
+    await mockCompassApi(page);
 
-      await expect(page.getByTestId("nolan-chart-region")).toBeVisible();
-      await expect(page.getByTestId("nolan-chart-halo")).toHaveCount(0);
-    },
-  );
+    // Given a result whose answers pull both ways on both axes
+    // When the user opens it
+    await openPage(page, SPREAD_PATH);
 
-  test.fixme(
-    "Scenario: The same result opened twice draws the same region",
-    async ({ page }) => {
-      // As above: waits for the region to be computed in the result module.
-      await mockCompassApi(page);
-      await openPage(page, COMPASS_PATH);
+    // Then the compass draws the region of the position in place of the halo
+    await expect(page.getByTestId("nolan-chart-region")).toBeVisible();
+    await expect(page.getByTestId("nolan-chart-halo")).toHaveCount(0);
 
-      const first = await page
-        .getByTestId("nolan-chart-region")
-        .getAttribute("d");
+    // And the zoomed map of "Jak doszedłeś do wyniku" draws it too
+    await getHowAction(page).click();
+    await expect(
+      page
+        .getByRole("dialog", { name: "Jak doszedłeś do wyniku" })
+        .getByTestId("contributions-region"),
+    ).toBeVisible();
+  });
 
-      await page.reload();
+  test("Scenario: The same result opened twice draws the same region", async ({
+    page,
+  }) => {
+    await mockCompassApi(page);
 
-      await expect(page.getByTestId("nolan-chart-region")).toHaveAttribute(
-        "d",
-        first ?? "",
-      );
-    },
-  );
+    // Given a result with a region, opened once
+    await openPage(page, SPREAD_PATH);
+
+    const region = page.getByTestId("nolan-chart-region");
+    const first = await region.getAttribute("d");
+
+    // When the user opens it again
+    await page.reload();
+
+    // Then its region has the same shape
+    expect(first).toBeTruthy();
+    await expect(region).toHaveAttribute("d", first ?? "");
+  });
+
+  test("Scenario: A result whose answers agree keeps the halo", async ({
+    page,
+  }) => {
+    await mockCompassApi(page);
+
+    // Given a result whose answers all lean the same way
+    // When the user opens it
+    await openPage(page, COMPASS_PATH);
+
+    // Then the compass draws the standard halo and no region
+    await expect(page.getByTestId("nolan-chart-halo")).toBeVisible();
+    await expect(page.getByTestId("nolan-chart-region")).toHaveCount(0);
+  });
 });
