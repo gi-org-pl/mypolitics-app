@@ -1,9 +1,10 @@
 import { i18n } from "@lingui/core";
 import { act, fireEvent, screen, within } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router";
-import { describe, expect, it, vi } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vitest";
 
 import { AuthDialogProvider } from "@/components/shared/AuthDialogProvider/AuthDialogProvider";
+import { loadAuthDialog } from "@/components/shared/AuthDialogProvider/utils/loadAuthDialog";
 import { AuthSessionProvider } from "@/components/shared/AuthSessionProvider/AuthSessionProvider";
 
 import {
@@ -45,6 +46,13 @@ const expectPanelQuizzes = (tabName: string, titles: string[]) => {
     expect(panel.getByRole("link", { name: title })).toBeInTheDocument();
   }
 };
+
+// The dialog is downloaded on demand; in a busy test run its first import
+// can take longer than a query waits, so it is imported once up front, as a
+// browser that has it in its cache would.
+beforeAll(async () => {
+  await loadAuthDialog();
+});
 
 // The page starts a quiz by opening its address, so it is rendered inside a
 // router, next to a stand-in for the page of a quiz. It asks for an account
@@ -239,13 +247,9 @@ describe("<HomePage />", () => {
 
       fireEvent.click(screen.getByRole("button", { name: "Stwórz własny" }));
 
-      // Every card draws its generated background, so a query over the
-      // whole page takes a while.
-      const dialog = await screen.findByRole(
-        "dialog",
-        { name: "Najpierw zaloguj się" },
-        { timeout: 5000 },
-      );
+      const dialog = await screen.findByRole("dialog", {
+        name: "Najpierw zaloguj się",
+      });
 
       expect(dialog).toHaveAccessibleDescription(
         "Quiz zapiszemy na Twoim koncie. Pierwsze logowanie je zakłada.",
