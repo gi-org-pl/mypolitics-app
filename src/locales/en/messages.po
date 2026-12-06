@@ -72,8 +72,8 @@ msgstr "JPG or PNG · 1200 × 630 px · up to 2 MB"
 msgid "Pasek od 0 do 100% dla jednej orientacji"
 msgstr "A bar from 0 to 100% for one orientation"
 
-msgid "Rozpocznij"
-msgstr "Start"
+#~ msgid "Rozpocznij"
+#~ msgstr "Start"
 
 msgid "Usunąć oś bez nazwy?"
 msgstr "Delete the untitled axis?"
@@ -1206,6 +1206,9 @@ msgctxt "checkpoint-new-trait"
 msgid "A to niespodzianka!"
 msgstr "Now that is a surprise!"
 
+msgid "{count} rozwiązań"
+msgstr "{count} completions"
+
 msgid "Nie ma jeszcze quizów tego rodzaju."
 msgstr "There are no quizzes of this kind yet."
 
@@ -1663,6 +1666,9 @@ msgstr "Collapse"
 msgid "{0, plural, one {i # osoba} few {i # osoby} many {i # osób} other {i # osoby}}"
 msgstr "{0, plural, one {and # person} other {and # people}}"
 
+msgid "Najbardziej zaawansowany test poglądów politycznych. Poznaj swoją tożsamość, najbliższą ideologię, partię i porównaj ze znajomymi!"
+msgstr "The most advanced test of political views. Discover your identity, your closest ideology and party, and compare with your friends!"
+
 msgid "Prawie koniec!"
 msgstr "Almost done!"
 
@@ -2010,6 +2016,9 @@ msgstr "You have a new trait: “{trait}”... good, bad?"
 msgctxt "checkpoint-position-puzzle-miss"
 msgid "To nie ta opcja. Kto jest najbliżej? Odpowiedź czeka w wynikach."
 msgstr "It is not this option. Who is closest? The answer is waiting in the results."
+
+msgid "{time} min"
+msgstr "{time} min"
 
 msgid "Nie udało się zalogować. Spróbuj jeszcze raz."
 msgstr "Signing in did not work. Please try again."

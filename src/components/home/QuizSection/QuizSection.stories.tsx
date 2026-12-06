@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { MemoryRouter } from "react-router";
 import { fn, userEvent, within } from "storybook/test";
 
-import { HOME_QUIZZES } from "@/constants/home";
+import { QUIZ_CATALOGUE } from "@/constants/quiz-catalogue";
 
 import { QuizSection } from "./QuizSection";
 
@@ -12,7 +12,7 @@ const meta = {
   parameters: {
     layout: "fullscreen",
   },
-  // The start control of a quiz with a page is a link, which needs a router.
+  // Every card is a link to its quiz, which needs a router.
   decorators: [
     (Story) => (
       <MemoryRouter>
@@ -21,7 +21,7 @@ const meta = {
     ),
   ],
   args: {
-    quizzes: HOME_QUIZZES,
+    quizzes: QUIZ_CATALOGUE,
     onShowMore: fn(),
     onCreate: fn(),
   },
@@ -55,9 +55,7 @@ export const SocialQuizzes: Story = {
 
 export const EmptyTab: Story = {
   args: {
-    quizzes: HOME_QUIZZES.filter((quiz) =>
-      quiz.categories.includes("electoral"),
-    ),
+    quizzes: QUIZ_CATALOGUE.filter((quiz) => quiz.category === "electoral"),
   },
   play: SocialQuizzes.play,
 };
