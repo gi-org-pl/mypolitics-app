@@ -60,4 +60,16 @@ export const PhoneSheet: Story = {
   },
 };
 
+// A regular axis end on a phone: the end has no remove button of its own.
+export const PhoneSheetSingleWithClear: Story = {
+  args: {
+    variant: "sheet",
+    mode: "single",
+    heading: "Wybierz dla",
+    targetName: "Kto decyduje? · Prawa strona",
+    selectedIds: ["d"],
+    onClear: fn(),
+  },
+};
+
 export const Empty: Story = { args: { groups: [] } };
