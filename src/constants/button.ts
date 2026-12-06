@@ -8,3 +8,7 @@ export const TALL_BUTTON_CLASS_NAME = `h-12 px-3.75 text-base leading-none font-
 // The quiet button beside or under a main one: its label alone, on whatever
 // it stands on.
 export const QUIET_BUTTON_CLASS_NAME = `${TALL_BUTTON_CLASS_NAME} bg-transparent hover:bg-gi-primary/10 active:bg-gi-primary/10`;
+
+// The same pill outlined: Athena's outlined button draws its own border,
+// which forced colours keep, so the transparent one above is left out.
+export const TALL_OUTLINED_BUTTON_CLASS_NAME = `h-12 px-3.75 text-base leading-none font-bold ${FOCUS_CLASS_NAME}`;

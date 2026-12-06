@@ -6,48 +6,49 @@ import linkedinLogo from "@/assets/icons/linkedinlogo.svg";
 import telegramLogo from "@/assets/icons/telegramlogo.svg";
 import xLogo from "@/assets/icons/xlogo.svg";
 import youtubeLogo from "@/assets/icons/youtubelogo.svg";
+import { SOCIAL_PROFILE_URLS } from "@/constants/social";
 import type { SocialLink } from "./FooterSocials.types";
 
 export const SOCIAL_LINKS: SocialLink[] = [
   {
     platform: "facebook",
-    href: "https://facebook.com/myPoliticsTest",
+    href: SOCIAL_PROFILE_URLS.facebook,
     icon: facebookLogo,
     ariaLabel: msg`Odwiedź nasz profil na Facebooku`,
   },
   {
     platform: "x",
-    href: "https://x.com/myPolitics__",
+    href: SOCIAL_PROFILE_URLS.x,
     icon: xLogo,
     ariaLabel: msg`Odwiedź nasz profil na X`,
   },
   {
     platform: "instagram",
-    href: "https://www.instagram.com/mypolitics_/",
+    href: SOCIAL_PROFILE_URLS.instagram,
     icon: instagramLogo,
     ariaLabel: msg`Odwiedź nasz profil na Instagramie`,
   },
   {
     platform: "linkedin",
-    href: "https://www.linkedin.com/company/mypolitics",
+    href: SOCIAL_PROFILE_URLS.linkedin,
     icon: linkedinLogo,
     ariaLabel: msg`Odwiedź nasz profil na LinkedIn`,
   },
   {
     platform: "telegram",
-    href: "https://t.me/mypoliticsofficial",
+    href: SOCIAL_PROFILE_URLS.telegram,
     icon: telegramLogo,
     ariaLabel: msg`Odwiedź nasz profil na Telegramie`,
   },
   {
     platform: "github",
-    href: "https://github.com/mypolitics",
+    href: SOCIAL_PROFILE_URLS.github,
     icon: githubLogo,
     ariaLabel: msg`Odwiedź nasz profil na GitHub`,
   },
   {
     platform: "youtube",
-    href: "https://www.youtube.com/myPolitics",
+    href: SOCIAL_PROFILE_URLS.youtube,
     icon: youtubeLogo,
     ariaLabel: msg`Odwiedź nasz kanał na YouTube`,
   },

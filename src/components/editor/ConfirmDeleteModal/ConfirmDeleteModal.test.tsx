@@ -5,14 +5,14 @@ import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { ConfirmDeleteModal } from "./ConfirmDeleteModal";
 
-const setup = (consequences?: string[]) => {
+const setup = (description?: string) => {
   const props = { onConfirm: vi.fn(), onCancel: vi.fn() };
 
   renderWithI18n(
     <ConfirmDeleteModal
       isOpen
       title="Usunąć oś „Transport”?"
-      consequences={consequences}
+      description={description}
       {...props}
     />,
   );
@@ -21,38 +21,42 @@ const setup = (consequences?: string[]) => {
 };
 
 describe("<ConfirmDeleteModal />", () => {
-  describe("given what is deleted and where it is used", () => {
-    it("names it and lists each place", () => {
-      setup(["moduł „Osie miasta”", "kompas „Centrum”"]);
+  describe("given what is deleted and what goes with it", () => {
+    it("shows the place's own question and words, and describes the dialog with them", () => {
+      setup("Jest używana w module „Osie miasta”. Zniknie też z niego.");
+
+      const dialog = screen.getByRole("dialog");
+      const description = document.getElementById(
+        dialog.getAttribute("aria-describedby") ?? "",
+      );
 
       expect(screen.getByText("Usunąć oś „Transport”?")).toBeTruthy();
-      expect(
-        screen.getAllByRole("listitem").map((item) => item.textContent),
-      ).toEqual(["moduł „Osie miasta”", "kompas „Centrum”"]);
+      expect(description?.textContent).toBe(
+        "Jest używana w module „Osie miasta”. Zniknie też z niego.",
+      );
     });
   });
 
-  describe("given two places with the same name", () => {
-    it("lists both", () => {
-      setup(["pytanie „Transport”", "pytanie „Transport”"]);
-
-      expect(screen.getAllByRole("listitem")).toHaveLength(2);
-    });
-  });
-
-  describe("given nothing else uses it", () => {
-    it("lists nothing", () => {
+  describe("given nothing else to say", () => {
+    it("shows the question and the track only", () => {
       setup();
 
-      expect(screen.queryByRole("list")).toBeNull();
+      expect(
+        screen.getByRole("dialog").getAttribute("aria-describedby"),
+      ).toBeNull();
+      expect(
+        screen.getByRole("slider", { name: "Przesuń, aby usunąć" }),
+      ).toBeTruthy();
     });
   });
 
-  describe("when Usuń is pressed", () => {
-    it("confirms", () => {
+  describe("when the knob is taken to the end", () => {
+    it("confirms, and there is no delete button to click", () => {
       const { onConfirm, onCancel } = setup();
 
-      fireEvent.click(screen.getByRole("button", { name: "Usuń" }));
+      expect(screen.queryByRole("button", { name: "Usuń" })).toBeNull();
+
+      fireEvent.keyDown(screen.getByRole("slider"), { key: "End" });
 
       expect(onConfirm).toHaveBeenCalledTimes(1);
       expect(onCancel).not.toHaveBeenCalled();

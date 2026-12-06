@@ -1,6 +1,6 @@
 import { getSeededRandom } from "@/utils/checkpoint/random/getSeededRandom";
+import { createMulberry32 } from "@/utils/number/createMulberry32";
 
-const GENERATOR_STEP = 0x6d_2b_79_f5;
 const UINT32_RANGE = 4_294_967_296;
 
 // A sequence of numbers in [0, 1) that depends only on the seed and the
@@ -12,16 +12,7 @@ const UINT32_RANGE = 4_294_967_296;
 export const createRandomSequence = (
   seed: string,
   purpose: string,
-): (() => number) => {
-  let state = Math.floor(getSeededRandom(seed, purpose) * UINT32_RANGE) | 0;
-
-  return () => {
-    state = (state + GENERATOR_STEP) | 0;
-
-    let value = Math.imul(state ^ (state >>> 15), state | 1);
-
-    value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
-
-    return ((value ^ (value >>> 14)) >>> 0) / UINT32_RANGE;
-  };
-};
+): (() => number) =>
+  createMulberry32(
+    Math.floor(getSeededRandom(seed, purpose) * UINT32_RANGE) | 0,
+  );

@@ -905,7 +905,7 @@ describe("<ResultsComparison />", () => {
         screen.getByRole("link", { name: "Rozwiąż quiz i dołącz" }),
       ).toHaveAttribute(
         "href",
-        `/quizzes/mypolitics?porownaj=${LINK.join(".")}`,
+        `/surveys/mypolitics?porownaj=${LINK.join(".")}`,
       );
     });
 

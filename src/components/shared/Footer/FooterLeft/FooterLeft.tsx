@@ -7,17 +7,30 @@ import { PATHS } from "@/constants/paths";
 // The footer is a secondary row, so the logos are smaller than in the header.
 // Both stand at 20 px: the GI short logo is at the minimum its brand book
 // allows on screen (below that the logomark is used instead), and the
-// myPolitics logo is matched to it.
+// myPolitics logo is matched to it. Their width and height in the markup are
+// that size, in the proportion of each file, so the footer keeps their place
+// before they arrive.
 export const FooterLeft = () => {
   const currentYear = new Date().getFullYear();
 
   return (
     <div className="flex items-center justify-center gap-2 md:justify-start">
-      <span className="text-sm leading-4 font-light whitespace-nowrap text-gi-primary">
+      {/* Prerendered pages carry the year of the build; the browser may be
+          in a later one, which is not a hydration error. */}
+      <span
+        suppressHydrationWarning
+        className="text-sm leading-4 font-light whitespace-nowrap text-gi-primary"
+      >
         {t`© ${currentYear}`}
       </span>
       <div className="h-3 w-px shrink-0 bg-gi-primary/25" />
-      <img src={myPoliticsLogo} alt={t`myPolitics`} className="h-5 w-auto" />
+      <img
+        src={myPoliticsLogo}
+        alt={t`myPolitics`}
+        width={122}
+        height={20}
+        className="h-5 w-auto"
+      />
       <div className="h-3 w-px shrink-0 bg-gi-primary/25" />
       <a
         href={PATHS.generacjaInnowacja}
@@ -25,7 +38,13 @@ export const FooterLeft = () => {
         rel="noopener noreferrer"
         className={`flex h-5 items-center ${FOCUS_CLASS_NAME}`}
       >
-        <img src={giLogo} alt={t`Generacja Innowacja`} className="h-5 w-auto" />
+        <img
+          src={giLogo}
+          alt={t`Generacja Innowacja`}
+          width={50}
+          height={20}
+          className="h-5 w-auto"
+        />
       </a>
     </div>
   );

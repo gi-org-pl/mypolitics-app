@@ -1,10 +1,16 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
+
+import { i18n } from "@lingui/core";
+import { msg } from "@lingui/core/macro";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { createRoutesStub } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { SITE_NAME } from "./constants/document";
+import { DEFAULT_LANGUAGE } from "./constants/common";
+import { FONT_PRELOAD_LINKS } from "./constants/fonts";
 import { PATHS } from "./constants/paths";
 import { VIEW_VISIT_STORAGE_KEY_PREFIX } from "./constants/storage";
-import App, { HydrateFallback, Layout, meta } from "./root";
+import App, { HydrateFallback, Layout, links, meta } from "./root";
 import { withParentMeta } from "./utils/document/withParentMeta";
 
 // The session is not what these tests are about: a client that never answers
@@ -20,6 +26,10 @@ vi.mock("@/services/auth/client/authClient", async () => {
     }),
   };
 });
+
+// The title of the root route: the head of the empty shell of the app, which
+// names the quiz of a result.
+const SHELL_TITLE = "Mój wynik w quizie myPolitics";
 
 const ROUTE_CONTENT = "Treść strony";
 const NEXT_ROUTE_CONTENT = "Treść następnej strony";
@@ -164,17 +174,17 @@ describe("root Layout", () => {
       ).toHaveAttribute("content", "width=device-width, initial-scale=1");
     });
 
-    it("titles the document and its link preview with the name of the site", () => {
+    it("gives a route with no head of its own the head of the empty shell, once", () => {
       renderRoot();
 
-      expect(document.title).toBe("myPolitics");
+      expect(document.title).toBe(SHELL_TITLE);
       expect(document.head.querySelectorAll("title")).toHaveLength(1);
       expect(
         document.head.querySelectorAll('meta[property="og:title"]'),
       ).toHaveLength(1);
       expect(
         document.head.querySelector('meta[property="og:title"]'),
-      ).toHaveAttribute("content", "myPolitics");
+      ).toHaveAttribute("content", SHELL_TITLE);
     });
 
     it("links the favicon as an SVG and as an icon file with three sizes", () => {
@@ -225,10 +235,15 @@ describe("root Layout", () => {
       ).toHaveAttribute("content", "https://mypolitics.pl/og-image.png");
     });
 
-    it("asks nothing of search engines for a route that asks nothing", () => {
+    it("lets search engines index a route that says nothing, as a result", () => {
       renderRoot();
 
-      expect(document.head.querySelector('meta[name="robots"]')).toBeNull();
+      expect(
+        document.head.querySelectorAll('meta[name="robots"]'),
+      ).toHaveLength(1);
+      expect(
+        document.head.querySelector('meta[name="robots"]'),
+      ).toHaveAttribute("content", "index, follow");
     });
   });
 
@@ -242,7 +257,7 @@ describe("root Layout", () => {
       expect(
         document.head.querySelector('meta[name="robots"]'),
       ).toHaveAttribute("content", "noindex");
-      expect(document.title).toBe(SITE_NAME);
+      expect(document.title).toBe(SHELL_TITLE);
     });
   });
 
@@ -264,5 +279,33 @@ describe("root HydrateFallback", () => {
     it("renders nothing", () => {
       expect(HydrateFallback()).toBeNull();
     });
+  });
+});
+
+describe("links of the root route", () => {
+  it("preloads the fonts of the first screen", () => {
+    expect(links()).toEqual(FONT_PRELOAD_LINKS);
+  });
+});
+
+describe("the catalogue of the root route", () => {
+  it("activates the language of the app, with its own texts", () => {
+    expect(i18n.locale).toBe(DEFAULT_LANGUAGE);
+    expect(i18n._(msg`Rozpocznij quiz`)).toBe("Rozpocznij quiz");
+  });
+
+  // Every catalogue is as big as the messages of the whole app, so only the
+  // one of the app's language may go into the shell (#295, the JavaScript
+  // budget); another is loaded when it is chosen.
+  it("puts no other language's catalogue into the shell", () => {
+    const source = readFileSync(
+      path.join(process.cwd(), "src/root.tsx"),
+      "utf8",
+    );
+    const catalogues = [
+      ...source.matchAll(/^import .* from "\.\/locales\/(\w+)\/messages";$/gm),
+    ].map(([, locale]) => locale);
+
+    expect(catalogues).toEqual([DEFAULT_LANGUAGE]);
   });
 });

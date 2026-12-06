@@ -1,14 +1,17 @@
 import { expect, type Page, test } from "@playwright/test";
 
+import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
 import { openPage } from "../layout/openPage";
 import { ANSWER_COUNTS_ADDRESS, RESULT_LINK_ADDRESS } from "./mockSurveyApi";
+
+startWithDecidedConsent();
 
 // A quiz of the old site that the API does not have: the build the tests run
 // against has VITE_QUIZ_MOCKS=true (`playwright.config.ts`), so the app
 // answers it in the browser from its upload bundle
 // (`src/services/api/temporary-quiz-data/quiz-bundle-eurowyborczy-2024.json`),
 // and nothing about it may reach the API.
-const QUIZ_PATH = "/quizzes/eurowyborczy-2024";
+const QUIZ_PATH = "/surveys/eurowyborczy-2024";
 const QUIZ_NAME =
   "#EuroWyborczy2024. Test poglądów na wybory europarlamentarne";
 const CATEGORIES = ["Ustrój", "Energetyka", "Klimat", "Migracja", "Obronność"];

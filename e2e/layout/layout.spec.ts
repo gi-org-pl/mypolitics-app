@@ -1,6 +1,9 @@
 import { expect, type Page, test } from "@playwright/test";
 
+import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
 import { openPage } from "./openPage";
+
+startWithDecidedConsent();
 
 const HOME_PATH = "/";
 const QUIZZES_PATH = "/quizzes";

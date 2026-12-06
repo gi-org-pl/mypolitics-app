@@ -7,6 +7,7 @@ import { getSurvey } from "@/services/api/client/getSurvey";
 import { ResultLoadStatus, SurveyLoadStatus } from "@/types/survey";
 import { rememberOwnResult } from "@/utils/comparison/own-results/rememberOwnResult";
 import { getComparisonStorage } from "@/utils/comparison/people/getComparisonStorage";
+import { getSiteMeta } from "@/utils/document/getSiteMeta";
 import {
   identityQuizResult,
   identityResultQuiz,
@@ -18,6 +19,12 @@ import ResultsPage, { meta } from "./results.$resultId";
 
 vi.mock("@/services/api/client/getResult");
 vi.mock("@/services/api/client/getSurvey");
+
+const { track } = vi.hoisted(() => ({ track: vi.fn() }));
+
+vi.mock("@/utils/analytics/useTrackEvent", () => ({
+  useTrackEvent: () => track,
+}));
 
 const RESULT_ID = "3f0c2a52-6f7b-4d53-9a55-0d5f1b9f3c11";
 const OTHER_RESULT_ID = "0b9f3c1e-5a7d-4e2b-9c41-7f6a2d8e1b35";
@@ -108,6 +115,18 @@ describe("<ResultsPage />", () => {
     });
   });
 
+  describe("given analytics", () => {
+    it("counts each result opened, without its identifier", async () => {
+      const router = renderPage(`/results/${RESULT_ID}`);
+
+      await screen.findByRole("heading", { level: 1 });
+      getResultMock.mockResolvedValue({ status: ResultLoadStatus.NotFound });
+      await act(() => router.navigate(`/results/${OTHER_RESULT_ID}`));
+
+      expect(track.mock.calls).toEqual([["results_view"], ["results_view"]]);
+    });
+  });
+
   describe("when the address changes to another result", () => {
     it("reads the other result", async () => {
       const router = renderPage(`/results/${RESULT_ID}`);
@@ -184,15 +203,50 @@ describe("<ResultsPage />", () => {
   });
 
   describe("meta", () => {
-    it("asks search engines not to index the address, and keeps the title of the app", () => {
+    const tags = meta({
+      params: { resultId: "abc123" },
+      matches: [{ meta: getSiteMeta() }, { meta: [] }],
+    } as unknown as Parameters<typeof meta>[0]);
+
+    it("lets search engines index the result (owner, 2026-12-05)", () => {
       expect(
-        meta({
-          matches: [{ meta: [{ title: "myPolitics" }] }, { meta: [] }],
-        } as unknown as Parameters<typeof meta>[0]),
-      ).toEqual([
-        { title: "myPolitics" },
-        { name: "robots", content: "noindex" },
-      ]);
+        tags.filter((tag) => "name" in tag && tag.name === "robots"),
+      ).toEqual([{ name: "robots", content: "index, follow" }]);
     });
+
+    it("names the quiz, not the result, in the title and the preview", () => {
+      expect(tags).toEqual(
+        expect.arrayContaining([
+          { title: "Mój wynik w quizie myPolitics" },
+          { property: "og:title", content: "Mój wynik w quizie myPolitics" },
+        ]),
+      );
+      expect(tags.filter((tag) => "title" in tag)).toHaveLength(1);
+    });
+
+    it("gives the address of the result as its one canonical address", () => {
+      expect(tags.filter((tag) => "rel" in tag)).toEqual([
+        {
+          tagName: "link",
+          rel: "canonical",
+          href: "https://mypolitics.pl/results/abc123",
+        },
+      ]);
+      expect(tags).toContainEqual({
+        property: "og:url",
+        content: "https://mypolitics.pl/results/abc123",
+      });
+    });
+  });
+});
+
+describe("structured data of the result page", () => {
+  it("has none", () => {
+    const tags = meta({
+      params: { resultId: "abc123" },
+      matches: [{ meta: getSiteMeta() }, { meta: [] }],
+    } as unknown as Parameters<typeof meta>[0]);
+
+    expect(tags.some((tag) => "script:ld+json" in tag)).toBe(false);
   });
 });

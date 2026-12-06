@@ -14,7 +14,7 @@ describe("toJoinPaths()", () => {
     it("offers both: the own result compared with everyone, and the quiz with the link", () => {
       expect(toJoinPaths(IDS, TAKER_ID, "mypolitics")).toEqual({
         ownPath: `/results/${TAKER_ID}?porownaj=${TAKER_ID}.${FRIEND_ID}.${SECOND_FRIEND_ID}`,
-        quizPath: `/quizzes/mypolitics?porownaj=${FRIEND_ID}.${SECOND_FRIEND_ID}`,
+        quizPath: `/surveys/mypolitics?porownaj=${FRIEND_ID}.${SECOND_FRIEND_ID}`,
       });
     });
   });
@@ -25,7 +25,7 @@ describe("toJoinPaths()", () => {
         ownPath: `/results/${TAKER_ID}?porownaj=${TAKER_ID}.${FRIEND_ID}.${SECOND_FRIEND_ID}`,
       });
       expect(toJoinPaths(IDS, undefined, "mypolitics")).toEqual({
-        quizPath: `/quizzes/mypolitics?porownaj=${FRIEND_ID}.${SECOND_FRIEND_ID}`,
+        quizPath: `/surveys/mypolitics?porownaj=${FRIEND_ID}.${SECOND_FRIEND_ID}`,
       });
     });
   });

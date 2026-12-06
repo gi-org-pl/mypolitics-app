@@ -1,16 +1,26 @@
-import { useCallback, useMemo } from "react";
+import { useCallback, useEffect, useMemo } from "react";
 import { type MetaArgs, useParams, useSearchParams } from "react-router";
 
 import { ResultsScreen } from "@/components/results/ResultsScreen/ResultsScreen";
-import { COMPARISON_LINK_PARAM } from "@/constants/paths";
+import { RESULT_HEAD } from "@/constants/page-heads";
+import { COMPARISON_LINK_PARAM, PATHS } from "@/constants/paths";
+import { useTrackEvent } from "@/utils/analytics/useTrackEvent";
 import { decodeComparisonLink } from "@/utils/comparison/link/decodeComparisonLink";
-import { withParentMeta } from "@/utils/document/withParentMeta";
+import { getPageMeta } from "@/utils/document/getPageMeta";
 
-// The identifier of a result is a key: whoever has the address can read the
-// result. So the address is never to be indexed by a search engine - with a
-// comparison link in it or without. The title of the app stays.
-export const meta = ({ matches }: MetaArgs) =>
-  withParentMeta(matches, [{ name: "robots", content: "noindex" }]);
+// A result may be indexed (owner, 2026-12-05: "indeksować też wyniki, nie
+// zawierają danych osobowych"): its own address is its canonical one, also
+// with a comparison link in it, and its head names the quiz, never the
+// result.
+export const meta = ({ params, matches }: MetaArgs) =>
+  getPageMeta(
+    {
+      head: RESULT_HEAD,
+      path: PATHS.result(params.resultId ?? ""),
+      isTitleStandalone: true,
+    },
+    matches,
+  );
 
 // The address a result is read at: /results/:resultId. The identifier says
 // which result, and it goes nowhere but to the API. A comparison link may
@@ -21,6 +31,9 @@ export const meta = ({ matches }: MetaArgs) =>
 //
 // The spacing around the screen is the page's, and so is its width: one
 // centred sheet, never wider than the two columns of the design need.
+//
+// With analytics allowed, it reports that a result was opened - never which
+// one: the identifier is a key to the result.
 export default function ResultsPage() {
   const { resultId = "" } = useParams();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -38,6 +51,13 @@ export default function ResultsPage() {
       ),
     [setSearchParams],
   );
+  const track = useTrackEvent();
+
+  // Every result opened counts, also one reached from another result; the
+  // identifier itself is never sent.
+  useEffect(() => {
+    if (resultId) track("results_view");
+  }, [resultId, track]);
 
   return (
     <div className="mx-auto box-content max-w-178 px-4 pt-4 pb-8 md:pt-8 md:pb-24">

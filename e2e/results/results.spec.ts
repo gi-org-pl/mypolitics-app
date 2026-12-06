@@ -1,5 +1,6 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
 
+import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
 import { openPage } from "../layout/openPage";
 import { mockSurveyApi } from "../survey/mockSurveyApi";
 import { SURVEY_ID } from "../survey/survey.fixture";
@@ -26,8 +27,10 @@ import {
   SECOND_FRIEND_RESULT_ID,
 } from "./result.fixture";
 
+startWithDecidedConsent();
+
 const RESULT_PATH = `/results/${RESULT_ID}`;
-const QUIZ_PATH = "/quizzes/mypolitics";
+const QUIZ_PATH = "/surveys/mypolitics";
 const NARROW_VIEWPORT = { width: 360, height: 800 };
 // Longer than the stay of the loader, 6 seconds.
 const LEAVE_TIMEOUT_MS = 20_000;
@@ -149,10 +152,14 @@ test.describe("Feature: Results", () => {
       await expect(page).toHaveTitle(RESULT_QUIZ_NAME);
     });
 
-    await test.step("And the page asks search engines not to index it", async () => {
+    await test.step("And the page may be indexed, under its own address", async () => {
       await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
         "content",
-        "noindex",
+        "index, follow",
+      );
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+        "href",
+        new RegExp(`/results/${RESULT_ID}$`),
       );
     });
 
@@ -203,6 +210,26 @@ test.describe("Feature: Results", () => {
     await test.step("Then the dialog is gone and the focus is back on the info action", async () => {
       await expect(page.getByRole("dialog")).toHaveCount(0);
       await expect(getButton(page, "Informacje: Partie")).toBeFocused();
+    });
+
+    await test.step('When they use the info action of "Tożsamość", whose author wrote no description', async () => {
+      await getButton(page, "Informacje: Tożsamość").click();
+    });
+
+    await test.step("Then the dialog explains how an archetype works, in words that fit any quiz", async () => {
+      const dialog = page.getByRole("dialog", { name: "Tożsamość" });
+
+      await expect(dialog).toBeVisible();
+      await expect(
+        dialog.getByText(
+          /^Możliwy wynik quizu z najwyższym procentem dopasowania, pokazany jako postać z opisem\./,
+        ),
+      ).toBeVisible();
+
+      await dialog
+        .getByRole("button", { name: "Zamknij", exact: true })
+        .click();
+      await expect(page.getByRole("dialog")).toHaveCount(0);
     });
 
     await test.step("When the screen is narrow", async () => {
@@ -888,9 +915,15 @@ test.describe("Feature: Results", () => {
           exact: true,
         }),
       ).toBeVisible();
+      // A result may be indexed, also opened with a link: its canonical
+      // address is the result's own, without the link.
       await expect(guest.locator('meta[name="robots"]')).toHaveAttribute(
         "content",
-        "noindex",
+        "index, follow",
+      );
+      await expect(guest.locator('link[rel="canonical"]')).toHaveAttribute(
+        "href",
+        /\/results\/[^?]+$/,
       );
     });
 

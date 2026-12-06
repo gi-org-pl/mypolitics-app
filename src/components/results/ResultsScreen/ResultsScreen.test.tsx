@@ -345,7 +345,7 @@ describe("<ResultsScreen />", () => {
       expect(document.title).toBe("mypolitics");
     });
 
-    it("offers no statistics, and the info action only for the records with a description", async () => {
+    it("offers no statistics, and the info action on every module, with a description or not", async () => {
       await renderReady();
 
       expect(
@@ -355,7 +355,12 @@ describe("<ResultsScreen />", () => {
         screen
           .getAllByRole("button", { name: /^Informacje/ })
           .map((button) => button.getAttribute("aria-label")),
-      ).toEqual(["Informacje: Ideologie", "Informacje: Partie"]);
+      ).toEqual([
+        "Informacje: Ideologie",
+        "Informacje: Tożsamość",
+        "Informacje: Lewicowy",
+        "Informacje: Partie",
+      ]);
     });
   });
 

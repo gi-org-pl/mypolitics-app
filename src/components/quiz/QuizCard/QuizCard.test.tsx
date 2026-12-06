@@ -530,6 +530,15 @@ describe("<QuizCard />", () => {
     });
 
     describe("given isHighlighted", () => {
+      it("loads its picture at once and first, as the largest thing of the first screen", () => {
+        renderCard({ backgroundUrl: BACKGROUND_URL, isHighlighted: true });
+
+        expect(screen.getByRole("presentation")).toHaveAttribute(
+          "fetchpriority",
+          "high",
+        );
+      });
+
       it("renders no chevron", () => {
         renderCard({ title: TITLE, isHighlighted: true });
 
