@@ -805,6 +805,7 @@ msgstr "Preferences"
 
 msgid "Rząd powinien promować postawy patriotyczne wśród obywateli."
 msgstr "The government should promote patriotic attitudes among citizens."
+
 msgid "Tak zobaczy go uczestnik. Odpowiedzi nie są zapisywane."
 msgstr "This is what a participant sees. Answers are not saved."
 
