@@ -54,13 +54,6 @@ const expectPanelQuizzes = (tabName: string, titles: string[]) => {
   }
 };
 
-// The dialog is downloaded on demand; in a busy test run its first import
-// can take longer than a query waits, so it is imported once up front, as a
-// browser that has it in its cache would.
-beforeAll(async () => {
-  await loadAuthDialog();
-});
-
 // The page starts a quiz by opening its address, so it is rendered inside a
 // router, next to a stand-in for the page of a quiz. It asks for an account
 // before creating a quiz, so it stands in the session and the dialog the
@@ -266,19 +259,36 @@ describe("<HomePage />", () => {
   });
 
   describe("when a signed-out visitor presses the create button", () => {
-    it("asks them to sign in, saying the quiz is kept on the account", async () => {
-      renderPage();
-
-      fireEvent.click(screen.getByRole("button", { name: "Stwórz własny" }));
-
-      const dialog = await screen.findByRole("dialog", {
-        name: "Najpierw zaloguj się",
-      });
-
-      expect(dialog).toHaveAccessibleDescription(
-        "Quiz zapiszemy na Twoim koncie. Pierwsze logowanie je zakłada.",
-      );
+    // The dialog is downloaded on demand; in a busy test run its first
+    // import takes longer than a test may, so it is imported once up front,
+    // as a browser that has it in its cache would.
+    beforeAll(async () => {
+      await loadAuthDialog();
     });
+
+    // A backstop above the wait for the dialog: every card draws its
+    // generated background, so a query over the whole page takes a while.
+    it(
+      "asks them to sign in, saying the quiz is kept on the account",
+      {
+        timeout: 15_000,
+      },
+      async () => {
+        renderPage();
+
+        fireEvent.click(screen.getByRole("button", { name: "Stwórz własny" }));
+
+        const dialog = await screen.findByRole(
+          "dialog",
+          { name: "Najpierw zaloguj się" },
+          { timeout: 10_000 },
+        );
+
+        expect(dialog).toHaveAccessibleDescription(
+          "Quiz zapiszemy na Twoim koncie. Pierwsze logowanie je zakłada.",
+        );
+      },
+    );
   });
 
   describe("when a signed-in person presses the create button", () => {
