@@ -3,13 +3,13 @@ import { describe, expect, it, vi } from "vitest";
 
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
-import { ConfirmDeleteModal } from "./ConfirmDeleteModal";
+import { SlideConfirmModal } from "./SlideConfirmModal";
 
 const setup = (description?: string) => {
   const props = { onConfirm: vi.fn(), onCancel: vi.fn() };
 
   renderWithI18n(
-    <ConfirmDeleteModal
+    <SlideConfirmModal
       isOpen
       title="Usunąć oś „Transport”?"
       description={description}
@@ -20,7 +20,7 @@ const setup = (description?: string) => {
   return props;
 };
 
-describe("<ConfirmDeleteModal />", () => {
+describe("<SlideConfirmModal />", () => {
   describe("given what is deleted and what goes with it", () => {
     it("shows the place's own question and words, and describes the dialog with them", () => {
       setup("Jest używana w module „Osie miasta”. Zniknie też z niego.");
@@ -70,6 +70,39 @@ describe("<ConfirmDeleteModal />", () => {
       fireEvent.click(screen.getByRole("button", { name: "Anuluj" }));
 
       expect(onCancel).toHaveBeenCalledTimes(1);
+      expect(onConfirm).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("given a field, its own words for the track and a disabled slide", () => {
+    it("shows the field above the track, names the slider with the words and holds the knob", () => {
+      const onConfirm = vi.fn();
+
+      renderWithI18n(
+        <SlideConfirmModal
+          isOpen
+          title="Zawiesić konto?"
+          slideLabel="Przesuń, aby zawiesić"
+          isDisabled
+          onConfirm={onConfirm}
+          onCancel={vi.fn()}
+        >
+          <label>
+            Powód
+            <textarea />
+          </label>
+        </SlideConfirmModal>,
+      );
+
+      const slider = screen.getByRole("slider", {
+        name: "Przesuń, aby zawiesić",
+      });
+
+      expect(screen.getByRole("textbox", { name: "Powód" })).toBeTruthy();
+      expect(slider.getAttribute("aria-disabled")).toBe("true");
+
+      fireEvent.keyDown(slider, { key: "End" });
+
       expect(onConfirm).not.toHaveBeenCalled();
     });
   });

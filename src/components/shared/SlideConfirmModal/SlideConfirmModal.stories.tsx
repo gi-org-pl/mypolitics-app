@@ -1,15 +1,18 @@
+import { TextArea } from "@gi-org-pl/athena";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fireEvent, fn, within } from "storybook/test";
 import { INITIAL_VIEWPORTS } from "storybook/viewport";
 
-import { ConfirmDeleteModal } from "./ConfirmDeleteModal";
+import eyeOffIcon from "@/assets/icons/eye-off.svg";
+
+import { SlideConfirmModal } from "./SlideConfirmModal";
 
 const meta = {
-  title: "Editor/ConfirmDeleteModal",
-  component: ConfirmDeleteModal,
+  title: "Shared/SlideConfirmModal",
+  component: SlideConfirmModal,
   args: { isOpen: true, onConfirm: fn(), onCancel: fn() },
   parameters: { viewport: { options: INITIAL_VIEWPORTS } },
-} satisfies Meta<typeof ConfirmDeleteModal>;
+} satisfies Meta<typeof SlideConfirmModal>;
 
 export default meta;
 
@@ -80,4 +83,45 @@ export const Sliding: Story = {
 export const Phone: Story = {
   args: Orientation.args,
   globals: { viewport: { value: "iphone12", isRotated: false } },
+};
+
+// A step that is not a deletion: its own words on the track, its own icon on
+// the knob, and the reason it needs above the track (fictional quiz).
+export const Unpublish: Story = {
+  args: {
+    title: "Wycofać quiz z publikacji?",
+    description:
+      "Quiz przestanie przyjmować odpowiedzi i wróci do autora jako szkic.",
+    slideLabel: "Przesuń, aby wycofać",
+    icon: eyeOffIcon,
+    children: (
+      <TextArea
+        label="Uwagi dla autora"
+        value="Pytanie 4 sugeruje jedną odpowiedź. Popraw je i wyślij quiz ponownie."
+        onChange={() => undefined}
+        characterLimit={500}
+        className="h-28 w-full"
+      />
+    ),
+  },
+};
+
+// Nothing to send yet: the reason is empty, so the knob stays put.
+export const Disabled: Story = {
+  args: {
+    title: "Zawiesić konto?",
+    description:
+      "Wylogujemy tę osobę ze wszystkich urządzeń. Powód wyślemy jej e-mailem.",
+    slideLabel: "Przesuń, aby zawiesić",
+    isDisabled: true,
+    children: (
+      <TextArea
+        label="Powód"
+        value=""
+        onChange={() => undefined}
+        characterLimit={500}
+        className="h-28 w-full"
+      />
+    ),
+  },
 };
