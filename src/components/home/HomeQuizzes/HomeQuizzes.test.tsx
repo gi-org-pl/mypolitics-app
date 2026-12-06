@@ -3,7 +3,7 @@ import { I18nProvider } from "@lingui/react";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 
 import { createCatalogueQuiz } from "@/utils/vitest/createCatalogueQuiz";
 
@@ -30,20 +30,14 @@ const REST = [
   }),
 );
 
-const renderSection = (address = "/", onCreate = vi.fn()) => {
+const renderSection = (address = "/") => {
   render(
     <I18nProvider i18n={i18n}>
       <MemoryRouter initialEntries={[address]}>
-        <HomeQuizzes
-          quizzes={REST}
-          catalogue={[HERO, ...REST]}
-          onCreate={onCreate}
-        />
+        <HomeQuizzes quizzes={REST} catalogue={[HERO, ...REST]} />
       </MemoryRouter>
     </I18nProvider>,
   );
-
-  return onCreate;
 };
 
 // The cards of the grid: the links to a quiz's page.
@@ -153,13 +147,13 @@ describe("<HomeQuizzes />", () => {
     });
   });
 
-  describe('when "Stwórz własny" is pressed', () => {
-    it("asks to create a quiz", () => {
-      const onCreate = renderSection();
+  describe("when it is rendered", () => {
+    it("has no button to create a quiz: the editor's section has it", () => {
+      renderSection();
 
-      fireEvent.click(screen.getByRole("button", { name: "Stwórz własny" }));
-
-      expect(onCreate).toHaveBeenCalledTimes(1);
+      expect(
+        screen.queryByRole("button", { name: "Stwórz własny" }),
+      ).not.toBeInTheDocument();
     });
   });
 });
