@@ -77,17 +77,5 @@ export const BottomSheet: Story = {
   play: openDialog,
 };
 
-// After a first sign-in with Google: the step, in the dialog. Not drawn.
-export const SetupStep: Story = {
-  play: async (context) => {
-    await openDialog(context);
-    await userEvent.click(
-      await within(document.body).findByRole("button", {
-        name: "Kontynuuj z Google",
-      }),
-    );
-  },
-};
-
 // A page that needs an account, opened signed out.
 export const GuardedPage: Story = { args: { isGuarded: true } };
