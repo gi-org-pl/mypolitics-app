@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
 import { openPage } from "../layout/openPage";
-import { mockAuthApi } from "./mockAuthApi";
+import { MOCK_ACCOUNT, MOCK_PASSWORD, mockAuthApi } from "./mockAuthApi";
 
 startWithDecidedConsent();
 
@@ -20,7 +20,8 @@ test.describe("Feature: The sign-in page", () => {
       await expect(
         page.getByRole("heading", {
           level: 1,
-          name: "Zaloguj się lub załóż konto",
+          name: "Zaloguj się",
+          exact: true,
         }),
       ).toBeVisible();
     });
@@ -34,6 +35,39 @@ test.describe("Feature: The sign-in page", () => {
 
       await page.goto("/sign-in");
       await expect(page).toHaveURL(/\/$/);
+    });
+  });
+
+  test("Scenario: A visitor signs in with their e-mail address and password", async ({
+    page,
+  }) => {
+    const api = await mockAuthApi(page);
+
+    await test.step("Given a signed-out visitor on the sign-in page, sent there from a page", async () => {
+      await openPage(page, "/sign-in?next=%2Fterms");
+    });
+
+    await test.step("When they type a wrong password", async () => {
+      await page.getByLabel("E-mail").fill(MOCK_ACCOUNT.email);
+      await page.getByLabel("Hasło", { exact: true }).fill("zle-haslo-1234");
+      await page.getByRole("button", { name: "Zaloguj się" }).click();
+    });
+
+    await test.step("Then the card says the address or the password is wrong", async () => {
+      await expect(page.getByRole("alert")).toContainText(
+        "Nieprawidłowy e-mail lub hasło",
+      );
+      expect(api.isSignedIn()).toBe(false);
+    });
+
+    await test.step("When they type the right one", async () => {
+      await page.getByLabel("Hasło", { exact: true }).fill(MOCK_PASSWORD);
+      await page.getByRole("button", { name: "Zaloguj się" }).click();
+    });
+
+    await test.step("Then they go on to the page they came from, signed in", async () => {
+      await expect(page).toHaveURL(/\/terms$/);
+      expect(api.isSignedIn()).toBe(true);
     });
   });
 

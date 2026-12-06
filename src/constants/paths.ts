@@ -30,6 +30,14 @@ export const PATHS = {
   // its e-mails use the same address.
   signIn: (next?: string) =>
     next ? `/sign-in?next=${encodeURIComponent(next)}` : "/sign-in",
+  // The registration page, with the same next as the sign-in page.
+  signUp: (next?: string) =>
+    next ? `/sign-up?next=${encodeURIComponent(next)}` : "/sign-up",
+  // The page that sends a link to set a new password, and that sets it when
+  // the link of the e-mail opens it (`#token=`). The API's e-mails use it.
+  passwordReset: "/password-reset",
+  // Where the link of the confirmation e-mail leads (`#token=`).
+  verifyEmail: "/account/verify",
   // The old address of the sign-in page, kept as a redirect to it.
   legacySignIn: "/login",
   quizzes: "/quizzes",
@@ -54,6 +62,18 @@ export const PATHS = {
     `/editor/${encodeURIComponent(draftId)}${tab ? `?tab=${encodeURIComponent(tab)}` : ""}`,
   editorTry: (draftId: string, tab?: string) =>
     `/editor/${encodeURIComponent(draftId)}/try${tab ? `?tab=${encodeURIComponent(tab)}` : ""}`,
+  // The moderation panel of the admins: the quizzes to review and the
+  // accounts. A status of the quiz list is kept in the address.
+  admin: "/admin",
+  adminQuizzes: (status?: string) =>
+    status
+      ? `/admin/quizzes?status=${encodeURIComponent(status)}`
+      : "/admin/quizzes",
+  adminQuiz: (surveyId: string) =>
+    `/admin/quizzes/${encodeURIComponent(surveyId)}`,
+  adminAccounts: "/admin/accounts",
+  adminAccount: (accountId: string) =>
+    `/admin/accounts/${encodeURIComponent(accountId)}`,
   debates: "/debates",
   polls: "https://polls.mypolitics.pl", // external
   whitepaperPDF: "https://mypolitics.pl/static/whitepaper.pdf", // external

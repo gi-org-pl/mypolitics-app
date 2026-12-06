@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { MemoryRouter } from "react-router";
 import { fn } from "storybook/test";
 import { INITIAL_VIEWPORTS } from "storybook/viewport";
 
@@ -6,21 +7,32 @@ import { SignInPanel } from "./SignInPanel";
 
 // The card fills its parent: the sign-in page and the dialog give it its
 // width. Check it by resizing the viewport. The stories follow the frames of
-// the Figma page "Logowanie i rejestracja - v2".
+// the Figma page "Konto i logowanie - widoki (v1)", board 1 (V01-V07). The
+// router is there for the links of the card, not for its look.
 const meta = {
   title: "Account/SignInPanel",
   component: SignInPanel,
   parameters: {
     viewport: { options: INITIAL_VIEWPORTS },
   },
+  decorators: [
+    (Story) => (
+      <MemoryRouter>
+        <Story />
+      </MemoryRouter>
+    ),
+  ],
   args: {
-    heading: "Zaloguj się lub załóż konto",
-    description:
-      "Pierwsze logowanie zakłada konto, w którym tworzysz quizy. Quizy rozwiążesz bez logowania.",
+    heading: "Zaloguj się",
+    description: "Stwórz własny quiz na myPolitics!",
     view: { kind: "choose" },
     termsHref: "/terms",
     privacyHref: "/privacy",
+    signUpHref: "/sign-up",
+    passwordResetHref: "/password-reset",
     onProviderSelect: fn(),
+    onPasswordSubmit: fn(),
+    onResend: fn(),
   },
 } satisfies Meta<typeof SignInPanel>;
 
@@ -34,16 +46,41 @@ export const WaitingForGoogle: Story = {
   args: { view: { kind: "choose", waitingFor: "google" } },
 };
 
-export const WindowClosed: Story = {
+export const SigningIn: Story = {
+  args: { view: { kind: "choose", isSigningIn: true } },
+};
+
+export const InvalidCredentials: Story = {
+  args: { view: { kind: "choose", error: { kind: "invalid-credentials" } } },
+};
+
+export const EmailNotVerified: Story = {
   args: {
     view: {
       kind: "choose",
-      error: { kind: "cancelled", provider: "google" },
+      error: { kind: "email-not-verified", email: "ala.nowak@example.com" },
     },
   },
 };
 
-export const ProviderFailed: Story = {
+export const LinkResent: Story = {
+  args: { view: { kind: "choose", sentTo: "ala.nowak@example.com" } },
+};
+
+export const Suspended: Story = {
+  args: { view: { kind: "choose", error: { kind: "suspended" } } },
+};
+
+export const RateLimited: Story = {
+  args: {
+    view: {
+      kind: "choose",
+      error: { kind: "rate-limited", retryAfterSeconds: 700 },
+    },
+  },
+};
+
+export const GoogleFailed: Story = {
   args: {
     view: {
       kind: "choose",
@@ -52,8 +89,8 @@ export const ProviderFailed: Story = {
   },
 };
 
-export const Failed: Story = {
-  args: { view: { kind: "choose", error: { kind: "failed" } } },
+export const CodeExpired: Story = {
+  args: { view: { kind: "choose", error: { kind: "mfa-expired" } } },
 };
 
 export const WithCloseButton: Story = {

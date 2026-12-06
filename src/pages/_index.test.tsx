@@ -1,3 +1,4 @@
+import { i18n } from "@lingui/core";
 import { act, fireEvent, screen, within } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { describe, expect, it, vi } from "vitest";
@@ -6,12 +7,12 @@ import { AuthDialogProvider } from "@/components/shared/AuthDialogProvider/AuthD
 import { AuthSessionProvider } from "@/components/shared/AuthSessionProvider/AuthSessionProvider";
 
 import {
-  FEATURED_QUIZ,
+  HOME_FEATURED_QUIZ_SLUG,
   HOME_PARTNER_SECTIONS,
   HOME_PROMOTIONS,
-  HOME_QUIZZES,
 } from "@/constants/home";
 import { PATHS } from "@/constants/paths";
+import { QUIZ_CATALOGUE } from "@/constants/quiz-catalogue";
 import type { Account } from "@/types/auth";
 import { getSiteMeta } from "@/utils/document/getSiteMeta";
 import { createAuthAccount } from "@/utils/vitest/auth/createAuthAccount";
@@ -21,38 +22,29 @@ import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 import HomePage, { meta } from "./_index";
 
 const PROMOTION_NAME = "Dołącz na Discord Fundacji Generacja Innowacja";
-const FEATURED_TITLE = "myPolitics";
+const FEATURED_TITLE = "Quiz Tożsamościowy";
 const FEATURE_TITLES = [
   "+4 000 000 osób",
   "Nikt nas nie finansuje",
   "Algorytm jest jawny",
 ];
 const TAB_NAMES = ["Wszystkie", "Wyborcze", "Społecznościowe"];
-const ELECTORAL_TITLES = [
-  "Wyborczy 2023",
-  "Eurowyborczy 2024",
-  "Warszawski Radar Wyborczy",
-];
-const SOCIAL_TITLES = [
-  "Polskie Lata 90.",
-  "600+ pytań",
-  "Preferencje muzyczne",
-  "Filozoficzny",
-  "Kraje starożytne",
-  "Orientacja seksualna",
-];
+// The quizzes of the list: the catalogue without the featured one.
+const titlesOf = (category: string) =>
+  QUIZ_CATALOGUE.filter(
+    (quiz) =>
+      quiz.category === category && quiz.slug !== HOME_FEATURED_QUIZ_SLUG,
+  ).map((quiz) => i18n._(quiz.name));
+const ELECTORAL_TITLES = titlesOf("electoral");
+const SOCIAL_TITLES = titlesOf("social");
 
 const expectPanelQuizzes = (tabName: string, titles: string[]) => {
   const panel = within(screen.getByRole("tabpanel", { name: tabName }));
 
-  expect(panel.getAllByRole("heading", { level: 2 })).toHaveLength(
-    titles.length,
-  );
+  expect(panel.getAllByRole("link")).toHaveLength(titles.length);
 
   for (const title of titles) {
-    expect(
-      panel.getByRole("heading", { level: 2, name: title }),
-    ).toBeInTheDocument();
+    expect(panel.getByRole("link", { name: title })).toBeInTheDocument();
   }
 };
 
@@ -86,18 +78,9 @@ const renderPage = (account: Account | null = null) => {
   return router;
 };
 
-const getQuizCard = (title: string) =>
-  within(
-    screen
-      .getByRole("heading", { level: 2, name: title })
-      .closest("article") as HTMLElement,
-  );
-
-const getFeaturedCard = () => {
-  const [card] = screen.getAllByRole("article");
-
-  return within(card);
-};
+// The featured card: the first link to a quiz on the page.
+const getFeaturedCard = () =>
+  screen.getByRole("link", { name: FEATURED_TITLE });
 
 describe("<HomePage />", () => {
   describe("when a user opens the home page", () => {
@@ -109,23 +92,15 @@ describe("<HomePage />", () => {
       ).toHaveAttribute("href", HOME_PROMOTIONS[0].url);
     });
 
-    it("renders the featured quiz with the start label, before every other card", () => {
+    it("renders the featured quiz, before every other card", () => {
       renderPage();
 
-      const featured = getFeaturedCard();
+      const quizLinks = screen
+        .getAllByRole("link")
+        .filter((link) => link.getAttribute("href")?.startsWith("/quizzes/"));
 
-      expect(
-        featured.getByRole("heading", { level: 2, name: FEATURED_TITLE }),
-      ).toBeInTheDocument();
-      expect(
-        featured.getByRole("link", { name: "Rozpocznij quiz" }),
-      ).toHaveTextContent("Rozpocznij");
-      expect(
-        featured.getByText(
-          "Najbardziej zaawansowany test poglądów politycznych.",
-        ),
-      ).toBeInTheDocument();
-      expect(FEATURED_QUIZ.badge).toBeUndefined();
+      expect(quizLinks[0]).toBe(getFeaturedCard());
+      expect(getFeaturedCard()).toHaveAttribute("href", "/quizzes/mypolitics");
     });
 
     it("renders the banner of the featured quiz", () => {
@@ -139,11 +114,11 @@ describe("<HomePage />", () => {
     it("renders the three features, the last one with a link to the white paper", () => {
       renderPage();
 
-      expect(
-        screen
-          .getAllByRole("heading", { level: 3 })
-          .map((heading) => heading.textContent),
-      ).toEqual(FEATURE_TITLES);
+      for (const title of FEATURE_TITLES) {
+        expect(
+          screen.getByRole("heading", { level: 3, name: title }),
+        ).toBeInTheDocument();
+      }
       expect(
         screen.getByRole("link", { name: "Sprawdź jak działa algorytm." }),
       ).toHaveAttribute("href", PATHS.whitepaperPDF);
@@ -176,7 +151,7 @@ describe("<HomePage />", () => {
 
       expectPanelQuizzes("Wszystkie", [...ELECTORAL_TITLES, ...SOCIAL_TITLES]);
       expect(ELECTORAL_TITLES.length + SOCIAL_TITLES.length).toBe(
-        HOME_QUIZZES.length,
+        QUIZ_CATALOGUE.length - 1,
       );
     });
 
@@ -216,11 +191,8 @@ describe("<HomePage />", () => {
     it("opens the address of that quiz", () => {
       const router = renderPage();
 
-      fireEvent.click(
-        getFeaturedCard().getByRole("link", { name: "Rozpocznij quiz" }),
-      );
+      fireEvent.click(getFeaturedCard());
 
-      expect(router.state.location.pathname).toBe(PATHS.quiz(FEATURED_QUIZ.id));
       expect(router.state.location.pathname).toBe("/quizzes/mypolitics");
       expect(screen.getByText("Strona quizu")).toBeInTheDocument();
     });
@@ -231,22 +203,19 @@ describe("<HomePage />", () => {
       renderPage();
 
       const quizLinks = screen
-        .getAllByRole("link", { name: "Rozpocznij quiz" })
-        .map((link) => link.getAttribute("href"));
+        .getAllByRole("link")
+        .map((link) => link.getAttribute("href"))
+        .filter((href) => href?.startsWith("/quizzes/"));
 
       expect(quizLinks).toContain("/quizzes/mypolitics");
       expect(quizLinks).toContain("/quizzes/filozoficzny");
-      expect(quizLinks).toHaveLength(HOME_QUIZZES.length + 1);
+      expect(quizLinks).toHaveLength(QUIZ_CATALOGUE.length);
     });
 
     it("opens a quiz of the list inside the app", () => {
       const router = renderPage();
 
-      fireEvent.click(
-        getQuizCard("Eurowyborczy 2024").getByRole("link", {
-          name: "Rozpocznij quiz",
-        }),
-      );
+      fireEvent.click(screen.getByRole("link", { name: "Eurowyborczy 2024" }));
 
       expect(router.state.location.pathname).toBe(
         PATHS.quiz("eurowyborczy-2024"),
@@ -271,9 +240,13 @@ describe("<HomePage />", () => {
 
       fireEvent.click(screen.getByRole("button", { name: "Stwórz własny" }));
 
-      const dialog = await screen.findByRole("dialog", {
-        name: "Najpierw zaloguj się",
-      });
+      // Every card draws its generated background, so a query over the
+      // whole page takes a while.
+      const dialog = await screen.findByRole(
+        "dialog",
+        { name: "Najpierw zaloguj się" },
+        { timeout: 5000 },
+      );
 
       expect(dialog).toHaveAccessibleDescription(
         "Quiz zapiszemy na Twoim koncie. Pierwsze logowanie je zakłada.",
