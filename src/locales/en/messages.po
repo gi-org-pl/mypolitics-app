@@ -567,6 +567,9 @@ msgstr "Email address not confirmed"
 msgid "Niebieski"
 msgstr "Blue"
 
+msgid "Nie udało się. Spróbuj jeszcze raz."
+msgstr "That did not work. Try again."
+
 msgid "Stalowy"
 msgstr "Steel"
 
@@ -735,6 +738,9 @@ msgstr "Symbol"
 
 msgid "Cechy"
 msgstr "Traits"
+
+msgid "Wyróżnione"
+msgstr "Featured"
 
 msgid "Wyborcze"
 msgstr "Electoral"
@@ -2672,6 +2678,8 @@ msgstr "Signing in did not work. Please try again."
 
 msgid "Logowanie dwuetapowe jest już wyłączone."
 msgstr "Two-step sign-in is already off."
+msgid "Zmieniliśmy Regulamin"
+msgstr "We changed the terms"
 
 msgid "Ciemny malinowy"
 msgstr "Dark raspberry"
@@ -3200,6 +3208,9 @@ msgstr "Checkpoint"
 msgid "Żadne konto nie pasuje"
 msgstr "No account matches"
 
+msgid "Żeby dalej tworzyć quizy, zaakceptuj wersję z {date}."
+msgstr "To go on making quizzes, accept the version of {date}."
+
 msgctxt "checkpoint-axis-closeness-double"
 msgid "Jak dotąd strona „{leading}” wyprzedza u Ciebie stronę „{other}”."
 msgstr "So far the “{leading}” side is ahead of the “{other}” side for you."
@@ -3368,6 +3379,9 @@ msgstr "We care about your privacy: your personal data (including your e-mail ad
 
 msgid "Najlepszy wynik z obrazkiem i opisem"
 msgstr "The best result with its picture and description"
+
+msgid "Odśwież stronę, aby zobaczyć aktualny Regulamin."
+msgstr "Reload the page to see the current terms."
 
 msgid "Usuń orientację"
 msgstr "Remove the orientation"
