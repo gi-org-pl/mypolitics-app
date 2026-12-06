@@ -40,7 +40,7 @@ export const SlideToConfirm = ({
       />
       <span
         aria-hidden
-        className="absolute inset-0 flex items-center justify-center px-14 text-center text-base leading-5 font-bold text-gi-red"
+        className="absolute inset-0 flex items-center justify-center pr-9 pl-12 text-center text-base leading-5 font-bold text-gi-red"
         style={{ opacity: Math.max(1 - 1.5 * slide.share, 0) }}
       >
         {text}

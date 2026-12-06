@@ -6,6 +6,7 @@ import { BUTTON_ICON_MASK_CLASS_NAME } from "@/constants/icon";
 import { POP_IN_CLASS_NAME } from "@/constants/motion";
 import {
   MY_QUIZ_MENU_ITEM_CLASS_NAME,
+  MY_QUIZ_MENU_ITEM_TEXT_CLASS_NAMES,
   MY_QUIZZES_SORT_LABELS,
   MY_QUIZZES_SORTS,
 } from "@/constants/my-quizzes";
@@ -42,7 +43,7 @@ export const MyQuizzesSortOptions = ({
           role="menuitemradio"
           aria-checked={each === sort}
           onClick={() => onPick(each)}
-          className={`${MY_QUIZ_MENU_ITEM_CLASS_NAME} justify-between`}
+          className={`${MY_QUIZ_MENU_ITEM_CLASS_NAME} ${MY_QUIZ_MENU_ITEM_TEXT_CLASS_NAMES.default} justify-between`}
         >
           {i18n._(MY_QUIZZES_SORT_LABELS[each])}
           {each === sort && (

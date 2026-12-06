@@ -105,4 +105,36 @@ describe("HeaderAccountMenu", () => {
       expect(screen.getByRole("group")).toBeInTheDocument();
     });
   });
+
+  describe("given an admin opens the menu", () => {
+    it("leads to the moderation panel, above signing out", () => {
+      const { pill } = renderMenu(
+        createAuthAccount({ roles: ["CREATOR", "ADMIN"] }),
+      );
+
+      fireEvent.click(pill);
+
+      const menu = screen.getByRole("group", { name: "Konto" });
+      const link = within(menu).getByRole("link", { name: "Moderacja" });
+
+      expect(link).toHaveAttribute("href", "/admin");
+      expect(
+        link.compareDocumentPosition(
+          within(menu).getByRole("button", { name: "Wyloguj się" }),
+        ) & Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
+    });
+  });
+
+  describe("given someone without the admin role opens the menu", () => {
+    it("has no link to the moderation panel", () => {
+      const { pill } = renderMenu();
+
+      fireEvent.click(pill);
+
+      expect(
+        screen.queryByRole("link", { name: "Moderacja" }),
+      ).not.toBeInTheDocument();
+    });
+  });
 });

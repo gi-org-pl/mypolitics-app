@@ -1,0 +1,137 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { MemoryRouter } from "react-router";
+import { fn } from "storybook/test";
+
+import type { AdminQuizState } from "@/types/admin";
+import type { SurveyQuestion } from "@/types/survey";
+
+import { AdminQuizReview } from "./AdminQuizReview";
+
+const SCALE = [
+  "Zdecydowanie tak",
+  "Raczej tak",
+  "Raczej nie",
+  "Zdecydowanie nie",
+];
+
+const question = (
+  id: string,
+  text: string,
+  explanation?: string,
+): SurveyQuestion => ({
+  id,
+  text,
+  explanation,
+  answerType: "agree-or-disagree",
+  possibleAnswers: SCALE.map((answer, index) => ({
+    id: `${id}-${index}`,
+    text: answer,
+    weight: 1 - index / 2,
+    orientationIds: [],
+  })),
+});
+
+// A fictional quiz waiting for its review.
+const READY: AdminQuizState = {
+  kind: "ready",
+  status: "IN_REVIEW",
+  details: {
+    isPublic: true,
+    description:
+      "Pięć pytań o to, jak miasto może oszczędzać wodę: deszczówka, zieleń i opłaty.",
+    survey: {
+      id: "quiz-water",
+      name: "Jak oszczędzać wodę w mieście?",
+      isOfficial: false,
+      supportedLanguages: ["pl"],
+      categories: [],
+      resultModules: [],
+      orientations: [
+        { id: "o1", type: "ideology", name: "Miasto zielone" },
+        { id: "o2", type: "ideology", name: "Miasto betonowe" },
+        { id: "o3", type: "ideology", name: "Opłaty za zużycie" },
+        { id: "o4", type: "ideology", name: "Woda bez opłat" },
+      ],
+      axes: [
+        {
+          id: "a1",
+          name: "Zieleń i retencja",
+          type: "axis",
+          negativeOrientationIds: ["o2"],
+          positiveOrientationIds: ["o1"],
+          isMain: true,
+        },
+        {
+          id: "a2",
+          name: "Kto płaci za wodę",
+          type: "axis",
+          negativeOrientationIds: ["o4"],
+          positiveOrientationIds: ["o3"],
+          isMain: false,
+        },
+      ],
+      questions: [
+        question(
+          "q1",
+          "Miasto powinno zbierać deszczówkę z dachów budynków publicznych.",
+        ),
+        question(
+          "q2",
+          "Każdy nowy parking powinien mieć nawierzchnię, która przepuszcza wodę.",
+          "Chodzi o płyty ażurowe i żwir zamiast asfaltu.",
+        ),
+        question("q3", "Opłata za wodę powinna rosnąć razem z jej zużyciem."),
+      ],
+    },
+  },
+};
+
+const meta: Meta<typeof AdminQuizReview> = {
+  title: "Admin/AdminQuizReview",
+  component: AdminQuizReview,
+  decorators: [
+    (Story) => (
+      <MemoryRouter>
+        <Story />
+      </MemoryRouter>
+    ),
+  ],
+  args: { state: READY, onRetry: fn(), onOpen: fn() },
+};
+
+export default meta;
+
+type Story = StoryObj<typeof AdminQuizReview>;
+
+export const InReview: Story = {};
+
+export const Approved: Story = {
+  args: { state: { ...READY, status: "APPROVED" }, notice: "approve" },
+};
+
+export const LinkOnly: Story = {
+  args: {
+    state: {
+      ...READY,
+      status: "APPROVED",
+      details: { ...READY.details, isPublic: false },
+    },
+  },
+};
+
+export const SentBack: Story = {
+  args: {
+    state: { ...READY, status: "DRAFT", reviewNote: "Popraw pytanie 3." },
+    notice: "send-back",
+  },
+};
+
+export const ChangedMeanwhile: Story = {
+  args: { notice: "conflict" },
+};
+
+export const Loading: Story = { args: { state: { kind: "loading" } } };
+
+export const Failed: Story = { args: { state: { kind: "failed" } } };
+
+export const NotFound: Story = { args: { state: { kind: "not-found" } } };

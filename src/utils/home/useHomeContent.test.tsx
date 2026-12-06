@@ -4,7 +4,7 @@ import { render, renderHook, screen } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { describe, expect, it } from "vitest";
 
-import { HOME_FEATURES, HOME_PROMOTIONS } from "@/constants/home";
+import { HOME_FEATURES } from "@/constants/home";
 import { PATHS } from "@/constants/paths";
 
 import { useHomeContent } from "./useHomeContent";
@@ -16,26 +16,6 @@ const wrapper = ({ children }: { children: ReactNode }) => (
 const getContent = () => renderHook(() => useHomeContent(), { wrapper }).result;
 
 describe("useHomeContent", () => {
-  describe("when the page asks for its promotions", () => {
-    it("returns every promotion with its name as text", () => {
-      const { promotions } = getContent().current;
-
-      expect(promotions).toHaveLength(HOME_PROMOTIONS.length);
-      expect(promotions[0].name).toBe(
-        "Dołącz na Discord Fundacji Generacja Innowacja",
-      );
-    });
-
-    it("keeps the address, the dates and the pictures of a promotion", () => {
-      const [promotion] = getContent().current.promotions;
-      const [source] = HOME_PROMOTIONS;
-
-      expect(promotion.url).toBe(source.url);
-      expect(promotion.date).toBe(source.date);
-      expect(promotion.imageUrl).toBe(source.imageUrl);
-    });
-  });
-
   describe("when the page asks for its features", () => {
     it("returns the titles as text, in the order of the content", () => {
       const { features } = getContent().current;

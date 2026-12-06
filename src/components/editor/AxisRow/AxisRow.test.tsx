@@ -175,7 +175,7 @@ describe("<AxisRow />", () => {
       );
 
       expect(screen.queryAllByTestId("orientation-pill")).toHaveLength(0);
-      expect(screen.getByTestId("axis-end-picker-backdrop")).toBeTruthy();
+      expect(screen.getByTestId("orientation-picker-backdrop")).toBeTruthy();
     });
   });
 });

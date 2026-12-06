@@ -4,15 +4,14 @@ import { Link } from "react-router";
 
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import { PATHS } from "@/constants/paths";
-
+import { useOrientationRowMotion } from "@/utils/orientation-row/useOrientationRowMotion";
+import { useOrientationShift } from "@/utils/orientation-row/useOrientationShift";
+import { useQuizCatalogueFacts } from "@/utils/quiz-catalogue/useQuizCatalogueFacts";
 import { QuizCardFacts } from "../QuizCardFacts/QuizCardFacts";
 import { QuizCardPlay } from "../QuizCardPlay/QuizCardPlay";
 import { QuizCardThumbnail } from "../QuizCardThumbnail/QuizCardThumbnail";
 import { QuizCardTitle } from "../QuizCardTitle/QuizCardTitle";
 import { toRowFacts } from "../utils/toRowFacts";
-import { useOrientationShift } from "../utils/useOrientationShift";
-import { useQuizCardFacts } from "../utils/useQuizCardFacts";
-import { useQuizCardMotion } from "../utils/useQuizCardMotion";
 import type { QuizCardRowProps } from "./QuizCardRow.types";
 
 // The row of a list on a phone: one link to the quiz's page with the
@@ -22,9 +21,11 @@ export const QuizCardRow = ({ quiz }: QuizCardRowProps) => {
   const { i18n } = useLingui();
   const titleId = useId();
   const factsId = useId();
-  const facts = toRowFacts(useQuizCardFacts(quiz));
+  const facts = toRowFacts(useQuizCatalogueFacts(quiz));
   const name = i18n._(quiz.name);
-  const motion = useQuizCardMotion<HTMLAnchorElement>(quiz.orientations.length);
+  const motion = useOrientationRowMotion<HTMLAnchorElement>(
+    quiz.orientations.length,
+  );
   const shift = useOrientationShift(motion.step);
 
   return (

@@ -3,11 +3,10 @@ import { useCallback } from "react";
 import { OrientationSlot } from "@/components/shared/OrientationSlot/OrientationSlot";
 import { getAxisEndTargetId } from "@/utils/editor-dnd/getAxisEndTargetId";
 import { useDropTarget } from "@/utils/editor-dnd/useDropTarget";
-
+import { useOrientationPicker } from "@/utils/menu/useOrientationPicker";
+import { OrientationPickerOverlay } from "../../OrientationPickerOverlay/OrientationPickerOverlay";
 import type { AxisEndProps } from "./AxisEnd.types";
-import { AxisEndPicker } from "./AxisEndPicker/AxisEndPicker";
 import { AxisEndStack } from "./AxisEndStack/AxisEndStack";
-import { useEndPicker } from "./utils/useEndPicker";
 
 // One end of an axis, and where its orientations are dropped and picked. On
 // the track it shows the end's first orientation - a pill with remove, or
@@ -36,7 +35,7 @@ export const AxisEnd = ({
     ids,
     otherIds,
   );
-  const picker = useEndPicker();
+  const picker = useOrientationPicker();
   const { setNodeRef } = target;
   const { areaRef } = picker;
   const setArea = useCallback(
@@ -78,9 +77,9 @@ export const AxisEnd = ({
         />
       )}
       {picker.isOpen && (
-        <AxisEndPicker
+        <OrientationPickerOverlay
           pickerRef={picker.pickerRef}
-          side={side}
+          align={side}
           targetName={targetName}
           groups={groups}
           excludedIds={otherIds}

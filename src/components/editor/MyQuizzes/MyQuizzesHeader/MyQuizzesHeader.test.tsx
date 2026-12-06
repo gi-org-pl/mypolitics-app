@@ -1,6 +1,6 @@
 import { screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
@@ -9,15 +9,18 @@ import { MyQuizzesHeader } from "./MyQuizzesHeader";
 const render = (count?: number) =>
   renderWithI18n(
     <MemoryRouter>
-      <MyQuizzesHeader count={count} />
+      <MyQuizzesHeader count={count} isImporting={false} onImport={vi.fn()} />
     </MemoryRouter>,
   );
 
 describe("<MyQuizzesHeader />", () => {
   describe("given the list", () => {
-    it("is headed 'Moje quizy' with the way to a new quiz", () => {
+    it("is headed 'Moje quizy' with the ways to a new quiz", () => {
       render(6);
 
+      expect(
+        screen.getByRole("button", { name: "Importuj z pliku" }),
+      ).toBeVisible();
       expect(
         screen.getByRole("heading", { level: 1, name: "Moje quizy" }),
       ).toBeVisible();

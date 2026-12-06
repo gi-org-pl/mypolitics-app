@@ -8,7 +8,7 @@ import {
   createEmptyQuiz,
   createReadySampleQuiz,
   createSampleQuiz,
-} from "@/utils/quiz-draft/sampleQuiz.fixtures";
+} from "@/utils/quiz-draft/sampleQuiz";
 
 import { EditorShell } from "./EditorShell";
 import {

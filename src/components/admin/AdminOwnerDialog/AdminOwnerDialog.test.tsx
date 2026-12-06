@@ -1,0 +1,107 @@
+import { fireEvent, screen, waitFor } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+
+import type { AdminAccountsOutcome } from "@/types/admin";
+import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
+
+import { AdminOwnerDialog } from "./AdminOwnerDialog";
+import type { AdminOwnerDialogProps } from "./AdminOwnerDialog.types";
+
+// A fictional account.
+const LISTED: AdminAccountsOutcome = {
+  kind: "listed",
+  page: {
+    accounts: [
+      {
+        id: "acc-1",
+        email: "jan.kowalski@example.com",
+        name: "Jan Kowalski",
+        roles: ["CREATOR"],
+        status: "ACTIVE",
+        emailVerified: true,
+        mfaEnabled: false,
+        createdAt: "2026-10-12",
+      },
+    ],
+    page: 1,
+    pageSize: 8,
+    totalCount: 1,
+    totalPages: 1,
+  },
+};
+
+const setup = (props: Partial<AdminOwnerDialogProps> = {}) => {
+  const handlers = { onConfirm: vi.fn(), onCancel: vi.fn() };
+  const searchAccounts = vi.fn(() => Promise.resolve(LISTED));
+
+  renderWithI18n(
+    <AdminOwnerDialog
+      isSending={false}
+      searchAccounts={searchAccounts}
+      {...handlers}
+      {...props}
+    />,
+  );
+
+  return { ...handlers, searchAccounts };
+};
+
+const assign = () =>
+  screen.getByRole("button", { name: "Przypisz" }) as HTMLButtonElement;
+
+describe("<AdminOwnerDialog />", () => {
+  describe("when an account is found, chosen and a reason given", () => {
+    it("assigns the quiz to it with the reason", async () => {
+      const { onConfirm, searchAccounts } = setup();
+
+      expect(assign().disabled).toBe(true);
+
+      fireEvent.change(
+        screen.getByRole("searchbox", {
+          name: "Szukaj po e-mailu lub imieniu",
+        }),
+        { target: { value: "kowal" } },
+      );
+      fireEvent.click(
+        await screen.findByRole(
+          "button",
+          { name: /Jan Kowalski/ },
+          { timeout: 2000 },
+        ),
+      );
+
+      expect(assign().disabled).toBe(true);
+
+      fireEvent.change(screen.getByRole("textbox", { name: "Powód" }), {
+        target: { value: "Prośba autora." },
+      });
+      fireEvent.click(assign());
+
+      expect(searchAccounts).toHaveBeenCalledWith(
+        "kowal",
+        expect.any(AbortSignal),
+      );
+      expect(onConfirm).toHaveBeenCalledWith("acc-1", "Prośba autora.");
+    });
+  });
+
+  describe("given a failure of the last try", () => {
+    it("says why", () => {
+      setup({ failure: { kind: "invalid", fields: [] } });
+
+      expect(screen.getByRole("alert").textContent).toBe(
+        "Sprawdź pola i spróbuj ponownie.",
+      );
+    });
+  });
+
+  describe("when Anuluj is pressed", () => {
+    it("cancels", async () => {
+      const { onCancel } = setup();
+
+      fireEvent.click(screen.getByRole("button", { name: "Anuluj" }));
+
+      await waitFor(() => expect(onCancel).toHaveBeenCalledTimes(1));
+    });
+  });
+});

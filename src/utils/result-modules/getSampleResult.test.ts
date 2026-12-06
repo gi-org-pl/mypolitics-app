@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { createReadySampleQuiz } from "@/utils/quiz-draft/sampleQuiz.fixtures";
+import { createReadySampleQuiz } from "@/utils/quiz-draft/sampleQuiz";
 import { toAppSurvey } from "@/utils/quiz-draft/to-app/toAppSurvey";
 import { pickOrientationAnswer } from "@/utils/survey/debug/pickOrientationAnswer";
 

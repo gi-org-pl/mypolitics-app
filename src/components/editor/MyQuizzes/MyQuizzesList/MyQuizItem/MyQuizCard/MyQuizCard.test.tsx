@@ -1,9 +1,10 @@
 import { fireEvent, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 
 import type { MyQuiz, MyQuizAction } from "@/types/my-quizzes";
 import { createMyQuiz } from "@/utils/my-quizzes/myQuizzes.fixtures";
+import { createMyQuizHandlers } from "@/utils/vitest/my-quizzes/createMyQuizHandlers";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { MyQuizCard } from "./MyQuizCard";
@@ -19,7 +20,7 @@ const render = (quiz: MyQuiz, action?: MyQuizAction) =>
           questionCount: 12,
         }}
         action={action}
-        onCopy={vi.fn()}
+        handlers={createMyQuizHandlers()}
       />
     </MemoryRouter>,
   );
