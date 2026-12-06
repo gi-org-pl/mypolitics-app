@@ -63,9 +63,7 @@ describe("prerendered pages", () => {
 
   describe("given the home page", () => {
     it("renders its content, the featured quiz included, into the HTML", () => {
-      expect(renderPage("/")).toContain(
-        "Najbardziej zaawansowany test poglądów politycznych.",
-      );
+      expect(renderPage("/")).toContain("Quiz Tożsamościowy");
     });
   });
 });
