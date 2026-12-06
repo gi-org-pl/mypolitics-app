@@ -97,6 +97,14 @@ describe("<OrientationAvatar />", () => {
     });
   });
 
+  describe("given the fill size", () => {
+    it("is as large as its box", () => {
+      renderAvatar({ ...AVATAR, size: "fill" });
+
+      expect(getAvatar()).toHaveClass("size-full");
+    });
+  });
+
   describe("given the regular size", () => {
     it("draws a 32 px disc", () => {
       renderAvatar({ ...AVATAR, size: "regular" });

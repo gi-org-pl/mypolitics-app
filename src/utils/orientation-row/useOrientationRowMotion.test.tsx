@@ -38,10 +38,18 @@ const stubIntersection = () => {
     });
 };
 
-const Probe = ({ count = 3 }: { count?: number }) => {
+const Probe = ({
+  count = 3,
+  minMs,
+  maxMs,
+}: {
+  count?: number;
+  minMs?: number;
+  maxMs?: number;
+}) => {
   const { ref, step, handlers } = useOrientationRowMotion<HTMLAnchorElement>(
     count,
-    () => 0,
+    { minMs, maxMs, random: () => 0 },
   );
 
   return (
@@ -75,6 +83,19 @@ describe("useOrientationRowMotion()", () => {
 
       wait(4000);
 
+      expect(getCard()).toHaveTextContent("step 1");
+    });
+  });
+
+  describe("given a row with its own steady beat", () => {
+    it("moves on after that beat", () => {
+      render(<Probe minMs={2500} maxMs={2500} />);
+      setInView(true);
+
+      wait(2499);
+      expect(getCard()).toHaveTextContent("step 0");
+
+      wait(1);
       expect(getCard()).toHaveTextContent("step 1");
     });
   });

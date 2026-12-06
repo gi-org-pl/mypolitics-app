@@ -30,6 +30,14 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 
+// On a light surface: Storybook's light background.
+export const Light: Story = {
+  args: { tone: "light" },
+  globals: {
+    backgrounds: { value: "light" },
+  },
+};
+
 export const ShortLabel: Story = {
   args: {
     icon: cardQuestionIcon,
