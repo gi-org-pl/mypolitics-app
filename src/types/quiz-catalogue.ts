@@ -17,6 +17,15 @@ export interface QuizCatalogueOrientation {
   imageUrl?: string;
 }
 
+// One fact of a quiz as a card or a band shows it: short on the chip, in full
+// for assistive technology.
+export interface QuizCatalogueFact {
+  key: "questions" | "takers" | "time";
+  icon: string; // the address of its icon
+  label: string; // "102", "398 tys.", "15 min"
+  accessibleLabel: string; // "102 pytania", "398 tys. rozwiązań", "ok. 15 min"
+}
+
 // What a quiz's own data says about it, read from the quiz once and kept
 // with the app (src/constants/quiz-catalogue-data.ts) so that a list of
 // quizzes needs none of them loaded.

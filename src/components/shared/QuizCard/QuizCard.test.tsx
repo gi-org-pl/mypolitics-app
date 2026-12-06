@@ -20,9 +20,7 @@ describe("<QuizCard />", () => {
     it("is the tile, with the orientation row", () => {
       renderCard();
 
-      expect(
-        screen.getByTestId("quiz-card-orientation-row"),
-      ).toBeInTheDocument();
+      expect(screen.getByTestId("quiz-orientation-row")).toBeInTheDocument();
       expect(
         screen.queryByTestId("quiz-card-thumbnail-track"),
       ).not.toBeInTheDocument();
@@ -37,7 +35,7 @@ describe("<QuizCard />", () => {
         screen.getByTestId("quiz-card-thumbnail-track"),
       ).toBeInTheDocument();
       expect(
-        screen.queryByTestId("quiz-card-orientation-row"),
+        screen.queryByTestId("quiz-orientation-row"),
       ).not.toBeInTheDocument();
     });
   });

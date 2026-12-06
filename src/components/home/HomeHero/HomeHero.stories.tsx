@@ -1,0 +1,54 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { MemoryRouter } from "react-router";
+import { INITIAL_VIEWPORTS } from "storybook/viewport";
+
+import { QUIZ_CATALOGUE } from "@/constants/quiz-catalogue";
+
+import { HomeHero } from "./HomeHero";
+import { SAMPLE_IDENTITY_NAME } from "./HomeHero.constants";
+
+const IDENTITY =
+  QUIZ_CATALOGUE.find((quiz) => quiz.slug === "mypolitics") ??
+  QUIZ_CATALOGUE[0];
+
+const meta = {
+  title: "Home/HomeHero",
+  component: HomeHero,
+  // The start is a link, which needs a router; the decorator adds nothing
+  // visible.
+  decorators: [
+    (Story) => (
+      <MemoryRouter>
+        <Story />
+      </MemoryRouter>
+    ),
+  ],
+  parameters: {
+    viewport: { options: INITIAL_VIEWPORTS },
+  },
+  args: { quiz: IDENTITY },
+} satisfies Meta<typeof HomeHero>;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+export const Desktop: Story = {};
+
+export const Phone: Story = {
+  globals: { viewport: { value: "mobile1", isRotated: false } },
+};
+
+// Without the sample identity the example takes the quiz's first one,
+// "Międzynarodowa socjalistka", the longest name of the row.
+export const LongIdentityName: Story = {
+  args: {
+    quiz: {
+      ...IDENTITY,
+      orientations: IDENTITY.orientations.filter(
+        ({ name }) => name !== SAMPLE_IDENTITY_NAME,
+      ),
+    },
+  },
+  globals: { viewport: { value: "mobile1", isRotated: false } },
+};

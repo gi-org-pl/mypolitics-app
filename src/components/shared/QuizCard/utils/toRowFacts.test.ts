@@ -1,16 +1,16 @@
 import { describe, expect, it } from "vitest";
 
-import type { QuizCardFact } from "../QuizCard.types";
+import type { QuizCatalogueFact } from "@/types/quiz-catalogue";
 import { toRowFacts } from "./toRowFacts";
 
-const fact = (key: QuizCardFact["key"]): QuizCardFact => ({
+const fact = (key: QuizCatalogueFact["key"]): QuizCatalogueFact => ({
   key,
   icon: `/${key}.svg`,
   label: key,
   accessibleLabel: key,
 });
 
-const keys = (facts: QuizCardFact[]) => facts.map(({ key }) => key);
+const keys = (facts: QuizCatalogueFact[]) => facts.map(({ key }) => key);
 
 describe("toRowFacts()", () => {
   describe("given the questions, the takers and the time", () => {
