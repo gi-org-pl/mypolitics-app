@@ -1,10 +1,10 @@
 import { act, renderHook } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { peekSignInReturn } from "@/utils/auth/signInReturn";
 import { goToUrl } from "@/utils/url/goToUrl";
 import { createFakeAuthClient } from "@/utils/vitest/auth/createFakeAuthClient";
 import { createSessionValue } from "@/utils/vitest/auth/createSessionValue";
 import { SessionWrapper } from "@/utils/vitest/auth/SessionWrapper";
-
 import { useSignInFlow } from "./useSignInFlow";
 
 vi.mock("@/utils/url/goToUrl", () => ({ goToUrl: vi.fn() }));
@@ -15,9 +15,12 @@ const renderFlow = (onBusyChange = vi.fn()) => {
   const client = createFakeAuthClient({
     getGoogleSignInUrl: vi.fn().mockReturnValue(GOOGLE_URL),
   });
-  const view = renderHook(() => useSignInFlow({ onBusyChange }), {
-    wrapper: SessionWrapper(createSessionValue({ client })),
-  });
+  const view = renderHook(
+    () => useSignInFlow({ returnTo: "/quizzes/mypolitics", onBusyChange }),
+    {
+      wrapper: SessionWrapper(createSessionValue({ client })),
+    },
+  );
 
   return { ...view, client, onBusyChange };
 };
@@ -25,6 +28,7 @@ const renderFlow = (onBusyChange = vi.fn()) => {
 describe("useSignInFlow()", () => {
   beforeEach(() => {
     vi.mocked(goToUrl).mockClear();
+    sessionStorage.clear();
   });
 
   describe("given the card is shown", () => {
@@ -54,6 +58,14 @@ describe("useSignInFlow()", () => {
       expect(onBusyChange).toHaveBeenCalledWith(true);
     });
 
+    it("remembers the page to come back to", () => {
+      const { result } = renderFlow();
+
+      act(() => result.current.chooseProvider("google"));
+
+      expect(peekSignInReturn()).toBe("/quizzes/mypolitics");
+    });
+
     it("ignores a second press while the page is leaving", () => {
       const { result } = renderFlow();
 
@@ -66,7 +78,7 @@ describe("useSignInFlow()", () => {
 
   describe("given no listener of the busy state", () => {
     it("still leaves for Google", () => {
-      const { result } = renderHook(() => useSignInFlow(), {
+      const { result } = renderHook(() => useSignInFlow({ returnTo: "/" }), {
         wrapper: SessionWrapper(createSessionValue()),
       });
 

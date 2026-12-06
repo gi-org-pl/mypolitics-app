@@ -1,4 +1,4 @@
-import type { SignInError } from "../SignInPanel.types";
+import type { SignInError } from "@/types/auth";
 
 export interface SignInPanelErrorProps {
   error: SignInError;

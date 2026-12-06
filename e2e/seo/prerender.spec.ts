@@ -118,7 +118,7 @@ test.describe("Feature: Pages served as HTML to crawlers", () => {
   test("Scenario: A crawler reads the sign-in page without running scripts", async ({
     request,
   }) => {
-    const response = await request.get("/login");
+    const response = await request.get("/sign-in");
     const html = await response.text();
 
     expect(response.status()).toBe(200);

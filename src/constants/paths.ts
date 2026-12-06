@@ -7,9 +7,12 @@ export const PATHS = {
   gdpr: "/gdpr",
   about: "/about",
   home: "/",
-  // The sign-in page; next is the page to go to once signed in.
+  // The sign-in page; next is the page to go to once signed in. The API and
+  // its e-mails use the same address.
   signIn: (next?: string) =>
-    next ? `/login?next=${encodeURIComponent(next)}` : "/login",
+    next ? `/sign-in?next=${encodeURIComponent(next)}` : "/sign-in",
+  // The old address of the sign-in page, kept as a redirect to it.
+  legacySignIn: "/login",
   quizzes: "/quizzes",
   quiz: (slug: string) => `/quizzes/${encodeURIComponent(slug)}`,
   // The image of the link preview of a quiz, written when the app is built.

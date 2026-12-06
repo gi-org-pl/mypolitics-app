@@ -9,6 +9,8 @@ import { useSignInFlow } from "./utils/useSignInFlow";
 export const SignInFlow = ({
   heading,
   description,
+  returnTo,
+  error,
   headingLevel,
   cardLayout,
   headingId,
@@ -16,13 +18,18 @@ export const SignInFlow = ({
   onClose,
   onBusyChange,
 }: SignInFlowProps) => {
-  const flow = useSignInFlow({ onBusyChange });
+  const flow = useSignInFlow({ returnTo, onBusyChange });
+  const { waitingFor } = flow.state;
 
   return (
     <SignInPanel
       heading={heading}
       description={description}
-      view={{ kind: "choose", waitingFor: flow.state.waitingFor }}
+      view={{
+        kind: "choose",
+        waitingFor,
+        error: waitingFor ? undefined : error,
+      }}
       termsHref={PATHS.terms}
       privacyHref={PATHS.privacy}
       headingLevel={headingLevel}
