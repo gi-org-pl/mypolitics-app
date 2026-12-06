@@ -46,4 +46,31 @@ describe("toPreviewFromDraft()", () => {
       ]);
     });
   });
+
+  describe("given a picture of a store quizzes keep their images in", () => {
+    it("reads it from the app's own image host", () => {
+      const draft = createTestDraft();
+      const [first] = draft.orientations;
+
+      draft.orientations = [
+        {
+          ...first,
+          config: [
+            {
+              key: "image",
+              value:
+                "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/b.png",
+            },
+          ],
+        },
+      ];
+
+      expect(toPreviewFromDraft(draft).orientations).toEqual([
+        {
+          imageUrl: "https://files.mypolitics.pl/frontend/b.png",
+          color: undefined,
+        },
+      ]);
+    });
+  });
 });

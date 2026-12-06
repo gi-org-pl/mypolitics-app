@@ -2,6 +2,7 @@ import { APP_ORIENTATION_TYPES } from "@/constants/quiz-draft";
 import type { QuizOrientation } from "@/types/orientation";
 import type { OrientationDraft } from "@/types/quiz-draft";
 import { toOrientationColor } from "@/utils/orientation/toOrientationColor";
+import { toOwnImageUrl } from "@/utils/url/toOwnImageUrl";
 
 import { readSetting } from "./readSetting";
 import { readText } from "./readText";
@@ -17,6 +18,9 @@ export const toAppOrientation = (
     readText(orientation.copies, key, lang, defaultLang);
   const setting = (key: string) =>
     readSetting<string>(orientation.config, key, "string");
+  // An image is read from the app's own image host (`toOwnImageUrl`); the
+  // draft keeps the address it was given.
+  const image = (key: string) => toOwnImageUrl(setting(key));
   const flag = (key: string) =>
     readSetting<boolean>(orientation.config, key, "boolean");
 
@@ -25,8 +29,8 @@ export const toAppOrientation = (
     type: APP_ORIENTATION_TYPES[orientation.kind] ?? "other",
     name: text("name"),
     nameForms: toForms(text("name.m"), text("name.f")),
-    imageUrl: setting("image"),
-    imageUrlForms: toForms(setting("image.m"), setting("image.f")),
+    imageUrl: image("image"),
+    imageUrlForms: toForms(image("image.m"), image("image.f")),
     color: toOrientationColor(
       setting("color") ??
         readSetting<number>(orientation.config, "color", "number"),
