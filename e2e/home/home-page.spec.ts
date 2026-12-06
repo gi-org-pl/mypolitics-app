@@ -556,7 +556,7 @@ test.describe("Feature: Home page", () => {
     const getLogos = (name: string) =>
       wall
         .getByRole("list", { name })
-        .getByRole("img")
+        .getByRole("listitem")
         .filter({ visible: true });
 
     await test.step("Given a user opens the home page in a wide window", async () => {

@@ -146,7 +146,7 @@ describe("<HomePage />", () => {
       ).toHaveAttribute("href", PATHS.whitepaperPDF);
     });
 
-    it("shows the wall of partners and media, every logo after Pokaż wszystkie", () => {
+    it("shows the wall of partners and media, every logo or name after Pokaż wszystkie", () => {
       renderPage();
 
       const wall = within(
@@ -156,8 +156,12 @@ describe("<HomePage />", () => {
       fireEvent.click(wall.getByRole("button", { name: /Pokaż wszystkie/ }));
 
       for (const { partners } of HOME_PARTNER_SECTIONS) {
-        for (const { title } of partners) {
-          expect(wall.getByRole("img", { name: title })).toBeInTheDocument();
+        for (const { title, logoUrl } of partners) {
+          if (logoUrl) {
+            expect(wall.getByRole("img", { name: title })).toBeInTheDocument();
+          } else {
+            expect(wall.getByText(title)).toBeInTheDocument();
+          }
         }
       }
     });

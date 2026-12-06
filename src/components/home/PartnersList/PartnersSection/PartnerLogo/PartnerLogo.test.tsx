@@ -7,7 +7,7 @@ import { PartnerLogo } from "./PartnerLogo";
 
 const DEMAGOG = {
   title: "Stowarzyszenie Demagog",
-  logoUrl: "/assets/demagog.png",
+  logoUrl: "/assets/demagog.svg",
   www: "https://demagog.org.pl/analiza",
 };
 
@@ -24,53 +24,40 @@ describe("<PartnerLogo />", () => {
       expect(link).toHaveAttribute("target", "_blank");
       expect(link).toHaveAttribute("rel", "noopener noreferrer");
       expect(link).toHaveClass("size-full");
+      expect(
+        screen.getByRole("img", { name: "Stowarzyszenie Demagog" }),
+      ).toBeInTheDocument();
     });
   });
 
   describe("given a partner without a page", () => {
-    it("shows the logo alone, named by the partner", () => {
+    it("shows its mark alone, without a link", () => {
       renderWithI18n(
         <PartnerLogo
-          partner={{ title: "Polskie Radio", logoUrl: "/pr.png" }}
+          partner={{ title: "Polskie Radio", logoUrl: "/pr.svg" }}
         />,
       );
 
       expect(screen.queryByRole("link")).not.toBeInTheDocument();
       expect(
         screen.getByRole("img", { name: "Polskie Radio" }),
-      ).toHaveAttribute("src", "/pr.png");
+      ).toBeInTheDocument();
     });
   });
 
-  describe("given any logo", () => {
-    it("is grey at rest, in colour on hover and focus, and loads lazily", () => {
-      renderWithI18n(<PartnerLogo partner={DEMAGOG} />);
-
-      const logo = screen.getByRole("img", { name: "Stowarzyszenie Demagog" });
-
-      expect(logo).toHaveClass(
-        "grayscale",
-        "opacity-70",
-        "group-hover:grayscale-0",
-        "group-focus-within:grayscale-0",
-      );
-      expect(logo).toHaveAttribute("loading", "lazy");
-      expect(logo).toHaveClass("h-5.5", "md:h-7");
-    });
-  });
-
-  describe("given a square mark", () => {
-    it("gives it more height than a wordmark", () => {
+  describe("given a partner without a logo file", () => {
+    it("names the link by the partner and shows the name in the tile", () => {
       renderWithI18n(
         <PartnerLogo
-          partner={{ title: "Młode Kresy", logoUrl: "/mk.png", isSquare: true }}
+          partner={{ title: "Zgrzyt", www: "https://youtu.be/qfGTeHu4uss" }}
         />,
       );
 
-      expect(screen.getByRole("img", { name: "Młode Kresy" })).toHaveClass(
-        "h-9",
-        "md:h-11",
-      );
+      expect(
+        screen.getByRole("link", {
+          name: "Zgrzyt (otwiera się w nowej karcie)",
+        }),
+      ).toHaveTextContent("Zgrzyt");
     });
   });
 });

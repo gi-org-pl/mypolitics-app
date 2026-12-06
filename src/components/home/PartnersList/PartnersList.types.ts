@@ -2,11 +2,12 @@ import type { MessageDescriptor } from "@lingui/core";
 
 // An organisation of the wall: its name (a proper name, not translated), its
 // logo and, when there is one, the page about our work together or about us.
-// A square mark gets more height than a wordmark, or it reads as a dot next
-// to them.
+// Without an official logo file good enough for the wall the tile shows the
+// name. A square mark gets more height than a wordmark, or it reads as a dot
+// next to them.
 export interface Partner {
   title: string;
-  logoUrl: string;
+  logoUrl?: string;
   www?: string;
   isSquare?: boolean;
 }
