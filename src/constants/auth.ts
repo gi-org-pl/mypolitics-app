@@ -66,6 +66,7 @@ export const MFA_CODE_ATTEMPTS = 5;
 export const ACCOUNT_ENDPOINTS = {
   currentAccount: "/v1/account/me",
   terms: "/v1/account/me/terms",
+  sessions: "/v1/account/me/sessions",
   register: "/v1/account",
   verification: "/v1/account/verification",
   resendVerification: "/v1/account/verification/resend",
