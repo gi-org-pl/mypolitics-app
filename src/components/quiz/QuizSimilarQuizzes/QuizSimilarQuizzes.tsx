@@ -1,7 +1,7 @@
 import { Trans } from "@lingui/react/macro";
 import { useRef } from "react";
 
-import { HomeQuizCard } from "@/components/home/HomeQuizCard/HomeQuizCard";
+import { HomeQuizCard } from "@/components/shared/HomeQuizCard/HomeQuizCard";
 import { QUIZ_LANDING_CONTAINER_CLASS_NAME } from "@/constants/quiz-landing";
 import { hasQuizLanding } from "@/utils/survey/hasQuizLanding";
 

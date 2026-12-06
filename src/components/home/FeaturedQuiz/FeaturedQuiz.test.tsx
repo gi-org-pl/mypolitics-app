@@ -1,21 +1,24 @@
 import { screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-
+import { HomeQuizCard } from "@/components/shared/HomeQuizCard/HomeQuizCard";
 import type { HomeQuiz } from "@/types/home";
 import { createMessage } from "@/utils/vitest/createMessage";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
-
-import { HomeQuizCard } from "../HomeQuizCard/HomeQuizCard";
 import { FeaturedQuiz } from "./FeaturedQuiz";
 
 // The card renders as it is; the spy shows what the row passes to it.
-vi.mock("../HomeQuizCard/HomeQuizCard", async (importOriginal) => {
-  const original =
-    await importOriginal<typeof import("../HomeQuizCard/HomeQuizCard")>();
+vi.mock(
+  "@/components/shared/HomeQuizCard/HomeQuizCard",
+  async (importOriginal) => {
+    const original =
+      await importOriginal<
+        typeof import("@/components/shared/HomeQuizCard/HomeQuizCard")
+      >();
 
-  return { HomeQuizCard: vi.fn(original.HomeQuizCard) };
-});
+    return { HomeQuizCard: vi.fn(original.HomeQuizCard) };
+  },
+);
 
 const QUIZ: HomeQuiz = {
   id: "mypolitics",

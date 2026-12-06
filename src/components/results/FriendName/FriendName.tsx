@@ -2,14 +2,12 @@ import { useLingui } from "@lingui/react/macro";
 
 import checkIcon from "@/assets/icons/check.svg";
 import pencilIcon from "@/assets/icons/pencil.svg";
+import { FRIEND_NAME_MAX_LENGTH } from "@/constants/comparison";
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import { BUTTON_ICON_MASK_CLASS_NAME } from "@/constants/icon";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 
-import {
-  FRIEND_NAME_MAX_LENGTH,
-  NAME_CONTROL_CLASS_NAME,
-} from "./FriendName.constants";
+import { NAME_CONTROL_CLASS_NAME } from "./FriendName.constants";
 import type { FriendNameProps } from "./FriendName.types";
 import { useNameEditing } from "./utils/useNameEditing";
 

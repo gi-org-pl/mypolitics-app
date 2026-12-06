@@ -133,14 +133,12 @@ test.describe("Feature: Analytics behind cookie consent", () => {
     });
   });
 
-  // A sign-in through Google leaves the page for the API and comes back to
-  // the home page; reporting it after the return comes with #573.
-  test.fixme("Scenario: A finished sign-in is measured", async ({ page }) => {
+  test("Scenario: A finished sign-in is measured", async ({ page }) => {
     await mockAnalytics(page);
     await mockAuthApi(page);
 
     await test.step("Given a visitor accepts all cookies on the sign-in page", async () => {
-      await openPage(page, "/login");
+      await openPage(page, "/sign-in");
       await page
         .getByRole("dialog", { name: "Cenimy Twoją prywatność" })
         .getByRole("button", { name: "Akceptuję wszystkie" })

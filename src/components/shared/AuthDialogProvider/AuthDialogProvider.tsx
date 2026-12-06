@@ -2,6 +2,7 @@ import { lazy, Suspense, useCallback, useState } from "react";
 
 import { ErrorBoundary } from "@/components/shared/ErrorBoundary/ErrorBoundary";
 import { AuthDialogContext } from "@/utils/auth/authDialogContext";
+import { useSignInReturn } from "@/utils/auth/useSignInReturn";
 
 import type { AuthDialogProviderProps } from "./AuthDialogProvider.types";
 import { isAuthDialogLoadError } from "./utils/isAuthDialogLoadError";
@@ -25,7 +26,12 @@ const createAuthDialog = () => lazy(loadAuthDialog);
 // screen taking its place; the next request downloads the dialog again. An
 // error inside the dialog is not hidden that way: it is thrown on, to the
 // error screen of the route, as any other error of the app.
+//
+// A sign-in that left the page for Google comes back to the home page; the
+// provider then takes the person on to the page that asked
+// (useSignInReturn).
 export const AuthDialogProvider = ({ children }: AuthDialogProviderProps) => {
+  useSignInReturn();
   const { request, requireAuth, cancel } = useAuthRequest();
   const [AuthDialog, setAuthDialog] = useState(createAuthDialog);
   const [dialogError, setDialogError] = useState<{ error: unknown }>();

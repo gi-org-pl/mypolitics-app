@@ -38,7 +38,7 @@ export const WindowClosed: Story = {
   args: {
     view: {
       kind: "choose",
-      error: { kind: "window-closed", provider: "google" },
+      error: { kind: "cancelled", provider: "google" },
     },
   },
 };

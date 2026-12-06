@@ -312,7 +312,7 @@ describe("<SurveyPage />", () => {
       });
 
       const router = renderPage(
-        `/surveys/mypolitics?porownaj=${FRIEND_IDS[0]}.${FRIEND_IDS[1]}`,
+        `/surveys/mypolitics?compare=${FRIEND_IDS[0]}.${FRIEND_IDS[1]}&name=&name=Ola`,
       );
 
       await act(async () => undefined);
@@ -323,7 +323,7 @@ describe("<SurveyPage />", () => {
 
       expect(router.state.location.pathname).toBe(PATHS.result(id));
       expect(router.state.location.search).toBe(
-        `?porownaj=${id}.${FRIEND_IDS[0]}.${FRIEND_IDS[1]}`,
+        `?compare=${id}.${FRIEND_IDS[0]}.${FRIEND_IDS[1]}&name=&name=&name=Ola`,
       );
     });
   });
@@ -354,7 +354,7 @@ describe("<SurveyPage />", () => {
         survey,
       });
 
-      const router = renderPage("/surveys/mypolitics?porownaj=//evil.example");
+      const router = renderPage("/surveys/mypolitics?compare=//evil.example");
 
       await act(async () => undefined);
 

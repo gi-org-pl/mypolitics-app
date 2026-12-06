@@ -1,10 +1,5 @@
 import type { AuthCardLayout } from "@/components/account/AuthCard/AuthCard.types";
-import type { IdentityProvider } from "@/types/auth";
-
-export type SignInError =
-  | { kind: "window-closed"; provider: IdentityProvider }
-  | { kind: "provider-failed"; provider: IdentityProvider }
-  | { kind: "failed" };
+import type { IdentityProvider, SignInError } from "@/types/auth";
 
 export type SignInPanelView = {
   kind: "choose";
