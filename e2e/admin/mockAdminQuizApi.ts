@@ -1,0 +1,70 @@
+import type { Page, Route } from "@playwright/test";
+
+// A fictional quiz as GET /v1/survey/:id sends it.
+export const REVIEWED_QUIZ = {
+  title: "Jak oszczędzać wodę w mieście?",
+  description: "Pięć pytań o deszczówkę, zieleń i opłaty.",
+  isPublic: true,
+  type: "COMMUNITY",
+  defaultLanguage: "pl",
+  supportedLanguages: ["pl"],
+  orientations: [],
+  categories: [],
+  axis: [],
+  questions: [
+    {
+      id: "7c1e0a52-0001-4d3b-8f6a-2b4c6d8e0f11",
+      text: "Miasto powinno zbierać deszczówkę z dachów budynków publicznych.",
+      possibleAnswers: [
+        { id: "7c1e0a52-0101-4d3b-8f6a-2b4c6d8e0f11", text: "Tak", weight: 1 },
+        { id: "7c1e0a52-0102-4d3b-8f6a-2b4c6d8e0f11", text: "Nie", weight: -1 },
+      ],
+    },
+  ],
+};
+
+const answer = (route: Route, status: number, body?: unknown) =>
+  route.fulfill({
+    status,
+    headers: {
+      "access-control-allow-origin": route.request().headers().origin ?? "*",
+      "access-control-allow-credentials": "true",
+      "access-control-allow-methods": "GET, PUT, OPTIONS",
+      "access-control-allow-headers": "Content-Type",
+    },
+    contentType: "application/json",
+    body: body === undefined ? "" : JSON.stringify(body),
+  });
+
+// The quiz of the review (GET /v1/survey/:id) and its status moves
+// (PUT /v1/survey/:id/status), which answer the status asked for. Returns
+// the bodies of the moves.
+export const mockAdminQuizApi = async (page: Page, surveyId: string) => {
+  const moves: unknown[] = [];
+
+  await page.route(
+    (url) => url.pathname.endsWith(`/v1/survey/${surveyId}`),
+    (route) =>
+      route.request().method() === "OPTIONS"
+        ? answer(route, 204)
+        : answer(route, 200, { id: surveyId, ...REVIEWED_QUIZ }),
+  );
+  await page.route(
+    (url) => url.pathname.endsWith(`/v1/survey/${surveyId}/status`),
+    (route) => {
+      if (route.request().method() === "OPTIONS") return answer(route, 204);
+
+      const body = route.request().postDataJSON() as { status: string };
+
+      moves.push(body);
+
+      return answer(route, 200, {
+        surveyId,
+        status: body.status,
+        reviewNote: null,
+      });
+    },
+  );
+
+  return moves;
+};
