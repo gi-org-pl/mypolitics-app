@@ -14,8 +14,7 @@ import {
 } from "./AnswerScale.fixtures";
 
 const meta = {
-  title:
-    "Results/ResultsComparison/ComparisonViews/ComparisonQuestions/AnswerScale",
+  title: "Results/AnswerScale",
   component: AnswerScale,
   args: {
     question: scaleQuestion,

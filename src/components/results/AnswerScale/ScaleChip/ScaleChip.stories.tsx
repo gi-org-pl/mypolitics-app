@@ -4,8 +4,7 @@ import { people } from "../AnswerScale.fixtures";
 import { ScaleChip } from "./ScaleChip";
 
 const meta = {
-  title:
-    "Results/ResultsComparison/ComparisonViews/ComparisonQuestions/AnswerScale/ScaleChip",
+  title: "Results/AnswerScale/ScaleChip",
   component: ScaleChip,
   decorators: [
     (Story) => (

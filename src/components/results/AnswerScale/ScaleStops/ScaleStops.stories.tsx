@@ -10,8 +10,7 @@ import {
 import { ScaleStops } from "./ScaleStops";
 
 const meta = {
-  title:
-    "Results/ResultsComparison/ComparisonViews/ComparisonQuestions/AnswerScale/ScaleStops",
+  title: "Results/AnswerScale/ScaleStops",
   component: ScaleStops,
   args: {
     drawing: {
