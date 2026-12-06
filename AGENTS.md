@@ -88,7 +88,7 @@ approval.
 |   |           |- createSession.test.ts
 |   |- locales/
 |   |   |- [locale]/                # e.g. pl/, en/
-|   |       |- messages.po          # Gettext source — edit this
+|   |       |- messages.po          # Gettext source — edit this (pl/ is generated, not committed)
 |   |       |- messages.ts          # Compiled output — never edit directly
 |   |- assets/
 |       |- icons/                   # SVGs
@@ -444,10 +444,16 @@ assumptions about the frame it was drawn in.
 - Plain TS strings (attributes, ARIA labels, error messages) → `` t`…` `` or `msg`…`` from `@lingui/core`.
 - Source locale is **`pl`**; supported locales: `pl`, `en`. Config lives in `lingui.config.js`.
 - Catalogs: `src/locales/{locale}/messages.po` (human-editable) and `messages.ts` (generated — never edit by hand).
+  `src/locales/pl/messages.po` is **not committed**: `pl` is the source locale, so it only repeats the
+  message ids. `yarn i18n:compile` (and so `build`, `dev`, `test`, `storybook`) generates it with
+  `lingui extract --locale pl` before compiling; it is in `.gitignore`. Only `en` is translated by hand.
 - Workflow when adding/changing strings:
   1. Write the macro in source.
-  2. `yarn i18n:extract` — updates `.po` files.
-  3. Translate the new entries in each `.po` file.
+  2. `yarn i18n:extract` — updates `.po` files. The catalogues keep neither the source file nor the
+     line number of an entry, and entries are sorted by message id, so unrelated edits and moving a
+     file do not touch them. Do not change `origins`, `lineNumbers` or `orderBy` in
+     `lingui.config.js`.
+  3. Translate the new entries in `src/locales/en/messages.po`.
   4. `yarn i18n:compile` — regenerates `messages.ts`.
 - `prebuild` runs `i18n:compile` automatically before `build`, `dev`, `test`, and `storybook`.
 - The `I18nProvider` is set up in `src/root.tsx`; Storybook wraps every story via the `withI18n` decorator in `.storybook/preview.tsx`. Do not add additional providers.
@@ -553,9 +559,31 @@ assumptions about the frame it was drawn in.
 - The pre-commit hook runs `yarn lint:fix` and `yarn i18n:extract` on the whole repo. Both rewrite
   files, so run them yourself **before staging**, then stage.
 - After every commit run `git status`. What the hook left modified is either yours (typically
-  `.po` line references that moved with your code — commit them) or not yours (a file you never
+  `.po` entries for strings you added or changed — commit them) or not yours (a file you never
   touched that got re-formatted — restore it, do not commit it).
 - A commit contains only files that belong to the task. Stage paths explicitly; no `git add -A`.
+
+- Merging main into a branch: `.gitattributes` sets `merge=union` for `src/locales/*/messages.po`
+  (keep the lines of both sides) and the `pre-merge-commit` hook runs `yarn i18n:extract`, so a
+  local `git merge origin/main` usually finishes with no conflict. This helps local merges only:
+  GitHub's "can this be merged" check does not use merge drivers or hooks, so a pull request can
+  still show a conflict there - merge main locally and push.
+- `union` can leave a duplicate `msgstr` (both sides translated the same entry) or a missing entry.
+  When extract changes the merged catalogue, the hook stages the result and stops the merge with a
+  message (git does not let a hook change the merge commit). Read `git diff --cached src/locales`,
+  fix the English where extract picked the wrong side, then `git commit --no-edit`.
+- If the catalogue still conflicts (a hook is skipped, or both sides changed the same entry): take
+  main's file, extract, then refill the English of your own new strings.
+
+  ```sh
+  git checkout --theirs src/locales/en/messages.po   # theirs = main during `git merge origin/main`
+  yarn i18n:extract                                   # re-adds your strings with an empty msgstr
+  # copy the English of those entries from your branch: git show HEAD:src/locales/en/messages.po
+  yarn i18n:compile && git add src/locales/en/messages.po
+  ```
+
+  Then check that no `msgstr` went empty. Never keep conflict markers or take just one side without
+  running extract.
 
 ### 8.3 Pull requests
 

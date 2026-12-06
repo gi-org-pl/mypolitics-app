@@ -1,29 +1,40 @@
 import { expect, type Page, test } from "@playwright/test";
 
+import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
 import { openPage } from "../layout/openPage";
 import { CORS_HEADERS } from "../survey/mockSurveyApi";
 import {
   COMPASS_MAP_DESCRIPTION,
   COMPASS_RESULT_ID,
+  compassSectionsFixture,
   compassSurveyFixture,
   createCompassResultResponse,
 } from "./compass-result.fixture";
 import { mockResultRead, mockResultsApi } from "./mockResultsApi";
 
+startWithDecidedConsent();
+
 const COMPASS_PATH = `/results/${COMPASS_RESULT_ID}`;
 const NARROW_VIEWPORT = { width: 360, height: 800 };
 const SURVEY_ADDRESS = "**/v1/survey/**";
+// The result sections are asked of an address under the quiz's; they are
+// left to the route of `mockResultsApi`.
+const SECTIONS_PATH = "/result-sections";
 
-// The API of the result screen, with the quiz that has a compass and a
-// result of it. Routes registered later are asked first, so these answer
-// before the ones of `mockResultsApi`.
+// The API of the result screen, with the quiz that has a compass, its result
+// sections and a result of it. Routes registered later are asked first, so
+// these answer before the ones of `mockResultsApi`.
 const mockCompassApi = async (page: Page) => {
-  await mockResultsApi(page);
-  await page.route(SURVEY_ADDRESS, (route) =>
-    route.request().method() === "OPTIONS"
+  await mockResultsApi(page, { sections: compassSectionsFixture });
+  await page.route(SURVEY_ADDRESS, (route) => {
+    const request = route.request();
+
+    if (request.url().includes(SECTIONS_PATH)) return route.fallback();
+
+    return request.method() === "OPTIONS"
       ? route.fulfill({ status: 204, headers: CORS_HEADERS })
-      : route.fulfill({ json: compassSurveyFixture, headers: CORS_HEADERS }),
-  );
+      : route.fulfill({ json: compassSurveyFixture, headers: CORS_HEADERS });
+  });
   await mockResultRead(page, (resultId) =>
     resultId === COMPASS_RESULT_ID ? createCompassResultResponse() : undefined,
   );
@@ -83,8 +94,9 @@ test.describe("Feature: How you got your result", () => {
   test.fixme(
     "Scenario: A result whose answers are spread shows the computed region",
     async ({ page }) => {
-      // The region is computed in the result module once getCompassRegion
-      // (#414) and the drawing of the region (#415) are both on main.
+      // getCompassRegion (#414) and the drawing of the region (#415) are on
+      // main; the result module does not compute the region for the chart
+      // yet, so there is nothing to see until that wiring lands.
       await mockCompassApi(page);
       await openPage(page, COMPASS_PATH);
 

@@ -156,8 +156,91 @@ export const useDraftAutosave = (
     changeStatus("saved");
   }, [changeStatus, store]);
 
+  // Sending for review and withdrawing. Sending flushes the pending save and
+  // awaits it, then the store changes the status at the revision it saved;
+  // a draft waiting for review has no edits to save, so withdrawing goes to
+  // the store at once - and can be tried again after a failure. A failed
+  // save or a refused change leaves the draft as it was. A review note is
+  // shown until the next send: it stays through the send, and the draft that
+  // comes back from a withdrawal is saved without it.
+  const changeReview = useCallback(
+    async (action: "requestReview" | "withdraw"): Promise<boolean> => {
+      if (action === "requestReview" && !(await saveNow())) return false;
+
+      ownRevisionRef.current = revisionRef.current + 1;
+
+      const result = await store[action](
+        draftRef.current.id,
+        revisionRef.current,
+      );
+
+      ownRevisionRef.current = undefined;
+
+      if (!result.ok) {
+        changeStatus(
+          result.error === "conflict" ? "conflict" : "failed",
+          result.error,
+        );
+
+        return false;
+      }
+
+      revisionRef.current = result.revision;
+      draftRef.current = {
+        ...draftRef.current,
+        revision: result.revision,
+        status: action === "requestReview" ? "in_review" : "draft",
+      };
+      changeStatus("saved");
+
+      const { review } = draftRef.current;
+
+      if (action === "withdraw" && review?.note !== undefined) {
+        draftRef.current = {
+          ...draftRef.current,
+          review: { ...review, note: undefined },
+        };
+        setDraft(draftRef.current);
+        changeStatus("unsaved");
+
+        return saveNow().then(() => true);
+      }
+
+      setDraft(draftRef.current);
+
+      return true;
+    },
+    [changeStatus, saveNow, store],
+  );
+
+  const requestReview = useCallback(
+    () => changeReview("requestReview"),
+    [changeReview],
+  );
+  const withdraw = useCallback(() => changeReview("withdraw"), [changeReview]);
+
   return useMemo(
-    () => ({ draft, status, error, apply, saveNow, reload, store }),
-    [apply, draft, error, reload, saveNow, status, store],
+    () => ({
+      draft,
+      status,
+      error,
+      apply,
+      saveNow,
+      reload,
+      requestReview,
+      withdraw,
+      store,
+    }),
+    [
+      apply,
+      draft,
+      error,
+      reload,
+      requestReview,
+      saveNow,
+      status,
+      store,
+      withdraw,
+    ],
   );
 };

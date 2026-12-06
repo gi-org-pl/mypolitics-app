@@ -3,6 +3,8 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { DEFAULT_COMPASS_QUADRANTS } from "@/constants/results";
 
 import {
+  AT_THE_BOTTOM_LEFT,
+  AT_THE_TOP_RIGHT,
   NOTHING_MOVED,
   RESULT_CONTRIBUTIONS,
 } from "../ContributionsDialog.fixtures";
@@ -37,4 +39,22 @@ export const NothingMoved: Story = {
 
 export const NoQuadrantColours: Story = {
   args: { quadrants: undefined },
+};
+
+export const ResultAtTheTopRightCorner: Story = {
+  args: {
+    zoomWindow: AT_THE_TOP_RIGHT.window,
+    arrows: AT_THE_TOP_RIGHT.arrows,
+    position: AT_THE_TOP_RIGHT.position,
+    description: "1. Gospodarka: wyraźnie w prawo i wyraźnie w górę.",
+  },
+};
+
+export const ResultAtTheBottomLeftCorner: Story = {
+  args: {
+    zoomWindow: AT_THE_BOTTOM_LEFT.window,
+    arrows: AT_THE_BOTTOM_LEFT.arrows,
+    position: AT_THE_BOTTOM_LEFT.position,
+    description: "1. Gospodarka: wyraźnie w lewo i wyraźnie w dół.",
+  },
 };

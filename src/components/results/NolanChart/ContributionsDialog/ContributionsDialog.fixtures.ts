@@ -1,6 +1,7 @@
 import { CATEGORY_COLORS } from "@/constants/results";
 import type {
   CategoryArrow,
+  CompassPlanePoint,
   ResolvedCategoryArrow,
   ResolvedNolanContributions,
 } from "@/types/results";
@@ -154,3 +155,32 @@ export const NOTHING_MOVED: ResolvedNolanContributions = {
   horizontal: { answers: [], tiedCount: 0 },
   vertical: { answers: [], tiedCount: 0 },
 };
+
+// A result at an extreme of the map, reached by one category's arrow from
+// the centre: the zoom window, kept on the map, ends at the dot.
+const atAnExtreme = (
+  position: CompassPlanePoint,
+): ResolvedNolanContributions => ({
+  arrows: [
+    arrow("Gospodarka", CATEGORY_COLORS[0], {
+      kind: "arrow",
+      number: 1,
+      from: { x: 0, y: 0 },
+      to: position,
+      firstQuestionNumber: 1,
+      lastQuestionNumber: 20,
+      horizontal: {
+        size: "clearly",
+        towards: position.x < 0 ? "start" : "end",
+      },
+      vertical: { size: "clearly", towards: position.y < 0 ? "start" : "end" },
+    }),
+  ],
+  window: getZoomWindow([{ x: 0, y: 0 }, position]),
+  position,
+  horizontal: { answers: [], tiedCount: 0 },
+  vertical: { answers: [], tiedCount: 0 },
+});
+
+export const AT_THE_TOP_RIGHT = atAnExtreme({ x: 1, y: 1 });
+export const AT_THE_BOTTOM_LEFT = atAnExtreme({ x: -1, y: -1 });

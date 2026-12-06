@@ -90,6 +90,7 @@ export const QUESTIONS = [
 
 export const surveyFixture = {
   id: SURVEY_ID,
+  projectId: PROJECT_ID,
   title: QUIZ_NAME,
   description: "Quiz do testów.",
   createdAt: "2025-03-01T22:25:03.037Z",

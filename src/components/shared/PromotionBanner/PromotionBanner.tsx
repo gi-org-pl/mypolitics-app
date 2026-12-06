@@ -2,6 +2,12 @@ import { useState } from "react";
 
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
 
+import {
+  PROMOTION_DESKTOP_MEDIA,
+  PROMOTION_IMAGE_SIZES,
+  PROMOTION_TABLET_MEDIA,
+} from "./PromotionBanner.constants";
+
 import type { PromotionBannerProps } from "./PromotionBanner.types";
 import { getCurrentPromotion } from "./utils/getCurrentPromotion";
 
@@ -16,9 +22,10 @@ export const PromotionBanner = ({
     return fallback ?? null;
   }
 
-  // One picture per width: the two that do not fit the screen are not
-  // displayed, so the link has a single image in the accessibility tree.
-  // They load lazily, which keeps the browser from downloading those two.
+  // One picture, in the file that fits the width of the screen: the browser
+  // downloads only that one. It is the first thing of the page, and so the
+  // largest one on its first screen: it is loaded at once and before the
+  // rest, and its size is known up front so nothing moves when it arrives.
   return (
     <a
       aria-label={activePromotion.name}
@@ -27,27 +34,26 @@ export const PromotionBanner = ({
       target="_blank"
       className={`block w-full overflow-hidden rounded-2xl ${FOCUS_CLASS_NAME}`}
     >
-      <img
-        src={activePromotion.imageUrl.mobile}
-        alt={activePromotion.name}
-        title={activePromotion.name}
-        loading="lazy"
-        className="block h-auto w-full object-cover md:hidden"
-      />
-      <img
-        src={activePromotion.imageUrl.tablet}
-        alt={activePromotion.name}
-        title={activePromotion.name}
-        loading="lazy"
-        className="hidden h-auto w-full object-cover md:block lg:hidden"
-      />
-      <img
-        src={activePromotion.imageUrl.desktop}
-        alt={activePromotion.name}
-        title={activePromotion.name}
-        loading="lazy"
-        className="hidden h-auto w-full object-cover lg:block"
-      />
+      <picture>
+        <source
+          media={PROMOTION_DESKTOP_MEDIA}
+          srcSet={activePromotion.imageUrl.desktop}
+          {...PROMOTION_IMAGE_SIZES.desktop}
+        />
+        <source
+          media={PROMOTION_TABLET_MEDIA}
+          srcSet={activePromotion.imageUrl.tablet}
+          {...PROMOTION_IMAGE_SIZES.tablet}
+        />
+        <img
+          src={activePromotion.imageUrl.mobile}
+          alt={activePromotion.name}
+          title={activePromotion.name}
+          fetchPriority="high"
+          {...PROMOTION_IMAGE_SIZES.mobile}
+          className="block h-auto w-full object-cover"
+        />
+      </picture>
     </a>
   );
 };

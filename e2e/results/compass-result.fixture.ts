@@ -1,8 +1,12 @@
-import { createResultResponse, resultSurveyFixture } from "./result.fixture";
+import {
+  createResultResponse,
+  resultSectionsFixture,
+  resultSurveyFixture,
+} from "./result.fixture";
 
 // The quiz of the result screen with a compass: its two scale axes also as
 // the compass's horizontal and vertical axes, and a Nolan chart among its
-// modules. The taker of `createResultResponse` agrees strongly with the
+// result sections. The taker of `createResultResponse` agrees strongly with the
 // economy question (left) and partly with the worldview one (down), so each
 // of the two categories moves the position once.
 
@@ -46,21 +50,25 @@ export const compassSurveyFixture = {
       positiveOrientations: [orientationId("Tradycjonalizm")],
     },
   ],
-  resultModules: [
-    ...resultSurveyFixture.resultModules,
-    {
-      id: "result-compass",
-      type: "nolan_chart",
-      position: 4,
-      column: "end",
-      axisIds: [
-        "b1c2d3e4-0003-4f5a-9b8c-7d6e5f4a3b2c",
-        "b1c2d3e4-0004-4f5a-9b8c-7d6e5f4a3b2c",
-      ],
-      values: [{ key: "description", value: "Kompas dwuosiowy." }],
-    },
-  ],
 };
+
+// The result sections of that quiz, as the API sends them from their own
+// endpoint: the fixture's, and the Nolan chart on the two compass axes.
+export const compassSectionsFixture = [
+  ...resultSectionsFixture,
+  {
+    id: "result-compass",
+    type: "nolan_chart",
+    position: 4,
+    column: "end",
+    axisIds: [
+      "b1c2d3e4-0003-4f5a-9b8c-7d6e5f4a3b2c",
+      "b1c2d3e4-0004-4f5a-9b8c-7d6e5f4a3b2c",
+    ],
+    config: [],
+    copies: [{ key: "description", value: "Kompas dwuosiowy." }],
+  },
+];
 
 export const createCompassResultResponse = () =>
   createResultResponse(COMPASS_RESULT_ID);

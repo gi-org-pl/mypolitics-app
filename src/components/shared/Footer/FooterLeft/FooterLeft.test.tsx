@@ -17,11 +17,11 @@ describe("<FooterLeft />", () => {
       );
     });
 
-    it("renders both logos at the smallest heights their brand books allow", () => {
+    it("renders both logos at the same height, the GI brand book minimum", () => {
       renderWithI18n(<FooterLeft />);
 
       expect(screen.getByRole("img", { name: "myPolitics" })).toHaveClass(
-        "h-6",
+        "h-5",
       );
       expect(
         screen.getByRole("img", { name: "Generacja Innowacja" }),

@@ -36,18 +36,32 @@ export const toNolanContributions = (
 
   if (!path || !end) return undefined;
 
-  const categoryIndexes = new Map(
-    survey.categories.map(({ id }, index) => [id, index]),
+  // A question of a category the quiz does not list, or lists with no name,
+  // counts as one with no category: it moves the result, but draws no arrow
+  // of its own. A category's colour is by its place in the quiz.
+  const categories = new Map<string, { name: string; index: number }>(
+    survey.categories.flatMap(({ id, name }, index) =>
+      name ? [[id, { name, index }] as const] : [],
+    ),
   );
-  const arrows = getCategoryArrows(path).map((arrow) => ({
-    ...arrow,
-    categoryName:
-      survey.categories.find(({ id }) => id === arrow.categoryId)?.name ?? "",
-    color:
-      CATEGORY_COLORS[
-        (categoryIndexes.get(arrow.categoryId) ?? 0) % CATEGORY_COLORS.length
-      ],
-  }));
+  const arrows = getCategoryArrows(
+    path.filter(
+      ({ categoryId }) =>
+        categoryId === undefined || categories.has(categoryId),
+    ),
+  ).flatMap((arrow) => {
+    const category = categories.get(arrow.categoryId);
+
+    return category
+      ? [
+          {
+            ...arrow,
+            categoryName: category.name,
+            color: CATEGORY_COLORS[category.index % CATEGORY_COLORS.length],
+          },
+        ]
+      : [];
+  });
   const toAnswers = (axis: "horizontal" | "vertical"): ResolvedTopAnswers => {
     const top = getTopAnswers(path, axis);
 

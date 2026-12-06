@@ -19,6 +19,7 @@ export const QuizCard = ({
   isShowStartText = false,
   isButtonLoading = false,
   isButtonDisabled = false,
+  buttonHref,
   onButtonClick,
   onCardClick,
 }: QuizCardProps) => {
@@ -49,6 +50,7 @@ export const QuizCard = ({
           url={view.imageUrl}
           isTall={view.isOpen}
           isHiddenOnWideScreen={isImageHiddenOnWide}
+          isPriority={isHighlighted}
         />
       )}
 
@@ -72,6 +74,7 @@ export const QuizCard = ({
           isShowStartText={isShowStartText}
           isButtonLoading={isButtonLoading}
           isButtonDisabled={isButtonDisabled}
+          buttonHref={buttonHref}
           onToggle={view.toggle}
           onButtonClick={onButtonClick}
           onCardClick={view.onCardClick}

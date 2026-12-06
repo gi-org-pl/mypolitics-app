@@ -2,6 +2,7 @@ import { Button } from "@gi-org-pl/athena";
 import { Trans, useLingui } from "@lingui/react/macro";
 
 import { AnimatedHeight } from "@/components/shared/AnimatedHeight/AnimatedHeight";
+import { SurveyShortcutButton } from "@/components/survey/SurveyShortcutButton/SurveyShortcutButton";
 import { toSingleLine } from "@/utils/text/toSingleLine";
 
 import {
@@ -100,14 +101,15 @@ export const SurveyCheckpoint = ({
           {/* A card with no options has no other way forward: the button stays. */}
           {(isContinueAvailable || !hasOptions) && (
             <div className={CONTINUE_ROW_CLASS_NAME}>
-              <Button
+              <SurveyShortcutButton
+                shortcut="ArrowRight"
                 type="ghost"
                 variant="primary"
                 className={CONTINUE_CLASS_NAME}
                 onClick={requestContinue}
               >
                 <Trans>Dalej</Trans>
-              </Button>
+              </SurveyShortcutButton>
             </div>
           )}
         </AnimatedHeight>

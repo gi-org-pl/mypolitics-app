@@ -60,6 +60,33 @@ describe("toNolanContributions()", () => {
     });
   });
 
+  describe("given questions of a category the quiz does not list", () => {
+    const contributions = toNolanContributions(
+      {
+        ...blockQuiz,
+        categories: blockQuiz.categories.filter(({ id }) => id !== "b"),
+      },
+      ANSWERS,
+      [],
+    );
+
+    it("draws no arrow for that category, and none without a name", () => {
+      expect(
+        contributions?.arrows.map(({ categoryName, color }) => [
+          categoryName,
+          color,
+        ]),
+      ).toEqual([
+        ["Kategoria a", CATEGORY_COLORS[0]],
+        ["Kategoria c", CATEGORY_COLORS[1]],
+      ]);
+    });
+
+    it("still ends where the result stands", () => {
+      expect(contributions?.position).toEqual({ x: 0, y: 1 });
+    });
+  });
+
   describe("given a result without answers", () => {
     it("gives nothing", () => {
       expect(toNolanContributions(blockQuiz, [], [])).toBeUndefined();

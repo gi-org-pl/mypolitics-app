@@ -4,10 +4,13 @@ import { describe, expect, it } from "vitest";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import {
+  AT_THE_BOTTOM_LEFT,
+  AT_THE_TOP_RIGHT,
   NOTHING_MOVED,
   RESULT_CONTRIBUTIONS,
 } from "../ContributionsDialog.fixtures";
 import { ContributionsMap } from "./ContributionsMap";
+import { WINDOW_INSET, WINDOW_VIEW_SIZE } from "./ContributionsMap.constants";
 
 const renderMap = (contributions = RESULT_CONTRIBUTIONS) =>
   renderWithI18n(
@@ -70,6 +73,25 @@ describe("<ContributionsMap />", () => {
       expect(left).toBeLessThan(100);
       expect(top).toBeGreaterThan(0);
       expect(top).toBeLessThan(100);
+    });
+  });
+
+  // The dot is 24 px across; at the inset it stays whole on a map of 300 px
+  // and more.
+  describe.each([
+    ["the top right corner", AT_THE_TOP_RIGHT, WINDOW_VIEW_SIZE - WINDOW_INSET],
+    ["the bottom left corner", AT_THE_BOTTOM_LEFT, WINDOW_INSET],
+  ])("given a result at %s of the map", (_, contributions, edge) => {
+    it("draws the dot at the inset, not on the frame", () => {
+      renderMap(contributions);
+
+      const dot = screen.getByTestId("contributions-dot");
+
+      expect(Number.parseFloat(dot.style.left)).toBeCloseTo(edge, 9);
+      expect(Number.parseFloat(dot.style.top)).toBeCloseTo(
+        WINDOW_VIEW_SIZE - edge,
+        9,
+      );
     });
   });
 

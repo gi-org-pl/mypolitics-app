@@ -25,6 +25,7 @@ export const NolanChart = ({
   centreName,
   comparison,
   contributions,
+  region,
   onStatsClick,
   onInfoClick,
 }: NolanChartProps) => {
@@ -93,6 +94,7 @@ export const NolanChart = ({
             verticalName={verticalName}
             quadrants={quadrants}
             position={position}
+            region={region}
             otherOrientation={comparison?.orientation}
             otherPosition={otherPosition}
           />
