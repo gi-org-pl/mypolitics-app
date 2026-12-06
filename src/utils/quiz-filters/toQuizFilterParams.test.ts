@@ -12,13 +12,24 @@ describe("toQuizFilterParams()", () => {
     });
   });
 
-  describe("given a search with space around it", () => {
-    it("keeps the search without the space", () => {
+  describe("given a search being typed, with a space after its first word", () => {
+    it("keeps the space, so the next word can follow it", () => {
       expect(
-        toQuizFilterParams({ ...DEFAULT_QUIZ_FILTERS, query: "  lata " }).get(
+        toQuizFilterParams({ ...DEFAULT_QUIZ_FILTERS, query: "kompas " }).get(
           "q",
         ),
-      ).toBe("lata");
+      ).toBe("kompas ");
+    });
+  });
+
+  describe("given a search of spaces alone", () => {
+    it("gives no parameter", () => {
+      expect(
+        toQuizFilterParams({
+          ...DEFAULT_QUIZ_FILTERS,
+          query: "   ",
+        }).toString(),
+      ).toBe("");
     });
   });
 

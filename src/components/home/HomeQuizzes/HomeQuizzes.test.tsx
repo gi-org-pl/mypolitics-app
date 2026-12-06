@@ -1,6 +1,7 @@
 import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
 import { fireEvent, render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
 import { describe, expect, it, vi } from "vitest";
 
@@ -92,6 +93,27 @@ describe("<HomeQuizzes />", () => {
       expect(quizLinksOf(panel)).toHaveLength(1);
       expect(tile()).toHaveAttribute("href", "/quizzes?q=lata");
       expect(screen.getByRole("status")).toHaveTextContent("Pasuje 1 quiz");
+    });
+  });
+
+  describe("when a search of two words is typed key by key", () => {
+    it("keeps the space between them and searches for both", async () => {
+      renderSection();
+
+      await userEvent
+        .setup()
+        .type(
+          screen.getByRole("searchbox", { name: "Szukaj" }),
+          "polskie lata",
+        );
+
+      expect(screen.getByRole("searchbox")).toHaveValue("polskie lata");
+      expect(
+        within(screen.getByRole("tabpanel")).getByRole("link", {
+          name: "Polskie Lata 90.",
+        }),
+      ).toBeInTheDocument();
+      expect(tile()).toHaveAttribute("href", "/quizzes?q=polskie+lata");
     });
   });
 

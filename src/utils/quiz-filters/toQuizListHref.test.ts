@@ -18,4 +18,12 @@ describe("toQuizListHref()", () => {
       );
     });
   });
+
+  describe("given a search with space around it", () => {
+    it("carries it without the space", () => {
+      expect(
+        toQuizListHref({ ...DEFAULT_QUIZ_FILTERS, query: " kompas " }),
+      ).toBe("/quizzes?q=kompas");
+    });
+  });
 });
