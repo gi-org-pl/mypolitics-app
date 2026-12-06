@@ -6,6 +6,7 @@ import {
   QUIZ_DRAFT_ISSUE_MESSAGES,
   QUIZ_DRAFT_LIMITS,
 } from "@/constants/quiz-draft";
+import { getAnswersListId } from "@/utils/editor-dnd/getAnswersListId";
 import { AnswerGhost } from "./AnswerGhost/AnswerGhost";
 import type { AnswerListProps } from "./AnswerList.types";
 import { AnswerRow } from "./AnswerRow/AnswerRow";
@@ -41,7 +42,7 @@ export const AnswerList = ({
     <div className="flex w-full flex-col gap-2">
       <ol ref={newAnswer.listRef} className="flex flex-col gap-2">
         <EditorSortableList
-          listId={`answers:${questionId}`}
+          listId={getAnswersListId(questionId)}
           ids={ids}
           getLabel={(id) =>
             answers.find((answer) => answer.id === id)?.text.trim() ||

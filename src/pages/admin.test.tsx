@@ -33,6 +33,13 @@ const RefusedPart = () => {
   return <p>Lista odmówiona</p>;
 };
 
+// A part of the panel that shows who the admin is.
+const OwnPart = () => {
+  const { account } = useOutletContext<AdminOutletContext>();
+
+  return <p>Konto {account?.email}</p>;
+};
+
 const renderAt = (address: string) => {
   const router = createMemoryRouter(
     [
@@ -43,6 +50,7 @@ const renderAt = (address: string) => {
           { path: "quizzes", element: <p>Lista quizów</p> },
           { path: "accounts", element: <p>Lista kont</p> },
           { path: "refused", element: <RefusedPart /> },
+          { path: "own", element: <OwnPart /> },
         ],
       },
       { path: "/sign-in", element: <p>Logowanie</p> },
@@ -78,6 +86,12 @@ describe("the /admin layout", () => {
 
       expect(await screen.findByText("Lista kont")).toBeInTheDocument();
       expect(router.state.location.pathname).toBe("/admin/accounts");
+    });
+
+    it("tells the part who the admin is", () => {
+      renderAt("/admin/own");
+
+      expect(screen.getByText(`Konto ${ACCOUNT.email}`)).toBeInTheDocument();
     });
   });
 
