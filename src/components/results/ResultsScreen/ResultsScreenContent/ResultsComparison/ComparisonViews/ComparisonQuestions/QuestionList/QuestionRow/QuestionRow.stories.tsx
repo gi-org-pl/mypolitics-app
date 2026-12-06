@@ -1,22 +1,20 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { fn } from "storybook/test";
 import { INITIAL_VIEWPORTS } from "storybook/viewport";
 
 import {
-  exampleFriendSide,
-  exampleOrientationSide,
   findCompared,
+  friendPeople,
   friendQuestions,
+  groupPeople,
+  groupQuestions,
+  orientationPeople,
   orientationQuestions,
 } from "../../ComparisonQuestions.fixtures";
 import { QuestionRow } from "./QuestionRow";
 
 const narrow = { viewport: { value: "iphone5" } };
 
-const withOrientation = (questionId: string) =>
-  findCompared(orientationQuestions, questionId);
-
-const prices = withOrientation("prices");
+const prices = findCompared(orientationQuestions, "prices");
 
 const meta = {
   title: "Results/ResultsComparison/QuestionRow",
@@ -27,10 +25,8 @@ const meta = {
     },
   },
   args: {
-    compared: withOrientation("democracy"),
-    other: exampleOrientationSide.orientation,
-    isOpen: false,
-    onToggle: fn(),
+    compared: findCompared(friendQuestions, "democracy"),
+    people: friendPeople,
   },
 } satisfies Meta<typeof QuestionRow>;
 
@@ -38,80 +34,91 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-export const Agree: Story = {};
+// An agree-or-disagree question: everyone on the four stops of the scale.
+export const ScaleAgree: Story = {};
 
-export const Disagree: Story = {
-  args: { compared: withOrientation("housing") },
+export const ScaleDisagree: Story = {
+  args: { compared: findCompared(friendQuestions, "vaccines") },
 };
 
-// One side has nothing to compare: no tint.
+export const ScaleDisagreeNarrow: Story = {
+  args: ScaleDisagree.args,
+  globals: narrow,
+};
+
+// A one-of-many question: a chip per answer with who chose it.
+export const ChipsDisagree: Story = {
+  args: { compared: findCompared(friendQuestions, "future") },
+};
+
+export const ChipsDisagreeNarrow: Story = {
+  args: ChipsDisagree.args,
+  globals: narrow,
+};
+
+export const ChipsAgree: Story = {
+  args: { compared: findCompared(friendQuestions, "housing") },
+};
+
+// A question the friend did not answer: no tint, no mark.
 export const Neither: Story = {
-  args: { compared: withOrientation("rents") },
+  args: { compared: findCompared(friendQuestions, "rents") },
 };
 
-export const LongTextNarrow: Story = {
-  args: { compared: withOrientation("vaccines") },
-  globals: narrow,
-};
-
-export const OpenDisagree: Story = {
-  args: { compared: withOrientation("housing"), isOpen: true },
-};
-
-export const OpenDisagreeNarrow: Story = {
-  args: OpenDisagree.args,
-  globals: narrow,
-};
-
-// An orientation no answer of the question lists.
-export const OpenOtherSideWithoutAnswer: Story = {
-  args: { compared: withOrientation("rents"), isOpen: true },
-};
-
-// An orientation with two answers: the taker's with a tick, the other with a
-// cross.
-export const OpenSeveralAnswers: Story = {
-  args: { compared: prices, isOpen: true },
-};
-
-export const OpenSeveralAnswersNarrow: Story = {
-  args: OpenSeveralAnswers.args,
-  globals: narrow,
-};
-
-// The taker skipped the question: no answer of the other side is marked.
-export const OpenTakerWithoutAnswer: Story = {
-  args: { compared: withOrientation("army"), isOpen: true },
-};
-
-export const OpenFriend: Story = {
+// A group of three on the scale and on chips.
+export const GroupScale: Story = {
   args: {
-    compared: findCompared(friendQuestions, "future"),
-    other: exampleFriendSide.orientation,
-    isOpen: true,
+    compared: findCompared(groupQuestions, "democracy"),
+    people: groupPeople,
   },
 };
 
-// Long texts everywhere: the question, the name of the other side and the
-// answers are written in full.
-export const OpenLongTextsNarrow: Story = {
+export const GroupScaleNarrow: Story = {
+  args: GroupScale.args,
+  globals: narrow,
+};
+
+export const GroupChips: Story = {
+  args: {
+    compared: findCompared(groupQuestions, "future"),
+    people: groupPeople,
+  },
+};
+
+export const GroupChipsNarrow: Story = {
+  args: GroupChips.args,
+  globals: narrow,
+};
+
+// An orientation with several answers: a band over them on the scale.
+export const OrientationSeveralAnswers: Story = {
+  args: {
+    compared: findCompared(orientationQuestions, "democracy"),
+    people: orientationPeople,
+  },
+};
+
+// Long texts everywhere: the question and the answers are written in full.
+export const LongTextsNarrow: Story = {
   args: {
     compared: {
       ...prices,
       question: {
         ...prices.question,
         text: "Co najszybciej i najtrwalej obniży ceny mieszkań w największych miastach wojewódzkich i ich najbliższych okolicach?",
+        possibleAnswers: prices.question.possibleAnswers.map((answer) => ({
+          ...answer,
+          text: `${answer.text}, niezależnie od koniunktury i od zapowiedzi kolejnych rządów`,
+        })),
       },
-      otherAnswers: prices.otherAnswers.map((answer) => ({
-        ...answer,
-        text: `${answer.text}, niezależnie od koniunktury i od zapowiedzi kolejnych rządów`,
-      })),
+      answers: prices.answers.map((list) =>
+        list.map((answer) => ({
+          ...answer,
+          text: `${answer.text}, niezależnie od koniunktury i od zapowiedzi kolejnych rządów`,
+        })),
+      ),
     },
-    other: {
-      ...exampleOrientationSide.orientation,
-      name: "Socjaldemokratyczny interwencjonizm mieszkaniowy",
-    },
-    isOpen: true,
+    people: orientationPeople,
   },
   globals: narrow,
 };

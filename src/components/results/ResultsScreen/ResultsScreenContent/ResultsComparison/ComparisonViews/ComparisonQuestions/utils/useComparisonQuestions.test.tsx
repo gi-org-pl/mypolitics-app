@@ -34,14 +34,13 @@ const getIds = (view: ComparisonQuestionsControls) =>
 
 describe("useComparisonQuestions()", () => {
   describe("when the view is first shown", () => {
-    it("lists every question of the quiz, searches for nothing, and has no row open", () => {
+    it("lists every question of the quiz, and searches for nothing", () => {
       const { result } = renderView();
 
       expect(getIds(result.current)).toEqual(
         exampleQuiz.questions.map(({ id }) => id).sort(),
       );
       expect(result.current.search).toBe("");
-      expect(result.current.openIds).toEqual([]);
     });
 
     it("counts the questions of each filter", () => {
@@ -88,20 +87,6 @@ describe("useComparisonQuestions()", () => {
       expect(result.current.counts[DifferenceFilter.All]).toBe(
         result.current.listed.length,
       );
-    });
-  });
-
-  describe("when a row is pressed", () => {
-    it("opens it, and closes it when it is pressed again", () => {
-      const { result } = renderView();
-
-      act(() => result.current.toggleQuestion("housing"));
-
-      expect(result.current.openIds).toEqual(["housing"]);
-
-      act(() => result.current.toggleQuestion("housing"));
-
-      expect(result.current.openIds).toEqual([]);
     });
   });
 

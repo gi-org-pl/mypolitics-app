@@ -24,6 +24,33 @@ describe("getOtherPositions()", () => {
     });
   });
 
+  describe("given someone with a region", () => {
+    it("hands their region along with their point", () => {
+      const region = [
+        { x: 0.2, y: 0.1 },
+        { x: 0.1, y: 0.3 },
+        { x: -0.1, y: 0.1 },
+      ];
+
+      expect(
+        getOtherPositions([
+          {
+            orientation: friendA,
+            horizontal: values,
+            vertical: values,
+            region,
+          },
+        ]),
+      ).toEqual([
+        {
+          orientation: friendA,
+          position: getNolanPosition(values, values),
+          region,
+        },
+      ]);
+    });
+  });
+
   describe("given no group", () => {
     it("places nobody", () => {
       expect(getOtherPositions()).toBeUndefined();

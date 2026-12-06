@@ -32,7 +32,7 @@ export const QuizClosingBand = ({
           ref={textRef}
           className="font-(family-name:--font-family-poppins) text-[28px] leading-9 font-bold text-white md:text-[44px] md:leading-14"
         >
-          <Trans>Sprawdź, gdzie jesteś</Trans>
+          <Trans>Poznaj lepiej siebie i innych</Trans>
         </p>
         <QuizStartLink start={start} appearance="light" />
       </div>

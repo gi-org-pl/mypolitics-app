@@ -403,6 +403,69 @@ describe("<CompassMap />", () => {
     });
   });
 
+  describe("given a group whose people have regions", () => {
+    const toRegion = (x: number) => [
+      { x: x - 0.2, y: 0.2 },
+      { x: x + 0.2, y: 0.2 },
+      { x: x + 0.2, y: -0.2 },
+      { x: x - 0.2, y: -0.2 },
+    ];
+    const OTHERS = [
+      {
+        orientation: createOrientation("a", "a", {
+          type: "person",
+          color: "#00d492",
+        }),
+        position: { x: -0.5, y: 0 },
+        region: toRegion(-0.5),
+      },
+      {
+        orientation: createOrientation("b", "b", {
+          type: "person",
+          color: "#ff8904",
+        }),
+        position: { x: 0.5, y: 0 },
+      },
+    ];
+
+    it("draws each region in the person's colour in place of their halo", () => {
+      renderMap({ others: OTHERS });
+
+      const [region] = screen.getAllByTestId("nolan-chart-comparison-region");
+
+      expect(
+        screen.getAllByTestId("nolan-chart-comparison-region"),
+      ).toHaveLength(1);
+      expect(region).toHaveAttribute("fill", "#00d492");
+      expect(screen.getAllByTestId("nolan-chart-comparison")).toHaveLength(1);
+      expect(
+        screen.getAllByTestId("nolan-chart-comparison-marker"),
+      ).toHaveLength(2);
+    });
+
+    it("outlines the taker's region beside theirs, and draws theirs below it", () => {
+      renderMap({ others: OTHERS, region: toRegion(0) });
+
+      const takerRegion = screen.getByTestId("nolan-chart-region");
+
+      expect(takerRegion).toHaveAttribute("stroke-width", "1.5");
+      expect(
+        isBefore(
+          screen.getByTestId("nolan-chart-comparison-region"),
+          takerRegion,
+        ),
+      ).toBe(true);
+    });
+
+    it("draws the taker's region alone without an outline", () => {
+      renderMap({ region: toRegion(0) });
+
+      expect(screen.getByTestId("nolan-chart-region")).not.toHaveAttribute(
+        "stroke-width",
+      );
+    });
+  });
+
   describe("given no other side", () => {
     it("renders no second marker", () => {
       renderMap();

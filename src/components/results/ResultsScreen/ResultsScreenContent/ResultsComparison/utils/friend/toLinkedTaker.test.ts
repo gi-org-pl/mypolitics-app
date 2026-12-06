@@ -12,7 +12,10 @@ import {
 } from "../../ResultsComparison.fixtures";
 import { toLinkedTaker } from "./toLinkedTaker";
 
-const linked = createLinkedComparison([TAKER_ID, FRIEND_ID]);
+const linked = createLinkedComparison([
+  { resultId: TAKER_ID },
+  { resultId: FRIEND_ID },
+]);
 
 describe("toLinkedTaker()", () => {
   describe("given a comparison that keeps the result of the page", () => {
@@ -46,7 +49,7 @@ describe("toLinkedTaker()", () => {
     it("returns nothing", () => {
       expect(
         toLinkedTaker(
-          createLinkedComparison([FRIEND_ID]),
+          createLinkedComparison([{ resultId: FRIEND_ID }]),
           TAKER_ID,
           nameFriend,
         ),

@@ -95,7 +95,7 @@ const toPackedName = (name: string): string =>
 
 // A scale question: the agreeing answers score the first orientations, the
 // disagreeing ones the second.
-const toQuestion = (
+export const toQuestion = (
   id: string,
   categoryId: string,
   text: string,

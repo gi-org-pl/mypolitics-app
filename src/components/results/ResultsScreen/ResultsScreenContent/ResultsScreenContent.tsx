@@ -33,12 +33,12 @@ export const ResultsScreenContent = ({
   survey,
   result,
   resolved,
-  linkIds,
+  linkPeople,
   onLinkUsed,
 }: ResultsScreenContentProps) => {
   const hasTabs = resolved.header !== undefined;
   const [activeTab, setActiveTab] = useState<ResultsTab>(
-    hasTabs && linkIds ? "comparison" : "results",
+    hasTabs && linkPeople ? "comparison" : "results",
   );
 
   const { comparison, request } = useOrientationComparisonRequest(
@@ -73,7 +73,7 @@ export const ResultsScreenContent = ({
             survey={survey}
             result={result}
             resolved={resolved}
-            linkIds={linkIds}
+            linkPeople={linkPeople}
             onLinkUsed={onLinkUsed}
             request={request}
           />

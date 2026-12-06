@@ -26,7 +26,7 @@ import { renameFriend } from "../friend/renameFriend";
 import { toDrawnOthers } from "../friend/toDrawnOthers";
 import { getComparisonSetup } from "../link/getComparisonSetup";
 import { toComparisonAddress } from "../link/toComparisonAddress";
-import { toComparisonIds } from "../link/toComparisonIds";
+import { toComparisonPeople } from "../link/toComparisonPeople";
 import { toJoinPaths } from "../link/toJoinPaths";
 import { closePair } from "../pair/closePair";
 import { openPair } from "../pair/openPair";
@@ -53,8 +53,8 @@ import { useComparisonReads } from "./useComparisonReads";
 // for once per identifier entered, and a read that is left - the tab is
 // closed, the screen goes - is cancelled.
 //
-// A comparison is passed on as a link of result identifiers - never names.
-// Opened on a result of this browser, the people of the link join the
+// A comparison is passed on as a link of result identifiers and the names
+// the people go by. Opened on a result of this browser, the people of the link join the
 // comparison kept for it, and the link has done its job. Opened by anyone
 // else, it is a comparison of its own, kept under the link: the result of the
 // page is one of its people, and the viewer is offered to join.
@@ -62,12 +62,12 @@ export const useResultsComparison = ({
   survey,
   result,
   resolved,
-  linkIds,
+  linkPeople,
   onLinkUsed,
 }: ResultsComparisonProps): ResultsComparisonControls => {
   const { t } = useLingui();
   const [setup] = useState(() =>
-    getComparisonSetup(getComparisonStorage(), result.id, linkIds),
+    getComparisonSetup(getComparisonStorage(), result.id, linkPeople),
   );
   const [state, setState] = useState<ComparisonState>(() =>
     getInitialComparisonState(setup.stored),
@@ -111,15 +111,15 @@ export const useResultsComparison = ({
     if (setup.isLinkMerged && !isRestoring) onLinkUsed?.();
   }, [setup.isLinkMerged, isRestoring, onLinkUsed]);
 
-  const ids = toComparisonIds(state, result.id);
+  const linkedPeople = toComparisonPeople(state, result.id);
   const link =
     typeof window === "undefined"
       ? undefined
-      : toComparisonAddress(window.location.origin, ids);
+      : toComparisonAddress(window.location.origin, linkedPeople);
   const join =
     state.status === ComparisonStatus.Comparing && state.taker
       ? toJoinPaths(
-          ids,
+          linkedPeople,
           findOwnResult(getComparisonStorage(), survey.id),
           getQuizSlug(survey.projectId),
         )
