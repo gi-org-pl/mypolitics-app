@@ -29,8 +29,14 @@ msgctxt "checkpoint-new-trait"
 msgid "Nowość w kolekcji"
 msgstr "New in the collection"
 
+msgid "Nie ma takiego szkicu"
+msgstr "There is no such draft"
+
 msgid "To jest błąd 404 <0>na miarę naszych możliwości</0>!"
 msgstr "This is a 404 error <0>made to the best of our abilities</0>!"
+
+msgid "Moje quizy"
+msgstr "My quizzes"
 
 #~ msgid "Usunie się też z:"
 #~ msgstr "It is also removed from:"
@@ -197,6 +203,9 @@ msgctxt "checkpoint-axis-puzzle-hit"
 msgid "Trafione!"
 msgstr "Spot on!"
 
+msgid "Tego szkicu nie da się otworzyć"
+msgstr "This draft cannot be opened"
+
 msgid "wyraźnie"
 msgstr "clearly"
 
@@ -231,6 +240,9 @@ msgstr "This draft is saved in this browser only. To move it or keep it, <0>expo
 
 msgid "Widok porównania"
 msgstr "Comparison view"
+
+msgid "Wczytywanie szkicu…"
+msgstr "Loading the draft…"
 
 msgctxt "checkpoint-stats-against"
 msgid "Tezę „{thesis}” odrzuca tylko {percent}% osób. Ty też."
@@ -746,6 +758,9 @@ msgstr "Style"
 
 msgid "Wróć do grup"
 msgstr "Back to groups"
+
+msgid "Szkice są zapisane w przeglądarce, w której powstały. Ten mógł zostać usunięty albo powstać w innej przeglądarce."
+msgstr "Drafts are kept in the browser they were made in. This one may have been deleted or made in another browser."
 
 #. The provider's name after a preposition
 msgid "Google"
@@ -2066,6 +2081,9 @@ msgstr "Value"
 
 msgid "Czekamy na {inflectedName}…"
 msgstr "Waiting for {inflectedName}…"
+
+msgid "Zapisała go nowsza wersja aplikacji albo zapis jest uszkodzony."
+msgstr "A newer version of the app saved it, or the saved copy is damaged."
 
 msgid "Link"
 msgstr "Link"

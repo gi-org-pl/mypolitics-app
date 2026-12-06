@@ -23,6 +23,7 @@ import { Header } from "./components/shared/Header/Header";
 import { DEFAULT_LANGUAGE } from "./constants/common";
 import { SITE_NAME } from "./constants/document";
 import { FONT_PRELOAD_LINKS } from "./constants/fonts";
+import { PAGE_FRAME_CLASS_NAME } from "./constants/layout";
 import { getSiteMeta } from "./utils/document/getSiteMeta";
 
 import "./index.css";
@@ -96,7 +97,7 @@ export default function App() {
         <AuthSessionProvider>
           <AuthDialogProvider>
             <GlossaryProvider>
-              <div className="flex min-h-dvh flex-col">
+              <div className={PAGE_FRAME_CLASS_NAME}>
                 <Header routeId={routeId} />
                 <main className="flex-1 has-[>[data-fills-main]]:flex has-[>[data-fills-main]]:flex-col">
                   <Outlet />
