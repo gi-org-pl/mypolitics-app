@@ -1,0 +1,66 @@
+import { useLingui } from "@lingui/react/macro";
+import { type MetaArgs, useParams } from "react-router";
+
+import { AdminOwnerDialog } from "@/components/admin/AdminOwnerDialog/AdminOwnerDialog";
+import { AdminQuizMoveDialog } from "@/components/admin/AdminQuizMoveDialog/AdminQuizMoveDialog";
+import { AdminQuizReview } from "@/components/admin/AdminQuizReview/AdminQuizReview";
+import { ADMIN_HEAD } from "@/constants/page-heads";
+import { PATHS } from "@/constants/paths";
+import { useAdminQuiz } from "@/utils/admin/quizzes/useAdminQuiz";
+import { useAdminQuizActions } from "@/utils/admin/quizzes/useAdminQuizActions";
+import { getPageMeta } from "@/utils/document/getPageMeta";
+
+export const meta = ({ matches, params }: MetaArgs) =>
+  getPageMeta(
+    {
+      head: ADMIN_HEAD,
+      path: PATHS.adminQuiz(params.surveyId ?? ""),
+      noIndex: true,
+    },
+    matches,
+  );
+
+// The review of one quiz at /admin/quizzes/:surveyId: the quiz in the
+// language of the page, its moves and their dialogs. A move done changes the
+// status in place; one refused because the quiz changed meanwhile reads the
+// quiz again.
+export default function AdminQuizRoute() {
+  const { surveyId = "" } = useParams();
+  const { i18n } = useLingui();
+  const quiz = useAdminQuiz(surveyId, i18n.locale);
+  const actions = useAdminQuizActions({
+    surveyId,
+    onChanged: quiz.applyChange,
+    onConflict: quiz.reload,
+  });
+  const { dialog } = actions;
+
+  return (
+    <>
+      <AdminQuizReview
+        state={quiz.state}
+        notice={actions.notice}
+        onRetry={quiz.reload}
+        onOpen={actions.open}
+      />
+      {dialog && dialog !== "owner" && (
+        <AdminQuizMoveDialog
+          key={dialog}
+          move={dialog}
+          isSending={actions.isSending}
+          failure={actions.failure}
+          onConfirm={(reason) => actions.move(dialog, reason)}
+          onCancel={actions.close}
+        />
+      )}
+      {dialog === "owner" && (
+        <AdminOwnerDialog
+          isSending={actions.isSending}
+          failure={actions.failure}
+          onConfirm={actions.assignOwner}
+          onCancel={actions.close}
+        />
+      )}
+    </>
+  );
+}

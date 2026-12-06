@@ -3,9 +3,9 @@ import { type MetaArgs, useSearchParams } from "react-router";
 import { AdminQuizList } from "@/components/admin/AdminQuizList/AdminQuizList";
 import { ADMIN_HEAD } from "@/constants/page-heads";
 import { PATHS } from "@/constants/paths";
-import { toAdminQuizFilter } from "@/utils/admin/toAdminQuizFilter";
-import { toAdminQuizParams } from "@/utils/admin/toAdminQuizParams";
-import { useAdminSurveys } from "@/utils/admin/useAdminSurveys";
+import { toAdminQuizFilter } from "@/utils/admin/quizzes/toAdminQuizFilter";
+import { toAdminQuizParams } from "@/utils/admin/quizzes/toAdminQuizParams";
+import { useAdminSurveys } from "@/utils/admin/quizzes/useAdminSurveys";
 import { getPageMeta } from "@/utils/document/getPageMeta";
 
 export const meta = ({ matches }: MetaArgs) =>

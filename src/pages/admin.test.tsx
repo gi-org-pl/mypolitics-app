@@ -4,12 +4,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { ACCOUNT } from "@/services/auth/utils/account/readAccount.fixtures";
 import type { AdminAccess } from "@/types/admin";
-import { useAdminAccess } from "@/utils/admin/useAdminAccess";
+import { useAdminAccess } from "@/utils/admin/access/useAdminAccess";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import AdminLayout, { meta } from "./admin";
 
-vi.mock("@/utils/admin/useAdminAccess");
+vi.mock("@/utils/admin/access/useAdminAccess");
 
 const answer = (access: AdminAccess) =>
   vi.mocked(useAdminAccess).mockReturnValue({ access, retry: vi.fn() });

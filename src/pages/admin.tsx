@@ -6,9 +6,9 @@ import { AdminAccessGate } from "@/components/admin/AdminAccessGate/AdminAccessG
 import { AdminShell } from "@/components/admin/AdminShell/AdminShell";
 import { ADMIN_HEAD } from "@/constants/page-heads";
 import { PATHS } from "@/constants/paths";
-import { toAdminGoogleSignInUrl } from "@/utils/admin/toAdminGoogleSignInUrl";
+import { toAdminGoogleSignInUrl } from "@/utils/admin/access/toAdminGoogleSignInUrl";
 import { toAdminTab } from "@/utils/admin/toAdminTab";
-import { useAdminAccess } from "@/utils/admin/useAdminAccess";
+import { useAdminAccess } from "@/utils/admin/access/useAdminAccess";
 import { getPageMeta } from "@/utils/document/getPageMeta";
 
 // The panel is for its admins only: never indexed.

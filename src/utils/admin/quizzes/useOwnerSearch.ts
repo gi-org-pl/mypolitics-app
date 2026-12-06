@@ -8,7 +8,7 @@ import { getAdminHttpClient } from "@/services/admin/client/getAdminHttpClient";
 import { listAdminAccounts } from "@/services/admin/client/listAdminAccounts";
 import type { AdminAccountsOutcome, OwnerSearchState } from "@/types/admin";
 
-type AccountSearch = (
+export type AccountSearch = (
   search: string,
   signal: AbortSignal,
 ) => Promise<AdminAccountsOutcome>;
