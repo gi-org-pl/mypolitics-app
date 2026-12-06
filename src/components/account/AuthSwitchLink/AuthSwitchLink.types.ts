@@ -1,5 +1,5 @@
 interface AuthSwitchBase {
-  question: string;
+  question?: string; // without one, the pill stands alone
   label: string;
 }
 
