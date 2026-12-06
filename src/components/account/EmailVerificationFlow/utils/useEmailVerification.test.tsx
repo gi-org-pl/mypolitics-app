@@ -123,4 +123,20 @@ describe("useEmailVerification", () => {
       });
     });
   });
+
+  describe("given the client's code cannot be downloaded", () => {
+    it("keeps the password step with a failed request", async () => {
+      const { result } = renderVerification("t-1", {
+        verifyEmail: vi.fn().mockRejectedValue(new Error("offline")),
+      });
+
+      await act(() => result.current.confirm("a-long-password"));
+
+      expect(result.current.state).toEqual({
+        step: "password",
+        isSubmitting: false,
+        failure: { kind: "failed" },
+      });
+    });
+  });
 });

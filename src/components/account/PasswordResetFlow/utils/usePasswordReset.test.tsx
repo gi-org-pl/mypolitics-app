@@ -119,4 +119,20 @@ describe("usePasswordReset", () => {
       });
     });
   });
+
+  describe("given the client's code cannot be downloaded", () => {
+    it("keeps the password step with a failed request", async () => {
+      const { result } = renderReset("t-1", {
+        confirmPasswordReset: vi.fn().mockRejectedValue(new Error("offline")),
+      });
+
+      await act(() => result.current.setPassword("a-long-password"));
+
+      expect(result.current.state).toEqual({
+        step: "password",
+        isSubmitting: false,
+        failure: { kind: "failed" },
+      });
+    });
+  });
 });

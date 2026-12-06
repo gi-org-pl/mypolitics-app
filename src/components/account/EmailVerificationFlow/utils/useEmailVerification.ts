@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { settleRequest } from "@/utils/account/settleRequest";
 import { useAuthSession } from "@/utils/auth/useAuthSession";
 import type { EmailVerificationState } from "../EmailVerificationFlow.types";
 
@@ -20,7 +21,9 @@ export const useEmailVerification = (token: string | undefined) => {
     if (!token || state.step !== "password" || state.isSubmitting) return;
     setState({ step: "password", isSubmitting: true });
 
-    const outcome = await client.verifyEmail({ token, password });
+    const outcome = await settleRequest(() =>
+      client.verifyEmail({ token, password }),
+    );
 
     if (outcome.kind === "done") {
       setState({ step: "done" });
@@ -35,7 +38,7 @@ export const useEmailVerification = (token: string | undefined) => {
     if (state.step !== "expired" || state.isSubmitting) return;
     setState({ step: "expired", isSubmitting: true });
 
-    const outcome = await client.resendVerification(email);
+    const outcome = await settleRequest(() => client.resendVerification(email));
 
     setState(
       outcome.kind === "accepted"
@@ -48,7 +51,9 @@ export const useEmailVerification = (token: string | undefined) => {
     if (state.step !== "sent" || state.isResending) return;
     setState({ ...state, isResending: true });
 
-    const outcome = await client.resendVerification(state.email);
+    const outcome = await settleRequest(() =>
+      client.resendVerification(state.email),
+    );
 
     setState({
       step: "sent",

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { settleRequest } from "@/utils/account/settleRequest";
 import { useAuthSession } from "@/utils/auth/useAuthSession";
 import type { PasswordResetState } from "../PasswordResetFlow.types";
 
@@ -21,7 +22,9 @@ export const usePasswordReset = (token: string | undefined) => {
     const { isExpired } = state;
     setState({ step: "request", isExpired, isSubmitting: true });
 
-    const outcome = await client.requestPasswordReset(email);
+    const outcome = await settleRequest(() =>
+      client.requestPasswordReset(email),
+    );
 
     setState(
       outcome.kind === "accepted"
@@ -34,7 +37,9 @@ export const usePasswordReset = (token: string | undefined) => {
     if (state.step !== "sent" || state.isResending) return;
     setState({ ...state, isResending: true });
 
-    const outcome = await client.requestPasswordReset(state.email);
+    const outcome = await settleRequest(() =>
+      client.requestPasswordReset(state.email),
+    );
 
     setState({
       step: "sent",
@@ -50,7 +55,9 @@ export const usePasswordReset = (token: string | undefined) => {
     if (!token || state.step !== "password" || state.isSubmitting) return;
     setState({ step: "password", isSubmitting: true });
 
-    const outcome = await client.confirmPasswordReset({ token, password });
+    const outcome = await settleRequest(() =>
+      client.confirmPasswordReset({ token, password }),
+    );
 
     if (outcome.kind === "done") {
       setState({ step: "done" });
