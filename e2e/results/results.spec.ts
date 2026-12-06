@@ -1017,7 +1017,7 @@ test.describe("Feature: Results", () => {
       await page
         .getByRole("tab", { name: "Tryb porównania", exact: true })
         .click();
-      await getModeTab(page, "Z orientacją").click();
+      await getModeTab(page, "Z tożsamością").click();
       // It answers one question of two, and the picker says so.
       await expect(
         getButton(page, PARTIAL_IDENTITY_NAME).getByText(
