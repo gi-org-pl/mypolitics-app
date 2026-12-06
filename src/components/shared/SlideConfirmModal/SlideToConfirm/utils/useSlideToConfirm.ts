@@ -4,15 +4,21 @@ import {
   SLIDE_CONFIRM_SHARE,
   SLIDE_INSET,
   SLIDE_KEY_STEP_SHARE,
-} from "../SlideToDelete.constants";
+} from "../SlideToConfirm.constants";
 
-// The knob of slide-to-delete: dragged with a pointer (mouse, pen or
+// The knob of slide-to-confirm: dragged with a pointer (mouse, pen or
 // finger) along the track, or moved with the arrow keys. Reaching the end -
-// or letting go past most of the way - deletes; letting go earlier slides it
-// back. Enter, Space and End delete at once, Home goes back to the start.
+// or letting go past most of the way - confirms; letting go earlier slides it
+// back. Enter, Space and End confirm at once, Home goes back to the start.
 // The way the knob can travel is measured at every move, so the track may
-// change its width with the screen.
-export const useSlideToDelete = (onDelete: () => void) => {
+// change its width with the screen. Disabled, it takes no pointer and no
+// key; when it is enabled again after a confirmation (the request behind it
+// failed and the dialog stays open), the knob goes back to the start so the
+// step can be tried again.
+export const useSlideToConfirm = (
+  onConfirm: () => void,
+  isDisabled = false,
+) => {
   const trackRef = useRef<HTMLDivElement | null>(null);
   const knobRef = useRef<HTMLDivElement | null>(null);
   const startRef = useRef<{ x: number; offset: number } | null>(null);
@@ -20,11 +26,23 @@ export const useSlideToDelete = (onDelete: () => void) => {
   const [offset, setOffsetState] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
   const [isDone, setIsDone] = useState(false);
+  const [wasDisabled, setWasDisabled] = useState(isDisabled);
 
   const setOffset = (next: number) => {
     offsetRef.current = next;
     setOffsetState(next);
   };
+
+  if (wasDisabled !== isDisabled) {
+    setWasDisabled(isDisabled);
+
+    if (!isDisabled && isDone) {
+      setIsDone(false);
+      setOffset(0);
+    }
+  }
+
+  const isLocked = isDone || isDisabled;
 
   const measure = () => {
     const track = trackRef.current?.getBoundingClientRect().width ?? 0;
@@ -36,7 +54,7 @@ export const useSlideToDelete = (onDelete: () => void) => {
   const finish = (max: number) => {
     setOffset(max);
     setIsDone(true);
-    onDelete();
+    onConfirm();
   };
 
   const moveTo = (next: number) => {
@@ -54,7 +72,7 @@ export const useSlideToDelete = (onDelete: () => void) => {
     isDragging,
     share: offset / (measure() || 1),
     onPointerDown: (event: PointerEvent<HTMLElement>) => {
-      if (isDone) return;
+      if (isLocked) return;
 
       event.currentTarget.setPointerCapture?.(event.pointerId);
       startRef.current = { x: event.clientX, offset: offsetRef.current };
@@ -85,7 +103,7 @@ export const useSlideToDelete = (onDelete: () => void) => {
       } else setOffset(0);
     },
     onKeyDown: (event: KeyboardEvent<HTMLElement>) => {
-      if (isDone) return;
+      if (isLocked) return;
 
       const step = measure() * SLIDE_KEY_STEP_SHARE;
       const moves: Record<string, () => void> = {

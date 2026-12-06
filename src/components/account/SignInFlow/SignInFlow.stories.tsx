@@ -17,6 +17,7 @@ const meta = {
     heading: "Zaloguj się lub załóż konto",
     description:
       "Pierwsze logowanie zakłada konto, w którym tworzysz quizy. Quizy rozwiążesz bez logowania.",
+    returnTo: "/",
     onBusyChange: fn(),
   },
   // Google is a page of the API, so a story shows the card and, after a
@@ -32,6 +33,11 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+
+// The API sent the person back from Google: the sign-in was stopped there.
+export const GoogleCancelled: Story = {
+  args: { error: { kind: "cancelled", provider: "google" } },
+};
 
 export const Phone: Story = {
   globals: { viewport: { value: "mobile1" } },

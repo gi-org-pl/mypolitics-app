@@ -6,6 +6,18 @@ import type { AUTH_INTENTS } from "@/constants/auth";
 // the sign-in buttons is the order of AUTH_PROVIDERS.
 export type IdentityProvider = "google";
 
+// Why the last sign-in did not work, as the sign-in card says it. A Google
+// sign-in that failed comes back to the sign-in page with a code of the API
+// (readSignInError).
+export type SignInError =
+  | { kind: "cancelled"; provider: IdentityProvider } // the person stopped it at the provider
+  | { kind: "provider-failed"; provider: IdentityProvider }
+  | { kind: "address-unverified"; provider: IdentityProvider } // the provider vouches for no address
+  | { kind: "account-mismatch"; provider: IdentityProvider } // the address belongs to another identity of the provider
+  | { kind: "suspended" }
+  | { kind: "mfa-enabled"; provider: IdentityProvider } // the account needs a code, which the provider cannot give
+  | { kind: "failed" };
+
 export type AuthSession =
   | { status: "unknown" } // the client has not answered yet
   | { status: "signed-out" }

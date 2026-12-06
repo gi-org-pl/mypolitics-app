@@ -65,7 +65,7 @@ const friend: Orientation = {
   type: "person",
   name: "Ania",
   imageUrl: createAvatarUrl("#004554"),
-  color: "#004554",
+  color: "oklch(76.5% 0.177 163.223)", // the first tint of a comparison
 };
 
 const meta = {

@@ -93,7 +93,7 @@ test.describe("Feature: The author's quizzes", () => {
       ).toBeVisible();
       await expect(
         page.getByRole("main").getByRole("link", { name: "Zaloguj się" }),
-      ).toHaveAttribute("href", "/login?next=%2Feditor");
+      ).toHaveAttribute("href", "/sign-in?next=%2Feditor");
     });
 
     await test.step("When the author opens one of them", async () => {

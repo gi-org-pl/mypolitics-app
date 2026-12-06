@@ -118,7 +118,7 @@ test.describe("Feature: Pages served as HTML to crawlers", () => {
   test("Scenario: A crawler reads the sign-in page without running scripts", async ({
     request,
   }) => {
-    const response = await request.get("/login");
+    const response = await request.get("/sign-in");
     const html = await response.text();
 
     expect(response.status()).toBe(200);
@@ -275,7 +275,7 @@ test.describe("Feature: Pages served as HTML to crawlers", () => {
     // everything but sign-in, results included.
     expect(robots.startsWith("User-agent: *\nAllow: /\n\n")).toBe(true);
     expect(robots).toContain(
-      "User-agent: Applebot-Extended\nDisallow: /login\nAllow: /\n",
+      "User-agent: Applebot-Extended\nDisallow: /sign-in\nDisallow: /login\nAllow: /\n",
     );
     expect(robots).not.toContain("/results");
   });
