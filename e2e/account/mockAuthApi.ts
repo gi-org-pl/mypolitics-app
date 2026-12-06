@@ -2,8 +2,9 @@ import type { Page, Request, Route } from "@playwright/test";
 
 // The account endpoints of the API, answered in the browser. The session is
 // a flag of this mock, as the API's cookie would be: Google signs the person
-// in and sends them back to the site's home, as the API does, and signing out
-// ends it. Fictional account.
+// in and sends them back to the site's home, as the API does, MOCK_PASSWORD
+// with the account's address signs in on the spot, and signing out ends it.
+// Fictional account.
 export const MOCK_ACCOUNT = {
   id: "0b6f3c4e-2d1a-4c55-9a3e-6f1d2b7c8e90",
   email: "ala.nowak@example.com",
@@ -19,6 +20,8 @@ export const MOCK_ACCOUNT = {
   createdAt: "2026-10-01",
   roles: ["CREATOR"],
 };
+
+export const MOCK_PASSWORD = "dobre-haslo-123";
 
 export interface AuthApiMock {
   isSignedIn: () => boolean;
@@ -61,6 +64,22 @@ export const mockAuthApi = async (
     const method = route.request().method();
 
     if (method === "OPTIONS") return answer(route, 204);
+    if (method === "POST") {
+      const { email, password } = route.request().postDataJSON() as {
+        email?: string;
+        password?: string;
+      };
+      if (email !== MOCK_ACCOUNT.email || password !== MOCK_PASSWORD) {
+        return answer(route, 401, {
+          statusCode: 401,
+          error: "Unauthorized",
+          message: "Invalid e-mail or password.",
+        });
+      }
+      session = true;
+
+      return answer(route, 204);
+    }
     if (method !== "DELETE") return answer(route, 404);
 
     session = false;

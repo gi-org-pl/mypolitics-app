@@ -1,29 +1,37 @@
 import { useLingui } from "@lingui/react/macro";
-
+import { AuthCard } from "@/components/account/AuthCard/AuthCard";
+import { AuthDivider } from "@/components/account/AuthDivider/AuthDivider";
+import { AuthLegalLinks } from "@/components/account/AuthLegalLinks/AuthLegalLinks";
+import { AuthNotice } from "@/components/account/AuthNotice/AuthNotice";
+import { AuthSwitchLink } from "@/components/account/AuthSwitchLink/AuthSwitchLink";
+import { PasswordSignInForm } from "@/components/account/PasswordSignInForm/PasswordSignInForm";
 import { AUTH_PROVIDERS } from "@/constants/auth";
-import { TEXT_LINK_CLASS_NAME } from "@/constants/link";
-
-import { AuthCard } from "../AuthCard/AuthCard";
 import type { SignInPanelProps } from "./SignInPanel.types";
 import { SignInPanelError } from "./SignInPanelError/SignInPanelError";
 import { SignInProviderButton } from "./SignInProviderButton/SignInProviderButton";
 
-// The sign-in card: one button per provider, the terms and the privacy
-// policy, and the states of a sign-in - waiting for a provider, or an error.
-// It only draws: what it shows comes in through `view`, and a press goes out
-// through a callback.
+// The sign-in card: Google, "lub", the e-mail address and the password, the
+// way to the registration, the terms and the privacy policy - and the states
+// of a sign-in: waiting for Google, sending the password, an error, a new
+// confirmation link sent. It only draws: what it shows comes in through
+// `view`, and a press goes out through a callback.
 export const SignInPanel = ({
   heading,
   description,
   view,
   termsHref,
   privacyHref,
+  signUpHref,
+  passwordResetHref,
   headingLevel,
   cardLayout,
   headingId,
   descriptionId,
   onClose,
   onProviderSelect,
+  onPasswordSubmit,
+  onResend,
+  onLeave,
 }: SignInPanelProps) => {
   const { t, i18n } = useLingui();
   const cardProps = {
@@ -33,12 +41,24 @@ export const SignInPanel = ({
     onClose,
     layout: cardLayout,
   };
-
-  const { waitingFor, error } = view;
+  const { waitingFor, isSigningIn = false, error, sentTo } = view;
 
   return (
     <AuthCard {...cardProps} heading={heading} description={description}>
-      {error && <SignInPanelError error={error} />}
+      {error && (
+        <SignInPanelError
+          error={error}
+          isResending={view.isResending}
+          onResend={onResend}
+        />
+      )}
+      {sentTo && (
+        <AuthNotice
+          tone="done"
+          title={t`Wysłaliśmy nowy link`}
+          text={t`Sprawdź skrzynkę ${sentTo}, również w spamie. Link będzie aktywny 24 godziny.`}
+        />
+      )}
       <div className="flex flex-col gap-3">
         {AUTH_PROVIDERS.map((provider) => {
           const isWaiting = waitingFor === provider.id;
@@ -54,31 +74,29 @@ export const SignInPanel = ({
                   : i18n._(provider.continueLabel)
               }
               isWaiting={isWaiting}
-              isDisabled={waitingFor !== undefined && !isWaiting}
+              isDisabled={
+                isSigningIn || (waitingFor !== undefined && !isWaiting)
+              }
               onSelect={() => onProviderSelect(provider.id)}
             />
           );
         })}
       </div>
-      <div className="flex flex-wrap items-center justify-center gap-3 text-sm leading-4">
-        <a
-          href={termsHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={TEXT_LINK_CLASS_NAME}
-        >
-          {t`Regulamin`}
-        </a>
-        <span aria-hidden className="h-3 w-px bg-gi-primary/25" />
-        <a
-          href={privacyHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={TEXT_LINK_CLASS_NAME}
-        >
-          {t`Polityka prywatności`}
-        </a>
-      </div>
+      <AuthDivider />
+      <PasswordSignInForm
+        isSubmitting={isSigningIn}
+        isDisabled={waitingFor !== undefined}
+        passwordResetHref={passwordResetHref}
+        onSubmit={onPasswordSubmit}
+        onLeave={onLeave}
+      />
+      <AuthSwitchLink
+        question={t`Nie masz konta?`}
+        label={t`Załóż konto`}
+        to={signUpHref}
+        onFollow={onLeave}
+      />
+      <AuthLegalLinks termsHref={termsHref} privacyHref={privacyHref} />
     </AuthCard>
   );
 };

@@ -62,8 +62,8 @@ export default function SignInPage() {
   return (
     <div className="mx-auto box-content max-w-120 px-4 pt-4 pb-8 md:pt-8 md:pb-24">
       <SignInFlow
-        heading={t`Zaloguj się lub załóż konto`}
-        description={t`Pierwsze logowanie zakłada konto, w którym tworzysz quizy. Quizy rozwiążesz bez logowania.`}
+        heading={t`Zaloguj się`}
+        description={t`Stwórz własny quiz na myPolitics!`}
         returnTo={next}
         error={error}
         isSetupAsked={isSetupAsked}

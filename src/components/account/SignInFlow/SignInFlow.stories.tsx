@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { MemoryRouter } from "react-router";
 import { fn } from "storybook/test";
 import { INITIAL_VIEWPORTS } from "storybook/viewport";
 
@@ -14,18 +15,19 @@ const meta = {
     viewport: { options: INITIAL_VIEWPORTS },
   },
   args: {
-    heading: "Zaloguj się lub załóż konto",
-    description:
-      "Pierwsze logowanie zakłada konto, w którym tworzysz quizy. Quizy rozwiążesz bez logowania.",
+    heading: "Zaloguj się",
+    description: "Stwórz własny quiz na myPolitics!",
     returnTo: "/",
     onBusyChange: fn(),
   },
   // Google is a page of the API, so a story shows the card and, after a
   // press, its waiting state.
   render: (args) => (
-    <AuthSessionProvider client={createOfflineAuthClient()}>
-      <SignInFlow {...args} />
-    </AuthSessionProvider>
+    <MemoryRouter>
+      <AuthSessionProvider client={createOfflineAuthClient()}>
+        <SignInFlow {...args} />
+      </AuthSessionProvider>
+    </MemoryRouter>
   ),
 } satisfies Meta<typeof SignInFlow>;
 

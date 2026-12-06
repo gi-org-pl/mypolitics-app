@@ -16,7 +16,7 @@ import SignInPage, { meta } from "./sign-in";
 
 vi.mock("@/utils/url/goToUrl", () => ({ goToUrl: vi.fn() }));
 
-const HEADING = "Zaloguj się lub załóż konto";
+const HEADING = "Zaloguj się";
 
 // The page at /sign-in next to a stand-in for the page it sends people to.
 const renderPage = (client: AccountClient, entry = "/sign-in") => {
@@ -64,9 +64,7 @@ describe("SignInPage", () => {
         await screen.findByRole("heading", { level: 1, name: HEADING }),
       ).toBeInTheDocument();
       expect(
-        screen.getByText(
-          "Pierwsze logowanie zakłada konto, w którym tworzysz quizy. Quizy rozwiążesz bez logowania.",
-        ),
+        screen.getByText("Stwórz własny quiz na myPolitics!"),
       ).toBeInTheDocument();
     });
 
