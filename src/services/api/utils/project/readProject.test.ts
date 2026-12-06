@@ -76,6 +76,38 @@ describe("readProject()", () => {
       ).toBe(PROJECT_ID);
     });
 
+    it("carries the number of times it was solved", () => {
+      expect(
+        read({
+          id: PROJECT_ID,
+          latestSurveyId: SURVEY_ID,
+          totalSolvedSurveys: 397_728,
+        }).totalSolvedSurveys,
+      ).toBe(397_728);
+      expect(
+        read({
+          id: PROJECT_ID,
+          latestSurveyId: SURVEY_ID,
+          totalSolvedSurveys: 0,
+        }).totalSolvedSurveys,
+      ).toBe(0);
+    });
+
+    it.each([
+      [-1],
+      [1.5],
+      ["397728"],
+      [null],
+    ])("leaves out a number of solutions of %j, and reads the rest", (count) => {
+      const project = read({
+        id: PROJECT_ID,
+        latestSurveyId: SURVEY_ID,
+        totalSolvedSurveys: count,
+      });
+
+      expect(project).toEqual({ id: PROJECT_ID, latestSurveyId: SURVEY_ID });
+    });
+
     it("carries nothing else of the reply", () => {
       expect(
         Object.keys(
@@ -90,7 +122,7 @@ describe("readProject()", () => {
             supportedLanguages: ["pl"],
           }),
         ).sort(),
-      ).toEqual(["id", "latestSurveyId"]);
+      ).toEqual(["id", "latestSurveyId", "totalSolvedSurveys"]);
     });
   });
 

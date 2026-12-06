@@ -1,6 +1,12 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
+
+import { i18n } from "@lingui/core";
+import { msg } from "@lingui/core/macro";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { createRoutesStub } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { DEFAULT_LANGUAGE } from "./constants/common";
 import { FONT_PRELOAD_LINKS } from "./constants/fonts";
 import { PATHS } from "./constants/paths";
 import { VIEW_VISIT_STORAGE_KEY_PREFIX } from "./constants/storage";
@@ -279,5 +285,27 @@ describe("root HydrateFallback", () => {
 describe("links of the root route", () => {
   it("preloads the fonts of the first screen", () => {
     expect(links()).toEqual(FONT_PRELOAD_LINKS);
+  });
+});
+
+describe("the catalogue of the root route", () => {
+  it("activates the language of the app, with its own texts", () => {
+    expect(i18n.locale).toBe(DEFAULT_LANGUAGE);
+    expect(i18n._(msg`Rozpocznij quiz`)).toBe("Rozpocznij quiz");
+  });
+
+  // Every catalogue is as big as the messages of the whole app, so only the
+  // one of the app's language may go into the shell (#295, the JavaScript
+  // budget); another is loaded when it is chosen.
+  it("puts no other language's catalogue into the shell", () => {
+    const source = readFileSync(
+      path.join(process.cwd(), "src/root.tsx"),
+      "utf8",
+    );
+    const catalogues = [
+      ...source.matchAll(/^import .* from "\.\/locales\/(\w+)\/messages";$/gm),
+    ].map(([, locale]) => locale);
+
+    expect(catalogues).toEqual([DEFAULT_LANGUAGE]);
   });
 });

@@ -34,6 +34,13 @@ describe("toFriendSide()", () => {
       );
     });
 
+    it("draws the friend in the tint it is given", () => {
+      expect(
+        toFriendSide(moduleFriendResult, "Znajomy B", "#38bdf8").orientation
+          .color,
+      ).toBe("#38bdf8");
+    });
+
     it("draws the friend with the default avatar, in the colour of a friend", () => {
       expect(side.orientation.imageUrl).toBe(personAvatar);
       expect(side.orientation.color).toBe(FRIEND_COLOR);

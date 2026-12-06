@@ -9,6 +9,7 @@ import {
 import type { ResultAnswer } from "@/types/results";
 import type { Survey, SurveyQuestion } from "@/types/survey";
 import { getAgreementScore } from "@/utils/comparison/agreement/getAgreementScore";
+import { getComparisonCounts } from "@/utils/comparison/agreement/getComparisonCounts";
 import { getComparedQuestions } from "@/utils/comparison/answers/getComparedQuestions";
 import { resolveResult } from "@/utils/result-modules/resolveResult";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
@@ -170,7 +171,12 @@ export const exampleFriendSide: FriendSide = {
     name: "Znajomy",
     imageUrl: personAvatar,
   },
-  result: { scores: {}, answers: friendAnswers },
+  result: {
+    id: "5218cde2-beac-4234-a0a7-c72f46e979a8",
+    isCalculated: true,
+    scores: {},
+    answers: friendAnswers,
+  },
 };
 
 const exampleResult = createSurveyResult({
@@ -190,8 +196,10 @@ const toComparison = (
   status: ComparisonStatus.Comparing,
   other,
   score: getAgreementScore(survey, answers, other),
+  counts: getComparisonCounts(getComparedQuestions(survey, answers, other)),
   views: [ComparisonView.Questions],
   view: ComparisonView.Questions,
+  friends: other.mode === ComparisonMode.Friend ? [other] : [],
 });
 
 const toExampleView = (other: OtherSide): ComparisonViewProps => ({
