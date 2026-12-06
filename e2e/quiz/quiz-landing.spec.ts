@@ -377,13 +377,19 @@ test.describe("Feature: The landing page of a quiz", () => {
     await test.step("Then the examples are three big symbols in one row, all in view", async () => {
       await expect(examples.getByRole("button")).toHaveCount(3);
 
-      const tops = await examples
+      // The chosen symbol is a little bigger, so the row is measured by the
+      // symbols' middles.
+      const middles = await examples
         .getByRole("button")
         .evaluateAll((chips) =>
-          chips.map((chip) => chip.getBoundingClientRect().top),
+          chips.map((chip) => {
+            const { top, height } = chip.getBoundingClientRect();
+
+            return Math.round(top + height / 2);
+          }),
         );
 
-      expect(new Set(tops).size).toBe(1);
+      expect(new Set(middles).size).toBe(1);
       for (const chip of await examples.getByRole("button").all()) {
         await expect(chip).toBeInViewport({ ratio: 1 });
       }
