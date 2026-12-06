@@ -29,6 +29,9 @@ msgctxt "checkpoint-new-trait"
 msgid "Nowość w kolekcji"
 msgstr "New in the collection"
 
+msgid "Dodany"
+msgstr "Added"
+
 msgid "Kategorie"
 msgstr "Categories"
 
@@ -49,6 +52,9 @@ msgstr "Continue"
 
 msgid "Panel debugowania"
 msgstr "Debug panel"
+
+msgid "Pasek od 0 do 100% dla jednej orientacji"
+msgstr "A bar from 0 to 100% for one orientation"
 
 msgid "Rozpocznij"
 msgstr "Start"
@@ -340,6 +346,9 @@ msgstr "{value}% confidence"
 msgid "Pasek dzieli się między dwa bieguny osi: im bliżej Ci do jednego, tym większa jego część."
 msgstr "The bar splits between the two poles of the axis: the closer you are to one, the larger its part."
 
+msgid "Cechy zdobyte w odpowiedziach"
+msgstr "Traits earned in the answers"
+
 msgid "Podstawy"
 msgstr "Basics"
 
@@ -410,6 +419,9 @@ msgstr "City of 200,000 to 500,000 residents"
 
 msgid "Dodaj orientację: {targetName}"
 msgstr "Add an orientation: {targetName}"
+
+msgid "Orientacje od najlepiej dopasowanej"
+msgstr "Orientations from the best match down"
 
 msgid "To jest Twój identyfikator."
 msgstr "This is your own identifier."
@@ -577,6 +589,9 @@ msgstr "At this stage of the quiz the closest to you is {position}."
 msgid "Nowa"
 msgstr "New"
 
+msgid "Dodaj <0>moduł</0>"
+msgstr "Add a <0>module</0>"
+
 msgctxt "checkpoint-axis-closeness-double"
 msgid "Tego już jesteśmy pewni"
 msgstr "Of this we are sure"
@@ -673,6 +688,9 @@ msgstr "Answers as JSON"
 
 msgid "Waga"
 msgstr "Weight"
+
+msgid "Kilka osi jedna pod drugą"
+msgstr "Several axes, one under another"
 
 msgid "Mapa z dwóch osi: poziomej i pionowej. Na każdej osi procent jednej strony odejmuje się od procentu drugiej i to wyznacza położenie punktu. Im dalej od środka leży punkt, tym wyraźniej wynik skłania się ku stronom osi, a ćwiartka mówi, ku którym."
 msgstr "A map made of two axes: horizontal and vertical. On each axis, the percentage of one side is subtracted from that of the other, and this places the point. The farther the point is from the centre, the more clearly the result leans towards the sides of the axes; the quarter tells which ones."
@@ -1426,6 +1444,9 @@ msgstr "myPolitics"
 msgid "Ten sam stopień skali co odpowiedź wyżej"
 msgstr "The same scale step as an answer above"
 
+msgid "Dwie przeciwne strony i wynik między nimi"
+msgstr "Two opposite sides and the result between them"
+
 msgid "Sprawdź swoje poglądy w darmowych quizach politycznych myPolitics. Poznaj swoją ideologię, najbliższą partię i porównaj wynik ze znajomymi."
 msgstr "Check your views in the free political quizzes of myPolitics. Discover your ideology and your closest party, and compare the result with friends."
 
@@ -1641,6 +1662,9 @@ msgstr "Sign out"
 
 msgid "Miejsca"
 msgstr "Places"
+
+msgid "Najlepszy wynik jako postać z opisem"
+msgstr "The best result as a character with a description"
 
 msgid "Odpowiedzi prawie nie przesunęły pozycji."
 msgstr "The answers hardly moved the position."
@@ -2049,6 +2073,9 @@ msgstr "Elections 2023"
 msgid "Dbamy o Twoją prywatność, Twoje dane osobowe (w tym adres e-mail) nigdy nie będą powiązane z danymi o Twoich poglądach."
 msgstr "We care about your privacy: your personal data (including your e-mail address) will never be linked to data about your views."
 
+msgid "Najlepszy wynik z obrazkiem i opisem"
+msgstr "The best result with its picture and description"
+
 msgid "Zwykła oś"
 msgstr "Regular axis"
 
@@ -2293,6 +2320,9 @@ msgstr "Value"
 msgid "Czekamy na {inflectedName}…"
 msgstr "Waiting for {inflectedName}…"
 
+msgid "Zamknij dodawanie modułu"
+msgstr "Close adding a module"
+
 msgid "Zapisała go nowsza wersja aplikacji albo zapis jest uszkodzony."
 msgstr "A newer version of the app saved it, or the saved copy is damaged."
 
@@ -2366,6 +2396,9 @@ msgstr "Close"
 
 msgid "Nie znaleźliśmy takiego wyniku"
 msgstr "We could not find this result"
+
+msgid "Mapa z dwóch osi"
+msgstr "A map of two axes"
 
 msgid "Liczymy Twoje wyniki"
 msgstr "We are calculating your results"
