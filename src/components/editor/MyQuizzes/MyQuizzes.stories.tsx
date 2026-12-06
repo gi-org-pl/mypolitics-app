@@ -224,7 +224,9 @@ export const SendFailed: Story = {
       }),
     );
     await userEvent.click(
-      within(canvasElement).getByRole("menuitem", { name: "Wyślij ponownie" }),
+      within(canvasElement.ownerDocument.body).getByRole("menuitem", {
+        name: "Wyślij ponownie",
+      }),
     );
   },
 };
@@ -248,5 +250,20 @@ export const DuplicateFailedPhone: Story = {
         name: "Duplikuj",
       }),
     );
+  },
+};
+
+// A file that is not a quiz of the editor: said under the title.
+export const ImportNotAQuiz: Story = {
+  play: async ({ canvasElement }) => {
+    const picker =
+      canvasElement.querySelector<HTMLInputElement>("input[type=file]");
+
+    if (picker) {
+      await userEvent.upload(
+        picker,
+        new File(["notatki"], "notatki.json", { type: "application/json" }),
+      );
+    }
   },
 };
