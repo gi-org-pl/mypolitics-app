@@ -1,13 +1,13 @@
 import { useLingui } from "@lingui/react/macro";
 
 import chevronIcon from "@/assets/icons/chevron-down.svg";
+import { CategoryMenu } from "@/components/editor/CategoryMenu/CategoryMenu";
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import { BUTTON_ICON_MASK_CLASS_NAME } from "@/constants/icon";
 import { TINT_CLASS_NAME, TURN_CLASS_NAME } from "@/constants/motion";
 import { useMenuPopover } from "@/utils/menu/useMenuPopover";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 import type { GhostQuestionCategoryProps } from "./GhostQuestionCategory.types";
-import { GhostQuestionCategoryMenu } from "./GhostQuestionCategoryMenu/GhostQuestionCategoryMenu";
 
 // The dashed category pill of the outline question: "Kategoria" until the
 // new question has one, then its name. It opens the quiz's categories and
@@ -48,9 +48,10 @@ export const GhostQuestionCategory = ({
         />
       </button>
       {menu.isOpen && (
-        <GhostQuestionCategoryMenu
+        <CategoryMenu
           menuId={menu.menuId}
           menuRef={menu.menuRef}
+          label={t`Kategoria nowego pytania`}
           categories={categories}
           categoryId={category?.id ?? null}
           onPick={(id) => {

@@ -4,16 +4,17 @@ import { describe, expect, it, vi } from "vitest";
 
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
-import { GhostQuestionCategoryMenu } from "./GhostQuestionCategoryMenu";
-import type { GhostQuestionCategoryMenuProps } from "./GhostQuestionCategoryMenu.types";
+import { CategoryMenu } from "./CategoryMenu";
+import type { CategoryMenuProps } from "./CategoryMenu.types";
 
-const renderMenu = (props: Partial<GhostQuestionCategoryMenuProps> = {}) => {
+const renderMenu = (props: Partial<CategoryMenuProps> = {}) => {
   const onPick = vi.fn();
 
   renderWithI18n(
-    <GhostQuestionCategoryMenu
+    <CategoryMenu
       menuId="menu"
       menuRef={createRef()}
+      label="Kategoria nowego pytania"
       categories={[
         { id: "transport", name: "Transport" },
         { id: "finance", name: "Finanse" },
@@ -27,7 +28,7 @@ const renderMenu = (props: Partial<GhostQuestionCategoryMenuProps> = {}) => {
   return { onPick };
 };
 
-describe("<GhostQuestionCategoryMenu />", () => {
+describe("<CategoryMenu />", () => {
   describe("given the quiz's categories", () => {
     it("lists them, then 'Bez kategorii', with the current one checked and focused", () => {
       renderMenu();
