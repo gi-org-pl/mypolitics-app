@@ -125,6 +125,10 @@ export type DraftList =
 
 export type DraftListItem<List extends DraftList> = QuizDraft[List][number];
 
+// What "Z innego quizu" can copy into a new draft: each of the lists, and the
+// description with the banner and the logo.
+export type DraftCopyPart = DraftList | "description";
+
 export type AxisSide = keyof AxisDraft["sides"];
 
 // Which entity a setting or text belongs to.
