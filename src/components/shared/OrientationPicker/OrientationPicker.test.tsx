@@ -60,6 +60,16 @@ describe("<OrientationPicker />", () => {
     });
   });
 
+  describe("given ticked rows next to each other", () => {
+    it("keeps a 4 px gap between the rows of a group", () => {
+      setup({ selectedIds: ["a", "b"] });
+
+      expect(
+        screen.getByRole("group", { name: "Organizacje" }).className,
+      ).toContain("gap-1");
+    });
+  });
+
   describe("when orientations are ticked and Gotowe pressed", () => {
     it("hands on the ticked ones, counted on the button", () => {
       const { onDone } = setup({ selectedIds: ["a"] });

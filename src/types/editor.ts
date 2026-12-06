@@ -26,3 +26,10 @@ export interface EditorDraftValue {
   withdraw: () => Promise<boolean>;
   store: QuizDraftStore;
 }
+
+// Where the editor's page stands with reading its draft.
+export type DraftLoadState =
+  | { status: "loading" }
+  | { status: "ready"; draft: QuizDraft }
+  | { status: "not-found" } // no draft with this id in the store
+  | { status: "unreadable" }; // stored, but not readable by this app
