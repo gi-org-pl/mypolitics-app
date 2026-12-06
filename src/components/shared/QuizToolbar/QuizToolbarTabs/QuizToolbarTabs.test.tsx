@@ -20,7 +20,11 @@ describe("<QuizToolbarTabs />", () => {
       expect(
         screen.getByRole("tab", { name: "Społecznościowe" }),
       ).toHaveAttribute("aria-selected", "true");
-      expect(list).toHaveClass("[&>[role=tab]]:h-10", "overflow-x-auto", "-m-1");
+      expect(list).toHaveClass(
+        "[&>[role=tab]]:h-10",
+        "overflow-x-auto",
+        "-m-1",
+      );
     });
   });
 
