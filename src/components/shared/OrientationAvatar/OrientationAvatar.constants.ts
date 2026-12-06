@@ -16,4 +16,9 @@ export const AVATAR_SIZE_CLASS_NAMES: Record<OrientationAvatarSize, string> = {
   // The symbol of an example of the quiz landing: 56 px alone on a phone,
   // 40 px beside its name from the tablet up.
   example: "size-14 md:size-10",
+  // The row of orientations along the bottom edge of a quiz card: 36 px on a
+  // phone, 44 px from the tablet up.
+  card: "size-9 md:size-11",
+  // The one orientation in the thumbnail of a quiz's row in a list: 44 px.
+  thumbnail: "size-11",
 };
