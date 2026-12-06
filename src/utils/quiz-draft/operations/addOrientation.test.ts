@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { readAvatarConfig } from "@/utils/avatar/config/readAvatarConfig";
 import { createTestDraft } from "@/utils/quiz-draft/quizDraft.fixtures";
 
 import { addOrientation } from "./addOrientation";
@@ -16,6 +17,7 @@ describe("addOrientation()", () => {
         description: "Mniej podatków",
         fullDescription: "",
         website: "",
+        avatar: readAvatarConfig([], ""),
       },
       "pl",
     );
@@ -36,7 +38,18 @@ describe("addOrientation()", () => {
         { key: "name", lang: "pl", value: "Niskie podatki" },
         { key: "description", lang: "pl", value: "Mniej podatków" },
       ]);
-      expect(added?.config).toEqual([{ key: "color", value: 22 }]);
+      expect(added?.config?.[0]).toEqual({ key: "color", value: 22 });
+    });
+
+    it("writes the avatar, its symbol left to the name", () => {
+      const keys = added?.config.map(({ key }) => key);
+
+      expect(added?.config).toContainEqual({
+        key: "avatar.style",
+        value: "05",
+      });
+      expect(keys).toContain("avatar.preset");
+      expect(keys).not.toContain("avatar.symbol");
     });
   });
 });

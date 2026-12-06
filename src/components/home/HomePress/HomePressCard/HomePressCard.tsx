@@ -9,10 +9,11 @@ import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 import type { HomePressCardProps } from "./HomePressCard.types";
 
 // A publication about myPolitics as one link to it, opened in a new tab: the
-// outlet's logo, the date and the "opens in a new tab" mark on top, the
-// headline in at most three lines and the outlet under it (with "wideo" for
-// a video). The full headline and the outlet are the link's name. It fills its grid cell, so cards in a row are as tall
-// as each other.
+// outlet's logo (when it has an official file), the date and the "opens in a
+// new tab" mark on top, the headline in at most three lines and the outlet
+// under it (with "wideo" for a video). The full headline and the outlet are
+// the link's name. It fills its grid cell, so cards in a row are as tall as
+// each other.
 export const HomePressCard = ({ entry }: HomePressCardProps) => {
   const { t, i18n } = useLingui();
   const { outlet, logoUrl, headline, date, url, kind } = entry;
@@ -28,13 +29,15 @@ export const HomePressCard = ({ entry }: HomePressCardProps) => {
       className={`flex size-full flex-col gap-2.5 rounded-3xl bg-gi-ash p-4 text-gi-primary transition-shadow duration-200 hover:shadow-[0_12px_24px_-8px_rgb(0_54_66/0.25)] motion-reduce:transition-none md:min-h-43 md:gap-3 md:p-5 ${FOCUS_CLASS_NAME}`}
     >
       <span className="flex h-5 items-center gap-3">
-        <img
-          src={logoUrl}
-          alt=""
-          loading="lazy"
-          decoding="async"
-          className="h-4.5 w-auto max-w-30 shrink-0 object-contain md:h-5"
-        />
+        {logoUrl && (
+          <img
+            src={logoUrl}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            className="h-4.5 w-auto max-w-30 shrink-0 object-contain md:h-5"
+          />
+        )}
         <time
           dateTime={date}
           className="text-sm leading-4.5 font-medium text-gi-dark-gray"
