@@ -1,50 +1,63 @@
-import { render, screen } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+
+import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { PartnerLogo } from "./PartnerLogo";
 
-const TITLE = "Stowarzyszenie Demagog";
-const LOGO_URL = "/assets/demagog.png";
-const WEBSITE = "https://demagog.org.pl";
+const DEMAGOG = {
+  title: "Stowarzyszenie Demagog",
+  logoUrl: "/assets/demagog.svg",
+  www: "https://demagog.org.pl/analiza",
+};
 
 describe("<PartnerLogo />", () => {
-  describe("when the partner has a website", () => {
-    it("renders the logo as a link to the website, named by the partner", () => {
-      render(
-        <PartnerLogo
-          partner={{ title: TITLE, logoUrl: LOGO_URL, www: WEBSITE }}
-        />,
-      );
+  describe("given a partner with a page", () => {
+    it("makes the tile one link to the page, opened in a new tab", () => {
+      renderWithI18n(<PartnerLogo partner={DEMAGOG} />);
 
-      expect(screen.getByRole("link", { name: TITLE })).toHaveAttribute(
-        "href",
-        WEBSITE,
-      );
-    });
+      const link = screen.getByRole("link", {
+        name: "Stowarzyszenie Demagog (otwiera się w nowej karcie)",
+      });
 
-    it("opens the website in a new tab, without access to the app", () => {
-      render(
-        <PartnerLogo
-          partner={{ title: TITLE, logoUrl: LOGO_URL, www: WEBSITE }}
-        />,
-      );
-
-      const link = screen.getByRole("link", { name: TITLE });
-
+      expect(link).toHaveAttribute("href", DEMAGOG.www);
       expect(link).toHaveAttribute("target", "_blank");
       expect(link).toHaveAttribute("rel", "noopener noreferrer");
+      expect(link).toHaveClass("size-full");
+      expect(
+        screen.getByRole("img", { name: "Stowarzyszenie Demagog" }),
+      ).toBeInTheDocument();
     });
   });
 
-  describe("when the partner has no website", () => {
-    it("renders the logo alone, named and titled by the partner", () => {
-      render(<PartnerLogo partner={{ title: TITLE, logoUrl: LOGO_URL }} />);
+  describe("given a partner without a page", () => {
+    it("shows its mark alone, without a link", () => {
+      renderWithI18n(
+        <PartnerLogo
+          partner={{ title: "Polskie Radio", logoUrl: "/pr.svg" }}
+        />,
+      );
 
-      const logo = screen.getByRole("img", { name: TITLE });
-
-      expect(logo).toHaveAttribute("src", LOGO_URL);
-      expect(logo).toHaveAttribute("title", TITLE);
       expect(screen.queryByRole("link")).not.toBeInTheDocument();
+      expect(
+        screen.getByRole("img", { name: "Polskie Radio" }),
+      ).toBeInTheDocument();
+    });
+  });
+
+  describe("given a partner without a logo file", () => {
+    it("names the link by the partner and shows the name in the tile", () => {
+      renderWithI18n(
+        <PartnerLogo
+          partner={{ title: "Zgrzyt", www: "https://youtu.be/qfGTeHu4uss" }}
+        />,
+      );
+
+      expect(
+        screen.getByRole("link", {
+          name: "Zgrzyt (otwiera się w nowej karcie)",
+        }),
+      ).toHaveTextContent("Zgrzyt");
     });
   });
 });

@@ -19,7 +19,19 @@ const FEATURES = [
 ];
 const ALGORITHM_LINK = "Sprawdź jak działa algorytm.";
 const WHITE_PAPER_ADDRESS = "https://mypolitics.pl/static/whitepaper.pdf";
-const PARTNER_COUNT = 28;
+// The wall of partners and media: six partners and eighteen media at first,
+// all thirty-three after "Pokaż wszystkie"; the contact block under it.
+const WALL_SECTION = "Partnerzy i media";
+const WALL_PARTNERS = "Współpracowaliśmy z";
+const WALL_MEDIA = "Pisali i mówili o nas";
+const WALL_MORE = "Pokaż wszystkie (33)";
+const WALL_PARTNER_COUNT = 6;
+const WALL_MEDIA_COUNT = 18;
+const WALL_PARTNER_ALL_COUNT = 9;
+const WALL_MEDIA_ALL_COUNT = 24;
+const CONTACT_QUESTION = "Masz pytanie albo pomysł na współpracę?";
+const CONTACT_LINK = "Napisz do nas (otwiera się w nowej karcie)";
+const CONTACT_ADDRESS = "https://gi.org.pl/#kontakt";
 // "Piszą o nas": six publications on a laptop, three on a phone, and all
 // fourteen under "Wszystkie publikacje".
 const PRESS_SECTION = "Piszą o nas";
@@ -234,14 +246,6 @@ test.describe("Feature: Home page", () => {
       ).toHaveAttribute("href", WHITE_PAPER_ADDRESS);
     });
 
-    await test.step("And the logos of the partners", async () => {
-      const partners = main.getByRole("list").filter({
-        has: page.getByRole("img", { name: "Stowarzyszenie Demagog" }),
-      });
-
-      await expect(partners.getByRole("img")).toHaveCount(PARTNER_COUNT);
-    });
-
     await test.step("And the five most popular other quizzes under the tab of all quizzes, each card a link to its page, then the tile of all quizzes", async () => {
       await expect(getTab(page, ALL_TAB)).toHaveAttribute(
         "aria-selected",
@@ -370,7 +374,7 @@ test.describe("Feature: Home page", () => {
         .getByRole("group", { name: FILTERS })
         .getByRole("button", { name: IDENTITY_FILTER })
         .click();
-      await main.getByRole("button", { name: /^Pokaż/ }).click();
+      await main.getByRole("button", { name: /^Pokaż \d/ }).click();
     });
 
     await test.step("Then the filters close, Filtry counts the choice and the address holds it", async () => {
@@ -542,6 +546,54 @@ test.describe("Feature: Home page", () => {
 
     await test.step("Then they are on the page of that quiz", async () => {
       await expect(page).toHaveURL(LOGO_QUIZ_ADDRESS);
+    });
+  });
+
+  test("Scenario: A visitor looks through the partners and media and finds the contact", async ({
+    page,
+  }) => {
+    const wall = page.getByRole("region", { name: WALL_SECTION });
+    const getLogos = (name: string) =>
+      wall
+        .getByRole("list", { name })
+        .getByRole("listitem")
+        .filter({ visible: true });
+
+    await test.step("Given a user opens the home page in a wide window", async () => {
+      await page.setViewportSize(WIDE_WINDOW);
+      await openHomePage(page);
+    });
+
+    await test.step("Then the wall shows the first partners and media under their headings", async () => {
+      await expect(getLogos(WALL_PARTNERS)).toHaveCount(WALL_PARTNER_COUNT);
+      await expect(getLogos(WALL_MEDIA)).toHaveCount(WALL_MEDIA_COUNT);
+      await expect(
+        wall.getByRole("link", {
+          name: "Stowarzyszenie Demagog (otwiera się w nowej karcie)",
+        }),
+      ).toHaveAttribute("target", "_blank");
+    });
+
+    await test.step("When they press the one button of the wall", async () => {
+      await expect(wall.getByRole("button")).toHaveCount(1);
+      await wall.getByRole("button", { name: WALL_MORE }).click();
+    });
+
+    await test.step("Then both groups show every logo and the button reads Zwiń", async () => {
+      await expect(getLogos(WALL_PARTNERS)).toHaveCount(WALL_PARTNER_ALL_COUNT);
+      await expect(getLogos(WALL_MEDIA)).toHaveCount(WALL_MEDIA_ALL_COUNT);
+      await expect(wall.getByRole("button", { name: "Zwiń" })).toHaveAttribute(
+        "aria-expanded",
+        "true",
+      );
+    });
+
+    await test.step("And the page ends with the contact block, which opens the foundation's contact section in a new tab", async () => {
+      const contact = page.getByRole("region", { name: CONTACT_QUESTION });
+      const link = contact.getByRole("link", { name: CONTACT_LINK });
+
+      await expect(link).toHaveAttribute("href", CONTACT_ADDRESS);
+      await expect(link).toHaveAttribute("target", "_blank");
     });
   });
 

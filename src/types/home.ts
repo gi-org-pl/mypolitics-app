@@ -31,10 +31,11 @@ export type HomePressKind = "article" | "video";
 // page lists it. The outlet and the headline are proper text, as the outlet
 // published them: they are not translated. `date` is the ISO date of the
 // publication (YYYY-MM-DD). The highlighted ones are the cards the section
-// shows before "Wszystkie publikacje".
+// shows before "Wszystkie publikacje". An outlet without an official logo
+// file has no `logoUrl`: its name under the headline is enough.
 export interface HomePressEntry {
   outlet: string;
-  logoUrl: string;
+  logoUrl?: string;
   headline: string;
   date: string;
   url: string;
