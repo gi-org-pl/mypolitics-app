@@ -7,6 +7,7 @@ import {
   type SurveySession,
 } from "@/types/survey";
 import { skipSessionCategories } from "@/utils/survey/categories/skipSessionCategories";
+import { getHandedOverAnswerKey } from "@/utils/survey/hand-over/getHandedOverAnswerKey";
 import { answerQuestion } from "@/utils/survey/questions/answerQuestion";
 import { createStartedSession } from "@/utils/vitest/survey/createStartedSession";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
@@ -378,6 +379,53 @@ describe("getSurveySessionStore()", () => {
       store.setState(createStartedSession(survey, 3), true);
 
       expect(store.getState().entries).toHaveLength(3);
+    });
+  });
+});
+
+describe("getSurveySessionStore() with an answer handed over", () => {
+  afterEach(() => {
+    sessionStorage.clear();
+  });
+
+  const createProjectQuiz = (): Survey =>
+    createSurvey({ id: crypto.randomUUID(), projectId: crypto.randomUUID() });
+
+  const handOver = (survey: Survey, answerId: string) =>
+    sessionStorage.setItem(
+      getHandedOverAnswerKey(survey.projectId ?? ""),
+      answerId,
+    );
+
+  describe("when the store is made", () => {
+    it("starts at the second question with the answer saved and stored", () => {
+      const survey = createProjectQuiz();
+
+      handOver(survey, "q1-strongly-agree");
+
+      const session = getSurveySessionStore(survey).getState();
+
+      expect(session.phase).toBe("questions");
+      expect(session.entries).toEqual([
+        { questionId: "q1", answerId: "q1-strongly-agree" },
+      ]);
+      expect(readRecord(survey)).toMatchObject({
+        state: { entries: session.entries },
+      });
+    });
+  });
+
+  describe("when the store was made earlier on the page", () => {
+    it("takes the answer into the session it holds", () => {
+      const survey = createProjectQuiz();
+      const store = getSurveySessionStore(survey);
+
+      handOver(survey, "q1-disagree");
+
+      expect(getSurveySessionStore(survey)).toBe(store);
+      expect(store.getState().entries).toEqual([
+        { questionId: "q1", answerId: "q1-disagree" },
+      ]);
     });
   });
 });
