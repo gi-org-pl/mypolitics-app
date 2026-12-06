@@ -16,8 +16,9 @@ import { AdminAccountState } from "../AdminAccountState/AdminAccountState";
 import type { AdminAccountTableProps } from "./AdminAccountTable.types";
 
 // The accounts of a page as Athena's table, from a tablet up: who, the
-// roles, the status and the day the account was made. The name leads to the
-// account; the arrow at the end of the row leads there too, for the mouse.
+// roles, the status and the day the account was made, in columns of fixed
+// shares so they stay put from page to page. The name leads to the account;
+// the arrow at the end of the row leads there too, for the mouse.
 export const AdminAccountTable = ({ accounts }: AdminAccountTableProps) => {
   const { t, i18n } = useLingui();
 
@@ -29,6 +30,7 @@ export const AdminAccountTable = ({ accounts }: AdminAccountTableProps) => {
       columns={[
         {
           key: "account",
+          width: "40%",
           header: t`Konto`,
           render: (account) => (
             <Link
@@ -41,6 +43,7 @@ export const AdminAccountTable = ({ accounts }: AdminAccountTableProps) => {
         },
         {
           key: "roles",
+          width: "22%",
           header: t`Role`,
           render: (account) => (
             <span className="font-normal whitespace-normal">
@@ -50,11 +53,13 @@ export const AdminAccountTable = ({ accounts }: AdminAccountTableProps) => {
         },
         {
           key: "status",
+          width: "20%",
           header: t`Status`,
           render: (account) => <AdminAccountState account={account} />,
         },
         {
           key: "created",
+          width: "14%",
           header: t`Założone`,
           render: (account) => (
             <span className="font-normal">
