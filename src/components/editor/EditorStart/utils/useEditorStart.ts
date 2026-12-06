@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 
 import type { QuizDraft } from "@/types/quiz-draft";
 import { copyDraftParts } from "@/utils/quiz-draft/copyDraftParts";
@@ -38,29 +38,45 @@ export const useEditorStart = ({
   const sourceDraft = useSourceDraft(source, store, readProject);
   const copied = sourceDraft.status === "ready" ? sourceDraft.draft : undefined;
   const copy = useCopyChoice(copied);
-  const fileRead = file.text.trim() ? readDraftText(file.text) : undefined;
+  // The file's text is parsed, and the preview built, only when what they
+  // come from changes - not on every keystroke in another field.
+  const fileRead = useMemo(
+    () => (file.text.trim() ? readDraftText(file.text) : undefined),
+    [file.text],
+  );
+  const { choice } = copy;
+  const { input, preview } = useMemo((): {
+    input?: StartDraftInput;
+    preview?: QuizDraft;
+  } => {
+    if (mode === "blank") {
+      return {
+        input: { mode, title },
+        preview: createBlankDraft(PREVIEW_ID, title),
+      };
+    }
 
-  const input: StartDraftInput | undefined =
-    mode === "blank"
-      ? { mode, title }
-      : mode === "copy" && copied && copy.choice.parts.size > 0
-        ? { mode, title, source: copied, choice: copy.choice }
-        : mode === "file" && fileRead?.ok
-          ? { mode, text: file.text, fileName: file.name }
-          : undefined;
-  const preview: QuizDraft | undefined =
-    input?.mode === "blank"
-      ? createBlankDraft(PREVIEW_ID, title)
-      : input?.mode === "copy"
-        ? copyDraftParts(input.source, {
-            id: PREVIEW_ID,
-            title,
-            parts: input.choice.parts,
-            questionIds: input.choice.questionIds,
-          })
-        : fileRead?.ok && mode === "file"
-          ? fileRead.draft
-          : undefined;
+    if (mode === "copy" && copied && choice.parts.size > 0) {
+      return {
+        input: { mode, title, source: copied, choice },
+        preview: copyDraftParts(copied, {
+          id: PREVIEW_ID,
+          title,
+          parts: choice.parts,
+          questionIds: choice.questionIds,
+        }),
+      };
+    }
+
+    if (mode === "file" && fileRead?.ok) {
+      return {
+        input: { mode, text: file.text, fileName: file.name },
+        preview: fileRead.draft,
+      };
+    }
+
+    return {};
+  }, [mode, title, copied, choice, fileRead, file]);
   const counts: DraftPartCounts | undefined =
     preview && countDraftParts(preview);
 

@@ -1560,6 +1560,9 @@ msgstr "<0>Athens, Sparta or Carthage?</0> See in which ancient state your views
 msgid "600+ pytań"
 msgstr "600+ questions"
 
+msgid "Nie udało się odczytać tego pliku. Wybierz go jeszcze raz."
+msgstr "This file could not be read. Choose it again."
+
 msgid "Żeby założyć konto, zaakceptuj Regulamin i Politykę prywatności."
 msgstr "To create an account, accept the Terms and the Privacy policy."
 

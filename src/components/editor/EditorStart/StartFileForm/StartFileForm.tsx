@@ -1,6 +1,6 @@
 import { Button } from "@gi-org-pl/athena";
 import { Trans, useLingui } from "@lingui/react/macro";
-import { type ChangeEvent, useId, useRef } from "react";
+import { type ChangeEvent, useId, useRef, useState } from "react";
 
 import { TALL_OUTLINED_BUTTON_CLASS_NAME } from "@/constants/button";
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
@@ -24,10 +24,16 @@ export const StartFileForm = ({
   const textId = useId();
   const errorId = useId();
 
+  const [isUnreadable, setIsUnreadable] = useState(false);
+
   const choose = async (event: ChangeEvent<HTMLInputElement>) => {
     const file = await readFileText(event.target.files);
 
-    if (file) onChange(file);
+    // The same file can be chosen again after it failed or was replaced.
+    event.target.value = "";
+    if (!file) return;
+    setIsUnreadable("isUnreadable" in file);
+    if (!("isUnreadable" in file)) onChange(file);
   };
 
   return (
@@ -69,10 +75,20 @@ export const StartFileForm = ({
         placeholder={DRAFT_TEXT_PLACEHOLDER}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
-        onChange={(event) => onChange({ text: event.target.value, name: "" })}
+        onChange={(event) => {
+          setIsUnreadable(false);
+          onChange({ text: event.target.value, name: "" });
+        }}
         className={`w-full resize-y rounded-2xl border border-gi-dark-ash px-4 py-3 text-base leading-5 text-gi-primary placeholder:text-gi-primary/50 ${FOCUS_CLASS_NAME}`}
       />
-      {error && (
+      {isUnreadable && (
+        <p role="alert" className="text-sm leading-5 text-gi-red">
+          <Trans>
+            Nie udało się odczytać tego pliku. Wybierz go jeszcze raz.
+          </Trans>
+        </p>
+      )}
+      {error && !isUnreadable && (
         <p id={errorId} role="alert" className="text-sm leading-5 text-gi-red">
           {i18n._(FILE_ERROR_MESSAGES[error])}
         </p>

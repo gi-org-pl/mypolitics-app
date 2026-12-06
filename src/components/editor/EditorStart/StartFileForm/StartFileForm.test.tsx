@@ -96,6 +96,35 @@ describe("<StartFileForm />", () => {
       );
     });
 
+    it("says when the browser cannot read it, until text is pasted", async () => {
+      const { fileInput, onChange } = renderForm({ error: "not-json" });
+      const file = new File(["x"], "zablokowany.json");
+
+      Object.defineProperty(file, "text", {
+        value: async () => {
+          throw new Error("NotReadableError");
+        },
+      });
+      await userEvent.setup().upload(fileInput, file);
+
+      expect(
+        await screen.findByText(
+          "Nie udało się odczytać tego pliku. Wybierz go jeszcze raz.",
+        ),
+      ).toBeVisible();
+      expect(screen.getAllByRole("alert")).toHaveLength(1);
+      expect(onChange).not.toHaveBeenCalled();
+      expect(fileInput.value).toBe("");
+
+      fireEvent.change(pasteField(), { target: { value: "{}" } });
+
+      expect(
+        screen.queryByText(
+          "Nie udało się odczytać tego pliku. Wybierz go jeszcze raz.",
+        ),
+      ).toBeNull();
+    });
+
     it("reports nothing when the choice is emptied", () => {
       const { fileInput, onChange } = renderForm();
 

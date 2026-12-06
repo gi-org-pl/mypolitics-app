@@ -40,4 +40,22 @@ describe("readFileText()", () => {
       ).toEqual({ text: "A", name: "a.json" });
     });
   });
+
+  describe("given a file the browser cannot read", () => {
+    it("answers its name, marked unreadable", async () => {
+      const files = [
+        {
+          name: "zablokowany.json",
+          text: async () => {
+            throw new Error("NotReadableError");
+          },
+        },
+      ] as unknown as FileList;
+
+      expect(await readFileText(files)).toEqual({
+        name: "zablokowany.json",
+        isUnreadable: true,
+      });
+    });
+  });
 });
