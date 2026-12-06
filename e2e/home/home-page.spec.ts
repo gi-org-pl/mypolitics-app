@@ -364,7 +364,7 @@ test.describe("Feature: Home page", () => {
         .getByRole("group", { name: FILTERS })
         .getByRole("button", { name: IDENTITY_FILTER })
         .click();
-      await main.getByRole("button", { name: /^Pokaż/ }).click();
+      await main.getByRole("button", { name: /^Pokaż \d/ }).click();
     });
 
     await test.step("Then the filters close, Filtry counts the choice and the address holds it", async () => {
