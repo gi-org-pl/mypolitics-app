@@ -54,6 +54,18 @@ export const PATHS = {
     `/editor/${encodeURIComponent(draftId)}${tab ? `?tab=${encodeURIComponent(tab)}` : ""}`,
   editorTry: (draftId: string, tab?: string) =>
     `/editor/${encodeURIComponent(draftId)}/try${tab ? `?tab=${encodeURIComponent(tab)}` : ""}`,
+  // The moderation panel of the admins: the quizzes to review and the
+  // accounts. A status of the quiz list is kept in the address.
+  admin: "/admin",
+  adminQuizzes: (status?: string) =>
+    status
+      ? `/admin/quizzes?status=${encodeURIComponent(status)}`
+      : "/admin/quizzes",
+  adminQuiz: (surveyId: string) =>
+    `/admin/quizzes/${encodeURIComponent(surveyId)}`,
+  adminAccounts: "/admin/accounts",
+  adminAccount: (accountId: string) =>
+    `/admin/accounts/${encodeURIComponent(accountId)}`,
   debates: "/debates",
   polls: "https://polls.mypolitics.pl", // external
   whitepaperPDF: "https://mypolitics.pl/static/whitepaper.pdf", // external

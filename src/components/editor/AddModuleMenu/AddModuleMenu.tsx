@@ -8,11 +8,11 @@ import { BUTTON_ICON_MASK_CLASS_NAME } from "@/constants/icon";
 import { SLIDE_UP_CLASS_NAME, TINT_CLASS_NAME } from "@/constants/motion";
 import { HEADER_MODULE_TYPE, RESULT_MODULE_TYPES } from "@/constants/results";
 import { focusElement } from "@/utils/dom/focusElement";
+import { getModuleTypeName } from "@/utils/result-modules/getModuleTypeName";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 import { ADD_MODULE_LINES } from "./AddModuleMenu.constants";
 import type { AddModuleMenuProps } from "./AddModuleMenu.types";
 import { AddModuleTile } from "./AddModuleTile/AddModuleTile";
-import { getModuleTypeName } from "./utils/getModuleTypeName";
 
 // "Dodaj moduł": the eight result module types, each with a small picture of
 // the module and one line of what it shows. On a computer it is the side

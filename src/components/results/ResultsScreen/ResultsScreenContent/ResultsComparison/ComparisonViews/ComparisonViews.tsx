@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
 
-import { PillTabs } from "@/components/results/PillTabs/PillTabs";
+import { PillTabs } from "@/components/shared/PillTabs/PillTabs";
 import { FADE_IN_CLASS_NAME } from "@/constants/motion";
 import { getTabPanelIdentity } from "@/utils/dom/getTabPanelIdentity";
 import { ComparisonView } from "../ResultsComparison.types";
