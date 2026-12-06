@@ -1,5 +1,6 @@
-import { expect, type Page, test } from "@playwright/test";
+import { expect, type Locator, type Page, test } from "@playwright/test";
 
+import { mockAuthApi } from "../account/mockAuthApi";
 import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
 import { openPage } from "../layout/openPage";
 import {
@@ -25,10 +26,11 @@ import { QUIZ_NAME } from "../survey/survey.fixture";
 startWithDecidedConsent();
 
 // The happy paths of the home page, in the order of its sections: the hero,
-// the featured quizzes, the list of quizzes and its toolbar, the press, the
-// wall of partners and the contact. The first question under the list has
-// its own feature (first-question.spec.ts), and so does asking for an
-// account before creating a quiz (../account/create-quiz-sign-in.spec.ts).
+// the featured quizzes, the list of quizzes and its toolbar, the editor's
+// section, the press, the wall of partners and the contact. The first
+// question under the list has its own feature (first-question.spec.ts), and
+// so does signing in from the editor's section
+// (../account/create-quiz-sign-in.spec.ts).
 
 const HOME_PATH = "/";
 const LIST_PATH = "/quizzes";
@@ -97,13 +99,20 @@ const CONTACT_ADDRESS = "https://gi.org.pl/#kontakt";
 const TABLET_WINDOW = { width: 768, height: 1024 };
 // Twice the regular gap between two tabs: more than that is a hole in the row.
 const WIDEST_TAB_GAP = 16;
+// "Zrób własny quiz": one line, the button to the editor and the editor's
+// drag and drop, which plays once the section is near the window.
 const EDITOR_SECTION = "Zrób własny quiz";
 const EDITOR_OPEN = "Otwórz edytor";
 const EDITOR_LINE =
   "Twoje pytania, Twoje wyniki - dla klasy, organizacji albo znajomych. Bez kodu.";
+const SIGN_IN_DIALOG = "Najpierw zaloguj się";
 // The widths the editor's section is checked at: the narrowest phone, a
 // common phone and a laptop.
 const EDITOR_WIDTHS = [320, 360, 1440];
+// One run of the illustration's loop, and a step of Playwright's clock short
+// enough to see each of its frames.
+const EDITOR_LOOP_MS = 4500;
+const CLOCK_STEP_MS = 100;
 
 // Opens the home page and waits for the pictures it displays as well: one
 // that arrives late moves everything below it, and a click made at that moment
@@ -132,6 +141,19 @@ const isPageAsWideAsWindow = (page: Page) =>
       document.documentElement.scrollWidth <=
       document.documentElement.clientWidth,
   );
+
+// The frames the editor's drag and drop shows while one whole run of its
+// loop goes by on Playwright's clock.
+const watchEditorLoop = async (page: Page, illustration: Locator) => {
+  const frames = new Set<string | null>();
+
+  for (let time = 0; time <= EDITOR_LOOP_MS; time += CLOCK_STEP_MS) {
+    await page.clock.runFor(CLOCK_STEP_MS);
+    frames.add(await illustration.getAttribute("data-frame"));
+  }
+
+  return [...frames];
+};
 
 // A quiz card's one link, named by its quiz: the whole card, or its title
 // stretched over the card.
@@ -566,6 +588,102 @@ test.describe("Feature: Home page", () => {
       });
     });
   }
+
+  for (const window of HAPPY_PATH_WINDOWS) {
+    test(`Scenario: A signed-out visitor opens the editor from the home page and is asked to sign in first (${window.label})`, async ({
+      page,
+    }) => {
+      const editor = page
+        .getByRole("main")
+        .getByRole("region", { name: EDITOR_SECTION });
+
+      await test.step(`Given a signed-out user opens the home page on a ${window.name}`, async () => {
+        await mockAuthApi(page);
+        await page.setViewportSize(window.size);
+        await openHomePage(page);
+      });
+
+      await test.step("When they scroll to the editor's section", async () => {
+        await editor.scrollIntoViewIfNeeded();
+      });
+
+      await test.step("Then it shows its line, the button to the editor and the editor's drag and drop", async () => {
+        await expect(editor.getByText(EDITOR_LINE)).toBeVisible();
+        await expect(
+          editor.getByRole("button", { name: EDITOR_OPEN }),
+        ).toBeVisible();
+        await expect(
+          editor.getByTestId("home-editor-illustration"),
+        ).toBeVisible();
+      });
+
+      await test.step(`When they press "${EDITOR_OPEN}"`, async () => {
+        await editor.getByRole("button", { name: EDITOR_OPEN }).click();
+      });
+
+      await test.step("Then a dialog asks them to sign in first", async () => {
+        // Signing in from it is ../account/create-quiz-sign-in.spec.ts.
+        await expect(
+          page.getByRole("dialog", { name: SIGN_IN_DIALOG }),
+        ).toBeVisible();
+      });
+    });
+  }
+
+  test("Scenario: A visitor sees the editor's section at every width", async ({
+    page,
+  }) => {
+    const editor = page
+      .getByRole("main")
+      .getByRole("region", { name: EDITOR_SECTION });
+    const illustration = editor.getByTestId("home-editor-illustration");
+
+    await page.clock.install();
+
+    for (const width of EDITOR_WIDTHS) {
+      await test.step(`Given the home page in a window ${width} px wide`, async () => {
+        await page.setViewportSize({ width, height: 900 });
+        await openHomePage(page);
+      });
+
+      await test.step("When they scroll to the editor's section", async () => {
+        await editor.scrollIntoViewIfNeeded();
+        await expect(illustration).toBeVisible();
+      });
+
+      await test.step("Then the drag and drop plays in its card, inside the section, and the page is as wide as the window", async () => {
+        expect(await watchEditorLoop(page, illustration)).toEqual(
+          expect.arrayContaining(["rest", "over", "dropped"]),
+        );
+
+        const [section, card] = await Promise.all([
+          editor.boundingBox(),
+          editor.getByTestId("home-editor-card").boundingBox(),
+        ]);
+
+        expect(section).not.toBeNull();
+        expect(card).not.toBeNull();
+        if (section && card) {
+          expect(card.x).toBeGreaterThanOrEqual(section.x);
+          expect(card.x + card.width).toBeLessThanOrEqual(
+            section.x + section.width,
+          );
+        }
+        expect(await isPageAsWideAsWindow(page)).toBe(true);
+      });
+    }
+
+    await test.step("When the visitor asks for less movement and opens the page again", async () => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await openHomePage(page);
+      await editor.scrollIntoViewIfNeeded();
+    });
+
+    await test.step("Then the drag and drop stands at the drop and does not move", async () => {
+      await expect(illustration).toHaveAttribute("data-frame", "dropped");
+      expect(await watchEditorLoop(page, illustration)).toEqual(["dropped"]);
+    });
+  });
 
   for (const window of HAPPY_PATH_WINDOWS) {
     test(`Scenario: A visitor reads what the press wrote about myPolitics (${window.label})`, async ({
