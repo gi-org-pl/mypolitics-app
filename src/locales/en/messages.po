@@ -1041,6 +1041,9 @@ msgstr "Friend"
 msgid "Szkic zmienił się w innej karcie"
 msgstr "The draft changed in another tab"
 
+msgid "Edytuj orientację: {name}"
+msgstr "Edit orientation: {name}"
+
 msgid "Widoczna dla uczestnika: {name}"
 msgstr "Shown to the taker: {name}"
 
