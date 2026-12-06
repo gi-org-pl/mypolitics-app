@@ -9,22 +9,28 @@ import {
   INFO_DIALOG_TEXT_CLASS_NAME,
   INFO_DIALOG_TITLE_CLASS_NAME,
 } from "@/constants/dialog";
-import type { ConfirmDeleteModalProps } from "./ConfirmDeleteModal.types";
-import { SlideToDelete } from "./SlideToDelete/SlideToDelete";
+import type { SlideConfirmModalProps } from "./SlideConfirmModal.types";
+import { SlideToConfirm } from "./SlideToConfirm/SlideToConfirm";
 
-// The one way the editor asks before it deletes anything - an axis, an
-// orientation, a question, a category, a module, a language: the place's own
-// question and its own words about what goes with it or what stays, then
-// the slide-to-delete track. There is no delete button: one stray click
-// deletes nothing. Cancelling is the outlined button, the close button or
-// Escape. On a phone the cancel button takes the card's width.
-export const ConfirmDeleteModal = ({
+// The one way the app asks before a step that cannot be taken back - the
+// editor deleting an axis, an orientation, a question, a category, a module
+// or a language; the moderation panel suspending an account or unpublishing
+// a quiz: the place's own question and its own words about what goes with it
+// or what stays, any field the step needs (a reason), then the slide track.
+// There is no confirm button: one stray click does nothing. Cancelling is the
+// outlined button, the close button or Escape. On a phone the cancel button
+// takes the card's width.
+export const SlideConfirmModal = ({
   isOpen,
   title,
   description,
+  children,
+  slideLabel,
+  icon,
+  isDisabled,
   onConfirm,
   onCancel,
-}: ConfirmDeleteModalProps) => {
+}: SlideConfirmModalProps) => {
   const { t } = useLingui();
   const descriptionId = useId();
 
@@ -55,7 +61,14 @@ export const ConfirmDeleteModal = ({
               {description}
             </div>
           )}
-          <SlideToDelete key={String(isOpen)} onDelete={onConfirm} />
+          {children}
+          <SlideToConfirm
+            key={String(isOpen)}
+            label={slideLabel}
+            icon={icon}
+            isDisabled={isDisabled}
+            onConfirm={onConfirm}
+          />
         </div>
       </Modal>
     </DialogPortal>
