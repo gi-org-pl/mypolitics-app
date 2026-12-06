@@ -1,7 +1,7 @@
 import type { StoreApi } from "zustand";
 
 import type { DeclaredGender, QuizOrientation } from "@/types/orientation";
-import type { QuizResult, ResultModule } from "@/types/results";
+import type { QuizResult, ResolvedResult, ResultModule } from "@/types/results";
 
 export type SurveyQuestionAnswerType =
   | "agree-or-disagree"
@@ -134,6 +134,13 @@ export interface SurveyResult extends QuizResult {
   id: string; // the identifier the result was asked for by; it seeds the region of its compass
   isCalculated: boolean;
   surveyId?: string; // the survey the result was handed in for
+}
+
+// A result calculated in the browser for a run that hands nothing in, with
+// what the result screen draws of it.
+export interface LocalResult {
+  result: SurveyResult;
+  resolved: ResolvedResult;
 }
 
 // How reading a result ended. An enum, like SurveyLoadStatus.
