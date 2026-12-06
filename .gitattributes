@@ -1,1 +1,2 @@
 src/locales/*/messages.po merge=union
+src/locales/*/debug.po merge=union

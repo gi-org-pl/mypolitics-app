@@ -1,12 +1,19 @@
+import { i18n } from "@lingui/core";
 import { lazy } from "react";
 
-// The panel is its own chunk: a session without the debug mode never loads
-// it, nor the utils only it uses.
-export const LazySurveyDebugPanel = lazy(() =>
-  import("./SurveyDebugPanel/SurveyDebugPanel").then(
-    ({ SurveyDebugPanel }) => ({ default: SurveyDebugPanel }),
-  ),
-);
+import { loadDebugMessages } from "@/utils/debug/loadDebugMessages";
+
+// The panel is its own chunk, and its texts a catalogue of their own: a
+// session without the debug mode never loads them, nor the utils only the
+// panel uses.
+export const LazySurveyDebugPanel = lazy(async () => {
+  const [{ SurveyDebugPanel }] = await Promise.all([
+    import("./SurveyDebugPanel/SurveyDebugPanel"),
+    loadDebugMessages(i18n),
+  ]);
+
+  return { default: SurveyDebugPanel };
+});
 
 // The place of the panel on the quiz page. On a narrow screen it follows the
 // questionnaire, so it never covers a question. On a wide one it stands to

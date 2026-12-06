@@ -4,6 +4,7 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it } from "vitest";
 
+import { DEFAULT_LANGUAGE } from "@/constants/common";
 import { DEBUG_ON, DEBUG_STORAGE_KEY } from "@/constants/debug";
 
 import { DebugMode } from "./DebugMode";
@@ -30,6 +31,23 @@ describe("<DebugMode />", () => {
       expect(
         await screen.findByRole("status", {}, { timeout: LAZY_LOAD_MS }),
       ).toHaveTextContent("Debug");
+    });
+  });
+
+  describe("given the app in English", () => {
+    afterEach(() => i18n.activate(DEFAULT_LANGUAGE));
+
+    it("loads the badge's texts with it, from the debug catalogue", async () => {
+      i18n.activate("en");
+      renderAt("/?debug");
+
+      expect(
+        await screen.findByRole(
+          "button",
+          { name: "Turn debug mode off" },
+          { timeout: LAZY_LOAD_MS },
+        ),
+      ).toBeInTheDocument();
     });
   });
 

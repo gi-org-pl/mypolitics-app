@@ -90,6 +90,7 @@ approval.
 |   |   |- [locale]/                # e.g. pl/, en/
 |   |       |- messages.po          # Gettext source — edit this (pl/ is generated, not committed)
 |   |       |- messages.ts          # Compiled output — never edit directly
+|   |       |- debug.po / debug.ts  # The same for the debug tools (`?debug`), loaded with them
 |   |- assets/
 |       |- icons/                   # SVGs
 |       |- images/                  # JPG, PNG, WebP, ...
@@ -447,6 +448,10 @@ assumptions about the frame it was drawn in.
   `src/locales/pl/messages.po` is **not committed**: `pl` is the source locale, so it only repeats the
   message ids. `yarn i18n:compile` (and so `build`, `dev`, `test`, `storybook`) generates it with
   `lingui extract --locale pl` before compiling; it is in `.gitignore`. Only `en` is translated by hand.
+- The debug tools (`?debug`: `DebugMode/DebugBadge`, `SurveyDebug/SurveyDebugPanel`) have a catalogue of
+  their own, `src/locales/{locale}/debug.po`, which `loadDebugMessages` loads together with their lazy
+  chunks, so the catalogues every page loads first do not carry their texts (the budget of #295). The
+  paths are listed in `lingui.config.js`; strings of those folders are translated in `en/debug.po`.
 - Workflow when adding/changing strings:
   1. Write the macro in source.
   2. `yarn i18n:extract` — updates `.po` files. The catalogues keep neither the source file nor the

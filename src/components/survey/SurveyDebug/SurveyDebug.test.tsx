@@ -4,6 +4,7 @@ import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it } from "vitest";
 
+import { DEFAULT_LANGUAGE } from "@/constants/common";
 import { debugSurvey } from "@/utils/survey/debug/debugSurvey.fixtures";
 import { getSurveySessionStore } from "@/utils/survey/session/getSurveySessionStore";
 import { createStartedSession } from "@/utils/vitest/survey/createStartedSession";
@@ -42,6 +43,24 @@ describe("<SurveyDebug />", () => {
           { timeout: LAZY_LOAD_MS },
         ),
       ).toBeInTheDocument();
+    });
+
+    it("loads the panel's texts with it, from the debug catalogue", async () => {
+      i18n.activate("en");
+
+      try {
+        renderAt("/quizzes/mypolitics?debug");
+
+        expect(
+          await screen.findByRole(
+            "complementary",
+            { name: "Debug panel" },
+            { timeout: LAZY_LOAD_MS },
+          ),
+        ).toBeInTheDocument();
+      } finally {
+        i18n.activate(DEFAULT_LANGUAGE);
+      }
     });
 
     it("places it after the questionnaire, and beside the column, as tall as it, on a wide screen", async () => {

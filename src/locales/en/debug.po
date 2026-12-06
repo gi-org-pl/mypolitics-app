@@ -1,0 +1,157 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-06 01:13+0100\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Panel debugowania"
+msgstr "Debug panel"
+
+msgid "Tryb debugowania"
+msgstr "Debug mode"
+
+msgid "Auto-uzupełnianie"
+msgstr "Auto-fill"
+
+msgid "Lider"
+msgstr "Leader"
+
+msgid "Odpowiedzi i ich efekty"
+msgstr "Answers and their effects"
+
+msgid "Wypełnij do końca"
+msgstr "Fill to the end"
+
+msgid "Przejdź do pytania"
+msgstr "Go to question"
+
+msgid "Wyłącz tryb debugowania"
+msgstr "Turn debug mode off"
+
+msgid "Odpowiedzi jako JSON"
+msgstr "Answers as JSON"
+
+msgid "Wklej odpowiedzi"
+msgstr "Paste answers"
+
+msgid "Osie"
+msgstr "Axes"
+
+msgid "Wysyłka linku do wyniku"
+msgstr "Result link sending"
+
+msgid "tak"
+msgstr "yes"
+
+msgid "To nie są odpowiedzi w formacie JSON."
+msgstr "These are not answers in JSON."
+
+msgid "({score} pkt)"
+msgstr "({score} pts)"
+
+msgid "Kopiuj odpowiedzi"
+msgstr "Copy answers"
+
+msgid "Ranking orientacji"
+msgstr "Orientation ranking"
+
+msgid "Wszystkie pytania są za Tobą."
+msgstr "Every question is done."
+
+msgid "Tryb builda"
+msgstr "Build mode"
+
+msgid "Losowe odpowiedzi"
+msgstr "Random answers"
+
+msgid "Wynik na żywo"
+msgstr "Live result"
+
+msgid "Przejdź"
+msgstr "Go"
+
+#. placeholder {0}: question.categoryId
+msgid "Kategoria: <0>{0}</0>"
+msgstr "Category: <0>{0}</0>"
+
+msgid "Build"
+msgstr "Build"
+
+msgid "Wyłącz"
+msgstr "Turn off"
+
+msgid "(waga {weight}: brak orientacji)"
+msgstr "(weight {weight}: no orientation)"
+
+msgid "Odpowiadaj jako"
+msgstr "Answer as"
+
+msgid "Bieżące pytanie"
+msgstr "Current question"
+
+msgid "Zwiń"
+msgstr "Collapse"
+
+msgid "Wczytaj odpowiedzi"
+msgstr "Load answers"
+
+msgid "Wszystkie"
+msgstr "All"
+
+msgid "Pozostałe"
+msgstr "Remaining"
+
+msgid "Ukończony quiz zapisuje się jak każdy inny wynik i liczy się w statystykach."
+msgstr "A finished quiz is saved like any other result and counts in the statistics."
+
+msgid "Mocki quizów"
+msgstr "Quiz mocks"
+
+msgid "Rozwiń"
+msgstr "Expand"
+
+msgid "Brak"
+msgstr "None"
+
+msgid "Debug"
+msgstr "Debug"
+
+msgid "Statystyki odpowiedzi"
+msgstr "Answer counts"
+
+msgid "Język"
+msgstr "Language"
+
+msgid "Adres API"
+msgstr "API address"
+
+msgid "Zakres"
+msgstr "Scope"
+
+msgid "Skopiowano."
+msgstr "Copied."
+
+msgid "Brak (najbliżej: {name} {value})"
+msgstr "None (closest: {name} {value})"
+
+#. placeholder {0}: question.id
+msgid "Pytanie {number} z {all}: <0>{0}</0>"
+msgstr "Question {number} of {all}: <0>{0}</0>"
+
+msgid "(waga {weight}: {names})"
+msgstr "(weight {weight}: {names})"
+
+msgid "Dane do wysłania"
+msgstr "Hand-in payload"
+
+msgid "Nie udało się skopiować."
+msgstr "Could not copy."
+
+msgid "nie"
+msgstr "no"
+
+msgid "Postęp"
+msgstr "Progress"
