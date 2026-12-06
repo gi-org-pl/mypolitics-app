@@ -18,6 +18,8 @@ export const createOfflineAuthClient = (
     requestPasswordReset: async () => ({ kind: "failed" }),
     confirmPasswordReset: async () => ({ kind: "failed" }),
     acceptTerms: async () => ({ kind: "failed" }),
+    updateAccount: async () => ({ kind: "failed" }),
+    signOutEverywhere: async () => ({ kind: "failed" }),
     signOut: async () => {
       session = null;
     },

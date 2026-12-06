@@ -11,6 +11,7 @@ import {
   HOME_FEATURED_QUIZ_SLUG,
   HOME_HIGHLIGHTED_QUIZ_SLUGS,
   HOME_PARTNER_SECTIONS,
+  HOME_PRESS,
 } from "@/constants/home";
 import { PATHS } from "@/constants/paths";
 import { QUIZ_CATALOGUE } from "@/constants/quiz-catalogue";
@@ -163,6 +164,24 @@ describe("<HomePage />", () => {
 
       for (const { title } of HOME_PARTNER_SECTIONS[0].partners) {
         expect(screen.getByRole("img", { name: title })).toBeInTheDocument();
+      }
+    });
+
+    it("shows the six highlighted publications about myPolitics, each a link that opens in a new tab", () => {
+      renderPage();
+
+      const links = within(
+        screen.getByRole("region", { name: "Piszą o nas" }),
+      ).getAllByRole("link");
+
+      expect(links.map((link) => link.getAttribute("href"))).toEqual(
+        HOME_PRESS.filter((entry) => entry.isHighlighted).map(
+          (entry) => entry.url,
+        ),
+      );
+      expect(links).toHaveLength(6);
+      for (const link of links) {
+        expect(link).toHaveAttribute("target", "_blank");
       }
     });
 

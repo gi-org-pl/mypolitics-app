@@ -3,6 +3,7 @@ import type { MetaArgs } from "react-router";
 import { HomeFeatured } from "@/components/home/HomeFeatured/HomeFeatured";
 import { HomeFirstQuestion } from "@/components/home/HomeFirstQuestion/HomeFirstQuestion";
 import { HomeHero } from "@/components/home/HomeHero/HomeHero";
+import { HomePress } from "@/components/home/HomePress/HomePress";
 import { HomeQuizzes } from "@/components/home/HomeQuizzes/HomeQuizzes";
 import { PartnersList } from "@/components/home/PartnersList/PartnersList";
 import {
@@ -10,6 +11,7 @@ import {
   HOME_FIRST_QUESTION,
   HOME_HIGHLIGHTED_QUIZ_SLUGS,
   HOME_PARTNER_SECTIONS,
+  HOME_PRESS,
 } from "@/constants/home";
 import { HOME_HEAD } from "@/constants/page-heads";
 import { PATHS } from "@/constants/paths";
@@ -75,6 +77,8 @@ export default function HomePage() {
       {featured && (
         <HomeFirstQuestion quiz={featured} question={HOME_FIRST_QUESTION} />
       )}
+
+      <HomePress entries={HOME_PRESS} />
     </div>
   );
 }

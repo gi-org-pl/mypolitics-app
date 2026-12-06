@@ -12,35 +12,39 @@ import myPoliticsBackground from "@/assets/images/home/quiz-card-mypolitics.webp
 import orientacjaBackground from "@/assets/images/home/quiz-card-orientacja-seksualna.webp";
 import muzykaBackground from "@/assets/images/home/quiz-card-preferencje-muzyczne.webp";
 import adPersonamLogo from "@/assets/images/partners/ad-personam.png";
-import androidLogo from "@/assets/images/partners/android-com-pl.png";
-import antywebLogo from "@/assets/images/partners/antyweb.png";
-import cyberDefenceLogo from "@/assets/images/partners/cyberdefence24.png";
+import androidLogo from "@/assets/images/partners/android-com-pl.png?no-inline";
+import antywebLogo from "@/assets/images/partners/antyweb.png?no-inline";
+import cyberDefenceLogo from "@/assets/images/partners/cyberdefence24.png?no-inline";
 import demagogLogo from "@/assets/images/partners/demagog.png";
-import doRzeczyLogo from "@/assets/images/partners/do-rzeczy.png";
+import doRzeczyLogo from "@/assets/images/partners/do-rzeczy.png?no-inline";
 import namZalezyLogo from "@/assets/images/partners/nam-zalezy.png";
-import nowyLadLogo from "@/assets/images/partners/nowy-lad.png";
-import obserwatorLogo from "@/assets/images/partners/obserwator-gospodarczy.png";
-import onetLogo from "@/assets/images/partners/onet.png";
+import nowyLadLogo from "@/assets/images/partners/nowy-lad.png?no-inline";
+import obserwatorLogo from "@/assets/images/partners/obserwator-gospodarczy.png?no-inline";
+import onetLogo from "@/assets/images/partners/onet.png?no-inline";
 import orbLogo from "@/assets/images/partners/orb.png";
 import otwartaKonserwaLogo from "@/assets/images/partners/otwarta-konserwa.png";
 import futureFoundationLogo from "@/assets/images/partners/our-future-foundation.png";
-import politologiaLogo from "@/assets/images/partners/politologia-org.png";
-import politykaLogo from "@/assets/images/partners/polityka.png";
+import politologiaLogo from "@/assets/images/partners/politologia-org.png?no-inline";
+import politykaLogo from "@/assets/images/partners/polityka.png?no-inline";
 import politykaInsightLogo from "@/assets/images/partners/polityka-insight.png";
 import polskieRadioLogo from "@/assets/images/partners/polskie-radio.png";
 import przekanalLogo from "@/assets/images/partners/przekanal.png";
 import radioWarszawaLogo from "@/assets/images/partners/radio-warszawa.png";
-import radioWnetLogo from "@/assets/images/partners/radio-wnet.png";
-import szopDemaskujeLogo from "@/assets/images/partners/szop-demaskuje.png";
-import tvRepublikaLogo from "@/assets/images/partners/tv-republika.png";
+import radioWnetLogo from "@/assets/images/partners/radio-wnet.png?no-inline";
+import szopDemaskujeLogo from "@/assets/images/partners/szop-demaskuje.png?no-inline";
+import tvRepublikaLogo from "@/assets/images/partners/tv-republika.png?no-inline";
 import tysolLogo from "@/assets/images/partners/tysol.png";
 import naukowyBelkotLogo from "@/assets/images/partners/uwaga-naukowy-belkot.png";
 import wojnaIdeiLogo from "@/assets/images/partners/wojna-idei.png";
 import wpWiadomosciLogo from "@/assets/images/partners/wp-wiadomosci.png";
-import wprostLogo from "@/assets/images/partners/wprost.png";
-import zgrzytLogo from "@/assets/images/partners/zgrzyt.png";
+import wprostLogo from "@/assets/images/partners/wprost.png?no-inline";
+import zgrzytLogo from "@/assets/images/partners/zgrzyt.png?no-inline";
 import type { PartnerSection } from "@/components/home/PartnersList/PartnersList.types";
-import type { HomeFirstQuestionData, HomeQuiz } from "@/types/home";
+import type {
+  HomeFirstQuestionData,
+  HomePressEntry,
+  HomeQuiz,
+} from "@/types/home";
 
 // The content of the home page is static until the API that serves it exists.
 
@@ -181,6 +185,142 @@ export const HOME_PARTNER_SECTIONS: PartnerSection[] = [
         www: "https://namzalezy.pl/",
       },
     ],
+  },
+];
+
+// The publications about myPolitics, the newest first: the outlet, the
+// headline as the outlet published it and the date of the publication, both
+// read from the publication itself (2026-12-06). Only those with a date that
+// could be checked. The six highlighted are the cards of the home page; the
+// others open under "Wszystkie publikacje". The logos are separate files
+// (`?no-inline`), loaded with the cards instead of inside the script.
+export const HOME_PRESS: readonly HomePressEntry[] = [
+  {
+    outlet: "Obserwator Gospodarczy",
+    logoUrl: obserwatorLogo,
+    headline: "Przyjęcie euro przez Polskę? Młodzi są stanowczo na nie!",
+    date: "2025-05-31",
+    url: "https://obserwatorgospodarczy.pl/2025/05/31/przyjecie-euro-przez-polske-mlodzi-sa-stanowczo-na-nie/",
+    kind: "article",
+  },
+  {
+    outlet: "politologia.org",
+    logoUrl: politologiaLogo,
+    headline:
+      "Quiz polityczny myPolitics – fenomen kampanii prezydenckiej 2025",
+    date: "2025-05-29",
+    url: "https://www.politologia.org/2025/05/29/quiz-polityczny-mypolitics-fenomen-kampanii-prezydenckiej-2025",
+    kind: "article",
+  },
+  {
+    outlet: "TV Republika",
+    logoUrl: tvRepublikaLogo,
+    headline:
+      "Latarnik wyborczy myPolitics – internetowy quiz, który pokaże, do którego z kandydatów na Prezydenta RP jest Ci najbliżej",
+    date: "2025-05-23",
+    url: "https://tvrepublika.pl/Polska/Test-preferencji-przed-II-tura-Wyborow-Prezydenckich-2025/189507",
+    kind: "article",
+    isHighlighted: true,
+  },
+  {
+    outlet: "Szop Demaskuje",
+    logoUrl: szopDemaskujeLogo,
+    headline: "Jak boty wspierają kandydata na prezydenta Polski...",
+    date: "2025-05-16",
+    url: "https://youtu.be/CtCKA5PbAVE",
+    kind: "video",
+  },
+  {
+    outlet: "Zgrzyt",
+    logoUrl: zgrzytLogo,
+    headline: "WIELKI TEST POGLĄDÓW POLITYCZNYCH (WYBORY PREZYDENCKIE 2025)",
+    date: "2025-05-15",
+    url: "https://youtu.be/qfGTeHu4uss",
+    kind: "video",
+  },
+  {
+    outlet: "Do Rzeczy",
+    logoUrl: doRzeczyLogo,
+    headline:
+      "Oni nie czekają. Młodzi stworzyli najpopularniejsze narzędzie wyborcze w Polsce",
+    date: "2025-05-13",
+    url: "https://dorzeczy.pl/kraj/726312/oni-nie-czekaja-mlodzi-stworzyli-najpopularniejsze-narzedzie-wyborcze.html",
+    kind: "article",
+    isHighlighted: true,
+  },
+  {
+    outlet: "CyberDefence24",
+    logoUrl: cyberDefenceLogo,
+    headline:
+      "Problemy z quizem preferencji wyborczych. myPolitics wskazuje przyczynę",
+    date: "2025-05-12",
+    url: "https://cyberdefence24.pl/cyberbezpieczenstwo/problemy-z-quizem-preferencji-wyborczych-mypolitics-wskazuje-przyczyne",
+    kind: "article",
+  },
+  {
+    outlet: "Nowy Ład",
+    logoUrl: nowyLadLogo,
+    headline:
+      "Ponad 300 000 Polaków wzięło udział w quizie #Prezydencki2025 – największym narzędziu analitycznym na wybory prezydenckie 2025",
+    date: "2025-05-09",
+    url: "https://nlad.pl/ponad-300-000-polakow-wzielo-udzial-w-quizie-prezydencki2025-najwiekszym-narzedziu-analitycznym-na-wybory-prezydenckie-2025/",
+    kind: "article",
+    isHighlighted: true,
+  },
+  {
+    outlet: "Radio Wnet",
+    logoUrl: radioWnetLogo,
+    headline: "Quiz #Prezydencki2025. Czym jest?",
+    date: "2025-05-09",
+    url: "https://wnet.fm/2025/05/09/quiz-prezydencki2025-czym-jest/",
+    kind: "article",
+  },
+  {
+    outlet: "Onet",
+    logoUrl: onetLogo,
+    headline:
+      "Kampania „Wybory bez oszustw” i quiz myPolitics w służbie faktom",
+    date: "2025-04-25",
+    url: "https://www.onet.pl/informacje/demagog/kampania-wybory-bez-oszustw-i-quiz-mypolitics-w-sluzbie-faktom/5sgekcm,30bc1058",
+    kind: "article",
+    isHighlighted: true,
+  },
+  {
+    outlet: "Wprost",
+    logoUrl: wprostLogo,
+    headline:
+      "Latarnik Wyborczy 2025. Te testy pokażą, na kogo powinieneś głosować",
+    date: "2025-04-25",
+    url: "https://www.wprost.pl/kraj/11998051/nie-wiesz-na-kogo-glosowac-skorzystaj-z-latarnika-wyborczego.html",
+    kind: "article",
+    isHighlighted: true,
+  },
+  {
+    outlet: "Android.com.pl",
+    logoUrl: androidLogo,
+    headline:
+      "Nie wiesz na kogo zagłosować? Oto nowy quiz wyborczy #Prezydencki2025",
+    date: "2025-04-25",
+    url: "https://android.com.pl/tech/920796-quiz-prezydencki-2025/",
+    kind: "article",
+  },
+  {
+    outlet: "Antyweb",
+    logoUrl: antywebLogo,
+    headline: "Nie wiesz, na kogo głosować? Ta strona ci pomoże",
+    date: "2025-04-24",
+    url: "https://antyweb.pl/latarnik-wyborczy-2025-juz-dostepny",
+    kind: "article",
+  },
+  {
+    outlet: "Polityka",
+    logoUrl: politykaLogo,
+    headline:
+      "Wyborcze quizy: kto je robi, ile są warte. Ciebie też zdziwił wynik?",
+    date: "2023-10-03",
+    url: "https://www.polityka.pl/tygodnikpolityka/kraj/2229640,1,wyborcze-quizy-kto-je-robi-ile-sa-warte-ciebie-tez-zdziwil-wynik.read",
+    kind: "article",
+    isHighlighted: true,
   },
 ];
 
