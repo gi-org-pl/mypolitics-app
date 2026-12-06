@@ -8,7 +8,7 @@
 // section shows. On a phone it fills the screen.
 export const ORIENTATION_FORM_CLASS_NAME = [
   "flex h-[85dvh] w-[65.5rem] max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-4xl p-0 shadow-none",
-  "max-md:h-dvh max-md:w-full max-md:max-w-none max-md:rounded-none max-md:border-0",
+  "max-md:h-dvh max-md:max-h-none max-md:w-full max-md:max-w-none max-md:rounded-none max-md:border-0",
   "[&>div:first-child]:shrink-0 [&>div:first-child]:items-center [&>div:first-child]:border-b [&>div:first-child]:border-gi-ash [&>div:first-child]:px-6 [&>div:first-child]:pt-6 [&>div:first-child]:pb-4 max-md:[&>div:first-child]:px-4 max-md:[&>div:first-child]:pt-4",
   "[&>div:nth-child(2)]:mt-0 [&>div:nth-child(2)]:min-h-0 [&>div:nth-child(2)]:flex-1 [&>div:nth-child(2)]:overflow-y-auto",
   "[&>div:last-child]:mt-0 [&>div:last-child]:shrink-0 [&>div:last-child]:border-t [&>div:last-child]:border-gi-ash [&>div:last-child]:px-6 [&>div:last-child]:py-4 max-md:[&>div:last-child]:px-4",

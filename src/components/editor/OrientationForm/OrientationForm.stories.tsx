@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn, userEvent, within } from "storybook/test";
 import { PHONE_MEDIA_QUERY } from "@/constants/layout";
 import { useMediaQuery } from "@/utils/dom/useMediaQuery";
+import { GlossaryContext } from "@/utils/glossary/glossaryContext";
 
 import { OrientationForm } from "./OrientationForm";
 import {
@@ -43,6 +44,14 @@ const meta = {
     onClose: fn(),
   },
   render: (args) => <WindowOrientationForm {...args} />,
+  decorators: [
+    // "Awatar" and "Symbol" open the glossary, which the editor provides.
+    (Story) => (
+      <GlossaryContext value={fn()}>
+        <Story />
+      </GlossaryContext>
+    ),
+  ],
 } satisfies Meta<typeof OrientationForm>;
 
 export default meta;
