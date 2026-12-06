@@ -131,7 +131,7 @@ export type CreateResultOutcome =
 // `resolveResult` as it is: its scores are empty until it is calculated, and
 // its answers are the ones handed in.
 export interface SurveyResult extends QuizResult {
-  id: string; // the identifier the result was asked for by
+  id: string; // the identifier the result was asked for by; it seeds the region of its compass
   isCalculated: boolean;
   surveyId?: string; // the survey the result was handed in for
 }

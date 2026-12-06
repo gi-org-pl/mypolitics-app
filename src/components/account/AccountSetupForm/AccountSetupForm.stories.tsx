@@ -59,14 +59,6 @@ export const SaveFailed: Story = {
   args: { hasSaveFailed: true },
 };
 
-export const Facebook: Story = {
-  args: { provider: "facebook" },
-};
-
-export const X: Story = {
-  args: { provider: "x" },
-};
-
 export const WithCloseButton: Story = {
   args: { onClose: fn() },
 };

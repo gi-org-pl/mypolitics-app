@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { MemoryRouter } from "react-router";
 import { INITIAL_VIEWPORTS } from "storybook/viewport";
 
 import { createOrientation } from "@/utils/vitest/createOrientation";
@@ -23,12 +24,20 @@ const orientations = [
 const meta = {
   title: "Quiz/QuizLandingBand",
   component: QuizLandingBand,
+  decorators: [
+    (Story) => (
+      <MemoryRouter>
+        <Story />
+      </MemoryRouter>
+    ),
+  ],
   parameters: {
     layout: "fullscreen",
     viewport: { options: INITIAL_VIEWPORTS },
   },
   args: {
     slug: "mypolitics",
+    start: { type: "survey", slug: "mypolitics" },
     survey: createSurvey({
       name: "Quiz Tożsamościowy",
       questions,

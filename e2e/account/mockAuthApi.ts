@@ -1,0 +1,90 @@
+import type { Page, Request, Route } from "@playwright/test";
+
+// The account endpoints of the API, answered in the browser. The session is
+// a flag of this mock, as the API's cookie would be: Google signs the person
+// in and sends them back to the site's home, as the API does, and signing out
+// ends it. Fictional account.
+export const MOCK_ACCOUNT = {
+  id: "0b6f3c4e-2d1a-4c55-9a3e-6f1d2b7c8e90",
+  email: "ala.nowak@example.com",
+  name: "Ala Nowak",
+  language: "pl",
+  status: "ACTIVE",
+  termsVersion: "2026-10-01",
+  termsAcceptedAt: "2026-10-01",
+  emailVerifiedAt: "2026-10-01",
+  termsUpToDate: true,
+  mfaEnabled: false,
+  signedInWith: "google",
+  createdAt: "2026-10-01",
+  roles: ["CREATOR"],
+};
+
+export interface AuthApiMock {
+  isSignedIn: () => boolean;
+  googleStarts: string[]; // the addresses a Google sign-in was started at
+}
+
+// A credentialed request is answered only with its own origin named, never
+// with "*".
+const corsHeaders = (request: Request): Record<string, string> => ({
+  "access-control-allow-origin": request.headers().origin ?? "*",
+  "access-control-allow-credentials": "true",
+  "access-control-allow-methods": "GET, POST, PUT, PATCH, DELETE, OPTIONS",
+  "access-control-allow-headers": "Content-Type, Authorization",
+});
+
+const answer = (route: Route, status: number, body?: unknown) =>
+  route.fulfill({
+    status,
+    headers: corsHeaders(route.request()),
+    contentType: "application/json",
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+
+export const mockAuthApi = async (
+  page: Page,
+  { signedIn = false }: { signedIn?: boolean } = {},
+): Promise<AuthApiMock> => {
+  let session = signedIn;
+  const googleStarts: string[] = [];
+
+  await page.route("**/v1/account/me", (route) => {
+    if (route.request().method() === "OPTIONS") return answer(route, 204);
+
+    return session
+      ? answer(route, 200, MOCK_ACCOUNT)
+      : answer(route, 401, { statusCode: 401, message: "Unauthorized" });
+  });
+
+  await page.route("**/v1/session", (route) => {
+    const method = route.request().method();
+
+    if (method === "OPTIONS") return answer(route, 204);
+    if (method !== "DELETE") return answer(route, 404);
+
+    session = false;
+
+    return answer(route, 204);
+  });
+
+  // The API's page that leads to Google and back: here it signs in at once
+  // and sends the browser to the site's home, as the API's callback does.
+  // WebKit cannot be answered with a redirect status by a route, so the page
+  // sends the browser on by itself.
+  await page.route("**/v1/session/google**", (route) => {
+    const address = route.request().url();
+    googleStarts.push(address);
+    session = true;
+
+    const home = JSON.stringify(new URL("/", page.url()).toString());
+
+    return route.fulfill({
+      status: 200,
+      contentType: "text/html",
+      body: `<!doctype html><script>location.replace(${home});</script>`,
+    });
+  });
+
+  return { isSignedIn: () => session, googleStarts };
+};

@@ -10,14 +10,16 @@ import type { OrientationMarkerProps } from "./OrientationMarker.types";
 // its true point, clipped to the map, and its image. Drawn whole, the image
 // sits in the middle of the disc. A map with several marks draws the layers
 // apart: every halo first, then every image, each image where the marker
-// layout put it, so no image covers another or the taker's dot.
+// layout put it, so no image covers another or the taker's dot. When the map
+// draws this side's region, the halo is left out.
 export const OrientationMarker = ({
   orientation,
   position,
   markerPosition,
   layer = "both",
+  hasHalo = true,
 }: OrientationMarkerProps) => {
-  if (layer === "marker") {
+  if (layer === "marker" || (layer === "both" && !hasHalo)) {
     return (
       <div
         data-testid="nolan-chart-comparison-marker"
@@ -28,6 +30,8 @@ export const OrientationMarker = ({
       </div>
     );
   }
+
+  if (!hasHalo) return null;
 
   return (
     <div className={MAP_CLIP_CLASS_NAME}>
