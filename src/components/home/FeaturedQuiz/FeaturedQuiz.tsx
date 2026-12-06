@@ -1,6 +1,6 @@
 import { FeaturedQuizBanner } from "@/components/quiz/FeaturedQuizBanner/FeaturedQuizBanner";
 
-import { HomeQuizCard } from "../HomeQuizCard/HomeQuizCard";
+import { HomeQuizCard } from "@/components/shared/HomeQuizCard/HomeQuizCard";
 import {
   BANNER_CLASS_NAME,
   WIDE_ROW_CLASS_NAME,

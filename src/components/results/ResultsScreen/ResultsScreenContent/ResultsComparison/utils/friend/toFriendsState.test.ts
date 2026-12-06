@@ -121,7 +121,11 @@ describe("toFriendsState()", () => {
   describe("given a link opened by someone who is not in it", () => {
     const state = toFriendsState(
       [moduleFriendResult, moduleSecondFriendResult],
-      createLinkedComparison([TAKER_ID, FRIEND_ID, SECOND_FRIEND_ID]),
+      createLinkedComparison([
+        { resultId: TAKER_ID },
+        { resultId: FRIEND_ID },
+        { resultId: SECOND_FRIEND_ID },
+      ]),
       moduleTaker,
       nameFriend,
     );

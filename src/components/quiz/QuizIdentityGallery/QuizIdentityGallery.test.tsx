@@ -26,7 +26,7 @@ describe("<QuizIdentityGallery />", () => {
       );
 
       expect(
-        screen.getByRole("heading", { level: 2, name: "Kim możesz być" }),
+        screen.getByRole("heading", { level: 2, name: "Tożsamości" }),
       ).toBeInTheDocument();
       expect(
         screen.getByRole("region", { name: "Tożsamości quizu" }),

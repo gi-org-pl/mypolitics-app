@@ -48,7 +48,10 @@ export const AI_CRAWLERS: readonly string[] = [
 // not reliably keep out of what they collect when only a `noindex` says so.
 // Results are open to them like to search engines (owner, 2026-12-05:
 // "indeksować też wyniki, nie zawierają danych osobowych").
-export const AI_CRAWLER_DISALLOWED_PATHS: readonly string[] = [PATHS.signIn()];
+export const AI_CRAWLER_DISALLOWED_PATHS: readonly string[] = [
+  PATHS.signIn(),
+  PATHS.legacySignIn,
+];
 
 // The link preview image of every quiz the app has a page for, drawn when the
 // app is built.

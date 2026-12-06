@@ -14,7 +14,11 @@ describe("toStoredFriends()", () => {
     it("returns everyone else, in the order kept", () => {
       expect(
         toStoredFriends(
-          createLinkedComparison([TAKER_ID, FRIEND_ID, SECOND_FRIEND_ID]),
+          createLinkedComparison([
+            { resultId: TAKER_ID },
+            { resultId: FRIEND_ID },
+            { resultId: SECOND_FRIEND_ID },
+          ]),
           TAKER_ID.toUpperCase(),
         ),
       ).toEqual([
@@ -26,7 +30,10 @@ describe("toStoredFriends()", () => {
 
   describe("given a comparison of friends only", () => {
     it("returns everyone", () => {
-      const stored = createLinkedComparison([FRIEND_ID, SECOND_FRIEND_ID]);
+      const stored = createLinkedComparison([
+        { resultId: FRIEND_ID },
+        { resultId: SECOND_FRIEND_ID },
+      ]);
 
       expect(toStoredFriends(stored, TAKER_ID)).toEqual(stored.people);
     });

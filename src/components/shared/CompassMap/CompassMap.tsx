@@ -8,12 +8,15 @@ import { OrientationMarker } from "./OrientationMarker/OrientationMarker";
 import { QuadrantGrid } from "./QuadrantGrid/QuadrantGrid";
 import { TakerDot } from "./TakerDot/TakerDot";
 import { getMarkerPositions } from "./utils/getMarkerPositions";
+import { getSideRegion } from "./utils/getSideRegion";
 
 // The square map of a compass: four quadrants, the one the taker stands in
 // filled when the position is moderate or extreme, the route travelled so
-// far as a dotted line, the uncertainty region of the result when there is
-// one, then every halo - the taker's (the region takes its place) and the
-// hatched disc of each other side of a comparison at its true point - and
+// far as a dotted line, the uncertainty regions - of every other side of a
+// comparison that has one, in its colour, and the taker's, outlined when
+// there are others - then every halo - the taker's and the hatched disc of
+// each other side at its true point, each left out where its region is
+// drawn - and
 // above all of them the taker's dot and the mark of every other side. The dot
 // and the marks are placed by the marker layout, so none covers another; the
 // halos stay on the true points and may overlap. On a filled quadrant that is
@@ -53,6 +56,7 @@ export const CompassMap = ({
   const hasRegion = Boolean(
     position && region && region.length >= MIN_REGION_POINTS,
   );
+  const sideRegions = sides.map(getSideRegion);
 
   return (
     <div
@@ -63,7 +67,19 @@ export const CompassMap = ({
     >
       <QuadrantGrid quadrants={quadrants} filledQuadrant={filledQuadrant} />
       <CompassMapTrail trail={trail} />
-      {hasRegion && region && <CompassMapRegion region={region} />}
+      {sideRegions.map(
+        (sideRegion, index) =>
+          sideRegion && (
+            <CompassMapRegion
+              key={sides[index].orientation?.id ?? index}
+              region={sideRegion.region}
+              color={sideRegion.color}
+            />
+          ),
+      )}
+      {hasRegion && region && (
+        <CompassMapRegion region={region} isOutlined={sides.length > 0} />
+      )}
       {position && (
         <TakerDot
           position={position}
@@ -78,6 +94,7 @@ export const CompassMap = ({
           orientation={side.orientation}
           position={side.position}
           layer="halo"
+          hasHalo={sideRegions[index] === null}
         />
       ))}
       {position && (

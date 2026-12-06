@@ -1,5 +1,6 @@
 import { fireEvent, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import type { SignInError } from "@/types/auth";
 import { goToUrl } from "@/utils/url/goToUrl";
 import { createFakeAuthClient } from "@/utils/vitest/auth/createFakeAuthClient";
 import { createSessionValue } from "@/utils/vitest/auth/createSessionValue";
@@ -11,9 +12,14 @@ vi.mock("@/utils/url/goToUrl", () => ({ goToUrl: vi.fn() }));
 
 const GOOGLE_URL = "https://api.mypolitics.test/api/v1/session/google";
 
-const renderFlow = () =>
+const renderFlow = (error?: SignInError) =>
   renderWithSession(
-    <SignInFlow heading="Zaloguj się" description="Jedna linia" />,
+    <SignInFlow
+      heading="Zaloguj się"
+      description="Jedna linia"
+      returnTo="/"
+      error={error}
+    />,
     createSessionValue({
       client: createFakeAuthClient({
         getGoogleSignInUrl: vi.fn().mockReturnValue(GOOGLE_URL),
@@ -54,6 +60,22 @@ describe("SignInFlow", () => {
       expect(
         screen.getByRole("button", { name: "Czekamy na Google…" }),
       ).toBeInTheDocument();
+    });
+  });
+
+  describe("given an error of the last sign-in", () => {
+    it("shows it until Google is pressed again", () => {
+      renderFlow({ kind: "cancelled", provider: "google" });
+
+      expect(screen.getByRole("alert")).toHaveTextContent(
+        "Logowanie przerwane",
+      );
+
+      fireEvent.click(
+        screen.getByRole("button", { name: "Kontynuuj z Google" }),
+      );
+
+      expect(screen.queryByRole("alert")).toBeNull();
     });
   });
 });

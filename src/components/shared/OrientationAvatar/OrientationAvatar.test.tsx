@@ -65,6 +65,22 @@ describe("<OrientationAvatar />", () => {
     });
   });
 
+  describe("given the card size", () => {
+    it("is 36 px, and 44 px from the tablet up", () => {
+      renderAvatar({ ...AVATAR, size: "card" });
+
+      expect(getAvatar()).toHaveClass("size-9", "md:size-11");
+    });
+  });
+
+  describe("given the thumbnail size", () => {
+    it("is 44 px", () => {
+      renderAvatar({ ...AVATAR, size: "thumbnail" });
+
+      expect(getAvatar()).toHaveClass("size-11");
+    });
+  });
+
   describe("given the regular size", () => {
     it("draws a 32 px disc", () => {
       renderAvatar({ ...AVATAR, size: "regular" });

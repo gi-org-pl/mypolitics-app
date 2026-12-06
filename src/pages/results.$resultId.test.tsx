@@ -166,7 +166,7 @@ describe("<ResultsPage />", () => {
 
     it("opens the comparison tab, and keeps the link in the address of someone who is not in it", async () => {
       const router = renderPage(
-        `/results/${RESULT_ID}?porownaj=${RESULT_ID}.${OTHER_RESULT_ID}`,
+        `/results/${RESULT_ID}?compare=${RESULT_ID}.${OTHER_RESULT_ID}&name=&name=Ola`,
       );
 
       expect(
@@ -174,8 +174,18 @@ describe("<ResultsPage />", () => {
       ).toHaveAttribute("aria-selected", "true");
       await screen.findByRole("region", { name: "Zgodność" });
       expect(router.state.location.search).toBe(
-        `?porownaj=${RESULT_ID}.${OTHER_RESULT_ID}`,
+        `?compare=${RESULT_ID}.${OTHER_RESULT_ID}&name=&name=Ola`,
       );
+    });
+
+    it("still opens a link saved under the legacy parameter", async () => {
+      renderPage(
+        `/results/${RESULT_ID}?porownaj=${RESULT_ID}.${OTHER_RESULT_ID}`,
+      );
+
+      expect(
+        await screen.findByRole("tab", { name: "Tryb porównania" }),
+      ).toHaveAttribute("aria-selected", "true");
     });
 
     it("lets the link go once it joined the comparison of a result of this browser", async () => {
@@ -185,7 +195,7 @@ describe("<ResultsPage />", () => {
       });
 
       const router = renderPage(
-        `/results/${RESULT_ID}?porownaj=${RESULT_ID}.${OTHER_RESULT_ID}`,
+        `/results/${RESULT_ID}?compare=${RESULT_ID}.${OTHER_RESULT_ID}&name=&name=Ola&porownaj=${RESULT_ID}`,
       );
 
       await waitFor(() => expect(router.state.location.search).toBe(""));
@@ -194,7 +204,7 @@ describe("<ResultsPage />", () => {
     });
 
     it("ignores a link that cannot be read", async () => {
-      renderPage(`/results/${RESULT_ID}?porownaj=wyniki`);
+      renderPage(`/results/${RESULT_ID}?compare=wyniki`);
 
       expect(
         await screen.findByRole("tab", { name: "Twoje wyniki" }),

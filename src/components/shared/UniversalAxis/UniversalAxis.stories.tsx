@@ -32,12 +32,14 @@ const socialism: Orientation = {
   color: "#d5213d",
 };
 
+// A friend as the app draws them: a person in the first tint of a
+// comparison, with the default avatar the axis does not show.
 const friend: Orientation = {
   id: "friend",
   type: "person",
   name: "Ania",
   imageUrl: createAvatarUrl("#004554"),
-  color: "#004554",
+  color: "oklch(76.5% 0.177 163.223)",
 };
 
 const meta = {
@@ -100,6 +102,15 @@ export const ComparisonAhead: Story = {
   args: {
     start: { orientation: socialism, value: 25 },
     comparison: { orientation: friend, value: 77 },
+    marker: false,
+  },
+};
+
+// An orientation as the other side: its image on its colour.
+export const ComparisonOrientation: Story = {
+  args: {
+    start: { orientation: socialism, value: 25 },
+    comparison: { orientation: conservatism, value: 77 },
     marker: false,
   },
 };
@@ -458,7 +469,12 @@ export const GlyphWidestWithComparison: Story = {
       value: 62,
     },
     comparison: {
-      orientation: { ...friend, name: "Równość", imageUrl: GLYPHS.equality },
+      orientation: {
+        ...friend,
+        type: "ideology",
+        name: "Równość",
+        imageUrl: GLYPHS.equality,
+      },
       value: 30,
     },
     showLabels: true,

@@ -49,6 +49,7 @@ describe("toRobotsTxt()", () => {
     it("keeps sign-in away from every crawler of language models, and lets them read results", () => {
       for (const crawler of AI_CRAWLERS) {
         expect(groupOf(robots, crawler)).toEqual([
+          "Disallow: /sign-in",
           "Disallow: /login",
           "Allow: /",
         ]);

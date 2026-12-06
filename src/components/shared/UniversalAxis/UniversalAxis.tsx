@@ -19,6 +19,7 @@ import { layoutAxisMarkers } from "@/utils/comparison/markers/layoutAxisMarkers"
 import { getImageKind } from "@/utils/url/getImageKind";
 
 import { AxisGroupMarker } from "./AxisGroupMarker/AxisGroupMarker";
+import { AxisPersonDisc } from "./AxisPersonDisc/AxisPersonDisc";
 import {
   GROUP_MARKER_GAP,
   GROUP_MARKER_SIZE,
@@ -121,7 +122,12 @@ const renderComparison = (
         data-testid="universal-axis-comparison-line"
         className={`absolute inset-y-0 left-[clamp(10.5px,calc(var(--axis-position)-0.5px),calc(100%-11.5px))] w-px bg-gi-primary ${MOVE_CLASS_NAME}`}
       />
-      {comparison.imageUrl ? (
+      {comparison.isPerson ? (
+        <AxisPersonDisc
+          color={comparison.color}
+          testId="universal-axis-comparison-image"
+        />
+      ) : comparison.imageUrl ? (
         <Avatar
           size="small"
           src={comparison.imageUrl}

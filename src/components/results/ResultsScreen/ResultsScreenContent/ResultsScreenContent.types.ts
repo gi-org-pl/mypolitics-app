@@ -9,4 +9,4 @@ export type ResultsScreenContentProps = Pick<
   ReadyResults,
   "survey" | "result" | "resolved"
 > &
-  Pick<ResultsComparisonProps, "linkIds" | "onLinkUsed">;
+  Pick<ResultsComparisonProps, "linkPeople" | "onLinkUsed">;

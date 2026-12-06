@@ -112,7 +112,7 @@ describe("SignInPanel", () => {
       renderPanel({
         view: {
           kind: "choose",
-          error: { kind: "window-closed", provider: "google" },
+          error: { kind: "cancelled", provider: "google" },
         },
       });
 

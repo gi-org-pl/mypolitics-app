@@ -184,3 +184,30 @@ const atAnExtreme = (
 
 export const AT_THE_TOP_RIGHT = atAnExtreme({ x: 1, y: 1 });
 export const AT_THE_BOTTOM_LEFT = atAnExtreme({ x: -1, y: -1 });
+
+// The uncertainty region of that result: a smooth ring of 12 points around
+// the position, wider across than up and down, as a spread result gives.
+export const RESULT_REGION: CompassPlanePoint[] = Array.from(
+  { length: 12 },
+  (_, index) => {
+    const angle = (index / 12) * 2 * Math.PI;
+
+    return {
+      x: Number((RESULT_POSITION.x + 0.24 * Math.cos(angle)).toFixed(4)),
+      y: Number((RESULT_POSITION.y + 0.17 * Math.sin(angle)).toFixed(4)),
+    };
+  },
+);
+
+// The result with its region: the zoom window holds the region too.
+export const RESULT_WITH_REGION: ResolvedNolanContributions = {
+  ...RESULT_CONTRIBUTIONS,
+  window: getZoomWindow([
+    { x: 0, y: 0 },
+    RESULT_POSITION,
+    ...RESULT_ARROWS.filter(({ kind }) => kind === "arrow").flatMap(
+      ({ from, to }) => [from, to],
+    ),
+    ...RESULT_REGION,
+  ]),
+};

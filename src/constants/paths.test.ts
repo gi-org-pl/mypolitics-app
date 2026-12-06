@@ -39,9 +39,9 @@ describe("PATHS.survey()", () => {
 
   describe("given a slug and a comparison link", () => {
     it("carries the link to join once the quiz is finished", () => {
-      expect(PATHS.survey("mypolitics", "a.b")).toBe(
-        "/surveys/mypolitics?porownaj=a.b",
-      );
+      expect(
+        PATHS.survey("mypolitics", new URLSearchParams({ compare: "a.b" })),
+      ).toBe("/surveys/mypolitics?compare=a.b");
     });
   });
 
@@ -63,11 +63,19 @@ describe("PATHS.result()", () => {
 
   describe("given a result identifier and a comparison link", () => {
     it("carries the people compared with the result", () => {
-      expect(PATHS.result("a", "a.b")).toBe("/results/a?porownaj=a.b");
+      expect(PATHS.result("a", new URLSearchParams({ compare: "a.b" }))).toBe(
+        "/results/a?compare=a.b",
+      );
     });
 
     it("keeps a link from changing the address", () => {
-      expect(PATHS.result("a", "b&c")).toBe("/results/a?porownaj=b%26c");
+      expect(
+        PATHS.result("a", new URLSearchParams({ compare: "b&c", name: "d#e" })),
+      ).toBe("/results/a?compare=b%26c&name=d%23e");
+    });
+
+    it("adds no query for an empty link", () => {
+      expect(PATHS.result("a", new URLSearchParams())).toBe("/results/a");
     });
   });
 

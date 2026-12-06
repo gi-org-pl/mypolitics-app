@@ -38,4 +38,18 @@ describe("toNolanComparison()", () => {
       });
     });
   });
+
+  describe("given the other result's region", () => {
+    it("hands it along, for the map to draw in the other's colour", () => {
+      const region = [
+        { x: 0.2, y: 0.1 },
+        { x: 0.1, y: 0.3 },
+        { x: -0.1, y: 0.1 },
+      ];
+
+      expect(toNolanComparison({ ...other, region }, FRIEND)?.region).toEqual(
+        region,
+      );
+    });
+  });
 });

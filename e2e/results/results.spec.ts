@@ -57,12 +57,16 @@ const getViewTab = (page: Page, name: string) =>
 const getQuestions = (page: Page) =>
   page.getByRole("main").getByRole("list", { name: "Pytania", exact: true });
 
-// The rows of the list of questions: one control per question.
-const getQuestionRows = (page: Page) => getQuestions(page).getByRole("button");
+// The rows of the list of questions: one item per question, with
+// everyone's answers in words (the chips of an answer are items too).
+const getQuestionRows = (page: Page) =>
+  getQuestions(page)
+    .getByRole("listitem")
+    .filter({ has: page.getByTestId("answer-words") });
 
-// One side of an opened question.
-const getSide = (page: Page, name: string) =>
-  getQuestions(page).getByRole("group", { name, exact: true });
+// The row of one question.
+const getQuestionRow = (page: Page, text: string) =>
+  getQuestionRows(page).filter({ hasText: text });
 
 // The marks of the friend on the bars of a module.
 const getFriendMarks = (page: Page, module: string) =>
@@ -609,23 +613,21 @@ test.describe("Feature: Results", () => {
       await expect(getViewTab(page, "Pytania")).toBeVisible();
     });
 
-    await test.step('When they choose "Pytania" and open the question the two answered differently', async () => {
+    await test.step('When they choose "Pytania"', async () => {
       await getViewTab(page, "Pytania").click();
       await expect(getQuestionRows(page)).toHaveCount(RESULT_QUESTIONS.length);
-      await getQuestionRows(page)
-        .filter({ hasText: RESULT_QUESTIONS[1].text })
-        .click();
     });
 
-    await test.step("Then they see their own answer and the friend's, in place of the modules", async () => {
-      await expect(getSide(page, "Ty")).toHaveText(/Częściowo za/);
-      await expect(getSide(page, "Znajomy")).toHaveText(/Zdecydowanie przeciw/);
+    await test.step("Then each question shows their own answer and the friend's, in place of the modules", async () => {
+      const row = getQuestionRow(page, RESULT_QUESTIONS[1].text);
+
+      await expect(row.getByTestId("answer-words")).toHaveText(
+        "Ty: Częściowo za. Znajomy: Zdecydowanie przeciw.",
+      );
       await expect(
-        getSide(page, "Znajomy").getByRole("img", {
-          name: "Niezgodność",
-          exact: true,
-        }),
+        row.getByRole("img", { name: "Niezgodność", exact: true }),
       ).toBeVisible();
+      await expect(row.getByRole("button")).toHaveCount(0);
       await expect(getModule(page, "Ideologie")).toHaveCount(0);
     });
 
@@ -848,7 +850,7 @@ test.describe("Feature: Results", () => {
 
     let link = "";
 
-    await test.step("Given a user compares their result with a friend and copies the link", async () => {
+    await test.step("Given a user compares their result with a friend they named and copies the link", async () => {
       await openPage(page, RESULT_PATH);
       await expectResult(page);
       await page
@@ -861,6 +863,12 @@ test.describe("Feature: Results", () => {
         })
         .fill(FRIEND_RESULT_ID);
       await expect(getAgreementBar(page)).toContainText("Ty i Znajomy");
+      await getButton(page, "Zmień nazwę: Znajomy").click();
+      await page
+        .getByRole("textbox", { name: "Nazwa: Znajomy", exact: true })
+        .fill("Ola");
+      await page.keyboard.press("Enter");
+      await expect(getAgreementBar(page)).toContainText("Ty i Ola");
       await getButton(page, "Zapisz jako link").click();
       await expect(getButton(page, "Link skopiowany")).toBeVisible();
 
@@ -870,10 +878,15 @@ test.describe("Feature: Results", () => {
       const address = new URL(copied ?? "");
 
       expect(address.pathname).toBe(RESULT_PATH);
-      expect(address.searchParams.get("porownaj")).toBe(
+      expect(address.searchParams.get("compare")).toBe(
         `${RESULT_ID}.${FRIEND_RESULT_ID}`,
       );
+      expect(address.searchParams.getAll("name")).toEqual(["", "Ola"]);
       link = `${address.pathname}${address.search}`;
+    });
+
+    await test.step("And after a moment the control offers the link again", async () => {
+      await expect(getButton(page, "Zapisz jako link")).toBeVisible();
     });
 
     // A fresh context: nothing of the first person's browser.
@@ -900,11 +913,11 @@ test.describe("Feature: Results", () => {
       await openPage(guest, link);
     });
 
-    await test.step("Then they see the two by neutral names, nobody being Ty, and an offer to join", async () => {
+    await test.step("Then they see the two by the names of the link, nobody being Ty, and an offer to join", async () => {
       const bar = getAgreementBar(guest);
 
       await expect(bar.getByTestId("summary-names")).toHaveText(
-        "Znajomy A i Znajomy B",
+        "Znajomy A i Ola",
       );
       await expect(
         bar.getByText("Zgadzają się w 50%", { exact: true }),
@@ -946,7 +959,7 @@ test.describe("Feature: Results", () => {
         bar
           .getByRole("list", { name: "Znajomi w porównaniu", exact: true })
           .getByRole("listitem"),
-      ).toHaveText(["Znajomy A", "Znajomy B"]);
+      ).toHaveText(["Znajomy A", "Ola"]);
       await expect(guest).toHaveURL(`/results/${LOW_MATCH_RESULT_ID}`);
     });
 
@@ -1105,39 +1118,20 @@ test.describe("Feature: Results", () => {
       await page.getByRole("button", { name: /^Różnice/ }).click();
     });
 
-    await test.step("Then only the question they disagree on is listed, collapsed", async () => {
+    await test.step("Then only the question they disagree on is listed, with their own answer and the answers that orientation stands for", async () => {
       // The taker chose an answer the orientation stands for in the second
       // question, and another one in the first.
+      const row = getQuestionRows(page).first();
+
       await expect(getQuestionRows(page)).toHaveText([
         new RegExp(`^${RESULT_QUESTIONS[0].text}`),
       ]);
-      await expect(getQuestionRows(page).first()).toHaveAttribute(
-        "aria-expanded",
-        "false",
+      await expect(row.getByTestId("answer-words")).toHaveText(
+        "Ty: Zdecydowanie za. Pragmatyczny centrysta: Częściowo przeciw, Zdecydowanie przeciw.",
       );
-    });
-
-    await test.step("When they open the first question", async () => {
-      await getQuestionRows(page).first().click();
-    });
-
-    await test.step("Then they see their own answer and the answers that orientation stands for, each with a cross", async () => {
-      const orientation = getSide(page, "Pragmatyczny centrysta");
-
-      await expect(getQuestionRows(page).first()).toHaveAttribute(
-        "aria-expanded",
-        "true",
-      );
-      await expect(getSide(page, "Ty").getByRole("listitem")).toHaveText([
-        "Zdecydowanie za",
-      ]);
-      await expect(orientation.getByRole("listitem")).toHaveText([
-        "Częściowo przeciw",
-        "Zdecydowanie przeciw",
-      ]);
       await expect(
-        orientation.getByRole("img", { name: "Niezgodność", exact: true }),
-      ).toHaveCount(2);
+        row.getByRole("img", { name: "Niezgodność", exact: true }),
+      ).toBeVisible();
     });
 
     await test.step("When they search for a question that is not listed", async () => {
