@@ -93,7 +93,7 @@ jobs:
     # A full commit SHA, like frontend-ci in build-frontend.yml. The head of
     # gi-org-pl/frontend-workflows#26 (jobs per project and shard), until it
     # is merged and released.
-    uses: gi-org-pl/frontend-workflows/.github/workflows/frontend-e2e.yml@041f7845b7e42cd57550e8158c6fbfece030abff # PR #26
+    uses: gi-org-pl/frontend-workflows/.github/workflows/frontend-e2e.yml@ddff910c856e51cc456ec7aaac0fee46dfb8089a # PR #26
     with:
       install_args: --network-concurrency 1
       projects: chromium firefox webkit
