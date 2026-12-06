@@ -3,7 +3,10 @@ import { useEffect, useRef, useState } from "react";
 
 import { ACCOUNT_TERMS_VERSION } from "@/constants/auth";
 import type { AccountSetup, IdentityProvider } from "@/types/auth";
-import { rememberSignInReturn } from "@/utils/auth/signInReturn";
+import {
+  forgetSignInReturn,
+  rememberSignInReturn,
+} from "@/utils/auth/signInReturn";
 import { toAccountLanguage } from "@/utils/auth/toAccountLanguage";
 import { useAuthSession } from "@/utils/auth/useAuthSession";
 import { goToUrl } from "@/utils/url/goToUrl";
@@ -55,6 +58,9 @@ export const useSignInFlow = ({
       if (!event.persisted) return;
 
       clearTimeout(leaveTimer.current);
+      // The person came back without signing in: the page to go on to is
+      // forgotten, so a later sign-in does not take them there.
+      forgetSignInReturn();
       setState((current) => (current.step === "setup" ? SETUP : CHOOSE));
       onBusyChange?.(false);
     };
