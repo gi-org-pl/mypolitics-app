@@ -218,8 +218,8 @@ msgstr "Check the inbox of {sentTo}, the spam folder too. The link works for 24 
 msgid "Milionom Polek i Polaków pomogliśmy poszerzyć świadomość polityczną poprzez quizy światopoglądowe."
 msgstr "We have helped millions of Poles broaden their political awareness through worldview quizzes."
 
-msgid "Zgodność par"
-msgstr "Agreement of pairs"
+#~ msgid "Zgodność par"
+#~ msgstr "Agreement of pairs"
 
 msgid "{questions, plural, one {# pytanie} few {# pytania} many {# pytań} other {# pytania}}"
 msgstr "{questions, plural, one {# question} other {# questions}}"
@@ -392,8 +392,8 @@ msgctxt "checkpoint-stats-against"
 msgid "Tezę „{thesis}” odrzuca tylko {percent}% osób. Ty też."
 msgstr "Only {percent}% of people reject the thesis “{thesis}”. So do you."
 
-msgid "{lowest}-{highest}%"
-msgstr "{lowest}-{highest}%"
+#~ msgid "{lowest}-{highest}%"
+#~ msgstr "{lowest}-{highest}%"
 
 msgid "Brakuje: wybierz oś poziomą i pionową"
 msgstr "Missing: pick a horizontal and a vertical axis"
@@ -1077,6 +1077,9 @@ msgstr "Sexual orientation"
 msgid "Wysyłka linku do wyniku"
 msgstr "Result link sending"
 
+msgid "Najbliższy wynik"
+msgstr "Closest result"
+
 msgid "tak"
 msgstr "yes"
 
@@ -1103,6 +1106,9 @@ msgstr "Pieces in the quiz's colours come together into an identity's avatar, an
 
 msgid "{direction} o {amount}"
 msgstr "{direction} by {amount}"
+
+msgid "Matryca zgodności"
+msgstr "Agreement matrix"
 
 msgid "Archetyp"
 msgstr "Archetype"
@@ -1207,8 +1213,8 @@ msgstr "Wrong code."
 msgid "Dbamy o Twoją prywatność. Dane z konta Google (w tym adres e-mail) nigdy nie będą powiązane z danymi o Twoich poglądach."
 msgstr "We care about your privacy. The data of your Google account (including your e-mail address) will never be linked to data about your views."
 
-msgid "Odpowiedzi"
-msgstr "Answers"
+#~ msgid "Odpowiedzi"
+#~ msgstr "Answers"
 
 msgid "Zaloguj się przez Google"
 msgstr "Sign in with Google"
@@ -1669,6 +1675,9 @@ msgstr "Visit our Instagram profile"
 
 msgid "Uwaga"
 msgstr "Note"
+
+msgid "Podsumowanie"
+msgstr "Summary"
 
 #~ msgid "Orientacja najbliższa uczestnikowi, pokazana jako postać z opisem."
 #~ msgstr "The orientation closest to the participant, shown as a figure with a description."
