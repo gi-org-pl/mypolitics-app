@@ -1,17 +1,15 @@
 import { useLingui } from "@lingui/react/macro";
 
-import plusIcon from "@/assets/icons/plus.svg";
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
-import { BUTTON_ICON_MASK_CLASS_NAME } from "@/constants/icon";
 import { TINT_CLASS_NAME } from "@/constants/motion";
-import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 
+import { SlotPlus } from "../SlotPlus/SlotPlus";
 import type { OrientationSlotAddProps } from "./OrientationSlotAdd.types";
 
-// The empty place of a slot: a dashed pill with a plus. It reads
-// "Orientacja" while the slot is empty, and is a compact circle after pills.
-// While a pill is dragged over the slot, it is where the pill lands: its
-// dashed edge turns dark and thick.
+// The empty place of a slot: a dashed pill with a plus in a grey circle. It
+// reads "Orientacja" while the slot is empty, and is a compact circle after
+// pills. While a pill is dragged over the slot, it is where the pill lands:
+// its dashed edge turns dark and thick on a grey tint.
 export const OrientationSlotAdd = ({
   isWide,
   isDropTarget = false,
@@ -29,14 +27,11 @@ export const OrientationSlotAdd = ({
       onClick={onAdd}
       aria-label={isWide ? undefined : label}
       title={isWide ? undefined : label}
-      className={`flex h-10 shrink-0 items-center justify-center gap-2 rounded-full border-dashed text-gi-primary hover:bg-gi-ash ${isDropTarget ? "border-2 border-gi-primary bg-gi-blue-lightest" : "border border-gi-gray"} ${isWide ? "px-3" : "w-10"} ${TINT_CLASS_NAME} ${FOCUS_CLASS_NAME}`}
+      className={`flex h-10 shrink-0 items-center gap-2 rounded-full border-dashed p-1 text-gi-primary ${isDropTarget ? "border-2 border-gi-primary bg-gi-ash" : "border-[1.5px] border-gi-gray bg-white hover:bg-gi-ash"} ${isWide ? "pe-3.5" : "w-10 justify-center"} ${TINT_CLASS_NAME} ${FOCUS_CLASS_NAME}`}
     >
-      <span
-        className={`${BUTTON_ICON_MASK_CLASS_NAME} size-4 mask-contain`}
-        style={getIconMaskStyle(plusIcon)}
-      />
+      <SlotPlus isDropTarget={isDropTarget} />
       {isWide && (
-        <span className="text-base leading-6 font-bold">
+        <span className="text-base leading-4.75 font-bold text-gi-primary/60">
           <span className="sr-only">{label}</span>
           <span aria-hidden="true">{t`Orientacja`}</span>
         </span>

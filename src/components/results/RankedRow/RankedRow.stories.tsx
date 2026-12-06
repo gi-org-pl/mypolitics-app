@@ -30,7 +30,7 @@ const friend: Orientation = {
   type: "person",
   name: "Ania",
   imageUrl: createImageUrl("#004554"),
-  color: "#004554",
+  color: "oklch(76.5% 0.177 163.223)", // the first tint of a comparison
 };
 
 const LONG_NAME =

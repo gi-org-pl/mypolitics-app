@@ -5,7 +5,7 @@ import { CopyOutcome } from "@/types/common";
 
 import { useComparisonLink } from "./useComparisonLink";
 
-const LINK = "https://mypolitics.pl/results/a?porownaj=a.b";
+const LINK = "https://mypolitics.pl/results/a?compare=a.b";
 
 const stubClipboard = (writeText: (text: string) => Promise<void>) =>
   vi.stubGlobal("navigator", { clipboard: { writeText } });
@@ -13,6 +13,7 @@ const stubClipboard = (writeText: (text: string) => Promise<void>) =>
 describe("useComparisonLink()", () => {
   afterEach(() => {
     vi.unstubAllGlobals();
+    vi.useRealTimers();
   });
 
   describe("given no link", () => {
@@ -47,6 +48,39 @@ describe("useComparisonLink()", () => {
       const { result } = renderHook(() => useComparisonLink(LINK));
 
       await act(async () => result.current.save?.());
+
+      expect(result.current.outcome).toBe(CopyOutcome.Failed);
+    });
+  });
+
+  describe("when a while passes after the link was copied", () => {
+    it("stops saying so after 2.5 s, and the link can be saved again", async () => {
+      vi.useFakeTimers();
+      stubClipboard(async () => undefined);
+
+      const { result } = renderHook(() => useComparisonLink(LINK));
+
+      await act(async () => result.current.save?.());
+      await act(() => vi.advanceTimersByTimeAsync(2400));
+
+      expect(result.current.outcome).toBe(CopyOutcome.Copied);
+
+      await act(() => vi.advanceTimersByTimeAsync(100));
+
+      expect(result.current.outcome).toBeUndefined();
+      expect(result.current.save).toBeDefined();
+    });
+
+    it("keeps saying a copy failed", async () => {
+      vi.useFakeTimers();
+      stubClipboard(async () => {
+        throw new Error("refused");
+      });
+
+      const { result } = renderHook(() => useComparisonLink(LINK));
+
+      await act(async () => result.current.save?.());
+      await act(() => vi.advanceTimersByTimeAsync(10_000));
 
       expect(result.current.outcome).toBe(CopyOutcome.Failed);
     });

@@ -99,7 +99,9 @@ export const NolanChart = ({
             region={region}
             otherOrientation={comparison?.orientation}
             otherPosition={otherPosition}
-            others={getOtherPositions(comparisons)}
+            others={getOtherPositions(
+              comparisons ?? (comparison ? [comparison] : undefined),
+            )}
           />
         </div>
         {isOpen && (
@@ -120,6 +122,7 @@ export const NolanChart = ({
           horizontalName={horizontalName}
           verticalName={verticalName}
           quadrants={quadrants}
+          region={region ?? undefined}
           isOpen={isHowOpen}
           onClose={closeHow}
         />

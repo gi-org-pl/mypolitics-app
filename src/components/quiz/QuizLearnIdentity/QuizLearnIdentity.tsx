@@ -3,6 +3,7 @@ import { useLingui } from "@lingui/react/macro";
 import { RankedRow } from "@/components/results/RankedRow/RankedRow";
 import { OrientationAvatar } from "@/components/shared/OrientationAvatar/OrientationAvatar";
 import {
+  QUIZ_LEARN_LOOP_REST_MS,
   QUIZ_LEARN_MOVE_CLASS_NAME,
   QUIZ_LEARN_STEP_MS,
 } from "@/constants/quiz-landing";
@@ -20,8 +21,9 @@ import { QuizLearnIdentityPiece } from "./QuizLearnIdentityPiece/QuizLearnIdenti
 
 // The identity: three pieces in the quiz's colours come together, the
 // identity's avatar appears in their place, then its name with its match on
-// the real row of a ranking. Played once, when half of it is on screen;
-// under reduced motion the last frame is drawn at once.
+// the real row of a ranking. Played in a loop once half of it has been on
+// screen, resting on the last frame between runs; under reduced motion the
+// last frame is drawn at once.
 export const QuizLearnIdentity = ({
   orientation,
   palette,
@@ -33,6 +35,7 @@ export const QuizLearnIdentity = ({
     IDENTITY_STEP_COUNT,
     QUIZ_LEARN_STEP_MS,
     !(isPlaying ?? isSeen),
+    QUIZ_LEARN_LOOP_REST_MS,
   );
 
   return (

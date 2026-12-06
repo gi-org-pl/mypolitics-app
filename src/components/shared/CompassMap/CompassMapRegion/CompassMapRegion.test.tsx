@@ -51,6 +51,37 @@ describe("<CompassMapRegion />", () => {
     });
   });
 
+  describe("given the taker's region beside others", () => {
+    it("draws it lighter, with a thin outline that keeps its width", () => {
+      const { container } = render(
+        <CompassMapRegion region={REGION} isOutlined />,
+      );
+      const outline = screen.getByTestId("nolan-chart-region");
+
+      expect(container.querySelector("svg")).toHaveClass(
+        "fill-gi-primary/15",
+        "stroke-gi-primary",
+      );
+      expect(outline).toHaveAttribute("stroke-width", "1.5");
+      expect(outline).toHaveAttribute("vector-effect", "non-scaling-stroke");
+    });
+  });
+
+  describe("given another person's colour", () => {
+    it("fills and outlines the region lightly in that colour", () => {
+      render(<CompassMapRegion region={REGION} color="#16a34a" />);
+
+      const region = screen.getByTestId("nolan-chart-comparison-region");
+
+      expect(region).toHaveAttribute("fill", "#16a34a");
+      expect(region).toHaveAttribute("stroke", "#16a34a");
+      expect(region).toHaveAttribute("fill-opacity", "0.12");
+      expect(
+        screen.queryByTestId("nolan-chart-region"),
+      ).not.toBeInTheDocument();
+    });
+  });
+
   describe("given fewer than 3 points", () => {
     it("draws nothing", () => {
       const { container } = render(

@@ -9,4 +9,5 @@ export interface OrientationPickerProps {
   variant?: "popover" | "sheet"; // sheet: the bottom sheet of a phone
   onDone: (ids: string[]) => void; // multi: "Gotowe"; single: the one picked
   onClose: () => void;
+  onClear?: () => void; // single mode: "Usuń orientację" takes the picked one away
 }

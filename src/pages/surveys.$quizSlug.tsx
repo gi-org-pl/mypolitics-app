@@ -8,7 +8,7 @@ import {
 import { Error404 } from "@/components/shared/Error404/Error404";
 import { SurveyDebug } from "@/components/survey/SurveyDebug/SurveyDebug";
 import { SurveyQuestionnaire } from "@/components/survey/SurveyQuestionnaire/SurveyQuestionnaire";
-import { COMPARISON_LINK_PARAM, PATHS } from "@/constants/paths";
+import { PATHS } from "@/constants/paths";
 import { SurveyLoadStatus } from "@/types/survey";
 import { useTrackEvent } from "@/utils/analytics/useTrackEvent";
 import { decodeComparisonLink } from "@/utils/comparison/link/decodeComparisonLink";
@@ -31,10 +31,10 @@ export const meta = ({ params, matches }: MetaArgs) =>
 // inside the app. The page reads two parameters. `?debug` turns on the debug
 // mode (`useDebugMode`): the quiz then has its debug panel after the
 // questionnaire, or beside the column on a wide screen. A comparison link
-// (COMPARISON_LINK_PARAM) is a comparison the taker joins: they are then taken
-// to their result compared with the people of that link. That address is
-// built from the result identifiers alone, so nothing else the address
-// carries can send the taker anywhere.
+// (`decodeComparisonLink`) is a comparison the taker joins: they are then
+// taken to their result compared with the people of that link. That address
+// is built from the result identifiers and the names alone, each one
+// encoded, so nothing else the address carries can send the taker anywhere.
 //
 // The spacing around the screen is the page's, and so is its width: one
 // centred column at every width, never wider than a comfortable line of text.
@@ -46,9 +46,7 @@ export default function SurveyPage() {
   const { quizSlug } = useParams();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const joinedIds = decodeComparisonLink(
-    searchParams.get(COMPARISON_LINK_PARAM),
-  );
+  const joinedPeople = decodeComparisonLink(searchParams);
   const { load, retry } = useSurvey(getProjectId(quizSlug));
   const track = useTrackEvent();
 
@@ -69,7 +67,7 @@ export default function SurveyPage() {
           navigate(
             PATHS.result(
               resultId,
-              joinedIds && toJoinedLink(resultId, joinedIds),
+              joinedPeople && toJoinedLink(resultId, joinedPeople),
             ),
           );
         }}

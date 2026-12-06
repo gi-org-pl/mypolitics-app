@@ -19,7 +19,7 @@ import { useResultsScreenState } from "./utils/useResultsScreenState";
 // address goes to the comparison tab.
 export const ResultsScreen = ({
   resultId,
-  linkIds,
+  linkPeople,
   onLinkUsed,
 }: ResultsScreenProps) => {
   const { state, retry } = useResultsScreenState(resultId);
@@ -33,7 +33,7 @@ export const ResultsScreen = ({
         survey={state.survey}
         result={state.result}
         resolved={state.resolved}
-        linkIds={linkIds}
+        linkPeople={linkPeople}
         onLinkUsed={onLinkUsed}
       />
     );
