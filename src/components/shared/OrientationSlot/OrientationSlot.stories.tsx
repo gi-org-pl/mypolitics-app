@@ -42,3 +42,25 @@ export const PhoneCompactEmpty: Story = {
 export const PhoneCompactFilled: Story = {
   args: { isCompact: true, orientations: [investments] },
 };
+
+export const StackedAtTheEnd: Story = {
+  args: {
+    orientations: [committee],
+    isStacked: true,
+    align: "end",
+    targetName: "Góra",
+  },
+};
+
+export const StackedEmpty: Story = {
+  args: { isStacked: true, targetName: "Dół" },
+};
+
+export const PhoneCompactStack: Story = {
+  args: {
+    orientations: [investments, committee],
+    isStacked: true,
+    isCompact: true,
+    targetName: "Dół",
+  },
+};
