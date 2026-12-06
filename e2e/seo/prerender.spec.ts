@@ -275,7 +275,7 @@ test.describe("Feature: Pages served as HTML to crawlers", () => {
     // everything but sign-in, results included.
     expect(robots.startsWith("User-agent: *\nAllow: /\n\n")).toBe(true);
     expect(robots).toContain(
-      "User-agent: Applebot-Extended\nDisallow: /login\nAllow: /\n",
+      "User-agent: Applebot-Extended\nDisallow: /sign-in\nDisallow: /login\nDisallow: /sign-up\nAllow: /\n",
     );
     expect(robots).not.toContain("/results");
   });

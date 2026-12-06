@@ -10,6 +10,9 @@ export interface SignInFlowProps {
   description: string;
   // The page to come back to after a provider that leaves the page.
   returnTo: string;
+  // The registration page shows the registration card instead of the
+  // sign-in card; Google and its step are the same.
+  mode?: "sign-in" | "sign-up";
   // Why the last sign-in did not work, shown until the next press.
   error?: SignInError;
   // The API asked for the declarations of a new account: open on the step.

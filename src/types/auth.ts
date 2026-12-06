@@ -220,3 +220,28 @@ export interface AccountClient {
   // Rejects when the session could not be ended.
   signOut: () => Promise<void>;
 }
+
+// The part of Cloudflare Turnstile's browser API the registration uses
+// (window.turnstile, from TURNSTILE_SCRIPT_URL).
+export interface TurnstileRenderOptions {
+  sitekey: string;
+  language?: string;
+  callback: (token: string) => void;
+  "expired-callback": () => void;
+  "error-callback": () => void;
+}
+
+export interface TurnstileApi {
+  render: (container: HTMLElement, options: TurnstileRenderOptions) => string;
+  reset: (widgetId: string) => void;
+  remove: (widgetId: string) => void;
+}
+
+// Why the registration was not accepted, as the card says it (the fields
+// the API refused are said under the fields).
+export type SignUpError =
+  | { kind: "captcha-failed" }
+  | { kind: "captcha-unavailable" }
+  | { kind: "terms-outdated" }
+  | { kind: "rate-limited"; retryAfterSeconds?: number }
+  | { kind: "failed" };

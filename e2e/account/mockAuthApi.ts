@@ -26,6 +26,7 @@ export const MOCK_PASSWORD = "dobre-haslo-123";
 export interface AuthApiMock {
   isSignedIn: () => boolean;
   googleStarts: string[]; // the addresses a Google sign-in was started at
+  registrations: unknown[]; // the bodies of the registrations sent
 }
 
 // A credentialed request is answered only with its own origin named, never
@@ -51,6 +52,7 @@ export const mockAuthApi = async (
 ): Promise<AuthApiMock> => {
   let session = signedIn;
   const googleStarts: string[] = [];
+  const registrations: unknown[] = [];
 
   await page.route("**/v1/account/me", (route) => {
     if (route.request().method() === "OPTIONS") return answer(route, 204);
@@ -87,6 +89,17 @@ export const mockAuthApi = async (
     return answer(route, 204);
   });
 
+  // A registration is accepted whatever the address, as the API does.
+  await page.route("**/v1/account", (route) => {
+    const method = route.request().method();
+
+    if (method === "OPTIONS") return answer(route, 204);
+    if (method !== "POST") return answer(route, 404);
+    registrations.push(route.request().postDataJSON());
+
+    return answer(route, 202);
+  });
+
   // The API's page that leads to Google and back: here it signs in at once
   // and sends the browser to the site's home, as the API's callback does.
   // WebKit cannot be answered with a redirect status by a route, so the page
@@ -105,5 +118,5 @@ export const mockAuthApi = async (
     });
   });
 
-  return { isSignedIn: () => session, googleStarts };
+  return { isSignedIn: () => session, googleStarts, registrations };
 };

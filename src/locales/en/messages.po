@@ -29,6 +29,9 @@ msgstr "This image is {0} × {1} px."
 msgid "Na razie wysłanie zmienia stan quizu tylko w tej przeglądarce. Do sprawdzających quiz trafi, gdy pojawią się konta."
 msgstr "For now, sending changes the quiz only in this browser. It will reach the reviewers once accounts arrive."
 
+msgid "Nie udało się założyć konta. Spróbuj jeszcze raz."
+msgstr "We could not create the account. Try again."
+
 msgctxt "checkpoint-new-trait"
 msgid "Nowość w kolekcji"
 msgstr "New in the collection"
@@ -166,6 +169,9 @@ msgstr "The result page has only its header"
 msgid "Zobaczysz, gdzie stoisz na mapie poglądów."
 msgstr "You will see where you stand on the map of views."
 
+msgid "Zaznacz pole Cloudflare jeszcze raz."
+msgstr "Tick the Cloudflare box again."
+
 msgctxt "checkpoint-position-puzzle-ask"
 msgid "Czas na typowanie"
 msgstr "Time to pick"
@@ -225,6 +231,9 @@ msgstr "Parts of the quiz"
 msgid "Kompas"
 msgstr "Compass"
 
+msgid "Załóż konto w myPolitics, żeby tworzyć własne quizy. Quizy rozwiążesz bez konta."
+msgstr "Create a myPolitics account to make your own quizzes. You can take quizzes without an account."
+
 msgctxt "checkpoint-axis-puzzle-ask"
 msgid "Która strona tej osi jest Ci bliższa? Wybierz jedną!"
 msgstr "Which side of this axis is closer to you? Pick one!"
@@ -234,6 +243,9 @@ msgstr "Type the 6-digit code from your authenticator app."
 
 msgid "Poznasz tożsamość, która najlepiej Cię opisuje."
 msgstr "You will meet the identity that describes you best."
+
+msgid "Nie udało się wysłać linku. Spróbuj jeszcze raz."
+msgstr "We could not send the link. Try again."
 
 msgid "Wycofać quiz ze sprawdzania?"
 msgstr "Withdraw the quiz from review?"
@@ -535,6 +547,9 @@ msgstr "Add modules, e.g. a ranking of orientations or a compass."
 msgid "Dół"
 msgstr "Bottom"
 
+msgid "Jak mamy się do Ciebie zwracać?"
+msgstr "What should we call you?"
+
 msgid "Porównaj"
 msgstr "Compare"
 
@@ -623,9 +638,15 @@ msgstr "Add an answer"
 msgid "<0>Quiz edukacyjny o tożsamości.</0> Poznaj czynniki, które według badań kształtują orientację."
 msgstr "<0>An educational quiz about identity.</0> Learn about the factors that, according to research, shape orientation."
 
+msgid "Wysłaliśmy link na {email}. Kliknij go w ciągu 24 godzin, żeby potwierdzić swój adres e-mail."
+msgstr "We sent a link to {email}. Open it within 24 hours to confirm your email address."
+
 msgctxt "checkpoint-axis-closeness-double"
 msgid "Twój wynik po stronie „{leading}” jest wyższy niż po stronie „{other}”!"
 msgstr "Your score on the “{leading}” side is higher than on the “{other}” side!"
+
+msgid "Rejestracja chwilowo nie działa"
+msgstr "Sign-up is not working right now"
 
 msgid "Wróć"
 msgstr "Go back"
@@ -699,6 +720,9 @@ msgstr "Strongly agree"
 msgctxt "checkpoint-axis-puzzle-hit"
 msgid "Jak dotąd wygrywa u Ciebie strona „{leading}”."
 msgstr "So far the “{leading}” side is winning for you."
+
+msgid "Poprzedni link został dezaktywowany"
+msgstr "The previous link no longer works"
 
 msgid "Zapisz swoje wyniki!"
 msgstr "Save your results!"
@@ -1501,6 +1525,9 @@ msgstr "With a friend"
 msgid "Bez kategorii"
 msgstr "No category"
 
+msgid "Odśwież stronę, przeczytaj nową wersję i spróbuj jeszcze raz."
+msgstr "Reload the page, read the new version and try again."
+
 msgid "Wyłącz"
 msgstr "Turn off"
 
@@ -1832,6 +1859,9 @@ msgstr "6 min"
 msgid "i"
 msgstr "and"
 
+msgid "Spróbuj za kilka minut albo załóż konto przez Google."
+msgstr "Try again in a few minutes, or create an account with Google."
+
 msgid "{name}: {value}%"
 msgstr "{name}: {value}%"
 
@@ -2045,6 +2075,9 @@ msgstr "Copying failed. Select the link and copy it by hand."
 msgid "Nie udało się odczytać obrazu."
 msgstr "The image could not be read."
 
+msgid "Sprawdź e-mail"
+msgstr "Check your email"
+
 msgid "Powyższe dane w przyszłości pozwolą Ci porównać się z innymi!"
 msgstr "This will let you compare yourself with others in the future!"
 
@@ -2108,6 +2141,9 @@ msgstr "Search orientations"
 msgctxt "checkpoint-position-puzzle-hit"
 msgid "{position} jest do Ciebie bardzo blisko na tym etapie quizu."
 msgstr "{position} is very close to you at this stage of the quiz."
+
+msgid "Imię"
+msgstr "Name"
 
 msgid "+10K osób"
 msgstr "+10K people"
@@ -2295,6 +2331,9 @@ msgctxt "checkpoint-axis-puzzle-ask"
 msgid "Jak myślisz?"
 msgstr "What do you think?"
 
+msgid "Regulamin się zmienił"
+msgstr "The terms have changed"
+
 msgid "Odpowiedzi przesuwają kropkę po mapie poglądów, aż stanie blisko środka mapy."
 msgstr "Answers move the dot across the map of views until it settles near the middle of the map."
 
@@ -2344,6 +2383,9 @@ msgstr "Quizzes"
 msgid "Jak doszedłeś do wyniku"
 msgstr "How you got your result"
 
+msgid "Masz już konto?"
+msgstr "Already have an account?"
+
 msgid "<0>Quiz dla wytrwałych.</0> Ponad 600 pytań, które prześwietlą Twoje poglądy w każdym szczególe."
 msgstr "<0>A quiz for the persistent.</0> Over 600 questions that examine your views in every detail."
 
@@ -2367,6 +2409,9 @@ msgstr "Visit our Telegram profile"
 
 msgid "Wyślij do sprawdzenia"
 msgstr "Send for review"
+
+msgid "Nie udało się potwierdzić, że nie jesteś botem"
+msgstr "We could not confirm that you are not a bot"
 
 msgid "Checkpoint"
 msgstr "Checkpoint"
