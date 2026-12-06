@@ -98,8 +98,8 @@ export const groupComparison: ComparingState = toFriendsState(
   nameFriend,
 );
 
-// The taker with five friends, the most a comparison takes: "Znajomy A" to
-// "E", answering in turn as the first friend and as the taker did.
+// The taker with five friends, the most a comparison takes, lettered A to E
+// and answering in turn as the first friend and as the taker did.
 const LARGE_GROUP_IDS = [
   FRIEND_ID,
   SECOND_FRIEND_ID,

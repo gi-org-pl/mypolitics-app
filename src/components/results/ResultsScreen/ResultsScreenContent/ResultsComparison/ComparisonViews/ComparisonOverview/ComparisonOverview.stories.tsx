@@ -66,7 +66,7 @@ export const Orientation: Story = {
   args: { comparison: identityOrientationComparison },
 };
 
-// A link opened by someone who is not in it: nobody is "Ty".
+// A link opened by someone who is not in it: nobody is the viewer.
 export const Linked: Story = {
   args: { ...moduleTaker, comparison: linkedComparison },
 };
