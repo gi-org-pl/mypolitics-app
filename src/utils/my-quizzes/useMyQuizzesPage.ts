@@ -5,10 +5,16 @@ import { importSurveyFromApi } from "@/services/draft-store/utils/api-import/imp
 import { getOwnerQuizzesHttp } from "@/services/owner-quizzes/client/getOwnerQuizzesHttp";
 import { listOwnedQuizzes } from "@/services/owner-quizzes/client/listOwnedQuizzes";
 import type { QuizDraftStore } from "@/types/draft-store";
-import type { MyQuiz, MyQuizPreview, MyQuizzesState } from "@/types/my-quizzes";
+import type {
+  MyQuiz,
+  MyQuizOperations,
+  MyQuizPreview,
+  MyQuizzesState,
+} from "@/types/my-quizzes";
 import { useAuthSession } from "@/utils/auth/useAuthSession";
 
 import { loadMyQuizPreview } from "./loadMyQuizPreview";
+import { useMyQuizOperations } from "./useMyQuizOperations";
 import { useMyQuizzes } from "./useMyQuizzes";
 
 export interface MyQuizzesPageValue {
@@ -17,6 +23,7 @@ export interface MyQuizzesPageValue {
   // Copies a quiz of the account into this browser's drafts; the new
   // draft's id, or nothing when the copy failed.
   copyToDevice: (quizId: string) => Promise<string | undefined>;
+  operations: MyQuizOperations;
 }
 
 // Everything the author's list at /editor reads and does, wired to the app:
@@ -48,5 +55,6 @@ export const useMyQuizzesPage = (store: QuizDraftStore): MyQuizzesPageValue => {
     state: useMyQuizzes(store, session, loadOwned),
     loadPreview,
     copyToDevice,
+    operations: useMyQuizOperations(store),
   };
 };

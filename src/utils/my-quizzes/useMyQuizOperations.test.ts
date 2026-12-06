@@ -1,0 +1,212 @@
+import { i18n } from "@lingui/core";
+import { I18nProvider } from "@lingui/react";
+import { renderHook } from "@testing-library/react";
+import { createElement, type ReactNode } from "react";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+import { createMemoryDraftStore } from "@/services/draft-store/client/createMemoryDraftStore";
+import { exportDraft } from "@/services/draft-store/utils/exportDraft";
+import { changeQuizStatus } from "@/services/owner-quizzes/client/changeQuizStatus";
+import { downloadTextFile } from "@/utils/file/downloadTextFile";
+import {
+  createTestDraft,
+  DRAFT_ID,
+} from "@/utils/quiz-draft/quizDraft.fixtures";
+
+import { useMyQuizOperations } from "./useMyQuizOperations";
+
+vi.mock("@/utils/file/downloadTextFile", () => ({ downloadTextFile: vi.fn() }));
+vi.mock("@/services/owner-quizzes/client/changeQuizStatus", () => ({
+  changeQuizStatus: vi.fn(),
+}));
+vi.mock("@/services/draft-store/utils/exportDraft", async (importOriginal) => ({
+  exportDraft: vi.fn(
+    (
+      await importOriginal<
+        typeof import("@/services/draft-store/utils/exportDraft")
+      >()
+    ).exportDraft,
+  ),
+}));
+
+const storeWithDraft = async (status: "draft" | "in_review" = "draft") => {
+  const store = createMemoryDraftStore();
+
+  await store.create({ ...createTestDraft(), status });
+
+  return store;
+};
+
+const wrapper = ({ children }: { children: ReactNode }) =>
+  createElement(I18nProvider, { i18n }, children);
+
+const render = (store: ReturnType<typeof createMemoryDraftStore>) =>
+  renderHook(() => useMyQuizOperations(store), { wrapper }).result.current;
+
+// A picked file as the browser gives it: its name and its text.
+const pickedFile = (read: () => Promise<string>) =>
+  ({ name: "quiz.json", text: read }) as unknown as File;
+
+describe("useMyQuizOperations()", () => {
+  beforeEach(() => vi.mocked(downloadTextFile).mockClear());
+
+  describe("when a draft is duplicated", () => {
+    it("stores a copy named in the language of the page", async () => {
+      const store = await storeWithDraft();
+
+      expect(await render(store).duplicate(DRAFT_ID)).toBe(true);
+
+      const titles = (await store.list()).map(({ title }) => title);
+      expect(titles).toContain("Jakie miasto chcesz? (kopia)");
+    });
+
+    it("answers false for a draft that is not there", async () => {
+      expect(await render(createMemoryDraftStore()).duplicate(DRAFT_ID)).toBe(
+        false,
+      );
+    });
+
+    it("answers false when the store throws", async () => {
+      const store = await storeWithDraft();
+      vi.spyOn(store, "load").mockRejectedValue(new Error("blocked"));
+
+      expect(await render(store).duplicate(DRAFT_ID)).toBe(false);
+    });
+  });
+
+  describe("when a draft is saved as a file", () => {
+    it("hands the browser its file", async () => {
+      const store = await storeWithDraft();
+
+      expect(await render(store).exportFile(DRAFT_ID)).toBe(true);
+      expect(downloadTextFile).toHaveBeenCalledWith(
+        "jakie-miasto-chcesz.json",
+        expect.stringContaining('"schemaVersion"'),
+      );
+    });
+
+    it("answers false for a draft that is not there", async () => {
+      expect(await render(createMemoryDraftStore()).exportFile(DRAFT_ID)).toBe(
+        false,
+      );
+      expect(downloadTextFile).not.toHaveBeenCalled();
+    });
+
+    it("answers false when the store throws", async () => {
+      const store = await storeWithDraft();
+      vi.spyOn(store, "load").mockRejectedValue(new Error("blocked"));
+
+      expect(await render(store).exportFile(DRAFT_ID)).toBe(false);
+    });
+
+    it("answers false when the file cannot be made", async () => {
+      const store = await storeWithDraft();
+      vi.mocked(exportDraft).mockRejectedValueOnce(new Error("blob"));
+
+      expect(await render(store).exportFile(DRAFT_ID)).toBe(false);
+    });
+  });
+
+  describe("when a draft is deleted", () => {
+    it("is gone from the store", async () => {
+      const store = await storeWithDraft();
+
+      expect(await render(store).remove(DRAFT_ID)).toBe(true);
+      expect(await store.list()).toEqual([]);
+    });
+
+    it("answers false when the store throws", async () => {
+      const store = await storeWithDraft();
+      vi.spyOn(store, "remove").mockRejectedValue(new Error("blocked"));
+
+      expect(await render(store).remove(DRAFT_ID)).toBe(false);
+    });
+  });
+
+  describe("when a draft waiting for review is taken back", () => {
+    it("is a draft again", async () => {
+      const store = await storeWithDraft("in_review");
+
+      expect(await render(store).withdrawDraft(DRAFT_ID)).toBe(true);
+      expect((await store.list())[0].status).toBe("draft");
+    });
+
+    it("answers false when the draft cannot be read", async () => {
+      const store = await storeWithDraft("in_review");
+      vi.spyOn(store, "load").mockRejectedValue(new Error("blocked"));
+
+      expect(await render(store).withdrawDraft(DRAFT_ID)).toBe(false);
+    });
+
+    it("answers false for a draft that does not wait", async () => {
+      const store = await storeWithDraft("draft");
+
+      expect(await render(store).withdrawDraft(DRAFT_ID)).toBe(false);
+    });
+
+    it("answers false for a draft that is not there", async () => {
+      expect(
+        await render(createMemoryDraftStore()).withdrawDraft(DRAFT_ID),
+      ).toBe(false);
+    });
+
+    it("answers false when the store throws", async () => {
+      const store = await storeWithDraft("in_review");
+      vi.spyOn(store, "withdraw").mockRejectedValue(new Error("blocked"));
+
+      expect(await render(store).withdrawDraft(DRAFT_ID)).toBe(false);
+    });
+  });
+
+  describe("when a quiz of the account changes its status", () => {
+    it("asks the API on the owner's client", async () => {
+      vi.mocked(changeQuizStatus).mockResolvedValue({
+        ok: true,
+        status: "IN_REVIEW",
+        reviewNote: null,
+      });
+
+      expect(
+        await render(createMemoryDraftStore()).changeStatus("a1", "IN_REVIEW"),
+      ).toEqual({ ok: true, status: "IN_REVIEW", reviewNote: null });
+      expect(changeQuizStatus).toHaveBeenCalledWith(
+        expect.anything(),
+        "a1",
+        "IN_REVIEW",
+      );
+    });
+  });
+
+  describe("when a quiz file is read", () => {
+    it("stores it as a new draft", async () => {
+      const store = createMemoryDraftStore();
+      const file = pickedFile(async () => JSON.stringify(createTestDraft()));
+
+      const imported = await render(store).importFile(file);
+
+      expect(imported.ok).toBe(true);
+      expect(await store.list()).toHaveLength(1);
+    });
+
+    it("refuses a file that cannot be read", async () => {
+      const file = pickedFile(() => Promise.reject(new Error("gone")));
+
+      expect(await render(createMemoryDraftStore()).importFile(file)).toEqual({
+        ok: false,
+        error: "not-json",
+      });
+    });
+
+    it("says the browser did not store it when the store throws", async () => {
+      const store = createMemoryDraftStore();
+      vi.spyOn(store, "putAsset").mockRejectedValue(new Error("quota"));
+      vi.spyOn(store, "create").mockRejectedValue(new Error("quota"));
+      const file = pickedFile(async () => JSON.stringify(createTestDraft()));
+
+      expect(await render(store).importFile(file)).toEqual({
+        ok: false,
+        error: "storage",
+      });
+    });
+  });
+});
