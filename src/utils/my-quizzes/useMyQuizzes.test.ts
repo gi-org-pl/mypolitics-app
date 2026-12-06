@@ -210,4 +210,40 @@ describe("useMyQuizzes()", () => {
       expect(store.listeners.size).toBe(0);
     });
   });
+
+  describe("given a draft whose copy is on the account", () => {
+    const copyOf = (surveyId: string): DraftSummary => ({
+      ...DRAFT_SUMMARY,
+      publication: { surveyId, isPublic: false },
+    });
+
+    it("lists the quiz once, as the draft", async () => {
+      const { result } = render(
+        createStore([copyOf(OWNED_QUIZ.id)]),
+        SIGNED_IN,
+      );
+
+      await waitFor(() => expect(result.current.account).toBe("ready"));
+
+      expect(result.current.quizzes.map(({ id }) => id)).toEqual(["d1"]);
+    });
+
+    it("lists the other quizzes of the account as before", async () => {
+      const { result } = render(createStore([copyOf("another")]), SIGNED_IN);
+
+      await waitFor(() => expect(result.current.account).toBe("ready"));
+
+      expect(result.current.quizzes.map(({ id }) => id)).toEqual(["d1", "a1"]);
+    });
+
+    it("lists the quiz again once its draft is gone", async () => {
+      const store = createStore([copyOf(OWNED_QUIZ.id)]);
+      const { result } = render(store, SIGNED_IN);
+
+      await waitFor(() => expect(result.current.account).toBe("ready"));
+      await act(async () => store.change([]));
+
+      expect(result.current.quizzes.map(({ id }) => id)).toEqual(["a1"]);
+    });
+  });
 });

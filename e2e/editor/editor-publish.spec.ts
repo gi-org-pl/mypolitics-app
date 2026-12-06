@@ -1,0 +1,183 @@
+import { expect, type Page, test } from "@playwright/test";
+
+import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
+import { openPage } from "../layout/openPage";
+import {
+  DRAFT_TITLE,
+  draftWithItems,
+  READY_DRAFT_ID,
+  readyDraft,
+} from "./draft.fixture";
+import { mockPublishApi, SURVEY_ID } from "./mockPublishApi";
+import { seedDrafts } from "./seedDrafts";
+
+startWithDecidedConsent();
+
+const REVIEW_NOTE = "Pytanie 2 podpowiada odpowiedź.";
+
+const titleField = (page: Page) =>
+  page.getByRole("textbox", { name: "Tytuł quizu", exact: true });
+
+// Drafts live in the browser: the scenario puts them there from a page of the
+// app, then opens the ready draft.
+const openReadyDraft = async (page: Page) => {
+  await openPage(page, "/editor/not-a-draft");
+  await seedDrafts(page, [draftWithItems, readyDraft]);
+  await openPage(page, `/editor/${READY_DRAFT_ID}`);
+  await expect(titleField(page)).toHaveValue(DRAFT_TITLE);
+};
+
+const sendForReview = async (page: Page) => {
+  await page.getByRole("button", { name: "Wyślij do sprawdzenia" }).click();
+  await page
+    .getByRole("dialog", { name: "Wysłać quiz do sprawdzenia?" })
+    .getByRole("button", { name: "Wyślij do sprawdzenia" })
+    .click();
+};
+
+const writesTo = (
+  writes: { method: string; path: string }[],
+  method: string,
+  path: string,
+) => writes.filter((write) => write.method === method && write.path === path);
+
+test.describe("Feature: Sending a draft to the API for review", () => {
+  test("Scenario: A creator sends a draft to the API and withdraws it", async ({
+    page,
+  }) => {
+    const api = await mockPublishApi(page);
+
+    await test.step("Given a signed-in creator with a ready draft", async () => {
+      await openReadyDraft(page);
+    });
+
+    await test.step("When the creator sends it for review", async () => {
+      await sendForReview(page);
+    });
+
+    await test.step("Then the API holds the quiz in review and the draft waits", async () => {
+      await expect(page.getByText("Quiz czeka na sprawdzenie")).toBeVisible();
+      const [created] = writesTo(api.writes, "POST", "/survey");
+      expect(created?.body).toMatchObject({
+        title: { pl: DRAFT_TITLE },
+        type: "COMMUNITY",
+        isPublic: false,
+      });
+      expect(
+        writesTo(api.writes, "PUT", `/survey/${SURVEY_ID}/status`).map(
+          ({ body }) => body,
+        ),
+      ).toEqual([{ status: "IN_REVIEW" }]);
+    });
+
+    await test.step("When the creator withdraws it", async () => {
+      await page.getByRole("button", { name: "Wycofaj, aby edytować" }).click();
+      await page
+        .getByRole("dialog", { name: "Wycofać quiz ze sprawdzania?" })
+        .getByRole("button", { name: "Wycofaj", exact: true })
+        .click();
+    });
+
+    await test.step("Then the API copy and the draft are drafts again", async () => {
+      await expect(titleField(page)).not.toHaveAttribute("readonly", "");
+      expect(
+        writesTo(api.writes, "PUT", `/survey/${SURVEY_ID}/status`).map(
+          ({ body }) => body,
+        ),
+      ).toEqual([{ status: "IN_REVIEW" }, { status: "DRAFT" }]);
+    });
+  });
+
+  test("Scenario: A reviewer returns the quiz with a note", async ({
+    page,
+  }) => {
+    const api = await mockPublishApi(page);
+
+    await test.step("Given a draft the creator sent for review", async () => {
+      await openReadyDraft(page);
+      await sendForReview(page);
+      await expect(page.getByText("Quiz czeka na sprawdzenie")).toBeVisible();
+    });
+
+    await test.step("When a reviewer returns it and the creator opens the list", async () => {
+      api.setStatus("DRAFT", REVIEW_NOTE);
+      await openPage(page, "/editor");
+    });
+
+    await test.step("Then the draft is listed once, with the note", async () => {
+      await expect(page.getByRole("main").getByRole("article")).toHaveCount(2);
+      await expect(page.getByText(REVIEW_NOTE)).toBeVisible();
+    });
+
+    await test.step("When the creator opens the draft", async () => {
+      await openPage(page, `/editor/${READY_DRAFT_ID}`);
+    });
+
+    await test.step("Then it can be edited again", async () => {
+      await expect(titleField(page)).not.toHaveAttribute("readonly", "");
+      await expect(
+        page.getByRole("button", { name: "Wyślij do sprawdzenia" }),
+      ).toBeVisible();
+    });
+  });
+
+  test("Scenario: The API does not take creators' quizzes yet", async ({
+    page,
+  }) => {
+    const api = await mockPublishApi(page, { creatorsAllowed: false });
+
+    await test.step("Given a signed-in creator with a ready draft", async () => {
+      await openReadyDraft(page);
+    });
+
+    await test.step("When the creator sends it for review", async () => {
+      await sendForReview(page);
+    });
+
+    await test.step("Then the draft waits in this browser, as before", async () => {
+      await expect(page.getByText("Quiz czeka na sprawdzenie")).toBeVisible();
+      expect(writesTo(api.writes, "POST", "/survey")).toHaveLength(1);
+      expect(
+        writesTo(api.writes, "PUT", `/survey/${SURVEY_ID}/status`),
+      ).toHaveLength(0);
+    });
+  });
+
+  test("Scenario: An admin's draft is never written to the API", async ({
+    page,
+  }) => {
+    const api = await mockPublishApi(page, { roles: ["CREATOR", "ADMIN"] });
+
+    await test.step("Given a signed-in admin with a ready draft", async () => {
+      await openReadyDraft(page);
+    });
+
+    await test.step("When the admin sends it for review", async () => {
+      await sendForReview(page);
+    });
+
+    await test.step("Then it waits in this browser and the API got nothing", async () => {
+      await expect(page.getByText("Quiz czeka na sprawdzenie")).toBeVisible();
+      expect(api.writes).toEqual([]);
+    });
+  });
+
+  test("Scenario: The API fails while the draft is sent", async ({ page }) => {
+    await mockPublishApi(page, { failSurvey: true });
+
+    await test.step("Given a signed-in creator with a ready draft", async () => {
+      await openReadyDraft(page);
+    });
+
+    await test.step("When the creator sends it and the API fails", async () => {
+      await sendForReview(page);
+    });
+
+    await test.step("Then the draft stays a draft and the line says it was not sent", async () => {
+      await expect(
+        page.getByText("Nie wysłano do sprawdzenia - spróbuj za chwilę"),
+      ).toBeVisible();
+      await expect(titleField(page)).not.toHaveAttribute("readonly", "");
+    });
+  });
+});

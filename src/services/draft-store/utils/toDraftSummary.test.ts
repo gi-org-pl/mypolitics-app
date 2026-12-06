@@ -30,4 +30,24 @@ describe("toDraftSummary()", () => {
       ).toBeUndefined();
     });
   });
+
+  describe("given a draft with a note of a reviewer", () => {
+    it("carries the note", () => {
+      const draft = { ...createTestDraft(), review: { note: "Fix the axes" } };
+
+      expect(toDraftSummary(draft, "x").reviewNote).toBe("Fix the axes");
+    });
+  });
+
+  describe("given a draft without a note, or with an empty one", () => {
+    it.each([
+      ["no review", undefined],
+      ["an empty note", { note: "" }],
+      ["a review without a note", {}],
+    ])("has no note for %s", (_, review) => {
+      const summary = toDraftSummary({ ...createTestDraft(), review }, "x");
+
+      expect(summary).not.toHaveProperty("reviewNote");
+    });
+  });
 });
