@@ -12,7 +12,8 @@ export type MyQuizFact = QuizFactChipProps & { key: string };
 
 // The facts on a card of the author's list: how many questions the quiz
 // has, and then how many results an approved quiz has gathered or, for any
-// other, when it last changed. A count that is not known is left out.
+// other, when it last changed. A count or a date that is not known is left
+// out.
 export const useMyQuizFacts = (
   quiz: MyQuiz,
   preview: MyQuizPreview | undefined,
@@ -54,9 +55,12 @@ export const useMyQuizFacts = (
         }),
       }),
     });
-  } else {
-    const changed = formatTimeAgo(quiz.changedAt, now, i18n.locale);
+    return facts;
+  }
 
+  const changed = formatTimeAgo(quiz.changedAt, now, i18n.locale);
+
+  if (changed) {
     facts.push({
       key: "changed",
       icon: pencilIcon,

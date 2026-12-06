@@ -90,4 +90,14 @@ describe("useMyQuizFacts()", () => {
       expect(keys).toEqual(["questions", "changed"]);
     });
   });
+
+  describe("given a last change that cannot be read", () => {
+    it("leaves the change out", () => {
+      expect(
+        facts(createMyQuiz({ questionCount: 3, changedAt: "?" })).map(
+          (f) => f.key,
+        ),
+      ).toEqual(["questions"]);
+    });
+  });
 });

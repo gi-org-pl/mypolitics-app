@@ -55,4 +55,10 @@ describe("formatTimeAgo()", () => {
       expect(formatTimeAgo(ago(-120), NOW, "en")).toBe("now");
     });
   });
+
+  describe("given a date that cannot be read", () => {
+    it("gives an empty text instead of throwing", () => {
+      expect(formatTimeAgo("not a date", NOW, "pl")).toBe("");
+    });
+  });
 });

@@ -13,16 +13,18 @@ const NOW_STEP = { unit: "second", seconds: Number.POSITIVE_INFINITY } as const;
 
 // How long ago a moment was, in the largest whole unit and the short words
 // of the language ("teraz", "5 min temu", "2 godz. temu", "wczoraj"). A moment in
-// the future - a clock ahead of this one - counts as now.
+// the future - a clock ahead of this one - counts as now; a date that cannot
+// be read gives an empty text.
 export const formatTimeAgo = (
   isoDateTime: string,
   now: Date,
   locale: string,
 ): string => {
-  const elapsed = Math.max(
-    0,
-    (now.getTime() - new Date(isoDateTime).getTime()) / 1000,
-  );
+  const time = new Date(isoDateTime).getTime();
+
+  if (Number.isNaN(time)) return "";
+
+  const elapsed = Math.max(0, (now.getTime() - time) / 1000);
   const step = UNITS.find(({ seconds }) => elapsed >= seconds) ?? NOW_STEP;
 
   return new Intl.RelativeTimeFormat(locale, {
