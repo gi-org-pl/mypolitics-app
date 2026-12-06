@@ -3,7 +3,7 @@ import { AuthEmailSentCard } from "@/components/account/AuthEmailSentCard/AuthEm
 import { SignUpPanel } from "@/components/account/SignUpPanel/SignUpPanel";
 import { TURNSTILE_SITE_KEY } from "@/constants/auth";
 import { PATHS } from "@/constants/paths";
-import { useResendNotice } from "@/utils/account/useResendNotice";
+import { useResendNotice } from "@/utils/account/request/useResendNotice";
 import type { SignInFlowSignUpProps } from "./SignInFlowSignUp.types";
 import { useRegistration } from "./utils/useRegistration";
 

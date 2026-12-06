@@ -3,7 +3,7 @@ import { useState } from "react";
 import type { SignUpValues } from "@/components/account/SignUpForm/SignUpForm.types";
 import { ACCOUNT_TERMS_VERSION } from "@/constants/auth";
 import type { RegisterOutcome, SignUpError } from "@/types/auth";
-import { settleRequest } from "@/utils/account/settleRequest";
+import { settleRequest } from "@/utils/account/request/settleRequest";
 import { toAccountLanguage } from "@/utils/auth/toAccountLanguage";
 import { useAuthSession } from "@/utils/auth/useAuthSession";
 import type { RegistrationState } from "../SignInFlowSignUp.types";

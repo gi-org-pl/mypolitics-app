@@ -1,6 +1,6 @@
 import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import { toRetryMinutes } from "@/utils/account/toRetryMinutes";
+import { toRetryMinutes } from "@/utils/account/request/toRetryMinutes";
 import type {
   MfaCodeError,
   MfaCodeIssue,

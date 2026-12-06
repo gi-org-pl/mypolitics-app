@@ -1,6 +1,6 @@
 import { type FormEvent, useRef, useState } from "react";
 import type { FieldIssue } from "@/types/auth";
-import { getEmailIssue } from "@/utils/account/getEmailIssue";
+import { getEmailIssue } from "@/utils/account/field-issue/getEmailIssue";
 
 interface EmailRequestFormOptions {
   isLocked: boolean; // a request is on its way: a press does nothing

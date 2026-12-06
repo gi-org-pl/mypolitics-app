@@ -1,7 +1,7 @@
 import { type FormEvent, useRef, useState } from "react";
 import type { PasswordCredentials } from "@/types/auth";
-import { getEmailIssue } from "@/utils/account/getEmailIssue";
-import { getPasswordIssue } from "@/utils/account/getPasswordIssue";
+import { getEmailIssue } from "@/utils/account/field-issue/getEmailIssue";
+import { getPasswordIssue } from "@/utils/account/field-issue/getPasswordIssue";
 import type { PasswordSignInIssues } from "../PasswordSignInForm.types";
 
 interface PasswordSignInFormOptions {

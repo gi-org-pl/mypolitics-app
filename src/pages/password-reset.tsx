@@ -2,7 +2,7 @@ import type { MetaArgs } from "react-router";
 import { PasswordResetFlow } from "@/components/account/PasswordResetFlow/PasswordResetFlow";
 import { PASSWORD_RESET_HEAD } from "@/constants/page-heads";
 import { PATHS } from "@/constants/paths";
-import { useHashToken } from "@/utils/account/useHashToken";
+import { useHashToken } from "@/utils/account/email-link/useHashToken";
 import { getPageMeta } from "@/utils/document/getPageMeta";
 
 export const meta = ({ matches }: MetaArgs) =>

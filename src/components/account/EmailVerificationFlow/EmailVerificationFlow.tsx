@@ -6,8 +6,8 @@ import { AuthNotice } from "@/components/account/AuthNotice/AuthNotice";
 import { EmailRequestForm } from "@/components/account/EmailRequestForm/EmailRequestForm";
 import { NewPasswordForm } from "@/components/account/NewPasswordForm/NewPasswordForm";
 import { PATHS } from "@/constants/paths";
-import { useRequestFailureNotice } from "@/utils/account/useRequestFailureNotice";
-import { useResendNotice } from "@/utils/account/useResendNotice";
+import { useRequestFailureNotice } from "@/utils/account/request/useRequestFailureNotice";
+import { useResendNotice } from "@/utils/account/request/useResendNotice";
 import type { EmailVerificationFlowProps } from "./EmailVerificationFlow.types";
 import { useEmailVerification } from "./utils/useEmailVerification";
 

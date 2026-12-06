@@ -8,8 +8,8 @@ import { AuthProviderButtons } from "@/components/account/AuthProviderButtons/Au
 import { EmailRequestForm } from "@/components/account/EmailRequestForm/EmailRequestForm";
 import { NewPasswordForm } from "@/components/account/NewPasswordForm/NewPasswordForm";
 import { PATHS } from "@/constants/paths";
-import { useRequestFailureNotice } from "@/utils/account/useRequestFailureNotice";
-import { useResendNotice } from "@/utils/account/useResendNotice";
+import { useRequestFailureNotice } from "@/utils/account/request/useRequestFailureNotice";
+import { useResendNotice } from "@/utils/account/request/useResendNotice";
 import { useGoogleSignInLeave } from "@/utils/auth/useGoogleSignInLeave";
 import type { PasswordResetFlowProps } from "./PasswordResetFlow.types";
 import { usePasswordReset } from "./utils/usePasswordReset";

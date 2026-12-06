@@ -1,6 +1,6 @@
-import { getEmailIssue } from "@/utils/account/getEmailIssue";
-import { getNameIssue } from "@/utils/account/getNameIssue";
-import { getPasswordIssue } from "@/utils/account/getPasswordIssue";
+import { getEmailIssue } from "@/utils/account/field-issue/getEmailIssue";
+import { getNameIssue } from "@/utils/account/field-issue/getNameIssue";
+import { getPasswordIssue } from "@/utils/account/field-issue/getPasswordIssue";
 import type { SignUpIssues } from "../SignUpForm.types";
 
 interface SignUpFields {

@@ -1,8 +1,8 @@
 import { useLingui } from "@lingui/react/macro";
 import { useState } from "react";
 
-import { settleRequest } from "@/utils/account/settleRequest";
-import { useAccountRequestErrorText } from "@/utils/account/useAccountRequestErrorText";
+import { settleRequest } from "@/utils/account/request/settleRequest";
+import { useAccountRequestErrorText } from "@/utils/account/request/useAccountRequestErrorText";
 import { useAuthSession } from "@/utils/auth/useAuthSession";
 
 // "Wyloguj wszędzie": the confirmation, then the request that ends every

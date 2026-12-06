@@ -1,7 +1,7 @@
 import { useCallback } from "react";
 
 import type { AccountChanges, UpdateAccountOutcome } from "@/types/auth";
-import { settleRequest } from "@/utils/account/settleRequest";
+import { settleRequest } from "@/utils/account/request/settleRequest";
 import { useAuthSession } from "@/utils/auth/useAuthSession";
 
 // Saves a change of the account from the account page. The account the API

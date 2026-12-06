@@ -2,8 +2,8 @@ import { useLingui } from "@lingui/react/macro";
 import { useState } from "react";
 
 import type { AccountLanguage } from "@/types/auth";
-import { useAccountRequestErrorText } from "@/utils/account/useAccountRequestErrorText";
-import { useAccountUpdate } from "@/utils/account/useAccountUpdate";
+import { useAccountRequestErrorText } from "@/utils/account/request/useAccountRequestErrorText";
+import { useAccountUpdate } from "@/utils/account/settings/useAccountUpdate";
 
 // The language of the e-mails, saved as soon as it is chosen. The choice
 // shows the new language while it is saved and cannot be changed again until
