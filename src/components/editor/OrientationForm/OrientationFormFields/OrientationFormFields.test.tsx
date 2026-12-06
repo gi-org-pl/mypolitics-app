@@ -1,6 +1,7 @@
 import { fireEvent, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
+import { GlossaryContext } from "@/utils/glossary/glossaryContext";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { EDITED_ORIENTATION_VALUES } from "../OrientationForm.fixtures";
@@ -12,12 +13,14 @@ const renderFields = (
   const onChange = vi.fn();
 
   renderWithI18n(
-    <OrientationFormFields
-      idPrefix="form"
-      values={EDITED_ORIENTATION_VALUES}
-      onChange={onChange}
-      {...props}
-    />,
+    <GlossaryContext value={vi.fn()}>
+      <OrientationFormFields
+        idPrefix="form"
+        values={EDITED_ORIENTATION_VALUES}
+        onChange={onChange}
+        {...props}
+      />
+    </GlossaryContext>,
   );
 
   return { onChange };

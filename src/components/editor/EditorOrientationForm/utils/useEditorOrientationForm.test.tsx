@@ -7,6 +7,7 @@ import { describe, expect, it, vi } from "vitest";
 import { createMemoryDraftStore } from "@/services/draft-store/client/createMemoryDraftStore";
 import type { DraftOperation } from "@/types/editor";
 import type { QuizDraft } from "@/types/quiz-draft";
+import { readAvatarConfig } from "@/utils/avatar/config/readAvatarConfig";
 import { EditorDraftContext } from "@/utils/editor/editorDraftContext";
 import {
   createTestDraft,
@@ -86,12 +87,14 @@ describe("useEditorOrientationForm()", () => {
         description: "",
         fullDescription: "",
         website: "",
+        avatar: readAvatarConfig([], ""),
       });
       expect(result.current.onDelete).toBeUndefined();
       expect(result.current.takenNames).toEqual([
         "Miasto pieszych",
         "Miasto kierowców",
       ]);
+      expect(result.current.usedSymbols).toEqual([]);
     });
 
     it("adds it at the end of the list and closes", () => {

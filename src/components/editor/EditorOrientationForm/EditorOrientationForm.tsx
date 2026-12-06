@@ -20,6 +20,7 @@ export const EditorOrientationForm = ({
       initialValues={form.initialValues}
       hasGenderedForms={form.hasGenderedForms}
       takenNames={form.takenNames}
+      usedSymbols={form.usedSymbols}
       uses={form.uses}
       isPhone={isPhone}
       onSubmit={form.onSubmit}

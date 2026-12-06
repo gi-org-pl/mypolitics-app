@@ -8,6 +8,7 @@ import {
   EDITED_ORIENTATION_VALUES,
   NEW_ORIENTATION_VALUES,
   ORIENTATION_USES,
+  SILHOUETTE_ORIENTATION_VALUES,
 } from "./OrientationForm.fixtures";
 import type { OrientationFormProps } from "./OrientationForm.types";
 
@@ -19,8 +20,9 @@ const openColors = async () => {
   );
 };
 
-// The orientation form over the page: a new orientation, one being edited,
-// the colour choice, the checks on sending, the delete confirmation, and
+// The orientation form over the page: a new orientation (the emblem, 05),
+// one being edited (the figure, 01), a silhouette (04), the colour choice,
+// the checks on sending, the delete confirmation, and
 // the phone, where the form fills the screen and the colours are a sheet.
 // As in the editor, the window's width decides between computer and phone.
 const WindowOrientationForm = (props: OrientationFormProps) => (
@@ -34,6 +36,7 @@ const meta = {
     isOpen: true,
     initialValues: EDITED_ORIENTATION_VALUES,
     takenNames: ["Kierowca", "Senior"],
+    usedSymbols: ["chart", "tree"],
     uses: ORIENTATION_USES,
     onSubmit: fn(),
     onDelete: fn(),
@@ -60,6 +63,14 @@ export const ColourChoice: Story = {
 };
 
 export const Edit: Story = {};
+
+export const Silhouette: Story = {
+  args: {
+    isNew: true,
+    initialValues: SILHOUETTE_ORIENTATION_VALUES,
+    onDelete: undefined,
+  },
+};
 
 export const RenameWithGenderedForms: Story = {
   args: { hasGenderedForms: true },
