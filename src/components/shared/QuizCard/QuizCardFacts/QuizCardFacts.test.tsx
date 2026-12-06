@@ -33,6 +33,18 @@ describe("<QuizCardFacts />", () => {
     });
   });
 
+  describe("on a featured card", () => {
+    it("lists the facts as chips in the brand's colour, pinned to the bottom", () => {
+      render(<QuizCardFacts id="facts" facts={FACTS} layout="featured" />);
+
+      expect(screen.getByRole("list")).toHaveClass("mt-auto");
+      expect(screen.getAllByRole("listitem")[0]).toHaveClass(
+        "rounded-full",
+        "text-gi-primary",
+      );
+    });
+  });
+
   describe("on a phone row", () => {
     it("lists the facts as small icons and numbers", () => {
       render(<QuizCardFacts id="facts" facts={FACTS} layout="row" />);

@@ -24,15 +24,17 @@ const TAB_LIST_NAME = "Rodzaje quizów";
 const ALL_TAB = "Wszystkie";
 const ELECTORAL_TAB = "Wyborcze";
 const SOCIAL_TAB = "Społecznościowe";
-// The quizzes of the catalogue without the one of the hero.
+// The two quizzes featured under the hero, and the quizzes of the catalogue
+// without them and the one of the hero.
+const FEATURED_SECTION = "Wyróżnione";
+const FEATURED_QUIZZES = ["Quiz Prezydencki 2025", "Polskie Lata 90."];
+const FEATURED_QUIZ_ADDRESS = "/quizzes/prezydencki2025";
 const ELECTORAL_QUIZZES = [
   "Wyborczy 2023",
-  "Quiz Prezydencki 2025",
   "Eurowyborczy 2024",
   "Warszawski Radar Wyborczy",
 ];
 const SOCIAL_QUIZZES = [
-  "Polskie Lata 90.",
   "600+ pytań",
   "Test preferencji muzycznych",
   "Filozoficzny",
@@ -92,6 +94,36 @@ const getGapsBetweenTabsInARow = (page: Page) =>
 const getQuizCard = (page: Page, name: string) =>
   page.getByRole("link", { name, exact: true });
 
+// How far the centre of the first and of the last orientation of a featured
+// card's picture stands from the picture's left and right edges, in pixels:
+// 0 when the picture cuts each of them at half.
+const getOuterOrientationOffsets = (page: Page, name: string) =>
+  getQuizCard(page, name).evaluate((card) => {
+    const picture = card.querySelector("[aria-hidden='true']");
+    const box = picture?.getBoundingClientRect();
+    const centres = Array.from(
+      picture?.querySelectorAll("[data-testid='orientation-avatar']") ?? [],
+      (avatar) => {
+        const { left, width } = avatar.getBoundingClientRect();
+
+        return left + width / 2;
+      },
+    );
+    const nearest = (edge: number) =>
+      Math.min(...centres.map((centre) => Math.abs(centre - edge)));
+
+    return box ? [nearest(box.left), nearest(box.right)] : [];
+  });
+
+const expectOuterOrientationsCutAtHalf = async (page: Page) => {
+  for (const name of FEATURED_QUIZZES) {
+    const offsets = await getOuterOrientationOffsets(page, name);
+
+    expect(offsets).toHaveLength(2);
+    for (const offset of offsets) expect(offset).toBeLessThan(1);
+  }
+};
+
 const expectListedQuizzes = async (
   page: Page,
   tabName: string,
@@ -113,6 +145,8 @@ test.describe("Feature: Home page", () => {
     const main = page.getByRole("main");
 
     await test.step("Given a user opens the home page in a wide window", async () => {
+      // The featured rows stand still, so their places can be measured.
+      await page.emulateMedia({ reducedMotion: "reduce" });
       await page.setViewportSize(WIDE_WINDOW);
       await openHomePage(page);
     });
@@ -144,6 +178,19 @@ test.describe("Feature: Home page", () => {
         main.getByRole("link", { name: PROMOTION_NAME }),
       ).toHaveCount(0);
       await expect(getQuizCard(page, HERO_QUIZ)).toHaveCount(0);
+    });
+
+    await test.step("And two featured quizzes under it, each a link to its page, their outer orientations cut at half", async () => {
+      const featured = main.getByRole("region", { name: FEATURED_SECTION });
+
+      await expect(featured.getByRole("link")).toHaveCount(
+        FEATURED_QUIZZES.length,
+      );
+      await expect(getQuizCard(page, FEATURED_QUIZZES[0])).toHaveAttribute(
+        "href",
+        FEATURED_QUIZ_ADDRESS,
+      );
+      await expectOuterOrientationsCutAtHalf(page);
     });
 
     await test.step("And the three features of the platform, with the way to the algorithm", async () => {
@@ -246,6 +293,8 @@ test.describe("Feature: Home page", () => {
     page,
   }) => {
     await test.step("Given a user opens the home page in a narrow window", async () => {
+      // The featured rows stand still, so their places can be measured.
+      await page.emulateMedia({ reducedMotion: "reduce" });
       await page.setViewportSize(NARROW_WINDOW);
       await openHomePage(page);
     });
@@ -274,6 +323,10 @@ test.describe("Feature: Home page", () => {
 
       expect(gaps.length).toBeGreaterThan(0);
       expect(Math.max(...gaps)).toBeLessThan(WIDEST_TAB_GAP);
+    });
+
+    await test.step("And the featured quizzes, their outer orientations cut at half", async () => {
+      await expectOuterOrientationsCutAtHalf(page);
     });
 
     await test.step("And every quiz is listed, its whole name on its card", async () => {

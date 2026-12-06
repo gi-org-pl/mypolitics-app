@@ -14,6 +14,17 @@ describe("<QuizCardTitle />", () => {
       expect(heading).toHaveClass("text-white", "wrap-break-word");
     });
 
+    it("is in the brand's colour at 20 px on a featured card", () => {
+      render(
+        <QuizCardTitle id="title" name="Filozoficzny" layout="featured" />,
+      );
+
+      expect(screen.getByRole("heading")).toHaveClass(
+        "text-gi-primary",
+        "text-xl",
+      );
+    });
+
     it("is in the brand's colour on a phone row", () => {
       render(<QuizCardTitle id="title" name="Filozoficzny" layout="row" />);
 
@@ -39,6 +50,20 @@ describe("<QuizCardTitle />", () => {
       expect(
         screen.getByRole("heading", { name: "Wyborczy 2023" }),
       ).toBeInTheDocument();
+    });
+
+    it("keeps the logo's own colour on a featured card", () => {
+      render(
+        <QuizCardTitle
+          id="title"
+          name="Wyborczy 2023"
+          logoUrl="/logo.svg"
+          layout="featured"
+        />,
+      );
+
+      expect(screen.getByRole("img")).toHaveClass("h-7");
+      expect(screen.getByRole("img")).not.toHaveClass("invert");
     });
 
     it("keeps the logo's own colour on a phone row", () => {

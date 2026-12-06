@@ -9,6 +9,7 @@ import { AuthSessionProvider } from "@/components/shared/AuthSessionProvider/Aut
 
 import {
   HOME_FEATURED_QUIZ_SLUG,
+  HOME_HIGHLIGHTED_QUIZ_SLUGS,
   HOME_PARTNER_SECTIONS,
 } from "@/constants/home";
 import { PATHS } from "@/constants/paths";
@@ -28,12 +29,18 @@ const FEATURE_TITLES = [
   "Algorytm jest jawny",
 ];
 const TAB_NAMES = ["Wszystkie", "Wyborcze", "Społecznościowe"];
-// The quizzes of the list: the catalogue without the featured one.
+// The quizzes of the list: the catalogue without the hero's quiz and the
+// two featured under it.
+const ON_TOP = [HOME_FEATURED_QUIZ_SLUG, ...HOME_HIGHLIGHTED_QUIZ_SLUGS];
 const titlesOf = (category: string) =>
   QUIZ_CATALOGUE.filter(
-    (quiz) =>
-      quiz.category === category && quiz.slug !== HOME_FEATURED_QUIZ_SLUG,
+    (quiz) => quiz.category === category && !ON_TOP.includes(quiz.slug),
   ).map((quiz) => i18n._(quiz.name));
+const HIGHLIGHTED_TITLES = HOME_HIGHLIGHTED_QUIZ_SLUGS.map((slug) =>
+  i18n._(
+    QUIZ_CATALOGUE.find((quiz) => quiz.slug === slug)?.name ?? { id: slug },
+  ),
+);
 const ELECTORAL_TITLES = titlesOf("electoral");
 const SOCIAL_TITLES = titlesOf("social");
 
@@ -151,12 +158,25 @@ describe("<HomePage />", () => {
       );
     });
 
-    it("lists every quiz of the content, the featured one excluded", () => {
+    it("features two quizzes under the hero, each a link to its quiz", () => {
+      renderPage();
+
+      const section = within(
+        screen.getByRole("region", { name: "Wyróżnione" }),
+      );
+
+      expect(section.getAllByRole("link")).toHaveLength(2);
+      for (const title of HIGHLIGHTED_TITLES) {
+        expect(section.getByRole("link", { name: title })).toBeInTheDocument();
+      }
+    });
+
+    it("lists every other quiz of the content, without the hero's and the featured ones", () => {
       renderPage();
 
       expectPanelQuizzes("Wszystkie", [...ELECTORAL_TITLES, ...SOCIAL_TITLES]);
       expect(ELECTORAL_TITLES.length + SOCIAL_TITLES.length).toBe(
-        QUIZ_CATALOGUE.length - 1,
+        QUIZ_CATALOGUE.length - 3,
       );
     });
 
@@ -214,8 +234,12 @@ describe("<HomePage />", () => {
         .map((link) => link.getAttribute("href"))
         .filter((href) => href?.startsWith("/quizzes/"));
 
+      // Each quiz once: the featured ones and the list; the hero starts its
+      // quiz's questionnaire instead.
       expect(quizLinks).not.toContain("/quizzes/mypolitics");
       expect(quizLinks).toContain("/quizzes/filozoficzny");
+      expect(quizLinks).toContain("/quizzes/prezydencki2025");
+      expect(new Set(quizLinks).size).toBe(quizLinks.length);
       expect(quizLinks).toHaveLength(QUIZ_CATALOGUE.length - 1);
     });
 

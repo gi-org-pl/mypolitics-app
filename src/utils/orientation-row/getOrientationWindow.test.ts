@@ -21,6 +21,14 @@ describe("getOrientationWindow()", () => {
     });
   });
 
+  describe("given an offset below zero", () => {
+    it("counts back from the end of the list", () => {
+      expect(
+        getOrientationWindow(["a", "b", "c"], -2, 4).map(({ item }) => item),
+      ).toEqual(["b", "c", "a", "b"]);
+    });
+  });
+
   describe("given no items", () => {
     it("is empty", () => {
       expect(getOrientationWindow([], 0, 5)).toEqual([]);
