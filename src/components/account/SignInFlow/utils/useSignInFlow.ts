@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { ACCOUNT_TERMS_VERSION } from "@/constants/auth";
 import type { AccountSetup, IdentityProvider } from "@/types/auth";
@@ -9,6 +9,12 @@ import { useAuthSession } from "@/utils/auth/useAuthSession";
 import { goToUrl } from "@/utils/url/goToUrl";
 
 import type { SignInFlowActions, SignInFlowState } from "../SignInFlow.types";
+
+// How long the card or the step waits for the browser to leave for the
+// provider. A leave that never happens - stopped by the person, or refused
+// by the browser - gives them back after it, so a press works again and the
+// dialog can be closed.
+export const LEAVE_TIMEOUT_MS = 10_000;
 
 interface SignInFlowOptions {
   returnTo: string;
@@ -37,6 +43,9 @@ export const useSignInFlow = ({
   const [state, setState] = useState<SignInFlowState>(
     isSetupAsked ? SETUP : CHOOSE,
   );
+  const leaveTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  useEffect(() => () => clearTimeout(leaveTimer.current), []);
 
   // A browser that kept the page in its cache shows it again as it was left
   // when the person comes back from the provider with the back button: the
@@ -45,6 +54,7 @@ export const useSignInFlow = ({
     const onPageShow = (event: PageTransitionEvent) => {
       if (!event.persisted) return;
 
+      clearTimeout(leaveTimer.current);
       setState((current) => (current.step === "setup" ? SETUP : CHOOSE));
       onBusyChange?.(false);
     };
@@ -58,6 +68,10 @@ export const useSignInFlow = ({
     onBusyChange?.(true);
     rememberSignInReturn(returnTo);
     goToUrl(url);
+    leaveTimer.current = setTimeout(() => {
+      setState((current) => (current.step === "setup" ? SETUP : CHOOSE));
+      onBusyChange?.(false);
+    }, LEAVE_TIMEOUT_MS);
   };
 
   const language = toAccountLanguage(i18n.locale);
