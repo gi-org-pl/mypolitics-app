@@ -5,7 +5,10 @@ import closeIcon from "@/assets/icons/close.svg";
 import { SearchField } from "@/components/results/SearchField/SearchField";
 import { FilterChips } from "@/components/shared/FilterChips/FilterChips";
 import { KindIcon } from "@/components/shared/KindIcon/KindIcon";
-import { TALL_BUTTON_CLASS_NAME } from "@/constants/button";
+import {
+  TALL_BUTTON_CLASS_NAME,
+  TALL_OUTLINED_BUTTON_CLASS_NAME,
+} from "@/constants/button";
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import { BUTTON_ICON_MASK_CLASS_NAME } from "@/constants/icon";
 import {
@@ -15,14 +18,16 @@ import {
 } from "@/constants/motion";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 
+import { OrientationChoiceRow } from "../OrientationChoiceRow/OrientationChoiceRow";
 import type { OrientationPickerProps } from "./OrientationPicker.types";
-import { PickerRow } from "./PickerRow/PickerRow";
 import { usePickerState } from "./utils/usePickerState";
 
 // Picking orientations for one place - an answer, an axis end, a module -
 // from a searchable list grouped by kind. Several are ticked and confirmed
 // with "Gotowe (n)"; on a regular axis end one is picked with a click, which
-// closes. A 360 px popover on a computer, a bottom sheet with a grab bar on
+// closes, and where `onClear` is given and one is picked, "Usuń orientację"
+// takes it away - on a phone's axis end, which has no remove button of its
+// own. A 360 px popover on a computer, a bottom sheet with a grab bar on
 // a phone. Rows stand 4 px apart, so ticked rows next to each other stay
 // separate; groups stand 8 px apart.
 export const OrientationPicker = ({
@@ -34,6 +39,7 @@ export const OrientationPicker = ({
   variant = "popover",
   onDone,
   onClose,
+  onClear,
 }: OrientationPickerProps) => {
   const { t } = useLingui();
   const state = usePickerState(groups, selectedIds);
@@ -94,7 +100,7 @@ export const OrientationPicker = ({
               {group.label}
             </span>
             {group.orientations.map((orientation) => (
-              <PickerRow
+              <OrientationChoiceRow
                 key={orientation.id}
                 orientation={orientation}
                 type={isSingle ? "radio" : "checkbox"}
@@ -112,6 +118,18 @@ export const OrientationPicker = ({
           <p className="px-2 py-4 text-sm leading-5 text-gi-dark-gray">{t`Nic nie pasuje do wyszukiwania.`}</p>
         )}
       </div>
+      {isSingle && onClear && selectedIds.length > 0 && (
+        <div className="flex justify-end">
+          <Button
+            type="outlined"
+            variant="primary"
+            onClick={onClear}
+            className={`${TALL_OUTLINED_BUTTON_CLASS_NAME} ${variant === "sheet" ? "w-full" : ""}`}
+          >
+            {t`Usuń orientację`}
+          </Button>
+        </div>
+      )}
       {!isSingle && (
         <div className="flex justify-end">
           <Button

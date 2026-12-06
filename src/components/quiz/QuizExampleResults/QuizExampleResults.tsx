@@ -1,6 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useRef, useState } from "react";
 
+import { PHONE_MEDIA_QUERY } from "@/constants/layout";
 import { QUIZ_LANDING_CONTAINER_CLASS_NAME } from "@/constants/quiz-landing";
 import { useMediaQuery } from "@/utils/dom/useMediaQuery";
 
@@ -8,7 +9,6 @@ import { QuizBackground } from "../QuizBackground/QuizBackground";
 import { QuizStartLink } from "../QuizStartLink/QuizStartLink";
 import { QuizExampleChips } from "./QuizExampleChips/QuizExampleChips";
 import { QuizExamplePoster } from "./QuizExamplePoster/QuizExamplePoster";
-import { PHONE_MEDIA_QUERY } from "./QuizExampleResults.constants";
 import type { QuizExampleResultsProps } from "./QuizExampleResults.types";
 
 // The example results of a quiz's landing page: real results of the quiz,

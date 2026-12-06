@@ -1,11 +1,8 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 
-import gripIcon from "@/assets/icons/grip.svg";
+import { EditorGrip } from "@/components/editor/EditorGrip/EditorGrip";
 import { WeightMenu } from "@/components/editor/WeightMenu/WeightMenu";
-import { FOCUS_CLASS_NAME } from "@/constants/focus";
-import { ICON_MASK_CLASS_NAME } from "@/constants/icon";
 import { TINT_CLASS_NAME } from "@/constants/motion";
-import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 import { isBlank } from "@/utils/text/isBlank";
 import type { AnswerRowProps } from "./AnswerRow.types";
 import { AnswerStepMenu } from "./AnswerStepMenu/AnswerStepMenu";
@@ -36,17 +33,7 @@ export const AnswerRow = ({
       className={`flex flex-col gap-1 ${controls.isDragging ? "opacity-40" : ""}`}
     >
       <div className="flex items-start gap-1">
-        <button
-          type="button"
-          {...controls.handleProps}
-          className={`flex h-10 w-6 shrink-0 cursor-grab items-center justify-center rounded-lg text-gi-gray hover:text-gi-primary ${TINT_CLASS_NAME} ${FOCUS_CLASS_NAME}`}
-        >
-          <span
-            aria-hidden
-            className={`${ICON_MASK_CLASS_NAME} h-4 w-3 mask-contain`}
-            style={getIconMaskStyle(gripIcon)}
-          />
-        </button>
+        <EditorGrip handleProps={controls.handleProps} />
         <div
           className={`relative flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1 rounded-xl border bg-white py-2 ps-3 pe-2 focus-within:border-gi-primary focus-within:ring-1 focus-within:ring-gi-primary focus-within:ring-inset ${isEmpty ? "border-gi-red" : "border-gi-ash"} ${TINT_CLASS_NAME}`}
         >

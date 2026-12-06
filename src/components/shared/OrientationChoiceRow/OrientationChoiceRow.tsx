@@ -2,20 +2,22 @@ import { Checkbox } from "@gi-org-pl/athena";
 
 import { toSingleLine } from "@/utils/text/toSingleLine";
 
-import { OrientationAvatar } from "../../OrientationAvatar/OrientationAvatar";
-import type { PickerRowProps } from "./PickerRow.types";
+import { OrientationAvatar } from "../OrientationAvatar/OrientationAvatar";
+import type { OrientationChoiceRowProps } from "./OrientationChoiceRow.types";
 
-// One orientation of the picker: its avatar, its name, and Athena's big
-// checkbox - or a radio on a regular axis end. The whole row is the label of
+// One orientation to choose: its avatar, its name, and Athena's big
+// checkbox - or a radio where one is chosen (a regular axis end in the
+// picker, the orientation an axis end keeps when its type changes). The whole row is the label of
 // its control, which takes its name from the row; pressing the checked radio
 // picks it again. Its background fades in and out with the
 // tick, in the 300 ms of the app's other selections.
-export const PickerRow = ({
+export const OrientationChoiceRow = ({
   orientation,
   type,
   isChecked,
   onChange,
-}: PickerRowProps) => (
+  groupName = "orientation-picker",
+}: OrientationChoiceRowProps) => (
   <label
     className={`flex min-h-12 cursor-pointer items-center gap-3 rounded-2xl px-2 py-1.5 transition-colors duration-300 ease-in-out hover:bg-gi-ash motion-reduce:transition-none ${isChecked ? "bg-gi-ash" : ""}`}
   >
@@ -33,7 +35,7 @@ export const PickerRow = ({
     ) : (
       <input
         type="radio"
-        name="orientation-picker"
+        name={groupName}
         checked={isChecked}
         onChange={onChange}
         // A checked radio fires no change when it is pressed again: on a

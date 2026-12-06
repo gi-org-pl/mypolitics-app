@@ -2,15 +2,16 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import { AVATAR_IDENTITIES } from "@/utils/avatar/config/avatarIdentities.fixtures";
-import { PickerRow } from "./PickerRow";
 
-describe("<PickerRow />", () => {
+import { OrientationChoiceRow } from "./OrientationChoiceRow";
+
+describe("<OrientationChoiceRow />", () => {
   describe("when the row is pressed", () => {
     it("changes its control", () => {
       const onChange = vi.fn();
 
       render(
-        <PickerRow
+        <OrientationChoiceRow
           orientation={{ id: "a", name: "Wolny rynek" }}
           type="checkbox"
           isChecked
@@ -31,7 +32,7 @@ describe("<PickerRow />", () => {
   describe("in multi mode", () => {
     it("draws Athena's big checkbox, named by the row, with its check mark", () => {
       render(
-        <PickerRow
+        <OrientationChoiceRow
           orientation={{ id: "a", name: "Wolny rynek" }}
           type="checkbox"
           isChecked
@@ -49,7 +50,7 @@ describe("<PickerRow />", () => {
       const onChange = vi.fn();
 
       render(
-        <PickerRow
+        <OrientationChoiceRow
           orientation={{ id: "a", name: "Wolny rynek" }}
           type="checkbox"
           isChecked={false}
@@ -67,7 +68,7 @@ describe("<PickerRow />", () => {
       const onChange = vi.fn();
 
       render(
-        <PickerRow
+        <OrientationChoiceRow
           orientation={{ id: "a", name: "Wolny rynek" }}
           type="radio"
           isChecked
@@ -83,7 +84,7 @@ describe("<PickerRow />", () => {
   describe("when it is ticked or unticked", () => {
     it("fades its background in 300 ms, and at once under reduced motion", () => {
       render(
-        <PickerRow
+        <OrientationChoiceRow
           orientation={{ id: "a", name: "Wolny rynek" }}
           type="checkbox"
           isChecked
@@ -99,10 +100,28 @@ describe("<PickerRow />", () => {
     });
   });
 
+  describe("given a radio group name", () => {
+    it("puts the radio in that group", () => {
+      render(
+        <OrientationChoiceRow
+          orientation={{ id: "a", name: "Wolny rynek" }}
+          type="radio"
+          isChecked={false}
+          onChange={vi.fn()}
+          groupName="keep-start"
+        />,
+      );
+
+      expect(
+        screen.getByRole("radio", { name: "Wolny rynek" }).getAttribute("name"),
+      ).toBe("keep-start");
+    });
+  });
+
   describe("given avatar keys", () => {
     it("draws the avatar in its mark", () => {
       render(
-        <PickerRow
+        <OrientationChoiceRow
           orientation={{
             id: "a",
             name: "Wolny rynek",

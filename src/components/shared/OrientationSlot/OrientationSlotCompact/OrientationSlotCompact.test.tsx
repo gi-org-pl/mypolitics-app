@@ -28,7 +28,8 @@ describe("<OrientationSlotCompact />", () => {
 
       expect(
         screen.getByRole("button", { name: "Dodaj orientację" }).className,
-      ).toContain("outline-dashed");
+      ).toContain("border-gi-primary");
+      expect(screen.getByTestId("slot-plus").className).toContain("bg-white");
     });
   });
 
@@ -45,6 +46,21 @@ describe("<OrientationSlotCompact />", () => {
       expect(screen.getByTestId("orientation-avatar").className).toContain(
         "size-10",
       );
+    });
+
+    it("rings the avatar while a pill is over it", () => {
+      renderWithI18n(
+        <OrientationSlotCompact
+          orientation={{ id: "a", name: "Rowerzysta" }}
+          onAdd={vi.fn()}
+          isDropTarget
+        />,
+      );
+
+      expect(
+        screen.getByRole("button", { name: "Zmień orientację: Rowerzysta" })
+          .className,
+      ).toContain("outline-dashed");
     });
   });
 
