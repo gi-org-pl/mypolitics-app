@@ -68,6 +68,8 @@ describe("<HomeHeroIntro />", () => {
       expect(
         screen.getAllByRole("listitem").map((item) => item.textContent),
       ).toEqual(["102102 pytania", "15 minok. 15 min"]);
+      // 6 px apart on a phone, so the three chips share one line at 360 px.
+      expect(screen.getByRole("list")).toHaveClass("gap-1.5", "md:gap-2");
     });
 
     it("starts the quiz's questionnaire", () => {

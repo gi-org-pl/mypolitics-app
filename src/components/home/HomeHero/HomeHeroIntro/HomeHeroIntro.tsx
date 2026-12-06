@@ -43,7 +43,7 @@ export const HomeHeroIntro = ({
       </Trans>
     </p>
     {facts.length > 0 && (
-      <ul className="flex flex-wrap gap-2">
+      <ul className="flex flex-wrap gap-1.5 md:gap-2">
         {facts.map((fact) => (
           <QuizFactChip
             key={fact.key}
