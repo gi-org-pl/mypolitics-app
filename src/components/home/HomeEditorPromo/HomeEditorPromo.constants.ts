@@ -11,6 +11,8 @@ export const LazyHomeEditorIllustration = lazy(() =>
 // The white card the illustration is drawn on. It is as tall as the
 // illustration from the start - the pool above the answers on a phone, beside
 // them from the small tablet up - so nothing moves when the illustration
-// arrives.
+// arrives. Below 360 px the plus of the first answer goes under the dropped
+// pill, so the card keeps room for that line in every frame and the page
+// under it never moves with the loop.
 export const ILLUSTRATION_CARD_CLASS_NAME =
-  "w-full min-w-0 rounded-3xl bg-white p-4 shadow-lg min-h-74 sm:min-h-44 md:min-h-48 md:p-6";
+  "w-full min-w-0 rounded-3xl bg-white p-4 shadow-lg min-h-86 min-[360px]:min-h-74 sm:min-h-44 md:min-h-48 md:p-6";

@@ -90,7 +90,12 @@ describe("<HomeEditorPromo />", () => {
       renderPromo();
 
       expect(getCard()).toBeEmptyDOMElement();
-      expect(getCard()).toHaveClass("min-h-74", "sm:min-h-44", "md:min-h-48");
+      expect(getCard()).toHaveClass(
+        "min-h-86",
+        "min-[360px]:min-h-74",
+        "sm:min-h-44",
+        "md:min-h-48",
+      );
     });
   });
 
