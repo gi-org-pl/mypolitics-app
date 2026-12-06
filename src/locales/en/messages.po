@@ -75,8 +75,6 @@ msgstr "A bar from 0 to 100% for one orientation"
 msgid "Nie udało się wysłać quizu do sprawdzenia."
 msgstr "The quiz could not be sent for review."
 
-msgid "Rozpocznij"
-msgstr "Start"
 #~ msgid "Rozpocznij"
 #~ msgstr "Start"
 
@@ -2479,8 +2477,6 @@ msgstr "not"
 
 #~ msgid "Nie udało się skopiować quizu na to urządzenie. Spróbuj jeszcze raz."
 #~ msgstr "The quiz could not be copied to this device. Try again."
-msgid "Nie udało się skopiować quizu na to urządzenie. Spróbuj jeszcze raz."
-msgstr "The quiz could not be copied to this device. Try again."
 
 #. placeholder {0}: differ.count
 msgid "Wszystkie różnice ({0})"
