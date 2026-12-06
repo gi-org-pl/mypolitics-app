@@ -5,7 +5,7 @@ import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { ManualLink } from "./ManualLink";
 
-const LINK = "https://mypolitics.pl/results/a?porownaj=a.b";
+const LINK = "https://mypolitics.pl/results/a?compare=a.b";
 
 describe("<ManualLink />", () => {
   describe("given a link the browser refused to copy", () => {

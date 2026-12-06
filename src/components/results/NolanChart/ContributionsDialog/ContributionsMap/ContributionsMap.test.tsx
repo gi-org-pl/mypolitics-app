@@ -8,6 +8,7 @@ import {
   AT_THE_TOP_RIGHT,
   NOTHING_MOVED,
   RESULT_CONTRIBUTIONS,
+  RESULT_REGION,
 } from "../ContributionsDialog.fixtures";
 import { ContributionsMap } from "./ContributionsMap";
 import { WINDOW_INSET, WINDOW_VIEW_SIZE } from "./ContributionsMap.constants";
@@ -92,6 +93,41 @@ describe("<ContributionsMap />", () => {
         WINDOW_VIEW_SIZE - edge,
         9,
       );
+    });
+  });
+
+  describe("given the region of the result", () => {
+    it("draws it over the quadrants and below the arrows", () => {
+      renderWithI18n(
+        <ContributionsMap
+          zoomWindow={RESULT_CONTRIBUTIONS.window}
+          arrows={RESULT_CONTRIBUTIONS.arrows}
+          position={RESULT_CONTRIBUTIONS.position}
+          description="Mapa przesunięć"
+          region={RESULT_REGION}
+        />,
+      );
+
+      const region = screen.getByTestId("contributions-region");
+      const [quadrant] = screen.getAllByTestId("contributions-quadrant");
+      const [arrow] = screen.getAllByTestId("contributions-arrow");
+
+      expect(
+        quadrant.compareDocumentPosition(region) &
+          Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
+      expect(
+        region.compareDocumentPosition(arrow) &
+          Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
+    });
+  });
+
+  describe("given no region", () => {
+    it("draws none", () => {
+      renderMap();
+
+      expect(screen.queryByTestId("contributions-region")).toBeNull();
     });
   });
 

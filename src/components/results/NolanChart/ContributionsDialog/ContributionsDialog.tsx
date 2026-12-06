@@ -16,8 +16,8 @@ import { TopAnswersGroup } from "./TopAnswersGroup/TopAnswersGroup";
 import { useContributionsDescription } from "./utils/useContributionsDescription";
 
 // How the answers built the result's position on the compass, in the dialog
-// the module's information opens in: the map zoomed to the movement with one
-// arrow per category, a line per category, and the answers that moved the
+// the module's information opens in: the map zoomed to the movement and the
+// region of the result, with one arrow per category, a line per category, and the answers that moved the
 // taker most along each axis. Closing the dialog hands the focus back to
 // the action that opened it.
 export const ContributionsDialog = ({
@@ -25,6 +25,7 @@ export const ContributionsDialog = ({
   horizontalName,
   verticalName,
   quadrants,
+  region,
   isOpen,
   onClose,
 }: ContributionsDialogProps) => {
@@ -65,6 +66,7 @@ export const ContributionsDialog = ({
             position={contributions.position}
             quadrants={quadrants}
             description={mapDescription}
+            region={region}
           />
           <CategoryStops arrows={contributions.arrows} />
           {hasAnswers && (

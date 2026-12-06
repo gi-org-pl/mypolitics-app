@@ -35,7 +35,7 @@ const friend: Orientation = {
   imageUrl: createIconUrl(
     '<rect width="32" height="32" fill="#004554"/><circle cx="16" cy="12" r="6" fill="white"/><path d="M4 32a12 12 0 0 1 24 0Z" fill="white"/>',
   ),
-  color: "#004554",
+  color: "oklch(76.5% 0.177 163.223)", // the first tint of a comparison
 };
 
 const meta = {

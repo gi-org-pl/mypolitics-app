@@ -3,6 +3,7 @@ import { useMemo, useRef } from "react";
 import { QUIZ_LANDING_CONTAINER_CLASS_NAME } from "@/constants/quiz-landing";
 
 import { QuizBackground } from "../QuizBackground/QuizBackground";
+import { QuizStartLink } from "../QuizStartLink/QuizStartLink";
 import type { QuizLandingBandProps } from "./QuizLandingBand.types";
 import { QuizLandingBandFacts } from "./QuizLandingBandFacts/QuizLandingBandFacts";
 import { QuizLandingBandTitle } from "./QuizLandingBandTitle/QuizLandingBandTitle";
@@ -12,8 +13,14 @@ import { useQuizFacts } from "./utils/useQuizFacts";
 // The top of the landing page: the quiz's name (or logo) and its facts on the
 // background generated from the quiz, dark, with its base tinted by the
 // quiz's colour. The band is at least 320 px tall on a phone and 400 px from
-// the tablet up (#457), and grows with its text.
-export const QuizLandingBand = ({ survey, slug }: QuizLandingBandProps) => {
+// the tablet up (#457), and grows with its text. Under the facts stands the
+// page's first start (the owner's feedback, #606), on the first screen at
+// every width.
+export const QuizLandingBand = ({
+  survey,
+  slug,
+  start,
+}: QuizLandingBandProps) => {
   const textRef = useRef<HTMLDivElement>(null);
   const facts = useQuizFacts(survey);
   const colors = useMemo(
@@ -38,6 +45,7 @@ export const QuizLandingBand = ({ survey, slug }: QuizLandingBandProps) => {
         >
           <QuizLandingBandTitle name={survey.name} logo={getQuizLogo(slug)} />
           <QuizLandingBandFacts facts={facts} />
+          {start && <QuizStartLink start={start} appearance="light" />}
         </div>
       </div>
     </section>

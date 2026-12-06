@@ -9,13 +9,16 @@ const type = (text: string) =>
 
 const press = (key: string) => {
   const blur = vi.fn();
+  const preventDefault = vi.fn();
 
   return {
     event: {
       key,
+      preventDefault,
       currentTarget: { blur },
     } as unknown as KeyboardEvent<HTMLInputElement>,
     blur,
+    preventDefault,
   };
 };
 
@@ -55,13 +58,14 @@ describe("useTitleField", () => {
   });
 
   describe("when Enter is pressed", () => {
-    it("leaves the field, which saves", () => {
+    it("leaves the field, which saves, and adds no line", () => {
       const { result } = renderHook(() => useTitleField("Quiz", vi.fn()));
-      const { event, blur } = press("Enter");
+      const { event, blur, preventDefault } = press("Enter");
 
       act(() => result.current.onKeyDown(event));
 
       expect(blur).toHaveBeenCalled();
+      expect(preventDefault).toHaveBeenCalled();
     });
   });
 

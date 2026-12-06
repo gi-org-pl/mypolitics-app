@@ -7,8 +7,8 @@ import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 import { ComparisonJoin } from "./ComparisonJoin";
 import type { ComparisonJoinProps } from "./ComparisonJoin.types";
 
-const OWN_PATH = "/results/own?porownaj=own.a.b";
-const QUIZ_PATH = "/surveys/mypolitics?porownaj=a.b";
+const OWN_PATH = "/results/own?compare=own.a.b";
+const QUIZ_PATH = "/surveys/mypolitics?compare=a.b";
 
 const renderJoin = (props: ComparisonJoinProps) =>
   renderWithI18n(

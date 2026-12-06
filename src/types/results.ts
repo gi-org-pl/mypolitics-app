@@ -284,6 +284,7 @@ export type ResultAnswer = ResultInputAnswer;
 // What a result brings: for each orientation its points and its maximum, as
 // the back-end calculated them, and the answers given.
 export interface QuizResult {
+  id?: string; // the result's identifier, when it is a saved result; it seeds what is drawn at random for it
   scores: Record<string, ScoreTotal>; // by orientation identifier
   answers: ResultAnswer[];
   prioritizedCategoryIds?: string[]; // the categories the taker prioritised, which weigh their questions; absent = none
@@ -341,6 +342,7 @@ export type ResolvedModuleContent =
       labels: Record<string, string>; // by slot, as read
       colors: Record<string, string>; // by slot, as read
       contributions?: ResolvedNolanContributions; // absent without answers to read
+      region?: CompassPlanePoint[]; // the uncertainty region of the position (getCompassRegion); absent = the standard halo
     }
   | {
       type: "archetype";

@@ -40,3 +40,7 @@ export const COMPARISON_VIEWS: Record<ComparisonMode, ComparisonView[]> = {
 // fill of a bar has: the colour check of a bar accepts no CSS variables, so
 // the token cannot be referenced.
 export const FRIEND_COLOR = "oklch(76.5% 0.177 163.223)"; // --color-emerald-400
+
+// How long saving a comparison as a link says the link was copied, before
+// the control offers to save it again.
+export const LINK_COPIED_MS = 2500;
