@@ -88,7 +88,12 @@ test.describe("Feature: The account page", () => {
     });
 
     await test.step("When they choose English for the e-mails", async () => {
-      await page.getByRole("radio", { name: "angielski" }).click();
+      // The radio is hidden inside its segment, which is its label: a
+      // person clicks the code the segment shows.
+      await page
+        .getByRole("radiogroup", { name: "Język wiadomości" })
+        .getByText("EN", { exact: true })
+        .click();
     });
 
     await test.step("Then the language is saved", async () => {
