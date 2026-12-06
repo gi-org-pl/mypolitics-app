@@ -7,6 +7,7 @@ import { toAdminRefusal } from "@/utils/admin/access/toAdminRefusal";
 import { useAdminRefusal } from "@/utils/admin/access/useAdminRefusal";
 import { useAdminAccountQuery } from "@/utils/admin/accounts/useAdminAccountQuery";
 import { useAdminAccounts } from "@/utils/admin/accounts/useAdminAccounts";
+import { useLastAccountPage } from "@/utils/admin/accounts/useLastAccountPage";
 import { getPageMeta } from "@/utils/document/getPageMeta";
 
 export const meta = ({ matches }: MetaArgs) =>
@@ -17,13 +18,15 @@ export const meta = ({ matches }: MetaArgs) =>
 
 // The accounts of the panel at /admin/accounts: the search (?q=), the status
 // (?status=), the role (?role=) and the page (?page=) live in the address,
-// so going back keeps them. The API searches, filters and pages. A reading
-// the API refuses (the session ended, the role was taken away) goes to the
-// guard of the panel.
+// so going back keeps them; a page past the last one moves to the last. The
+// API searches, filters and pages. A reading the API refuses (the session
+// ended, the role was taken away) goes to the guard of the panel.
 export default function AdminAccountsRoute() {
-  const { filters, setSearch, setStatus, setRole, setPage } =
+  const { filters, setSearch, setStatus, setRole, setPage, replacePage } =
     useAdminAccountQuery();
   const { outcome, isUpdating, retry } = useAdminAccounts(filters);
+
+  useLastAccountPage(outcome, filters.page, replacePage);
 
   useAdminRefusal(outcome && toAdminRefusal(outcome.kind));
 

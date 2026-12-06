@@ -113,6 +113,30 @@ describe("the /admin/accounts page", () => {
     });
   });
 
+  describe("given a page past the last one in the address", () => {
+    it("moves to the last page in place", () => {
+      vi.mocked(useAdminAccounts).mockReturnValue({
+        outcome: {
+          kind: "listed",
+          page: {
+            accounts: [],
+            page: 99,
+            pageSize: 20,
+            totalCount: 41,
+            totalPages: 3,
+          },
+        },
+        isUpdating: false,
+        retry: vi.fn(),
+      });
+
+      const router = renderAt("/admin/accounts?status=active&page=99");
+
+      expect(router.state.location.search).toBe("?status=active&page=3");
+      expect(router.state.historyAction).toBe("REPLACE");
+    });
+  });
+
   it("is not indexed", () => {
     expect(
       meta({ matches: [] } as unknown as Parameters<typeof meta>[0]),
