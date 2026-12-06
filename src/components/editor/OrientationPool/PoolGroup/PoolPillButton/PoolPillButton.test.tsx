@@ -23,4 +23,17 @@ describe("<PoolPillButton />", () => {
       expect(onOpen).toHaveBeenCalledTimes(1);
     });
   });
+
+  describe("given an orientation without a name", () => {
+    it("is still a button that opens it", () => {
+      const onOpen = vi.fn();
+
+      renderWithI18n(
+        <PoolPillButton orientation={{ id: "a" }} onOpen={onOpen} />,
+      );
+      fireEvent.click(screen.getByRole("button"));
+
+      expect(onOpen).toHaveBeenCalledTimes(1);
+    });
+  });
 });

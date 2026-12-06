@@ -123,6 +123,22 @@ describe("useEditorOrientationForm()", () => {
       });
     });
 
+    it("counts an orientation without a name as an empty name", () => {
+      const draft = createTestDraft();
+      const unnamed: QuizDraft = {
+        ...draft,
+        orientations: draft.orientations.map((orientation) =>
+          orientation.id === ORIENTATION_B
+            ? { ...orientation, copies: [] }
+            : orientation,
+        ),
+      };
+
+      expect(setup(ORIENTATION_A, unnamed).result.current.takenNames).toEqual([
+        "",
+      ]);
+    });
+
     it("sees the gendered forms of its name", () => {
       expect(
         setup(ORIENTATION_A, withGenderedForms()).result.current
