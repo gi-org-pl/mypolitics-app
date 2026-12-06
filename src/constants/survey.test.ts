@@ -170,9 +170,10 @@ describe("the constants of the survey session", () => {
   });
 
   describe("the kinds of an answer", () => {
-    // The languages the app is in: one catalogue each, in src/locales.
+    // The languages the app is in: one compiled catalogue each, in
+    // src/locales (`yarn i18n:compile`, which every test script runs first).
     const APP_LANGUAGES = Object.keys(
-      import.meta.glob("../locales/*/messages.po"),
+      import.meta.glob("../locales/*/messages.ts"),
     )
       .map((path) => path.split("/").at(-2) ?? "")
       .sort();
