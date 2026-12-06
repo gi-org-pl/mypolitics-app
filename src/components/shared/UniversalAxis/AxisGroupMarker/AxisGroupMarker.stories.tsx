@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
+import { GLYPHS } from "@/constants/image.fixtures";
+
 import { AxisGroupMarker } from "./AxisGroupMarker";
 
 const meta = {
@@ -13,7 +15,7 @@ const meta = {
     ),
   ],
   args: {
-    orientation: { color: "oklch(76.5% 0.177 163.223)" },
+    orientation: { color: "oklch(76.5% 0.177 163.223)", type: "person" },
     position: 50,
   },
 } satisfies Meta<typeof AxisGroupMarker>;
@@ -22,12 +24,32 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-export const Friend: Story = {};
+export const Friend: Story = {
+  args: {
+    orientation: { color: "oklch(76.5% 0.177 163.223)", type: "person" },
+  },
+};
+
+export const FriendInAnotherTint: Story = {
+  args: {
+    orientation: { color: "oklch(74.6% 0.16 232.661)", type: "person" },
+  },
+};
+
+export const Orientation: Story = {
+  args: {
+    orientation: {
+      color: "#5a6cc2",
+      imageUrl: GLYPHS.equality,
+      type: "ideology",
+    },
+  },
+};
 
 export const AtTheStart: Story = {
-  args: { position: 0 },
+  args: { ...Friend.args, position: 0 },
 };
 
 export const AtTheEnd: Story = {
-  args: { position: 100 },
+  args: { ...Friend.args, position: 100 },
 };
