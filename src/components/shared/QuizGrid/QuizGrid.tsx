@@ -34,7 +34,7 @@ export const QuizGrid = ({
             />
           ) : (
             PREHYDRATION_LAYOUTS.map(({ layout, className }) => (
-              <div key={layout} className={className}>
+              <div key={layout} data-prehydration className={className}>
                 <QuizCard
                   quiz={quiz}
                   layout={layout}

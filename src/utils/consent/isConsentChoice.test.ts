@@ -28,8 +28,14 @@ describe("isConsentChoice()", () => {
       ["a text", "yes"],
       ["a list", []],
       ["no date", { ...CHOICE, decidedAt: "wczoraj" }],
-      ["a date with an offset", { ...CHOICE, decidedAt: "2026-12-05T10:00:00+01:00" }],
-      ["a date that does not exist", { ...CHOICE, decidedAt: "2026-13-45T10:00:00Z" }],
+      [
+        "a date with an offset",
+        { ...CHOICE, decidedAt: "2026-12-05T10:00:00+01:00" },
+      ],
+      [
+        "a date that does not exist",
+        { ...CHOICE, decidedAt: "2026-13-45T10:00:00Z" },
+      ],
       ["no version", { ...CHOICE, version: undefined }],
       ["no categories", { ...CHOICE, categories: undefined }],
       [

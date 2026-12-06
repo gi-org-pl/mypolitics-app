@@ -34,6 +34,7 @@ describe("<QuizGrid />", () => {
       const grid = screen.getAllByRole("list")[0];
 
       expect(grid.children).toHaveLength(2);
+      expect(grid.querySelector("[data-prehydration]")).toBeNull();
       expect(
         screen.getByRole("link", { name: "Filozoficzny" }),
       ).toHaveAttribute("href", "/quizzes/filozoficzny");
@@ -87,6 +88,9 @@ describe("<QuizGrid />", () => {
         item?.querySelector('[class~="max-md:hidden"] [class~="rounded-3xl"]'),
       ).not.toBeNull();
       expect(page.querySelectorAll("h2")).toHaveLength(QUIZZES.length * 2);
+      expect(page.querySelectorAll("[data-prehydration]")).toHaveLength(
+        QUIZZES.length * 2,
+      );
     });
   });
 
