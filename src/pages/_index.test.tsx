@@ -1,7 +1,7 @@
 import { i18n } from "@lingui/core";
 import { act, fireEvent, screen, within } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router";
-import { beforeAll, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 
 import { AuthDialogProvider } from "@/components/shared/AuthDialogProvider/AuthDialogProvider";
 import { loadAuthDialog } from "@/components/shared/AuthDialogProvider/utils/loadAuthDialog";
@@ -95,6 +95,7 @@ const renderPage = (account: Account | null = null) => {
       },
       { path: "/quizzes/:quizSlug", element: <p>Strona quizu</p> },
       { path: "/surveys/:slug", element: <p>Ankieta quizu</p> },
+      { path: PATHS.editor, element: <p>Moje quizy</p> },
     ],
     { initialEntries: [PATHS.home] },
   );
@@ -245,12 +246,22 @@ describe("<HomePage />", () => {
       ).toHaveAttribute("href", PATHS.quizzes);
     });
 
-    it('keeps "Stwórz własny" after the quizzes, without "Zobacz więcej"', () => {
+    it("has the editor's section after the quizzes, and no other button to create a quiz or for more quizzes", () => {
       renderPage();
 
+      const quizzes = screen.getByRole("region", { name: "Quizy" });
+      const editor = screen.getByRole("region", { name: "Zrób własny quiz" });
+
       expect(
-        screen.getByRole("button", { name: "Stwórz własny" }),
+        within(editor).getByRole("button", { name: "Otwórz edytor" }),
       ).toBeEnabled();
+      expect(
+        quizzes.compareDocumentPosition(editor) &
+          Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
+      expect(
+        screen.queryByRole("button", { name: "Stwórz własny" }),
+      ).not.toBeInTheDocument();
       expect(
         screen.queryByRole("button", { name: "Zobacz więcej" }),
       ).not.toBeInTheDocument();
@@ -334,7 +345,7 @@ describe("<HomePage />", () => {
     });
   });
 
-  describe("when a signed-out visitor presses the create button", () => {
+  describe("when a signed-out visitor opens the editor", () => {
     // The dialog is downloaded on demand; in a busy test run its first
     // import takes longer than a test may, so it is imported once up front,
     // as a browser that has it in its cache would.
@@ -352,7 +363,7 @@ describe("<HomePage />", () => {
       async () => {
         renderPage();
 
-        fireEvent.click(screen.getByRole("button", { name: "Stwórz własny" }));
+        fireEvent.click(screen.getByRole("button", { name: "Otwórz edytor" }));
 
         const dialog = await screen.findByRole(
           "dialog",
@@ -367,16 +378,21 @@ describe("<HomePage />", () => {
     );
   });
 
-  describe("when a signed-in person presses the create button", () => {
-    it("opens no dialog and stays on the page", async () => {
+  describe("when a signed-in person opens the editor", () => {
+    afterEach(() => {
+      vi.unstubAllEnvs();
+    });
+
+    it("opens no dialog and goes to their quizzes in the editor", async () => {
+      vi.stubEnv("VITE_EDITOR", "true");
       const router = renderPage(createAuthAccount());
       // The session is read when the page opens; let that answer arrive.
       await act(async () => undefined);
 
-      fireEvent.click(screen.getByRole("button", { name: "Stwórz własny" }));
+      fireEvent.click(screen.getByRole("button", { name: "Otwórz edytor" }));
 
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-      expect(router.state.location.pathname).toBe(PATHS.home);
+      expect(router.state.location.pathname).toBe(PATHS.editor);
     });
   });
 });

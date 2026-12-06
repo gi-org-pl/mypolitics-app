@@ -866,6 +866,9 @@ msgstr "Untitled axis"
 msgid "Brak kont"
 msgstr "No accounts"
 
+msgid "Twoje pytania, Twoje wyniki - dla klasy, organizacji albo znajomych. Bez kodu."
+msgstr "Your questions, your results - for a class, an organisation or friends. No code."
+
 msgid "Żaden symbol nie pasuje do „{searched}”."
 msgstr "No symbol matches “{searched}”."
 
@@ -1824,6 +1827,9 @@ msgstr "20+ min"
 msgid "Zobacz przykładowy quiz"
 msgstr "See a sample quiz"
 
+msgid "Zrób własny quiz"
+msgstr "Make your own quiz"
+
 msgid "Inne orientacje"
 msgstr "Other orientations"
 
@@ -2082,8 +2088,8 @@ msgctxt "checkpoint-axis-puzzle-miss"
 msgid "A to ciekawe!"
 msgstr "Now that is interesting!"
 
-msgid "Stwórz własny"
-msgstr "Create your own"
+#~ msgid "Stwórz własny"
+#~ msgstr "Create your own"
 
 msgid "Treść nowego pytania"
 msgstr "New question text"
@@ -2664,6 +2670,9 @@ msgstr "Summary"
 msgid "Malinowy"
 msgstr "Raspberry"
 
+msgid "Rowerzysta"
+msgstr "Cyclist"
+
 msgid "Moderacja"
 msgstr "Moderation"
 
@@ -3086,6 +3095,9 @@ msgstr "Check your views in the free political quizzes of myPolitics. Discover y
 
 msgid "Anuluj"
 msgstr "Cancel"
+
+msgid "Kierowca"
+msgstr "Driver"
 
 msgid "Podaj nazwę orientacji."
 msgstr "Enter the orientation's name."
@@ -4514,6 +4526,9 @@ msgstr "(weight {weight}: {names})"
 
 msgid "<0>Powiedz, czego słuchasz.</0> Dowiedz się, jakim typem słuchacza jesteś i z kim dzielisz gust."
 msgstr "<0>Tell us what you listen to.</0> Find out what kind of listener you are and who shares your taste."
+
+msgid "Otwórz edytor"
+msgstr "Open the editor"
 
 msgid "atom"
 msgstr "atom"

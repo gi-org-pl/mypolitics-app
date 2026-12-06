@@ -142,7 +142,14 @@ export const useDraftAutosave = (
     [changeStatus, store],
   );
 
-  useEffect(() => () => clearTimeout(timerRef.current), []);
+  // Leaving the editor - a link to another page or another draft - saves an
+  // edit still waiting for its delay at once, so it is never lost.
+  useEffect(
+    () => () => {
+      if (statusRef.current === "unsaved") void saveNowRef.current();
+    },
+    [],
+  );
 
   const reload = useCallback(async () => {
     const result = await store.load(draftRef.current.id);
