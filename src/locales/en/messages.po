@@ -2406,6 +2406,9 @@ msgstr "No quizzes"
 msgid "Dwie przeciwne strony i wynik między nimi"
 msgstr "Two opposite sides and the result between them"
 
+msgid "Wszystkie publikacje"
+msgstr "All publications"
+
 msgid "Sprawdź swoje poglądy w darmowych quizach politycznych myPolitics. Poznaj swoją ideologię, najbliższą partię i porównaj wynik ze znajomymi."
 msgstr "Check your views in the free political quizzes of myPolitics. Discover your ideology and your closest party, and compare the result with friends."
 
@@ -2672,6 +2675,9 @@ msgstr "Grey"
 msgid "Nie udało się usunąć quizu."
 msgstr "The quiz could not be deleted."
 
+msgid "{outlet} · wideo"
+msgstr "{outlet} · video"
+
 msgid "pary przeciwnych stron"
 msgstr "pairs of opposite sides"
 
@@ -2792,6 +2798,9 @@ msgstr "Got it!"
 
 msgid "Przeciw"
 msgstr "Against"
+
+msgid "Piszą o nas"
+msgstr "In the press"
 
 #~ msgid "Kilka osi jedna pod drugą, każda ze znacznikiem wyniku uczestnika."
 #~ msgstr "Several axes one under another, each with a marker of the participant's result."
