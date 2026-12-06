@@ -91,6 +91,31 @@ describe("<ArchetypeView />", () => {
     });
   });
 
+  describe("given the ranking of a group", () => {
+    it("passes the group to the rows", () => {
+      renderWithI18n(
+        <ArchetypeView
+          openView="ranking"
+          content={CONTENT}
+          comparisons={[
+            {
+              orientation: { id: "ania", type: "person", name: "Ania" },
+              values: { gamma: 90 },
+            },
+            {
+              orientation: { id: "bartek", type: "person", name: "Bartek" },
+              values: { gamma: 20, beta: 10 },
+            },
+          ]}
+        />,
+      );
+
+      expect(screen.getAllByTestId("universal-axis-group-marker")).toHaveLength(
+        3,
+      );
+    });
+  });
+
   describe("when the short description gives way to the full one", () => {
     it("draws the full one as a new paragraph, so that it fades in", () => {
       const { rerender } = renderWithI18n(

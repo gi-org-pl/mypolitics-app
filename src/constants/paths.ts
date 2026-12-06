@@ -26,9 +26,12 @@ export const PATHS = {
   gdpr: "/gdpr",
   about: "/about",
   home: "/",
-  // The sign-in page; next is the page to go to once signed in.
+  // The sign-in page; next is the page to go to once signed in. The API and
+  // its e-mails use the same address.
   signIn: (next?: string) =>
-    next ? `/login?next=${encodeURIComponent(next)}` : "/login",
+    next ? `/sign-in?next=${encodeURIComponent(next)}` : "/sign-in",
+  // The old address of the sign-in page, kept as a redirect to it.
+  legacySignIn: "/login",
   quizzes: "/quizzes",
   // The landing page of a quiz: what it is and what a taker gets from it.
   quiz: (slug: string) => `/quizzes/${encodeURIComponent(slug)}`,
@@ -51,6 +54,18 @@ export const PATHS = {
     `/editor/${encodeURIComponent(draftId)}${tab ? `?tab=${encodeURIComponent(tab)}` : ""}`,
   editorTry: (draftId: string, tab?: string) =>
     `/editor/${encodeURIComponent(draftId)}/try${tab ? `?tab=${encodeURIComponent(tab)}` : ""}`,
+  // The moderation panel of the admins: the quizzes to review and the
+  // accounts. A status of the quiz list is kept in the address.
+  admin: "/admin",
+  adminQuizzes: (status?: string) =>
+    status
+      ? `/admin/quizzes?status=${encodeURIComponent(status)}`
+      : "/admin/quizzes",
+  adminQuiz: (surveyId: string) =>
+    `/admin/quizzes/${encodeURIComponent(surveyId)}`,
+  adminAccounts: "/admin/accounts",
+  adminAccount: (accountId: string) =>
+    `/admin/accounts/${encodeURIComponent(accountId)}`,
   debates: "/debates",
   polls: "https://polls.mypolitics.pl", // external
   whitepaperPDF: "https://mypolitics.pl/static/whitepaper.pdf", // external

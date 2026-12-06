@@ -1,58 +1,56 @@
 import { screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
+import type { SignInError } from "@/types/auth";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { SignInPanelError } from "./SignInPanelError";
 
 describe("SignInPanelError", () => {
-  describe.each([
+  describe.each<[SignInError, string, string]>([
     [
-      "google",
-      "Okno Google zostało zamknięte przed końcem logowania. Spróbuj jeszcze raz.",
+      { kind: "cancelled", provider: "google" },
+      "Logowanie przerwane",
+      "Logowanie przez Google zostało przerwane. Spróbuj jeszcze raz.",
     ],
-  ] as const)("given the %s window was closed", (provider, text) => {
-    it("announces the interrupted sign-in, naming the provider", () => {
-      renderWithI18n(
-        <SignInPanelError error={{ kind: "window-closed", provider }} />,
-      );
-
-      const alert = screen.getByRole("alert");
-
-      expect(alert).toHaveTextContent("Logowanie przerwane");
-      expect(alert).toHaveTextContent(text);
-    });
-  });
-
-  describe.each([
     [
-      "google",
+      { kind: "provider-failed", provider: "google" },
       "Google nie odpowiada",
-      "Nie udało się zalogować przez Google. Spróbuj za chwilę albo wybierz inny sposób.",
+      "Nie udało się zalogować przez Google. Spróbuj za chwilę.",
     ],
-  ] as const)("given %s failed", (provider, title, text) => {
-    it("says that the provider does not answer and points to the others", () => {
-      renderWithI18n(
-        <SignInPanelError error={{ kind: "provider-failed", provider }} />,
-      );
+    [
+      { kind: "address-unverified", provider: "google" },
+      "Adres e-mail niepotwierdzony",
+      "Google nie potwierdził adresu e-mail tego konta, więc nie możemy go użyć do logowania.",
+    ],
+    [
+      { kind: "account-mismatch", provider: "google" },
+      "Inne konto Google",
+      "Ten adres e-mail jest już połączony z innym kontem Google. Zaloguj się tamtym kontem.",
+    ],
+    [
+      { kind: "suspended" },
+      "Konto zawieszone",
+      "To konto jest zawieszone. Napisz do nas: biuro@mypolitics.pl.",
+    ],
+    [
+      { kind: "mfa-enabled", provider: "google" },
+      "Logowanie dwuetapowe",
+      "To konto ma logowanie dwuetapowe, więc nie można się do niego zalogować przez Google.",
+    ],
+    [
+      { kind: "failed" },
+      "Coś poszło nie tak",
+      "Nie udało się zalogować. Spróbuj jeszcze raz.",
+    ],
+  ])("given %j", (error, title, text) => {
+    it("announces its title and what to do", () => {
+      renderWithI18n(<SignInPanelError error={error} />);
 
       const alert = screen.getByRole("alert");
 
       expect(alert).toHaveTextContent(title);
       expect(alert).toHaveTextContent(text);
-    });
-  });
-
-  describe("given the app failed", () => {
-    it("says that something went wrong and to try again", () => {
-      renderWithI18n(<SignInPanelError error={{ kind: "failed" }} />);
-
-      const alert = screen.getByRole("alert");
-
-      expect(alert).toHaveTextContent("Coś poszło nie tak");
-      expect(alert).toHaveTextContent(
-        "Nie udało się zalogować. Spróbuj jeszcze raz.",
-      );
     });
   });
 });

@@ -38,6 +38,7 @@ export interface AxisComparisonLayout {
   name: string;
   imageUrl?: string;
   color?: string;
+  isPerson?: true; // the other side is a person - a friend - drawn by their tint, not their image. Absent for an orientation
   value: number;
   displayValue: number;
   position: number;
