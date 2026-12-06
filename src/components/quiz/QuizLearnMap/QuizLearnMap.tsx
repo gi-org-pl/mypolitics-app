@@ -2,6 +2,7 @@ import { useLingui } from "@lingui/react/macro";
 
 import { CompassMap } from "@/components/shared/CompassMap/CompassMap";
 import {
+  QUIZ_LEARN_LOOP_REST_MS,
   QUIZ_LEARN_MOVE_CLASS_NAME,
   QUIZ_LEARN_STEP_MS,
 } from "@/constants/quiz-landing";
@@ -14,11 +15,12 @@ import type { QuizLearnMapProps } from "./QuizLearnMap.types";
 import { QuizLearnMapAnswer } from "./QuizLearnMapAnswer/QuizLearnMapAnswer";
 import { getMapPosition } from "./utils/getMapPosition";
 
-// The map of views: answers come in one by one and each moves the dot on the
-// real map a step, leaving its trail; with the last one the dot settles near
-// the middle with its halo, no quadrant is filled, and the module's name of
-// the middle appears. Played once, when half of it is on screen; under
-// reduced motion the last frame is drawn at once.
+// The map of views: answers come in one by one and each throws the dot far
+// across the real map, leaving its trail; with the last one the dot settles
+// near the middle with its halo, no quadrant is filled, and the module's name
+// of the middle appears. Played in a loop once half of it has been on screen,
+// resting on the last frame between runs; under reduced motion the last frame
+// is drawn at once.
 export const QuizLearnMap = ({
   quadrants,
   centreLabel,
@@ -30,6 +32,7 @@ export const QuizLearnMap = ({
     MAP_POINTS.length,
     QUIZ_LEARN_STEP_MS,
     !(isPlaying ?? isSeen),
+    QUIZ_LEARN_LOOP_REST_MS,
   );
   const isLast = step === MAP_POINTS.length - 1;
 

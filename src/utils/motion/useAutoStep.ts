@@ -2,15 +2,17 @@ import { useEffect, useState } from "react";
 
 import { prefersReducedMotion } from "./prefersReducedMotion";
 
-// A step that moves on by itself, once: 0, 1, ... up to `count - 1`, one step
-// every `intervalMs`, and it stays on the last step - the end of the
-// movement, the picture that says the most. A new mount plays it again. It
-// stands still while `isPaused`, and always under reduced motion, where it
-// shows the last step at once.
+// A step that moves on by itself: 0, 1, ... up to `count - 1`, one step every
+// `intervalMs`. Without `restMs` it plays once and stays on the last step -
+// the end of the movement, the picture that says the most; a new mount plays
+// it again. With `restMs` it rests that long on the last step and starts
+// again from the first, in a loop. It stands still while `isPaused`, and
+// always under reduced motion, where it shows the last step at once.
 export const useAutoStep = (
   count: number,
   intervalMs: number,
   isPaused = false,
+  restMs?: number,
 ): number => {
   const lastStep = Math.max(count - 1, 0);
   const [isStill] = useState(prefersReducedMotion);
@@ -28,6 +30,14 @@ export const useAutoStep = (
 
     return () => clearInterval(timer);
   }, [intervalMs, isDone, isPaused, isStill, lastStep]);
+
+  useEffect(() => {
+    if (isStill || isPaused || !isDone || restMs === undefined) return;
+
+    const timer = setTimeout(() => setStep(0), restMs);
+
+    return () => clearTimeout(timer);
+  }, [isDone, isPaused, isStill, restMs]);
 
   return step;
 };
