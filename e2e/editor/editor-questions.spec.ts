@@ -107,4 +107,23 @@ test.describe("Feature: Pytania of a quiz", () => {
     );
     await expect(page.getByRole("group", { name: "Pytanie 3" })).toBeVisible();
   });
+
+  test("Scenario: An author adds an orientation from the pool of Pytania", async ({
+    page,
+  }) => {
+    // Given a draft open on Pytania
+    await openQuestions(page);
+
+    // When the author adds an orientation from the pool beside the questions
+    const pool = page.getByRole("region", { name: "Orientacje" });
+    await pool.getByRole("button", { name: "Nowa" }).click();
+    const form = page.getByRole("dialog", { name: "Nowa orientacja" });
+    await form.getByRole("textbox", { name: "Nazwa" }).fill("Rowerzysta");
+    await form.getByRole("button", { name: "Dodaj orientację" }).click();
+
+    // Then the pool shows it, ready to be matched to an answer
+    await expect(form).toBeHidden();
+    await expect(pool.getByText("Rowerzysta")).toBeVisible();
+    await saved(page);
+  });
 });
