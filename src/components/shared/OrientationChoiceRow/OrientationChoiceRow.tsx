@@ -23,6 +23,7 @@ export const OrientationChoiceRow = ({
   >
     <OrientationAvatar
       imageUrl={orientation.imageUrl}
+      avatar={orientation.avatar}
       color={orientation.color}
       size="pill"
     />

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-
 import type { Orientation } from "@/types/orientation";
+import { AVATAR_IDENTITIES } from "@/utils/avatar/config/avatarIdentities.fixtures";
 
 import { hasOrientationTitle } from "./hasOrientationTitle";
 
@@ -42,6 +42,21 @@ describe("hasOrientationTitle()", () => {
           imageUrl,
         }),
       ).toBe(false);
+    });
+  });
+
+  describe("given an avatar alone", () => {
+    it("returns true", () => {
+      expect(
+        hasOrientationTitle({
+          id: "socialism",
+          type: "ideology",
+          avatar: {
+            kind: "drawing" as const,
+            config: AVATAR_IDENTITIES[0].config,
+          },
+        }),
+      ).toBe(true);
     });
   });
 });

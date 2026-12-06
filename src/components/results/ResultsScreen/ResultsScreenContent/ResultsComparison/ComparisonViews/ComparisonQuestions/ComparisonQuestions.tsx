@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
 
-import { SearchField } from "@/components/results/SearchField/SearchField";
+import { SearchField } from "@/components/shared/SearchField/SearchField";
 import { DifferenceFilter } from "@/types/comparison";
 import { toDrawnPerson } from "@/utils/comparison/people/toDrawnPerson";
 import { toDrawnTaker } from "@/utils/comparison/people/toDrawnTaker";

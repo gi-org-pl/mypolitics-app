@@ -26,3 +26,10 @@ export interface BreadcrumbStep {
   name: string;
   path: string;
 }
+
+// One entry of a list of pages (an `ItemList`): its name and its address
+// inside the site.
+export interface ItemListEntry {
+  name: string;
+  path: string;
+}

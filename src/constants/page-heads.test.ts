@@ -8,6 +8,7 @@ import {
   LOGIN_HEAD,
   NOT_FOUND_HEAD,
   QUIZ_HEADS,
+  QUIZ_LIST_HEAD,
   RESULT_HEAD,
   SIGN_UP_HEAD,
 } from "./page-heads";
@@ -15,6 +16,7 @@ import { QUIZ_PROJECT_IDS } from "./quiz";
 
 const HEADS: [string, PageHead][] = [
   ["home", HOME_HEAD],
+  ["quiz list", QUIZ_LIST_HEAD],
   ["login", LOGIN_HEAD],
   ["sign-up", SIGN_UP_HEAD],
   ["not found", NOT_FOUND_HEAD],

@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { use, useMemo } from "react";
 import { useStore } from "zustand";
 
 import { SURVEY_SESSION_CONFIG } from "@/constants/survey";
@@ -28,6 +28,7 @@ import { createSession } from "./createSession";
 import { fitSession } from "./fitSession";
 import { getSessionStorageKey } from "./getSessionStorageKey";
 import { getSurveySessionStore } from "./getSurveySessionStore";
+import { LocalSessionContext } from "./localSessionContext";
 import { resetSession } from "./resetSession";
 
 // The React side of the session's Zustand store.
@@ -50,9 +51,13 @@ import { resetSession } from "./resetSession";
 // now: when a reading has other questions than the one before, the entries
 // that no longer fit are left out, by the rules of a restore. The actions stay
 // the same functions for as long as the quiz object does.
+//
+// In a local run (`LocalSessionContext`) the session is the one of the store
+// the run was given, which is never written to the storage of the tab.
 export const useSurveySession = (survey: Survey): SurveySessionApi => {
   // The Zustand store of this quiz, and a subscription to the whole session.
-  const store = getSurveySessionStore(survey);
+  const localStore = use(LocalSessionContext);
+  const store = localStore ?? getSurveySessionStore(survey);
   const storedSession = useStore(store);
   const session = useMemo(
     () => fitSession(survey, storedSession, SURVEY_SESSION_CONFIG),
@@ -98,12 +103,15 @@ export const useSurveySession = (survey: Survey): SurveySessionApi => {
       reset: bindSessionAction(store, survey, resetSession),
       // Only the record goes. The session in memory stays, so the screen keeps
       // showing what it showed until the result takes its place.
-      leave: () =>
-        getSafeSessionStorage()?.removeItem(getSessionStorageKey(survey.id)),
+      leave: () => {
+        if (!localStore) {
+          getSafeSessionStorage()?.removeItem(getSessionStorageKey(survey.id));
+        }
+      },
       // Nothing is carried over, the checkpoint opt-out included.
       startOver: () => store.setState(createSession(survey), true),
     }),
-    [store, survey],
+    [store, localStore, survey],
   );
 
   return useMemo(() => ({ session, ...actions }), [session, actions]);

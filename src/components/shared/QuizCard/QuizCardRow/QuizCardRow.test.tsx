@@ -48,9 +48,7 @@ describe("<QuizCardRow />", () => {
       expect(screen.getByRole("heading", { level: 3 })).toHaveClass(
         "wrap-break-word",
       );
-      expect(
-        screen.getByTestId("quiz-card-thumbnail-track"),
-      ).toBeInTheDocument();
+      expect(screen.getByTestId("quiz-thumbnail-track")).toBeInTheDocument();
     });
   });
 
@@ -70,7 +68,7 @@ describe("<QuizCardRow />", () => {
 
       act(() => vi.advanceTimersByTime(4000));
 
-      expect(screen.getByTestId("quiz-card-thumbnail-track")).toHaveClass(
+      expect(screen.getByTestId("quiz-thumbnail-track")).toHaveClass(
         "-translate-x-16",
       );
     });

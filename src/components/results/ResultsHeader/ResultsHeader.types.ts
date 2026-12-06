@@ -1,3 +1,4 @@
+import type { AvatarValue } from "@/types/avatar";
 import type { Orientation } from "@/types/orientation";
 import type { ResultModuleLowMatch } from "@/types/results";
 import type { MatchBand } from "@/utils/results/getMatchBand";
@@ -31,6 +32,8 @@ export type ResultsHeaderBand = MatchBand;
 export interface ResultsHeaderResult {
   name: string;
   imageUrl?: string;
+  avatar?: AvatarValue;
+  color?: string;
   confidence: number;
   band: ResultsHeaderBand;
 }

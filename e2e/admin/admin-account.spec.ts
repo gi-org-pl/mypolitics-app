@@ -60,13 +60,16 @@ test.describe("Feature: One account of the moderation panel", () => {
         page.getByRole("button", { name: "Przywróć" }),
       ).toBeVisible();
 
-      const history = page.getByRole("region", { name: "Historia" });
+      // The history is read again after the step: while it loads, its list
+      // holds placeholder rows, so the entry is found by its text.
+      const entry = page
+        .getByRole("region", { name: "Historia" })
+        .getByRole("listitem")
+        .filter({ hasText: "Zawieszono" });
 
-      await expect(history.getByRole("listitem")).toContainText("Zawieszono");
-      await expect(history.getByRole("listitem")).toContainText("przez Ala");
-      await expect(history.getByRole("listitem")).toContainText(
-        `Powód: ${REASON}`,
-      );
+      await expect(entry).toBeVisible();
+      await expect(entry).toContainText("przez Ala");
+      await expect(entry).toContainText(`Powód: ${REASON}`);
       expect(changes).toEqual([{ status: "SUSPENDED", reason: REASON }]);
     });
   });
