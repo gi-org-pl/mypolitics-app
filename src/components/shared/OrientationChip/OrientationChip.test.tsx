@@ -1,6 +1,8 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { GLYPH_ADDRESS, PORTRAIT_ADDRESS } from "@/constants/image.fixtures";
+import type { AvatarValue } from "@/types/avatar";
+import { AVATAR_IDENTITIES } from "@/utils/avatar/config/avatarIdentities.fixtures";
 import { createOrientation } from "@/utils/vitest/createOrientation";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 import { OrientationChip } from "./OrientationChip";
@@ -485,6 +487,49 @@ describe("<OrientationChip />", () => {
       expect(screen.getByTestId("orientation-chip-image")).toHaveClass(
         "object-cover",
       );
+    });
+  });
+
+  describe("given an avatar", () => {
+    const avatar: AvatarValue = {
+      kind: "drawing",
+      config: AVATAR_IDENTITIES[0].config,
+    };
+
+    it("draws the avatar beside the name instead of the image", () => {
+      render(
+        <OrientationChip
+          name="Międzynarodowy socjalista"
+          imageUrl={IMAGE_URL}
+          color="#945BA4"
+          avatar={avatar}
+        />,
+      );
+
+      expect(screen.getByTestId("orientation-chip-avatar")).toBeTruthy();
+      expect(screen.getByTestId("avatar-renderer")).toHaveClass("size-7");
+      expect(screen.queryByTestId("orientation-chip-image")).toBeNull();
+    });
+
+    it("mutes it in the quiet look", () => {
+      render(<OrientationChip name="X" avatar={avatar} look="quiet" />);
+
+      expect(screen.getByTestId("orientation-chip-avatar")).toHaveClass(
+        "opacity-40",
+        "grayscale",
+      );
+    });
+
+    it("draws it alone, without a name", () => {
+      render(<OrientationChip avatar={avatar} />);
+
+      expect(screen.getByTestId("avatar-renderer")).toBeTruthy();
+    });
+
+    it("leaves it out in the neutral look", () => {
+      render(<OrientationChip name="Remis" avatar={avatar} look="neutral" />);
+
+      expect(screen.queryByTestId("avatar-renderer")).toBeNull();
     });
   });
 });

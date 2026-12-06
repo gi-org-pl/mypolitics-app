@@ -130,6 +130,8 @@ export const QUIZ_DRAFT_KEYS: QuizDraftKeyTables = {
       default: "05",
     },
     "avatar.symbol": { list: "config", kind: "text" },
+    // An emoji avatar (its characters); it is drawn instead of the style.
+    "avatar.emoji": { list: "config", kind: "text", maxLength: 64 },
     "avatar.preset": {
       list: "config",
       kind: "choice",

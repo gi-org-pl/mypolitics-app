@@ -39,6 +39,7 @@ export const OrientationSlotCompact = ({
       {orientation ? (
         <OrientationAvatar
           imageUrl={orientation.imageUrl}
+          avatar={orientation.avatar}
           color={orientation.color}
           size="large"
         />

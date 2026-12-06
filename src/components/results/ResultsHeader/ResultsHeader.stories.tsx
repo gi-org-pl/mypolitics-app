@@ -3,6 +3,7 @@ import { fn } from "storybook/test";
 import { INITIAL_VIEWPORTS } from "storybook/viewport";
 
 import type { Orientation } from "@/types/orientation";
+import { AVATAR_IDENTITIES } from "@/utils/avatar/config/avatarIdentities.fixtures";
 
 import { ResultsHeader } from "./ResultsHeader";
 
@@ -201,4 +202,17 @@ export const LowMatchNamedDesktop: Story = {
 export const LowMatchNamedNoNotice: Story = {
   globals: narrow,
   args: { ...LowMatchNamed.args, lowMatchLabel: undefined },
+};
+
+// An orientation of a quiz made in the editor: its avatar in the ring.
+export const Avatar: Story = {
+  args: {
+    orientation: {
+      ...orientation,
+      name: "Międzynarodowy socjalista",
+      color: AVATAR_IDENTITIES[0].disc,
+      avatar: { kind: "drawing" as const, config: AVATAR_IDENTITIES[0].config },
+    },
+    confidence: 86,
+  },
 };
