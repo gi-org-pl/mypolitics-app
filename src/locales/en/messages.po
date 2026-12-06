@@ -715,6 +715,9 @@ msgstr "Symbol"
 msgid "Cechy"
 msgstr "Traits"
 
+msgid "Wyróżnione"
+msgstr "Featured"
+
 msgid "Wyborcze"
 msgstr "Electoral"
 

@@ -11,7 +11,8 @@ export type OrientationAvatarSize =
   | "card"
   | "thumbnail"
   | "band"
-  | "sample";
+  | "sample"
+  | "fill";
 
 export interface OrientationAvatarProps
   extends Pick<Orientation, "imageUrl" | "color"> {

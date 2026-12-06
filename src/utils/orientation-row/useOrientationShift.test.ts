@@ -42,6 +42,20 @@ describe("useOrientationShift()", () => {
       expect(result.current).toMatchObject({ offset: 1, isShifting: false });
     });
 
+    it("moves for the duration it is given", () => {
+      const { result, rerender } = renderHook(
+        ({ step }) => useOrientationShift(step, 900),
+        { initialProps: { step: 0 } },
+      );
+
+      rerender({ step: 1 });
+      act(() => vi.advanceTimersByTime(899));
+      expect(result.current.isShifting).toBe(true);
+
+      act(() => vi.advanceTimersByTime(1));
+      expect(result.current).toMatchObject({ offset: 1, isShifting: false });
+    });
+
     it("stays in full colour 300 ms after it has moved", () => {
       const { result, rerender } = renderHook(
         ({ step }) => useOrientationShift(step),

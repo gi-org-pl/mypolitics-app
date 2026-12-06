@@ -27,4 +27,7 @@ export const AVATAR_SIZE_CLASS_NAMES: Record<OrientationAvatarSize, string> = {
   // The identity of the example result of the home page's hero: 72 px on a
   // phone, 88 px from the tablet up.
   sample: "size-18 md:size-22",
+  // As large as the box it is put in: the featured quizzes of the home page
+  // size their orientations by the width of the picture.
+  fill: "size-full",
 };
