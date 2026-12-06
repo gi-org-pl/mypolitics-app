@@ -75,6 +75,12 @@ msgstr "A bar from 0 to 100% for one orientation"
 msgid "Nie udało się wysłać quizu do sprawdzenia."
 msgstr "The quiz could not be sent for review."
 
+msgid "Wróć do logowania"
+msgstr "Back to sign-in"
+
+msgid "Za dużo prób"
+msgstr "Too many tries"
+
 #~ msgid "Rozpocznij"
 #~ msgstr "Start"
 
@@ -200,11 +206,17 @@ msgstr "compared with {name}"
 msgid "Wczytaj zapisany szkic"
 msgstr "Load the saved draft"
 
+msgid "Wyślij link ponownie"
+msgstr "Send the link again"
+
+msgid "Sprawdź skrzynkę {sentTo}, również w spamie. Link będzie aktywny 24 godziny."
+msgstr "Check the inbox of {sentTo}, the spam folder too. The link works for 24 hours."
+
 msgid "Milionom Polek i Polaków pomogliśmy poszerzyć świadomość polityczną poprzez quizy światopoglądowe."
 msgstr "We have helped millions of Poles broaden their political awareness through worldview quizzes."
 
-msgid "Zgodność par"
-msgstr "Agreement of pairs"
+#~ msgid "Zgodność par"
+#~ msgstr "Agreement of pairs"
 
 msgid "{questions, plural, one {# pytanie} few {# pytania} many {# pytań} other {# pytania}}"
 msgstr "{questions, plural, one {# question} other {# questions}}"
@@ -244,6 +256,9 @@ msgstr "Compass"
 msgctxt "checkpoint-axis-puzzle-ask"
 msgid "Która strona tej osi jest Ci bliższa? Wybierz jedną!"
 msgstr "Which side of this axis is closer to you? Pick one!"
+
+msgid "Wpisz 6 cyfr autoryzujących z aplikacji."
+msgstr "Type the 6-digit code from your authenticator app."
 
 msgid "Poznasz tożsamość, która najlepiej Cię opisuje."
 msgstr "You will meet the identity that describes you best."
@@ -303,6 +318,9 @@ msgstr "Spot on!"
 
 msgid "Brakuje: wybierz orientacje"
 msgstr "Missing: pick orientations"
+
+msgid "Stwórz własny quiz na myPolitics!"
+msgstr "Create your own quiz on myPolitics!"
 
 msgid "Tego szkicu nie da się otworzyć"
 msgstr "This draft cannot be opened"
@@ -371,8 +389,8 @@ msgctxt "checkpoint-stats-against"
 msgid "Tezę „{thesis}” odrzuca tylko {percent}% osób. Ty też."
 msgstr "Only {percent}% of people reject the thesis “{thesis}”. So do you."
 
-msgid "{lowest}-{highest}%"
-msgstr "{lowest}-{highest}%"
+#~ msgid "{lowest}-{highest}%"
+#~ msgstr "{lowest}-{highest}%"
 
 msgid "Brakuje: wybierz oś poziomą i pionową"
 msgstr "Missing: pick a horizontal and a vertical axis"
@@ -431,8 +449,8 @@ msgctxt "checkpoint-position-puzzle-miss"
 msgid "Ktoś inny jest Tobie najbliższy. Kto? Teraz nie powiemy!"
 msgstr "Someone else is closest to you. Who? We are not telling yet!"
 
-msgid "Pierwsze logowanie zakłada konto, w którym tworzysz quizy. Quizy rozwiążesz bez logowania."
-msgstr "Signing in for the first time creates the account you make quizzes in. You can take quizzes without signing in."
+#~ msgid "Pierwsze logowanie zakłada konto, w którym tworzysz quizy. Quizy rozwiążesz bez logowania."
+#~ msgstr "Signing in for the first time creates the account you make quizzes in. You can take quizzes without signing in."
 
 msgid "Sprawdzamy, czy pytania są rzeczowe i nikogo nie obrażają, a wynik da się uczciwie policzyć. Zwykle trwa to do 3 dni. Edycja wróci po wycofaniu."
 msgstr "We check that the questions are factual and offend no one, and that the result can be counted fairly. It usually takes up to 3 days. Editing comes back once you withdraw it."
@@ -443,6 +461,9 @@ msgstr "The great crossing!"
 
 msgid "Awatar"
 msgstr "Avatar"
+
+msgid "E-mail"
+msgstr "Email"
 
 msgid "Wypełnij do końca"
 msgstr "Fill to the end"
@@ -713,6 +734,9 @@ msgstr "Go back to the years of transformation! See which party of the 1990s wou
 msgid "Stopień odpowiedzi"
 msgstr "Answer step"
 
+msgid "Za dużo prób. Spróbuj ponownie za {minutes} min."
+msgstr "Too many tries. Try again in {minutes} min."
+
 msgid "Pokazuje możliwy wynik quizu z najwyższym procentem dopasowania, z jego obrazkiem i opisem. Procent to punkty zdobyte w odpowiedziach podzielone przez najwięcej punktów, jakie ten wynik mógł zdobyć w quizie. Poniżej 50% nagłówek nie mówi o dopasowaniu, chyba że autor quizu zdecydował inaczej."
 msgstr "Shows the possible result of the quiz with the highest match, with its picture and description. The percentage is the points earned in the answers divided by the most points this result could earn in the quiz. Below 50% the header does not speak of a match, unless the quiz author chose otherwise."
 
@@ -759,6 +783,9 @@ msgctxt "checkpoint-axis-puzzle-miss"
 msgid "Na tym etapie quizu bliżej Ci jednak do strony „{leading}”."
 msgstr "At this stage of the quiz you are in fact closer to the “{leading}” side."
 
+msgid "Wpisz kod zapasowy."
+msgstr "Type a recovery code."
+
 msgctxt "checkpoint-axis-puzzle-hit"
 msgid "Bez pudła"
 msgstr "Right on target"
@@ -773,6 +800,9 @@ msgstr "In agreement {0}"
 
 msgid "Nowa"
 msgstr "New"
+
+msgid "Spróbuj jeszcze raz albo zaloguj się e-mailem i hasłem."
+msgstr "Try again, or sign in with your email and password."
 
 msgid "Dodaj <0>moduł</0>"
 msgstr "Add a <0>module</0>"
@@ -792,6 +822,9 @@ msgstr "Add a friend"
 
 #~ msgid "Orientacje od najbliższej do najdalszej, każda z wynikiem w procentach."
 #~ msgstr "Orientations from the closest to the farthest, each with its score in percent."
+
+msgid "Sprawdź oba pola i spróbuj jeszcze raz."
+msgstr "Check both fields and try again."
 
 msgid "Ustawienia cookies"
 msgstr "Cookie settings"
@@ -819,6 +852,9 @@ msgstr "Music preferences"
 
 msgid "Nagłówek edytora"
 msgstr "Editor header"
+
+msgid "Użyj kodu zapasowego"
+msgstr "Use a recovery code"
 
 msgid "Przeciągnij: {label}"
 msgstr "Drag: {label}"
@@ -954,6 +990,9 @@ msgstr "myPolitics is the free political quizzes of the Generacja Innowacja Foun
 #~ msgid "Nowa orientacja"
 #~ msgstr "New orientation"
 
+msgid "Nie pamiętasz hasła?"
+msgstr "Forgot your password?"
+
 msgid "Dodaj orientację"
 msgstr "Add an orientation"
 
@@ -966,6 +1005,9 @@ msgstr "Raising a point of order"
 #~ msgid "Pierwszy moduł wyników: orientacja, do której uczestnikowi najbliżej, z jej awatarem i opisem."
 #~ msgstr "The first result module: the orientation the participant is closest to, with its avatar and description."
 
+msgid "Kod"
+msgstr "Code"
+
 msgctxt "checkpoint-nolan-path-partial"
 msgid "Masz już za sobą {count} ćwiartki kompasu, a quiz jeszcze trwa."
 msgstr "You already have {count} quadrants of the compass behind you, and the quiz is still on."
@@ -976,14 +1018,17 @@ msgstr "Monitoring and analysing clicks on the site and user behaviour"
 #~ msgid "Nie udało się zalogować przez {inflectedName}. Spróbuj za chwilę albo wybierz inny sposób."
 #~ msgstr "Signing in with {inflectedName} did not work. Try again in a moment or choose another way."
 
+msgid "Wpisz adres e-mail."
+msgstr "Type your email address."
+
 msgid "Spis treści"
 msgstr "Contents"
 
 msgid "Brak osi kompasu"
 msgstr "No compass axes"
 
-msgid "Konto zawieszone"
-msgstr "Account suspended"
+#~ msgid "Konto zawieszone"
+#~ msgstr "Account suspended"
 
 msgid "Osie"
 msgstr "Axes"
@@ -1003,6 +1048,9 @@ msgstr "Nothing is waiting for review"
 
 msgid "Uwagi ze sprawdzenia"
 msgstr "Notes from the review"
+
+msgid "Wpisz imię."
+msgstr "Type your name."
 
 msgctxt "checkpoint-axis-puzzle-ask"
 msgid "Po której stronie wypadasz na tym etapie quizu? Zgadnij!"
@@ -1031,6 +1079,9 @@ msgstr "Sexual orientation"
 
 msgid "Wysyłka linku do wyniku"
 msgstr "Result link sending"
+
+msgid "Najbliższy wynik"
+msgstr "Closest result"
 
 msgid "tak"
 msgstr "yes"
@@ -1061,6 +1112,9 @@ msgstr "Pieces in the quiz's colours come together into an identity's avatar, an
 
 msgid "{direction} o {amount}"
 msgstr "{direction} by {amount}"
+
+msgid "Matryca zgodności"
+msgstr "Agreement matrix"
 
 msgid "Archetyp"
 msgstr "Archetype"
@@ -1127,6 +1181,9 @@ msgstr "Axis {0}"
 msgid "Usuń link"
 msgstr "Remove the link"
 
+msgid "Nie masz konta?"
+msgstr "No account yet?"
+
 #. placeholder {0}: labelOf(active)
 #. placeholder {1}: labelOf(over)
 msgid "{0} nad: {1}, już tu jest."
@@ -1141,6 +1198,9 @@ msgstr "({score} pts)"
 msgid "Nie udało się skopiować. Zaznacz identyfikator i skopiuj go ręcznie."
 msgstr "Copying failed. Select the identifier and copy it by hand."
 
+msgid "Hasło"
+msgstr "Password"
+
 msgid "Logowanie dwuetapowe"
 msgstr "Two-step sign-in"
 
@@ -1153,17 +1213,20 @@ msgstr "Drafts"
 msgid "<0>Masz pytania?</0> Zapraszamy do kontaktu!"
 msgstr "<0>Any questions?</0> Get in touch!"
 
+msgid "Nieprawidłowy kod."
+msgstr "Wrong code."
+
 msgid "Dbamy o Twoją prywatność. Dane z konta Google (w tym adres e-mail) nigdy nie będą powiązane z danymi o Twoich poglądach."
 msgstr "We care about your privacy. The data of your Google account (including your e-mail address) will never be linked to data about your views."
 
-msgid "Odpowiedzi"
-msgstr "Answers"
+#~ msgid "Odpowiedzi"
+#~ msgstr "Answers"
 
 msgid "Zaloguj się przez Google"
 msgstr "Sign in with Google"
 
-msgid "Nie udało się zalogować przez {inflectedName}. Spróbuj za chwilę."
-msgstr "Signing in with {inflectedName} did not work. Try again in a moment."
+#~ msgid "Nie udało się zalogować przez {inflectedName}. Spróbuj za chwilę."
+#~ msgstr "Signing in with {inflectedName} did not work. Try again in a moment."
 
 msgid "Oś"
 msgstr "Axis"
@@ -1173,6 +1236,9 @@ msgstr "The result page has no modules yet"
 
 msgid "Z orientacją"
 msgstr "With an orientation"
+
+msgid "lub"
+msgstr "or"
 
 msgid "Cenimy Twoją prywatność"
 msgstr "We value your privacy"
@@ -1274,6 +1340,9 @@ msgstr "The myPolitics admin panel: reviewing quizzes before they are published,
 
 msgid "Twoje dane pozostaną całkowicie anonimowe."
 msgstr "Your data stays completely anonymous."
+
+msgid "Logowanie wygasło"
+msgstr "The sign-in has expired"
 
 msgid "Tej strony nie ma w myPolitics. Wróć na stronę główną i wybierz quiz, który pokaże, jakie masz poglądy polityczne."
 msgstr "This page does not exist on myPolitics. Go back to the home page and pick a quiz that shows what your political views are."
@@ -1418,6 +1487,9 @@ msgstr "“{start}” and “{end}”: the higher score is on the “{leading}�
 msgid "{startName} / {endName}"
 msgstr "{startName} / {endName}"
 
+msgid "Nie udało się zalogować przez {inflectedName}"
+msgstr "Signing in with {inflectedName} did not work"
+
 msgid "Informacje: {name}"
 msgstr "Information: {name}"
 
@@ -1436,8 +1508,8 @@ msgstr "Saving…"
 msgid "Czekają"
 msgstr "Waiting"
 
-msgid "To konto jest zawieszone. Napisz do nas: biuro@mypolitics.pl."
-msgstr "This account is suspended. Write to us: biuro@mypolitics.pl."
+#~ msgid "To konto jest zawieszone. Napisz do nas: biuro@mypolitics.pl."
+#~ msgstr "This account is suspended. Write to us: biuro@mypolitics.pl."
 
 msgctxt "checkpoint-nolan-path-full"
 msgid "Cztery ćwiartki kompasu zaliczone, a quiz jeszcze trwa."
@@ -1468,6 +1540,9 @@ msgstr "Learn what shapes your orientation"
 msgctxt "checkpoint-position-puzzle-hit"
 msgid "Postać najbliższa Twoim odpowiedziom to jak dotąd {position}."
 msgstr "So far the character closest to your answers is {position}."
+
+msgid "Wpisz jeden z kodów zapisanych przy włączaniu logowania dwuetapowego."
+msgstr "Type one of the codes you saved when you turned on two-step sign-in."
 
 msgid "Uprawnienia administratora działają po zalogowaniu kontem Google fundacji."
 msgstr "Admin rights work after signing in with the foundation's Google account."
@@ -1530,6 +1605,9 @@ msgstr "I prefer not to say"
 
 msgid "Tu się różnią"
 msgstr "Where they differ"
+
+msgid "Kontakt: {ACCOUNT_SUPPORT_EMAIL}"
+msgstr "Contact: {ACCOUNT_SUPPORT_EMAIL}"
 
 msgid "Porównujesz się"
 msgstr "You compare yourself"
@@ -1606,6 +1684,9 @@ msgstr "Visit our Instagram profile"
 
 msgid "Uwaga"
 msgstr "Note"
+
+msgid "Podsumowanie"
+msgstr "Summary"
 
 #~ msgid "Orientacja najbliższa uczestnikowi, pokazana jako postać z opisem."
 #~ msgstr "The orientation closest to the participant, shown as a figure with a description."
@@ -1791,6 +1872,9 @@ msgstr "This account uses two-step sign-in, so you cannot sign in to it with {in
 msgid "Zamknij menu nawigacji"
 msgstr "Close navigation menu"
 
+msgid "Nie udało się sprawdzić kodu. Spróbuj jeszcze raz."
+msgstr "We could not check the code. Try again."
+
 msgid "Do uzupełnienia"
 msgstr "To do"
 
@@ -1863,6 +1947,9 @@ msgstr "Show quizzes"
 
 msgid "Ten sam stopień skali co odpowiedź wyżej"
 msgstr "The same scale step as an answer above"
+
+msgid "Kod trzeba wpisać w ciągu 5 minut. Zaloguj się jeszcze raz."
+msgstr "The code has to be typed within 5 minutes. Sign in again."
 
 msgid "Brak quizów"
 msgstr "No quizzes"
@@ -2003,6 +2090,12 @@ msgstr "Your quizzes in one place: the drafts of this browser and the quizzes of
 
 msgid "myPolitics - quizy polityczne i test poglądów"
 msgstr "myPolitics - political quizzes and a test of your views"
+
+msgid "Kod zapasowy"
+msgstr "Recovery code"
+
+msgid "Wpisz hasło."
+msgstr "Type your password."
 
 msgid "<0>Wróć do czasów transformacji!</0> Sprawdź, do której partii lat 90. byłoby Ci najbliżej."
 msgstr "<0>Go back to the years of transformation!</0> Check which party of the 1990s would have been closest to you."
@@ -2219,12 +2312,21 @@ msgstr "Information"
 msgid "Orientacje z końców osi zostaną."
 msgstr "The orientations at its ends stay."
 
+msgid "Hasło musi mieć co najmniej {PASSWORD_MIN_LENGTH} znaków."
+msgstr "The password needs at least {PASSWORD_MIN_LENGTH} characters."
+
 msgctxt "checkpoint-axis-puzzle-ask"
 msgid "Mała zagadka"
 msgstr "A little puzzle"
 
 msgid "Pokaż grupę: {name}"
 msgstr "Show group: {name}"
+
+msgid "Spróbuj ponownie za {minutes} min."
+msgstr "Try again in {minutes} min."
+
+msgid "Link wysłaliśmy w wiadomości."
+msgstr "We sent the link in an email."
 
 msgid "Szukaj orientacji"
 msgstr "Search orientations"
@@ -2269,6 +2371,9 @@ msgstr "Visit our X profile"
 msgid "Język"
 msgstr "Language"
 
+msgid "To nie wygląda na adres e-mail."
+msgstr "This does not look like an email address."
+
 #. The provider's name after a preposition
 #~ msgid "Facebooka"
 #~ msgstr "Facebook"
@@ -2303,6 +2408,9 @@ msgstr "The quiz could not be copied to this device."
 #~ msgid "Tylko niezgodność"
 #~ msgstr "Only disagreements"
 
+msgid "Pokaż hasło"
+msgstr "Show password"
+
 msgctxt "checkpoint-position-puzzle-miss"
 msgid "Nie tym razem"
 msgstr "Not this time"
@@ -2315,6 +2423,10 @@ msgstr "Another {name} account"
 
 msgid "{count, plural, one {# quiz} few {# quizy} many {# quizów} other {# quizu}}"
 msgstr "{count, plural, one {# quiz} other {# quizzes}}"
+
+#. placeholder {0}: current.attemptsLeft
+msgid "{0, plural, one {Nieprawidłowy kod. Została # próba.} few {Nieprawidłowy kod. Zostały # próby.} many {Nieprawidłowy kod. Zostało # prób.} other {Nieprawidłowy kod. Zostało # prób.}}"
+msgstr "{0, plural, one {Wrong code. # try left.} other {Wrong code. # tries left.}}"
 
 #~ msgid "Nazwa musi mieć co najmniej 2 znaki."
 #~ msgstr "The name needs at least 2 characters."
@@ -2341,17 +2453,29 @@ msgctxt "checkpoint-stats-for"
 msgid "Rzadki okaz"
 msgstr "A rare specimen"
 
+msgid "Nieprawidłowy e-mail lub hasło"
+msgstr "Wrong email or password"
+
 msgid "Dodaj moduł wyników"
 msgstr "Add a result module"
 
-msgid "{name} nie odpowiada"
-msgstr "{name} is not responding"
+msgid "Imię może mieć najwyżej {ACCOUNT_NAME_MAX_LENGTH} znaki."
+msgstr "The name can have at most {ACCOUNT_NAME_MAX_LENGTH} characters."
+
+msgid "Użyj kodu z aplikacji"
+msgstr "Use the code from the app"
+
+#~ msgid "{name} nie odpowiada"
+#~ msgstr "{name} is not responding"
 
 msgid "{count, plural, one {Wybierz # najważniejszy dla Ciebie temat.} few {Wybierz # najważniejsze dla Ciebie tematy.} many {Wybierz # najważniejszych dla Ciebie tematów.} other {Wybierz # najważniejszych dla Ciebie tematów.}}"
 msgstr "{count, plural, one {Choose the # topic that matters most to you.} other {Choose the # topics that matter most to you.}}"
 
 msgid "Cofnij porównanie"
 msgstr "End the comparison"
+
+msgid "Wpisz 6 cyfr z aplikacji."
+msgstr "Type the 6 digits from the app."
 
 msgid "Pytanie {number}"
 msgstr "Question {number}"
@@ -2423,6 +2547,9 @@ msgstr "API address"
 
 msgid "Nie udało się wczytać quizu"
 msgstr "The quiz could not be loaded"
+
+msgid "Najpierw potwierdź adres e-mail"
+msgstr "Confirm your email address first"
 
 msgctxt "checkpoint-nolan-path-partial"
 msgid "Trochę Cię nosi"
@@ -2534,6 +2661,9 @@ msgstr "“{start}” and “{end}”: the reading is hidden"
 msgid "Orientacje na końcach osi. Na jednym końcu może być kilka orientacji."
 msgstr "The orientations at the ends of an axis. One end can have several orientations."
 
+msgid "To nie Ty?"
+msgstr "Not you?"
+
 msgid "Brak (najbliżej: {name} {value})"
 msgstr "None (closest: {name} {value})"
 
@@ -2549,6 +2679,9 @@ msgstr "Other documents"
 
 msgid "Quiz ma bardzo dużo osi"
 msgstr "The quiz has very many axes"
+
+msgid "Ukryj hasło"
+msgstr "Hide password"
 
 msgid "Społecznościowe"
 msgstr "Community"
@@ -2649,6 +2782,9 @@ msgstr "A ranking: bars from the closest orientation to the farthest."
 msgid "Zgadzacie się w {score}%"
 msgstr "You agree on {score}%"
 
+msgid "To konto jest zawieszone"
+msgstr "This account is suspended"
+
 msgid "Zmieniony {changed}"
 msgstr "Changed {changed}"
 
@@ -2660,6 +2796,9 @@ msgstr "Download"
 
 msgid "Nie ma w niej pytań ani osi."
 msgstr "It has no questions or axes."
+
+msgid "Załóż konto"
+msgstr "Create an account"
 
 #~ msgid "Kontynuuj z X"
 #~ msgstr "Continue with X"
@@ -2715,6 +2854,9 @@ msgctxt "checkpoint-new-trait"
 msgid "Do Twojego profilu trafia cecha „{trait}”. Co Ty na to?"
 msgstr "The trait “{trait}” joins your profile. What do you make of it?"
 
+msgid "Za dużo prób. Spróbuj ponownie za kilka minut."
+msgstr "Too many tries. Try again in a few minutes."
+
 msgid "Quiz ma bardzo dużo modułów wyników"
 msgstr "The quiz has very many result modules"
 
@@ -2743,8 +2885,11 @@ msgstr "The full ranking, from the closest to the farthest, in percent."
 msgid "10 min"
 msgstr "10 min"
 
-msgid "Zaloguj się lub załóż konto"
-msgstr "Sign in or create an account"
+#~ msgid "Zaloguj się lub załóż konto"
+#~ msgstr "Sign in or create an account"
+
+msgid "Wysłaliśmy nowy link"
+msgstr "We sent a new link"
 
 msgid "Wskaż orientacje w nagłówku"
 msgstr "Choose the orientations of the header"
@@ -2754,6 +2899,9 @@ msgstr "No access"
 
 msgid "Osie zostaną, ale bez kategorii."
 msgstr "The axes stay, without a category."
+
+msgid "Kod z aplikacji"
+msgstr "Code from the app"
 
 msgctxt "checkpoint-axis-puzzle-miss"
 msgid "No proszę"
@@ -2834,6 +2982,9 @@ msgstr "Assigning orientations to an answer. Whoever picks that answer moves clo
 msgctxt "checkpoint-nolan-path-full"
 msgid "Komplet!"
 msgstr "Full set!"
+
+msgid "Spróbuj ponownie za kilka minut."
+msgstr "Try again in a few minutes."
 
 msgid "Nie udało się skopiować."
 msgstr "Could not copy."
@@ -3004,6 +3155,9 @@ msgstr "Quiz status"
 
 msgid "Oś: {name}"
 msgstr "Axis: {name}"
+
+msgid "Hasło może mieć najwyżej {PASSWORD_MAX_LENGTH} znaków."
+msgstr "The password can have at most {PASSWORD_MAX_LENGTH} characters."
 
 msgid "Akceptuję wszystkie"
 msgstr "Accept all"

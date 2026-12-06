@@ -26,12 +26,19 @@ export const IS_CHOICE_OPEN: Record<ComparisonStatus, boolean> = {
 };
 
 // The views of a comparison, by what kind the other side is, in the order of
-// the switch. A friend has a result to lay over the modules, so it has both
-// views, the results first; an orientation has no result, so it has the
-// questions alone, and no switch.
+// the switch. A friend has a result to lay over the modules, so it has every
+// view, the results first; an orientation has no result, so it has the
+// questions and the overview.
 export const COMPARISON_VIEWS: Record<ComparisonMode, ComparisonView[]> = {
-  [ComparisonMode.Friend]: [ComparisonView.Results, ComparisonView.Questions],
-  [ComparisonMode.Orientation]: [ComparisonView.Questions],
+  [ComparisonMode.Friend]: [
+    ComparisonView.Results,
+    ComparisonView.Questions,
+    ComparisonView.Overview,
+  ],
+  [ComparisonMode.Orientation]: [
+    ComparisonView.Questions,
+    ComparisonView.Overview,
+  ],
 };
 
 // The colour a friend is drawn in: a person has none of their own. A literal
