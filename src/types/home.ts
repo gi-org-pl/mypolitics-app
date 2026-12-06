@@ -16,21 +16,6 @@ export interface HomeQuiz {
   tags: MessageDescriptor[];
 }
 
-// A promotion of the home page, before its name is translated.
-export interface HomePromotion {
-  name: MessageDescriptor;
-  url: string;
-  date: {
-    start: Date;
-    end: Date;
-  };
-  imageUrl: {
-    mobile: string;
-    tablet: string;
-    desktop: string;
-  };
-}
-
 // A feature of the platform. The description may wrap the words that lead to
 // `linkUrl` in the tag <0>…</0>.
 export interface HomeFeature {

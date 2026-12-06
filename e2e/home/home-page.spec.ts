@@ -7,10 +7,11 @@ startWithDecidedConsent();
 
 const HOME_PATH = "/";
 const PROMOTION_NAME = "Dołącz na Discord Fundacji Generacja Innowacja";
-const PROMOTION_ADDRESS = "https://discord.gg/5TqZZ57KhQ";
-const FEATURED_QUIZ = "Quiz Tożsamościowy";
-const FEATURED_ADDRESS = "/quizzes/mypolitics";
-const BANNER_NAME = "Podgląd wyników quizu myPolitics";
+const HERO_QUIZ = "Quiz Tożsamościowy";
+const HERO_START = "Rozpocznij quiz";
+const HERO_START_ADDRESS = "/surveys/mypolitics";
+const HERO_FACTS = ["102 pytania", "ok. 15 min"];
+const SAMPLE_RESULT = "Przykładowy wynik";
 const FEATURES = [
   "+4 000 000 osób",
   "Nikt nas nie finansuje",
@@ -23,7 +24,7 @@ const TAB_LIST_NAME = "Rodzaje quizów";
 const ALL_TAB = "Wszystkie";
 const ELECTORAL_TAB = "Wyborcze";
 const SOCIAL_TAB = "Społecznościowe";
-// The quizzes of the catalogue without the featured one.
+// The quizzes of the catalogue without the one of the hero.
 const ELECTORAL_QUIZZES = [
   "Wyborczy 2023",
   "Quiz Prezydencki 2025",
@@ -116,23 +117,33 @@ test.describe("Feature: Home page", () => {
       await openHomePage(page);
     });
 
-    await test.step("Then they see the promotion, which leads outside the app in a new tab", async () => {
-      const promotion = main.getByRole("link", { name: PROMOTION_NAME });
-
-      await expect(promotion).toBeVisible();
-      await expect(promotion).toHaveAttribute("href", PROMOTION_ADDRESS);
-      await expect(promotion).toHaveAttribute("target", "_blank");
+    await test.step("Then the page opens with the hero of the identity quiz, its logo the one heading of level 1", async () => {
+      await expect(main.getByRole("heading", { level: 1 })).toHaveCount(1);
+      await expect(
+        main.getByRole("heading", { level: 1, name: HERO_QUIZ }),
+      ).toBeVisible();
     });
 
-    await test.step("And the featured quiz once, as a card that leads to its page", async () => {
-      const featured = getQuizCard(page, FEATURED_QUIZ);
-
-      await expect(featured).toHaveCount(1);
-      await expect(featured).toHaveAttribute("href", FEATURED_ADDRESS);
+    await test.step("And the hero shows the quiz's facts, an example result and the start of the quiz", async () => {
+      // The hero comes first; a card of the list may share a fact with it.
+      for (const fact of HERO_FACTS) {
+        await expect(
+          main.getByText(fact, { exact: true }).first(),
+        ).toBeAttached();
+      }
+      await expect(
+        main.getByRole("figure", { name: SAMPLE_RESULT }),
+      ).toBeVisible();
+      await expect(
+        main.getByRole("link", { name: HERO_START }),
+      ).toHaveAttribute("href", HERO_START_ADDRESS);
     });
 
-    await test.step("And the preview of the featured quiz beside it", async () => {
-      await expect(main.getByRole("img", { name: BANNER_NAME })).toBeVisible();
+    await test.step("And there is no promotion banner and no card of the identity quiz", async () => {
+      await expect(
+        main.getByRole("link", { name: PROMOTION_NAME }),
+      ).toHaveCount(0);
+      await expect(getQuizCard(page, HERO_QUIZ)).toHaveCount(0);
     });
 
     await test.step("And the three features of the platform, with the way to the algorithm", async () => {
@@ -249,10 +260,13 @@ test.describe("Feature: Home page", () => {
       ).toBe(true);
     });
 
-    await test.step("And they see the featured quiz once, without the separate preview", async () => {
-      await expect(getQuizCard(page, FEATURED_QUIZ)).toHaveCount(1);
-      await expect(getQuizCard(page, FEATURED_QUIZ)).toBeVisible();
-      await expect(page.getByRole("img", { name: BANNER_NAME })).toBeHidden();
+    await test.step("And the logo of the hero and its start are on the first screen", async () => {
+      await expect(
+        page.getByRole("heading", { level: 1, name: HERO_QUIZ }),
+      ).toBeInViewport();
+      await expect(
+        page.getByRole("link", { name: HERO_START }),
+      ).toBeInViewport();
     });
 
     await test.step("And the quiz tabs that share a row stand next to each other", async () => {
