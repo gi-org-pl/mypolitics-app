@@ -4,7 +4,7 @@ import { Link } from "react-router";
 
 import closeIcon from "@/assets/icons/close.svg";
 import playIcon from "@/assets/icons/play.svg";
-import { SearchField } from "@/components/results/SearchField/SearchField";
+import { SearchField } from "@/components/shared/SearchField/SearchField";
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import {
   BUTTON_ICON_MASK_CLASS_NAME,

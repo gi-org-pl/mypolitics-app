@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import { PHONE_MEDIA_QUERY } from "@/constants/layout";
 import { useMediaQuery } from "@/utils/dom/useMediaQuery";
 import { toOrientationGroups } from "@/utils/editor/toOrientationGroups";
+import { toOrientationMap } from "@/utils/editor/toOrientationMap";
 import { useEditorDraft } from "@/utils/editor/useEditorDraft";
 
 import { useBasicsDrop } from "./useBasicsDrop";
@@ -20,15 +21,7 @@ export const useBasicsTab = () => {
   const createAxis = useCreateAxis();
   const onDrop = useBasicsDrop(createAxis);
   const groups = useMemo(() => toOrientationGroups(draft, i18n), [draft, i18n]);
-  const orientations = useMemo(
-    () =>
-      new Map(
-        groups.flatMap(({ orientations: listed }) =>
-          listed.map((orientation) => [orientation.id, orientation] as const),
-        ),
-      ),
-    [groups],
-  );
+  const orientations = useMemo(() => toOrientationMap(groups), [groups]);
 
   return {
     groups,

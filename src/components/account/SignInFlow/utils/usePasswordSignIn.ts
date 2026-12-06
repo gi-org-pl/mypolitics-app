@@ -8,7 +8,7 @@ import type {
   PasswordSignInOutcome,
   SignInError,
 } from "@/types/auth";
-import { settleRequest } from "@/utils/account/settleRequest";
+import { settleRequest } from "@/utils/account/request/settleRequest";
 import { useTrackEvent } from "@/utils/analytics/useTrackEvent";
 import { useAuthSession } from "@/utils/auth/useAuthSession";
 import type { PasswordSignInState } from "../SignInFlow.types";

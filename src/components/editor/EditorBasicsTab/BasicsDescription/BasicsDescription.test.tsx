@@ -3,9 +3,8 @@ import { describe, expect, it, vi } from "vitest";
 
 import type { QuizDraft } from "@/types/quiz-draft";
 import { createTestDraft } from "@/utils/quiz-draft/quizDraft.fixtures";
+import { EditorDraftScene } from "@/utils/vitest/editor/EditorDraftScene";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
-
-import { BasicsScene } from "../EditorBasicsTab.fixtures";
 import { BasicsDescription } from "./BasicsDescription";
 
 vi.mock("@/components/editor/RichTextField/RichTextField", () => ({
@@ -30,9 +29,9 @@ const setup = (draft: QuizDraft) => {
   const onChange = vi.fn();
 
   renderWithI18n(
-    <BasicsScene draft={draft} onChange={onChange}>
+    <EditorDraftScene draft={draft} onChange={onChange}>
       <BasicsDescription />
-    </BasicsScene>,
+    </EditorDraftScene>,
   );
 
   return onChange;

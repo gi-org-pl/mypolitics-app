@@ -26,6 +26,7 @@ export const ACCOUNT: Account = {
   emailVerified: true,
   signedInWith: "password",
   termsUpToDate: true,
+  termsAcceptedAt: "2026-10-01",
   mfaEnabled: false,
   roles: ["CREATOR"],
 };

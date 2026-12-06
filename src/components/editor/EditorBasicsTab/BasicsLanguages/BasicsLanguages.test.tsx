@@ -3,9 +3,8 @@ import { describe, expect, it, vi } from "vitest";
 
 import type { LanguagesSectionProps } from "@/components/editor/LanguagesSection/LanguagesSection.types";
 import { createTestDraft } from "@/utils/quiz-draft/quizDraft.fixtures";
+import { EditorDraftScene } from "@/utils/vitest/editor/EditorDraftScene";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
-
-import { BasicsScene } from "../EditorBasicsTab.fixtures";
 import { BasicsLanguages } from "./BasicsLanguages";
 
 const sections = vi.hoisted(() => [] as LanguagesSectionProps[]);
@@ -23,9 +22,9 @@ describe("<BasicsLanguages />", () => {
       const onChange = vi.fn();
 
       renderWithI18n(
-        <BasicsScene draft={createTestDraft()} onChange={onChange}>
+        <EditorDraftScene draft={createTestDraft()} onChange={onChange}>
           <BasicsLanguages />
-        </BasicsScene>,
+        </EditorDraftScene>,
       );
 
       expect(screen.getByRole("button", { name: /Języki/ })).toBeVisible();

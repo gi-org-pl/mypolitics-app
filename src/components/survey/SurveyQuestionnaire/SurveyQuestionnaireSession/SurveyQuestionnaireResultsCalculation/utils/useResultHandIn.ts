@@ -1,10 +1,11 @@
-import { useEffect, useState } from "react";
+import { use, useEffect, useState } from "react";
 
 import {
   CreateResultOutcome,
   type SurveyPhaseContentProps,
 } from "@/types/survey";
 import { buildResultInput } from "@/utils/survey/result/buildResultInput";
+import { LocalSessionContext } from "@/utils/survey/session/localSessionContext";
 
 import { RESULT_STATES } from "../SurveyQuestionnaireResultsCalculation.constants";
 import { HandInState } from "../SurveyQuestionnaireResultsCalculation.types";
@@ -26,6 +27,9 @@ interface ReachedState {
 // reads. A run that is left - the phase is over, or a retry replaced it - is
 // cancelled: its requests are aborted, its timers cleared, its outcome
 // ignored.
+//
+// A local run (`LocalSessionContext`) hands nothing in: its result is
+// calculated in the browser, so the run is calculated at once.
 export const useResultHandIn = (
   {
     survey,
@@ -33,6 +37,7 @@ export const useResultHandIn = (
   }: Pick<SurveyPhaseContentProps, "survey" | "session">,
   run: number,
 ): HandInState => {
+  const isLocal = use(LocalSessionContext) !== undefined;
   const [input] = useState(() => buildResultInput(survey, session));
   const [reached, setReached] = useState<ReachedState>({
     run,
@@ -68,11 +73,17 @@ export const useResultHandIn = (
       }
     };
 
+    if (isLocal) {
+      reach(HandInState.Calculated);
+
+      return;
+    }
+
     setResultState(RESULT_STATES[HandInState.Sending]);
     handIn();
 
     return () => controller.abort();
-  }, [input, run, setResultState]);
+  }, [input, isLocal, run, setResultState]);
 
   // A new run is sending from the render that starts it.
   return reached.run === run ? reached.state : HandInState.Sending;

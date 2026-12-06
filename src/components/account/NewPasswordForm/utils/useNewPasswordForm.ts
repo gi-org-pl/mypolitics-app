@@ -1,6 +1,6 @@
 import { type FormEvent, useRef, useState } from "react";
 import type { FieldIssue } from "@/types/auth";
-import { getPasswordIssue } from "@/utils/account/getPasswordIssue";
+import { getPasswordIssue } from "@/utils/account/field-issue/getPasswordIssue";
 
 interface NewPasswordFormOptions {
   isLocked: boolean; // the password is being saved: a press does nothing

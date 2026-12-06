@@ -19,7 +19,7 @@ export const useEditorShell = () => {
     useEditorDraft();
   const exportDraft = useExportDraft();
   const [tab, setTab] = useEditorTab();
-  const jump = useIssueJump(tab, setTab);
+  const { jump, pending } = useIssueJump(tab, setTab);
   const issues = useMemo(() => validateQuizDraft(draft), [draft]);
   const lang = draft.languages.default;
 
@@ -28,6 +28,7 @@ export const useEditorShell = () => {
     tab,
     setTab,
     jump,
+    pendingIssue: pending,
     issues,
     counts: countIssuesByTab(issues),
     blockingCount: issues.filter(({ blocking }) => blocking).length,

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { settleRequest } from "@/utils/account/settleRequest";
+import { settleRequest } from "@/utils/account/request/settleRequest";
 import { useTrackEvent } from "@/utils/analytics/useTrackEvent";
 import { useAuthSession } from "@/utils/auth/useAuthSession";
 import type { PasswordResetState } from "../PasswordResetFlow.types";

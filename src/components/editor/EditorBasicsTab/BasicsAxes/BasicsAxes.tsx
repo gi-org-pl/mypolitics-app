@@ -5,10 +5,9 @@ import { EditorSortableList } from "@/components/editor/EditorSortableList/Edito
 import { GhostAxis } from "@/components/editor/GhostAxis/GhostAxis";
 import { GlossaryTerm } from "@/components/shared/GlossaryTerm/GlossaryTerm";
 import { EDITOR_ENTITY_ATTRIBUTE } from "@/constants/editor";
-
+import { useEditorAxes } from "@/utils/editor/axes/useEditorAxes";
 import { AXES_LIST_ID } from "../EditorBasicsTab.constants";
 import type { BasicsAxesProps } from "./BasicsAxes.types";
-import { useBasicsAxes } from "./utils/useBasicsAxes";
 
 // Osie: the axes of the quiz in their order, each drawn as a real axis and
 // moved by its grip, then the outline axis that starts the next one. "Do
@@ -19,7 +18,7 @@ export const BasicsAxes = ({
   onCreateAxis,
 }: BasicsAxesProps) => {
   const { t } = useLingui();
-  const axes = useBasicsAxes(orientations);
+  const axes = useEditorAxes(orientations);
 
   return (
     <section
