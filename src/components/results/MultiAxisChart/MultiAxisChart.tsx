@@ -12,6 +12,7 @@ export const MultiAxisChart = ({
   groups,
   marker,
   comparison,
+  comparisons,
   onStatsClick,
   onInfoClick,
 }: MultiAxisChartProps) => {
@@ -37,6 +38,7 @@ export const MultiAxisChart = ({
               group={openGroup}
               marker={marker}
               comparison={comparison}
+              comparisons={comparisons}
               onClose={closeGroup}
               onCloseControlFocusChange={setCloseControlFocused}
             />
@@ -48,6 +50,7 @@ export const MultiAxisChart = ({
                   group={group}
                   marker={marker}
                   comparison={comparison}
+                  comparisons={comparisons}
                   onOpen={openGroupById}
                 />
               ))}

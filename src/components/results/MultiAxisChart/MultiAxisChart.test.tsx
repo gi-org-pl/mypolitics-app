@@ -10,6 +10,7 @@ import { createOrientation } from "@/utils/vitest/createOrientation";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 import { MultiAxisChart } from "./MultiAxisChart";
 import type {
+  AxisComparison,
   AxisGroup,
   AxisPair,
   MultiAxisChartProps,
@@ -541,6 +542,36 @@ describe("<MultiAxisChart />", () => {
         },
       });
 
+      expect(
+        screen.queryByTestId("universal-axis-comparison-image"),
+      ).not.toBeInTheDocument();
+    });
+  });
+
+  describe("given every other of a group", () => {
+    const comparisons: AxisComparison[] = [
+      { orientation: friend, values: { worldview: 90, force: 20 } },
+      {
+        orientation: { ...friend, id: "second", name: "Bartek" },
+        values: { worldview: 10 },
+      },
+    ];
+
+    it("draws everyone with a value of an axis as a marker on its bar, closed and open", () => {
+      renderChart({ comparison: comparisons[0], comparisons });
+
+      // Closed: the headline bar of the worldview group has both.
+      expect(screen.getAllByTestId("universal-axis-group-marker")).toHaveLength(
+        2,
+      );
+
+      fireEvent.click(getOpenControl("Światopogląd"));
+
+      // Open: both on the worldview bar, the one with a value on the force
+      // bar, nobody on the faith bar.
+      expect(screen.getAllByTestId("universal-axis-group-marker")).toHaveLength(
+        3,
+      );
       expect(
         screen.queryByTestId("universal-axis-comparison-image"),
       ).not.toBeInTheDocument();

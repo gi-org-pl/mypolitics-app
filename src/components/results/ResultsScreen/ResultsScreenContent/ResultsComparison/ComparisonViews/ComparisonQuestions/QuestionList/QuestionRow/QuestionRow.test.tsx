@@ -1,7 +1,12 @@
 import { fireEvent, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
-import { Agreement, type ComparedQuestion } from "@/types/comparison";
+import {
+  Agreement,
+  type ComparedQuestion,
+  type DrawnPerson,
+  PersonKind,
+} from "@/types/comparison";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import {
@@ -13,7 +18,7 @@ import {
 } from "../../ComparisonQuestions.fixtures";
 import { QuestionRow } from "./QuestionRow";
 import { ROW_TINT_CLASS_NAMES } from "./QuestionRow.constants";
-import type { QuestionRowProps } from "./QuestionRow.types";
+import type { QuestionRowProps, RowQuestion } from "./QuestionRow.types";
 
 const HOUSING = "Jaki jest najlepszy sposób na walkę z kryzysem mieszkaniowym?";
 
@@ -254,6 +259,55 @@ describe("<QuestionRow />", () => {
       renderOpen(withOrientation("prices"));
 
       expect(getMarks("Ty")).toEqual([]);
+    });
+  });
+
+  describe("given everyone of the comparison and their answers", () => {
+    const people: DrawnPerson[] = [
+      { id: "taker", kind: PersonKind.Taker, name: "Ty" },
+      { id: "friend-a", kind: PersonKind.Friend, name: "Znajomy A" },
+    ];
+    const withAnswers = (): RowQuestion => {
+      const compared = findCompared(friendQuestions, "future");
+      const [first, second] = compared.question.possibleAnswers;
+
+      return { ...compared, answers: [[first], [second]] };
+    };
+
+    it("draws the answers under the question, and says each in words", () => {
+      renderRow({ ...withFriend("future"), compared: withAnswers(), people });
+
+      expect(screen.getByTestId("answer-scale")).toBeInTheDocument();
+      expect(screen.getByTestId("answer-words")).toHaveTextContent(
+        /^Ty: .+\. Znajomy A: .+\.$/,
+      );
+    });
+
+    it("draws no answers without the people", () => {
+      renderRow({ ...withFriend("future"), compared: withAnswers() });
+
+      expect(screen.queryByTestId("answer-scale")).not.toBeInTheDocument();
+    });
+
+    it("draws no answers without the answers", () => {
+      renderRow({ ...withFriend("future"), people });
+
+      expect(screen.queryByTestId("answer-scale")).not.toBeInTheDocument();
+    });
+
+    it("names the side of the taker after the first person when it is not the viewer", () => {
+      renderOpen({
+        ...withFriend("future"),
+        people: [
+          { id: "page", kind: PersonKind.Friend, name: "Znajomy A" },
+          { id: "friend-b", kind: PersonKind.Friend, name: "Znajomy B" },
+        ],
+      });
+
+      expect(getSide("Znajomy A")).toBeVisible();
+      expect(
+        screen.queryByRole("group", { name: "Ty" }),
+      ).not.toBeInTheDocument();
     });
   });
 

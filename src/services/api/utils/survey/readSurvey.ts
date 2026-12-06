@@ -67,6 +67,7 @@ export const readSurvey = (
     status: SurveyLoadStatus.Ready,
     survey: {
       id: surveyId,
+      projectId: data.projectId,
       name: data.title,
       isOfficial,
       averageFinishTime: data.averageFinishTime,

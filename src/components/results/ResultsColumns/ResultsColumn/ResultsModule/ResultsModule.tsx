@@ -14,10 +14,11 @@ export const ResultsModule = ({
   module,
   order,
   comparison,
+  group,
 }: ResultsModuleProps) => (
   <div className="min-w-0 empty:hidden" style={{ order }}>
     <ErrorBoundary>
-      <ModuleDrawing module={module} comparison={comparison} />
+      <ModuleDrawing module={module} comparison={comparison} group={group} />
     </ErrorBoundary>
   </div>
 );
