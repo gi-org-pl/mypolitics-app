@@ -10,7 +10,7 @@ import {
   ORIENTATION_B,
 } from "@/utils/quiz-draft/quizDraft.fixtures";
 
-import { BasicsScene } from "../EditorBasicsTab.fixtures";
+import { EditorDraftScene } from "@/utils/vitest/editor/EditorDraftScene";
 import { useBasicsDrop } from "./useBasicsDrop";
 
 const SECOND = "00000000-0000-4000-8000-0000000000f2";
@@ -31,9 +31,9 @@ const setup = () => {
   const onChange = vi.fn();
   const createAxis = vi.fn();
   const wrapper = ({ children }: { children: ReactNode }) => (
-    <BasicsScene draft={createDraft()} onChange={onChange}>
+    <EditorDraftScene draft={createDraft()} onChange={onChange}>
       {children}
-    </BasicsScene>
+    </EditorDraftScene>
   );
   const { result } = renderHook(() => useBasicsDrop(createAxis), { wrapper });
 

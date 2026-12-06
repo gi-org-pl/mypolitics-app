@@ -10,6 +10,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ACCOUNT } from "@/services/auth/utils/account/readAccount.fixtures";
 import type { AdminAccess, AdminOutletContext } from "@/types/admin";
 import { useAdminAccess } from "@/utils/admin/access/useAdminAccess";
+import { peekSignInReturn } from "@/utils/auth/signInReturn";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import AdminLayout, { meta } from "./admin";
@@ -32,6 +33,13 @@ const RefusedPart = () => {
   return <p>Lista odmówiona</p>;
 };
 
+// A part of the panel that shows who the admin is.
+const OwnPart = () => {
+  const { account } = useOutletContext<AdminOutletContext>();
+
+  return <p>Konto {account?.email}</p>;
+};
+
 const renderAt = (address: string) => {
   const router = createMemoryRouter(
     [
@@ -42,6 +50,7 @@ const renderAt = (address: string) => {
           { path: "quizzes", element: <p>Lista quizów</p> },
           { path: "accounts", element: <p>Lista kont</p> },
           { path: "refused", element: <RefusedPart /> },
+          { path: "own", element: <OwnPart /> },
         ],
       },
       { path: "/sign-in", element: <p>Logowanie</p> },
@@ -78,6 +87,12 @@ describe("the /admin layout", () => {
       expect(await screen.findByText("Lista kont")).toBeInTheDocument();
       expect(router.state.location.pathname).toBe("/admin/accounts");
     });
+
+    it("tells the part who the admin is", () => {
+      renderAt("/admin/own");
+
+      expect(screen.getByText(`Konto ${ACCOUNT.email}`)).toBeInTheDocument();
+    });
   });
 
   describe("when a request of the panel is refused", () => {
@@ -113,10 +128,11 @@ describe("the /admin layout", () => {
 
     afterEach(() => {
       vi.unstubAllGlobals();
+      sessionStorage.clear();
     });
 
-    it("goes to Google at the API", () => {
-      renderAt("/admin/quizzes");
+    it("goes to Google at the API and remembers the page to come back to", () => {
+      renderAt("/admin/quizzes?status=draft");
 
       fireEvent.click(
         screen.getByRole("button", { name: "Kontynuuj z Google" }),
@@ -125,6 +141,7 @@ describe("the /admin layout", () => {
       expect(assign).toHaveBeenCalledWith(
         expect.stringMatching(/\/v1\/session\/google\?language=pl$/),
       );
+      expect(peekSignInReturn()).toBe("/admin/quizzes?status=draft");
       expect(screen.queryByText("Lista quizów")).not.toBeInTheDocument();
     });
   });

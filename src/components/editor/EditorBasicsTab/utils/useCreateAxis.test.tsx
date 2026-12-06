@@ -5,7 +5,7 @@ import type { NewAxisInput, QuizDraft } from "@/types/quiz-draft";
 import { useEditorDraft } from "@/utils/editor/useEditorDraft";
 import { createTestDraft } from "@/utils/quiz-draft/quizDraft.fixtures";
 
-import { BasicsScene } from "../EditorBasicsTab.fixtures";
+import { EditorDraftScene } from "@/utils/vitest/editor/EditorDraftScene";
 import { useCreateAxis } from "./useCreateAxis";
 
 let create: (input: NewAxisInput) => void = () => undefined;
@@ -32,9 +32,9 @@ describe("useCreateAxis()", () => {
       const onChange = vi.fn();
 
       render(
-        <BasicsScene draft={createTestDraft()} onChange={onChange}>
+        <EditorDraftScene draft={createTestDraft()} onChange={onChange}>
           <Axes />
-        </BasicsScene>,
+        </EditorDraftScene>,
       );
       act(() => create({ name: "Pa" }));
 
@@ -56,9 +56,9 @@ describe("useCreateAxis()", () => {
       };
 
       render(
-        <BasicsScene draft={createTestDraft()} onChange={onChange}>
+        <EditorDraftScene draft={createTestDraft()} onChange={onChange}>
           <Hidden />
-        </BasicsScene>,
+        </EditorDraftScene>,
       );
       act(() => create({ kind: "compass_x" }));
 

@@ -12,9 +12,8 @@ import {
   ORIENTATION_A,
   ORIENTATION_B,
 } from "@/utils/quiz-draft/quizDraft.fixtures";
+import { EditorDraftScene } from "@/utils/vitest/editor/EditorDraftScene";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
-
-import { BasicsScene } from "../EditorBasicsTab.fixtures";
 import { BasicsAxes } from "./BasicsAxes";
 
 const rows = vi.hoisted(() => new Map<string, AxisRowProps>());
@@ -68,7 +67,7 @@ const setup = () => {
   rows.clear();
   ghosts.length = 0;
   renderWithI18n(
-    <BasicsScene draft={createDraft()} onChange={onChange}>
+    <EditorDraftScene draft={createDraft()} onChange={onChange}>
       <EditorDragAndDrop onDrop={vi.fn()}>
         <BasicsAxes
           groups={[]}
@@ -76,7 +75,7 @@ const setup = () => {
           onCreateAxis={onCreateAxis}
         />
       </EditorDragAndDrop>
-    </BasicsScene>,
+    </EditorDraftScene>,
   );
 
   const last = () => onChange.mock.lastCall?.[0] as QuizDraft;

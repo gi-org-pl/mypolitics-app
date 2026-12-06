@@ -1,5 +1,4 @@
-import { useLingui } from "@lingui/react/macro";
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { type MetaArgs, Outlet, useLocation, useNavigate } from "react-router";
 
 import { AdminAccessGate } from "@/components/admin/AdminAccessGate/AdminAccessGate";
@@ -7,8 +6,8 @@ import { AdminShell } from "@/components/admin/AdminShell/AdminShell";
 import { ADMIN_HEAD } from "@/constants/page-heads";
 import { PATHS } from "@/constants/paths";
 import type { AdminOutletContext } from "@/types/admin";
-import { toAdminGoogleSignInUrl } from "@/utils/admin/access/toAdminGoogleSignInUrl";
 import { useAdminAccess } from "@/utils/admin/access/useAdminAccess";
+import { useAdminGoogleSignIn } from "@/utils/admin/access/useAdminGoogleSignIn";
 import { toAdminTab } from "@/utils/admin/toAdminTab";
 import { getPageMeta } from "@/utils/document/getPageMeta";
 
@@ -19,18 +18,19 @@ export const meta = ({ matches }: MetaArgs) =>
 // The moderation panel at /admin: the session is read from the API first,
 // and only an admin signed in with Google gets the panel - its tabs and the
 // part of the address. Anyone else is sent to sign in, refused, or asked for
-// Google (which brings them back home: the API has no return address yet).
+// Google, which brings them back to the same page of the panel.
 // The part reports the answers of its requests, so a refusal later in the
-// visit leads to the same place.
+// visit leads to the same place, and learns who the admin is, so it can
+// hold back steps on their own account.
 export default function AdminLayout() {
   const { access, retry, refuse } = useAdminAccess();
   const { pathname, search } = useLocation();
   const navigate = useNavigate();
-  const { i18n } = useLingui();
-  const [isGoogleWaiting, setIsGoogleWaiting] = useState(false);
+  const google = useAdminGoogleSignIn();
+  const account = access.status === "granted" ? access.account : undefined;
   const context = useMemo<AdminOutletContext>(
-    () => ({ onRefusal: refuse }),
-    [refuse],
+    () => ({ onRefusal: refuse, account }),
+    [refuse, account],
   );
 
   return (
@@ -38,11 +38,8 @@ export default function AdminLayout() {
       <AdminAccessGate
         access={access}
         signInPath={PATHS.signIn(`${pathname}${search}`)}
-        isGoogleWaiting={isGoogleWaiting}
-        onGoogleSignIn={() => {
-          setIsGoogleWaiting(true);
-          window.location.assign(toAdminGoogleSignInUrl(i18n.locale));
-        }}
+        isGoogleWaiting={google.isWaiting}
+        onGoogleSignIn={() => google.start(`${pathname}${search}`)}
         onRetry={retry}
       >
         <AdminShell
