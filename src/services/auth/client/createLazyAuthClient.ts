@@ -12,8 +12,12 @@ export const createLazyAuthClient = (
   baseUrl: string = toApiBaseUrl(import.meta.env.VITE_API_URL),
 ): AccountClient => {
   let loaded: Promise<AccountClient> | undefined;
+  // A download that failed is not kept: the next request downloads again.
   const client = () => {
-    loaded ??= load();
+    loaded ??= load().catch((error: unknown) => {
+      loaded = undefined;
+      throw error;
+    });
 
     return loaded;
   };
