@@ -10,13 +10,13 @@ import { Traits } from "@/components/results/Traits/Traits";
 import { RESULT_MODULE_TYPES } from "@/constants/results";
 import type { DrawnModuleType } from "@/types/results";
 import {
+  FRIEND,
+  MODULES_COMPARISON,
+} from "@/utils/result-modules/modulesComparison.fixtures";
+import {
   findFriendModule,
   findModule,
 } from "@/utils/result-modules/resolvedModules.fixtures";
-import {
-  FRIEND,
-  MODULES_COMPARISON,
-} from "../../../../ResultsColumns.fixtures";
 import { MODULE_DRAWERS } from "../ModuleDrawing.constants";
 import { MODULE_TEXTS } from "../ModuleDrawing.fixtures";
 import { toArchetypeComparison } from "./comparison/toArchetypeComparison";

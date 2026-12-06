@@ -1,9 +1,7 @@
 import { describe, expect, it } from "vitest";
-
+import { FRIEND } from "@/utils/result-modules/modulesComparison.fixtures";
 import { findFriendModule } from "@/utils/result-modules/resolvedModules.fixtures";
 import { createOrientation } from "@/utils/vitest/createOrientation";
-
-import { FRIEND } from "../../../../../ResultsColumns.fixtures";
 import { toHorizontalBarComparison } from "./toHorizontalBarComparison";
 
 const other = findFriendModule("horizontal_bar");

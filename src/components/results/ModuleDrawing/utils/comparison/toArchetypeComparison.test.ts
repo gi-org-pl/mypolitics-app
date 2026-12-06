@@ -1,8 +1,6 @@
 import { describe, expect, it } from "vitest";
-
+import { FRIEND } from "@/utils/result-modules/modulesComparison.fixtures";
 import { findFriendModule } from "@/utils/result-modules/resolvedModules.fixtures";
-
-import { FRIEND } from "../../../../../ResultsColumns.fixtures";
 import { toArchetypeComparison } from "./toArchetypeComparison";
 
 const other = findFriendModule("archetype");

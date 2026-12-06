@@ -400,3 +400,10 @@ export type ModuleResolver<Type extends ResultModuleType = ResultModuleType> = (
   record: ResultModuleOf<Type>,
   context: ResolutionContext,
 ) => Extract<ResolvedModuleContent, { type: Type }> | undefined;
+
+// The other side of a comparison, laid over the modules: who it is, and what
+// each module of the quiz is given for their result.
+export interface ModulesComparison {
+  orientation: Orientation;
+  modules: ResolvedModule[]; // resolved from the other result as the modules that are drawn are. A module with none here is drawn with no overlay
+}

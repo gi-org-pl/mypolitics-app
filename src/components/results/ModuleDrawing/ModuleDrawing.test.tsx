@@ -1,15 +1,13 @@
 import { fireEvent, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
-
-import type { ResolvedModule } from "@/types/results";
+import type { ModulesComparison, ResolvedModule } from "@/types/results";
+import { MODULES_COMPARISON } from "@/utils/result-modules/modulesComparison.fixtures";
 import {
   findModule,
   resolvedModules,
 } from "@/utils/result-modules/resolvedModules.fixtures";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
-import { MODULES_COMPARISON } from "../../../ResultsColumns.fixtures";
-import type { ModulesComparison } from "../../../ResultsColumns.types";
 import { ModuleDrawing } from "./ModuleDrawing";
 
 const DESCRIPTION = "Jak ta tożsamość prawdopodobnie zagłosowałaby w wyborach.";

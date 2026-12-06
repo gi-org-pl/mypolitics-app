@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { FRIEND } from "../../../../../ResultsColumns.fixtures";
+import { FRIEND } from "@/utils/result-modules/modulesComparison.fixtures";
 import { toComparisonEntry } from "./toComparisonEntry";
 
 describe("toComparisonEntry()", () => {

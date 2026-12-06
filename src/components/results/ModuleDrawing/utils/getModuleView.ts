@@ -1,6 +1,8 @@
-import type { DrawnModuleType, ResolvedModule } from "@/types/results";
-
-import type { ModulesComparison } from "../../../../ResultsColumns.types";
+import type {
+  DrawnModuleType,
+  ModulesComparison,
+  ResolvedModule,
+} from "@/types/results";
 import { MODULE_DRAWERS } from "../ModuleDrawing.constants";
 import type {
   ModuleDrawer,

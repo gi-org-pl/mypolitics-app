@@ -7,9 +7,11 @@ import type { NolanChartProps } from "@/components/results/NolanChart/NolanChart
 import type { SingleAxisChartProps } from "@/components/results/SingleAxisChart/SingleAxisChart.types";
 import type { TraitsProps } from "@/components/results/Traits/Traits.types";
 import type { Orientation } from "@/types/orientation";
-import type { DrawnModuleType, ResolvedModule } from "@/types/results";
-
-import type { ModulesComparison } from "../../../ResultsColumns.types";
+import type {
+  DrawnModuleType,
+  ModulesComparison,
+  ResolvedModule,
+} from "@/types/results";
 
 export interface ModuleDrawingProps {
   module: ResolvedModule;

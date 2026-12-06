@@ -1,7 +1,6 @@
 import type { Orientation } from "@/types/orientation";
+import type { ModulesComparison } from "@/types/results";
 import { friendModules } from "@/utils/result-modules/resolvedModules.fixtures";
-
-import type { ModulesComparison } from "./ResultsColumns.types";
 
 // A made-up friend, as the other side of a comparison is drawn.
 export const FRIEND: Orientation = {

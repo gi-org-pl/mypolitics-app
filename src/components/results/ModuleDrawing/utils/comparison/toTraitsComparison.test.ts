@@ -1,11 +1,9 @@
 import { describe, expect, it } from "vitest";
-
+import { FRIEND } from "@/utils/result-modules/modulesComparison.fixtures";
 import {
   findFriendModule,
   findModule,
 } from "@/utils/result-modules/resolvedModules.fixtures";
-
-import { FRIEND } from "../../../../../ResultsColumns.fixtures";
 import { toTraitsComparison } from "./toTraitsComparison";
 
 const other = findFriendModule("traits");
