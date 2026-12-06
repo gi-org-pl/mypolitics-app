@@ -23,6 +23,8 @@ export type AnswerDraft = z.infer<typeof answerDraftSchema>;
 export type AnswerEffect = z.infer<typeof answerEffectSchema>;
 export type AxisDraft = z.infer<typeof axisDraftSchema>;
 export type ResultModuleDraft = z.infer<typeof resultModuleDraftSchema>;
+export type ResultModuleDraftValue =
+  ResultModuleDraft["values"][number]["value"];
 export type QuizDraftAsset = z.infer<typeof assetSchema>;
 export type ConfigPair = z.infer<typeof configPairSchema>;
 export type ConfigValue = ConfigPair["value"];
