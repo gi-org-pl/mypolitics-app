@@ -220,6 +220,11 @@ export const HOME_PARTNER_SECTIONS: PartnerSection[] = [
   },
 ];
 
+// The quiz the home page features above the others.
+export const HOME_FEATURED_QUIZ_SLUG = "mypolitics";
+
+// The quizzes of the home page before the catalogue (#615): the landing pages
+// of the quizzes the catalogue does not hold yet still read them.
 export const FEATURED_QUIZ: HomeQuiz = {
   id: "mypolitics",
   name: msg`myPolitics`,
