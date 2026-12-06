@@ -109,4 +109,39 @@ describe("useAdminQuizActions()", () => {
       expect(result.current.failure).toEqual({ kind: "invalid", fields: [] });
     });
   });
+
+  describe("when the dialog is closed while its request runs", () => {
+    it("stays open, and the answer lands in it", async () => {
+      let answer: (outcome: { kind: "failed" }) => void = () => {};
+      const { result } = setup({
+        changeStatus: () =>
+          new Promise((resolve) => {
+            answer = resolve;
+          }),
+      });
+
+      act(() => result.current.open("approve"));
+
+      let sent: Promise<void> | undefined;
+
+      act(() => {
+        sent = result.current.move("approve", "Powód.");
+      });
+      act(() => result.current.close());
+
+      expect(result.current.dialog).toBe("approve");
+
+      await act(async () => {
+        answer({ kind: "failed" });
+        await sent;
+      });
+
+      expect(result.current.dialog).toBe("approve");
+      expect(result.current.failure).toEqual({ kind: "failed" });
+
+      act(() => result.current.close());
+
+      expect(result.current.dialog).toBeUndefined();
+    });
+  });
 });
