@@ -171,4 +171,54 @@ test.describe("Feature: The author's quizzes", () => {
       ).toHaveAttribute("href", new RegExp(`/editor/.+/try$`));
     });
   });
+
+  test("Scenario: An author duplicates a draft and deletes the copy with the slider", async ({
+    page,
+  }) => {
+    await mockAuthApi(page);
+    const copyTitle = `${DRAFT_TITLE} (kopia)`;
+
+    await test.step("Given two drafts saved in this browser", async () => {
+      await page.setViewportSize({ width: 1280, height: 900 });
+      await openListWithDrafts(page);
+      await expect(cards(page)).toHaveCount(2);
+    });
+
+    await test.step('When the author chooses "Duplikuj" in the menu of one of them', async () => {
+      await cards(page)
+        .first()
+        .getByRole("button", { name: `Więcej: ${DRAFT_TITLE}` })
+        .click();
+      await page.getByRole("menuitem", { name: "Duplikuj" }).click();
+    });
+
+    await test.step("Then the copy joins the list, marked as a copy", async () => {
+      await expect(cards(page)).toHaveCount(3);
+      await expect(page.getByText("3 quizy")).toBeVisible();
+      await expect(
+        page.getByRole("article", { name: copyTitle }),
+      ).toBeVisible();
+    });
+
+    await test.step('When the author chooses "Usuń" on the copy and slides to the end', async () => {
+      await page
+        .getByRole("article", { name: copyTitle })
+        .getByRole("button", { name: `Więcej: ${copyTitle}` })
+        .click();
+      await page.getByRole("menuitem", { name: "Usuń" }).click();
+      await expect(
+        page.getByRole("dialog", { name: `Usunąć quiz „${copyTitle}”?` }),
+      ).toBeVisible();
+      await page
+        .getByRole("slider", { name: "Przesuń, aby usunąć" })
+        .press("End");
+    });
+
+    await test.step("Then the copy is gone and the two drafts stay", async () => {
+      await expect(cards(page)).toHaveCount(2);
+      await expect(page.getByRole("article", { name: copyTitle })).toHaveCount(
+        0,
+      );
+    });
+  });
 });

@@ -1,9 +1,18 @@
-import type { MyQuiz, MyQuizLayout, MyQuizPreview } from "@/types/my-quizzes";
+import type {
+  MyQuiz,
+  MyQuizFailure,
+  MyQuizHandlers,
+  MyQuizLayout,
+  MyQuizPreview,
+  MyQuizTaskKind,
+} from "@/types/my-quizzes";
 
 export interface MyQuizItemProps {
   quiz: MyQuiz;
   layout: MyQuizLayout;
-  isCopying?: boolean; // this quiz is being copied into this browser
+  busy?: MyQuizTaskKind; // the task running on this quiz
+  failure?: MyQuizFailure; // the last task on this quiz did not work
   loadPreview: (quiz: MyQuiz) => Promise<MyQuizPreview | undefined>;
-  onCopy: (quizId: string) => void;
+  handlers: MyQuizHandlers;
+  onDismissFailure: () => void;
 }
