@@ -1,6 +1,8 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
+import { AVATAR_IDENTITIES } from "@/utils/avatar/config/avatarIdentities.fixtures";
+
 import { MarkerImage } from "./MarkerImage";
 
 const getImage = () => screen.getByTestId("nolan-chart-comparison-image");
@@ -17,6 +19,25 @@ describe("<MarkerImage />", () => {
       );
       expect(getImage().querySelector("img")).toBeNull();
       expect(getImage().querySelector("span")).not.toBeNull();
+    });
+  });
+
+  describe("given an orientation with an avatar", () => {
+    it("draws the avatar in place of its image", () => {
+      render(
+        <MarkerImage
+          orientation={{
+            type: "ideology",
+            color: "#c0392b",
+            imageUrl: "https://example.com/liberal.png",
+            avatar: { kind: "drawing", config: AVATAR_IDENTITIES[0].config },
+          }}
+        />,
+      );
+
+      expect(getImage()).toHaveClass("size-6", "rounded-full");
+      expect(getImage().querySelector("img[src*=liberal]")).toBeNull();
+      expect(screen.getByTestId("avatar-renderer")).toBeTruthy();
     });
   });
 

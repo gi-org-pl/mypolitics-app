@@ -14,7 +14,7 @@ import type { ResultsHeaderResult } from "../ResultsHeader.types";
 // partial match unless the header is set to name the orientation all the
 // same.
 export const getHeaderResult = (
-  orientation?: Pick<Orientation, "name" | "imageUrl">,
+  orientation?: Pick<Orientation, "name" | "imageUrl" | "avatar" | "color">,
   confidence?: number,
   lowMatch: ResultModuleLowMatch = "no_match",
 ): ResultsHeaderResult | null => {
@@ -31,6 +31,8 @@ export const getHeaderResult = (
   return {
     name: orientation.name ?? "",
     imageUrl: orientation.imageUrl,
+    avatar: orientation.avatar,
+    color: orientation.color,
     confidence: clamp(confidence, MIN_CONFIDENCE, MAX_CONFIDENCE),
     band,
   };
