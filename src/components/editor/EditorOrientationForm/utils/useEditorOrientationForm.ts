@@ -3,7 +3,9 @@ import { useEffect, useState } from "react";
 
 import { ORIENTATION_KINDS } from "@/constants/quiz-draft";
 import type { OrientationFormValues } from "@/types/editor";
+import { readAvatarConfig } from "@/utils/avatar/config/readAvatarConfig";
 import { getOrientationUses } from "@/utils/editor/getOrientationUses";
+import { getUsedAvatarSymbols } from "@/utils/editor/getUsedAvatarSymbols";
 import { useEditorDraft } from "@/utils/editor/useEditorDraft";
 import { createDraftId } from "@/utils/quiz-draft/createDraftId";
 import { getNewOrientationColor } from "@/utils/quiz-draft/getNewOrientationColor";
@@ -17,7 +19,8 @@ const GENDERED_NAME_KEYS = ["name.m", "name.f"];
 
 // The orientation form on the open draft, in the language the editor edits:
 // a new orientation starts as the table's first kind with the first colour
-// no orientation has; one being edited starts from its values. Sending adds
+// no orientation has and the default emblem, its symbol following the name;
+// one being edited starts from its values. Sending adds
 // or updates it, deleting removes it from everywhere; each closes the form.
 // New or edited is decided once, when the form opens: an id the draft does
 // not have opens as new, and an orientation deleted (in another tab) while
@@ -44,6 +47,7 @@ export const useEditorOrientationForm = (
           description: "",
           fullDescription: "",
           website: "",
+          avatar: readAvatarConfig([], ""),
         },
   );
 
@@ -63,6 +67,7 @@ export const useEditorOrientationForm = (
     takenNames: draft.orientations
       .filter(({ id }) => id !== orientation?.id)
       .map(({ copies }) => readCopy(copies, "name", lang, lang) ?? ""),
+    usedSymbols: getUsedAvatarSymbols(draft.orientations, editedId, lang),
     uses: orientation
       ? getOrientationUses(draft, orientation.id, i18n)
       : undefined,
