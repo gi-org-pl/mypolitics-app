@@ -48,7 +48,7 @@ const renderTile = (quiz = createCatalogueQuiz()) =>
     </MemoryRouter>,
   );
 
-const getTrack = () => screen.getByTestId("quiz-card-orientation-track");
+const getTrack = () => screen.getByTestId("quiz-orientation-track");
 
 describe("<QuizCardTile />", () => {
   let showCard: () => void;
@@ -86,11 +86,11 @@ describe("<QuizCardTile />", () => {
       expect(
         screen.getByRole("heading", { level: 3, name: "Quiz Tożsamościowy" }),
       ).toBeInTheDocument();
+      expect(screen.getByTestId("quiz-orientation-row")).toBeInTheDocument();
       expect(
-        screen.getByTestId("quiz-card-orientation-row"),
-      ).toBeInTheDocument();
-      expect(
-        screen.getByRole("link").style.getPropertyValue("--quiz-card-base"),
+        screen
+          .getByTestId("quiz-orientation-row")
+          .style.getPropertyValue("--orientation-row-base"),
       ).toMatch(/^#/);
     });
 
@@ -128,7 +128,7 @@ describe("<QuizCardTile />", () => {
       );
 
       expect(
-        screen.queryByTestId("quiz-card-orientation-row"),
+        screen.queryByTestId("quiz-orientation-row"),
       ).not.toBeInTheDocument();
       expect(screen.getByRole("link")).not.toHaveAttribute("aria-describedby");
     });

@@ -1,10 +1,9 @@
 import type { MetaArgs } from "react-router";
 
-import { FeaturedQuiz } from "@/components/home/FeaturedQuiz/FeaturedQuiz";
 import { FeaturesList } from "@/components/home/FeaturesList/FeaturesList";
+import { HomeHero } from "@/components/home/HomeHero/HomeHero";
 import { PartnersList } from "@/components/home/PartnersList/PartnersList";
 import { QuizSection } from "@/components/home/QuizSection/QuizSection";
-import { PromotionBanner } from "@/components/shared/PromotionBanner/PromotionBanner";
 import {
   HOME_FEATURED_QUIZ_SLUG,
   HOME_PARTNER_SECTIONS,
@@ -35,7 +34,7 @@ export const meta = ({ matches }: MetaArgs) =>
     matches,
   );
 
-// The identity quiz is featured; the list holds the other quizzes of the
+// The identity quiz is the hero; the list holds the other quizzes of the
 // catalogue, the most popular first.
 const { featured, others } = splitFeaturedQuiz(
   sortQuizzes(QUIZ_CATALOGUE, "popular"),
@@ -49,14 +48,12 @@ const { featured, others } = splitFeaturedQuiz(
 // is nothing yet - the editor starts there once it exists. Showing more
 // quizzes has nothing behind it yet either.
 export default function HomePage() {
-  const { promotions, features } = useHomeContent();
+  const { features } = useHomeContent();
   const requireAuth = useRequireAuth();
 
   return (
     <div className="mx-auto box-content flex max-w-300 flex-col gap-4 px-4 pt-4 pb-8 md:gap-8 md:pt-8 md:pb-24">
-      <PromotionBanner promotions={promotions} />
-
-      {featured && <FeaturedQuiz quiz={featured} />}
+      {featured && <HomeHero quiz={featured} />}
 
       <FeaturesList features={features} />
 

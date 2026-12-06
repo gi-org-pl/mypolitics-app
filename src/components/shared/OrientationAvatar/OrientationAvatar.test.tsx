@@ -81,6 +81,22 @@ describe("<OrientationAvatar />", () => {
     });
   });
 
+  describe("given the band size", () => {
+    it("is 40 px, and 52 px from the tablet up", () => {
+      renderAvatar({ ...AVATAR, size: "band" });
+
+      expect(getAvatar()).toHaveClass("size-10", "md:size-13");
+    });
+  });
+
+  describe("given the sample size", () => {
+    it("is 72 px, and 88 px from the tablet up", () => {
+      renderAvatar({ ...AVATAR, size: "sample" });
+
+      expect(getAvatar()).toHaveClass("size-18", "md:size-22");
+    });
+  });
+
   describe("given the regular size", () => {
     it("draws a 32 px disc", () => {
       renderAvatar({ ...AVATAR, size: "regular" });

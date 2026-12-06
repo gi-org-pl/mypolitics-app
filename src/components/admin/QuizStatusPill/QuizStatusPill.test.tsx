@@ -15,4 +15,16 @@ describe("<QuizStatusPill />", () => {
 
     expect(screen.getByText(label)).toBeInTheDocument();
   });
+
+  it("names a draft with a note as Do poprawy", () => {
+    renderWithI18n(<QuizStatusPill status="DRAFT" hasNote />);
+
+    expect(screen.getByText("Do poprawy")).toBeInTheDocument();
+  });
+
+  it("names an approved quiz that is not listed as Tylko z linkiem", () => {
+    renderWithI18n(<QuizStatusPill status="APPROVED" isPublic={false} />);
+
+    expect(screen.getByText("Tylko z linkiem")).toBeInTheDocument();
+  });
 });
