@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
 import type { SignUpError } from "@/types/auth";
-import { toRetryMinutes } from "@/utils/account/toRetryMinutes";
+import { toRetryMinutes } from "@/utils/account/request/toRetryMinutes";
 
 // The title and the sentence of the card for why the registration was not
 // accepted.

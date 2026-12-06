@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 import { ACCOUNT_SUPPORT_EMAIL, getAuthProvider } from "@/constants/auth";
 import type { SignInError } from "@/types/auth";
-import { toRetryMinutes } from "@/utils/account/toRetryMinutes";
+import { toRetryMinutes } from "@/utils/account/request/toRetryMinutes";
 
 // The title and the sentence of the card for why the last sign-in did not
 // work.

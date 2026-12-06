@@ -1,27 +1,62 @@
-import { useLingui } from "@lingui/react/macro";
-
-import { withKeys } from "@/utils/array/withKeys";
+import { useLingui } from "@lingui/react";
+import { useId } from "react";
 
 import { PartnerLogo } from "./PartnerLogo/PartnerLogo";
+import { CELL_CLASS_NAME } from "./PartnersSection.constants";
 import type { PartnersSectionProps } from "./PartnersSection.types";
+import { getWallView } from "./utils/getWallView";
 
-export const PartnersSection = ({ section }: PartnersSectionProps) => {
-  const { t } = useLingui();
-  const { title, partners } = section;
+// One group of the wall under its small heading: equal tiles with hairlines,
+// three in a row on a phone and six from the tablet up, the first ones of
+// each width until the whole wall is opened. Empty cells close the last row,
+// so that the lines run to the edge.
+export const PartnersSection = ({
+  section,
+  listId,
+  isExpanded,
+}: PartnersSectionProps) => {
+  const { i18n } = useLingui();
+  const headingId = useId();
+  const { tiles, phoneFillerCount, desktopFillerCount } = getWallView(
+    section.partners,
+    section.visibleCount,
+    isExpanded,
+  );
 
   return (
-    <div className="flex flex-col gap-2 py-6 md:flex-row md:items-center md:gap-6">
-      {title && (
-        <p className="text-base leading-[1.4] font-bold tracking-[-0.01em] wrap-break-word text-gi-primary md:max-w-1/3 md:shrink-0">
-          {t`${title}:`}
-        </p>
-      )}
-
-      <ul aria-label={title} className="flex flex-wrap items-center gap-5">
-        {withKeys(partners, (partner) => partner.title).map(({ item, key }) => (
-          <li key={key} className="flex items-center">
-            <PartnerLogo partner={item} />
+    <div className="flex flex-col gap-3">
+      <h3
+        id={headingId}
+        className="text-base leading-5.5 font-bold text-gi-primary"
+      >
+        {i18n._(section.title)}
+      </h3>
+      <ul
+        id={listId}
+        aria-labelledby={headingId}
+        className="grid grid-cols-3 border-t border-l border-gi-primary/10 md:grid-cols-6"
+      >
+        {tiles.map(({ partner, isPhoneHidden, isDesktopHidden }) => (
+          <li
+            key={partner.title}
+            className={`group ${CELL_CLASS_NAME} ${isPhoneHidden ? "max-md:hidden" : ""} ${isDesktopHidden ? "md:hidden" : ""}`}
+          >
+            <PartnerLogo partner={partner} />
           </li>
+        ))}
+        {Array.from({ length: phoneFillerCount }, (_, index) => (
+          <li
+            key={`phone-${index}`}
+            aria-hidden="true"
+            className={`${CELL_CLASS_NAME} md:hidden`}
+          />
+        ))}
+        {Array.from({ length: desktopFillerCount }, (_, index) => (
+          <li
+            key={`desktop-${index}`}
+            aria-hidden="true"
+            className={`${CELL_CLASS_NAME} max-md:hidden`}
+          />
         ))}
       </ul>
     </div>

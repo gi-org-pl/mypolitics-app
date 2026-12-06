@@ -30,6 +30,9 @@ export const useMyQuizzes = (
   loadOwned: () => Promise<OwnedQuiz[] | null>,
 ): MyQuizzesState => {
   const [drafts, setDrafts] = useState<MyQuiz[] | undefined>(undefined);
+  // The account's copies of the drafts listed here: each is listed once, as
+  // its draft.
+  const [copyIds, setCopyIds] = useState<ReadonlySet<string>>(new Set());
   const [account, setAccount] = useState<AccountPart>(LOADING);
   const [attempt, setAttempt] = useState(0);
   // The latest loader, read when the account is asked: a loader written
@@ -43,7 +46,15 @@ export const useMyQuizzes = (
     const read = () =>
       store.list().then(
         (summaries) => {
-          if (isCurrent) setDrafts(summaries.map(toMyQuizFromDraft));
+          if (!isCurrent) return;
+          setDrafts(summaries.map(toMyQuizFromDraft));
+          setCopyIds(
+            new Set(
+              summaries.flatMap(({ publication }) =>
+                publication ? [publication.surveyId] : [],
+              ),
+            ),
+          );
         },
         // A store the browser refuses (private mode, a blocked database)
         // holds nothing this page could show.
@@ -98,8 +109,11 @@ export const useMyQuizzes = (
 
   const retry = useCallback(() => setAttempt((count) => count + 1), []);
   const quizzes = useMemo(
-    () => [...(drafts ?? []), ...account.quizzes],
-    [drafts, account.quizzes],
+    () => [
+      ...(drafts ?? []),
+      ...account.quizzes.filter(({ id }) => !copyIds.has(id)),
+    ],
+    [drafts, account.quizzes, copyIds],
   );
 
   return {

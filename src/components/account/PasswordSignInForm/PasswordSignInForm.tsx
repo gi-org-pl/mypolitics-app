@@ -6,7 +6,7 @@ import {
   WAITING_BUTTON_CLASS_NAME,
 } from "@/constants/button";
 import { TEXT_LINK_CLASS_NAME } from "@/constants/link";
-import { useFieldIssueText } from "@/utils/account/useFieldIssueText";
+import { useFieldIssueText } from "@/utils/account/field-issue/useFieldIssueText";
 import { AuthTextField } from "../AuthTextField/AuthTextField";
 import { PasswordField } from "../PasswordField/PasswordField";
 import type { PasswordSignInFormProps } from "./PasswordSignInForm.types";

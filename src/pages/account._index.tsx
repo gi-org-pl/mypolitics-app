@@ -3,7 +3,7 @@ import { type MetaArgs, Navigate } from "react-router";
 import { AccountPage } from "@/components/account/AccountPage/AccountPage";
 import { ACCOUNT_HEAD } from "@/constants/page-heads";
 import { PATHS } from "@/constants/paths";
-import { useOwnedQuizCount } from "@/utils/account/useOwnedQuizCount";
+import { useOwnedQuizCount } from "@/utils/account/settings/useOwnedQuizCount";
 import { useAuthSession } from "@/utils/auth/useAuthSession";
 import { getPageMeta } from "@/utils/document/getPageMeta";
 import { isEditorEnabled } from "@/utils/editor/isEditorEnabled";

@@ -20,6 +20,8 @@ export const FILE_ERROR_MESSAGES: Record<DraftImportError, MessageDescriptor> =
     "in-review": UNREADABLE,
     "not-in-review": UNREADABLE,
     storage: UNREADABLE,
+    remote: UNREADABLE,
+    "unsupported-language": UNREADABLE,
   };
 
 // The start of a draft file, as a hint of what to paste; code, not words.

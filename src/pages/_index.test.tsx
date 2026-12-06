@@ -159,11 +159,23 @@ describe("<HomePage />", () => {
       ).toBeTruthy();
     });
 
-    it("renders the logo of every partner", () => {
+    it("shows the wall of partners and media, every logo or name after Pokaż wszystkie", () => {
       renderPage();
 
-      for (const { title } of HOME_PARTNER_SECTIONS[0].partners) {
-        expect(screen.getByRole("img", { name: title })).toBeInTheDocument();
+      const wall = within(
+        screen.getByRole("region", { name: "Partnerzy i media" }),
+      );
+
+      fireEvent.click(wall.getByRole("button", { name: /Pokaż wszystkie/ }));
+
+      for (const { partners } of HOME_PARTNER_SECTIONS) {
+        for (const { title, logoUrl } of partners) {
+          if (logoUrl) {
+            expect(wall.getByRole("img", { name: title })).toBeInTheDocument();
+          } else {
+            expect(wall.getByText(title)).toBeInTheDocument();
+          }
+        }
       }
     });
 
@@ -183,6 +195,18 @@ describe("<HomePage />", () => {
       for (const link of links) {
         expect(link).toHaveAttribute("target", "_blank");
       }
+    });
+
+    it("ends with the contact block that opens the foundation's contact section", () => {
+      renderPage();
+
+      expect(
+        within(
+          screen.getByRole("region", {
+            name: "Masz pytanie albo pomysł na współpracę?",
+          }),
+        ).getByRole("link"),
+      ).toHaveAttribute("href", PATHS.generacjaInnowacjaContact);
     });
 
     it("renders the quiz tabs with all quizzes selected", () => {

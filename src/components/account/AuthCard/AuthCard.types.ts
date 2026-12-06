@@ -4,7 +4,7 @@ export type AuthCardLayout = "card" | "sheet-on-phone";
 
 export interface AuthCardProps {
   heading: string;
-  description: ReactNode;
+  description?: ReactNode; // without one, the heading stands alone
   headingLevel?: 1 | 2; // 1 on the sign-in page, where it is the page's heading
   headingId?: string; // a dialog is named by the heading
   descriptionId?: string; // and described by the line

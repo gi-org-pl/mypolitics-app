@@ -33,4 +33,40 @@ describe("toMyQuizFromDraft()", () => {
       );
     });
   });
+
+  describe("given a draft a reviewer returned", () => {
+    it("is returned, and carries the note", () => {
+      expect(
+        toMyQuizFromDraft({ ...DRAFT_SUMMARY, reviewNote: "Fix the axes" }),
+      ).toMatchObject({ status: "returned", reviewNote: "Fix the axes" });
+    });
+  });
+
+  describe("given a draft without a note", () => {
+    it("is a draft with no note", () => {
+      expect(toMyQuizFromDraft(DRAFT_SUMMARY)).not.toHaveProperty("reviewNote");
+    });
+  });
+
+  describe("given an approved draft", () => {
+    it("is published when its copy is public", () => {
+      expect(
+        toMyQuizFromDraft({
+          ...DRAFT_SUMMARY,
+          status: "approved",
+          publication: { surveyId: "s1", isPublic: true },
+        }).status,
+      ).toBe("published");
+    });
+
+    it.each([
+      ["a copy that is not public", { surveyId: "s1", isPublic: false }],
+      ["no copy", undefined],
+    ])("is unlisted with %s", (_, publication) => {
+      expect(
+        toMyQuizFromDraft({ ...DRAFT_SUMMARY, status: "approved", publication })
+          .status,
+      ).toBe("unlisted");
+    });
+  });
 });
