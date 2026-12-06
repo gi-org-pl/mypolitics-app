@@ -1,18 +1,20 @@
+import { i18n } from "@lingui/core";
 import { act, fireEvent, screen, within } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router";
-import { describe, expect, it, vi } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vitest";
 
 import { AuthDialogProvider } from "@/components/shared/AuthDialogProvider/AuthDialogProvider";
+import { loadAuthDialog } from "@/components/shared/AuthDialogProvider/utils/loadAuthDialog";
 import { AuthSessionProvider } from "@/components/shared/AuthSessionProvider/AuthSessionProvider";
 
 import {
-  FEATURED_QUIZ,
+  HOME_FEATURED_QUIZ_SLUG,
+  HOME_HIGHLIGHTED_QUIZ_SLUGS,
   HOME_PARTNER_SECTIONS,
-  HOME_PROMOTIONS,
-  HOME_QUIZZES,
 } from "@/constants/home";
 import { PATHS } from "@/constants/paths";
-import type { AuthAccount } from "@/types/auth";
+import { QUIZ_CATALOGUE } from "@/constants/quiz-catalogue";
+import type { Account } from "@/types/auth";
 import { getSiteMeta } from "@/utils/document/getSiteMeta";
 import { createAuthAccount } from "@/utils/vitest/auth/createAuthAccount";
 import { createFakeAuthClient } from "@/utils/vitest/auth/createFakeAuthClient";
@@ -20,39 +22,35 @@ import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import HomePage, { meta } from "./_index";
 
-const PROMOTION_NAME = "Dołącz na Discord Fundacji Generacja Innowacja";
-const FEATURED_TITLE = "myPolitics";
+const HERO_TITLE = "Quiz Tożsamościowy";
 const FEATURE_TITLES = [
   "+4 000 000 osób",
   "Nikt nas nie finansuje",
   "Algorytm jest jawny",
 ];
 const TAB_NAMES = ["Wszystkie", "Wyborcze", "Społecznościowe"];
-const ELECTORAL_TITLES = [
-  "Wyborczy 2023",
-  "Eurowyborczy 2024",
-  "Warszawski Radar Wyborczy",
-];
-const SOCIAL_TITLES = [
-  "Polskie Lata 90.",
-  "600+ pytań",
-  "Preferencje muzyczne",
-  "Filozoficzny",
-  "Kraje starożytne",
-  "Orientacja seksualna",
-];
+// The quizzes of the list: the catalogue without the hero's quiz and the
+// two featured under it.
+const ON_TOP = [HOME_FEATURED_QUIZ_SLUG, ...HOME_HIGHLIGHTED_QUIZ_SLUGS];
+const titlesOf = (category: string) =>
+  QUIZ_CATALOGUE.filter(
+    (quiz) => quiz.category === category && !ON_TOP.includes(quiz.slug),
+  ).map((quiz) => i18n._(quiz.name));
+const HIGHLIGHTED_TITLES = HOME_HIGHLIGHTED_QUIZ_SLUGS.map((slug) =>
+  i18n._(
+    QUIZ_CATALOGUE.find((quiz) => quiz.slug === slug)?.name ?? { id: slug },
+  ),
+);
+const ELECTORAL_TITLES = titlesOf("electoral");
+const SOCIAL_TITLES = titlesOf("social");
 
 const expectPanelQuizzes = (tabName: string, titles: string[]) => {
   const panel = within(screen.getByRole("tabpanel", { name: tabName }));
 
-  expect(panel.getAllByRole("heading", { level: 2 })).toHaveLength(
-    titles.length,
-  );
+  expect(panel.getAllByRole("link")).toHaveLength(titles.length);
 
   for (const title of titles) {
-    expect(
-      panel.getByRole("heading", { level: 2, name: title }),
-    ).toBeInTheDocument();
+    expect(panel.getByRole("link", { name: title })).toBeInTheDocument();
   }
 };
 
@@ -60,7 +58,7 @@ const expectPanelQuizzes = (tabName: string, titles: string[]) => {
 // router, next to a stand-in for the page of a quiz. It asks for an account
 // before creating a quiz, so it stands in the session and the dialog the
 // root of the app gives every page.
-const renderPage = (account: AuthAccount | null = null) => {
+const renderPage = (account: Account | null = null) => {
   const client = createFakeAuthClient({
     getSession: vi.fn().mockResolvedValue(account),
   });
@@ -77,6 +75,7 @@ const renderPage = (account: AuthAccount | null = null) => {
         ),
       },
       { path: "/quizzes/:quizSlug", element: <p>Strona quizu</p> },
+      { path: "/surveys/:slug", element: <p>Ankieta quizu</p> },
     ],
     { initialEntries: [PATHS.home] },
   );
@@ -86,64 +85,45 @@ const renderPage = (account: AuthAccount | null = null) => {
   return router;
 };
 
-const getQuizCard = (title: string) =>
-  within(
-    screen
-      .getByRole("heading", { level: 2, name: title })
-      .closest("article") as HTMLElement,
-  );
-
-const getFeaturedCard = () => {
-  const [card] = screen.getAllByRole("article");
-
-  return within(card);
-};
+// The start of the hero: the first link to a quiz on the page.
+const getHeroStart = () =>
+  screen.getByRole("link", { name: "Rozpocznij quiz" });
 
 describe("<HomePage />", () => {
   describe("when a user opens the home page", () => {
-    it("renders the promotion banner with the promotion of the content", () => {
+    it("opens with the hero of the identity quiz, its logo the page's one heading of level 1", () => {
       renderPage();
 
+      expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
       expect(
-        screen.getByRole("link", { name: PROMOTION_NAME }),
-      ).toHaveAttribute("href", HOME_PROMOTIONS[0].url);
+        screen.getByRole("heading", { level: 1, name: HERO_TITLE }),
+      ).toBeInTheDocument();
+      expect(
+        screen.getByRole("figure", { name: "Przykładowy wynik" }),
+      ).toBeInTheDocument();
     });
 
-    it("renders the featured quiz with the start label, before every other card", () => {
-      renderPage();
-
-      const featured = getFeaturedCard();
-
-      expect(
-        featured.getByRole("heading", { level: 2, name: FEATURED_TITLE }),
-      ).toBeInTheDocument();
-      expect(
-        featured.getByRole("link", { name: "Rozpocznij quiz" }),
-      ).toHaveTextContent("Rozpocznij");
-      expect(
-        featured.getByText(
-          "Najbardziej zaawansowany test poglądów politycznych.",
-        ),
-      ).toBeInTheDocument();
-      expect(FEATURED_QUIZ.badge).toBeUndefined();
-    });
-
-    it("renders the banner of the featured quiz", () => {
+    it("has no promotion banner and no picture of the old featured banner", () => {
       renderPage();
 
       expect(
-        screen.getByRole("img", { name: "Podgląd wyników quizu myPolitics" }),
-      ).toBeInTheDocument();
+        screen.queryByRole("link", {
+          name: "Dołącz na Discord Fundacji Generacja Innowacja",
+        }),
+      ).not.toBeInTheDocument();
+      expect(
+        screen.queryByRole("img", { name: "Podgląd wyników quizu myPolitics" }),
+      ).not.toBeInTheDocument();
     });
 
     it("renders the three features, the last one with a link to the white paper", () => {
       renderPage();
 
-      expect(
-        screen
-          .getAllByRole("heading", { level: 3 })
-          .map((heading) => heading.textContent),
-      ).toEqual(FEATURE_TITLES);
+      for (const title of FEATURE_TITLES) {
+        expect(
+          screen.getByRole("heading", { level: 3, name: title }),
+        ).toBeInTheDocument();
+      }
       expect(
         screen.getByRole("link", { name: "Sprawdź jak działa algorytm." }),
       ).toHaveAttribute("href", PATHS.whitepaperPDF);
@@ -171,12 +151,25 @@ describe("<HomePage />", () => {
       );
     });
 
-    it("lists every quiz of the content, the featured one excluded", () => {
+    it("features two quizzes under the hero, each a link to its quiz", () => {
+      renderPage();
+
+      const section = within(
+        screen.getByRole("region", { name: "Wyróżnione" }),
+      );
+
+      expect(section.getAllByRole("link")).toHaveLength(2);
+      for (const title of HIGHLIGHTED_TITLES) {
+        expect(section.getByRole("link", { name: title })).toBeInTheDocument();
+      }
+    });
+
+    it("lists every other quiz of the content, without the hero's and the featured ones", () => {
       renderPage();
 
       expectPanelQuizzes("Wszystkie", [...ELECTORAL_TITLES, ...SOCIAL_TITLES]);
       expect(ELECTORAL_TITLES.length + SOCIAL_TITLES.length).toBe(
-        HOME_QUIZZES.length,
+        QUIZ_CATALOGUE.length - 3,
       );
     });
 
@@ -212,17 +205,16 @@ describe("<HomePage />", () => {
     });
   });
 
-  describe("when the featured quiz is started", () => {
-    it("opens the address of that quiz", () => {
+  describe("when the quiz of the hero is started", () => {
+    it("opens the questionnaire of the identity quiz", () => {
       const router = renderPage();
 
-      fireEvent.click(
-        getFeaturedCard().getByRole("link", { name: "Rozpocznij quiz" }),
-      );
+      fireEvent.click(getHeroStart());
 
-      expect(router.state.location.pathname).toBe(PATHS.quiz(FEATURED_QUIZ.id));
-      expect(router.state.location.pathname).toBe("/quizzes/mypolitics");
-      expect(screen.getByText("Strona quizu")).toBeInTheDocument();
+      expect(router.state.location.pathname).toBe(
+        PATHS.survey(HOME_FEATURED_QUIZ_SLUG),
+      );
+      expect(screen.getByText("Ankieta quizu")).toBeInTheDocument();
     });
   });
 
@@ -231,22 +223,23 @@ describe("<HomePage />", () => {
       renderPage();
 
       const quizLinks = screen
-        .getAllByRole("link", { name: "Rozpocznij quiz" })
-        .map((link) => link.getAttribute("href"));
+        .getAllByRole("link")
+        .map((link) => link.getAttribute("href"))
+        .filter((href) => href?.startsWith("/quizzes/"));
 
-      expect(quizLinks).toContain("/quizzes/mypolitics");
+      // Each quiz once: the featured ones and the list; the hero starts its
+      // quiz's questionnaire instead.
+      expect(quizLinks).not.toContain("/quizzes/mypolitics");
       expect(quizLinks).toContain("/quizzes/filozoficzny");
-      expect(quizLinks).toHaveLength(HOME_QUIZZES.length + 1);
+      expect(quizLinks).toContain("/quizzes/prezydencki2025");
+      expect(new Set(quizLinks).size).toBe(quizLinks.length);
+      expect(quizLinks).toHaveLength(QUIZ_CATALOGUE.length - 1);
     });
 
     it("opens a quiz of the list inside the app", () => {
       const router = renderPage();
 
-      fireEvent.click(
-        getQuizCard("Eurowyborczy 2024").getByRole("link", {
-          name: "Rozpocznij quiz",
-        }),
-      );
+      fireEvent.click(screen.getByRole("link", { name: "Eurowyborczy 2024" }));
 
       expect(router.state.location.pathname).toBe(
         PATHS.quiz("eurowyborczy-2024"),
@@ -266,19 +259,36 @@ describe("<HomePage />", () => {
   });
 
   describe("when a signed-out visitor presses the create button", () => {
-    it("asks them to sign in, saying the quiz is kept on the account", async () => {
-      renderPage();
-
-      fireEvent.click(screen.getByRole("button", { name: "Stwórz własny" }));
-
-      const dialog = await screen.findByRole("dialog", {
-        name: "Najpierw zaloguj się",
-      });
-
-      expect(dialog).toHaveAccessibleDescription(
-        "Quiz zapiszemy na Twoim koncie. Pierwsze logowanie je zakłada.",
-      );
+    // The dialog is downloaded on demand; in a busy test run its first
+    // import takes longer than a test may, so it is imported once up front,
+    // as a browser that has it in its cache would.
+    beforeAll(async () => {
+      await loadAuthDialog();
     });
+
+    // A backstop above the wait for the dialog: every card draws its
+    // generated background, so a query over the whole page takes a while.
+    it(
+      "asks them to sign in, saying the quiz is kept on the account",
+      {
+        timeout: 15_000,
+      },
+      async () => {
+        renderPage();
+
+        fireEvent.click(screen.getByRole("button", { name: "Stwórz własny" }));
+
+        const dialog = await screen.findByRole(
+          "dialog",
+          { name: "Najpierw zaloguj się" },
+          { timeout: 10_000 },
+        );
+
+        expect(dialog).toHaveAccessibleDescription(
+          "Quiz zapiszemy na Twoim koncie. Pierwsze logowanie je zakłada.",
+        );
+      },
+    );
   });
 
   describe("when a signed-in person presses the create button", () => {

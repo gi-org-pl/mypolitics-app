@@ -5,6 +5,7 @@ import { SubmitForReview } from "@/components/editor/SubmitForReview/SubmitForRe
 import { GlossaryButton } from "@/components/shared/GlossaryButton/GlossaryButton";
 import { PATHS } from "@/constants/paths";
 import { getTabPanelIdentity } from "@/utils/dom/getTabPanelIdentity";
+import { EditorJumpContext } from "@/utils/editor/editorJumpContext";
 import { EditorConflictModal } from "./EditorConflictModal/EditorConflictModal";
 import { EditorLocalNotice } from "./EditorLocalNotice/EditorLocalNotice";
 import { EditorSaveStatus } from "./EditorSaveStatus/EditorSaveStatus";
@@ -92,7 +93,9 @@ export const EditorShell = ({ panels }: EditorShellProps) => {
         aria-labelledby={panel.labelledBy}
         className="flex flex-col gap-4 bg-gi-ash px-4 pt-4 pb-32 md:rounded-b-3xl md:p-6"
       >
-        {panels[shell.tab]}
+        <EditorJumpContext value={shell.pendingIssue}>
+          {panels[shell.tab]}
+        </EditorJumpContext>
       </div>
       <EditorConflictModal
         isOpen={shell.saveStatus === "conflict"}

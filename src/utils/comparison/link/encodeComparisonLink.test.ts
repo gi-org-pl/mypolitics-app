@@ -22,7 +22,11 @@ describe("encodeComparisonLink()", () => {
     it("decodes back to the same identifiers", () => {
       const ids = FRIEND_IDS.slice(0, 6);
 
-      expect(decodeComparisonLink(encodeComparisonLink(ids))).toEqual(ids);
+      expect(
+        decodeComparisonLink(
+          new URLSearchParams({ compare: encodeComparisonLink(ids) ?? "" }),
+        )?.map(({ resultId }) => resultId),
+      ).toEqual(ids);
     });
   });
 

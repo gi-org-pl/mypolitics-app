@@ -1,5 +1,6 @@
 import { CATEGORY_COLORS } from "@/constants/results";
 import type {
+  CompassPlanePoint,
   ContributionStep,
   ResolvedNolanContributions,
   ResolvedTopAnswers,
@@ -17,13 +18,16 @@ import { getZoomWindow } from "./getZoomWindow";
 // dialog that explains it: the arrows of the categories with their names and
 // colours, the window of the zoomed map around them, the end of the path, and
 // the answers that moved the taker most along each axis with the texts of
-// their questions and answers. A result is of the whole quiz, so a question
+// their questions and answers. The window holds the region of the position
+// too, when there is one, so the zoomed map shows it whole. A result is of
+// the whole quiz, so a question
 // it does not answer is a skip. Nothing for a quiz without a compass, or a
 // result with no answers.
 export const toNolanContributions = (
   survey: Pick<Survey, "orientations" | "categories" | "axes" | "questions">,
   answers: readonly ResultAnswer[],
   prioritizedCategoryIds: readonly string[],
+  region: readonly CompassPlanePoint[] = [],
 ): ResolvedNolanContributions | undefined => {
   if (answers.length === 0) return undefined;
 
@@ -96,6 +100,7 @@ export const toNolanContributions = (
       { x: 0, y: 0 },
       { x: end.x, y: end.y },
       ...shown.flatMap(({ from, to }) => [from, to]),
+      ...region,
     ]),
     position: { x: end.x, y: end.y },
     horizontal: toAnswers("horizontal"),

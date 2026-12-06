@@ -1,15 +1,13 @@
 import { useLingui } from "@lingui/react/macro";
-
+import { SlideConfirmModal } from "@/components/shared/SlideConfirmModal/SlideConfirmModal";
 import { EDITOR_ENTITY_ATTRIBUTE } from "@/constants/editor";
 import { PHONE_MEDIA_QUERY } from "@/constants/layout";
 import { useMediaQuery } from "@/utils/dom/useMediaQuery";
 import { useDeleteConfirmation } from "@/utils/editor/useDeleteConfirmation";
-
-import { ConfirmDeleteModal } from "../ConfirmDeleteModal/ConfirmDeleteModal";
+import { AxisTrack } from "../AxisTrack/AxisTrack";
 import { AxisDeleteDescription } from "./AxisDeleteDescription/AxisDeleteDescription";
 import type { AxisRowProps } from "./AxisRow.types";
 import { AxisRowHead } from "./AxisRowHead/AxisRowHead";
-import { AxisTrack } from "./AxisTrack/AxisTrack";
 import { KeepOrientationModal } from "./KeepOrientationModal/KeepOrientationModal";
 import { useAxisKindChange } from "./utils/useAxisKindChange";
 
@@ -73,7 +71,7 @@ export const AxisRow = ({
         onConfirm={kindChange.confirm}
         onCancel={kindChange.cancel}
       />
-      <ConfirmDeleteModal
+      <SlideConfirmModal
         isOpen={deletion.pending !== null}
         title={
           axis.name ? t`Usunąć oś „${axis.name}”?` : t`Usunąć oś bez nazwy?`

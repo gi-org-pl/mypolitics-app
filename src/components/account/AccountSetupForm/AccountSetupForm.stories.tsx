@@ -7,8 +7,8 @@ import { AccountSetupForm } from "./AccountSetupForm";
 // The step after a first sign-in with Google. It fills its parent; check it
 // by resizing the viewport.
 // The stories follow the frames "First run" of the Figma page "Logowanie i
-// rejestracja - v2"; the states with messages, saving and a failed save are
-// not drawn there.
+// rejestracja - v2" without the name field: the API takes the name from
+// Google. The states with messages and waiting are not drawn there.
 const meta = {
   title: "Account/AccountSetupForm",
   component: AccountSetupForm,
@@ -17,7 +17,6 @@ const meta = {
   },
   args: {
     provider: "google",
-    suggestedName: "Ala Nowak",
     termsHref: "/terms",
     privacyHref: "/privacy",
     onSubmit: fn(),
@@ -41,7 +40,6 @@ export const Filled: Story = {
 };
 
 export const Missing: Story = {
-  args: { suggestedName: undefined },
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);
 
@@ -51,20 +49,8 @@ export const Missing: Story = {
   },
 };
 
-export const Saving: Story = {
-  args: { isSaving: true },
-};
-
-export const SaveFailed: Story = {
-  args: { hasSaveFailed: true },
-};
-
-export const Facebook: Story = {
-  args: { provider: "facebook" },
-};
-
-export const X: Story = {
-  args: { provider: "x" },
+export const Waiting: Story = {
+  args: { isWaiting: true },
 };
 
 export const WithCloseButton: Story = {

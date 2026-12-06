@@ -1,208 +1,112 @@
+import { useLingui } from "@lingui/react/macro";
 import { useEffect, useRef, useState } from "react";
 
-import type {
-  AccountSetup,
-  AuthAccount,
-  CompleteSignUpOutcome,
-  IdentityProvider,
-  SignInOutcome,
-} from "@/types/auth";
+import { ACCOUNT_TERMS_VERSION } from "@/constants/auth";
+import type { AccountSetup, IdentityProvider } from "@/types/auth";
+import {
+  forgetSignInReturn,
+  rememberSignInReturn,
+} from "@/utils/auth/signInReturn";
+import { toAccountLanguage } from "@/utils/auth/toAccountLanguage";
 import { useAuthSession } from "@/utils/auth/useAuthSession";
+import { goToUrl } from "@/utils/url/goToUrl";
 
 import type { SignInFlowActions, SignInFlowState } from "../SignInFlow.types";
-import { getPendingId } from "./getPendingId";
-import { toFlowState } from "./toFlowState";
+
+// How long the card or the step waits for the browser to leave for the
+// provider. A leave that never happens - stopped by the person, or refused
+// by the browser - gives them back after it, so a press works again and the
+// dialog can be closed.
+export const LEAVE_TIMEOUT_MS = 10_000;
 
 interface SignInFlowOptions {
-  returnTo?: string;
-  resume?: boolean;
-  onSignedIn: (account: AuthAccount) => void;
-  onCancel?: () => void;
+  returnTo: string;
+  // The API sent the person back asking for the declarations of a new
+  // account: the flow opens on the step.
+  isSetupAsked?: boolean;
   onBusyChange?: (isBusy: boolean) => void;
 }
 
-const FAILED: SignInOutcome = { kind: "failed" };
-const SAVE_FAILED: CompleteSignUpOutcome = { kind: "failed" };
+const CHOOSE: SignInFlowState = { step: "choose" };
+const SETUP: SignInFlowState = { step: "setup", isWaiting: false };
 
-// The sign-in as a sequence of states over the app's AuthClient. It talks to
-// the client, keeps the card's state and tells its host when the person is
-// signed in.
-//
-// The flow can be unmounted at any moment - the dialog closes. Then a
-// running provider sign-in is aborted, which makes the client close the
-// window and undo whatever the sign-in started, and a pending sign-up or
-// link on screen - or reported after the unmount - is dropped. An answer
-// that still arrives tells the host nothing.
-//
-// An answer can be lost after the API acted on it. So a sign-in that failed
-// is checked against the session, and a save that failed is repeated once
-// (the API answers a repeated completion with the account it made) before
-// the person is told it did not work.
+// The sign-in with a provider: the page leaves for the API's address, which
+// leads to the provider and back to the site; the tab remembers where to go
+// on from there. A first sign-in comes back asking for the declarations of a
+// new account: the step collects them and the sign-in starts again with
+// them. The card or the step waits until the browser has gone, and a second
+// press does nothing.
 export const useSignInFlow = ({
   returnTo,
-  resume = false,
-  onSignedIn,
-  onCancel,
+  isSetupAsked = false,
   onBusyChange,
 }: SignInFlowOptions): { state: SignInFlowState } & SignInFlowActions => {
-  const { client, setSignedIn } = useAuthSession();
+  const { client } = useAuthSession();
+  const { i18n } = useLingui();
   const [state, setState] = useState<SignInFlowState>(
-    resume ? { step: "resuming" } : { step: "choose" },
+    isSetupAsked ? SETUP : CHOOSE,
   );
-  const stateRef = useRef(state);
-  const isMounted = useRef(true);
-  const running = useRef<AbortController | null>(null);
-  // Set once the person is signed in: what was pending then is done, so
-  // letting go of the flow drops nothing.
-  const isSettled = useRef(false);
-  // The one question how a sign-in that left the page ended. Kept across a
-  // remount of the same flow (React's StrictMode mounts twice), so the client
-  // is asked once and a resumed sign-in is not used up by a first mount.
-  const resumed = useRef<Promise<SignInOutcome | null> | null>(null);
+  const leaveTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
-  stateRef.current = state;
+  useEffect(() => () => clearTimeout(leaveTimer.current), []);
 
-  const show = (next: SignInFlowState) => {
-    if (isMounted.current) setState(next);
-  };
-
-  // Dropping a pending operation is a request the person never waits for:
-  // when it fails, the cookie expires in their own browser.
-  const dropPending = (pendingId: string | undefined) => {
-    if (pendingId) void client.cancelPending(pendingId).catch(() => undefined);
-  };
-
-  const finish = (outcome: SignInOutcome) => {
-    if (!isMounted.current) {
-      dropPending(getPendingId(outcome));
-      return;
-    }
-
-    if (outcome.kind === "signed-in") {
-      isSettled.current = true;
-      setSignedIn(outcome.account);
-      onSignedIn(outcome.account);
-    } else {
-      show(toFlowState(outcome));
-    }
-  };
-
-  // A failure that may hide a sign-in that happened: the session decides.
-  const reconcile = async (outcome: SignInOutcome): Promise<SignInOutcome> => {
-    if (outcome.kind !== "failed") return outcome;
-
-    const account = await client.getSession().catch(() => null);
-
-    return account ? { kind: "signed-in", account } : outcome;
-  };
-
-  const signIn = async (provider: IdentityProvider, link?: string) => {
-    const controller = new AbortController();
-    running.current = controller;
-
-    const outcome = await client
-      .signIn(provider, { returnTo, link, signal: controller.signal })
-      .catch(() => FAILED)
-      .then(reconcile);
-
-    if (running.current === controller) running.current = null;
-    if (!controller.signal.aborted) finish(outcome);
-  };
-
-  // A provider window can take minutes; its answer is what the card shows
-  // next. Only one sign-in runs at a time.
-  const chooseProvider = (provider: IdentityProvider) => {
-    if (running.current || stateRef.current.step !== "choose") return;
-
-    show({ step: "choose", waitingFor: provider });
-    void signIn(provider);
-  };
-
-  const signInOwner = () => {
-    const current = stateRef.current;
-    if (running.current || current.step !== "account-exists") return;
-
-    show({ ...current, isWaiting: true });
-    void signIn(current.ownerProvider, current.pendingId);
-  };
-
-  const chooseAnother = () => {
-    if (running.current) return;
-
-    dropPending(getPendingId(stateRef.current));
-    show({ step: "choose" });
-  };
-
-  // The host is told the flow is busy for the whole save, the repeat
-  // included, so it cannot close in between.
-  const completeSetup = async (setup: AccountSetup) => {
-    const current = stateRef.current;
-    if (current.step !== "setup" || current.isSaving) return;
-
-    show({ ...current, isSaving: true, hasSaveFailed: false });
-    onBusyChange?.(true);
-
-    const complete = () =>
-      client.completeSignUp(current.signUp.id, setup).catch(() => SAVE_FAILED);
-    const first = await complete();
-    const outcome = first.kind === "failed" ? await complete() : first;
-
-    if (!isMounted.current) return;
-
-    onBusyChange?.(false);
-
-    if (outcome.kind === "signed-in") finish(outcome);
-    else if (outcome.kind === "expired") finish(FAILED);
-    else show({ ...current, isSaving: false, hasSaveFailed: true });
-  };
-
-  // The person walks away from the step: the pending sign-up is dropped and
-  // the card starts over.
-  const cancelSetup = () => {
-    dropPending(getPendingId(stateRef.current));
-    show({ step: "choose" });
-    onCancel?.();
-  };
-
+  // A browser that kept the page in its cache shows it again as it was left
+  // when the person comes back from the provider with the back button: the
+  // card or the step is ready for a new press, not waiting.
   useEffect(() => {
-    isMounted.current = true;
-    let isCurrent = true;
+    const onPageShow = (event: PageTransitionEvent) => {
+      if (!event.persisted) return;
 
-    // While the flow asks how a sign-in that left the page ended, it shows
-    // nothing, so no other sign-in can start. A resumed failure is checked
-    // against the session like any other. Only the mount that is current
-    // acts on the answer; after a real unmount the answer still goes to
-    // finish, which drops what it reports.
-    if (resume) {
-      resumed.current ??= client
-        .resumeSignIn()
-        .catch(() => null)
-        .then((outcome) => (outcome ? reconcile(outcome) : null));
-
-      void resumed.current.then((outcome) => {
-        if (!isCurrent && isMounted.current) return;
-
-        if (outcome) finish(outcome);
-        else show({ step: "choose" });
-      });
-    }
-
-    return () => {
-      isCurrent = false;
-      isMounted.current = false;
-      running.current?.abort();
-      if (!isSettled.current) dropPending(getPendingId(stateRef.current));
+      clearTimeout(leaveTimer.current);
+      // The person came back without signing in: the page to go on to is
+      // forgotten, so a later sign-in does not take them there.
+      forgetSignInReturn();
+      setState((current) => (current.step === "setup" ? SETUP : CHOOSE));
+      onBusyChange?.(false);
     };
-    // Once, when the flow is shown: it asks to resume once and lets go once
-    // (twice under StrictMode, which the refs above allow for).
-  }, []);
 
-  return {
-    state,
-    chooseProvider,
-    signInOwner,
-    chooseAnother,
-    completeSetup: (setup) => void completeSetup(setup),
-    cancelSetup,
+    window.addEventListener("pageshow", onPageShow);
+
+    return () => window.removeEventListener("pageshow", onPageShow);
+  }, [onBusyChange]);
+
+  const leaveFor = (url: string) => {
+    onBusyChange?.(true);
+    rememberSignInReturn(returnTo);
+    goToUrl(url);
+    leaveTimer.current = setTimeout(() => {
+      setState((current) => (current.step === "setup" ? SETUP : CHOOSE));
+      onBusyChange?.(false);
+    }, LEAVE_TIMEOUT_MS);
   };
+
+  const language = toAccountLanguage(i18n.locale);
+
+  const chooseProvider = (provider: IdentityProvider) => {
+    if (state.step !== "choose" || state.waitingFor) return;
+
+    setState({ step: "choose", waitingFor: provider });
+    leaveFor(client.getGoogleSignInUrl({ language }));
+  };
+
+  // The declarations are part of the setup's type; the address carries them
+  // as the API asks: the current terms version and the age.
+  const completeSetup = (_setup: AccountSetup) => {
+    if (state.step !== "setup" || state.isWaiting) return;
+
+    setState({ step: "setup", isWaiting: true });
+    leaveFor(
+      client.getGoogleSignInUrl({
+        language,
+        termsVersion: ACCOUNT_TERMS_VERSION,
+        isAtLeast16: true,
+      }),
+    );
+  };
+
+  const cancelSetup = () => {
+    if (state.step === "setup" && !state.isWaiting) setState(CHOOSE);
+  };
+
+  return { state, chooseProvider, completeSetup, cancelSetup };
 };

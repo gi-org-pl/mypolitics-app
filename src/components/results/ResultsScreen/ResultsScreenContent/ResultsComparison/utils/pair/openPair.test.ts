@@ -10,7 +10,10 @@ import {
   moduleTaker,
   SECOND_FRIEND_ID,
 } from "../../ResultsComparison.fixtures";
-import type { ComparingState } from "../../ResultsComparison.types";
+import {
+  type ComparingState,
+  ComparisonView,
+} from "../../ResultsComparison.types";
 import { openPair } from "./openPair";
 
 const open = (state: ComparingState, first: number, second: number) =>
@@ -58,6 +61,26 @@ describe("openPair()", () => {
         SECOND_FRIEND_ID,
       );
       expect(state.pair?.comparison.taker).toBeUndefined();
+    });
+  });
+
+  describe("given a group on its overview", () => {
+    it("opens the pair on the overview too", () => {
+      const state = open(
+        { ...groupComparison, view: ComparisonView.Overview },
+        1,
+        2,
+      );
+
+      expect(state.pair?.comparison.view).toBe(ComparisonView.Overview);
+    });
+  });
+
+  describe("given a group on its results", () => {
+    it("opens the pair on its results", () => {
+      expect(open(groupComparison, 0, 1).pair?.comparison.view).toBe(
+        ComparisonView.Results,
+      );
     });
   });
 

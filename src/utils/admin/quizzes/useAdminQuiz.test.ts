@@ -1,0 +1,102 @@
+import { act, renderHook, waitFor } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+
+import type { AdminQuizState } from "@/types/admin";
+import { createSurvey } from "@/utils/vitest/survey/createSurvey";
+
+import { useAdminQuiz } from "./useAdminQuiz";
+
+type Loaded = Exclude<AdminQuizState, { kind: "loading" }>;
+
+const READY: Loaded = {
+  kind: "ready",
+  status: "IN_REVIEW",
+  details: { survey: createSurvey(), isPublic: true },
+};
+
+describe("useAdminQuiz()", () => {
+  describe("while the quiz is read", () => {
+    it("is loading", () => {
+      const { result } = renderHook(() =>
+        useAdminQuiz("s1", "pl", () => new Promise(() => {})),
+      );
+
+      expect(result.current.state).toEqual({ kind: "loading" });
+    });
+  });
+
+  describe("given the quiz", () => {
+    it("asks for it in the language and is ready", async () => {
+      const load = vi.fn(() => Promise.resolve(READY));
+      const { result } = renderHook(() => useAdminQuiz("s1", "en", load));
+
+      await waitFor(() => expect(result.current.state).toEqual(READY));
+      expect(load).toHaveBeenCalledWith("s1", "en", expect.any(AbortSignal));
+    });
+  });
+
+  describe("when a move changed the status", () => {
+    it("takes the status and the note in place", async () => {
+      const load = vi.fn(() => Promise.resolve(READY));
+      const { result } = renderHook(() => useAdminQuiz("s1", "pl", load));
+
+      await waitFor(() => expect(result.current.state.kind).toBe("ready"));
+      act(() =>
+        result.current.applyChange({ status: "DRAFT", reviewNote: "Popraw." }),
+      );
+
+      expect(result.current.state).toMatchObject({
+        kind: "ready",
+        status: "DRAFT",
+        reviewNote: "Popraw.",
+      });
+      expect(load).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  describe("when a change comes before the quiz", () => {
+    it("changes nothing", () => {
+      const { result } = renderHook(() =>
+        useAdminQuiz("s1", "pl", () => new Promise(() => {})),
+      );
+
+      act(() => result.current.applyChange({ status: "APPROVED" }));
+
+      expect(result.current.state).toEqual({ kind: "loading" });
+    });
+  });
+
+  describe("when reloaded", () => {
+    it("reads the quiz again", async () => {
+      const load = vi
+        .fn<() => Promise<Loaded>>()
+        .mockResolvedValueOnce({ kind: "failed" })
+        .mockResolvedValueOnce(READY);
+      const { result } = renderHook(() => useAdminQuiz("s1", "pl", load));
+
+      await waitFor(() =>
+        expect(result.current.state).toEqual({ kind: "failed" }),
+      );
+      act(() => result.current.reload());
+
+      await waitFor(() => expect(result.current.state).toEqual(READY));
+    });
+  });
+
+  describe("when the view goes away", () => {
+    it("cancels the reading", () => {
+      let signal: AbortSignal | undefined;
+      const { unmount } = renderHook(() =>
+        useAdminQuiz("s1", "pl", (_, __, received) => {
+          signal = received;
+
+          return new Promise(() => {});
+        }),
+      );
+
+      unmount();
+
+      expect(signal?.aborted).toBe(true);
+    });
+  });
+});

@@ -48,7 +48,7 @@ export const QuizIdentityGallery = ({
             ref={headingRef}
             className="font-(family-name:--font-family-poppins) text-[28px] leading-9 font-bold text-gi-primary md:text-[40px] md:leading-12"
           >
-            <Trans>Kim możesz być</Trans>
+            <Trans>Tożsamości</Trans>
           </h2>
           <QuizIdentityGalleryButtons
             canGoBack={canGoBack}

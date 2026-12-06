@@ -2,7 +2,7 @@ import { act, fireEvent, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { describe, expect, it, vi } from "vitest";
 
-import type { AuthAccount } from "@/types/auth";
+import type { Account } from "@/types/auth";
 import { createAuthAccount } from "@/utils/vitest/auth/createAuthAccount";
 import { createSessionValue } from "@/utils/vitest/auth/createSessionValue";
 import { renderWithSession } from "@/utils/vitest/auth/renderWithSession";
@@ -10,7 +10,7 @@ import { renderWithSession } from "@/utils/vitest/auth/renderWithSession";
 import { HeaderAccountMenu } from "./HeaderAccountMenu";
 
 const renderMenu = (
-  account: AuthAccount = createAuthAccount(),
+  account: Account = createAuthAccount(),
   signOut = vi.fn().mockResolvedValue(true),
 ) => {
   renderWithSession(
@@ -50,16 +50,16 @@ describe("HeaderAccountMenu", () => {
       expect(within(menu).getByRole("img", { name: "Google" })).toBeVisible();
     });
 
-    it("shows only the provider's mark when there is no address", () => {
+    it("shows no provider mark for a session that started with a password", () => {
       const { pill } = renderMenu(
-        createAuthAccount({ email: undefined, provider: "x" }),
+        createAuthAccount({ signedInWith: "password" }),
       );
 
       fireEvent.click(pill);
 
       const menu = screen.getByRole("group", { name: "Konto" });
-      expect(within(menu).getByRole("img", { name: "X" })).toBeVisible();
-      expect(within(menu).queryByText(/@/)).not.toBeInTheDocument();
+      expect(within(menu).queryByRole("img", { name: "Google" })).toBeNull();
+      expect(within(menu).getByText("ala.nowak@example.com")).toBeVisible();
     });
   });
 
@@ -103,6 +103,38 @@ describe("HeaderAccountMenu", () => {
         "Nie udało się wylogować. Spróbuj jeszcze raz.",
       );
       expect(screen.getByRole("group")).toBeInTheDocument();
+    });
+  });
+
+  describe("given an admin opens the menu", () => {
+    it("leads to the moderation panel, above signing out", () => {
+      const { pill } = renderMenu(
+        createAuthAccount({ roles: ["CREATOR", "ADMIN"] }),
+      );
+
+      fireEvent.click(pill);
+
+      const menu = screen.getByRole("group", { name: "Konto" });
+      const link = within(menu).getByRole("link", { name: "Moderacja" });
+
+      expect(link).toHaveAttribute("href", "/admin");
+      expect(
+        link.compareDocumentPosition(
+          within(menu).getByRole("button", { name: "Wyloguj się" }),
+        ) & Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
+    });
+  });
+
+  describe("given someone without the admin role opens the menu", () => {
+    it("has no link to the moderation panel", () => {
+      const { pill } = renderMenu();
+
+      fireEvent.click(pill);
+
+      expect(
+        screen.queryByRole("link", { name: "Moderacja" }),
+      ).not.toBeInTheDocument();
     });
   });
 });

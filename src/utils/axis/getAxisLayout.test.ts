@@ -829,12 +829,23 @@ describe("getAxisLayout()", () => {
           name: "Ania",
           imageUrl: "https://example.com/ania.png",
           color: "#004554",
+          isPerson: true,
           value: 90,
           displayValue: 90,
           position: 90,
           band: { from: 69, to: 90 },
         },
       });
+    });
+
+    it("marks a person as the other side, and no orientation", () => {
+      expect(
+        getAxisLayout({ start: entryA(40), comparison: friendEntry(60) })
+          .comparison?.isPerson,
+      ).toBe(true);
+      expect(
+        getAxisLayout({ start: entryA(40), comparison: entryB(60) }).comparison,
+      ).not.toHaveProperty("isPerson");
     });
 
     it("keeps a zero value as a value", () => {

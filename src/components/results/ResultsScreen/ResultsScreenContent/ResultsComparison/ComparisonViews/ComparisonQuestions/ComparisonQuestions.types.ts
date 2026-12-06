@@ -14,7 +14,5 @@ export interface ComparisonQuestionsControls {
   search: string; // the text of the search field, as typed
   listed: ListedQuestion[]; // the questions that pass the search and the filter, furthest apart first
   counts: Record<DifferenceFilter, number>; // how many questions that pass the search each filter lists
-  openIds: string[]; // the questions whose row is open
   setSearch: (search: string) => void;
-  toggleQuestion: (questionId: string) => void; // opens a closed row, closes an open one
 }

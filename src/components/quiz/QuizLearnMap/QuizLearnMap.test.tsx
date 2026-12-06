@@ -49,7 +49,7 @@ describe("<QuizLearnMap />", () => {
   });
 
   describe("when it plays", () => {
-    it("brings the answers in one by one and ends on the name of the middle", () => {
+    it("brings the answers in one by one, ends on the name of the middle, rests there and plays again", () => {
       renderMap(true);
 
       act(() => vi.advanceTimersByTime(800));
@@ -61,9 +61,14 @@ describe("<QuizLearnMap />", () => {
       expect(getShownAnswers()).toBe(4);
       expect(getCentreLabel()).toHaveAttribute("data-shown", "true");
 
-      act(() => vi.advanceTimersByTime(800 * 4));
+      act(() => vi.advanceTimersByTime(2399));
 
       expect(getShownAnswers()).toBe(4);
+
+      act(() => vi.advanceTimersByTime(1));
+
+      expect(getShownAnswers()).toBe(0);
+      expect(getCentreLabel()).toHaveAttribute("data-shown", "false");
     });
   });
 

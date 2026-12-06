@@ -1,35 +1,38 @@
-import { Button } from "@gi-org-pl/athena";
 import { useLingui } from "@lingui/react/macro";
-
-import { AUTH_PROVIDERS, getAuthProvider } from "@/constants/auth";
-import { QUIET_BUTTON_CLASS_NAME } from "@/constants/button";
-import { TEXT_LINK_CLASS_NAME } from "@/constants/link";
-
-import { AuthCard } from "../AuthCard/AuthCard";
+import { AuthCard } from "@/components/account/AuthCard/AuthCard";
+import { AuthDivider } from "@/components/account/AuthDivider/AuthDivider";
+import { AuthLegalLinks } from "@/components/account/AuthLegalLinks/AuthLegalLinks";
+import { AuthNotice } from "@/components/account/AuthNotice/AuthNotice";
+import { AuthProviderButtons } from "@/components/account/AuthProviderButtons/AuthProviderButtons";
+import { AuthSwitchLink } from "@/components/account/AuthSwitchLink/AuthSwitchLink";
+import { PasswordSignInForm } from "@/components/account/PasswordSignInForm/PasswordSignInForm";
 import type { SignInPanelProps } from "./SignInPanel.types";
 import { SignInPanelError } from "./SignInPanelError/SignInPanelError";
-import { SignInProviderButton } from "./SignInProviderButton/SignInProviderButton";
 
-// The sign-in card: one button per provider, the terms and the privacy
-// policy, and every state the sign-in can be in - waiting for a provider, an
-// error, or an address that already belongs to an account made with another
-// provider. It only draws: what it shows comes in through `view`, and a press
-// goes out through a callback.
+// The sign-in card: Google, "lub", the e-mail address and the password, the
+// way to the registration, the terms and the privacy policy - and the states
+// of a sign-in: waiting for Google, sending the password, an error, a new
+// confirmation link sent. It only draws: what it shows comes in through
+// `view`, and a press goes out through a callback.
 export const SignInPanel = ({
   heading,
   description,
   view,
   termsHref,
   privacyHref,
+  signUpHref,
+  passwordResetHref,
   headingLevel,
   cardLayout,
   headingId,
   descriptionId,
   onClose,
   onProviderSelect,
-  onChooseAnother,
+  onPasswordSubmit,
+  onResend,
+  onLeave,
 }: SignInPanelProps) => {
-  const { t, i18n } = useLingui();
+  const { t } = useLingui();
   const cardProps = {
     headingLevel,
     headingId,
@@ -37,87 +40,44 @@ export const SignInPanel = ({
     onClose,
     layout: cardLayout,
   };
-
-  if (view.kind === "account-exists") {
-    const owner = getAuthProvider(view.ownerProvider);
-    const ownerName = i18n._(owner.inflectedName);
-    const addedName = i18n._(getAuthProvider(view.provider).inflectedName);
-    const { email } = view;
-
-    return (
-      <AuthCard
-        {...cardProps}
-        heading={t`To konto już istnieje`}
-        description={t`Adres ${email} należy do konta założonego przez ${ownerName}. Zaloguj się przez ${ownerName}, a ${addedName} dodamy jako drugi sposób logowania.`}
-      >
-        <SignInProviderButton
-          mark={owner.mark}
-          label={
-            view.isWaiting
-              ? t`Czekamy na ${ownerName}…`
-              : t`Zaloguj się przez ${ownerName}`
-          }
-          isWaiting={view.isWaiting}
-          onSelect={() => onProviderSelect(owner.id)}
-        />
-        <Button
-          type="ghost"
-          variant="primary"
-          className={`${QUIET_BUTTON_CLASS_NAME} self-center`}
-          disabled={view.isWaiting}
-          onClick={onChooseAnother}
-        >
-          {t`Wybierz inny sposób`}
-        </Button>
-      </AuthCard>
-    );
-  }
-
-  const { waitingFor, error } = view;
+  const { waitingFor, isSigningIn = false, error, sentTo } = view;
 
   return (
     <AuthCard {...cardProps} heading={heading} description={description}>
-      {error && <SignInPanelError error={error} />}
-      <div className="flex flex-col gap-3">
-        {AUTH_PROVIDERS.map((provider) => {
-          const isWaiting = waitingFor === provider.id;
-          const inflectedName = i18n._(provider.inflectedName);
-
-          return (
-            <SignInProviderButton
-              key={provider.id}
-              mark={provider.mark}
-              label={
-                isWaiting
-                  ? t`Czekamy na ${inflectedName}…`
-                  : i18n._(provider.continueLabel)
-              }
-              isWaiting={isWaiting}
-              isDisabled={waitingFor !== undefined && !isWaiting}
-              onSelect={() => onProviderSelect(provider.id)}
-            />
-          );
-        })}
-      </div>
-      <div className="flex flex-wrap items-center justify-center gap-3 text-sm leading-4">
-        <a
-          href={termsHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={TEXT_LINK_CLASS_NAME}
-        >
-          {t`Regulamin`}
-        </a>
-        <span aria-hidden className="h-3 w-px bg-gi-primary/25" />
-        <a
-          href={privacyHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={TEXT_LINK_CLASS_NAME}
-        >
-          {t`Polityka prywatności`}
-        </a>
-      </div>
+      {error && (
+        <SignInPanelError
+          error={error}
+          isResending={view.isResending}
+          onResend={onResend}
+        />
+      )}
+      {sentTo && (
+        <AuthNotice
+          tone="done"
+          title={t`Wysłaliśmy nowy link`}
+          text={t`Sprawdź skrzynkę ${sentTo}, również w spamie. Link będzie aktywny 24 godziny.`}
+        />
+      )}
+      <AuthProviderButtons
+        waitingFor={waitingFor}
+        isDisabled={isSigningIn}
+        onSelect={onProviderSelect}
+      />
+      <AuthDivider />
+      <PasswordSignInForm
+        isSubmitting={isSigningIn}
+        isDisabled={waitingFor !== undefined}
+        passwordResetHref={passwordResetHref}
+        onSubmit={onPasswordSubmit}
+        onLeave={onLeave}
+      />
+      <AuthSwitchLink
+        question={t`Nie masz konta?`}
+        label={t`Załóż konto`}
+        to={signUpHref}
+        onFollow={onLeave}
+      />
+      <AuthLegalLinks termsHref={termsHref} privacyHref={privacyHref} />
     </AuthCard>
   );
 };

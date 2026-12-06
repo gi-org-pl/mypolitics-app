@@ -220,4 +220,34 @@ describe("<OrientationMarker />", () => {
       expect(marker).toContainElement(getImage());
     });
   });
+
+  describe("given a side whose region the map draws", () => {
+    it("leaves out the halo and draws the image alone on its point", () => {
+      render(
+        <OrientationMarker
+          orientation={friend}
+          position={at(0, 0)}
+          hasHalo={false}
+        />,
+      );
+
+      expect(screen.queryByTestId("nolan-chart-comparison")).toBeNull();
+      expect(
+        screen.getByTestId("nolan-chart-comparison-marker"),
+      ).toContainElement(getImage());
+    });
+
+    it("draws nothing on the halo layer", () => {
+      const { container } = render(
+        <OrientationMarker
+          orientation={friend}
+          position={at(0, 0)}
+          layer="halo"
+          hasHalo={false}
+        />,
+      );
+
+      expect(container).toBeEmptyDOMElement();
+    });
+  });
 });

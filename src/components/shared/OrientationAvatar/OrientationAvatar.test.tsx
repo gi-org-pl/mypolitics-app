@@ -5,7 +5,7 @@ import { OrientationChip } from "@/components/shared/OrientationChip/Orientation
 import { SurveyCheckpointOptions } from "@/components/survey/SurveyCheckpointOptions/SurveyCheckpointOptions";
 import { GLYPH_ADDRESS, PORTRAIT_ADDRESS } from "@/constants/image.fixtures";
 import { AVATAR_IDENTITIES } from "@/utils/avatar/config/avatarIdentities.fixtures";
-import { createSampleQuiz } from "@/utils/quiz-draft/sampleQuiz.fixtures";
+import { createSampleQuiz } from "@/utils/quiz-draft/sampleQuiz";
 import { toAppSurvey } from "@/utils/quiz-draft/to-app/toAppSurvey";
 import { OrientationAvatar } from "./OrientationAvatar";
 import type { OrientationAvatarProps } from "./OrientationAvatar.types";
@@ -68,6 +68,46 @@ describe("<OrientationAvatar />", () => {
       renderAvatar({ ...AVATAR, size: "hero" });
 
       expect(getAvatar()).toHaveClass("size-32", "md:size-40");
+    });
+  });
+
+  describe("given the card size", () => {
+    it("is 36 px, and 44 px from the tablet up", () => {
+      renderAvatar({ ...AVATAR, size: "card" });
+
+      expect(getAvatar()).toHaveClass("size-9", "md:size-11");
+    });
+  });
+
+  describe("given the thumbnail size", () => {
+    it("is 44 px", () => {
+      renderAvatar({ ...AVATAR, size: "thumbnail" });
+
+      expect(getAvatar()).toHaveClass("size-11");
+    });
+  });
+
+  describe("given the band size", () => {
+    it("is 40 px, and 52 px from the tablet up", () => {
+      renderAvatar({ ...AVATAR, size: "band" });
+
+      expect(getAvatar()).toHaveClass("size-10", "md:size-13");
+    });
+  });
+
+  describe("given the sample size", () => {
+    it("is 72 px, and 88 px from the tablet up", () => {
+      renderAvatar({ ...AVATAR, size: "sample" });
+
+      expect(getAvatar()).toHaveClass("size-18", "md:size-22");
+    });
+  });
+
+  describe("given the fill size", () => {
+    it("is as large as its box", () => {
+      renderAvatar({ ...AVATAR, size: "fill" });
+
+      expect(getAvatar()).toHaveClass("size-full");
     });
   });
 

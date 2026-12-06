@@ -87,4 +87,52 @@ describe("<HorizontalBarChartCategoryHeading />", () => {
       ).toBeInTheDocument();
     });
   });
+
+  describe("given a group", () => {
+    it("draws everyone of the group with a value for the leader as a marker on its bar", () => {
+      renderWithI18n(
+        <HorizontalBarChartCategoryHeading
+          name="Gospodarka"
+          leader={LEADER}
+          comparison={COMPARISON}
+          comparisons={[
+            COMPARISON,
+            {
+              orientation: createOrientation("bartek", "Bartek", {
+                type: "person",
+              }),
+              values: { beta: 80 },
+            },
+            {
+              orientation: createOrientation("bartek", "Bartek", {
+                type: "person",
+              }),
+              values: {},
+            },
+          ]}
+        />,
+      );
+
+      expect(screen.getAllByTestId("universal-axis-group-marker")).toHaveLength(
+        2,
+      );
+      expect(
+        screen.queryByTestId("universal-axis-comparison-image"),
+      ).not.toBeInTheDocument();
+    });
+
+    it("draws no marker on a category without a result", () => {
+      renderWithI18n(
+        <HorizontalBarChartCategoryHeading
+          name="Gospodarka"
+          leader={null}
+          comparisons={[COMPARISON]}
+        />,
+      );
+
+      expect(
+        screen.queryByTestId("universal-axis-group-marker"),
+      ).not.toBeInTheDocument();
+    });
+  });
 });

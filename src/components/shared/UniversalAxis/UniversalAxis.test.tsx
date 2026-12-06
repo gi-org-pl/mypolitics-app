@@ -337,7 +337,10 @@ describe("<UniversalAxis />", () => {
   describe("given a comparison", () => {
     it("renders the hatched band and the other side image", () => {
       renderWithI18n(
-        <UniversalAxis start={entryA(25)} comparison={friendEntry(77)} />,
+        <UniversalAxis
+          start={entryA(25)}
+          comparison={{ orientation: orientationB, value: 77 }}
+        />,
       );
 
       const band = screen.getByTestId("universal-axis-band");
@@ -347,11 +350,26 @@ describe("<UniversalAxis />", () => {
         screen
           .getByTestId("universal-axis-comparison-image")
           .querySelector("img"),
-      ).toHaveAttribute("src", "https://example.com/ania.png");
+      ).toHaveAttribute("src", "https://example.com/b.png");
       expect(
         screen
           .getByTestId("universal-axis-comparison-image")
           .parentElement?.style.getPropertyValue("--axis-position"),
+      ).toBe("77%");
+    });
+
+    it("draws a friend as the person glyph on their tint, not their image", () => {
+      renderWithI18n(
+        <UniversalAxis start={entryA(25)} comparison={friendEntry(77)} />,
+      );
+
+      const image = screen.getByTestId("universal-axis-comparison-image");
+
+      expect(image.querySelector("img")).toBeNull();
+      expect(image).toHaveClass("bg-(--axis-color)", "text-gi-primary");
+      expect(image).toHaveStyle({ "--axis-color": "#004554" });
+      expect(
+        image.parentElement?.style.getPropertyValue("--axis-position"),
       ).toBe("77%");
     });
 
@@ -559,7 +577,7 @@ describe("<UniversalAxis />", () => {
       renderWithI18n(
         <UniversalAxis
           start={entryA(25)}
-          comparison={{ orientation: friend, value: 60 }}
+          comparison={{ orientation: orientationB, value: 60 }}
         />,
       );
 
@@ -1800,7 +1818,7 @@ describe("<UniversalAxis /> - the details of an orientation", () => {
         <UniversalAxis
           start={{ orientation: { ...orientationA, avatar }, value: 60 }}
           end={{ orientation: { ...orientationB, avatar }, value: 40 }}
-          comparison={{ orientation: { ...friend, avatar }, value: 30 }}
+          comparison={{ orientation: { ...orientationB, avatar }, value: 30 }}
         />,
       );
 
@@ -1815,6 +1833,21 @@ describe("<UniversalAxis /> - the details of an orientation", () => {
           place.querySelector("[data-testid=avatar-renderer]"),
         ).toHaveClass("size-full");
       }
+    });
+
+    it("still draws a friend compared as their tint, not an avatar", () => {
+      renderWithI18n(
+        <UniversalAxis
+          start={{ orientation: { ...orientationA, avatar }, value: 60 }}
+          comparison={{ orientation: { ...friend, avatar }, value: 30 }}
+        />,
+      );
+
+      expect(
+        screen
+          .getByTestId("universal-axis-comparison-image")
+          .querySelector("[data-testid=avatar-renderer]"),
+      ).toBeNull();
     });
   });
 });

@@ -69,6 +69,19 @@ describe("<OrientationPool />", () => {
     });
   });
 
+  describe("when a pill is pressed", () => {
+    it("opens its orientation", () => {
+      const onOpen = vi.fn();
+
+      renderWithI18n(
+        <OrientationPool groups={GROUPS} onCreate={vi.fn()} onOpen={onOpen} />,
+      );
+      fireEvent.click(screen.getByLabelText("Przeciągnij: Wolny rynek"));
+
+      expect(onOpen).toHaveBeenCalledWith("e");
+    });
+  });
+
   describe("when a search is typed", () => {
     it("filters the pills by name in every group, and says so when nothing matches", () => {
       renderWithI18n(
@@ -110,12 +123,15 @@ describe("<OrientationPool />", () => {
   });
 
   describe("given no orientations", () => {
-    it("offers the first one instead of a search", () => {
+    it("says what orientations are and offers the first one instead of a search", () => {
       const onCreate = vi.fn();
 
       renderWithI18n(<OrientationPool groups={[]} onCreate={onCreate} />);
-      fireEvent.click(screen.getByRole("button", { name: "Nowa orientacja" }));
+      fireEvent.click(screen.getByRole("button", { name: "Dodaj orientację" }));
 
+      expect(screen.getByText("Brak orientacji")).toBeVisible();
+      expect(screen.queryByRole("button", { name: "Nowa" })).toBeNull();
+      expect(screen.queryByText("0")).toBeNull();
       expect(screen.queryByRole("searchbox")).toBeNull();
       expect(onCreate).toHaveBeenCalledTimes(1);
     });

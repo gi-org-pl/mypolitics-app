@@ -1,17 +1,20 @@
 import { Button } from "@gi-org-pl/athena";
 import { useLingui } from "@lingui/react/macro";
+import { Link } from "react-router";
 import { AccountAvatar } from "@/components/account/AccountAvatar/AccountAvatar";
-import { FORCED_COLORS_BORDER_CLASS_NAME } from "@/constants/forced-colors";
 import {
   HEADER_PILL_CLASS_NAME,
   HEADER_PILL_IDLE_CLASS_NAME,
 } from "@/constants/header";
+import { PATHS } from "@/constants/paths";
 import { useSignOutAction } from "@/utils/auth/useSignOutAction";
+import { ACCOUNT_ACTION_CLASS_NAME } from "./HeaderAccountPhone.constants";
 import type { HeaderAccountPhoneProps } from "./HeaderAccountPhone.types";
 
 // The account at the end of the phone menu: who is signed in, as a row drawn
-// like the pills above it, and signing out as a white pill with a hairline
-// outline. Signing out closes the menu. The name is the only place the phone
+// like the pills above it, then the moderation panel for an admin and
+// signing out, each a white pill with a hairline outline. Both close the
+// menu. The name is the only place the phone
 // shows who is signed in, so a long one wraps and the row grows.
 export const HeaderAccountPhone = ({
   account,
@@ -26,20 +29,32 @@ export const HeaderAccountPhone = ({
         className={`flex min-h-10 items-center justify-center gap-2 rounded-3xl py-1 pl-1 ${HEADER_PILL_CLASS_NAME} ${HEADER_PILL_IDLE_CLASS_NAME} hover:bg-gi-light-primary/10`}
       >
         <AccountAvatar
-          displayName={account.displayName}
-          avatarUrl={account.avatarUrl}
+          displayName={account.name}
           size="small"
           className="bg-white"
         />
         <span className="min-w-0 text-center leading-[1.2] wrap-break-word">
-          {account.displayName}
+          {account.name}
         </span>
       </div>
+      {account.roles.includes("ADMIN") && (
+        <Button
+          asChild
+          type="outlined"
+          variant="primary"
+          size="regular"
+          className={ACCOUNT_ACTION_CLASS_NAME}
+        >
+          <Link to={PATHS.admin} onClick={onNavigate}>
+            {t`Moderacja`}
+          </Link>
+        </Button>
+      )}
       <Button
         type="outlined"
         variant="primary"
         size="regular"
-        className={`${HEADER_PILL_CLASS_NAME} border-gi-light-primary/10 bg-white text-gi-light-primary hover:bg-gi-light-primary/10 ${FORCED_COLORS_BORDER_CLASS_NAME}`}
+        className={ACCOUNT_ACTION_CLASS_NAME}
         onClick={() => void action.signOut()}
       >
         {t`Wyloguj się`}

@@ -129,8 +129,7 @@ test.describe("Feature: Legal documents", () => {
     const accept = page.getByRole("checkbox", { name: /Akceptuję/ });
 
     await test.step("Given a visitor is at the last step of signing up", async () => {
-      await openPage(page, "/login");
-      await page.getByRole("button", { name: "Kontynuuj z X" }).click();
+      await openPage(page, "/sign-in#error=terms_required");
       await expect(
         page.getByRole("heading", { level: 1, name: "Prawie gotowe" }),
       ).toBeVisible();

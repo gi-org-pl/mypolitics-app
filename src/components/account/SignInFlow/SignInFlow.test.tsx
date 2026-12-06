@@ -1,204 +1,214 @@
-import { i18n } from "@lingui/core";
-import { I18nProvider } from "@lingui/react";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, screen, waitFor } from "@testing-library/react";
+import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { AuthSessionProvider } from "@/components/shared/AuthSessionProvider/AuthSessionProvider";
-import { PATHS } from "@/constants/paths";
-import {
-  createMockAuthClient,
-  type MockAuthClientOptions,
-} from "@/services/auth/client/createMockAuthClient";
-import type { TextStorage } from "@/types/storage";
+import type { AccountClient, SignInError } from "@/types/auth";
+import { goToUrl } from "@/utils/url/goToUrl";
+import { createAuthAccount } from "@/utils/vitest/auth/createAuthAccount";
+import { createFakeAuthClient } from "@/utils/vitest/auth/createFakeAuthClient";
+import { createSessionValue } from "@/utils/vitest/auth/createSessionValue";
+import { renderWithSession } from "@/utils/vitest/auth/renderWithSession";
 import { mockResizeObserver } from "@/utils/vitest/mockResizeObserver";
 
 import { SignInFlow } from "./SignInFlow";
-import type { SignInFlowProps } from "./SignInFlow.types";
 
-// The flow composed with the panel and the step, on the stand-in client:
-// which view shows after which press. What the flow does with each outcome
-// is tested on useSignInFlow.
-const createStorage = (): TextStorage => {
-  const items = new Map<string, string>();
+vi.mock("@/utils/url/goToUrl", () => ({ goToUrl: vi.fn() }));
 
-  return {
-    getItem: (key) => items.get(key) ?? null,
-    setItem: (key, value) => {
-      items.set(key, value);
-    },
-    removeItem: (key) => {
-      items.delete(key);
-    },
-  };
-};
+const GOOGLE_URL = "https://api.mypolitics.test/api/v1/session/google";
 
 const renderFlow = (
-  options: MockAuthClientOptions = {},
-  props: Partial<SignInFlowProps> = {},
-) => {
-  const onSignedIn = vi.fn();
-  const client = createMockAuthClient({
-    storage: createStorage(),
-    delayMs: 0,
-    ...options,
-  });
-
-  render(
-    <I18nProvider i18n={i18n}>
-      <AuthSessionProvider client={client}>
-        <SignInFlow
-          heading="Zaloguj się lub załóż konto"
-          description="Linia"
-          onSignedIn={onSignedIn}
-          {...props}
-        />
-      </AuthSessionProvider>
-    </I18nProvider>,
+  error?: SignInError,
+  isSetupAsked = false,
+  client: Partial<AccountClient> = {},
+) =>
+  renderWithSession(
+    <MemoryRouter>
+      <SignInFlow
+        heading="Zaloguj się"
+        description="Jedna linia"
+        returnTo="/"
+        error={error}
+        isSetupAsked={isSetupAsked}
+      />
+    </MemoryRouter>,
+    createSessionValue({
+      client: createFakeAuthClient({
+        getGoogleSignInUrl: vi.fn().mockReturnValue(GOOGLE_URL),
+        ...client,
+      }),
+    }),
   );
 
-  return { onSignedIn };
+const signInWithPassword = () => {
+  fireEvent.change(screen.getByLabelText("E-mail"), {
+    target: { value: "ala.nowak@example.com" },
+  });
+  fireEvent.change(screen.getByLabelText("Hasło"), {
+    target: { value: "sekret" },
+  });
+  fireEvent.click(screen.getByRole("button", { name: "Zaloguj się" }));
 };
 
 describe("SignInFlow", () => {
   beforeEach(() => {
-    mockResizeObserver();
+    vi.mocked(goToUrl).mockClear();
   });
 
-  afterEach(() => {
-    vi.unstubAllGlobals();
-  });
-
-  describe("given it opens", () => {
-    it("shows the providers under the heading it was given", () => {
+  describe("given the card", () => {
+    it("shows the heading, the line and Google as the only provider", () => {
       renderFlow();
 
       expect(
-        screen.getByRole("heading", { name: "Zaloguj się lub załóż konto" }),
+        screen.getByRole("heading", { name: "Zaloguj się" }),
       ).toBeInTheDocument();
+      expect(screen.getByText("Jedna linia")).toBeInTheDocument();
       expect(
         screen.getByRole("button", { name: "Kontynuuj z Google" }),
       ).toBeInTheDocument();
+      expect(screen.queryByRole("button", { name: /Facebook/ })).toBeNull();
+      expect(screen.queryByRole("button", { name: /z X/ })).toBeNull();
     });
   });
 
-  describe("given it resumes a sign-in that left the page", () => {
-    it("shows nothing until it knows how it ended", async () => {
-      renderFlow({}, { resume: true });
-
-      expect(screen.queryByRole("heading")).not.toBeInTheDocument();
-      expect(
-        await screen.findByRole("button", { name: "Kontynuuj z Google" }),
-      ).toBeInTheDocument();
-    });
-  });
-
-  describe("given a first sign-in", () => {
-    it("shows the step, and the done button finishes", async () => {
-      const { onSignedIn } = renderFlow();
+  describe("given Google is pressed", () => {
+    it("leaves for Google and shows it as waiting", () => {
+      renderFlow();
 
       fireEvent.click(
         screen.getByRole("button", { name: "Kontynuuj z Google" }),
       );
+
+      expect(goToUrl).toHaveBeenCalledWith(GOOGLE_URL);
       expect(
-        await screen.findByRole("heading", { name: "Prawie gotowe" }),
+        screen.getByRole("button", { name: "Czekamy na Google…" }),
       ).toBeInTheDocument();
-      fireEvent.click(screen.getByRole("checkbox", { name: /16 lat/ }));
-      fireEvent.click(screen.getByRole("checkbox", { name: /Akceptuję/ }));
-      fireEvent.click(screen.getByRole("button", { name: "Gotowe" }));
-
-      await vi.waitFor(() =>
-        expect(onSignedIn).toHaveBeenCalledWith(
-          expect.objectContaining({ displayName: "Ala Nowak" }),
-        ),
-      );
     });
+  });
 
-    it("returns to the providers on cancel", async () => {
-      const onCancel = vi.fn();
-      renderFlow({}, { onCancel });
+  describe("given an error of the last sign-in", () => {
+    it("shows it until Google is pressed again", () => {
+      renderFlow({ kind: "cancelled", provider: "google" });
+
+      expect(screen.getByRole("alert")).toHaveTextContent(
+        "Logowanie przerwane",
+      );
+
       fireEvent.click(
         screen.getByRole("button", { name: "Kontynuuj z Google" }),
       );
-      await screen.findByRole("heading", { name: "Prawie gotowe" });
+
+      expect(screen.queryByRole("alert")).toBeNull();
+    });
+  });
+
+  describe("given the API asked for the declarations of a new account", () => {
+    // Athena's Checkbox measures its hidden input with a ResizeObserver,
+    // which jsdom does not have.
+    beforeEach(() => {
+      mockResizeObserver();
+    });
+
+    afterEach(() => {
+      vi.unstubAllGlobals();
+    });
+
+    it("shows the step, and cancel brings the card back", () => {
+      renderFlow(undefined, true);
+
+      expect(
+        screen.getByRole("heading", { name: "Prawie gotowe" }),
+      ).toBeInTheDocument();
 
       fireEvent.click(screen.getByRole("button", { name: "Anuluj" }));
 
       expect(
         screen.getByRole("button", { name: "Kontynuuj z Google" }),
       ).toBeInTheDocument();
-      expect(onCancel).toHaveBeenCalledOnce();
+    });
+
+    it("starts Google again once both boxes are ticked", () => {
+      renderFlow(undefined, true);
+
+      fireEvent.click(screen.getByRole("checkbox", { name: /16 lat/ }));
+      fireEvent.click(screen.getByRole("checkbox", { name: /Akceptuję/ }));
+      fireEvent.click(screen.getByRole("button", { name: "Gotowe" }));
+
+      expect(goToUrl).toHaveBeenCalledWith(GOOGLE_URL);
     });
   });
 
-  describe("given the documents a person accepts", () => {
-    it("links the providers' view to the pages of the terms and the privacy policy", () => {
-      renderFlow();
-
-      expect(screen.getByRole("link", { name: /Regulamin/ })).toHaveAttribute(
-        "href",
-        PATHS.terms,
-      );
-      expect(
-        screen.getByRole("link", { name: /prywatności/i }),
-      ).toHaveAttribute("href", PATHS.privacy);
-    });
-
-    it("links the last step to the same pages, in a new tab", async () => {
-      renderFlow();
-
-      fireEvent.click(
-        screen.getByRole("button", { name: "Kontynuuj z Google" }),
-      );
-      await screen.findByRole("heading", { name: "Prawie gotowe" });
-
-      const terms = screen.getByRole("link", { name: "Regulamin" });
-      const privacy = screen.getByRole("link", {
-        name: "Politykę prywatności",
+  describe("given a password that works", () => {
+    it("hands the account to the session", async () => {
+      const account = createAuthAccount({ signedInWith: "password" });
+      const { value } = renderFlow(undefined, false, {
+        signInWithPassword: vi
+          .fn()
+          .mockResolvedValue({ kind: "signed-in", account }),
       });
 
-      expect(terms).toHaveAttribute("href", PATHS.terms);
-      expect(terms).toHaveAttribute("target", "_blank");
-      expect(privacy).toHaveAttribute("href", PATHS.privacy);
-      expect(privacy).toHaveAttribute("target", "_blank");
+      signInWithPassword();
+
+      await waitFor(() =>
+        expect(value.setSignedIn).toHaveBeenCalledWith(account),
+      );
     });
   });
 
-  describe("given an address that belongs to a Google account", () => {
-    it("shows the account-exists view and signs in through Google", async () => {
-      const { onSignedIn } = renderFlow({
-        outcomes: { facebook: { accountExists: "google" } },
+  describe("given a password that does not match, after a Google error", () => {
+    it("shows the password's error instead of Google's", async () => {
+      renderFlow({ kind: "cancelled", provider: "google" }, false, {
+        signInWithPassword: vi
+          .fn()
+          .mockResolvedValue({ kind: "invalid-credentials" }),
       });
 
-      fireEvent.click(
-        screen.getByRole("button", { name: "Kontynuuj z Facebookiem" }),
-      );
-      fireEvent.click(
-        await screen.findByRole("button", { name: "Zaloguj się przez Google" }),
-      );
-
-      await vi.waitFor(() => expect(onSignedIn).toHaveBeenCalledOnce());
-    });
-  });
-
-  describe("given the provider window is closed", () => {
-    it("shows the error over the providers", async () => {
-      renderFlow({ outcomes: { x: "window-closed" } });
-
-      fireEvent.click(screen.getByRole("button", { name: "Kontynuuj z X" }));
+      signInWithPassword();
 
       expect(await screen.findByRole("alert")).toHaveTextContent(
-        "Logowanie przerwane",
+        "Nieprawidłowy e-mail lub hasło",
       );
     });
   });
 
-  describe("given a close handler", () => {
-    it("passes it to the card", () => {
-      const onClose = vi.fn();
-      renderFlow({}, { onClose });
+  describe("given an account with two-step sign-in", () => {
+    it("asks for the code, and going back gives the card back", async () => {
+      renderFlow(undefined, false, {
+        signInWithPassword: vi
+          .fn()
+          .mockResolvedValue({ kind: "mfa-required", challenge: "ch-1" }),
+      });
 
-      fireEvent.click(screen.getByRole("button", { name: "Zamknij" }));
+      signInWithPassword();
 
-      expect(onClose).toHaveBeenCalledOnce();
+      expect(
+        await screen.findByRole("heading", { name: "Kod z aplikacji" }),
+      ).toBeInTheDocument();
+
+      fireEvent.click(
+        screen.getByRole("button", { name: "Wróć do logowania" }),
+      );
+
+      expect(
+        screen.getByRole("button", { name: "Kontynuuj z Google" }),
+      ).toBeInTheDocument();
+    });
+  });
+
+  describe("given the card", () => {
+    it("links the registration with the page to come back to", () => {
+      renderWithSession(
+        <MemoryRouter>
+          <SignInFlow
+            heading="Zaloguj się"
+            description="Jedna linia"
+            returnTo="/editor"
+          />
+        </MemoryRouter>,
+      );
+
+      expect(screen.getByRole("link", { name: "Załóż konto" })).toHaveAttribute(
+        "href",
+        "/sign-up?next=%2Feditor",
+      );
     });
   });
 });

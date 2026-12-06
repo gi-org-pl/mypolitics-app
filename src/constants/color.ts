@@ -1,3 +1,6 @@
+import type { MessageDescriptor } from "@lingui/core";
+import { msg } from "@lingui/core/macro";
+
 export const SAFE_COLOR_PATTERN =
   /^(#[\da-f]{3,4}|#[\da-f]{6}|#[\da-f]{8}|(rgba?|hsla?|hwb|lab|lch|oklab|oklch)\((?:[\d\s.,%/+-]|deg|g?rad|turn|none)*\))$/i;
 
@@ -60,3 +63,64 @@ export const ORIENTATION_PALETTE: readonly string[] = [
 // A palette id as an orientation's colour holds it: a whole number from 1,
 // written as a number or as text.
 export const PALETTE_ID_PATTERN = /^[1-9]\d*$/;
+
+// The names of the palette's colours, in the order of `ORIENTATION_PALETTE`:
+// the field that shows the chosen colour names it, and each swatch of the
+// choice has its name as its accessible name.
+export const ORIENTATION_PALETTE_NAMES: readonly MessageDescriptor[] = [
+  msg`Jasny czerwony`,
+  msg`Jasny ceglasty`,
+  msg`Jasny pomarańczowy`,
+  msg`Jasny musztardowy`,
+  msg`Jasny limonkowy`,
+  msg`Jasny zielony`,
+  msg`Jasny morski`,
+  msg`Jasny błękitny`,
+  msg`Jasny niebieski`,
+  msg`Jasny indygo`,
+  msg`Jasny fioletowy`,
+  msg`Jasny purpurowy`,
+  msg`Jasny malinowy`,
+  msg`Czerwony`,
+  msg`Ceglasty`,
+  msg`Pomarańczowy`,
+  msg`Musztardowy`,
+  msg`Limonkowy`,
+  msg`Zielony`,
+  msg`Morski`,
+  msg`Błękitny`,
+  msg`Niebieski`,
+  msg`Indygo`,
+  msg`Fioletowy`,
+  msg`Purpurowy`,
+  msg`Malinowy`,
+  msg`Ciemny czerwony`,
+  msg`Ciemny ceglasty`,
+  msg`Ciemny pomarańczowy`,
+  msg`Ciemny musztardowy`,
+  msg`Ciemny limonkowy`,
+  msg`Ciemny zielony`,
+  msg`Ciemny morski`,
+  msg`Ciemny błękitny`,
+  msg`Ciemny niebieski`,
+  msg`Ciemny indygo`,
+  msg`Ciemny fioletowy`,
+  msg`Ciemny purpurowy`,
+  msg`Ciemny malinowy`,
+  msg`Grafitowy`,
+  msg`Stalowy`,
+  msg`Szary`,
+  msg`Popielaty`,
+  msg`Brązowy`,
+  msg`Bursztynowy`,
+];
+
+// The order in which a new orientation gets its colour: the first one no
+// orientation of the quiz has yet - the middle row first, then the dark and
+// the light row, then the neutrals. Palette ids.
+export const ORIENTATION_COLOR_ORDER: readonly number[] = [
+  ...Array.from({ length: 13 }, (_, index) => 14 + index),
+  ...Array.from({ length: 13 }, (_, index) => 27 + index),
+  ...Array.from({ length: 13 }, (_, index) => 1 + index),
+  ...Array.from({ length: 6 }, (_, index) => 40 + index),
+];

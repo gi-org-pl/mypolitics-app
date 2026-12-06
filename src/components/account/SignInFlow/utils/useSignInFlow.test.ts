@@ -1,619 +1,276 @@
-import { act, renderHook, waitFor } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
-
-import type {
-  AccountSetup,
-  AuthClient,
-  CompleteSignUpOutcome,
-  SignInOutcome,
-} from "@/types/auth";
-import { createAuthAccount } from "@/utils/vitest/auth/createAuthAccount";
+import { act, renderHook } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { peekSignInReturn } from "@/utils/auth/signInReturn";
+import { goToUrl } from "@/utils/url/goToUrl";
 import { createFakeAuthClient } from "@/utils/vitest/auth/createFakeAuthClient";
 import { createSessionValue } from "@/utils/vitest/auth/createSessionValue";
 import { SessionWrapper } from "@/utils/vitest/auth/SessionWrapper";
 
-import { useSignInFlow } from "./useSignInFlow";
+import { LEAVE_TIMEOUT_MS, useSignInFlow } from "./useSignInFlow";
 
-const SETUP: AccountSetup = {
-  displayName: "Ala",
-  isAgeDeclared: true,
-  hasAcceptedTerms: true,
-};
-const ACCOUNT = createAuthAccount();
-const NEW_ACCOUNT: SignInOutcome = {
-  kind: "new-account",
-  signUp: { id: "sign-up-1", provider: "google", suggestedName: "Ala Nowak" },
-};
-const ACCOUNT_EXISTS: SignInOutcome = {
-  kind: "account-exists",
-  pendingId: "link-1",
-  provider: "facebook",
-  ownerProvider: "google",
-  email: "ala@example.com",
-};
+vi.mock("@/utils/url/goToUrl", () => ({ goToUrl: vi.fn() }));
 
-const deferred = <Value>() => {
-  let resolve: (value: Value) => void = () => undefined;
-  const promise = new Promise<Value>((done) => {
-    resolve = done;
+const GOOGLE_URL = "https://api.mypolitics.test/api/v1/session/google";
+
+const renderFlow = (onBusyChange = vi.fn(), isSetupAsked = false) => {
+  const client = createFakeAuthClient({
+    getGoogleSignInUrl: vi.fn().mockReturnValue(GOOGLE_URL),
   });
-
-  return { promise, resolve };
-};
-
-const renderFlow = (
-  client: AuthClient,
-  options: Partial<Parameters<typeof useSignInFlow>[0]> = {},
-) => {
-  const value = createSessionValue({ client });
-  const callbacks = {
-    onSignedIn: vi.fn(),
-    onCancel: vi.fn(),
-    onBusyChange: vi.fn(),
-  };
-  const hook = renderHook(
-    () => useSignInFlow({ returnTo: "/back", ...callbacks, ...options }),
-    { wrapper: SessionWrapper(value) },
+  const view = renderHook(
+    () =>
+      useSignInFlow({
+        returnTo: "/quizzes/mypolitics",
+        isSetupAsked,
+        onBusyChange,
+      }),
+    {
+      wrapper: SessionWrapper(createSessionValue({ client })),
+    },
   );
 
-  return { ...hook, ...callbacks, value };
-};
-
-const signingIn = (...outcomes: SignInOutcome[]) => {
-  const signIn = vi.fn<AuthClient["signIn"]>();
-  for (const outcome of outcomes) signIn.mockResolvedValueOnce(outcome);
-  return signIn;
+  return { ...view, client, onBusyChange };
 };
 
 describe("useSignInFlow()", () => {
-  describe("given a provider with an account", () => {
-    it("signs in and finishes", async () => {
-      const client = createFakeAuthClient({
-        signIn: signingIn({ kind: "signed-in", account: ACCOUNT }),
-      });
-      const { result, value, onSignedIn } = renderFlow(client);
+  beforeEach(() => {
+    vi.mocked(goToUrl).mockClear();
+    sessionStorage.clear();
+  });
 
-      await act(async () => result.current.chooseProvider("google"));
-
-      expect(client.signIn).toHaveBeenCalledWith("google", {
-        returnTo: "/back",
-        link: undefined,
-        signal: expect.any(AbortSignal),
-      });
-      expect(value.setSignedIn).toHaveBeenCalledWith(ACCOUNT);
-      expect(onSignedIn).toHaveBeenCalledWith(ACCOUNT);
+  describe("given the card is shown", () => {
+    it("waits for no provider", () => {
+      expect(renderFlow().result.current.state).toEqual({ step: "choose" });
     });
   });
 
-  describe("given a provider is chosen", () => {
-    it("waits for it and ignores a second choice", async () => {
-      const answer = deferred<SignInOutcome>();
-      const client = createFakeAuthClient({ signIn: () => answer.promise });
-      const { result } = renderFlow(client);
+  describe("given Google is chosen", () => {
+    it("leaves for the API's address in the app's language", () => {
+      const { result, client } = renderFlow();
 
-      act(() => result.current.chooseProvider("facebook"));
-      act(() => result.current.chooseProvider("x"));
+      act(() => result.current.chooseProvider("google"));
+
+      expect(client.getGoogleSignInUrl).toHaveBeenCalledWith({
+        language: "pl",
+      });
+      expect(goToUrl).toHaveBeenCalledWith(GOOGLE_URL);
+    });
+
+    it("shows Google as waiting and says the flow is busy", () => {
+      const { result, onBusyChange } = renderFlow();
+
+      act(() => result.current.chooseProvider("google"));
 
       expect(result.current.state).toEqual({
         step: "choose",
-        waitingFor: "facebook",
+        waitingFor: "google",
       });
-      await act(async () => answer.resolve({ kind: "failed" }));
+      expect(onBusyChange).toHaveBeenCalledWith(true);
+    });
+
+    it("remembers the page to come back to", () => {
+      const { result } = renderFlow();
+
+      act(() => result.current.chooseProvider("google"));
+
+      expect(peekSignInReturn()).toBe("/quizzes/mypolitics");
+    });
+
+    it("ignores a second press while the page is leaving", () => {
+      const { result } = renderFlow();
+
+      act(() => result.current.chooseProvider("google"));
+      act(() => result.current.chooseProvider("google"));
+
+      expect(goToUrl).toHaveBeenCalledOnce();
     });
   });
 
-  describe("given a provider without an account", () => {
-    it("opens the step with the suggested name", async () => {
-      const { result } = renderFlow(
-        createFakeAuthClient({ signIn: signingIn(NEW_ACCOUNT) }),
-      );
-
-      await act(async () => result.current.chooseProvider("google"));
-
-      expect(result.current.state).toEqual({
-        step: "setup",
-        signUp: {
-          id: "sign-up-1",
-          provider: "google",
-          suggestedName: "Ala Nowak",
-        },
-        isSaving: false,
-        hasSaveFailed: false,
+  describe("given no listener of the busy state", () => {
+    it("still leaves for Google", () => {
+      const { result } = renderHook(() => useSignInFlow({ returnTo: "/" }), {
+        wrapper: SessionWrapper(createSessionValue()),
       });
+
+      act(() => result.current.chooseProvider("google"));
+
+      expect(goToUrl).toHaveBeenCalledOnce();
     });
   });
 
-  describe("given the step", () => {
-    const withStep = async (complete: AuthClient["completeSignUp"]) => {
-      const flow = renderFlow(
-        createFakeAuthClient({
-          signIn: signingIn(NEW_ACCOUNT),
-          completeSignUp: complete,
-        }),
-      );
-      await act(async () => flow.result.current.chooseProvider("google"));
-      return flow;
-    };
+  describe("given the page comes back from the browser's cache", () => {
+    const pageShow = (persisted: boolean) =>
+      Object.assign(new Event("pageshow"), { persisted });
 
-    it("saves the account, finishes, and is busy while saving", async () => {
-      const saved = deferred<CompleteSignUpOutcome>();
-      const { result, value, onSignedIn, onBusyChange } = await withStep(
-        () => saved.promise,
-      );
+    it("is ready for a new press and no longer busy", () => {
+      const { result, onBusyChange } = renderFlow();
+      act(() => result.current.chooseProvider("google"));
 
-      act(() => result.current.completeSetup(SETUP));
+      act(() => {
+        window.dispatchEvent(pageShow(true));
+      });
 
-      expect(result.current.state).toMatchObject({ isSaving: true });
-      expect(onBusyChange).toHaveBeenLastCalledWith(true);
-
-      await act(async () =>
-        saved.resolve({ kind: "signed-in", account: ACCOUNT }),
-      );
-
+      expect(result.current.state).toEqual({ step: "choose" });
       expect(onBusyChange).toHaveBeenLastCalledWith(false);
-      expect(value.setSignedIn).toHaveBeenCalledWith(ACCOUNT);
-      expect(onSignedIn).toHaveBeenCalledWith(ACCOUNT);
+      expect(peekSignInReturn()).toBeUndefined();
+
+      act(() => result.current.chooseProvider("google"));
+
+      expect(goToUrl).toHaveBeenCalledTimes(2);
     });
 
-    it("saves the named sign-up", async () => {
-      const complete = vi.fn().mockResolvedValue({ kind: "failed" });
-      const { result } = await withStep(complete);
+    it("keeps waiting on a page that was loaded anew", () => {
+      const { result } = renderFlow();
+      act(() => result.current.chooseProvider("google"));
 
-      await act(async () => result.current.completeSetup(SETUP));
-
-      expect(complete).toHaveBeenCalledWith("sign-up-1", SETUP);
-    });
-
-    it("repeats a save whose answer was lost, and finishes when the account was made", async () => {
-      const complete = vi
-        .fn()
-        .mockRejectedValueOnce(new Error("timeout"))
-        .mockResolvedValueOnce({ kind: "signed-in", account: ACCOUNT });
-      const { result, onSignedIn, onBusyChange } = await withStep(complete);
-
-      await act(async () => result.current.completeSetup(SETUP));
-
-      expect(complete).toHaveBeenCalledTimes(2);
-      expect(complete).toHaveBeenLastCalledWith("sign-up-1", SETUP);
-      expect(onSignedIn).toHaveBeenCalledWith(ACCOUNT);
-      expect(onBusyChange.mock.calls).toEqual([[true], [false]]);
-    });
-
-    it("shows the save error when saving fails and no account was made", async () => {
-      const { result } = await withStep(
-        vi.fn().mockResolvedValue({ kind: "failed" }),
-      );
-
-      await act(async () => result.current.completeSetup(SETUP));
-
-      expect(result.current.state).toMatchObject({
-        step: "setup",
-        isSaving: false,
-        hasSaveFailed: true,
+      act(() => {
+        window.dispatchEvent(pageShow(false));
       });
-    });
-
-    it("shows the save error when the client cannot be reached twice", async () => {
-      const { result } = await withStep(
-        vi.fn().mockRejectedValue(new Error("offline")),
-      );
-
-      await act(async () => result.current.completeSetup(SETUP));
-
-      expect(result.current.state).toMatchObject({ hasSaveFailed: true });
-    });
-
-    it("tells the host nothing more when it is unmounted during the save", async () => {
-      const saved = deferred<CompleteSignUpOutcome>();
-      const { result, unmount, onBusyChange, onSignedIn } = await withStep(
-        () => saved.promise,
-      );
-      act(() => result.current.completeSetup(SETUP));
-
-      unmount();
-      await act(async () =>
-        saved.resolve({ kind: "signed-in", account: ACCOUNT }),
-      );
-
-      expect(onBusyChange.mock.calls).toEqual([[true]]);
-      expect(onSignedIn).not.toHaveBeenCalled();
-    });
-
-    it("returns to the providers with the failed error when the sign-up expired", async () => {
-      const { result } = await withStep(
-        vi.fn().mockResolvedValue({ kind: "expired" }),
-      );
-
-      await act(async () => result.current.completeSetup(SETUP));
 
       expect(result.current.state).toEqual({
         step: "choose",
-        error: { kind: "failed" },
+        waitingFor: "google",
+      });
+    });
+  });
+
+  describe("given the API asked for the declarations of a new account", () => {
+    const SETUP = { isAgeDeclared: true, hasAcceptedTerms: true } as const;
+
+    it("opens on the step", () => {
+      expect(renderFlow(vi.fn(), true).result.current.state).toEqual({
+        step: "setup",
+        isWaiting: false,
       });
     });
 
-    it("drops the pending sign-up and returns to the providers on cancel", async () => {
-      const { result, value, onCancel } = await withStep(vi.fn());
+    it("starts Google again with the terms version and the age, in the app's language", () => {
+      const { result, client, onBusyChange } = renderFlow(vi.fn(), true);
+
+      act(() => result.current.completeSetup(SETUP));
+
+      expect(client.getGoogleSignInUrl).toHaveBeenCalledWith({
+        language: "pl",
+        termsVersion: "2026-10-01",
+        isAtLeast16: true,
+      });
+      expect(goToUrl).toHaveBeenCalledWith(GOOGLE_URL);
+      expect(result.current.state).toEqual({ step: "setup", isWaiting: true });
+      expect(onBusyChange).toHaveBeenCalledWith(true);
+      expect(peekSignInReturn()).toBe("/quizzes/mypolitics");
+    });
+
+    it("ignores a second press while the page is leaving", () => {
+      const { result } = renderFlow(vi.fn(), true);
+
+      act(() => result.current.completeSetup(SETUP));
+      act(() => result.current.completeSetup(SETUP));
+      act(() => result.current.cancelSetup());
+
+      expect(goToUrl).toHaveBeenCalledOnce();
+      expect(result.current.state).toEqual({ step: "setup", isWaiting: true });
+    });
+
+    it("goes back to the card on cancel", () => {
+      const { result } = renderFlow(vi.fn(), true);
 
       act(() => result.current.cancelSetup());
 
-      expect(value.client.cancelPending).toHaveBeenCalledWith("sign-up-1");
       expect(result.current.state).toEqual({ step: "choose" });
-      expect(onCancel).toHaveBeenCalledOnce();
     });
 
-    it("drops nothing when the host lets go of the flow on the sign-in", async () => {
-      const client = createFakeAuthClient({
-        signIn: signingIn(NEW_ACCOUNT),
-        completeSignUp: vi
-          .fn()
-          .mockResolvedValue({ kind: "signed-in", account: ACCOUNT }),
+    it("is ready on the step again when the page comes back from the cache", () => {
+      const { result } = renderFlow(vi.fn(), true);
+      act(() => result.current.completeSetup(SETUP));
+
+      act(() => {
+        window.dispatchEvent(
+          Object.assign(new Event("pageshow"), { persisted: true }),
+        );
       });
-      const flow = renderFlow(client);
-      flow.onSignedIn.mockImplementation(() => flow.unmount());
-      await act(async () => flow.result.current.chooseProvider("google"));
 
-      await act(async () => flow.result.current.completeSetup(SETUP));
-
-      expect(flow.onSignedIn).toHaveBeenCalledWith(ACCOUNT);
-      expect(client.cancelPending).not.toHaveBeenCalled();
-    });
-
-    it("drops the pending sign-up when the flow is unmounted", async () => {
-      const { unmount, value } = await withStep(vi.fn());
-
-      unmount();
-
-      expect(value.client.cancelPending).toHaveBeenCalledWith("sign-up-1");
+      expect(result.current.state).toEqual({ step: "setup", isWaiting: false });
     });
   });
 
-  describe("given an address that belongs to a Google account", () => {
-    it("signs in with Google meant to link, and finishes", async () => {
-      const client = createFakeAuthClient({
-        signIn: signingIn(ACCOUNT_EXISTS, {
-          kind: "signed-in",
-          account: ACCOUNT,
-        }),
-      });
-      const { result, onSignedIn } = renderFlow(client);
-      await act(async () => result.current.chooseProvider("facebook"));
+  describe("given the card", () => {
+    it("ignores the step's actions", () => {
+      const { result } = renderFlow();
 
-      expect(result.current.state).toMatchObject({ step: "account-exists" });
-
-      await act(async () => result.current.signInOwner());
-
-      expect(client.signIn).toHaveBeenLastCalledWith("google", {
-        returnTo: "/back",
-        link: "link-1",
-        signal: expect.any(AbortSignal),
-      });
-      expect(onSignedIn).toHaveBeenCalledWith(ACCOUNT);
-    });
-
-    it("waits on the owner's button", async () => {
-      const answer = deferred<SignInOutcome>();
-      const signIn = vi
-        .fn<AuthClient["signIn"]>()
-        .mockResolvedValueOnce(ACCOUNT_EXISTS)
-        .mockReturnValueOnce(answer.promise);
-      const { result } = renderFlow(createFakeAuthClient({ signIn }));
-      await act(async () => result.current.chooseProvider("facebook"));
-
-      act(() => result.current.signInOwner());
-
-      expect(result.current.state).toMatchObject({ isWaiting: true });
-      await act(async () => answer.resolve({ kind: "failed" }));
-    });
-
-    it("starts over with the failed error when the link fails", async () => {
-      const { result } = renderFlow(
-        createFakeAuthClient({
-          signIn: signingIn(ACCOUNT_EXISTS, { kind: "link-failed" }),
+      act(() =>
+        result.current.completeSetup({
+          isAgeDeclared: true,
+          hasAcceptedTerms: true,
         }),
       );
-      await act(async () => result.current.chooseProvider("facebook"));
+      act(() => result.current.cancelSetup());
 
-      await act(async () => result.current.signInOwner());
-
-      expect(result.current.state).toEqual({
-        step: "choose",
-        error: { kind: "failed" },
-      });
-    });
-
-    it("drops the pending link on another way", async () => {
-      const { result, value } = renderFlow(
-        createFakeAuthClient({ signIn: signingIn(ACCOUNT_EXISTS) }),
-      );
-      await act(async () => result.current.chooseProvider("facebook"));
-
-      act(() => result.current.chooseAnother());
-
-      expect(value.client.cancelPending).toHaveBeenCalledWith("link-1");
+      expect(goToUrl).not.toHaveBeenCalled();
       expect(result.current.state).toEqual({ step: "choose" });
     });
   });
 
-  describe("given a sign-in that failed while the session was started", () => {
-    it("finishes, signed in", async () => {
-      const client = createFakeAuthClient({
-        signIn: vi.fn().mockRejectedValue(new Error("lost")),
-        getSession: vi.fn().mockResolvedValue(ACCOUNT),
-      });
-      const { result, onSignedIn } = renderFlow(client);
-
-      await act(async () => result.current.chooseProvider("google"));
-
-      expect(onSignedIn).toHaveBeenCalledWith(ACCOUNT);
+  describe("given the browser never leaves for Google", () => {
+    afterEach(() => {
+      vi.useRealTimers();
     });
-  });
 
-  describe("given the provider window was closed", () => {
-    it("returns to the providers with that error", async () => {
-      const { result } = renderFlow(
-        createFakeAuthClient({
-          signIn: signingIn({ kind: "window-closed", provider: "facebook" }),
-        }),
-      );
+    it("gives the card back after a while, ready for a new press", () => {
+      vi.useFakeTimers();
+      const { result, onBusyChange } = renderFlow();
+      act(() => result.current.chooseProvider("google"));
 
-      await act(async () => result.current.chooseProvider("facebook"));
-
+      act(() => {
+        vi.advanceTimersByTime(LEAVE_TIMEOUT_MS - 1);
+      });
       expect(result.current.state).toEqual({
         step: "choose",
-        error: { kind: "window-closed", provider: "facebook" },
+        waitingFor: "google",
       });
+
+      act(() => {
+        vi.advanceTimersByTime(1);
+      });
+      expect(result.current.state).toEqual({ step: "choose" });
+      expect(onBusyChange).toHaveBeenLastCalledWith(false);
+
+      act(() => result.current.chooseProvider("google"));
+      expect(goToUrl).toHaveBeenCalledTimes(2);
     });
-  });
 
-  describe("given the client cannot be reached", () => {
-    it("returns to the providers with the failed error", async () => {
-      const { result } = renderFlow(
-        createFakeAuthClient({
-          signIn: vi.fn().mockRejectedValue(new Error("offline")),
-        }),
-      );
-
-      await act(async () => result.current.chooseProvider("google"));
-
-      expect(result.current.state).toEqual({
-        step: "choose",
-        error: { kind: "failed" },
-      });
-    });
-  });
-
-  describe("given the flow is unmounted while a provider is waited for", () => {
-    it("aborts the sign-in and tells the host nothing", async () => {
-      const answer = deferred<SignInOutcome>();
-      let signal: AbortSignal | undefined;
-      const client = createFakeAuthClient({
-        signIn: (_provider, options) => {
-          signal = options?.signal;
-          return answer.promise;
-        },
-      });
-      const { result, unmount, onSignedIn, value } = renderFlow(client);
+    it("stops waiting for it when the card goes away", () => {
+      vi.useFakeTimers();
+      const { result, unmount, onBusyChange } = renderFlow();
       act(() => result.current.chooseProvider("google"));
 
       unmount();
-      await act(async () =>
-        answer.resolve({ kind: "signed-in", account: ACCOUNT }),
-      );
+      act(() => {
+        vi.advanceTimersByTime(LEAVE_TIMEOUT_MS);
+      });
 
-      expect(signal?.aborted).toBe(true);
-      expect(onSignedIn).not.toHaveBeenCalled();
-      expect(value.setSignedIn).not.toHaveBeenCalled();
-      expect(value.client.cancelPending).not.toHaveBeenCalled();
+      expect(onBusyChange).not.toHaveBeenCalledWith(false);
     });
   });
 
-  describe("given resume under StrictMode, which mounts the flow twice", () => {
-    it("asks the client once and finishes once", async () => {
-      const client = createFakeAuthClient({
-        resumeSignIn: vi
-          .fn()
-          .mockResolvedValue({ kind: "signed-in", account: ACCOUNT }),
-      });
-      const onSignedIn = vi.fn();
-      renderHook(() => useSignInFlow({ resume: true, onSignedIn }), {
-        wrapper: SessionWrapper(createSessionValue({ client })),
-        reactStrictMode: true,
-      });
-
-      await waitFor(() => expect(onSignedIn).toHaveBeenCalledWith(ACCOUNT));
-      expect(client.resumeSignIn).toHaveBeenCalledOnce();
-      expect(onSignedIn).toHaveBeenCalledOnce();
-    });
-  });
-
-  describe("given resume and a sign-in that left the page", () => {
-    it("continues from its outcome", async () => {
-      const client = createFakeAuthClient({
-        resumeSignIn: vi.fn().mockResolvedValue(NEW_ACCOUNT),
-      });
-      const { result } = renderFlow(client, { resume: true });
-
-      await waitFor(() => expect(result.current.state.step).toBe("setup"));
+  describe("given the browser never leaves after the step", () => {
+    afterEach(() => {
+      vi.useRealTimers();
     });
 
-    it("finishes when that sign-in signed the person in", async () => {
-      const client = createFakeAuthClient({
-        resumeSignIn: vi
-          .fn()
-          .mockResolvedValue({ kind: "signed-in", account: ACCOUNT }),
-      });
-      const { onSignedIn } = renderFlow(client, { resume: true });
-
-      await waitFor(() => expect(onSignedIn).toHaveBeenCalledWith(ACCOUNT));
-    });
-
-    it("finishes when it failed but the session was started", async () => {
-      const client = createFakeAuthClient({
-        resumeSignIn: vi.fn().mockResolvedValue({ kind: "failed" }),
-        getSession: vi.fn().mockResolvedValue(ACCOUNT),
-      });
-      const { onSignedIn, value } = renderFlow(client, { resume: true });
-
-      await waitFor(() => expect(onSignedIn).toHaveBeenCalledWith(ACCOUNT));
-      expect(value.setSignedIn).toHaveBeenCalledWith(ACCOUNT);
-    });
-
-    it("shows the failed error when it failed and no session was started", async () => {
-      const client = createFakeAuthClient({
-        resumeSignIn: vi.fn().mockResolvedValue({ kind: "failed" }),
-        getSession: vi.fn().mockResolvedValue(null),
-      });
-      const { result, onSignedIn } = renderFlow(client, { resume: true });
-
-      await waitFor(() =>
-        expect(result.current.state).toEqual({
-          step: "choose",
-          error: { kind: "failed" },
+    it("gives the step back after a while", () => {
+      vi.useFakeTimers();
+      const { result } = renderFlow(vi.fn(), true);
+      act(() =>
+        result.current.completeSetup({
+          isAgeDeclared: true,
+          hasAcceptedTerms: true,
         }),
       );
-      expect(onSignedIn).not.toHaveBeenCalled();
-    });
 
-    it("shows nothing and offers no sign-in until the client answers", async () => {
-      const resumed = deferred<SignInOutcome | null>();
-      const client = createFakeAuthClient({
-        resumeSignIn: () => resumed.promise,
+      act(() => {
+        vi.advanceTimersByTime(LEAVE_TIMEOUT_MS);
       });
-      const { result } = renderFlow(client, { resume: true });
 
-      act(() => result.current.chooseProvider("x"));
-
-      expect(result.current.state).toEqual({ step: "resuming" });
-      expect(client.signIn).not.toHaveBeenCalled();
-      await act(async () => resumed.resolve(null));
-      expect(result.current.state).toEqual({ step: "choose" });
-    });
-  });
-
-  describe("given a resumed sign-in reports a pending operation after unmount", () => {
-    it("drops it", async () => {
-      const resumed = deferred<SignInOutcome | null>();
-      const { unmount, value } = renderFlow(
-        createFakeAuthClient({ resumeSignIn: () => resumed.promise }),
-        { resume: true },
-      );
-
-      unmount();
-      await act(async () => resumed.resolve(NEW_ACCOUNT));
-
-      expect(value.client.cancelPending).toHaveBeenCalledWith("sign-up-1");
-    });
-  });
-
-  describe("given no resume", () => {
-    it("does not ask the client", () => {
-      const client = createFakeAuthClient();
-
-      renderFlow(client);
-
-      expect(client.resumeSignIn).not.toHaveBeenCalled();
-    });
-  });
-
-  describe("given resume and nothing to resume", () => {
-    it("stays on the providers", async () => {
-      const client = createFakeAuthClient({
-        resumeSignIn: vi.fn().mockRejectedValue(new Error("offline")),
-      });
-      const { result } = renderFlow(client, { resume: true });
-
-      await waitFor(() =>
-        expect(result.current.state).toEqual({ step: "choose" }),
-      );
-    });
-  });
-
-  describe("given a press that does not belong to the view", () => {
-    it("ignores it", async () => {
-      const client = createFakeAuthClient({
-        signIn: signingIn(ACCOUNT_EXISTS),
-      });
-      const { result } = renderFlow(client);
-
-      act(() => result.current.signInOwner());
-      act(() => result.current.completeSetup(SETUP));
-      await act(async () => result.current.chooseProvider("facebook"));
-      act(() => result.current.chooseProvider("google"));
-
-      expect(client.signIn).toHaveBeenCalledOnce();
-      expect(client.completeSignUp).not.toHaveBeenCalled();
-      expect(result.current.state.step).toBe("account-exists");
-    });
-
-    it("ignores another way while the owner's sign-in runs", async () => {
-      const answer = deferred<SignInOutcome>();
-      const signIn = vi
-        .fn<AuthClient["signIn"]>()
-        .mockResolvedValueOnce(ACCOUNT_EXISTS)
-        .mockReturnValueOnce(answer.promise);
-      const { result, value } = renderFlow(createFakeAuthClient({ signIn }));
-      await act(async () => result.current.chooseProvider("facebook"));
-      act(() => result.current.signInOwner());
-
-      act(() => result.current.chooseAnother());
-
-      expect(value.client.cancelPending).not.toHaveBeenCalled();
-      await act(async () => answer.resolve({ kind: "failed" }));
-    });
-
-    it("saves once when the done button is pressed twice", async () => {
-      const saved = deferred<CompleteSignUpOutcome>();
-      const client = createFakeAuthClient({
-        signIn: signingIn(NEW_ACCOUNT),
-        completeSignUp: vi.fn(() => saved.promise),
-      });
-      const { result } = renderFlow(client);
-      await act(async () => result.current.chooseProvider("google"));
-
-      act(() => result.current.completeSetup(SETUP));
-      act(() => result.current.completeSetup(SETUP));
-
-      expect(client.completeSignUp).toHaveBeenCalledOnce();
-      await act(async () => saved.resolve({ kind: "failed" }));
-    });
-  });
-
-  describe("given the pending sign-up cannot be dropped", () => {
-    it("still walks away, on cancel and on unmount", async () => {
-      const client = createFakeAuthClient({
-        signIn: signingIn(NEW_ACCOUNT, ACCOUNT_EXISTS, ACCOUNT_EXISTS),
-        cancelPending: vi.fn().mockRejectedValue(new Error("offline")),
-      });
-      const { result, unmount, onCancel } = renderFlow(client);
-      await act(async () => result.current.chooseProvider("google"));
-
-      await act(async () => result.current.cancelSetup());
-      await act(async () => result.current.chooseProvider("facebook"));
-      await act(async () => result.current.chooseAnother());
-      await act(async () => result.current.chooseProvider("facebook"));
-      unmount();
-
-      expect(onCancel).toHaveBeenCalledOnce();
-      expect(client.cancelPending).toHaveBeenCalledTimes(3);
-    });
-  });
-
-  describe("given the flow is unmounted before a resumed sign-in answers", () => {
-    it("tells the host nothing", async () => {
-      const resumed = deferred<SignInOutcome | null>();
-      const { unmount, onSignedIn, value } = renderFlow(
-        createFakeAuthClient({ resumeSignIn: () => resumed.promise }),
-        { resume: true },
-      );
-
-      unmount();
-      await act(async () =>
-        resumed.resolve({ kind: "signed-in", account: ACCOUNT }),
-      );
-
-      expect(onSignedIn).not.toHaveBeenCalled();
-      expect(value.setSignedIn).not.toHaveBeenCalled();
+      expect(result.current.state).toEqual({ step: "setup", isWaiting: false });
     });
   });
 });

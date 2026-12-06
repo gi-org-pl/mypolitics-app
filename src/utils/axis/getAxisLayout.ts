@@ -199,6 +199,7 @@ const getComparisonLayout = (
     imageUrl: comparison.orientation.imageUrl || undefined,
     avatar: comparison.orientation.avatar,
     color: getSafeColor(comparison.orientation.color),
+    ...(comparison.orientation.type === "person" && { isPerson: true }),
     value,
     displayValue: Math.round(value),
     position,

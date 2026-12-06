@@ -1,4 +1,5 @@
 import { fireEvent, screen, within } from "@testing-library/react";
+import { MemoryRouter } from "react-router";
 import { describe, expect, it, vi } from "vitest";
 
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
@@ -6,26 +7,31 @@ import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 import { SignInPanel } from "./SignInPanel";
 import type { SignInPanelProps } from "./SignInPanel.types";
 
-const HEADING = "Zaloguj się lub załóż konto";
-const LINE =
-  "Pierwsze logowanie zakłada konto, w którym tworzysz quizy. Quizy rozwiążesz bez logowania.";
+const HEADING = "Zaloguj się";
+const LINE = "Stwórz własny quiz na myPolitics!";
 
 const renderPanel = (props: Partial<SignInPanelProps> = {}) => {
   const handlers = {
     onProviderSelect: vi.fn(),
-    onChooseAnother: vi.fn(),
+    onPasswordSubmit: vi.fn(),
+    onResend: vi.fn(),
+    onLeave: vi.fn(),
   };
 
   renderWithI18n(
-    <SignInPanel
-      heading={HEADING}
-      description={LINE}
-      view={{ kind: "choose" }}
-      termsHref="/terms"
-      privacyHref="/privacy"
-      {...handlers}
-      {...props}
-    />,
+    <MemoryRouter>
+      <SignInPanel
+        heading={HEADING}
+        description={LINE}
+        view={{ kind: "choose" }}
+        termsHref="/terms"
+        privacyHref="/privacy"
+        signUpHref="/sign-up"
+        passwordResetHref="/password-reset"
+        {...handlers}
+        {...props}
+      />
+    </MemoryRouter>,
   );
 
   return handlers;
@@ -33,47 +39,87 @@ const renderPanel = (props: Partial<SignInPanelProps> = {}) => {
 
 const button = (name: string) => screen.getByRole("button", { name });
 
+const fillIn = () => {
+  fireEvent.change(screen.getByLabelText("E-mail"), {
+    target: { value: "ala.nowak@example.com" },
+  });
+  fireEvent.change(screen.getByLabelText("Hasło"), {
+    target: { value: "sekret" },
+  });
+};
+
 describe("SignInPanel", () => {
   describe("given the choose view", () => {
-    it("shows the heading, the line and the three providers in order", () => {
+    it("shows the heading, the line, Google and the password form", () => {
       renderPanel();
 
       expect(
         screen.getByRole("heading", { level: 2, name: HEADING }),
       ).toBeInTheDocument();
       expect(screen.getByText(LINE)).toBeInTheDocument();
-      expect(
-        screen.getAllByRole("button").map((item) => item.textContent),
-      ).toEqual([
-        "Kontynuuj z Google",
-        "Kontynuuj z Facebookiem",
-        "Kontynuuj z X",
-      ]);
+      expect(button("Kontynuuj z Google")).toBeEnabled();
+      expect(screen.getByLabelText("E-mail")).toBeInTheDocument();
+      expect(screen.getByLabelText("Hasło")).toBeInTheDocument();
+      expect(button("Zaloguj się")).toBeEnabled();
     });
 
     it("hands the pressed provider over", () => {
       const { onProviderSelect } = renderPanel();
 
-      fireEvent.click(button("Kontynuuj z Facebookiem"));
+      fireEvent.click(button("Kontynuuj z Google"));
 
-      expect(onProviderSelect).toHaveBeenCalledWith("facebook");
+      expect(onProviderSelect).toHaveBeenCalledWith("google");
+    });
+
+    it("hands the address and the password over", () => {
+      const { onPasswordSubmit } = renderPanel();
+
+      fillIn();
+      fireEvent.click(button("Zaloguj się"));
+
+      expect(onPasswordSubmit).toHaveBeenCalledWith({
+        email: "ala.nowak@example.com",
+        password: "sekret",
+      });
+    });
+
+    it("links the registration and a new password", () => {
+      renderPanel();
+
+      expect(screen.getByText("Nie masz konta?")).toBeInTheDocument();
+      expect(screen.getByRole("link", { name: "Załóż konto" })).toHaveAttribute(
+        "href",
+        "/sign-up",
+      );
+      expect(
+        screen.getByRole("link", { name: "Nie pamiętasz hasła?" }),
+      ).toHaveAttribute("href", "/password-reset");
+    });
+
+    it("tells the parent when the person leaves for another page", () => {
+      const { onLeave } = renderPanel();
+
+      fireEvent.click(screen.getByRole("link", { name: "Załóż konto" }));
+      fireEvent.click(
+        screen.getByRole("link", { name: "Nie pamiętasz hasła?" }),
+      );
+
+      expect(onLeave).toHaveBeenCalledTimes(2);
     });
 
     it("opens the terms and the privacy policy in a new tab", () => {
       renderPanel();
 
-      const terms = screen.getByRole("link", { name: "Regulamin" });
-      const privacy = screen.getByRole("link", {
-        name: "Polityka prywatności",
-      });
-
-      expect(terms).toHaveAttribute("href", "/terms");
-      expect(terms).toHaveAttribute("target", "_blank");
-      expect(privacy).toHaveAttribute("href", "/privacy");
-      expect(privacy).toHaveAttribute("target", "_blank");
+      expect(screen.getByRole("link", { name: "Regulamin" })).toHaveAttribute(
+        "target",
+        "_blank",
+      );
+      expect(
+        screen.getByRole("link", { name: "Polityka prywatności" }),
+      ).toHaveAttribute("href", "/privacy");
     });
 
-    it("shows no error and no close button", () => {
+    it("shows no notice and no close button", () => {
       renderPanel();
 
       expect(screen.queryByRole("alert")).not.toBeInTheDocument();
@@ -92,171 +138,76 @@ describe("SignInPanel", () => {
   });
 
   describe("given Google is waited for", () => {
-    it("shows the waiting label on its busy button and disables the other two", () => {
+    it("shows the waiting label on its busy button", () => {
       renderPanel({ view: { kind: "choose", waitingFor: "google" } });
 
       const waiting = button("Czekamy na Google…");
 
       expect(waiting).toHaveAttribute("aria-busy", "true");
       expect(waiting).not.toBeDisabled();
-      expect(button("Kontynuuj z Facebookiem")).toBeDisabled();
-      expect(button("Kontynuuj z X")).toBeDisabled();
     });
 
-    it("calls nothing when a button is pressed", () => {
+    it("calls nothing when the button is pressed, and disables the form", () => {
       const { onProviderSelect } = renderPanel({
         view: { kind: "choose", waitingFor: "google" },
       });
 
       fireEvent.click(button("Czekamy na Google…"));
-      fireEvent.click(button("Kontynuuj z X"));
 
       expect(onProviderSelect).not.toHaveBeenCalled();
+      expect(button("Zaloguj się")).toBeDisabled();
     });
   });
 
-  describe("given Facebook is waited for", () => {
-    it("declines the name in the waiting label", () => {
-      renderPanel({ view: { kind: "choose", waitingFor: "facebook" } });
+  describe("given the password sign-in is on its way", () => {
+    it("disables Google and locks the fields", () => {
+      renderPanel({ view: { kind: "choose", isSigningIn: true } });
 
-      expect(button("Czekamy na Facebooka…")).toBeInTheDocument();
+      expect(button("Kontynuuj z Google")).toBeDisabled();
+      expect(screen.getByLabelText("E-mail")).toBeDisabled();
     });
   });
 
-  describe("given the Facebook window was closed", () => {
-    it("announces that the sign-in was interrupted, naming Facebook", () => {
+  describe("given the Google sign-in was interrupted", () => {
+    it("announces it and keeps Google available", () => {
       renderPanel({
         view: {
           kind: "choose",
-          error: { kind: "window-closed", provider: "facebook" },
+          error: { kind: "cancelled", provider: "google" },
         },
       });
 
-      const alert = screen.getByRole("alert");
-
-      expect(within(alert).getByText("Logowanie przerwane")).toBeVisible();
       expect(
-        within(alert).getByText(
-          "Okno Facebooka zostało zamknięte przed końcem logowania. Spróbuj jeszcze raz.",
-        ),
+        within(screen.getByRole("alert")).getByText("Logowanie przerwane"),
       ).toBeVisible();
-    });
-
-    it("keeps the three providers available", () => {
-      renderPanel({
-        view: {
-          kind: "choose",
-          error: { kind: "window-closed", provider: "facebook" },
-        },
-      });
-
       expect(button("Kontynuuj z Google")).toBeEnabled();
-      expect(button("Kontynuuj z Facebookiem")).toBeEnabled();
-      expect(button("Kontynuuj z X")).toBeEnabled();
     });
   });
 
-  describe("given X failed", () => {
-    it("says that X does not answer and points to the other ways", () => {
-      renderPanel({
+  describe("given an address not confirmed yet", () => {
+    it("offers a new link", () => {
+      const { onResend } = renderPanel({
         view: {
           kind: "choose",
-          error: { kind: "provider-failed", provider: "x" },
+          error: { kind: "email-not-verified", email: "ala@example.com" },
         },
       });
 
-      const alert = screen.getByRole("alert");
+      fireEvent.click(button("Wyślij link ponownie"));
 
-      expect(within(alert).getByText("X nie odpowiada")).toBeVisible();
-      expect(
-        within(alert).getByText(
-          "Nie udało się zalogować przez X. Spróbuj za chwilę albo wybierz inny sposób.",
-        ),
-      ).toBeVisible();
+      expect(onResend).toHaveBeenCalledOnce();
     });
   });
 
-  describe("given the app failed", () => {
-    it("says that something went wrong", () => {
-      renderPanel({ view: { kind: "choose", error: { kind: "failed" } } });
+  describe("given a new link was sent", () => {
+    it("says where it went", () => {
+      renderPanel({ view: { kind: "choose", sentTo: "ala@example.com" } });
 
-      expect(
-        within(screen.getByRole("alert")).getByText("Coś poszło nie tak"),
-      ).toBeVisible();
-    });
-  });
-
-  describe("given the address belongs to a Google account and Facebook was used", () => {
-    const view = {
-      kind: "account-exists",
-      provider: "facebook",
-      ownerProvider: "google",
-      email: "ala.nowak@example.com",
-    } as const;
-
-    it("names the address, the owner and the provider to be added", () => {
-      renderPanel({ view });
-
-      expect(
-        screen.getByRole("heading", { name: "To konto już istnieje" }),
-      ).toBeInTheDocument();
-      expect(
-        screen.getByText(
-          "Adres ala.nowak@example.com należy do konta założonego przez Google. Zaloguj się przez Google, a Facebooka dodamy jako drugi sposób logowania.",
-        ),
-      ).toBeInTheDocument();
-    });
-
-    it("offers only the owner's sign-in and another way", () => {
-      renderPanel({ view });
-
-      expect(
-        screen.getAllByRole("button").map((item) => item.textContent),
-      ).toEqual(["Zaloguj się przez Google", "Wybierz inny sposób"]);
-    });
-
-    it("signs in with the owner", () => {
-      const { onProviderSelect } = renderPanel({ view });
-
-      fireEvent.click(button("Zaloguj się przez Google"));
-
-      expect(onProviderSelect).toHaveBeenCalledWith("google");
-    });
-
-    it("goes back to the providers on another way", () => {
-      const { onChooseAnother } = renderPanel({ view });
-
-      fireEvent.click(button("Wybierz inny sposób"));
-
-      expect(onChooseAnother).toHaveBeenCalledOnce();
-    });
-
-    it("shows no terms links", () => {
-      renderPanel({ view });
-
-      expect(screen.queryByRole("link")).not.toBeInTheDocument();
-    });
-
-    it("waits on the owner's button and disables the other way", () => {
-      const { onProviderSelect } = renderPanel({
-        view: { ...view, isWaiting: true },
-      });
-
-      fireEvent.click(button("Czekamy na Google…"));
-
-      expect(onProviderSelect).not.toHaveBeenCalled();
-      expect(button("Wybierz inny sposób")).toBeDisabled();
-    });
-  });
-
-  describe("given a close handler", () => {
-    it("draws the close button and calls it", () => {
-      const onClose = vi.fn();
-      renderPanel({ onClose });
-
-      fireEvent.click(button("Zamknij"));
-
-      expect(onClose).toHaveBeenCalledOnce();
+      const notice = screen.getByRole("alert");
+      expect(notice).toHaveTextContent("Wysłaliśmy nowy link");
+      expect(notice).toHaveTextContent(
+        "Sprawdź skrzynkę ala@example.com, również w spamie. Link będzie aktywny 24 godziny.",
+      );
     });
   });
 });

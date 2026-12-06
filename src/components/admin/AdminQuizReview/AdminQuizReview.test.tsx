@@ -1,0 +1,97 @@
+import { fireEvent, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router";
+import { describe, expect, it, vi } from "vitest";
+
+import type { AdminQuizState } from "@/types/admin";
+import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
+import { createSurvey } from "@/utils/vitest/survey/createSurvey";
+
+import { AdminQuizReview } from "./AdminQuizReview";
+import type { AdminQuizReviewProps } from "./AdminQuizReview.types";
+
+const READY: AdminQuizState = {
+  kind: "ready",
+  status: "IN_REVIEW",
+  details: {
+    survey: createSurvey({ name: "Jak oszczędzać wodę w mieście?" }),
+    description: "Pięć pytań o wodę.",
+    isPublic: true,
+  },
+};
+
+const setup = (props: Partial<AdminQuizReviewProps> = {}) => {
+  const handlers = { onRetry: vi.fn(), onOpen: vi.fn() };
+
+  renderWithI18n(
+    <MemoryRouter>
+      <AdminQuizReview state={READY} {...handlers} {...props} />
+    </MemoryRouter>,
+  );
+
+  return handlers;
+};
+
+describe("<AdminQuizReview />", () => {
+  describe("while the quiz is read", () => {
+    it("shows grey blocks, busy", () => {
+      setup({ state: { kind: "loading" } });
+
+      expect(
+        screen.getByLabelText("Wczytujemy quiz").getAttribute("aria-busy"),
+      ).toBe("true");
+    });
+  });
+
+  describe("given a quiz that could not be read", () => {
+    it("offers a retry", () => {
+      const { onRetry } = setup({ state: { kind: "failed" } });
+
+      fireEvent.click(screen.getByRole("button", { name: "Spróbuj ponownie" }));
+
+      expect(onRetry).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  describe("given no such quiz", () => {
+    it("says so and leads back to the list", () => {
+      setup({ state: { kind: "not-found" } });
+
+      expect(screen.getByText("Nie ma takiego quizu")).toBeTruthy();
+      expect(
+        screen
+          .getByRole("link", { name: "Wróć do listy quizów" })
+          .getAttribute("href"),
+      ).toBe("/admin/quizzes");
+    });
+  });
+
+  describe("given the quiz and a step just done", () => {
+    it("shows the header, the notice and the outline, and opens the dialogs", () => {
+      const { onOpen } = setup({ notice: "approve" });
+
+      expect(
+        screen.getByRole("heading", { name: "Jak oszczędzać wodę w mieście?" }),
+      ).toBeTruthy();
+      expect(screen.getByRole("status").textContent).toBe(
+        "Quiz zatwierdzony. Przyjmuje już odpowiedzi.",
+      );
+      expect(screen.getByText("Pięć pytań o wodę.")).toBeTruthy();
+
+      fireEvent.click(
+        screen.getByRole("button", { name: "Odeślij do poprawy" }),
+      );
+
+      expect(onOpen).toHaveBeenCalledWith("send-back");
+    });
+  });
+
+  describe("given a draft sent back in this visit", () => {
+    it("names it Do poprawy", () => {
+      setup({
+        state: { ...READY, status: "DRAFT", reviewNote: "Popraw pytanie 4." },
+      } as Partial<AdminQuizReviewProps>);
+
+      expect(screen.getByText("Do poprawy")).toBeTruthy();
+    });
+  });
+});

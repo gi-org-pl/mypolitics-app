@@ -41,6 +41,7 @@ export interface NolanComparison {
   orientation: Orientation;
   horizontal: NolanAxisValues;
   vertical: NolanAxisValues;
+  region?: CompassMapPoint[]; // the uncertainty region of the other's position; absent = their halo
 }
 
 export interface NolanAxisLevel {

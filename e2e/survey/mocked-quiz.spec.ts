@@ -1,5 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
-
+import { mockAuthApi } from "../account/mockAuthApi";
 import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
 import { openPage } from "../layout/openPage";
 import { ANSWER_COUNTS_ADDRESS, RESULT_LINK_ADDRESS } from "./mockSurveyApi";
@@ -43,6 +43,9 @@ const blockApi = async (page: Page): Promise<string[]> => {
   });
   await page.route(`${ANSWER_COUNTS_ADDRESS}**`, (route) => route.abort());
   await page.route(RESULT_LINK_ADDRESS, (route) => route.abort());
+  // The session is read on every page; the account mock answers it, signed
+  // out, and it is not one of the requests the quiz makes.
+  await mockAuthApi(page);
 
   return requests;
 };

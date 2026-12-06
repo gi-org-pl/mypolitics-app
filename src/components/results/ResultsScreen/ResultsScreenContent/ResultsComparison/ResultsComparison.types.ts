@@ -5,6 +5,7 @@ import type {
   DifferenceFilter,
   DrawnPerson,
   FriendSide,
+  LinkedPerson,
   OrientationChoice,
   OtherSide,
   StoredComparison,
@@ -23,7 +24,7 @@ export type ComparisonContext = Pick<
 >;
 
 export interface ResultsComparisonProps extends ComparisonContext {
-  linkIds?: string[]; // the people of a comparison link the result was opened with, the result first. Absent = no link
+  linkPeople?: LinkedPerson[]; // the people of a comparison link the result was opened with, the result first. Absent = no link
   onLinkUsed?: () => void; // the link was added to the comparison this browser keeps for its own result, and has nothing more to say
   request?: ComparisonRequest; // a comparison with an orientation asked for from outside the tab. Absent = none
 }
@@ -64,6 +65,7 @@ export type FriendRefusal = (typeof FriendRefusal)[keyof typeof FriendRefusal];
 export const ComparisonView = {
   Results: "compared-results", // the modules of the taker with the other side laid over them
   Questions: "compared-questions", // the questions with the answers of both sides
+  Overview: "compared-overview", // the closest result of everyone, the matrix of a group, and where everyone agrees and differs most
 } as const;
 
 export type ComparisonView =
@@ -191,6 +193,7 @@ export interface ComparisonViewProps extends ComparisonContext {
   comparison: ComparingState;
   onPairOpen?: (first: number, second: number) => void; // a cell of the matrix of a group was chosen. Absent = the cells are not controls
   onQuestionFilterChange?: (filter: DifferenceFilter) => void; // the filter of the questions view changed
+  onShowQuestions?: (filter: DifferenceFilter) => void; // a card of the overview opens every question of its side
 }
 
 // What the reads of a comparison work with: the state they hand results to.

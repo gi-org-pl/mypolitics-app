@@ -64,8 +64,14 @@ export interface ComparedPerson {
   name?: string;
 }
 
-// A comparison as this browser keeps it, one per result of the taker. Names
-// stay here: they never go into a link.
+// A person a comparison link carries: their result, and the name the sender
+// gave them. Absent name = the default name.
+export interface LinkedPerson {
+  resultId: string;
+  name?: string;
+}
+
+// A comparison as this browser keeps it, one per result of the taker.
 export interface StoredComparison {
   mode: ComparisonMode; // the kind of the other side
   people: ComparedPerson[]; // the others, in the order of adding

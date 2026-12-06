@@ -1,5 +1,5 @@
 import { act, fireEvent, screen, within } from "@testing-library/react";
-import type { ReactNode } from "react";
+import { type ReactNode, use } from "react";
 import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
@@ -7,12 +7,17 @@ import { EditorDraftProvider } from "@/components/editor/EditorDraftProvider/Edi
 import { GlossaryProvider } from "@/components/shared/GlossaryProvider/GlossaryProvider";
 import { createMemoryDraftStore } from "@/services/draft-store/client/createMemoryDraftStore";
 import type { QuizDraftStore } from "@/types/draft-store";
-import type { QuizDraft, QuizDraftTab } from "@/types/quiz-draft";
+import type {
+  QuizDraft,
+  QuizDraftIssue,
+  QuizDraftTab,
+} from "@/types/quiz-draft";
+import { EditorJumpContext } from "@/utils/editor/editorJumpContext";
 import {
   createTestDraft,
   QUESTION_ID,
 } from "@/utils/quiz-draft/quizDraft.fixtures";
-import { createReadySampleQuiz } from "@/utils/quiz-draft/sampleQuiz.fixtures";
+import { createReadySampleQuiz } from "@/utils/quiz-draft/sampleQuiz";
 import { validateQuizDraft } from "@/utils/quiz-draft/validation/validateQuizDraft";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
@@ -48,13 +53,18 @@ const renderShell = (
   {
     address = `/editor/${draft.id}`,
     store = createMemoryDraftStore(),
-  }: { address?: string; store?: QuizDraftStore } = {},
+    panels = PANELS,
+  }: {
+    address?: string;
+    store?: QuizDraftStore;
+    panels?: Record<QuizDraftTab, ReactNode>;
+  } = {},
 ) =>
   renderWithI18n(
     <MemoryRouter initialEntries={[address]}>
       <GlossaryProvider sampleQuizHref="/">
         <EditorDraftProvider store={store} draft={draft}>
-          <EditorShell panels={PANELS} />
+          <EditorShell panels={panels} />
         </EditorDraftProvider>
       </GlossaryProvider>
     </MemoryRouter>,
@@ -125,6 +135,42 @@ describe("<EditorShell />", () => {
         "aria-selected",
         "true",
       );
+      expect(
+        screen.getByRole("textbox", { name: "Treść pytania" }),
+      ).toHaveFocus();
+    });
+  });
+
+  describe("when an item of 'Do uzupełnienia' is chosen and its tab is drawn", () => {
+    it("gives the panel the pending item through the jump context, until the focus has moved", async () => {
+      const seen: (QuizDraftIssue | undefined)[] = [];
+      const Probe = () => {
+        seen.push(use(EditorJumpContext));
+        return (
+          <div data-editor-entity={QUESTION_ID}>
+            <textarea aria-label="Treść pytania" />
+          </div>
+        );
+      };
+
+      renderShell(createDraftWithEmptyQuestion(), {
+        panels: { ...PANELS, questions: <Probe /> },
+      });
+      fireEvent.click(screen.getByRole("button", { expanded: false }));
+      await act(async () => {
+        fireEvent.click(
+          within(
+            screen.getByRole("dialog", { name: /Do uzupełnienia/ }),
+          ).getByRole("button", { name: /Wpisz treść pytania/ }),
+        );
+      });
+
+      expect(seen[0]).toMatchObject({
+        code: "question.text",
+        tab: "questions",
+        entityId: QUESTION_ID,
+      });
+      expect(seen.at(-1)).toBeUndefined();
       expect(
         screen.getByRole("textbox", { name: "Treść pytania" }),
       ).toHaveFocus();

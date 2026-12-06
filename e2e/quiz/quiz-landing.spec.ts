@@ -47,12 +47,16 @@ test.describe("Feature: The landing page of a quiz", () => {
           .filter({
             has: page.getByRole("heading", { level: 2, name: "Podobne quizy" }),
           })
-          .getByRole("article"),
+          .getByRole("link"),
       ).toHaveCount(3);
-      // Under the example result and in the closing band.
+      // In the band, under the example result and in the closing band; the
+      // band's is on the first screen.
       await expect(
         page.getByRole("link", { name: "Rozwiąż quiz" }),
-      ).toHaveCount(2);
+      ).toHaveCount(3);
+      await expect(
+        page.getByRole("link", { name: "Rozwiąż quiz" }).first(),
+      ).toBeInViewport();
       for (const link of await page
         .getByRole("link", { name: "Rozwiąż quiz" })
         .all()) {
@@ -118,7 +122,10 @@ test.describe("Feature: The landing page of a quiz", () => {
   }) => {
     const examples = page.getByRole("group", { name: "Przykładowe wyniki" });
 
-    await test.step("Given the landing page of an identity quiz", async () => {
+    await test.step("Given the landing page of an identity quiz, for a visitor who asked for less motion", async () => {
+      // The examples do not move by themselves under reduced motion, so the
+      // first one stays chosen until the visitor picks another.
+      await page.emulateMedia({ reducedMotion: "reduce" });
       await mockSurveyApi(page, resultSurveyFixture, resultSectionsFixture);
       await openPage(page, LANDING_PATH);
     });
@@ -147,7 +154,6 @@ test.describe("Feature: The landing page of a quiz", () => {
           })
           .first(),
       ).toBeVisible();
-      await expect(page.getByText("Przykładowy wynik 1 z 3")).toBeVisible();
       // The quiz's name is the page's one h1; the example's is below it.
       await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
     });
@@ -167,7 +173,6 @@ test.describe("Feature: The landing page of a quiz", () => {
           })
           .first(),
       ).toBeVisible();
-      await expect(page.getByText("Przykładowy wynik 3 z 3")).toBeVisible();
       await expect(page).toHaveURL(LANDING_PATH);
     });
 
@@ -186,7 +191,7 @@ test.describe("Feature: The landing page of a quiz", () => {
 
     await test.step("And the gallery shows every identity the quiz can give", async () => {
       await expect(
-        page.getByRole("heading", { level: 2, name: "Kim możesz być" }),
+        page.getByRole("heading", { level: 2, name: "Tożsamości" }),
       ).toBeVisible();
       await expect(
         page
@@ -212,20 +217,25 @@ test.describe("Feature: The landing page of a quiz", () => {
       await openPage(page, LANDING_PATH);
     });
 
-    await test.step("Then the bar with the start stands at the bottom of the first screen", async () => {
+    await test.step("Then the band's start is on the first screen, and the bar gives way to it", async () => {
+      await expect(
+        page.getByRole("link", { name: "Rozwiąż quiz" }).first(),
+      ).toBeInViewport();
+      await expect(bar).toHaveAttribute("data-away", "true");
+      await expect(bar).toHaveAttribute("inert", "");
+    });
+
+    await test.step("When they scroll on to the identities, away from every start", async () => {
+      await page
+        .getByRole("heading", { level: 2, name: "Tożsamości" })
+        .scrollIntoViewIfNeeded();
+    });
+
+    await test.step("Then the bar with the start stands at the bottom of the screen", async () => {
       await expect(bar).toHaveAttribute("data-away", "false");
       await expect(
         bar.getByRole("link", { name: "Rozwiąż quiz" }),
       ).toBeVisible();
-    });
-
-    await test.step("When they scroll to the start under the example result", async () => {
-      await page.getByText(/^Przykładowy wynik 1 z/).scrollIntoViewIfNeeded();
-    });
-
-    await test.step("Then the bar gives way and cannot be reached", async () => {
-      await expect(bar).toHaveAttribute("data-away", "true");
-      await expect(bar).toHaveAttribute("inert", "");
     });
 
     await test.step("When they scroll to the end of the page", async () => {
@@ -247,20 +257,19 @@ test.describe("Feature: The landing page of a quiz", () => {
       has: page.getByRole("heading", { level: 2, name: "Podobne quizy" }),
     });
 
-    await test.step("Given a visitor is on the landing page of the presidential quiz", async () => {
-      await openPage(page, "/quizzes/prezydencki2025");
+    await test.step("Given a visitor is on the landing page of a social quiz", async () => {
+      await openPage(page, "/quizzes/kraje-starozytne");
     });
 
-    await test.step("Then three quizzes are offered, the identity quiz first", async () => {
-      await expect(similar.getByRole("article")).toHaveCount(3);
+    await test.step("Then three quizzes are offered, the most popular of its kind first: the identity quiz", async () => {
+      await expect(similar.getByRole("link")).toHaveCount(3);
+      await expect(similar.getByRole("link").first()).toHaveAccessibleName(
+        "Quiz Tożsamościowy",
+      );
     });
 
-    await test.step("When they start the identity quiz", async () => {
-      await similar
-        .getByRole("article")
-        .first()
-        .getByRole("link", { name: "Rozpocznij quiz" })
-        .click();
+    await test.step("When they open the identity quiz", async () => {
+      await similar.getByRole("link").first().click();
     });
 
     await test.step("Then its landing page opens", async () => {
@@ -358,31 +367,36 @@ test.describe("Feature: The landing page of a quiz", () => {
     const examples = page.getByRole("group", { name: "Przykładowe wyniki" });
 
     await test.step("Given a visitor opens the landing page of an identity quiz on a phone", async () => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
       await page.setViewportSize({ width: 360, height: 740 });
       await mockSurveyApi(page, resultSurveyFixture, resultSectionsFixture);
       await openPage(page, LANDING_PATH);
     });
 
-    await test.step("Then the example chips stand in one row that scrolls", async () => {
+    await test.step("Then the examples are three big symbols in one row, all in view", async () => {
       await expect(examples.getByRole("button")).toHaveCount(3);
 
-      const tops = await examples
-        .getByRole("button")
-        .evaluateAll((chips) =>
-          chips.map((chip) => chip.getBoundingClientRect().top),
-        );
+      // The chosen symbol is a little bigger, so the row is measured by the
+      // symbols' middles.
+      const middles = await examples.getByRole("button").evaluateAll((chips) =>
+        chips.map((chip) => {
+          const { top, height } = chip.getBoundingClientRect();
 
-      expect(new Set(tops).size).toBe(1);
-      expect(
-        await examples.evaluate((row) => row.scrollWidth > row.clientWidth),
-      ).toBe(true);
+          return Math.round(top + height / 2);
+        }),
+      );
+
+      expect(new Set(middles).size).toBe(1);
+      for (const chip of await examples.getByRole("button").all()) {
+        await expect(chip).toBeInViewport({ ratio: 1 });
+      }
     });
 
     await test.step("When they choose the last example", async () => {
       await examples.getByRole("button").last().click();
     });
 
-    await test.step("Then that chip is pressed and brought into the row's view", async () => {
+    await test.step("Then that symbol is pressed", async () => {
       const chip = examples.getByRole("button").last();
 
       await expect(chip).toHaveAttribute("aria-pressed", "true");
@@ -398,6 +412,46 @@ test.describe("Feature: The landing page of a quiz", () => {
         page.getByRole("button", { name: "Pokaż mniej" }),
       ).toHaveAttribute("aria-expanded", "true");
       await expect(page).toHaveURL(LANDING_PATH);
+    });
+  });
+
+  test("Scenario: The examples move on by themselves until the visitor picks one", async ({
+    page,
+  }) => {
+    const examples = page.getByRole("group", { name: "Przykładowe wyniki" });
+
+    await test.step("Given the landing page of an identity quiz, on the page's own clock", async () => {
+      await page.clock.install();
+      await mockSurveyApi(page, resultSurveyFixture, resultSectionsFixture);
+      await openPage(page, LANDING_PATH);
+      await expect(examples.getByRole("button").first()).toHaveAttribute(
+        "aria-pressed",
+        "true",
+      );
+    });
+
+    await test.step("When a few seconds pass", async () => {
+      await page.clock.fastForward(5000);
+    });
+
+    await test.step("Then the second example is chosen by itself", async () => {
+      await expect(examples.getByRole("button").nth(1)).toHaveAttribute(
+        "aria-pressed",
+        "true",
+      );
+    });
+
+    await test.step("When the visitor picks the first one and moves away, and more time passes", async () => {
+      await examples.getByRole("button").first().click();
+      await page.mouse.move(0, 0);
+      await page.clock.fastForward(20_000);
+    });
+
+    await test.step("Then the first one stays chosen", async () => {
+      await expect(examples.getByRole("button").first()).toHaveAttribute(
+        "aria-pressed",
+        "true",
+      );
     });
   });
 

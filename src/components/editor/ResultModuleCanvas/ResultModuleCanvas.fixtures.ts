@@ -1,6 +1,6 @@
 import type { QuizDraftIssue } from "@/types/quiz-draft";
 import type { Survey } from "@/types/survey";
-import { createReadySampleQuiz } from "@/utils/quiz-draft/sampleQuiz.fixtures";
+import { createReadySampleQuiz } from "@/utils/quiz-draft/sampleQuiz";
 import { toAppSurvey } from "@/utils/quiz-draft/to-app/toAppSurvey";
 import { validateQuizDraft } from "@/utils/quiz-draft/validation/validateQuizDraft";
 

@@ -1,10 +1,9 @@
 import { useLingui } from "@lingui/react/macro";
 import { useEffect } from "react";
-
+import { AnswerStepIcon } from "@/components/editor/AnswerStepIcon/AnswerStepIcon";
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import { POP_IN_CLASS_NAME, TINT_CLASS_NAME } from "@/constants/motion";
 import { ANSWER_STEPS } from "@/constants/quiz-draft";
-import { AnswerStepIcon } from "../AnswerStepIcon/AnswerStepIcon";
 import type { AnswerStepOptionsProps } from "./AnswerStepOptions.types";
 
 // The choices of an answer's step in a row under the answer, each a 36 px

@@ -24,6 +24,7 @@ export type MapLayer = "both" | "halo" | "marker";
 export interface CompassMapOther {
   orientation?: Orientation;
   position: CompassMapPoint;
+  region?: CompassMapPoint[]; // their uncertainty region, drawn in their colour in place of their halo. Absent or fewer than 3 points = the halo
 }
 
 export interface CompassMapProps {
