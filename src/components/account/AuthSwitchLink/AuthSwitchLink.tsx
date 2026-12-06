@@ -7,7 +7,9 @@ import type { AuthSwitchLinkProps } from "./AuthSwitchLink.types";
 // another page, or a button that changes the card in place.
 export const AuthSwitchLink = (props: AuthSwitchLinkProps) => (
   <div className="flex flex-col items-stretch gap-1">
-    <p className="text-center text-sm leading-5">{props.question}</p>
+    {props.question && (
+      <p className="text-center text-sm leading-5">{props.question}</p>
+    )}
     {props.to === undefined ? (
       <button
         type="button"
