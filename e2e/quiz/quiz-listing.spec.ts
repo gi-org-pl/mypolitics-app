@@ -2,6 +2,20 @@ import { expect, type Page, test } from "@playwright/test";
 
 import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
 import { openPage } from "../layout/openPage";
+import {
+  HAPPY_PATH_WINDOWS,
+  LAPTOP_WINDOW,
+  PHONE_WINDOW,
+} from "../layout/windows";
+import {
+  expectListedQuizzes as expectQuizzesOfTab,
+  expectToolbarShowsNarrowing,
+  FILTERS,
+  getSearchField,
+  NARROWING,
+  narrowQuizList,
+  typeSearch,
+} from "./quizListToolbar";
 
 startWithDecidedConsent();
 
@@ -25,10 +39,6 @@ const ALL_QUIZZES = [
   "Polityka USA",
   "Test męskości",
 ];
-const SEARCH = "lata";
-const SEARCH_RESULT = "Polskie Lata 90.";
-const ALL_QUIZZES_TILE = /^Wszystkie quizy/;
-const FILTERS = "Filtry";
 const IDENTITY_FILTER = /^Tożsamość/;
 const IDENTITY_CHIP = "Usuń filtr Wynik: Tożsamość";
 const IDENTITY_QUIZZES = ["Quiz Tożsamościowy"];
@@ -37,58 +47,55 @@ const CLEAR_ALL = "Wyczyść wyszukiwanie i filtry";
 // What React reports when the first render in the browser differs from the
 // prerendered HTML; a production build reports it by number.
 const HYDRATION_ERROR = /hydrat|Minified React error #(418|423|425)/i;
-const WIDE_WINDOW = { width: 1280, height: 900 };
-const NARROW_WINDOW = { width: 360, height: 740 };
 
-// The quizzes of the list in their order: each card is one link, named by
-// its quiz.
-const expectListedQuizzes = async (page: Page, quizzes: string[]) => {
-  const cards = page
-    .getByRole("tabpanel", { name: ALL_TAB })
-    .locator('a[href^="/quizzes/"]');
-
-  await expect(cards).toHaveCount(quizzes.length);
-  for (const [index, name] of quizzes.entries()) {
-    await expect(cards.nth(index)).toHaveAccessibleName(name);
-  }
-};
+// The quizzes of the list in their order, under the tab of all quizzes.
+const expectListedQuizzes = (page: Page, quizzes: string[]) =>
+  expectQuizzesOfTab(page, ALL_TAB, quizzes);
 
 test.describe("Feature: The list of all quizzes", () => {
-  test("Scenario: A visitor opens all quizzes from the home page with a search", async ({
-    page,
-  }) => {
-    const main = page.getByRole("main");
+  for (const window of HAPPY_PATH_WINDOWS) {
+    test(`Scenario: A visitor narrows all quizzes and keeps them on reload (${window.label})`, async ({
+      page,
+    }) => {
+      const main = page.getByRole("main");
 
-    await test.step(`Given a user searched for "${SEARCH}" on the home page`, async () => {
-      await page.setViewportSize(WIDE_WINDOW);
-      await openPage(page, "/");
-      await main.getByRole("searchbox", { name: "Szukaj" }).fill(SEARCH);
-      await expect(page).toHaveURL(`/?q=${SEARCH}`);
-    });
+      await test.step(`Given a user opens the list of all quizzes on a ${window.name}`, async () => {
+        await page.setViewportSize(window.size);
+        await openPage(page, LIST_PATH);
+      });
 
-    await test.step("When they open the tile of all quizzes", async () => {
-      await main.getByRole("link", { name: ALL_QUIZZES_TILE }).click();
-    });
+      // On a phone the header's links are in its menu.
+      if (!window.isPhone) {
+        await test.step('Then the header marks "Quizy" as the current page', async () => {
+          await expect(
+            page
+              .getByRole("banner")
+              .getByRole("link", { name: "Quizy", exact: true }),
+          ).toHaveAttribute("aria-current", "page");
+        });
+      }
 
-    await test.step("Then the list of all quizzes holds the same search and only its match", async () => {
-      await expect(page).toHaveURL(`${LIST_PATH}?q=${SEARCH}`);
-      await expect(
-        main.getByRole("heading", { level: 1, name: HEADING }),
-      ).toBeVisible();
-      await expect(main.getByRole("searchbox", { name: "Szukaj" })).toHaveValue(
-        SEARCH,
-      );
-      await expectListedQuizzes(page, [SEARCH_RESULT]);
-    });
+      await narrowQuizList(page, window, LIST_PATH);
 
-    await test.step('And the header marks "Quizy" as the current page', async () => {
-      await expect(
-        page
-          .getByRole("banner")
-          .getByRole("link", { name: "Quizy", exact: true }),
-      ).toHaveAttribute("aria-current", "page");
+      await test.step("And a chip names each chosen filter", async () => {
+        for (const name of NARROWING.chips) {
+          await expect(main.getByRole("button", { name })).toBeVisible();
+        }
+      });
+
+      await test.step("When they reload the page", async () => {
+        await page.reload();
+      });
+
+      await test.step("Then every control still shows the choice and the same quizzes are listed", async () => {
+        await expectToolbarShowsNarrowing(page, window);
+        for (const name of NARROWING.chips) {
+          await expect(main.getByRole("button", { name })).toBeVisible();
+        }
+        await expectQuizzesOfTab(page, NARROWING.tab, NARROWING.quizzes);
+      });
     });
-  });
+  }
 
   test("Scenario: A visitor filters all quizzes and takes the filter back", async ({
     page,
@@ -96,7 +103,7 @@ test.describe("Feature: The list of all quizzes", () => {
     const main = page.getByRole("main");
 
     await test.step("Given a user opens the list of all quizzes", async () => {
-      await page.setViewportSize(WIDE_WINDOW);
+      await page.setViewportSize(LAPTOP_WINDOW.size);
       await openPage(page, LIST_PATH);
     });
 
@@ -141,20 +148,16 @@ test.describe("Feature: The list of all quizzes", () => {
     const main = page.getByRole("main");
 
     await test.step("Given a user opens the list of all quizzes", async () => {
-      await page.setViewportSize(WIDE_WINDOW);
+      await page.setViewportSize(LAPTOP_WINDOW.size);
       await openPage(page, LIST_PATH);
     });
 
     await test.step(`When they type "${MISSING_SEARCH}" key by key`, async () => {
-      await main
-        .getByRole("searchbox", { name: "Szukaj" })
-        .pressSequentially(MISSING_SEARCH);
+      await typeSearch(page, MISSING_SEARCH);
     });
 
     await test.step("Then the field keeps both words and the empty state quotes them", async () => {
-      await expect(main.getByRole("searchbox", { name: "Szukaj" })).toHaveValue(
-        MISSING_SEARCH,
-      );
+      await expect(getSearchField(page)).toHaveValue(MISSING_SEARCH);
       await expect(
         main.getByRole("heading", {
           name: `Nie znaleźliśmy quizu „${MISSING_SEARCH}”`,
@@ -168,9 +171,7 @@ test.describe("Feature: The list of all quizzes", () => {
 
     await test.step("Then the address is plain again and every quiz is listed", async () => {
       await expect(page).toHaveURL(LIST_PATH);
-      await expect(main.getByRole("searchbox", { name: "Szukaj" })).toHaveValue(
-        "",
-      );
+      await expect(getSearchField(page)).toHaveValue("");
       await expectListedQuizzes(page, ALL_QUIZZES);
     });
   });
@@ -186,7 +187,7 @@ test.describe("Feature: The list of all quizzes", () => {
     page.on("pageerror", (error) => errors.push(error.message));
 
     await test.step("Given a user opens a link to the list narrowed to a result kind", async () => {
-      await page.setViewportSize(WIDE_WINDOW);
+      await page.setViewportSize(LAPTOP_WINDOW.size);
       await openPage(page, `${LIST_PATH}?wynik=identity`);
     });
 
@@ -203,7 +204,7 @@ test.describe("Feature: The list of all quizzes", () => {
     page,
   }) => {
     await test.step("Given a user opens the list of all quizzes on a phone", async () => {
-      await page.setViewportSize(NARROW_WINDOW);
+      await page.setViewportSize(PHONE_WINDOW.size);
       await openPage(page, LIST_PATH);
     });
 
