@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import type { AuthSession } from "@/types/auth";
 import type { QuizDraftStore } from "@/types/draft-store";
@@ -32,6 +32,11 @@ export const useMyQuizzes = (
   const [drafts, setDrafts] = useState<MyQuiz[] | undefined>(undefined);
   const [account, setAccount] = useState<AccountPart>(LOADING);
   const [attempt, setAttempt] = useState(0);
+  // The latest loader, read when the account is asked: a loader written
+  // inline by the page is a new function on every render, and must not ask
+  // the account again each time.
+  const loadOwnedRef = useRef(loadOwned);
+  loadOwnedRef.current = loadOwned;
 
   useEffect(() => {
     let isCurrent = true;
@@ -71,7 +76,7 @@ export const useMyQuizzes = (
 
     let isCurrent = true;
     setAccount(LOADING);
-    loadOwned().then(
+    loadOwnedRef.current().then(
       (owned) => {
         if (!isCurrent) return;
         setAccount(
@@ -89,7 +94,7 @@ export const useMyQuizzes = (
       isCurrent = false;
     };
     // `attempt` asks again after a failure.
-  }, [isKnown, isSignedIn, loadOwned, attempt]);
+  }, [isKnown, isSignedIn, attempt]);
 
   const retry = useCallback(() => setAttempt((count) => count + 1), []);
   const quizzes = useMemo(
