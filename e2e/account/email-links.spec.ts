@@ -20,6 +20,10 @@ test.describe("Feature: The pages of the e-mail links", () => {
 
     await test.step("When they ask for a new password", async () => {
       await page.getByRole("link", { name: "Nie pamiętasz hasła?" }).click();
+      // The sign-in card has an "E-mail" field too: wait for the new page.
+      await expect(
+        page.getByRole("heading", { level: 1, name: "Nie pamiętasz hasła?" }),
+      ).toBeVisible();
       await page.getByLabel("E-mail").fill("ala.nowak@example.com");
       await page.getByRole("button", { name: "Wyślij link" }).click();
     });
