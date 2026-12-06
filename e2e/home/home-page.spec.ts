@@ -391,6 +391,32 @@ test.describe("Feature: Home page", () => {
     });
   });
 
+  test("Scenario: A visitor types a search and picks a tab at once", async ({
+    page,
+  }) => {
+    const main = page.getByRole("main");
+
+    await test.step("Given a user opens the home page", async () => {
+      await page.setViewportSize(WIDE_WINDOW);
+      await openHomePage(page);
+    });
+
+    await test.step(`When they type "${SEARCH}" and choose the social tab right after`, async () => {
+      await main
+        .getByRole("searchbox", { name: "Szukaj" })
+        .pressSequentially(SEARCH);
+      await getTab(page, SOCIAL_TAB).click();
+    });
+
+    await test.step("Then both the search and the tab stay, in the field and in the address", async () => {
+      await expect(page).toHaveURL(`/?q=${SEARCH}&kategoria=social`);
+      await expect(main.getByRole("searchbox", { name: "Szukaj" })).toHaveValue(
+        SEARCH,
+      );
+      await expectListedQuizzes(page, SOCIAL_TAB, [SEARCH_RESULT]);
+    });
+  });
+
   test("Scenario: A visitor sees the toolbar on a tablet", async ({ page }) => {
     const main = page.getByRole("main");
 

@@ -41,6 +41,40 @@ describe("useQuizFilters()", () => {
     });
   });
 
+  describe("when a second change comes before the first one is in the address", () => {
+    it("keeps both", () => {
+      const { result } = render("/");
+
+      act(() => {
+        const { changeFilters } = result.current;
+
+        changeFilters({ query: "lata" });
+        changeFilters({ category: "social" });
+      });
+
+      expect(result.current.filters).toEqual({
+        ...DEFAULT_QUIZ_FILTERS,
+        query: "lata",
+        category: "social",
+      });
+    });
+  });
+
+  describe("when the address changes on its own after a change", () => {
+    it("takes the filters of the address for the next change", () => {
+      const { result } = render("/");
+
+      act(() => result.current.changeFilters({ query: "lata" }));
+      act(() => result.current.clearFilters());
+      act(() => result.current.changeFilters({ sort: "newest" }));
+
+      expect(result.current.filters).toEqual({
+        ...DEFAULT_QUIZ_FILTERS,
+        sort: "newest",
+      });
+    });
+  });
+
   describe("when the filters are cleared", () => {
     it("takes every filter out of the address", () => {
       const { result } = render("/?q=lata&sort=newest&ref=mail");
