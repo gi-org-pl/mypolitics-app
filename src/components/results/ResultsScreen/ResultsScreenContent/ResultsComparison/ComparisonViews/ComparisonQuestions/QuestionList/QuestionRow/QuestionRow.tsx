@@ -2,11 +2,11 @@ import { useLingui } from "@lingui/react/macro";
 import { useId } from "react";
 
 import chevronDownIcon from "@/assets/icons/chevron-down.svg";
+import { AnswerScale } from "@/components/results/AnswerScale/AnswerScale";
 import { AGREEMENT_LABELS } from "@/constants/comparison";
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import { BUTTON_ICON_MASK_CLASS_NAME } from "@/constants/icon";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
-import { AnswerScale } from "@/components/results/AnswerScale/AnswerScale";
 import {
   ROW_SIDES_CLASS_NAME,
   ROW_TINT_CLASS_NAMES,
