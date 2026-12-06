@@ -1,5 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 
+import { getMyQuizKey } from "@/utils/my-quizzes/getMyQuizKey";
+
 import { MyQuizItem } from "./MyQuizItem/MyQuizItem";
 import { MyQuizzesAccountRow } from "./MyQuizzesAccountRow/MyQuizzesAccountRow";
 import { MyQuizzesEmpty } from "./MyQuizzesEmpty/MyQuizzesEmpty";
@@ -21,9 +23,11 @@ export const MyQuizzesList = ({
   isEmpty,
   account,
   layout,
-  copyingId,
+  busy,
+  failure,
   loadPreview,
-  onCopy,
+  handlers,
+  onDismissFailure,
   onRetry,
 }: MyQuizzesListProps) => {
   const { t } = useLingui();
@@ -45,17 +49,23 @@ export const MyQuizzesList = ({
           <MyQuizzesEmpty layout={layout} />
         </li>
       )}
-      {quizzes.map((quiz) => (
-        <li key={`${quiz.source}-${quiz.id}`}>
-          <MyQuizItem
-            quiz={quiz}
-            layout={layout}
-            isCopying={copyingId === quiz.id}
-            loadPreview={loadPreview}
-            onCopy={onCopy}
-          />
-        </li>
-      ))}
+      {quizzes.map((quiz) => {
+        const key = getMyQuizKey(quiz);
+
+        return (
+          <li key={key}>
+            <MyQuizItem
+              quiz={quiz}
+              layout={layout}
+              busy={busy?.quizKey === key ? busy.kind : undefined}
+              failure={failure?.quizKey === key ? failure : undefined}
+              loadPreview={loadPreview}
+              handlers={handlers}
+              onDismissFailure={onDismissFailure}
+            />
+          </li>
+        );
+      })}
       {!isLoading && account === "loading" && (
         <li>
           <MyQuizzesSkeleton layout={layout} />
