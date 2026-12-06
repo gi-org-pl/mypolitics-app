@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 
 import { MFA_NOT_ENABLED_MESSAGE } from "@/constants/admin";
 import { changeAccountStatus } from "@/services/admin/client/changeAccountStatus";
@@ -28,6 +28,14 @@ export interface AdminAccountRequests {
   ) => Promise<AccountMfaResetOutcome>;
 }
 
+interface ActionsState {
+  accountId: string;
+  dialog?: AdminAccountDialog;
+  isSending: boolean;
+  failure?: AdminFailure;
+  notice?: AdminAccountNotice;
+}
+
 const REQUESTS: AdminAccountRequests = {
   changeStatus: (accountId, status, reason) =>
     changeAccountStatus(getAdminHttpClient(), accountId, status, reason),
@@ -45,6 +53,10 @@ const REQUESTS: AdminAccountRequests = {
 // other refusal (409) means the account changed meanwhile: the dialog
 // closes, the account is read again and the view says so. Any other
 // failure stays in the dialog, so the step can be tried again.
+// The state belongs to one account: the route stays mounted when a link of
+// the history opens another account, so there nothing carries over - no
+// dialog, notice or failure - and a request still running for the account
+// left behind settles into nothing.
 export const useAdminAccountActions = ({
   accountId,
   onChanged,
@@ -58,33 +70,52 @@ export const useAdminAccountActions = ({
   onStale: () => void;
   requests?: AdminAccountRequests;
 }) => {
-  const [dialog, setDialog] = useState<AdminAccountDialog>();
-  const [isSending, setIsSending] = useState(false);
-  const [failure, setFailure] = useState<AdminFailure>();
-  const [notice, setNotice] = useState<AdminAccountNotice>();
+  const [stored, setStored] = useState<ActionsState>({
+    accountId,
+    isSending: false,
+  });
+  const state: ActionsState =
+    stored.accountId === accountId ? stored : { accountId, isSending: false };
+  const shownAccountId = useRef(accountId);
 
-  const open = useCallback((next: AdminAccountDialog) => {
-    setFailure(undefined);
-    setDialog(next);
-  }, []);
+  shownAccountId.current = accountId;
 
-  const close = useCallback(() => {
-    setDialog(undefined);
-    setFailure(undefined);
-  }, []);
+  // Changes the state of this account, starting from nothing when the
+  // stored one is of another account.
+  const update = useCallback(
+    (change: Partial<Omit<ActionsState, "accountId">>) =>
+      setStored((previous) => ({
+        ...(previous.accountId === accountId ? previous : { isSending: false }),
+        ...change,
+        accountId,
+      })),
+    [accountId],
+  );
+
+  const open = useCallback(
+    (next: AdminAccountDialog) => update({ dialog: next, failure: undefined }),
+    [update],
+  );
+
+  const close = useCallback(
+    () => update({ dialog: undefined, failure: undefined }),
+    [update],
+  );
 
   const settle = (outcome: AdminFailure) => {
-    setIsSending(false);
-
     if (outcome.kind === "conflict" && !toAccountConflictMessage(outcome)) {
-      close();
-      setNotice("conflict");
+      update({
+        isSending: false,
+        dialog: undefined,
+        failure: undefined,
+        notice: "conflict",
+      });
       onStale();
 
       return;
     }
 
-    setFailure(outcome);
+    update({ isSending: false, failure: outcome });
 
     if (
       outcome.kind === "conflict" &&
@@ -93,19 +124,23 @@ export const useAdminAccountActions = ({
       onStale();
   };
 
-  const done = (step: AdminAccountDialog) => {
-    setIsSending(false);
-    close();
-    setNotice(step);
-  };
+  const done = (step: AdminAccountDialog) =>
+    update({
+      isSending: false,
+      dialog: undefined,
+      failure: undefined,
+      notice: step,
+    });
 
   const confirm = async (step: AdminAccountDialog, reason: string) => {
-    setIsSending(true);
-    setFailure(undefined);
+    const isStillShown = () => shownAccountId.current === accountId;
+
+    update({ isSending: true, failure: undefined });
 
     if (step === "mfa-reset") {
       const outcome = await requests.resetMfa(accountId, reason.trim());
 
+      if (!isStillShown()) return;
       if (outcome.kind !== "reset") return settle(outcome);
 
       done(step);
@@ -120,11 +155,14 @@ export const useAdminAccountActions = ({
       reason.trim(),
     );
 
+    if (!isStillShown()) return;
     if (outcome.kind !== "changed") return settle(outcome);
 
     done(step);
     onChanged(outcome.account);
   };
+
+  const { dialog, isSending, failure, notice } = state;
 
   return { dialog, isSending, failure, notice, open, close, confirm };
 };

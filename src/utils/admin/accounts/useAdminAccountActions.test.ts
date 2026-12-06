@@ -3,7 +3,11 @@ import { describe, expect, it, vi } from "vitest";
 
 import { changeAccountStatus } from "@/services/admin/client/changeAccountStatus";
 import { resetAccountMfa } from "@/services/admin/client/resetAccountMfa";
-import type { AdminAccount } from "@/types/admin";
+import type {
+  AccountMfaResetOutcome,
+  AccountStatusOutcome,
+  AdminAccount,
+} from "@/types/admin";
 
 import {
   type AdminAccountRequests,
@@ -179,6 +183,126 @@ describe("useAdminAccountActions()", () => {
       act(() => result.current.open("suspend"));
 
       expect(result.current.failure).toBeUndefined();
+    });
+  });
+
+  describe("when a link of the history opens another account", () => {
+    // The hook of one route, which stays mounted from one account to the next.
+    const setupOnRoute = (requests: Partial<AdminAccountRequests> = {}) => {
+      const handlers = {
+        onChanged: vi.fn(),
+        onReset: vi.fn(),
+        onStale: vi.fn(),
+      };
+      const hook = renderHook(
+        ({ accountId }) =>
+          useAdminAccountActions({
+            accountId,
+            ...handlers,
+            requests: {
+              changeStatus: vi.fn(async (_, status) => ({
+                kind: "changed" as const,
+                account: { ...ACCOUNT, status },
+              })),
+              resetMfa: vi.fn(async () => ({ kind: "reset" as const })),
+              ...requests,
+            },
+          }),
+        { initialProps: { accountId: "a1" } },
+      );
+
+      return { ...hook, ...handlers };
+    };
+
+    it("carries over no notice, failure or dialog of the account left behind", async () => {
+      const { result, rerender } = setupOnRoute({
+        resetMfa: async () => ({ kind: "failed" }),
+      });
+
+      act(() => result.current.open("suspend"));
+      await act(() => result.current.confirm("suspend", "Spam."));
+      act(() => result.current.open("mfa-reset"));
+      await act(() => result.current.confirm("mfa-reset", "Telefon."));
+
+      expect(result.current.notice).toBe("suspend");
+      expect(result.current.failure).toEqual({ kind: "failed" });
+
+      rerender({ accountId: "a2" });
+
+      expect(result.current.notice).toBeUndefined();
+      expect(result.current.failure).toBeUndefined();
+      expect(result.current.dialog).toBeUndefined();
+      expect(result.current.isSending).toBe(false);
+    });
+
+    it("lets a request still running for the account left behind settle into nothing", async () => {
+      let answer: (outcome: AccountStatusOutcome) => void = () => undefined;
+      const { result, rerender, onChanged, onStale } = setupOnRoute({
+        changeStatus: () =>
+          new Promise<AccountStatusOutcome>((resolve) => {
+            answer = resolve;
+          }),
+      });
+
+      act(() => result.current.open("suspend"));
+
+      let sent: Promise<void> = Promise.resolve();
+
+      act(() => {
+        sent = result.current.confirm("suspend", "Spam.");
+      });
+      rerender({ accountId: "a2" });
+      await act(async () => {
+        answer({
+          kind: "changed",
+          account: { ...ACCOUNT, status: "SUSPENDED" },
+        });
+        await sent;
+      });
+
+      expect(onChanged).not.toHaveBeenCalled();
+      expect(onStale).not.toHaveBeenCalled();
+      expect(result.current.notice).toBeUndefined();
+      expect(result.current.isSending).toBe(false);
+    });
+
+    it("lets a two-step reset still running for the account left behind settle into nothing", async () => {
+      let answer: (outcome: AccountMfaResetOutcome) => void = () => undefined;
+      const { result, rerender, onReset } = setupOnRoute({
+        resetMfa: () =>
+          new Promise<AccountMfaResetOutcome>((resolve) => {
+            answer = resolve;
+          }),
+      });
+
+      let sent: Promise<void> = Promise.resolve();
+
+      act(() => {
+        sent = result.current.confirm("mfa-reset", "Telefon.");
+      });
+      rerender({ accountId: "a2" });
+      await act(async () => {
+        answer({ kind: "reset" });
+        await sent;
+      });
+
+      expect(onReset).not.toHaveBeenCalled();
+      expect(result.current.notice).toBeUndefined();
+    });
+
+    it("keeps the steps of the new account working", async () => {
+      const { result, rerender, onChanged } = setupOnRoute();
+
+      rerender({ accountId: "a2" });
+      act(() => result.current.open("suspend"));
+
+      expect(result.current.dialog).toBe("suspend");
+
+      await act(() => result.current.confirm("suspend", "Spam."));
+
+      expect(onChanged).toHaveBeenCalledTimes(1);
+      expect(result.current.notice).toBe("suspend");
+      expect(result.current.dialog).toBeUndefined();
     });
   });
 
