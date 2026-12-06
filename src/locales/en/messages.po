@@ -54,6 +54,9 @@ msgstr "My quizzes"
 msgid "Wymieńcie się identyfikatorami wyników i zobaczcie, gdzie się różnicie."
 msgstr "Swap the identifiers of your results and see where you differ."
 
+msgid "Opublikowany"
+msgstr "Published"
+
 msgid "Dalej"
 msgstr "Continue"
 
@@ -154,6 +157,9 @@ msgstr "Module"
 #~ msgid "Czekamy na {ownerName}…"
 #~ msgstr "Waiting for {ownerName}…"
 
+msgid "Szukaj quizu"
+msgstr "Search quizzes"
+
 msgid "Gotowe do wysłania · zapisano"
 msgstr "Ready to send · saved"
 
@@ -252,6 +258,9 @@ msgstr "“{leading}” or “{other}”? At this stage of the quiz you are clos
 
 msgid "{trait} - wspólna z: {name}"
 msgstr "{trait} - shared with {name}"
+
+msgid "Ta część jest dla administratorów myPolitics."
+msgstr "This part is for myPolitics admins."
 
 #. placeholder {0}: state.ticked.length
 msgid "Gotowe ({0})"
@@ -947,6 +956,9 @@ msgstr "Well, well"
 msgid "w prawo"
 msgstr "right"
 
+msgid "Nic nie czeka na sprawdzenie"
+msgstr "Nothing is waiting for review"
+
 msgid "Uwagi ze sprawdzenia"
 msgstr "Notes from the review"
 
@@ -1087,6 +1099,9 @@ msgstr "Copying failed. Select the identifier and copy it by hand."
 msgid "Logowanie dwuetapowe"
 msgstr "Two-step sign-in"
 
+msgid "Szkice"
+msgstr "Drafts"
+
 msgid "<0>Masz pytania?</0> Zapraszamy do kontaktu!"
 msgstr "<0>Any questions?</0> Get in touch!"
 
@@ -1095,6 +1110,9 @@ msgstr "We care about your privacy. The data of your Google account (including y
 
 msgid "Odpowiedzi"
 msgstr "Answers"
+
+msgid "Zaloguj się przez Google"
+msgstr "Sign in with Google"
 
 msgid "Nie udało się zalogować przez {inflectedName}. Spróbuj za chwilę."
 msgstr "Signing in with {inflectedName} did not work. Try again in a moment."
@@ -1191,6 +1209,9 @@ msgstr "Now that is a surprise!"
 msgid "Nie ma jeszcze quizów tego rodzaju."
 msgstr "There are no quizzes of this kind yet."
 
+msgid "Panel administratorów myPolitics: sprawdzanie quizów przed publikacją i konta osób, które je tworzą."
+msgstr "The myPolitics admin panel: reviewing quizzes before they are published, and the accounts of the people who make them."
+
 msgid "Twoje dane pozostaną całkowicie anonimowe."
 msgstr "Your data stays completely anonymous."
 
@@ -1262,6 +1283,9 @@ msgstr "Differences"
 msgid "{label} (otwiera się w nowej karcie)"
 msgstr "{label} (opens in a new tab)"
 
+msgid "Wczytujemy quizy"
+msgstr "Loading quizzes"
+
 msgid "{none}: nie wpływa na kompas."
 msgstr "{none}: no effect on the compass."
 
@@ -1271,6 +1295,9 @@ msgstr "Only {percent}% of people are against the thesis “{thesis}”."
 
 msgid "Zmień orientację: {name}"
 msgstr "Change the orientation: {name}"
+
+msgid "Nie udało się wczytać"
+msgstr "Could not load"
 
 msgid "Mam ukończone 16 lat."
 msgstr "I am 16 or older."
@@ -1315,6 +1342,9 @@ msgstr "Build mode"
 
 msgid "Własna odpowiedź"
 msgstr "Custom answer"
+
+msgid "Opublikowane"
+msgstr "Published"
 
 msgid "„{start}” i „{end}”: wyższy wynik po stronie „{leading}”"
 msgstr "“{start}” and “{end}”: the higher score is on the “{leading}” side"
@@ -1370,6 +1400,9 @@ msgctxt "checkpoint-position-puzzle-hit"
 msgid "Postać najbliższa Twoim odpowiedziom to jak dotąd {position}."
 msgstr "So far the character closest to your answers is {position}."
 
+msgid "Uprawnienia administratora działają po zalogowaniu kontem Google fundacji."
+msgstr "Admin rights work after signing in with the foundation's Google account."
+
 #~ msgid "Dbamy o Twoją prywatność. Dane z konta X (w tym adres e-mail) nigdy nie będą powiązane z danymi o Twoich poglądach."
 #~ msgstr "We care about your privacy. The data of your X account (including your e-mail address) will never be linked to data about your views."
 
@@ -1378,6 +1411,9 @@ msgstr "The questions stay, without a category - you will pick a new one for the
 
 msgid "2137values"
 msgstr "2137values"
+
+msgid "Konta"
+msgstr "Accounts"
 
 msgid "Przejdź"
 msgstr "Go"
@@ -1504,6 +1540,9 @@ msgstr "Note"
 
 #~ msgid "Orientacja najbliższa uczestnikowi, pokazana jako postać z opisem."
 #~ msgstr "The orientation closest to the participant, shown as a figure with a description."
+
+msgid "Moderacja"
+msgstr "Moderation"
 
 msgid "Jest użyta w module {modules}. Zniknie z niego. Orientacje z końców osi zostaną."
 msgstr "It is used in the module {modules}. It will disappear from it. The orientations at its ends stay."
@@ -1633,6 +1672,9 @@ msgstr "Matching"
 msgid "Konto"
 msgstr "Account"
 
+msgid "Części panelu"
+msgstr "Parts of the panel"
+
 msgctxt "checkpoint-axis-puzzle-hit"
 msgid "Znasz siebie"
 msgstr "You know yourself"
@@ -1744,6 +1786,9 @@ msgstr "myPolitics"
 msgid "Ten sam stopień skali co odpowiedź wyżej"
 msgstr "The same scale step as an answer above"
 
+msgid "Brak quizów"
+msgstr "No quizzes"
+
 msgid "Dwie przeciwne strony i wynik między nimi"
 msgstr "Two opposite sides and the result between them"
 
@@ -1849,6 +1894,9 @@ msgstr "{0} is already in: {1}. Nothing changed."
 
 msgid "Dokumenty"
 msgstr "Documents"
+
+msgid "Nic nie pasuje do wyszukiwania"
+msgstr "Nothing matches the search"
 
 msgid "Nic nie pasuje do wyszukiwania."
 msgstr "Nothing matches the search."
@@ -2110,6 +2158,9 @@ msgstr "myPolitics logo"
 msgid "Quiz ma bardzo dużo kategorii"
 msgstr "The quiz has very many categories"
 
+msgid "Do sprawdzenia"
+msgstr "To review"
+
 msgid "<0>{displayName} </0><1><2>—</2> {displayLeadName}</1>"
 msgstr "<0>{displayName} </0><1><2>—</2> {displayLeadName}</1>"
 
@@ -2283,6 +2334,9 @@ msgstr "Friend {letter}"
 
 msgid "Wybierz wszystkie cztery pola albo pomiń"
 msgstr "Pick all four fields or skip"
+
+msgid "Szkic"
+msgstr "Draft"
 
 #. Ends the one-line preview of an explanation, right after the trigger phrase, e.g. 'Obraza uczuć religijnych to...'.
 msgctxt "survey question: explanation preview ellipsis"
@@ -2575,6 +2629,9 @@ msgstr "Sign in or create an account"
 msgid "Wskaż orientacje w nagłówku"
 msgstr "Choose the orientations of the header"
 
+msgid "Brak dostępu"
+msgstr "No access"
+
 msgid "Osie zostaną, ale bez kategorii."
 msgstr "The axes stay, without a category."
 
@@ -2812,6 +2869,9 @@ msgstr "7 min"
 
 msgid "Tu najbardziej się różnicie"
 msgstr "Where you differ most"
+
+msgid "Status quizów"
+msgstr "Quiz status"
 
 msgid "Oś: {name}"
 msgstr "Axis: {name}"
