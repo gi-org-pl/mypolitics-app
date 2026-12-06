@@ -39,8 +39,9 @@ const withFilter = (
 const getWordsByText = () =>
   Object.fromEntries(
     getRows().map((row) => [
-      row.firstElementChild?.firstChild?.textContent,
-      row.querySelector(".sr-only")?.textContent,
+      getText(row),
+      row.querySelector('img:not([alt=""])')?.getAttribute("alt") ??
+        row.querySelector("span.sr-only")?.textContent,
     ]),
   );
 
@@ -53,44 +54,41 @@ const sorted = (texts: (string | null | undefined)[]) => [...texts].sort();
 const queryList = () => screen.queryByRole("list", { name: "Pytania" });
 
 const getRows = () =>
-  queryList() ? within(queryList() as HTMLElement).getAllByRole("button") : [];
+  queryList()
+    ? within(queryList() as HTMLElement).getAllByRole("listitem")
+    : [];
+
+// The text of the question of a row.
+const getText = (row: HTMLElement) => row.querySelector("p")?.textContent;
 
 const getRow = (text: string) =>
-  screen.getByRole("button", { name: (name) => name.startsWith(text) });
+  getRows().find((row) => getText(row)?.startsWith(text)) as HTMLElement;
 
-// The texts of the listed questions, without the word for their agreement.
-const getTexts = () =>
-  getRows().map((row) => row.firstElementChild?.firstChild?.textContent);
+// The card of a row: what carries its tint.
+const getCard = (text: string) => getRow(text).firstElementChild;
+
+// The texts of the listed questions.
+const getTexts = () => getRows().map(getText);
 
 const search = (text: string) =>
   fireEvent.change(getSearch(), { target: { value: text } });
 
-const open = (text: string) => fireEvent.click(getRow(text));
-const getSide = (name: string) => screen.getByRole("group", { name });
-
-const getAnswers = (side: string) =>
-  within(getSide(side))
-    .getAllByRole("listitem")
-    .map((answer) => answer.textContent);
-
-const getMarks = (side: string) =>
-  within(getSide(side))
-    .queryAllByRole("img")
-    .map((mark) => mark.getAttribute("alt"));
+// Everyone's answers of a row, as a screen reader hears them.
+const getAnswerWords = (text: string) =>
+  within(getRow(text)).getByTestId("answer-words").textContent;
 
 describe("<ComparisonQuestions />", () => {
   describe("the list", () => {
     it.each([
       ["an orientation", exampleOrientationView],
       ["a friend", exampleFriendView],
-    ])("lists every question of the quiz, each a collapsed row with its text: %s", (_, view) => {
+    ])("lists every question of the quiz, each a row with its text and nothing to open: %s", (_, view) => {
       renderView(view);
 
       expect(sorted(getTexts())).toEqual(sorted(EVERY_TEXT));
       expect(
-        getRows().every((row) => row.getAttribute("aria-expanded") === "false"),
-      ).toBe(true);
-      expect(screen.queryByRole("group")).not.toBeInTheDocument();
+        within(queryList() as HTMLElement).queryByRole("button"),
+      ).not.toBeInTheDocument();
     });
 
     it("is a list for a screen reader, with an item per question", () => {
@@ -157,9 +155,9 @@ describe("<ComparisonQuestions />", () => {
           "Brak porównania",
         ]),
       );
-      expect(getRow(EVERY_TEXT[0])).toHaveClass("bg-emerald-600/5");
-      expect(getRow(EVERY_TEXT[2])).toHaveClass("bg-gi-red/5");
-      expect(getRow(EVERY_TEXT[4]).className).not.toContain("bg-");
+      expect(getCard(EVERY_TEXT[0])).toHaveClass("bg-emerald-600/5");
+      expect(getCard(EVERY_TEXT[2])).toHaveClass("bg-gi-red/5");
+      expect(getCard(EVERY_TEXT[4])?.className).not.toContain("bg-");
     });
 
     it("is tinted by its agreement with a friend, and says it in a word", () => {
@@ -180,106 +178,48 @@ describe("<ComparisonQuestions />", () => {
     });
   });
 
-  describe("when a row is opened", () => {
-    it("shows both sides, each named", () => {
-      renderView();
-
-      open(HOUSING);
-
-      expect(getRow(HOUSING)).toHaveAttribute("aria-expanded", "true");
-      expect(
-        screen
-          .getAllByRole("group")
-          .map((side) => side.getAttribute("aria-label")),
-      ).toEqual(["Progresywizm", "Ty"]);
-    });
-
-    it("shows the chosen answer of the taker and of a friend", () => {
+  describe("the answers of a row", () => {
+    it("say what the taker and a friend chose", () => {
       renderView(exampleFriendView);
 
-      open("Jaka powinna być przyszłość");
-
-      expect(getAnswers("Ty")).toEqual(["Dalsza integracja z Unią Europejską"]);
-      expect(getAnswers("Znajomy")).toEqual(["Wyjście z Unii Europejskiej"]);
+      expect(getAnswerWords("Jaka powinna być przyszłość")).toBe(
+        "Ty: Dalsza integracja z Unią Europejską. Znajomy: Wyjście z Unii Europejskiej. ",
+      );
     });
 
-    it("shows every answer of an orientation to the question", () => {
+    it("say every answer of an orientation to the question", () => {
       renderView();
 
-      open("Co najszybciej");
-
-      expect(getAnswers("Progresywizm")).toEqual([
-        "Rząd nie powinien interweniować na rynku mieszkaniowym",
-        "Uproszczenie prawa budowlanego",
-      ]);
-      expect(getAnswers("Ty")).toEqual([
-        "Rząd nie powinien interweniować na rynku mieszkaniowym",
-      ]);
+      expect(getAnswerWords("Co najszybciej")).toBe(
+        "Ty: Rząd nie powinien interweniować na rynku mieszkaniowym. Progresywizm: Rząd nie powinien interweniować na rynku mieszkaniowym, Uproszczenie prawa budowlanego. ",
+      );
     });
 
-    it("marks each answer of the other side with a tick when it is the taker's answer and a cross when it is not", () => {
+    it('say "no answer" for an orientation no answer of the question lists', () => {
       renderView();
 
-      open("Co najszybciej");
-
-      expect(getMarks("Progresywizm")).toEqual(["Zgodność", "Niezgodność"]);
-      expect(getMarks("Ty")).toEqual([]);
+      expect(getAnswerWords("Kto powinien ustalać")).toMatch(
+        /Progresywizm: brak odpowiedzi\.\s*$/,
+      );
     });
 
-    it("closes when it is pressed again", () => {
-      renderView();
-
-      open(HOUSING);
-      open(HOUSING);
-
-      expect(getRow(HOUSING)).toHaveAttribute("aria-expanded", "false");
-      expect(screen.queryByRole("group")).not.toBeInTheDocument();
-    });
-
-    it("leaves the other rows as they are", () => {
-      renderView();
-
-      open(HOUSING);
-      open("Co najszybciej");
-
-      expect(
-        getRows().filter((row) => row.getAttribute("aria-expanded") === "true"),
-      ).toHaveLength(2);
-      expect(screen.getAllByRole("group", { name: "Ty" })).toHaveLength(2);
-    });
-  });
-
-  describe("a side with nothing to show", () => {
-    it('says "no answer" for an orientation no answer of the question lists', () => {
-      renderView();
-
-      open("Kto powinien ustalać");
-
-      expect(getAnswers("Progresywizm")).toEqual(["Brak odpowiedzi"]);
-      expect(getAnswers("Ty")).toEqual([
-        "Rząd nie powinien interweniować na rynku mieszkaniowym",
-      ]);
-    });
-
-    it('says "no answer" for a friend who did not answer the question', () => {
+    it('say "no answer" for a friend who did not answer the question', () => {
       renderView(exampleFriendView);
 
-      open("Kto powinien ustalać");
-
-      expect(getAnswers("Znajomy")).toEqual(["Brak odpowiedzi"]);
+      expect(getAnswerWords("Kto powinien ustalać")).toMatch(
+        /Znajomy: brak odpowiedzi\.\s*$/,
+      );
     });
 
     it.each([
-      ["an orientation", exampleOrientationView, "Progresywizm"],
-      ["a friend", exampleFriendView, "Znajomy"],
-    ])('says "no answer" for a taker who skipped the question, and marks nothing: %s', (_, view, other) => {
+      ["an orientation", exampleOrientationView],
+      ["a friend", exampleFriendView],
+    ])('say "no answer" for a taker who skipped the question: %s', (_, view) => {
       renderView(view);
 
-      open("Służba wojskowa");
-
-      expect(getAnswers("Ty")).toEqual(["Brak odpowiedzi"]);
-      expect(getAnswers(other)).not.toContain("Brak odpowiedzi");
-      expect(getMarks(other)).toEqual([]);
+      expect(getAnswerWords("Służba wojskowa")).toMatch(
+        /^Ty: brak odpowiedzi\./,
+      );
     });
   });
 
@@ -303,19 +243,6 @@ describe("<ComparisonQuestions />", () => {
       search("");
 
       expect(sorted(getTexts())).toEqual(sorted(EVERY_TEXT));
-    });
-
-    it("keeps an opened row open when the search takes it off the list and back", () => {
-      renderView();
-
-      open(HOUSING);
-      search("unia");
-
-      expect(screen.queryByRole("group")).not.toBeInTheDocument();
-
-      search("");
-
-      expect(getRow(HOUSING)).toHaveAttribute("aria-expanded", "true");
     });
   });
 
