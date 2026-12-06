@@ -1,11 +1,13 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { MFA_CODE_ATTEMPTS } from "@/constants/auth";
 import type {
   MfaCode,
+  MfaSignInOutcome,
   PasswordCredentials,
   PasswordSignInOutcome,
   SignInError,
 } from "@/types/auth";
+import { settleRequest } from "@/utils/account/settleRequest";
 import { useAuthSession } from "@/utils/auth/useAuthSession";
 import type { PasswordSignInState } from "../SignInFlow.types";
 
@@ -47,12 +49,25 @@ const toSignInError = (
 export const usePasswordSignIn = () => {
   const { client, setSignedIn } = useAuthSession();
   const [state, setState] = useState<PasswordSignInState>(FORM);
+  // A request that ends after the card went away (the dialog closed, the
+  // person followed a link) changes nothing: nobody is signed in behind
+  // their back.
+  const isMounted = useRef(true);
+  useEffect(() => {
+    isMounted.current = true;
+    return () => {
+      isMounted.current = false;
+    };
+  }, []);
 
   const signIn = async (credentials: PasswordCredentials) => {
     if (state.step !== "form" || state.isSubmitting) return;
     setState({ ...FORM, isSubmitting: true, hasTried: true });
 
-    const outcome = await client.signInWithPassword(credentials);
+    const outcome: PasswordSignInOutcome = await settleRequest(() =>
+      client.signInWithPassword(credentials),
+    );
+    if (!isMounted.current) return;
 
     if (outcome.kind === "signed-in") {
       setSignedIn(outcome.account);
@@ -79,7 +94,8 @@ export const usePasswordSignIn = () => {
     const { email } = state.error;
     setState({ ...state, isResending: true });
 
-    const outcome = await client.resendVerification(email);
+    const outcome = await settleRequest(() => client.resendVerification(email));
+    if (!isMounted.current) return;
 
     if (outcome.kind === "accepted") {
       setState({ ...FORM, hasTried: true, sentTo: email });
@@ -103,7 +119,10 @@ export const usePasswordSignIn = () => {
     const waiting = { ...state, isSubmitting: true, error: undefined };
     setState(waiting);
 
-    const outcome = await client.completeMfaSignIn(state.challenge, code);
+    const outcome: MfaSignInOutcome = await settleRequest(() =>
+      client.completeMfaSignIn(state.challenge, code),
+    );
+    if (!isMounted.current) return;
 
     if (outcome.kind === "signed-in") {
       setSignedIn(outcome.account);

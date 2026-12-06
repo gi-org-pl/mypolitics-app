@@ -249,4 +249,58 @@ describe("usePasswordSignIn", () => {
       });
     });
   });
+
+  describe("given the client's code cannot be downloaded", () => {
+    it("ends the sign-in as failed instead of waiting for ever", async () => {
+      const { result } = renderSignIn({
+        signInWithPassword: vi.fn().mockRejectedValue(new Error("offline")),
+      });
+
+      await act(() => result.current.signIn(CREDENTIALS));
+
+      expect(result.current.state).toMatchObject({
+        step: "form",
+        isSubmitting: false,
+        error: { kind: "failed" },
+      });
+    });
+
+    it("ends a code as failed", async () => {
+      const { result } = await toMfa({
+        completeMfaSignIn: vi.fn().mockRejectedValue(new Error("offline")),
+      });
+
+      await act(() => result.current.submitCode({ code: "123456" }));
+
+      expect(result.current.state).toMatchObject({
+        step: "mfa",
+        isSubmitting: false,
+        error: { kind: "failed" },
+      });
+    });
+  });
+
+  describe("given the card went away during the sign-in", () => {
+    it("signs nobody in when the answer comes", async () => {
+      let answer: (value: unknown) => void = () => undefined;
+      const { result, value, unmount } = renderSignIn({
+        signInWithPassword: vi.fn(
+          () =>
+            new Promise((resolve) => {
+              answer = resolve;
+            }),
+        ) as never,
+      });
+
+      let pending: Promise<void> = Promise.resolve();
+      act(() => {
+        pending = result.current.signIn(CREDENTIALS);
+      });
+      unmount();
+      answer({ kind: "signed-in", account: createAuthAccount() });
+      await pending;
+
+      expect(value.setSignedIn).not.toHaveBeenCalled();
+    });
+  });
 });
