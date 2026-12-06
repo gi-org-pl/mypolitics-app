@@ -6,6 +6,8 @@ import { NolanChart } from "@/components/results/NolanChart/NolanChart";
 import { SingleAxisChart } from "@/components/results/SingleAxisChart/SingleAxisChart";
 import { Traits } from "@/components/results/Traits/Traits";
 
+import type { DrawnModuleType } from "@/types/results";
+
 import type { ModuleDrawers } from "./ModuleDrawing.types";
 import { toArchetypeComparison } from "./utils/comparison/toArchetypeComparison";
 import { toDoubleAxisComparison } from "./utils/comparison/toDoubleAxisComparison";
@@ -73,3 +75,12 @@ export const MODULE_DRAWERS: ModuleDrawers = {
     toComparison: toTraitsComparison,
   },
 };
+
+// The module types that draw every person of a group: the bars of the axes
+// and the compass, each person a mark. The others draw the first friend.
+export const GROUP_MODULE_TYPES: ReadonlySet<DrawnModuleType> = new Set([
+  "single_axis",
+  "double_axis",
+  "multi_axis",
+  "nolan_chart",
+]);

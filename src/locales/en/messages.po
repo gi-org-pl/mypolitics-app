@@ -18,6 +18,11 @@ msgctxt "checkpoint-position-puzzle-miss"
 msgid "Najbliżej Ciebie jest inna postać. Która? To się okaże w wynikach."
 msgstr "Another character is closest to you. Which one? The results will tell."
 
+#. placeholder {0}: agree.count
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonInsights/ComparisonInsights.tsx
+msgid "Wszystkie zgodne ({0})"
+msgstr "All in agreement ({0})"
+
 #. placeholder {0}: error.width
 #. placeholder {1}: error.height
 #: src/components/editor/ImageDrop/ImageDropMessage/ImageDropMessage.tsx
@@ -129,12 +134,17 @@ msgid "Style"
 msgstr "Styles"
 
 #: src/components/shared/UniversalAxis/UniversalAxis.tsx
+#: src/components/shared/UniversalAxis/utils/useGroupDescription.ts
 msgid "porównanie z {name}"
 msgstr "compared with {name}"
 
 #: src/constants/home.ts
 msgid "Milionom Polek i Polaków pomogliśmy poszerzyć świadomość polityczną poprzez quizy światopoglądowe."
 msgstr "We have helped millions of Poles broaden their political awareness through worldview quizzes."
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonResults/PairMatrix/PairMatrix.tsx
+msgid "Zgodność par"
+msgstr "Agreement of pairs"
 
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-stats-against"
@@ -157,6 +167,7 @@ msgstr "Questions left in the category: {count}"
 msgid "Zakres wykorzystania danych"
 msgstr "How the data is used"
 
+#: src/constants/comparison.ts
 #: src/constants/glossary.ts
 msgid "Kompas"
 msgstr "Compass"
@@ -219,6 +230,7 @@ msgstr "Spot on!"
 msgid "Inna"
 msgstr "Other"
 
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonInsights/InsightCard/InsightCard.tsx
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonQuestions/QuestionList/QuestionList.tsx
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonViews.constants.ts
 msgid "Pytania"
@@ -250,6 +262,10 @@ msgctxt "checkpoint-halfway"
 msgid "Jesteś na półmetku"
 msgstr "You are halfway there"
 
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonMissing/ComparisonMissing.tsx
+msgid "Nie udało się wczytać wyniku: {list}"
+msgstr "We could not load the result of: {list}"
+
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonViews.tsx
 msgid "Widok porównania"
 msgstr "Comparison view"
@@ -258,6 +274,10 @@ msgstr "Comparison view"
 msgctxt "checkpoint-stats-against"
 msgid "Tezę „{thesis}” odrzuca tylko {percent}% osób. Ty też."
 msgstr "Only {percent}% of people reject the thesis “{thesis}”. So do you."
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonInsights/InsightCard/InsightOrientationRow/InsightOrientationRow.tsx
+msgid "{lowest}-{highest}%"
+msgstr "{lowest}-{highest}%"
 
 #: src/components/survey/SurveyCheckpointAxisCloseness/utils/useAxisClosenessDescription.ts
 msgid "Skala „{orientation}”: wysoki wynik"
@@ -365,6 +385,10 @@ msgctxt "checkpoint-position-puzzle-ask"
 msgid "Jedna z tych postaci jest teraz najbliżej Twoich odpowiedzi. Która?"
 msgstr "One of these characters is closest to your answers right now. Which one?"
 
+#: src/constants/comparison.ts
+msgid "Ideologie"
+msgstr "Ideologies"
+
 #: src/components/results/FriendName/FriendName.tsx
 msgid "Zmień nazwę: {name}"
 msgstr "Rename: {name}"
@@ -381,6 +405,10 @@ msgstr "The result could not be loaded"
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonQuestions/QuestionList/QuestionList.tsx
 msgid "Brak pytań do pokazania."
 msgstr "No questions to show."
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonResults/PairMatrix/PairMatrix.tsx
+msgid "Zgoda"
+msgstr "Agreement"
 
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts
 msgid "Miasto od 200 do 500 tys. mieszkańców"
@@ -415,6 +443,11 @@ msgstr "Looking into the files"
 msgid "Wynik jednej orientacji na skali od 0 do 100%."
 msgstr "The score of one orientation on a scale from 0 to 100%."
 
+#. placeholder {0}: counts[DifferenceFilter.All]
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonQuestions/QuestionFilter/QuestionFilter.tsx
+msgid "Wszystkie {0}"
+msgstr "All {0}"
+
 #: src/components/legal/LegalSummary/LegalSummary.tsx
 msgid "Najważniejsze punkty"
 msgstr "Key points"
@@ -434,6 +467,10 @@ msgstr "Electoral"
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts
 msgid "Wieś"
 msgstr "Village"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonInsights/ComparisonInsights.constants.ts
+msgid "Tu się wszyscy zgadzają"
+msgstr "Where they all agree"
 
 #: src/constants/home.ts
 msgid "Jakie miałbyś poglądy tysiące lat temu?"
@@ -536,6 +573,10 @@ msgstr "Good eye"
 msgid "8 min"
 msgstr "8 min"
 
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonQuestions/QuestionList/QuestionRow/AnswerScale/AnswerScale.tsx
+msgid "brak odpowiedzi"
+msgstr "no answer"
+
 #: src/components/shared/OrientationDetailsDialog/OrientationDetailsDialogBody/OrientationDetailsDialogBody.tsx
 #~ msgid "Strona internetowa"
 #~ msgstr "Website"
@@ -567,6 +608,11 @@ msgstr "Right on target"
 msgctxt "checkpoint-position-puzzle-hit"
 msgid "Na tym etapie quizu najbliżej Ciebie jest {position}."
 msgstr "At this stage of the quiz the closest to you is {position}."
+
+#. placeholder {0}: counts[DifferenceFilter.Agreement]
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonQuestions/QuestionFilter/QuestionFilter.tsx
+msgid "Zgodne {0}"
+msgstr "In agreement {0}"
 
 #: src/components/editor/OrientationPool/OrientationPool.tsx
 msgid "Nowa"
@@ -669,6 +715,7 @@ msgstr "In this test you will get an identity card tailored to you"
 msgid "Brak porównania"
 msgstr "No comparison"
 
+#: src/constants/comparison.ts
 #: src/constants/quiz-draft.ts
 msgid "Tożsamości"
 msgstr "Identities"
@@ -801,6 +848,10 @@ msgstr "Those were the days... but what were they like?"
 msgid "Jesteśmy za, a nawet przeciw"
 msgstr "We are for, and even against"
 
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonJoin/ComparisonJoin.tsx
+msgid "Dołącz do porównania"
+msgstr "Join the comparison"
+
 #: src/constants/home.ts
 msgid "Orientacja seksualna"
 msgstr "Sexual orientation"
@@ -813,6 +864,10 @@ msgstr "Friend"
 msgid "Archetyp"
 msgstr "Archetype"
 
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonJoin/ComparisonJoin.tsx
+msgid "Dodaj swój wynik"
+msgstr "Add your result"
+
 #: src/components/shared/ModuleWrapper/ModuleWrapper.tsx
 msgid "Statystyki: {name}"
 msgstr "Statistics: {name}"
@@ -820,6 +875,10 @@ msgstr "Statistics: {name}"
 #: src/constants/quiz-draft.ts
 msgid "Styl"
 msgstr "Style"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonPair/ComparisonPair.tsx
+msgid "Wróć do grupy"
+msgstr "Back to the group"
 
 #: src/components/results/MultiAxisChart/OpenGroup/OpenGroup.tsx
 msgid "Wróć do grup"
@@ -842,6 +901,11 @@ msgstr "Enter the name we will sign your quizzes with."
 msgid "Zobacz przykładowy quiz"
 msgstr "See a sample quiz"
 
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/OrientationSwitch/OrientationSwitch.tsx
+msgid "Inne orientacje"
+msgstr "Other orientations"
+
+#: src/constants/comparison.ts
 #: src/constants/quiz-draft.ts
 msgid "Inne"
 msgstr "Other"
@@ -876,6 +940,10 @@ msgstr "<0>Any questions?</0> Get in touch!"
 msgid "Dbamy o Twoją prywatność. Dane z konta Google (w tym adres e-mail) nigdy nie będą powiązane z danymi o Twoich poglądach."
 msgstr "We care about your privacy. The data of your Google account (including your e-mail address) will never be linked to data about your views."
 
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonInsights/InsightCard/InsightQuestionRow/InsightQuestionRow.tsx
+msgid "Odpowiedzi"
+msgstr "Answers"
+
 #: src/constants/glossary.ts
 msgid "Oś"
 msgstr "Axis"
@@ -893,6 +961,10 @@ msgstr "Spot on!"
 msgid "Moduł wyniku"
 msgstr "Result module"
 
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonInsights/ComparisonInsights.constants.ts
+msgid "Tu się różnicie"
+msgstr "Where you differ"
+
 #: src/components/editor/ImageDrop/ImageDrop.tsx
 msgid "Usuń obraz"
 msgstr "Remove the image"
@@ -904,6 +976,10 @@ msgstr "Let's go"
 #: src/constants/auth.ts
 msgid "Kontynuuj z Google"
 msgstr "Continue with Google"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonResults/PairMatrix/MatrixCell/MatrixCell.tsx
+msgid "{firstName} i {secondName}: {score}%"
+msgstr "{firstName} and {secondName}: {score}%"
 
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts
 msgid "Miasto powyżej 500 tys. mieszkańców"
@@ -949,6 +1025,11 @@ msgstr "There are no quizzes of this kind yet."
 msgid "Twoje dane pozostaną całkowicie anonimowe."
 msgstr "Your data stays completely anonymous."
 
+#. placeholder {0}: entries.length
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/OrientationList/OrientationGroup/OrientationGroup.tsx
+msgid "Pokaż wszystkie ({0})"
+msgstr "Show all ({0})"
+
 #: src/components/results/NolanChart/utils/useMapDescription.ts
 msgid "{xAxis}: {x}, {yAxis}: {y}"
 msgstr "{xAxis}: {x}, {yAxis}: {y}"
@@ -962,6 +1043,7 @@ msgid "Remis"
 msgstr "Tie"
 
 #: src/components/editor/OrientationPool/OrientationPool.tsx
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonInsights/InsightCard/InsightCard.tsx
 msgid "Orientacje"
 msgstr "Orientations"
 
@@ -990,6 +1072,10 @@ msgstr "Details: {0}"
 #: src/constants/quiz-draft.ts
 msgid "Tożsamość"
 msgstr "Identity"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonResults/PairMatrix/PairMatrix.tsx
+msgid "Różnice"
+msgstr "Differences"
 
 #: src/components/results/ResultsHeader/ResultsHeaderLinkButton/ResultsHeaderLinkButton.tsx
 msgid "{label} (otwiera się w nowej karcie)"
@@ -1109,6 +1195,11 @@ msgstr "+20K people"
 msgid "To skrót najważniejszych informacji. Wiążąca jest pełna treść dokumentu poniżej."
 msgstr "This is a short version of the key information. The full document below is the binding one."
 
+#. placeholder {0}: Math.round(value)
+#: src/components/shared/UniversalAxis/utils/useGroupDescription.ts
+msgid "porównanie z {name}: {0}%"
+msgstr "compared with {name}: {0}%"
+
 #: src/components/account/AccountSetupForm/AccountSetupForm.tsx
 msgid "Tak podpiszemy Twoje quizy. Nazwę zmienisz później w ustawieniach konta."
 msgstr "This is how we will sign your quizzes. You can change the name later in your account settings."
@@ -1120,6 +1211,10 @@ msgstr "{title}:"
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireDemographics/SurveyQuestionnaireDemographics.constants.ts
 msgid "Wolę nie podawać"
 msgstr "I prefer not to say"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonInsights/ComparisonInsights.constants.ts
+msgid "Tu się różnią"
+msgstr "Where they differ"
 
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-stats-against"
@@ -1189,6 +1284,10 @@ msgstr "Back to categories"
 #: src/components/shared/TraitPill/utils/useTraitDescription.ts
 msgid "{trait} - tylko {name}"
 msgstr "{trait} - only {name}"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonResults/PairMatrix/MatrixCell/MatrixCell.tsx
+msgid "{firstName} i {secondName}: brak wyniku"
+msgstr "{firstName} and {secondName}: no score"
 
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-stats-for"
@@ -1312,6 +1411,7 @@ msgid "To nie jest identyfikator wyników."
 msgstr "This is not a result identifier."
 
 #: src/components/home/QuizSection/QuizSectionTabs/QuizSectionTabs.constants.ts
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/OrientationSwitch/OrientationSwitch.tsx
 #: src/components/shared/OrientationPicker/PickerFilter/PickerFilter.tsx
 msgid "Wszystkie"
 msgstr "All"
@@ -1366,6 +1466,11 @@ msgstr "© {currentYear}"
 msgid "Upuszczono {0} na: {1}."
 msgstr "Dropped {0} on: {1}."
 
+#. placeholder {0}: counts[DifferenceFilter.Difference]
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonQuestions/QuestionFilter/QuestionFilter.tsx
+msgid "Różnice {0}"
+msgstr "Differences {0}"
+
 #: src/components/survey/SurveyQuestionnaire/SurveyQuestionnaireSession/SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation.constants.ts
 msgid "Przeliczamy jeszcze raz"
 msgstr "Counting once more"
@@ -1401,6 +1506,10 @@ msgstr "A friend's result identifier"
 #: src/constants/quiz-draft.ts
 msgid "Pionowa w kompasie"
 msgstr "Vertical in the compass"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryScore/SummaryScore.tsx
+msgid "Zgadzają się w {score}%"
+msgstr "They agree on {score}%"
 
 #: src/components/quiz/QuizCard/QuizCardHeader/QuizCardToggle/QuizCardToggle.tsx
 msgid "Rozwiń"
@@ -1542,7 +1651,10 @@ msgstr "European Elections 2024"
 
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/ComparisonSummary.tsx
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryNames/SummaryNames.tsx
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonInsights/ComparisonInsights.tsx
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonQuestions/ComparisonQuestions.tsx
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonQuestions/QuestionList/QuestionRow/QuestionRow.tsx
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonResults/ComparisonResults.tsx
 msgid "Ty"
 msgstr "You"
 
@@ -1661,6 +1773,10 @@ msgstr "Against"
 msgid "Kilka osi jedna pod drugą, każda ze znacznikiem wyniku uczestnika."
 msgstr "Several axes one under another, each with a marker of the participant's result."
 
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ManualLink/ManualLink.tsx
+msgid "Nie udało się skopiować. Zaznacz link i skopiuj go ręcznie."
+msgstr "Copying failed. Select the link and copy it by hand."
+
 #: src/components/editor/ImageDrop/ImageDropMessage/ImageDropMessage.tsx
 msgid "Nie udało się odczytać obrazu."
 msgstr "The image could not be read."
@@ -1777,8 +1893,8 @@ msgid "Organizacje"
 msgstr "Organisations"
 
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonQuestions/QuestionFilter/QuestionFilter.tsx
-msgid "Tylko niezgodność"
-msgstr "Only disagreements"
+#~ msgid "Tylko niezgodność"
+#~ msgstr "Only disagreements"
 
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-position-puzzle-miss"
@@ -1830,6 +1946,10 @@ msgstr "{count, plural, one {Choose the # topic that matters most to you.} other
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryActions/SummaryActions.tsx
 msgid "Cofnij porównanie"
 msgstr "End the comparison"
+
+#: src/constants/comparison.ts
+msgid "Osoby"
+msgstr "People"
 
 #: src/components/survey/SurveyQuestion/SurveyQuestionExplanation/SurveyQuestionExplanation.constants.ts
 msgid "Sprawdź wyjaśnienie"
@@ -1944,6 +2064,11 @@ msgstr "<0>A quiz for the persistent.</0> Over 600 questions that examine your v
 msgctxt "survey question: emphasised phrase"
 msgid "nie"
 msgstr "not"
+
+#. placeholder {0}: differ.count
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonInsights/ComparisonInsights.tsx
+msgid "Wszystkie różnice ({0})"
+msgstr "All differences ({0})"
 
 #: src/constants/home.ts
 msgid "<0>Najbardziej zaawansowany test poglądów politycznych.</0> Poznaj swoją tożsamość, najbliższą ideologię, partię i porównaj ze znajomymi!"
@@ -2222,9 +2347,23 @@ msgstr "Remove: {name}"
 msgid "Dzięki Twoim odpowiedziom w tej sekcji będziemy mogli przeanalizować Twoje wyniki w przyszłości w celu poprawienia działania quizu, a także przygotowania analiz na data.mypolitics.pl."
 msgstr "Your answers in this section let us analyse results in the future, to improve the quiz and to prepare analyses on data.mypolitics.pl."
 
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonInsights/ComparisonInsights.constants.ts
+msgid "Tu się wszyscy zgadzacie"
+msgstr "Where you all agree"
+
 #: src/components/survey/SurveyEmailCapture/SurveyEmailCaptureField/SurveyEmailCaptureField.tsx
 msgid "Wpisz pełny adres e-mail, na przykład twoj@mail.com."
 msgstr "Enter a full e-mail address, for example your@mail.com."
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonJoin/ComparisonJoin.tsx
+msgid "Rozwiąż quiz i dołącz"
+msgstr "Take the quiz and join"
+
+#. placeholder {0}: coverage.answered
+#. placeholder {1}: coverage.total
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonModeSelector/OrientationList/OrientationListItem/OrientationListItem.tsx
+msgid "Odpowiedzi na {0} z {1} pytań"
+msgstr "Answers to {0} of {1} questions"
 
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-nolan-path-full"
@@ -2242,6 +2381,10 @@ msgstr "+1.5M people"
 #: src/components/legal/LegalDocument/LegalDocumentHeader/LegalDocumentHeader.tsx
 msgid "Ostatnia zmiana treści"
 msgstr "Last change of the text"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonInsights/ComparisonInsights.constants.ts
+msgid "Tu się zgadzacie"
+msgstr "Where you agree"
 
 #: src/constants/glossary.ts
 msgid "Przypisanie orientacji do odpowiedzi. Kto wybierze tę odpowiedź, zbliża się do przypisanych orientacji."
@@ -2267,6 +2410,14 @@ msgstr "Left side"
 #: src/constants/home.ts
 msgid "15 min"
 msgstr "15 min"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonInsights/ComparisonInsights.constants.ts
+msgid "Tu się zgadzają"
+msgstr "Where they agree"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonInsights/ComparisonInsights.constants.ts
+msgid "Tu najbardziej się różnią"
+msgstr "Where they differ most"
 
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/AgreementSplit/SplitCount/SplitCount.tsx
 msgid "{count, plural, one {# taka sama odpowiedź} few {# takie same odpowiedzi} many {# takich samych odpowiedzi} other {# takich samych odpowiedzi}}"
@@ -2314,6 +2465,10 @@ msgstr "the <0>Terms</0> and the <1>Privacy policy</1>."
 #: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonSummary/SummaryScore/SummaryScore.tsx
 msgid "Nie ma pytań do porównania"
 msgstr "No questions to compare"
+
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonQuestions/QuestionFilter/QuestionFilter.tsx
+msgid "Które pytania"
+msgstr "Which questions"
 
 #. placeholder {0}: labelOf(active)
 #: src/components/editor/EditorDragAndDrop/utils/useDragAnnouncements.ts
@@ -2386,6 +2541,10 @@ msgstr "Show group"
 msgid "7 min"
 msgstr "7 min"
 
+#: src/components/results/ResultsScreen/ResultsScreenContent/ResultsComparison/ComparisonViews/ComparisonInsights/ComparisonInsights.constants.ts
+msgid "Tu najbardziej się różnicie"
+msgstr "Where you differ most"
+
 #: src/constants/checkpoint.ts
 msgctxt "checkpoint-axis-closeness-single"
 msgid "Twój wynik na skali „{orientation}” jest wysoki!"
@@ -2418,6 +2577,10 @@ msgstr "You agree on {score}%"
 #: src/components/shared/OrientationPicker/OrientationPicker.tsx
 msgid "Zamknij"
 msgstr "Close"
+
+#: src/constants/comparison.ts
+msgid "Partie"
+msgstr "Parties"
 
 #: src/components/results/ResultsScreen/ResultsScreenNotice/ResultsScreenNotice.constants.ts
 msgid "Nie znaleźliśmy takiego wyniku"

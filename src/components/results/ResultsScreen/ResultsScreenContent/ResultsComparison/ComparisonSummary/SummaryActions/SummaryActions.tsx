@@ -19,6 +19,7 @@ export const SummaryActions = ({
   isLinkCopied = false,
   onSaveLink,
   onEnd,
+  endLabel,
 }: SummaryActionsProps) => {
   const { t } = useLingui();
 
@@ -48,7 +49,7 @@ export const SummaryActions = ({
         className={`${ACTION_CLASS_NAME} bg-gi-dark-ash hover:bg-gi-ash-hover ${FOCUS_CLASS_NAME}`}
         onClick={onEnd}
       >
-        {t`Cofnij porównanie`}
+        {endLabel ?? t`Cofnij porównanie`}
       </Button>
     </div>
   );

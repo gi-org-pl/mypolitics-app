@@ -102,6 +102,12 @@ describe("readSurvey()", () => {
       expect(read({ title: 7 }).name).toBeUndefined();
     });
 
+    it("reads the project it belongs to, and has none when it is missing", () => {
+      expect(read({ projectId: "5ab50822" }).projectId).toBe("5ab50822");
+      expect(read({}).projectId).toBeUndefined();
+      expect(read({ projectId: 7 }).projectId).toBeUndefined();
+    });
+
     it("is official only when type is OFFICIAL", () => {
       expect(read({ type: "OFFICIAL" }).isOfficial).toBe(true);
       expect(read({ type: "COMMUNITY" }).isOfficial).toBe(false);
@@ -215,6 +221,7 @@ describe("readSurvey()", () => {
         "isOfficial",
         "name",
         "orientations",
+        "projectId",
         "questions",
         "resultModules",
         "supportedLanguages",

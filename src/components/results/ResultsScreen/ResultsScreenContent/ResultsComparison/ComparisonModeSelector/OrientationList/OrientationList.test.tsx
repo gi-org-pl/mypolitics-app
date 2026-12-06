@@ -1,6 +1,9 @@
 import { fireEvent, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
+import type { OrientationChoice } from "@/types/comparison";
+import type { Orientation } from "@/types/orientation";
+import { createOrientation } from "@/utils/vitest/createOrientation";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { exampleOrientations } from "../../ResultsComparison.fixtures";
@@ -127,6 +130,64 @@ describe("<OrientationList />", () => {
       fireEvent.click(screen.getByRole("button", { name: "Tradycjonalizm" }));
 
       expect(onPick).toHaveBeenCalledExactlyOnceWith("traditionalism");
+    });
+  });
+
+  describe("given the choices with their agreement", () => {
+    const FULL = { answered: 10, total: 10, share: 1 };
+    const toChoice = (
+      id: string,
+      type: Orientation["type"],
+      score?: number,
+    ): OrientationChoice => ({
+      orientation: createOrientation(id, `Orientacja ${id}`, { type }),
+      score,
+      coverage: FULL,
+    });
+    // In the order of the quiz: the parties first, though an ideology holds
+    // the best agreement.
+    const choices = [
+      toChoice("P1", "party", 20),
+      toChoice("I1", "ideology", 50),
+      toChoice("P2", "party", 70),
+      toChoice("I2", "ideology", 95),
+      toChoice("P3", "party"),
+    ];
+    const renderChoices = () =>
+      renderList({
+        orientations: choices.map(({ orientation }) => orientation),
+        choices,
+      });
+    const getGroups = () =>
+      screen
+        .getAllByRole("region")
+        .map((group) => group.getAttribute("aria-label"));
+
+    it("keeps the groups in the order of the quiz, whatever the agreement", () => {
+      renderChoices();
+
+      expect(getGroups()).toEqual(["Partie", "Ideologie"]);
+    });
+
+    it("lists the closest first within each group, those without a score last", () => {
+      renderChoices();
+
+      expect(getNames()).toEqual([
+        "Orientacja P270%",
+        "Orientacja P120%",
+        "Orientacja P3",
+        "Orientacja I295%",
+        "Orientacja I150%",
+      ]);
+    });
+
+    it("keeps the order of the groups while a search narrows them", () => {
+      renderChoices();
+
+      search("2");
+
+      expect(getGroups()).toEqual(["Partie", "Ideologie"]);
+      expect(getNames()).toEqual(["Orientacja P270%", "Orientacja I295%"]);
     });
   });
 

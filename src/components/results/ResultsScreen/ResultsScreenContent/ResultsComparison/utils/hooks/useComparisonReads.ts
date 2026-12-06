@@ -8,6 +8,7 @@ import {
 } from "../../ResultsComparison.types";
 import { receiveAnotherFriend } from "../friend/receiveAnotherFriend";
 import { receiveStoredFriends } from "../friend/receiveStoredFriends";
+import { toStoredFriends } from "../friend/toStoredFriends";
 import { receiveFriendResult } from "../transitions/receiveFriendResult";
 
 // The reads of results a comparison waits for, each handed to the state when
@@ -68,7 +69,7 @@ export const useComparisonReads = ({
     const controller = new AbortController();
 
     Promise.all(
-      stored.people.map(({ resultId }) =>
+      toStoredFriends(stored, context.result.id).map(({ resultId }) =>
         getResult(resultId, { signal: controller.signal }),
       ),
     ).then((loads) => {

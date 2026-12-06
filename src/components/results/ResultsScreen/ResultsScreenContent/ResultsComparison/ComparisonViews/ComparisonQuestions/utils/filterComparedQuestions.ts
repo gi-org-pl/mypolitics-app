@@ -1,18 +1,22 @@
-import { Agreement, type ComparedQuestion } from "@/types/comparison";
+import type { DifferenceFilter } from "@/types/comparison";
+import { matchesDifferenceFilter } from "@/utils/comparison/difference/matchesDifferenceFilter";
+import { sortByDistance } from "@/utils/comparison/difference/sortByDistance";
 import { containsText } from "@/utils/text/containsText";
 
-import type { QuestionsFilter } from "../ComparisonQuestions.types";
+import type { ListedQuestion } from "../ComparisonQuestions.types";
 
-// The questions a comparison lists, of all it has: those whose text contains
-// what is searched for, ignoring letter case, and - when only disagreement is
-// asked for - those the two sides disagree on. A question passes when it
-// passes both. The order is left as it is, and so is the list given.
+// The questions the list shows: those whose text contains the search,
+// ignoring letter case, and that the filter lists - furthest apart first,
+// questions that cannot be compared last.
 export const filterComparedQuestions = (
-  questions: readonly ComparedQuestion[],
-  { search, isOnlyDisagreement }: QuestionsFilter,
-): ComparedQuestion[] =>
-  questions.filter(
-    ({ question, agreement }) =>
-      containsText(question.text, search) &&
-      (!isOnlyDisagreement || agreement === Agreement.Disagree),
+  questions: readonly ListedQuestion[],
+  search: string,
+  filter: DifferenceFilter,
+): ListedQuestion[] =>
+  sortByDistance(
+    questions.filter(
+      ({ question, distance }) =>
+        containsText(question.text, search) &&
+        matchesDifferenceFilter(distance, filter),
+    ),
   );
