@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 
 import plusIcon from "@/assets/icons/plus.svg";
-import { SearchField } from "@/components/results/SearchField/SearchField";
+import { SearchField } from "@/components/shared/SearchField/SearchField";
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import { ICON_MASK_CLASS_NAME } from "@/constants/icon";
 import { TINT_CLASS_NAME } from "@/constants/motion";

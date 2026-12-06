@@ -1,0 +1,44 @@
+import type { MessageDescriptor } from "@lingui/core";
+import { useLingui } from "@lingui/react";
+
+import type { QuizCatalogueEntry } from "@/types/quiz-catalogue";
+import { countQuizFilterOptions } from "@/utils/quiz-filters/countQuizFilterOptions";
+import { filterQuizzes } from "@/utils/quiz-filters/filterQuizzes";
+import { isQuizListNarrowed } from "@/utils/quiz-filters/isQuizListNarrowed";
+import { toQuizListHref } from "@/utils/quiz-filters/toQuizListHref";
+import { useQuizFilters } from "@/utils/quiz-filters/useQuizFilters";
+
+import { HOME_GRID_LENGTH } from "../HomeQuizzes.constants";
+
+// What the "Quizy" section of the home page shows for the filters in the
+// address. Left alone, the grid holds the most popular of the quizzes the
+// page does not show above it, so each quiz is on the page once; a search or
+// a filter looks through every quiz, as the person asked for one. The tile
+// counts the quizzes the list of all quizzes will hold with the same
+// filters, and shows pictures of those the grid does not.
+export const useHomeQuizzes = (
+  quizzes: readonly QuizCatalogueEntry[],
+  catalogue: readonly QuizCatalogueEntry[],
+) => {
+  const { i18n } = useLingui();
+  const { filters, changeFilters, clearFilters } = useQuizFilters();
+  const translate = (message: MessageDescriptor) => i18n._(message);
+  const matching = filterQuizzes(catalogue, filters, translate);
+  const shown = (
+    isQuizListNarrowed(filters)
+      ? matching
+      : filterQuizzes(quizzes, filters, translate)
+  ).slice(0, HOME_GRID_LENGTH);
+  const notShown = matching.filter((quiz) => !shown.includes(quiz));
+
+  return {
+    filters,
+    changeFilters,
+    clearFilters,
+    shown,
+    count: matching.length,
+    counts: countQuizFilterOptions(catalogue, filters, translate),
+    pictures: notShown.length > 0 ? notShown : matching,
+    href: toQuizListHref(filters),
+  };
+};

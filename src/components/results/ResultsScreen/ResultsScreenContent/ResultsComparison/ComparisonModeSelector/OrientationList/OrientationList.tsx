@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 import { useState } from "react";
 
-import { SearchField } from "@/components/results/SearchField/SearchField";
+import { SearchField } from "@/components/shared/SearchField/SearchField";
 import { groupByOrientationType } from "@/utils/comparison/orientation/groupByOrientationType";
 import { sortChoicesByScore } from "@/utils/comparison/orientation/sortChoicesByScore";
 import { containsText } from "@/utils/text/containsText";

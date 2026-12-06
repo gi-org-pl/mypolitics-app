@@ -16,6 +16,7 @@ import { PATHS } from "@/constants/paths";
 import { QUIZ_CATALOGUE } from "@/constants/quiz-catalogue";
 import type { Account } from "@/types/auth";
 import { getSiteMeta } from "@/utils/document/getSiteMeta";
+import { sortQuizzes } from "@/utils/quiz-catalogue/sortQuizzes";
 import { createAuthAccount } from "@/utils/vitest/auth/createAuthAccount";
 import { createFakeAuthClient } from "@/utils/vitest/auth/createFakeAuthClient";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
@@ -31,29 +32,44 @@ const FEATURE_TITLES = [
 const FIRST_QUESTION =
   "Rząd powinien promować postawy patriotyczne wśród obywateli.";
 const TAB_NAMES = ["Wszystkie", "Wyborcze", "Społecznościowe"];
-// The quizzes of the list: the catalogue without the hero's quiz and the
-// two featured under it.
+// The grid of the list: left alone, the five most popular quizzes of the
+// catalogue without the hero's quiz and the two featured under it; a tab
+// looks through every quiz of its category.
 const ON_TOP = [HOME_FEATURED_QUIZ_SLUG, ...HOME_HIGHLIGHTED_QUIZ_SLUGS];
-const titlesOf = (category: string) =>
-  QUIZ_CATALOGUE.filter(
-    (quiz) => quiz.category === category && !ON_TOP.includes(quiz.slug),
-  ).map((quiz) => i18n._(quiz.name));
+const GRID_LENGTH = 5;
+const titlesOf = (quizzes: typeof QUIZ_CATALOGUE) =>
+  sortQuizzes(quizzes, "popular")
+    .slice(0, GRID_LENGTH)
+    .map((quiz) => i18n._(quiz.name));
 const HIGHLIGHTED_TITLES = HOME_HIGHLIGHTED_QUIZ_SLUGS.map((slug) =>
   i18n._(
     QUIZ_CATALOGUE.find((quiz) => quiz.slug === slug)?.name ?? { id: slug },
   ),
 );
-const ELECTORAL_TITLES = titlesOf("electoral");
-const SOCIAL_TITLES = titlesOf("social");
+const LIST_TITLES = titlesOf(
+  QUIZ_CATALOGUE.filter((quiz) => !ON_TOP.includes(quiz.slug)),
+);
+const ELECTORAL_TITLES = titlesOf(
+  QUIZ_CATALOGUE.filter((quiz) => quiz.category === "electoral"),
+);
+const SOCIAL_TITLES = titlesOf(
+  QUIZ_CATALOGUE.filter((quiz) => quiz.category === "social"),
+);
 
+// The quizzes of a tab's panel, and the tile of all quizzes after them.
 const expectPanelQuizzes = (tabName: string, titles: string[]) => {
   const panel = within(screen.getByRole("tabpanel", { name: tabName }));
+  const quizLinks = panel
+    .getAllByRole("link")
+    .filter((link) => link.getAttribute("href")?.startsWith("/quizzes/"));
 
-  expect(panel.getAllByRole("link")).toHaveLength(titles.length);
-
+  expect(quizLinks).toHaveLength(titles.length);
   for (const title of titles) {
     expect(panel.getByRole("link", { name: title })).toBeInTheDocument();
   }
+  expect(
+    panel.getByRole("link", { name: /^Wszystkie quizy/ }),
+  ).toBeInTheDocument();
 };
 
 // The page starts a quiz by opening its address, so it is rendered inside a
@@ -177,29 +193,29 @@ describe("<HomePage />", () => {
       }
     });
 
-    it("lists every other quiz of the content, without the hero's and the featured ones", () => {
+    it("lists the five most popular other quizzes, without the hero's and the featured ones, and the tile of all quizzes", () => {
       renderPage();
 
-      expectPanelQuizzes("Wszystkie", [...ELECTORAL_TITLES, ...SOCIAL_TITLES]);
-      expect(ELECTORAL_TITLES.length + SOCIAL_TITLES.length).toBe(
-        QUIZ_CATALOGUE.length - 3,
-      );
+      expectPanelQuizzes("Wszystkie", LIST_TITLES);
+      expect(
+        screen.getByRole("link", { name: /^Wszystkie quizy/ }),
+      ).toHaveAttribute("href", PATHS.quizzes);
     });
 
-    it("renders the two actions after the quizzes", () => {
+    it('keeps "Stwórz własny" after the quizzes, without "Zobacz więcej"', () => {
       renderPage();
 
-      expect(
-        screen.getByRole("button", { name: "Zobacz więcej" }),
-      ).toBeEnabled();
       expect(
         screen.getByRole("button", { name: "Stwórz własny" }),
       ).toBeEnabled();
+      expect(
+        screen.queryByRole("button", { name: "Zobacz więcej" }),
+      ).not.toBeInTheDocument();
     });
   });
 
   describe("when the user chooses the electoral tab", () => {
-    it("lists the electoral quizzes only", () => {
+    it("lists the electoral quizzes only, the featured one too", () => {
       renderPage();
 
       fireEvent.click(screen.getByRole("tab", { name: "Wyborcze" }));
@@ -240,13 +256,13 @@ describe("<HomePage />", () => {
         .map((link) => link.getAttribute("href"))
         .filter((href) => href?.startsWith("/quizzes/"));
 
-      // Each quiz once: the featured ones and the list; the hero starts its
-      // quiz's questionnaire instead.
+      // Each quiz once: the featured ones and the five of the list; the hero
+      // starts its quiz's questionnaire instead.
       expect(quizLinks).not.toContain("/quizzes/mypolitics");
       expect(quizLinks).toContain("/quizzes/filozoficzny");
       expect(quizLinks).toContain("/quizzes/prezydencki2025");
       expect(new Set(quizLinks).size).toBe(quizLinks.length);
-      expect(quizLinks).toHaveLength(QUIZ_CATALOGUE.length - 1);
+      expect(quizLinks).toHaveLength(HOME_HIGHLIGHTED_QUIZ_SLUGS.length + 5);
     });
 
     it("opens a quiz of the list inside the app", () => {
@@ -260,14 +276,18 @@ describe("<HomePage />", () => {
     });
   });
 
-  describe("when the user presses an action that has nothing behind it yet", () => {
-    it("stays on the page as it was", () => {
-      const router = renderPage();
+  describe("when the user searches the quizzes", () => {
+    it("lists the matching ones and the tile carries the search", () => {
+      renderPage();
 
-      fireEvent.click(screen.getByRole("button", { name: "Zobacz więcej" }));
+      fireEvent.change(screen.getByRole("searchbox", { name: "Szukaj" }), {
+        target: { value: "lata" },
+      });
 
-      expect(router.state.location.pathname).toBe(PATHS.home);
-      expectPanelQuizzes("Wszystkie", [...ELECTORAL_TITLES, ...SOCIAL_TITLES]);
+      expectPanelQuizzes("Wszystkie", ["Polskie Lata 90."]);
+      expect(
+        screen.getByRole("link", { name: /^Wszystkie quizy/ }),
+      ).toHaveAttribute("href", `${PATHS.quizzes}?q=lata`);
     });
   });
 

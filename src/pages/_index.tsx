@@ -3,8 +3,8 @@ import type { MetaArgs } from "react-router";
 import { HomeFeatured } from "@/components/home/HomeFeatured/HomeFeatured";
 import { HomeFirstQuestion } from "@/components/home/HomeFirstQuestion/HomeFirstQuestion";
 import { HomeHero } from "@/components/home/HomeHero/HomeHero";
+import { HomeQuizzes } from "@/components/home/HomeQuizzes/HomeQuizzes";
 import { PartnersList } from "@/components/home/PartnersList/PartnersList";
-import { QuizSection } from "@/components/home/QuizSection/QuizSection";
 import {
   HOME_FEATURED_QUIZ_SLUG,
   HOME_FIRST_QUESTION,
@@ -53,9 +53,8 @@ const { highlighted, others } = splitHighlightedQuizzes(
 // adds none. Every quiz card is a link to the address of its quiz, which
 // opens inside the app without a full page load.
 // Creating a quiz needs an account, so it asks for one first; behind it there
-// is nothing yet - the editor starts there once it exists. Showing more
-// quizzes has nothing behind it yet either. Under the list the hero's quiz
-// asks its first question.
+// is nothing yet - the editor starts there once it exists. Under the list
+// the hero's quiz asks its first question.
 export default function HomePage() {
   const requireAuth = useRequireAuth();
 
@@ -67,9 +66,9 @@ export default function HomePage() {
 
       <PartnersList sections={HOME_PARTNER_SECTIONS} />
 
-      <QuizSection
+      <HomeQuizzes
         quizzes={others}
-        onShowMore={doNothing}
+        catalogue={QUIZ_CATALOGUE}
         onCreate={() => requireAuth("create-quiz", doNothing)}
       />
 
