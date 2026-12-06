@@ -2301,7 +2301,7 @@ msgid "Postęp"
 msgstr "Progress"
 
 msgid "Zanim założymy konto, potwierdź dwie rzeczy."
-msgstr ""
+msgstr "Before we create your account, confirm two things."
 
 msgctxt "checkpoint-axis-closeness-single"
 msgid "Twój wynik na skali „{orientation}” jest wysoki!"
