@@ -8,6 +8,7 @@ import {
 } from "./ContributionsMap.constants";
 import type { ContributionsMapProps } from "./ContributionsMap.types";
 import { MapQuadrant } from "./MapQuadrant/MapQuadrant";
+import { MapRegion } from "./MapRegion/MapRegion";
 import { getArrowGap } from "./utils/getArrowGap";
 import { getBadgePosition } from "./utils/getBadgePosition";
 import { getQuadrantFill } from "./utils/getQuadrantFill";
@@ -15,7 +16,8 @@ import { toPercent } from "./utils/toPercent";
 import { toWindowPoint } from "./utils/toWindowPoint";
 
 // The map of a result zoomed to how its answers built the position: the
-// quadrants in pale tints of their colours, the axis lines, one straight
+// quadrants in pale tints of their colours, the uncertainty region of the
+// result when it has one, the axis lines, one straight
 // arrow per category that moved the position, in the category's colour and
 // numbered, the start ring at the centre and the dot of the result. The
 // zoom window says which part of the map is shown and how much it is
@@ -27,6 +29,7 @@ export const ContributionsMap = ({
   position,
   quadrants,
   description,
+  region,
 }: ContributionsMapProps) => {
   const { t } = useLingui();
   const origin = toWindowPoint({ x: 0, y: 0 }, zoomWindow);
@@ -61,6 +64,7 @@ export const ContributionsMap = ({
             color={getQuadrantFill(quadrants, key)}
           />
         ))}
+        {region && <MapRegion region={region} zoomWindow={zoomWindow} />}
         <line
           x1={origin.x}
           y1={-BEYOND_THE_DRAWING}

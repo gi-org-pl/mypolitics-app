@@ -1,5 +1,6 @@
 import type { Page } from "@playwright/test";
 
+import { mockAuthApi } from "../account/mockAuthApi";
 import { mockResultsApi } from "../results/mockResultsApi";
 import { mockSurveyApi } from "../survey/mockSurveyApi";
 import { axisSurveyFixture } from "../survey/survey-axis.fixture";
@@ -10,12 +11,15 @@ import { axisSurveyFixture } from "../survey/survey-axis.fixture";
 // e2e/results/result.fixture.ts, the quiz of e2e/survey/survey-axis.fixture.ts
 // on a quiz address in the debug mode (`?debug`), whose panel then has
 // orientations and an axis to show, and the quiz of
-// e2e/survey/survey.fixture.ts everywhere else. A story needs no API.
+// e2e/survey/survey.fixture.ts everywhere else, signed out. A story needs
+// no API.
 const mockScreenshotApi = async (
   page: Page,
   shot: { kind: "story" | "route"; target: string },
 ) => {
   if (shot.kind !== "route") return;
+
+  await mockAuthApi(page);
 
   if (shot.target.startsWith("/results/")) {
     await mockResultsApi(page);

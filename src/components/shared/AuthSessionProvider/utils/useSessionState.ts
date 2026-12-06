@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import type {
-  AuthAccount,
-  AuthClient,
+  Account,
+  AccountClient,
   AuthSession,
   AuthSessionValue,
 } from "@/types/auth";
@@ -18,7 +18,7 @@ import type {
 // - a sign-out that the client confirmed is dropped only when a sign-in
 //   finished after it was asked for. Another sign-out that fails meanwhile
 //   does not undo it.
-export const useSessionState = (client: AuthClient): AuthSessionValue => {
+export const useSessionState = (client: AccountClient): AuthSessionValue => {
   const [session, setSession] = useState<AuthSession>({ status: "unknown" });
   const changes = useRef(0);
   const signIns = useRef(0);
@@ -42,7 +42,7 @@ export const useSessionState = (client: AuthClient): AuthSessionValue => {
     if (asked === changes.current) setSession(next);
   }, [client]);
 
-  const setSignedIn = useCallback((account: AuthAccount) => {
+  const setSignedIn = useCallback((account: Account) => {
     changes.current += 1;
     signIns.current += 1;
     setSession({ status: "signed-in", account });

@@ -21,7 +21,6 @@ const meta = {
     termsHref: "/terms",
     privacyHref: "/privacy",
     onProviderSelect: fn(),
-    onChooseAnother: fn(),
   },
 } satisfies Meta<typeof SignInPanel>;
 
@@ -39,42 +38,22 @@ export const WindowClosed: Story = {
   args: {
     view: {
       kind: "choose",
-      error: { kind: "window-closed", provider: "facebook" },
+      error: { kind: "window-closed", provider: "google" },
     },
   },
 };
 
 export const ProviderFailed: Story = {
   args: {
-    view: { kind: "choose", error: { kind: "provider-failed", provider: "x" } },
+    view: {
+      kind: "choose",
+      error: { kind: "provider-failed", provider: "google" },
+    },
   },
 };
 
 export const Failed: Story = {
   args: { view: { kind: "choose", error: { kind: "failed" } } },
-};
-
-export const AccountExists: Story = {
-  args: {
-    view: {
-      kind: "account-exists",
-      provider: "facebook",
-      ownerProvider: "google",
-      email: "ala.nowak@example.com",
-    },
-  },
-};
-
-export const AccountExistsWaiting: Story = {
-  args: {
-    view: {
-      kind: "account-exists",
-      provider: "facebook",
-      ownerProvider: "google",
-      email: "ala.nowak@example.com",
-      isWaiting: true,
-    },
-  },
 };
 
 export const WithCloseButton: Story = {

@@ -11,14 +11,6 @@ describe("SignInPanelError", () => {
       "google",
       "Okno Google zostało zamknięte przed końcem logowania. Spróbuj jeszcze raz.",
     ],
-    [
-      "facebook",
-      "Okno Facebooka zostało zamknięte przed końcem logowania. Spróbuj jeszcze raz.",
-    ],
-    [
-      "x",
-      "Okno X zostało zamknięte przed końcem logowania. Spróbuj jeszcze raz.",
-    ],
   ] as const)("given the %s window was closed", (provider, text) => {
     it("announces the interrupted sign-in, naming the provider", () => {
       renderWithI18n(
@@ -37,11 +29,6 @@ describe("SignInPanelError", () => {
       "google",
       "Google nie odpowiada",
       "Nie udało się zalogować przez Google. Spróbuj za chwilę albo wybierz inny sposób.",
-    ],
-    [
-      "facebook",
-      "Facebook nie odpowiada",
-      "Nie udało się zalogować przez Facebooka. Spróbuj za chwilę albo wybierz inny sposób.",
     ],
   ] as const)("given %s failed", (provider, title, text) => {
     it("says that the provider does not answer and points to the others", () => {

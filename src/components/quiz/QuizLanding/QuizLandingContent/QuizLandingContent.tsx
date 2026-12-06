@@ -41,7 +41,7 @@ export const QuizLandingContent = ({
 
   return (
     <>
-      <QuizLandingBand survey={survey} slug={slug} />
+      <QuizLandingBand survey={survey} slug={slug} start={start} />
       {examples.length > 0 && (
         <>
           <QuizExampleResults

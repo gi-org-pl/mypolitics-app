@@ -12,7 +12,7 @@ import {
   HOME_QUIZZES,
 } from "@/constants/home";
 import { PATHS } from "@/constants/paths";
-import type { AuthAccount } from "@/types/auth";
+import type { Account } from "@/types/auth";
 import { getSiteMeta } from "@/utils/document/getSiteMeta";
 import { createAuthAccount } from "@/utils/vitest/auth/createAuthAccount";
 import { createFakeAuthClient } from "@/utils/vitest/auth/createFakeAuthClient";
@@ -60,7 +60,7 @@ const expectPanelQuizzes = (tabName: string, titles: string[]) => {
 // router, next to a stand-in for the page of a quiz. It asks for an account
 // before creating a quiz, so it stands in the session and the dialog the
 // root of the app gives every page.
-const renderPage = (account: AuthAccount | null = null) => {
+const renderPage = (account: Account | null = null) => {
   const client = createFakeAuthClient({
     getSession: vi.fn().mockResolvedValue(account),
   });

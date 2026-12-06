@@ -1,9 +1,7 @@
 import type { MessageDescriptor } from "@lingui/core";
 import { msg } from "@lingui/core/macro";
 
-import facebookMark from "@/assets/icons/facebook-mark.svg";
 import googleMark from "@/assets/icons/google-mark.svg";
-import xMark from "@/assets/icons/x-mark.svg";
 import type { AuthIntent, IdentityProvider } from "@/types/auth";
 
 export interface AuthProviderEntry {
@@ -17,8 +15,8 @@ export interface AuthProviderEntry {
   mark: string; // the provider's own mark, in its own colours
 }
 
-// The providers in the order of the sign-in buttons. A new provider is one
-// more entry here and in IdentityProvider.
+// The providers in the order of the sign-in buttons: the API has Google
+// only. A new provider is one more entry here and in IdentityProvider.
 export const AUTH_PROVIDERS: AuthProviderEntry[] = [
   {
     id: "google",
@@ -29,26 +27,6 @@ export const AUTH_PROVIDERS: AuthProviderEntry[] = [
     }),
     continueLabel: msg`Kontynuuj z Google`,
     mark: googleMark,
-  },
-  {
-    id: "facebook",
-    name: "Facebook",
-    inflectedName: msg({
-      message: "Facebooka",
-      comment: "The provider's name after a preposition",
-    }),
-    continueLabel: msg`Kontynuuj z Facebookiem`,
-    mark: facebookMark,
-  },
-  {
-    id: "x",
-    name: "X",
-    inflectedName: msg({
-      message: "X",
-      comment: "The provider's name after a preposition",
-    }),
-    continueLabel: msg`Kontynuuj z X`,
-    mark: xMark,
   },
 ];
 

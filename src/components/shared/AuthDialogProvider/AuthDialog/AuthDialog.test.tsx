@@ -1,11 +1,8 @@
 import { fireEvent, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type {
-  AuthClient,
-  CompleteSignUpOutcome,
-  SignInOutcome,
-} from "@/types/auth";
+import type { AccountClient } from "@/types/auth";
+import { goToUrl } from "@/utils/url/goToUrl";
 import { createFakeAuthClient } from "@/utils/vitest/auth/createFakeAuthClient";
 import { createSessionValue } from "@/utils/vitest/auth/createSessionValue";
 import { renderWithSession } from "@/utils/vitest/auth/renderWithSession";
@@ -13,7 +10,9 @@ import { mockResizeObserver } from "@/utils/vitest/mockResizeObserver";
 
 import { AuthDialog } from "./AuthDialog";
 
-const renderDialog = (client: AuthClient = createFakeAuthClient()) => {
+vi.mock("@/utils/url/goToUrl", () => ({ goToUrl: vi.fn() }));
+
+const renderDialog = (client: AccountClient = createFakeAuthClient()) => {
   const onClose = vi.fn();
   const rendered = renderWithSession(
     <MemoryRouter initialEntries={["/quizzes?tab=all#top"]}>
@@ -56,10 +55,10 @@ describe("AuthDialog", () => {
     });
   });
 
-  describe("given a provider is chosen", () => {
-    it("tells the client to come back to the sign-in page with this page as next", () => {
+  describe("given Google is chosen", () => {
+    it("leaves for Google from the API", () => {
       const client = createFakeAuthClient({
-        signIn: vi.fn(() => new Promise<SignInOutcome>(() => undefined)),
+        getGoogleSignInUrl: vi.fn().mockReturnValue("https://api.test/google"),
       });
       const { dialog } = renderDialog(client);
 
@@ -67,12 +66,7 @@ describe("AuthDialog", () => {
         within(dialog).getByRole("button", { name: "Kontynuuj z Google" }),
       );
 
-      expect(client.signIn).toHaveBeenCalledWith(
-        "google",
-        expect.objectContaining({
-          returnTo: "/login?next=%2Fquizzes%3Ftab%3Dall%23top",
-        }),
-      );
+      expect(goToUrl).toHaveBeenCalledWith("https://api.test/google");
     });
   });
 
@@ -108,58 +102,21 @@ describe("AuthDialog", () => {
     });
   });
 
-  describe("given the account is being saved", () => {
+  describe("given the page is leaving for Google", () => {
     it("refuses Escape, the dimmed page and the close button", async () => {
-      const client = createFakeAuthClient({
-        signIn: vi.fn().mockResolvedValue({
-          kind: "new-account",
-          signUp: { id: "sign-up-1", provider: "google", suggestedName: "Ala" },
-        }),
-        completeSignUp: vi.fn(
-          () => new Promise<CompleteSignUpOutcome>(() => undefined),
-        ),
-      });
-      const { dialog, onClose } = renderDialog(client);
+      const { dialog, onClose } = renderDialog();
       fireEvent.click(
         within(dialog).getByRole("button", { name: "Kontynuuj z Google" }),
       );
-      await within(dialog).findByRole("heading", { name: "Prawie gotowe" });
-      fireEvent.click(within(dialog).getByRole("checkbox", { name: /16 lat/ }));
-      fireEvent.click(
-        within(dialog).getByRole("checkbox", { name: /Akceptuję/ }),
-      );
-      fireEvent.click(within(dialog).getByRole("button", { name: "Gotowe" }));
-      await vi.waitFor(() =>
-        expect(
-          within(dialog).getByRole("button", { name: "Zamknij" }),
-        ).toBeDisabled(),
-      );
+      await within(dialog).findByRole("button", {
+        name: "Czekamy na Google…",
+      });
 
+      fireEvent.click(within(dialog).getByRole("button", { name: "Zamknij" }));
       fireEvent.keyDown(dialog, { key: "Escape" });
       fireEvent.mouseDown(dialog.parentElement as HTMLElement);
 
       expect(onClose).not.toHaveBeenCalled();
-    });
-  });
-
-  describe("given the step's cancel button", () => {
-    it("closes", async () => {
-      const client = createFakeAuthClient({
-        signIn: vi.fn().mockResolvedValue({
-          kind: "new-account",
-          signUp: { id: "sign-up-1", provider: "google" },
-        }),
-      });
-      const { dialog, onClose } = renderDialog(client);
-      fireEvent.click(
-        within(dialog).getByRole("button", { name: "Kontynuuj z Google" }),
-      );
-
-      fireEvent.click(
-        await within(dialog).findByRole("button", { name: "Anuluj" }),
-      );
-
-      expect(onClose).toHaveBeenCalledOnce();
     });
   });
 });

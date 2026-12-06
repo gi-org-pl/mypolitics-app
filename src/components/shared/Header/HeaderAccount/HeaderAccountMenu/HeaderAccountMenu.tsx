@@ -12,8 +12,8 @@ import type { HeaderAccountMenuProps } from "./HeaderAccountMenu.types";
 import { useAccountMenu } from "./utils/useAccountMenu";
 
 // The account in the wide header: a pill with the avatar and the name, which
-// opens the account menu under it - who is signed in, with which provider
-// and address, and signing out. The pages of the person's quizzes and of
+// opens the account menu under it - who is signed in, with which address
+// (and the Google mark for a Google session), and signing out. The pages of the person's quizzes and of
 // their account settings join the menu when they exist.
 //
 // The pill is a disclosure button: the menu holds the identity as well as
@@ -23,7 +23,10 @@ export const HeaderAccountMenu = ({ account }: HeaderAccountMenuProps) => {
   const { t } = useLingui();
   const menu = useAccountMenu();
   const action = useSignOutAction(menu.close);
-  const provider = getAuthProvider(account.provider);
+  // The Google mark when this session started with Google; none for a
+  // password.
+  const provider =
+    account.signedInWith === "google" ? getAuthProvider("google") : undefined;
 
   return (
     <div className="relative" onKeyDown={menu.onKeyDown}>
@@ -38,12 +41,11 @@ export const HeaderAccountMenu = ({ account }: HeaderAccountMenuProps) => {
         onClick={menu.toggle}
       >
         <AccountAvatar
-          displayName={account.displayName}
-          avatarUrl={account.avatarUrl}
+          displayName={account.name}
           size="small"
           className="bg-white"
         />
-        <span className="max-w-40 truncate">{account.displayName}</span>
+        <span className="max-w-40 truncate">{account.name}</span>
       </Button>
 
       {menu.isOpen && (
@@ -56,24 +58,23 @@ export const HeaderAccountMenu = ({ account }: HeaderAccountMenuProps) => {
         >
           <div className="flex items-center gap-3 px-3 py-2">
             <AccountAvatar
-              displayName={account.displayName}
-              avatarUrl={account.avatarUrl}
+              displayName={account.name}
               size="medium"
               className="bg-gi-light-primary/10"
             />
             <div className="flex min-w-0 flex-col gap-1">
               <p className="text-base leading-[1.2] font-bold wrap-break-word">
-                {account.displayName}
+                {account.name}
               </p>
               <p className="flex min-w-0 items-center gap-1.5 text-sm leading-4 text-gi-primary/50">
-                <img
-                  src={provider.mark}
-                  alt={provider.name}
-                  className="size-3.5 shrink-0"
-                />
-                {account.email && (
-                  <span className="truncate">{account.email}</span>
+                {provider && (
+                  <img
+                    src={provider.mark}
+                    alt={provider.name}
+                    className="size-3.5 shrink-0"
+                  />
                 )}
+                <span className="truncate">{account.email}</span>
               </p>
             </div>
           </div>
