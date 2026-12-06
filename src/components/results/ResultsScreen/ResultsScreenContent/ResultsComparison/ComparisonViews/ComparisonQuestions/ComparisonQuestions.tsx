@@ -18,8 +18,8 @@ import { useComparisonQuestions } from "./utils/useComparisonQuestions";
 //
 // It is the view of every kind of comparison. A friend has the answer they
 // chose; an orientation has every answer of the question that lists it; a
-// group has the answer of each friend. What is listed, and which rows are
-// open, is the state of one hook.
+// group has the answer of each friend. What is listed is the state of one
+// hook.
 //
 // The view is a container: the field and the pills stand in one row once
 // both fit, whatever stands around the view.
@@ -31,8 +31,12 @@ export const ComparisonQuestions = ({
 }: ComparisonViewProps) => {
   const { t } = useLingui();
   const filter = comparison.questionFilter ?? DifferenceFilter.All;
-  const { search, listed, counts, openIds, setSearch, toggleQuestion } =
-    useComparisonQuestions(survey, result.answers, comparison, filter);
+  const { search, listed, counts, setSearch } = useComparisonQuestions(
+    survey,
+    result.answers,
+    comparison,
+    filter,
+  );
   const others =
     comparison.friends.length > 1
       ? comparison.friends.map(toDrawnPerson)
@@ -59,9 +63,6 @@ export const ComparisonQuestions = ({
         </div>
         <QuestionList
           questions={listed}
-          other={comparison.other.orientation}
-          openIds={openIds}
-          onToggle={toggleQuestion}
           people={[toDrawnTaker(t`Ty`, comparison.taker), ...others]}
         />
       </div>

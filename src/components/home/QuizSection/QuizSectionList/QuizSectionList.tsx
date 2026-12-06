@@ -1,6 +1,6 @@
 import { Trans } from "@lingui/react/macro";
 
-import { HomeQuizCard } from "../../HomeQuizCard/HomeQuizCard";
+import { HomeQuizCard } from "@/components/shared/HomeQuizCard/HomeQuizCard";
 import type { QuizSectionListProps } from "./QuizSectionList.types";
 
 // The panel of the active tab: one column on a narrow screen, two from the

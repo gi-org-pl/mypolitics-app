@@ -33,7 +33,7 @@ describe("toSafeNextPath()", () => {
 
   describe("given the sign-in page itself", () => {
     it("is the home page", () => {
-      expect(toSafeNextPath("/login?next=%2Flogin")).toBe("/");
+      expect(toSafeNextPath("/sign-in?next=%2Fsign-in")).toBe("/");
     });
   });
 });

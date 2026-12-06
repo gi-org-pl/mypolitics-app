@@ -127,7 +127,7 @@ test.describe("Feature: Legal documents", () => {
     page,
   }) => {
     await test.step("Given a visitor on the sign-in page", async () => {
-      await openPage(page, "/login");
+      await openPage(page, "/sign-in");
     });
 
     await test.step("When they follow the link to the terms", async () => {

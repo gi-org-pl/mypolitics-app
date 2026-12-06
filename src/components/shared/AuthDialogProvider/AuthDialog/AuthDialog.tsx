@@ -1,5 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
 import { createPortal } from "react-dom";
+import { useLocation } from "react-router";
 
 import { SignInFlow } from "@/components/account/SignInFlow/SignInFlow";
 import { AUTH_INTENTS } from "@/constants/auth";
@@ -20,6 +21,7 @@ import { useAuthDialog } from "./utils/useAuthDialog";
 // refused once the page is leaving for the provider.
 export const AuthDialog = ({ intent, onClose }: AuthDialogProps) => {
   const { t, i18n } = useLingui();
+  const { pathname, search, hash } = useLocation();
   const dialog = useAuthDialog(onClose);
 
   // It only ever opens on a press in the browser, so the body is there.
@@ -43,6 +45,7 @@ export const AuthDialog = ({ intent, onClose }: AuthDialogProps) => {
         <SignInFlow
           heading={t`Najpierw zaloguj się`}
           description={i18n._(AUTH_INTENTS[intent].line)}
+          returnTo={`${pathname}${search}${hash}`}
           cardLayout="sheet-on-phone"
           headingId={dialog.headingId}
           descriptionId={dialog.descriptionId}
