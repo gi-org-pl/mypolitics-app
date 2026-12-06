@@ -8,7 +8,7 @@ import {
   TALL_BUTTON_CLASS_NAME,
   WAITING_BUTTON_CLASS_NAME,
 } from "@/constants/button";
-import { useFieldIssueText } from "@/utils/account/useFieldIssueText";
+import { useFieldIssueText } from "@/utils/account/field-issue/useFieldIssueText";
 import type { SignUpFormProps } from "./SignUpForm.types";
 import { useSignUpForm } from "./utils/useSignUpForm";
 

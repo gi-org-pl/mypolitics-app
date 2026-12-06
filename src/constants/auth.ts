@@ -49,6 +49,10 @@ export const AUTH_INTENTS = {
 // answers that the version is not current, the person is asked to reload.
 export const ACCOUNT_TERMS_VERSION = "2026-10-01";
 
+// How long a page waits for the browser to leave for Google before it gives
+// the button back (a leave stopped by the person or refused by the browser).
+export const GOOGLE_LEAVE_TIMEOUT_MS = 10_000;
+
 // The rules of the API for what a person types (its request schemas): the
 // forms check the same before sending, so a refusal of the API is rare.
 export const PASSWORD_MIN_LENGTH = 12;

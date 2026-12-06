@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
 import type { AuthNoticeProps } from "@/components/account/AuthNotice/AuthNotice.types";
-import { toRetryMinutes } from "@/utils/account/toRetryMinutes";
+import { toRetryMinutes } from "./toRetryMinutes";
 
 // What the last "send the link again" ended in, as the notice of the
 // "Sprawdź e-mail" card; nothing before the first one.

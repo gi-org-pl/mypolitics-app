@@ -567,6 +567,9 @@ msgstr "The quiz could not be duplicated."
 msgid "Twoja tożsamość"
 msgstr "Your identity"
 
+msgid "Nie pamiętasz hasła do myPolitics? Wyślemy link, którym ustawisz nowe hasło do swojego konta."
+msgstr "Forgot your myPolitics password? We will send a link to set a new password for your account."
+
 msgid "Krawat"
 msgstr "Tie"
 
@@ -845,6 +848,9 @@ msgstr "The result could not be loaded"
 msgid "Brak pytań do pokazania."
 msgstr "No questions to show."
 
+msgid "Zaloguj się nowym hasłem."
+msgstr "Sign in with your new password."
+
 msgid "Oś bez nazwy"
 msgstr "Untitled axis"
 
@@ -1000,6 +1006,9 @@ msgstr "What would your views have been thousands of years ago?"
 msgid "Szukamy…"
 msgstr "Searching…"
 
+msgid "Wysłaliśmy wiadomość z linkiem na {email}"
+msgstr "We sent a message with a link to {email}"
+
 msgid "Dostajesz wynik"
 msgstr "You get a result"
 
@@ -1043,6 +1052,9 @@ msgstr "See also:"
 
 msgid "Otwórz menu nawigacji"
 msgstr "Open navigation menu"
+
+msgid "Potwierdź adres e-mail swojego konta w myPolitics i ustaw hasło, którym będziesz się logować."
+msgstr "Confirm the email address of your myPolitics account and set the password you will sign in with."
 
 msgid "Zobaczysz, co jest Ci najbliższe, i jak daleko do reszty."
 msgstr "You will see what is closest to you, and how far the rest is."
@@ -1263,11 +1275,17 @@ msgstr "Of this we are sure"
 msgid "Spróbuj ponownie"
 msgstr "Try again"
 
+msgid "Potwierdź adres e-mail"
+msgstr "Confirm your email address"
+
 msgid "Pełna nazwa"
 msgstr "Full name"
 
 msgid "Dodaj znajomego"
 msgstr "Add a friend"
+
+msgid "Czas zacząć tworzyć quizy! Ale zanim to, zaloguj się e-mailem i hasłem."
+msgstr "Time to start making quizzes! But first, sign in with your email and password."
 
 msgid "Długi opis"
 msgstr "Long description"
@@ -1405,6 +1423,9 @@ msgstr "Description"
 
 #~ msgid "To konto już istnieje"
 #~ msgstr "This account already exists"
+
+msgid "Link przestał działać"
+msgstr "The link no longer works"
 
 msgid "Logowanie przez {inflectedName} zostało przerwane. Spróbuj jeszcze raz."
 msgstr "Signing in with {inflectedName} was stopped. Try again."
@@ -1971,6 +1992,9 @@ msgstr "Orientation ranking"
 
 msgid "Nie znaleźliśmy takiego wyniku."
 msgstr "We could not find this result."
+
+msgid "Ustaw hasło, którym będziesz się logować. Może być to samo co przy rejestracji."
+msgstr "Set the password you will sign in with. It can be the one you chose when signing up."
 
 msgid "Marynarka"
 msgstr "Blazer"
@@ -2678,6 +2702,9 @@ msgstr "<0>Athens, Sparta or Carthage?</0> See in which ancient state your views
 msgid "Brązowy"
 msgstr "Brown"
 
+msgid "Wyślij nowy link"
+msgstr "Send a new link"
+
 msgid "600+ pytań"
 msgstr "600+ questions"
 
@@ -3054,6 +3081,9 @@ msgstr "Expand"
 msgid "5 min"
 msgstr "5 min"
 
+msgid "Pomożemy!"
+msgstr "We will help!"
+
 msgid "Brak osi"
 msgstr "No axes"
 
@@ -3183,6 +3213,9 @@ msgstr "Light violet"
 
 msgid "Nic nie pasuje do wyszukiwania"
 msgstr "Nothing matches the search"
+
+msgid "Zapisz hasło"
+msgstr "Save the password"
 
 msgid "Dodaj oś"
 msgstr "Add axis"
@@ -3316,6 +3349,9 @@ msgstr "Buzz cut"
 
 msgid "Z którego quizu?"
 msgstr "From which quiz?"
+
+msgid "Wyślij link"
+msgstr "Send the link"
 
 msgid "Historia wersji"
 msgstr "Version history"
@@ -3978,6 +4014,9 @@ msgstr "..."
 msgid "Grafitowy"
 msgstr "Graphite"
 
+msgid "Nowe hasło"
+msgstr "New password"
+
 msgid "Pozioma w kompasie"
 msgstr "Horizontal in the compass"
 
@@ -4266,6 +4305,9 @@ msgstr "We care about your privacy: your personal data (including your e-mail ad
 msgid "Najlepszy wynik z obrazkiem i opisem"
 msgstr "The best result with its picture and description"
 
+msgid "Ustaw nowe hasło"
+msgstr "Set a new password"
+
 msgid "Odśwież stronę, aby zobaczyć aktualny Regulamin."
 msgstr "Reload the page to see the current terms."
 
@@ -4353,6 +4395,9 @@ msgstr "Create an account"
 
 msgid "Własny kolor"
 msgstr "Own colour"
+
+msgid "Witamy na pokładzie!"
+msgstr "Welcome aboard!"
 
 msgid "Usuń"
 msgstr "Delete"
@@ -4730,6 +4775,9 @@ msgstr "the questions are factual and offend no one"
 msgid "Nie ma pytań do porównania"
 msgstr "No questions to compare"
 
+msgid "Podaj ponownie swój adres e-mail, aby otrzymać nowy link."
+msgstr "Type your email address again to get a new link."
+
 msgid "Które pytania"
 msgstr "Which questions"
 
@@ -4822,6 +4870,9 @@ msgstr "Delete the axis"
 msgid "Strony historii"
 msgstr "Pages of the history"
 
+msgid "Hasło zmienione"
+msgstr "Password changed"
+
 msgid "Jednokrotny wybór"
 msgstr "Single choice"
 
@@ -4836,6 +4887,9 @@ msgstr "See which candidate in the 2025 presidential election holds the views cl
 
 msgid "Wyślemy na Twój e-mail link do wyników, dzięki czemu łatwo do nich wrócisz."
 msgstr "We will e-mail you a link to your results, so you can easily come back to them."
+
+msgid "Potwierdź adres"
+msgstr "Confirm the address"
 
 msgid "Odwiedź nasz kanał na YouTube"
 msgstr "Visit our YouTube channel"

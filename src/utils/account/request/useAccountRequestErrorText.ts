@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
 
-import { toRetryMinutes } from "@/utils/account/toRetryMinutes";
+import { toRetryMinutes } from "./toRetryMinutes";
 
 // The sentence the account page shows when a request did not go through:
 // too many tries, with the wait when the API names it, or the caller's

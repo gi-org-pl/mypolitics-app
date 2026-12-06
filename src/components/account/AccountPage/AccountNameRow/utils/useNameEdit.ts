@@ -1,10 +1,10 @@
 import { useLingui } from "@lingui/react/macro";
 import { type FormEvent, useEffect, useRef, useState } from "react";
 
-import { getNameIssue } from "@/utils/account/getNameIssue";
-import { useAccountRequestErrorText } from "@/utils/account/useAccountRequestErrorText";
-import { useAccountUpdate } from "@/utils/account/useAccountUpdate";
-import { useFieldIssueText } from "@/utils/account/useFieldIssueText";
+import { getNameIssue } from "@/utils/account/field-issue/getNameIssue";
+import { useFieldIssueText } from "@/utils/account/field-issue/useFieldIssueText";
+import { useAccountRequestErrorText } from "@/utils/account/request/useAccountRequestErrorText";
+import { useAccountUpdate } from "@/utils/account/settings/useAccountUpdate";
 
 // The name of the account edited in its row: the pencil opens a field with
 // the name, the tick saves it (checked by the API's rule first), the cross or
