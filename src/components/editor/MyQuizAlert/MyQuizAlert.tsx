@@ -1,8 +1,8 @@
 import { Button } from "@gi-org-pl/athena";
 import { Trans, useLingui } from "@lingui/react/macro";
+import closeIcon from "@/assets/icons/close.svg";
 import resetIcon from "@/assets/icons/reset.svg";
 import warningIcon from "@/assets/icons/warning.svg";
-import closeIcon from "@/assets/icons/x.svg";
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import {
   BUTTON_ICON_MASK_CLASS_NAME,
@@ -67,7 +67,7 @@ export const MyQuizAlert = ({
         >
           <span
             aria-hidden="true"
-            className={`${BUTTON_ICON_MASK_CLASS_NAME} size-3.5 mask-contain`}
+            className={`${BUTTON_ICON_MASK_CLASS_NAME} size-3 mask-contain`}
             style={getIconMaskStyle(closeIcon)}
           />
         </button>
