@@ -1,5 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import type { ReactNode } from "react";
+import { renderToString } from "react-dom/server";
 import { MemoryRouter, useLocation } from "react-router";
 import { describe, expect, it } from "vitest";
 
@@ -48,6 +49,20 @@ describe("useQuizFilters()", () => {
 
       expect(result.current.location.search).toBe("?ref=mail");
       expect(result.current.filters).toEqual(DEFAULT_QUIZ_FILTERS);
+    });
+  });
+
+  describe("given the page rendered to HTML with filters in the address", () => {
+    it("renders the defaults, as the prerendered page has none", () => {
+      const Probe = () => <p>{`query:${useQuizFilters().filters.query}.`}</p>;
+
+      expect(
+        renderToString(
+          <MemoryRouter initialEntries={["/?q=lata"]}>
+            <Probe />
+          </MemoryRouter>,
+        ),
+      ).toContain("query:.");
     });
   });
 });
