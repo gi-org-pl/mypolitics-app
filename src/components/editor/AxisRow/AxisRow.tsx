@@ -83,3 +83,4 @@ export const AxisRow = ({
     </div>
   );
 };
+// CI probe for #694: a one-component change; this branch is deleted after the measurement
