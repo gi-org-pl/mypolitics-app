@@ -100,7 +100,7 @@ To sign in on your machine, run the API locally (mypolitics-survey-producer-api,
 VITE_API_URL=http://localhost/api yarn dev
 ```
 
-Outside production the API's cookie is `mp_session` without `Secure`, and `localhost:5173` and `localhost` are the same site, so the cookie travels; the API also has to allow the origin `http://localhost:5173` in CORS (asked of the API; until then it allows `http://localhost` only). In the API's `.env`, `FRONTEND_URL=http://localhost:5173` brings a Google sign-in back to the development server, and `USE_GOOGLE_CONNECTION=false` signs in through the API's local stand-in of Google.
+Outside production the API's cookie is `mp_session` without `Secure`, and `localhost:5173` and `localhost` are the same site, so the cookie travels. The local API allows only `http://localhost` in CORS, so add the app's origins to the list of your local API - `http://localhost:5173` for `yarn dev` and `http://localhost:4173` for `yarn preview` - in `src/core/infra/http/cors/cors.config.ts` of mypolitics-survey-producer-api, as an uncommitted local change. In the API's `.env`, `FRONTEND_URL=http://localhost:5173` brings a Google sign-in back to the development server, and `USE_GOOGLE_CONNECTION=false` signs in through the API's local stand-in of Google.
 
 The unit tests use fakes of the client (`src/utils/vitest/auth/`), the stories a client that reaches no server (`createOfflineAuthClient`), and the end-to-end tests answer the account endpoints in the browser (`e2e/account/mockAuthApi.ts`).
 
