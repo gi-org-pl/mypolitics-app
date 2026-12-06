@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn, userEvent, within } from "storybook/test";
+import { PHONE_MEDIA_QUERY } from "@/constants/layout";
+import { useMediaQuery } from "@/utils/dom/useMediaQuery";
 
 import { OrientationForm } from "./OrientationForm";
 import {
@@ -7,6 +9,7 @@ import {
   NEW_ORIENTATION_VALUES,
   ORIENTATION_USES,
 } from "./OrientationForm.fixtures";
+import type { OrientationFormProps } from "./OrientationForm.types";
 
 const PHONE = { viewport: { value: "mobile1", isRotated: false } };
 
@@ -19,6 +22,11 @@ const openColors = async () => {
 // The orientation form over the page: a new orientation, one being edited,
 // the colour choice, the checks on sending, the delete confirmation, and
 // the phone, where the form fills the screen and the colours are a sheet.
+// As in the editor, the window's width decides between computer and phone.
+const WindowOrientationForm = (props: OrientationFormProps) => (
+  <OrientationForm {...props} isPhone={useMediaQuery(PHONE_MEDIA_QUERY)} />
+);
+
 const meta = {
   title: "Editor/OrientationForm",
   component: OrientationForm,
@@ -31,6 +39,7 @@ const meta = {
     onDelete: fn(),
     onClose: fn(),
   },
+  render: (args) => <WindowOrientationForm {...args} />,
 } satisfies Meta<typeof OrientationForm>;
 
 export default meta;
@@ -92,17 +101,16 @@ export const DeleteConfirmation: Story = {
 };
 
 export const Phone: Story = {
-  args: { ...New.args, isPhone: true },
+  args: New.args,
   globals: PHONE,
 };
 
 export const PhoneColourChoice: Story = {
-  args: { ...New.args, isPhone: true },
+  args: New.args,
   globals: PHONE,
   play: openColors,
 };
 
 export const PhoneEdit: Story = {
-  args: { isPhone: true },
   globals: PHONE,
 };
