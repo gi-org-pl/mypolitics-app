@@ -139,4 +139,20 @@ describe("useRegistration", () => {
       });
     });
   });
+
+  describe("given the client's code cannot be downloaded", () => {
+    it("ends the registration as failed", async () => {
+      const { result } = renderRegistration({
+        register: vi.fn().mockRejectedValue(new Error("offline")),
+      });
+
+      await act(() => result.current.register(VALUES));
+
+      expect(result.current.state).toMatchObject({
+        step: "form",
+        isSubmitting: false,
+        error: { kind: "failed" },
+      });
+    });
+  });
 });

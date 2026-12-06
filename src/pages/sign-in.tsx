@@ -16,7 +16,10 @@ import {
   readSignInError,
   TERMS_REQUIRED_CODE,
 } from "@/utils/auth/readSignInError";
-import { peekSignInReturn } from "@/utils/auth/signInReturn";
+import {
+  forgetSignInReturn,
+  peekSignInReturn,
+} from "@/utils/auth/signInReturn";
 import { useAuthSession } from "@/utils/auth/useAuthSession";
 import { getPageMeta } from "@/utils/document/getPageMeta";
 import { toSafeNextPath } from "@/utils/url/toSafeNextPath";
@@ -51,6 +54,13 @@ export default function SignInPage() {
     queryNext === null
       ? (peekSignInReturn() ?? PATHS.home)
       : toSafeNextPath(queryNext);
+
+  // The page a Google sign-in remembered is used once: here, when the
+  // person is signed in, or never, when Google sent them back with an
+  // error. A later sign-in by other means does not take them there.
+  useEffect(() => {
+    if (error || session.status === "signed-in") forgetSignInReturn();
+  }, [error, session.status]);
 
   useEffect(() => {
     if (hash) void navigate({ pathname, search }, { replace: true });
