@@ -69,6 +69,9 @@ msgstr "My quizzes"
 msgid "Wczytujemy historię"
 msgstr "Loading the history"
 
+msgid "Edytuj osie"
+msgstr "Edit axes"
+
 msgid "Pomalowane"
 msgstr "Lipstick"
 
@@ -114,6 +117,9 @@ msgstr "Too many tries"
 #~ msgid "Rozpocznij"
 #~ msgstr "Start"
 
+msgid "Wybrane pojedynczo"
+msgstr "Picked one by one"
+
 msgid "Imię w wiadomościach"
 msgstr "Name in emails"
 
@@ -123,14 +129,23 @@ msgstr "Delete the untitled axis?"
 msgid "Rozpocznij quiz"
 msgstr "Start the quiz"
 
+msgid "Nazwy na mapie kompasu"
+msgstr "Names on the compass map"
+
 msgid "Jasnoszary"
 msgstr "Light grey"
 
 msgid "Ty i dwoje znajomych zbliżacie się na dwóch osiach, a potem widać, w ilu procentach się zgadzacie."
 msgstr "You and two friends move closer on two axes, and then it shows how much you agree, in percent."
 
+msgid "Zamknij ustawienia modułu"
+msgstr "Close the module settings"
+
 msgid "Porównasz się ze znajomymi."
 msgstr "You will compare yourself with friends."
+
+msgid "Blisko środka wynik dostaje nazwę środka. Dalej od środka - nazwę poziomu umiarkowanego, przy krawędzi - skrajnego."
+msgstr "Near the centre a result gets the centre's name. Further out it gets the moderate level's name, at the edge the extreme one's."
 
 msgid "Coś poszło nie tak"
 msgstr "Something went wrong"
@@ -194,6 +209,9 @@ msgstr "+4,000,000 people"
 
 msgid "porównanie z {name}: {value}%"
 msgstr "compared with {name}: {value}%"
+
+msgid "Kategoriami"
+msgstr "By category"
 
 msgid "Ten szkic zapisała nowsza wersja aplikacji. Odśwież stronę i spróbuj jeszcze raz."
 msgstr "A newer version of the app saved this draft. Reload the page and try again."
@@ -508,6 +526,9 @@ msgstr "Questions"
 msgid "Historia"
 msgstr "History"
 
+msgid "Quiz nie ma jeszcze osi pionowej w kompasie."
+msgstr "The quiz has no vertical compass axis yet."
+
 msgctxt "checkpoint-nolan-path-full"
 msgid "Wszystkie ćwiartki kompasu są już za Tobą."
 msgstr "All the quadrants of the compass are behind you now."
@@ -524,6 +545,9 @@ msgstr "Questions in the category: {0}"
 
 msgid "Znajomi w porównaniu"
 msgstr "Friends in the comparison"
+
+msgid "Grupuj"
+msgstr "Group"
 
 msgid "Przejdź do pełnego dokumentu"
 msgstr "Skip to the full document"
@@ -656,6 +680,9 @@ msgctxt "checkpoint-position-puzzle-miss"
 msgid "Ktoś inny jest Tobie najbliższy. Kto? Teraz nie powiemy!"
 msgstr "Someone else is closest to you. Who? We are not telling yet!"
 
+msgid "prawa strona"
+msgstr "right side"
+
 msgid "Średni"
 msgstr "Medium"
 
@@ -717,6 +744,9 @@ msgstr "Reading the quiz…"
 msgid "autobus"
 msgstr "bus"
 
+msgid "Powiązane z liderem"
+msgstr "Linked to the leader"
+
 msgid "Twoje konto w myPolitics: jak się logujesz, imię i język wiadomości, Twoje quizy i zaakceptowany Regulamin."
 msgstr "Your myPolitics account: how you sign in, the name and language of our emails, your quizzes and the Terms you accepted."
 
@@ -734,6 +764,9 @@ msgstr "Basics"
 
 msgid "Koszula w kratkę"
 msgstr "Gingham shirt"
+
+msgid "Usuń moduł"
+msgstr "Delete module"
 
 msgid "{questionCount, plural, one {Ma # pytanie.} few {Ma # pytania.} many {Ma # pytań.} other {Ma # pytania.}}"
 msgstr "{questionCount, plural, one {It has # question.} other {It has # questions.}}"
@@ -790,6 +823,9 @@ msgstr "One of these characters is closest to your answers right now. Which one?
 
 msgid "Ideologie"
 msgstr "Ideologies"
+
+msgid "Oś Y (kompas Y)"
+msgstr "Y axis (compass Y)"
 
 msgid "Zmień nazwę: {name}"
 msgstr "Rename: {name}"
@@ -894,6 +930,9 @@ msgstr "Sort:"
 msgid "Wycofaj"
 msgstr "Withdraw"
 
+msgid "Prawa góra"
+msgstr "Top right"
+
 #~ msgid "Wynik jednej orientacji na skali od 0 do 100%."
 #~ msgstr "The score of one orientation on a scale from 0 to 100%."
 
@@ -913,6 +952,9 @@ msgstr "Key points"
 msgid "Symbol"
 msgstr "Symbol"
 
+msgid "Quiz nie ma jeszcze osi poziomej w kompasie."
+msgstr "The quiz has no horizontal compass axis yet."
+
 msgid "Cechy"
 msgstr "Traits"
 
@@ -930,6 +972,9 @@ msgstr "Images"
 
 msgid "Ten plik zapisała nowsza wersja edytora. Odśwież stronę i spróbuj jeszcze raz."
 msgstr "This file was saved by a newer version of the editor. Refresh the page and try again."
+
+msgid "Umiarkowany"
+msgstr "Moderate"
 
 msgid "Wyloguj wszędzie"
 msgstr "Sign out everywhere"
@@ -1215,6 +1260,9 @@ msgstr "Of this we are sure"
 msgid "Spróbuj ponownie"
 msgstr "Try again"
 
+msgid "Pełna nazwa"
+msgstr "Full name"
+
 msgid "Dodaj znajomego"
 msgstr "Add a friend"
 
@@ -1229,6 +1277,9 @@ msgstr "Striped tie"
 
 msgid "Sprawdź oba pola i spróbuj jeszcze raz."
 msgstr "Check both fields and try again."
+
+msgid "Widoczne wiersze"
+msgstr "Visible rows"
 
 msgid "Ustawienia cookies"
 msgstr "Cookie settings"
@@ -1257,8 +1308,14 @@ msgstr "We could not send the link to your e-mail. Your results are ready. Save 
 msgid "Nasza strona internetowa używa plików cookies (tzw. ciasteczka) w celach statystycznych, reklamowych oraz funkcjonalnych. Dzięki nim możemy indywidualnie dostosować stronę do Twoich potrzeb. Podstawą przetwarzania cookies jest Twoja zgoda. W każdej chwili możesz cofnąć zgodę poprzez zmianę ustawień przeglądarki lub w sposób wskazany w naszej <0>polityce prywatności</0>."
 msgstr "Our website uses cookies for statistical, advertising and functional purposes. They let us adapt the site to your needs. Cookies are processed on the basis of your consent. You can withdraw it at any time by changing your browser settings or as described in our <0>privacy policy</0>."
 
+msgid "Wybierz oś"
+msgstr "Choose an axis"
+
 msgid "Preferencje muzyczne"
 msgstr "Music preferences"
+
+msgid "Więcej wierszy"
+msgstr "More rows"
 
 msgid "Nagłówek edytora"
 msgstr "Editor header"
@@ -1271,6 +1328,9 @@ msgstr "Orange"
 
 msgid "książka"
 msgstr "book"
+
+msgid "prawy dół"
+msgstr "bottom right"
 
 msgid "Przeciągnij: {label}"
 msgstr "Drag: {label}"
@@ -1327,6 +1387,9 @@ msgstr "Every myPolitics quiz in one place: electoral and social. Search for a q
 
 msgid "Brak porównania"
 msgstr "No comparison"
+
+msgid "dół"
+msgstr "bottom"
 
 msgid "zerwany łańcuch"
 msgstr "broken chain"
@@ -1400,6 +1463,12 @@ msgstr "Kinds of quizzes"
 
 msgid "Jasny czerwony"
 msgstr "Light red"
+
+msgid "Wybierz orientację"
+msgstr "Choose an orientation"
+
+msgid "Brak wyników"
+msgstr "No results"
 
 msgid "Ten adres e-mail jest już połączony z innym kontem {name}. Zaloguj się tamtym kontem."
 msgstr "This email address is already linked to another {name} account. Sign in with that account."
@@ -1495,6 +1564,9 @@ msgstr "Raising a point of order"
 
 #~ msgid "Pierwszy moduł wyników: orientacja, do której uczestnikowi najbliżej, z jej awatarem i opisem."
 #~ msgstr "The first result module: the orientation the participant is closest to, with its avatar and description."
+
+msgid "Lewy dół"
+msgstr "Bottom left"
 
 msgid "Kod"
 msgstr "Code"
@@ -1679,6 +1751,9 @@ msgstr "Back to groups"
 msgid "Szkice są zapisane w przeglądarce, w której powstały. Ten mógł zostać usunięty albo powstać w innej przeglądarce."
 msgstr "Drafts are kept in the browser they were made in. This one may have been deleted or made in another browser."
 
+msgid "Oś X"
+msgstr "X axis"
+
 #. The provider's name after a preposition
 msgid "Google"
 msgstr "Google"
@@ -1800,6 +1875,9 @@ msgstr "Sign in with Google"
 msgid "Oś"
 msgstr "Axis"
 
+msgid "Wybór"
+msgstr "Selection"
+
 msgid "Administrator"
 msgstr "Admin"
 
@@ -1867,6 +1945,9 @@ msgstr "eagle"
 msgid "Kopiuj odpowiedzi"
 msgstr "Copy answers"
 
+msgid "Mniej wierszy"
+msgstr "Fewer rows"
+
 msgid "automatycznie"
 msgstr "automatically"
 
@@ -1913,6 +1994,9 @@ msgstr "{name} - a myPolitics quiz"
 msgid "Zawieszone od {date}"
 msgstr "Suspended since {date}"
 
+msgid "Usunąć moduł „{name}”?"
+msgstr "Delete the module “{name}”?"
+
 msgid "Sondaże"
 msgstr "Polls"
 
@@ -1928,6 +2012,11 @@ msgstr "Roles"
 
 msgid "Jest użyta {where}. Zniknie ze wszystkich tych miejsc."
 msgstr "It is used {where}. It will disappear from all of these places."
+
+#. placeholder {0}: marker.min
+#. placeholder {1}: marker.max
+msgid "Wpisz liczbę od {0} do {1}."
+msgstr "Enter a number from {0} to {1}."
 
 msgctxt "checkpoint-axis-puzzle-miss"
 msgid "A to ciekawe!"
@@ -1966,6 +2055,9 @@ msgstr "This page does not exist on myPolitics. Go back to the home page and pic
 
 msgid "flaga UE"
 msgstr "EU flag"
+
+msgid "Prawy dół"
+msgstr "Bottom right"
 
 #. placeholder {0}: entries.length
 msgid "Pokaż wszystkie ({0})"
@@ -2030,6 +2122,9 @@ msgstr "Author assigned."
 
 msgid "Tożsamość"
 msgstr "Identity"
+
+msgid "Usuń oś z modułu: {name}"
+msgstr "Remove the axis from the module: {name}"
 
 msgid "Platynowy"
 msgstr "Platinum"
@@ -2100,6 +2195,9 @@ msgstr "I am 16 or older."
 
 #~ msgid "Mapa z dwóch osi: poziomej i pionowej. Uczestnik widzi swój punkt na mapie."
 #~ msgstr "A map of two axes: horizontal and vertical. Participants see their point on the map."
+
+msgid "Krótka"
+msgstr "Short"
 
 #~ msgid "Nie udało się zapisać konta. Spróbuj jeszcze raz."
 #~ msgstr "Your account could not be saved. Please try again."
@@ -2204,6 +2302,9 @@ msgstr "Saving…"
 
 msgid "Czekają"
 msgstr "Waiting"
+
+msgid "góra"
+msgstr "top"
 
 msgid "Treść pytania"
 msgstr "Question text"
@@ -2373,6 +2474,9 @@ msgstr "Glasses"
 msgid "Ciemny ceglasty"
 msgstr "Dark brick"
 
+msgid "{heading}: pełna nazwa"
+msgstr "{heading}: full name"
+
 msgid "Pełne wyniki"
 msgstr "Full results"
 
@@ -2434,6 +2538,9 @@ msgstr "No category"
 msgid "Odśwież stronę, przeczytaj nową wersję i spróbuj jeszcze raz."
 msgstr "Reload the page, read the new version and try again."
 
+msgid "Jak liczymy ten wynik i co oznacza."
+msgstr "How this result is counted and what it means."
+
 msgid "Tytuł nowego quizu"
 msgstr "Title of the new quiz"
 
@@ -2460,6 +2567,9 @@ msgstr "Which philosophy represents you?"
 
 msgid "Logowanie"
 msgstr "Sign-in"
+
+msgid "Wybierz rodzaj"
+msgstr "Choose a kind"
 
 msgid "Dodaj osobę"
 msgstr "Add a person"
@@ -2524,6 +2634,9 @@ msgstr "You are among the {percent}% of people who support the thesis “{thesis
 
 msgid "Żadne pytanie nie pasuje do wyszukiwania."
 msgstr "No question matches the search."
+
+msgid "Tekst przycisku"
+msgstr "Button text"
 
 msgid "Aktywne"
 msgstr "Active"
@@ -2717,6 +2830,9 @@ msgstr "No traits earned"
 msgid "Usunąć pytanie {0}?"
 msgstr "Delete question {0}?"
 
+msgid "lewy dół"
+msgstr "bottom left"
+
 msgid "To nie jest identyfikator wyników."
 msgstr "This is not a result identifier."
 
@@ -2757,6 +2873,9 @@ msgstr "This account uses two-step sign-in, so you cannot sign in to it with {in
 msgid "żarówka"
 msgstr "light bulb"
 
+msgid "Bez grup"
+msgstr "No groups"
+
 msgid "Nie ma jeszcze odpowiedzi."
 msgstr "It has no answers yet."
 
@@ -2793,6 +2912,9 @@ msgstr "Remaining"
 
 msgid "Ukończony quiz zapisuje się jak każdy inny wynik i liczy się w statystykach."
 msgstr "A finished quiz is saved like any other result and counts in the statistics."
+
+msgid "Nazwy na mapie"
+msgstr "Names on the map"
 
 #. placeholder {0}: i18n.number(value, { maximumFractionDigits: 2 })
 msgid "Teraz {0}×"
@@ -2956,6 +3078,9 @@ msgstr "My result identifier"
 msgid "Na szyi"
 msgstr "Around the neck"
 
+msgid "Poziom"
+msgstr "Level"
+
 msgid "Szukamy Twojej ćwiartki"
 msgstr "Looking for your quadrant"
 
@@ -3024,8 +3149,14 @@ msgstr "Education"
 msgid "Logowanie przerwane"
 msgstr "Sign-in interrupted"
 
+msgid "Nazwy pokazują się na mapie i w opisie wyniku. Pełna nazwa i krótka wersja na mały ekran."
+msgstr "The names show on the map and in the result's description. A full name, and a short one for a small screen."
+
 msgid "Bez tytułu"
 msgstr "Untitled"
+
+msgid "{axisLabel}: {sideName}"
+msgstr "{axisLabel}: {sideName}"
 
 msgid "Ceglasty"
 msgstr "Brick"
@@ -3038,11 +3169,17 @@ msgstr "{0} is already in: {1}. Nothing changed."
 msgid "Dokumenty"
 msgstr "Documents"
 
+msgid "Ustawienia: {typeName}"
+msgstr "Settings: {typeName}"
+
 msgid "Jasny fioletowy"
 msgstr "Light violet"
 
 msgid "Nic nie pasuje do wyszukiwania"
 msgstr "Nothing matches the search"
+
+msgid "Dodaj oś"
+msgstr "Add axis"
 
 msgid "Edytuj orientację"
 msgstr "Edit orientation"
@@ -3343,6 +3480,9 @@ msgstr "Against"
 msgid "Piszą o nas"
 msgstr "In the press"
 
+msgid "Tekst, gdy pusto"
+msgstr "Text when empty"
+
 #~ msgid "Kilka osi jedna pod drugą, każda ze znacznikiem wyniku uczestnika."
 #~ msgstr "Several axes one under another, each with a marker of the participant's result."
 
@@ -3397,6 +3537,9 @@ msgstr "The question has very many answers"
 msgid "Quizy z konta"
 msgstr "Quizzes of your account"
 
+msgid "Opis dla uczestnika"
+msgstr "Description for the taker"
+
 msgctxt "checkpoint-halfway"
 msgid "Do końca quizu zostało ok. {minutes} min."
 msgstr "About {minutes} min. left until the end of the quiz."
@@ -3407,6 +3550,9 @@ msgstr "Remove from the comparison: {0}"
 
 msgid "Znaczenie kategorii"
 msgstr "Category importance"
+
+msgid "Pokaż znacznik"
+msgstr "Show the marker"
 
 msgid "Pytania i osie zostaną, ale bez kategorii - wybierzesz im nową."
 msgstr "The questions and axes stay, without a category - you will pick a new one for them."
@@ -3488,6 +3634,9 @@ msgstr "Explanation under the question (optional)"
 msgid "Jasny zielony"
 msgstr "Light green"
 
+msgid "Słaby wynik"
+msgstr "Weak result"
+
 msgid "Jak liczymy wyniki"
 msgstr "How results are calculated"
 
@@ -3496,6 +3645,9 @@ msgstr "Basic vocational"
 
 msgid "Czerwony"
 msgstr "Red"
+
+msgid "prawa góra"
+msgstr "top right"
 
 msgid "Kolorujemy wykresy"
 msgstr "Colouring the charts"
@@ -3616,6 +3768,9 @@ msgstr "Short"
 
 msgid "Quiz ma bardzo dużo orientacji"
 msgstr "The quiz has very many orientations"
+
+msgid "{heading}: krótka nazwa"
+msgstr "{heading}: short name"
 
 msgid "Kolor pod spodem"
 msgstr "Colour underneath"
@@ -3744,6 +3899,9 @@ msgstr "Poles"
 #~ msgid "Podgląd wyników quizu myPolitics"
 #~ msgstr "Preview of the myPolitics quiz results"
 
+msgid "Kolor ćwiartki: {name}"
+msgstr "Quarter colour: {name}"
+
 msgid "Centrum"
 msgstr "Centre"
 
@@ -3814,6 +3972,9 @@ msgstr "Graphite"
 msgid "Pozioma w kompasie"
 msgstr "Horizontal in the compass"
 
+msgid "Lewa góra"
+msgstr "Top left"
+
 msgid "Najjaśniejszy"
 msgstr "Lightest"
 
@@ -3822,6 +3983,9 @@ msgstr "Confirmed"
 
 msgid "Wróć do grup, zamknij grupę: {name}"
 msgstr "Back to groups, close group: {name}"
+
+msgid "Kolory ćwiartek"
+msgstr "Quarter colours"
 
 msgid "Zakres"
 msgstr "Scope"
@@ -4021,6 +4185,9 @@ msgstr "by {actor}"
 msgid "T-shirt"
 msgstr "T-shirt"
 
+msgid "Znacznik"
+msgstr "Marker"
+
 msgid "Para przeciwnych stron, np. Miasto pieszych - Miasto kierowców. Wynik pokazuje, do której strony uczestnikowi bliżej."
 msgstr "A pair of opposite sides, e.g. City of pedestrians - City of drivers. The result shows which side the participant is closer to."
 
@@ -4066,6 +4233,9 @@ msgstr "Single axis"
 msgid "{0}. {1}: {2}."
 msgstr "{0}. {1}: {2}."
 
+msgid "Archetypy"
+msgstr "Archetypes"
+
 msgid "Wyborczy 2023"
 msgstr "Elections 2023"
 
@@ -4074,6 +4244,9 @@ msgstr "There is no such quiz"
 
 msgid "mucha"
 msgstr "bow tie"
+
+msgid "Edytuj oś"
+msgstr "Edit axis"
 
 msgid "klepsydra"
 msgstr "hourglass"
@@ -4160,6 +4333,9 @@ msgstr "Facial hair colour"
 msgid "słońce"
 msgstr "sun"
 
+msgid "lewa góra"
+msgstr "top left"
+
 msgid "Załóż konto"
 msgstr "Create an account"
 
@@ -4177,6 +4353,9 @@ msgstr "The bar fills up to your score on the axis."
 
 msgid "Tryb porównania"
 msgstr "Comparison mode"
+
+msgid "Skrajny"
+msgstr "Extreme"
 
 msgid "O nas"
 msgstr "About"
@@ -4231,6 +4410,9 @@ msgstr "Hand-in payload"
 msgctxt "checkpoint-new-trait"
 msgid "Do Twojego profilu trafia cecha „{trait}”. Co Ty na to?"
 msgstr "The trait “{trait}” joins your profile. What do you make of it?"
+
+msgid "Oś Y"
+msgstr "Y axis"
 
 msgid "Za dużo prób. Spróbuj ponownie za kilka minut."
 msgstr "Too many tries. Try again in a few minutes."
@@ -4455,6 +4637,9 @@ msgstr "Author"
 msgid "{count, plural, one {# taka sama odpowiedź} few {# takie same odpowiedzi} many {# takich samych odpowiedzi} other {# takich samych odpowiedzi}}"
 msgstr "{count, plural, one {# same answer} other {# same answers}}"
 
+msgid "Pokaż lidera"
+msgstr "Show the leader"
+
 msgid "Wszystkie quizy"
 msgstr "All quizzes"
 
@@ -4466,6 +4651,9 @@ msgstr "Sleek"
 
 msgid "Przywróć"
 msgstr "Reinstate"
+
+msgid "Link to „Strona internetowa” z karty orientacji."
+msgstr "Links to the “Website” of the orientation's card."
 
 msgid "Nie możesz zawiesić własnego konta."
 msgstr "You cannot suspend your own account."
@@ -4487,6 +4675,12 @@ msgstr "Signing out did not work. Please try again."
 
 msgid "Następne tożsamości"
 msgstr "Next identities"
+
+msgid "Środek"
+msgstr "Centre"
+
+msgid "Oś X (kompas X)"
+msgstr "X axis (compass X)"
 
 msgid "Brak wyniku"
 msgstr "No result"
@@ -4576,6 +4770,9 @@ msgstr "Close adding a module"
 
 msgid "Zapisała go nowsza wersja aplikacji albo zapis jest uszkodzony."
 msgstr "A newer version of the app saved it, or the saved copy is damaged."
+
+msgid "lewa strona"
+msgstr "left side"
 
 msgid "Link"
 msgstr "Link"

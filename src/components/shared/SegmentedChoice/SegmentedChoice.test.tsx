@@ -8,7 +8,7 @@ const OPTIONS = [
   { id: "b", label: "Prawa" },
 ];
 
-const setup = (value?: string) => {
+const setup = (value?: string, look?: "filled" | "raised") => {
   const onChange = vi.fn();
 
   render(
@@ -19,6 +19,7 @@ const setup = (value?: string) => {
         options={OPTIONS}
         value={value}
         onChange={onChange}
+        look={look}
       />
     </>,
   );
@@ -27,6 +28,17 @@ const setup = (value?: string) => {
 };
 
 describe("<SegmentedChoice />", () => {
+  describe("given the raised look", () => {
+    it("lifts the chosen segment in white and greys the other", () => {
+      setup("b", "raised");
+
+      expect(screen.getByText("Prawa").className).toContain("bg-white");
+      expect(screen.getByText("Lewa").className).toContain(
+        "text-gi-primary/60",
+      );
+    });
+  });
+
   describe("given a chosen option", () => {
     it("is a named radio group with that radio checked and its segment filled", () => {
       setup("b");

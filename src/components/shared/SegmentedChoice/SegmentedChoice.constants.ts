@@ -12,9 +12,20 @@ export const SEGMENTED_TRACK_CLASS_NAME =
 // and its keyboard focus.
 export const SEGMENT_CLASS_NAME = `group relative flex h-9 min-w-0 flex-1 cursor-pointer items-center justify-center rounded-full px-2 text-base leading-5 font-bold has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-gi-primary ${TINT_CLASS_NAME}`;
 
-export const CHOSEN_SEGMENT_CLASS_NAME = "bg-gi-primary text-white";
-
-export const OTHER_SEGMENT_CLASS_NAME = "text-gi-primary hover:bg-white";
+// The chosen segment and the others, by the look of the choice: "filled"
+// paints the chosen one in the primary colour (a category's importance);
+// "raised" lifts it in white over the track, in 14 px, and greys the others
+// (a module's settings).
+export const SEGMENT_LOOK_CLASS_NAMES = {
+  filled: {
+    chosen: "bg-gi-primary text-white",
+    other: "text-gi-primary hover:bg-white",
+  },
+  raised: {
+    chosen: "bg-white text-sm leading-4.5 text-gi-primary",
+    other: "text-sm leading-4.5 text-gi-primary/60 hover:bg-white/60",
+  },
+} as const;
 
 // A choice that cannot be changed now: faded, and the segments do not react.
 export const DISABLED_TRACK_CLASS_NAME =
