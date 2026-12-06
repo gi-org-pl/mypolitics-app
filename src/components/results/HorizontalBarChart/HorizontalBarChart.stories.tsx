@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn, userEvent, within } from "storybook/test";
 import { INITIAL_VIEWPORTS } from "storybook/viewport";
 
+import { COMPARISON_TINTS } from "@/constants/comparison";
 import { createOrientation } from "@/utils/vitest/createOrientation";
 
 import type { RankedBadge, RankedEntry } from "../RankedRow/RankedRow.types";
@@ -248,6 +249,56 @@ export const RankingComparison: Story = {
       values: { zandberg: 62, biejat: 86, unknown: 40 },
     },
   },
+};
+
+// Everyone of a group but the taker, each in their tint, as a comparison
+// hands them on: values for some of the rows, and none for others.
+const groupOf = (count: number) =>
+  COMPARISON_TINTS.slice(0, count).map((color, index) => ({
+    orientation: createOrientation(`friend-${index}`, `Znajomy ${index}`, {
+      type: "person",
+      color,
+    }),
+    values: {
+      trzaskowski: (index * 37 + 20) % 100,
+      zandberg: (index * 23 + 55) % 100,
+      biejat: (index * 41 + 10) % 100,
+      holownia: index * 18,
+      mentzen: 100 - index * 15,
+    },
+  }));
+
+export const RankingGroupOfThree: Story = {
+  args: {
+    title: "Kandydaci",
+    entries: orientations,
+    comparisons: groupOf(2),
+  },
+};
+
+export const RankingGroupOfSix: Story = {
+  args: {
+    title: "Kandydaci",
+    entries: orientations,
+    comparisons: groupOf(5),
+  },
+};
+
+export const RankingGroupByCategory: Story = {
+  args: {
+    title: "Kandydaci",
+    categories: orientationCategories,
+    comparisons: groupOf(5),
+  },
+};
+
+export const RankingGroupCategoryOpen: Story = {
+  args: {
+    title: "Kandydaci",
+    categories: orientationCategories,
+    comparisons: groupOf(5),
+  },
+  play: press("Pokaż kategorię: Światopogląd"),
 };
 
 export const RankingOpen: Story = {

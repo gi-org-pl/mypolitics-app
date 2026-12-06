@@ -13,6 +13,7 @@ export interface ArchetypeProps {
   // nothing matches, or names the leader with its match and its descriptions.
   lowMatch?: ResultModuleLowMatch;
   comparison?: RankedComparison;
+  comparisons?: RankedComparison[]; // every other of a group, each a marker on the bars
   onStatsClick?: () => void;
   onInfoClick?: () => void;
 }

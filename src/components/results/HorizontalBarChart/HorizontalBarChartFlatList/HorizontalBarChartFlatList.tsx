@@ -9,12 +9,14 @@ interface HorizontalBarChartFlatListProps {
   ranking: RankedEntry[];
   visibleRows?: number;
   comparison?: RankedComparison;
+  comparisons?: RankedComparison[];
 }
 
 export const HorizontalBarChartFlatList = ({
   ranking,
   visibleRows,
   comparison,
+  comparisons,
 }: HorizontalBarChartFlatListProps) => {
   const { t } = useLingui();
   const { rows, hasFold, isFolded, toggle } = useFoldedRanking(
@@ -25,7 +27,11 @@ export const HorizontalBarChartFlatList = ({
   return (
     <div className="flex flex-col gap-4">
       <ol className="flex flex-col gap-2">
-        <HorizontalBarChartRows ranking={rows} comparison={comparison} />
+        <HorizontalBarChartRows
+          ranking={rows}
+          comparison={comparison}
+          comparisons={comparisons}
+        />
       </ol>
       {hasFold && (
         <div className="-mx-4 -mb-4 flex">
