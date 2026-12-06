@@ -7,6 +7,15 @@ startWithDecidedConsent();
 
 const DRAFT_ADDRESS = /\/editor\/[\da-f-]{36}(\?|$)/;
 
+// The way to start is chosen on its card: the radio inside is visually
+// hidden, so the author clicks the card, which is the radio's label.
+const chooseStart = async (page: Page, name: string) => {
+  await page.getByText(name, { exact: true }).click();
+  await expect(
+    page.getByRole("radio", { name: new RegExp(`^${name}`) }),
+  ).toBeChecked();
+};
+
 const tab = (page: Page, name: RegExp) =>
   page
     .getByRole("tablist", { name: "Części quizu" })
@@ -20,7 +29,7 @@ test.describe("Feature: Starting a new quiz", () => {
     await openPage(page, "/editor/new");
 
     // When the author starts on their own with a title
-    await page.getByRole("radio", { name: /Samodzielnie/ }).check();
+    await chooseStart(page, "Samodzielnie");
     await page
       .getByRole("textbox", { name: "Tytuł quizu" })
       .fill("Budżet obywatelski 2026");
@@ -44,7 +53,7 @@ test.describe("Feature: Starting a new quiz", () => {
     await openPage(page, "/editor/new");
 
     // When the author copies the sample quiz without its orientations
-    await page.getByRole("radio", { name: /Z innego quizu/ }).check();
+    await chooseStart(page, "Z innego quizu");
     await page
       .getByRole("textbox", { name: "Tytuł nowego quizu" })
       .fill("Moje miasto");
