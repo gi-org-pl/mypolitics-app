@@ -99,6 +99,7 @@ export interface Account {
   emailVerified: boolean;
   signedInWith: SignInMethod;
   termsUpToDate: boolean; // false: the person has to accept the current terms
+  termsAcceptedAt?: string; // when the person accepted the terms they are on (ISO 8601)
   mfaEnabled: boolean;
   roles: AccountRole[];
 }
@@ -180,6 +181,24 @@ export type AcceptTermsOutcome =
   | { kind: "terms-outdated"; currentTermsVersion?: string }
   | { kind: "failed" };
 
+// What the account page changes: the name, the language of the e-mails, or
+// both.
+export interface AccountChanges {
+  name?: string;
+  language?: AccountLanguage;
+}
+
+export type UpdateAccountOutcome =
+  | { kind: "done"; account: Account } // the account as it is now
+  | { kind: "invalid"; fields: string[] } // the fields the API refused
+  | { kind: "signed-out" } // the session ended in the meantime
+  | AccountRequestFailure;
+
+export type SignOutEverywhereOutcome =
+  | { kind: "done" } // every session ended, this one too
+  | { kind: "signed-out" } // this session had already ended
+  | AccountRequestFailure;
+
 // A failed request to the account endpoints, as far as the app reads it.
 export type AccountFailure =
   | {
@@ -217,6 +236,9 @@ export interface AccountClient {
     submission: EmailLinkSubmission,
   ) => Promise<EmailLinkOutcome>;
   acceptTerms: (termsVersion: string) => Promise<AcceptTermsOutcome>;
+  updateAccount: (changes: AccountChanges) => Promise<UpdateAccountOutcome>;
+  // Ends every session of the account, the one of this browser too.
+  signOutEverywhere: () => Promise<SignOutEverywhereOutcome>;
   // Rejects when the session could not be ended.
   signOut: () => Promise<void>;
 }

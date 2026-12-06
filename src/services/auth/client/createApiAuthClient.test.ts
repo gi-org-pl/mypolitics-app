@@ -30,6 +30,8 @@ const createRecordingClient = () => {
     "POST /v1/password-reset": createApiReply(202),
     "POST /v1/password-reset/confirm": createApiReply(204),
     "PUT /v1/account/me/terms": createApiReply(200),
+    "PATCH /v1/account/me": createApiReply(200, ACCOUNT_RESPONSE),
+    "DELETE /v1/account/me/sessions": createApiReply(204),
   });
   const adapter: AxiosAdapter = (config) => {
     requests.push(config);
@@ -89,6 +91,13 @@ describe("createApiAuthClient()", () => {
       await expect(client.acceptTerms("2026-10-01")).resolves.toEqual({
         kind: "done",
       });
+      await expect(client.updateAccount({ language: "en" })).resolves.toEqual({
+        kind: "done",
+        account: ACCOUNT,
+      });
+      await expect(client.signOutEverywhere()).resolves.toEqual({
+        kind: "done",
+      });
       await expect(client.signOut()).resolves.toBeUndefined();
 
       expect(
@@ -105,6 +114,8 @@ describe("createApiAuthClient()", () => {
         "post /v1/password-reset",
         "post /v1/password-reset/confirm",
         "put /v1/account/me/terms",
+        "patch /v1/account/me",
+        "delete /v1/account/me/sessions",
         "delete /v1/session",
       ]);
       expect(requests.every((request) => request.withCredentials)).toBe(true);

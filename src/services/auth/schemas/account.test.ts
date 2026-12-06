@@ -29,6 +29,7 @@ describe("accountResponseSchema", () => {
         emailVerifiedAt: "2026-10-01",
         signedInWith: "google",
         termsUpToDate: true,
+        termsAcceptedAt: "2026-10-01",
         mfaEnabled: false,
         roles: ["CREATOR"],
       });
