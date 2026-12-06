@@ -1,13 +1,13 @@
 import { act, renderHook } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
-import { useLanguageRemoval } from "./useLanguageRemoval";
+import { useDeleteConfirmation } from "./useDeleteConfirmation";
 
-describe("useLanguageRemoval()", () => {
+describe("useDeleteConfirmation()", () => {
   describe("when a removal is asked for and confirmed", () => {
-    it("removes the language and closes", () => {
+    it("deletes it and closes", () => {
       const onRemove = vi.fn();
-      const { result } = renderHook(() => useLanguageRemoval(onRemove));
+      const { result } = renderHook(() => useDeleteConfirmation(onRemove));
 
       act(() => result.current.ask("en"));
       expect(result.current.pending).toBe("en");
@@ -19,9 +19,9 @@ describe("useLanguageRemoval()", () => {
   });
 
   describe("when it is cancelled", () => {
-    it("removes nothing and closes", () => {
+    it("deletes nothing and closes", () => {
       const onRemove = vi.fn();
-      const { result } = renderHook(() => useLanguageRemoval(onRemove));
+      const { result } = renderHook(() => useDeleteConfirmation(onRemove));
 
       act(() => result.current.ask("en"));
       act(() => result.current.cancel());
@@ -34,7 +34,7 @@ describe("useLanguageRemoval()", () => {
   describe("when a confirmation comes with nothing asked for", () => {
     it("removes nothing", () => {
       const onRemove = vi.fn();
-      const { result } = renderHook(() => useLanguageRemoval(onRemove));
+      const { result } = renderHook(() => useDeleteConfirmation(onRemove));
 
       act(() => result.current.confirm());
 
