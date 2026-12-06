@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { GlossaryProvider } from "@/components/shared/GlossaryProvider/GlossaryProvider";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
-import { BasicsPool } from "./BasicsPool";
+import { EditorOrientationPool } from "./EditorOrientationPool";
 
 const groups = [
   {
@@ -22,11 +22,11 @@ const groups = [
 const setup = (isPhone: boolean) =>
   renderWithI18n(
     <GlossaryProvider sampleQuizHref="/">
-      <BasicsPool groups={groups} isPhone={isPhone} />
+      <EditorOrientationPool groups={groups} isPhone={isPhone} />
     </GlossaryProvider>,
   );
 
-describe("<BasicsPool />", () => {
+describe("<EditorOrientationPool />", () => {
   describe("on a computer", () => {
     it("offers the pills to drag, under the glossary term, where Do uzupełnienia points", () => {
       const { container } = setup(false);

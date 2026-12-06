@@ -6,7 +6,7 @@ import { createMemoryDraftStore } from "@/services/draft-store/client/createMemo
 import type { QuizDraftStore } from "@/types/draft-store";
 import { createTestDraft } from "@/utils/quiz-draft/quizDraft.fixtures";
 
-import { BasicsScene } from "../../../EditorBasicsTab.fixtures";
+import { EditorDraftScene } from "@/utils/vitest/editor/EditorDraftScene";
 import { useQuizImage } from "./useQuizImage";
 
 const SIZE = { width: 512, height: 512 };
@@ -14,9 +14,13 @@ const SIZE = { width: 512, height: 512 };
 const setup = (store: QuizDraftStore) => {
   const onChange = vi.fn();
   const wrapper = ({ children }: { children: ReactNode }) => (
-    <BasicsScene draft={createTestDraft()} store={store} onChange={onChange}>
+    <EditorDraftScene
+      draft={createTestDraft()}
+      store={store}
+      onChange={onChange}
+    >
       {children}
-    </BasicsScene>
+    </EditorDraftScene>
   );
 
   return {

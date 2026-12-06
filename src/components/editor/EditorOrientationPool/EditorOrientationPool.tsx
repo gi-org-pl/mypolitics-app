@@ -4,16 +4,20 @@ import { OrientationPool } from "@/components/editor/OrientationPool/Orientation
 import { GlossaryTerm } from "@/components/shared/GlossaryTerm/GlossaryTerm";
 import { EDITOR_ENTITY_ATTRIBUTE } from "@/constants/editor";
 
-import type { BasicsPoolProps } from "./BasicsPool.types";
+import type { EditorOrientationPoolProps } from "./EditorOrientationPool.types";
 
-// The quiz's orientations beside the axes: on a computer a side panel that
-// stays in view while the axes scroll, its pills dragged onto axis ends; on
-// a phone a section of the tab with only its first kind open, where an axis
-// end is tapped instead. "Do
+// The quiz's orientations beside the axes of Podstawy and the questions of
+// Pytania: on a computer a side panel that stays in view while the list
+// scrolls, its pills dragged onto axis ends and answers; on a phone (in
+// Podstawy) a section of the tab with only its first kind open, where an
+// axis end is tapped instead. "Do
 // uzupełnienia" points here when the quiz has no orientation, or too many.
 // "+ Nowa" opens the orientation form, which comes with the form itself
 // (#356); until then it adds nothing.
-export const BasicsPool = ({ groups, isPhone }: BasicsPoolProps) => {
+export const EditorOrientationPool = ({
+  groups,
+  isPhone,
+}: EditorOrientationPoolProps) => {
   const { t } = useLingui();
 
   return (

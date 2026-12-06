@@ -10,7 +10,7 @@ import {
   ORIENTATION_A,
 } from "@/utils/quiz-draft/quizDraft.fixtures";
 
-import { BasicsScene } from "../EditorBasicsTab.fixtures";
+import { EditorDraftScene } from "@/utils/vitest/editor/EditorDraftScene";
 import { useBasicsTab } from "./useBasicsTab";
 
 const isPhone = vi.hoisted(() => ({ current: false }));
@@ -23,7 +23,7 @@ const render = (draft: QuizDraft) =>
   renderHook(() => useBasicsTab(), {
     wrapper: ({ children }: { children: ReactNode }) => (
       <I18nProvider i18n={i18n}>
-        <BasicsScene draft={draft}>{children}</BasicsScene>
+        <EditorDraftScene draft={draft}>{children}</EditorDraftScene>
       </I18nProvider>
     ),
   }).result.current;

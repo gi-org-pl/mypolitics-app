@@ -1,11 +1,11 @@
 import { EditorDragAndDrop } from "@/components/editor/EditorDragAndDrop/EditorDragAndDrop";
+import { EditorOrientationPool } from "@/components/editor/EditorOrientationPool/EditorOrientationPool";
 import { OrientationPill } from "@/components/shared/OrientationPill/OrientationPill";
 
 import { BasicsAxes } from "./BasicsAxes/BasicsAxes";
 import { BasicsDescription } from "./BasicsDescription/BasicsDescription";
 import { BasicsImages } from "./BasicsImages/BasicsImages";
 import { BasicsLanguages } from "./BasicsLanguages/BasicsLanguages";
-import { BasicsPool } from "./BasicsPool/BasicsPool";
 import { useBasicsTab } from "./utils/useBasicsTab";
 
 // Podstawy: the frame of the quiz in one place. On a computer Opis, Osie,
@@ -38,7 +38,7 @@ export const EditorBasicsTab = () => {
       >
         <BasicsDescription />
         <div className="md:col-start-2 md:row-span-3 md:row-start-1 md:self-stretch">
-          <BasicsPool groups={tab.groups} isPhone={tab.isPhone} />
+          <EditorOrientationPool groups={tab.groups} isPhone={tab.isPhone} />
         </div>
         <BasicsAxes
           groups={tab.groups}

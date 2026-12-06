@@ -1325,6 +1325,9 @@ msgstr "Sign in with Google"
 msgid "Oś"
 msgstr "Axis"
 
+msgid "Szukaj pytania"
+msgstr "Search the questions"
+
 msgid "Strona wyniku nie ma jeszcze modułów"
 msgstr "The result page has no modules yet"
 
@@ -1340,6 +1343,9 @@ msgstr "We value your privacy"
 msgctxt "checkpoint-position-puzzle-hit"
 msgid "Trafione!"
 msgstr "Spot on!"
+
+msgid "Kategoria bez nazwy"
+msgstr "Unnamed category"
 
 msgid "Moduł wyniku"
 msgstr "Result module"
@@ -1501,6 +1507,7 @@ msgstr "Identity"
 
 #. placeholder {0}: question.number
 #. placeholder {0}: question.position + 1
+#. placeholder {0}: questions.find((question) => question.id === id)?.number
 msgid "Pytanie {0}"
 msgstr "Question {0}"
 
@@ -1862,6 +1869,9 @@ msgstr "{firstName} and {secondName}: no score"
 msgctxt "checkpoint-stats-for"
 msgid "Należysz do {percent}% osób, które popierają tezę „{thesis}”."
 msgstr "You are among the {percent}% of people who support the thesis “{thesis}”."
+
+msgid "Żadne pytanie nie pasuje do wyszukiwania."
+msgstr "No question matches the search."
 
 msgid "Nawigacja główna"
 msgstr "Main navigation"
@@ -3035,6 +3045,9 @@ msgstr "Remove the orientation"
 
 msgid "Quiz Prezydencki 2025"
 msgstr "Presidential Quiz 2025"
+
+msgid "Pokaż pytania"
+msgstr "Show questions"
 
 msgid "Zwykła oś"
 msgstr "Regular axis"
