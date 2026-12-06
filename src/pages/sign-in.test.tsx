@@ -5,7 +5,10 @@ import { createMemoryRouter, RouterProvider } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AuthSessionProvider } from "@/components/shared/AuthSessionProvider/AuthSessionProvider";
 import type { Account, AccountClient } from "@/types/auth";
-import { rememberSignInReturn } from "@/utils/auth/signInReturn";
+import {
+  peekSignInReturn,
+  rememberSignInReturn,
+} from "@/utils/auth/signInReturn";
 import { getSiteMeta } from "@/utils/document/getSiteMeta";
 import { goToUrl } from "@/utils/url/goToUrl";
 import { createAuthAccount } from "@/utils/vitest/auth/createAuthAccount";
@@ -109,6 +112,18 @@ describe("SignInPage", () => {
       renderPage(signedIn(), "/sign-in");
 
       expect(await screen.findByText("Strona quizu")).toBeInTheDocument();
+      expect(peekSignInReturn()).toBeUndefined();
+    });
+  });
+
+  describe("given Google sent the person back with an error", () => {
+    it("forgets the page a Google sign-in remembered", async () => {
+      rememberSignInReturn("/quizzes/mypolitics");
+
+      renderPage(signedOut(), "/sign-in#error=google_cancelled");
+
+      expect(await screen.findByRole("alert")).toBeInTheDocument();
+      expect(peekSignInReturn()).toBeUndefined();
     });
   });
 
