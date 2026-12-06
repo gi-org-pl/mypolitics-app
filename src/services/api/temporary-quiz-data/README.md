@@ -8,7 +8,7 @@ API (`api.mypolitics.pl`). It is not part of the app's code: once the API serves
 
 | File | What it is |
 |---|---|
-| `index.ts` | The only entry. `TEMPORARY_RESULT_MODULE_LISTS` (the result-module lists by quiz slug) and `loadTemporaryMockedQuizzes` (loads the registry below, only in a build with `VITE_QUIZ_MOCKS=true`) |
+| `index.ts` | The only entry. `TEMPORARY_RESULT_MODULE_LISTS` (the result-module lists by quiz slug) and `loadTemporaryMockedQuizzes` (loads the registry below: in a build with `VITE_QUIZ_MOCKS=true` for the mock of whole quizzes, and in every build for the landing pages of the quizzes that are not in the API yet - `getTemporaryQuizSurvey`, #538 - which shows them and starts them in the legacy app) |
 | `result-modules-<slug>.ts` | The result-module list of one quiz, each record the body of `POST /v1/survey/{surveyId}/result-sections` plus its `id` |
 | `mocked-quizzes.ts` | `TEMPORARY_MOCKED_QUIZZES`: the quizzes the mock of whole quizzes serves (`src/services/api/utils/mock/`), by slug, each with the loader of its bundle |
 | `orientation-avatars.ts` | `TEMPORARY_ORIENTATION_AVATARS`: the avatars the old quizzes get in place of their generic icons (#542), by slug, orientation type and Polish name. The generator writes each into the bundle as the orientation's `avatar` string; an orientation not named keeps its image (logos, photos, names no symbol fits) |
@@ -86,7 +86,9 @@ delete the quiz's file and its entry in `TEMPORARY_RESULT_MODULE_LISTS`.
 ## Removal (#479)
 
 Delete this folder once every quiz in it is in the API, then remove what only it needed: the own-list fallback
-(`src/services/api/utils/result-module/getOwnResultModules.ts` and its use), the mock of whole quizzes (the mock
+(`src/services/api/utils/result-module/getOwnResultModules.ts` and its use), the landing pages' reading of the data
+(`src/services/api/client/getTemporaryQuizSurvey.ts`, `src/utils/survey/useTemporarySurvey.ts` and their use in
+`useQuizLanding`), the mock of whole quizzes (the mock
 branch of `src/services/api/client/apiClient.ts`, `src/services/api/utils/mock/`, `MOCKED_QUIZ_PROJECT_IDS`,
 `VITE_QUIZ_MOCKS`), the bundle generator (`src/services/api/utils/quiz-bundle/`, `quizBundleSchema`), and the tests and
 fixtures outside the folder that read the data.

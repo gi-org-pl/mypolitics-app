@@ -11,7 +11,7 @@ startWithDecidedConsent();
 // answers it in the browser from its upload bundle
 // (`src/services/api/temporary-quiz-data/quiz-bundle-eurowyborczy-2024.json`),
 // and nothing about it may reach the API.
-const QUIZ_PATH = "/quizzes/eurowyborczy-2024";
+const QUIZ_PATH = "/surveys/eurowyborczy-2024";
 const QUIZ_NAME =
   "#EuroWyborczy2024. Test poglądów na wybory europarlamentarne";
 const CATEGORIES = ["Ustrój", "Energetyka", "Klimat", "Migracja", "Obronność"];

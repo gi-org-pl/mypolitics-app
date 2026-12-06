@@ -164,6 +164,37 @@ describe("getLatestSurvey()", () => {
       });
     });
 
+    it("passes on the number of times the project was solved with the survey", async () => {
+      adapter
+        .mockImplementationOnce(
+          createApiReply(200, {
+            ...identityQuizProject,
+            totalSolvedSurveys: 397_728,
+          }),
+        )
+        .mockImplementationOnce(createApiReply(200, surveyResponse));
+
+      expect(await getLatestSurvey(PROJECT_ID, "pl")).toMatchObject({
+        status: SurveyLoadStatus.Ready,
+        survey: { id: SURVEY_ID, totalSolvedSurveys: 397_728 },
+      });
+    });
+
+    it("passes on nothing of the count when the survey is not ready", async () => {
+      adapter
+        .mockImplementationOnce(
+          createApiReply(200, {
+            ...identityQuizProject,
+            totalSolvedSurveys: 397_728,
+          }),
+        )
+        .mockImplementationOnce(createApiReply(404));
+
+      expect(await getLatestSurvey(PROJECT_ID, "pl")).toEqual({
+        status: SurveyLoadStatus.NotFound,
+      });
+    });
+
     it("resolves with what reading that survey by its identifier resolves with", async () => {
       const replies: AxiosAdapter[] = [
         createApiReply(200, surveyResponse),

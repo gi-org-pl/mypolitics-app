@@ -495,6 +495,12 @@ describe("<ResultsHeader />", () => {
   });
 
   describe("tabs", () => {
+    it("renders none without a tab to show (the editor's canvas)", () => {
+      renderHeader({ activeTab: undefined, onTabChange: undefined });
+
+      expect(screen.queryByRole("tablist")).not.toBeInTheDocument();
+    });
+
     it("renders both tabs, results first", () => {
       renderHeader();
 
@@ -683,6 +689,27 @@ describe("<ResultsHeader />", () => {
       renderHeader({ confidence: 43.67, lowMatch: "no_match" });
 
       expectNoMatch();
+    });
+  });
+
+  describe("given a heading level", () => {
+    it("names the result with a heading of that level", () => {
+      renderWithI18n(
+        <ResultsHeader
+          orientation={createOrientation("lib", "Liberalizm")}
+          confidence={90}
+          headingLevel={3}
+          activeTab="results"
+          onTabChange={vi.fn()}
+        />,
+      );
+
+      expect(
+        screen.getByRole("heading", { level: 3, name: "Liberalizm" }),
+      ).toBeInTheDocument();
+      expect(
+        screen.queryByRole("heading", { level: 1 }),
+      ).not.toBeInTheDocument();
     });
   });
 });

@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
 
+import { ComparisonMode } from "@/types/comparison";
+import { createStoredComparison } from "@/utils/comparison/people/createStoredComparison";
+import { FriendNotice } from "../../FriendForm/FriendForm.types";
 import {
   choosingFriend,
   choosingOrientation,
@@ -10,7 +13,7 @@ import {
   refusedOwn,
   refusedUnreadable,
 } from "../../ResultsComparison.fixtures";
-import { FriendNotice } from "../FriendForm/FriendForm.types";
+import { ComparisonStatus } from "../../ResultsComparison.types";
 import { getFriendNotice } from "./getFriendNotice";
 
 describe("getFriendNotice()", () => {
@@ -40,6 +43,19 @@ describe("getFriendNotice()", () => {
   describe("while a result is on the way", () => {
     it("says so", () => {
       expect(getFriendNotice(fetchingFriend)).toBe(FriendNotice.Fetching);
+    });
+  });
+
+  describe("while the friends kept in this browser are on the way", () => {
+    it("says that results are on the way", () => {
+      expect(
+        getFriendNotice({
+          status: ComparisonStatus.Restoring,
+          mode: ComparisonMode.Friend,
+          friendId: "",
+          stored: createStoredComparison(ComparisonMode.Friend),
+        }),
+      ).toBe(FriendNotice.Fetching);
     });
   });
 

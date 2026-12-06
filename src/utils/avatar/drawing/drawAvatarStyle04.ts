@@ -23,16 +23,14 @@ import { pickAvatarPart } from "./pickAvatarPart";
 // the symbol as the badge.
 export const drawAvatarStyle04 = (config: AvatarConfig, disc: string) => {
   const head = AVATAR_HEAD_DRAWINGS;
-  const body = mixColors(
-    disc,
-    AVATAR_SILHOUETTE_INK,
-    AVATAR_SILHOUETTE_BODY_SHARE,
-  );
-  const skin = mixColors(
-    disc,
-    AVATAR_SILHOUETTE_INK,
-    AVATAR_SILHOUETTE_HEAD_SHARE,
-  );
+  // The disc is a hex colour (`useAvatarDrawing`); were it not, the
+  // silhouette takes the disc colour as it is.
+  const body =
+    mixColors(disc, AVATAR_SILHOUETTE_INK, AVATAR_SILHOUETTE_BODY_SHARE) ??
+    disc;
+  const skin =
+    mixColors(disc, AVATAR_SILHOUETTE_INK, AVATAR_SILHOUETTE_HEAD_SHARE) ??
+    disc;
   const paints = { skin, skinShade: skin, hair: body, facialHair: body };
   const part = (slot: string, drawings: typeof head.face) =>
     drawAvatarPart(pickAvatarPart(config, slot, drawings), paints);

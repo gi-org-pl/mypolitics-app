@@ -1,8 +1,8 @@
 import { screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { MODULES_COMPARISON } from "@/utils/result-modules/modulesComparison.fixtures";
 import { findModule } from "@/utils/result-modules/resolvedModules.fixtures";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
-import { MODULES_COMPARISON } from "../../ResultsColumns.fixtures";
 import { ResultsModule } from "./ResultsModule";
 
 // The traits card stands in for a module that fails while it draws.

@@ -34,6 +34,14 @@ describe("drawAvatarStyle04()", () => {
     });
   });
 
+  describe("given a disc that is not a hex colour", () => {
+    it("draws the silhouette in the disc colour as it is", () => {
+      expect(drawAvatarStyle04(SILHOUETTE, "red")).toContain(
+        '<path d="M0 40V26.6C0 23.4 3.6 21.6 8.6 21.1L13.8 20.4H18.2L23.4 21.1C28.4 21.6 34 23.4 34 26.6V40Z" fill="red"/>',
+      );
+    });
+  });
+
   describe("given stubble", () => {
     it("does not draw it", () => {
       expect(drawAvatarStyle04(SILHOUETTE, "#3f7fbf")).not.toContain(

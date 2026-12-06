@@ -18,4 +18,15 @@ describe("drawAvatarStyle05()", () => {
       );
     });
   });
+
+  describe("given a disc that is not a hex colour", () => {
+    it("draws the disc in it as it is", () => {
+      expect(
+        drawAvatarStyle05(
+          { style: "05", symbol: "coin", preset: "m", ...AVATAR_PRESETS.m },
+          "red",
+        ),
+      ).toContain('<circle cx="16" cy="16" r="16" fill="red"/>');
+    });
+  });
 });

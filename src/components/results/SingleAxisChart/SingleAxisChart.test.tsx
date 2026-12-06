@@ -313,6 +313,31 @@ describe("<SingleAxisChart />", () => {
     });
   });
 
+  describe("given every other of a group", () => {
+    const second: Orientation = { ...friend, id: "second", name: "Bartek" };
+
+    it("draws each as a marker on the bar, in place of the comparison", () => {
+      renderWithI18n(
+        <SingleAxisChart
+          orientation={radicalism}
+          value={69}
+          comparison={{ orientation: friend, value: 90 }}
+          comparisons={[
+            { orientation: friend, value: 90 },
+            { orientation: second, value: 20 },
+          ]}
+        />,
+      );
+
+      expect(screen.getAllByTestId("universal-axis-group-marker")).toHaveLength(
+        2,
+      );
+      expect(
+        screen.queryByTestId("universal-axis-comparison-image"),
+      ).not.toBeInTheDocument();
+    });
+  });
+
   describe("given an orientation without an image", () => {
     it("renders the chip with the name alone", () => {
       renderWithI18n(

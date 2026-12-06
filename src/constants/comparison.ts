@@ -2,6 +2,7 @@ import type { MessageDescriptor } from "@lingui/core";
 import { msg } from "@lingui/core/macro";
 
 import { Agreement, AgreementLevel } from "@/types/comparison";
+import type { OrientationType } from "@/types/orientation";
 
 // How far apart two different answers to a question without a scale are (a
 // one-of-many question): as far as the two ends of the four-step scale of an
@@ -48,6 +49,33 @@ export const COMPARISON_LETTERS: readonly string[] = [
 // never escaped in an address and is not part of an identifier.
 export const COMPARISON_LINK_SEPARATOR = ".";
 
+// How many results handed in from this browser are remembered, the newest
+// first.
+export const OWN_RESULTS_LIMIT = 20;
+
+// The steps of the agreement of a pair, from a clear difference to a clear agreement, in
+// the order of the legend.
+export const AGREEMENT_LEVEL_ORDER: readonly AgreementLevel[] = [
+  AgreementLevel.StrongDifference,
+  AgreementLevel.Difference,
+  AgreementLevel.Even,
+  AgreementLevel.Agreement,
+  AgreementLevel.StrongAgreement,
+];
+
+// The tint of a pair by its step: the red and the green of the marks of the
+// question list, at two strengths, and the grey of an even pair. The green of
+// the design has no token in the palette: the closest one is used. A pair
+// with no score has no tint.
+export const AGREEMENT_LEVEL_CLASS_NAMES: Record<AgreementLevel, string> = {
+  [AgreementLevel.StrongDifference]: "bg-gi-red/50",
+  [AgreementLevel.Difference]: "bg-gi-red/25",
+  [AgreementLevel.Even]: "bg-gi-dark-ash",
+  [AgreementLevel.Agreement]: "bg-emerald-600/25",
+  [AgreementLevel.StrongAgreement]: "bg-emerald-600/50",
+};
+
+export const NO_AGREEMENT_LEVEL_CLASS_NAME = "bg-white";
 // The most times the markers of a map are pushed apart. Each pass moves every
 // pair that is too close; a few are enough for six markers, and the limit
 // keeps a map too small for all of them from being worked on for ever.
@@ -63,6 +91,34 @@ export const PIXEL_EPSILON = 1e-6;
 // leaves many questions open (an ideology often does) would land where its
 // few answers happen to put it.
 export const ORIENTATION_COVERAGE_THRESHOLD = 0.8;
+
+// How many orientations and how many questions each card of a comparison
+// picks.
+export const INSIGHT_COUNT = 3;
+
+// The name of a group of the orientation picker, by the type of its
+// orientations. The types are the app's; which of them a quiz has, and in
+// what order, is the quiz's.
+export const ORIENTATION_TYPE_LABELS: Record<
+  OrientationType,
+  MessageDescriptor
+> = {
+  ideology: msg`Ideologie`,
+  party: msg`Partie`,
+  identity: msg`Tożsamości`,
+  compass: msg`Kompas`,
+  person: msg`Osoby`,
+  other: msg`Inne`,
+};
+
+// How many orientations a group of the picker shows before "Pokaż wszystkie",
+// and how many closest others the quick switch of a comparison offers.
+export const ORIENTATION_GROUP_PREVIEW = 4;
+export const ORIENTATION_SWITCH_COUNT = 3;
+
+// The stops of the scale of an agree-or-disagree question, as the question
+// list draws them: strongly agree, agree, disagree, strongly disagree.
+export const SCALE_STOP_COUNT = 4;
 
 // The lowest score of each step of the matrix of pairs, from the clear
 // agreement down. A score is on the first step whose floor it reaches.

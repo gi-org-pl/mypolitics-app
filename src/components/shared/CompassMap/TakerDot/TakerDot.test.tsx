@@ -125,4 +125,30 @@ describe("<TakerDot />", () => {
       }
     });
   });
+
+  describe("given a layer", () => {
+    it("draws the halo alone, or the dot alone where the layout put it", () => {
+      const { rerender } = render(
+        <TakerDot position={{ x: 0, y: 0 }} layer="halo" />,
+      );
+
+      expect(screen.getByTestId("nolan-chart-halo")).toBeInTheDocument();
+      expect(screen.queryByTestId("nolan-chart-dot")).toBeNull();
+
+      rerender(
+        <TakerDot
+          position={{ x: 0, y: 0 }}
+          dotPosition={{ x: -0.5, y: 0 }}
+          layer="marker"
+        />,
+      );
+
+      expect(screen.queryByTestId("nolan-chart-halo")).toBeNull();
+      expect(
+        screen
+          .getByTestId("nolan-chart-dot")
+          .style.getPropertyValue("--nolan-x"),
+      ).toBe("25%");
+    });
+  });
 });
