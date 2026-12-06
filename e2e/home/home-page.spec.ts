@@ -125,8 +125,11 @@ test.describe("Feature: Home page", () => {
     });
 
     await test.step("And the hero shows the quiz's facts, an example result and the start of the quiz", async () => {
+      // The hero comes first; a card of the list may share a fact with it.
       for (const fact of HERO_FACTS) {
-        await expect(main.getByText(fact, { exact: true })).toBeAttached();
+        await expect(
+          main.getByText(fact, { exact: true }).first(),
+        ).toBeAttached();
       }
       await expect(
         main.getByRole("figure", { name: SAMPLE_RESULT }),
