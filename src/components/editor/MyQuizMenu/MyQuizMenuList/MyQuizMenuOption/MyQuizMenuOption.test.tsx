@@ -47,4 +47,28 @@ describe("<MyQuizMenuOption />", () => {
       expect(calls).toEqual(["close", "select"]);
     });
   });
+
+  describe("given an item that deletes", () => {
+    it("is red", () => {
+      renderWithI18n(
+        <MyQuizMenuOption
+          item={{
+            key: "delete",
+            icon: "trash.svg",
+            label: "Usuń",
+            isDanger: true,
+            onSelect: vi.fn(),
+          }}
+          onClose={vi.fn()}
+        />,
+      );
+
+      expect(screen.getByRole("menuitem", { name: "Usuń" })).toHaveClass(
+        "text-gi-red",
+      );
+      expect(screen.getByRole("menuitem", { name: "Usuń" })).not.toHaveClass(
+        "text-gi-primary",
+      );
+    });
+  });
 });

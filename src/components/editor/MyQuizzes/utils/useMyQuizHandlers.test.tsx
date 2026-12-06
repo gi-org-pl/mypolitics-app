@@ -1,0 +1,273 @@
+import { act, renderHook } from "@testing-library/react";
+import type { ReactNode } from "react";
+import { MemoryRouter } from "react-router";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+import type { MyQuiz, MyQuizOperations } from "@/types/my-quizzes";
+import { createMyQuiz } from "@/utils/my-quizzes/myQuizzes.fixtures";
+
+import { useMyQuizHandlers } from "./useMyQuizHandlers";
+
+const navigate = vi.fn();
+
+vi.mock("react-router", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("react-router")>()),
+  useNavigate: () => navigate,
+}));
+
+const wrapper = ({ children }: { children: ReactNode }) => (
+  <MemoryRouter>{children}</MemoryRouter>
+);
+
+const DEVICE_DRAFT = createMyQuiz({ id: "d1", title: "Szkoła marzeń" });
+const DEVICE_WAITING = createMyQuiz({ id: "d2", status: "in-review" });
+const ACCOUNT_DRAFT = createMyQuiz({
+  id: "a1",
+  source: "account",
+  status: "draft",
+});
+const ACCOUNT_WAITING = createMyQuiz({
+  id: "a2",
+  source: "account",
+  status: "in-review",
+});
+const QUIZZES = [DEVICE_DRAFT, DEVICE_WAITING, ACCOUNT_DRAFT, ACCOUNT_WAITING];
+
+const createOperations = (
+  overrides: Partial<MyQuizOperations> = {},
+): MyQuizOperations => ({
+  duplicate: vi.fn().mockResolvedValue(true),
+  exportFile: vi.fn().mockResolvedValue(true),
+  remove: vi.fn().mockResolvedValue(true),
+  withdrawDraft: vi.fn().mockResolvedValue(true),
+  changeStatus: vi
+    .fn()
+    .mockResolvedValue({ ok: true, status: "IN_REVIEW", reviewNote: null }),
+  importFile: vi.fn(),
+  ...overrides,
+});
+
+const render = ({
+  quizzes = QUIZZES,
+  copyToDevice = vi.fn().mockResolvedValue("new-draft"),
+  operations = createOperations(),
+  onStale = vi.fn(),
+}: {
+  quizzes?: MyQuiz[];
+  copyToDevice?: (quizId: string) => Promise<string | undefined>;
+  operations?: MyQuizOperations;
+  onStale?: () => void;
+} = {}) => ({
+  ...renderHook(
+    () => useMyQuizHandlers({ quizzes, copyToDevice, operations, onStale }),
+    { wrapper },
+  ),
+  copyToDevice,
+  operations,
+  onStale,
+});
+
+describe("useMyQuizHandlers()", () => {
+  beforeEach(() => navigate.mockClear());
+
+  describe("when a quiz of the account is copied", () => {
+    it("copies it into this browser and opens the copy", async () => {
+      const { result, copyToDevice } = render();
+
+      await act(async () => result.current.handlers.onCopy("a1"));
+
+      expect(copyToDevice).toHaveBeenCalledWith("a1");
+      expect(navigate).toHaveBeenCalledWith("/editor/new-draft");
+    });
+
+    it("opens the copy this browser already has instead", async () => {
+      const { result, copyToDevice } = render({
+        quizzes: [...QUIZZES, createMyQuiz({ id: "a1" })],
+      });
+
+      await act(async () => result.current.handlers.onCopy("a1"));
+
+      expect(copyToDevice).not.toHaveBeenCalled();
+      expect(navigate).toHaveBeenCalledWith("/editor/a1");
+    });
+
+    it("opens nothing when the author has left the list meanwhile", async () => {
+      let finish: (draftId: string) => void = () => undefined;
+      const copyToDevice = vi.fn(
+        () =>
+          new Promise<string>((resolve) => {
+            finish = resolve;
+          }),
+      );
+      const { result, unmount } = render({ copyToDevice });
+
+      let copying: void | Promise<void> = undefined;
+      act(() => {
+        copying = result.current.handlers.onCopy("a1");
+      });
+      unmount();
+      await act(async () => {
+        finish("new-draft");
+        await copying;
+      });
+
+      expect(navigate).not.toHaveBeenCalled();
+    });
+
+    it("leaves a failure on the account's quiz when no copy is made", async () => {
+      const { result } = render({
+        copyToDevice: vi.fn().mockResolvedValue(undefined),
+      });
+
+      await act(async () => result.current.handlers.onCopy("a1"));
+
+      expect(navigate).not.toHaveBeenCalled();
+      expect(result.current.failure).toMatchObject({
+        quizKey: "account-a1",
+        kind: "copy",
+      });
+    });
+  });
+
+  describe.each([
+    ["onDuplicate", "duplicate"],
+    ["onExport", "exportFile"],
+  ] as const)("when %s is chosen", (handler, operation) => {
+    it("runs it on the draft of this browser", async () => {
+      const { result, operations } = render();
+
+      await act(async () => result.current.handlers[handler]("d1"));
+
+      expect(operations[operation]).toHaveBeenCalledWith("d1");
+      expect(result.current.failure).toBeUndefined();
+    });
+  });
+
+  describe("when a duplicate does not work", () => {
+    it("leaves a failure on that draft that can run it again", async () => {
+      const duplicate = vi.fn().mockResolvedValue(false);
+      const { result } = render({
+        operations: createOperations({ duplicate }),
+      });
+
+      await act(async () => result.current.handlers.onDuplicate("d1"));
+      expect(result.current.failure).toMatchObject({
+        quizKey: "device-d1",
+        kind: "duplicate",
+      });
+
+      await act(async () => result.current.failure?.retry());
+      expect(duplicate).toHaveBeenCalledTimes(2);
+
+      act(() => result.current.dismissFailure());
+      expect(result.current.failure).toBeUndefined();
+    });
+  });
+
+  describe("when deleting a draft is asked", () => {
+    it("names the draft and deletes it only once confirmed", async () => {
+      const { result, operations } = render();
+
+      act(() => result.current.handlers.onDelete(DEVICE_DRAFT));
+      expect(result.current.deleting).toEqual(DEVICE_DRAFT);
+      expect(operations.remove).not.toHaveBeenCalled();
+
+      await act(async () => result.current.confirmDelete());
+
+      expect(operations.remove).toHaveBeenCalledWith("d1");
+      expect(result.current.deleting).toBeUndefined();
+    });
+
+    it("keeps the draft when cancelled", () => {
+      const { result, operations } = render();
+
+      act(() => result.current.handlers.onDelete(DEVICE_DRAFT));
+      act(() => result.current.cancelDelete());
+
+      expect(result.current.deleting).toBeUndefined();
+      expect(operations.remove).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("when a draft of the account is sent for review", () => {
+    it("asks the API once and shows it waiting, in place", async () => {
+      const { result, operations } = render();
+
+      await act(async () => result.current.handlers.onSend(ACCOUNT_DRAFT));
+
+      expect(operations.changeStatus).toHaveBeenCalledTimes(1);
+      expect(operations.changeStatus).toHaveBeenCalledWith("a1", "IN_REVIEW");
+      expect(result.current.quizzes.find(({ id }) => id === "a1")?.status).toBe(
+        "in-review",
+      );
+    });
+  });
+
+  describe("when a quiz is taken back from review", () => {
+    it("takes back a draft of this browser in the store", async () => {
+      const { result, operations } = render();
+
+      await act(async () => result.current.handlers.onWithdraw(DEVICE_WAITING));
+
+      expect(operations.withdrawDraft).toHaveBeenCalledWith("d2");
+      expect(operations.changeStatus).not.toHaveBeenCalled();
+    });
+
+    it("takes back a quiz of the account on the API", async () => {
+      const changeStatus = vi
+        .fn()
+        .mockResolvedValue({ ok: true, status: "DRAFT", reviewNote: null });
+      const { result } = render({
+        operations: createOperations({ changeStatus }),
+      });
+
+      await act(async () =>
+        result.current.handlers.onWithdraw(ACCOUNT_WAITING),
+      );
+
+      expect(changeStatus).toHaveBeenCalledWith("a2", "DRAFT");
+      expect(result.current.quizzes.find(({ id }) => id === "a2")?.status).toBe(
+        "draft",
+      );
+    });
+  });
+
+  describe("when the API says the status had changed meanwhile", () => {
+    it("reads the account's quizzes again and shows no failure", async () => {
+      const { result, onStale } = render({
+        operations: createOperations({
+          changeStatus: vi
+            .fn()
+            .mockResolvedValue({ ok: false, error: "conflict" }),
+        }),
+      });
+
+      await act(async () => result.current.handlers.onSend(ACCOUNT_DRAFT));
+
+      expect(onStale).toHaveBeenCalledTimes(1);
+      expect(result.current.failure).toBeUndefined();
+    });
+  });
+
+  describe("when the API refuses the status change", () => {
+    it("leaves a failure on the quiz", async () => {
+      const { result } = render({
+        operations: createOperations({
+          changeStatus: vi
+            .fn()
+            .mockResolvedValue({ ok: false, error: "failed" }),
+        }),
+      });
+
+      await act(async () => result.current.handlers.onSend(ACCOUNT_DRAFT));
+
+      expect(result.current.failure).toMatchObject({
+        quizKey: "account-a1",
+        kind: "send",
+      });
+      expect(result.current.quizzes.find(({ id }) => id === "a1")?.status).toBe(
+        "draft",
+      );
+    });
+  });
+});
