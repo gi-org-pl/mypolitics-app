@@ -46,8 +46,11 @@ const getTab = (name: string) => screen.getByRole("tab", { name });
 const getField = () => screen.getByRole("textbox", { name: FRIEND_FIELD });
 const queryBar = () => screen.queryByRole("region", { name: "Zgodność" });
 const queryQuestions = () => screen.queryByRole("list", { name: "Pytania" });
-const getQuestionRows = () =>
-  within(queryQuestions() as HTMLElement).getAllByRole("button");
+// What a screen reader hears of everyone's answers, one entry per row.
+const getAnswerWords = () =>
+  within(queryQuestions() as HTMLElement)
+    .getAllByTestId("answer-words")
+    .map((words) => words.textContent);
 
 const enterId = (text: string) =>
   fireEvent.change(getField(), { target: { value: text } });
@@ -415,10 +418,11 @@ describe("<ResultsComparison />", () => {
           screen.getAllByRole("region").map((region) => region.ariaLabel),
         ).toEqual(["Zgodność", "Tu się zgadzacie", "Tu się różnicie"]);
 
-        fireEvent.click(getQuestionRows()[0]);
-
-        expect(screen.getByRole("group", { name: "Znajomy" })).toBeVisible();
-        expect(screen.getByRole("group", { name: "Ty" })).toBeVisible();
+        expect(
+          getAnswerWords().every((words) =>
+            /^Ty: .+\. Znajomy: .+\.\s*$/.test(words ?? ""),
+          ),
+        ).toBe(true);
       });
 
       it("shows the results again when that view is chosen back", async () => {
@@ -525,14 +529,16 @@ describe("<ResultsComparison />", () => {
         ).toHaveLength(moduleTaker.survey.questions.length);
       });
 
-      it("shows the answers the orientation stands for beside the answer of the taker, when a question is opened", () => {
+      it("shows the answers the orientation stands for beside the answer of the taker in every row", () => {
         renderComparison();
 
         pick("Socjalista");
-        fireEvent.click(getQuestionRows()[0]);
 
-        expect(screen.getByRole("group", { name: "Socjalista" })).toBeVisible();
-        expect(screen.getByRole("group", { name: "Ty" })).toBeVisible();
+        expect(
+          getAnswerWords().every((words) =>
+            /^Ty: .+\. Socjalista: .+\.\s*$/.test(words ?? ""),
+          ),
+        ).toBe(true);
       });
     });
 
