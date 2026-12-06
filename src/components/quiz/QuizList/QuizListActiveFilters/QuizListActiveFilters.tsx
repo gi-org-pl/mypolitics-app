@@ -37,11 +37,11 @@ export const QuizListActiveFilters = ({
       <button
         type="button"
         onClick={onClear}
-        className={`text-xs leading-4 font-bold text-gi-primary underline ${FOCUS_CLASS_NAME}`}
+        className={`text-sm leading-5 font-bold text-gi-primary underline ${FOCUS_CLASS_NAME}`}
       >
         <Trans>Wyczyść filtry</Trans>
       </button>
-      <span aria-hidden="true" className="text-xs leading-4 text-gi-dark-gray">
+      <span aria-hidden="true" className="text-sm leading-5 text-gi-dark-gray">
         {t({
           message: plural(count, {
             one: "# quiz",
