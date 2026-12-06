@@ -10,7 +10,6 @@ import { AuthSessionProvider } from "@/components/shared/AuthSessionProvider/Aut
 import {
   HOME_FEATURED_QUIZ_SLUG,
   HOME_PARTNER_SECTIONS,
-  HOME_PROMOTIONS,
 } from "@/constants/home";
 import { PATHS } from "@/constants/paths";
 import { QUIZ_CATALOGUE } from "@/constants/quiz-catalogue";
@@ -22,8 +21,7 @@ import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import HomePage, { meta } from "./_index";
 
-const PROMOTION_NAME = "Dołącz na Discord Fundacji Generacja Innowacja";
-const FEATURED_TITLE = "Quiz Tożsamościowy";
+const HERO_TITLE = "Quiz Tożsamościowy";
 const FEATURE_TITLES = [
   "+4 000 000 osób",
   "Nikt nas nie finansuje",
@@ -70,6 +68,7 @@ const renderPage = (account: Account | null = null) => {
         ),
       },
       { path: "/quizzes/:quizSlug", element: <p>Strona quizu</p> },
+      { path: "/surveys/:slug", element: <p>Ankieta quizu</p> },
     ],
     { initialEntries: [PATHS.home] },
   );
@@ -79,37 +78,35 @@ const renderPage = (account: Account | null = null) => {
   return router;
 };
 
-// The featured card: the first link to a quiz on the page.
-const getFeaturedCard = () =>
-  screen.getByRole("link", { name: FEATURED_TITLE });
+// The start of the hero: the first link to a quiz on the page.
+const getHeroStart = () =>
+  screen.getByRole("link", { name: "Rozpocznij quiz" });
 
 describe("<HomePage />", () => {
   describe("when a user opens the home page", () => {
-    it("renders the promotion banner with the promotion of the content", () => {
+    it("opens with the hero of the identity quiz, its logo the page's one heading of level 1", () => {
       renderPage();
 
+      expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
       expect(
-        screen.getByRole("link", { name: PROMOTION_NAME }),
-      ).toHaveAttribute("href", HOME_PROMOTIONS[0].url);
-    });
-
-    it("renders the featured quiz, before every other card", () => {
-      renderPage();
-
-      const quizLinks = screen
-        .getAllByRole("link")
-        .filter((link) => link.getAttribute("href")?.startsWith("/quizzes/"));
-
-      expect(quizLinks[0]).toBe(getFeaturedCard());
-      expect(getFeaturedCard()).toHaveAttribute("href", "/quizzes/mypolitics");
-    });
-
-    it("renders the banner of the featured quiz", () => {
-      renderPage();
-
-      expect(
-        screen.getByRole("img", { name: "Podgląd wyników quizu myPolitics" }),
+        screen.getByRole("heading", { level: 1, name: HERO_TITLE }),
       ).toBeInTheDocument();
+      expect(
+        screen.getByRole("figure", { name: "Przykładowy wynik" }),
+      ).toBeInTheDocument();
+    });
+
+    it("has no promotion banner and no picture of the old featured banner", () => {
+      renderPage();
+
+      expect(
+        screen.queryByRole("link", {
+          name: "Dołącz na Discord Fundacji Generacja Innowacja",
+        }),
+      ).not.toBeInTheDocument();
+      expect(
+        screen.queryByRole("img", { name: "Podgląd wyników quizu myPolitics" }),
+      ).not.toBeInTheDocument();
     });
 
     it("renders the three features, the last one with a link to the white paper", () => {
@@ -188,14 +185,16 @@ describe("<HomePage />", () => {
     });
   });
 
-  describe("when the featured quiz is started", () => {
-    it("opens the address of that quiz", () => {
+  describe("when the quiz of the hero is started", () => {
+    it("opens the questionnaire of the identity quiz", () => {
       const router = renderPage();
 
-      fireEvent.click(getFeaturedCard());
+      fireEvent.click(getHeroStart());
 
-      expect(router.state.location.pathname).toBe("/quizzes/mypolitics");
-      expect(screen.getByText("Strona quizu")).toBeInTheDocument();
+      expect(router.state.location.pathname).toBe(
+        PATHS.survey(HOME_FEATURED_QUIZ_SLUG),
+      );
+      expect(screen.getByText("Ankieta quizu")).toBeInTheDocument();
     });
   });
 
@@ -208,9 +207,9 @@ describe("<HomePage />", () => {
         .map((link) => link.getAttribute("href"))
         .filter((href) => href?.startsWith("/quizzes/"));
 
-      expect(quizLinks).toContain("/quizzes/mypolitics");
+      expect(quizLinks).not.toContain("/quizzes/mypolitics");
       expect(quizLinks).toContain("/quizzes/filozoficzny");
-      expect(quizLinks).toHaveLength(QUIZ_CATALOGUE.length);
+      expect(quizLinks).toHaveLength(QUIZ_CATALOGUE.length - 1);
     });
 
     it("opens a quiz of the list inside the app", () => {
