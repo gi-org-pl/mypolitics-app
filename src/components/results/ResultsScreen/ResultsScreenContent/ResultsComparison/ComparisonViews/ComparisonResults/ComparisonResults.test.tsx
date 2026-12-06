@@ -1,10 +1,12 @@
-import { screen, within } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { fireEvent, screen, within } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
 
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import {
   friendComparison,
+  groupComparison,
+  linkedComparison,
   moduleTaker,
   orientationComparison,
 } from "../../ResultsComparison.fixtures";
@@ -122,6 +124,67 @@ describe("<ComparisonResults />", () => {
         moduleTaker.resolved.modules.length,
       );
       expect(getMarks()).toHaveLength(0);
+    });
+  });
+
+  describe("given a group", () => {
+    it("draws the matrix of pairs first, then every module", () => {
+      renderResults({ comparison: groupComparison });
+
+      expect(getRegionNames()[0]).toBe("Zgodność par");
+      expect(screen.getAllByRole("region")).toHaveLength(
+        moduleTaker.resolved.modules.length + 1,
+      );
+      expect(screen.getAllByTestId("pair-matrix-cell")).toHaveLength(3);
+    });
+
+    it("lays every friend of the group over the bars of the axes, through every module that draws them", () => {
+      renderResults({ comparison: groupComparison });
+
+      // Two friends on each axis drawn: a marker per friend, none for one.
+      const markers = screen.getAllByTestId("universal-axis-group-marker");
+
+      expect(markers.length).toBeGreaterThan(0);
+      expect(markers.length % groupComparison.friends.length).toBe(0);
+    });
+  });
+
+  describe("given one friend", () => {
+    it("draws no matrix", () => {
+      renderResults();
+
+      expect(
+        screen.queryByRole("region", { name: "Zgodność par" }),
+      ).not.toBeInTheDocument();
+    });
+  });
+
+  describe("given a link opened by someone who is not in it", () => {
+    it("names the result of the page in the matrix as its person, not as Ty", () => {
+      renderResults({ comparison: linkedComparison });
+
+      const matrix = screen.getByRole("region", { name: "Zgodność par" });
+
+      expect(matrix).toHaveTextContent("Znajomy A");
+      expect(matrix).not.toHaveTextContent("Ty");
+    });
+  });
+
+  describe("given a group and a handler of its pairs", () => {
+    it("makes every cell of the matrix the control that opens its pair", () => {
+      const onPairOpen = vi.fn();
+
+      renderResults({ comparison: groupComparison, onPairOpen });
+
+      const cells = within(
+        screen.getByRole("region", { name: "Zgodność par" }),
+      ).getAllByRole("button");
+
+      expect(cells).toHaveLength(3);
+
+      fireEvent.click(cells[2]);
+
+      expect(onPairOpen).toHaveBeenCalledWith(1, 2);
     });
   });
 });

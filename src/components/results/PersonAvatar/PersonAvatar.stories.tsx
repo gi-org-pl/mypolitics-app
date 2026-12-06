@@ -66,3 +66,41 @@ export const OrientationWithoutImage: Story = {
     person: { kind: PersonKind.Orientation, name: "Liberał", color: "#9b59b6" },
   },
 };
+
+// The friend icon in each of the six tints, at every size.
+const TINTS = [
+  "oklch(76.5% 0.177 163.223)",
+  "oklch(74.6% 0.16 232.661)",
+  "oklch(82.8% 0.189 84.429)",
+  "oklch(70.2% 0.183 293.541)",
+  "oklch(71.2% 0.194 13.428)",
+  "oklch(84.1% 0.238 128.85)",
+];
+
+export const FriendTintsAndSizes: Story = {
+  render: () => (
+    <div className="flex flex-col gap-2">
+      {(["tiny", "list", "marker", "name", "small", "regular"] as const).map(
+        (size) => (
+          <div key={size} className="flex items-center gap-2">
+            {TINTS.map((color, index) => (
+              <PersonAvatar
+                key={color}
+                person={{
+                  kind: PersonKind.Friend,
+                  name: `Znajomy ${"ABCDEF"[index]}`,
+                  color,
+                }}
+                size={size}
+              />
+            ))}
+            <PersonAvatar
+              person={{ kind: PersonKind.Taker, name: "Ty" }}
+              size={size}
+            />
+          </div>
+        ),
+      )}
+    </div>
+  ),
+};

@@ -8,6 +8,8 @@ import { ComparisonSummary } from "./ComparisonSummary";
 import {
   coveredCounts,
   liberal,
+  linkedFriends,
+  linkedTaker,
   oneFriend,
   pairCounts,
   partialCounts,
@@ -31,6 +33,7 @@ const meta = {
     counts: pairCounts,
     onAdd: fn(),
     onRename: fn(),
+    onRemove: fn(),
     onSaveLink: fn(),
     onEnd: fn(),
   },
@@ -69,6 +72,7 @@ export const OrientationCovered: Story = {
     counts: coveredCounts,
     onAdd: undefined,
     onRename: undefined,
+    onRemove: undefined,
     onSaveLink: undefined,
   },
 };
@@ -82,6 +86,7 @@ export const OrientationPartial: Story = {
     counts: partialCounts,
     onAdd: undefined,
     onRename: undefined,
+    onRemove: undefined,
     onSaveLink: undefined,
   },
   globals: narrow,
@@ -89,6 +94,14 @@ export const OrientationPartial: Story = {
 
 export const LinkCopied: Story = {
   args: { isLinkCopied: true },
+};
+
+export const OpenedFromLink: Story = {
+  args: { taker: linkedTaker, others: linkedFriends },
+};
+
+export const OpenedFromLinkPair: Story = {
+  args: { taker: linkedTaker, others: linkedFriends.slice(0, 1) },
 };
 
 export const NoScore: Story = {
