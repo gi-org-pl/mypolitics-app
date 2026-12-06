@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
 
-import { PillTabs } from "@/components/results/PillTabs/PillTabs";
+import { PillTabs } from "@/components/shared/PillTabs/PillTabs";
 import { ComparisonMode } from "@/types/comparison";
 import { getTabPanelIdentity } from "@/utils/dom/getTabPanelIdentity";
 import { toTrimmedText } from "@/utils/text/toTrimmedText";

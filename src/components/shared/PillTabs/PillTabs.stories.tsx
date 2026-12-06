@@ -21,7 +21,7 @@ const LONG: PillTab[] = [
 ];
 
 const meta = {
-  title: "Results/PillTabs",
+  title: "Shared/PillTabs",
   component: PillTabs,
   parameters: {
     viewport: {
