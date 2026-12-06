@@ -55,7 +55,7 @@ const LANDING_PATH = "/quizzes/mypolitics";
 const QUIZ_PATH = "/surveys/mypolitics";
 const UNKNOWN_QUIZ_PATH = "/surveys/nie-ma-takiego-quizu";
 const RESULTS_PATH = "/results/";
-const FEATURED_QUIZ = "myPolitics";
+const FEATURED_QUIZ = "Quiz Tożsamościowy";
 const CATEGORIES_PROMPT = "Wybierz 1 najważniejszy dla Ciebie temat.";
 const NOT_FOUND_HEADING = /To jest błąd 404/;
 const LOAD_ERROR_HEADING = "Nie udało się wczytać quizu";
@@ -294,15 +294,7 @@ test.describe("Feature: Questionnaire", () => {
 
     await test.step("When they start the featured quiz", async () => {
       await page
-        .getByRole("article")
-        .filter({
-          has: page.getByRole("heading", {
-            level: 2,
-            name: FEATURED_QUIZ,
-            exact: true,
-          }),
-        })
-        .getByRole("link", { name: "Rozpocznij quiz" })
+        .getByRole("link", { name: FEATURED_QUIZ, exact: true })
         .click();
     });
 

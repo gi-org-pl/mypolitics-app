@@ -50,12 +50,17 @@ describe("getAdminSurvey()", () => {
   });
 
   describe("given a quiz that does not say whether it is listed", () => {
-    it("takes it as not listed", async () => {
+    it("leaves it unknown", async () => {
       const { isPublic: _, ...unsaid } = surveyResponse;
+      const outcome = await getAdminSurvey(
+        answering(createApiReply(200, unsaid)),
+        SURVEY_ID,
+        "pl",
+      );
 
-      await expect(
-        getAdminSurvey(answering(createApiReply(200, unsaid)), SURVEY_ID, "pl"),
-      ).resolves.toMatchObject({ details: { isPublic: false } });
+      expect(outcome.kind === "read" && outcome.details.isPublic).toBe(
+        undefined,
+      );
     });
   });
 

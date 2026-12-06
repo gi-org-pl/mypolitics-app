@@ -1,8 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 
+import { AnswerScale } from "@/components/results/AnswerScale/AnswerScale";
 import { AGREEMENT_LABELS } from "@/constants/comparison";
-
-import { AnswerScale } from "./AnswerScale/AnswerScale";
 import { ROW_MARK_URLS, ROW_TINT_CLASS_NAMES } from "./QuestionRow.constants";
 import type { QuestionRowProps } from "./QuestionRow.types";
 

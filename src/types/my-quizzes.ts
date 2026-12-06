@@ -54,3 +54,39 @@ export type QuizStatusChangeResult =
       ok: false;
       error: "signed-out" | "forbidden" | "not-found" | "conflict" | "failed";
     };
+
+// The status filters of the list: everything, or one status group. Approved
+// quizzes are one group, whether listed or reachable only by their link.
+export type MyQuizzesFilter =
+  | "all"
+  | "returned"
+  | "draft"
+  | "in-review"
+  | "published";
+
+// One orientation of a quiz, as the list draws it.
+export interface MyQuizPreviewOrientation {
+  imageUrl?: string;
+  color?: string;
+}
+
+// What a card of the list reads about its quiz once it is on screen: the
+// colours and orientations of its picture, and the counts the list entry does
+// not carry (an account's quiz has none of them in the list).
+export interface MyQuizPreview {
+  colors: string[]; // the orientations' colours, in the quiz's order
+  orientations: MyQuizPreviewOrientation[];
+  questionCount?: number;
+  resultCount?: number; // approved quizzes only
+}
+
+// What pressing a quiz of the list does: open a draft of this browser in
+// the editor, or copy a quiz of the account here first and open the copy.
+// A quiz with neither (waiting for review or approved, on the account) is
+// only a card, with its menu.
+export type MyQuizAction =
+  | { kind: "open"; to: string }
+  | { kind: "copy"; quizId: string };
+
+// A list entry as the grid's card or as the phone's row.
+export type MyQuizLayout = "card" | "row";

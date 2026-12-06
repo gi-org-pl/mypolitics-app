@@ -39,7 +39,7 @@ export const getAdminSurvey = async (
     details: {
       survey: result.survey,
       description,
-      isPublic: isPublic ?? false,
+      isPublic,
     },
   };
 };

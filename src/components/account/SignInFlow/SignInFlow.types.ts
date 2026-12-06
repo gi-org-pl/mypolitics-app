@@ -1,4 +1,8 @@
 import type { AuthCardLayout } from "@/components/account/AuthCard/AuthCard.types";
+import type {
+  MfaCodeError,
+  MfaMethod,
+} from "@/components/account/MfaCodeForm/MfaCodeForm.types";
 import type { AccountSetup, IdentityProvider, SignInError } from "@/types/auth";
 
 export interface SignInFlowProps {
@@ -31,3 +35,24 @@ export interface SignInFlowActions {
   completeSetup: (setup: AccountSetup) => void;
   cancelSetup: () => void;
 }
+
+// The sign-in with a password: the form on the card - sending, asking for a
+// new confirmation link, and what the last try ended in - or the code step
+// of an account with two-step sign-in.
+export type PasswordSignInState =
+  | {
+      step: "form";
+      isSubmitting: boolean;
+      isResending: boolean;
+      hasTried: boolean; // the card shows this error, not the page's
+      error?: SignInError;
+      sentTo?: string; // a new confirmation link went to this address
+    }
+  | {
+      step: "mfa";
+      challenge: string;
+      method: MfaMethod;
+      isSubmitting: boolean;
+      wrongCodes: number;
+      error?: MfaCodeError;
+    };

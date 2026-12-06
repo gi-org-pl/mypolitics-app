@@ -1,37 +1,26 @@
-import type { ReactNode } from "react";
+import type { QuizCatalogueEntry } from "@/types/quiz-catalogue";
 
-export type QuizCardLogoHeight = 24 | 32;
+// tile: the card of a grid. row: the row of a list on a phone.
+export type QuizCardLayout = "tile" | "row";
 
 export interface QuizCardProps {
-  title?: string;
-  logoUrl?: string;
-  logoHeight?: QuizCardLogoHeight;
-  backgroundUrl?: string;
-  cta?: string;
-  description: ReactNode;
-  tags: string[];
-  isHighlighted?: boolean;
-  isAlwaysExpanded?: boolean;
-  isImageHiddenOnWide?: boolean;
-  isShowStartText?: boolean;
-  isButtonLoading?: boolean;
-  isButtonDisabled?: boolean;
-  // The page of the quiz: the start control is then a link to it.
-  buttonHref?: string;
-  onButtonClick?: () => void;
-  onCardClick?: () => void;
+  quiz: QuizCatalogueEntry;
+  layout?: QuizCardLayout;
 }
 
-export type QuizCardViewInput = Pick<
-  QuizCardProps,
-  | "title"
-  | "logoUrl"
-  | "backgroundUrl"
-  | "cta"
-  | "description"
-  | "tags"
-  | "isHighlighted"
-  | "isAlwaysExpanded"
-  | "isImageHiddenOnWide"
-  | "onCardClick"
->;
+// One fact of the quiz as the card shows it: short on the card, in full for
+// assistive technology.
+export interface QuizCardFact {
+  key: "questions" | "takers" | "time";
+  icon: string; // the address of its icon
+  label: string; // "102", "398 tys.", "15 min"
+  accessibleLabel: string; // "102 pytania", "398 tys. rozwiązań", "ok. 15 min"
+}
+
+// Where the orientations of the card stand in their movement: the first one
+// drawn, and whether they are on their way to the next place.
+export interface QuizCardShift {
+  offset: number;
+  isShifting: boolean;
+  isLit: boolean; // in full colour: while moving and shortly after
+}
