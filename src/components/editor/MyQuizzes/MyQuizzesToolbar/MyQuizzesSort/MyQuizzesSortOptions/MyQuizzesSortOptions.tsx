@@ -2,10 +2,10 @@ import { useLingui } from "@lingui/react/macro";
 import { useEffect } from "react";
 
 import checkIcon from "@/assets/icons/check.svg";
-import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import { BUTTON_ICON_MASK_CLASS_NAME } from "@/constants/icon";
-import { POP_IN_CLASS_NAME, TINT_CLASS_NAME } from "@/constants/motion";
+import { POP_IN_CLASS_NAME } from "@/constants/motion";
 import {
+  MY_QUIZ_MENU_ITEM_CLASS_NAME,
   MY_QUIZZES_SORT_LABELS,
   MY_QUIZZES_SORTS,
 } from "@/constants/my-quizzes";
@@ -42,7 +42,7 @@ export const MyQuizzesSortOptions = ({
           role="menuitemradio"
           aria-checked={each === sort}
           onClick={() => onPick(each)}
-          className={`flex h-11 w-full cursor-pointer items-center justify-between gap-3 rounded-[10px] px-3 text-left text-[15px] leading-5 font-medium text-gi-primary hover:bg-gi-ash focus-visible:bg-gi-ash ${TINT_CLASS_NAME} ${FOCUS_CLASS_NAME}`}
+          className={`${MY_QUIZ_MENU_ITEM_CLASS_NAME} justify-between`}
         >
           {i18n._(MY_QUIZZES_SORT_LABELS[each])}
           {each === sort && (

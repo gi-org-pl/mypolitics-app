@@ -131,3 +131,10 @@ export const MY_QUIZ_ACTION_FOCUS_CLASS_NAME =
 // picture; one array for all of them keeps its background from being drawn
 // again on every render.
 export const MY_QUIZ_NO_COLORS: readonly string[] = [];
+
+// One item of the list's menus (a quiz's "more" menu, the sort): a 44 px
+// line. The item with the focus is shaded, as under the pointer - the menu
+// focuses its first item when it opens, so an outline would mark it at
+// every opening; forced colours, which drop the shade, get the outline.
+export const MY_QUIZ_MENU_ITEM_CLASS_NAME =
+  "flex h-11 w-full cursor-pointer items-center gap-3 rounded-[10px] px-3 text-left text-[15px] leading-5 font-medium text-gi-primary outline-none hover:bg-gi-ash focus-visible:bg-gi-ash forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-solid transition-[color,background-color] duration-300 ease-in-out motion-reduce:transition-none";

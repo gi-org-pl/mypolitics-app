@@ -1,9 +1,9 @@
 import { Link } from "react-router";
 
 import { BUTTON_ICON_MASK_CLASS_NAME } from "@/constants/icon";
+import { MY_QUIZ_MENU_ITEM_CLASS_NAME } from "@/constants/my-quizzes";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 
-import { MY_QUIZ_MENU_OPTION_CLASS_NAME } from "./MyQuizMenuOption.constants";
 import type { MyQuizMenuOptionProps } from "./MyQuizMenuOption.types";
 
 // One item of a quiz's "more" menu with its icon: a link that leaves the
@@ -25,17 +25,13 @@ export const MyQuizMenuOption = ({ item, onClose }: MyQuizMenuOptionProps) => {
         onClose();
         item.onSelect?.();
       }}
-      className={`${MY_QUIZ_MENU_OPTION_CLASS_NAME} cursor-pointer`}
+      className={MY_QUIZ_MENU_ITEM_CLASS_NAME}
     >
       {icon}
       {item.label}
     </button>
   ) : (
-    <Link
-      to={item.to}
-      role="menuitem"
-      className={MY_QUIZ_MENU_OPTION_CLASS_NAME}
-    >
+    <Link to={item.to} role="menuitem" className={MY_QUIZ_MENU_ITEM_CLASS_NAME}>
       {icon}
       {item.label}
     </Link>

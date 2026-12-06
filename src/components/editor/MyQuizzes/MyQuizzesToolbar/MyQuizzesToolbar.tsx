@@ -20,7 +20,7 @@ export const MyQuizzesToolbar = ({
   const { t } = useLingui();
 
   return (
-    <div className="flex w-full items-center gap-2">
+    <div className="flex w-full items-start gap-2">
       <div
         role="group"
         aria-label={t`Pokaż quizy`}
