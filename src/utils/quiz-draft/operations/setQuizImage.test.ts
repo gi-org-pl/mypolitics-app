@@ -43,6 +43,20 @@ describe("setQuizImage()", () => {
     });
   });
 
+  describe("given a banner chosen before", () => {
+    it("keeps the banner's asset beside the new logo", () => {
+      const banner = setQuizImage(
+        createTestDraft(),
+        "image.banner",
+        createAsset(FIRST),
+      );
+
+      expect(
+        setQuizImage(banner, "image.logo", createAsset(SECOND)).assets,
+      ).toEqual([createAsset(FIRST), createAsset(SECOND)]);
+    });
+  });
+
   describe("given a key the quiz table does not list", () => {
     it("points nothing at the asset", () => {
       expect(

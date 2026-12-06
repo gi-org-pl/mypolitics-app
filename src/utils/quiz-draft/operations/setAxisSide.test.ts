@@ -48,6 +48,17 @@ describe("setAxisSide()", () => {
     });
   });
 
+  describe("given a kind the table does not know", () => {
+    it("keeps any number", () => {
+      expect(
+        setAxisSide(createEmptyAxisDraft("radar"), AXIS_ID, "end", [
+          ORIENTATION_A,
+          ORIENTATION_B,
+        ]).axes[0].sides.end,
+      ).toEqual([ORIENTATION_A, ORIENTATION_B]);
+    });
+  });
+
   describe("given orientations the end may not take", () => {
     it("leaves out unknown ones, repeats and the other end's", () => {
       expect(
