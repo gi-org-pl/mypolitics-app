@@ -24,8 +24,8 @@ const QUESTIONS = [
   "Część budżetu powinni co roku wybierać mieszkańcy.",
 ];
 
-// Fills the form of a new orientation as the board does: a name and the
-// type "Idea".
+// Fills the form of a new orientation as the board does: a name and the idea
+// kind.
 const addOrientation = async (page: Page, name: string) => {
   const form = page.getByRole("dialog", { name: "Nowa orientacja" });
   await form.getByRole("textbox", { name: "Nazwa" }).fill(name);

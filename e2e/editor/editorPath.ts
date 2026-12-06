@@ -22,8 +22,8 @@ export const openTab = async (page: Page, name: RegExp) => {
   await expect(tab(page, name)).toHaveAttribute("aria-selected", "true");
 };
 
-// The save status: "Szkic" while something is left to do, "Gotowe do
-// wysłania" once nothing is.
+// The save status, which names the draft's state: by default the state of a
+// draft with something left to do; the ready state is passed in.
 export const saved = (page: Page, state = "Szkic") =>
   expect(page.getByRole("status").first()).toHaveText(`${state} · zapisano`);
 
@@ -31,7 +31,7 @@ export const saved = (page: Page, state = "Szkic") =>
 export const leftToDo = (page: Page) =>
   page.getByRole("button", { name: /^Do uzupełnienia/ });
 
-// Starts a quiz on its own from the start page and waits for its Podstawy.
+// Starts a quiz on its own from the start page and waits for its first tab.
 export const startBlankQuiz = async (page: Page, title: string) => {
   await page.getByText("Samodzielnie", { exact: true }).click();
   await page.getByRole("textbox", { name: "Tytuł quizu" }).fill(title);

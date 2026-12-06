@@ -12,7 +12,7 @@ const QUESTION =
   "Miasto może zaciągnąć kredyt na budowę nowej linii tramwajowej.";
 
 // The draft lives in the browser: the scenario puts it there from a page of
-// the app, then opens it on Pytania.
+// the app, then opens it on the questions tab.
 const openQuestions = async (page: Page) => {
   await openPage(page, "/editor/not-a-draft");
   await seedDrafts(page, [draftWithItems]);
@@ -22,8 +22,8 @@ const openQuestions = async (page: Page) => {
 
 const question = (page: Page) => page.getByRole("group", { name: "Pytanie 4" });
 
-// The row of an answer: on Odpowiedzi its text is in a field, so the row is
-// found by its grip; on Dopasowanie by its text.
+// The row of an answer: in the answers part its text is in a field, so the
+// row is found by its grip; in the matching part by its text.
 const answerRow = (page: Page, answer: string) =>
   question(page)
     .getByRole("listitem")

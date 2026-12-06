@@ -25,7 +25,7 @@ const draft = {
 };
 
 // The draft lives in the browser: the scenario puts it there from a page of
-// the app, then opens it on Podstawy.
+// the app, then opens it on its first tab.
 const openBasics = async (page: Page) => {
   await openPage(page, "/editor/not-a-draft");
   await seedDrafts(page, [draft]);
