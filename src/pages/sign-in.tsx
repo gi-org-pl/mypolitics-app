@@ -11,7 +11,11 @@ import {
 import { SignInFlow } from "@/components/account/SignInFlow/SignInFlow";
 import { LOGIN_HEAD } from "@/constants/page-heads";
 import { PATHS } from "@/constants/paths";
-import { readSignInError } from "@/utils/auth/readSignInError";
+import {
+  readSignInCode,
+  readSignInError,
+  TERMS_REQUIRED_CODE,
+} from "@/utils/auth/readSignInError";
 import { peekSignInReturn } from "@/utils/auth/signInReturn";
 import { useAuthSession } from "@/utils/auth/useAuthSession";
 import { getPageMeta } from "@/utils/document/getPageMeta";
@@ -39,6 +43,9 @@ export default function SignInPage() {
   const { pathname, search, hash } = useLocation();
   const navigate = useNavigate();
   const [error] = useState(() => readSignInError(hash));
+  const [isSetupAsked] = useState(
+    () => readSignInCode(hash) === TERMS_REQUIRED_CODE,
+  );
   const queryNext = searchParams.get("next");
   const next =
     queryNext === null
@@ -59,6 +66,7 @@ export default function SignInPage() {
         description={t`Pierwsze logowanie zakłada konto, w którym tworzysz quizy. Quizy rozwiążesz bez logowania.`}
         returnTo={next}
         error={error}
+        isSetupAsked={isSetupAsked}
         headingLevel={1}
       />
     </div>

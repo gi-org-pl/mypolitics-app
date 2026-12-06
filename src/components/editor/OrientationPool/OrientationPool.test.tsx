@@ -110,12 +110,15 @@ describe("<OrientationPool />", () => {
   });
 
   describe("given no orientations", () => {
-    it("offers the first one instead of a search", () => {
+    it("says what orientations are and offers the first one instead of a search", () => {
       const onCreate = vi.fn();
 
       renderWithI18n(<OrientationPool groups={[]} onCreate={onCreate} />);
-      fireEvent.click(screen.getByRole("button", { name: "Nowa orientacja" }));
+      fireEvent.click(screen.getByRole("button", { name: "Dodaj orientację" }));
 
+      expect(screen.getByText("Brak orientacji")).toBeVisible();
+      expect(screen.queryByRole("button", { name: "Nowa" })).toBeNull();
+      expect(screen.queryByText("0")).toBeNull();
       expect(screen.queryByRole("searchbox")).toBeNull();
       expect(onCreate).toHaveBeenCalledTimes(1);
     });

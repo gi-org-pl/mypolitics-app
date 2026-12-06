@@ -3,9 +3,7 @@ import type { AccountSetup, IdentityProvider } from "@/types/auth";
 
 export interface AccountSetupFormProps {
   provider: IdentityProvider; // named in the privacy promise
-  suggestedName?: string; // the field starts with it
-  isSaving?: boolean; // "Gotowe" waits and nothing can be changed
-  hasSaveFailed?: boolean;
+  isWaiting?: boolean; // "Gotowe" waits and nothing can be changed
   termsHref: string;
   privacyHref: string;
   headingLevel?: 1 | 2;
@@ -20,8 +18,4 @@ export interface AccountSetupFormProps {
 
 // What is still missing when the done button is pressed, in the order of
 // the step.
-export type AccountSetupIssue =
-  | "name-missing"
-  | "name-too-short"
-  | "age-not-declared"
-  | "terms-not-accepted";
+export type AccountSetupIssue = "age-not-declared" | "terms-not-accepted";

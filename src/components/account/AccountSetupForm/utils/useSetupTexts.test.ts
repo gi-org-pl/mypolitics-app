@@ -29,8 +29,6 @@ describe("useSetupTexts()", () => {
       });
 
       expect(result.current.messages).toEqual({
-        "name-missing": "Wpisz nazwę, którą podpiszemy Twoje quizy.",
-        "name-too-short": "Nazwa musi mieć co najmniej 2 znaki.",
         "age-not-declared":
           "Konto mogą założyć osoby, które mają ukończone 16 lat.",
         "terms-not-accepted":
