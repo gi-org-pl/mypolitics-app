@@ -847,10 +847,11 @@ msgstr "Add an answer"
 msgid "<0>Quiz edukacyjny o tożsamości.</0> Poznaj czynniki, które według badań kształtują orientację."
 msgstr "<0>An educational quiz about identity.</0> Learn about the factors that, according to research, shape orientation."
 
-msgid "Język wiadomości"
-msgstr "Language of emails"
 msgid "Wysłaliśmy link na {email}. Kliknij go w ciągu 24 godzin, żeby potwierdzić swój adres e-mail."
 msgstr "We sent a link to {email}. Open it within 24 hours to confirm your email address."
+
+msgid "Język wiadomości"
+msgstr "Language of emails"
 
 msgid "{title} (kopia)"
 msgstr "{title} (copy)"
