@@ -1,5 +1,7 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
+
+import { AVATAR_IDENTITIES } from "@/utils/avatar/config/avatarIdentities.fixtures";
 
 import { OrientationChoiceRow } from "./OrientationChoiceRow";
 
@@ -113,6 +115,29 @@ describe("<OrientationChoiceRow />", () => {
       expect(
         screen.getByRole("radio", { name: "Wolny rynek" }).getAttribute("name"),
       ).toBe("keep-start");
+    });
+  });
+
+  describe("given avatar keys", () => {
+    it("draws the avatar in its mark", () => {
+      render(
+        <OrientationChoiceRow
+          orientation={{
+            id: "a",
+            name: "Wolny rynek",
+            avatar: { kind: "drawing", config: AVATAR_IDENTITIES[0].config },
+          }}
+          type="checkbox"
+          isChecked={false}
+          onChange={vi.fn()}
+        />,
+      );
+
+      expect(
+        within(screen.getByTestId("orientation-avatar")).getByTestId(
+          "avatar-renderer",
+        ),
+      ).toBeTruthy();
     });
   });
 });

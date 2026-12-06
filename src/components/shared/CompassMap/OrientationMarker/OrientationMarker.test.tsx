@@ -1,10 +1,10 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-
 import { HATCH_CLASS_NAME } from "@/constants/hatch";
 import { GLYPH_ADDRESS, PORTRAIT_ADDRESS } from "@/constants/image.fixtures";
 import { MOVE_CLASS_NAME } from "@/constants/motion";
 import type { NolanPosition } from "@/types/results";
+import { AVATAR_IDENTITIES } from "@/utils/avatar/config/avatarIdentities.fixtures";
 import { createOrientation } from "@/utils/vitest/createOrientation";
 import { OrientationMarker } from "./OrientationMarker";
 
@@ -157,6 +157,26 @@ describe("<OrientationMarker />", () => {
 
       expect(getDisc()).toHaveClass(...MOVE_CLASS_NAME.split(" "));
     });
+  });
+
+  it("draws an orientation's avatar in the marker, in place of its image", () => {
+    render(
+      <OrientationMarker
+        orientation={{
+          ...liberal,
+          avatar: {
+            kind: "drawing" as const,
+            config: AVATAR_IDENTITIES[0].config,
+          },
+        }}
+        position={at(0.5, 0.5)}
+      />,
+    );
+
+    expect(getImage()).toHaveClass("size-6", "rounded-full");
+    expect(
+      getImage().querySelector("[data-testid=avatar-renderer]"),
+    ).toBeTruthy();
   });
 
   describe("given a friend", () => {

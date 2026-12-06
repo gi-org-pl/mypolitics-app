@@ -17,7 +17,7 @@ import type { OrientationListItemProps } from "./OrientationListItem.types";
 // is written in full, on as many lines as it takes; a chevron at the end
 // says the row leads on, as the design draws it.
 export const OrientationListItem = ({
-  orientation: { id, name, imageUrl, color },
+  orientation: { id, name, imageUrl, color, avatar },
   score,
   coverage,
   onPick,
@@ -42,7 +42,7 @@ export const OrientationListItem = ({
       className={`flex min-h-12 w-full min-w-0 cursor-pointer items-center gap-2 rounded-3xl border border-gi-ash px-3.75 py-2.75 text-left hover:bg-gi-ash ${FOCUS_CLASS_NAME}`}
       onClick={() => onPick(id)}
     >
-      <OrientationAvatar imageUrl={imageUrl} color={color} />
+      <OrientationAvatar imageUrl={imageUrl} color={color} avatar={avatar} />
       <span className="flex min-w-0 flex-1 flex-col">
         <span
           id={nameId}

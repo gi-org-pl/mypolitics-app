@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { AVATAR_STRING_MAX_LENGTH } from "@/constants/avatar/avatarRegistry";
+
 // The upload bundle of a quiz: every body the API takes to create the quiz,
 // in its order - the project (`POST /v1/project`), the survey
 // (`POST /v1/survey`), its axes (`POST /v1/survey/{id}/axis`, one each) and
@@ -42,6 +44,9 @@ export const bundleOrientationSchema = z.strictObject({
   description: bundleTextSchema,
   color: textSchema,
   logoUrl: z.string().nullable(),
+  // The avatar string (`src/constants/avatar/avatarRegistry.ts`), drawn over
+  // the image; only an orientation that has one carries it.
+  avatar: z.string().min(1).max(AVATAR_STRING_MAX_LENGTH).optional(),
   explanation: bundleTextSchema.nullable(),
   linkedOrientations: z.array(idSchema),
 });
