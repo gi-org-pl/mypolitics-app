@@ -81,12 +81,14 @@ const toScaleQuestion = (
   id: string,
   text: string,
   listed: boolean[],
-): SurveyQuestion =>
-  toQuestion(
+): SurveyQuestion => ({
+  ...toQuestion(
     id,
     text,
     SCALE.map((answerText, index) => [answerText, listed[index]]),
-  );
+  ),
+  answerType: "agree-or-disagree",
+});
 
 const FOR = [true, true, false, false];
 const AGAINST = [false, false, true, true];
