@@ -52,6 +52,7 @@ export const QuizCardFeaturedPicture = ({
                     imageUrl={item.imageUrl}
                     color={item.color}
                     size="fill"
+                    isLazy
                   />
                 </span>
               </span>

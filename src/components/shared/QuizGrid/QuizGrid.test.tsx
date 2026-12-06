@@ -1,6 +1,7 @@
 import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
 import { render, screen } from "@testing-library/react";
+import { renderToString } from "react-dom/server";
 import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
@@ -50,9 +51,9 @@ describe("<QuizGrid />", () => {
 
       renderGrid();
 
-      expect(screen.getByRole("link", { name: "Filozoficzny" })).toHaveClass(
-        "rounded-[20px]",
-      );
+      expect(
+        screen.getByRole("link", { name: "Filozoficzny" }).closest(".group"),
+      ).toHaveClass("rounded-[20px]");
     });
   });
 
@@ -64,6 +65,36 @@ describe("<QuizGrid />", () => {
 
       expect(items).toHaveLength(3);
       expect(items.at(-1)).toHaveTextContent("Wszystkie quizy");
+    });
+  });
+
+  describe("given the prerender, which does not know the window's width", () => {
+    it("holds a row for a phone and a tile for wider windows in each item, CSS showing one", () => {
+      const html = renderToString(
+        <I18nProvider i18n={i18n}>
+          <MemoryRouter>
+            <QuizGrid quizzes={QUIZZES} headingLevel={2} />
+          </MemoryRouter>
+        </I18nProvider>,
+      );
+      const page = new DOMParser().parseFromString(html, "text/html");
+      const item = page.querySelector("li");
+
+      expect(
+        item?.querySelector('[class~="md:hidden"] [class~="rounded-[20px]"]'),
+      ).not.toBeNull();
+      expect(
+        item?.querySelector('[class~="max-md:hidden"] [class~="rounded-3xl"]'),
+      ).not.toBeNull();
+      expect(page.querySelectorAll("h2")).toHaveLength(QUIZZES.length * 2);
+    });
+  });
+
+  describe("given a level for the headings", () => {
+    it("gives it to every card", () => {
+      renderGrid({ headingLevel: 2 });
+
+      expect(screen.getAllByRole("heading", { level: 2 })).toHaveLength(2);
     });
   });
 });

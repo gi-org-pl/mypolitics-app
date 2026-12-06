@@ -24,7 +24,7 @@ describe("<QuizOrientationRowAvatar />", () => {
       expect(screen.getByTestId("quiz-orientation-veil")).toHaveClass(
         "opacity-50",
         "group-hover:opacity-0",
-        "group-focus-visible:opacity-0",
+        "group-has-focus-visible:opacity-0",
         "group-active:opacity-0",
         "group-data-[lit=true]/row:opacity-0",
       );

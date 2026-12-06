@@ -1,7 +1,9 @@
 import { QuizCard } from "@/components/shared/QuizCard/QuizCard";
 import { PHONE_MEDIA_QUERY } from "@/constants/layout";
 import { useMediaQuery } from "@/utils/dom/useMediaQuery";
+import { useIsHydrated } from "@/utils/router/useIsHydrated";
 
+import { PREHYDRATION_LAYOUTS } from "./QuizGrid.constants";
 import type { QuizGridProps } from "./QuizGrid.types";
 
 // A list of quizzes as their cards: on a phone the rows of a list, one under
@@ -9,14 +11,38 @@ import type { QuizGridProps } from "./QuizGrid.types";
 // wide breakpoint, the tiles of a row as tall as the tallest. One more item
 // can close the list in a slot of its own (the home page's tile of all
 // quizzes).
-export const QuizGrid = ({ quizzes, children }: QuizGridProps) => {
+// The prerendered HTML cannot know the width of the window, so until the
+// page has hydrated each item holds both a row and a tile, and CSS shows the
+// one that fits: the list does not jump on a phone when the script arrives.
+export const QuizGrid = ({
+  quizzes,
+  headingLevel,
+  children,
+}: QuizGridProps) => {
   const isPhone = useMediaQuery(PHONE_MEDIA_QUERY);
+  const isHydrated = useIsHydrated();
 
   return (
     <ul className="grid w-full grid-cols-1 gap-2 md:grid-cols-2 md:gap-4 lg:grid-cols-3">
       {quizzes.map((quiz) => (
         <li key={quiz.slug} className="min-w-0">
-          <QuizCard quiz={quiz} layout={isPhone ? "row" : "tile"} />
+          {isHydrated ? (
+            <QuizCard
+              quiz={quiz}
+              layout={isPhone ? "row" : "tile"}
+              headingLevel={headingLevel}
+            />
+          ) : (
+            PREHYDRATION_LAYOUTS.map(({ layout, className }) => (
+              <div key={layout} className={className}>
+                <QuizCard
+                  quiz={quiz}
+                  layout={layout}
+                  headingLevel={headingLevel}
+                />
+              </div>
+            ))
+          )}
         </li>
       ))}
       {children && <li className="min-w-0">{children}</li>}

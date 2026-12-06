@@ -14,12 +14,15 @@ import type { OrientationAvatarProps } from "./OrientationAvatar.types";
 // avatar keys, or else a disc in its colour with its image on it. It is
 // decoration - the name beside it says who it is. An image that fails to
 // load leaves the disc alone, and an orientation with no colour gets the
-// grey one a bar has.
+// grey one a bar has. A lazy one is fetched and decoded only when it comes
+// near the window, so rows of many avatars far down a page cost nothing up
+// front; the disc keeps its size meanwhile, so nothing moves.
 export const OrientationAvatar = ({
   imageUrl,
   color,
   avatar,
   size = "small",
+  isLazy = false,
 }: OrientationAvatarProps) => {
   const { hasFailed, markFailed } = useUrlFailure(imageUrl);
   const safeColor = getSafeColor(color);
@@ -53,6 +56,8 @@ export const OrientationAvatar = ({
         <img
           src={imageUrl}
           alt=""
+          loading={isLazy ? "lazy" : undefined}
+          decoding={isLazy ? "async" : undefined}
           className={`size-full ${IMAGE_FIT_CLASS_NAMES[getImageKind(imageUrl)]}`}
           onError={markFailed}
         />
