@@ -18,7 +18,7 @@ describe("<MyQuizzesAccountRow />", () => {
       expect(screen.getByText("Quizy z konta")).toBeVisible();
       expect(screen.getByRole("link", { name: "Zaloguj się" })).toHaveAttribute(
         "href",
-        "/login?next=%2Feditor",
+        "/sign-in?next=%2Feditor",
       );
     });
   });
