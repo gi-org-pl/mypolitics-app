@@ -75,6 +75,70 @@ describe("<HorizontalBarChartRows />", () => {
     });
   });
 
+  describe("given a group", () => {
+    it("draws on each row a marker for everyone of the group with a value for it, and no single comparison", () => {
+      renderWithI18n(
+        <ol>
+          <HorizontalBarChartRows
+            ranking={RANKING}
+            comparison={{
+              orientation: { id: "ania", type: "person", name: "Ania" },
+              values: { alfa: 30 },
+            }}
+            comparisons={[
+              {
+                orientation: { id: "ania", type: "person", name: "Ania" },
+                values: { alfa: 30 },
+              },
+              {
+                orientation: { id: "bartek", type: "person", name: "Bartek" },
+                values: { alfa: 60, beta: 10 },
+              },
+            ]}
+          />
+        </ol>,
+      );
+
+      const items = screen.getAllByRole("listitem");
+
+      expect(
+        within(items[0]).getAllByTestId("universal-axis-group-marker"),
+      ).toHaveLength(2);
+      expect(
+        within(items[1]).getAllByTestId("universal-axis-group-marker"),
+      ).toHaveLength(1);
+      expect(
+        within(items[2]).queryByTestId("universal-axis-group-marker"),
+      ).not.toBeInTheDocument();
+      expect(
+        screen.queryByTestId("universal-axis-comparison-image"),
+      ).not.toBeInTheDocument();
+    });
+
+    it("draws bars when only someone of the group has a value", () => {
+      renderWithI18n(
+        <ol>
+          <HorizontalBarChartRows
+            ranking={[entry("Alfa"), entry("Beta")]}
+            comparisons={[
+              {
+                orientation: { id: "bartek", type: "person", name: "Bartek" },
+                values: { beta: 10 },
+              },
+            ]}
+          />
+        </ol>,
+      );
+
+      expect(
+        screen.queryByTestId("orientation-avatar"),
+      ).not.toBeInTheDocument();
+      expect(screen.getAllByTestId("universal-axis-group-marker")).toHaveLength(
+        1,
+      );
+    });
+  });
+
   describe("given a ranking none of whose entries has a value", () => {
     it("lists the names, each with the mark of its orientation and no bar", () => {
       renderWithI18n(

@@ -1,3 +1,5 @@
+import type { AxisSide } from "@/types/quiz-draft";
+
 export const MIN_AXIS_VALUE = 0;
 export const MAX_AXIS_VALUE = 100;
 
@@ -34,3 +36,6 @@ export const DOUBLE_SIDED_COMPARISON_CLEARANCE = 28;
 // threshold it is about a pixel wider than the fill there, which nobody sees
 // on the white track and which the hatching would cover.
 export const ONE_SIDED_COMPARISON_FIT_THRESHOLD = 17;
+
+// The two ends of an axis, in the order a track draws them.
+export const AXIS_SIDES: readonly AxisSide[] = ["start", "end"];

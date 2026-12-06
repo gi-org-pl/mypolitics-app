@@ -1,3 +1,5 @@
+import { i18n } from "@lingui/core";
+import { I18nProvider } from "@lingui/react";
 import { fireEvent, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
@@ -69,6 +71,31 @@ describe("MfaCodeForm", () => {
       expect(screen.getByLabelText("Kod")).toHaveAccessibleDescription(
         "Nieprawidłowy kod. Zostały 4 próby.",
       );
+    });
+
+    it("gives the focus back to the field once the answer is in", () => {
+      const handlers = {
+        onSubmit: vi.fn(),
+        onMethodChange: vi.fn(),
+        onBack: vi.fn(),
+      };
+      const { rerender } = renderWithI18n(
+        <MfaCodeForm method="app" isSubmitting {...handlers} />,
+      );
+      expect(screen.getByLabelText("Kod")).not.toHaveFocus();
+
+      rerender(
+        <I18nProvider i18n={i18n}>
+          <MfaCodeForm
+            method="app"
+            isSubmitting={false}
+            error={{ kind: "invalid-code", attemptsLeft: 4 }}
+            {...handlers}
+          />
+        </I18nProvider>,
+      );
+
+      expect(screen.getByLabelText("Kod")).toHaveFocus();
     });
   });
 

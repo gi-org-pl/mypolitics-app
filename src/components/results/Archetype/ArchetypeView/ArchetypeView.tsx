@@ -11,12 +11,14 @@ interface ArchetypeViewProps {
   openView: OpenView;
   content: ArchetypeContent;
   comparison?: RankedComparison;
+  comparisons?: RankedComparison[];
 }
 
 export const ArchetypeView = ({
   openView,
   content,
   comparison,
+  comparisons,
 }: ArchetypeViewProps) => {
   const isRanking = openView === "ranking";
   const description =
@@ -30,7 +32,11 @@ export const ArchetypeView = ({
     <>
       <hr className="-mx-4 -mb-px border-gi-ash" />
       {isRanking ? (
-        <ArchetypeRanking ranking={content.ranking} comparison={comparison} />
+        <ArchetypeRanking
+          ranking={content.ranking}
+          comparison={comparison}
+          comparisons={comparisons}
+        />
       ) : (
         <ArchetypeDescription key={openView} text={description} />
       )}

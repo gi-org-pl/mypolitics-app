@@ -47,7 +47,7 @@ test.describe("Feature: The landing page of a quiz", () => {
           .filter({
             has: page.getByRole("heading", { level: 2, name: "Podobne quizy" }),
           })
-          .getByRole("article"),
+          .getByRole("link"),
       ).toHaveCount(3);
       // In the band, under the example result and in the closing band; the
       // band's is on the first screen.
@@ -257,20 +257,19 @@ test.describe("Feature: The landing page of a quiz", () => {
       has: page.getByRole("heading", { level: 2, name: "Podobne quizy" }),
     });
 
-    await test.step("Given a visitor is on the landing page of the presidential quiz", async () => {
-      await openPage(page, "/quizzes/prezydencki2025");
+    await test.step("Given a visitor is on the landing page of a social quiz", async () => {
+      await openPage(page, "/quizzes/kraje-starozytne");
     });
 
-    await test.step("Then three quizzes are offered, the identity quiz first", async () => {
-      await expect(similar.getByRole("article")).toHaveCount(3);
+    await test.step("Then three quizzes are offered, the most popular of its kind first: the identity quiz", async () => {
+      await expect(similar.getByRole("link")).toHaveCount(3);
+      await expect(similar.getByRole("link").first()).toHaveAccessibleName(
+        "Quiz Tożsamościowy",
+      );
     });
 
-    await test.step("When they start the identity quiz", async () => {
-      await similar
-        .getByRole("article")
-        .first()
-        .getByRole("link", { name: "Rozpocznij quiz" })
-        .click();
+    await test.step("When they open the identity quiz", async () => {
+      await similar.getByRole("link").first().click();
     });
 
     await test.step("Then its landing page opens", async () => {

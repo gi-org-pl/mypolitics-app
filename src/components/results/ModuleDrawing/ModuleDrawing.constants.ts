@@ -76,11 +76,14 @@ export const MODULE_DRAWERS: ModuleDrawers = {
   },
 };
 
-// The module types that draw every person of a group: the bars of the axes
-// and the compass, each person a mark. The others draw the first friend.
+// The module types that draw every person of a group: the bars of the axes,
+// of a ranking and of the identity, and the compass, each person a mark. The
+// traits draw the first friend.
 export const GROUP_MODULE_TYPES: ReadonlySet<DrawnModuleType> = new Set([
   "single_axis",
   "double_axis",
   "multi_axis",
+  "horizontal_bar",
   "nolan_chart",
+  "archetype",
 ]);
