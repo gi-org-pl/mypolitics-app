@@ -1,11 +1,11 @@
 import { act, renderHook } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { goToUrl } from "@/utils/url/goToUrl";
 import { createFakeAuthClient } from "@/utils/vitest/auth/createFakeAuthClient";
 import { createSessionValue } from "@/utils/vitest/auth/createSessionValue";
 import { SessionWrapper } from "@/utils/vitest/auth/SessionWrapper";
 
-import { useSignInFlow } from "./useSignInFlow";
+import { LEAVE_TIMEOUT_MS, useSignInFlow } from "./useSignInFlow";
 
 vi.mock("@/utils/url/goToUrl", () => ({ goToUrl: vi.fn() }));
 
@@ -105,6 +105,45 @@ describe("useSignInFlow()", () => {
       });
 
       expect(result.current.state).toEqual({ waitingFor: "google" });
+    });
+  });
+
+  describe("given the browser never leaves for Google", () => {
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+
+    it("gives the card back after a while, ready for a new press", () => {
+      vi.useFakeTimers();
+      const { result, onBusyChange } = renderFlow();
+      act(() => result.current.chooseProvider("google"));
+
+      act(() => {
+        vi.advanceTimersByTime(LEAVE_TIMEOUT_MS - 1);
+      });
+      expect(result.current.state).toEqual({ waitingFor: "google" });
+
+      act(() => {
+        vi.advanceTimersByTime(1);
+      });
+      expect(result.current.state).toEqual({});
+      expect(onBusyChange).toHaveBeenLastCalledWith(false);
+
+      act(() => result.current.chooseProvider("google"));
+      expect(goToUrl).toHaveBeenCalledTimes(2);
+    });
+
+    it("stops waiting for it when the card goes away", () => {
+      vi.useFakeTimers();
+      const { result, unmount, onBusyChange } = renderFlow();
+      act(() => result.current.chooseProvider("google"));
+
+      unmount();
+      act(() => {
+        vi.advanceTimersByTime(LEAVE_TIMEOUT_MS);
+      });
+
+      expect(onBusyChange).not.toHaveBeenCalledWith(false);
     });
   });
 });
