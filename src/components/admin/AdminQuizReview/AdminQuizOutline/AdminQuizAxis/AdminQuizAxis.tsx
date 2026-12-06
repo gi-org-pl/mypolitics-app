@@ -23,14 +23,14 @@ export const AdminQuizAxis = ({ axis, orientations }: AdminQuizAxisProps) => {
         {axis.name ?? t`Oś bez nazwy`}
       </p>
       <p className="flex items-center gap-3 text-sm leading-5">
-        <span className="min-w-0 flex-1 wrap-break-word">
+        <span className="min-w-0 flex-1 wrap-break-word sm:flex-none">
           <span className="sr-only">
             <Trans>Jeden koniec:</Trans>{" "}
           </span>
           {negative || "-"}
         </span>
         <span aria-hidden className="h-0.5 w-8 shrink-0 bg-gi-dark-ash" />
-        <span className="min-w-0 flex-1 text-right wrap-break-word">
+        <span className="min-w-0 flex-1 text-right wrap-break-word sm:flex-none sm:text-left">
           <span className="sr-only">
             <Trans>Drugi koniec:</Trans>{" "}
           </span>

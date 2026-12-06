@@ -45,16 +45,16 @@ describe("<AdminQuizReviewHeader />", () => {
       ).toBeTruthy();
       expect(screen.getByText("Czeka na sprawdzenie")).toBeTruthy();
       expect(buttonNames()).toEqual([
-        "Przypisz autora",
         "Odeślij do poprawy",
         "Zatwierdź",
+        "Przypisz autora",
       ]);
     });
   });
 
   describe.each<[SurveyReviewStatus, string[]]>([
-    ["DRAFT", ["Przypisz autora", "Zatwierdź"]],
-    ["APPROVED", ["Przypisz autora", "Wycofaj z publikacji"]],
+    ["DRAFT", ["Zatwierdź", "Przypisz autora"]],
+    ["APPROVED", ["Wycofaj z publikacji", "Przypisz autora"]],
   ])("given a quiz in %s", (status, buttons) => {
     it("offers the moves of that status", () => {
       setup({ status });

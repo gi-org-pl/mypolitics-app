@@ -5,6 +5,7 @@ import { Link } from "react-router";
 import arrowLeftIcon from "@/assets/icons/arrow-left.svg";
 import { ADMIN_QUIZ_MOVES } from "@/constants/admin";
 import {
+  QUIET_BUTTON_CLASS_NAME,
   TALL_BUTTON_CLASS_NAME,
   TALL_OUTLINED_BUTTON_CLASS_NAME,
 } from "@/constants/button";
@@ -19,8 +20,9 @@ import type { AdminQuizReviewHeaderProps } from "./AdminQuizReviewHeader.types";
 
 // The head of the review: the way back to the list, the title (it wraps),
 // the status in the words of the author, and the moves the status allows -
-// the primary one last - with assigning an author beside them. On a phone
-// the buttons take the full width, one under another.
+// the primary one last - with assigning an author, a quiet button, apart on
+// the left. On a phone the buttons take the full width, one under another,
+// the quiet one at the end.
 export const AdminQuizReviewHeader = ({
   title,
   status,
@@ -50,14 +52,6 @@ export const AdminQuizReviewHeader = ({
         <QuizStatusPill status={status} hasNote={hasNote} isPublic={isPublic} />
       </div>
       <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
-        <Button
-          type="ghost"
-          variant="primary"
-          onClick={() => onOpen("owner")}
-          className={`${TALL_OUTLINED_BUTTON_CLASS_NAME} sm:mr-auto`}
-        >
-          {t`Przypisz autora`}
-        </Button>
         {ADMIN_QUIZ_MOVES[status].map((move) => (
           <Button
             key={move}
@@ -73,6 +67,14 @@ export const AdminQuizReviewHeader = ({
             {i18n._(MOVE_BUTTONS[move].label)}
           </Button>
         ))}
+        <Button
+          type="ghost"
+          variant="primary"
+          onClick={() => onOpen("owner")}
+          className={`${QUIET_BUTTON_CLASS_NAME} sm:order-first sm:mr-auto`}
+        >
+          {t`Przypisz autora`}
+        </Button>
       </div>
     </header>
   );
