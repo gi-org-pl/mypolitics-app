@@ -3,6 +3,7 @@ import { INITIAL_VIEWPORTS } from "storybook/viewport";
 
 import {
   friendComparison,
+  groupComparison,
   identityFriendComparison,
   identityTaker,
   moduleTaker,
@@ -38,6 +39,11 @@ export const IdentityQuizNarrow: Story = {
 // A quiz with one module of every type, each with the friend laid over it.
 export const EveryModuleType: Story = {
   args: { ...moduleTaker, comparison: friendComparison },
+};
+
+// The same quiz with two friends: each of them in their tint on every module.
+export const EveryModuleTypeGroup: Story = {
+  args: { ...moduleTaker, comparison: groupComparison },
 };
 
 // An other side with no result lays nothing over the modules.

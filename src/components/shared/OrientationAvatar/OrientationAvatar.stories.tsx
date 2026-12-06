@@ -31,6 +31,14 @@ export const Regular: Story = {
   args: { size: "regular" },
 };
 
+export const Card: Story = {
+  args: { size: "card" },
+};
+
+export const Thumbnail: Story = {
+  args: { size: "thumbnail" },
+};
+
 export const NoImage: Story = {
   args: { imageUrl: undefined },
 };

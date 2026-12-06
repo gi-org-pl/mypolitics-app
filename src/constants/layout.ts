@@ -7,3 +7,6 @@ export const BOTTOM_BAR_SPACE_PROPERTY = "--bottom-bar-space";
 // a fixed bottom bar after the footer (none when there is no such bar).
 export const PAGE_FRAME_CLASS_NAME =
   "flex min-h-dvh flex-col pb-(--bottom-bar-space)";
+
+// The widths below the tablet breakpoint (md, 768 px): a phone.
+export const PHONE_MEDIA_QUERY = "(max-width: 767.98px)";

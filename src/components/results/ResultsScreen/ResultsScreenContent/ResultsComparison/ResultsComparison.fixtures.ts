@@ -102,7 +102,11 @@ export const groupComparison: ComparingState = toFriendsState(
 // the result of the page goes by the letter A, the friends by B and C.
 export const linkedComparison: ComparingState = toFriendsState(
   [moduleFriendResult, moduleSecondFriendResult],
-  createLinkedComparison([TAKER_ID, FRIEND_ID, SECOND_FRIEND_ID]),
+  createLinkedComparison([
+    { resultId: TAKER_ID },
+    { resultId: FRIEND_ID },
+    { resultId: SECOND_FRIEND_ID },
+  ]),
   moduleTaker,
   nameFriend,
 );

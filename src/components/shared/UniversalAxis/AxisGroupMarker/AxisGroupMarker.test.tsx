@@ -13,6 +13,7 @@ describe("<AxisGroupMarker />", () => {
           orientation={{
             imageUrl: "https://example.org/a.svg",
             color: "#00d492",
+            type: "ideology",
           }}
           position={42}
         />,
@@ -26,9 +27,31 @@ describe("<AxisGroupMarker />", () => {
     });
   });
 
+  describe("given a friend", () => {
+    it("draws the person glyph on their tint, not their image", () => {
+      render(
+        <AxisGroupMarker
+          orientation={{
+            imageUrl: "https://example.org/person.svg",
+            color: "#38bdf8",
+            type: "person",
+          }}
+          position={42}
+        />,
+      );
+
+      expect(getMarker()).toHaveStyle({
+        "--axis-position": "42%",
+        "--axis-color": "#38bdf8",
+      });
+      expect(getMarker()).toHaveClass("bg-(--axis-color)");
+      expect(getMarker().querySelector("img")).toBeNull();
+    });
+  });
+
   describe("given no colour and no image", () => {
     it("draws the grey disc of a bar", () => {
-      render(<AxisGroupMarker orientation={{}} position={0} />);
+      render(<AxisGroupMarker orientation={{ type: "party" }} position={0} />);
 
       expect(getMarker()).toHaveClass("bg-gi-dark-gray");
       expect(getMarker()).toBeEmptyDOMElement();

@@ -60,6 +60,9 @@ msgstr "Continue"
 msgid "Panel debugowania"
 msgstr "Debug panel"
 
+msgid "Usuń oś: {name}"
+msgstr "Delete axis: {name}"
+
 msgid "Pasek od 0 do 100% dla jednej orientacji"
 msgstr "A bar from 0 to 100% for one orientation"
 
@@ -71,6 +74,9 @@ msgstr "Too many tries"
 
 msgid "Rozpocznij"
 msgstr "Start"
+
+msgid "Usunąć oś bez nazwy?"
+msgstr "Delete the untitled axis?"
 
 msgid "Rozpocznij quiz"
 msgstr "Start the quiz"
@@ -196,6 +202,10 @@ msgstr "We have helped millions of Poles broaden their political awareness throu
 
 msgid "Zgodność par"
 msgstr "Agreement of pairs"
+
+#. placeholder {0}: axis.name
+msgid "Usunąć oś „{0}”?"
+msgstr "Delete the axis “{0}”?"
 
 msgctxt "checkpoint-stats-against"
 msgid "Rzadki okaz"
@@ -339,6 +349,9 @@ msgstr "We could not load the result of: {list}"
 msgid "Widok porównania"
 msgstr "Comparison view"
 
+msgid "Dodaj do"
+msgstr "Add to"
+
 msgid "Wczytywanie szkicu…"
 msgstr "Loading the draft…"
 
@@ -436,6 +449,9 @@ msgstr "Email address not confirmed"
 
 msgid "Cechy zdobyte w odpowiedziach"
 msgstr "Traits earned in the answers"
+
+msgid "Nazwa osi"
+msgstr "Axis name"
 
 msgid "Podstawy"
 msgstr "Basics"
@@ -540,6 +556,9 @@ msgstr "Compare"
 
 msgid "Zaglądamy do teczek"
 msgstr "Looking into the files"
+
+msgid "Którą orientację zostawić?"
+msgstr "Which orientation stays?"
 
 msgid "Wycofaj"
 msgstr "Withdraw"
@@ -657,6 +676,9 @@ msgstr "{minor}: hardly any effect."
 
 msgid "Tak może wyglądać Twój wynik"
 msgstr "This is what your result can look like"
+
+msgid "Wróć do czasów transformacji! Sprawdź, do której partii lat 90. byłoby Ci najbliżej."
+msgstr "Go back to the years of transformation! See which party of the 1990s would be closest to you."
 
 msgid "Stopień odpowiedzi"
 msgstr "Answer step"
@@ -860,6 +882,9 @@ msgstr "Hide axes"
 
 msgid "Najbliższa orientacja prowadzi, pozostałe są uszeregowane pod nią."
 msgstr "The closest orientation leads; the others are ranked below it."
+
+msgid "Quiz Tożsamościowy"
+msgstr "Identity Quiz"
 
 msgid "Rodzaje quizów"
 msgstr "Kinds of quizzes"
@@ -1171,6 +1196,9 @@ msgstr "Orientation ranking"
 msgid "Nie znaleźliśmy takiego wyniku."
 msgstr "We could not find this result."
 
+msgid "Test męskości"
+msgstr "Masculinity test"
+
 msgctxt "checkpoint-stats-for"
 msgid "Niewielu Was"
 msgstr "There are few of you"
@@ -1223,6 +1251,9 @@ msgstr "This page does not exist on myPolitics. Go back to the home page and pic
 #. placeholder {0}: entries.length
 msgid "Pokaż wszystkie ({0})"
 msgstr "Show all ({0})"
+
+msgid "Głosuj świadomie. Poznaj najbliższego sobie kandydata na prezydenta w 2025!"
+msgstr "Vote consciously. Meet the presidential candidate closest to you in 2025!"
 
 #. placeholder {0}: top.tiedCount
 msgid "{0, plural, one {i jeszcze # odpowiedź o tej samej sile} few {i jeszcze # odpowiedzi o tej samej sile} many {i jeszcze # odpowiedzi o tej samej sile} other {i jeszcze # odpowiedzi o tej samej sile}}"
@@ -1402,6 +1433,9 @@ msgstr "Type one of the codes you saved when you turned on two-step sign-in."
 msgid "Pytania zostaną, ale bez kategorii - wybierzesz im nową."
 msgstr "The questions stay, without a category - you will pick a new one for them."
 
+msgid "2137values"
+msgstr "2137values"
+
 msgid "Przejdź"
 msgstr "Go"
 
@@ -1429,6 +1463,9 @@ msgstr "Category: <0>{0}</0>"
 
 msgid "Build"
 msgstr "Build"
+
+msgid "Polityka USA"
+msgstr "US politics"
 
 #. placeholder {0}: Math.round(value)
 msgid "porównanie z {name}: {0}%"
@@ -1501,6 +1538,9 @@ msgstr "With a friend"
 msgid "Bez kategorii"
 msgstr "No category"
 
+msgid "Jest użyta w modułach {modules}. Zniknie z nich. Orientacje z końców osi zostaną."
+msgstr "It is used in the modules {modules}. It will disappear from them. The orientations at its ends stay."
+
 msgid "Wyłącz"
 msgstr "Turn off"
 
@@ -1521,6 +1561,9 @@ msgstr "Note"
 
 #~ msgid "Orientacja najbliższa uczestnikowi, pokazana jako postać z opisem."
 #~ msgstr "The orientation closest to the participant, shown as a figure with a description."
+
+msgid "Jest użyta w module {modules}. Zniknie z niego. Orientacje z końców osi zostaną."
+msgstr "It is used in the module {modules}. It will disappear from it. The orientations at its ends stay."
 
 msgid "wyniki da się uczciwie policzyć"
 msgstr "the results can be counted fairly"
@@ -1546,6 +1589,9 @@ msgstr "Main navigation"
 
 msgid "(waga {weight}: brak orientacji)"
 msgstr "(weight {weight}: no orientation)"
+
+msgid "Zmień typ"
+msgstr "Change the type"
 
 msgid "Resetuj quiz"
 msgstr "Reset quiz"
@@ -1594,6 +1640,9 @@ msgstr "{name} is close to you"
 msgid "Odpowiadaj jako"
 msgstr "Answer as"
 
+msgid "Zwykła oś ma jedną orientację na każdym końcu. Pozostałe znikną z tej osi, ale zostaną w quizie."
+msgstr "A regular axis has one orientation at each end. The others leave this axis but stay in the quiz."
+
 msgid "Kategoria nowego pytania: {name}"
 msgstr "New question's category: {name}"
 
@@ -1615,6 +1664,9 @@ msgstr "Agree"
 
 msgid "Bieżące pytanie"
 msgstr "Current question"
+
+msgid "Nowa oś"
+msgstr "New axis"
 
 msgid "Prywatność"
 msgstr "Privacy"
@@ -1670,8 +1722,8 @@ msgstr "All"
 msgid "Odpowiedź bez treści"
 msgstr "Answer without text"
 
-msgid "Sprawdź, gdzie jesteś"
-msgstr "See where you stand"
+#~ msgid "Sprawdź, gdzie jesteś"
+#~ msgstr "See where you stand"
 
 msgid "To konto ma logowanie dwuetapowe, więc nie można się do niego zalogować przez {inflectedName}."
 msgstr "This account uses two-step sign-in, so you cannot sign in to it with {inflectedName}."
@@ -2086,6 +2138,9 @@ msgstr "Answer counts"
 msgid "Informacje"
 msgstr "Information"
 
+msgid "Orientacje z końców osi zostaną."
+msgstr "The orientations at its ends stay."
+
 msgid "Hasło musi mieć co najmniej {PASSWORD_MIN_LENGTH} znaków."
 msgstr "The password needs at least {PASSWORD_MIN_LENGTH} characters."
 
@@ -2132,6 +2187,9 @@ msgstr "The quiz has very many categories"
 
 msgid "<0>{displayName} </0><1><2>—</2> {displayLeadName}</1>"
 msgstr "<0>{displayName} </0><1><2>—</2> {displayLeadName}</1>"
+
+msgid "Poznaj lepiej siebie i innych"
+msgstr "Get to know yourself and others better"
 
 msgid "Odwiedź nasz profil na X"
 msgstr "Visit our X profile"
@@ -2196,6 +2254,9 @@ msgstr "{0, plural, one {Wrong code. # try left.} other {Wrong code. # tries lef
 msgid "Quiz ma bardzo dużo orientacji"
 msgstr "The quiz has very many orientations"
 
+msgid "Test preferencji muzycznych"
+msgstr "Music taste test"
+
 msgid "Brak dopasowania"
 msgstr "No match"
 
@@ -2241,6 +2302,9 @@ msgstr "Question {number}"
 
 msgid "Osoby"
 msgstr "People"
+
+msgid "Wybierz dla"
+msgstr "Choose for"
 
 msgid "Sprawdź wyjaśnienie"
 msgstr "Check the explanation"
@@ -2288,8 +2352,8 @@ msgctxt "checkpoint-stats-against"
 msgid "Pod prąd"
 msgstr "Against the current"
 
-msgid "Przykładowy wynik {number} z {count}"
-msgstr "Example result {number} of {count}"
+#~ msgid "Przykładowy wynik {number} z {count}"
+#~ msgstr "Example result {number} of {count}"
 
 msgctxt "checkpoint-axis-puzzle-ask"
 msgid "Jak myślisz?"
@@ -2498,6 +2562,12 @@ msgstr "We care about your privacy: your personal data (including your e-mail ad
 msgid "Najlepszy wynik z obrazkiem i opisem"
 msgstr "The best result with its picture and description"
 
+msgid "Usuń orientację"
+msgstr "Remove the orientation"
+
+msgid "Quiz Prezydencki 2025"
+msgstr "Presidential Quiz 2025"
+
 msgid "Zwykła oś"
 msgstr "Regular axis"
 
@@ -2520,8 +2590,8 @@ msgstr "You agree on {score}%"
 msgid "To konto jest zawieszone"
 msgstr "This account is suspended"
 
-msgid "Kim możesz być"
-msgstr "Who you can be"
+#~ msgid "Kim możesz być"
+#~ msgstr "Who you can be"
 
 msgid "Pobierz"
 msgstr "Download"
@@ -2833,6 +2903,9 @@ msgstr "{percent}%"
 
 msgid "Backspace"
 msgstr "Backspace"
+
+msgid "Usuń oś"
+msgstr "Delete the axis"
 
 msgid "Jednokrotny wybór"
 msgstr "Single choice"

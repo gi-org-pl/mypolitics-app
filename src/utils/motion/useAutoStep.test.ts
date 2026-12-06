@@ -100,4 +100,33 @@ describe("useAutoStep()", () => {
       expect(result.current).toBe(0);
     });
   });
+
+  describe("given a rest", () => {
+    it("rests on the last step, then starts again from the first", () => {
+      stubReducedMotion(false);
+
+      const { result } = renderHook(() => useAutoStep(3, 100, false, 500));
+
+      act(() => vi.advanceTimersByTime(200));
+      expect(result.current).toBe(2);
+
+      act(() => vi.advanceTimersByTime(499));
+      expect(result.current).toBe(2);
+
+      act(() => vi.advanceTimersByTime(1));
+      expect(result.current).toBe(0);
+
+      act(() => vi.advanceTimersByTime(100));
+      expect(result.current).toBe(1);
+    });
+
+    it("keeps the last step under reduced motion", () => {
+      stubReducedMotion(true);
+
+      const { result } = renderHook(() => useAutoStep(3, 100, false, 500));
+
+      act(() => vi.advanceTimersByTime(5000));
+      expect(result.current).toBe(2);
+    });
+  });
 });
