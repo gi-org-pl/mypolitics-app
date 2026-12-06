@@ -34,6 +34,9 @@ const IDENTITY_CHIP = "Usuń filtr Wynik: Tożsamość";
 const IDENTITY_QUIZZES = ["Quiz Tożsamościowy"];
 const MISSING_SEARCH = "kompas gospodarczy";
 const CLEAR_ALL = "Wyczyść wyszukiwanie i filtry";
+// What React reports when the first render in the browser differs from the
+// prerendered HTML; a production build reports it by number.
+const HYDRATION_ERROR = /hydrat|Minified React error #(418|423|425)/i;
 const WIDE_WINDOW = { width: 1280, height: 900 };
 const NARROW_WINDOW = { width: 360, height: 740 };
 
@@ -132,20 +135,26 @@ test.describe("Feature: The list of all quizzes", () => {
     });
   });
 
-  test("Scenario: A visitor searches for a quiz that does not exist and clears the search", async ({
+  test("Scenario: A visitor types a search of two words that finds nothing and clears it", async ({
     page,
   }) => {
     const main = page.getByRole("main");
 
-    await test.step("Given a user opens the list with a search nothing matches", async () => {
+    await test.step("Given a user opens the list of all quizzes", async () => {
       await page.setViewportSize(WIDE_WINDOW);
-      await openPage(
-        page,
-        `${LIST_PATH}?q=${encodeURIComponent(MISSING_SEARCH)}`,
-      );
+      await openPage(page, LIST_PATH);
     });
 
-    await test.step("Then the empty state quotes the search", async () => {
+    await test.step(`When they type "${MISSING_SEARCH}" key by key`, async () => {
+      await main
+        .getByRole("searchbox", { name: "Szukaj" })
+        .pressSequentially(MISSING_SEARCH);
+    });
+
+    await test.step("Then the field keeps both words and the empty state quotes them", async () => {
+      await expect(main.getByRole("searchbox", { name: "Szukaj" })).toHaveValue(
+        MISSING_SEARCH,
+      );
       await expect(
         main.getByRole("heading", {
           name: `Nie znaleźliśmy quizu „${MISSING_SEARCH}”`,
@@ -163,6 +172,30 @@ test.describe("Feature: The list of all quizzes", () => {
         "",
       );
       await expectListedQuizzes(page, ALL_QUIZZES);
+    });
+  });
+
+  test("Scenario: A visitor opens the list with a filter in its address", async ({
+    page,
+  }) => {
+    const errors: string[] = [];
+
+    page.on("console", (message) => {
+      if (message.type() === "error") errors.push(message.text());
+    });
+    page.on("pageerror", (error) => errors.push(error.message));
+
+    await test.step("Given a user opens a link to the list narrowed to a result kind", async () => {
+      await page.setViewportSize(WIDE_WINDOW);
+      await openPage(page, `${LIST_PATH}?wynik=identity`);
+    });
+
+    await test.step("Then the chip names the filter, only its quizzes are listed and the page came to life without a hydration error", async () => {
+      await expect(
+        page.getByRole("main").getByRole("button", { name: IDENTITY_CHIP }),
+      ).toBeVisible();
+      await expectListedQuizzes(page, IDENTITY_QUIZZES);
+      expect(errors.filter((error) => HYDRATION_ERROR.test(error))).toEqual([]);
     });
   });
 
