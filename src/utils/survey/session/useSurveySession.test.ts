@@ -1,4 +1,5 @@
 import { act, renderHook } from "@testing-library/react";
+import { createElement, type ReactNode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { SURVEY_SESSION_CONFIG } from "@/constants/survey";
@@ -10,8 +11,10 @@ import {
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
 import { createSurveyCategory } from "@/utils/vitest/survey/createSurveyCategory";
 
+import { createLocalSessionStore } from "./createLocalSessionStore";
 import { getSessionStorageKey } from "./getSessionStorageKey";
 import { getSurveySessionStore } from "./getSurveySessionStore";
+import { LocalSessionContext } from "./localSessionContext";
 import { useSurveySession } from "./useSurveySession";
 
 const COMPLETE: DemographicsValues = {
@@ -716,6 +719,62 @@ describe("useSurveySession()", () => {
       rerender({ quiz: withoutSecond(survey) });
 
       expect(readRecord(survey)).toBe(record);
+    });
+  });
+
+  describe("given a local run", () => {
+    const renderLocal = (survey: Survey) => {
+      const store = createLocalSessionStore(survey);
+      const view = renderHook(() => useSurveySession(survey), {
+        wrapper: ({ children }: { children: ReactNode }) =>
+          createElement(LocalSessionContext, { value: store }, children),
+      });
+
+      return { ...view, store };
+    };
+
+    it("uses the store it is given instead of the store of the quiz", () => {
+      const survey = createQuiz();
+      const { result, store } = renderLocal(survey);
+
+      act(() => result.current.skipCategories());
+
+      expect(result.current.session).toEqual(store.getState());
+      expect(result.current.session.phase).toBe("questions");
+      expect(getSurveySessionStore(survey).getState().phase).toBe(
+        "category-select",
+      );
+    });
+
+    it("writes nothing to the storage of the tab", () => {
+      const survey = createQuiz();
+      const { result } = renderLocal(survey);
+
+      act(() => result.current.skipCategories());
+      act(() => result.current.answer("q1-agree"));
+
+      expect(sessionStorage.length).toBe(0);
+    });
+
+    it("does not touch the storage of the tab when it leaves", () => {
+      const survey = createQuiz();
+      const { result } = renderLocal(survey);
+      const removeItem = vi.spyOn(Storage.prototype, "removeItem");
+
+      act(() => result.current.leave());
+
+      expect(removeItem).not.toHaveBeenCalled();
+    });
+
+    it("starts over in the same store", () => {
+      const survey = createQuiz();
+      const { result, store } = renderLocal(survey);
+
+      act(() => result.current.skipCategories());
+      act(() => result.current.startOver());
+
+      expect(store.getState().phase).toBe("category-select");
+      expect(result.current.session.phase).toBe("category-select");
     });
   });
 });

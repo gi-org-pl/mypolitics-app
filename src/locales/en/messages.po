@@ -198,6 +198,9 @@ msgstr "Glossary"
 msgid "Kolor krawata lub muchy"
 msgstr "Tie or bow tie colour"
 
+msgid "Wróć do edycji"
+msgstr "Back to editing"
+
 #. The provider's name after a preposition
 #~ msgid "X"
 #~ msgstr "X"
@@ -437,6 +440,9 @@ msgstr "Poland in the 1990s"
 
 msgid "Kilka osi z dwiema przeciwnymi stronami, jedna pod drugą, czasem pogrupowanych według kategorii pytań. Każdą czyta się tak samo: każda strona ma swój procent, a wynik jest bliżej strony z wyższym procentem."
 msgstr "Several axes with two opposite sides, one under another, sometimes grouped by question category. Each is read the same way: each side has its percentage, and the result leans towards the side with the higher one."
+
+msgid "Dodaj moduły w zakładce Wyniki, aby zobaczyć tu wynik."
+msgstr "Add modules on the Results tab to see a result here."
 
 msgid "Społeczeństwo i praca"
 msgstr "Society and work"
@@ -782,6 +788,9 @@ msgstr "No symbol matches “{searched}”."
 msgid "Ustawienia preferencji"
 msgstr "Preferences"
 
+msgid "Tak zobaczy go uczestnik. Odpowiedzi nie są zapisywane."
+msgstr "This is what a participant sees. Answers are not saved."
+
 msgid "Przesuń, aby usunąć"
 msgstr "Slide to delete"
 
@@ -1043,6 +1052,9 @@ msgstr "Go back to the years of transformation! See which party of the 1990s wou
 
 msgid "Stopień odpowiedzi"
 msgstr "Answer step"
+
+msgid "Pokaż wyniki"
+msgstr "Show results"
 
 msgid "Za dużo prób. Spróbuj ponownie za {minutes} min."
 msgstr "Too many tries. Try again in {minutes} min."
@@ -1330,6 +1342,9 @@ msgstr "Skin"
 
 msgid "Quiz Tożsamościowy"
 msgstr "Identity Quiz"
+
+msgid "Ten quiz nie ma jeszcze wyników"
+msgstr "This quiz has no results yet"
 
 msgid "fala"
 msgstr "wave"
@@ -1645,6 +1660,9 @@ msgstr "heart"
 
 msgid "Jasny morski"
 msgstr "Light teal"
+
+msgid "Od początku"
+msgstr "Start over"
 
 msgid "Lista możliwych wyników quizu od najlepiej do najsłabiej dopasowanego. Przy każdym jest procent: punkty zdobyte w odpowiedziach podzielone przez najwięcej punktów, jakie ten wynik mógł zdobyć w quizie. Gdy lista jest podzielona na kategorie pytań, procenty w każdej liczą się tylko z jej pytań."
 msgstr "A list of the possible results of the quiz, from the best to the weakest match. Each has a percentage: the points earned in the answers divided by the most points this result could earn in the quiz. When the list is split into question categories, the percentages in each count only its questions."
@@ -2489,6 +2507,9 @@ msgstr "Accounts found"
 #~ msgid "Cechy orientacji, do których uczestnikowi najbliżej, wypisane jako krótkie hasła."
 #~ msgstr "The traits of the orientations the participant is closest to, listed as short phrases."
 
+msgid "Nieopublikowany"
+msgstr "Unpublished"
+
 msgctxt "checkpoint-halfway"
 msgid "Reszta pytań zajmie ok. {minutes} min."
 msgstr "The rest of the questions will take about {minutes} min."
@@ -2672,6 +2693,9 @@ msgstr "To do"
 #. placeholder {0}: labelOf(active)
 msgid "{0} poza miejscem upuszczenia."
 msgstr "{0} is outside a drop place."
+
+msgid "Przejdź do Wyników"
+msgstr "Go to Results"
 
 msgid "Pozostałe"
 msgstr "Remaining"
