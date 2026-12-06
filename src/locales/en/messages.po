@@ -2272,6 +2272,7 @@ msgstr "Right away, without signing up."
 
 msgid "Napisz do nas"
 msgstr "Write to us"
+
 msgid "Włosy"
 msgstr "Hair"
 
@@ -3840,6 +3841,7 @@ msgstr "To go on making quizzes, accept the version of {date}."
 
 msgid "Partnerzy i media"
 msgstr "Partners and media"
+
 msgid "Polo"
 msgstr "Polo"
 
