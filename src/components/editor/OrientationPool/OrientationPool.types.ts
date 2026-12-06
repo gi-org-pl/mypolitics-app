@@ -9,4 +9,5 @@ export interface OrientationPoolProps {
   isDraggable?: boolean; // false on a phone, where the pool is a section of Podstawy: pills that are not dragged
   draggedId?: string; // shown as a trace, as while its pill is dragged; a pill dragged in the editor's drag layer leaves one by itself
   onCreate: () => void; // "+ Nowa": opens the orientation form
+  onOpen?: (orientationId: string) => void; // a pill pressed (Enter on a dragged one): opens the form for it
 }
