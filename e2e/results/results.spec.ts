@@ -797,6 +797,17 @@ test.describe("Feature: Results", () => {
       await expect(getPairs().getByTestId("pair-matrix-cell")).toHaveCount(6);
     });
 
+    await test.step('And the bar of the identity in "Tożsamość" has a marker for each friend, as the axes do', async () => {
+      const identity = getModule(page, "Tożsamość");
+
+      await expect(
+        identity.getByTestId("universal-axis-group-marker"),
+      ).toHaveCount(3);
+      await expect(
+        identity.getByTestId("universal-axis-comparison-image"),
+      ).toHaveCount(0);
+    });
+
     await test.step("When they open the cell of the first two friends", async () => {
       // The two chose the same answer of one question of two.
       await getPairs()

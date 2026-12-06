@@ -92,6 +92,41 @@ describe("<ArchetypeRanking />", () => {
     });
   });
 
+  describe("given a group", () => {
+    it("draws on each row everyone of the group with a value for it, and no single comparison", () => {
+      const ania = { id: "ania", type: "person" as const, name: "Ania" };
+
+      renderWithI18n(
+        <ArchetypeRanking
+          ranking={RANKING}
+          comparison={{ orientation: ania, values: { alfa: 40 } }}
+          comparisons={[
+            { orientation: ania, values: { alfa: 40 } },
+            {
+              orientation: { id: "bartek", type: "person", name: "Bartek" },
+              values: { alfa: 10, gamma: 60 },
+            },
+          ]}
+        />,
+      );
+
+      const rows = screen.getAllByRole("listitem");
+
+      expect(
+        within(rows[0]).getAllByTestId("universal-axis-group-marker"),
+      ).toHaveLength(2);
+      expect(
+        within(rows[1]).queryByTestId("universal-axis-group-marker"),
+      ).not.toBeInTheDocument();
+      expect(
+        within(rows[2]).getAllByTestId("universal-axis-group-marker"),
+      ).toHaveLength(1);
+      expect(
+        screen.queryByTestId("universal-axis-comparison-line"),
+      ).not.toBeInTheDocument();
+    });
+  });
+
   describe("given archetypes that share an id", () => {
     it("renders each of them", () => {
       const errors = vi.spyOn(console, "error").mockImplementation(() => {});

@@ -127,6 +127,15 @@ export type DraftListItem<List extends DraftList> = QuizDraft[List][number];
 
 export type AxisSide = keyof AxisDraft["sides"];
 
+// What the outline axis of Podstawy starts a new axis with: a title typed,
+// a type picked, or an orientation dropped or picked at one of its ends.
+export interface NewAxisInput {
+  name?: string;
+  kind?: string; // "regular" when not picked
+  side?: AxisSide;
+  orientationId?: string; // put at `side`
+}
+
 // Which entity a setting or text belongs to.
 export type DraftEntityRef =
   | { entity: "quiz" }

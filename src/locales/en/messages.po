@@ -66,6 +66,9 @@ msgstr "Debug panel"
 msgid "Usuń oś: {name}"
 msgstr "Delete axis: {name}"
 
+msgid "JPG lub PNG · 1200 × 630 px · do 2 MB"
+msgstr "JPG or PNG · 1200 × 630 px · up to 2 MB"
+
 msgid "Pasek od 0 do 100% dla jednej orientacji"
 msgstr "A bar from 0 to 100% for one orientation"
 
@@ -156,6 +159,9 @@ msgstr "Module"
 
 #~ msgid "Czekamy na {ownerName}…"
 #~ msgstr "Waiting for {ownerName}…"
+
+msgid "Szukaj quizu"
+msgstr "Search quizzes"
 
 msgid "Gotowe do wysłania · zapisano"
 msgstr "Ready to send · saved"
@@ -258,6 +264,9 @@ msgstr "“{leading}” or “{other}”? At this stage of the quiz you are clos
 
 msgid "{trait} - wspólna z: {name}"
 msgstr "{trait} - shared with {name}"
+
+msgid "Ta część jest dla administratorów myPolitics."
+msgstr "This part is for myPolitics admins."
 
 #. placeholder {0}: state.ticked.length
 msgid "Gotowe ({0})"
@@ -582,6 +591,9 @@ msgstr "Electoral"
 msgid "Pytanie {first} przesunęło Cię {moves}."
 msgstr "Question {first} moved you {moves}."
 
+msgid "Obrazy"
+msgstr "Images"
+
 msgid "Wieś"
 msgstr "Village"
 
@@ -831,6 +843,9 @@ msgstr "No comparison"
 msgid "Tożsamości"
 msgstr "Identities"
 
+msgid "Opis"
+msgstr "Description"
+
 #~ msgid "To konto już istnieje"
 #~ msgstr "This account already exists"
 
@@ -909,8 +924,8 @@ msgstr "Meaning?"
 msgid "myPolitics to bezpłatne quizy polityczne Fundacji Generacja Innowacja. Pokazują, jakie masz poglądy: najbliższe ideologie i partie oraz miejsce na osiach i kompasie politycznym, i pozwalają porównać wynik ze znajomymi. Quiz rozwiązuje się bez zakładania konta."
 msgstr "myPolitics is the free political quizzes of the Generacja Innowacja Foundation. They show what views you hold: your closest ideologies and parties and your place on the axes and the political compass, and let you compare the result with friends. No account is needed to take a quiz."
 
-msgid "Nowa orientacja"
-msgstr "New orientation"
+#~ msgid "Nowa orientacja"
+#~ msgstr "New orientation"
 
 msgid "Dodaj orientację"
 msgstr "Add an orientation"
@@ -955,6 +970,9 @@ msgstr "Well, well"
 
 msgid "w prawo"
 msgstr "right"
+
+msgid "Nic nie czeka na sprawdzenie"
+msgstr "Nothing is waiting for review"
 
 msgid "Uwagi ze sprawdzenia"
 msgstr "Notes from the review"
@@ -1057,6 +1075,9 @@ msgstr "See a sample quiz"
 msgid "Inne orientacje"
 msgstr "Other orientations"
 
+msgid "Tytuł nowej osi"
+msgstr "Title of a new axis"
+
 msgid "Inne"
 msgstr "Other"
 
@@ -1107,6 +1128,9 @@ msgstr "We care about your privacy. The data of your Google account (including y
 
 msgid "Odpowiedzi"
 msgstr "Answers"
+
+msgid "Zaloguj się przez Google"
+msgstr "Sign in with Google"
 
 msgid "Nie udało się zalogować przez {inflectedName}. Spróbuj za chwilę."
 msgstr "Signing in with {inflectedName} did not work. Try again in a moment."
@@ -1208,6 +1232,8 @@ msgstr "There are no quizzes of this kind yet."
 
 msgid "Według statusu"
 msgstr "By status"
+msgid "Panel administratorów myPolitics: sprawdzanie quizów przed publikacją i konta osób, które je tworzą."
+msgstr "The myPolitics admin panel: reviewing quizzes before they are published, and the accounts of the people who make them."
 
 msgid "Twoje dane pozostaną całkowicie anonimowe."
 msgstr "Your data stays completely anonymous."
@@ -1282,6 +1308,8 @@ msgstr "{label} (opens in a new tab)"
 
 msgid "Nie udało się wczytać quizów z konta"
 msgstr "The account's quizzes could not be loaded"
+msgid "Wczytujemy quizy"
+msgstr "Loading quizzes"
 
 msgid "{none}: nie wpływa na kompas."
 msgstr "{none}: no effect on the compass."
@@ -1292,6 +1320,9 @@ msgstr "Only {percent}% of people are against the thesis “{thesis}”."
 
 msgid "Zmień orientację: {name}"
 msgstr "Change the orientation: {name}"
+
+msgid "Nie udało się wczytać"
+msgstr "Could not load"
 
 msgid "Mam ukończone 16 lat."
 msgstr "I am 16 or older."
@@ -1397,6 +1428,9 @@ msgctxt "checkpoint-position-puzzle-hit"
 msgid "Postać najbliższa Twoim odpowiedziom to jak dotąd {position}."
 msgstr "So far the character closest to your answers is {position}."
 
+msgid "Uprawnienia administratora działają po zalogowaniu kontem Google fundacji."
+msgstr "Admin rights work after signing in with the foundation's Google account."
+
 #~ msgid "Dbamy o Twoją prywatność. Dane z konta X (w tym adres e-mail) nigdy nie będą powiązane z danymi o Twoich poglądach."
 #~ msgstr "We care about your privacy. The data of your X account (including your e-mail address) will never be linked to data about your views."
 
@@ -1405,6 +1439,9 @@ msgstr "The questions stay, without a category - you will pick a new one for the
 
 msgid "2137values"
 msgstr "2137values"
+
+msgid "Konta"
+msgstr "Accounts"
 
 msgid "Przejdź"
 msgstr "Go"
@@ -1484,6 +1521,9 @@ msgstr "Try it"
 msgid "Dodaj kategorię"
 msgstr "Add a category"
 
+msgid "Baner (opcjonalnie)"
+msgstr "Banner (optional)"
+
 msgid "Klocek strony z wynikami: nagłówek, ranking, pojedyncza oś, oś dwustronna, zestaw osi, kompas, archetyp albo cechy."
 msgstr "A block of the results page: a header, a ranking, a single axis, a two-sided axis, an axis set, a compass, an archetype or traits."
 
@@ -1528,6 +1568,9 @@ msgstr "Note"
 
 #~ msgid "Orientacja najbliższa uczestnikowi, pokazana jako postać z opisem."
 #~ msgstr "The orientation closest to the participant, shown as a figure with a description."
+
+msgid "Moderacja"
+msgstr "Moderation"
 
 msgid "Jest użyta w module {modules}. Zniknie z niego. Orientacje z końców osi zostaną."
 msgstr "It is used in the module {modules}. It will disappear from it. The orientations at its ends stay."
@@ -1657,6 +1700,9 @@ msgstr "Matching"
 msgid "Konto"
 msgstr "Account"
 
+msgid "Części panelu"
+msgstr "Parts of the panel"
+
 msgctxt "checkpoint-axis-puzzle-hit"
 msgid "Znasz siebie"
 msgstr "You know yourself"
@@ -1755,6 +1801,9 @@ msgstr "Differences {0}"
 msgid "Przeliczamy jeszcze raz"
 msgstr "Counting once more"
 
+msgid "Logo (opcjonalnie)"
+msgstr "Logo (optional)"
+
 msgctxt "checkpoint-position-puzzle-miss"
 msgid "Zagadka trwa"
 msgstr "The puzzle goes on"
@@ -1767,6 +1816,9 @@ msgstr "Show quizzes"
 
 msgid "Ten sam stopień skali co odpowiedź wyżej"
 msgstr "The same scale step as an answer above"
+
+msgid "Brak quizów"
+msgstr "No quizzes"
 
 msgid "Dwie przeciwne strony i wynik między nimi"
 msgstr "Two opposite sides and the result between them"
@@ -1873,6 +1925,9 @@ msgstr "{0} is already in: {1}. Nothing changed."
 
 msgid "Dokumenty"
 msgstr "Documents"
+
+msgid "Nic nie pasuje do wyszukiwania"
+msgstr "Nothing matches the search"
 
 msgid "Nic nie pasuje do wyszukiwania."
 msgstr "Nothing matches the search."
@@ -2142,6 +2197,9 @@ msgstr "myPolitics logo"
 
 msgid "Quiz ma bardzo dużo kategorii"
 msgstr "The quiz has very many categories"
+
+msgid "Do sprawdzenia"
+msgstr "To review"
 
 msgid "<0>{displayName} </0><1><2>—</2> {displayLeadName}</1>"
 msgstr "<0>{displayName} </0><1><2>—</2> {displayLeadName}</1>"
@@ -2626,6 +2684,9 @@ msgstr "Sign in or create an account"
 msgid "Wskaż orientacje w nagłówku"
 msgstr "Choose the orientations of the header"
 
+msgid "Brak dostępu"
+msgstr "No access"
+
 msgid "Osie zostaną, ale bez kategorii."
 msgstr "The axes stay, without a category."
 
@@ -2766,6 +2827,9 @@ msgstr "Next identities"
 msgid "Brak wyniku"
 msgstr "No result"
 
+msgid "SVG lub PNG · 512 × 512 px"
+msgstr "SVG or PNG · 512 × 512 px"
+
 msgid "Idee"
 msgstr "Ideas"
 
@@ -2870,6 +2934,9 @@ msgstr "7 min"
 msgid "Tu najbardziej się różnicie"
 msgstr "Where you differ most"
 
+msgid "Status quizów"
+msgstr "Quiz status"
+
 msgid "Oś: {name}"
 msgstr "Axis: {name}"
 
@@ -2913,6 +2980,9 @@ msgstr "We could not find this result"
 
 msgid "Mapa z dwóch osi"
 msgstr "A map of two axes"
+
+msgid "Orientacje to możliwe wyniki quizu, np. organizacje, idee albo miejsca. Dodaj pierwszą."
+msgstr "Orientations are the possible results of a quiz, such as organisations, ideas or places. Add the first one."
 
 msgid "Liczymy Twoje wyniki"
 msgstr "We are calculating your results"
