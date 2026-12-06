@@ -2,8 +2,8 @@ import { fireEvent, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { describe, expect, it, vi } from "vitest";
 
-import type { HomeQuiz } from "@/types/home";
-import { createMessage } from "@/utils/vitest/createMessage";
+import type { QuizCatalogueEntry } from "@/types/quiz-catalogue";
+import { createCatalogueQuiz } from "@/utils/vitest/createCatalogueQuiz";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { QuizSection } from "./QuizSection";
@@ -12,22 +12,20 @@ const ELECTORAL_TITLE = "Wyborczy 2023";
 const SOCIAL_TITLE = "Polskie Lata 90.";
 const EMPTY_TEXT = "Nie ma jeszcze quizów tego rodzaju.";
 
-const QUIZZES: HomeQuiz[] = [
-  {
-    id: "wyborczy-2023",
-    name: createMessage("Wyborczy 2023"),
-    categories: ["electoral"],
-    tags: [],
-  },
-  {
-    id: "polskie-lata-90",
-    name: createMessage("Polskie Lata 90."),
-    categories: ["social"],
-    tags: [],
-  },
+const QUIZZES: QuizCatalogueEntry[] = [
+  createCatalogueQuiz({
+    slug: "wyborczy-2023",
+    name: "Wyborczy 2023",
+    category: "electoral",
+  }),
+  createCatalogueQuiz({
+    slug: "polskie-lata-90",
+    name: "Polskie Lata 90.",
+    category: "social",
+  }),
 ];
 
-const renderSection = (quizzes: HomeQuiz[] = QUIZZES) => {
+const renderSection = (quizzes: QuizCatalogueEntry[] = QUIZZES) => {
   const onShowMore = vi.fn();
   const onCreate = vi.fn();
 
@@ -155,17 +153,16 @@ describe("<QuizSection />", () => {
     it("links every card to the address of its quiz", () => {
       renderSection([
         ...QUIZZES,
-        {
-          id: "prezydencki2025",
-          name: createMessage("Prezydencki 2025"),
-          categories: ["electoral"],
-          tags: [],
-        },
+        createCatalogueQuiz({
+          slug: "prezydencki2025",
+          name: "Prezydencki 2025",
+          category: "electoral",
+        }),
       ]);
 
       expect(
-        screen
-          .getAllByRole("link", { name: "Rozpocznij quiz" })
+        within(screen.getByRole("tabpanel"))
+          .getAllByRole("link")
           .map((link) => link.getAttribute("href")),
       ).toEqual([
         "/quizzes/wyborczy-2023",

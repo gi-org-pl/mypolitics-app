@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 
 import { ADMIN_QUIZ_MOVE_STATUS } from "@/constants/admin";
 import { changeSurveyStatus } from "@/services/admin/client/changeSurveyStatus";
@@ -39,7 +39,8 @@ const REQUESTS: AdminQuizRequests = {
 // time. Done, the dialog closes and the view says what happened. A conflict
 // (the quiz changed meanwhile) closes it too: the quiz is read again and the
 // view says so. Any other failure keeps the dialog open with its words, so
-// the step can be tried again.
+// the step can be tried again. While a request runs the dialog cannot be
+// closed, so its answer always lands in the dialog that sent it.
 export const useAdminQuizActions = ({
   surveyId,
   onChanged,
@@ -55,6 +56,7 @@ export const useAdminQuizActions = ({
   const [isSending, setIsSending] = useState(false);
   const [failure, setFailure] = useState<AdminFailure>();
   const [notice, setNotice] = useState<AdminQuizNotice>();
+  const sending = useRef(false);
 
   const open = useCallback((next: AdminQuizDialog) => {
     setFailure(undefined);
@@ -62,12 +64,25 @@ export const useAdminQuizActions = ({
   }, []);
 
   const close = useCallback(() => {
+    if (sending.current) return;
+
     setDialog(undefined);
     setFailure(undefined);
   }, []);
 
-  const settle = (outcome: AdminFailure) => {
+  const begin = () => {
+    sending.current = true;
+    setIsSending(true);
+    setFailure(undefined);
+  };
+
+  const end = () => {
+    sending.current = false;
     setIsSending(false);
+  };
+
+  const settle = (outcome: AdminFailure) => {
+    end();
 
     if (outcome.kind === "conflict") {
       close();
@@ -77,8 +92,7 @@ export const useAdminQuizActions = ({
   };
 
   const move = async (chosen: AdminQuizMove, reason: string) => {
-    setIsSending(true);
-    setFailure(undefined);
+    begin();
 
     const outcome = await requests.changeStatus(
       surveyId,
@@ -88,21 +102,20 @@ export const useAdminQuizActions = ({
 
     if (outcome.kind !== "changed") return settle(outcome);
 
-    setIsSending(false);
+    end();
     close();
     setNotice(chosen);
     onChanged(outcome.change);
   };
 
   const assignOwner = async (accountId: string, reason: string) => {
-    setIsSending(true);
-    setFailure(undefined);
+    begin();
 
     const outcome = await requests.setOwner(surveyId, accountId, reason.trim());
 
     if (outcome.kind !== "assigned") return settle(outcome);
 
-    setIsSending(false);
+    end();
     close();
     setNotice("owner");
   };

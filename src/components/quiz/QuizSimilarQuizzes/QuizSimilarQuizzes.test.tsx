@@ -39,12 +39,12 @@ const renderSection = (slug: string, isOnLightBand = false) => {
   return { router, ...view };
 };
 
-// The cards: the items of the section's grid, each named by its heading.
+// The cards: the items of the section's grid, each one link named by its
+// heading: the quiz's name, or its logo for a quiz with one.
 const getCards = () => Array.from(document.querySelectorAll("ul.grid > li"));
-// A card is named by its heading: its title, or its logo for a quiz with one.
 const getCardTitles = () =>
   getCards().map((card) => {
-    const [heading] = within(card as HTMLElement).getAllByRole("heading");
+    const heading = within(card as HTMLElement).getByRole("heading");
 
     return heading.textContent || heading.querySelector("img")?.alt;
   });
@@ -62,9 +62,9 @@ describe("<QuizSimilarQuizzes />", () => {
         screen.getByRole("heading", { level: 2, name: "Podobne quizy" }),
       ).toBeInTheDocument();
       expect(getCardTitles()).toEqual([
-        "Wyborczy 2023",
-        "Preferencje muzyczne",
         "Filozoficzny",
+        "Kraje starożytne",
+        "Test preferencji muzycznych",
       ]);
     });
   });
@@ -74,9 +74,9 @@ describe("<QuizSimilarQuizzes />", () => {
       renderSection("filozoficzny");
 
       expect(getCardTitles()).toEqual([
-        "Preferencje muzyczne",
+        "Quiz Tożsamościowy",
         "Kraje starożytne",
-        "myPolitics",
+        "Test preferencji muzycznych",
       ]);
     });
   });
@@ -85,13 +85,9 @@ describe("<QuizSimilarQuizzes />", () => {
     it("opens the landing page of that quiz", () => {
       const { router } = renderSection("mypolitics");
 
-      fireEvent.click(
-        within(getCards()[0] as HTMLElement).getByRole("link", {
-          name: "Rozpocznij quiz",
-        }),
-      );
+      fireEvent.click(within(getCards()[0] as HTMLElement).getByRole("link"));
 
-      expect(router.state.location.pathname).toBe("/quizzes/wyborczy-2023");
+      expect(router.state.location.pathname).toBe("/quizzes/filozoficzny");
     });
   });
 
@@ -99,13 +95,17 @@ describe("<QuizSimilarQuizzes />", () => {
     it("draws the light band when told, and white otherwise", () => {
       const light = renderSection("mypolitics", true);
 
-      expect(light.container.querySelector("[data-style]")).not.toBeNull();
+      expect(
+        light.container.querySelector("section > [data-style]"),
+      ).not.toBeNull();
       light.unmount();
 
       const white = renderSection("mypolitics", false);
 
       expect(white.container.querySelector("section")).toHaveClass("bg-white");
-      expect(white.container.querySelector("[data-style]")).toBeNull();
+      expect(
+        white.container.querySelector("section > [data-style]"),
+      ).toBeNull();
     });
   });
 });

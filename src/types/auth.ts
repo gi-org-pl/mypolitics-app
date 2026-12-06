@@ -16,7 +16,21 @@ export type SignInError =
   | { kind: "account-mismatch"; provider: IdentityProvider } // the address belongs to another identity of the provider
   | { kind: "suspended" }
   | { kind: "mfa-enabled"; provider: IdentityProvider } // the account needs a code, which the provider cannot give
+  | { kind: "invalid-credentials" } // the address and the password do not match an account
+  | { kind: "email-not-verified"; email: string } // a new link can be sent to the address
+  | { kind: "rate-limited"; retryAfterSeconds?: number }
+  | { kind: "mfa-expired" } // the code came too late, or too many were wrong
   | { kind: "failed" };
+
+// What is wrong with a field of an account form, by the rules of the API.
+export type FieldIssue =
+  | "email-missing"
+  | "email-malformed"
+  | "password-missing"
+  | "password-too-short"
+  | "password-too-long"
+  | "name-missing"
+  | "name-too-long";
 
 export type AuthSession =
   | { status: "unknown" } // the client has not answered yet

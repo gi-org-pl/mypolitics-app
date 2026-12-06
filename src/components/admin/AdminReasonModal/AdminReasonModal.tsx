@@ -51,6 +51,7 @@ export const AdminReasonModal = ({
               type="outlined"
               variant="primary"
               onClick={onCancel}
+              disabled={isSending}
               className={TALL_OUTLINED_BUTTON_CLASS_NAME}
             >
               {t`Anuluj`}

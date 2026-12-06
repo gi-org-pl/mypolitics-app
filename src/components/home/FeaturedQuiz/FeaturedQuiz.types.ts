@@ -1,5 +1,5 @@
-import type { HomeQuiz } from "@/types/home";
+import type { QuizCatalogueEntry } from "@/types/quiz-catalogue";
 
 export interface FeaturedQuizProps {
-  quiz: HomeQuiz;
+  quiz: QuizCatalogueEntry;
 }

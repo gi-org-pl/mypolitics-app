@@ -48,7 +48,7 @@ export type AdminQuizFilter = "in-review" | "approved" | "draft" | "all";
 export interface AdminSurveyDetails {
   survey: Survey;
   description?: string;
-  isPublic: boolean;
+  isPublic?: boolean; // undefined when the API does not say
 }
 
 export type AdminSurveyDetailsOutcome =
