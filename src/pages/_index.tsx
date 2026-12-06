@@ -4,8 +4,8 @@ import { FeaturesList } from "@/components/home/FeaturesList/FeaturesList";
 import { HomeEditorPromo } from "@/components/home/HomeEditorPromo/HomeEditorPromo";
 import { HomeFeatured } from "@/components/home/HomeFeatured/HomeFeatured";
 import { HomeHero } from "@/components/home/HomeHero/HomeHero";
+import { HomeQuizzes } from "@/components/home/HomeQuizzes/HomeQuizzes";
 import { PartnersList } from "@/components/home/PartnersList/PartnersList";
-import { QuizSection } from "@/components/home/QuizSection/QuizSection";
 import {
   HOME_FEATURED_QUIZ_SLUG,
   HOME_HIGHLIGHTED_QUIZ_SLUGS,
@@ -15,7 +15,6 @@ import { HOME_HEAD } from "@/constants/page-heads";
 import { PATHS } from "@/constants/paths";
 import { QUIZ_CATALOGUE } from "@/constants/quiz-catalogue";
 import { getPageMeta } from "@/utils/document/getPageMeta";
-import { doNothing } from "@/utils/function/doNothing";
 import { useHomeContent } from "@/utils/home/useHomeContent";
 import { useOpenEditor } from "@/utils/home/useOpenEditor";
 import { sortQuizzes } from "@/utils/quiz-catalogue/sortQuizzes";
@@ -53,8 +52,8 @@ const { highlighted, others } = splitHighlightedQuizzes(
 // The spacing around and between the sections belongs to the page: the shell
 // adds none. Every quiz card is a link to the address of its quiz, which
 // opens inside the app without a full page load.
-// Creating a quiz has a section of its own, which opens the editor after
-// asking for an account. Showing more quizzes has nothing behind it yet.
+// Creating a quiz has a section of its own after the quizzes, which opens
+// the editor after asking for an account.
 export default function HomePage() {
   const { features } = useHomeContent();
   const openEditor = useOpenEditor();
@@ -69,7 +68,7 @@ export default function HomePage() {
 
       <PartnersList sections={HOME_PARTNER_SECTIONS} />
 
-      <QuizSection quizzes={others} onShowMore={doNothing} />
+      <HomeQuizzes quizzes={others} catalogue={QUIZ_CATALOGUE} />
 
       <HomeEditorPromo onOpen={openEditor} />
     </div>
