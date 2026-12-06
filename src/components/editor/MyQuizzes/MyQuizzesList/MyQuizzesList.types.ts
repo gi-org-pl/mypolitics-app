@@ -1,5 +1,8 @@
 import type {
   MyQuiz,
+  MyQuizBusy,
+  MyQuizFailure,
+  MyQuizHandlers,
   MyQuizLayout,
   MyQuizPreview,
   MyQuizzesAccountState,
@@ -11,8 +14,10 @@ export interface MyQuizzesListProps {
   isEmpty: boolean; // the author has no quiz at all
   account: MyQuizzesAccountState;
   layout: MyQuizLayout;
-  copyingId?: string; // the quiz being copied into this browser
+  busy?: MyQuizBusy; // the task running on one of the quizzes
+  failure?: MyQuizFailure; // the last task that did not work
   loadPreview: (quiz: MyQuiz) => Promise<MyQuizPreview | undefined>;
-  onCopy: (quizId: string) => void;
+  handlers: MyQuizHandlers;
+  onDismissFailure: () => void;
   onRetry: () => void;
 }

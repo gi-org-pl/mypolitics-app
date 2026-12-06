@@ -1,44 +1,113 @@
 import { i18n } from "@lingui/core";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 
+import type { MyQuiz } from "@/types/my-quizzes";
 import { createMyQuiz } from "@/utils/my-quizzes/myQuizzes.fixtures";
+import { createMyQuizHandlers as createHandlers } from "@/utils/vitest/my-quizzes/createMyQuizHandlers";
 
 import { getMyQuizMenuItems } from "./getMyQuizMenuItems";
 
-describe("getMyQuizMenuItems()", () => {
-  describe("given a draft of this browser", () => {
-    it("offers to try it", () => {
-      const items = getMyQuizMenuItems(
-        createMyQuiz({ id: "d1" }),
-        i18n,
-        vi.fn(),
-      );
+const labels = (quiz: MyQuiz) =>
+  getMyQuizMenuItems(quiz, i18n, createHandlers()).map(({ label }) => label);
 
-      expect(items).toEqual([
-        expect.objectContaining({
-          key: "try",
-          label: "Wypróbuj",
-          to: "/editor/d1/try",
-        }),
-      ]);
+const select = (quiz: MyQuiz, key: string) => {
+  const handlers = createHandlers();
+  const item = getMyQuizMenuItems(quiz, i18n, handlers).find(
+    (entry) => entry.key === key,
+  );
+
+  item?.onSelect?.();
+
+  return handlers;
+};
+
+const DEVICE_DRAFT = createMyQuiz({ id: "d1" });
+const DEVICE_WAITING = createMyQuiz({ id: "d2", status: "in-review" });
+const account = (status: MyQuiz["status"]) =>
+  createMyQuiz({ id: "a1", source: "account", status });
+
+describe("getMyQuizMenuItems()", () => {
+  describe.each([
+    [
+      "a draft of this browser",
+      DEVICE_DRAFT,
+      ["Wypróbuj", "Duplikuj", "Eksportuj do pliku", "Usuń"],
+    ],
+    [
+      "a draft of this browser waiting for review",
+      DEVICE_WAITING,
+      ["Wypróbuj", "Wycofaj ze sprawdzania", "Duplikuj", "Eksportuj do pliku"],
+    ],
+    [
+      "a draft of the account",
+      account("draft"),
+      ["Wyślij do sprawdzenia", "Kopia na tym urządzeniu"],
+    ],
+    [
+      "a returned quiz",
+      account("returned"),
+      ["Wyślij ponownie", "Kopia na tym urządzeniu"],
+    ],
+    [
+      "a quiz of the account waiting for review",
+      account("in-review"),
+      ["Wycofaj ze sprawdzania", "Kopia na tym urządzeniu"],
+    ],
+    ["a published quiz", account("published"), ["Kopia na tym urządzeniu"]],
+    [
+      "a quiz reachable only by its link",
+      account("unlisted"),
+      ["Kopia na tym urządzeniu"],
+    ],
+  ])("given %s", (_, quiz, expected) => {
+    it(`offers ${expected.join(", ")}`, () => {
+      expect(labels(quiz)).toEqual(expected);
+    });
+  });
+
+  describe("given a draft of this browser", () => {
+    it("tries it as a taker sees it", () => {
+      const [item] = getMyQuizMenuItems(DEVICE_DRAFT, i18n, createHandlers());
+
+      expect(item).toMatchObject({ key: "try", to: "/editor/d1/try" });
+    });
+
+    it("marks deleting as dangerous and asks the handler", () => {
+      const items = getMyQuizMenuItems(DEVICE_DRAFT, i18n, createHandlers());
+
+      expect(items.find(({ key }) => key === "delete")?.isDanger).toBe(true);
+      expect(select(DEVICE_DRAFT, "delete").onDelete).toHaveBeenCalledWith(
+        DEVICE_DRAFT,
+      );
+    });
+
+    it.each([
+      ["duplicate", "onDuplicate"],
+      ["export", "onExport"],
+    ] as const)("hands %s the quiz's id", (key, handler) => {
+      expect(select(DEVICE_DRAFT, key)[handler]).toHaveBeenCalledWith("d1");
+    });
+  });
+
+  describe("given a quiz waiting for review", () => {
+    it("takes it back", () => {
+      expect(
+        select(DEVICE_WAITING, "withdraw").onWithdraw,
+      ).toHaveBeenCalledWith(DEVICE_WAITING);
     });
   });
 
   describe("given a quiz of the account", () => {
-    it("offers a copy in this browser", () => {
-      const onCopy = vi.fn();
-      const [item] = getMyQuizMenuItems(
-        createMyQuiz({ id: "a1", source: "account", status: "published" }),
-        i18n,
-        onCopy,
-      );
+    it("sends a draft for review", () => {
+      const quiz = account("draft");
 
-      expect(item).toMatchObject({
-        key: "copy",
-        label: "Kopia na tym urządzeniu",
-      });
-      item.onSelect?.();
-      expect(onCopy).toHaveBeenCalledWith("a1");
+      expect(select(quiz, "send").onSend).toHaveBeenCalledWith(quiz);
+    });
+
+    it("copies it into this browser", () => {
+      expect(select(account("published"), "copy").onCopy).toHaveBeenCalledWith(
+        "a1",
+      );
     });
   });
 });
