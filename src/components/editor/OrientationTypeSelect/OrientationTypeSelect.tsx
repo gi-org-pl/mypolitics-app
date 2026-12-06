@@ -1,14 +1,13 @@
 import { ActionList, Select } from "@gi-org-pl/athena";
 import { useLingui } from "@lingui/react/macro";
-
+import { KindLabel } from "@/components/editor/KindLabel/KindLabel";
+import {
+  EDITOR_SELECT_CLASS_NAME,
+  EDITOR_SELECT_LIST_CLASS_NAME,
+  EDITOR_SELECT_WRAPPER_CLASS_NAME,
+} from "@/constants/editor";
 import { ORIENTATION_KINDS } from "@/constants/quiz-draft";
 import { toOrientationKind } from "@/utils/quiz-draft/toOrientationKind";
-import { KindLabel } from "./KindLabel/KindLabel";
-import {
-  TYPE_SELECT_CLASS_NAME,
-  TYPE_SELECT_LIST_CLASS_NAME,
-  TYPE_SELECT_WRAPPER_CLASS_NAME,
-} from "./OrientationTypeSelect.constants";
 import type { OrientationTypeSelectProps } from "./OrientationTypeSelect.types";
 
 // The kind of an orientation in its form: Athena's select with every kind of
@@ -23,7 +22,7 @@ export const OrientationTypeSelect = ({
   const current = toOrientationKind(value, kinds);
 
   return (
-    <div className={TYPE_SELECT_WRAPPER_CLASS_NAME}>
+    <div className={EDITOR_SELECT_WRAPPER_CLASS_NAME}>
       <Select
         aria-label={t`Typ orientacji`}
         value={
@@ -33,10 +32,10 @@ export const OrientationTypeSelect = ({
             kinds={kinds}
           />
         }
-        className={TYPE_SELECT_CLASS_NAME}
+        className={EDITOR_SELECT_CLASS_NAME}
       >
         <ActionList
-          className={TYPE_SELECT_LIST_CLASS_NAME}
+          className={EDITOR_SELECT_LIST_CLASS_NAME}
           items={Object.entries(kinds).map(([kind, definition]) => ({
             label: (
               <KindLabel
