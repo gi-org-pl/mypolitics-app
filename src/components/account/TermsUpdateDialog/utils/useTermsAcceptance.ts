@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ACCOUNT_TERMS_VERSION } from "@/constants/auth";
+import { settleRequest } from "@/utils/account/settleRequest";
 import { useAuthSession } from "@/utils/auth/useAuthSession";
 
 export type TermsAcceptanceError = "terms-outdated" | "failed";
@@ -18,12 +19,14 @@ export const useTermsAcceptance = () => {
     setIsBusy(true);
     setError(undefined);
 
-    const outcome = await client.acceptTerms(ACCOUNT_TERMS_VERSION);
+    const outcome = await settleRequest(() =>
+      client.acceptTerms(ACCOUNT_TERMS_VERSION),
+    );
 
     if (outcome.kind === "done") {
       await refresh();
     } else {
-      setError(outcome.kind);
+      setError(outcome.kind === "terms-outdated" ? "terms-outdated" : "failed");
     }
     setIsBusy(false);
   };

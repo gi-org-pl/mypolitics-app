@@ -80,4 +80,19 @@ describe("useTermsAcceptance", () => {
       expect(result.current.error).toBe("failed");
     });
   });
+
+  describe("given the client's code cannot be downloaded", () => {
+    it("keeps the dialog with an error", async () => {
+      const { result } = renderAcceptance({
+        client: createFakeAuthClient({
+          acceptTerms: vi.fn().mockRejectedValue(new Error("offline")),
+        }),
+      });
+
+      await act(() => result.current.accept());
+
+      expect(result.current.error).toBe("failed");
+      expect(result.current.isBusy).toBe(false);
+    });
+  });
 });
