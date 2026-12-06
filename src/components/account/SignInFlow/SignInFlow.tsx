@@ -1,13 +1,14 @@
 import { AccountSetupForm } from "@/components/account/AccountSetupForm/AccountSetupForm";
+import { MfaCodeForm } from "@/components/account/MfaCodeForm/MfaCodeForm";
 import { SignInPanel } from "@/components/account/SignInPanel/SignInPanel";
 import { PATHS } from "@/constants/paths";
-
 import type { SignInFlowProps } from "./SignInFlow.types";
+import { usePasswordSignIn } from "./utils/usePasswordSignIn";
 import { useSignInFlow } from "./utils/useSignInFlow";
 
-// The sign-in card, the step of a first sign-in, and what their buttons do.
-// The sign-in page and the auth dialog both show it, so a change to the
-// flow is a change to both.
+// The sign-in card, the step of a first Google sign-in, the code step of a
+// password sign-in, and what their buttons do. The sign-in page and the auth
+// dialog both show it, so a change to the flow is a change to both.
 export const SignInFlow = ({
   heading,
   description,
@@ -22,6 +23,7 @@ export const SignInFlow = ({
   onBusyChange,
 }: SignInFlowProps) => {
   const flow = useSignInFlow({ returnTo, isSetupAsked, onBusyChange });
+  const password = usePasswordSignIn();
   const { state } = flow;
   const cardProps = {
     headingLevel,
@@ -45,7 +47,25 @@ export const SignInFlow = ({
     );
   }
 
+  if (password.state.step === "mfa") {
+    return (
+      <MfaCodeForm
+        {...cardProps}
+        method={password.state.method}
+        isSubmitting={password.state.isSubmitting}
+        error={password.state.error}
+        onSubmit={password.submitCode}
+        onMethodChange={password.switchMethod}
+        onBack={password.backToForm}
+      />
+    );
+  }
+
   const { waitingFor } = state;
+  const form = password.state;
+  // The error of the page (a Google sign-in that came back) stands until the
+  // next press; after a password sign-in the card says how that one ended.
+  const shownError = form.hasTried ? form.error : error;
 
   return (
     <SignInPanel
@@ -54,12 +74,20 @@ export const SignInFlow = ({
       view={{
         kind: "choose",
         waitingFor,
-        error: waitingFor ? undefined : error,
+        isSigningIn: form.isSubmitting,
+        error: waitingFor ? undefined : shownError,
+        isResending: form.isResending,
+        sentTo: waitingFor ? undefined : form.sentTo,
       }}
       termsHref={PATHS.terms}
       privacyHref={PATHS.privacy}
+      signUpHref={PATHS.signUp(returnTo === PATHS.home ? undefined : returnTo)}
+      passwordResetHref={PATHS.passwordReset}
       {...cardProps}
       onProviderSelect={flow.chooseProvider}
+      onPasswordSubmit={password.signIn}
+      onResend={password.resendLink}
+      onLeave={onClose}
     />
   );
 };

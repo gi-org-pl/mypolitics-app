@@ -1,7 +1,9 @@
-import { fireEvent, screen } from "@testing-library/react";
+import { fireEvent, screen, waitFor } from "@testing-library/react";
+import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { SignInError } from "@/types/auth";
+import type { AccountClient, SignInError } from "@/types/auth";
 import { goToUrl } from "@/utils/url/goToUrl";
+import { createAuthAccount } from "@/utils/vitest/auth/createAuthAccount";
 import { createFakeAuthClient } from "@/utils/vitest/auth/createFakeAuthClient";
 import { createSessionValue } from "@/utils/vitest/auth/createSessionValue";
 import { renderWithSession } from "@/utils/vitest/auth/renderWithSession";
@@ -13,21 +15,38 @@ vi.mock("@/utils/url/goToUrl", () => ({ goToUrl: vi.fn() }));
 
 const GOOGLE_URL = "https://api.mypolitics.test/api/v1/session/google";
 
-const renderFlow = (error?: SignInError, isSetupAsked = false) =>
+const renderFlow = (
+  error?: SignInError,
+  isSetupAsked = false,
+  client: Partial<AccountClient> = {},
+) =>
   renderWithSession(
-    <SignInFlow
-      heading="Zaloguj się"
-      description="Jedna linia"
-      returnTo="/"
-      error={error}
-      isSetupAsked={isSetupAsked}
-    />,
+    <MemoryRouter>
+      <SignInFlow
+        heading="Zaloguj się"
+        description="Jedna linia"
+        returnTo="/"
+        error={error}
+        isSetupAsked={isSetupAsked}
+      />
+    </MemoryRouter>,
     createSessionValue({
       client: createFakeAuthClient({
         getGoogleSignInUrl: vi.fn().mockReturnValue(GOOGLE_URL),
+        ...client,
       }),
     }),
   );
+
+const signInWithPassword = () => {
+  fireEvent.change(screen.getByLabelText("E-mail"), {
+    target: { value: "ala.nowak@example.com" },
+  });
+  fireEvent.change(screen.getByLabelText("Hasło"), {
+    target: { value: "sekret" },
+  });
+  fireEvent.click(screen.getByRole("button", { name: "Zaloguj się" }));
+};
 
 describe("SignInFlow", () => {
   beforeEach(() => {
@@ -114,6 +133,82 @@ describe("SignInFlow", () => {
       fireEvent.click(screen.getByRole("button", { name: "Gotowe" }));
 
       expect(goToUrl).toHaveBeenCalledWith(GOOGLE_URL);
+    });
+  });
+
+  describe("given a password that works", () => {
+    it("hands the account to the session", async () => {
+      const account = createAuthAccount({ signedInWith: "password" });
+      const { value } = renderFlow(undefined, false, {
+        signInWithPassword: vi
+          .fn()
+          .mockResolvedValue({ kind: "signed-in", account }),
+      });
+
+      signInWithPassword();
+
+      await waitFor(() =>
+        expect(value.setSignedIn).toHaveBeenCalledWith(account),
+      );
+    });
+  });
+
+  describe("given a password that does not match, after a Google error", () => {
+    it("shows the password's error instead of Google's", async () => {
+      renderFlow({ kind: "cancelled", provider: "google" }, false, {
+        signInWithPassword: vi
+          .fn()
+          .mockResolvedValue({ kind: "invalid-credentials" }),
+      });
+
+      signInWithPassword();
+
+      expect(await screen.findByRole("alert")).toHaveTextContent(
+        "Nieprawidłowy e-mail lub hasło",
+      );
+    });
+  });
+
+  describe("given an account with two-step sign-in", () => {
+    it("asks for the code, and going back gives the card back", async () => {
+      renderFlow(undefined, false, {
+        signInWithPassword: vi
+          .fn()
+          .mockResolvedValue({ kind: "mfa-required", challenge: "ch-1" }),
+      });
+
+      signInWithPassword();
+
+      expect(
+        await screen.findByRole("heading", { name: "Kod z aplikacji" }),
+      ).toBeInTheDocument();
+
+      fireEvent.click(
+        screen.getByRole("button", { name: "Wróć do logowania" }),
+      );
+
+      expect(
+        screen.getByRole("button", { name: "Kontynuuj z Google" }),
+      ).toBeInTheDocument();
+    });
+  });
+
+  describe("given the card", () => {
+    it("links the registration with the page to come back to", () => {
+      renderWithSession(
+        <MemoryRouter>
+          <SignInFlow
+            heading="Zaloguj się"
+            description="Jedna linia"
+            returnTo="/editor"
+          />
+        </MemoryRouter>,
+      );
+
+      expect(screen.getByRole("link", { name: "Załóż konto" })).toHaveAttribute(
+        "href",
+        "/sign-up?next=%2Feditor",
+      );
     });
   });
 });
