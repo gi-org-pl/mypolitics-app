@@ -650,6 +650,9 @@ msgstr "No questions to show."
 msgid "Oś bez nazwy"
 msgstr "Untitled axis"
 
+msgid "Brak kont"
+msgstr "No accounts"
+
 msgid "Ustawienia preferencji"
 msgstr "Preferences"
 
@@ -686,6 +689,9 @@ msgstr "Handing out 100 million"
 
 msgid "Dodaj moduły, np. ranking orientacji albo kompas."
 msgstr "Add modules, e.g. a ranking of orientations or a compass."
+
+msgid "Recenzent"
+msgstr "Reviewer"
 
 msgid "Dół"
 msgstr "Bottom"
@@ -1129,6 +1135,9 @@ msgstr "Bottom left quadrant"
 #~ msgid "Partia"
 #~ msgstr "Party"
 
+msgid "Założone"
+msgstr "Created"
+
 msgid "Quiz bez tytułu"
 msgstr "Untitled quiz"
 
@@ -1418,6 +1427,9 @@ msgstr "Sign in with Google"
 msgid "Oś"
 msgstr "Axis"
 
+msgid "Administrator"
+msgstr "Admin"
+
 msgid "Strona wyniku nie ma jeszcze modułów"
 msgstr "The result page has no modules yet"
 
@@ -1504,6 +1516,9 @@ msgstr "Only one of these options is really close to you. Point to it!"
 
 msgid "Kategoria osi: {name}"
 msgstr "Axis category: {name}"
+
+msgid "Role"
+msgstr "Roles"
 
 msgid "Jest użyta {where}. Zniknie ze wszystkich tych miejsc."
 msgstr "It is used {where}. It will disappear from all of these places."
@@ -1842,6 +1857,9 @@ msgstr "compared with {name}: {0}%"
 msgid "{title}:"
 msgstr "{title}:"
 
+msgid "Szukaj konta po e-mailu lub imieniu"
+msgstr "Search accounts by e-mail or name"
+
 msgid "Wolę nie podawać"
 msgstr "I prefer not to say"
 
@@ -1928,6 +1946,9 @@ msgstr "Title of the new quiz"
 msgid "Powód"
 msgstr "Reason"
 
+msgid "Wczytujemy konta"
+msgstr "Loading accounts"
+
 msgid "Jest użyta w modułach {modules}. Zniknie z nich. Orientacje z końców osi zostaną."
 msgstr "It is used in the modules {modules}. It will disappear from them. The orientations at its ends stay."
 
@@ -1991,6 +2012,9 @@ msgstr "{firstName} and {secondName}: no score"
 msgctxt "checkpoint-stats-for"
 msgid "Należysz do {percent}% osób, które popierają tezę „{thesis}”."
 msgstr "You are among the {percent}% of people who support the thesis “{thesis}”."
+
+msgid "Aktywne"
+msgstr "Active"
 
 msgid "Nawigacja główna"
 msgstr "Main navigation"
@@ -2144,6 +2168,9 @@ msgstr "Straightening the axes"
 msgid "9 min"
 msgstr "9 min"
 
+msgid "Każda rola"
+msgstr "Any role"
+
 msgid "Skopiuj wybrane części swojego quizu albo przykładowego quizu."
 msgstr "Copy chosen parts of your quiz or of the sample quiz."
 
@@ -2272,6 +2299,9 @@ msgstr "The same scale step as an answer above"
 
 msgid "Kod trzeba wpisać w ciągu 5 minut. Zaloguj się jeszcze raz."
 msgstr "The code has to be typed within 5 minutes. Sign in again."
+
+msgid "Strony listy kont"
+msgstr "Pages of the account list"
 
 msgid "Co skopiować?"
 msgstr "What to copy?"
@@ -3107,6 +3137,9 @@ msgstr "We could not confirm that you are not a bot"
 msgid "Checkpoint"
 msgstr "Checkpoint"
 
+msgid "Żadne konto nie pasuje"
+msgstr "No account matches"
+
 msgid "Żeby dalej tworzyć quizy, zaakceptuj wersję z {date}."
 msgstr "To go on making quizzes, accept the version of {date}."
 
@@ -3152,6 +3185,9 @@ msgstr "Export this version"
 
 msgid "„{start}” i „{end}”: wynik ukryty"
 msgstr "“{start}” and “{end}”: the reading is hidden"
+
+msgid "Status"
+msgstr "Status"
 
 msgid "Orientacje na końcach osi. Na jednym końcu może być kilka orientacji."
 msgstr "The orientations at the ends of an axis. One end can have several orientations."
@@ -3208,6 +3244,9 @@ msgstr "Guess who"
 
 msgid "Dodaj odpowiedzi"
 msgstr "Add answers"
+
+msgid "Rola"
+msgstr "Role"
 
 msgctxt "checkpoint-position-puzzle-miss"
 msgid "Pudło!"
@@ -3563,6 +3602,9 @@ msgstr "Where they agree"
 msgid "Tu najbardziej się różnią"
 msgstr "Where they differ most"
 
+msgid "Autor"
+msgstr "Author"
+
 msgid "{count, plural, one {# taka sama odpowiedź} few {# takie same odpowiedzi} many {# takich samych odpowiedzi} other {# takich samych odpowiedzi}}"
 msgstr "{count, plural, one {# same answer} other {# same answers}}"
 
@@ -3604,6 +3646,9 @@ msgstr "Move the score between the poles"
 
 msgid "Nie zgadzam się"
 msgstr "Disagree"
+
+msgid "Zawieszone"
+msgstr "Suspended"
 
 msgid "<0>Regulamin</0> i <1>Politykę prywatności</1>."
 msgstr "the <0>Terms</0> and the <1>Privacy policy</1>."
@@ -3782,3 +3827,6 @@ msgstr "Orientations are the possible results of a quiz, such as organisations, 
 
 msgid "Liczymy Twoje wyniki"
 msgstr "We are calculating your results"
+
+msgid "Każdy status"
+msgstr "Any status"

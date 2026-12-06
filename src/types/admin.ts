@@ -147,3 +147,12 @@ export interface AdminOutletContext {
   // arrival - the sign-in, the refusal or the Google sign-in.
   onRefusal: (refusal: AdminRefusal) => void;
 }
+
+// The filters of the account list, kept in the address. A status or role
+// left out lets every one through.
+export interface AdminAccountFilters {
+  search: string;
+  status?: AccountStatus;
+  role?: AccountRole;
+  page: number; // from 1
+}

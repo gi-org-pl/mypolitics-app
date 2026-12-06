@@ -2,6 +2,8 @@ import type { MessageDescriptor } from "@lingui/core";
 import { msg } from "@lingui/core/macro";
 
 import type {
+  AccountRole,
+  AccountStatus,
   AdminQuizFilter,
   AdminQuizMove,
   AdminTab,
@@ -71,4 +73,27 @@ export const ADMIN_QUIZ_MOVES: Record<SurveyReviewStatus, AdminQuizMove[]> = {
   IN_REVIEW: ["send-back", "approve"],
   DRAFT: ["approve"],
   APPROVED: ["unpublish"],
+};
+
+// How many accounts one page of the account list shows.
+export const ADMIN_ACCOUNTS_PAGE_SIZE = 20;
+
+// The longest search the account list of the API takes.
+export const ADMIN_ACCOUNT_SEARCH_MAX_LENGTH = 254;
+
+// How long typing has to pause before the account list is asked again, in ms.
+export const ADMIN_ACCOUNT_SEARCH_DELAY_MS = 300;
+
+// The words of the status of an account, in the order of the filter.
+export const ACCOUNT_STATUS_LABELS: Record<AccountStatus, MessageDescriptor> = {
+  ACTIVE: msg`Aktywne`,
+  SUSPENDED: msg`Zawieszone`,
+};
+
+// The words of the roles of an account, the widest first: the order in
+// which an account's roles are listed and the role filter offers them.
+export const ACCOUNT_ROLE_LABELS: Record<AccountRole, MessageDescriptor> = {
+  ADMIN: msg`Administrator`,
+  REVIEWER: msg`Recenzent`,
+  CREATOR: msg`Autor`,
 };
