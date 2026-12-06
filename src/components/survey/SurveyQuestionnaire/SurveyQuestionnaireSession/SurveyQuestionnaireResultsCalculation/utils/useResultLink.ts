@@ -1,10 +1,11 @@
 import { useLingui } from "@lingui/react";
-import { useEffect, useState } from "react";
+import { use, useEffect, useState } from "react";
 
 import { SURVEY_SESSION_CONFIG } from "@/constants/survey";
 import { requestResultLink } from "@/services/api/client/requestResultLink";
 import { ResultLinkOutcome, type SurveySessionApi } from "@/types/survey";
 import { isOneOf } from "@/utils/array/isOneOf";
+import { LocalSessionContext } from "@/utils/survey/session/localSessionContext";
 
 import { STORED_HAND_IN_STATES } from "../SurveyQuestionnaireResultsCalculation.constants";
 import {
@@ -25,11 +26,13 @@ import { getResultLinkInput } from "./getResultLinkInput";
 // endpoint - and its outcome is then simply not heard. The call keeps the
 // request alive through a reload of the page too; the page that comes back
 // holds no address, asks for nothing and cannot tell how the request ended.
+// A local run (`LocalSessionContext`) never asks: its result is not stored.
 export const useResultLink = (
   { session, setEmail }: Pick<SurveySessionApi, "session" | "setEmail">,
   handIn: HandInState,
 ): ResultLinkState => {
   const { i18n } = useLingui();
+  const isLocal = use(LocalSessionContext) !== undefined;
   const [link, setLink] = useState<ResultLinkState>(ResultLinkState.None);
   const isStored = isOneOf(STORED_HAND_IN_STATES, handIn);
 
@@ -37,6 +40,7 @@ export const useResultLink = (
     const input = getResultLinkInput(session, i18n.locale);
 
     if (
+      isLocal ||
       link !== ResultLinkState.None ||
       !isStored ||
       input === undefined ||
@@ -54,7 +58,7 @@ export const useResultLink = (
           : ResultLinkState.NotSent,
       ),
     );
-  }, [link, isStored, session, i18n, setEmail]);
+  }, [isLocal, link, isStored, session, i18n, setEmail]);
 
   return link;
 };
