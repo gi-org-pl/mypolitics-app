@@ -14,7 +14,7 @@ const meta = {
       </MemoryRouter>
     ),
   ],
-  args: { slug: "mypolitics" },
+  args: { start: { type: "survey", slug: "mypolitics" } },
 } satisfies Meta<typeof QuizStartLink>;
 
 export default meta;
@@ -26,3 +26,12 @@ export const Primary: Story = {};
 export const Light: Story = { args: { appearance: "light" } };
 
 export const Bar: Story = { args: { appearance: "bar", isWatched: false } };
+
+export const Legacy: Story = {
+  args: {
+    start: {
+      type: "legacy",
+      url: "https://mypolitics.pl/quizzes/wyborczy2023",
+    },
+  },
+};

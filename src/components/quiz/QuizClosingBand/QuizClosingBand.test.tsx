@@ -14,7 +14,11 @@ describe("<QuizClosingBand />", () => {
   it("shows its line and a white action to the questionnaire over the background", () => {
     const { container } = renderWithI18n(
       <MemoryRouter>
-        <QuizClosingBand slug="mypolitics" colors={COLORS} />
+        <QuizClosingBand
+          slug="mypolitics"
+          colors={COLORS}
+          start={{ type: "survey", slug: "mypolitics" }}
+        />
       </MemoryRouter>,
     );
 

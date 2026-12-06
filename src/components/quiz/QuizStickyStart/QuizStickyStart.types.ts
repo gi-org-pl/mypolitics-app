@@ -1,3 +1,5 @@
+import type { QuizStart } from "@/types/quiz-landing";
+
 export interface QuizStickyStartProps {
-  slug: string;
+  start: QuizStart; // where its action leads
 }

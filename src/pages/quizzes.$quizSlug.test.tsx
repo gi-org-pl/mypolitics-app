@@ -85,7 +85,7 @@ describe("<QuizLandingPage />", () => {
   });
 
   describe("given a quiz that has no result modules", () => {
-    it("shows the not-found page", async () => {
+    it("still shows its landing page, and starts it in the legacy app", async () => {
       getLatestSurveyMock.mockResolvedValue({
         status: SurveyLoadStatus.Ready,
         survey: createSurvey({ name: QUIZ_NAME, resultModules: [] }),
@@ -93,8 +93,39 @@ describe("<QuizLandingPage />", () => {
 
       renderPage("/quizzes/mypolitics");
 
-      expect(await findNotFound()).toBeInTheDocument();
-      expect(screen.queryByText(QUIZ_NAME)).not.toBeInTheDocument();
+      expect(
+        await screen.findByRole("heading", { level: 1, name: QUIZ_NAME }),
+      ).toBeInTheDocument();
+      for (const link of screen.getAllByRole("link", {
+        name: "Rozwiąż quiz",
+      })) {
+        expect(link).toHaveAttribute(
+          "href",
+          "https://mypolitics.pl/quizzes/mypolitics",
+        );
+      }
+    });
+  });
+
+  describe("given a quiz of the home page the API does not have yet", () => {
+    it("shows its landing page from what the app holds, and starts it in the legacy app", async () => {
+      renderPage("/quizzes/orientacja-seksualna");
+
+      expect(
+        await screen.findByRole("heading", {
+          level: 1,
+          name: "Orientacja seksualna",
+        }),
+      ).toBeInTheDocument();
+      for (const link of screen.getAllByRole("link", {
+        name: "Rozwiąż quiz",
+      })) {
+        expect(link).toHaveAttribute(
+          "href",
+          "https://mypolitics.pl/quizzes/EYAL5MGNw8",
+        );
+      }
+      expect(getLatestSurveyMock).not.toHaveBeenCalled();
     });
   });
 
