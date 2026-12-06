@@ -83,6 +83,48 @@ describe("useDraftAutosave()", () => {
     });
   });
 
+  describe("when saving is asked for twice at once", () => {
+    it("waits for the save on its way, and both report success", async () => {
+      const { store, hook } = await setup();
+      let results: boolean[] = [];
+
+      act(() => hook.result.current.apply(retitle("Miasto dla ludzi")));
+      await act(async () => {
+        results = await Promise.all([
+          hook.result.current.saveNow(),
+          hook.result.current.saveNow(),
+        ]);
+      });
+
+      expect(results).toEqual([true, true]);
+      expect(await storedTitle(store)).toBe("Miasto dla ludzi");
+    });
+  });
+
+  describe("when the editor is left with an edit still waiting", () => {
+    it("saves it at once", async () => {
+      const { store, hook } = await setup();
+
+      act(() => hook.result.current.apply(retitle("Miasto dla ludzi")));
+      hook.unmount();
+      await act(() => vi.advanceTimersByTimeAsync(0));
+
+      expect(await storedTitle(store)).toBe("Miasto dla ludzi");
+    });
+  });
+
+  describe("when the editor is left with everything saved", () => {
+    it("writes nothing", async () => {
+      const { store, hook } = await setup();
+      const save = vi.spyOn(store, "save");
+
+      hook.unmount();
+      await act(() => vi.advanceTimersByTimeAsync(1000));
+
+      expect(save).not.toHaveBeenCalled();
+    });
+  });
+
   describe("when an operation changes nothing", () => {
     it("stays saved", async () => {
       const { hook } = await setup();
