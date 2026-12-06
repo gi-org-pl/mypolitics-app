@@ -16,6 +16,14 @@ import { toValueDefinitions } from "@/utils/result-modules/values/toValueDefinit
 import { toValueKeys } from "@/utils/result-modules/values/toValueKeys";
 import type { MatchBand } from "@/utils/results/getMatchBand";
 
+// The colour of each band of a match: the result header's confidence, its
+// low-match notice and the ring around a result's image.
+export const MATCH_BAND_CLASS_NAMES: Record<MatchBand, string> = {
+  none: "text-gi-red",
+  partial: "text-gi-orange",
+  match: "text-gi-green",
+};
+
 export const PARTIAL_MATCH_FROM = 50;
 export const MATCH_FROM = 80;
 

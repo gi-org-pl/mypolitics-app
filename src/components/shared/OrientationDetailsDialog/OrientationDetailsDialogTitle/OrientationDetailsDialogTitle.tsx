@@ -13,6 +13,7 @@ export const OrientationDetailsDialogTitle = ({
       name={name}
       imageUrl={orientation.imageUrl}
       color={orientation.color}
+      avatar={orientation.avatar}
     />
   </span>
 );
