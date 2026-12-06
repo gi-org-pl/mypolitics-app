@@ -25,7 +25,7 @@ export const AxisTitleField = ({ title, onRename }: AxisTitleFieldProps) => {
     >
       <span
         data-value={field.value || placeholder}
-        className="grid max-w-full min-w-12 flex-1 text-base leading-4.75 font-bold wrap-break-word after:invisible after:py-2 after:whitespace-pre-wrap after:content-[attr(data-value)] after:[grid-area:1/1] md:flex-initial"
+        className="grid max-w-full min-w-12 text-base leading-4.75 font-bold wrap-break-word after:invisible after:py-2 after:whitespace-pre-wrap after:content-[attr(data-value)] after:[grid-area:1/1]"
       >
         <textarea
           rows={1}

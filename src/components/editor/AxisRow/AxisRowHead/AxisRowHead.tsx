@@ -48,7 +48,7 @@ export const AxisRowHead = ({
         aria-label={t`Usuń oś: ${name}`}
         title={t`Usuń oś`}
         onClick={onDelete}
-        className={`flex size-10 shrink-0 items-center justify-center rounded-full border border-gi-dark-ash bg-white text-gi-primary hover:bg-gi-ash ${TINT_CLASS_NAME} ${FOCUS_CLASS_NAME}`}
+        className={`ms-auto flex size-10 shrink-0 items-center justify-center rounded-full border border-gi-dark-ash bg-white text-gi-primary hover:bg-gi-ash ${TINT_CLASS_NAME} ${FOCUS_CLASS_NAME}`}
       >
         <span
           aria-hidden
