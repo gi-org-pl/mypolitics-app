@@ -131,9 +131,9 @@ test.describe("Feature: The landing page of a quiz", () => {
         }),
       ).toBeVisible();
       await expect(examples.getByRole("button")).toHaveText([
-        "Pragmatyczny centrysta",
+        "Liberalny demokrata",
         "Zielony postępowiec",
-        "Narodowy konserwatysta",
+        "Pragmatyczny centrysta",
       ]);
       await expect(examples.getByRole("button").first()).toHaveAttribute(
         "aria-pressed",
@@ -143,7 +143,7 @@ test.describe("Feature: The landing page of a quiz", () => {
         page
           .getByRole("heading", {
             level: 3,
-            name: "Pragmatyczny centrysta",
+            name: "Liberalny demokrata",
           })
           .first(),
       ).toBeVisible();
@@ -154,7 +154,7 @@ test.describe("Feature: The landing page of a quiz", () => {
 
     await test.step("When they choose the third example", async () => {
       await examples
-        .getByRole("button", { name: "Narodowy konserwatysta" })
+        .getByRole("button", { name: "Pragmatyczny centrysta" })
         .click();
     });
 
@@ -163,7 +163,7 @@ test.describe("Feature: The landing page of a quiz", () => {
         page
           .getByRole("heading", {
             level: 3,
-            name: "Narodowy konserwatysta",
+            name: "Pragmatyczny centrysta",
           })
           .first(),
       ).toBeVisible();
