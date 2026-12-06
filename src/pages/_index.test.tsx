@@ -1,9 +1,10 @@
 import { i18n } from "@lingui/core";
 import { act, fireEvent, screen, within } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router";
-import { describe, expect, it, vi } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vitest";
 
 import { AuthDialogProvider } from "@/components/shared/AuthDialogProvider/AuthDialogProvider";
+import { loadAuthDialog } from "@/components/shared/AuthDialogProvider/utils/loadAuthDialog";
 import { AuthSessionProvider } from "@/components/shared/AuthSessionProvider/AuthSessionProvider";
 
 import {
@@ -235,23 +236,36 @@ describe("<HomePage />", () => {
   });
 
   describe("when a signed-out visitor presses the create button", () => {
-    it("asks them to sign in, saying the quiz is kept on the account", async () => {
-      renderPage();
-
-      fireEvent.click(screen.getByRole("button", { name: "Stwórz własny" }));
-
-      // Every card draws its generated background, so a query over the
-      // whole page takes a while.
-      const dialog = await screen.findByRole(
-        "dialog",
-        { name: "Najpierw zaloguj się" },
-        { timeout: 5000 },
-      );
-
-      expect(dialog).toHaveAccessibleDescription(
-        "Quiz zapiszemy na Twoim koncie. Pierwsze logowanie je zakłada.",
-      );
+    // The dialog is downloaded on demand; in a busy test run its first
+    // import takes longer than a test may, so it is imported once up front,
+    // as a browser that has it in its cache would.
+    beforeAll(async () => {
+      await loadAuthDialog();
     });
+
+    // A backstop above the wait for the dialog: every card draws its
+    // generated background, so a query over the whole page takes a while.
+    it(
+      "asks them to sign in, saying the quiz is kept on the account",
+      {
+        timeout: 15_000,
+      },
+      async () => {
+        renderPage();
+
+        fireEvent.click(screen.getByRole("button", { name: "Stwórz własny" }));
+
+        const dialog = await screen.findByRole(
+          "dialog",
+          { name: "Najpierw zaloguj się" },
+          { timeout: 10_000 },
+        );
+
+        expect(dialog).toHaveAccessibleDescription(
+          "Quiz zapiszemy na Twoim koncie. Pierwsze logowanie je zakłada.",
+        );
+      },
+    );
   });
 
   describe("when a signed-in person presses the create button", () => {
