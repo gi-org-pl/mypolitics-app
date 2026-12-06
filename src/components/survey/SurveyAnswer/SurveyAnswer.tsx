@@ -18,6 +18,7 @@ export function SurveyAnswer({
   isSelected = false,
   shortcut,
   isShortcutShown = false,
+  radio,
 }: SurveyAnswerProps) {
   const {
     buttonRef,
@@ -56,7 +57,12 @@ export function SurveyAnswer({
       type="button"
       disabled={isDisabled}
       aria-keyshortcuts={shortcut === undefined ? undefined : String(shortcut)}
-      aria-pressed={type === "custom-selectable" ? isSelected : undefined}
+      aria-pressed={
+        type === "custom-selectable" && !radio ? isSelected : undefined
+      }
+      role={radio ? "radio" : undefined}
+      aria-checked={radio?.isChecked}
+      tabIndex={radio && !radio.isFocusable ? -1 : undefined}
       onClick={handleClick}
       style={style}
       className={twMerge(

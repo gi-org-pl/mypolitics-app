@@ -1,6 +1,7 @@
 import { fireEvent, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
+import { GlossaryContext } from "@/utils/glossary/glossaryContext";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { OrientationForm } from "./OrientationForm";
@@ -18,14 +19,16 @@ const renderForm = (
   const onClose = vi.fn();
 
   renderWithI18n(
-    <OrientationForm
-      isOpen
-      initialValues={EDITED_ORIENTATION_VALUES}
-      onSubmit={onSubmit}
-      onDelete={onDelete}
-      onClose={onClose}
-      {...props}
-    />,
+    <GlossaryContext value={vi.fn()}>
+      <OrientationForm
+        isOpen
+        initialValues={EDITED_ORIENTATION_VALUES}
+        onSubmit={onSubmit}
+        onDelete={onDelete}
+        onClose={onClose}
+        {...props}
+      />
+    </GlossaryContext>,
   );
 
   return { onSubmit, onDelete, onClose };
@@ -224,6 +227,26 @@ describe("<OrientationForm />", () => {
       fireEvent.keyDown(screen.getByRole("slider"), { key: "End" });
 
       expect(onDelete).toHaveBeenCalledTimes(1);
+    });
+  });
+  describe("when the avatar changes", () => {
+    it("sends the new avatar with the other values, the symbols of the others marked", () => {
+      const { onSubmit } = renderForm({ usedSymbols: ["rose"] });
+
+      fireEvent.click(screen.getByRole("radio", { name: "Emblemat" }));
+      fireEvent.click(
+        screen.getByRole("button", { name: "róża (ma go inna orientacja)" }),
+      );
+      fireEvent.click(screen.getByRole("button", { name: "Zapisz" }));
+
+      expect(onSubmit).toHaveBeenCalledWith({
+        ...EDITED_ORIENTATION_VALUES,
+        avatar: {
+          ...EDITED_ORIENTATION_VALUES.avatar,
+          style: "05",
+          symbol: "rose",
+        },
+      });
     });
   });
 });

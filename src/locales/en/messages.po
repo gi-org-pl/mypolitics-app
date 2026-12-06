@@ -60,6 +60,9 @@ msgstr "anchor"
 msgid "Nie ma takiego szkicu"
 msgstr "There is no such draft"
 
+msgid "pytanie 1 z {questionCount}"
+msgstr "question 1 of {questionCount}"
+
 msgid "To jest błąd 404 <0>na miarę naszych możliwości</0>!"
 msgstr "This is a 404 error <0>made to the best of our abilities</0>!"
 
@@ -201,11 +204,11 @@ msgstr "Ranking"
 msgid "Ciemny blond"
 msgstr "Dark blonde"
 
-msgid "Nikt nas nie finansuje"
-msgstr "Nobody funds us"
+#~ msgid "Nikt nas nie finansuje"
+#~ msgstr "Nobody funds us"
 
-msgid "+4 000 000 osób"
-msgstr "+4,000,000 people"
+#~ msgid "+4 000 000 osób"
+#~ msgstr "+4,000,000 people"
 
 msgid "porównanie z {name}: {value}%"
 msgstr "compared with {name}: {value}%"
@@ -329,8 +332,8 @@ msgstr "Check the inbox of {sentTo}, the spam folder too. The link works for 24 
 msgid "Przesuń, aby zawiesić"
 msgstr "Slide to suspend"
 
-msgid "Milionom Polek i Polaków pomogliśmy poszerzyć świadomość polityczną poprzez quizy światopoglądowe."
-msgstr "We have helped millions of Poles broaden their political awareness through worldview quizzes."
+#~ msgid "Milionom Polek i Polaków pomogliśmy poszerzyć świadomość polityczną poprzez quizy światopoglądowe."
+#~ msgstr "We have helped millions of Poles broaden their political awareness through worldview quizzes."
 
 msgid "Duplikuj pytanie"
 msgstr "Duplicate the question"
@@ -511,6 +514,9 @@ msgstr "Beige"
 msgid "Tego szkicu nie da się otworzyć"
 msgstr "This draft cannot be opened"
 
+msgid "Zapisaliśmy odpowiedź - kontynuuj quiz"
+msgstr "We saved your answer - continue the quiz"
+
 msgid "wyraźnie"
 msgstr "clearly"
 
@@ -645,8 +651,8 @@ msgstr "Political views test"
 msgid "Twarz"
 msgstr "Face"
 
-msgid "Jesteśmy w pełni transparentni, nie ukrywamy jak dopasowujemy użytkowników. <0>Sprawdź jak działa algorytm.</0>"
-msgstr "We are fully transparent and do not hide how we match users. <0>See how the algorithm works.</0>"
+#~ msgid "Jesteśmy w pełni transparentni, nie ukrywamy jak dopasowujemy użytkowników. <0>Sprawdź jak działa algorytm.</0>"
+#~ msgstr "We are fully transparent and do not hide how we match users. <0>See how the algorithm works.</0>"
 
 #~ msgid "Ideologia"
 #~ msgstr "Ideology"
@@ -777,6 +783,9 @@ msgstr "Delete module"
 msgid "{questionCount, plural, one {Ma # pytanie.} few {Ma # pytania.} many {Ma # pytań.} other {Ma # pytania.}}"
 msgstr "{questionCount, plural, one {It has # question.} other {It has # questions.}}"
 
+msgid "Współpracowaliśmy z"
+msgstr "We worked with"
+
 msgid "Pokaż kategorię: {name}"
 msgstr "Show category: {name}"
 
@@ -862,6 +871,9 @@ msgstr "No symbol matches “{searched}”."
 
 msgid "Ustawienia preferencji"
 msgstr "Preferences"
+
+msgid "Rząd powinien promować postawy patriotyczne wśród obywateli."
+msgstr "The government should promote patriotic attitudes among citizens."
 
 msgid "Tak zobaczy go uczestnik. Odpowiedzi nie są zapisywane."
 msgstr "This is what a participant sees. Answers are not saved."
@@ -1143,6 +1155,9 @@ msgstr "{minor}: hardly any effect."
 
 msgid "Mucha"
 msgstr "Bow tie"
+
+msgid "Zacznij quiz tutaj"
+msgstr "Start the quiz here"
 
 msgid "Tak może wyglądać Twój wynik"
 msgstr "This is what your result can look like"
@@ -1599,6 +1614,12 @@ msgctxt "checkpoint-nolan-path-partial"
 msgid "Masz już za sobą {count} ćwiartki kompasu, a quiz jeszcze trwa."
 msgstr "You already have {count} quadrants of the compass behind you, and the quiz is still on."
 
+msgid "Zapisaliśmy odpowiedź"
+msgstr "We saved your answer"
+
+msgid "Częściowo przeciw"
+msgstr "Somewhat against"
+
 msgid "Monitorowanie i analizowanie kliknięć na stronie i zachowania użytkownika"
 msgstr "Monitoring and analysing clicks on the site and user behaviour"
 
@@ -1840,6 +1861,9 @@ msgstr "Remove the link"
 msgid "Nie masz konta?"
 msgstr "No account yet?"
 
+msgid "Częściowo za"
+msgstr "Somewhat for"
+
 #. placeholder {0}: labelOf(active)
 #. placeholder {1}: labelOf(over)
 msgid "{0} nad: {1}, już tu jest."
@@ -2020,6 +2044,9 @@ msgstr "{name} - a myPolitics quiz"
 
 msgid "Zawieszone od {date}"
 msgstr "Suspended since {date}"
+
+msgid "Masz pytanie albo pomysł na współpracę?"
+msgstr "Have a question or an idea for working together?"
 
 msgid "Usunąć moduł „{name}”?"
 msgstr "Delete the module “{name}”?"
@@ -2432,6 +2459,9 @@ msgstr "+20K people"
 msgid "Od razu, bez rejestracji."
 msgstr "Right away, without signing up."
 
+msgid "Napisz do nas"
+msgstr "Write to us"
+
 msgid "Włosy"
 msgstr "Hair"
 
@@ -2458,8 +2488,8 @@ msgstr "compared with {name}: {0}%"
 #~ msgid "Tak podpiszemy Twoje quizy. Nazwę zmienisz później w ustawieniach konta."
 #~ msgstr "This is how we will sign your quizzes. You can change the name later in your account settings."
 
-msgid "{title}:"
-msgstr "{title}:"
+#~ msgid "{title}:"
+#~ msgstr "{title}:"
 
 msgid "Szukaj konta po e-mailu lub imieniu"
 msgstr "Search accounts by e-mail or name"
@@ -2891,6 +2921,9 @@ msgstr "Turn off two-step sign-in?"
 msgid "Odpowiedź bez treści"
 msgstr "Answer without text"
 
+msgid "Pisali i mówili o nas"
+msgstr "They wrote and spoke about us"
+
 #~ msgid "Sprawdź, gdzie jesteś"
 #~ msgstr "See where you stand"
 
@@ -3128,8 +3161,8 @@ msgctxt "checkpoint-nolan-path-full"
 msgid "Dookoła kompasu"
 msgstr "Around the compass"
 
-msgid "Platformę tworzą wolontariusze ze wsparciem ekspertów. Nie przyjęliśmy ani złotówki ze środków publicznych ani zagranicznych."
-msgstr "The platform is built by volunteers with the support of experts. We have not accepted a single zloty of public or foreign funds."
+#~ msgid "Platformę tworzą wolontariusze ze wsparciem ekspertów. Nie przyjęliśmy ani złotówki ze środków publicznych ani zagranicznych."
+#~ msgstr "The platform is built by volunteers with the support of experts. We have not accepted a single zloty of public or foreign funds."
 
 msgid "Mężczyzna"
 msgstr "Man"
@@ -3290,6 +3323,9 @@ msgstr "This axis names the group"
 msgid "Orientacja"
 msgstr "Orientation"
 
+msgid "Dalej - pytanie 2"
+msgstr "Next - question 2"
+
 msgid "Oś modułu"
 msgstr "Axis of the module"
 
@@ -3394,6 +3430,9 @@ msgstr "Teal"
 
 msgid "Ze znajomymi, kiedy chcesz."
 msgstr "With friends, whenever you want."
+
+msgid "Pokaż wszystkie ({total})"
+msgstr "Show all ({total})"
 
 msgid "Pełny opis"
 msgstr "Full description"
@@ -3715,6 +3754,9 @@ msgstr "On your own"
 msgid "<0>{displayName} </0><1><2>—</2> {displayLeadName}</1>"
 msgstr "<0>{displayName} </0><1><2>—</2> {displayLeadName}</1>"
 
+msgid "Zdecydowanie za"
+msgstr "Strongly for"
+
 msgid "Poznaj lepiej siebie i innych"
 msgstr "Get to know yourself and others better"
 
@@ -3743,8 +3785,8 @@ msgstr "Long"
 msgid "Lewa górna ćwiartka"
 msgstr "Top left quadrant"
 
-msgid "Algorytm jest jawny"
-msgstr "The algorithm is open"
+#~ msgid "Algorytm jest jawny"
+#~ msgstr "The algorithm is open"
 
 msgid "Oś z dwiema przeciwnymi stronami. Każda strona ma swój procent: punkty zdobyte w odpowiedziach podzielone przez najwięcej punktów, jakie ta strona mogła zdobyć. Wynik jest bliżej tej strony, która ma wyższy procent."
 msgstr "An axis with two opposite sides. Each side has its percentage: the points earned in the answers divided by the most points that side could earn. The result leans towards the side with the higher percentage."
@@ -3905,6 +3947,9 @@ msgstr "Complete the axis"
 msgid "Grupuje orientacje: organizacja, idea, tożsamość, wartość, styl, postać, miejsce, biegun albo inne. Widzisz tylko typy, które mają orientacje."
 msgstr "Groups orientations: organisation, idea, identity, value, style, figure, place, pole or other. You only see the types that have orientations."
 
+msgid "Zdecydowanie przeciw"
+msgstr "Strongly against"
+
 msgid "Uzupełnij moduł wyników"
 msgstr "Complete the result module"
 
@@ -3934,6 +3979,9 @@ msgstr "Your answers could not be saved. Check your connection and try again."
 
 msgid "Orientacje z typami"
 msgstr "Orientations with types"
+
+msgid "{questionsLeft, plural, one {Zostało # pytanie do Twojej tożsamości.} few {Zostały # pytania do Twojej tożsamości.} many {Zostało # pytań do Twojej tożsamości.} other {Zostało # pytania do Twojej tożsamości.}}"
+msgstr "{questionsLeft, plural, one {# question left to your identity.} other {# questions left to your identity.}}"
 
 msgid "Szukaj pojęcia"
 msgstr "Search terms"
@@ -4058,6 +4106,9 @@ msgstr "Already have an account?"
 msgid "Do poprawy"
 msgstr "To fix"
 
+msgid "Nazwa orientacji"
+msgstr "Orientation name"
+
 msgid "<0>Quiz dla wytrwałych.</0> Ponad 600 pytań, które prześwietlą Twoje poglądy w każdym szczególe."
 msgstr "<0>A quiz for the persistent.</0> Over 600 questions that examine your views in every detail."
 
@@ -4105,6 +4156,9 @@ msgstr "Round"
 
 msgid "Żeby dalej tworzyć quizy, zaakceptuj wersję z {date}."
 msgstr "To go on making quizzes, accept the version of {date}."
+
+msgid "Partnerzy i media"
+msgstr "Partners and media"
 
 msgid "Polo"
 msgstr "Polo"
@@ -4392,6 +4446,9 @@ msgstr "Create an account"
 
 #~ msgid "Kontynuuj z X"
 #~ msgstr "Continue with X"
+
+msgid "Mapa poglądów z Twoją kropką na środku"
+msgstr "Map of views with your dot in the middle"
 
 msgid "Własny kolor"
 msgstr "Own colour"

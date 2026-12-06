@@ -6,6 +6,7 @@ import { describe, expect, it, vi } from "vitest";
 import { createMemoryDraftStore } from "@/services/draft-store/client/createMemoryDraftStore";
 import type { DraftOperation } from "@/types/editor";
 import { EditorDraftContext } from "@/utils/editor/editorDraftContext";
+import { GlossaryContext } from "@/utils/glossary/glossaryContext";
 import {
   createTestDraft,
   ORIENTATION_A,
@@ -31,10 +32,12 @@ const setup = (orientationId?: string) => {
           store: createMemoryDraftStore(),
         }}
       >
-        <EditorOrientationForm
-          orientationId={orientationId}
-          onClose={onClose}
-        />
+        <GlossaryContext value={vi.fn()}>
+          <EditorOrientationForm
+            orientationId={orientationId}
+            onClose={onClose}
+          />
+        </GlossaryContext>
       </EditorDraftContext>
     </I18nProvider>,
   );
