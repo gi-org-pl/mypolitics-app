@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { settleRequest } from "@/utils/account/request/settleRequest";
+import { useTrackEvent } from "@/utils/analytics/useTrackEvent";
 import { useAuthSession } from "@/utils/auth/useAuthSession";
 import type { PasswordResetState } from "../PasswordResetFlow.types";
 
@@ -8,9 +9,11 @@ import type { PasswordResetState } from "../PasswordResetFlow.types";
 // or Google-only one - so the page says only that a message went out. With
 // the token, the new password (12-128) is set; it also confirms an address
 // not confirmed yet, and does not sign the person in. A link that no longer
-// works (one hour) asks for the address again.
+// works (one hour) asks for the address again. A new password that was set
+// is reported (with analytics allowed, without who).
 export const usePasswordReset = (token: string | undefined) => {
   const { client } = useAuthSession();
+  const track = useTrackEvent();
   const [state, setState] = useState<PasswordResetState>(
     token
       ? { step: "password", isSubmitting: false }
@@ -60,6 +63,7 @@ export const usePasswordReset = (token: string | undefined) => {
     );
 
     if (outcome.kind === "done") {
+      track("password_reset_completed");
       setState({ step: "done" });
     } else if (outcome.kind === "invalid-token") {
       setState({ step: "request", isExpired: true, isSubmitting: false });

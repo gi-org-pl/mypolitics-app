@@ -1,12 +1,16 @@
 import { expect, test } from "@playwright/test";
 
-import { mockAuthApi } from "../account/mockAuthApi";
+import {
+  MOCK_ACCOUNT,
+  MOCK_PASSWORD,
+  mockAuthApi,
+} from "../account/mockAuthApi";
 import { openPage } from "../layout/openPage";
 import { mockResultsApi } from "../results/mockResultsApi";
 import { RESULT_ID } from "../results/result.fixture";
 import { mockSurveyApi } from "../survey/mockSurveyApi";
 import { QUESTIONS } from "../survey/survey.fixture";
-import { mockAnalytics, readEvents } from "./mockAnalytics";
+import { mockAnalytics, readEventEntries, readEvents } from "./mockAnalytics";
 
 // A clean browser: no choice stored yet.
 test.use({ storageState: { cookies: [], origins: [] } });
@@ -150,8 +154,46 @@ test.describe("Feature: Analytics behind cookie consent", () => {
       await expect(page).toHaveURL(/\/$/);
     });
 
-    await test.step("Then the finished sign-in is queued", async () => {
-      await expect.poll(() => readEvents(page)).toContain("sign_in_complete");
+    await test.step("Then the finished sign-in is queued, with Google", async () => {
+      await expect
+        .poll(() => readEventEntries(page))
+        .toContainEqual({ event: "sign_in_complete", method: "google" });
+    });
+  });
+
+  test("Scenario: A sign-in with a password is measured once, without who", async ({
+    page,
+  }) => {
+    await mockAnalytics(page);
+    await mockAuthApi(page);
+
+    await test.step("Given a visitor accepts all cookies on the sign-in page", async () => {
+      await openPage(page, "/sign-in");
+      await page
+        .getByRole("dialog", { name: "Cenimy Twoją prywatność" })
+        .getByRole("button", { name: "Akceptuję wszystkie" })
+        .click();
+    });
+
+    await test.step("When they sign in with their e-mail address and password", async () => {
+      await page.getByLabel("E-mail").fill(MOCK_ACCOUNT.email);
+      await page.getByLabel("Hasło", { exact: true }).fill(MOCK_PASSWORD);
+      await page.getByRole("button", { name: "Zaloguj się" }).click();
+      await expect(page).toHaveURL(/\/$/);
+    });
+
+    await test.step("Then one finished sign-in is queued, with the password, and nothing names the person", async () => {
+      await expect
+        .poll(() => readEventEntries(page))
+        .toContainEqual({ event: "sign_in_complete", method: "password" });
+      expect(
+        (await readEvents(page)).filter((name) => name === "sign_in_complete"),
+      ).toHaveLength(1);
+      const queued = await page.evaluate(() =>
+        JSON.stringify(window.dataLayer ?? []),
+      );
+      expect(queued).not.toContain(MOCK_ACCOUNT.email);
+      expect(queued).not.toContain(MOCK_ACCOUNT.id);
     });
   });
 });

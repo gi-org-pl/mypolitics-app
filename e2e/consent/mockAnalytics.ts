@@ -32,3 +32,12 @@ export const readEvents = (page: Page) =>
       )
       .map((entry) => entry.event),
   );
+
+// The events the app put on the queue, each with what it carries.
+export const readEventEntries = (page: Page) =>
+  page.evaluate(() =>
+    (window.dataLayer ?? []).filter(
+      (entry): entry is { event: string } & Record<string, unknown> =>
+        typeof entry === "object" && entry !== null && "event" in entry,
+    ),
+  );
