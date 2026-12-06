@@ -12,7 +12,7 @@ import {
   createTestDraft,
   QUESTION_ID,
 } from "@/utils/quiz-draft/quizDraft.fixtures";
-import { createReadySampleQuiz } from "@/utils/quiz-draft/sampleQuiz.fixtures";
+import { createReadySampleQuiz } from "@/utils/quiz-draft/sampleQuiz";
 import { validateQuizDraft } from "@/utils/quiz-draft/validation/validateQuizDraft";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 

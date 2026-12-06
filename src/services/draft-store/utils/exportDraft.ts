@@ -1,10 +1,10 @@
+import { LOCAL_ASSET_PREFIX } from "@/constants/draft-store";
 import type { DraftFile } from "@/types/draft-file";
 import type { QuizDraftStore } from "@/types/draft-store";
 import type { QuizDraft } from "@/types/quiz-draft";
 import { readBlobDataUri } from "@/utils/file/readBlobDataUri";
 import { readCopy } from "@/utils/quiz-draft/keys/readCopy";
 
-const LOCAL_PREFIX = "local:";
 const FILE_NAME_SAFE = /[^\p{L}\p{N}]+/gu;
 
 // The draft the caller passes - the version in memory, so a recovery export
@@ -17,8 +17,10 @@ export const exportDraft = async (
   const embedded: Record<string, string> = {};
 
   for (const asset of draft.assets) {
-    if (asset.uri.startsWith(LOCAL_PREFIX)) {
-      const file = await store.getAsset(asset.uri.slice(LOCAL_PREFIX.length));
+    if (asset.uri.startsWith(LOCAL_ASSET_PREFIX)) {
+      const file = await store.getAsset(
+        asset.uri.slice(LOCAL_ASSET_PREFIX.length),
+      );
 
       if (file) embedded[asset.id] = await readBlobDataUri(file);
     }

@@ -18,6 +18,9 @@ const id = (group: number, index: number): string =>
 
 const pl = (key: string, value: string) => ({ key, lang: "pl", value });
 
+// The sample's title, in its only language (Polish).
+export const SAMPLE_QUIZ_TITLE = "Jakie miasto chcesz?";
+
 const ORIENTATIONS: [kind: string, name: string, color: string][] = [
   ["organisation", "Komitet Zielone Miasto", "#3E9B5B"],
   ["organisation", "Komitet Rozsądny Budżet", "#B5523B"],
@@ -101,7 +104,7 @@ export const createSampleQuiz = (): QuizDraft => ({
   languages: { default: "pl", supported: ["pl"] },
   config: [],
   copies: [
-    pl("title", "Jakie miasto chcesz?"),
+    pl("title", SAMPLE_QUIZ_TITLE),
     pl(
       "description",
       "**Sześć pytań o transport, budżet i władzę**\nSprawdź, które komitety najlepiej pasują do Twoich poglądów przed wyborami.\n\n- 3 kategorie\n- wynik na kompasie i w rankingu komitetów",
