@@ -76,21 +76,30 @@ jobs:
           fi
 
   # The suite itself runs in gi-org-pl/frontend-workflows (docs/ci/CI.md):
-  # all three browsers, the Playwright configuration builds the app and
-  # serves the build, and the report is uploaded when the run fails. Its time
-  # limits are on the steps - a step that runs out of time fails, so the job
-  # ends as a failure and is reported like one - with 25 minutes for the tests.
+  # all three browsers, each in two shards - six jobs side by side, because
+  # the whole suite in one job outgrew its 25 minutes (#701). Each job
+  # installs only its browser, and the Playwright configuration builds the
+  # app and serves the build in each. When a job fails, the blob reports of
+  # all six are merged into one Playwright report. `Test E2E / e2e` is the one
+  # check, whatever the number of jobs. The time limits are on the steps - a
+  # step that runs out of time fails, so the job ends as a failure and is
+  # reported like one - with 15 minutes for the tests of each job.
   e2e:
     name: Test E2E
     needs: changes
     if: needs.changes.outputs.run == 'true'
     permissions:
       contents: read
-    # A full commit SHA, like frontend-ci in build-frontend.yml.
-    uses: gi-org-pl/frontend-workflows/.github/workflows/frontend-e2e.yml@63a12350b08cefb69c9afe6d570c0d20719c009d # v2.2.0
+    # A full commit SHA, like frontend-ci in build-frontend.yml. The head of
+    # gi-org-pl/frontend-workflows#26 (jobs per project and shard), until it
+    # is merged and released.
+    uses: gi-org-pl/frontend-workflows/.github/workflows/frontend-e2e.yml@041f7845b7e42cd57550e8158c6fbfece030abff # PR #26
     with:
       install_args: --network-concurrency 1
-      timeout_minutes: 25
+      projects: chromium firefox webkit
+      browser_per_project: true
+      shards: 2
+      timeout_minutes: 15
 
   # Reports every way a scheduled run can end without the suite having passed:
   # the preflight did not succeed (the suite is then skipped), a scenario
@@ -128,9 +137,9 @@ jobs:
 
           body="The e2e run did not pass on \`$GITHUB_REF_NAME\` at [\`${GITHUB_SHA::7}\`]($COMMIT_URL) (trigger: $GITHUB_EVENT_NAME).
 
-          - Jobs: preflight \`$PREFLIGHT_RESULT\`, suite \`$SUITE_RESULT\`. On the suite, \`failure\` is a failed scenario or the 25 minute limit of the test step, and \`skipped\` means the preflight did not get that far.
+          - Jobs: preflight \`$PREFLIGHT_RESULT\`, suite \`$SUITE_RESULT\`. On the suite, \`failure\` is a failed scenario or the 15 minute limit of the test step of a job, and \`skipped\` means the preflight did not get that far.
           - Run: $RUN_URL
-          - Playwright report: the \`playwright-report\` artifact of that run, kept for 7 days (there is none when the suite did not start).
+          - Playwright report: the \`playwright-report\` artifact of that run, all jobs merged, kept for 7 days (there is none when the suite did not start).
 
           Reproduce locally with \`CI=1 yarn e2e\`. Close this issue once \`main\` passes again."
 
