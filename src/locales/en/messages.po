@@ -212,6 +212,9 @@ msgstr "Check the inbox of {sentTo}, the spam folder too. The link works for 24 
 msgid "Milionom Polek i Polaków pomogliśmy poszerzyć świadomość polityczną poprzez quizy światopoglądowe."
 msgstr "We have helped millions of Poles broaden their political awareness through worldview quizzes."
 
+msgid "Duplikuj pytanie"
+msgstr "Duplicate the question"
+
 #~ msgid "Zgodność par"
 #~ msgstr "Agreement of pairs"
 
@@ -380,8 +383,14 @@ msgctxt "checkpoint-stats-against"
 msgid "Tezę „{thesis}” odrzuca tylko {percent}% osób. Ty też."
 msgstr "Only {percent}% of people reject the thesis “{thesis}”. So do you."
 
+msgid "Więcej: pytanie {number}"
+msgstr "More: question {number}"
+
 #~ msgid "{lowest}-{highest}%"
 #~ msgstr "{lowest}-{highest}%"
+
+msgid "Kategoria pytania {number}: {name}"
+msgstr "Category of question {number}: {name}"
 
 msgid "Brakuje: wybierz oś poziomą i pionową"
 msgstr "Missing: pick a horizontal and a vertical axis"
@@ -452,6 +461,9 @@ msgstr "Avatar"
 
 msgid "E-mail"
 msgstr "Email"
+
+msgid "Kategoria pytania {number}"
+msgstr "Category of question {number}"
 
 msgid "Wypełnij do końca"
 msgstr "Fill to the end"
@@ -1189,8 +1201,8 @@ msgstr "Wrong code."
 msgid "Dbamy o Twoją prywatność. Dane z konta Google (w tym adres e-mail) nigdy nie będą powiązane z danymi o Twoich poglądach."
 msgstr "We care about your privacy. The data of your Google account (including your e-mail address) will never be linked to data about your views."
 
-#~ msgid "Odpowiedzi"
-#~ msgstr "Answers"
+msgid "Odpowiedzi"
+msgstr "Answers"
 
 msgid "Zaloguj się przez Google"
 msgstr "Sign in with Google"
@@ -1366,6 +1378,7 @@ msgstr "main"
 msgid "Tożsamość"
 msgstr "Identity"
 
+#. placeholder {0}: question.number
 #. placeholder {0}: question.position + 1
 msgid "Pytanie {0}"
 msgstr "Question {0}"
@@ -1471,6 +1484,9 @@ msgstr "Saving…"
 
 msgid "Czekają"
 msgstr "Waiting"
+
+msgid "Treść pytania"
+msgstr "Question text"
 
 #~ msgid "To konto jest zawieszone. Napisz do nas: biuro@mypolitics.pl."
 #~ msgstr "This account is suspended. Write to us: biuro@mypolitics.pl."
@@ -1808,6 +1824,10 @@ msgstr "9 min"
 msgid "Brak zdobytych cech"
 msgstr "No traits earned"
 
+#. placeholder {0}: question.number
+msgid "Usunąć pytanie {0}?"
+msgstr "Delete question {0}?"
+
 msgid "To nie jest identyfikator wyników."
 msgstr "This is not a result identifier."
 
@@ -1829,6 +1849,12 @@ msgstr "Answer without text"
 
 msgid "To konto ma logowanie dwuetapowe, więc nie można się do niego zalogować przez {inflectedName}."
 msgstr "This account uses two-step sign-in, so you cannot sign in to it with {inflectedName}."
+
+msgid "Nie ma jeszcze odpowiedzi."
+msgstr "It has no answers yet."
+
+msgid "Części pytania {number}"
+msgstr "Parts of question {number}"
 
 msgid "Zamknij menu nawigacji"
 msgstr "Close navigation menu"
@@ -2295,6 +2321,9 @@ msgstr "+10K people"
 
 msgid "Najbardziej zaawansowany test poglądów politycznych. Poznaj swoją tożsamość, najbliższą ideologię i partię, a wynik porównaj ze znajomymi."
 msgstr "The most advanced test of political views. Discover your identity, your closest ideology and party, and compare the result with friends."
+
+msgid "Wyjaśnienie pod pytaniem (opcjonalnie)"
+msgstr "Explanation under the question (optional)"
 
 msgid "Jak liczymy wyniki"
 msgstr "How results are calculated"
@@ -2880,6 +2909,9 @@ msgstr "Page not found"
 msgid "Usuń: {name}"
 msgstr "Remove: {name}"
 
+msgid "Przenieś do kategorii"
+msgstr "Move to a category"
+
 msgid "Dzięki Twoim odpowiedziom w tej sekcji będziemy mogli przeanalizować Twoje wyniki w przyszłości w celu poprawienia działania quizu, a także przygotowania analiz na data.mypolitics.pl."
 msgstr "Your answers in this section let us analyse results in the future, to improve the quiz and to prepare analyses on data.mypolitics.pl."
 
@@ -3060,6 +3092,9 @@ msgstr "The answers that moved you most"
 msgid "Pokaż wszystkie"
 msgstr "Show all"
 
+msgid "{answerCount, plural, one {Zniknie razem z # odpowiedzią i jej dopasowaniem.} few {Zniknie razem z # odpowiedziami i ich dopasowaniem.} many {Zniknie razem z # odpowiedziami i ich dopasowaniem.} other {Zniknie razem z # odpowiedzi i ich dopasowaniem.}}"
+msgstr "{answerCount, plural, one {It goes with its # answer and its matching.} other {It goes with its # answers and their matching.}}"
+
 msgid "{percent}%"
 msgstr "{percent}%"
 
@@ -3107,6 +3142,9 @@ msgstr "The password can have at most {PASSWORD_MAX_LENGTH} characters."
 
 msgid "Akceptuję wszystkie"
 msgstr "Accept all"
+
+msgid "Usuń pytanie"
+msgstr "Delete the question"
 
 msgid "Postęp"
 msgstr "Progress"
