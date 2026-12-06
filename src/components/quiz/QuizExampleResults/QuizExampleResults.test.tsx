@@ -24,7 +24,8 @@ const renderSection = () =>
   );
 
 const getPosterName = () =>
-  screen.getByRole("heading", { level: 1 }).textContent;
+  // The header comes first; the modules under it have headings of their own.
+  screen.getAllByRole("heading", { level: 3 })[0].textContent;
 
 describe("<QuizExampleResults />", () => {
   describe("given the identity quiz", () => {

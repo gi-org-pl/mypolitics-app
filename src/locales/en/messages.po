@@ -944,6 +944,9 @@ msgstr "Shown to the taker: {name}"
 msgid "To nie są odpowiedzi w formacie JSON."
 msgstr "These are not answers in JSON."
 
+msgid "Quiz myPolitics"
+msgstr "myPolitics quiz"
+
 msgid "Szkic · zapisano"
 msgstr "Draft · saved"
 
