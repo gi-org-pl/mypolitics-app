@@ -44,7 +44,8 @@ export const Phone: Story = {
   globals: { viewport: { value: "mobile1", isRotated: false } },
 };
 
-// After an answer, chosen as a person would.
+// After an answer, chosen as a person would; the story is ready once the map
+// of the result, a chunk of its own, has arrived.
 export const Answered: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -53,6 +54,11 @@ export const Answered: Story = {
       await canvas.findByRole("radio", { name: "Częściowo za" }),
     );
     await canvas.findByRole("link", { name: "Dalej - pytanie 2" });
+    await canvas.findByRole(
+      "img",
+      { name: "Mapa poglądów z Twoją kropką na środku" },
+      { timeout: 10_000 },
+    );
   },
 };
 
