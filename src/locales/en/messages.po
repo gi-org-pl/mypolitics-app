@@ -1232,6 +1232,7 @@ msgstr "There are no quizzes of this kind yet."
 
 msgid "Według statusu"
 msgstr "By status"
+
 msgid "Panel administratorów myPolitics: sprawdzanie quizów przed publikacją i konta osób, które je tworzą."
 msgstr "The myPolitics admin panel: reviewing quizzes before they are published, and the accounts of the people who make them."
 
@@ -1308,6 +1309,7 @@ msgstr "{label} (opens in a new tab)"
 
 msgid "Nie udało się wczytać quizów z konta"
 msgstr "The account's quizzes could not be loaded"
+
 msgid "Wczytujemy quizy"
 msgstr "Loading quizzes"
 
