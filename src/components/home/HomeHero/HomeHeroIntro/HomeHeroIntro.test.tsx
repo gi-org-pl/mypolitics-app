@@ -1,0 +1,89 @@
+import { screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router";
+import { describe, expect, it } from "vitest";
+
+import type { QuizCatalogueFact } from "@/types/quiz-catalogue";
+import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
+
+import { HomeHeroIntro } from "./HomeHeroIntro";
+
+const FACTS: QuizCatalogueFact[] = [
+  {
+    key: "questions",
+    icon: "/question.svg",
+    label: "102",
+    accessibleLabel: "102 pytania",
+  },
+  {
+    key: "time",
+    icon: "/clock.svg",
+    label: "15 min",
+    accessibleLabel: "ok. 15 min",
+  },
+];
+
+const renderIntro = (facts: readonly QuizCatalogueFact[] = FACTS) =>
+  renderWithI18n(
+    <MemoryRouter>
+      <HomeHeroIntro
+        name="Quiz Tożsamościowy"
+        slug="mypolitics"
+        facts={facts}
+      />
+    </MemoryRouter>,
+  );
+
+describe("<HomeHeroIntro />", () => {
+  describe("given the identity quiz", () => {
+    it("makes its logo the page's heading, named by the quiz", () => {
+      renderIntro();
+
+      const heading = screen.getByRole("heading", {
+        level: 1,
+        name: "Quiz Tożsamościowy",
+      });
+
+      expect(heading.querySelector("img")).toHaveAttribute(
+        "src",
+        expect.stringContaining("quiz-logo-tozsamosc-colour-on-dark"),
+      );
+    });
+
+    it("says what the quiz is in one paragraph, the first sentence bold", () => {
+      renderIntro();
+
+      const lead = screen.getByText(
+        "Najbardziej zaawansowany test poglądów politycznych.",
+      );
+
+      expect(lead.tagName).toBe("STRONG");
+      expect(lead.parentElement).toHaveTextContent(
+        "Najbardziej zaawansowany test poglądów politycznych. Poznaj swoją tożsamość, najbliższą ideologię, partię i porównaj ze znajomymi!",
+      );
+    });
+
+    it("lists the facts as chips", () => {
+      renderIntro();
+
+      expect(
+        screen.getAllByRole("listitem").map((item) => item.textContent),
+      ).toEqual(["102102 pytania", "15 minok. 15 min"]);
+    });
+
+    it("starts the quiz's questionnaire", () => {
+      renderIntro();
+
+      expect(
+        screen.getByRole("link", { name: "Rozpocznij quiz" }),
+      ).toHaveAttribute("href", "/surveys/mypolitics");
+    });
+  });
+
+  describe("given no facts", () => {
+    it("draws no list", () => {
+      renderIntro([]);
+
+      expect(screen.queryByRole("list")).not.toBeInTheDocument();
+    });
+  });
+});

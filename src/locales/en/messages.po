@@ -447,8 +447,8 @@ msgstr "{count}+ completions"
 msgid "Adres e-mail w sprawach serwisu i danych osobowych."
 msgstr "E-mail address for questions about the service and personal data."
 
-msgid "Dołącz na Discord Fundacji Generacja Innowacja"
-msgstr "Join the Discord of the Generacja Innowacja Foundation"
+#~ msgid "Dołącz na Discord Fundacji Generacja Innowacja"
+#~ msgstr "Join the Discord of the Generacja Innowacja Foundation"
 
 msgid "Wybierz plik"
 msgstr "Choose a file"
@@ -2043,6 +2043,9 @@ msgstr "A little puzzle"
 msgid "Pokaż grupę: {name}"
 msgstr "Show group: {name}"
 
+msgid "Przykładowy wynik"
+msgstr "Sample result"
+
 msgid "Szukaj orientacji"
 msgstr "Search orientations"
 
@@ -2203,8 +2206,8 @@ msgstr "Search terms"
 msgid "Bieguny"
 msgstr "Poles"
 
-msgid "Podgląd wyników quizu myPolitics"
-msgstr "Preview of the myPolitics quiz results"
+#~ msgid "Podgląd wyników quizu myPolitics"
+#~ msgstr "Preview of the myPolitics quiz results"
 
 msgid "Centrum"
 msgstr "Centre"
