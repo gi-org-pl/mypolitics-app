@@ -22,6 +22,24 @@ const getAvatar = () => screen.getByTestId("orientation-avatar");
 const queryImage = () => getAvatar().querySelector("img");
 
 describe("<OrientationAvatar />", () => {
+  describe("given a lazy avatar", () => {
+    it("loads and decodes its image only near the window", () => {
+      renderAvatar({ ...AVATAR, isLazy: true });
+
+      expect(queryImage()).toHaveAttribute("loading", "lazy");
+      expect(queryImage()).toHaveAttribute("decoding", "async");
+    });
+  });
+
+  describe("given an avatar that is not lazy", () => {
+    it("loads its image at once", () => {
+      renderAvatar();
+
+      expect(queryImage()).not.toHaveAttribute("loading");
+      expect(queryImage()).not.toHaveAttribute("decoding");
+    });
+  });
+
   describe("given a colour and an image", () => {
     it("draws a disc in the colour, with the image on it as decoration", () => {
       renderAvatar();

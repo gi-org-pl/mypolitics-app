@@ -1,23 +1,58 @@
 import { fireEvent, render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router";
 import { describe, expect, it } from "vitest";
 
 import { QuizCardTitle } from "./QuizCardTitle";
+import type { QuizCardTitleProps } from "./QuizCardTitle.types";
+
+const renderTitle = (props: Partial<QuizCardTitleProps> = {}) =>
+  render(
+    <MemoryRouter>
+      <QuizCardTitle
+        name="Filozoficzny"
+        layout="tile"
+        to="/quizzes/filozoficzny"
+        {...props}
+      />
+    </MemoryRouter>,
+  );
 
 describe("<QuizCardTitle />", () => {
   describe("given a name", () => {
-    it("is a heading with the name and the id that names the card", () => {
-      render(<QuizCardTitle id="title" name="Filozoficzny" layout="tile" />);
+    it("is a heading of level 3 holding the card's link, named by the quiz", () => {
+      renderTitle({ describedBy: "facts" });
 
-      const heading = screen.getByRole("heading", { name: "Filozoficzny" });
+      const heading = screen.getByRole("heading", {
+        level: 3,
+        name: "Filozoficzny",
+      });
+      const link = screen.getByRole("link", { name: "Filozoficzny" });
 
-      expect(heading).toHaveAttribute("id", "title");
       expect(heading).toHaveClass("text-white", "wrap-break-word");
+      expect(heading).toContainElement(link);
+      expect(link).toHaveAttribute("href", "/quizzes/filozoficzny");
+      expect(link).toHaveAttribute("aria-describedby", "facts");
+    });
+
+    it("stretches the link over the card and marks it for the card's outline", () => {
+      renderTitle();
+
+      const link = screen.getByRole("link");
+
+      expect(link).toHaveAttribute("data-quiz-card-link");
+      expect(link).toHaveClass("after:absolute", "after:inset-0");
+    });
+
+    it("is a heading of level 2 when asked", () => {
+      renderTitle({ level: 2 });
+
+      expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(
+        "Filozoficzny",
+      );
     });
 
     it("is in the brand's colour at 20 px on a featured card", () => {
-      render(
-        <QuizCardTitle id="title" name="Filozoficzny" layout="featured" />,
-      );
+      renderTitle({ layout: "featured" });
 
       expect(screen.getByRole("heading")).toHaveClass(
         "text-gi-primary",
@@ -26,55 +61,34 @@ describe("<QuizCardTitle />", () => {
     });
 
     it("is in the brand's colour on a phone row", () => {
-      render(<QuizCardTitle id="title" name="Filozoficzny" layout="row" />);
+      renderTitle({ layout: "row" });
 
       expect(screen.getByRole("heading")).toHaveClass("text-gi-primary");
     });
   });
 
   describe("given a logo", () => {
-    it("shows the logo, in white on a tile, named by the quiz", () => {
-      render(
-        <QuizCardTitle
-          id="title"
-          name="Wyborczy 2023"
-          logoUrl="/logo.svg"
-          layout="tile"
-        />,
-      );
+    it("shows the logo, in white on a tile, naming the link by the quiz", () => {
+      renderTitle({ name: "Wyborczy 2023", logoUrl: "/logo.svg" });
 
       const logo = screen.getByRole("img", { name: "Wyborczy 2023" });
 
       expect(logo).toHaveAttribute("src", "/logo.svg");
       expect(logo).toHaveClass("brightness-0", "invert");
       expect(
-        screen.getByRole("heading", { name: "Wyborczy 2023" }),
+        screen.getByRole("link", { name: "Wyborczy 2023" }),
       ).toBeInTheDocument();
     });
 
     it("keeps the logo's own colour on a featured card", () => {
-      render(
-        <QuizCardTitle
-          id="title"
-          name="Wyborczy 2023"
-          logoUrl="/logo.svg"
-          layout="featured"
-        />,
-      );
+      renderTitle({ logoUrl: "/logo.svg", layout: "featured" });
 
       expect(screen.getByRole("img")).toHaveClass("h-7");
       expect(screen.getByRole("img")).not.toHaveClass("invert");
     });
 
     it("keeps the logo's own colour on a phone row", () => {
-      render(
-        <QuizCardTitle
-          id="title"
-          name="Wyborczy 2023"
-          logoUrl="/logo.svg"
-          layout="row"
-        />,
-      );
+      renderTitle({ logoUrl: "/logo.svg", layout: "row" });
 
       expect(screen.getByRole("img")).not.toHaveClass("invert");
     });
@@ -82,14 +96,7 @@ describe("<QuizCardTitle />", () => {
 
   describe("when the logo fails to load", () => {
     it("gives way to the name", () => {
-      render(
-        <QuizCardTitle
-          id="title"
-          name="Wyborczy 2023"
-          logoUrl="/broken.svg"
-          layout="tile"
-        />,
-      );
+      renderTitle({ name: "Wyborczy 2023", logoUrl: "/broken.svg" });
 
       fireEvent.error(screen.getByRole("img"));
 

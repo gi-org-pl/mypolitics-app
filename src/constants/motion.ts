@@ -50,3 +50,7 @@ export const FILL_UNCOVER = {
   from: { start: "inset(0 100% 0 0)", end: "inset(0 0 0 100%)" },
   to: "inset(0)",
 } as const;
+
+// Where the choice of the stop-motion button is kept, so the rows that
+// move by themselves stay still on the next visit too (WCAG 2.2.2).
+export const MOTION_PAUSE_STORAGE_KEY = "mypolitics:motion-paused";

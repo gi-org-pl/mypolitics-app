@@ -1,6 +1,6 @@
 import { plural } from "@lingui/core/macro";
 import { Plural, useLingui } from "@lingui/react/macro";
-
+import { MotionPauseButton } from "@/components/shared/MotionPauseButton/MotionPauseButton";
 import { QuizEmptyState } from "@/components/shared/QuizEmptyState/QuizEmptyState";
 import { QuizGrid } from "@/components/shared/QuizGrid/QuizGrid";
 import { QuizToolbar } from "@/components/shared/QuizToolbar/QuizToolbar";
@@ -11,10 +11,11 @@ import { QuizListActiveFilters } from "./QuizListActiveFilters/QuizListActiveFil
 import { useQuizList } from "./utils/useQuizList";
 
 // The list of all quizzes (/quizzes): "Wszystkie quizy" and how many there
-// are, the toolbar shared with the home page, the chosen options as chips,
+// are with the button that stops the cards' movement, the toolbar shared with the home page, the chosen options as chips,
 // then every quiz that matches as the panel of the chosen tab - or the empty
 // state when nothing does. How many quizzes match is announced as it
-// changes.
+// changes. The page's heading is the only one above the cards, so theirs
+// are of level 2.
 export const QuizList = ({ quizzes }: QuizListProps) => {
   const { t } = useLingui();
   const list = useQuizList(quizzes);
@@ -26,15 +27,18 @@ export const QuizList = ({ quizzes }: QuizListProps) => {
         <h1 className="font-(family-name:--font-family-poppins) text-[28px] leading-9 font-bold text-gi-primary md:text-[44px] md:leading-13">
           {t`Wszystkie quizy`}
         </h1>
-        <p className="text-base leading-5.5 text-gi-dark-gray md:text-lg md:leading-6">
-          <Plural
-            value={quizzes.length}
-            one="# quiz"
-            few="# quizy"
-            many="# quizów"
-            other="# quizu"
-          />
-        </p>
+        <div className="flex min-h-9 items-center justify-between gap-3">
+          <p className="text-base leading-5.5 text-gi-dark-gray md:text-lg md:leading-6">
+            <Plural
+              value={quizzes.length}
+              one="# quiz"
+              few="# quizy"
+              many="# quizów"
+              other="# quizu"
+            />
+          </p>
+          <MotionPauseButton />
+        </div>
       </header>
       <QuizToolbar
         filters={list.filters}
@@ -61,7 +65,7 @@ export const QuizList = ({ quizzes }: QuizListProps) => {
         />
         <div role="tabpanel" id={panel.id} aria-labelledby={panel.labelledBy}>
           {list.shown.length > 0 ? (
-            <QuizGrid quizzes={list.shown} />
+            <QuizGrid quizzes={list.shown} headingLevel={2} />
           ) : (
             <QuizEmptyState
               query={list.filters.query}

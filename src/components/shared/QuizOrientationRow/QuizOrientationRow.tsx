@@ -40,7 +40,7 @@ export const QuizOrientationRow = ({
       style={{ "--orientation-row-base": base } as CSSProperties}
     >
       <div className="absolute top-0 left-1/2 -translate-x-1/2">
-        <div className="translate-y-2.5 transition-transform duration-200 group-hover:translate-y-0 group-focus-visible:translate-y-0 group-active:translate-y-0">
+        <div className="translate-y-2.5 transition-transform duration-200 group-hover:translate-y-0 group-has-focus-visible:translate-y-0 group-active:translate-y-0">
           <div
             data-testid="quiz-orientation-track"
             className={`flex gap-(--row-gap) ${shift.isShifting ? SHIFTING_CLASS_NAME : ""}`}
