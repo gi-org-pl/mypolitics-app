@@ -75,6 +75,7 @@ jobs:
       build_env: |
         VITE_RESULTS_EMAIL_URL=https://link.mypolitics.test/v1/result-link
         VITE_ANSWER_COUNTS_URL=https://counts.mypolitics.test/v1/answer-counts
+        VITE_EDITOR=true
       mocks_module: e2e/screenshots/mockScreenshotApi.ts
       locale: pl-PL
       timezone: Europe/Warsaw

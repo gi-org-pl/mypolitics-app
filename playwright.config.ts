@@ -99,6 +99,9 @@ export default defineConfig({
       VITE_ANSWER_COUNTS_URL: ANSWER_COUNTS_ADDRESS,
       VITE_GTM_ID: E2E_GTM_ID,
       VITE_QUIZ_MOCKS: "true",
+      // The editor's pages exist only in a build with its flag, as on the
+      // dev site.
+      VITE_EDITOR: "true",
     },
     url: BASE_URL,
     /* Locally, a preview that already answers on the port is reused: make sure

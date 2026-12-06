@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import bannerDesktop from "@/assets/images/promotions/banner-desktop.png";
-import bannerMobile from "@/assets/images/promotions/banner-mobile.png";
-import bannerTablet from "@/assets/images/promotions/banner-tablet.png";
+import bannerDesktop from "@/assets/images/promotions/banner-desktop.webp";
+import bannerMobile from "@/assets/images/promotions/banner-mobile.webp";
+import bannerTablet from "@/assets/images/promotions/banner-tablet.webp";
 
 import { PromotionBanner } from "./PromotionBanner";
 import type { Promotion } from "./PromotionBanner.types";
