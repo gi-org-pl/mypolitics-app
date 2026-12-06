@@ -2,7 +2,7 @@ import { Button } from "@gi-org-pl/athena";
 import { useLingui } from "@lingui/react/macro";
 
 import closeIcon from "@/assets/icons/close.svg";
-import { SearchField } from "@/components/results/SearchField/SearchField";
+import { SearchField } from "@/components/shared/SearchField/SearchField";
 import {
   TALL_BUTTON_CLASS_NAME,
   TALL_OUTLINED_BUTTON_CLASS_NAME,

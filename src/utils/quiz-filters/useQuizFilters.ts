@@ -1,0 +1,52 @@
+import { useCallback, useMemo } from "react";
+import { useSearchParams } from "react-router";
+
+import {
+  DEFAULT_QUIZ_FILTERS,
+  QUIZ_FILTER_PARAMS,
+} from "@/constants/quiz-filters";
+import type { QuizFilters } from "@/types/quiz-filters";
+
+import { readQuizFilters } from "./readQuizFilters";
+import { toQuizFilterParams } from "./toQuizFilterParams";
+
+// The filters of a quiz list, kept in the address: read from it, and every
+// change written back to it in place of the current entry of the history (a
+// search does not leave a step per letter), without scrolling the page.
+// Parameters that are not filters stay as they are.
+export const useQuizFilters = () => {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const search = searchParams.toString();
+  const filters = useMemo(
+    () => readQuizFilters(new URLSearchParams(search)),
+    [search],
+  );
+
+  const write = useCallback(
+    (next: QuizFilters) =>
+      setSearchParams(
+        (params) => {
+          for (const name of Object.values(QUIZ_FILTER_PARAMS))
+            params.delete(name);
+          for (const [name, value] of toQuizFilterParams(next))
+            params.set(name, value);
+
+          return params;
+        },
+        { replace: true, preventScrollReset: true },
+      ),
+    [setSearchParams],
+  );
+
+  return {
+    filters,
+    // Changes the given filters and keeps the others.
+    changeFilters: useCallback(
+      (change: Partial<QuizFilters>) => write({ ...filters, ...change }),
+      [filters, write],
+    ),
+    // Every filter back to its default: the search, the tab, the options and
+    // the order.
+    clearFilters: useCallback(() => write(DEFAULT_QUIZ_FILTERS), [write]),
+  };
+};

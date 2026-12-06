@@ -24,27 +24,39 @@ const TAB_LIST_NAME = "Rodzaje quizów";
 const ALL_TAB = "Wszystkie";
 const ELECTORAL_TAB = "Wyborcze";
 const SOCIAL_TAB = "Społecznościowe";
-// The two quizzes featured under the hero, and the quizzes of the catalogue
-// without them and the one of the hero.
+// The two quizzes featured under the hero. The grid shows the five most
+// popular of the other quizzes; a tab or a search looks through every quiz.
 const FEATURED_SECTION = "Wyróżnione";
 const FEATURED_QUIZZES = ["Quiz Prezydencki 2025", "Polskie Lata 90."];
 const FEATURED_QUIZ_ADDRESS = "/quizzes/prezydencki2025";
-const ELECTORAL_QUIZZES = [
-  "Wyborczy 2023",
+const ALL_QUIZZES = [
   "Eurowyborczy 2024",
   "Warszawski Radar Wyborczy",
-];
-const SOCIAL_QUIZZES = [
-  "600+ pytań",
-  "Test preferencji muzycznych",
+  "Wyborczy 2023",
   "Filozoficzny",
   "Kraje starożytne",
-  "2137values",
-  "Polityka USA",
-  "Test męskości",
 ];
-const ALL_QUIZZES = [...ELECTORAL_QUIZZES, ...SOCIAL_QUIZZES];
+const ELECTORAL_QUIZZES = [
+  "Quiz Prezydencki 2025",
+  "Eurowyborczy 2024",
+  "Warszawski Radar Wyborczy",
+  "Wyborczy 2023",
+];
+const SOCIAL_QUIZZES = [
+  "Quiz Tożsamościowy",
+  "Filozoficzny",
+  "Polskie Lata 90.",
+  "Kraje starożytne",
+  "Test preferencji muzycznych",
+];
+const LOGO_QUIZ = "Wyborczy 2023";
 const LOGO_QUIZ_ADDRESS = "/quizzes/wyborczy-2023";
+const ALL_QUIZZES_TILE = /^Wszystkie quizy/;
+const SEARCH = "lata";
+const SEARCH_RESULT = "Polskie Lata 90.";
+const FILTERS = "Filtry";
+const IDENTITY_FILTER = /^Tożsamość/;
+const IDENTITY_QUIZZES = ["Quiz Prezydencki 2025", "Quiz Tożsamościowy"];
 const WIDE_WINDOW = { width: 1280, height: 900 };
 const NARROW_WINDOW = { width: 360, height: 740 };
 // Twice the regular gap between two tabs: more than that is a hole in the row.
@@ -124,18 +136,23 @@ const expectOuterOrientationsCutAtHalf = async (page: Page) => {
   }
 };
 
+// The quizzes of a tab's panel in their order, and the tile of all quizzes
+// after them.
 const expectListedQuizzes = async (
   page: Page,
   tabName: string,
   quizzes: string[],
 ) => {
   const panel = page.getByRole("tabpanel", { name: tabName });
+  const cards = panel.locator('a[href^="/quizzes/"]');
 
-  await expect(panel.getByRole("link")).toHaveCount(quizzes.length);
-
-  for (const name of quizzes) {
-    await expect(panel.getByRole("link", { name, exact: true })).toBeVisible();
+  await expect(cards).toHaveCount(quizzes.length);
+  for (const [index, name] of quizzes.entries()) {
+    await expect(cards.nth(index)).toHaveAccessibleName(name);
   }
+  await expect(
+    panel.getByRole("link", { name: ALL_QUIZZES_TILE }),
+  ).toBeVisible();
 };
 
 test.describe("Feature: Home page", () => {
@@ -212,22 +229,36 @@ test.describe("Feature: Home page", () => {
       await expect(partners.getByRole("img")).toHaveCount(PARTNER_COUNT);
     });
 
-    await test.step("And every quiz under the tab of all quizzes, each card a link to its page", async () => {
+    await test.step("And the five most popular other quizzes under the tab of all quizzes, each card a link to its page, then the tile of all quizzes", async () => {
       await expect(getTab(page, ALL_TAB)).toHaveAttribute(
         "aria-selected",
         "true",
       );
       await expectListedQuizzes(page, ALL_TAB, ALL_QUIZZES);
-      await expect(getQuizCard(page, ELECTORAL_QUIZZES[0])).toHaveAttribute(
+      await expect(getQuizCard(page, LOGO_QUIZ)).toHaveAttribute(
         "href",
         LOGO_QUIZ_ADDRESS,
       );
+      await expect(
+        main.getByRole("link", { name: ALL_QUIZZES_TILE }),
+      ).toHaveAttribute("href", "/quizzes");
     });
 
-    await test.step("And the actions for more quizzes and for an own quiz", async () => {
+    await test.step("And the controls of the toolbar are 40 px high", async () => {
+      for (const control of [
+        main.getByRole("searchbox", { name: "Szukaj" }),
+        getTab(page, ALL_TAB),
+        main.getByRole("button", { name: FILTERS }),
+        main.getByRole("button", { name: /^Sortuj:/ }),
+      ]) {
+        expect((await control.boundingBox())?.height).toBeCloseTo(40, 0);
+      }
+    });
+
+    await test.step("And the action for an own quiz, without an action for more quizzes", async () => {
       await expect(
         main.getByRole("button", { name: "Zobacz więcej" }),
-      ).toBeVisible();
+      ).toHaveCount(0);
       await expect(
         main.getByRole("button", { name: "Stwórz własny" }),
       ).toBeVisible();
@@ -289,6 +320,66 @@ test.describe("Feature: Home page", () => {
     });
   });
 
+  test("Scenario: A visitor searches and filters the quizzes, then opens all quizzes with the same filters", async ({
+    page,
+  }) => {
+    const main = page.getByRole("main");
+
+    await test.step("Given a user opens the home page", async () => {
+      await page.setViewportSize(WIDE_WINDOW);
+      await openHomePage(page);
+    });
+
+    await test.step(`When they search for "${SEARCH}"`, async () => {
+      await main.getByRole("searchbox", { name: "Szukaj" }).fill(SEARCH);
+    });
+
+    await test.step("Then only the matching quiz is listed, the address holds the search and the tile carries it", async () => {
+      await expectListedQuizzes(page, ALL_TAB, [SEARCH_RESULT]);
+      await expect(page).toHaveURL(`/?q=${SEARCH}`);
+      await expect(
+        main.getByRole("link", { name: ALL_QUIZZES_TILE }),
+      ).toHaveAttribute("href", `/quizzes?q=${SEARCH}`);
+    });
+
+    await test.step("When they clear the search and choose a result kind in the filters", async () => {
+      await main.getByRole("searchbox", { name: "Szukaj" }).fill("");
+      await main.getByRole("button", { name: FILTERS }).click();
+      await main
+        .getByRole("group", { name: FILTERS })
+        .getByRole("button", { name: IDENTITY_FILTER })
+        .click();
+      await main.getByRole("button", { name: /^Pokaż/ }).click();
+    });
+
+    await test.step("Then the filters close, Filtry counts the choice and the address holds it", async () => {
+      await expect(
+        main.getByRole("button", { name: `${FILTERS}, wybrane: 1` }),
+      ).toBeFocused();
+      await expect(page).toHaveURL("/?wynik=identity");
+      await expectListedQuizzes(page, ALL_TAB, IDENTITY_QUIZZES);
+    });
+
+    await test.step("When they reload the page", async () => {
+      await page.reload();
+    });
+
+    await test.step("Then the choice is still there", async () => {
+      await expect(
+        main.getByRole("button", { name: `${FILTERS}, wybrane: 1` }),
+      ).toBeVisible();
+      await expectListedQuizzes(page, ALL_TAB, IDENTITY_QUIZZES);
+    });
+
+    await test.step("When they open all quizzes from the tile", async () => {
+      await main.getByRole("link", { name: ALL_QUIZZES_TILE }).click();
+    });
+
+    await test.step("Then the address of all quizzes carries the filter", async () => {
+      await expect(page).toHaveURL("/quizzes?wynik=identity");
+    });
+  });
+
   test("Scenario: A visitor sees the quizzes in a narrow window", async ({
     page,
   }) => {
@@ -329,12 +420,38 @@ test.describe("Feature: Home page", () => {
       await expectOuterOrientationsCutAtHalf(page);
     });
 
-    await test.step("And every quiz is listed, its whole name on its card", async () => {
+    await test.step("And the five quizzes are rows of a list, each name whole on its row", async () => {
       await expectListedQuizzes(page, ALL_TAB, ALL_QUIZZES);
     });
 
+    await test.step("When they open the filters", async () => {
+      await page.getByRole("button", { name: FILTERS }).click();
+    });
+
+    await test.step("Then the filters are a sheet that keeps the focus inside, with the order among them", async () => {
+      const sheet = page.getByRole("dialog", { name: FILTERS });
+
+      await expect(sheet).toBeFocused();
+      await expect(sheet.getByRole("group", { name: "Sortuj" })).toBeVisible();
+      await page.keyboard.press("Shift+Tab");
+      await expect(sheet.getByRole("button", { name: /^Pokaż/ })).toBeFocused();
+      await page.keyboard.press("Tab");
+      await expect(
+        sheet.getByRole("button", { name: "Zamknij" }),
+      ).toBeFocused();
+    });
+
+    await test.step("When they press Escape", async () => {
+      await page.keyboard.press("Escape");
+    });
+
+    await test.step("Then the sheet is closed and the focus is back on Filtry", async () => {
+      await expect(page.getByRole("dialog")).toHaveCount(0);
+      await expect(page.getByRole("button", { name: FILTERS })).toBeFocused();
+    });
+
     await test.step("When they open a quiz of the list", async () => {
-      await getQuizCard(page, ELECTORAL_QUIZZES[0]).click();
+      await getQuizCard(page, LOGO_QUIZ).click();
     });
 
     await test.step("Then they are on the page of that quiz", async () => {

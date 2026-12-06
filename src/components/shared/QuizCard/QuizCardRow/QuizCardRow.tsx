@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react";
 import { useId } from "react";
 import { Link } from "react-router";
-
+import { QuizThumbnail } from "@/components/shared/QuizThumbnail/QuizThumbnail";
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import { PATHS } from "@/constants/paths";
 import { useOrientationRowMotion } from "@/utils/orientation-row/useOrientationRowMotion";
@@ -9,7 +9,6 @@ import { useOrientationShift } from "@/utils/orientation-row/useOrientationShift
 import { useQuizCatalogueFacts } from "@/utils/quiz-catalogue/useQuizCatalogueFacts";
 import { QuizCardFacts } from "../QuizCardFacts/QuizCardFacts";
 import { QuizCardPlay } from "../QuizCardPlay/QuizCardPlay";
-import { QuizCardThumbnail } from "../QuizCardThumbnail/QuizCardThumbnail";
 import { QuizCardTitle } from "../QuizCardTitle/QuizCardTitle";
 import { toRowFacts } from "../utils/toRowFacts";
 import type { QuizCardRowProps } from "./QuizCardRow.types";
@@ -37,7 +36,7 @@ export const QuizCardRow = ({ quiz }: QuizCardRowProps) => {
       className={`group flex w-full items-center gap-3 rounded-[20px] bg-gi-ash py-2 pr-3 pl-2 transition-colors duration-200 hover:bg-gi-ash-hover ${FOCUS_CLASS_NAME}`}
       {...motion.handlers}
     >
-      <QuizCardThumbnail
+      <QuizThumbnail
         slug={quiz.slug}
         name={name}
         colors={quiz.colors}
