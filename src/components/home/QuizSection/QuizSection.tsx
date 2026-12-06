@@ -9,11 +9,7 @@ import { QuizSectionList } from "./QuizSectionList/QuizSectionList";
 import { QuizSectionTabs } from "./QuizSectionTabs/QuizSectionTabs";
 import { getVisibleQuizzes } from "./utils/getVisibleQuizzes";
 
-export const QuizSection = ({
-  quizzes,
-  onShowMore,
-  onCreate,
-}: QuizSectionProps) => {
+export const QuizSection = ({ quizzes, onShowMore }: QuizSectionProps) => {
   const [activeTab, setActiveTab] = useState<QuizTab>(DEFAULT_QUIZ_TAB);
 
   return (
@@ -25,7 +21,7 @@ export const QuizSection = ({
         quizzes={getVisibleQuizzes(quizzes, activeTab)}
       />
 
-      <QuizSectionActions onShowMore={onShowMore} onCreate={onCreate} />
+      <QuizSectionActions onShowMore={onShowMore} />
     </div>
   );
 };

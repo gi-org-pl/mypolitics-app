@@ -6,5 +6,4 @@ export type QuizTab = "all" | QuizCategory;
 export interface QuizSectionProps {
   quizzes: QuizCatalogueEntry[];
   onShowMore: () => void;
-  onCreate: () => void;
 }

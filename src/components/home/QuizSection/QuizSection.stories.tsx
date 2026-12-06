@@ -23,7 +23,6 @@ const meta = {
   args: {
     quizzes: QUIZ_CATALOGUE,
     onShowMore: fn(),
-    onCreate: fn(),
   },
 } satisfies Meta<typeof QuizSection>;
 

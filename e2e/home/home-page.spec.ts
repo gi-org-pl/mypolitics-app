@@ -49,6 +49,13 @@ const WIDE_WINDOW = { width: 1280, height: 900 };
 const NARROW_WINDOW = { width: 360, height: 740 };
 // Twice the regular gap between two tabs: more than that is a hole in the row.
 const WIDEST_TAB_GAP = 16;
+const EDITOR_SECTION = "Zrób własny quiz";
+const EDITOR_OPEN = "Otwórz edytor";
+const EDITOR_LINE =
+  "Twoje pytania, Twoje wyniki - dla klasy, organizacji albo znajomych. Bez kodu.";
+// The widths the editor's section is checked at: the narrowest phone, a
+// common phone and a laptop.
+const EDITOR_WIDTHS = [320, 360, 1440];
 
 // Opens the home page and waits for the pictures it displays as well: one
 // that arrives late moves everything below it, and a click made at that moment
@@ -224,13 +231,26 @@ test.describe("Feature: Home page", () => {
       );
     });
 
-    await test.step("And the actions for more quizzes and for an own quiz", async () => {
+    await test.step("And the action for more quizzes, with no second way to create a quiz under the list", async () => {
       await expect(
         main.getByRole("button", { name: "Zobacz więcej" }),
       ).toBeVisible();
       await expect(
         main.getByRole("button", { name: "Stwórz własny" }),
+      ).toHaveCount(0);
+    });
+
+    await test.step("And the editor's section: one line, the button to the editor and the editor's drag and drop, standing at the drop under reduced motion", async () => {
+      const editor = main.getByRole("region", { name: EDITOR_SECTION });
+
+      await editor.scrollIntoViewIfNeeded();
+      await expect(editor.getByText(EDITOR_LINE)).toBeVisible();
+      await expect(
+        editor.getByRole("button", { name: EDITOR_OPEN }),
       ).toBeVisible();
+      await expect(
+        editor.getByTestId("home-editor-illustration"),
+      ).toHaveAttribute("data-frame", "dropped");
     });
   });
 
@@ -340,5 +360,54 @@ test.describe("Feature: Home page", () => {
     await test.step("Then they are on the page of that quiz", async () => {
       await expect(page).toHaveURL(LOGO_QUIZ_ADDRESS);
     });
+  });
+
+  test("Scenario: A visitor sees the editor's section at every width", async ({
+    page,
+  }) => {
+    for (const width of EDITOR_WIDTHS) {
+      await test.step(`Given the home page in a window ${width} px wide`, async () => {
+        await page.setViewportSize({ width, height: 900 });
+        await openHomePage(page);
+      });
+
+      const editor = page
+        .getByRole("main")
+        .getByRole("region", { name: EDITOR_SECTION });
+
+      await test.step("When they scroll to the editor's section", async () => {
+        await editor.scrollIntoViewIfNeeded();
+      });
+
+      await test.step("Then the drag and drop plays in its card, inside the section, and the page is as wide as the window", async () => {
+        const illustration = editor.getByTestId("home-editor-illustration");
+
+        await expect(illustration).toBeVisible();
+        await expect(illustration).not.toHaveAttribute("data-frame", "rest", {
+          timeout: 5000,
+        });
+
+        const [section, card] = await Promise.all([
+          editor.boundingBox(),
+          editor.getByTestId("home-editor-card").boundingBox(),
+        ]);
+
+        expect(section).not.toBeNull();
+        expect(card).not.toBeNull();
+        if (section && card) {
+          expect(card.x).toBeGreaterThanOrEqual(section.x);
+          expect(card.x + card.width).toBeLessThanOrEqual(
+            section.x + section.width,
+          );
+        }
+        expect(
+          await page.evaluate(
+            () =>
+              document.documentElement.scrollWidth <=
+              document.documentElement.clientWidth,
+          ),
+        ).toBe(true);
+      });
+    }
   });
 });

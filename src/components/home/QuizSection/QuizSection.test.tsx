@@ -27,19 +27,14 @@ const QUIZZES: QuizCatalogueEntry[] = [
 
 const renderSection = (quizzes: QuizCatalogueEntry[] = QUIZZES) => {
   const onShowMore = vi.fn();
-  const onCreate = vi.fn();
 
   renderWithI18n(
     <MemoryRouter>
-      <QuizSection
-        quizzes={quizzes}
-        onShowMore={onShowMore}
-        onCreate={onCreate}
-      />
+      <QuizSection quizzes={quizzes} onShowMore={onShowMore} />
     </MemoryRouter>,
   );
 
-  return { onShowMore, onCreate };
+  return { onShowMore };
 };
 
 const getTab = (name: string) => screen.getByRole("tab", { name });
@@ -75,15 +70,15 @@ describe("<QuizSection />", () => {
       );
     });
 
-    it("renders the actions below the list", () => {
+    it("renders the action for more quizzes below the list, and none for an own quiz", () => {
       renderSection();
 
       expect(
         screen.getByRole("button", { name: "Zobacz więcej" }),
       ).toBeInTheDocument();
       expect(
-        screen.getByRole("button", { name: "Stwórz własny" }),
-      ).toBeInTheDocument();
+        screen.queryByRole("button", { name: "Stwórz własny" }),
+      ).not.toBeInTheDocument();
     });
   });
 
@@ -172,21 +167,13 @@ describe("<QuizSection />", () => {
     });
   });
 
-  describe("when the actions are pressed", () => {
+  describe("when the action is pressed", () => {
     it("calls onShowMore for more quizzes", () => {
       const { onShowMore } = renderSection();
 
       fireEvent.click(screen.getByRole("button", { name: "Zobacz więcej" }));
 
       expect(onShowMore).toHaveBeenCalledTimes(1);
-    });
-
-    it("calls onCreate for an own quiz", () => {
-      const { onCreate } = renderSection();
-
-      fireEvent.click(screen.getByRole("button", { name: "Stwórz własny" }));
-
-      expect(onCreate).toHaveBeenCalledTimes(1);
     });
   });
 });
