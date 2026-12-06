@@ -28,6 +28,9 @@ export const QUIZ_LANDING_LOGOS: Record<string, QuizLogo> = {
 // 3-5 s; the comparison's steps are a little longer, for its walk.
 export const QUIZ_LEARN_STEP_MS = ILLUSTRATION_STEP_MS / 2;
 export const QUIZ_LEARN_COMPARISON_STEP_MS = 900;
+// The illustrations play in a loop (the owner's feedback, #606): they rest
+// this long on their last frame, the one that says the most, and start again.
+export const QUIZ_LEARN_LOOP_REST_MS = 2400;
 
 // How the parts of those illustrations move: eased in and out (as
 // `easeInOutCubic`), and not at all under reduced motion. A part that comes in

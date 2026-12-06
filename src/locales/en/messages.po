@@ -1608,8 +1608,8 @@ msgstr "All"
 msgid "Odpowiedź bez treści"
 msgstr "Answer without text"
 
-msgid "Sprawdź, gdzie jesteś"
-msgstr "See where you stand"
+#~ msgid "Sprawdź, gdzie jesteś"
+#~ msgstr "See where you stand"
 
 msgid "Zamknij menu nawigacji"
 msgstr "Close navigation menu"
@@ -2050,6 +2050,9 @@ msgstr "The quiz has very many categories"
 msgid "<0>{displayName} </0><1><2>—</2> {displayLeadName}</1>"
 msgstr "<0>{displayName} </0><1><2>—</2> {displayLeadName}</1>"
 
+msgid "Poznaj lepiej siebie i innych"
+msgstr "Get to know yourself and others better"
+
 msgid "Odwiedź nasz profil na X"
 msgstr "Visit our X profile"
 
@@ -2183,8 +2186,8 @@ msgctxt "checkpoint-stats-against"
 msgid "Pod prąd"
 msgstr "Against the current"
 
-msgid "Przykładowy wynik {number} z {count}"
-msgstr "Example result {number} of {count}"
+#~ msgid "Przykładowy wynik {number} z {count}"
+#~ msgstr "Example result {number} of {count}"
 
 msgctxt "checkpoint-axis-puzzle-ask"
 msgid "Jak myślisz?"
@@ -2406,8 +2409,8 @@ msgstr "A ranking: bars from the closest orientation to the farthest."
 msgid "Zgadzacie się w {score}%"
 msgstr "You agree on {score}%"
 
-msgid "Kim możesz być"
-msgstr "Who you can be"
+#~ msgid "Kim możesz być"
+#~ msgstr "Who you can be"
 
 msgid "Pobierz"
 msgstr "Download"

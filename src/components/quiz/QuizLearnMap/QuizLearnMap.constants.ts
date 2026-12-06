@@ -4,14 +4,14 @@ import { PLACEHOLDER_COLORS } from "@/constants/illustration";
 import type { QuizLearnMapAnswerShape } from "./QuizLearnMap.types";
 
 // Where the dot stands after each answer: it starts in the middle and every
-// answer moves it a step; all of it stays within the centre level (under a
-// third of each axis), so no quadrant is filled on the way, and it settles
-// near the middle.
+// answer throws it far across the map - bigger moves than real answers make,
+// for the presentation (the owner's feedback, #606) - and it settles near the
+// middle, where the module names the centre.
 export const MAP_POINTS: readonly CompassMapPoint[] = [
   { x: 0, y: 0 },
-  { x: 0.24, y: 0.18 },
-  { x: -0.16, y: 0.24 },
-  { x: 0.2, y: -0.14 },
+  { x: 0.62, y: 0.5 },
+  { x: -0.58, y: 0.42 },
+  { x: 0.46, y: -0.6 },
   { x: 0.08, y: 0.06 },
 ];
 

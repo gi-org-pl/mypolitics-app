@@ -1,6 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 
 import { OrientationAvatar } from "@/components/shared/OrientationAvatar/OrientationAvatar";
+
 import {
   ACTIVE_CLASS_NAME,
   CHIP_CLASS_NAME,
@@ -8,8 +9,9 @@ import {
 } from "./QuizExampleChip.constants";
 import type { QuizExampleChipProps } from "./QuizExampleChip.types";
 
-// One example's chip: the avatar of what leads it (40 px), or a disc in its
-// colour (32 px) for a quiz without avatars, and its name. Filled while its
+// One example's chip: the symbol of what leads it - its avatar, or a disc in
+// its colour for a quiz without avatars - and its name. On a phone the name
+// is read out but not shown, so the chip is the symbol alone. Filled while its
 // example is shown.
 export const QuizExampleChip = ({
   leader,
@@ -29,9 +31,11 @@ export const QuizExampleChip = ({
       <OrientationAvatar
         imageUrl={leader?.imageUrl}
         color={leader?.color}
-        size={leader?.imageUrl ? "large" : "regular"}
+        size="example"
       />
-      {leader?.name ?? t`Przykład ${number}`}
+      <span className="max-md:sr-only">
+        {leader?.name ?? t`Przykład ${number}`}
+      </span>
     </button>
   );
 };
