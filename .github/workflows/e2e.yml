@@ -90,10 +90,10 @@ jobs:
     if: needs.changes.outputs.run == 'true'
     permissions:
       contents: read
-    # A full commit SHA, like frontend-ci in build-frontend.yml. The head of
-    # gi-org-pl/frontend-workflows#26 (jobs per project and shard), until it
-    # is merged and released.
-    uses: gi-org-pl/frontend-workflows/.github/workflows/frontend-e2e.yml@ddff910c856e51cc456ec7aaac0fee46dfb8089a # PR #26
+    # A full commit SHA, like frontend-ci in build-frontend.yml: main of
+    # gi-org-pl/frontend-workflows after #26 (jobs per project and shard),
+    # until it is released.
+    uses: gi-org-pl/frontend-workflows/.github/workflows/frontend-e2e.yml@9c13293d515051b6cb174b85839ec5a0cf3246af # main after frontend-workflows#26
     with:
       install_args: --network-concurrency 1
       projects: chromium firefox webkit
