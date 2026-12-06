@@ -39,6 +39,8 @@ export const createLazyAuthClient = (
       (await client()).confirmPasswordReset(submission),
     acceptTerms: async (termsVersion) =>
       (await client()).acceptTerms(termsVersion),
+    updateAccount: async (changes) => (await client()).updateAccount(changes),
+    signOutEverywhere: async () => (await client()).signOutEverywhere(),
     signOut: async () => (await client()).signOut(),
   };
 };

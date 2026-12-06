@@ -1,6 +1,6 @@
 import { act, fireEvent, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import type { Account } from "@/types/auth";
 import { createAuthAccount } from "@/utils/vitest/auth/createAuthAccount";
@@ -135,6 +135,47 @@ describe("HeaderAccountMenu", () => {
       expect(
         screen.queryByRole("link", { name: "Moderacja" }),
       ).not.toBeInTheDocument();
+    });
+  });
+
+  describe("given a build with the editor", () => {
+    afterEach(() => {
+      vi.unstubAllEnvs();
+    });
+
+    it("leads to the person's quizzes and their account", () => {
+      vi.stubEnv("VITE_EDITOR", "true");
+      const { pill } = renderMenu();
+
+      fireEvent.click(pill);
+
+      const menu = screen.getByRole("group", { name: "Konto" });
+      expect(
+        within(menu).getByRole("link", { name: "Moje quizy" }),
+      ).toHaveAttribute("href", "/editor");
+      expect(within(menu).getByRole("link", { name: "Konto" })).toHaveAttribute(
+        "href",
+        "/account",
+      );
+    });
+  });
+
+  describe("given a build without the editor", () => {
+    afterEach(() => {
+      vi.unstubAllEnvs();
+    });
+
+    it("leads to the account only", () => {
+      vi.stubEnv("VITE_EDITOR", "");
+      const { pill } = renderMenu();
+
+      fireEvent.click(pill);
+
+      const menu = screen.getByRole("group", { name: "Konto" });
+      expect(
+        within(menu).queryByRole("link", { name: "Moje quizy" }),
+      ).not.toBeInTheDocument();
+      expect(within(menu).getByRole("link", { name: "Konto" })).toBeVisible();
     });
   });
 });

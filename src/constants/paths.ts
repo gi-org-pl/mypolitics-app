@@ -39,6 +39,9 @@ export const PATHS = {
   // The page that sends a link to set a new password, and that sets it when
   // the link of the e-mail opens it (`#token=`). The API's e-mails use it.
   passwordReset: "/password-reset",
+  // The account of the signed-in person: how they sign in and their
+  // settings.
+  account: "/account",
   // Where the link of the confirmation e-mail leads (`#token=`).
   verifyEmail: "/account/verify",
   // The old address of the sign-in page, kept as a redirect to it.
