@@ -21,6 +21,9 @@ export const AVATAR_SIZE_CLASS_NAMES: Record<OrientationAvatarSize, string> = {
   card: "size-9 md:size-11",
   // The one orientation in the thumbnail of a quiz's row in a list: 44 px.
   thumbnail: "size-11",
+  // The orientation in a small thumbnail of a quiz (the tile of all quizzes):
+  // 30 px.
+  smallThumbnail: "size-7.5",
   // The row of orientations along the bottom edge of a wide band (the hero
   // of the home page): 40 px on a phone, 52 px from the tablet up.
   band: "size-10 md:size-13",
