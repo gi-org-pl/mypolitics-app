@@ -1,7 +1,8 @@
 import { useLingui } from "@lingui/react/macro";
 import { useEffect, useState } from "react";
 
-import type { IdentityProvider } from "@/types/auth";
+import { ACCOUNT_TERMS_VERSION } from "@/constants/auth";
+import type { AccountSetup, IdentityProvider } from "@/types/auth";
 import { rememberSignInReturn } from "@/utils/auth/signInReturn";
 import { toAccountLanguage } from "@/utils/auth/toAccountLanguage";
 import { useAuthSession } from "@/utils/auth/useAuthSession";
@@ -11,29 +12,40 @@ import type { SignInFlowActions, SignInFlowState } from "../SignInFlow.types";
 
 interface SignInFlowOptions {
   returnTo: string;
+  // The API sent the person back asking for the declarations of a new
+  // account: the flow opens on the step.
+  isSetupAsked?: boolean;
   onBusyChange?: (isBusy: boolean) => void;
 }
 
+const CHOOSE: SignInFlowState = { step: "choose" };
+const SETUP: SignInFlowState = { step: "setup", isWaiting: false };
+
 // The sign-in with a provider: the page leaves for the API's address, which
 // leads to the provider and back to the site; the tab remembers where to go
-// on from there. The card shows the provider as waiting until the browser
-// has gone, and a second press does nothing.
+// on from there. A first sign-in comes back asking for the declarations of a
+// new account: the step collects them and the sign-in starts again with
+// them. The card or the step waits until the browser has gone, and a second
+// press does nothing.
 export const useSignInFlow = ({
   returnTo,
+  isSetupAsked = false,
   onBusyChange,
 }: SignInFlowOptions): { state: SignInFlowState } & SignInFlowActions => {
   const { client } = useAuthSession();
   const { i18n } = useLingui();
-  const [state, setState] = useState<SignInFlowState>({});
+  const [state, setState] = useState<SignInFlowState>(
+    isSetupAsked ? SETUP : CHOOSE,
+  );
 
   // A browser that kept the page in its cache shows it again as it was left
   // when the person comes back from the provider with the back button: the
-  // card is ready for a new press, not waiting.
+  // card or the step is ready for a new press, not waiting.
   useEffect(() => {
     const onPageShow = (event: PageTransitionEvent) => {
       if (!event.persisted) return;
 
-      setState({});
+      setState((current) => (current.step === "setup" ? SETUP : CHOOSE));
       onBusyChange?.(false);
     };
 
@@ -42,16 +54,39 @@ export const useSignInFlow = ({
     return () => window.removeEventListener("pageshow", onPageShow);
   }, [onBusyChange]);
 
-  const chooseProvider = (provider: IdentityProvider) => {
-    if (state.waitingFor) return;
-
-    setState({ waitingFor: provider });
+  const leaveFor = (url: string) => {
     onBusyChange?.(true);
     rememberSignInReturn(returnTo);
-    goToUrl(
-      client.getGoogleSignInUrl({ language: toAccountLanguage(i18n.locale) }),
+    goToUrl(url);
+  };
+
+  const language = toAccountLanguage(i18n.locale);
+
+  const chooseProvider = (provider: IdentityProvider) => {
+    if (state.step !== "choose" || state.waitingFor) return;
+
+    setState({ step: "choose", waitingFor: provider });
+    leaveFor(client.getGoogleSignInUrl({ language }));
+  };
+
+  // The declarations are part of the setup's type; the address carries them
+  // as the API asks: the current terms version and the age.
+  const completeSetup = (_setup: AccountSetup) => {
+    if (state.step !== "setup" || state.isWaiting) return;
+
+    setState({ step: "setup", isWaiting: true });
+    leaveFor(
+      client.getGoogleSignInUrl({
+        language,
+        termsVersion: ACCOUNT_TERMS_VERSION,
+        isAtLeast16: true,
+      }),
     );
   };
 
-  return { state, chooseProvider };
+  const cancelSetup = () => {
+    if (state.step === "setup" && !state.isWaiting) setState(CHOOSE);
+  };
+
+  return { state, chooseProvider, completeSetup, cancelSetup };
 };

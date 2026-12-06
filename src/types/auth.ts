@@ -23,11 +23,10 @@ export type AuthSession =
   | { status: "signed-out" }
   | { status: "signed-in"; account: Account };
 
-// What the step after a first Google sign-in collects (#574). The two
-// declarations are part of the type so that it can never be sent without
-// them.
+// What the step after a first Google sign-in collects: the two
+// declarations a new account needs. They are part of the type so that the
+// sign-in can never start again without them.
 export interface AccountSetup {
-  displayName: string; // already cleaned and valid
   isAgeDeclared: true;
   hasAcceptedTerms: true;
 }

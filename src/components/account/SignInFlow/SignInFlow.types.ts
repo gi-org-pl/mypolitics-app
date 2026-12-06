@@ -1,5 +1,5 @@
 import type { AuthCardLayout } from "@/components/account/AuthCard/AuthCard.types";
-import type { IdentityProvider, SignInError } from "@/types/auth";
+import type { AccountSetup, IdentityProvider, SignInError } from "@/types/auth";
 
 export interface SignInFlowProps {
   heading: string; // the page's or the dialog's
@@ -8,6 +8,8 @@ export interface SignInFlowProps {
   returnTo: string;
   // Why the last sign-in did not work, shown until the next press.
   error?: SignInError;
+  // The API asked for the declarations of a new account: open on the step.
+  isSetupAsked?: boolean;
   headingLevel?: 1 | 2;
   cardLayout?: AuthCardLayout;
   headingId?: string;
@@ -18,11 +20,14 @@ export interface SignInFlowProps {
   onBusyChange?: (isBusy: boolean) => void;
 }
 
-// The card before a provider is chosen, and while the page leaves for it.
-export interface SignInFlowState {
-  waitingFor?: IdentityProvider;
-}
+// The card before a provider is chosen, and while the page leaves for it;
+// the step of a first sign-in, and while the page leaves with it.
+export type SignInFlowState =
+  | { step: "choose"; waitingFor?: IdentityProvider }
+  | { step: "setup"; isWaiting: boolean };
 
 export interface SignInFlowActions {
   chooseProvider: (provider: IdentityProvider) => void;
+  completeSetup: (setup: AccountSetup) => void;
+  cancelSetup: () => void;
 }
