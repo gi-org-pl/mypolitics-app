@@ -1,4 +1,4 @@
-export interface AccountSetupFormConsentsProps {
+export interface AccountConsentsProps {
   ids: {
     age: string;
     ageMessage: string;

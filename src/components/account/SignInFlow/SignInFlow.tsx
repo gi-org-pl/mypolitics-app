@@ -3,16 +3,18 @@ import { MfaCodeForm } from "@/components/account/MfaCodeForm/MfaCodeForm";
 import { SignInPanel } from "@/components/account/SignInPanel/SignInPanel";
 import { PATHS } from "@/constants/paths";
 import type { SignInFlowProps } from "./SignInFlow.types";
+import { SignInFlowSignUp } from "./SignInFlowSignUp/SignInFlowSignUp";
 import { usePasswordSignIn } from "./utils/usePasswordSignIn";
 import { useSignInFlow } from "./utils/useSignInFlow";
 
-// The sign-in card, the step of a first Google sign-in, the code step of a
-// password sign-in, and what their buttons do. The sign-in page and the auth
+// The sign-in card (or the registration card), the step of a first Google
+// sign-in, the code step of a password sign-in, and what their buttons do. The sign-in page and the auth
 // dialog both show it, so a change to the flow is a change to both.
 export const SignInFlow = ({
   heading,
   description,
   returnTo,
+  mode = "sign-in",
   error,
   isSetupAsked,
   headingLevel,
@@ -43,6 +45,21 @@ export const SignInFlow = ({
         privacyHref={PATHS.privacy}
         onSubmit={flow.completeSetup}
         onCancel={flow.cancelSetup}
+      />
+    );
+  }
+
+  const next = returnTo === PATHS.home ? undefined : returnTo;
+
+  if (mode === "sign-up") {
+    return (
+      <SignInFlowSignUp
+        heading={heading}
+        description={description}
+        signInHref={PATHS.signIn(next)}
+        waitingFor={state.waitingFor}
+        headingLevel={headingLevel}
+        onProviderSelect={flow.chooseProvider}
       />
     );
   }
@@ -81,7 +98,7 @@ export const SignInFlow = ({
       }}
       termsHref={PATHS.terms}
       privacyHref={PATHS.privacy}
-      signUpHref={PATHS.signUp(returnTo === PATHS.home ? undefined : returnTo)}
+      signUpHref={PATHS.signUp(next)}
       passwordResetHref={PATHS.passwordReset}
       {...cardProps}
       onProviderSelect={flow.chooseProvider}
