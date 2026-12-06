@@ -138,34 +138,40 @@ test.describe("Feature: The landing page of a quiz", () => {
         }),
       ).toBeVisible();
       await expect(examples.getByRole("button")).toHaveText([
-        "Pragmatyczny centrysta",
+        "Liberalny demokrata",
         "Zielony postępowiec",
-        "Narodowy konserwatysta",
+        "Pragmatyczny centrysta",
       ]);
       await expect(examples.getByRole("button").first()).toHaveAttribute(
         "aria-pressed",
         "true",
       );
       await expect(
-        page.getByRole("heading", {
-          level: 1,
-          name: "Pragmatyczny centrysta",
-        }),
+        page
+          .getByRole("heading", {
+            level: 3,
+            name: "Liberalny demokrata",
+          })
+          .first(),
       ).toBeVisible();
+      // The quiz's name is the page's one h1; the example's is below it.
+      await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
     });
 
     await test.step("When they choose the third example", async () => {
       await examples
-        .getByRole("button", { name: "Narodowy konserwatysta" })
+        .getByRole("button", { name: "Pragmatyczny centrysta" })
         .click();
     });
 
     await test.step("Then its result is shown in place, without leaving the page", async () => {
       await expect(
-        page.getByRole("heading", {
-          level: 1,
-          name: "Narodowy konserwatysta",
-        }),
+        page
+          .getByRole("heading", {
+            level: 3,
+            name: "Pragmatyczny centrysta",
+          })
+          .first(),
       ).toBeVisible();
       await expect(page).toHaveURL(LANDING_PATH);
     });
@@ -195,6 +201,7 @@ test.describe("Feature: The landing page of a quiz", () => {
         "Zielony postępowiec",
         "Narodowy konserwatysta",
         "Pragmatyczny centrysta",
+        "Liberalny demokrata",
       ]);
     });
   });

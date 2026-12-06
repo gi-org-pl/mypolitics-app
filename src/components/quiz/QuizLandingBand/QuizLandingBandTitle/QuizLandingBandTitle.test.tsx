@@ -19,6 +19,16 @@ describe("<QuizLandingBandTitle />", () => {
     });
   });
 
+  describe("given a quiz without a logo and without a name", () => {
+    it("names the heading by a generic name, never leaving it empty", () => {
+      renderWithI18n(<QuizLandingBandTitle name=" " />);
+
+      expect(
+        screen.getByRole("heading", { level: 1, name: "Quiz myPolitics" }),
+      ).toBeInTheDocument();
+    });
+  });
+
   describe("given a quiz with a logo", () => {
     it("shows the logo in white, with the name as the heading's name", () => {
       renderWithI18n(

@@ -15,7 +15,8 @@ import { getPosterModules } from "./utils/getPosterModules";
 
 // One example result as a poster: the real header and modules of the result
 // screen, at their own size, on the sheet of a result (at most 712 px wide).
-// The header's tabs have nothing to switch to here, so they are not shown.
+// The header's tabs have nothing to switch to here, so they are not shown,
+// and the result is named under the section's heading, not as the page's.
 // On a phone the poster first shows the short modules, and the rest opens in
 // place.
 export const QuizExamplePoster = ({
@@ -36,6 +37,7 @@ export const QuizExamplePoster = ({
       {resolved.header && (
         <ResultsHeader
           {...resolved.header}
+          headingLevel={3}
           activeTab="results"
           onTabChange={doNothing}
         />

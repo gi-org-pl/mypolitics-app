@@ -25,7 +25,8 @@ const renderSection = () =>
   );
 
 const getPosterName = () =>
-  screen.getByRole("heading", { level: 1 }).textContent;
+  // The header comes first; the modules under it have headings of their own.
+  screen.getAllByRole("heading", { level: 3 })[0].textContent;
 
 const getChip = (index: number) =>
   screen.getByRole("button", { name: examples[index].leader?.name });
