@@ -12,7 +12,8 @@ import { toAdminAccountParams } from "./toAdminAccountParams";
 
 // The filters of the account list, kept in the address: typing replaces the
 // address, a status, a role or a page adds a step to the history. A new
-// search, status or role starts again from the first page. Each change
+// search, status or role starts again from the first page; `replacePage`
+// corrects the page in place. Each change
 // starts from the last address asked for, not from the one of the last
 // render, so changes made one right after another all stay.
 export const useAdminAccountQuery = () => {
@@ -42,5 +43,6 @@ export const useAdminAccountQuery = () => {
     setStatus: (status?: AccountStatus) => go({ status }, false),
     setRole: (role?: AccountRole) => go({ role }, false),
     setPage: (page: number) => go({ page }, false),
+    replacePage: (page: number) => go({ page }, true),
   };
 };

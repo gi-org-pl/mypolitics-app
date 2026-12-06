@@ -1,29 +1,34 @@
-import { screen } from "@testing-library/react";
+import { fireEvent, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
-import { GlossaryProvider } from "@/components/shared/GlossaryProvider/GlossaryProvider";
+import {
+  createTestDraft,
+  ORIENTATION_A,
+  ORIENTATION_B,
+} from "@/utils/quiz-draft/quizDraft.fixtures";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
+import { BasicsScene } from "../EditorBasicsTab.fixtures";
 import { BasicsPool } from "./BasicsPool";
 
 const groups = [
   {
     id: "idea",
     label: "Idee",
-    orientations: [{ id: "a", name: "Wolny rynek" }],
+    orientations: [{ id: ORIENTATION_A, name: "Wolny rynek" }],
   },
   {
     id: "pole",
     label: "Bieguny",
-    orientations: [{ id: "b", name: "Miasto pieszych" }],
+    orientations: [{ id: ORIENTATION_B, name: "Miasto pieszych" }],
   },
 ];
 
 const setup = (isPhone: boolean) =>
   renderWithI18n(
-    <GlossaryProvider sampleQuizHref="/">
+    <BasicsScene draft={createTestDraft()}>
       <BasicsPool groups={groups} isPhone={isPhone} />
-    </GlossaryProvider>,
+    </BasicsScene>,
   );
 
 describe("<BasicsPool />", () => {
@@ -54,12 +59,35 @@ describe("<BasicsPool />", () => {
   });
 
   describe("when + Nowa is pressed", () => {
-    it("changes nothing yet", () => {
+    it("opens the form for a new orientation", () => {
       setup(false);
 
-      screen.getByRole("button", { name: "Nowa" }).click();
+      fireEvent.click(screen.getByRole("button", { name: "Nowa" }));
 
-      expect(screen.getByText("Wolny rynek")).toBeVisible();
+      expect(screen.getByText("Nowa orientacja")).toBeInTheDocument();
+    });
+  });
+
+  describe("when a pill is pressed", () => {
+    it("opens the form for its orientation", () => {
+      setup(true);
+
+      fireEvent.click(
+        screen.getByRole("button", { name: "Edytuj orientację: Wolny rynek" }),
+      );
+
+      expect(screen.getByText("Edytuj orientację")).toBeInTheDocument();
+    });
+  });
+
+  describe("when the form is closed", () => {
+    it("takes it away", () => {
+      setup(false);
+
+      fireEvent.click(screen.getByRole("button", { name: "Nowa" }));
+      fireEvent.click(screen.getByRole("button", { name: "Anuluj" }));
+
+      expect(screen.queryByRole("dialog")).toBeNull();
     });
   });
 });

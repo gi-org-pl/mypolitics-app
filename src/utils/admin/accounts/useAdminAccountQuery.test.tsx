@@ -88,6 +88,19 @@ describe("useAdminAccountQuery()", () => {
     });
   });
 
+  describe("when the page is corrected", () => {
+    it("keeps the filters and replaces the address", async () => {
+      const { result, location, action } = setup(
+        "/admin/accounts?q=ala&page=99",
+      );
+
+      await act(async () => result.current.replacePage(3));
+
+      expect(location()?.search).toBe("?q=ala&page=3");
+      expect(action()).toBe("REPLACE");
+    });
+  });
+
   describe("when a search is typed right after a role, before a render", () => {
     it("keeps the role", async () => {
       const { result, location } = setup("/admin/accounts");
