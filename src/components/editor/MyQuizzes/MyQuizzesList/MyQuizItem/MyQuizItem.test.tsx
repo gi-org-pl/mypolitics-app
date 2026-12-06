@@ -121,9 +121,12 @@ describe("<MyQuizItem />", () => {
     });
   });
 
-  describe("given a returned quiz whose copy did not work", () => {
+  describe.each([
+    "card",
+    "row",
+  ] as const)("given a returned quiz whose copy did not work (%s)", (layout) => {
     it("keeps the note's panel and adds the failure under the note", () => {
-      render(RETURNED, "card", {
+      render(RETURNED, layout, {
         failure: { quizKey: "account-a1", kind: "copy", retry: vi.fn() },
       });
 
@@ -142,6 +145,16 @@ describe("<MyQuizItem />", () => {
       expect(
         screen.getByRole("button", { name: "Więcej: Miasto" }),
       ).toBeDisabled();
+    });
+  });
+
+  describe("given a returned quiz without a title", () => {
+    it("names its 'Popraw' as the list does", () => {
+      render({ ...RETURNED, title: undefined });
+
+      expect(
+        screen.getByRole("button", { name: "Popraw: Bez tytułu" }),
+      ).toBeVisible();
     });
   });
 });

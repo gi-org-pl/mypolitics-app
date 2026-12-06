@@ -66,4 +66,19 @@ describe("<MyQuizzesImportButton />", () => {
       expect(button).toHaveAttribute("aria-busy", "true");
     });
   });
+
+  describe("when the browser gives no file list", () => {
+    it("hands nothing over", () => {
+      const onImport = vi.fn();
+      const { container } = renderWithI18n(
+        <MyQuizzesImportButton isImporting={false} onImport={onImport} />,
+      );
+      const picker = input(container) as HTMLInputElement;
+
+      Object.defineProperty(picker, "files", { value: null });
+      fireEvent.change(picker);
+
+      expect(onImport).not.toHaveBeenCalled();
+    });
+  });
 });

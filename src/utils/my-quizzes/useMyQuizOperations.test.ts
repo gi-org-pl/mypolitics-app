@@ -92,6 +92,13 @@ describe("useMyQuizOperations()", () => {
       expect(downloadTextFile).not.toHaveBeenCalled();
     });
 
+    it("answers false when the store throws", async () => {
+      const store = await storeWithDraft();
+      vi.spyOn(store, "load").mockRejectedValue(new Error("blocked"));
+
+      expect(await render(store).exportFile(DRAFT_ID)).toBe(false);
+    });
+
     it("answers false when the file cannot be made", async () => {
       const store = await storeWithDraft();
       vi.mocked(exportDraft).mockRejectedValueOnce(new Error("blob"));
@@ -124,6 +131,13 @@ describe("useMyQuizOperations()", () => {
       expect((await store.list())[0].status).toBe("draft");
     });
 
+    it("answers false when the draft cannot be read", async () => {
+      const store = await storeWithDraft("in_review");
+      vi.spyOn(store, "load").mockRejectedValue(new Error("blocked"));
+
+      expect(await render(store).withdrawDraft(DRAFT_ID)).toBe(false);
+    });
+
     it("answers false for a draft that does not wait", async () => {
       const store = await storeWithDraft("draft");
 
@@ -134,6 +148,13 @@ describe("useMyQuizOperations()", () => {
       expect(
         await render(createMemoryDraftStore()).withdrawDraft(DRAFT_ID),
       ).toBe(false);
+    });
+
+    it("answers false when the store throws", async () => {
+      const store = await storeWithDraft("in_review");
+      vi.spyOn(store, "withdraw").mockRejectedValue(new Error("blocked"));
+
+      expect(await render(store).withdrawDraft(DRAFT_ID)).toBe(false);
     });
   });
 

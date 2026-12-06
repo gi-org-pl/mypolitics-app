@@ -168,4 +168,19 @@ describe("duplicateDraft()", () => {
       expect(copy?.source?.importedAt).toEqual(expect.any(String));
     });
   });
+
+  describe("given a local image whose file is gone", () => {
+    it("leaves the image out of the copy", async () => {
+      const store = createMemoryDraftStore();
+      await storeDraft(store);
+      vi.spyOn(store, "getAsset").mockResolvedValue(undefined);
+
+      const copy = await duplicateDraft(store, DRAFT_ID, OPTIONS);
+
+      expect(copy?.assets.map(({ uri }) => uri)).toEqual([
+        "https://cdn.example.org/logo.png",
+      ]);
+      expect(copy?.config).toEqual([]);
+    });
+  });
 });
