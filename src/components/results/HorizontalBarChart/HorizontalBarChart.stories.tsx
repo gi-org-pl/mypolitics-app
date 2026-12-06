@@ -185,7 +185,7 @@ const orientationCategories: RankedCategory[] = [
 
 const friend = createOrientation("friend", "Ania", {
   type: "person",
-  color: "#004554",
+  color: "oklch(76.5% 0.177 163.223)", // the first tint of a comparison
   imageUrl: createPortraitUrl("#004554"),
 });
 

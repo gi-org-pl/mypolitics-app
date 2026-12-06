@@ -47,6 +47,17 @@ describe("<SummaryPeople />", () => {
 
       expect(onAdd).toHaveBeenCalledOnce();
     });
+
+    it("overlaps the last person the way the people overlap each other", () => {
+      renderWithI18n(
+        <SummaryPeople people={[taker]} size="regular" onAdd={vi.fn()} />,
+      );
+
+      expect(screen.getByRole("list")).toHaveClass("-space-x-3");
+      expect(screen.getByRole("button", { name: "Dodaj osobę" })).toHaveClass(
+        "-ml-3",
+      );
+    });
   });
 
   describe("given no room for one more", () => {

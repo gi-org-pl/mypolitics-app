@@ -9,25 +9,44 @@ import type { SignInPanelErrorProps } from "./SignInPanelError.types";
 // under it stay available for the next attempt.
 export const SignInPanelError = ({ error }: SignInPanelErrorProps) => {
   const { t, i18n } = useLingui();
-  let title: string;
-  let text: string;
+  const provider = "provider" in error ? getAuthProvider(error.provider) : null;
+  const name = provider?.name ?? "";
+  const inflectedName = provider ? i18n._(provider.inflectedName) : "";
 
-  if (error.kind === "failed") {
-    title = t`Coś poszło nie tak`;
-    text = t`Nie udało się zalogować. Spróbuj jeszcze raz.`;
-  } else {
-    const provider = getAuthProvider(error.provider);
-    const name = provider.name;
-    const inflectedName = i18n._(provider.inflectedName);
-
-    if (error.kind === "window-closed") {
-      title = t`Logowanie przerwane`;
-      text = t`Okno ${inflectedName} zostało zamknięte przed końcem logowania. Spróbuj jeszcze raz.`;
-    } else {
-      title = t`${name} nie odpowiada`;
-      text = t`Nie udało się zalogować przez ${inflectedName}. Spróbuj za chwilę albo wybierz inny sposób.`;
-    }
-  }
+  const texts: Record<
+    SignInPanelErrorProps["error"]["kind"],
+    [string, string]
+  > = {
+    cancelled: [
+      t`Logowanie przerwane`,
+      t`Logowanie przez ${inflectedName} zostało przerwane. Spróbuj jeszcze raz.`,
+    ],
+    "provider-failed": [
+      t`${name} nie odpowiada`,
+      t`Nie udało się zalogować przez ${inflectedName}. Spróbuj za chwilę.`,
+    ],
+    "address-unverified": [
+      t`Adres e-mail niepotwierdzony`,
+      t`${name} nie potwierdził adresu e-mail tego konta, więc nie możemy go użyć do logowania.`,
+    ],
+    "account-mismatch": [
+      t`Inne konto ${name}`,
+      t`Ten adres e-mail jest już połączony z innym kontem ${name}. Zaloguj się tamtym kontem.`,
+    ],
+    suspended: [
+      t`Konto zawieszone`,
+      t`To konto jest zawieszone. Napisz do nas: biuro@mypolitics.pl.`,
+    ],
+    "mfa-enabled": [
+      t`Logowanie dwuetapowe`,
+      t`To konto ma logowanie dwuetapowe, więc nie można się do niego zalogować przez ${inflectedName}.`,
+    ],
+    failed: [
+      t`Coś poszło nie tak`,
+      t`Nie udało się zalogować. Spróbuj jeszcze raz.`,
+    ],
+  };
+  const [title, text] = texts[error.kind];
 
   return (
     <div

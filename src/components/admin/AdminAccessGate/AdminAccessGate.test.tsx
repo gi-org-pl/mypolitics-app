@@ -16,7 +16,7 @@ const renderGate = (access: AdminAccess) =>
           element={
             <AdminAccessGate
               access={access}
-              signInPath="/login?next=%2Fadmin"
+              signInPath="/sign-in?next=%2Fadmin"
               onGoogleSignIn={vi.fn()}
               onRetry={vi.fn()}
             >
@@ -24,7 +24,7 @@ const renderGate = (access: AdminAccess) =>
             </AdminAccessGate>
           }
         />
-        <Route path="/login" element={<p>Logowanie</p>} />
+        <Route path="/sign-in" element={<p>Logowanie</p>} />
       </Routes>
     </MemoryRouter>,
   );

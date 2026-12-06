@@ -15,7 +15,7 @@ const meta: Meta<typeof AdminAccessGate> = {
     ),
   ],
   args: {
-    signInPath: "/login",
+    signInPath: "/sign-in",
     onGoogleSignIn: fn(),
     onRetry: fn(),
     children: null,

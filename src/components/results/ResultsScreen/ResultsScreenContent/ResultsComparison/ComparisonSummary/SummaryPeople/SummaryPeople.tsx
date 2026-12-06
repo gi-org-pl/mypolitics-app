@@ -10,7 +10,8 @@ import { ADD_PLACE_SIZE_CLASS_NAMES } from "./SummaryPeople.constants";
 import type { SummaryPeopleProps } from "./SummaryPeople.types";
 
 // The people of a comparison, overlapping, the taker first - and after them,
-// while there is room for one more, the dashed place that adds a person.
+// while there is room for one more, the dashed place that adds a person,
+// overlapping the last of them the same way: one more can join the group.
 export const SummaryPeople = ({ people, size, onAdd }: SummaryPeopleProps) => {
   const { t } = useLingui();
 
@@ -27,7 +28,7 @@ export const SummaryPeople = ({ people, size, onAdd }: SummaryPeopleProps) => {
         <button
           type="button"
           aria-label={t`Dodaj osobę`}
-          className={`ml-1.5 flex shrink-0 cursor-pointer items-center justify-center rounded-full border-2 border-dashed border-gi-dark-ash bg-white text-gi-light-primary hover:bg-gi-ash-hover ${ADD_PLACE_SIZE_CLASS_NAMES[size]} ${FOCUS_CLASS_NAME}`}
+          className={`-ml-3 flex shrink-0 cursor-pointer items-center justify-center rounded-full border-2 border-dashed border-gi-dark-ash bg-white text-gi-light-primary hover:bg-gi-ash-hover ${ADD_PLACE_SIZE_CLASS_NAMES[size]} ${FOCUS_CLASS_NAME}`}
           onClick={onAdd}
         >
           <span

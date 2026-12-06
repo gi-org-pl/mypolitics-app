@@ -22,7 +22,9 @@ describe("<QuizClosingBand />", () => {
       </MemoryRouter>,
     );
 
-    expect(screen.getByText("Sprawdź, gdzie jesteś")).toBeInTheDocument();
+    expect(
+      screen.getByText("Poznaj lepiej siebie i innych"),
+    ).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Rozwiąż quiz" })).toHaveAttribute(
       "href",
       "/surveys/mypolitics",

@@ -35,6 +35,10 @@ export const COMPARISON_TINTS: readonly string[] = [
   "oklch(84.1% 0.238 128.85)", // --color-lime-400
 ];
 
+// The longest name a friend can be given, also by a comparison link. Longer
+// names would only wrap over more lines of the summary.
+export const FRIEND_NAME_MAX_LENGTH = 40;
+
 // The letters friends are told apart by, by their slot: "Znajomy A", ...
 export const COMPARISON_LETTERS: readonly string[] = [
   "A",
