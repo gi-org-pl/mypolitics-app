@@ -1,9 +1,16 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn, userEvent, within } from "storybook/test";
 
+import { COMPARISON_TINTS } from "@/constants/comparison";
 import type { Orientation } from "@/types/orientation";
+import type { CompassPlanePoint, NolanAxisValues } from "@/types/results";
+import { getNolanPosition } from "@/utils/results/getNolanPosition";
 
-import { RESULT_CONTRIBUTIONS } from "./ContributionsDialog/ContributionsDialog.fixtures";
+import {
+  RESULT_CONTRIBUTIONS,
+  RESULT_REGION,
+  RESULT_WITH_REGION,
+} from "./ContributionsDialog/ContributionsDialog.fixtures";
 import { NolanChart } from "./NolanChart";
 import type {
   NolanAxis,
@@ -145,6 +152,52 @@ const friend: Orientation = {
   name: "Rafał",
   imageUrl: FRIEND_IMAGE,
 };
+
+// An uncertainty region of 24 points around the position the side values
+// give, wider one way than the other and a little uneven, as a spread
+// result's region is; kept on the map.
+const createRegion = (
+  horizontal: NolanAxisValues,
+  vertical: NolanAxisValues,
+  [radiusX, radiusY]: [number, number],
+): CompassPlanePoint[] => {
+  const centre = getNolanPosition(horizontal, vertical) ?? { x: 0, y: 0 };
+
+  return Array.from({ length: 24 }, (_, index) => {
+    const angle = (index / 24) * 2 * Math.PI;
+    const wobble = 1 + 0.12 * Math.sin(3 * angle);
+    const clamp = (value: number) => Math.max(-1, Math.min(1, value));
+
+    return {
+      x: clamp(centre.x + radiusX * wobble * Math.cos(angle)),
+      y: clamp(centre.y + radiusY * wobble * Math.sin(angle)),
+    };
+  });
+};
+
+// Friends of a comparison, each in the tint of their slot.
+const createFriend = (slot: number, name: string): Orientation => ({
+  id: `friend-${slot}`,
+  type: "person",
+  name,
+  imageUrl: FRIEND_IMAGE,
+  color: COMPARISON_TINTS[slot],
+});
+
+// A friend with their side values and, when their answers are spread, their
+// region.
+const createComparison = (
+  slot: number,
+  name: string,
+  horizontal: NolanAxisValues,
+  vertical: NolanAxisValues,
+  radii?: [number, number],
+) => ({
+  orientation: createFriend(slot, name),
+  horizontal,
+  vertical,
+  ...(radii ? { region: createRegion(horizontal, vertical, radii) } : {}),
+});
 
 const meta = {
   title: "Results/NolanChart",
@@ -457,4 +510,83 @@ export const WithContributionsOpen: Story = {
       }),
     );
   },
+};
+
+// The uncertainty region of a spread result in place of the halo.
+export const WithRegion: Story = {
+  args: {
+    region: createRegion(
+      { start: 77, end: 23 },
+      { start: 67, end: 33 },
+      [0.32, 0.22],
+    ),
+  },
+};
+
+export const WithRegionOnAPhone: Story = {
+  args: WithRegion.args,
+  globals: { viewport: { value: "iphone12" } },
+};
+
+// The dialog of how the answers built the position draws the region on its
+// zoomed map too.
+export const WithRegionAndContributionsOpen: Story = {
+  args: {
+    horizontal: createEconomy(55, 45),
+    vertical: createWorldview(59, 41),
+    contributions: RESULT_WITH_REGION,
+    region: RESULT_REGION,
+  },
+  play: WithContributionsOpen.play,
+};
+
+// Two people: each region in its own colour - the taker's outlined beside
+// the friend's.
+export const ComparisonWithRegions: Story = {
+  args: {
+    ...WithRegion.args,
+    comparison: createComparison(
+      0,
+      "Rafał",
+      { start: 58, end: 42 },
+      { start: 40, end: 60 },
+      [0.25, 0.3],
+    ),
+  },
+};
+
+// Five people: four friends, three with a region and one whose answers agree
+// and keeps the hatched halo. The regions overlap and stay readable.
+const GROUP = [
+  createComparison(
+    0,
+    "Ania",
+    { start: 58, end: 42 },
+    { start: 40, end: 60 },
+    [0.25, 0.3],
+  ),
+  createComparison(
+    1,
+    "Bartek",
+    { start: 30, end: 70 },
+    { start: 62, end: 38 },
+    [0.3, 0.2],
+  ),
+  createComparison(
+    2,
+    "Celina",
+    { start: 45, end: 55 },
+    { start: 50, end: 50 },
+    [0.35, 0.28],
+  ),
+  createComparison(3, "Darek", { start: 20, end: 80 }, { start: 20, end: 80 }),
+];
+
+export const GroupWithRegions: Story = {
+  args: { ...WithRegion.args, comparisons: GROUP },
+};
+
+export const GroupWithRegionsOnAPhone: Story = {
+  args: GroupWithRegions.args,
+  globals: { viewport: { value: "iphone12" } },
 };
