@@ -1,6 +1,9 @@
 import { fireEvent, screen } from "@testing-library/react";
+import type { ReactNode } from "react";
 import { describe, expect, it, vi } from "vitest";
 
+import type { ModuleFrame } from "@/types/results";
+import { ModuleFrameContext } from "@/utils/result-modules/moduleFrameContext";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { ModuleWrapper } from "./ModuleWrapper";
@@ -468,5 +471,73 @@ describe("<ModuleWrapper /> - a body that changes its height", () => {
     renderWithI18n(<ModuleWrapper title="Oś gospodarcza" />);
 
     expect(screen.queryByTestId("module-wrapper-body")).not.toBeInTheDocument();
+  });
+
+  describe("inside the editor's frame", () => {
+    const renderFramed = (
+      frame: Partial<ModuleFrame>,
+      title: ReactNode = "Ranking",
+    ) =>
+      renderWithI18n(
+        <ModuleFrameContext
+          value={{
+            actions: <button type="button">Ustawienia</button>,
+            isSelected: false,
+            ...frame,
+          }}
+        >
+          <ModuleWrapper title={title} onInfoClick={vi.fn()}>
+            Treść
+          </ModuleWrapper>
+        </ModuleFrameContext>,
+      );
+
+    it("puts the grip first and the settings in place of the actions", () => {
+      renderFramed({ handle: <button type="button">Przenieś</button> });
+
+      const buttons = screen.getAllByRole("button");
+
+      expect(buttons.map(({ textContent }) => textContent)).toEqual([
+        "Przenieś",
+        "Ustawienia",
+      ]);
+      expect(
+        screen.queryByRole("button", { name: /Informacje/ }),
+      ).not.toBeInTheDocument();
+      expect(screen.getByRole("heading", { name: "Ranking" })).toBeTruthy();
+    });
+
+    it("puts the title field in place of the title", () => {
+      renderFramed({ title: <input aria-label="Tytuł modułu" /> });
+
+      expect(
+        screen.getByRole("textbox", { name: "Tytuł modułu" }),
+      ).toBeTruthy();
+      expect(screen.queryByRole("heading")).not.toBeInTheDocument();
+    });
+
+    it("puts the field in place of a title drawn by the module, too", () => {
+      renderFramed(
+        { title: <input aria-label="Tytuł modułu" /> },
+        <span>Samorządność</span>,
+      );
+
+      expect(
+        screen.queryByTestId("module-wrapper-title-slot"),
+      ).not.toBeInTheDocument();
+      expect(screen.queryByText("Samorządność")).not.toBeInTheDocument();
+    });
+
+    it("says what the module is missing under its head", () => {
+      renderFramed({ notice: <p>Brakuje: wybierz osie</p> });
+
+      expect(screen.getByText("Brakuje: wybierz osie")).toBeTruthy();
+    });
+
+    it("outlines the card while its settings are open", () => {
+      renderFramed({ isSelected: true });
+
+      expect(screen.getByRole("region").className).toContain("ring-2");
+    });
   });
 });

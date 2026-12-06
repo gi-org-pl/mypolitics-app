@@ -13,8 +13,10 @@ export interface ResultsHeaderProps {
   lowMatch?: ResultModuleLowMatch;
   // What it says under an orientation it names below a partial match.
   lowMatchLabel?: string;
-  activeTab: ResultsTab;
-  onTabChange: (tab: ResultsTab) => void;
+  // The tabs of the result and the comparison; without them (the editor's
+  // module canvas) the header has no tabs.
+  activeTab?: ResultsTab;
+  onTabChange?: (tab: ResultsTab) => void;
 }
 
 // The band of a result the header names. It is "none" only for an orientation

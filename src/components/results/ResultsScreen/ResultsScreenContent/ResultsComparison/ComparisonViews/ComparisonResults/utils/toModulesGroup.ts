@@ -1,6 +1,5 @@
-import type { ModulesComparison } from "@/components/results/ResultsColumns/ResultsColumns.types";
 import type { FriendSide } from "@/types/comparison";
-import type { ResolvedResult } from "@/types/results";
+import type { ModulesComparison, ResolvedResult } from "@/types/results";
 import type { Survey } from "@/types/survey";
 import { resolveModules } from "@/utils/result-modules/resolveModules";
 
