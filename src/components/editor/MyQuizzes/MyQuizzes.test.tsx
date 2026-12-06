@@ -2,7 +2,7 @@ import { fireEvent, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import type { MyQuizzesState } from "@/types/my-quizzes";
+import type { MyQuizOperations, MyQuizzesState } from "@/types/my-quizzes";
 import { createMyQuiz } from "@/utils/my-quizzes/myQuizzes.fixtures";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
@@ -31,9 +31,24 @@ const QUIZZES = [
   }),
 ];
 
+const createOperations = (
+  overrides: Partial<MyQuizOperations> = {},
+): MyQuizOperations => ({
+  duplicate: vi.fn().mockResolvedValue(true),
+  exportFile: vi.fn().mockResolvedValue(true),
+  remove: vi.fn().mockResolvedValue(true),
+  withdrawDraft: vi.fn().mockResolvedValue(true),
+  changeStatus: vi
+    .fn()
+    .mockResolvedValue({ ok: true, status: "IN_REVIEW", reviewNote: null }),
+  importFile: vi.fn().mockResolvedValue({ ok: false, error: "not-json" }),
+  ...overrides,
+});
+
 const render = (
   state: Partial<MyQuizzesState> = {},
   copyToDevice = vi.fn().mockResolvedValue(undefined),
+  operations = createOperations(),
 ) =>
   renderWithI18n(
     <MemoryRouter>
@@ -47,6 +62,7 @@ const render = (
         }}
         loadPreview={vi.fn().mockResolvedValue(undefined)}
         copyToDevice={copyToDevice}
+        operations={operations}
       />
     </MemoryRouter>,
   );
@@ -139,7 +155,7 @@ describe("<MyQuizzes />", () => {
   });
 
   describe("when a copy of an account's quiz fails", () => {
-    it("says so above the list", async () => {
+    it("says so on the quiz", async () => {
       render();
 
       fireEvent.click(screen.getByRole("button", { name: "Popraw: Miasto" }));
@@ -149,6 +165,107 @@ describe("<MyQuizzes />", () => {
           "Nie udało się skopiować quizu na to urządzenie.",
         ),
       );
+    });
+  });
+
+  describe("when a draft is deleted through the slider", () => {
+    it("asks first, then deletes it from the store", async () => {
+      const operations = createOperations();
+      render({}, undefined, operations);
+
+      fireEvent.click(
+        screen.getByRole("button", { name: "Więcej: Szkoła marzeń" }),
+      );
+      fireEvent.click(screen.getByRole("menuitem", { name: "Usuń" }));
+
+      expect(
+        screen.getByRole("dialog", { name: "Usunąć quiz „Szkoła marzeń”?" }),
+      ).toBeVisible();
+      expect(operations.remove).not.toHaveBeenCalled();
+
+      fireEvent.keyDown(screen.getByRole("slider"), { key: "End" });
+
+      await waitFor(() => expect(operations.remove).toHaveBeenCalledWith("d1"));
+    });
+  });
+
+  describe("when deleting is cancelled", () => {
+    it("keeps the draft", () => {
+      const operations = createOperations();
+      render({}, undefined, operations);
+
+      fireEvent.click(
+        screen.getByRole("button", { name: "Więcej: Szkoła marzeń" }),
+      );
+      fireEvent.click(screen.getByRole("menuitem", { name: "Usuń" }));
+      fireEvent.click(screen.getByRole("button", { name: "Anuluj" }));
+
+      expect(operations.remove).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("when a returned quiz is sent again", () => {
+    it("calls the API once and shows it waiting, in place", async () => {
+      const operations = createOperations();
+      render({}, undefined, operations);
+
+      fireEvent.click(screen.getByRole("button", { name: "Więcej: Miasto" }));
+      fireEvent.click(
+        screen.getByRole("menuitem", { name: "Wyślij ponownie" }),
+      );
+
+      await waitFor(() =>
+        expect(screen.queryByText("Pytanie 4 podpowiada.")).toBeNull(),
+      );
+      expect(operations.changeStatus).toHaveBeenCalledTimes(1);
+      expect(operations.changeStatus).toHaveBeenCalledWith("a1", "IN_REVIEW");
+      expect(screen.getByRole("article", { name: "Miasto" })).toHaveTextContent(
+        "Czeka na sprawdzenie",
+      );
+    });
+  });
+
+  describe("when the API says the quiz's status had changed meanwhile", () => {
+    it("reads the account's quizzes again", async () => {
+      const retry = vi.fn();
+      render(
+        { retry },
+        undefined,
+        createOperations({
+          changeStatus: vi
+            .fn()
+            .mockResolvedValue({ ok: false, error: "conflict" }),
+        }),
+      );
+
+      fireEvent.click(screen.getByRole("button", { name: "Więcej: Klimat" }));
+      fireEvent.click(
+        screen.getByRole("menuitem", { name: "Wycofaj ze sprawdzania" }),
+      );
+
+      await waitFor(() => expect(retry).toHaveBeenCalledTimes(1));
+      expect(screen.queryByRole("alert")).toBeNull();
+    });
+  });
+
+  describe("when a quiz file is not a quiz", () => {
+    it("says so under the title until put away", async () => {
+      const { container } = render();
+      const picker = container.querySelector(
+        "input[type=file]",
+      ) as HTMLInputElement;
+
+      fireEvent.change(picker, {
+        target: { files: [new File(["x"], "notatki.json")] },
+      });
+
+      await waitFor(() =>
+        expect(screen.getByRole("alert")).toHaveTextContent(
+          "Ten plik nie jest quizem z edytora.",
+        ),
+      );
+      fireEvent.click(screen.getByRole("button", { name: "Zamknij" }));
+      expect(screen.queryByRole("alert")).toBeNull();
     });
   });
 });

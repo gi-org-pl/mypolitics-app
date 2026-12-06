@@ -8,7 +8,9 @@ import pencilIcon from "@/assets/icons/pencil.svg";
 import warningIcon from "@/assets/icons/warning.svg";
 import type {
   MyQuizStatus,
+  MyQuizTaskKind,
   MyQuizzesFilter,
+  MyQuizzesImportProblem,
   MyQuizzesSort,
 } from "@/types/my-quizzes";
 
@@ -135,6 +137,36 @@ export const MY_QUIZ_NO_COLORS: readonly string[] = [];
 // One item of the list's menus (a quiz's "more" menu, the sort): a 44 px
 // line. The item with the focus is shaded, as under the pointer - the menu
 // focuses its first item when it opens, so an outline would mark it at
-// every opening; forced colours, which drop the shade, get the outline.
+// every opening; forced colours, which drop the shade, get the outline. The
+// colour of its words is the caller's (see below).
 export const MY_QUIZ_MENU_ITEM_CLASS_NAME =
-  "flex h-11 w-full cursor-pointer items-center gap-3 rounded-[10px] px-3 text-left text-[15px] leading-5 font-medium text-gi-primary outline-none hover:bg-gi-ash focus-visible:bg-gi-ash forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-solid transition-[color,background-color] duration-300 ease-in-out motion-reduce:transition-none";
+  "flex h-11 w-full cursor-pointer items-center gap-3 rounded-[10px] px-3 text-left text-[15px] leading-5 font-medium outline-none hover:bg-gi-ash focus-visible:bg-gi-ash forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-solid transition-[color,background-color] duration-300 ease-in-out motion-reduce:transition-none";
+
+// The words of a menu item: the page's colour, red for one that deletes.
+export const MY_QUIZ_MENU_ITEM_TEXT_CLASS_NAMES = {
+  default: "text-gi-primary",
+  danger: "text-gi-red",
+} as const;
+
+// What the author is told when a task on a quiz did not work.
+export const MY_QUIZ_FAILURE_MESSAGES: Record<
+  MyQuizTaskKind,
+  MessageDescriptor
+> = {
+  copy: msg`Nie udało się skopiować quizu na to urządzenie.`,
+  duplicate: msg`Nie udało się zduplikować quizu.`,
+  export: msg`Nie udało się zapisać quizu do pliku.`,
+  delete: msg`Nie udało się usunąć quizu.`,
+  send: msg`Nie udało się wysłać quizu do sprawdzenia.`,
+  withdraw: msg`Nie udało się wycofać quizu ze sprawdzania.`,
+};
+
+// What the author is told when a quiz file did not become a draft.
+export const MY_QUIZZES_IMPORT_MESSAGES: Record<
+  MyQuizzesImportProblem,
+  MessageDescriptor
+> = {
+  "not-a-quiz": msg`Ten plik nie jest quizem z edytora.`,
+  "newer-version": msg`Ten plik zapisała nowsza wersja edytora. Odśwież stronę i spróbuj jeszcze raz.`,
+  storage: msg`Przeglądarka nie zapisała quizu. Zwolnij trochę miejsca i spróbuj jeszcze raz.`,
+};

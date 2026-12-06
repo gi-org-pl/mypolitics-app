@@ -1,0 +1,117 @@
+import { useMemo } from "react";
+import { useNavigate } from "react-router";
+
+import { PATHS } from "@/constants/paths";
+import type {
+  MyQuiz,
+  MyQuizHandlers,
+  MyQuizOperations,
+} from "@/types/my-quizzes";
+import { useDeleteConfirmation } from "@/utils/editor/useDeleteConfirmation";
+import { getMyQuizKey } from "@/utils/my-quizzes/getMyQuizKey";
+
+import { useMyQuizTask } from "./useMyQuizTask";
+import { useStatusOverrides } from "./useStatusOverrides";
+
+interface MyQuizHandlersOptions {
+  quizzes: MyQuiz[];
+  copyToDevice: (quizId: string) => Promise<string | undefined>;
+  operations: MyQuizOperations;
+  onStale: () => void; // reads the account's quizzes again
+}
+
+// What the "more" menu and the main actions of the author's quizzes do. A
+// quiz of the account is copied into this browser and opened in the editor -
+// or, when this browser already has its copy, the copy opens. A duplicate,
+// a file, a deletion and a draft taken back from review show on the list
+// through the store. Sending or taking back a quiz of the account changes
+// its card in place; when the API says its status had already changed, the
+// list is read again instead. Deleting asks first.
+export const useMyQuizHandlers = ({
+  quizzes,
+  copyToDevice,
+  operations,
+  onStale,
+}: MyQuizHandlersOptions) => {
+  const navigate = useNavigate();
+  const { busy, failure, run, dismiss } = useMyQuizTask();
+  const statuses = useStatusOverrides(quizzes);
+  const deletion = useDeleteConfirmation((quizId) =>
+    run(getMyQuizKey({ source: "device", id: quizId }), "delete", () =>
+      operations.remove(quizId),
+    ),
+  );
+  const { record } = statuses;
+  const { ask } = deletion;
+
+  const handlers = useMemo((): MyQuizHandlers => {
+    const isOnDevice = (quizId: string) =>
+      quizzes.some(({ source, id }) => source === "device" && id === quizId);
+    const changeStatus = async (
+      quiz: MyQuiz,
+      status: "IN_REVIEW" | "DRAFT",
+    ) => {
+      const changed = await operations.changeStatus(quiz.id, status);
+
+      if (changed.ok) {
+        record(quiz, changed);
+        return true;
+      }
+      if (changed.error === "conflict") {
+        onStale();
+        return true;
+      }
+
+      return false;
+    };
+    const runOn = (
+      quiz: Pick<MyQuiz, "source" | "id">,
+      kind: Parameters<typeof run>[1],
+      task: () => Promise<boolean>,
+    ) => run(getMyQuizKey(quiz), kind, task);
+
+    return {
+      onCopy: (quizId) =>
+        runOn({ source: "account", id: quizId }, "copy", async () => {
+          const draftId = isOnDevice(quizId)
+            ? quizId
+            : await copyToDevice(quizId);
+
+          if (draftId === undefined) return false;
+
+          navigate(PATHS.editorDraft(draftId));
+          return true;
+        }),
+      onDuplicate: (quizId) =>
+        runOn({ source: "device", id: quizId }, "duplicate", () =>
+          operations.duplicate(quizId),
+        ),
+      onExport: (quizId) =>
+        runOn({ source: "device", id: quizId }, "export", () =>
+          operations.exportFile(quizId),
+        ),
+      onDelete: (quiz) => ask(quiz.id),
+      onSend: (quiz) =>
+        runOn(quiz, "send", () => changeStatus(quiz, "IN_REVIEW")),
+      onWithdraw: (quiz) =>
+        runOn(quiz, "withdraw", () =>
+          quiz.source === "device"
+            ? operations.withdrawDraft(quiz.id)
+            : changeStatus(quiz, "DRAFT"),
+        ),
+    };
+  }, [quizzes, run, record, ask, copyToDevice, operations, onStale, navigate]);
+
+  return {
+    quizzes: statuses.quizzes,
+    handlers,
+    busy,
+    failure,
+    dismissFailure: dismiss,
+    deleting: statuses.quizzes.find(
+      ({ source, id }) => source === "device" && id === deletion.pending,
+    ),
+    confirmDelete: deletion.confirm,
+    cancelDelete: deletion.cancel,
+  };
+};

@@ -1,0 +1,65 @@
+import { useLingui } from "@lingui/react/macro";
+import { useRef } from "react";
+
+import spinnerIcon from "@/assets/icons/spinner-ring.svg";
+import uploadIcon from "@/assets/icons/upload.svg";
+import { FOCUS_CLASS_NAME } from "@/constants/focus";
+import { BUTTON_ICON_MASK_CLASS_NAME } from "@/constants/icon";
+import { TINT_CLASS_NAME } from "@/constants/motion";
+import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
+
+import type { MyQuizzesImportButtonProps } from "./MyQuizzesImportButton.types";
+
+// "Importuj z pliku": a round button beside "Nowy quiz" that opens the
+// browser's file picker for a quiz saved from the editor. While the file is
+// read it turns and takes no press.
+export const MyQuizzesImportButton = ({
+  isImporting,
+  onImport,
+}: MyQuizzesImportButtonProps) => {
+  const { t } = useLingui();
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  return (
+    <>
+      <button
+        type="button"
+        aria-label={t`Importuj z pliku`}
+        title={t`Importuj z pliku`}
+        aria-busy={isImporting}
+        disabled={isImporting}
+        onClick={() => inputRef.current?.click()}
+        className={`flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-full border border-gi-primary/20 bg-white text-gi-primary hover:bg-gi-ash disabled:cursor-progress ${TINT_CLASS_NAME} ${FOCUS_CLASS_NAME}`}
+      >
+        {isImporting ? (
+          <img
+            src={spinnerIcon}
+            alt=""
+            className="size-5 max-w-none animate-spin motion-reduce:animate-none"
+          />
+        ) : (
+          <span
+            aria-hidden="true"
+            className={`${BUTTON_ICON_MASK_CLASS_NAME} size-4 mask-contain`}
+            style={getIconMaskStyle(uploadIcon)}
+          />
+        )}
+      </button>
+      <input
+        ref={inputRef}
+        type="file"
+        accept=".json,application/json"
+        tabIndex={-1}
+        aria-hidden="true"
+        className="hidden"
+        onChange={(event) => {
+          const [file] = event.currentTarget.files ?? [];
+
+          // The same file can be picked again after a failure.
+          event.currentTarget.value = "";
+          if (file) onImport(file);
+        }}
+      />
+    </>
+  );
+};

@@ -3,6 +3,7 @@ import { MemoryRouter } from "react-router";
 import { describe, expect, it, vi } from "vitest";
 
 import { createMyQuiz } from "@/utils/my-quizzes/myQuizzes.fixtures";
+import { createMyQuizHandlers } from "@/utils/vitest/my-quizzes/createMyQuizHandlers";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { MyQuizzesList } from "./MyQuizzesList";
@@ -18,7 +19,8 @@ const render = (props: Partial<MyQuizzesListProps> = {}) =>
         account="ready"
         layout="card"
         loadPreview={vi.fn().mockResolvedValue(undefined)}
-        onCopy={vi.fn()}
+        handlers={createMyQuizHandlers()}
+        onDismissFailure={vi.fn()}
         onRetry={vi.fn()}
         {...props}
       />
@@ -81,6 +83,31 @@ describe("<MyQuizzesList />", () => {
 
       expect(screen.getByRole("list", { name: "Moje quizy" })).toHaveClass(
         "flex-col",
+      );
+    });
+  });
+
+  describe("given a task running on one quiz and a failure on another", () => {
+    it("tells only those quizzes", () => {
+      render({
+        quizzes: [
+          createMyQuiz({ id: "1", title: "Pierwszy" }),
+          createMyQuiz({ id: "2", title: "Drugi" }),
+          createMyQuiz({ id: "2", source: "account", title: "Na koncie" }),
+        ],
+        busy: { quizKey: "device-1", kind: "duplicate" },
+        failure: { quizKey: "device-2", kind: "export", retry: vi.fn() },
+      });
+
+      expect(
+        screen.getByRole("button", { name: "Więcej: Pierwszy" }),
+      ).toBeDisabled();
+      expect(
+        screen.getByRole("button", { name: "Więcej: Drugi" }),
+      ).toBeEnabled();
+      expect(screen.getAllByRole("alert")).toHaveLength(1);
+      expect(screen.getByRole("alert")).toHaveTextContent(
+        "Nie udało się zapisać quizu do pliku.",
       );
     });
   });

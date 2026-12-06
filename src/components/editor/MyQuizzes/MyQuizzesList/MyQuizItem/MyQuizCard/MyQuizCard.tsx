@@ -27,8 +27,8 @@ export const MyQuizCard = ({
   quiz,
   preview,
   action,
-  isCopying,
-  onCopy,
+  busy,
+  handlers,
 }: MyQuizCardProps) => {
   const titleId = useId();
   const colors = preview?.colors ?? MY_QUIZ_NO_COLORS;
@@ -56,14 +56,19 @@ export const MyQuizCard = ({
               layout="card"
             />
           </div>
-          <MyQuizMenu quiz={quiz} layout="card" onCopy={onCopy} />
+          <MyQuizMenu
+            quiz={quiz}
+            layout="card"
+            isBusy={busy !== undefined}
+            handlers={handlers}
+          />
         </div>
         <MyQuizTitle
           id={titleId}
           title={quiz.title}
           action={action}
-          isCopying={isCopying}
-          onCopy={onCopy}
+          isCopying={busy === "copy"}
+          onCopy={handlers.onCopy}
           layout="card"
         />
         {facts.length > 0 && (
