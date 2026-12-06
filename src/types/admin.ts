@@ -1,4 +1,5 @@
 import type { Account } from "@/types/auth";
+import type { Survey } from "@/types/survey";
 
 // Whether the person may use the moderation panel. Every admin route of the
 // API needs the ADMIN role in a Google session: in a password session the
@@ -41,3 +42,97 @@ export type AdminSurveysOutcome =
 
 // The filter of the quiz list, kept in the address.
 export type AdminQuizFilter = "in-review" | "approved" | "draft" | "all";
+
+// A quiz as the review view shows it: the quiz as a taker meets it, its
+// description and whether the public list shows it once approved.
+export interface AdminSurveyDetails {
+  survey: Survey;
+  description?: string;
+  isPublic: boolean;
+}
+
+export type AdminSurveyDetailsOutcome =
+  | { kind: "read"; details: AdminSurveyDetails }
+  | AdminFailure;
+
+// The three moves of the review: approve (from review or from a draft),
+// send back to the author with a note, unpublish an approved quiz.
+export type AdminQuizMove = "approve" | "send-back" | "unpublish";
+
+// The status of a quiz after a move, as the API answers it.
+export interface SurveyStatusChange {
+  status: SurveyReviewStatus;
+  reviewNote?: string;
+}
+
+export type SurveyStatusChangeOutcome =
+  | { kind: "changed"; change: SurveyStatusChange }
+  | AdminFailure;
+
+export type SurveyOwnerOutcome = { kind: "assigned" } | AdminFailure;
+
+// The status and roles of an account in the API.
+export type AccountStatus = "ACTIVE" | "SUSPENDED";
+export type AccountRole = "CREATOR" | "REVIEWER" | "ADMIN";
+
+// An account as the admin endpoints of the API describe it. The name is
+// private: the API uses it in its e-mails.
+export interface AdminAccount {
+  id: string;
+  email: string;
+  name?: string;
+  roles: AccountRole[];
+  status: AccountStatus;
+  emailVerified: boolean;
+  mfaEnabled: boolean;
+  createdAt: string; // YYYY-MM-DD
+}
+
+// What the account list is asked for; every part is optional.
+export interface AdminAccountQuery {
+  page?: number;
+  pageSize?: number;
+  search?: string;
+  status?: AccountStatus;
+  role?: AccountRole;
+}
+
+export interface AdminAccountPage {
+  accounts: AdminAccount[];
+  page: number;
+  pageSize: number;
+  totalCount: number;
+  totalPages: number;
+}
+
+export type AdminAccountsOutcome =
+  | { kind: "listed"; page: AdminAccountPage }
+  | AdminFailure;
+
+// Where reading a quiz for its review stands. The status comes from the
+// admin list, the rest from the quiz itself; the note is known only after a
+// move of this visit.
+export type AdminQuizState =
+  | { kind: "loading" }
+  | { kind: "failed" }
+  | { kind: "not-found" }
+  | {
+      kind: "ready";
+      details: AdminSurveyDetails;
+      status: SurveyReviewStatus;
+      reviewNote?: string;
+    };
+
+// The dialogs of the review view.
+export type AdminQuizDialog = AdminQuizMove | "owner";
+
+// What the review view says after a step: the move done, the author
+// assigned, or that the quiz changed meanwhile and was read again.
+export type AdminQuizNotice = AdminQuizMove | "owner" | "conflict";
+
+// What the owner search of the review shows.
+export type OwnerSearchState =
+  | { kind: "idle" } // nothing typed yet
+  | { kind: "loading" }
+  | { kind: "listed"; accounts: AdminAccount[] }
+  | { kind: "failed" };
