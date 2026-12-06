@@ -26,3 +26,9 @@ export interface EditorDraftValue {
   withdraw: () => Promise<boolean>;
   store: QuizDraftStore;
 }
+
+// A category of the quiz as a category menu offers it.
+export interface CategoryOption {
+  id: string;
+  name: string; // in the language the editor edits
+}
