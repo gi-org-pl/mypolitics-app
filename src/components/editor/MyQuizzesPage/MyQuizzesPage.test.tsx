@@ -18,6 +18,14 @@ vi.mock("@/utils/my-quizzes/useMyQuizzesPage", () => ({
     },
     loadPreview: vi.fn(),
     copyToDevice: vi.fn(),
+    operations: {
+      duplicate: vi.fn(),
+      exportFile: vi.fn(),
+      remove: vi.fn(),
+      withdrawDraft: vi.fn(),
+      changeStatus: vi.fn(),
+      importFile: vi.fn(),
+    },
   })),
 }));
 

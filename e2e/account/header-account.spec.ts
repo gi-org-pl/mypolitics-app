@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 
+import { mockAdminApi } from "../admin/mockAdminApi";
 import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
 import { openPage } from "../layout/openPage";
 import { mockAuthApi } from "./mockAuthApi";
@@ -47,6 +48,30 @@ test.describe("Feature: The account in the header", () => {
         header.getByRole("link", { name: "Zaloguj się" }),
       ).toBeVisible();
       expect(api.isSignedIn()).toBe(false);
+    });
+  });
+
+  test("Scenario: An admin opens the moderation panel from the account menu", async ({
+    page,
+  }) => {
+    const header = page.getByRole("banner");
+
+    await test.step("Given an admin signed in with Google on the home page", async () => {
+      await mockAdminApi(page);
+      await page.setViewportSize({ width: 1280, height: 900 });
+      await openPage(page, "/");
+    });
+
+    await test.step('When they open the account menu and choose "Moderacja"', async () => {
+      await header.getByRole("button", { name: "Ala" }).click();
+      await header.getByRole("link", { name: "Moderacja" }).click();
+    });
+
+    await test.step("Then the panel opens on the quizzes to review", async () => {
+      await expect(page).toHaveURL(/\/admin\/quizzes$/);
+      await expect(
+        page.getByRole("heading", { level: 1, name: "Moderacja" }),
+      ).toBeVisible();
     });
   });
 });
