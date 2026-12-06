@@ -2,7 +2,7 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { useId } from "react";
 
 import closeIcon from "@/assets/icons/close.svg";
-import { ConfirmDeleteModal } from "@/components/editor/ConfirmDeleteModal/ConfirmDeleteModal";
+import { SlideConfirmModal } from "@/components/shared/SlideConfirmModal/SlideConfirmModal";
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import { BUTTON_ICON_MASK_CLASS_NAME } from "@/constants/icon";
 import { TINT_CLASS_NAME } from "@/constants/motion";
@@ -91,7 +91,7 @@ export const CategoriesPanel = ({
           onAdd();
         }}
       />
-      <ConfirmDeleteModal
+      <SlideConfirmModal
         isOpen={deleted !== undefined}
         title={
           deleted?.name.trim()
