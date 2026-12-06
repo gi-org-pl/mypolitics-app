@@ -7,10 +7,10 @@ import type { QuizDraftStore } from "@/types/draft-store";
 import type { QuizDraft } from "@/types/quiz-draft";
 import { EditorDraftContext } from "@/utils/editor/editorDraftContext";
 
-// A draft that the operations of Podstawy really change, without a store
-// saving it: for the tab's tests. `onChange` sees every draft after an
+// A draft that the operations of an editor's tab really change, without a
+// store saving it: for the tabs' tests. `onChange` sees every draft after an
 // operation.
-export const BasicsScene = ({
+export const EditorDraftScene = ({
   draft: initialDraft,
   store = createMemoryDraftStore(),
   onChange,

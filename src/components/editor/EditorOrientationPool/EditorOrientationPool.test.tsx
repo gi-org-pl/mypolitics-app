@@ -6,10 +6,10 @@ import {
   ORIENTATION_A,
   ORIENTATION_B,
 } from "@/utils/quiz-draft/quizDraft.fixtures";
+import { EditorDraftScene } from "@/utils/vitest/editor/EditorDraftScene";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
-import { BasicsScene } from "../EditorBasicsTab.fixtures";
-import { BasicsPool } from "./BasicsPool";
+import { EditorOrientationPool } from "./EditorOrientationPool";
 
 const groups = [
   {
@@ -26,12 +26,12 @@ const groups = [
 
 const setup = (isPhone: boolean) =>
   renderWithI18n(
-    <BasicsScene draft={createTestDraft()}>
-      <BasicsPool groups={groups} isPhone={isPhone} />
-    </BasicsScene>,
+    <EditorDraftScene draft={createTestDraft()}>
+      <EditorOrientationPool groups={groups} isPhone={isPhone} />
+    </EditorDraftScene>,
   );
 
-describe("<BasicsPool />", () => {
+describe("<EditorOrientationPool />", () => {
   describe("on a computer", () => {
     it("offers the pills to drag, under the glossary term, where Do uzupełnienia points", () => {
       const { container } = setup(false);
