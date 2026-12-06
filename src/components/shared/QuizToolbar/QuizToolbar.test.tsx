@@ -1,3 +1,5 @@
+import { i18n } from "@lingui/core";
+import { I18nProvider } from "@lingui/react";
 import { fireEvent, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
@@ -56,6 +58,42 @@ describe("<QuizToolbar />", () => {
       });
 
       expect(onChange).toHaveBeenCalledWith({ query: "lat" });
+    });
+  });
+
+  describe("when the search changes before the filters come back", () => {
+    it("shows the new text at once", () => {
+      renderToolbar();
+
+      fireEvent.change(screen.getByRole("searchbox"), {
+        target: { value: "lata 9" },
+      });
+
+      expect(screen.getByRole("searchbox")).toHaveValue("lata 9");
+    });
+  });
+
+  describe("when the search is cleared by another control", () => {
+    it("shows the cleared search", () => {
+      const props = {
+        counts: COUNTS,
+        resultCount: 3,
+        onChange: vi.fn(),
+      };
+      const { rerender } = renderWithI18n(
+        <QuizToolbar
+          {...props}
+          filters={{ ...DEFAULT_QUIZ_FILTERS, query: "lata" }}
+        />,
+      );
+
+      rerender(
+        <I18nProvider i18n={i18n}>
+          <QuizToolbar {...props} filters={DEFAULT_QUIZ_FILTERS} />
+        </I18nProvider>,
+      );
+
+      expect(screen.getByRole("searchbox")).toHaveValue("");
     });
   });
 

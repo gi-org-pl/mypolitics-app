@@ -337,7 +337,11 @@ test.describe("Feature: Home page", () => {
     });
 
     await test.step(`When they search for "${SEARCH}"`, async () => {
-      await main.getByRole("searchbox", { name: "Szukaj" }).fill(SEARCH);
+      // Key by key, as a person types: the field must not lose a letter
+      // while the address follows.
+      await main
+        .getByRole("searchbox", { name: "Szukaj" })
+        .pressSequentially(SEARCH);
     });
 
     await test.step("Then only the matching quiz is listed, the address holds the search and the tile carries it", async () => {
