@@ -1,5 +1,5 @@
 import { act, renderHook } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { AccountClient } from "@/types/auth";
 import { createFakeAuthClient } from "@/utils/vitest/auth/createFakeAuthClient";
@@ -7,6 +7,12 @@ import { createSessionValue } from "@/utils/vitest/auth/createSessionValue";
 import { SessionWrapper } from "@/utils/vitest/auth/SessionWrapper";
 
 import { usePasswordReset } from "./usePasswordReset";
+
+const { track } = vi.hoisted(() => ({ track: vi.fn() }));
+
+vi.mock("@/utils/analytics/useTrackEvent", () => ({
+  useTrackEvent: () => track,
+}));
 
 const renderReset = (
   token: string | undefined,
@@ -21,6 +27,10 @@ const renderReset = (
 };
 
 describe("usePasswordReset", () => {
+  beforeEach(() => {
+    track.mockClear();
+  });
+
   describe("given no token", () => {
     it("asks for the address and says a message went out", async () => {
       const { result, value } = renderReset(undefined, {
@@ -89,6 +99,7 @@ describe("usePasswordReset", () => {
         password: "a-long-password",
       });
       expect(result.current.state).toEqual({ step: "done" });
+      expect(track).toHaveBeenCalledExactlyOnceWith("password_reset_completed");
     });
 
     it("asks for the address again when the link no longer works", async () => {
@@ -117,6 +128,7 @@ describe("usePasswordReset", () => {
         isSubmitting: false,
         failure: { kind: "failed" },
       });
+      expect(track).not.toHaveBeenCalled();
     });
   });
 

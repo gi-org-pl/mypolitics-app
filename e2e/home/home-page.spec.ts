@@ -97,6 +97,13 @@ const CONTACT_ADDRESS = "https://gi.org.pl/#kontakt";
 const TABLET_WINDOW = { width: 768, height: 1024 };
 // Twice the regular gap between two tabs: more than that is a hole in the row.
 const WIDEST_TAB_GAP = 16;
+const EDITOR_SECTION = "Zrób własny quiz";
+const EDITOR_OPEN = "Otwórz edytor";
+const EDITOR_LINE =
+  "Twoje pytania, Twoje wyniki - dla klasy, organizacji albo znajomych. Bez kodu.";
+// The widths the editor's section is checked at: the narrowest phone, a
+// common phone and a laptop.
+const EDITOR_WIDTHS = [320, 360, 1440];
 
 // Opens the home page and waits for the pictures it displays as well: one
 // that arrives late moves everything below it, and a click made at that moment

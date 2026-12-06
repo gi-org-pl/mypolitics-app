@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { MemoryRouter } from "react-router";
-import { fn } from "storybook/test";
 import { INITIAL_VIEWPORTS } from "storybook/viewport";
 
 import {
@@ -35,7 +34,7 @@ const meta = {
   parameters: {
     viewport: { options: INITIAL_VIEWPORTS },
   },
-  args: { quizzes: REST, catalogue: QUIZ_CATALOGUE, onCreate: fn() },
+  args: { quizzes: REST, catalogue: QUIZ_CATALOGUE },
 } satisfies Meta<typeof HomeQuizzes>;
 
 export default meta;

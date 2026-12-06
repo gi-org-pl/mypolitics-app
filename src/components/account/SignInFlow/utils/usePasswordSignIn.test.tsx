@@ -1,5 +1,5 @@
 import { act, renderHook } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { AccountClient } from "@/types/auth";
 import { createAuthAccount } from "@/utils/vitest/auth/createAuthAccount";
@@ -8,6 +8,12 @@ import { createSessionValue } from "@/utils/vitest/auth/createSessionValue";
 import { SessionWrapper } from "@/utils/vitest/auth/SessionWrapper";
 
 import { usePasswordSignIn } from "./usePasswordSignIn";
+
+const { track } = vi.hoisted(() => ({ track: vi.fn() }));
+
+vi.mock("@/utils/analytics/useTrackEvent", () => ({
+  useTrackEvent: () => track,
+}));
 
 const CREDENTIALS = { email: "ala.nowak@example.com", password: "sekret" };
 
@@ -33,8 +39,12 @@ const toMfa = async (overrides: Partial<AccountClient> = {}) => {
 };
 
 describe("usePasswordSignIn", () => {
+  beforeEach(() => {
+    track.mockClear();
+  });
+
   describe("given a password that works", () => {
-    it("hands the account to the session", async () => {
+    it("hands the account to the session and reports the sign-in once", async () => {
       const account = createAuthAccount({ signedInWith: "password" });
       const { result, value } = renderSignIn({
         signInWithPassword: vi
@@ -46,6 +56,9 @@ describe("usePasswordSignIn", () => {
 
       expect(value.client.signInWithPassword).toHaveBeenCalledWith(CREDENTIALS);
       expect(value.setSignedIn).toHaveBeenCalledWith(account);
+      expect(track).toHaveBeenCalledExactlyOnceWith("sign_in_complete", {
+        method: "password",
+      });
     });
   });
 
@@ -65,6 +78,7 @@ describe("usePasswordSignIn", () => {
         hasTried: true,
         error: { kind: "invalid-credentials" },
       });
+      expect(track).not.toHaveBeenCalled();
     });
   });
 
@@ -170,8 +184,8 @@ describe("usePasswordSignIn", () => {
       });
     });
 
-    it("signs in with the right code", async () => {
-      const account = createAuthAccount();
+    it("signs in with the right code and reports the sign-in once", async () => {
+      const account = createAuthAccount({ signedInWith: "password" });
       const { result, value } = await toMfa({
         completeMfaSignIn: vi
           .fn()
@@ -184,6 +198,9 @@ describe("usePasswordSignIn", () => {
         code: "123456",
       });
       expect(value.setSignedIn).toHaveBeenCalledWith(account);
+      expect(track).toHaveBeenCalledExactlyOnceWith("sign_in_complete", {
+        method: "password",
+      });
     });
 
     it("counts the wrong codes down", async () => {
@@ -301,6 +318,7 @@ describe("usePasswordSignIn", () => {
       await pending;
 
       expect(value.setSignedIn).not.toHaveBeenCalled();
+      expect(track).not.toHaveBeenCalled();
     });
   });
 });

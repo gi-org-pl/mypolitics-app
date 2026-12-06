@@ -13,5 +13,6 @@ export const trackEvent = (
   window.dataLayer?.push({
     event: name,
     ...(params.quiz === undefined ? {} : { quiz: params.quiz }),
+    ...(params.method === undefined ? {} : { method: params.method }),
   });
 };
