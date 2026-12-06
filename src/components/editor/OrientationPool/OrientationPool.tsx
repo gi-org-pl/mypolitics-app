@@ -16,7 +16,8 @@ import { usePoolState } from "./utils/usePoolState";
 // Podstawy and Pytania: the title with the count, "+ Nowa", the search, and
 // the orientations grouped by kind, each group collapsible. Kinds with no
 // orientation are not passed in, so they are not shown. With no orientation
-// at all, the pool says what orientations are and offers the first one.
+// at all, the pool says what orientations are and offers the first one. A
+// pill pressed opens its orientation in the form.
 export const OrientationPool = ({
   groups,
   title,
@@ -24,6 +25,7 @@ export const OrientationPool = ({
   isDraggable,
   draggedId,
   onCreate,
+  onOpen,
 }: OrientationPoolProps) => {
   const { t } = useLingui();
   const pool = usePoolState(groups, defaultCollapsedIds);
@@ -72,6 +74,7 @@ export const OrientationPool = ({
               isCollapsed={pool.isCollapsed(group.id)}
               isDraggable={isDraggable}
               draggedId={draggedId}
+              onOpen={onOpen}
               onToggle={() => pool.toggle(group.id)}
             />
           ))}

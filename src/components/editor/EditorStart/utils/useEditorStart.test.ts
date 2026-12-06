@@ -1,0 +1,101 @@
+import { i18n } from "@lingui/core";
+import { I18nProvider } from "@lingui/react";
+import { act, renderHook, waitFor } from "@testing-library/react";
+import { createElement, type ReactNode } from "react";
+import { describe, expect, it, vi } from "vitest";
+
+import { createMemoryDraftStore } from "@/services/draft-store/client/createMemoryDraftStore";
+import type { QuizDraftStore } from "@/types/draft-store";
+import { createReadySampleQuiz } from "@/utils/quiz-draft/sampleQuiz";
+
+import { COPY_PARTS } from "../EditorStart.constants";
+import { useEditorStart } from "./useEditorStart";
+
+const wrapper = ({ children }: { children: ReactNode }) =>
+  createElement(I18nProvider, { i18n }, children);
+
+const renderStart = (store: QuizDraftStore = createMemoryDraftStore()) => {
+  const onCreated = vi.fn();
+  const view = renderHook(() => useEditorStart({ store, onCreated }), {
+    wrapper,
+  });
+
+  return { ...view, store, onCreated };
+};
+
+describe("useEditorStart()", () => {
+  describe("given no way chosen", () => {
+    it("has nothing to show or create, and creating does nothing", async () => {
+      const store = createMemoryDraftStore();
+      const create = vi.spyOn(store, "create");
+      const { result } = renderStart(store);
+
+      await act(() => result.current.create());
+
+      expect(result.current.counts).toBeUndefined();
+      expect(result.current.canCreate).toBe(false);
+      expect(create).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("given a copy with every part unticked", () => {
+    it("cannot create", async () => {
+      const { result } = renderStart();
+
+      act(() => {
+        result.current.setMode("copy");
+        result.current.setSourceKey("sample");
+      });
+      await waitFor(() =>
+        expect(result.current.sourceDraft.status).toBe("ready"),
+      );
+      act(() => {
+        for (const part of COPY_PARTS) result.current.copy.togglePart(part);
+      });
+
+      expect(result.current.copy.choice.parts.has("description")).toBe(true);
+      act(() => result.current.copy.togglePart("description"));
+
+      expect(result.current.canCreate).toBe(false);
+      expect(result.current.counts).toBeUndefined();
+    });
+  });
+
+  describe("given a draft file in the text", () => {
+    it("counts the file's draft", () => {
+      const sample = createReadySampleQuiz();
+      const { result } = renderStart();
+
+      act(() => {
+        result.current.setMode("file");
+        result.current.setFile({
+          text: JSON.stringify(sample),
+          name: "a.json",
+        });
+      });
+
+      expect(result.current.counts?.questions).toBe(sample.questions.length);
+      expect(result.current.fileError).toBeUndefined();
+    });
+  });
+
+  describe("when the store throws while creating", () => {
+    it("ends failed, ready to try again", async () => {
+      const store: QuizDraftStore = {
+        ...createMemoryDraftStore(),
+        create: async () => {
+          throw new Error("quota");
+        },
+      };
+      const { result, onCreated } = renderStart(store);
+
+      act(() => result.current.setMode("blank"));
+      await act(() => result.current.create());
+
+      expect(result.current.isFailed).toBe(true);
+      expect(result.current.isCreating).toBe(false);
+      expect(result.current.canCreate).toBe(true);
+      expect(onCreated).not.toHaveBeenCalled();
+    });
+  });
+});

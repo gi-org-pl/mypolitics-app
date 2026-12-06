@@ -1,4 +1,5 @@
 import { act, fireEvent, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router";
 import { describe, expect, it, vi } from "vitest";
 
 import { createAuthAccount } from "@/utils/vitest/auth/createAuthAccount";
@@ -69,6 +70,45 @@ describe("HeaderAccountPhone", () => {
       expect(screen.getByRole("alert")).toHaveTextContent(
         "Nie udało się wylogować. Spróbuj jeszcze raz.",
       );
+    });
+  });
+
+  describe("given an admin", () => {
+    it("leads to the moderation panel before signing out, and closes the menu", () => {
+      const onNavigate = vi.fn();
+
+      renderWithSession(
+        <MemoryRouter>
+          <HeaderAccountPhone
+            account={createAuthAccount({ roles: ["CREATOR", "ADMIN"] })}
+            onNavigate={onNavigate}
+          />
+        </MemoryRouter>,
+        createSessionValue(),
+      );
+
+      const link = screen.getByRole("link", { name: "Moderacja" });
+
+      expect(link).toHaveAttribute("href", "/admin");
+      expect(
+        link.compareDocumentPosition(
+          screen.getByRole("button", { name: "Wyloguj się" }),
+        ) & Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
+
+      fireEvent.click(link);
+
+      expect(onNavigate).toHaveBeenCalled();
+    });
+  });
+
+  describe("given someone without the admin role", () => {
+    it("has no link to the moderation panel", () => {
+      renderPhone();
+
+      expect(
+        screen.queryByRole("link", { name: "Moderacja" }),
+      ).not.toBeInTheDocument();
     });
   });
 });

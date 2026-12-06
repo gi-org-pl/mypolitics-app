@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 
 import { NOTICE_CARD_CLASS_NAME } from "@/constants/notice";
-import { filterAdminSurveys } from "@/utils/admin/filterAdminSurveys";
+import { filterAdminSurveys } from "@/utils/admin/quizzes/filterAdminSurveys";
 
 import { AdminLoadError } from "../../AdminLoadError/AdminLoadError";
 import { AdminQuizRow } from "../AdminQuizRow/AdminQuizRow";

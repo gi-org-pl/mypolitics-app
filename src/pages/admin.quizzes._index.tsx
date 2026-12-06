@@ -3,8 +3,10 @@ import type { MetaArgs } from "react-router";
 import { AdminQuizList } from "@/components/admin/AdminQuizList/AdminQuizList";
 import { ADMIN_HEAD } from "@/constants/page-heads";
 import { PATHS } from "@/constants/paths";
-import { useAdminQuizQuery } from "@/utils/admin/useAdminQuizQuery";
-import { useAdminSurveys } from "@/utils/admin/useAdminSurveys";
+import { toAdminRefusal } from "@/utils/admin/access/toAdminRefusal";
+import { useAdminRefusal } from "@/utils/admin/access/useAdminRefusal";
+import { useAdminQuizQuery } from "@/utils/admin/quizzes/useAdminQuizQuery";
+import { useAdminSurveys } from "@/utils/admin/quizzes/useAdminSurveys";
 import { getPageMeta } from "@/utils/document/getPageMeta";
 
 export const meta = ({ matches }: MetaArgs) =>
@@ -19,6 +21,8 @@ export const meta = ({ matches }: MetaArgs) =>
 export default function AdminQuizzesRoute() {
   const { filter, search, setFilter, setSearch } = useAdminQuizQuery();
   const { outcome, retry } = useAdminSurveys();
+
+  useAdminRefusal(outcome && toAdminRefusal(outcome.kind));
 
   return (
     <AdminQuizList

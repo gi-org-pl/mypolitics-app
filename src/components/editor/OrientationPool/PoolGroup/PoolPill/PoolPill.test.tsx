@@ -1,6 +1,6 @@
 import { DndContext } from "@dnd-kit/core";
-import { screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { fireEvent, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
 
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
@@ -33,6 +33,40 @@ describe("<PoolPill />", () => {
         renderWithI18n(<PoolPill orientation={{ id: "b" }} isTrace={false} />)
           .container.innerHTML,
       );
+    });
+  });
+
+  describe("given a form to open", () => {
+    const setup = () => {
+      const onOpen = vi.fn();
+
+      renderWithI18n(
+        <DndContext>
+          <PoolPill orientation={cyclist} isTrace={false} onOpen={onOpen} />
+        </DndContext>,
+      );
+
+      return {
+        onOpen,
+        handle: screen.getByLabelText("Przeciągnij: Rowerzysta"),
+      };
+    };
+
+    it("opens the orientation on a click", () => {
+      const { onOpen, handle } = setup();
+
+      fireEvent.click(handle);
+
+      expect(onOpen).toHaveBeenCalledTimes(1);
+    });
+
+    it("opens it on Enter, and leaves other keys to the drag layer", () => {
+      const { onOpen, handle } = setup();
+
+      fireEvent.keyDown(handle, { key: "Enter" });
+      fireEvent.keyDown(handle, { key: "ArrowDown", code: "ArrowDown" });
+
+      expect(onOpen).toHaveBeenCalledTimes(1);
     });
   });
 });

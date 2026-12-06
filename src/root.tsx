@@ -9,7 +9,7 @@ import {
   ScrollRestoration,
   useMatches,
 } from "react-router";
-
+import { TermsUpdateGate } from "./components/account/TermsUpdateGate/TermsUpdateGate";
 import { AnalyticsLoader } from "./components/consent/AnalyticsLoader/AnalyticsLoader";
 import { ConsentDialog } from "./components/consent/ConsentDialog/ConsentDialog";
 import { ConsentProvider } from "./components/consent/ConsentProvider/ConsentProvider";
@@ -114,6 +114,7 @@ export default function App() {
               </div>
             </GlossaryProvider>
             <ConsentDialog />
+            <TermsUpdateGate />
           </AuthDialogProvider>
         </AuthSessionProvider>
       </ConsentProvider>

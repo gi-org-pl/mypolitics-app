@@ -1,0 +1,66 @@
+import { useCallback, useEffect, useState } from "react";
+
+import { getAdminHttpClient } from "@/services/admin/client/getAdminHttpClient";
+import type { AdminQuizState, SurveyStatusChange } from "@/types/admin";
+
+import { readAdminQuiz } from "./readAdminQuiz";
+
+type AdminQuizLoader = (
+  surveyId: string,
+  language: string,
+  signal: AbortSignal,
+) => Promise<Exclude<AdminQuizState, { kind: "loading" }>>;
+
+const readQuiz: AdminQuizLoader = (surveyId, language, signal) =>
+  readAdminQuiz(getAdminHttpClient(), surveyId, language, signal);
+
+// A quiz for its review, read once per visit, per language and per reload.
+// A move of this visit changes the status (and the note) in place, without
+// reading the quiz again. A reading that is left is cancelled.
+export const useAdminQuiz = (
+  surveyId: string,
+  language: string,
+  load: AdminQuizLoader = readQuiz,
+): {
+  state: AdminQuizState;
+  reload: () => void;
+  applyChange: (change: SurveyStatusChange) => void;
+} => {
+  const [attempt, setAttempt] = useState(0);
+  const [read, setRead] = useState<{ key: string; state: AdminQuizState }>();
+  const key = `${surveyId}|${language}|${attempt}`;
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    load(surveyId, language, controller.signal).then((state) => {
+      if (!controller.signal.aborted)
+        setRead({ key: `${surveyId}|${language}|${attempt}`, state });
+    });
+
+    return () => controller.abort();
+  }, [load, surveyId, language, attempt]);
+
+  const reload = useCallback(() => setAttempt((count) => count + 1), []);
+
+  const applyChange = useCallback((change: SurveyStatusChange) => {
+    setRead((current) =>
+      current?.state.kind === "ready"
+        ? {
+            ...current,
+            state: {
+              ...current.state,
+              status: change.status,
+              reviewNote: change.reviewNote,
+            },
+          }
+        : current,
+    );
+  }, []);
+
+  return {
+    state: read?.key === key ? read.state : { kind: "loading" },
+    reload,
+    applyChange,
+  };
+};
