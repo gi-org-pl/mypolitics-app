@@ -11,34 +11,39 @@ import lata90Background from "@/assets/images/home/quiz-card-lata-90.webp";
 import myPoliticsBackground from "@/assets/images/home/quiz-card-mypolitics.webp";
 import orientacjaBackground from "@/assets/images/home/quiz-card-orientacja-seksualna.webp";
 import muzykaBackground from "@/assets/images/home/quiz-card-preferencje-muzyczne.webp";
-import adPersonamLogo from "@/assets/images/partners/ad-personam.png";
-import androidLogo from "@/assets/images/partners/android-com-pl.png";
-import antywebLogo from "@/assets/images/partners/antyweb.png";
-import cyberDefenceLogo from "@/assets/images/partners/cyberdefence24.png";
-import demagogLogo from "@/assets/images/partners/demagog.png";
-import doRzeczyLogo from "@/assets/images/partners/do-rzeczy.png";
-import namZalezyLogo from "@/assets/images/partners/nam-zalezy.png";
-import nowyLadLogo from "@/assets/images/partners/nowy-lad.png";
-import obserwatorLogo from "@/assets/images/partners/obserwator-gospodarczy.png";
-import onetLogo from "@/assets/images/partners/onet.png";
-import orbLogo from "@/assets/images/partners/orb.png";
-import otwartaKonserwaLogo from "@/assets/images/partners/otwarta-konserwa.png";
-import futureFoundationLogo from "@/assets/images/partners/our-future-foundation.png";
-import politologiaLogo from "@/assets/images/partners/politologia-org.png";
-import politykaLogo from "@/assets/images/partners/polityka.png";
-import politykaInsightLogo from "@/assets/images/partners/polityka-insight.png";
-import polskieRadioLogo from "@/assets/images/partners/polskie-radio.png";
-import przekanalLogo from "@/assets/images/partners/przekanal.png";
-import radioWarszawaLogo from "@/assets/images/partners/radio-warszawa.png";
-import radioWnetLogo from "@/assets/images/partners/radio-wnet.png";
-import szopDemaskujeLogo from "@/assets/images/partners/szop-demaskuje.png";
-import tvRepublikaLogo from "@/assets/images/partners/tv-republika.png";
-import tysolLogo from "@/assets/images/partners/tysol.png";
-import naukowyBelkotLogo from "@/assets/images/partners/uwaga-naukowy-belkot.png";
-import wojnaIdeiLogo from "@/assets/images/partners/wojna-idei.png";
-import wpWiadomosciLogo from "@/assets/images/partners/wp-wiadomosci.png";
-import wprostLogo from "@/assets/images/partners/wprost.png";
-import zgrzytLogo from "@/assets/images/partners/zgrzyt.png";
+import adPersonamLogo from "@/assets/images/partners/ad-personam.png?no-inline";
+import androidLogo from "@/assets/images/partners/android-com-pl.png?no-inline";
+import antywebLogo from "@/assets/images/partners/antyweb.png?no-inline";
+import cyberDefenceLogo from "@/assets/images/partners/cyberdefence24.svg?no-inline";
+import demagogLogo from "@/assets/images/partners/demagog.png?no-inline";
+import doRzeczyLogo from "@/assets/images/partners/do-rzeczy.png?no-inline";
+import ibrisLogo from "@/assets/images/partners/ibris.png?no-inline";
+import kadeciLogo from "@/assets/images/partners/kadeci-rp.png?no-inline";
+import mlodeKresyLogo from "@/assets/images/partners/mlode-kresy.png?no-inline";
+import namZalezyLogo from "@/assets/images/partners/nam-zalezy.svg?no-inline";
+import nowyLadLogo from "@/assets/images/partners/nowy-lad.svg?no-inline";
+import obserwatorLogo from "@/assets/images/partners/obserwator-gospodarczy.png?no-inline";
+import onetLogo from "@/assets/images/partners/onet.png?no-inline";
+import orbLogo from "@/assets/images/partners/orb.png?no-inline";
+import otwartaKonserwaLogo from "@/assets/images/partners/otwarta-konserwa.png?no-inline";
+import futureFoundationLogo from "@/assets/images/partners/our-future-foundation.png?no-inline";
+import politologiaLogo from "@/assets/images/partners/politologia-org.png?no-inline";
+import politykaLogo from "@/assets/images/partners/polityka.png?no-inline";
+import politykaInsightLogo from "@/assets/images/partners/polityka-insight.png?no-inline";
+import polskieRadioLogo from "@/assets/images/partners/polskie-radio.png?no-inline";
+import pravdaLogo from "@/assets/images/partners/pravda.png?no-inline";
+import przekanalLogo from "@/assets/images/partners/przekanal.png?no-inline";
+import radioWarszawaLogo from "@/assets/images/partners/radio-warszawa.png?no-inline";
+import radioWnetLogo from "@/assets/images/partners/radio-wnet.png?no-inline";
+import szopDemaskujeLogo from "@/assets/images/partners/szop-demaskuje.png?no-inline";
+import tvRepublikaLogo from "@/assets/images/partners/tv-republika.png?no-inline";
+import tysolLogo from "@/assets/images/partners/tysol.png?no-inline";
+import naukowyBelkotLogo from "@/assets/images/partners/uwaga-naukowy-belkot.png?no-inline";
+import wojnaIdeiLogo from "@/assets/images/partners/wojna-idei.png?no-inline";
+import wpWiadomosciLogo from "@/assets/images/partners/wp-wiadomosci.png?no-inline";
+import wprostLogo from "@/assets/images/partners/wprost.png?no-inline";
+import youngThinkLogo from "@/assets/images/partners/young-think.png?no-inline";
+import zgrzytLogo from "@/assets/images/partners/zgrzyt.png?no-inline";
 import type { PartnerSection } from "@/components/home/PartnersList/PartnersList.types";
 import { PATHS } from "@/constants/paths";
 import type { HomeFeature, HomeQuiz } from "@/types/home";
@@ -61,9 +66,19 @@ export const HOME_FEATURES: HomeFeature[] = [
   },
 ];
 
-// Names of organisations and media are proper names: they are not translated.
+// The wall of partners and media of the home page (the owner's split of
+// 2026-12-06): those who worked with us, then those who wrote or spoke about
+// us. The first six partners show, the other three open with "Pokaż
+// wszystkie"; of the media eighteen show from the tablet up and nine on a
+// phone. Names of organisations and media are proper names: they are not
+// translated. A link leads to the publication or the joint work where one is
+// known. The logos are separate files (`?no-inline`), loaded with the wall
+// instead of inside the script; their sources are listed in
+// `src/assets/images/partners/README.md`.
 export const HOME_PARTNER_SECTIONS: PartnerSection[] = [
   {
+    title: msg`Współpracowaliśmy z`,
+    visibleCount: { phone: 6, desktop: 6 },
     partners: [
       {
         title: "Stowarzyszenie Demagog",
@@ -71,20 +86,42 @@ export const HOME_PARTNER_SECTIONS: PartnerSection[] = [
         www: "https://demagog.org.pl/analizy_i_raporty/kliknij-zanim-zaglosujesz-kampania-wybory-bez-oszustw-i-quiz-mypolitics/",
       },
       {
-        title: "Ad Personam",
-        logoUrl: adPersonamLogo,
-        www: "https://ad.personam.pl/",
-      },
-      {
         title: "Polityka Insight",
         logoUrl: politykaInsightLogo,
         www: "https://www.politykainsight.pl/nowa",
       },
+      { title: "IBRiS", logoUrl: ibrisLogo, www: "https://ibris.pl/" },
       {
-        title: "Our Future Foundation",
-        logoUrl: futureFoundationLogo,
-        www: "https://off.org.pl/",
+        title: "Stowarzyszenie Pravda",
+        logoUrl: pravdaLogo,
+        www: "https://pravda.org.pl/",
       },
+      {
+        title: "Android.com.pl",
+        logoUrl: androidLogo,
+        www: "https://android.com.pl/tech/920796-quiz-prezydencki-2025/",
+      },
+      {
+        title: "politologia.org",
+        logoUrl: politologiaLogo,
+        www: "https://www.politologia.org/2025/05/29/quiz-polityczny-mypolitics-fenomen-kampanii-prezydenckiej-2025",
+      },
+      { title: "Młode Kresy", logoUrl: mlodeKresyLogo, isSquare: true },
+      {
+        title: "Związek Kadetów Rzeczypospolitej Polskiej",
+        logoUrl: kadeciLogo,
+      },
+      {
+        title: "Young Think",
+        logoUrl: youngThinkLogo,
+        www: "https://www.youngthink.pl/",
+      },
+    ],
+  },
+  {
+    title: msg`Pisali i mówili o nas`,
+    visibleCount: { phone: 9, desktop: 18 },
+    partners: [
       {
         title: "Onet",
         logoUrl: onetLogo,
@@ -100,17 +137,28 @@ export const HOME_PARTNER_SECTIONS: PartnerSection[] = [
         logoUrl: politykaLogo,
         www: "https://www.polityka.pl/tygodnikpolityka/kraj/2229640,1,wyborcze-quizy-kto-je-robi-ile-sa-warte-ciebie-tez-zdziwil-wynik.read",
       },
+      { title: "Polskie Radio", logoUrl: polskieRadioLogo },
+      { title: "WP Wiadomości", logoUrl: wpWiadomosciLogo },
+      {
+        title: "Do Rzeczy",
+        logoUrl: doRzeczyLogo,
+        www: "https://dorzeczy.pl/kraj/726312/oni-nie-czekaja-mlodzi-stworzyli-najpopularniejsze-narzedzie-wyborcze.html",
+      },
+      {
+        title: "TV Republika",
+        logoUrl: tvRepublikaLogo,
+        www: "https://tvrepublika.pl/Polska/Test-preferencji-przed-II-tura-Wyborow-Prezydenckich-2025/189507",
+      },
       {
         title: "Antyweb",
         logoUrl: antywebLogo,
         www: "https://antyweb.pl/latarnik-wyborczy-2025-juz-dostepny",
       },
       {
-        title: "Android.com.pl",
-        logoUrl: androidLogo,
-        www: "https://android.com.pl/tech/920796-quiz-prezydencki-2025/",
+        title: "Ad Personam",
+        logoUrl: adPersonamLogo,
+        www: "https://ad.personam.pl/",
       },
-      { title: "WP Wiadomości", logoUrl: wpWiadomosciLogo },
       {
         title: "Radio Wnet",
         logoUrl: radioWnetLogo,
@@ -123,14 +171,34 @@ export const HOME_PARTNER_SECTIONS: PartnerSection[] = [
         www: "https://cyberdefence24.pl/cyberbezpieczenstwo/problemy-z-quizem-preferencji-wyborczych-mypolitics-wskazuje-przyczyne",
       },
       {
-        title: "Do Rzeczy",
-        logoUrl: doRzeczyLogo,
-        www: "https://dorzeczy.pl/kraj/726312/oni-nie-czekaja-mlodzi-stworzyli-najpopularniejsze-narzedzie-wyborcze.html",
+        title: "TySol.pl",
+        logoUrl: tysolLogo,
+        www: "https://www.tysol.pl/a140872-nasz-patronat-swiadomy-wybor-w-czasach-chaosu-informacyjnego-rozmowa-z-zespolem-mypolitics",
       },
       {
-        title: "TV Republika",
-        logoUrl: tvRepublikaLogo,
-        www: "https://tvrepublika.pl/Polska/Test-preferencji-przed-II-tura-Wyborow-Prezydenckich-2025/189507",
+        title: "Nowy Ład",
+        logoUrl: nowyLadLogo,
+        www: "https://nlad.pl/ponad-300-000-polakow-wzielo-udzial-w-quizie-prezydencki2025-najwiekszym-narzedziu-analitycznym-na-wybory-prezydenckie-2025/",
+      },
+      {
+        title: "Obserwator Gospodarczy",
+        logoUrl: obserwatorLogo,
+        www: "https://obserwatorgospodarczy.pl/2025/05/31/przyjecie-euro-przez-polske-mlodzi-sa-stanowczo-na-nie/",
+      },
+      {
+        title: "Our Future Foundation",
+        logoUrl: futureFoundationLogo,
+        www: "https://off.org.pl/",
+      },
+      {
+        title: "Nam Zależy",
+        logoUrl: namZalezyLogo,
+        www: "https://namzalezy.pl/",
+      },
+      {
+        title: "Wojna Idei",
+        logoUrl: wojnaIdeiLogo,
+        www: "https://www.wojnaidei.pl/",
       },
       {
         title: "Zgrzyt",
@@ -141,26 +209,12 @@ export const HOME_PARTNER_SECTIONS: PartnerSection[] = [
         title: "Szop Demaskuje",
         logoUrl: szopDemaskujeLogo,
         www: "https://youtu.be/CtCKA5PbAVE",
-      },
-      {
-        title: "Polskie Radio",
-        logoUrl: polskieRadioLogo,
-        www: "https://www.polskieradio.pl/398",
+        isSquare: true,
       },
       {
         title: "Uwaga! Naukowy Bełkot",
         logoUrl: naukowyBelkotLogo,
         www: "https://www.youtube.com/@naukowy.belkot/videos",
-      },
-      {
-        title: "politologia.org",
-        logoUrl: politologiaLogo,
-        www: "https://www.politologia.org/2025/05/29/quiz-polityczny-mypolitics-fenomen-kampanii-prezydenckiej-2025",
-      },
-      {
-        title: "Wojna Idei",
-        logoUrl: wojnaIdeiLogo,
-        www: "https://www.wojnaidei.pl/",
       },
       {
         title: "ORB",
@@ -173,29 +227,9 @@ export const HOME_PARTNER_SECTIONS: PartnerSection[] = [
         www: "https://www.youtube.com/@przekanal",
       },
       {
-        title: "Nowy Ład",
-        logoUrl: nowyLadLogo,
-        www: "https://nlad.pl/ponad-300-000-polakow-wzielo-udzial-w-quizie-prezydencki2025-najwiekszym-narzedziu-analitycznym-na-wybory-prezydenckie-2025/",
-      },
-      {
         title: "Otwarta Konserwa",
         logoUrl: otwartaKonserwaLogo,
         www: "https://www.youtube.com/@OtwartaKonserwa",
-      },
-      {
-        title: "TySol.pl",
-        logoUrl: tysolLogo,
-        www: "https://www.tysol.pl/a140872-nasz-patronat-swiadomy-wybor-w-czasach-chaosu-informacyjnego-rozmowa-z-zespolem-mypolitics",
-      },
-      {
-        title: "Obserwator Gospodarczy",
-        logoUrl: obserwatorLogo,
-        www: "https://obserwatorgospodarczy.pl/2025/05/31/przyjecie-euro-przez-polske-mlodzi-sa-stanowczo-na-nie/",
-      },
-      {
-        title: "Nam Zależy",
-        logoUrl: namZalezyLogo,
-        www: "https://namzalezy.pl/",
       },
     ],
   },

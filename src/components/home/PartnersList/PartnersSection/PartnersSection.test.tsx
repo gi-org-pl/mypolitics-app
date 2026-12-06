@@ -3,61 +3,73 @@ import { describe, expect, it } from "vitest";
 
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
-import type { Partner } from "../PartnersList.types";
+import type { PartnerSection } from "../PartnersList.types";
 import { PartnersSection } from "./PartnersSection";
 
-const TITLE = "Mówili o nas";
-const PARTNERS: Partner[] = [
-  { title: "Onet", logoUrl: "/assets/onet.png", www: "https://www.onet.pl" },
-  { title: "Wprost", logoUrl: "/assets/wprost.png" },
-];
+const SECTION: PartnerSection = {
+  title: { id: "Pisali i mówili o nas" },
+  visibleCount: { phone: 3, desktop: 6 },
+  partners: Array.from({ length: 9 }, (_, index) => ({
+    title: `Medium ${index + 1}`,
+    logoUrl: `/medium-${index + 1}.png`,
+  })),
+};
 
-const getLogoNames = () =>
-  screen
-    .getAllByRole("listitem")
-    .map((item) => within(item).getByRole("img").getAttribute("alt"));
+const renderSection = (isExpanded: boolean) =>
+  renderWithI18n(
+    <PartnersSection
+      section={SECTION}
+      listId="media"
+      isExpanded={isExpanded}
+    />,
+  );
+
+const getWall = () =>
+  screen.getByRole("list", { name: "Pisali i mówili o nas" });
 
 describe("<PartnersSection />", () => {
-  describe("when the section has a title", () => {
-    it("renders the title followed by a colon", () => {
-      renderWithI18n(
-        <PartnersSection section={{ title: TITLE, partners: PARTNERS }} />,
-      );
+  describe("given a collapsed group", () => {
+    it("names the wall by its small heading", () => {
+      renderSection(false);
 
-      expect(screen.getByText(`${TITLE}:`)).toBeInTheDocument();
+      expect(
+        screen.getByRole("heading", {
+          level: 3,
+          name: "Pisali i mówili o nas",
+        }),
+      ).toBeInTheDocument();
+      expect(getWall()).toHaveAttribute("id", "media");
     });
 
-    it("names the list of logos by the title", () => {
-      renderWithI18n(
-        <PartnersSection section={{ title: TITLE, partners: PARTNERS }} />,
-      );
+    it("lays the tiles out three in a row on a phone and six from the tablet up", () => {
+      renderSection(false);
 
-      expect(screen.getByRole("list", { name: TITLE })).toBeInTheDocument();
+      expect(getWall()).toHaveClass("grid-cols-3", "md:grid-cols-6");
+    });
+
+    it("shows the desktop's count, hiding the ones past the phone's count on a phone", () => {
+      renderSection(false);
+
+      const tiles = within(getWall()).getAllByRole("listitem");
+
+      expect(tiles).toHaveLength(6);
+      expect(
+        tiles.map((tile) => tile.classList.contains("max-md:hidden")),
+      ).toEqual([false, false, false, true, true, true]);
     });
   });
 
-  describe("when the section has no title", () => {
-    it("renders the logos alone", () => {
-      renderWithI18n(<PartnersSection section={{ partners: PARTNERS }} />);
+  describe("given an open group", () => {
+    it("shows every logo and closes the last row with empty cells", () => {
+      const { container } = renderSection(true);
 
-      expect(screen.queryByText(/:$/)).not.toBeInTheDocument();
-      expect(screen.getByRole("list")).not.toHaveAccessibleName();
-    });
-  });
-
-  describe("when it gets partners", () => {
-    it("renders one logo per partner, in the given order", () => {
-      renderWithI18n(<PartnersSection section={{ partners: PARTNERS }} />);
-
-      expect(getLogoNames()).toEqual(PARTNERS.map(({ title }) => title));
-    });
-
-    it("renders both of two partners that share a title", () => {
-      renderWithI18n(
-        <PartnersSection section={{ partners: [PARTNERS[1], PARTNERS[1]] }} />,
-      );
-
-      expect(screen.getAllByRole("img", { name: "Wprost" })).toHaveLength(2);
+      expect(within(getWall()).getAllByRole("img")).toHaveLength(9);
+      expect(
+        container.querySelectorAll('li[aria-hidden="true"].max-md\\:hidden'),
+      ).toHaveLength(3);
+      expect(
+        container.querySelectorAll('li[aria-hidden="true"].md\\:hidden'),
+      ).toHaveLength(0);
     });
   });
 });

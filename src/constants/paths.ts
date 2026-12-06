@@ -19,6 +19,9 @@ const toQuery = (params?: URLSearchParams) => {
 
 export const PATHS = {
   generacjaInnowacja: "https://gi.org.pl",
+  // The contact section of the foundation's site: its home page has no
+  // separate contact page, the navigation's "Kontakt" is this anchor.
+  generacjaInnowacjaContact: "https://gi.org.pl/#kontakt",
   terms: "/terms",
   privacy: "/privacy",
   // How the data of a person is processed: a page of its own, as in the

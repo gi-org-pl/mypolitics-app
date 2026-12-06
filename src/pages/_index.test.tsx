@@ -129,12 +129,32 @@ describe("<HomePage />", () => {
       ).toHaveAttribute("href", PATHS.whitepaperPDF);
     });
 
-    it("renders the logo of every partner", () => {
+    it("shows the wall of partners and media, every logo after Pokaż wszystkie", () => {
       renderPage();
 
-      for (const { title } of HOME_PARTNER_SECTIONS[0].partners) {
-        expect(screen.getByRole("img", { name: title })).toBeInTheDocument();
+      const wall = within(
+        screen.getByRole("region", { name: "Partnerzy i media" }),
+      );
+
+      fireEvent.click(wall.getByRole("button", { name: /Pokaż wszystkie/ }));
+
+      for (const { partners } of HOME_PARTNER_SECTIONS) {
+        for (const { title } of partners) {
+          expect(wall.getByRole("img", { name: title })).toBeInTheDocument();
+        }
       }
+    });
+
+    it("ends with the contact block that opens the foundation's contact section", () => {
+      renderPage();
+
+      expect(
+        within(
+          screen.getByRole("region", {
+            name: "Masz pytanie albo pomysł na współpracę?",
+          }),
+        ).getByRole("link"),
+      ).toHaveAttribute("href", PATHS.generacjaInnowacjaContact);
     });
 
     it("renders the quiz tabs with all quizzes selected", () => {

@@ -1,6 +1,7 @@
 import type { MetaArgs } from "react-router";
 
 import { FeaturesList } from "@/components/home/FeaturesList/FeaturesList";
+import { HomeContact } from "@/components/home/HomeContact/HomeContact";
 import { HomeFeatured } from "@/components/home/HomeFeatured/HomeFeatured";
 import { HomeHero } from "@/components/home/HomeHero/HomeHero";
 import { PartnersList } from "@/components/home/PartnersList/PartnersList";
@@ -67,13 +68,15 @@ export default function HomePage() {
 
       <FeaturesList features={features} />
 
-      <PartnersList sections={HOME_PARTNER_SECTIONS} />
-
       <QuizSection
         quizzes={others}
         onShowMore={doNothing}
         onCreate={() => requireAuth("create-quiz", doNothing)}
       />
+
+      <PartnersList sections={HOME_PARTNER_SECTIONS} />
+
+      <HomeContact />
     </div>
   );
 }

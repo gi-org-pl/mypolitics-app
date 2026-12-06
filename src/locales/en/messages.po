@@ -600,6 +600,9 @@ msgstr "Basics"
 msgid "{questionCount, plural, one {Ma # pytanie.} few {Ma # pytania.} many {Ma # pytań.} other {Ma # pytania.}}"
 msgstr "{questionCount, plural, one {It has # question.} other {It has # questions.}}"
 
+msgid "Współpracowaliśmy z"
+msgstr "We worked with"
+
 msgid "Pokaż kategorię: {name}"
 msgstr "Show category: {name}"
 
@@ -1570,6 +1573,9 @@ msgstr "{name} - a myPolitics quiz"
 msgid "Zawieszone od {date}"
 msgstr "Suspended since {date}"
 
+msgid "Masz pytanie albo pomysł na współpracę?"
+msgstr "Have a question or an idea for working together?"
+
 msgid "Sondaże"
 msgstr "Polls"
 
@@ -1904,6 +1910,9 @@ msgstr "+20K people"
 msgid "Od razu, bez rejestracji."
 msgstr "Right away, without signing up."
 
+msgid "Napisz do nas"
+msgstr "Write to us"
+
 msgid "Nie zapisano"
 msgstr "Not saved"
 
@@ -1927,8 +1936,8 @@ msgstr "compared with {name}: {0}%"
 #~ msgid "Tak podpiszemy Twoje quizy. Nazwę zmienisz później w ustawieniach konta."
 #~ msgstr "This is how we will sign your quizzes. You can change the name later in your account settings."
 
-msgid "{title}:"
-msgstr "{title}:"
+#~ msgid "{title}:"
+#~ msgstr "{title}:"
 
 msgid "Szukaj konta po e-mailu lub imieniu"
 msgstr "Search accounts by e-mail or name"
@@ -2281,6 +2290,9 @@ msgstr "Turn off two-step sign-in?"
 
 msgid "Odpowiedź bez treści"
 msgstr "Answer without text"
+
+msgid "Pisali i mówili o nas"
+msgstr "They wrote and spoke about us"
 
 #~ msgid "Sprawdź, gdzie jesteś"
 #~ msgstr "See where you stand"
@@ -2686,6 +2698,9 @@ msgstr "Teal"
 
 msgid "Ze znajomymi, kiedy chcesz."
 msgstr "With friends, whenever you want."
+
+msgid "Pokaż wszystkie ({total})"
+msgstr "Show all ({total})"
 
 msgid "Pełny opis"
 msgstr "Full description"
@@ -3266,6 +3281,9 @@ msgstr "No account matches"
 
 msgid "Żeby dalej tworzyć quizy, zaakceptuj wersję z {date}."
 msgstr "To go on making quizzes, accept the version of {date}."
+
+msgid "Partnerzy i media"
+msgstr "Partners and media"
 
 msgctxt "checkpoint-axis-closeness-double"
 msgid "Jak dotąd strona „{leading}” wyprzedza u Ciebie stronę „{other}”."
