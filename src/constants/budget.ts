@@ -6,13 +6,17 @@ import { SPA_FALLBACK_FILE } from "./seo";
 // gzip (#295). The build fails when a page of `BUDGET_PAGES` goes over it.
 //
 // It is a guard against growth nobody meant, not the target: the size the
-// shell was measured at on `main` with this budget's pull request merged in
-// (245.7 KB on 2026-12-06), plus a fixed 4 KB of room. A change that adds
-// more fails the build and has to say why. When the first load shrinks,
+// shell was last measured at, plus a fixed 4 KB of room. A change that adds
+// more fails the build and has to say why. Measured at 245.7 KB with this
+// budget's pull request (#443) on `main`, and at 252.6 KB with the quiz
+// landing page (#454, #498) merged in: the root route loads both language
+// catalogues, which grow with the landing page's texts, and the modules the
+// root shares with the landing page's chunks are split out of the root
+// chunk. Loading the catalogues per language is part of #452. When the first load shrinks,
 // lower it with it. The target of #295, 170 KB, is tracked in #295 and #452
 // (bundle analysis, athena tree-shaking) and kept here as
 // `INITIAL_SCRIPT_TARGET_BYTES`.
-export const INITIAL_SCRIPT_BUDGET_BYTES = 250 * 1024;
+export const INITIAL_SCRIPT_BUDGET_BYTES = 257 * 1024;
 export const INITIAL_SCRIPT_TARGET_BYTES = 170 * 1024;
 
 // The built pages the budget is measured on: the empty shell every address
