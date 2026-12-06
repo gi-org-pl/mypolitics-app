@@ -8,8 +8,11 @@ import { AddModuleMenu } from "./AddModuleMenu";
 const meta = {
   title: "Editor/AddModuleMenu",
   component: AddModuleMenu,
+  // Open as on a phone after "Dodaj moduł": below the computer width the
+  // sheet over the dimmed editor, from it the side panel.
   args: {
     hasHeader: false,
+    isSheetOpen: true,
     onAdd: fn(),
     onClose: fn(),
   },
@@ -28,15 +31,8 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-// A quiz without a header: all eight types can be added. Below the computer
-// width the menu shows only as the sheet (next story).
+// A quiz without a header: all eight types can be added.
 export const AllTypes: Story = {};
 
 // The quiz has its header: the header stays in the list, dimmed, "Dodany".
 export const HeaderAlreadyPresent: Story = { args: { hasHeader: true } };
-
-// A phone, after "Dodaj moduł" under the modules: a sheet from the bottom
-// over the dimmed editor, with the cross.
-export const PhoneSheet: Story = {
-  args: { hasHeader: true, isSheetOpen: true },
-};
