@@ -25,7 +25,7 @@ const renderAt = (address: string) => {
           { path: "accounts", element: <p>Lista kont</p> },
         ],
       },
-      { path: "/login", element: <p>Logowanie</p> },
+      { path: "/sign-in", element: <p>Logowanie</p> },
     ],
     { initialEntries: [address] },
   );
