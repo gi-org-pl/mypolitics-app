@@ -19,6 +19,7 @@ import type { OrientationFormFieldsProps } from "./OrientationFormFields.types";
 // which may stay empty.
 export const OrientationFormFields = ({
   idPrefix,
+  nameRef,
   values,
   isNameMissing,
   isNameTaken,
@@ -35,6 +36,7 @@ export const OrientationFormFields = ({
       <OrientationFormField label={t`Nazwa`} htmlFor={id("name")}>
         <OrientationNameField
           id={id("name")}
+          inputRef={nameRef}
           value={values.name}
           isMissing={isNameMissing}
           isTaken={isNameTaken}

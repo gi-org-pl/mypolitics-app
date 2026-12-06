@@ -1,7 +1,10 @@
+import type { Ref } from "react";
+
 import type { OrientationFormValues } from "@/types/editor";
 
 export interface OrientationFormFieldsProps {
   idPrefix: string; // the ids of the fields start with it
+  nameRef?: Ref<HTMLInputElement>; // the name field, which takes the focus when the form opens
   values: OrientationFormValues;
   isNameMissing?: boolean;
   isNameTaken?: boolean;

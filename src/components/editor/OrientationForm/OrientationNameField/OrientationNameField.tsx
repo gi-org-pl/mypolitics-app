@@ -10,6 +10,7 @@ import type { OrientationNameFieldProps } from "./OrientationNameField.types";
 // orientation already has this name, which is allowed.
 export const OrientationNameField = ({
   id,
+  inputRef,
   value,
   isMissing = false,
   isTaken = false,
@@ -25,6 +26,7 @@ export const OrientationNameField = ({
 
   return (
     <Input
+      ref={inputRef}
       id={id}
       value={value}
       autoComplete="off"

@@ -47,6 +47,7 @@ describe("<OrientationForm />", () => {
         within(screen.getByRole("dialog")).getByText("Nowa orientacja"),
       ).toBeInTheDocument();
       expect(nameField()).toHaveValue("");
+      expect(nameField()).toHaveFocus();
       expect(
         screen.getByRole("button", { name: "Typ orientacji" }),
       ).toBeInTheDocument();

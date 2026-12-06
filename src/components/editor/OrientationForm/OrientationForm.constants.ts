@@ -27,11 +27,12 @@ export const ORIENTATION_INPUT_CLASS_NAME =
   "min-h-12 rounded-2xl border-gi-light-gray-dark px-3.75 transition-colors focus-within:border-gi-primary focus-within:ring-1 focus-within:ring-gi-primary focus-within:ring-inset hover:border-gi-light-gray-dark [&_input]:py-3.5 [&_input]:text-base [&_input]:leading-5 [&_input]:font-normal [&_input]:placeholder:text-gi-primary/50 [&_span]:text-base [&_span]:leading-5";
 
 // The same edge around Athena's TextArea: 16 px text on 22 px lines, 13 px
-// above and under it, growing with its text from one line ("Krótki opis")
-// or two ("Długi opis"). Athena's own label and hint rows are not used: the
+// above and under it, as wide as the form and growing with its text from
+// one line ("Krótki opis") or two ("Długi opis"); Athena's fixed 346 × 122
+// px box is replaced. Athena's own label and hint rows are not used: the
 // form puts its label above every field.
 const ORIENTATION_TEXT_AREA_CLASS_NAME =
-  "field-sizing-content resize-y rounded-2xl border border-gi-light-gray-dark bg-white px-4 py-3 text-base leading-5.5 text-gi-primary placeholder:text-gi-primary/50 focus-visible:border-gi-primary focus-visible:ring-1 focus-visible:ring-gi-primary focus-visible:ring-inset focus-visible:outline-none";
+  "field-sizing-content h-auto w-full resize-y rounded-2xl border border-gi-light-gray-dark bg-white px-4 py-3 text-base leading-5.5 text-gi-primary placeholder:text-gi-primary/50 hover:border-gi-light-gray-dark focus:border-gi-primary focus:ring-1 focus:ring-gi-primary focus:ring-inset focus:outline-none";
 
 export const ORIENTATION_SHORT_TEXT_AREA_CLASS_NAME = `min-h-12 ${ORIENTATION_TEXT_AREA_CLASS_NAME}`;
 
