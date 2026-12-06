@@ -9,7 +9,8 @@ import { getSurvey } from "./getSurvey";
 // one after the other - the project, then that survey - each with the signal
 // and the time limit of the caller. A project that does not exist, or has no
 // survey to take, is a quiz that is not found; a project that cannot be read
-// is a quiz that failed to load.
+// is a quiz that failed to load. The number of times the project was solved
+// is passed on with its survey.
 export const getLatestSurvey = async (
   projectId: string,
   language: string,
@@ -25,5 +26,18 @@ export const getLatestSurvey = async (
     return { status: SurveyLoadStatus.NotFound };
   }
 
-  return getSurvey(latestSurveyId, language, options);
+  const survey = await getSurvey(latestSurveyId, language, options);
+  const { totalSolvedSurveys } = result.project;
+
+  if (
+    survey.status !== SurveyLoadStatus.Ready ||
+    totalSolvedSurveys === undefined
+  ) {
+    return survey;
+  }
+
+  return {
+    ...survey,
+    survey: { ...survey.survey, totalSolvedSurveys },
+  };
 };

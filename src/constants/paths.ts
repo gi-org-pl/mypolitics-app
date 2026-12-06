@@ -11,7 +11,10 @@ export const PATHS = {
   signIn: (next?: string) =>
     next ? `/login?next=${encodeURIComponent(next)}` : "/login",
   quizzes: "/quizzes",
+  // The landing page of a quiz: what it is and what a taker gets from it.
   quiz: (slug: string) => `/quizzes/${encodeURIComponent(slug)}`,
+  // The questionnaire of a quiz, opened from its landing page.
+  survey: (slug: string) => `/surveys/${encodeURIComponent(slug)}`,
   // The image of the link preview of a quiz, written when the app is built.
   quizShareImage: (slug: string) =>
     `/quizzes/${encodeURIComponent(slug)}/share.png`,

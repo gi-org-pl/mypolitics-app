@@ -1,6 +1,5 @@
+import { ModuleDrawing } from "@/components/results/ModuleDrawing/ModuleDrawing";
 import { ErrorBoundary } from "@/components/shared/ErrorBoundary/ErrorBoundary";
-
-import { ModuleDrawing } from "./ModuleDrawing/ModuleDrawing";
 import type { ResultsModuleProps } from "./ResultsModule.types";
 
 // The place of one module among the others. Its order is its place in the

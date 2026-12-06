@@ -1,9 +1,9 @@
 import { screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { MODULES_COMPARISON } from "@/utils/result-modules/modulesComparison.fixtures";
 import { resolvedModules } from "@/utils/result-modules/resolvedModules.fixtures";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 import { ResultsColumns } from "./ResultsColumns";
-import { MODULES_COMPARISON } from "./ResultsColumns.fixtures";
 
 const getColumn = (name: string) =>
   screen

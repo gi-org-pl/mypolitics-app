@@ -1,10 +1,11 @@
 import { Button } from "@gi-org-pl/athena";
 import { useLingui } from "@lingui/react/macro";
-import { Fragment, type ReactNode } from "react";
+import { Fragment, type ReactNode, useContext } from "react";
 
 import infoIcon from "@/assets/icons/info.svg";
 import statisticsIcon from "@/assets/icons/statistics.svg";
 import { AnimatedHeight } from "@/components/shared/AnimatedHeight/AnimatedHeight";
+import { ModuleFrameContext } from "@/utils/result-modules/moduleFrameContext";
 
 import type { ModuleWrapperProps } from "./ModuleWrapper.types";
 
@@ -51,6 +52,11 @@ const renderAction = (
 // that moves reaches the edges and the foot of the card, so that a part of
 // the body drawn to the edges (a control at the foot) is never cut while it
 // moves.
+//
+// In the editor (`ModuleFrameContext`) the head is the editor's: the grip
+// before the title, the title field in place of the title, the settings in
+// place of the actions, and what the module is missing under it; the card
+// is outlined while its settings are open.
 export const ModuleWrapper = ({
   title,
   ariaLabel,
@@ -60,11 +66,14 @@ export const ModuleWrapper = ({
   children,
 }: ModuleWrapperProps) => {
   const { t } = useLingui();
+  const frame = useContext(ModuleFrameContext);
 
   const textTitle = typeof title === "string" ? toSingleLine(title) : "";
   const hasTextTitle = textTitle !== "";
   const hasComponentTitle = typeof title !== "string" && !isEmptyNode(title);
-  const hasActions = Boolean(actions.length > 0 || onStatsClick || onInfoClick);
+  const hasActions = Boolean(
+    frame || actions.length > 0 || onStatsClick || onInfoClick,
+  );
   const hasHeader = hasTextTitle || hasComponentTitle || hasActions;
   const hasBody = !isEmptyNode(children);
 
@@ -75,17 +84,21 @@ export const ModuleWrapper = ({
   return (
     <section
       aria-label={name || undefined}
-      className="flex w-full min-w-0 flex-col gap-4 rounded-2xl bg-white p-4 ring-1 ring-gi-ash ring-inset"
+      className={`flex w-full min-w-0 flex-col gap-4 rounded-2xl bg-white p-4 ring-inset ${frame?.isSelected ? "ring-2 ring-gi-primary" : "ring-1 ring-gi-ash"}`}
     >
       {hasHeader && (
         <>
-          <div className="flex h-8 items-center gap-4">
-            {hasTextTitle && (
+          <div
+            className={`flex h-8 items-center ${frame ? "-ms-2 gap-2" : "gap-4"}`}
+          >
+            {frame?.handle}
+            {frame?.title}
+            {!frame?.title && hasTextTitle && (
               <h2 className="h-8 min-w-0 flex-1 truncate rounded-lg border border-gi-ash px-4 text-center text-base leading-[30px] font-bold text-gi-primary">
                 {textTitle}
               </h2>
             )}
-            {hasComponentTitle && (
+            {!frame?.title && hasComponentTitle && (
               <div
                 data-testid="module-wrapper-title-slot"
                 className="grid h-8 min-w-0 flex-1 overflow-hidden"
@@ -93,7 +106,10 @@ export const ModuleWrapper = ({
                 {title}
               </div>
             )}
-            {hasActions && (
+            {frame && (
+              <div className="ml-auto flex shrink-0 gap-2">{frame.actions}</div>
+            )}
+            {!frame && hasActions && (
               <div className="ml-auto flex shrink-0 gap-2">
                 {[
                   ...actions,
@@ -126,6 +142,7 @@ export const ModuleWrapper = ({
               </div>
             )}
           </div>
+          {frame?.notice && <div className="-mx-4 -mb-4">{frame.notice}</div>}
           {hasBody && <hr className="-mx-4 -mb-px border-gi-ash" />}
         </>
       )}
