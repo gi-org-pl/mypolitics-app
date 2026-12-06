@@ -37,3 +37,10 @@ export const SCREEN_LOCK_LIMIT_MS = 1000;
 export const ALMOST_DONE_LABEL = msg`Prawie koniec!`;
 export const ALMOST_READY_LABEL = msg`Prawie gotowe`;
 export const GO_BACK_LABEL = msg`Wróć`;
+
+// The phases a local run (`LocalSessionContext`) does not draw, so the
+// session moves on past them: the e-mail address is asked for to send the
+// link to a stored result, and a local run stores none.
+export const LOCAL_RUN_UNDRAWN_PHASES: readonly SurveyPhase[] = [
+  "email-capture",
+];

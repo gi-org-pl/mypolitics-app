@@ -1,8 +1,12 @@
 import { act, renderHook } from "@testing-library/react";
+import { createElement, type ReactNode } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { CheckpointAggregates } from "@/types/checkpoint";
 import { loadCheckpointAggregates } from "@/utils/survey/checkpoints/loadCheckpointAggregates";
+import { createLocalSessionStore } from "@/utils/survey/session/createLocalSessionStore";
+import { LocalSessionContext } from "@/utils/survey/session/localSessionContext";
+import { createSurvey } from "@/utils/vitest/survey/createSurvey";
 
 import { useCheckpointAggregates } from "./useCheckpointAggregates";
 
@@ -190,5 +194,26 @@ describe("useCheckpointAggregates()", () => {
     await second.arrive(OTHER_COUNTS);
 
     expect(result.current()).toBe(OTHER_COUNTS);
+  });
+
+  describe("given a local run", () => {
+    it("loads nothing and gives nothing", async () => {
+      vi.mocked(loadCheckpointAggregates).mockResolvedValue(COUNTS);
+
+      const store = createLocalSessionStore(createSurvey());
+      const { result, rerender } = renderHook(
+        () => useCheckpointAggregates("quiz-1"),
+        {
+          wrapper: ({ children }: { children: ReactNode }) =>
+            createElement(LocalSessionContext, { value: store }, children),
+        },
+      );
+
+      rerender();
+      await flush();
+
+      expect(loadCheckpointAggregates).not.toHaveBeenCalled();
+      expect(result.current()).toBeUndefined();
+    });
   });
 });

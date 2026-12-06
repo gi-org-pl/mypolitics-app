@@ -1,7 +1,7 @@
-import { fireEvent, screen } from "@testing-library/react";
+import { fireEvent, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-
 import type { Orientation } from "@/types/orientation";
+import { AVATAR_IDENTITIES } from "@/utils/avatar/config/avatarIdentities.fixtures";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { OrientationListItem } from "./OrientationListItem";
@@ -139,6 +139,17 @@ describe("<OrientationListItem />", () => {
 
       expect(getMark()).toHaveClass("bg-gi-dark-gray");
       expect(getMark().querySelector("img")).not.toBeInTheDocument();
+    });
+  });
+
+  describe("given avatar keys", () => {
+    it("draws the avatar in its mark", () => {
+      renderItem({
+        ...ORIENTATION,
+        avatar: { kind: "drawing", config: AVATAR_IDENTITIES[0].config },
+      });
+
+      expect(within(getMark()).getByTestId("avatar-renderer")).toBeTruthy();
     });
   });
 });

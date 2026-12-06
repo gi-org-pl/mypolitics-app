@@ -4,8 +4,8 @@ import { FeaturesList } from "@/components/home/FeaturesList/FeaturesList";
 import { HomeContact } from "@/components/home/HomeContact/HomeContact";
 import { HomeFeatured } from "@/components/home/HomeFeatured/HomeFeatured";
 import { HomeHero } from "@/components/home/HomeHero/HomeHero";
+import { HomeQuizzes } from "@/components/home/HomeQuizzes/HomeQuizzes";
 import { PartnersList } from "@/components/home/PartnersList/PartnersList";
-import { QuizSection } from "@/components/home/QuizSection/QuizSection";
 import {
   HOME_FEATURED_QUIZ_SLUG,
   HOME_HIGHLIGHTED_QUIZ_SLUGS,
@@ -54,8 +54,7 @@ const { highlighted, others } = splitHighlightedQuizzes(
 // adds none. Every quiz card is a link to the address of its quiz, which
 // opens inside the app without a full page load.
 // Creating a quiz needs an account, so it asks for one first; behind it there
-// is nothing yet - the editor starts there once it exists. Showing more
-// quizzes has nothing behind it yet either.
+// is nothing yet - the editor starts there once it exists.
 export default function HomePage() {
   const { features } = useHomeContent();
   const requireAuth = useRequireAuth();
@@ -68,9 +67,9 @@ export default function HomePage() {
 
       <FeaturesList features={features} />
 
-      <QuizSection
+      <HomeQuizzes
         quizzes={others}
-        onShowMore={doNothing}
+        catalogue={QUIZ_CATALOGUE}
         onCreate={() => requireAuth("create-quiz", doNothing)}
       />
 

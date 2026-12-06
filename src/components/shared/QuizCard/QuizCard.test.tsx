@@ -22,7 +22,7 @@ describe("<QuizCard />", () => {
 
       expect(screen.getByTestId("quiz-orientation-row")).toBeInTheDocument();
       expect(
-        screen.queryByTestId("quiz-card-thumbnail-track"),
+        screen.queryByTestId("quiz-thumbnail-track"),
       ).not.toBeInTheDocument();
     });
   });
@@ -31,9 +31,7 @@ describe("<QuizCard />", () => {
     it("is the phone row, with the thumbnail", () => {
       renderCard("row");
 
-      expect(
-        screen.getByTestId("quiz-card-thumbnail-track"),
-      ).toBeInTheDocument();
+      expect(screen.getByTestId("quiz-thumbnail-track")).toBeInTheDocument();
       expect(
         screen.queryByTestId("quiz-orientation-row"),
       ).not.toBeInTheDocument();

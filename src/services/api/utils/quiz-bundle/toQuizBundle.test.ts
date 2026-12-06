@@ -5,6 +5,8 @@ import { describe, expect, it } from "vitest";
 import { quizBundleSchema } from "@/services/api/schemas/quizBundle";
 import { TEMPORARY_RESULT_MODULE_LISTS } from "@/services/api/temporary-quiz-data";
 import { TEMPORARY_MOCKED_QUIZZES } from "@/services/api/temporary-quiz-data/mocked-quizzes";
+import { TEMPORARY_ORIENTATION_AVATARS } from "@/services/api/temporary-quiz-data/orientation-avatars";
+import { TEMPORARY_ORIENTATION_COLORS } from "@/services/api/temporary-quiz-data/orientation-colors";
 import type { OwnResultModule } from "@/types/results";
 
 import {
@@ -19,10 +21,10 @@ import { toQuizBundle } from "./toQuizBundle";
 // The generator of the bundles the mock serves: run with
 // UPDATE_QUIZ_BUNDLES=true, it writes the bundle of every mocked quiz from the
 // data of the old site (`legacy-<slug>.json`: the export of
-// quiz-conversion-bot and the effects read from the old GraphQL API) and the
-// app's own list of the quiz. Without it, it checks that every committed
-// bundle is still what its sources give. All of them are temporary data,
-// in `TEMPORARY_QUIZ_DATA`.
+// quiz-conversion-bot and the effects read from the old GraphQL API), the
+// app's own list of the quiz and the avatars and colours its orientations
+// get. Without it, it checks that every committed bundle is still what its
+// sources give. All of them are temporary data, in `TEMPORARY_QUIZ_DATA`.
 const isUpdate = process.env.UPDATE_QUIZ_BUNDLES === "true";
 const TEMPORARY_QUIZ_DATA = "src/services/api/temporary-quiz-data";
 const toLegacyPath = (slug: string) =>
@@ -79,6 +81,53 @@ describe("toQuizBundle", () => {
           ],
         },
       ]);
+    });
+  });
+
+  describe("given avatars for its orientations", () => {
+    it("writes each as the avatar string of the orientation of its type and name", () => {
+      const bundle = toQuizBundle(legacyQuizFiles, [], {
+        IDEOLOGY: {
+          Lewica: {
+            kind: "drawing",
+            config: {
+              style: "05",
+              symbol: "rose",
+              preset: "m",
+              parts: {},
+              colors: {},
+            },
+          },
+        },
+      });
+
+      expect(
+        bundle.survey.orientations.map(({ generalName, avatar }) => [
+          generalName.pl,
+          avatar,
+        ]),
+      ).toContainEqual(["Lewica", "1;3;1:1"]);
+      expect(
+        bundle.survey.orientations.filter(({ avatar }) => avatar),
+      ).toHaveLength(1);
+    });
+  });
+
+  describe("given colours for its orientations", () => {
+    it("writes each as the palette id of the orientation of its type and name", () => {
+      const bundle = toQuizBundle(
+        legacyQuizFiles,
+        [],
+        {},
+        { PARTY: { "Partia Testowa": 22 } },
+      );
+
+      expect(
+        bundle.survey.orientations.map(({ generalName, color }) => [
+          generalName.pl,
+          color,
+        ]),
+      ).toContainEqual(["Partia Testowa", "22"]);
     });
   });
 
@@ -150,6 +199,8 @@ describe("toQuizBundle", () => {
     const bundle = toQuizBundle(
       JSON.parse(readFileSync(toLegacyPath(slug), "utf8")),
       TEMPORARY_RESULT_MODULE_LISTS[slug],
+      TEMPORARY_ORIENTATION_AVATARS[slug],
+      TEMPORARY_ORIENTATION_COLORS[slug],
     );
 
     if (isUpdate) {
