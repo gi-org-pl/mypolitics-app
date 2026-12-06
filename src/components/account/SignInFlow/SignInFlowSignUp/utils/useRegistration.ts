@@ -57,13 +57,15 @@ export const useRegistration = () => {
       setState({ step: "sent", email: values.email, isResending: false });
       return;
     }
+    const apiIssues =
+      outcome.kind === "invalid"
+        ? toApiIssues(outcome.fields, values)
+        : undefined;
     setState({
       step: "form",
       isSubmitting: false,
       captchaResetKey: captchaResetKey + 1,
-      ...(outcome.kind === "invalid"
-        ? { apiIssues: toApiIssues(outcome.fields) }
-        : { error: toSignUpError(outcome) }),
+      ...(apiIssues ? { apiIssues } : { error: toSignUpError(outcome) }),
     });
   };
 
