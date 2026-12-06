@@ -18,11 +18,12 @@ const ARTICLE: HomePressEntry = {
 
 describe("<HomePressCard />", () => {
   describe("given an article", () => {
-    it("is one link to the article that opens in a new tab", () => {
+    it("is one link to the article that opens in a new tab, named by all it shows", () => {
       renderWithI18n(<HomePressCard entry={ARTICLE} />);
 
       const link = screen.getByRole("link", {
-        name: `${ARTICLE.headline}, Do Rzeczy (otwiera się w nowej karcie)`,
+        // The date, the headline and the outlet, in the order they show.
+        name: /^13\.05\.2025.*Oni nie czekają.*Do Rzeczy.*\(otwiera się w nowej karcie\)$/,
       });
 
       expect(link).toHaveAttribute("href", ARTICLE.url);
@@ -80,7 +81,7 @@ describe("<HomePressCard />", () => {
       expect(screen.getByText("Zgrzyt · wideo")).toBeInTheDocument();
       expect(
         screen.getByRole("link", {
-          name: `${ARTICLE.headline}, Zgrzyt · wideo (otwiera się w nowej karcie)`,
+          name: /Zgrzyt · wideo.*\(otwiera się w nowej karcie\)$/,
         }),
       ).toBeInTheDocument();
     });

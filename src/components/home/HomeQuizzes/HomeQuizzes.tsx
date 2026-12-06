@@ -2,6 +2,7 @@ import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
 import { useId } from "react";
 
+import { MotionPauseButton } from "@/components/shared/MotionPauseButton/MotionPauseButton";
 import { QuizEmptyState } from "@/components/shared/QuizEmptyState/QuizEmptyState";
 import { QuizGrid } from "@/components/shared/QuizGrid/QuizGrid";
 import { QuizToolbar } from "@/components/shared/QuizToolbar/QuizToolbar";
@@ -11,7 +12,8 @@ import type { HomeQuizzesProps } from "./HomeQuizzes.types";
 import { HomeQuizzesTile } from "./HomeQuizzesTile/HomeQuizzesTile";
 import { useHomeQuizzes } from "./utils/useHomeQuizzes";
 
-// The "Quizy" section of the home page: the toolbar shared with /quizzes,
+// The "Quizy" section of the home page: the heading with the button that
+// stops the cards' movement, the toolbar shared with /quizzes,
 // then the grid of five quizzes closed by the tile of all quizzes, or the
 // empty state when the search and filters leave nothing. The list is the
 // panel of the chosen category tab, and how many quizzes match is announced
@@ -27,12 +29,15 @@ export const HomeQuizzes = ({ quizzes, catalogue }: HomeQuizzesProps) => {
       aria-labelledby={headingId}
       className="flex w-full flex-col gap-4 md:gap-6"
     >
-      <h2
-        id={headingId}
-        className="font-(family-name:--font-family-poppins) text-[28px] leading-9 font-bold text-gi-primary md:text-[40px] md:leading-12"
-      >
-        {t`Quizy`}
-      </h2>
+      <div className="flex items-center justify-between gap-3">
+        <h2
+          id={headingId}
+          className="font-(family-name:--font-family-poppins) text-[28px] leading-9 font-bold text-gi-primary md:text-[40px] md:leading-12"
+        >
+          {t`Quizy`}
+        </h2>
+        <MotionPauseButton />
+      </div>
       <div className="flex w-full flex-col gap-3 md:gap-4">
         <QuizToolbar
           filters={home.filters}

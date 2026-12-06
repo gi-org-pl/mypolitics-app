@@ -97,7 +97,9 @@ describe("<QuizCardTile />", () => {
     it("fills its grid cell", () => {
       renderTile();
 
-      expect(screen.getByRole("link")).toHaveClass("size-full", "group");
+      expect(screen.getByRole("link").closest(".group")).toHaveClass(
+        "size-full",
+      );
     });
   });
 

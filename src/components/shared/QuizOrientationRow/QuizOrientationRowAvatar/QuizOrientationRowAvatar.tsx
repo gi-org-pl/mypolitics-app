@@ -14,10 +14,11 @@ export const QuizOrientationRowAvatar = ({
       imageUrl={orientation.imageUrl}
       color={orientation.color}
       size={size}
+      isLazy
     />
     <span
       data-testid="quiz-orientation-veil"
-      className="absolute inset-0 rounded-full bg-(--orientation-row-base) opacity-50 transition-opacity duration-200 group-hover:opacity-0 group-focus-visible:opacity-0 group-active:opacity-0 group-data-[lit=true]/row:opacity-0 forced-colors:hidden"
+      className="absolute inset-0 rounded-full bg-(--orientation-row-base) opacity-50 transition-opacity duration-200 group-hover:opacity-0 group-has-focus-visible:opacity-0 group-active:opacity-0 group-data-[lit=true]/row:opacity-0 forced-colors:hidden"
     />
   </span>
 );

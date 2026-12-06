@@ -1,8 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { CONSENT_OPTIONAL_CATEGORIES } from "@/constants/consent";
-
-import { consentChoiceSchema } from "./consentChoiceSchema";
+import { isConsentChoice } from "./isConsentChoice";
 import { toAllCategories } from "./toAllCategories";
 
 const CHOICE = {
@@ -11,16 +9,16 @@ const CHOICE = {
   categories: { ...toAllCategories(false), ga4: true },
 };
 
-describe("consentChoiceSchema", () => {
+describe("isConsentChoice()", () => {
   describe("given a stored choice", () => {
-    it("reads it", () => {
-      expect(consentChoiceSchema.parse(CHOICE)).toEqual(CHOICE);
+    it("accepts it", () => {
+      expect(isConsentChoice(CHOICE)).toBe(true);
     });
 
-    it("names exactly the scripts of the app", () => {
-      expect(Object.keys(consentChoiceSchema.shape.categories.shape)).toEqual([
-        ...CONSENT_OPTIONAL_CATEGORIES,
-      ]);
+    it("accepts a date without the fraction of a second", () => {
+      expect(
+        isConsentChoice({ ...CHOICE, decidedAt: "2026-12-05T10:00:00Z" }),
+      ).toBe(true);
     });
   });
 
@@ -28,8 +26,18 @@ describe("consentChoiceSchema", () => {
     it.each([
       ["nothing", null],
       ["a text", "yes"],
+      ["a list", []],
       ["no date", { ...CHOICE, decidedAt: "wczoraj" }],
+      [
+        "a date with an offset",
+        { ...CHOICE, decidedAt: "2026-12-05T10:00:00+01:00" },
+      ],
+      [
+        "a date that does not exist",
+        { ...CHOICE, decidedAt: "2026-13-45T10:00:00Z" },
+      ],
       ["no version", { ...CHOICE, version: undefined }],
+      ["no categories", { ...CHOICE, categories: undefined }],
       [
         "the categories of an older app",
         { ...CHOICE, categories: { analytics: true } },
@@ -43,7 +51,7 @@ describe("consentChoiceSchema", () => {
         { ...CHOICE, categories: { ...CHOICE.categories, ga4: 1 } },
       ],
     ])("rejects %s", (_, value) => {
-      expect(consentChoiceSchema.safeParse(value).success).toBe(false);
+      expect(isConsentChoice(value)).toBe(false);
     });
   });
 });

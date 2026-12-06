@@ -51,6 +51,7 @@ export const QuizThumbnail = ({
                 imageUrl={item.imageUrl}
                 color={item.color}
                 size={AVATAR_SIZES[size]}
+                isLazy
               />
             </span>
           ))}

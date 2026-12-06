@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 
+import { useIsMotionPaused } from "./useIsMotionPaused";
 import { usePrefersReducedMotion } from "./usePrefersReducedMotion";
 
 export interface RandomStepOptions {
@@ -12,15 +13,17 @@ export interface RandomStepOptions {
 // A step that moves on by itself, round and round: 0, 1, ... `count - 1`, 0,
 // ... The wait before each step is drawn anew between `minMs` and `maxMs`, so
 // several things that use it never move together. It stands still while
-// `isPaused`, under reduced motion and with fewer than two steps; a pause
-// keeps the step it reached.
+// `isPaused`, under reduced motion, while the visitor has stopped the
+// movement with the stop-motion button and with fewer than two steps; a
+// pause keeps the step it reached.
 export const useRandomStep = (
   count: number,
   { minMs, maxMs, isPaused = false, random = Math.random }: RandomStepOptions,
 ): number => {
   const isReducedMotion = usePrefersReducedMotion();
+  const isMotionPaused = useIsMotionPaused();
   const [step, setStep] = useState(0);
-  const isStill = isPaused || isReducedMotion || count < 2;
+  const isStill = isPaused || isReducedMotion || isMotionPaused || count < 2;
 
   useEffect(() => {
     if (isStill) return;

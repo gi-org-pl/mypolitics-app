@@ -138,8 +138,9 @@ const getQuizCard = (page: Page, name: string) =>
 // card's picture stands from the picture's left and right edges, in pixels:
 // 0 when the picture cuts each of them at half.
 const getOuterOrientationOffsets = (page: Page, name: string) =>
-  getQuizCard(page, name).evaluate((card) => {
-    const picture = card.querySelector("[aria-hidden='true']");
+  getQuizCard(page, name).evaluate((link) => {
+    // The link is the card's title, stretched over the card in its item.
+    const picture = link.closest("li")?.querySelector("[aria-hidden='true']");
     const box = picture?.getBoundingClientRect();
     const centres = Array.from(
       picture?.querySelectorAll("[data-testid='orientation-avatar']") ?? [],

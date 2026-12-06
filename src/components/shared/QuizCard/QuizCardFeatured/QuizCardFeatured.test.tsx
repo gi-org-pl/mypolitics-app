@@ -110,7 +110,7 @@ describe("<QuizCardFeatured />", () => {
     it("puts the picture beside the text from the tablet up and fills its grid cell", () => {
       renderCard();
 
-      expect(screen.getByRole("link")).toHaveClass(
+      expect(screen.getByRole("link").closest(".group")).toHaveClass(
         "flex-col",
         "md:flex-row",
         "size-full",

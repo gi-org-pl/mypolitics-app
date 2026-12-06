@@ -4,8 +4,9 @@ import type { PartnerMarkProps } from "./PartnerMark.types";
 // What a tile shows of an organisation: its logo, loaded when the wall comes
 // near, in grey at 28 px (22 on a phone; a square mark taller), or - without
 // an official logo file good enough for the wall - its name, set in grey
-// bold type in the same place. Both take their colour while the tile is
-// hovered or holds the focus.
+// bold type in the same place, a little stronger than the logos so that the
+// text keeps 4.5:1 on white (5.2:1; at the logos' 70% it was 4.0:1). Both
+// take their colour while the tile is hovered or holds the focus.
 export const PartnerMark = ({ partner }: PartnerMarkProps) => {
   const { title, logoUrl, isSquare } = partner;
 
@@ -22,7 +23,7 @@ export const PartnerMark = ({ partner }: PartnerMarkProps) => {
     />
   ) : (
     <span
-      className={`text-center text-sm leading-4.5 font-bold wrap-break-word text-gi-dark-gray opacity-70 group-focus-within:text-gi-primary group-hover:text-gi-primary md:text-base md:leading-5 ${MARK_STATE_CLASS_NAME}`}
+      className={`text-center text-sm leading-4.5 font-bold wrap-break-word text-gi-dark-gray opacity-80 group-focus-within:text-gi-primary group-hover:text-gi-primary md:text-base md:leading-5 ${MARK_STATE_CLASS_NAME}`}
     >
       {title}
     </span>

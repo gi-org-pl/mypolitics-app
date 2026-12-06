@@ -53,7 +53,7 @@ describe("<QuizOrientationRow />", () => {
       expect(getTrack().parentElement).toHaveClass(
         "translate-y-2.5",
         "group-hover:translate-y-0",
-        "group-focus-visible:translate-y-0",
+        "group-has-focus-visible:translate-y-0",
         "group-active:translate-y-0",
       );
     });
