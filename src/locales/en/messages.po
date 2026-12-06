@@ -1953,6 +1953,9 @@ msgstr "or"
 msgid "Cenimy Twoją prywatność"
 msgstr "We value your privacy"
 
+msgid "(otwiera się w nowej karcie)"
+msgstr "(opens in a new tab)"
+
 msgctxt "checkpoint-position-puzzle-hit"
 msgid "Trafione!"
 msgstr "Spot on!"
@@ -2059,6 +2062,9 @@ msgstr "Delete the module “{name}”?"
 
 msgid "Sondaże"
 msgstr "Polls"
+
+msgid "Wznów ruch"
+msgstr "Resume motion"
 
 msgctxt "checkpoint-position-puzzle-ask"
 msgid "Tylko do jednej z tych opcji jest Ci naprawdę blisko. Wskaż ją!"
@@ -3460,6 +3466,9 @@ msgstr "Neck"
 
 msgid "Kategoria nowego pytania"
 msgstr "New question's category"
+
+msgid "Zatrzymaj ruch"
+msgstr "Stop motion"
 
 msgid " i "
 msgstr " and "

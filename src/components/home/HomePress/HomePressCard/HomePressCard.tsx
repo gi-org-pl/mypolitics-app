@@ -11,21 +11,20 @@ import type { HomePressCardProps } from "./HomePressCard.types";
 // A publication about myPolitics as one link to it, opened in a new tab: the
 // outlet's logo (when it has an official file), the date and the "opens in a
 // new tab" mark on top, the headline in at most three lines and the outlet
-// under it (with "wideo" for a video). The full headline and the outlet are
-// the link's name. It fills its grid cell, so cards in a row are as tall as
-// each other.
+// under it (with "wideo" for a video). The link is named by what it shows -
+// the date, the full headline and the outlet - and that it opens a new tab,
+// so its name holds its visible text (WCAG 2.5.3). It fills its grid cell,
+// so cards in a row are as tall as each other.
 export const HomePressCard = ({ entry }: HomePressCardProps) => {
   const { t, i18n } = useLingui();
   const { outlet, logoUrl, headline, date, url, kind } = entry;
   const source = kind === "video" ? t`${outlet} · wideo` : outlet;
-  const label = `${headline}, ${source}`;
 
   return (
     <a
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={t`${label} (otwiera się w nowej karcie)`}
       className={`flex size-full flex-col gap-2.5 rounded-3xl bg-gi-ash p-4 text-gi-primary transition-shadow duration-200 hover:shadow-[0_12px_24px_-8px_rgb(0_54_66/0.25)] motion-reduce:transition-none md:min-h-43 md:gap-3 md:p-5 ${FOCUS_CLASS_NAME}`}
     >
       <span className="flex h-5 items-center gap-3">
@@ -56,6 +55,7 @@ export const HomePressCard = ({ entry }: HomePressCardProps) => {
       <span className="mt-auto text-sm leading-4.5 font-medium text-gi-dark-gray">
         {source}
       </span>
+      <span className="sr-only">{t`(otwiera się w nowej karcie)`}</span>
     </a>
   );
 };

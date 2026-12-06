@@ -1,6 +1,7 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { setMotionPaused } from "./setMotionPaused";
 import { useRandomStep } from "./useRandomStep";
 
 const stubReducedMotion = (matches: boolean) =>
@@ -163,6 +164,24 @@ describe("useRandomStep()", () => {
       act(() => vi.advanceTimersByTime(4000 * 3));
       rerender({ count: 2 });
 
+      expect(result.current).toBe(1);
+    });
+  });
+
+  describe("given the visitor stopped the movement", () => {
+    afterEach(() => setMotionPaused(false));
+
+    it("stands still until it is started again, then goes on", () => {
+      setMotionPaused(true);
+      const { result } = renderHook(() =>
+        useRandomStep(3, { ...OPTIONS, random: () => 0 }),
+      );
+
+      act(() => vi.advanceTimersByTime(20_000));
+      expect(result.current).toBe(0);
+
+      act(() => setMotionPaused(false));
+      act(() => vi.advanceTimersByTime(OPTIONS.minMs));
       expect(result.current).toBe(1);
     });
   });

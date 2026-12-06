@@ -76,14 +76,14 @@ describe("prerendered pages", () => {
   });
 
   describe("given the list of all quizzes", () => {
-    it("renders its heading and a link to every quiz into the HTML", () => {
+    it("renders its heading and a link to every quiz into the HTML, as a row for a phone and as a tile", () => {
       const html = renderPage("/quizzes");
+      const links = html.match(/href="\/quizzes\/[^"/]+"/g) ?? [];
 
       expect(html).toContain("Wszystkie quizy</h1>");
       expect(html).toContain('href="/quizzes/wyborczy-2023"');
-      expect(html.match(/href="\/quizzes\/[^"/]+"/g)).toHaveLength(
-        QUIZ_CATALOGUE.length,
-      );
+      expect(new Set(links).size).toBe(QUIZ_CATALOGUE.length);
+      expect(links).toHaveLength(QUIZ_CATALOGUE.length * 2);
     });
   });
 });

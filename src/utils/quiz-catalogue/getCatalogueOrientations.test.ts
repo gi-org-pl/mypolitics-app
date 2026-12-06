@@ -69,4 +69,14 @@ describe("getCatalogueOrientations()", () => {
       );
     });
   });
+
+  describe("given an image address with a timestamp in its query", () => {
+    it("draws the image without it", () => {
+      expect(
+        getCatalogueOrientations([
+          { id: "k", type: "party", name: "k", imageUrl: "/k.png?2953781" },
+        ]),
+      ).toEqual([{ name: "k", imageUrl: "/k.png" }]);
+    });
+  });
 });

@@ -350,49 +350,49 @@ export const QUIZ_CATALOGUE_DATA: Record<string, QuizCatalogueData> = {
         name: "Romuald Starosielec",
         color: "#86181B",
         imageUrl:
-          "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-starosielec_a44ca00ac7.png?315042.1999999881",
+          "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-starosielec_a44ca00ac7.png",
       },
       {
         name: "Lewica",
         color: "#B5123F",
         imageUrl:
-          "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-lewica_ca064d9efd.png?2906695.699999988",
+          "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-lewica_ca064d9efd.png",
       },
       {
         name: "Prawo i Sprawiedliwość",
         color: "#133970",
         imageUrl:
-          "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-pis_5afbad62f5.png?2924721",
+          "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-pis_5afbad62f5.png",
       },
       {
         name: "Koalicja Obywatelska",
         color: "#D5213D",
         imageUrl:
-          "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-ko_1_312ff88dae.png?2953781",
+          "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-ko_1_312ff88dae.png",
       },
       {
         name: "Konfederacja i Bezpartyjni",
         color: "#15253F",
         imageUrl:
-          "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-kib_133001c308.png?3060688.4000000358",
+          "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-kib_133001c308.png",
       },
       {
         name: "Ruch Naprawy Polski",
         color: "#86181B",
         imageUrl:
-          "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-rnp_d17ffd444b.png?3018371.600000024",
+          "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-rnp_d17ffd444b.png",
       },
       {
         name: "KORWiN",
         color: "#0A0428",
         imageUrl:
-          "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-ge_B_Qp_IMG_400x400_a1142e5503.jpg?3179975.199999988",
+          "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-ge_B_Qp_IMG_400x400_a1142e5503.jpg",
       },
       {
         name: "Rafał Trzaskowski",
         color: "#757575",
         imageUrl:
-          "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-trzaskowski_b8683368d0.png?5219280.900000036",
+          "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-trzaskowski_b8683368d0.png",
       },
     ],
   },

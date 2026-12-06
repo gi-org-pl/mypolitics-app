@@ -177,9 +177,12 @@ test.describe("Feature: Pages served as HTML to crawlers", () => {
       expect(internalLinks).toContain("/quizzes/wyborczy-2023");
       // The two featured quizzes and the five of the grid; the identity
       // quiz is the hero, and the tile of all quizzes leads to the rest.
+      // The HTML holds each card of the grid twice, as a row for a phone
+      // and as a tile, until the app knows the window's width.
       expect(
-        internalLinks.filter((href) => href.startsWith("/quizzes/")),
-      ).toHaveLength(7);
+        new Set(internalLinks.filter((href) => href.startsWith("/quizzes/")))
+          .size,
+      ).toBe(7);
       expect(internalLinks).toContain("/quizzes");
     });
 

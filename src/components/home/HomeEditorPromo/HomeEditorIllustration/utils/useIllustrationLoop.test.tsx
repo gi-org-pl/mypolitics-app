@@ -1,6 +1,8 @@
 import { act, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { setMotionPaused } from "@/utils/motion/setMotionPaused";
+
 import type { EditorLoopFrame } from "../HomeEditorIllustration.types";
 import { useIllustrationLoop } from "./useIllustrationLoop";
 
@@ -65,6 +67,8 @@ describe("useIllustrationLoop()", () => {
   afterEach(() => {
     vi.useRealTimers();
     vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+    window.localStorage.clear();
   });
 
   describe("given it is on screen", () => {
@@ -106,6 +110,47 @@ describe("useIllustrationLoop()", () => {
   describe("given the tab is hidden", () => {
     it("rests", () => {
       vi.spyOn(document, "visibilityState", "get").mockReturnValue("hidden");
+      render(<Probe />);
+      setInView(true);
+
+      advance(10_000);
+
+      expect(getFrame()).toBe("rest");
+    });
+  });
+
+  describe("when the visitor stops the movement in the middle of a run", () => {
+    it("stops where it is", () => {
+      render(<Probe />);
+      setInView(true);
+      advance(800);
+      advance(150);
+
+      act(() => setMotionPaused(true));
+      advance(10_000);
+
+      expect(getFrame()).toBe("over");
+    });
+  });
+
+  describe("when the visitor starts the movement again", () => {
+    it("goes on from where it stopped", () => {
+      render(<Probe />);
+      setInView(true);
+      advance(800);
+      act(() => setMotionPaused(true));
+      advance(10_000);
+
+      act(() => setMotionPaused(false));
+      advance(150);
+
+      expect(getFrame()).toBe("over");
+    });
+  });
+
+  describe("given the movement was stopped before", () => {
+    it("rests", () => {
+      setMotionPaused(true);
       render(<Probe />);
       setInView(true);
 
