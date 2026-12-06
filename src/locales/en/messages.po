@@ -388,6 +388,9 @@ msgstr "Module settings: {name}"
 msgid "Zapisz nazwę"
 msgstr "Save the name"
 
+msgid "Nie wysłano do sprawdzenia - spróbuj za chwilę"
+msgstr "Not sent for review - try again in a moment"
+
 msgid "Pozostałe pytania w kategorii: {count}"
 msgstr "Questions left in the category: {count}"
 
@@ -2610,6 +2613,9 @@ msgstr "Note"
 msgid "krawat w pasy"
 msgstr "striped tie"
 
+msgid "Nie wysłano: języka niemieckiego nie da się jeszcze wysłać"
+msgstr "Not sent: a quiz in German cannot be sent yet"
+
 msgid "Czego chcesz się dowiedzieć"
 msgstr "What do you want to find out"
 
@@ -3592,6 +3598,9 @@ msgstr "Show the marker"
 
 msgid "Pytania i osie zostaną, ale bez kategorii - wybierzesz im nową."
 msgstr "The questions and axes stay, without a category - you will pick a new one for them."
+
+msgid "Nie wycofano - spróbuj za chwilę"
+msgstr "Not withdrawn - try again in a moment"
 
 msgid "Dodaj skalę zgadzam się / nie zgadzam"
 msgstr "Add the agree / disagree scale"

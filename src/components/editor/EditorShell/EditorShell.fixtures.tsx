@@ -3,6 +3,7 @@ import { MemoryRouter } from "react-router";
 
 import { GlossaryProvider } from "@/components/shared/GlossaryProvider/GlossaryProvider";
 import { createMemoryDraftStore } from "@/services/draft-store/client/createMemoryDraftStore";
+import type { DraftStoreError } from "@/types/draft-store";
 import type { DraftSaveStatus, EditorDraftValue } from "@/types/editor";
 import type { QuizDraft, QuizDraftTab } from "@/types/quiz-draft";
 import { EditorDraftContext } from "@/utils/editor/editorDraftContext";
@@ -13,9 +14,11 @@ import { EditorDraftContext } from "@/utils/editor/editorDraftContext";
 export const createEditorDraftValue = (
   draft: QuizDraft,
   status: DraftSaveStatus = "saved",
+  error?: DraftStoreError,
 ): EditorDraftValue => ({
   draft,
   status,
+  error,
   apply: () => undefined,
   saveNow: async () => true,
   reload: async () => undefined,

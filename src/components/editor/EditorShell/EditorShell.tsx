@@ -50,6 +50,7 @@ export const EditorShell = ({ panels }: EditorShellProps) => {
               saveStatus={shell.saveStatus}
               quizStatus={shell.draft.status}
               isReady={shell.isReady}
+              error={shell.error}
               onRetry={shell.retry}
               onExport={shell.exportDraft}
             />
