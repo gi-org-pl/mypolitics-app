@@ -32,3 +32,7 @@ export const EDITOR_ENTITY_ATTRIBUTE = "data-editor-entity";
 // closed for the rest of the tab's session.
 export const EDITOR_LOCAL_NOTICE_STORAGE_KEY =
   "mypolitics:editor-local-notice-closed";
+
+// The id the outline axis of Podstawy goes by in the drag layer: an
+// orientation dropped on one of its ends starts a new axis.
+export const OUTLINE_AXIS_ID = "new";

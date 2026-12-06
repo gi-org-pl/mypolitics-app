@@ -1,0 +1,147 @@
+import type { MyQuiz, MyQuizPreview, MyQuizzesState } from "@/types/my-quizzes";
+
+// Fictional quizzes of one author in every status, as the Figma page "Moje
+// quizy (v1)" draws them, for the stories. Orientations are emoji on their
+// colours.
+
+const HOUR = 60 * 60 * 1000;
+const ago = (hours: number) =>
+  new Date(Date.now() - hours * HOUR).toISOString();
+
+const emoji = (symbol: string) =>
+  `data:image/svg+xml,${encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><text x="20" y="27" font-size="20" text-anchor="middle">${symbol}</text></svg>`,
+  )}`;
+
+const preview = (
+  orientations: [string, string][],
+  questionCount: number,
+  resultCount?: number,
+): MyQuizPreview => ({
+  colors: orientations.map(([, color]) => color),
+  orientations: orientations.map(([symbol, color]) => ({
+    imageUrl: emoji(symbol),
+    color,
+  })),
+  questionCount,
+  resultCount,
+});
+
+export const STORY_QUIZZES: MyQuiz[] = [
+  {
+    id: "mq-miasto",
+    source: "account",
+    title: "Miasto, w którym chcę żyć",
+    status: "returned",
+    reviewNote:
+      "Pytania 4 i 9 podpowiadają odpowiedź - zapisz je neutralnie. Wynik „Rowerzystka” nie ma opisu.",
+    changedAt: ago(26),
+  },
+  {
+    id: "mq-nowy",
+    source: "device",
+    status: "draft",
+    changedAt: ago(0.1),
+    questionCount: 0,
+    orientationCount: 0,
+  },
+  {
+    id: "mq-szkola",
+    source: "device",
+    title: "Szkoła marzeń",
+    status: "draft",
+    changedAt: ago(2),
+    questionCount: 12,
+    orientationCount: 4,
+  },
+  {
+    id: "mq-klimat",
+    source: "account",
+    title: "Klimat i Ty",
+    status: "in-review",
+    changedAt: ago(72),
+  },
+  {
+    id: "mq-samorzad",
+    source: "account",
+    title: "Samorząd od podszewki",
+    status: "published",
+    changedAt: ago(12 * 24),
+  },
+  {
+    id: "mq-debata",
+    source: "account",
+    title: "Debata przy stole",
+    status: "unlisted",
+    changedAt: ago(30 * 24),
+  },
+];
+
+export const STORY_PREVIEWS: Record<string, MyQuizPreview> = {
+  "mq-miasto": preview(
+    [
+      ["🚲", "#4EB96F"],
+      ["🚌", "#0092B8"],
+      ["🌳", "#27B899"],
+      ["🏙️", "#945BA4"],
+      ["🚗", "#E54C3C"],
+    ],
+    18,
+  ),
+  "mq-nowy": preview([], 0),
+  "mq-szkola": preview(
+    [
+      ["📚", "#945BA4"],
+      ["🧪", "#00B3DB"],
+      ["🎨", "#F89D37"],
+      ["⚽", "#4EB96F"],
+    ],
+    12,
+  ),
+  "mq-klimat": preview(
+    [
+      ["🌍", "#00718F"],
+      ["♻️", "#4EB96F"],
+      ["🔥", "#E54C3C"],
+      ["💧", "#0092B8"],
+      ["🌱", "#27B899"],
+      ["⚡", "#F89D37"],
+    ],
+    24,
+  ),
+  "mq-samorzad": preview(
+    [
+      ["🏛️", "#00718F"],
+      ["🗳️", "#E54C3C"],
+      ["📢", "#F89D37"],
+      ["🤝", "#4E8EAC"],
+      ["📊", "#945BA4"],
+    ],
+    30,
+    1240,
+  ),
+  "mq-debata": preview(
+    [
+      ["🍲", "#F89D37"],
+      ["🗣️", "#E54C3C"],
+      ["🤔", "#27B899"],
+      ["😂", "#945BA4"],
+    ],
+    15,
+    310,
+  ),
+};
+
+export const loadStoryPreview = async (
+  quiz: MyQuiz,
+): Promise<MyQuizPreview | undefined> => STORY_PREVIEWS[quiz.id];
+
+export const createStoryState = (
+  overrides: Partial<MyQuizzesState> = {},
+): MyQuizzesState => ({
+  isLoading: false,
+  quizzes: STORY_QUIZZES,
+  account: "ready",
+  retry: () => undefined,
+  ...overrides,
+});

@@ -387,19 +387,19 @@ describe("<ResultsComparison />", () => {
         ).toBeEnabled();
       });
 
-      it("shows two views under the bar, the results first: the switch, and the results view", async () => {
+      it("shows three views under the bar, the results first: the switch, and the results view", async () => {
         renderComparison();
 
         await compareWithFriend();
 
         expect(
           screen.getAllByRole("tab").map((tab) => tab.textContent),
-        ).toEqual(["Wyniki", "Pytania"]);
+        ).toEqual(["Wyniki", "Pytania", "Podsumowanie"]);
         expect(getTab("Wyniki")).toHaveAttribute("aria-selected", "true");
         expect(screen.getAllByRole("region")[0]).toBe(queryBar());
-        // The summary, the two cards and every module.
+        // The summary and every module: the cards are in the overview.
         expect(screen.getAllByRole("region")).toHaveLength(
-          moduleTaker.resolved.modules.length + 3,
+          moduleTaker.resolved.modules.length + 1,
         );
         expect(queryQuestions()).not.toBeInTheDocument();
       });
@@ -416,7 +416,7 @@ describe("<ResultsComparison />", () => {
         ).toHaveLength(moduleTaker.survey.questions.length);
         expect(
           screen.getAllByRole("region").map((region) => region.ariaLabel),
-        ).toEqual(["Zgodność", "Tu się zgadzacie", "Tu się różnicie"]);
+        ).toEqual(["Zgodność"]);
 
         expect(
           getAnswerWords().every((words) =>
@@ -433,10 +433,39 @@ describe("<ResultsComparison />", () => {
         fireEvent.click(getTab("Wyniki"));
 
         expect(queryQuestions()).not.toBeInTheDocument();
-        // The summary, the two cards and every module.
+        // The summary and every module.
         expect(screen.getAllByRole("region")).toHaveLength(
-          moduleTaker.resolved.modules.length + 3,
+          moduleTaker.resolved.modules.length + 1,
         );
+      });
+
+      it("shows the closest results and the cards of where the two agree and differ, when the overview is chosen", async () => {
+        renderComparison();
+
+        await compareWithFriend();
+        fireEvent.click(getTab("Podsumowanie"));
+
+        expect(getTab("Podsumowanie")).toHaveAttribute("aria-selected", "true");
+        expect(
+          screen.getAllByRole("region").map((region) => region.ariaLabel),
+        ).toEqual([
+          "Zgodność",
+          "Najbliższy wynik",
+          "Tu się zgadzacie",
+          "Tu się różnicie",
+        ]);
+      });
+
+      it("opens the questions of a card's side from its footer", async () => {
+        renderComparison();
+
+        await compareWithFriend();
+        fireEvent.click(getTab("Podsumowanie"));
+        fireEvent.click(
+          screen.getByRole("button", { name: /Wszystkie różnice/ }),
+        );
+
+        expect(getTab("Pytania")).toHaveAttribute("aria-selected", "true");
       });
 
       it("draws every module of the taker with the friend laid over it", async () => {
@@ -478,14 +507,14 @@ describe("<ResultsComparison />", () => {
         ).toBeNull();
       });
 
-      it("lays an orientation that answers at least 80% of the quiz over the modules, with both views", () => {
+      it("lays an orientation that answers at least 80% of the quiz over the modules, with every view", () => {
         renderComparison();
 
         pick("Liberał");
 
         expect(
           screen.getAllByRole("tab").map((tab) => tab.textContent),
-        ).toEqual(["Wyniki", "Pytania"]);
+        ).toEqual(["Wyniki", "Pytania", "Podsumowanie"]);
         expect(getTab("Wyniki")).toHaveAttribute("aria-selected", "true");
       });
 
@@ -515,15 +544,18 @@ describe("<ResultsComparison />", () => {
         expect(getTab("Z orientacją")).toHaveAttribute("aria-selected", "true");
       });
 
-      it("shows the questions only, with no choice of view, and no module, below 80%", () => {
+      it("shows the questions first, the overview beside them, and no module, below 80%", () => {
         renderComparison();
 
         pick("Socjalista");
 
         expect(
           screen.getAllByRole("region").map((region) => region.ariaLabel),
-        ).toEqual(["Zgodność", "Tu się zgadzacie", "Tu się różnicie"]);
-        expect(screen.queryByRole("tab")).not.toBeInTheDocument();
+        ).toEqual(["Zgodność"]);
+        expect(
+          screen.getAllByRole("tab").map((tab) => tab.textContent),
+        ).toEqual(["Pytania", "Podsumowanie"]);
+        expect(getTab("Pytania")).toHaveAttribute("aria-selected", "true");
         expect(
           within(queryQuestions() as HTMLElement).getAllByRole("listitem"),
         ).toHaveLength(moduleTaker.survey.questions.length);
@@ -1018,7 +1050,7 @@ describe("<ResultsComparison />", () => {
 
     it("opens the comparison of the two friends, nobody being Ty, and goes back to the group", async () => {
       await openGroup();
-
+      fireEvent.click(getTab("Podsumowanie"));
       fireEvent.click(
         screen.getByRole("button", { name: /^Znajomy A i Znajomy B: / }),
       );

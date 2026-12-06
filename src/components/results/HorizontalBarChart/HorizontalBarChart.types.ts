@@ -24,6 +24,7 @@ export interface HorizontalBarChartProps {
   // What the card says in place of its rows when it has none to rank.
   emptyLabel?: string;
   comparison?: HorizontalBarComparison;
+  comparisons?: HorizontalBarComparison[]; // every other of a group, each a marker on every row
   onStatsClick?: () => void;
   onInfoClick?: () => void;
 }

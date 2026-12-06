@@ -1,0 +1,49 @@
+import { describe, expect, it } from "vitest";
+
+import { createTestDraft } from "@/utils/quiz-draft/quizDraft.fixtures";
+
+import { toPreviewFromDraft } from "./toPreviewFromDraft";
+
+describe("toPreviewFromDraft()", () => {
+  describe("given a draft with two orientations, one with a colour", () => {
+    it("draws both in the quiz's order and keeps the colour it has", () => {
+      expect(toPreviewFromDraft(createTestDraft())).toEqual({
+        colors: ["#4E8EAC"],
+        orientations: [
+          { imageUrl: undefined, color: "#4E8EAC" },
+          { imageUrl: undefined, color: undefined },
+        ],
+        questionCount: 1,
+      });
+    });
+  });
+
+  describe("given orientations out of order, a picture and a hidden one", () => {
+    it("orders them by position, reads the picture and leaves the hidden one out", () => {
+      const draft = createTestDraft();
+      const [first, second] = draft.orientations;
+
+      draft.orientations = [
+        {
+          ...second,
+          position: 0,
+          config: [
+            { key: "image", value: "https://example.org/b.png" },
+            { key: "color", value: "#E54C3C" },
+          ],
+        },
+        { ...first, position: 2, config: [{ key: "hidden", value: true }] },
+        {
+          ...first,
+          id: "00000000-0000-4000-8000-0000000000a2",
+          position: 1,
+        },
+      ];
+
+      expect(toPreviewFromDraft(draft).orientations).toEqual([
+        { imageUrl: "https://example.org/b.png", color: "#E54C3C" },
+        { imageUrl: undefined, color: "#4E8EAC" },
+      ]);
+    });
+  });
+});

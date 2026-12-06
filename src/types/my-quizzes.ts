@@ -1,9 +1,9 @@
 import type { z } from "zod";
-
 import type {
   ownedQuizSchema,
   ownedQuizStatusSchema,
 } from "@/services/owner-quizzes/schemas/ownedQuiz";
+import type { DraftImportResult } from "@/types/draft-file";
 
 export type OwnedQuiz = z.infer<typeof ownedQuizSchema>;
 export type OwnedQuizStatus = z.infer<typeof ownedQuizStatusSchema>;
@@ -48,9 +48,101 @@ export interface MyQuizzesState {
   retry: () => void; // reads the account's quizzes again
 }
 
+// What the API answers to the owner's status change.
+export interface QuizStatusChange {
+  status: OwnedQuizStatus;
+  reviewNote: string | null;
+}
+
 export type QuizStatusChangeResult =
-  | { ok: true; status: OwnedQuizStatus; reviewNote: string | null }
+  | ({ ok: true } & QuizStatusChange)
   | {
       ok: false;
       error: "signed-out" | "forbidden" | "not-found" | "conflict" | "failed";
     };
+
+// The status filters of the list: everything, or one status group. Approved
+// quizzes are one group, whether listed or reachable only by their link.
+export type MyQuizzesFilter =
+  | "all"
+  | "returned"
+  | "draft"
+  | "in-review"
+  | "published";
+
+// One orientation of a quiz, as the list draws it.
+export interface MyQuizPreviewOrientation {
+  imageUrl?: string;
+  color?: string;
+}
+
+// What a card of the list reads about its quiz once it is on screen: the
+// colours and orientations of its picture, and the counts the list entry does
+// not carry (an account's quiz has none of them in the list).
+export interface MyQuizPreview {
+  colors: string[]; // the orientations' colours, in the quiz's order
+  orientations: MyQuizPreviewOrientation[];
+  questionCount?: number;
+  resultCount?: number; // approved quizzes only
+}
+
+// What pressing a quiz of the list does: open a draft of this browser in
+// the editor, or copy a quiz of the account here first and open the copy.
+// A quiz with neither (waiting for review or approved, on the account) is
+// only a card, with its menu.
+export type MyQuizAction =
+  | { kind: "open"; to: string }
+  | { kind: "copy"; quizId: string };
+
+// A list entry as the grid's card or as the phone's row.
+export type MyQuizLayout = "card" | "row";
+
+// What the author's list asks of this browser's drafts and of the API for
+// one quiz. Each answers whether it worked; none throws.
+export interface MyQuizOperations {
+  duplicate: (quizId: string) => Promise<boolean>; // a new draft beside it
+  exportFile: (quizId: string) => Promise<boolean>; // saved as a `.json` file
+  remove: (quizId: string) => Promise<boolean>;
+  withdrawDraft: (quizId: string) => Promise<boolean>; // a draft of this browser, back from review
+  changeStatus: (
+    quizId: string,
+    status: "IN_REVIEW" | "DRAFT",
+  ) => Promise<QuizStatusChangeResult>; // a quiz of the account
+  importFile: (file: File) => Promise<DraftImportResult>;
+}
+
+// What the author can do with a quiz of the list besides opening it; the
+// "more" menu offers each where the quiz's status and place allow it.
+export interface MyQuizHandlers {
+  onCopy: (quizId: string) => void; // a quiz of the account into this browser
+  onDuplicate: (quizId: string) => void;
+  onExport: (quizId: string) => void;
+  onDelete: (quiz: MyQuiz) => void; // asks first
+  onSend: (quiz: MyQuiz) => void;
+  onWithdraw: (quiz: MyQuiz) => void;
+}
+
+// What the list may be doing with one quiz.
+export type MyQuizTaskKind =
+  | "copy"
+  | "duplicate"
+  | "export"
+  | "delete"
+  | "send"
+  | "withdraw";
+
+// A task on one quiz that did not work, and the way to try it again.
+export interface MyQuizFailure {
+  quizKey: string; // see getMyQuizKey
+  kind: MyQuizTaskKind;
+  retry: () => void;
+}
+
+// The task running on one quiz.
+export interface MyQuizBusy {
+  quizKey: string;
+  kind: MyQuizTaskKind;
+}
+
+// Why a quiz file did not become a draft, in the words the author is told.
+export type MyQuizzesImportProblem = "not-a-quiz" | "newer-version" | "storage";

@@ -4,6 +4,7 @@ import { UniversalAxis } from "@/components/shared/UniversalAxis/UniversalAxis";
 import type { RankedComparison } from "@/types/results";
 import { isNumber } from "@/utils/number/isNumber";
 import { getComparisonEntry } from "@/utils/results/getComparisonEntry";
+import { getGroupEntries } from "@/utils/results/getGroupEntries";
 import { toSingleLine } from "@/utils/text/toSingleLine";
 
 import type { ArchetypeEntry } from "../Archetype.types";
@@ -13,12 +14,14 @@ interface ArchetypeLeaderProps {
   leader: ArchetypeEntry;
   isMatched: boolean;
   comparison?: RankedComparison;
+  comparisons?: RankedComparison[];
 }
 
 export const ArchetypeLeader = ({
   leader,
   isMatched,
   comparison,
+  comparisons,
 }: ArchetypeLeaderProps) => {
   const { t } = useLingui();
   const { orientation, value } = toRankedEntry(leader);
@@ -37,6 +40,9 @@ export const ArchetypeLeader = ({
         }
         comparison={
           isMatched ? getComparisonEntry(comparison, orientation.id) : undefined
+        }
+        group={
+          isMatched ? getGroupEntries(comparisons, orientation.id) : undefined
         }
         marker={false}
       />

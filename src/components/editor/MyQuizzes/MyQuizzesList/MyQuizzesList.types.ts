@@ -1,0 +1,23 @@
+import type {
+  MyQuiz,
+  MyQuizBusy,
+  MyQuizFailure,
+  MyQuizHandlers,
+  MyQuizLayout,
+  MyQuizPreview,
+  MyQuizzesAccountState,
+} from "@/types/my-quizzes";
+
+export interface MyQuizzesListProps {
+  quizzes: MyQuiz[]; // filtered and in order
+  isLoading: boolean; // the drafts of this browser are not read yet
+  isEmpty: boolean; // the author has no quiz at all
+  account: MyQuizzesAccountState;
+  layout: MyQuizLayout;
+  busy?: MyQuizBusy; // the task running on one of the quizzes
+  failure?: MyQuizFailure; // the last task that did not work
+  loadPreview: (quiz: MyQuiz) => Promise<MyQuizPreview | undefined>;
+  handlers: MyQuizHandlers;
+  onDismissFailure: () => void;
+  onRetry: () => void;
+}

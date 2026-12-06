@@ -146,6 +146,40 @@ describe("<RankedRow />", () => {
     ).toBeInTheDocument();
   });
 
+  describe("given a group", () => {
+    it("draws every other of the group as a marker, and no single comparison", () => {
+      renderRow(
+        {},
+        {
+          comparison: {
+            orientation: { id: "ania", type: "person", name: "Ania" },
+            value: 40,
+          },
+          group: [
+            {
+              orientation: { id: "ania", type: "person", name: "Ania" },
+              value: 40,
+            },
+            {
+              orientation: { id: "bartek", type: "person", name: "Bartek" },
+              value: 65,
+            },
+          ],
+        },
+      );
+
+      expect(screen.getAllByTestId("universal-axis-group-marker")).toHaveLength(
+        2,
+      );
+      expect(
+        screen.queryByTestId("universal-axis-comparison-image"),
+      ).not.toBeInTheDocument();
+      expect(
+        screen.queryByTestId("universal-axis-band"),
+      ).not.toBeInTheDocument();
+    });
+  });
+
   it("renders no overlay without a comparison", () => {
     renderRow();
 

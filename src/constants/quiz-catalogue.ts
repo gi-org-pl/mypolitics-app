@@ -28,6 +28,7 @@ const QUIZ_CATALOGUE_OWN: QuizCatalogueOwn[] = [
   {
     slug: "mypolitics",
     name: msg`Quiz Tożsamościowy`,
+    description: msg`Najbardziej zaawansowany test poglądów politycznych. Poznaj swoją tożsamość, najbliższą ideologię, partię i porównaj ze znajomymi!`,
     category: "social",
   },
   {

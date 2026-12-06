@@ -111,6 +111,12 @@ export const BarSignedInMenuOpen: Story = {
   },
 };
 
+// An admin: the account menu leads to the moderation panel.
+export const BarAdminMenuOpen: Story = {
+  args: { session: signedIn({ roles: ["CREATOR", "ADMIN"] }) },
+  play: BarSignedInMenuOpen.play,
+};
+
 // Header / Mobile / Signed out - menu open
 export const MenuSignedOut: Story = {
   args: { session: { status: "signed-out" } },
@@ -127,6 +133,13 @@ export const MenuSignedOut: Story = {
 // Header / Mobile / Signed in - menu open
 export const MenuSignedIn: Story = {
   args: { session: signedIn() },
+  globals: { viewport: { value: "mobile1" } },
+  play: MenuSignedOut.play,
+};
+
+// An admin on a phone: the moderation panel above signing out.
+export const MenuAdmin: Story = {
+  args: { session: signedIn({ roles: ["CREATOR", "ADMIN"] }) },
   globals: { viewport: { value: "mobile1" } },
   play: MenuSignedOut.play,
 };
