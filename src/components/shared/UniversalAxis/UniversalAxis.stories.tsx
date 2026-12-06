@@ -464,3 +464,36 @@ export const GlyphWidestWithComparison: Story = {
     showLabels: true,
   },
 };
+
+// The friends of a group, in their tints, each with the value given.
+const toGroup = (values: number[]) =>
+  values.map((value, index) => ({
+    orientation: {
+      id: `friend-${index}`,
+      type: "person" as const,
+      name: `Znajomy ${"ABCDE"[index]}`,
+      color: [
+        "oklch(76.5% 0.177 163.223)",
+        "oklch(74.6% 0.16 232.661)",
+        "oklch(82.8% 0.189 84.429)",
+        "oklch(70.2% 0.183 293.541)",
+        "oklch(71.2% 0.194 13.428)",
+      ][index],
+    },
+    value,
+  }));
+
+export const GroupOfThree: Story = {
+  args: {
+    start: { orientation: liberalism, value: 45 },
+    group: toGroup([20, 62, 85]),
+  },
+};
+
+// Six people: five markers with close values, spread apart.
+export const GroupOfSixClose: Story = {
+  args: {
+    start: { orientation: liberalism, value: 45 },
+    group: toGroup([50, 51, 53, 55, 56]),
+  },
+};

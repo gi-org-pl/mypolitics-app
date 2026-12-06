@@ -33,3 +33,9 @@ export type DraftLoadState =
   | { status: "ready"; draft: QuizDraft }
   | { status: "not-found" } // no draft with this id in the store
   | { status: "unreadable" }; // stored, but not readable by this app
+
+// A category of the quiz as a category menu offers it.
+export interface CategoryOption {
+  id: string;
+  name: string; // in the language the editor edits
+}

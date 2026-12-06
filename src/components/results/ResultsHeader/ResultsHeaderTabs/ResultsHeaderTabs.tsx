@@ -4,9 +4,8 @@ import { useLingui } from "@lingui/react/macro";
 import type { ResultsHeaderProps } from "../ResultsHeader.types";
 import { toResultsTab } from "./utils/toResultsTab";
 
-type ResultsHeaderTabsProps = Pick<
-  ResultsHeaderProps,
-  "activeTab" | "onTabChange"
+type ResultsHeaderTabsProps = Required<
+  Pick<ResultsHeaderProps, "activeTab" | "onTabChange">
 >;
 
 const TABS_CLASS_NAME =

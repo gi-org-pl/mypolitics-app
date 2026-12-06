@@ -11,7 +11,10 @@ import { mockAnalytics, readEvents } from "./mockAnalytics";
 // A clean browser: no choice stored yet.
 test.use({ storageState: { cookies: [], origins: [] } });
 
+// The landing page of a quiz, which reports the quiz seen, and its
+// questionnaire, which reports the quiz finished.
 const QUIZ_PATH = "/quizzes/mypolitics";
+const SURVEY_PATH = "/surveys/mypolitics";
 // Longer than the stay of the loader before the result opens, 6 seconds.
 const LEAVE_TIMEOUT_MS = 20_000;
 
@@ -68,9 +71,9 @@ test.describe("Feature: Analytics behind cookie consent", () => {
   test("Scenario: A finished quiz is measured", async ({ page }) => {
     await mockAnalytics(page);
 
-    await test.step("Given a visitor opens a quiz and accepts all cookies", async () => {
+    await test.step("Given a visitor opens the questionnaire of a quiz and accepts all cookies", async () => {
       await mockSurveyApi(page);
-      await openPage(page, QUIZ_PATH);
+      await openPage(page, SURVEY_PATH);
       await page
         .getByRole("dialog", { name: "Cenimy Twoją prywatność" })
         .getByRole("button", { name: "Akceptuję wszystkie" })

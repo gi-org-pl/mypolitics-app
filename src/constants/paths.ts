@@ -1,3 +1,10 @@
+// The parameter of an address that carries a comparison link: on a result,
+// the people compared with it; on the questionnaire of a quiz, the comparison
+// to join once it is finished. Kept here, with the addresses: the
+// configuration of the build reads this file, and it must not pull in the
+// macros of the translations.
+export const COMPARISON_LINK_PARAM = "porownaj";
+
 export const PATHS = {
   generacjaInnowacja: "https://gi.org.pl",
   terms: "/terms",
@@ -14,11 +21,22 @@ export const PATHS = {
   // The old address of the sign-in page, kept as a redirect to it.
   legacySignIn: "/login",
   quizzes: "/quizzes",
+  // The landing page of a quiz: what it is and what a taker gets from it.
   quiz: (slug: string) => `/quizzes/${encodeURIComponent(slug)}`,
+  // The questionnaire of a quiz, opened from its landing page; comparison is
+  // a comparison link to join once the quiz is finished.
+  survey: (slug: string, comparison?: string) =>
+    comparison
+      ? `/surveys/${encodeURIComponent(slug)}?${COMPARISON_LINK_PARAM}=${encodeURIComponent(comparison)}`
+      : `/surveys/${encodeURIComponent(slug)}`,
   // The image of the link preview of a quiz, written when the app is built.
   quizShareImage: (slug: string) =>
     `/quizzes/${encodeURIComponent(slug)}/share.png`,
-  result: (resultId: string) => `/results/${encodeURIComponent(resultId)}`,
+  // A result; comparison is a comparison link of the people compared with it.
+  result: (resultId: string, comparison?: string) =>
+    comparison
+      ? `/results/${encodeURIComponent(resultId)}?${COMPARISON_LINK_PARAM}=${encodeURIComponent(comparison)}`
+      : `/results/${encodeURIComponent(resultId)}`,
   // The quiz editor: the author's quizzes, a new one, a draft (with the tab
   // open in it) and "Wypróbuj" of a draft.
   editor: "/editor",

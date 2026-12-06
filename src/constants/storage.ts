@@ -8,3 +8,12 @@ export const VIEW_VISITED = "1";
 // taker, holding a `StoredComparison` as JSON. Shared between tabs and kept
 // after the browser is closed.
 export const COMPARISON_STORAGE_KEY_PREFIX = "mypolitics:comparison:";
+
+// What follows the prefix above for a comparison opened from a link by
+// someone who is not in it: their own copy, kept per link value.
+export const COMPARISON_LINK_KEY_PREFIX = "link:";
+
+// The results handed in from this browser, newest first: a list of
+// `OwnResult` as JSON. A comparison opened from a link offers to join it
+// with one of them.
+export const OWN_RESULTS_STORAGE_KEY = "mypolitics:own-results";

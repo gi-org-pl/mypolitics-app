@@ -22,6 +22,7 @@ export interface MultiAxisChartProps {
   groups: AxisGroup[];
   marker?: number | false;
   comparison?: AxisComparison;
+  comparisons?: AxisComparison[]; // every other of a group, each a marker on every bar
   onStatsClick?: () => void;
   onInfoClick?: () => void;
 }

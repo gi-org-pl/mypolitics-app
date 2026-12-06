@@ -4,6 +4,8 @@ import type { MatchBand } from "@/utils/results/getMatchBand";
 
 export type ResultsTab = "results" | "comparison";
 
+export type ResultsHeadingLevel = 1 | 2 | 3;
+
 export interface ResultsHeaderProps {
   orientation?: Orientation;
   confidence?: number;
@@ -13,8 +15,13 @@ export interface ResultsHeaderProps {
   lowMatch?: ResultModuleLowMatch;
   // What it says under an orientation it names below a partial match.
   lowMatchLabel?: string;
-  activeTab: ResultsTab;
-  onTabChange: (tab: ResultsTab) => void;
+  // The level of the heading that names the result: 1 on the result's own
+  // page, lower where the header stands under another page's heading.
+  headingLevel?: ResultsHeadingLevel;
+  // The tabs of the result and the comparison; without them (the editor's
+  // module canvas) the header has no tabs.
+  activeTab?: ResultsTab;
+  onTabChange?: (tab: ResultsTab) => void;
 }
 
 // The band of a result the header names. It is "none" only for an orientation

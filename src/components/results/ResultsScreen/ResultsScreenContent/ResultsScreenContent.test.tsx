@@ -1,5 +1,8 @@
 import { fireEvent, screen, within } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+
+import { getResult } from "@/services/api/client/getResult";
+import { ResultLoadStatus } from "@/types/survey";
 
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
@@ -17,6 +20,10 @@ import type { ResultsScreenContentProps } from "./ResultsScreenContent.types";
 
 const renderContent = (props: ResultsScreenContentProps = identityResults) =>
   renderWithI18n(<ResultsScreenContent {...props} />);
+
+vi.mock("@/services/api/client/getResult");
+
+const FRIEND_LINK_ID = "0b9f3c1e-5a7d-4e2b-9c41-7f6a2d8e1b35";
 
 const getTab = (name: string) => screen.getByRole("tab", { name });
 
@@ -108,6 +115,23 @@ describe("<ResultsScreenContent />", () => {
     });
   });
 
+  describe("given a comparison link", () => {
+    it("opens on the comparison tab", () => {
+      vi.mocked(getResult).mockResolvedValue({
+        status: ResultLoadStatus.NotFound,
+      });
+      renderContent({
+        ...identityResults,
+        linkIds: [identityResults.result.id, FRIEND_LINK_ID],
+      });
+
+      expect(getTab("Tryb porównania")).toHaveAttribute(
+        "aria-selected",
+        "true",
+      );
+    });
+  });
+
   describe("when the comparison tab is chosen", () => {
     it("selects the tab and shows the mode selector in its panel, with the identifier of the result to hand over", () => {
       renderContent();
@@ -139,9 +163,8 @@ describe("<ResultsScreenContent />", () => {
       );
 
       expect(
-        within(screen.getByRole("region", { name: "Zgodność" })).getByRole(
-          "img",
-          { name: /: \d+%$/ },
+        within(screen.getByRole("region", { name: "Zgodność" })).getByText(
+          /^Zgadzasz się w \d+%$/,
         ),
       ).toBeInTheDocument();
     });

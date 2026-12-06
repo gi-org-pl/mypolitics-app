@@ -1,10 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { INITIAL_VIEWPORTS } from "storybook/viewport";
-
+import { MODULES_COMPARISON } from "@/utils/result-modules/modulesComparison.fixtures";
 import { resolvedModules } from "@/utils/result-modules/resolvedModules.fixtures";
-
 import { ResultsColumns } from "./ResultsColumns";
-import { MODULES_COMPARISON } from "./ResultsColumns.fixtures";
 
 // The modules of a result as the sheet of the result screen lays them out.
 // The two columns follow the width of that sheet, so alone - with no sheet
