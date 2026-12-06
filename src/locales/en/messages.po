@@ -820,6 +820,9 @@ msgstr "Dark blue"
 msgid "Wieś"
 msgstr "Village"
 
+msgid "Osie modułu"
+msgstr "Axes of the module"
+
 msgid "Tu się wszyscy zgadzają"
 msgstr "Where they all agree"
 
@@ -1595,6 +1598,9 @@ msgstr "Remove the image"
 
 msgid "Idziemy dalej"
 msgstr "Let's go"
+
+msgid "Ten moduł nie pokazuje jeszcze żadnej osi."
+msgstr "This module shows no axis yet."
 
 msgid "Nie udało się wycofać quizu ze sprawdzania."
 msgstr "The quiz could not be withdrawn from review."
@@ -2733,6 +2739,9 @@ msgstr "This axis names the group"
 
 msgid "Orientacja"
 msgstr "Orientation"
+
+msgid "Oś modułu"
+msgstr "Axis of the module"
 
 msgid "{count, plural, one {# bez odpowiedzi} other {# bez odpowiedzi}}"
 msgstr "{count, plural, one {# without an answer} other {# without an answer}}"
