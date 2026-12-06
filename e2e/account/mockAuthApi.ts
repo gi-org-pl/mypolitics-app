@@ -3,7 +3,8 @@ import type { Page, Request, Route } from "@playwright/test";
 // The account endpoints of the API, answered in the browser. The session is
 // a flag of this mock, as the API's cookie would be: Google signs the person
 // in and sends them back to the site's home, as the API does, MOCK_PASSWORD
-// with the account's address signs in on the spot, and signing out ends it.
+// with the account's address signs in on the spot, and signing out ends it -
+// here or on every device. A change of the name or the language is kept.
 // Fictional account.
 export const MOCK_ACCOUNT = {
   id: "0b6f3c4e-2d1a-4c55-9a3e-6f1d2b7c8e90",
@@ -28,6 +29,7 @@ export interface AuthApiMock {
   googleStarts: string[]; // the addresses a Google sign-in was started at
   registrations: unknown[]; // the bodies of the registrations sent
   resetRequests: string[]; // the addresses a new password was asked for
+  changes: unknown[]; // the bodies of PATCH /v1/account/me
 }
 
 // The token of an e-mail link that works; any other is expired.
@@ -58,17 +60,37 @@ export const mockAuthApi = async (
   }: { signedIn?: boolean; termsUpToDate?: boolean } = {},
 ): Promise<AuthApiMock> => {
   let session = signedIn;
-  let hasCurrentTerms = termsUpToDate;
+  let account = { ...MOCK_ACCOUNT, termsUpToDate };
   const googleStarts: string[] = [];
   const registrations: unknown[] = [];
   const resetRequests: string[] = [];
+  const changes: unknown[] = [];
+  const unauthorized = (route: Route) =>
+    answer(route, 401, { statusCode: 401, message: "Unauthorized" });
 
   await page.route("**/v1/account/me", (route) => {
-    if (route.request().method() === "OPTIONS") return answer(route, 204);
+    const method = route.request().method();
 
-    return session
-      ? answer(route, 200, { ...MOCK_ACCOUNT, termsUpToDate: hasCurrentTerms })
-      : answer(route, 401, { statusCode: 401, message: "Unauthorized" });
+    if (method === "OPTIONS") return answer(route, 204);
+    if (!session) return unauthorized(route);
+    if (method === "PATCH") {
+      const change = route.request().postDataJSON() as Partial<
+        typeof MOCK_ACCOUNT
+      >;
+      changes.push(change);
+      account = { ...account, ...change };
+    }
+
+    return answer(route, 200, account);
+  });
+
+  await page.route("**/v1/account/me/sessions", (route) => {
+    if (route.request().method() === "OPTIONS") return answer(route, 204);
+    if (!session) return unauthorized(route);
+
+    session = false;
+
+    return answer(route, 204);
   });
 
   // Accepting the current terms makes them the account's.
@@ -77,9 +99,9 @@ export const mockAuthApi = async (
 
     if (method === "OPTIONS") return answer(route, 204);
     if (method !== "PUT" || !session) return answer(route, 401);
-    hasCurrentTerms = true;
+    account = { ...account, termsUpToDate: true };
 
-    return answer(route, 200, { ...MOCK_ACCOUNT, termsUpToDate: true });
+    return answer(route, 200, account);
   });
 
   await page.route("**/v1/session", (route) => {
@@ -179,5 +201,6 @@ export const mockAuthApi = async (
     googleStarts,
     registrations,
     resetRequests,
+    changes,
   };
 };

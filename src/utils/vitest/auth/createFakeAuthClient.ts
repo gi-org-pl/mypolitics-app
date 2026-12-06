@@ -36,6 +36,12 @@ export const createFakeAuthClient = (
   acceptTerms: vi
     .fn<AccountClient["acceptTerms"]>()
     .mockResolvedValue({ kind: "failed" }),
+  updateAccount: vi
+    .fn<AccountClient["updateAccount"]>()
+    .mockResolvedValue({ kind: "failed" }),
+  signOutEverywhere: vi
+    .fn<AccountClient["signOutEverywhere"]>()
+    .mockResolvedValue({ kind: "failed" }),
   signOut: vi.fn<AccountClient["signOut"]>().mockResolvedValue(undefined),
   ...overrides,
 });

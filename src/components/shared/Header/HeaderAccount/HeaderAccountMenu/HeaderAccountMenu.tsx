@@ -9,6 +9,7 @@ import {
 } from "@/constants/header";
 import { PATHS } from "@/constants/paths";
 import { useSignOutAction } from "@/utils/auth/useSignOutAction";
+import { isEditorEnabled } from "@/utils/editor/isEditorEnabled";
 import { MENU_ITEM_CLASS_NAME } from "./HeaderAccountMenu.constants";
 import type { HeaderAccountMenuProps } from "./HeaderAccountMenu.types";
 import { useAccountMenu } from "./utils/useAccountMenu";
@@ -16,8 +17,8 @@ import { useAccountMenu } from "./utils/useAccountMenu";
 // The account in the wide header: a pill with the avatar and the name, which
 // opens the account menu under it - who is signed in, with which address
 // (and the Google mark for a Google session), the moderation panel for an
-// admin, and signing out. The pages of the person's quizzes and of their
-// account settings join the menu when they exist.
+// admin, and signing out - with the person's quizzes (in a build with the
+// editor) and their account before them.
 //
 // The pill is a disclosure button: the menu holds the identity as well as
 // the action, so it is a group shown and hidden, not an ARIA menu. Escape
@@ -82,6 +83,14 @@ export const HeaderAccountMenu = ({ account }: HeaderAccountMenuProps) => {
             </div>
           </div>
           <hr className="border-gi-ash" />
+          {isEditorEnabled() && (
+            <Link to={PATHS.editor} className={MENU_ITEM_CLASS_NAME}>
+              {t`Moje quizy`}
+            </Link>
+          )}
+          <Link to={PATHS.account} className={MENU_ITEM_CLASS_NAME}>
+            {t`Konto`}
+          </Link>
           {account.roles.includes("ADMIN") && (
             <Link to={PATHS.admin} className={MENU_ITEM_CLASS_NAME}>
               {t`Moderacja`}
