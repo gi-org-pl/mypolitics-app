@@ -314,7 +314,7 @@ test.describe("Feature: Questionnaire", () => {
     });
 
     await test.step('When they press "Rozwiąż quiz"', async () => {
-      await page.getByRole("link", { name: "Rozwiąż quiz" }).click();
+      await page.getByRole("link", { name: "Rozwiąż quiz" }).first().click();
     });
 
     await test.step('Then they are on the questionnaire of that quiz and see the categories to pick, with "Idziemy dalej" off', async () => {

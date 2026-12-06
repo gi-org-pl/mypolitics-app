@@ -70,9 +70,11 @@ describe("<QuizLandingPage />", () => {
       expect(
         await screen.findByRole("heading", { level: 1, name: QUIZ_NAME }),
       ).toBeInTheDocument();
-      expect(
-        screen.getByRole("link", { name: "Rozwiąż quiz" }),
-      ).toHaveAttribute("href", "/surveys/mypolitics");
+      for (const link of screen.getAllByRole("link", {
+        name: "Rozwiąż quiz",
+      })) {
+        expect(link).toHaveAttribute("href", "/surveys/mypolitics");
+      }
       expect(getLatestSurveyMock).toHaveBeenCalledWith(
         QUIZ_PROJECT_IDS.mypolitics,
         DEFAULT_LANGUAGE,
