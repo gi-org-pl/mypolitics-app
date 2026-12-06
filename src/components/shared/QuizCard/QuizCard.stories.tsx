@@ -10,7 +10,7 @@ import myPoliticsBackground from "@/assets/images/home/quiz-card-mypolitics.webp
 import { QuizCard } from "./QuizCard";
 
 const meta = {
-  title: "Quiz/QuizCard",
+  title: "Shared/QuizCard",
   component: QuizCard,
   parameters: {
     layout: "fullscreen",
