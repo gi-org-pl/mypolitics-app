@@ -19,10 +19,10 @@ const quiz = (
 });
 
 const QUIZZES = [
-  quiz("a", { takers: 10, minutes: 9, publishedAt: "2021-01-01" }),
+  quiz("d", { takers: 10, minutes: 5 }),
   quiz("b", {}),
   quiz("c", { takers: 500, minutes: 30, publishedAt: "2025-01-01" }),
-  quiz("d", { takers: 10, minutes: 5 }),
+  quiz("a", { takers: 10, minutes: 9, publishedAt: "2021-01-01" }),
 ];
 
 const slugs = (quizzes: QuizCatalogueEntry[]) =>
@@ -30,7 +30,7 @@ const slugs = (quizzes: QuizCatalogueEntry[]) =>
 
 describe("sortQuizzes()", () => {
   describe("when sorted by popularity", () => {
-    it("puts the most taken first, ties in order and unknown last", () => {
+    it("puts the most taken first, ties by slug and unknown last", () => {
       expect(slugs(sortQuizzes(QUIZZES, "popular"))).toEqual([
         "c",
         "a",
@@ -41,7 +41,7 @@ describe("sortQuizzes()", () => {
   });
 
   describe("when sorted by date", () => {
-    it("puts the newest first and undated last", () => {
+    it("puts the newest first and undated last by slug", () => {
       expect(slugs(sortQuizzes(QUIZZES, "newest"))).toEqual([
         "c",
         "a",
@@ -66,7 +66,7 @@ describe("sortQuizzes()", () => {
     it("leaves the list it was given as it was", () => {
       sortQuizzes(QUIZZES, "popular");
 
-      expect(slugs(QUIZZES)).toEqual(["a", "b", "c", "d"]);
+      expect(slugs(QUIZZES)).toEqual(["d", "b", "c", "a"]);
     });
   });
 });

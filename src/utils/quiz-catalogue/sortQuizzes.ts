@@ -26,10 +26,13 @@ const COMPARE: Record<QuizSort, Compare> = {
   shortest: byKnown(({ minutes }) => minutes, 1),
 };
 
+const bySlug: Compare = (a, b) => a.slug.localeCompare(b.slug);
+
 // A new list of the quizzes in the order asked for: the most taken, the
-// newest or the shortest first. Quizzes the order cannot tell apart keep
-// their order in the catalogue.
+// newest or the shortest first. Quizzes the order cannot tell apart go by
+// their slug, which does not change with the language the names are shown in.
 export const sortQuizzes = (
   quizzes: readonly QuizCatalogueEntry[],
   sort: QuizSort,
-): QuizCatalogueEntry[] => [...quizzes].sort(COMPARE[sort]);
+): QuizCatalogueEntry[] =>
+  [...quizzes].sort((a, b) => COMPARE[sort](a, b) || bySlug(a, b));
