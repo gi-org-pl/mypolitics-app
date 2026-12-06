@@ -1,6 +1,6 @@
 import { FeaturedQuizBanner } from "@/components/quiz/FeaturedQuizBanner/FeaturedQuizBanner";
+import { QuizCard } from "@/components/shared/QuizCard/QuizCard";
 
-import { HomeQuizCard } from "../HomeQuizCard/HomeQuizCard";
 import {
   BANNER_CLASS_NAME,
   WIDE_ROW_CLASS_NAME,
@@ -9,7 +9,7 @@ import type { FeaturedQuizProps } from "./FeaturedQuiz.types";
 
 export const FeaturedQuiz = ({ quiz }: FeaturedQuizProps) => (
   <div className={`grid w-full gap-4 ${WIDE_ROW_CLASS_NAME}`}>
-    <HomeQuizCard quiz={quiz} isFeatured />
+    <QuizCard quiz={quiz} />
 
     <div className={BANNER_CLASS_NAME}>
       <FeaturedQuizBanner />

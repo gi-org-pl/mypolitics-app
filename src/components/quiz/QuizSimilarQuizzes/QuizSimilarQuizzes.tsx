@@ -1,7 +1,7 @@
 import { Trans } from "@lingui/react/macro";
 import { useRef } from "react";
 
-import { HomeQuizCard } from "@/components/home/HomeQuizCard/HomeQuizCard";
+import { QuizCard } from "@/components/shared/QuizCard/QuizCard";
 import { QUIZ_LANDING_CONTAINER_CLASS_NAME } from "@/constants/quiz-landing";
 import { hasQuizLanding } from "@/utils/survey/hasQuizLanding";
 
@@ -11,7 +11,7 @@ import type { QuizSimilarQuizzesProps } from "./QuizSimilarQuizzes.types";
 import { getSimilarQuizzes } from "./utils/getSimilarQuizzes";
 
 // Other quizzes, so a person who decides not to take this one stays on the
-// site: the home page's cards as they are, three columns on desktop, two on a
+// site: the quiz cards of the lists, three columns on desktop, two on a
 // tablet, one on a phone. A card opens the landing page of its quiz. The
 // section stands on a light band when the one before it is white, on white
 // otherwise; with no quiz to offer there is no section.
@@ -52,8 +52,8 @@ export const QuizSimilarQuizzes = ({
         </h2>
         <ul className="grid grid-cols-1 gap-2 md:grid-cols-2 md:gap-4 lg:grid-cols-3">
           {quizzes.map((quiz) => (
-            <li key={quiz.id} className="min-w-0">
-              <HomeQuizCard quiz={quiz} />
+            <li key={quiz.slug} className="min-w-0">
+              <QuizCard quiz={quiz} />
             </li>
           ))}
         </ul>

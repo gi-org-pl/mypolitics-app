@@ -1,0 +1,87 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { MemoryRouter } from "react-router";
+import { INITIAL_VIEWPORTS } from "storybook/viewport";
+
+import { QUIZ_CATALOGUE } from "@/constants/quiz-catalogue";
+import type { QuizCatalogueEntry } from "@/types/quiz-catalogue";
+
+import { QuizCard } from "./QuizCard";
+
+const quizOf = (slug: string): QuizCatalogueEntry =>
+  QUIZ_CATALOGUE.find((quiz) => quiz.slug === slug) ?? QUIZ_CATALOGUE[0];
+
+const IDENTITY = quizOf("mypolitics");
+const ELECTORAL_WITH_LOGO = quizOf("wyborczy-2023");
+const LONG_NAME = quizOf("preferencje-muzyczne");
+
+const meta = {
+  title: "Shared/QuizCard",
+  component: QuizCard,
+  // The card is a link to the quiz's page, which needs a router; the
+  // decorator adds nothing visible.
+  decorators: [
+    (Story) => (
+      <MemoryRouter>
+        <Story />
+      </MemoryRouter>
+    ),
+  ],
+  parameters: {
+    viewport: { options: INITIAL_VIEWPORTS },
+  },
+  args: { quiz: IDENTITY },
+} satisfies Meta<typeof QuizCard>;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {};
+
+export const ElectoralWithLogo: Story = {
+  args: { quiz: ELECTORAL_WITH_LOGO },
+};
+
+export const LongName: Story = {
+  args: { quiz: LONG_NAME },
+};
+
+export const FewOrientations: Story = {
+  args: {
+    quiz: { ...LONG_NAME, orientations: LONG_NAME.orientations.slice(0, 2) },
+  },
+};
+
+export const NoOrientations: Story = {
+  args: { quiz: { ...IDENTITY, orientations: [] } },
+};
+
+// Three tiles of a row, one of them with a title on two lines: their chips
+// stand on one line. The grid is the row the cards are drawn in, nothing
+// more.
+export const RowOfTiles: Story = {
+  render: () => (
+    <ul className="grid grid-cols-1 gap-4 md:grid-cols-3">
+      {[IDENTITY, LONG_NAME, ELECTORAL_WITH_LOGO].map((quiz) => (
+        <li key={quiz.slug} className="min-w-0">
+          <QuizCard quiz={quiz} />
+        </li>
+      ))}
+    </ul>
+  ),
+};
+
+export const PhoneRow: Story = {
+  args: { layout: "row" },
+  globals: { viewport: { value: "iphone6" } },
+};
+
+export const PhoneRowWithLogo: Story = {
+  args: { layout: "row", quiz: ELECTORAL_WITH_LOGO },
+  globals: { viewport: { value: "iphone6" } },
+};
+
+export const PhoneRowLongName: Story = {
+  args: { layout: "row", quiz: LONG_NAME },
+  globals: { viewport: { value: "iphone6" } },
+};
