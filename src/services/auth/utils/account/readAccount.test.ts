@@ -39,6 +39,20 @@ describe("readAccount()", () => {
     });
   });
 
+  describe("given the date the terms were accepted", () => {
+    it("keeps it", () => {
+      expect(
+        readAccount({ ...response, termsAcceptedAt: "2026-10-01T12:00:00Z" }),
+      ).toMatchObject({ termsAcceptedAt: "2026-10-01T12:00:00Z" });
+    });
+
+    it.each([null, "", 7])("leaves out %j", (termsAcceptedAt) => {
+      expect(readAccount({ ...response, termsAcceptedAt })).not.toHaveProperty(
+        "termsAcceptedAt",
+      );
+    });
+  });
+
   describe("given an answer that cannot be read", () => {
     it.each([undefined, "", { id: "x" }])("is undefined for %j", (data) => {
       expect(readAccount(data)).toBeUndefined();

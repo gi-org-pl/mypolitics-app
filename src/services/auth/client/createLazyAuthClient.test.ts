@@ -65,6 +65,8 @@ describe("createLazyAuthClient()", () => {
       await client.requestPasswordReset("a@b.pl");
       await client.confirmPasswordReset(SUBMISSION);
       await client.acceptTerms("2026-10-01");
+      await client.updateAccount({ name: "Ola" });
+      await client.signOutEverywhere();
       await client.signOut();
 
       expect(load).toHaveBeenCalledOnce();
@@ -81,6 +83,8 @@ describe("createLazyAuthClient()", () => {
       expect(real.requestPasswordReset).toHaveBeenCalledWith("a@b.pl");
       expect(real.confirmPasswordReset).toHaveBeenCalledWith(SUBMISSION);
       expect(real.acceptTerms).toHaveBeenCalledWith("2026-10-01");
+      expect(real.updateAccount).toHaveBeenCalledWith({ name: "Ola" });
+      expect(real.signOutEverywhere).toHaveBeenCalledOnce();
       expect(real.signOut).toHaveBeenCalledOnce();
     });
   });

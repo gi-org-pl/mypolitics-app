@@ -8,7 +8,11 @@ export const readAccount = (data: unknown): Account | undefined => {
 
   if (!parsed.success) return undefined;
 
-  const { emailVerifiedAt, ...account } = parsed.data;
+  const { emailVerifiedAt, termsAcceptedAt, ...account } = parsed.data;
 
-  return { ...account, emailVerified: emailVerifiedAt !== null };
+  return {
+    ...account,
+    emailVerified: emailVerifiedAt !== null,
+    ...(termsAcceptedAt ? { termsAcceptedAt } : {}),
+  };
 };

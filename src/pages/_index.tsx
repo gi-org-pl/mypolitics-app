@@ -4,12 +4,14 @@ import { FeaturesList } from "@/components/home/FeaturesList/FeaturesList";
 import { HomeEditorPromo } from "@/components/home/HomeEditorPromo/HomeEditorPromo";
 import { HomeFeatured } from "@/components/home/HomeFeatured/HomeFeatured";
 import { HomeHero } from "@/components/home/HomeHero/HomeHero";
+import { HomePress } from "@/components/home/HomePress/HomePress";
 import { HomeQuizzes } from "@/components/home/HomeQuizzes/HomeQuizzes";
 import { PartnersList } from "@/components/home/PartnersList/PartnersList";
 import {
   HOME_FEATURED_QUIZ_SLUG,
   HOME_HIGHLIGHTED_QUIZ_SLUGS,
   HOME_PARTNER_SECTIONS,
+  HOME_PRESS,
 } from "@/constants/home";
 import { HOME_HEAD } from "@/constants/page-heads";
 import { PATHS } from "@/constants/paths";
@@ -71,6 +73,8 @@ export default function HomePage() {
       <HomeQuizzes quizzes={others} catalogue={QUIZ_CATALOGUE} />
 
       <HomeEditorPromo onOpen={openEditor} />
+
+      <HomePress entries={HOME_PRESS} />
     </div>
   );
 }

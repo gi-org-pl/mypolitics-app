@@ -20,6 +20,16 @@ const FEATURES = [
 const ALGORITHM_LINK = "Sprawdź jak działa algorytm.";
 const WHITE_PAPER_ADDRESS = "https://mypolitics.pl/static/whitepaper.pdf";
 const PARTNER_COUNT = 28;
+// "Piszą o nas": six publications on a laptop, three on a phone, and all
+// fourteen under "Wszystkie publikacje".
+const PRESS_SECTION = "Piszą o nas";
+const PRESS_MORE = "Wszystkie publikacje";
+const PRESS_FIRST = "Latarnik wyborczy myPolitics";
+const PRESS_FIRST_ADDRESS =
+  "https://tvrepublika.pl/Polska/Test-preferencji-przed-II-tura-Wyborow-Prezydenckich-2025/189507";
+const PRESS_HIGHLIGHTED_COUNT = 6;
+const PRESS_PHONE_COUNT = 3;
+const PRESS_COUNT = 14;
 const TAB_LIST_NAME = "Rodzaje quizów";
 const ALL_TAB = "Wszystkie";
 const ELECTORAL_TAB = "Wyborcze";
@@ -602,5 +612,50 @@ test.describe("Feature: Home page", () => {
         ).toBe(true);
       });
     }
+  });
+
+  test("Scenario: A visitor reads what the press wrote about myPolitics", async ({
+    page,
+  }) => {
+    const press = page.getByRole("region", { name: PRESS_SECTION });
+    const cards = press.getByRole("link");
+
+    await test.step("Given a user opens the home page in a wide window", async () => {
+      await page.setViewportSize(WIDE_WINDOW);
+      await openHomePage(page);
+    });
+
+    await test.step("Then six publications show, each a link that opens in a new tab", async () => {
+      await expect(cards.filter({ visible: true })).toHaveCount(
+        PRESS_HIGHLIGHTED_COUNT,
+      );
+      const first = press.getByRole("link", { name: PRESS_FIRST });
+
+      await expect(first).toHaveAttribute("href", PRESS_FIRST_ADDRESS);
+      await expect(first).toHaveAttribute("target", "_blank");
+    });
+
+    await test.step("When they open all publications", async () => {
+      await press.getByRole("button", { name: PRESS_MORE }).click();
+    });
+
+    await test.step("Then every publication shows and the button collapses them", async () => {
+      await expect(cards.filter({ visible: true })).toHaveCount(PRESS_COUNT);
+      await expect(press.getByRole("button", { name: "Zwiń" })).toHaveAttribute(
+        "aria-expanded",
+        "true",
+      );
+    });
+
+    await test.step("When the window is as narrow as a phone and they collapse the list", async () => {
+      await page.setViewportSize(NARROW_WINDOW);
+      await press.getByRole("button", { name: "Zwiń" }).click();
+    });
+
+    await test.step("Then three publications show", async () => {
+      await expect(cards.filter({ visible: true })).toHaveCount(
+        PRESS_PHONE_COUNT,
+      );
+    });
   });
 });
