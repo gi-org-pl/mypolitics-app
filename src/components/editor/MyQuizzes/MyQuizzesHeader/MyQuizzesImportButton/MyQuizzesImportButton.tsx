@@ -10,7 +10,7 @@ import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 
 import type { MyQuizzesImportButtonProps } from "./MyQuizzesImportButton.types";
 
-// "Importuj z pliku": a round button beside "Nowy quiz" that opens the
+// The import button: a round button beside the new quiz link that opens the
 // browser's file picker for a quiz saved from the editor. While the file is
 // read it turns and takes no press.
 export const MyQuizzesImportButton = ({

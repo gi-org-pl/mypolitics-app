@@ -14,8 +14,8 @@ import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 import type { MyQuizAlertProps } from "./MyQuizAlert.types";
 
 // What did not work on the author's list, in one line with the red warning
-// mark: "Ponów" when trying again can help, and the cross that puts it
-// away. Under a quiz it sits on the panel the card stands on; on the page
+// mark: the retry button when trying again can help, and the cross that puts
+// it away. Under a quiz it sits on the panel the card stands on; on the page
 // it is a panel of its own. Where the line is short, the buttons go under
 // the words.
 export const MyQuizAlert = ({

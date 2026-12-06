@@ -12,9 +12,9 @@ import type { MyQuizzesHeaderProps } from "./MyQuizzesHeader.types";
 import { MyQuizzesImportButton } from "./MyQuizzesImportButton/MyQuizzesImportButton";
 
 // The top of the author's list: "Moje quizy", how many there are, and the
-// ways to a new quiz - from a file, or "Nowy quiz" - beside the title on a
-// computer; on a phone "Nowy quiz" takes the width under it, the file
-// button at its end.
+// ways to a new quiz - from a file, or the new quiz link - beside the title
+// on a computer; on a phone the new quiz link takes the width under it, the
+// file button at its end.
 export const MyQuizzesHeader = ({
   count,
   isImporting,

@@ -14,9 +14,9 @@ import { useMyQuizPreview } from "./utils/useMyQuizPreview";
 // One quiz of the author's list: its card on a computer or its row on a
 // phone, with its picture read once it is on the page. A returned quiz sits
 // on a light panel that carries the reviewer's note under it; only the
-// account returns quizzes, so "Popraw" copies it into this browser. A task
-// on the quiz that did not work says so on the same panel, red when there
-// is no note, with "Ponów".
+// account returns quizzes, so the note's fix button copies it into this
+// browser. A task on the quiz that did not work says so on the same panel,
+// red when there is no note, with the retry button.
 export const MyQuizItem = ({
   quiz,
   layout,

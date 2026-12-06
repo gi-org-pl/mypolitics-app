@@ -185,7 +185,7 @@ export const NoPreviews: Story = {
   args: { loadPreview: async () => undefined },
 };
 
-// "Usuń" asks with the editor's slider first.
+// The delete item asks with the editor's slider first.
 export const DeleteDraft: Story = {
   play: async ({ canvasElement }) => {
     await userEvent.click(
@@ -206,7 +206,7 @@ export const DeleteDraftPhone: Story = {
   globals: { viewport: { value: "mobile1" } },
 };
 
-// The API did not take the quiz: the card says so, with "Ponów".
+// The API did not take the quiz: the card says so, with the retry button.
 export const SendFailed: Story = {
   args: {
     operations: {
