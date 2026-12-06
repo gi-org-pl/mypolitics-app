@@ -56,7 +56,9 @@ const SEARCH = "lata";
 const SEARCH_RESULT = "Polskie Lata 90.";
 const FILTERS = "Filtry";
 const IDENTITY_FILTER = /^Tożsamość/;
-const IDENTITY_QUIZZES = ["Quiz Prezydencki 2025", "Quiz Tożsamościowy"];
+// "Filtry" with one chosen option; screen readers hear the count.
+const FILTERS_WITH_ONE = /^Filtry.*wybrane: 1$/;
+const IDENTITY_QUIZZES = ["Quiz Tożsamościowy"];
 const WIDE_WINDOW = { width: 1280, height: 900 };
 const NARROW_WINDOW = { width: 360, height: 740 };
 // Twice the regular gap between two tabs: more than that is a hole in the row.
@@ -245,13 +247,17 @@ test.describe("Feature: Home page", () => {
     });
 
     await test.step("And the controls of the toolbar are 40 px high", async () => {
+      // The search field is the pill around the input.
       for (const control of [
-        main.getByRole("searchbox", { name: "Szukaj" }),
+        main.getByRole("search").locator(":scope > div").first(),
         getTab(page, ALL_TAB),
         main.getByRole("button", { name: FILTERS }),
         main.getByRole("button", { name: /^Sortuj:/ }),
       ]) {
-        expect((await control.boundingBox())?.height).toBeCloseTo(40, 0);
+        expect(
+          (await control.boundingBox())?.height,
+          await control.evaluate((element) => element.outerHTML.slice(0, 80)),
+        ).toBeCloseTo(40, 0);
       }
     });
 
@@ -354,7 +360,7 @@ test.describe("Feature: Home page", () => {
 
     await test.step("Then the filters close, Filtry counts the choice and the address holds it", async () => {
       await expect(
-        main.getByRole("button", { name: `${FILTERS}, wybrane: 1` }),
+        main.getByRole("button", { name: FILTERS_WITH_ONE }),
       ).toBeFocused();
       await expect(page).toHaveURL("/?wynik=identity");
       await expectListedQuizzes(page, ALL_TAB, IDENTITY_QUIZZES);
@@ -366,7 +372,7 @@ test.describe("Feature: Home page", () => {
 
     await test.step("Then the choice is still there", async () => {
       await expect(
-        main.getByRole("button", { name: `${FILTERS}, wybrane: 1` }),
+        main.getByRole("button", { name: FILTERS_WITH_ONE }),
       ).toBeVisible();
       await expectListedQuizzes(page, ALL_TAB, IDENTITY_QUIZZES);
     });

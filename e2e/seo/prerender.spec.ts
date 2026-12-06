@@ -142,12 +142,14 @@ test.describe("Feature: Pages served as HTML to crawlers", () => {
         .filter((href) => !href.startsWith("/assets/") && !/\.\w+$/.test(href));
     });
 
-    await test.step("Then every quiz card of the page is a link to the address of its quiz", async () => {
+    await test.step("Then every quiz card of the page is a link to the address of its quiz, and the tile leads to all quizzes", async () => {
       expect(internalLinks).toContain("/quizzes/wyborczy-2023");
-      // The twelve quizzes of the list; the identity quiz is the hero.
+      // The two featured quizzes and the five of the grid; the identity
+      // quiz is the hero, and the tile of all quizzes leads to the rest.
       expect(
         internalLinks.filter((href) => href.startsWith("/quizzes/")),
-      ).toHaveLength(12);
+      ).toHaveLength(7);
+      expect(internalLinks).toContain("/quizzes");
     });
 
     await test.step("And the hero links to the questionnaire of the identity quiz", async () => {
