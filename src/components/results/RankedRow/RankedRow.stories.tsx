@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { INITIAL_VIEWPORTS } from "storybook/viewport";
 
+import { COMPARISON_TINTS } from "@/constants/comparison";
 import type { Orientation } from "@/types/orientation";
 
 import { RankedRow } from "./RankedRow";
@@ -80,6 +81,36 @@ export const TextOnlyBadge: Story = {
 export const Comparison: Story = {
   args: {
     comparison: { orientation: friend, value: 55 },
+  },
+};
+
+// Friends of a group, each in their tint.
+const [ania, bartek, celina] = ["Ania", "Bartek", "Celina"].map(
+  (name, index): Orientation => ({
+    id: name.toLowerCase(),
+    type: "person",
+    name,
+    color: COMPARISON_TINTS[index],
+  }),
+);
+
+export const Group: Story = {
+  args: {
+    group: [
+      { orientation: ania, value: 55 },
+      { orientation: bartek, value: 30 },
+      { orientation: celina, value: 92 },
+    ],
+  },
+};
+
+export const GroupAtTheEnds: Story = {
+  args: {
+    entry: { orientation, value: 50 },
+    group: [
+      { orientation: ania, value: 0 },
+      { orientation: bartek, value: 100 },
+    ],
   },
 };
 

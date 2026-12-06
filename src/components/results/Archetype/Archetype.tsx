@@ -13,6 +13,7 @@ export const Archetype = ({
   archetypes,
   lowMatch,
   comparison,
+  comparisons,
   onStatsClick,
   onInfoClick,
 }: ArchetypeProps) => {
@@ -32,11 +33,13 @@ export const Archetype = ({
             leader={leader}
             isMatched={content.isMatched}
             comparison={comparison}
+            comparisons={comparisons}
           />
           <ArchetypeView
             openView={openView}
             content={content}
             comparison={comparison}
+            comparisons={comparisons}
           />
           <ArchetypeFoot
             openView={openView}

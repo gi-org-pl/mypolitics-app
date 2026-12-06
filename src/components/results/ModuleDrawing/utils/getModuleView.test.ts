@@ -247,9 +247,41 @@ describe("getModuleView()", () => {
       });
     });
 
-    it("hands the other modules the first friend only", () => {
+    it("hands a ranking every other of the group", () => {
       const { props } = getModuleView(
         findModule("horizontal_bar"),
+        MODULE_TEXTS,
+        MODULES_COMPARISON,
+        group,
+      );
+
+      expect(props).toMatchObject({
+        comparisons: [
+          toHorizontalBarComparison(findFriendModule("horizontal_bar"), FRIEND),
+          toHorizontalBarComparison(findFriendModule("horizontal_bar"), FRIEND),
+        ],
+      });
+    });
+
+    it("hands an identity every other of the group", () => {
+      const { props } = getModuleView(
+        findModule("archetype"),
+        MODULE_TEXTS,
+        MODULES_COMPARISON,
+        group,
+      );
+
+      expect(props).toMatchObject({
+        comparisons: [
+          toArchetypeComparison(findFriendModule("archetype"), FRIEND),
+          toArchetypeComparison(findFriendModule("archetype"), FRIEND),
+        ],
+      });
+    });
+
+    it("hands the other modules the first friend only", () => {
+      const { props } = getModuleView(
+        findModule("traits"),
         MODULE_TEXTS,
         MODULES_COMPARISON,
         group,
