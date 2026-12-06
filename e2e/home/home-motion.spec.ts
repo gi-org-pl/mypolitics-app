@@ -8,6 +8,11 @@ startWithDecidedConsent();
 const PAGES = ["/", "/quizzes"];
 const STOP = "Zatrzymaj ruch";
 const RESUME = "Wznów ruch";
+const EDITOR_SECTION = "Zrób własny quiz";
+// One run of the editor's drag and drop, and a step of the clock short
+// enough to see each of its frames.
+const EDITOR_LOOP_MS = 4500;
+const CLOCK_STEP_MS = 100;
 // Longer than the longest wait of a row (9 s) and than a featured beat.
 const WATCH_MS = 20_000;
 const WIDE_WINDOW = { width: 1280, height: 900 };
@@ -99,6 +104,24 @@ test.describe("Feature: Movement on the home page and the list of quizzes", () =
       await page.clock.runFor(WATCH_MS);
       expect(await snapshotRows(page)).toEqual(before);
       await expect(page.getByRole("button", { name: RESUME })).toHaveCount(2);
+    });
+
+    await test.step("And the editor's drag and drop stands still too", async () => {
+      const editor = page.getByRole("region", { name: EDITOR_SECTION });
+      const illustration = editor.getByTestId("home-editor-illustration");
+
+      // The illustration is drawn once its section comes near the window.
+      await editor.scrollIntoViewIfNeeded();
+      await expect(illustration).toBeVisible();
+
+      // Every frame of one whole run of its loop would show up.
+      const frames = new Set<string | null>();
+
+      for (let time = 0; time <= EDITOR_LOOP_MS; time += CLOCK_STEP_MS) {
+        await page.clock.runFor(CLOCK_STEP_MS);
+        frames.add(await illustration.getAttribute("data-frame"));
+      }
+      expect(frames.size).toBe(1);
     });
 
     await test.step("When they open the list of all quizzes", async () => {

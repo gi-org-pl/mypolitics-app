@@ -15,7 +15,8 @@ import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 // 5 s next to other content). Where nothing moves - under reduced motion,
 // and in the prerender - there is nothing to stop, so it is not there; it
 // is no taller than the heading beside it, so it moves nothing when it
-// comes.
+// comes. Below 360 px there is no room for its words beside the heading:
+// the icon stays, and the words are left for assistive technology.
 export const MotionPauseButton = () => {
   const isReducedMotion = usePrefersReducedMotion();
   const isPaused = useIsMotionPaused();
@@ -33,7 +34,9 @@ export const MotionPauseButton = () => {
         className={`${BUTTON_ICON_MASK_CLASS_NAME} size-3 mask-contain`}
         style={getIconMaskStyle(isPaused ? playIcon : pauseIcon)}
       />
-      {isPaused ? <Trans>Wznów ruch</Trans> : <Trans>Zatrzymaj ruch</Trans>}
+      <span className="max-[360px]:sr-only">
+        {isPaused ? <Trans>Wznów ruch</Trans> : <Trans>Zatrzymaj ruch</Trans>}
+      </span>
     </button>
   );
 };

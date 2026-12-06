@@ -33,6 +33,14 @@ describe("<MotionPauseButton />", () => {
       ).toBeInTheDocument();
     });
 
+    it("keeps its words for assistive technology alone below 360 px, where only its icon fits beside the heading", () => {
+      renderWithI18n(<MotionPauseButton />);
+
+      expect(screen.getByText("Zatrzymaj ruch")).toHaveClass(
+        "max-[360px]:sr-only",
+      );
+    });
+
     it("stops it and remembers that, then offers to start it again", () => {
       renderWithI18n(<MotionPauseButton />);
 
