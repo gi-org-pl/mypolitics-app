@@ -40,6 +40,9 @@ type Story = StoryObj<typeof meta>;
 
 export const Multi: Story = { args: { selectedIds: ["c"] } };
 
+// Three ticked, two of them next to each other: the rows stay apart.
+export const SeveralPicked: Story = { args: { selectedIds: ["a", "b", "c"] } };
+
 export const Single: Story = {
   args: {
     mode: "single",

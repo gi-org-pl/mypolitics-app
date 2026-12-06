@@ -27,6 +27,13 @@ export interface EditorDraftValue {
   store: QuizDraftStore;
 }
 
+// Where the editor's page stands with reading its draft.
+export type DraftLoadState =
+  | { status: "loading" }
+  | { status: "ready"; draft: QuizDraft }
+  | { status: "not-found" } // no draft with this id in the store
+  | { status: "unreadable" }; // stored, but not readable by this app
+
 // A category of the quiz as a category menu offers it.
 export interface CategoryOption {
   id: string;

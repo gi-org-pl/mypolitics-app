@@ -41,6 +41,14 @@ describe("createApiReply()", () => {
     });
   });
 
+  describe("given headers", () => {
+    it("answers with them", async () => {
+      await expect(
+        createApiReply(429, undefined, { "retry-after": "60" })(createConfig()),
+      ).resolves.toMatchObject({ headers: { "retry-after": "60" } });
+    });
+  });
+
   describe("given a request that accepts every status", () => {
     it("resolves", async () => {
       await expect(createApiReply(500)(createConfig())).resolves.toMatchObject({

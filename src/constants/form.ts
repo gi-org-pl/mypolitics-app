@@ -27,6 +27,6 @@ export const TEXT_FIELD_CLASS_NAME =
 export const CONSENT_CLASS_NAME =
   "relative pl-5.5 text-sm leading-[1.2] wrap-break-word text-gi-primary [&_label]:leading-[1.2] [&_label]:font-normal [&>div]:contents [&>div>div]:contents";
 
-// The box of the frames: white with a hairline border while unticked.
-export const CONSENT_CHECKBOX_CLASS_NAME =
-  "absolute top-0 left-0 border-gi-dark-ash bg-white shadow-none";
+// The box at the start of the first line. Athena draws it as the frames do:
+// white with a hairline border while unticked, a check mark when ticked.
+export const CONSENT_CHECKBOX_CLASS_NAME = "absolute top-0 left-0";
