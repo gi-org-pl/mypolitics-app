@@ -75,3 +75,27 @@ export const mockAdminApi = async (
     answer(route, 200, surveys),
   );
 };
+
+// The same admin signed in with a password until they sign in with Google:
+// the API's page that leads to Google and back signs them in with Google at
+// once and sends the browser home, as the API's callback does. WebKit cannot
+// be answered with a redirect status by a route, so the page sends the
+// browser on by itself.
+export const mockAdminGoogleSignIn = async (page: Page) => {
+  let signedInWith = "password";
+
+  await page.route("**/v1/account/me", (route) =>
+    answer(route, 200, { ...ADMIN_ACCOUNT, signedInWith }),
+  );
+  await page.route("**/v1/session/google**", (route) => {
+    signedInWith = "google";
+
+    const home = JSON.stringify(new URL("/", page.url()).toString());
+
+    return route.fulfill({
+      status: 200,
+      contentType: "text/html",
+      body: `<!doctype html><script>location.replace(${home});</script>`,
+    });
+  });
+};
