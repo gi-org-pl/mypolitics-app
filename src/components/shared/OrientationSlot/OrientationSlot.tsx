@@ -7,8 +7,8 @@ import { getSlotLayoutClassName } from "./utils/getSlotLayoutClassName";
 // One place where orientations go - an answer, an axis end, a module: the
 // pills placed there and an empty slot to add one, by dropping a pill or
 // with the plus, which opens the picker. The same component everywhere.
-// On a phone's axis end the pills are round avatars, each opening the
-// picker. A compass end under the track stacks them, the plus last and
+// On a phone's axis end, and in a module's settings, the pills are round
+// avatars, each opening the picker. A compass end under the track stacks them, the plus last and
 // round even while the stack is empty, since the end's label stands above.
 export const OrientationSlot = ({
   orientations,
@@ -23,7 +23,7 @@ export const OrientationSlot = ({
 }: OrientationSlotProps) => {
   const canAdd = !(isSingle && orientations.length > 0);
 
-  if (isCompact && !isStacked) {
+  if (isCompact && isSingle && !isStacked) {
     return (
       <OrientationSlotCompact
         orientation={orientations[0]}

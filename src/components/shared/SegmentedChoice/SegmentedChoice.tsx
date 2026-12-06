@@ -1,18 +1,17 @@
 import { RadioGroup, RadioGroupItem } from "@gi-org-pl/athena";
 
 import {
-  CHOSEN_SEGMENT_CLASS_NAME,
   DISABLED_TRACK_CLASS_NAME,
-  OTHER_SEGMENT_CLASS_NAME,
   SEGMENT_CLASS_NAME,
+  SEGMENT_LOOK_CLASS_NAMES,
   SEGMENTED_TRACK_CLASS_NAME,
 } from "./SegmentedChoice.constants";
 import type { SegmentedChoiceProps } from "./SegmentedChoice.types";
 
 // One of a few values, drawn as segments of a grey track with the chosen one
-// filled. It is Athena's radio group - one radio per segment, arrows to move
-// between them - with each radio hidden inside its segment, which is its
-// label. Nothing is chosen when the value is none of the options; a disabled
+// filled - or, in the raised look, lifted in white. It is Athena's radio
+// group - one radio per segment, arrows to move between them - with each
+// radio hidden inside its segment, which is its label. Nothing is chosen when the value is none of the options; a disabled
 // choice shows its value and takes no other.
 export const SegmentedChoice = ({
   labelledBy,
@@ -20,6 +19,7 @@ export const SegmentedChoice = ({
   value,
   onChange,
   isDisabled = false,
+  look = "filled",
 }: SegmentedChoiceProps) => (
   <RadioGroup
     orientation="horizontal"
@@ -32,7 +32,7 @@ export const SegmentedChoice = ({
     {options.map((option) => (
       <label
         key={option.id}
-        className={`${SEGMENT_CLASS_NAME} ${option.id === value ? CHOSEN_SEGMENT_CLASS_NAME : OTHER_SEGMENT_CLASS_NAME}`}
+        className={`${SEGMENT_CLASS_NAME} ${option.id === value ? SEGMENT_LOOK_CLASS_NAMES[look].chosen : SEGMENT_LOOK_CLASS_NAMES[look].other}`}
       >
         <RadioGroupItem value={option.id} className="sr-only" />
         {option.label}

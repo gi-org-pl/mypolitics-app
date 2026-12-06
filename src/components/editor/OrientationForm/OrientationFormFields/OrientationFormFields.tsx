@@ -2,14 +2,13 @@ import { Input, TextArea } from "@gi-org-pl/athena";
 import { useLingui } from "@lingui/react/macro";
 
 import { OrientationTypeSelect } from "@/components/editor/OrientationTypeSelect/OrientationTypeSelect";
-
-import { OrientationColorField } from "../OrientationColorField/OrientationColorField";
 import {
-  ORIENTATION_INPUT_CLASS_NAME,
-  ORIENTATION_LONG_TEXT_AREA_CLASS_NAME,
-  ORIENTATION_SHORT_TEXT_AREA_CLASS_NAME,
-  ORIENTATION_TEXT_AREA_WRAPPER_CLASS_NAME,
-} from "../OrientationForm.constants";
+  EDITOR_INPUT_CLASS_NAME,
+  EDITOR_LONG_TEXT_AREA_CLASS_NAME,
+  EDITOR_SHORT_TEXT_AREA_CLASS_NAME,
+  EDITOR_TEXT_AREA_WRAPPER_CLASS_NAME,
+} from "@/constants/editor";
+import { OrientationColorField } from "../OrientationColorField/OrientationColorField";
 import { OrientationFormField } from "../OrientationFormField/OrientationFormField";
 import { OrientationNameField } from "../OrientationNameField/OrientationNameField";
 import type { OrientationFormFieldsProps } from "./OrientationFormFields.types";
@@ -59,12 +58,12 @@ export const OrientationFormFields = ({
         />
       </OrientationFormField>
       <OrientationFormField label={t`Krótki opis`} htmlFor={id("description")}>
-        <div className={ORIENTATION_TEXT_AREA_WRAPPER_CLASS_NAME}>
+        <div className={EDITOR_TEXT_AREA_WRAPPER_CLASS_NAME}>
           <TextArea
             id={id("description")}
             rows={1}
             value={values.description}
-            className={ORIENTATION_SHORT_TEXT_AREA_CLASS_NAME}
+            className={EDITOR_SHORT_TEXT_AREA_CLASS_NAME}
             onChange={(description) => onChange("description", description)}
           />
         </div>
@@ -74,12 +73,12 @@ export const OrientationFormFields = ({
         htmlFor={id("full-description")}
         isOptional
       >
-        <div className={ORIENTATION_TEXT_AREA_WRAPPER_CLASS_NAME}>
+        <div className={EDITOR_TEXT_AREA_WRAPPER_CLASS_NAME}>
           <TextArea
             id={id("full-description")}
             rows={2}
             value={values.fullDescription}
-            className={ORIENTATION_LONG_TEXT_AREA_CLASS_NAME}
+            className={EDITOR_LONG_TEXT_AREA_CLASS_NAME}
             onChange={(fullDescription) =>
               onChange("fullDescription", fullDescription)
             }
@@ -104,7 +103,7 @@ export const OrientationFormFields = ({
               ? t`Podaj cały adres, zaczynając od https://`
               : undefined
           }
-          className={ORIENTATION_INPUT_CLASS_NAME}
+          className={EDITOR_INPUT_CLASS_NAME}
           onChange={(website) => onChange("website", website)}
         />
       </OrientationFormField>

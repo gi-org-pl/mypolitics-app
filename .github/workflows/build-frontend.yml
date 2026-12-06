@@ -6,11 +6,18 @@ name: frontend-ci
 # new pull request then starts from. The jobs live in
 # gi-org-pl/frontend-workflows (docs/ci/CI.md); publishing stays in
 # deploy-dev.yml, and the e2e suite runs once a day in e2e.yml.
+#
+# Unit tests (#694): a pull request runs only the tests of the files it
+# changes and of the code that imports them (yarn test:affected), unless it
+# changes the shared test setup listed in unit_full_suite_paths. The full
+# suite - on main, by hand, and for such a pull request - runs in four
+# shards whose coverage the unit job merges.
 on:
   pull_request:
     types: [opened, synchronize, reopened]
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions: {}
 
@@ -30,6 +37,28 @@ jobs:
     # A full commit SHA: the reusable workflow takes its setup and scripts
     # from the same commit, so this pins all of it. Bump it in a reviewed
     # pull request to adopt a newer version.
-    uses: gi-org-pl/frontend-workflows/.github/workflows/frontend-ci.yml@63a12350b08cefb69c9afe6d570c0d20719c009d # v2.2.0
+    # main of gi-org-pl/frontend-workflows after #25 (affected unit tests and
+    # shards); to be re-pinned to the release tag that ships it.
+    uses: gi-org-pl/frontend-workflows/.github/workflows/frontend-ci.yml@70068dfe26171a96114e16e2d85d550e23477969 # main after frontend-workflows#25
     with:
       install_args: --network-concurrency 1
+      unit_affected_script: test:affected
+      # What the module graph of a test does not show: configuration, the
+      # setup file, dependencies, the message catalogues (compiled from the
+      # .po files before the tests) and the Vite plugin that turns
+      # content/legal/*.md into data, with the code it runs.
+      unit_full_suite_paths: |
+        **/package.json
+        yarn.lock
+        vitest.config.ts
+        vite.config.ts
+        vitest.shims.d.ts
+        tsconfig*.json
+        setupTests.ts
+        lingui.config.js
+        src/locales/**
+        src/utils/legal/**
+        src/utils/text/toSlug.ts
+      unit_shards: 4
+      unit_shard_script: test:shard
+      unit_merge_script: test:merge
