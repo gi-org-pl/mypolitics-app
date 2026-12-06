@@ -116,10 +116,15 @@ describe("<AxisDrawer />", () => {
         "compass_x",
       );
 
-      act(() => rows.get(WHO)?.onSideChange("start", start.map(({ id }) => id)));
-      expect(lastDraft()?.axes.find(({ id }) => id === WHO)?.sides.start).toEqual(
-        start.map(({ id }) => id),
+      act(() =>
+        rows.get(WHO)?.onSideChange(
+          "start",
+          start.map(({ id }) => id),
+        ),
       );
+      expect(
+        lastDraft()?.axes.find(({ id }) => id === WHO)?.sides.start,
+      ).toEqual(start.map(({ id }) => id));
     });
 
     it("drops a deleted axis from the drawer", () => {

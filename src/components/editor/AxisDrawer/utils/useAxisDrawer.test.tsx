@@ -16,7 +16,9 @@ const [TRANSPORT, BUDGET] = SAMPLE_AXIS_IDS;
 
 const wrapper = ({ children }: { children: ReactNode }) => (
   <I18nProvider i18n={i18n}>
-    <EditorDraftScene draft={createReadySampleQuiz()}>{children}</EditorDraftScene>
+    <EditorDraftScene draft={createReadySampleQuiz()}>
+      {children}
+    </EditorDraftScene>
   </I18nProvider>
 );
 
