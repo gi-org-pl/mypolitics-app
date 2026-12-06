@@ -5,6 +5,7 @@ import { createMemoryRouter, RouterProvider } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AuthSessionProvider } from "@/components/shared/AuthSessionProvider/AuthSessionProvider";
 import type { Account, AccountClient } from "@/types/auth";
+import { rememberSignInReturn } from "@/utils/auth/signInReturn";
 import { getSiteMeta } from "@/utils/document/getSiteMeta";
 import { goToUrl } from "@/utils/url/goToUrl";
 import { createAuthAccount } from "@/utils/vitest/auth/createAuthAccount";
@@ -52,6 +53,7 @@ describe("SignInPage", () => {
 
   afterEach(() => {
     vi.unstubAllGlobals();
+    sessionStorage.clear();
   });
 
   describe("given a signed-out visitor", () => {
@@ -81,6 +83,25 @@ describe("SignInPage", () => {
       );
 
       expect(goToUrl).toHaveBeenCalledWith("https://api.test/g");
+    });
+  });
+
+  describe("given the API sent a failed Google sign-in back", () => {
+    it("says why on the card and takes the code out of the address", async () => {
+      const router = renderPage(signedOut(), "/sign-in#error=google_cancelled");
+
+      expect(await screen.findByRole("alert")).toHaveTextContent(
+        "Logowanie przerwane",
+      );
+      await vi.waitFor(() => expect(router.state.location.hash).toBe(""));
+    });
+
+    it("goes on to the page a Google sign-in left in the tab once signed in", async () => {
+      rememberSignInReturn("/quizzes/mypolitics");
+
+      renderPage(signedIn(), "/sign-in");
+
+      expect(await screen.findByText("Strona quizu")).toBeInTheDocument();
     });
   });
 

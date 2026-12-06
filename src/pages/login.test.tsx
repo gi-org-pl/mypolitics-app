@@ -2,7 +2,9 @@ import { render, screen } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { describe, expect, it } from "vitest";
 
-import LegacySignInPage from "./login";
+import { getSiteMeta } from "@/utils/document/getSiteMeta";
+
+import LegacySignInPage, { meta } from "./login";
 
 describe("LegacySignInPage", () => {
   describe("given the old address with a next page", () => {
@@ -24,6 +26,21 @@ describe("LegacySignInPage", () => {
         hash: "#top",
       });
       expect(router.state.historyAction).toBe("REPLACE");
+    });
+  });
+
+  describe("meta", () => {
+    it("names /sign-in as the address and keeps it out of the index", () => {
+      const tags = meta({
+        matches: [{ meta: getSiteMeta() }, { meta: [] }],
+      } as unknown as Parameters<typeof meta>[0]);
+
+      expect(tags).toContainEqual({
+        tagName: "link",
+        rel: "canonical",
+        href: "https://mypolitics.pl/sign-in",
+      });
+      expect(tags).toContainEqual(expect.objectContaining({ name: "robots" }));
     });
   });
 });
