@@ -1,6 +1,10 @@
 import { MAX_COMPARED_PEOPLE } from "@/constants/comparison";
 import { COMPARISON_LINK_KEY_PREFIX } from "@/constants/storage";
-import { ComparisonMode, type StoredComparison } from "@/types/comparison";
+import {
+  ComparisonMode,
+  type LinkedPerson,
+  type StoredComparison,
+} from "@/types/comparison";
 import type { JsonStorage } from "@/types/storage";
 import { createLinkedComparison } from "@/utils/comparison/link/createLinkedComparison";
 import { encodeComparisonLink } from "@/utils/comparison/link/encodeComparisonLink";
@@ -22,14 +26,17 @@ export interface ComparisonSetup {
 // browser, that comparison with the people of the link added: the viewer is
 // "you". With a link anyone else opened, the people of the link with the
 // result of the page first, nobody being "you" - kept under the link, apart
-// from the comparisons of the results of this browser.
+// from the comparisons of the results of this browser, its people under the
+// names of the link until the viewer renames them.
 export const getComparisonSetup = (
   storage: JsonStorage<unknown>,
   resultId: string,
-  linkIds?: readonly string[],
+  linkPeople?: readonly LinkedPerson[],
 ): ComparisonSetup => {
   const takerId = resultId.toLowerCase();
-  const others = linkIds?.filter((id) => id !== takerId) ?? [];
+  const taker = linkPeople?.find((person) => person.resultId === takerId);
+  const others =
+    linkPeople?.filter((person) => person.resultId !== takerId) ?? [];
 
   if (others.length === 0) {
     return {
@@ -55,12 +62,18 @@ export const getComparisonSetup = (
     };
   }
 
-  const ids = [takerId, ...others].slice(0, MAX_COMPARED_PEOPLE);
-  const key = `${COMPARISON_LINK_KEY_PREFIX}${encodeComparisonLink(ids)}`;
+  const people = [taker ?? { resultId: takerId }, ...others].slice(
+    0,
+    MAX_COMPARED_PEOPLE,
+  );
+  const key = `${COMPARISON_LINK_KEY_PREFIX}${encodeComparisonLink(
+    people.map((person) => person.resultId),
+  )}`;
 
   return {
     key,
-    stored: readStoredComparison(storage, key) ?? createLinkedComparison(ids),
+    stored:
+      readStoredComparison(storage, key) ?? createLinkedComparison(people),
     isLinkMerged: false,
   };
 };

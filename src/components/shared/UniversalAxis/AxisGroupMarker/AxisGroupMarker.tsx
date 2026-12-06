@@ -5,16 +5,28 @@ import { MOVE_CLASS_NAME } from "@/constants/motion";
 import { getSafeColor } from "@/utils/color/getSafeColor";
 import { getImageKind } from "@/utils/url/getImageKind";
 
+import { AxisPersonDisc } from "../AxisPersonDisc/AxisPersonDisc";
 import type { AxisGroupMarkerProps } from "./AxisGroupMarker.types";
 
-// One person of a group on a bar: the 22 px disc of a comparison - its image
-// on its colour - without the line and the hatch, which pile up with several
-// people. It is decoration: the bar's description names everyone.
+// One person of a group on a bar: the 22 px disc of a comparison without the
+// line and the hatch, which pile up with several people - a friend as the
+// person glyph on their tint, anyone else as their image on their colour.
+// It is decoration: the bar's description names everyone.
 export const AxisGroupMarker = ({
   orientation,
   position,
 }: AxisGroupMarkerProps) => {
   const color = getSafeColor(orientation.color);
+
+  if (orientation.type === "person") {
+    return (
+      <AxisPersonDisc
+        color={color}
+        testId="universal-axis-group-marker"
+        style={{ "--axis-position": `${position}%` } as CSSProperties}
+      />
+    );
+  }
 
   return (
     <div

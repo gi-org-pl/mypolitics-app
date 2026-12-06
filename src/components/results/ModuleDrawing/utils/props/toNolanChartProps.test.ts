@@ -101,4 +101,26 @@ describe("toNolanChartProps()", () => {
       expect(toNolanChartProps(module)).not.toHaveProperty("contributions");
     });
   });
+
+  describe("given a resolved Nolan chart with a region", () => {
+    it("hands the region to the map", () => {
+      const region = [
+        { x: 0.2, y: 0.1 },
+        { x: 0.1, y: 0.3 },
+        { x: -0.1, y: 0.1 },
+      ];
+
+      expect(
+        toNolanChartProps({ ...findModule("nolan_chart"), region }).region,
+      ).toEqual(region);
+    });
+  });
+
+  describe("given a resolved Nolan chart without a region", () => {
+    it("hands none, so the map draws the halo", () => {
+      expect(toNolanChartProps(findModule("nolan_chart"))).not.toHaveProperty(
+        "region",
+      );
+    });
+  });
 });
