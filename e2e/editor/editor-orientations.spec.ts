@@ -21,13 +21,14 @@ const openBasics = async (page: Page) => {
 const pool = (page: Page) => page.getByRole("region", { name: "Orientacje" });
 
 test.describe("Feature: Orientations of a quiz", () => {
-  test("Scenario: An author adds an orientation, renames it and deletes it", async ({
+  test("Scenario: An author adds an orientation with its avatar, renames it and deletes it", async ({
     page,
   }) => {
     // Given a draft open on Podstawy
     await openBasics(page);
 
-    // When the author adds an orientation with a name and a colour
+    // When the author adds an orientation with a name, a colour and an
+    // avatar: a figure with a rose
     await pool(page).getByRole("button", { name: "Nowa" }).click();
     const form = page.getByRole("dialog", { name: "Nowa orientacja" });
     await form.getByRole("textbox", { name: "Nazwa" }).fill("Rowerzysta");
@@ -35,6 +36,12 @@ test.describe("Feature: Orientations of a quiz", () => {
     await page
       .getByRole("menuitemradio", { name: "Morski", exact: true })
       .click();
+    await form
+      .getByRole("radiogroup", { name: "Awatar" })
+      .getByText("Postać", { exact: true })
+      .click();
+    await expect(form.getByText("Wygląd postaci")).toBeVisible();
+    await form.getByRole("button", { name: "róża", exact: true }).click();
     await form.getByRole("button", { name: "Dodaj orientację" }).click();
 
     // Then the pool shows it
@@ -55,12 +62,16 @@ test.describe("Feature: Orientations of a quiz", () => {
     await page.reload();
     await expect(pool(page).getByText("Cyklista")).toBeVisible();
 
-    // When the author deletes it, sliding to confirm
+    // When the author opens it again, the avatar is the one chosen
     await pool(page).getByText("Cyklista").click();
-    await page
-      .getByRole("dialog", { name: "Edytuj orientację" })
-      .getByRole("button", { name: "Usuń" })
-      .click();
+    const reopened = page.getByRole("dialog", { name: "Edytuj orientację" });
+    await expect(reopened.getByRole("radio", { name: "Postać" })).toBeChecked();
+    await expect(
+      reopened.getByRole("button", { name: "róża", exact: true }),
+    ).toHaveAttribute("aria-pressed", "true");
+
+    // And deletes it, sliding to confirm
+    await reopened.getByRole("button", { name: "Usuń" }).click();
     const slider = page.getByRole("slider", { name: "Przesuń, aby usunąć" });
     await slider.focus();
     await page.keyboard.press("End");

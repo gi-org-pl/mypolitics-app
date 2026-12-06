@@ -8,14 +8,21 @@ import {
   EDITOR_SHORT_TEXT_AREA_CLASS_NAME,
   EDITOR_TEXT_AREA_WRAPPER_CLASS_NAME,
 } from "@/constants/editor";
+
+import { OrientationAvatarSection } from "../OrientationAvatarSection/OrientationAvatarSection";
 import { OrientationColorField } from "../OrientationColorField/OrientationColorField";
+import {
+  ORIENTATION_AVATAR_PLACE_CLASS_NAME,
+  ORIENTATION_FIELDS_CLASS_NAME,
+} from "../OrientationForm.constants";
 import { OrientationFormField } from "../OrientationFormField/OrientationFormField";
 import { OrientationNameField } from "../OrientationNameField/OrientationNameField";
 import type { OrientationFormFieldsProps } from "./OrientationFormFields.types";
 
 // The fields of the orientation form, 16 px apart: Nazwa, Typ (every kind),
 // Kolor (the palette), Krótki opis, then Długi opis and Strona internetowa,
-// which may stay empty.
+// which may stay empty; and the avatar - after Kolor on a phone, in the
+// right column on a computer.
 export const OrientationFormFields = ({
   idPrefix,
   nameRef,
@@ -24,6 +31,7 @@ export const OrientationFormFields = ({
   isNameTaken,
   isReplacingForms,
   isWebsiteInvalid = false,
+  usedSymbols,
   isPhone,
   onChange,
 }: OrientationFormFieldsProps) => {
@@ -31,7 +39,7 @@ export const OrientationFormFields = ({
   const id = (field: string) => `${idPrefix}-${field}`;
 
   return (
-    <div className="flex w-full flex-col gap-4">
+    <div className={ORIENTATION_FIELDS_CLASS_NAME}>
       <OrientationFormField label={t`Nazwa`} htmlFor={id("name")}>
         <OrientationNameField
           id={id("name")}
@@ -57,6 +65,15 @@ export const OrientationFormFields = ({
           onChange={(color) => onChange("color", color)}
         />
       </OrientationFormField>
+      <OrientationAvatarSection
+        idPrefix={idPrefix}
+        name={values.name}
+        color={values.color}
+        avatar={values.avatar}
+        usedSymbols={usedSymbols}
+        className={ORIENTATION_AVATAR_PLACE_CLASS_NAME}
+        onChange={(avatar) => onChange("avatar", avatar)}
+      />
       <OrientationFormField label={t`Krótki opis`} htmlFor={id("description")}>
         <div className={EDITOR_TEXT_AREA_WRAPPER_CLASS_NAME}>
           <TextArea

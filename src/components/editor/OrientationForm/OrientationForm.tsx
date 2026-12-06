@@ -17,6 +17,8 @@ import { useOrientationForm } from "./utils/useOrientationForm";
 
 // Creating or editing an orientation, in one form: "Nowa orientacja" adds
 // one with "Dodaj orientację", "Edytuj orientację" changes one on "Zapisz".
+// The fields are on the left, the avatar on the right (after "Kolor" on a
+// phone).
 // The head and the footer stay in place while the fields scroll; on a phone
 // the form fills the screen. The name takes the focus. Nothing changes in the quiz until it is sent;
 // the cross, "Anuluj" and Escape leave it as it was. "Usuń" asks first, in
@@ -28,6 +30,7 @@ export const OrientationForm = ({
   isNew = false,
   hasGenderedForms = false,
   takenNames = [],
+  usedSymbols,
   uses = { questions: 0, answers: 0, axes: [], modules: [] },
   isPhone = false,
   onSubmit,
@@ -79,6 +82,7 @@ export const OrientationForm = ({
               isNameTaken={isNameTaken(form.values.name, takenNames)}
               isReplacingForms={hasGenderedForms && form.isRenamed}
               isWebsiteInvalid={form.isWebsiteInvalid}
+              usedSymbols={usedSymbols}
               isPhone={isPhone}
               onChange={form.set}
             />

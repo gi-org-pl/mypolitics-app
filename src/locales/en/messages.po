@@ -4118,6 +4118,9 @@ msgstr "Already have an account?"
 msgid "Do poprawy"
 msgstr "To fix"
 
+msgid "Nazwa orientacji"
+msgstr "Orientation name"
+
 msgid "<0>Quiz dla wytrwałych.</0> Ponad 600 pytań, które prześwietlą Twoje poglądy w każdym szczególe."
 msgstr "<0>A quiz for the persistent.</0> Over 600 questions that examine your views in every detail."
 
