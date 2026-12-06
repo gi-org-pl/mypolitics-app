@@ -1,10 +1,9 @@
 import { useId } from "react";
 
 import { OrientationPickerOverlay } from "@/components/editor/OrientationPickerOverlay/OrientationPickerOverlay";
+import { SettingsField } from "@/components/editor/SettingsField/SettingsField";
 import { OrientationSlot } from "@/components/shared/OrientationSlot/OrientationSlot";
 import { useOrientationPicker } from "@/utils/menu/useOrientationPicker";
-
-import { SettingsField } from "../../SettingsField/SettingsField";
 import { findWholeKind } from "../../utils/findWholeKind";
 import { ModuleKindSelect } from "./ModuleKindSelect/ModuleKindSelect";
 import type { ModuleOrientationsFieldProps } from "./ModuleOrientationsField.types";

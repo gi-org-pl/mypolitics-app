@@ -121,3 +121,31 @@ export const QuestionsEmpty: Story = {
   args: { store: withDraft(EMPTY) },
   parameters: { search: "?tab=questions" },
 };
+
+// Wyniki of the sample quiz: the result screen being composed and the panel
+// of module types.
+export const Results: Story = { parameters: { search: "?tab=results" } };
+
+// Wyniki with the compass's settings open.
+export const ResultsSettings: Story = {
+  parameters: { search: "?tab=results" },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+
+    await userEvent.click(
+      await canvas.findByRole("button", { name: /^Ustawienia modułu: Kompas/ }),
+    );
+  },
+};
+
+// Wyniki of a quiz with no module yet.
+export const ResultsEmpty: Story = {
+  args: { store: withDraft(EMPTY) },
+  parameters: { search: "?tab=results" },
+};
+
+// Wyniki on a phone: the modules one under the other and "Dodaj moduł".
+export const ResultsPhone: Story = {
+  parameters: { search: "?tab=results" },
+  globals: { viewport: { value: "iphone12" } },
+};

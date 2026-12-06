@@ -1,11 +1,9 @@
 import { Switch } from "@gi-org-pl/athena";
 import { useLingui } from "@lingui/react/macro";
 import { useId } from "react";
-
+import { SettingsField } from "@/components/editor/SettingsField/SettingsField";
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
-
-import { SettingsField } from "../../SettingsField/SettingsField";
-import { findModuleValue } from "../../utils/findModuleValue";
+import { findModuleValue } from "@/utils/quiz-draft/keys/findModuleValue";
 import type { ModuleMarkerFieldProps } from "./ModuleMarkerField.types";
 import { useMarkerField } from "./utils/useMarkerField";
 
