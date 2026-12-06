@@ -83,9 +83,15 @@ export const createPublishingDraftStore = (
 
       // A copy waiting for review is taken back, so it does not stay in the
       // reviewers' queue with no draft behind it. The copy itself stays on
-      // the account: the API cannot delete a survey.
-      if (link?.status === "in_review")
-        await remote.withdraw(link).catch(() => undefined);
+      // the account: the API cannot delete a survey. A copy the API does not
+      // take back keeps the draft and its link, so deleting can be tried
+      // again; the list says the delete failed.
+      if (link?.status === "in_review") {
+        const withdrawn = await remote.withdraw(link).catch(() => undefined);
+
+        if (!withdrawn?.ok)
+          throw new Error("The copy in review was not taken back");
+      }
       if (link) await links.remove(id).catch(() => undefined);
 
       await local.remove(id);
@@ -102,7 +108,20 @@ export const createPublishingDraftStore = (
         return local.requestReview(id, expectedRevision);
 
       const stored = await readLink(id);
-      const [link] = stored ? await sync([stored]) : [];
+      let [link] = stored ? await sync([stored]) : [];
+
+      // A copy still in review behind an editable draft is one an earlier
+      // send could not take back: it is taken back now, so this send
+      // updates it instead of leaving it in the queue for a new survey.
+      if (link?.status === "in_review") {
+        const withdrawn = await remote.withdraw(link);
+
+        if (!withdrawn.ok) return { ok: false, error: "remote" };
+
+        link = withdrawn.value;
+        await links.put(link);
+      }
+
       const sent = await remote.publish(loaded.draft, link);
 
       if (!sent.ok) {
@@ -123,7 +142,8 @@ export const createPublishingDraftStore = (
 
       // The draft changed here while the copy was sent: the copy goes back
       // to being a draft, so the API does not review what the author is
-      // still changing.
+      // still changing. If the API refuses that too, the link keeps the copy
+      // in review, and the next send takes it back first.
       if (!result.ok) {
         const withdrawn = await remote.withdraw(sent.value);
 
@@ -145,6 +165,16 @@ export const createPublishingDraftStore = (
         if (!withdrawn.ok) return { ok: false, error: "remote" };
 
         await links.put(withdrawn.value);
+      }
+
+      // A reviewer returned the copy before the author took it back: the
+      // status read above already made the draft editable (and raised its
+      // revision with the note), so the withdrawal is done.
+      if (stored?.status === "in_review" && link?.status !== "in_review") {
+        const loaded = await local.load(id);
+
+        if (loaded.ok && loaded.draft.status === "draft")
+          return { ok: true, revision: loaded.draft.revision };
       }
 
       return local.withdraw(id, expectedRevision);
