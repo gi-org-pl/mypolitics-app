@@ -25,4 +25,14 @@ describe("<AnswerStepIcon />", () => {
       expect(source(null)).toBe("custom.svg");
     });
   });
+
+  describe("given the small size", () => {
+    it("is 20 px instead of 24", () => {
+      const { container } = render(
+        <AnswerStepIcon step="agree" size="small" />,
+      );
+
+      expect(container.querySelector("img")?.className).toContain("size-5");
+    });
+  });
 });

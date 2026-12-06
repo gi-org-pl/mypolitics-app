@@ -1,7 +1,7 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
-import { useEndPicker } from "./useEndPicker";
+import { useOrientationPicker } from "./useOrientationPicker";
 
 const area = document.createElement("div");
 const picker = document.createElement("div");
@@ -12,7 +12,7 @@ document.body.append(area, picker, outside);
 area.append(opener);
 
 const setup = () => {
-  const hook = renderHook(() => useEndPicker());
+  const hook = renderHook(() => useOrientationPicker());
 
   hook.result.current.areaRef.current = area;
   hook.result.current.pickerRef.current = picker;
@@ -20,7 +20,7 @@ const setup = () => {
   return hook;
 };
 
-describe("useEndPicker()", () => {
+describe("useOrientationPicker()", () => {
   afterEach(() => opener.blur());
 
   describe("when it is opened and closed", () => {

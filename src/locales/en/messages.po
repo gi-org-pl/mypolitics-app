@@ -373,6 +373,9 @@ msgstr "Comparison view"
 msgid "Dodaj do"
 msgstr "Add to"
 
+msgid "Nie wpływa na wynik"
+msgstr "Does not count towards the result"
+
 msgid "Wczytywanie szkicu…"
 msgstr "Loading the draft…"
 

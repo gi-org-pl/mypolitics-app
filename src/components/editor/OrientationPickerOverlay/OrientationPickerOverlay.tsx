@@ -4,18 +4,18 @@ import { type KeyboardEvent, useCallback } from "react";
 import { DialogPortal } from "@/components/shared/DialogPortal/DialogPortal";
 import { OrientationPicker } from "@/components/shared/OrientationPicker/OrientationPicker";
 import { focusElement } from "@/utils/dom/focusElement";
+import type { OrientationPickerOverlayProps } from "./OrientationPickerOverlay.types";
+import { omitOrientations } from "./utils/omitOrientations";
 
-import { omitOrientations } from "../utils/omitOrientations";
-import type { AxisEndPickerProps } from "./AxisEndPicker.types";
-
-// The picker of one axis end. On a computer a popover under the end, kept
-// to its edge; on a phone a sheet from the bottom over the dimmed editor,
-// where a regular end's orientation is also removed. It takes the focus and
-// closes with its cross or Escape. The orientations at the other end are
-// not offered.
-export const AxisEndPicker = ({
+// The orientation picker of one place - an axis end, an answer. On a
+// computer a popover under the place, kept to one of its edges; on a phone
+// a sheet from the bottom over the dimmed editor, where a single pick can
+// also be removed. It takes the focus and closes with its cross or Escape.
+// The excluded orientations - those at the other end of an axis - are not
+// offered.
+export const OrientationPickerOverlay = ({
   pickerRef,
-  side,
+  align,
   targetName,
   groups,
   excludedIds,
@@ -24,7 +24,7 @@ export const AxisEndPicker = ({
   isPhone,
   onDone,
   onClose,
-}: AxisEndPickerProps) => {
+}: OrientationPickerOverlayProps) => {
   const { t } = useLingui();
   const handleKeyDown = (event: KeyboardEvent) => {
     if (event.key === "Escape") {
@@ -59,7 +59,7 @@ export const AxisEndPicker = ({
         ref={setPicker}
         tabIndex={-1}
         onKeyDown={handleKeyDown}
-        className={`absolute top-full z-30 mt-2 w-90 max-w-[calc(100vw-2rem)] outline-none ${side === "end" ? "end-0" : "start-0"}`}
+        className={`absolute top-full z-30 mt-2 w-90 max-w-[calc(100vw-2rem)] outline-none ${align === "end" ? "end-0" : "start-0"}`}
       >
         {picker}
       </div>
@@ -70,7 +70,7 @@ export const AxisEndPicker = ({
     <DialogPortal>
       <div
         aria-hidden
-        data-testid="axis-end-picker-backdrop"
+        data-testid="orientation-picker-backdrop"
         onClick={onClose}
         className="fixed inset-0 z-40 bg-gi-dark-primary/40"
       />
