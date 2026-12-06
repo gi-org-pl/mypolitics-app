@@ -11,6 +11,8 @@ const quizOf = (slug: string): QuizCatalogueEntry =>
   QUIZ_CATALOGUE.find((quiz) => quiz.slug === slug) ?? QUIZ_CATALOGUE[0];
 
 const IDENTITY = quizOf("mypolitics");
+const PRESIDENTIAL = quizOf("prezydencki2025");
+const NINETIES = quizOf("polskie-lata-90");
 const ELECTORAL_WITH_LOGO = quizOf("wyborczy-2023");
 const LONG_NAME = quizOf("preferencje-muzyczne");
 
@@ -83,5 +85,21 @@ export const PhoneRowWithLogo: Story = {
 
 export const PhoneRowLongName: Story = {
   args: { layout: "row", quiz: LONG_NAME },
+  globals: { viewport: { value: "iphone6" } },
+};
+
+// The featured card: the picture beside the text from the tablet up, above
+// it on a phone; the outer orientations are cut at half by the picture's
+// edges.
+export const Featured: Story = {
+  args: { layout: "featured", quiz: PRESIDENTIAL },
+};
+
+export const FeaturedNineties: Story = {
+  args: { layout: "featured", quiz: NINETIES },
+};
+
+export const FeaturedPhone: Story = {
+  args: { layout: "featured", quiz: PRESIDENTIAL },
   globals: { viewport: { value: "iphone6" } },
 };

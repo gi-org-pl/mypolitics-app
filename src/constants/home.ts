@@ -204,6 +204,14 @@ export const HOME_PARTNER_SECTIONS: PartnerSection[] = [
 // The quiz the home page features above the others, in its hero.
 export const HOME_FEATURED_QUIZ_SLUG = "mypolitics";
 
+// The quizzes of the "Wyróżnione" section under the hero, in this order: the
+// presidential quiz and "Polskie Lata 90." (the design of #618). The list
+// below the section leaves them out.
+export const HOME_HIGHLIGHTED_QUIZ_SLUGS: readonly string[] = [
+  "prezydencki2025",
+  "polskie-lata-90",
+];
+
 // The hero's picture is the identity quiz's own pattern drawn in the
 // myPolitics blues instead of the quiz's colours (the owner's decision,
 // #617): `--color-mp-light-blue`, `--color-mp-blue`, `--color-mp-dark-blue`

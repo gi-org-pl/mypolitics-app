@@ -51,6 +51,7 @@ export const AI_CRAWLERS: readonly string[] = [
 export const AI_CRAWLER_DISALLOWED_PATHS: readonly string[] = [
   PATHS.signIn(),
   PATHS.legacySignIn,
+  PATHS.signUp(),
 ];
 
 // The link preview image of every quiz the app has a page for, drawn when the
@@ -60,13 +61,14 @@ export const SHARE_IMAGE_PATHS: readonly string[] = Object.keys(
 ).map((slug) => PATHS.quizShareImage(slug));
 
 // What is written out when the app is built: the indexable pages as HTML,
-// the sign-in page, which is not indexed but whose head - its title and its
+// the sign-in and registration pages, which are not indexed but whose head - its title and its
 // `noindex` - still has to reach a crawler that runs no scripts, the share
 // images and the files for language models. A result cannot be prerendered:
 // it is created after the build.
 export const PRERENDER_PATHS: readonly string[] = [
   ...INDEXABLE_PATHS,
   PATHS.signIn(),
+  PATHS.signUp(),
   ...SHARE_IMAGE_PATHS,
   ...LLMS_PATHS,
 ];

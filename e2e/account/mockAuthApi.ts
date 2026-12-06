@@ -26,6 +26,7 @@ export const MOCK_PASSWORD = "dobre-haslo-123";
 export interface AuthApiMock {
   isSignedIn: () => boolean;
   googleStarts: string[]; // the addresses a Google sign-in was started at
+  registrations: unknown[]; // the bodies of the registrations sent
 }
 
 // A credentialed request is answered only with its own origin named, never
@@ -47,17 +48,33 @@ const answer = (route: Route, status: number, body?: unknown) =>
 
 export const mockAuthApi = async (
   page: Page,
-  { signedIn = false }: { signedIn?: boolean } = {},
+  {
+    signedIn = false,
+    termsUpToDate = true,
+  }: { signedIn?: boolean; termsUpToDate?: boolean } = {},
 ): Promise<AuthApiMock> => {
   let session = signedIn;
+  let hasCurrentTerms = termsUpToDate;
   const googleStarts: string[] = [];
+  const registrations: unknown[] = [];
 
   await page.route("**/v1/account/me", (route) => {
     if (route.request().method() === "OPTIONS") return answer(route, 204);
 
     return session
-      ? answer(route, 200, MOCK_ACCOUNT)
+      ? answer(route, 200, { ...MOCK_ACCOUNT, termsUpToDate: hasCurrentTerms })
       : answer(route, 401, { statusCode: 401, message: "Unauthorized" });
+  });
+
+  // Accepting the current terms makes them the account's.
+  await page.route("**/v1/account/me/terms", (route) => {
+    const method = route.request().method();
+
+    if (method === "OPTIONS") return answer(route, 204);
+    if (method !== "PUT" || !session) return answer(route, 401);
+    hasCurrentTerms = true;
+
+    return answer(route, 200, { ...MOCK_ACCOUNT, termsUpToDate: true });
   });
 
   await page.route("**/v1/session", (route) => {
@@ -87,6 +104,17 @@ export const mockAuthApi = async (
     return answer(route, 204);
   });
 
+  // A registration is accepted whatever the address, as the API does.
+  await page.route("**/v1/account", (route) => {
+    const method = route.request().method();
+
+    if (method === "OPTIONS") return answer(route, 204);
+    if (method !== "POST") return answer(route, 404);
+    registrations.push(route.request().postDataJSON());
+
+    return answer(route, 202);
+  });
+
   // The API's page that leads to Google and back: here it signs in at once
   // and sends the browser to the site's home, as the API's callback does.
   // WebKit cannot be answered with a redirect status by a route, so the page
@@ -105,5 +133,5 @@ export const mockAuthApi = async (
     });
   });
 
-  return { isSignedIn: () => session, googleStarts };
+  return { isSignedIn: () => session, googleStarts, registrations };
 };

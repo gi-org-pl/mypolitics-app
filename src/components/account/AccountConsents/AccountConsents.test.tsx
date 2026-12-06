@@ -3,8 +3,8 @@ import { describe, expect, it, vi } from "vitest";
 
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
-import { AccountSetupFormConsents } from "./AccountSetupFormConsents";
-import type { AccountSetupFormConsentsProps } from "./AccountSetupFormConsents.types";
+import { AccountConsents } from "./AccountConsents";
+import type { AccountConsentsProps } from "./AccountConsents.types";
 
 const IDS = {
   age: "age",
@@ -14,11 +14,11 @@ const IDS = {
   termsMessage: "terms-message",
 };
 
-const renderConsents = (props: Partial<AccountSetupFormConsentsProps> = {}) => {
+const renderConsents = (props: Partial<AccountConsentsProps> = {}) => {
   const handlers = { onAgeChange: vi.fn(), onTermsChange: vi.fn() };
 
   renderWithI18n(
-    <AccountSetupFormConsents
+    <AccountConsents
       ids={IDS}
       isAgeDeclared={false}
       hasAcceptedTerms={false}
@@ -40,7 +40,7 @@ const termsBox = () =>
     name: "Akceptuję Regulamin i Politykę prywatności.",
   });
 
-describe("AccountSetupFormConsents", () => {
+describe("AccountConsents", () => {
   describe("given two unticked boxes", () => {
     it("names the terms box by the whole sentence", () => {
       renderConsents();

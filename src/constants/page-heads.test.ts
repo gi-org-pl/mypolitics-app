@@ -9,12 +9,14 @@ import {
   NOT_FOUND_HEAD,
   QUIZ_HEADS,
   RESULT_HEAD,
+  SIGN_UP_HEAD,
 } from "./page-heads";
 import { QUIZ_PROJECT_IDS } from "./quiz";
 
 const HEADS: [string, PageHead][] = [
   ["home", HOME_HEAD],
   ["login", LOGIN_HEAD],
+  ["sign-up", SIGN_UP_HEAD],
   ["not found", NOT_FOUND_HEAD],
   ["result", RESULT_HEAD],
   ...Object.entries(QUIZ_HEADS).map(([slug, head]): [string, PageHead] => [
