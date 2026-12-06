@@ -96,4 +96,20 @@ describe("useEditorShell", () => {
       expect(useExportDraft()).toHaveBeenCalledTimes(1);
     });
   });
+
+  describe("given the reason the last save or send failed", () => {
+    it("passes it on", () => {
+      const { result } = renderShell(
+        createEditorDraftValue(createTestDraft(), "saved", "remote"),
+      );
+
+      expect(result.current.error).toBe("remote");
+    });
+
+    it("has none when nothing failed", () => {
+      const { result } = renderShell(createEditorDraftValue(createTestDraft()));
+
+      expect(result.current.error).toBeUndefined();
+    });
+  });
 });

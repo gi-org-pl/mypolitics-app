@@ -1,0 +1,153 @@
+import { PUBLICATION_STATUS_TIMEOUT_MS } from "@/constants/draft-store";
+import { applyRemoteStatus } from "@/services/draft-store/utils/publication/applyRemoteStatus";
+import { withPublication } from "@/services/draft-store/utils/publication/withPublication";
+import type { DraftStoreResult, QuizDraftStore } from "@/types/draft-store";
+import type {
+  DraftRemote,
+  PublicationLink,
+  PublicationLinks,
+  RemoteError,
+} from "@/types/survey-publish";
+import { withTimeout } from "@/utils/async/withTimeout";
+
+// A send the API cannot take from this person yet: no session, an admin, or
+// a creator before API #436. The draft then waits for review in this
+// browser only, as it did before the editor talked to the API.
+const LOCAL_ONLY: RemoteError[] = ["signed-out", "admin", "forbidden"];
+
+// The draft store of the editor once it talks to the API: the browser's
+// store stays the source of truth for every draft and its edits, and the API
+// gets a copy of a draft when it is sent for review. A link per draft
+// (`links`) remembers the copy. Opening a sent draft, and the list, read
+// the copy's status first: a returned quiz is a draft again, with the note;
+// an approved one is read-only.
+export const createPublishingDraftStore = (
+  local: QuizDraftStore,
+  remote: DraftRemote,
+  links: PublicationLinks,
+): QuizDraftStore => {
+  // Reads the account's statuses and applies those that changed. Waits a
+  // short time only: a slow API must not hold up the drafts.
+  const sync = async (known: PublicationLink[]): Promise<PublicationLink[]> => {
+    if (known.length === 0) return known;
+
+    const statuses = await withTimeout(
+      remote.statuses(),
+      PUBLICATION_STATUS_TIMEOUT_MS,
+      undefined,
+    ).catch(() => undefined);
+
+    if (!statuses?.ok) return known;
+
+    return Promise.all(
+      known.map((link) =>
+        applyRemoteStatus(
+          local,
+          links,
+          link,
+          statuses.value.find(({ surveyId }) => surveyId === link.surveyId),
+        ),
+      ),
+    );
+  };
+
+  const readLink = async (id: string) => links.get(id).catch(() => undefined);
+
+  return {
+    ...local,
+
+    list: async () => {
+      const known = await sync(await links.list().catch(() => []));
+      const summaries = await local.list();
+
+      return summaries.map((summary) =>
+        withPublication(
+          summary,
+          known.find(({ draftId }) => draftId === summary.id),
+        ),
+      );
+    },
+
+    load: async (id) => {
+      const link = await readLink(id);
+      const [synced] = link ? await sync([link]) : [];
+      const loaded = await local.load(id);
+
+      return loaded.ok && synced?.status === "approved"
+        ? { ok: true, draft: { ...loaded.draft, status: "approved" } }
+        : loaded;
+    },
+
+    remove: async (id) => {
+      const link = await readLink(id);
+
+      // A copy waiting for review is taken back, so it does not stay in the
+      // reviewers' queue with no draft behind it. The copy itself stays on
+      // the account: the API cannot delete a survey.
+      if (link?.status === "in_review")
+        await remote.withdraw(link).catch(() => undefined);
+      if (link) await links.remove(id).catch(() => undefined);
+
+      await local.remove(id);
+    },
+
+    requestReview: async (id, expectedRevision): Promise<DraftStoreResult> => {
+      const loaded = await local.load(id);
+
+      if (
+        !loaded.ok ||
+        loaded.draft.status !== "draft" ||
+        loaded.draft.revision !== expectedRevision
+      )
+        return local.requestReview(id, expectedRevision);
+
+      const stored = await readLink(id);
+      const [link] = stored ? await sync([stored]) : [];
+      const sent = await remote.publish(loaded.draft, link);
+
+      if (!sent.ok) {
+        if (sent.link) await links.put(sent.link).catch(() => undefined);
+
+        if (LOCAL_ONLY.includes(sent.error))
+          return local.requestReview(id, expectedRevision);
+
+        return {
+          ok: false,
+          error: sent.error === "language" ? "unsupported-language" : "remote",
+        };
+      }
+
+      await links.put(sent.value);
+
+      const result = await local.requestReview(id, expectedRevision);
+
+      // The draft changed here while the copy was sent: the copy goes back
+      // to being a draft, so the API does not review what the author is
+      // still changing.
+      if (!result.ok) {
+        const withdrawn = await remote.withdraw(sent.value);
+
+        if (withdrawn.ok) await links.put(withdrawn.value);
+      }
+
+      return result;
+    },
+
+    withdraw: async (id, expectedRevision) => {
+      const stored = await readLink(id);
+      const [link] = stored ? await sync([stored]) : [];
+
+      if (link?.status === "in_review") {
+        const withdrawn = await remote.withdraw(link);
+
+        // The draft stays waiting while its copy does: an edit here would
+        // not reach what the reviewers see.
+        if (!withdrawn.ok) return { ok: false, error: "remote" };
+
+        await links.put(withdrawn.value);
+      }
+
+      return local.withdraw(id, expectedRevision);
+    },
+  };
+};

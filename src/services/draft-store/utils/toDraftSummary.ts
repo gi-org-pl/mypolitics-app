@@ -16,5 +16,6 @@ export const toDraftSummary = (
     updatedAt,
     questionCount: draft.questions.length,
     orientationCount: draft.orientations.length,
+    ...(draft.review?.note ? { reviewNote: draft.review.note } : {}),
   };
 };

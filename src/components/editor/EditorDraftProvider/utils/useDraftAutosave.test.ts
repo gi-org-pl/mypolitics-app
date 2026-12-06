@@ -497,4 +497,72 @@ describe("useDraftAutosave()", () => {
       ]);
     });
   });
+
+  describe("when the API does not take a send or a withdrawal", () => {
+    const refuseWith = (
+      store: ReturnType<typeof createMemoryDraftStore>,
+      action: "requestReview" | "withdraw",
+      error: "remote" | "unsupported-language",
+    ) => ({
+      ...store,
+      [action]: () => Promise.resolve({ ok: false as const, error }),
+    });
+
+    it.each([
+      "remote",
+      "unsupported-language",
+    ] as const)("keeps the draft saved and gives %s as the reason for a send", async (error) => {
+      const store = createMemoryDraftStore();
+
+      await store.create(createTestDraft());
+      const hook = renderHook(() =>
+        useDraftAutosave(
+          refuseWith(store, "requestReview", error),
+          createTestDraft(),
+        ),
+      );
+
+      let sent = true;
+      await act(async () => {
+        sent = await hook.result.current.requestReview();
+      });
+
+      expect(sent).toBe(false);
+      expect([
+        hook.result.current.status,
+        hook.result.current.error,
+        hook.result.current.draft.status,
+      ]).toEqual(["saved", error, "draft"]);
+    });
+
+    it("keeps the draft saved and waiting when a withdrawal is not taken", async () => {
+      const store = createMemoryDraftStore();
+
+      await store.create(createTestDraft());
+      const hook = renderHook(() =>
+        useDraftAutosave(
+          {
+            ...store,
+            withdraw: refuseWith(store, "withdraw", "remote").withdraw,
+          },
+          createTestDraft(),
+        ),
+      );
+
+      await act(async () => {
+        await hook.result.current.requestReview();
+      });
+      let withdrawn = true;
+      await act(async () => {
+        withdrawn = await hook.result.current.withdraw();
+      });
+
+      expect(withdrawn).toBe(false);
+      expect([
+        hook.result.current.status,
+        hook.result.current.error,
+        hook.result.current.draft.status,
+      ]).toEqual(["saved", "remote", "in_review"]);
+    });
+  });
 });
