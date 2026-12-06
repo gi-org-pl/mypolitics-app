@@ -44,7 +44,7 @@ export const ResultsComparison = ({
   survey,
   result,
   resolved,
-  linkIds,
+  linkPeople,
   onLinkUsed,
   request,
 }: ResultsComparisonProps) => {
@@ -72,7 +72,13 @@ export const ResultsComparison = ({
     chooseQuestionFilter,
     openPair,
     closePair,
-  } = useResultsComparison({ survey, result, resolved, linkIds, onLinkUsed });
+  } = useResultsComparison({
+    survey,
+    result,
+    resolved,
+    linkPeople,
+    onLinkUsed,
+  });
   const { outcome, save } = useComparisonLink(link);
 
   useComparisonRequest(request, compareWithOrientation);

@@ -49,9 +49,9 @@ describe("getComparisonSetup()", () => {
 
   describe("given a link of the result alone", () => {
     it("starts as without a link", () => {
-      expect(getComparisonSetup(createStorage(), TAKER_ID, [TAKER_ID])).toEqual(
-        { key: TAKER_ID, stored: undefined, isLinkMerged: false },
-      );
+      expect(
+        getComparisonSetup(createStorage(), TAKER_ID, [{ resultId: TAKER_ID }]),
+      ).toEqual({ key: TAKER_ID, stored: undefined, isLinkMerged: false });
     });
   });
 
@@ -62,9 +62,9 @@ describe("getComparisonSetup()", () => {
       writeStoredComparison(storage, TAKER_ID, kept);
 
       const setup = getComparisonSetup(storage, TAKER_ID, [
-        TAKER_ID,
-        FRIEND_ID,
-        SECOND_FRIEND_ID,
+        { resultId: TAKER_ID },
+        { resultId: FRIEND_ID },
+        { resultId: SECOND_FRIEND_ID },
       ]);
 
       expect(setup.key).toBe(TAKER_ID);
@@ -75,10 +75,27 @@ describe("getComparisonSetup()", () => {
       ]);
     });
 
+    it("gives the people it adds the names of the link, and keeps the names given here", () => {
+      const storage = ownStorage();
+
+      writeStoredComparison(storage, TAKER_ID, kept);
+
+      expect(
+        getComparisonSetup(storage, TAKER_ID, [
+          { resultId: TAKER_ID, name: "Adam" },
+          { resultId: SECOND_FRIEND_ID, name: "Aleksandra" },
+          { resultId: FRIEND_ID, name: "Kasia" },
+        ]).stored?.people,
+      ).toEqual([
+        { resultId: SECOND_FRIEND_ID, slot: 0, name: "Ola" },
+        { resultId: FRIEND_ID, slot: 1, name: "Kasia" },
+      ]);
+    });
+
     it("starts a comparison with friends when none is kept", () => {
       const setup = getComparisonSetup(ownStorage(), TAKER_ID, [
-        FRIEND_ID,
-        TAKER_ID,
+        { resultId: FRIEND_ID },
+        { resultId: TAKER_ID },
       ]);
 
       expect(setup.stored).toEqual({
@@ -93,13 +110,17 @@ describe("getComparisonSetup()", () => {
     it("keeps everyone of it under the link, the result of the page first", () => {
       expect(
         getComparisonSetup(createStorage(), TAKER_ID, [
-          FRIEND_ID,
-          TAKER_ID,
-          SECOND_FRIEND_ID,
+          { resultId: FRIEND_ID },
+          { resultId: TAKER_ID },
+          { resultId: SECOND_FRIEND_ID },
         ]),
       ).toEqual({
         key: LINK_KEY,
-        stored: createLinkedComparison([TAKER_ID, FRIEND_ID, SECOND_FRIEND_ID]),
+        stored: createLinkedComparison([
+          { resultId: TAKER_ID },
+          { resultId: FRIEND_ID },
+          { resultId: SECOND_FRIEND_ID },
+        ]),
         isLinkMerged: false,
       });
     });
@@ -107,7 +128,11 @@ describe("getComparisonSetup()", () => {
     it("starts from the copy kept for the link, with the names given here", () => {
       const storage = createStorage();
       const renamed = renameComparedPerson(
-        createLinkedComparison([TAKER_ID, FRIEND_ID, SECOND_FRIEND_ID]),
+        createLinkedComparison([
+          { resultId: TAKER_ID },
+          { resultId: FRIEND_ID },
+          { resultId: SECOND_FRIEND_ID },
+        ]),
         FRIEND_ID,
         "Ola",
       );
@@ -116,11 +141,23 @@ describe("getComparisonSetup()", () => {
 
       expect(
         getComparisonSetup(storage, TAKER_ID, [
-          TAKER_ID,
-          FRIEND_ID,
-          SECOND_FRIEND_ID,
+          { resultId: TAKER_ID },
+          { resultId: FRIEND_ID },
+          { resultId: SECOND_FRIEND_ID },
         ]).stored,
       ).toEqual(renamed);
+    });
+
+    it("gives its people the names of the link", () => {
+      expect(
+        getComparisonSetup(createStorage(), TAKER_ID, [
+          { resultId: TAKER_ID, name: "Adam" },
+          { resultId: FRIEND_ID, name: "Ola" },
+        ]).stored?.people,
+      ).toEqual([
+        { resultId: TAKER_ID, slot: 0, name: "Adam" },
+        { resultId: FRIEND_ID, slot: 1, name: "Ola" },
+      ]);
     });
 
     it("leaves the comparison kept for the result alone", () => {
@@ -129,7 +166,10 @@ describe("getComparisonSetup()", () => {
       writeStoredComparison(storage, TAKER_ID, kept);
 
       expect(
-        getComparisonSetup(storage, TAKER_ID, [TAKER_ID, FRIEND_ID]).key,
+        getComparisonSetup(storage, TAKER_ID, [
+          { resultId: TAKER_ID },
+          { resultId: FRIEND_ID },
+        ]).key,
       ).toBe(`link:${TAKER_ID}.${FRIEND_ID}`);
     });
   });

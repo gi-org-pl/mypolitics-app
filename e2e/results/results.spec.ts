@@ -848,7 +848,7 @@ test.describe("Feature: Results", () => {
 
     let link = "";
 
-    await test.step("Given a user compares their result with a friend and copies the link", async () => {
+    await test.step("Given a user compares their result with a friend they named and copies the link", async () => {
       await openPage(page, RESULT_PATH);
       await expectResult(page);
       await page
@@ -861,6 +861,12 @@ test.describe("Feature: Results", () => {
         })
         .fill(FRIEND_RESULT_ID);
       await expect(getAgreementBar(page)).toContainText("Ty i Znajomy");
+      await getButton(page, "Zmień nazwę: Znajomy").click();
+      await page
+        .getByRole("textbox", { name: "Nazwa: Znajomy", exact: true })
+        .fill("Ola");
+      await page.keyboard.press("Enter");
+      await expect(getAgreementBar(page)).toContainText("Ty i Ola");
       await getButton(page, "Zapisz jako link").click();
       await expect(getButton(page, "Link skopiowany")).toBeVisible();
 
@@ -870,10 +876,15 @@ test.describe("Feature: Results", () => {
       const address = new URL(copied ?? "");
 
       expect(address.pathname).toBe(RESULT_PATH);
-      expect(address.searchParams.get("porownaj")).toBe(
+      expect(address.searchParams.get("compare")).toBe(
         `${RESULT_ID}.${FRIEND_RESULT_ID}`,
       );
+      expect(address.searchParams.getAll("name")).toEqual(["", "Ola"]);
       link = `${address.pathname}${address.search}`;
+    });
+
+    await test.step("And after a moment the control offers the link again", async () => {
+      await expect(getButton(page, "Zapisz jako link")).toBeVisible();
     });
 
     // A fresh context: nothing of the first person's browser.
@@ -900,11 +911,11 @@ test.describe("Feature: Results", () => {
       await openPage(guest, link);
     });
 
-    await test.step("Then they see the two by neutral names, nobody being Ty, and an offer to join", async () => {
+    await test.step("Then they see the two by the names of the link, nobody being Ty, and an offer to join", async () => {
       const bar = getAgreementBar(guest);
 
       await expect(bar.getByTestId("summary-names")).toHaveText(
-        "Znajomy A i Znajomy B",
+        "Znajomy A i Ola",
       );
       await expect(
         bar.getByText("Zgadzają się w 50%", { exact: true }),
@@ -946,7 +957,7 @@ test.describe("Feature: Results", () => {
         bar
           .getByRole("list", { name: "Znajomi w porównaniu", exact: true })
           .getByRole("listitem"),
-      ).toHaveText(["Znajomy A", "Znajomy B"]);
+      ).toHaveText(["Znajomy A", "Ola"]);
       await expect(guest).toHaveURL(`/results/${LOW_MATCH_RESULT_ID}`);
     });
 
