@@ -1,8 +1,10 @@
 import { useLingui } from "@lingui/react/macro";
 
+import { EditorOrientationForm } from "@/components/editor/EditorOrientationForm/EditorOrientationForm";
 import { OrientationPool } from "@/components/editor/OrientationPool/OrientationPool";
 import { GlossaryTerm } from "@/components/shared/GlossaryTerm/GlossaryTerm";
 import { EDITOR_ENTITY_ATTRIBUTE } from "@/constants/editor";
+import { useOrientationFormState } from "@/utils/editor/useOrientationFormState";
 
 import type { BasicsPoolProps } from "./BasicsPool.types";
 
@@ -11,10 +13,11 @@ import type { BasicsPoolProps } from "./BasicsPool.types";
 // a phone a section of the tab with only its first kind open, where an axis
 // end is tapped instead. "Do
 // uzupełnienia" points here when the quiz has no orientation, or too many.
-// "+ Nowa" opens the orientation form, which comes with the form itself
-// (#356); until then it adds nothing.
+// "+ Nowa" opens the orientation form for a new orientation, a pill for its
+// orientation.
 export const BasicsPool = ({ groups, isPhone }: BasicsPoolProps) => {
   const { t } = useLingui();
+  const form = useOrientationFormState();
 
   return (
     <div
@@ -32,9 +35,18 @@ export const BasicsPool = ({ groups, isPhone }: BasicsPoolProps) => {
             <GlossaryTerm entryId="orientation">{t`Orientacje`}</GlossaryTerm>
           }
           isDraggable={!isPhone}
-          onCreate={() => undefined}
+          onCreate={form.openNew}
+          onOpen={form.open}
         />
       </div>
+      {form.opened && (
+        <EditorOrientationForm
+          key={form.opened.key}
+          orientationId={form.opened.orientationId}
+          isPhone={isPhone}
+          onClose={form.close}
+        />
+      )}
     </div>
   );
 };

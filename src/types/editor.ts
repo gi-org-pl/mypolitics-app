@@ -39,3 +39,25 @@ export interface CategoryOption {
   id: string;
   name: string; // in the language the editor edits
 }
+
+// What the orientation form edits, in the language the editor edits. The
+// colour is a palette id, or the colour an imported orientation came with;
+// the website is empty when there is none.
+export interface OrientationFormValues {
+  name: string;
+  kind: string;
+  color: string | number;
+  description: string; // "Krótki opis"
+  fullDescription: string; // "Długi opis"
+  website: string;
+}
+
+// Where an orientation is used, as deleting it says: the questions and the
+// answers it is an effect of, and the names of the axes and the result
+// modules that hold it.
+export interface OrientationUses {
+  questions: number;
+  answers: number;
+  axes: readonly string[];
+  modules: readonly string[];
+}
