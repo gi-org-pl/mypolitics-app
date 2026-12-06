@@ -1096,6 +1096,9 @@ msgstr "Version"
 msgid "W tym teście otrzymasz dostosowaną pod siebie kartę tożsamości"
 msgstr "In this test you will get an identity card tailored to you"
 
+msgid "Wszystkie quizy myPolitics w jednym miejscu: wyborcze i społecznościowe. Wyszukaj quiz, wybierz, czego chcesz się dowiedzieć i ile masz czasu."
+msgstr "Every myPolitics quiz in one place: electoral and social. Search for a quiz and choose what you want to find out and how much time you have."
+
 msgid "Brak porównania"
 msgstr "No comparison"
 
@@ -1273,6 +1276,9 @@ msgstr "Axes"
 
 msgid "<0>Poznaj najbliższych sobie warszawskich polityków!</0> Dowiesz się także, który z nich jest Tobie najbliższy w określonych tematach."
 msgstr "<0>Meet the Warsaw politicians closest to you!</0> You will also learn which of them is closest to you on particular topics."
+
+msgid "Wynik"
+msgstr "Result"
 
 msgctxt "checkpoint-new-trait"
 msgid "Proszę, proszę"
@@ -1557,6 +1563,9 @@ msgstr "Copy answers"
 msgid "automatycznie"
 msgstr "automatically"
 
+msgid "Czas"
+msgstr "Time"
+
 msgid "Miasto powyżej 500 tys. mieszkańców"
 msgstr "City of over 500,000 residents"
 
@@ -1690,6 +1699,9 @@ msgstr "Accept selected"
 
 msgid "główny"
 msgstr "main"
+
+msgid "Usuń filtr {label}"
+msgstr "Remove filter {label}"
 
 msgid "Wyślij ponownie"
 msgstr "Send again"
@@ -1859,6 +1871,9 @@ msgstr "Four quadrants of the compass done, and the quiz is still on."
 
 msgid "Inna zmiana"
 msgstr "Another change"
+
+msgid "Wybrane filtry"
+msgstr "Chosen filters"
 
 #~ msgid "Dbamy o Twoją prywatność. Dane z konta na Facebooku (w tym adres e-mail) nigdy nie będą powiązane z danymi o Twoich poglądach."
 #~ msgstr "We care about your privacy. The data of your Facebook account (including your e-mail address) will never be linked to data about your views."
@@ -3209,6 +3224,7 @@ msgid "Odpowiedzi przesuwają kropkę po mapie poglądów, aż stanie blisko śr
 msgstr "Answers move the dot across the map of views until it settles near the middle of the map."
 
 #. placeholder {0}: home.count
+#. placeholder {0}: list.shown.length
 msgid "{0, plural, one {Pasuje # quiz} few {Pasują # quizy} many {Pasuje # quizów} other {Pasuje # quizu}}"
 msgstr "{0, plural, one {# quiz matches} other {# quizzes match}}"
 
@@ -3662,6 +3678,9 @@ msgstr "Questions ({0})"
 msgid "Wysłaliśmy nowy link"
 msgstr "We sent a new link"
 
+msgid "Wyczyść filtry"
+msgstr "Clear filters"
+
 msgid "Wskaż orientacje w nagłówku"
 msgstr "Choose the orientations of the header"
 
@@ -4007,6 +4026,10 @@ msgstr "Progress"
 
 msgid "Zanim założymy konto, potwierdź dwie rzeczy."
 msgstr "Before we create your account, confirm two things."
+
+#. placeholder {0}: quizzes.length
+msgid "{0, plural, one {# quiz} few {# quizy} many {# quizów} other {# quizu}}"
+msgstr "{0, plural, one {# quiz} other {# quizzes}}"
 
 msgid "Wyczyść wyszukiwanie i filtry"
 msgstr "Clear the search and the filters"
