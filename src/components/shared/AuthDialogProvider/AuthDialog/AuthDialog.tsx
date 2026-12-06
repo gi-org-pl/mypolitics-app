@@ -1,11 +1,8 @@
 import { useLingui } from "@lingui/react/macro";
 import { createPortal } from "react-dom";
-import { useLocation } from "react-router";
 
 import { SignInFlow } from "@/components/account/SignInFlow/SignInFlow";
 import { AUTH_INTENTS } from "@/constants/auth";
-import { PATHS } from "@/constants/paths";
-import { doNothing } from "@/utils/function/doNothing";
 
 import type { AuthDialogProps } from "./AuthDialog.types";
 import { useAuthDialog } from "./utils/useAuthDialog";
@@ -19,11 +16,10 @@ import { useAuthDialog } from "./utils/useAuthDialog";
 // bottom sheet, collects its focusable controls once (the card turns into
 // the step while the dialog is open), and names its close button in English.
 //
-// Closing - the close button, Escape, a press on the dimmed page, or the
-// cancel button of the step - is refused while the account is being saved.
+// Closing - the close button, Escape, or a press on the dimmed page - is
+// refused once the page is leaving for the provider.
 export const AuthDialog = ({ intent, onClose }: AuthDialogProps) => {
   const { t, i18n } = useLingui();
-  const { pathname, search, hash } = useLocation();
   const dialog = useAuthDialog(onClose);
 
   // It only ever opens on a press in the browser, so the body is there.
@@ -47,14 +43,11 @@ export const AuthDialog = ({ intent, onClose }: AuthDialogProps) => {
         <SignInFlow
           heading={t`Najpierw zaloguj się`}
           description={i18n._(AUTH_INTENTS[intent].line)}
-          returnTo={PATHS.signIn(`${pathname}${search}${hash}`)}
           cardLayout="sheet-on-phone"
           headingId={dialog.headingId}
           descriptionId={dialog.descriptionId}
           onClose={dialog.close}
           onBusyChange={dialog.setIsBusy}
-          onSignedIn={doNothing}
-          onCancel={onClose}
         />
       </div>
     </div>,

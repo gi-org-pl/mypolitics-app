@@ -58,7 +58,7 @@ describe("<QuizExampleChips />", () => {
       ).toEqual(["false", "true", "false"]);
     });
 
-    it("shows the avatar at 40 px when it has one, and a 32 px disc otherwise", () => {
+    it("draws every symbol at one size, the avatar or the disc", () => {
       renderWithI18n(
         <QuizExampleChips
           examples={EXAMPLES}
@@ -70,8 +70,8 @@ describe("<QuizExampleChips />", () => {
       const [withImage, withoutImage] =
         screen.getAllByTestId("orientation-avatar");
 
-      expect(withImage).toHaveClass("size-10");
-      expect(withoutImage).toHaveClass("size-8");
+      expect(withImage).toHaveClass("size-14", "md:size-10");
+      expect(withoutImage).toHaveClass("size-14", "md:size-10");
     });
   });
 

@@ -123,7 +123,11 @@ describe("receiveStoredFriends()", () => {
   describe("given a link opened by someone who is not in it", () => {
     const linked: RestoringState = {
       ...restoring,
-      stored: createLinkedComparison([TAKER_ID, FRIEND_ID, SECOND_FRIEND_ID]),
+      stored: createLinkedComparison([
+        { resultId: TAKER_ID },
+        { resultId: FRIEND_ID },
+        { resultId: SECOND_FRIEND_ID },
+      ]),
     };
 
     it("keeps the result of the page as the first person of the link", () => {

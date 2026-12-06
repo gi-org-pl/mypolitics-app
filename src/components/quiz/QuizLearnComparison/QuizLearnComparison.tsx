@@ -3,6 +3,7 @@ import { useLingui } from "@lingui/react/macro";
 import { RankedRow } from "@/components/results/RankedRow/RankedRow";
 import {
   QUIZ_LEARN_COMPARISON_STEP_MS,
+  QUIZ_LEARN_LOOP_REST_MS,
   QUIZ_LEARN_MOVE_CLASS_NAME,
 } from "@/constants/quiz-landing";
 import { useInViewOnce } from "@/utils/dom/useInViewOnce";
@@ -21,9 +22,10 @@ import { QuizLearnComparisonTrack } from "./QuizLearnComparisonTrack/QuizLearnCo
 
 // The comparison with friends: three people's markers walk towards each
 // other along two axes, keeping their order and apart, and then the agreement
-// with a friend counts up on the real row of a ranking. Played once, when
-// half of it is on screen; under reduced motion the last frame is drawn at
-// once, with the agreement in full.
+// with a friend counts up on the real row of a ranking. Played in a loop once
+// half of it has been on screen, resting on the last frame between runs;
+// under reduced motion the last frame is drawn at once, with the agreement in
+// full.
 export const QuizLearnComparison = ({
   people,
   friend,
@@ -35,6 +37,7 @@ export const QuizLearnComparison = ({
     COMPARISON_STEP_COUNT,
     QUIZ_LEARN_COMPARISON_STEP_MS,
     !(isPlaying ?? isSeen),
+    QUIZ_LEARN_LOOP_REST_MS,
   );
   const isAgreementShown = step >= COMPARISON_STEP_COUNT - 1;
   const agreement = useCountUp(

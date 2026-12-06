@@ -1,0 +1,213 @@
+import { act, renderHook, waitFor } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+
+import type { AuthSession } from "@/types/auth";
+import type { DraftChangeListener, DraftSummary } from "@/types/draft-store";
+import type { OwnedQuiz } from "@/types/my-quizzes";
+
+import { DRAFT_SUMMARY, OWNED_QUIZ } from "./myQuizzes.fixtures";
+import { useMyQuizzes } from "./useMyQuizzes";
+
+const SIGNED_IN: AuthSession = {
+  status: "signed-in",
+  account: { id: "u1", name: "Ala" } as never,
+};
+const SIGNED_OUT: AuthSession = { status: "signed-out" };
+
+const createStore = (summaries: DraftSummary[] = [DRAFT_SUMMARY]) => {
+  const listeners = new Set<DraftChangeListener>();
+  let current = summaries;
+
+  return {
+    list: vi.fn(async () => current),
+    subscribe: vi.fn((listener: DraftChangeListener) => {
+      listeners.add(listener);
+      return () => listeners.delete(listener);
+    }),
+    // Another tab saved a draft.
+    change: (next: DraftSummary[]) => {
+      current = next;
+      for (const listener of listeners) listener({ id: "x", revision: 1 });
+    },
+    listeners,
+  };
+};
+
+const render = (
+  store: ReturnType<typeof createStore>,
+  session: AuthSession,
+  loadOwned: () => Promise<OwnedQuiz[] | null> = async () => [OWNED_QUIZ],
+) =>
+  renderHook(({ current }) => useMyQuizzes(store, current, loadOwned), {
+    initialProps: { current: session },
+  });
+
+describe("useMyQuizzes()", () => {
+  describe("while the drafts are being read", () => {
+    it("is loading", () => {
+      const { result } = render(createStore(), { status: "unknown" });
+
+      expect(result.current.isLoading).toBe(true);
+      expect(result.current.account).toBe("loading");
+    });
+  });
+
+  describe("given a signed-out person", () => {
+    it("shows the drafts of this browser and asks the account nothing", async () => {
+      const loadOwned = vi.fn(async () => [OWNED_QUIZ]);
+      const { result } = render(createStore(), SIGNED_OUT, loadOwned);
+
+      await waitFor(() => expect(result.current.isLoading).toBe(false));
+
+      expect(result.current.quizzes.map(({ id }) => id)).toEqual(["d1"]);
+      expect(result.current.account).toBe("signed-out");
+      expect(loadOwned).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("given a signed-in person", () => {
+    it("shows the drafts and the account's quizzes together", async () => {
+      const { result } = render(createStore(), SIGNED_IN);
+
+      await waitFor(() => expect(result.current.account).toBe("ready"));
+
+      expect(
+        result.current.quizzes.map(({ id, source }) => [id, source]),
+      ).toEqual([
+        ["d1", "device"],
+        ["a1", "account"],
+      ]);
+    });
+
+    it("asks the account once when the page passes a new loader on every render", async () => {
+      const loadOwned = vi.fn(async () => [OWNED_QUIZ]);
+      const store = createStore();
+      const { result, rerender } = renderHook(() =>
+        useMyQuizzes(store, SIGNED_IN, () => loadOwned()),
+      );
+
+      await waitFor(() => expect(result.current.account).toBe("ready"));
+      rerender();
+      rerender();
+
+      expect(loadOwned).toHaveBeenCalledTimes(1);
+    });
+
+    it("treats a session the API does not know as signed out", async () => {
+      const { result } = render(createStore(), SIGNED_IN, async () => null);
+
+      await waitFor(() => expect(result.current.account).toBe("signed-out"));
+    });
+
+    it("keeps the drafts when the account fails, and asks again on retry", async () => {
+      const loadOwned = vi
+        .fn<() => Promise<OwnedQuiz[] | null>>()
+        .mockRejectedValueOnce(new Error("down"))
+        .mockResolvedValueOnce([OWNED_QUIZ]);
+      const { result } = render(createStore(), SIGNED_IN, loadOwned);
+
+      await waitFor(() => expect(result.current.account).toBe("failed"));
+      expect(result.current.quizzes.map(({ id }) => id)).toEqual(["d1"]);
+
+      act(() => result.current.retry());
+
+      await waitFor(() => expect(result.current.account).toBe("ready"));
+      expect(loadOwned).toHaveBeenCalledTimes(2);
+    });
+
+    it("forgets the account's quizzes after signing out", async () => {
+      const store = createStore();
+      const { result, rerender } = render(store, SIGNED_IN);
+
+      await waitFor(() => expect(result.current.account).toBe("ready"));
+      rerender({ current: SIGNED_OUT });
+
+      await waitFor(() => expect(result.current.account).toBe("signed-out"));
+      expect(result.current.quizzes.map(({ id }) => id)).toEqual(["d1"]);
+    });
+
+    it("drops an answer that arrives after the session changed", async () => {
+      let answer: (owned: OwnedQuiz[]) => void = () => undefined;
+      const loadOwned = () =>
+        new Promise<OwnedQuiz[]>((resolve) => {
+          answer = resolve;
+        });
+      const { result, rerender } = render(createStore(), SIGNED_IN, loadOwned);
+
+      rerender({ current: SIGNED_OUT });
+      await act(async () => answer([OWNED_QUIZ]));
+
+      expect(result.current.account).toBe("signed-out");
+    });
+
+    it("drops a failure that arrives after the session changed", async () => {
+      let fail: (error: Error) => void = () => undefined;
+      const loadOwned = () =>
+        new Promise<OwnedQuiz[]>((_, reject) => {
+          fail = reject;
+        });
+      const { result, rerender } = render(createStore(), SIGNED_IN, loadOwned);
+
+      rerender({ current: SIGNED_OUT });
+      await act(async () => fail(new Error("late")));
+
+      expect(result.current.account).toBe("signed-out");
+    });
+  });
+
+  describe("given a draft saved in another tab", () => {
+    it("reads the drafts again", async () => {
+      const store = createStore();
+      const { result } = render(store, SIGNED_OUT);
+
+      await waitFor(() => expect(result.current.isLoading).toBe(false));
+      await act(async () =>
+        store.change([DRAFT_SUMMARY, { ...DRAFT_SUMMARY, id: "d2" }]),
+      );
+
+      expect(result.current.quizzes.map(({ id }) => id)).toEqual(["d1", "d2"]);
+    });
+  });
+
+  describe("given a store the browser refuses", () => {
+    it("shows no drafts instead of loading for ever", async () => {
+      const store = createStore();
+      store.list.mockRejectedValueOnce(new Error("blocked"));
+      const { result } = render(store, SIGNED_OUT);
+
+      await waitFor(() => expect(result.current.isLoading).toBe(false));
+      expect(result.current.quizzes).toEqual([]);
+    });
+  });
+
+  describe("when the page closes", () => {
+    it("stops listening to the store and drops late answers", async () => {
+      let answer: (summaries: DraftSummary[]) => void = () => undefined;
+      let fail: (error: Error) => void = () => undefined;
+      const store = createStore();
+      store.list
+        .mockImplementationOnce(
+          () =>
+            new Promise((resolve) => {
+              answer = resolve;
+            }),
+        )
+        .mockImplementationOnce(
+          () =>
+            new Promise((_, reject) => {
+              fail = reject;
+            }),
+        );
+      const { unmount } = render(store, SIGNED_OUT);
+
+      await act(async () => store.change([]));
+      unmount();
+      await act(async () => {
+        answer([DRAFT_SUMMARY]);
+        fail(new Error("late"));
+      });
+
+      expect(store.listeners.size).toBe(0);
+    });
+  });
+});

@@ -11,13 +11,15 @@ import { beforeAll, describe, expect, it, vi } from "vitest";
 
 import { AuthSessionProvider } from "@/components/shared/AuthSessionProvider/AuthSessionProvider";
 import { RequireAuth } from "@/components/shared/RequireAuth/RequireAuth";
-import type { AuthClient } from "@/types/auth";
+import type { AccountClient } from "@/types/auth";
 import { useRequireAuth } from "@/utils/auth/useRequireAuth";
-import { createAuthAccount } from "@/utils/vitest/auth/createAuthAccount";
+import { goToUrl } from "@/utils/url/goToUrl";
 import { createFakeAuthClient } from "@/utils/vitest/auth/createFakeAuthClient";
 
 import { AuthDialogProvider } from "./AuthDialogProvider";
 import { loadAuthDialog } from "./utils/loadAuthDialog";
+
+vi.mock("@/utils/url/goToUrl", () => ({ goToUrl: vi.fn() }));
 
 // The dialog is downloaded on demand; in a busy test run its first import
 // can take longer than a query waits, so it is imported once up front, as a
@@ -38,7 +40,7 @@ const CreateButton = ({ onCreate }: { onCreate: () => void }) => {
   );
 };
 
-const renderProvider = (client: AuthClient) => {
+const renderProvider = (client: AccountClient) => {
   const onCreate = vi.fn();
 
   render(
@@ -71,15 +73,8 @@ describe("AuthDialogProvider", () => {
       expect(opener).toHaveFocus();
     });
 
-    it("runs the action once the person signs in through the dialog", async () => {
-      const { onCreate } = renderProvider(
-        createFakeAuthClient({
-          signIn: vi.fn().mockResolvedValue({
-            kind: "signed-in",
-            account: createAuthAccount(),
-          }),
-        }),
-      );
+    it("leaves for Google from the dialog without running the action", async () => {
+      const { onCreate } = renderProvider(createFakeAuthClient());
 
       fireEvent.click(screen.getByRole("button", { name: "Utwórz quiz" }));
       const dialog = await screen.findByRole("dialog");
@@ -87,8 +82,8 @@ describe("AuthDialogProvider", () => {
         within(dialog).getByRole("button", { name: "Kontynuuj z Google" }),
       );
 
-      await vi.waitFor(() => expect(onCreate).toHaveBeenCalledOnce());
-      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+      expect(goToUrl).toHaveBeenCalledOnce();
+      expect(onCreate).not.toHaveBeenCalled();
     });
   });
 

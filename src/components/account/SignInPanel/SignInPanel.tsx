@@ -1,8 +1,6 @@
-import { Button } from "@gi-org-pl/athena";
 import { useLingui } from "@lingui/react/macro";
 
-import { AUTH_PROVIDERS, getAuthProvider } from "@/constants/auth";
-import { QUIET_BUTTON_CLASS_NAME } from "@/constants/button";
+import { AUTH_PROVIDERS } from "@/constants/auth";
 import { TEXT_LINK_CLASS_NAME } from "@/constants/link";
 
 import { AuthCard } from "../AuthCard/AuthCard";
@@ -11,10 +9,9 @@ import { SignInPanelError } from "./SignInPanelError/SignInPanelError";
 import { SignInProviderButton } from "./SignInProviderButton/SignInProviderButton";
 
 // The sign-in card: one button per provider, the terms and the privacy
-// policy, and every state the sign-in can be in - waiting for a provider, an
-// error, or an address that already belongs to an account made with another
-// provider. It only draws: what it shows comes in through `view`, and a press
-// goes out through a callback.
+// policy, and the states of a sign-in - waiting for a provider, or an error.
+// It only draws: what it shows comes in through `view`, and a press goes out
+// through a callback.
 export const SignInPanel = ({
   heading,
   description,
@@ -27,7 +24,6 @@ export const SignInPanel = ({
   descriptionId,
   onClose,
   onProviderSelect,
-  onChooseAnother,
 }: SignInPanelProps) => {
   const { t, i18n } = useLingui();
   const cardProps = {
@@ -37,41 +33,6 @@ export const SignInPanel = ({
     onClose,
     layout: cardLayout,
   };
-
-  if (view.kind === "account-exists") {
-    const owner = getAuthProvider(view.ownerProvider);
-    const ownerName = i18n._(owner.inflectedName);
-    const addedName = i18n._(getAuthProvider(view.provider).inflectedName);
-    const { email } = view;
-
-    return (
-      <AuthCard
-        {...cardProps}
-        heading={t`To konto już istnieje`}
-        description={t`Adres ${email} należy do konta założonego przez ${ownerName}. Zaloguj się przez ${ownerName}, a ${addedName} dodamy jako drugi sposób logowania.`}
-      >
-        <SignInProviderButton
-          mark={owner.mark}
-          label={
-            view.isWaiting
-              ? t`Czekamy na ${ownerName}…`
-              : t`Zaloguj się przez ${ownerName}`
-          }
-          isWaiting={view.isWaiting}
-          onSelect={() => onProviderSelect(owner.id)}
-        />
-        <Button
-          type="ghost"
-          variant="primary"
-          className={`${QUIET_BUTTON_CLASS_NAME} self-center`}
-          disabled={view.isWaiting}
-          onClick={onChooseAnother}
-        >
-          {t`Wybierz inny sposób`}
-        </Button>
-      </AuthCard>
-    );
-  }
 
   const { waitingFor, error } = view;
 

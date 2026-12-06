@@ -270,8 +270,6 @@ describe("AccountSetupForm", () => {
 
   describe.each([
     ["google", "Dane z konta Google"],
-    ["facebook", "Dane z konta na Facebooku"],
-    ["x", "Dane z konta X"],
   ] as const)("given a sign-in with %s", (provider, words) => {
     it("names the provider in the promise", () => {
       renderForm({ provider });

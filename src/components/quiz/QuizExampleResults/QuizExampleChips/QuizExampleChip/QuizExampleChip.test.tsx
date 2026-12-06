@@ -8,7 +8,7 @@ import { QuizExampleChip } from "./QuizExampleChip";
 
 describe("<QuizExampleChip />", () => {
   describe("given an example led by an orientation with an avatar", () => {
-    it("names it, with the avatar at 40 px", () => {
+    it("names it, with its symbol alone on a phone and beside the name from the tablet up", () => {
       renderWithI18n(
         <QuizExampleChip
           leader={createOrientation("cd", "Centrowy demokrata", {
@@ -23,12 +23,19 @@ describe("<QuizExampleChip />", () => {
       expect(
         screen.getByRole("button", { name: "Centrowy demokrata" }),
       ).toHaveAttribute("aria-pressed", "true");
-      expect(screen.getByTestId("orientation-avatar")).toHaveClass("size-10");
+      expect(screen.getByTestId("orientation-avatar")).toHaveClass(
+        "size-14",
+        "md:size-10",
+      );
+      expect(screen.getByText("Centrowy demokrata")).toHaveClass(
+        "max-md:sr-only",
+      );
+      expect(screen.getByRole("button")).toHaveClass("cursor-pointer");
     });
   });
 
   describe("given an example led by an orientation without an avatar", () => {
-    it("shows a 32 px disc in its colour", () => {
+    it("shows a disc in its colour, as big as an avatar", () => {
       renderWithI18n(
         <QuizExampleChip
           leader={createOrientation("p", "Pragmatyzm", { color: "#4EB96F" })}
@@ -38,7 +45,10 @@ describe("<QuizExampleChip />", () => {
         />,
       );
 
-      expect(screen.getByTestId("orientation-avatar")).toHaveClass("size-8");
+      expect(screen.getByTestId("orientation-avatar")).toHaveClass(
+        "size-14",
+        "md:size-10",
+      );
       expect(screen.getByRole("button")).toHaveAttribute(
         "aria-pressed",
         "false",

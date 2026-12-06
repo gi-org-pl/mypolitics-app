@@ -3,7 +3,12 @@ import { type MetaArgs, useParams, useSearchParams } from "react-router";
 
 import { ResultsScreen } from "@/components/results/ResultsScreen/ResultsScreen";
 import { RESULT_HEAD } from "@/constants/page-heads";
-import { COMPARISON_LINK_PARAM, PATHS } from "@/constants/paths";
+import {
+  COMPARISON_LINK_PARAM,
+  COMPARISON_NAME_PARAM,
+  LEGACY_COMPARISON_LINK_PARAM,
+  PATHS,
+} from "@/constants/paths";
 import { useTrackEvent } from "@/utils/analytics/useTrackEvent";
 import { decodeComparisonLink } from "@/utils/comparison/link/decodeComparisonLink";
 import { getPageMeta } from "@/utils/document/getPageMeta";
@@ -24,8 +29,10 @@ export const meta = ({ params, matches }: MetaArgs) =>
 
 // The address a result is read at: /results/:resultId. The identifier says
 // which result, and it goes nowhere but to the API. A comparison link may
-// follow, in the parameter COMPARISON_LINK_PARAM: the result identifiers of
-// the people compared with it, which open the comparison tab. Once the link
+// follow, in the parameters COMPARISON_LINK_PARAM and COMPARISON_NAME_PARAM
+// (or the legacy LEGACY_COMPARISON_LINK_PARAM): the result identifiers of
+// the people compared with it and their names, which open the comparison
+// tab. Once the link
 // was added to a comparison this browser keeps, it leaves the address, so
 // the comparison changed after that is the one a reload shows.
 //
@@ -37,13 +44,18 @@ export const meta = ({ params, matches }: MetaArgs) =>
 export default function ResultsPage() {
   const { resultId = "" } = useParams();
   const [searchParams, setSearchParams] = useSearchParams();
-  const link = searchParams.get(COMPARISON_LINK_PARAM);
-  const linkIds = useMemo(() => decodeComparisonLink(link), [link]);
+  const query = searchParams.toString();
+  const linkPeople = useMemo(
+    () => decodeComparisonLink(new URLSearchParams(query)),
+    [query],
+  );
   const dropLink = useCallback(
     () =>
       setSearchParams(
         (params) => {
           params.delete(COMPARISON_LINK_PARAM);
+          params.delete(COMPARISON_NAME_PARAM);
+          params.delete(LEGACY_COMPARISON_LINK_PARAM);
 
           return params;
         },
@@ -63,7 +75,7 @@ export default function ResultsPage() {
     <div className="mx-auto box-content max-w-178 px-4 pt-4 pb-8 md:pt-8 md:pb-24">
       <ResultsScreen
         resultId={resultId}
-        linkIds={linkIds}
+        linkPeople={linkPeople}
         onLinkUsed={dropLink}
       />
     </div>
