@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react";
 
-import { QuizCard } from "@/components/quiz/QuizCard/QuizCard";
+import { QuizCard } from "@/components/shared/QuizCard/QuizCard";
 import { PATHS } from "@/constants/paths";
 
 import type { HomeQuizCardProps } from "./HomeQuizCard.types";

@@ -2,7 +2,7 @@ import { fireEvent, screen, within } from "@testing-library/react";
 import { createRoutesStub } from "react-router";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { QuizCard } from "@/components/quiz/QuizCard/QuizCard";
+import { QuizCard } from "@/components/shared/QuizCard/QuizCard";
 import type { HomeQuiz } from "@/types/home";
 import { createMessage } from "@/utils/vitest/createMessage";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
@@ -12,10 +12,10 @@ import type { HomeQuizCardProps } from "./HomeQuizCard.types";
 
 // The card renders as it is; the spy shows what it receives where the result
 // is a look that only CSS draws (the image, the highlighted card).
-vi.mock("@/components/quiz/QuizCard/QuizCard", async (importOriginal) => {
+vi.mock("@/components/shared/QuizCard/QuizCard", async (importOriginal) => {
   const original =
     await importOriginal<
-      typeof import("@/components/quiz/QuizCard/QuizCard")
+      typeof import("@/components/shared/QuizCard/QuizCard")
     >();
 
   return { QuizCard: vi.fn(original.QuizCard) };

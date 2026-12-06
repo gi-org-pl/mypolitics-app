@@ -8,7 +8,7 @@ import { HomeQuizCard } from "./HomeQuizCard";
 const [logoQuiz, , , imageQuiz] = HOME_QUIZZES;
 
 const meta = {
-  title: "Home/HomeQuizCard",
+  title: "Shared/HomeQuizCard",
   component: HomeQuizCard,
   parameters: {
     layout: "fullscreen",
