@@ -2,6 +2,7 @@ import { Trans, useLingui } from "@lingui/react/macro";
 
 import { EditorGrip } from "@/components/editor/EditorGrip/EditorGrip";
 import { WeightMenu } from "@/components/editor/WeightMenu/WeightMenu";
+import { EDITOR_ENTITY_ATTRIBUTE } from "@/constants/editor";
 import { TINT_CLASS_NAME } from "@/constants/motion";
 import { isBlank } from "@/utils/text/isBlank";
 import type { AnswerRowProps } from "./AnswerRow.types";
@@ -13,7 +14,8 @@ import { AnswerStepMenu } from "./AnswerStepMenu/AnswerStepMenu";
 // being edited. Enter ends the line: an answer is one paragraph that wraps.
 // Where the text has less than 128 px beside the pill, the pill moves under
 // it, to the right.
-// An answer whose step repeats one above it says so under the box.
+// An answer whose step repeats one above it says so under the box. "Do
+// uzupełnienia" points at the row of an answer without text.
 export const AnswerRow = ({
   answer,
   controls,
@@ -30,6 +32,7 @@ export const AnswerRow = ({
       ref={controls.setNodeRef}
       style={controls.style}
       data-answer-id={answer.id}
+      {...{ [EDITOR_ENTITY_ATTRIBUTE]: answer.id }}
       className={`flex flex-col gap-1 ${controls.isDragging ? "opacity-40" : ""}`}
     >
       <div className="flex items-start gap-1">
