@@ -79,6 +79,20 @@ describe("useMyQuizzes()", () => {
       ]);
     });
 
+    it("asks the account once when the page passes a new loader on every render", async () => {
+      const loadOwned = vi.fn(async () => [OWNED_QUIZ]);
+      const store = createStore();
+      const { result, rerender } = renderHook(() =>
+        useMyQuizzes(store, SIGNED_IN, () => loadOwned()),
+      );
+
+      await waitFor(() => expect(result.current.account).toBe("ready"));
+      rerender();
+      rerender();
+
+      expect(loadOwned).toHaveBeenCalledTimes(1);
+    });
+
     it("treats a session the API does not know as signed out", async () => {
       const { result } = render(createStore(), SIGNED_IN, async () => null);
 
