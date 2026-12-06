@@ -1,0 +1,70 @@
+import { Trans, useLingui } from "@lingui/react/macro";
+import { Link } from "react-router";
+
+import { NOTICE_CARD_CLASS_NAME } from "@/constants/notice";
+import { PATHS } from "@/constants/paths";
+
+import { AdminLoadError } from "../AdminLoadError/AdminLoadError";
+import { AdminQuizNotice } from "./AdminQuizNotice/AdminQuizNotice";
+import { AdminQuizOutline } from "./AdminQuizOutline/AdminQuizOutline";
+import type { AdminQuizReviewProps } from "./AdminQuizReview.types";
+import { AdminQuizReviewHeader } from "./AdminQuizReviewHeader/AdminQuizReviewHeader";
+
+// The review of one quiz (/admin/quizzes/:id): its header with the moves
+// its status allows, what the last step did, and the quiz as a taker would
+// meet it, read-only. Grey blocks while it is read, a retry when it could
+// not be, a way back when there is no such quiz.
+export const AdminQuizReview = ({
+  state,
+  notice,
+  onRetry,
+  onOpen,
+}: AdminQuizReviewProps) => {
+  const { t } = useLingui();
+
+  if (state.kind === "loading")
+    return (
+      <div
+        aria-busy
+        aria-label={t`Wczytujemy quiz`}
+        className="flex flex-col gap-4"
+      >
+        <div className="h-24 animate-pulse rounded-2xl bg-gi-ash" />
+        <div className="h-64 animate-pulse rounded-2xl bg-gi-ash" />
+      </div>
+    );
+
+  if (state.kind === "failed") return <AdminLoadError onRetry={onRetry} />;
+
+  if (state.kind === "not-found")
+    return (
+      <div className={NOTICE_CARD_CLASS_NAME}>
+        <h2 className="text-lg leading-[21px] font-bold">
+          <Trans>Nie ma takiego quizu</Trans>
+        </h2>
+        <Link
+          to={PATHS.adminQuizzes()}
+          className="font-bold underline underline-offset-2"
+        >
+          <Trans>Wróć do listy quizów</Trans>
+        </Link>
+      </div>
+    );
+
+  return (
+    <article className="flex w-full flex-col gap-6 text-gi-primary">
+      <AdminQuizReviewHeader
+        title={state.details.survey.name}
+        status={state.status}
+        hasNote={Boolean(state.reviewNote)}
+        isPublic={state.details.isPublic}
+        onOpen={onOpen}
+      />
+      {notice && <AdminQuizNotice notice={notice} />}
+      <AdminQuizOutline
+        survey={state.details.survey}
+        description={state.details.description}
+      />
+    </article>
+  );
+};

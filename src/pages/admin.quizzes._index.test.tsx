@@ -2,12 +2,12 @@ import { fireEvent, screen } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { useAdminSurveys } from "@/utils/admin/useAdminSurveys";
+import { useAdminSurveys } from "@/utils/admin/quizzes/useAdminSurveys";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import AdminQuizzesRoute, { meta } from "./admin.quizzes._index";
 
-vi.mock("@/utils/admin/useAdminSurveys");
+vi.mock("@/utils/admin/quizzes/useAdminSurveys");
 
 const renderAt = (address: string) => {
   const router = createMemoryRouter(

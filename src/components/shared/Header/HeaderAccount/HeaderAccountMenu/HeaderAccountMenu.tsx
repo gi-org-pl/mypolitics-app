@@ -1,20 +1,23 @@
 import { Button } from "@gi-org-pl/athena";
 import { useLingui } from "@lingui/react/macro";
+import { Link } from "react-router";
 import { AccountAvatar } from "@/components/account/AccountAvatar/AccountAvatar";
 import { getAuthProvider } from "@/constants/auth";
-import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import {
   HEADER_PILL_CLASS_NAME,
   HEADER_PILL_IDLE_CLASS_NAME,
 } from "@/constants/header";
+import { PATHS } from "@/constants/paths";
 import { useSignOutAction } from "@/utils/auth/useSignOutAction";
+import { MENU_ITEM_CLASS_NAME } from "./HeaderAccountMenu.constants";
 import type { HeaderAccountMenuProps } from "./HeaderAccountMenu.types";
 import { useAccountMenu } from "./utils/useAccountMenu";
 
 // The account in the wide header: a pill with the avatar and the name, which
 // opens the account menu under it - who is signed in, with which address
-// (and the Google mark for a Google session), and signing out. The pages of the person's quizzes and of
-// their account settings join the menu when they exist.
+// (and the Google mark for a Google session), the moderation panel for an
+// admin, and signing out. The pages of the person's quizzes and of their
+// account settings join the menu when they exist.
 //
 // The pill is a disclosure button: the menu holds the identity as well as
 // the action, so it is a group shown and hidden, not an ARIA menu. Escape
@@ -79,9 +82,14 @@ export const HeaderAccountMenu = ({ account }: HeaderAccountMenuProps) => {
             </div>
           </div>
           <hr className="border-gi-ash" />
+          {account.roles.includes("ADMIN") && (
+            <Link to={PATHS.admin} className={MENU_ITEM_CLASS_NAME}>
+              {t`Moderacja`}
+            </Link>
+          )}
           <button
             type="button"
-            className={`rounded-xl px-3 py-2.5 text-left text-base leading-[1.2] font-bold hover:bg-gi-ash ${FOCUS_CLASS_NAME}`}
+            className={MENU_ITEM_CLASS_NAME}
             onClick={() => void action.signOut()}
           >
             {t`Wyloguj się`}

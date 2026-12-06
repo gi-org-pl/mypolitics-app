@@ -30,6 +30,17 @@ describe("useMenuPopover()", () => {
     });
   });
 
+  describe("when opened from elsewhere", () => {
+    it("opens, and stays open when opened again", () => {
+      const { result } = renderHook(useMenuPopover);
+
+      act(() => result.current.open());
+      act(() => result.current.open());
+
+      expect(result.current.isOpen).toBe(true);
+    });
+  });
+
   describe("when Escape is pressed while closed", () => {
     it("stays closed", () => {
       const { result } = renderHook(useMenuPopover);

@@ -3,6 +3,7 @@ import { msg } from "@lingui/core/macro";
 
 import type {
   AdminQuizFilter,
+  AdminQuizMove,
   AdminTab,
   SurveyReviewStatus,
 } from "@/types/admin";
@@ -10,7 +11,22 @@ import type {
 // The admin endpoints of the API, relative to its base address.
 export const ADMIN_ENDPOINTS = {
   surveys: "/v1/survey/all",
+  survey: (surveyId: string) => `/v1/survey/${encodeURIComponent(surveyId)}`,
+  surveyStatus: (surveyId: string) =>
+    `/v1/survey/${encodeURIComponent(surveyId)}/status`,
+  surveyOwner: (surveyId: string) =>
+    `/v1/survey/${encodeURIComponent(surveyId)}/owner`,
+  accounts: "/v1/account",
 } as const;
+
+// The longest reason or note the API takes (PUT status, owner).
+export const ADMIN_REASON_MAX_LENGTH = 500;
+
+// The most accounts the owner search shows at once.
+export const OWNER_SEARCH_PAGE_SIZE = 8;
+
+// How long typing has to pause before the owner search asks, in ms.
+export const OWNER_SEARCH_DELAY_MS = 300;
 
 // The context.reason of the API's refusal of an admin role in a session that
 // did not start with Google.
@@ -41,14 +57,18 @@ export const ADMIN_QUIZ_FILTERS: AdminQuizFilterEntry[] = [
   },
 ];
 
-// The words of a review status, shared with the author's own list of
-// quizzes. The admin list knows neither the note nor the visibility of a
-// quiz, so an approved quiz reads as published there.
-export const SURVEY_STATUS_LABELS: Record<
-  SurveyReviewStatus,
-  MessageDescriptor
-> = {
-  DRAFT: msg`Szkic`,
-  IN_REVIEW: msg`Czeka na sprawdzenie`,
-  APPROVED: msg`Opublikowany`,
+// The status each move of the review leaves the quiz in.
+export const ADMIN_QUIZ_MOVE_STATUS: Record<AdminQuizMove, SurveyReviewStatus> =
+  {
+    approve: "APPROVED",
+    "send-back": "DRAFT",
+    unpublish: "DRAFT",
+  };
+
+// The moves the API allows an admin from each status, in the order of the
+// buttons: sending back before approving, so the primary action comes last.
+export const ADMIN_QUIZ_MOVES: Record<SurveyReviewStatus, AdminQuizMove[]> = {
+  IN_REVIEW: ["send-back", "approve"],
+  DRAFT: ["approve"],
+  APPROVED: ["unpublish"],
 };
