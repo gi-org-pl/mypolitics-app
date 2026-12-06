@@ -1,6 +1,7 @@
 import { APP_ORIENTATION_TYPES } from "@/constants/quiz-draft";
 import type { QuizOrientation } from "@/types/orientation";
 import type { OrientationDraft } from "@/types/quiz-draft";
+import { toOrientationColor } from "@/utils/orientation/toOrientationColor";
 
 import { readSetting } from "./readSetting";
 import { readText } from "./readText";
@@ -26,7 +27,10 @@ export const toAppOrientation = (
     nameForms: toForms(text("name.m"), text("name.f")),
     imageUrl: setting("image"),
     imageUrlForms: toForms(setting("image.m"), setting("image.f")),
-    color: setting("color"),
+    color: toOrientationColor(
+      setting("color") ??
+        readSetting<number>(orientation.config, "color", "number"),
+    ),
     description: text("description"),
     fullDescription: text("fullDescription"),
     slogan: text("slogan"),

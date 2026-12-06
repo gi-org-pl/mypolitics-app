@@ -56,6 +56,45 @@ describe("<PoolGroup />", () => {
     });
   });
 
+  describe("given a form to open", () => {
+    it("opens the orientation of a pressed pill on a computer", () => {
+      const onOpen = vi.fn();
+
+      render(
+        <PoolGroup
+          group={group}
+          isCollapsed={false}
+          onOpen={onOpen}
+          onToggle={vi.fn()}
+        />,
+      );
+      fireEvent.click(screen.getByLabelText("Przeciągnij: Wolny rynek"));
+
+      expect(onOpen).toHaveBeenCalledWith("a");
+    });
+
+    it("makes each pill a button that opens it on a phone", () => {
+      const onOpen = vi.fn();
+
+      render(
+        <PoolGroup
+          group={group}
+          isCollapsed={false}
+          isDraggable={false}
+          onOpen={onOpen}
+          onToggle={vi.fn()}
+        />,
+      );
+      fireEvent.click(
+        screen.getByRole("button", {
+          name: "Edytuj orientację: Zieleń w mieście",
+        }),
+      );
+
+      expect(onOpen).toHaveBeenCalledWith("b");
+    });
+  });
+
   describe("given a collapsed group", () => {
     it("hides its pills, and its head opens it", () => {
       const onToggle = vi.fn();

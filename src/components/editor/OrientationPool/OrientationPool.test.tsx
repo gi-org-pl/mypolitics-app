@@ -69,6 +69,19 @@ describe("<OrientationPool />", () => {
     });
   });
 
+  describe("when a pill is pressed", () => {
+    it("opens its orientation", () => {
+      const onOpen = vi.fn();
+
+      renderWithI18n(
+        <OrientationPool groups={GROUPS} onCreate={vi.fn()} onOpen={onOpen} />,
+      );
+      fireEvent.click(screen.getByLabelText("Przeciągnij: Wolny rynek"));
+
+      expect(onOpen).toHaveBeenCalledWith("e");
+    });
+  });
+
   describe("when a search is typed", () => {
     it("filters the pills by name in every group, and says so when nothing matches", () => {
       renderWithI18n(

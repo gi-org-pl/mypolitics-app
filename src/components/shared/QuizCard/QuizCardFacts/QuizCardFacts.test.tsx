@@ -1,10 +1,10 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
-import type { QuizCardFact } from "../QuizCard.types";
+import type { QuizCatalogueFact } from "@/types/quiz-catalogue";
 import { QuizCardFacts } from "./QuizCardFacts";
 
-const FACTS: QuizCardFact[] = [
+const FACTS: QuizCatalogueFact[] = [
   {
     key: "questions",
     icon: "/q.svg",

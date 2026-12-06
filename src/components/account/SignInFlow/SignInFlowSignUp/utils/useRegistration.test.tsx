@@ -81,6 +81,26 @@ describe("useRegistration", () => {
     });
   });
 
+  describe("given only fields the form does not have refused", () => {
+    it("says the registration failed and resets the captcha", async () => {
+      const { result } = renderRegistration({
+        register: vi
+          .fn()
+          .mockResolvedValue({ kind: "invalid", fields: ["captchaToken"] }),
+      });
+
+      await act(() => result.current.register(VALUES));
+
+      expect(result.current.state).toMatchObject({
+        step: "form",
+        isSubmitting: false,
+        captchaResetKey: 1,
+        error: { kind: "failed" },
+      });
+      expect(result.current.state).not.toHaveProperty("apiIssues");
+    });
+  });
+
   describe("given fields the API refused", () => {
     it("marks them and resets the captcha", async () => {
       const { result } = renderRegistration({

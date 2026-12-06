@@ -1,8 +1,7 @@
 import { QuizBackground } from "@/components/quiz/QuizBackground/QuizBackground";
 import { OrientationAvatar } from "@/components/shared/OrientationAvatar/OrientationAvatar";
-
+import { getOrientationWindow } from "@/utils/orientation-row/getOrientationWindow";
 import { QUIZ_CARD_THUMBNAIL_LENGTH } from "../QuizCard.constants";
-import { getOrientationWindow } from "../utils/getOrientationWindow";
 import { SLIDING_CLASS_NAME } from "./QuizCardThumbnail.constants";
 import type { QuizCardThumbnailProps } from "./QuizCardThumbnail.types";
 
