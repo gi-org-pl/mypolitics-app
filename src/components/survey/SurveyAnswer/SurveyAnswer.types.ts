@@ -14,4 +14,12 @@ export interface SurveyAnswerProps {
   isSelected?: boolean;
   shortcut?: number; // the digit that chooses it. Absent = none
   isShortcutShown?: boolean; // show the digit at its end (Ctrl or Meta held)
+  radio?: SurveyAnswerRadio; // given: the answer is a radio of a radio group, which moves the focus between its answers. Absent = a button
+}
+
+// An answer as a radio of a group: whether it is the chosen one, and whether
+// Tab reaches it - one answer of a group at a time.
+export interface SurveyAnswerRadio {
+  isChecked: boolean;
+  isFocusable: boolean;
 }

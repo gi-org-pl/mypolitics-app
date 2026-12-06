@@ -184,3 +184,9 @@ export const RESULT_WAIT_MS = 30_000;
 // The record of a quiz is kept under `${key}:${surveyId}`.
 export const SURVEY_SESSION_STORAGE_KEY = "mypolitics:survey-session";
 export const SURVEY_SESSION_VERSION = 1;
+
+// The answer to the first question of a quiz that another page took - the
+// home page asks the identity quiz's first question - is kept under
+// `${key}:${projectId}` until the quiz's session takes it.
+export const SURVEY_HANDED_OVER_ANSWER_STORAGE_KEY =
+  "mypolitics:survey-handed-over-answer";

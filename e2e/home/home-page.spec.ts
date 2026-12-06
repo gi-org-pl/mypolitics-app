@@ -12,13 +12,9 @@ const HERO_START = "Rozpocznij quiz";
 const HERO_START_ADDRESS = "/surveys/mypolitics";
 const HERO_FACTS = ["102 pytania", "ok. 15 min"];
 const SAMPLE_RESULT = "Przykładowy wynik";
-const FEATURES = [
-  "+4 000 000 osób",
-  "Nikt nas nie finansuje",
-  "Algorytm jest jawny",
-];
-const ALGORITHM_LINK = "Sprawdź jak działa algorytm.";
-const WHITE_PAPER_ADDRESS = "https://mypolitics.pl/static/whitepaper.pdf";
+const FIRST_QUESTION_SECTION = "Zacznij quiz tutaj";
+const FIRST_QUESTION =
+  "Rząd powinien promować postawy patriotyczne wśród obywateli.";
 const PARTNER_COUNT = 28;
 const TAB_LIST_NAME = "Rodzaje quizów";
 const ALL_TAB = "Wszystkie";
@@ -193,15 +189,13 @@ test.describe("Feature: Home page", () => {
       await expectOuterOrientationsCutAtHalf(page);
     });
 
-    await test.step("And the three features of the platform, with the way to the algorithm", async () => {
-      for (const feature of FEATURES) {
-        await expect(
-          main.getByRole("heading", { level: 3, name: feature }),
-        ).toBeVisible();
-      }
+    await test.step("And the identity quiz's first question with its four answers", async () => {
       await expect(
-        main.getByRole("link", { name: ALGORITHM_LINK }),
-      ).toHaveAttribute("href", WHITE_PAPER_ADDRESS);
+        main
+          .getByRole("region", { name: FIRST_QUESTION_SECTION })
+          .getByRole("radiogroup", { name: FIRST_QUESTION })
+          .getByRole("radio"),
+      ).toHaveCount(4);
     });
 
     await test.step("And the logos of the partners", async () => {

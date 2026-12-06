@@ -28,6 +28,8 @@ const FEATURE_TITLES = [
   "Nikt nas nie finansuje",
   "Algorytm jest jawny",
 ];
+const FIRST_QUESTION =
+  "Rząd powinien promować postawy patriotyczne wśród obywateli.";
 const TAB_NAMES = ["Wszystkie", "Wyborcze", "Społecznościowe"];
 // The quizzes of the list: the catalogue without the hero's quiz and the
 // two featured under it.
@@ -116,17 +118,28 @@ describe("<HomePage />", () => {
       ).not.toBeInTheDocument();
     });
 
-    it("renders the three features, the last one with a link to the white paper", () => {
+    it("no longer lists the three features: the first question takes their place", () => {
       renderPage();
 
       for (const title of FEATURE_TITLES) {
-        expect(
-          screen.getByRole("heading", { level: 3, name: title }),
-        ).toBeInTheDocument();
+        expect(screen.queryByText(title)).not.toBeInTheDocument();
       }
+    });
+
+    it("asks the identity quiz's first question under the list of quizzes", () => {
+      renderPage();
+
+      const section = screen.getByRole("region", {
+        name: "Zacznij quiz tutaj",
+      });
+
       expect(
-        screen.getByRole("link", { name: "Sprawdź jak działa algorytm." }),
-      ).toHaveAttribute("href", PATHS.whitepaperPDF);
+        within(section).getByRole("radiogroup", { name: FIRST_QUESTION }),
+      ).toBeInTheDocument();
+      expect(
+        screen.getByRole("tablist").compareDocumentPosition(section) &
+          Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
     });
 
     it("renders the logo of every partner", () => {

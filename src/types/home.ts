@@ -1,5 +1,7 @@
 import type { MessageDescriptor } from "@lingui/core";
 
+import type { SurveyAnswerKind } from "@/types/survey";
+
 export type QuizCategory = "electoral" | "social";
 
 // A quiz as the home page lists it. Its texts are message descriptors: the
@@ -16,10 +18,19 @@ export interface HomeQuiz {
   tags: MessageDescriptor[];
 }
 
-// A feature of the platform. The description may wrap the words that lead to
-// `linkUrl` in the tag <0>…</0>.
-export interface HomeFeature {
-  title: MessageDescriptor;
-  description: MessageDescriptor;
-  linkUrl?: string;
+// One answer of the question the home page asks: its identifier in the quiz,
+// its step of the scale - the look of its button - and its text.
+export interface HomeFirstQuestionAnswer {
+  id: string;
+  kind: SurveyAnswerKind;
+  text: MessageDescriptor;
+}
+
+// The first question of a quiz as the home page asks it, without the quiz
+// loaded: its identifier in the quiz, its text and its answers in the quiz's
+// order.
+export interface HomeFirstQuestionData {
+  questionId: string;
+  text: MessageDescriptor;
+  answers: HomeFirstQuestionAnswer[];
 }
