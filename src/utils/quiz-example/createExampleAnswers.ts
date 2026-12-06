@@ -1,28 +1,44 @@
+import { QUIZ_EXAMPLE_LEAN } from "@/constants/quiz-example";
 import type { ResultAnswer } from "@/types/results";
 import type { Survey } from "@/types/survey";
 import { createMulberry32 } from "@/utils/number/createMulberry32";
 import { getFnv1aHash } from "@/utils/text/getFnv1aHash";
 
-// A random answer set of a quiz: each question answered with one of its own
-// answers, drawn from a generator seeded with the hash of "slug:seed". The
-// same quiz and seed always give the same set, on the server and in the
-// browser. A question without answers is skipped.
+import { getExampleTargets } from "./getExampleTargets";
+
+// A random answer set of a quiz, drawn from a generator seeded with the hash
+// of "slug:seed", so the same quiz and seed always give the same set, on the
+// server and in the browser. The set leans towards one orientation that can
+// lead a result, drawn first: each question is answered, with the lean's
+// chance, with its strongest answer for that orientation, and otherwise -
+// or when it has none - with one of its answers at random. Answers drawn
+// with no lean at all mostly give results without a clear leader. A
+// question without answers is skipped.
 export const createExampleAnswers = (
-  survey: Pick<Survey, "questions">,
+  survey: Pick<Survey, "questions" | "resultModules">,
   slug: string,
   seed: number,
 ): ResultAnswer[] => {
   const random = createMulberry32(getFnv1aHash(`${slug}:${seed}`));
+  const targets = getExampleTargets(survey);
+  const target =
+    targets.length > 0
+      ? targets[Math.floor(random() * targets.length)]
+      : undefined;
 
-  return survey.questions.flatMap(({ id, possibleAnswers }) =>
-    possibleAnswers.length === 0
-      ? []
-      : [
-          {
-            questionId: id,
-            answerId:
-              possibleAnswers[Math.floor(random() * possibleAnswers.length)].id,
-          },
-        ],
-  );
+  return survey.questions.flatMap(({ id, possibleAnswers }) => {
+    if (possibleAnswers.length === 0) return [];
+
+    const isLeaning = random() < QUIZ_EXAMPLE_LEAN;
+    const pick = Math.floor(random() * possibleAnswers.length);
+    const [strongest] = possibleAnswers
+      .filter(({ orientationIds }) =>
+        target === undefined ? false : orientationIds.includes(target),
+      )
+      .sort((first, second) => second.weight - first.weight);
+    const answer =
+      isLeaning && strongest !== undefined ? strongest : possibleAnswers[pick];
+
+    return [{ questionId: id, answerId: answer.id }];
+  });
 };
