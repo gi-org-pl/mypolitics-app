@@ -6,10 +6,13 @@ import {
   useState,
 } from "react";
 
-// A title typed in place - the quiz's, a result module's: what is typed
-// stays in the field until Enter or leaving the field saves it, trimmed,
+// A title typed in place - the quiz's, a result module's, an axis's, in an
+// input or in a text area that wraps it: what is typed stays in the field
+// until Enter (which adds no line) or leaving the field saves it, trimmed,
 // when it changed; Escape puts back the saved title. A title changed from
 // outside (a reload) shows up as long as the author is not typing.
+type TitleElement = HTMLInputElement | HTMLTextAreaElement;
+
 export const useTitleField = (
   title: string,
   onRename: (title: string) => void,
@@ -27,10 +30,13 @@ export const useTitleField = (
     onFocus: () => {
       isTypingRef.current = true;
     },
-    onChange: (event: ChangeEvent<HTMLInputElement>) =>
+    onChange: (event: ChangeEvent<TitleElement>) =>
       setValue(event.target.value),
-    onKeyDown: (event: KeyboardEvent<HTMLInputElement>) => {
-      if (event.key === "Enter") event.currentTarget.blur();
+    onKeyDown: (event: KeyboardEvent<TitleElement>) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        event.currentTarget.blur();
+      }
       if (event.key === "Escape") {
         isCancelledRef.current = true;
         setValue(title);

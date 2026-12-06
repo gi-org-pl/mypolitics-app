@@ -60,11 +60,17 @@ msgstr "Continue"
 msgid "Panel debugowania"
 msgstr "Debug panel"
 
+msgid "Usuń oś: {name}"
+msgstr "Delete axis: {name}"
+
 msgid "Pasek od 0 do 100% dla jednej orientacji"
 msgstr "A bar from 0 to 100% for one orientation"
 
 msgid "Rozpocznij"
 msgstr "Start"
+
+msgid "Usunąć oś bez nazwy?"
+msgstr "Delete the untitled axis?"
 
 msgid "Rozpocznij quiz"
 msgstr "Start the quiz"
@@ -184,6 +190,10 @@ msgstr "We have helped millions of Poles broaden their political awareness throu
 
 msgid "Zgodność par"
 msgstr "Agreement of pairs"
+
+#. placeholder {0}: axis.name
+msgid "Usunąć oś „{0}”?"
+msgstr "Delete the axis “{0}”?"
 
 msgctxt "checkpoint-stats-against"
 msgid "Rzadki okaz"
@@ -321,6 +331,9 @@ msgstr "We could not load the result of: {list}"
 msgid "Widok porównania"
 msgstr "Comparison view"
 
+msgid "Dodaj do"
+msgstr "Add to"
+
 msgid "Wczytywanie szkicu…"
 msgstr "Loading the draft…"
 
@@ -412,6 +425,9 @@ msgstr "What you will learn about yourself"
 
 msgid "Cechy zdobyte w odpowiedziach"
 msgstr "Traits earned in the answers"
+
+msgid "Nazwa osi"
+msgstr "Axis name"
 
 msgid "Podstawy"
 msgstr "Basics"
@@ -516,6 +532,9 @@ msgstr "Compare"
 
 msgid "Zaglądamy do teczek"
 msgstr "Looking into the files"
+
+msgid "Którą orientację zostawić?"
+msgstr "Which orientation stays?"
 
 msgid "Wycofaj"
 msgstr "Withdraw"
@@ -1405,6 +1424,9 @@ msgstr "With a friend"
 msgid "Bez kategorii"
 msgstr "No category"
 
+msgid "Jest użyta w modułach {modules}. Zniknie z nich. Orientacje z końców osi zostaną."
+msgstr "It is used in the modules {modules}. It will disappear from them. The orientations at its ends stay."
+
 msgid "Wyłącz"
 msgstr "Turn off"
 
@@ -1425,6 +1447,9 @@ msgstr "Note"
 
 #~ msgid "Orientacja najbliższa uczestnikowi, pokazana jako postać z opisem."
 #~ msgstr "The orientation closest to the participant, shown as a figure with a description."
+
+msgid "Jest użyta w module {modules}. Zniknie z niego. Orientacje z końców osi zostaną."
+msgstr "It is used in the module {modules}. It will disappear from it. The orientations at its ends stay."
 
 msgid "wyniki da się uczciwie policzyć"
 msgstr "the results can be counted fairly"
@@ -1450,6 +1475,9 @@ msgstr "Main navigation"
 
 msgid "(waga {weight}: brak orientacji)"
 msgstr "(weight {weight}: no orientation)"
+
+msgid "Zmień typ"
+msgstr "Change the type"
 
 msgid "Resetuj quiz"
 msgstr "Reset quiz"
@@ -1498,6 +1526,9 @@ msgstr "{name} is close to you"
 msgid "Odpowiadaj jako"
 msgstr "Answer as"
 
+msgid "Zwykła oś ma jedną orientację na każdym końcu. Pozostałe znikną z tej osi, ale zostaną w quizie."
+msgstr "A regular axis has one orientation at each end. The others leave this axis but stay in the quiz."
+
 msgid "Kategoria nowego pytania: {name}"
 msgstr "New question's category: {name}"
 
@@ -1519,6 +1550,9 @@ msgstr "Agree"
 
 msgid "Bieżące pytanie"
 msgstr "Current question"
+
+msgid "Nowa oś"
+msgstr "New axis"
 
 msgid "Prywatność"
 msgstr "Privacy"
@@ -1975,6 +2009,9 @@ msgstr "Answer counts"
 msgid "Informacje"
 msgstr "Information"
 
+msgid "Orientacje z końców osi zostaną."
+msgstr "The orientations at its ends stay."
+
 msgctxt "checkpoint-axis-puzzle-ask"
 msgid "Mała zagadka"
 msgstr "A little puzzle"
@@ -2096,6 +2133,9 @@ msgstr "Question {number}"
 
 msgid "Osoby"
 msgstr "People"
+
+msgid "Wybierz dla"
+msgstr "Choose for"
 
 msgid "Sprawdź wyjaśnienie"
 msgstr "Check the explanation"
@@ -2343,6 +2383,9 @@ msgstr "We care about your privacy: your personal data (including your e-mail ad
 
 msgid "Najlepszy wynik z obrazkiem i opisem"
 msgstr "The best result with its picture and description"
+
+msgid "Usuń orientację"
+msgstr "Remove the orientation"
 
 msgid "Zwykła oś"
 msgstr "Regular axis"
@@ -2661,6 +2704,9 @@ msgstr "{percent}%"
 
 msgid "Backspace"
 msgstr "Backspace"
+
+msgid "Usuń oś"
+msgstr "Delete the axis"
 
 msgid "Jednokrotny wybór"
 msgstr "Single choice"
