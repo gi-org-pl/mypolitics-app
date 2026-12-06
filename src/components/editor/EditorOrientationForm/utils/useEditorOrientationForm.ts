@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { ORIENTATION_KINDS } from "@/constants/quiz-draft";
 import type { OrientationFormValues } from "@/types/editor";
@@ -19,7 +19,9 @@ const GENDERED_NAME_KEYS = ["name.m", "name.f"];
 // a new orientation starts as the table's first kind with the first colour
 // no orientation has; one being edited starts from its values. Sending adds
 // or updates it, deleting removes it from everywhere; each closes the form.
-// An id the draft no longer has (deleted in another tab) opens as new.
+// New or edited is decided once, when the form opens: an id the draft does
+// not have opens as new, and an orientation deleted (in another tab) while
+// its form is open closes the form instead of turning it into a new one.
 export const useEditorOrientationForm = (
   orientationId: string | undefined,
   onClose: () => void,
@@ -28,6 +30,8 @@ export const useEditorOrientationForm = (
   const { draft, apply } = useEditorDraft();
   const lang = draft.languages.default;
   const orientation = draft.orientations.find(({ id }) => id === orientationId);
+  const [editedId] = useState(() => orientation?.id);
+  const isGone = editedId !== undefined && !orientation;
   // The values the form opens with are read once: edits elsewhere while it
   // is open do not reset what the author typed.
   const [initialValues] = useState<OrientationFormValues>(() =>
@@ -43,8 +47,14 @@ export const useEditorOrientationForm = (
         },
   );
 
+  useEffect(() => {
+    if (isGone) {
+      onClose();
+    }
+  }, [isGone, onClose]);
+
   return {
-    isNew: !orientation,
+    isNew: editedId === undefined,
     initialValues,
     hasGenderedForms:
       orientation?.copies.some(
@@ -58,9 +68,9 @@ export const useEditorOrientationForm = (
       : undefined,
     onSubmit: (values: OrientationFormValues) => {
       apply((current) =>
-        orientation
-          ? updateOrientation(current, orientation.id, values, lang)
-          : addOrientation(current, createDraftId(), values, lang),
+        editedId === undefined
+          ? addOrientation(current, createDraftId(), values, lang)
+          : updateOrientation(current, editedId, values, lang),
       );
       onClose();
     },

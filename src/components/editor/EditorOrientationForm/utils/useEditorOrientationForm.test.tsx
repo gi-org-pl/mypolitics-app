@@ -37,6 +37,7 @@ const withGenderedForms = (): QuizDraft => {
 
 const setup = (orientationId?: string, draft = createTestDraft()) => {
   let current = draft;
+  let shown = draft;
   const apply = vi.fn((operation: DraftOperation) => {
     current = operation(current);
   });
@@ -45,7 +46,7 @@ const setup = (orientationId?: string, draft = createTestDraft()) => {
     <I18nProvider i18n={i18n}>
       <EditorDraftContext
         value={{
-          draft,
+          draft: shown,
           status: "saved",
           apply,
           saveNow: async () => true,
@@ -59,12 +60,17 @@ const setup = (orientationId?: string, draft = createTestDraft()) => {
       </EditorDraftContext>
     </I18nProvider>
   );
-  const { result } = renderHook(
+  const { result, rerender } = renderHook(
     () => useEditorOrientationForm(orientationId, onClose),
     { wrapper },
   );
 
-  return { result, onClose, draftAfter: () => current };
+  const showDraft = (next: QuizDraft) => {
+    shown = next;
+    rerender();
+  };
+
+  return { result, onClose, showDraft, draftAfter: () => current };
 };
 
 describe("useEditorOrientationForm()", () => {
@@ -169,6 +175,21 @@ describe("useEditorOrientationForm()", () => {
         ORIENTATION_B,
       ]);
       expect(draftAfter().axes[0].sides.start).toEqual([]);
+      expect(onClose).toHaveBeenCalledTimes(1);
+    });
+
+    it("closes, still as an edit, when the orientation is deleted elsewhere", () => {
+      const draft = createTestDraft();
+      const { result, onClose, showDraft } = setup(ORIENTATION_A, draft);
+
+      showDraft({
+        ...draft,
+        orientations: draft.orientations.filter(
+          ({ id }) => id !== ORIENTATION_A,
+        ),
+      });
+
+      expect(result.current.isNew).toBe(false);
       expect(onClose).toHaveBeenCalledTimes(1);
     });
   });
