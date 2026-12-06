@@ -196,6 +196,7 @@ test.describe("Feature: The landing page of a quiz", () => {
         "Zielony postępowiec",
         "Narodowy konserwatysta",
         "Pragmatyczny centrysta",
+        "Liberalny demokrata",
       ]);
     });
   });
