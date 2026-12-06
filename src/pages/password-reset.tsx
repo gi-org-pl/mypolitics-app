@@ -14,13 +14,14 @@ export const meta = ({ matches }: MetaArgs) =>
 // The page of a new password at /password-reset: "Nie pamiętasz hasła?"
 // leads here, and the link of the e-mail opens it with `#token=`, which
 // leaves the address at once. It is the same whether signed in or not: the
-// link works for whoever holds it.
+// link works for whoever holds it. The card appears once the token is read,
+// after the page mounts.
 export default function PasswordResetPage() {
-  const token = useHashToken();
+  const { isRead, token } = useHashToken();
 
   return (
     <div className="mx-auto box-content max-w-120 px-4 pt-4 pb-8 md:pt-8 md:pb-24">
-      <PasswordResetFlow token={token} />
+      {isRead && <PasswordResetFlow token={token} />}
     </div>
   );
 }
