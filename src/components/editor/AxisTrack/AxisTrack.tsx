@@ -1,19 +1,21 @@
 import { useLingui } from "@lingui/react/macro";
 
+import { AXIS_SIDES } from "@/constants/axis";
 import { AXIS_KINDS } from "@/constants/quiz-draft";
 
-import { AXIS_SIDES } from "../AxisRow.constants";
 import { AxisEnd } from "./AxisEnd/AxisEnd";
 import type { AxisTrackProps } from "./AxisTrack.types";
 
 // The axis itself: a rounded grey track with a mark at its centre, and its
 // two ends over the track's ends - the start at the left, the end at the
-// right. An orientation can stand at one end only.
+// right. An orientation can stand at one end only. The outline axis draws
+// the track dashed on white.
 export const AxisTrack = ({
   axis,
   name,
   groups,
   isPhone,
+  isOutline = false,
   onSideChange,
 }: AxisTrackProps) => {
   const { i18n } = useLingui();
@@ -24,7 +26,7 @@ export const AxisTrack = ({
       <span
         aria-hidden
         data-testid="axis-track"
-        className="absolute inset-x-0 top-2.25 h-5.5 rounded-[11px] border border-gi-primary/30 bg-gi-ash"
+        className={`absolute inset-x-0 top-2.25 h-5.5 rounded-[11px] border border-gi-primary/30 ${isOutline ? "border-dashed bg-white" : "bg-gi-ash"}`}
       >
         <span className="absolute inset-y-0 left-1/2 w-px bg-gi-primary/30" />
       </span>

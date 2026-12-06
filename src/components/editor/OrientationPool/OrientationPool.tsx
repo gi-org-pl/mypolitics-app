@@ -8,6 +8,7 @@ import { TINT_CLASS_NAME } from "@/constants/motion";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 
 import type { OrientationPoolProps } from "./OrientationPool.types";
+import { PoolEmpty } from "./PoolEmpty/PoolEmpty";
 import { PoolGroup } from "./PoolGroup/PoolGroup";
 import { usePoolState } from "./utils/usePoolState";
 
@@ -15,14 +16,13 @@ import { usePoolState } from "./utils/usePoolState";
 // Podstawy and Pytania: the title with the count, "+ Nowa", the search, and
 // the orientations grouped by kind, each group collapsible. Kinds with no
 // orientation are not passed in, so they are not shown. With no orientation
-// at all, only "+ Nowa orientacja" is left.
+// at all, the pool says what orientations are and offers the first one.
 export const OrientationPool = ({
   groups,
   title,
   defaultCollapsedIds = [],
   isDraggable,
   draggedId,
-  getHandleProps,
   onCreate,
 }: OrientationPoolProps) => {
   const { t } = useLingui();
@@ -37,22 +37,27 @@ export const OrientationPool = ({
         <h2 className="text-base leading-5 font-bold text-gi-primary">
           {title ?? t`Orientacje`}
         </h2>
-        <span className="text-base leading-5 text-gi-primary/50">
-          {pool.total}
-        </span>
-        <button
-          type="button"
-          onClick={onCreate}
-          className={`ml-auto flex h-10 shrink-0 items-center gap-2 rounded-full border border-gi-light-gray-dark bg-white px-4 text-base leading-5 font-bold text-gi-primary hover:bg-gi-ash ${TINT_CLASS_NAME} ${FOCUS_CLASS_NAME}`}
-        >
-          <span
-            aria-hidden
-            className={`${ICON_MASK_CLASS_NAME} size-3 mask-contain`}
-            style={getIconMaskStyle(plusIcon)}
-          />
-          {pool.total === 0 ? t`Nowa orientacja` : t`Nowa`}
-        </button>
+        {pool.total > 0 && (
+          <>
+            <span className="text-base leading-5 text-gi-primary/50">
+              {pool.total}
+            </span>
+            <button
+              type="button"
+              onClick={onCreate}
+              className={`ml-auto flex h-10 shrink-0 items-center gap-2 rounded-full border border-gi-light-gray-dark bg-white px-4 text-base leading-5 font-bold text-gi-primary hover:bg-gi-ash ${TINT_CLASS_NAME} ${FOCUS_CLASS_NAME}`}
+            >
+              <span
+                aria-hidden
+                className={`${ICON_MASK_CLASS_NAME} size-3 mask-contain`}
+                style={getIconMaskStyle(plusIcon)}
+              />
+              {t`Nowa`}
+            </button>
+          </>
+        )}
       </header>
+      {pool.total === 0 && <PoolEmpty onCreate={onCreate} />}
       {pool.total > 0 && (
         <>
           <SearchField
@@ -67,7 +72,6 @@ export const OrientationPool = ({
               isCollapsed={pool.isCollapsed(group.id)}
               isDraggable={isDraggable}
               draggedId={draggedId}
-              getHandleProps={getHandleProps}
               onToggle={() => pool.toggle(group.id)}
             />
           ))}

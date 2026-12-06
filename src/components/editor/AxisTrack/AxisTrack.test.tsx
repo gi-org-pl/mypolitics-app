@@ -17,7 +17,7 @@ vi.mock("./AxisEnd/AxisEnd", () => ({
 const president = { id: "a", name: "Silny prezydent" };
 const residents = { id: "b", name: "Głos mieszkańców" };
 
-const setup = (kind: string) => {
+const setup = (kind: string, isOutline?: boolean) => {
   const onSideChange = vi.fn();
 
   ends.length = 0;
@@ -25,14 +25,13 @@ const setup = (kind: string) => {
     <AxisTrack
       axis={{
         id: "power",
-        name: "Kto decyduje?",
         kind,
-        category: { categoryId: null, groupLead: false },
         sides: { start: [president], end: [residents] },
       }}
       name="Kto decyduje?"
       groups={[]}
       isPhone={false}
+      isOutline={isOutline}
       onSideChange={onSideChange}
     />,
   );
@@ -77,6 +76,24 @@ describe("<AxisTrack />", () => {
 
       expect(screen.getByText("start")).toBeTruthy();
       expect(ends[0]).toMatchObject({ isSingle: false });
+    });
+  });
+
+  describe("given the outline axis", () => {
+    it("draws the track dashed on white", () => {
+      setup("regular", true);
+
+      expect(screen.getByTestId("axis-track").className).toContain(
+        "border-dashed",
+      );
+    });
+  });
+
+  describe("given an axis with a track", () => {
+    it("draws the track filled", () => {
+      setup("regular");
+
+      expect(screen.getByTestId("axis-track").className).toContain("bg-gi-ash");
     });
   });
 });
