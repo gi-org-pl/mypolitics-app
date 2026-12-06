@@ -1,7 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
-
-import { SearchField } from "@/components/shared/SearchField/SearchField";
 import { FilterChips } from "@/components/shared/FilterChips/FilterChips";
+import { SearchField } from "@/components/shared/SearchField/SearchField";
 
 import type { SymbolPickerProps } from "./SymbolPicker.types";
 import { SymbolResults } from "./SymbolResults/SymbolResults";

@@ -491,10 +491,11 @@ msgctxt "checkpoint-nolan-path-full"
 msgid "Wszystkie ćwiartki kompasu są już za Tobą."
 msgstr "All the quadrants of the compass are behind you now."
 
-msgid "Nie znaleźliśmy quizu „{search}”"
-msgstr "We found no quiz “{search}”"
 msgid "Podgląd awatara"
 msgstr "Avatar preview"
+
+msgid "Nie znaleźliśmy quizu „{search}”"
+msgstr "We found no quiz “{search}”"
 
 #. placeholder {0}: category.questionCount
 msgid "Pytania w kategorii: {0}"
@@ -1398,10 +1399,11 @@ msgstr "Export to a file"
 msgid "Typ"
 msgstr "Type"
 
-msgid "Filtry"
-msgstr "Filters"
 msgid "Rozpięta koszula"
 msgstr "Open shirt"
+
+msgid "Filtry"
+msgstr "Filters"
 
 msgid "Kategoria i jej znaczenie"
 msgstr "Category and its importance"
@@ -1490,6 +1492,7 @@ msgstr "<0>Meet the Warsaw politicians closest to you!</0> You will also learn w
 
 msgid "Wynik"
 msgstr "Result"
+
 msgid "Sylwetka"
 msgstr "Silhouette"
 
@@ -1606,10 +1609,11 @@ msgstr "Style"
 msgid "Nie znaleźliśmy takiego quizu"
 msgstr "We found no such quiz"
 
-msgid "Ile masz czasu"
-msgstr "How much time do you have"
 msgid "Emblemat"
 msgstr "Emblem"
+
+msgid "Ile masz czasu"
+msgstr "How much time do you have"
 
 msgid "Wróć do grupy"
 msgstr "Back to the group"
@@ -1814,10 +1818,11 @@ msgstr "Copy answers"
 msgid "automatycznie"
 msgstr "automatically"
 
-msgid "Czas"
-msgstr "Time"
 msgid "korona"
 msgstr "crown"
+
+msgid "Czas"
+msgstr "Time"
 
 msgid "Miasto powyżej 500 tys. mieszkańców"
 msgstr "City of over 500,000 residents"
@@ -1974,10 +1979,11 @@ msgstr "Author assigned."
 msgid "Tożsamość"
 msgstr "Identity"
 
-msgid ", wybrane: {count}"
-msgstr ", chosen: {count}"
 msgid "Platynowy"
 msgstr "Platinum"
+
+msgid ", wybrane: {count}"
+msgstr ", chosen: {count}"
 
 #. placeholder {0}: question.number
 #. placeholder {0}: question.position + 1
@@ -2406,10 +2412,11 @@ msgstr "Visit our Instagram profile"
 msgid "Uwaga"
 msgstr "Note"
 
-msgid "Czego chcesz się dowiedzieć"
-msgstr "What do you want to find out"
 msgid "krawat w pasy"
 msgstr "striped tie"
+
+msgid "Czego chcesz się dowiedzieć"
+msgstr "What do you want to find out"
 
 msgid "Podsumowanie"
 msgstr "Summary"
