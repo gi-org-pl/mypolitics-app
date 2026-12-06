@@ -9,7 +9,7 @@ import {
   createSampleQuiz,
   SAMPLE_MODULE_IDS,
   SAMPLE_QUESTION_IDS,
-} from "./sampleQuiz.fixtures";
+} from "./sampleQuiz";
 
 describe("editor fixtures", () => {
   describe("the sample quiz of the design", () => {
