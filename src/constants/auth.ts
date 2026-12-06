@@ -48,6 +48,19 @@ export const AUTH_INTENTS = {
 // answers that the version is not current, the person is asked to reload.
 export const ACCOUNT_TERMS_VERSION = "2026-10-01";
 
+// The rules of the API for what a person types (its request schemas): the
+// forms check the same before sending, so a refusal of the API is rare.
+export const PASSWORD_MIN_LENGTH = 12;
+export const PASSWORD_MAX_LENGTH = 128;
+export const ACCOUNT_NAME_MAX_LENGTH = 64;
+
+// The address a suspended account is told to write to.
+export const ACCOUNT_SUPPORT_EMAIL = "relations@gi.org.pl";
+
+// How many wrong codes end a two-step sign-in (the API's limit per
+// challenge): the code step counts down from it.
+export const MFA_CODE_ATTEMPTS = 5;
+
 // The account endpoints of the API, relative to its base address.
 export const ACCOUNT_ENDPOINTS = {
   currentAccount: "/v1/account/me",

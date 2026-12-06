@@ -117,3 +117,16 @@ describe("PATHS.editorTry()", () => {
     });
   });
 });
+
+describe("the addresses of the moderation panel", () => {
+  it("lists the quizzes, with a filter when one is given", () => {
+    expect(PATHS.adminQuizzes()).toBe("/admin/quizzes");
+    expect(PATHS.adminQuizzes("all")).toBe("/admin/quizzes?status=all");
+  });
+
+  it("puts a quiz and an account under their lists", () => {
+    expect(PATHS.adminQuiz("a/b")).toBe("/admin/quizzes/a%2Fb");
+    expect(PATHS.adminAccount("a/b")).toBe("/admin/accounts/a%2Fb");
+    expect(PATHS.adminAccounts).toBe("/admin/accounts");
+  });
+});

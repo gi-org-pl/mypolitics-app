@@ -77,10 +77,11 @@ describe("toComparingState()", () => {
       );
     });
 
-    it("has both views, the results first, and shows the results", () => {
+    it("has every view, the results first, and shows the results", () => {
       expect(state.views).toEqual([
         ComparisonView.Results,
         ComparisonView.Questions,
+        ComparisonView.Overview,
       ]);
       expect(state.view).toBe(ComparisonView.Results);
     });
@@ -109,8 +110,11 @@ describe("toComparingState()", () => {
       expect(state.modules).toBeUndefined();
     });
 
-    it("has the questions view alone, and shows it", () => {
-      expect(state.views).toEqual([ComparisonView.Questions]);
+    it("has the questions and the overview, and shows the questions", () => {
+      expect(state.views).toEqual([
+        ComparisonView.Questions,
+        ComparisonView.Overview,
+      ]);
       expect(state.view).toBe(ComparisonView.Questions);
     });
   });
@@ -135,11 +139,12 @@ describe("toComparingState()", () => {
       moduleTaker,
     );
 
-    it("lays it over the modules, placed by its answers, with both views", () => {
+    it("lays it over the modules, placed by its answers, with every view", () => {
       expect(state.modules?.length).toBeGreaterThan(0);
       expect(state.views).toEqual([
         ComparisonView.Results,
         ComparisonView.Questions,
+        ComparisonView.Overview,
       ]);
       expect(state.view).toBe(ComparisonView.Results);
     });

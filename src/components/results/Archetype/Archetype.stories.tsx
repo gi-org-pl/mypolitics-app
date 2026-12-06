@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn, userEvent, within } from "storybook/test";
-
+import { COMPARISON_TINTS } from "@/constants/comparison";
 import type { Orientation } from "@/types/orientation";
 import { createOrientation } from "@/utils/vitest/createOrientation";
 
@@ -187,6 +187,34 @@ export const Comparison: Story = {
 
 export const ComparisonRanking: Story = {
   args: { comparison },
+  play: press("Ranking"),
+};
+
+// Everyone of a group but the taker, each in their tint: values for some of
+// the archetypes, and none for others.
+const groupOf = (count: number) =>
+  COMPARISON_TINTS.slice(0, count).map((color, index) => ({
+    orientation: createOrientation(`friend-${index}`, `Znajomy ${index}`, {
+      type: "person",
+      color,
+    }),
+    values: {
+      green: (index * 37 + 20) % 100,
+      citizen: (index * 23 + 55) % 100,
+      patriot: index * 18,
+    },
+  }));
+
+export const GroupOfThree: Story = {
+  args: { comparisons: groupOf(2) },
+};
+
+export const GroupOfSix: Story = {
+  args: { comparisons: groupOf(5) },
+};
+
+export const GroupOfSixRanking: Story = {
+  args: { comparisons: groupOf(5) },
   play: press("Ranking"),
 };
 

@@ -111,6 +111,7 @@ describe("useSignInFlow()", () => {
 
       expect(result.current.state).toEqual({ step: "choose" });
       expect(onBusyChange).toHaveBeenLastCalledWith(false);
+      expect(peekSignInReturn()).toBeUndefined();
 
       act(() => result.current.chooseProvider("google"));
 

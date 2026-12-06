@@ -16,7 +16,10 @@ import {
   readSignInError,
   TERMS_REQUIRED_CODE,
 } from "@/utils/auth/readSignInError";
-import { peekSignInReturn } from "@/utils/auth/signInReturn";
+import {
+  forgetSignInReturn,
+  peekSignInReturn,
+} from "@/utils/auth/signInReturn";
 import { useAuthSession } from "@/utils/auth/useAuthSession";
 import { getPageMeta } from "@/utils/document/getPageMeta";
 import { toSafeNextPath } from "@/utils/url/toSafeNextPath";
@@ -52,6 +55,13 @@ export default function SignInPage() {
       ? (peekSignInReturn() ?? PATHS.home)
       : toSafeNextPath(queryNext);
 
+  // The page a Google sign-in remembered is used once: here, when the
+  // person is signed in, or never, when Google sent them back with an
+  // error. A later sign-in by other means does not take them there.
+  useEffect(() => {
+    if (error || session.status === "signed-in") forgetSignInReturn();
+  }, [error, session.status]);
+
   useEffect(() => {
     if (hash) void navigate({ pathname, search }, { replace: true });
   }, [hash, pathname, search, navigate]);
@@ -62,8 +72,8 @@ export default function SignInPage() {
   return (
     <div className="mx-auto box-content max-w-120 px-4 pt-4 pb-8 md:pt-8 md:pb-24">
       <SignInFlow
-        heading={t`Zaloguj się lub załóż konto`}
-        description={t`Pierwsze logowanie zakłada konto, w którym tworzysz quizy. Quizy rozwiążesz bez logowania.`}
+        heading={t`Zaloguj się`}
+        description={t`Stwórz własny quiz na myPolitics!`}
         returnTo={next}
         error={error}
         isSetupAsked={isSetupAsked}
