@@ -114,7 +114,7 @@ export type AdminAccountsOutcome =
 // move of this visit.
 export type AdminQuizState =
   | { kind: "loading" }
-  | { kind: "failed" }
+  | { kind: "failed"; refusal?: AdminRefusal }
   | { kind: "not-found" }
   | {
       kind: "ready";
@@ -136,3 +136,14 @@ export type OwnerSearchState =
   | { kind: "loading" }
   | { kind: "listed"; accounts: AdminAccount[] }
   | { kind: "failed" };
+
+// The refusals of the API that close the panel for the rest of the visit:
+// the session ended, the admin role was taken away, Google is needed.
+export type AdminRefusal = "signed-out" | "forbidden" | "google-required";
+
+// What the /admin layout hands to the part of the panel it shows.
+export interface AdminOutletContext {
+  // A request of the part was refused: the guard shows what it shows on
+  // arrival - the sign-in, the refusal or the Google sign-in.
+  onRefusal: (refusal: AdminRefusal) => void;
+}

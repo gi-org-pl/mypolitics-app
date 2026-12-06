@@ -6,6 +6,7 @@ import { AdminQuizMoveDialog } from "@/components/admin/AdminQuizMoveDialog/Admi
 import { AdminQuizReview } from "@/components/admin/AdminQuizReview/AdminQuizReview";
 import { ADMIN_HEAD } from "@/constants/page-heads";
 import { PATHS } from "@/constants/paths";
+import { useAdminRefusal } from "@/utils/admin/access/useAdminRefusal";
 import { useAdminQuiz } from "@/utils/admin/quizzes/useAdminQuiz";
 import { useAdminQuizActions } from "@/utils/admin/quizzes/useAdminQuizActions";
 import { getPageMeta } from "@/utils/document/getPageMeta";
@@ -23,7 +24,8 @@ export const meta = ({ matches, params }: MetaArgs) =>
 // The review of one quiz at /admin/quizzes/:surveyId: the quiz in the
 // language of the page, its moves and their dialogs. A move done changes the
 // status in place; one refused because the quiz changed meanwhile reads the
-// quiz again.
+// quiz again. A reading the API refuses (the session ended, the role was
+// taken away) goes to the guard of the panel.
 export default function AdminQuizRoute() {
   const { surveyId = "" } = useParams();
   const { i18n } = useLingui();
@@ -34,6 +36,10 @@ export default function AdminQuizRoute() {
     onConflict: quiz.reload,
   });
   const { dialog } = actions;
+
+  useAdminRefusal(
+    quiz.state.kind === "failed" ? quiz.state.refusal : undefined,
+  );
 
   return (
     <>

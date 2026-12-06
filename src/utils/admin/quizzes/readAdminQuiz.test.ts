@@ -86,4 +86,16 @@ describe("readAdminQuiz()", () => {
       ).resolves.toEqual({ kind: "failed" });
     });
   });
+
+  describe("given a session that ended meanwhile", () => {
+    it("fails with the refusal", async () => {
+      await expect(
+        readAdminQuiz(
+          answering(createApiReply(401, {}), createApiReply(200, quiz)),
+          SURVEY_ID,
+          "pl",
+        ),
+      ).resolves.toStrictEqual({ kind: "failed", refusal: "signed-out" });
+    });
+  });
 });

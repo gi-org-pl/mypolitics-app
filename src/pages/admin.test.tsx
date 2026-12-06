@@ -1,9 +1,14 @@
 import { fireEvent, screen } from "@testing-library/react";
-import { createMemoryRouter, RouterProvider } from "react-router";
+import { useEffect } from "react";
+import {
+  createMemoryRouter,
+  RouterProvider,
+  useOutletContext,
+} from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { ACCOUNT } from "@/services/auth/utils/account/readAccount.fixtures";
-import type { AdminAccess } from "@/types/admin";
+import type { AdminAccess, AdminOutletContext } from "@/types/admin";
 import { useAdminAccess } from "@/utils/admin/access/useAdminAccess";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
@@ -11,8 +16,21 @@ import AdminLayout, { meta } from "./admin";
 
 vi.mock("@/utils/admin/access/useAdminAccess");
 
-const answer = (access: AdminAccess) =>
-  vi.mocked(useAdminAccess).mockReturnValue({ access, retry: vi.fn() });
+const answer = (access: AdminAccess, refuse = vi.fn()) =>
+  vi.mocked(useAdminAccess).mockReturnValue({
+    access,
+    retry: vi.fn(),
+    refuse,
+  });
+
+// A part of the panel whose request the API refused.
+const RefusedPart = () => {
+  const { onRefusal } = useOutletContext<AdminOutletContext>();
+
+  useEffect(() => onRefusal("forbidden"), [onRefusal]);
+
+  return <p>Lista odmówiona</p>;
+};
 
 const renderAt = (address: string) => {
   const router = createMemoryRouter(
@@ -23,6 +41,7 @@ const renderAt = (address: string) => {
         children: [
           { path: "quizzes", element: <p>Lista quizów</p> },
           { path: "accounts", element: <p>Lista kont</p> },
+          { path: "refused", element: <RefusedPart /> },
         ],
       },
       { path: "/sign-in", element: <p>Logowanie</p> },
@@ -58,6 +77,17 @@ describe("the /admin layout", () => {
 
       expect(await screen.findByText("Lista kont")).toBeInTheDocument();
       expect(router.state.location.pathname).toBe("/admin/accounts");
+    });
+  });
+
+  describe("when a request of the panel is refused", () => {
+    it("hands the refusal to the guard", () => {
+      const refuse = vi.fn();
+
+      answer({ status: "granted", account: ACCOUNT }, refuse);
+      renderAt("/admin/refused");
+
+      expect(refuse).toHaveBeenCalledWith("forbidden");
     });
   });
 
