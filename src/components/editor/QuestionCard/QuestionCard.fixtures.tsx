@@ -3,6 +3,7 @@ import { useState } from "react";
 import { AnswerList } from "@/components/editor/AnswerList/AnswerList";
 import { SCALE_ANSWERS } from "@/components/editor/AnswerList/AnswerList.fixtures";
 import { EditorDragAndDrop } from "@/components/editor/EditorDragAndDrop/EditorDragAndDrop";
+import { EditorSortableList } from "@/components/editor/EditorSortableList/EditorSortableList";
 import type { CategoryOption } from "@/types/editor";
 
 import { QuestionCard } from "./QuestionCard";
@@ -92,8 +93,8 @@ export const renderQuestionPanel = (panel: QuestionCardPanel) =>
   panel === "answers" ? <AnswersPanel /> : null;
 
 // Cards the way the list of Pytania holds them: one open at a time, the
-// open one's sub-tab, the texts typed in place and the moves between
-// categories kept.
+// open one's sub-tab, the texts typed in place, the moves between
+// categories and the order kept, the cards moved by their grips.
 export const QuestionCardList = ({
   questions = QUESTIONS,
   categories = QUESTION_CATEGORIES,
@@ -110,6 +111,15 @@ export const QuestionCardList = ({
   const [list, setList] = useState(questions);
   const [expandedId, setExpandedId] = useState(initialExpandedId);
   const [tab, setTab] = useState<QuestionCardTab>("answers");
+  const reorder = (ids: string[]) =>
+    setList((current) =>
+      ids.map(
+        (id) =>
+          current.find(
+            (question) => question.id === id,
+          ) as QuestionCardQuestion,
+      ),
+    );
   const change = (id: string, patch: Partial<QuestionCardQuestion>) =>
     setList((current) =>
       current.map((question) =>
@@ -118,37 +128,61 @@ export const QuestionCardList = ({
     );
 
   return (
-    <EditorDragAndDrop onDrop={() => undefined}>
+    <EditorDragAndDrop
+      onDrop={(action) => {
+        if (action.type !== "reorder") return;
+
+        const ids = list.map(({ id }) => id);
+        const next = ids.filter((id) => id !== action.activeId);
+
+        next.splice(ids.indexOf(action.overId), 0, action.activeId);
+        reorder(next);
+      }}
+    >
       <div className="flex w-full flex-col gap-3">
-        {list.map((question) => (
-          <QuestionCard
-            key={question.id}
-            question={question}
-            categories={categories}
-            issues={issues[question.id]}
-            isExpanded={question.id === expandedId}
-            tab={tab}
-            isReadOnly={isReadOnly}
-            renderPanel={renderQuestionPanel}
-            onExpandedChange={(isExpanded) =>
-              setExpandedId(isExpanded ? question.id : null)
-            }
-            onTabChange={setTab}
-            onTextChange={(text) => change(question.id, { text })}
-            onExplanationChange={(explanation) =>
-              change(question.id, { explanation })
-            }
-            onCategoryChange={(categoryId) =>
-              change(question.id, { categoryId })
-            }
-            onDuplicate={() => undefined}
-            onDelete={() =>
-              setList((current) =>
-                current.filter(({ id }) => id !== question.id),
+        <EditorSortableList
+          listId="questions"
+          ids={list.map(({ id }) => id)}
+          getLabel={(id) =>
+            `Pytanie ${list.findIndex((each) => each.id === id) + 1}`
+          }
+          onReorder={reorder}
+          renderItem={(id, controls) => {
+            const question = list.find((each) => each.id === id);
+
+            return (
+              question && (
+                <QuestionCard
+                  question={question}
+                  controls={controls}
+                  categories={categories}
+                  issues={issues[question.id]}
+                  isExpanded={question.id === expandedId}
+                  tab={tab}
+                  isReadOnly={isReadOnly}
+                  renderPanel={renderQuestionPanel}
+                  onExpandedChange={(isExpanded) =>
+                    setExpandedId(isExpanded ? question.id : null)
+                  }
+                  onTabChange={setTab}
+                  onTextChange={(text) => change(question.id, { text })}
+                  onExplanationChange={(explanation) =>
+                    change(question.id, { explanation })
+                  }
+                  onCategoryChange={(categoryId) =>
+                    change(question.id, { categoryId })
+                  }
+                  onDuplicate={() => undefined}
+                  onDelete={() =>
+                    setList((current) =>
+                      current.filter(({ id }) => id !== question.id),
+                    )
+                  }
+                />
               )
-            }
-          />
-        ))}
+            );
+          }}
+        />
       </div>
     </EditorDragAndDrop>
   );
