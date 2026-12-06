@@ -1,0 +1,40 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { MemoryRouter } from "react-router";
+import { INITIAL_VIEWPORTS } from "storybook/viewport";
+
+import { HOME_HIGHLIGHTED_QUIZ_SLUGS } from "@/constants/home";
+import { QUIZ_CATALOGUE } from "@/constants/quiz-catalogue";
+
+import { HomeFeatured } from "./HomeFeatured";
+
+const HIGHLIGHTED = QUIZ_CATALOGUE.filter((quiz) =>
+  HOME_HIGHLIGHTED_QUIZ_SLUGS.includes(quiz.slug),
+);
+
+const meta = {
+  title: "Home/HomeFeatured",
+  component: HomeFeatured,
+  // The cards are links, which need a router; the decorator adds nothing
+  // visible.
+  decorators: [
+    (Story) => (
+      <MemoryRouter>
+        <Story />
+      </MemoryRouter>
+    ),
+  ],
+  parameters: {
+    viewport: { options: INITIAL_VIEWPORTS },
+  },
+  args: { quizzes: HIGHLIGHTED },
+} satisfies Meta<typeof HomeFeatured>;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+export const Desktop: Story = {};
+
+export const Phone: Story = {
+  globals: { viewport: { value: "mobile1", isRotated: false } },
+};
