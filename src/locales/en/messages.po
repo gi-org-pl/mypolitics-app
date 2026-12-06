@@ -17,6 +17,10 @@ msgctxt "checkpoint-position-puzzle-miss"
 msgid "Najbliżej Ciebie jest inna postać. Która? To się okaże w wynikach."
 msgstr "Another character is closest to you. Which one? The results will tell."
 
+#. placeholder {0}: agree.count
+msgid "Wszystkie zgodne ({0})"
+msgstr "All in agreement ({0})"
+
 #. placeholder {0}: error.width
 #. placeholder {1}: error.height
 msgid "Ten obraz ma {0} × {1} px."
@@ -28,6 +32,12 @@ msgstr "For now, sending changes the quiz only in this browser. It will reach th
 msgctxt "checkpoint-new-trait"
 msgid "Nowość w kolekcji"
 msgstr "New in the collection"
+
+msgid "Dodany"
+msgstr "Added"
+
+msgid "Kategorie"
+msgstr "Categories"
 
 msgid "Nie ma takiego szkicu"
 msgstr "There is no such draft"
@@ -41,17 +51,29 @@ msgstr "My quizzes"
 #~ msgid "Usunie się też z:"
 #~ msgstr "It is also removed from:"
 
+msgid "Wymieńcie się identyfikatorami wyników i zobaczcie, gdzie się różnicie."
+msgstr "Swap the identifiers of your results and see where you differ."
+
 msgid "Dalej"
 msgstr "Continue"
 
 msgid "Panel debugowania"
 msgstr "Debug panel"
 
+msgid "Pasek od 0 do 100% dla jednej orientacji"
+msgstr "A bar from 0 to 100% for one orientation"
+
 msgid "Rozpocznij"
 msgstr "Start"
 
 msgid "Rozpocznij quiz"
 msgstr "Start the quiz"
+
+msgid "Ty i dwoje znajomych zbliżacie się na dwóch osiach, a potem widać, w ilu procentach się zgadzacie."
+msgstr "You and two friends move closer on two axes, and then it shows how much you agree, in percent."
+
+msgid "Porównasz się ze znajomymi."
+msgstr "You will compare yourself with friends."
 
 msgid "Coś poszło nie tak"
 msgstr "Something went wrong"
@@ -83,6 +105,9 @@ msgctxt "survey question: explanation trigger phrase"
 msgid "to"
 msgstr "is"
 
+msgid "Przykład {number}"
+msgstr "Example {number}"
+
 msgid "Ranking"
 msgstr "Ranking"
 
@@ -95,12 +120,18 @@ msgstr "+4,000,000 people"
 msgid "porównanie z {name}: {value}%"
 msgstr "compared with {name}: {value}%"
 
+msgid "Jak to działa"
+msgstr "How it works"
+
 msgid "Słowniczek"
 msgstr "Glossary"
 
 #. The provider's name after a preposition
 #~ msgid "X"
 #~ msgstr "X"
+
+msgid "Przykładowe wyniki"
+msgstr "Example results"
 
 msgid "Cele przetwarzania Twoich danych"
 msgstr "Purposes of processing your data"
@@ -120,8 +151,14 @@ msgstr "Ready to send · saved"
 msgid "Pokaż krótki opis"
 msgstr "Show the short description"
 
+msgid "Strona wyniku ma tylko nagłówek"
+msgstr "The result page has only its header"
+
 #~ msgid "Zaloguj się przez {ownerName}"
 #~ msgstr "Sign in with {ownerName}"
+
+msgid "Zobaczysz, gdzie stoisz na mapie poglądów."
+msgstr "You will see where you stand on the map of views."
 
 msgctxt "checkpoint-position-puzzle-ask"
 msgid "Czas na typowanie"
@@ -145,12 +182,24 @@ msgstr "Load the saved draft"
 msgid "Milionom Polek i Polaków pomogliśmy poszerzyć świadomość polityczną poprzez quizy światopoglądowe."
 msgstr "We have helped millions of Poles broaden their political awareness through worldview quizzes."
 
+msgid "Zgodność par"
+msgstr "Agreement of pairs"
+
 msgctxt "checkpoint-stats-against"
 msgid "Rzadki okaz"
 msgstr "A rare specimen"
 
+msgid "Link skopiowany"
+msgstr "Link copied"
+
 msgid "Lider"
 msgstr "Leader"
+
+msgid "Ustawienia modułu: {name}"
+msgstr "Module settings: {name}"
+
+msgid "Zapisz nazwę"
+msgstr "Save the name"
 
 msgid "Pozostałe pytania w kategorii: {count}"
 msgstr "Questions left in the category: {count}"
@@ -167,6 +216,9 @@ msgstr "Compass"
 msgctxt "checkpoint-axis-puzzle-ask"
 msgid "Która strona tej osi jest Ci bliższa? Wybierz jedną!"
 msgstr "Which side of this axis is closer to you? Pick one!"
+
+msgid "Poznasz tożsamość, która najlepiej Cię opisuje."
+msgstr "You will meet the identity that describes you best."
 
 msgid "Wycofać quiz ze sprawdzania?"
 msgstr "Withdraw the quiz from review?"
@@ -215,6 +267,9 @@ msgctxt "checkpoint-axis-puzzle-hit"
 msgid "Trafione!"
 msgstr "Spot on!"
 
+msgid "Brakuje: wybierz orientacje"
+msgstr "Missing: pick orientations"
+
 msgid "Tego szkicu nie da się otworzyć"
 msgstr "This draft cannot be opened"
 
@@ -234,8 +289,18 @@ msgctxt "checkpoint-nolan-path-full"
 msgid "Wszystkie ćwiartki kompasu są już za Tobą."
 msgstr "All the quadrants of the compass are behind you now."
 
+#. placeholder {0}: category.questionCount
+msgid "Pytania w kategorii: {0}"
+msgstr "Questions in the category: {0}"
+
+msgid "Znajomi w porównaniu"
+msgstr "Friends in the comparison"
+
 msgid "Przejdź do pełnego dokumentu"
 msgstr "Skip to the full document"
+
+msgid "Wpisz treść nowego pytania"
+msgstr "Type the text of a new question"
 
 msgid "Postacie"
 msgstr "Characters"
@@ -250,6 +315,9 @@ msgstr "You are halfway there"
 msgid "Szkic jest zapisany tylko w tej przeglądarce. Żeby go przenieść albo zachować, <0>wyeksportuj go</0>."
 msgstr "This draft is saved in this browser only. To move it or keep it, <0>export it</0>."
 
+msgid "Nie udało się wczytać wyniku: {list}"
+msgstr "We could not load the result of: {list}"
+
 msgid "Widok porównania"
 msgstr "Comparison view"
 
@@ -259,6 +327,12 @@ msgstr "Loading the draft…"
 msgctxt "checkpoint-stats-against"
 msgid "Tezę „{thesis}” odrzuca tylko {percent}% osób. Ty też."
 msgstr "Only {percent}% of people reject the thesis “{thesis}”. So do you."
+
+msgid "{lowest}-{highest}%"
+msgstr "{lowest}-{highest}%"
+
+msgid "Brakuje: wybierz oś poziomą i pionową"
+msgstr "Missing: pick a horizontal and a vertical axis"
 
 msgid "Możliwy wynik quizu z najwyższym procentem dopasowania, pokazany jako postać z opisem. Od 80% to dopasowanie, od 50% dopasowanie częściowe. Pozostałe wyniki z ich procentami można rozwinąć w rankingu."
 msgstr "The possible result of the quiz with the highest match, shown as a character with a description. From 80% it is a match, from 50% a partial match. The other results, with their percentages, can be opened in the ranking."
@@ -298,6 +372,9 @@ msgstr "With this error we open the eyes of the doubters! We say: this is our er
 msgid "Wyślij i zobacz wyniki"
 msgstr "Send and see results"
 
+msgid "Jedna z {identityCount} tożsamości, z opisem i dopasowaniem w procentach."
+msgstr "One of {identityCount} identities, with a description and a match in percent."
+
 msgid "<0>Stoik, hedonista czy pragmatyk?</0> Odkryj nurt filozoficzny, który najlepiej opisuje Twoje podejście do życia."
 msgstr "<0>Stoic, hedonist or pragmatist?</0> Discover the school of philosophy that best describes your approach to life."
 
@@ -330,14 +407,26 @@ msgstr "{value}% confidence"
 msgid "Pasek dzieli się między dwa bieguny osi: im bliżej Ci do jednego, tym większa jego część."
 msgstr "The bar splits between the two poles of the axis: the closer you are to one, the larger its part."
 
+msgid "Co się o sobie dowiesz"
+msgstr "What you will learn about yourself"
+
+msgid "Cechy zdobyte w odpowiedziach"
+msgstr "Traits earned in the answers"
+
 msgid "Podstawy"
 msgstr "Basics"
+
+msgid "{questionCount, plural, one {Ma # pytanie.} few {Ma # pytania.} many {Ma # pytań.} other {Ma # pytania.}}"
+msgstr "{questionCount, plural, one {It has # question.} other {It has # questions.}}"
 
 msgid "Pokaż kategorię: {name}"
 msgstr "Show category: {name}"
 
 msgid "Do czasu decyzji quiz jest zablokowany. Jeśli zechcesz coś poprawić, wycofaj go - wróci do szkicu."
 msgstr "Until the decision the quiz is locked. If you want to change something, withdraw it - it goes back to a draft."
+
+msgid "{count}+ rozwiązań"
+msgstr "{count}+ completions"
 
 msgid "Adres e-mail w sprawach serwisu i danych osobowych."
 msgstr "E-mail address for questions about the service and personal data."
@@ -374,6 +463,12 @@ msgctxt "checkpoint-position-puzzle-ask"
 msgid "Jedna z tych postaci jest teraz najbliżej Twoich odpowiedzi. Która?"
 msgstr "One of these characters is closest to your answers right now. Which one?"
 
+msgid "Ideologie"
+msgstr "Ideologies"
+
+msgid "Zmień nazwę: {name}"
+msgstr "Rename: {name}"
+
 msgid "Wczytujemy wynik…"
 msgstr "Loading the result…"
 
@@ -389,6 +484,9 @@ msgstr "Preferences"
 msgid "Przesuń, aby usunąć"
 msgstr "Slide to delete"
 
+msgid "Zgoda"
+msgstr "Agreement"
+
 msgid "Tworzenie eksperymentów A/B w celu testowania różnych wariantów i poprawy efektywności."
 msgstr "Running A/B experiments to test variants and improve effectiveness."
 
@@ -398,11 +496,17 @@ msgstr "City of 200,000 to 500,000 residents"
 msgid "Dodaj orientację: {targetName}"
 msgstr "Add an orientation: {targetName}"
 
+msgid "Orientacje od najlepiej dopasowanej"
+msgstr "Orientations from the best match down"
+
 msgid "To jest Twój identyfikator."
 msgstr "This is your own identifier."
 
 msgid "Rozdajemy 100 milionów"
 msgstr "Handing out 100 million"
+
+msgid "Dodaj moduły, np. ranking orientacji albo kompas."
+msgstr "Add modules, e.g. a ranking of orientations or a compass."
 
 msgid "Dół"
 msgstr "Bottom"
@@ -418,6 +522,10 @@ msgstr "Withdraw"
 
 #~ msgid "Wynik jednej orientacji na skali od 0 do 100%."
 #~ msgstr "The score of one orientation on a scale from 0 to 100%."
+
+#. placeholder {0}: counts[DifferenceFilter.All]
+msgid "Wszystkie {0}"
+msgstr "All {0}"
 
 msgid "Najważniejsze punkty"
 msgstr "Key points"
@@ -437,8 +545,14 @@ msgstr "Question {first} moved you {moves}."
 msgid "Wieś"
 msgstr "Village"
 
+msgid "Tu się wszyscy zgadzają"
+msgstr "Where they all agree"
+
 msgid "Jakie miałbyś poglądy tysiące lat temu?"
 msgstr "What would your views have been thousands of years ago?"
+
+msgid "Dostajesz wynik"
+msgstr "You get a result"
 
 msgid "Waga odpowiedzi: ×{shown}"
 msgstr "Answer weight: ×{shown}"
@@ -466,6 +580,13 @@ msgstr "See also:"
 msgid "Otwórz menu nawigacji"
 msgstr "Open navigation menu"
 
+msgid "Zobaczysz, co jest Ci najbliższe, i jak daleko do reszty."
+msgstr "You will see what is closest to you, and how far the rest is."
+
+#. placeholder {0}: other.name
+msgid "i <0>{0}</0>"
+msgstr "and <0>{0}</0>"
+
 msgid "Sprawdź połączenie z internetem i spróbuj ponownie."
 msgstr "Check your internet connection and try again."
 
@@ -488,6 +609,9 @@ msgstr "Go back"
 msgid "Stopień odpowiedzi: {name}"
 msgstr "Answer step: {name}"
 
+msgid "Kategoria"
+msgstr "Category"
+
 msgid "Pasek od 0 do 100% dla jednego możliwego wyniku quizu. Jego długość to punkty zdobyte w odpowiedziach podzielone przez najwięcej punktów, jakie ten wynik mógł zdobyć. Pionowa kreska, jeśli jest, to punkt odniesienia wybrany przez autora quizu."
 msgstr "A bar from 0 to 100% for one possible result of the quiz. Its length is the points earned in the answers divided by the most points this result could earn. A vertical line, if there is one, is a reference point the quiz author chose."
 
@@ -506,6 +630,9 @@ msgstr "City of 50,000 to 200,000 residents"
 
 msgid "{minor}: prawie bez wpływu."
 msgstr "{minor}: hardly any effect."
+
+msgid "Tak może wyglądać Twój wynik"
+msgstr "This is what your result can look like"
 
 msgid "Stopień odpowiedzi"
 msgstr "Answer step"
@@ -533,6 +660,9 @@ msgstr "How the myPolitics algorithm works (PDF)"
 msgid "Wyłącz tryb debugowania"
 msgstr "Turn debug mode off"
 
+msgid "brak odpowiedzi"
+msgstr "no answer"
+
 #~ msgid "Strona internetowa"
 #~ msgstr "Website"
 
@@ -558,8 +688,18 @@ msgctxt "checkpoint-position-puzzle-hit"
 msgid "Na tym etapie quizu najbliżej Ciebie jest {position}."
 msgstr "At this stage of the quiz the closest to you is {position}."
 
+#. placeholder {0}: counts[DifferenceFilter.Agreement]
+msgid "Zgodne {0}"
+msgstr "In agreement {0}"
+
 msgid "Nowa"
 msgstr "New"
+
+msgid "Dodaj <0>moduł</0>"
+msgstr "Add a <0>module</0>"
+
+msgid "Tożsamości quizu"
+msgstr "The quiz's identities"
 
 msgctxt "checkpoint-axis-closeness-double"
 msgid "Tego już jesteśmy pewni"
@@ -567,6 +707,9 @@ msgstr "Of this we are sure"
 
 msgid "Spróbuj ponownie"
 msgstr "Try again"
+
+msgid "Dodaj znajomego"
+msgstr "Add a friend"
 
 #~ msgid "Orientacje od najbliższej do najdalszej, każda z wynikiem w procentach."
 #~ msgstr "Orientations from the closest to the farthest, each with its score in percent."
@@ -620,6 +763,9 @@ msgstr "You are in a small group"
 msgid "Kategoria osi"
 msgstr "Axis category"
 
+msgid "{count, plural, one {# różna} few {# różne} many {# różnych} other {# różnych}}"
+msgstr "{count, plural, one {# different} other {# different}}"
+
 msgctxt "checkpoint-stats-for"
 msgid "Tezę „{thesis}” popiera tylko {percent}% osób. Ty też."
 msgstr "Only {percent}% of people support the thesis “{thesis}”. So do you."
@@ -657,6 +803,9 @@ msgstr "Answers as JSON"
 
 msgid "Waga"
 msgstr "Weight"
+
+msgid "Kilka osi jedna pod drugą"
+msgstr "Several axes, one under another"
 
 msgid "Mapa z dwóch osi: poziomej i pionowej. Na każdej osi procent jednej strony odejmuje się od procentu drugiej i to wyznacza położenie punktu. Im dalej od środka leży punkt, tym wyraźniej wynik skłania się ku stronom osi, a ćwiartka mówi, ku którym."
 msgstr "A map made of two axes: horizontal and vertical. On each axis, the percentage of one side is subtracted from that of the other, and this places the point. The farther the point is from the centre, the more clearly the result leans towards the sides of the axes; the quarter tells which ones."
@@ -733,6 +882,9 @@ msgstr "Signing in with {inflectedName} did not work. Try again in a moment or c
 msgid "Spis treści"
 msgstr "Contents"
 
+msgid "Brak osi kompasu"
+msgstr "No compass axes"
+
 msgid "Osie"
 msgstr "Axes"
 
@@ -759,11 +911,17 @@ msgstr "+12K people"
 msgid "Kiedyś to było... no właśnie, jak?"
 msgstr "Those were the days... but what were they like?"
 
+msgid "Usuń kategorię: {name}"
+msgstr "Delete category: {name}"
+
 msgid "Jesteśmy za, a nawet przeciw"
 msgstr "We are for, and even against"
 
 msgid "Quiz czeka na sprawdzenie"
 msgstr "The quiz is waiting for review"
+
+msgid "Dołącz do porównania"
+msgstr "Join the comparison"
 
 msgid "Orientacja seksualna"
 msgstr "Sexual orientation"
@@ -780,11 +938,20 @@ msgstr "Friend"
 msgid "Szkic zmienił się w innej karcie"
 msgstr "The draft changed in another tab"
 
+msgid "Widoczna dla uczestnika: {name}"
+msgstr "Shown to the taker: {name}"
+
 msgid "To nie są odpowiedzi w formacie JSON."
 msgstr "These are not answers in JSON."
 
+msgid "Quiz myPolitics"
+msgstr "myPolitics quiz"
+
 msgid "Szkic · zapisano"
 msgstr "Draft · saved"
+
+msgid "Kawałki w kolorach quizu składają się w awatar tożsamości, a pod nim pojawia się jej nazwa i dopasowanie."
+msgstr "Pieces in the quiz's colours come together into an identity's avatar, and its name and match appear under it."
 
 msgid "{direction} o {amount}"
 msgstr "{direction} by {amount}"
@@ -792,11 +959,17 @@ msgstr "{direction} by {amount}"
 msgid "Archetyp"
 msgstr "Archetype"
 
+msgid "Dodaj swój wynik"
+msgstr "Add your result"
+
 msgid "Statystyki: {name}"
 msgstr "Statistics: {name}"
 
 msgid "Styl"
 msgstr "Style"
+
+msgid "Wróć do grupy"
+msgstr "Back to the group"
 
 msgid "Wróć do grup"
 msgstr "Back to groups"
@@ -811,6 +984,9 @@ msgstr "Google"
 msgid "Wycofaj, aby edytować"
 msgstr "Withdraw to edit"
 
+msgid "Tytuł modułu"
+msgstr "Module title"
+
 msgid "Najpierw zaloguj się"
 msgstr "Sign in first"
 
@@ -820,8 +996,14 @@ msgstr "Enter the name we will sign your quizzes with."
 msgid "Zobacz przykładowy quiz"
 msgstr "See a sample quiz"
 
+msgid "Inne orientacje"
+msgstr "Other orientations"
+
 msgid "Inne"
 msgstr "Other"
+
+msgid "Pokaż cały wynik"
+msgstr "Show the whole result"
 
 msgid "Lista możliwych wyników quizu od najlepiej do najsłabiej dopasowanego. Przy każdym jest procent: punkty zdobyte w odpowiedziach podzielone przez najwięcej punktów, jakie ten wynik mógł zdobyć w quizie. Gdy lista jest podzielona na kategorie pytań, procenty w każdej liczą się tylko z jej pytań."
 msgstr "A list of the possible results of the quiz, from the best to the weakest match. Each has a percentage: the points earned in the answers divided by the most points this result could earn in the quiz. When the list is split into question categories, the percentages in each count only its questions."
@@ -856,8 +1038,14 @@ msgstr "<0>Any questions?</0> Get in touch!"
 msgid "Dbamy o Twoją prywatność. Dane z konta Google (w tym adres e-mail) nigdy nie będą powiązane z danymi o Twoich poglądach."
 msgstr "We care about your privacy. The data of your Google account (including your e-mail address) will never be linked to data about your views."
 
+msgid "Odpowiedzi"
+msgstr "Answers"
+
 msgid "Oś"
 msgstr "Axis"
+
+msgid "Strona wyniku nie ma jeszcze modułów"
+msgstr "The result page has no modules yet"
 
 msgid "Z orientacją"
 msgstr "With an orientation"
@@ -872,6 +1060,9 @@ msgstr "Spot on!"
 msgid "Moduł wyniku"
 msgstr "Result module"
 
+msgid "Tu się różnicie"
+msgstr "Where you differ"
+
 msgid "Usuń obraz"
 msgstr "Remove the image"
 
@@ -883,6 +1074,9 @@ msgstr "Continue with Google"
 
 msgid "Czeka na sprawdzenie. Edycja wróci po wycofaniu."
 msgstr "Waiting for review. Editing comes back once you withdraw it."
+
+msgid "{firstName} i {secondName}: {score}%"
+msgstr "{firstName} and {secondName}: {score}%"
 
 msgid "Kopiuj odpowiedzi"
 msgstr "Copy answers"
@@ -899,6 +1093,9 @@ msgstr "We could not find this result."
 msgctxt "checkpoint-stats-for"
 msgid "Niewielu Was"
 msgstr "There are few of you"
+
+msgid "Dodaj moduł"
+msgstr "Add a module"
 
 msgid "Wszystkie pytania są za Tobą."
 msgstr "Every question is done."
@@ -923,6 +1120,9 @@ msgstr "Now that is interesting!"
 msgid "Stwórz własny"
 msgstr "Create your own"
 
+msgid "Treść nowego pytania"
+msgstr "New question text"
+
 msgctxt "checkpoint-new-trait"
 msgid "A to niespodzianka!"
 msgstr "Now that is a surprise!"
@@ -935,6 +1135,10 @@ msgstr "Your data stays completely anonymous."
 
 msgid "Tej strony nie ma w myPolitics. Wróć na stronę główną i wybierz quiz, który pokaże, jakie masz poglądy polityczne."
 msgstr "This page does not exist on myPolitics. Go back to the home page and pick a quiz that shows what your political views are."
+
+#. placeholder {0}: entries.length
+msgid "Pokaż wszystkie ({0})"
+msgstr "Show all ({0})"
 
 #. placeholder {0}: top.tiedCount
 msgid "{0, plural, one {i jeszcze # odpowiedź o tej samej sile} few {i jeszcze # odpowiedzi o tej samej sile} many {i jeszcze # odpowiedzi o tej samej sile} other {i jeszcze # odpowiedzi o tej samej sile}}"
@@ -985,6 +1189,12 @@ msgstr "Identity"
 msgid "Pytanie {0}"
 msgstr "Question {0}"
 
+msgid "bez nazwy"
+msgstr "unnamed"
+
+msgid "Różnice"
+msgstr "Differences"
+
 msgid "{label} (otwiera się w nowej karcie)"
 msgstr "{label} (opens in a new tab)"
 
@@ -1009,6 +1219,10 @@ msgstr "Your account could not be saved. Please try again."
 
 msgid "Cechy: zdobyte świecą w swoim kolorze, pozostałe zostają szare."
 msgstr "Traits: the earned ones light up in their colour, the others stay grey."
+
+#. placeholder {0}: deleted.name
+msgid "Usunąć kategorię „{0}”?"
+msgstr "Delete the category “{0}”?"
 
 msgctxt "checkpoint-axis-puzzle-ask"
 msgid "Sprawdźmy intuicję"
@@ -1092,6 +1306,9 @@ msgstr "So far the character closest to your answers is {position}."
 #~ msgid "Dbamy o Twoją prywatność. Dane z konta X (w tym adres e-mail) nigdy nie będą powiązane z danymi o Twoich poglądach."
 #~ msgstr "We care about your privacy. The data of your X account (including your e-mail address) will never be linked to data about your views."
 
+msgid "Pytania zostaną, ale bez kategorii - wybierzesz im nową."
+msgstr "The questions stay, without a category - you will pick a new one for them."
+
 msgid "Przejdź"
 msgstr "Go"
 
@@ -1103,6 +1320,9 @@ msgstr "+20K people"
 
 #~ msgid "Wszystkie teksty quizu w tym języku"
 #~ msgstr "All the quiz's texts in this language"
+
+msgid "Od razu, bez rejestracji."
+msgstr "Right away, without signing up."
 
 msgid "Nie zapisano"
 msgstr "Not saved"
@@ -1117,6 +1337,10 @@ msgstr "Category: <0>{0}</0>"
 msgid "Build"
 msgstr "Build"
 
+#. placeholder {0}: Math.round(value)
+msgid "porównanie z {name}: {0}%"
+msgstr "compared with {name}: {0}%"
+
 msgid "Tak podpiszemy Twoje quizy. Nazwę zmienisz później w ustawieniach konta."
 msgstr "This is how we will sign your quizzes. You can change the name later in your account settings."
 
@@ -1125,6 +1349,12 @@ msgstr "{title}:"
 
 msgid "Wolę nie podawać"
 msgstr "I prefer not to say"
+
+msgid "Tu się różnią"
+msgstr "Where they differ"
+
+msgid "Porównujesz się"
+msgstr "You compare yourself"
 
 msgid "Jawny opis algorytmu, który dopasowuje odpowiedzi do poglądów."
 msgstr "The public description of the algorithm that matches answers to views."
@@ -1151,6 +1381,9 @@ msgstr "Results: {type}"
 msgid "Wypróbuj"
 msgstr "Try it"
 
+msgid "Dodaj kategorię"
+msgstr "Add a category"
+
 msgid "Klocek strony z wynikami: nagłówek, ranking, pojedyncza oś, oś dwustronna, zestaw osi, kompas, archetyp albo cechy."
 msgstr "A block of the results page: a header, a ranking, a single axis, a two-sided axis, an axis set, a compass, an archetype or traits."
 
@@ -1159,6 +1392,9 @@ msgstr "Add questions (at least 3)"
 
 msgid "Statystyki"
 msgstr "Statistics"
+
+msgid "Brakuje: wybierz osie"
+msgstr "Missing: pick axes"
 
 msgid "Wpisz treść odpowiedzi"
 msgstr "Enter the answer text"
@@ -1174,6 +1410,9 @@ msgstr "Turn off"
 
 msgid "Jaka filozofia Cię reprezentuje?"
 msgstr "Which philosophy represents you?"
+
+msgid "Dodaj osobę"
+msgstr "Add a person"
 
 msgid "Biegun"
 msgstr "Pole"
@@ -1198,6 +1437,9 @@ msgstr "Back to categories"
 
 msgid "{trait} - tylko {name}"
 msgstr "{trait} - only {name}"
+
+msgid "{firstName} i {secondName}: brak wyniku"
+msgstr "{firstName} and {secondName}: no score"
 
 msgctxt "checkpoint-stats-for"
 msgid "Należysz do {percent}% osób, które popierają tezę „{thesis}”."
@@ -1231,6 +1473,9 @@ msgstr "To create an account, accept the Terms and the Privacy policy."
 msgid "lekko"
 msgstr "slightly"
 
+msgid "Nazwa kategorii"
+msgstr "Category name"
+
 msgid "Dzielimy przez zero"
 msgstr "Dividing by zero"
 
@@ -1253,8 +1498,14 @@ msgstr "{name} is close to you"
 msgid "Odpowiadaj jako"
 msgstr "Answer as"
 
+msgid "Kategoria nowego pytania: {name}"
+msgstr "New question's category: {name}"
+
 msgid "Wyniki"
 msgstr "Results"
+
+msgid "Rozwiąż quiz"
+msgstr "Take the quiz"
 
 msgctxt "checkpoint-axis-closeness-single"
 msgid "To już wiemy"
@@ -1277,6 +1528,10 @@ msgstr "Axis set"
 
 msgid "Zwiń"
 msgstr "Collapse"
+
+#. placeholder {0}: others.length
+msgid "{0, plural, one {i # osoba} few {i # osoby} many {i # osób} other {i # osoby}}"
+msgstr "{0, plural, one {and # person} other {and # people}}"
 
 msgid "Prawie koniec!"
 msgstr "Almost done!"
@@ -1319,6 +1574,9 @@ msgstr "All"
 msgid "Odpowiedź bez treści"
 msgstr "Answer without text"
 
+msgid "Sprawdź, gdzie jesteś"
+msgstr "See where you stand"
+
 msgid "Zamknij menu nawigacji"
 msgstr "Close navigation menu"
 
@@ -1341,6 +1599,9 @@ msgstr "Now {0}×"
 
 msgid "Waga odpowiedzi"
 msgstr "Answer weight"
+
+msgid "Podobne quizy"
+msgstr "Similar quizzes"
 
 msgctxt "checkpoint-position-puzzle-ask"
 msgid "Jak myślisz?"
@@ -1369,6 +1630,10 @@ msgstr "© {currentYear}"
 msgid "Upuszczono {0} na: {1}."
 msgstr "Dropped {0} on: {1}."
 
+#. placeholder {0}: counts[DifferenceFilter.Difference]
+msgid "Różnice {0}"
+msgstr "Differences {0}"
+
 msgid "Przeliczamy jeszcze raz"
 msgstr "Counting once more"
 
@@ -1381,6 +1646,9 @@ msgstr "myPolitics"
 
 msgid "Ten sam stopień skali co odpowiedź wyżej"
 msgstr "The same scale step as an answer above"
+
+msgid "Dwie przeciwne strony i wynik między nimi"
+msgstr "Two opposite sides and the result between them"
 
 msgid "Sprawdź swoje poglądy w darmowych quizach politycznych myPolitics. Poznaj swoją ideologię, najbliższą partię i porównaj wynik ze znajomymi."
 msgstr "Check your views in the free political quizzes of myPolitics. Discover your ideology and your closest party, and compare the result with friends."
@@ -1400,17 +1668,29 @@ msgstr "A friend's result identifier"
 msgid "Pionowa w kompasie"
 msgstr "Vertical in the compass"
 
+msgid "Zgadzają się w {score}%"
+msgstr "They agree on {score}%"
+
 msgid "Rozwiń"
 msgstr "Expand"
 
 msgid "5 min"
 msgstr "5 min"
 
+msgid "Brak osi"
+msgstr "No axes"
+
 msgid "Adres e-mail"
 msgstr "E-mail address"
 
 msgid "Od ×1 do ×4: ile punktów daje odpowiedź. Wynik orientacji to suma punktów podzielona przez największą sumę, jaką ta orientacja może zdobyć w tym quizie."
 msgstr "From ×1 to ×4: how many points an answer gives. An orientation's score is its sum of points divided by the largest sum it can get in this quiz."
+
+msgid "Przenieś moduł: {name}"
+msgstr "Move module: {name}"
+
+msgid "Nazwa: {name}"
+msgstr "Name: {name}"
 
 msgid "Mój identyfikator wyników"
 msgstr "My result identifier"
@@ -1444,6 +1724,9 @@ msgstr "Search by name"
 msgid "6 min"
 msgstr "6 min"
 
+msgid "i"
+msgstr "and"
+
 msgid "{name}: {value}%"
 msgstr "{name}: {value}%"
 
@@ -1476,6 +1759,12 @@ msgstr "Nothing matches the search."
 msgid "Regulamin"
 msgstr "Terms"
 
+msgid "Usunąć kategorię bez nazwy?"
+msgstr "Delete the unnamed category?"
+
+msgid "Odpowiadasz"
+msgstr "You answer"
+
 msgid "Wersja {version} z {day}"
 msgstr "Version {version} of {day}"
 
@@ -1501,11 +1790,17 @@ msgstr "This axis names the group"
 msgid "Orientacja"
 msgstr "Orientation"
 
+msgid "{count, plural, one {# bez odpowiedzi} other {# bez odpowiedzi}}"
+msgstr "{count, plural, one {# without an answer} other {# without an answer}}"
+
 msgid "Grupa pytań, np. Transport. Znaczenie mnoży punkty wszystkich pytań w kategorii: ¼× prawie się nie liczy, 2× liczy się podwójnie."
 msgstr "A group of questions, e.g. Transport. The importance multiplies the points of all questions in the category: ¼× barely counts, 2× counts double."
 
 msgid "Quiz może mieć kilka wersji językowych. Główny język jest wersją, z której tłumaczysz."
 msgstr "A quiz can have several language versions. The main language is the version you translate from."
+
+msgid "Na tezy, w swoim tempie."
+msgstr "To statements, at your own pace."
 
 msgid "Wynik nie jest jeszcze gotowy"
 msgstr "The result is not ready yet"
@@ -1545,6 +1840,9 @@ msgstr "Disagreement"
 msgid "Wymień się identyfikatorami wyników ze znajomym, aby porównać wzajemnie swoje odpowiedzi."
 msgstr "Swap result identifiers with a friend to compare your answers."
 
+msgid "Ze znajomymi, kiedy chcesz."
+msgstr "With friends, whenever you want."
+
 msgid "Pełny opis"
 msgstr "Full description"
 
@@ -1553,6 +1851,9 @@ msgstr "{blockingCount, plural, one {Complete # thing to send} few {Complete # t
 
 msgid "Zaloguj się"
 msgstr "Sign in"
+
+msgid "Kategoria nowego pytania"
+msgstr "New question's category"
 
 msgid " i "
 msgstr " and "
@@ -1586,11 +1887,17 @@ msgstr "Visit our Facebook profile"
 msgid "Postęp quizu"
 msgstr "Quiz progress"
 
+msgid "Odpowiedzi na {answered} z {total} pytań"
+msgstr "Answers to {answered} of {total} questions"
+
 msgid "Wyloguj się"
 msgstr "Sign out"
 
 msgid "Miejsca"
 msgstr "Places"
+
+msgid "Najlepszy wynik jako postać z opisem"
+msgstr "The best result as a character with a description"
 
 msgid "Odpowiedzi prawie nie przesunęły pozycji."
 msgstr "The answers hardly moved the position."
@@ -1608,6 +1915,9 @@ msgctxt "checkpoint-axis-closeness-single"
 msgid "Skala „{orientation}”: jak dotąd wysoki wynik."
 msgstr "The “{orientation}” scale: a high score so far."
 
+msgid "Poprzednie tożsamości"
+msgstr "Previous identities"
+
 msgctxt "checkpoint-position-puzzle-hit"
 msgid "Jest!"
 msgstr "Got it!"
@@ -1617,6 +1927,9 @@ msgstr "Against"
 
 #~ msgid "Kilka osi jedna pod drugą, każda ze znacznikiem wyniku uczestnika."
 #~ msgstr "Several axes one under another, each with a marker of the participant's result."
+
+msgid "Nie udało się skopiować. Zaznacz link i skopiuj go ręcznie."
+msgstr "Copying failed. Select the link and copy it by hand."
 
 msgid "Nie udało się odczytać obrazu."
 msgstr "The image could not be read."
@@ -1640,8 +1953,15 @@ msgctxt "checkpoint-halfway"
 msgid "Do końca quizu zostało ok. {minutes} min."
 msgstr "About {minutes} min. left until the end of the quiz."
 
+#. placeholder {0}: friend.name
+msgid "Usuń z porównania: {0}"
+msgstr "Remove from the comparison: {0}"
+
 msgid "Znaczenie kategorii"
 msgstr "Category importance"
+
+msgid "Pytania i osie zostaną, ale bez kategorii - wybierzesz im nową."
+msgstr "The questions and axes stay, without a category - you will pick a new one for them."
 
 msgid "Dodaj skalę zgadzam się / nie zgadzam"
 msgstr "Add the agree / disagree scale"
@@ -1727,12 +2047,15 @@ msgstr "Add a language"
 msgid "Organizacje"
 msgstr "Organisations"
 
-msgid "Tylko niezgodność"
-msgstr "Only disagreements"
+#~ msgid "Tylko niezgodność"
+#~ msgstr "Only disagreements"
 
 msgctxt "checkpoint-position-puzzle-miss"
 msgid "Nie tym razem"
 msgstr "Not this time"
+
+msgid "Ukryta przed uczestnikiem"
+msgstr "Hidden from the taker"
 
 msgid "Nazwa musi mieć co najmniej 2 znaki."
 msgstr "The name needs at least 2 characters."
@@ -1767,6 +2090,12 @@ msgstr "{count, plural, one {Choose the # topic that matters most to you.} other
 
 msgid "Cofnij porównanie"
 msgstr "End the comparison"
+
+msgid "Pytanie {number}"
+msgstr "Question {number}"
+
+msgid "Osoby"
+msgstr "People"
 
 msgid "Sprawdź wyjaśnienie"
 msgstr "Check the explanation"
@@ -1807,13 +2136,22 @@ msgstr "Poles"
 msgid "Podgląd wyników quizu myPolitics"
 msgstr "Preview of the myPolitics quiz results"
 
+msgid "Centrum"
+msgstr "Centre"
+
 msgctxt "checkpoint-stats-against"
 msgid "Pod prąd"
 msgstr "Against the current"
 
+msgid "Przykładowy wynik {number} z {count}"
+msgstr "Example result {number} of {count}"
+
 msgctxt "checkpoint-axis-puzzle-ask"
 msgid "Jak myślisz?"
 msgstr "What do you think?"
+
+msgid "Odpowiedzi przesuwają kropkę po mapie poglądów, aż stanie blisko środka mapy."
+msgstr "Answers move the dot across the map of views until it settles near the middle of the map."
 
 msgid "Adres API"
 msgstr "API address"
@@ -1827,6 +2165,9 @@ msgstr "You do get around"
 
 msgid "Najważniejsze w skrócie"
 msgstr "Key points in brief"
+
+msgid "Znajomy {letter}"
+msgstr "Friend {letter}"
 
 msgid "Wybierz wszystkie cztery pola albo pomiń"
 msgstr "Pick all four fields or skip"
@@ -1863,6 +2204,10 @@ msgctxt "survey question: emphasised phrase"
 msgid "nie"
 msgstr "not"
 
+#. placeholder {0}: differ.count
+msgid "Wszystkie różnice ({0})"
+msgstr "All differences ({0})"
+
 msgid "<0>Najbardziej zaawansowany test poglądów politycznych.</0> Poznaj swoją tożsamość, najbliższą ideologię, partię i porównaj ze znajomymi!"
 msgstr "<0>The most advanced test of political views.</0> Discover your identity, your closest ideology and party, and compare with your friends!"
 
@@ -1896,6 +2241,12 @@ msgstr "Idea"
 
 msgid "albo przeciągnij tutaj"
 msgstr "or drag it here"
+
+msgid "Dwie osie - gospodarka i światopogląd - i Twoje miejsce między nimi."
+msgstr "Two axes - the economy and worldview - and your place between them."
+
+msgid "ok. {time} min"
+msgstr "about {time} min"
 
 msgid "Eksportuj tę wersję"
 msgstr "Export this version"
@@ -1990,6 +2341,9 @@ msgstr "Elections 2023"
 msgid "Dbamy o Twoją prywatność, Twoje dane osobowe (w tym adres e-mail) nigdy nie będą powiązane z danymi o Twoich poglądach."
 msgstr "We care about your privacy: your personal data (including your e-mail address) will never be linked to data about your views."
 
+msgid "Najlepszy wynik z obrazkiem i opisem"
+msgstr "The best result with its picture and description"
+
 msgid "Zwykła oś"
 msgstr "Regular axis"
 
@@ -2000,11 +2354,23 @@ msgctxt "checkpoint-stats-against"
 msgid "Jesteś w małej grupie"
 msgstr "You are in a small group"
 
+msgid "Zamknij kategorie"
+msgstr "Close categories"
+
 msgid "Ranking: paski od najbliższej do najdalszej orientacji."
 msgstr "A ranking: bars from the closest orientation to the farthest."
 
+msgid "Zgadzacie się w {score}%"
+msgstr "You agree on {score}%"
+
+msgid "Kim możesz być"
+msgstr "Who you can be"
+
 msgid "Pobierz"
 msgstr "Download"
+
+msgid "Nie ma w niej pytań ani osi."
+msgstr "It has no questions or axes."
 
 #~ msgid "Kontynuuj z X"
 #~ msgstr "Continue with X"
@@ -2066,12 +2432,21 @@ msgstr "The quiz has very many result modules"
 msgid "Prawa górna ćwiartka"
 msgstr "Top right quadrant"
 
+msgid "Ten wynik jest już w porównaniu."
+msgstr "This result is already in the comparison."
+
+msgid "Widoczna dla uczestnika"
+msgstr "Shown to the taker"
+
 msgid "{count} do uzupełnienia"
 msgstr "{count} to do"
 
 msgctxt "checkpoint-halfway"
 msgid "To już prawie koniec, pozostałe pytania zajmą ok. {minutes} min."
 msgstr "Almost done, the remaining questions will take about {minutes} min."
+
+msgid "Pełny ranking, od najbliższego do najdalszego, w procentach."
+msgstr "The full ranking, from the closest to the farthest, in percent."
 
 msgid "10 min"
 msgstr "10 min"
@@ -2081,6 +2456,9 @@ msgstr "Sign in or create an account"
 
 msgid "Wskaż orientacje w nagłówku"
 msgstr "Choose the orientations of the header"
+
+msgid "Osie zostaną, ale bez kategorii."
+msgstr "The axes stay, without a category."
 
 msgctxt "checkpoint-axis-puzzle-miss"
 msgid "No proszę"
@@ -2116,11 +2494,25 @@ msgstr "Remove: {name}"
 msgid "Dzięki Twoim odpowiedziom w tej sekcji będziemy mogli przeanalizować Twoje wyniki w przyszłości w celu poprawienia działania quizu, a także przygotowania analiz na data.mypolitics.pl."
 msgstr "Your answers in this section let us analyse results in the future, to improve the quiz and to prepare analyses on data.mypolitics.pl."
 
+msgid "Brak orientacji"
+msgstr "No orientations"
+
+msgid "Tu się wszyscy zgadzacie"
+msgstr "Where you all agree"
+
 msgid "Wpisz pełny adres e-mail, na przykład twoj@mail.com."
 msgstr "Enter a full e-mail address, for example your@mail.com."
 
 msgid "Cechy, które można zdobyć w quizie. Cechę zdobywa się, gdy każde pytanie, które jej dotyczy, ma odpowiedź dającą jej najwięcej punktów. Pominięte pytanie odbiera cechę."
 msgstr "Traits that can be earned in the quiz. A trait is earned when every question about it has an answer that gives it the most points. A skipped question takes the trait away."
+
+msgid "Rozwiąż quiz i dołącz"
+msgstr "Take the quiz and join"
+
+#. placeholder {0}: coverage.answered
+#. placeholder {1}: coverage.total
+msgid "Odpowiedzi na {0} z {1} pytań"
+msgstr "Answers to {0} of {1} questions"
 
 msgctxt "checkpoint-nolan-path-full"
 msgid "Twoja pozycja odwiedziła już każdą z czterech ćwiartek."
@@ -2134,6 +2526,9 @@ msgstr "+1.5M people"
 
 msgid "Ostatnia zmiana treści"
 msgstr "Last change of the text"
+
+msgid "Tu się zgadzacie"
+msgstr "Where you agree"
 
 msgid "Przypisanie orientacji do odpowiedzi. Kto wybierze tę odpowiedź, zbliża się do przypisanych orientacji."
 msgstr "Assigning orientations to an answer. Whoever picks that answer moves closer to the assigned orientations."
@@ -2163,14 +2558,32 @@ msgstr "Left side"
 msgid "15 min"
 msgstr "15 min"
 
+msgid "Tu się zgadzają"
+msgstr "Where they agree"
+
+msgid "Tu najbardziej się różnią"
+msgstr "Where they differ most"
+
+msgid "{count, plural, one {# taka sama odpowiedź} few {# takie same odpowiedzi} many {# takich samych odpowiedzi} other {# takich samych odpowiedzi}}"
+msgstr "{count, plural, one {# same answer} other {# same answers}}"
+
 msgid "Formatowanie"
 msgstr "Formatting"
 
 msgid "Za"
 msgstr "For"
 
+msgid "Zapisz jako link"
+msgstr "Save as a link"
+
+msgid "{questionCount, plural, one {# pytanie} few {# pytania} many {# pytań} other {# pytania}}"
+msgstr "{questionCount, plural, one {# question} other {# questions}}"
+
 msgid "Nie udało się wylogować. Spróbuj jeszcze raz."
 msgstr "Signing out did not work. Please try again."
+
+msgid "Następne tożsamości"
+msgstr "Next identities"
 
 msgid "Brak wyniku"
 msgstr "No result"
@@ -2193,6 +2606,12 @@ msgstr "Presidential quiz 2025"
 msgid "pytania są rzeczowe i nikogo nie obrażają"
 msgstr "the questions are factual and offend no one"
 
+msgid "Nie ma pytań do porównania"
+msgstr "No questions to compare"
+
+msgid "Które pytania"
+msgstr "Which questions"
+
 #. placeholder {0}: labelOf(active)
 msgid "Podniesiono: {0}."
 msgstr "Picked up: {0}."
@@ -2213,11 +2632,17 @@ msgstr "The scales are tipping"
 msgid "Brakuje"
 msgstr "Missing"
 
+msgid "{axisCount, plural, one {Należy do niej # oś.} few {Należą do niej # osie.} many {Należy do niej # osi.} other {Należy do niej # osi.}}"
+msgstr "{axisCount, plural, one {# axis belongs to it.} other {# axes belong to it.}}"
+
 msgid "Wartość"
 msgstr "Value"
 
 msgid "Czekamy na {inflectedName}…"
 msgstr "Waiting for {inflectedName}…"
+
+msgid "Zamknij dodawanie modułu"
+msgstr "Close adding a module"
 
 msgid "Zapisała go nowsza wersja aplikacji albo zapis jest uszkodzony."
 msgstr "A newer version of the app saved it, or the saved copy is damaged."
@@ -2261,6 +2686,9 @@ msgstr "Show group"
 msgid "7 min"
 msgstr "7 min"
 
+msgid "Tu najbardziej się różnicie"
+msgstr "Where you differ most"
+
 msgid "Oś: {name}"
 msgstr "Axis: {name}"
 
@@ -2287,11 +2715,20 @@ msgctxt "checkpoint-axis-puzzle-hit"
 msgid "Tak, na tym etapie quizu prowadzi u Ciebie strona „{leading}”."
 msgstr "Yes, at this stage of the quiz the “{leading}” side is in the lead for you."
 
+msgid "Zgadzasz się w {score}%"
+msgstr "You agree on {score}%"
+
 msgid "Zamknij"
 msgstr "Close"
 
+msgid "Partie"
+msgstr "Parties"
+
 msgid "Nie znaleźliśmy takiego wyniku"
 msgstr "We could not find this result"
+
+msgid "Mapa z dwóch osi"
+msgstr "A map of two axes"
 
 msgid "Liczymy Twoje wyniki"
 msgstr "We are calculating your results"

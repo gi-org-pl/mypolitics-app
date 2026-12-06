@@ -17,6 +17,7 @@ export const AxisRow = ({
   marker,
   showLabels = false,
   comparison,
+  group,
 }: AxisRowProps) => {
   const displayName = toSingleLine(name);
   const displayLeadName = toSingleLine(leadName);
@@ -49,6 +50,7 @@ export const AxisRow = ({
         start={start}
         end={end}
         comparison={comparison}
+        group={group}
         marker={marker}
         showLabels={showLabels}
       />

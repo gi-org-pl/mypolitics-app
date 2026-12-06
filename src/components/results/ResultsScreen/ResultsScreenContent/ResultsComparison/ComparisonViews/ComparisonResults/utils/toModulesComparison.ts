@@ -1,4 +1,4 @@
-import type { ModulesComparison } from "@/components/results/ResultsColumns/ResultsColumns.types";
+import type { ModulesComparison } from "@/types/results";
 
 import type { ComparingState } from "../../../ResultsComparison.types";
 

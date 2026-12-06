@@ -392,7 +392,7 @@ describe("<NolanChart />", () => {
   });
 
   describe("given a comparison", () => {
-    it("renders the other side at their position, on a hatched disc", () => {
+    it("renders the other side's hatched halo at their position, and their mark above the map", () => {
       renderChart(EXTREME, { comparison: friend });
 
       const disc = screen.getByTestId("nolan-chart-comparison");
@@ -401,10 +401,10 @@ describe("<NolanChart />", () => {
       expect(disc.style.getPropertyValue("--nolan-y")).toBe("68%");
       expect(disc).toHaveClass(...HATCH_CLASS_NAME.split(" "));
       expect(
-        within(disc)
-          .getByTestId("nolan-chart-comparison-image")
-          .querySelector("img"),
-      ).toHaveAttribute("src", "https://example.com/friend.png");
+        within(screen.getByTestId("nolan-chart-comparison-marker")).getByTestId(
+          "nolan-chart-comparison-image",
+        ),
+      ).toBeInTheDocument();
     });
 
     it("never fills the other side quadrant", () => {
@@ -438,7 +438,7 @@ describe("<NolanChart />", () => {
       );
     });
 
-    it("draws the other side on top of the taker at the same position", () => {
+    it("draws the other side's mark on top of the taker's dot at the same position", () => {
       renderChart(MODERATE, {
         comparison: {
           ...friend,
@@ -448,10 +448,10 @@ describe("<NolanChart />", () => {
       });
 
       const dot = screen.getByTestId("nolan-chart-dot");
-      const disc = screen.getByTestId("nolan-chart-comparison");
+      const mark = screen.getByTestId("nolan-chart-comparison-marker");
 
       expect(
-        dot.compareDocumentPosition(disc) & Node.DOCUMENT_POSITION_FOLLOWING,
+        dot.compareDocumentPosition(mark) & Node.DOCUMENT_POSITION_FOLLOWING,
       ).toBeTruthy();
     });
 

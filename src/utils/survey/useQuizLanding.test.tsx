@@ -1,0 +1,139 @@
+import { i18n } from "@lingui/core";
+import { I18nProvider } from "@lingui/react";
+import { renderHook, waitFor } from "@testing-library/react";
+import type { ReactNode } from "react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+
+import { getLatestSurvey } from "@/services/api/client/getLatestSurvey";
+import { getTemporaryQuizSurvey } from "@/services/api/client/getTemporaryQuizSurvey";
+import { SurveyLoadStatus } from "@/types/survey";
+import { createResultModule } from "@/utils/vitest/results/createResultModule";
+import { createSurvey } from "@/utils/vitest/survey/createSurvey";
+
+import { useQuizLanding } from "./useQuizLanding";
+
+vi.mock("@/services/api/client/getLatestSurvey");
+vi.mock("@/services/api/client/getTemporaryQuizSurvey");
+
+const wrapper = ({ children }: { children: ReactNode }) => (
+  <I18nProvider i18n={i18n}>{children}</I18nProvider>
+);
+
+const migrated = createSurvey({
+  resultModules: [createResultModule("header", "header")],
+});
+
+describe("useQuizLanding()", () => {
+  afterEach(() => {
+    vi.resetAllMocks();
+  });
+
+  describe("given a migrated quiz of the API", () => {
+    it("reads it from the API and starts it in this app", async () => {
+      vi.mocked(getLatestSurvey).mockResolvedValue({
+        status: SurveyLoadStatus.Ready,
+        survey: migrated,
+      });
+
+      const { result } = renderHook(() => useQuizLanding("mypolitics"), {
+        wrapper,
+      });
+
+      await waitFor(() =>
+        expect(result.current.load.status).toBe(SurveyLoadStatus.Ready),
+      );
+      expect(result.current.start).toEqual({
+        type: "survey",
+        slug: "mypolitics",
+      });
+      expect(getTemporaryQuizSurvey).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("given a quiz of the API that is not migrated", () => {
+    it("still shows it, and starts it in the legacy app", async () => {
+      vi.mocked(getLatestSurvey).mockResolvedValue({
+        status: SurveyLoadStatus.Ready,
+        survey: createSurvey({ resultModules: [] }),
+      });
+
+      const { result } = renderHook(() => useQuizLanding("prezydencki2025"), {
+        wrapper,
+      });
+
+      await waitFor(() =>
+        expect(result.current.load.status).toBe(SurveyLoadStatus.Ready),
+      );
+      expect(result.current.start).toEqual({
+        type: "legacy",
+        url: "https://mypolitics.pl/quizzes/prezydencki2025",
+      });
+    });
+  });
+
+  describe("given a quiz of the temporary data", () => {
+    it("reads it from there and starts it in the legacy app", async () => {
+      vi.mocked(getTemporaryQuizSurvey).mockResolvedValue({
+        status: SurveyLoadStatus.Ready,
+        survey: migrated,
+      });
+
+      const { result } = renderHook(() => useQuizLanding("wyborczy-2023"), {
+        wrapper,
+      });
+
+      await waitFor(() =>
+        expect(result.current.load.status).toBe(SurveyLoadStatus.Ready),
+      );
+      expect(getTemporaryQuizSurvey).toHaveBeenCalledWith(
+        "wyborczy-2023",
+        "pl",
+      );
+      expect(result.current.start).toEqual({
+        type: "legacy",
+        url: "https://mypolitics.pl/quizzes/wyborczy2023",
+      });
+    });
+  });
+
+  describe("given a quiz of the home page without any data", () => {
+    it("shows its name alone and starts it in the legacy app", async () => {
+      vi.mocked(getTemporaryQuizSurvey).mockResolvedValue({
+        status: SurveyLoadStatus.NotFound,
+      });
+
+      const { result } = renderHook(() => useQuizLanding("filozoficzny"), {
+        wrapper,
+      });
+
+      await waitFor(() =>
+        expect(result.current.load.status).toBe(SurveyLoadStatus.Ready),
+      );
+      expect(result.current.load).toMatchObject({
+        survey: { name: "Filozoficzny", questions: [] },
+      });
+      expect(result.current.start?.type).toBe("legacy");
+    });
+  });
+
+  describe("given a slug of no quiz", () => {
+    it("is not found", async () => {
+      vi.mocked(getTemporaryQuizSurvey).mockResolvedValue({
+        status: SurveyLoadStatus.NotFound,
+      });
+
+      const { result } = renderHook(
+        () => useQuizLanding("nie-ma-takiego-quizu"),
+        {
+          wrapper,
+        },
+      );
+
+      await waitFor(() =>
+        expect(result.current.load).toEqual({
+          status: SurveyLoadStatus.NotFound,
+        }),
+      );
+    });
+  });
+});

@@ -13,6 +13,7 @@ import { NolanRows } from "./NolanRows/NolanRows";
 import { OpenControl } from "./OpenControl/OpenControl";
 import { QuadrantTitle } from "./QuadrantTitle/QuadrantTitle";
 import { getAxisValues } from "./utils/getAxisValues";
+import { getOtherPositions } from "./utils/getOtherPositions";
 import { getQuadrantColor } from "./utils/getQuadrantColor";
 import { useMapDescription } from "./utils/useMapDescription";
 import { useNolanTitle } from "./utils/useNolanTitle";
@@ -24,6 +25,7 @@ export const NolanChart = ({
   quadrants,
   centreName,
   comparison,
+  comparisons,
   contributions,
   region,
   onStatsClick,
@@ -97,6 +99,7 @@ export const NolanChart = ({
             region={region}
             otherOrientation={comparison?.orientation}
             otherPosition={otherPosition}
+            others={getOtherPositions(comparisons)}
           />
         </div>
         {isOpen && (

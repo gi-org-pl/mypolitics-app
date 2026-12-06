@@ -1,15 +1,17 @@
-import { useEffect } from "react";
-import { type MetaArgs, useParams } from "react-router";
+import { useCallback, useEffect, useMemo } from "react";
+import { type MetaArgs, useParams, useSearchParams } from "react-router";
 
 import { ResultsScreen } from "@/components/results/ResultsScreen/ResultsScreen";
 import { RESULT_HEAD } from "@/constants/page-heads";
-import { PATHS } from "@/constants/paths";
+import { COMPARISON_LINK_PARAM, PATHS } from "@/constants/paths";
 import { useTrackEvent } from "@/utils/analytics/useTrackEvent";
+import { decodeComparisonLink } from "@/utils/comparison/link/decodeComparisonLink";
 import { getPageMeta } from "@/utils/document/getPageMeta";
 
 // A result may be indexed (owner, 2026-12-05: "indeksować też wyniki, nie
-// zawierają danych osobowych"): its own address is its canonical one, and
-// its head names the quiz, never the result.
+// zawierają danych osobowych"): its own address is its canonical one, also
+// with a comparison link in it, and its head names the quiz, never the
+// result.
 export const meta = ({ params, matches }: MetaArgs) =>
   getPageMeta(
     {
@@ -21,7 +23,11 @@ export const meta = ({ params, matches }: MetaArgs) =>
   );
 
 // The address a result is read at: /results/:resultId. The identifier says
-// which result, and it goes nowhere but to the API.
+// which result, and it goes nowhere but to the API. A comparison link may
+// follow, in the parameter COMPARISON_LINK_PARAM: the result identifiers of
+// the people compared with it, which open the comparison tab. Once the link
+// was added to a comparison this browser keeps, it leaves the address, so
+// the comparison changed after that is the one a reload shows.
 //
 // The spacing around the screen is the page's, and so is its width: one
 // centred sheet, never wider than the two columns of the design need.
@@ -30,6 +36,21 @@ export const meta = ({ params, matches }: MetaArgs) =>
 // one: the identifier is a key to the result.
 export default function ResultsPage() {
   const { resultId = "" } = useParams();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const link = searchParams.get(COMPARISON_LINK_PARAM);
+  const linkIds = useMemo(() => decodeComparisonLink(link), [link]);
+  const dropLink = useCallback(
+    () =>
+      setSearchParams(
+        (params) => {
+          params.delete(COMPARISON_LINK_PARAM);
+
+          return params;
+        },
+        { replace: true },
+      ),
+    [setSearchParams],
+  );
   const track = useTrackEvent();
 
   // Every result opened counts, also one reached from another result; the
@@ -40,7 +61,11 @@ export default function ResultsPage() {
 
   return (
     <div className="mx-auto box-content max-w-178 px-4 pt-4 pb-8 md:pt-8 md:pb-24">
-      <ResultsScreen resultId={resultId} />
+      <ResultsScreen
+        resultId={resultId}
+        linkIds={linkIds}
+        onLinkUsed={dropLink}
+      />
     </div>
   );
 }

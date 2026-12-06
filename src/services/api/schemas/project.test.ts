@@ -13,7 +13,7 @@ describe("projectResponseSchema", () => {
       expect(projectResponseSchema.parse(project)).toEqual(project);
     });
 
-    it("leaves out the fields that are not carried", () => {
+    it("leaves out the fields that are not carried, and keeps the count of solutions", () => {
       expect(
         projectResponseSchema.parse({
           id: PROJECT_ID,
@@ -25,7 +25,26 @@ describe("projectResponseSchema", () => {
           defaultLanguage: "pl",
           supportedLanguages: ["pl"],
         }),
-      ).toEqual({ id: PROJECT_ID, latestSurveyId: SURVEY_ID });
+      ).toEqual({
+        id: PROJECT_ID,
+        latestSurveyId: SURVEY_ID,
+        totalSolvedSurveys: 375_639,
+      });
+    });
+
+    it.each([
+      [-1],
+      [2.5],
+      ["375639"],
+      [null],
+    ])("drops a number of solutions of %j and keeps the project", (count) => {
+      expect(
+        projectResponseSchema.parse({
+          id: PROJECT_ID,
+          latestSurveyId: SURVEY_ID,
+          totalSolvedSurveys: count,
+        }).totalSolvedSurveys,
+      ).toBeUndefined();
     });
   });
 

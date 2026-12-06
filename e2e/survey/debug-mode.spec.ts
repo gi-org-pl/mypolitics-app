@@ -11,7 +11,7 @@ startWithDecidedConsent();
 // so the app answers the quiz and scores its result in the browser, and
 // nothing about it may reach the API. The panel fills the quiz as one of its
 // committees, and the normal end of the quiz hands the answers in.
-const QUIZ_PATH = "/quizzes/eurowyborczy-2024?debug";
+const QUIZ_PATH = "/surveys/eurowyborczy-2024?debug";
 const COMMITTEE = "Trzecia Droga";
 const API_ADDRESS = "https://api.mypolitics.pl/**";
 const RESULT_ADDRESS = /\/results\/[0-9a-f-]{36}$/;
