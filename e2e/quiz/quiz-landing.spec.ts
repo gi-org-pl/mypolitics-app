@@ -379,15 +379,13 @@ test.describe("Feature: The landing page of a quiz", () => {
 
       // The chosen symbol is a little bigger, so the row is measured by the
       // symbols' middles.
-      const middles = await examples
-        .getByRole("button")
-        .evaluateAll((chips) =>
-          chips.map((chip) => {
-            const { top, height } = chip.getBoundingClientRect();
+      const middles = await examples.getByRole("button").evaluateAll((chips) =>
+        chips.map((chip) => {
+          const { top, height } = chip.getBoundingClientRect();
 
-            return Math.round(top + height / 2);
-          }),
-        );
+          return Math.round(top + height / 2);
+        }),
+      );
 
       expect(new Set(middles).size).toBe(1);
       for (const chip of await examples.getByRole("button").all()) {

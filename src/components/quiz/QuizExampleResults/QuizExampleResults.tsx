@@ -2,7 +2,7 @@ import { Trans } from "@lingui/react/macro";
 import { useRef, useState } from "react";
 
 import { AnimatedHeight } from "@/components/shared/AnimatedHeight/AnimatedHeight";
-
+import { PHONE_MEDIA_QUERY } from "@/constants/layout";
 import { QUIZ_LANDING_CONTAINER_CLASS_NAME } from "@/constants/quiz-landing";
 import { useMediaQuery } from "@/utils/dom/useMediaQuery";
 
@@ -14,7 +14,6 @@ import {
   EXAMPLE_ADVANCE_MS,
   EXAMPLE_ENTER_CLASS_NAME,
   EXAMPLE_ENTER_KEYFRAMES,
-  PHONE_MEDIA_QUERY,
 } from "./QuizExampleResults.constants";
 import type { QuizExampleResultsProps } from "./QuizExampleResults.types";
 import { useExampleAdvance } from "./utils/useExampleAdvance";
