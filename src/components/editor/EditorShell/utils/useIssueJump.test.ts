@@ -22,7 +22,7 @@ describe("useIssueJump", () => {
       );
 
       act(() =>
-        result.current({
+        result.current.jump({
           code: "question.text",
           tab: "questions",
           entityId: "q1",
@@ -32,10 +32,12 @@ describe("useIssueJump", () => {
 
       expect(setTab).toHaveBeenCalledWith("questions");
       expect(focusEditorEntity).not.toHaveBeenCalled();
+      expect(result.current.pending).toMatchObject({ entityId: "q1" });
 
       rerender({ tab: "questions" });
 
       expect(focusEditorEntity).toHaveBeenCalledWith("q1");
+      expect(result.current.pending).toBeUndefined();
       rerender({ tab: "questions" });
       expect(focusEditorEntity).toHaveBeenCalledTimes(1);
     });
@@ -47,7 +49,11 @@ describe("useIssueJump", () => {
       const { result } = renderHook(() => useIssueJump("basics", vi.fn()));
 
       act(() =>
-        result.current({ code: "quiz.title", tab: "basics", blocking: true }),
+        result.current.jump({
+          code: "quiz.title",
+          tab: "basics",
+          blocking: true,
+        }),
       );
 
       expect(focusEditorEntity).toHaveBeenCalledWith("quiz.title");
