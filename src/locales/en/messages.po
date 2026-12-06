@@ -331,7 +331,7 @@ msgid "Pasek dzieli się między dwa bieguny osi: im bliżej Ci do jednego, tym 
 msgstr "The bar splits between the two poles of the axis: the closer you are to one, the larger its part."
 
 msgid "Adres e-mail niepotwierdzony"
-msgstr ""
+msgstr "Email address not confirmed"
 
 msgid "Podstawy"
 msgstr "Basics"
@@ -649,7 +649,7 @@ msgstr "Identities"
 #~ msgstr "This account already exists"
 
 msgid "Logowanie przez {inflectedName} zostało przerwane. Spróbuj jeszcze raz."
-msgstr ""
+msgstr "Signing in with {inflectedName} was stopped. Try again."
 
 msgid "Wyłącz checkpointy"
 msgstr "Turn off checkpoints"
@@ -665,7 +665,7 @@ msgid "Waga"
 msgstr "Weight"
 
 msgid "{name} nie potwierdził adresu e-mail tego konta, więc nie możemy go użyć do logowania."
-msgstr ""
+msgstr "{name} has not confirmed the email address of this account, so we cannot use it to sign you in."
 
 msgid "Mapa z dwóch osi: poziomej i pionowej. Na każdej osi procent jednej strony odejmuje się od procentu drugiej i to wyznacza położenie punktu. Im dalej od środka leży punkt, tym wyraźniej wynik skłania się ku stronom osi, a ćwiartka mówi, ku którym."
 msgstr "A map made of two axes: horizontal and vertical. On each axis, the percentage of one side is subtracted from that of the other, and this places the point. The farther the point is from the centre, the more clearly the result leans towards the sides of the axes; the quarter tells which ones."
@@ -680,7 +680,7 @@ msgid "Rodzaje quizów"
 msgstr "Kinds of quizzes"
 
 msgid "Ten adres e-mail jest już połączony z innym kontem {name}. Zaloguj się tamtym kontem."
-msgstr ""
+msgstr "This email address is already linked to another {name} account. Sign in with that account."
 
 msgctxt "checkpoint-axis-puzzle-miss"
 msgid "Niespodzianka"
@@ -746,7 +746,7 @@ msgid "Spis treści"
 msgstr "Contents"
 
 msgid "Konto zawieszone"
-msgstr ""
+msgstr "Account suspended"
 
 msgid "Osie"
 msgstr "Axes"
@@ -866,7 +866,7 @@ msgid "Nie udało się skopiować. Zaznacz identyfikator i skopiuj go ręcznie."
 msgstr "Copying failed. Select the identifier and copy it by hand."
 
 msgid "Logowanie dwuetapowe"
-msgstr ""
+msgstr "Two-step sign-in"
 
 msgid "<0>Masz pytania?</0> Zapraszamy do kontaktu!"
 msgstr "<0>Any questions?</0> Get in touch!"
@@ -875,7 +875,7 @@ msgid "Dbamy o Twoją prywatność. Dane z konta Google (w tym adres e-mail) nig
 msgstr "We care about your privacy. The data of your Google account (including your e-mail address) will never be linked to data about your views."
 
 msgid "Nie udało się zalogować przez {inflectedName}. Spróbuj za chwilę."
-msgstr ""
+msgstr "Signing in with {inflectedName} did not work. Try again in a moment."
 
 msgid "Oś"
 msgstr "Axis"
@@ -1081,7 +1081,7 @@ msgid "Zapisywanie…"
 msgstr "Saving…"
 
 msgid "To konto jest zawieszone. Napisz do nas: biuro@mypolitics.pl."
-msgstr ""
+msgstr "This account is suspended. Write to us: biuro@mypolitics.pl."
 
 msgctxt "checkpoint-nolan-path-full"
 msgid "Cztery ćwiartki kompasu zaliczone, a quiz jeszcze trwa."
@@ -1344,7 +1344,7 @@ msgid "Odpowiedź bez treści"
 msgstr "Answer without text"
 
 msgid "To konto ma logowanie dwuetapowe, więc nie można się do niego zalogować przez {inflectedName}."
-msgstr ""
+msgstr "This account uses two-step sign-in, so you cannot sign in to it with {inflectedName}."
 
 msgid "Zamknij menu nawigacji"
 msgstr "Close navigation menu"
@@ -1762,7 +1762,7 @@ msgid "Nie tym razem"
 msgstr "Not this time"
 
 msgid "Inne konto {name}"
-msgstr ""
+msgstr "Another {name} account"
 
 msgid "Nazwa musi mieć co najmniej 2 znaki."
 msgstr "The name needs at least 2 characters."
