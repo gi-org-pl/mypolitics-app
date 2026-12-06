@@ -1,0 +1,44 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Zobacz też:"
+msgstr "See also:"
+
+msgid "Wersja"
+msgstr "Version"
+
+msgid "Spis treści"
+msgstr "Contents"
+
+msgid "<0>Masz pytania?</0> Zapraszamy do kontaktu!"
+msgstr "<0>Any questions?</0> Get in touch!"
+
+msgid "Polityka prywatności"
+msgstr "Privacy policy"
+
+msgid "Wersja {version} z {day}"
+msgstr "Version {version} of {day}"
+
+msgid "Historia wersji"
+msgstr "Version history"
+
+msgid "Jak przetwarzamy dane?"
+msgstr "How we process data"
+
+msgid "Inne dokumenty"
+msgstr "Other documents"
+
+msgid "Obowiązuje od"
+msgstr "In force from"
+
+msgid "Regulamin serwisu"
+msgstr "Terms of service"
+
+msgid "Ostatnia zmiana treści"
+msgstr "Last change of the text"

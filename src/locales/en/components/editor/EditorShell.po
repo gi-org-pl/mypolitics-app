@@ -1,0 +1,104 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Tytuł quizu"
+msgstr "Quiz title"
+
+msgid "Moduł"
+msgstr "Module"
+
+msgid "Gotowe do wysłania · zapisano"
+msgstr "Ready to send · saved"
+
+msgid "Wczytaj zapisany szkic"
+msgstr "Load the saved draft"
+
+msgid "Nie wysłano do sprawdzenia - spróbuj za chwilę"
+msgstr "Not sent for review - try again in a moment"
+
+msgid "Części quizu"
+msgstr "Parts of the quiz"
+
+msgid "Szkic jest zapisany tylko w tej przeglądarce. Żeby go przenieść albo zachować, <0>wyeksportuj go</0>."
+msgstr "This draft is saved in this browser only. To move it or keep it, <0>export it</0>."
+
+msgid "Ponów"
+msgstr "Retry"
+
+msgid "Nagłówek edytora"
+msgstr "Editor header"
+
+msgid "Szkic zmienił się w innej karcie"
+msgstr "The draft changed in another tab"
+
+msgid "Szkic · zapisano"
+msgstr "Draft · saved"
+
+#. placeholder {0}: axis.position + 1
+msgid "Oś {0}"
+msgstr "Axis {0}"
+
+msgid "Czeka na sprawdzenie"
+msgstr "Waiting for review"
+
+#. placeholder {0}: question.position + 1
+msgid "Pytanie {0}"
+msgstr "Question {0}"
+
+msgid "Zmiany z tej karty nie zostały zapisane. Wczytaj zapisany szkic albo najpierw wyeksportuj wersję z tej karty, żeby jej nie stracić."
+msgstr "The changes in this tab were not saved. Load the saved draft, or first export this tab's version so you do not lose it."
+
+msgid "Zapisywanie…"
+msgstr "Saving…"
+
+msgid "Nie zapisano"
+msgstr "Not saved"
+
+msgid "Wyniki: {type}"
+msgstr "Results: {type}"
+
+msgid "Wypróbuj"
+msgstr "Try it"
+
+msgid "Uwaga"
+msgstr "Note"
+
+msgid "Nie wysłano: języka niemieckiego nie da się jeszcze wysłać"
+msgstr "Not sent: a quiz in German cannot be sent yet"
+
+#. placeholder {0}: issues.length
+msgid "{0} do uzupełnienia"
+msgstr "{0} to do"
+
+msgid "Do uzupełnienia"
+msgstr "To do"
+
+msgid "Bez tytułu"
+msgstr "Untitled"
+
+msgid "Nie wycofano - spróbuj za chwilę"
+msgstr "Not withdrawn - try again in a moment"
+
+msgid "Eksportuj tę wersję"
+msgstr "Export this version"
+
+msgid "{count} do uzupełnienia"
+msgstr "{count} to do"
+
+msgid "Eksportuj"
+msgstr "Export"
+
+msgid "Brakuje"
+msgstr "Missing"
+
+msgid "Oś: {name}"
+msgstr "Axis: {name}"
+
+msgid "Zamknij"
+msgstr "Close"

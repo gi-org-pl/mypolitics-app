@@ -1,0 +1,29 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Dbamy o Twoją prywatność. Dane z konta Google (w tym adres e-mail) nigdy nie będą powiązane z danymi o Twoich poglądach."
+msgstr "We care about your privacy. The data of your Google account (including your e-mail address) will never be linked to data about your views."
+
+msgid "Żeby założyć konto, zaakceptuj Regulamin i Politykę prywatności."
+msgstr "To create an account, accept the Terms and the Privacy policy."
+
+msgid "Anuluj"
+msgstr "Cancel"
+
+msgid "Gotowe"
+msgstr "Done"
+
+msgid "Prawie gotowe"
+msgstr "Almost ready"
+
+msgid "Konto mogą założyć osoby, które mają ukończone 16 lat."
+msgstr "You need to be 16 or older to create an account."
+
+msgid "Zanim założymy konto, potwierdź dwie rzeczy."
+msgstr "Before we create your account, confirm two things."

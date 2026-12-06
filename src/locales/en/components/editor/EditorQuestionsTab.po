@@ -1,0 +1,30 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Kategorie"
+msgstr "Categories"
+
+msgid "Szukaj pytania"
+msgstr "Search the questions"
+
+msgid "Kategoria bez nazwy"
+msgstr "Unnamed category"
+
+#. placeholder {0}: questions.find((question) => question.id === id)?.number
+msgid "Pytanie {0}"
+msgstr "Question {0}"
+
+msgid "Żadne pytanie nie pasuje do wyszukiwania."
+msgstr "No question matches the search."
+
+msgid "Wszystkie"
+msgstr "All"
+
+msgid "Pokaż pytania"
+msgstr "Show questions"

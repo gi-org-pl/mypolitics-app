@@ -1,0 +1,44 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Zatwierdzić quiz?"
+msgstr "Approve the quiz?"
+
+msgid "Zgodny z zasadami myPolitics."
+msgstr "Meets the myPolitics rules."
+
+msgid "Wycofać quiz z publikacji?"
+msgstr "Unpublish the quiz?"
+
+msgid "Odesłać do poprawy?"
+msgstr "Send back for changes?"
+
+msgid "Uwagi dla autora"
+msgstr "Notes for the author"
+
+msgid "Zatwierdź"
+msgstr "Approve"
+
+msgid "Quiz od razu zacznie przyjmować odpowiedzi."
+msgstr "The quiz will start taking answers at once."
+
+msgid "Uzasadnienie"
+msgstr "Justification"
+
+msgid "Odeślij"
+msgstr "Send back"
+
+msgid "Przesuń, aby wycofać"
+msgstr "Slide to unpublish"
+
+msgid "Quiz wróci do autora jako szkic. Uwagi zobaczy w edytorze."
+msgstr "The quiz goes back to its author as a draft. They will see the notes in the editor."
+
+msgid "Quiz przestanie przyjmować odpowiedzi i wróci do autora jako szkic."
+msgstr "The quiz will stop taking answers and go back to its author as a draft."

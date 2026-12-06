@@ -1,0 +1,67 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Drugi koniec:"
+msgstr "Other end:"
+
+msgid "Quiz zatwierdzony. Przyjmuje już odpowiedzi."
+msgstr "Quiz approved. It takes answers now."
+
+msgid "Oś bez nazwy"
+msgstr "Untitled axis"
+
+msgid "Quiz wrócił do autora z uwagami."
+msgstr "The quiz went back to its author with notes."
+
+msgid "Quiz wycofany z publikacji. Wrócił do autora jako szkic."
+msgstr "Quiz unpublished. It went back to its author as a draft."
+
+msgid "Quiz bez tytułu"
+msgstr "Untitled quiz"
+
+msgid "Autor przypisany."
+msgstr "Author assigned."
+
+msgid "Wróć do listy quizów"
+msgstr "Back to the quiz list"
+
+msgid "Quizy do sprawdzenia"
+msgstr "Quizzes to review"
+
+msgid "Jeden koniec:"
+msgstr "One end:"
+
+msgid "Wycofaj z publikacji"
+msgstr "Unpublish"
+
+msgid "Zatwierdź"
+msgstr "Approve"
+
+msgid "Status quizu zmienił się w międzyczasie. Pokazujemy aktualny."
+msgstr "The status of the quiz changed in the meantime. This is the current one."
+
+msgid "Wczytujemy quiz"
+msgstr "Loading the quiz"
+
+#. placeholder {0}: survey.axes.length
+msgid "Osie ({0})"
+msgstr "Axes ({0})"
+
+msgid "Odeślij do poprawy"
+msgstr "Send back for changes"
+
+msgid "Nie ma takiego quizu"
+msgstr "There is no such quiz"
+
+msgid "Przypisz autora"
+msgstr "Assign an author"
+
+#. placeholder {0}: survey.questions.length
+msgid "Pytania ({0})"
+msgstr "Questions ({0})"

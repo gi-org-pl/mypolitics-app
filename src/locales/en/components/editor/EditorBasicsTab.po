@@ -1,0 +1,35 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "JPG lub PNG · 1200 × 630 px · do 2 MB"
+msgstr "JPG or PNG · 1200 × 630 px · up to 2 MB"
+
+msgid "Obrazy"
+msgstr "Images"
+
+msgid "Opis"
+msgstr "Description"
+
+msgid "Osie"
+msgstr "Axes"
+
+msgid "Baner (opcjonalnie)"
+msgstr "Banner (optional)"
+
+msgid "Nowa oś"
+msgstr "New axis"
+
+msgid "Logo (opcjonalnie)"
+msgstr "Logo (optional)"
+
+msgid "Języki"
+msgstr "Languages"
+
+msgid "SVG lub PNG · 512 × 512 px"
+msgstr "SVG or PNG · 512 × 512 px"

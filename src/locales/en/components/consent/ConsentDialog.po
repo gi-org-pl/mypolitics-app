@@ -1,0 +1,56 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Odrzucam wszystkie"
+msgstr "Reject all"
+
+msgid "Cele przetwarzania Twoich danych"
+msgstr "Purposes of processing your data"
+
+msgid "Monitorowanie, analizowanie, optymalizacja ruchu, kliknięć na stronie i zachowania użytkownika"
+msgstr "Monitoring, analysing and optimising traffic, clicks on the site and user behaviour"
+
+msgid "Ustawienia preferencji"
+msgstr "Preferences"
+
+msgid "Tworzenie eksperymentów A/B w celu testowania różnych wariantów i poprawy efektywności."
+msgstr "Running A/B experiments to test variants and improve effectiveness."
+
+msgid "Nasza strona internetowa używa plików cookies (tzw. ciasteczka) w celach statystycznych, reklamowych oraz funkcjonalnych. Dzięki nim możemy indywidualnie dostosować stronę do Twoich potrzeb. Podstawą przetwarzania cookies jest Twoja zgoda. W każdej chwili możesz cofnąć zgodę poprzez zmianę ustawień przeglądarki lub w sposób wskazany w naszej <0>polityce prywatności</0>."
+msgstr "Our website uses cookies for statistical, advertising and functional purposes. They let us adapt the site to your needs. Cookies are processed on the basis of your consent. You can withdraw it at any time by changing your browser settings or as described in our <0>privacy policy</0>."
+
+msgid "Monitorowanie i analizowanie kliknięć na stronie i zachowania użytkownika"
+msgstr "Monitoring and analysing clicks on the site and user behaviour"
+
+msgid "Cenimy Twoją prywatność"
+msgstr "We value your privacy"
+
+msgid "Akceptuję wybrane"
+msgstr "Accept selected"
+
+msgid "Więcej o plikach cookies w <0>polityce prywatności</0>."
+msgstr "More about cookies in our <0>privacy policy</0>."
+
+msgid "Administratorem Twoich danych jest <0>Fundacja Generacja Innowacja</0>, ul. Twarda 18, 00-105 Warszawa, KRS 0001041229. Z pełnymi zasadami możesz zapoznać się w naszych dedykowanych klauzulach informacyjnych."
+msgstr "Your data is controlled by <0>Fundacja Generacja Innowacja</0>, ul. Twarda 18, 00-105 Warszawa, KRS 0001041229. The full rules are in our dedicated information clauses."
+
+msgid "Generacja Innowacja"
+msgstr "Generacja Innowacja"
+
+msgid "Publikowanie i zarządzanie kampaniami reklamowymi w celu docierania do odpowiednich odbiorców i promowania produktów lub usług."
+msgstr "Publishing and managing advertising campaigns to reach the right audiences and promote products or services."
+
+msgid "Monitorowanie, analizowanie i optymalizacja ruchu"
+msgstr "Monitoring, analysing and optimising traffic"
+
+msgid "Akceptuję wszystkie"
+msgstr "Accept all"
+
+msgid "Zamknij"
+msgstr "Close"

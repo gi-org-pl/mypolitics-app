@@ -87,9 +87,11 @@ approval.
 |   |           |- createSession.ts
 |   |           |- createSession.test.ts
 |   |- locales/
-|   |   |- [locale]/                # e.g. pl/, en/
-|   |       |- messages.po          # Gettext source — edit this (pl/ is generated, not committed)
-|   |       |- messages.ts          # Compiled output — never edit directly
+|   |   |- [locale]/                # e.g. pl/, en/ (pl/ is generated, not committed)
+|   |       |- components/[domain-name]/[ComponentName].po  # Gettext source per unit — edit en/
+|   |       |- constants/, pages/, utils/                   # ... see §4.7
+|   |       |- app.po               # Messages of everything outside the units
+|   |       |- messages.ts          # Compiled output of all of them — never edit directly
 |   |- assets/
 |       |- icons/                   # SVGs
 |       |- images/                  # JPG, PNG, WebP, ...
@@ -443,18 +445,41 @@ assumptions about the frame it was drawn in.
 - JSX text → `<Trans>…</Trans>` from `@lingui/react`.
 - Plain TS strings (attributes, ARIA labels, error messages) → `` t`…` `` or `msg`…`` from `@lingui/core`.
 - Source locale is **`pl`**; supported locales: `pl`, `en`. Config lives in `lingui.config.js`.
-- Catalogs: `src/locales/{locale}/messages.po` (human-editable) and `messages.ts` (generated — never edit by hand).
-  `src/locales/pl/messages.po` is **not committed**: `pl` is the source locale, so it only repeats the
-  message ids. `yarn i18n:compile` (and so `build`, `dev`, `test`, `storybook`) generates it with
-  `lingui extract --locale pl` before compiling; it is in `.gitignore`. Only `en` is translated by hand.
+- Catalogs: one `.po` file per **unit** of the code (human-editable), so pull requests that add texts
+  to different parts of the app change different files:
+
+  | Source | Catalogue (`{locale}` = `en`, `pl`) |
+  | --- | --- |
+  | `src/components/[domain-name]/[ComponentName]/**` | `src/locales/{locale}/components/[domain-name]/[ComponentName].po` |
+  | `src/utils/[domain-name]/**` | `src/locales/{locale}/utils/[domain-name].po` |
+  | `src/constants/[name].ts` | `src/locales/{locale}/constants/[name].po` |
+  | `src/pages/[route].tsx` | `src/locales/{locale}/pages/[route].po` (characters other than letters, digits, `.`, `_`, `-` become `_`) |
+  | anything else in `src` | `src/locales/{locale}/app.po` |
+
+  A unit gets its catalogue when one of its files imports a Lingui macro; `lingui.config.js` finds the
+  units by itself (`src/utils/i18n/getCatalogueUnits.ts`), so a new folder with texts needs no
+  configuration. A message used in two units is in both files, with the same English.
+  `yarn i18n:compile` merges the catalogues of a language into one `src/locales/{locale}/messages.ts`
+  (generated — never edit by hand), the module `src/root.tsx` imports.
+  `src/locales/pl/` is **not committed**: `pl` is the source locale, so its catalogues only repeat the
+  message ids. `yarn i18n:compile` (and so `build`, `dev`, `test`, `storybook`) generates them with
+  `lingui extract --locale pl` before compiling; the folder is in `.gitignore`. Only `en` is translated by hand.
 - Workflow when adding/changing strings:
   1. Write the macro in source.
-  2. `yarn i18n:extract` — updates `.po` files. The catalogues keep neither the source file nor the
-     line number of an entry, and entries are sorted by message id, so unrelated edits and moving a
-     file do not touch them. Do not change `origins`, `lineNumbers` or `orderBy` in
-     `lingui.config.js`.
-  3. Translate the new entries in `src/locales/en/messages.po`.
+  2. `yarn i18n:extract` — updates the `.po` files, creates the catalogue of a new unit and removes the
+     one of a unit that is gone. The catalogues keep neither the source file nor the line number of an
+     entry, and entries are sorted by message id, so unrelated edits do not touch them. Do not change
+     `origins`, `lineNumbers`, `orderBy` or `customHeaderAttributes` in `lingui.config.js`.
+     Lingui does not carry a translation from one catalogue to another, so extract then runs
+     `scripts/i18n/fill-translations.mjs`: it fills empty English from the other catalogues (also
+     the ones of a unit that is gone and, during a merge, those of both sides) and prints what it
+     filled, what still needs English and any message with two different English translations.
+     Moving or renaming a component keeps its English this way.
+  3. Translate the new entries in the `src/locales/en/` catalogue of the unit you changed.
   4. `yarn i18n:compile` — regenerates `messages.ts`.
+  5. `yarn i18n:check` — what CI runs (as part of `yarn lint`): the catalogues are what extract
+     writes (`lingui check sync`), every message of the code has English, no catalogue file belongs
+     to no unit, and no message has two different English translations.
 - `prebuild` runs `i18n:compile` automatically before `build`, `dev`, `test`, and `storybook`.
 - The `I18nProvider` is set up in `src/root.tsx`; Storybook wraps every story via the `withI18n` decorator in `.storybook/preview.tsx`. Do not add additional providers.
 
@@ -480,7 +505,7 @@ assumptions about the frame it was drawn in.
 - [ ] Storybook story added, showing the component alone (no decorator background, padding or fixed size)
 - [ ] State escalation to Zustand justified in PR description (if applicable)
 - [ ] All user-visible strings wrapped in Lingui macros (`<Trans>`, `t`, `msg`) — no hardcoded literals
-- [ ] `yarn i18n:extract` run after adding/changing strings; `.po` files committed
+- [ ] `yarn i18n:extract` run after adding/changing strings; `.po` files committed; `yarn i18n:check` passes
 - [ ] CI green: build, lint, typecheck, test — or, where CI did not run on the PR, local results listed in the PR (e2e runs on a PR only with the `e2e` label, §4.6)
 - [ ] PR description lists decisions and deviations from the ticket/spec; only files belonging to the task are committed
 ```
@@ -520,7 +545,7 @@ assumptions about the frame it was drawn in.
 - "Where do unit tests live?" → next to the file under test, same name with `.test.ts(x)`.
 - "Where do e2e tests live?" → `e2e/[domain]/[path-name].spec.ts`.
 - "Should I hardcode a string in JSX?" → no. Use `<Trans>` for JSX text, `` t`…` `` or `msg`…`` for plain TS strings.
-- "Where do translations live?" → `src/locales/{locale}/messages.po` (source). Run `yarn i18n:extract` then `yarn i18n:compile` after changes.
+- "Where do translations live?" → `src/locales/{locale}/**/*.po`, one file per unit of the code (§4.7). Run `yarn i18n:extract` then `yarn i18n:compile` after changes.
 - "New top-level dependency or framework?" → needs Technical Leader approval; add a sub-task.
 
 ---
@@ -563,27 +588,31 @@ assumptions about the frame it was drawn in.
   touched that got re-formatted — restore it, do not commit it).
 - A commit contains only files that belong to the task. Stage paths explicitly; no `git add -A`.
 
-- Merging main into a branch: `.gitattributes` sets `merge=union` for `src/locales/*/messages.po`
+- Merging main into a branch: `.gitattributes` sets `merge=union` for `src/locales/**/*.po`
   (keep the lines of both sides) and the `pre-merge-commit` hook runs `yarn i18n:extract`, so a
   local `git merge origin/main` usually finishes with no conflict. This helps local merges only:
   GitHub's "can this be merged" check does not use merge drivers or hooks, so a pull request can
   still show a conflict there - merge main locally and push.
 - `union` can leave a duplicate `msgstr` (both sides translated the same entry) or a missing entry.
-  When extract changes the merged catalogue, the hook stages the result and stops the merge with a
+  When extract changes the merged catalogues, the hook stages the result and stops the merge with a
   message (git does not let a hook change the merge commit). Read `git diff --cached src/locales`,
   fix the English where extract picked the wrong side, then `git commit --no-edit`.
-- If the catalogue still conflicts (a hook is skipped, or both sides changed the same entry): take
-  main's file, extract, then refill the English of your own new strings.
+- If a catalogue still conflicts (a hook is skipped, or both sides changed the same entry): take
+  main's file and extract while the merge is open. Extract refills the English of your own strings
+  from your branch (HEAD) - check what it printed.
 
   ```sh
-  git checkout --theirs src/locales/en/messages.po   # theirs = main during `git merge origin/main`
-  yarn i18n:extract                                   # re-adds your strings with an empty msgstr
-  # copy the English of those entries from your branch: git show HEAD:src/locales/en/messages.po
-  yarn i18n:compile && git add src/locales/en/messages.po
+  git checkout --theirs src/locales/en/<unit>.po   # theirs = main during `git merge origin/main`
+  yarn i18n:extract                                 # re-adds your strings, fills their English from HEAD
+  yarn i18n:check && git add -A src/locales
   ```
 
-  Then check that no `msgstr` went empty. Never keep conflict markers or take just one side without
-  running extract.
+  Never keep conflict markers or take just one side without running extract.
+- A branch from before the split of the catalogues (one `src/locales/en/messages.po`) gets a
+  modify/delete conflict on that file when it merges main. Leave the branch's file in place and run
+  `yarn i18n:extract` while the merge is open: it writes the branch's strings into the catalogues of
+  their units, fills their English from the old file and removes it. Then `yarn i18n:check`,
+  `git add -A src/locales` and `git commit --no-edit`.
 
 ### 8.3 Pull requests
 

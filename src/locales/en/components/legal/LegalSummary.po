@@ -1,0 +1,20 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Przejdź do pełnego dokumentu"
+msgstr "Skip to the full document"
+
+msgid "Najważniejsze punkty"
+msgstr "Key points"
+
+msgid "To skrót najważniejszych informacji. Wiążąca jest pełna treść dokumentu poniżej."
+msgstr "This is a short version of the key information. The full document below is the binding one."
+
+msgid "Najważniejsze w skrócie"
+msgstr "Key points in brief"

@@ -31,8 +31,9 @@ import "./index.css";
 // Only the catalogue of the language the app is in goes into the shell: it is
 // imported here, so the prerendered pages and the first paint have their text
 // with no wait and nothing changes on hydration. The app is in Polish only
-// for now. Every catalogue weighs as much as the messages of the whole app
-// (the English one about 14 KB gzip), so a language added to the app is
+// for now. The compiled catalogue of a language holds the messages of the
+// whole app - the `.po` files of all units merged (lingui.config.js), the
+// English one about 14 KB gzip - so a language added to the app is
 // loaded when it is chosen - `await import(`./locales/${locale}/messages`)`,
 // then `i18n.loadAndActivate` - and never put into the shell next to this.
 i18n.load(DEFAULT_LANGUAGE, plMessages);

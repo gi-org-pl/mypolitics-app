@@ -1,0 +1,20 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Nie znaleźliśmy quizu „{search}”"
+msgstr "We found no quiz “{search}”"
+
+msgid "Nie znaleźliśmy takiego quizu"
+msgstr "We found no such quiz"
+
+msgid "Sprawdź pisownię albo poluzuj filtry."
+msgstr "Check the spelling or loosen the filters."
+
+msgid "Wyczyść wyszukiwanie i filtry"
+msgstr "Clear the search and the filters"

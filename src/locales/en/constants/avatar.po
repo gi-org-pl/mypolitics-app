@@ -1,0 +1,200 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "kotwica"
+msgstr "anchor"
+
+msgid "drzewo"
+msgstr "tree"
+
+msgid "rower"
+msgstr "bicycle"
+
+msgid "kompas"
+msgstr "compass"
+
+msgid "kotylion"
+msgstr "cockade"
+
+msgid "tarcza"
+msgstr "shield"
+
+msgid "Polityka i państwo"
+msgstr "Politics and the state"
+
+msgid "pochodnia"
+msgstr "torch"
+
+msgid "flaga (dowolny kolor)"
+msgstr "flag (any colour)"
+
+msgid "Społeczeństwo i praca"
+msgstr "Society and work"
+
+msgid "płomień"
+msgstr "flame"
+
+msgid "liść"
+msgstr "leaf"
+
+msgid "autobus"
+msgstr "bus"
+
+msgid "rodzina"
+msgstr "family"
+
+msgid "klucz"
+msgstr "key"
+
+msgid "Wartości"
+msgstr "Values"
+
+msgid "recykling"
+msgstr "recycling"
+
+msgid "parlament"
+msgstr "parliament"
+
+msgid "łańcuch"
+msgstr "chain"
+
+msgid "wykres"
+msgstr "chart"
+
+msgid "książka"
+msgstr "book"
+
+msgid "urna"
+msgstr "ballot box"
+
+msgid "zerwany łańcuch"
+msgstr "broken chain"
+
+msgid "klucz płaski"
+msgstr "wrench"
+
+msgid "fala"
+msgstr "wave"
+
+msgid "koło zębate"
+msgstr "gear"
+
+msgid "serce"
+msgstr "heart"
+
+msgid "krzyż"
+msgstr "cross"
+
+msgid "orzeł"
+msgstr "eagle"
+
+msgid "korona"
+msgstr "crown"
+
+msgid "flaga UE"
+msgstr "EU flag"
+
+msgid "konstytucja"
+msgstr "constitution"
+
+msgid "pinezka"
+msgstr "pin"
+
+msgid "gołąb"
+msgstr "dove"
+
+msgid "samochód"
+msgstr "car"
+
+msgid "flaga PL"
+msgstr "Polish flag"
+
+msgid "krawat w pasy"
+msgstr "striped tie"
+
+msgid "kłos"
+msgstr "ear of wheat"
+
+msgid "moneta"
+msgstr "coin"
+
+msgid "pięść"
+msgstr "fist"
+
+msgid "pociąg"
+msgstr "train"
+
+msgid "Natura, klimat, transport"
+msgstr "Nature, climate, transport"
+
+msgid "gwiazda"
+msgstr "star"
+
+msgid "dostępność"
+msgstr "accessibility"
+
+msgid "żarówka"
+msgstr "light bulb"
+
+msgid "wiatrak"
+msgstr "wind turbine"
+
+msgid "megafon"
+msgstr "megaphone"
+
+msgid "dom"
+msgstr "house"
+
+msgid "gałązka oliwna"
+msgstr "olive branch"
+
+msgid "fabryka"
+msgstr "factory"
+
+msgid "tęcza"
+msgstr "rainbow"
+
+msgid "wąż"
+msgstr "snake"
+
+msgid "oko"
+msgstr "eye"
+
+msgid "panel słoneczny"
+msgstr "solar panel"
+
+msgid "mucha"
+msgstr "bow tie"
+
+msgid "klepsydra"
+msgstr "hourglass"
+
+msgid "kłódka"
+msgstr "padlock"
+
+msgid "słońce"
+msgstr "sun"
+
+msgid "atom"
+msgstr "atom"
+
+msgid "ludzie"
+msgstr "people"
+
+msgid "waga"
+msgstr "scales"
+
+msgid "glob"
+msgstr "globe"
+
+msgid "góry"
+msgstr "mountains"
+
+msgid "róża"
+msgstr "rose"

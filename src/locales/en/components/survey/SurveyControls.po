@@ -1,0 +1,29 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Pozostałe pytania w kategorii: {count}"
+msgstr "Questions left in the category: {count}"
+
+msgid "Czy na pewno chcesz rozpocząć quiz {quizName} od nowa? Twoje odpowiedzi nie zostaną zapisane."
+msgstr "Are you sure you want to start the quiz {quizName} over? Your answers will not be saved."
+
+msgid "Rozpocząć od nowa?"
+msgstr "Start over?"
+
+msgid "Resetuj quiz"
+msgstr "Reset quiz"
+
+msgid "Zacznij od nowa"
+msgstr "Start over"
+
+msgid "Poprzednie pytanie"
+msgstr "Previous question"
+
+msgid "Czy na pewno chcesz rozpocząć quiz od nowa? Twoje odpowiedzi nie zostaną zapisane."
+msgstr "Are you sure you want to start the quiz over? Your answers will not be saved."
