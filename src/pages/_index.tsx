@@ -1,14 +1,15 @@
 import type { MetaArgs } from "react-router";
 
-import { FeaturesList } from "@/components/home/FeaturesList/FeaturesList";
 import { HomeContact } from "@/components/home/HomeContact/HomeContact";
 import { HomeFeatured } from "@/components/home/HomeFeatured/HomeFeatured";
+import { HomeFirstQuestion } from "@/components/home/HomeFirstQuestion/HomeFirstQuestion";
 import { HomeHero } from "@/components/home/HomeHero/HomeHero";
 import { HomePress } from "@/components/home/HomePress/HomePress";
 import { HomeQuizzes } from "@/components/home/HomeQuizzes/HomeQuizzes";
 import { PartnersList } from "@/components/home/PartnersList/PartnersList";
 import {
   HOME_FEATURED_QUIZ_SLUG,
+  HOME_FIRST_QUESTION,
   HOME_HIGHLIGHTED_QUIZ_SLUGS,
   HOME_PARTNER_SECTIONS,
   HOME_PRESS,
@@ -19,7 +20,6 @@ import { QUIZ_CATALOGUE } from "@/constants/quiz-catalogue";
 import { useRequireAuth } from "@/utils/auth/useRequireAuth";
 import { getPageMeta } from "@/utils/document/getPageMeta";
 import { doNothing } from "@/utils/function/doNothing";
-import { useHomeContent } from "@/utils/home/useHomeContent";
 import { sortQuizzes } from "@/utils/quiz-catalogue/sortQuizzes";
 import { splitFeaturedQuiz } from "@/utils/quiz-catalogue/splitFeaturedQuiz";
 import { splitHighlightedQuizzes } from "@/utils/quiz-catalogue/splitHighlightedQuizzes";
@@ -56,9 +56,9 @@ const { highlighted, others } = splitHighlightedQuizzes(
 // adds none. Every quiz card is a link to the address of its quiz, which
 // opens inside the app without a full page load.
 // Creating a quiz needs an account, so it asks for one first; behind it there
-// is nothing yet - the editor starts there once it exists.
+// is nothing yet - the editor starts there once it exists. Under the list
+// the hero's quiz asks its first question.
 export default function HomePage() {
-  const { features } = useHomeContent();
   const requireAuth = useRequireAuth();
 
   return (
@@ -67,13 +67,15 @@ export default function HomePage() {
 
       <HomeFeatured quizzes={highlighted} />
 
-      <FeaturesList features={features} />
-
       <HomeQuizzes
         quizzes={others}
         catalogue={QUIZ_CATALOGUE}
         onCreate={() => requireAuth("create-quiz", doNothing)}
       />
+
+      {featured && (
+        <HomeFirstQuestion quiz={featured} question={HOME_FIRST_QUESTION} />
+      )}
 
       <HomePress entries={HOME_PRESS} />
 
