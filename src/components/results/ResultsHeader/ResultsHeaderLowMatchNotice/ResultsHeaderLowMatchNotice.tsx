@@ -1,4 +1,4 @@
-import { BAND_CLASS_NAME } from "../ResultsHeader.constants";
+import { MATCH_BAND_CLASS_NAMES } from "@/constants/results";
 
 import type { ResultsHeaderLowMatchNoticeProps } from "./ResultsHeaderLowMatchNotice.types";
 
@@ -12,7 +12,7 @@ export const ResultsHeaderLowMatchNotice = ({
 }: ResultsHeaderLowMatchNoticeProps) => (
   <p
     data-testid="results-header-low-match-notice"
-    className={`rounded-lg bg-current/10 px-4 py-3 ${BAND_CLASS_NAME.none}`}
+    className={`rounded-lg bg-current/10 px-4 py-3 ${MATCH_BAND_CLASS_NAMES.none}`}
   >
     <span className="text-sm leading-[1.5] font-bold wrap-break-word text-gi-primary">
       {text}
