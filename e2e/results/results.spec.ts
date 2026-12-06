@@ -605,12 +605,13 @@ test.describe("Feature: Results", () => {
       );
     });
 
-    await test.step('And a choice of two views, "Wyniki" chosen', async () => {
+    await test.step('And a choice of three views, "Wyniki" chosen', async () => {
       await expect(getViewTab(page, "Wyniki")).toHaveAttribute(
         "aria-selected",
         "true",
       );
       await expect(getViewTab(page, "Pytania")).toBeVisible();
+      await expect(getViewTab(page, "Podsumowanie")).toBeVisible();
     });
 
     await test.step('When they choose "Pytania"', async () => {
@@ -628,6 +629,25 @@ test.describe("Feature: Results", () => {
         row.getByRole("img", { name: "Niezgodność", exact: true }),
       ).toBeVisible();
       await expect(row.getByRole("button")).toHaveCount(0);
+      await expect(getModule(page, "Ideologie")).toHaveCount(0);
+    });
+
+    await test.step('When they choose "Podsumowanie"', async () => {
+      await getViewTab(page, "Podsumowanie").click();
+    });
+
+    await test.step('Then "Najbliższy wynik" shows the result each of the two is closest to, then where they agree and differ', async () => {
+      const closest = getModule(page, "Najbliższy wynik");
+
+      await expect(closest).toBeVisible();
+      await expect(
+        closest.getByRole("img", { name: "Ty", exact: true }),
+      ).toBeVisible();
+      await expect(
+        closest.getByRole("img", { name: "Znajomy", exact: true }),
+      ).toBeVisible();
+      await expect(getModule(page, "Tu się zgadzacie")).toBeVisible();
+      await expect(getModule(page, "Tu się różnicie")).toBeVisible();
       await expect(getModule(page, "Ideologie")).toHaveCount(0);
     });
 
@@ -768,7 +788,7 @@ test.describe("Feature: Results", () => {
         .fill(resultId);
     };
 
-    const getPairs = () => getModule(page, "Zgodność par");
+    const getPairs = () => getModule(page, "Matryca zgodności");
 
     await test.step("Given a user compares their result with two friends", async () => {
       await openPage(page, RESULT_PATH);
@@ -791,10 +811,8 @@ test.describe("Feature: Results", () => {
       await addFriend(SECOND_FRIEND_RESULT_ID);
     });
 
-    await test.step("Then the summary has the four of them, and the matrix every pair", async () => {
+    await test.step("Then the summary has the four of them", async () => {
       await expect(getAgreementBar(page)).toContainText("Ty i 3 osoby");
-      await expect(getPairs()).toBeVisible();
-      await expect(getPairs().getByTestId("pair-matrix-cell")).toHaveCount(6);
     });
 
     await test.step('And the bar of the identity in "Tożsamość" has a marker for each friend, as the axes do', async () => {
@@ -806,6 +824,18 @@ test.describe("Feature: Results", () => {
       await expect(
         identity.getByTestId("universal-axis-comparison-image"),
       ).toHaveCount(0);
+    });
+
+    await test.step('When they choose "Podsumowanie"', async () => {
+      await getViewTab(page, "Podsumowanie").click();
+    });
+
+    await test.step('Then "Matryca zgodności" has every pair, and "Najbliższy wynik" everyone', async () => {
+      await expect(getPairs()).toBeVisible();
+      await expect(getPairs().getByTestId("pair-matrix-cell")).toHaveCount(6);
+      await expect(
+        getModule(page, "Najbliższy wynik").getByTestId("person-avatar"),
+      ).toHaveCount(4);
     });
 
     await test.step("When they open the cell of the first two friends", async () => {
@@ -828,7 +858,13 @@ test.describe("Feature: Results", () => {
         bar.getByText("Zgadzają się w 50%", { exact: true }),
       ).toBeVisible();
       await expect(getPairs()).toHaveCount(0);
-      await expect(getModule(page, "Ideologie")).toBeVisible();
+      await expect(getViewTab(page, "Podsumowanie")).toHaveAttribute(
+        "aria-selected",
+        "true",
+      );
+      await expect(
+        getModule(page, "Najbliższy wynik").getByTestId("person-avatar"),
+      ).toHaveCount(2);
     });
 
     await test.step("When they go back to the group", async () => {
@@ -1094,9 +1130,11 @@ test.describe("Feature: Results", () => {
       await expect(
         bar.getByText("Odpowiedzi na 1 z 2 pytań", { exact: true }),
       ).toBeVisible();
-      await expect(
-        page.getByRole("tablist", { name: "Widok porównania" }),
-      ).toHaveCount(0);
+      await expect(getViewTab(page, "Pytania")).toHaveAttribute(
+        "aria-selected",
+        "true",
+      );
+      await expect(getViewTab(page, "Wyniki")).toHaveCount(0);
       await expect(getQuestions(page)).toBeVisible();
       await expect(getModule(page, "Ideologie")).toHaveCount(0);
     });

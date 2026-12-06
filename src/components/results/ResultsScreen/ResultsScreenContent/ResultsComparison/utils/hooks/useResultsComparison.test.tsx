@@ -334,7 +334,7 @@ describe("useResultsComparison()", () => {
       expect(result.current.state).toEqual(friendComparison);
     });
 
-    it("shows no view the comparison does not have: an orientation has the questions alone", () => {
+    it("shows no view the comparison does not have: an orientation has no results", () => {
       const { result } = renderComparison();
 
       act(() => result.current.chooseMode(ComparisonMode.Orientation));
@@ -342,7 +342,7 @@ describe("useResultsComparison()", () => {
       act(() => result.current.chooseView(ComparisonView.Results));
 
       expect(result.current.state).toMatchObject({
-        views: [ComparisonView.Questions],
+        views: [ComparisonView.Questions, ComparisonView.Overview],
         view: ComparisonView.Questions,
       });
     });
