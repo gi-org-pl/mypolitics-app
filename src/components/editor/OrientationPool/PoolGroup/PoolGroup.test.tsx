@@ -1,5 +1,7 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
+
+import { renderWithI18n as render } from "@/utils/vitest/renderWithI18n";
 
 import { PoolGroup } from "./PoolGroup";
 
@@ -21,7 +23,6 @@ describe("<PoolGroup />", () => {
           group={group}
           isCollapsed={false}
           draggedId="b"
-          getHandleProps={(id) => ({ "aria-label": `drag-${id}` })}
           onToggle={vi.fn()}
         />,
       );
@@ -32,7 +33,10 @@ describe("<PoolGroup />", () => {
           .getAttribute("aria-expanded"),
       ).toBe("true");
       expect(screen.getAllByRole("listitem")).toHaveLength(2);
-      expect(screen.getByLabelText("drag-a")).toBeTruthy();
+      expect(screen.getByLabelText("Przeciągnij: Wolny rynek")).toBeTruthy();
+      expect(
+        screen.getByLabelText("Przeciągnij: Zieleń w mieście"),
+      ).toBeTruthy();
     });
   });
 
@@ -43,12 +47,11 @@ describe("<PoolGroup />", () => {
           group={group}
           isCollapsed={false}
           isDraggable={false}
-          getHandleProps={(id) => ({ "aria-label": `drag-${id}` })}
           onToggle={vi.fn()}
         />,
       );
 
-      expect(screen.queryByLabelText("drag-a")).toBeNull();
+      expect(screen.queryByLabelText(/Przeciągnij/)).toBeNull();
       expect(screen.getAllByRole("listitem")).toHaveLength(2);
     });
   });

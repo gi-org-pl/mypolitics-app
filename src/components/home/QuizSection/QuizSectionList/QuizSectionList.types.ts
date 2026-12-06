@@ -1,7 +1,7 @@
 import type { TabPanelIdentity } from "@/types/common";
-import type { HomeQuiz } from "@/types/home";
+import type { QuizCatalogueEntry } from "@/types/quiz-catalogue";
 
 export interface QuizSectionListProps {
   panel: TabPanelIdentity;
-  quizzes: HomeQuiz[];
+  quizzes: QuizCatalogueEntry[];
 }

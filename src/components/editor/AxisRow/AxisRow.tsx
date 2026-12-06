@@ -4,10 +4,10 @@ import { EDITOR_ENTITY_ATTRIBUTE } from "@/constants/editor";
 import { PHONE_MEDIA_QUERY } from "@/constants/layout";
 import { useMediaQuery } from "@/utils/dom/useMediaQuery";
 import { useDeleteConfirmation } from "@/utils/editor/useDeleteConfirmation";
+import { AxisTrack } from "../AxisTrack/AxisTrack";
 import { AxisDeleteDescription } from "./AxisDeleteDescription/AxisDeleteDescription";
 import type { AxisRowProps } from "./AxisRow.types";
 import { AxisRowHead } from "./AxisRowHead/AxisRowHead";
-import { AxisTrack } from "./AxisTrack/AxisTrack";
 import { KeepOrientationModal } from "./KeepOrientationModal/KeepOrientationModal";
 import { useAxisKindChange } from "./utils/useAxisKindChange";
 

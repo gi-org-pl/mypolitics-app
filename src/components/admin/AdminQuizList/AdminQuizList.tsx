@@ -1,0 +1,67 @@
+import { Input } from "@gi-org-pl/athena";
+import { useLingui } from "@lingui/react/macro";
+
+import searchIcon from "@/assets/icons/search.svg";
+import { PillTabs } from "@/components/shared/PillTabs/PillTabs";
+import { ICON_MASK_CLASS_NAME } from "@/constants/icon";
+import { getTabPanelIdentity } from "@/utils/dom/getTabPanelIdentity";
+import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
+
+import type { AdminQuizListProps } from "./AdminQuizList.types";
+import { AdminQuizListBody } from "./AdminQuizListBody/AdminQuizListBody";
+import { toQuizFilterTabs } from "./utils/toQuizFilterTabs";
+
+// The quizzes of the panel: the filters by status as pills - what waits for
+// a review first, with its count - a search by title, and the quizzes of the
+// filter.
+export const AdminQuizList = ({
+  outcome,
+  filter,
+  search,
+  onFilterChange,
+  onSearchChange,
+  onRetry,
+}: AdminQuizListProps) => {
+  const { t, i18n } = useLingui();
+  const surveys = outcome?.kind === "listed" ? outcome.surveys : undefined;
+  const panel = getTabPanelIdentity(filter);
+
+  return (
+    <div className="flex w-full flex-col gap-4">
+      <div className="flex w-full flex-col gap-3 md:flex-row md:items-center">
+        <div className="min-w-0 flex-1">
+          <PillTabs
+            label={t`Status quizów`}
+            tabs={toQuizFilterTabs(surveys, (label) => i18n._(label))}
+            value={filter}
+            onChange={onFilterChange}
+          />
+        </div>
+        <div className="w-full md:w-72">
+          <Input
+            type="search"
+            aria-label={t`Szukaj quizu`}
+            placeholder={t`Szukaj`}
+            value={search}
+            onChange={onSearchChange}
+            LeftIcon={
+              <span
+                aria-hidden
+                className={`${ICON_MASK_CLASS_NAME} size-4 bg-gi-primary/60 mask-contain`}
+                style={getIconMaskStyle(searchIcon)}
+              />
+            }
+          />
+        </div>
+      </div>
+      <div role="tabpanel" id={panel.id} aria-labelledby={panel.labelledBy}>
+        <AdminQuizListBody
+          outcome={outcome}
+          filter={filter}
+          search={search}
+          onRetry={onRetry}
+        />
+      </div>
+    </div>
+  );
+};

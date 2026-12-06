@@ -1,4 +1,4 @@
-const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+export const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 
 // Whether movement on screen has to be left out. It is left out when the
 // taker asked the system for less of it, and also where nothing can say what
