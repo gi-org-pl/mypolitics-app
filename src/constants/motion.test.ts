@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 import {
@@ -108,6 +110,36 @@ describe("motion", () => {
 
     it("takes content away in half that time", () => {
       expect(MOTION_EXIT_DURATION_MS).toBe(MOTION_DURATION_MS / 2);
+    });
+  });
+});
+
+// The view transitions are styled in the stylesheet, which cannot import the
+// motion tokens; the custom properties it times them with are read here.
+const stylesheet = readFileSync(
+  path.join(process.cwd(), "src/index.css"),
+  "utf8",
+);
+
+const readProperty = (name: string) =>
+  stylesheet.match(new RegExp(`${name}:\s*([^;]+);`))?.[1].trim();
+
+describe("the stylesheet's view transitions", () => {
+  describe("given the motion tokens", () => {
+    it("bring the new view in over MOTION_DURATION_MS", () => {
+      expect(readProperty("--page-transition-duration")).toBe(
+        `${MOTION_DURATION_MS}ms`,
+      );
+    });
+
+    it("take the old view away over MOTION_EXIT_DURATION_MS", () => {
+      expect(readProperty("--page-transition-exit-duration")).toBe(
+        `${MOTION_EXIT_DURATION_MS}ms`,
+      );
+    });
+
+    it("ease both with MOTION_EASING", () => {
+      expect(readProperty("--page-transition-easing")).toBe(MOTION_EASING);
     });
   });
 });

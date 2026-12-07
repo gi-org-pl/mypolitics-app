@@ -65,7 +65,9 @@ html {
    result): the browser's View Transitions, asked for by the links of that
    path (`useIsPageTransitionAllowed`). The old view is a picture that leaves
    in less time than the new one takes to come, as the rest of the app's
-   motion does (src/constants/motion.ts: 300 ms, eased in and out). The root
+   motion does: the custom properties below are the tokens of
+   src/constants/motion.ts (MOTION_DURATION_MS, MOTION_EXIT_DURATION_MS,
+   MOTION_EASING), and a unit test holds them equal. The root
    element says how the view came (`usePageTransitionMark`, the
    data-page-transition attribute): forward, the content comes from the
    side the taker is heading to; back, from the other one; a result reached
