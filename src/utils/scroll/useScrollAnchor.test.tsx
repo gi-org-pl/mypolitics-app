@@ -133,4 +133,31 @@ describe("useScrollAnchor()", () => {
       expect(document.documentElement.style.minHeight).toBe("");
     });
   });
+
+  describe("when the last component that uses it goes away", () => {
+    it("lets go of the room kept below the page", () => {
+      setScrollY(700);
+      const { unmount } = render(<FoldedList tops={[600, 400]} />);
+      fireEvent.click(screen.getByRole("button"));
+
+      unmount();
+
+      expect(document.documentElement.style.minHeight).toBe("");
+    });
+  });
+
+  describe("when another component that uses it stays", () => {
+    it("keeps the room kept below the page", () => {
+      setScrollY(700);
+      render(<Holder />);
+      const { unmount } = render(<FoldedList tops={[600, 400]} />);
+      fireEvent.click(screen.getByRole("button", { name: "Pokaż mniej" }));
+
+      unmount();
+
+      expect(document.documentElement.style.minHeight).toBe(
+        `${700 + window.innerHeight}px`,
+      );
+    });
+  });
 });

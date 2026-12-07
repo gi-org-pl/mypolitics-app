@@ -12,6 +12,7 @@ import { PATHS } from "./constants/paths";
 import { VIEW_VISIT_STORAGE_KEY_PREFIX } from "./constants/storage";
 import App, { HydrateFallback, Layout, links, meta } from "./root";
 import { withParentMeta } from "./utils/document/withParentMeta";
+import { reserveScrollRoom } from "./utils/scroll/reserveScrollRoom";
 import { stubReducedMotion } from "./utils/vitest/stubReducedMotion";
 
 // The session is not what these tests are about: a client that never answers
@@ -166,6 +167,16 @@ describe("root App", () => {
       expect(screen.queryByText(ROUTE_CONTENT)).not.toBeInTheDocument();
       expect(screen.getByRole("banner")).toBeInTheDocument();
       expect(screen.getByRole("contentinfo")).toBeInTheDocument();
+    });
+
+    it("lets go of the room a fold kept below the page before", async () => {
+      renderRoot();
+      reserveScrollRoom();
+
+      fireEvent.click(screen.getByRole("link", { name: "Regulamin" }));
+
+      expect(await screen.findByText(NEXT_ROUTE_CONTENT)).toBeVisible();
+      expect(document.documentElement.style.minHeight).toBe("");
     });
   });
 });

@@ -6,7 +6,7 @@ import { anchorScroll, type ScrollHold } from "./anchorScroll";
 import { getLayoutTop } from "./getLayoutTop";
 import { getScrollContainer } from "./getScrollContainer";
 import { isPageScroller } from "./isPageScroller";
-import { reserveScrollRoom } from "./reserveScrollRoom";
+import { reserveScrollRoom, retainScrollRoom } from "./reserveScrollRoom";
 import { suspendNativeAnchoring } from "./suspendNativeAnchoring";
 
 // Some time on top of the movement, for its last frame to be laid out.
@@ -29,7 +29,8 @@ export type HoldScroll = (
 //   scrolled, so that it stays where it was.
 // The browser's own scroll anchoring is off meanwhile, so it does not shift
 // the scroll on its own. This holds under reduced motion too, where the
-// change is made at once.
+// change is made at once. The room kept below the page goes with the last
+// component that uses this hook.
 export const useScrollAnchor = (
   durationMs: number = MOTION_DURATION_MS,
 ): HoldScroll => {
@@ -47,6 +48,10 @@ export const useScrollAnchor = (
   });
 
   useEffect(() => () => stopRef.current?.(), []);
+
+  // A layout effect, so that the room is let go of before the next page
+  // restores its scroll.
+  useLayoutEffect(() => retainScrollRoom(), []);
 
   return useCallback(
     (from, getTarget) => {

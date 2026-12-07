@@ -1,6 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
-import { reserveScrollRoom } from "./reserveScrollRoom";
+import {
+  releaseScrollRoom,
+  reserveScrollRoom,
+  retainScrollRoom,
+} from "./reserveScrollRoom";
 
 const setWindow = (scrollY: number, innerHeight = 900) => {
   Object.defineProperty(window, "scrollY", {
@@ -76,6 +80,71 @@ describe("reserveScrollRoom()", () => {
       window.dispatchEvent(new Event("scroll"));
 
       expect(getMinHeight()).toBe("2400px");
+    });
+  });
+
+  describe("when it is let go of", () => {
+    it("gives the page its own length back at once", () => {
+      reserveScrollRoom();
+
+      releaseScrollRoom();
+
+      expect(getMinHeight()).toBe("");
+    });
+
+    it("stops following the scroll", () => {
+      reserveScrollRoom();
+      releaseScrollRoom();
+
+      setContentBottom(2000);
+      setWindow(1300);
+      window.dispatchEvent(new Event("scroll"));
+
+      expect(getMinHeight()).toBe("");
+    });
+
+    it("leaves a height the page was given by something else", () => {
+      document.documentElement.style.minHeight = "100vh";
+
+      releaseScrollRoom();
+
+      expect(getMinHeight()).toBe("100vh");
+    });
+  });
+
+  describe("given two components that may keep it", () => {
+    it("keeps it while one of them is left", () => {
+      const letGoOfFirst = retainScrollRoom();
+      const letGoOfSecond = retainScrollRoom();
+      reserveScrollRoom();
+
+      letGoOfFirst();
+
+      expect(getMinHeight()).toBe("2400px");
+      letGoOfSecond();
+    });
+
+    it("lets it go with the last one", () => {
+      const letGoOfFirst = retainScrollRoom();
+      const letGoOfSecond = retainScrollRoom();
+      reserveScrollRoom();
+
+      letGoOfFirst();
+      letGoOfSecond();
+
+      expect(getMinHeight()).toBe("");
+    });
+
+    it("counts a component that lets go twice only once", () => {
+      const letGoOfFirst = retainScrollRoom();
+      const letGoOfSecond = retainScrollRoom();
+      reserveScrollRoom();
+
+      letGoOfFirst();
+      letGoOfFirst();
+
+      expect(getMinHeight()).toBe("2400px");
+      letGoOfSecond();
     });
   });
 });

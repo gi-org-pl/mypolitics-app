@@ -18,6 +18,8 @@ import { RESULT_ID } from "./result.fixture";
 startWithDecidedConsent();
 
 const RESULT_PATH = `/results/${RESULT_ID}`;
+// The sign-in page, which brings the visitor back to the result.
+const SIGN_IN_ADDRESS = /\/sign-in\?next=/;
 // A desktop window: the modules stand in two columns. The shorter one leaves
 // room below the ranking to scroll its foot to the top of the window.
 const DESKTOP_VIEWPORT = { width: 1440, height: 900 };
@@ -94,6 +96,18 @@ const getDrifts = (rows: (number | null)[][]) =>
   );
 
 const getScrollY = (page: Page) => page.evaluate(() => window.scrollY);
+
+// How far the page reaches below the bottom of its footer, and how long it
+// is down to that bottom.
+const getContentLength = (page: Page) =>
+  page
+    .getByRole("contentinfo")
+    .evaluate(
+      (footer) => footer.getBoundingClientRect().bottom + window.scrollY,
+    );
+const getEmptySpaceBelowFooter = async (page: Page) =>
+  (await page.evaluate(() => document.documentElement.scrollHeight)) -
+  (await getContentLength(page));
 
 // Scrolls the page so that the top of `locator` is `top` pixels from the
 // top of the window.
@@ -199,7 +213,7 @@ test.describe("Feature: How the result modules move from one state to the next",
     });
   });
 
-  test("Scenario: A user folds a ranking at the end of the page, and the other column stays put", async ({
+  test("Scenario: A user folds a ranking at the end of the page, and the other column stays put until they leave the page", async ({
     page,
   }) => {
     const parties = getModule(page, PARTIES_MODULE_TITLE);
@@ -233,6 +247,32 @@ test.describe("Feature: How the result modules move from one state to the next",
         expect(otherColumnDrift).toBeLessThanOrEqual(TOLERANCE_PX);
         expect(cardDrift).toBeLessThanOrEqual(TOLERANCE_PX);
         expect(await getScrollY(page)).toBe(scrollY);
+      });
+    });
+
+    await test.step('When they follow "Zaloguj się" in the header to a shorter page, without scrolling', async () => {
+      const keptLength = await page.evaluate(
+        () => document.documentElement.scrollHeight,
+      );
+
+      // The fold left empty space below the footer, kept so that nothing
+      // moved while the visitor stays on the page.
+      expect(await getEmptySpaceBelowFooter(page)).toBeGreaterThan(
+        TOLERANCE_PX,
+      );
+
+      await page
+        .getByRole("banner")
+        .getByRole("link", { name: "Zaloguj się" })
+        .click();
+      await expect(page).toHaveURL(SIGN_IN_ADDRESS);
+      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+
+      await test.step("Then the page ends with its footer, with no empty space kept for the page before", async () => {
+        await expect
+          .poll(() => getEmptySpaceBelowFooter(page))
+          .toBeLessThanOrEqual(TOLERANCE_PX);
+        expect(await getContentLength(page)).toBeLessThan(keptLength);
       });
     });
   });
