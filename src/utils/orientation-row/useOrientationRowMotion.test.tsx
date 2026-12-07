@@ -110,17 +110,29 @@ describe("useOrientationRowMotion()", () => {
     });
   });
 
-  describe("while the pointer is on the card", () => {
+  describe("while a mouse points at the card", () => {
     it("stands still, and goes on once it leaves", () => {
       render(<Probe />);
       setInView(true);
 
-      fireEvent.pointerEnter(getCard());
+      fireEvent.pointerEnter(getCard(), { pointerType: "mouse" });
       wait(20_000);
       expect(getCard()).toHaveTextContent("step 0");
 
       fireEvent.pointerLeave(getCard());
       wait(4000);
+      expect(getCard()).toHaveTextContent("step 1");
+    });
+  });
+
+  describe("while a finger is on the card", () => {
+    it("goes on moving", () => {
+      render(<Probe />);
+      setInView(true);
+
+      fireEvent.pointerEnter(getCard(), { pointerType: "touch" });
+      wait(4000);
+
       expect(getCard()).toHaveTextContent("step 1");
     });
   });
