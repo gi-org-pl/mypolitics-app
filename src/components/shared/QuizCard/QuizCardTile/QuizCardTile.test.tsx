@@ -147,12 +147,14 @@ describe("<QuizCardTile />", () => {
     });
   });
 
-  describe("while the pointer is on the card", () => {
+  describe("while a mouse points at the card", () => {
     it("keeps its row in place", () => {
       renderTile();
       showCard();
 
-      fireEvent.pointerEnter(screen.getByRole("link"));
+      fireEvent.pointerEnter(screen.getByRole("link"), {
+        pointerType: "mouse",
+      });
       act(() => vi.advanceTimersByTime(10_000));
 
       expect(getTrack()).not.toHaveClass("-translate-x-(--row-step)");

@@ -182,12 +182,14 @@ describe("<QuizCardFeatured />", () => {
     });
   });
 
-  describe("while the pointer is on the card", () => {
+  describe("while a mouse points at the card", () => {
     it("keeps the row still", () => {
       renderCard();
       showCard();
 
-      fireEvent.pointerEnter(screen.getByRole("link"));
+      fireEvent.pointerEnter(screen.getByRole("link"), {
+        pointerType: "mouse",
+      });
       wait(20_000);
 
       expect(getTrack()).not.toHaveClass("transition-transform");

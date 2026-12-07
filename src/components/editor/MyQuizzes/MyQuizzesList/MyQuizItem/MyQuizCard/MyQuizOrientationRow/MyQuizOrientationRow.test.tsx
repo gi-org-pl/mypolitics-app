@@ -22,6 +22,22 @@ describe("<MyQuizOrientationRow />", () => {
     });
   });
 
+  describe("given a quiz's orientations to lift", () => {
+    it("lifts them on a mouse's hover and on focus, not under a finger", () => {
+      render(<MyQuizOrientationRow orientations={[{ color: "#4EB96F" }]} />);
+
+      const lift = screen.getByTestId("my-quiz-orientation-row")
+        .firstElementChild?.firstElementChild;
+
+      expect(lift).toHaveClass(
+        "translate-y-2.5",
+        "pointer-fine:group-hover:translate-y-0",
+        "group-has-focus-visible:translate-y-0",
+      );
+      expect(lift?.className).not.toMatch(/(^|\s)group-(active|hover):/);
+    });
+  });
+
   describe("given a quiz without orientations", () => {
     it("keeps the row's height with nothing in it", () => {
       render(<MyQuizOrientationRow orientations={[]} />);
