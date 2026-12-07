@@ -1,6 +1,5 @@
 import { screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { FADE_IN_CLASS_NAME } from "@/constants/motion";
 import { MATCH_BAND_COLORS } from "@/constants/results";
 import { createOrientation } from "@/utils/vitest/createOrientation";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
@@ -168,11 +167,11 @@ describe("<ArchetypeRanking />", () => {
   });
 
   describe("when it takes the place of the description", () => {
-    it("fades in", () => {
+    it("carries no motion of its own: the view around it moves it in", () => {
       renderWithI18n(<ArchetypeRanking ranking={RANKING} />);
 
-      expect(screen.getByRole("list")).toHaveClass(
-        ...FADE_IN_CLASS_NAME.split(" "),
+      expect(screen.getByRole("list").className).not.toMatch(
+        /transition|starting:/,
       );
     });
   });

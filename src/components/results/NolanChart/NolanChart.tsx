@@ -3,6 +3,7 @@ import { useCallback, useState } from "react";
 
 import pathIcon from "@/assets/icons/path.svg";
 import { ModuleWrapper } from "@/components/shared/ModuleWrapper/ModuleWrapper";
+import { MotionSwap } from "@/components/shared/MotionSwap/MotionSwap";
 import { getNolanPosition } from "@/utils/results/getNolanPosition";
 import { toSingleLine } from "@/utils/text/toSingleLine";
 
@@ -32,7 +33,7 @@ export const NolanChart = ({
   onInfoClick,
 }: NolanChartProps) => {
   const { t } = useLingui();
-  const { isOpen, rowsId, toggle } = useOpenRows();
+  const { isOpen, rowsId, controlRef, toggle } = useOpenRows();
   const [isHowOpen, setIsHowOpen] = useState(false);
   const openHow = useCallback(() => setIsHowOpen(true), []);
   // Athena's Modal re-runs its focus handling whenever onClose changes, so
@@ -104,17 +105,24 @@ export const NolanChart = ({
             )}
           />
         </div>
-        {isOpen && (
-          <NolanRows
-            id={rowsId}
-            horizontal={horizontal}
-            vertical={vertical}
-            position={position}
-            color={getQuadrantColor(quadrants, position)}
-            comparison={comparison}
-          />
-        )}
-        <OpenControl isOpen={isOpen} controlsId={rowsId} onToggle={toggle} />
+        <MotionSwap viewKey={isOpen ? "axes" : "map"}>
+          {isOpen && (
+            <NolanRows
+              id={rowsId}
+              horizontal={horizontal}
+              vertical={vertical}
+              position={position}
+              color={getQuadrantColor(quadrants, position)}
+              comparison={comparison}
+            />
+          )}
+        </MotionSwap>
+        <OpenControl
+          ref={controlRef}
+          isOpen={isOpen}
+          controlsId={rowsId}
+          onToggle={toggle}
+        />
       </div>
       {contributions && (
         <ContributionsDialog
