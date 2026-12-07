@@ -11,61 +11,78 @@ import { isMotionReduced } from "@/utils/motion/isMotionReduced";
 
 import type { SwapView } from "../MotionSwap.types";
 
-interface LeavingView {
+type DrawnView = Omit<SwapView, "isLeaving">;
+
+interface SwapState {
   key: string;
-  content: ReactNode;
+  generation: number; // counts the changes of key, so that each drawing of a view is a new element
+  leaving: DrawnView[];
 }
+
+const toRenderKey = (key: string, generation: number) => `${key}#${generation}`;
 
 // The views drawn while one replaces another: the view of the current key,
 // and the views it replaced, as they were last drawn, until their exit is
 // over (`MOTION_EXIT_DURATION_MS`). Coming back to a view that is still
-// leaving draws it anew. Under reduced motion, and while the visitor has
-// stopped the movement, a replaced view is gone at once.
+// leaving draws it anew: every drawing of a view has a render key of its
+// own, so the element that faded out is never reused. Under reduced motion,
+// and while the visitor has stopped the movement, a replaced view is gone at
+// once.
 export const useSwapViews = (
   viewKey: string,
   content: ReactNode,
 ): SwapView[] => {
-  const lastRef = useRef<LeavingView>({ key: viewKey, content });
-  const [state, setState] = useState<{ key: string; leaving: LeavingView[] }>({
+  const [state, setState] = useState<SwapState>({
     key: viewKey,
+    generation: 0,
     leaving: [],
   });
+  const lastRef = useRef<DrawnView>({
+    key: viewKey,
+    renderKey: toRenderKey(viewKey, 0),
+    content,
+  });
 
-  let { leaving } = state;
+  let current = state;
 
   if (viewKey !== state.key) {
     const last = lastRef.current;
 
-    leaving = isMotionReduced()
-      ? []
-      : [
-          ...state.leaving.filter(
-            ({ key }) => key !== viewKey && key !== last.key,
-          ),
-          last,
-        ];
-    setState({ key: viewKey, leaving });
+    current = {
+      key: viewKey,
+      generation: state.generation + 1,
+      leaving: isMotionReduced()
+        ? []
+        : [
+            ...state.leaving.filter(({ key }) => key !== viewKey),
+            ...(last.key === viewKey ? [] : [last]),
+          ],
+    };
+    setState(current);
   }
 
+  const renderKey = toRenderKey(viewKey, current.generation);
+
   useLayoutEffect(() => {
-    lastRef.current = { key: viewKey, content };
+    lastRef.current = { key: viewKey, renderKey, content };
   });
 
-  const hasLeaving = leaving.length > 0;
+  const hasLeaving = current.leaving.length > 0;
+  const { generation } = current;
 
   useEffect(() => {
     if (!hasLeaving) return;
 
     const timer = setTimeout(
-      () => setState((current) => ({ ...current, leaving: [] })),
+      () => setState((last) => ({ ...last, leaving: [] })),
       MOTION_EXIT_DURATION_MS,
     );
 
     return () => clearTimeout(timer);
-  }, [hasLeaving, viewKey]);
+  }, [hasLeaving, generation]);
 
   return [
-    { key: viewKey, content, isLeaving: false },
-    ...leaving.map((view) => ({ ...view, isLeaving: true })),
+    { key: viewKey, renderKey, content, isLeaving: false },
+    ...current.leaving.map((view) => ({ ...view, isLeaving: true })),
   ];
 };

@@ -66,6 +66,16 @@ describe("usePresentItems()", () => {
 
       expect(describeItems(result.current)).toEqual(["a", "b"]);
     });
+
+    it("is drawn with its own key, never as the element that faded out", () => {
+      const { result, rerender } = render(["a", "b"]);
+
+      rerender({ list: ["a"] });
+      expect(result.current[1].renderKey).toBe("b~leaving");
+
+      rerender({ list: ["a", "b"] });
+      expect(result.current[1].renderKey).toBe("b");
+    });
   });
 
   describe("when items are added", () => {

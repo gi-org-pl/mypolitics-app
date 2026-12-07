@@ -84,4 +84,20 @@ describe("useSwapViews()", () => {
       expect(describeViews(result.current)).toEqual(["group:g"]);
     });
   });
+
+  describe("when the key comes back while its view is still leaving", () => {
+    it("draws the view with a new render key, and drops the leaving one", () => {
+      const { result, rerender } = render("list", "a");
+      const [{ renderKey: first }] = result.current;
+
+      rerender({ viewKey: "group", text: "g" });
+      rerender({ viewKey: "list", text: "a" });
+
+      expect(describeViews(result.current)).toEqual([
+        "list:a",
+        "group:g (leaving)",
+      ]);
+      expect(result.current[0].renderKey).not.toBe(first);
+    });
+  });
 });

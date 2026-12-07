@@ -82,6 +82,24 @@ describe("<MotionSwap />", () => {
         "inert",
       );
     });
+
+    it("draws it as a new element, not the one that was fading out", () => {
+      const { rerender } = renderSwap("list", "Lista");
+      const first = screen.getByText("Lista").parentElement;
+
+      rerender(
+        <MotionSwap viewKey="group">
+          <p>Grupa</p>
+        </MotionSwap>,
+      );
+      rerender(
+        <MotionSwap viewKey="list">
+          <p>Lista</p>
+        </MotionSwap>,
+      );
+
+      expect(screen.getByText("Lista").parentElement).not.toBe(first);
+    });
   });
 
   describe("given reduced motion", () => {

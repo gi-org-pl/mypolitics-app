@@ -7,6 +7,7 @@ export interface MotionSwapProps {
 
 export interface SwapView {
   key: string;
+  renderKey: string; // the key of this drawing of the view: a view drawn again is a new element
   content: ReactNode;
   isLeaving: boolean; // the view that was replaced, drawn while it leaves
 }

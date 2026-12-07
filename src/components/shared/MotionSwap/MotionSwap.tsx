@@ -23,9 +23,9 @@ export const MotionSwap = ({ viewKey, children }: MotionSwapProps) => {
   return (
     <AnimatedHeight>
       <div ref={boxRef} className="relative">
-        {views.map(({ key, content, isLeaving }) => (
+        {views.map(({ key, renderKey, content, isLeaving }) => (
           <div
-            key={key}
+            key={renderKey}
             {...{ [SWAP_VIEW_ATTRIBUTE]: key }}
             inert={isLeaving}
             className={

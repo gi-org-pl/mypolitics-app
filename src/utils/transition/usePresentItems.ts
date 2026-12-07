@@ -6,6 +6,7 @@ import { isMotionReduced } from "@/utils/motion/isMotionReduced";
 export interface PresentItem<Item> {
   item: Item;
   key: string;
+  renderKey: string; // the key to draw it with: an item that leaves is a new element, so one that comes back is never the one that faded out
   isLeaving: boolean; // taken out of the list, still drawn while it leaves
 }
 
@@ -81,6 +82,7 @@ export const usePresentItems = <Item>(
   const drawn: PresentItem<Item>[] = items.map((item, index) => ({
     item,
     key: keys[index],
+    renderKey: keys[index],
     isLeaving: false,
   }));
 
@@ -90,6 +92,7 @@ export const usePresentItems = <Item>(
     drawn.splice(Math.min(index, drawn.length), 0, {
       item,
       key,
+      renderKey: `${key}~leaving`,
       isLeaving: true,
     });
   }

@@ -33,9 +33,9 @@ export const HorizontalBarChartRows = ({
   const isRanked = hasBars(ranking, comparison, comparisons);
   const rows = usePresentItems(withKeys(ranking, getEntryId), getKey);
 
-  return rows.map(({ item: { item }, key, isLeaving }) => (
+  return rows.map(({ item: { item }, renderKey, isLeaving }) => (
     <li
-      key={key}
+      key={renderKey}
       ref={isLeaving ? animateExit : undefined}
       inert={isLeaving}
       className={FADE_IN_CLASS_NAME}
