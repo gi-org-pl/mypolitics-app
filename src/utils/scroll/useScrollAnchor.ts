@@ -7,6 +7,10 @@ import { getLayoutTop } from "./getLayoutTop";
 import { getScrollContainer } from "./getScrollContainer";
 import { isPageScroller } from "./isPageScroller";
 import { reserveScrollRoom } from "./reserveScrollRoom";
+import { suspendNativeAnchoring } from "./suspendNativeAnchoring";
+
+// Some time on top of the movement, for its last frame to be laid out.
+const SETTLE_MS = 100;
 
 export type HoldScroll = (
   from: Element | null | undefined,
@@ -23,7 +27,9 @@ export type HoldScroll = (
 //   change that makes it shorter does not pull it down;
 // - only when the element would end up above the window is the page
 //   scrolled, so that it stays where it was.
-// This holds under reduced motion too, where the change is made at once.
+// The browser's own scroll anchoring is off meanwhile, so it does not shift
+// the scroll on its own. This holds under reduced motion too, where the
+// change is made at once.
 export const useScrollAnchor = (
   durationMs: number = MOTION_DURATION_MS,
 ): HoldScroll => {
@@ -42,18 +48,24 @@ export const useScrollAnchor = (
 
   useEffect(() => () => stopRef.current?.(), []);
 
-  return useCallback((from, getTarget) => {
-    if (!from) return;
+  return useCallback(
+    (from, getTarget) => {
+      if (!from) return;
 
-    if (isPageScroller(getScrollContainer(from))) reserveScrollRoom();
+      const scroller = getScrollContainer(from);
 
-    const hold = { from, top: getLayoutTop(from), getTarget };
+      if (isPageScroller(scroller)) reserveScrollRoom();
+      suspendNativeAnchoring(scroller, durationMs + SETTLE_MS);
 
-    holdRef.current = hold;
-    // A hold that no change follows is dropped before the next frame, so a
-    // later render does not take it for its own.
-    requestAnimationFrame(() => {
-      if (holdRef.current === hold) holdRef.current = null;
-    });
-  }, []);
+      const hold = { from, top: getLayoutTop(from), getTarget };
+
+      holdRef.current = hold;
+      // A hold that no change follows is dropped before the next frame, so a
+      // later render does not take it for its own.
+      requestAnimationFrame(() => {
+        if (holdRef.current === hold) holdRef.current = null;
+      });
+    },
+    [durationMs],
+  );
 };

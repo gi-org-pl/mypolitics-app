@@ -101,6 +101,14 @@ describe("useScrollAnchor()", () => {
         `${700 + window.innerHeight}px`,
       );
     });
+
+    it("turns the browser's own scroll anchoring off while the change moves", () => {
+      render(<FoldedList tops={[600, 400]} />);
+
+      fireEvent.click(screen.getByRole("button"));
+
+      expect(document.body.style.overflowAnchor).toBe("none");
+    });
   });
 
   describe("given a hold that no change follows", () => {
