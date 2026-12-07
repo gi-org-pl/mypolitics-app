@@ -1,7 +1,9 @@
-// How long a change of height takes, and how it eases: the 0.3 s tween of
-// the legacy questionnaire.
-export const HEIGHT_CHANGE_MS = 300;
-export const HEIGHT_CHANGE_EASING = "ease-in-out";
+import { MOTION_DURATION_MS, MOTION_EASING } from "@/constants/motion";
+
+// How long a change of height takes, and how it eases: the motion tokens of
+// the site (the 0.3 s tween of the legacy questionnaire).
+export const HEIGHT_CHANGE_MS = MOTION_DURATION_MS;
+export const HEIGHT_CHANGE_EASING = MOTION_EASING;
 
 // A change smaller than this is not a movement: the box simply has the new
 // height.

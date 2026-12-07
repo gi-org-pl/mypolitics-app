@@ -4,6 +4,16 @@
 // yet, so the app keeps its own here. Every class name is written out in
 // full, so that Tailwind finds it.
 
+// The motion tokens of everything that moves from one state to the next,
+// for the code that animates by itself (the Web Animations API) rather than
+// with the class names below: a move, a change of height and the entry of
+// new content take MOTION_DURATION_MS; content that leaves goes in half that
+// time, so it is gone before what takes its place has fully arrived. Every
+// movement is eased in and out, as the class names are.
+export const MOTION_DURATION_MS = 300;
+export const MOTION_EXIT_DURATION_MS = 150;
+export const MOTION_EASING = "ease-in-out";
+
 // Content that takes the place of other content fades in: when it is first
 // drawn, and when it is shown again after being hidden.
 export const FADE_IN_CLASS_NAME =

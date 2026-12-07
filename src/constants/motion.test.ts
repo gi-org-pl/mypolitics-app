@@ -4,6 +4,9 @@ import {
   FADE_IN_CLASS_NAME,
   FILL_CLASS_NAME,
   FILL_UNCOVER,
+  MOTION_DURATION_MS,
+  MOTION_EASING,
+  MOTION_EXIT_DURATION_MS,
   MOVE_CLASS_NAME,
   POP_IN_CLASS_NAME,
   SLIDE_UP_CLASS_NAME,
@@ -93,6 +96,18 @@ describe("motion", () => {
         from: { start: "inset(0 100% 0 0)", end: "inset(0 0 0 100%)" },
         to: "inset(0)",
       });
+    });
+  });
+
+  describe("given code that animates by itself", () => {
+    it("moves and brings content in over the 300 ms of the class names, eased in and out", () => {
+      expect(MOTION_DURATION_MS).toBe(300);
+      expect(MOTION_EASING).toBe("ease-in-out");
+      expect(FADE_IN_CLASS_NAME).toContain(`duration-${MOTION_DURATION_MS}`);
+    });
+
+    it("takes content away in half that time", () => {
+      expect(MOTION_EXIT_DURATION_MS).toBe(MOTION_DURATION_MS / 2);
     });
   });
 });
