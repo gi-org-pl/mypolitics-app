@@ -28,7 +28,7 @@ export const Archetype = ({
       onInfoClick={onInfoClick}
     >
       {leader && (
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col">
           <ArchetypeLeader
             leader={leader}
             isMatched={content.isMatched}

@@ -35,7 +35,7 @@ export const ArchetypeFoot = ({
     <div
       ref={ref}
       data-testid="archetype-foot"
-      className="-mx-4 -mb-4 flex border-t border-gi-ash"
+      className="-mx-4 mt-4 -mb-4 flex border-t border-gi-ash"
     >
       {hasDescription && (
         <ArchetypeControl

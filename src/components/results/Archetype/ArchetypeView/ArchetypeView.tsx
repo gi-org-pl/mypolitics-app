@@ -27,27 +27,31 @@ export const ArchetypeView = ({
       ? content.fullDescription
       : content.shortDescription;
 
-  if (!isRanking && description === "") return null;
+  const isEmpty = !isRanking && description === "";
 
   // The divider stands in every view: it is kept in place while the view
-  // under it changes.
+  // under it changes. A summary with no description is an empty view, so
+  // the ranking still comes and goes smoothly from it. The view brings its
+  // own space above it, so an empty one takes none.
   return (
-    <MotionSwap viewKey={openView}>
-      <div className="flex flex-col gap-4">
-        <hr
-          data-motion-id="archetype-divider"
-          className="-mx-4 -mb-px border-gi-ash"
-        />
-        {isRanking ? (
-          <ArchetypeRanking
-            ranking={content.ranking}
-            comparison={comparison}
-            comparisons={comparisons}
+    <MotionSwap viewKey={isEmpty ? "empty" : openView}>
+      {!isEmpty && (
+        <div className="flex flex-col gap-4 pt-4">
+          <hr
+            data-motion-id="archetype-divider"
+            className="-mx-4 -mb-px border-gi-ash"
           />
-        ) : (
-          <ArchetypeDescription text={description} />
-        )}
-      </div>
+          {isRanking ? (
+            <ArchetypeRanking
+              ranking={content.ranking}
+              comparison={comparison}
+              comparisons={comparisons}
+            />
+          ) : (
+            <ArchetypeDescription text={description} />
+          )}
+        </div>
+      )}
     </MotionSwap>
   );
 };
