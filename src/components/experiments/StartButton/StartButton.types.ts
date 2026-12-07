@@ -8,7 +8,7 @@
 export type StartButtonConcept = "bars" | "compass" | "progress";
 
 // A round 1:1 button with the play triangle only, or a long pill with the
-// word "Rozpocznij" and the triangle.
+// start word and the triangle.
 export type StartButtonShape = "round" | "pill";
 
 // What the button stands on: a light page (a teal button) or a dark picture
