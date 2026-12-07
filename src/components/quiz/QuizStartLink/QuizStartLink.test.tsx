@@ -1,8 +1,10 @@
-import { screen } from "@testing-library/react";
+import { fireEvent, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
-import { describe, expect, it } from "vitest";
-
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { renderInRoutes } from "@/utils/vitest/renderInRoutes";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
+import { stubReducedMotion } from "@/utils/vitest/stubReducedMotion";
+import { stubViewTransitions } from "@/utils/vitest/stubViewTransitions";
 
 import { QuizStartLink } from "./QuizStartLink";
 import type { QuizStartLinkProps } from "./QuizStartLink.types";
@@ -66,6 +68,35 @@ describe("<QuizStartLink />", () => {
         "https://mypolitics.pl/quizzes/wyborczy2023",
       );
       expect(getLink()).toHaveAttribute("data-quiz-start");
+    });
+  });
+
+  describe("when the questionnaire is opened", () => {
+    let restore = () => undefined as void;
+
+    afterEach(() => {
+      restore();
+      vi.unstubAllGlobals();
+    });
+
+    it.each([
+      [false, 1],
+      [true, 0],
+    ])("with reduced motion %s, follows it with %i view transitions", async (isReduced, count) => {
+      stubReducedMotion(isReduced);
+      const transitions = stubViewTransitions();
+
+      restore = transitions.restore;
+      renderInRoutes(
+        <QuizStartLink start={{ type: "survey", slug: "mypolitics" }} />,
+        ["/surveys/:quizSlug"],
+      );
+      fireEvent.click(getLink());
+
+      expect(
+        await screen.findByText("Arrived at /surveys/mypolitics"),
+      ).toBeInTheDocument();
+      expect(transitions.start).toHaveBeenCalledTimes(count);
     });
   });
 });

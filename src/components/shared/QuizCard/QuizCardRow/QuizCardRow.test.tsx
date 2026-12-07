@@ -3,6 +3,7 @@ import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { createCatalogueQuiz } from "@/utils/vitest/createCatalogueQuiz";
+import { createPageTransitionWrapper } from "@/utils/vitest/createPageTransitionWrapper";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { QuizCardRow } from "./QuizCardRow";
@@ -85,6 +86,31 @@ describe("<QuizCardRow />", () => {
       );
 
       expect(screen.getByRole("link")).not.toHaveAttribute("aria-describedby");
+    });
+  });
+
+  describe("while the page of its quiz comes", () => {
+    it("names its picture to grow into the band of that page", () => {
+      const PageTransition = createPageTransitionWrapper(
+        "/",
+        "/quizzes/mypolitics",
+      );
+
+      renderWithI18n(
+        <MemoryRouter>
+          <PageTransition>
+            <QuizCardRow quiz={createCatalogueQuiz()} />
+          </PageTransition>
+        </MemoryRouter>,
+      );
+
+      expect(
+        screen
+          .getByRole("link")
+          .closest(".group")
+          ?.querySelector<HTMLElement>("[aria-hidden]")?.style
+          .viewTransitionName,
+      ).toBe("quiz-mypolitics");
     });
   });
 });

@@ -1,10 +1,13 @@
 import { fireEvent, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import { LINK_ICON_MASK_CLASS_NAME } from "@/constants/icon";
+import { renderInRoutes } from "@/utils/vitest/renderInRoutes";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
+import { stubReducedMotion } from "@/utils/vitest/stubReducedMotion";
+import { stubViewTransitions } from "@/utils/vitest/stubViewTransitions";
 
 import type { HeaderNavEntry } from "../HeaderNav.types";
 import { HeaderNavItem } from "./HeaderNavItem";
@@ -134,6 +137,35 @@ describe("<HeaderNavItem />", () => {
       fireEvent.click(screen.getByRole("link", { name: "Quizy" }));
 
       expect(handleNavigate).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  describe("when its page is opened", () => {
+    let restore = () => undefined as void;
+
+    afterEach(() => {
+      restore();
+      vi.unstubAllGlobals();
+    });
+
+    it.each([
+      [false, 1],
+      [true, 0],
+    ])("with reduced motion %s, follows it with %i view transitions", async (isReduced, count) => {
+      stubReducedMotion(isReduced);
+      const transitions = stubViewTransitions();
+
+      restore = transitions.restore;
+      renderInRoutes(
+        <HeaderNavItem entry={ENTRY} isActive={false} onNavigate={vi.fn()} />,
+        ["/quizzes"],
+      );
+      fireEvent.click(screen.getByRole("link", { name: "Quizy" }));
+
+      expect(
+        await screen.findByText("Arrived at /quizzes"),
+      ).toBeInTheDocument();
+      expect(transitions.start).toHaveBeenCalledTimes(count);
     });
   });
 });
