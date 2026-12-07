@@ -70,6 +70,32 @@ describe("pinScroll()", () => {
     });
   });
 
+  describe("given the content still moves when the time is up", () => {
+    it("keeps the page where it is until the movement is over", () => {
+      let isMoving = true;
+
+      document.body.getAnimations = (() =>
+        isMoving
+          ? [
+              {
+                playState: "running",
+                effect: { getComputedTiming: () => ({ endTime: 1500 }) },
+              },
+            ]
+          : []) as never;
+      placeAt(target, 400);
+      pinScroll(target, 400, document.documentElement, 300);
+
+      vi.advanceTimersByTime(500);
+      expect(observer.observers[0].isDisconnected).toBe(false);
+
+      isMoving = false;
+      vi.advanceTimersByTime(100);
+      expect(observer.observers[0].isDisconnected).toBe(true);
+      Reflect.deleteProperty(document.body, "getAnimations");
+    });
+  });
+
   describe("when the visitor starts to scroll by themselves", () => {
     it("lets the page go", () => {
       placeAt(target, 400);
