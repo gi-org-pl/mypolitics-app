@@ -8,6 +8,7 @@ import { FORCED_COLORS_BORDER_CLASS_NAME } from "@/constants/forced-colors";
 import { BUTTON_ICON_MASK_CLASS_NAME } from "@/constants/icon";
 import { PATHS } from "@/constants/paths";
 import { focusElement } from "@/utils/dom/focusElement";
+import { useIsPageTransitionAllowed } from "@/utils/page-transition/useIsPageTransitionAllowed";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 import { getProjectId } from "@/utils/survey/getProjectId";
 import { handOverAnswer } from "@/utils/survey/hand-over/handOverAnswer";
@@ -27,6 +28,7 @@ export const HomeFirstQuestionResult = ({
   map,
 }: HomeFirstQuestionResultProps) => {
   const projectId = getProjectId(slug);
+  const isTransitionAllowed = useIsPageTransitionAllowed();
 
   return (
     <div className="grid w-full grid-cols-[8rem_minmax(0,1fr)] items-center gap-4 motion-safe:transition-[opacity,scale] motion-safe:duration-250 motion-safe:ease-in-out motion-safe:starting:scale-95 motion-safe:starting:opacity-0 md:grid-cols-[7.5rem_minmax(0,1fr)] md:gap-x-6 md:gap-y-3">
@@ -54,6 +56,7 @@ export const HomeFirstQuestionResult = ({
         <Link
           ref={focusElement}
           to={PATHS.survey(slug)}
+          viewTransition={isTransitionAllowed}
           onClick={() => projectId && handOverAnswer(projectId, answerId)}
         >
           <Trans>Dalej - pytanie 2</Trans>

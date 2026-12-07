@@ -47,14 +47,17 @@ describe("<QuizOrientationRow />", () => {
       expect(getTrack()).not.toHaveClass("-translate-x-(--row-step)");
     });
 
-    it("peeks from below the edge and lifts on hover, focus and touch", () => {
+    it("peeks from below the edge and lifts on a mouse's hover and on focus, not under a finger", () => {
       renderRow();
 
       expect(getTrack().parentElement).toHaveClass(
         "translate-y-2.5",
-        "group-hover:translate-y-0",
+        "pointer-fine:group-hover:translate-y-0",
         "group-has-focus-visible:translate-y-0",
-        "group-active:translate-y-0",
+        "motion-reduce:transition-none",
+      );
+      expect(getTrack().parentElement?.className).not.toMatch(
+        /(^|\s)(group-active|group-hover):/,
       );
     });
 

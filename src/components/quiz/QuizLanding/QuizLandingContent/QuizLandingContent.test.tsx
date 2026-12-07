@@ -20,12 +20,12 @@ const renderContent = () =>
 
 describe("<QuizLandingContent />", () => {
   describe("given a migrated quiz", () => {
-    it("names the quiz in the heading of the page", () => {
+    it("leaves the band with the heading of the page to the page", () => {
       renderContent();
 
       expect(
-        screen.getByRole("heading", { level: 1, name: "Quiz Tożsamościowy" }),
-      ).toBeInTheDocument();
+        screen.queryByRole("heading", { level: 1 }),
+      ).not.toBeInTheDocument();
     });
 
     it("links to the questionnaire of the quiz", () => {

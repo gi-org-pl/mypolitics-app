@@ -12,6 +12,7 @@ import { PATHS } from "./constants/paths";
 import { VIEW_VISIT_STORAGE_KEY_PREFIX } from "./constants/storage";
 import App, { HydrateFallback, Layout, links, meta } from "./root";
 import { withParentMeta } from "./utils/document/withParentMeta";
+import { stubReducedMotion } from "./utils/vitest/stubReducedMotion";
 
 // The session is not what these tests are about: a client that never answers
 // keeps it unknown, so no update arrives after a test has finished.
@@ -133,6 +134,23 @@ describe("root App", () => {
           key.startsWith(VIEW_VISIT_STORAGE_KEY_PREFIX),
         ),
       ).toHaveLength(1);
+    });
+  });
+
+  describe("given the view on screen", () => {
+    afterEach(() => {
+      vi.unstubAllGlobals();
+      document.documentElement.removeAttribute("data-page-transition");
+    });
+
+    it("tells the stylesheet how it came, for the view transitions", () => {
+      stubReducedMotion(false);
+      renderRoot();
+
+      expect(document.documentElement).toHaveAttribute(
+        "data-page-transition",
+        "forward",
+      );
     });
   });
 

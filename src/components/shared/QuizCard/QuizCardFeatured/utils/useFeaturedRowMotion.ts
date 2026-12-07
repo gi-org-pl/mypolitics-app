@@ -8,8 +8,8 @@ import { FEATURED_ROW_TIMINGS } from "../QuizCardFeatured.constants";
 // The motion of a featured card's row at a steady beat: one place on a
 // phone, a group of three from the tablet up. It stops as the rows of the
 // other cards do (useOrientationRowMotion): under reduced motion, while the
-// card is pointed at or focused, off screen, or the tab is hidden. The ref
-// and the handlers go on the card.
+// card is pointed at with a mouse or focused, off screen, or the tab is
+// hidden. The ref and the handlers go on the card.
 export const useFeaturedRowMotion = <Element extends HTMLElement>(
   count: number,
 ) => {

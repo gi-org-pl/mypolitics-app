@@ -1,5 +1,5 @@
 import { act, fireEvent, screen, within } from "@testing-library/react";
-import { MemoryRouter } from "react-router";
+import { createRoutesStub, MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
@@ -9,6 +9,9 @@ import type { AuthSession } from "@/types/auth";
 import { createAuthAccount } from "@/utils/vitest/auth/createAuthAccount";
 import { createSessionValue } from "@/utils/vitest/auth/createSessionValue";
 import { renderWithSession } from "@/utils/vitest/auth/renderWithSession";
+import { createPageTransitionWrapper } from "@/utils/vitest/createPageTransitionWrapper";
+import { stubReducedMotion } from "@/utils/vitest/stubReducedMotion";
+import { stubViewTransitions } from "@/utils/vitest/stubViewTransitions";
 
 import { Header } from "./Header";
 
@@ -251,10 +254,7 @@ describe("<Header />", () => {
           "performance",
         ],
       });
-      vi.stubGlobal(
-        "matchMedia",
-        vi.fn(() => ({ matches: false })),
-      );
+      stubReducedMotion(false);
     });
 
     afterEach(() => {
@@ -329,16 +329,67 @@ describe("<Header />", () => {
     });
 
     it("does not move on entry for a person who asked for reduced motion", () => {
-      vi.stubGlobal(
-        "matchMedia",
-        vi.fn(() => ({ matches: true })),
-      );
+      stubReducedMotion(true);
       renderHeader(PATHS.home);
 
       fireEvent.pointerEnter(getLink());
       playFrames();
 
       expect(getLogo()).not.toHaveAttribute("data-playing");
+    });
+  });
+
+  describe("while a view gives way to another", () => {
+    it("is captured on its own, so it stays put", () => {
+      const PageTransition = createPageTransitionWrapper("/", "/quizzes");
+
+      renderWithSession(
+        <MemoryRouter>
+          <PageTransition>
+            <Header />
+          </PageTransition>
+        </MemoryRouter>,
+      );
+
+      expect(screen.getByRole("banner").style.viewTransitionName).toBe(
+        "site-header",
+      );
+    });
+  });
+
+  describe("when no view gives way to another", () => {
+    it("has no transition name", () => {
+      renderHeader();
+
+      expect(screen.getByRole("banner").style.viewTransitionName).toBe("");
+    });
+  });
+
+  describe("when the logo is followed", () => {
+    let restore = () => undefined as void;
+
+    afterEach(() => {
+      restore();
+      vi.unstubAllGlobals();
+    });
+
+    it.each([
+      [false, 1],
+      [true, 0],
+    ])("with reduced motion %s, opens the home page with %i view transitions", async (isReduced, count) => {
+      stubReducedMotion(isReduced);
+      const transitions = stubViewTransitions();
+      const Stub = createRoutesStub([
+        { path: "/quizzes", Component: () => <Header /> },
+        { path: "/", Component: () => <p>Home</p> },
+      ]);
+
+      restore = transitions.restore;
+      renderWithSession(<Stub initialEntries={["/quizzes"]} />);
+      fireEvent.click(screen.getByRole("link", { name: "Strona główna" }));
+
+      expect(await screen.findByText("Home")).toBeInTheDocument();
+      expect(transitions.start).toHaveBeenCalledTimes(count);
     });
   });
 });

@@ -121,4 +121,23 @@ describe("<QuizThumbnail />", () => {
       expect(container.querySelector("img")).toBeNull();
     });
   });
+
+  describe("given a style", () => {
+    it("puts it on the picture", () => {
+      const { container } = render(
+        <QuizThumbnail
+          slug="filozoficzny"
+          name="Filozoficzny"
+          colors={["#1E88E5"]}
+          orientations={ORIENTATIONS}
+          style={{ viewTransitionName: "quiz-filozoficzny" }}
+        />,
+      );
+
+      expect(
+        container.querySelector<HTMLElement>("[aria-hidden]")?.style
+          .viewTransitionName,
+      ).toBe("quiz-filozoficzny");
+    });
+  });
 });

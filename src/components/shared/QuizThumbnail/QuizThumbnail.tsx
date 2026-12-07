@@ -24,6 +24,7 @@ export const QuizThumbnail = ({
   orientations,
   shift = RESTING_SHIFT,
   size = "row",
+  style,
 }: QuizThumbnailProps) => {
   const cells = getOrientationWindow(
     orientations,
@@ -35,6 +36,7 @@ export const QuizThumbnail = ({
     <span
       aria-hidden="true"
       className={`relative shrink-0 overflow-hidden bg-mp-dark-teal ${BOX_CLASS_NAMES[size]}`}
+      style={style}
     >
       <QuizBackground slug={slug} colors={colors} mode="dark" />
       {cells.length > 0 ? (

@@ -5,6 +5,7 @@ import { QuizThumbnail } from "@/components/shared/QuizThumbnail/QuizThumbnail";
 import { PATHS } from "@/constants/paths";
 import { useOrientationRowMotion } from "@/utils/orientation-row/useOrientationRowMotion";
 import { useOrientationShift } from "@/utils/orientation-row/useOrientationShift";
+import { useQuizTransitionStyle } from "@/utils/page-transition/useQuizTransitionStyle";
 import { useQuizCatalogueFacts } from "@/utils/quiz-catalogue/useQuizCatalogueFacts";
 import { CARD_FOCUS_CLASS_NAME } from "../QuizCard.constants";
 import { QuizCardFacts } from "../QuizCardFacts/QuizCardFacts";
@@ -15,7 +16,8 @@ import type { QuizCardRowProps } from "./QuizCardRow.types";
 
 // The row of a list on a phone, its title the one link to the quiz's
 // page: the thumbnail, the name (wrapping, never cut) or the logo, the questions and
-// the time, and the play mark.
+// the time, and the play mark. On the way to the quiz's landing page the
+// thumbnail grows into the band of that page.
 export const QuizCardRow = ({ quiz, headingLevel }: QuizCardRowProps) => {
   const { i18n } = useLingui();
   const factsId = useId();
@@ -25,6 +27,7 @@ export const QuizCardRow = ({ quiz, headingLevel }: QuizCardRowProps) => {
     quiz.orientations.length,
   );
   const shift = useOrientationShift(motion.step);
+  const transitionStyle = useQuizTransitionStyle(quiz.slug, "card");
 
   return (
     <div
@@ -38,6 +41,7 @@ export const QuizCardRow = ({ quiz, headingLevel }: QuizCardRowProps) => {
         colors={quiz.colors}
         orientations={quiz.orientations}
         shift={shift}
+        style={transitionStyle}
       />
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <QuizCardTitle
