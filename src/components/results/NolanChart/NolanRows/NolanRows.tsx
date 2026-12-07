@@ -1,4 +1,3 @@
-import { FADE_IN_CLASS_NAME } from "@/constants/motion";
 import type { NolanPosition } from "@/types/results";
 import type { NolanAxis, NolanComparison } from "../NolanChart.types";
 import { NolanRow } from "./NolanRow/NolanRow";
@@ -20,7 +19,7 @@ export const NolanRows = ({
   color,
   comparison,
 }: NolanRowsProps) => (
-  <div id={id} data-testid="nolan-chart-rows" className={FADE_IN_CLASS_NAME}>
+  <div id={id} data-testid="nolan-chart-rows">
     <NolanRow
       axis={horizontal}
       coordinate={position?.x}

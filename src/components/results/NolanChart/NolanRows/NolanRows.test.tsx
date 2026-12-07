@@ -1,7 +1,6 @@
 import { screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { AXIS_OTHER_SIDE_COLOR } from "@/constants/axis";
-import { FADE_IN_CLASS_NAME } from "@/constants/motion";
 import { getNolanPosition } from "@/utils/results/getNolanPosition";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 import type { NolanAxis, NolanComparison } from "../NolanChart.types";
@@ -158,7 +157,7 @@ describe("<NolanRows />", () => {
   });
 
   describe("when the rows are opened", () => {
-    it("fades them in", () => {
+    it("carries no motion of its own: the chart moves it in and out", () => {
       renderWithI18n(
         <NolanRows
           id="rows"
@@ -168,9 +167,7 @@ describe("<NolanRows />", () => {
         />,
       );
 
-      expect(screen.getByTestId("nolan-chart-rows")).toHaveClass(
-        ...FADE_IN_CLASS_NAME.split(" "),
-      );
+      expect(screen.getByTestId("nolan-chart-rows").className).toBe("");
     });
   });
 });

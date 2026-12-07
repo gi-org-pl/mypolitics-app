@@ -1,4 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
+import type { Ref } from "react";
 
 import alignLeftIcon from "@/assets/icons/align-left.svg";
 import chevronDownIcon from "@/assets/icons/chevron-down.svg";
@@ -15,12 +16,14 @@ interface ArchetypeFootProps {
   openView: ArchetypeView;
   content: ArchetypeContent;
   onToggle: (view: ArchetypeOpenableView) => void;
+  ref?: Ref<HTMLDivElement>;
 }
 
 export const ArchetypeFoot = ({
   openView,
   content,
   onToggle,
+  ref,
 }: ArchetypeFootProps) => {
   const { t } = useLingui();
   const { hasDescription, hasRanking, ranking } = content;
@@ -30,6 +33,7 @@ export const ArchetypeFoot = ({
 
   return (
     <div
+      ref={ref}
       data-testid="archetype-foot"
       className="-mx-4 -mb-4 flex border-t border-gi-ash"
     >
