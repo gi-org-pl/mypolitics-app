@@ -1,6 +1,6 @@
 // The three ideas for the start of a quiz, to be judged side by side:
-// - bars: the play triangle splits into the three bars of the myPolitics
-//   sign and slides back together when pressed,
+// - bars: the three bars of the myPolitics sign grow out of the play
+//   triangle and slide back into it when pressed,
 // - compass: a quadrant sweeps round the button like a needle and the
 //   taker's dot lands in it,
 // - progress: six segments in the quiz colours fill up like answered
