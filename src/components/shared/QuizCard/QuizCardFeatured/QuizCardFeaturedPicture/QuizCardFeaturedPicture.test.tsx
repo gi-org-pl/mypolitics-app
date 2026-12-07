@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 
 import type { OrientationRowShift } from "@/types/orientation-row";
 import type { QuizCatalogueOrientation } from "@/types/quiz-catalogue";
+import { createPageTransitionWrapper } from "@/utils/vitest/createPageTransitionWrapper";
 
 import { QuizCardFeaturedPicture } from "./QuizCardFeaturedPicture";
 
@@ -122,6 +123,39 @@ describe("<QuizCardFeaturedPicture />", () => {
         screen.queryByTestId("quiz-card-featured-track"),
       ).not.toBeInTheDocument();
       expect(container.querySelector("[data-style]")).not.toBeNull();
+    });
+  });
+
+  describe("while the page of its quiz comes", () => {
+    it("is named to grow into the band of that page", () => {
+      const { container } = render(
+        <QuizCardFeaturedPicture
+          slug="prezydencki2025"
+          colors={["#1E88E5"]}
+          orientations={ORIENTATIONS}
+          shift={AT_REST}
+          lead={3}
+        />,
+        {
+          wrapper: createPageTransitionWrapper("/", "/quizzes/prezydencki2025"),
+        },
+      );
+
+      expect(
+        container.querySelector<HTMLElement>("[aria-hidden]")?.style
+          .viewTransitionName,
+      ).toBe("quiz-prezydencki2025");
+    });
+  });
+
+  describe("with no transition", () => {
+    it("has no name", () => {
+      const { container } = renderPicture();
+
+      expect(
+        container.querySelector<HTMLElement>("[aria-hidden]")?.style
+          .viewTransitionName,
+      ).toBe("");
     });
   });
 });

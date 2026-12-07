@@ -17,6 +17,8 @@ import { FRIEND_IDS } from "@/utils/comparison/people/people.fixtures";
 import { getSurveySessionStore } from "@/utils/survey/session/getSurveySessionStore";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 import { createResultModule } from "@/utils/vitest/results/createResultModule";
+import { stubReducedMotion } from "@/utils/vitest/stubReducedMotion";
+import { stubViewTransitions } from "@/utils/vitest/stubViewTransitions";
 import { createResultLoad } from "@/utils/vitest/survey/createResultLoad";
 import { createStartedSession } from "@/utils/vitest/survey/createStartedSession";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
@@ -239,7 +241,9 @@ describe("<SurveyPage />", () => {
   });
 
   describe("when the result of the taker is calculated", () => {
-    it("opens the address of that result inside the app, as an ordinary step of the history", async () => {
+    // A taker on the loader of a quiz, the loader's stay over; the address of
+    // their result is then open.
+    const finishLoader = async () => {
       vi.useFakeTimers();
       vi.mocked(createResult).mockResolvedValue(CreateResultOutcome.Stored);
       vi.mocked(getResult).mockResolvedValue(
@@ -275,6 +279,12 @@ describe("<SurveyPage />", () => {
         await act(() => vi.advanceTimersByTimeAsync(1200));
       }
 
+      return { router, id };
+    };
+
+    it("opens the address of that result inside the app, as an ordinary step of the history", async () => {
+      const { router, id } = await finishLoader();
+
       expect(router.state.location.pathname).toBe(PATHS.result(id));
       expect(router.state.location.pathname).toBe(`/results/${id}`);
       expect(router.state.historyAction).toBe("PUSH");
@@ -282,6 +292,24 @@ describe("<SurveyPage />", () => {
       expect(track).toHaveBeenCalledWith("survey_finish", {
         quiz: "mypolitics",
       });
+    });
+
+    it.each([
+      [false, 1],
+      [true, 0],
+    ])("with reduced motion %s, reveals the result with %i view transitions", async (isReduced, count) => {
+      stubReducedMotion(isReduced);
+      const transitions = stubViewTransitions();
+
+      try {
+        await finishLoader();
+
+        expect(screen.getByText(RESULT_PAGE)).toBeInTheDocument();
+        expect(transitions.start).toHaveBeenCalledTimes(count);
+      } finally {
+        transitions.restore();
+        vi.unstubAllGlobals();
+      }
     });
   });
 
