@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 
-import { prefersReducedMotion } from "@/utils/motion/prefersReducedMotion";
+import { isMotionReduced } from "@/utils/motion/isMotionReduced";
 
 import {
   HEIGHT_CHANGE_EASING,
@@ -22,7 +22,8 @@ import { isShown } from "./isShown";
 // whenever a browser first applies an animation that was started while it
 // was laying the page out.
 //
-// Nothing moves under reduced motion, for the first height that is seen -
+// Nothing moves under reduced motion or while the visitor has stopped the
+// movement with the stop-motion button, for the first height that is seen -
 // also the first one after the box was hidden (a tab panel shown again) - or
 // for a change of less than a pixel. A movement that something inside is
 // already animating is followed as it is (see `HEIGHT_PROPERTIES`). Where the
@@ -75,7 +76,7 @@ export const useAnimatedHeight = (durationMs: number): AnimatedHeightRefs => {
       if (
         Math.abs(next - from) < HEIGHT_CHANGE_MIN_PX ||
         isHeightAnimated(content) ||
-        prefersReducedMotion()
+        isMotionReduced()
       ) {
         return;
       }

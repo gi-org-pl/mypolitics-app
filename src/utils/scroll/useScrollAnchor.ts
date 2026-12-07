@@ -1,0 +1,59 @@
+import { useCallback, useEffect, useLayoutEffect, useRef } from "react";
+
+import { MOTION_DURATION_MS } from "@/constants/motion";
+
+import { anchorScroll, type ScrollHold } from "./anchorScroll";
+import { getLayoutTop } from "./getLayoutTop";
+import { getScrollContainer } from "./getScrollContainer";
+import { isPageScroller } from "./isPageScroller";
+import { reserveScrollRoom } from "./reserveScrollRoom";
+
+export type HoldScroll = (
+  from: Element | null | undefined,
+  getTarget?: ScrollHold["getTarget"],
+) => void;
+
+// Keeps the scroll where the visitor is across a change of state they make -
+// a list folded, a view opened in place of another. Call the function it
+// returns with the element they acted on just before the state changes, and
+// with what will stand for it afterwards when that element goes away with
+// the change. After the change has been laid out (see `anchorScroll`):
+// - nothing that did not change moves: the page is not scrolled, and the
+//   page keeps its length below the window (`reserveScrollRoom`), so a
+//   change that makes it shorter does not pull it down;
+// - only when the element would end up above the window is the page
+//   scrolled, so that it stays where it was.
+// This holds under reduced motion too, where the change is made at once.
+export const useScrollAnchor = (
+  durationMs: number = MOTION_DURATION_MS,
+): HoldScroll => {
+  const holdRef = useRef<ScrollHold | null>(null);
+  const stopRef = useRef<() => void>(undefined);
+
+  useLayoutEffect(() => {
+    const hold = holdRef.current;
+
+    if (!hold) return;
+
+    holdRef.current = null;
+    stopRef.current?.();
+    stopRef.current = anchorScroll(hold, durationMs);
+  });
+
+  useEffect(() => () => stopRef.current?.(), []);
+
+  return useCallback((from, getTarget) => {
+    if (!from) return;
+
+    if (isPageScroller(getScrollContainer(from))) reserveScrollRoom();
+
+    const hold = { from, top: getLayoutTop(from), getTarget };
+
+    holdRef.current = hold;
+    // A hold that no change follows is dropped before the next frame, so a
+    // later render does not take it for its own.
+    requestAnimationFrame(() => {
+      if (holdRef.current === hold) holdRef.current = null;
+    });
+  }, []);
+};
