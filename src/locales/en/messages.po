@@ -117,8 +117,8 @@ msgstr "Back to sign-in"
 msgid "Za dużo prób"
 msgstr "Too many tries"
 
-#~ msgid "Rozpocznij"
-#~ msgstr "Start"
+msgid "Rozpocznij"
+msgstr "Start"
 
 msgid "Wybrane pojedynczo"
 msgstr "Picked one by one"
