@@ -2,10 +2,13 @@ import { act, fireEvent, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { HOME_HERO_SAMPLE_SLIDE_MS } from "@/constants/home";
+import { setMotionPaused } from "@/utils/motion/setMotionPaused";
 import { createCatalogueQuiz } from "@/utils/vitest/createCatalogueQuiz";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { HomeHero } from "./HomeHero";
+import { SAMPLE_CONFIDENCE_MIN, SAMPLE_STEP_MS } from "./HomeHero.constants";
 
 type Callback = (entries: { isIntersecting: boolean }[]) => void;
 
@@ -50,6 +53,10 @@ const renderHero = (quiz = createCatalogueQuiz()) =>
   );
 
 const getTrack = () => screen.getByTestId("quiz-orientation-track");
+const getSampleNames = () =>
+  screen
+    .getAllByTestId("home-hero-sample-name")
+    .map((name) => name.textContent);
 const SHIFTED = "-translate-x-(--row-step)";
 
 describe("<HomeHero />", () => {
@@ -63,6 +70,7 @@ describe("<HomeHero />", () => {
   });
 
   afterEach(() => {
+    act(() => setMotionPaused(false));
     vi.useRealTimers();
     vi.restoreAllMocks();
     vi.unstubAllGlobals();
@@ -131,6 +139,43 @@ describe("<HomeHero />", () => {
 
       expect(getTrack()).toHaveClass(SHIFTED);
     });
+
+    it("slides another identity of the quiz into the example after its beat", () => {
+      renderHero();
+      showHero();
+
+      act(() => vi.advanceTimersByTime(SAMPLE_STEP_MS - 1));
+      expect(getSampleNames()).toEqual(["Zielony postępowiec"]);
+
+      act(() => vi.advanceTimersByTime(1));
+      expect(getSampleNames()).toEqual([
+        "Zielony postępowiec",
+        "Wolnościowiec",
+      ]);
+
+      act(() => vi.advanceTimersByTime(HOME_HERO_SAMPLE_SLIDE_MS));
+      expect(getSampleNames()).toEqual(["Wolnościowiec"]);
+      expect(screen.getByText(`${SAMPLE_CONFIDENCE_MIN}%`)).toBeInTheDocument();
+    });
+
+    it("keeps telling assistive technology the same example", () => {
+      renderHero();
+      showHero();
+
+      act(() => vi.advanceTimersByTime(SAMPLE_STEP_MS * 3));
+
+      expect(screen.getByText("87% pewności")).toHaveClass("sr-only");
+    });
+  });
+
+  describe("while the hero is off screen", () => {
+    it("keeps the example", () => {
+      renderHero();
+
+      act(() => vi.advanceTimersByTime(SAMPLE_STEP_MS * 3));
+
+      expect(getSampleNames()).toEqual(["Zielony postępowiec"]);
+    });
   });
 
   describe("while the pointer is on the hero", () => {
@@ -143,6 +188,31 @@ describe("<HomeHero />", () => {
 
       expect(getTrack()).not.toHaveClass(SHIFTED);
     });
+
+    it("keeps the example", () => {
+      const { container } = renderHero();
+      showHero();
+
+      fireEvent.pointerEnter(container.querySelector("section") as Element);
+      act(() => vi.advanceTimersByTime(SAMPLE_STEP_MS * 3));
+
+      expect(getSampleNames()).toEqual(["Zielony postępowiec"]);
+    });
+  });
+
+  describe("while the focus is in the hero", () => {
+    it("keeps the example until the focus leaves", () => {
+      renderHero();
+      showHero();
+
+      act(() => screen.getByRole("link", { name: "Rozpocznij quiz" }).focus());
+      act(() => vi.advanceTimersByTime(SAMPLE_STEP_MS * 3));
+      expect(getSampleNames()).toEqual(["Zielony postępowiec"]);
+
+      act(() => screen.getByRole("link", { name: "Rozpocznij quiz" }).blur());
+      act(() => vi.advanceTimersByTime(SAMPLE_STEP_MS));
+      expect(getSampleNames()).toContain("Wolnościowiec");
+    });
   });
 
   describe("given reduced motion", () => {
@@ -154,6 +224,32 @@ describe("<HomeHero />", () => {
       act(() => vi.advanceTimersByTime(20_000));
 
       expect(getTrack()).not.toHaveClass(SHIFTED);
+    });
+
+    it("shows the one example, still", () => {
+      stubReducedMotion(true);
+      renderHero();
+      showHero();
+
+      act(() => vi.advanceTimersByTime(20_000));
+
+      expect(getSampleNames()).toEqual(["Zielony postępowiec"]);
+      expect(screen.getByTestId("home-hero-sample-example")).toHaveAttribute(
+        "data-motion",
+        "none",
+      );
+    });
+  });
+
+  describe("after the stop-motion button", () => {
+    it("shows the one example, still", () => {
+      act(() => setMotionPaused(true));
+      renderHero();
+      showHero();
+
+      act(() => vi.advanceTimersByTime(20_000));
+
+      expect(getSampleNames()).toEqual(["Zielony postępowiec"]);
     });
   });
 

@@ -4,22 +4,32 @@ import { useRef } from "react";
 import { QuizBackground } from "@/components/quiz/QuizBackground/QuizBackground";
 import { QuizOrientationRow } from "@/components/shared/QuizOrientationRow/QuizOrientationRow";
 import { HOME_HERO_COLORS } from "@/constants/home";
+import { mergeHandlers } from "@/utils/dom/mergeHandlers";
 import { useOrientationRowMotion } from "@/utils/orientation-row/useOrientationRowMotion";
 import { useOrientationShift } from "@/utils/orientation-row/useOrientationShift";
 import { useQuizBackgroundBase } from "@/utils/quiz-background/useQuizBackgroundBase";
 import { useQuizCatalogueFacts } from "@/utils/quiz-catalogue/useQuizCatalogueFacts";
 
-import { SAMPLE_CONFIDENCE, SAMPLE_IDENTITY_NAME } from "./HomeHero.constants";
+import {
+  SAMPLE_CONFIDENCE,
+  SAMPLE_IDENTITY_NAME,
+  SAMPLE_STEP_MS,
+} from "./HomeHero.constants";
 import type { HomeHeroProps } from "./HomeHero.types";
 import { HomeHeroIntro } from "./HomeHeroIntro/HomeHeroIntro";
 import { HomeHeroSample } from "./HomeHeroSample/HomeHeroSample";
 import { findSampleOrientation } from "./utils/findSampleOrientation";
+import { useSampleCycle } from "./utils/useSampleCycle";
 
 // The first section of the home page: the identity quiz on its own pattern in
 // the myPolitics blues, its logo as the page's heading, the copy, the facts,
 // the start and an example result; its identities peek from the bottom edge,
 // dimmed, and move one place along at a random interval, like the rows of the
-// quiz cards. The band is as wide as the page and as tall as its content.
+// quiz cards. The example result gives way to another identity of the quiz
+// at a steady beat. Both stop while the pointer or the focus is on the hero,
+// while it is off screen or the tab is hidden, and never start under reduced
+// motion or after the stop-motion button. The band is as wide as the page
+// and as tall as its content.
 export const HomeHero = ({ quiz }: HomeHeroProps) => {
   const { i18n } = useLingui();
   const textRef = useRef<HTMLDivElement>(null);
@@ -28,12 +38,17 @@ export const HomeHero = ({ quiz }: HomeHeroProps) => {
   const motion = useOrientationRowMotion<HTMLElement>(quiz.orientations.length);
   const shift = useOrientationShift(motion.step);
   const sample = findSampleOrientation(quiz.orientations, SAMPLE_IDENTITY_NAME);
+  const sampleMotion = useOrientationRowMotion<HTMLElement>(
+    quiz.orientations.length,
+    { minMs: SAMPLE_STEP_MS, maxMs: SAMPLE_STEP_MS },
+  );
+  const examples = useSampleCycle(quiz.orientations, sample, sampleMotion.step);
 
   return (
     <section
       ref={motion.ref}
       className="group relative isolate flex w-full flex-col overflow-hidden rounded-4xl bg-mp-dark-teal text-white"
-      {...motion.handlers}
+      {...mergeHandlers(motion.handlers, sampleMotion.handlers)}
     >
       <QuizBackground
         slug={quiz.slug}
@@ -49,7 +64,13 @@ export const HomeHero = ({ quiz }: HomeHeroProps) => {
           facts={facts}
         />
         {sample && (
-          <HomeHeroSample orientation={sample} confidence={SAMPLE_CONFIDENCE} />
+          <HomeHeroSample
+            ref={sampleMotion.ref}
+            orientation={sample}
+            confidence={SAMPLE_CONFIDENCE}
+            examples={examples}
+            names={quiz.orientations.map(({ name }) => name)}
+          />
         )}
       </div>
       {quiz.orientations.length > 0 && (

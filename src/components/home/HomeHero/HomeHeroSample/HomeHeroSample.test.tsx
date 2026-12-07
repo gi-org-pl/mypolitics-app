@@ -4,59 +4,104 @@ import { describe, expect, it } from "vitest";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { HomeHeroSample } from "./HomeHeroSample";
+import type { HomeHeroSampleEntry } from "./HomeHeroSample.types";
 
-const ORIENTATION = {
+const GREEN = {
   name: "Zielony postępowiec",
   imageUrl: "/zielony-postepowiec-m.png",
 };
+const LIBERTARIAN = {
+  name: "Demokratyczny libertarianin",
+  imageUrl: "/libertarianin-m.png",
+};
+const NAMES = [GREEN.name, LIBERTARIAN.name];
+const STILL: HomeHeroSampleEntry[] = [
+  { id: 0, orientation: GREEN, confidence: 87, motion: "none" },
+];
+const SLIDING: HomeHeroSampleEntry[] = [
+  { id: 0, orientation: GREEN, confidence: 87, motion: "leave" },
+  { id: 1, orientation: LIBERTARIAN, confidence: 64, motion: "enter" },
+];
+
+const renderSample = (
+  examples = STILL,
+  { confidence = 87 }: { confidence?: number } = {},
+) =>
+  renderWithI18n(
+    <HomeHeroSample
+      orientation={GREEN}
+      confidence={confidence}
+      examples={examples}
+      names={NAMES}
+    />,
+  );
 
 describe("<HomeHeroSample />", () => {
-  describe("given an identity and a confidence", () => {
-    it("shows the identity's symbol and name", () => {
-      renderWithI18n(
-        <HomeHeroSample orientation={ORIENTATION} confidence={87} />,
-      );
+  describe("given one example", () => {
+    it("draws it", () => {
+      renderSample();
 
-      expect(screen.getByTestId("orientation-avatar")).toHaveClass(
-        "size-18",
-        "md:size-22",
+      expect(screen.getByTestId("home-hero-sample-name")).toHaveTextContent(
+        "Zielony postępowiec",
       );
-      expect(screen.getByText("Zielony postępowiec")).toBeInTheDocument();
-    });
-
-    it("draws the confidence as a bar and a percentage", () => {
-      renderWithI18n(
-        <HomeHeroSample orientation={ORIENTATION} confidence={87} />,
-      );
-
       expect(screen.getByTestId("home-hero-sample-bar")).toHaveStyle({
         width: "87%",
       });
-      expect(screen.getByText("87%")).toHaveAttribute("aria-hidden", "true");
-      expect(screen.getByText("87% pewności")).toHaveClass("sr-only");
     });
 
     it("is announced as an example, with no visible label", () => {
-      renderWithI18n(
-        <HomeHeroSample orientation={ORIENTATION} confidence={87} />,
-      );
+      renderSample();
 
       expect(
         screen.getByRole("figure", { name: "Przykładowy wynik" }),
       ).toBeInTheDocument();
       expect(screen.queryByText("Przykładowy wynik")).not.toBeInTheDocument();
     });
+
+    it("keeps what it draws within its edges", () => {
+      renderSample();
+
+      expect(screen.getByRole("figure")).toHaveClass("overflow-hidden");
+    });
+  });
+
+  describe("given one example replacing another", () => {
+    it("draws both, the leaving one first", () => {
+      renderSample(SLIDING);
+
+      expect(
+        screen
+          .getAllByTestId("home-hero-sample-example")
+          .map((example) => example.dataset.motion),
+      ).toEqual(["leave", "enter"]);
+      expect(
+        screen
+          .getAllByTestId("home-hero-sample-name")
+          .map((name) => name.textContent),
+      ).toEqual(["Zielony postępowiec", "Demokratyczny libertarianin"]);
+    });
+
+    it("gives assistive technology the same example as before", () => {
+      renderSample(SLIDING);
+
+      const figure = screen.getByRole("figure", { name: "Przykładowy wynik" });
+      const drawn = figure.firstElementChild;
+
+      expect(drawn).toHaveAttribute("aria-hidden", "true");
+      expect(screen.getByText("87% pewności")).toHaveClass("sr-only");
+      expect(
+        screen
+          .getAllByText("Zielony postępowiec")
+          .filter((element) => element.classList.contains("sr-only")),
+      ).toHaveLength(1);
+    });
   });
 
   describe("given a confidence outside 0-100", () => {
-    it("keeps the bar within its track", () => {
-      renderWithI18n(
-        <HomeHeroSample orientation={ORIENTATION} confidence={120.4} />,
-      );
+    it("tells assistive technology a percentage within 0-100", () => {
+      renderSample(STILL, { confidence: 120.4 });
 
-      expect(screen.getByTestId("home-hero-sample-bar")).toHaveStyle({
-        width: "100%",
-      });
+      expect(screen.getByText("100% pewności")).toBeInTheDocument();
     });
   });
 });
