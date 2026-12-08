@@ -56,19 +56,20 @@ describe("<StartButtonPill />", () => {
   });
 
   describe("given the teal fill", () => {
-    it("is the primary Athena button, with a border forced colours draw", () => {
+    it("is the primary Athena button, with a border forced colours draw and a teal focus outline", () => {
       renderPill();
 
       expect(getLink()).toHaveClass(
         "bg-gi-primary",
         "text-white",
         "border-transparent",
+        "focus-visible:outline-gi-primary",
       );
     });
   });
 
   describe("given the white fill", () => {
-    it("is white with teal text, gi-ash when pointed at", () => {
+    it("is white with teal text, gi-ash when pointed at, with a white focus outline for a dark surface", () => {
       renderPill({ tone: "white" });
 
       expect(getLink()).toHaveClass(
@@ -76,6 +77,7 @@ describe("<StartButtonPill />", () => {
         "text-gi-primary",
         "border-white",
         "hover:bg-gi-ash",
+        "focus-visible:outline-white",
       );
     });
   });

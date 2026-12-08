@@ -16,7 +16,7 @@ export interface StartButtonPillProps {
   to: string; // a route of this app, or with `isExternal` an address elsewhere
   isExternal?: boolean; // true: a plain link out of the app (a quiz of the legacy app)
   viewTransition?: boolean; // the route opens with a view transition
-  className?: string; // the height, padding, type size and focus outline of the place
+  className?: string; // the height, padding and type size of the place
   dataAttributes?: Record<`data-${string}`, string>; // marks other code looks for on the link
 }
 

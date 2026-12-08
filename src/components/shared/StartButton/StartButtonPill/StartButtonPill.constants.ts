@@ -1,3 +1,4 @@
+import { FOCUS_CLASS_NAME, FOCUS_ON_DARK_CLASS_NAME } from "@/constants/focus";
 import { FORCED_COLORS_BORDER_CLASS_NAME } from "@/constants/forced-colors";
 import { START_BUTTON_GROUP_CLASS_NAME } from "@/constants/start-button";
 
@@ -5,7 +6,7 @@ import type { StartButtonTone } from "../StartButton.types";
 
 // The pill is the group that starts the movement of its parts: the word,
 // then the triangle, 12 px apart, in bold. Its place adds the height, the
-// padding, the size of the type and the focus outline.
+// padding and the size of the type.
 export const PILL_CLASS_NAME = `${START_BUTTON_GROUP_CLASS_NAME} gap-3 leading-none font-bold`;
 
 // The Athena button that draws each fill: the primary button for the teal
@@ -15,11 +16,13 @@ export const BUTTON_TYPES: Record<StartButtonTone, "primary" | "outlined"> = {
   white: "outlined",
 };
 
-// Teal gets a transparent border that forced colours draw; white keeps the
-// outlined button's border, in white, and turns gi-ash when pointed at.
+// Teal gets a transparent border that forced colours draw, and the teal
+// focus outline of a light page. White keeps the outlined button's border,
+// in white, turns gi-ash when pointed at, and stands on a dark picture or
+// band, where only a white focus outline shows.
 export const TONE_CLASS_NAMES: Record<StartButtonTone, string> = {
-  primary: FORCED_COLORS_BORDER_CLASS_NAME,
-  white: "border-white bg-white text-gi-primary hover:bg-gi-ash",
+  primary: `${FORCED_COLORS_BORDER_CLASS_NAME} ${FOCUS_CLASS_NAME}`,
+  white: `border-white bg-white text-gi-primary hover:bg-gi-ash ${FOCUS_ON_DARK_CLASS_NAME}`,
 };
 
 // While it may move, the pill sinks a little when pressed, in the 150 ms of

@@ -3,7 +3,6 @@ import { Trans } from "@lingui/react/macro";
 import logo from "@/assets/icons/quiz-logo-tozsamosc-colour-on-dark.svg";
 import { QuizFactChip } from "@/components/shared/QuizFactChip/QuizFactChip";
 import { StartButton } from "@/components/shared/StartButton/StartButton";
-import { FOCUS_ON_DARK_CLASS_NAME } from "@/constants/focus";
 import { PATHS } from "@/constants/paths";
 import { useIsPageTransitionAllowed } from "@/utils/page-transition/useIsPageTransitionAllowed";
 
@@ -61,7 +60,7 @@ export const HomeHeroIntro = ({
         label={<Trans>Rozpocznij quiz</Trans>}
         to={PATHS.survey(slug)}
         viewTransition={isTransitionAllowed}
-        className={`mt-1 h-13 pr-5.5 pl-6 text-base ${FOCUS_ON_DARK_CLASS_NAME}`}
+        className="mt-1 h-13 pr-5.5 pl-6 text-base"
       />
     </div>
   );
