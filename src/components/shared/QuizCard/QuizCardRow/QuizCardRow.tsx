@@ -3,6 +3,7 @@ import { useId } from "react";
 
 import { QuizThumbnail } from "@/components/shared/QuizThumbnail/QuizThumbnail";
 import { PATHS } from "@/constants/paths";
+import { START_BUTTON_GROUP_CLASS_NAME } from "@/constants/start-button";
 import { useOrientationRowMotion } from "@/utils/orientation-row/useOrientationRowMotion";
 import { useOrientationShift } from "@/utils/orientation-row/useOrientationShift";
 import { useQuizTransitionStyle } from "@/utils/page-transition/useQuizTransitionStyle";
@@ -32,7 +33,7 @@ export const QuizCardRow = ({ quiz, headingLevel }: QuizCardRowProps) => {
   return (
     <div
       ref={motion.ref}
-      className={`group relative isolate flex w-full items-center gap-3 rounded-[20px] bg-gi-ash py-2 pr-3 pl-2 transition-colors duration-200 hover:bg-gi-ash-hover ${CARD_FOCUS_CLASS_NAME}`}
+      className={`group ${START_BUTTON_GROUP_CLASS_NAME} relative isolate flex w-full items-center gap-3 rounded-[20px] bg-gi-ash py-2 pr-3 pl-2 transition-colors duration-200 hover:bg-gi-ash-hover ${CARD_FOCUS_CLASS_NAME}`}
       {...motion.handlers}
     >
       <QuizThumbnail

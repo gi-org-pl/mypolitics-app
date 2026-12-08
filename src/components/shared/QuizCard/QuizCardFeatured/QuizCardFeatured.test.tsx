@@ -117,6 +117,14 @@ describe("<QuizCardFeatured />", () => {
       );
     });
 
+    it("plays the movement of its start button while it is pointed at, focused or pressed", () => {
+      renderCard();
+
+      expect(screen.getByRole("link").closest(".group")).toHaveClass(
+        "group/start",
+      );
+    });
+
     it("draws the orientations in the picture, hidden from assistive technology", () => {
       renderCard();
 
