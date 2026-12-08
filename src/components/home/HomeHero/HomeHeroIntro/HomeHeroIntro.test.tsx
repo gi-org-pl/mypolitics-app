@@ -82,6 +82,18 @@ describe("<HomeHeroIntro />", () => {
         screen.getByRole("link", { name: "Rozpocznij quiz" }),
       ).toHaveAttribute("href", "/surveys/mypolitics");
     });
+
+    it("starts it with the white 52 px pill of the start button, outlined in white on focus", () => {
+      renderIntro();
+
+      expect(screen.getByRole("link", { name: "Rozpocznij quiz" })).toHaveClass(
+        "group/start",
+        "h-13",
+        "bg-white",
+        "text-gi-primary",
+        "focus-visible:outline-white",
+      );
+    });
   });
 
   describe("given no facts", () => {

@@ -23,11 +23,22 @@ const getLink = () => screen.getByRole("link", { name: "Rozwiąż quiz" });
 
 describe("<QuizStartLink />", () => {
   describe("given a quiz", () => {
+    afterEach(() => vi.unstubAllGlobals());
+
     it("is a link to the questionnaire of the quiz, 56 px tall", () => {
       renderLink();
 
       expect(getLink()).toHaveAttribute("href", "/surveys/mypolitics");
       expect(getLink()).toHaveClass("h-14");
+    });
+
+    it("ends with the triangle of the start button, whose bars grow on teal", () => {
+      stubReducedMotion(false);
+      renderLink();
+
+      expect(
+        getLink().querySelector("[data-start-bars] .bg-mp-green"),
+      ).toBeInTheDocument();
     });
 
     it("is watched by the sticky bar", () => {
@@ -38,10 +49,15 @@ describe("<QuizStartLink />", () => {
   });
 
   describe("given the light appearance", () => {
-    it("is white with the primary colour's text", () => {
+    it("is white with the primary colour's text and a white focus outline, which shows on the dark band", () => {
       renderLink({ appearance: "light" });
 
-      expect(getLink()).toHaveClass("bg-white", "text-gi-primary");
+      expect(getLink()).toHaveClass(
+        "bg-white",
+        "text-gi-primary",
+        "h-14",
+        "focus-visible:outline-white",
+      );
     });
   });
 

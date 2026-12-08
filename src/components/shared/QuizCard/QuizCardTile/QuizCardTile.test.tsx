@@ -102,6 +102,14 @@ describe("<QuizCardTile />", () => {
         "size-full",
       );
     });
+
+    it("plays the movement of its start button while it is pointed at, focused or pressed", () => {
+      renderTile();
+
+      expect(screen.getByRole("link").closest(".group")).toHaveClass(
+        "group/start",
+      );
+    });
   });
 
   describe("given a quiz with a logo", () => {

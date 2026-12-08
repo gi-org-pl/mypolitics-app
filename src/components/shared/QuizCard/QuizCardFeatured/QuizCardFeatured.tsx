@@ -2,6 +2,7 @@ import { useLingui } from "@lingui/react";
 import { useId } from "react";
 
 import { PATHS } from "@/constants/paths";
+import { START_BUTTON_GROUP_CLASS_NAME } from "@/constants/start-button";
 import { useQuizCatalogueFacts } from "@/utils/quiz-catalogue/useQuizCatalogueFacts";
 import { CARD_FOCUS_CLASS_NAME } from "../QuizCard.constants";
 import { QuizCardFacts } from "../QuizCardFacts/QuizCardFacts";
@@ -30,7 +31,7 @@ export const QuizCardFeatured = ({
   return (
     <div
       ref={motion.ref}
-      className={`group relative isolate flex size-full flex-col overflow-hidden rounded-3xl border border-gi-dark-ash bg-gi-ash transition-shadow duration-200 hover:shadow-[0_12px_24px_-8px_rgb(0_54_66/0.25)] md:flex-row ${CARD_FOCUS_CLASS_NAME}`}
+      className={`group ${START_BUTTON_GROUP_CLASS_NAME} relative isolate flex size-full flex-col overflow-hidden rounded-3xl border border-gi-dark-ash bg-gi-ash transition-shadow duration-200 hover:shadow-[0_12px_24px_-8px_rgb(0_54_66/0.25)] md:flex-row ${CARD_FOCUS_CLASS_NAME}`}
       {...motion.handlers}
     >
       <QuizCardFeaturedPicture

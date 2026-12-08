@@ -54,6 +54,14 @@ describe("<QuizCardRow />", () => {
   });
 
   describe("given a quiz that only knows its questions and takers", () => {
+    it("plays the movement of its start button while it is pointed at, focused or pressed", () => {
+      renderRow();
+
+      expect(screen.getByRole("link").closest(".group")).toHaveClass(
+        "group/start",
+      );
+    });
+
     it("keeps the takers", () => {
       renderRow(createCatalogueQuiz({ minutes: undefined }));
 

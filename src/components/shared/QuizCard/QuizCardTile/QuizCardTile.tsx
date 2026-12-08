@@ -4,6 +4,7 @@ import { useId } from "react";
 import { QuizBackground } from "@/components/quiz/QuizBackground/QuizBackground";
 import { QuizOrientationRow } from "@/components/shared/QuizOrientationRow/QuizOrientationRow";
 import { PATHS } from "@/constants/paths";
+import { START_BUTTON_GROUP_CLASS_NAME } from "@/constants/start-button";
 import { useOrientationRowMotion } from "@/utils/orientation-row/useOrientationRowMotion";
 import { useOrientationShift } from "@/utils/orientation-row/useOrientationShift";
 import { useQuizTransitionStyle } from "@/utils/page-transition/useQuizTransitionStyle";
@@ -35,7 +36,7 @@ export const QuizCardTile = ({ quiz, headingLevel }: QuizCardTileProps) => {
   return (
     <div
       ref={motion.ref}
-      className={`group relative isolate flex size-full flex-col overflow-hidden rounded-3xl bg-mp-dark-teal text-white transition-shadow duration-200 hover:shadow-[0_12px_24px_-8px_rgb(0_30_36/0.5)] ${CARD_FOCUS_CLASS_NAME}`}
+      className={`group ${START_BUTTON_GROUP_CLASS_NAME} relative isolate flex size-full flex-col overflow-hidden rounded-3xl bg-mp-dark-teal text-white transition-shadow duration-200 hover:shadow-[0_12px_24px_-8px_rgb(0_30_36/0.5)] ${CARD_FOCUS_CLASS_NAME}`}
       style={transitionStyle}
       {...motion.handlers}
     >
