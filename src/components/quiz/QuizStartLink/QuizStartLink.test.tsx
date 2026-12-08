@@ -49,10 +49,15 @@ describe("<QuizStartLink />", () => {
   });
 
   describe("given the light appearance", () => {
-    it("is white with the primary colour's text", () => {
+    it("is white with the primary colour's text and a white focus outline, which shows on the dark band", () => {
       renderLink({ appearance: "light" });
 
-      expect(getLink()).toHaveClass("bg-white", "text-gi-primary", "h-14");
+      expect(getLink()).toHaveClass(
+        "bg-white",
+        "text-gi-primary",
+        "h-14",
+        "focus-visible:outline-white",
+      );
     });
   });
 
