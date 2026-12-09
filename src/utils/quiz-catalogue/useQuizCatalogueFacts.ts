@@ -4,10 +4,7 @@ import { useLingui } from "@lingui/react/macro";
 import cardQuestionIcon from "@/assets/icons/card-question.svg";
 import clockIcon from "@/assets/icons/clock.svg";
 import personIcon from "@/assets/icons/kind-person.svg";
-import type {
-  QuizCatalogueEntry,
-  QuizCatalogueFact,
-} from "@/types/quiz-catalogue";
+import type { QuizCardEntry, QuizCatalogueFact } from "@/types/quiz-catalogue";
 import { formatCompactCount } from "@/utils/number/formatCompactCount";
 
 // The facts of a quiz of the catalogue, as its card and the hero of the home
@@ -15,7 +12,7 @@ import { formatCompactCount } from "@/utils/number/formatCompactCount";
 // solved and how long it takes, each short enough for a chip; a fact the
 // catalogue does not know is left out.
 export const useQuizCatalogueFacts = (
-  quiz: QuizCatalogueEntry,
+  quiz: QuizCardEntry,
 ): QuizCatalogueFact[] => {
   const { t, i18n } = useLingui();
   const { questionCount, takers, minutes } = quiz;
