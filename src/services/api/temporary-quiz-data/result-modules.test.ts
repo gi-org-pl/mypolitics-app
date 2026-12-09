@@ -622,6 +622,7 @@ describe("the lists of the mocked quizzes", () => {
         ["header", undefined, undefined, undefined],
         ["horizontal_bar", "start", "Komitety wyborcze", 7],
         ["horizontal_bar", "start", "Ideologie", 5],
+        ["horizontal_bar", "end", "Kategorie", undefined],
         ["double_axis", "end", undefined, undefined],
       ],
     ],

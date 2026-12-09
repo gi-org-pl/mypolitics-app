@@ -64,7 +64,15 @@ export const TEMPORARY_ORIENTATION_COLORS: Record<string, QuizBundleColors> = {
   // #781
   "warszawski-radar-wyborczy": {},
   // #782
-  "eurowyborczy-2024": {},
+  "eurowyborczy-2024": {
+    IDEOLOGY: {
+      "Pro-Euro": 22,
+      Paneuropeizm: 20,
+      Federalizm: 35,
+      "Anty-Euro": 27,
+      Eurosceptycyzm: 14,
+    },
+  },
   // #783
   "polityka-usa": {},
   // #784

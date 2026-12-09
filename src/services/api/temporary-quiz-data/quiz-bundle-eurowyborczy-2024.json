@@ -63,9 +63,9 @@
           "pl": "Pro-Euro"
         },
         "description": {
-          "pl": "Pro-Euro"
+          "pl": "Postawa przychylna Unii Europejskiej: uważa członkostwo Polski za korzystne i popiera wspólne europejskie rozwiązania w polityce, gospodarce i bezpieczeństwie."
         },
-        "color": "#d7c314",
+        "color": "22",
         "logoUrl": "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-pro_euro_762c7f1d08.png",
         "avatar": "1;3;1:5",
         "explanation": null,
@@ -78,9 +78,9 @@
           "pl": "Anty-Euro"
         },
         "description": {
-          "pl": "Anty-Euro"
+          "pl": "Postawa krytyczna wobec Unii Europejskiej: uważa, że członkostwo przynosi Polsce więcej kosztów niż korzyści, i sprzeciwia się wspólnym europejskim rozwiązaniom."
         },
-        "color": "#f44336",
+        "color": "27",
         "logoUrl": "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-anty_euro_f4e4da13d0.png",
         "avatar": "1;3;1:43",
         "explanation": null,
@@ -93,11 +93,11 @@
           "pl": "Federalizm"
         },
         "description": {
-          "pl": "Federalizm"
+          "pl": "Pogląd, że Unia Europejska powinna zmierzać w stronę federacji: z silniejszymi wspólnymi instytucjami, większą rolą Parlamentu Europejskiego i decyzjami podejmowanymi wspólnie."
         },
-        "color": "#3f51b5",
+        "color": "35",
         "logoUrl": "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-federacja_c96aac7bff.png",
-        "avatar": "1;3;1:5",
+        "avatar": "1;3;1:61",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -108,11 +108,11 @@
           "pl": "Paneuropeizm"
         },
         "description": {
-          "pl": "Paneuropeizm"
+          "pl": "Idea jedności Europy ponad podziałami narodowymi: wspólnej tożsamości, współpracy i solidarności państw europejskich, z Unią jako jej najważniejszym wyrazem."
         },
-        "color": "#03a9f4",
+        "color": "20",
         "logoUrl": "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-paneuropeizm_9e054c64de.png",
-        "avatar": "1;3;1:5",
+        "avatar": "1;3;1:26",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -123,11 +123,11 @@
           "pl": "Eurosceptycyzm"
         },
         "description": {
-          "pl": "Eurosceptycyzm"
+          "pl": "Pogląd, że integracja europejska zaszła za daleko: państwa powinny odzyskać kompetencje przekazane Unii, a decyzje podejmować przede wszystkim na poziomie narodowym."
         },
-        "color": "#795548",
+        "color": "14",
         "logoUrl": "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-eurosceptyzm_8a826bb682.png",
-        "avatar": "1;3;1:43",
+        "avatar": "1;3;1:12",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -138,7 +138,7 @@
           "pl": "Prawo i Sprawiedliwość"
         },
         "description": {
-          "pl": "Prawo i Sprawiedliwość"
+          "pl": "Komitet partii Prawo i Sprawiedliwość, kierowanej przez Jarosława Kaczyńskiego, o orientacji narodowo-konserwatywnej. W Parlamencie Europejskim jej posłowie należą do frakcji Europejskich Konserwatystów i Reformatorów."
         },
         "color": "#133970",
         "logoUrl": "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-pis_5afbad62f5.png",
@@ -152,7 +152,7 @@
           "pl": "Koalicja Obywatelska"
         },
         "description": {
-          "pl": "Koalicja Obywatelska"
+          "pl": "Komitet kierowany przez Platformę Obywatelską Donalda Tuska, wraz z Nowoczesną, Inicjatywą Polską i Zielonymi. Ugrupowanie centrowe i proeuropejskie, związane z Europejską Partią Ludową."
         },
         "color": "#D5213D",
         "logoUrl": "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-ko_1_312ff88dae.png",
@@ -166,7 +166,7 @@
           "pl": "Konfederacja"
         },
         "description": {
-          "pl": "Konfederacja"
+          "pl": "Komitet Konfederacja Wolność i Niepodległość, tworzony przez Nową Nadzieję i Ruch Narodowy. Łączy wolnorynkowe poglądy gospodarcze z konserwatyzmem społecznym i krytyczną oceną pogłębiania integracji europejskiej."
         },
         "color": "#081325",
         "logoUrl": "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/cdnv2-75302630_2113492512290681_1136577135410937856_n_5b73ff0615.png",
@@ -180,7 +180,7 @@
           "pl": "Lewica"
         },
         "description": {
-          "pl": "Lewica"
+          "pl": "Komitet Lewicy, którego głównym ugrupowaniem jest Nowa Lewica. W polityce europejskiej akcentuje sprawy socjalne, prawa pracownicze i ochronę klimatu."
         },
         "color": "#B5123F",
         "logoUrl": "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-lewica_ca064d9efd.png",
@@ -194,7 +194,7 @@
           "pl": "Trzecia Droga"
         },
         "description": {
-          "pl": "Trzecia Droga"
+          "pl": "Koalicja Polski 2050 Szymona Hołowni i Polskiego Stronnictwa Ludowego, ugrupowań o profilu centrowym. Wystartowała też w wyborach parlamentarnych w 2023 roku."
         },
         "color": "#2F4A5F",
         "logoUrl": "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-td_3a9b4b45b8.png",
@@ -208,7 +208,7 @@
           "pl": "PolExit"
         },
         "description": {
-          "pl": "PolExit"
+          "pl": "Partia zwolenników wyjścia Polski z Unii Europejskiej, założona w 2019 roku, kierowana przez Stanisława Żółtka. Głównym postulatem jest opuszczenie Unii i odzyskanie pełnej suwerenności."
         },
         "color": "#3FBF5A",
         "logoUrl": "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-pe_c7cdef26a8.png",
@@ -222,7 +222,7 @@
           "pl": "Bezpartyjni Samorządowcy"
         },
         "description": {
-          "pl": "Bezpartyjni Samorządowcy"
+          "pl": "Ruch samorządowców i lokalnych działaczy, który wyrósł z Dolnego Śląska. Odwołuje się do doświadczenia samorządowego i stawia na swobodę przedsiębiorczości."
         },
         "color": "#342D56",
         "logoUrl": "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-bp_02e6fef61d.png",
@@ -1988,8 +1988,38 @@
       ]
     },
     {
-      "type": "double_axis",
+      "type": "horizontal_bar",
       "position": 3,
+      "column": "end",
+      "orientationIds": [
+        "664b9ea1-21aa-4a90-8007-ed7c14000000",
+        "664b9ea5-21aa-4a90-8007-ed7c15000000",
+        "664b9ea9-21aa-4a90-8007-ed7c16000000",
+        "664b9ead-21aa-4a90-8007-ed7c2a000000",
+        "664b9eb1-21aa-4a90-8007-ed7c2c000000",
+        "664fcaca-21aa-4a90-8007-f8edf6000000",
+        "664fcb8c-21aa-4a90-8007-f8ee66000000"
+      ],
+      "axisIds": [],
+      "config": [
+        {
+          "key": "groupBy",
+          "value": "category"
+        }
+      ],
+      "copies": [
+        {
+          "key": "title",
+          "value": {
+            "pl": "Kategorie",
+            "en": "Categories"
+          }
+        }
+      ]
+    },
+    {
+      "type": "double_axis",
+      "position": 4,
       "column": "end",
       "orientationIds": [],
       "axisIds": ["691a07b4-78b0-47f0-8007-1caf12000000"],
