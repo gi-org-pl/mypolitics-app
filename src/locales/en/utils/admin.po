@@ -25,5 +25,8 @@ msgstr "Check the fields and try again."
 msgid "Sesja wygasła. Zaloguj się ponownie."
 msgstr "The session expired. Sign in again."
 
+msgid "Ten krok może zrobić tylko recenzent. Rolę recenzenta daje grupa w Google Workspace."
+msgstr "Only a reviewer can take this step. The reviewer role comes from a Google Workspace group."
+
 msgid "Nie masz uprawnień do tego kroku."
 msgstr "You do not have the rights for this step."

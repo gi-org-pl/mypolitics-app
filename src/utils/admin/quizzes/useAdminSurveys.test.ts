@@ -7,7 +7,7 @@ import { useAdminSurveys } from "./useAdminSurveys";
 
 const LISTED: AdminSurveysOutcome = {
   kind: "listed",
-  surveys: [{ id: "a", title: "Quiz A", status: "IN_REVIEW" }],
+  surveys: [{ id: "a", title: "Quiz A", status: "READY_FOR_REVIEW" }],
 };
 
 describe("useAdminSurveys()", () => {

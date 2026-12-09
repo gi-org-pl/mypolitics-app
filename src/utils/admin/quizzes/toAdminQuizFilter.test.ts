@@ -3,7 +3,13 @@ import { describe, expect, it } from "vitest";
 import { toAdminQuizFilter } from "./toAdminQuizFilter";
 
 describe("toAdminQuizFilter()", () => {
-  it.each(["in-review", "approved", "draft", "all"])("keeps %s", (value) => {
+  it.each([
+    "in-review",
+    "approved",
+    "draft",
+    "closed",
+    "all",
+  ])("keeps %s", (value) => {
     expect(toAdminQuizFilter(value)).toBe(value);
   });
 

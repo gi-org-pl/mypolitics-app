@@ -7,15 +7,15 @@ describe("adminSurveyListResponseSchema", () => {
     it("keeps the id, the title and the status", () => {
       expect(
         adminSurveyListResponseSchema.parse([
-          { id: "a", title: "Quiz A", status: "IN_REVIEW", extra: 1 },
+          { id: "a", title: "Quiz A", status: "READY_FOR_REVIEW", extra: 1 },
         ]),
-      ).toEqual([{ id: "a", title: "Quiz A", status: "IN_REVIEW" }]);
+      ).toEqual([{ id: "a", title: "Quiz A", status: "READY_FOR_REVIEW" }]);
     });
   });
 
   describe("given an item the app cannot read", () => {
     it.each([
-      ["an unknown status", { id: "a", title: "A", status: "REMOVED" }],
+      ["an unknown status", { id: "a", title: "A", status: "ARCHIVED" }],
       ["no status", { id: "a", title: "A" }],
       ["no id", { title: "A", status: "DRAFT" }],
       ["not an object", "a"],

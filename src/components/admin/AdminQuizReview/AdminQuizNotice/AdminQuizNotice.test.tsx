@@ -8,9 +8,10 @@ import { AdminQuizNotice } from "./AdminQuizNotice";
 
 describe("<AdminQuizNotice />", () => {
   it.each<[Notice, string]>([
-    ["approve", "Quiz zatwierdzony. Przyjmuje już odpowiedzi."],
+    ["approve", "Quiz opublikowany. Przyjmuje już odpowiedzi."],
     ["send-back", "Quiz wrócił do autora z uwagami."],
-    ["unpublish", "Quiz wycofany z publikacji. Wrócił do autora jako szkic."],
+    ["reject", "Quiz odrzucony. Autor zobaczy powód."],
+    ["remove", "Quiz usunięty z publikacji. Nie przyjmuje już odpowiedzi."],
     ["owner", "Autor przypisany."],
     [
       "conflict",

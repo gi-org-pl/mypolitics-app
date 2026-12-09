@@ -11,16 +11,24 @@ import { AdminQuizList } from "./AdminQuizList";
 const LISTED: AdminSurveysOutcome = {
   kind: "listed",
   surveys: [
-    { id: "1", title: "Jak oszczędzać wodę w mieście?", status: "IN_REVIEW" },
+    {
+      id: "1",
+      title: "Jak oszczędzać wodę w mieście?",
+      status: "READY_FOR_REVIEW",
+    },
     {
       id: "2",
       title:
         "Transport publiczny w małych miejscowościach - co jest dla Ciebie najważniejsze?",
-      status: "IN_REVIEW",
+      status: "READY_FOR_REVIEW",
     },
-    { id: "3", title: "Budżet obywatelski mojej gminy", status: "IN_REVIEW" },
-    { id: "4", title: "Kompas wartości 2026", status: "APPROVED" },
-    { id: "5", title: "Energia i klimat", status: "APPROVED" },
+    {
+      id: "3",
+      title: "Budżet obywatelski mojej gminy",
+      status: "READY_FOR_REVIEW",
+    },
+    { id: "4", title: "Kompas wartości 2026", status: "PUBLISHED" },
+    { id: "5", title: "Energia i klimat", status: "PUBLISHED" },
     { id: "6", title: "Szkic: samorząd studencki", status: "DRAFT" },
   ],
 };

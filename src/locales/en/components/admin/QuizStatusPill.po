@@ -10,11 +10,20 @@ msgstr ""
 msgid "Opublikowany"
 msgstr "Published"
 
+msgid "Usunięty"
+msgstr "Removed"
+
+msgid "Zastąpiony nowszą wersją"
+msgstr "Replaced by a newer version"
+
 msgid "Tylko z linkiem"
 msgstr "Link only"
 
 msgid "Czeka na sprawdzenie"
 msgstr "Waiting for review"
+
+msgid "Odrzucony"
+msgstr "Rejected"
 
 msgid "Szkic"
 msgstr "Draft"

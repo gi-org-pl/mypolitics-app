@@ -69,8 +69,11 @@ describe("accountAuditEntrySchema", () => {
 
   describe.each([
     "OWNER_ASSIGNED",
-    "SURVEY_APPROVED",
-    "SURVEY_RETURNED_TO_DRAFT",
+    "SURVEY_PUBLISHED",
+    "SURVEY_SENT_BACK_FOR_FIXES",
+    "SURVEY_REJECTED",
+    "SURVEY_REMOVED",
+    "SURVEY_REPLACED_BY_NEWER_VERSION",
   ])("given the quiz step %s", (action) => {
     it("reads the quiz", () => {
       expect(
@@ -79,8 +82,8 @@ describe("accountAuditEntrySchema", () => {
           action,
           details: {
             surveyId: SURVEY_ID,
-            previousStatus: "IN_REVIEW",
-            newStatus: "APPROVED",
+            previousStatus: "READY_FOR_REVIEW",
+            newStatus: "PUBLISHED",
           },
         }).surveyId,
       ).toBe(SURVEY_ID);

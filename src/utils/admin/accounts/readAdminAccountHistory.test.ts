@@ -53,7 +53,7 @@ describe("readAdminAccountHistory()", () => {
             entry("e4", {
               actorAccountId: ACCOUNT_ID,
               targetAccountId: OTHER_ID,
-              action: "SURVEY_APPROVED",
+              action: "SURVEY_PUBLISHED",
               details: { surveyId: SURVEY_ID },
             }),
           ]),
@@ -62,7 +62,7 @@ describe("readAdminAccountHistory()", () => {
             {
               id: SURVEY_ID,
               title: "Kompas wartości 2026",
-              status: "APPROVED",
+              status: "PUBLISHED",
             },
             { id: "other", title: "Inny quiz", status: "DRAFT" },
           ]),
