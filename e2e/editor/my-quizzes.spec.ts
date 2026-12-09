@@ -1,6 +1,7 @@
 import { expect, type Page, type Route, test } from "@playwright/test";
 
 import { mockAuthApi } from "../account/mockAuthApi";
+import { REVIEWED_QUIZ } from "../admin/mockAdminQuizApi";
 import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
 import { openPage } from "../layout/openPage";
 import { DRAFT_TITLE, draftWithItems, readyDraft } from "./draft.fixture";
@@ -67,7 +68,7 @@ const answer = (route: Route, status: number, body?: unknown) =>
     headers: {
       "access-control-allow-origin": route.request().headers().origin ?? "*",
       "access-control-allow-credentials": "true",
-      "access-control-allow-methods": "GET, OPTIONS",
+      "access-control-allow-methods": "GET, POST, OPTIONS",
       "access-control-allow-headers": "Content-Type, Authorization",
     },
     contentType: "application/json",
@@ -254,6 +255,75 @@ test.describe("Feature: The author's quizzes", () => {
       await expect(page.getByRole("article", { name: copyTitle })).toHaveCount(
         0,
       );
+    });
+  });
+
+  test("Scenario: A signed-in author edits a published quiz as a new version", async ({
+    page,
+  }) => {
+    const [published] = OWNED_QUIZZES;
+    const versionId = "7c1d2e3f-4a5b-4c6d-8e7f-0000000000b1";
+    const started: string[] = [];
+
+    await mockAuthApi(page, { signedIn: true });
+    await mockOwnedQuizzes(page);
+    await page.route(
+      (url) => url.pathname.endsWith(`/v1/survey/${published.id}/edit`),
+      (route) => {
+        if (route.request().method() === "OPTIONS") return answer(route, 204);
+
+        started.push(route.request().postData() ?? "");
+
+        return answer(route, 201, {
+          id: versionId,
+          ...REVIEWED_QUIZ,
+          title: published.title,
+        });
+      },
+    );
+    await page.route(
+      (url) => url.pathname.endsWith(`/v1/survey/${versionId}`),
+      (route) =>
+        route.request().method() === "OPTIONS"
+          ? answer(route, 204)
+          : answer(route, 200, {
+              id: versionId,
+              ...REVIEWED_QUIZ,
+              title: published.title,
+            }),
+    );
+    await page.route(
+      (url) => url.pathname.endsWith(`/v1/survey/${versionId}/result-sections`),
+      (route) =>
+        route.request().method() === "OPTIONS"
+          ? answer(route, 204)
+          : answer(route, 200, []),
+    );
+
+    await test.step("Given the author's published quiz in the list", async () => {
+      await page.setViewportSize({ width: 1280, height: 900 });
+      await openPage(page, "/editor");
+      await expect(
+        page.getByRole("article", { name: published.title }),
+      ).toBeVisible();
+    });
+
+    await test.step('When the author chooses "Edytuj jako nową wersję" in its menu', async () => {
+      await page
+        .getByRole("article", { name: published.title })
+        .getByRole("button", { name: `Więcej: ${published.title}` })
+        .click();
+      await page
+        .getByRole("menuitem", { name: "Edytuj jako nową wersję" })
+        .click();
+    });
+
+    await test.step("Then the API starts the version and the editor opens it as a draft", async () => {
+      await expect(page).toHaveURL(new RegExp(`/editor/${versionId}$`));
+      await expect(
+        page.getByRole("textbox", { name: "Tytuł quizu", exact: true }),
+      ).toHaveValue(published.title);
+      expect(started).toEqual(["{}"]);
     });
   });
 });

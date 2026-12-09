@@ -64,6 +64,7 @@ const render = (
         }}
         loadPreview={vi.fn().mockResolvedValue(undefined)}
         copyToDevice={copyToDevice}
+        startNewVersion={vi.fn().mockResolvedValue(undefined)}
         operations={operations}
       />
     </MemoryRouter>,

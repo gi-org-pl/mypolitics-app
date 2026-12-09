@@ -25,6 +25,8 @@ export const OWNER_QUIZ_ENDPOINTS = {
     `/v1/survey/${encodeURIComponent(surveyId)}/status`,
   stats: (surveyId: string) =>
     `/v1/survey/${encodeURIComponent(surveyId)}/stats`,
+  newVersion: (surveyId: string) =>
+    `/v1/survey/${encodeURIComponent(surveyId)}/edit`,
 } as const;
 
 // The author's quiz list puts first what needs them: a returned quiz, then the
@@ -196,6 +198,7 @@ export const MY_QUIZ_FAILURE_MESSAGES: Record<
   MessageDescriptor
 > = {
   copy: msg`Nie udało się skopiować quizu na to urządzenie.`,
+  "new-version": msg`Nie udało się zacząć nowej wersji quizu.`,
   duplicate: msg`Nie udało się zduplikować quizu.`,
   export: msg`Nie udało się zapisać quizu do pliku.`,
   delete: msg`Nie udało się usunąć quizu.`,

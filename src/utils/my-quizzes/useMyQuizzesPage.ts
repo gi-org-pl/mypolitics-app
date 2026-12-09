@@ -1,6 +1,7 @@
 import { useLingui } from "@lingui/react";
 import { useCallback } from "react";
 
+import { importNewVersion } from "@/services/draft-store/utils/api-import/importNewVersion";
 import { importSurveyFromApi } from "@/services/draft-store/utils/api-import/importSurveyFromApi";
 import { getOwnerQuizzesHttp } from "@/services/owner-quizzes/client/getOwnerQuizzesHttp";
 import { listOwnedQuizzes } from "@/services/owner-quizzes/client/listOwnedQuizzes";
@@ -23,6 +24,9 @@ export interface MyQuizzesPageValue {
   // Copies a quiz of the account into this browser's drafts; the new
   // draft's id, or nothing when the copy failed.
   copyToDevice: (quizId: string) => Promise<string | undefined>;
+  // Starts a new version of a published quiz of the account and keeps it
+  // in this browser's drafts, linked to it; the draft's id, or nothing.
+  startNewVersion: (quizId: string) => Promise<string | undefined>;
   operations: MyQuizOperations;
 }
 
@@ -51,10 +55,19 @@ export const useMyQuizzesPage = (store: QuizDraftStore): MyQuizzesPageValue => {
     [store],
   );
 
+  const startNewVersion = useCallback(
+    (quizId: string) =>
+      importNewVersion(quizId, store, getOwnerQuizzesHttp()).catch(
+        () => undefined,
+      ),
+    [store],
+  );
+
   return {
     state: useMyQuizzes(store, session, loadOwned),
     loadPreview,
     copyToDevice,
+    startNewVersion,
     operations: useMyQuizOperations(store),
   };
 };

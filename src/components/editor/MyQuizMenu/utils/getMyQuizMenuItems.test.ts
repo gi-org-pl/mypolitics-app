@@ -53,11 +53,15 @@ describe("getMyQuizMenuItems()", () => {
       account("in-review"),
       ["Wycofaj ze sprawdzania", "Kopia na tym urządzeniu"],
     ],
-    ["a published quiz", account("published"), ["Kopia na tym urządzeniu"]],
+    [
+      "a published quiz",
+      account("published"),
+      ["Edytuj jako nową wersję", "Kopia na tym urządzeniu"],
+    ],
     [
       "a quiz reachable only by its link",
       account("unlisted"),
-      ["Kopia na tym urządzeniu"],
+      ["Edytuj jako nową wersję", "Kopia na tym urządzeniu"],
     ],
     ["a rejected quiz", account("rejected"), ["Kopia na tym urządzeniu"]],
     ["a removed quiz", account("removed"), ["Kopia na tym urządzeniu"]],
@@ -105,6 +109,14 @@ describe("getMyQuizMenuItems()", () => {
       const quiz = account("draft");
 
       expect(select(quiz, "send").onSend).toHaveBeenCalledWith(quiz);
+    });
+
+    it("edits a published one as a new version", () => {
+      const quiz = account("published");
+
+      expect(select(quiz, "new-version").onNewVersion).toHaveBeenCalledWith(
+        quiz,
+      );
     });
 
     it("copies it into this browser", () => {

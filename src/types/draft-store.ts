@@ -46,6 +46,10 @@ export interface QuizDraftStore {
   list(): Promise<DraftSummary[]>; // newest first
   load(id: string): Promise<DraftLoadResult>;
   create(draft: QuizDraft): Promise<DraftStoreResult>;
+  // Creates a draft that continues a survey of the account its owner can
+  // still edit (a new version of a published quiz): a send updates that
+  // survey. Only the store that talks to the API has it.
+  createLinked?(draft: QuizDraft, surveyId: string): Promise<DraftStoreResult>;
   save(draft: QuizDraft, expectedRevision: number): Promise<DraftStoreResult>;
   remove(id: string): Promise<void>; // removes the draft's assets too
   requestReview(

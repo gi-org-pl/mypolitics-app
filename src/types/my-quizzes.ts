@@ -70,6 +70,16 @@ export type QuizStatusChangeResult =
       error: "signed-out" | "forbidden" | "not-found" | "conflict" | "failed";
     };
 
+// What the API answers when the owner starts a new version of a published
+// quiz: the survey of the version to edit - new, or the one already in
+// progress - or why not.
+export type NewVersionResult =
+  | { ok: true; surveyId: string }
+  | {
+      ok: false;
+      error: "signed-out" | "forbidden" | "not-found" | "conflict" | "failed";
+    };
+
 // The status filters of the list: everything, or one status group. Published
 // quizzes are one group, whether listed or reachable only by their link.
 export type MyQuizzesFilter =
@@ -127,6 +137,7 @@ export interface MyQuizOperations {
 // "more" menu offers each where the quiz's status and place allow it.
 export interface MyQuizHandlers {
   onCopy: (quizId: string) => void; // a quiz of the account into this browser
+  onNewVersion: (quiz: MyQuiz) => void; // a published quiz of the account, edited as a new version
   onDuplicate: (quizId: string) => void;
   onExport: (quizId: string) => void;
   onDelete: (quiz: MyQuiz) => void; // asks first
@@ -137,6 +148,7 @@ export interface MyQuizHandlers {
 // What the list may be doing with one quiz.
 export type MyQuizTaskKind =
   | "copy"
+  | "new-version"
   | "duplicate"
   | "export"
   | "delete"

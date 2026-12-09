@@ -52,19 +52,29 @@ const createOperations = (
 const render = ({
   quizzes = QUIZZES,
   copyToDevice = vi.fn().mockResolvedValue("new-draft"),
+  startNewVersion = vi.fn().mockResolvedValue("version-draft"),
   operations = createOperations(),
   onStale = vi.fn(),
 }: {
   quizzes?: MyQuiz[];
   copyToDevice?: (quizId: string) => Promise<string | undefined>;
+  startNewVersion?: (quizId: string) => Promise<string | undefined>;
   operations?: MyQuizOperations;
   onStale?: () => void;
 } = {}) => ({
   ...renderHook(
-    () => useMyQuizHandlers({ quizzes, copyToDevice, operations, onStale }),
+    () =>
+      useMyQuizHandlers({
+        quizzes,
+        copyToDevice,
+        startNewVersion,
+        operations,
+        onStale,
+      }),
     { wrapper },
   ),
   copyToDevice,
+  startNewVersion,
   operations,
   onStale,
 });
@@ -142,6 +152,67 @@ describe("useMyQuizHandlers()", () => {
 
       expect(operations[operation]).toHaveBeenCalledWith("d1");
       expect(result.current.failure).toBeUndefined();
+    });
+  });
+
+  describe("when a published quiz of the account is edited as a new version", () => {
+    const PUBLISHED = createMyQuiz({
+      id: "a3",
+      source: "account",
+      status: "published",
+    });
+
+    it("starts the version, reads the list again and opens its draft", async () => {
+      const { result, startNewVersion, onStale } = render({
+        quizzes: [...QUIZZES, PUBLISHED],
+      });
+
+      await act(async () => result.current.handlers.onNewVersion(PUBLISHED));
+
+      expect(startNewVersion).toHaveBeenCalledWith("a3");
+      expect(onStale).toHaveBeenCalledTimes(1);
+      expect(navigate).toHaveBeenCalledWith("/editor/version-draft");
+    });
+
+    it("leaves a failure on the quiz when no version is made", async () => {
+      const { result } = render({
+        quizzes: [...QUIZZES, PUBLISHED],
+        startNewVersion: vi.fn().mockResolvedValue(undefined),
+      });
+
+      await act(async () => result.current.handlers.onNewVersion(PUBLISHED));
+
+      expect(result.current.failure).toMatchObject({
+        quizKey: "account-a3",
+        kind: "new-version",
+      });
+      expect(navigate).not.toHaveBeenCalled();
+    });
+
+    it("opens nothing when the author has left the list meanwhile", async () => {
+      let finish: (id: string) => void = () => undefined;
+      const { result, unmount } = render({
+        startNewVersion: vi.fn(
+          () =>
+            new Promise<string>((resolve) => {
+              finish = resolve;
+            }),
+        ),
+      });
+
+      let started: Promise<void> | undefined;
+      act(() => {
+        started = Promise.resolve(
+          result.current.handlers.onNewVersion(PUBLISHED),
+        );
+      });
+      unmount();
+      await act(async () => {
+        finish("version-draft");
+        await started;
+      });
+
+      expect(navigate).not.toHaveBeenCalled();
     });
   });
 

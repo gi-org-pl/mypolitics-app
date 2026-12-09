@@ -17,6 +17,7 @@ import { useStatusOverrides } from "./useStatusOverrides";
 interface MyQuizHandlersOptions {
   quizzes: MyQuiz[];
   copyToDevice: (quizId: string) => Promise<string | undefined>;
+  startNewVersion: (quizId: string) => Promise<string | undefined>;
   operations: MyQuizOperations;
   onStale: () => void; // reads the account's quizzes again
 }
@@ -25,7 +26,9 @@ interface MyQuizHandlersOptions {
 // quiz of the account is copied into this browser and opened in the editor -
 // or, when this browser already has its copy, the copy opens; a copy that
 // finishes after the author has left the list stays saved and opens nothing,
-// so nobody is pulled back into the editor. A duplicate,
+// so nobody is pulled back into the editor. A published quiz of the account
+// is edited as a new version: the API starts it, this browser keeps it as a
+// draft and the editor opens it, the same way. A duplicate,
 // a file, a deletion and a draft taken back from review show on the list
 // through the store. Sending or taking back a quiz of the account changes
 // its card in place; when the API says its status had already changed, the
@@ -33,6 +36,7 @@ interface MyQuizHandlersOptions {
 export const useMyQuizHandlers = ({
   quizzes,
   copyToDevice,
+  startNewVersion,
   operations,
   onStale,
 }: MyQuizHandlersOptions) => {
@@ -91,6 +95,16 @@ export const useMyQuizHandlers = ({
           if (isOnList.current) navigate(PATHS.editorDraft(draftId));
           return true;
         }),
+      onNewVersion: (quiz) =>
+        runOn(quiz, "new-version", async () => {
+          const draftId = await startNewVersion(quiz.id);
+
+          if (draftId === undefined) return false;
+
+          onStale();
+          if (isOnList.current) navigate(PATHS.editorDraft(draftId));
+          return true;
+        }),
       onDuplicate: (quizId) =>
         runOn({ source: "device", id: quizId }, "duplicate", () =>
           operations.duplicate(quizId),
@@ -109,7 +123,17 @@ export const useMyQuizHandlers = ({
             : changeStatus(quiz, "DRAFT"),
         ),
     };
-  }, [quizzes, run, record, ask, copyToDevice, operations, onStale, navigate]);
+  }, [
+    quizzes,
+    run,
+    record,
+    ask,
+    copyToDevice,
+    startNewVersion,
+    operations,
+    onStale,
+    navigate,
+  ]);
 
   return {
     quizzes: statuses.quizzes,

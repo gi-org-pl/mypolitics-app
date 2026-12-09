@@ -3,6 +3,7 @@ import {
   PUBLISHED_PUBLICATION_STATUSES,
 } from "@/constants/draft-store";
 import { applyRemoteStatus } from "@/services/draft-store/utils/publication/applyRemoteStatus";
+import { toLinkedPublication } from "@/services/draft-store/utils/publication/toLinkedPublication";
 import { withPublication } from "@/services/draft-store/utils/publication/withPublication";
 import type { DraftStoreResult, QuizDraftStore } from "@/types/draft-store";
 import type {
@@ -58,6 +59,15 @@ export const createPublishingDraftStore = (
 
   return {
     ...local,
+
+    createLinked: async (draft, surveyId) => {
+      const created = await local.create(draft);
+      const link = created.ok && toLinkedPublication(draft, surveyId);
+
+      if (link) await links.put(link).catch(() => undefined);
+
+      return created;
+    },
 
     list: async () => {
       const known = await sync(await links.list().catch(() => []));

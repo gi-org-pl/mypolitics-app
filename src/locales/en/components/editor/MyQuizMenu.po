@@ -19,6 +19,9 @@ msgstr "Duplicate"
 msgid "Kopia na tym urządzeniu"
 msgstr "Copy on this device"
 
+msgid "Edytuj jako nową wersję"
+msgstr "Edit as a new version"
+
 msgid "Wyślij ponownie"
 msgstr "Send again"
 

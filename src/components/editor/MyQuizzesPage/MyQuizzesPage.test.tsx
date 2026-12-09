@@ -18,6 +18,7 @@ vi.mock("@/utils/my-quizzes/useMyQuizzesPage", () => ({
     },
     loadPreview: vi.fn(),
     copyToDevice: vi.fn(),
+    startNewVersion: vi.fn(),
     operations: {
       duplicate: vi.fn(),
       exportFile: vi.fn(),
