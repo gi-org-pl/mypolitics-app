@@ -3,11 +3,11 @@ import { msg } from "@lingui/core/macro";
 
 import checkIcon from "@/assets/icons/check.svg";
 import clockIcon from "@/assets/icons/clock.svg";
+import closeIcon from "@/assets/icons/close.svg";
 import eyeOffIcon from "@/assets/icons/eye-off.svg";
 import linkIcon from "@/assets/icons/link.svg";
 import pencilIcon from "@/assets/icons/pencil.svg";
 import warningIcon from "@/assets/icons/warning.svg";
-import xStrongIcon from "@/assets/icons/x-strong.svg";
 import type {
   MyQuizStatus,
   MyQuizTaskKind,
@@ -121,7 +121,7 @@ export const MY_QUIZ_STATUS_LOOK: Record<
     label: msg`Tylko z linkiem`,
   },
   rejected: {
-    icon: xStrongIcon,
+    icon: closeIcon,
     colorClassName: "text-gi-red",
     label: msg`Odrzucony`,
   },
