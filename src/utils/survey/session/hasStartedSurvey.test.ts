@@ -126,7 +126,12 @@ describe("hasStartedSurvey()", () => {
       storeSurveyRecord(SLUG, { answers: 2 });
 
       expect(started("no-such-quiz")).toBe(false);
-      expect(started(undefined)).toBe(false);
+      expect(
+        hasStartedSurvey(undefined, {
+          local: localStorage,
+          tab: sessionStorage,
+        }),
+      ).toBe(false);
     });
   });
 

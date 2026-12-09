@@ -188,6 +188,8 @@ describe("useResultHandIn()", () => {
       expect(result.current.session.resultState).toBe(
         SurveyResultState.Calculated,
       );
+      // The storage of the browser tells other windows of a write with a timer of its own.
+      await pass(0);
       expect(vi.getTimerCount()).toBe(0);
 
       await pass(RESULT_WAIT_MS);
@@ -276,6 +278,8 @@ describe("useResultHandIn()", () => {
       expect(RESULT_WAIT_MS).toBe(30_000);
       expect(result.current.handIn).toBe(HandInState.NotReady);
       expect(result.current.session.resultState).toBe(SurveyResultState.Failed);
+      // The storage of the browser tells other windows of a write with a timer of its own.
+      await pass(0);
       expect(vi.getTimerCount()).toBe(0);
 
       await pass(RESULT_WAIT_MS);
