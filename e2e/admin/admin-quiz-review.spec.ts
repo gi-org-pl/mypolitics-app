@@ -52,7 +52,9 @@ test.describe("Feature: The review of a quiz", () => {
       await expect(page.getByRole("status")).toHaveText(
         "Quiz opublikowany. Przyjmuje już odpowiedzi.",
       );
-      await expect(page.getByText("Opublikowany")).toBeVisible();
+      await expect(
+        page.getByText("Opublikowany", { exact: true }),
+      ).toBeVisible();
       await expect(
         page.getByRole("button", { name: "Usuń z publikacji" }),
       ).toBeVisible();
@@ -92,7 +94,7 @@ test.describe("Feature: The review of a quiz", () => {
       await expect(page.getByRole("status")).toHaveText(
         "Quiz odrzucony. Autor zobaczy powód.",
       );
-      await expect(page.getByText("Odrzucony")).toBeVisible();
+      await expect(page.getByText("Odrzucony", { exact: true })).toBeVisible();
       await expect(page.getByRole("button", { name: "Opublikuj" })).toHaveCount(
         0,
       );
