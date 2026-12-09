@@ -60,7 +60,23 @@ export const TEMPORARY_ORIENTATION_COLORS: Record<string, QuizBundleColors> = {
     },
   },
   // #780
-  "wyborczy-2023": {},
+  "wyborczy-2023": {
+    IDEOLOGY: {
+      Liberalizm: 17,
+      Libertarianizm: 29,
+      "Konserwatyzmy liberalizm": 21,
+      Konserwatyzm: 35,
+      Nacjonalizm: 36,
+      Socjalliberalizm: 26,
+      Socjaldemokracja: 14,
+      Lewica: 14,
+      Prawica: 22,
+      "Gospodarcza lewica": 14,
+      "Gospodarcza prawica": 22,
+      "Obyczajowa lewica": 24,
+      "Obyczajowa prawica": 20,
+    },
+  },
   // #781
   "warszawski-radar-wyborczy": {},
   // #782

@@ -399,7 +399,7 @@ export const TEMPORARY_ORIENTATION_AVATARS: Record<string, QuizBundleAvatars> =
         "Gospodarcza prawica": symbol("coin"),
         "Obyczajowa prawica": symbol("eagle"),
         Prawica: symbol("eagle"),
-        "Gospodarcza lewica": symbol("coin"),
+        "Gospodarcza lewica": symbol("people"),
         "Obyczajowa lewica": symbol("rose"),
         Lewica: symbol("rose"),
       },
