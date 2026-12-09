@@ -75,9 +75,9 @@ describe("<QuizExamplePoster />", () => {
       expect(
         Array.from(container.querySelectorAll("[data-column] > *")),
       ).toEqual(modules);
-      expect(
-        screen.getAllByRole("heading", { level: 3 })[0],
-      ).toHaveTextContent(other?.leader?.name ?? "");
+      expect(screen.getAllByRole("heading", { level: 3 })[0]).toHaveTextContent(
+        other?.leader?.name ?? "",
+      );
     });
   });
 });

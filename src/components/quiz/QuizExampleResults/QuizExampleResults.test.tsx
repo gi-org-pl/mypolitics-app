@@ -2,10 +2,7 @@ import { act, fireEvent, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import {
-  AMBIENT_PACE_CLASS_NAME,
-  FILL_CLASS_NAME,
-} from "@/constants/motion";
+import { AMBIENT_PACE_CLASS_NAME, FILL_CLASS_NAME } from "@/constants/motion";
 import { getQuizExamples } from "@/utils/quiz-example/getQuizExamples";
 import { identityResultQuiz } from "@/utils/result-modules/identityQuizResult.fixtures";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
@@ -89,16 +86,23 @@ describe("<QuizExampleResults />", () => {
     it("moves the bars of the poster from the values of the example shown to those of the next one", () => {
       renderSection();
 
-      const fills = getFills();
-      const widths = fills.map(({ style }) => style.width);
+      const widths = new Map(
+        getFills().map((fill) => [fill, fill.style.width]),
+      );
 
       act(() => vi.advanceTimersByTime(EXAMPLE_ADVANCE_MS));
 
-      const next = getFills();
+      // A fill that stays on the same side of its axis is the same element,
+      // now at the new value, so its width moves there.
+      const kept = getFills().filter((fill) => widths.has(fill));
 
-      expect(next[0]).toBe(fills[0]);
-      expect(next[0]).toHaveClass(...FILL_CLASS_NAME.split(" "));
-      expect(next.map(({ style }) => style.width)).not.toEqual(widths);
+      expect(kept.length).toBeGreaterThan(0);
+      expect(kept.some((fill) => fill.style.width !== widths.get(fill))).toBe(
+        true,
+      );
+      for (const fill of kept) {
+        expect(fill).toHaveClass(...FILL_CLASS_NAME.split(" "));
+      }
     });
 
     it("moves them at the slow pace of a change that is watched", () => {
