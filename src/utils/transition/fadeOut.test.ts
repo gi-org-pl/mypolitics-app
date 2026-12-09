@@ -27,7 +27,7 @@ describe("fadeOut()", () => {
 
       expect(element.animate).toHaveBeenCalledWith(
         [{ opacity: 1 }, { opacity: 0 }],
-        { duration: 150, easing: "ease-in-out", fill: "forwards" },
+        { duration: 150, easing: "ease-in", fill: "forwards" },
       );
     });
   });

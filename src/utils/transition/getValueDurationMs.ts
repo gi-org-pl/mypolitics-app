@@ -3,7 +3,8 @@ import {
   VALUE_DURATION_PROPERTY,
 } from "@/constants/motion";
 
-const DURATION_PATTERN = /^(\d+(?:\.\d+)?)(ms|s)$/;
+// A time as a browser or a minifier may write it: 800ms, 0.8s or .8s.
+const DURATION_PATTERN = /^(\d*\.?\d+)(ms|s)$/;
 
 // How long a part takes to move to a new value, for code that moves it by
 // itself: the pace of the place the part is in (`VALUE_DURATION_PROPERTY`),
