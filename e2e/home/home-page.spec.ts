@@ -92,7 +92,7 @@ const WALL_SHOWN_COUNT = {
   phone: { partners: 6, media: 9 },
   laptop: { partners: 6, media: 18 },
 };
-const WALL_ALL_COUNT = { partners: 9, media: 24 };
+const WALL_ALL_COUNT = { partners: 11, media: 22 };
 const CONTACT_QUESTION = "Masz pytanie albo pomysł na współpracę?";
 const CONTACT_LINK = "Napisz do nas (otwiera się w nowej karcie)";
 const CONTACT_ADDRESS = "https://gi.org.pl/#kontakt";

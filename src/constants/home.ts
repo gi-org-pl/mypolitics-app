@@ -11,7 +11,9 @@ import lata90Background from "@/assets/images/home/quiz-card-lata-90.webp";
 import myPoliticsBackground from "@/assets/images/home/quiz-card-mypolitics.webp";
 import orientacjaBackground from "@/assets/images/home/quiz-card-orientacja-seksualna.webp";
 import muzykaBackground from "@/assets/images/home/quiz-card-preferencje-muzyczne.webp";
+import adPersonamLogo from "@/assets/images/partners/ad-personam.svg?no-inline";
 import androidLogo from "@/assets/images/partners/android-com-pl.svg?no-inline";
+import antywebLogo from "@/assets/images/partners/antyweb.svg?no-inline";
 import cyberDefenceLogo from "@/assets/images/partners/cyberdefence24.svg?no-inline";
 import demagogLogo from "@/assets/images/partners/demagog.svg?no-inline";
 import doRzeczyLogo from "@/assets/images/partners/do-rzeczy.png?no-inline";
@@ -22,17 +24,26 @@ import namZalezyLogo from "@/assets/images/partners/nam-zalezy.svg?no-inline";
 import nowyLadLogo from "@/assets/images/partners/nowy-lad.svg?no-inline";
 import obserwatorLogo from "@/assets/images/partners/obserwator-gospodarczy.png?no-inline";
 import onetLogo from "@/assets/images/partners/onet.svg?no-inline";
+import orbLogo from "@/assets/images/partners/orb.png?no-inline";
 import otwartaKonserwaLogo from "@/assets/images/partners/otwarta-konserwa.png?no-inline";
+import ourFutureFoundationLogo from "@/assets/images/partners/our-future-foundation.svg?no-inline";
+import politologiaLogo from "@/assets/images/partners/politologia-org.png?no-inline";
 import politykaLogo from "@/assets/images/partners/polityka.png?no-inline";
 import politykaInsightLogo from "@/assets/images/partners/polityka-insight.svg?no-inline";
 import polskieRadioLogo from "@/assets/images/partners/polskie-radio.svg?no-inline";
 import pravdaLogo from "@/assets/images/partners/pravda.png?no-inline";
+import przekanalLogo from "@/assets/images/partners/przekanal.png?no-inline";
+import radioWarszawaLogo from "@/assets/images/partners/radio-warszawa.svg?no-inline";
+import radioWnetLogo from "@/assets/images/partners/radio-wnet.png?no-inline";
 import szopDemaskujeLogo from "@/assets/images/partners/szop-demaskuje.png?no-inline";
 import tvRepublikaLogo from "@/assets/images/partners/tv-republika.svg?no-inline";
 import tysolLogo from "@/assets/images/partners/tysol.png?no-inline";
+import uwagaNaukowyBelkotLogo from "@/assets/images/partners/uwaga-naukowy-belkot.png?no-inline";
+import wojnaIdeiLogo from "@/assets/images/partners/wojna-idei.svg?no-inline";
 import wpWiadomosciLogo from "@/assets/images/partners/wp-wiadomosci.svg?no-inline";
 import wprostLogo from "@/assets/images/partners/wprost.svg?no-inline";
 import youngThinkLogo from "@/assets/images/partners/young-think.png?no-inline";
+import zgrzytLogo from "@/assets/images/partners/zgrzyt.png?no-inline";
 import type { PartnerSection } from "@/components/home/PartnersList/PartnersList.types";
 import type {
   HomeFirstQuestionData,
@@ -43,16 +54,18 @@ import type {
 // The content of the home page is static until the API that serves it exists.
 
 // The wall of partners and media of the home page (the owner's split of
-// 2026-12-06): those who worked with us, then those who wrote or spoke about
-// us. The first six partners show, the other three open with "Pokaż
-// wszystkie"; of the media eighteen show from the tablet up and nine on a
-// phone. Names of organisations and media are proper names: they are not
-// translated. A link leads to the publication or the joint work where one is
-// known. The logos are separate files (`?no-inline`), loaded with the wall
-// instead of inside the script; their sources are listed in
-// `src/assets/images/partners/README.md`. An organisation without an
-// official logo file good enough for the wall has no `logoUrl`: its tile
-// shows the name.
+// 2026-12-06, with Ad Personam and Our Future Foundation among the partners
+// since 2026-12-09): those who worked with us, then those who wrote or spoke
+// about us. The two partners stand among the first ones, where the legacy
+// wall had them. The first six partners show, the other five open with the
+// wall's show-all button; of the media eighteen show from the tablet up and
+// nine on a phone. Names of organisations and media are proper names: they
+// are not translated. A link leads to the publication or the joint work where
+// one is known. The logos are separate files (`?no-inline`), loaded with the
+// wall instead of inside the script; their sources are listed in
+// `src/assets/images/partners/README.md`. An organisation without an official
+// logo file good enough for the wall has no `logoUrl`: its tile shows the
+// name.
 export const HOME_PARTNER_SECTIONS: PartnerSection[] = [
   {
     title: msg`Współpracowaliśmy z`,
@@ -64,9 +77,19 @@ export const HOME_PARTNER_SECTIONS: PartnerSection[] = [
         www: "https://demagog.org.pl/analizy_i_raporty/kliknij-zanim-zaglosujesz-kampania-wybory-bez-oszustw-i-quiz-mypolitics/",
       },
       {
+        title: "Ad Personam",
+        logoUrl: adPersonamLogo,
+        www: "https://ad.personam.pl/",
+      },
+      {
         title: "Polityka Insight",
         logoUrl: politykaInsightLogo,
         www: "https://www.politykainsight.pl/nowa",
+      },
+      {
+        title: "Our Future Foundation",
+        logoUrl: ourFutureFoundationLogo,
+        www: "https://off.org.pl/",
       },
       { title: "IBRiS", logoUrl: ibrisLogo, www: "https://ibris.pl/" },
       {
@@ -81,6 +104,7 @@ export const HOME_PARTNER_SECTIONS: PartnerSection[] = [
       },
       {
         title: "politologia.org",
+        logoUrl: politologiaLogo,
         www: "https://www.politologia.org/2025/05/29/quiz-polityczny-mypolitics-fenomen-kampanii-prezydenckiej-2025",
       },
       { title: "Młode Kresy", logoUrl: mlodeKresyLogo, isSquare: true },
@@ -129,17 +153,19 @@ export const HOME_PARTNER_SECTIONS: PartnerSection[] = [
       },
       {
         title: "Antyweb",
+        logoUrl: antywebLogo,
         www: "https://antyweb.pl/latarnik-wyborczy-2025-juz-dostepny",
       },
       {
-        title: "Ad Personam",
-        www: "https://ad.personam.pl/",
-      },
-      {
         title: "Radio Wnet",
+        logoUrl: radioWnetLogo,
         www: "https://wnet.fm/2025/05/09/quiz-prezydencki2025-czym-jest/",
       },
-      { title: "Radio Warszawa" },
+      {
+        title: "Radio Warszawa",
+        logoUrl: radioWarszawaLogo,
+        isSquare: true,
+      },
       {
         title: "CyberDefence24",
         logoUrl: cyberDefenceLogo,
@@ -161,21 +187,20 @@ export const HOME_PARTNER_SECTIONS: PartnerSection[] = [
         www: "https://obserwatorgospodarczy.pl/2025/05/31/przyjecie-euro-przez-polske-mlodzi-sa-stanowczo-na-nie/",
       },
       {
-        title: "Our Future Foundation",
-        www: "https://off.org.pl/",
-      },
-      {
         title: "Nam Zależy",
         logoUrl: namZalezyLogo,
         www: "https://namzalezy.pl/",
       },
       {
         title: "Wojna Idei",
+        logoUrl: wojnaIdeiLogo,
         www: "https://www.wojnaidei.pl/",
       },
       {
         title: "Zgrzyt",
+        logoUrl: zgrzytLogo,
         www: "https://youtu.be/qfGTeHu4uss",
+        isSquare: true,
       },
       {
         title: "Szop Demaskuje",
@@ -185,15 +210,20 @@ export const HOME_PARTNER_SECTIONS: PartnerSection[] = [
       },
       {
         title: "Uwaga! Naukowy Bełkot",
+        logoUrl: uwagaNaukowyBelkotLogo,
         www: "https://www.youtube.com/@naukowy.belkot/videos",
       },
       {
         title: "ORB",
+        logoUrl: orbLogo,
         www: "https://www.youtube.com/@ORB_NEWS",
+        isSquare: true,
       },
       {
         title: "Przekanał",
+        logoUrl: przekanalLogo,
         www: "https://www.youtube.com/@przekanal",
+        isSquare: true,
       },
       {
         title: "Otwarta Konserwa",
@@ -221,6 +251,7 @@ export const HOME_PRESS: readonly HomePressEntry[] = [
   },
   {
     outlet: "politologia.org",
+    logoUrl: politologiaLogo,
     headline:
       "Quiz polityczny myPolitics – fenomen kampanii prezydenckiej 2025",
     date: "2025-05-29",
@@ -247,6 +278,7 @@ export const HOME_PRESS: readonly HomePressEntry[] = [
   },
   {
     outlet: "Zgrzyt",
+    logoUrl: zgrzytLogo,
     headline: "WIELKI TEST POGLĄDÓW POLITYCZNYCH (WYBORY PREZYDENCKIE 2025)",
     date: "2025-05-15",
     url: "https://youtu.be/qfGTeHu4uss",
@@ -283,6 +315,7 @@ export const HOME_PRESS: readonly HomePressEntry[] = [
   },
   {
     outlet: "Radio Wnet",
+    logoUrl: radioWnetLogo,
     headline: "Quiz #Prezydencki2025. Czym jest?",
     date: "2025-05-09",
     url: "https://wnet.fm/2025/05/09/quiz-prezydencki2025-czym-jest/",
@@ -319,6 +352,7 @@ export const HOME_PRESS: readonly HomePressEntry[] = [
   },
   {
     outlet: "Antyweb",
+    logoUrl: antywebLogo,
     headline: "Nie wiesz, na kogo głosować? Ta strona ci pomoże",
     date: "2025-04-24",
     url: "https://antyweb.pl/latarnik-wyborczy-2025-juz-dostepny",
