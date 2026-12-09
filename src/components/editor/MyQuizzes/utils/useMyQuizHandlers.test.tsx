@@ -312,6 +312,7 @@ describe("useMyQuizHandlers()", () => {
           useMyQuizHandlers({
             quizzes,
             copyToDevice: vi.fn(),
+            startNewVersion: vi.fn(),
             operations,
             onStale: vi.fn(),
           }),
