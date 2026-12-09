@@ -1,4 +1,5 @@
 import { fireEvent, screen } from "@testing-library/react";
+import { createRef } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { TURN_CLASS_NAME } from "@/constants/motion";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
@@ -170,6 +171,23 @@ describe("<ArchetypeFoot />", () => {
       ) as HTMLElement;
 
       expect(chevron).toHaveClass("rotate-180", ...TURN_CLASS_NAME.split(" "));
+    });
+  });
+
+  describe("given a ref", () => {
+    it("hands it the row of controls, so the card can keep it in view", () => {
+      const ref = createRef<HTMLDivElement>();
+
+      renderWithI18n(
+        <ArchetypeFoot
+          ref={ref}
+          openView="summary"
+          content={CONTENT}
+          onToggle={vi.fn()}
+        />,
+      );
+
+      expect(ref.current).toBe(screen.getByTestId("archetype-foot"));
     });
   });
 });

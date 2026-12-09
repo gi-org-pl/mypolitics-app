@@ -178,12 +178,14 @@ describe("<HomeHero />", () => {
     });
   });
 
-  describe("while the pointer is on the hero", () => {
+  describe("while a mouse points at the hero", () => {
     it("keeps its identities in place", () => {
       const { container } = renderHero();
       showHero();
 
-      fireEvent.pointerEnter(container.querySelector("section") as Element);
+      fireEvent.pointerEnter(container.querySelector("section") as Element, {
+        pointerType: "mouse",
+      });
       act(() => vi.advanceTimersByTime(10_000));
 
       expect(getTrack()).not.toHaveClass(SHIFTED);

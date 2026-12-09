@@ -4,8 +4,10 @@ import { useId } from "react";
 import { QuizBackground } from "@/components/quiz/QuizBackground/QuizBackground";
 import { QuizOrientationRow } from "@/components/shared/QuizOrientationRow/QuizOrientationRow";
 import { PATHS } from "@/constants/paths";
+import { START_BUTTON_GROUP_CLASS_NAME } from "@/constants/start-button";
 import { useOrientationRowMotion } from "@/utils/orientation-row/useOrientationRowMotion";
 import { useOrientationShift } from "@/utils/orientation-row/useOrientationShift";
+import { useQuizTransitionStyle } from "@/utils/page-transition/useQuizTransitionStyle";
 import { useQuizBackgroundBase } from "@/utils/quiz-background/useQuizBackgroundBase";
 import { useQuizCatalogueFacts } from "@/utils/quiz-catalogue/useQuizCatalogueFacts";
 import { CARD_FOCUS_CLASS_NAME } from "../QuizCard.constants";
@@ -18,7 +20,8 @@ import type { QuizCardTileProps } from "./QuizCardTile.types";
 // generated picture, its title the one link to the quiz's page, the name or the logo with the
 // play mark, the facts pinned to the bottom of the text, and the row of
 // orientations peeking from the bottom edge. It fills its grid cell, so the
-// tiles of a row are as tall as the tallest.
+// tiles of a row are as tall as the tallest. On the way to the quiz's landing
+// page the whole tile - it is all picture - grows into the band of that page.
 export const QuizCardTile = ({ quiz, headingLevel }: QuizCardTileProps) => {
   const { i18n } = useLingui();
   const factsId = useId();
@@ -28,11 +31,13 @@ export const QuizCardTile = ({ quiz, headingLevel }: QuizCardTileProps) => {
     quiz.orientations.length,
   );
   const shift = useOrientationShift(motion.step);
+  const transitionStyle = useQuizTransitionStyle(quiz.slug, "card");
 
   return (
     <div
       ref={motion.ref}
-      className={`group relative isolate flex size-full flex-col overflow-hidden rounded-3xl bg-mp-dark-teal text-white transition-shadow duration-200 hover:shadow-[0_12px_24px_-8px_rgb(0_30_36/0.5)] ${CARD_FOCUS_CLASS_NAME}`}
+      className={`group ${START_BUTTON_GROUP_CLASS_NAME} relative isolate flex size-full flex-col overflow-hidden rounded-3xl bg-mp-dark-teal text-white transition-shadow duration-200 hover:shadow-[0_12px_24px_-8px_rgb(0_30_36/0.5)] ${CARD_FOCUS_CLASS_NAME}`}
+      style={transitionStyle}
       {...motion.handlers}
     >
       <QuizBackground slug={quiz.slug} colors={quiz.colors} mode="dark" />

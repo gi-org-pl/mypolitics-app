@@ -1,9 +1,12 @@
 import { fireEvent, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { getProjectId } from "@/utils/survey/getProjectId";
 import { getHandedOverAnswerKey } from "@/utils/survey/hand-over/getHandedOverAnswerKey";
+import { renderInRoutes } from "@/utils/vitest/renderInRoutes";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
+import { stubReducedMotion } from "@/utils/vitest/stubReducedMotion";
+import { stubViewTransitions } from "@/utils/vitest/stubViewTransitions";
 
 import { HomeFirstQuestionResult } from "./HomeFirstQuestionResult";
 
@@ -88,6 +91,40 @@ describe("<HomeFirstQuestionResult />", () => {
       fireEvent.click(getNext());
 
       expect(sessionStorage.length).toBe(0);
+    });
+  });
+
+  describe("when the quiz goes on", () => {
+    let restore = () => undefined as void;
+
+    afterEach(() => {
+      restore();
+      vi.unstubAllGlobals();
+    });
+
+    it.each([
+      [false, 1],
+      [true, 0],
+    ])("with reduced motion %s, follows it with %i view transitions", async (isReduced, count) => {
+      stubReducedMotion(isReduced);
+      const transitions = stubViewTransitions();
+
+      restore = transitions.restore;
+      renderInRoutes(
+        <HomeFirstQuestionResult
+          slug="mypolitics"
+          answerId="answer"
+          questionsLeft={101}
+          map={<div />}
+        />,
+        ["/surveys/:quizSlug"],
+      );
+      fireEvent.click(getNext());
+
+      expect(
+        await screen.findByText("Arrived at /surveys/mypolitics"),
+      ).toBeInTheDocument();
+      expect(transitions.start).toHaveBeenCalledTimes(count);
     });
   });
 });

@@ -59,3 +59,151 @@ body {
 html {
   scrollbar-gutter: stable;
 }
+
+/* How one view gives way to the next on the path of a taker (home and the
+   list of quizzes, the landing page of a quiz, its questionnaire, its
+   result): the browser's View Transitions, asked for by the links of that
+   path (`useIsPageTransitionAllowed`). The old view is a picture that leaves
+   in less time than the new one takes to come, as the rest of the app's
+   motion does: the custom properties below are the tokens of
+   src/constants/motion.ts (MOTION_DURATION_MS, MOTION_EXIT_DURATION_MS,
+   MOTION_EASING), and a unit test holds them equal. The root
+   element says how the view came (`usePageTransitionMark`, the
+   data-page-transition attribute): forward, the content comes from the
+   side the taker is heading to; back, from the other one; a result reached
+   from its questionnaire rises into place, a little slower, so it reads as
+   the end of the quiz. The pseudo-elements of a transition have no
+   utilities, so they are styled here. */
+:root {
+  --page-transition-duration: 300ms;
+  --page-transition-exit-duration: 150ms;
+  --page-transition-easing: ease-in-out;
+  --page-transition-shift: 2rem;
+}
+
+:root[data-page-transition="back"] {
+  --page-transition-shift: -2rem;
+}
+
+@keyframes page-transition-leave {
+  to {
+    opacity: 0;
+    translate: calc(var(--page-transition-shift) * -0.5) 0;
+  }
+}
+
+@keyframes page-transition-enter {
+  from {
+    opacity: 0;
+    translate: var(--page-transition-shift) 0;
+  }
+}
+
+@keyframes page-transition-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-transition-reveal {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+    scale: 0.97;
+  }
+}
+
+::view-transition-old(root) {
+  animation: page-transition-leave var(--page-transition-exit-duration)
+    var(--page-transition-easing) both;
+}
+
+::view-transition-new(root) {
+  animation: page-transition-enter var(--page-transition-duration)
+    var(--page-transition-easing) both;
+}
+
+:root[data-page-transition="reveal"]::view-transition-old(root) {
+  animation-name: page-transition-fade-out;
+}
+
+:root[data-page-transition="reveal"]::view-transition-new(root) {
+  animation: page-transition-reveal 450ms var(--page-transition-easing) 50ms
+    both;
+}
+
+/* The header stays where it is: the new one is there from the start. When
+   the old view was scrolled past it, it is simply at the top of the new one. */
+::view-transition-group(site-header),
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+/* The picture of a quiz grows from its card into the band of its landing
+   page, or shrinks back: the two pictures fill the moving frame and cover it,
+   so a square card and a wide band meet without stretching. The picture of
+   the bigger view - the band on the way in, the card on the way back - comes
+   over the other while the frame is close to its own size, in the first half
+   of the way in and the second half of the way back, so neither is ever seen
+   blown up. A band that leaves for a page without it (the questionnaire), or
+   comes with no card to grow from, moves with the rest of the view. */
+@keyframes page-transition-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+::view-transition-group(*.quiz-hero) {
+  animation-duration: var(--page-transition-duration);
+  animation-timing-function: var(--page-transition-easing);
+  overflow: clip;
+}
+
+::view-transition-old(*.quiz-hero),
+::view-transition-new(*.quiz-hero) {
+  block-size: 100%;
+  object-fit: cover;
+}
+
+::view-transition-old(*.quiz-hero) {
+  animation: none;
+}
+
+::view-transition-new(*.quiz-hero) {
+  animation: page-transition-fade-in calc(var(--page-transition-duration) / 2)
+    var(--page-transition-easing) both;
+}
+
+:root[data-page-transition="back"]::view-transition-new(*.quiz-hero) {
+  animation-delay: calc(var(--page-transition-duration) / 2);
+}
+
+::view-transition-old(*.quiz-hero):only-child {
+  animation: page-transition-leave var(--page-transition-exit-duration)
+    var(--page-transition-easing) both;
+}
+
+::view-transition-new(*.quiz-hero):only-child {
+  animation: page-transition-enter var(--page-transition-duration)
+    var(--page-transition-easing) both;
+}
+
+/* Reduced or stopped motion: the views are swapped at once - also when the
+   browser's back or forward replays a transition. */
+:root[data-page-transition="off"]::view-transition-group(*),
+:root[data-page-transition="off"]::view-transition-old(*),
+:root[data-page-transition="off"]::view-transition-new(*) {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

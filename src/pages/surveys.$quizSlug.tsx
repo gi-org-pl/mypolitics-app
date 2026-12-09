@@ -14,6 +14,7 @@ import { useTrackEvent } from "@/utils/analytics/useTrackEvent";
 import { decodeComparisonLink } from "@/utils/comparison/link/decodeComparisonLink";
 import { toJoinedLink } from "@/utils/comparison/link/toJoinedLink";
 import { getSurveyPageMeta } from "@/utils/document/getSurveyPageMeta";
+import { useIsPageTransitionAllowed } from "@/utils/page-transition/useIsPageTransitionAllowed";
 import { getProjectId } from "@/utils/survey/getProjectId";
 import { isQuizMigrated } from "@/utils/survey/isQuizMigrated";
 import { useSurvey } from "@/utils/survey/useSurvey";
@@ -28,9 +29,10 @@ export const meta = ({ params, matches }: MetaArgs) =>
 // session. A slug the app does not know, a quiz the API does not have and a
 // quiz that is not migrated all end on the not-found page of the site. A
 // taker whose result is calculated is taken to the address of that result,
-// inside the app. The page reads two parameters. `?debug` turns on the debug
-// mode (`useDebugMode`): the quiz then has its debug panel after the
-// questionnaire, or beside the column on a wide screen. A comparison link
+// inside the app, revealed with a view transition. The page reads two
+// parameters. `?debug` turns on the debug mode (`useDebugMode`): the quiz
+// then has its debug panel after the questionnaire, or beside the column on a
+// wide screen. A comparison link
 // (`decodeComparisonLink`) is a comparison the taker joins: they are then
 // taken to their result compared with the people of that link. That address
 // is built from the result identifiers and the names alone, each one
@@ -49,6 +51,7 @@ export default function SurveyPage() {
   const joinedPeople = decodeComparisonLink(searchParams);
   const { load, retry } = useSurvey(getProjectId(quizSlug));
   const track = useTrackEvent();
+  const isTransitionAllowed = useIsPageTransitionAllowed();
 
   if (
     load.status === SurveyLoadStatus.NotFound ||
@@ -69,6 +72,7 @@ export default function SurveyPage() {
               resultId,
               joinedPeople && toJoinedLink(resultId, joinedPeople),
             ),
+            { viewTransition: isTransitionAllowed },
           );
         }}
       />
