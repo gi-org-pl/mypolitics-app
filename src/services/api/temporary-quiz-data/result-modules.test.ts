@@ -603,7 +603,8 @@ describe("the lists of the mocked quizzes", () => {
       "wyborczy-2023",
       [
         ["header", undefined, undefined, undefined],
-        ["horizontal_bar", "end", "Komitety wyborcze", 6],
+        ["horizontal_bar", "start", "Komitety wyborcze", 6],
+        ["horizontal_bar", "end", "Kategorie", undefined],
         ["double_axis", "start", undefined, undefined],
         ["nolan_chart", "start", undefined, undefined],
         ["horizontal_bar", "end", "Ideologie", 7],

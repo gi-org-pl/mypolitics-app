@@ -13,7 +13,52 @@ export const TEMPORARY_QUIZ_DESCRIPTIONS: Record<
   QuizBundleDescriptions
 > = {
   // #780
-  "wyborczy-2023": {},
+  "wyborczy-2023": {
+    orientations: {
+      PARTY: {
+        Konfederacja:
+          "Komitet Konfederacja Wolność i Niepodległość, z którego list startowali politycy Nowej Nadziei, Ruchu Narodowego i Konfederacji Korony Polskiej. Łączy wolnorynkowe postulaty gospodarcze z konserwatyzmem społecznym i akcentem na suwerenność państwa.",
+        "Prawo i Sprawiedliwość":
+          "Komitet partii Prawo i Sprawiedliwość, kierowanej przez Jarosława Kaczyńskiego, która rządziła w latach 2015-2023. Program łączy konserwatyzm społeczny z rozbudowanymi świadczeniami socjalnymi.",
+        "Trzecia Droga":
+          "Koalicja Polski 2050 Szymona Hołowni i Polskiego Stronnictwa Ludowego, którą tworzyły dwa ugrupowania o profilu centrowym. Zapowiadała politykę poza podziałem na dwa duże obozy.",
+        Lewica:
+          "Komitet ugrupowań lewicowych, przede wszystkim Nowej Lewicy i partii Razem. Program kładzie nacisk na usługi publiczne, prawa pracownicze i świeckość państwa.",
+        "Koalicja Obywatelska":
+          "Komitet kierowany przez Platformę Obywatelską Donalda Tuska, z Nowoczesną, Inicjatywą Polską i Zielonymi. Ugrupowanie o orientacji centrowej, liberalnej i proeuropejskiej.",
+        "Bezpartyjni Samorządowcy":
+          "Ruch samorządowców i lokalnych działaczy, który wyrósł z Dolnego Śląska. W wyborach do Sejmu w 2023 roku wystartował z własnymi listami, odwołując się do doświadczenia samorządowego.",
+      },
+      IDEOLOGY: {
+        Liberalizm:
+          "Nurt, który stawia w centrum wolność jednostki: swobody obywatelskie, gospodarkę rynkową i państwo prawa ograniczające władzę. W sprawach światopoglądowych zostawia wybór obywatelom.",
+        Libertarianizm:
+          "Pogląd, że państwo powinno być jak najmniejsze: chronić życie, wolność i własność, a poza tym nie wtrącać się ani w gospodarkę, ani w prywatne wybory obywateli.",
+        "Konserwatyzmy liberalizm":
+          "Połączenie wolnorynkowej gospodarki z przywiązaniem do tradycji, rodziny i religii. Państwo ma być oszczędne i nie przeszkadzać w przedsiębiorczości, ale stać na straży wspólnych wartości.",
+        Konserwatyzm:
+          "Nurt, który ceni ciągłość: tradycję, rodzinę, religię i sprawdzone instytucje. Zmiany społeczne przyjmuje ostrożnie i stopniowo, a państwo widzi jako strażnika wspólnoty.",
+        Nacjonalizm:
+          "Pogląd, że naród i jego interes są najważniejszym punktem odniesienia w polityce. Akcentuje suwerenność państwa, tożsamość narodową i sceptycyzm wobec przekazywania władzy instytucjom międzynarodowym.",
+        Socjalliberalizm:
+          "Nurt łączący wolności obywatelskie i gospodarkę rynkową z aktywną rolą państwa w wyrównywaniu szans: publiczną edukacją, ochroną zdrowia i wsparciem dla słabszych.",
+        Socjaldemokracja:
+          "Nurt, który chce łączyć gospodarkę rynkową z rozbudowanym państwem opiekuńczym: progresywnymi podatkami, silnymi usługami publicznymi, prawami pracowniczymi i ograniczaniem nierówności.",
+        "Gospodarcza lewica":
+          "Poglądy gospodarcze, według których państwo powinno aktywnie zmniejszać nierówności: wyższe podatki dla najlepiej zarabiających, rozbudowane świadczenia, usługi publiczne i ochrona pracowników.",
+        "Gospodarcza prawica":
+          "Poglądy gospodarcze, według których dobrobyt najlepiej tworzy wolny rynek: niskie podatki, mniej regulacji i przepisów, prywatna przedsiębiorczość i ograniczona rola państwa w gospodarce.",
+        "Obyczajowa lewica":
+          "Poglądy światopoglądowe otwarte na zmiany: rozdział państwa od Kościoła, szerokie prawa mniejszości i swoboda decyzji w sprawach osobistych, takich jak związki czy aborcja.",
+        "Obyczajowa prawica":
+          "Poglądy światopoglądowe przywiązane do tradycji: wartości chrześcijańskie, rodzina w tradycyjnym kształcie, ochrona życia od poczęcia i ostrożność wobec zmian obyczajowych.",
+        Lewica:
+          "Ogólna orientacja, która w gospodarce stawia na równość i aktywne państwo, a w sprawach światopoglądowych na postęp i prawa mniejszości. Łączy obie osie wyniku w jedną.",
+        Prawica:
+          "Ogólna orientacja, która w gospodarce stawia na wolny rynek i niskie podatki, a w sprawach światopoglądowych na tradycję i wspólnotę narodową. Łączy obie osie wyniku w jedną.",
+      },
+    },
+  },
   // #781
   "warszawski-radar-wyborczy": {},
   // #782

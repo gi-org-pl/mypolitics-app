@@ -206,14 +206,16 @@ export const QUIZ_CATALOGUE_DATA: Record<string, QuizCatalogueData> = {
     minutes: 16,
     publishedAt: "2023-09-11T21:40:17.010Z",
     colors: [
-      "#9C27B0",
-      "#673AB7",
-      "#3F51B5",
-      "#2196F3",
-      "#607D8B",
-      "#4CAF50",
-      "#F44336",
-      "#03A9F4",
+      "#B29C4C",
+      "#8D6D48",
+      "#4C93B2",
+      "#48648D",
+      "#4E488D",
+      "#B24C77",
+      "#B24C4C",
+      "#4C75B2",
+      "#4CB2A0",
+      "#854CB2",
       "#0E223D",
       "#012B7F",
       "#45596B",
@@ -225,65 +227,65 @@ export const QUIZ_CATALOGUE_DATA: Record<string, QuizCatalogueData> = {
     orientations: [
       {
         name: "Liberalizm",
-        color: "#9c27b0",
+        color: "#B29C4C",
       },
       {
         name: "Libertarianizm",
-        color: "#673ab7",
+        color: "#8D6D48",
       },
       {
         name: "Konserwatyzmy liberalizm",
-        color: "#3f51b5",
+        color: "#4C93B2",
       },
       {
         name: "Konserwatyzm",
-        color: "#2196f3",
+        color: "#48648D",
       },
       {
         name: "Nacjonalizm",
-        color: "#607d8b",
+        color: "#4E488D",
       },
       {
         name: "Socjalliberalizm",
-        color: "#4caf50",
+        color: "#B24C77",
       },
       {
         name: "Socjaldemokracja",
-        color: "#f44336",
+        color: "#B24C4C",
       },
       {
         name: "Gospodarcza prawica",
-        color: "#9c27b0",
+        color: "#4C75B2",
         imageUrl:
           "https://fra1.digitaloceanspaces.com/orlow/frontend/public/icons/1696352330407-right-3.jpg",
       },
       {
         name: "Obyczajowa prawica",
-        color: "#9c27b0",
+        color: "#4CB2A0",
         imageUrl:
           "https://fra1.digitaloceanspaces.com/orlow/frontend/public/icons/1696352229033-2486.png",
       },
       {
         name: "Prawica",
-        color: "#03a9f4",
+        color: "#4C75B2",
         imageUrl:
           "https://fra1.digitaloceanspaces.com/orlow/frontend/public/icons/1696352265804-right-3.jpg",
       },
       {
         name: "Gospodarcza lewica",
-        color: "#9c27b0",
+        color: "#B24C4C",
         imageUrl:
           "https://fra1.digitaloceanspaces.com/orlow/frontend/public/icons/1696352300656-sf_c3.jpg",
       },
       {
         name: "Obyczajowa lewica",
-        color: "#9c27b0",
+        color: "#854CB2",
         imageUrl:
           "https://fra1.digitaloceanspaces.com/orlow/frontend/public/icons/1696352309638-pobrane.png",
       },
       {
         name: "Lewica",
-        color: "#03a9f4",
+        color: "#B24C4C",
         imageUrl:
           "https://fra1.digitaloceanspaces.com/orlow/frontend/public/icons/1696352337411-sf_c3.jpg",
       },
