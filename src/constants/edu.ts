@@ -226,3 +226,59 @@ export const EDU_GUIDE_OUTCOMES: EduCardItem[] = [
     text: msg`Uzasadnia swoje stanowisko i słucha argumentów osób o innym zdaniu.`,
   },
 ];
+
+// What the survey studies, from its outline.
+export const EDU_SURVEY_AREAS: EduCardItem[] = [
+  {
+    id: "elections",
+    icon: "rights",
+    heading: msg`Udział w wyborach`,
+    text: msg`Czy i dlaczego młodzi głosują, a co ich od tego odciąga.`,
+  },
+  {
+    id: "local",
+    icon: "purpose",
+    heading: msg`Zaangażowanie lokalne`,
+    text: msg`Samorząd, rady młodzieżowe, sprawy najbliższej okolicy.`,
+  },
+  {
+    id: "rights",
+    icon: "rules",
+    heading: msg`Prawa obywatelskie`,
+    text: msg`Co młodzi wiedzą o swoich prawach i jak z nich korzystają.`,
+  },
+  {
+    id: "trust",
+    icon: "protection",
+    heading: msg`Zaufanie do instytucji`,
+    text: msg`Komu ufają, a komu nie - od szkoły po państwo.`,
+  },
+  {
+    id: "attitudes",
+    icon: "changes",
+    heading: msg`Postawy zaangażowane i bierne`,
+    text: msg`Co sprawia, że ktoś działa, a ktoś zostaje z boku.`,
+  },
+];
+
+// When the survey's work happens.
+export const EDU_SURVEY_TIMELINE: EduCardItem[] = [
+  {
+    id: "questionnaire",
+    icon: "rules",
+    heading: msg`Grudzień 2026`,
+    text: msg`Metodologia i kwestionariusz, start zbierania odpowiedzi.`,
+  },
+  {
+    id: "collection",
+    icon: "recipients",
+    heading: msg`Do 2027`,
+    text: msg`Zbieramy odpowiedzi - celem jest 20 000+ osób w wieku 15-29 lat.`,
+  },
+  {
+    id: "report",
+    icon: "data",
+    heading: msg`2027`,
+    text: msg`Raport i otwarte dane na data.mypolitics.pl - do samodzielnej analizy.`,
+  },
+];

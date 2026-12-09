@@ -1,0 +1,44 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Jak wziąć udział"
+msgstr "How to take part"
+
+msgid "Robocze pytanie z projektu badania"
+msgstr "A working question from the study's draft"
+
+msgid "Gdy Twoja gmina planuje zmianę rozkładu autobusów, jak prawdopodobne jest, że mieszkańcy mogą zgłosić swoje uwagi?"
+msgstr "When your municipality plans to change the bus timetable, how likely is it that residents can submit their comments?"
+
+msgid "Bardzo mało prawdopodobne"
+msgstr "Very unlikely"
+
+msgid "Ok. 30 pytań i wynik, który pokazuje Twoje postawy obywatelskie."
+msgstr "About 30 questions and a result that shows your civic attitudes."
+
+msgid "Bardzo prawdopodobne"
+msgstr "Very likely"
+
+msgid "Pełny quiz o demokracji"
+msgstr "The full quiz about democracy"
+
+msgid "Krótki dodatek po innym quizie"
+msgstr "A short add-on after another quiz"
+
+msgid "Odpowiedzi są anonimowe. Do raportu liczą się tylko kompletne kwestionariusze."
+msgstr "The answers are anonymous. Only complete questionnaires count towards the report."
+
+msgid "Raczej prawdopodobne"
+msgstr "Fairly likely"
+
+msgid "Raczej mało prawdopodobne"
+msgstr "Fairly unlikely"
+
+msgid "Ok. 10 pytań na końcu dowolnego quizu myPolitics - kilka minut więcej."
+msgstr "About 10 questions at the end of any myPolitics quiz - a few minutes more."
