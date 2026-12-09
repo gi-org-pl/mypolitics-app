@@ -8,6 +8,7 @@ import {
   HEADER_PILL_IDLE_CLASS_NAME,
 } from "@/constants/header";
 import { PATHS } from "@/constants/paths";
+import { canModerate } from "@/utils/admin/access/canModerate";
 import { useSignOutAction } from "@/utils/auth/useSignOutAction";
 import { isEditorEnabled } from "@/utils/editor/isEditorEnabled";
 import { MENU_ITEM_CLASS_NAME } from "./HeaderAccountMenu.constants";
@@ -91,7 +92,7 @@ export const HeaderAccountMenu = ({ account }: HeaderAccountMenuProps) => {
           <Link to={PATHS.account} className={MENU_ITEM_CLASS_NAME}>
             {t`Konto`}
           </Link>
-          {account.roles.includes("ADMIN") && (
+          {canModerate(account.roles) && (
             <Link to={PATHS.admin} className={MENU_ITEM_CLASS_NAME}>
               {t`Moderacja`}
             </Link>

@@ -6,8 +6,9 @@ import { NOTICE_CARD_CLASS_NAME } from "@/constants/notice";
 
 import type { AdminGoogleRequiredProps } from "./AdminGoogleRequired.types";
 
-// An admin signed in with a password: the API counts the admin role only in
-// a session that started with Google, so the panel asks for that first.
+// A moderator signed in with a password: the API counts the admin and the
+// reviewer role only in a session that started with Google, so the panel
+// asks for that first.
 export const AdminGoogleRequired = ({
   isWaiting = false,
   onContinue,
@@ -21,8 +22,8 @@ export const AdminGoogleRequired = ({
       </h1>
       <p>
         <Trans>
-          Uprawnienia administratora działają po zalogowaniu kontem Google
-          fundacji.
+          Uprawnienia administratora i recenzenta działają po zalogowaniu kontem
+          Google fundacji.
         </Trans>
       </p>
       <div className="w-full max-w-90">

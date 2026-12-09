@@ -17,6 +17,7 @@ import { AdminQuizReviewHeader } from "./AdminQuizReviewHeader/AdminQuizReviewHe
 export const AdminQuizReview = ({
   state,
   notice,
+  canAssignOwner,
   onRetry,
   onOpen,
 }: AdminQuizReviewProps) => {
@@ -57,6 +58,7 @@ export const AdminQuizReview = ({
         title={state.details.survey.name}
         status={state.status}
         isPublic={state.details.isPublic}
+        canAssignOwner={canAssignOwner}
         onOpen={onOpen}
       />
       {notice && <AdminQuizNotice notice={notice} />}

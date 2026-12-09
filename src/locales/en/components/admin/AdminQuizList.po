@@ -19,6 +19,9 @@ msgstr "Nothing is waiting for review"
 msgid "Wczytujemy quizy"
 msgstr "Loading quizzes"
 
+msgid "Strony listy quizów"
+msgstr "Pages of the quiz list"
+
 msgid "Brak quizów"
 msgstr "No quizzes"
 

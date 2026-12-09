@@ -6,15 +6,15 @@ import { TALL_BUTTON_CLASS_NAME } from "@/constants/button";
 import { NOTICE_CARD_CLASS_NAME } from "@/constants/notice";
 import { PATHS } from "@/constants/paths";
 
-// A signed-in person without the admin role: the panel is not theirs, and
-// the way home.
+// A signed-in person who is neither an admin nor a reviewer: the panel is
+// not theirs, and the way home.
 export const AdminAccessDenied = () => (
   <div className={NOTICE_CARD_CLASS_NAME}>
     <h1 className="text-lg leading-[21px] font-bold">
       <Trans>Brak dostępu</Trans>
     </h1>
     <p>
-      <Trans>Ta część jest dla administratorów myPolitics.</Trans>
+      <Trans>Ta część jest dla administratorów i recenzentów myPolitics.</Trans>
     </p>
     <Button
       asChild

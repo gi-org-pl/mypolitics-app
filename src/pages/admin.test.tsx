@@ -9,6 +9,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { ACCOUNT } from "@/services/auth/utils/account/readAccount.fixtures";
 import type { AdminAccess, AdminOutletContext } from "@/types/admin";
+import type { Account } from "@/types/auth";
 import { useAdminAccess } from "@/utils/admin/access/useAdminAccess";
 import { peekSignInReturn } from "@/utils/auth/signInReturn";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
@@ -16,6 +17,14 @@ import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 import AdminLayout, { meta } from "./admin";
 
 vi.mock("@/utils/admin/access/useAdminAccess");
+
+// Fictional moderators signed in with Google.
+const ADMIN: Account = {
+  ...ACCOUNT,
+  signedInWith: "google",
+  roles: ["CREATOR", "ADMIN"],
+};
+const REVIEWER: Account = { ...ADMIN, roles: ["CREATOR", "REVIEWER"] };
 
 const answer = (access: AdminAccess, refuse = vi.fn()) =>
   vi.mocked(useAdminAccess).mockReturnValue({
@@ -65,7 +74,7 @@ const renderAt = (address: string) => {
 describe("the /admin layout", () => {
   describe("given an admin signed in with Google", () => {
     beforeEach(() => {
-      answer({ status: "granted", account: ACCOUNT });
+      answer({ status: "granted", account: ADMIN });
     });
 
     it("shows the panel with the tab of the address", () => {
@@ -88,10 +97,56 @@ describe("the /admin layout", () => {
       expect(router.state.location.pathname).toBe("/admin/accounts");
     });
 
+    it("opens the quizzes from their tab", async () => {
+      const router = renderAt("/admin/accounts");
+
+      fireEvent.mouseDown(screen.getByRole("tab", { name: "Quizy" }));
+      fireEvent.click(screen.getByRole("tab", { name: "Quizy" }));
+
+      expect(await screen.findByText("Lista quizów")).toBeInTheDocument();
+      expect(router.state.location.pathname).toBe("/admin/quizzes");
+    });
+
     it("tells the part who the admin is", () => {
       renderAt("/admin/own");
 
-      expect(screen.getByText(`Konto ${ACCOUNT.email}`)).toBeInTheDocument();
+      expect(screen.getByText(`Konto ${ADMIN.email}`)).toBeInTheDocument();
+    });
+
+    it("opens the accounts at their address", () => {
+      renderAt("/admin/accounts");
+
+      expect(screen.getByText("Lista kont")).toBeInTheDocument();
+    });
+  });
+
+  describe("given a reviewer who is not an admin, signed in with Google", () => {
+    beforeEach(() => {
+      answer({ status: "granted", account: REVIEWER });
+    });
+
+    it("shows the quizzes without the tabs of the parts", () => {
+      renderAt("/admin/quizzes");
+
+      expect(
+        screen.getByRole("heading", { level: 1, name: "Moderacja" }),
+      ).toBeInTheDocument();
+      expect(screen.getByText("Lista quizów")).toBeInTheDocument();
+      expect(screen.queryByRole("tab")).not.toBeInTheDocument();
+    });
+
+    it("leads an address of the accounts to the quizzes", async () => {
+      const router = renderAt("/admin/accounts");
+
+      expect(await screen.findByText("Lista quizów")).toBeInTheDocument();
+      expect(screen.queryByText("Lista kont")).not.toBeInTheDocument();
+      expect(router.state.location.pathname).toBe("/admin/quizzes");
+    });
+
+    it("tells the part who the reviewer is", () => {
+      renderAt("/admin/own");
+
+      expect(screen.getByText(`Konto ${REVIEWER.email}`)).toBeInTheDocument();
     });
   });
 
@@ -99,7 +154,7 @@ describe("the /admin layout", () => {
     it("hands the refusal to the guard", () => {
       const refuse = vi.fn();
 
-      answer({ status: "granted", account: ACCOUNT }, refuse);
+      answer({ status: "granted", account: ADMIN }, refuse);
       renderAt("/admin/refused");
 
       expect(refuse).toHaveBeenCalledWith("forbidden");

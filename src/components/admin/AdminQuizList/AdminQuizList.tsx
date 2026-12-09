@@ -12,18 +12,20 @@ import { AdminQuizListBody } from "./AdminQuizListBody/AdminQuizListBody";
 import { toQuizFilterTabs } from "./utils/toQuizFilterTabs";
 
 // The quizzes of the panel: the filters by status as pills - what waits for
-// a review first, with its count - a search by title, and the quizzes of the
-// filter.
+// a review first, with its count - a search by title within the page, and
+// the page of the review queue the filter asks for.
 export const AdminQuizList = ({
   outcome,
+  isUpdating = false,
   filter,
   search,
+  waitingCount,
   onFilterChange,
   onSearchChange,
+  onPageChange,
   onRetry,
 }: AdminQuizListProps) => {
   const { t, i18n } = useLingui();
-  const surveys = outcome?.kind === "listed" ? outcome.surveys : undefined;
   const panel = getTabPanelIdentity(filter);
 
   return (
@@ -32,7 +34,7 @@ export const AdminQuizList = ({
         <div className="min-w-0 flex-1">
           <PillTabs
             label={t`Status quizów`}
-            tabs={toQuizFilterTabs(surveys, (label) => i18n._(label))}
+            tabs={toQuizFilterTabs(waitingCount, (label) => i18n._(label))}
             value={filter}
             onChange={onFilterChange}
           />
@@ -57,8 +59,10 @@ export const AdminQuizList = ({
       <div role="tabpanel" id={panel.id} aria-labelledby={panel.labelledBy}>
         <AdminQuizListBody
           outcome={outcome}
+          isUpdating={isUpdating}
           filter={filter}
           search={search}
+          onPageChange={onPageChange}
           onRetry={onRetry}
         />
       </div>

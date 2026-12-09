@@ -37,8 +37,23 @@ export const ADMIN_ACCOUNT = {
   roles: ["CREATOR", "REVIEWER", "ADMIN"],
 };
 
-// Fictional quizzes in every status.
-export const ADMIN_SURVEYS = [
+// A fictional reviewer who is not an admin, signed in with Google.
+export const REVIEWER_ACCOUNT = {
+  ...ADMIN_ACCOUNT,
+  id: "5a0c2d1e-7b3f-4e6a-9c1d-2f4b6a8c0e13",
+  email: "recenzent@example.com",
+  name: "Ola",
+  roles: ["CREATOR", "REVIEWER"],
+};
+
+interface MockSurvey {
+  id: string;
+  title: string;
+  status: string;
+}
+
+// Fictional quizzes in every status, oldest first.
+export const ADMIN_SURVEYS: MockSurvey[] = [
   {
     id: "1d4c6b8a-0001-4e2f-9a3b-5c7d9e1f2a3b",
     title: "Jak oszczędzać wodę w mieście?",
@@ -66,15 +81,51 @@ export const ADMIN_SURVEYS = [
   },
 ];
 
-// The session of the API (GET /v1/account/me) and the list of every quiz
-// (GET /v1/survey/all).
+// A page of the review queue (GET /v1/survey/review-queue) as the API
+// answers it: the quizzes in the statuses asked for - without them, those
+// that wait for a review - in their order, a page at a time.
+const answerReviewQueue = (route: Route, surveys: MockSurvey[]) => {
+  const query = new URL(route.request().url()).searchParams;
+  const statuses = (query.get("status") ?? "READY_FOR_REVIEW").split(",");
+  const page = Number(query.get("page") ?? 1);
+  const pageSize = Number(query.get("pageSize") ?? 100);
+  const matching = surveys.filter(({ status }) => statuses.includes(status));
+
+  return answer(route, 200, {
+    data: matching
+      .slice((page - 1) * pageSize, page * pageSize)
+      .map((survey, index) => ({
+        ...survey,
+        type: "COMMUNITY",
+        isPublic: true,
+        tags: [],
+        ownerAccountId: null,
+        previousVersionId: null,
+        reviewNote: null,
+        createdAt: `2026-12-0${(index % 9) + 1}T10:00:00.000Z`,
+      })),
+    meta: {
+      page,
+      pageSize,
+      totalCount: matching.length,
+      totalPages: Math.ceil(matching.length / pageSize),
+    },
+  });
+};
+
+// The session of the API (GET /v1/account/me), the review queue
+// (GET /v1/survey/review-queue) and the list of every quiz the history of an
+// account reads titles from (GET /v1/survey/all).
 export const mockAdminApi = async (
   page: Page,
   account: unknown = ADMIN_ACCOUNT,
-  surveys: unknown = ADMIN_SURVEYS,
+  surveys: MockSurvey[] = ADMIN_SURVEYS,
 ) => {
   await page.route("**/v1/account/me", (route) =>
     account ? answer(route, 200, account) : answer(route, 401),
+  );
+  await page.route("**/v1/survey/review-queue**", (route) =>
+    answerReviewQueue(route, surveys),
   );
   await page.route("**/v1/survey/all**", (route) =>
     answer(route, 200, surveys),

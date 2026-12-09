@@ -24,7 +24,7 @@ const setup = (props: Partial<AdminQuizReviewProps> = {}) => {
 
   renderWithI18n(
     <MemoryRouter>
-      <AdminQuizReview state={READY} {...handlers} {...props} />
+      <AdminQuizReview state={READY} canAssignOwner {...handlers} {...props} />
     </MemoryRouter>,
   );
 
@@ -82,6 +82,19 @@ describe("<AdminQuizReview />", () => {
       );
 
       expect(onOpen).toHaveBeenCalledWith("send-back");
+    });
+  });
+
+  describe("given an admin and a reviewer who is not one", () => {
+    it.each([
+      [true, 1],
+      [false, 0],
+    ])("passes on whether the author may be assigned (%s)", (canAssignOwner, count) => {
+      setup({ canAssignOwner });
+
+      expect(
+        screen.queryAllByRole("button", { name: "Przypisz autora" }),
+      ).toHaveLength(count);
     });
   });
 

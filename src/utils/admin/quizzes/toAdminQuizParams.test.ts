@@ -4,12 +4,22 @@ import { toAdminQuizParams } from "./toAdminQuizParams";
 
 describe("toAdminQuizParams()", () => {
   it("is empty for the defaults", () => {
-    expect(toAdminQuizParams("in-review", "").toString()).toBe("");
+    expect(
+      toAdminQuizParams({
+        filter: "in-review",
+        search: "",
+        page: 1,
+      }).toString(),
+    ).toBe("");
   });
 
-  it("names another filter and a search", () => {
-    expect(toAdminQuizParams("approved", "klimat").toString()).toBe(
-      "status=approved&q=klimat",
-    );
+  it("names another filter, a search and a later page", () => {
+    expect(
+      toAdminQuizParams({
+        filter: "approved",
+        search: "klimat",
+        page: 2,
+      }).toString(),
+    ).toBe("status=approved&q=klimat&page=2");
   });
 });

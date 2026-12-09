@@ -18,31 +18,54 @@ const setup = (address: string) => {
   };
   const hook = renderHook(() => useAdminQuizQuery(), { wrapper });
 
-  return { ...hook, location: () => router?.state.location };
+  return {
+    ...hook,
+    location: () => router?.state.location,
+    historyAction: () => router?.state.historyAction,
+  };
 };
 
 describe("useAdminQuizQuery()", () => {
-  describe("given a filter and a search in the address", () => {
-    it("reads both", () => {
-      const { result } = setup("/admin/quizzes?status=draft&q=gmina");
+  describe("given a filter, a search and a page in the address", () => {
+    it("reads them", () => {
+      const { result } = setup("/admin/quizzes?status=draft&q=gmina&page=2");
 
-      expect(result.current.filter).toBe("draft");
-      expect(result.current.search).toBe("gmina");
+      expect(result.current.filters).toEqual({
+        filter: "draft",
+        search: "gmina",
+        page: 2,
+      });
     });
   });
 
   describe("when a filter is chosen", () => {
-    it("keeps the search and adds a step to the history", async () => {
-      const { result, location } = setup("/admin/quizzes?q=gmina");
+    it("keeps the search, goes to the first page and adds a step to the history", async () => {
+      const { result, location, historyAction } = setup(
+        "/admin/quizzes?q=gmina&page=3",
+      );
 
       await act(async () => result.current.setFilter("approved"));
 
       expect(location()?.search).toBe("?status=approved&q=gmina");
+      expect(historyAction()).toBe("PUSH");
+    });
+  });
+
+  describe("when a search is typed", () => {
+    it("keeps the page and replaces the address", async () => {
+      const { result, location, historyAction } = setup(
+        "/admin/quizzes?page=2",
+      );
+
+      await act(async () => result.current.setSearch("kompas"));
+
+      expect(location()?.search).toBe("?q=kompas&page=2");
+      expect(historyAction()).toBe("REPLACE");
     });
   });
 
   describe("when a search is typed right after a filter, before a render", () => {
-    it("keeps the filter and replaces the address", async () => {
+    it("keeps the filter", async () => {
       const { result, location } = setup("/admin/quizzes");
 
       await act(async () => {
@@ -51,7 +74,33 @@ describe("useAdminQuizQuery()", () => {
       });
 
       expect(location()?.search).toBe("?status=approved&q=kompas");
-      expect(result.current.filter).toBe("approved");
+      expect(result.current.filters.filter).toBe("approved");
+    });
+  });
+
+  describe("when a page is chosen", () => {
+    it("keeps the filter and adds a step to the history", async () => {
+      const { result, location, historyAction } = setup(
+        "/admin/quizzes?status=all",
+      );
+
+      await act(async () => result.current.setPage(2));
+
+      expect(location()?.search).toBe("?status=all&page=2");
+      expect(historyAction()).toBe("PUSH");
+    });
+  });
+
+  describe("when the page is corrected", () => {
+    it("replaces the address", async () => {
+      const { result, location, historyAction } = setup(
+        "/admin/quizzes?page=9",
+      );
+
+      await act(async () => result.current.replacePage(3));
+
+      expect(location()?.search).toBe("?page=3");
+      expect(historyAction()).toBe("REPLACE");
     });
   });
 });

@@ -2,13 +2,12 @@ import type { MessageDescriptor } from "@lingui/core";
 
 import type { PillTab } from "@/components/shared/PillTabs/PillTabs.types";
 import { ADMIN_QUIZ_FILTERS } from "@/constants/admin";
-import type { AdminQuizFilter, AdminSurvey } from "@/types/admin";
-import { filterAdminSurveys } from "@/utils/admin/quizzes/filterAdminSurveys";
+import type { AdminQuizFilter } from "@/types/admin";
 
 // The filters as tabs, in their order. The tab of what waits for a review
-// carries how many quizzes wait, once the list is known.
+// carries how many quizzes wait, once that is known.
 export const toQuizFilterTabs = (
-  surveys: AdminSurvey[] | undefined,
+  waitingCount: number | undefined,
   translate: (label: MessageDescriptor) => string,
 ): PillTab<AdminQuizFilter>[] =>
   ADMIN_QUIZ_FILTERS.map((filter) => {
@@ -17,8 +16,8 @@ export const toQuizFilterTabs = (
     return {
       value: filter.id,
       label:
-        filter.id === "in-review" && surveys
-          ? `${label} (${filterAdminSurveys(surveys, filter.id, "").length})`
+        filter.id === "in-review" && waitingCount !== undefined
+          ? `${label} (${waitingCount})`
           : label,
     };
   });

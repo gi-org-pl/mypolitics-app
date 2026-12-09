@@ -6,9 +6,10 @@ import type { AdminAccessGateProps } from "./AdminAccessGate.types";
 import { AdminGoogleRequired } from "./AdminGoogleRequired/AdminGoogleRequired";
 
 // What stands in front of the panel: nothing while the session is read, the
-// sign-in page without one, a refusal without the admin role, a Google
-// sign-in for an admin signed in with a password, a retry when the session
-// cannot be read - and the panel itself only for an admin with Google.
+// sign-in page without one, a refusal without the admin or the reviewer
+// role, a Google sign-in for a moderator signed in with a password, a retry
+// when the session cannot be read - and the panel itself only for an admin
+// or a reviewer with Google.
 export const AdminAccessGate = ({
   access,
   signInPath,
