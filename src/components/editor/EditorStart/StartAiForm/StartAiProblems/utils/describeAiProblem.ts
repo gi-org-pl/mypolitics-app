@@ -17,10 +17,12 @@ export const describeAiProblem = (
   problem: AiReplyProblem,
   i18n: I18n,
 ): string => {
-  const { code, place, field, value } = problem;
+  const { code, place, field = "", value = "" } = problem;
   const sentence = REPLY_PROBLEM_MESSAGES[code];
 
-  if (sentence && !place && !field) return i18n._(sentence({ value }));
+  if (sentence && !place && !field) {
+    return i18n._(sentence({ field, value }));
+  }
 
   const what = field
     ? i18n._(PART_PROBLEM_MESSAGES[code]({ field, value }))

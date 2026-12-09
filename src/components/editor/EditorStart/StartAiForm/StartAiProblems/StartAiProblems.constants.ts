@@ -9,7 +9,7 @@ import type { DraftList } from "@/types/quiz-draft";
 // The request for the assistant carries all of them.
 export const VISIBLE_PROBLEMS = 6;
 
-type Detail = { field?: string; value?: string };
+type Detail = { field: string; value: string };
 
 // Problems of the reply as a whole: a sentence each, with no place.
 export const REPLY_PROBLEM_MESSAGES: Partial<
@@ -49,7 +49,7 @@ export const PART_PROBLEM_MESSAGES: Record<
 };
 
 // A part written wrong as a whole: not an object, so no field is named.
-export const WHOLE_PART_MESSAGE = (value?: string) => msg`zły zapis: ${value}`;
+export const WHOLE_PART_MESSAGE = (value: string) => msg`zły zapis: ${value}`;
 
 // The place of a problem: the part, by its number from 1.
 export const PLACE_MESSAGES: Record<
