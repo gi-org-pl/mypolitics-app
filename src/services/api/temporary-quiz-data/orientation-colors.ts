@@ -82,7 +82,23 @@ export const TEMPORARY_ORIENTATION_COLORS: Record<string, QuizBundleColors> = {
   // #782
   "eurowyborczy-2024": {},
   // #783
-  "polityka-usa": {},
+  "polityka-usa": {
+    IDEOLOGY: {
+      Leseferyzm: 19,
+      Interwencjonizm: 14,
+      Progresywizm: 24,
+      Tradycjonalizm: 20,
+      Ekologia: 18,
+      Industrializm: 42,
+      DSA: 27,
+      "Libertarian Party": 17,
+      "Green New Deal": 32,
+    },
+    PARTY: {
+      "Partia Demokratyczna": 22,
+      "Partia Republikańska": 14,
+    },
+  },
   // #784
   "2137values": {},
   // #786

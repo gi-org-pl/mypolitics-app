@@ -497,81 +497,82 @@ export const QUIZ_CATALOGUE_DATA: Record<string, QuizCatalogueData> = {
     minutes: 13,
     publishedAt: "2021-03-14T00:44:34.233Z",
     colors: [
-      "#009688",
-      "#F44336",
-      "#03A9F4",
-      "#E91E63",
-      "#4CAF50",
-      "#FF9800",
-      "#FF1D10",
-      "#FFEB3B",
-      "#757575",
+      "#4CB25C",
+      "#B24C4C",
+      "#854CB2",
+      "#4CB2A0",
+      "#7FB24C",
+      "#6D6875",
+      "#8D4848",
+      "#B29C4C",
+      "#488D53",
+      "#4C75B2",
     ],
     resultKinds: ["ideology", "party"],
     orientations: [
       {
         name: "Leseferyzm",
-        color: "#009688",
+        color: "#4CB25C",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1615683215525-leseferyzm.png",
       },
       {
         name: "Interwencjonizm",
-        color: "#f44336",
+        color: "#B24C4C",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1615683236442-bank.png",
       },
       {
         name: "Progresywizm",
-        color: "#03a9f4",
+        color: "#854CB2",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1615683344692-progress.png",
       },
       {
         name: "Tradycjonalizm",
-        color: "#e91e63",
+        color: "#4CB2A0",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1615683365227-balance.png",
       },
       {
         name: "Ekologia",
-        color: "#4caf50",
+        color: "#7FB24C",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1615683500103-ecologism.png",
       },
       {
         name: "Industrializm",
-        color: "#ff9800",
+        color: "#6D6875",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1615683509013-industrialism.png",
       },
       {
         name: "DSA",
-        color: "#ff1d10",
+        color: "#8D4848",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1615684805107-desoc.png",
       },
       {
         name: "Libertarian Party",
-        color: "#ffeb3b",
+        color: "#B29C4C",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1615684860811-libertarian.png",
       },
       {
         name: "Green New Deal",
-        color: "#009688",
+        color: "#488D53",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1615684946854-gnde.png",
       },
       {
         name: "Partia Demokratyczna",
-        color: "#757575",
+        color: "#4C75B2",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1615683027714-democrat.png",
       },
       {
         name: "Partia Republikańska",
-        color: "#757575",
+        color: "#B24C4C",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1615683416151-republican.png",
       },
