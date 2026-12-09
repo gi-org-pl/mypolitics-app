@@ -138,7 +138,13 @@ test.describe("Feature: The quizzes of the moderation panel", () => {
     });
 
     await test.step("Then they get its moves, without assigning an author", async () => {
-      await expect(page.getByText("Czeka na sprawdzenie")).toBeVisible();
+      await expect(page).toHaveURL(new RegExp(`/admin/quizzes/${waiting.id}$`));
+      await expect(
+        page.getByRole("heading", { level: 2, name: waiting.title }),
+      ).toBeVisible();
+      await expect(
+        page.getByText("Czeka na sprawdzenie", { exact: true }),
+      ).toBeVisible();
       await expect(
         page.getByRole("button", { name: "Opublikuj" }),
       ).toBeVisible();
