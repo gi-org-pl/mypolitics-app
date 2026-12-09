@@ -37,7 +37,7 @@ describe("useSymbolPickerView()", () => {
       });
 
       act(() => result.current.setCategory("nature"));
-      expect(result.current.shown).toHaveLength(18);
+      expect(result.current.shown).toHaveLength(19);
 
       act(() => result.current.setSearch("rower"));
       expect(result.current.shown).toEqual(["bicycle"]);
