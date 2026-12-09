@@ -9,4 +9,5 @@ export interface AxisRowProps {
   marker?: number | false;
   showLabels?: boolean;
   comparison?: AxisEntry;
+  group?: AxisEntry[]; // every other of a group, drawn as markers only
 }

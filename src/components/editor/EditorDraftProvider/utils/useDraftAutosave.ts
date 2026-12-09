@@ -142,7 +142,14 @@ export const useDraftAutosave = (
     [changeStatus, store],
   );
 
-  useEffect(() => () => clearTimeout(timerRef.current), []);
+  // Leaving the editor - a link to another page or another draft - saves an
+  // edit still waiting for its delay at once, so it is never lost.
+  useEffect(
+    () => () => {
+      if (statusRef.current === "unsaved") void saveNowRef.current();
+    },
+    [],
+  );
 
   const reload = useCallback(async () => {
     const result = await store.load(draftRef.current.id);
@@ -177,10 +184,18 @@ export const useDraftAutosave = (
       ownRevisionRef.current = undefined;
 
       if (!result.ok) {
-        changeStatus(
-          result.error === "conflict" ? "conflict" : "failed",
-          result.error,
-        );
+        // The API did not take the change: the draft is saved and stays as
+        // it was, only the reason is kept for the status line.
+        if (
+          result.error === "remote" ||
+          result.error === "unsupported-language"
+        )
+          changeStatus(statusRef.current, result.error);
+        else
+          changeStatus(
+            result.error === "conflict" ? "conflict" : "failed",
+            result.error,
+          );
 
         return false;
       }

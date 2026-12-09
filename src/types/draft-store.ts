@@ -8,6 +8,8 @@ export interface DraftSummary {
   updatedAt: string; // ISO 8601
   questionCount: number;
   orientationCount: number;
+  reviewNote?: string; // a reviewer's note, until the next send
+  publication?: { surveyId: string; isPublic: boolean }; // the copy on the API
 }
 
 export type DraftStoreError =
@@ -15,7 +17,9 @@ export type DraftStoreError =
   | "conflict" // another tab or device saved first: reload, or export this version
   | "in-review" // a draft waiting for review takes no edits, only `withdraw`
   | "not-in-review"
-  | "storage"; // the browser refused the write (quota, private mode)
+  | "storage" // the browser refused the write (quota, private mode)
+  | "remote" // the API did not take the change: the draft stays as it was
+  | "unsupported-language"; // a language the API does not have yet
 
 export type DraftStoreResult =
   | { ok: true; revision: number }

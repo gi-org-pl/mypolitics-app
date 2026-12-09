@@ -1,7 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import personAvatar from "@/assets/icons/person-avatar.svg";
+import { AVATAR_DEFAULT_SYMBOL } from "@/constants/avatar/avatarSymbols";
+import { ORIENTATION_PALETTE } from "@/constants/color";
 import { GLYPHS } from "@/constants/image.fixtures";
+import { AVATAR_IDENTITIES } from "@/utils/avatar/config/avatarIdentities.fixtures";
+import { readAvatarString } from "@/utils/avatar/string/readAvatarString";
 import { OrientationAvatar } from "./OrientationAvatar";
 
 const glyphUrl = `data:image/svg+xml,${encodeURIComponent(
@@ -31,6 +35,14 @@ export const Regular: Story = {
   args: { size: "regular" },
 };
 
+export const Card: Story = {
+  args: { size: "card" },
+};
+
+export const Thumbnail: Story = {
+  args: { size: "thumbnail" },
+};
+
 export const NoImage: Story = {
   args: { imageUrl: undefined },
 };
@@ -57,4 +69,80 @@ export const GlyphOfAQuizRegular: Story = {
 
 export const Large: Story = {
   args: { size: "large" },
+};
+
+// Avatar keys of a quiz made in the editor: the avatar is drawn, the image
+// is not.
+export const AvatarKeys: Story = {
+  args: {
+    avatar: { kind: "drawing" as const, config: AVATAR_IDENTITIES[0].config },
+    color: AVATAR_IDENTITIES[0].disc,
+    size: "large",
+  },
+};
+
+// An emoji avatar (from the API's avatar string or the editor): the emoji
+// on the orientation colour, in place of the image.
+export const AvatarEmoji: Story = {
+  args: {
+    avatar: { kind: "emoji", emoji: "\u{1f6b2}" },
+    color: AVATAR_IDENTITIES[2].disc,
+    size: "large",
+  },
+};
+
+export const AvatarKeysEmblem: Story = {
+  args: {
+    avatar: {
+      kind: "drawing",
+      config: { ...AVATAR_IDENTITIES[2].config, style: "05" },
+    },
+    color: AVATAR_IDENTITIES[2].disc,
+    size: "regular",
+  },
+};
+
+// No avatar keys, a linked image (an imported official quiz).
+export const LinkedImage: Story = {
+  args: { imageUrl: personAvatar, size: "large" },
+};
+
+// No avatar keys and a value that is no image: the disc alone.
+export const Fallback: Story = {
+  args: { imageUrl: "not-an-image", size: "large" },
+};
+
+// An orientation of a quiz from the API with an avatar string, drawn from
+// it over the image: here strings the old quizzes have in place of their
+// icons (#542), on the colours they got (#550).
+const fromAvatarString = (text: string) =>
+  readAvatarString(text, AVATAR_DEFAULT_SYMBOL);
+
+// A symbol: the ideology of freedom of 2137values, on its colour from the
+// old site.
+export const AvatarStringSymbol: Story = {
+  args: {
+    avatar: fromAvatarString("1;3;1:20"),
+    color: "#ffdf00",
+    size: "large",
+  },
+};
+
+// A symbol in place of an ideology flag: the bow tie of the Korwin ideology
+// of 600-pytan, on palette colour 35.
+export const AvatarStringFlag: Story = {
+  args: {
+    avatar: fromAvatarString("1;3;1:11"),
+    color: ORIENTATION_PALETTE[34],
+    size: "large",
+  },
+};
+
+// A person: the first type of man of test-meskosci, on palette colour 13.
+export const AvatarStringPerson: Story = {
+  args: {
+    avatar: fromAvatarString("1;2;3:7;4:3;9:0;10:2;12:6;14:1;15:4;17:10"),
+    color: ORIENTATION_PALETTE[12],
+    size: "large",
+  },
 };

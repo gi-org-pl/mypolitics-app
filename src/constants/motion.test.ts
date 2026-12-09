@@ -1,9 +1,14 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 import {
   FADE_IN_CLASS_NAME,
   FILL_CLASS_NAME,
   FILL_UNCOVER,
+  MOTION_DURATION_MS,
+  MOTION_EASING,
+  MOTION_EXIT_DURATION_MS,
   MOVE_CLASS_NAME,
   POP_IN_CLASS_NAME,
   SLIDE_UP_CLASS_NAME,
@@ -93,6 +98,48 @@ describe("motion", () => {
         from: { start: "inset(0 100% 0 0)", end: "inset(0 0 0 100%)" },
         to: "inset(0)",
       });
+    });
+  });
+
+  describe("given code that animates by itself", () => {
+    it("moves and brings content in over the 300 ms of the class names, eased in and out", () => {
+      expect(MOTION_DURATION_MS).toBe(300);
+      expect(MOTION_EASING).toBe("ease-in-out");
+      expect(FADE_IN_CLASS_NAME).toContain(`duration-${MOTION_DURATION_MS}`);
+    });
+
+    it("takes content away in half that time", () => {
+      expect(MOTION_EXIT_DURATION_MS).toBe(MOTION_DURATION_MS / 2);
+    });
+  });
+});
+
+// The view transitions are styled in the stylesheet, which cannot import the
+// motion tokens; the custom properties it times them with are read here.
+const stylesheet = readFileSync(
+  path.join(process.cwd(), "src/index.css"),
+  "utf8",
+);
+
+const readProperty = (name: string) =>
+  stylesheet.match(new RegExp(`${name}:\s*([^;]+);`))?.[1].trim();
+
+describe("the stylesheet's view transitions", () => {
+  describe("given the motion tokens", () => {
+    it("bring the new view in over MOTION_DURATION_MS", () => {
+      expect(readProperty("--page-transition-duration")).toBe(
+        `${MOTION_DURATION_MS}ms`,
+      );
+    });
+
+    it("take the old view away over MOTION_EXIT_DURATION_MS", () => {
+      expect(readProperty("--page-transition-exit-duration")).toBe(
+        `${MOTION_EXIT_DURATION_MS}ms`,
+      );
+    });
+
+    it("ease both with MOTION_EASING", () => {
+      expect(readProperty("--page-transition-easing")).toBe(MOTION_EASING);
     });
   });
 });

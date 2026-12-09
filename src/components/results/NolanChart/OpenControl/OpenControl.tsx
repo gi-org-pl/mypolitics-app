@@ -1,4 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
+import type { Ref } from "react";
 
 import chevronDownIcon from "@/assets/icons/chevron-down.svg";
 import { TURN_CLASS_NAME } from "@/constants/motion";
@@ -10,17 +11,20 @@ interface OpenControlProps {
   isOpen: boolean;
   controlsId: string;
   onToggle: () => void;
+  ref?: Ref<HTMLButtonElement>;
 }
 
 export const OpenControl = ({
   isOpen,
   controlsId,
   onToggle,
+  ref,
 }: OpenControlProps) => {
   const { t } = useLingui();
 
   return (
     <button
+      ref={ref}
       type="button"
       aria-expanded={isOpen}
       aria-controls={isOpen ? controlsId : undefined}

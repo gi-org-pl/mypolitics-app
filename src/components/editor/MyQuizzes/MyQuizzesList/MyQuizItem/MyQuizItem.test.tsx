@@ -1,0 +1,160 @@
+import { fireEvent, screen, waitFor } from "@testing-library/react";
+import { MemoryRouter } from "react-router";
+import { describe, expect, it, vi } from "vitest";
+
+import type { MyQuiz, MyQuizLayout } from "@/types/my-quizzes";
+import { createMyQuiz } from "@/utils/my-quizzes/myQuizzes.fixtures";
+import { createMyQuizHandlers } from "@/utils/vitest/my-quizzes/createMyQuizHandlers";
+import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
+
+import { MyQuizItem } from "./MyQuizItem";
+import type { MyQuizItemProps } from "./MyQuizItem.types";
+
+const RETURNED = createMyQuiz({
+  id: "a1",
+  source: "account",
+  status: "returned",
+  title: "Miasto",
+  reviewNote: "Pytanie 4 podpowiada odpowiedź.",
+});
+
+const render = (
+  quiz: MyQuiz,
+  layout: MyQuizLayout = "card",
+  extra: Partial<Pick<MyQuizItemProps, "busy" | "failure">> = {},
+) => {
+  const handlers = createMyQuizHandlers();
+  const onDismissFailure = vi.fn();
+  const loadPreview = vi.fn().mockResolvedValue({
+    colors: [],
+    orientations: [],
+    questionCount: 7,
+  });
+
+  renderWithI18n(
+    <MemoryRouter>
+      <MyQuizItem
+        quiz={quiz}
+        layout={layout}
+        loadPreview={loadPreview}
+        handlers={handlers}
+        onDismissFailure={onDismissFailure}
+        {...extra}
+      />
+    </MemoryRouter>,
+  );
+
+  return { handlers, loadPreview, onDismissFailure };
+};
+
+describe("<MyQuizItem />", () => {
+  describe("given a quiz on a computer", () => {
+    it("is its card, with the preview it reads", async () => {
+      const quiz = createMyQuiz({ id: "d1", title: "Szkoła" });
+      const { loadPreview } = render(quiz);
+
+      expect(screen.getByRole("link", { name: "Szkoła" })).toHaveAttribute(
+        "href",
+        "/editor/d1",
+      );
+      expect(loadPreview).toHaveBeenCalledWith(quiz);
+      await waitFor(() =>
+        expect(screen.getByText("7 pytań")).toBeInTheDocument(),
+      );
+    });
+  });
+
+  describe("given a quiz on a phone", () => {
+    it("is its row", () => {
+      render(createMyQuiz({ title: "Szkoła" }), "row");
+
+      expect(
+        screen.getByRole("img", { name: "Na tym urządzeniu" }),
+      ).toBeVisible();
+    });
+  });
+
+  describe.each([
+    "card",
+    "row",
+  ] as const)("given a returned quiz of the account (%s)", (layout) => {
+    it("carries the note, and both the title and 'Popraw' copy it", () => {
+      const { handlers } = render(RETURNED, layout);
+
+      expect(screen.getByText("Pytanie 4 podpowiada odpowiedź.")).toBeVisible();
+      fireEvent.click(screen.getByRole("button", { name: "Popraw: Miasto" }));
+      fireEvent.click(screen.getByRole("button", { name: "Miasto" }));
+
+      expect(handlers.onCopy).toHaveBeenNthCalledWith(1, "a1");
+      expect(handlers.onCopy).toHaveBeenNthCalledWith(2, "a1");
+    });
+  });
+
+  describe("given a quiz without a note", () => {
+    it("has no note", () => {
+      render(createMyQuiz({ source: "account", status: "draft" }));
+
+      expect(screen.queryByText("Uwagi ze sprawdzenia")).toBeNull();
+    });
+  });
+
+  describe.each([
+    "card",
+    "row",
+  ] as const)("given a task on the quiz that did not work (%s)", (layout) => {
+    it("says so, with 'Ponów' and a way to put it away", () => {
+      const retry = vi.fn();
+      const { onDismissFailure } = render(
+        createMyQuiz({ title: "Szkoła" }),
+        layout,
+        { failure: { quizKey: "device-q", kind: "duplicate", retry } },
+      );
+
+      expect(screen.getByRole("alert")).toHaveTextContent(
+        "Nie udało się zduplikować quizu.",
+      );
+      fireEvent.click(screen.getByRole("button", { name: "Ponów" }));
+      fireEvent.click(screen.getByRole("button", { name: "Zamknij" }));
+
+      expect(retry).toHaveBeenCalledTimes(1);
+      expect(onDismissFailure).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  describe.each([
+    "card",
+    "row",
+  ] as const)("given a returned quiz whose copy did not work (%s)", (layout) => {
+    it("keeps the note's panel and adds the failure under the note", () => {
+      render(RETURNED, layout, {
+        failure: { quizKey: "account-a1", kind: "copy", retry: vi.fn() },
+      });
+
+      expect(screen.getByText("Uwagi ze sprawdzenia")).toBeVisible();
+      expect(screen.getByRole("alert")).toHaveTextContent(
+        "Nie udało się skopiować quizu na to urządzenie.",
+      );
+    });
+  });
+
+  describe("while the quiz is copied", () => {
+    it("is busy in its title, 'Popraw' and menu", () => {
+      render(RETURNED, "card", { busy: "copy" });
+
+      expect(screen.getByRole("button", { name: "Miasto" })).toBeDisabled();
+      expect(
+        screen.getByRole("button", { name: "Więcej: Miasto" }),
+      ).toBeDisabled();
+    });
+  });
+
+  describe("given a returned quiz without a title", () => {
+    it("names its 'Popraw' as the list does", () => {
+      render({ ...RETURNED, title: undefined });
+
+      expect(
+        screen.getByRole("button", { name: "Popraw: Bez tytułu" }),
+      ).toBeVisible();
+    });
+  });
+});

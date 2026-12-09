@@ -1,7 +1,7 @@
 import type { StoreApi } from "zustand";
 
 import type { DeclaredGender, QuizOrientation } from "@/types/orientation";
-import type { QuizResult, ResultModule } from "@/types/results";
+import type { QuizResult, ResolvedResult, ResultModule } from "@/types/results";
 
 export type SurveyQuestionAnswerType =
   | "agree-or-disagree"
@@ -45,6 +45,7 @@ export interface SurveyAxis {
 
 export interface Survey {
   id: string; // the identifier the quiz was asked for by
+  projectId?: string; // the project the quiz belongs to: what its address is known by
   name?: string;
   isOfficial: boolean;
   averageFinishTime?: number; // minutes for the whole quiz
@@ -55,6 +56,7 @@ export interface Survey {
   categories: SurveyCategory[]; // in the API's order
   axes: SurveyAxis[]; // in the API's order
   questions: SurveyQuestion[]; // in the API's order, at least one
+  totalSolvedSurveys?: number; // how many times the quiz's project was solved, read with the project; absent when the API does not say
   resultModules: ResultModule[]; // in the order they are drawn; at most one header, and it comes first
 }
 
@@ -129,9 +131,16 @@ export type CreateResultOutcome =
 // `resolveResult` as it is: its scores are empty until it is calculated, and
 // its answers are the ones handed in.
 export interface SurveyResult extends QuizResult {
-  id: string; // the identifier the result was asked for by
+  id: string; // the identifier the result was asked for by; it seeds the region of its compass
   isCalculated: boolean;
   surveyId?: string; // the survey the result was handed in for
+}
+
+// A result calculated in the browser for a run that hands nothing in, with
+// what the result screen draws of it.
+export interface LocalResult {
+  result: SurveyResult;
+  resolved: ResolvedResult;
 }
 
 // How reading a result ended. An enum, like SurveyLoadStatus.

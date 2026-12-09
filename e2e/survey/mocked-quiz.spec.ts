@@ -1,5 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
-
+import { mockAuthApi } from "../account/mockAuthApi";
 import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
 import { openPage } from "../layout/openPage";
 import { ANSWER_COUNTS_ADDRESS, RESULT_LINK_ADDRESS } from "./mockSurveyApi";
@@ -11,7 +11,7 @@ startWithDecidedConsent();
 // answers it in the browser from its upload bundle
 // (`src/services/api/temporary-quiz-data/quiz-bundle-eurowyborczy-2024.json`),
 // and nothing about it may reach the API.
-const QUIZ_PATH = "/quizzes/eurowyborczy-2024";
+const QUIZ_PATH = "/surveys/eurowyborczy-2024";
 const QUIZ_NAME =
   "#EuroWyborczy2024. Test poglądów na wybory europarlamentarne";
 const CATEGORIES = ["Ustrój", "Energetyka", "Klimat", "Migracja", "Obronność"];
@@ -43,6 +43,9 @@ const blockApi = async (page: Page): Promise<string[]> => {
   });
   await page.route(`${ANSWER_COUNTS_ADDRESS}**`, (route) => route.abort());
   await page.route(RESULT_LINK_ADDRESS, (route) => route.abort());
+  // The session is read on every page; the account mock answers it, signed
+  // out, and it is not one of the requests the quiz makes.
+  await mockAuthApi(page);
 
   return requests;
 };
@@ -101,6 +104,13 @@ const expectResult = async (page: Page) => {
       exact: true,
     }),
   ).toBeVisible();
+
+  // The ideologies are drawn from their avatar strings, not shown with the
+  // old site's icons (#542).
+  const ideologies = getModule(page, "Ideologie");
+
+  await expect(ideologies.getByTestId("avatar-renderer").first()).toBeVisible();
+  await expect(ideologies.locator('img[src^="http"]')).toHaveCount(0);
 };
 
 test.describe("Feature: A mocked quiz of the old site", () => {
@@ -146,7 +156,7 @@ test.describe("Feature: A mocked quiz of the old site", () => {
       await getButton(page, "Pomiń").click();
     });
 
-    await test.step(`Then they land on their result, led by "${LEADER_NAME}", with the committees, the ideologies and the axis`, async () => {
+    await test.step(`Then they land on their result, led by "${LEADER_NAME}", with the committees, the ideologies drawn as avatars and the axis`, async () => {
       await expect(page).toHaveURL(RESULT_ADDRESS, {
         timeout: LEAVE_TIMEOUT_MS,
       });

@@ -1,6 +1,5 @@
 import { fireEvent, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { FADE_IN_CLASS_NAME } from "@/constants/motion";
 import { createOrientation } from "@/utils/vitest/createOrientation";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 import type { RankedEntry } from "../../../RankedRow/RankedRow.types";
@@ -291,6 +290,42 @@ describe("<HorizontalBarChartCategoryList />", () => {
       ).toBeInTheDocument();
     });
 
+    it("passes the group of each category to its leader bar", () => {
+      const ania = createOrientation("ania", "Ania", { type: "person" });
+      const bartek = createOrientation("bartek", "Bartek", { type: "person" });
+      const [economy, views] = CATEGORIES;
+
+      renderWithI18n(
+        <HorizontalBarChartCategoryList
+          categories={[
+            {
+              ...economy,
+              comparisons: [
+                { orientation: ania, values: { beta: 40 } },
+                { orientation: bartek, values: { beta: 60 } },
+              ],
+            },
+            {
+              ...views,
+              comparisons: [{ orientation: bartek, values: { delta: 10 } }],
+            },
+          ]}
+          onOpen={vi.fn()}
+        />,
+      );
+
+      const [first, second] = screen.getAllByTestId(
+        "horizontal-bar-chart-category",
+      );
+
+      expect(
+        within(first).getAllByTestId("universal-axis-group-marker"),
+      ).toHaveLength(2);
+      expect(
+        within(second).getAllByTestId("universal-axis-group-marker"),
+      ).toHaveLength(1);
+    });
+
     it("draws a category without one with no overlay", () => {
       renderWithI18n(
         <HorizontalBarChartCategoryList
@@ -306,7 +341,7 @@ describe("<HorizontalBarChartCategoryList />", () => {
   });
 
   describe("when it takes the place of an open category", () => {
-    it("fades in", () => {
+    it("marks the heading of each category, so that it travels to and from the open category", () => {
       renderWithI18n(
         <HorizontalBarChartCategoryList
           categories={CATEGORIES}
@@ -314,9 +349,15 @@ describe("<HorizontalBarChartCategoryList />", () => {
         />,
       );
 
-      expect(screen.getByRole("list")).toHaveClass(
-        ...FADE_IN_CLASS_NAME.split(" "),
-      );
+      expect(
+        screen
+          .getAllByTestId("horizontal-bar-chart-category")
+          .map((item) =>
+            item
+              .querySelector("[data-motion-id]")
+              ?.getAttribute("data-motion-id"),
+          ),
+      ).toEqual(CATEGORIES.map(({ key }) => `category-${key}`));
     });
   });
 });

@@ -5,6 +5,7 @@ import type { SurveyLoadStatus } from "@/types/survey";
 export interface Project {
   id: string; // the identifier the project was asked for by
   latestSurveyId?: string; // absent while the project has no survey to take
+  totalSolvedSurveys?: number; // how many times its quizzes were solved; absent when the API does not say
 }
 
 // Reading a project ends the three ways reading a quiz does, so it is told

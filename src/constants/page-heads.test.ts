@@ -7,14 +7,22 @@ import {
   HOME_HEAD,
   LOGIN_HEAD,
   NOT_FOUND_HEAD,
+  PASSWORD_RESET_HEAD,
   QUIZ_HEADS,
+  QUIZ_LIST_HEAD,
   RESULT_HEAD,
+  SIGN_UP_HEAD,
+  VERIFY_EMAIL_HEAD,
 } from "./page-heads";
 import { QUIZ_PROJECT_IDS } from "./quiz";
 
 const HEADS: [string, PageHead][] = [
   ["home", HOME_HEAD],
+  ["quiz list", QUIZ_LIST_HEAD],
   ["login", LOGIN_HEAD],
+  ["sign-up", SIGN_UP_HEAD],
+  ["password reset", PASSWORD_RESET_HEAD],
+  ["e-mail confirmation", VERIFY_EMAIL_HEAD],
   ["not found", NOT_FOUND_HEAD],
   ["result", RESULT_HEAD],
   ...Object.entries(QUIZ_HEADS).map(([slug, head]): [string, PageHead] => [

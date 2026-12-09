@@ -3,3 +3,36 @@
 export const DRAFT_STORE_DB_NAME = "mypolitics-quiz-drafts";
 export const DRAFT_STORE_DB_VERSION = 1;
 export const DRAFT_STORE_CHANNEL = "mypolitics-quiz-drafts";
+
+// How an image kept in the browser's store is addressed in a draft:
+// `local:` and the id the store gave it.
+export const LOCAL_ASSET_PREFIX = "local:";
+
+// The browser database that keeps, per draft, what the API holds of it (the
+// survey, its ids, what was sent). Its own database, so the drafts' database
+// keeps its version.
+export const PUBLICATION_DB_NAME = "mypolitics-quiz-publications";
+export const PUBLICATION_DB_VERSION = 1;
+
+// The survey endpoints the editor writes a draft's copy with, relative to the
+// API's base address. The status and the account's list are the owner's
+// quizzes' endpoints (`OWNER_QUIZ_ENDPOINTS`).
+export const SURVEY_WRITE_ENDPOINTS = {
+  surveys: "/v1/survey",
+  survey: (surveyId: string) => `/v1/survey/${encodeURIComponent(surveyId)}`,
+  axes: (surveyId: string) => `/v1/survey/${encodeURIComponent(surveyId)}/axis`,
+  axis: (surveyId: string, axisId: string) =>
+    `/v1/survey/${encodeURIComponent(surveyId)}/axis/${encodeURIComponent(axisId)}`,
+  questions: (surveyId: string) =>
+    `/v1/survey/${encodeURIComponent(surveyId)}/questions`,
+  question: (surveyId: string, questionId: string) =>
+    `/v1/survey/${encodeURIComponent(surveyId)}/questions/${encodeURIComponent(questionId)}`,
+  sections: (surveyId: string) =>
+    `/v1/survey/${encodeURIComponent(surveyId)}/result-sections`,
+  section: (surveyId: string, sectionId: string) =>
+    `/v1/survey/${encodeURIComponent(surveyId)}/result-sections/${encodeURIComponent(sectionId)}`,
+} as const;
+
+// How long opening a sent draft waits for its status on the API before it
+// opens with the status it knew: shorter than a write, which may be slow.
+export const PUBLICATION_STATUS_TIMEOUT_MS = 5000;

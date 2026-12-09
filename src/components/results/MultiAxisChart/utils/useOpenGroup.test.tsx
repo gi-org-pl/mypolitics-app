@@ -5,10 +5,16 @@ import {
   renderHook,
   screen,
 } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { createAxisPair } from "@/utils/vitest/createAxisPair";
 import type { AxisGroup } from "../MultiAxisChart.types";
 import { useOpenGroup } from "./useOpenGroup";
+
+const holdScroll = vi.hoisted(() => vi.fn());
+
+vi.mock("@/utils/scroll/useScrollAnchor", () => ({
+  useScrollAnchor: () => holdScroll,
+}));
 
 const worldview: AxisGroup = {
   name: "Światopogląd",
@@ -195,6 +201,99 @@ describe("useOpenGroup()", () => {
       act(() => result.current.closeGroup());
 
       expect(result.current.openGroup).toBeUndefined();
+    });
+  });
+
+  describe("when a group is opened and closed with the views on the page", () => {
+    it("holds the scroll on the heading of the group, then on its control, and moves focus without scrolling", () => {
+      const ScrollHarness = () => {
+        const { openGroup, bodyRef, openGroupById, closeGroup } = useOpenGroup([
+          worldview,
+        ]);
+
+        return (
+          <div ref={bodyRef} tabIndex={-1}>
+            <div data-motion-id="group-worldview">heading</div>
+            {openGroup ? (
+              <button type="button" data-group-close onClick={closeGroup}>
+                close
+              </button>
+            ) : (
+              <button
+                type="button"
+                data-group-id="worldview"
+                onClick={() => openGroupById("worldview")}
+              >
+                open
+              </button>
+            )}
+          </div>
+        );
+      };
+      const focus = vi.spyOn(HTMLElement.prototype, "focus");
+
+      render(<ScrollHarness />);
+      holdScroll.mockClear();
+      // The element is read when it is held: React reuses it for the next view.
+      const heldTexts: (string | null | undefined)[] = [];
+
+      holdScroll.mockImplementation((from?: Element | null) =>
+        heldTexts.push(from?.textContent),
+      );
+
+      fireEvent.click(getControl("open"));
+
+      const [heading, getHeading] = holdScroll.mock.calls[0];
+
+      expect(heading).toHaveTextContent("heading");
+      expect(getHeading()).toHaveTextContent("heading");
+      expect(focus).toHaveBeenLastCalledWith({ preventScroll: true });
+
+      fireEvent.click(getControl("close"));
+
+      const [, getReturn] = holdScroll.mock.calls[1];
+
+      expect(heldTexts[1]).toBe("close");
+      expect(getReturn()).toHaveTextContent("open");
+      focus.mockRestore();
+      holdScroll.mockReset();
+    });
+
+    it("passes over the controls of a view that is leaving when it moves focus back", () => {
+      const LeavingHarness = () => {
+        const { openGroup, bodyRef, openGroupById, closeGroup } = useOpenGroup([
+          worldview,
+        ]);
+
+        return (
+          <div ref={bodyRef} tabIndex={-1}>
+            <div inert>
+              <button type="button" data-group-id="worldview">
+                leaving
+              </button>
+            </div>
+            {openGroup ? (
+              <button type="button" onClick={closeGroup}>
+                close
+              </button>
+            ) : (
+              <button
+                type="button"
+                data-group-id="worldview"
+                onClick={() => openGroupById("worldview")}
+              >
+                open
+              </button>
+            )}
+          </div>
+        );
+      };
+
+      render(<LeavingHarness />);
+      fireEvent.click(getControl("open"));
+      fireEvent.click(getControl("close"));
+
+      expect(getControl("open")).toHaveFocus();
     });
   });
 });

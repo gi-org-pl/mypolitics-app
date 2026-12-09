@@ -51,10 +51,10 @@ import { singleCategorySurveyFixture } from "./survey-single-category.fixture";
 startWithDecidedConsent();
 
 const HOME_PATH = "/";
-const QUIZ_PATH = "/quizzes/mypolitics";
-const UNKNOWN_QUIZ_PATH = "/quizzes/nie-ma-takiego-quizu";
+const QUIZ_PATH = "/surveys/mypolitics";
+const UNKNOWN_QUIZ_PATH = "/surveys/nie-ma-takiego-quizu";
 const RESULTS_PATH = "/results/";
-const FEATURED_QUIZ = "myPolitics";
+const HERO_QUIZ = "Quiz Tożsamościowy";
 const CATEGORIES_PROMPT = "Wybierz 1 najważniejszy dla Ciebie temat.";
 const NOT_FOUND_HEADING = /To jest błąd 404/;
 const LOAD_ERROR_HEADING = "Nie udało się wczytać quizu";
@@ -291,21 +291,14 @@ test.describe("Feature: Questionnaire", () => {
       await openPage(page, HOME_PATH);
     });
 
-    await test.step("When they start the featured quiz", async () => {
-      await page
-        .getByRole("article")
-        .filter({
-          has: page.getByRole("heading", {
-            level: 2,
-            name: FEATURED_QUIZ,
-            exact: true,
-          }),
-        })
-        .getByRole("link", { name: "Rozpocznij quiz" })
-        .click();
+    await test.step('When they press "Rozpocznij quiz" in the hero of the identity quiz', async () => {
+      await expect(
+        page.getByRole("heading", { level: 1, name: HERO_QUIZ }),
+      ).toBeVisible();
+      await page.getByRole("link", { name: "Rozpocznij quiz" }).click();
     });
 
-    await test.step('Then they are on the address of that quiz and see the categories to pick, with "Idziemy dalej" off', async () => {
+    await test.step('Then they are on the questionnaire of that quiz and see the categories to pick, with "Idziemy dalej" off', async () => {
       await expect(page).toHaveURL(QUIZ_PATH);
       await expect(getCategoryGroup(page).getByRole("button")).toHaveText([
         "Gospodarka",
@@ -317,11 +310,16 @@ test.describe("Feature: Questionnaire", () => {
       await expect(
         page.getByRole("main").getByText(QUIZ_NAME, { exact: true }),
       ).toBeVisible();
+      // Read by the questionnaire alone: the hero starts it directly.
       expect(api.projectRequests).toHaveLength(1);
-      expect(api.projectRequests[0]).toContain(`/v1/project/${PROJECT_ID}`);
+      for (const address of api.projectRequests) {
+        expect(address).toContain(`/v1/project/${PROJECT_ID}`);
+      }
       expect(api.surveyRequests).toHaveLength(1);
-      expect(api.surveyRequests[0]).toContain(`/v1/survey/${SURVEY_ID}`);
-      expect(api.surveyRequests[0]).toContain("lang=pl");
+      for (const address of api.surveyRequests) {
+        expect(address).toContain(`/v1/survey/${SURVEY_ID}`);
+        expect(address).toContain("lang=pl");
+      }
     });
 
     await test.step("When they pick a category and continue", async () => {
@@ -439,7 +437,17 @@ test.describe("Feature: Questionnaire", () => {
       expect(api.linkRequests).toHaveLength(0);
     });
 
+    await test.step("And the result came revealed, as the end of the quiz", async () => {
+      // How the view came, as the app tells the stylesheet; the browser
+      // animates it where it has view transitions.
+      await expect(page.locator("html")).toHaveAttribute(
+        "data-page-transition",
+        "reveal",
+      );
+    });
+
     await test.step("And the result screen asked for the quiz the result names", async () => {
+      // After the read of the questionnaire.
       expect(api.surveyRequests).toHaveLength(2);
       expect(api.surveyRequests[1]).toContain(`/v1/survey/${SURVEY_ID}`);
     });

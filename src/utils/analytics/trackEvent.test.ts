@@ -20,6 +20,16 @@ describe("trackEvent()", () => {
       ]);
     });
 
+    it("sends a finished sign-in with the way it went", () => {
+      window.dataLayer = [];
+
+      trackEvent("sign_in_complete", { method: "password" });
+
+      expect(window.dataLayer).toEqual([
+        { event: "sign_in_complete", method: "password" },
+      ]);
+    });
+
     it("sends an event without parameters as just its name", () => {
       window.dataLayer = [];
 
@@ -35,6 +45,8 @@ describe("trackEvent()", () => {
         quiz: "mypolitics",
         resultId: "a1b2c3",
         answers: [1, 2],
+        email: "ala.nowak@example.com",
+        accountId: "8b1f",
       } as AnalyticsEventParams);
 
       expect(window.dataLayer).toEqual([

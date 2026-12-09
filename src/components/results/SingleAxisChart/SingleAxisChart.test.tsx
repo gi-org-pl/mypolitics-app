@@ -1,7 +1,7 @@
-import { fireEvent, screen } from "@testing-library/react";
+import { fireEvent, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-
 import type { Orientation } from "@/types/orientation";
+import { AVATAR_IDENTITIES } from "@/utils/avatar/config/avatarIdentities.fixtures";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { SingleAxisChart } from "./SingleAxisChart";
@@ -313,6 +313,31 @@ describe("<SingleAxisChart />", () => {
     });
   });
 
+  describe("given every other of a group", () => {
+    const second: Orientation = { ...friend, id: "second", name: "Bartek" };
+
+    it("draws each as a marker on the bar, in place of the comparison", () => {
+      renderWithI18n(
+        <SingleAxisChart
+          orientation={radicalism}
+          value={69}
+          comparison={{ orientation: friend, value: 90 }}
+          comparisons={[
+            { orientation: friend, value: 90 },
+            { orientation: second, value: 20 },
+          ]}
+        />,
+      );
+
+      expect(screen.getAllByTestId("universal-axis-group-marker")).toHaveLength(
+        2,
+      );
+      expect(
+        screen.queryByTestId("universal-axis-comparison-image"),
+      ).not.toBeInTheDocument();
+    });
+  });
+
   describe("given an orientation without an image", () => {
     it("renders the chip with the name alone", () => {
       renderWithI18n(
@@ -455,6 +480,26 @@ describe("<SingleAxisChart />", () => {
       expect(
         screen.getByRole("region", { name: "Radykalizm" }),
       ).toBeInTheDocument();
+    });
+  });
+
+  describe("given avatar keys", () => {
+    it("draws the avatar in the title chip", () => {
+      renderWithI18n(
+        <SingleAxisChart
+          orientation={{
+            ...radicalism,
+            avatar: { kind: "drawing", config: AVATAR_IDENTITIES[0].config },
+          }}
+          value={69}
+        />,
+      );
+
+      expect(
+        within(screen.getByTestId("orientation-chip")).getByTestId(
+          "avatar-renderer",
+        ),
+      ).toBeTruthy();
     });
   });
 });

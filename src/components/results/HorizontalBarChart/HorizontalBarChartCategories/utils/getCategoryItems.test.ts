@@ -96,6 +96,43 @@ describe("getCategoryItems()", () => {
     });
   });
 
+  describe("given a group", () => {
+    const ania = { id: "ania", type: "person" as const, name: "Ania" };
+    const bartek = { id: "bartek", type: "person" as const, name: "Bartek" };
+
+    it("gives every item everyone of the group, each with the values of its own category", () => {
+      const items = getCategoryItems(
+        [category("Prawo", "law"), category("Gospodarka", "economy")],
+        undefined,
+        [
+          {
+            orientation: ania,
+            values: {},
+            categoryValues: { economy: { a: 70 } },
+          },
+          { orientation: bartek, values: { a: 20 } },
+        ],
+      );
+
+      expect(items.map((item) => item.comparisons)).toEqual([
+        [
+          { orientation: ania, values: {} },
+          { orientation: bartek, values: { a: 20 } },
+        ],
+        [
+          { orientation: ania, values: { a: 70 } },
+          { orientation: bartek, values: { a: 20 } },
+        ],
+      ]);
+    });
+
+    it("gives no item a group without one", () => {
+      expect(getCategoryItems([category("Prawo")])[0]).not.toHaveProperty(
+        "comparisons",
+      );
+    });
+  });
+
   describe("given no comparison", () => {
     it("gives no item one", () => {
       expect(

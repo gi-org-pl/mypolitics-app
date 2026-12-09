@@ -1,12 +1,11 @@
 import { useLingui } from "@lingui/react/macro";
-
+import { SlideConfirmModal } from "@/components/shared/SlideConfirmModal/SlideConfirmModal";
 import { QUIZ_LANGUAGES } from "@/constants/quiz-languages";
+import { useDeleteConfirmation } from "@/utils/editor/useDeleteConfirmation";
 import { getLanguageName } from "@/utils/language/getLanguageName";
-import { ConfirmDeleteModal } from "../ConfirmDeleteModal/ConfirmDeleteModal";
 import { LanguageAdd } from "./LanguageAdd/LanguageAdd";
 import { LanguageRow } from "./LanguageRow/LanguageRow";
 import type { LanguagesSectionProps } from "./LanguagesSection.types";
-import { useLanguageRemoval } from "./utils/useLanguageRemoval";
 
 // The languages section of the basics tab: every language of the quiz, the
 // default one marked as the main one, and the add action with the languages
@@ -21,7 +20,7 @@ export const LanguagesSection = ({
   onRemove,
 }: LanguagesSectionProps) => {
   const { t, i18n } = useLingui();
-  const removal = useLanguageRemoval(onRemove);
+  const removal = useDeleteConfirmation(onRemove);
   const addable = Object.keys(QUIZ_LANGUAGES).filter(
     (code) => !languages.supported.includes(code),
   );
@@ -48,7 +47,7 @@ export const LanguagesSection = ({
         ))}
       </ul>
       {addable.length > 0 && <LanguageAdd codes={addable} onAdd={onAdd} />}
-      <ConfirmDeleteModal
+      <SlideConfirmModal
         isOpen={removal.pending !== null}
         title={t`Usunąć język „${removedName}”?`}
         description={t`Zniknie razem ze wszystkimi tekstami quizu w tym języku.`}

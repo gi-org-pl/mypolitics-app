@@ -99,7 +99,12 @@ describe("<OrientationSlot />", () => {
       const props = handlers();
 
       renderWithI18n(
-        <OrientationSlot orientations={[investments]} isCompact {...props} />,
+        <OrientationSlot
+          orientations={[investments]}
+          isCompact
+          isSingle
+          {...props}
+        />,
       );
       fireEvent.click(
         screen.getByRole("button", {
@@ -109,6 +114,98 @@ describe("<OrientationSlot />", () => {
 
       expect(props.onAdd).toHaveBeenCalledTimes(1);
       expect(screen.queryByTestId("orientation-slot")).toBeNull();
+    });
+  });
+
+  describe("compact, holding several (a module's settings)", () => {
+    it("is a wrapping row of round avatars and a round plus, all opening the picker", () => {
+      const props = handlers();
+
+      renderWithI18n(
+        <OrientationSlot
+          orientations={[investments, committee]}
+          isCompact
+          targetName="Ranking"
+          {...props}
+        />,
+      );
+      fireEvent.click(
+        screen.getByRole("button", {
+          name: "Zmień orientację: Śmiałe inwestycje",
+        }),
+      );
+      fireEvent.click(
+        screen.getByRole("button", { name: "Dodaj orientację: Ranking" }),
+      );
+
+      expect(screen.getByTestId("orientation-slot").className).toContain(
+        "flex-wrap",
+      );
+      expect(screen.getAllByTestId("orientation-avatar")).toHaveLength(2);
+      expect(props.onAdd).toHaveBeenCalledTimes(2);
+    });
+  });
+
+  describe("stacked, at the end of an axis", () => {
+    it("is a column at that edge with a round plus, also while empty", () => {
+      renderWithI18n(
+        <OrientationSlot
+          orientations={[]}
+          isStacked
+          align="end"
+          targetName="Góra"
+          {...handlers()}
+        />,
+      );
+
+      expect(screen.getByTestId("orientation-slot").className).toContain(
+        "items-end",
+      );
+      expect(
+        screen.getByRole("button", { name: "Dodaj orientację: Góra" }),
+      ).toBeTruthy();
+      expect(screen.queryByText("Orientacja")).toBeNull();
+    });
+
+    it("on a phone shows a round avatar for each and the round plus, all opening the picker", () => {
+      const props = handlers();
+
+      renderWithI18n(
+        <OrientationSlot
+          orientations={[investments, committee]}
+          isStacked
+          isCompact
+          targetName="Dół"
+          {...props}
+        />,
+      );
+      fireEvent.click(
+        screen.getByRole("button", {
+          name: "Zmień orientację: Komitet Zielone Miasto",
+        }),
+      );
+      fireEvent.click(
+        screen.getByRole("button", { name: "Dodaj orientację: Dół" }),
+      );
+
+      expect(screen.getAllByTestId("orientation-avatar")).toHaveLength(2);
+      expect(props.onAdd).toHaveBeenCalledTimes(2);
+    });
+
+    it("on a phone marks the plus while a pill is over it", () => {
+      renderWithI18n(
+        <OrientationSlot
+          orientations={[investments]}
+          isStacked
+          isCompact
+          isDropTarget
+          {...handlers()}
+        />,
+      );
+
+      expect(
+        screen.getByRole("button", { name: "Dodaj orientację" }).className,
+      ).toContain("border-gi-primary");
     });
   });
 });

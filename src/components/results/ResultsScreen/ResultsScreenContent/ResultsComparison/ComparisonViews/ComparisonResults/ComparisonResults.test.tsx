@@ -5,6 +5,7 @@ import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import {
   friendComparison,
+  groupComparison,
   moduleTaker,
   orientationComparison,
 } from "../../ResultsComparison.fixtures";
@@ -122,6 +123,51 @@ describe("<ComparisonResults />", () => {
         moduleTaker.resolved.modules.length,
       );
       expect(getMarks()).toHaveLength(0);
+    });
+  });
+
+  describe("given a group", () => {
+    it("draws every module, and no matrix of pairs: it is part of the overview", () => {
+      renderResults({ comparison: groupComparison });
+
+      expect(screen.getAllByRole("region")).toHaveLength(
+        moduleTaker.resolved.modules.length,
+      );
+      expect(screen.queryByTestId("pair-matrix-cell")).not.toBeInTheDocument();
+    });
+
+    it("lays every friend of the group over the bars of the axes, through every module that draws them", () => {
+      renderResults({ comparison: groupComparison });
+
+      // Two friends on each axis drawn: a marker per friend, none for one.
+      const markers = screen.getAllByTestId("universal-axis-group-marker");
+
+      expect(markers.length).toBeGreaterThan(0);
+      expect(markers.length % groupComparison.friends.length).toBe(0);
+    });
+  });
+
+  describe("given a group, on the rows of a ranking", () => {
+    it("draws a marker per friend with a value on the row, and no single comparison", () => {
+      renderResults({ comparison: groupComparison });
+
+      // The ranking lists the parties linked to the identity, with no values
+      // of the taker's; the first friend has a value on both, the second
+      // answered as the taker did and has none.
+      const rows = screen
+        .getAllByTestId("ranked-row-name")
+        .map((name) => within(name.closest("li") as HTMLElement));
+
+      expect(
+        rows.map(
+          (row) => row.queryAllByTestId("universal-axis-group-marker").length,
+        ),
+      ).toEqual([1, 1]);
+      expect(
+        rows.flatMap((row) =>
+          row.queryAllByTestId("universal-axis-comparison-image"),
+        ),
+      ).toEqual([]);
     });
   });
 });

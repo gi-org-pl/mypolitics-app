@@ -1,9 +1,7 @@
-import type { ComparedQuestion } from "@/types/comparison";
-import type { Orientation } from "@/types/orientation";
+import type { DrawnPerson } from "@/types/comparison";
+import type { RowQuestion } from "./QuestionRow/QuestionRow.types";
 
 export interface QuestionListProps {
-  questions: ComparedQuestion[]; // the questions to list, in the order they are listed
-  other: Orientation; // who the other side is
-  openIds: string[]; // the questions whose row is open
-  onToggle: (questionId: string) => void; // a row was pressed
+  questions: RowQuestion[]; // the questions to list, in the order they are listed
+  people: DrawnPerson[]; // everyone of the comparison, the taker first
 }

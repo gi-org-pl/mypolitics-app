@@ -3,6 +3,7 @@ import { useCallback, useState } from "react";
 
 import pathIcon from "@/assets/icons/path.svg";
 import { ModuleWrapper } from "@/components/shared/ModuleWrapper/ModuleWrapper";
+import { MotionSwap } from "@/components/shared/MotionSwap/MotionSwap";
 import { getNolanPosition } from "@/utils/results/getNolanPosition";
 import { toSingleLine } from "@/utils/text/toSingleLine";
 
@@ -13,6 +14,7 @@ import { NolanRows } from "./NolanRows/NolanRows";
 import { OpenControl } from "./OpenControl/OpenControl";
 import { QuadrantTitle } from "./QuadrantTitle/QuadrantTitle";
 import { getAxisValues } from "./utils/getAxisValues";
+import { getOtherPositions } from "./utils/getOtherPositions";
 import { getQuadrantColor } from "./utils/getQuadrantColor";
 import { useMapDescription } from "./utils/useMapDescription";
 import { useNolanTitle } from "./utils/useNolanTitle";
@@ -24,13 +26,14 @@ export const NolanChart = ({
   quadrants,
   centreName,
   comparison,
+  comparisons,
   contributions,
   region,
   onStatsClick,
   onInfoClick,
 }: NolanChartProps) => {
   const { t } = useLingui();
-  const { isOpen, rowsId, toggle } = useOpenRows();
+  const { isOpen, rowsId, controlRef, toggle } = useOpenRows();
   const [isHowOpen, setIsHowOpen] = useState(false);
   const openHow = useCallback(() => setIsHowOpen(true), []);
   // Athena's Modal re-runs its focus handling whenever onClose changes, so
@@ -97,19 +100,29 @@ export const NolanChart = ({
             region={region}
             otherOrientation={comparison?.orientation}
             otherPosition={otherPosition}
+            others={getOtherPositions(
+              comparisons ?? (comparison ? [comparison] : undefined),
+            )}
           />
         </div>
-        {isOpen && (
-          <NolanRows
-            id={rowsId}
-            horizontal={horizontal}
-            vertical={vertical}
-            position={position}
-            color={getQuadrantColor(quadrants, position)}
-            comparison={comparison}
-          />
-        )}
-        <OpenControl isOpen={isOpen} controlsId={rowsId} onToggle={toggle} />
+        <MotionSwap viewKey={isOpen ? "axes" : "map"}>
+          {isOpen && (
+            <NolanRows
+              id={rowsId}
+              horizontal={horizontal}
+              vertical={vertical}
+              position={position}
+              color={getQuadrantColor(quadrants, position)}
+              comparison={comparison}
+            />
+          )}
+        </MotionSwap>
+        <OpenControl
+          ref={controlRef}
+          isOpen={isOpen}
+          controlsId={rowsId}
+          onToggle={toggle}
+        />
       </div>
       {contributions && (
         <ContributionsDialog
@@ -117,6 +130,7 @@ export const NolanChart = ({
           horizontalName={horizontalName}
           verticalName={verticalName}
           quadrants={quadrants}
+          region={region ?? undefined}
           isOpen={isHowOpen}
           onClose={closeHow}
         />

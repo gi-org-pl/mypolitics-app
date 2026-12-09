@@ -1,17 +1,21 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-
 import { HATCH_CLASS_NAME } from "@/constants/hatch";
 import { GLYPH_ADDRESS, PORTRAIT_ADDRESS } from "@/constants/image.fixtures";
 import { MOVE_CLASS_NAME } from "@/constants/motion";
 import type { NolanPosition } from "@/types/results";
+import { AVATAR_IDENTITIES } from "@/utils/avatar/config/avatarIdentities.fixtures";
 import { createOrientation } from "@/utils/vitest/createOrientation";
 import { OrientationMarker } from "./OrientationMarker";
 
 const at = (x: number, y: number) => ({ x, y }) as NolanPosition;
+const liberal = createOrientation("liberal", "Liberał", {
+  imageUrl: "https://example.com/liberal.png",
+});
 const friend = createOrientation("friend", "Rafał", {
   type: "person",
-  imageUrl: "https://example.com/friend.png",
+  color: "#00d492",
+  imageUrl: "https://example.com/liberal.png",
 });
 
 const getDisc = () => screen.getByTestId("nolan-chart-comparison");
@@ -20,7 +24,7 @@ const getImage = () => screen.getByTestId("nolan-chart-comparison-image");
 describe("<OrientationMarker />", () => {
   it("renders the image at the position, on the shared hatching", () => {
     render(
-      <OrientationMarker orientation={friend} position={at(-0.16, -0.36)} />,
+      <OrientationMarker orientation={liberal} position={at(-0.16, -0.36)} />,
     );
 
     expect(getDisc().style.getPropertyValue("--nolan-x")).toBe("42%");
@@ -28,12 +32,12 @@ describe("<OrientationMarker />", () => {
     expect(getDisc()).toHaveClass(...HATCH_CLASS_NAME.split(" "));
     expect(getImage().querySelector("img")).toHaveAttribute(
       "src",
-      friend.imageUrl,
+      liberal.imageUrl,
     );
   });
 
   it("keeps the image fully on the map at an edge or a corner", () => {
-    render(<OrientationMarker orientation={friend} position={at(1, 1)} />);
+    render(<OrientationMarker orientation={liberal} position={at(1, 1)} />);
 
     expect(getDisc().style.getPropertyValue("--nolan-x")).toBe("100%");
     expect(getDisc().style.getPropertyValue("--nolan-y")).toBe("0%");
@@ -44,7 +48,7 @@ describe("<OrientationMarker />", () => {
   });
 
   it("clips the hatched disc to the map's rounded corners", () => {
-    render(<OrientationMarker orientation={friend} position={at(1, 1)} />);
+    render(<OrientationMarker orientation={liberal} position={at(1, 1)} />);
 
     expect(getDisc().parentElement).toHaveClass(
       "absolute",
@@ -78,7 +82,7 @@ describe("<OrientationMarker />", () => {
     it("applies a safe one behind the image through a custom property", () => {
       render(
         <OrientationMarker
-          orientation={{ ...friend, color: "#123456" }}
+          orientation={{ ...liberal, color: "#123456" }}
           position={at(0, 0)}
         />,
       );
@@ -108,7 +112,7 @@ describe("<OrientationMarker />", () => {
   });
 
   it("leaves the mark empty when the image fails to load, as without an image", () => {
-    render(<OrientationMarker orientation={friend} position={at(0, 0)} />);
+    render(<OrientationMarker orientation={liberal} position={at(0, 0)} />);
 
     fireEvent.error(getImage().querySelector("img") as HTMLImageElement);
 
@@ -125,7 +129,7 @@ describe("<OrientationMarker />", () => {
     it("draws it whole on the marker, at its own size", () => {
       render(
         <OrientationMarker
-          orientation={{ ...friend, imageUrl: GLYPH_ADDRESS }}
+          orientation={{ ...liberal, imageUrl: GLYPH_ADDRESS }}
           position={at(0, 0)}
         />,
       );
@@ -138,7 +142,7 @@ describe("<OrientationMarker />", () => {
     it("lets it cover the marker", () => {
       render(
         <OrientationMarker
-          orientation={{ ...friend, imageUrl: PORTRAIT_ADDRESS }}
+          orientation={{ ...liberal, imageUrl: PORTRAIT_ADDRESS }}
           position={at(0, 0)}
         />,
       );
@@ -149,9 +153,101 @@ describe("<OrientationMarker />", () => {
 
   describe("when the compared position changes", () => {
     it("moves the marker there, and fades it in when it appears", () => {
-      render(<OrientationMarker orientation={friend} position={at(0, 0)} />);
+      render(<OrientationMarker orientation={liberal} position={at(0, 0)} />);
 
       expect(getDisc()).toHaveClass(...MOVE_CLASS_NAME.split(" "));
+    });
+  });
+
+  it("draws an orientation's avatar in the marker, in place of its image", () => {
+    render(
+      <OrientationMarker
+        orientation={{
+          ...liberal,
+          avatar: {
+            kind: "drawing" as const,
+            config: AVATAR_IDENTITIES[0].config,
+          },
+        }}
+        position={at(0.5, 0.5)}
+      />,
+    );
+
+    expect(getImage()).toHaveClass("size-6", "rounded-full");
+    expect(
+      getImage().querySelector("[data-testid=avatar-renderer]"),
+    ).toBeTruthy();
+  });
+
+  describe("given a friend", () => {
+    it("draws the person glyph on the friend's tint, not their image", () => {
+      render(<OrientationMarker orientation={friend} position={at(0, 0)} />);
+
+      expect(getImage().querySelector("img")).toBeNull();
+      expect(getImage()).toHaveStyle({ "--nolan-color": "#00d492" });
+    });
+  });
+
+  describe("given the halo layer", () => {
+    it("draws the hatched disc alone", () => {
+      render(
+        <OrientationMarker
+          orientation={liberal}
+          position={at(0, 0)}
+          layer="halo"
+        />,
+      );
+
+      expect(getDisc()).toBeEmptyDOMElement();
+    });
+  });
+
+  describe("given the marker layer", () => {
+    it("draws the image alone, where the marker layout put it", () => {
+      render(
+        <OrientationMarker
+          orientation={liberal}
+          position={at(0, 0)}
+          markerPosition={at(0.5, 0)}
+          layer="marker"
+        />,
+      );
+
+      const marker = screen.getByTestId("nolan-chart-comparison-marker");
+
+      expect(screen.queryByTestId("nolan-chart-comparison")).toBeNull();
+      expect(marker.style.getPropertyValue("--nolan-x")).toBe("75%");
+      expect(marker).toContainElement(getImage());
+    });
+  });
+
+  describe("given a side whose region the map draws", () => {
+    it("leaves out the halo and draws the image alone on its point", () => {
+      render(
+        <OrientationMarker
+          orientation={friend}
+          position={at(0, 0)}
+          hasHalo={false}
+        />,
+      );
+
+      expect(screen.queryByTestId("nolan-chart-comparison")).toBeNull();
+      expect(
+        screen.getByTestId("nolan-chart-comparison-marker"),
+      ).toContainElement(getImage());
+    });
+
+    it("draws nothing on the halo layer", () => {
+      const { container } = render(
+        <OrientationMarker
+          orientation={friend}
+          position={at(0, 0)}
+          layer="halo"
+          hasHalo={false}
+        />,
+      );
+
+      expect(container).toBeEmptyDOMElement();
     });
   });
 });

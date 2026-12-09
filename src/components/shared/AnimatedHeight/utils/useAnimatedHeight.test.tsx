@@ -1,5 +1,6 @@
 import { act, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { setMotionPaused } from "@/utils/motion/setMotionPaused";
 import {
   mockResizeObserver,
   type ResizeObserverMock,
@@ -391,6 +392,22 @@ describe("useAnimatedHeight()", () => {
       expect(animations[0].cancel).toHaveBeenCalledTimes(1);
       expect(animate).toHaveBeenCalledTimes(1);
       expect(getBox()).not.toHaveAttribute("data-animating");
+    });
+  });
+
+  describe("given a visitor who stopped the movement on the site", () => {
+    afterEach(() => window.localStorage.clear());
+
+    it("does not move: the box has the new height at once", () => {
+      setMotionPaused(true);
+      render(<Box />);
+
+      observer.resize(136);
+      observer.resize(169);
+
+      expect(animate).not.toHaveBeenCalled();
+      expect(getBox()).not.toHaveAttribute("data-animating");
+      expect(getBox().style.height).toBe("");
     });
   });
 

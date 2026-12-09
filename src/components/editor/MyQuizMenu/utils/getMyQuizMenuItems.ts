@@ -1,0 +1,91 @@
+import type { I18n } from "@lingui/core";
+import { msg } from "@lingui/core/macro";
+
+import copyIcon from "@/assets/icons/copy.svg";
+import downloadIcon from "@/assets/icons/download.svg";
+import playIcon from "@/assets/icons/play.svg";
+import sendIcon from "@/assets/icons/send.svg";
+import trashIcon from "@/assets/icons/trash.svg";
+import undoIcon from "@/assets/icons/undo.svg";
+import { PATHS } from "@/constants/paths";
+import type { MyQuiz, MyQuizHandlers } from "@/types/my-quizzes";
+
+import type { MyQuizMenuItem } from "../MyQuizMenu.types";
+
+// What the "more" menu of a quiz offers besides its main action, by where
+// the quiz is kept and its status. A draft of this browser can be tried,
+// duplicated, saved as a file and deleted; while it waits for review it can
+// be taken back instead of deleted. A quiz of the account can be sent for
+// review or taken back - the only status changes the API leaves to its
+// owner - and copied into this browser. Nothing that has no address yet
+// (the page of an approved quiz, sharing it) is offered.
+export const getMyQuizMenuItems = (
+  quiz: MyQuiz,
+  i18n: I18n,
+  handlers: MyQuizHandlers,
+): MyQuizMenuItem[] => {
+  const tryOut: MyQuizMenuItem = {
+    key: "try",
+    icon: playIcon,
+    label: i18n._(msg`Wypróbuj`),
+    to: PATHS.editorTry(quiz.id),
+  };
+  const duplicate: MyQuizMenuItem = {
+    key: "duplicate",
+    icon: copyIcon,
+    label: i18n._(msg`Duplikuj`),
+    onSelect: () => handlers.onDuplicate(quiz.id),
+  };
+  const exportFile: MyQuizMenuItem = {
+    key: "export",
+    icon: downloadIcon,
+    label: i18n._(msg`Eksportuj do pliku`),
+    onSelect: () => handlers.onExport(quiz.id),
+  };
+  const withdraw: MyQuizMenuItem = {
+    key: "withdraw",
+    icon: undoIcon,
+    label: i18n._(msg`Wycofaj ze sprawdzania`),
+    onSelect: () => handlers.onWithdraw(quiz),
+  };
+  const copy: MyQuizMenuItem = {
+    key: "copy",
+    icon: copyIcon,
+    label: i18n._(msg`Kopia na tym urządzeniu`),
+    onSelect: () => handlers.onCopy(quiz.id),
+  };
+  const send = (label: string): MyQuizMenuItem => ({
+    key: "send",
+    icon: sendIcon,
+    label,
+    onSelect: () => handlers.onSend(quiz),
+  });
+
+  if (quiz.source === "device") {
+    return quiz.status === "in-review"
+      ? [tryOut, withdraw, duplicate, exportFile]
+      : [
+          tryOut,
+          duplicate,
+          exportFile,
+          {
+            key: "delete",
+            icon: trashIcon,
+            label: i18n._(msg`Usuń`),
+            isDanger: true,
+            onSelect: () => handlers.onDelete(quiz),
+          },
+        ];
+  }
+
+  switch (quiz.status) {
+    case "draft":
+      return [send(i18n._(msg`Wyślij do sprawdzenia`)), copy];
+    case "returned":
+      return [send(i18n._(msg`Wyślij ponownie`)), copy];
+    case "in-review":
+      return [withdraw, copy];
+    default:
+      return [copy];
+  }
+};

@@ -7,6 +7,7 @@ import {
   HEADER_PILL_IDLE_CLASS_NAME,
 } from "@/constants/header";
 import { LINK_ICON_MASK_CLASS_NAME } from "@/constants/icon";
+import { useIsPageTransitionAllowed } from "@/utils/page-transition/useIsPageTransitionAllowed";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 import type { HeaderNavItemProps } from "./HeaderNavItem.types";
 
@@ -16,6 +17,7 @@ export const HeaderNavItem = ({
   onNavigate,
 }: HeaderNavItemProps) => {
   const { i18n } = useLingui();
+  const isTransitionAllowed = useIsPageTransitionAllowed();
 
   return (
     <Button
@@ -38,6 +40,7 @@ export const HeaderNavItem = ({
         target={entry.external ? "_blank" : undefined}
         rel={entry.external ? "noopener noreferrer" : undefined}
         aria-current={isActive ? "page" : undefined}
+        viewTransition={!entry.external && isTransitionAllowed}
         onClick={onNavigate}
       >
         {i18n._(entry.label)}

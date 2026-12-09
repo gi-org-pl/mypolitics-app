@@ -13,6 +13,7 @@ export const SingleAxisChart = ({
   value,
   marker,
   comparison,
+  comparisons,
   onStatsClick,
   onInfoClick,
 }: SingleAxisChartProps) => {
@@ -27,6 +28,7 @@ export const SingleAxisChart = ({
             name={name}
             imageUrl={orientation.imageUrl}
             color={orientation.color}
+            avatar={orientation.avatar}
             look={isAxisEmphasised(entry, marker) ? "emphasised" : "quiet"}
           />
         ) : undefined
@@ -38,6 +40,7 @@ export const SingleAxisChart = ({
       <UniversalAxis
         start={isNumber(value) ? entry : undefined}
         comparison={comparison}
+        group={comparisons}
         marker={marker}
       />
     </ModuleWrapper>

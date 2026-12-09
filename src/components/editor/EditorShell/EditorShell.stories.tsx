@@ -2,13 +2,14 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { userEvent, within } from "storybook/test";
 import { INITIAL_VIEWPORTS } from "storybook/viewport";
 
+import type { DraftStoreError } from "@/types/draft-store";
 import type { DraftSaveStatus } from "@/types/editor";
 import type { QuizDraft, QuizDraftTab } from "@/types/quiz-draft";
 import {
   createEmptyQuiz,
   createReadySampleQuiz,
   createSampleQuiz,
-} from "@/utils/quiz-draft/sampleQuiz.fixtures";
+} from "@/utils/quiz-draft/sampleQuiz";
 
 import { EditorShell } from "./EditorShell";
 import {
@@ -18,9 +19,17 @@ import {
 } from "./EditorShell.fixtures";
 
 const withDraft =
-  (draft: QuizDraft, status?: DraftSaveStatus, tab?: QuizDraftTab) =>
+  (
+    draft: QuizDraft,
+    status?: DraftSaveStatus,
+    tab?: QuizDraftTab,
+    error?: DraftStoreError,
+  ) =>
   (Story: () => React.ReactElement) => (
-    <EditorShellScene value={createEditorDraftValue(draft, status)} tab={tab}>
+    <EditorShellScene
+      value={createEditorDraftValue(draft, status, error)}
+      tab={tab}
+    >
       <Story />
     </EditorShellScene>
   );
@@ -68,6 +77,32 @@ export const SaveFailed: Story = {
 
 export const Conflict: Story = {
   decorators: [withDraft(createSampleQuiz(), "conflict")],
+};
+
+export const SendFailed: Story = {
+  decorators: [withDraft(createReadySampleQuiz(), "saved", "basics", "remote")],
+};
+
+export const SendRefusedLanguage: Story = {
+  decorators: [
+    withDraft(
+      createReadySampleQuiz(),
+      "saved",
+      "basics",
+      "unsupported-language",
+    ),
+  ],
+};
+
+export const WithdrawFailed: Story = {
+  decorators: [
+    withDraft(
+      { ...createReadySampleQuiz(), status: "in_review" },
+      "saved",
+      "basics",
+      "remote",
+    ),
+  ],
 };
 
 export const InReview: Story = {

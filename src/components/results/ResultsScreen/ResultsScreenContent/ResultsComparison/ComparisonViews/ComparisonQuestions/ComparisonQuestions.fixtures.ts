@@ -1,15 +1,20 @@
 import personAvatar from "@/assets/icons/person-avatar.svg";
+import { COMPARISON_TINTS } from "@/constants/comparison";
 import {
   type ComparedQuestion,
   ComparisonMode,
+  type DrawnPerson,
   type FriendSide,
   type OrientationSide,
   type OtherSide,
+  PersonKind,
 } from "@/types/comparison";
 import type { ResultAnswer } from "@/types/results";
 import type { Survey, SurveyQuestion } from "@/types/survey";
 import { getAgreementScore } from "@/utils/comparison/agreement/getAgreementScore";
+import { getComparisonCounts } from "@/utils/comparison/agreement/getComparisonCounts";
 import { getComparedQuestions } from "@/utils/comparison/answers/getComparedQuestions";
+import { toDrawnPerson } from "@/utils/comparison/people/toDrawnPerson";
 import { resolveResult } from "@/utils/result-modules/resolveResult";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
 import { createSurveyResult } from "@/utils/vitest/survey/createSurveyResult";
@@ -26,6 +31,8 @@ import {
   ComparisonView,
   type ComparisonViewProps,
 } from "../../ResultsComparison.types";
+import type { ListedQuestion } from "./ComparisonQuestions.types";
+import { toListedQuestions } from "./utils/toListedQuestions";
 
 // A quiz and two comparisons of one taker for the stories and the tests of
 // the questions view: the questions the design draws, and around them every
@@ -74,12 +81,14 @@ const toScaleQuestion = (
   id: string,
   text: string,
   listed: boolean[],
-): SurveyQuestion =>
-  toQuestion(
+): SurveyQuestion => ({
+  ...toQuestion(
     id,
     text,
     SCALE.map((answerText, index) => [answerText, listed[index]]),
-  );
+  ),
+  answerType: "agree-or-disagree",
+});
 
 const FOR = [true, true, false, false];
 const AGAINST = [false, false, true, true];
@@ -169,8 +178,14 @@ export const exampleFriendSide: FriendSide = {
     type: "person",
     name: "Znajomy",
     imageUrl: personAvatar,
+    color: COMPARISON_TINTS[0],
   },
-  result: { scores: {}, answers: friendAnswers },
+  result: {
+    id: "5218cde2-beac-4234-a0a7-c72f46e979a8",
+    isCalculated: true,
+    scores: {},
+    answers: friendAnswers,
+  },
 };
 
 const exampleResult = createSurveyResult({
@@ -190,8 +205,10 @@ const toComparison = (
   status: ComparisonStatus.Comparing,
   other,
   score: getAgreementScore(survey, answers, other),
+  counts: getComparisonCounts(getComparedQuestions(survey, answers, other)),
   views: [ComparisonView.Questions],
   view: ComparisonView.Questions,
+  friends: other.mode === ComparisonMode.Friend ? [other] : [],
 });
 
 const toExampleView = (other: OtherSide): ComparisonViewProps => ({
@@ -206,24 +223,82 @@ const toExampleView = (other: OtherSide): ComparisonViewProps => ({
 export const exampleOrientationView = toExampleView(exampleOrientationSide);
 export const exampleFriendView = toExampleView(exampleFriendSide);
 
-// The questions of the example quiz as each comparison lists them.
-export const orientationQuestions: ComparedQuestion[] = getComparedQuestions(
-  exampleQuiz,
-  exampleAnswers,
-  exampleOrientationSide,
+// A second friend of a group, who often answers otherwise than the first.
+export const exampleSecondFriendSide: FriendSide = {
+  mode: ComparisonMode.Friend,
+  orientation: {
+    id: "0b9f3c1e-5a7d-4e2b-9c41-7f6a2d8e1b35",
+    type: "person",
+    name: "Znajomy B",
+    imageUrl: personAvatar,
+    color: COMPARISON_TINTS[1],
+  },
+  result: {
+    id: "0b9f3c1e-5a7d-4e2b-9c41-7f6a2d8e1b35",
+    isCalculated: true,
+    scores: {},
+    answers: [
+      { questionId: "democracy", answerId: "democracy-a4" },
+      { questionId: "future", answerId: "future-a2" },
+      { questionId: "breadwinner", answerId: "breadwinner-a2" },
+      { questionId: "housing", answerId: "housing-a2" },
+      { questionId: "prices", answerId: "prices-a1" },
+      { questionId: "vaccines", answerId: "vaccines-a3" },
+      { questionId: "army", answerId: "army-a1" },
+    ],
+  },
+};
+
+// The questions of the example quiz as each comparison lists them, with
+// everyone's answers: the taker and the orientation, the taker and the
+// friend, and the taker with both friends - a group measured against the
+// first friend.
+const compareWith = (other: OtherSide): ComparedQuestion[] =>
+  getComparedQuestions(exampleQuiz, exampleAnswers, other);
+
+export const orientationQuestions: ListedQuestion[] = toListedQuestions(
+  compareWith(exampleOrientationSide),
+  [],
 );
 
-export const friendQuestions: ComparedQuestion[] = getComparedQuestions(
-  exampleQuiz,
-  exampleAnswers,
-  exampleFriendSide,
+export const friendQuestions: ListedQuestion[] = toListedQuestions(
+  compareWith(exampleFriendSide),
+  [exampleFriendSide],
 );
+
+export const groupQuestions: ListedQuestion[] = toListedQuestions(
+  compareWith(exampleFriendSide),
+  [exampleFriendSide, exampleSecondFriendSide],
+);
+
+// Everyone of each comparison as the rows draw them, the taker first.
+const takerPerson: DrawnPerson = {
+  id: exampleResult.id,
+  kind: PersonKind.Taker,
+  name: "Ty",
+};
+
+export const orientationPeople: DrawnPerson[] = [
+  takerPerson,
+  toDrawnPerson(exampleOrientationSide),
+];
+
+export const friendPeople: DrawnPerson[] = [
+  takerPerson,
+  toDrawnPerson(exampleFriendSide),
+];
+
+export const groupPeople: DrawnPerson[] = [
+  takerPerson,
+  { ...toDrawnPerson(exampleFriendSide), name: "Znajomy A" },
+  toDrawnPerson(exampleSecondFriendSide),
+];
 
 // One question of a list, by its identifier.
-export const findCompared = (
-  questions: ComparedQuestion[],
+export const findCompared = <Item extends ComparedQuestion>(
+  questions: Item[],
   questionId: string,
-): ComparedQuestion =>
+): Item =>
   questions.find(({ question }) => question.id === questionId) ?? questions[0];
 
 // The long quiz: all 102 questions of the identity quiz, with a friend and

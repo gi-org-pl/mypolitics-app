@@ -38,6 +38,8 @@ dist-ssr
 
 # Vitest
 /coverage
+# Blob reports of a sharded run (yarn test:shard, merged by yarn test:merge)
+/.vitest-reports
 
 *storybook.log
 storybook-static

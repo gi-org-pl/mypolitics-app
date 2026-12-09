@@ -1,51 +1,61 @@
 import type { AuthCardLayout } from "@/components/account/AuthCard/AuthCard.types";
-import type { SignInError } from "@/components/account/SignInPanel/SignInPanel.types";
 import type {
-  AccountSetup,
-  AuthAccount,
-  IdentityProvider,
-  PendingSignUp,
-} from "@/types/auth";
+  MfaCodeError,
+  MfaMethod,
+} from "@/components/account/MfaCodeForm/MfaCodeForm.types";
+import type { AccountSetup, IdentityProvider, SignInError } from "@/types/auth";
 
 export interface SignInFlowProps {
-  heading: string; // for the choose view: the page's or the dialog's
+  heading: string; // the page's or the dialog's
   description: string;
-  returnTo?: string; // where a full-page provider sign-in comes back to
-  resume?: boolean; // on mount, ask the client how a sign-in that left the page ended
+  // The page to come back to after a provider that leaves the page.
+  returnTo: string;
+  // The registration page shows the registration card instead of the
+  // sign-in card; Google and its step are the same.
+  mode?: "sign-in" | "sign-up";
+  // Why the last sign-in did not work, shown until the next press.
+  error?: SignInError;
+  // The API asked for the declarations of a new account: open on the step.
+  isSetupAsked?: boolean;
   headingLevel?: 1 | 2;
   cardLayout?: AuthCardLayout;
   headingId?: string;
   descriptionId?: string;
-  onClose?: () => void; // the dialog's close button, on every view
-  onBusyChange?: (isBusy: boolean) => void; // true while the account is saved
-  onSignedIn: (account: AuthAccount) => void;
-  onCancel?: () => void; // the cancel button of the step, after the pending sign-up is dropped
+  onClose?: () => void; // the dialog's close button
+  // True once the page is leaving for the provider: a dialog stays open
+  // until the browser has gone.
+  onBusyChange?: (isBusy: boolean) => void;
 }
 
-// One state per row of the spec's "States and lifecycle - The card", and the
-// moment a sign-in that left the page is resumed.
+// The card before a provider is chosen, and while the page leaves for it;
+// the step of a first sign-in, and while the page leaves with it.
 export type SignInFlowState =
-  | { step: "resuming" }
-  | { step: "choose"; waitingFor?: IdentityProvider; error?: SignInError }
-  | {
-      step: "account-exists";
-      pendingId: string;
-      provider: IdentityProvider;
-      ownerProvider: IdentityProvider;
-      email: string;
-      isWaiting: boolean;
-    }
-  | {
-      step: "setup";
-      signUp: PendingSignUp;
-      isSaving: boolean;
-      hasSaveFailed: boolean;
-    };
+  | { step: "choose"; waitingFor?: IdentityProvider }
+  | { step: "setup"; isWaiting: boolean };
 
 export interface SignInFlowActions {
   chooseProvider: (provider: IdentityProvider) => void;
-  signInOwner: () => void;
-  chooseAnother: () => void;
   completeSetup: (setup: AccountSetup) => void;
   cancelSetup: () => void;
 }
+
+// The sign-in with a password: the form on the card - sending, asking for a
+// new confirmation link, and what the last try ended in - or the code step
+// of an account with two-step sign-in.
+export type PasswordSignInState =
+  | {
+      step: "form";
+      isSubmitting: boolean;
+      isResending: boolean;
+      hasTried: boolean; // the card shows this error, not the page's
+      error?: SignInError;
+      sentTo?: string; // a new confirmation link went to this address
+    }
+  | {
+      step: "mfa";
+      challenge: string;
+      method: MfaMethod;
+      isSubmitting: boolean;
+      wrongCodes: number;
+      error?: MfaCodeError;
+    };

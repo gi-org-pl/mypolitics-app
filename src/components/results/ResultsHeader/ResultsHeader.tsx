@@ -1,6 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 import type { CSSProperties } from "react";
 
+import { ResultRing } from "@/components/shared/ResultRing/ResultRing";
 import { getLongestWordLength } from "@/utils/text/getLongestWordLength";
 import { toSingleLine } from "@/utils/text/toSingleLine";
 
@@ -13,7 +14,6 @@ import { ResultsHeaderConfidence } from "./ResultsHeaderConfidence/ResultsHeader
 import { ResultsHeaderLinkButton } from "./ResultsHeaderLinkButton/ResultsHeaderLinkButton";
 import { ResultsHeaderLowMatchNotice } from "./ResultsHeaderLowMatchNotice/ResultsHeaderLowMatchNotice";
 import { ResultsHeaderNoMatchMark } from "./ResultsHeaderNoMatchMark/ResultsHeaderNoMatchMark";
-import { ResultsHeaderRing } from "./ResultsHeaderRing/ResultsHeaderRing";
 import { ResultsHeaderSlogan } from "./ResultsHeaderSlogan/ResultsHeaderSlogan";
 import { ResultsHeaderTabs } from "./ResultsHeaderTabs/ResultsHeaderTabs";
 import { getHeaderResult } from "./utils/getHeaderResult";
@@ -25,10 +25,12 @@ export const ResultsHeader = ({
   linkLabel,
   lowMatch,
   lowMatchLabel,
+  headingLevel = 1,
   activeTab,
   onTabChange,
 }: ResultsHeaderProps) => {
   const { t } = useLingui();
+  const Heading = `h${headingLevel}` as const;
 
   const result = getHeaderResult(orientation, confidence, lowMatch);
   const name = result ? result.name : t`Brak dopasowania`;
@@ -45,16 +47,18 @@ export const ResultsHeader = ({
         <div className="flex flex-col gap-6 @xl:min-h-[79px] @xl:flex-row @xl:items-center @xl:justify-between @xl:gap-2.5">
           <div className="flex min-h-[67px] min-w-0 items-center gap-4">
             {result ? (
-              <ResultsHeaderRing
+              <ResultRing
                 confidence={result.confidence}
                 band={result.band}
                 imageUrl={result.imageUrl}
+                avatar={result.avatar}
+                color={result.color}
               />
             ) : (
               <ResultsHeaderNoMatchMark />
             )}
             <div className="min-w-0">
-              <h1
+              <Heading
                 className={`line-clamp-2 leading-[1.5] font-bold wrap-break-word text-gi-primary ${NAME_SIZE_CLASS_NAME} ${hasExtras ? NAME_SIZE_BESIDE_EXTRAS_CLASS_NAME : ""}`}
                 style={
                   {
@@ -63,7 +67,7 @@ export const ResultsHeader = ({
                 }
               >
                 {name}
-              </h1>
+              </Heading>
               {result && (
                 <ResultsHeaderConfidence
                   confidence={result.confidence}
@@ -89,7 +93,9 @@ export const ResultsHeader = ({
         </div>
         {noticeText !== "" && <ResultsHeaderLowMatchNotice text={noticeText} />}
       </div>
-      <ResultsHeaderTabs activeTab={activeTab} onTabChange={onTabChange} />
+      {activeTab && onTabChange && (
+        <ResultsHeaderTabs activeTab={activeTab} onTabChange={onTabChange} />
+      )}
     </div>
   );
 };

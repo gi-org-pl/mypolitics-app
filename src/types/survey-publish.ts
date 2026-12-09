@@ -1,0 +1,157 @@
+import type { QuizDraft } from "@/types/quiz-draft";
+
+// The requests that build a quiz's copy on the API (mypolitics-survey-producer-api),
+// as the editor sends them when a draft goes to review. A translatable text
+// is an object of language code -> text, with every supported language.
+
+export type ApiLanguage = "pl" | "en" | "ru" | "ua";
+export type TranslatableText = Partial<Record<ApiLanguage, string>>;
+
+export type ApiOrientationType = "PARTY" | "IDENTITY" | "IDEOLOGY" | "COMPASS";
+export type ApiAnswerType = "ONE_OF_MANY" | "AGREE_OR_DISAGREE";
+export type ApiAxisType = "axis" | "compass_x_axis" | "compass_y_axis";
+
+export interface ApiCategoryRequest {
+  id: string;
+  name: TranslatableText;
+  weight: number;
+}
+
+export interface ApiOrientationRequest {
+  id: string;
+  type: ApiOrientationType;
+  generalName: TranslatableText;
+  description: TranslatableText;
+  color: string; // #RRGGBB
+  explanation?: TranslatableText;
+  logoUrl?: TranslatableText;
+  linkedOrientations: string[];
+}
+
+export interface ApiAnswerRequest {
+  text: TranslatableText;
+  weight: number;
+  orientationIds: string[];
+}
+
+// `id` is the API's id of this version of the question: a new one on every
+// edit, as `PUT .../questions/{id}` demands.
+export interface ApiQuestionRequest {
+  id: string;
+  categoryId?: string;
+  text: TranslatableText;
+  explanation?: TranslatableText;
+  answerType: ApiAnswerType;
+  possibleAnswers: ApiAnswerRequest[];
+}
+
+// The survey's own fields, without its lists.
+export interface ApiSurveyFields {
+  title: TranslatableText;
+  description: TranslatableText;
+  type: "COMMUNITY";
+  isPublic: false;
+  averageFinishTime: number; // minutes, an integer
+  logoUrl?: string;
+  imageUrl?: string;
+  supportedLanguages: ApiLanguage[];
+  defaultLanguage: ApiLanguage;
+}
+
+export interface ApiAxisRequest {
+  id: string; // the draft axis id
+  name: string; // packed: { name, category, isMain }, as the app reads it
+  description: string;
+  type: ApiAxisType;
+  positiveOrientations: string[];
+  negativeOrientations: string[];
+}
+
+export interface ApiSectionRequest {
+  type: string;
+  position: number;
+  column?: string;
+  orientationIds?: string[];
+  axisIds?: string[];
+  config?: { key: string; value: unknown }[];
+  copies?: { key: string; value: TranslatableText }[];
+}
+
+// Everything a draft becomes on the API, in the draft's order. Questions are
+// keyed by the draft question id (`draftId`); their API ids are assigned when
+// they are sent.
+export interface SurveyPayload {
+  fields: ApiSurveyFields;
+  categories: ApiCategoryRequest[];
+  orientations: ApiOrientationRequest[];
+  questions: { draftId: string; request: Omit<ApiQuestionRequest, "id"> }[];
+  axes: ApiAxisRequest[];
+  sections: { moduleId: string; request: ApiSectionRequest }[];
+}
+
+// Why a draft cannot go to the API at all.
+export type PayloadRefusal = "language"; // a language the API does not have (de)
+
+export type SurveyPayloadResult =
+  | { ok: true; payload: SurveyPayload }
+  | { ok: false; reason: PayloadRefusal };
+
+export type PublicationStatus = "draft" | "in_review" | "approved";
+
+// What the API holds of one draft: the survey, the API ids of its parts, and
+// the payload that copy was built from, so the next send changes only what
+// differs. Every copy gets ids of its own - the API's ids are unique across
+// surveys, and a draft copied from an API quiz carries that quiz's ids.
+// `sent` is null when a send broke off half way: the copy is then not
+// trusted, and the next send makes a new survey.
+export interface PublicationLink {
+  draftId: string;
+  surveyId: string;
+  status: PublicationStatus;
+  isPublic: boolean;
+  reviewNote?: string;
+  sent: SurveyPayload | null;
+  ids: Record<string, string>; // draft category, orientation, axis id -> API id
+  questionIds: Record<string, string>; // draft question id -> API question id
+  sectionIds: Record<string, string>; // draft module id -> API section id
+  orphanedSurveyIds: string[]; // earlier copies that could not be updated
+}
+
+// Where the links are kept: beside the drafts, keyed by the draft id.
+export interface PublicationLinks {
+  get(draftId: string): Promise<PublicationLink | undefined>;
+  put(link: PublicationLink): Promise<void>;
+  remove(draftId: string): Promise<void>;
+  list(): Promise<PublicationLink[]>;
+}
+
+export type RemoteError =
+  | "signed-out" // no session, or the account could not be read
+  | "admin" // the editor never writes surveys as an admin (see the remote)
+  | "forbidden" // the API refuses creators (before API #436)
+  | "language" // the quiz has a language the API does not have
+  | "not-draft" // the API copy is not in the status the change starts from
+  | "refused" // the API rejected a request (validation, policy)
+  | "unreachable"; // no answer, a timeout, a server error
+
+export type RemoteResult<T> =
+  | { ok: true; value: T }
+  | { ok: false; error: RemoteError; link?: PublicationLink }; // `link`: what is left of a send that broke off
+
+export interface RemoteStatus {
+  surveyId: string;
+  status: PublicationStatus;
+  isPublic: boolean;
+  reviewNote?: string;
+}
+
+// Everything the editor does on the API. The only implementation that calls
+// the API is `createSurveyApiRemote`.
+export interface DraftRemote {
+  publish(
+    draft: QuizDraft,
+    link?: PublicationLink,
+  ): Promise<RemoteResult<PublicationLink>>; // write or update the copy, then IN_REVIEW
+  withdraw(link: PublicationLink): Promise<RemoteResult<PublicationLink>>; // IN_REVIEW -> DRAFT
+  statuses(): Promise<RemoteResult<RemoteStatus[]>>; // the account's surveys
+}

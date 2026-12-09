@@ -7,18 +7,24 @@ import { ACTION_CLASS_NAME } from "./EditorSaveStatus.constants";
 import type { EditorSaveStatusProps } from "./EditorSaveStatus.types";
 
 // The line under the title: where the draft stands and whether it is saved -
-// "Szkic · zapisano", "Gotowe do wysłania · zapisano", "Zapisywanie…",
-// "Czeka na sprawdzenie", or "Nie zapisano" with a retry and an export of the
-// version in memory. A conflict is explained by its own modal; the line only
-// offers the export.
+// saved, saving, waiting for review, or not saved with a retry and an export
+// of the version in memory. A conflict is explained by its own modal; the
+// line only offers the export. A send the API did not take leaves the draft
+// saved: the line says it was not sent, and why when the author can act on
+// it; a withdrawal it did not take, that the quiz still waits.
 export const EditorSaveStatus = ({
   saveStatus,
   quizStatus,
   isReady,
+  error,
   onRetry,
   onExport,
 }: EditorSaveStatusProps) => {
   const isFailed = saveStatus === "failed" || saveStatus === "conflict";
+  const isNotSent =
+    quizStatus === "draft" &&
+    saveStatus === "saved" &&
+    (error === "remote" || error === "unsupported-language");
 
   return (
     <p
@@ -29,6 +35,11 @@ export const EditorSaveStatus = ({
         <span className="flex items-center gap-1.5 font-bold text-gi-orange-hover">
           <span aria-hidden className="size-1.5 rounded-full bg-current" />
           <Trans>Czeka na sprawdzenie</Trans>
+        </span>
+      )}
+      {quizStatus === "in_review" && error === "remote" && (
+        <span className="font-bold text-gi-red">
+          <Trans>Nie wycofano - spróbuj za chwilę</Trans>
         </span>
       )}
       {quizStatus !== "in_review" && isFailed && (
@@ -58,7 +69,18 @@ export const EditorSaveStatus = ({
         (saveStatus === "saving" || saveStatus === "unsaved") && (
           <Trans>Zapisywanie…</Trans>
         )}
-      {quizStatus !== "in_review" && saveStatus === "saved" && (
+      {isNotSent && (
+        <span className="font-bold text-gi-red">
+          {error === "unsupported-language" ? (
+            <Trans>
+              Nie wysłano: języka niemieckiego nie da się jeszcze wysłać
+            </Trans>
+          ) : (
+            <Trans>Nie wysłano do sprawdzenia - spróbuj za chwilę</Trans>
+          )}
+        </span>
+      )}
+      {quizStatus !== "in_review" && saveStatus === "saved" && !isNotSent && (
         <span className="flex items-center gap-1.5">
           {isReady && (
             <span

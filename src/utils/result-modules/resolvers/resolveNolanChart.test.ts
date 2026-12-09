@@ -2,9 +2,14 @@ import { describe, expect, it } from "vitest";
 
 import type { ResolutionContext, ResultModule } from "@/types/results";
 import {
+  CONSISTENT_ANSWERS,
+  CONTRADICTORY_ANSWERS,
+} from "@/utils/compass/region/region.fixtures";
+import {
   moduleQuiz,
   moduleQuizContext,
 } from "@/utils/result-modules/resolveResult.fixtures";
+import { identityQuiz } from "@/utils/running-state/identityQuiz.fixtures";
 import { createResultModule } from "@/utils/vitest/results/createResultModule";
 import { createSurveyAxis } from "@/utils/vitest/survey/createSurveyAxis";
 
@@ -249,6 +254,51 @@ describe("resolveNolanChart()", () => {
 
       expect(resolved).toBeDefined();
       expect(resolved).not.toHaveProperty("contributions");
+    });
+  });
+
+  // The identity quiz's compass, with its two compass axes.
+  describe("given a saved result of the identity quiz", () => {
+    const resolveIdentity = (answers: typeof CONTRADICTORY_ANSWERS) =>
+      resolveNolanChart(
+        createResultModule("compass", "nolan_chart", {
+          axisIds: [
+            "8bd5f826-1aed-409b-8a6e-da4a76189c03",
+            "092ea01d-2d31-4ee2-ae30-deffa1c7c096",
+          ],
+        }),
+        {
+          survey: identityQuiz,
+          result: {
+            id: "57046c94-27f8-459b-9a4a-5343da31f335",
+            scores: {},
+            answers,
+          },
+        },
+      );
+
+    it("adds the region of its position when its answers are spread", () => {
+      const resolved = resolveIdentity(CONTRADICTORY_ANSWERS);
+
+      expect(resolved?.region?.length).toBeGreaterThanOrEqual(3);
+    });
+
+    it("zooms the map of the dialog out to hold the whole region", () => {
+      const resolved = resolveIdentity(CONTRADICTORY_ANSWERS);
+      const window = resolved?.contributions?.window;
+
+      for (const { x, y } of resolved?.region ?? []) {
+        expect(Math.abs(x - (window?.centre.x ?? 0))).toBeLessThanOrEqual(
+          (window?.half ?? 0) + 1e-9,
+        );
+        expect(Math.abs(y - (window?.centre.y ?? 0))).toBeLessThanOrEqual(
+          (window?.half ?? 0) + 1e-9,
+        );
+      }
+    });
+
+    it("adds no region when its answers agree, so the map draws the halo", () => {
+      expect(resolveIdentity(CONSISTENT_ANSWERS)).not.toHaveProperty("region");
     });
   });
 });

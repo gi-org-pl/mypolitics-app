@@ -36,7 +36,7 @@ describe("<ArchetypeView />", () => {
       expect(getRowNames()).toEqual([]);
     });
 
-    it("renders nothing, not even the divider, without a short description", () => {
+    it("draws an empty view, not even the divider, without a short description", () => {
       const { container } = renderWithI18n(
         <ArchetypeView
           openView="summary"
@@ -44,7 +44,21 @@ describe("<ArchetypeView />", () => {
         />,
       );
 
-      expect(container).toBeEmptyDOMElement();
+      expect(container.querySelector("hr")).toBeNull();
+      expect(
+        container.querySelector('[data-swap-view="empty"]'),
+      ).toBeEmptyDOMElement();
+    });
+
+    it("keeps the divider in place across the views", () => {
+      const { container } = renderWithI18n(
+        <ArchetypeView openView="ranking" content={CONTENT} />,
+      );
+
+      expect(container.querySelector("hr")).toHaveAttribute(
+        "data-motion-id",
+        "archetype-divider",
+      );
     });
   });
 
@@ -88,6 +102,31 @@ describe("<ArchetypeView />", () => {
       expect(
         screen.getByRole("img", { name: "Gamma: 40%, porównanie z Ania: 90%" }),
       ).toBeVisible();
+    });
+  });
+
+  describe("given the ranking of a group", () => {
+    it("passes the group to the rows", () => {
+      renderWithI18n(
+        <ArchetypeView
+          openView="ranking"
+          content={CONTENT}
+          comparisons={[
+            {
+              orientation: { id: "ania", type: "person", name: "Ania" },
+              values: { gamma: 90 },
+            },
+            {
+              orientation: { id: "bartek", type: "person", name: "Bartek" },
+              values: { gamma: 20, beta: 10 },
+            },
+          ]}
+        />,
+      );
+
+      expect(screen.getAllByTestId("universal-axis-group-marker")).toHaveLength(
+        3,
+      );
     });
   });
 

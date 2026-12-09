@@ -4,12 +4,12 @@ import { fireEvent, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import { AXIS_LINE_BACKGROUND_CLASS_NAME } from "@/constants/axis";
-import { FADE_IN_CLASS_NAME } from "@/constants/motion";
 import type { Orientation } from "@/types/orientation";
 import { createOrientation } from "@/utils/vitest/createOrientation";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 import { MultiAxisChart } from "./MultiAxisChart";
 import type {
+  AxisComparison,
   AxisGroup,
   AxisPair,
   MultiAxisChartProps,
@@ -380,18 +380,15 @@ describe("<MultiAxisChart />", () => {
       expect(getCloseControl("Światopogląd")).toHaveFocus();
     });
 
-    it("measures nothing", () => {
-      const getBoundingClientRect = vi.spyOn(
-        Element.prototype,
-        "getBoundingClientRect",
-      );
+    it("does not scroll the page while the heading of the group stays in the window", () => {
+      const scrollBy = vi.fn();
 
+      vi.stubGlobal("scrollBy", scrollBy);
       renderChart();
       fireEvent.click(getOpenControl("Światopogląd"));
 
-      expect(getBoundingClientRect).not.toHaveBeenCalled();
-
-      getBoundingClientRect.mockRestore();
+      expect(scrollBy).not.toHaveBeenCalled();
+      vi.unstubAllGlobals();
     });
   });
 
@@ -457,7 +454,7 @@ describe("<MultiAxisChart />", () => {
 
       rerender([foreignPolicy]);
 
-      expect(screen.getByRole("list").parentElement).toHaveFocus();
+      expect(screen.getByRole("list").closest("[tabindex='-1']")).toHaveFocus();
     });
 
     it("returns to the list when the group is left with one axis", () => {
@@ -541,6 +538,36 @@ describe("<MultiAxisChart />", () => {
         },
       });
 
+      expect(
+        screen.queryByTestId("universal-axis-comparison-image"),
+      ).not.toBeInTheDocument();
+    });
+  });
+
+  describe("given every other of a group", () => {
+    const comparisons: AxisComparison[] = [
+      { orientation: friend, values: { worldview: 90, force: 20 } },
+      {
+        orientation: { ...friend, id: "second", name: "Bartek" },
+        values: { worldview: 10 },
+      },
+    ];
+
+    it("draws everyone with a value of an axis as a marker on its bar, closed and open", () => {
+      renderChart({ comparison: comparisons[0], comparisons });
+
+      // Closed: the headline bar of the worldview group has both.
+      expect(screen.getAllByTestId("universal-axis-group-marker")).toHaveLength(
+        2,
+      );
+
+      fireEvent.click(getOpenControl("Światopogląd"));
+
+      // Open: both on the worldview bar, the one with a value on the force
+      // bar, nobody on the faith bar.
+      expect(screen.getAllByTestId("universal-axis-group-marker")).toHaveLength(
+        3,
+      );
       expect(
         screen.queryByTestId("universal-axis-comparison-image"),
       ).not.toBeInTheDocument();
@@ -834,20 +861,22 @@ describe("<MultiAxisChart />", () => {
   });
 
   describe("when a group is opened and closed again", () => {
-    it("fades in the open group, then the list of groups", () => {
+    it("marks the heading of the group alike in the list and in the open group, so that it travels from one place to the other", () => {
       renderChart();
+
+      expect(
+        within(getGroups()[0])
+          .getByText("Światopogląd")
+          .closest("[data-motion-id]"),
+      ).toHaveAttribute("data-motion-id", "group-worldview");
 
       fireEvent.click(getOpenControl("Światopogląd"));
 
-      expect(screen.getByTestId("multi-axis-chart-open-group")).toHaveClass(
-        ...FADE_IN_CLASS_NAME.split(" "),
-      );
-
-      fireEvent.click(getCloseControl("Światopogląd"));
-
-      expect(getGroups()[0].closest("ul")).toHaveClass(
-        ...FADE_IN_CLASS_NAME.split(" "),
-      );
+      expect(
+        within(screen.getByTestId("multi-axis-chart-open-group"))
+          .getByText("Światopogląd")
+          .closest("[data-motion-id]"),
+      ).toHaveAttribute("data-motion-id", "group-worldview");
     });
   });
 });

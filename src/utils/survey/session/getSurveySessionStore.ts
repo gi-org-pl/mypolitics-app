@@ -13,6 +13,7 @@ import type {
 } from "@/types/survey";
 import { getSafeSessionStorage } from "@/utils/storage/getSafeSessionStorage";
 import { toJsonStorage } from "@/utils/storage/toJsonStorage";
+import { takeHandedOverAnswerInto } from "@/utils/survey/hand-over/takeHandedOverAnswerInto";
 
 import { getSessionStorageKey } from "./getSessionStorageKey";
 import { restoreSession } from "./restoreSession";
@@ -35,10 +36,14 @@ const stores = new Map<string, SurveySessionStore>();
 // storage: `restoredSession` is that session, and is absent for a session
 // created on this page. The identifier of a new session is random, so a
 // session with the identifier of the record is the record.
+//
+// An answer to the first question that another page handed over - the home
+// page asks the identity quiz's first one - is taken whenever the store is
+// asked for, so it reaches a store made earlier on this page as well.
 export const getSurveySessionStore = (survey: Survey): SurveySessionStore => {
   const knownStore = stores.get(survey.id);
 
-  if (knownStore) return knownStore;
+  if (knownStore) return takeHandedOverAnswerInto(knownStore, survey);
 
   const name = getSessionStorageKey(survey.id);
   const textStorage = getSafeSessionStorage();
@@ -65,5 +70,5 @@ export const getSurveySessionStore = (survey: Survey): SurveySessionStore => {
 
   stores.set(survey.id, store);
 
-  return store;
+  return takeHandedOverAnswerInto(store, survey);
 };

@@ -7,10 +7,14 @@ import {
   waitFor,
   within,
 } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { MemoryRouter } from "react-router";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { QUIZ_PROJECT_IDS } from "@/constants/survey";
 import { getResult } from "@/services/api/client/getResult";
 import { type ResultLoadResult, ResultLoadStatus } from "@/types/survey";
+import { rememberOwnResult } from "@/utils/comparison/own-results/rememberOwnResult";
+import { getComparisonStorage } from "@/utils/comparison/people/getComparisonStorage";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { ResultsComparison } from "./ResultsComparison";
@@ -18,7 +22,9 @@ import {
   FRIEND_ID,
   moduleFriendResult,
   moduleOrientations,
+  moduleSecondFriendResult,
   moduleTaker,
+  SECOND_FRIEND_ID,
   TAKER_ID,
 } from "./ResultsComparison.fixtures";
 import type { ResultsComparisonProps } from "./ResultsComparison.types";
@@ -40,8 +46,11 @@ const getTab = (name: string) => screen.getByRole("tab", { name });
 const getField = () => screen.getByRole("textbox", { name: FRIEND_FIELD });
 const queryBar = () => screen.queryByRole("region", { name: "Zgodność" });
 const queryQuestions = () => screen.queryByRole("list", { name: "Pytania" });
-const getQuestionRows = () =>
-  within(queryQuestions() as HTMLElement).getAllByRole("button");
+// What a screen reader hears of everyone's answers, one entry per row.
+const getAnswerWords = () =>
+  within(queryQuestions() as HTMLElement)
+    .getAllByTestId("answer-words")
+    .map((words) => words.textContent);
 
 const enterId = (text: string) =>
   fireEvent.change(getField(), { target: { value: text } });
@@ -71,6 +80,7 @@ const deferRead = () => {
 
 describe("<ResultsComparison />", () => {
   beforeEach(() => {
+    localStorage.clear();
     getResultMock.mockReset();
     getResultMock.mockResolvedValue(READY);
   });
@@ -288,8 +298,12 @@ describe("<ResultsComparison />", () => {
         expect(
           screen.getByRole("searchbox", { name: "Szukaj po nazwie" }),
         ).toBeVisible();
+        // The closest first: the taker answers as the socialist on three
+        // questions of three, and as the liberal on one of four.
         expect(
-          screen.getAllByRole("listitem").map((item) => item.textContent),
+          screen
+            .getAllByTestId("orientation-name")
+            .map((name) => name.textContent),
         ).toEqual(["Socjalista", "Liberał"]);
       });
 
@@ -321,7 +335,9 @@ describe("<ResultsComparison />", () => {
         });
 
         expect(
-          screen.getAllByRole("listitem").map((item) => item.textContent),
+          screen
+            .getAllByTestId("orientation-name")
+            .map((name) => name.textContent),
         ).toEqual(["Liberał"]);
       });
     });
@@ -351,34 +367,37 @@ describe("<ResultsComparison />", () => {
 
   describe("while a comparison runs", () => {
     describe("given a comparison with a friend", () => {
-      it("shows the agreement bar on top: the friend by the word for one, the score in words, and the control that ends it", async () => {
+      it("shows the summary on top: the two people, the score in a sentence, the split of the questions, and the control that ends it", async () => {
         renderComparison();
 
         await compareWithFriend();
 
         const bar = within(queryBar() as HTMLElement);
 
+        expect(bar.getByRole("img", { name: "Ty" })).toBeInTheDocument();
+        expect(bar.getByRole("img", { name: "Znajomy" })).toBeInTheDocument();
         expect(bar.getByText("Znajomy")).toBeVisible();
         // The two chose the same answer of one question of the four both
         // answered.
-        expect(
-          bar.getByRole("img", { name: "Znajomy: 25%" }),
-        ).toBeInTheDocument();
+        expect(bar.getByText("Zgadzacie się w 25%")).toBeVisible();
+        expect(bar.getByText("1 taka sama odpowiedź")).toBeVisible();
+        expect(bar.getByText("3 różne")).toBeVisible();
         expect(
           bar.getByRole("button", { name: "Cofnij porównanie" }),
         ).toBeEnabled();
       });
 
-      it("shows two views under the bar, the results first: the switch, and the results view", async () => {
+      it("shows three views under the bar, the results first: the switch, and the results view", async () => {
         renderComparison();
 
         await compareWithFriend();
 
         expect(
           screen.getAllByRole("tab").map((tab) => tab.textContent),
-        ).toEqual(["Wyniki", "Pytania"]);
+        ).toEqual(["Wyniki", "Pytania", "Podsumowanie"]);
         expect(getTab("Wyniki")).toHaveAttribute("aria-selected", "true");
         expect(screen.getAllByRole("region")[0]).toBe(queryBar());
+        // The summary and every module: the cards are in the overview.
         expect(screen.getAllByRole("region")).toHaveLength(
           moduleTaker.resolved.modules.length + 1,
         );
@@ -395,12 +414,15 @@ describe("<ResultsComparison />", () => {
         expect(
           within(queryQuestions() as HTMLElement).getAllByRole("listitem"),
         ).toHaveLength(moduleTaker.survey.questions.length);
-        expect(screen.getAllByRole("region")).toEqual([queryBar()]);
+        expect(
+          screen.getAllByRole("region").map((region) => region.ariaLabel),
+        ).toEqual(["Zgodność"]);
 
-        fireEvent.click(getQuestionRows()[0]);
-
-        expect(screen.getByRole("group", { name: "Znajomy" })).toBeVisible();
-        expect(screen.getByRole("group", { name: "Ty" })).toBeVisible();
+        expect(
+          getAnswerWords().every((words) =>
+            /^Ty: .+\. Znajomy: .+\.\s*$/.test(words ?? ""),
+          ),
+        ).toBe(true);
       });
 
       it("shows the results again when that view is chosen back", async () => {
@@ -411,9 +433,39 @@ describe("<ResultsComparison />", () => {
         fireEvent.click(getTab("Wyniki"));
 
         expect(queryQuestions()).not.toBeInTheDocument();
+        // The summary and every module.
         expect(screen.getAllByRole("region")).toHaveLength(
           moduleTaker.resolved.modules.length + 1,
         );
+      });
+
+      it("shows the closest results and the cards of where the two agree and differ, when the overview is chosen", async () => {
+        renderComparison();
+
+        await compareWithFriend();
+        fireEvent.click(getTab("Podsumowanie"));
+
+        expect(getTab("Podsumowanie")).toHaveAttribute("aria-selected", "true");
+        expect(
+          screen.getAllByRole("region").map((region) => region.ariaLabel),
+        ).toEqual([
+          "Zgodność",
+          "Najbliższy wynik",
+          "Tu się zgadzacie",
+          "Tu się różnicie",
+        ]);
+      });
+
+      it("opens the questions of a card's side from its footer", async () => {
+        renderComparison();
+
+        await compareWithFriend();
+        fireEvent.click(getTab("Podsumowanie"));
+        fireEvent.click(
+          screen.getByRole("button", { name: /Wszystkie różnice/ }),
+        );
+
+        expect(getTab("Pytania")).toHaveAttribute("aria-selected", "true");
       });
 
       it("draws every module of the taker with the friend laid over it", async () => {
@@ -433,7 +485,7 @@ describe("<ResultsComparison />", () => {
     });
 
     describe("given a comparison with an orientation", () => {
-      it("shows the agreement bar with the name of the orientation and the score", () => {
+      it("shows the summary with the orientation, the score said to the taker, and the questions it answers", () => {
         renderComparison();
 
         pick("Liberał");
@@ -442,39 +494,88 @@ describe("<ResultsComparison />", () => {
 
         // Four questions have an answer that lists the liberal, and the taker
         // chose that answer in one of them, q4.
+        expect(bar.getByRole("img", { name: "Liberał" })).toBeInTheDocument();
+        expect(bar.getByText("Liberał")).toBeVisible();
+        expect(bar.getByText("Zgadzasz się w 25%")).toBeVisible();
         expect(
-          bar.getByRole("img", { name: "Liberał: 25%" }),
-        ).toBeInTheDocument();
-        expect(screen.getByTestId("ranked-row-name")).toHaveTextContent(
-          "Zgodność — Liberał",
-        );
+          bar.getByText(
+            `Odpowiedzi na 4 z ${moduleTaker.survey.questions.length} pytań`,
+          ),
+        ).toBeVisible();
+        expect(
+          bar.queryByText(/takie same|taka sama|takich samych/),
+        ).toBeNull();
       });
 
-      it("shows the questions only, with no choice of view, and no module", () => {
+      it("lays an orientation that answers at least 80% of the quiz over the modules, with every view", () => {
         renderComparison();
 
         pick("Liberał");
 
-        expect(screen.getAllByRole("region")).toEqual([queryBar()]);
-        expect(screen.queryByRole("tab")).not.toBeInTheDocument();
+        expect(
+          screen.getAllByRole("tab").map((tab) => tab.textContent),
+        ).toEqual(["Wyniki", "Pytania", "Podsumowanie"]);
+        expect(getTab("Wyniki")).toHaveAttribute("aria-selected", "true");
+      });
+
+      it("offers the closest other orientations of its type as a quick switch, and the picker", () => {
+        renderComparison();
+
+        pick("Liberał");
+
+        const quick = within(
+          screen.getByRole("navigation", { name: "Inne orientacje" }),
+        );
+
+        expect(quick.getByRole("button", { name: /^Liberał/ })).toHaveAttribute(
+          "aria-pressed",
+          "true",
+        );
+
+        fireEvent.click(quick.getByRole("button", { name: /^Socjalista/ }));
+
+        expect(
+          within(queryBar() as HTMLElement).getByText("Socjalista"),
+        ).toBeVisible();
+
+        fireEvent.click(screen.getByRole("button", { name: "Wszystkie" }));
+
+        expect(queryBar()).not.toBeInTheDocument();
+        expect(getTab("Z orientacją")).toHaveAttribute("aria-selected", "true");
+      });
+
+      it("shows the questions first, the overview beside them, and no module, below 80%", () => {
+        renderComparison();
+
+        pick("Socjalista");
+
+        expect(
+          screen.getAllByRole("region").map((region) => region.ariaLabel),
+        ).toEqual(["Zgodność"]);
+        expect(
+          screen.getAllByRole("tab").map((tab) => tab.textContent),
+        ).toEqual(["Pytania", "Podsumowanie"]);
+        expect(getTab("Pytania")).toHaveAttribute("aria-selected", "true");
         expect(
           within(queryQuestions() as HTMLElement).getAllByRole("listitem"),
         ).toHaveLength(moduleTaker.survey.questions.length);
       });
 
-      it("shows the answers the orientation stands for beside the answer of the taker, when a question is opened", () => {
+      it("shows the answers the orientation stands for beside the answer of the taker in every row", () => {
         renderComparison();
 
-        pick("Liberał");
-        fireEvent.click(getQuestionRows()[0]);
+        pick("Socjalista");
 
-        expect(screen.getByRole("group", { name: "Liberał" })).toBeVisible();
-        expect(screen.getByRole("group", { name: "Ty" })).toBeVisible();
+        expect(
+          getAnswerWords().every((words) =>
+            /^Ty: .+\. Socjalista: .+\.\s*$/.test(words ?? ""),
+          ),
+        ).toBe(true);
       });
     });
 
     describe("given a comparison with no score", () => {
-      it("draws the bar without a value", () => {
+      it("says that nothing can be compared", () => {
         renderComparison({
           result: { ...moduleTaker.result, answers: [] },
         });
@@ -482,10 +583,10 @@ describe("<ResultsComparison />", () => {
         pick("Liberał");
 
         expect(
-          within(queryBar() as HTMLElement).getByRole("img", {
-            name: "Brak wyniku",
-          }),
-        ).toBeInTheDocument();
+          within(queryBar() as HTMLElement).getByText(
+            "Nie ma pytań do porównania",
+          ),
+        ).toBeVisible();
       });
     });
 
@@ -529,8 +630,8 @@ describe("<ResultsComparison />", () => {
           screen.getAllByRole("region", { name: "Zgodność" }),
         ).toHaveLength(1);
         expect(
-          within(queryBar() as HTMLElement).getByTestId("ranked-row-name"),
-        ).toHaveTextContent("Zgodność — Znajomy");
+          within(queryBar() as HTMLElement).getByText("Zgadzacie się w 25%"),
+        ).toBeVisible();
       });
     });
   });
@@ -542,13 +643,14 @@ describe("<ResultsComparison />", () => {
       getField().focus();
       await compareWithFriend();
 
-      expect(container.firstElementChild).toHaveFocus();
+      // The focus moves in an effect after the content is drawn.
+      await waitFor(() => expect(container.firstElementChild).toHaveFocus());
 
       fireEvent.click(
         screen.getByRole("button", { name: "Cofnij porównanie" }),
       );
 
-      expect(container.firstElementChild).toHaveFocus();
+      await waitFor(() => expect(container.firstElementChild).toHaveFocus());
     });
 
     it("moves the focus to a comparison asked for from a card, also when it replaces one that runs", async () => {
@@ -583,17 +685,387 @@ describe("<ResultsComparison />", () => {
     });
   });
 
-  describe("nothing about the friend", () => {
-    it("is stored or put in the address", async () => {
+  describe("the friend", () => {
+    it("is kept in this browser only, never in the address or on the screen as an identifier", async () => {
       const address = window.location.href;
 
       renderComparison();
       await compareWithFriend();
 
-      expect(window.localStorage).toHaveLength(0);
+      // The comparison is written in an effect after it is drawn.
+      await waitFor(() => expect(window.localStorage).toHaveLength(1));
       expect(window.sessionStorage).toHaveLength(0);
       expect(window.location.href).toBe(address);
       expect(document.body).not.toHaveTextContent(FRIEND_ID);
+    });
+  });
+
+  describe("given a comparison with a friend", () => {
+    beforeEach(() => {
+      getResultMock.mockImplementation(async (id) =>
+        id === SECOND_FRIEND_ID
+          ? {
+              status: ResultLoadStatus.Ready,
+              result: moduleSecondFriendResult,
+            }
+          : READY,
+      );
+    });
+
+    it("adds one more friend through the place for one more person", async () => {
+      renderComparison();
+      await compareWithFriend();
+
+      fireEvent.click(screen.getByRole("button", { name: "Dodaj osobę" }));
+      fireEvent.change(
+        within(
+          screen.getByRole("region", { name: "Dodaj znajomego" }),
+        ).getByRole("textbox", { name: FRIEND_FIELD }),
+        { target: { value: SECOND_FRIEND_ID } },
+      );
+
+      await waitFor(() =>
+        expect(
+          within(queryBar() as HTMLElement).getByText("i 2 osoby"),
+        ).toBeVisible(),
+      );
+      expect(
+        screen.queryByRole("region", { name: "Dodaj znajomego" }),
+      ).not.toBeInTheDocument();
+      expect(
+        within(screen.getByRole("list", { name: "Znajomi w porównaniu" }))
+          .getAllByRole("listitem")
+          .map((item) => item.textContent),
+      ).toEqual(["Znajomy A", "Znajomy B"]);
+    });
+
+    it("renames the friend in place, with the keyboard", async () => {
+      renderComparison();
+      await compareWithFriend();
+
+      fireEvent.click(
+        screen.getByRole("button", { name: "Zmień nazwę: Znajomy" }),
+      );
+      fireEvent.change(
+        screen.getByRole("textbox", { name: "Nazwa: Znajomy" }),
+        {
+          target: { value: "Ola" },
+        },
+      );
+      fireEvent.submit(screen.getByRole("textbox", { name: "Nazwa: Znajomy" }));
+
+      expect(within(queryBar() as HTMLElement).getByText("Ola")).toBeVisible();
+      expect(
+        screen.getByRole("button", { name: "Zmień nazwę: Ola" }),
+      ).toHaveFocus();
+    });
+
+    it("closes the entry of one more friend without adding anyone", async () => {
+      renderComparison();
+      await compareWithFriend();
+
+      fireEvent.click(screen.getByRole("button", { name: "Dodaj osobę" }));
+
+      expect(
+        within(
+          screen.getByRole("region", { name: "Dodaj znajomego" }),
+        ).getByRole("textbox", { name: FRIEND_FIELD }),
+      ).toHaveFocus();
+
+      fireEvent.click(screen.getByRole("button", { name: "Anuluj" }));
+
+      expect(
+        screen.queryByRole("region", { name: "Dodaj znajomego" }),
+      ).not.toBeInTheDocument();
+      expect(queryBar()?.parentElement).toHaveFocus();
+      expect(screen.getByRole("button", { name: "Dodaj osobę" })).toBeVisible();
+    });
+  });
+
+  describe("saving a comparison with friends as a link", () => {
+    afterEach(() => {
+      vi.unstubAllGlobals();
+    });
+
+    it("copies the address of the comparison, with identifiers only, and says so in place", async () => {
+      const writeText = vi.fn(async () => undefined);
+
+      vi.stubGlobal("navigator", { clipboard: { writeText } });
+      renderComparison();
+      await compareWithFriend();
+
+      await act(async () =>
+        fireEvent.click(
+          screen.getByRole("button", { name: "Zapisz jako link" }),
+        ),
+      );
+
+      expect(writeText).toHaveBeenCalledWith(
+        `${window.location.origin}/results/${TAKER_ID}?compare=${TAKER_ID}.${FRIEND_ID}`,
+      );
+      expect(
+        screen.getByRole("button", { name: "Link skopiowany" }),
+      ).toBeVisible();
+    });
+
+    it("writes the link out to copy by hand when the browser refuses", async () => {
+      vi.stubGlobal("navigator", {
+        clipboard: {
+          writeText: async () => {
+            throw new Error("refused");
+          },
+        },
+      });
+      renderComparison();
+      await compareWithFriend();
+
+      await act(async () =>
+        fireEvent.click(
+          screen.getByRole("button", { name: "Zapisz jako link" }),
+        ),
+      );
+
+      expect(
+        screen.getByText(
+          `${window.location.origin}/results/${TAKER_ID}?compare=${TAKER_ID}.${FRIEND_ID}`,
+        ),
+      ).toBeVisible();
+      expect(
+        screen.getByText(
+          "Nie udało się skopiować. Zaznacz link i skopiuj go ręcznie.",
+        ),
+      ).toBeVisible();
+    });
+
+    it("offers no link for an orientation", () => {
+      renderComparison();
+      pick("Liberał");
+
+      expect(
+        screen.queryByRole("button", { name: "Zapisz jako link" }),
+      ).not.toBeInTheDocument();
+    });
+  });
+
+  describe("given a link opened by someone who is not in it", () => {
+    const LINK_IDS = [TAKER_ID, FRIEND_ID, SECOND_FRIEND_ID];
+    const LINK = LINK_IDS.map((resultId) => ({ resultId }));
+
+    beforeEach(() => {
+      getResultMock.mockImplementation(async (id) =>
+        id === SECOND_FRIEND_ID
+          ? {
+              status: ResultLoadStatus.Ready,
+              result: moduleSecondFriendResult,
+            }
+          : READY,
+      );
+    });
+
+    const renderLink = (props: Partial<ResultsComparisonProps> = {}) =>
+      renderWithI18n(
+        <MemoryRouter>
+          <ResultsComparison {...moduleTaker} linkPeople={LINK} {...props} />
+        </MemoryRouter>,
+      );
+
+    it("compares everyone of the link by neutral names, nobody being Ty", async () => {
+      renderLink();
+
+      await waitFor(() => expect(queryBar()).toBeInTheDocument());
+
+      expect(
+        within(queryBar() as HTMLElement).getByTestId("summary-names"),
+      ).toHaveTextContent("Znajomy A i 2 osoby");
+      expect(
+        within(queryBar() as HTMLElement)
+          .getAllByTestId("person-avatar")
+          .slice(0, 3)
+          .map((avatar) => avatar.getAttribute("aria-label")),
+      ).toEqual(["Znajomy A", "Znajomy B", "Znajomy C"]);
+      expect(queryBar()).not.toHaveTextContent("Ty");
+      expect(getResultMock).not.toHaveBeenCalledWith(
+        TAKER_ID,
+        expect.anything(),
+      );
+    });
+
+    it("calls the people by the names the link gives them", async () => {
+      renderLink({
+        linkPeople: [
+          { resultId: TAKER_ID },
+          { resultId: FRIEND_ID, name: "Ola" },
+          { resultId: SECOND_FRIEND_ID },
+        ],
+      });
+
+      await waitFor(() => expect(queryBar()).toBeInTheDocument());
+
+      expect(
+        within(queryBar() as HTMLElement)
+          .getAllByTestId("person-avatar")
+          .slice(0, 3)
+          .map((avatar) => avatar.getAttribute("aria-label")),
+      ).toEqual(["Znajomy A", "Ola", "Znajomy C"]);
+    });
+
+    it("keeps its copy under the link, not under the result", async () => {
+      renderLink();
+
+      await waitFor(() => expect(queryBar()).toBeInTheDocument());
+
+      expect(
+        localStorage.getItem(
+          `mypolitics:comparison:link:${LINK_IDS.join(".")}`,
+        ),
+      ).not.toBeNull();
+      expect(
+        localStorage.getItem(`mypolitics:comparison:${TAKER_ID}`),
+      ).toBeNull();
+    });
+
+    it("offers to add the own result this browser knows, compared with everyone", async () => {
+      const ownId = "6b7c8d9e-0f1a-4b2c-9d4e-5f6a7b8c9d0e";
+
+      rememberOwnResult(getComparisonStorage(), {
+        surveyId: moduleTaker.survey.id,
+        resultId: ownId,
+      });
+      renderLink();
+
+      await waitFor(() => expect(queryBar()).toBeInTheDocument());
+
+      expect(
+        within(
+          screen.getByRole("region", { name: "Dołącz do porównania" }),
+        ).getByRole("link", { name: "Dodaj swój wynik" }),
+      ).toHaveAttribute(
+        "href",
+        `/results/${ownId}?compare=${ownId}.${LINK_IDS.join(".")}`,
+      );
+    });
+
+    it("offers the quiz when this browser knows no own result of it", async () => {
+      renderWithI18n(
+        <MemoryRouter>
+          <ResultsComparison
+            {...moduleTaker}
+            survey={{
+              ...moduleTaker.survey,
+              projectId: QUIZ_PROJECT_IDS.mypolitics,
+            }}
+            linkPeople={LINK}
+          />
+        </MemoryRouter>,
+      );
+
+      await waitFor(() => expect(queryBar()).toBeInTheDocument());
+
+      expect(
+        screen.getByRole("link", { name: "Rozwiąż quiz i dołącz" }),
+      ).toHaveAttribute(
+        "href",
+        `/surveys/mypolitics?compare=${LINK_IDS.join(".")}`,
+      );
+    });
+
+    it("names whoever of the link cannot be read, and compares the others", async () => {
+      getResultMock.mockImplementation(async (id) =>
+        id === SECOND_FRIEND_ID ? { status: ResultLoadStatus.NotFound } : READY,
+      );
+      renderLink();
+
+      await waitFor(() => expect(queryBar()).toBeInTheDocument());
+
+      expect(
+        screen.getByText("Nie udało się wczytać wyniku: Znajomy C"),
+      ).toBeVisible();
+      expect(
+        within(queryBar() as HTMLElement).getByTestId("summary-names"),
+      ).toHaveTextContent("Znajomy A i Znajomy B");
+    });
+  });
+
+  describe("given a link opened on a result of this browser", () => {
+    it("adds its people to the comparison kept for the result, with the viewer as Ty, and lets the link go", async () => {
+      const keptWhenLetGo: boolean[] = [];
+      const onLinkUsed = vi.fn(() => {
+        keptWhenLetGo.push(
+          (
+            localStorage.getItem(`mypolitics:comparison:${TAKER_ID}`) ?? ""
+          ).includes(FRIEND_ID),
+        );
+      });
+
+      rememberOwnResult(getComparisonStorage(), {
+        surveyId: moduleTaker.survey.id,
+        resultId: TAKER_ID,
+      });
+      renderComparison({
+        linkPeople: [{ resultId: TAKER_ID }, { resultId: FRIEND_ID }],
+        onLinkUsed,
+      });
+
+      await waitFor(() => expect(queryBar()).toBeInTheDocument());
+
+      expect(
+        within(queryBar() as HTMLElement).getByTestId("summary-names"),
+      ).toHaveTextContent("Ty i Znajomy");
+      expect(onLinkUsed).toHaveBeenCalled();
+      expect(keptWhenLetGo).toEqual([true]);
+      expect(
+        localStorage.getItem(`mypolitics:comparison:${TAKER_ID}`),
+      ).not.toBeNull();
+    });
+  });
+
+  describe("given a group, when a cell of its matrix is chosen", () => {
+    beforeEach(() => {
+      getResultMock.mockImplementation(async (id) =>
+        id === SECOND_FRIEND_ID
+          ? {
+              status: ResultLoadStatus.Ready,
+              result: moduleSecondFriendResult,
+            }
+          : READY,
+      );
+    });
+
+    const openGroup = async () => {
+      renderComparison();
+      await compareWithFriend();
+      fireEvent.click(screen.getByRole("button", { name: "Dodaj osobę" }));
+      fireEvent.change(
+        within(
+          screen.getByRole("region", { name: "Dodaj znajomego" }),
+        ).getByRole("textbox", { name: FRIEND_FIELD }),
+        { target: { value: SECOND_FRIEND_ID } },
+      );
+      await waitFor(() =>
+        expect(
+          within(queryBar() as HTMLElement).getByText("i 2 osoby"),
+        ).toBeVisible(),
+      );
+    };
+
+    it("opens the comparison of the two friends, nobody being Ty, and goes back to the group", async () => {
+      await openGroup();
+      fireEvent.click(getTab("Podsumowanie"));
+      fireEvent.click(
+        screen.getByRole("button", { name: /^Znajomy A i Znajomy B: / }),
+      );
+
+      expect(
+        within(queryBar() as HTMLElement).getByTestId("summary-names"),
+      ).toHaveTextContent("Znajomy A i Znajomy B");
+      expect(screen.queryAllByTestId("pair-matrix-cell")).toHaveLength(0);
+
+      fireEvent.click(screen.getByRole("button", { name: "Wróć do grupy" }));
+
+      expect(
+        within(queryBar() as HTMLElement).getByText("i 2 osoby"),
+      ).toBeVisible();
+      expect(screen.getAllByTestId("pair-matrix-cell")).toHaveLength(3);
     });
   });
 });

@@ -19,6 +19,13 @@ interface ImportMetaEnv {
   // answered by a mock in the browser (local development and the dev site).
   // Anything else = no mock: every request goes to the API.
   readonly VITE_QUIZ_MOCKS?: string;
+  // The address of the legacy app, where a quiz that is not migrated yet is
+  // taken. Unset or blank = the live site (https://mypolitics.pl).
+  readonly VITE_LEGACY_APP_URL?: string;
+  // The site key of the Cloudflare Turnstile widget of the registration (a
+  // public key; the secret stays with the API). Unset or blank = no widget,
+  // and the registration is sent without a captcha token.
+  readonly VITE_TURNSTILE_SITE_KEY?: string;
 }
 
 interface ImportMeta {

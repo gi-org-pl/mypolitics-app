@@ -85,4 +85,16 @@ describe("AuthCard", () => {
       expect(onClose).not.toHaveBeenCalled();
     });
   });
+
+  describe("given no line", () => {
+    it("draws the heading alone", () => {
+      const { container } = renderWithI18n(
+        <AuthCard heading="Ustaw nowe hasło">
+          <p>Treść</p>
+        </AuthCard>,
+      );
+
+      expect(container.querySelectorAll("p")).toHaveLength(1);
+    });
+  });
 });

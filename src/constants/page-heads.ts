@@ -12,9 +12,45 @@ export const HOME_HEAD: PageHead = {
   description: msg`Sprawdź swoje poglądy w darmowych quizach politycznych myPolitics. Poznaj swoją ideologię, najbliższą partię i porównaj wynik ze znajomymi.`,
 };
 
+// Every quiz of the site in one list, with its search and filters.
+export const QUIZ_LIST_HEAD: PageHead = {
+  title: msg`Wszystkie quizy`,
+  description: msg`Wszystkie quizy myPolitics w jednym miejscu: wyborcze i społecznościowe. Wyszukaj quiz, wybierz, czego chcesz się dowiedzieć i ile masz czasu.`,
+};
+
 export const LOGIN_HEAD: PageHead = {
   title: msg`Zaloguj się`,
   description: msg`Zaloguj się do myPolitics lub załóż konto, w którym tworzysz własne quizy. Quizy rozwiążesz bez logowania.`,
+};
+
+export const SIGN_UP_HEAD: PageHead = {
+  title: msg`Załóż konto`,
+  description: msg`Załóż konto w myPolitics, żeby tworzyć własne quizy. Quizy rozwiążesz bez konta.`,
+};
+
+export const PASSWORD_RESET_HEAD: PageHead = {
+  title: msg`Nowe hasło`,
+  description: msg`Nie pamiętasz hasła do myPolitics? Wyślemy link, którym ustawisz nowe hasło do swojego konta.`,
+};
+
+export const VERIFY_EMAIL_HEAD: PageHead = {
+  title: msg`Potwierdź adres e-mail`,
+  description: msg`Potwierdź adres e-mail swojego konta w myPolitics i ustaw hasło, którym będziesz się logować.`,
+};
+
+export const MY_QUIZZES_HEAD: PageHead = {
+  title: msg`Moje quizy`,
+  description: msg`Twoje quizy w jednym miejscu: szkice z tej przeglądarki i quizy z konta, z ich stanem - do poprawy, czekające na sprawdzenie i opublikowane.`,
+};
+
+export const ADMIN_HEAD: PageHead = {
+  title: msg`Moderacja`,
+  description: msg`Panel administratorów myPolitics: sprawdzanie quizów przed publikacją i konta osób, które je tworzą.`,
+};
+
+export const ACCOUNT_HEAD: PageHead = {
+  title: msg`Twoje konto`,
+  description: msg`Twoje konto w myPolitics: jak się logujesz, imię i język wiadomości, Twoje quizy i zaakceptowany Regulamin.`,
 };
 
 export const NOT_FOUND_HEAD: PageHead = {

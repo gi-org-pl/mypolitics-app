@@ -12,8 +12,6 @@ const wrapper = ({ children }: { children: ReactNode }) =>
 describe("useSetupTexts()", () => {
   describe.each([
     ["google", "Dane z konta Google"],
-    ["facebook", "Dane z konta na Facebooku"],
-    ["x", "Dane z konta X"],
   ] as const)("given a sign-in with %s", (provider, words) => {
     it("names the provider in the promise", () => {
       const { result } = renderHook(() => useSetupTexts(provider), {
@@ -31,8 +29,6 @@ describe("useSetupTexts()", () => {
       });
 
       expect(result.current.messages).toEqual({
-        "name-missing": "Wpisz nazwę, którą podpiszemy Twoje quizy.",
-        "name-too-short": "Nazwa musi mieć co najmniej 2 znaki.",
         "age-not-declared":
           "Konto mogą założyć osoby, które mają ukończone 16 lat.",
         "terms-not-accepted":

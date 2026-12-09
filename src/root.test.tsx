@@ -1,11 +1,19 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
+
+import { i18n } from "@lingui/core";
+import { msg } from "@lingui/core/macro";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { createRoutesStub } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { DEFAULT_LANGUAGE } from "./constants/common";
 import { FONT_PRELOAD_LINKS } from "./constants/fonts";
 import { PATHS } from "./constants/paths";
 import { VIEW_VISIT_STORAGE_KEY_PREFIX } from "./constants/storage";
 import App, { HydrateFallback, Layout, links, meta } from "./root";
 import { withParentMeta } from "./utils/document/withParentMeta";
+import { reserveScrollRoom } from "./utils/scroll/reserveScrollRoom";
+import { stubReducedMotion } from "./utils/vitest/stubReducedMotion";
 
 // The session is not what these tests are about: a client that never answers
 // keeps it unknown, so no update arrives after a test has finished.
@@ -130,6 +138,23 @@ describe("root App", () => {
     });
   });
 
+  describe("given the view on screen", () => {
+    afterEach(() => {
+      vi.unstubAllGlobals();
+      document.documentElement.removeAttribute("data-page-transition");
+    });
+
+    it("tells the stylesheet how it came, for the view transitions", () => {
+      stubReducedMotion(false);
+      renderRoot();
+
+      expect(document.documentElement).toHaveAttribute(
+        "data-page-transition",
+        "forward",
+      );
+    });
+  });
+
   describe("when the user follows a link to another page", () => {
     it("replaces the route content and keeps the shell", async () => {
       renderRoot();
@@ -142,6 +167,16 @@ describe("root App", () => {
       expect(screen.queryByText(ROUTE_CONTENT)).not.toBeInTheDocument();
       expect(screen.getByRole("banner")).toBeInTheDocument();
       expect(screen.getByRole("contentinfo")).toBeInTheDocument();
+    });
+
+    it("lets go of the room a fold kept below the page before", async () => {
+      renderRoot();
+      reserveScrollRoom();
+
+      fireEvent.click(screen.getByRole("link", { name: "Regulamin" }));
+
+      expect(await screen.findByText(NEXT_ROUTE_CONTENT)).toBeVisible();
+      expect(document.documentElement.style.minHeight).toBe("");
     });
   });
 });
@@ -279,5 +314,27 @@ describe("root HydrateFallback", () => {
 describe("links of the root route", () => {
   it("preloads the fonts of the first screen", () => {
     expect(links()).toEqual(FONT_PRELOAD_LINKS);
+  });
+});
+
+describe("the catalogue of the root route", () => {
+  it("activates the language of the app, with its own texts", () => {
+    expect(i18n.locale).toBe(DEFAULT_LANGUAGE);
+    expect(i18n._(msg`Rozpocznij quiz`)).toBe("Rozpocznij quiz");
+  });
+
+  // Every catalogue is as big as the messages of the whole app, so only the
+  // one of the app's language may go into the shell (#295, the JavaScript
+  // budget); another is loaded when it is chosen.
+  it("puts no other language's catalogue into the shell", () => {
+    const source = readFileSync(
+      path.join(process.cwd(), "src/root.tsx"),
+      "utf8",
+    );
+    const catalogues = [
+      ...source.matchAll(/^import .* from "\.\/locales\/(\w+)\/messages";$/gm),
+    ].map(([, locale]) => locale);
+
+    expect(catalogues).toEqual([DEFAULT_LANGUAGE]);
   });
 });

@@ -2,7 +2,6 @@ import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-
 import {
   AXIS_LINE_BACKGROUND_CLASS_NAME,
   AXIS_LINE_BORDER_CLASS_NAME,
@@ -11,6 +10,7 @@ import { GLYPH_ADDRESS, PORTRAIT_ADDRESS } from "@/constants/image.fixtures";
 import { FILL_CLASS_NAME, MOVE_CLASS_NAME } from "@/constants/motion";
 import type { AxisEntry } from "@/types/axis";
 import type { Orientation } from "@/types/orientation";
+import { AVATAR_IDENTITIES } from "@/utils/avatar/config/avatarIdentities.fixtures";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 import { UniversalAxis } from "./UniversalAxis";
 
@@ -337,7 +337,10 @@ describe("<UniversalAxis />", () => {
   describe("given a comparison", () => {
     it("renders the hatched band and the other side image", () => {
       renderWithI18n(
-        <UniversalAxis start={entryA(25)} comparison={friendEntry(77)} />,
+        <UniversalAxis
+          start={entryA(25)}
+          comparison={{ orientation: orientationB, value: 77 }}
+        />,
       );
 
       const band = screen.getByTestId("universal-axis-band");
@@ -347,11 +350,26 @@ describe("<UniversalAxis />", () => {
         screen
           .getByTestId("universal-axis-comparison-image")
           .querySelector("img"),
-      ).toHaveAttribute("src", "https://example.com/ania.png");
+      ).toHaveAttribute("src", "https://example.com/b.png");
       expect(
         screen
           .getByTestId("universal-axis-comparison-image")
           .parentElement?.style.getPropertyValue("--axis-position"),
+      ).toBe("77%");
+    });
+
+    it("draws a friend as the person glyph on their tint, not their image", () => {
+      renderWithI18n(
+        <UniversalAxis start={entryA(25)} comparison={friendEntry(77)} />,
+      );
+
+      const image = screen.getByTestId("universal-axis-comparison-image");
+
+      expect(image.querySelector("img")).toBeNull();
+      expect(image).toHaveClass("bg-(--axis-color)", "text-gi-primary");
+      expect(image).toHaveStyle({ "--axis-color": "#004554" });
+      expect(
+        image.parentElement?.style.getPropertyValue("--axis-position"),
       ).toBe("77%");
     });
 
@@ -559,7 +577,7 @@ describe("<UniversalAxis />", () => {
       renderWithI18n(
         <UniversalAxis
           start={entryA(25)}
-          comparison={{ orientation: friend, value: 60 }}
+          comparison={{ orientation: orientationB, value: 60 }}
         />,
       );
 
@@ -1654,6 +1672,91 @@ describe("<UniversalAxis /> - motion", () => {
       expect(screen.getByTestId("universal-axis-marker")).toHaveClass(...MOVE);
     });
   });
+
+  describe("given a group", () => {
+    const friends: AxisEntry[] = [30, 32, 80].map((value, index) => ({
+      orientation: {
+        id: `friend-${index}`,
+        type: "person",
+        name: `Znajomy ${"ABC"[index]}`,
+        color: "#00d492",
+      },
+      value,
+    }));
+
+    it("draws a marker for each, and no tick or hatch of a single comparison", () => {
+      renderWithI18n(
+        <UniversalAxis
+          start={{ orientation: orientationA, value: 40 }}
+          comparison={{ orientation: friend, value: 60 }}
+          group={friends}
+        />,
+      );
+
+      expect(screen.getAllByTestId("universal-axis-group-marker")).toHaveLength(
+        3,
+      );
+      expect(
+        screen.queryByTestId("universal-axis-comparison-line"),
+      ).not.toBeInTheDocument();
+      expect(
+        screen.queryByTestId("universal-axis-band"),
+      ).not.toBeInTheDocument();
+    });
+
+    it("draws close markers apart", () => {
+      renderWithI18n(
+        <UniversalAxis
+          start={{ orientation: orientationA, value: 40 }}
+          group={friends}
+        />,
+      );
+
+      const positions = screen
+        .getAllByTestId("universal-axis-group-marker")
+        .map((marker) =>
+          Number.parseFloat(marker.style.getPropertyValue("--axis-position")),
+        );
+
+      expect(positions[1] - positions[0]).toBeGreaterThanOrEqual(9);
+      expect(positions[2]).toBe(80);
+    });
+
+    it("names everyone in its description", () => {
+      renderWithI18n(
+        <UniversalAxis
+          start={{ orientation: orientationA, value: 40 }}
+          group={friends}
+        />,
+      );
+
+      expect(screen.getByRole("img")).toHaveAccessibleName(
+        "Orientation A: 40%, porównanie z Znajomy A: 30%, porównanie z Znajomy B: 32%, porównanie z Znajomy C: 80%",
+      );
+    });
+
+    it("does not write a number a marker would cover", () => {
+      renderWithI18n(
+        <UniversalAxis
+          start={{ orientation: orientationA, value: 40 }}
+          group={[{ ...friends[0], value: 38 }, friends[2]]}
+        />,
+      );
+
+      expect(screen.queryByText("40%")).not.toBeInTheDocument();
+    });
+
+    it("writes the number when no marker is near it", () => {
+      renderWithI18n(
+        <UniversalAxis
+          start={{ orientation: orientationA, value: 40 }}
+          group={[friends[2]]}
+        />,
+      );
+
+      expect(screen.getByText("40%")).toBeInTheDocument();
+    });
+  });
 });
 
 describe("<UniversalAxis /> - the details of an orientation", () => {
@@ -1702,5 +1805,49 @@ describe("<UniversalAxis /> - the details of an orientation", () => {
       screen.getByRole("button", { name: "Szczegóły: Orientation A" }),
     ).toBeInTheDocument();
     expect(screen.getAllByRole("button")).toHaveLength(1);
+  });
+
+  describe("given orientations with avatars", () => {
+    const avatar = {
+      kind: "drawing" as const,
+      config: AVATAR_IDENTITIES[0].config,
+    };
+
+    it("draws each side's cap and the comparison as the avatar, not the image", () => {
+      renderWithI18n(
+        <UniversalAxis
+          start={{ orientation: { ...orientationA, avatar }, value: 60 }}
+          end={{ orientation: { ...orientationB, avatar }, value: 40 }}
+          comparison={{ orientation: { ...orientationB, avatar }, value: 30 }}
+        />,
+      );
+
+      for (const id of [
+        "universal-axis-cap-start",
+        "universal-axis-cap-end",
+        "universal-axis-comparison-image",
+      ]) {
+        const place = screen.getByTestId(id);
+
+        expect(
+          place.querySelector("[data-testid=avatar-renderer]"),
+        ).toHaveClass("size-full");
+      }
+    });
+
+    it("still draws a friend compared as their tint, not an avatar", () => {
+      renderWithI18n(
+        <UniversalAxis
+          start={{ orientation: { ...orientationA, avatar }, value: 60 }}
+          comparison={{ orientation: { ...friend, avatar }, value: 30 }}
+        />,
+      );
+
+      expect(
+        screen
+          .getByTestId("universal-axis-comparison-image")
+          .querySelector("[data-testid=avatar-renderer]"),
+      ).toBeNull();
+    });
   });
 });

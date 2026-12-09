@@ -1,6 +1,10 @@
 import { type RefObject, useEffect, useRef, useState } from "react";
 
+import { useScrollAnchor } from "@/utils/scroll/useScrollAnchor";
+import { queryLive } from "@/utils/transition/queryLive";
+
 import type { AxisGroup } from "../MultiAxisChart.types";
+import { getGroupMotionId } from "./getGroupMotionId";
 
 export interface OpenGroupState {
   openGroup?: AxisGroup;
@@ -10,12 +14,24 @@ export interface OpenGroupState {
   setCloseControlFocused: (isFocused: boolean) => void;
 }
 
+const getHeading = (body: HTMLElement | null, groupId: string | null) =>
+  groupId === null
+    ? null
+    : queryLive(body, `[data-motion-id="${getGroupMotionId(groupId)}"]`);
+
+// Which group of axes is open, with the focus and the scroll kept where the
+// visitor is across the change: opening a group keeps its heading in view
+// (it travels to the top of the card, or the page is scrolled so it stays
+// put when the top of the card is out of sight); closing it keeps the
+// control of that group in view. The list that is leaving stays on the page
+// for a moment (`MotionSwap`), so only live controls are taken.
 export const useOpenGroup = (groups: AxisGroup[]): OpenGroupState => {
   const [openGroupId, setOpenGroupId] = useState<string | null>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
   const returnGroupIdRef = useRef<string | null>(null);
   const shouldMoveFocusRef = useRef(false);
   const isCloseControlFocusedRef = useRef(false);
+  const holdScroll = useScrollAnchor();
 
   const openGroup =
     openGroupId === null
@@ -42,7 +58,9 @@ export const useOpenGroup = (groups: AxisGroup[]): OpenGroupState => {
 
     if (!shouldMoveFocus || !body) return;
 
-    const controls = Array.from(body.querySelectorAll("button"));
+    const controls = Array.from(body.querySelectorAll("button")).filter(
+      (control) => !control.closest("[inert]"),
+    );
     const target =
       controls.find(
         (control) => control.dataset.groupId === returnGroupIdRef.current,
@@ -50,19 +68,28 @@ export const useOpenGroup = (groups: AxisGroup[]): OpenGroupState => {
       controls[0] ??
       body;
 
-    target.focus();
+    target.focus({ preventScroll: true });
   }, [isOpen]);
 
   return {
     openGroup,
     bodyRef,
     openGroupById: (groupId) => {
+      const body = bodyRef.current;
+
       returnGroupIdRef.current = groupId;
       shouldMoveFocusRef.current = true;
+      holdScroll(getHeading(body, groupId), () => getHeading(body, groupId));
       setOpenGroupId(groupId);
     },
     closeGroup: () => {
+      const body = bodyRef.current;
+      const groupId = returnGroupIdRef.current;
+
       shouldMoveFocusRef.current = true;
+      holdScroll(queryLive(body, "[data-group-close]"), () =>
+        queryLive(body, `button[data-group-id="${groupId}"]`),
+      );
       setOpenGroupId(null);
     },
     setCloseControlFocused: (isFocused) => {

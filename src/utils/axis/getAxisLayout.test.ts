@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-
 import {
   DEFAULT_MARKER_POSITION,
   DOUBLE_SIDED_COMPARISON_CLEARANCE,
@@ -10,6 +9,7 @@ import {
 } from "@/constants/axis";
 import type { AxisEntry } from "@/types/axis";
 import type { Orientation } from "@/types/orientation";
+import { AVATAR_IDENTITIES } from "@/utils/avatar/config/avatarIdentities.fixtures";
 
 import { getAxisLayout } from "./getAxisLayout";
 
@@ -829,12 +829,23 @@ describe("getAxisLayout()", () => {
           name: "Ania",
           imageUrl: "https://example.com/ania.png",
           color: "#004554",
+          isPerson: true,
           value: 90,
           displayValue: 90,
           position: 90,
           band: { from: 69, to: 90 },
         },
       });
+    });
+
+    it("marks a person as the other side, and no orientation", () => {
+      expect(
+        getAxisLayout({ start: entryA(40), comparison: friendEntry(60) })
+          .comparison?.isPerson,
+      ).toBe(true);
+      expect(
+        getAxisLayout({ start: entryA(40), comparison: entryB(60) }).comparison,
+      ).not.toHaveProperty("isPerson");
     });
 
     it("keeps a zero value as a value", () => {
@@ -1063,6 +1074,22 @@ describe("getAxisLayout() - isMasked", () => {
         value: 64,
         valuePlacement: "inside",
       });
+    });
+  });
+
+  describe("given orientations with avatars", () => {
+    it("carries the avatar of each side and of the comparison", () => {
+      const avatar = {
+        kind: "drawing" as const,
+        config: AVATAR_IDENTITIES[0].config,
+      };
+      const layout = getAxisLayout({
+        start: { orientation: { ...orientationA, avatar }, value: 60 },
+        comparison: { orientation: { ...friend, avatar }, value: 30 },
+      });
+
+      expect(layout.start?.avatar).toBe(avatar);
+      expect(layout.comparison?.avatar).toBe(avatar);
     });
   });
 });

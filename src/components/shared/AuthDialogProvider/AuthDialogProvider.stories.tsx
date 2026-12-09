@@ -6,31 +6,16 @@ import { INITIAL_VIEWPORTS } from "storybook/viewport";
 
 import { AuthSessionProvider } from "@/components/shared/AuthSessionProvider/AuthSessionProvider";
 import { RequireAuth } from "@/components/shared/RequireAuth/RequireAuth";
-import { createMockAuthClient } from "@/services/auth/client/createMockAuthClient";
-import type { TextStorage } from "@/types/storage";
+import { createOfflineAuthClient } from "@/services/auth/client/createOfflineAuthClient";
 import { useRequireAuth } from "@/utils/auth/useRequireAuth";
 
 import { AuthDialogProvider } from "./AuthDialogProvider";
 
 // The dialog as any action meets it: a button that needs an account. The
-// stories run on the stand-in client with fresh accounts each time; the
-// dialog opens by itself. On a phone viewport it is a bottom sheet. The
+// stories run on a client that reaches no server, signed out; the dialog
+// opens by itself. On a phone viewport it is a bottom sheet. The
 // scene around the dialog is fixture text in the source language, like the
 // data of the other stories; the dialog itself comes from the catalogues.
-const createStorage = (): TextStorage => {
-  const items = new Map<string, string>();
-
-  return {
-    getItem: (key) => items.get(key) ?? null,
-    setItem: (key, value) => {
-      items.set(key, value);
-    },
-    removeItem: (key) => {
-      items.delete(key);
-    },
-  };
-};
-
 const CreateQuiz = () => {
   const requireAuth = useRequireAuth();
   const [isCreated, setIsCreated] = useState(false);
@@ -51,9 +36,7 @@ const CreateQuiz = () => {
 
 const Scene = ({ isGuarded = false }: { isGuarded?: boolean }) => (
   <MemoryRouter>
-    <AuthSessionProvider
-      client={createMockAuthClient({ storage: createStorage() })}
-    >
+    <AuthSessionProvider client={createOfflineAuthClient()}>
       <AuthDialogProvider>
         {isGuarded ? (
           <RequireAuth intent="create-quiz">
@@ -92,18 +75,6 @@ export const Modal: Story = { play: openDialog };
 export const BottomSheet: Story = {
   globals: { viewport: { value: "iphone12", isRotated: false } },
   play: openDialog,
-};
-
-// After a first sign-in with Google: the step, in the dialog. Not drawn.
-export const SetupStep: Story = {
-  play: async (context) => {
-    await openDialog(context);
-    await userEvent.click(
-      await within(document.body).findByRole("button", {
-        name: "Kontynuuj z Google",
-      }),
-    );
-  },
 };
 
 // A page that needs an account, opened signed out.

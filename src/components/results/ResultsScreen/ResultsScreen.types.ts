@@ -1,8 +1,11 @@
+import type { LinkedPerson } from "@/types/comparison";
 import type { ResolvedResult } from "@/types/results";
 import type { Survey, SurveyResult } from "@/types/survey";
 
 export interface ResultsScreenProps {
   resultId: string; // from the address
+  linkPeople?: LinkedPerson[]; // the people of the comparison link of the address. Absent = none
+  onLinkUsed?: () => void; // the comparison link has done its job and can leave the address
 }
 
 // The states of the screen, as the spec lists them. An enum, written as a

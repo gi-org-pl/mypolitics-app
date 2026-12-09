@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 import type {
   RESULT_MODULE_KEYS,
   RESULT_MODULE_VALUE_DEFINITIONS,
@@ -282,6 +284,7 @@ export type ResultAnswer = ResultInputAnswer;
 // What a result brings: for each orientation its points and its maximum, as
 // the back-end calculated them, and the answers given.
 export interface QuizResult {
+  id?: string; // the result's identifier, when it is a saved result; it seeds what is drawn at random for it
   scores: Record<string, ScoreTotal>; // by orientation identifier
   answers: ResultAnswer[];
   prioritizedCategoryIds?: string[]; // the categories the taker prioritised, which weigh their questions; absent = none
@@ -339,6 +342,7 @@ export type ResolvedModuleContent =
       labels: Record<string, string>; // by slot, as read
       colors: Record<string, string>; // by slot, as read
       contributions?: ResolvedNolanContributions; // absent without answers to read
+      region?: CompassPlanePoint[]; // the uncertainty region of the position (getCompassRegion); absent = the standard halo
     }
   | {
       type: "archetype";
@@ -400,3 +404,21 @@ export type ModuleResolver<Type extends ResultModuleType = ResultModuleType> = (
   record: ResultModuleOf<Type>,
   context: ResolutionContext,
 ) => Extract<ResolvedModuleContent, { type: Type }> | undefined;
+
+// The other side of a comparison, laid over the modules: who it is, and what
+// each module of the quiz is given for their result.
+export interface ModulesComparison {
+  orientation: Orientation;
+  modules: ResolvedModule[]; // resolved from the other result as the modules that are drawn are. A module with none here is drawn with no overlay
+}
+
+// What the editor puts around a module card in place of the card's own head:
+// the module drawn as a taker sees it, framed for composing. Absent on the
+// result screen.
+export interface ModuleFrame {
+  handle?: ReactNode; // before the title: the grip that moves the module
+  title?: ReactNode; // in place of the module's own title: the field that edits it
+  actions: ReactNode; // in place of statistics and information: the settings
+  notice?: ReactNode; // under the head: what the module is missing
+  isSelected: boolean; // its settings are open
+}

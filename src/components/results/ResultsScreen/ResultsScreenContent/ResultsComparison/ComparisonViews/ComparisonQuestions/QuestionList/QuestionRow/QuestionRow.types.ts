@@ -1,16 +1,13 @@
-import type { ComparedQuestion } from "@/types/comparison";
-import type { Orientation } from "@/types/orientation";
-
-import type { SideProps } from "./Side/Side.types";
+import type { ComparedQuestion, DrawnPerson } from "@/types/comparison";
+import type { SurveyPossibleAnswer } from "@/types/survey";
 
 export interface QuestionRowProps {
-  compared: ComparedQuestion; // the question, what each side answers it, and how the two stand on it
-  other: Orientation; // who the other side is
-  isOpen: boolean;
-  onToggle: (questionId: string) => void;
+  compared: RowQuestion; // the question, everyone's answers to it, and how the taker and the other side stand on it
+  people: DrawnPerson[]; // everyone of the comparison, the taker first
 }
 
-// A side of an opened row, with what tells it from the other one.
-export interface RowSide extends SideProps {
-  id: "other" | "taker";
+// A question of the list with everyone's answers: one list per person, the
+// taker first.
+export interface RowQuestion extends ComparedQuestion {
+  answers: SurveyPossibleAnswer[][];
 }

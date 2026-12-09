@@ -5,11 +5,13 @@ import {
   createFriendResultResponse,
   createLowMatchResultResponse,
   createResultResponse,
+  createSecondFriendResultResponse,
   FRIEND_RESULT_ID,
   LOW_MATCH_RESULT_ID,
   RESULT_ID,
   resultSectionsFixture,
   resultSurveyFixture,
+  SECOND_FRIEND_RESULT_ID,
 } from "./result.fixture";
 
 const API_ADDRESS = "https://api.mypolitics.pl/**";
@@ -25,12 +27,13 @@ const getLastPart = (address: string): string =>
   decodeURIComponent(new URL(address).pathname.split("/").at(-1) ?? "");
 
 // The results the mocked API of the result screen holds, by identifier: the
-// taker's, the one of a friend who took the same quiz, and the one of a
+// taker's, the ones of two friends who took the same quiz, and the one of a
 // taker who is close to no identity.
 const RESULT_RESPONSES: Record<string, () => unknown> = {
   [RESULT_ID]: () => createResultResponse(RESULT_ID),
   [FRIEND_RESULT_ID]: createFriendResultResponse,
   [LOW_MATCH_RESULT_ID]: createLowMatchResultResponse,
+  [SECOND_FRIEND_RESULT_ID]: createSecondFriendResultResponse,
 };
 
 // Stands in for the read of a result: the calculated result it is told of
@@ -64,6 +67,7 @@ export const mockResultRead = async (
 };
 
 export interface ResultsApiOptions {
+  survey?: unknown; // the quiz; the fixture's by default
   sections?: unknown; // the result sections of the quiz; the fixture's by default
   areSectionsReachable?: boolean; // false: the request for the sections gets no reply
 }
@@ -75,6 +79,7 @@ export interface ResultsApiOptions {
 export const mockResultsApi = async (
   page: Page,
   {
+    survey = resultSurveyFixture,
     sections = resultSectionsFixture,
     areSectionsReachable = true,
   }: ResultsApiOptions = {},
@@ -94,7 +99,7 @@ export const mockResultsApi = async (
 
     mock.requests.push(request.url());
 
-    return route.fulfill({ json: resultSurveyFixture, headers: CORS_HEADERS });
+    return route.fulfill({ json: survey, headers: CORS_HEADERS });
   });
 
   await mockResultSections(

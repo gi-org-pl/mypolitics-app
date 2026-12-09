@@ -1,5 +1,6 @@
 import { act, fireEvent, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { MemoryRouter } from "react-router";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { createAuthAccount } from "@/utils/vitest/auth/createAuthAccount";
 import { createSessionValue } from "@/utils/vitest/auth/createSessionValue";
@@ -11,10 +12,12 @@ const renderPhone = (signOut = vi.fn().mockResolvedValue(true)) => {
   const onNavigate = vi.fn();
 
   renderWithSession(
-    <HeaderAccountPhone
-      account={createAuthAccount()}
-      onNavigate={onNavigate}
-    />,
+    <MemoryRouter>
+      <HeaderAccountPhone
+        account={createAuthAccount()}
+        onNavigate={onNavigate}
+      />
+    </MemoryRouter>,
     createSessionValue({ signOut }),
   );
 
@@ -32,11 +35,13 @@ describe("HeaderAccountPhone", () => {
 
     it("lets a long name wrap instead of cutting it", () => {
       renderWithSession(
-        <HeaderAccountPhone
-          account={createAuthAccount({
-            displayName: "Aleksandra Konstantynopolitańczykiewiczówna",
-          })}
-        />,
+        <MemoryRouter>
+          <HeaderAccountPhone
+            account={createAuthAccount({
+              name: "Aleksandra Konstantynopolitańczykiewiczówna",
+            })}
+          />
+        </MemoryRouter>,
         createSessionValue(),
       );
 
@@ -69,6 +74,86 @@ describe("HeaderAccountPhone", () => {
       expect(screen.getByRole("alert")).toHaveTextContent(
         "Nie udało się wylogować. Spróbuj jeszcze raz.",
       );
+    });
+  });
+
+  describe("given an admin", () => {
+    it("leads to the moderation panel before signing out, and closes the menu", () => {
+      const onNavigate = vi.fn();
+
+      renderWithSession(
+        <MemoryRouter>
+          <HeaderAccountPhone
+            account={createAuthAccount({ roles: ["CREATOR", "ADMIN"] })}
+            onNavigate={onNavigate}
+          />
+        </MemoryRouter>,
+        createSessionValue(),
+      );
+
+      const link = screen.getByRole("link", { name: "Moderacja" });
+
+      expect(link).toHaveAttribute("href", "/admin");
+      expect(
+        link.compareDocumentPosition(
+          screen.getByRole("button", { name: "Wyloguj się" }),
+        ) & Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
+
+      fireEvent.click(link);
+
+      expect(onNavigate).toHaveBeenCalled();
+    });
+  });
+
+  describe("given someone without the admin role", () => {
+    it("has no link to the moderation panel", () => {
+      renderPhone();
+
+      expect(
+        screen.queryByRole("link", { name: "Moderacja" }),
+      ).not.toBeInTheDocument();
+    });
+  });
+
+  describe("given a build with the editor", () => {
+    afterEach(() => {
+      vi.unstubAllEnvs();
+    });
+
+    it("leads to the person's quizzes and their account, and closes the menu", () => {
+      vi.stubEnv("VITE_EDITOR", "true");
+      const onNavigate = vi.fn();
+
+      renderWithSession(
+        <MemoryRouter>
+          <HeaderAccountPhone
+            account={createAuthAccount()}
+            onNavigate={onNavigate}
+          />
+        </MemoryRouter>,
+        createSessionValue(),
+      );
+
+      expect(screen.getByRole("link", { name: "Moje quizy" })).toHaveAttribute(
+        "href",
+        "/editor",
+      );
+      const account = screen.getByRole("link", { name: "Konto" });
+      expect(account).toHaveAttribute("href", "/account");
+
+      fireEvent.click(account);
+
+      expect(onNavigate).toHaveBeenCalledOnce();
+    });
+
+    it("has no link to the quizzes without the editor", () => {
+      vi.stubEnv("VITE_EDITOR", "");
+      renderPhone();
+
+      expect(
+        screen.queryByRole("link", { name: "Moje quizy" }),
+      ).not.toBeInTheDocument();
     });
   });
 });

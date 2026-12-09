@@ -32,12 +32,14 @@ const socialism: Orientation = {
   color: "#d5213d",
 };
 
+// A friend as the app draws them: a person in the first tint of a
+// comparison, with the default avatar the axis does not show.
 const friend: Orientation = {
   id: "friend",
   type: "person",
   name: "Ania",
   imageUrl: createAvatarUrl("#004554"),
-  color: "#004554",
+  color: "oklch(76.5% 0.177 163.223)",
 };
 
 const meta = {
@@ -100,6 +102,15 @@ export const ComparisonAhead: Story = {
   args: {
     start: { orientation: socialism, value: 25 },
     comparison: { orientation: friend, value: 77 },
+    marker: false,
+  },
+};
+
+// An orientation as the other side: its image on its colour.
+export const ComparisonOrientation: Story = {
+  args: {
+    start: { orientation: socialism, value: 25 },
+    comparison: { orientation: conservatism, value: 77 },
     marker: false,
   },
 };
@@ -458,9 +469,47 @@ export const GlyphWidestWithComparison: Story = {
       value: 62,
     },
     comparison: {
-      orientation: { ...friend, name: "Równość", imageUrl: GLYPHS.equality },
+      orientation: {
+        ...friend,
+        type: "ideology",
+        name: "Równość",
+        imageUrl: GLYPHS.equality,
+      },
       value: 30,
     },
     showLabels: true,
+  },
+};
+
+// The friends of a group, in their tints, each with the value given.
+const toGroup = (values: number[]) =>
+  values.map((value, index) => ({
+    orientation: {
+      id: `friend-${index}`,
+      type: "person" as const,
+      name: `Znajomy ${"ABCDE"[index]}`,
+      color: [
+        "oklch(76.5% 0.177 163.223)",
+        "oklch(74.6% 0.16 232.661)",
+        "oklch(82.8% 0.189 84.429)",
+        "oklch(70.2% 0.183 293.541)",
+        "oklch(71.2% 0.194 13.428)",
+      ][index],
+    },
+    value,
+  }));
+
+export const GroupOfThree: Story = {
+  args: {
+    start: { orientation: liberalism, value: 45 },
+    group: toGroup([20, 62, 85]),
+  },
+};
+
+// Six people: five markers with close values, spread apart.
+export const GroupOfSixClose: Story = {
+  args: {
+    start: { orientation: liberalism, value: 45 },
+    group: toGroup([50, 51, 53, 55, 56]),
   },
 };

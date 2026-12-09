@@ -11,10 +11,12 @@ import { RankedRowName } from "./RankedRowName/RankedRowName";
 // its value. A row of a list that has no values at all has no bar: an empty
 // track under every name says nothing, so the row is the mark of its
 // orientation beside the name, as the old site listed the parties of a
-// result.
+// result. Over the bar lies the other side of a comparison, or every other
+// person of a group, each a marker.
 export const RankedRow = ({
   entry,
   comparison,
+  group,
   prefix,
   isHeading = false,
   hasBar = true,
@@ -30,6 +32,7 @@ export const RankedRow = ({
         {!hasBar && (
           <OrientationAvatar
             imageUrl={orientation?.imageUrl}
+            avatar={orientation?.avatar}
             color={orientation?.color}
             size="regular"
           />
@@ -47,6 +50,7 @@ export const RankedRow = ({
             orientation && isNumber(value) ? { orientation, value } : undefined
           }
           comparison={comparison}
+          group={group}
           marker={false}
         />
       )}

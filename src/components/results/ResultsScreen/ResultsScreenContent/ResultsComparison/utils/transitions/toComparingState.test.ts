@@ -1,14 +1,21 @@
 import { describe, expect, it } from "vitest";
 
-import { ComparisonMode, type OrientationSide } from "@/types/comparison";
+import {
+  Agreement,
+  ComparisonMode,
+  type OrientationSide,
+} from "@/types/comparison";
 import { getAgreementScore } from "@/utils/comparison/agreement/getAgreementScore";
+import { getComparisonCounts } from "@/utils/comparison/agreement/getComparisonCounts";
+import { getComparedQuestions } from "@/utils/comparison/answers/getComparedQuestions";
 import { friendModules } from "@/utils/result-modules/resolvedModules.fixtures";
 import { createOrientation } from "@/utils/vitest/createOrientation";
 
 import {
+  coveredOrientation,
   moduleFriendResult,
-  moduleOrientations,
   moduleTaker,
+  partialOrientation,
 } from "../../ResultsComparison.fixtures";
 import {
   ComparisonStatus,
@@ -20,7 +27,7 @@ import { toComparingState } from "./toComparingState";
 const friend = toFriendSide(moduleFriendResult, "Znajomy");
 const orientation: OrientationSide = {
   mode: ComparisonMode.Orientation,
-  orientation: moduleOrientations[0],
+  orientation: partialOrientation,
 };
 
 describe("toComparingState()", () => {
@@ -45,6 +52,24 @@ describe("toComparingState()", () => {
       );
     });
 
+    it("counts the questions the score is made of", () => {
+      const { agreements, answered, total } = state.counts;
+
+      expect(state.counts).toEqual(
+        getComparisonCounts(
+          getComparedQuestions(
+            moduleTaker.survey,
+            moduleTaker.result.answers,
+            friend,
+          ),
+        ),
+      );
+      expect(agreements[Agreement.Agree]).toBe(1);
+      expect(agreements[Agreement.Disagree]).toBe(3);
+      expect(total).toBe(moduleTaker.survey.questions.length);
+      expect(answered).toBeLessThanOrEqual(total);
+    });
+
     it("resolves the result of the friend as the result of the taker, against the leader of the taker", () => {
       expect(state.modules).toEqual(friendModules);
       expect(state.modules?.map(({ id }) => id)).toEqual(
@@ -52,10 +77,11 @@ describe("toComparingState()", () => {
       );
     });
 
-    it("has both views, the results first, and shows the results", () => {
+    it("has every view, the results first, and shows the results", () => {
       expect(state.views).toEqual([
         ComparisonView.Results,
         ComparisonView.Questions,
+        ComparisonView.Overview,
       ]);
       expect(state.view).toBe(ComparisonView.Results);
     });
@@ -80,12 +106,15 @@ describe("toComparingState()", () => {
       expect(state.score).toEqual(expect.any(Number));
     });
 
-    it("resolves nothing: an orientation has no result", () => {
+    it("resolves nothing for one that answers less than 80% of the quiz", () => {
       expect(state.modules).toBeUndefined();
     });
 
-    it("has the questions view alone, and shows it", () => {
-      expect(state.views).toEqual([ComparisonView.Questions]);
+    it("has the questions and the overview, and shows the questions", () => {
+      expect(state.views).toEqual([
+        ComparisonView.Questions,
+        ComparisonView.Overview,
+      ]);
       expect(state.view).toBe(ComparisonView.Questions);
     });
   });
@@ -101,6 +130,23 @@ describe("toComparingState()", () => {
           moduleTaker,
         ).score,
       ).toBeUndefined();
+    });
+  });
+
+  describe("given an orientation that answers at least 80% of the quiz", () => {
+    const state = toComparingState(
+      { mode: ComparisonMode.Orientation, orientation: coveredOrientation },
+      moduleTaker,
+    );
+
+    it("lays it over the modules, placed by its answers, with every view", () => {
+      expect(state.modules?.length).toBeGreaterThan(0);
+      expect(state.views).toEqual([
+        ComparisonView.Results,
+        ComparisonView.Questions,
+        ComparisonView.Overview,
+      ]);
+      expect(state.view).toBe(ComparisonView.Results);
     });
   });
 });

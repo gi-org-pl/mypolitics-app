@@ -16,8 +16,8 @@ describe("getInitials()", () => {
   });
 
   describe("given three words", () => {
-    it("takes the first two only", () => {
-      expect(getInitials("Anna Maria Kowalska")).toBe("AM");
+    it("takes the first and the last", () => {
+      expect(getInitials("Anna Maria Kowalska")).toBe("AK");
     });
   });
 

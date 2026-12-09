@@ -5,12 +5,12 @@ import { AccountAvatar } from "./AccountAvatar";
 
 describe("AccountAvatar", () => {
   describe("given no photo", () => {
-    it("shows the first letters of the first two words", () => {
+    it("shows the first letters of the first and the last word", () => {
       const { container } = render(
         <AccountAvatar displayName="Anna Maria Kowalska" size="small" />,
       );
 
-      expect(container).toHaveTextContent("AM");
+      expect(container).toHaveTextContent("AK");
     });
 
     it("shows one letter for a one-word name", () => {

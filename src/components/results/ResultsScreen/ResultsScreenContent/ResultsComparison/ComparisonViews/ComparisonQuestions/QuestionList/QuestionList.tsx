@@ -9,13 +9,8 @@ import { QuestionRow } from "./QuestionRow/QuestionRow";
 // that is always there, so it is read out when it gets its sentence.
 //
 // A long quiz has more than a hundred rows. Each is laid out by the browser
-// alone, and a closed row is one control, so the list needs no measuring.
-export const QuestionList = ({
-  questions,
-  other,
-  openIds,
-  onToggle,
-}: QuestionListProps) => {
+// alone, so the list needs no measuring.
+export const QuestionList = ({ questions, people }: QuestionListProps) => {
   const { t } = useLingui();
   const isEmpty = questions.length === 0;
 
@@ -31,12 +26,7 @@ export const QuestionList = ({
         <ul aria-label={t`Pytania`} className="flex min-w-0 flex-col gap-2">
           {questions.map((compared) => (
             <li key={compared.question.id} className="flex min-w-0">
-              <QuestionRow
-                compared={compared}
-                other={other}
-                isOpen={openIds.includes(compared.question.id)}
-                onToggle={onToggle}
-              />
+              <QuestionRow compared={compared} people={people} />
             </li>
           ))}
         </ul>

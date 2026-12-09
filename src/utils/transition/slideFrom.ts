@@ -1,0 +1,34 @@
+import { MOTION_DURATION_MS, MOTION_EASING } from "@/constants/motion";
+import { isMotionReduced } from "@/utils/motion/isMotionReduced";
+
+// A shift smaller than this is not a movement: the part is simply in place.
+const MIN_SHIFT_PX = 1;
+
+// Moves a part that changed its place - the same heading drawn in another
+// view - from where it was seen to where the layout now puts it, by a
+// translation alone, so nothing around it is laid out again. Returns whether
+// it moves: not under reduced motion, not for a shift of less than a pixel,
+// and not where the browser cannot animate.
+export const slideFrom = (
+  element: Element,
+  shiftX: number,
+  shiftY: number,
+): boolean => {
+  if (
+    typeof element.animate !== "function" ||
+    isMotionReduced() ||
+    (Math.abs(shiftX) < MIN_SHIFT_PX && Math.abs(shiftY) < MIN_SHIFT_PX)
+  ) {
+    return false;
+  }
+
+  element.animate(
+    [
+      { transform: `translate(${shiftX}px, ${shiftY}px)` },
+      { transform: "translate(0, 0)" },
+    ],
+    { duration: MOTION_DURATION_MS, easing: MOTION_EASING },
+  );
+
+  return true;
+};

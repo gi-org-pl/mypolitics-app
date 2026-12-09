@@ -7,7 +7,7 @@ import { identityTaker, moduleTaker } from "./ResultsComparison.fixtures";
 // The tab as it is opened: the mode selector. Picking an orientation starts
 // a comparison in the story, and asks for nothing. The comparison with a
 // friend reads their result from the API, so its stories are of what it
-// draws once the result is read: `AgreementBar` and `ComparisonViews`. No
+// draws once the result is read: `ComparisonSummary` and `ComparisonViews`. No
 // story makes a request.
 const meta = {
   title: "Results/ResultsComparison",

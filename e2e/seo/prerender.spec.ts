@@ -8,11 +8,21 @@ startWithDecidedConsent();
 const QUIZ_PATH = "/quizzes/mypolitics";
 const QUIZ_TITLE = "Test poglądów politycznych | myPolitics";
 const HOME_TITLE = "myPolitics - quizy polityczne i test poglądów";
+// A quiz of the home page's list: the identity quiz is the hero, which
+// starts its questionnaire instead of opening its page.
+const FEATURED_QUIZ = "Quiz Prezydencki 2025";
+const FEATURED_QUIZ_PATH = "/quizzes/prezydencki2025";
+const HERO_START_PATH = "/surveys/mypolitics";
 
 // The messages React writes to the console when the HTML of the server and
-// the first render in the browser differ.
+// the first render in the browser differ; a production build reports them
+// by number (418: the HTML does not match, 423 and 425: rendered again).
 const HYDRATION_ERROR =
-  /hydrat|did not match|server rendered HTML|Text content does not match/i;
+  /hydrat|did not match|server rendered HTML|Text content does not match|Minified React error #(418|423|425)/i;
+// An address of a prerendered page with a search the HTML was not built
+// with, and the one quiz it finds.
+const SEARCH_PATH = "/?q=lata";
+const SEARCH_RESULT = "Polskie Lata 90.";
 
 const collectConsoleErrors = (page: Page) => {
   const errors: string[] = [];
@@ -83,17 +93,41 @@ test.describe("Feature: Pages served as HTML to crawlers", () => {
       expect(errors.filter((error) => HYDRATION_ERROR.test(error))).toEqual([]);
     });
 
-    await test.step("When they open a quiz from the home page", async () => {
+    await test.step("When they open a featured quiz on the home page", async () => {
       await page
         .getByRole("main")
-        .getByRole("link", { name: "Rozpocznij quiz" })
-        .first()
+        .getByRole("link", { name: FEATURED_QUIZ, exact: true })
         .click();
     });
 
     await test.step("Then the quiz opens inside the app", async () => {
-      await expect(page).toHaveURL(QUIZ_PATH);
-      await expect(page).toHaveTitle(QUIZ_TITLE);
+      await expect(page).toHaveURL(FEATURED_QUIZ_PATH);
+    });
+  });
+
+  test("Scenario: A visitor opens a prerendered page with a search in the address", async ({
+    page,
+  }) => {
+    const errors = collectConsoleErrors(page);
+    const main = page.getByRole("main");
+
+    await test.step("Given a visitor opens the home page with a search in its address", async () => {
+      await openPage(page, SEARCH_PATH);
+    });
+
+    await test.step("Then the list holds the search and its quiz, and no hydration error was reported", async () => {
+      await expect(main.getByRole("searchbox", { name: "Szukaj" })).toHaveValue(
+        "lata",
+      );
+      await expect(
+        main.getByRole("tabpanel").locator('a[href^="/quizzes/"]'),
+      ).toHaveCount(1);
+      await expect(
+        main
+          .getByRole("tabpanel")
+          .getByRole("link", { name: SEARCH_RESULT, exact: true }),
+      ).toBeVisible();
+      expect(errors.filter((error) => HYDRATION_ERROR.test(error))).toEqual([]);
     });
   });
 
@@ -118,7 +152,7 @@ test.describe("Feature: Pages served as HTML to crawlers", () => {
   test("Scenario: A crawler reads the sign-in page without running scripts", async ({
     request,
   }) => {
-    const response = await request.get("/login");
+    const response = await request.get("/sign-in");
     const html = await response.text();
 
     expect(response.status()).toBe(200);
@@ -139,12 +173,21 @@ test.describe("Feature: Pages served as HTML to crawlers", () => {
         .filter((href) => !href.startsWith("/assets/") && !/\.\w+$/.test(href));
     });
 
-    await test.step("Then every quiz card of the page is a link to the address of its quiz", async () => {
-      expect(internalLinks).toContain(QUIZ_PATH);
+    await test.step("Then every quiz card of the page is a link to the address of its quiz, and the tile leads to all quizzes", async () => {
       expect(internalLinks).toContain("/quizzes/wyborczy-2023");
+      // The two featured quizzes and the five of the grid; the identity
+      // quiz is the hero, and the tile of all quizzes leads to the rest.
+      // The HTML holds each card of the grid twice, as a row for a phone
+      // and as a tile, until the app knows the window's width.
       expect(
-        internalLinks.filter((href) => href.startsWith("/quizzes/")),
-      ).toHaveLength(10);
+        new Set(internalLinks.filter((href) => href.startsWith("/quizzes/")))
+          .size,
+      ).toBe(7);
+      expect(internalLinks).toContain("/quizzes");
+    });
+
+    await test.step("And the hero links to the questionnaire of the identity quiz", async () => {
+      expect(internalLinks).toContain(HERO_START_PATH);
     });
   });
 
@@ -275,7 +318,7 @@ test.describe("Feature: Pages served as HTML to crawlers", () => {
     // everything but sign-in, results included.
     expect(robots.startsWith("User-agent: *\nAllow: /\n\n")).toBe(true);
     expect(robots).toContain(
-      "User-agent: Applebot-Extended\nDisallow: /login\nAllow: /\n",
+      "User-agent: Applebot-Extended\nDisallow: /sign-in\nDisallow: /login\nDisallow: /sign-up\nDisallow: /password-reset\nDisallow: /account/verify\nAllow: /\n",
     );
     expect(robots).not.toContain("/results");
   });

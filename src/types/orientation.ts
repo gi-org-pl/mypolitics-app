@@ -1,3 +1,5 @@
+import type { AvatarValue } from "@/types/avatar";
+
 export type OrientationType =
   | "ideology"
   | "party"
@@ -23,6 +25,7 @@ export interface OrientationBase {
   isHidden?: boolean;
   explanation?: string;
   linkedOrientationIds?: string[];
+  avatar?: AvatarValue; // an emoji or a drawing of the avatar system, from the API or the editor; wins over the image
 }
 
 export interface QuizOrientation extends OrientationBase {
@@ -62,7 +65,7 @@ export interface OrientationDetails {
 // An orientation as a list of the editor shows it: a pill or a row.
 export type ListedOrientation = Pick<
   Orientation,
-  "id" | "name" | "imageUrl" | "color"
+  "id" | "name" | "imageUrl" | "color" | "avatar"
 >;
 
 // Orientations of one kind, as the caller groups them: "Organizacje" and

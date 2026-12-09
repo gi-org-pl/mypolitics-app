@@ -1,0 +1,55 @@
+import { describe, expect, it } from "vitest";
+
+import type { OrientationFormValues } from "@/types/editor";
+import { readAvatarConfig } from "@/utils/avatar/config/readAvatarConfig";
+
+import { validateOrientationForm } from "./validateOrientationForm";
+
+const values: OrientationFormValues = {
+  name: "Rowerzysta",
+  kind: "identity",
+  color: 20,
+  description: "",
+  fullDescription: "",
+  website: "",
+  avatar: readAvatarConfig([], ""),
+};
+
+describe("validateOrientationForm()", () => {
+  describe("given a name and no website", () => {
+    it("finds nothing wrong", () => {
+      expect(validateOrientationForm(values)).toEqual({
+        isNameMissing: false,
+        isWebsiteInvalid: false,
+      });
+    });
+  });
+
+  describe("given a name of spaces only", () => {
+    it("finds the name missing", () => {
+      expect(
+        validateOrientationForm({ ...values, name: "  " }).isNameMissing,
+      ).toBe(true);
+    });
+  });
+
+  describe("given a website", () => {
+    it("accepts a whole https address, spaces around it included", () => {
+      expect(
+        validateOrientationForm({ ...values, website: " https://rower.pl " })
+          .isWebsiteInvalid,
+      ).toBe(false);
+    });
+
+    it("refuses http and text that is not an address", () => {
+      expect(
+        validateOrientationForm({ ...values, website: "http://rower.pl" })
+          .isWebsiteInvalid,
+      ).toBe(true);
+      expect(
+        validateOrientationForm({ ...values, website: "rower.pl" })
+          .isWebsiteInvalid,
+      ).toBe(true);
+    });
+  });
+});

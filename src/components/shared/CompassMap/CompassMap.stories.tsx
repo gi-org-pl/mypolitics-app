@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { INITIAL_VIEWPORTS } from "storybook/viewport";
 
 import { DEFAULT_COMPASS_QUADRANTS } from "@/constants/results";
-import type { Orientation } from "@/types/orientation";
+import type { Orientation as OrientationShape } from "@/types/orientation";
 import { createCompassTrail } from "@/utils/vitest/survey/createCompassTrail";
 
 import { CompassMap } from "./CompassMap";
@@ -16,7 +16,7 @@ const FRIEND_IMAGE = `data:image/svg+xml,${encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#f4d7b5"/><circle cx="16" cy="13" r="6" fill="#8a5a3c"/><path d="M4 32c0-8 5-12 12-12s12 4 12 12Z" fill="#2c3e50"/></svg>',
 )}`;
 
-const friend: Orientation = {
+const friend: OrientationShape = {
   id: "friend",
   type: "person",
   name: "Rafał",
@@ -270,6 +270,50 @@ export const WithComparison: Story = {
 
 export const NoQuadrantColours: Story = {
   args: { quadrants: undefined, trail: TRAIL, position: TRAIL.at(-1) },
+};
+
+// The reported collision: a friend standing right by the taker. The dot and
+// the friend's mark are drawn apart; the halos stay on the points.
+export const FriendNextToTaker: Story = {
+  args: {
+    otherOrientation: friend,
+    otherPosition: { x: MODERATE.x + 0.03, y: MODERATE.y - 0.02 },
+  },
+};
+
+// Five friends of a group close together, and the taker among them.
+export const GroupOfSix: Story = {
+  args: {
+    others: [0, 1, 2, 3, 4].map((index) => ({
+      orientation: {
+        id: `friend-${index}`,
+        type: "person" as const,
+        name: `Znajomy ${"ABCDE"[index]}`,
+        color: [
+          "oklch(76.5% 0.177 163.223)",
+          "oklch(74.6% 0.16 232.661)",
+          "oklch(82.8% 0.189 84.429)",
+          "oklch(70.2% 0.183 293.541)",
+          "oklch(71.2% 0.194 13.428)",
+        ][index],
+      },
+      position: { x: MODERATE.x + index * 0.04, y: MODERATE.y + 0.03 },
+    })),
+  },
+};
+
+// An orientation of the quiz: its image on its colour.
+export const Orientation: Story = {
+  args: {
+    otherOrientation: {
+      id: "liberal",
+      type: "ideology",
+      name: "Liberał",
+      color: "#e2b93b",
+      imageUrl: FRIEND_IMAGE,
+    },
+    otherPosition: EXTREME,
+  },
 };
 
 export const RegionWide: Story = {

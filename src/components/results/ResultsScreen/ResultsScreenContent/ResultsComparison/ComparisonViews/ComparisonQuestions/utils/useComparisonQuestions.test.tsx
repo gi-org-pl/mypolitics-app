@@ -1,7 +1,7 @@
 import { act, renderHook } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
-import type { OtherSide } from "@/types/comparison";
+import { DifferenceFilter, type OtherSide } from "@/types/comparison";
 
 import {
   exampleAnswers,
@@ -12,151 +12,92 @@ import {
 import type { ComparisonQuestionsControls } from "../ComparisonQuestions.types";
 import { useComparisonQuestions } from "./useComparisonQuestions";
 
-const renderView = (other: OtherSide = exampleOrientationSide) =>
+const NO_FRIENDS = [] as const;
+
+const renderView = (
+  other: OtherSide = exampleOrientationSide,
+  filter: DifferenceFilter = DifferenceFilter.All,
+) =>
   renderHook(
-    ({ side }) => useComparisonQuestions(exampleQuiz, exampleAnswers, side),
-    { initialProps: { side: other } },
+    ({ side, chosen }) =>
+      useComparisonQuestions(
+        exampleQuiz,
+        exampleAnswers,
+        { other: side, friends: [...NO_FRIENDS] },
+        chosen,
+      ),
+    { initialProps: { side: other, chosen: filter } },
   );
 
 const getIds = (view: ComparisonQuestionsControls) =>
-  view.listed.map(({ question }) => question.id);
+  view.listed.map(({ question }) => question.id).sort();
 
 describe("useComparisonQuestions()", () => {
   describe("when the view is first shown", () => {
-    it("lists every question of the quiz, in the order of the quiz", () => {
+    it("lists every question of the quiz, and searches for nothing", () => {
       const { result } = renderView();
 
       expect(getIds(result.current)).toEqual(
-        exampleQuiz.questions.map(({ id }) => id),
+        exampleQuiz.questions.map(({ id }) => id).sort(),
+      );
+      expect(result.current.search).toBe("");
+    });
+
+    it("counts the questions of each filter", () => {
+      const { result } = renderView(exampleFriendSide);
+      const { counts } = result.current;
+
+      expect(counts[DifferenceFilter.Difference]).toBe(3);
+      expect(counts[DifferenceFilter.All]).toBe(exampleQuiz.questions.length);
+    });
+
+    it("lists the questions furthest apart first", () => {
+      const { result } = renderView(exampleFriendSide);
+      const distances = result.current.listed.map(({ distance }) => distance);
+      const known = distances.filter((distance) => distance !== undefined);
+
+      expect(known).toEqual([...known].sort((a, b) => (b ?? 0) - (a ?? 0)));
+      expect(distances.slice(known.length).every((d) => d === undefined)).toBe(
+        true,
       );
     });
+  });
 
-    it("searches for nothing, lists agreement too, and has no row open", () => {
-      const { result } = renderView();
+  describe("given the filter of differences", () => {
+    it("lists the questions the two answer differently", () => {
+      const { result } = renderView(
+        exampleFriendSide,
+        DifferenceFilter.Difference,
+      );
 
-      expect(result.current.search).toBe("");
-      expect(result.current.isOnlyDisagreement).toBe(false);
-      expect(result.current.openIds).toEqual([]);
-    });
-
-    it("compares the taker with the other side it is given", () => {
-      const withOrientation = renderView(exampleOrientationSide);
-      const withFriend = renderView(exampleFriendSide);
-
-      // The orientation lists two answers of "prices"; the friend chose one.
-      expect(
-        withOrientation.result.current.listed[5].otherAnswers,
-      ).toHaveLength(2);
-      expect(withFriend.result.current.listed[5].otherAnswers).toHaveLength(1);
+      expect(getIds(result.current)).toEqual(["future", "housing", "prices"]);
     });
   });
 
-  describe("when something is searched for", () => {
-    it("keeps the text as typed, and narrows the list by it", () => {
+  describe("when a text is searched for", () => {
+    it("keeps the text as typed, and narrows the list and the counts by it", () => {
       const { result } = renderView();
 
-      act(() => result.current.setSearch(" UNI"));
+      act(() => result.current.setSearch("MIESZKA"));
 
-      expect(result.current.search).toBe(" UNI");
-      expect(getIds(result.current)).toEqual(["democracy", "future"]);
-    });
-
-    it("lists every question again when the text is cleared", () => {
-      const { result } = renderView();
-
-      act(() => result.current.setSearch("unia"));
-      act(() => result.current.setSearch(""));
-
-      expect(result.current.listed).toHaveLength(exampleQuiz.questions.length);
+      expect(result.current.search).toBe("MIESZKA");
+      expect(result.current.listed.length).toBeLessThan(
+        exampleQuiz.questions.length,
+      );
+      expect(result.current.counts[DifferenceFilter.All]).toBe(
+        result.current.listed.length,
+      );
     });
   });
 
-  describe("when only disagreement is turned on", () => {
-    it("lists the questions the two disagree on", () => {
-      const { result } = renderView();
+  describe("when the filter changes", () => {
+    it("lists the questions of the new filter", () => {
+      const { result, rerender } = renderView(exampleFriendSide);
 
-      act(() => result.current.setIsOnlyDisagreement(true));
-
-      expect(result.current.isOnlyDisagreement).toBe(true);
-      expect(getIds(result.current)).toEqual(["breadwinner", "housing"]);
-    });
-
-    it("lists every question again when it is turned off", () => {
-      const { result } = renderView();
-
-      act(() => result.current.setIsOnlyDisagreement(true));
-      act(() => result.current.setIsOnlyDisagreement(false));
-
-      expect(result.current.listed).toHaveLength(exampleQuiz.questions.length);
-    });
-  });
-
-  describe("when the search and the filter are both on", () => {
-    it("lists the questions that pass both, and nothing when none does", () => {
-      const { result } = renderView();
-
-      act(() => {
-        result.current.setSearch("mieszka");
-        result.current.setIsOnlyDisagreement(true);
+      rerender({
+        side: exampleFriendSide,
+        chosen: DifferenceFilter.Difference,
       });
-
-      expect(getIds(result.current)).toEqual(["housing"]);
-
-      act(() => result.current.setSearch("unia"));
-
-      expect(result.current.listed).toEqual([]);
-    });
-  });
-
-  describe("when a row is pressed", () => {
-    it("opens it, and leaves the others as they are", () => {
-      const { result } = renderView();
-
-      act(() => result.current.toggleQuestion("housing"));
-      act(() => result.current.toggleQuestion("prices"));
-
-      expect(result.current.openIds).toEqual(["housing", "prices"]);
-    });
-
-    it("closes it when it is pressed again", () => {
-      const { result } = renderView();
-
-      act(() => result.current.toggleQuestion("housing"));
-      act(() => result.current.toggleQuestion("prices"));
-      act(() => result.current.toggleQuestion("housing"));
-
-      expect(result.current.openIds).toEqual(["prices"]);
-    });
-
-    it("keeps it open while the search takes it off the list", () => {
-      const { result } = renderView();
-
-      act(() => result.current.toggleQuestion("housing"));
-      act(() => result.current.setSearch("unia"));
-
-      expect(getIds(result.current)).toEqual(["democracy"]);
-      expect(result.current.openIds).toEqual(["housing"]);
-    });
-  });
-
-  describe("when it is drawn again with nothing changed", () => {
-    it("hands out the same list and the same action", () => {
-      const { result, rerender } = renderView();
-      const { listed, toggleQuestion } = result.current;
-
-      rerender({ side: exampleOrientationSide });
-
-      expect(result.current.listed).toBe(listed);
-      expect(result.current.toggleQuestion).toBe(toggleQuestion);
-    });
-  });
-
-  describe("when the other side changes", () => {
-    it("compares the taker with the new one", () => {
-      const { result, rerender } = renderView(exampleOrientationSide);
-
-      act(() => result.current.setIsOnlyDisagreement(true));
-      rerender({ side: exampleFriendSide });
 
       expect(getIds(result.current)).toEqual(["future", "housing", "prices"]);
     });

@@ -15,11 +15,19 @@ import { useIssueJump } from "./useIssueJump";
 // Everything the shell shows about the open draft, derived from it on every
 // change, and what its controls do.
 export const useEditorShell = () => {
-  const { draft, status, apply, saveNow, reload, requestReview, withdraw } =
-    useEditorDraft();
+  const {
+    draft,
+    status,
+    error,
+    apply,
+    saveNow,
+    reload,
+    requestReview,
+    withdraw,
+  } = useEditorDraft();
   const exportDraft = useExportDraft();
   const [tab, setTab] = useEditorTab();
-  const jump = useIssueJump(tab, setTab);
+  const { jump, pending } = useIssueJump(tab, setTab);
   const issues = useMemo(() => validateQuizDraft(draft), [draft]);
   const lang = draft.languages.default;
 
@@ -28,12 +36,14 @@ export const useEditorShell = () => {
     tab,
     setTab,
     jump,
+    pendingIssue: pending,
     issues,
     counts: countIssuesByTab(issues),
     blockingCount: issues.filter(({ blocking }) => blocking).length,
     isReady: isReadyToSend(issues),
     isReadOnly: draft.status !== "draft",
     saveStatus: status,
+    error,
     title: readCopy(draft.copies, "title", lang, lang) ?? "",
     rename: (title: string) =>
       apply((each: QuizDraft) =>
