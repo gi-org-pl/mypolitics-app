@@ -304,14 +304,17 @@ test.describe("Feature: The author's quizzes", () => {
       await page.setViewportSize({ width: 1280, height: 900 });
       await openPage(page, "/editor");
       await expect(
-        page.getByRole("article", { name: published.title }),
+        page.getByRole("article", { name: published.title, exact: true }),
       ).toBeVisible();
     });
 
     await test.step('When the author chooses "Edytuj jako nową wersję" in its menu', async () => {
       await page
-        .getByRole("article", { name: published.title })
-        .getByRole("button", { name: `Więcej: ${published.title}` })
+        .getByRole("article", { name: published.title, exact: true })
+        .getByRole("button", {
+          name: `Więcej: ${published.title}`,
+          exact: true,
+        })
         .click();
       await page
         .getByRole("menuitem", { name: "Edytuj jako nową wersję" })
