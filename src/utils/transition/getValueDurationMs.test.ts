@@ -42,6 +42,12 @@ describe("getValueDurationMs()", () => {
     });
   });
 
+  describe("given a pace as a minifier writes it, with no leading zero", () => {
+    it("reads it all the same", () => {
+      expect(getValueDurationMs(createPart(".8s"))).toBe(800);
+    });
+  });
+
   describe("given a pace that cannot be read", () => {
     it("takes MOTION_DURATION_MS", () => {
       expect(getValueDurationMs(createPart("slow"))).toBe(MOTION_DURATION_MS);

@@ -8,16 +8,30 @@
 // for the code that animates by itself (the Web Animations API) rather than
 // with the class names below: a move, a change of height and the entry of
 // new content take MOTION_DURATION_MS; content that leaves goes in half that
-// time, so it is gone before what takes its place has fully arrived. Every
+// time, so it is gone before what takes its place has fully arrived. A
 // movement is eased in and out, as the class names are.
 export const MOTION_DURATION_MS = 300;
 export const MOTION_EXIT_DURATION_MS = 150;
 export const MOTION_EASING = "ease-in-out";
 
-// Content that takes the place of other content fades in: when it is first
-// drawn, and when it is shown again after being hidden.
+// When one piece of content takes the place of another, the new one arrives
+// quickly and settles slowly (eased out), and the old one lingers and then
+// goes quickly (eased in). Eased in and out, both would be faint at the same
+// moment, early in the change, and the place would blink empty.
+export const MOTION_ENTER_EASING = "ease-out";
+export const MOTION_EXIT_EASING = "ease-in";
+
+// A change of height takes longer the further it goes: this much per pixel
+// on top of the pace of the place it is in, up to MOTION_LONG_DURATION_MS
+// (or that pace, if it is slower), so a box that opens by a screen's height
+// does not cross it in the time of a click.
+export const MOTION_MS_PER_PX = 0.4;
+export const MOTION_LONG_DURATION_MS = 600;
+
+// Content that takes the place of other content fades in, eased out: when
+// it is first drawn, and when it is shown again after being hidden.
 export const FADE_IN_CLASS_NAME =
-  "transition-opacity duration-300 ease-in-out motion-reduce:transition-none starting:opacity-0";
+  "transition-opacity duration-300 ease-out motion-reduce:transition-none starting:opacity-0";
 
 // A control whose colours follow its state - hovered, pressed, picked, a
 // place to drop on: its fill, border, text and outline colour and its
