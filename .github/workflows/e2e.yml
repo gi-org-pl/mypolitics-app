@@ -4,7 +4,10 @@ name: e2e
 # Here it runs once a day on the default branch, in all three browsers; on a
 # pull request that carries the `e2e` label, when the label is added and on
 # every push while it is on, as a check of the pull request; and by hand on
-# any branch from the Actions tab. It runs on GitHub-hosted runners, so a
+# any branch from the Actions tab. A pull request and a run by hand on a
+# branch run only the specs of the areas the changes touch
+# (e2e/affected-areas.json); the daily run and a run on the default branch run
+# the whole suite. It runs on GitHub-hosted runners, so a
 # pull request from a fork may use the label too.
 on:
   pull_request:
@@ -90,12 +93,15 @@ jobs:
     if: needs.changes.outputs.run == 'true'
     permissions:
       contents: read
-    # A full commit SHA, like frontend-ci in build-frontend.yml: main of
-    # gi-org-pl/frontend-workflows after #26 (jobs per project and shard),
-    # until it is released.
-    uses: gi-org-pl/frontend-workflows/.github/workflows/frontend-e2e.yml@9c13293d515051b6cb174b85839ec5a0cf3246af # main after frontend-workflows#26
+    # A full commit SHA, like frontend-ci in build-frontend.yml: the branch
+    # of gi-org-pl/frontend-workflows#27 (the specs of the changed areas),
+    # until that is merged and released.
+    uses: gi-org-pl/frontend-workflows/.github/workflows/frontend-e2e.yml@b923814375238dd6fcf2e5fd4543c0b3961043a6 # frontend-workflows#27
     with:
       install_args: --network-concurrency 1
+      # A pull request, or a run by hand on a branch, runs only the specs of
+      # the areas it touches; main, the daily run and shared code run all.
+      e2e_affected_map: e2e/affected-areas.json
       projects: chromium firefox webkit
       browser_per_project: true
       shards: 2
