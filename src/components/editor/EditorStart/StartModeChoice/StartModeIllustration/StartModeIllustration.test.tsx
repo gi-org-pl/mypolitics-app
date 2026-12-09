@@ -7,6 +7,7 @@ import { StartModeIllustration } from "./StartModeIllustration";
 describe("<StartModeIllustration />", () => {
   describe.each([
     "blank",
+    "ai",
     "copy",
     "file",
   ] as const)("given the %s way", (mode) => {
@@ -43,6 +44,15 @@ describe("<StartModeIllustration />", () => {
       expect(container.querySelector(".border-dashed")).not.toBeInTheDocument();
       expect(container.querySelector("svg")).not.toBeInTheDocument();
       expect(container.querySelectorAll(".absolute")).toHaveLength(4);
+    });
+  });
+
+  describe("given the AI way", () => {
+    it("draws a speech bubble with a spark in it", () => {
+      const { container } = renderWithI18n(<StartModeIllustration mode="ai" />);
+
+      expect(container.querySelectorAll("svg path")).toHaveLength(2);
+      expect(container.querySelector(".fill-current")).toBeInTheDocument();
     });
   });
 

@@ -17,7 +17,8 @@ import type { MyQuizMenuItem } from "../MyQuizMenu.types";
 // duplicated, saved as a file and deleted; while it waits for review it can
 // be taken back instead of deleted. A quiz of the account can be sent for
 // review or taken back - the only status changes the API leaves to its
-// owner - and copied into this browser. Nothing that has no address yet
+// owner - and copied into this browser; a draft of the account, also one
+// sent back for fixes, can be deleted. Nothing that has no address yet
 // (the page of an approved quiz, sharing it) is offered.
 export const getMyQuizMenuItems = (
   quiz: MyQuiz,
@@ -61,28 +62,25 @@ export const getMyQuizMenuItems = (
     onSelect: () => handlers.onSend(quiz),
   });
 
+  const remove: MyQuizMenuItem = {
+    key: "delete",
+    icon: trashIcon,
+    label: i18n._(msg`Usuń`),
+    isDanger: true,
+    onSelect: () => handlers.onDelete(quiz),
+  };
+
   if (quiz.source === "device") {
     return quiz.status === "in-review"
       ? [tryOut, withdraw, duplicate, exportFile]
-      : [
-          tryOut,
-          duplicate,
-          exportFile,
-          {
-            key: "delete",
-            icon: trashIcon,
-            label: i18n._(msg`Usuń`),
-            isDanger: true,
-            onSelect: () => handlers.onDelete(quiz),
-          },
-        ];
+      : [tryOut, duplicate, exportFile, remove];
   }
 
   switch (quiz.status) {
     case "draft":
-      return [send(i18n._(msg`Wyślij do sprawdzenia`)), copy];
+      return [send(i18n._(msg`Wyślij do sprawdzenia`)), copy, remove];
     case "returned":
-      return [send(i18n._(msg`Wyślij ponownie`)), copy];
+      return [send(i18n._(msg`Wyślij ponownie`)), copy, remove];
     case "in-review":
       return [withdraw, copy];
     default:

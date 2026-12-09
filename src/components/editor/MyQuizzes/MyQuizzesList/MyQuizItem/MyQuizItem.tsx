@@ -3,6 +3,7 @@ import { useLingui } from "@lingui/react/macro";
 import { MyQuizAlert } from "@/components/editor/MyQuizAlert/MyQuizAlert";
 import {
   MY_QUIZ_FAILURE_MESSAGES,
+  MY_QUIZ_FAILURE_REASON_MESSAGES,
   MY_QUIZ_NOTE_STATUSES,
 } from "@/constants/my-quizzes";
 
@@ -61,7 +62,11 @@ export const MyQuizItem = ({
           }
         >
           <MyQuizAlert
-            message={i18n._(MY_QUIZ_FAILURE_MESSAGES[failure.kind])}
+            message={i18n._(
+              failure.reason
+                ? MY_QUIZ_FAILURE_REASON_MESSAGES[failure.reason]
+                : MY_QUIZ_FAILURE_MESSAGES[failure.kind],
+            )}
             onRetry={failure.retry}
             onDismiss={onDismissFailure}
           />

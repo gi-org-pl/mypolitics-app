@@ -1,6 +1,8 @@
-// The 60 symbols of the avatar system as SVG markup, each centred on 0,0 in a
-// 12 x 12 box. Generated from the avatar system's symbol library: the art is
-// data, drawn as it was approved, so its colours are the library's own.
+// The symbols of the avatar system as SVG markup, each centred on 0,0 in a
+// 12 x 12 box. The first 60 are generated from the avatar system's symbol
+// library: the art is data, drawn as it was approved, so its colours are the
+// library's own. The four after them (#779) are drawn by hand from simple
+// shapes in the same box, line widths and colours.
 export const AVATAR_SYMBOL_DRAWINGS: Readonly<Record<string, string>> = {
   rose: '<path d="M0.6 2L-1.4 6.4" fill="none" stroke="#2B8237" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-0.9 4.6C-3.3 4.6 -4.4 3 -4.2 1.6C-2.2 1.4 -0.7 2.8 -0.9 4.6Z" fill="#2B8237"/><path d="M0.1 5C2.4 5.5 3.8 4.4 4 3C2 2.4 0.5 3.4 0.1 5Z" fill="#2B8237"/><circle cx="0.4" cy="-1.3" r="4.3" fill="#D41F38"/><path d="M-1.3 -1.6C-0.9 -3.1 1.6 -3.3 2.2 -1.7C2.6 -0.3 1.2 0.5 0.2 -0.3" fill="none" stroke="#8F1022" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-2.6 0.4C-2.2 2 -0.4 2.7 1.2 2.5" fill="none" stroke="#8F1022" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>',
   leaf: '<path d="M-5.2 5.4C-6.4 -1.2 -2 -5.8 5.6 -5.8C6.2 1 1.8 5.6 -5.2 5.4Z" fill="#7CCB3E"/><path d="M-4.2 4.4C-1.6 1.4 0.9 -1.6 4.2 -4.6" fill="none" stroke="#2F7A22" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-1.6 1.6L-2.4 -1.6M0.6 -0.8L3 0" fill="none" stroke="#2F7A22" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>',
@@ -102,4 +104,12 @@ export const AVATAR_SYMBOL_DRAWINGS: Readonly<Record<string, string>> = {
   bus: '<rect x="-5" y="-6" width="10" height="10.6" rx="1.6" fill="#F39C12"/><rect x="-3.8" y="-4.4" width="7.6" height="4" rx="0.6" fill="#D6EAF8"/><circle cx="-2.8" cy="2.4" r="0.9" fill="#FFFFFF"/><circle cx="2.8" cy="2.4" r="0.9" fill="#FFFFFF"/><rect x="-4" y="4.4" width="2" height="1.8" rx="0.4" fill="#2C3E50"/><rect x="2" y="4.4" width="2" height="1.8" rx="0.4" fill="#2C3E50"/>',
   train:
     '<rect x="-4.6" y="-6" width="9.2" height="10" rx="2" fill="#2E6DB4"/><rect x="-3.4" y="-4.4" width="6.8" height="3.4" rx="0.6" fill="#D6EAF8"/><circle cx="-2.4" cy="1.8" r="0.9" fill="#FFCC1F"/><circle cx="2.4" cy="1.8" r="0.9" fill="#FFCC1F"/><path d="M-2.6 4.2L-4.4 6.4M2.6 4.2L4.4 6.4M-3.6 5.6H3.6" fill="none" stroke="#34495E" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>',
+  nodes:
+    '<path d="M0 -4.6L4.4 -1.4L2.7 3.9L-2.7 3.9L-4.4 -1.4ZM-4.4 -1.4L2.7 3.9" fill="none" stroke="#5D6D7E" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-4.6" r="1.7" fill="#2E86C1"/><circle cx="4.4" cy="-1.4" r="1.7" fill="#2E86C1"/><circle cx="2.7" cy="3.9" r="1.7" fill="#2E86C1"/><circle cx="-2.7" cy="3.9" r="1.7" fill="#2E86C1"/><circle cx="-4.4" cy="-1.4" r="1.7" fill="#2E86C1"/>',
+  brokenHeart:
+    '<path d="M-0.5 5.6C-1.7 4.6 -6.5 1.4 -6.5 -1.8C-6.5 -4 -4.9 -5.4 -3.3 -5.4C-2.1 -5.4 -1.1 -4.8 -0.5 -3.8L-1.7 -1.2L0.3 0.6L-1.3 2.6Z" fill="#E43235"/><path d="M0.5 -3.8C1.1 -4.8 2.1 -5.4 3.3 -5.4C4.9 -5.4 6.5 -4 6.5 -1.8C6.5 1.4 1.7 4.6 0.5 5.6L-0.3 2.6L1.3 0.6L-0.7 -1.2Z" fill="#E43235"/><path d="M-4.3 -2.6C-4.1 -3.4 -3.5 -3.8 -2.9 -3.8" fill="none" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>',
+  antlers:
+    '<path d="M-0.9 4.6C-2.4 2.8 -3.6 0.8 -3.8 -2C-3.9 -3.4 -4.3 -4.6 -5.1 -5.6M-3.5 0.4L-6.1 -0.8M-3.8 -2.4L-2.3 -4.8M0.9 4.6C2.4 2.8 3.6 0.8 3.8 -2C3.9 -3.4 4.3 -4.6 5.1 -5.6M3.5 0.4L6.1 -0.8M3.8 -2.4L2.3 -4.8" fill="none" stroke="#8E5B3A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="-2.6" y="4.2" width="5.2" height="1.8" rx="0.9" fill="#7D5E40"/>',
+  feather:
+    '<path d="M3.4 -3.4L-5.4 6" fill="none" stroke="#2C4160" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.6 -6.2C0.4 -6.2 -3.8 -2.4 -4.2 3.2C1 3.4 4.8 -0.6 5.6 -6.2Z" fill="#5DADE2"/><path d="M4.6 -5.2L-3 2.4" fill="none" stroke="#2E86C1" stroke-width="0.8" stroke-linecap="round"/><path d="M-0.4 -3.2L-2 -2.2M1.6 -1.4L0.2 0.4M-2.6 -0.6L-3.6 0.2" fill="none" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>',
 };

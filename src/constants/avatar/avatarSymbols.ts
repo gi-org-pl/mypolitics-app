@@ -3,7 +3,7 @@ import { msg } from "@lingui/core/macro";
 
 import type { AvatarSymbolCategory } from "@/types/avatar";
 
-// The 60 symbols of the avatar system by id, with their names, which the
+// The 64 symbols of the avatar system by id, with their names, which the
 // symbol picker searches and matches to an orientation's name.
 export const AVATAR_SYMBOL_NAMES: Readonly<Record<string, MessageDescriptor>> =
   {
@@ -67,6 +67,10 @@ export const AVATAR_SYMBOL_NAMES: Readonly<Record<string, MessageDescriptor>> =
     bicycle: msg`rower`,
     bus: msg`autobus`,
     train: msg`pociąg`,
+    nodes: msg`sieć`,
+    brokenHeart: msg`złamane serce`,
+    antlers: msg`poroże`,
+    feather: msg`pióro`,
   };
 
 // The four categories of the picker, each symbol in one.
@@ -89,6 +93,7 @@ export const AVATAR_SYMBOL_CATEGORIES: readonly AvatarSymbolCategory[] = [
       "megaphone",
       "fist",
       "torch",
+      "nodes",
     ],
   },
   {
@@ -109,6 +114,8 @@ export const AVATAR_SYMBOL_CATEGORIES: readonly AvatarSymbolCategory[] = [
       "compass",
       "anchor",
       "snake",
+      "brokenHeart",
+      "feather",
     ],
   },
   {
@@ -153,6 +160,7 @@ export const AVATAR_SYMBOL_CATEGORIES: readonly AvatarSymbolCategory[] = [
       "bicycle",
       "bus",
       "train",
+      "antlers",
     ],
   },
 ];

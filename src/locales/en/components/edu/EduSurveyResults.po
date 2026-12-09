@@ -1,0 +1,17 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Raport ukaże się w 2027 roku na data.mypolitics.pl - otwarty, z danymi do samodzielnej analizy. Tak jak poprzednie badanie."
+msgstr "The report comes out in 2027 on data.mypolitics.pl - open, with the data for your own analysis. Like the previous study."
+
+msgid "Młodzi Wyborcy 2025 - poglądy młodych Polek i Polaków na najważniejsze sprawy społeczne"
+msgstr "Młodzi Wyborcy 2025 - the views of young people in Poland on the most important social issues"
+
+msgid "Wyniki"
+msgstr "Results"

@@ -45,6 +45,7 @@ const createOperations = (
     status: "READY_FOR_REVIEW",
     reviewNote: null,
   }),
+  deleteQuiz: vi.fn().mockResolvedValue({ ok: true }),
   importFile: vi.fn(),
   ...overrides,
 });
@@ -178,6 +179,80 @@ describe("useMyQuizHandlers()", () => {
 
       expect(operations.remove).toHaveBeenCalledWith("d1");
       expect(result.current.deleting).toBeUndefined();
+    });
+
+    it("deletes a draft of the account on the API and reads the list again", async () => {
+      const { result, operations, onStale } = render();
+
+      act(() => result.current.handlers.onDelete(ACCOUNT_DRAFT));
+      expect(result.current.deleting).toEqual(ACCOUNT_DRAFT);
+
+      await act(async () => result.current.confirmDelete());
+
+      expect(operations.deleteQuiz).toHaveBeenCalledWith("a1");
+      expect(operations.remove).not.toHaveBeenCalled();
+      expect(onStale).toHaveBeenCalledTimes(1);
+      expect(result.current.failure).toBeUndefined();
+    });
+
+    it("counts a quiz the API no longer has as deleted", async () => {
+      const { result, onStale } = render({
+        operations: createOperations({
+          deleteQuiz: vi
+            .fn()
+            .mockResolvedValue({ ok: false, error: "not-found" }),
+        }),
+      });
+
+      act(() => result.current.handlers.onDelete(ACCOUNT_DRAFT));
+      await act(async () => result.current.confirmDelete());
+
+      expect(result.current.failure).toBeUndefined();
+      expect(onStale).toHaveBeenCalledTimes(1);
+    });
+
+    it.each([
+      ["conflict", "conflict", 1],
+      ["signed-out", undefined, 1],
+      ["forbidden", "forbidden", 0],
+      ["failed", undefined, 0],
+    ] as const)("leaves a failure when the API answers %s", async (error, reason, reads) => {
+      const { result, onStale } = render({
+        operations: createOperations({
+          deleteQuiz: vi.fn().mockResolvedValue({ ok: false, error }),
+        }),
+      });
+
+      act(() => result.current.handlers.onDelete(ACCOUNT_DRAFT));
+      await act(async () => result.current.confirmDelete());
+
+      expect(result.current.failure).toMatchObject({
+        quizKey: "account-a1",
+        kind: "delete",
+      });
+      expect(result.current.failure?.reason).toBe(reason);
+      expect(onStale).toHaveBeenCalledTimes(reads);
+    });
+
+    it("does nothing for a quiz that left the list meanwhile", async () => {
+      const operations = createOperations();
+      const { result, rerender } = renderHook(
+        ({ quizzes }) =>
+          useMyQuizHandlers({
+            quizzes,
+            copyToDevice: vi.fn(),
+            operations,
+            onStale: vi.fn(),
+          }),
+        { wrapper, initialProps: { quizzes: QUIZZES } },
+      );
+
+      act(() => result.current.handlers.onDelete(ACCOUNT_DRAFT));
+      rerender({ quizzes: [DEVICE_DRAFT] });
+      await act(async () => result.current.confirmDelete());
+
+      expect(operations.deleteQuiz).not.toHaveBeenCalled();
+      expect(operations.remove).not.toHaveBeenCalled();
     });
 
     it("keeps the draft when cancelled", () => {

@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 
 import type { QuizDraft } from "@/types/quiz-draft";
+import { readAiReply } from "@/utils/quiz-draft/ai/readAiReply";
 import { copyDraftParts } from "@/utils/quiz-draft/copyDraftParts";
 import { createBlankDraft } from "@/utils/quiz-draft/createBlankDraft";
 
@@ -32,6 +33,7 @@ export const useEditorStart = ({
   const [query, setQuery] = useState("");
   const [sourceKey, setSourceKey] = useState<string>();
   const [file, setFile] = useState({ text: "", name: "" });
+  const [reply, setReply] = useState({ text: "", name: "" });
   const [state, setState] = useState<"idle" | "creating" | "failed">("idle");
   const sources = useStartSources(store);
   const source = sources.find(({ key }) => key === sourceKey);
@@ -43,6 +45,10 @@ export const useEditorStart = ({
   const fileRead = useMemo(
     () => (file.text.trim() ? readDraftText(file.text) : undefined),
     [file.text],
+  );
+  const replyRead = useMemo(
+    () => (reply.text.trim() ? readAiReply(reply.text) : undefined),
+    [reply.text],
   );
   const { choice } = copy;
   const { input, preview } = useMemo((): {
@@ -68,6 +74,19 @@ export const useEditorStart = ({
       };
     }
 
+    // The quiz the assistant wrote is stored as a draft file is: the reader
+    // has made it a draft, so the store only has to give it its id.
+    if (mode === "ai" && replyRead?.ok) {
+      return {
+        input: {
+          mode: "file",
+          text: JSON.stringify(replyRead.draft),
+          fileName: reply.name,
+        },
+        preview: replyRead.draft,
+      };
+    }
+
     if (mode === "file" && fileRead?.ok) {
       return {
         input: { mode, text: file.text, fileName: file.name },
@@ -76,7 +95,7 @@ export const useEditorStart = ({
     }
 
     return {};
-  }, [mode, title, copied, choice, fileRead, file]);
+  }, [mode, title, copied, choice, fileRead, file, replyRead, reply.name]);
   const counts: DraftPartCounts | undefined =
     preview && countDraftParts(preview);
 
@@ -110,6 +129,9 @@ export const useEditorStart = ({
     file,
     setFile,
     fileError: fileRead && !fileRead.ok ? fileRead.error : undefined,
+    reply,
+    setReply,
+    replyRead,
     counts,
     canCreate: input !== undefined && state !== "creating",
     isCreating: state === "creating",

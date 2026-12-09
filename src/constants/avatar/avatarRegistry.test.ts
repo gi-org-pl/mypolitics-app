@@ -71,7 +71,7 @@ describe("AVATAR_REGISTRY", () => {
   });
 
   describe("given the tables of the avatar system", () => {
-    it("numbers the 60 symbols in the order of the library", () => {
+    it("numbers the 64 symbols in the order of the library", () => {
       expect(PERSON[3].values).toEqual(Object.keys(AVATAR_SYMBOL_NAMES));
     });
 
