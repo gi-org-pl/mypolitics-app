@@ -20,6 +20,7 @@ describe("<MyQuizzesToolbar />", () => {
             published: 2,
             rejected: 0,
             removed: 0,
+            replaced: 0,
           }}
           filter="all"
           sort="status"

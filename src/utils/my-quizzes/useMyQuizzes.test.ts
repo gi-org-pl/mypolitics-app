@@ -91,7 +91,7 @@ describe("useMyQuizzes()", () => {
         result.current.quizzes.map(({ id, status }) => [id, status]),
       ).toEqual([
         ["d1", "draft"],
-        ["a1", "published"],
+        ["a1", "in-review"],
         ["a0", "replaced"],
       ]);
     });
