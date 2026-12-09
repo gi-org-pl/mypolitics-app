@@ -412,6 +412,37 @@ describe("resolveResult()", () => {
       expect(resolved.modules).toEqual([]);
     });
 
+    it("is the orientation the header names below a partial match, with what it links", () => {
+      const resolved = resolveWith(
+        [
+          createResultModule("header", "header", {
+            orientationIds: ["liberal", "socialist"],
+            config: { lowMatch: "named" },
+          }),
+          createResultModule("parties", "horizontal_bar", {
+            orientationIds: ["party-left", "party-green"],
+            config: { selection: "linked_to_leader" },
+          }),
+        ],
+        withScores({
+          socialist: { points: PARTIAL_MATCH_FROM - 1, maximum: 100 },
+        }),
+      );
+
+      expect(resolved.leader).toMatchObject({
+        orientation: { id: "socialist" },
+        value: PARTIAL_MATCH_FROM - 1,
+      });
+      expect(resolved.modules).toMatchObject([
+        {
+          entries: [
+            { orientation: { id: "party-green" } },
+            { orientation: { id: "party-left" } },
+          ],
+        },
+      ]);
+    });
+
     it("leads from the partial match threshold on", () => {
       expect(
         resolveWith(
