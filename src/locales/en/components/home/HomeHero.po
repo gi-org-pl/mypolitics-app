@@ -18,3 +18,6 @@ msgstr "Sample result"
 
 msgid "<0>Najbardziej zaawansowany test poglądów politycznych.</0> Poznaj swoją tożsamość, najbliższą ideologię, partię i porównaj ze znajomymi!"
 msgstr "<0>The most advanced test of political views.</0> Discover your identity, your closest ideology and party, and compare with your friends!"
+
+msgid "Kontynuuj quiz"
+msgstr "Continue quiz"

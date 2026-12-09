@@ -5,6 +5,7 @@ import { QuizFactChip } from "@/components/shared/QuizFactChip/QuizFactChip";
 import { StartButton } from "@/components/shared/StartButton/StartButton";
 import { PATHS } from "@/constants/paths";
 import { useIsPageTransitionAllowed } from "@/utils/page-transition/useIsPageTransitionAllowed";
+import { useHasStartedSurvey } from "@/utils/survey/session/useHasStartedSurvey";
 
 import type { HomeHeroIntroProps } from "./HomeHeroIntro.types";
 
@@ -20,6 +21,7 @@ export const HomeHeroIntro = ({
   facts,
 }: HomeHeroIntroProps) => {
   const isTransitionAllowed = useIsPageTransitionAllowed();
+  const isContinue = useHasStartedSurvey(slug);
 
   return (
     <div
@@ -57,7 +59,14 @@ export const HomeHeroIntro = ({
       <StartButton
         shape="pill"
         tone="white"
-        label={<Trans>Rozpocznij quiz</Trans>}
+        label={
+          isContinue ? (
+            <Trans>Kontynuuj quiz</Trans>
+          ) : (
+            <Trans>Rozpocznij quiz</Trans>
+          )
+        }
+        isContinue={isContinue}
         to={PATHS.survey(slug)}
         viewTransition={isTransitionAllowed}
         className="mt-1 h-13 pr-5.5 pl-6 text-base"

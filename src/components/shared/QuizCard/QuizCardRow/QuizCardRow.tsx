@@ -55,7 +55,7 @@ export const QuizCardRow = ({ quiz, headingLevel }: QuizCardRowProps) => {
         />
         <QuizCardFacts id={factsId} facts={facts} layout="row" />
       </div>
-      <QuizCardPlay layout="row" />
+      <QuizCardPlay layout="row" slug={quiz.slug} />
     </div>
   );
 };

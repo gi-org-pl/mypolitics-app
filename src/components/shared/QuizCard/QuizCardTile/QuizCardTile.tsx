@@ -55,7 +55,7 @@ export const QuizCardTile = ({ quiz, headingLevel }: QuizCardTileProps) => {
             describedBy={facts.length > 0 ? factsId : undefined}
             level={headingLevel}
           />
-          <QuizCardPlay layout="tile" />
+          <QuizCardPlay layout="tile" slug={quiz.slug} />
         </div>
         <QuizCardFacts id={factsId} facts={facts} layout="tile" />
       </div>
