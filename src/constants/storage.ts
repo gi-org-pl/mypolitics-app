@@ -17,3 +17,8 @@ export const COMPARISON_LINK_KEY_PREFIX = "link:";
 // `OwnResult` as JSON. A comparison opened from a link offers to join it
 // with one of them.
 export const OWN_RESULTS_STORAGE_KEY = "mypolitics:own-results";
+
+// The build of the app this tab last reloaded itself from because a file of
+// that build was gone: the `version` of React Router's manifest. A tab reloads
+// at most once per build (`reloadOnStaleChunk`).
+export const STALE_CHUNK_RELOAD_STORAGE_KEY = "mypolitics:stale-chunk-reload";
