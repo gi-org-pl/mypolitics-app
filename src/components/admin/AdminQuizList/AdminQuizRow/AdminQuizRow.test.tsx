@@ -15,7 +15,7 @@ describe("<AdminQuizRow />", () => {
             survey={{
               id: "a b",
               title: "Quiz o klimacie",
-              status: "IN_REVIEW",
+              status: "READY_FOR_REVIEW",
             }}
           />
         </ul>

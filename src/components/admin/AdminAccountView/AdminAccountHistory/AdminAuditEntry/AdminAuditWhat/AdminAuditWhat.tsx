@@ -1,5 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 
+import { AUDIT_QUIZ_ACTIONS } from "@/constants/admin";
+
 import { AdminAuditQuizChange } from "./AdminAuditQuizChange/AdminAuditQuizChange";
 import { AdminAuditRoleChange } from "./AdminAuditRoleChange/AdminAuditRoleChange";
 import { ACCOUNT_STEP_TEXTS } from "./AdminAuditWhat.constants";
@@ -19,14 +21,12 @@ export const AdminAuditWhat = ({
 
   if (action === "ROLES_CHANGED") return <AdminAuditRoleChange roles={roles} />;
 
-  if (
-    action === "OWNER_ASSIGNED" ||
-    action === "SURVEY_APPROVED" ||
-    action === "SURVEY_RETURNED_TO_DRAFT"
-  )
+  const quizAction = AUDIT_QUIZ_ACTIONS.find((known) => known === action);
+
+  if (quizAction)
     return (
       <AdminAuditQuizChange
-        action={action}
+        action={quizAction}
         surveyId={surveyId}
         title={surveyId ? titles[surveyId] : undefined}
       />

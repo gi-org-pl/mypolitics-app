@@ -14,12 +14,12 @@ import { SlideToConfirm } from "./SlideToConfirm/SlideToConfirm";
 
 // The one way the app asks before a step that cannot be taken back - the
 // editor deleting an axis, an orientation, a question, a category, a module
-// or a language; the moderation panel suspending an account or unpublishing
-// a quiz: the place's own question and its own words about what goes with it
-// or what stays, any field the step needs (a reason), then the slide track.
-// There is no confirm button: one stray click does nothing. Cancelling is the
-// outlined button, the close button or Escape. On a phone the cancel button
-// takes the card's width.
+// or a language; the moderation panel suspending an account, rejecting a
+// quiz or removing it from publication: the place's own question and its own
+// words about what goes with it or what stays, any field the step needs (a
+// reason), then the slide track. There is no confirm button: one stray
+// click does nothing. Cancelling is the outlined button, the close button or
+// Escape. On a phone the cancel button takes the card's width.
 export const SlideConfirmModal = ({
   isOpen,
   title,

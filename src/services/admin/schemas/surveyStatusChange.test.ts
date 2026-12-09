@@ -19,17 +19,17 @@ describe("surveyStatusChangeSchema", () => {
     it("reads no note", () => {
       expect(
         surveyStatusChangeSchema.parse({
-          status: "APPROVED",
+          status: "PUBLISHED",
           reviewNote: null,
         }),
-      ).toEqual({ status: "APPROVED", reviewNote: undefined });
+      ).toEqual({ status: "PUBLISHED", reviewNote: undefined });
     });
   });
 
   describe("given a status the app does not know", () => {
     it("fails", () => {
       expect(
-        surveyStatusChangeSchema.safeParse({ status: "REMOVED" }).success,
+        surveyStatusChangeSchema.safeParse({ status: "ARCHIVED" }).success,
       ).toBe(false);
     });
   });

@@ -39,13 +39,13 @@ describe("readAdminQuiz()", () => {
     it("is ready with the status of the list", async () => {
       await expect(
         readAdminQuiz(
-          answering(listed("IN_REVIEW"), createApiReply(200, quiz)),
+          answering(listed("READY_FOR_REVIEW"), createApiReply(200, quiz)),
           SURVEY_ID,
           "pl",
         ),
       ).resolves.toMatchObject({
         kind: "ready",
-        status: "IN_REVIEW",
+        status: "READY_FOR_REVIEW",
         details: { isPublic: false, survey: { id: SURVEY_ID } },
       });
     });
