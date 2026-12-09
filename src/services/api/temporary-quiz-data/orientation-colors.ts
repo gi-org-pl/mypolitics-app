@@ -50,6 +50,23 @@ export const TEMPORARY_ORIENTATION_COLORS: Record<string, QuizBundleColors> = {
     },
   },
   "test-meskosci": {
+    IDEOLOGY: {
+      Zniewieścienie: 11,
+      Męskość: 35,
+      "Pogarda dla kobiet": 27,
+      "Szacunek dla kobiet": 19,
+      Rozpusta: 26,
+      Czystość: 8,
+      Uzależnienie: 42,
+      Samokontrola: 17,
+      Dżentelmen: 44,
+      Incel: 43,
+      "Biały rycerz": 9,
+      Rogacz: 30,
+      "Uliczny wojownik": 40,
+      Pacyfista: 6,
+      Prolife: 1,
+    },
     PARTY: {
       Simp: 13, // pink, his devotion
       Mizogin: 14, // red, his hostility

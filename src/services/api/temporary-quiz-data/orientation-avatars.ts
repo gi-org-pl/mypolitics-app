@@ -315,6 +315,9 @@ export const TEMPORARY_ORIENTATION_AVATARS: Record<string, QuizBundleAvatars> =
         "Uliczny wojownik": symbol("shield"),
         Pacyfista: symbol("dove"),
         Prolife: symbol("family"),
+        Rogacz: symbol("antlers"),
+        Incel: symbol("brokenHeart"),
+        Zniewieścienie: symbol("feather"),
       },
       // The six types of man the quiz ends with.
       PARTY: {
