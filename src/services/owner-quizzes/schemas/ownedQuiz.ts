@@ -1,6 +1,19 @@
 import { z } from "zod";
 
-export const ownedQuizStatusSchema = z.enum(["DRAFT", "IN_REVIEW", "APPROVED"]);
+// The review statuses of the API (mypolitics-survey-producer-api #523): the
+// author moves a quiz between DRAFT and READY_FOR_REVIEW (and sends it again
+// from BACK_FOR_FIXES); a reviewer publishes, sends back, rejects or removes
+// it; a published quiz is retired (NEWER_VERSION_PUBLISHED) when its new
+// version is published. REJECTED and REMOVED are final.
+export const ownedQuizStatusSchema = z.enum([
+  "DRAFT",
+  "READY_FOR_REVIEW",
+  "BACK_FOR_FIXES",
+  "PUBLISHED",
+  "NEWER_VERSION_PUBLISHED",
+  "REJECTED",
+  "REMOVED",
+]);
 
 // One quiz of `GET /v1/account/me/surveys`, as far as the app reads it. The
 // title comes translated into the language asked for (or the quiz's own).
@@ -14,7 +27,7 @@ export const ownedQuizSchema = z.object({
 });
 
 // The answer to a change of status: where the quiz is now, and the note of
-// the reviewer when it was returned.
+// the reviewer when it was sent back, rejected or removed.
 export const quizStatusChangeSchema = z.object({
   status: ownedQuizStatusSchema,
   reviewNote: z.string().nullable(),

@@ -25,8 +25,8 @@ describe("the /admin/quizzes page", () => {
       outcome: {
         kind: "listed",
         surveys: [
-          { id: "a", title: "Quiz o klimacie", status: "IN_REVIEW" },
-          { id: "b", title: "Quiz o podatkach", status: "APPROVED" },
+          { id: "a", title: "Quiz o klimacie", status: "READY_FOR_REVIEW" },
+          { id: "b", title: "Quiz o podatkach", status: "PUBLISHED" },
         ],
       },
       retry: vi.fn(),

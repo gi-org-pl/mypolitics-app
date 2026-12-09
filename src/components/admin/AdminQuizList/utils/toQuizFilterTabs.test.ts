@@ -8,9 +8,9 @@ import { toQuizFilterTabs } from "./toQuizFilterTabs";
 const translate = (label: MessageDescriptor) => label.message ?? label.id;
 
 const SURVEYS: AdminSurvey[] = [
-  { id: "a", title: "A", status: "IN_REVIEW" },
-  { id: "b", title: "B", status: "IN_REVIEW" },
-  { id: "c", title: "C", status: "APPROVED" },
+  { id: "a", title: "A", status: "READY_FOR_REVIEW" },
+  { id: "b", title: "B", status: "READY_FOR_REVIEW" },
+  { id: "c", title: "C", status: "PUBLISHED" },
 ];
 
 describe("toQuizFilterTabs()", () => {
@@ -20,6 +20,7 @@ describe("toQuizFilterTabs()", () => {
         { value: "in-review", label: "Do sprawdzenia (2)" },
         { value: "approved", label: "Opublikowane" },
         { value: "draft", label: "Szkice" },
+        { value: "closed", label: "Zamknięte" },
         { value: "all", label: "Wszystkie" },
       ]);
     });

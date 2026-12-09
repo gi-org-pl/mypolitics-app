@@ -8,6 +8,7 @@ const QUIZZES = [
   createMyQuiz({ id: "r", status: "returned" }),
   createMyQuiz({ id: "p", status: "published" }),
   createMyQuiz({ id: "u", status: "unlisted" }),
+  createMyQuiz({ id: "o", status: "replaced" }),
 ];
 
 describe("filterMyQuizzes()", () => {
@@ -17,6 +18,17 @@ describe("filterMyQuizzes()", () => {
 
       expect(all).toEqual(QUIZZES);
       expect(all).not.toBe(QUIZZES);
+    });
+  });
+
+  describe("given the older versions", () => {
+    it("lets only the replaced versions through, apart from the published ones", () => {
+      expect(filterMyQuizzes(QUIZZES, "replaced").map(({ id }) => id)).toEqual([
+        "o",
+      ]);
+      expect(filterMyQuizzes(QUIZZES, "published").map(({ id }) => id)).toEqual(
+        ["p", "u"],
+      );
     });
   });
 

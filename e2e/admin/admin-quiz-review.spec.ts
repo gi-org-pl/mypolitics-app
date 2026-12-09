@@ -9,12 +9,12 @@ startWithDecidedConsent();
 const [WAITING] = ADMIN_SURVEYS;
 
 test.describe("Feature: The review of a quiz", () => {
-  test("Scenario: An admin approves a quiz that waits for a review", async ({
+  test("Scenario: A reviewer publishes a quiz that waits for a review", async ({
     page,
   }) => {
     let moves: unknown[] = [];
 
-    await test.step("Given an admin signed in with Google and a quiz in review", async () => {
+    await test.step("Given an admin with the reviewer role signed in with Google and a quiz in review", async () => {
       await mockAdminApi(page);
       moves = await mockAdminQuizApi(page, WAITING.id);
     });
@@ -37,27 +37,69 @@ test.describe("Feature: The review of a quiz", () => {
       ).toBeVisible();
     });
 
-    await test.step("When they approve it with the usual reason", async () => {
-      await page.getByRole("button", { name: "Zatwierdź" }).click();
+    await test.step("When they publish it with the usual reason", async () => {
+      await page.getByRole("button", { name: "Opublikuj" }).click();
 
       const dialog = page.getByRole("dialog");
 
       await expect(
         dialog.getByRole("textbox", { name: "Uzasadnienie" }),
       ).toHaveValue("Zgodny z zasadami myPolitics.");
-      await dialog.getByRole("button", { name: "Zatwierdź" }).click();
+      await dialog.getByRole("button", { name: "Opublikuj" }).click();
     });
 
     await test.step("Then the API gets the move and the quiz is published", async () => {
       await expect(page.getByRole("status")).toHaveText(
-        "Quiz zatwierdzony. Przyjmuje już odpowiedzi.",
+        "Quiz opublikowany. Przyjmuje już odpowiedzi.",
       );
-      await expect(page.getByText("Opublikowany")).toBeVisible();
       await expect(
-        page.getByRole("button", { name: "Wycofaj z publikacji" }),
+        page.getByText("Opublikowany", { exact: true }),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("button", { name: "Usuń z publikacji" }),
       ).toBeVisible();
       expect(moves).toEqual([
-        { status: "APPROVED", reason: "Zgodny z zasadami myPolitics." },
+        { status: "PUBLISHED", reason: "Zgodny z zasadami myPolitics." },
+      ]);
+    });
+  });
+
+  test("Scenario: A reviewer rejects a quiz that waits for a review", async ({
+    page,
+  }) => {
+    let moves: unknown[] = [];
+
+    await test.step("Given a quiz in review open in the panel", async () => {
+      await mockAdminApi(page);
+      moves = await mockAdminQuizApi(page, WAITING.id);
+      await page.goto(`/admin/quizzes/${WAITING.id}`);
+      await expect(page.getByText("Czeka na sprawdzenie")).toBeVisible();
+    });
+
+    await test.step("When they reject it with a reason and slide to confirm", async () => {
+      await page.getByRole("button", { name: "Odrzuć" }).click();
+
+      const dialog = page.getByRole("dialog");
+
+      await expect(dialog.getByText(/Tego nie da się cofnąć/)).toBeVisible();
+      await dialog
+        .getByRole("textbox", { name: "Powód dla autora" })
+        .fill("Quiz ocenia prawdziwe osoby.");
+      await dialog
+        .getByRole("slider", { name: "Przesuń, aby odrzucić" })
+        .press("End");
+    });
+
+    await test.step("Then the API gets the move and the quiz is rejected, with no move left", async () => {
+      await expect(page.getByRole("status")).toHaveText(
+        "Quiz odrzucony. Autor zobaczy powód.",
+      );
+      await expect(page.getByText("Odrzucony", { exact: true })).toBeVisible();
+      await expect(page.getByRole("button", { name: "Opublikuj" })).toHaveCount(
+        0,
+      );
+      expect(moves).toEqual([
+        { status: "REJECTED", reason: "Quiz ocenia prawdziwe osoby." },
       ]);
     });
   });

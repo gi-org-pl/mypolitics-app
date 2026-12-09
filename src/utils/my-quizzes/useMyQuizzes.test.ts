@@ -79,6 +79,23 @@ describe("useMyQuizzes()", () => {
       ]);
     });
 
+    it("keeps a published quiz its newer version replaced, as an older version", async () => {
+      const { result } = render(createStore(), SIGNED_IN, async () => [
+        OWNED_QUIZ,
+        { ...OWNED_QUIZ, id: "a0", status: "NEWER_VERSION_PUBLISHED" },
+      ]);
+
+      await waitFor(() => expect(result.current.account).toBe("ready"));
+
+      expect(
+        result.current.quizzes.map(({ id, status }) => [id, status]),
+      ).toEqual([
+        ["d1", "draft"],
+        ["a1", "in-review"],
+        ["a0", "replaced"],
+      ]);
+    });
+
     it("asks the account once when the page passes a new loader on every render", async () => {
       const loadOwned = vi.fn(async () => [OWNED_QUIZ]);
       const store = createStore();
@@ -214,7 +231,7 @@ describe("useMyQuizzes()", () => {
   describe("given a draft whose copy is on the account", () => {
     const copyOf = (surveyId: string): DraftSummary => ({
       ...DRAFT_SUMMARY,
-      publication: { surveyId, isPublic: false },
+      publication: { surveyId, isPublic: false, status: "in_review" },
     });
 
     it("lists the quiz once, as the draft", async () => {

@@ -3,7 +3,7 @@ import { type AxiosInstance, HttpStatusCode } from "axios";
 import { OWNER_QUIZ_ENDPOINTS } from "@/constants/my-quizzes";
 import { readAccountFailure } from "@/services/auth/utils/error/readAccountFailure";
 import { quizStatusChangeSchema } from "@/services/owner-quizzes/schemas/ownedQuiz";
-import type { QuizStatusChangeResult } from "@/types/my-quizzes";
+import type { OwnerQuizMove, QuizStatusChangeResult } from "@/types/my-quizzes";
 
 const ERRORS: Partial<
   Record<number, Exclude<QuizStatusChangeResult, { ok: true }>["error"]>
@@ -14,13 +14,13 @@ const ERRORS: Partial<
   [HttpStatusCode.Conflict]: "conflict", // not allowed from the status it is in now
 };
 
-// What the owner of a quiz may do with its status: send a draft for review
-// ("IN_REVIEW") or take it back from review ("DRAFT"). Approving and
-// returning are the reviewer's. Never rejects.
+// What the owner of a quiz may do with its status: send a draft, or a quiz
+// sent back for fixes, for review ("READY_FOR_REVIEW"), or take it back from
+// review ("DRAFT"). The other moves are the reviewer's. Never rejects.
 export const changeQuizStatus = async (
   http: AxiosInstance,
   surveyId: string,
-  status: "IN_REVIEW" | "DRAFT",
+  status: OwnerQuizMove,
 ): Promise<QuizStatusChangeResult> => {
   try {
     const { data } = await http.put<unknown>(
