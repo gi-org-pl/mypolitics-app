@@ -4,28 +4,42 @@ import { toMyQuizStatus } from "./toMyQuizStatus";
 
 describe("toMyQuizStatus()", () => {
   describe("given a draft", () => {
-    it("is a draft without a note", () => {
+    it("is a draft", () => {
       expect(toMyQuizStatus("DRAFT", false)).toBe("draft");
     });
+  });
 
-    it("was returned with one", () => {
-      expect(toMyQuizStatus("DRAFT", false, "Pytanie 4.")).toBe("returned");
+  describe("given a quiz sent back for fixes", () => {
+    it("was returned", () => {
+      expect(toMyQuizStatus("BACK_FOR_FIXES", false)).toBe("returned");
     });
   });
 
   describe("given a quiz in review", () => {
     it("waits for the reviewer", () => {
-      expect(toMyQuizStatus("IN_REVIEW", false)).toBe("in-review");
+      expect(toMyQuizStatus("READY_FOR_REVIEW", false)).toBe("in-review");
     });
   });
 
-  describe("given an approved quiz", () => {
+  describe.each([
+    "PUBLISHED",
+    "NEWER_VERSION_PUBLISHED",
+  ] as const)("given a %s quiz", (status) => {
     it("is published when public", () => {
-      expect(toMyQuizStatus("APPROVED", true)).toBe("published");
+      expect(toMyQuizStatus(status, true)).toBe("published");
     });
 
     it("is reachable only by its link otherwise", () => {
-      expect(toMyQuizStatus("APPROVED", false)).toBe("unlisted");
+      expect(toMyQuizStatus(status, false)).toBe("unlisted");
+    });
+  });
+
+  describe("given a quiz the review closed", () => {
+    it.each([
+      ["REJECTED", "rejected"],
+      ["REMOVED", "removed"],
+    ] as const)("says %s as %s", (status, expected) => {
+      expect(toMyQuizStatus(status, true)).toBe(expected);
     });
   });
 });

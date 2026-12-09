@@ -11,6 +11,8 @@ export const countMyQuizzes = (
     draft: 0,
     "in-review": 0,
     published: 0,
+    rejected: 0,
+    removed: 0,
   };
 
   for (const quiz of quizzes) counts[MY_QUIZ_STATUS_FILTERS[quiz.status]] += 1;

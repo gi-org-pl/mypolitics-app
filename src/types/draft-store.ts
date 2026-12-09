@@ -1,4 +1,5 @@
 import type { QuizDraft, QuizDraftStatus } from "@/types/quiz-draft";
+import type { PublicationStatus } from "@/types/survey-publish";
 
 // One line of "Moje quizy".
 export interface DraftSummary {
@@ -9,7 +10,11 @@ export interface DraftSummary {
   questionCount: number;
   orientationCount: number;
   reviewNote?: string; // a reviewer's note, until the next send
-  publication?: { surveyId: string; isPublic: boolean }; // the copy on the API
+  publication?: {
+    surveyId: string;
+    isPublic: boolean;
+    status: PublicationStatus;
+  }; // the copy on the API
 }
 
 export type DraftStoreError =

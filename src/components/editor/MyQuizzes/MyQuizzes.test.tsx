@@ -40,7 +40,11 @@ const createOperations = (
   withdrawDraft: vi.fn().mockResolvedValue(true),
   changeStatus: vi
     .fn()
-    .mockResolvedValue({ ok: true, status: "IN_REVIEW", reviewNote: null }),
+    .mockResolvedValue({
+      ok: true,
+      status: "READY_FOR_REVIEW",
+      reviewNote: null,
+    }),
   importFile: vi.fn().mockResolvedValue({ ok: false, error: "not-json" }),
   ...overrides,
 });
@@ -218,7 +222,10 @@ describe("<MyQuizzes />", () => {
         expect(screen.queryByText("Pytanie 4 podpowiada.")).toBeNull(),
       );
       expect(operations.changeStatus).toHaveBeenCalledTimes(1);
-      expect(operations.changeStatus).toHaveBeenCalledWith("a1", "IN_REVIEW");
+      expect(operations.changeStatus).toHaveBeenCalledWith(
+        "a1",
+        "READY_FOR_REVIEW",
+      );
       expect(screen.getByRole("article", { name: "Miasto" })).toHaveTextContent(
         "Czeka na sprawdzenie",
       );

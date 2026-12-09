@@ -11,11 +11,19 @@ export type OwnedQuizStatus = z.infer<typeof ownedQuizStatusSchema>;
 // The status of a quiz in the author's words - one vocabulary for the
 // drafts of this browser and the quizzes of the account.
 export type MyQuizStatus =
-  | "returned" // on the account, sent back with a reviewer's note
+  | "returned" // sent back for fixes, with the reviewer's note
   | "draft"
   | "in-review"
-  | "published" // approved and on the public list
-  | "unlisted"; // approved, reachable only by its link
+  | "published" // published and on the public list
+  | "unlisted" // published, reachable only by its link
+  | "rejected" // rejected for good, with the reviewer's reason
+  | "removed"; // taken off for good after publication, with the reason
+
+// The statuses the owner may ask the API for: send for review, take back.
+export type OwnerQuizMove = Extract<
+  OwnedQuizStatus,
+  "READY_FOR_REVIEW" | "DRAFT"
+>;
 
 // Where the quiz is kept: this browser's draft store, or the account.
 export type MyQuizSource = "device" | "account";
@@ -61,14 +69,16 @@ export type QuizStatusChangeResult =
       error: "signed-out" | "forbidden" | "not-found" | "conflict" | "failed";
     };
 
-// The status filters of the list: everything, or one status group. Approved
+// The status filters of the list: everything, or one status group. Published
 // quizzes are one group, whether listed or reachable only by their link.
 export type MyQuizzesFilter =
   | "all"
   | "returned"
   | "draft"
   | "in-review"
-  | "published";
+  | "published"
+  | "rejected"
+  | "removed";
 
 // One orientation of a quiz, as the list draws it.
 export interface MyQuizPreviewOrientation {
@@ -106,7 +116,7 @@ export interface MyQuizOperations {
   withdrawDraft: (quizId: string) => Promise<boolean>; // a draft of this browser, back from review
   changeStatus: (
     quizId: string,
-    status: "IN_REVIEW" | "DRAFT",
+    status: OwnerQuizMove,
   ) => Promise<QuizStatusChangeResult>; // a quiz of the account
   importFile: (file: File) => Promise<DraftImportResult>;
 }

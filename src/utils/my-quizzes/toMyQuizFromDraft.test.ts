@@ -54,19 +54,47 @@ describe("toMyQuizFromDraft()", () => {
         toMyQuizFromDraft({
           ...DRAFT_SUMMARY,
           status: "approved",
-          publication: { surveyId: "s1", isPublic: true },
+          publication: { surveyId: "s1", isPublic: true, status: "approved" },
         }).status,
       ).toBe("published");
     });
 
     it.each([
-      ["a copy that is not public", { surveyId: "s1", isPublic: false }],
+      [
+        "a copy that is not public",
+        { surveyId: "s1", isPublic: false, status: "approved" as const },
+      ],
       ["no copy", undefined],
     ])("is unlisted with %s", (_, publication) => {
       expect(
         toMyQuizFromDraft({ ...DRAFT_SUMMARY, status: "approved", publication })
           .status,
       ).toBe("unlisted");
+    });
+  });
+
+  describe("given a draft whose copy the review closed", () => {
+    it.each([
+      "rejected",
+      "removed",
+    ] as const)("says it was %s, with the reason", (status) => {
+      expect(
+        toMyQuizFromDraft({
+          ...DRAFT_SUMMARY,
+          reviewNote: "Pytania obrażają.",
+          publication: { surveyId: "s1", isPublic: false, status },
+        }),
+      ).toMatchObject({ status, reviewNote: "Pytania obrażają." });
+    });
+
+    it("waits for review once it is sent again", () => {
+      expect(
+        toMyQuizFromDraft({
+          ...DRAFT_SUMMARY,
+          status: "in_review",
+          publication: { surveyId: "s1", isPublic: false, status: "rejected" },
+        }).status,
+      ).toBe("in-review");
     });
   });
 });

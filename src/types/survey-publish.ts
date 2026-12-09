@@ -96,7 +96,17 @@ export type SurveyPayloadResult =
   | { ok: true; payload: SurveyPayload }
   | { ok: false; reason: PayloadRefusal };
 
-export type PublicationStatus = "draft" | "in_review" | "approved";
+// Where the API copy of a draft stands, in the API's review statuses
+// (mypolitics-survey-producer-api #523). "approved" is the API's PUBLISHED:
+// the word links stored before the API renamed it keep.
+export type PublicationStatus =
+  | "draft"
+  | "in_review" // READY_FOR_REVIEW
+  | "back_for_fixes" // sent back by a reviewer: editable, with the note
+  | "approved" // PUBLISHED
+  | "replaced" // NEWER_VERSION_PUBLISHED: its new version was published
+  | "rejected" // final
+  | "removed"; // final, after publication
 
 // What the API holds of one draft: the survey, the API ids of its parts, and
 // the payload that copy was built from, so the next send changes only what
@@ -151,7 +161,7 @@ export interface DraftRemote {
   publish(
     draft: QuizDraft,
     link?: PublicationLink,
-  ): Promise<RemoteResult<PublicationLink>>; // write or update the copy, then IN_REVIEW
-  withdraw(link: PublicationLink): Promise<RemoteResult<PublicationLink>>; // IN_REVIEW -> DRAFT
+  ): Promise<RemoteResult<PublicationLink>>; // write or update the copy, then READY_FOR_REVIEW
+  withdraw(link: PublicationLink): Promise<RemoteResult<PublicationLink>>; // READY_FOR_REVIEW -> DRAFT
   statuses(): Promise<RemoteResult<RemoteStatus[]>>; // the account's surveys
 }

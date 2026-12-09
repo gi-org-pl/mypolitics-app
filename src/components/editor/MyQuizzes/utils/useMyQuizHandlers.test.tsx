@@ -42,7 +42,11 @@ const createOperations = (
   withdrawDraft: vi.fn().mockResolvedValue(true),
   changeStatus: vi
     .fn()
-    .mockResolvedValue({ ok: true, status: "IN_REVIEW", reviewNote: null }),
+    .mockResolvedValue({
+      ok: true,
+      status: "READY_FOR_REVIEW",
+      reviewNote: null,
+    }),
   importFile: vi.fn(),
   ...overrides,
 });
@@ -196,7 +200,10 @@ describe("useMyQuizHandlers()", () => {
       await act(async () => result.current.handlers.onSend(ACCOUNT_DRAFT));
 
       expect(operations.changeStatus).toHaveBeenCalledTimes(1);
-      expect(operations.changeStatus).toHaveBeenCalledWith("a1", "IN_REVIEW");
+      expect(operations.changeStatus).toHaveBeenCalledWith(
+        "a1",
+        "READY_FOR_REVIEW",
+      );
       expect(result.current.quizzes.find(({ id }) => id === "a1")?.status).toBe(
         "in-review",
       );

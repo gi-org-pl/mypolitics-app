@@ -18,6 +18,8 @@ describe("<MyQuizzesToolbar />", () => {
             draft: 2,
             "in-review": 0,
             published: 2,
+            rejected: 0,
+            removed: 0,
           }}
           filter="all"
           sort="status"

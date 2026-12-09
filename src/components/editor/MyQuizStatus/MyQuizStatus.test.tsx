@@ -12,6 +12,8 @@ describe("<MyQuizStatus />", () => {
     ["in-review", "Czeka na sprawdzenie"],
     ["published", "Opublikowany"],
     ["unlisted", "Tylko z linkiem"],
+    ["rejected", "Odrzucony"],
+    ["removed", "Usunięty"],
   ] as const)("given the status %s", (status, label) => {
     it("names it in the editor's words", () => {
       renderWithI18n(

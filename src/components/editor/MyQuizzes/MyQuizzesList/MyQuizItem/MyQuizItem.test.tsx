@@ -90,6 +90,26 @@ describe("<MyQuizItem />", () => {
     });
   });
 
+  describe.each([
+    "rejected",
+    "removed",
+  ] as const)("given a %s quiz of the account", (status) => {
+    it("carries the reviewer's reason, and 'Popraw' copies it", () => {
+      const { handlers } = render({
+        ...RETURNED,
+        status,
+        reviewNote: "Quiz agituje za jednym kandydatem.",
+      });
+
+      expect(
+        screen.getByText("Quiz agituje za jednym kandydatem."),
+      ).toBeVisible();
+      fireEvent.click(screen.getByRole("button", { name: "Popraw: Miasto" }));
+
+      expect(handlers.onCopy).toHaveBeenCalledWith("a1");
+    });
+  });
+
   describe("given a quiz without a note", () => {
     it("has no note", () => {
       render(createMyQuiz({ source: "account", status: "draft" }));

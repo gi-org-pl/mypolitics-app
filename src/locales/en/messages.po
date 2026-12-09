@@ -765,6 +765,9 @@ msgstr "Your myPolitics account: how you sign in, the name and language of our e
 msgid "Cechy zdobyte w odpowiedziach"
 msgstr "Traits earned in the answers"
 
+msgid "Usunięty"
+msgstr "Removed"
+
 msgid "Bob"
 msgstr "Bob"
 
@@ -2703,6 +2706,9 @@ msgstr "{trait} - only {name}"
 msgid "{firstName} i {secondName}: brak wyniku"
 msgstr "{firstName} and {secondName}: no score"
 
+msgid "Odrzucony"
+msgstr "Rejected"
+
 msgctxt "checkpoint-stats-for"
 msgid "Należysz do {percent}% osób, które popierają tezę „{thesis}”."
 msgstr "You are among the {percent}% of people who support the thesis “{thesis}”."
@@ -2776,6 +2782,9 @@ msgstr "fist"
 
 msgid "Koszula"
 msgstr "Shirt"
+
+msgid "Odrzucone"
+msgstr "Rejected"
 
 msgid "Mój wynik w quizie myPolitics"
 msgstr "My result in the myPolitics quiz"
@@ -3608,6 +3617,9 @@ msgstr "Check your email"
 
 msgid "Uzasadnienie"
 msgstr "Justification"
+
+msgid "Usunięte"
+msgstr "Removed"
 
 msgid "Kolor kolczyków"
 msgstr "Earring colour"
