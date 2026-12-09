@@ -195,7 +195,9 @@ describe("<HomeHero />", () => {
       const { container } = renderHero();
       showHero();
 
-      fireEvent.pointerEnter(container.querySelector("section") as Element);
+      fireEvent.pointerEnter(container.querySelector("section") as Element, {
+        pointerType: "mouse",
+      });
       act(() => vi.advanceTimersByTime(SAMPLE_STEP_MS * 3));
 
       expect(getSampleNames()).toEqual(["Zielony postępowiec"]);
