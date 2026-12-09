@@ -23,10 +23,21 @@ const createIconUrl = (content: string): string =>
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">${content}</svg>`,
   )}`;
 
-const createArrowIcon = (rotation: number): string =>
-  createIconUrl(
-    `<path transform="rotate(${rotation} 16 16)" d="M8 16h16m-5-5 5 5-5 5" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`,
-  );
+// The icons of the orientations at the ends of the axes, as a quiz sends
+// them. The rows draw arrows in their place; the icons show in the dialog
+// each arrow opens.
+const GEAR_ICON = createIconUrl(
+  '<circle cx="16" cy="16" r="5" fill="none" stroke="white" stroke-width="3"/><path d="M16 6v4M16 22v4M6 16h4M22 16h4M9 9l3 3M20 20l3 3M9 23l3-3M20 12l3-3" stroke="white" stroke-width="3" stroke-linecap="round"/>',
+);
+const COIN_ICON = createIconUrl(
+  '<rect x="6" y="10" width="20" height="12" rx="2" fill="none" stroke="white" stroke-width="2.5"/><circle cx="16" cy="16" r="3" fill="white"/>',
+);
+const RISE_ICON = createIconUrl(
+  '<path d="M6 22l7-7 4 4 9-9M20 10h6v6" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>',
+);
+const HOURGLASS_ICON = createIconUrl(
+  '<path d="M10 6h12M10 26h12M11 6c0 6 10 6 10 10s-10 4-10 10M21 6c0 6-10 6-10 10s10 4 10 10" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>',
+);
 
 const PLACEHOLDER_ICON = createIconUrl(
   '<path transform="translate(8 8)" fill-rule="evenodd" d="M0 0v16h16V0H0Zm2.28 1.33L8 7.06l5.72-5.73H2.28Zm12.39.95L8.94 8l5.73 5.72V2.28Zm-.95 12.39L8 8.94l-5.72 5.73h11.44ZM1.33 13.72 7.06 8 1.33 2.28v11.44Z" fill="white"/>',
@@ -96,15 +107,15 @@ const RIGHT_NAMES: NolanLevelNames = {
 const createEconomy = (start?: number, end?: number): NolanAxis =>
   createAxis(
     "Gospodarka",
-    ["Lewica gospodarcza", createArrowIcon(180), LEFT_NAMES, start],
-    ["Prawica gospodarcza", createArrowIcon(0), RIGHT_NAMES, end],
+    ["Lewica gospodarcza", GEAR_ICON, LEFT_NAMES, start],
+    ["Prawica gospodarcza", COIN_ICON, RIGHT_NAMES, end],
   );
 
 const createWorldview = (start?: number, end?: number): NolanAxis =>
   createAxis(
     "Światopogląd",
-    ["Lewica światopoglądowa", createArrowIcon(90), LEFT_NAMES, start],
-    ["Prawica światopoglądowa", createArrowIcon(270), RIGHT_NAMES, end],
+    ["Lewica światopoglądowa", RISE_ICON, LEFT_NAMES, start],
+    ["Prawica światopoglądowa", HOURGLASS_ICON, RIGHT_NAMES, end],
   );
 
 const QUADRANTS: NolanChartProps["quadrants"] = {
@@ -380,8 +391,8 @@ export const MissingNames: Story = {
   args: {
     horizontal: createAxis(
       "Gospodarka",
-      ["Lewica gospodarcza", createArrowIcon(180), undefined, 77],
-      ["Prawica gospodarcza", createArrowIcon(0), undefined, 23],
+      ["Lewica gospodarcza", GEAR_ICON, undefined, 77],
+      ["Prawica gospodarcza", COIN_ICON, undefined, 23],
     ),
     quadrants: { ...QUADRANTS, bottomLeft: { color: GREEN } },
   },
@@ -465,21 +476,21 @@ export const LongNames: Story = {
       "Stosunek do roli państwa w gospodarce i redystrybucji dochodów",
       [
         "Lewica gospodarcza",
-        createArrowIcon(180),
+        GEAR_ICON,
         { moderate: "Umiarkowany zwolennik aktywnej roli państwa" },
         77,
       ],
-      ["Prawica gospodarcza", createArrowIcon(0), RIGHT_NAMES, 23],
+      ["Prawica gospodarcza", COIN_ICON, RIGHT_NAMES, 23],
     ),
     vertical: createAxis(
       "Stosunek do tradycji, obyczajów i zmian społecznych",
       [
         "Lewica światopoglądowa",
-        createArrowIcon(90),
+        RISE_ICON,
         { moderate: "Umiarkowany zwolennik zmian obyczajowych" },
         67,
       ],
-      ["Prawica światopoglądowa", createArrowIcon(270), RIGHT_NAMES, 33],
+      ["Prawica światopoglądowa", HOURGLASS_ICON, RIGHT_NAMES, 33],
     ),
     quadrants: {
       ...QUADRANTS,
@@ -588,5 +599,65 @@ export const GroupWithRegions: Story = {
 
 export const GroupWithRegionsOnAPhone: Story = {
   args: GroupWithRegions.args,
+  globals: { viewport: { value: "iphone12" } },
+};
+
+// Sides of several orientations each, as in the identity quiz: the value of
+// a side counts them all, and the arrow of a side lists them with their
+// pulls.
+const createMember = (
+  id: string,
+  name: string,
+  imageUrl: string,
+  value: number,
+  pull: number,
+) => ({
+  orientation: { id, type: "ideology" as const, name, imageUrl, color: GREEN },
+  value,
+  pull,
+});
+
+const SEVERAL_ECONOMY: NolanAxis = {
+  ...createEconomy(51, 21),
+  start: {
+    ...createEconomy(51, 21).start,
+    members: [
+      createMember("unions", "Związki zawodowe", GEAR_ICON, 70, 35),
+      createMember("welfare", "Państwo opiekuńcze", RISE_ICON, 32, 16),
+    ],
+  },
+  end: {
+    ...createEconomy(51, 21).end,
+    members: [
+      createMember("market", "Wolny rynek", COIN_ICON, 30, 15),
+      createMember("taxes", "Niskie podatki", HOURGLASS_ICON, 12, 6),
+    ],
+  },
+};
+
+export const SeveralOrientationsPerSide: Story = {
+  args: {
+    horizontal: SEVERAL_ECONOMY,
+    vertical: createWorldview(37, 32),
+  },
+  play: openCard,
+};
+
+// The arrow at the right end of the economic row pressed: what moves the
+// taker to the right.
+export const SideDialog: Story = {
+  args: SeveralOrientationsPerSide.args,
+  play: async (context) => {
+    await openCard?.(context);
+    await userEvent.click(
+      within(context.canvasElement).getByRole("button", {
+        name: "Co przesuwa Cię w prawo",
+      }),
+    );
+  },
+};
+
+export const SideDialogOnAPhone: Story = {
+  ...SideDialog,
   globals: { viewport: { value: "iphone12" } },
 };

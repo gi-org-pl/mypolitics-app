@@ -1,6 +1,7 @@
 import type { CompassMapPoint } from "@/components/shared/CompassMap/CompassMap.types";
 import type { Orientation } from "@/types/orientation";
 import type {
+  CompassSideMember,
   NolanAxisValues,
   NolanLevel,
   NolanPoleSide,
@@ -22,6 +23,7 @@ export interface NolanQuadrantNames extends NolanLevelNames {
 export interface NolanPole {
   entry: ResultEntry;
   names?: NolanLevelNames;
+  members?: CompassSideMember[]; // every shown orientation of the side; absent = the entry's orientation alone
 }
 
 export interface NolanAxis {

@@ -765,6 +765,9 @@ msgstr "Your myPolitics account: how you sign in, the name and language of our e
 msgid "Cechy zdobyte w odpowiedziach"
 msgstr "Traits earned in the answers"
 
+msgid "Każda z tych orientacji dokłada do nich swoją część."
+msgstr "Each of these orientations adds its part to them."
+
 msgid "Bob"
 msgstr "Bob"
 
@@ -785,6 +788,9 @@ msgstr "{questionCount, plural, one {It has # question.} other {It has # questio
 
 msgid "Współpracowaliśmy z"
 msgstr "We worked with"
+
+msgid "Co przesuwa Cię w górę"
+msgstr "What moves you up"
 
 msgid "Pokaż kategorię: {name}"
 msgstr "Show category: {name}"
@@ -1583,6 +1589,9 @@ msgstr "Character parts"
 msgid "myPolitics to bezpłatne quizy polityczne Fundacji Generacja Innowacja. Pokazują, jakie masz poglądy: najbliższe ideologie i partie oraz miejsce na osiach i kompasie politycznym, i pozwalają porównać wynik ze znajomymi. Quiz rozwiązuje się bez zakładania konta."
 msgstr "myPolitics is the free political quizzes of the Generacja Innowacja Foundation. They show what views you hold: your closest ideologies and parties and your place on the axes and the political compass, and let you compare the result with friends. No account is needed to take a quiz."
 
+msgid "Co przesuwa Cię w prawo"
+msgstr "What moves you right"
+
 msgid "Nowa orientacja"
 msgstr "New orientation"
 
@@ -2023,8 +2032,14 @@ msgstr "Amber"
 msgid "Ranking orientacji"
 msgstr "Orientation ranking"
 
+msgid "Co przesuwa Cię w dół"
+msgstr "What moves you down"
+
 msgid "Nie znaleźliśmy takiego wyniku."
 msgstr "We could not find this result."
+
+msgid "Co przesuwa Cię w lewo"
+msgstr "What moves you left"
 
 msgid "Ustaw hasło, którym będziesz się logować. Może być to samo co przy rejestracji."
 msgstr "Set the password you will sign in with. It can be the one you chose when signing up."
@@ -3194,6 +3209,9 @@ msgstr "Compass: the route has passed through {count} of 4 quadrants. Your posit
 msgid "na osi {names}"
 msgstr "on the axis {names}"
 
+msgid "Po tej stronie osi nie ma jeszcze wyniku."
+msgstr "There is no result on this side of the axis yet."
+
 msgid "Szukaj po nazwie"
 msgstr "Search by name"
 
@@ -3727,6 +3745,9 @@ msgstr "+10K people"
 msgid "Bluzka z dekoltem"
 msgstr "Scoop-neck top"
 
+msgid "Po tej stronie osi masz {percent}% punktów."
+msgstr "You have {percent}% of the points on this side of the axis."
+
 msgid "Żaden quiz nie ma takiego tytułu."
 msgstr "No quiz has such a title."
 
@@ -3786,6 +3807,9 @@ msgstr "Visit our X profile"
 
 msgid "Język"
 msgstr "Language"
+
+msgid "Po tej stronie osi „{axisName}” nie ma jeszcze wyniku."
+msgstr "There is no result on this side of the “{axisName}” axis yet."
 
 msgid "To nie wygląda na adres e-mail."
 msgstr "This does not look like an email address."
@@ -4386,6 +4410,9 @@ msgstr "Set a new password"
 msgid "Odśwież stronę, aby zobaczyć aktualny Regulamin."
 msgstr "Reload the page to see the current terms."
 
+msgid "Twój wynik: {score}%"
+msgstr "Your score: {score}%"
+
 msgid "Losuj"
 msgstr "Shuffle"
 
@@ -4428,6 +4455,9 @@ msgstr "You agree on {score}%"
 
 msgid "To konto jest zawieszone"
 msgstr "This account is suspended"
+
+msgid "Po tej stronie osi „{axisName}” masz {percent}% punktów."
+msgstr "You have {percent}% of the points on this side of the “{axisName}” axis."
 
 msgid "Zmieniony {changed}"
 msgstr "Changed {changed}"

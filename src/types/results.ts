@@ -299,6 +299,24 @@ export interface ResolvedAxis {
   end: ResultEntry;
 }
 
+// One shown orientation of a side of a compass axis, with what it brought to
+// that side. A side's value is the points of all its orientations over the
+// sum of their maximums, so `pull` is the orientation's points over that sum:
+// the pulls of a side add up to the side's value (hidden orientations count
+// in the value but are not listed), and the coordinate of the axis is the
+// pulls of its end minus the pulls of its start, over 100.
+export interface CompassSideMember {
+  orientation: Orientation;
+  value?: number; // the taker's own score for the orientation, 0-100; absent while it has no maximum
+  pull?: number; // its points over the side's maximum, 0-100; absent while the side has no maximum
+}
+
+// A compass axis: an axis with, per side, every shown orientation of that
+// side. The start and end entries draw the bar as on any other axis.
+export interface ResolvedCompassAxis extends ResolvedAxis {
+  members?: Record<NolanPoleSide, CompassSideMember[]>; // absent = each side is known by its entry alone
+}
+
 export interface ResolvedAxisGroup {
   name?: string; // absent = the group has no name
   axes: ResolvedAxis[];
@@ -337,8 +355,8 @@ export type ResolvedModuleContent =
     }
   | {
       type: "nolan_chart";
-      horizontal: ResolvedAxis;
-      vertical: ResolvedAxis;
+      horizontal: ResolvedCompassAxis;
+      vertical: ResolvedCompassAxis;
       labels: Record<string, string>; // by slot, as read
       colors: Record<string, string>; // by slot, as read
       contributions?: ResolvedNolanContributions; // absent without answers to read

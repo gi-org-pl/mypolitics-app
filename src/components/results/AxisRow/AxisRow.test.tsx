@@ -1,5 +1,5 @@
-import { screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { fireEvent, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
 
 import type { Orientation } from "@/types/orientation";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
@@ -210,6 +210,23 @@ describe("<AxisRow />", () => {
       expect(screen.getByRole("img").getAttribute("aria-label")).toContain(
         "Ania: 90%",
       );
+    });
+  });
+
+  describe("given actions for the marks of the bar", () => {
+    it("passes them to the bar, whose marks run them", () => {
+      const onEnd = vi.fn();
+
+      renderRow({
+        markActions: {
+          end: { label: "Co przesuwa Cię w górę", onClick: onEnd },
+        },
+      });
+      fireEvent.click(
+        screen.getByRole("button", { name: "Co przesuwa Cię w górę" }),
+      );
+
+      expect(onEnd).toHaveBeenCalledTimes(1);
     });
   });
 

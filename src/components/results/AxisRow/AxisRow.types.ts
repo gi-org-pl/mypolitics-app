@@ -1,3 +1,4 @@
+import type { UniversalAxisProps } from "@/components/shared/UniversalAxis/UniversalAxis.types";
 import type { AxisEntry } from "@/types/axis";
 import type { ResultEntry } from "@/types/results";
 
@@ -10,4 +11,5 @@ export interface AxisRowProps {
   showLabels?: boolean;
   comparison?: AxisEntry;
   group?: AxisEntry[]; // every other of a group, drawn as markers only
+  markActions?: UniversalAxisProps["markActions"]; // given = the marks of the bar run these in place of opening their orientations
 }
