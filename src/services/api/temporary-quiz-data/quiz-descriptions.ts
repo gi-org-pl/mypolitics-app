@@ -96,7 +96,284 @@ export const TEMPORARY_QUIZ_DESCRIPTIONS: Record<
   // #784
   "2137values": {},
   // #785
-  "600-pytan": {},
+  "600-pytan": {
+    orientations: {
+      IDEOLOGY: {
+        "Etatyzm społeczny":
+          "Pogląd, że państwo powinno aktywnie kształtować życie społeczne i obyczajowe: wyznaczać normy zachowania i chronić przyjęty porządek wartości. Wspólne zasady mają tu pierwszeństwo przed swobodą jednostki w sprawach osobistych.",
+        "Pro-choice":
+          "Stanowisko, że decyzja o przerwaniu ciąży należy do kobiety, a prawo powinno zapewniać jej dostęp do legalnego i bezpiecznego zabiegu. Opiera się na prawie do decydowania o własnym ciele i zdrowiu.",
+        "Pro-gun":
+          "Stanowisko, że obywatele powinni mieć prawo do posiadania broni palnej, także do samoobrony, a ograniczenia jej dostępu powinny być niewielkie. Wychodzi z założenia, że uzbrojony obywatel sam zapewnia sobie bezpieczeństwo i chroni swoją wolność.",
+        Decentralizacja:
+          "Przekazywanie decyzji i środków z centrum na niższe szczeble: do regionów, gmin i społeczności lokalnych. Zakłada, że sprawy najlepiej rozstrzygają ci, których dotyczą, i że władza powinna być rozproszona.",
+        Prymitywizm:
+          "Pogląd, że rozwój techniki i cywilizacji przemysłowej ogranicza człowieka i niszczy środowisko. Postuluje ograniczenie technologii lub powrót do prostszego, bliższego naturze sposobu życia w niewielkich wspólnotach.",
+        "Rząd Światowy":
+          "Pogląd, że sprawy wspólne dla całej ludzkości, takie jak pokój, klimat czy prawa człowieka, powinna rozstrzygać jedna władza ponad państwami. Oznacza to przeniesienie części suwerenności państw na poziom globalny.",
+        "Pro-life":
+          "Stanowisko, że życie ludzkie zasługuje na ochronę od poczęcia, więc przerywanie ciąży powinno być zakazane lub mocno ograniczone przez prawo. Podkreśla prawa nienarodzonego dziecka.",
+        "Religijność (do zmiany)":
+          "Pogląd, że religia powinna mieć ważne miejsce w życiu publicznym, a wartości religijne być punktem odniesienia dla prawa, edukacji i obyczajów. Wiara jest tu sprawą wspólnoty, a nie tylko prywatnym wyborem.",
+        Sekularyzm:
+          "Pogląd, że państwo i instytucje publiczne powinny być oddzielone od religii i neutralne światopoglądowo. Wiara jest sprawą prywatną każdego obywatela, a prawo nie powinno wynikać z doktryny żadnego wyznania.",
+        Eurofederalizm:
+          "Dążenie do przekształcenia Unii Europejskiej w państwo federalne ze wspólnym rządem, budżetem i polityką zagraniczną. Państwa członkowskie zachowują wtedy tylko część kompetencji, podobnie jak stany w federacji.",
+        "Europa Tysiąca Liechtensteinów":
+          "Wizja Europy podzielonej na bardzo wiele małych państw lub regionów o szerokiej samodzielności, na wzór Liechtensteinu, które współpracują ze sobą, ale nie tworzą jednego dużego państwa ani wielkich mocarstw.",
+        Izolacjonizm:
+          "Pogląd, że państwo powinno trzymać się z dala od cudzych sporów i konfliktów, ograniczać sojusze wojskowe i angażować się za granicą tylko w obronie własnych, ściśle rozumianych interesów.",
+        Cenzura:
+          "Stanowisko, że władza lub inne instytucje mogą ograniczać publikowanie treści uznanych za szkodliwe, obraźliwe albo zagrażające porządkowi, moralności lub bezpieczeństwu państwa.",
+        "Państwo Minimalne":
+          "Pogląd, że państwo powinno ograniczyć się do ochrony bezpieczeństwa, własności i wykonywania umów, czyli do wojska, policji i sądów. Pozostałe sprawy należą do jednostek, rodzin i rynku.",
+        "Kara Śmierci":
+          "Stanowisko, że za najcięższe przestępstwa państwo może orzekać i wykonywać karę śmierci, jako sprawiedliwą odpłatę i środek odstraszający. Przeciwnicy tej kary uznają ją za niedopuszczalną.",
+        "Demokracja bezpośrenia":
+          "Postulat, by obywatele sami rozstrzygali ważne sprawy w referendach i głosowaniach, a nie tylko wybierali przedstawicieli, którzy decydują w ich imieniu. Władza pozostaje jak najbliżej głosujących.",
+        "Supremacja Rasowa":
+          "Przekonanie, że jedna rasa jest z natury lepsza od pozostałych i powinna mieć nad nimi pierwszeństwo lub władzę. Pogląd ten nie znajduje potwierdzenia w nauce i przeczy zasadzie równych praw wszystkich ludzi.",
+        "Egalitaryzm Rasowy":
+          "Pogląd, że wszyscy ludzie, niezależnie od rasy i pochodzenia etnicznego, mają takie same prawa i zasługują na równe traktowanie. Prawo powinno zakazywać dyskryminacji ze względu na rasę.",
+        "Egalitaryzm płciowy":
+          "Pogląd, że kobiety i mężczyźni powinni mieć takie same prawa, możliwości i obowiązki. Prawo i instytucje powinny usuwać nierówności płci, na przykład w pracy, wynagrodzeniach i życiu publicznym.",
+        "Wolność Słowa":
+          "Pogląd, że każdy ma prawo swobodnie wyrażać opinie i rozpowszechniać informacje bez kontroli władzy. Ograniczenia, jeśli w ogóle, powinny być wąskie i dotyczyć głównie wzywania do przemocy.",
+        Interwencjonizm:
+          "Pogląd, że państwo powinno aktywnie angażować się w sprawy międzynarodowe: wspierać sojuszników, uczestniczyć w misjach i w razie potrzeby interweniować, także zbrojnie, w obronie pokoju, praw człowieka lub własnych interesów.",
+        Euroreformizm:
+          "Pogląd, że Unia Europejska powinna zostać zachowana, ale zreformowana: usprawnić instytucje, zwiększyć przejrzystość i poprawić zasady działania, bez przekształcania jej w państwo federalne i bez wychodzenia z niej.",
+        "Reprezentacja natywna":
+          "Idea, by przedstawiciele w organach władzy pochodzili z danej społeczności i ją reprezentowali, a nie byli wybierani wyłącznie według partyjnych list. Władza ma wyrastać z lokalnej wspólnoty.",
+        Technokracja:
+          "Koncepcja, że rządzić powinni eksperci i specjaliści, a decyzje państwowe opierać się na wiedzy, danych i kompetencjach, a nie na rywalizacji partii czy sporach ideologicznych.",
+        Infoanarchizm:
+          "Pogląd, że informacja powinna być wolna i swobodnie dostępna dla wszystkich. Postuluje zniesienie lub ograniczenie praw autorskich i patentów oraz sprzeciwia się kontroli państwa nad internetem.",
+        "Gospodarka planowa":
+          "System gospodarczy, w którym państwo lub organ centralny z góry planuje, co, ile i dla kogo się produkuje, zamiast zostawiać to cenom i rynkowi. Znany m.in. z gospodarek państw komunistycznych.",
+        Anarchia:
+          "Postulat społeczeństwa bez państwa, w którym ludzie organizują się dobrowolnie i bez przymusowej władzy. Zakłada, że wspólnota potrafi sama ustalać zasady i rozstrzygać spory.",
+        Etatyzm:
+          "Pogląd, że państwo powinno mieć silną, centralną rolę w zarządzaniu gospodarką i życiem społecznym. Władza publiczna ustala zasady, kieruje zasobami i zapewnia porządek.",
+        Panarchizm:
+          "Idea, że ludzie mogą dobrowolnie wybierać, któremu systemowi rządów lub prawu podlegają, a różne ustroje współistnieją na tym samym terytorium jako konkurujące ze sobą organizacje.",
+        Demilitaryzacja:
+          "Stanowisko, że państwo powinno ograniczyć siły zbrojne i wydatki na zbrojenia, a w skrajnej wersji rozwiązać armię. Bezpieczeństwo ma opierać się na dyplomacji, współpracy i rozbrojeniu.",
+        Rewolucjonizm:
+          "Pogląd, że głęboką zmianę ustroju lub porządku społecznego trzeba przeprowadzić szybko i gruntownie, także poza obowiązującym prawem, a nie drogą stopniowych reform.",
+        Korporacjonizm:
+          "Koncepcja organizowania państwa i gospodarki wokół korporacji zawodowych, które zrzeszają pracodawców i pracowników danej branży i współdecydują o gospodarce. Inspirowała ją katolicka nauka społeczna, realizowano ją m.in. we faszystowskich Włoszech.",
+        Syndykalizm:
+          "Nurt ruchu robotniczego, według którego gospodarką powinny zarządzać związki zawodowe i zrzeszenia pracowników. Narzędziami walki są strajk i akcje bezpośrednie, a docelowo przejęcie zakładów przez pracowników.",
+        "Laborystyczna teoria wartości":
+          "Teoria ekonomiczna, według której wartość towaru wynika z ilości pracy potrzebnej do jego wytworzenia. Rozwijali ją klasyczni ekonomiści, a Karol Marks uczynił ją podstawą krytyki wyzysku w kapitalizmie.",
+        "Anti-gun":
+          "Stanowisko, że dostęp obywateli do broni palnej powinien być mocno ograniczony lub zakazany. Argumentuje, że mniej broni w obiegu oznacza mniej przemocy i większe bezpieczeństwo publiczne.",
+        Georgizm:
+          "Doktryna wywodząca się od Henry'ego George'a: ziemia i zasoby naturalne należą do wszystkich, a źródłem dochodów państwa powinien być podatek od wartości ziemi, przy ograniczeniu innych obciążeń.",
+        Imperializm:
+          "Polityka rozszerzania władzy państwa na inne terytoria i narody przez podbój, kolonizację albo polityczną i gospodarczą dominację. Znana z historii wielkich imperiów.",
+        "Ateizm państwowy":
+          "Polityka, w której państwo promuje ateizm, a religię ogranicza lub zwalcza w życiu publicznym. Realizowano ją m.in. w Związku Radzieckim i w innych państwach komunistycznych.",
+        Korporatokracja:
+          "System, w którym realną władzę mają wielkie korporacje, a ich interesy w decydujący sposób wpływają na państwo i stanowione prawo. Rządy stają się w praktyce zapleczem wielkiego biznesu.",
+        "Socjalizm cytrynowy":
+          'Praktyka lub poparcie dla ratowania przez państwo upadających firm ze środków publicznych. W angielskim określeniu „lemon socialism" straty ponosi ogół podatników, a zyski zostają prywatne.',
+        Separatyzm:
+          "Dążenie regionu lub grupy narodowej do oddzielenia się od państwa i utworzenia własnego państwa albo uzyskania pełnej niezależności politycznej.",
+        Agraryzm:
+          "Pogląd, że rolnictwo i życie na wsi są podstawą gospodarki i społeczeństwa, a państwo powinno chronić rolników i drobne gospodarstwa. Ruchy agrarne były ważne w polityce wielu krajów Europy Środkowej, w tym Polski.",
+        "Obowiązkowe szczepienia":
+          "Stanowisko, że szczepienia ochronne powinny być obowiązkowe z mocy prawa, bo chronią zdrowie publiczne i odporność zbiorową, nawet kosztem swobody decyzji jednostki.",
+        Oligarchia:
+          "Ustrój, w którym władzę sprawuje wąska grupa osób wyróżniająca się bogactwem, pochodzeniem lub wpływami. Decyzje państwa zależą od interesów tej grupy, a nie od woli większości.",
+        Reformizm:
+          "Pogląd, że ustrój i społeczeństwo należy zmieniać stopniowo, drogą ustaw, reform i kompromisu, w ramach obowiązujących instytucji, bez gwałtownego przewrotu.",
+        Antysemityzm:
+          "Uprzedzenie i wrogość wobec Żydów jako grupy, od dyskryminacji po prześladowania. W XX wieku była elementem ideologii nazistowskiej i doprowadziła do Zagłady. Przeczy zasadzie równych praw wszystkich ludzi.",
+        "Darwinizm społeczny":
+          "Pogląd przenoszący ideę doboru naturalnego na społeczeństwo: w rywalizacji wygrywają najsilniejsi lub najlepiej przystosowani, a państwo nie powinno chronić słabszych. Popularny w XIX i na początku XX wieku.",
+        Antyautorytaryzm:
+          "Sprzeciw wobec władzy opartej na przymusie i posłuszeństwie. Podkreśla wolność jednostki, kontrolę rządzących przez obywateli i równe zasady dla wszystkich.",
+        Antydemokracja:
+          "Pogląd odrzucający demokrację jako sposób rządzenia. Władzę mieliby sprawować jednostka, elita, eksperci albo tradycyjne instytucje, a nie większość obywateli w wyborach.",
+        "Test wykonywany ideowo":
+          "Cecha osoby, która odpowiadała w quizie zgodnie z własnymi przekonaniami i ideałami, tak jak chciałaby urządzić świat, niezależnie od tego, czy jest to dziś wykonalne.",
+        "Test wykonywany pragmatycznie":
+          "Cecha osoby, która odpowiadała w quizie z myślą o tym, co jest wykonalne i skuteczne w praktyce, nawet jeśli odbiega to od jej ideałów.",
+        Pobór:
+          "Stanowisko, że obywatele, zwykle mężczyźni, powinni podlegać obowiązkowej służbie wojskowej, aby państwo miało przeszkolone rezerwy. Przeciwnicy popierają armię zawodową i dobrowolną służbę.",
+        "Dzień Sznura":
+          "Określenie wywodzące się z neonazistowskiej powieści „Dzienniki Turnera”, oznaczające przemocowy odwet na przeciwnikach politycznych. Cecha oznacza aprobatę dla przemocy wobec przeciwników politycznych.",
+      },
+      PARTY: {
+        Anarchokapitalizm:
+          "Ideologia dążąca do zniesienia państwa i zastąpienia go dobrowolnymi umowami na wolnym rynku. Ochronę, sądy i infrastrukturę zapewniają firmy prywatne. Rozwijał ją m.in. Murray Rothbard.",
+        Minarchizm:
+          "Pogląd, że państwo powinno być minimalne i ograniczać się do ochrony życia, własności i egzekwowania umów, czyli do policji, wojska i sądów. Wszystko inne zostawia się jednostkom i rynkowi.",
+        Korwinizm:
+          "Zbiór poglądów związanych z Januszem Korwin-Mikkem: liberalizm gospodarczy, niskie podatki i ograniczenie roli państwa, krytyka socjalizmu i integracji europejskiej, a także poglądy konserwatywne i monarchistyczne.",
+        "Narodowy Socjalizm":
+          "Ideologia nazistowska, sformułowana w Niemczech w XX wieku i realizowana przez NSDAP pod wodzą Adolfa Hitlera w III Rzeszy. Opierała się na rasizmie, antysemityzmie, nacjonalizmie i władzy wodza. Jej realizacja doprowadziła do Zagłady i II wojny światowej.",
+        Faszyzm:
+          "Ideologia powstała we Włoszech po I wojnie światowej, rządząca tam pod wodzą Benita Mussoliniego. Głosi nacjonalizm, państwo totalne, kult wodza i korporacjonizm oraz odrzuca liberalizm i komunizm.",
+        Marksizm:
+          "Nurt oparty na pismach Karola Marksa i Fryderyka Engelsa: historia to walka klas, kapitalizm opiera się na wyzysku robotników, a rewolucja proletariatu ma doprowadzić do społeczeństwa bezklasowego i wspólnej własności środków produkcji.",
+        Anarchoprymitywizm:
+          "Nurt anarchizmu odrzucający państwo, a także cywilizację przemysłową, a często i rolnictwo. Postuluje powrót do życia w małych wspólnotach zbieracko-łowieckich, bliskich naturze.",
+        Anarchokomunizm:
+          'Nurt anarchizmu łączący brak państwa ze wspólną własnością środków produkcji. Opiera się na dobrowolnych wspólnotach i zasadzie „od każdego według możliwości, każdemu według potrzeb". Rozwijał go m.in. Piotr Kropotkin.',
+        "Anarchizm egoistyczny":
+          'Nurt anarchizmu odrzucający państwo i wszelkie zewnętrzne autorytety w imię suwerenności jednostki i jej własnego interesu. Wiąże się z pismami Maksa Stirnera, autora „Jedynego i jego własności".',
+        Paleolibertarianizm:
+          "Odmiana libertarianizmu łącząca ograniczone państwo i wolny rynek z kulturowym konserwatyzmem oraz obroną tradycyjnych instytucji, takich jak rodzina i religia. Kojarzona z Murrayem Rothbardem i Lewem Rockwellem.",
+        Socjaldemokracja:
+          "Reformistyczny nurt lewicy, który łączy demokrację parlamentarną i gospodarkę rynkową z rozbudowanym państwem opiekuńczym, podatkami progresywnymi, prawami pracowniczymi i ochroną socjalną.",
+        Socjalliberalizm:
+          "Odmiana liberalizmu, która łączy wolność jednostki i gospodarkę rynkową z aktywną rolą państwa w zapewnianiu równych szans, na przykład przez edukację, ochronę zdrowia i zabezpieczenie społeczne.",
+        "Klasyczny Liberalizm":
+          "Nurt liberalizmu wywodzący się z oświecenia, który kładzie nacisk na wolność jednostki, własność prywatną, wolny rynek i rządy prawa. Władza państwa ma być ograniczona i podlegać kontroli.",
+        Agoryzm:
+          'Odmiana anarchizmu rynkowego sformułowana przez Samuela Edwarda Konkina III. Zakłada działanie w „kontrgospodarce" poza kontrolą państwa, odmowę płacenia podatków i wolny, niezależny od władzy rynek.',
+        "Narodowy bolszewizm":
+          "Nurt łączący elementy komunizmu lub radykalnego socjalizmu z nacjonalizmem. Rozwijany m.in. w Niemczech w latach 20. i 30. XX wieku, głosi silne państwo, gospodarkę kontrolowaną przez państwo i niezależność narodową.",
+        Anarchizm:
+          "Ruch odrzucający przymusową władzę państwa i hierarchię na rzecz dobrowolnych zrzeszeń. Ma wiele odmian, od indywidualistycznych po komunistyczne, które różnią się poglądem na własność i gospodarkę.",
+        "Socjalizm demokratyczny":
+          "Nurt socjalizmu dążący do zmian drogą demokratyczną, przez wybory i reformy, a nie rewolucję. Zakłada społeczną kontrolę nad kluczowymi gałęziami gospodarki, silne związki zawodowe i pluralizm polityczny.",
+        "Konserwatywny liberalizm":
+          "Połączenie wolności gospodarczej i ograniczonego państwa z poszanowaniem tradycji, rodziny i religii. Preferuje stopniowe zmiany i ostrożność wobec radykalnych reform obyczajowych.",
+        Mutualizm:
+          "Nurt wywodzący się od Pierre'a-Josepha Proudhona: gospodarka oparta na wzajemnej wymianie, spółdzielniach i kredycie bez odsetek. Własność ma wynikać z własnej pracy, bez wyzysku i bez państwowego przymusu.",
+        Anarchosyndykalizm:
+          "Nurt anarchizmu, w którym związki zawodowe są narzędziem obalenia kapitalizmu i państwa, głównie przez strajk powszechny. Gospodarką mają samorządnie zarządzać pracownicy. Silny był m.in. w Hiszpanii.",
+        "Socjalizm rynkowy":
+          "Model, w którym przedsiębiorstwa są własnością społeczną lub spółdzielczą, ale działają na rynku: ceny i konkurencja zastępują centralny plan. Elementy tego modelu miała m.in. samorządowa gospodarka Jugosławii.",
+        "Narodowy kapitalizm":
+          "Ustrój gospodarczy oparty na własności prywatnej i rynku, w którym nadrzędny jest interes narodu. Państwo chroni rodzime firmy i rynek pracy, na przykład przez cła, a kapitał ma pozostawać w rękach obywateli.",
+        Paleokonserwatyzm:
+          "Odmiana konserwatyzmu, zwłaszcza amerykańska, kładąca nacisk na tradycję, religię, naród i ograniczenie imigracji. Sprzeciwia się interwencjom zagranicznym i rozrostowi władzy federalnej, a spiera się z neokonserwatyzmem.",
+        Neokonserwatyzm:
+          "Amerykański nurt konserwatywny, który powstał w USA w latach 60. i 70. XX wieku. Opowiada się za silną polityką zagraniczną, wspieraniem demokracji, w tym przez interwencje, oraz mocną armią, przy zachowaniu wolnego rynku.",
+        Dengizm:
+          'Polityka gospodarcza Deng Xiaopinga w Chinach od końca lat 70.: reformy rynkowe i otwarcie na zagranicę przy utrzymaniu rządów jednej partii komunistycznej, określana jako „socjalizm o chińskiej specyfice".',
+        Strasseryzm:
+          "Odłam nazizmu związany z braćmi Gregorem i Ottonem Strasserami. Łączył nacjonalizm z antykapitalistycznym, socjalistycznym akcentem, a w NSDAP przegrał z linią Hitlera.",
+        "Marksizm-leninizm":
+          "Doktryna państwowa Związku Radzieckiego: marksizm rozwinięty przez Lenina. Zakłada partię awangardy, rewolucję i dyktaturę proletariatu, państwo jednopartyjne oraz gospodarkę planową; ideologia państw komunistycznych XX wieku.",
+        Pinochetyzm:
+          "Poglądy i polityka rządów Augusto Pinocheta w Chile w latach 1973-1990: autorytarna władza wojskowa, antykomunizm i reformy rynkowe inspirowane Chicago Boys, połączone z represjami wobec opozycji.",
+        Minarchosocjalizm:
+          "Połączenie postulatu minimalnego państwa z socjalistycznymi ideami wspólnej, spółdzielczej własności i solidarności. Zmiany mają wynikać z dobrowolnej współpracy ludzi, a nie z rozbudowanej władzy państwa.",
+        "Narodowy konserwatyzm":
+          "Konserwatyzm podkreślający naród, suwerenność, tradycję i kulturę narodową. Popiera silne państwo, ostrożną politykę wobec imigracji i zachowuje dystans do integracji ponadnarodowej.",
+        "Kapitalizm państwowy":
+          "System, w którym obok rynku państwo jest właścicielem lub kontrolerem kluczowych przedsiębiorstw i samo prowadzi działalność gospodarczą. Zysk z nich trafia do państwa, a nie do prywatnych właścicieli.",
+        Stalinizm:
+          "System rządów Józefa Stalina w ZSRR od połowy lat 20. do 1953 roku: marksizm-leninizm z władzą jednej partii i wodza, kolektywizacją, planowym uprzemysłowieniem, kultem jednostki i masowymi represjami.",
+        "Polski falangizm":
+          "Polska odmiana ideologii falangistowskiej, związana z ruchem narodowo-radykalnym Falanga z lat 30. XX wieku. Łączyła nacjonalizm i katolicyzm z postulatem silnego państwa i gospodarki opartej na korporacjach.",
+        Frankizm:
+          "Ideologia i system rządów Francisca Franco w Hiszpanii w latach 1939-1975: autorytarna władza wodza, nacjonalizm, katolicyzm narodowy, antykomunizm, jedna legalna partia i centralizm.",
+        Hoppeanizm:
+          "Nurt libertarianizmu związany z Hansem-Hermannem Hoppem. Opiera się na prywatnej własności i swobodzie zrzeszania się, krytykuje państwo, także demokratyczne, i postuluje społeczeństwo oparte na prawie prywatnym.",
+        "Konserwatywny socjalizm":
+          "Połączenie tradycyjnych wartości, rodziny, religii i autorytetu z interwencją państwa w gospodarkę i rozbudowaną polityką społeczną. Państwo ma dbać o wspólnotę i bezpieczeństwo socjalne obywateli.",
+        Ekofaszyzm:
+          'Określenie ideologii łączącej autorytaryzm i nacjonalizm o rysach faszystowskich z ochroną środowiska. Przyroda i wspólnota narodowa stoją tu przed prawami jednostki; często wiąże się to z hasłem „krwi i ziemi".',
+        "Konserwatyzm paternalistyczny":
+          'Odmiana konserwatyzmu, według której elity mają obowiązek dbać o niższe warstwy społeczeństwa. Zachowuje hierarchię i tradycję, ale popiera politykę społeczną łagodzącą nierówności. Kojarzona z ideą „jednego narodu" Benjamina Disraelego.',
+        Liberalizm:
+          "Nurt, w którym podstawą są wolność jednostki, prawa człowieka, rządy prawa i ograniczona władza państwa. Wspiera pluralizm, własność prywatną i wolność gospodarczą.",
+        "Monarcho-kapitalizm":
+          "Połączenie wolnorynkowej gospodarki i własności prywatnej z ustrojem monarchicznym, w którym władca zarządza państwem na wzór właściciela, dbając o jego trwały rozwój.",
+        Neolibertarianizm:
+          "Nurt zbliżony do libertarianizmu, który popiera ograniczone państwo, wolność jednostki i wolny rynek, a przy tym aktywną politykę zagraniczną i silną obronę kraju.",
+        Socjalautorytaryzm:
+          "Połączenie rozbudowanej opieki socjalnej i kontroli państwa nad gospodarką z autorytarnym sprawowaniem władzy. Bezpieczeństwo socjalne i porządek mają tu pierwszeństwo przed swobodami politycznymi.",
+        Anarchopacyfizm:
+          "Nurt anarchizmu łączący odrzucenie państwa z bezwzględnym niestosowaniem przemocy. Zmian należy dokonywać przez pokojowy opór i dobrowolną współpracę. Inspirował go m.in. Lew Tołstoj.",
+        Trockizm:
+          "Nurt marksizmu związany z Lwem Trockim: teoria rewolucji permanentnej, międzynarodowa rewolucja robotnicza, demokracja robotnicza i krytyka biurokracji w ZSRR.",
+        Socjallibertarianizm:
+          "Połączenie dużej swobody jednostki, zwłaszcza w sprawach obyczajowych, z poparciem dla roli państwa w zapewnianiu równych szans i podstawowego bezpieczeństwa społecznego.",
+        "Lewicowy nacjonalizm":
+          "Nacjonalizm połączony z lewicową polityką społeczną: niepodległość i prawo narodu do samostanowienia idą w parze z równością społeczną i interwencją państwa. Często występował w ruchach wyzwolenia narodowego.",
+        "Opiekuńczy szowinizm":
+          "Poparcie dla państwa opiekuńczego przy ograniczeniu świadczeń do obywateli lub rodzimych mieszkańców. Zakłada, że z zasiłków i usług publicznych powinni korzystać głównie członkowie wspólnoty narodowej, a nie imigranci.",
+        "Socjalizm Gandhijski":
+          "Nurt inspirowany Mohandasem Gandhim: niestosowanie przemocy, skromne życie, samowystarczalne wsie, decentralizacja i troska o dobro najuboższych. Własność traktuje się jako powierzoną do wspólnego pożytku.",
+        "Liberalny konserwatyzm":
+          "Konserwatyzm, który ceni tradycyjne instytucje i stopniowe zmiany, ale uznaje swobody jednostki, rządy prawa i wolny rynek. W kwestiach obyczajowych bywa ostrożny, lecz nie dąży do przymusu.",
+        "Narodowy syndykalizm":
+          "Połączenie syndykalizmu z nacjonalizmem: gospodarka ma opierać się na związkach i korporacjach pracowniczych w obrębie silnego państwa narodowego. Idee tego typu rozwijano m.in. w Hiszpanii lat 30. XX wieku.",
+        Liberałtarianizm:
+          "Połączenie liberalizmu i libertarianizmu: duża swoboda jednostki i wolny rynek przy akceptacji niewielkiej roli państwa, na przykład w ochronie praw obywatelskich i zapewnianiu podstawowych usług.",
+        "Wolnościowy socjalizm rynkowy":
+          "Wizja gospodarki opartej na samorządnych spółdzielniach pracowniczych i dobrowolnej wymianie rynkowej, bez państwa i bez prywatnego kapitału wynajmującego pracowników. Nawiązuje do myśli Proudhona i Benjamina Tuckera.",
+        "Konserwatyzm amerykański":
+          "Nurt polityczny w USA, który ceni ograniczony rząd federalny, wolny rynek, silną obronę, wartości religijne i rodzinne, Konstytucję oraz prawo do posiadania broni.",
+        "Liberalizm amerykański":
+          "W Stanach Zjednoczonych nurt środowiska lewicowo-centrowego: poparcie dla roli rządu w gospodarce i opiece socjalnej, praw mniejszości, swobód obyczajowych i ochrony środowiska.",
+        "Socjalizm chrześcijański":
+          "Nurt łączący wartości chrześcijańskie, takie jak solidarność, miłosierdzie i sprawiedliwość społeczna, z postulatem uspołecznienia gospodarki i ochrony najsłabszych.",
+        "Chrześcijański komunizm":
+          "Nurt, który postuluje wspólnotę dóbr wzorowaną na pierwszych gminach chrześcijańskich opisanych w Dziejach Apostolskich. Opiera się na dobrowolnym dzieleniu się własnością i równości ludzi.",
+        "Narodowy anarchizm":
+          "Pogląd łączący odrzucenie państwa z tożsamością narodową i etniczną. Postuluje samorządne wspólnoty narodowe lub etniczne zamiast państwa. To nurt niewielki i marginalny.",
+        "Nowa Nadzieja":
+          "Partia założona w 2015 roku jako KORWiN, później przemianowana na Nową Nadzieję i kierowana przez Sławomira Mentzena. Należy do Konfederacji, łączy wolny rynek z konserwatyzmem.",
+        "Konfederacja Korony Polskiej":
+          "Partia prawicowa kierowana przez Grzegorza Brauna, odwołująca się do katolicyzmu i tradycji monarchicznej. Łączy poglądy narodowe i konserwatywne z silnym akcentem na suwerenność państwa.",
+        "Kukiz'15":
+          "Ruch polityczny Pawła Kukiza, który w 2015 roku wprowadził swoich posłów do Sejmu. Postuluje jednomandatowe okręgi wyborcze i rozwiązania demokracji bezpośredniej, jak referenda.",
+        Libertarianie:
+          "Niewielkie ugrupowanie o profilu libertariańskim. Opowiada się za wolnym rynkiem, niskimi podatkami i szerokimi wolnościami osobistymi.",
+        "Możemy!":
+          "Niewielkie ugrupowanie o profilu liberalnym, deklarujące wolność osobistą i gospodarczą oraz poparcie dla integracji europejskiej.",
+        ".Nowoczesna":
+          "Partia liberalna założona w 2015 roku przez Ryszarda Petru. Postuluje gospodarkę rynkową, niższe podatki i wolności obywatelskie; od 2018 roku współtworzy Koalicję Obywatelską.",
+        "Polska Partia Socjalistyczna":
+          "Jedna z najstarszych polskich partii, założona w 1892 roku, odtworzona pod koniec lat 80. Ma orientację socjalistyczną i socjaldemokratyczną.",
+        "Polskie Stronnictwo Ludowe":
+          "Partia ludowa o orientacji centrowej, związana ze wsią i rolnictwem, od 2015 roku kierowana przez Władysława Kosiniaka-Kamysza. W 2023 roku startowała w ramach Trzeciej Drogi.",
+        "Ruch Narodowy":
+          "Ugrupowanie nacjonalistyczne założone w 2012 roku. Postuluje silne państwo narodowe i konserwatyzm społeczny; wchodzi w skład Konfederacji.",
+        "Solidarna Polska":
+          "Partia konserwatywna założona w 2012 roku przez Zbigniewa Ziobrę, który wcześniej należał do PiS. Wchodziła w skład Zjednoczonej Prawicy, później zmieniła nazwę na Suwerenna Polska.",
+        "Unia Europejskich Demokratów":
+          "Partia centrowa o profilu socjalliberalnym i proeuropejskim, powstała w 2016 roku z połączenia Partii Demokratycznej i Europejskich Demokratów.",
+        Wiosna:
+          "Partia lewicowa założona w 2019 roku przez Roberta Biedronia. W tym samym roku zdobyła mandaty w Parlamencie Europejskim, a później weszła w skład koalicji Lewica.",
+        "Partia Zieloni":
+          "Polska partia ekologiczna założona w 2003 roku. Opowiada się za ochroną środowiska i klimatu, polityką społeczną i prawami człowieka; współtworzy Koalicję Obywatelską.",
+        "Platforma Obywatelska":
+          "Partia założona w 2001 roku, kierowana przez Donalda Tuska, o orientacji centrowej, liberalnej i proeuropejskiej. Należy do Europejskiej Partii Ludowej i współtworzy Koalicję Obywatelską.",
+        Razem:
+          "Partia lewicowa założona w 2015 roku, kierowana kolegialnie. Postuluje rozwiniętą politykę socjalną, prawa pracownicze i silne usługi publiczne.",
+        "Unia Pracy":
+          "Partia lewicowa założona w 1992 roku, wywodząca się z opozycji solidarnościowej. Opiera się na socjaldemokracji i stawia na ochronę praw pracowniczych oraz sprawiedliwość społeczną.",
+        "Porozumienie Jarosława Gowina":
+          "Partia centroprawicowa kierowana przez Jarosława Gowina, o profilu konserwatywno-liberalnym. Przez kilka lat wchodziła w skład koalicji Zjednoczonej Prawicy.",
+        "Narodowe Odrodzenie Polski":
+          "Partia nacjonalistyczna, wywodząca się z grupy założonej w 1981 roku, od 1992 roku działająca jako partia, kierowana przez Adama Gmurczyka. Odwołuje się do idei narodowo-radykalnych.",
+        "Prawo i Sprawiedliwość":
+          "Partia założona w 2001 roku, kierowana przez Jarosława Kaczyńskiego, o orientacji narodowo-konserwatywnej. Rządziła w latach 2005-2007 oraz 2015-2023.",
+        "Komunistyczna Partia Polski":
+          "Partia komunistyczna założona w 2002 roku, nawiązująca do tradycji ruchu komunistycznego. Postuluje własność społeczną środków produkcji i gospodarkę planową.",
+        PolExit:
+          "Partia zwolenników wyjścia Polski z Unii Europejskiej, założona w 2019 roku, kierowana przez Stanisława Żółtka. Głównym postulatem jest opuszczenie Unii i odzyskanie pełnej suwerenności.",
+        "Polska 2050 Szymona Hołowni":
+          "Ruch społeczny i partia założone przez Szymona Hołownię, który wystartował w wyborach prezydenckich w 2020 roku. Ugrupowanie centrowe; w 2023 roku startowało w koalicji Trzecia Droga.",
+        "Federacja dla Rzeczypospolitej":
+          "Partia założona w 2018 roku przez posła Marka Jakubiaka, który odszedł z Kukiz'15. Miała łączyć mniejsze ugrupowania prawicowe i niepodległościowe.",
+        AgroUnia:
+          "Ruch rolniczy założony w 2018 roku przez Michała Kołodziejczaka, później zarejestrowany jako partia. Reprezentuje interesy rolników i mieszkańców wsi.",
+        Wolnościowcy:
+          "Partia libertariańska założona w 2022 roku przez byłych członków KORWiN, m.in. Artura Dziambora i Jakuba Kuleszę. Postuluje gospodarkę wolnorynkową, niskie podatki i szerokie wolności osobiste.",
+      },
+    },
+  },
   // #786
   "polskie-lata-90": {},
   // #787
