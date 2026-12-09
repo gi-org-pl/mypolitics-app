@@ -87,6 +87,25 @@ describe("dropStaleSurveyProgress()", () => {
     });
   });
 
+  describe("given a record of the tab that names a question the quiz does not have", () => {
+    it("removes it instead of moving it", () => {
+      const { email, resultState, ...state } = createStartedSession(survey, 2);
+
+      sessionStorage.setItem(
+        KEY,
+        JSON.stringify({
+          state: { ...state, entries: [{ questionId: "gone", answerId: "x" }] },
+          version: 1,
+        }),
+      );
+
+      dropStaleSurveyProgress(survey);
+
+      expect(sessionStorage.getItem(KEY)).toBeNull();
+      expect(localStorage.getItem(KEY)).toBeNull();
+    });
+  });
+
   describe("given no storage", () => {
     it("does nothing and does not throw", () => {
       vi.stubGlobal("localStorage", undefined);

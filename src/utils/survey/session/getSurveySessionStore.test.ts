@@ -458,6 +458,79 @@ describe("getSurveySessionStore()", () => {
       });
     });
 
+    it("resets a migrated record that names a question the quiz no longer has", () => {
+      const survey = createQuiz();
+      const changed = createSurvey({
+        id: survey.id,
+        questions: survey.questions.slice(1),
+      });
+      const { email, resultState, ...state } = createStartedSession(survey, 2);
+
+      sessionStorage.setItem(
+        getSessionStorageKey(survey.id),
+        JSON.stringify({ state, version: SURVEY_SESSION_VERSION }),
+      );
+
+      const store = getSurveySessionStore(changed);
+
+      expect(store.restoredSession).toBeUndefined();
+      expect(store.getState().entries).toEqual([]);
+      expect(
+        sessionStorage.getItem(getSessionStorageKey(survey.id)),
+      ).toBeNull();
+      expect(readRecord(survey)).toBeNull();
+    });
+
+    it("resets a migrated record that names an answer the question no longer has", () => {
+      const survey = createQuiz();
+      const [first, ...rest] = survey.questions;
+      const changed = createSurvey({
+        id: survey.id,
+        questions: [
+          {
+            ...first,
+            possibleAnswers: first.possibleAnswers.filter(
+              ({ id }) => id !== "q1-strongly-agree",
+            ),
+          },
+          ...rest,
+        ],
+      });
+      const { email, resultState, ...state } = createStartedSession(survey, 1);
+
+      sessionStorage.setItem(
+        getSessionStorageKey(survey.id),
+        JSON.stringify({
+          state: {
+            ...state,
+            entries: [{ questionId: "q1", answerId: "q1-strongly-agree" }],
+          },
+          version: SURVEY_SESSION_VERSION,
+        }),
+      );
+
+      expect(getSurveySessionStore(changed).restoredSession).toBeUndefined();
+      expect(readRecord(survey)).toBeNull();
+    });
+
+    it("resets a migrated record whose answer belongs to another question", () => {
+      const survey = createQuiz();
+      const { email, resultState, ...state } = createStartedSession(survey, 1);
+
+      sessionStorage.setItem(
+        getSessionStorageKey(survey.id),
+        JSON.stringify({
+          state: {
+            ...state,
+            entries: [{ questionId: "q1", answerId: "q2-coal" }],
+          },
+          version: SURVEY_SESSION_VERSION,
+        }),
+      );
+
+      expect(getSurveySessionStore(survey).restoredSession).toBeUndefined();
+    });
+
     it("prefers the record of the browser", () => {
       const survey = createQuiz();
       const kept = createStartedSession(survey, 3);

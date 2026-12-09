@@ -15,7 +15,7 @@ export const dropStaleSurveyProgress = (survey: Survey): void => {
   if (!local) return;
 
   readStoredSession({
-    surveyId: survey.id,
+    survey,
     fingerprint: getSurveyFingerprint(survey),
     now: Date.now(),
     local,

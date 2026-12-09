@@ -54,7 +54,7 @@ export const getSurveySessionStore = (survey: Survey): SurveySessionStore => {
     : undefined;
   const stored = textStorage
     ? readStoredSession({
-        surveyId: survey.id,
+        survey,
         fingerprint,
         now: Date.now(),
         local: textStorage,
