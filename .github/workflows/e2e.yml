@@ -96,7 +96,7 @@ jobs:
     # A full commit SHA, like frontend-ci in build-frontend.yml: the branch
     # of gi-org-pl/frontend-workflows#27 (the specs of the changed areas),
     # until that is merged and released.
-    uses: gi-org-pl/frontend-workflows/.github/workflows/frontend-e2e.yml@b923814375238dd6fcf2e5fd4543c0b3961043a6 # frontend-workflows#27
+    uses: gi-org-pl/frontend-workflows/.github/workflows/frontend-e2e.yml@bbe5d1b34c929976c71231ac172e4708a55504d7 # frontend-workflows#27
     with:
       install_args: --network-concurrency 1
       # A pull request, or a run by hand on a branch, runs only the specs of
