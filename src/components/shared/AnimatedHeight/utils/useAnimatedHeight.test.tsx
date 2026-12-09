@@ -1,5 +1,6 @@
 import { act, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { MOTION_LONG_DURATION_MS } from "@/constants/motion";
 import { setMotionPaused } from "@/utils/motion/setMotionPaused";
 import {
   mockResizeObserver,
@@ -25,10 +26,10 @@ const Box = ({
   durationMs = DURATION_MS,
   isDrawn = true,
 }: {
-  durationMs?: number;
+  durationMs?: number | null; // null: no time given
   isDrawn?: boolean;
 }) => {
-  const { boxRef, contentRef } = useAnimatedHeight(durationMs);
+  const { boxRef, contentRef } = useAnimatedHeight(durationMs ?? undefined);
 
   return isDrawn ? (
     <div ref={boxRef} data-testid="box">
@@ -166,6 +167,18 @@ describe("useAnimatedHeight()", () => {
       expect(animate).toHaveBeenCalledWith(
         [{ height: "136px" }, { height: "169px" }],
         { duration: DURATION_MS, easing: HEIGHT_CHANGE_EASING },
+      );
+    });
+
+    it("without a time of its own, takes longer the further it goes", () => {
+      render(<Box durationMs={null} />);
+
+      observer.resize(373);
+      observer.resize(1208);
+
+      expect(animate).toHaveBeenCalledWith(
+        [{ height: "373px" }, { height: "1208px" }],
+        { duration: MOTION_LONG_DURATION_MS, easing: HEIGHT_CHANGE_EASING },
       );
     });
 

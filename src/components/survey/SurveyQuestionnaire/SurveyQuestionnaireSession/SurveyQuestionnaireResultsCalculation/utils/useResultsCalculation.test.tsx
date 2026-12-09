@@ -481,7 +481,7 @@ describe("useResultsCalculation()", () => {
       expect(onLeave).toHaveBeenCalledTimes(1);
       expect(leave).not.toHaveBeenCalled();
       // The stored session is still there: removing it is `onLeave`'s.
-      expect(sessionStorage.getItem(storageKey)).not.toBeNull();
+      expect(localStorage.getItem(storageKey)).not.toBeNull();
     });
   });
 

@@ -3,19 +3,33 @@ import { getProjectId } from "@/utils/survey/getProjectId";
 
 import { getSessionStorageKey } from "./getSessionStorageKey";
 
-// The record the store writes for a quiz of this slug into the storage of the
-// tab, with the entries given: a taker who has answered that many questions.
+interface StoreOptions {
+  answers?: number;
+  areCategoriesConfirmed?: boolean;
+  savedAt?: number; // default: now
+  fingerprint?: string | null; // null: a record without one, as the storage of the tab kept it
+  storage?: Storage; // default: the storage kept for good
+}
+
+// The record the store writes for a quiz of this slug, with the entries given:
+// a taker who has answered that many questions.
 export const storeSurveyRecord = (
   slug: string,
-  options: { answers?: number; areCategoriesConfirmed?: boolean } = {},
+  {
+    answers = 0,
+    areCategoriesConfirmed = false,
+    savedAt = Date.now(),
+    fingerprint = "fingerprint",
+    storage = localStorage,
+  }: StoreOptions = {},
 ): void => {
   const projectId = getProjectId(slug) ?? slug;
-  const { answers = 0, areCategoriesConfirmed = false } = options;
 
-  sessionStorage.setItem(
+  storage.setItem(
     getSessionStorageKey(projectId),
     JSON.stringify({
       version: SURVEY_SESSION_VERSION,
+      ...(fingerprint === null ? {} : { savedAt, fingerprint }),
       state: {
         id: "0b7d6b43-2f43-4c0f-8d0a-6d2b1f0f6a11",
         surveyId: projectId,

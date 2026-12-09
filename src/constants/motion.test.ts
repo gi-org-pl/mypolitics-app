@@ -10,7 +10,11 @@ import {
   MOTION_AMBIENT_DURATION_MS,
   MOTION_DURATION_MS,
   MOTION_EASING,
+  MOTION_ENTER_EASING,
   MOTION_EXIT_DURATION_MS,
+  MOTION_EXIT_EASING,
+  MOTION_LONG_DURATION_MS,
+  MOTION_MS_PER_PX,
   MOVE_CLASS_NAME,
   POP_IN_CLASS_NAME,
   SLIDE_UP_CLASS_NAME,
@@ -20,7 +24,6 @@ import {
 } from "./motion";
 
 const MOVING = {
-  FADE_IN_CLASS_NAME,
   POP_IN_CLASS_NAME,
   SLIDE_UP_CLASS_NAME,
   TINT_CLASS_NAME,
@@ -105,10 +108,28 @@ describe("motion", () => {
   });
 
   describe("given content that takes the place of other content", () => {
-    it("fades it in from transparent", () => {
+    it("fades it in from transparent over 300 ms, eased out, and not at all under reduced motion", () => {
       expect(FADE_IN_CLASS_NAME.split(" ")).toEqual(
-        expect.arrayContaining(["transition-opacity", "starting:opacity-0"]),
+        expect.arrayContaining([
+          "transition-opacity",
+          "starting:opacity-0",
+          "duration-300",
+          "ease-out",
+          "motion-reduce:transition-none",
+        ]),
       );
+    });
+
+    it("brings the new content in eased out and takes the old one away eased in, so the place never blinks empty", () => {
+      expect(MOTION_ENTER_EASING).toBe("ease-out");
+      expect(MOTION_EXIT_EASING).toBe("ease-in");
+    });
+  });
+
+  describe("given a change of height", () => {
+    it("takes longer the further it goes, up to twice the time of a click", () => {
+      expect(MOTION_MS_PER_PX).toBeGreaterThan(0);
+      expect(MOTION_LONG_DURATION_MS).toBe(MOTION_DURATION_MS * 2);
     });
   });
 

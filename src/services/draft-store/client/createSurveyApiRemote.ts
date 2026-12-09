@@ -53,9 +53,9 @@ const fail = (
 // (the session cookie). A copy its owner can still edit (a draft, or one
 // sent back for fixes) is updated in place; any other - published, rejected
 // or removed - is left alone, and a new survey is written. A send is refused
-// before any write for a person without a session, for an admin - until API
-// #436 a new survey gets no owner, so an admin's would belong to nobody -
-// and for a quiz in a language the API does not have.
+// before any write for a person without a session, for an admin - the API
+// gives an admin's new survey no owner, so it would belong to nobody - and
+// for a quiz in a language the API does not have.
 export const createSurveyApiRemote = (
   http: AxiosInstance,
   createId: () => string = createDraftId,

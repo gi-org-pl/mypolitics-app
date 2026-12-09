@@ -13,6 +13,7 @@
     { "match": ["e2e/**"], "run": "all" },
 
     { "match": ["content/legal/**"], "run": ["e2e/legal/", "e2e/seo/"] },
+    { "match": ["content/ai/**"], "run": ["e2e/editor/"] },
 
     { "match": ["src/pages/_index.tsx"], "run": ["e2e/home/", "e2e/seo/"] },
     { "match": ["src/pages/account.*", "src/pages/sign-in.tsx", "src/pages/sign-up.tsx", "src/pages/login.tsx", "src/pages/password-reset.tsx"], "run": ["e2e/account/", "e2e/seo/"] },

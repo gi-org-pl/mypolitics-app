@@ -29,7 +29,7 @@ const COMPLETE: DemographicsValues = {
 const createQuiz = (): Survey => createSurvey({ id: crypto.randomUUID() });
 
 const readRecord = (survey: Survey): string | null =>
-  sessionStorage.getItem(getSessionStorageKey(survey.id));
+  localStorage.getItem(getSessionStorageKey(survey.id));
 
 const renderSession = (survey: Survey) =>
   renderHook(({ quiz }) => useSurveySession(quiz), {
@@ -363,7 +363,7 @@ describe("useSurveySession()", () => {
       act(() => result.current.leave());
 
       expect(readRecord(survey)).toBeNull();
-      expect(sessionStorage).toHaveLength(0);
+      expect(localStorage).toHaveLength(0);
     });
 
     it("leaves the record of another quiz where it is", () => {
@@ -753,7 +753,7 @@ describe("useSurveySession()", () => {
       act(() => result.current.skipCategories());
       act(() => result.current.answer("q1-agree"));
 
-      expect(sessionStorage.length).toBe(0);
+      expect(localStorage.length).toBe(0);
     });
 
     it("does not touch the storage of the tab when it leaves", () => {

@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { SURVEY_SESSION_VERSION } from "@/constants/survey";
 import type { Survey, SurveySession } from "@/types/survey";
 import { getSessionStorageKey } from "@/utils/survey/session/getSessionStorageKey";
+import { getSurveyFingerprint } from "@/utils/survey/session/getSurveyFingerprint";
 import { getSurveySessionStore } from "@/utils/survey/session/getSurveySessionStore";
 import { createStartedSession } from "@/utils/vitest/survey/createStartedSession";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
@@ -21,9 +22,14 @@ const createQuiz = (): Survey => createSurvey({ id: crypto.randomUUID() });
 const storeRecord = (survey: Survey, session: SurveySession): void => {
   const { email, resultState, ...state } = session;
 
-  sessionStorage.setItem(
+  localStorage.setItem(
     getSessionStorageKey(survey.id),
-    JSON.stringify({ state, version: SURVEY_SESSION_VERSION }),
+    JSON.stringify({
+      state,
+      version: SURVEY_SESSION_VERSION,
+      savedAt: Date.now(),
+      fingerprint: getSurveyFingerprint(survey),
+    }),
   );
 };
 

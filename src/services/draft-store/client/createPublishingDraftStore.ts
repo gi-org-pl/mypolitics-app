@@ -5,7 +5,11 @@ import {
 import { applyRemoteStatus } from "@/services/draft-store/utils/publication/applyRemoteStatus";
 import { toLinkedPublication } from "@/services/draft-store/utils/publication/toLinkedPublication";
 import { withPublication } from "@/services/draft-store/utils/publication/withPublication";
-import type { DraftStoreResult, QuizDraftStore } from "@/types/draft-store";
+import type {
+  DraftStoreError,
+  DraftStoreResult,
+  QuizDraftStore,
+} from "@/types/draft-store";
 import type {
   DraftRemote,
   PublicationLink,
@@ -14,10 +18,14 @@ import type {
 } from "@/types/survey-publish";
 import { withTimeout } from "@/utils/async/withTimeout";
 
-// A send the API cannot take from this person yet: no session, an admin, or
-// a creator before API #436. The draft then waits for review in this
-// browser only, as it did before the editor talked to the API.
-const LOCAL_ONLY: RemoteError[] = ["signed-out", "admin", "forbidden"];
+// What a send the API did not take tells the editor. The draft stays a
+// draft in every case: a review exists only on the API, so nothing waits
+// for one in this browser alone. Any other refusal is "remote".
+const SEND_ERRORS: Partial<Record<RemoteError, DraftStoreError>> = {
+  language: "unsupported-language",
+  "signed-out": "signed-out", // a send needs an account
+  admin: "admin-account", // an admin's new survey would have no owner
+};
 
 // The draft store of the editor once it talks to the API: the browser's
 // store stays the source of truth for every draft and its edits, and the API
@@ -158,13 +166,7 @@ export const createPublishingDraftStore = (
       if (!sent.ok) {
         if (sent.link) await links.put(sent.link).catch(() => undefined);
 
-        if (LOCAL_ONLY.includes(sent.error))
-          return local.requestReview(id, expectedRevision);
-
-        return {
-          ok: false,
-          error: sent.error === "language" ? "unsupported-language" : "remote",
-        };
+        return { ok: false, error: SEND_ERRORS[sent.error] ?? "remote" };
       }
 
       await links.put(sent.value);

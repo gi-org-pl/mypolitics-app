@@ -7,7 +7,6 @@ import type {
   SurveySessionActions,
   SurveySessionApi,
 } from "@/types/survey";
-import { getSafeSessionStorage } from "@/utils/storage/getSafeSessionStorage";
 import { confirmSessionCategories } from "@/utils/survey/categories/confirmSessionCategories";
 import { setSessionCategories } from "@/utils/survey/categories/setSessionCategories";
 import { skipSessionCategories } from "@/utils/survey/categories/skipSessionCategories";
@@ -26,9 +25,9 @@ import { setSessionResultState } from "@/utils/survey/result/setSessionResultSta
 import { bindSessionAction } from "./bindSessionAction";
 import { createSession } from "./createSession";
 import { fitSession } from "./fitSession";
-import { getSessionStorageKey } from "./getSessionStorageKey";
 import { getSurveySessionStore } from "./getSurveySessionStore";
 import { LocalSessionContext } from "./localSessionContext";
+import { removeStoredSession } from "./removeStoredSession";
 import { resetSession } from "./resetSession";
 
 // The React side of the session's Zustand store.
@@ -105,7 +104,7 @@ export const useSurveySession = (survey: Survey): SurveySessionApi => {
       // showing what it showed until the result takes its place.
       leave: () => {
         if (!localStore) {
-          getSafeSessionStorage()?.removeItem(getSessionStorageKey(survey.id));
+          removeStoredSession(survey.id);
         }
       },
       // Nothing is carried over, the checkpoint opt-out included.
