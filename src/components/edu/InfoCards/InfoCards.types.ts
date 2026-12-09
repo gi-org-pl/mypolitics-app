@@ -1,15 +1,9 @@
-import type { MessageDescriptor } from "@lingui/core";
 import type { ReactNode } from "react";
 
-import type { LegalSummaryIconName } from "@/types/legal";
+import type { EduCardItem } from "@/types/edu";
 
 // One point of a section of cards: an icon, a heading and a sentence.
-export interface InfoCardsItem {
-  id: string;
-  icon: LegalSummaryIconName;
-  heading: MessageDescriptor;
-  text: MessageDescriptor;
-}
+export type InfoCardsItem = EduCardItem;
 
 export interface InfoCardsProps {
   heading: ReactNode;
