@@ -17,7 +17,8 @@ export type MyQuizStatus =
   | "published" // published and on the public list
   | "unlisted" // published, reachable only by its link
   | "rejected" // rejected for good, with the reviewer's reason
-  | "removed"; // taken off for good after publication, with the reason
+  | "removed" // taken off for good after publication, with the reason
+  | "replaced"; // a published version a newer one replaced, shown greyed out
 
 // The statuses the owner may ask the API for: send for review, take back.
 export type OwnerQuizMove = Extract<
@@ -78,7 +79,8 @@ export type MyQuizzesFilter =
   | "in-review"
   | "published"
   | "rejected"
-  | "removed";
+  | "removed"
+  | "replaced";
 
 // One orientation of a quiz, as the list draws it.
 export interface MyQuizPreviewOrientation {

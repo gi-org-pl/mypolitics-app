@@ -17,15 +17,17 @@ describe("countMyQuizzes()", () => {
           createMyQuiz({ status: "unlisted" }),
           createMyQuiz({ status: "rejected" }),
           createMyQuiz({ status: "removed" }),
+          createMyQuiz({ status: "replaced" }),
         ]),
       ).toEqual({
-        all: 8,
+        all: 9,
         returned: 1,
         draft: 2,
         "in-review": 1,
         published: 2,
         rejected: 1,
         removed: 1,
+        replaced: 1,
       });
     });
   });

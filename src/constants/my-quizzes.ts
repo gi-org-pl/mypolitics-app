@@ -7,6 +7,7 @@ import closeIcon from "@/assets/icons/close.svg";
 import eyeOffIcon from "@/assets/icons/eye-off.svg";
 import linkIcon from "@/assets/icons/link.svg";
 import pencilIcon from "@/assets/icons/pencil.svg";
+import resetIcon from "@/assets/icons/reset.svg";
 import warningIcon from "@/assets/icons/warning.svg";
 import type {
   MyQuizStatus,
@@ -14,7 +15,6 @@ import type {
   MyQuizzesFilter,
   MyQuizzesImportProblem,
   MyQuizzesSort,
-  OwnedQuizStatus,
 } from "@/types/my-quizzes";
 
 // The endpoints of the quizzes a signed-in person owns. The list and the
@@ -28,8 +28,8 @@ export const OWNER_QUIZ_ENDPOINTS = {
 } as const;
 
 // The author's quiz list puts first what needs them: a returned quiz, then the
-// drafts, then what waits for a reviewer, then what is out, and last what the
-// review closed for good.
+// drafts, then what waits for a reviewer, then what is out, then what the
+// review closed for good, and last the versions a newer one replaced.
 export const MY_QUIZ_STATUS_ORDER: readonly MyQuizStatus[] = [
   "returned",
   "draft",
@@ -38,13 +38,12 @@ export const MY_QUIZ_STATUS_ORDER: readonly MyQuizStatus[] = [
   "unlisted",
   "rejected",
   "removed",
+  "replaced",
 ];
 
-// The account's quizzes the list leaves out: a published quiz its newer
-// version replaced - the newer version is the quiz now.
-export const MY_QUIZZES_HIDDEN_STATUSES: readonly OwnedQuizStatus[] = [
-  "NEWER_VERSION_PUBLISHED",
-];
+// The list keeps a published quiz its newer version replaced, greyed out:
+// this is what dims its card or row.
+export const MY_QUIZ_FADED_CLASS_NAME = "opacity-60 grayscale";
 
 // The statuses whose card carries the reviewer's words under it.
 export const MY_QUIZ_NOTE_STATUSES: readonly MyQuizStatus[] = [
@@ -70,6 +69,7 @@ export const MY_QUIZ_STATUS_FILTERS: Record<
   unlisted: "published",
   rejected: "rejected",
   removed: "removed",
+  replaced: "replaced",
 };
 
 // The filters in the order of the list: everything, then the status groups.
@@ -81,6 +81,7 @@ export const MY_QUIZZES_FILTERS: readonly MyQuizzesFilter[] = [
   "published",
   "rejected",
   "removed",
+  "replaced",
 ];
 
 export const MY_QUIZZES_SORTS: readonly MyQuizzesSort[] = [
@@ -130,6 +131,11 @@ export const MY_QUIZ_STATUS_LOOK: Record<
     colorClassName: "text-gi-dark-gray",
     label: msg`Usunięty`,
   },
+  replaced: {
+    icon: resetIcon,
+    colorClassName: "text-gi-dark-gray",
+    label: msg`Starsza wersja`,
+  },
 };
 
 // The name of each filter: a group of quizzes, so in the plural.
@@ -144,6 +150,7 @@ export const MY_QUIZZES_FILTER_LABELS: Record<
   published: msg`Opublikowane`,
   rejected: msg`Odrzucone`,
   removed: msg`Usunięte`,
+  replaced: msg`Starsze wersje`,
 };
 
 // The name of each order of the sort menu.

@@ -148,20 +148,22 @@ test.describe("Feature: The author's quizzes", () => {
       await openListWithDrafts(page);
     });
 
-    await test.step("Then the replaced version is not listed", async () => {
-      await expect(cards(page)).toHaveCount(5);
-      await expect(page.getByText("pierwsza wersja")).toHaveCount(0);
+    await test.step("Then the replaced version is listed last, greyed out, as an older version", async () => {
+      await expect(cards(page)).toHaveCount(6);
+      await expect(cards(page).last()).toContainText("pierwsza wersja");
+      await expect(cards(page).last()).toContainText("Starsza wersja");
+      await expect(cards(page).last()).toHaveClass(/opacity-60/);
     });
 
-    await test.step("And the returned quiz comes first with the reviewer's note, the rejected one last with the reason", async () => {
+    await test.step("And the returned quiz comes first with the reviewer's note, the rejected one before the older version, with the reason", async () => {
       await expect(cards(page).first()).toContainText(
         "Miasto, w którym chcę żyć",
       );
       await expect(
         page.getByText("Pytanie 4 podpowiada odpowiedź."),
       ).toBeVisible();
-      await expect(cards(page).last()).toContainText("Moi sąsiedzi");
-      await expect(cards(page).last()).toContainText("Odrzucony");
+      await expect(cards(page).nth(4)).toContainText("Moi sąsiedzi");
+      await expect(cards(page).nth(4)).toContainText("Odrzucony");
       await expect(
         page.getByText("Quiz nie może oceniać prawdziwych osób."),
       ).toBeVisible();

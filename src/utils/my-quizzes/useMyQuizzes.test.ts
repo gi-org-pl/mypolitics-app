@@ -79,7 +79,7 @@ describe("useMyQuizzes()", () => {
       ]);
     });
 
-    it("leaves out a published quiz its newer version replaced", async () => {
+    it("keeps a published quiz its newer version replaced, as an older version", async () => {
       const { result } = render(createStore(), SIGNED_IN, async () => [
         OWNED_QUIZ,
         { ...OWNED_QUIZ, id: "a0", status: "NEWER_VERSION_PUBLISHED" },
@@ -87,7 +87,13 @@ describe("useMyQuizzes()", () => {
 
       await waitFor(() => expect(result.current.account).toBe("ready"));
 
-      expect(result.current.quizzes.map(({ id }) => id)).toEqual(["d1", "a1"]);
+      expect(
+        result.current.quizzes.map(({ id, status }) => [id, status]),
+      ).toEqual([
+        ["d1", "draft"],
+        ["a1", "published"],
+        ["a0", "replaced"],
+      ]);
     });
 
     it("asks the account once when the page passes a new loader on every render", async () => {

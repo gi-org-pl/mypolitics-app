@@ -34,6 +34,7 @@ describe("getMyQuizAction()", () => {
     "in-review",
     "published",
     "unlisted",
+    "replaced",
   ] as const)("given a quiz of the account that is %s", (status) => {
     it("has nothing to open", () => {
       expect(

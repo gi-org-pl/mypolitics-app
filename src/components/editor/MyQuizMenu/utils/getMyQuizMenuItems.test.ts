@@ -61,6 +61,7 @@ describe("getMyQuizMenuItems()", () => {
     ],
     ["a rejected quiz", account("rejected"), ["Kopia na tym urządzeniu"]],
     ["a removed quiz", account("removed"), ["Kopia na tym urządzeniu"]],
+    ["an older version", account("replaced"), ["Kopia na tym urządzeniu"]],
   ])("given %s", (_, quiz, expected) => {
     it(`offers ${expected.join(", ")}`, () => {
       expect(labels(quiz)).toEqual(expected);

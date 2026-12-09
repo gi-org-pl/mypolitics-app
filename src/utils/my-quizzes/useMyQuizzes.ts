@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import { MY_QUIZZES_HIDDEN_STATUSES } from "@/constants/my-quizzes";
 import type { AuthSession } from "@/types/auth";
 import type { QuizDraftStore } from "@/types/draft-store";
 import type {
@@ -95,12 +94,7 @@ export const useMyQuizzes = (
           owned
             ? {
                 state: "ready",
-                quizzes: owned
-                  .filter(
-                    ({ status }) =>
-                      !MY_QUIZZES_HIDDEN_STATUSES.includes(status),
-                  )
-                  .map(toMyQuizFromOwned),
+                quizzes: owned.map(toMyQuizFromOwned),
               }
             : SIGNED_OUT,
         );

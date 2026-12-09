@@ -91,6 +91,27 @@ describe("<MyQuizItem />", () => {
   });
 
   describe.each([
+    "card",
+    "row",
+  ] as const)("given a quiz its newer version replaced, in a %s", (layout) => {
+    it("is greyed out and has no action", () => {
+      render(
+        createMyQuiz({
+          id: "a0",
+          source: "account",
+          status: "replaced",
+          title: "Miasto",
+        }),
+        layout,
+      );
+
+      expect(screen.getByRole("article")).toHaveClass("opacity-60");
+      expect(screen.queryByRole("button", { name: "Miasto" })).toBeNull();
+      expect(screen.getByText("Starsza wersja")).toBeVisible();
+    });
+  });
+
+  describe.each([
     "rejected",
     "removed",
   ] as const)("given a %s quiz of the account", (status) => {

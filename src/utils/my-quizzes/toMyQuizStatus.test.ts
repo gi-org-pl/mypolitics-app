@@ -21,16 +21,21 @@ describe("toMyQuizStatus()", () => {
     });
   });
 
-  describe.each([
-    "PUBLISHED",
-    "NEWER_VERSION_PUBLISHED",
-  ] as const)("given a %s quiz", (status) => {
+  describe("given a PUBLISHED quiz", () => {
     it("is published when public", () => {
-      expect(toMyQuizStatus(status, true)).toBe("published");
+      expect(toMyQuizStatus("PUBLISHED", true)).toBe("published");
     });
 
     it("is reachable only by its link otherwise", () => {
-      expect(toMyQuizStatus(status, false)).toBe("unlisted");
+      expect(toMyQuizStatus("PUBLISHED", false)).toBe("unlisted");
+    });
+  });
+
+  describe("given a quiz its newer version replaced", () => {
+    it.each([true, false])("is an older version (public: %s)", (isPublic) => {
+      expect(toMyQuizStatus("NEWER_VERSION_PUBLISHED", isPublic)).toBe(
+        "replaced",
+      );
     });
   });
 
