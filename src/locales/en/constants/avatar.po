@@ -64,6 +64,9 @@ msgstr "parliament"
 msgid "łańcuch"
 msgstr "chain"
 
+msgid "poroże"
+msgstr "antlers"
+
 msgid "wykres"
 msgstr "chart"
 
@@ -136,11 +139,17 @@ msgstr "Nature, climate, transport"
 msgid "gwiazda"
 msgstr "star"
 
+msgid "złamane serce"
+msgstr "broken heart"
+
 msgid "dostępność"
 msgstr "accessibility"
 
 msgid "żarówka"
 msgstr "light bulb"
+
+msgid "sieć"
+msgstr "network"
 
 msgid "wiatrak"
 msgstr "wind turbine"
@@ -189,6 +198,9 @@ msgstr "people"
 
 msgid "waga"
 msgstr "scales"
+
+msgid "pióro"
+msgstr "feather"
 
 msgid "glob"
 msgstr "globe"
