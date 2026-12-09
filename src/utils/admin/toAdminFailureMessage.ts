@@ -14,6 +14,8 @@ export const toAdminFailureMessage = (
       return msg`Zaloguj się przez Google, aby to zrobić.`;
     case "forbidden":
       return msg`Nie masz uprawnień do tego kroku.`;
+    case "reviewer-required":
+      return msg`Ten krok może zrobić tylko recenzent. Rolę recenzenta daje grupa w Google Workspace.`;
     case "not-found":
       return msg`Tego już nie ma. Odśwież stronę.`;
     case "conflict":

@@ -2,18 +2,26 @@ import type { SurveyReviewStatus } from "@/types/admin";
 
 import type { QuizStatusLabel } from "../QuizStatusPill.types";
 
-// The label of a status: a draft with a note was sent back, and an approved
-// quiz that is not listed is reachable only by its link. Without what the
-// list does not know, a draft is a draft and an approved quiz is published.
+const LABELS: Record<
+  Exclude<SurveyReviewStatus, "PUBLISHED">,
+  QuizStatusLabel
+> = {
+  DRAFT: "draft",
+  BACK_FOR_FIXES: "returned",
+  READY_FOR_REVIEW: "in-review",
+  NEWER_VERSION_PUBLISHED: "replaced",
+  REJECTED: "rejected",
+  REMOVED: "removed",
+};
+
+// The label of a status: a published quiz that is not listed is reachable
+// only by its link. Without what the list does not know, a published quiz
+// is published.
 export const toQuizStatusLabel = (
   status: SurveyReviewStatus,
-  {
-    hasNote = false,
-    isPublic = true,
-  }: { hasNote?: boolean; isPublic?: boolean },
+  isPublic = true,
 ): QuizStatusLabel => {
-  if (status === "IN_REVIEW") return "in-review";
-  if (status === "APPROVED") return isPublic ? "published" : "link-only";
+  if (status === "PUBLISHED") return isPublic ? "published" : "link-only";
 
-  return hasNote ? "returned" : "draft";
+  return LABELS[status];
 };

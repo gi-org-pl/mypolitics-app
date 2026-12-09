@@ -82,7 +82,9 @@ for (const viewport of PATH_VIEWPORTS) {
 
       await test.step("Then it waits for review in the API and takes no edits", async () => {
         await expectWaitingForReview(page);
-        expect(statusWrites(api.writes)).toEqual([{ status: "IN_REVIEW" }]);
+        expect(statusWrites(api.writes)).toEqual([
+          { status: "READY_FOR_REVIEW" },
+        ]);
       });
 
       await test.step("When the author wants to change something and withdraws it", async () => {
@@ -101,7 +103,7 @@ for (const viewport of PATH_VIEWPORTS) {
           page.getByRole("button", { name: "Wyślij do sprawdzenia" }),
         ).toBeEnabled();
         expect(statusWrites(api.writes)).toEqual([
-          { status: "IN_REVIEW" },
+          { status: "READY_FOR_REVIEW" },
           { status: "DRAFT" },
         ]);
       });

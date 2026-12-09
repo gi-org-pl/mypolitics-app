@@ -11,7 +11,7 @@ export const toMyQuizFromOwned = (quiz: OwnedQuiz): MyQuiz => {
     id: quiz.id,
     source: "account",
     title: quiz.title.trim() || undefined,
-    status: toMyQuizStatus(quiz.status, quiz.isPublic, reviewNote),
+    status: toMyQuizStatus(quiz.status, quiz.isPublic),
     reviewNote,
     changedAt: quiz.createdAt,
   };

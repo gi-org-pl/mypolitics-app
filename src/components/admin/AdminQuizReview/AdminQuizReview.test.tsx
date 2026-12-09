@@ -11,7 +11,7 @@ import type { AdminQuizReviewProps } from "./AdminQuizReview.types";
 
 const READY: AdminQuizState = {
   kind: "ready",
-  status: "IN_REVIEW",
+  status: "READY_FOR_REVIEW",
   details: {
     survey: createSurvey({ name: "Jak oszczędzać wodę w mieście?" }),
     description: "Pięć pytań o wodę.",
@@ -73,7 +73,7 @@ describe("<AdminQuizReview />", () => {
         screen.getByRole("heading", { name: "Jak oszczędzać wodę w mieście?" }),
       ).toBeTruthy();
       expect(screen.getByRole("status").textContent).toBe(
-        "Quiz zatwierdzony. Przyjmuje już odpowiedzi.",
+        "Quiz opublikowany. Przyjmuje już odpowiedzi.",
       );
       expect(screen.getByText("Pięć pytań o wodę.")).toBeTruthy();
 
@@ -85,10 +85,14 @@ describe("<AdminQuizReview />", () => {
     });
   });
 
-  describe("given a draft sent back in this visit", () => {
+  describe("given a quiz sent back in this visit", () => {
     it("names it Do poprawy", () => {
       setup({
-        state: { ...READY, status: "DRAFT", reviewNote: "Popraw pytanie 4." },
+        state: {
+          ...READY,
+          status: "BACK_FOR_FIXES",
+          reviewNote: "Popraw pytanie 4.",
+        },
       } as Partial<AdminQuizReviewProps>);
 
       expect(screen.getByText("Do poprawy")).toBeTruthy();

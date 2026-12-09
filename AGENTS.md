@@ -429,6 +429,16 @@ assumptions about the frame it was drawn in.
     and the commit. Without that line such a PR is not ready for review.
   - **Not on every pull request.** The pull request workflow has no e2e job; only the label starts
     one.
+  - **Only the specs of the areas the PR touches.** A run on a PR (the `e2e` label) or by hand on a
+    branch runs the specs of the areas the changes reach, chosen by `e2e/affected-areas.json`: the
+    first rule that matches a changed file decides, a file no rule matches runs the full suite, and a
+    PR that changes only files no spec sees (documentation, unit tests) runs none and passes. Shared
+    code (root layout, routes, `src/services`, `src/constants`, shared and consent components, styles,
+    catalogues, `package.json`, the lockfile, the Playwright configuration, the e2e helpers and this
+    map) runs the full suite. A new folder under `src/components/`, `src/utils/` or `e2e/` needs no
+    entry to be tested - it runs everything until a rule narrows it; add a rule when its specs are known.
+    Mind what imports it: a component used by other areas also sends their specs. `main`, the daily run
+    and a run by hand on `main` always run the full suite.
   - **Once a day on `main`.** `.github/workflows/e2e.yml` runs the full suite, in all three browsers,
     on a schedule. A run is skipped when `main` has no commit since the last one that passed, and
     one can be started by hand on any branch from the Actions tab.

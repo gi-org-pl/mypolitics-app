@@ -28,8 +28,11 @@ describe("toAuditTarget()", () => {
   });
 
   it.each<AccountAuditAction>([
-    "SURVEY_APPROVED",
-    "SURVEY_RETURNED_TO_DRAFT",
+    "SURVEY_PUBLISHED",
+    "SURVEY_SENT_BACK_FOR_FIXES",
+    "SURVEY_REJECTED",
+    "SURVEY_REMOVED",
+    "SURVEY_REPLACED_BY_NEWER_VERSION",
     "ROLES_CHANGED",
   ])("names nobody for %s", (action) => {
     expect(toAuditTarget(entry(action, "other"), "admin")).toBeUndefined();

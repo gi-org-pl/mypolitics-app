@@ -65,14 +65,14 @@ const EVERY_ACTION = [
     reason: "Wyjaśnione z autorką.",
   }),
   entry("e3", "2026-12-03T16:20:00.000Z", {
-    action: "SURVEY_APPROVED",
+    action: "SURVEY_PUBLISHED",
     actorAccountId: "a1",
     targetAccountId: "author",
     surveyId: "s1",
     reason: "Zgodny z zasadami myPolitics.",
   }),
   entry("e4", "2026-12-02T11:05:00.000Z", {
-    action: "SURVEY_RETURNED_TO_DRAFT",
+    action: "SURVEY_SENT_BACK_FOR_FIXES",
     actorAccountId: "a1",
     targetAccountId: "author",
     surveyId: "s2",

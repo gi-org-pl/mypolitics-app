@@ -195,6 +195,9 @@ msgstr "Salt and pepper"
 msgid "Długie"
 msgstr "Long"
 
+msgid "Zamknięte"
+msgstr "Closed"
+
 msgid "Przykład {number}"
 msgstr "Example {number}"
 
@@ -360,6 +363,9 @@ msgstr "Your account"
 msgid "Usunąć oś „{0}”?"
 msgstr "Delete the axis “{0}”?"
 
+msgid "Opublikuj"
+msgstr "Publish"
+
 msgid "pochodnia"
 msgstr "torch"
 
@@ -376,8 +382,8 @@ msgstr "Link copied"
 msgid "Lider"
 msgstr "Leader"
 
-msgid "Zatwierdzić quiz?"
-msgstr "Approve the quiz?"
+#~ msgid "Zatwierdzić quiz?"
+#~ msgstr "Approve the quiz?"
 
 msgid "Utwórz szkic"
 msgstr "Create draft"
@@ -513,6 +519,9 @@ msgstr "Beige"
 
 msgid "Tego szkicu nie da się otworzyć"
 msgstr "This draft cannot be opened"
+
+msgid "Opublikować quiz?"
+msgstr "Publish the quiz?"
 
 msgid "Zapisaliśmy odpowiedź - kontynuuj quiz"
 msgstr "We saved your answer - continue the quiz"
@@ -729,8 +738,8 @@ msgstr "Search symbols"
 msgid "{value}% pewności"
 msgstr "{value}% confidence"
 
-msgid "Quiz zatwierdzony. Przyjmuje już odpowiedzi."
-msgstr "Quiz approved. It takes answers now."
+#~ msgid "Quiz zatwierdzony. Przyjmuje już odpowiedzi."
+#~ msgstr "Quiz approved. It takes answers now."
 
 msgid "Pasek dzieli się między dwa bieguny osi: im bliżej Ci do jednego, tym większa jego część."
 msgstr "The bar splits between the two poles of the axis: the closer you are to one, the larger its part."
@@ -764,6 +773,9 @@ msgstr "Your myPolitics account: how you sign in, the name and language of our e
 
 msgid "Cechy zdobyte w odpowiedziach"
 msgstr "Traits earned in the answers"
+
+msgid "Usunięty"
+msgstr "Removed"
 
 msgid "Bob"
 msgstr "Bob"
@@ -1171,6 +1183,9 @@ msgstr "Go back to the years of transformation! See which party of the 1990s wou
 msgid "Stopień odpowiedzi"
 msgstr "Answer step"
 
+msgid "Nowsza wersja zastąpiła quiz „{quiz}”"
+msgstr "A newer version replaced the quiz “{quiz}”"
+
 msgid "Pokaż wyniki"
 msgstr "Show results"
 
@@ -1218,6 +1233,9 @@ msgstr "no answer"
 msgid "Strona internetowa"
 msgstr "Website"
 
+msgid "Quiz opublikowany. Przyjmuje już odpowiedzi."
+msgstr "Quiz published. It takes answers now."
+
 msgid "Zdecydowanie się zgadzam"
 msgstr "Strongly agree"
 
@@ -1228,8 +1246,8 @@ msgstr "So far the “{leading}” side is winning for you."
 msgid "{label} (ma go inna orientacja)"
 msgstr "{label} (another orientation has it)"
 
-msgid "Quiz wycofany z publikacji. Wrócił do autora jako szkic."
-msgstr "Quiz unpublished. It went back to its author as a draft."
+#~ msgid "Quiz wycofany z publikacji. Wrócił do autora jako szkic."
+#~ msgstr "Quiz unpublished. It went back to its author as a draft."
 
 msgid "Poprzedni link został dezaktywowany"
 msgstr "The previous link no longer works"
@@ -1241,8 +1259,8 @@ msgctxt "checkpoint-axis-puzzle-miss"
 msgid "Na tym etapie quizu bliżej Ci jednak do strony „{leading}”."
 msgstr "At this stage of the quiz you are in fact closer to the “{leading}” side."
 
-msgid "Wycofać quiz z publikacji?"
-msgstr "Unpublish the quiz?"
+#~ msgid "Wycofać quiz z publikacji?"
+#~ msgstr "Unpublish the quiz?"
 
 msgid "Wpisz kod zapasowy."
 msgstr "Type a recovery code."
@@ -1583,6 +1601,9 @@ msgstr "Character parts"
 msgid "myPolitics to bezpłatne quizy polityczne Fundacji Generacja Innowacja. Pokazują, jakie masz poglądy: najbliższe ideologie i partie oraz miejsce na osiach i kompasie politycznym, i pozwalają porównać wynik ze znajomymi. Quiz rozwiązuje się bez zakładania konta."
 msgstr "myPolitics is the free political quizzes of the Generacja Innowacja Foundation. They show what views you hold: your closest ideologies and parties and your place on the axes and the political compass, and let you compare the result with friends. No account is needed to take a quiz."
 
+msgid "Usunięto z publikacji quiz „{quiz}”"
+msgstr "Removed the quiz “{quiz}” from publication"
+
 msgid "Nowa orientacja"
 msgstr "New orientation"
 
@@ -1697,8 +1718,8 @@ msgstr "Delete category: {name}"
 msgid "koło zębate"
 msgstr "gear"
 
-msgid "Zatwierdzono quiz „{quiz}”"
-msgstr "Approved the quiz “{quiz}”"
+#~ msgid "Zatwierdzono quiz „{quiz}”"
+#~ msgstr "Approved the quiz “{quiz}”"
 
 msgid "Z pliku"
 msgstr "From a file"
@@ -1798,6 +1819,9 @@ msgstr "Back to groups"
 
 msgid "Szkice są zapisane w przeglądarce, w której powstały. Ten mógł zostać usunięty albo powstać w innej przeglądarce."
 msgstr "Drafts are kept in the browser they were made in. This one may have been deleted or made in another browser."
+
+msgid "Zastąpiony nowszą wersją"
+msgstr "Replaced by a newer version"
 
 msgid "Oś X"
 msgstr "X axis"
@@ -2029,6 +2053,9 @@ msgstr "We could not find this result."
 msgid "Ustaw hasło, którym będziesz się logować. Może być to samo co przy rejestracji."
 msgstr "Set the password you will sign in with. It can be the one you chose when signing up."
 
+msgid "Starsze wersje"
+msgstr "Older versions"
+
 msgid "Marynarka"
 msgstr "Blazer"
 
@@ -2065,6 +2092,9 @@ msgstr "Polls"
 
 msgid "Wznów ruch"
 msgstr "Resume motion"
+
+msgid "Odrzucić quiz?"
+msgstr "Reject the quiz?"
 
 msgctxt "checkpoint-position-puzzle-ask"
 msgid "Tylko do jednej z tych opcji jest Ci naprawdę blisko. Wskaż ją!"
@@ -2206,6 +2236,9 @@ msgstr "Question {0}"
 
 msgid "Wyłączono logowanie dwuetapowe"
 msgstr "Two-step sign-in turned off"
+
+msgid "Quiz wróci do autora do poprawy. Uwagi zobaczy w edytorze."
+msgstr "The quiz goes back to its author for fixes. They will see the notes in the editor."
 
 msgid "Brak koloru"
 msgstr "No colour"
@@ -2703,6 +2736,9 @@ msgstr "{trait} - only {name}"
 msgid "{firstName} i {secondName}: brak wyniku"
 msgstr "{firstName} and {secondName}: no score"
 
+msgid "Odrzucony"
+msgstr "Rejected"
+
 msgctxt "checkpoint-stats-for"
 msgid "Należysz do {percent}% osób, które popierają tezę „{thesis}”."
 msgstr "You are among the {percent}% of people who support the thesis “{thesis}”."
@@ -2776,6 +2812,9 @@ msgstr "fist"
 
 msgid "Koszula"
 msgstr "Shirt"
+
+msgid "Odrzucone"
+msgstr "Rejected"
 
 msgid "Mój wynik w quizie myPolitics"
 msgstr "My result in the myPolitics quiz"
@@ -2854,6 +2893,9 @@ msgstr "Nature, climate, transport"
 msgid "Zestaw osi"
 msgstr "Axis set"
 
+msgid "Usunąć quiz z publikacji?"
+msgstr "Remove the quiz from publication?"
+
 msgid "Zwiń"
 msgstr "Collapse"
 
@@ -2927,8 +2969,8 @@ msgstr "All"
 msgid "Ciemny morski"
 msgstr "Dark teal"
 
-msgid "Wycofaj z publikacji"
-msgstr "Unpublish"
+#~ msgid "Wycofaj z publikacji"
+#~ msgstr "Unpublish"
 
 msgid "Wyłączyć logowanie dwuetapowe?"
 msgstr "Turn off two-step sign-in?"
@@ -2945,8 +2987,8 @@ msgstr "They wrote and spoke about us"
 msgid "dostępność"
 msgstr "accessibility"
 
-msgid "Zatwierdzono quiz"
-msgstr "Approved a quiz"
+#~ msgid "Zatwierdzono quiz"
+#~ msgstr "Approved a quiz"
 
 msgid "To konto ma logowanie dwuetapowe, więc nie można się do niego zalogować przez {inflectedName}."
 msgstr "This account uses two-step sign-in, so you cannot sign in to it with {inflectedName}."
@@ -3078,8 +3120,8 @@ msgstr "Pages of the account list"
 msgid "Co skopiować?"
 msgstr "What to copy?"
 
-msgid "Zatwierdź"
-msgstr "Approve"
+#~ msgid "Zatwierdź"
+#~ msgstr "Approve"
 
 msgid "Brak quizów"
 msgstr "No quizzes"
@@ -3205,6 +3247,9 @@ msgstr "and"
 
 msgid "Najpopularniejsze"
 msgstr "Most popular"
+
+msgid "Opublikowano quiz „{quiz}”"
+msgstr "Published the quiz “{quiz}”"
 
 msgid "Spróbuj za kilka minut albo załóż konto przez Google."
 msgstr "Try again in a few minutes, or create an account with Google."
@@ -3609,6 +3654,9 @@ msgstr "Check your email"
 msgid "Uzasadnienie"
 msgstr "Justification"
 
+msgid "Usunięte"
+msgstr "Removed"
+
 msgid "Kolor kolczyków"
 msgstr "Earring colour"
 
@@ -3809,6 +3857,9 @@ msgstr "Top left quadrant"
 #~ msgid "Algorytm jest jawny"
 #~ msgstr "The algorithm is open"
 
+msgid "Tego nie da się cofnąć: quiz od razu przestanie przyjmować odpowiedzi. Autor zobaczy powód."
+msgstr "This cannot be undone: the quiz stops taking answers at once. The author will see the reason."
+
 msgid "Oś z dwiema przeciwnymi stronami. Każda strona ma swój procent: punkty zdobyte w odpowiedziach podzielone przez najwięcej punktów, jakie ta strona mogła zdobyć. Wynik jest bliżej tej strony, która ma wyższy procent."
 msgstr "An axis with two opposite sides. Each side has its percentage: the points earned in the answers divided by the most points that side could earn. The result leans towards the side with the higher percentage."
 
@@ -3838,6 +3889,9 @@ msgstr "The quiz could not be copied to this device."
 
 msgid "Pokaż hasło"
 msgstr "Show password"
+
+msgid "Odrzucono quiz „{quiz}”"
+msgstr "Rejected the quiz “{quiz}”"
 
 msgid "Pixie"
 msgstr "Pixie"
@@ -4172,6 +4226,9 @@ msgstr "No account matches"
 msgid "Kucyk"
 msgstr "Ponytail"
 
+msgid "Opublikowano quiz"
+msgstr "Published a quiz"
+
 msgid "Okrągłe"
 msgstr "Round"
 
@@ -4227,6 +4284,9 @@ msgstr "Export this version"
 msgid "„{start}” i „{end}”: wynik ukryty"
 msgstr "“{start}” and “{end}”: the reading is hidden"
 
+msgid "Nowsza wersja zastąpiła quiz"
+msgstr "A newer version replaced a quiz"
+
 msgid "Okrągła"
 msgstr "Round"
 
@@ -4258,11 +4318,17 @@ msgstr "in the modules {names}"
 msgid "Inne dokumenty"
 msgstr "Other documents"
 
+msgid "Usuń z publikacji"
+msgstr "Remove from publication"
+
 msgid "Quiz ma bardzo dużo osi"
 msgstr "The quiz has very many axes"
 
 msgid "Ukryj hasło"
 msgstr "Hide password"
+
+msgid "Ten krok może zrobić tylko recenzent. Rolę recenzenta daje grupa w Google Workspace."
+msgstr "Only a reviewer can take this step. The reviewer role comes from a Google Workspace group."
 
 msgid "Społecznościowe"
 msgstr "Community"
@@ -4305,6 +4371,9 @@ msgstr "You do not have the rights for this step."
 msgid "przez {actor}"
 msgstr "by {actor}"
 
+msgid "Quiz usunięty z publikacji. Nie przyjmuje już odpowiedzi."
+msgstr "Quiz removed from publication. It no longer takes answers."
+
 msgid "T-shirt"
 msgstr "T-shirt"
 
@@ -4331,6 +4400,9 @@ msgstr "Light blue"
 
 msgid "Filozoficzny"
 msgstr "Philosophical"
+
+msgid "Odrzuć"
+msgstr "Reject"
 
 msgid "Usunąć język „{removedName}”?"
 msgstr "Remove the language “{removedName}”?"
@@ -4438,6 +4510,9 @@ msgstr "Cream"
 #~ msgid "Kim możesz być"
 #~ msgstr "Who you can be"
 
+msgid "Usunięto z publikacji quiz"
+msgstr "Removed a quiz from publication"
+
 msgid "kłódka"
 msgstr "padlock"
 
@@ -4492,8 +4567,8 @@ msgstr "Extreme"
 msgid "O nas"
 msgstr "About"
 
-msgid "Przesuń, aby wycofać"
-msgstr "Slide to unpublish"
+#~ msgid "Przesuń, aby wycofać"
+#~ msgstr "Slide to unpublish"
 
 msgid "Wyłączone"
 msgstr "Off"
@@ -4536,8 +4611,14 @@ msgstr "atom"
 msgid "Regulamin serwisu"
 msgstr "Terms of service"
 
+msgid "Tego nie da się cofnąć: quiz nie wróci już do sprawdzenia. Autor zobaczy powód."
+msgstr "This cannot be undone: the quiz will not come back for review. The author will see the reason."
+
 msgid "Przypisz autora"
 msgstr "Assign an author"
+
+msgid "Quiz odrzucony. Autor zobaczy powód."
+msgstr "Quiz rejected. The author will see the reason."
 
 msgid "Dane do wysłania"
 msgstr "Hand-in payload"
@@ -4838,6 +4919,9 @@ msgstr "Disagree"
 msgid "Zawieszone"
 msgstr "Suspended"
 
+msgid "Przesuń, aby odrzucić"
+msgstr "Slide to reject"
+
 msgid "<0>Regulamin</0> i <1>Politykę prywatności</1>."
 msgstr "the <0>Terms</0> and the <1>Privacy policy</1>."
 
@@ -4891,6 +4975,9 @@ msgstr "Clothes"
 msgid "{axisCount, plural, one {Należy do niej # oś.} few {Należą do niej # osie.} many {Należy do niej # osi.} other {Należy do niej # osi.}}"
 msgstr "{axisCount, plural, one {# axis belongs to it.} other {# axes belong to it.}}"
 
+msgid "Starsza wersja"
+msgstr "Older version"
+
 msgid "Wartość"
 msgstr "Value"
 
@@ -4936,20 +5023,23 @@ msgstr "mountains"
 msgid "{percent}%"
 msgstr "{percent}%"
 
-msgid "Quiz wróci do autora jako szkic. Uwagi zobaczy w edytorze."
-msgstr "The quiz goes back to its author as a draft. They will see the notes in the editor."
+#~ msgid "Quiz wróci do autora jako szkic. Uwagi zobaczy w edytorze."
+#~ msgstr "The quiz goes back to its author as a draft. They will see the notes in the editor."
 
 msgid "Backspace"
 msgstr "Backspace"
 
-msgid "Quiz przestanie przyjmować odpowiedzi i wróci do autora jako szkic."
-msgstr "The quiz will stop taking answers and go back to its author as a draft."
+#~ msgid "Quiz przestanie przyjmować odpowiedzi i wróci do autora jako szkic."
+#~ msgstr "The quiz will stop taking answers and go back to its author as a draft."
 
 msgid "Usuń oś"
 msgstr "Delete the axis"
 
 msgid "Strony historii"
 msgstr "Pages of the history"
+
+msgid "Powód dla autora"
+msgstr "Reason for the author"
 
 msgid "Hasło zmienione"
 msgstr "Password changed"
@@ -4992,6 +5082,9 @@ msgstr "Quiz status"
 
 msgid "Oś: {name}"
 msgstr "Axis: {name}"
+
+msgid "Odrzucono quiz"
+msgstr "Rejected a quiz"
 
 msgid "Hasło może mieć najwyżej {PASSWORD_MAX_LENGTH} znaków."
 msgstr "The password can have at most {PASSWORD_MAX_LENGTH} characters."
