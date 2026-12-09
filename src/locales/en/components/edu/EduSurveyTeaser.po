@@ -1,0 +1,20 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Demokracja Młodych 2027"
+msgstr "Demokracja Młodych 2027"
+
+msgid "Dowiedz się więcej"
+msgstr "Learn more"
+
+msgid "Badamy, jak młodzi w Polsce widzą demokrację i swój udział w niej. Kontynuujemy Młodych Wyborców 2025."
+msgstr "We study how young people in Poland see democracy and their part in it. A follow-up to Młodzi Wyborcy 2025."
+
+msgid "Raport Młodzi Wyborcy 2025 - poglądy młodych Polek i Polaków"
+msgstr "The Młodzi Wyborcy 2025 report - the views of young people in Poland"

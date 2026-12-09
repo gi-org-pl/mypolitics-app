@@ -42,4 +42,18 @@ describe("<HomeContact />", () => {
       expect(screen.getByRole("link")).toHaveClass("w-full", "md:w-auto");
     });
   });
+
+  describe("given a question of its own", () => {
+    it("is named by that question instead", () => {
+      renderWithI18n(
+        <HomeContact heading="Chcesz stworzyć quiz ze swoją klasą?" />,
+      );
+
+      expect(
+        screen.getByRole("region", {
+          name: "Chcesz stworzyć quiz ze swoją klasą?",
+        }),
+      ).toBeInTheDocument();
+    });
+  });
 });

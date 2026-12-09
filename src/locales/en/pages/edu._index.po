@@ -7,5 +7,14 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
-msgid "Quizy Edukacyjne"
-msgstr "Educational Quizzes"
+msgid "Quizy edukacyjne"
+msgstr "Educational quizzes"
+
+#~ msgid "Quizy Edukacyjne"
+#~ msgstr "Educational Quizzes"
+
+msgid "Chcesz stworzyć quiz ze swoją klasą lub organizacją?"
+msgstr "Want to create a quiz with your class or organisation?"
+
+msgid "Quizy partnerów"
+msgstr "Partners' quizzes"
