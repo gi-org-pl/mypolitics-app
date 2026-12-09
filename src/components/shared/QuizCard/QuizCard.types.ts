@@ -1,4 +1,4 @@
-import type { QuizCatalogueEntry } from "@/types/quiz-catalogue";
+import type { QuizCardEntry } from "@/types/quiz-catalogue";
 
 // tile: the card of a grid. row: the row of a list on a phone. featured: a
 // card with a picture of its own beside the text (above it on a phone), for
@@ -10,7 +10,7 @@ export type QuizCardLayout = "tile" | "row" | "featured";
 export type QuizCardHeadingLevel = 2 | 3;
 
 export interface QuizCardProps {
-  quiz: QuizCatalogueEntry;
+  quiz: QuizCardEntry;
   layout?: QuizCardLayout;
   headingLevel?: QuizCardHeadingLevel;
 }

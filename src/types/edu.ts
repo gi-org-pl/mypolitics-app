@@ -1,12 +1,12 @@
 import type { MessageDescriptor } from "@lingui/core";
 
-import type { QuizCatalogueEntry } from "@/types/quiz-catalogue";
+import type { QuizCardEntry } from "@/types/quiz-catalogue";
 
 // What only the educational section knows about one of its quizzes: its
 // name and the line of its card. The rest - colours, orientations, facts -
 // is read from the quiz like the catalogue's (`QUIZ_CATALOGUE_DATA`).
 export type EduQuizOwn = Pick<
-  QuizCatalogueEntry,
+  QuizCardEntry,
   "slug" | "name" | "description" | "logoUrl"
 >;
 

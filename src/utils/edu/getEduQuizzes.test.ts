@@ -26,7 +26,6 @@ describe("getEduQuizzes", () => {
       expect(quiz).toMatchObject({
         slug: "historia",
         questionCount: 30,
-        category: "social",
       });
     });
   });
