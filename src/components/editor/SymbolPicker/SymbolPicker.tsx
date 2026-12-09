@@ -9,7 +9,7 @@ import { useSymbolPickerView } from "./utils/useSymbolPickerView";
 
 // The symbol of an orientation's avatar: a search, "Wszystkie" and the four
 // categories, the symbols that fit the orientation's name on top, then the
-// 60 symbols narrowed by the search and the category. A symbol another
+// 64 symbols narrowed by the search and the category. A symbol another
 // orientation has is marked.
 export const SymbolPicker = ({
   name,
