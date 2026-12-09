@@ -104,7 +104,7 @@ describe("readAvatarString()", () => {
       expect(configOf(readAvatarString(text, "eu"))).toMatchObject({
         style: "04",
         preset: "f",
-        symbol: "train",
+        symbol: "feather",
       });
     });
   });
@@ -131,7 +131,7 @@ describe("readAvatarString()", () => {
     });
 
     it("takes a symbol it does not know from the fallback", () => {
-      expect(configOf(readAvatarString("1;3;1:61", "bicycle"))).toMatchObject({
+      expect(configOf(readAvatarString("1;3;1:65", "bicycle"))).toMatchObject({
         style: "05",
         symbol: "bicycle",
       });

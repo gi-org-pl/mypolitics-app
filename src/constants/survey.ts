@@ -190,3 +190,7 @@ export const SURVEY_SESSION_VERSION = 1;
 // `${key}:${projectId}` until the quiz's session takes it.
 export const SURVEY_HANDED_OVER_ANSWER_STORAGE_KEY =
   "mypolitics:survey-handed-over-answer";
+
+// How long the record of a quiz is kept after its last change: a quiz left
+// unfinished for longer starts over. Every answer renews it.
+export const SURVEY_SESSION_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;

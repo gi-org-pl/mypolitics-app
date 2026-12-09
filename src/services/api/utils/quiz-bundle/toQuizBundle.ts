@@ -10,6 +10,7 @@ import type {
   LegacyQuizFiles,
   QuizBundleAvatars,
   QuizBundleColors,
+  QuizBundleDescriptions,
 } from "@/types/quiz-mock";
 import type { OwnResultModule } from "@/types/results";
 import { uniqueBy } from "@/utils/array/uniqueBy";
@@ -17,6 +18,7 @@ import { uniqueBy } from "@/utils/array/uniqueBy";
 import { toBundleAvatars } from "./toBundleAvatars";
 import { toBundleAxis } from "./toBundleAxis";
 import { toBundleColors } from "./toBundleColors";
+import { toBundleDescriptions } from "./toBundleDescriptions";
 import { toBundleSurvey } from "./toBundleSurvey";
 
 // The upload bundle of a quiz of the old site: the bodies that create it in
@@ -24,7 +26,8 @@ import { toBundleSurvey } from "./toBundleSurvey";
 // questions, with the app's own list of the quiz as its result sections (each
 // without its identifier, which the API gives). The project is named after
 // the quiz, and its orientations get the avatars and the colours given for
-// them (`toBundleAvatars`, `toBundleColors`). An axis whose pole the quiz does not have is left out;
+// them (`toBundleAvatars`, `toBundleColors`); the quiz and its orientations get
+// the descriptions given for them (`toBundleDescriptions`). An axis whose pole the quiz does not have is left out;
 // of two axes with one identifier the first is kept. Files that do not fit
 // their schemas, and a bundle the API would not take, throw.
 export const toQuizBundle = (
@@ -32,19 +35,23 @@ export const toQuizBundle = (
   resultModules: readonly OwnResultModule[],
   avatars: QuizBundleAvatars = {},
   colors: QuizBundleColors = {},
+  descriptions: QuizBundleDescriptions = {},
 ): QuizBundle => {
   const legacyQuiz = legacyQuizSchema.parse(quiz);
   const bundleSurvey = toBundleSurvey(
     legacyQuiz,
     legacyEffectsSchema.parse(effects),
   );
-  const survey = {
-    ...bundleSurvey,
-    orientations: toBundleColors(
-      toBundleAvatars(bundleSurvey.orientations, avatars),
-      colors,
-    ),
-  };
+  const survey = toBundleDescriptions(
+    {
+      ...bundleSurvey,
+      orientations: toBundleColors(
+        toBundleAvatars(bundleSurvey.orientations, avatars),
+        colors,
+      ),
+    },
+    descriptions,
+  );
   const namesById = new Map(
     survey.orientations.map(({ id, generalName }) => [id, generalName.pl]),
   );

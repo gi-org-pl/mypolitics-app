@@ -25,7 +25,7 @@ describe("useSymbolPickerView()", () => {
         "Społeczeństwo i praca",
         "Natura, klimat, transport",
       ]);
-      expect(result.current.shown).toHaveLength(60);
+      expect(result.current.shown).toHaveLength(64);
       expect(result.current.suggested[0]).toBe("bicycle");
     });
   });
@@ -37,7 +37,7 @@ describe("useSymbolPickerView()", () => {
       });
 
       act(() => result.current.setCategory("nature"));
-      expect(result.current.shown).toHaveLength(18);
+      expect(result.current.shown).toHaveLength(19);
 
       act(() => result.current.setSearch("rower"));
       expect(result.current.shown).toEqual(["bicycle"]);

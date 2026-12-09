@@ -1,3 +1,4 @@
+import type { DraftStoreError } from "@/types/draft-store";
 import type { PublicationStatus } from "@/types/survey-publish";
 
 // The browser database that keeps quiz drafts and their images, and the
@@ -61,4 +62,13 @@ export const REOPENING_PUBLICATION_STATUSES: readonly PublicationStatus[] = [
 export const PUBLISHED_PUBLICATION_STATUSES: readonly PublicationStatus[] = [
   "approved",
   "replaced",
+];
+
+// The refusals of the API after which the draft is saved and stays as it
+// was: only the reason is kept, for the status line.
+export const DRAFT_KEPT_ERRORS: readonly DraftStoreError[] = [
+  "remote",
+  "unsupported-language",
+  "signed-out",
+  "admin-account",
 ];

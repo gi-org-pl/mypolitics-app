@@ -557,7 +557,7 @@ describe("resolveResult()", () => {
       expect(resolved).not.toHaveProperty("groups.1.name", expect.anything());
     });
 
-    it("puts every axis of a multi axis record in one group with no name, with none", () => {
+    it("puts every axis of a multi axis record in a group of its own with no name, with none", () => {
       const resolved = resolveRecord("multi_axis", {
         axisIds: ["society-axis", "loose", "economy-axis"],
         config: { groupBy: "none" },
@@ -565,16 +565,13 @@ describe("resolveResult()", () => {
 
       expect(resolved).toMatchObject({
         groups: [
-          {
-            axes: [
-              { id: "society-axis" },
-              { id: "loose" },
-              { id: "economy-axis" },
-            ],
-          },
+          { axes: [{ id: "society-axis" }] },
+          { axes: [{ id: "loose" }] },
+          { axes: [{ id: "economy-axis" }] },
         ],
       });
       expect(resolved).not.toHaveProperty("groups.0.name", expect.anything());
+      expect(resolved).not.toHaveProperty("groups.2.name", expect.anything());
     });
 
     it("gives a horizontal bar record one category per category of the quiz that is not hidden, each with the selected orientations and their values inside it", () => {

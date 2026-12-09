@@ -11,12 +11,15 @@ import { getRecordAxes } from "./getRecordAxes";
 import { groupAxesByCategory } from "./groupAxesByCategory";
 import { toResolvedAxis } from "./toResolvedAxis";
 
-// How each grouping lays out the axes of a record.
+// How each grouping lays out the axes of a record. Without grouping every
+// axis is a group of its own, drawn on its own row: a group puts its axes
+// behind the first one, which only reads right when the first is the main axis
+// of a category.
 const GROUPINGS: Record<
   ResultModuleGrouping,
   (axes: SurveyAxis[], categories: SurveyCategory[]) => SurveyAxisGroup[]
 > = {
-  none: (axes) => [{ axes }],
+  none: (axes) => axes.map((axis) => ({ axes: [axis] })),
   category: groupAxesByCategory,
 };
 

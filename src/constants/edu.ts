@@ -1,6 +1,7 @@
 import { msg } from "@lingui/core/macro";
 
 import type {
+  EduCardItem,
   EduDownload,
   EduQuizGroup,
   EduQuizOwn,
@@ -135,3 +136,93 @@ export const EDU_SCENARIOS: EduScenario[] = [
 // start. It becomes `{ state: "live", startPath }` once the questionnaire is
 // published.
 export const EDU_SURVEY: EduSurveyState = { state: "info" };
+
+// Who the guide is for, from its introduction.
+export const EDU_GUIDE_AUDIENCES: EduCardItem[] = [
+  {
+    id: "teachers",
+    icon: "recipients",
+    heading: msg`Nauczyciele WOS`,
+    text: msg`Quiz jako wprowadzenie do tematu, podsumowanie albo punkt wyjścia do dyskusji na lekcji.`,
+  },
+  {
+    id: "student-councils",
+    icon: "purpose",
+    heading: msg`Samorządy uczniowskie`,
+    text: msg`Warsztaty, debaty i dni tematyczne, poznawanie opinii uczniów, przygotowanie do wyborów w szkole.`,
+  },
+  {
+    id: "youth-councils",
+    icon: "rights",
+    heading: msg`Rady młodzieżowe`,
+    text: msg`Wdrożenie nowych radnych i rozmowa o potrzebach młodych mieszkańców przed konsultacjami.`,
+  },
+  {
+    id: "organisations",
+    icon: "service",
+    heading: msg`Organizacje pozarządowe`,
+    text: msg`Na początku projektu - diagnoza, w trakcie - wprowadzenie do tematu, na końcu - ewaluacja.`,
+  },
+];
+
+// The chapters of the guide, one sentence each.
+export const EDU_GUIDE_CHAPTERS: EduCardItem[] = [
+  {
+    id: "who",
+    icon: "recipients",
+    heading: msg`Dla kogo i po co`,
+    text: msg`Dla nauczycieli WOS, opiekunów samorządów i liderów organizacji młodzieżowych.`,
+  },
+  {
+    id: "platform",
+    icon: "service",
+    heading: msg`Jak działa myPolitics`,
+    text: msg`Jak powstają pytania i wyniki, i czego quiz nie mówi o człowieku.`,
+  },
+  {
+    id: "educational-quizzes",
+    icon: "rules",
+    heading: msg`Czym są quizy edukacyjne`,
+    text: msg`Quiz, który uczy: każde pytanie ma wyjaśnienie tematu.`,
+  },
+  {
+    id: "in-class",
+    icon: "time",
+    heading: msg`Quiz w klasie krok po kroku`,
+    text: msg`Przygotowanie, wypełnienie i zebranie wyników w 45 minut.`,
+  },
+  {
+    id: "conversation",
+    icon: "protection",
+    heading: msg`Rozmowa o poglądach`,
+    text: msg`Jak prowadzić dyskusję bezpiecznie i neutralnie.`,
+  },
+  {
+    id: "results",
+    icon: "data",
+    heading: msg`Jak czytać wyniki`,
+    text: msg`Co znaczą osie i dopasowania, i jak omówić je z grupą.`,
+  },
+];
+
+// What a student takes from a lesson, from the scenarios' aims.
+export const EDU_GUIDE_OUTCOMES: EduCardItem[] = [
+  {
+    id: "own-views",
+    icon: "purpose",
+    heading: msg`Nazywa swoje poglądy`,
+    text: msg`Wie, co myśli o temacie i dlaczego - a nie tylko, co o nim wie.`,
+  },
+  {
+    id: "curriculum",
+    icon: "rules",
+    heading: msg`Zna temat z podstawy WOS`,
+    text: msg`Na przykład prawa obywatela UE albo zadania samorządu gminnego.`,
+  },
+  {
+    id: "dialogue",
+    icon: "contact",
+    heading: msg`Rozmawia z innymi`,
+    text: msg`Uzasadnia swoje stanowisko i słucha argumentów osób o innym zdaniu.`,
+  },
+];

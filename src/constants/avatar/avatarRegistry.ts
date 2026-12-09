@@ -15,7 +15,8 @@ export const AVATAR_STRING_MAX_LENGTH = 256;
 // The value 0 of a part that may be left out (glasses, a tie): none.
 export const AVATAR_NO_PART_VALUE = 0;
 
-// In the order of the symbol library of the approved avatar system.
+// In the order of the symbol library of the approved avatar system, then the
+// symbols added after it (#779).
 const SYMBOLS = [
   "rose",
   "leaf",
@@ -77,6 +78,10 @@ const SYMBOLS = [
   "bicycle",
   "bus",
   "train",
+  "nodes",
+  "brokenHeart",
+  "antlers",
+  "feather",
 ] as const;
 
 const HAIR_COLORS = [

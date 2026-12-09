@@ -8,11 +8,14 @@ import { LINK_ICON_MASK_CLASS_NAME } from "@/constants/icon";
 import { PATHS } from "@/constants/paths";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 
-// The last block of the home page, above the footer: one question in a light
+import type { HomeContactProps } from "./HomeContact.types";
+
+// The last block of the home page, above the footer (and of the pages of
+// the educational section, with a question of their own): one question in a light
 // outlined box and "Napisz do nas", which opens the contact section of the
 // foundation's site in a new tab. The question beside the button from the
 // tablet up, above it on a phone, where the button takes the whole width.
-export const HomeContact = () => {
+export const HomeContact = ({ heading }: HomeContactProps) => {
   const { t } = useLingui();
   const headingId = useId();
   const label = t`Napisz do nas`;
@@ -26,7 +29,7 @@ export const HomeContact = () => {
         id={headingId}
         className="font-(family-name:--font-family-poppins) text-lg leading-[25px] font-bold wrap-break-word text-gi-primary md:text-xl md:leading-7"
       >
-        <Trans>Masz pytanie albo pomysł na współpracę?</Trans>
+        {heading ?? <Trans>Masz pytanie albo pomysł na współpracę?</Trans>}
       </h2>
       <Button
         asChild
