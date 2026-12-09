@@ -58,6 +58,9 @@ msgstr "New quiz"
 msgid "Quizy z konta"
 msgstr "Quizzes of your account"
 
+msgid "Quiz zostanie usunięty z Twojego konta. Tego nie da się cofnąć."
+msgstr "The quiz will be deleted from your account. This cannot be undone."
+
 msgid "{count, plural, one {# quiz} few {# quizy} many {# quizów} other {# quizu}}"
 msgstr "{count, plural, one {# quiz} other {# quizzes}}"
 

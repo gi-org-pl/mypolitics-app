@@ -27,6 +27,7 @@ const meta = {
         status: "READY_FOR_REVIEW" as const,
         reviewNote: null,
       })),
+      deleteQuiz: fn(async () => ({ ok: true as const })),
       importFile: fn(async () => ({
         ok: false as const,
         error: "not-json" as const,
@@ -77,6 +78,21 @@ export const MenuOfReturned: Story = {
     await userEvent.click(
       within(canvasElement).getByRole("button", {
         name: "Więcej: Miasto, w którym chcę żyć",
+      }),
+    );
+  },
+};
+
+export const DeleteReturned: Story = {
+  play: async ({ canvasElement }) => {
+    await userEvent.click(
+      within(canvasElement).getByRole("button", {
+        name: "Więcej: Miasto, w którym chcę żyć",
+      }),
+    );
+    await userEvent.click(
+      within(canvasElement.ownerDocument.body).getByRole("menuitem", {
+        name: "Usuń",
       }),
     );
   },

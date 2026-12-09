@@ -114,14 +114,23 @@ export type MyQuizLayout = "card" | "row";
 export interface MyQuizOperations {
   duplicate: (quizId: string) => Promise<boolean>; // a new draft beside it
   exportFile: (quizId: string) => Promise<boolean>; // saved as a `.json` file
-  remove: (quizId: string) => Promise<boolean>;
+  remove: (quizId: string) => Promise<boolean>; // a draft of this browser
   withdrawDraft: (quizId: string) => Promise<boolean>; // a draft of this browser, back from review
   changeStatus: (
     quizId: string,
     status: OwnerQuizMove,
   ) => Promise<QuizStatusChangeResult>; // a quiz of the account
+  deleteQuiz: (quizId: string) => Promise<QuizDeleteResult>; // a draft of the account
   importFile: (file: File) => Promise<DraftImportResult>;
 }
+
+// What the API answers when the owner deletes a draft of the account.
+export type QuizDeleteResult =
+  | { ok: true }
+  | {
+      ok: false;
+      error: "signed-out" | "forbidden" | "not-found" | "conflict" | "failed";
+    };
 
 // What the author can do with a quiz of the list besides opening it; the
 // "more" menu offers each where the quiz's status and place allow it.
@@ -143,12 +152,21 @@ export type MyQuizTaskKind =
   | "send"
   | "withdraw";
 
+// Why a deletion was refused, when the author is told more than that it
+// did not work: the quiz got answers or changed meanwhile, or it is not
+// theirs to delete.
+export type MyQuizFailureReason = "conflict" | "forbidden";
+
 // A task on one quiz that did not work, and the way to try it again.
 export interface MyQuizFailure {
   quizKey: string; // see getMyQuizKey
   kind: MyQuizTaskKind;
+  reason?: MyQuizFailureReason;
   retry: () => void;
 }
+
+// How a task on one quiz ended: done, not done, or refused with a reason.
+export type MyQuizTaskOutcome = boolean | MyQuizFailureReason;
 
 // The task running on one quiz.
 export interface MyQuizBusy {

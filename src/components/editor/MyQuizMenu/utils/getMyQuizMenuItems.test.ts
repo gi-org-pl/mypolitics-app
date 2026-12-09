@@ -41,12 +41,12 @@ describe("getMyQuizMenuItems()", () => {
     [
       "a draft of the account",
       account("draft"),
-      ["Wyślij do sprawdzenia", "Kopia na tym urządzeniu"],
+      ["Wyślij do sprawdzenia", "Kopia na tym urządzeniu", "Usuń"],
     ],
     [
       "a returned quiz",
       account("returned"),
-      ["Wyślij ponownie", "Kopia na tym urządzeniu"],
+      ["Wyślij ponownie", "Kopia na tym urządzeniu", "Usuń"],
     ],
     [
       "a quiz of the account waiting for review",
@@ -105,6 +105,12 @@ describe("getMyQuizMenuItems()", () => {
       const quiz = account("draft");
 
       expect(select(quiz, "send").onSend).toHaveBeenCalledWith(quiz);
+    });
+
+    it("deletes a draft of the account, asking first", () => {
+      const quiz = account("returned");
+
+      expect(select(quiz, "delete").onDelete).toHaveBeenCalledWith(quiz);
     });
 
     it("copies it into this browser", () => {

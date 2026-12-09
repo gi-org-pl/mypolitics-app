@@ -24,6 +24,7 @@ vi.mock("@/utils/my-quizzes/useMyQuizzesPage", () => ({
       remove: vi.fn(),
       withdrawDraft: vi.fn(),
       changeStatus: vi.fn(),
+      deleteQuiz: vi.fn(),
       importFile: vi.fn(),
     },
   })),
