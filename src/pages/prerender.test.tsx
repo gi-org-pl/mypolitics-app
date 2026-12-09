@@ -8,6 +8,9 @@ import { LLMS_PATHS, PRERENDER_PATHS } from "@/constants/seo";
 import App from "@/root";
 import HomePage from "./_index";
 import NotFound from "./$";
+import EduPage from "./edu._index";
+import EduSurveyPage from "./edu.demokracja-mlodych-2027";
+import EduGuidePage from "./edu.poradnik";
 import GdprPage from "./gdpr";
 import SignInPage from "./login";
 import PrivacyPage from "./privacy";
@@ -32,6 +35,9 @@ const renderPage = (path: string) => {
         { path: "terms", Component: TermsPage },
         { path: "privacy", Component: PrivacyPage },
         { path: "gdpr", Component: GdprPage },
+        { path: "edu", Component: EduPage },
+        { path: "edu/poradnik", Component: EduGuidePage },
+        { path: "edu/demokracja-mlodych-2027", Component: EduSurveyPage },
         { path: "*", Component: NotFound },
       ],
     },
@@ -61,6 +67,18 @@ describe("prerendered pages", () => {
   describe("given the page of a quiz", () => {
     it("renders the loading state of the quiz, which hydration starts from", () => {
       expect(renderPage("/quizzes/mypolitics")).toContain('role="status"');
+    });
+  });
+
+  describe("given the pages of the educational section", () => {
+    it("renders the heading of each into the HTML", () => {
+      expect(renderPage("/edu")).toContain("Quizy Edukacyjne");
+      expect(renderPage("/edu/poradnik")).toContain(
+        "Poradnik myPolitics dla nauczyciela WOS i organizacji",
+      );
+      expect(renderPage("/edu/demokracja-mlodych-2027")).toContain(
+        "Demokracja Młodych 2027",
+      );
     });
   });
 

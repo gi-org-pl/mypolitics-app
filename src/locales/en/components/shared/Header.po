@@ -10,6 +10,9 @@ msgstr ""
 msgid "Moje quizy"
 msgstr "My quizzes"
 
+msgid "myPolitics Edu - strona główna"
+msgstr "myPolitics Edu - home"
+
 msgid "Otwórz menu nawigacji"
 msgstr "Open navigation menu"
 

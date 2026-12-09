@@ -48,6 +48,30 @@ const openMenu = () => {
 };
 
 describe("<Header />", () => {
+  describe("given a page of the educational section", () => {
+    it("adds the Edu sub-brand and links the logo to the section", () => {
+      renderHeader(PATHS.eduGuide);
+
+      const link = screen.getByRole("link", {
+        name: "myPolitics Edu - strona główna",
+      });
+
+      expect(link).toHaveAttribute("href", PATHS.edu);
+      expect(link.querySelector("img")).toBeInTheDocument();
+    });
+  });
+
+  describe("given a page outside it", () => {
+    it("shows the logo alone, linked to the home page", () => {
+      renderHeader(PATHS.quizzes);
+
+      const link = screen.getByRole("link", { name: "Strona główna" });
+
+      expect(link).toHaveAttribute("href", PATHS.home);
+      expect(link.querySelector("img")).not.toBeInTheDocument();
+    });
+  });
+
   describe("given any page", () => {
     it("renders the banner landmark", () => {
       renderHeader();

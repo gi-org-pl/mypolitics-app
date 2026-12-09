@@ -4,6 +4,9 @@ import { describe, expect, it } from "vitest";
 import type { PageHead } from "@/types/document";
 
 import {
+  EDU_GUIDE_HEAD,
+  EDU_HEAD,
+  EDU_SURVEY_HEAD,
   HOME_HEAD,
   LOGIN_HEAD,
   NOT_FOUND_HEAD,
@@ -19,6 +22,9 @@ import { QUIZ_PROJECT_IDS } from "./quiz";
 const HEADS: [string, PageHead][] = [
   ["home", HOME_HEAD],
   ["quiz list", QUIZ_LIST_HEAD],
+  ["educational section", EDU_HEAD],
+  ["guide", EDU_GUIDE_HEAD],
+  ["survey", EDU_SURVEY_HEAD],
   ["login", LOGIN_HEAD],
   ["sign-up", SIGN_UP_HEAD],
   ["password reset", PASSWORD_RESET_HEAD],

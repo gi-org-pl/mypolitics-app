@@ -17,6 +17,9 @@ import { QUIZ_PROJECT_IDS } from "./quiz";
 export const INDEXABLE_PATHS: readonly string[] = [
   PATHS.home,
   PATHS.quizzes,
+  PATHS.edu,
+  PATHS.eduGuide,
+  PATHS.eduSurvey,
   ...Object.keys(QUIZ_PROJECT_IDS).map((slug) => PATHS.quiz(slug)),
   ...Object.values(LEGAL_DOCUMENT_PATHS),
 ];

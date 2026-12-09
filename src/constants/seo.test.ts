@@ -21,6 +21,16 @@ describe("INDEXABLE_PATHS", () => {
     expect(INDEXABLE_PATHS).toContain("/quizzes");
   });
 
+  it("lists the pages of the educational section", () => {
+    expect(INDEXABLE_PATHS).toEqual(
+      expect.arrayContaining([
+        "/edu",
+        "/edu/poradnik",
+        "/edu/demokracja-mlodych-2027",
+      ]),
+    );
+  });
+
   it("lists the page of every quiz the app knows", () => {
     for (const slug of Object.keys(QUIZ_PROJECT_IDS)) {
       expect(INDEXABLE_PATHS).toContain(`/quizzes/${slug}`);

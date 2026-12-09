@@ -47,6 +47,11 @@ export const PATHS = {
   // The old address of the sign-in page, kept as a redirect to it.
   legacySignIn: "/login",
   quizzes: "/quizzes",
+  // The educational section: its landing, the guide for teachers and the
+  // page of the survey.
+  edu: "/edu",
+  eduGuide: "/edu/poradnik",
+  eduSurvey: "/edu/demokracja-mlodych-2027",
   // The landing page of a quiz: what it is and what a taker gets from it.
   quiz: (slug: string) => `/quizzes/${encodeURIComponent(slug)}`,
   // The questionnaire of a quiz, opened from its landing page; comparison is
