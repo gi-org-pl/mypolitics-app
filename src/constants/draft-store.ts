@@ -1,3 +1,5 @@
+import type { PublicationStatus } from "@/types/survey-publish";
+
 // The browser database that keeps quiz drafts and their images, and the
 // channel on which one tab tells the others that it saved a draft.
 export const DRAFT_STORE_DB_NAME = "mypolitics-quiz-drafts";
@@ -36,3 +38,27 @@ export const SURVEY_WRITE_ENDPOINTS = {
 // How long opening a sent draft waits for its status on the API before it
 // opens with the status it knew: shorter than a write, which may be slow.
 export const PUBLICATION_STATUS_TIMEOUT_MS = 5000;
+
+// The statuses of an API copy its owner can still change: a send updates
+// such a copy in place. Any other copy is left as it is and the next send
+// writes a new survey.
+export const EDITABLE_PUBLICATION_STATUSES: readonly PublicationStatus[] = [
+  "draft",
+  "back_for_fixes",
+];
+
+// The statuses that give a draft waiting for review back to its author: taken
+// back, sent back for fixes, or closed by the review (rejected, removed) - the
+// author can work on it again, and a closed one goes out as a new survey.
+export const REOPENING_PUBLICATION_STATUSES: readonly PublicationStatus[] = [
+  "draft",
+  "back_for_fixes",
+  "rejected",
+  "removed",
+];
+
+// The statuses of a published copy: the draft behind it is read-only.
+export const PUBLISHED_PUBLICATION_STATUSES: readonly PublicationStatus[] = [
+  "approved",
+  "replaced",
+];

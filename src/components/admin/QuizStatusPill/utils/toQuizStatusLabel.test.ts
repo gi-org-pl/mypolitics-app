@@ -4,13 +4,16 @@ import { toQuizStatusLabel } from "./toQuizStatusLabel";
 
 describe("toQuizStatusLabel()", () => {
   it.each([
-    ["DRAFT", {}, "draft"],
-    ["DRAFT", { hasNote: true }, "returned"],
-    ["IN_REVIEW", { hasNote: true }, "in-review"],
-    ["APPROVED", {}, "published"],
-    ["APPROVED", { isPublic: true }, "published"],
-    ["APPROVED", { isPublic: false }, "link-only"],
-  ] as const)("reads %s with %o as %s", (status, known, label) => {
-    expect(toQuizStatusLabel(status, known)).toBe(label);
+    ["DRAFT", undefined, "draft"],
+    ["BACK_FOR_FIXES", undefined, "returned"],
+    ["READY_FOR_REVIEW", undefined, "in-review"],
+    ["PUBLISHED", undefined, "published"],
+    ["PUBLISHED", true, "published"],
+    ["PUBLISHED", false, "link-only"],
+    ["NEWER_VERSION_PUBLISHED", false, "replaced"],
+    ["REJECTED", undefined, "rejected"],
+    ["REMOVED", undefined, "removed"],
+  ] as const)("reads %s, public %s, as %s", (status, isPublic, label) => {
+    expect(toQuizStatusLabel(status, isPublic)).toBe(label);
   });
 });

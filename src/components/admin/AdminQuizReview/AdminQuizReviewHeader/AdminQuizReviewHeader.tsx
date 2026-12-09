@@ -26,7 +26,6 @@ import type { AdminQuizReviewHeaderProps } from "./AdminQuizReviewHeader.types";
 export const AdminQuizReviewHeader = ({
   title,
   status,
-  hasNote,
   isPublic,
   onOpen,
 }: AdminQuizReviewHeaderProps) => {
@@ -49,7 +48,7 @@ export const AdminQuizReviewHeader = ({
         <h2 className="text-xl leading-tight font-bold wrap-break-word md:text-2xl">
           {title ?? t`Quiz bez tytułu`}
         </h2>
-        <QuizStatusPill status={status} hasNote={hasNote} isPublic={isPublic} />
+        <QuizStatusPill status={status} isPublic={isPublic} />
       </div>
       <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
         {ADMIN_QUIZ_MOVES[status].map((move) => (

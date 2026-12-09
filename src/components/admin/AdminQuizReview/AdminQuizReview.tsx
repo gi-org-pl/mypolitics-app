@@ -56,7 +56,6 @@ export const AdminQuizReview = ({
       <AdminQuizReviewHeader
         title={state.details.survey.name}
         status={state.status}
-        hasNote={Boolean(state.reviewNote)}
         isPublic={state.details.isPublic}
         onOpen={onOpen}
       />

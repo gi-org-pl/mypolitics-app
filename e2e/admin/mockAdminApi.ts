@@ -34,7 +34,7 @@ export const ADMIN_ACCOUNT = {
   mfaEnabled: false,
   signedInWith: "google",
   createdAt: "2026-10-01",
-  roles: ["CREATOR", "ADMIN"],
+  roles: ["CREATOR", "REVIEWER", "ADMIN"],
 };
 
 // Fictional quizzes in every status.
@@ -42,22 +42,27 @@ export const ADMIN_SURVEYS = [
   {
     id: "1d4c6b8a-0001-4e2f-9a3b-5c7d9e1f2a3b",
     title: "Jak oszczędzać wodę w mieście?",
-    status: "IN_REVIEW",
+    status: "READY_FOR_REVIEW",
   },
   {
     id: "1d4c6b8a-0002-4e2f-9a3b-5c7d9e1f2a3b",
     title: "Budżet obywatelski mojej gminy",
-    status: "IN_REVIEW",
+    status: "READY_FOR_REVIEW",
   },
   {
     id: "1d4c6b8a-0003-4e2f-9a3b-5c7d9e1f2a3b",
     title: "Kompas wartości 2026",
-    status: "APPROVED",
+    status: "PUBLISHED",
   },
   {
     id: "1d4c6b8a-0004-4e2f-9a3b-5c7d9e1f2a3b",
     title: "Samorząd studencki",
     status: "DRAFT",
+  },
+  {
+    id: "1d4c6b8a-0005-4e2f-9a3b-5c7d9e1f2a3b",
+    title: "Moi sąsiedzi",
+    status: "REJECTED",
   },
 ];
 

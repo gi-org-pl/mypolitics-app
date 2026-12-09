@@ -67,7 +67,7 @@ test.describe("Feature: Sending a draft to the API for review", () => {
         writesTo(api.writes, "PUT", `/survey/${SURVEY_ID}/status`).map(
           ({ body }) => body,
         ),
-      ).toEqual([{ status: "IN_REVIEW" }]);
+      ).toEqual([{ status: "READY_FOR_REVIEW" }]);
     });
 
     await test.step("When the creator withdraws it", async () => {
@@ -84,7 +84,7 @@ test.describe("Feature: Sending a draft to the API for review", () => {
         writesTo(api.writes, "PUT", `/survey/${SURVEY_ID}/status`).map(
           ({ body }) => body,
         ),
-      ).toEqual([{ status: "IN_REVIEW" }, { status: "DRAFT" }]);
+      ).toEqual([{ status: "READY_FOR_REVIEW" }, { status: "DRAFT" }]);
     });
   });
 
@@ -99,8 +99,8 @@ test.describe("Feature: Sending a draft to the API for review", () => {
       await expect(page.getByText("Quiz czeka na sprawdzenie")).toBeVisible();
     });
 
-    await test.step("When a reviewer returns it and the creator opens the list", async () => {
-      api.setStatus("DRAFT", REVIEW_NOTE);
+    await test.step("When a reviewer sends it back for fixes and the creator opens the list", async () => {
+      api.setStatus("BACK_FOR_FIXES", REVIEW_NOTE);
       await openPage(page, "/editor");
     });
 

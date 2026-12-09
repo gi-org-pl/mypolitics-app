@@ -15,7 +15,7 @@ describe("applyQuizStatusChange()", () => {
     it("waits for review without the old note", () => {
       expect(
         applyQuizStatusChange(RETURNED, {
-          status: "IN_REVIEW",
+          status: "READY_FOR_REVIEW",
           reviewNote: null,
         }),
       ).toEqual({ ...RETURNED, status: "in-review", reviewNote: undefined });
@@ -31,7 +31,7 @@ describe("applyQuizStatusChange()", () => {
       ).toMatchObject({ status: "draft", reviewNote: undefined });
     });
 
-    it("is returned when the answer keeps a note", () => {
+    it("keeps the note the answer keeps, as a draft", () => {
       const quiz = createMyQuiz({ source: "account", status: "in-review" });
 
       expect(
@@ -39,16 +39,16 @@ describe("applyQuizStatusChange()", () => {
           status: "DRAFT",
           reviewNote: "Pytanie 4.",
         }),
-      ).toMatchObject({ status: "returned", reviewNote: "Pytanie 4." });
+      ).toMatchObject({ status: "draft", reviewNote: "Pytanie 4." });
     });
   });
 
-  describe("given an approved quiz in the answer", () => {
+  describe("given a published quiz in the answer", () => {
     it("stays reachable only by its link when it was", () => {
       const quiz = createMyQuiz({ source: "account", status: "unlisted" });
 
       expect(
-        applyQuizStatusChange(quiz, { status: "APPROVED", reviewNote: null })
+        applyQuizStatusChange(quiz, { status: "PUBLISHED", reviewNote: null })
           .status,
       ).toBe("unlisted");
     });
@@ -56,7 +56,7 @@ describe("applyQuizStatusChange()", () => {
     it("is published otherwise", () => {
       expect(
         applyQuizStatusChange(RETURNED, {
-          status: "APPROVED",
+          status: "PUBLISHED",
           reviewNote: null,
         }).status,
       ).toBe("published");

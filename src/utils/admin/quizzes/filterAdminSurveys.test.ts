@@ -5,9 +5,13 @@ import type { AdminQuizFilter, AdminSurvey } from "@/types/admin";
 import { filterAdminSurveys } from "./filterAdminSurveys";
 
 const SURVEYS: AdminSurvey[] = [
-  { id: "a", title: "Quiz o klimacie", status: "IN_REVIEW" },
-  { id: "b", title: "Quiz o podatkach", status: "APPROVED" },
+  { id: "a", title: "Quiz o klimacie", status: "READY_FOR_REVIEW" },
+  { id: "b", title: "Quiz o podatkach", status: "PUBLISHED" },
   { id: "c", title: "Szkic o klimacie", status: "DRAFT" },
+  { id: "d", title: "Poprawki", status: "BACK_FOR_FIXES" },
+  { id: "e", title: "Odrzucony", status: "REJECTED" },
+  { id: "f", title: "Usunięty", status: "REMOVED" },
+  { id: "g", title: "Stara wersja", status: "NEWER_VERSION_PUBLISHED" },
 ];
 
 const idsOf = (surveys: AdminSurvey[]) => surveys.map((survey) => survey.id);
@@ -17,8 +21,9 @@ describe("filterAdminSurveys()", () => {
     it.each<[AdminQuizFilter, string[]]>([
       ["in-review", ["a"]],
       ["approved", ["b"]],
-      ["draft", ["c"]],
-      ["all", ["a", "b", "c"]],
+      ["draft", ["c", "d"]],
+      ["closed", ["e", "f", "g"]],
+      ["all", ["a", "b", "c", "d", "e", "f", "g"]],
     ])("%s keeps %j", (filter, ids) => {
       expect(idsOf(filterAdminSurveys(SURVEYS, filter, ""))).toEqual(ids);
     });

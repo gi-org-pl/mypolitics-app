@@ -15,7 +15,7 @@ vi.mock("@/utils/admin/quizzes/useAdminQuizActions");
 const quiz = {
   state: {
     kind: "ready" as const,
-    status: "IN_REVIEW" as const,
+    status: "READY_FOR_REVIEW" as const,
     details: {
       survey: createSurvey({ name: "Jak oszczędzać wodę w mieście?" }),
       isPublic: true,
@@ -65,7 +65,7 @@ describe("the /admin/quizzes/:surveyId page", () => {
         onConflict: quiz.reload,
       });
 
-      fireEvent.click(screen.getByRole("button", { name: "Zatwierdź" }));
+      fireEvent.click(screen.getByRole("button", { name: "Opublikuj" }));
 
       expect(current.open).toHaveBeenCalledWith("approve");
     });
@@ -78,7 +78,7 @@ describe("the /admin/quizzes/:surveyId page", () => {
       vi.mocked(useAdminQuizActions).mockReturnValue(current);
       renderAt("/admin/quizzes/s1");
       fireEvent.click(
-        screen.getAllByRole("button", { name: "Zatwierdź" }).at(-1) as Element,
+        screen.getAllByRole("button", { name: "Opublikuj" }).at(-1) as Element,
       );
 
       expect(current.move).toHaveBeenCalledWith(

@@ -1,1 +1,20 @@
+# Text is stored with LF line endings whatever writes it - an editor or a
+# tool on Windows included - so no commit brings CRLF in and no hook has to
+# rewrite someone else's lines (#583).
+* text=auto eol=lf
+
+# Binary files: never converted, never diffed as text.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.avif binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.pdf binary
+
 src/locales/*/messages.po merge=union

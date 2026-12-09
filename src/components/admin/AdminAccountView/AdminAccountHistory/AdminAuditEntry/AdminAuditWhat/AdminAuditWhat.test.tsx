@@ -49,8 +49,8 @@ describe("<AdminAuditWhat />", () => {
   describe("given a step on a quiz", () => {
     it("names the quiz by its title, leading to it", () => {
       expect(
-        render({ action: "SURVEY_APPROVED", surveyId: "s1" }).textContent,
-      ).toBe("Zatwierdzono quiz „Kompas wartości 2026”");
+        render({ action: "SURVEY_PUBLISHED", surveyId: "s1" }).textContent,
+      ).toBe("Opublikowano quiz „Kompas wartości 2026”");
       expect(screen.getByRole("link").getAttribute("href")).toBe(
         "/admin/quizzes/s1",
       );
