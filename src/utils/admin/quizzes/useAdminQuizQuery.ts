@@ -1,16 +1,18 @@
 import { useRef } from "react";
 import { useSearchParams } from "react-router";
 
-import type { AdminQuizFilter } from "@/types/admin";
+import type { AdminQuizFilter, AdminQuizFilters } from "@/types/admin";
 
-import { toAdminQuizFilter } from "./toAdminQuizFilter";
+import { toAdminQuizFilters } from "./toAdminQuizFilters";
 import { toAdminQuizParams } from "./toAdminQuizParams";
 
-// The filter (?status=) and the search (?q=) of the quiz list, kept in the
-// address: choosing a filter adds a step to the history, typing replaces
-// it. Each change starts from the last address asked for, not from the one
-// of the last render, so a search typed right after a filter is chosen
-// keeps the filter.
+// The filter (?status=), the search (?q=) and the page (?page=) of the quiz
+// list, kept in the address: choosing a filter or a page adds a step to the
+// history, typing replaces it, and `replacePage` corrects the page in place.
+// A new filter starts again from the first page; the search keeps the page,
+// as it looks only within the page shown. Each change starts from the last
+// address asked for, not from the one of the last render, so a search typed
+// right after a filter is chosen keeps the filter.
 export const useAdminQuizQuery = () => {
   const [params, setParams] = useSearchParams();
   const latest = useRef(params);
@@ -21,23 +23,21 @@ export const useAdminQuizQuery = () => {
     latest.current = params;
   }
 
-  const go = (next: URLSearchParams, replace: boolean) => {
+  const go = (change: Partial<AdminQuizFilters>, replace: boolean) => {
+    const next = toAdminQuizParams({
+      ...toAdminQuizFilters(latest.current),
+      ...change,
+    });
+
     latest.current = next;
     setParams(next, { replace });
   };
 
   return {
-    filter: toAdminQuizFilter(params.get("status")),
-    search: params.get("q") ?? "",
-    setFilter: (filter: AdminQuizFilter) =>
-      go(toAdminQuizParams(filter, latest.current.get("q") ?? ""), false),
-    setSearch: (search: string) =>
-      go(
-        toAdminQuizParams(
-          toAdminQuizFilter(latest.current.get("status")),
-          search,
-        ),
-        true,
-      ),
+    filters: toAdminQuizFilters(params),
+    setFilter: (filter: AdminQuizFilter) => go({ filter, page: 1 }, false),
+    setSearch: (search: string) => go({ search }, true),
+    setPage: (page: number) => go({ page }, false),
+    replacePage: (page: number) => go({ page }, true),
   };
 };

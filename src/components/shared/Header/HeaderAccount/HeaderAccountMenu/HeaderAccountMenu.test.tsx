@@ -126,7 +126,23 @@ describe("HeaderAccountMenu", () => {
     });
   });
 
-  describe("given someone without the admin role opens the menu", () => {
+  describe("given a reviewer who is not an admin opens the menu", () => {
+    it("leads to the moderation panel", () => {
+      const { pill } = renderMenu(
+        createAuthAccount({ roles: ["CREATOR", "REVIEWER"] }),
+      );
+
+      fireEvent.click(pill);
+
+      expect(
+        within(screen.getByRole("group", { name: "Konto" })).getByRole("link", {
+          name: "Moderacja",
+        }),
+      ).toHaveAttribute("href", "/admin");
+    });
+  });
+
+  describe("given someone with neither the admin nor the reviewer role opens the menu", () => {
     it("has no link to the moderation panel", () => {
       const { pill } = renderMenu();
 

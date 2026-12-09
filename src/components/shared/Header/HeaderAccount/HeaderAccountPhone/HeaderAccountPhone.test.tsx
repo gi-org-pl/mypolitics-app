@@ -106,7 +106,26 @@ describe("HeaderAccountPhone", () => {
     });
   });
 
-  describe("given someone without the admin role", () => {
+  describe("given a reviewer who is not an admin", () => {
+    it("leads to the moderation panel", () => {
+      renderWithSession(
+        <MemoryRouter>
+          <HeaderAccountPhone
+            account={createAuthAccount({ roles: ["CREATOR", "REVIEWER"] })}
+            onNavigate={vi.fn()}
+          />
+        </MemoryRouter>,
+        createSessionValue(),
+      );
+
+      expect(screen.getByRole("link", { name: "Moderacja" })).toHaveAttribute(
+        "href",
+        "/admin",
+      );
+    });
+  });
+
+  describe("given someone with neither the admin nor the reviewer role", () => {
     it("has no link to the moderation panel", () => {
       renderPhone();
 

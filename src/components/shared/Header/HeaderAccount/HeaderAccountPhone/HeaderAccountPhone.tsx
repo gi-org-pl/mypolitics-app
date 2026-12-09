@@ -7,6 +7,7 @@ import {
   HEADER_PILL_IDLE_CLASS_NAME,
 } from "@/constants/header";
 import { PATHS } from "@/constants/paths";
+import { canModerate } from "@/utils/admin/access/canModerate";
 import { useSignOutAction } from "@/utils/auth/useSignOutAction";
 import { isEditorEnabled } from "@/utils/editor/isEditorEnabled";
 import { ACCOUNT_ACTION_CLASS_NAME } from "./HeaderAccountPhone.constants";
@@ -62,7 +63,7 @@ export const HeaderAccountPhone = ({
           {t`Konto`}
         </Link>
       </Button>
-      {account.roles.includes("ADMIN") && (
+      {canModerate(account.roles) && (
         <Button
           asChild
           type="outlined"

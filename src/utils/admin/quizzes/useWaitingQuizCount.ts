@@ -1,0 +1,56 @@
+import { useEffect, useState } from "react";
+
+import { WAITING_QUIZ_STATUS } from "@/constants/admin";
+import { getAdminHttpClient } from "@/services/admin/client/getAdminHttpClient";
+import { listReviewQueue } from "@/services/admin/client/listReviewQueue";
+import type { AdminQuizFilter, ReviewQueueOutcome } from "@/types/admin";
+
+const readWaitingCount = async (
+  signal: AbortSignal,
+): Promise<number | undefined> => {
+  const outcome = await listReviewQueue(
+    getAdminHttpClient(),
+    { statuses: [WAITING_QUIZ_STATUS], pageSize: 1 },
+    signal,
+  );
+
+  return outcome.kind === "listed" ? outcome.page.totalCount : undefined;
+};
+
+// How many quizzes wait for a review, for the count on their tab. While the
+// list shows them, it is the total of the page read; under any other filter
+// it is asked of the queue with the smallest page, once each time the list
+// leaves them. Undefined while it is not known: the tab then has no count.
+// A count that could not be read is none - the list reports its own
+// failures.
+export const useWaitingQuizCount = (
+  {
+    filter,
+    outcome,
+    isUpdating,
+  }: {
+    filter: AdminQuizFilter;
+    outcome?: ReviewQueueOutcome;
+    isUpdating: boolean;
+  },
+  load: (signal: AbortSignal) => Promise<number | undefined> = readWaitingCount,
+): number | undefined => {
+  const isListed = filter === "in-review";
+  const [count, setCount] = useState<number>();
+
+  useEffect(() => {
+    if (isListed) return;
+
+    const controller = new AbortController();
+
+    load(controller.signal).then((read) => {
+      if (!controller.signal.aborted && read !== undefined) setCount(read);
+    });
+
+    return () => controller.abort();
+  }, [isListed, load]);
+
+  return isListed && outcome?.kind === "listed" && !isUpdating
+    ? outcome.page.totalCount
+    : count;
+};
