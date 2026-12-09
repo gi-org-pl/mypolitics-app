@@ -138,7 +138,7 @@ export interface PublicationLinks {
 export type RemoteError =
   | "signed-out" // no session, or the account could not be read
   | "admin" // the editor never writes surveys as an admin (see the remote)
-  | "forbidden" // the API refuses creators (before API #436)
+  | "forbidden" // the API refuses this account (403)
   | "language" // the quiz has a language the API does not have
   | "not-draft" // the API copy is not in the status the change starts from
   | "refused" // the API rejected a request (validation, policy)

@@ -7,8 +7,8 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
-msgid "Na razie wysłanie zmienia stan quizu tylko w tej przeglądarce. Do sprawdzających quiz trafi, gdy pojawią się konta."
-msgstr "For now, sending changes the quiz only in this browser. It will reach the reviewers once accounts arrive."
+#~ msgid "Na razie wysłanie zmienia stan quizu tylko w tej przeglądarce. Do sprawdzających quiz trafi, gdy pojawią się konta."
+#~ msgstr "For now, sending changes the quiz only in this browser. It will reach the reviewers once accounts arrive."
 
 msgid "Wycofać quiz ze sprawdzania?"
 msgstr "Withdraw the quiz from review?"

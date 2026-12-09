@@ -94,6 +94,18 @@ export const SendRefusedLanguage: Story = {
   ],
 };
 
+export const SendSignedOut: Story = {
+  decorators: [
+    withDraft(createReadySampleQuiz(), "saved", "basics", "signed-out"),
+  ],
+};
+
+export const SendAdminAccount: Story = {
+  decorators: [
+    withDraft(createReadySampleQuiz(), "saved", "basics", "admin-account"),
+  ],
+};
+
 export const WithdrawFailed: Story = {
   decorators: [
     withDraft(

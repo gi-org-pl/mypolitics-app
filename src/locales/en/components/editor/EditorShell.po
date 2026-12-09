@@ -34,6 +34,9 @@ msgstr "Retry"
 msgid "Nagłówek edytora"
 msgstr "Editor header"
 
+msgid "Nie wysłano: zaloguj się, żeby wysłać quiz do sprawdzenia"
+msgstr "Not sent: sign in to send the quiz for review"
+
 msgid "Szkic zmienił się w innej karcie"
 msgstr "The draft changed in another tab"
 
@@ -59,6 +62,9 @@ msgstr "Saving…"
 
 msgid "Nie zapisano"
 msgstr "Not saved"
+
+msgid "Nie wysłano: konto administratora nie wysyła quizów do sprawdzenia"
+msgstr "Not sent: an admin account does not send quizzes for review"
 
 msgid "Wyniki: {type}"
 msgstr "Results: {type}"
