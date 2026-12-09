@@ -85,7 +85,7 @@ const ACCOUNT = {
 
 const owned = (
   id: string,
-  status: "DRAFT" | "IN_REVIEW" | "APPROVED" = "DRAFT",
+  status: string = "DRAFT",
   extra: { isPublic?: boolean; reviewNote?: string | null } = {},
 ) => ({
   id,
@@ -97,7 +97,7 @@ const owned = (
   ...extra,
 });
 
-const IN_REVIEW = { status: "IN_REVIEW", reviewNote: null };
+const READY_FOR_REVIEW = { status: "READY_FOR_REVIEW", reviewNote: null };
 
 // The API of a creator who sends a first quiz, unless a route is replaced.
 const happyRoutes = (): Record<string, AxiosAdapter> => ({
@@ -108,7 +108,7 @@ const happyRoutes = (): Record<string, AxiosAdapter> => ({
   "POST /v1/survey/api-1/result-sections": createApiReply(200, {
     id: "section-1",
   }),
-  "PUT /v1/survey/api-1/status": createApiReply(200, IN_REVIEW),
+  "PUT /v1/survey/api-1/status": createApiReply(200, READY_FOR_REVIEW),
 });
 
 const setup = (replaced: Record<string, AxiosAdapter> = {}) => {
@@ -269,7 +269,7 @@ describe("createSurveyApiRemote()", () => {
     it("passes on the note the API answers with", async () => {
       const { remote } = setup({
         "PUT /v1/survey/api-1/status": createApiReply(200, {
-          status: "IN_REVIEW",
+          status: "READY_FOR_REVIEW",
           reviewNote: "Earlier note",
         }),
       });
@@ -284,7 +284,7 @@ describe("createSurveyApiRemote()", () => {
   describe("publish() given a survey the API made that is not the person's draft", () => {
     it.each([
       ["missing from the account", [owned("other")]],
-      ["approved", [owned("api-1", "APPROVED")]],
+      ["approved", [owned("api-1", "PUBLISHED")]],
     ])("is refused when it is %s, keeping the link without trust", async (_, list) => {
       const { remote, routesCalled } = setup({
         "GET /v1/account/me/surveys": createApiReply(200, list),
@@ -353,7 +353,7 @@ describe("createSurveyApiRemote()", () => {
 
   describe("publish() given a copy that is a draft on the API", () => {
     const routes = {
-      "PUT /v1/survey/api-old/status": createApiReply(200, IN_REVIEW),
+      "PUT /v1/survey/api-old/status": createApiReply(200, READY_FOR_REVIEW),
     };
 
     it("changes only what differs and makes no new survey", async () => {
@@ -403,6 +403,27 @@ describe("createSurveyApiRemote()", () => {
         "PUT /v1/survey/api-old/status",
       ]);
     });
+
+    it("updates a copy sent back for fixes in place, and asks for READY_FOR_REVIEW", async () => {
+      const { remote, requests } = setup(routes);
+
+      const result = await remote.publish(
+        createTestDraft(),
+        sentLink({ status: "back_for_fixes", reviewNote: "Pytanie 4." }),
+      );
+
+      expect(requests.map(({ route }) => route)).not.toContain(
+        "POST /v1/survey",
+      );
+      expect(requests.at(-1)).toEqual({
+        route: "PUT /v1/survey/api-old/status",
+        body: { status: "READY_FOR_REVIEW" },
+      });
+      expect(result).toMatchObject({
+        ok: true,
+        value: { surveyId: "api-old", status: "in_review" },
+      });
+    });
   });
 
   describe("publish() given changed orientations", () => {
@@ -434,6 +455,9 @@ describe("createSurveyApiRemote()", () => {
     it.each([
       ["a send that broke off", sentLink({ sent: null })],
       ["a copy that waits for review", sentLink({ status: "in_review" })],
+      ["a published copy", sentLink({ status: "approved" })],
+      ["a rejected copy", sentLink({ status: "rejected" })],
+      ["a removed copy", sentLink({ status: "removed" })],
     ])("makes a new survey for %s", async (_, link) => {
       const { remote, routesCalled } = setup();
 
@@ -521,8 +545,12 @@ describe("createSurveyApiRemote()", () => {
       const { remote } = setup({
         "GET /v1/account/me/surveys": createApiReply(200, [
           owned("a", "DRAFT", { reviewNote: "  Fix it  " }),
-          owned("b", "IN_REVIEW", { reviewNote: "   " }),
-          owned("c", "APPROVED", { isPublic: true }),
+          owned("b", "READY_FOR_REVIEW", { reviewNote: "   " }),
+          owned("c", "PUBLISHED", { isPublic: true }),
+          owned("d", "BACK_FOR_FIXES", { reviewNote: "Pytanie 4." }),
+          owned("e", "NEWER_VERSION_PUBLISHED", { isPublic: true }),
+          owned("f", "REJECTED", { reviewNote: "Obraża." }),
+          owned("g", "REMOVED", { reviewNote: "Agituje." }),
         ]),
       });
 
@@ -546,6 +574,30 @@ describe("createSurveyApiRemote()", () => {
             status: "approved",
             isPublic: true,
             reviewNote: undefined,
+          },
+          {
+            surveyId: "d",
+            status: "back_for_fixes",
+            isPublic: false,
+            reviewNote: "Pytanie 4.",
+          },
+          {
+            surveyId: "e",
+            status: "replaced",
+            isPublic: true,
+            reviewNote: undefined,
+          },
+          {
+            surveyId: "f",
+            status: "rejected",
+            isPublic: false,
+            reviewNote: "Obraża.",
+          },
+          {
+            surveyId: "g",
+            status: "removed",
+            isPublic: false,
+            reviewNote: "Agituje.",
           },
         ],
       });

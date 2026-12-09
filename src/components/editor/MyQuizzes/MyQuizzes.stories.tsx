@@ -24,7 +24,7 @@ const meta = {
       withdrawDraft: fn(async () => true),
       changeStatus: fn(async () => ({
         ok: true as const,
-        status: "IN_REVIEW" as const,
+        status: "READY_FOR_REVIEW" as const,
         reviewNote: null,
       })),
       importFile: fn(async () => ({

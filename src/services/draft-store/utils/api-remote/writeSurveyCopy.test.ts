@@ -204,7 +204,7 @@ describe("writeSurveyCopy()", () => {
 
   describe("given a survey that is not the person's draft", () => {
     it.each([
-      ["a survey that is approved", owned("APPROVED")],
+      ["a survey that is approved", owned("PUBLISHED")],
       ["a survey the account does not list", owned("DRAFT", "other")],
     ])("rejects for %s before writing axes", async (_, ownedList) => {
       const { http, requests, createId } = setup({ ownedList });

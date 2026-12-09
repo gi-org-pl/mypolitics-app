@@ -75,6 +75,23 @@ export const STORY_QUIZZES: MyQuiz[] = [
     status: "unlisted",
     changedAt: ago(30 * 24),
   },
+  {
+    id: "mq-sasiedzi",
+    source: "account",
+    title: "Moi sąsiedzi",
+    status: "rejected",
+    reviewNote:
+      "Wyniki oceniają mieszkańców konkretnej ulicy - quiz nie może wskazywać prawdziwych osób.",
+    changedAt: ago(5 * 24),
+  },
+  {
+    id: "mq-wybory",
+    source: "account",
+    title: "Kogo wybrać na wójta",
+    status: "removed",
+    reviewNote: "Quiz agituje za jednym kandydatem.",
+    changedAt: ago(40 * 24),
+  },
 ];
 
 export const STORY_PREVIEWS: Record<string, MyQuizPreview> = {
@@ -129,6 +146,21 @@ export const STORY_PREVIEWS: Record<string, MyQuizPreview> = {
     ],
     15,
     310,
+  ),
+  "mq-sasiedzi": preview(
+    [
+      ["🏡", "#27B899"],
+      ["🐕", "#F89D37"],
+    ],
+    8,
+  ),
+  "mq-wybory": preview(
+    [
+      ["🗳️", "#00718F"],
+      ["🌾", "#4EB96F"],
+      ["🚜", "#F89D37"],
+    ],
+    10,
   ),
 };
 

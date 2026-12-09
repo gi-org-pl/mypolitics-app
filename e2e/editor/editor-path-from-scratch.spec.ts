@@ -194,7 +194,7 @@ for (const viewport of PATH_VIEWPORTS) {
           api.writes
             .filter(({ path }) => path.endsWith("/status"))
             .map(({ body }) => body),
-        ).toEqual([{ status: "IN_REVIEW" }]);
+        ).toEqual([{ status: "READY_FOR_REVIEW" }]);
       });
 
       await test.step("When the author opens Moje quizy", async () => {

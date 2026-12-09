@@ -92,7 +92,10 @@ export const useMyQuizzes = (
         if (!isCurrent) return;
         setAccount(
           owned
-            ? { state: "ready", quizzes: owned.map(toMyQuizFromOwned) }
+            ? {
+                state: "ready",
+                quizzes: owned.map(toMyQuizFromOwned),
+              }
             : SIGNED_OUT,
         );
       },

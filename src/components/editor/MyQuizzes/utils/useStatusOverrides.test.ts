@@ -12,7 +12,7 @@ const ACCOUNT_DRAFT = createMyQuiz({
   status: "draft",
 });
 const DEVICE_DRAFT = createMyQuiz({ id: "a1", status: "draft" });
-const SENT = { status: "IN_REVIEW", reviewNote: null } as const;
+const SENT = { status: "READY_FOR_REVIEW", reviewNote: null } as const;
 
 describe("useStatusOverrides()", () => {
   describe("given no change", () => {

@@ -20,11 +20,13 @@ describe("toMyQuizFromOwned()", () => {
   describe("given its status in the API", () => {
     it.each([
       ["DRAFT", false, null, "draft"],
-      ["DRAFT", false, "Pytanie 4 podpowiada odpowiedź.", "returned"],
-      ["DRAFT", false, "   ", "draft"],
-      ["IN_REVIEW", false, null, "in-review"],
-      ["APPROVED", true, null, "published"],
-      ["APPROVED", false, null, "unlisted"],
+      ["DRAFT", false, "Pytanie 4 podpowiada odpowiedź.", "draft"],
+      ["BACK_FOR_FIXES", false, "Pytanie 4 podpowiada odpowiedź.", "returned"],
+      ["READY_FOR_REVIEW", false, null, "in-review"],
+      ["PUBLISHED", true, null, "published"],
+      ["PUBLISHED", false, null, "unlisted"],
+      ["REJECTED", false, "Pytania obrażają.", "rejected"],
+      ["REMOVED", true, "Narusza zasady.", "removed"],
     ] as const)("%s, public %s, note %j is %s", (status, isPublic, reviewNote, expected) => {
       expect(
         toMyQuizFromOwned({ ...OWNED_QUIZ, status, isPublic, reviewNote })
@@ -38,7 +40,7 @@ describe("toMyQuizFromOwned()", () => {
       expect(
         toMyQuizFromOwned({
           ...OWNED_QUIZ,
-          status: "DRAFT",
+          status: "BACK_FOR_FIXES",
           reviewNote: " Pytanie 4 podpowiada odpowiedź. ",
         }).reviewNote,
       ).toBe("Pytanie 4 podpowiada odpowiedź.");

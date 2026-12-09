@@ -162,17 +162,20 @@ describe("useMyQuizOperations()", () => {
     it("asks the API on the owner's client", async () => {
       vi.mocked(changeQuizStatus).mockResolvedValue({
         ok: true,
-        status: "IN_REVIEW",
+        status: "READY_FOR_REVIEW",
         reviewNote: null,
       });
 
       expect(
-        await render(createMemoryDraftStore()).changeStatus("a1", "IN_REVIEW"),
-      ).toEqual({ ok: true, status: "IN_REVIEW", reviewNote: null });
+        await render(createMemoryDraftStore()).changeStatus(
+          "a1",
+          "READY_FOR_REVIEW",
+        ),
+      ).toEqual({ ok: true, status: "READY_FOR_REVIEW", reviewNote: null });
       expect(changeQuizStatus).toHaveBeenCalledWith(
         expect.anything(),
         "a1",
-        "IN_REVIEW",
+        "READY_FOR_REVIEW",
       );
     });
   });

@@ -2053,6 +2053,9 @@ msgstr "We could not find this result."
 msgid "Ustaw hasło, którym będziesz się logować. Może być to samo co przy rejestracji."
 msgstr "Set the password you will sign in with. It can be the one you chose when signing up."
 
+msgid "Starsze wersje"
+msgstr "Older versions"
+
 msgid "Marynarka"
 msgstr "Blazer"
 
@@ -2809,6 +2812,9 @@ msgstr "fist"
 
 msgid "Koszula"
 msgstr "Shirt"
+
+msgid "Odrzucone"
+msgstr "Rejected"
 
 msgid "Mój wynik w quizie myPolitics"
 msgstr "My result in the myPolitics quiz"
@@ -3647,6 +3653,9 @@ msgstr "Check your email"
 
 msgid "Uzasadnienie"
 msgstr "Justification"
+
+msgid "Usunięte"
+msgstr "Removed"
 
 msgid "Kolor kolczyków"
 msgstr "Earring colour"
@@ -4965,6 +4974,9 @@ msgstr "Clothes"
 
 msgid "{axisCount, plural, one {Należy do niej # oś.} few {Należą do niej # osie.} many {Należy do niej # osi.} other {Należy do niej # osi.}}"
 msgstr "{axisCount, plural, one {# axis belongs to it.} other {# axes belong to it.}}"
+
+msgid "Starsza wersja"
+msgstr "Older version"
 
 msgid "Wartość"
 msgstr "Value"
