@@ -21,6 +21,15 @@ const question = {
 };
 
 describe("surveyResponseSchema", () => {
+  describe("given a quiz without the keys that are only passed through", () => {
+    it("parses it with no orientations key", () => {
+      const parsed = surveyResponseSchema.parse({ questions: [] });
+
+      expect(parsed).toEqual({ questions: [] });
+      expect("orientations" in parsed).toBe(false);
+    });
+  });
+
   describe("given a quiz with every field", () => {
     it("accepts the fields that are read, as sent", () => {
       const survey = {

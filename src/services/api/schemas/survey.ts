@@ -71,7 +71,7 @@ export const surveyResponseSchema = z.object({
   projectId: text,
   defaultLanguage: text,
   supportedLanguages: list,
-  orientations: z.unknown(),
+  orientations: z.unknown().optional(),
   categories: list,
   axis: list,
   questions: z.array(z.unknown()),

@@ -21,6 +21,18 @@ const suspended = {
 };
 
 describe("accountAuditEntrySchema", () => {
+  describe("given an entry without details", () => {
+    it("parses it with no details key", () => {
+      const withoutDetails: Record<string, unknown> = { ...suspended };
+      delete withoutDetails.details;
+
+      expect(accountAuditEntrySchema.parse(withoutDetails)).toMatchObject({
+        id: "e1",
+        action: "SUSPENDED",
+      });
+    });
+  });
+
   describe("given a suspension", () => {
     it("reads who, whom, why and when, without details it does not need", () => {
       expect(accountAuditEntrySchema.parse(suspended)).toEqual({

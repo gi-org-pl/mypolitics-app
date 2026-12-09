@@ -13,6 +13,16 @@ const calculation = {
 };
 
 describe("resultResponseSchema", () => {
+  describe("given a result without the answers and the prioritised categories", () => {
+    it("parses it with neither key present", () => {
+      const parsed = resultResponseSchema.parse({ surveyId: "60beb898" });
+
+      expect(parsed).toEqual({ surveyId: "60beb898" });
+      expect("answers" in parsed).toBe(false);
+      expect("prioritizedCategories" in parsed).toBe(false);
+    });
+  });
+
   describe("given a result that is not calculated yet", () => {
     it("reads results that are null as absent, and keeps the survey, the answers and the prioritised categories", () => {
       expect(
