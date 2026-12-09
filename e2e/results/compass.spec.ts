@@ -152,3 +152,50 @@ test.describe("Feature: How you got your result", () => {
     await expect(page.getByTestId("nolan-chart-region")).toHaveCount(0);
   });
 });
+
+test.describe("Feature: What moves you along an axis of the compass", () => {
+  for (const [name, viewport] of [
+    ["desktop", undefined],
+    ["phone", NARROW_VIEWPORT],
+  ] as const) {
+    test(`Scenario: A user opens what moves them left on the compass (${name})`, async ({
+      page,
+    }) => {
+      if (viewport) await page.setViewportSize(viewport);
+      await mockCompassApi(page);
+
+      const arrow = () =>
+        page.getByRole("main").getByRole("button", {
+          name: "Co przesuwa Cię w lewo",
+        });
+
+      // Given a user on their result, with the axes of the compass open
+      await openPage(page, COMPASS_PATH);
+      await page
+        .getByRole("main")
+        .getByRole("button", { name: "Pokaż osie" })
+        .click();
+
+      // When they press the arrow at the left end of the economic axis
+      await arrow().click();
+
+      // Then a dialog lists what moves them that way, not the card of one orientation
+      const dialog = page.getByRole("dialog", {
+        name: "Co przesuwa Cię w lewo",
+      });
+
+      await expect(dialog).toBeVisible();
+      await expect(dialog.getByText("Interwencjonizm")).toBeVisible();
+      await expect(
+        page.getByRole("dialog", { name: "Interwencjonizm" }),
+      ).toHaveCount(0);
+
+      // When they close it with Escape
+      await page.keyboard.press("Escape");
+
+      // Then the dialog is gone and the focus is back on the arrow
+      await expect(dialog).toBeHidden();
+      await expect(arrow()).toBeFocused();
+    });
+  }
+});

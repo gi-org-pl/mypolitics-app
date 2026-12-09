@@ -10,6 +10,12 @@ msgstr ""
 msgid "wyraźnie"
 msgstr "clearly"
 
+msgid "Każda z tych orientacji dokłada do nich swoją część."
+msgstr "Each of these orientations adds its part to them."
+
+msgid "Co przesuwa Cię w górę"
+msgstr "What moves you up"
+
 msgid "w dół"
 msgstr "down"
 
@@ -22,11 +28,20 @@ msgstr "{minor}: hardly any effect."
 msgid "Ukryj osie"
 msgstr "Hide axes"
 
+msgid "Co przesuwa Cię w prawo"
+msgstr "What moves you right"
+
 msgid "w prawo"
 msgstr "right"
 
 msgid "{direction} o {amount}"
 msgstr "{direction} by {amount}"
+
+msgid "Co przesuwa Cię w dół"
+msgstr "What moves you down"
+
+msgid "Co przesuwa Cię w lewo"
+msgstr "What moves you left"
 
 #. placeholder {0}: top.tiedCount
 msgid "{0, plural, one {i jeszcze # odpowiedź o tej samej sile} few {i jeszcze # odpowiedzi o tej samej sile} many {i jeszcze # odpowiedzi o tej samej sile} other {i jeszcze # odpowiedzi o tej samej sile}}"
@@ -51,6 +66,9 @@ msgstr "How you got your result: {0}"
 msgid "lekko"
 msgstr "slightly"
 
+msgid "Po tej stronie osi nie ma jeszcze wyniku."
+msgstr "There is no result on this side of the axis yet."
+
 msgid "w lewo"
 msgstr "left"
 
@@ -63,6 +81,12 @@ msgstr " and "
 msgid "Odpowiedzi prawie nie przesunęły pozycji."
 msgstr "The answers hardly moved the position."
 
+msgid "Po tej stronie osi masz {percent}% punktów."
+msgstr "You have {percent}% of the points on this side of the axis."
+
+msgid "Po tej stronie osi „{axisName}” nie ma jeszcze wyniku."
+msgstr "There is no result on this side of the “{axisName}” axis yet."
+
 msgid "Jak doszedłeś do wyniku"
 msgstr "How you got your result"
 
@@ -74,6 +98,12 @@ msgstr "up"
 #. placeholder {2}: toMoves(arrow)
 msgid "{0}. {1}: {2}."
 msgstr "{0}. {1}: {2}."
+
+msgid "Twój wynik: {score}%"
+msgstr "Your score: {score}%"
+
+msgid "Po tej stronie osi „{axisName}” masz {percent}% punktów."
+msgstr "You have {percent}% of the points on this side of the “{axisName}” axis."
 
 msgid "{name}: {quadrant}"
 msgstr "{name}: {quadrant}"

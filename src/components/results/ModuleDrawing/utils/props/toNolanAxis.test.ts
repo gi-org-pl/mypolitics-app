@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { ResolvedAxis } from "@/types/results";
+import type { ResolvedAxis, ResolvedCompassAxis } from "@/types/results";
 import { createOrientation } from "@/utils/vitest/createOrientation";
 
 import { toNolanAxis } from "./toNolanAxis";
@@ -44,6 +44,21 @@ describe("toNolanAxis()", () => {
           },
         },
       });
+    });
+  });
+
+  describe("given an axis with the orientations of its sides", () => {
+    it("hands each pole the orientations of its side", () => {
+      const left = { orientation: axis.start.orientation, value: 70, pull: 70 };
+      const right = { orientation: axis.end.orientation, value: 30, pull: 30 };
+      const compassAxis: ResolvedCompassAxis = {
+        ...axis,
+        members: { start: [left], end: [right] },
+      };
+      const { start, end } = toNolanAxis(compassAxis, "horizontal", LABELS);
+
+      expect(start.members).toEqual([left]);
+      expect(end.members).toEqual([right]);
     });
   });
 

@@ -44,6 +44,32 @@ describe("resolveNolanChart()", () => {
       });
     });
 
+    it("gives each side of each axis its shown orientations, with their scores and pulls", () => {
+      const resolved = resolve({ axisIds: ["compass-x", "compass-y"] });
+
+      expect(resolved?.horizontal.members).toEqual({
+        start: [
+          {
+            orientation: expect.objectContaining({ id: "left" }),
+            value: 100,
+            pull: 100,
+          },
+        ],
+        end: [
+          {
+            orientation: expect.objectContaining({ id: "right" }),
+            value: 0,
+            pull: 0,
+          },
+        ],
+      });
+      expect(
+        resolved?.vertical.members?.start.map(
+          ({ orientation }) => orientation.id,
+        ),
+      ).toEqual(["progress"]);
+    });
+
     it("finds them by their type, in whatever order the record lists them", () => {
       const resolved = resolve({ axisIds: ["compass-y", "compass-x"] });
 

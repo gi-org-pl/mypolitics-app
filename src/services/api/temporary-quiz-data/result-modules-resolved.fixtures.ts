@@ -397,6 +397,33 @@ const RESOLVED = {
             orientation: "0eed54fe-d1c3-431b-9ba8-b117d924411d",
             value: 0,
           },
+          // every shown orientation of each side, with its pull (#722)
+          members: {
+            start: [
+              {
+                orientation: "b7bb725e-74fc-48fb-ada9-1bb238c77280",
+                value: 77.777_777_777_777_79,
+                pull: 41.791_044_776_119_4,
+              },
+              {
+                orientation: "5df67347-1f24-4054-ac44-58fbefefe140",
+                value: 77.419_354_838_709_68,
+                pull: 35.820_895_522_388_06,
+              },
+            ],
+            end: [
+              {
+                orientation: "0eed54fe-d1c3-431b-9ba8-b117d924411d",
+                value: 0,
+                pull: 0,
+              },
+              {
+                orientation: "eb249317-b526-4ea3-82c6-bb6739d8eb4d",
+                value: 0,
+                pull: 0,
+              },
+            ],
+          },
         },
         vertical: {
           id: "092ea01d-2d31-4ee2-ae30-deffa1c7c096",
@@ -408,6 +435,73 @@ const RESOLVED = {
           end: {
             orientation: "2254acd5-94cf-4868-a3a5-c438579a77d2",
             value: 16.831_683_168_316_832,
+          },
+          // every shown orientation of each side, with its pull (#722)
+          members: {
+            start: [
+              {
+                orientation: "416cd027-2a4b-41da-b122-ea478ffcb2a3",
+                value: 81.818_181_818_181_83,
+                pull: 12.442_396_313_364_055,
+              },
+              {
+                orientation: "3b04dacf-b0d6-4a82-9f08-20ac80ebfc3f",
+                value: 60,
+                pull: 6.912_442_396_313_365,
+              },
+              {
+                orientation: "b92b8298-cf06-4cd3-8e18-207f811ad697",
+                value: 85.294_117_647_058_83,
+                pull: 13.364_055_299_539_17,
+              },
+              {
+                orientation: "8e84fb2e-e4ac-45b4-baf7-4d4cfa5bcb8d",
+                value: 86.363_636_363_636_36,
+                pull: 8.755_760_368_663_594,
+              },
+              {
+                orientation: "2349790d-d5c0-4538-8ae2-fffeed0bbee4",
+                value: 78.723_404_255_319_15,
+                pull: 17.050_691_244_239_633,
+              },
+              {
+                orientation: "428d14d3-d251-444d-abd1-a6527b6edb7a",
+                value: 32.142_857_142_857_146,
+                pull: 8.294_930_875_576_037,
+              },
+            ],
+            end: [
+              {
+                orientation: "2254acd5-94cf-4868-a3a5-c438579a77d2",
+                value: 8.571_428_571_428_571,
+                pull: 1.485_148_514_851_485_1,
+              },
+              {
+                orientation: "a8016c76-3e01-4095-ac4b-c560321c4d59",
+                value: 0,
+                pull: 0,
+              },
+              {
+                orientation: "2c997384-6331-4d55-adf3-054261647625",
+                value: 0,
+                pull: 0,
+              },
+              {
+                orientation: "f65ef649-dfe8-438f-a6fe-bec7800ac021",
+                value: 0,
+                pull: 0,
+              },
+              {
+                orientation: "e5e53d87-91b6-49ac-9cfb-e609aa357968",
+                value: 60.416_666_666_666_664,
+                pull: 14.356_435_643_564_355,
+              },
+              {
+                orientation: "3c05e3fa-84c6-4fb6-9525-f8c7abeef2bb",
+                value: 9.523_809_523_809_524,
+                pull: 0.990_099_009_900_990_1,
+              },
+            ],
           },
         },
         labels: {

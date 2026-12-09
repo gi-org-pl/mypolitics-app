@@ -2,7 +2,7 @@ import { COLOR_KEY_PREFIX, LABEL_KEY_PREFIX } from "@/constants/results";
 import type { ModuleResolver } from "@/types/results";
 import { toNolanContributions } from "@/utils/compass/contributions/toNolanContributions";
 import { getRecordAxes } from "@/utils/result-modules/axes/getRecordAxes";
-import { toResolvedAxis } from "@/utils/result-modules/axes/toResolvedAxis";
+import { toCompassAxis } from "@/utils/result-modules/compass/toCompassAxis";
 import { toNolanRegion } from "@/utils/result-modules/compass/toNolanRegion";
 import { getModuleValues } from "@/utils/result-modules/values/getModuleValues";
 import { getValuesByPrefix } from "@/utils/result-modules/values/getValuesByPrefix";
@@ -29,8 +29,8 @@ export const resolveNolanChart: ModuleResolver<"nolan_chart"> = (
     orientations: survey.orientations,
     axes: recordAxes,
   });
-  const horizontal = axes && toResolvedAxis(axes.horizontal, context);
-  const vertical = axes && toResolvedAxis(axes.vertical, context);
+  const horizontal = axes && toCompassAxis(axes.horizontal, context);
+  const vertical = axes && toCompassAxis(axes.vertical, context);
   const values = getModuleValues(record);
   const compassSurvey = { ...survey, axes: recordAxes };
   const region =
