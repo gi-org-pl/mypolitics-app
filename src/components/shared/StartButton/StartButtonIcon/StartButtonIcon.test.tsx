@@ -133,4 +133,35 @@ describe("<StartButtonIcon />", () => {
       );
     });
   });
+
+  describe("given a quiz that was begun", () => {
+    it("moves the continue icon with the same bars behind it", () => {
+      const { container } = render(
+        <StartButtonIcon
+          placement="pill"
+          tone="primary"
+          isStill={false}
+          isContinue
+        />,
+      );
+
+      expect(getBars(container)).toHaveLength(3);
+      expect(
+        container
+          .querySelector("[data-start-bars] > span:last-child")
+          ?.getAttribute("style"),
+      ).toContain("forward");
+    });
+
+    it("is the plain continue icon when still", () => {
+      const { container } = render(
+        <StartButtonIcon placement="pill" tone="primary" isStill isContinue />,
+      );
+
+      expect(getMover(container)).not.toBeInTheDocument();
+      expect(container.firstElementChild?.getAttribute("style")).toContain(
+        "forward",
+      );
+    });
+  });
 });
