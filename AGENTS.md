@@ -639,3 +639,4 @@ assumptions about the frame it was drawn in.
   decline it with a concrete reason. Do not leave a comment unanswered.
 - A remark made on one component applies to all of them. Before replying, search your PR for the
   same pattern elsewhere and fix every occurrence.
+
