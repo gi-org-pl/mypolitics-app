@@ -32,17 +32,21 @@ const WATCH_MS = 20_000;
 const HYDRATION_ERROR =
   /hydrat|did not match|server rendered HTML|Text content does not match|Minified React error #(418|423|425)/i;
 
-// The browser's own line for a request that failed: the signed-out visitor's
-// 401 from the account API is the app working as it should.
-const FAILED_REQUEST = /^Failed to load resource/;
+// The browser's own lines about responses rather than the page: a request
+// that failed (the signed-out visitor's 401 from the account API is the app
+// working as it should), and Firefox refusing a cookie that an image host
+// sets for a domain other than its own (the `__cf_bm` cookie of the hosts of
+// the quizzes' images, on any page that shows them).
+const BROWSER_NOTICE =
+  /^Failed to load resource|Cookie “[^”]+” has been rejected for invalid domain/;
 
-// What the page reported as an error, the browser's lines for failed
-// requests aside.
+// What the page reported as an error, the browser's lines about responses
+// aside.
 const collectErrors = (page: Page) => {
   const errors: string[] = [];
 
   page.on("console", (message) => {
-    if (message.type() === "error" && !FAILED_REQUEST.test(message.text())) {
+    if (message.type() === "error" && !BROWSER_NOTICE.test(message.text())) {
       errors.push(message.text());
     }
   });
@@ -75,13 +79,18 @@ const readSample = async (page: Page) => {
   };
 };
 
-// Lets the example stay for its beat and the next one slide in, and waits
-// until the old one has slid away (the clock runs on by itself meanwhile).
-const nextExample = async (page: Page) => {
-  await page.clock.runFor(STEP_MS + SLIDE_MS);
-  await expect(
-    getSample(page).getByTestId("home-hero-sample-name"),
-  ).toHaveCount(1);
+// Lets the example named `previous` stay for its beat, waits until the app
+// has drawn the next one sliding in - another identity, so one that followed
+// itself fails here - and then lets the old one slide away. The app draws
+// after the clock has moved on, at its own pace in each browser, so each
+// wait is on what the card shows, never on the time alone.
+const nextExample = async (page: Page, previous: string) => {
+  const names = getSample(page).getByTestId("home-hero-sample-name");
+
+  await page.clock.runFor(STEP_MS);
+  await expect(names.last()).not.toHaveText(previous);
+  await page.clock.runFor(SLIDE_MS);
+  await expect(names).toHaveCount(1);
 };
 
 // Opens the home page with Playwright's clock in charge of time, once the
@@ -115,7 +124,7 @@ test.describe("Feature: The example result in the hero of the home page", () => 
       });
 
       await test.step("When the example has stayed for its beat", async () => {
-        await nextExample(page);
+        await nextExample(page, FIRST_IDENTITY);
       });
 
       await test.step("Then another identity has taken its place, with a confidence within the range", async () => {
@@ -133,7 +142,7 @@ test.describe("Feature: The example result in the hero of the home page", () => 
         let previous = await readSample(page);
 
         for (let change = 0; change < IDENTITY_COUNT; change += 1) {
-          await nextExample(page);
+          await nextExample(page, previous.names[0] ?? "");
 
           const next = await readSample(page);
 
