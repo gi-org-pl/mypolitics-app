@@ -60,7 +60,22 @@ export const TEMPORARY_QUIZ_DESCRIPTIONS: Record<
     },
   },
   // #781
-  "warszawski-radar-wyborczy": {},
+  "warszawski-radar-wyborczy": {
+    orientations: {
+      PARTY: {
+        "Tobiasz Bocheński":
+          "Polityk Prawa i Sprawiedliwości, w latach 2019-2023 wojewoda łódzki, następnie wojewoda mazowiecki. W wyborach samorządowych w 2024 roku był kandydatem PiS na prezydenta Warszawy.",
+        "Magdalena Biejat":
+          "Senatorka związana z partią Razem, wicemarszałkini Senatu. W wyborach samorządowych w 2024 roku kandydowała na prezydenta Warszawy z poparciem komitetu Lewicy.",
+        "Przemysław Wipler":
+          "Poseł, działacz Konfederacji, wcześniej związany ze środowiskiem KoLiber i partią KORWiN. W 2024 roku kandydował na prezydenta Warszawy z komitetu Konfederacja i Bezpartyjni Samorządowcy.",
+        "Janusz Korwin-Mikke":
+          "Wieloletni polityk wolnorynkowy i konserwatywny, założyciel partii KORWiN, były poseł i europoseł. W wyborach samorządowych w 2024 roku kandydował na prezydenta Warszawy.",
+        "Romuald Starosielec":
+          "Publicysta i działacz prawicowy. W wyborach samorządowych w 2024 roku kandydował na prezydenta Warszawy z komitetu Ruch Naprawy Polski.",
+      },
+    },
+  },
   // #782
   "eurowyborczy-2024": {},
   // #783

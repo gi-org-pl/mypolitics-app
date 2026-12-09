@@ -615,6 +615,7 @@ describe("the lists of the mocked quizzes", () => {
       [
         ["header", undefined, undefined, undefined],
         ["horizontal_bar", "start", "Kandydaci", 5],
+        ["horizontal_bar", "end", "Kategorie", undefined],
       ],
     ],
     [
