@@ -99,7 +99,12 @@ describe("<OrientationSlot />", () => {
       const props = handlers();
 
       renderWithI18n(
-        <OrientationSlot orientations={[investments]} isCompact {...props} />,
+        <OrientationSlot
+          orientations={[investments]}
+          isCompact
+          isSingle
+          {...props}
+        />,
       );
       fireEvent.click(
         screen.getByRole("button", {
@@ -109,6 +114,35 @@ describe("<OrientationSlot />", () => {
 
       expect(props.onAdd).toHaveBeenCalledTimes(1);
       expect(screen.queryByTestId("orientation-slot")).toBeNull();
+    });
+  });
+
+  describe("compact, holding several (a module's settings)", () => {
+    it("is a wrapping row of round avatars and a round plus, all opening the picker", () => {
+      const props = handlers();
+
+      renderWithI18n(
+        <OrientationSlot
+          orientations={[investments, committee]}
+          isCompact
+          targetName="Ranking"
+          {...props}
+        />,
+      );
+      fireEvent.click(
+        screen.getByRole("button", {
+          name: "Zmień orientację: Śmiałe inwestycje",
+        }),
+      );
+      fireEvent.click(
+        screen.getByRole("button", { name: "Dodaj orientację: Ranking" }),
+      );
+
+      expect(screen.getByTestId("orientation-slot").className).toContain(
+        "flex-wrap",
+      );
+      expect(screen.getAllByTestId("orientation-avatar")).toHaveLength(2);
+      expect(props.onAdd).toHaveBeenCalledTimes(2);
     });
   });
 

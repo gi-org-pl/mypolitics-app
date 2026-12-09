@@ -19,7 +19,7 @@ export const Archetype = ({
 }: ArchetypeProps) => {
   const { leader, rest, isLeaderScored } = getArchetypeRanking(archetypes);
   const content = getArchetypeContent(leader, rest, lowMatch, isLeaderScored);
-  const { openView, toggleView } = useArchetypeView(content);
+  const { openView, footRef, toggleView } = useArchetypeView(content);
 
   return (
     <ModuleWrapper
@@ -28,7 +28,7 @@ export const Archetype = ({
       onInfoClick={onInfoClick}
     >
       {leader && (
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col">
           <ArchetypeLeader
             leader={leader}
             isMatched={content.isMatched}
@@ -42,6 +42,7 @@ export const Archetype = ({
             comparisons={comparisons}
           />
           <ArchetypeFoot
+            ref={footRef}
             openView={openView}
             content={content}
             onToggle={toggleView}

@@ -1,8 +1,10 @@
+import { AVATAR_DEFAULT_SYMBOL } from "@/constants/avatar/avatarSymbols";
 import type {
   OrientationResponse,
   OrientationTypeResponse,
 } from "@/services/api/schemas/orientation";
 import type { OrientationType, QuizOrientation } from "@/types/orientation";
+import { readAvatarString } from "@/utils/avatar/string/readAvatarString";
 import { toOrientationColor } from "@/utils/orientation/toOrientationColor";
 import { toOwnImageUrl } from "@/utils/url/toOwnImageUrl";
 import { toWebAddress } from "@/utils/url/toWebAddress";
@@ -36,6 +38,10 @@ export const toQuizOrientation = (
   const packedDescription =
     typeof description === "object" ? description : undefined;
 
+  const avatar = response.avatar
+    ? readAvatarString(response.avatar, AVATAR_DEFAULT_SYMBOL)
+    : undefined;
+
   const nameForms = toOrientationForms(packedName?.m, packedName?.f);
   const imageUrlForms = toOrientationForms(
     toImageUrl(packedImage?.m),
@@ -61,5 +67,6 @@ export const toQuizOrientation = (
     isOfficial: options.isOfficialQuiz && packedName?.isOfficial === true,
     isHidden: packedName?.isHidden === true,
     explanation: response.explanation,
+    avatar,
   };
 };

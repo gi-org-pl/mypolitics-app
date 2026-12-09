@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 
+import { ORIENTATION_ROW_LIFT_CLASS_NAME } from "@/constants/orientation-row";
 import { getOrientationWindow } from "@/utils/orientation-row/getOrientationWindow";
 
 import {
@@ -14,9 +15,9 @@ import { QuizOrientationRowAvatar } from "./QuizOrientationRowAvatar/QuizOrienta
 
 // A quiz's orientations along the bottom edge of a card or a band, half of
 // each below the edge, dimmed toward the picture's colour and fading out at
-// both sides. Pointing at the parent marked `group`, focusing or touching it
-// lifts the row by 10 px in full colour; while the row moves one place it is
-// in full colour too. Only `transform` moves, so nothing around it shifts.
+// both sides. Pointing at the parent marked `group` with a mouse or focusing
+// it lifts the row by 10 px in full colour, a finger does not; while the row
+// moves one place it is in full colour too. Only `transform` moves, so nothing around it shifts.
 // Decoration: the parent's text says what it is.
 export const QuizOrientationRow = ({
   orientations,
@@ -40,7 +41,9 @@ export const QuizOrientationRow = ({
       style={{ "--orientation-row-base": base } as CSSProperties}
     >
       <div className="absolute top-0 left-1/2 -translate-x-1/2">
-        <div className="translate-y-2.5 transition-transform duration-200 group-hover:translate-y-0 group-focus-visible:translate-y-0 group-active:translate-y-0">
+        <div
+          className={`translate-y-2.5 transition-transform duration-200 motion-reduce:transition-none ${ORIENTATION_ROW_LIFT_CLASS_NAME}`}
+        >
           <div
             data-testid="quiz-orientation-track"
             className={`flex gap-(--row-gap) ${shift.isShifting ? SHIFTING_CLASS_NAME : ""}`}

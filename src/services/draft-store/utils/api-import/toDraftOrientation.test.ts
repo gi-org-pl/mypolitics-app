@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 
 import type { QuizOrientation } from "@/types/orientation";
+import { AVATAR_IDENTITIES } from "@/utils/avatar/config/avatarIdentities.fixtures";
+import { readAvatarConfig } from "@/utils/avatar/config/readAvatarConfig";
+import { toAvatarConfigPairs } from "@/utils/avatar/config/toAvatarConfigPairs";
 
 import { toDraftOrientation } from "./toDraftOrientation";
 
@@ -65,6 +68,37 @@ describe("toDraftOrientation()", () => {
           (type) => kind(type as QuizOrientation["type"]),
         ),
       ).toEqual(["organisation", "idea", "identity", "pole", "other", "other"]);
+    });
+  });
+
+  describe("given an orientation with an avatar", () => {
+    it("keeps the avatar as the editor's avatar keys", () => {
+      const avatar = readAvatarConfig(
+        toAvatarConfigPairs(AVATAR_IDENTITIES[0].config),
+        "eu",
+      );
+      const { config } = toDraftOrientation(
+        { pl: { ...identity, avatar: { kind: "drawing", config: avatar } } },
+        "pl",
+        0,
+      );
+
+      expect(readAvatarConfig(config, "eu")).toEqual(avatar);
+    });
+  });
+
+  describe("given an orientation with an emoji avatar", () => {
+    it("keeps it as the avatar.emoji key", () => {
+      const { config } = toDraftOrientation(
+        { pl: { ...identity, avatar: { kind: "emoji", emoji: "\u{1f6b2}" } } },
+        "pl",
+        0,
+      );
+
+      expect(config).toContainEqual({
+        key: "avatar.emoji",
+        value: "\u{1f6b2}",
+      });
     });
   });
 

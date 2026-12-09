@@ -5,9 +5,15 @@ import {
   renderHook,
   screen,
 } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { useOpenCategory } from "./useOpenCategory";
+
+const holdScroll = vi.hoisted(() => vi.fn());
+
+vi.mock("@/utils/scroll/useScrollAnchor", () => ({
+  useScrollAnchor: () => holdScroll,
+}));
 
 interface HarnessProps {
   keys: string[];
@@ -170,6 +176,66 @@ describe("useOpenCategory()", () => {
         screen.queryByRole("button", { name: "open b" }),
       ).not.toBeInTheDocument();
       expect(screen.getByRole("button", { name: "open a" })).toBeEnabled();
+    });
+  });
+
+  describe("when a category is opened and closed with the views on the page", () => {
+    it("holds the scroll on the heading, then on the control of the category, and moves focus without scrolling", () => {
+      const ScrollHarness = () => {
+        const { openKey, boxRef, open, close, registerControl, returnControl } =
+          useOpenCategory(["a"]);
+
+        return (
+          <div ref={boxRef}>
+            {openKey === null ? (
+              <>
+                <div data-motion-id="category-a">a</div>
+                <button
+                  type="button"
+                  ref={registerControl("a")}
+                  onClick={() => open("a")}
+                >
+                  open a
+                </button>
+              </>
+            ) : (
+              <>
+                <div data-motion-id="category-a">a</div>
+                <button type="button" ref={returnControl} onClick={close}>
+                  close a
+                </button>
+              </>
+            )}
+          </div>
+        );
+      };
+      const focus = vi.spyOn(HTMLElement.prototype, "focus");
+
+      render(<ScrollHarness />);
+      holdScroll.mockClear();
+      // The element is read when it is held: React reuses it for the next view.
+      const heldTexts: (string | null | undefined)[] = [];
+
+      holdScroll.mockImplementation((from?: Element | null) =>
+        heldTexts.push(from?.textContent),
+      );
+
+      press("open a");
+
+      const [heading, getTarget] = holdScroll.mock.calls[0];
+
+      expect(heading).toHaveTextContent("a");
+      expect(getTarget()).toHaveAttribute("data-motion-id", "category-a");
+      expect(focus).toHaveBeenLastCalledWith({ preventScroll: true });
+
+      press("close a");
+
+      const [, getControl] = holdScroll.mock.calls[1];
+
+      expect(heldTexts[1]).toBe("close a");
+      expect(getControl()).toHaveTextContent("open a");
+      focus.mockRestore();
+      holdScroll.mockReset();
     });
   });
 });

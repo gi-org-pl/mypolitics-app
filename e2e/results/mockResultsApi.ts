@@ -67,6 +67,7 @@ export const mockResultRead = async (
 };
 
 export interface ResultsApiOptions {
+  survey?: unknown; // the quiz; the fixture's by default
   sections?: unknown; // the result sections of the quiz; the fixture's by default
   areSectionsReachable?: boolean; // false: the request for the sections gets no reply
 }
@@ -78,6 +79,7 @@ export interface ResultsApiOptions {
 export const mockResultsApi = async (
   page: Page,
   {
+    survey = resultSurveyFixture,
     sections = resultSectionsFixture,
     areSectionsReachable = true,
   }: ResultsApiOptions = {},
@@ -97,7 +99,7 @@ export const mockResultsApi = async (
 
     mock.requests.push(request.url());
 
-    return route.fulfill({ json: resultSurveyFixture, headers: CORS_HEADERS });
+    return route.fulfill({ json: survey, headers: CORS_HEADERS });
   });
 
   await mockResultSections(

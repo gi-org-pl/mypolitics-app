@@ -1,16 +1,14 @@
 import { Button } from "@gi-org-pl/athena";
 import { useLingui } from "@lingui/react/macro";
-
+import { AccountConsents } from "@/components/account/AccountConsents/AccountConsents";
 import {
   QUIET_BUTTON_CLASS_NAME,
   TALL_BUTTON_CLASS_NAME,
   WAITING_BUTTON_CLASS_NAME,
   WAITING_QUIET_BUTTON_CLASS_NAME,
 } from "@/constants/button";
-
 import { AuthCard } from "../AuthCard/AuthCard";
 import type { AccountSetupFormProps } from "./AccountSetupForm.types";
-import { AccountSetupFormConsents } from "./AccountSetupFormConsents/AccountSetupFormConsents";
 import { useAccountSetupForm } from "./utils/useAccountSetupForm";
 import { useSetupTexts } from "./utils/useSetupTexts";
 
@@ -55,7 +53,7 @@ export const AccountSetupForm = ({
       isCloseDisabled={isCloseDisabled || isWaiting}
     >
       <form noValidate className="flex flex-col gap-4" onSubmit={form.submit}>
-        <AccountSetupFormConsents
+        <AccountConsents
           ids={form.ids}
           isAgeDeclared={form.isAgeDeclared}
           hasAcceptedTerms={form.hasAcceptedTerms}

@@ -73,6 +73,13 @@ test.describe("Feature: A draft in the editor", () => {
       "true",
     );
     await expect(page).toHaveURL(/\?tab=questions$/);
+
+    // And the focus is in the text of that question
+    await expect(
+      page
+        .getByRole("group", { name: "Pytanie 2" })
+        .getByRole("textbox", { name: "Treść pytania" }),
+    ).toBeFocused();
   });
 
   test("Scenario: An author sends a ready draft for review and withdraws it", async ({

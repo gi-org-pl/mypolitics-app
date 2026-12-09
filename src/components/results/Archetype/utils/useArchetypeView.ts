@@ -1,4 +1,6 @@
-import { useEffect, useState } from "react";
+import { type RefObject, useEffect, useRef, useState } from "react";
+
+import { useScrollAnchor } from "@/utils/scroll/useScrollAnchor";
 
 import type { ArchetypeOpenableView, ArchetypeView } from "../Archetype.types";
 
@@ -9,6 +11,7 @@ interface ArchetypeViewAvailability {
 
 interface ArchetypeViewState {
   openView: ArchetypeView;
+  footRef: RefObject<HTMLDivElement | null>; // the row of controls under the view
   toggleView: (view: ArchetypeOpenableView) => void;
 }
 
@@ -17,6 +20,8 @@ export const useArchetypeView = ({
   hasRanking,
 }: ArchetypeViewAvailability): ArchetypeViewState => {
   const [view, setView] = useState<ArchetypeView>("summary");
+  const footRef = useRef<HTMLDivElement>(null);
+  const holdScroll = useScrollAnchor();
 
   const isStale =
     (view === "description" && !hasDescription) ||
@@ -29,6 +34,10 @@ export const useArchetypeView = ({
 
   return {
     openView,
-    toggleView: (target) => setView(openView === target ? "summary" : target),
+    footRef,
+    toggleView: (target) => {
+      holdScroll(footRef.current);
+      setView(openView === target ? "summary" : target);
+    },
   };
 };

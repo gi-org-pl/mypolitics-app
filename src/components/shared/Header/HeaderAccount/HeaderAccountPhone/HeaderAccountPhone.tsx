@@ -8,13 +8,14 @@ import {
 } from "@/constants/header";
 import { PATHS } from "@/constants/paths";
 import { useSignOutAction } from "@/utils/auth/useSignOutAction";
+import { isEditorEnabled } from "@/utils/editor/isEditorEnabled";
 import { ACCOUNT_ACTION_CLASS_NAME } from "./HeaderAccountPhone.constants";
 import type { HeaderAccountPhoneProps } from "./HeaderAccountPhone.types";
 
 // The account at the end of the phone menu: who is signed in, as a row drawn
-// like the pills above it, then the moderation panel for an admin and
-// signing out, each a white pill with a hairline outline. Both close the
-// menu. The name is the only place the phone
+// like the pills above it, then the person's quizzes (in a build with the
+// editor), their account, the moderation panel for an admin and signing out,
+// each a white pill with a hairline outline. Each closes the menu. The name is the only place the phone
 // shows who is signed in, so a long one wraps and the row grows.
 export const HeaderAccountPhone = ({
   account,
@@ -37,6 +38,30 @@ export const HeaderAccountPhone = ({
           {account.name}
         </span>
       </div>
+      {isEditorEnabled() && (
+        <Button
+          asChild
+          type="outlined"
+          variant="primary"
+          size="regular"
+          className={ACCOUNT_ACTION_CLASS_NAME}
+        >
+          <Link to={PATHS.editor} onClick={onNavigate}>
+            {t`Moje quizy`}
+          </Link>
+        </Button>
+      )}
+      <Button
+        asChild
+        type="outlined"
+        variant="primary"
+        size="regular"
+        className={ACCOUNT_ACTION_CLASS_NAME}
+      >
+        <Link to={PATHS.account} onClick={onNavigate}>
+          {t`Konto`}
+        </Link>
+      </Button>
       {account.roles.includes("ADMIN") && (
         <Button
           asChild

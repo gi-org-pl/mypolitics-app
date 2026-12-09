@@ -3,12 +3,11 @@ import { AuthCard } from "@/components/account/AuthCard/AuthCard";
 import { AuthDivider } from "@/components/account/AuthDivider/AuthDivider";
 import { AuthLegalLinks } from "@/components/account/AuthLegalLinks/AuthLegalLinks";
 import { AuthNotice } from "@/components/account/AuthNotice/AuthNotice";
+import { AuthProviderButtons } from "@/components/account/AuthProviderButtons/AuthProviderButtons";
 import { AuthSwitchLink } from "@/components/account/AuthSwitchLink/AuthSwitchLink";
 import { PasswordSignInForm } from "@/components/account/PasswordSignInForm/PasswordSignInForm";
-import { AUTH_PROVIDERS } from "@/constants/auth";
 import type { SignInPanelProps } from "./SignInPanel.types";
 import { SignInPanelError } from "./SignInPanelError/SignInPanelError";
-import { SignInProviderButton } from "./SignInProviderButton/SignInProviderButton";
 
 // The sign-in card: Google, "lub", the e-mail address and the password, the
 // way to the registration, the terms and the privacy policy - and the states
@@ -33,7 +32,7 @@ export const SignInPanel = ({
   onResend,
   onLeave,
 }: SignInPanelProps) => {
-  const { t, i18n } = useLingui();
+  const { t } = useLingui();
   const cardProps = {
     headingLevel,
     headingId,
@@ -59,29 +58,11 @@ export const SignInPanel = ({
           text={t`Sprawdź skrzynkę ${sentTo}, również w spamie. Link będzie aktywny 24 godziny.`}
         />
       )}
-      <div className="flex flex-col gap-3">
-        {AUTH_PROVIDERS.map((provider) => {
-          const isWaiting = waitingFor === provider.id;
-          const inflectedName = i18n._(provider.inflectedName);
-
-          return (
-            <SignInProviderButton
-              key={provider.id}
-              mark={provider.mark}
-              label={
-                isWaiting
-                  ? t`Czekamy na ${inflectedName}…`
-                  : i18n._(provider.continueLabel)
-              }
-              isWaiting={isWaiting}
-              isDisabled={
-                isSigningIn || (waitingFor !== undefined && !isWaiting)
-              }
-              onSelect={() => onProviderSelect(provider.id)}
-            />
-          );
-        })}
-      </div>
+      <AuthProviderButtons
+        waitingFor={waitingFor}
+        isDisabled={isSigningIn}
+        onSelect={onProviderSelect}
+      />
       <AuthDivider />
       <PasswordSignInForm
         isSubmitting={isSigningIn}

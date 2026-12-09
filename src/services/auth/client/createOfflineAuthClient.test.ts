@@ -42,6 +42,10 @@ describe("createOfflineAuthClient()", () => {
       expect(await client.acceptTerms("2026-10-01")).toEqual({
         kind: "failed",
       });
+      expect(await client.updateAccount({ name: "Ola" })).toEqual({
+        kind: "failed",
+      });
+      expect(await client.signOutEverywhere()).toEqual({ kind: "failed" });
     });
   });
 

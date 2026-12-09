@@ -12,6 +12,7 @@ describe("mixColors()", () => {
     it("mixes channel by channel and rounds", () => {
       expect(mixColors("#000000", "#ffffff", 0.5)).toBe("#808080");
       expect(mixColors("#003642", "#e54c3c", 0.28)).toBe("#403c40");
+      expect(mixColors("#3f7fbf", "#0B1A22", 0.62)).toBe("#1f405e");
     });
 
     it("reads 3-digit colours", () => {

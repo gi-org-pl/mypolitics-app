@@ -3,6 +3,7 @@ import { renderToString } from "react-dom/server";
 import { createRoutesStub } from "react-router";
 import { describe, expect, it } from "vitest";
 
+import { QUIZ_CATALOGUE } from "@/constants/quiz-catalogue";
 import { LLMS_PATHS, PRERENDER_PATHS } from "@/constants/seo";
 import App from "@/root";
 import HomePage from "./_index";
@@ -10,6 +11,7 @@ import NotFound from "./$";
 import GdprPage from "./gdpr";
 import SignInPage from "./login";
 import PrivacyPage from "./privacy";
+import QuizListPage from "./quizzes._index";
 import QuizPage from "./quizzes.$quizSlug";
 import TermsPage from "./terms";
 
@@ -24,6 +26,7 @@ const renderPage = (path: string) => {
       Component: App,
       children: [
         { index: true, Component: HomePage },
+        { path: "quizzes", Component: QuizListPage },
         { path: "quizzes/:quizSlug", Component: QuizPage },
         { path: "login", Component: SignInPage },
         { path: "terms", Component: TermsPage },
@@ -69,6 +72,18 @@ describe("prerendered pages", () => {
       expect(html).toContain(
         "Najbardziej zaawansowany test poglądów politycznych.",
       );
+    });
+  });
+
+  describe("given the list of all quizzes", () => {
+    it("renders its heading and a link to every quiz into the HTML, as a row for a phone and as a tile", () => {
+      const html = renderPage("/quizzes");
+      const links = html.match(/href="\/quizzes\/[^"/]+"/g) ?? [];
+
+      expect(html).toContain("Wszystkie quizy</h1>");
+      expect(html).toContain('href="/quizzes/wyborczy-2023"');
+      expect(new Set(links).size).toBe(QUIZ_CATALOGUE.length);
+      expect(links).toHaveLength(QUIZ_CATALOGUE.length * 2);
     });
   });
 });

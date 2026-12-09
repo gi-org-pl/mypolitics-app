@@ -1,6 +1,7 @@
 import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
 import { fireEvent, screen } from "@testing-library/react";
+import { createRef } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { TURN_CLASS_NAME } from "@/constants/motion";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
@@ -83,6 +84,23 @@ describe("<OpenControl />", () => {
         "rotate-180",
         ...TURN_CLASS_NAME.split(" "),
       );
+    });
+  });
+
+  describe("given a ref", () => {
+    it("hands it the control, so the chart can keep it in view", () => {
+      const ref = createRef<HTMLButtonElement>();
+
+      renderWithI18n(
+        <OpenControl
+          ref={ref}
+          isOpen={false}
+          controlsId="rows"
+          onToggle={vi.fn()}
+        />,
+      );
+
+      expect(ref.current).toBe(screen.getByRole("button"));
     });
   });
 });

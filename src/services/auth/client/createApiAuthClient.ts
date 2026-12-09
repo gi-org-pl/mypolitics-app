@@ -12,8 +12,10 @@ import { getCurrentAccount } from "./getCurrentAccount";
 import { registerAccount } from "./registerAccount";
 import { requestEmail } from "./requestEmail";
 import { signInWithPassword } from "./signInWithPassword";
+import { signOutEverywhere } from "./signOutEverywhere";
 import { signOutSession } from "./signOutSession";
 import { submitEmailLink } from "./submitEmailLink";
+import { updateAccount } from "./updateAccount";
 
 export interface ApiAuthClientOptions {
   baseUrl?: string; // default: the build's VITE_API_URL, or the default API
@@ -46,6 +48,8 @@ export const createApiAuthClient = (
     confirmPasswordReset: (submission) =>
       submitEmailLink(http, ACCOUNT_ENDPOINTS.confirmPasswordReset, submission),
     acceptTerms: (termsVersion) => acceptTerms(http, termsVersion),
+    updateAccount: (changes) => updateAccount(http, changes),
+    signOutEverywhere: () => signOutEverywhere(http),
     signOut: () => signOutSession(http),
   };
 };

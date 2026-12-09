@@ -188,6 +188,39 @@ describe("<SurveyAnswer />", () => {
     });
   });
 
+  describe("given it is a radio of a group", () => {
+    it("is a radio, checked or not, with no pressed state", () => {
+      render(
+        <SurveyAnswer
+          title="Test"
+          type="agree"
+          radio={{ isChecked: true, isFocusable: true }}
+        />,
+      );
+
+      const radio = screen.getByRole("radio", { name: "Test" });
+
+      expect(radio).toBeChecked();
+      expect(radio).not.toHaveAttribute("aria-pressed");
+      expect(radio).not.toHaveAttribute("tabindex");
+    });
+
+    it("is left out of the Tab order when another answer of the group takes it", () => {
+      render(
+        <SurveyAnswer
+          title="Test"
+          type="agree"
+          radio={{ isChecked: false, isFocusable: false }}
+        />,
+      );
+
+      const radio = screen.getByRole("radio", { name: "Test" });
+
+      expect(radio).not.toBeChecked();
+      expect(radio).toHaveAttribute("tabindex", "-1");
+    });
+  });
+
   describe("when onClick is not provided", () => {
     it("renders without throwing", () => {
       expect(() =>

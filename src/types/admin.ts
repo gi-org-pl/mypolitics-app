@@ -146,4 +146,99 @@ export interface AdminOutletContext {
   // A request of the part was refused: the guard shows what it shows on
   // arrival - the sign-in, the refusal or the Google sign-in.
   onRefusal: (refusal: AdminRefusal) => void;
+  // The admin signed in, once the guard let them in: the panel does not
+  // let them act on their own account.
+  account?: Account;
 }
+
+// The filters of the account list, kept in the address. A status or role
+// left out lets every one through.
+export interface AdminAccountFilters {
+  search: string;
+  status?: AccountStatus;
+  role?: AccountRole;
+  page: number; // from 1
+}
+
+export type AdminAccountOutcome =
+  | { kind: "read"; account: AdminAccount }
+  | AdminFailure;
+
+// What the history of an account records. ROLES_CHANGED comes from the
+// Google Workspace groups at a Google sign-in; the others are steps of an
+// admin.
+export type AccountAuditAction =
+  | "ROLES_CHANGED"
+  | "SUSPENDED"
+  | "REINSTATED"
+  | "OWNER_ASSIGNED"
+  | "SURVEY_APPROVED"
+  | "SURVEY_RETURNED_TO_DRAFT"
+  | "MFA_RESET";
+
+// One entry of the history of an account: the account acted, or was acted
+// on. The API names accounts and quizzes by their ids only.
+export interface AccountAuditEntry {
+  id: string;
+  action?: AccountAuditAction; // undefined: an action the app does not know yet
+  actorAccountId?: string; // none: done automatically
+  targetAccountId?: string;
+  reason: string;
+  createdAt: string; // ISO timestamp, exact
+  surveyId?: string; // the quiz of a quiz step
+  roles?: { previous: AccountRole[]; next: AccountRole[] }; // ROLES_CHANGED
+}
+
+export interface AccountAuditPage {
+  entries: AccountAuditEntry[]; // newest first
+  page: number;
+  pageSize: number;
+  totalCount: number;
+  totalPages: number;
+}
+
+export type AccountAuditOutcome =
+  | { kind: "listed"; page: AccountAuditPage }
+  | AdminFailure;
+
+export type AccountStatusOutcome =
+  | { kind: "changed"; account: AdminAccount }
+  | AdminFailure;
+
+export type AccountMfaResetOutcome = { kind: "reset" } | AdminFailure;
+
+// Where reading one account for its view stands.
+export type AdminAccountState =
+  | { kind: "loading" }
+  | { kind: "failed"; refusal?: AdminRefusal }
+  | { kind: "not-found" }
+  | { kind: "ready"; account: AdminAccount };
+
+// One page of the history of an account, with the names of the other
+// accounts and the titles of the quizzes it mentions - those that could be
+// read; the others are left out.
+export interface AdminAccountHistory {
+  entries: AccountAuditEntry[];
+  page: number;
+  totalPages: number;
+  names: Record<string, string>; // account id -> name, or e-mail without one
+  titles: Record<string, string>; // quiz id -> title
+}
+
+export type AdminAccountHistoryState =
+  | { kind: "loading" }
+  | { kind: "failed"; refusal?: AdminRefusal }
+  | { kind: "ready"; history: AdminAccountHistory };
+
+// The last suspension of an account, as its history tells it.
+export interface AccountSuspension {
+  reason: string;
+  createdAt: string; // ISO timestamp
+}
+
+// The steps of the account view, one dialog each.
+export type AdminAccountDialog = "suspend" | "reinstate" | "mfa-reset";
+
+// What the account view says after a step: the step done, or that the
+// account changed meanwhile and was read again.
+export type AdminAccountNotice = AdminAccountDialog | "conflict";

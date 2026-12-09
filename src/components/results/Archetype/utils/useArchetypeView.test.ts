@@ -1,7 +1,13 @@
 import { act, renderHook } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { useArchetypeView } from "./useArchetypeView";
+
+const holdScroll = vi.hoisted(() => vi.fn());
+
+vi.mock("@/utils/scroll/useScrollAnchor", () => ({
+  useScrollAnchor: () => holdScroll,
+}));
 
 const BOTH = { hasDescription: true, hasRanking: true };
 
@@ -114,6 +120,19 @@ describe("useArchetypeView()", () => {
       act(() => result.current.toggleView("ranking"));
 
       expect(result.current.openView).toBe("ranking");
+    });
+  });
+
+  describe("when a view is toggled with the controls on the page", () => {
+    it("holds the scroll on the row of controls before the view changes", () => {
+      const { result } = renderView();
+      const foot = document.createElement("div");
+
+      result.current.footRef.current = foot;
+      holdScroll.mockClear();
+      act(() => result.current.toggleView("ranking"));
+
+      expect(holdScroll).toHaveBeenCalledWith(foot);
     });
   });
 });

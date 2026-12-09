@@ -1,3 +1,4 @@
+import type { AvatarConfig } from "@/types/avatar";
 import type { DraftStoreError, QuizDraftStore } from "@/types/draft-store";
 import type { QuizDraft } from "@/types/quiz-draft";
 
@@ -42,7 +43,9 @@ export interface CategoryOption {
 
 // What the orientation form edits, in the language the editor edits. The
 // colour is a palette id, or the colour an imported orientation came with;
-// the website is empty when there is none.
+// the website is empty when there is none. The avatar is the drawing the
+// form builds; an empty symbol is one not chosen yet, which follows the name
+// (the best match for it).
 export interface OrientationFormValues {
   name: string;
   kind: string;
@@ -50,6 +53,7 @@ export interface OrientationFormValues {
   description: string; // "Krótki opis"
   fullDescription: string; // "Długi opis"
   website: string;
+  avatar: AvatarConfig;
 }
 
 // Where an orientation is used, as deleting it says: the questions and the

@@ -1,7 +1,7 @@
 import { i18n } from "@lingui/core";
 import { act, fireEvent, screen, within } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router";
-import { beforeAll, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 
 import { AuthDialogProvider } from "@/components/shared/AuthDialogProvider/AuthDialogProvider";
 import { loadAuthDialog } from "@/components/shared/AuthDialogProvider/utils/loadAuthDialog";
@@ -11,11 +11,13 @@ import {
   HOME_FEATURED_QUIZ_SLUG,
   HOME_HIGHLIGHTED_QUIZ_SLUGS,
   HOME_PARTNER_SECTIONS,
+  HOME_PRESS,
 } from "@/constants/home";
 import { PATHS } from "@/constants/paths";
 import { QUIZ_CATALOGUE } from "@/constants/quiz-catalogue";
 import type { Account } from "@/types/auth";
 import { getSiteMeta } from "@/utils/document/getSiteMeta";
+import { sortQuizzes } from "@/utils/quiz-catalogue/sortQuizzes";
 import { createAuthAccount } from "@/utils/vitest/auth/createAuthAccount";
 import { createFakeAuthClient } from "@/utils/vitest/auth/createFakeAuthClient";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
@@ -28,30 +30,47 @@ const FEATURE_TITLES = [
   "Nikt nas nie finansuje",
   "Algorytm jest jawny",
 ];
+const FIRST_QUESTION =
+  "Rząd powinien promować postawy patriotyczne wśród obywateli.";
 const TAB_NAMES = ["Wszystkie", "Wyborcze", "Społecznościowe"];
-// The quizzes of the list: the catalogue without the hero's quiz and the
-// two featured under it.
+// The grid of the list: left alone, the five most popular quizzes of the
+// catalogue without the hero's quiz and the two featured under it; a tab
+// looks through every quiz of its category.
 const ON_TOP = [HOME_FEATURED_QUIZ_SLUG, ...HOME_HIGHLIGHTED_QUIZ_SLUGS];
-const titlesOf = (category: string) =>
-  QUIZ_CATALOGUE.filter(
-    (quiz) => quiz.category === category && !ON_TOP.includes(quiz.slug),
-  ).map((quiz) => i18n._(quiz.name));
+const GRID_LENGTH = 5;
+const titlesOf = (quizzes: typeof QUIZ_CATALOGUE) =>
+  sortQuizzes(quizzes, "popular")
+    .slice(0, GRID_LENGTH)
+    .map((quiz) => i18n._(quiz.name));
 const HIGHLIGHTED_TITLES = HOME_HIGHLIGHTED_QUIZ_SLUGS.map((slug) =>
   i18n._(
     QUIZ_CATALOGUE.find((quiz) => quiz.slug === slug)?.name ?? { id: slug },
   ),
 );
-const ELECTORAL_TITLES = titlesOf("electoral");
-const SOCIAL_TITLES = titlesOf("social");
+const LIST_TITLES = titlesOf(
+  QUIZ_CATALOGUE.filter((quiz) => !ON_TOP.includes(quiz.slug)),
+);
+const ELECTORAL_TITLES = titlesOf(
+  QUIZ_CATALOGUE.filter((quiz) => quiz.category === "electoral"),
+);
+const SOCIAL_TITLES = titlesOf(
+  QUIZ_CATALOGUE.filter((quiz) => quiz.category === "social"),
+);
 
+// The quizzes of a tab's panel, and the tile of all quizzes after them.
 const expectPanelQuizzes = (tabName: string, titles: string[]) => {
   const panel = within(screen.getByRole("tabpanel", { name: tabName }));
+  const quizLinks = panel
+    .getAllByRole("link")
+    .filter((link) => link.getAttribute("href")?.startsWith("/quizzes/"));
 
-  expect(panel.getAllByRole("link")).toHaveLength(titles.length);
-
+  expect(quizLinks).toHaveLength(titles.length);
   for (const title of titles) {
     expect(panel.getByRole("link", { name: title })).toBeInTheDocument();
   }
+  expect(
+    panel.getByRole("link", { name: /^Wszystkie quizy/ }),
+  ).toBeInTheDocument();
 };
 
 // The page starts a quiz by opening its address, so it is rendered inside a
@@ -76,6 +95,7 @@ const renderPage = (account: Account | null = null) => {
       },
       { path: "/quizzes/:quizSlug", element: <p>Strona quizu</p> },
       { path: "/surveys/:slug", element: <p>Ankieta quizu</p> },
+      { path: PATHS.editor, element: <p>Moje quizy</p> },
     ],
     { initialEntries: [PATHS.home] },
   );
@@ -116,25 +136,78 @@ describe("<HomePage />", () => {
       ).not.toBeInTheDocument();
     });
 
-    it("renders the three features, the last one with a link to the white paper", () => {
+    it("no longer lists the three features: the first question takes their place", () => {
       renderPage();
 
       for (const title of FEATURE_TITLES) {
-        expect(
-          screen.getByRole("heading", { level: 3, name: title }),
-        ).toBeInTheDocument();
+        expect(screen.queryByText(title)).not.toBeInTheDocument();
       }
-      expect(
-        screen.getByRole("link", { name: "Sprawdź jak działa algorytm." }),
-      ).toHaveAttribute("href", PATHS.whitepaperPDF);
     });
 
-    it("renders the logo of every partner", () => {
+    it("asks the identity quiz's first question under the list of quizzes", () => {
       renderPage();
 
-      for (const { title } of HOME_PARTNER_SECTIONS[0].partners) {
-        expect(screen.getByRole("img", { name: title })).toBeInTheDocument();
+      const section = screen.getByRole("region", {
+        name: "Zacznij quiz tutaj",
+      });
+
+      expect(
+        within(section).getByRole("radiogroup", { name: FIRST_QUESTION }),
+      ).toBeInTheDocument();
+      expect(
+        screen.getByRole("tablist").compareDocumentPosition(section) &
+          Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
+    });
+
+    it("shows the wall of partners and media, every logo or name after Pokaż wszystkie", () => {
+      renderPage();
+
+      const wall = within(
+        screen.getByRole("region", { name: "Partnerzy i media" }),
+      );
+
+      fireEvent.click(wall.getByRole("button", { name: /Pokaż wszystkie/ }));
+
+      for (const { partners } of HOME_PARTNER_SECTIONS) {
+        for (const { title, logoUrl } of partners) {
+          if (logoUrl) {
+            expect(wall.getByRole("img", { name: title })).toBeInTheDocument();
+          } else {
+            expect(wall.getByText(title)).toBeInTheDocument();
+          }
+        }
       }
+    });
+
+    it("shows the six highlighted publications about myPolitics, each a link that opens in a new tab", () => {
+      renderPage();
+
+      const links = within(
+        screen.getByRole("region", { name: "Piszą o nas" }),
+      ).getAllByRole("link");
+
+      expect(links.map((link) => link.getAttribute("href"))).toEqual(
+        HOME_PRESS.filter((entry) => entry.isHighlighted).map(
+          (entry) => entry.url,
+        ),
+      );
+      expect(links).toHaveLength(6);
+      for (const link of links) {
+        expect(link).toHaveAttribute("target", "_blank");
+      }
+    });
+
+    it("ends with the contact block that opens the foundation's contact section", () => {
+      renderPage();
+
+      expect(
+        within(
+          screen.getByRole("region", {
+            name: "Masz pytanie albo pomysł na współpracę?",
+          }),
+        ).getByRole("link"),
+      ).toHaveAttribute("href", PATHS.generacjaInnowacjaContact);
     });
 
     it("renders the quiz tabs with all quizzes selected", () => {
@@ -164,29 +237,39 @@ describe("<HomePage />", () => {
       }
     });
 
-    it("lists every other quiz of the content, without the hero's and the featured ones", () => {
+    it("lists the five most popular other quizzes, without the hero's and the featured ones, and the tile of all quizzes", () => {
       renderPage();
 
-      expectPanelQuizzes("Wszystkie", [...ELECTORAL_TITLES, ...SOCIAL_TITLES]);
-      expect(ELECTORAL_TITLES.length + SOCIAL_TITLES.length).toBe(
-        QUIZ_CATALOGUE.length - 3,
-      );
+      expectPanelQuizzes("Wszystkie", LIST_TITLES);
+      expect(
+        screen.getByRole("link", { name: /^Wszystkie quizy/ }),
+      ).toHaveAttribute("href", PATHS.quizzes);
     });
 
-    it("renders the two actions after the quizzes", () => {
+    it("has the editor's section after the quizzes, and no other button to create a quiz or for more quizzes", () => {
       renderPage();
 
+      const quizzes = screen.getByRole("region", { name: "Quizy" });
+      const editor = screen.getByRole("region", { name: "Zrób własny quiz" });
+
       expect(
-        screen.getByRole("button", { name: "Zobacz więcej" }),
+        within(editor).getByRole("button", { name: "Otwórz edytor" }),
       ).toBeEnabled();
       expect(
-        screen.getByRole("button", { name: "Stwórz własny" }),
-      ).toBeEnabled();
+        quizzes.compareDocumentPosition(editor) &
+          Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
+      expect(
+        screen.queryByRole("button", { name: "Stwórz własny" }),
+      ).not.toBeInTheDocument();
+      expect(
+        screen.queryByRole("button", { name: "Zobacz więcej" }),
+      ).not.toBeInTheDocument();
     });
   });
 
   describe("when the user chooses the electoral tab", () => {
-    it("lists the electoral quizzes only", () => {
+    it("lists the electoral quizzes only, the featured one too", () => {
       renderPage();
 
       fireEvent.click(screen.getByRole("tab", { name: "Wyborcze" }));
@@ -227,13 +310,13 @@ describe("<HomePage />", () => {
         .map((link) => link.getAttribute("href"))
         .filter((href) => href?.startsWith("/quizzes/"));
 
-      // Each quiz once: the featured ones and the list; the hero starts its
-      // quiz's questionnaire instead.
+      // Each quiz once: the featured ones and the five of the list; the hero
+      // starts its quiz's questionnaire instead.
       expect(quizLinks).not.toContain("/quizzes/mypolitics");
       expect(quizLinks).toContain("/quizzes/filozoficzny");
       expect(quizLinks).toContain("/quizzes/prezydencki2025");
       expect(new Set(quizLinks).size).toBe(quizLinks.length);
-      expect(quizLinks).toHaveLength(QUIZ_CATALOGUE.length - 1);
+      expect(quizLinks).toHaveLength(HOME_HIGHLIGHTED_QUIZ_SLUGS.length + 5);
     });
 
     it("opens a quiz of the list inside the app", () => {
@@ -247,18 +330,22 @@ describe("<HomePage />", () => {
     });
   });
 
-  describe("when the user presses an action that has nothing behind it yet", () => {
-    it("stays on the page as it was", () => {
-      const router = renderPage();
+  describe("when the user searches the quizzes", () => {
+    it("lists the matching ones and the tile carries the search", () => {
+      renderPage();
 
-      fireEvent.click(screen.getByRole("button", { name: "Zobacz więcej" }));
+      fireEvent.change(screen.getByRole("searchbox", { name: "Szukaj" }), {
+        target: { value: "lata" },
+      });
 
-      expect(router.state.location.pathname).toBe(PATHS.home);
-      expectPanelQuizzes("Wszystkie", [...ELECTORAL_TITLES, ...SOCIAL_TITLES]);
+      expectPanelQuizzes("Wszystkie", ["Polskie Lata 90."]);
+      expect(
+        screen.getByRole("link", { name: /^Wszystkie quizy/ }),
+      ).toHaveAttribute("href", `${PATHS.quizzes}?q=lata`);
     });
   });
 
-  describe("when a signed-out visitor presses the create button", () => {
+  describe("when a signed-out visitor opens the editor", () => {
     // The dialog is downloaded on demand; in a busy test run its first
     // import takes longer than a test may, so it is imported once up front,
     // as a browser that has it in its cache would.
@@ -276,7 +363,7 @@ describe("<HomePage />", () => {
       async () => {
         renderPage();
 
-        fireEvent.click(screen.getByRole("button", { name: "Stwórz własny" }));
+        fireEvent.click(screen.getByRole("button", { name: "Otwórz edytor" }));
 
         const dialog = await screen.findByRole(
           "dialog",
@@ -291,16 +378,21 @@ describe("<HomePage />", () => {
     );
   });
 
-  describe("when a signed-in person presses the create button", () => {
-    it("opens no dialog and stays on the page", async () => {
+  describe("when a signed-in person opens the editor", () => {
+    afterEach(() => {
+      vi.unstubAllEnvs();
+    });
+
+    it("opens no dialog and goes to their quizzes in the editor", async () => {
+      vi.stubEnv("VITE_EDITOR", "true");
       const router = renderPage(createAuthAccount());
       // The session is read when the page opens; let that answer arrive.
       await act(async () => undefined);
 
-      fireEvent.click(screen.getByRole("button", { name: "Stwórz własny" }));
+      fireEvent.click(screen.getByRole("button", { name: "Otwórz edytor" }));
 
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-      expect(router.state.location.pathname).toBe(PATHS.home);
+      expect(router.state.location.pathname).toBe(PATHS.editor);
     });
   });
 });

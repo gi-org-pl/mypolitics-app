@@ -3,6 +3,7 @@ import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { createCatalogueQuiz } from "@/utils/vitest/createCatalogueQuiz";
+import { createPageTransitionWrapper } from "@/utils/vitest/createPageTransitionWrapper";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { QuizCardTile } from "./QuizCardTile";
@@ -97,7 +98,17 @@ describe("<QuizCardTile />", () => {
     it("fills its grid cell", () => {
       renderTile();
 
-      expect(screen.getByRole("link")).toHaveClass("size-full", "group");
+      expect(screen.getByRole("link").closest(".group")).toHaveClass(
+        "size-full",
+      );
+    });
+
+    it("plays the movement of its start button while it is pointed at, focused or pressed", () => {
+      renderTile();
+
+      expect(screen.getByRole("link").closest(".group")).toHaveClass(
+        "group/start",
+      );
     });
   });
 
@@ -145,15 +156,39 @@ describe("<QuizCardTile />", () => {
     });
   });
 
-  describe("while the pointer is on the card", () => {
+  describe("while a mouse points at the card", () => {
     it("keeps its row in place", () => {
       renderTile();
       showCard();
 
-      fireEvent.pointerEnter(screen.getByRole("link"));
+      fireEvent.pointerEnter(screen.getByRole("link"), {
+        pointerType: "mouse",
+      });
       act(() => vi.advanceTimersByTime(10_000));
 
       expect(getTrack()).not.toHaveClass("-translate-x-(--row-step)");
+    });
+  });
+
+  describe("while the page of its quiz comes", () => {
+    it("names its picture to grow into the band of that page", () => {
+      const PageTransition = createPageTransitionWrapper(
+        "/",
+        "/quizzes/mypolitics",
+      );
+
+      renderWithI18n(
+        <MemoryRouter>
+          <PageTransition>
+            <QuizCardTile quiz={createCatalogueQuiz()} />
+          </PageTransition>
+        </MemoryRouter>,
+      );
+
+      expect(
+        screen.getByRole("link").closest<HTMLElement>(".group")?.style
+          .viewTransitionName,
+      ).toBe("quiz-mypolitics");
     });
   });
 });

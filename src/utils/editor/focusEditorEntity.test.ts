@@ -27,6 +27,30 @@ describe("focusEditorEntity", () => {
     });
   });
 
+  describe("given a place whose grip and menu come before its field", () => {
+    it("focuses the field, not the controls before it", () => {
+      mount(
+        '<div data-editor-entity="q1"><button id="grip">::</button><button>Menu</button><textarea id="text"></textarea></div>',
+      );
+
+      focusEditorEntity("q1");
+
+      expect(document.activeElement?.id).toBe("text");
+    });
+  });
+
+  describe("given a place with controls and no field", () => {
+    it("focuses its first control", () => {
+      mount(
+        '<div data-editor-entity="pool"><p>Brak</p><button id="add">Dodaj</button></div>',
+      );
+
+      focusEditorEntity("pool");
+
+      expect(document.activeElement?.id).toBe("add");
+    });
+  });
+
   describe("given a place that is itself a field", () => {
     it("focuses the place", () => {
       mount('<input data-editor-entity="quiz.title" id="title" />');

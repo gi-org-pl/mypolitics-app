@@ -83,6 +83,48 @@ describe("useDraftAutosave()", () => {
     });
   });
 
+  describe("when saving is asked for twice at once", () => {
+    it("waits for the save on its way, and both report success", async () => {
+      const { store, hook } = await setup();
+      let results: boolean[] = [];
+
+      act(() => hook.result.current.apply(retitle("Miasto dla ludzi")));
+      await act(async () => {
+        results = await Promise.all([
+          hook.result.current.saveNow(),
+          hook.result.current.saveNow(),
+        ]);
+      });
+
+      expect(results).toEqual([true, true]);
+      expect(await storedTitle(store)).toBe("Miasto dla ludzi");
+    });
+  });
+
+  describe("when the editor is left with an edit still waiting", () => {
+    it("saves it at once", async () => {
+      const { store, hook } = await setup();
+
+      act(() => hook.result.current.apply(retitle("Miasto dla ludzi")));
+      hook.unmount();
+      await act(() => vi.advanceTimersByTimeAsync(0));
+
+      expect(await storedTitle(store)).toBe("Miasto dla ludzi");
+    });
+  });
+
+  describe("when the editor is left with everything saved", () => {
+    it("writes nothing", async () => {
+      const { store, hook } = await setup();
+      const save = vi.spyOn(store, "save");
+
+      hook.unmount();
+      await act(() => vi.advanceTimersByTimeAsync(1000));
+
+      expect(save).not.toHaveBeenCalled();
+    });
+  });
+
   describe("when an operation changes nothing", () => {
     it("stays saved", async () => {
       const { hook } = await setup();
@@ -495,6 +537,74 @@ describe("useDraftAutosave()", () => {
         "failed",
         "in-review",
       ]);
+    });
+  });
+
+  describe("when the API does not take a send or a withdrawal", () => {
+    const refuseWith = (
+      store: ReturnType<typeof createMemoryDraftStore>,
+      action: "requestReview" | "withdraw",
+      error: "remote" | "unsupported-language",
+    ) => ({
+      ...store,
+      [action]: () => Promise.resolve({ ok: false as const, error }),
+    });
+
+    it.each([
+      "remote",
+      "unsupported-language",
+    ] as const)("keeps the draft saved and gives %s as the reason for a send", async (error) => {
+      const store = createMemoryDraftStore();
+
+      await store.create(createTestDraft());
+      const hook = renderHook(() =>
+        useDraftAutosave(
+          refuseWith(store, "requestReview", error),
+          createTestDraft(),
+        ),
+      );
+
+      let sent = true;
+      await act(async () => {
+        sent = await hook.result.current.requestReview();
+      });
+
+      expect(sent).toBe(false);
+      expect([
+        hook.result.current.status,
+        hook.result.current.error,
+        hook.result.current.draft.status,
+      ]).toEqual(["saved", error, "draft"]);
+    });
+
+    it("keeps the draft saved and waiting when a withdrawal is not taken", async () => {
+      const store = createMemoryDraftStore();
+
+      await store.create(createTestDraft());
+      const hook = renderHook(() =>
+        useDraftAutosave(
+          {
+            ...store,
+            withdraw: refuseWith(store, "withdraw", "remote").withdraw,
+          },
+          createTestDraft(),
+        ),
+      );
+
+      await act(async () => {
+        await hook.result.current.requestReview();
+      });
+      let withdrawn = true;
+      await act(async () => {
+        withdrawn = await hook.result.current.withdraw();
+      });
+
+      expect(withdrawn).toBe(false);
+      expect([
+        hook.result.current.status,
+        hook.result.current.error,
+        hook.result.current.draft.status,
+      ]).toEqual(["saved", "remote", "in_review"]);
     });
   });
 });

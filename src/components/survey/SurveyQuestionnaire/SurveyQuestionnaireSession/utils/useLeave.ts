@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useRef } from "react";
+import { use, useCallback, useEffect, useRef } from "react";
 
 import type { SurveySessionApi } from "@/types/survey";
 import { rememberOwnResult } from "@/utils/comparison/own-results/rememberOwnResult";
 import { getComparisonStorage } from "@/utils/comparison/people/getComparisonStorage";
+import { LocalSessionContext } from "@/utils/survey/session/localSessionContext";
 
 // `onLeave` of the screen: the stored session is removed, the result of that
 // session is remembered as handed in from this browser - a comparison opened
@@ -15,10 +16,14 @@ import { getComparisonStorage } from "@/utils/comparison/people/getComparisonSto
 // The session that was handed in is over once the screen is gone: a taker who
 // comes back to the quiz finds a new one, and nothing of it is stored until
 // they do something.
+//
+// A local run (`LocalSessionContext`) remembers nothing: its result exists
+// only on the screen that shows it.
 export const useLeave = (
   { session, leave, startOver }: SurveySessionApi,
   onResultOpen: (resultId: string) => void,
 ): (() => void) => {
+  const isLocal = use(LocalSessionContext) !== undefined;
   const hasLeft = useRef(false);
   const sessionId = session.id;
   const { surveyId } = session;
@@ -39,10 +44,14 @@ export const useLeave = (
 
     hasLeft.current = true;
     leave();
-    rememberOwnResult(getComparisonStorage(), {
-      surveyId,
-      resultId: sessionId,
-    });
+
+    if (!isLocal) {
+      rememberOwnResult(getComparisonStorage(), {
+        surveyId,
+        resultId: sessionId,
+      });
+    }
+
     onResultOpen(sessionId);
-  }, [leave, onResultOpen, sessionId, surveyId]);
+  }, [isLocal, leave, onResultOpen, sessionId, surveyId]);
 };

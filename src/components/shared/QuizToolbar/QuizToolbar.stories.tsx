@@ -1,0 +1,99 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { useState } from "react";
+import { fn, userEvent, within } from "storybook/test";
+import { INITIAL_VIEWPORTS } from "storybook/viewport";
+
+import { DEFAULT_QUIZ_FILTERS } from "@/constants/quiz-filters";
+import type { QuizFilters } from "@/types/quiz-filters";
+
+import { QuizToolbar } from "./QuizToolbar";
+import type { QuizToolbarProps } from "./QuizToolbar.types";
+
+// The counts of the catalogue of 13 quizzes.
+const COUNTS = {
+  resultKinds: { identity: 2, ideology: 11, party: 8, candidate: 1 },
+  lengths: { short: 6, medium: 5, long: 2 },
+};
+
+// The toolbar keeps no state: the story keeps the filters, so that every
+// control can be tried.
+const ToolbarWithState = ({
+  filters,
+  onChange,
+  ...props
+}: QuizToolbarProps) => {
+  const [current, setCurrent] = useState<QuizFilters>(filters);
+
+  return (
+    <QuizToolbar
+      {...props}
+      filters={current}
+      onChange={(change) => {
+        setCurrent((previous) => ({ ...previous, ...change }));
+        onChange(change);
+      }}
+    />
+  );
+};
+
+const meta = {
+  title: "Shared/QuizToolbar",
+  component: QuizToolbar,
+  render: (args) => <ToolbarWithState {...args} />,
+  parameters: {
+    viewport: { options: INITIAL_VIEWPORTS },
+  },
+  args: {
+    filters: DEFAULT_QUIZ_FILTERS,
+    counts: COUNTS,
+    resultCount: 13,
+    onChange: fn(),
+  },
+} satisfies Meta<typeof QuizToolbar>;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {};
+
+export const WithActiveFilters: Story = {
+  args: {
+    filters: {
+      ...DEFAULT_QUIZ_FILTERS,
+      query: "lata",
+      category: "social",
+      resultKinds: ["identity"],
+    },
+    resultCount: 2,
+  },
+};
+
+const openFilters: Story["play"] = async ({ canvasElement }) => {
+  await userEvent.click(
+    within(canvasElement).getByRole("button", { name: /^Filtry/ }),
+  );
+};
+
+export const FiltersOpen: Story = {
+  args: {
+    filters: { ...DEFAULT_QUIZ_FILTERS, resultKinds: ["identity"] },
+    resultCount: 2,
+  },
+  play: openFilters,
+};
+
+export const Phone: Story = {
+  globals: { viewport: { value: "iphone6" } },
+};
+
+export const PhoneWithActiveFilter: Story = {
+  args: WithActiveFilters.args,
+  globals: { viewport: { value: "iphone6" } },
+};
+
+export const PhoneSheet: Story = {
+  args: FiltersOpen.args,
+  globals: { viewport: { value: "iphone6" } },
+  play: openFilters,
+};

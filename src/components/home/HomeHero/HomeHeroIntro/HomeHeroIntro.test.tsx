@@ -1,9 +1,12 @@
-import { screen } from "@testing-library/react";
+import { fireEvent, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import type { QuizCatalogueFact } from "@/types/quiz-catalogue";
+import { renderInRoutes } from "@/utils/vitest/renderInRoutes";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
+import { stubReducedMotion } from "@/utils/vitest/stubReducedMotion";
+import { stubViewTransitions } from "@/utils/vitest/stubViewTransitions";
 
 import { HomeHeroIntro } from "./HomeHeroIntro";
 
@@ -79,6 +82,18 @@ describe("<HomeHeroIntro />", () => {
         screen.getByRole("link", { name: "Rozpocznij quiz" }),
       ).toHaveAttribute("href", "/surveys/mypolitics");
     });
+
+    it("starts it with the white 52 px pill of the start button, outlined in white on focus", () => {
+      renderIntro();
+
+      expect(screen.getByRole("link", { name: "Rozpocznij quiz" })).toHaveClass(
+        "group/start",
+        "h-13",
+        "bg-white",
+        "text-gi-primary",
+        "focus-visible:outline-white",
+      );
+    });
   });
 
   describe("given no facts", () => {
@@ -86,6 +101,39 @@ describe("<HomeHeroIntro />", () => {
       renderIntro([]);
 
       expect(screen.queryByRole("list")).not.toBeInTheDocument();
+    });
+  });
+
+  describe("when the quiz is started", () => {
+    let restore = () => undefined as void;
+
+    afterEach(() => {
+      restore();
+      vi.unstubAllGlobals();
+    });
+
+    it.each([
+      [false, 1],
+      [true, 0],
+    ])("with reduced motion %s, follows it with %i view transitions", async (isReduced, count) => {
+      stubReducedMotion(isReduced);
+      const transitions = stubViewTransitions();
+
+      restore = transitions.restore;
+      renderInRoutes(
+        <HomeHeroIntro
+          name="Quiz Tożsamościowy"
+          slug="mypolitics"
+          facts={FACTS}
+        />,
+        ["/surveys/:quizSlug"],
+      );
+      fireEvent.click(screen.getByRole("link", { name: "Rozpocznij quiz" }));
+
+      expect(
+        await screen.findByText("Arrived at /surveys/mypolitics"),
+      ).toBeInTheDocument();
+      expect(transitions.start).toHaveBeenCalledTimes(count);
     });
   });
 });

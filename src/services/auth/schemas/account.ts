@@ -16,6 +16,8 @@ export const accountResponseSchema = z.object({
   emailVerifiedAt: z.string().nullable(),
   signedInWith: z.enum(signInMethods).catch("password"),
   termsUpToDate: z.boolean(),
+  // Shown on the account page only: a date that cannot be read is left out.
+  termsAcceptedAt: z.string().min(1).nullish().catch(null),
   mfaEnabled: z.boolean(),
   roles: z
     .array(z.unknown())

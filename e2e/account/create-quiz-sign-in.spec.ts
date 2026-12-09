@@ -8,7 +8,8 @@ startWithDecidedConsent();
 
 // The account endpoints of the API are answered by mockAuthApi: Google signs
 // in at once and sends the browser back to the home page.
-const CREATE = "Stwórz własny";
+const CREATE = "Otwórz edytor";
+const EDITOR_PATH = /\/editor$/;
 const DIALOG = "Najpierw zaloguj się";
 const LINE = "Quiz zapiszemy na Twoim koncie. Pierwsze logowanie je zakłada.";
 
@@ -23,7 +24,7 @@ const openCreateDialog = async (page: Page) => {
 };
 
 test.describe("Feature: Asking for an account before creating a quiz", () => {
-  test('Scenario: A visitor signs in with Google from "Stwórz własny"', async ({
+  test(`Scenario: A visitor signs in with Google from "${CREATE}"`, async ({
     page,
   }) => {
     await mockAuthApi(page);
@@ -44,7 +45,7 @@ test.describe("Feature: Asking for an account before creating a quiz", () => {
       await dialog.getByRole("button", { name: "Kontynuuj z Google" }).click();
     });
 
-    await test.step("Then the API brings them back signed in, and creating asks for nothing more", async () => {
+    await test.step("Then the API brings them back signed in, and the editor opens without asking again", async () => {
       await expect(page).toHaveURL(/\/$/);
       await expect(
         page.getByRole("banner").getByRole("button", { name: "Ala Nowak" }),
@@ -54,6 +55,7 @@ test.describe("Feature: Asking for an account before creating a quiz", () => {
         .getByRole("button", { name: CREATE })
         .click();
       await expect(page.getByRole("dialog")).toBeHidden();
+      await expect(page).toHaveURL(EDITOR_PATH);
     });
   });
 
@@ -61,7 +63,7 @@ test.describe("Feature: Asking for an account before creating a quiz", () => {
     await mockAuthApi(page);
 
     const dialog =
-      await test.step('Given the dialog opened from "Stwórz własny" on a phone', async () => {
+      await test.step(`Given the dialog opened from "${CREATE}" on a phone`, async () => {
         await page.setViewportSize({ width: 360, height: 740 });
 
         return openCreateDialog(page);

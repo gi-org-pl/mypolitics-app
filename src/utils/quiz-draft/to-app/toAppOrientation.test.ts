@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-
 import type { OrientationDraft } from "@/types/quiz-draft";
+import { readAvatarConfig } from "@/utils/avatar/config/readAvatarConfig";
 
 import { toAppOrientation } from "./toAppOrientation";
 
@@ -98,6 +98,74 @@ describe("toAppOrientation()", () => {
           (kind) => toAppOrientation({ ...orientation, kind }, "pl", "pl").type,
         ),
       ).toEqual(["party", "ideology", "identity", "compass", "other", "other"]);
+    });
+  });
+
+  describe("given avatar keys", () => {
+    it("reads the avatar, falling back per key - the symbol to the best match for the name", () => {
+      const withAvatar: OrientationDraft = {
+        ...orientation,
+        config: [
+          ...orientation.config,
+          { key: "avatar.style", value: "01" },
+          { key: "avatar.part.face", value: "triangle" },
+        ],
+      };
+
+      expect(toAppOrientation(withAvatar, "pl", "pl").avatar).toEqual({
+        kind: "drawing",
+        config: readAvatarConfig(withAvatar.config, "bicycle"),
+      });
+      expect(toAppOrientation(withAvatar, "pl", "pl").avatar).toMatchObject({
+        config: { style: "01", symbol: "bicycle", parts: { face: "oval" } },
+      });
+    });
+
+    it("reads an emoji avatar in place of the drawing", () => {
+      expect(
+        toAppOrientation(
+          {
+            ...orientation,
+            config: [
+              { key: "avatar.style", value: "01" },
+              { key: "avatar.emoji", value: "\u{1f6b2}" },
+            ],
+          },
+          "pl",
+          "pl",
+        ).avatar,
+      ).toEqual({ kind: "emoji", emoji: "\u{1f6b2}" });
+    });
+  });
+
+  describe("given no avatar key", () => {
+    it("has no avatar - the image is drawn", () => {
+      expect(toAppOrientation(orientation, "pl", "pl").avatar).toBeUndefined();
+    });
+  });
+
+  describe("given avatar keys and a name no symbol fits, or no name", () => {
+    it("gives the default symbol", () => {
+      const keys = [{ key: "avatar.style", value: "05" }];
+
+      expect(
+        toAppOrientation(
+          {
+            ...orientation,
+            config: keys,
+            copies: [{ key: "name", lang: "pl", value: "Kot" }],
+          },
+          "pl",
+          "pl",
+        ).avatar,
+      ).toMatchObject({ config: { symbol: "eu" } });
+      expect(
+        toAppOrientation(
+          { ...orientation, config: keys, copies: [] },
+          "pl",
+          "pl",
+        ).avatar,
+      ).toMatchObject({ config: { symbol: "eu" } });
     });
   });
 });

@@ -6,7 +6,8 @@ import { PATHS } from "./paths";
 import { QUIZ_PROJECT_IDS } from "./quiz";
 
 // The pages search engines may index, as addresses inside the site: home,
-// the page of every quiz the app knows and the legal documents. The sitemap
+// the list of all quizzes, the page of every quiz the app knows and the
+// legal documents. The sitemap
 // lists exactly these, and each of them is prerendered, so the list of the
 // sitemap and the list of prerendered pages cannot drift apart. A quiz added
 // to `QUIZ_PROJECT_IDS` is added here without a change of this file; it also
@@ -15,6 +16,7 @@ import { QUIZ_PROJECT_IDS } from "./quiz";
 // `page-heads.ts` fails until both maps name the same quizzes.
 export const INDEXABLE_PATHS: readonly string[] = [
   PATHS.home,
+  PATHS.quizzes,
   ...Object.keys(QUIZ_PROJECT_IDS).map((slug) => PATHS.quiz(slug)),
   ...Object.values(LEGAL_DOCUMENT_PATHS),
 ];
@@ -51,6 +53,9 @@ export const AI_CRAWLERS: readonly string[] = [
 export const AI_CRAWLER_DISALLOWED_PATHS: readonly string[] = [
   PATHS.signIn(),
   PATHS.legacySignIn,
+  PATHS.signUp(),
+  PATHS.passwordReset,
+  PATHS.verifyEmail,
 ];
 
 // The link preview image of every quiz the app has a page for, drawn when the
@@ -60,13 +65,16 @@ export const SHARE_IMAGE_PATHS: readonly string[] = Object.keys(
 ).map((slug) => PATHS.quizShareImage(slug));
 
 // What is written out when the app is built: the indexable pages as HTML,
-// the sign-in page, which is not indexed but whose head - its title and its
+// the account pages, which are not indexed but whose head - its title and its
 // `noindex` - still has to reach a crawler that runs no scripts, the share
 // images and the files for language models. A result cannot be prerendered:
 // it is created after the build.
 export const PRERENDER_PATHS: readonly string[] = [
   ...INDEXABLE_PATHS,
   PATHS.signIn(),
+  PATHS.signUp(),
+  PATHS.passwordReset,
+  PATHS.verifyEmail,
   ...SHARE_IMAGE_PATHS,
   ...LLMS_PATHS,
 ];

@@ -1,9 +1,14 @@
 import { render } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+import { stubReducedMotion } from "@/utils/vitest/stubReducedMotion";
 
 import { QuizCardPlay } from "./QuizCardPlay";
 
 describe("<QuizCardPlay />", () => {
+  beforeEach(() => stubReducedMotion(false));
+  afterEach(() => vi.unstubAllGlobals());
+
   describe("on a tile", () => {
     it("is a white disc that gets a ring while the card is pointed at, hidden from assistive technology", () => {
       const { container } = render(<QuizCardPlay layout="tile" />);
@@ -11,9 +16,14 @@ describe("<QuizCardPlay />", () => {
 
       expect(mark).toHaveAttribute("aria-hidden", "true");
       expect(mark).toHaveClass("size-12", "bg-white", "group-hover:ring-5");
-      expect(mark?.querySelector("span")?.getAttribute("style")).toContain(
-        "mask-image",
-      );
+    });
+
+    it("holds the bars of the start button in the axis colours", () => {
+      const { container } = render(<QuizCardPlay layout="tile" />);
+
+      expect(
+        container.querySelector("[data-start-bars] .bg-mp-red"),
+      ).toBeInTheDocument();
     });
   });
 
@@ -30,12 +40,15 @@ describe("<QuizCardPlay />", () => {
   });
 
   describe("on a phone row", () => {
-    it("is a smaller disc in the brand's colour", () => {
+    it("is a smaller disc in the brand's colour, with no ring", () => {
       const { container } = render(<QuizCardPlay layout="row" />);
+      const mark = container.firstElementChild;
 
-      expect(container.firstElementChild).toHaveClass(
-        "size-10",
-        "bg-gi-primary",
+      expect(mark).toHaveClass("size-10", "bg-gi-primary");
+      expect(mark?.className).not.toContain("ring");
+      expect(container.querySelector("[data-start-bars]")).toHaveClass(
+        "h-3.5",
+        "w-3",
       );
     });
   });

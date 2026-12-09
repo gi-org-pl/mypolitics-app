@@ -437,6 +437,15 @@ test.describe("Feature: Questionnaire", () => {
       expect(api.linkRequests).toHaveLength(0);
     });
 
+    await test.step("And the result came revealed, as the end of the quiz", async () => {
+      // How the view came, as the app tells the stylesheet; the browser
+      // animates it where it has view transitions.
+      await expect(page.locator("html")).toHaveAttribute(
+        "data-page-transition",
+        "reveal",
+      );
+    });
+
     await test.step("And the result screen asked for the quiz the result names", async () => {
       // After the read of the questionnaire.
       expect(api.surveyRequests).toHaveLength(2);

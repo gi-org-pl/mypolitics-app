@@ -7,9 +7,9 @@ import {
   createTestDraft,
   ORIENTATION_A,
 } from "@/utils/quiz-draft/quizDraft.fixtures";
+import { EditorDraftScene } from "@/utils/vitest/editor/EditorDraftScene";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 import { EditorBasicsTab } from "./EditorBasicsTab";
-import { BasicsScene } from "./EditorBasicsTab.fixtures";
 
 const layers = vi.hoisted(() => [] as EditorDragAndDropProps[]);
 
@@ -22,11 +22,14 @@ vi.mock("@/components/editor/EditorDragAndDrop/EditorDragAndDrop", () => ({
 vi.mock("./BasicsDescription/BasicsDescription", () => ({
   BasicsDescription: () => <p>Opis</p>,
 }));
-vi.mock("./BasicsPool/BasicsPool", () => ({
-  BasicsPool: ({ groups }: { groups: { label: string }[] }) => (
-    <p>{`Orientacje: ${groups.map(({ label }) => label).join()}`}</p>
-  ),
-}));
+vi.mock(
+  "@/components/editor/EditorOrientationPool/EditorOrientationPool",
+  () => ({
+    EditorOrientationPool: ({ groups }: { groups: { label: string }[] }) => (
+      <p>{`Orientacje: ${groups.map(({ label }) => label).join()}`}</p>
+    ),
+  }),
+);
 vi.mock("./BasicsAxes/BasicsAxes", () => ({
   BasicsAxes: () => <p>Osie</p>,
 }));
@@ -39,9 +42,9 @@ vi.mock("./BasicsLanguages/BasicsLanguages", () => ({
 
 const setup = (draft: QuizDraft) =>
   renderWithI18n(
-    <BasicsScene draft={draft}>
+    <EditorDraftScene draft={draft}>
       <EditorBasicsTab />
-    </BasicsScene>,
+    </EditorDraftScene>,
   );
 
 describe("<EditorBasicsTab />", () => {

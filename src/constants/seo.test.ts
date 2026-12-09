@@ -17,6 +17,10 @@ describe("INDEXABLE_PATHS", () => {
     expect(INDEXABLE_PATHS).toContain("/");
   });
 
+  it("lists the list of all quizzes", () => {
+    expect(INDEXABLE_PATHS).toContain("/quizzes");
+  });
+
   it("lists the page of every quiz the app knows", () => {
     for (const slug of Object.keys(QUIZ_PROJECT_IDS)) {
       expect(INDEXABLE_PATHS).toContain(`/quizzes/${slug}`);
@@ -53,6 +57,10 @@ describe("PRERENDER_PATHS", () => {
     expect(PRERENDER_PATHS).toContain(PATHS.signIn());
   });
 
+  it("prerenders the registration page, so that its noindex is served", () => {
+    expect(PRERENDER_PATHS).toContain(PATHS.signUp());
+  });
+
   it("draws the share image of every quiz the app has a page for", () => {
     for (const slug of Object.keys(QUIZ_PROJECT_IDS)) {
       expect(PRERENDER_PATHS).toContain(`/quizzes/${slug}/share.png`);
@@ -75,7 +83,7 @@ describe("PRERENDER_PATHS", () => {
 
   it("prerenders nothing else", () => {
     expect(PRERENDER_PATHS).toHaveLength(
-      INDEXABLE_PATHS.length + 1 + SHARE_IMAGE_PATHS.length + LLMS_PATHS.length,
+      INDEXABLE_PATHS.length + 4 + SHARE_IMAGE_PATHS.length + LLMS_PATHS.length,
     );
   });
 });
@@ -105,7 +113,13 @@ describe("AI_CRAWLERS", () => {
 
 describe("AI_CRAWLER_DISALLOWED_PATHS", () => {
   it("closes sign-in to the crawlers of language models, and not the results", () => {
-    expect(AI_CRAWLER_DISALLOWED_PATHS).toEqual(["/sign-in", "/login"]);
+    expect(AI_CRAWLER_DISALLOWED_PATHS).toEqual([
+      "/sign-in",
+      "/login",
+      "/sign-up",
+      "/password-reset",
+      "/account/verify",
+    ]);
   });
 
   it("closes no page that may be indexed", () => {

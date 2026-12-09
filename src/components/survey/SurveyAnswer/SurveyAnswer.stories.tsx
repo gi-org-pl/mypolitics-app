@@ -98,3 +98,13 @@ export const WithShortcutShown: Story = {
     isShortcutShown: true,
   },
 };
+
+// A radio of a radio group, as the home page asks the first question: the
+// group moves the focus between its answers with the arrows.
+export const Radio: Story = {
+  args: {
+    type: "agree",
+    title: "Częściowo za",
+    radio: { isChecked: false, isFocusable: true },
+  },
+};
