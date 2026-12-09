@@ -5,7 +5,7 @@ import { QuizOrientationRowAvatar } from "./QuizOrientationRowAvatar";
 
 describe("<QuizOrientationRowAvatar />", () => {
   describe("given an orientation", () => {
-    it("draws its avatar at the given size under a half veil that lifts on a mouse's hover, on focus and while lit, not under a finger", () => {
+    it("draws its avatar at the given size under a half veil that lifts on a mouse's hover, and on focus, not under a finger and not while the row slides", () => {
       render(
         <QuizOrientationRowAvatar
           orientation={{
@@ -25,8 +25,10 @@ describe("<QuizOrientationRowAvatar />", () => {
         "opacity-50",
         "pointer-fine:group-hover:opacity-0",
         "group-has-focus-visible:opacity-0",
-        "group-data-[lit=true]/row:opacity-0",
       );
+      expect(
+        screen.getByTestId("quiz-orientation-veil").className,
+      ).not.toContain("lit");
       expect(screen.getByTestId("quiz-orientation-veil").className).not.toMatch(
         /(^|\s)(group-active|group-hover):/,
       );

@@ -20,7 +20,7 @@ const NARROW_WINDOW = { width: 360, height: 740 };
 
 // What the rows show - of the cards, of the phone rows' thumbnails and of
 // the featured pictures: the orientations of every row and whether it is
-// moving or lit. The orientations are told apart by their colours: a
+// moving. The orientations are told apart by their colours: a
 // picture that fails to load leaves its disc, so it changes nothing here.
 // Equal snapshots mean nothing moved.
 const snapshotRows = (page: Page) =>
@@ -31,7 +31,7 @@ const snapshotRows = (page: Page) =>
     .evaluateAll((tracks) =>
       tracks.map(
         (track) =>
-          `${track.className}|${track.closest("[data-lit]")?.getAttribute("data-lit") ?? ""}|${Array.from(
+          `${track.className}|${Array.from(
             track.querySelectorAll("[data-testid='orientation-avatar']"),
             (avatar) => avatar.getAttribute("style"),
           ).join(",")}`,
