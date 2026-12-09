@@ -526,14 +526,19 @@ test.describe("Feature: Results", () => {
       ).toBeVisible();
     });
 
-    await test.step("And the parties card says that there is no closest party, and lists none", async () => {
+    await test.step("And the parties card lists the parties linked to that identity, as the old site did", async () => {
       const parties = getModule(page, "Partie");
 
+      await expect(parties.getByText("Zieloni", { exact: true })).toBeVisible();
+      await expect(
+        parties.getByText("Nowa Lewica", { exact: true }),
+      ).toBeVisible();
+      await expect(parties.getByText("Prawica", { exact: true })).toHaveCount(
+        0,
+      );
       await expect(
         parties.getByText(NO_PARTY_LABEL, { exact: true }),
-      ).toBeVisible();
-      await expect(parties.getByText("Zieloni")).toHaveCount(0);
-      await expect(parties.getByRole("listitem")).toHaveCount(0);
+      ).toHaveCount(0);
     });
 
     await test.step("And nothing is cut on a narrow screen", async () => {
