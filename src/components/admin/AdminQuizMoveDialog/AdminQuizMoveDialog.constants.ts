@@ -1,8 +1,8 @@
 import type { MessageDescriptor } from "@lingui/core";
 import { msg } from "@lingui/core/macro";
 
+import closeIcon from "@/assets/icons/close.svg";
 import eyeOffIcon from "@/assets/icons/eye-off.svg";
-import xStrongIcon from "@/assets/icons/x-strong.svg";
 import type { AdminQuizMove } from "@/types/admin";
 
 export interface MoveDialogTexts {
@@ -43,7 +43,7 @@ export const MOVE_DIALOG_TEXTS: Record<AdminQuizMove, MoveDialogTexts> = {
 
 // The final moves: confirmed on the slide, with the icon of each.
 export const FINAL_MOVE_ICONS: Partial<Record<AdminQuizMove, string>> = {
-  reject: xStrongIcon,
+  reject: closeIcon,
   remove: eyeOffIcon,
 };
 
