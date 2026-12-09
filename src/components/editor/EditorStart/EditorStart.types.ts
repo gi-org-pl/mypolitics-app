@@ -2,7 +2,7 @@ import type { ApiReadResult } from "@/services/draft-store/utils/api-import/read
 import type { QuizDraftStore } from "@/types/draft-store";
 import type { DraftCopyPart, DraftList, QuizDraft } from "@/types/quiz-draft";
 
-export type StartMode = "blank" | "copy" | "file";
+export type StartMode = "blank" | "ai" | "copy" | "file";
 
 export interface EditorStartProps {
   store: QuizDraftStore;

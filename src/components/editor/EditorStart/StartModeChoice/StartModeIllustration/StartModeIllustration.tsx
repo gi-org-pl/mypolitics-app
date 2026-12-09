@@ -1,9 +1,9 @@
 import type { StartModeIllustrationProps } from "./StartModeIllustration.types";
 
 // The picture of a way to start, on a 72 px grey tile: an empty dashed page
-// for "Samodzielnie", a page laid over another for "Z innego quizu", a page
-// with an arrow coming in for "Z pliku". Decoration only: the card's name
-// says it.
+// for starting on one's own, a speech bubble with a spark for an AI
+// assistant, a page laid over another for a copy, a page with an arrow
+// coming in for a draft file. Decoration only: the card's name says it.
 export const StartModeIllustration = ({ mode }: StartModeIllustrationProps) => (
   <span
     aria-hidden
@@ -12,6 +12,26 @@ export const StartModeIllustration = ({ mode }: StartModeIllustrationProps) => (
     <span className="relative size-12">
       {mode === "blank" && (
         <span className="absolute top-1.5 left-1.5 size-9 rounded-lg border-2 border-dashed border-gi-dark-ash" />
+      )}
+      {mode === "ai" && (
+        <svg
+          viewBox="0 0 48 48"
+          className="size-12 text-gi-primary"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={2}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path
+            d="M10 9h28a4 4 0 0 1 4 4v17a4 4 0 0 1-4 4H22l-8 7v-7h-4a4 4 0 0 1-4-4V13a4 4 0 0 1 4-4Z"
+            className="fill-white"
+          />
+          <path
+            d="m24 14 2 5.5 5.5 2-5.5 2-2 5.5-2-5.5-5.5-2 5.5-2Z"
+            className="fill-current"
+          />
+        </svg>
       )}
       {mode === "copy" && (
         <>

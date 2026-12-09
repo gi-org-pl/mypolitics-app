@@ -47,7 +47,7 @@ for (const viewport of PATH_VIEWPORTS) {
 
       await test.step("And chooses the file on the start page of a new quiz", async () => {
         await openPage(page, "/editor/new");
-        await page.getByText("Z pliku", { exact: true }).click();
+        await page.getByText("Z pliku szkicu", { exact: true }).click();
         const chooser = page.waitForEvent("filechooser");
         await page.getByRole("button", { name: "Wybierz plik" }).click();
         await (await chooser).setFiles(file);

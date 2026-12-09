@@ -4,6 +4,10 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { createMemoryDraftStore } from "@/services/draft-store/client/createMemoryDraftStore";
 import type { QuizDraftStore } from "@/types/draft-store";
+import {
+  createAiDocument,
+  toReplyText,
+} from "@/utils/quiz-draft/ai/aiReply.fixtures";
 import { createReadySampleQuiz } from "@/utils/quiz-draft/sampleQuiz";
 import { mockResizeObserver } from "@/utils/vitest/mockResizeObserver";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
@@ -47,10 +51,10 @@ describe("<EditorStart />", () => {
   });
 
   describe("given no way chosen yet", () => {
-    it("shows the three ways, a dash in every row of the preview and no button", () => {
+    it("shows the four ways, a dash in every row of the preview and no button", () => {
       renderStart();
 
-      expect(screen.getAllByRole("radio")).toHaveLength(3);
+      expect(screen.getAllByRole("radio")).toHaveLength(4);
       expect(
         screen.getByRole("heading", { name: "Podgląd szkicu" }),
       ).toBeVisible();
@@ -182,6 +186,49 @@ describe("<EditorStart />", () => {
 
       expect(summary.id).not.toBe(sample.id);
       expect(onCreated).toHaveBeenCalledWith(summary.id);
+    });
+  });
+
+  describe("when the author starts with an AI assistant", () => {
+    it("says what is wrong with a reply that is not a quiz, and creates nothing", async () => {
+      const { user } = renderStart();
+
+      await user.click(screen.getByRole("radio", { name: /Z pomocą AI/ }));
+      await user.click(
+        screen.getByRole("textbox", { name: "Wklej odpowiedź AI" }),
+      );
+      await user.paste("Zacznijmy od tematu. O czym ma być quiz?");
+
+      expect(screen.getByRole("alert")).toHaveTextContent(
+        "W tej odpowiedzi nie ma quizu zapisanego w JSON.",
+      );
+      expect(
+        screen.getByRole("button", { name: "Utwórz szkic" }),
+      ).toBeDisabled();
+    });
+
+    it("previews the pasted quiz, counts it and stores it as a new draft", async () => {
+      const { store, onCreated, user } = renderStart();
+
+      await user.click(screen.getByRole("radio", { name: /Z pomocą AI/ }));
+      await user.click(
+        screen.getByRole("textbox", { name: "Wklej odpowiedź AI" }),
+      );
+      await user.paste(toReplyText(createAiDocument()));
+
+      expect(
+        screen.getByRole("region", { name: "Podgląd quizu z odpowiedzi AI" }),
+      ).toHaveTextContent("Jakie miasto chcesz?");
+      expect(summaryValue("Pytania")).toBe("3");
+      expect(summaryValue("Orientacje")).toBe("2");
+
+      await user.click(screen.getByRole("button", { name: "Utwórz szkic" }));
+      await waitFor(() => expect(onCreated).toHaveBeenCalledTimes(1));
+
+      const stored = await store.load(onCreated.mock.calls[0][0]);
+
+      expect(stored.ok && stored.draft.questions).toHaveLength(3);
+      expect(stored.ok && stored.draft.status).toBe("draft");
     });
   });
 
