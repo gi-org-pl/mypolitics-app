@@ -98,10 +98,13 @@ export const createPublishingDraftStore = (
       // A copy waiting for review is taken back first, and a copy that is a
       // draft then - or was sent back for fixes - is deleted from the
       // account, so it does not come back on the list as a draft of its own.
-      // A published, rejected or removed copy stays: the API keeps it. A
-      // copy the API does not take back or delete keeps the draft and its
-      // link, so deleting can be tried again; the list says the delete
-      // failed. Without a session the copy stays and the draft goes.
+      // A published, rejected or removed copy stays: the API keeps it. When
+      // the API cannot be reached, or does not take back a copy in review,
+      // the draft and its link stay, so deleting can be tried again; the
+      // list says the delete failed. When the API refuses the delete (the
+      // copy is no longer a draft, it is not this account's, or there is no
+      // session), the copy stays and the draft goes all the same - a retry
+      // would get the same answer.
       let copy = link;
 
       if (copy?.status === "in_review") {
@@ -118,7 +121,7 @@ export const createPublishingDraftStore = (
       if (copy && EDITABLE_PUBLICATION_STATUSES.includes(copy.status)) {
         const removed = await remote.remove(copy).catch(() => undefined);
 
-        if (!removed?.ok && removed?.error !== "signed-out")
+        if (!removed || (!removed.ok && removed.error === "unreachable"))
           throw new Error("The copy on the account was not deleted");
       }
       if (link) await links.remove(id).catch(() => undefined);

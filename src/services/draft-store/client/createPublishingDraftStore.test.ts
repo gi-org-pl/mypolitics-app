@@ -652,8 +652,8 @@ describe("createPublishingDraftStore()", () => {
 
     it.each<[string, (remote: ReturnType<typeof createRemote>) => void]>([
       [
-        "refuses",
-        (remote) => remote.remove.mockResolvedValue(failure("not-draft")),
+        "does not answer",
+        (remote) => remote.remove.mockResolvedValue(failure("unreachable")),
       ],
       [
         "cannot be reached",
@@ -671,10 +671,14 @@ describe("createPublishingDraftStore()", () => {
       expect(await loadStatus(local)).toBe("draft");
     });
 
-    it("deletes only the draft without a session", async () => {
+    it.each([
+      "signed-out",
+      "not-draft",
+      "forbidden",
+    ] as const)("deletes only the draft when the API refuses the delete (%s)", async (error) => {
       const { store, local, remote, map } = await setup();
       map.set(DRAFT_ID, link({ status: "draft" }));
-      remote.remove.mockResolvedValue(failure("signed-out"));
+      remote.remove.mockResolvedValue(failure(error));
 
       await store.remove(DRAFT_ID);
 
