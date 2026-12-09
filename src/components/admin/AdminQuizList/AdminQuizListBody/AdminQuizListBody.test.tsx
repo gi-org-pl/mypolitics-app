@@ -89,7 +89,7 @@ describe("<AdminQuizListBody />", () => {
 
   describe("given a search", () => {
     it("shows the quizzes of the page whose title contains it", () => {
-      renderBody({ search: "klimat" });
+      renderBody({ search: "klima" });
 
       expect(screen.getAllByRole("link")).toHaveLength(1);
       expect(screen.getByRole("link")).toHaveTextContent("Quiz o klimacie");
