@@ -204,7 +204,9 @@ export const RESULT_MODULE_VALUE_DEFINITIONS = {
     choices: ["all", "linked_to_leader"],
     fallback: "all",
   },
-  // Whether its rows are one list or one list per category.
+  // Whether its rows are one list or one list per category. A multi axis
+  // without grouping draws every axis on a row of its own; by category it puts
+  // the axes of a category behind the first of them.
   groupBy: { kind: "choice", choices: ["none", "category"], fallback: "none" },
   // The reference line on every bar of the module. The word `none` switches
   // it off.

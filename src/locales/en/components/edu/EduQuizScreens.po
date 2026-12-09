@@ -1,0 +1,62 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Kwestie moralne i ideowe były ważne, ale wiele wskazuje na to, że duże znaczenie miały też spory gospodarcze i ustrojowe między Północą a Południem."
+msgstr "Moral and ideological questions mattered, but much suggests that economic and constitutional disputes between the North and the South mattered a great deal too."
+
+msgid "Rewolucja"
+msgstr "Revolution"
+
+msgid "Walka"
+msgstr "Struggle"
+
+msgid "Interesy"
+msgstr "Interests"
+
+msgid "Twoje spojrzenie na historię"
+msgstr "Your view of history"
+
+msgid "Zdecydowanie się zgadzam"
+msgstr "Strongly agree"
+
+msgid "Zdecydowanie się nie zgadzam"
+msgstr "Strongly disagree"
+
+msgid "Pytanie z wyjaśnieniem tematu"
+msgstr "A question with an explanation of its topic"
+
+msgid "Ugoda"
+msgstr "Compromise"
+
+msgid "Zgadzam się"
+msgstr "Agree"
+
+msgid "Osie z koncepcji quizu „Historia” - robocze nazwy i przykładowe wartości."
+msgstr "Axes from the concept of the \"Historia\" quiz - working names and example values."
+
+msgid "Skuteczność"
+msgstr "Effectiveness"
+
+msgid "Ewolucja"
+msgstr "Evolution"
+
+msgid "Wynik na osiach quizu"
+msgstr "The result on the quiz's axes"
+
+msgid "Zasady"
+msgstr "Principles"
+
+msgid "Wojna secesyjna wybuchła głównie ze sporu o to, czy niewolnictwo jest moralnie dopuszczalne."
+msgstr "The American Civil War broke out mainly over whether slavery is morally acceptable."
+
+msgid "Idee"
+msgstr "Ideas"
+
+msgid "Nie zgadzam się"
+msgstr "Disagree"

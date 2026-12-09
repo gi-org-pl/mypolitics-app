@@ -121,28 +121,6 @@ test.describe("Feature: Sending a draft to the API for review", () => {
     });
   });
 
-  test("Scenario: The API does not take creators' quizzes yet", async ({
-    page,
-  }) => {
-    const api = await mockPublishApi(page, { creatorsAllowed: false });
-
-    await test.step("Given a signed-in creator with a ready draft", async () => {
-      await openReadyDraft(page);
-    });
-
-    await test.step("When the creator sends it for review", async () => {
-      await sendForReview(page);
-    });
-
-    await test.step("Then the draft waits in this browser, as before", async () => {
-      await expect(page.getByText("Quiz czeka na sprawdzenie")).toBeVisible();
-      expect(writesTo(api.writes, "POST", "/survey")).toHaveLength(1);
-      expect(
-        writesTo(api.writes, "PUT", `/survey/${SURVEY_ID}/status`),
-      ).toHaveLength(0);
-    });
-  });
-
   test("Scenario: An admin's draft is never written to the API", async ({
     page,
   }) => {
@@ -156,8 +134,13 @@ test.describe("Feature: Sending a draft to the API for review", () => {
       await sendForReview(page);
     });
 
-    await test.step("Then it waits in this browser and the API got nothing", async () => {
-      await expect(page.getByText("Quiz czeka na sprawdzenie")).toBeVisible();
+    await test.step("Then the line says an admin's account does not send, the draft stays a draft and the API got nothing", async () => {
+      await expect(
+        page.getByText(
+          "Nie wysłano: konto administratora nie wysyła quizów do sprawdzenia",
+        ),
+      ).toBeVisible();
+      await expect(titleField(page)).not.toHaveAttribute("readonly", "");
       expect(api.writes).toEqual([]);
     });
   });

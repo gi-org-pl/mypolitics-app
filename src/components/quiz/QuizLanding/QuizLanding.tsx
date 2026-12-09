@@ -1,5 +1,6 @@
 import { SurveyLoadStatus } from "@/types/survey";
 import { useQuizTransitionStyle } from "@/utils/page-transition/useQuizTransitionStyle";
+import { useDropStaleSurveyProgress } from "@/utils/survey/session/useDropStaleSurveyProgress";
 
 import { QuizLandingBand } from "../QuizLandingBand/QuizLandingBand";
 
@@ -17,6 +18,9 @@ import { QuizLandingLoading } from "./QuizLandingLoading/QuizLandingLoading";
 // and the browser follows the frame live while it grows: had the band taken
 // the place of the empty one in a new element, the quiz read during the
 // transition would cut it short.
+//
+// Once the quiz is read, the progress stored for it is checked against it, so
+// a start button never offers to continue a quiz that has changed.
 export const QuizLanding = ({
   load,
   slug,
@@ -24,6 +28,10 @@ export const QuizLanding = ({
   onRetry,
 }: QuizLandingProps) => {
   const transitionStyle = useQuizTransitionStyle(slug, "landing");
+
+  useDropStaleSurveyProgress(
+    load.status === SurveyLoadStatus.Ready ? load.survey : undefined,
+  );
 
   return (
     <div className="flex w-full flex-col">

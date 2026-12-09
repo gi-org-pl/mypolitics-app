@@ -347,6 +347,34 @@ export const SingleAxisGroup: Story = {
   },
 };
 
+// A quiz whose axes are not grouped: every axis is a group of its own, with
+// no name, as the migrated quizzes draw their axes.
+export const UngroupedAxes: Story = {
+  args: {
+    title: "Osie poglądów",
+    groups: [
+      createAxis(
+        "economy",
+        ["Leseferyzm", "#4C93B2", 27],
+        ["Interwencjonizm", "#B24C4C", 48],
+        0,
+      ),
+      createAxis(
+        "society",
+        ["Progresywizm", "#854CB2", 43],
+        ["Tradycjonalizm", "#B2834C", 38],
+        1,
+      ),
+      createAxis(
+        "ecology",
+        ["Ekologia", "#4CB25C", 50],
+        ["Industrializm", "#6D6875", 20],
+        2,
+      ),
+    ].map((axis) => ({ axes: [axis] })),
+  },
+};
+
 export const Tie: Story = {
   args: {
     groups: [

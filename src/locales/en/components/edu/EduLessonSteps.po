@@ -1,0 +1,35 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Uczniowie odpowiadają sami, we własnym tempie. Każde pytanie ma wyjaśnienie tematu."
+msgstr "Students answer on their own, at their own pace. Every question explains its topic."
+
+msgid "Wybierasz cel lekcji i quiz, rozwiązujesz go sam, sprawdzasz, czy uczniowie mają telefony lub komputery."
+msgstr "You choose the aim of the lesson and the quiz, take the quiz yourself and check that students have phones or computers."
+
+msgid "Lekcja z quizem krok po kroku"
+msgstr "A lesson with a quiz, step by step"
+
+msgid "Przygotowanie"
+msgstr "Preparation"
+
+msgid "Quiz - ok. 10 minut"
+msgstr "The quiz - about 10 minutes"
+
+msgid "Wprowadzenie"
+msgstr "Introduction"
+
+msgid "Omówienie wyników"
+msgstr "Discussing the results"
+
+msgid "Rozmawiacie o pytaniach, które były trudne, i o różnych stanowiskach - bez wskazywania, które jest właściwe."
+msgstr "You talk about the questions that were hard and about different positions - without saying which one is right."
+
+msgid "Mówisz, po co jest quiz i że nikt nie będzie oceniany za poglądy. Ustalacie zasady rozmowy."
+msgstr "You explain what the quiz is for and that nobody is graded for their views. You agree on the rules of the conversation."

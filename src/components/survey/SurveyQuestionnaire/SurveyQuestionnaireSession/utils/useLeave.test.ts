@@ -43,10 +43,10 @@ describe("useLeave()", () => {
 
       act(() => result.current.session.skipCategories());
 
-      expect(sessionStorage.getItem(storageKey)).not.toBeNull();
+      expect(localStorage.getItem(storageKey)).not.toBeNull();
 
       onResultOpen.mockImplementation(() => {
-        stored.push(sessionStorage.getItem(storageKey));
+        stored.push(localStorage.getItem(storageKey));
       });
       act(() => result.current.leave());
 
@@ -123,9 +123,7 @@ describe("useLeave()", () => {
       act(() => result.current.leave());
       unmount();
 
-      expect(
-        sessionStorage.getItem(getSessionStorageKey(survey.id)),
-      ).toBeNull();
+      expect(localStorage.getItem(getSessionStorageKey(survey.id))).toBeNull();
     });
 
     it("can leave again from the new session", () => {
@@ -154,12 +152,12 @@ describe("useLeave()", () => {
       act(() => result.current.session.skipCategories());
 
       const { session } = result.current.session;
-      const stored = sessionStorage.getItem(storageKey);
+      const stored = localStorage.getItem(storageKey);
 
       unmount();
 
       expect(getSurveySessionStore(survey).getState()).toEqual(session);
-      expect(sessionStorage.getItem(storageKey)).toBe(stored);
+      expect(localStorage.getItem(storageKey)).toBe(stored);
       expect(stored).not.toBeNull();
     });
   });

@@ -80,6 +80,10 @@ const renderHandIn = () => {
 describe("useResultHandIn()", () => {
   beforeEach(() => {
     vi.useFakeTimers();
+    // jsdom tells other windows of every write to the storage with a timer of
+    // its own, which the counts of timers below would take for the hand-in.
+    // Nothing here reads the stored record.
+    vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => undefined);
     createResultMock.mockResolvedValue(CreateResultOutcome.Stored);
     getResultMock.mockResolvedValue(toResult(false));
   });
@@ -87,6 +91,7 @@ describe("useResultHandIn()", () => {
   afterEach(() => {
     vi.useRealTimers();
     vi.resetAllMocks();
+    vi.restoreAllMocks();
     sessionStorage.clear();
   });
 

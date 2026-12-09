@@ -58,10 +58,14 @@ describe("getAxisGroups()", () => {
   });
 
   describe("given a record that does not group", () => {
-    it("returns one group with no name holding every axis, in the author's order", () => {
+    it("returns one group with no name per axis, in the author's order", () => {
       expect(
         getGroups(["society-axis", "loose", "economy-axis"], "none"),
-      ).toEqual([[undefined, ["society-axis", "loose", "economy-axis"]]]);
+      ).toEqual([
+        [undefined, ["society-axis"]],
+        [undefined, ["loose"]],
+        [undefined, ["economy-axis"]],
+      ]);
     });
   });
 

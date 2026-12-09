@@ -19,8 +19,9 @@ import { useSideRows } from "./utils/useSideRows";
 // arrow at that end of the axis's row. The compass is the one module where
 // the mark of a side does not open the card of an orientation: a side may
 // hold several orientations, and together they make its value. The dialog
-// lists them as the rows of a ranking, the one that pulled furthest first,
-// each bar its share of the side's value; a row's own mark still opens the
+// lists them as the rows of a ranking, the strongest influence first, each
+// bar the taker's own score in the orientation and each tag its influence on
+// the axis, which add up to the side's value; a row's own mark still opens the
 // card of its orientation. Closing hands the focus back to the arrow.
 export const NolanSideDialog = ({
   axisName,

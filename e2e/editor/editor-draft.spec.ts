@@ -9,6 +9,7 @@ import {
   READY_DRAFT_ID,
   readyDraft,
 } from "./draft.fixture";
+import { mockPublishApi } from "./mockPublishApi";
 import { seedDrafts } from "./seedDrafts";
 
 startWithDecidedConsent();
@@ -85,7 +86,8 @@ test.describe("Feature: A draft in the editor", () => {
   test("Scenario: An author sends a ready draft for review and withdraws it", async ({
     page,
   }) => {
-    // Given a draft with nothing left to do
+    // Given a signed-in creator's draft with nothing left to do
+    await mockPublishApi(page);
     await openDraft(page, READY_DRAFT_ID);
 
     // When the author sends it and confirms

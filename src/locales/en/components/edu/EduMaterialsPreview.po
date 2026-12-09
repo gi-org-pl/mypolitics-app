@@ -1,0 +1,101 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Dla kogo"
+msgstr "Who it is for"
+
+msgid "Materiały"
+msgstr "Materials"
+
+msgid "Do zaprojektowania przez grafika - treść plakatu jest w przygotowaniu."
+msgstr "To be designed by a graphic designer - the poster's content is being prepared."
+
+msgid "Quiz na telefonach, zbiorcze wyniki, rozmowa o trudnych pytaniach"
+msgstr "A quiz on phones, the combined results, a talk about the hard questions"
+
+msgid "Karta pracy do każdego scenariusza: wiedza, zadanie z tabelą i własna opinia ucznia."
+msgstr "A worksheet for every lesson plan: knowledge, a task with a table and the student's own opinion."
+
+msgid "Wymień siedem państw, z którymi Polska graniczy lądowo."
+msgstr "Name the seven countries that share a land border with Poland."
+
+msgid "Scenariusz: cele, przebieg 45 minut, pytania do dyskusji, materiały i bibliografia."
+msgstr "Lesson plan: aims, the course of 45 minutes, questions for discussion, materials and bibliography."
+
+msgid "Przebieg"
+msgstr "Course"
+
+msgid "Quiz myPolitics"
+msgstr "myPolitics quiz"
+
+msgid "Karta pracy"
+msgstr "Worksheet"
+
+msgid "Czas"
+msgstr "Time"
+
+msgid "Zadanie 5. Podsumowanie lekcji"
+msgstr "Task 5. Lesson summary"
+
+msgid "Zadanie 3. Prawda czy fałsz?"
+msgstr "Task 3. True or false?"
+
+msgid "Cele lekcji"
+msgstr "Lesson aims"
+
+msgid "Szkic treści"
+msgstr "Content draft"
+
+msgid "Zadanie 1. Sprawdź swoją wiedzę!"
+msgstr "Task 1. Check your knowledge!"
+
+msgid "Plakat edukacyjny"
+msgstr "Educational poster"
+
+msgid "Klasa VIII szkoły podstawowej"
+msgstr "Primary school, year 8"
+
+msgid "Sprawy międzynarodowe"
+msgstr "International affairs"
+
+msgid "Polska i jej sąsiedzi"
+msgstr "Poland and its neighbours"
+
+msgid "Zadanie 4. Wyraź własną opinię"
+msgstr "Task 4. Give your own opinion"
+
+msgid "Scenariusz 1: Polska i jej sąsiedzi"
+msgstr "Lesson plan 1: Poland and its neighbours"
+
+msgid "Zintegrowana Platforma Edukacyjna, podstawa programowa WOS"
+msgstr "Integrated Education Platform, the civics core curriculum"
+
+msgid "Co dostajesz do lekcji"
+msgstr "What you get for the lesson"
+
+msgid "Temat z podstawy WOS"
+msgstr "Civics curriculum topic"
+
+msgid "45 min"
+msgstr "45 min"
+
+msgid "Mapy sąsiadów Polski, członków UE i NATO"
+msgstr "Maps of Poland's neighbours and of the EU and NATO members"
+
+msgid "Zadanie 2. Polska i organizacje międzynarodowe"
+msgstr "Task 2. Poland and international organisations"
+
+msgid "Zrozumienie znaczenia relacji Polski z sąsiadami i roli współpracy międzynarodowej"
+msgstr "Understanding Poland's relations with its neighbours and the role of international cooperation"
+
+msgid "Bibliografia"
+msgstr "Bibliography"
+
+msgid "Plakat do klasy i infografiki do wyświetlenia na lekcji."
+msgstr "A poster for the classroom and infographics to show in class."

@@ -1,3 +1,4 @@
+import { StartButtonContinueIcon } from "./StartButtonContinueIcon/StartButtonContinueIcon";
 import {
   BAR_CLASS_NAMES,
   BAR_COLOR_CLASS_NAMES,
@@ -8,7 +9,8 @@ import {
 import type { StartButtonIconProps } from "./StartButtonIcon.types";
 import { StartButtonPlayIcon } from "./StartButtonPlayIcon/StartButtonPlayIcon";
 
-// The play triangle with the three bars of the myPolitics sign hidden behind
+// The play triangle - or, for a quiz already begun, the continue icon in its
+// place - with the three bars of the myPolitics sign hidden behind
 // it, in the colours of the colour logomark that stand out on the button.
 // Still, it is the plain triangle, a pixel right of the middle, where it
 // looks centred.
@@ -16,11 +18,13 @@ export const StartButtonIcon = ({
   placement,
   tone,
   isStill,
+  isContinue = false,
 }: StartButtonIconProps) => {
+  const Icon = isContinue ? StartButtonContinueIcon : StartButtonPlayIcon;
   const sizeClassName = TRIANGLE_SIZE_CLASS_NAMES[placement];
 
   if (isStill) {
-    return <StartButtonPlayIcon className={`ml-0.5 ${sizeClassName}`} />;
+    return <Icon className={`ml-0.5 ${sizeClassName}`} />;
   }
 
   const colorClassNames = BAR_COLOR_CLASS_NAMES[tone];
@@ -39,7 +43,7 @@ export const StartButtonIcon = ({
           />
         ))}
       </span>
-      <StartButtonPlayIcon className={`absolute inset-0 ${sizeClassName}`} />
+      <Icon className={`absolute inset-0 ${sizeClassName}`} />
     </span>
   );
 };

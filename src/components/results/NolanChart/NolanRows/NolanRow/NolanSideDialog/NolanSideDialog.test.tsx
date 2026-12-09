@@ -66,7 +66,7 @@ describe("<NolanSideDialog />", () => {
   });
 
   describe("given a side with one orientation", () => {
-    it("describes the side by its value and lists the orientation with it, without a badge", () => {
+    it("describes the side by its value and lists the orientation with its score and influence", () => {
       renderDialog();
 
       expect(screen.getByRole("dialog")).toHaveAccessibleDescription(
@@ -74,34 +74,36 @@ describe("<NolanSideDialog />", () => {
       );
       expect(getRowNames()).toHaveLength(1);
       expect(screen.getByText("Wolny rynek")).toBeInTheDocument();
-      expect(screen.queryByTestId("ranked-row-badge")).not.toBeInTheDocument();
+      expect(screen.getByTestId("ranked-row-badge")).toHaveTextContent(
+        "Wpływ na oś: 21%",
+      );
     });
   });
 
   describe("given a side with several orientations", () => {
-    it("lists them all, the one that pulled furthest first, each with the taker's own score", () => {
+    it("lists them all, the strongest influence first, each tagged with its influence on the axis", () => {
       renderDialog({ pole: SEVERAL });
 
       const rows = getRowNames();
 
       expect(rows).toHaveLength(3);
       expect(rows[0]).toContain("Niskie podatki");
-      expect(rows[0]).toContain("Twój wynik: 45%");
+      expect(rows[0]).toContain("Wpływ na oś: 15%");
       expect(rows[1]).toContain("Wolny rynek");
       expect(rows[2]).toContain("Własność prywatna");
       expect(screen.getByRole("dialog")).toHaveAccessibleDescription(
-        "Po tej stronie osi „gospodarczo” masz 30% punktów. Każda z tych orientacji dokłada do nich swoją część.",
+        "Po tej stronie osi „gospodarczo” masz 30% punktów. Wpływ poszczególnych orientacji na oś sumuje się do tej liczby.",
       );
     });
 
-    it("draws each bar as the orientation's pull", () => {
+    it("draws each bar as the taker's own score in the orientation", () => {
       renderDialog({ pole: SEVERAL });
 
       const [first] = within(
         screen.getByTestId("nolan-side-rows"),
       ).getAllByRole("img");
 
-      expect(first).toHaveAccessibleName("Niskie podatki: 15%");
+      expect(first).toHaveAccessibleName("Niskie podatki: 45%");
     });
   });
 

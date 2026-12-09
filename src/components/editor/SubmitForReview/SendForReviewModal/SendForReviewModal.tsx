@@ -13,9 +13,8 @@ import {
 import { ReviewCheck } from "./ReviewCheck/ReviewCheck";
 import type { SendForReviewModalProps } from "./SendForReviewModal.types";
 
-// "Wysłać quiz do sprawdzenia?": what the review checks, that the quiz is
-// locked until the decision and can be withdrawn, and - until accounts
-// come - that sending changes the quiz in this browser only.
+// "Wysłać quiz do sprawdzenia?": what the review checks, and that the quiz
+// is locked until the decision and can be withdrawn.
 export const SendForReviewModal = ({
   isOpen,
   isSending,
@@ -76,12 +75,6 @@ export const SendForReviewModal = ({
             <Trans>
               Do czasu decyzji quiz jest zablokowany. Jeśli zechcesz coś
               poprawić, wycofaj go - wróci do szkicu.
-            </Trans>
-          </p>
-          <p className="text-gi-primary/60">
-            <Trans>
-              Na razie wysłanie zmienia stan quizu tylko w tej przeglądarce. Do
-              sprawdzających quiz trafi, gdy pojawią się konta.
             </Trans>
           </p>
         </div>
