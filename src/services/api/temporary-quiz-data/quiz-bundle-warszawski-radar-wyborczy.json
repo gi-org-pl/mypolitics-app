@@ -70,7 +70,7 @@
           "pl": "Tobiasz Bocheński"
         },
         "description": {
-          "pl": "Tobiasz Bocheński"
+          "pl": "Polityk Prawa i Sprawiedliwości, w latach 2019-2023 wojewoda łódzki, następnie wojewoda mazowiecki. W wyborach samorządowych w 2024 roku był kandydatem PiS na prezydenta Warszawy."
         },
         "color": "#133970",
         "logoUrl": "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-bochenski_058334a9df.png",
@@ -84,7 +84,7 @@
           "pl": "Magdalena Biejat"
         },
         "description": {
-          "pl": "Magdalena Biejat"
+          "pl": "Senatorka związana z partią Razem, wicemarszałkini Senatu. W wyborach samorządowych w 2024 roku kandydowała na prezydenta Warszawy z poparciem komitetu Lewicy."
         },
         "color": "#B5123F",
         "logoUrl": "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-biejat_6a5bce9957.png",
@@ -98,7 +98,7 @@
           "pl": "Przemysław Wipler"
         },
         "description": {
-          "pl": "Przemysław Wipler"
+          "pl": "Poseł, działacz Konfederacji, wcześniej związany ze środowiskiem KoLiber i partią KORWiN. W 2024 roku kandydował na prezydenta Warszawy z komitetu Konfederacja i Bezpartyjni Samorządowcy."
         },
         "color": "#15253F",
         "logoUrl": "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-wipler_5f09d6c415.png",
@@ -112,7 +112,7 @@
           "pl": "Janusz Korwin-Mikke"
         },
         "description": {
-          "pl": "Janusz Korwin-Mikke"
+          "pl": "Wieloletni polityk wolnorynkowy i konserwatywny, założyciel partii KORWiN, były poseł i europoseł. W wyborach samorządowych w 2024 roku kandydował na prezydenta Warszawy."
         },
         "color": "#0A0428",
         "logoUrl": "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-korwin_4d26147959.png",
@@ -126,7 +126,7 @@
           "pl": "Romuald Starosielec"
         },
         "description": {
-          "pl": "Romuald Starosielec"
+          "pl": "Publicysta i działacz prawicowy. W wyborach samorządowych w 2024 roku kandydował na prezydenta Warszawy z komitetu Ruch Naprawy Polski."
         },
         "color": "#86181B",
         "logoUrl": "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-starosielec_a44ca00ac7.png?315042.1999999881",
@@ -1636,6 +1636,34 @@
           "value": {
             "pl": "Kandydaci",
             "en": "Candidates"
+          }
+        }
+      ]
+    },
+    {
+      "type": "horizontal_bar",
+      "position": 2,
+      "column": "end",
+      "orientationIds": [
+        "6604a66a-7ccf-4d00-8008-165904000000",
+        "6604a675-7ccf-4d00-8008-165908000000",
+        "6604a67d-7ccf-4d00-8008-16590b000000",
+        "6604a683-7ccf-4d00-8008-165971000000",
+        "6604a690-7ccf-4d00-8008-16598b000000"
+      ],
+      "axisIds": [],
+      "config": [
+        {
+          "key": "groupBy",
+          "value": "category"
+        }
+      ],
+      "copies": [
+        {
+          "key": "title",
+          "value": {
+            "pl": "Kategorie",
+            "en": "Categories"
           }
         }
       ]

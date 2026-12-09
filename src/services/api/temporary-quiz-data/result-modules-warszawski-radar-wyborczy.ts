@@ -3,8 +3,9 @@ import type { OwnResultModule } from "@/types/results";
 // The result modules of the Warsaw election radar of 2024 (slug
 // `warszawski-radar-wyborczy`), a quiz the API does not have yet and the mock
 // serves (`quiz-bundle-warszawski-radar-wyborczy.json`): the header over the
-// five candidates for mayor the answers of the quiz point at, and the five
-// candidates. Every identifier is made from the old site's (`toMockId`). The
+// five candidates for mayor the answers of the quiz point at, the five
+// candidates, and the candidates by category (as the presidential quiz ranks
+// its candidates). Every identifier is made from the old site's (`toMockId`). The
 // comment beside an identifier says which record it is.
 export const TEMPORARY_WARSZAWSKI_RADAR_WYBORCZY_RESULT_MODULES: OwnResultModule[] =
   [
@@ -46,6 +47,35 @@ export const TEMPORARY_WARSZAWSKI_RADAR_WYBORCZY_RESULT_MODULES: OwnResultModule
           value: {
             pl: "Kandydaci",
             en: "Candidates",
+          },
+        },
+      ],
+    },
+    {
+      id: "5fa6caf1-760a-483a-9ddb-f2735524698c", // its candidates by category
+      type: "horizontal_bar",
+      position: 2,
+      column: "end",
+      orientationIds: [
+        "6604a66a-7ccf-4d00-8008-165904000000",
+        "6604a675-7ccf-4d00-8008-165908000000",
+        "6604a67d-7ccf-4d00-8008-16590b000000",
+        "6604a683-7ccf-4d00-8008-165971000000",
+        "6604a690-7ccf-4d00-8008-16598b000000",
+      ],
+      axisIds: [],
+      config: [
+        {
+          key: "groupBy",
+          value: "category",
+        },
+      ],
+      copies: [
+        {
+          key: "title",
+          value: {
+            pl: "Kategorie",
+            en: "Categories",
           },
         },
       ],
