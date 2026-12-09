@@ -142,39 +142,15 @@ describe("createPublishingDraftStore()", () => {
     });
   });
 
-  describe("requestReview() given a person the API cannot take from yet", () => {
-    it.each([
-      "signed-out",
-      "admin",
-      "forbidden",
-    ] as const)("degrades to the browser's review for %s", async (error) => {
-      const { store, local, remote } = await setup();
-      remote.publish.mockResolvedValue(failure(error));
-
-      await expect(store.requestReview(DRAFT_ID, 0)).resolves.toEqual({
-        ok: true,
-        revision: 1,
-      });
-      expect(await loadStatus(local)).toBe("in_review");
-    });
-
-    it("keeps what is left of a send that broke off", async () => {
-      const { store, remote, map } = await setup();
-      const left = link({ status: "draft" });
-      remote.publish.mockResolvedValue(failure("forbidden", left));
-
-      await store.requestReview(DRAFT_ID, 0);
-
-      expect(map.get(DRAFT_ID)).toBe(left);
-    });
-  });
-
   describe("requestReview() given a send the API did not take", () => {
     it.each([
       ["unreachable", "remote"],
       ["refused", "remote"],
       ["not-draft", "remote"],
+      ["forbidden", "remote"],
       ["language", "unsupported-language"],
+      ["signed-out", "signed-out"],
+      ["admin", "admin-account"],
     ] as const)("answers %s as %s and leaves the draft a draft", async (error, expected) => {
       const { store, local, remote } = await setup();
       remote.publish.mockResolvedValue(failure(error));
