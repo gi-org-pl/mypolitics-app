@@ -17,6 +17,7 @@ const meta = {
     state: createStoryState(),
     loadPreview: loadStoryPreview,
     copyToDevice: fn(async () => undefined),
+    startNewVersion: fn(async () => undefined),
     operations: {
       duplicate: fn(async () => true),
       exportFile: fn(async () => true),

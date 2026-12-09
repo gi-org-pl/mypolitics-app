@@ -33,6 +33,15 @@ export const quizStatusChangeSchema = z.object({
   reviewNote: z.string().nullable(),
 });
 
+// The answer to starting a new version of a published quiz: the new draft
+// (only its id is read), or - refused because one is already in progress or
+// published - the id of that version.
+export const newVersionSchema = z.object({ id: z.string().min(1) });
+
+export const newVersionConflictSchema = z.object({
+  context: z.object({ newVersionId: z.string().min(1) }),
+});
+
 // The public statistics of a quiz: only the count of all results is read.
 export const quizStatsSchema = z.object({
   total: z.number().int().nonnegative(),

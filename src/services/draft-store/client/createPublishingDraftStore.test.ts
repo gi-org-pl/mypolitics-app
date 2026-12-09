@@ -67,6 +67,11 @@ const statusOf = (overrides: Partial<RemoteStatus> = {}): RemoteStatus => ({
   ...overrides,
 });
 
+const createLinksAndLocal = () => ({
+  local: createMemoryDraftStore(),
+  ...createLinks(),
+});
+
 const setup = async ({ isSent = false }: { isSent?: boolean } = {}) => {
   const local = createMemoryDraftStore();
   const remote = createRemote();
@@ -718,6 +723,62 @@ describe("createPublishingDraftStore()", () => {
       await store.remove(DRAFT_ID);
 
       expect(await loadStatus(local)).toBe("not-found");
+    });
+  });
+
+  describe("createLinked()", () => {
+    it("creates the draft and links it to the survey it continues", async () => {
+      const { local, links, map } = createLinksAndLocal();
+      const store = createPublishingDraftStore(local, createRemote(), links);
+      const draft = { ...createTestDraft(), id: "d-new" };
+
+      await expect(store.createLinked?.(draft, "s-new")).resolves.toMatchObject(
+        { ok: true },
+      );
+      expect(await local.load("d-new")).toMatchObject({ ok: true });
+      expect(map.get("d-new")).toMatchObject({
+        draftId: "d-new",
+        surveyId: "s-new",
+        status: "draft",
+      });
+    });
+
+    it("links nothing when the draft cannot be stored", async () => {
+      const { local, links, map } = createLinksAndLocal();
+      const store = createPublishingDraftStore(local, createRemote(), links);
+
+      await local.create(createTestDraft());
+
+      await expect(
+        store.createLinked?.(createTestDraft(), "s-new"),
+      ).resolves.toMatchObject({ ok: false });
+      expect(map.size).toBe(0);
+    });
+
+    it("keeps no draft when the link cannot be stored", async () => {
+      const { local, links } = createLinksAndLocal();
+      links.put.mockRejectedValue(new Error("storage"));
+      const store = createPublishingDraftStore(local, createRemote(), links);
+
+      await expect(
+        store.createLinked?.(createTestDraft(), "s-new"),
+      ).resolves.toEqual({ ok: false, error: "storage" });
+      expect(await local.load(DRAFT_ID)).toMatchObject({ ok: false });
+    });
+
+    it("keeps no draft the API could not hold", async () => {
+      const { local, links, map } = createLinksAndLocal();
+      const store = createPublishingDraftStore(local, createRemote(), links);
+      const draft = createTestDraft();
+
+      await expect(
+        store.createLinked?.(
+          { ...draft, languages: { default: "de", supported: ["de"] } },
+          "s-new",
+        ),
+      ).resolves.toEqual({ ok: false, error: "unsupported-language" });
+      expect(await local.load(DRAFT_ID)).toMatchObject({ ok: false });
+      expect(map.size).toBe(0);
     });
   });
 

@@ -3,6 +3,7 @@ import { msg } from "@lingui/core/macro";
 
 import copyIcon from "@/assets/icons/copy.svg";
 import downloadIcon from "@/assets/icons/download.svg";
+import pencilIcon from "@/assets/icons/pencil.svg";
 import playIcon from "@/assets/icons/play.svg";
 import sendIcon from "@/assets/icons/send.svg";
 import trashIcon from "@/assets/icons/trash.svg";
@@ -18,8 +19,10 @@ import type { MyQuizMenuItem } from "../MyQuizMenu.types";
 // be taken back instead of deleted. A quiz of the account can be sent for
 // review or taken back - the only status changes the API leaves to its
 // owner - and copied into this browser; a draft of the account, also one
-// sent back for fixes, can be deleted. Nothing that has no address yet
-// (the page of an approved quiz, sharing it) is offered.
+// sent back for fixes, can be deleted, and a published one can be edited
+// as a new version, which keeps taking answers until the new one is
+// published. Nothing that has no address yet (the page of an approved quiz,
+// sharing it) is offered.
 export const getMyQuizMenuItems = (
   quiz: MyQuiz,
   i18n: I18n,
@@ -83,6 +86,17 @@ export const getMyQuizMenuItems = (
       return [send(i18n._(msg`Wyślij ponownie`)), copy, remove];
     case "in-review":
       return [withdraw, copy];
+    case "published":
+    case "unlisted":
+      return [
+        {
+          key: "new-version",
+          icon: pencilIcon,
+          label: i18n._(msg`Edytuj jako nową wersję`),
+          onSelect: () => handlers.onNewVersion(quiz),
+        },
+        copy,
+      ];
     default:
       return [copy];
   }

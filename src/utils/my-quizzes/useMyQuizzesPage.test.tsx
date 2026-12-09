@@ -2,6 +2,7 @@ import { renderHook, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { createMemoryDraftStore } from "@/services/draft-store/client/createMemoryDraftStore";
+import { importNewVersion } from "@/services/draft-store/utils/api-import/importNewVersion";
 import { importSurveyFromApi } from "@/services/draft-store/utils/api-import/importSurveyFromApi";
 import { listOwnedQuizzes } from "@/services/owner-quizzes/client/listOwnedQuizzes";
 import { createTestDraft } from "@/utils/quiz-draft/quizDraft.fixtures";
@@ -17,6 +18,9 @@ vi.mock("@/services/owner-quizzes/client/listOwnedQuizzes", () => ({
 }));
 vi.mock("@/services/draft-store/utils/api-import/importSurveyFromApi", () => ({
   importSurveyFromApi: vi.fn(),
+}));
+vi.mock("@/services/draft-store/utils/api-import/importNewVersion", () => ({
+  importNewVersion: vi.fn(),
 }));
 vi.mock("./loadMyQuizPreview", () => ({ loadMyQuizPreview: vi.fn() }));
 
@@ -80,6 +84,28 @@ describe("useMyQuizzesPage()", () => {
       const { result } = render();
 
       expect(await result.current.copyToDevice("a1")).toBeUndefined();
+    });
+  });
+
+  describe("when a published quiz of the account gets a new version", () => {
+    it("gives the id of the draft that edits it", async () => {
+      vi.mocked(importNewVersion).mockResolvedValueOnce("v2");
+      const store = createMemoryDraftStore();
+      const { result } = render(store);
+
+      expect(await result.current.startNewVersion("a1")).toBe("v2");
+      expect(importNewVersion).toHaveBeenCalledWith(
+        "a1",
+        store,
+        expect.anything(),
+      );
+    });
+
+    it("gives nothing when it fails on the way", async () => {
+      vi.mocked(importNewVersion).mockRejectedValueOnce(new Error("offline"));
+      const { result } = render();
+
+      expect(await result.current.startNewVersion("a1")).toBeUndefined();
     });
   });
 });
