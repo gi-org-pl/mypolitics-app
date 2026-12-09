@@ -29,9 +29,10 @@ const setup = (requests: Partial<AdminQuizRequests> = {}) => {
 
 describe("useAdminQuizActions()", () => {
   describe.each([
-    ["approve", "APPROVED"],
-    ["send-back", "DRAFT"],
-    ["unpublish", "DRAFT"],
+    ["approve", "PUBLISHED"],
+    ["send-back", "BACK_FOR_FIXES"],
+    ["reject", "REJECTED"],
+    ["remove", "REMOVED"],
   ] as const)("when the %s move is confirmed", (move, status) => {
     it("asks for the status with the trimmed reason, closes the dialog and says it is done", async () => {
       const { result, changeStatus, onChanged } = setup();

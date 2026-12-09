@@ -1,3 +1,4 @@
+import { AUDIT_QUIZ_ACTIONS } from "@/constants/admin";
 import type { AccountAuditEntry } from "@/types/admin";
 
 // The other account an entry was about, when the history should name it:
@@ -11,8 +12,8 @@ export const toAuditTarget = (
 ): string | undefined =>
   targetAccountId &&
   targetAccountId !== accountId &&
-  action !== "SURVEY_APPROVED" &&
-  action !== "SURVEY_RETURNED_TO_DRAFT" &&
-  action !== "ROLES_CHANGED"
+  action !== "ROLES_CHANGED" &&
+  (action === "OWNER_ASSIGNED" ||
+    !AUDIT_QUIZ_ACTIONS.some((known) => known === action))
     ? targetAccountId
     : undefined;

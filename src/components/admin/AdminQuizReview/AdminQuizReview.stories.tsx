@@ -34,7 +34,7 @@ const question = (
 // A fictional quiz waiting for its review.
 const READY: AdminQuizState = {
   kind: "ready",
-  status: "IN_REVIEW",
+  status: "READY_FOR_REVIEW",
   details: {
     isPublic: true,
     description:
@@ -106,14 +106,14 @@ type Story = StoryObj<typeof AdminQuizReview>;
 export const InReview: Story = {};
 
 export const Approved: Story = {
-  args: { state: { ...READY, status: "APPROVED" }, notice: "approve" },
+  args: { state: { ...READY, status: "PUBLISHED" }, notice: "approve" },
 };
 
 export const LinkOnly: Story = {
   args: {
     state: {
       ...READY,
-      status: "APPROVED",
+      status: "PUBLISHED",
       details: { ...READY.details, isPublic: false },
     },
   },

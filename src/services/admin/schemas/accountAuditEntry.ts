@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { AUDIT_QUIZ_ACTIONS } from "@/constants/admin";
 import type {
   AccountAuditAction,
   AccountAuditEntry,
@@ -11,15 +12,12 @@ const ACTIONS: readonly string[] = [
   "SUSPENDED",
   "REINSTATED",
   "OWNER_ASSIGNED",
-  "SURVEY_APPROVED",
-  "SURVEY_RETURNED_TO_DRAFT",
+  "SURVEY_PUBLISHED",
+  "SURVEY_SENT_BACK_FOR_FIXES",
+  "SURVEY_REJECTED",
+  "SURVEY_REMOVED",
+  "SURVEY_REPLACED_BY_NEWER_VERSION",
   "MFA_RESET",
-] satisfies AccountAuditAction[];
-
-const SURVEY_ACTIONS: readonly string[] = [
-  "OWNER_ASSIGNED",
-  "SURVEY_APPROVED",
-  "SURVEY_RETURNED_TO_DRAFT",
 ] satisfies AccountAuditAction[];
 
 const ROLES: readonly string[] = ["CREATOR", "REVIEWER", "ADMIN"];
@@ -77,7 +75,7 @@ export const accountAuditEntrySchema = z
       reason: entry.reason ?? "",
       createdAt: entry.createdAt,
       surveyId:
-        action && SURVEY_ACTIONS.includes(action)
+        action && AUDIT_QUIZ_ACTIONS.some((known) => known === action)
           ? details.surveyId
           : undefined,
       roles: action === "ROLES_CHANGED" ? toRoles(details) : undefined,
