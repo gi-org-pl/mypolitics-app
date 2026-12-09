@@ -41,9 +41,12 @@ describe("getLeader()", () => {
       expect(
         getLeader({ orientation, confidence: 43.8, lowMatch: "named" }),
       ).toEqual({ orientation, value: 43.8 });
+    });
+
+    it("returns nothing when the header names it with nothing scored", () => {
       expect(
         getLeader({ orientation, confidence: 0, lowMatch: "named" }),
-      ).toEqual({ orientation, value: 0 });
+      ).toBeUndefined();
     });
   });
 

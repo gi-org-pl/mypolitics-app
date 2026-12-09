@@ -285,13 +285,16 @@ describe("<ResultsScreenContent />", () => {
       ).toBeInTheDocument();
     });
 
-    it("links no party to it: the parties card says that there is no closest party", () => {
+    it("lists the parties linked to it, as the old site did", () => {
       renderContent(lowMatchResults);
 
       const card = within(screen.getByRole("region", { name: "Partie" }));
 
-      expect(card.getByText("Brak najbliższej partii")).toBeVisible();
-      expect(card.queryByRole("listitem")).not.toBeInTheDocument();
+      expect(card.getByText("Zieloni")).toBeVisible();
+      expect(card.getByText("Nowa Lewica")).toBeVisible();
+      expect(
+        card.queryByText("Brak najbliższej partii"),
+      ).not.toBeInTheDocument();
     });
   });
 
