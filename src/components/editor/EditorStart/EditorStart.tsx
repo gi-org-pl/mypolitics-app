@@ -2,6 +2,7 @@ import { Trans } from "@lingui/react/macro";
 import type { FormEvent } from "react";
 
 import type { EditorStartProps } from "./EditorStart.types";
+import { StartAiForm } from "./StartAiForm/StartAiForm";
 import { StartBlankForm } from "./StartBlankForm/StartBlankForm";
 import { StartCopyForm } from "./StartCopyForm/StartCopyForm";
 import { StartCreate } from "./StartCreate/StartCreate";
@@ -10,10 +11,10 @@ import { StartModeChoice } from "./StartModeChoice/StartModeChoice";
 import { StartSummary } from "./StartSummary/StartSummary";
 import { useEditorStart } from "./utils/useEditorStart";
 
-// The start of a new quiz, at /editor/new: three ways in - "Samodzielnie",
-// "Z innego quizu", "Z pliku" - the form of the chosen one, and beside it
-// (under it on a phone) what the new quiz gets. "Utwórz szkic" stores the
-// draft and hands its id on, to be opened.
+// The start of a new quiz, at /editor/new: four ways in - on one's own, with
+// an AI assistant, from another quiz, from a draft file - the form of the
+// chosen one, and beside it (under it on a phone) what the new quiz gets.
+// The create button stores the draft and hands its id on, to be opened.
 export const EditorStart = (props: EditorStartProps) => {
   const start = useEditorStart(props);
 
@@ -43,6 +44,13 @@ export const EditorStart = (props: EditorStartProps) => {
             <StartBlankForm
               title={start.title}
               onTitleChange={start.setTitle}
+            />
+          )}
+          {start.mode === "ai" && (
+            <StartAiForm
+              reply={start.reply}
+              read={start.replyRead}
+              onReplyChange={start.setReply}
             />
           )}
           {start.mode === "copy" && (

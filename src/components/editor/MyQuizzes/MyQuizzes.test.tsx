@@ -43,6 +43,7 @@ const createOperations = (
     status: "READY_FOR_REVIEW",
     reviewNote: null,
   }),
+  deleteQuiz: vi.fn().mockResolvedValue({ ok: true }),
   importFile: vi.fn().mockResolvedValue({ ok: false, error: "not-json" }),
   ...overrides,
 });

@@ -68,7 +68,7 @@ const answer = (route: Route, status: number, body?: unknown) =>
     headers: {
       "access-control-allow-origin": route.request().headers().origin ?? "*",
       "access-control-allow-credentials": "true",
-      "access-control-allow-methods": "GET, POST, OPTIONS",
+      "access-control-allow-methods": "GET, POST, DELETE, OPTIONS",
       "access-control-allow-headers": "Content-Type, Authorization",
     },
     contentType: "application/json",
@@ -327,6 +327,72 @@ test.describe("Feature: The author's quizzes", () => {
         page.getByRole("textbox", { name: "Tytuł quizu", exact: true }),
       ).toHaveValue(published.title);
       expect(started).toEqual(["{}"]);
+    });
+  });
+
+  test("Scenario: A signed-in author deletes a quiz sent back for fixes from the account", async ({
+    page,
+  }) => {
+    const returned = OWNED_QUIZZES[1];
+    const deleted: string[] = [];
+    let owned = OWNED_QUIZZES;
+
+    await mockAuthApi(page, { signedIn: true });
+    await page.route("**/v1/account/me/surveys**", (route) =>
+      route.request().method() === "OPTIONS"
+        ? answer(route, 204)
+        : answer(route, 200, owned),
+    );
+    await page.route("**/v1/survey/**", (route) => {
+      const request = route.request();
+
+      if (request.method() === "OPTIONS") return answer(route, 204);
+      if (request.method() === "DELETE") {
+        const id = new URL(request.url()).pathname.split("/").at(-1) ?? "";
+
+        deleted.push(id);
+        owned = owned.filter((quiz) => quiz.id !== id);
+
+        return answer(route, 204);
+      }
+
+      return answer(route, 404, { statusCode: 404, message: "Not Found" });
+    });
+
+    await test.step("Given the author's quizzes with one sent back for fixes", async () => {
+      await page.setViewportSize({ width: 1280, height: 900 });
+      await openPage(page, "/editor");
+      await expect(
+        page.getByRole("article", { name: returned.title }),
+      ).toBeVisible();
+    });
+
+    await test.step('When the author chooses "Usuń" in its menu and slides to the end', async () => {
+      await page
+        .getByRole("article", { name: returned.title })
+        .getByRole("button", { name: `Więcej: ${returned.title}` })
+        .click();
+      await page.getByRole("menuitem", { name: "Usuń" }).click();
+
+      const dialog = page.getByRole("dialog", {
+        name: `Usunąć quiz „${returned.title}”?`,
+      });
+
+      await expect(
+        dialog.getByText(
+          "Quiz zostanie usunięty z Twojego konta. Tego nie da się cofnąć.",
+        ),
+      ).toBeVisible();
+      await dialog
+        .getByRole("slider", { name: "Przesuń, aby usunąć" })
+        .press("End");
+    });
+
+    await test.step("Then the API deletes it and it is no longer listed", async () => {
+      await expect(
+        page.getByRole("article", { name: returned.title }),
+      ).toHaveCount(0);
+      expect(deleted).toEqual([returned.id]);
     });
   });
 });

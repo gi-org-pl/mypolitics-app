@@ -3,34 +3,62 @@ import { useState } from "react";
 import { MemoryRouter } from "react-router";
 import { fn } from "storybook/test";
 
-import type { AdminQuizFilter, AdminSurveysOutcome } from "@/types/admin";
+import type {
+  AdminQuizFilter,
+  ReviewQueueItem,
+  ReviewQueueOutcome,
+} from "@/types/admin";
 
 import { AdminQuizList } from "./AdminQuizList";
 
-// Fictional quizzes.
-const LISTED: AdminSurveysOutcome = {
+// A fictional quiz of the queue.
+const quiz = (
+  id: string,
+  title: string,
+  status: ReviewQueueItem["status"],
+): ReviewQueueItem => ({
+  id,
+  title,
+  status,
+  isPublic: true,
+  tags: [],
+  createdAt: "2026-12-01T10:00:00.000Z",
+});
+
+// A fictional page of the queue: what waits for a review.
+const WAITING: ReviewQueueOutcome = {
   kind: "listed",
-  surveys: [
-    {
-      id: "1",
-      title: "Jak oszczędzać wodę w mieście?",
-      status: "READY_FOR_REVIEW",
-    },
-    {
-      id: "2",
-      title:
+  page: {
+    items: [
+      quiz("1", "Jak oszczędzać wodę w mieście?", "READY_FOR_REVIEW"),
+      quiz(
+        "2",
         "Transport publiczny w małych miejscowościach - co jest dla Ciebie najważniejsze?",
-      status: "READY_FOR_REVIEW",
-    },
-    {
-      id: "3",
-      title: "Budżet obywatelski mojej gminy",
-      status: "READY_FOR_REVIEW",
-    },
-    { id: "4", title: "Kompas wartości 2026", status: "PUBLISHED" },
-    { id: "5", title: "Energia i klimat", status: "PUBLISHED" },
-    { id: "6", title: "Szkic: samorząd studencki", status: "DRAFT" },
-  ],
+        "READY_FOR_REVIEW",
+      ),
+      quiz("3", "Budżet obywatelski mojej gminy", "READY_FOR_REVIEW"),
+    ],
+    page: 1,
+    pageSize: 100,
+    totalCount: 3,
+    totalPages: 1,
+  },
+};
+
+// A fictional page of the published quizzes, the second of four.
+const PUBLISHED: ReviewQueueOutcome = {
+  kind: "listed",
+  page: {
+    items: [
+      quiz("4", "Kompas wartości 2026", "PUBLISHED"),
+      quiz("5", "Energia i klimat", "PUBLISHED"),
+      quiz("6", "Klimat w mojej gminie", "PUBLISHED"),
+    ],
+    page: 2,
+    pageSize: 100,
+    totalCount: 310,
+    totalPages: 4,
+  },
 };
 
 const meta: Meta<typeof AdminQuizList> = {
@@ -58,9 +86,11 @@ const meta: Meta<typeof AdminQuizList> = {
     );
   },
   args: {
-    outcome: LISTED,
+    outcome: WAITING,
     filter: "in-review",
     search: "",
+    waitingCount: 3,
+    onPageChange: fn(),
     onRetry: fn(),
   },
 };
@@ -74,15 +104,39 @@ export const InReview: Story = {};
 
 // M10b: the published ones, searched.
 export const PublishedSearched: Story = {
-  args: { filter: "approved", search: "klimat" },
+  args: {
+    outcome: { ...PUBLISHED, page: { ...PUBLISHED.page, page: 1 } },
+    filter: "approved",
+    search: "klimat",
+  },
+};
+
+// The second of several pages of the published ones.
+export const Paged: Story = {
+  args: { outcome: PUBLISHED, filter: "approved" },
+};
+
+// The next page is read: the last one stays, faded.
+export const Updating: Story = {
+  args: { outcome: PUBLISHED, filter: "approved", isUpdating: true },
 };
 
 // M11: nothing waits.
 export const NothingWaits: Story = {
-  args: { outcome: { kind: "listed", surveys: [] } },
+  args: {
+    outcome: {
+      kind: "listed",
+      page: { items: [], page: 1, pageSize: 100, totalCount: 0, totalPages: 0 },
+    },
+    waitingCount: 0,
+  },
 };
 
 // M12: the list could not be read.
-export const Failed: Story = { args: { outcome: { kind: "failed" } } };
+export const Failed: Story = {
+  args: { outcome: { kind: "failed" }, waitingCount: undefined },
+};
 
-export const Loading: Story = { args: { outcome: undefined } };
+export const Loading: Story = {
+  args: { outcome: undefined, waitingCount: undefined },
+};

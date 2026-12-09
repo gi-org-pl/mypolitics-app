@@ -18,7 +18,9 @@ describe("<AdminAccessDenied />", () => {
       screen.getByRole("heading", { level: 1, name: "Brak dostępu" }),
     ).toBeInTheDocument();
     expect(
-      screen.getByText("Ta część jest dla administratorów myPolitics."),
+      screen.getByText(
+        "Ta część jest dla administratorów i recenzentów myPolitics.",
+      ),
     ).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Strona główna" })).toHaveAttribute(
       "href",

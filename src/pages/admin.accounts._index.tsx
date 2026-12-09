@@ -7,7 +7,7 @@ import { toAdminRefusal } from "@/utils/admin/access/toAdminRefusal";
 import { useAdminRefusal } from "@/utils/admin/access/useAdminRefusal";
 import { useAdminAccountQuery } from "@/utils/admin/accounts/useAdminAccountQuery";
 import { useAdminAccounts } from "@/utils/admin/accounts/useAdminAccounts";
-import { useLastAccountPage } from "@/utils/admin/accounts/useLastAccountPage";
+import { useLastListPage } from "@/utils/admin/useLastListPage";
 import { getPageMeta } from "@/utils/document/getPageMeta";
 
 export const meta = ({ matches }: MetaArgs) =>
@@ -26,7 +26,7 @@ export default function AdminAccountsRoute() {
     useAdminAccountQuery();
   const { outcome, isUpdating, retry } = useAdminAccounts(filters);
 
-  useLastAccountPage(outcome, filters.page, replacePage);
+  useLastListPage(outcome, filters.page, replacePage);
 
   useAdminRefusal(outcome && toAdminRefusal(outcome.kind));
 

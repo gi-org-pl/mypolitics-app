@@ -7,8 +7,8 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
-msgid "Ta część jest dla administratorów myPolitics."
-msgstr "This part is for myPolitics admins."
+msgid "Ta część jest dla administratorów i recenzentów myPolitics."
+msgstr "This part is for myPolitics admins and reviewers."
 
 msgid "Strona główna"
 msgstr "Home page"
@@ -19,8 +19,8 @@ msgstr "Sign in with Google"
 msgid "Kontynuuj z Google"
 msgstr "Continue with Google"
 
-msgid "Uprawnienia administratora działają po zalogowaniu kontem Google fundacji."
-msgstr "Admin rights work after signing in with the foundation's Google account."
+msgid "Uprawnienia administratora i recenzenta działają po zalogowaniu kontem Google fundacji."
+msgstr "Admin and reviewer rights work after signing in with the foundation's Google account."
 
 msgid "Brak dostępu"
 msgstr "No access"

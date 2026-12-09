@@ -17,6 +17,7 @@ const setup = (props: Partial<AdminQuizReviewHeaderProps> = {}) => {
         title="Jak oszczędzać wodę w mieście?"
         status="READY_FOR_REVIEW"
         isPublic
+        canAssignOwner
         onOpen={onOpen}
         {...props}
       />
@@ -64,6 +65,30 @@ describe("<AdminQuizReviewHeader />", () => {
       setup({ status });
 
       expect(buttonNames()).toEqual(buttons);
+    });
+  });
+
+  describe("given a reviewer who is not an admin", () => {
+    it("offers the moves without assigning an author", () => {
+      setup({ canAssignOwner: false });
+
+      expect(buttonNames()).toEqual([
+        "Odrzuć",
+        "Odeślij do poprawy",
+        "Opublikuj",
+      ]);
+    });
+  });
+
+  describe("given no word on who may assign an author", () => {
+    it("does not offer it", () => {
+      renderWithI18n(
+        <MemoryRouter>
+          <AdminQuizReviewHeader status="DRAFT" onOpen={vi.fn()} />
+        </MemoryRouter>,
+      );
+
+      expect(screen.queryByRole("button")).not.toBeInTheDocument();
     });
   });
 

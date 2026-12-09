@@ -2,9 +2,14 @@ import type { DraftCopyPart } from "@/types/quiz-draft";
 
 import type { StartMode } from "./EditorStart.types";
 
-// The ways to start, in the order of the cards. "Z pomocą AI" comes with
-// LLM authoring.
-export const START_MODES: readonly StartMode[] = ["blank", "copy", "file"];
+// The ways to start, in the order of the cards: on one's own and with an AI
+// assistant first, a draft file - the rarest - last.
+export const START_MODES: readonly StartMode[] = [
+  "blank",
+  "ai",
+  "copy",
+  "file",
+];
 
 // The parts "Z innego quizu" offers, in the order of the summary; the
 // description, banner and logo last.

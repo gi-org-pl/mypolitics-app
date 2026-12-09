@@ -5,9 +5,10 @@ import { SlideConfirmModal } from "@/components/shared/SlideConfirmModal/SlideCo
 import { MyQuizDeleteDescription } from "./MyQuizDeleteDescription/MyQuizDeleteDescription";
 import type { MyQuizDeleteModalProps } from "./MyQuizDeleteModal.types";
 
-// Asks before a draft of this browser is deleted, as the editor asks before
-// it deletes anything (the shared slide-to-confirm): the quiz by its title,
-// what goes with it, and the slider. Open while a quiz is given.
+// Asks before a draft is deleted, as the editor asks before it deletes
+// anything (the shared slide-to-confirm): the quiz by its title, what goes
+// with it - from this device, or from the account for good - and the
+// slider. Open while a quiz is given.
 export const MyQuizDeleteModal = ({
   quiz,
   onConfirm,
@@ -21,12 +22,14 @@ export const MyQuizDeleteModal = ({
       isOpen={quiz !== undefined}
       title={t`Usunąć quiz „${title}”?`}
       description={
-        quiz && (
-          <MyQuizDeleteDescription
-            questionCount={quiz.questionCount ?? 0}
-            orientationCount={quiz.orientationCount ?? 0}
-          />
-        )
+        quiz?.source === "account"
+          ? t`Quiz zostanie usunięty z Twojego konta. Tego nie da się cofnąć.`
+          : quiz && (
+              <MyQuizDeleteDescription
+                questionCount={quiz.questionCount ?? 0}
+                orientationCount={quiz.orientationCount ?? 0}
+              />
+            )
       }
       onConfirm={onConfirm}
       onCancel={onCancel}

@@ -10,6 +10,7 @@ import pencilIcon from "@/assets/icons/pencil.svg";
 import resetIcon from "@/assets/icons/reset.svg";
 import warningIcon from "@/assets/icons/warning.svg";
 import type {
+  MyQuizFailureReason,
   MyQuizStatus,
   MyQuizTaskKind,
   MyQuizzesFilter,
@@ -21,6 +22,7 @@ import type {
 // status change go with the session cookie; the result count is public.
 export const OWNER_QUIZ_ENDPOINTS = {
   owned: "/v1/account/me/surveys",
+  survey: (surveyId: string) => `/v1/survey/${encodeURIComponent(surveyId)}`,
   status: (surveyId: string) =>
     `/v1/survey/${encodeURIComponent(surveyId)}/status`,
   stats: (surveyId: string) =>
@@ -204,6 +206,16 @@ export const MY_QUIZ_FAILURE_MESSAGES: Record<
   delete: msg`Nie udało się usunąć quizu.`,
   send: msg`Nie udało się wysłać quizu do sprawdzenia.`,
   withdraw: msg`Nie udało się wycofać quizu ze sprawdzania.`,
+};
+
+// What the author is told when a deletion was refused for a reason they
+// can understand.
+export const MY_QUIZ_FAILURE_REASON_MESSAGES: Record<
+  MyQuizFailureReason,
+  MessageDescriptor
+> = {
+  conflict: msg`Tego quizu nie da się już usunąć - ma odpowiedzi albo zmienił się w międzyczasie.`,
+  forbidden: msg`Nie możesz usunąć tego quizu.`,
 };
 
 // What the author is told when a quiz file did not become a draft.

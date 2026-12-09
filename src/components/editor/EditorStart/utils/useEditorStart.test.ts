@@ -6,6 +6,10 @@ import { describe, expect, it, vi } from "vitest";
 
 import { createMemoryDraftStore } from "@/services/draft-store/client/createMemoryDraftStore";
 import type { QuizDraftStore } from "@/types/draft-store";
+import {
+  createAiDocument,
+  toReplyText,
+} from "@/utils/quiz-draft/ai/aiReply.fixtures";
 import { createReadySampleQuiz } from "@/utils/quiz-draft/sampleQuiz";
 
 import { COPY_PARTS } from "../EditorStart.constants";
@@ -76,6 +80,64 @@ describe("useEditorStart()", () => {
 
       expect(result.current.counts?.questions).toBe(sample.questions.length);
       expect(result.current.fileError).toBeUndefined();
+    });
+  });
+
+  describe("given a reply of an AI assistant", () => {
+    it("counts the quiz it became and stores it as a new draft", async () => {
+      const { result, store, onCreated } = renderStart();
+
+      act(() => {
+        result.current.setMode("ai");
+        result.current.setReply({
+          text: toReplyText(createAiDocument()),
+          name: "",
+        });
+      });
+
+      expect(result.current.replyRead?.ok).toBe(true);
+      expect(result.current.counts).toMatchObject({
+        questions: 3,
+        orientations: 2,
+        axes: 1,
+        resultModules: 2,
+        language: "pl",
+      });
+      expect(result.current.canCreate).toBe(true);
+
+      await act(() => result.current.create());
+
+      const [summary] = await store.list();
+
+      expect(onCreated).toHaveBeenCalledWith(summary.id);
+      expect(summary.title).toBe("Jakie miasto chcesz?");
+    });
+
+    it("cannot create from a reply with problems", () => {
+      const { result } = renderStart();
+
+      act(() => {
+        result.current.setMode("ai");
+        result.current.setReply({ text: "Nie wiem.", name: "" });
+      });
+
+      expect(result.current.replyRead).toEqual({
+        ok: false,
+        problems: [{ code: "no-json" }],
+      });
+      expect(result.current.counts).toBeUndefined();
+      expect(result.current.canCreate).toBe(false);
+    });
+
+    it("reads nothing while the reply is blank", () => {
+      const { result } = renderStart();
+
+      act(() => {
+        result.current.setMode("ai");
+        result.current.setReply({ text: "  ", name: "" });
+      });
+
+      expect(result.current.replyRead).toBeUndefined();
     });
   });
 

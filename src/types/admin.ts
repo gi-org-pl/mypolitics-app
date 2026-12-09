@@ -1,14 +1,16 @@
 import type { Account } from "@/types/auth";
 import type { Survey } from "@/types/survey";
 
-// Whether the person may use the moderation panel. Every admin route of the
-// API needs the ADMIN role in a Google session: in a password session the
-// API withholds the role, so such an admin is asked for Google first.
+// Whether the person may use the moderation panel. The quiz review of the
+// API needs the ADMIN or the REVIEWER role, the accounts the ADMIN role, each
+// in a Google session: in a password session the API withholds the roles, so
+// such a moderator is asked for Google first. What a granted moderator sees
+// of the panel follows from the roles of the account.
 export type AdminAccess =
   | { status: "loading" }
   | { status: "signed-out" }
-  | { status: "forbidden" } // signed in without the ADMIN role
-  | { status: "google-required" } // ADMIN, but signed in with a password
+  | { status: "forbidden" } // signed in without ADMIN or REVIEWER
+  | { status: "google-required" } // a moderator signed in with a password
   | { status: "failed" } // the session could not be read
   | { status: "granted"; account: Account };
 
@@ -52,6 +54,53 @@ export type AdminSurveysOutcome =
   | { kind: "listed"; surveys: AdminSurvey[] }
   | AdminFailure;
 
+// The type of a quiz in the API: one of myPolitics or one of the community.
+export type SurveyType = "OFFICIAL" | "COMMUNITY";
+
+// A quiz of the review queue of the API (GET /v1/survey/review-queue, ADMIN
+// or REVIEWER): the title in the language asked for, and what the review
+// needs to know about it.
+export interface ReviewQueueItem extends AdminSurvey {
+  type?: SurveyType; // undefined: a type the app does not know yet
+  isPublic: boolean; // whether the public list shows it once published
+  tags: string[];
+  ownerAccountId?: string; // none: the quiz has no author
+  previousVersionId?: string; // the published quiz this one is a new version of
+  reviewNote?: string; // the last reason of a reviewer
+  createdAt: string; // ISO timestamp
+}
+
+// What the review queue is asked for; every part is optional. Without
+// statuses the API lists what waits for a review.
+export interface ReviewQueueQuery {
+  statuses?: readonly SurveyReviewStatus[];
+  type?: SurveyType;
+  tags?: string[];
+  language?: string;
+  page?: number;
+  pageSize?: number;
+}
+
+// A page of the review queue, oldest first.
+export interface ReviewQueuePage {
+  items: ReviewQueueItem[];
+  page: number;
+  pageSize: number;
+  totalCount: number;
+  totalPages: number;
+}
+
+export type ReviewQueueOutcome =
+  | { kind: "listed"; page: ReviewQueuePage }
+  | AdminFailure;
+
+// Looking one quiz up in the review queue: the quiz, or that no page of the
+// queue has it.
+export type ReviewQueueLookup =
+  | { kind: "found"; item: ReviewQueueItem }
+  | { kind: "missing" }
+  | AdminFailure;
+
 // The filter of the quiz list, kept in the address.
 export type AdminQuizFilter =
   | "in-review"
@@ -59,6 +108,19 @@ export type AdminQuizFilter =
   | "draft"
   | "closed"
   | "all";
+
+// The filter, the search and the page of the quiz list, kept in the address.
+export interface AdminQuizFilters {
+  filter: AdminQuizFilter;
+  search: string; // within the page shown: the queue has no search
+  page: number; // from 1
+}
+
+// Where a list of the panel is: the page it shows and how many there are.
+export interface AdminListPosition {
+  page: number;
+  totalPages: number;
+}
 
 // A quiz as the review view shows it: the quiz as a taker meets it, its
 // description and whether the public list shows it once published.
@@ -127,9 +189,8 @@ export type AdminAccountsOutcome =
   | { kind: "listed"; page: AdminAccountPage }
   | AdminFailure;
 
-// Where reading a quiz for its review stands. The status comes from the
-// admin list, the rest from the quiz itself; the note is known only after a
-// move of this visit.
+// Where reading a quiz for its review stands. The status and the last note
+// of a reviewer come from the review queue, the rest from the quiz itself.
 export type AdminQuizState =
   | { kind: "loading" }
   | { kind: "failed"; refusal?: AdminRefusal }
@@ -164,8 +225,9 @@ export interface AdminOutletContext {
   // A request of the part was refused: the guard shows what it shows on
   // arrival - the sign-in, the refusal or the Google sign-in.
   onRefusal: (refusal: AdminRefusal) => void;
-  // The admin signed in, once the guard let them in: the panel does not
-  // let them act on their own account.
+  // The moderator signed in, once the guard let them in: the panel does not
+  // let an admin act on their own account, and shows the steps that need
+  // the ADMIN role to admins only.
   account?: Account;
 }
 

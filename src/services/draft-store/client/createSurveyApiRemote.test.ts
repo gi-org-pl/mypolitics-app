@@ -540,6 +540,39 @@ describe("createSurveyApiRemote()", () => {
     });
   });
 
+  describe("remove()", () => {
+    it.each([
+      ["deletes the copy", 204],
+      ["counts a copy that is gone as deleted", 404],
+    ])("%s", async (_, status) => {
+      const { remote, routesCalled } = setup({
+        "DELETE /v1/survey/api-old": createApiReply(status),
+      });
+
+      await expect(remote.remove(sentLink())).resolves.toEqual({
+        ok: true,
+        value: undefined,
+      });
+      expect(routesCalled()).toEqual(["DELETE /v1/survey/api-old"]);
+    });
+
+    it.each([
+      [401, "signed-out"],
+      [403, "forbidden"],
+      [409, "not-draft"],
+      [500, "unreachable"],
+    ])("answers %i as %s", async (status, error) => {
+      const { remote } = setup({
+        "DELETE /v1/survey/api-old": createApiReply(status),
+      });
+
+      await expect(remote.remove(sentLink())).resolves.toMatchObject({
+        ok: false,
+        error,
+      });
+    });
+  });
+
   describe("statuses()", () => {
     it("reads the status of each quiz of the account", async () => {
       const { remote } = setup({

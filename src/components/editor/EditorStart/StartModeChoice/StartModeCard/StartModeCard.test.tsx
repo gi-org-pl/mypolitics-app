@@ -30,15 +30,16 @@ describe("<StartModeCard />", () => {
       "Zaczynasz od pustego quizu i dodajesz wszystko sam.",
     ],
     [
+      "ai",
+      "Z pomocą AI",
+      "Zaprojektuj quiz w rozmowie z ChatGPT, Claude albo Gemini.",
+    ],
+    [
       "copy",
       "Z innego quizu",
       "Skopiuj wybrane części swojego quizu albo przykładowego quizu.",
     ],
-    [
-      "file",
-      "Z pliku",
-      "Wczytaj szkic zapisany w pliku albo wklej jego treść.",
-    ],
+    ["file", "Z pliku szkicu", "Wczytaj plik .json wyeksportowany z edytora."],
   ] as const)("given the %s way", (mode, name, line) => {
     it("is one radio named by its name and line", () => {
       renderCard({ mode });

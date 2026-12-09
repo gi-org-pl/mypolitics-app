@@ -26,3 +26,6 @@ type Story = StoryObj<typeof AdminShell>;
 export const Quizzes: Story = {};
 
 export const Accounts: Story = { args: { tab: "accounts" } };
+
+// A reviewer who is not an admin: the quizzes only, without tabs.
+export const Reviewer: Story = { args: { tabs: ["quizzes"] } };

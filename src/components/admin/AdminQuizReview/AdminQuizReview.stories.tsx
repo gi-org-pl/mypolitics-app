@@ -96,7 +96,7 @@ const meta: Meta<typeof AdminQuizReview> = {
       </MemoryRouter>
     ),
   ],
-  args: { state: READY, onRetry: fn(), onOpen: fn() },
+  args: { state: READY, canAssignOwner: true, onRetry: fn(), onOpen: fn() },
 };
 
 export default meta;
@@ -104,6 +104,9 @@ export default meta;
 type Story = StoryObj<typeof AdminQuizReview>;
 
 export const InReview: Story = {};
+
+// A reviewer who is not an admin: the moves without assigning an author.
+export const Reviewer: Story = { args: { canAssignOwner: false } };
 
 export const Approved: Story = {
   args: { state: { ...READY, status: "PUBLISHED" }, notice: "approve" },

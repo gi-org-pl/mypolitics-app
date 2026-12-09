@@ -52,6 +52,7 @@ describe("getDraftStore()", () => {
         publish,
         withdraw: vi.fn(),
         statuses: vi.fn(),
+        remove: vi.fn(),
       }));
       vi.doMock("./createBrowserDraftStore", () => ({
         createBrowserDraftStore: () => ({ store: browser, isPersistent: true }),

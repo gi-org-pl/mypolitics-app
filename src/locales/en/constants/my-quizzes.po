@@ -22,6 +22,9 @@ msgstr "Removed"
 msgid "Ten plik zapisała nowsza wersja edytora. Odśwież stronę i spróbuj jeszcze raz."
 msgstr "This file was saved by a newer version of the editor. Refresh the page and try again."
 
+msgid "Tego quizu nie da się już usunąć - ma odpowiedzi albo zmienił się w międzyczasie."
+msgstr "This quiz can no longer be deleted - it has answers or changed meanwhile."
+
 msgid "Tylko z linkiem"
 msgstr "Link only"
 
@@ -33,6 +36,9 @@ msgstr "The quiz could not be withdrawn from review."
 
 msgid "Starsze wersje"
 msgstr "Older versions"
+
+msgid "Nie możesz usunąć tego quizu."
+msgstr "You cannot delete this quiz."
 
 msgid "Według statusu"
 msgstr "By status"

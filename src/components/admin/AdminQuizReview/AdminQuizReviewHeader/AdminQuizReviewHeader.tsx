@@ -21,12 +21,13 @@ import type { AdminQuizReviewHeaderProps } from "./AdminQuizReviewHeader.types";
 // The head of the review: the way back to the list, the title (it wraps),
 // the status in the words of the author, and the moves the status allows -
 // the primary one last - with assigning an author, a quiet button, apart on
-// the left. On a phone the buttons take the full width, one under another,
-// the quiet one at the end.
+// the left, for an admin only. On a phone the buttons take the full width,
+// one under another, the quiet one at the end.
 export const AdminQuizReviewHeader = ({
   title,
   status,
   isPublic,
+  canAssignOwner = false,
   onOpen,
 }: AdminQuizReviewHeaderProps) => {
   const { t, i18n } = useLingui();
@@ -66,14 +67,16 @@ export const AdminQuizReviewHeader = ({
             {i18n._(MOVE_BUTTONS[move].label)}
           </Button>
         ))}
-        <Button
-          type="ghost"
-          variant="primary"
-          onClick={() => onOpen("owner")}
-          className={`${QUIET_BUTTON_CLASS_NAME} sm:order-first sm:mr-auto`}
-        >
-          {t`Przypisz autora`}
-        </Button>
+        {canAssignOwner && (
+          <Button
+            type="ghost"
+            variant="primary"
+            onClick={() => onOpen("owner")}
+            className={`${QUIET_BUTTON_CLASS_NAME} sm:order-first sm:mr-auto`}
+          >
+            {t`Przypisz autora`}
+          </Button>
+        )}
       </div>
     </header>
   );

@@ -11,12 +11,16 @@ export const START_MODE_TEXTS: Record<
     name: msg`Samodzielnie`,
     line: msg`Zaczynasz od pustego quizu i dodajesz wszystko sam.`,
   },
+  ai: {
+    name: msg`Z pomocą AI`,
+    line: msg`Zaprojektuj quiz w rozmowie z ChatGPT, Claude albo Gemini.`,
+  },
   copy: {
     name: msg`Z innego quizu`,
     line: msg`Skopiuj wybrane części swojego quizu albo przykładowego quizu.`,
   },
   file: {
-    name: msg`Z pliku`,
-    line: msg`Wczytaj szkic zapisany w pliku albo wklej jego treść.`,
+    name: msg`Z pliku szkicu`,
+    line: msg`Wczytaj plik .json wyeksportowany z edytora.`,
   },
 };

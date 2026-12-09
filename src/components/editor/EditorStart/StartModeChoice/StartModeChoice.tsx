@@ -6,13 +6,13 @@ import { StartModeCard } from "./StartModeCard/StartModeCard";
 import type { StartModeChoiceProps } from "./StartModeChoice.types";
 
 // The ways to start as cards, one of which is chosen: a group of radios, so
-// the arrow keys move between them. In a row on a computer, stacked on a
+// the arrow keys move between them. Two to a row on a computer, stacked on a
 // phone.
 export const StartModeChoice = ({ mode, onChange }: StartModeChoiceProps) => {
   const groupName = useId();
 
   return (
-    <fieldset className="grid gap-3 md:grid-cols-3">
+    <fieldset className="grid gap-3 md:grid-cols-2">
       <legend className="sr-only">
         <Trans>Jak chcesz zacząć?</Trans>
       </legend>

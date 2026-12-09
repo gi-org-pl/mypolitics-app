@@ -131,6 +131,23 @@ describe("<MyQuizItem />", () => {
     });
   });
 
+  describe("given a deletion the API refused with a reason", () => {
+    it("says why", () => {
+      render(createMyQuiz({ source: "account", title: "Miasto" }), "card", {
+        failure: {
+          quizKey: "account-q",
+          kind: "delete",
+          reason: "conflict",
+          retry: vi.fn(),
+        },
+      });
+
+      expect(screen.getByRole("alert")).toHaveTextContent(
+        "Tego quizu nie da się już usunąć - ma odpowiedzi albo zmienił się w międzyczasie.",
+      );
+    });
+  });
+
   describe("given a quiz without a note", () => {
     it("has no note", () => {
       render(createMyQuiz({ source: "account", status: "draft" }));

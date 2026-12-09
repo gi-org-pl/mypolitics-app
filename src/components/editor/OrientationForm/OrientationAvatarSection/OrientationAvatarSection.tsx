@@ -16,7 +16,7 @@ const SYMBOL_COUNT = Object.keys(AVATAR_SYMBOL_NAMES).length;
 
 // "Awatar" of the orientation form: the style as three tiles, the avatar
 // where takers will see it, the look of the figure for styles 01 and 04,
-// then "Symbol" with the 60 symbols. A symbol never chosen is the best match
+// then "Symbol" with the 64 symbols. A symbol never chosen is the best match
 // for the name and follows it; choosing one keeps it. The other choices keep
 // the symbol as it is, chosen or not.
 export const OrientationAvatarSection = ({

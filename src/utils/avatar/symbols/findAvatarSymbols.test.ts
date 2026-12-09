@@ -15,9 +15,9 @@ const ALL = AVATAR_SYMBOL_CATEGORIES.flatMap(({ symbols }) => symbols);
 
 describe("findAvatarSymbols()", () => {
   describe("given no search and no category", () => {
-    it("gives all 60 symbols in the library's order", () => {
+    it("gives all 64 symbols in the library's order", () => {
       expect(findAvatarSymbols("", undefined, nameOf)).toEqual(ALL);
-      expect(ALL).toHaveLength(60);
+      expect(ALL).toHaveLength(64);
     });
   });
 

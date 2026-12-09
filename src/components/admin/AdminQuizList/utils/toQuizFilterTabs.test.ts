@@ -1,22 +1,14 @@
 import type { MessageDescriptor } from "@lingui/core";
 import { describe, expect, it } from "vitest";
 
-import type { AdminSurvey } from "@/types/admin";
-
 import { toQuizFilterTabs } from "./toQuizFilterTabs";
 
 const translate = (label: MessageDescriptor) => label.message ?? label.id;
 
-const SURVEYS: AdminSurvey[] = [
-  { id: "a", title: "A", status: "READY_FOR_REVIEW" },
-  { id: "b", title: "B", status: "READY_FOR_REVIEW" },
-  { id: "c", title: "C", status: "PUBLISHED" },
-];
-
 describe("toQuizFilterTabs()", () => {
-  describe("given the list", () => {
+  describe("given how many quizzes wait", () => {
     it("is every filter in order, with the count of what waits", () => {
-      expect(toQuizFilterTabs(SURVEYS, translate)).toEqual([
+      expect(toQuizFilterTabs(2, translate)).toEqual([
         { value: "in-review", label: "Do sprawdzenia (2)" },
         { value: "approved", label: "Opublikowane" },
         { value: "draft", label: "Szkice" },
@@ -24,9 +16,15 @@ describe("toQuizFilterTabs()", () => {
         { value: "all", label: "Wszystkie" },
       ]);
     });
+
+    it("counts none as 0", () => {
+      expect(toQuizFilterTabs(0, translate)[0].label).toBe(
+        "Do sprawdzenia (0)",
+      );
+    });
   });
 
-  describe("while the list is read", () => {
+  describe("while the count is not known", () => {
     it("has no count", () => {
       expect(toQuizFilterTabs(undefined, translate)[0]).toEqual({
         value: "in-review",
