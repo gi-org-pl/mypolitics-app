@@ -1,4 +1,5 @@
 import { screen } from "@testing-library/react";
+import { createRef } from "react";
 import { describe, expect, it } from "vitest";
 
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
@@ -62,6 +63,30 @@ describe("<HomeHeroSample />", () => {
       renderSample();
 
       expect(screen.getByRole("figure")).toHaveClass("overflow-hidden");
+    });
+
+    it("keeps the height of the example assistive technology hears, laying out every name to measure", () => {
+      const sizerRef = createRef<HTMLDivElement>();
+
+      renderWithI18n(
+        <HomeHeroSample
+          orientation={GREEN}
+          confidence={87}
+          examples={SLIDING}
+          names={NAMES}
+          sizerRef={sizerRef}
+        />,
+      );
+
+      const sizer = screen.getByTestId("home-hero-sample-sizer");
+
+      expect(sizer).toContainElement(sizerRef.current);
+      expect(
+        sizerRef.current?.querySelector("[data-sample-reference]"),
+      ).toHaveTextContent("Zielony postępowiec");
+      expect(
+        sizerRef.current?.querySelectorAll("[data-sample-name]"),
+      ).toHaveLength(NAMES.length);
     });
   });
 

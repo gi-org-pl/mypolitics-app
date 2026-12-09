@@ -19,6 +19,7 @@ import type { HomeHeroProps } from "./HomeHero.types";
 import { HomeHeroIntro } from "./HomeHeroIntro/HomeHeroIntro";
 import { HomeHeroSample } from "./HomeHeroSample/HomeHeroSample";
 import { findSampleOrientation } from "./utils/findSampleOrientation";
+import { useFittingSampleOrientations } from "./utils/useFittingSampleOrientations";
 import { useSampleCycle } from "./utils/useSampleCycle";
 
 // The first section of the home page: the identity quiz on its own pattern in
@@ -26,10 +27,11 @@ import { useSampleCycle } from "./utils/useSampleCycle";
 // the start and an example result; its identities peek from the bottom edge,
 // dimmed, and move one place along at a random interval, like the rows of the
 // quiz cards. The example result gives way to another identity of the quiz
-// at a steady beat. Both stop while the pointer or the focus is on the hero,
-// while it is off screen or the tab is hidden, and never start under reduced
-// motion or after the stop-motion button. The band is as wide as the page
-// and as tall as its content.
+// at a steady beat - one whose name fits the card's height at its width
+// now, so the card never grows. Both stop while the pointer or the focus is
+// on the hero, while it is off screen or the tab is hidden, and never start
+// under reduced motion or after the stop-motion button. The band is as wide
+// as the page and as tall as its content.
 export const HomeHero = ({ quiz }: HomeHeroProps) => {
   const { i18n } = useLingui();
   const textRef = useRef<HTMLDivElement>(null);
@@ -42,7 +44,12 @@ export const HomeHero = ({ quiz }: HomeHeroProps) => {
     quiz.orientations.length,
     { minMs: SAMPLE_STEP_MS, maxMs: SAMPLE_STEP_MS },
   );
-  const examples = useSampleCycle(quiz.orientations, sample, sampleMotion.step);
+  const fitting = useFittingSampleOrientations(quiz.orientations);
+  const examples = useSampleCycle(
+    fitting.orientations,
+    sample,
+    sampleMotion.step,
+  );
 
   return (
     <section
@@ -69,7 +76,8 @@ export const HomeHero = ({ quiz }: HomeHeroProps) => {
             orientation={sample}
             confidence={SAMPLE_CONFIDENCE}
             examples={examples}
-            names={quiz.orientations.map(({ name }) => name)}
+            names={fitting.names}
+            sizerRef={fitting.ref}
           />
         )}
       </div>

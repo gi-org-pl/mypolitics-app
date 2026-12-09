@@ -11,9 +11,3 @@ export const SAMPLE_MOTION_CLASS_NAMES: Record<HomeHeroSampleMotion, string> = {
   leave:
     "-translate-x-full opacity-0 transition-[translate,opacity] ease-in-out motion-reduce:transition-none",
 };
-
-// The name of the identity and the line of its confidence bar - also for
-// the unseen copies that keep the height of the tallest name.
-export const SAMPLE_NAME_CLASS_NAME =
-  "font-(family-name:--font-family-poppins) text-xl leading-6.5 font-bold wrap-break-word";
-export const SAMPLE_BAR_LINE_CLASS_NAME = "text-base leading-5 font-bold";

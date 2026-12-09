@@ -21,7 +21,9 @@ const SLIDE_MS = 450;
 // The confidences an example can have after the first.
 const MIN_CONFIDENCE = 62;
 const MAX_CONFIDENCE = 96;
-// The identities of the quiz: a whole round of them and one more.
+// The identities of the quiz: a whole round of them and one more (on a
+// phone, where only the names as tall as the first one come, several
+// rounds).
 const IDENTITY_COUNT = 15;
 // Longer than several beats.
 const WATCH_MS = 20_000;
@@ -53,13 +55,15 @@ const getSample = (page: Page) =>
   page.getByRole("main").getByRole("figure", { name: SAMPLE_RESULT });
 
 // What the card draws now: the name and the confidence of the example that
-// stays, and the card's height.
+// stays, the height of that name and the card's height.
 const readSample = async (page: Page) => {
   const sample = getSample(page);
   const box = await sample.boundingBox();
+  const name = sample.getByTestId("home-hero-sample-name");
 
   return {
-    names: await sample.getByTestId("home-hero-sample-name").allTextContents(),
+    names: await name.allTextContents(),
+    nameHeight: (await name.last().boundingBox())?.height ?? 0,
     confidence: Number.parseInt(
       (await sample
         .getByTestId("home-hero-sample-bar")
@@ -125,7 +129,7 @@ test.describe("Feature: The example result in the hero of the home page", () => 
         expect(next.confidence).toBeLessThanOrEqual(MAX_CONFIDENCE);
       });
 
-      await test.step("And over a whole round no identity follows itself and the card keeps its height", async () => {
+      await test.step("And over a whole round no identity follows itself, and only names that fit the card come, so it keeps its height", async () => {
         let previous = await readSample(page);
 
         for (let change = 0; change < IDENTITY_COUNT; change += 1) {
@@ -134,6 +138,7 @@ test.describe("Feature: The example result in the hero of the home page", () => 
           const next = await readSample(page);
 
           expect(next.names[0]).not.toBe(previous.names[0]);
+          expect(next.nameHeight).toBeLessThanOrEqual(first.nameHeight + 1);
           expect(next.height).toBe(first.height);
           previous = next;
         }

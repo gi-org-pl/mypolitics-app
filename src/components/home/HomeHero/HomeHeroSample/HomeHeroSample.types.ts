@@ -20,4 +20,5 @@ export interface HomeHeroSampleProps {
   confidence: number; // its confidence, 0-100
   examples: readonly HomeHeroSampleEntry[]; // the examples drawn now, the leaving one first
   names: readonly string[]; // every name an example can have
+  sizerRef?: Ref<HTMLDivElement>; // the unseen column of names, to measure which fit
 }

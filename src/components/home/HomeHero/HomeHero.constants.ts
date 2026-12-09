@@ -15,3 +15,7 @@ export const SAMPLE_CONFIDENCE_MAX = 96;
 // moment it started to slide in (HOME_HERO_SAMPLE_SLIDE_MS of it is the
 // slide): about three and a half seconds standing still.
 export const SAMPLE_STEP_MS = 4000;
+
+// How much taller than the first example's name another name may be laid
+// out and still fit the card: the rounding of line boxes, never a line more.
+export const SAMPLE_NAME_HEIGHT_TOLERANCE_PX = 1;

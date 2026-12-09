@@ -223,6 +223,34 @@ describe("useSampleCycle()", () => {
     });
   });
 
+  describe("when fewer identities may be shown", () => {
+    // B is on the card; then only B and D fit it.
+    const NARROWED = ORIENTATIONS.filter(({ name }) =>
+      ["B", "D"].includes(name),
+    );
+
+    it("shows only those from then on, none following itself", () => {
+      for (const seed of [1, 2, 3, 42]) {
+        const random = seeded(seed);
+        const { result, rerender } = renderHook(
+          ({ step, orientations }) =>
+            useSampleCycle(orientations, FIRST, step, random),
+          { initialProps: { step: 0, orientations: ORIENTATIONS } },
+        );
+        const names: (string | undefined)[] = [];
+
+        rerender({ step: 0, orientations: NARROWED });
+        for (let step = 1; step <= 6; step += 1) {
+          rerender({ step, orientations: NARROWED });
+          act(() => vi.advanceTimersByTime(HOME_HERO_SAMPLE_SLIDE_MS));
+          names.push(result.current.at(-1)?.orientation.name);
+        }
+
+        expect(names).toEqual(["D", "B", "D", "B", "D", "B"]);
+      }
+    });
+  });
+
   describe("given no first example", () => {
     it("draws nothing, whatever the step", () => {
       const { result, rerender } = renderCycle(seeded(7), { first: null });

@@ -3,8 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { HOME_HERO_SAMPLE_SLIDE_MS } from "@/constants/home";
 import type { QuizCatalogueOrientation } from "@/types/quiz-catalogue";
 import { preloadImage } from "@/utils/dom/preloadImage";
-import { useIsMotionPaused } from "@/utils/motion/useIsMotionPaused";
-import { usePrefersReducedMotion } from "@/utils/motion/usePrefersReducedMotion";
+import { useIsMotionReduced } from "@/utils/motion/useIsMotionReduced";
 import { getRandomInteger } from "@/utils/number/getRandomInteger";
 
 import {
@@ -13,6 +12,7 @@ import {
   SAMPLE_CONFIDENCE_MIN,
 } from "../HomeHero.constants";
 import type { HomeHeroSampleEntry } from "../HomeHeroSample/HomeHeroSample.types";
+import { continueSampleDeck } from "./continueSampleDeck";
 import { drawSampleDeck } from "./drawSampleDeck";
 
 // The examples the hero's card draws. First `first` with the confidence of
@@ -20,17 +20,18 @@ import { drawSampleDeck } from "./drawSampleDeck";
 // one it would draw itself. Each time `step` moves on, the next identity of
 // the quiz comes in with a random confidence while the one before goes out;
 // the identities come in rounds, each in a new random order, and none
-// follows itself. The one going out is dropped once it has slid away. The
-// image of the next identity is fetched ahead, while something moves at all
-// (not under reduced motion, nor after the stop-motion button).
+// follows itself. The one going out is dropped once it has slid away. When
+// `orientations` narrows (a name no longer fits the card at a new width),
+// the rest of the round keeps only those still given. The image of the next
+// identity is fetched ahead, while something moves at all (not under reduced
+// motion, nor after the stop-motion button).
 export const useSampleCycle = (
   orientations: readonly QuizCatalogueOrientation[],
   first: QuizCatalogueOrientation | undefined,
   step: number,
   random: () => number = Math.random,
 ): HomeHeroSampleEntry[] => {
-  const isReducedMotion = usePrefersReducedMotion();
-  const isMotionPaused = useIsMotionPaused();
+  const isMotionReduced = useIsMotionReduced();
   const [examples, setExamples] = useState<HomeHeroSampleEntry[]>(() =>
     first
       ? [
@@ -44,17 +45,21 @@ export const useSampleCycle = (
       : [],
   );
   const deck = useRef<QuizCatalogueOrientation[]>([]);
+  const shownOrientation = useRef(first);
   const shownStep = useRef(step);
   const isLeaving = examples.length > 1;
 
   useEffect(() => {
-    if (isReducedMotion || isMotionPaused || !first) return;
+    if (isMotionReduced || !first) return;
 
-    if (deck.current.length === 0) {
-      deck.current = drawSampleDeck(orientations, first, random);
-    }
+    deck.current = continueSampleDeck(
+      deck.current,
+      orientations,
+      shownOrientation.current,
+      random,
+    );
     preloadImage(deck.current[0]?.imageUrl);
-  }, [isReducedMotion, isMotionPaused, first, orientations, random]);
+  }, [isMotionReduced, first, orientations, random]);
 
   useEffect(() => {
     const current = examples.at(-1);
@@ -62,12 +67,16 @@ export const useSampleCycle = (
     if (step === shownStep.current || !current) return;
 
     shownStep.current = step;
-
-    if (deck.current.length === 0) {
-      deck.current = drawSampleDeck(orientations, current.orientation, random);
-    }
+    deck.current = continueSampleDeck(
+      deck.current,
+      orientations,
+      current.orientation,
+      random,
+    );
 
     const next = deck.current.shift() ?? current.orientation;
+
+    shownOrientation.current = next;
 
     if (deck.current.length === 0) {
       deck.current = drawSampleDeck(orientations, next, random);

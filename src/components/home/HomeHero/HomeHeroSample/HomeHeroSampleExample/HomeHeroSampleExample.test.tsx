@@ -10,11 +10,6 @@ const ORIENTATION = {
   name: "Zielony postępowiec",
   imageUrl: "/zielony-postepowiec-m.png",
 };
-const NAMES = [
-  "Zielony postępowiec",
-  "Konserwatywna wolnościowczni",
-  "Zielony postępowiec",
-];
 
 const renderExample = (props: Partial<HomeHeroSampleExampleProps> = {}) =>
   render(
@@ -22,7 +17,6 @@ const renderExample = (props: Partial<HomeHeroSampleExampleProps> = {}) =>
       orientation={ORIENTATION}
       confidence={87}
       motion="none"
-      names={NAMES}
       {...props}
     />,
   );
@@ -52,26 +46,14 @@ describe("<HomeHeroSampleExample />", () => {
       expect(screen.getByText("87%")).toBeInTheDocument();
     });
 
-    it("lays out every name unseen under its own, each once, with a line for the bar", () => {
+    it("lies over the example it replaces, in the middle of the card's height", () => {
       renderExample();
 
-      const sizers = screen.getAllByTestId("home-hero-sample-sizer");
-
-      expect(
-        sizers.map((sizer) => sizer.firstElementChild?.textContent),
-      ).toEqual(["Zielony postępowiec", "Konserwatywna wolnościowczni"]);
-      for (const sizer of sizers) {
-        expect(sizer).toHaveClass("invisible");
-        expect(sizer.children).toHaveLength(2);
-      }
-    });
-
-    it("sets its name and bar in the middle of the height the names keep", () => {
-      renderExample();
-
-      expect(
-        screen.getByTestId("home-hero-sample-name").parentElement,
-      ).toHaveClass("self-center", "col-start-1", "row-start-1");
+      expect(getExample()).toHaveClass(
+        "col-start-1",
+        "row-start-1",
+        "items-center",
+      );
     });
   });
 
