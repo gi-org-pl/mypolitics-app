@@ -7,6 +7,7 @@ const toStatus = ({
   publication,
 }: DraftSummary): MyQuizStatus => {
   if (status === "in_review") return "in-review";
+  if (publication?.status === "replaced") return "replaced";
   if (status === "approved")
     return publication?.isPublic ? "published" : "unlisted";
   if (publication?.status === "rejected" || publication?.status === "removed")
@@ -17,7 +18,8 @@ const toStatus = ({
 
 // A draft of this browser as an entry of the author's quiz list, with the
 // status of its copy on the API once it was sent: a draft a reviewer sent
-// back carries the note, a published one is listed or not, and one whose
+// back carries the note, a published one is listed or not, one whose newer
+// version replaced it is an older version, and one whose
 // copy the review rejected or removed says so, with the reason, until it is
 // sent again.
 export const toMyQuizFromDraft = (summary: DraftSummary): MyQuiz => ({

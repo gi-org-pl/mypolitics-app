@@ -73,6 +73,18 @@ describe("toMyQuizFromDraft()", () => {
     });
   });
 
+  describe("given a draft whose copy a newer version replaced", () => {
+    it("is an older version, not a live published quiz", () => {
+      expect(
+        toMyQuizFromDraft({
+          ...DRAFT_SUMMARY,
+          status: "approved",
+          publication: { surveyId: "s1", isPublic: true, status: "replaced" },
+        }).status,
+      ).toBe("replaced");
+    });
+  });
+
   describe("given a draft whose copy the review closed", () => {
     it.each([
       "rejected",
