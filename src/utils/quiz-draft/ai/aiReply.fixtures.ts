@@ -41,7 +41,7 @@ interface PairFixture {
 }
 
 interface AnswerFixture {
-  copies?: PairFixture[];
+  copies: PairFixture[];
   config?: PairFixture[];
   effects?: ({ orientationId: string; weight?: number } | string)[];
 }
