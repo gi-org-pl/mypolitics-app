@@ -112,7 +112,7 @@ export const FeaturedPhone: Story = {
 const continuing = (slug: string) => () => {
   storeSurveyRecord(slug, { answers: 12 });
 
-  return () => sessionStorage.clear();
+  return () => localStorage.clear();
 };
 
 export const Continue: Story = {

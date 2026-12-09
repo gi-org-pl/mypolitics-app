@@ -190,7 +190,7 @@ describe("useResultLink()", () => {
 
       expect(getSession().email).toBeNull();
       expect(
-        sessionStorage.getItem(getSessionStorageKey(survey.id)),
+        localStorage.getItem(getSessionStorageKey(survey.id)),
       ).not.toContain("biuro");
 
       await answer(ResultLinkOutcome.Accepted);
