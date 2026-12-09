@@ -1,11 +1,14 @@
 import type { QuizBundleColors } from "@/types/quiz-mock";
 
-// TEMPORARY: the colours of the orientations of the old quizzes that the old
-// site gave none (#550) - the ideologies shown by their flags in 600-pytan
-// and the types of man of test-meskosci - as ids of the orientation palette
-// (`ORIENTATION_PALETTE`, ids 1-13 light, 14-26 middle, 27-39 dark, in hue
-// order from red to pink, then 6 neutrals). Each fits its orientation by
-// association; no two in one quiz are the same. The bundle generator
+// TEMPORARY: the colours of the orientations of the old quizzes, as ids of
+// the orientation palette (`ORIENTATION_PALETTE`, ids 1-13 light, 14-26
+// middle, 27-39 dark, in hue order from red to pink, then 6 neutrals): first
+// for the ones the old site gave none (#550) - the ideologies shown by their
+// flags in 600-pytan and the types of man of test-meskosci - then in place of
+// the old site's colours of every orientation drawn by an avatar (#775). An
+// orientation drawn by its own image - the logo of a party, the photo of a
+// candidate - keeps its colour. Each fits its orientation by association; no
+// two orientations of one card are the same. The bundle generator
 // (`toQuizBundle`) writes them; read only by its test.
 
 export const TEMPORARY_ORIENTATION_COLORS: Record<string, QuizBundleColors> = {
@@ -56,4 +59,22 @@ export const TEMPORARY_ORIENTATION_COLORS: Record<string, QuizBundleColors> = {
       Luzak: 7, // the teal of the sea, his calm
     },
   },
+  // #780
+  "wyborczy-2023": {},
+  // #781
+  "warszawski-radar-wyborczy": {},
+  // #782
+  "eurowyborczy-2024": {},
+  // #783
+  "polityka-usa": {},
+  // #784
+  "2137values": {},
+  // #786
+  "polskie-lata-90": {},
+  // #787
+  "kraje-starozytne": {},
+  // #788
+  "preferencje-muzyczne": {},
+  // #790
+  "filozoficzny": {},
 };

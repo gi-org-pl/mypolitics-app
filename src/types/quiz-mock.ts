@@ -16,9 +16,16 @@ export type QuizBundleByOrientation<Value> = Partial<
 // The avatars in place of the images.
 export type QuizBundleAvatars = QuizBundleByOrientation<AvatarValue>;
 
-// The colours, as ids of the orientation palette, for orientations the old
-// site gave none.
+// The colours, as ids of the orientation palette.
 export type QuizBundleColors = QuizBundleByOrientation<number>;
+
+// The descriptions of a quiz of the old site that it lacks or that are
+// rewritten: its own, on its landing page, and those of its orientations, in
+// Polish.
+export interface QuizBundleDescriptions {
+  quiz?: string;
+  orientations?: QuizBundleByOrientation<string>;
+}
 
 // The files of one quiz of the old site: the export of quiz-conversion-bot and
 // the effects of its questions. Its upload bundle is made from them

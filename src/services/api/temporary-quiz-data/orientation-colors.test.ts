@@ -14,8 +14,8 @@ import { TEMPORARY_MOCKED_QUIZZES } from "./mocked-quizzes";
 import { TEMPORARY_ORIENTATION_AVATARS } from "./orientation-avatars";
 import { TEMPORARY_ORIENTATION_COLORS } from "./orientation-colors";
 
-// The colours the old quizzes got for the orientations the old site gave
-// none (#550), as the committed bundles carry them.
+// The colours the old quizzes get in place of the old site's (#550, #775),
+// as the committed bundles carry them.
 
 const readJson = (file: string): unknown =>
   JSON.parse(
@@ -67,27 +67,41 @@ describe("TEMPORARY_ORIENTATION_COLORS", () => {
       }
     });
 
-    it("gives no two orientations of the quiz the same colour", () => {
-      const ids = given.map(({ id }) => id);
-      const otherColors = orientations
-        .filter(
-          ({ type, generalName }) =>
-            !given.some(
-              (each) => each.type === type && each.name === generalName.pl,
-            ),
-        )
-        .map(({ color }) => toOrientationColor(color)?.toLowerCase());
+    it("gives no two orientations of one card the same colour", () => {
+      const bundle = quizBundleSchema.parse(
+        readJson(`quiz-bundle-${slug}.json`),
+      );
+      const isGiven = (type: string, name?: string) =>
+        given.some((each) => each.type === type && each.name === name);
 
-      expect(new Set(ids).size).toBe(ids.length);
-
-      for (const { id } of given) {
-        expect(otherColors).not.toContain(
-          ORIENTATION_PALETTE[id - 1].toLowerCase(),
+      for (const section of bundle.resultSections) {
+        const poleIds = bundle.axes
+          .filter(({ id }) => section.axisIds?.includes(id))
+          .flatMap((axis) => [
+            ...axis.negativeOrientations,
+            ...axis.positiveOrientations,
+          ]);
+        const shown = [
+          ...new Set([...(section.orientationIds ?? []), ...poleIds]),
+        ].flatMap((id) => orientations.find((each) => each.id === id) ?? []);
+        const colorsShown = shown.map(({ color }) =>
+          toOrientationColor(color)?.toLowerCase(),
         );
+
+        for (const { type, generalName, color } of shown) {
+          if (!isGiven(type, generalName.pl)) continue;
+
+          const drawn = toOrientationColor(color)?.toLowerCase();
+
+          expect([
+            generalName.pl,
+            colorsShown.filter((each) => each === drawn),
+          ]).toEqual([generalName.pl, [drawn]]);
+        }
       }
     });
 
-    it("colours only orientations the old site gave no colour", () => {
+    it("keeps the colour of an orientation drawn by its own image", () => {
       const { survey } = toQuizBundle(
         readJson(`legacy-${slug}.json`) as LegacyQuizFiles,
         TEMPORARY_RESULT_MODULE_LISTS[slug],
@@ -95,12 +109,16 @@ describe("TEMPORARY_ORIENTATION_COLORS", () => {
       );
 
       for (const { type, name } of given) {
-        expect(
-          survey.orientations.find(
-            (orientation) =>
-              orientation.type === type && orientation.generalName.pl === name,
-          )?.color,
-        ).toBe(MOCK_DEFAULT_COLOR);
+        const orientation = survey.orientations.find(
+          (each) => each.type === type && each.generalName.pl === name,
+        );
+
+        if (orientation?.avatar === undefined) {
+          expect([name, orientation?.color]).toEqual([
+            name,
+            MOCK_DEFAULT_COLOR,
+          ]);
+        }
       }
     });
   });
