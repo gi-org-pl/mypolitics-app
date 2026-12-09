@@ -3,9 +3,11 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 import {
+  AMBIENT_PACE_CLASS_NAME,
   FADE_IN_CLASS_NAME,
   FILL_CLASS_NAME,
   FILL_UNCOVER,
+  MOTION_AMBIENT_DURATION_MS,
   MOTION_DURATION_MS,
   MOTION_EASING,
   MOTION_EXIT_DURATION_MS,
@@ -14,17 +16,18 @@ import {
   SLIDE_UP_CLASS_NAME,
   TINT_CLASS_NAME,
   TURN_CLASS_NAME,
+  VALUE_DURATION_PROPERTY,
 } from "./motion";
 
 const MOVING = {
   FADE_IN_CLASS_NAME,
-  FILL_CLASS_NAME,
-  MOVE_CLASS_NAME,
   POP_IN_CLASS_NAME,
   SLIDE_UP_CLASS_NAME,
   TINT_CLASS_NAME,
   TURN_CLASS_NAME,
 };
+
+const MOVING_TO_A_VALUE = { FILL_CLASS_NAME, MOVE_CLASS_NAME };
 
 describe("motion", () => {
   describe.each(Object.entries(MOVING))("%s", (_, className) => {
@@ -38,6 +41,35 @@ describe("motion", () => {
 
     it("does not move at all under reduced motion", () => {
       expect(classes).toContain("motion-reduce:transition-none");
+    });
+  });
+
+  describe.each(Object.entries(MOVING_TO_A_VALUE))("%s", (_, className) => {
+    const classes = className.split(" ");
+
+    it("moves at the pace of the place it is in, 300 ms where none is set, eased in and out", () => {
+      expect(classes).toEqual(
+        expect.arrayContaining([
+          `duration-[var(${VALUE_DURATION_PROPERTY},${MOTION_DURATION_MS}ms)]`,
+          "ease-in-out",
+        ]),
+      );
+    });
+
+    it("does not move at all under reduced motion", () => {
+      expect(classes).toContain("motion-reduce:transition-none");
+    });
+  });
+
+  describe("given a place whose values change by themselves", () => {
+    it("sets the pace of its values to MOTION_AMBIENT_DURATION_MS", () => {
+      expect(AMBIENT_PACE_CLASS_NAME).toBe(
+        `[${VALUE_DURATION_PROPERTY}:${MOTION_AMBIENT_DURATION_MS}ms]`,
+      );
+    });
+
+    it("moves them more slowly than a change a person makes", () => {
+      expect(MOTION_AMBIENT_DURATION_MS).toBeGreaterThan(MOTION_DURATION_MS);
     });
   });
 

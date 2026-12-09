@@ -1,5 +1,7 @@
+import { i18n } from "@lingui/core";
+import { I18nProvider } from "@lingui/react";
 import { screen, within } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { FADE_IN_CLASS_NAME } from "@/constants/motion";
 import { createOrientation } from "@/utils/vitest/createOrientation";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
@@ -177,6 +179,58 @@ describe("<HorizontalBarChartRows />", () => {
       );
 
       expect(screen.queryByRole("listitem")).not.toBeInTheDocument();
+    });
+  });
+
+  describe("when new values change the order of the rows", () => {
+    const slide = vi.fn();
+
+    beforeEach(() => {
+      vi.stubGlobal(
+        "matchMedia",
+        vi.fn(() => ({ matches: false })),
+      );
+      // Every row is 40 px tall: its place is its position in the list.
+      vi.spyOn(HTMLElement.prototype, "offsetTop", "get").mockImplementation(
+        function (this: HTMLElement) {
+          return (
+            Array.from(this.parentElement?.children ?? []).indexOf(this) * 40
+          );
+        },
+      );
+      HTMLElement.prototype.animate = slide;
+    });
+
+    afterEach(() => {
+      vi.unstubAllGlobals();
+      vi.restoreAllMocks();
+      slide.mockReset();
+      delete (HTMLElement.prototype as Partial<HTMLElement>).animate;
+    });
+
+    it("keeps each row and slides it to its new place instead of drawing it anew", () => {
+      const { rerender } = renderWithI18n(
+        <ol>
+          <HorizontalBarChartRows
+            ranking={[entry("Alfa", 90), entry("Beta", 70)]}
+          />
+        </ol>,
+      );
+      const [alfa, beta] = screen.getAllByRole("listitem");
+
+      rerender(
+        <I18nProvider i18n={i18n}>
+          <ol>
+            <HorizontalBarChartRows
+              ranking={[entry("Beta", 95), entry("Alfa", 60)]}
+            />
+          </ol>
+        </I18nProvider>,
+      );
+
+      expect(getNames()).toEqual(["Beta", "Alfa"]);
+      expect(screen.getAllByRole("listitem")).toEqual([beta, alfa]);
+      expect(slide.mock.contexts).toEqual([beta, alfa]);
     });
   });
 

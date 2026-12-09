@@ -3,6 +3,10 @@ import { useRef, useState } from "react";
 
 import { AnimatedHeight } from "@/components/shared/AnimatedHeight/AnimatedHeight";
 import { PHONE_MEDIA_QUERY } from "@/constants/layout";
+import {
+  AMBIENT_PACE_CLASS_NAME,
+  MOTION_AMBIENT_DURATION_MS,
+} from "@/constants/motion";
 import { QUIZ_LANDING_CONTAINER_CLASS_NAME } from "@/constants/quiz-landing";
 import { useMediaQuery } from "@/utils/dom/useMediaQuery";
 
@@ -10,11 +14,7 @@ import { QuizBackground } from "../QuizBackground/QuizBackground";
 import { QuizStartLink } from "../QuizStartLink/QuizStartLink";
 import { QuizExampleChips } from "./QuizExampleChips/QuizExampleChips";
 import { QuizExamplePoster } from "./QuizExamplePoster/QuizExamplePoster";
-import {
-  EXAMPLE_ADVANCE_MS,
-  EXAMPLE_ENTER_CLASS_NAME,
-  EXAMPLE_ENTER_KEYFRAMES,
-} from "./QuizExampleResults.constants";
+import { EXAMPLE_ADVANCE_MS } from "./QuizExampleResults.constants";
 import type { QuizExampleResultsProps } from "./QuizExampleResults.types";
 import { useExampleAdvance } from "./utils/useExampleAdvance";
 
@@ -61,7 +61,6 @@ export const QuizExampleResults = ({
         >
           <Trans>Tak może wyglądać Twój wynik</Trans>
         </h2>
-        <style>{EXAMPLE_ENTER_KEYFRAMES}</style>
         <div
           className="flex w-full flex-col items-center gap-8 md:gap-10"
           onPointerEnter={() => setIsPointerIn(true)}
@@ -78,10 +77,10 @@ export const QuizExampleResults = ({
             activeIndex={activeIndex}
             onSelect={pick}
           />
-          <AnimatedHeight>
+          <AnimatedHeight durationMs={MOTION_AMBIENT_DURATION_MS}>
             <div
-              key={active.seed}
-              className={`flex justify-center ${EXAMPLE_ENTER_CLASS_NAME}`}
+              data-testid="quiz-example-poster"
+              className={`flex w-full justify-center ${AMBIENT_PACE_CLASS_NAME}`}
             >
               <QuizExamplePoster resolved={active.resolved} isPhone={isPhone} />
             </div>
