@@ -57,7 +57,7 @@ export const accountAuditEntrySchema = z
     targetAccountId: z.string().nullish(),
     action: z.string(),
     reason: z.string().nullish(),
-    details: z.unknown(),
+    details: z.unknown().optional(),
     createdAt: z.string(),
   })
   .transform((entry): AccountAuditEntry => {
