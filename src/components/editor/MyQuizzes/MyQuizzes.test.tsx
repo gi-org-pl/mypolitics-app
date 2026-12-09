@@ -38,13 +38,11 @@ const createOperations = (
   exportFile: vi.fn().mockResolvedValue(true),
   remove: vi.fn().mockResolvedValue(true),
   withdrawDraft: vi.fn().mockResolvedValue(true),
-  changeStatus: vi
-    .fn()
-    .mockResolvedValue({
-      ok: true,
-      status: "READY_FOR_REVIEW",
-      reviewNote: null,
-    }),
+  changeStatus: vi.fn().mockResolvedValue({
+    ok: true,
+    status: "READY_FOR_REVIEW",
+    reviewNote: null,
+  }),
   importFile: vi.fn().mockResolvedValue({ ok: false, error: "not-json" }),
   ...overrides,
 });
