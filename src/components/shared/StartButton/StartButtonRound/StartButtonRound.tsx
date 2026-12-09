@@ -14,17 +14,21 @@ import type { StartButtonRoundViewProps } from "./StartButtonRound.types";
 export const StartButtonRound = ({
   tone,
   size = "md",
+  isContinue = false,
+  title,
   className = "",
   isStill,
 }: StartButtonRoundViewProps) => (
   <span
     aria-hidden="true"
+    title={title}
     className={`${ROUND_CLASS_NAME} ${SIZE_CLASS_NAMES[size]} ${TONE_CLASS_NAMES[tone]} ${isStill ? STILL_CLASS_NAME : PRESS_CLASS_NAME} ${className}`}
   >
     <StartButtonIcon
       placement={size === "sm" ? "smallDisc" : "disc"}
       tone={tone}
       isStill={isStill}
+      isContinue={isContinue}
     />
   </span>
 );

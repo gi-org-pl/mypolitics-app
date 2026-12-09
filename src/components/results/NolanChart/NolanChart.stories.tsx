@@ -603,8 +603,8 @@ export const GroupWithRegionsOnAPhone: Story = {
 };
 
 // Sides of several orientations each, as in the identity quiz: the value of
-// a side counts them all, and the arrow of a side lists them with their
-// pulls.
+// a side counts them all, and the arrow of a side lists them with their own
+// scores and their influence on the axis.
 const createMember = (
   id: string,
   name: string,

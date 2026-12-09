@@ -51,7 +51,7 @@ export const QuizCardFeatured = ({
             describedBy={detailsId}
             level={headingLevel}
           />
-          <QuizCardPlay layout="featured" />
+          <QuizCardPlay layout="featured" slug={quiz.slug} />
         </div>
         <div id={detailsId} className="flex flex-1 flex-col gap-4">
           {quiz.description && (

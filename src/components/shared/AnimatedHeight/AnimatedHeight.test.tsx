@@ -1,11 +1,9 @@
 import { render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { MOTION_DURATION_MS, MOTION_MS_PER_PX } from "@/constants/motion";
 import { mockResizeObserver } from "@/utils/vitest/mockResizeObserver";
 import { AnimatedHeight } from "./AnimatedHeight";
-import {
-  HEIGHT_CHANGE_EASING,
-  HEIGHT_CHANGE_MS,
-} from "./AnimatedHeight.constants";
+import { HEIGHT_CHANGE_EASING } from "./AnimatedHeight.constants";
 
 const getContent = () => screen.getByText("Treść").parentElement as HTMLElement;
 
@@ -61,7 +59,7 @@ describe("<AnimatedHeight />", () => {
       Reflect.deleteProperty(HTMLElement.prototype, "animate");
     });
 
-    it("watches the content and moves the box around it, for 300 ms by default", () => {
+    it("watches the content and moves the box around it, by default for longer the further it goes", () => {
       const observer = mockResizeObserver();
 
       render(
@@ -78,9 +76,11 @@ describe("<AnimatedHeight />", () => {
       expect(animate.mock.contexts[0]).toBe(getBox());
       expect(animate).toHaveBeenCalledWith(
         [{ height: "136px" }, { height: "169px" }],
-        { duration: HEIGHT_CHANGE_MS, easing: HEIGHT_CHANGE_EASING },
+        {
+          duration: Math.round(MOTION_DURATION_MS + 33 * MOTION_MS_PER_PX),
+          easing: HEIGHT_CHANGE_EASING,
+        },
       );
-      expect(HEIGHT_CHANGE_MS).toBe(300);
     });
 
     it("cuts off what does not fit only while it moves, and only at the top and the bottom", () => {

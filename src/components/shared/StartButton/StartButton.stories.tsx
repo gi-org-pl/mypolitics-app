@@ -83,6 +83,40 @@ export const RoundSmall: Story = {
   args: { shape: "round", tone: "primary", size: "sm" },
 };
 
+// A quiz the taker has begun: the continue icon in place of the triangle,
+// with the same bars; the label says to continue.
+export const PillContinue: Story = {
+  args: { label: "Kontynuuj quiz", isContinue: true },
+};
+
+export const PillContinueFocused: Story = {
+  args: { label: "Kontynuuj quiz", isContinue: true },
+  play: tabToButton,
+};
+
+export const PillWhiteContinue: Story = {
+  args: { tone: "white", label: "Kontynuuj quiz", isContinue: true },
+  globals: { backgrounds: { value: "dark" } },
+};
+
+export const RoundContinue: Story = {
+  args: { shape: "round", tone: "white", isContinue: true },
+  globals: { backgrounds: { value: "dark" } },
+};
+
+export const RoundTealContinue: Story = {
+  args: { shape: "round", tone: "primary", isContinue: true },
+};
+
+export const RoundSmallContinue: Story = {
+  args: { shape: "round", tone: "primary", size: "sm", isContinue: true },
+};
+
 // Under reduced motion or after the stop-motion button: the plain triangle,
 // only the colour changes.
 export const Still: Story = { beforeEach: stopMotion };
+
+export const StillContinue: Story = {
+  args: { label: "Kontynuuj quiz", isContinue: true },
+  beforeEach: stopMotion,
+};

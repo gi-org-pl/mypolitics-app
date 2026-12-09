@@ -1,4 +1,3 @@
-import { HEIGHT_CHANGE_MS } from "./AnimatedHeight.constants";
 import type { AnimatedHeightProps } from "./AnimatedHeight.types";
 import { useAnimatedHeight } from "./utils/useAnimatedHeight";
 
@@ -11,7 +10,7 @@ import { useAnimatedHeight } from "./utils/useAnimatedHeight";
 // bottom of the box, never at its sides; at rest nothing is cut off, so a
 // focus ring or a menu of the content may reach outside it.
 export const AnimatedHeight = ({
-  durationMs = HEIGHT_CHANGE_MS,
+  durationMs,
   children,
 }: AnimatedHeightProps) => {
   const { boxRef, contentRef } = useAnimatedHeight(durationMs);

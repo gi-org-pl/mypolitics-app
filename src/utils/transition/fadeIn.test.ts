@@ -20,12 +20,12 @@ describe("fadeIn()", () => {
   });
 
   describe("given motion allowed", () => {
-    it("brings the element in from transparent over 300 ms", () => {
+    it("brings the element in from transparent over 300 ms, eased out", () => {
       fadeIn(element);
 
       expect(element.animate).toHaveBeenCalledWith(
         [{ opacity: 0 }, { opacity: 1 }],
-        { duration: 300, easing: "ease-in-out" },
+        { duration: 300, easing: "ease-out" },
       );
     });
   });

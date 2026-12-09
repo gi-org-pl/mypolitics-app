@@ -41,10 +41,16 @@ export interface QuizCatalogueData {
 
 // A quiz of the lists: its data and what only the app knows about it. Texts
 // are message descriptors, translated by the component that shows them.
-export interface QuizCatalogueEntry extends QuizCatalogueData {
+export interface QuizCatalogueEntry extends QuizCardEntry {
+  category: QuizCategory;
+}
+
+// A quiz as its card draws it: everything of a catalogue entry but the
+// category of the tabs, which the card never reads. The quizzes of the
+// educational section are cards without a category.
+export interface QuizCardEntry extends QuizCatalogueData {
   slug: string;
   name: MessageDescriptor;
   description?: MessageDescriptor;
   logoUrl?: string; // a logo that replaces the name as the title
-  category: QuizCategory;
 }

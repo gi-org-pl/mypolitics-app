@@ -9,3 +9,6 @@ msgstr ""
 
 msgid "Rozwiąż quiz"
 msgstr "Take the quiz"
+
+msgid "Kontynuuj quiz"
+msgstr "Continue quiz"
