@@ -9,10 +9,11 @@ import { readSurveyFromApi } from "./readSurveyFromApi";
 // draft of this browser that edits it: the version is read from the API
 // into a draft linked to it (`createLinked`), so a send updates that very
 // survey. A version this browser has already (opened before, or in
-// progress) opens as it is. Nothing when any step does not work.
+// progress) opens as it is. Nothing when any step does not work, or when
+// the store cannot link a draft to its survey.
 export const importNewVersion = async (
   surveyId: string,
-  store: Pick<QuizDraftStore, "load" | "create" | "createLinked">,
+  store: Pick<QuizDraftStore, "load" | "createLinked">,
   http: AxiosInstance,
   read?: Parameters<typeof readSurveyFromApi>[1],
 ): Promise<string | undefined> => {
@@ -29,9 +30,11 @@ export const importNewVersion = async (
 
   if (!version.ok) return undefined;
 
-  const created = await (store.createLinked
-    ? store.createLinked(version.draft, versionId)
-    : store.create(version.draft));
+  // A store that cannot link a draft to its survey (one that does not talk
+  // to the API) makes no version: unlinked, a send would make a new quiz.
+  if (!store.createLinked) return undefined;
+
+  const created = await store.createLinked(version.draft, versionId);
 
   return created.ok ? version.draft.id : undefined;
 };

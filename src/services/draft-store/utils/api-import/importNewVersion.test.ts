@@ -48,19 +48,20 @@ describe("importNewVersion()", () => {
       );
     });
 
-    it("creates a plain draft with a store that cannot link", async () => {
+    it("makes no draft with a store that cannot link it to its survey", async () => {
       const store = createMemoryDraftStore();
 
       await expect(
         importNewVersion("published", store, http, read),
-      ).resolves.toBe(VERSION_ID);
-      expect(await store.load(VERSION_ID)).toMatchObject({ ok: true });
+      ).resolves.toBeUndefined();
+      expect(await store.load(VERSION_ID)).toMatchObject({ ok: false });
     });
   });
 
   describe("given a version this browser has already", () => {
     it("opens it as it is", async () => {
-      const store = createMemoryDraftStore();
+      const memory = createMemoryDraftStore();
+      const store = { ...memory, createLinked: memory.create };
 
       await importNewVersion("published", store, http, read);
       read.mockClear();
