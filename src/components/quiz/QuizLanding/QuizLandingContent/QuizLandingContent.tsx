@@ -7,15 +7,14 @@ import { QuizClosingBand } from "../../QuizClosingBand/QuizClosingBand";
 import { QuizExampleResults } from "../../QuizExampleResults/QuizExampleResults";
 import { QuizHowItWorks } from "../../QuizHowItWorks/QuizHowItWorks";
 import { QuizIdentityGallery } from "../../QuizIdentityGallery/QuizIdentityGallery";
-import { QuizLandingBand } from "../../QuizLandingBand/QuizLandingBand";
 import { QuizLearnSection } from "../../QuizLearnSection/QuizLearnSection";
 import { QuizSimilarQuizzes } from "../../QuizSimilarQuizzes/QuizSimilarQuizzes";
 import { QuizStickyStart } from "../../QuizStickyStart/QuizStickyStart";
 import type { QuizLandingContentProps } from "./QuizLandingContent.types";
 import { hasQuizResults } from "./utils/hasQuizResults";
 
-// The sections of the landing page of a quiz, top to bottom: the band of the
-// quiz, its example results with the action that starts it, what a person
+// The sections of the landing page of a quiz under its band, top to bottom:
+// its example results with the action that starts it, what a person
 // learns about themselves, the identities it can give, similar quizzes, how
 // it works and the closing band; on a phone the start stays at hand in a bar
 // at the bottom. A quiz the app holds no answers or result modules for (only
@@ -41,7 +40,6 @@ export const QuizLandingContent = ({
 
   return (
     <>
-      <QuizLandingBand survey={survey} slug={slug} start={start} />
       {examples.length > 0 && (
         <>
           <QuizExampleResults

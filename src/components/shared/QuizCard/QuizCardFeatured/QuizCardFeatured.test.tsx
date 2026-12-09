@@ -117,6 +117,14 @@ describe("<QuizCardFeatured />", () => {
       );
     });
 
+    it("plays the movement of its start button while it is pointed at, focused or pressed", () => {
+      renderCard();
+
+      expect(screen.getByRole("link").closest(".group")).toHaveClass(
+        "group/start",
+      );
+    });
+
     it("draws the orientations in the picture, hidden from assistive technology", () => {
       renderCard();
 
@@ -182,12 +190,14 @@ describe("<QuizCardFeatured />", () => {
     });
   });
 
-  describe("while the pointer is on the card", () => {
+  describe("while a mouse points at the card", () => {
     it("keeps the row still", () => {
       renderCard();
       showCard();
 
-      fireEvent.pointerEnter(screen.getByRole("link"));
+      fireEvent.pointerEnter(screen.getByRole("link"), {
+        pointerType: "mouse",
+      });
       wait(20_000);
 
       expect(getTrack()).not.toHaveClass("transition-transform");

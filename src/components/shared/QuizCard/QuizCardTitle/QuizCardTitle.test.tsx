@@ -1,6 +1,10 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
+
+import { renderInRoutes } from "@/utils/vitest/renderInRoutes";
+import { stubReducedMotion } from "@/utils/vitest/stubReducedMotion";
+import { stubViewTransitions } from "@/utils/vitest/stubViewTransitions";
 
 import { QuizCardTitle } from "./QuizCardTitle";
 import type { QuizCardTitleProps } from "./QuizCardTitle.types";
@@ -102,6 +106,39 @@ describe("<QuizCardTitle />", () => {
 
       expect(screen.queryByRole("img")).not.toBeInTheDocument();
       expect(screen.getByRole("heading")).toHaveTextContent("Wyborczy 2023");
+    });
+  });
+
+  describe("when its link is followed", () => {
+    let restore = () => undefined as void;
+
+    afterEach(() => {
+      restore();
+      vi.unstubAllGlobals();
+    });
+
+    it.each([
+      [false, 1],
+      [true, 0],
+    ])("with reduced motion %s, opens the quiz's page with %i view transitions", async (isReduced, count) => {
+      stubReducedMotion(isReduced);
+      const transitions = stubViewTransitions();
+
+      restore = transitions.restore;
+      renderInRoutes(
+        <QuizCardTitle
+          name="Filozoficzny"
+          layout="tile"
+          to="/quizzes/filozoficzny"
+        />,
+        ["/quizzes/:quizSlug"],
+      );
+      fireEvent.click(screen.getByRole("link", { name: "Filozoficzny" }));
+
+      expect(
+        await screen.findByText("Arrived at /quizzes/filozoficzny"),
+      ).toBeInTheDocument();
+      expect(transitions.start).toHaveBeenCalledTimes(count);
     });
   });
 });

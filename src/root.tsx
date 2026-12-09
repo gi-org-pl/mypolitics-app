@@ -25,6 +25,9 @@ import { FONT_PRELOAD_LINKS } from "./constants/fonts";
 import { PAGE_FRAME_CLASS_NAME } from "./constants/layout";
 import { messages as plMessages } from "./locales/pl/messages";
 import { getSiteMeta } from "./utils/document/getSiteMeta";
+import { usePageTransitionMark } from "./utils/page-transition/usePageTransitionMark";
+import { useOnNavigation } from "./utils/router/useOnNavigation";
+import { releaseScrollRoom } from "./utils/scroll/reserveScrollRoom";
 
 import "./index.css";
 
@@ -97,6 +100,14 @@ export function HydrateFallback() {
 export default function App() {
   // The deepest route that matches is the view on screen.
   const routeId = useMatches().at(-1)?.id;
+
+  // How the view came, for the stylesheet's view transitions.
+  usePageTransitionMark();
+
+  // The room kept below a page after something on it folded belongs to that
+  // page only: a shorter page opened next would otherwise end in empty space
+  // until the visitor scrolls.
+  useOnNavigation(releaseScrollRoom);
 
   return (
     <I18nProvider i18n={i18n}>

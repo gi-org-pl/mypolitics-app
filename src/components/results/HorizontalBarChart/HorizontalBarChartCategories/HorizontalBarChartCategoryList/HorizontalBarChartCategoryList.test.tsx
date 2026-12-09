@@ -1,6 +1,5 @@
 import { fireEvent, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { FADE_IN_CLASS_NAME } from "@/constants/motion";
 import { createOrientation } from "@/utils/vitest/createOrientation";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 import type { RankedEntry } from "../../../RankedRow/RankedRow.types";
@@ -342,7 +341,7 @@ describe("<HorizontalBarChartCategoryList />", () => {
   });
 
   describe("when it takes the place of an open category", () => {
-    it("fades in", () => {
+    it("marks the heading of each category, so that it travels to and from the open category", () => {
       renderWithI18n(
         <HorizontalBarChartCategoryList
           categories={CATEGORIES}
@@ -350,9 +349,15 @@ describe("<HorizontalBarChartCategoryList />", () => {
         />,
       );
 
-      expect(screen.getByRole("list")).toHaveClass(
-        ...FADE_IN_CLASS_NAME.split(" "),
-      );
+      expect(
+        screen
+          .getAllByTestId("horizontal-bar-chart-category")
+          .map((item) =>
+            item
+              .querySelector("[data-motion-id]")
+              ?.getAttribute("data-motion-id"),
+          ),
+      ).toEqual(CATEGORIES.map(({ key }) => `category-${key}`));
     });
   });
 });

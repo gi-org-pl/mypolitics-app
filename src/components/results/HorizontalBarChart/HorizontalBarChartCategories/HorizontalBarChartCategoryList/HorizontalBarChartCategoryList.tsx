@@ -1,8 +1,8 @@
 import { useLingui } from "@lingui/react/macro";
 import { ModuleFootControl } from "@/components/shared/ModuleFootControl/ModuleFootControl";
-import { FADE_IN_CLASS_NAME } from "@/constants/motion";
 import type { CategoryItem } from "../HorizontalBarChartCategories.types";
 import { HorizontalBarChartCategoryHeading } from "../HorizontalBarChartCategoryHeading/HorizontalBarChartCategoryHeading";
+import { getCategoryMotionId } from "../utils/getCategoryMotionId";
 
 interface HorizontalBarChartCategoryListProps {
   categories: CategoryItem[];
@@ -18,16 +18,18 @@ export const HorizontalBarChartCategoryList = ({
   const { t } = useLingui();
 
   return (
-    <ul className={`-mb-4 flex flex-col gap-4 ${FADE_IN_CLASS_NAME}`}>
+    <ul className="-mb-4 flex flex-col gap-4">
       {categories.map(
         ({ key, name, leader, ranking, comparison, comparisons }) => (
           <li key={key} data-testid="horizontal-bar-chart-category">
-            <HorizontalBarChartCategoryHeading
-              name={name}
-              leader={leader}
-              comparison={comparison}
-              comparisons={comparisons}
-            />
+            <div data-motion-id={getCategoryMotionId(key)}>
+              <HorizontalBarChartCategoryHeading
+                name={name}
+                leader={leader}
+                comparison={comparison}
+                comparisons={comparisons}
+              />
+            </div>
             {ranking.length > 1 ? (
               <div className="-mx-4 flex">
                 <ModuleFootControl

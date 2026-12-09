@@ -1,7 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
-import { FADE_IN_CLASS_NAME } from "@/constants/motion";
 import { ArchetypeDescription } from "./ArchetypeDescription";
 
 const MARKUP =
@@ -53,11 +52,11 @@ describe("<ArchetypeDescription />", () => {
   });
 
   describe("when it appears", () => {
-    it("fades in", () => {
+    it("carries no motion of its own: the view around it moves it in", () => {
       render(<ArchetypeDescription text="Opis archetypu." />);
 
-      expect(screen.getByTestId("archetype-description")).toHaveClass(
-        ...FADE_IN_CLASS_NAME.split(" "),
+      expect(screen.getByTestId("archetype-description").className).not.toMatch(
+        /transition|starting:/,
       );
     });
   });
