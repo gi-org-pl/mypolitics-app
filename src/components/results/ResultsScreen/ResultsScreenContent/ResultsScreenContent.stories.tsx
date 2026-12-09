@@ -45,7 +45,7 @@ export const NoMatch: Story = {
 };
 
 // The closest identity at 44 %: the quiz names it all the same, with its
-// notice, and its parties card says that there is no closest party.
+// notice, and its parties card lists the parties linked to it.
 export const LowMatch: Story = {
   args: lowMatchResults,
 };
