@@ -47,6 +47,27 @@ describe("toQuizOrientation()", () => {
       });
     });
 
+    it("leaves out a description that only repeats the name", () => {
+      expect(
+        read({ generalName: "Liberalizm", description: "Liberalizm" })
+          .description,
+      ).toBeUndefined();
+      expect(
+        read({ generalName: "Liberalizm", description: "  Liberalizm " })
+          .description,
+      ).toBeUndefined();
+      expect(
+        read({
+          generalName: JSON.stringify({ name: "Zieloni" }),
+          description: "Zieloni",
+        }).description,
+      ).toBeUndefined();
+      expect(
+        read({ generalName: "Liberalizm", description: "Wolność jednostki." })
+          .description,
+      ).toBe("Wolność jednostki.");
+    });
+
     it("reads an avatar string into the avatar it draws", () => {
       expect(read({ avatar: "1;3;1:1" }).avatar).toMatchObject({
         kind: "drawing",
