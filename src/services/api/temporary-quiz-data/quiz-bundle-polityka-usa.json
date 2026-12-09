@@ -27,9 +27,9 @@
           "pl": "Leseferyzm"
         },
         "description": {
-          "pl": "Wolność gospodarcza"
+          "pl": "Pogląd, że gospodarka działa najlepiej, gdy państwo w nią nie ingeruje: niskie podatki, niewiele regulacji i swoboda zawierania umów. Rolą rządu jest głównie ochrona własności i bezpieczeństwa."
         },
-        "color": "#009688",
+        "color": "19",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615683215525-leseferyzm.png",
         "avatar": "1;3;1:20",
         "explanation": null,
@@ -42,9 +42,9 @@
           "pl": "Interwencjonizm"
         },
         "description": {
-          "pl": "Ingerencja państwa w rynek: regulacje, podatki, obostrzenia"
+          "pl": "Pogląd, że państwo powinno aktywnie wpływać na gospodarkę: regulować rynek, wyżej opodatkowywać najwyższe dochody i finansować programy społeczne, by ograniczać nierówności i skutki kryzysów."
         },
-        "color": "#f44336",
+        "color": "14",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615683236442-bank.png",
         "avatar": "1;3;1:22",
         "explanation": null,
@@ -57,9 +57,9 @@
           "pl": "Progresywizm"
         },
         "description": {
-          "pl": "Porzucenie tradycji"
+          "pl": "Postawa otwarta na zmiany społeczne i obyczajowe: poszerzanie praw mniejszości, równość płci i reformy instytucji uznanych za przestarzałe. Tradycję traktuje jako coś, co można zmieniać."
         },
-        "color": "#03a9f4",
+        "color": "24",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615683344692-progress.png",
         "avatar": "1;3;1:53",
         "explanation": null,
@@ -72,9 +72,9 @@
           "pl": "Tradycjonalizm"
         },
         "description": {
-          "pl": "Trzymanie się tradycji"
+          "pl": "Postawa, która ceni ciągłość obyczajów, religii i rodziny w tradycyjnym kształcie. Zmiany społeczne przyjmuje ostrożnie i uważa, że sprawdzone instytucje warto chronić przed szybkimi reformami."
         },
-        "color": "#e91e63",
+        "color": "20",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615683365227-balance.png",
         "avatar": "1;3;1:47",
         "explanation": null,
@@ -87,9 +87,9 @@
           "pl": "Ekologia"
         },
         "description": {
-          "pl": "Dbanie o środowisko, nawet kosztem dobrobytu"
+          "pl": "Pogląd, że ochrona środowiska i klimatu powinna mieć pierwszeństwo, nawet kosztem wzrostu gospodarczego: ograniczanie emisji, odnawialne źródła energii i surowsze normy dla przemysłu."
         },
-        "color": "#4caf50",
+        "color": "18",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615683500103-ecologism.png",
         "avatar": "1;3;1:2",
         "explanation": null,
@@ -102,9 +102,9 @@
           "pl": "Industrializm"
         },
         "description": {
-          "pl": "Stawianie dobrobytu nad środowiskiem"
+          "pl": "Pogląd, że rozwój przemysłu, wydobycie surowców i tania energia są podstawą dobrobytu, a wymagania ekologiczne nie powinny hamować gospodarki ani podnosić kosztów życia."
         },
-        "color": "#ff9800",
+        "color": "42",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615683509013-industrialism.png",
         "avatar": "1;3;1:23",
         "explanation": null,
@@ -117,9 +117,9 @@
           "pl": "DSA"
         },
         "description": {
-          "pl": "DSA"
+          "pl": "Demokratyczni Socjaliści Ameryki (Democratic Socialists of America), organizacja socjalistyczna założona w 1982 roku. Opowiada się za powszechną publiczną opieką zdrowotną, silnymi związkami zawodowymi i demokratyczną kontrolą gospodarki."
         },
-        "color": "#ff1d10",
+        "color": "27",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615684805107-desoc.png",
         "avatar": "1;3;1:1",
         "explanation": null,
@@ -132,9 +132,9 @@
           "pl": "Libertarian Party"
         },
         "description": {
-          "pl": "Libertarian Party"
+          "pl": "Partia Libertariańska (Libertarian Party), założona w 1971 roku, jedna z największych partii USA spoza dwóch głównych. Opowiada się za minimalnym państwem, wolnym rynkiem i szerokimi swobodami osobistymi."
         },
-        "color": "#ffeb3b",
+        "color": "17",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615684860811-libertarian.png",
         "avatar": "1;3;1:20",
         "explanation": null,
@@ -147,9 +147,9 @@
           "pl": "Green New Deal"
         },
         "description": {
-          "pl": "Green New Deal"
+          "pl": "Zielony Nowy Ład (Green New Deal), program zgłoszony w Kongresie USA w 2019 roku. Łączy szybkie odejście od paliw kopalnych z inwestycjami publicznymi, nowymi miejscami pracy i ochroną socjalną."
         },
-        "color": "#009688",
+        "color": "32",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615684946854-gnde.png",
         "avatar": "1;3;1:2",
         "explanation": null,
@@ -162,9 +162,9 @@
           "pl": "Partia Demokratyczna"
         },
         "description": {
-          "pl": "Partia Demokratyczna"
+          "pl": "Jedna z dwóch głównych partii w USA, założona w 1828 roku. Współcześnie liberalna w amerykańskim sensie: popiera rozbudowę publicznej ochrony zdrowia, regulacje rynku i ochronę praw mniejszości."
         },
-        "color": "#757575",
+        "color": "22",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615683027714-democrat.png",
         "explanation": null,
         "linkedOrientations": []
@@ -176,9 +176,9 @@
           "pl": "Partia Republikańska"
         },
         "description": {
-          "pl": "Partia Republikańska"
+          "pl": "Jedna z dwóch głównych partii w USA, założona w 1854 roku, zwana też GOP. Współcześnie konserwatywna: popiera niższe podatki, ograniczanie regulacji i tradycyjne wartości."
         },
-        "color": "#757575",
+        "color": "14",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615683416151-republican.png",
         "explanation": null,
         "linkedOrientations": []
@@ -1888,6 +1888,13 @@
           "value": {
             "pl": "Dominujący profil",
             "en": "Top profile"
+          }
+        },
+        {
+          "key": "description",
+          "value": {
+            "pl": "Który z trzech ruchów spoza dwóch głównych partii jest najbliżej Twoich odpowiedzi: Demokratyczni Socjaliści Ameryki, Partia Libertariańska czy zwolennicy Zielonego Nowego Ładu.",
+            "en": "Which of three movements outside the two main parties is closest to your answers: the Democratic Socialists of America, the Libertarian Party or the supporters of the Green New Deal."
           }
         }
       ]
