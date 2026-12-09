@@ -26,6 +26,7 @@ import { PAGE_FRAME_CLASS_NAME } from "./constants/layout";
 import { messages as plMessages } from "./locales/pl/messages";
 import { getSiteMeta } from "./utils/document/getSiteMeta";
 import { usePageTransitionMark } from "./utils/page-transition/usePageTransitionMark";
+import { listenForStaleChunks } from "./utils/router/listenForStaleChunks";
 import { useOnNavigation } from "./utils/router/useOnNavigation";
 import { releaseScrollRoom } from "./utils/scroll/reserveScrollRoom";
 
@@ -41,6 +42,11 @@ import "./index.css";
 // then `i18n.loadAndActivate` - and never put into the shell next to this.
 i18n.load(DEFAULT_LANGUAGE, plMessages);
 i18n.activate(DEFAULT_LANGUAGE);
+
+// A page opened before a deployment of the site asks for chunks of the build
+// that deployment replaced, and they are gone: a lazy import that fails to
+// load reloads the page into the live build, once per build.
+listenForStaleChunks();
 
 // The fonts of the first screen, fetched at once (`FONT_PRELOAD_LINKS`).
 export const links = () => FONT_PRELOAD_LINKS;
