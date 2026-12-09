@@ -913,119 +913,127 @@ export const QUIZ_CATALOGUE_DATA: Record<string, QuizCatalogueData> = {
     minutes: 8,
     publishedAt: "2021-03-13T20:59:56.887Z",
     colors: [
-      "#F44336",
-      "#9C27B0",
-      "#607D8B",
-      "#3F51B5",
-      "#FFC0CB",
-      "#FFEB3B",
-      "#FF9800",
-      "#86C1F2",
-      "#673AB7",
-      "#A16E12",
-      "#009688",
-      "#03A9F4",
-      "#FFCA18",
-      "#012169",
-      "#8BC34A",
-      "#585858",
-      "#757575",
+      "#B24C4C",
+      "#7FB24C",
+      "#8D4848",
+      "#324C52",
+      "#4E488D",
+      "#6FB0CC",
+      "#4CB25C",
+      "#8D6D48",
+      "#854CB2",
+      "#4CB2A0",
+      "#B26B4C",
+      "#4C93B2",
+      "#6F94CC",
+      "#B29C4C",
+      "#4C75B2",
+      "#8D4865",
+      "#6FCCBB",
+      "#577590",
+      "#CC6FC3",
+      "#CC6F96",
+      "#8D7E48",
+      "#B2834C",
+      "#6D6875",
+      "#B24C77",
+      "#48648D",
     ],
     resultKinds: ["ideology", "party"],
     orientations: [
       {
         name: "Socjalizm",
-        color: "#f44336",
+        color: "#B24C4C",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1615669622599-socjalis%2520logo",
       },
       {
         name: "Leseferyzm",
-        color: "#9c27b0",
+        color: "#7FB24C",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1615669702193-leseferys",
       },
       {
         name: "Regulacjonizm",
-        color: "#f44336",
+        color: "#8D4848",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1615669770136-regulacjonizm",
       },
       {
         name: "Anarchizm",
-        color: "#607d8b",
+        color: "#324C52",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1615669851969-anarcha",
       },
       {
         name: "Autorytaryzm",
-        color: "#3f51b5",
+        color: "#4E488D",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1615669894412-10438.png",
       },
       {
         name: "Pacyfizm",
-        color: "#ffc0cb",
+        color: "#6FB0CC",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1615670105050-pacyfis",
       },
       {
         name: "Kapitalizm",
-        color: "#ffeb3b",
+        color: "#4CB25C",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1615670141196-kapitalizm",
       },
       {
         name: "Militaryzm",
-        color: "#ff9800",
+        color: "#8D6D48",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1615670253364-militaryzm",
       },
       {
         name: "Progresywizm",
-        color: "#86c1f2",
+        color: "#854CB2",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1615670503111-progres",
       },
       {
         name: "Tradycjonalizm",
-        color: "#673ab7",
+        color: "#4CB2A0",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1615670601119-31061.png",
       },
       {
         name: "Nacjonalizm",
-        color: "#a16e12",
+        color: "#B26B4C",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1615670650080-nacjonalis",
       },
       {
         name: "Kosmopolityzm",
-        color: "#009688",
+        color: "#4C93B2",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1615670723173-globalizm",
       },
       {
         name: "Demokracja",
-        color: "#03a9f4",
+        color: "#6F94CC",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1615670984725-83541.png",
       },
       {
         name: "Plan Balcerowicza",
-        color: "#ffca18",
+        color: "#B29C4C",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1615674251808-plan%2520balcerowicza.png",
       },
       {
         name: "Pro-Zachód",
-        color: "#012169",
+        color: "#4C75B2",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1615677310383-1200px-Flag_of_NATO.svg.png",
       },
       {
         name: "Pro - Wschód",
-        color: "#fffefc",
+        color: "#8D4865",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1615677723855-Warschauer_Pakt_470x246.png",
       },

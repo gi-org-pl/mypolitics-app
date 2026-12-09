@@ -27,9 +27,9 @@
           "pl": "Socjalizm"
         },
         "description": {
-          "pl": "Socjalizm"
+          "pl": "Idea, że kluczowe zasoby gospodarcze powinny służyć ogółowi, a nie prywatnym właścicielom. W Polsce lat 90. była odniesieniem dla lewicy i związków zawodowych, szczególnie w sporach o prywatyzację i ochronę socjalną."
         },
-        "color": "#f44336",
+        "color": "14",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615669622599-socjalis%2520logo",
         "avatar": "1;3;1:19",
         "explanation": null,
@@ -42,9 +42,9 @@
           "pl": "Leseferyzm"
         },
         "description": {
-          "pl": "Leseferyzm"
+          "pl": "Pogląd, że gospodarka najlepiej działa, gdy państwo ogranicza swoją rolę do minimum. W Polsce lat 90. odpowiadał zwolennikom szybkiego uwolnienia cen, prywatyzacji i niskich podatków po okresie gospodarki centralnie planowanej."
         },
-        "color": "#9c27b0",
+        "color": "18",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615669702193-leseferys",
         "avatar": "1;3;1:20",
         "explanation": null,
@@ -57,9 +57,9 @@
           "pl": "Regulacjonizm"
         },
         "description": {
-          "pl": "Regulacjonizm"
+          "pl": "Pogląd, że państwo powinno aktywnie kształtować rynek przez przepisy, nadzór i interwencje. W Polsce lat 90. dotyczył sporów o tempo transformacji, ochronę branż i miejsc pracy oraz kontrolę nad prywatyzacją."
         },
-        "color": "#f44336",
+        "color": "27",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615669770136-regulacjonizm",
         "avatar": "1;3;1:22",
         "explanation": null,
@@ -72,9 +72,9 @@
           "pl": "Anarchizm"
         },
         "description": {
-          "pl": "Anarchizm"
+          "pl": "Pogląd, że społeczeństwo może i powinno funkcjonować bez państwa i przymusowej hierarchii, na zasadzie dobrowolnej współpracy. W Polsce lat 90. miał niewielu zwolenników, głównie w środowiskach alternatywnych."
         },
-        "color": "#607d8b",
+        "color": "40",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615669851969-anarcha",
         "avatar": "1;3;1:43",
         "explanation": null,
@@ -87,9 +87,9 @@
           "pl": "Autorytaryzm"
         },
         "description": {
-          "pl": "Autorytaryzm"
+          "pl": "Pogląd, że silna władza, której nie ogranicza opozycja ani wolne wybory, zapewnia porządek i skuteczność. W Polsce lat 90. pozostawał w cieniu doświadczeń z okresu PRL i pierwszych lat odbudowy demokracji."
         },
-        "color": "#3f51b5",
+        "color": "36",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615669894412-10438.png",
         "avatar": "1;3;1:44",
         "explanation": null,
@@ -102,9 +102,9 @@
           "pl": "Pacyfizm"
         },
         "description": {
-          "pl": "Pacyfizm"
+          "pl": "Pogląd, że wojna i przemoc zbrojna są niedopuszczalne, a spory powinno się rozwiązywać środkami pokojowymi. W Polsce lat 90. pojawiał się w debatach o armii, poborze i wejściu do NATO."
         },
-        "color": "#ffc0cb",
+        "color": "8",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615670105050-pacyfis",
         "avatar": "1;3;1:17",
         "explanation": null,
@@ -117,9 +117,9 @@
           "pl": "Kapitalizm"
         },
         "description": {
-          "pl": "Kapitalizm"
+          "pl": "System gospodarczy oparty na własności prywatnej i wolnym rynku. W Polsce lat 90. oznaczał przejście od gospodarki centralnie planowanej do rynkowej, z prywatyzacją przedsiębiorstw państwowych i powstaniem sektora prywatnego."
         },
-        "color": "#ffeb3b",
+        "color": "19",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615670141196-kapitalizm",
         "avatar": "1;3;1:35",
         "explanation": null,
@@ -132,9 +132,9 @@
           "pl": "Militaryzm"
         },
         "description": {
-          "pl": "Militaryzm"
+          "pl": "Pogląd, że silna armia i gotowość do użycia siły są podstawą bezpieczeństwa państwa. W Polsce lat 90. przejawiał się w poparciu dla wysokich wydatków na obronność, poboru i szybkiego członkostwa w NATO."
         },
-        "color": "#ff9800",
+        "color": "29",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615670253364-militaryzm",
         "avatar": "1;3;1:27",
         "explanation": null,
@@ -147,9 +147,9 @@
           "pl": "Progresywizm"
         },
         "description": {
-          "pl": "Progresywizm"
+          "pl": "Pogląd, że społeczeństwo powinno się zmieniać przez reformy i rozszerzanie praw. W Polsce lat 90. dotyczył m.in. rozdziału Kościoła od państwa, praw kobiet i mniejszości oraz modernizacji obyczajów."
         },
-        "color": "#86c1f2",
+        "color": "24",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615670503111-progres",
         "avatar": "1;3;1:53",
         "explanation": null,
@@ -162,9 +162,9 @@
           "pl": "Tradycjonalizm"
         },
         "description": {
-          "pl": "Tradycjonalizm"
+          "pl": "Pogląd, że wartości i instytucje sprawdzone przez pokolenia, takie jak rodzina, religia i tradycja narodowa, należy zachowywać. W Polsce lat 90. wiązał się z rosnącą rolą Kościoła katolickiego w życiu publicznym."
         },
-        "color": "#673ab7",
+        "color": "20",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615670601119-31061.png",
         "avatar": "1;3;1:47",
         "explanation": null,
@@ -177,9 +177,9 @@
           "pl": "Nacjonalizm"
         },
         "description": {
-          "pl": "Nacjonalizm"
+          "pl": "Ideologia stawiająca naród i jego interesy na pierwszym miejscu. W Polsce lat 90. wyrażała się w nacisku na suwerenność, tożsamość narodową i ostrożność wobec integracji z zachodnimi strukturami."
         },
-        "color": "#a16e12",
+        "color": "15",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615670650080-nacjonalis",
         "avatar": "1;3;1:12",
         "explanation": null,
@@ -192,9 +192,9 @@
           "pl": "Kosmopolityzm"
         },
         "description": {
-          "pl": "Kosmopolityzm"
+          "pl": "Pogląd, że przynależność narodowa jest drugorzędna wobec wspólnoty ludzkiej. W Polsce lat 90. odpowiadał otwartości na świat, integracji z Europą i przyjmowaniu wzorców z innych krajów."
         },
-        "color": "#009688",
+        "color": "21",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615670723173-globalizm",
         "avatar": "1;3;1:26",
         "explanation": null,
@@ -207,9 +207,9 @@
           "pl": "Demokracja"
         },
         "description": {
-          "pl": "Demokracja"
+          "pl": "Ustrój, w którym władza pochodzi od obywateli, wyłaniana jest w wolnych wyborach i podlega kontroli. W Polsce lat 90. oznaczała budowę nowego ładu po 1989 roku: wolnych wyborów, pluralizmu partii i niezależnych mediów."
         },
-        "color": "#03a9f4",
+        "color": "9",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615670984725-83541.png",
         "avatar": "1;3;1:40",
         "explanation": null,
@@ -222,9 +222,9 @@
           "pl": "Plan Balcerowicza"
         },
         "description": {
-          "pl": "Plan Balcerowicza"
+          "pl": "Program gospodarczy z przełomu 1989 i 1990 roku, wprowadzony pod kierunkiem Leszka Balcerowicza, zwany też terapią szokową. Obejmował uwolnienie cen, stabilizację waluty i ograniczenie dotacji, otwierając drogę do gospodarki rynkowej."
         },
-        "color": "#ffca18",
+        "color": "17",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615674251808-plan%2520balcerowicza.png",
         "avatar": "1;3;1:36",
         "explanation": null,
@@ -237,9 +237,9 @@
           "pl": "Pro-Zachód"
         },
         "description": {
-          "pl": "Pro-Zachód"
+          "pl": "Kierunek polityki zagranicznej, który dąży do związania Polski z Zachodem: członkostwa w NATO i Unii Europejskiej oraz współpracy gospodarczej i obronnej. W latach 90. stał się głównym kierunkiem polityki państwa."
         },
-        "color": "#012169",
+        "color": "22",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615677310383-1200px-Flag_of_NATO.svg.png",
         "avatar": "1;3;1:50",
         "explanation": null,
@@ -252,9 +252,9 @@
           "pl": "Pro - Wschód"
         },
         "description": {
-          "pl": "Pro - Wschód"
+          "pl": "Kierunek polityki zagranicznej, który zakłada utrzymanie bliskich relacji z Rosją i innymi państwami dawnego bloku wschodniego. W latach 90. jego zwolennicy wskazywali na więzi gospodarcze i obawy przed izolacją Polski."
         },
-        "color": "#fffefc",
+        "color": "39",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615677723855-Warschauer_Pakt_470x246.png",
         "avatar": "1;3;1:16",
         "explanation": null,
@@ -267,9 +267,9 @@
           "pl": "Globalizm"
         },
         "description": {
-          "pl": "Globalizm"
+          "pl": "Podejście, według którego problemy gospodarcze i polityczne wymagają współpracy ponad granicami. W Polsce lat 90. wiązało się z otwarciem na handel zagraniczny, inwestycje i organizacje międzynarodowe."
         },
-        "color": "#8bc34a",
+        "color": "7",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615680710558-globalizm",
         "avatar": "1;3;1:26",
         "explanation": null,
@@ -282,9 +282,9 @@
           "pl": "Pro Gun"
         },
         "description": {
-          "pl": "Pro Gun"
+          "pl": "Stanowisko popierające szerszy dostęp obywateli do broni palnej, na przykład do celów samoobrony czy sportu. W Polsce lat 90. była to kwestia dyskutowana na marginesie, wobec restrykcyjnego prawa o broni."
         },
-        "color": "#585858",
+        "color": "41",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615681085243-plan%2520balcerowicza.png",
         "avatar": "1;3;1:27",
         "explanation": null,
@@ -297,9 +297,9 @@
           "pl": "Pro-Choice"
         },
         "description": {
-          "pl": "Pro-Choice"
+          "pl": "Stanowisko, że decyzję o przerwaniu ciąży powinna podejmować sama kobieta. W Polsce lat 90. spór o to wyłonił się wraz z ustawą z 1993 roku, która mocno ograniczyła dostęp do aborcji."
         },
-        "color": "#000000",
+        "color": "12",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615714776450-Download.png",
         "avatar": "1;3;1:6",
         "explanation": null,
@@ -312,9 +312,9 @@
           "pl": "Unia Pracy"
         },
         "description": {
-          "pl": "Unia Pracy"
+          "pl": "Partia lewicowa założona w 1992 roku, wywodząca się z kręgów opozycji solidarnościowej. Opierała się na idei socjaldemokratycznej, stawiając na ochronę pracowników i sprawiedliwość społeczną."
         },
-        "color": "#757575",
+        "color": "13",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617271739519-Unia_Pracy-logo-B291D9E95C-seeklogo.com.gif",
         "explanation": null,
         "linkedOrientations": []
@@ -326,9 +326,9 @@
           "pl": "Unia Polityki Realnej"
         },
         "description": {
-          "pl": "Unia Polityki Realnej"
+          "pl": "Partia o orientacji konserwatywno-liberalnej, założona w 1987 roku, jedna z pierwszych o takim profilu w Polsce. Postulowała wolny rynek, niskie podatki i ograniczenie roli państwa."
         },
-        "color": "#757575",
+        "color": "30",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615669261183-upr%2520logo.png",
         "explanation": null,
         "linkedOrientations": []
@@ -340,9 +340,9 @@
           "pl": "Unia Demokratyczna"
         },
         "description": {
-          "pl": "Unia Demokratyczna"
+          "pl": "Partia powstała w 1991 roku z Ruchu Obywatelskiego Akcja Demokratyczna i Forum Prawicy Demokratycznej, kierowana przez Tadeusza Mazowieckiego. W 1994 roku połączyła się z KLD w Unię Wolności."
         },
-        "color": "#757575",
+        "color": "21",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615669330190-uniademokratyczna.png",
         "explanation": null,
         "linkedOrientations": []
@@ -354,9 +354,9 @@
           "pl": "Polskie Stronnictwo Ludowe"
         },
         "description": {
-          "pl": "Polskie Stronnictwo Ludowe"
+          "pl": "Partia ludowa o orientacji centrowej, związana ze środowiskiem wsi i rolników. W latach 90. kierowana przez Waldemara Pawlaka, współrządziła z SLD w latach 1993-1997."
         },
-        "color": "#757575",
+        "color": "19",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615669376416-psl.jpg",
         "explanation": null,
         "linkedOrientations": []
@@ -368,9 +368,9 @@
           "pl": "Sojusz Lewicy Demokratycznej"
         },
         "description": {
-          "pl": "Sojusz Lewicy Demokratycznej"
+          "pl": "Lewicowy sojusz powstały w 1991 roku, od 1999 roku partia, wywodząca się ze środowiska dawnej PZPR i SdRP. Z jego szeregów pochodził prezydent Aleksander Kwaśniewski."
         },
-        "color": "#757575",
+        "color": "14",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615669400084-SLD_koalicja_logo.png",
         "explanation": null,
         "linkedOrientations": []
@@ -382,9 +382,9 @@
           "pl": "Konfederacja Polski Niepodległej"
         },
         "description": {
-          "pl": "Konfederacja Polski Niepodległej"
+          "pl": "Partia niepodległościowa założona w 1979 roku przez Leszka Moczulskiego, jedna z pierwszych zorganizowanych partii opozycyjnych w PRL. Łączyła hasła niepodległości z wizją silnego państwa."
         },
-        "color": "#757575",
+        "color": "15",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615669457910-kpn.jpg",
         "explanation": null,
         "linkedOrientations": []
@@ -396,9 +396,9 @@
           "pl": "Samoobrona Rzeczpospolitej Polskiej"
         },
         "description": {
-          "pl": "Samoobrona Rzeczpospolitej Polskiej"
+          "pl": "Partia populistyczna i agrarna, założona w 1992 roku przez Andrzeja Leppera, wyrosła z ruchu protestów rolników. Domagała się wsparcia dla rolnictwa i ochrony krajowych producentów."
         },
-        "color": "#757575",
+        "color": "16",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615669506785-samoobrona.png",
         "explanation": null,
         "linkedOrientations": []
@@ -410,9 +410,9 @@
           "pl": "Partia \"X\" Stana Tymińskiego"
         },
         "description": {
-          "pl": "Partia \"X\" Stana Tymińskiego"
+          "pl": "Partia założona w 1990 roku przez Stana Tymińskiego, biznesmena z Kanady i Peru, który startował w wyborach prezydenckich w 1990 roku. Miała charakter populistyczny."
         },
-        "color": "#757575",
+        "color": "42",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615669536729-partiax",
         "explanation": null,
         "linkedOrientations": []
@@ -424,9 +424,9 @@
           "pl": "Polska Zjednoczona Partia Robotnicza"
         },
         "description": {
-          "pl": "Polska Zjednoczona Partia Robotnicza"
+          "pl": "Partia komunistyczna, rządząca Polską od 1948 do 1990 roku, w systemie jednopartyjnym. Rozwiązała się w styczniu 1990 roku, a jej następczynią została Socjaldemokracja Rzeczypospolitej Polskiej."
         },
-        "color": "#757575",
+        "color": "27",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615928344741-1200px-POL_PZPR_logo.svg.png",
         "explanation": null,
         "linkedOrientations": []
@@ -438,9 +438,9 @@
           "pl": "Akcja Wyborcza \"Solidarność\""
         },
         "description": {
-          "pl": "Akcja Wyborcza \"Solidarność\""
+          "pl": "Koalicja prawicowych ugrupowań wokół związku NSZZ „Solidarność”, utworzona w 1996 roku, kierowana przez Mariana Krzaklewskiego. Po wyborach 1997 roku współrządziła z Unią Wolności."
         },
-        "color": "#757575",
+        "color": "26",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617208583389-Aws-logo.svg.png",
         "explanation": null,
         "linkedOrientations": []
@@ -452,9 +452,9 @@
           "pl": "Porozumienie Centtum"
         },
         "description": {
-          "pl": "Porozumienie Centtum"
+          "pl": "Partia centroprawicowa założona w 1990 roku przez Jarosława Kaczyńskiego, popierająca Lecha Wałęsę w wyborach prezydenckich. Odwoływała się do wartości chrześcijańskich i dekomunizacji."
         },
-        "color": "#757575",
+        "color": "35",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617208686303-porozumiebu%2520%281%29.gif",
         "explanation": null,
         "linkedOrientations": []
@@ -466,9 +466,9 @@
           "pl": "Kongres Liberalno-Demokratyczny"
         },
         "description": {
-          "pl": "Kongres Liberalno-Demokratyczny"
+          "pl": "Partia liberalna założona w 1988 roku w Gdańsku, z Donaldem Tuskiem i Januszem Lewandowskim wśród liderów. Postulowała gospodarkę wolnorynkową; w 1994 roku połączyła się z Unią Demokratyczną."
         },
-        "color": "#757575",
+        "color": "9",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617208914475-Unbenannt.png",
         "explanation": null,
         "linkedOrientations": []
