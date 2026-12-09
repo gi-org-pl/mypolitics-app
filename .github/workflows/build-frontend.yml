@@ -39,7 +39,7 @@ jobs:
     # pull request to adopt a newer version.
     # main of gi-org-pl/frontend-workflows after #25 (affected unit tests and
     # shards); to be re-pinned to the release tag that ships it.
-    uses: gi-org-pl/frontend-workflows/.github/workflows/frontend-ci.yml@70068dfe26171a96114e16e2d85d550e23477969 # main after frontend-workflows#25
+    uses: gi-org-pl/frontend-workflows/.github/workflows/frontend-ci.yml@9c13293d515051b6cb174b85839ec5a0cf3246af # main after frontend-workflows#25
     with:
       install_args: --network-concurrency 1
       unit_affected_script: test:affected
