@@ -2,6 +2,7 @@ import { act, fireEvent, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { AMBIENT_PACE_CLASS_NAME, FILL_CLASS_NAME } from "@/constants/motion";
 import { getQuizExamples } from "@/utils/quiz-example/getQuizExamples";
 import { identityResultQuiz } from "@/utils/result-modules/identityQuizResult.fixtures";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
@@ -27,6 +28,8 @@ const renderSection = () =>
 const getPosterName = () =>
   // The header comes first; the modules under it have headings of their own.
   screen.getAllByRole("heading", { level: 3 })[0].textContent;
+
+const getFills = () => screen.getAllByTestId(/^universal-axis-fill-/);
 
 const getChip = (index: number) =>
   screen.getByRole("button", { name: examples[index].leader?.name });
@@ -78,6 +81,36 @@ describe("<QuizExampleResults />", () => {
 
       expect(getPosterName()).toBe(examples[1].leader?.name);
       expect(getChip(1)).toHaveAttribute("aria-pressed", "true");
+    });
+
+    it("moves the bars of the poster from the values of the example shown to those of the next one", () => {
+      renderSection();
+
+      const widths = new Map(
+        getFills().map((fill) => [fill, fill.style.width]),
+      );
+
+      act(() => vi.advanceTimersByTime(EXAMPLE_ADVANCE_MS));
+
+      // A fill that stays on the same side of its axis is the same element,
+      // now at the new value, so its width moves there.
+      const kept = getFills().filter((fill) => widths.has(fill));
+
+      expect(kept.length).toBeGreaterThan(0);
+      expect(kept.some((fill) => fill.style.width !== widths.get(fill))).toBe(
+        true,
+      );
+      for (const fill of kept) {
+        expect(fill).toHaveClass(...FILL_CLASS_NAME.split(" "));
+      }
+    });
+
+    it("moves them at the slow pace of a change that is watched", () => {
+      renderSection();
+
+      expect(screen.getByTestId("quiz-example-poster")).toHaveClass(
+        AMBIENT_PACE_CLASS_NAME,
+      );
     });
 
     it("holds still while the pointer is on the examples", () => {

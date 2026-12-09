@@ -1,3 +1,5 @@
+import { i18n } from "@lingui/core";
+import { I18nProvider } from "@lingui/react";
 import { fireEvent, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { getQuizExamples } from "@/utils/quiz-example/getQuizExamples";
@@ -5,7 +7,9 @@ import { identityResultQuiz } from "@/utils/result-modules/identityQuizResult.fi
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 import { QuizExamplePoster } from "./QuizExamplePoster";
 
-const [example] = getQuizExamples(identityResultQuiz, "mypolitics");
+const examples = getQuizExamples(identityResultQuiz, "mypolitics");
+const [example] = examples;
+const other = examples.find(({ leader }) => leader?.id !== example.leader?.id);
 
 const getModuleIds = (container: HTMLElement) =>
   Array.from(container.querySelectorAll("[data-column] > *")).length;
@@ -47,6 +51,33 @@ describe("<QuizExamplePoster />", () => {
       expect(
         screen.getByRole("button", { name: "Pokaż mniej" }),
       ).toHaveAttribute("aria-expanded", "true");
+    });
+  });
+
+  describe("when it is given another example", () => {
+    it("keeps its modules on screen, so they move to the new values instead of being drawn anew", () => {
+      const { container, rerender } = renderWithI18n(
+        <QuizExamplePoster resolved={example.resolved} isPhone={false} />,
+      );
+      const modules = Array.from(
+        container.querySelectorAll("[data-column] > *"),
+      );
+
+      rerender(
+        <I18nProvider i18n={i18n}>
+          <QuizExamplePoster
+            resolved={other?.resolved ?? example.resolved}
+            isPhone={false}
+          />
+        </I18nProvider>,
+      );
+
+      expect(
+        Array.from(container.querySelectorAll("[data-column] > *")),
+      ).toEqual(modules);
+      expect(screen.getAllByRole("heading", { level: 3 })[0]).toHaveTextContent(
+        other?.leader?.name ?? "",
+      );
     });
   });
 });

@@ -39,17 +39,34 @@ export const SLIDE_UP_CLASS_NAME =
 export const TURN_CLASS_NAME =
   "transition-transform duration-300 ease-in-out motion-reduce:transition-none";
 
+// A value that changes by itself, with nobody acting on it - the example
+// results of a quiz's landing page moving on to the next example - is
+// watched rather than caused, so its marks, fills and rows move to the new
+// values more slowly than after a click: this long, eased in and out.
+export const MOTION_AMBIENT_DURATION_MS = 800;
+
+// How long a mark, a fill or a row takes to move to a new value: the custom
+// property a place sets to change the pace of every value inside it
+// (`AMBIENT_PACE_CLASS_NAME`), MOTION_DURATION_MS where nothing sets it.
+export const VALUE_DURATION_PROPERTY = "--motion-value-duration";
+
+// A place whose values change by themselves: everything inside it that moves
+// to a new value takes MOTION_AMBIENT_DURATION_MS.
+export const AMBIENT_PACE_CLASS_NAME = "[--motion-value-duration:800ms]";
+
 // A mark that moves along a bar or across a map when its value changes. It
 // is drawn in place at once when it first appears - also when its panel is
-// shown again - and moves only from one value to the next.
+// shown again - and moves only from one value to the next, at the pace of
+// the place it is in (`VALUE_DURATION_PROPERTY`).
 export const MOVE_CLASS_NAME =
-  "transition-[left,right,top,width] duration-300 ease-in-out motion-reduce:transition-none";
+  "transition-[left,right,top,width] duration-[var(--motion-value-duration,300ms)] ease-in-out motion-reduce:transition-none";
 
 // The fill of a bar: it grows or shrinks to a new value. Like a mark, it is
-// drawn at its value at once when it first appears; only a fill that appears
-// in an axis already on screen is uncovered (see `FILL_UNCOVER`).
+// drawn at its value at once when it first appears, and moves at the pace of
+// the place it is in; only a fill that appears in an axis already on screen
+// is uncovered (see `FILL_UNCOVER`).
 export const FILL_CLASS_NAME =
-  "transition-[width] duration-300 ease-in-out motion-reduce:transition-none";
+  "transition-[width] duration-[var(--motion-value-duration,300ms)] ease-in-out motion-reduce:transition-none";
 
 // How a fill that appears in an axis already on screen - a masked bar
 // uncovered after a guess - is uncovered from its own end: a wipe, so the

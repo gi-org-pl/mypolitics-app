@@ -29,6 +29,19 @@ describe("slideFrom()", () => {
     });
   });
 
+  describe("given the pace of the place the part is in", () => {
+    it("moves it over that time", () => {
+      expect(slideFrom(element, 0, -40, 800)).toBe(true);
+      expect(element.animate).toHaveBeenCalledWith(
+        [
+          { transform: "translate(0px, -40px)" },
+          { transform: "translate(0, 0)" },
+        ],
+        { duration: 800, easing: "ease-in-out" },
+      );
+    });
+  });
+
   describe("given a part that moved by less than a pixel", () => {
     it("does not move it", () => {
       expect(slideFrom(element, 0.4, -0.6)).toBe(false);

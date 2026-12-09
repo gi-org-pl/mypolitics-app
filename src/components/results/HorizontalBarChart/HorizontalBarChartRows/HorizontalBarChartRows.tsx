@@ -5,6 +5,7 @@ import { getComparisonEntry } from "@/utils/results/getComparisonEntry";
 import { getGroupEntries } from "@/utils/results/getGroupEntries";
 import { animateExit } from "@/utils/transition/animateExit";
 import { usePresentItems } from "@/utils/transition/usePresentItems";
+import { useSlideOnReorder } from "@/utils/transition/useSlideOnReorder";
 import { RankedRow } from "../../RankedRow/RankedRow";
 import type { RankedEntry } from "../../RankedRow/RankedRow.types";
 import { getEntryId } from "./utils/getEntryId";
@@ -24,6 +25,8 @@ const getKey = ({ key }: KeyedItem<RankedEntry>) => key;
 //
 // A row fades in when it is drawn; a row that goes - the ranking folded - is taken out of the flow where
 // it stands and fades out there, so the list closes up smoothly under it.
+// When the values change the order of the rows - the example results of a
+// quiz's landing page moving on - each row slides to its new place.
 // The list they are in is the place they are put against (`relative`).
 export const HorizontalBarChartRows = ({
   ranking,
@@ -31,12 +34,14 @@ export const HorizontalBarChartRows = ({
   comparisons,
 }: HorizontalBarChartRowsProps) => {
   const isRanked = hasBars(ranking, comparison, comparisons);
-  const rows = usePresentItems(withKeys(ranking, getEntryId), getKey);
+  const keyed = withKeys(ranking, getEntryId);
+  const rows = usePresentItems(keyed, getKey);
+  const attachRow = useSlideOnReorder(keyed.map(getKey));
 
-  return rows.map(({ item: { item }, renderKey, isLeaving }) => (
+  return rows.map(({ item: { item }, key, renderKey, isLeaving }) => (
     <li
       key={renderKey}
-      ref={isLeaving ? animateExit : undefined}
+      ref={isLeaving ? animateExit : attachRow(key)}
       inert={isLeaving}
       className={FADE_IN_CLASS_NAME}
     >
