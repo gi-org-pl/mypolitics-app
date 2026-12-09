@@ -53,6 +53,22 @@ export const ACCOUNT_HEAD: PageHead = {
   description: msg`Twoje konto w myPolitics: jak się logujesz, imię i język wiadomości, Twoje quizy i zaakceptowany Regulamin.`,
 };
 
+// The educational section: its landing, the guide and the survey.
+export const EDU_HEAD: PageHead = {
+  title: msg`Quizy edukacyjne`,
+  description: msg`Quizy obywatelskie myPolitics, które uczą przez zabawę - na lekcję WOS, do samorządu uczniowskiego i dla siebie. Z poradnikiem i scenariuszami lekcji.`,
+};
+
+export const EDU_GUIDE_HEAD: PageHead = {
+  title: msg`Poradnik dla nauczyciela WOS i organizacji`,
+  description: msg`Jak przeprowadzić quiz myPolitics na lekcji lub w organizacji i jak omówić wyniki. Scenariusze lekcji i karty pracy do pobrania.`,
+};
+
+export const EDU_SURVEY_HEAD: PageHead = {
+  title: msg`Demokracja Młodych 2027`,
+  description: msg`Badanie postaw obywatelskich osób w wieku 15-29 lat: jak młodzi widzą demokrację i swój udział w niej. Anonimowo, raport w 2027.`,
+};
+
 export const NOT_FOUND_HEAD: PageHead = {
   title: msg`Nie znaleziono strony`,
   description: msg`Tej strony nie ma w myPolitics. Wróć na stronę główną i wybierz quiz, który pokaże, jakie masz poglądy polityczne.`,

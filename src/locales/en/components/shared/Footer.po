@@ -13,6 +13,9 @@ msgstr "Cookie settings"
 msgid "Odwiedź nasz profil na LinkedIn"
 msgstr "Visit our LinkedIn profile"
 
+msgid "Edukacja"
+msgstr "Education"
+
 msgid "Odwiedź nasz profil na Instagramie"
 msgstr "Visit our Instagram profile"
 

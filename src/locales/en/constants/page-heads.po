@@ -10,8 +10,14 @@ msgstr ""
 msgid "Moje quizy"
 msgstr "My quizzes"
 
+msgid "Demokracja Młodych 2027"
+msgstr "Demokracja Młodych 2027"
+
 msgid "Twoje konto"
 msgstr "Your account"
+
+msgid "Quizy obywatelskie myPolitics, które uczą przez zabawę - na lekcję WOS, do samorządu uczniowskiego i dla siebie. Z poradnikiem i scenariuszami lekcji."
+msgstr "Civic quizzes by myPolitics that teach through play - for civics class, the student council and for yourself. With a guide and lesson plans."
 
 msgid "Załóż konto w myPolitics, żeby tworzyć własne quizy. Quizy rozwiążesz bez konta."
 msgstr "Create a myPolitics account to make your own quizzes. You can take quizzes without an account."
@@ -19,11 +25,20 @@ msgstr "Create a myPolitics account to make your own quizzes. You can take quizz
 msgid "Nie pamiętasz hasła do myPolitics? Wyślemy link, którym ustawisz nowe hasło do swojego konta."
 msgstr "Forgot your myPolitics password? We will send a link to set a new password for your account."
 
+msgid "Quizy edukacyjne"
+msgstr "Educational quizzes"
+
 msgid "Test poglądów politycznych"
 msgstr "Political views test"
 
 msgid "Twoje konto w myPolitics: jak się logujesz, imię i język wiadomości, Twoje quizy i zaakceptowany Regulamin."
 msgstr "Your myPolitics account: how you sign in, the name and language of our emails, your quizzes and the Terms you accepted."
+
+msgid "Jak przeprowadzić quiz myPolitics na lekcji lub w organizacji i jak omówić wyniki. Scenariusze lekcji i karty pracy do pobrania."
+msgstr "How to run a myPolitics quiz in class or in an organisation and how to discuss the results. Lesson plans and worksheets to download."
+
+msgid "Badanie postaw obywatelskich osób w wieku 15-29 lat: jak młodzi widzą demokrację i swój udział w niej. Anonimowo, raport w 2027."
+msgstr "A study of the civic attitudes of people aged 15-29: how young people see democracy and their part in it. Anonymous, report in 2027."
 
 msgid "Potwierdź adres e-mail swojego konta w myPolitics i ustaw hasło, którym będziesz się logować."
 msgstr "Confirm the email address of your myPolitics account and set the password you will sign in with."
@@ -66,6 +81,9 @@ msgstr "See my result in the myPolitics quiz and find out what political views y
 
 msgid "Nowe hasło"
 msgstr "New password"
+
+msgid "Poradnik dla nauczyciela WOS i organizacji"
+msgstr "Guide for civics teachers and organisations"
 
 msgid "Załóż konto"
 msgstr "Create an account"
