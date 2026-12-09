@@ -403,11 +403,11 @@ export const QUIZ_CATALOGUE_DATA: Record<string, QuizCatalogueData> = {
     minutes: 10,
     publishedAt: "2024-05-20T19:03:32.277Z",
     colors: [
-      "#D7C314",
-      "#F44336",
-      "#3F51B5",
-      "#03A9F4",
-      "#795548",
+      "#4C75B2",
+      "#8D4848",
+      "#48648D",
+      "#4CB2A0",
+      "#B24C4C",
       "#133970",
       "#D5213D",
       "#081325",
@@ -420,31 +420,31 @@ export const QUIZ_CATALOGUE_DATA: Record<string, QuizCatalogueData> = {
     orientations: [
       {
         name: "Pro-Euro",
-        color: "#d7c314",
+        color: "#4C75B2",
         imageUrl:
           "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-pro_euro_762c7f1d08.png",
       },
       {
         name: "Anty-Euro",
-        color: "#f44336",
+        color: "#8D4848",
         imageUrl:
           "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-anty_euro_f4e4da13d0.png",
       },
       {
         name: "Federalizm",
-        color: "#3f51b5",
+        color: "#48648D",
         imageUrl:
           "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-federacja_c96aac7bff.png",
       },
       {
         name: "Paneuropeizm",
-        color: "#03a9f4",
+        color: "#4CB2A0",
         imageUrl:
           "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-paneuropeizm_9e054c64de.png",
       },
       {
         name: "Eurosceptycyzm",
-        color: "#795548",
+        color: "#B24C4C",
         imageUrl:
           "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-eurosceptyzm_8a826bb682.png",
       },

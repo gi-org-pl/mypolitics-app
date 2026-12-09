@@ -3,7 +3,8 @@ import type { OwnResultModule } from "@/types/results";
 // The result modules of the European election quiz of 2024 (slug
 // `eurowyborczy-2024`), a quiz the API does not have yet and the mock serves
 // (`quiz-bundle-eurowyborczy-2024.json`): the header over the electoral
-// committees, the committees, the five attitudes to the European Union and
+// committees, the committees, the five attitudes to the European Union, the
+// committees by category (as the presidential quiz ranks its candidates) and
 // the axis from federalism to euroscepticism. Every identifier is made from
 // the old site's (`toMockId`). The comment beside an identifier says which
 // record it is.
@@ -91,9 +92,40 @@ export const TEMPORARY_EUROWYBORCZY_2024_RESULT_MODULES: OwnResultModule[] = [
     ],
   },
   {
+    id: "74f3d0dc-f2b6-4d84-b4bf-a06980b63c87", // its committees by category
+    type: "horizontal_bar",
+    position: 3,
+    column: "end",
+    orientationIds: [
+      "664b9ea1-21aa-4a90-8007-ed7c14000000",
+      "664b9ea5-21aa-4a90-8007-ed7c15000000",
+      "664b9ea9-21aa-4a90-8007-ed7c16000000",
+      "664b9ead-21aa-4a90-8007-ed7c2a000000",
+      "664b9eb1-21aa-4a90-8007-ed7c2c000000",
+      "664fcaca-21aa-4a90-8007-f8edf6000000",
+      "664fcb8c-21aa-4a90-8007-f8ee66000000",
+    ],
+    axisIds: [],
+    config: [
+      {
+        key: "groupBy",
+        value: "category",
+      },
+    ],
+    copies: [
+      {
+        key: "title",
+        value: {
+          pl: "Kategorie",
+          en: "Categories",
+        },
+      },
+    ],
+  },
+  {
     id: "dc5e8cc6-833f-4e64-a2ee-6999e47627d1", // its axis from federalism to euroscepticism
     type: "double_axis",
-    position: 3,
+    position: 4,
     column: "end",
     orientationIds: [],
     axisIds: ["691a07b4-78b0-47f0-8007-1caf12000000"],

@@ -209,9 +209,9 @@ export const TEMPORARY_ORIENTATION_AVATARS: Record<string, QuizBundleAvatars> =
       IDEOLOGY: {
         "Pro-Euro": symbol("eu"),
         "Anty-Euro": symbol("brokenChain"),
-        Federalizm: symbol("eu"),
-        Paneuropeizm: symbol("eu"),
-        Eurosceptycyzm: symbol("brokenChain"),
+        Federalizm: symbol("nodes"),
+        Paneuropeizm: symbol("globe"),
+        Eurosceptycyzm: symbol("plflag"),
       },
     },
     filozoficzny: {
