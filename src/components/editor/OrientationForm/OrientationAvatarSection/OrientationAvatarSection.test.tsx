@@ -54,7 +54,7 @@ describe("<OrientationAvatarSection />", () => {
         screen.getByRole("img", { name: "Podgląd awatara" }),
       ).toBeInTheDocument();
       expect(screen.getByText("Wygląd postaci")).toBeInTheDocument();
-      expect(screen.getByText("60")).toBeInTheDocument();
+      expect(screen.getByText("64")).toBeInTheDocument();
       expect(
         screen.getByRole("searchbox", { name: "Szukaj symbolu" }),
       ).toBeInTheDocument();

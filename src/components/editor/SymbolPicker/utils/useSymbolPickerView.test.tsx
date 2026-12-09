@@ -25,7 +25,7 @@ describe("useSymbolPickerView()", () => {
         "Społeczeństwo i praca",
         "Natura, klimat, transport",
       ]);
-      expect(result.current.shown).toHaveLength(60);
+      expect(result.current.shown).toHaveLength(64);
       expect(result.current.suggested[0]).toBe("bicycle");
     });
   });

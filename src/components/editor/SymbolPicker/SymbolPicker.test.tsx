@@ -69,13 +69,13 @@ describe("<SymbolPicker />", () => {
   });
 
   describe("given nothing searched for and every category", () => {
-    it("shows the search empty and all 60 symbols", () => {
+    it("shows the search empty and all 64 symbols", () => {
       renderPicker();
 
       expect(
         screen.getByRole("searchbox", { name: "Szukaj symbolu" }),
       ).toHaveValue("");
-      expect(namesIn(grid())).toHaveLength(60);
+      expect(namesIn(grid())).toHaveLength(64);
       expect(screen.getByRole("button", { name: "Wszystkie" })).toHaveAttribute(
         "aria-pressed",
         "true",
@@ -89,7 +89,7 @@ describe("<SymbolPicker />", () => {
 
       fireEvent.click(screen.getByRole("button", { name: "Wartości" }));
 
-      expect(namesIn(grid())).toHaveLength(14);
+      expect(namesIn(grid())).toHaveLength(16);
       expect(namesIn(grid())).toContain("serce");
     });
   });
