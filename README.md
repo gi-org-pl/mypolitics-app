@@ -197,7 +197,7 @@ Set up once, outside this repository, by an administrator:
 This project includes both unit testing and end-to-end testing:
 
 - **Unit Tests**: Uses Vitest with React Testing Library for component and utility testing
-- **E2E Tests**: Uses Playwright for browser-based end-to-end testing. Pull requests get no e2e job: run `CI=1 yarn e2e:local` before opening one (`CI=1` makes Playwright build and serve the current code instead of reusing whatever answers on port 4173). The full suite runs once a day on `main` (`.github/workflows/e2e.yml`)
+- **E2E Tests**: Uses Playwright for browser-based end-to-end testing. Pull requests get no e2e job: run `CI=1 yarn e2e:local` before opening one (`CI=1` makes Playwright build and serve the current code instead of reusing whatever answers on port 4173). The full suite runs once a day on `main` (`.github/workflows/e2e.yml`); on a pull request with the `e2e` label, or by hand on a branch, only the specs of the areas the changes touch run (`e2e/affected-areas.json`)
 
 Run tests with:
 

@@ -1,20 +1,26 @@
 version: 2
 
-multi-ecosystem-groups:
-  dependencies:
-    schedule:
-      interval: daily
-
+# Minor and patch updates are grouped into one PR per ecosystem. Major updates are
+# left out of the groups on purpose: each one needs its own migration, so Dependabot
+# opens them as separate PRs that can be reviewed and merged one by one (see #732).
 updates:
   - package-ecosystem: npm
     directory: /
-    patterns: ['*']
-    multi-ecosystem-group: dependencies
+    schedule:
+      interval: daily
+    groups:
+      dependencies:
+        patterns: ['*']
+        update-types: ['minor', 'patch']
     cooldown:
       default-days: 7
   - package-ecosystem: github-actions
     directory: /
-    patterns: ['*']
-    multi-ecosystem-group: dependencies
+    schedule:
+      interval: daily
+    groups:
+      dependencies:
+        patterns: ['*']
+        update-types: ['minor', 'patch']
     cooldown:
       default-days: 7

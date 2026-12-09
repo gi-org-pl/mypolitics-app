@@ -428,6 +428,12 @@ export const HOME_HERO_COLORS: readonly string[] = [
   "#4E8EAC",
 ];
 
+// How long the hero's example result takes to give way to the next one: the
+// old example slides out to the left while the new one slides in from the
+// right. The hero waits that long before it drops the old one, and the
+// example moves for that long.
+export const HOME_HERO_SAMPLE_SLIDE_MS = 450;
+
 // The quizzes of the home page before the catalogue (#615): the landing pages
 // of the quizzes the catalogue does not hold yet still read them.
 export const FEATURED_QUIZ: HomeQuiz = {

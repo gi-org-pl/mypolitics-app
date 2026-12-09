@@ -19,7 +19,7 @@ const OWNED_QUIZZES = [
     title: "Samorząd od podszewki",
     type: "COMMUNITY",
     isPublic: true,
-    status: "APPROVED",
+    status: "PUBLISHED",
     reviewNote: null,
   },
   {
@@ -31,8 +31,33 @@ const OWNED_QUIZZES = [
     title: "Miasto, w którym chcę żyć",
     type: "COMMUNITY",
     isPublic: false,
-    status: "DRAFT",
+    status: "BACK_FOR_FIXES",
     reviewNote: "Pytanie 4 podpowiada odpowiedź.",
+  },
+  {
+    id: "7c1d2e3f-4a5b-4c6d-8e7f-000000000a03",
+    createdAt: "2026-12-02T09:00:00.000Z",
+    algorithm: "default",
+    version: 1,
+    defaultLanguage: "pl",
+    title: "Moi sąsiedzi",
+    type: "COMMUNITY",
+    isPublic: false,
+    status: "REJECTED",
+    reviewNote: "Quiz nie może oceniać prawdziwych osób.",
+  },
+  // The first version of a quiz whose newer version was published.
+  {
+    id: "7c1d2e3f-4a5b-4c6d-8e7f-000000000a04",
+    createdAt: "2026-11-02T09:00:00.000Z",
+    algorithm: "default",
+    version: 1,
+    defaultLanguage: "pl",
+    title: "Samorząd od podszewki (pierwsza wersja)",
+    type: "COMMUNITY",
+    isPublic: true,
+    status: "NEWER_VERSION_PUBLISHED",
+    reviewNote: null,
   },
 ];
 
@@ -118,20 +143,30 @@ test.describe("Feature: The author's quizzes", () => {
     await mockAuthApi(page, { signedIn: true });
     await mockOwnedQuizzes(page);
 
-    await test.step("Given two drafts in this browser and two quizzes on the account", async () => {
+    await test.step("Given two drafts in this browser and four quizzes on the account, one replaced by its newer version", async () => {
       await page.setViewportSize({ width: 1280, height: 900 });
       await openListWithDrafts(page);
-      await expect(cards(page)).toHaveCount(4);
     });
 
-    await test.step("Then the returned quiz comes first with the reviewer's note, the published one last", async () => {
+    await test.step("Then the replaced version is listed last, greyed out, as an older version", async () => {
+      await expect(cards(page)).toHaveCount(6);
+      await expect(cards(page).last()).toContainText("pierwsza wersja");
+      await expect(cards(page).last()).toContainText("Starsza wersja");
+      await expect(cards(page).last()).toHaveClass(/opacity-60/);
+    });
+
+    await test.step("And the returned quiz comes first with the reviewer's note, the rejected one before the older version, with the reason", async () => {
       await expect(cards(page).first()).toContainText(
         "Miasto, w którym chcę żyć",
       );
       await expect(
         page.getByText("Pytanie 4 podpowiada odpowiedź."),
       ).toBeVisible();
-      await expect(cards(page).last()).toContainText("Samorząd od podszewki");
+      await expect(cards(page).nth(4)).toContainText("Moi sąsiedzi");
+      await expect(cards(page).nth(4)).toContainText("Odrzucony");
+      await expect(
+        page.getByText("Quiz nie może oceniać prawdziwych osób."),
+      ).toBeVisible();
     });
 
     await test.step('When the author chooses the filter "Do poprawy"', async () => {

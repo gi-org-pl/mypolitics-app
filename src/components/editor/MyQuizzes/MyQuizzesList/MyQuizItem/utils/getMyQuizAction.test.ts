@@ -20,6 +20,8 @@ describe("getMyQuizAction()", () => {
   describe.each([
     "draft",
     "returned",
+    "rejected",
+    "removed",
   ] as const)("given a quiz of the account to work on (%s)", (status) => {
     it("copies it into this browser first", () => {
       expect(
@@ -32,6 +34,7 @@ describe("getMyQuizAction()", () => {
     "in-review",
     "published",
     "unlisted",
+    "replaced",
   ] as const)("given a quiz of the account that is %s", (status) => {
     it("has nothing to open", () => {
       expect(

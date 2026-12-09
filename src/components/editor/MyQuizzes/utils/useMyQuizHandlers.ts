@@ -6,6 +6,7 @@ import type {
   MyQuiz,
   MyQuizHandlers,
   MyQuizOperations,
+  OwnerQuizMove,
 } from "@/types/my-quizzes";
 import { useDeleteConfirmation } from "@/utils/editor/useDeleteConfirmation";
 import { getMyQuizKey } from "@/utils/my-quizzes/getMyQuizKey";
@@ -58,10 +59,7 @@ export const useMyQuizHandlers = ({
   const handlers = useMemo((): MyQuizHandlers => {
     const isOnDevice = (quizId: string) =>
       quizzes.some(({ source, id }) => source === "device" && id === quizId);
-    const changeStatus = async (
-      quiz: MyQuiz,
-      status: "IN_REVIEW" | "DRAFT",
-    ) => {
+    const changeStatus = async (quiz: MyQuiz, status: OwnerQuizMove) => {
       const changed = await operations.changeStatus(quiz.id, status);
 
       if (changed.ok) {
@@ -103,7 +101,7 @@ export const useMyQuizHandlers = ({
         ),
       onDelete: (quiz) => ask(quiz.id),
       onSend: (quiz) =>
-        runOn(quiz, "send", () => changeStatus(quiz, "IN_REVIEW")),
+        runOn(quiz, "send", () => changeStatus(quiz, "READY_FOR_REVIEW")),
       onWithdraw: (quiz) =>
         runOn(quiz, "withdraw", () =>
           quiz.source === "device"

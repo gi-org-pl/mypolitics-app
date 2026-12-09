@@ -462,6 +462,24 @@ describe("createPublishingDraftStore()", () => {
       expect(await loadStatus(local)).toBe("draft");
     });
 
+    it("gives back a draft the review rejected, with the reason", async () => {
+      const { store, local, map, remote } = await setup({ isSent: true });
+      map.set(DRAFT_ID, link());
+      remote.statuses.mockResolvedValue({
+        ok: true,
+        value: [statusOf({ status: "rejected", reviewNote: "Obraża." })],
+      });
+
+      const [summary] = await store.list();
+
+      expect(summary).toMatchObject({
+        status: "draft",
+        reviewNote: "Obraża.",
+        publication: { status: "rejected" },
+      });
+      expect(await loadStatus(local)).toBe("draft");
+    });
+
     it("lists the drafts as they are when the links cannot be read", async () => {
       const { store, links } = await setup();
       links.list.mockRejectedValue(new Error("storage"));
@@ -532,6 +550,20 @@ describe("createPublishingDraftStore()", () => {
       remote.statuses.mockResolvedValue({
         ok: true,
         value: [statusOf({ status: "approved", isPublic: true })],
+      });
+
+      await expect(store.load(DRAFT_ID)).resolves.toMatchObject({
+        ok: true,
+        draft: { status: "approved" },
+      });
+    });
+
+    it("opens a draft whose copy its newer version replaced as approved", async () => {
+      const { store, map, remote } = await setup({ isSent: true });
+      map.set(DRAFT_ID, link({ status: "approved" }));
+      remote.statuses.mockResolvedValue({
+        ok: true,
+        value: [statusOf({ status: "replaced", isPublic: true })],
       });
 
       await expect(store.load(DRAFT_ID)).resolves.toMatchObject({

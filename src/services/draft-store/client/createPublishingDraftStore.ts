@@ -1,4 +1,7 @@
-import { PUBLICATION_STATUS_TIMEOUT_MS } from "@/constants/draft-store";
+import {
+  PUBLICATION_STATUS_TIMEOUT_MS,
+  PUBLISHED_PUBLICATION_STATUSES,
+} from "@/constants/draft-store";
 import { applyRemoteStatus } from "@/services/draft-store/utils/publication/applyRemoteStatus";
 import { withPublication } from "@/services/draft-store/utils/publication/withPublication";
 import type { DraftStoreResult, QuizDraftStore } from "@/types/draft-store";
@@ -19,8 +22,8 @@ const LOCAL_ONLY: RemoteError[] = ["signed-out", "admin", "forbidden"];
 // store stays the source of truth for every draft and its edits, and the API
 // gets a copy of a draft when it is sent for review. A link per draft
 // (`links`) remembers the copy. Opening a sent draft, and the list, read
-// the copy's status first: a returned quiz is a draft again, with the note;
-// an approved one is read-only.
+// the copy's status first: a quiz sent back, rejected or removed is a draft
+// again, with the reviewer's words; a published one is read-only.
 export const createPublishingDraftStore = (
   local: QuizDraftStore,
   remote: DraftRemote,
@@ -73,7 +76,9 @@ export const createPublishingDraftStore = (
       const [synced] = link ? await sync([link]) : [];
       const loaded = await local.load(id);
 
-      return loaded.ok && synced?.status === "approved"
+      return loaded.ok &&
+        synced &&
+        PUBLISHED_PUBLICATION_STATUSES.includes(synced.status)
         ? { ok: true, draft: { ...loaded.draft, status: "approved" } }
         : loaded;
     },

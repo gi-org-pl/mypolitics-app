@@ -7,6 +7,7 @@ import { QuizBackground } from "@/components/quiz/QuizBackground/QuizBackground"
 import { QuizFactChip } from "@/components/shared/QuizFactChip/QuizFactChip";
 import {
   MY_QUIZ_ACTION_FOCUS_CLASS_NAME,
+  MY_QUIZ_FADED_CLASS_NAME,
   MY_QUIZ_NO_COLORS,
 } from "@/constants/my-quizzes";
 import { getQuizBackgroundBase } from "@/utils/quiz-background/getQuizBackgroundBase";
@@ -41,7 +42,7 @@ export const MyQuizCard = ({
   return (
     <article
       aria-labelledby={titleId}
-      className={`group relative isolate flex w-full flex-col rounded-3xl bg-mp-dark-teal text-white transition-shadow duration-200 hover:shadow-[0_12px_24px_-8px_rgb(0_30_36/0.5)] has-[[aria-expanded=true]]:z-30 motion-reduce:transition-none ${MY_QUIZ_ACTION_FOCUS_CLASS_NAME}`}
+      className={`group relative isolate flex w-full flex-col rounded-3xl bg-mp-dark-teal text-white transition-shadow duration-200 hover:shadow-[0_12px_24px_-8px_rgb(0_30_36/0.5)] has-[[aria-expanded=true]]:z-30 motion-reduce:transition-none ${MY_QUIZ_ACTION_FOCUS_CLASS_NAME} ${quiz.status === "replaced" ? MY_QUIZ_FADED_CLASS_NAME : ""}`}
       style={{ "--my-quiz-base": base } as CSSProperties}
     >
       <div className="absolute inset-0 -z-10 overflow-hidden rounded-3xl">
