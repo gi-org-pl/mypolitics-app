@@ -2,7 +2,7 @@ version: 2
 
 # Minor and patch updates are grouped into one PR per ecosystem. Major updates are
 # left out of the groups on purpose: each one needs its own migration, so Dependabot
-# opens them as separate PRs that can be reviewed and merged one by one.
+# opens them as separate PRs that can be reviewed and merged one by one (see #732).
 updates:
   - package-ecosystem: npm
     directory: /
