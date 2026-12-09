@@ -4,7 +4,10 @@ import { MyQuizMenu } from "@/components/editor/MyQuizMenu/MyQuizMenu";
 import { MyQuizStatus } from "@/components/editor/MyQuizStatus/MyQuizStatus";
 import { MyQuizTitle } from "@/components/editor/MyQuizTitle/MyQuizTitle";
 import { TINT_CLASS_NAME } from "@/constants/motion";
-import { MY_QUIZ_ACTION_FOCUS_CLASS_NAME } from "@/constants/my-quizzes";
+import {
+  MY_QUIZ_ACTION_FOCUS_CLASS_NAME,
+  MY_QUIZ_FADED_CLASS_NAME,
+} from "@/constants/my-quizzes";
 import type { MyQuizRowProps } from "./MyQuizRow.types";
 import { MyQuizThumbnail } from "./MyQuizThumbnail/MyQuizThumbnail";
 
@@ -24,7 +27,7 @@ export const MyQuizRow = ({
   return (
     <article
       aria-labelledby={titleId}
-      className={`relative flex w-full items-center gap-3 rounded-[20px] bg-gi-ash py-2 pr-3 pl-2 ${action ? "hover:bg-gi-ash-hover" : ""} ${TINT_CLASS_NAME} ${MY_QUIZ_ACTION_FOCUS_CLASS_NAME}`}
+      className={`relative flex w-full items-center gap-3 rounded-[20px] bg-gi-ash py-2 pr-3 pl-2 ${action ? "hover:bg-gi-ash-hover" : ""} ${TINT_CLASS_NAME} ${MY_QUIZ_ACTION_FOCUS_CLASS_NAME} ${quiz.status === "replaced" ? MY_QUIZ_FADED_CLASS_NAME : ""}`}
     >
       <MyQuizThumbnail quizId={quiz.id} title={quiz.title} preview={preview} />
       <div className="flex min-w-0 flex-1 flex-col gap-1">

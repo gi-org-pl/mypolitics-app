@@ -16,7 +16,7 @@ export const OWNED_QUIZ: OwnedQuiz = {
   title: "Klimat i Ty",
   createdAt: "2026-12-03T09:00:00.000Z",
   isPublic: false,
-  status: "IN_REVIEW",
+  status: "READY_FOR_REVIEW",
   reviewNote: null,
 };
 

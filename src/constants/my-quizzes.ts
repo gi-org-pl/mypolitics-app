@@ -3,8 +3,11 @@ import { msg } from "@lingui/core/macro";
 
 import checkIcon from "@/assets/icons/check.svg";
 import clockIcon from "@/assets/icons/clock.svg";
+import closeIcon from "@/assets/icons/close.svg";
+import eyeOffIcon from "@/assets/icons/eye-off.svg";
 import linkIcon from "@/assets/icons/link.svg";
 import pencilIcon from "@/assets/icons/pencil.svg";
+import resetIcon from "@/assets/icons/reset.svg";
 import warningIcon from "@/assets/icons/warning.svg";
 import type {
   MyQuizStatus,
@@ -25,21 +28,36 @@ export const OWNER_QUIZ_ENDPOINTS = {
 } as const;
 
 // The author's quiz list puts first what needs them: a returned quiz, then the
-// drafts, then what waits for a reviewer, then what is out.
+// drafts, then what waits for a reviewer, then what is out, then what the
+// review closed for good, and last the versions a newer one replaced.
 export const MY_QUIZ_STATUS_ORDER: readonly MyQuizStatus[] = [
   "returned",
   "draft",
   "in-review",
   "published",
   "unlisted",
+  "rejected",
+  "removed",
+  "replaced",
+];
+
+// The list keeps a published quiz its newer version replaced, greyed out:
+// this is what dims its card or row.
+export const MY_QUIZ_FADED_CLASS_NAME = "opacity-60 grayscale";
+
+// The statuses whose card carries the reviewer's words under it.
+export const MY_QUIZ_NOTE_STATUSES: readonly MyQuizStatus[] = [
+  "returned",
+  "rejected",
+  "removed",
 ];
 
 // The status filters and the sort menu appear from this many quizzes: with
 // fewer, every quiz is in view anyway.
 export const MY_QUIZZES_FILTER_MIN_COUNT = 4;
 
-// The filter group of each status: approved quizzes are one group, listed or
-// not.
+// The filter group of each status: published quizzes are one group, listed
+// or not.
 export const MY_QUIZ_STATUS_FILTERS: Record<
   MyQuizStatus,
   Exclude<MyQuizzesFilter, "all">
@@ -49,6 +67,9 @@ export const MY_QUIZ_STATUS_FILTERS: Record<
   "in-review": "in-review",
   published: "published",
   unlisted: "published",
+  rejected: "rejected",
+  removed: "removed",
+  replaced: "replaced",
 };
 
 // The filters in the order of the list: everything, then the status groups.
@@ -58,6 +79,9 @@ export const MY_QUIZZES_FILTERS: readonly MyQuizzesFilter[] = [
   "draft",
   "in-review",
   "published",
+  "rejected",
+  "removed",
+  "replaced",
 ];
 
 export const MY_QUIZZES_SORTS: readonly MyQuizzesSort[] = [
@@ -97,6 +121,21 @@ export const MY_QUIZ_STATUS_LOOK: Record<
     colorClassName: "text-mp-grey-blue",
     label: msg`Tylko z linkiem`,
   },
+  rejected: {
+    icon: closeIcon,
+    colorClassName: "text-gi-red",
+    label: msg`Odrzucony`,
+  },
+  removed: {
+    icon: eyeOffIcon,
+    colorClassName: "text-gi-dark-gray",
+    label: msg`Usunięty`,
+  },
+  replaced: {
+    icon: resetIcon,
+    colorClassName: "text-gi-dark-gray",
+    label: msg`Starsza wersja`,
+  },
 };
 
 // The name of each filter: a group of quizzes, so in the plural.
@@ -109,6 +148,9 @@ export const MY_QUIZZES_FILTER_LABELS: Record<
   draft: msg`Szkice`,
   "in-review": msg`Czekają`,
   published: msg`Opublikowane`,
+  rejected: msg`Odrzucone`,
+  removed: msg`Usunięte`,
+  replaced: msg`Starsze wersje`,
 };
 
 // The name of each order of the sort menu.
