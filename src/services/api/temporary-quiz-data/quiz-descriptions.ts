@@ -580,7 +580,16 @@ export const TEMPORARY_QUIZ_DESCRIPTIONS: Record<
     },
   },
   // #787
-  "kraje-starozytne": {},
+  "kraje-starozytne": {
+    orientations: {
+      IDEOLOGY: {
+        "Rozwój Militarny":
+          "Postawa, według której siła państwa zależy przede wszystkim od armii. Wojsko, jego wyszkolenie i uzbrojenie stawia się wyżej niż handel i gospodarkę.",
+        "Pro-Rzymskość":
+          "Sympatia dla Rzymu - republiki, a potem imperium, które z miasta w Italii rozrosło się na cały basen Morza Śródziemnego. Jego największym rywalem w okresie republiki była Kartagina.",
+      },
+    },
+  },
   // #788
   "preferencje-muzyczne": {
     quiz: "Sprawdź, jakim typem słuchacza jesteś. Na 6 osiach zobaczysz, czy bliżej Ci do starych przebojów czy nowości, polskiej muzyki czy zagranicznej, radia czy własnych odkryć, a na koniec zdobędziesz cechy swojego gustu muzycznego.",

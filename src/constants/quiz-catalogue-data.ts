@@ -1047,61 +1047,62 @@ export const QUIZ_CATALOGUE_DATA: Record<string, QuizCatalogueData> = {
     minutes: 11,
     publishedAt: "2021-04-07T10:05:31.069Z",
     colors: [
-      "#F44336",
-      "#2196F3",
-      "#FFEB3B",
-      "#FF5722",
-      "#03A9F4",
-      "#E91E63",
-      "#607D8B",
+      "#8D4848",
+      "#6FB0CC",
+      "#324C52",
+      "#B29C4C",
+      "#8D6D48",
+      "#4C93B2",
+      "#B24C4C",
+      "#6F488D",
     ],
     resultKinds: ["ideology"],
     orientations: [
       {
         name: "Imperializm",
-        color: "#f44336",
+        color: "#8D4848",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617790529112-Militaryzm.png",
       },
       {
         name: "Pacyfizm",
-        color: "#2196f3",
+        color: "#6FB0CC",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617790817204-Osiad%25C5%2582o%25C5%259B%25C4%2587%25202.png",
       },
       {
         name: "Rozwój Militarny",
-        color: "#000000",
+        color: "#324C52",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617790891955-Wojsko.png",
       },
       {
         name: "Rozwój gospodarczy",
-        color: "#ffeb3b",
+        color: "#B29C4C",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617791037622-Gospodarka.png",
       },
       {
         name: "Pro-Spartańskość",
-        color: "#ff5722",
+        color: "#8D6D48",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617791093313-Sparta.png",
       },
       {
         name: "Pro-Ateńskość",
-        color: "#03a9f4",
+        color: "#4C93B2",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617791317517-Ateny.png",
       },
       {
         name: "Pro-Rzymskość",
-        color: "#e91e63",
+        color: "#B24C4C",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617791167980-Rzym.png",
       },
       {
         name: "Pro-Kartagińskość",
-        color: "#607d8b",
+        color: "#6F488D",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617791193972-Kartagina.png",
       },
