@@ -13,17 +13,32 @@ msgstr "Categories"
 msgid "Tytuł quizu"
 msgstr "Quiz title"
 
+msgid "Otwórz {name} w nowej karcie"
+msgstr "Open {name} in a new tab"
+
 msgid "Nie udało się wczytać tego quizu. Wybierz inny."
 msgstr "This quiz could not be read. Choose another one."
 
+msgid "{field} wskazuje orientację „{value}”, której nie ma w quizie"
+msgstr "{field} points at the orientation \"{value}\", which the quiz does not have"
+
 msgid "Ten szkic zapisała nowsza wersja aplikacji. Odśwież stronę i spróbuj jeszcze raz."
 msgstr "A newer version of the app saved this draft. Reload the page and try again."
+
+msgid "{field} ma złą wartość: {value}"
+msgstr "{field} has a wrong value: {value}"
+
+msgid "Wybierz plik z odpowiedzią"
+msgstr "Choose the file with the reply"
 
 msgid "Szukaj quizu"
 msgstr "Search quizzes"
 
 msgid "Po utworzeniu zobaczysz pusty quiz. Każda zakładka podpowie pierwszy krok."
 msgstr "Once created, you will see an empty quiz. Each tab suggests the first step."
+
+msgid "Oś {number}"
+msgstr "Axis {number}"
 
 msgid "Utwórz szkic"
 msgstr "Create draft"
@@ -37,6 +52,18 @@ msgstr "From another quiz"
 msgid "Pytania"
 msgstr "Questions"
 
+msgid "Pobierz jako skill"
+msgstr "Download as a skill"
+
+msgid "Otwórz {name}"
+msgstr "Open {name}"
+
+msgid "Skopiuj polecenie i wklej je w czacie"
+msgstr "Copy the instruction and paste it into the chat"
+
+msgid "To nie jest quiz w formacie edytora."
+msgstr "This is not a quiz in the editor's format."
+
 msgid "Wczytuję quiz…"
 msgstr "Reading the quiz…"
 
@@ -46,6 +73,9 @@ msgstr "Choose a file"
 msgid "Zaczynasz od pustego quizu i dodajesz wszystko sam."
 msgstr "You start from an empty quiz and add everything yourself."
 
+msgid "{more, plural, one {i # błąd więcej} few {i # błędy więcej} many {i # błędów więcej} other {i # błędu więcej}}"
+msgstr "{more, plural, one {and # more problem} other {and # more problems}}"
+
 #. placeholder {0}: counts.orientations
 msgid "{0, plural, one {# orientacja} few {# orientacje} many {# orientacji} other {# orientacji}}"
 msgstr "{0, plural, one {# orientation} other {# orientations}}"
@@ -53,8 +83,32 @@ msgstr "{0, plural, one {# orientation} other {# orientations}}"
 msgid "Opis, baner i logo"
 msgstr "Description, banner and logo"
 
-msgid "Wczytaj szkic zapisany w pliku albo wklej jego treść."
-msgstr "Load a draft saved in a file or paste its content."
+msgid "Wklej odpowiedź AI."
+msgstr "Paste the AI's reply."
+
+msgid "Wczytaj plik .json wyeksportowany z edytora."
+msgstr "Load a .json file exported from the editor."
+
+msgid "Ten tekst jest za długi, by był quizem."
+msgstr "This text is too long to be a quiz."
+
+msgid "{field} wskazuje oś „{value}”, której nie ma w quizie"
+msgstr "{field} points at the axis \"{value}\", which the quiz does not have"
+
+msgid "Gemini"
+msgstr "Gemini"
+
+msgid "brak zapisu JSON"
+msgstr "no JSON"
+
+msgid "Quiz bez tytułu"
+msgstr "Untitled quiz"
+
+#~ msgid "Wczytaj szkic zapisany w pliku albo wklej jego treść."
+#~ msgstr "Load a draft saved in a file or paste its content."
+
+msgid "Przeglądarka nie pozwoliła skopiować. Pobierz polecenie jako skill i dołącz plik w czacie."
+msgstr "The browser did not allow copying. Download the instruction as a skill and attach the file in the chat."
 
 msgid "Podgląd szkicu"
 msgstr "Draft preview"
@@ -65,8 +119,26 @@ msgstr "blocks of the result page"
 msgid "Osie"
 msgstr "Axes"
 
-msgid "Z pliku"
-msgstr "From a file"
+msgid "Skopiowano. Wklej błędy w czacie z AI."
+msgstr "Copied. Paste the problems into the chat with the AI."
+
+#~ msgid "Z pliku"
+#~ msgstr "From a file"
+
+msgid "Pytanie {number}, odpowiedź {answer}"
+msgstr "Question {number}, answer {answer}"
+
+msgid "Podgląd quizu z odpowiedzi AI"
+msgstr "Preview of the quiz from the AI's reply"
+
+msgid "Wybierz asystenta AI"
+msgstr "Choose your AI assistant"
+
+msgid "Edytor quizów myPolitics nie przyjął quizu. Popraw te błędy i wyślij jeszcze raz cały quiz w jednym bloku json:"
+msgstr "The myPolitics quiz editor did not accept the quiz. Fix these problems and send the whole quiz again in one json block:"
+
+msgid "Claude"
+msgstr "Claude"
 
 msgid "Orientacje"
 msgstr "Orientations"
@@ -76,6 +148,12 @@ msgstr "Question without text"
 
 msgid "wzór od myPolitics"
 msgstr "template by myPolitics"
+
+msgid "i jeszcze {moreQuestions}"
+msgstr "and {moreQuestions} more"
+
+msgid "W tej odpowiedzi nie ma quizu zapisanego w JSON."
+msgstr "This reply has no quiz written in JSON."
 
 #. placeholder {0}: counts.questions
 msgid "{0, plural, one {# pytanie} few {# pytania} many {# pytań} other {# pytania}}"
@@ -90,20 +168,50 @@ msgstr "Sample quiz: {SAMPLE_QUIZ_TITLE}"
 msgid "albo wklej treść pliku"
 msgstr "or paste the file's content"
 
+msgid "{count, plural, one {Pominięto # ustawienie, którego AI nie dodaje. Obrazy, linki i awatary dodasz w edytorze.} few {Pominięto # ustawienia, których AI nie dodaje. Obrazy, linki i awatary dodasz w edytorze.} many {Pominięto # ustawień, których AI nie dodaje. Obrazy, linki i awatary dodasz w edytorze.} other {Pominięto # ustawienia, których AI nie dodaje. Obrazy, linki i awatary dodasz w edytorze.}}"
+msgstr "{count, plural, one {Left out # setting the AI does not add. You add images, links and avatars in the editor.} other {Left out # settings the AI does not add. You add images, links and avatars in the editor.}}"
+
 msgid "Nie udało się odczytać tego pliku. Wybierz go jeszcze raz."
 msgstr "This file could not be read. Choose it again."
 
 msgid "Nie udało się zapisać szkicu w tej przeglądarce. Spróbuj jeszcze raz."
 msgstr "The draft could not be saved in this browser. Try again."
 
+msgid "Wklej odpowiedź AI"
+msgstr "Paste the AI's reply"
+
+msgid "Wyniki"
+msgstr "Results"
+
+msgid "Skopiowano. Wklej polecenie w nowym czacie."
+msgstr "Copied. Paste the instruction into a new chat."
+
+msgid "zły zapis: {value}"
+msgstr "written wrong: {value}"
+
 msgid "Skopiuj wybrane części swojego quizu albo przykładowego quizu."
 msgstr "Copy chosen parts of your quiz or of the sample quiz."
+
+msgid "Orientacja {number}"
+msgstr "Orientation {number}"
+
+msgid "Zapis JSON w tej odpowiedzi jest uszkodzony albo ucięty."
+msgstr "The JSON in this reply is broken or cut short."
+
+msgid "Moduł wyników {number}"
+msgstr "Result module {number}"
 
 msgid "Co skopiować?"
 msgstr "What to copy?"
 
 msgid "To nie jest szkic quizu albo plik jest uszkodzony."
 msgstr "This is not a quiz draft, or the file is damaged."
+
+msgid "{field} wskazuje kategorię „{value}”, której nie ma w quizie"
+msgstr "{field} points at the category \"{value}\", which the quiz does not have"
+
+msgid "Inny"
+msgstr "Other"
 
 msgid "Bez tytułu"
 msgstr "Untitled"
@@ -124,6 +232,15 @@ msgstr "From which quiz?"
 msgid "pary przeciwnych stron"
 msgstr "pairs of opposite sides"
 
+msgid "Kopiuj polecenie"
+msgstr "Copy the instruction"
+
+msgid "Ten quiz zapisano w nowszej wersji formatu ({value}), niż zna edytor."
+msgstr "This quiz was written in a newer version of the format ({value}) than the editor knows."
+
+msgid "i jeszcze {moreOrientations}"
+msgstr "and {moreOrientations} more"
+
 msgid "Nowy quiz"
 msgstr "New quiz"
 
@@ -133,8 +250,14 @@ msgstr "How do you want to start?"
 msgid "Wybierz, jak chcesz zacząć"
 msgstr "Choose how you want to start"
 
+msgid "za długi tekst"
+msgstr "text too long"
+
 msgid "Żaden quiz nie ma takiego tytułu."
 msgstr "No quiz has such a title."
+
+msgid "Z pliku szkicu"
+msgstr "From a draft file"
 
 msgid "Samodzielnie"
 msgstr "On your own"
@@ -142,8 +265,17 @@ msgstr "On your own"
 msgid "Język"
 msgstr "Language"
 
+msgid "brak treści"
+msgstr "no content"
+
+msgid "Quiz"
+msgstr "Quiz"
+
 msgid "Kategorie z wagami"
 msgstr "Categories with weights"
+
+msgid "Pytanie {number}"
+msgstr "Question {number}"
 
 msgid "Nowy quiz dostanie"
 msgstr "The new quiz gets"
@@ -151,8 +283,17 @@ msgstr "The new quiz gets"
 msgid "Orientacje z typami"
 msgstr "Orientations with types"
 
+msgid "Z pomocą AI"
+msgstr "With AI"
+
 msgid "Wybrano {picked} z {total} · zwiń"
 msgstr "{picked} of {total} selected · collapse"
+
+msgid "id „{value}” się powtarza"
+msgstr "the id \"{value}\" is used twice"
+
+msgid "uszkodzony zapis JSON"
+msgstr "broken JSON"
 
 msgid "możliwe wyniki"
 msgstr "possible results"
@@ -160,11 +301,35 @@ msgstr "possible results"
 msgid "quiz myPolitics"
 msgstr "myPolitics quiz"
 
+msgid "Przeglądarka nie pozwoliła skopiować. Zaznacz błędy i skopiuj je ręcznie."
+msgstr "The browser did not allow copying. Select the problems and copy them by hand."
+
+msgid "Zaprojektuj quiz w rozmowie z ChatGPT, Claude albo Gemini."
+msgstr "Design the quiz in a chat with ChatGPT, Claude or Gemini."
+
 msgid "Moduły wyników"
 msgstr "Result modules"
+
+msgid "pole „{field}” nie jest listą"
+msgstr "the field \"{field}\" is not a list"
+
+msgid "{field} ma nieznaną wartość „{value}”"
+msgstr "{field} has an unknown value \"{value}\""
+
+msgid "Kategoria {number}"
+msgstr "Category {number}"
 
 msgid "grupy pytań"
 msgstr "groups of questions"
 
 msgid "pytania z odpowiedziami"
 msgstr "questions with answers"
+
+msgid "ChatGPT"
+msgstr "ChatGPT"
+
+msgid "nowsza wersja formatu ({value})"
+msgstr "a newer version of the format ({value})"
+
+msgid "Kopiuj błędy dla AI"
+msgstr "Copy the problems for the AI"

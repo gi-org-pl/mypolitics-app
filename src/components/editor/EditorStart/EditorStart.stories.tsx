@@ -4,6 +4,10 @@ import { INITIAL_VIEWPORTS } from "storybook/viewport";
 
 import { createMemoryDraftStore } from "@/services/draft-store/client/createMemoryDraftStore";
 import type { QuizDraftStore } from "@/types/draft-store";
+import {
+  createAiDocument,
+  toReplyText,
+} from "@/utils/quiz-draft/ai/aiReply.fixtures";
 import { createReadySampleQuiz } from "@/utils/quiz-draft/sampleQuiz";
 
 import { EditorStart } from "./EditorStart";
@@ -53,6 +57,50 @@ export const Samodzielnie: Story = {
       "Budżet obywatelski 2026",
     );
   },
+};
+
+export const ZPomocaAi: Story = {
+  name: "Z pomocą AI",
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+
+    await userEvent.click(canvas.getByRole("radio", { name: /Z pomocą AI/ }));
+  },
+};
+
+export const ZPomocaAiBledy: Story = {
+  name: "Z pomocą AI - błędy",
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const document = createAiDocument();
+
+    document.orientations[1].id = "piesi";
+    document.axes[0].kind = "diagonal";
+    await userEvent.click(canvas.getByRole("radio", { name: /Z pomocą AI/ }));
+    await userEvent.click(
+      canvas.getByRole("textbox", { name: "Wklej odpowiedź AI" }),
+    );
+    await userEvent.paste(toReplyText(document));
+  },
+};
+
+export const ZPomocaAiPodglad: Story = {
+  name: "Z pomocą AI - podgląd",
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+
+    await userEvent.click(canvas.getByRole("radio", { name: /Z pomocą AI/ }));
+    await userEvent.click(
+      canvas.getByRole("textbox", { name: "Wklej odpowiedź AI" }),
+    );
+    await userEvent.paste(toReplyText(createAiDocument()));
+  },
+};
+
+export const ZPomocaAiPhone: Story = {
+  name: "Z pomocą AI - telefon",
+  globals: { viewport: { value: "iphone12" } },
+  play: ZPomocaAiPodglad.play,
 };
 
 export const ZInnegoQuizu: Story = {
