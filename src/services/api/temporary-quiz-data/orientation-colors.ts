@@ -76,5 +76,22 @@ export const TEMPORARY_ORIENTATION_COLORS: Record<string, QuizBundleColors> = {
   // #788
   "preferencje-muzyczne": {},
   // #790
-  filozoficzny: {},
+  filozoficzny: {
+    IDEOLOGY: {
+      Materializm: 44,
+      Spirytyzm: 11,
+      Egoizm: 17,
+      Altruizm: 13,
+      Idealizm: 9,
+      Pragmatyzm: 41,
+      Hedonizm: 14,
+      Ascetyzm: 43,
+      Nihilizm: 40,
+      Moralizm: 35,
+      Racjonalizm: 20,
+      Romantyzm: 26,
+      Sceptycyzm: 30,
+      Absolutyzm: 37,
+    },
+  },
 };

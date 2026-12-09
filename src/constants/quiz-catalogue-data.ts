@@ -1338,102 +1338,104 @@ export const QUIZ_CATALOGUE_DATA: Record<string, QuizCatalogueData> = {
     minutes: 14,
     publishedAt: "2021-04-06T20:50:47.326Z",
     colors: [
-      "#8BC34A",
-      "#E91E63",
-      "#9C27B0",
-      "#FFC107",
-      "#FF9800",
-      "#F44336",
-      "#4CAF50",
-      "#FF5722",
-      "#3F51B5",
-      "#009688",
-      "#03A9F4",
-      "#795548",
+      "#8A6D3B",
+      "#A36FCC",
+      "#B29C4C",
+      "#CC6F96",
+      "#6F94CC",
+      "#577590",
+      "#B24C4C",
+      "#8D99AE",
+      "#324C52",
+      "#48648D",
+      "#4CB2A0",
+      "#B24C77",
+      "#8D7E48",
+      "#6F488D",
     ],
     resultKinds: ["ideology"],
     orientations: [
       {
         name: "Materializm",
-        color: "#8bc34a",
+        color: "#8A6D3B",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617742411127-testfil.jpg",
       },
       {
         name: "Spirytyzm",
-        color: "#e91e63",
+        color: "#A36FCC",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617742563853-testfil2.jpg",
       },
       {
         name: "Egoizm",
-        color: "#9c27b0",
+        color: "#B29C4C",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617742729365-testfil3.jpg",
       },
       {
         name: "Altruizm",
-        color: "#ffc107",
+        color: "#CC6F96",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617742863301-testfil4.jpg",
       },
       {
         name: "Idealizm",
-        color: "#ff9800",
+        color: "#6F94CC",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617742968395-testfil5.jpg",
       },
       {
         name: "Pragmatyzm",
-        color: "#9c27b0",
+        color: "#577590",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617743129770-testfil6.jpg",
       },
       {
         name: "Hedonizm",
-        color: "#f44336",
+        color: "#B24C4C",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617743243604-testfil7.jpg",
       },
       {
         name: "Ascetyzm",
-        color: "#4caf50",
+        color: "#8D99AE",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617745656411-testfil8.jpg",
       },
       {
         name: "Nihilizm",
-        color: "#000000",
+        color: "#324C52",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617745702838-testfil9.jpg",
       },
       {
         name: "Moralizm",
-        color: "#ff5722",
+        color: "#48648D",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617745711855-testfil10.jpg",
       },
       {
         name: "Racjonalizm",
-        color: "#3f51b5",
+        color: "#4CB2A0",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617745766755-testfil11.jpg",
       },
       {
         name: "Romantyzm",
-        color: "#009688",
+        color: "#B24C77",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617745821529-testfil12.jpg",
       },
       {
         name: "Sceptycyzm",
-        color: "#03a9f4",
+        color: "#8D7E48",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617745854178-testfil13.jpg",
       },
       {
         name: "Absolutyzm",
-        color: "#795548",
+        color: "#6F488D",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617745862003-testfil14.jpg",
       },
