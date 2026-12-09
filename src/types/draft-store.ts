@@ -24,7 +24,9 @@ export type DraftStoreError =
   | "not-in-review"
   | "storage" // the browser refused the write (quota, private mode)
   | "remote" // the API did not take the change: the draft stays as it was
-  | "unsupported-language"; // a language the API does not have yet
+  | "unsupported-language" // a language the API does not have yet
+  | "signed-out" // a send for review needs an account
+  | "admin-account"; // an admin's account does not send quizzes for review
 
 export type DraftStoreResult =
   | { ok: true; revision: number }

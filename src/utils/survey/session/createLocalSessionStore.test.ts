@@ -37,6 +37,7 @@ describe("createLocalSessionStore()", () => {
 
       expect(store.getState().phase).toBe("questions");
       expect(sessionStorage.length).toBe(0);
+      expect(localStorage.length).toBe(0);
       expect(
         sessionStorage.getItem(getSessionStorageKey(survey.id)),
       ).toBeNull();
@@ -45,10 +46,12 @@ describe("createLocalSessionStore()", () => {
     it("ignores a record of the same quiz stored in the tab", () => {
       const survey = createSurvey();
 
-      sessionStorage.setItem(
-        getSessionStorageKey(survey.id),
-        JSON.stringify({ state: { phase: "demographics" }, version: 1 }),
-      );
+      for (const storage of [sessionStorage, localStorage]) {
+        storage.setItem(
+          getSessionStorageKey(survey.id),
+          JSON.stringify({ state: { phase: "demographics" }, version: 1 }),
+        );
+      }
 
       expect(createLocalSessionStore(survey).getState().phase).toBe(
         "category-select",
