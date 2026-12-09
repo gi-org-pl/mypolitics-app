@@ -102,7 +102,10 @@ export const createPublishingDraftStore = (
         if (!withdrawn?.ok)
           throw new Error("The copy in review was not taken back");
 
+        // Remembered at once, so a retry after a failed delete does not try
+        // to take back a copy that is a draft already.
         copy = withdrawn.value;
+        await links.put(copy).catch(() => undefined);
       }
       if (copy && EDITABLE_PUBLICATION_STATUSES.includes(copy.status)) {
         const removed = await remote.remove(copy).catch(() => undefined);

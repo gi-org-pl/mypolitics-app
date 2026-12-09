@@ -642,6 +642,23 @@ describe("createPublishingDraftStore()", () => {
       expect(remote.remove).toHaveBeenCalledWith(back);
     });
 
+    it("remembers a copy it took back when deleting it fails, so a retry deletes it", async () => {
+      const { store, remote, map } = await setup({ isSent: true });
+      const back = link({ status: "draft" });
+      map.set(DRAFT_ID, link());
+      remote.withdraw.mockResolvedValue({ ok: true, value: back });
+      remote.remove.mockResolvedValueOnce(failure("unreachable"));
+
+      await expect(store.remove(DRAFT_ID)).rejects.toThrow();
+      expect(map.get(DRAFT_ID)).toBe(back);
+
+      await store.remove(DRAFT_ID);
+
+      expect(remote.withdraw).toHaveBeenCalledTimes(1);
+      expect(remote.remove).toHaveBeenLastCalledWith(back);
+      expect(map.has(DRAFT_ID)).toBe(false);
+    });
+
     it.each([
       "draft",
       "back_for_fixes",
