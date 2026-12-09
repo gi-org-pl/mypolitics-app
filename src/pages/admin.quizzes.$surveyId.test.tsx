@@ -48,8 +48,12 @@ const ADMIN: Account = {
 const REVIEWER: Account = { ...ADMIN, roles: ["CREATOR", "REVIEWER"] };
 
 // The page inside the /admin layout, which tells it who the moderator is.
-const renderAt = (address: string, account: Account = ADMIN) => {
-  const context: AdminOutletContext = { onRefusal: vi.fn(), account };
+const renderAt = (
+  address: string,
+  account: Account = ADMIN,
+  onRefusal = vi.fn(),
+) => {
+  const context: AdminOutletContext = { onRefusal, account };
 
   renderWithI18n(
     <RouterProvider
@@ -137,7 +141,28 @@ describe("the /admin/quizzes/:surveyId page", () => {
     });
   });
 
+  describe("given a reading the API refused", () => {
+    it("hands the refusal to the layout", () => {
+      const onRefusal = vi.fn();
+
+      vi.mocked(useAdminQuiz).mockReturnValue({
+        ...quiz,
+        state: { kind: "failed", refusal: "signed-out" },
+      });
+      vi.mocked(useAdminQuizActions).mockReturnValue(actions());
+      renderAt("/admin/quizzes/s1", ADMIN, onRefusal);
+
+      expect(onRefusal).toHaveBeenCalledWith("signed-out");
+    });
+  });
+
   describe("the meta", () => {
+    it("names the panel without a quiz id too", () => {
+      const tags = meta({ matches: [], params: {} } as never);
+
+      expect(tags).toContainEqual(expect.objectContaining({ name: "robots" }));
+    });
+
     it("is never indexed", () => {
       const tags = meta({
         matches: [],

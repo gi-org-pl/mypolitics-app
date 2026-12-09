@@ -1,6 +1,7 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
+import { listReviewQueue } from "@/services/admin/client/listReviewQueue";
 import type {
   AdminQuizFilter,
   ReviewQueueOutcome,
@@ -8,6 +9,8 @@ import type {
 } from "@/types/admin";
 
 import { useReviewQueue } from "./useReviewQueue";
+
+vi.mock("@/services/admin/client/listReviewQueue");
 
 const listed = (page: number): ReviewQueueOutcome => ({
   kind: "listed",
@@ -35,6 +38,51 @@ type Load = (
 ) => Promise<ReviewQueueOutcome>;
 
 describe("useReviewQueue()", () => {
+  describe("given no loader", () => {
+    it("reads the review queue of the API", async () => {
+      vi.mocked(listReviewQueue).mockResolvedValue(listed(1));
+      const { result } = renderHook(() => useReviewQueue("in-review", 1, "pl"));
+
+      await waitFor(() => expect(result.current.outcome).toEqual(listed(1)));
+      expect(listReviewQueue).toHaveBeenCalledWith(
+        expect.anything(),
+        {
+          statuses: ["READY_FOR_REVIEW"],
+          language: "pl",
+          page: 1,
+          pageSize: 100,
+        },
+        expect.any(AbortSignal),
+      );
+    });
+  });
+
+  describe("when the page changes before the last one is read", () => {
+    it("ignores the late answer", async () => {
+      let answerFirst: ((outcome: ReviewQueueOutcome) => void) | undefined;
+      const load = vi
+        .fn<Load>()
+        .mockImplementationOnce(
+          () =>
+            new Promise((resolve) => {
+              answerFirst = resolve;
+            }),
+        )
+        .mockResolvedValueOnce(listed(2));
+      const { result, rerender } = renderHook(
+        ({ page }: { page: number }) =>
+          useReviewQueue("in-review", page, "pl", load),
+        { initialProps: { page: 1 } },
+      );
+
+      rerender({ page: 2 });
+      await waitFor(() => expect(result.current.outcome).toEqual(listed(2)));
+      await act(async () => answerFirst?.(listed(1)));
+
+      expect(result.current.outcome).toEqual(listed(2));
+    });
+  });
+
   describe("while the first page is read", () => {
     it("has no outcome", () => {
       const { result } = renderHook(() =>

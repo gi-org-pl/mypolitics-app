@@ -1,9 +1,12 @@
-import { renderHook, waitFor } from "@testing-library/react";
+import { act, renderHook, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
+import { listReviewQueue } from "@/services/admin/client/listReviewQueue";
 import type { AdminQuizFilter, ReviewQueueOutcome } from "@/types/admin";
 
 import { useWaitingQuizCount } from "./useWaitingQuizCount";
+
+vi.mock("@/services/admin/client/listReviewQueue");
 
 const listed = (totalCount: number): ReviewQueueOutcome => ({
   kind: "listed",
@@ -18,6 +21,35 @@ interface Props {
 }
 
 describe("useWaitingQuizCount()", () => {
+  describe("given no loader, under another filter", () => {
+    it("asks the queue of the API for the smallest page of what waits", async () => {
+      vi.mocked(listReviewQueue).mockResolvedValue(listed(5));
+      const { result } = renderHook(() =>
+        useWaitingQuizCount({ filter: "approved" }),
+      );
+
+      await waitFor(() => expect(result.current).toBe(5));
+      expect(listReviewQueue).toHaveBeenCalledWith(
+        expect.anything(),
+        { statuses: ["READY_FOR_REVIEW"], pageSize: 1 },
+        expect.any(AbortSignal),
+      );
+    });
+
+    it("has no count when the queue refuses", async () => {
+      vi.mocked(listReviewQueue)
+        .mockClear()
+        .mockResolvedValue({ kind: "forbidden" });
+      const { result } = renderHook(() =>
+        useWaitingQuizCount({ filter: "all" }),
+      );
+
+      await waitFor(() => expect(listReviewQueue).toHaveBeenCalledOnce());
+      await act(async () => {});
+      expect(result.current).toBeUndefined();
+    });
+  });
+
   describe("given a page of what waits", () => {
     it("is its total, without asking", () => {
       const load = vi.fn<Load>();

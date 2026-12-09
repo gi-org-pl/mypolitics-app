@@ -97,6 +97,16 @@ describe("the /admin layout", () => {
       expect(router.state.location.pathname).toBe("/admin/accounts");
     });
 
+    it("opens the quizzes from their tab", async () => {
+      const router = renderAt("/admin/accounts");
+
+      fireEvent.mouseDown(screen.getByRole("tab", { name: "Quizy" }));
+      fireEvent.click(screen.getByRole("tab", { name: "Quizy" }));
+
+      expect(await screen.findByText("Lista quizów")).toBeInTheDocument();
+      expect(router.state.location.pathname).toBe("/admin/quizzes");
+    });
+
     it("tells the part who the admin is", () => {
       renderAt("/admin/own");
 

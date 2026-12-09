@@ -24,9 +24,8 @@ export const AdminShellTabs = ({
         aria-label={t`Części panelu`}
         value={tab}
         onValueChange={(value) => {
-          const chosen = entries.find((entry) => entry.id === value);
-
-          if (chosen) onTabChange(chosen.id);
+          for (const entry of entries)
+            if (entry.id === value) onTabChange(entry.id);
         }}
         items={entries.map((entry) => ({
           value: entry.id,
