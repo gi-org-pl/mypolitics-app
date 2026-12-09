@@ -1,6 +1,9 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { SURVEY_SESSION_VERSION } from "@/constants/survey";
+import {
+  SURVEY_SESSION_MAX_AGE_MS,
+  SURVEY_SESSION_VERSION,
+} from "@/constants/survey";
 import {
   type Survey,
   SurveyResultState,
@@ -12,6 +15,7 @@ import { answerQuestion } from "@/utils/survey/questions/answerQuestion";
 import { createStartedSession } from "@/utils/vitest/survey/createStartedSession";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
 import { getSessionStorageKey } from "./getSessionStorageKey";
+import { getSurveyFingerprint } from "./getSurveyFingerprint";
 import { getSurveySessionStore } from "./getSurveySessionStore";
 
 // The stores live as long as the module does, so every test takes a quiz of
@@ -19,14 +23,24 @@ import { getSurveySessionStore } from "./getSurveySessionStore";
 const createQuiz = (): Survey => createSurvey({ id: crypto.randomUUID() });
 
 const readRecord = (survey: Survey): unknown =>
-  JSON.parse(sessionStorage.getItem(getSessionStorageKey(survey.id)) ?? "null");
+  JSON.parse(localStorage.getItem(getSessionStorageKey(survey.id)) ?? "null");
 
-const writeRecord = (survey: Survey, session: SurveySession): void => {
+const writeRecord = (
+  survey: Survey,
+  session: SurveySession,
+  stamp: { savedAt?: number; fingerprint?: string } = {},
+  storage: Storage = localStorage,
+): void => {
   const { email, resultState, ...state } = session;
 
-  sessionStorage.setItem(
+  storage.setItem(
     getSessionStorageKey(survey.id),
-    JSON.stringify({ state, version: SURVEY_SESSION_VERSION }),
+    JSON.stringify({
+      state,
+      version: SURVEY_SESSION_VERSION,
+      savedAt: stamp.savedAt ?? Date.now(),
+      fingerprint: stamp.fingerprint ?? getSurveyFingerprint(survey),
+    }),
   );
 };
 
@@ -91,10 +105,10 @@ describe("getSurveySessionStore()", () => {
       getSurveySessionStore(survey);
 
       expect(readRecord(survey)).toBeNull();
-      expect(sessionStorage).toHaveLength(0);
+      expect(localStorage).toHaveLength(0);
     });
 
-    it("writes every change to sessionStorage under the key of the quiz", () => {
+    it("writes every change to the storage of the browser under the key of the quiz, with the time and the fingerprint of the quiz", () => {
       const survey = createQuiz();
       const store = getSurveySessionStore(survey);
       const started = skipSessionCategories(survey, store.getState());
@@ -110,11 +124,16 @@ describe("getSurveySessionStore()", () => {
 
       store.setState(answered, true);
 
-      expect(readRecord(survey)).toEqual({ state: storedState, version: 1 });
-      expect(sessionStorage.key(0)).toBe(
+      expect(readRecord(survey)).toEqual({
+        state: storedState,
+        version: 1,
+        savedAt: expect.any(Number),
+        fingerprint: getSurveyFingerprint(survey),
+      });
+      expect(localStorage.key(0)).toBe(
         `mypolitics:survey-session:${survey.id}`,
       );
-      expect(sessionStorage).toHaveLength(1);
+      expect(localStorage).toHaveLength(1);
     });
 
     it("writes neither the e-mail nor the result state", () => {
@@ -131,7 +150,7 @@ describe("getSurveySessionStore()", () => {
         true,
       );
 
-      const text = sessionStorage.getItem(getSessionStorageKey(survey.id));
+      const text = localStorage.getItem(getSessionStorageKey(survey.id));
       const { state } = readRecord(survey) as { state: object };
 
       expect(store.getState().email?.address).toBe("jan@example.com");
@@ -154,13 +173,29 @@ describe("getSurveySessionStore()", () => {
       expect(text).not.toContain(SurveyResultState.Failed);
     });
 
-    it("never writes to the storage shared between tabs, nor to a cookie", () => {
+    it("renews the time of the record with every change", () => {
+      vi.useFakeTimers();
+
+      const survey = createQuiz();
+      const store = getSurveySessionStore(survey);
+
+      vi.setSystemTime(1_000_000);
+      store.setState(createStartedSession(survey, 1), true);
+      vi.setSystemTime(2_000_000);
+      store.setState(createStartedSession(survey, 2), true);
+
+      expect(readRecord(survey)).toMatchObject({ savedAt: 2_000_000 });
+
+      vi.useRealTimers();
+    });
+
+    it("never writes to the storage of the tab, nor to a cookie", () => {
       const survey = createQuiz();
       const store = getSurveySessionStore(survey);
 
       store.setState(createStartedSession(survey, 2), true);
 
-      expect(localStorage).toHaveLength(0);
+      expect(sessionStorage).toHaveLength(0);
       expect(document.cookie).toBe("");
     });
   });
@@ -198,7 +233,7 @@ describe("getSurveySessionStore()", () => {
     it("starts a new session when the record is not JSON", () => {
       const survey = createQuiz();
 
-      sessionStorage.setItem(getSessionStorageKey(survey.id), "{broken");
+      localStorage.setItem(getSessionStorageKey(survey.id), "{broken");
 
       const session = getSurveySessionStore(survey).getState();
 
@@ -235,7 +270,7 @@ describe("getSurveySessionStore()", () => {
       const broken = createQuiz();
       const foreign = createQuiz();
 
-      sessionStorage.setItem(getSessionStorageKey(broken.id), '{"state":null}');
+      localStorage.setItem(getSessionStorageKey(broken.id), '{"state":null}');
       writeRecord(foreign, createStartedSession(createQuiz(), 2));
 
       expect(getSurveySessionStore(fresh).restoredSession).toBeUndefined();
@@ -254,6 +289,197 @@ describe("getSurveySessionStore()", () => {
     });
   });
 
+  describe("when the record no longer fits the quiz", () => {
+    const resumes = (survey: Survey) =>
+      getSurveySessionStore(survey).restoredSession !== undefined;
+
+    it("resumes a record made for this very quiz", () => {
+      const survey = createQuiz();
+
+      writeRecord(survey, createStartedSession(survey, 2));
+
+      expect(resumes(survey)).toBe(true);
+    });
+
+    it("resets when the set of questions changed, and removes the record", () => {
+      const survey = createQuiz();
+      const changed = createSurvey({
+        id: survey.id,
+        questions: survey.questions.slice(1),
+      });
+
+      writeRecord(survey, createStartedSession(survey, 2));
+
+      const store = getSurveySessionStore(changed);
+
+      expect(store.restoredSession).toBeUndefined();
+      expect(store.getState().entries).toEqual([]);
+      expect(store.getState().phase).toBe("category-select");
+      expect(readRecord(survey)).toBeNull();
+    });
+
+    it("resets when an answer of a question changed", () => {
+      const survey = createQuiz();
+      const [first, ...rest] = survey.questions;
+      const [answer, ...answers] = first.possibleAnswers;
+      const changed = createSurvey({
+        id: survey.id,
+        questions: [
+          {
+            ...first,
+            possibleAnswers: [{ ...answer, id: "another" }, ...answers],
+          },
+          ...rest,
+        ],
+      });
+
+      writeRecord(survey, createStartedSession(survey, 2));
+
+      expect(resumes(changed)).toBe(false);
+    });
+
+    it("resets when the axes changed", () => {
+      const survey = createQuiz();
+      const withAxis = createSurvey({
+        id: survey.id,
+        axes: [
+          {
+            id: "axis",
+            type: "axis",
+            positiveOrientationIds: ["a"],
+            negativeOrientationIds: ["b"],
+            isMain: true,
+          },
+        ],
+      });
+
+      writeRecord(survey, createStartedSession(survey, 2));
+
+      expect(resumes(withAxis)).toBe(false);
+    });
+
+    it("resumes the same quiz read in another language", () => {
+      const survey = createQuiz();
+      const translated = createSurvey({
+        id: survey.id,
+        name: "Test quiz",
+        questions: survey.questions.map((question) => ({
+          ...question,
+          text: "Translated",
+        })),
+      });
+
+      writeRecord(survey, createStartedSession(survey, 2));
+
+      expect(resumes(translated)).toBe(true);
+    });
+
+    it("resets for an old record without a fingerprint, and removes it", () => {
+      const survey = createQuiz();
+      const { email, resultState, ...state } = createStartedSession(survey, 2);
+
+      localStorage.setItem(
+        getSessionStorageKey(survey.id),
+        JSON.stringify({ state, version: SURVEY_SESSION_VERSION }),
+      );
+
+      expect(resumes(survey)).toBe(false);
+      expect(readRecord(survey)).toBeNull();
+    });
+
+    it("resets for a record that is not JSON, and removes it", () => {
+      const survey = createQuiz();
+
+      localStorage.setItem(getSessionStorageKey(survey.id), "{broken");
+
+      expect(resumes(survey)).toBe(false);
+      expect(readRecord(survey)).toBeNull();
+    });
+
+    it("resets for JSON that is not a record, and removes it", () => {
+      const survey = createQuiz();
+
+      localStorage.setItem(
+        getSessionStorageKey(survey.id),
+        JSON.stringify({
+          state: { entries: "no" },
+          savedAt: 1,
+          fingerprint: "x",
+        }),
+      );
+
+      expect(resumes(survey)).toBe(false);
+      expect(readRecord(survey)).toBeNull();
+    });
+
+    it("resets for a record last changed more than 30 days ago, and removes it", () => {
+      const survey = createQuiz();
+
+      writeRecord(survey, createStartedSession(survey, 2), {
+        savedAt: Date.now() - SURVEY_SESSION_MAX_AGE_MS - 60_000,
+      });
+
+      expect(resumes(survey)).toBe(false);
+      expect(readRecord(survey)).toBeNull();
+    });
+
+    it("resumes a record last changed a little short of 30 days ago", () => {
+      const survey = createQuiz();
+
+      writeRecord(survey, createStartedSession(survey, 2), {
+        savedAt: Date.now() - SURVEY_SESSION_MAX_AGE_MS + 60_000,
+      });
+
+      expect(resumes(survey)).toBe(true);
+    });
+  });
+
+  describe("when an earlier version of the app kept the record in the storage of the tab", () => {
+    it("moves it to the storage of the browser and resumes from it", () => {
+      const survey = createQuiz();
+      const stored = createStartedSession(survey, 2);
+      const { email, resultState, ...state } = stored;
+
+      sessionStorage.setItem(
+        getSessionStorageKey(survey.id),
+        JSON.stringify({ state, version: SURVEY_SESSION_VERSION }),
+      );
+
+      const store = getSurveySessionStore(survey);
+
+      expect(store.getState()).toEqual(stored);
+      expect(store.restoredSession).toBe(store.getState());
+      expect(
+        sessionStorage.getItem(getSessionStorageKey(survey.id)),
+      ).toBeNull();
+      expect(readRecord(survey)).toMatchObject({
+        state: { id: stored.id },
+        fingerprint: getSurveyFingerprint(survey),
+      });
+    });
+
+    it("prefers the record of the browser", () => {
+      const survey = createQuiz();
+      const kept = createStartedSession(survey, 3);
+
+      writeRecord(survey, kept);
+      writeRecord(survey, createStartedSession(survey, 1), {}, sessionStorage);
+
+      expect(getSurveySessionStore(survey).getState().id).toBe(kept.id);
+    });
+
+    it("drops a record of the tab that cannot be read", () => {
+      const survey = createQuiz();
+
+      sessionStorage.setItem(getSessionStorageKey(survey.id), "{broken");
+
+      expect(getSurveySessionStore(survey).restoredSession).toBeUndefined();
+      expect(
+        sessionStorage.getItem(getSessionStorageKey(survey.id)),
+      ).toBeNull();
+    });
+  });
+
   describe("when two quizzes are taken in one tab", () => {
     it("keeps two quizzes in two records", () => {
       const first = createQuiz();
@@ -265,7 +491,7 @@ describe("getSurveySessionStore()", () => {
       secondStore.setState(createStartedSession(second, 3), true);
 
       expect(firstStore).not.toBe(secondStore);
-      expect(sessionStorage).toHaveLength(2);
+      expect(localStorage).toHaveLength(2);
       expect(readRecord(first)).toMatchObject({
         state: { surveyId: first.id, id: firstStore.getState().id },
       });
@@ -358,7 +584,7 @@ describe("getSurveySessionStore()", () => {
       const warn = vi.spyOn(console, "warn");
       const survey = createQuiz();
 
-      vi.spyOn(globalThis, "sessionStorage", "get").mockImplementation(refuse);
+      vi.spyOn(globalThis, "localStorage", "get").mockImplementation(refuse);
 
       const store = getSurveySessionStore(survey);
       const session = createStartedSession(survey, 3);
@@ -372,7 +598,7 @@ describe("getSurveySessionStore()", () => {
     it("works in memory where there is no storage at all", () => {
       const survey = createQuiz();
 
-      vi.stubGlobal("sessionStorage", undefined);
+      vi.stubGlobal("localStorage", undefined);
 
       const store = getSurveySessionStore(survey);
 

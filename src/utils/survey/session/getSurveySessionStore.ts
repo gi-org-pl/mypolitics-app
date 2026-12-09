@@ -1,21 +1,19 @@
 import { createStore, type StoreApi } from "zustand";
-import { persist, type StorageValue } from "zustand/middleware";
+import { persist } from "zustand/middleware";
 
 import {
   SURVEY_SESSION_CONFIG,
   SURVEY_SESSION_VERSION,
 } from "@/constants/survey";
-import type {
-  StoredSurveySession,
-  Survey,
-  SurveySession,
-  SurveySessionStore,
-} from "@/types/survey";
+import type { Survey, SurveySession, SurveySessionStore } from "@/types/survey";
+import { getSafeLocalStorage } from "@/utils/storage/getSafeLocalStorage";
 import { getSafeSessionStorage } from "@/utils/storage/getSafeSessionStorage";
-import { toJsonStorage } from "@/utils/storage/toJsonStorage";
 import { takeHandedOverAnswerInto } from "@/utils/survey/hand-over/takeHandedOverAnswerInto";
 
+import { createStampedStorage } from "./createStampedStorage";
 import { getSessionStorageKey } from "./getSessionStorageKey";
+import { getSurveyFingerprint } from "./getSurveyFingerprint";
+import { readStoredSession } from "./readStoredSession";
 import { restoreSession } from "./restoreSession";
 
 const stores = new Map<string, SurveySessionStore>();
@@ -24,9 +22,12 @@ const stores = new Map<string, SurveySessionStore>();
 // again in another language finds the session it had.
 //
 // The session is restored here, once, from the record of the quiz - and not by
-// the middleware, which only writes: every change goes to the storage of the
-// tab at once, without the e-mail and the result state. When the browser
-// refuses storage, or a change cannot be written, the session lives in memory.
+// the middleware, which only writes: every change goes to the storage kept
+// for good at once, without the e-mail and the result state, stamped with the
+// time and the fingerprint of the quiz. A record that cannot be read, has
+// expired or is for another version of the quiz is dropped and the quiz starts
+// over (`readStoredSession`). When the browser refuses storage, or a change
+// cannot be written, the session lives in memory.
 //
 // The store holds the session as it was last written. It is not fitted again
 // when the quiz is read again: `useSurveySession` does that for the quiz it is
@@ -46,11 +47,20 @@ export const getSurveySessionStore = (survey: Survey): SurveySessionStore => {
   if (knownStore) return takeHandedOverAnswerInto(knownStore, survey);
 
   const name = getSessionStorageKey(survey.id);
-  const textStorage = getSafeSessionStorage();
+  const textStorage = getSafeLocalStorage();
+  const fingerprint = getSurveyFingerprint(survey);
   const storage = textStorage
-    ? toJsonStorage<StorageValue<StoredSurveySession>>(textStorage)
+    ? createStampedStorage(textStorage, fingerprint)
     : undefined;
-  const stored = storage?.getItem(name);
+  const stored = textStorage
+    ? readStoredSession({
+        surveyId: survey.id,
+        fingerprint,
+        now: Date.now(),
+        local: textStorage,
+        tab: getSafeSessionStorage(),
+      })
+    : undefined;
   const session = restoreSession(survey, stored, SURVEY_SESSION_CONFIG);
   const sessionStore: StoreApi<SurveySession> = storage
     ? createStore<SurveySession>()(

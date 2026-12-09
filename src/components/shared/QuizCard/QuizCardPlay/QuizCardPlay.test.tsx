@@ -10,6 +10,7 @@ describe("<QuizCardPlay />", () => {
   afterEach(() => {
     vi.unstubAllGlobals();
     sessionStorage.clear();
+    localStorage.clear();
   });
 
   describe("on a tile", () => {
