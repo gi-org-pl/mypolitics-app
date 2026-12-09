@@ -21,38 +21,33 @@ const getRows = (members: CompassSideMember[]) =>
 
 describe("useSideRows()", () => {
   describe("given a side with one orientation", () => {
-    it("gives the row its pull as the value, and no badge", () => {
+    it("gives the row the taker's own score as the value and its influence on the axis as the tag", () => {
       expect(getRows([{ orientation: left, value: 51, pull: 51 }])).toEqual([
-        { orientation: left, value: 51 },
+        { orientation: left, value: 51, badge: { text: "Wpływ na oś: 51%" } },
       ]);
     });
   });
 
   describe("given a side with several orientations", () => {
-    it("gives each row its pull as the value and the taker's own score, rounded, as its badge", () => {
+    it("gives each row its own score as the value and its influence, rounded, as the tag", () => {
       expect(
         getRows([
-          { orientation: green, value: 100, pull: 20 },
-          { orientation: left, value: 66.6, pull: 40 },
+          { orientation: green, value: 61, pull: 27.6 },
+          { orientation: left, value: 42.4, pull: 22.4 },
         ]),
       ).toEqual([
-        {
-          orientation: green,
-          value: 20,
-          badge: { text: "Twój wynik: 100%" },
-        },
-        {
-          orientation: left,
-          value: 40,
-          badge: { text: "Twój wynik: 67%" },
-        },
+        { orientation: green, value: 61, badge: { text: "Wpływ na oś: 28%" } },
+        { orientation: left, value: 42.4, badge: { text: "Wpływ na oś: 22%" } },
       ]);
     });
+  });
 
-    it("gives an orientation without a score of its own no badge and no value", () => {
-      expect(
-        getRows([{ orientation: left }, { orientation: green, pull: 10 }])[0],
-      ).toEqual({ orientation: left, value: undefined });
+  describe("given an orientation without a score or a pull", () => {
+    it("gives its row no value and no tag", () => {
+      expect(getRows([{ orientation: left }])[0]).toEqual({
+        orientation: left,
+        value: undefined,
+      });
     });
   });
 });
