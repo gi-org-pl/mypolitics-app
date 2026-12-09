@@ -1,0 +1,145 @@
+import { afterEach, describe, expect, it } from "vitest";
+
+import { SURVEY_SESSION_MAX_AGE_MS } from "@/constants/survey";
+
+import { getSessionStorageKey } from "./getSessionStorageKey";
+import { hasStartedSurvey } from "./hasStartedSurvey";
+import { storeSurveyRecord } from "./hasStartedSurvey.fixtures";
+
+const SLUG = "mypolitics";
+const PROJECT_ID = "5ab50822-e95e-4c7c-a1d6-14aceb68f108";
+
+const started = (slug: string | undefined = SLUG) =>
+  hasStartedSurvey(slug, { local: localStorage, tab: sessionStorage });
+
+describe("hasStartedSurvey()", () => {
+  afterEach(() => {
+    localStorage.clear();
+    sessionStorage.clear();
+  });
+
+  describe("given a record with answers in it", () => {
+    it("is started", () => {
+      storeSurveyRecord(SLUG, { answers: 3 });
+
+      expect(started()).toBe(true);
+    });
+
+    it("is started for the slug in any letter case", () => {
+      storeSurveyRecord(SLUG, { answers: 1 });
+
+      expect(started("MyPolitics")).toBe(true);
+    });
+  });
+
+  describe("given a record with the categories confirmed and no answer yet", () => {
+    it("is started", () => {
+      storeSurveyRecord(SLUG, { areCategoriesConfirmed: true });
+
+      expect(started()).toBe(true);
+    });
+  });
+
+  describe("given a record with nothing done", () => {
+    it("is not started", () => {
+      storeSurveyRecord(SLUG);
+
+      expect(started()).toBe(false);
+    });
+  });
+
+  describe("given no record, as after the taker was sent to the result", () => {
+    it("is not started", () => {
+      expect(started()).toBe(false);
+    });
+  });
+
+  describe("given a record that was last changed 30 days ago or more", () => {
+    it("is started a little short of 30 days", () => {
+      storeSurveyRecord(SLUG, {
+        answers: 2,
+        savedAt: Date.now() - SURVEY_SESSION_MAX_AGE_MS + 60_000,
+      });
+
+      expect(started()).toBe(true);
+    });
+
+    it("is not started after them", () => {
+      storeSurveyRecord(SLUG, {
+        answers: 2,
+        savedAt: Date.now() - SURVEY_SESSION_MAX_AGE_MS - 60_000,
+      });
+
+      expect(started()).toBe(false);
+    });
+
+    it("leaves the expired record where it is, for the quiz to drop", () => {
+      storeSurveyRecord(SLUG, {
+        answers: 2,
+        savedAt: Date.now() - SURVEY_SESSION_MAX_AGE_MS - 60_000,
+      });
+      started();
+
+      expect(
+        localStorage.getItem(getSessionStorageKey(PROJECT_ID)),
+      ).not.toBeNull();
+    });
+  });
+
+  describe("given a record that cannot be read", () => {
+    it("is not started for a text that is not JSON", () => {
+      localStorage.setItem(getSessionStorageKey(PROJECT_ID), "{broken");
+
+      expect(started()).toBe(false);
+    });
+
+    it("is not started for a record of another version", () => {
+      localStorage.setItem(
+        getSessionStorageKey(PROJECT_ID),
+        JSON.stringify({ version: 0, savedAt: 1, fingerprint: "a", state: {} }),
+      );
+
+      expect(started()).toBe(false);
+    });
+
+    it("is not started for a record without a fingerprint", () => {
+      storeSurveyRecord(SLUG, { answers: 2, fingerprint: null });
+
+      expect(started()).toBe(false);
+    });
+  });
+
+  describe("given a record that the storage of the tab kept before the progress was kept for good", () => {
+    it("is started, until the questionnaire moves it", () => {
+      storeSurveyRecord(SLUG, {
+        answers: 2,
+        fingerprint: null,
+        storage: sessionStorage,
+      });
+
+      expect(started()).toBe(true);
+    });
+  });
+
+  describe("given a quiz the app does not know", () => {
+    it("is not started", () => {
+      storeSurveyRecord(SLUG, { answers: 2 });
+
+      expect(started("no-such-quiz")).toBe(false);
+      expect(
+        hasStartedSurvey(undefined, {
+          local: localStorage,
+          tab: sessionStorage,
+        }),
+      ).toBe(false);
+    });
+  });
+
+  describe("given no storage", () => {
+    it("is not started", () => {
+      storeSurveyRecord(SLUG, { answers: 2 });
+
+      expect(hasStartedSurvey(SLUG, { local: undefined })).toBe(false);
+    });
+  });
+});

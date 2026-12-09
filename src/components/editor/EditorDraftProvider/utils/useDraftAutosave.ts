@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
+import { DRAFT_KEPT_ERRORS } from "@/constants/draft-store";
 import { DEFAULT_AUTOSAVE_DELAY_MS } from "@/constants/editor";
 import type { DraftStoreError, QuizDraftStore } from "@/types/draft-store";
 import type {
@@ -186,10 +187,7 @@ export const useDraftAutosave = (
       if (!result.ok) {
         // The API did not take the change: the draft is saved and stays as
         // it was, only the reason is kept for the status line.
-        if (
-          result.error === "remote" ||
-          result.error === "unsupported-language"
-        )
+        if (DRAFT_KEPT_ERRORS.includes(result.error))
           changeStatus(statusRef.current, result.error);
         else
           changeStatus(

@@ -28,9 +28,9 @@ describe("useSideDescription()", () => {
   });
 
   describe("given a side with several orientations", () => {
-    it("adds that each of them brings its part", () => {
+    it("adds that their influences on the axis make up the value", () => {
       expect(describeSide("gospodarczo", 21, 3)).toBe(
-        "Po tej stronie osi „gospodarczo” masz 21% punktów. Każda z tych orientacji dokłada do nich swoją część.",
+        "Po tej stronie osi „gospodarczo” masz 21% punktów. Wpływ poszczególnych orientacji na oś sumuje się do tej liczby.",
       );
     });
   });

@@ -120,7 +120,7 @@ describe("<SurveyQuestionnaire />", () => {
     it("touches no session", () => {
       renderScreen({ status: SurveyLoadStatus.Failed });
 
-      expect(sessionStorage).toHaveLength(0);
+      expect(localStorage).toHaveLength(0);
     });
   });
 

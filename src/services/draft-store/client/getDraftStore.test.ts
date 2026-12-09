@@ -74,11 +74,11 @@ describe("getDraftStore()", () => {
       expect(isPersistent).toBe(true);
       expect(createRemote).toHaveBeenCalledWith(http);
       expect(publish).toHaveBeenCalledTimes(1);
-      // Signed out: the review waits in the browser only.
-      expect(result).toEqual({ ok: true, revision: 1 });
+      // Signed out: nothing is sent, and the draft stays a draft.
+      expect(result).toEqual({ ok: false, error: "signed-out" });
       expect(await browser.load(draft.id)).toMatchObject({
         ok: true,
-        draft: { status: "in_review" },
+        draft: { status: "draft" },
       });
     });
   });

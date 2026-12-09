@@ -64,15 +64,16 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-// A side of one orientation: its bar is the value of the side.
+// A side of one orientation: its score and its influence are the value of
+// the side.
 export const OneOrientation: Story = {};
 
 export const OneOrientationOnAPhone: Story = {
   globals: { viewport: { value: "iphone12" } },
 };
 
-// A side of three orientations: the bars add up to the side's 30%, and each
-// row says the taker's own score for its orientation.
+// A side of three orientations: each bar is the taker's own score in its
+// orientation, and the tags of influence add up to the side's 30%.
 export const SeveralOrientations: Story = {
   args: { pole: SEVERAL, side: "start", direction: "vertical" },
 };

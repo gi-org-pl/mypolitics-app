@@ -4,6 +4,7 @@ import { StartButton } from "@/components/shared/StartButton/StartButton";
 import { PATHS } from "@/constants/paths";
 import { QUIZ_START_WATCHED_ATTRIBUTE } from "@/constants/quiz-landing";
 import { useIsPageTransitionAllowed } from "@/utils/page-transition/useIsPageTransitionAllowed";
+import { useHasStartedSurvey } from "@/utils/survey/session/useHasStartedSurvey";
 
 import {
   START_LINK_CLASS_NAMES,
@@ -16,7 +17,8 @@ import type { QuizStartLinkProps } from "./QuizStartLink.types";
 // the quiz in the legacy app. It is a real link, so the address is in the
 // HTML, and the questionnaire comes with a view transition. Every one but
 // the sticky bar's own is marked, so the bar gives way while one is on
-// screen.
+// screen. For a quiz the taker has begun, it says to continue and shows the
+// continue icon; the questionnaire restores the stored session.
 export const QuizStartLink = ({
   start,
   appearance = "primary",
@@ -24,12 +26,16 @@ export const QuizStartLink = ({
 }: QuizStartLinkProps) => {
   const isTransitionAllowed = useIsPageTransitionAllowed();
   const isSurvey = start.type === "survey";
+  const isContinue = useHasStartedSurvey(isSurvey ? start.slug : undefined);
 
   return (
     <StartButton
       shape="pill"
       tone={START_LINK_TONES[appearance]}
-      label={<Trans>Rozwiąż quiz</Trans>}
+      label={
+        isContinue ? <Trans>Kontynuuj quiz</Trans> : <Trans>Rozwiąż quiz</Trans>
+      }
+      isContinue={isContinue}
       to={isSurvey ? PATHS.survey(start.slug) : start.url}
       isExternal={!isSurvey}
       viewTransition={isSurvey ? isTransitionAllowed : undefined}

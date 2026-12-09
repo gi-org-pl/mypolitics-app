@@ -1,6 +1,7 @@
 import { fireEvent, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { storeSurveyRecord } from "@/utils/survey/session/hasStartedSurvey.fixtures";
 import { renderInRoutes } from "@/utils/vitest/renderInRoutes";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 import { stubReducedMotion } from "@/utils/vitest/stubReducedMotion";
@@ -22,6 +23,40 @@ const renderLink = (props: Partial<QuizStartLinkProps> = {}) =>
 const getLink = () => screen.getByRole("link", { name: "Rozwiąż quiz" });
 
 describe("<QuizStartLink />", () => {
+  describe("given a quiz that was begun and not finished", () => {
+    afterEach(() => sessionStorage.clear());
+
+    it("says to continue, shows the continue icon and still leads to the questionnaire", () => {
+      stubReducedMotion(false);
+      storeSurveyRecord("mypolitics", { answers: 5 });
+      renderLink();
+
+      const link = screen.getByRole("link", { name: "Kontynuuj quiz" });
+
+      expect(link).toHaveAttribute("href", "/surveys/mypolitics");
+      expect(
+        link
+          .querySelector("[data-start-bars] > span:last-child")
+          ?.getAttribute("style"),
+      ).toContain("forward");
+      expect(
+        link.querySelector("[data-start-bars] .bg-mp-green"),
+      ).toBeInTheDocument();
+      expect(
+        screen.queryByRole("link", { name: "Rozwiąż quiz" }),
+      ).not.toBeInTheDocument();
+    });
+
+    it("stays the plain start for a quiz of the legacy app", () => {
+      storeSurveyRecord("mypolitics", { answers: 5 });
+      renderLink({
+        start: { type: "legacy", url: "https://example.com/quiz" },
+      });
+
+      expect(getLink()).toBeInTheDocument();
+    });
+  });
+
   describe("given a quiz", () => {
     afterEach(() => vi.unstubAllGlobals());
 

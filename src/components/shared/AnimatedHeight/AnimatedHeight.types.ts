@@ -1,7 +1,7 @@
 import type { ReactNode, RefObject } from "react";
 
 export interface AnimatedHeightProps {
-  durationMs?: number; // how long a change of height takes; 300 by default
+  durationMs?: number; // how long a change of height takes; absent: by how far it goes (`getHeightChangeMs`)
   children: ReactNode;
 }
 

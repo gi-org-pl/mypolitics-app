@@ -1,0 +1,86 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Materiały skrócone dla edukatorów"
+msgstr "Short materials for educators"
+
+msgid "Unia Europejska w praktyce"
+msgstr "The European Union in practice"
+
+msgid "Karta pracy: Unia Europejska w praktyce"
+msgstr "Worksheet: The European Union in practice"
+
+msgid "Scenariusz: Unia Europejska w praktyce"
+msgstr "Lesson plan: The European Union in practice"
+
+msgid "Scenariusz: Polska i jej sąsiedzi"
+msgstr "Lesson plan: Poland and its neighbours"
+
+msgid "Społeczność lokalna i samorząd terytorialny"
+msgstr "Local community and local government"
+
+msgid "Liceum i technikum"
+msgstr "Secondary and technical schools"
+
+msgid "Scenariusz: Młodzi obywatele w gminie"
+msgstr "Lesson plan: Young citizens in their municipality"
+
+msgid "Samorząd uczniowski, rada młodzieżowa"
+msgstr "Student council, youth council"
+
+msgid "Karta pracy: Quiz „Samorząd” przed konsultacjami"
+msgstr "Worksheet: The \"Samorząd\" quiz before a consultation"
+
+msgid "Polska w Europie"
+msgstr "Poland in Europe"
+
+msgid "Dla liderów młodzieżowych"
+msgstr "For youth leaders"
+
+msgid "Karta pracy: Polska i jej sąsiedzi"
+msgstr "Worksheet: Poland and its neighbours"
+
+msgid "Infografiki do wyświetlenia na lekcji"
+msgstr "Infographics to show in class"
+
+msgid "Dokumentacja metodologiczna"
+msgstr "Methodology documentation"
+
+msgid "Klasa VII szkoły podstawowej"
+msgstr "Primary school, year 7"
+
+msgid "Młodzi obywatele w gminie"
+msgstr "Young citizens in their municipality"
+
+msgid "Plakat edukacyjny"
+msgstr "Educational poster"
+
+msgid "Scenariusz: Quiz „Samorząd” przed konsultacjami"
+msgstr "Lesson plan: The \"Samorząd\" quiz before a consultation"
+
+msgid "Klasa VIII szkoły podstawowej"
+msgstr "Primary school, year 8"
+
+msgid "Sprawy międzynarodowe"
+msgstr "International affairs"
+
+msgid "Polska i jej sąsiedzi"
+msgstr "Poland and its neighbours"
+
+msgid "Karta pracy: Młodzi obywatele w gminie"
+msgstr "Worksheet: Young citizens in their municipality"
+
+msgid "Quiz „Samorząd” przed konsultacjami"
+msgstr "The \"Samorząd\" quiz before a consultation"
+
+msgid "Poradnik dla nauczyciela WOS i organizacji"
+msgstr "Guide for civics teachers and organisations"
+
+msgid "Karta pracy dla ucznia"
+msgstr "Student worksheet"

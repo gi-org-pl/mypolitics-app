@@ -18,6 +18,7 @@ import type { StartButtonPillViewProps } from "./StartButtonPill.types";
 export const StartButtonPill = ({
   tone,
   label,
+  isContinue = false,
   to,
   isExternal = false,
   viewTransition,
@@ -30,7 +31,12 @@ export const StartButtonPill = ({
       <span className={isStill ? undefined : LABEL_MOTION_CLASS_NAME}>
         {label}
       </span>
-      <StartButtonIcon placement="pill" tone={tone} isStill={isStill} />
+      <StartButtonIcon
+        placement="pill"
+        tone={tone}
+        isStill={isStill}
+        isContinue={isContinue}
+      />
     </>
   );
 

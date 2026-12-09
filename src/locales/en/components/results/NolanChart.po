@@ -7,11 +7,11 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
+msgid "Wpływ na oś: {influence}%"
+msgstr "Influence on the axis: {influence}%"
+
 msgid "wyraźnie"
 msgstr "clearly"
-
-msgid "Każda z tych orientacji dokłada do nich swoją część."
-msgstr "Each of these orientations adds its part to them."
 
 msgid "Co przesuwa Cię w górę"
 msgstr "What moves you up"
@@ -36,6 +36,9 @@ msgstr "right"
 
 msgid "{direction} o {amount}"
 msgstr "{direction} by {amount}"
+
+msgid "Wpływ poszczególnych orientacji na oś sumuje się do tej liczby."
+msgstr "The influences of the orientations on the axis add up to this number."
 
 msgid "Co przesuwa Cię w dół"
 msgstr "What moves you down"
@@ -98,9 +101,6 @@ msgstr "up"
 #. placeholder {2}: toMoves(arrow)
 msgid "{0}. {1}: {2}."
 msgstr "{0}. {1}: {2}."
-
-msgid "Twój wynik: {score}%"
-msgstr "Your score: {score}%"
 
 msgid "Po tej stronie osi „{axisName}” masz {percent}% punktów."
 msgstr "You have {percent}% of the points on this side of the “{axisName}” axis."

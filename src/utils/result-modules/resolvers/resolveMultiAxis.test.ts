@@ -50,25 +50,27 @@ describe("resolveMultiAxis()", () => {
   });
 
   describe("given a record that does not group", () => {
-    it("returns one group with no name holding every axis", () => {
+    it("returns every axis as a group of its own, with no name", () => {
       const resolved = resolve({ axisIds: ["society-axis", "economy-axis"] });
 
-      expect(resolved?.groups).toHaveLength(1);
-      expect(resolved?.groups[0].name).toBeUndefined();
-      expect(resolved?.groups[0].axes.map(({ id }) => id)).toEqual([
-        "society-axis",
-        "economy-axis",
+      expect(resolved?.groups).toHaveLength(2);
+      expect(resolved?.groups.map(({ name }) => name)).toEqual([
+        undefined,
+        undefined,
       ]);
+      expect(
+        resolved?.groups.map(({ axes }) => axes.map(({ id }) => id)),
+      ).toEqual([["society-axis"], ["economy-axis"]]);
     });
   });
 
   describe("given an axis that lacks a side among the others", () => {
     it("leaves it out", () => {
       expect(
-        resolve({ axisIds: ["one-sided", "economy-axis"] })?.groups[0].axes.map(
-          ({ id }) => id,
+        resolve({ axisIds: ["one-sided", "economy-axis"] })?.groups.map(
+          ({ axes }) => axes.map(({ id }) => id),
         ),
-      ).toEqual(["economy-axis"]);
+      ).toEqual([["economy-axis"]]);
     });
   });
 
@@ -87,7 +89,7 @@ describe("resolveMultiAxis()", () => {
       const axisIds = ["society-axis", "economy-axis"];
       const resolved = resolve({ axisIds });
 
-      expect(resolved?.groups).toHaveLength(1);
+      expect(resolved?.groups).toHaveLength(2);
       expect(resolved?.marker).toBe(50);
       expect(
         resolve({ axisIds, config: { groupBy: "axis", marker: -5 } }),

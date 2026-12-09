@@ -7,5 +7,6 @@ export type StartButtonIconPlacement = "pill" | "disc" | "smallDisc";
 export interface StartButtonIconProps {
   placement: StartButtonIconPlacement;
   tone: StartButtonTone;
-  isStill: boolean; // true: the plain triangle, nothing moves
+  isStill: boolean; // true: the plain icon, nothing moves
+  isContinue?: boolean; // true: the continue icon in the place of the triangle
 }

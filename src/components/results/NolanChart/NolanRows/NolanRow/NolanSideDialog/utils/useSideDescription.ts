@@ -4,7 +4,8 @@ import { isNumber } from "@/utils/number/isNumber";
 
 // The line under the title of a side's dialog: the value of the side, as its
 // bar on the card shows it, and - where the side has several orientations -
-// that each of them adds its part to it. A side without a value says so.
+// that their influences on the axis, the tags of the rows, add up to it. A
+// side without a value says so.
 export const useSideDescription = (
   axisName: string,
   value: number | undefined,
@@ -24,6 +25,6 @@ export const useSideDescription = (
     : t`Po tej stronie osi masz ${percent}% punktów.`;
 
   return orientationCount > 1
-    ? `${total} ${t`Każda z tych orientacji dokłada do nich swoją część.`}`
+    ? `${total} ${t`Wpływ poszczególnych orientacji na oś sumuje się do tej liczby.`}`
     : total;
 };

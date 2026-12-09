@@ -7,11 +7,13 @@ import {
   HEIGHT_CHANGE_MIN_PX,
 } from "../AnimatedHeight.constants";
 import type { AnimatedHeightRefs } from "../AnimatedHeight.types";
+import { getHeightChangeMs } from "./getHeightChangeMs";
 import { isHeightAnimated } from "./isHeightAnimated";
 import { isShown } from "./isShown";
 
 // Moves the height of a box to the height of its content whenever the
-// content's height changes. The content is watched with a ResizeObserver, so
+// content's height changes, over `durationMs` or, without one, over a time
+// that grows with the distance (`getHeightChangeMs`). The content is watched with a ResizeObserver, so
 // nothing is measured in a loop; the box is left at its automatic height and
 // only an animation lies over it while it moves, so nothing has to be put
 // back afterwards. The one measurement there is happens when a change arrives
@@ -28,7 +30,7 @@ import { isShown } from "./isShown";
 // for a change of less than a pixel. A movement that something inside is
 // already animating is followed as it is (see `HEIGHT_PROPERTIES`). Where the
 // browser has no ResizeObserver the box simply has the height of its content.
-export const useAnimatedHeight = (durationMs: number): AnimatedHeightRefs => {
+export const useAnimatedHeight = (durationMs?: number): AnimatedHeightRefs => {
   const boxRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
 
@@ -85,7 +87,10 @@ export const useAnimatedHeight = (durationMs: number): AnimatedHeightRefs => {
 
       const started = box.animate(
         [{ height: `${from}px` }, { height: `${next}px` }],
-        { duration: durationMs, easing: HEIGHT_CHANGE_EASING },
+        {
+          duration: durationMs ?? getHeightChangeMs(box, Math.abs(next - from)),
+          easing: HEIGHT_CHANGE_EASING,
+        },
       );
 
       // An animation that is ended before it has started says so by turning

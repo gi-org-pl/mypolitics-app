@@ -13,6 +13,7 @@ export interface StartButtonPillProps {
   shape: "pill";
   tone: StartButtonTone;
   label: ReactNode;
+  isContinue?: boolean; // true: the taker is partway through the quiz, so the mark is the continue icon instead of the play triangle
   to: string; // a route of this app, or with `isExternal` an address elsewhere
   isExternal?: boolean; // true: a plain link out of the app (a quiz of the legacy app)
   viewTransition?: boolean; // the route opens with a view transition
@@ -26,6 +27,8 @@ export interface StartButtonRoundProps {
   shape: "round";
   tone: StartButtonTone;
   size?: StartButtonSize;
+  isContinue?: boolean; // true: the taker is partway through the quiz, so the mark is the continue icon instead of the play triangle
+  title?: string; // the tooltip of the disc, for a mouse; the disc stays hidden from assistive technology
   className?: string; // what the card adds around the disc (its ring)
 }
 
