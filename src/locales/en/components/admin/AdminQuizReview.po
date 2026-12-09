@@ -13,9 +13,6 @@ msgstr "Publish"
 msgid "Drugi koniec:"
 msgstr "Other end:"
 
-#~ msgid "Quiz zatwierdzony. Przyjmuje już odpowiedzi."
-#~ msgstr "Quiz approved. It takes answers now."
-
 msgid "Oś bez nazwy"
 msgstr "Untitled axis"
 
@@ -24,9 +21,6 @@ msgstr "The quiz went back to its author with notes."
 
 msgid "Quiz opublikowany. Przyjmuje już odpowiedzi."
 msgstr "Quiz published. It takes answers now."
-
-#~ msgid "Quiz wycofany z publikacji. Wrócił do autora jako szkic."
-#~ msgstr "Quiz unpublished. It went back to its author as a draft."
 
 msgid "Quiz bez tytułu"
 msgstr "Untitled quiz"
@@ -42,12 +36,6 @@ msgstr "Quizzes to review"
 
 msgid "Jeden koniec:"
 msgstr "One end:"
-
-#~ msgid "Wycofaj z publikacji"
-#~ msgstr "Unpublish"
-
-#~ msgid "Zatwierdź"
-#~ msgstr "Approve"
 
 msgid "Status quizu zmienił się w międzyczasie. Pokazujemy aktualny."
 msgstr "The status of the quiz changed in the meantime. This is the current one."

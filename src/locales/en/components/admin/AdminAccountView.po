@@ -55,9 +55,6 @@ msgstr "Removed the quiz “{quiz}” from publication"
 msgid "Konto zmieniło się w międzyczasie. Pokazujemy aktualne."
 msgstr "The account changed in the meantime. This is the current one."
 
-#~ msgid "Zatwierdzono quiz „{quiz}”"
-#~ msgstr "Approved the quiz “{quiz}”"
-
 msgid "Powód: {reason}"
 msgstr "Reason: {reason}"
 
@@ -87,9 +84,6 @@ msgstr "Another change"
 
 msgid "Konta"
 msgstr "Accounts"
-
-#~ msgid "Zatwierdzono quiz"
-#~ msgstr "Approved a quiz"
 
 msgid "Wczytujemy konto"
 msgstr "Loading the account"
