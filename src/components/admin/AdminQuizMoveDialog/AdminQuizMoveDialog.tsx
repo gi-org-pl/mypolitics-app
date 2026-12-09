@@ -1,7 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
 import { useState } from "react";
 
-import eyeOffIcon from "@/assets/icons/eye-off.svg";
 import { SlideConfirmModal } from "@/components/shared/SlideConfirmModal/SlideConfirmModal";
 import { toAdminFailureMessage } from "@/utils/admin/toAdminFailureMessage";
 
@@ -10,14 +9,15 @@ import { AdminReasonField } from "../AdminReasonField/AdminReasonField";
 import { AdminReasonModal } from "../AdminReasonModal/AdminReasonModal";
 import {
   APPROVE_REASON,
+  FINAL_MOVE_ICONS,
   MOVE_DIALOG_TEXTS,
 } from "./AdminQuizMoveDialog.constants";
 import type { AdminQuizMoveDialogProps } from "./AdminQuizMoveDialog.types";
 
-// The dialog of a move of the review, with its reason. Approving starts
+// The dialog of a move of the review, with its reason. Publishing starts
 // with the usual reason; sending back asks for the note the author will
-// read. Unpublishing takes a quiz away from its takers, so it is confirmed
-// on the slide, which waits for the note. Opened for another move, the
+// read. Rejecting and removing cannot be undone, so they are confirmed on
+// the slide, which waits for the reason. Opened for another move, the
 // parent mounts it anew (a key), so the reason starts over.
 export const AdminQuizMoveDialog = ({
   move,
@@ -32,15 +32,16 @@ export const AdminQuizMoveDialog = ({
     move === "approve" ? i18n._(APPROVE_REASON) : "",
   );
   const failureText = failure && i18n._(toAdminFailureMessage(failure));
+  const finalIcon = FINAL_MOVE_ICONS[move];
 
-  if (move === "unpublish")
+  if (finalIcon)
     return (
       <SlideConfirmModal
         isOpen
         title={i18n._(texts.title)}
         description={i18n._(texts.description)}
         slideLabel={i18n._(texts.confirm)}
-        icon={eyeOffIcon}
+        icon={finalIcon}
         isDisabled={isSending || !reason.trim()}
         onConfirm={() => onConfirm(reason)}
         onCancel={onCancel}

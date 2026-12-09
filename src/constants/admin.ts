@@ -2,6 +2,7 @@ import type { MessageDescriptor } from "@lingui/core";
 import { msg } from "@lingui/core/macro";
 
 import type {
+  AccountAuditQuizAction,
   AccountRole,
   AccountStatus,
   AdminQuizFilter,
@@ -29,6 +30,17 @@ export const ADMIN_ENDPOINTS = {
     `/v1/account/${encodeURIComponent(accountId)}/mfa`,
 } as const;
 
+// Every review status of the API, in the order of the full list's filter.
+export const SURVEY_REVIEW_STATUSES = [
+  "READY_FOR_REVIEW",
+  "PUBLISHED",
+  "DRAFT",
+  "BACK_FOR_FIXES",
+  "REJECTED",
+  "REMOVED",
+  "NEWER_VERSION_PUBLISHED",
+] as const satisfies readonly SurveyReviewStatus[];
+
 // The longest reason or note the API takes (PUT status, owner).
 export const ADMIN_REASON_MAX_LENGTH = 500;
 
@@ -55,32 +67,49 @@ export interface AdminQuizFilterEntry {
 }
 
 // The filters of the quiz list, in their order; the first is the default:
-// what waits for a review.
+// what waits for a review. Drafts are with their authors, sent back or not;
+// closed are the quizzes the review ended for good and the versions newer
+// ones replaced.
 export const ADMIN_QUIZ_FILTERS: AdminQuizFilterEntry[] = [
-  { id: "in-review", label: msg`Do sprawdzenia`, statuses: ["IN_REVIEW"] },
-  { id: "approved", label: msg`Opublikowane`, statuses: ["APPROVED"] },
-  { id: "draft", label: msg`Szkice`, statuses: ["DRAFT"] },
+  {
+    id: "in-review",
+    label: msg`Do sprawdzenia`,
+    statuses: ["READY_FOR_REVIEW"],
+  },
+  { id: "approved", label: msg`Opublikowane`, statuses: ["PUBLISHED"] },
+  { id: "draft", label: msg`Szkice`, statuses: ["DRAFT", "BACK_FOR_FIXES"] },
+  {
+    id: "closed",
+    label: msg`Zamknięte`,
+    statuses: ["REJECTED", "REMOVED", "NEWER_VERSION_PUBLISHED"],
+  },
   {
     id: "all",
     label: msg`Wszystkie`,
-    statuses: ["IN_REVIEW", "APPROVED", "DRAFT"],
+    statuses: [...SURVEY_REVIEW_STATUSES],
   },
 ];
 
 // The status each move of the review leaves the quiz in.
 export const ADMIN_QUIZ_MOVE_STATUS: Record<AdminQuizMove, SurveyReviewStatus> =
   {
-    approve: "APPROVED",
-    "send-back": "DRAFT",
-    unpublish: "DRAFT",
+    approve: "PUBLISHED",
+    "send-back": "BACK_FOR_FIXES",
+    reject: "REJECTED",
+    remove: "REMOVED",
   };
 
-// The moves the API allows an admin from each status, in the order of the
-// buttons: sending back before approving, so the primary action comes last.
+// The moves the API allows a reviewer from each status, in the order of the
+// buttons: the final ones first, then sending back, so the primary action -
+// publishing - comes last. A quiz with its author, or closed, has none.
 export const ADMIN_QUIZ_MOVES: Record<SurveyReviewStatus, AdminQuizMove[]> = {
-  IN_REVIEW: ["send-back", "approve"],
-  DRAFT: ["approve"],
-  APPROVED: ["unpublish"],
+  READY_FOR_REVIEW: ["reject", "send-back", "approve"],
+  PUBLISHED: ["remove"],
+  DRAFT: [],
+  BACK_FOR_FIXES: [],
+  NEWER_VERSION_PUBLISHED: [],
+  REJECTED: [],
+  REMOVED: [],
 };
 
 // How many accounts one page of the account list shows.
@@ -105,6 +134,17 @@ export const ACCOUNT_ROLE_LABELS: Record<AccountRole, MessageDescriptor> = {
   REVIEWER: msg`Recenzent`,
   CREATOR: msg`Autor`,
 };
+
+// The entries of the history of an account that are steps on a quiz: its
+// author assigned, and the moves of its review.
+export const AUDIT_QUIZ_ACTIONS: readonly AccountAuditQuizAction[] = [
+  "OWNER_ASSIGNED",
+  "SURVEY_PUBLISHED",
+  "SURVEY_SENT_BACK_FOR_FIXES",
+  "SURVEY_REJECTED",
+  "SURVEY_REMOVED",
+  "SURVEY_REPLACED_BY_NEWER_VERSION",
+];
 
 // How many entries one page of the history of an account shows.
 export const ADMIN_AUDIT_PAGE_SIZE = 20;

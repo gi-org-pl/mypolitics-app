@@ -8,9 +8,11 @@ import type {
   SurveyStatusChangeOutcome,
 } from "@/types/admin";
 
-// Moves a quiz to another review status with the admin's reason
-// (PUT /v1/survey/:id/status): approve, send back with a note for the
-// author, unpublish. A move the current status does not allow is a conflict.
+// Moves a quiz to another review status with the reviewer's reason
+// (PUT /v1/survey/:id/status): publish, send back for fixes, reject, remove.
+// A move the current status does not allow is a conflict. The API refuses
+// the moves of an account without the REVIEWER role with 403, the admin
+// role alone included: that refusal is "reviewer-required".
 export const changeSurveyStatus = async (
   http: AxiosInstance,
   surveyId: string,
@@ -25,7 +27,11 @@ export const changeSurveyStatus = async (
       { status, reason },
     ));
   } catch (error) {
-    return toAdminFailure(error);
+    const failure = toAdminFailure(error);
+
+    return failure.kind === "forbidden"
+      ? { kind: "reviewer-required" }
+      : failure;
   }
 
   const change = surveyStatusChangeSchema.safeParse(data);

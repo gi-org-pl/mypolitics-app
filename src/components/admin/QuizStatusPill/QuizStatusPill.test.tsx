@@ -8,22 +8,20 @@ import { QuizStatusPill } from "./QuizStatusPill";
 describe("<QuizStatusPill />", () => {
   it.each<[SurveyReviewStatus, string]>([
     ["DRAFT", "Szkic"],
-    ["IN_REVIEW", "Czeka na sprawdzenie"],
-    ["APPROVED", "Opublikowany"],
+    ["BACK_FOR_FIXES", "Do poprawy"],
+    ["READY_FOR_REVIEW", "Czeka na sprawdzenie"],
+    ["PUBLISHED", "Opublikowany"],
+    ["NEWER_VERSION_PUBLISHED", "Zastąpiony nowszą wersją"],
+    ["REJECTED", "Odrzucony"],
+    ["REMOVED", "Usunięty"],
   ])("names %s as %s", (status, label) => {
     renderWithI18n(<QuizStatusPill status={status} />);
 
     expect(screen.getByText(label)).toBeInTheDocument();
   });
 
-  it("names a draft with a note as Do poprawy", () => {
-    renderWithI18n(<QuizStatusPill status="DRAFT" hasNote />);
-
-    expect(screen.getByText("Do poprawy")).toBeInTheDocument();
-  });
-
-  it("names an approved quiz that is not listed as Tylko z linkiem", () => {
-    renderWithI18n(<QuizStatusPill status="APPROVED" isPublic={false} />);
+  it("names a published quiz that is not listed as Tylko z linkiem", () => {
+    renderWithI18n(<QuizStatusPill status="PUBLISHED" isPublic={false} />);
 
     expect(screen.getByText("Tylko z linkiem")).toBeInTheDocument();
   });

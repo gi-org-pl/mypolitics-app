@@ -10,7 +10,7 @@ type Loaded = Exclude<AdminQuizState, { kind: "loading" }>;
 
 const READY: Loaded = {
   kind: "ready",
-  status: "IN_REVIEW",
+  status: "READY_FOR_REVIEW",
   details: { survey: createSurvey(), isPublic: true },
 };
 
@@ -60,7 +60,7 @@ describe("useAdminQuiz()", () => {
         useAdminQuiz("s1", "pl", () => new Promise(() => {})),
       );
 
-      act(() => result.current.applyChange({ status: "APPROVED" }));
+      act(() => result.current.applyChange({ status: "PUBLISHED" }));
 
       expect(result.current.state).toEqual({ kind: "loading" });
     });

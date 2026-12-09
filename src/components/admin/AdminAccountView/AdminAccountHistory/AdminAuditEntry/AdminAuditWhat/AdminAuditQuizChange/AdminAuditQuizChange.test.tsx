@@ -16,10 +16,16 @@ const render = (props: AdminAuditQuizChangeProps) =>
 
 describe("<AdminAuditQuizChange />", () => {
   describe.each([
-    ["SURVEY_APPROVED", "Zatwierdzono quiz „Kompas wartości 2026”"],
+    ["SURVEY_PUBLISHED", "Opublikowano quiz „Kompas wartości 2026”"],
     [
-      "SURVEY_RETURNED_TO_DRAFT",
+      "SURVEY_SENT_BACK_FOR_FIXES",
       "Odesłano do poprawy quiz „Kompas wartości 2026”",
+    ],
+    ["SURVEY_REJECTED", "Odrzucono quiz „Kompas wartości 2026”"],
+    ["SURVEY_REMOVED", "Usunięto z publikacji quiz „Kompas wartości 2026”"],
+    [
+      "SURVEY_REPLACED_BY_NEWER_VERSION",
+      "Nowsza wersja zastąpiła quiz „Kompas wartości 2026”",
     ],
     ["OWNER_ASSIGNED", "Przypisano quiz „Kompas wartości 2026”"],
   ] as const)("given %s on a named quiz", (action, text) => {
@@ -40,8 +46,11 @@ describe("<AdminAuditQuizChange />", () => {
   });
 
   describe.each([
-    ["SURVEY_APPROVED", "Zatwierdzono quiz"],
-    ["SURVEY_RETURNED_TO_DRAFT", "Odesłano do poprawy quiz"],
+    ["SURVEY_PUBLISHED", "Opublikowano quiz"],
+    ["SURVEY_SENT_BACK_FOR_FIXES", "Odesłano do poprawy quiz"],
+    ["SURVEY_REJECTED", "Odrzucono quiz"],
+    ["SURVEY_REMOVED", "Usunięto z publikacji quiz"],
+    ["SURVEY_REPLACED_BY_NEWER_VERSION", "Nowsza wersja zastąpiła quiz"],
     ["OWNER_ASSIGNED", "Przypisano quiz"],
   ] as const)("given %s on a quiz that could not be named", (action, text) => {
     it("says what happened without a link", () => {

@@ -5,9 +5,10 @@ import type { AdminQuizNotice } from "@/types/admin";
 
 // What the review view says after a step.
 export const NOTICE_TEXTS: Record<AdminQuizNotice, MessageDescriptor> = {
-  approve: msg`Quiz zatwierdzony. Przyjmuje już odpowiedzi.`,
+  approve: msg`Quiz opublikowany. Przyjmuje już odpowiedzi.`,
   "send-back": msg`Quiz wrócił do autora z uwagami.`,
-  unpublish: msg`Quiz wycofany z publikacji. Wrócił do autora jako szkic.`,
+  reject: msg`Quiz odrzucony. Autor zobaczy powód.`,
+  remove: msg`Quiz usunięty z publikacji. Nie przyjmuje już odpowiedzi.`,
   owner: msg`Autor przypisany.`,
   conflict: msg`Status quizu zmienił się w międzyczasie. Pokazujemy aktualny.`,
 };

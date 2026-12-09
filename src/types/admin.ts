@@ -15,8 +15,19 @@ export type AdminAccess =
 // The parts of the panel, one tab each.
 export type AdminTab = "quizzes" | "accounts";
 
-// The review status of a quiz in the API.
-export type SurveyReviewStatus = "DRAFT" | "IN_REVIEW" | "APPROVED";
+// The review status of a quiz in the API (mypolitics-survey-producer-api
+// #523): the author moves it between DRAFT and READY_FOR_REVIEW; a reviewer
+// publishes it, sends it back for fixes or rejects it, and removes a
+// published one; a published quiz is retired when its new version is
+// published. REJECTED and REMOVED are final.
+export type SurveyReviewStatus =
+  | "DRAFT"
+  | "READY_FOR_REVIEW"
+  | "BACK_FOR_FIXES"
+  | "PUBLISHED"
+  | "NEWER_VERSION_PUBLISHED"
+  | "REJECTED"
+  | "REMOVED";
 
 // A quiz as the admin list of the API describes it - nothing more is there:
 // no author, no visibility, no dates.
@@ -31,6 +42,7 @@ export type AdminFailure =
   | { kind: "signed-out" } // the session ended meanwhile
   | { kind: "google-required" } // the admin role needs a Google session
   | { kind: "forbidden" }
+  | { kind: "reviewer-required" } // a review move by an account without REVIEWER
   | { kind: "not-found" }
   | { kind: "conflict"; message?: string } // refused in the current state
   | { kind: "invalid"; fields: string[] }
@@ -41,10 +53,15 @@ export type AdminSurveysOutcome =
   | AdminFailure;
 
 // The filter of the quiz list, kept in the address.
-export type AdminQuizFilter = "in-review" | "approved" | "draft" | "all";
+export type AdminQuizFilter =
+  | "in-review"
+  | "approved"
+  | "draft"
+  | "closed"
+  | "all";
 
 // A quiz as the review view shows it: the quiz as a taker meets it, its
-// description and whether the public list shows it once approved.
+// description and whether the public list shows it once published.
 export interface AdminSurveyDetails {
   survey: Survey;
   description?: string;
@@ -55,9 +72,10 @@ export type AdminSurveyDetailsOutcome =
   | { kind: "read"; details: AdminSurveyDetails }
   | AdminFailure;
 
-// The three moves of the review: approve (from review or from a draft),
-// send back to the author with a note, unpublish an approved quiz.
-export type AdminQuizMove = "approve" | "send-back" | "unpublish";
+// The moves of a reviewer, each with a reason: publish, send back to the
+// author for fixes or reject a quiz in review, remove a published one.
+// Rejecting and removing are final.
+export type AdminQuizMove = "approve" | "send-back" | "reject" | "remove";
 
 // The status of a quiz after a move, as the API answers it.
 export interface SurveyStatusChange {
@@ -165,16 +183,31 @@ export type AdminAccountOutcome =
   | AdminFailure;
 
 // What the history of an account records. ROLES_CHANGED comes from the
-// Google Workspace groups at a Google sign-in; the others are steps of an
-// admin.
+// Google Workspace groups at a Google sign-in, and a quiz is replaced by its
+// newer version when that one is published; the others are steps of an
+// admin or a reviewer.
 export type AccountAuditAction =
   | "ROLES_CHANGED"
   | "SUSPENDED"
   | "REINSTATED"
   | "OWNER_ASSIGNED"
-  | "SURVEY_APPROVED"
-  | "SURVEY_RETURNED_TO_DRAFT"
+  | "SURVEY_PUBLISHED"
+  | "SURVEY_SENT_BACK_FOR_FIXES"
+  | "SURVEY_REJECTED"
+  | "SURVEY_REMOVED"
+  | "SURVEY_REPLACED_BY_NEWER_VERSION"
   | "MFA_RESET";
+
+// The entries of the history that are steps on a quiz.
+export type AccountAuditQuizAction = Extract<
+  AccountAuditAction,
+  | "OWNER_ASSIGNED"
+  | "SURVEY_PUBLISHED"
+  | "SURVEY_SENT_BACK_FOR_FIXES"
+  | "SURVEY_REJECTED"
+  | "SURVEY_REMOVED"
+  | "SURVEY_REPLACED_BY_NEWER_VERSION"
+>;
 
 // One entry of the history of an account: the account acted, or was acted
 // on. The API names accounts and quizzes by their ids only.

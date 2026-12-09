@@ -9,15 +9,11 @@ import type { QuizStatusPillProps } from "./QuizStatusPill.types";
 import { toQuizStatusLabel } from "./utils/toQuizStatusLabel";
 
 // The review status of a quiz in the words of the author's own list. The
-// list of the panel knows the status only; the review view adds the note
-// and the visibility ("Do poprawy", "Tylko z linkiem").
-export const QuizStatusPill = ({
-  status,
-  hasNote,
-  isPublic,
-}: QuizStatusPillProps) => {
+// list of the panel knows the status only; the review view adds the
+// visibility ("Tylko z linkiem").
+export const QuizStatusPill = ({ status, isPublic }: QuizStatusPillProps) => {
   const { i18n } = useLingui();
-  const label = toQuizStatusLabel(status, { hasNote, isPublic });
+  const label = toQuizStatusLabel(status, isPublic);
 
   return (
     <Badge
