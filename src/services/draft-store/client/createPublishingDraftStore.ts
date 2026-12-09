@@ -60,13 +60,29 @@ export const createPublishingDraftStore = (
   return {
     ...local,
 
+    // A draft that cannot be linked to its survey is not kept: unlinked,
+    // its next send would make a new survey instead of updating this one.
     createLinked: async (draft, surveyId) => {
       const created = await local.create(draft);
-      const link = created.ok && toLinkedPublication(draft, surveyId);
 
-      if (link) await links.put(link).catch(() => undefined);
+      if (!created.ok) return created;
 
-      return created;
+      const link = toLinkedPublication(draft, surveyId);
+      const isLinked =
+        link !== undefined &&
+        (await links.put(link).then(
+          () => true,
+          () => false,
+        ));
+
+      if (isLinked) return created;
+
+      await local.remove(draft.id).catch(() => undefined);
+
+      return {
+        ok: false,
+        error: link ? "storage" : "unsupported-language",
+      };
     },
 
     list: async () => {

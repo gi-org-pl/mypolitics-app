@@ -692,15 +692,30 @@ describe("createPublishingDraftStore()", () => {
       expect(map.size).toBe(0);
     });
 
-    it("keeps the draft when the link cannot be stored", async () => {
+    it("keeps no draft when the link cannot be stored", async () => {
       const { local, links } = createLinksAndLocal();
       links.put.mockRejectedValue(new Error("storage"));
       const store = createPublishingDraftStore(local, createRemote(), links);
 
       await expect(
         store.createLinked?.(createTestDraft(), "s-new"),
-      ).resolves.toMatchObject({ ok: true });
-      expect(await local.load(DRAFT_ID)).toMatchObject({ ok: true });
+      ).resolves.toEqual({ ok: false, error: "storage" });
+      expect(await local.load(DRAFT_ID)).toMatchObject({ ok: false });
+    });
+
+    it("keeps no draft the API could not hold", async () => {
+      const { local, links, map } = createLinksAndLocal();
+      const store = createPublishingDraftStore(local, createRemote(), links);
+      const draft = createTestDraft();
+
+      await expect(
+        store.createLinked?.(
+          { ...draft, languages: { default: "de", supported: ["de"] } },
+          "s-new",
+        ),
+      ).resolves.toEqual({ ok: false, error: "unsupported-language" });
+      expect(await local.load(DRAFT_ID)).toMatchObject({ ok: false });
+      expect(map.size).toBe(0);
     });
   });
 
