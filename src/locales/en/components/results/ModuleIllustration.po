@@ -1,0 +1,44 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Pasek dzieli się między dwa bieguny osi: im bliżej Ci do jednego, tym większa jego część."
+msgstr "The bar splits between the two poles of the axis: the closer you are to one, the larger its part."
+
+msgid "Najbliższa orientacja prowadzi, pozostałe są uszeregowane pod nią."
+msgstr "The closest orientation leads; the others are ranked below it."
+
+msgid "Grupa osi: główna oś, a po otwarciu węższe osie tej samej grupy."
+msgstr "A group of axes: the main axis, and once opened, the narrower axes of the same group."
+
+msgid "Lewa dolna ćwiartka"
+msgstr "Bottom left quadrant"
+
+msgid "Cechy: zdobyte świecą w swoim kolorze, pozostałe zostają szare."
+msgstr "Traits: the earned ones light up in their colour, the others stay grey."
+
+msgid "Prawa dolna ćwiartka"
+msgstr "Bottom right quadrant"
+
+msgid "Lewa górna ćwiartka"
+msgstr "Top left quadrant"
+
+msgid "Kompas: kropka pokazuje Twoje miejsce na dwóch osiach, a ćwiartka, w której stoi, je nazywa."
+msgstr "The compass: the dot shows where you stand on two axes, and the quadrant it stands in names it."
+
+msgid "Ranking: paski od najbliższej do najdalszej orientacji."
+msgstr "A ranking: bars from the closest orientation to the farthest."
+
+msgid "Pasek wypełnia się do Twojego wyniku na osi."
+msgstr "The bar fills up to your score on the axis."
+
+msgid "Prawa górna ćwiartka"
+msgstr "Top right quadrant"
+
+msgid "Przesuń wynik między biegunami"
+msgstr "Move the score between the poles"

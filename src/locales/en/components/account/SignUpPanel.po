@@ -1,0 +1,47 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Nie udało się założyć konta. Spróbuj jeszcze raz."
+msgstr "We could not create the account. Try again."
+
+msgid "Za dużo prób"
+msgstr "Too many tries"
+
+msgid "Coś poszło nie tak"
+msgstr "Something went wrong"
+
+msgid "Zaznacz pole Cloudflare jeszcze raz."
+msgstr "Tick the Cloudflare box again."
+
+msgid "Rejestracja chwilowo nie działa"
+msgstr "Sign-up is not working right now"
+
+msgid "Odśwież stronę, przeczytaj nową wersję i spróbuj jeszcze raz."
+msgstr "Reload the page, read the new version and try again."
+
+msgid "Spróbuj za kilka minut albo załóż konto przez Google."
+msgstr "Try again in a few minutes, or create an account with Google."
+
+msgid "Zaloguj się"
+msgstr "Sign in"
+
+msgid "Spróbuj ponownie za {minutes} min."
+msgstr "Try again in {minutes} min."
+
+msgid "Regulamin się zmienił"
+msgstr "The terms have changed"
+
+msgid "Masz już konto?"
+msgstr "Already have an account?"
+
+msgid "Nie udało się potwierdzić, że nie jesteś botem"
+msgstr "We could not confirm that you are not a bot"
+
+msgid "Spróbuj ponownie za kilka minut."
+msgstr "Try again in a few minutes."

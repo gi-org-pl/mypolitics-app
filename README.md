@@ -152,6 +152,7 @@ yarn storybook        # Run Storybook in development mode
 yarn storybook:build  # Build Storybook for production
 yarn i18n:extract     # Extract messages from source files into .po catalogs
 yarn i18n:compile     # Compile .po catalogs into TypeScript message files
+yarn i18n:check       # Check the catalogs (in sync, translated, consistent)
 ```
 
 ## Build
@@ -267,18 +268,20 @@ Events are sent with `useTrackEvent` (`src/utils/analytics/`), never straight to
 
 ## Internationalization
 
-This project uses LinguiJS for internationalization. The source locale is Polish (`pl`) and the supported locales are `pl` and `en`. Message catalogs are stored as `.po` files in `src/locales/{locale}/messages.po`. Only `src/locales/en/messages.po` is committed and translated by hand: `pl` is the source locale, so its catalog only repeats the message ids and is generated (and gitignored) by `yarn i18n:compile`.
+This project uses LinguiJS for internationalization. The source locale is Polish (`pl`) and the supported locales are `pl` and `en`. Message catalogs are `.po` files in `src/locales/{locale}/`, one per unit of the code - a component folder (`components/[domain]/[Component].po`), a folder of `src/utils`, a file of `src/constants` or `src/pages`, and `app.po` for the rest - so pull requests that add texts to different parts of the app change different files (AGENTS.md section 4.7). Only `src/locales/en/` is committed and translated by hand: `pl` is the source locale, so its catalogs only repeat the message ids and are generated (and gitignored) by `yarn i18n:compile`.
 
-- **Message extraction**: Scans source files for `` t`...` `` macros and `Trans` components and updates the `.po` catalogs
-- **Compilation**: Generates the `pl` catalog, then compiles `.po` catalogs into optimized TypeScript message files used at runtime
+- **Message extraction**: Scans source files for `` t`...` `` macros and `Trans` components and updates the `.po` catalogs, then fills English that Lingui left empty from the other catalogs (`scripts/i18n/fill-translations.mjs`)
+- **Compilation**: Generates the `pl` catalogs, then compiles the `.po` catalogs of each locale into one optimized TypeScript message file used at runtime
 - **Merge conflicts**: `.gitattributes` merges the catalogs with the `union` driver and the `pre-merge-commit` hook runs the extraction, so merging `main` locally rarely conflicts. GitHub does not use merge drivers, so its conflict check can still report one; see AGENTS.md section 8.2 for the recipe
-- **Pre-commit hook**: Extraction runs automatically on staged files before each commit
+- **Pre-commit hook**: Extraction runs automatically before each commit
+- **Check**: `yarn i18n:check` (part of `yarn lint`, so CI runs it) fails when the catalogs are not what extraction writes, a message has no English, or one message has two different English translations
 
 Run i18n commands with:
 
 ```bash
 yarn i18n:extract     # Extract messages from source files into .po catalogs
 yarn i18n:compile     # Compile .po catalogs into TypeScript message files
+yarn i18n:check       # Check the catalogs (in sync, translated, consistent)
 ```
 
 The project is configured in `lingui.config.js`.

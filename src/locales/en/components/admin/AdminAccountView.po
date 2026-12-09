@@ -1,0 +1,161 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Zawieś"
+msgstr "Suspend"
+
+msgid "Konto zawieszone."
+msgstr "Account suspended."
+
+msgid "Wczytujemy historię"
+msgstr "Loading the history"
+
+msgid "Historia"
+msgstr "History"
+
+msgid "E-mail"
+msgstr "Email"
+
+msgid "brak"
+msgstr "none"
+
+msgid "Nowsza wersja zastąpiła quiz „{quiz}”"
+msgstr "A newer version replaced the quiz “{quiz}”"
+
+msgid "Niepotwierdzony"
+msgstr "Not confirmed"
+
+msgid "Nie ma takiego konta"
+msgstr "There is no such account"
+
+msgid "Wróć do listy kont"
+msgstr "Back to the account list"
+
+msgid "administratora"
+msgstr "an admin"
+
+msgid "Przypisano quiz „{quiz}”"
+msgstr "Assigned the quiz “{quiz}”"
+
+msgid "inne konto"
+msgstr "another account"
+
+msgid "Założone"
+msgstr "Created"
+
+msgid "Usunięto z publikacji quiz „{quiz}”"
+msgstr "Removed the quiz “{quiz}” from publication"
+
+msgid "Konto zmieniło się w międzyczasie. Pokazujemy aktualne."
+msgstr "The account changed in the meantime. This is the current one."
+
+msgid "Powód: {reason}"
+msgstr "Reason: {reason}"
+
+msgid "Logowanie dwuetapowe"
+msgstr "Two-step sign-in"
+
+msgid "Wyłącz logowanie dwuetapowe"
+msgstr "Turn off two-step sign-in"
+
+msgid "automatycznie"
+msgstr "automatically"
+
+msgid "Zawieszone od {date}"
+msgstr "Suspended since {date}"
+
+msgid "Role"
+msgstr "Roles"
+
+msgid "Wyłączono logowanie dwuetapowe"
+msgstr "Two-step sign-in turned off"
+
+msgid "Historia jest pusta"
+msgstr "The history is empty"
+
+msgid "Inna zmiana"
+msgstr "Another change"
+
+msgid "Konta"
+msgstr "Accounts"
+
+msgid "Wczytujemy konto"
+msgstr "Loading the account"
+
+msgid "Logowanie dwuetapowe wyłączone."
+msgstr "Two-step sign-in turned off."
+
+msgid "na"
+msgstr "to"
+
+msgid "Opublikowano quiz „{quiz}”"
+msgstr "Published the quiz “{quiz}”"
+
+msgid "Konto przywrócone."
+msgstr "Account reinstated."
+
+msgid "Odesłano do poprawy quiz „{quiz}”"
+msgstr "Sent the quiz “{quiz}” back for changes"
+
+msgid "Odesłano do poprawy quiz"
+msgstr "Sent a quiz back for changes"
+
+msgid "{what}: {target}"
+msgstr "{what}: {target}"
+
+msgid "Role z Google: {previous} {arrow} {next}"
+msgstr "Roles from Google: {previous} {arrow} {next}"
+
+msgid "Przywrócono"
+msgstr "Reinstated"
+
+msgid "Odrzucono quiz „{quiz}”"
+msgstr "Rejected the quiz “{quiz}”"
+
+msgid "Potwierdzony"
+msgstr "Confirmed"
+
+msgid "Opublikowano quiz"
+msgstr "Published a quiz"
+
+msgid "Nowsza wersja zastąpiła quiz"
+msgstr "A newer version replaced a quiz"
+
+msgid "przez {actor}"
+msgstr "by {actor}"
+
+msgid "Przypisano quiz"
+msgstr "Assigned a quiz"
+
+msgid "Usunięto z publikacji quiz"
+msgstr "Removed a quiz from publication"
+
+msgid "Wyłączone"
+msgstr "Off"
+
+msgid "przez {name}"
+msgstr "by {name}"
+
+msgid "Zawieszono"
+msgstr "Suspended"
+
+msgid "Przywróć"
+msgstr "Reinstate"
+
+msgid "Zmieniono role z Google"
+msgstr "Roles changed by Google"
+
+msgid "Strony historii"
+msgstr "Pages of the history"
+
+msgid "Odrzucono quiz"
+msgstr "Rejected a quiz"
+
+msgid "Włączone"
+msgstr "On"

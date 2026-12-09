@@ -1,0 +1,23 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Przykład {number}"
+msgstr "Example {number}"
+
+msgid "Przykładowe wyniki"
+msgstr "Example results"
+
+msgid "Pokaż mniej"
+msgstr "Show less"
+
+msgid "Tak może wyglądać Twój wynik"
+msgstr "This is what your result can look like"
+
+msgid "Pokaż cały wynik"
+msgstr "Show the whole result"

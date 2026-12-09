@@ -1,0 +1,23 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Nie ma takiego szkicu"
+msgstr "There is no such draft"
+
+msgid "Moje quizy"
+msgstr "My quizzes"
+
+msgid "Tego szkicu nie da się otworzyć"
+msgstr "This draft cannot be opened"
+
+msgid "Szkice są zapisane w przeglądarce, w której powstały. Ten mógł zostać usunięty albo powstać w innej przeglądarce."
+msgstr "Drafts are kept in the browser they were made in. This one may have been deleted or made in another browser."
+
+msgid "Zapisała go nowsza wersja aplikacji albo zapis jest uszkodzony."
+msgstr "A newer version of the app saved it, or the saved copy is damaged."

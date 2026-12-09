@@ -1,0 +1,60 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Wróć do logowania"
+msgstr "Back to sign-in"
+
+msgid "Wpisz 6 cyfr autoryzujących z aplikacji."
+msgstr "Type the 6-digit code from your authenticator app."
+
+msgid "Za dużo prób. Spróbuj ponownie za {minutes} min."
+msgstr "Too many tries. Try again in {minutes} min."
+
+msgid "Wpisz kod zapasowy."
+msgstr "Type a recovery code."
+
+msgid "Użyj kodu zapasowego"
+msgstr "Use a recovery code"
+
+msgid "Kod"
+msgstr "Code"
+
+msgid "Nieprawidłowy kod."
+msgstr "Wrong code."
+
+msgid "Wpisz jeden z kodów zapisanych przy włączaniu logowania dwuetapowego."
+msgstr "Type one of the codes you saved when you turned on two-step sign-in."
+
+msgid "Nie udało się sprawdzić kodu. Spróbuj jeszcze raz."
+msgstr "We could not check the code. Try again."
+
+msgid "Kod zapasowy"
+msgstr "Recovery code"
+
+msgid "Zaloguj się"
+msgstr "Sign in"
+
+#. placeholder {0}: current.attemptsLeft
+msgid "{0, plural, one {Nieprawidłowy kod. Została # próba.} few {Nieprawidłowy kod. Zostały # próby.} many {Nieprawidłowy kod. Zostało # prób.} other {Nieprawidłowy kod. Zostało # prób.}}"
+msgstr "{0, plural, one {Wrong code. # try left.} other {Wrong code. # tries left.}}"
+
+msgid "Użyj kodu z aplikacji"
+msgstr "Use the code from the app"
+
+msgid "Wpisz 6 cyfr z aplikacji."
+msgstr "Type the 6 digits from the app."
+
+msgid "To nie Ty?"
+msgstr "Not you?"
+
+msgid "Za dużo prób. Spróbuj ponownie za kilka minut."
+msgstr "Too many tries. Try again in a few minutes."
+
+msgid "Kod z aplikacji"
+msgstr "Code from the app"

@@ -1,0 +1,50 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Wyczyść"
+msgstr "Clear"
+
+msgid "Szukaj"
+msgstr "Search"
+
+msgid "Sortuj:"
+msgstr "Sort:"
+
+msgid "Rodzaje quizów"
+msgstr "Kinds of quizzes"
+
+msgid "Filtry"
+msgstr "Filters"
+
+msgid "Ile masz czasu"
+msgstr "How much time do you have"
+
+msgid ", wybrane: {count}"
+msgstr ", chosen: {count}"
+
+msgid "Sortuj: {label}"
+msgstr "Sort: {label}"
+
+msgid "Czego chcesz się dowiedzieć"
+msgstr "What do you want to find out"
+
+msgid "{count, plural, one {(# quiz)} few {(# quizy)} many {(# quizów)} other {(# quizu)}}"
+msgstr "{count, plural, one {(# quiz)} other {(# quizzes)}}"
+
+msgid "Szukaj quizów"
+msgstr "Search the quizzes"
+
+msgid "{resultCount, plural, one {Pokaż # quiz} few {Pokaż # quizy} many {Pokaż # quizów} other {Pokaż # quizu}}"
+msgstr "{resultCount, plural, one {Show # quiz} other {Show # quizzes}}"
+
+msgid "Sortuj"
+msgstr "Sort"
+
+msgid "Zamknij"
+msgstr "Close"

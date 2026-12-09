@@ -1,0 +1,91 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "wyraźnie"
+msgstr "clearly"
+
+msgid "w dół"
+msgstr "down"
+
+msgid "Pytanie {first} przesunęło Cię {moves}."
+msgstr "Question {first} moved you {moves}."
+
+msgid "{minor}: prawie bez wpływu."
+msgstr "{minor}: hardly any effect."
+
+msgid "Ukryj osie"
+msgstr "Hide axes"
+
+msgid "w prawo"
+msgstr "right"
+
+msgid "{direction} o {amount}"
+msgstr "{direction} by {amount}"
+
+#. placeholder {0}: top.tiedCount
+msgid "{0, plural, one {i jeszcze # odpowiedź o tej samej sile} few {i jeszcze # odpowiedzi o tej samej sile} many {i jeszcze # odpowiedzi o tej samej sile} other {i jeszcze # odpowiedzi o tej samej sile}}"
+msgstr "{0, plural, one {and # more answer that moved it as much} other {and # more answers that moved it as much}}"
+
+msgid "{xAxis}: {x}, {yAxis}: {y}"
+msgstr "{xAxis}: {x}, {yAxis}: {y}"
+
+msgid "Pokaż osie"
+msgstr "Show axes"
+
+msgid "{none}: nie wpływa na kompas."
+msgstr "{none}: no effect on the compass."
+
+msgid "{title}. {xAxis}: {x}, {yAxis}: {y}"
+msgstr "{title}. {xAxis}: {x}, {yAxis}: {y}"
+
+#. placeholder {0}: title.name
+msgid "Jak doszedłeś do wyniku: {0}"
+msgstr "How you got your result: {0}"
+
+msgid "lekko"
+msgstr "slightly"
+
+msgid "w lewo"
+msgstr "left"
+
+msgid "×{scale}"
+msgstr "×{scale}"
+
+msgid " i "
+msgstr " and "
+
+msgid "Odpowiedzi prawie nie przesunęły pozycji."
+msgstr "The answers hardly moved the position."
+
+msgid "Jak doszedłeś do wyniku"
+msgstr "How you got your result"
+
+msgid "w górę"
+msgstr "up"
+
+#. placeholder {0}: arrow.number
+#. placeholder {1}: arrow.categoryName
+#. placeholder {2}: toMoves(arrow)
+msgid "{0}. {1}: {2}."
+msgstr "{0}. {1}: {2}."
+
+msgid "{name}: {quadrant}"
+msgstr "{name}: {quadrant}"
+
+msgid "Pytania {first}-{last} przesunęły Cię {moves}."
+msgstr "Questions {first}-{last} moved you {moves}."
+
+msgid "Brak wyniku"
+msgstr "No result"
+
+msgid "Odpowiedzi, które przesunęły Cię najbardziej"
+msgstr "The answers that moved you most"
+
+msgid "Zamknij"
+msgstr "Close"

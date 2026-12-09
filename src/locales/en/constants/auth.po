@@ -1,0 +1,18 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Quiz zapiszemy na Twoim koncie. Pierwsze logowanie je zakłada."
+msgstr "We will save the quiz in your account. Signing in for the first time creates it."
+
+#. The provider's name after a preposition
+msgid "Google"
+msgstr "Google"
+
+msgid "Kontynuuj z Google"
+msgstr "Continue with Google"

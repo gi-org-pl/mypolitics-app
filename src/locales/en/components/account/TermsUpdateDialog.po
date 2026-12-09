@@ -1,0 +1,29 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Coś poszło nie tak"
+msgstr "Something went wrong"
+
+msgid "Nie udało się. Spróbuj jeszcze raz."
+msgstr "That did not work. Try again."
+
+msgid "Akceptuję"
+msgstr "I accept"
+
+msgid "Zmieniliśmy Regulamin"
+msgstr "We changed the terms"
+
+msgid "Wyloguj się"
+msgstr "Sign out"
+
+msgid "Żeby dalej tworzyć quizy, zaakceptuj wersję z {date}."
+msgstr "To go on making quizzes, accept the version of {date}."
+
+msgid "Odśwież stronę, aby zobaczyć aktualny Regulamin."
+msgstr "Reload the page to see the current terms."

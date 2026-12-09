@@ -1,0 +1,23 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "{value}% pewności"
+msgstr "{value}% confidence"
+
+msgid "{label} (otwiera się w nowej karcie)"
+msgstr "{label} (opens in a new tab)"
+
+msgid "Brak dopasowania"
+msgstr "No match"
+
+msgid "Twoje wyniki"
+msgstr "Your results"
+
+msgid "Tryb porównania"
+msgstr "Comparison mode"

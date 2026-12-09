@@ -1,0 +1,14 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "„{start}” i „{end}”: bliżej Ci do strony „{leading}”"
+msgstr "“{start}” and “{end}”: you are closer to the “{leading}” side"
+
+msgid "„{start}” i „{end}”: wynik ukryty"
+msgstr "“{start}” and “{end}”: the reading is hidden"

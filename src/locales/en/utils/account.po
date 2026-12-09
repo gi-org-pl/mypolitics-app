@@ -1,0 +1,56 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Za dużo prób"
+msgstr "Too many tries"
+
+msgid "Coś poszło nie tak"
+msgstr "Something went wrong"
+
+msgid "Nie udało się wysłać linku. Spróbuj jeszcze raz."
+msgstr "We could not send the link. Try again."
+
+msgid "Za dużo prób. Spróbuj ponownie za {minutes} min."
+msgstr "Too many tries. Try again in {minutes} min."
+
+msgid "Poprzedni link został dezaktywowany"
+msgstr "The previous link no longer works"
+
+msgid "Wpisz adres e-mail."
+msgstr "Type your email address."
+
+msgid "Wpisz imię."
+msgstr "Type your name."
+
+msgid "Wpisz hasło."
+msgstr "Type your password."
+
+msgid "Hasło musi mieć co najmniej {PASSWORD_MIN_LENGTH} znaków."
+msgstr "The password needs at least {PASSWORD_MIN_LENGTH} characters."
+
+msgid "Spróbuj ponownie za {minutes} min."
+msgstr "Try again in {minutes} min."
+
+msgid "To nie wygląda na adres e-mail."
+msgstr "This does not look like an email address."
+
+msgid "Imię może mieć najwyżej {ACCOUNT_NAME_MAX_LENGTH} znaki."
+msgstr "The name can have at most {ACCOUNT_NAME_MAX_LENGTH} characters."
+
+msgid "Za dużo prób. Spróbuj ponownie za kilka minut."
+msgstr "Too many tries. Try again in a few minutes."
+
+msgid "Wysłaliśmy nowy link"
+msgstr "We sent a new link"
+
+msgid "Spróbuj ponownie za kilka minut."
+msgstr "Try again in a few minutes."
+
+msgid "Hasło może mieć najwyżej {PASSWORD_MAX_LENGTH} znaków."
+msgstr "The password can have at most {PASSWORD_MAX_LENGTH} characters."

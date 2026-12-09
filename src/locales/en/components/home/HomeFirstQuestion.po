@@ -1,0 +1,29 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "pytanie 1 z {questionCount}"
+msgstr "question 1 of {questionCount}"
+
+msgid "Zapisaliśmy odpowiedź - kontynuuj quiz"
+msgstr "We saved your answer - continue the quiz"
+
+msgid "Zacznij quiz tutaj"
+msgstr "Start the quiz here"
+
+msgid "Zapisaliśmy odpowiedź"
+msgstr "We saved your answer"
+
+msgid "Dalej - pytanie 2"
+msgstr "Next - question 2"
+
+msgid "{questionsLeft, plural, one {Zostało # pytanie do Twojej tożsamości.} few {Zostały # pytania do Twojej tożsamości.} many {Zostało # pytań do Twojej tożsamości.} other {Zostało # pytania do Twojej tożsamości.}}"
+msgstr "{questionsLeft, plural, one {# question left to your identity.} other {# questions left to your identity.}}"
+
+msgid "Mapa poglądów z Twoją kropką na środku"
+msgstr "Map of views with your dot in the middle"

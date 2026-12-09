@@ -1,0 +1,70 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Duplikuj pytanie"
+msgstr "Duplicate the question"
+
+msgid "Więcej: pytanie {number}"
+msgstr "More: question {number}"
+
+msgid "Kategoria pytania {number}: {name}"
+msgstr "Category of question {number}: {name}"
+
+msgid "Kategoria pytania {number}"
+msgstr "Category of question {number}"
+
+msgid "Opis"
+msgstr "Description"
+
+msgid "Odpowiedzi"
+msgstr "Answers"
+
+#. placeholder {0}: question.number
+msgid "Pytanie {0}"
+msgstr "Question {0}"
+
+msgid "Treść pytania"
+msgstr "Question text"
+
+msgid "Bez kategorii"
+msgstr "No category"
+
+msgid "Dopasowanie"
+msgstr "Matching"
+
+#. placeholder {0}: question.number
+msgid "Usunąć pytanie {0}?"
+msgstr "Delete question {0}?"
+
+msgid "Nie ma jeszcze odpowiedzi."
+msgstr "It has no answers yet."
+
+msgid "Części pytania {number}"
+msgstr "Parts of question {number}"
+
+msgid "Wyjaśnienie pod pytaniem (opcjonalnie)"
+msgstr "Explanation under the question (optional)"
+
+msgid "Pytanie {number}"
+msgstr "Question {number}"
+
+msgid "Wpisz treść pytania"
+msgstr "Enter the question text"
+
+msgid "Przenieś do kategorii"
+msgstr "Move to a category"
+
+msgid "{answerCount, plural, one {Zniknie razem z # odpowiedzią i jej dopasowaniem.} few {Zniknie razem z # odpowiedziami i ich dopasowaniem.} many {Zniknie razem z # odpowiedziami i ich dopasowaniem.} other {Zniknie razem z # odpowiedzi i ich dopasowaniem.}}"
+msgstr "{answerCount, plural, one {It goes with its # answer and its matching.} other {It goes with its # answers and their matching.}}"
+
+msgid "Usuń pytanie"
+msgstr "Delete the question"
+
+msgid "Zamknij"
+msgstr "Close"

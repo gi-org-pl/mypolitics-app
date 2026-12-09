@@ -1,0 +1,29 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Jak to działa"
+msgstr "How it works"
+
+msgid "Dostajesz wynik"
+msgstr "You get a result"
+
+msgid "Od razu, bez rejestracji."
+msgstr "Right away, without signing up."
+
+msgid "Porównujesz się"
+msgstr "You compare yourself"
+
+msgid "Odpowiadasz"
+msgstr "You answer"
+
+msgid "Na tezy, w swoim tempie."
+msgstr "To statements, at your own pace."
+
+msgid "Ze znajomymi, kiedy chcesz."
+msgstr "With friends, whenever you want."

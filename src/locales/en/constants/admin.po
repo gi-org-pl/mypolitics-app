@@ -1,0 +1,56 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Zamknięte"
+msgstr "Closed"
+
+msgid "Recenzent"
+msgstr "Reviewer"
+
+msgid "Szkice"
+msgstr "Drafts"
+
+msgid "Administrator"
+msgstr "Admin"
+
+msgid "Opublikowane"
+msgstr "Published"
+
+msgid "Konta"
+msgstr "Accounts"
+
+msgid "Aktywne"
+msgstr "Active"
+
+msgid "Wszystkie"
+msgstr "All"
+
+msgid "Logowanie dwuetapowe jest już wyłączone."
+msgstr "Two-step sign-in is already off."
+
+msgid "Do sprawdzenia"
+msgstr "To review"
+
+msgid "Musi zostać co najmniej jeden aktywny administrator."
+msgstr "At least one active admin must remain."
+
+msgid "Quizy"
+msgstr "Quizzes"
+
+msgid "Autor"
+msgstr "Author"
+
+msgid "Nie możesz zawiesić własnego konta."
+msgstr "You cannot suspend your own account."
+
+msgid "Zawieszone"
+msgstr "Suspended"
+
+msgid "Nie możesz wyłączyć logowania dwuetapowego na własnym koncie."
+msgstr "You cannot turn off two-step sign-in on your own account."

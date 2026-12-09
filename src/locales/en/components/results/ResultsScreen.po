@@ -1,0 +1,268 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+#. placeholder {0}: agree.count
+msgid "Wszystkie zgodne ({0})"
+msgstr "All in agreement ({0})"
+
+msgid "Link skopiowany"
+msgstr "Link copied"
+
+msgid "Pytania"
+msgstr "Questions"
+
+msgid "Znajomi w porównaniu"
+msgstr "Friends in the comparison"
+
+msgid "Nie udało się wczytać wyniku: {list}"
+msgstr "We could not load the result of: {list}"
+
+msgid "Widok porównania"
+msgstr "Comparison view"
+
+msgid "Szukaj"
+msgstr "Search"
+
+msgid "Wczytujemy wynik…"
+msgstr "Loading the result…"
+
+msgid "Nie udało się wczytać wyniku"
+msgstr "The result could not be loaded"
+
+msgid "Brak pytań do pokazania."
+msgstr "No questions to show."
+
+msgid "Zgoda"
+msgstr "Agreement"
+
+msgid "To jest Twój identyfikator."
+msgstr "This is your own identifier."
+
+#. placeholder {0}: counts[DifferenceFilter.All]
+msgid "Wszystkie {0}"
+msgstr "All {0}"
+
+msgid "Tu się wszyscy zgadzają"
+msgstr "Where they all agree"
+
+#. placeholder {0}: other.name
+msgid "i <0>{0}</0>"
+msgstr "and <0>{0}</0>"
+
+#. placeholder {0}: counts[DifferenceFilter.Agreement]
+msgid "Zgodne {0}"
+msgstr "In agreement {0}"
+
+msgid "Spróbuj ponownie"
+msgstr "Try again"
+
+msgid "Dodaj znajomego"
+msgstr "Add a friend"
+
+msgid "Zgodność"
+msgstr "Agreement"
+
+msgid "{count, plural, one {# różna} few {# różne} many {# różnych} other {# różnych}}"
+msgstr "{count, plural, one {# different} other {# different}}"
+
+msgid "Dołącz do porównania"
+msgstr "Join the comparison"
+
+msgid "Najbliższy wynik"
+msgstr "Closest result"
+
+msgid "Znajomy"
+msgstr "Friend"
+
+msgid "Matryca zgodności"
+msgstr "Agreement matrix"
+
+msgid "Dodaj swój wynik"
+msgstr "Add your result"
+
+msgid "Wróć do grupy"
+msgstr "Back to the group"
+
+msgid "Inne orientacje"
+msgstr "Other orientations"
+
+msgid "Nie udało się skopiować. Zaznacz identyfikator i skopiuj go ręcznie."
+msgstr "Copying failed. Select the identifier and copy it by hand."
+
+msgid "Z orientacją"
+msgstr "With an orientation"
+
+msgid "Tu się różnicie"
+msgstr "Where you differ"
+
+msgid "{firstName} i {secondName}: {score}%"
+msgstr "{firstName} and {secondName}: {score}%"
+
+msgid "Nie znaleźliśmy takiego wyniku."
+msgstr "We could not find this result."
+
+#. placeholder {0}: entries.length
+msgid "Pokaż wszystkie ({0})"
+msgstr "Show all ({0})"
+
+msgid "Skopiuj identyfikator"
+msgstr "Copy the identifier"
+
+msgid "Różnice"
+msgstr "Differences"
+
+msgid "Tu się różnią"
+msgstr "Where they differ"
+
+msgid "Ze znajomym"
+msgstr "With a friend"
+
+msgid "Dodaj osobę"
+msgstr "Add a person"
+
+msgid "Podsumowanie"
+msgstr "Summary"
+
+msgid "{firstName} i {secondName}: brak wyniku"
+msgstr "{firstName} and {secondName}: no score"
+
+msgid "Wyniki"
+msgstr "Results"
+
+#. placeholder {0}: others.length
+msgid "{0, plural, one {i # osoba} few {i # osoby} many {i # osób} other {i # osoby}}"
+msgstr "{0, plural, one {and # person} other {and # people}}"
+
+msgid "Ten wynik pochodzi z innego quizu."
+msgstr "This result comes from another quiz."
+
+msgid "To nie jest identyfikator wyników."
+msgstr "This is not a result identifier."
+
+msgid "Wszystkie"
+msgstr "All"
+
+#. placeholder {0}: counts[DifferenceFilter.Difference]
+msgid "Różnice {0}"
+msgstr "Differences {0}"
+
+msgid "Anuluj"
+msgstr "Cancel"
+
+msgid "Identyfikator wyników znajomego"
+msgstr "A friend's result identifier"
+
+msgid "Zgadzają się w {score}%"
+msgstr "They agree on {score}%"
+
+msgid "Mój identyfikator wyników"
+msgstr "My result identifier"
+
+msgid "Szukaj po nazwie"
+msgstr "Search by name"
+
+msgid "i"
+msgstr "and"
+
+msgid "Nic nie pasuje do wyszukiwania."
+msgstr "Nothing matches the search."
+
+msgid "{count, plural, one {# bez odpowiedzi} other {# bez odpowiedzi}}"
+msgstr "{count, plural, one {# without an answer} other {# without an answer}}"
+
+msgid "Wynik nie jest jeszcze gotowy"
+msgstr "The result is not ready yet"
+
+msgid "Ty"
+msgstr "You"
+
+msgid "Wymień się identyfikatorami wyników ze znajomym, aby porównać wzajemnie swoje odpowiedzi."
+msgstr "Swap result identifiers with a friend to compare your answers."
+
+msgid "Ten quiz nie ma jeszcze widoku wyników"
+msgstr "This quiz has no result view yet"
+
+msgid "Odpowiedzi na {answered} z {total} pytań"
+msgstr "Answers to {answered} of {total} questions"
+
+msgid "Nie udało się skopiować. Zaznacz link i skopiuj go ręcznie."
+msgstr "Copying failed. Select the link and copy it by hand."
+
+#. placeholder {0}: friend.name
+msgid "Usuń z porównania: {0}"
+msgstr "Remove from the comparison: {0}"
+
+msgid "Sprawdź, czy adres jest pełny."
+msgstr "Check that the address is complete."
+
+msgid "Brak dopasowania"
+msgstr "No match"
+
+msgid "Cofnij porównanie"
+msgstr "End the comparison"
+
+msgid "Znajomy {letter}"
+msgstr "Friend {letter}"
+
+#. placeholder {0}: differ.count
+msgid "Wszystkie różnice ({0})"
+msgstr "All differences ({0})"
+
+msgid "Zgadzacie się w {score}%"
+msgstr "You agree on {score}%"
+
+msgid "Tryb porównania"
+msgstr "Comparison mode"
+
+msgid "Ten wynik jest już w porównaniu."
+msgstr "This result is already in the comparison."
+
+msgid "Tu się wszyscy zgadzacie"
+msgstr "Where you all agree"
+
+msgid "Rozwiąż quiz i dołącz"
+msgstr "Take the quiz and join"
+
+#. placeholder {0}: coverage.answered
+#. placeholder {1}: coverage.total
+msgid "Odpowiedzi na {0} z {1} pytań"
+msgstr "Answers to {0} of {1} questions"
+
+msgid "Tu się zgadzacie"
+msgstr "Where you agree"
+
+msgid "Tu się zgadzają"
+msgstr "Where they agree"
+
+msgid "Tu najbardziej się różnią"
+msgstr "Where they differ most"
+
+msgid "{count, plural, one {# taka sama odpowiedź} few {# takie same odpowiedzi} many {# takich samych odpowiedzi} other {# takich samych odpowiedzi}}"
+msgstr "{count, plural, one {# same answer} other {# same answers}}"
+
+msgid "Zapisz jako link"
+msgstr "Save as a link"
+
+msgid "Nie ma pytań do porównania"
+msgstr "No questions to compare"
+
+msgid "Które pytania"
+msgstr "Which questions"
+
+msgid "Skopiowano identyfikator."
+msgstr "Identifier copied."
+
+msgid "Tu najbardziej się różnicie"
+msgstr "Where you differ most"
+
+msgid "Zgadzasz się w {score}%"
+msgstr "You agree on {score}%"
+
+msgid "Nie znaleźliśmy takiego wyniku"
+msgstr "We could not find this result"

@@ -1,0 +1,41 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Wróć do edycji"
+msgstr "Back to editing"
+
+msgid "Części quizu"
+msgstr "Parts of the quiz"
+
+msgid "Dodaj moduły w zakładce Wyniki, aby zobaczyć tu wynik."
+msgstr "Add modules on the Results tab to see a result here."
+
+msgid "Pytania"
+msgstr "Questions"
+
+msgid "Tak zobaczy go uczestnik. Odpowiedzi nie są zapisywane."
+msgstr "This is what a participant sees. Answers are not saved."
+
+msgid "Pokaż wyniki"
+msgstr "Show results"
+
+msgid "Ten quiz nie ma jeszcze wyników"
+msgstr "This quiz has no results yet"
+
+msgid "Od początku"
+msgstr "Start over"
+
+msgid "Nieopublikowany"
+msgstr "Unpublished"
+
+msgid "Przejdź do Wyników"
+msgstr "Go to Results"
+
+msgid "Bez tytułu"
+msgstr "Untitled"
