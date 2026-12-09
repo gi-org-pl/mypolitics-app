@@ -1227,18 +1227,21 @@ export const QUIZ_CATALOGUE_DATA: Record<string, QuizCatalogueData> = {
     minutes: 9,
     publishedAt: "2021-04-03T09:51:53.701Z",
     colors: [
-      "#CCCCCC",
-      "#444444",
-      "#FF9800",
-      "#E91E63",
-      "#009688",
-      "#FF0000",
-      "#2196F3",
-      "#00BCD4",
-      "#673AB7",
-      "#CECDCD",
-      "#8BC34A",
-      "#CF9595",
+      "#6FB0CC",
+      "#B24C77",
+      "#B29C4C",
+      "#6D6875",
+      "#8D7E48",
+      "#8D99AE",
+      "#6F94CC",
+      "#8D4848",
+      "#4CB25C",
+      "#48648D",
+      "#A36FCC",
+      "#8A6D3B",
+      "#324C52",
+      "#6FCC7E",
+      "#CC6F6F",
       "#CC6F96",
       "#B24C4C",
       "#CCA16F",
@@ -1250,91 +1253,91 @@ export const QUIZ_CATALOGUE_DATA: Record<string, QuizCatalogueData> = {
     orientations: [
       {
         name: "Czystość",
-        color: "#cccccc",
+        color: "#6FB0CC",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617577617617-lily.png",
       },
       {
         name: "Rozpusta",
-        color: "#444444",
+        color: "#B24C77",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617577590521-seks.png",
       },
       {
         name: "Samokontrola",
-        color: "#ff9800",
+        color: "#B29C4C",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617449008870-control.png",
       },
       {
         name: "Uzależnienie",
-        color: "#e91e63",
+        color: "#6D6875",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617449175307-loss.png",
       },
       {
         name: "Rogacz",
-        color: "#009688",
+        color: "#8D7E48",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617449412747-rogacz.png",
       },
       {
         name: "Incel",
-        color: "#009688",
+        color: "#8D99AE",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617450698121-incel.png",
       },
       {
         name: "Biały rycerz",
-        color: "#000000",
+        color: "#6F94CC",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617451551956-white%2520knight.png",
       },
       {
         name: "Pogarda dla kobiet",
-        color: "#ff0000",
+        color: "#8D4848",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617565253781-disrespect.png",
       },
       {
         name: "Szacunek dla kobiet",
-        color: "#2196f3",
+        color: "#4CB25C",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617565245007-rispect.png",
       },
       {
         name: "Męskość",
-        color: "#00bcd4",
+        color: "#48648D",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617568075621-masculinity.png",
       },
       {
         name: "Zniewieścienie",
-        color: "#673ab7",
+        color: "#A36FCC",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617568216761-masculinity.png",
       },
       {
         name: "Dżentelmen",
-        color: "#cecdcd",
+        color: "#8A6D3B",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617576474021-gentleman.png",
       },
       {
         name: "Uliczny wojownik",
-        color: "#444444",
+        color: "#324C52",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617653263036-fighter.png",
       },
       {
         name: "Pacyfista",
-        color: "#8bc34a",
+        color: "#6FCC7E",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617653389299-pacyfista.png",
       },
       {
         name: "Prolife",
-        color: "#cf9595",
+        color: "#CC6F6F",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617653599073-fetus.png",
       },

@@ -61,13 +61,13 @@ const SUMMARY: Record<string, Record<string, number>> = {
   "polityka-usa": { symbol: 9, kept: 2 },
   "polskie-lata-90": { symbol: 19, kept: 12 },
   "preferencje-muzyczne": { emoji: 17, kept: 0 },
-  "test-meskosci": { symbol: 12, person: 6, kept: 3 },
+  "test-meskosci": { symbol: 15, person: 6, kept: 0 },
   "warszawski-radar-wyborczy": { kept: 12 },
   "wyborczy-2023": { symbol: 13, kept: 6 },
 };
 
 // The orientations no symbol fits: they keep their image until the owner
-// decides (#542).
+// decides (#542). The three of test-meskosci got symbols of their own (#779).
 const NO_FITTING_SYMBOL: Record<string, string[]> = {
   "600-pytan": [
     "Dzień Sznura",
@@ -77,7 +77,6 @@ const NO_FITTING_SYMBOL: Record<string, string[]> = {
     "Strasseryzm",
     "Polski falangizm",
   ],
-  "test-meskosci": ["Rogacz", "Incel", "Zniewieścienie"],
 };
 
 describe("TEMPORARY_ORIENTATION_AVATARS", () => {
