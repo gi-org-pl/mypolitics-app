@@ -18,6 +18,7 @@
     { "match": ["src/pages/account.*", "src/pages/sign-in.tsx", "src/pages/sign-up.tsx", "src/pages/login.tsx", "src/pages/password-reset.tsx"], "run": ["e2e/account/", "e2e/seo/"] },
     { "match": ["src/pages/admin.*", "src/pages/admin/**"], "run": ["e2e/admin/"] },
     { "match": ["src/pages/editor.*"], "run": ["e2e/editor/"] },
+    { "match": ["src/pages/edu.*"], "run": ["e2e/edu/", "e2e/seo/"] },
     { "match": ["src/pages/gdpr*", "src/pages/privacy*", "src/pages/rules*", "src/pages/terms*", "src/pages/llms*"], "run": ["e2e/legal/", "e2e/seo/"] },
     { "match": ["src/pages/quizzes.$quizSlug_.share*"], "run": [] },
     { "match": ["src/pages/quizzes.*"], "run": ["e2e/quiz/", "e2e/seo/"] },
@@ -26,6 +27,7 @@
 
     { "match": ["src/components/account/**", "src/utils/account/**"], "run": ["e2e/account/", "e2e/admin/", "e2e/seo/"] },
     { "match": ["src/components/admin/**", "src/utils/admin/**"], "run": ["e2e/admin/"] },
+    { "match": ["src/components/edu/**", "src/utils/edu/**"], "run": ["e2e/edu/", "e2e/seo/"] },
     { "match": ["src/components/editor/**", "src/utils/editor-dnd/**", "src/utils/rich-text/**", "src/utils/menu/**", "src/utils/language/**", "src/utils/my-quizzes/**"], "run": ["e2e/editor/"] },
     { "match": ["src/components/home/**"], "run": ["e2e/home/", "e2e/seo/"] },
     { "match": ["src/components/legal/**"], "run": ["e2e/legal/", "e2e/seo/"] },
