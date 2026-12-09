@@ -58,13 +58,20 @@ export const useMyQuizHandlers = ({
   const { record } = statuses;
 
   // A draft of the account is deleted on the API, and the list is read
-  // again. When the API refuses because the quiz got answers or changed
-  // meanwhile, the list is read again too, to show the quiz as it is now.
+  // again; a quiz the API no longer has counts as deleted. When the API
+  // refuses because the quiz got answers or changed meanwhile, or the
+  // session ended, the list is read again too, to show it as it is now.
   async function deleteFromAccount(quizId: string): Promise<MyQuizTaskOutcome> {
     const removed = await operations.deleteQuiz(quizId);
+    const isGone = removed.ok || removed.error === "not-found";
 
-    if (removed.ok || removed.error === "conflict") onStale();
-    if (removed.ok) return true;
+    if (
+      isGone ||
+      removed.error === "conflict" ||
+      removed.error === "signed-out"
+    )
+      onStale();
+    if (isGone) return true;
 
     return removed.error === "conflict" || removed.error === "forbidden"
       ? removed.error

@@ -195,8 +195,25 @@ describe("useMyQuizHandlers()", () => {
       expect(result.current.failure).toBeUndefined();
     });
 
+    it("counts a quiz the API no longer has as deleted", async () => {
+      const { result, onStale } = render({
+        operations: createOperations({
+          deleteQuiz: vi
+            .fn()
+            .mockResolvedValue({ ok: false, error: "not-found" }),
+        }),
+      });
+
+      act(() => result.current.handlers.onDelete(ACCOUNT_DRAFT));
+      await act(async () => result.current.confirmDelete());
+
+      expect(result.current.failure).toBeUndefined();
+      expect(onStale).toHaveBeenCalledTimes(1);
+    });
+
     it.each([
       ["conflict", "conflict", 1],
+      ["signed-out", undefined, 1],
       ["forbidden", "forbidden", 0],
       ["failed", undefined, 0],
     ] as const)("leaves a failure when the API answers %s", async (error, reason, reads) => {
