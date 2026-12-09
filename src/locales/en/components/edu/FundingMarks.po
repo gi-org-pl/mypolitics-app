@@ -1,0 +1,20 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "{linkLabel} (otwiera się w nowej karcie)"
+msgstr "{linkLabel} (opens in a new tab)"
+
+msgid "Treści publikowane w ramach zadania wyrażają wyłącznie poglądy ich autorów i nie mogą być utożsamiane z oficjalnym stanowiskiem NIW-CRSO."
+msgstr "The content published within the task reflects only the views of its authors and cannot be identified with the official position of NIW-CRSO."
+
+msgid "O projekcie"
+msgstr "About the project"
+
+msgid "Sfinansowano ze środków Narodowego Instytutu Wolności – Centrum Rozwoju Społeczeństwa Obywatelskiego w ramach Rządowego Programu Fundusz Młodzieżowy na lata 2022–2033"
+msgstr "Financed by the National Freedom Institute – Centre for Civil Society Development under the Government Programme Youth Fund 2022–2033"
