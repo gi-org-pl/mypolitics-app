@@ -72,7 +72,18 @@ export const TEMPORARY_ORIENTATION_COLORS: Record<string, QuizBundleColors> = {
   // #786
   "polskie-lata-90": {},
   // #787
-  "kraje-starozytne": {},
+  "kraje-starozytne": {
+    IDEOLOGY: {
+      "Rozwój Militarny": 40,
+      "Rozwój gospodarczy": 17,
+      Imperializm: 27,
+      Pacyfizm: 8,
+      "Pro-Rzymskość": 14,
+      "Pro-Kartagińskość": 37,
+      "Pro-Spartańskość": 29,
+      "Pro-Ateńskość": 21,
+    },
+  },
   // #788
   "preferencje-muzyczne": {},
   // #790

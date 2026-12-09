@@ -27,7 +27,16 @@ export const TEMPORARY_QUIZ_DESCRIPTIONS: Record<
   // #786
   "polskie-lata-90": {},
   // #787
-  "kraje-starozytne": {},
+  "kraje-starozytne": {
+    orientations: {
+      IDEOLOGY: {
+        "Rozwój Militarny":
+          "Postawa, według której siła państwa zależy przede wszystkim od armii. Wojsko, jego wyszkolenie i uzbrojenie stawia się wyżej niż handel i gospodarkę.",
+        "Pro-Rzymskość":
+          "Sympatia dla Rzymu - republiki, a potem imperium, które z miasta w Italii rozrosło się na cały basen Morza Śródziemnego. Jego największym rywalem w okresie republiki była Kartagina.",
+      },
+    },
+  },
   // #788
   "preferencje-muzyczne": {},
   // #789
