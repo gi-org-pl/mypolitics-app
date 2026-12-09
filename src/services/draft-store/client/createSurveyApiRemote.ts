@@ -8,6 +8,7 @@ import { toRemoteError } from "@/services/draft-store/utils/api-remote/toRemoteE
 import { updateSurveyCopy } from "@/services/draft-store/utils/api-remote/updateSurveyCopy";
 import { writeSurveyCopy } from "@/services/draft-store/utils/api-remote/writeSurveyCopy";
 import { changeQuizStatus } from "@/services/owner-quizzes/client/changeQuizStatus";
+import { deleteQuiz } from "@/services/owner-quizzes/client/deleteQuiz";
 import { listOwnedQuizzes } from "@/services/owner-quizzes/client/listOwnedQuizzes";
 import type {
   OwnedQuizStatus,
@@ -150,5 +151,15 @@ export const createSurveyApiRemote = (
     } catch {
       return fail("unreachable");
     }
+  },
+
+  // A copy gone already (404) counts as deleted.
+  remove: async (link) => {
+    const removed = await deleteQuiz(http, link.surveyId);
+
+    if (removed.ok || removed.error === "not-found")
+      return { ok: true, value: undefined };
+
+    return fail(CHANGE_ERRORS[removed.error]);
   },
 });

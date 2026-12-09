@@ -1,4 +1,5 @@
 import {
+  EDITABLE_PUBLICATION_STATUSES,
   PUBLICATION_STATUS_TIMEOUT_MS,
   PUBLISHED_PUBLICATION_STATUSES,
 } from "@/constants/draft-store";
@@ -86,16 +87,28 @@ export const createPublishingDraftStore = (
     remove: async (id) => {
       const link = await readLink(id);
 
-      // A copy waiting for review is taken back, so it does not stay in the
-      // reviewers' queue with no draft behind it. The copy itself stays on
-      // the account: the API cannot delete a survey. A copy the API does not
-      // take back keeps the draft and its link, so deleting can be tried
-      // again; the list says the delete failed.
-      if (link?.status === "in_review") {
-        const withdrawn = await remote.withdraw(link).catch(() => undefined);
+      // A copy waiting for review is taken back first, and a copy that is a
+      // draft then - or was sent back for fixes - is deleted from the
+      // account, so it does not come back on the list as a draft of its own.
+      // A published, rejected or removed copy stays: the API keeps it. A
+      // copy the API does not take back or delete keeps the draft and its
+      // link, so deleting can be tried again; the list says the delete
+      // failed. Without a session the copy stays and the draft goes.
+      let copy = link;
+
+      if (copy?.status === "in_review") {
+        const withdrawn = await remote.withdraw(copy).catch(() => undefined);
 
         if (!withdrawn?.ok)
           throw new Error("The copy in review was not taken back");
+
+        copy = withdrawn.value;
+      }
+      if (copy && EDITABLE_PUBLICATION_STATUSES.includes(copy.status)) {
+        const removed = await remote.remove(copy).catch(() => undefined);
+
+        if (!removed?.ok && removed?.error !== "signed-out")
+          throw new Error("The copy on the account was not deleted");
       }
       if (link) await links.remove(id).catch(() => undefined);
 

@@ -164,4 +164,5 @@ export interface DraftRemote {
   ): Promise<RemoteResult<PublicationLink>>; // write or update the copy, then READY_FOR_REVIEW
   withdraw(link: PublicationLink): Promise<RemoteResult<PublicationLink>>; // READY_FOR_REVIEW -> DRAFT
   statuses(): Promise<RemoteResult<RemoteStatus[]>>; // the account's surveys
+  remove(link: PublicationLink): Promise<RemoteResult<void>>; // a copy that is a draft or sent back
 }

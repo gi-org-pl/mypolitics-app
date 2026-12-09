@@ -6,6 +6,7 @@ import type {
   MyQuiz,
   MyQuizHandlers,
   MyQuizOperations,
+  MyQuizTaskOutcome,
   OwnerQuizMove,
 } from "@/types/my-quizzes";
 import { useDeleteConfirmation } from "@/utils/editor/useDeleteConfirmation";
@@ -29,7 +30,8 @@ interface MyQuizHandlersOptions {
 // a file, a deletion and a draft taken back from review show on the list
 // through the store. Sending or taking back a quiz of the account changes
 // its card in place; when the API says its status had already changed, the
-// list is read again instead. Deleting asks first.
+// list is read again instead. Deleting asks first; a draft of the account
+// is deleted on the API.
 export const useMyQuizHandlers = ({
   quizzes,
   copyToDevice,
@@ -40,12 +42,34 @@ export const useMyQuizHandlers = ({
   const isOnList = useRef(true);
   const { busy, failure, run, dismiss } = useMyQuizTask();
   const statuses = useStatusOverrides(quizzes);
-  const deletion = useDeleteConfirmation((quizId) =>
-    run(getMyQuizKey({ source: "device", id: quizId }), "delete", () =>
-      operations.remove(quizId),
-    ),
-  );
+  const deletion = useDeleteConfirmation((quizKey) => {
+    const quiz = statuses.quizzes.find(
+      (entry) => getMyQuizKey(entry) === quizKey,
+    );
+
+    if (!quiz) return;
+
+    run(quizKey, "delete", () =>
+      quiz.source === "device"
+        ? operations.remove(quiz.id)
+        : deleteFromAccount(quiz.id),
+    );
+  });
   const { record } = statuses;
+
+  // A draft of the account is deleted on the API, and the list is read
+  // again. When the API refuses because the quiz got answers or changed
+  // meanwhile, the list is read again too, to show the quiz as it is now.
+  async function deleteFromAccount(quizId: string): Promise<MyQuizTaskOutcome> {
+    const removed = await operations.deleteQuiz(quizId);
+
+    if (removed.ok || removed.error === "conflict") onStale();
+    if (removed.ok) return true;
+
+    return removed.error === "conflict" || removed.error === "forbidden"
+      ? removed.error
+      : false;
+  }
   const { ask } = deletion;
 
   useEffect(() => {
@@ -99,7 +123,7 @@ export const useMyQuizHandlers = ({
         runOn({ source: "device", id: quizId }, "export", () =>
           operations.exportFile(quizId),
         ),
-      onDelete: (quiz) => ask(quiz.id),
+      onDelete: (quiz) => ask(getMyQuizKey(quiz)),
       onSend: (quiz) =>
         runOn(quiz, "send", () => changeStatus(quiz, "READY_FOR_REVIEW")),
       onWithdraw: (quiz) =>
@@ -118,7 +142,7 @@ export const useMyQuizHandlers = ({
     failure,
     dismissFailure: dismiss,
     deleting: statuses.quizzes.find(
-      ({ source, id }) => source === "device" && id === deletion.pending,
+      (quiz) => getMyQuizKey(quiz) === deletion.pending,
     ),
     confirmDelete: deletion.confirm,
     cancelDelete: deletion.cancel,

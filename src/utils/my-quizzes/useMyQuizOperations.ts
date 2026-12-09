@@ -6,6 +6,7 @@ import { duplicateDraft } from "@/services/draft-store/utils/duplicateDraft";
 import { exportDraft } from "@/services/draft-store/utils/exportDraft";
 import { importDraftFile } from "@/services/draft-store/utils/importDraftFile";
 import { changeQuizStatus } from "@/services/owner-quizzes/client/changeQuizStatus";
+import { deleteQuiz } from "@/services/owner-quizzes/client/deleteQuiz";
 import { getOwnerQuizzesHttp } from "@/services/owner-quizzes/client/getOwnerQuizzesHttp";
 import type { QuizDraftStore } from "@/types/draft-store";
 import type { MyQuizOperations } from "@/types/my-quizzes";
@@ -20,7 +21,7 @@ const succeeds = (task: () => Promise<unknown>) =>
 // What the author's list does with one quiz, wired to the given store and
 // to the API: the drafts of this browser are duplicated, saved as files,
 // deleted and taken back from review here; a quiz of the account changes
-// its status on the API. A copy is named in the language of the page.
+// its status on the API, and a draft of the account is deleted there. A copy is named in the language of the page.
 export const useMyQuizOperations = (
   store: QuizDraftStore,
 ): MyQuizOperations => {
@@ -60,6 +61,7 @@ export const useMyQuizOperations = (
       },
       changeStatus: (quizId, status) =>
         changeQuizStatus(getOwnerQuizzesHttp(), quizId, status),
+      deleteQuiz: (quizId) => deleteQuiz(getOwnerQuizzesHttp(), quizId),
       importFile: async (file) => {
         const text = await file.text().catch(() => undefined);
 

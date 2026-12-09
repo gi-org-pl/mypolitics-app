@@ -4,12 +4,14 @@ import type {
   MyQuizBusy,
   MyQuizFailure,
   MyQuizTaskKind,
+  MyQuizTaskOutcome,
 } from "@/types/my-quizzes";
 
 // One task at a time on the author's quizzes - a copy, a duplicate, a status
 // change: while it runs its quiz says so and further presses wait; a task
 // that does not work (answers false or throws) leaves a failure on its quiz
-// with the way to run it again. A new task clears the last failure.
+// with the way to run it again, and the reason when the task gives one. A
+// new task clears the last failure.
 export const useMyQuizTask = () => {
   const [busy, setBusy] = useState<MyQuizBusy>();
   const [failure, setFailure] = useState<MyQuizFailure>();
@@ -19,19 +21,24 @@ export const useMyQuizTask = () => {
     async (
       quizKey: string,
       kind: MyQuizTaskKind,
-      task: () => Promise<boolean>,
+      task: () => Promise<MyQuizTaskOutcome>,
     ): Promise<void> => {
       if (isRunning.current) return;
 
       isRunning.current = true;
       setBusy({ quizKey, kind });
       setFailure(undefined);
-      const isDone = await task().catch(() => false);
+      const outcome = await task().catch(() => false as const);
 
       isRunning.current = false;
       setBusy(undefined);
-      if (!isDone) {
-        setFailure({ quizKey, kind, retry: () => run(quizKey, kind, task) });
+      if (outcome !== true) {
+        setFailure({
+          quizKey,
+          kind,
+          ...(outcome === false ? {} : { reason: outcome }),
+          retry: () => run(quizKey, kind, task),
+        });
       }
     },
     [],

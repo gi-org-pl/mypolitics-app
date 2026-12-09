@@ -52,6 +52,25 @@ describe("useMyQuizTask()", () => {
     });
   });
 
+  describe("when a task is refused with a reason", () => {
+    it("keeps the reason on the failure", async () => {
+      const { result } = renderHook(() => useMyQuizTask());
+
+      await act(() =>
+        result.current.run("a1", "delete", () =>
+          Promise.resolve("conflict" as const),
+        ),
+      );
+
+      expect(result.current.failure).toEqual({
+        quizKey: "a1",
+        kind: "delete",
+        reason: "conflict",
+        retry: expect.any(Function),
+      });
+    });
+  });
+
   describe("when a failed task is tried again", () => {
     it("runs it once more and clears the failure when it works", async () => {
       const task = vi
