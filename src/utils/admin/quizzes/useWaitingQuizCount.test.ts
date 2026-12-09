@@ -12,15 +12,17 @@ const listed = (totalCount: number): ReviewQueueOutcome => ({
 
 type Load = (signal: AbortSignal) => Promise<number | undefined>;
 
+interface Props {
+  filter: AdminQuizFilter;
+  outcome?: ReviewQueueOutcome;
+}
+
 describe("useWaitingQuizCount()", () => {
-  describe("given the list of what waits, read", () => {
+  describe("given a page of what waits", () => {
     it("is its total, without asking", () => {
       const load = vi.fn<Load>();
       const { result } = renderHook(() =>
-        useWaitingQuizCount(
-          { filter: "in-review", outcome: listed(7), isUpdating: false },
-          load,
-        ),
+        useWaitingQuizCount({ filter: "in-review", outcome: listed(7) }, load),
       );
 
       expect(result.current).toBe(7);
@@ -28,20 +30,34 @@ describe("useWaitingQuizCount()", () => {
     });
   });
 
-  describe("given the list of what waits, still read or failed", () => {
-    it.each<[string, ReviewQueueOutcome | undefined, boolean]>([
-      ["being read", undefined, false],
-      ["updating", listed(7), true],
-      ["failed", { kind: "failed" }, false],
-    ])("is not known while %s", (_, outcome, isUpdating) => {
+  describe("given what waits, still read or failed, with no count known", () => {
+    it.each<[string, ReviewQueueOutcome | undefined]>([
+      ["being read", undefined],
+      ["failed", { kind: "failed" }],
+    ])("is not known while %s", (_, outcome) => {
       const { result } = renderHook(() =>
-        useWaitingQuizCount(
-          { filter: "in-review", outcome, isUpdating },
-          vi.fn<Load>(),
-        ),
+        useWaitingQuizCount({ filter: "in-review", outcome }, vi.fn<Load>()),
       );
 
       expect(result.current).toBeUndefined();
+    });
+  });
+
+  describe("when what waits is read again after a count was known", () => {
+    it("keeps the last count until the page is read", async () => {
+      const { result, rerender } = renderHook(
+        (props: Props) => useWaitingQuizCount(props, vi.fn<Load>()),
+        { initialProps: { filter: "in-review", outcome: listed(7) } },
+      );
+
+      await waitFor(() => expect(result.current).toBe(7));
+      rerender({ filter: "in-review", outcome: undefined });
+
+      expect(result.current).toBe(7);
+
+      rerender({ filter: "in-review", outcome: listed(8) });
+
+      expect(result.current).toBe(8);
     });
   });
 
@@ -49,10 +65,7 @@ describe("useWaitingQuizCount()", () => {
     it("asks the queue once and is its count", async () => {
       const load = vi.fn<Load>().mockResolvedValue(4);
       const { result, rerender } = renderHook(() =>
-        useWaitingQuizCount(
-          { filter: "approved", outcome: listed(30), isUpdating: false },
-          load,
-        ),
+        useWaitingQuizCount({ filter: "approved", outcome: listed(30) }, load),
       );
 
       await waitFor(() => expect(result.current).toBe(4));
@@ -63,10 +76,7 @@ describe("useWaitingQuizCount()", () => {
     it("is not known when the count could not be read", async () => {
       const load = vi.fn<Load>().mockResolvedValue(undefined);
       const { result } = renderHook(() =>
-        useWaitingQuizCount(
-          { filter: "draft", outcome: undefined, isUpdating: false },
-          load,
-        ),
+        useWaitingQuizCount({ filter: "draft" }, load),
       );
 
       await waitFor(() => expect(load).toHaveBeenCalledOnce());
@@ -86,12 +96,8 @@ describe("useWaitingQuizCount()", () => {
         });
       };
       const { result, rerender } = renderHook(
-        ({ filter }: { filter: AdminQuizFilter }) =>
-          useWaitingQuizCount(
-            { filter, outcome: undefined, isUpdating: false },
-            load,
-          ),
-        { initialProps: { filter: "closed" as AdminQuizFilter } },
+        (props: Props) => useWaitingQuizCount(props, load),
+        { initialProps: { filter: "closed" } },
       );
 
       rerender({ filter: "in-review" });

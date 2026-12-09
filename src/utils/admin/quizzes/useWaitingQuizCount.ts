@@ -18,25 +18,32 @@ const readWaitingCount = async (
 };
 
 // How many quizzes wait for a review, for the count on their tab. While the
-// list shows them, it is the total of the page read; under any other filter
-// it is asked of the queue with the smallest page, once each time the list
-// leaves them. Undefined while it is not known: the tab then has no count.
-// A count that could not be read is none - the list reports its own
-// failures.
+// list shows them, it is the total of the page listed - useReviewQueue lists
+// only pages of the filter asked for, also while the next page is read;
+// under any other filter it is asked of the queue with the smallest page,
+// once each time the list leaves them. In between, the last count known
+// stays. Undefined while none is known: the tab then has no count. A count
+// that could not be read is none - the list reports its own failures.
 export const useWaitingQuizCount = (
   {
     filter,
     outcome,
-    isUpdating,
   }: {
     filter: AdminQuizFilter;
     outcome?: ReviewQueueOutcome;
-    isUpdating: boolean;
   },
   load: (signal: AbortSignal) => Promise<number | undefined> = readWaitingCount,
 ): number | undefined => {
   const isListed = filter === "in-review";
+  const listedCount =
+    isListed && outcome?.kind === "listed"
+      ? outcome.page.totalCount
+      : undefined;
   const [count, setCount] = useState<number>();
+
+  useEffect(() => {
+    if (listedCount !== undefined) setCount(listedCount);
+  }, [listedCount]);
 
   useEffect(() => {
     if (isListed) return;
@@ -50,7 +57,5 @@ export const useWaitingQuizCount = (
     return () => controller.abort();
   }, [isListed, load]);
 
-  return isListed && outcome?.kind === "listed" && !isUpdating
-    ? outcome.page.totalCount
-    : count;
+  return listedCount ?? count;
 };

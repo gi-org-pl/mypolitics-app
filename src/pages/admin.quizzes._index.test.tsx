@@ -72,7 +72,6 @@ describe("the /admin/quizzes page", () => {
       expect(useWaitingQuizCount).toHaveBeenCalledWith({
         filter: "in-review",
         outcome: listed(),
-        isUpdating: false,
       });
       expect(
         screen.getByRole("tab", { name: "Do sprawdzenia (102)" }),

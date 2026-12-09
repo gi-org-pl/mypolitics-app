@@ -16,10 +16,11 @@ const readQueue = (query: ReviewQueueQuery, signal: AbortSignal) =>
 
 // The page of the review queue the filter and the page of the list ask for,
 // with titles in the language of the page, read again when one of them
-// changes and on a retry. While the next page is read, the last page read
-// stays, marked as updating; with nothing listed yet (the first reading, or
-// a failure) the outcome is undefined. A reading that is left is cancelled
-// and its answer ignored.
+// changes and on a retry. While another page of the same filter is read, the
+// last page read stays, marked as updating; with nothing of that filter
+// listed yet (the first reading, another filter, or a failure) the outcome
+// is undefined, so a listed outcome is always one of the filter asked for.
+// A reading that is left is cancelled and its answer ignored.
 export const useReviewQueue = (
   filter: AdminQuizFilter,
   page: number,
@@ -36,6 +37,7 @@ export const useReviewQueue = (
   const [attempt, setAttempt] = useState(0);
   const [read, setRead] = useState<{
     key: string;
+    filter: AdminQuizFilter;
     outcome: ReviewQueueOutcome;
   }>();
   const key = JSON.stringify([filter, page, language, attempt]);
@@ -52,7 +54,7 @@ export const useReviewQueue = (
       },
       controller.signal,
     ).then((outcome) => {
-      if (!controller.signal.aborted) setRead({ key, outcome });
+      if (!controller.signal.aborted) setRead({ key, filter, outcome });
     });
 
     return () => controller.abort();
@@ -63,7 +65,7 @@ export const useReviewQueue = (
   if (read?.key === key)
     return { outcome: read.outcome, isUpdating: false, retry };
 
-  return read?.outcome.kind === "listed"
+  return read?.outcome.kind === "listed" && read.filter === filter
     ? { outcome: read.outcome, isUpdating: true, retry }
     : { outcome: undefined, isUpdating: false, retry };
 };

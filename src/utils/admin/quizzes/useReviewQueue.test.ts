@@ -103,6 +103,28 @@ describe("useReviewQueue()", () => {
     });
   });
 
+  describe("when another filter is chosen", () => {
+    it("has no outcome while it is read, rather than the page of the last filter", async () => {
+      const load = vi
+        .fn<Load>()
+        .mockResolvedValueOnce(listed(1))
+        .mockImplementationOnce(() => new Promise(() => {}));
+      const { result, rerender } = renderHook(
+        ({ filter }: { filter: AdminQuizFilter }) =>
+          useReviewQueue(filter, 1, "pl", load),
+        { initialProps: { filter: "in-review" as AdminQuizFilter } },
+      );
+
+      await waitFor(() => expect(result.current.outcome).toEqual(listed(1)));
+      rerender({ filter: "approved" });
+
+      expect(result.current).toMatchObject({
+        outcome: undefined,
+        isUpdating: false,
+      });
+    });
+  });
+
   describe("when another filter is chosen after a failure", () => {
     it("has no outcome while it is read", async () => {
       const load = vi

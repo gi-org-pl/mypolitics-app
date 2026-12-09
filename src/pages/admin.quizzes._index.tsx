@@ -36,7 +36,6 @@ export default function AdminQuizzesRoute() {
   const waitingCount = useWaitingQuizCount({
     filter: filters.filter,
     outcome,
-    isUpdating,
   });
 
   useLastListPage(outcome, filters.page, replacePage);
