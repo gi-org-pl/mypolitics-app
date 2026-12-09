@@ -53,8 +53,7 @@ describe("toQuizOrientation()", () => {
           .description,
       ).toBeUndefined();
       expect(
-        read({ generalName: "Liberalizm", description: " Liberalizm
-" })
+        read({ generalName: "Liberalizm", description: "  Liberalizm " })
           .description,
       ).toBeUndefined();
       expect(

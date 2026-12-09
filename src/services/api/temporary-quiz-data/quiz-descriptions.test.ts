@@ -14,7 +14,9 @@ const readBundle = (slug: string) =>
   quizBundleSchema.parse(
     JSON.parse(
       readFileSync(
-        resolve(`src/services/api/temporary-quiz-data/quiz-bundle-${slug}.json`),
+        resolve(
+          `src/services/api/temporary-quiz-data/quiz-bundle-${slug}.json`,
+        ),
         "utf8",
       ),
     ),

@@ -76,5 +76,5 @@ export const TEMPORARY_ORIENTATION_COLORS: Record<string, QuizBundleColors> = {
   // #788
   "preferencje-muzyczne": {},
   // #790
-  "filozoficzny": {},
+  filozoficzny: {},
 };

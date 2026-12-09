@@ -36,7 +36,9 @@ export const toBundleDescriptions = <
   return {
     ...survey,
     description:
-      quiz === undefined ? survey.description : { ...survey.description, pl: quiz },
+      quiz === undefined
+        ? survey.description
+        : { ...survey.description, pl: quiz },
     orientations: survey.orientations.map((orientation) => {
       const description =
         orientation.generalName.pl === undefined

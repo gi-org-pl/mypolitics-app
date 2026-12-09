@@ -18,7 +18,9 @@ describe("toBundleDescriptions", () => {
   describe("given descriptions of the quiz and of an orientation", () => {
     const described = toBundleDescriptions(survey, {
       quiz: "Quiz o krajach testowych.",
-      orientations: { PARTY: { "Partia Testowa": "Partia z danych testowych." } },
+      orientations: {
+        PARTY: { "Partia Testowa": "Partia z danych testowych." },
+      },
     });
 
     it("writes the quiz's own in Polish", () => {
