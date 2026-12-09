@@ -30,6 +30,21 @@ describe("getLeader()", () => {
       ).toBeUndefined();
       expect(getLeader({ orientation, confidence: 0 })).toBeUndefined();
     });
+
+    it("returns nothing when the header shows no match", () => {
+      expect(
+        getLeader({ orientation, confidence: 43.8, lowMatch: "no_match" }),
+      ).toBeUndefined();
+    });
+
+    it("returns the orientation with its value when the header names it all the same", () => {
+      expect(
+        getLeader({ orientation, confidence: 43.8, lowMatch: "named" }),
+      ).toEqual({ orientation, value: 43.8 });
+      expect(
+        getLeader({ orientation, confidence: 0, lowMatch: "named" }),
+      ).toEqual({ orientation, value: 0 });
+    });
   });
 
   describe("given a header with no orientation", () => {
@@ -42,6 +57,7 @@ describe("getLeader()", () => {
   describe("given an orientation with no confidence", () => {
     it("returns nothing", () => {
       expect(getLeader({ orientation })).toBeUndefined();
+      expect(getLeader({ orientation, lowMatch: "named" })).toBeUndefined();
     });
   });
 
