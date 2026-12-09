@@ -29,7 +29,17 @@ export const TEMPORARY_QUIZ_DESCRIPTIONS: Record<
   // #787
   "kraje-starozytne": {},
   // #788
-  "preferencje-muzyczne": {},
+  "preferencje-muzyczne": {
+    quiz: "Sprawdź, jakim typem słuchacza jesteś. Na 6 osiach zobaczysz, czy bliżej Ci do starych przebojów czy nowości, polskiej muzyki czy zagranicznej, radia czy własnych odkryć, a na koniec zdobędziesz cechy swojego gustu muzycznego.",
+    orientations: {
+      IDEOLOGY: {
+        Discopolowiec:
+          "Cecha osoby, która lubi disco polo - polski gatunek muzyki tanecznej z prostymi melodiami i tekstami, grany na weselach, festynach i w klubach.",
+        "K-Popiara":
+          "Cecha osoby, która słucha K-popu - koreańskiej muzyki popularnej, znanej z dopracowanych teledysków, choreografii i zespołów, które mają fanów na całym świecie.",
+      },
+    },
+  },
   // #789
   "test-meskosci": {},
   // #790

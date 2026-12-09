@@ -74,7 +74,27 @@ export const TEMPORARY_ORIENTATION_COLORS: Record<string, QuizBundleColors> = {
   // #787
   "kraje-starozytne": {},
   // #788
-  "preferencje-muzyczne": {},
+  "preferencje-muzyczne": {
+    IDEOLOGY: {
+      Boomeryzm: 28,
+      Zoomeryzm: 25,
+      Patriotyzm: 14,
+      Internacjonalizm: 22,
+      Radiówkowizm: 16,
+      Koneseryzm: 32,
+      Klasycyzm: 44,
+      Nowomuzycyzm: 20,
+      "Umcy-umcyzm": 26,
+      Chillizm: 7,
+      Częstosłuchacyzm: 21,
+      Rzadkosłuchacyzm: 43,
+      Discopolowiec: 13,
+      Wojownik: 40,
+      Kaseciarz: 41,
+      Kolekcjoner: 23,
+      "K-Popiara": 11,
+    },
+  },
   // #790
   filozoficzny: {},
 };

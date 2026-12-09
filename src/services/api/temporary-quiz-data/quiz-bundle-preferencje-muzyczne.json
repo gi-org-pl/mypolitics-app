@@ -11,7 +11,7 @@
       "pl": "Test preferencji muzycznych"
     },
     "description": {
-      "pl": "Test preferencji muzycznych"
+      "pl": "Sprawdź, jakim typem słuchacza jesteś. Na 6 osiach zobaczysz, czy bliżej Ci do starych przebojów czy nowości, polskiej muzyki czy zagranicznej, radia czy własnych odkryć, a na koniec zdobędziesz cechy swojego gustu muzycznego."
     },
     "type": "OFFICIAL",
     "isPublic": true,
@@ -29,7 +29,7 @@
         "description": {
           "pl": "Boomeryzm czyli preferencja muzyczna polegająca między innymi na słuchaniu \"starych, dobrych przebojów\", czasem discopolo i braku otwarcia na nowe muzyczne przygody."
         },
-        "color": "#f44336",
+        "color": "28",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634660893-boomeryzm.png",
         "avatar": "1;1;1:1f4fb",
         "explanation": null,
@@ -44,7 +44,7 @@
         "description": {
           "pl": "Muzyczny pogląd \"Zoomeryzm\" to domena ludzi młodych, którzy lubią zabawić się przy nowych kawałkach muzycznych."
         },
-        "color": "#2196f3",
+        "color": "25",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634671648-zoomeryzm.png",
         "avatar": "1;1;1:1f4f1",
         "explanation": null,
@@ -59,7 +59,7 @@
         "description": {
           "pl": "Patriotyzm muzyczny charakteryzuje się miłością do polskich przebojów."
         },
-        "color": "#e91e63",
+        "color": "14",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634681215-patriotyzm.png",
         "avatar": "1;1;1:1f1f5-1f1f1",
         "explanation": null,
@@ -74,7 +74,7 @@
         "description": {
           "pl": "Internacjonalizm w muzyce charakteryzuje się słuchaniem piosenek w różnych językach, z różnych państw."
         },
-        "color": "#673ab7",
+        "color": "22",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634689338-internacjonalizm.png",
         "avatar": "1;1;1:1f30d",
         "explanation": null,
@@ -89,7 +89,7 @@
         "description": {
           "pl": "Słuchasz piosenek tylko w radiu lub znasz je w większości stamtąd? Radiówkowizm to twoja domena."
         },
-        "color": "#ff9800",
+        "color": "16",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634699622-radi%25C3%25B3wkowizm.png",
         "avatar": "1;1;1:1f4fb",
         "explanation": null,
@@ -104,7 +104,7 @@
         "description": {
           "pl": "Koneser muzyki znajduje ją i słucha nie tylko w radiu. Jeśli jesteś koneserem znasz też te mniej znane kawałki danego artysty."
         },
-        "color": "#4caf50",
+        "color": "32",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634708476-koneseryzm.png",
         "avatar": "1;1;1:1f3bc",
         "explanation": null,
@@ -119,7 +119,7 @@
         "description": {
           "pl": "Klasycyzm czyli oprócz muzyki klasycznej - starsze piosenki, często też \"klasyki\" muzyczne."
         },
-        "color": "#795548",
+        "color": "44",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634716700-klasycyzm.png",
         "avatar": "1;1;1:1f3bb",
         "explanation": null,
@@ -134,7 +134,7 @@
         "description": {
           "pl": "Lubisz nowe piosenki? Nowomuzycyzm to pogląd, który u ciebie dominuje."
         },
-        "color": "#009688",
+        "color": "20",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634725801-nowomuzycyzm.png",
         "avatar": "1;1;1:1f3a7",
         "explanation": null,
@@ -149,7 +149,7 @@
         "description": {
           "pl": "Umcy-umcyzm to pogląd polegający na preferowaniu jedynie muzyki, przy której można tańczyć. Osoba o takiej preferencji muzycznej woli rytmiczne piosenki niż ballady."
         },
-        "color": "#ff5722",
+        "color": "26",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634734894-umcyumcyzm.png",
         "avatar": "1;1;1:1f50a",
         "explanation": null,
@@ -164,7 +164,7 @@
         "description": {
           "pl": "Chillizm czyli pogląd dominujący u osób, które odpoczywają przy muzyce. Takie osoby często preferują także wolniejsze melodie."
         },
-        "color": "#8bc34a",
+        "color": "7",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634744359-Chillizm.png",
         "avatar": "1;1;1:1f30a",
         "explanation": null,
@@ -177,9 +177,9 @@
           "pl": "Discopolowiec"
         },
         "description": {
-          "pl": "Discopolowiec - to mówi samo za siebie."
+          "pl": "Cecha osoby, która lubi disco polo - polski gatunek muzyki tanecznej z prostymi melodiami i tekstami, grany na weselach, festynach i w klubach."
         },
-        "color": "#f44336",
+        "color": "13",
         "logoUrl": null,
         "avatar": "1;1;1:1faa9",
         "explanation": null,
@@ -194,7 +194,7 @@
         "description": {
           "pl": "Częstosłuchacyzm to pogląd polegający na tym, że ktoś często słucha muzyki i... bardzo dobrze!"
         },
-        "color": "#00bcd4",
+        "color": "21",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634755427-cz%25C4%2599stos%25C5%2582uchacyzm.png",
         "avatar": "1;1;1:1f501",
         "explanation": null,
@@ -209,7 +209,7 @@
         "description": {
           "pl": "Rzadkosłuchacyzm to pogląd objawiający się tym, że ktoś rzadziej słucha muzyki lub jest w nią mniej zaangażowany."
         },
-        "color": "#ffc107",
+        "color": "43",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634763660-rzadkos%25C5%2582uchacyzm.png",
         "avatar": "1;1;1:23f8-fe0f",
         "explanation": null,
@@ -224,7 +224,7 @@
         "description": {
           "pl": "Wojownik to cecha osoby, która woli pieśni wojskowe niż normalną muzykę."
         },
-        "color": "#000000",
+        "color": "40",
         "logoUrl": null,
         "avatar": "1;1;1:1f918",
         "explanation": null,
@@ -239,7 +239,7 @@
         "description": {
           "pl": "Kaseciarz to cecha osób, które mają kasety z piosenkami ich ulubionych artystów."
         },
-        "color": "#607d8b",
+        "color": "41",
         "logoUrl": null,
         "avatar": "1;1;1:1f4fc",
         "explanation": null,
@@ -254,7 +254,7 @@
         "description": {
           "pl": "Kolekcjoner to cecha bezgranicznego fana. Jeździ na koncerty, zbiera płyty i plakaty."
         },
-        "color": "#3f51b5",
+        "color": "23",
         "logoUrl": null,
         "avatar": "1;1;1:1f4bf",
         "explanation": null,
@@ -267,9 +267,9 @@
           "pl": "K-Popiara"
         },
         "description": {
-          "pl": "K-Popiara to cecha osób, które słuchają K-Popu"
+          "pl": "Cecha osoby, która słucha K-popu - koreańskiej muzyki popularnej, znanej z dopracowanych teledysków, choreografii i zespołów, które mają fanów na całym świecie."
         },
-        "color": "#9c27b0",
+        "color": "11",
         "logoUrl": null,
         "avatar": "1;1;1:1f3a4",
         "explanation": null,

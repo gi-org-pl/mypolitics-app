@@ -1101,111 +1101,113 @@ export const QUIZ_CATALOGUE_DATA: Record<string, QuizCatalogueData> = {
     minutes: 10,
     publishedAt: "2021-04-05T12:25:52.217Z",
     colors: [
-      "#F44336",
-      "#2196F3",
-      "#E91E63",
-      "#673AB7",
-      "#FF9800",
-      "#4CAF50",
-      "#795548",
-      "#009688",
-      "#FF5722",
-      "#8BC34A",
-      "#00BCD4",
-      "#FFC107",
-      "#607D8B",
-      "#3F51B5",
-      "#9C27B0",
+      "#8D5D48",
+      "#B24CA8",
+      "#B24C4C",
+      "#4C75B2",
+      "#B2834C",
+      "#488D53",
+      "#8A6D3B",
+      "#4CB2A0",
+      "#B24C77",
+      "#6FCCBB",
+      "#CC6F96",
+      "#4C93B2",
+      "#8D99AE",
+      "#324C52",
+      "#577590",
+      "#544CB2",
+      "#A36FCC",
     ],
     resultKinds: ["ideology"],
     orientations: [
       {
         name: "Boomeryzm",
-        color: "#f44336",
+        color: "#8D5D48",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634660893-boomeryzm.png",
       },
       {
         name: "Zoomeryzm",
-        color: "#2196f3",
+        color: "#B24CA8",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634671648-zoomeryzm.png",
       },
       {
         name: "Patriotyzm",
-        color: "#e91e63",
+        color: "#B24C4C",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634681215-patriotyzm.png",
       },
       {
         name: "Internacjonalizm",
-        color: "#673ab7",
+        color: "#4C75B2",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634689338-internacjonalizm.png",
       },
       {
         name: "Radiówkowizm",
-        color: "#ff9800",
+        color: "#B2834C",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634699622-radi%25C3%25B3wkowizm.png",
       },
       {
         name: "Koneseryzm",
-        color: "#4caf50",
+        color: "#488D53",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634708476-koneseryzm.png",
       },
       {
         name: "Klasycyzm",
-        color: "#795548",
+        color: "#8A6D3B",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634716700-klasycyzm.png",
       },
       {
         name: "Nowomuzycyzm",
-        color: "#009688",
+        color: "#4CB2A0",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634725801-nowomuzycyzm.png",
       },
       {
         name: "Umcy-umcyzm",
-        color: "#ff5722",
+        color: "#B24C77",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634734894-umcyumcyzm.png",
       },
       {
         name: "Chillizm",
-        color: "#8bc34a",
+        color: "#6FCCBB",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634744359-Chillizm.png",
       },
       {
         name: "Discopolowiec",
-        color: "#f44336",
+        color: "#CC6F96",
       },
       {
         name: "Częstosłuchacyzm",
-        color: "#00bcd4",
+        color: "#4C93B2",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634755427-cz%25C4%2599stos%25C5%2582uchacyzm.png",
       },
       {
         name: "Rzadkosłuchacyzm",
-        color: "#ffc107",
+        color: "#8D99AE",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634763660-rzadkos%25C5%2582uchacyzm.png",
       },
       {
         name: "Wojownik",
-        color: "#000000",
+        color: "#324C52",
       },
       {
         name: "Kaseciarz",
-        color: "#607d8b",
+        color: "#577590",
       },
       {
         name: "Kolekcjoner",
-        color: "#3f51b5",
+        color: "#544CB2",
       },
     ],
   },
