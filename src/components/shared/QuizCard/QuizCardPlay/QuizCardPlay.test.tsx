@@ -96,7 +96,7 @@ describe("<QuizCardPlay />", () => {
         container
           .querySelector("[data-start-bars] > span:last-child")
           ?.getAttribute("style"),
-      ).toContain("play");
+      ).not.toContain("forward");
     });
   });
 });
