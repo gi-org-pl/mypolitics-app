@@ -5,7 +5,7 @@ import type { QuizOrientationRowAvatarProps } from "./QuizOrientationRowAvatar.t
 
 // One orientation of the row under a veil of the picture's colour at half
 // strength; the veil lifts while the parent is pointed at with a mouse or
-// focused, and while the row is lit.
+// focused, not while the row slides.
 export const QuizOrientationRowAvatar = ({
   orientation,
   size,
@@ -19,7 +19,7 @@ export const QuizOrientationRowAvatar = ({
     />
     <span
       data-testid="quiz-orientation-veil"
-      className={`absolute inset-0 rounded-full bg-(--orientation-row-base) opacity-50 transition-opacity duration-200 group-data-[lit=true]/row:opacity-0 motion-reduce:transition-none forced-colors:hidden ${ORIENTATION_ROW_UNVEIL_CLASS_NAME}`}
+      className={`absolute inset-0 rounded-full bg-(--orientation-row-base) opacity-50 transition-opacity duration-200 motion-reduce:transition-none forced-colors:hidden ${ORIENTATION_ROW_UNVEIL_CLASS_NAME}`}
     />
   </span>
 );

@@ -10,7 +10,7 @@ const ORIENTATIONS = [
   { name: "C", color: "#43A047", imageUrl: "/c.svg" },
 ];
 
-const AT_REST = { offset: 0, isShifting: false, isLit: false };
+const AT_REST = { offset: 0, isShifting: false };
 
 const renderRow = (props: Partial<QuizOrientationRowProps> = {}) =>
   render(
@@ -36,7 +36,6 @@ describe("<QuizOrientationRow />", () => {
       renderRow({ shift: { ...AT_REST, offset: 1 } });
 
       expect(getRow()).toHaveAttribute("aria-hidden", "true");
-      expect(getRow()).toHaveAttribute("data-lit", "false");
       expect(getImages()).toHaveLength(21);
       expect(getImages().slice(0, 4)).toEqual([
         "/b.svg",
@@ -71,15 +70,16 @@ describe("<QuizOrientationRow />", () => {
   });
 
   describe("while it moves one place", () => {
-    it("slides by one place, eased, and is lit", () => {
-      renderRow({ shift: { offset: 0, isShifting: true, isLit: true } });
+    it("slides by one place, eased, without lighting the row", () => {
+      renderRow({ shift: { offset: 0, isShifting: true } });
 
       expect(getTrack()).toHaveClass(
         "-translate-x-(--row-step)",
         "duration-500",
         "ease-[cubic-bezier(0.65,0,0.35,1)]",
       );
-      expect(getRow()).toHaveAttribute("data-lit", "true");
+      expect(getRow()).not.toHaveAttribute("data-lit");
+      expect(getRow().outerHTML).not.toContain("data-[lit");
     });
   });
 
