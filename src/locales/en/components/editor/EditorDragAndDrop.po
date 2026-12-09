@@ -1,0 +1,47 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+#. placeholder {0}: labelOf(active)
+msgid "Odłożono: {0}."
+msgstr "Put back: {0}."
+
+#. placeholder {0}: labelOf(active)
+msgid "Anulowano przeciąganie: {0}."
+msgstr "Dragging cancelled: {0}."
+
+#. placeholder {0}: labelOf(active)
+#. placeholder {1}: labelOf(over)
+msgid "{0} nad: {1}, już tu jest."
+msgstr "{0} over: {1}, already there."
+
+#. placeholder {0}: labelOf(active)
+msgid "{0} poza miejscem upuszczenia."
+msgstr "{0} is outside a drop place."
+
+#. placeholder {0}: labelOf(active)
+#. placeholder {1}: labelOf(over)
+msgid "Upuszczono {0} na: {1}."
+msgstr "Dropped {0} on: {1}."
+
+#. placeholder {0}: labelOf(active)
+#. placeholder {1}: labelOf(over)
+msgid "{0} już jest w: {1}. Nic nie zmieniono."
+msgstr "{0} is already in: {1}. Nothing changed."
+
+#. placeholder {0}: labelOf(active)
+#. placeholder {1}: labelOf(over)
+msgid "{0} nad: {1}."
+msgstr "{0} over: {1}."
+
+msgid "Aby podnieść, naciśnij spację albo Enter. Strzałki przesuwają, spacja albo Enter upuszcza, Escape anuluje."
+msgstr "To pick up, press Space or Enter. The arrows move, Space or Enter drops, Escape cancels."
+
+#. placeholder {0}: labelOf(active)
+msgid "Podniesiono: {0}."
+msgstr "Picked up: {0}."

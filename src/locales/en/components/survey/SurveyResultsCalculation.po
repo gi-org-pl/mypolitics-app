@@ -1,0 +1,32 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Spróbuj ponownie"
+msgstr "Try again"
+
+msgid "Nie udało się wysłać linku na Twój e-mail. Twoje wyniki są gotowe. Zapisz adres strony z wynikami, żeby móc do nich wrócić."
+msgstr "We could not send the link to your e-mail. Your results are ready. Save the address of the results page to be able to come back to them."
+
+msgid "Zobacz wyniki"
+msgstr "See results"
+
+msgid "Pełne wyniki"
+msgstr "Full results"
+
+msgid "Liczenie wyników trwa dłużej niż zwykle. Twoje odpowiedzi są zapisane. Spróbuj ponownie za chwilę."
+msgstr "Calculating your results is taking longer than usual. Your answers are saved. Try again in a moment."
+
+msgid "Nie udało się zapisać Twoich odpowiedzi. Sprawdź połączenie i spróbuj ponownie."
+msgstr "Your answers could not be saved. Check your connection and try again."
+
+msgid "Pobierz"
+msgstr "Download"
+
+msgid "Liczymy Twoje wyniki"
+msgstr "We are calculating your results"

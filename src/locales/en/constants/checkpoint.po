@@ -1,0 +1,344 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgctxt "checkpoint-position-puzzle-miss"
+msgid "Najbliżej Ciebie jest inna postać. Która? To się okaże w wynikach."
+msgstr "Another character is closest to you. Which one? The results will tell."
+
+msgctxt "checkpoint-new-trait"
+msgid "Nowość w kolekcji"
+msgstr "New in the collection"
+
+msgctxt "checkpoint-axis-puzzle-miss"
+msgid "Twoje odpowiedzi wskazują jak dotąd na stronę „{leading}”."
+msgstr "So far your answers point to the “{leading}” side."
+
+msgctxt "checkpoint-position-puzzle-ask"
+msgid "Czas na typowanie"
+msgstr "Time to pick"
+
+msgctxt "checkpoint-stats-against"
+msgid "Rzadki okaz"
+msgstr "A rare specimen"
+
+msgctxt "checkpoint-axis-puzzle-ask"
+msgid "Która strona tej osi jest Ci bliższa? Wybierz jedną!"
+msgstr "Which side of this axis is closer to you? Pick one!"
+
+msgctxt "checkpoint-new-trait"
+msgid "Cecha „{trait}” jest od teraz Twoja. Dobrze to czy źle? Ocena należy do Ciebie."
+msgstr "The trait “{trait}” is yours from now on. Good or bad? That is for you to judge."
+
+msgctxt "checkpoint-axis-closeness-double"
+msgid "„{leading}” czy „{other}”? Na tym etapie quizu bliżej Ci do pierwszej z tych stron."
+msgstr "“{leading}” or “{other}”? At this stage of the quiz you are closer to the first of these sides."
+
+msgctxt "checkpoint-halfway"
+msgid "Połowa za Tobą"
+msgstr "Half of it is behind you"
+
+msgctxt "checkpoint-axis-puzzle-hit"
+msgid "Trafione!"
+msgstr "Spot on!"
+
+msgctxt "checkpoint-nolan-path-full"
+msgid "Wszystkie ćwiartki kompasu są już za Tobą."
+msgstr "All the quadrants of the compass are behind you now."
+
+msgctxt "checkpoint-halfway"
+msgid "Jesteś na półmetku"
+msgstr "You are halfway there"
+
+msgctxt "checkpoint-stats-against"
+msgid "Tezę „{thesis}” odrzuca tylko {percent}% osób. Ty też."
+msgstr "Only {percent}% of people reject the thesis “{thesis}”. So do you."
+
+msgctxt "checkpoint-axis-closeness-single"
+msgid "Na skali „{orientation}” wypadasz wysoko."
+msgstr "On the “{orientation}” scale you score high."
+
+msgctxt "checkpoint-position-puzzle-miss"
+msgid "Ktoś inny jest Tobie najbliższy. Kto? Teraz nie powiemy!"
+msgstr "Someone else is closest to you. Who? We are not telling yet!"
+
+msgctxt "checkpoint-nolan-path-full"
+msgid "Wielka przeprawa!"
+msgstr "The great crossing!"
+
+msgctxt "checkpoint-axis-closeness-single"
+msgid "Jedno jest jasne"
+msgstr "One thing is clear"
+
+msgctxt "checkpoint-position-puzzle-ask"
+msgid "Jedna z tych postaci jest teraz najbliżej Twoich odpowiedzi. Która?"
+msgstr "One of these characters is closest to your answers right now. Which one?"
+
+msgctxt "checkpoint-nolan-path-partial"
+msgid "Co ja tu robię?"
+msgstr "What am I doing here?"
+
+msgctxt "checkpoint-axis-closeness-double"
+msgid "Twój wynik po stronie „{leading}” jest wyższy niż po stronie „{other}”!"
+msgstr "Your score on the “{leading}” side is higher than on the “{other}” side!"
+
+msgctxt "checkpoint-stats-for"
+msgid "Tylko {percent}% osób jest za tezą „{thesis}”."
+msgstr "Only {percent}% of people are for the thesis “{thesis}”."
+
+msgctxt "checkpoint-axis-closeness-double"
+msgid "To widać coraz wyraźniej"
+msgstr "It shows more and more clearly"
+
+msgctxt "checkpoint-position-puzzle-hit"
+msgid "Dobre oko"
+msgstr "Good eye"
+
+msgctxt "checkpoint-axis-puzzle-hit"
+msgid "Jak dotąd wygrywa u Ciebie strona „{leading}”."
+msgstr "So far the “{leading}” side is winning for you."
+
+msgctxt "checkpoint-axis-puzzle-miss"
+msgid "Na tym etapie quizu bliżej Ci jednak do strony „{leading}”."
+msgstr "At this stage of the quiz you are in fact closer to the “{leading}” side."
+
+msgctxt "checkpoint-axis-puzzle-hit"
+msgid "Bez pudła"
+msgstr "Right on target"
+
+msgctxt "checkpoint-position-puzzle-hit"
+msgid "Na tym etapie quizu najbliżej Ciebie jest {position}."
+msgstr "At this stage of the quiz the closest to you is {position}."
+
+msgctxt "checkpoint-axis-closeness-double"
+msgid "Tego już jesteśmy pewni"
+msgstr "Of this we are sure"
+
+msgctxt "checkpoint-stats-for"
+msgid "Jesteś w małej grupie"
+msgstr "You are in a small group"
+
+msgctxt "checkpoint-stats-for"
+msgid "Tezę „{thesis}” popiera tylko {percent}% osób. Ty też."
+msgstr "Only {percent}% of people support the thesis “{thesis}”. So do you."
+
+msgctxt "checkpoint-axis-puzzle-hit"
+msgid "Na tym etapie quizu bliżej Ci do strony „{leading}”."
+msgstr "At this stage of the quiz you are closer to the “{leading}” side."
+
+msgctxt "checkpoint-axis-puzzle-miss"
+msgid "Niespodzianka"
+msgstr "Surprise"
+
+msgctxt "checkpoint-axis-closeness-single"
+msgid "Tu nie ma wątpliwości"
+msgstr "No doubt about this one"
+
+msgctxt "checkpoint-nolan-path-partial"
+msgid "Masz już za sobą {count} ćwiartki kompasu, a quiz jeszcze trwa."
+msgstr "You already have {count} quadrants of the compass behind you, and the quiz is still on."
+
+msgctxt "checkpoint-new-trait"
+msgid "Proszę, proszę"
+msgstr "Well, well"
+
+msgctxt "checkpoint-axis-puzzle-ask"
+msgid "Po której stronie wypadasz na tym etapie quizu? Zgadnij!"
+msgstr "Which side do you land on at this stage of the quiz? Guess!"
+
+msgctxt "checkpoint-position-puzzle-hit"
+msgid "Trafione!"
+msgstr "Spot on!"
+
+msgctxt "checkpoint-stats-for"
+msgid "Niewielu Was"
+msgstr "There are few of you"
+
+msgctxt "checkpoint-position-puzzle-ask"
+msgid "Tylko do jednej z tych opcji jest Ci naprawdę blisko. Wskaż ją!"
+msgstr "Only one of these options is really close to you. Point to it!"
+
+msgctxt "checkpoint-axis-puzzle-miss"
+msgid "A to ciekawe!"
+msgstr "Now that is interesting!"
+
+msgctxt "checkpoint-new-trait"
+msgid "A to niespodzianka!"
+msgstr "Now that is a surprise!"
+
+msgctxt "checkpoint-position-puzzle-ask"
+msgid "Do jednej z opcji jest Tobie bardzo blisko, zgadnij do której!"
+msgstr "You are very close to one of these options, guess which one!"
+
+msgctxt "checkpoint-stats-against"
+msgid "Tylko {percent}% osób jest przeciw tezie „{thesis}”."
+msgstr "Only {percent}% of people are against the thesis “{thesis}”."
+
+msgctxt "checkpoint-axis-puzzle-ask"
+msgid "Sprawdźmy intuicję"
+msgstr "Time to test your intuition"
+
+msgctxt "checkpoint-nolan-path-full"
+msgid "Cztery ćwiartki kompasu zaliczone, a quiz jeszcze trwa."
+msgstr "Four quadrants of the compass done, and the quiz is still on."
+
+msgctxt "checkpoint-axis-puzzle-ask"
+msgid "Do czego jest Tobie bliżej? Zgadnij teraz!"
+msgstr "Which are you closer to? Guess now!"
+
+msgctxt "checkpoint-position-puzzle-hit"
+msgid "Postać najbliższa Twoim odpowiedziom to jak dotąd {position}."
+msgstr "So far the character closest to your answers is {position}."
+
+msgctxt "checkpoint-stats-against"
+msgid "Należysz do {percent}% osób, które nie zgadzają się z tezą „{thesis}”."
+msgstr "You are among the {percent}% of people who disagree with the thesis “{thesis}”."
+
+msgctxt "checkpoint-stats-for"
+msgid "Należysz do {percent}% osób, które popierają tezę „{thesis}”."
+msgstr "You are among the {percent}% of people who support the thesis “{thesis}”."
+
+msgctxt "checkpoint-halfway"
+msgid "Reszta pytań zajmie ok. {minutes} min."
+msgstr "The rest of the questions will take about {minutes} min."
+
+msgctxt "checkpoint-axis-closeness-single"
+msgid "To już wiemy"
+msgstr "This much we know"
+
+msgctxt "checkpoint-axis-puzzle-hit"
+msgid "Znasz siebie"
+msgstr "You know yourself"
+
+msgctxt "checkpoint-position-puzzle-ask"
+msgid "Jak myślisz?"
+msgstr "What do you think?"
+
+msgctxt "checkpoint-position-puzzle-miss"
+msgid "Zagadka trwa"
+msgstr "The puzzle goes on"
+
+msgctxt "checkpoint-nolan-path-partial"
+msgid "Niezła wędrówka"
+msgstr "Quite a journey"
+
+msgctxt "checkpoint-nolan-path-full"
+msgid "Dookoła kompasu"
+msgstr "Around the compass"
+
+msgctxt "checkpoint-nolan-path-partial"
+msgid "W trakcie wykonywania quizu Twoja pozycja przeszła już przez {count} ćwiartki kompasu!"
+msgstr "During the quiz your position has already passed through {count} quadrants of the compass!"
+
+msgctxt "checkpoint-new-trait"
+msgid "Masz nową cechę: „{trait}”... to dobrze, niedobrze?"
+msgstr "You have a new trait: “{trait}”... good, bad?"
+
+msgctxt "checkpoint-position-puzzle-miss"
+msgid "To nie ta opcja. Kto jest najbliżej? Odpowiedź czeka w wynikach."
+msgstr "It is not this option. Who is closest? The answer is waiting in the results."
+
+msgctxt "checkpoint-axis-closeness-single"
+msgid "Skala „{orientation}”: jak dotąd wysoki wynik."
+msgstr "The “{orientation}” scale: a high score so far."
+
+msgctxt "checkpoint-position-puzzle-hit"
+msgid "Jest!"
+msgstr "Got it!"
+
+msgctxt "checkpoint-halfway"
+msgid "Do końca quizu zostało ok. {minutes} min."
+msgstr "About {minutes} min. left until the end of the quiz."
+
+msgctxt "checkpoint-axis-puzzle-ask"
+msgid "Mała zagadka"
+msgstr "A little puzzle"
+
+msgctxt "checkpoint-position-puzzle-hit"
+msgid "{position} jest do Ciebie bardzo blisko na tym etapie quizu."
+msgstr "{position} is very close to you at this stage of the quiz."
+
+msgctxt "checkpoint-position-puzzle-miss"
+msgid "Nie tym razem"
+msgstr "Not this time"
+
+msgctxt "checkpoint-stats-for"
+msgid "Rzadki okaz"
+msgstr "A rare specimen"
+
+msgctxt "checkpoint-stats-against"
+msgid "Pod prąd"
+msgstr "Against the current"
+
+msgctxt "checkpoint-axis-puzzle-ask"
+msgid "Jak myślisz?"
+msgstr "What do you think?"
+
+msgctxt "checkpoint-nolan-path-partial"
+msgid "Trochę Cię nosi"
+msgstr "You do get around"
+
+msgctxt "checkpoint-axis-puzzle-miss"
+msgid "Wyszło inaczej, niż się spodziewasz."
+msgstr "It came out differently than you expect."
+
+msgctxt "checkpoint-axis-closeness-double"
+msgid "Jak dotąd strona „{leading}” wyprzedza u Ciebie stronę „{other}”."
+msgstr "So far the “{leading}” side is ahead of the “{other}” side for you."
+
+msgctxt "checkpoint-halfway"
+msgid "Teraz już z górki"
+msgstr "Downhill from here"
+
+msgctxt "checkpoint-position-puzzle-ask"
+msgid "Zgadnij, kto to"
+msgstr "Guess who"
+
+msgctxt "checkpoint-position-puzzle-miss"
+msgid "Pudło!"
+msgstr "Missed!"
+
+msgctxt "checkpoint-stats-against"
+msgid "Jesteś w małej grupie"
+msgstr "You are in a small group"
+
+msgctxt "checkpoint-nolan-path-partial"
+msgid "Twoje odpowiedzi prowadzą już przez {count} ćwiartki kompasu."
+msgstr "Your answers have already led through {count} quadrants of the compass."
+
+msgctxt "checkpoint-new-trait"
+msgid "Do Twojego profilu trafia cecha „{trait}”. Co Ty na to?"
+msgstr "The trait “{trait}” joins your profile. What do you make of it?"
+
+msgctxt "checkpoint-halfway"
+msgid "To już prawie koniec, pozostałe pytania zajmą ok. {minutes} min."
+msgstr "Almost done, the remaining questions will take about {minutes} min."
+
+msgctxt "checkpoint-axis-puzzle-miss"
+msgid "No proszę"
+msgstr "Well, look at that"
+
+msgctxt "checkpoint-nolan-path-full"
+msgid "Twoja pozycja odwiedziła już każdą z czterech ćwiartek."
+msgstr "Your position has now visited each of the four quadrants."
+
+msgctxt "checkpoint-nolan-path-full"
+msgid "Komplet!"
+msgstr "Full set!"
+
+msgctxt "checkpoint-axis-closeness-double"
+msgid "Szala się przechyla"
+msgstr "The scales are tipping"
+
+msgctxt "checkpoint-axis-closeness-single"
+msgid "Twój wynik na skali „{orientation}” jest wysoki!"
+msgstr "Your score on the “{orientation}” scale is high!"
+
+msgctxt "checkpoint-axis-puzzle-hit"
+msgid "Tak, na tym etapie quizu prowadzi u Ciebie strona „{leading}”."
+msgstr "Yes, at this stage of the quiz the “{leading}” side is in the lead for you."

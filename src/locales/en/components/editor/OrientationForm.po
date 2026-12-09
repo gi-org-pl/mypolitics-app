@@ -1,0 +1,107 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Awatar"
+msgstr "Avatar"
+
+msgid "Nie jest nigdzie użyta."
+msgstr "It is not used anywhere."
+
+msgid "Usunąć orientację „{name}”?"
+msgstr "Delete the orientation “{name}”?"
+
+msgid "Symbol"
+msgstr "Symbol"
+
+msgid "Strona internetowa"
+msgstr "Website"
+
+msgid "Długi opis"
+msgstr "Long description"
+
+msgid "Typ"
+msgstr "Type"
+
+msgid "w module {names}"
+msgstr "in the module {names}"
+
+msgid "Nowa orientacja"
+msgstr "New orientation"
+
+msgid "Dodaj orientację"
+msgstr "Add an orientation"
+
+msgid "Podaj cały adres, zaczynając od https://"
+msgstr "Enter the whole address, starting with https://"
+
+msgid "Jest użyta {where}. Zniknie ze wszystkich tych miejsc."
+msgstr "It is used {where}. It will disappear from all of these places."
+
+msgid "Brak koloru"
+msgstr "No colour"
+
+msgid "Jest użyta {where}. Zniknie z tego miejsca."
+msgstr "It is used {where}. It will disappear from there."
+
+msgid "opcjonalnie"
+msgstr "optional"
+
+msgid "Nazwa"
+msgstr "Name"
+
+msgid "Anuluj"
+msgstr "Cancel"
+
+msgid "Podaj nazwę orientacji."
+msgstr "Enter the orientation's name."
+
+msgid "na osi {names}"
+msgstr "on the axis {names}"
+
+msgid "Edytuj orientację"
+msgstr "Edit orientation"
+
+msgid "{answers, plural, one {# odpowiedź} other {# odpowiedzi}}"
+msgstr "{answers, plural, one {# answer} other {# answers}}"
+
+msgid "Taka nazwa już jest."
+msgstr "Another orientation already has this name."
+
+msgid "Kolor"
+msgstr "Colour"
+
+msgid "Nazwa orientacji"
+msgstr "Orientation name"
+
+msgid "Zapisz"
+msgstr "Save"
+
+msgid "na osiach {names}"
+msgstr "on the axes {names}"
+
+msgid "w modułach {names}"
+msgstr "in the modules {names}"
+
+msgid "Własny kolor"
+msgstr "Own colour"
+
+msgid "Usuń"
+msgstr "Delete"
+
+msgid "Ta orientacja ma formę męską i żeńską - nowa nazwa zastąpi obie."
+msgstr "This orientation has a masculine and a feminine form - the new name replaces both."
+
+msgid "Krótki opis"
+msgstr "Short description"
+
+msgid "{questions, plural, one {w # pytaniu} other {w # pytaniach}}"
+msgstr "{questions, plural, one {in # question} other {in # questions}}"
+
+msgid "Zamknij"
+msgstr "Close"

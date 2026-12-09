@@ -1,0 +1,35 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Przywrócić konto?"
+msgstr "Reinstate the account?"
+
+msgid "Przesuń, aby zawiesić"
+msgstr "Slide to suspend"
+
+msgid "Powód"
+msgstr "Reason"
+
+msgid "Wyłączyć logowanie dwuetapowe?"
+msgstr "Turn off two-step sign-in?"
+
+msgid "Przesuń, aby wyłączyć"
+msgstr "Slide to turn off"
+
+msgid "Zawiesić konto?"
+msgstr "Suspend the account?"
+
+msgid "Wylogujemy tę osobę ze wszystkich urządzeń. Powód wyślemy jej e-mailem."
+msgstr "We will sign this person out on every device. We will e-mail them the reason."
+
+msgid "Przywróć"
+msgstr "Reinstate"
+
+msgid "Wylogujemy tę osobę ze wszystkich urządzeń i wyślemy jej link do ustawienia hasła."
+msgstr "We will sign this person out on every device and e-mail them a link to set a password."

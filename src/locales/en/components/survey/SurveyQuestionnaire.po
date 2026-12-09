@@ -1,0 +1,131 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Wczytywanie quizu"
+msgstr "Loading the quiz"
+
+msgid "Liczymy, ale się cieszymy"
+msgstr "Counting, but happy about it"
+
+msgid "Kobieta"
+msgstr "Woman"
+
+msgid "Podstawowe"
+msgstr "Primary"
+
+msgid "Inna"
+msgstr "Other"
+
+msgid "Miasto od 200 do 500 tys. mieszkańców"
+msgstr "City of 200,000 to 500,000 residents"
+
+msgid "Rozdajemy 100 milionów"
+msgstr "Handing out 100 million"
+
+msgid "Zaglądamy do teczek"
+msgstr "Looking into the files"
+
+msgid "Wieś"
+msgstr "Village"
+
+msgid "Sprawdź połączenie z internetem i spróbuj ponownie."
+msgstr "Check your internet connection and try again."
+
+msgid "Wróć"
+msgstr "Go back"
+
+msgid "Miasto od 50 do 200 tys. mieszkańców"
+msgstr "City of 50,000 to 200,000 residents"
+
+msgid "Spróbuj ponownie"
+msgstr "Try again"
+
+msgid "Panowie, liczymy głosy"
+msgstr "Gentlemen, we are counting the votes"
+
+msgid "Pomiń"
+msgstr "Skip"
+
+msgid "Zgłaszamy wniosek formalny"
+msgstr "Raising a point of order"
+
+msgid "Jesteśmy za, a nawet przeciw"
+msgstr "We are for, and even against"
+
+msgid "Sprawdzamy czy przekraczasz próg"
+msgstr "Checking whether you pass the threshold"
+
+msgid "Idziemy dalej"
+msgstr "Let's go"
+
+msgid "Miasto powyżej 500 tys. mieszkańców"
+msgstr "City of over 500,000 residents"
+
+msgid "Zobacz wyniki"
+msgstr "See results"
+
+msgid "Słuchamy wywiadów w telewizji"
+msgstr "Listening to interviews on TV"
+
+msgid "Wolę nie podawać"
+msgstr "I prefer not to say"
+
+msgid "Czytamy programy partii"
+msgstr "Reading the party programmes"
+
+msgid "Dzielimy przez zero"
+msgstr "Dividing by zero"
+
+msgid "Prawie koniec!"
+msgstr "Almost done!"
+
+msgid "Prostujemy osie"
+msgstr "Straightening the axes"
+
+msgid "Przeliczamy jeszcze raz"
+msgstr "Counting once more"
+
+msgid "Szukamy Twojej ćwiartki"
+msgstr "Looking for your quadrant"
+
+msgid "Mężczyzna"
+msgstr "Man"
+
+msgid "Średnie"
+msgstr "Secondary"
+
+msgid "Miasto do 50 tys. mieszkańców"
+msgstr "Town of up to 50,000 residents"
+
+msgid "Obradujemy przy okrągłym stole"
+msgstr "Deliberating at the round table"
+
+msgid "Zasadnicze zawodowe"
+msgstr "Basic vocational"
+
+msgid "Kolorujemy wykresy"
+msgstr "Colouring the charts"
+
+msgid "Prawie gotowe"
+msgstr "Almost ready"
+
+msgid "Liczymy, nie oceniamy"
+msgstr "Counting, not judging"
+
+msgid "Nie udało się wczytać quizu"
+msgstr "The quiz could not be loaded"
+
+msgid "Wybierz wszystkie cztery pola albo pomiń"
+msgstr "Pick all four fields or skip"
+
+msgid "Rozpoczynamy trzecie czytanie"
+msgstr "Starting the third reading"
+
+msgid "Wyższe"
+msgstr "Higher"

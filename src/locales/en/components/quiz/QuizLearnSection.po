@@ -1,0 +1,41 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Wymieńcie się identyfikatorami wyników i zobaczcie, gdzie się różnicie."
+msgstr "Swap the identifiers of your results and see where you differ."
+
+msgid "Porównasz się ze znajomymi."
+msgstr "You will compare yourself with friends."
+
+msgid "Zobaczysz, gdzie stoisz na mapie poglądów."
+msgstr "You will see where you stand on the map of views."
+
+msgid "Poznasz tożsamość, która najlepiej Cię opisuje."
+msgstr "You will meet the identity that describes you best."
+
+msgid "Jedna z {identityCount} tożsamości, z opisem i dopasowaniem w procentach."
+msgstr "One of {identityCount} identities, with a description and a match in percent."
+
+msgid "Co się o sobie dowiesz"
+msgstr "What you will learn about yourself"
+
+msgid "Zobaczysz, co jest Ci najbliższe, i jak daleko do reszty."
+msgstr "You will see what is closest to you, and how far the rest is."
+
+msgid "Znajomy"
+msgstr "Friend"
+
+msgid "Centrum"
+msgstr "Centre"
+
+msgid "Dwie osie - gospodarka i światopogląd - i Twoje miejsce między nimi."
+msgstr "Two axes - the economy and worldview - and your place between them."
+
+msgid "Pełny ranking, od najbliższego do najdalszego, w procentach."
+msgstr "The full ranking, from the closest to the farthest, in percent."

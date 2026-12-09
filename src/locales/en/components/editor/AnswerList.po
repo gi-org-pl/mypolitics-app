@@ -1,0 +1,35 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Dodaj odpowiedź"
+msgstr "Add an answer"
+
+msgid "Stopień odpowiedzi: {name}"
+msgstr "Answer step: {name}"
+
+msgid "Stopień odpowiedzi"
+msgstr "Answer step"
+
+msgid "Treść odpowiedzi"
+msgstr "Answer text"
+
+msgid "Własna odpowiedź"
+msgstr "Custom answer"
+
+msgid "Wpisz treść odpowiedzi"
+msgstr "Enter the answer text"
+
+msgid "Odpowiedź bez treści"
+msgstr "Answer without text"
+
+msgid "Ten sam stopień skali co odpowiedź wyżej"
+msgstr "The same scale step as an answer above"
+
+msgid "Dodaj skalę zgadzam się / nie zgadzam"
+msgstr "Add the agree / disagree scale"

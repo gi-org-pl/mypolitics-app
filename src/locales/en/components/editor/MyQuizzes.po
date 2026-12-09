@@ -1,0 +1,71 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Moje quizy"
+msgstr "My quizzes"
+
+msgid "{results, plural, one {# wynik} few {# wyniki} many {# wyników} other {# wyniku}}"
+msgstr "{results, plural, one {# result} other {# results}}"
+
+msgid "{questions, plural, one {# pytanie} few {# pytania} many {# pytań} other {# pytania}}"
+msgstr "{questions, plural, one {# question} other {# questions}}"
+
+msgid "{questionCount, plural, one {# pytanie} few {# pytania} many {# pytań} other {# pytania}} i {orientationCount, plural, one {# wynik} few {# wyniki} many {# wyników} other {# wyniku}} zostaną usunięte z tego urządzenia."
+msgstr "{questionCount, plural, one {# question} other {# questions}} and {orientationCount, plural, one {# result} other {# results}} will be deleted from this device."
+
+msgid "Szkic zostanie usunięty z tego urządzenia."
+msgstr "The draft will be deleted from this device."
+
+msgid "Popraw"
+msgstr "Fix"
+
+msgid "Ponów"
+msgstr "Retry"
+
+msgid "Sortuj:"
+msgstr "Sort:"
+
+msgid "Importuj z pliku"
+msgstr "Import from a file"
+
+msgid "Usunąć quiz „{title}”?"
+msgstr "Delete the quiz “{title}”?"
+
+msgid "Uwagi ze sprawdzenia"
+msgstr "Notes from the review"
+
+msgid "Nie udało się wczytać quizów z konta"
+msgstr "The account's quizzes could not be loaded"
+
+msgid "Pokaż quizy"
+msgstr "Show quizzes"
+
+msgid "Bez tytułu"
+msgstr "Untitled"
+
+msgid "Zaloguj się"
+msgstr "Sign in"
+
+msgid "Nowy quiz"
+msgstr "New quiz"
+
+msgid "Quizy z konta"
+msgstr "Quizzes of your account"
+
+msgid "{count, plural, one {# quiz} few {# quizy} many {# quizów} other {# quizu}}"
+msgstr "{count, plural, one {# quiz} other {# quizzes}}"
+
+msgid "Zmieniony {changed}"
+msgstr "Changed {changed}"
+
+msgid "Sortuj"
+msgstr "Sort"
+
+msgid "Popraw: {title}"
+msgstr "Fix: {title}"

@@ -1,0 +1,50 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Na razie wysłanie zmienia stan quizu tylko w tej przeglądarce. Do sprawdzających quiz trafi, gdy pojawią się konta."
+msgstr "For now, sending changes the quiz only in this browser. It will reach the reviewers once accounts arrive."
+
+msgid "Wycofać quiz ze sprawdzania?"
+msgstr "Withdraw the quiz from review?"
+
+msgid "Zanim quiz trafi do publikacji, sprawdzimy, czy:"
+msgstr "Before the quiz is published, we check that:"
+
+msgid "Do czasu decyzji quiz jest zablokowany. Jeśli zechcesz coś poprawić, wycofaj go - wróci do szkicu."
+msgstr "Until the decision the quiz is locked. If you want to change something, withdraw it - it goes back to a draft."
+
+msgid "Wycofaj"
+msgstr "Withdraw"
+
+msgid "Wycofaj, aby edytować"
+msgstr "Withdraw to edit"
+
+msgid "Wysłać quiz do sprawdzenia?"
+msgstr "Send the quiz for review?"
+
+msgid "wyniki da się uczciwie policzyć"
+msgstr "the results can be counted fairly"
+
+msgid "opis i obrazy pasują do tematu"
+msgstr "the description and images fit the topic"
+
+msgid "Anuluj"
+msgstr "Cancel"
+
+msgid "{blockingCount, plural, one {Uzupełnij # rzecz, aby wysłać} few {Uzupełnij # rzeczy, aby wysłać} many {Uzupełnij # rzeczy, aby wysłać} other {Uzupełnij # rzeczy, aby wysłać}}"
+msgstr "{blockingCount, plural, one {Complete # thing to send} few {Complete # things to send} many {Complete # things to send} other {Complete # things to send}}"
+
+msgid "Quiz wróci do szkicu i znów będzie można go edytować. Do publikacji trzeba go wysłać ponownie."
+msgstr "The quiz goes back to a draft and can be edited again. To publish it, it has to be sent again."
+
+msgid "Wyślij do sprawdzenia"
+msgstr "Send for review"
+
+msgid "pytania są rzeczowe i nikogo nie obrażają"
+msgstr "the questions are factual and offend no one"

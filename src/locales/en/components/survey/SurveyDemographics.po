@@ -1,0 +1,41 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Zakres wykorzystania danych"
+msgstr "How the data is used"
+
+msgid "Twoja tożsamość"
+msgstr "Your identity"
+
+msgid "Wiek"
+msgstr "Age"
+
+msgid "W tym teście otrzymasz dostosowaną pod siebie kartę tożsamości"
+msgstr "In this test you will get an identity card tailored to you"
+
+msgid "To znaczy?"
+msgstr "Meaning?"
+
+msgid "Twoje dane pozostaną całkowicie anonimowe."
+msgstr "Your data stays completely anonymous."
+
+msgid "Wielkość miejsca zamieszkania"
+msgstr "Size of the place you live in"
+
+msgid "Wykształcenie"
+msgstr "Education"
+
+msgid "Powyższe dane w przyszłości pozwolą Ci porównać się z innymi!"
+msgstr "This will let you compare yourself with others in the future!"
+
+msgid "Płeć"
+msgstr "Gender"
+
+msgid "Dzięki Twoim odpowiedziom w tej sekcji będziemy mogli przeanalizować Twoje wyniki w przyszłości w celu poprawienia działania quizu, a także przygotowania analiz na data.mypolitics.pl."
+msgstr "Your answers in this section let us analyse results in the future, to improve the quiz and to prepare analyses on data.mypolitics.pl."

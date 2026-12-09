@@ -1,0 +1,29 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Wpisz treść nowego pytania"
+msgstr "Type the text of a new question"
+
+msgid "Kategoria"
+msgstr "Category"
+
+msgid "Treść nowego pytania"
+msgstr "New question text"
+
+msgid "Bez kategorii"
+msgstr "No category"
+
+msgid "Kategoria nowego pytania: {name}"
+msgstr "New question's category: {name}"
+
+msgid "Kategoria nowego pytania"
+msgstr "New question's category"
+
+msgid "Pytanie {number}"
+msgstr "Question {number}"

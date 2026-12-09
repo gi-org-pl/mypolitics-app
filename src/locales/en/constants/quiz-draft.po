@@ -1,0 +1,146 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Style"
+msgstr "Styles"
+
+msgid "Postacie"
+msgstr "Characters"
+
+msgid "Dół"
+msgstr "Bottom"
+
+msgid "Wartości"
+msgstr "Values"
+
+msgid "Góra"
+msgstr "Top"
+
+msgid "Zdecydowanie się zgadzam"
+msgstr "Strongly agree"
+
+msgid "Zdecydowanie się nie zgadzam"
+msgstr "Strongly disagree"
+
+msgid "Tożsamości"
+msgstr "Identities"
+
+msgid "Dodaj orientację"
+msgstr "Add an orientation"
+
+msgid "Styl"
+msgstr "Style"
+
+msgid "Inne"
+msgstr "Other"
+
+msgid "Tożsamość"
+msgstr "Identity"
+
+msgid "Żadna odpowiedź nie wpływa na wynik"
+msgstr "No answer affects the result"
+
+msgid "Dodaj pytania (min. 3)"
+msgstr "Add questions (at least 3)"
+
+msgid "Wpisz treść odpowiedzi"
+msgstr "Enter the answer text"
+
+msgid "Biegun"
+msgstr "Pole"
+
+msgid "Zgadzam się"
+msgstr "Agree"
+
+msgid "Pionowa w kompasie"
+msgstr "Vertical in the compass"
+
+msgid "Organizacja"
+msgstr "Organisation"
+
+msgid "Miejsca"
+msgstr "Places"
+
+msgid "Pytanie ma bardzo dużo odpowiedzi"
+msgstr "The question has very many answers"
+
+msgid "Quiz ma bardzo dużo kategorii"
+msgstr "The quiz has very many categories"
+
+msgid "Organizacje"
+msgstr "Organisations"
+
+msgid "Quiz ma bardzo dużo orientacji"
+msgstr "The quiz has very many orientations"
+
+msgid "Dodaj moduł wyników"
+msgstr "Add a result module"
+
+msgid "Uzupełnij oś"
+msgstr "Complete the axis"
+
+msgid "Uzupełnij moduł wyników"
+msgstr "Complete the result module"
+
+msgid "Bieguny"
+msgstr "Poles"
+
+msgid "Pozioma w kompasie"
+msgstr "Horizontal in the compass"
+
+msgid "Prawa strona"
+msgstr "Right side"
+
+msgid "Wpisz tytuł quizu"
+msgstr "Enter the quiz title"
+
+msgid "Idea"
+msgstr "Idea"
+
+msgid "Quiz ma bardzo dużo osi"
+msgstr "The quiz has very many axes"
+
+msgid "Postać"
+msgstr "Character"
+
+msgid "Wpisz treść pytania"
+msgstr "Enter the question text"
+
+msgid "Dodaj odpowiedzi"
+msgstr "Add answers"
+
+msgid "Zwykła oś"
+msgstr "Regular axis"
+
+msgid "Quiz ma bardzo dużo pytań"
+msgstr "The quiz has very many questions"
+
+msgid "Miejsce"
+msgstr "Place"
+
+msgid "Quiz ma bardzo dużo modułów wyników"
+msgstr "The quiz has very many result modules"
+
+msgid "Wskaż orientacje w nagłówku"
+msgstr "Choose the orientations of the header"
+
+msgid "Lewa strona"
+msgstr "Left side"
+
+msgid "Idee"
+msgstr "Ideas"
+
+msgid "Nie zgadzam się"
+msgstr "Disagree"
+
+msgid "Wartość"
+msgstr "Value"
+
+msgid "Jednokrotny wybór"
+msgstr "Single choice"

@@ -1,0 +1,89 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Opublikowany"
+msgstr "Published"
+
+msgid "Nie udało się wysłać quizu do sprawdzenia."
+msgstr "The quiz could not be sent for review."
+
+msgid "Nie udało się zduplikować quizu."
+msgstr "The quiz could not be duplicated."
+
+msgid "Usunięty"
+msgstr "Removed"
+
+msgid "Ten plik zapisała nowsza wersja edytora. Odśwież stronę i spróbuj jeszcze raz."
+msgstr "This file was saved by a newer version of the editor. Refresh the page and try again."
+
+msgid "Tylko z linkiem"
+msgstr "Link only"
+
+msgid "Szkice"
+msgstr "Drafts"
+
+msgid "Nie udało się wycofać quizu ze sprawdzania."
+msgstr "The quiz could not be withdrawn from review."
+
+msgid "Starsze wersje"
+msgstr "Older versions"
+
+msgid "Według statusu"
+msgstr "By status"
+
+msgid "Czeka na sprawdzenie"
+msgstr "Waiting for review"
+
+msgid "Opublikowane"
+msgstr "Published"
+
+msgid "Czekają"
+msgstr "Waiting"
+
+msgid "Przeglądarka nie zapisała quizu. Zwolnij trochę miejsca i spróbuj jeszcze raz."
+msgstr "The browser did not save the quiz. Free up some space and try again."
+
+msgid "Odrzucony"
+msgstr "Rejected"
+
+msgid "Odrzucone"
+msgstr "Rejected"
+
+msgid "Wszystkie"
+msgstr "All"
+
+msgid "Nazwa"
+msgstr "Name"
+
+msgid "Nie udało się usunąć quizu."
+msgstr "The quiz could not be deleted."
+
+msgid "Nie udało się zapisać quizu do pliku."
+msgstr "The quiz could not be saved to a file."
+
+msgid "Usunięte"
+msgstr "Removed"
+
+msgid "Nie udało się skopiować quizu na to urządzenie."
+msgstr "The quiz could not be copied to this device."
+
+msgid "Szkic"
+msgstr "Draft"
+
+msgid "Do poprawy"
+msgstr "To fix"
+
+msgid "Ten plik nie jest quizem z edytora."
+msgstr "This file is not a quiz from the editor."
+
+msgid "Ostatnio zmienione"
+msgstr "Recently changed"
+
+msgid "Starsza wersja"
+msgstr "Older version"

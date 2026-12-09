@@ -1,0 +1,23 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Zniknie razem ze wszystkimi tekstami quizu w tym języku."
+msgstr "It goes together with all the quiz's texts in this language."
+
+msgid "główny"
+msgstr "main"
+
+msgid "Dodaj język"
+msgstr "Add a language"
+
+msgid "Języki"
+msgstr "Languages"
+
+msgid "Usunąć język „{removedName}”?"
+msgstr "Remove the language “{removedName}”?"

@@ -1,0 +1,350 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Turkusowy"
+msgstr "Turquoise"
+
+msgid "Pomalowane"
+msgstr "Lipstick"
+
+msgid "Zarost"
+msgstr "Facial hair"
+
+msgid "Jasnoszary"
+msgstr "Light grey"
+
+msgid "Szpakowaty"
+msgstr "Salt and pepper"
+
+msgid "Długie"
+msgstr "Long"
+
+msgid "Ciemny blond"
+msgstr "Dark blonde"
+
+msgid "Kolor krawata lub muchy"
+msgstr "Tie or bow tie colour"
+
+msgid "Kolor kołnierzyka"
+msgstr "Collar colour"
+
+msgid "Z zakolami"
+msgstr "Receding"
+
+msgid "Kok"
+msgstr "Bun"
+
+msgid "Beżowy"
+msgstr "Beige"
+
+msgid "Jasnobrązowy"
+msgstr "Light brown"
+
+msgid "Krawat"
+msgstr "Tie"
+
+msgid "Uśmiech"
+msgstr "Smile"
+
+msgid "Twarz"
+msgstr "Face"
+
+msgid "Średni"
+msgstr "Medium"
+
+msgid "Niebieski"
+msgstr "Blue"
+
+msgid "Bob"
+msgstr "Bob"
+
+msgid "Koszula w kratkę"
+msgstr "Gingham shirt"
+
+msgid "Krótka broda"
+msgstr "Short beard"
+
+msgid "Falowane"
+msgstr "Wavy"
+
+msgid "Zielony"
+msgstr "Green"
+
+msgid "Oliwkowy"
+msgstr "Olive"
+
+msgid "Ciemniejszy"
+msgstr "Darker"
+
+msgid "Z przedziałkiem"
+msgstr "Side parting"
+
+msgid "Odcień skóry"
+msgstr "Skin tone"
+
+msgid "Wkręty"
+msgstr "Studs"
+
+msgid "Mucha"
+msgstr "Bow tie"
+
+msgid "Ciemny krawat"
+msgstr "Dark tie"
+
+msgid "Wąsy"
+msgstr "Moustache"
+
+msgid "Grzywka"
+msgstr "Fringe"
+
+msgid "Krawat w paski"
+msgstr "Striped tie"
+
+msgid "Włosy z tyłu"
+msgstr "Hair at the back"
+
+msgid "Bez własnego koloru"
+msgstr "No colour of its own"
+
+msgid "Skóra"
+msgstr "Skin"
+
+msgid "T-shirt w serek"
+msgstr "V-neck T-shirt"
+
+msgid "Rozpięta koszula"
+msgstr "Open shirt"
+
+msgid "Koszula wierzchnia"
+msgstr "Overshirt"
+
+msgid "Części postaci"
+msgstr "Character parts"
+
+msgid "Kolczyki"
+msgstr "Earrings"
+
+msgid "Najciemniejszy"
+msgstr "Darkest"
+
+msgid "Strój ludowy"
+msgstr "Folk costume"
+
+msgid "Kolor włosów"
+msgstr "Hair colour"
+
+msgid "Złoty"
+msgstr "Gold"
+
+msgid "Prostokątne"
+msgstr "Rectangular"
+
+msgid "Ciemnooliwkowy"
+msgstr "Dark olive"
+
+msgid "Mundur"
+msgstr "Uniform"
+
+msgid "Marynarka"
+msgstr "Blazer"
+
+msgid "Platynowy"
+msgstr "Platinum"
+
+msgid "Garnitur"
+msgstr "Suit"
+
+msgid "Żółty"
+msgstr "Yellow"
+
+msgid "Piaskowy"
+msgstr "Sand"
+
+msgid "Usta"
+msgstr "Mouth"
+
+msgid "Przedziałek"
+msgstr "Parting"
+
+msgid "Kolor wykończenia"
+msgstr "Trim colour"
+
+msgid "Blond"
+msgstr "Blonde"
+
+msgid "Granatowy"
+msgstr "Navy"
+
+msgid "Włosy"
+msgstr "Hair"
+
+msgid "Kilkudniowy"
+msgstr "Stubble"
+
+msgid "Biały"
+msgstr "White"
+
+msgid "Okulary"
+msgstr "Glasses"
+
+msgid "Podkręcone wąsy"
+msgstr "Handlebar moustache"
+
+msgid "Błękitny"
+msgstr "Sky blue"
+
+msgid "Z czubem"
+msgstr "Quiff"
+
+msgid "Kształt twarzy"
+msgstr "Face shape"
+
+msgid "Brązowy"
+msgstr "Brown"
+
+msgid "Koszula"
+msgstr "Shirt"
+
+msgid "Kwadratowa"
+msgstr "Square"
+
+msgid "Jasny"
+msgstr "Light"
+
+msgid "Na szyi"
+msgstr "Around the neck"
+
+msgid "Brak"
+msgstr "None"
+
+msgid "Khaki"
+msgstr "Khaki"
+
+msgid "K"
+msgstr "W"
+
+msgid "Na jeża"
+msgstr "Buzz cut"
+
+msgid "Szyja"
+msgstr "Neck"
+
+msgid "Czarny"
+msgstr "Black"
+
+msgid "Siwy"
+msgstr "Grey"
+
+msgid "Kolor kolczyków"
+msgstr "Earring colour"
+
+msgid "Fryzura"
+msgstr "Hairstyle"
+
+msgid "Bluzka z dekoltem"
+msgstr "Scoop-neck top"
+
+msgid "Czerwony"
+msgstr "Red"
+
+msgid "Zaczesane na bok"
+msgstr "Swept to the side"
+
+msgid "Pociągła"
+msgstr "Long"
+
+msgid "Pixie"
+msgstr "Pixie"
+
+msgid "Krótkie"
+msgstr "Short"
+
+msgid "Kolor pod spodem"
+msgstr "Colour underneath"
+
+msgid "kobieta"
+msgstr "woman"
+
+msgid "Włosy z przodu"
+msgstr "Hair at the front"
+
+msgid "Ciemne khaki"
+msgstr "Dark khaki"
+
+msgid "Grafitowy"
+msgstr "Graphite"
+
+msgid "Najjaśniejszy"
+msgstr "Lightest"
+
+msgid "M"
+msgstr "M"
+
+msgid "Kucyk"
+msgstr "Ponytail"
+
+msgid "Okrągłe"
+msgstr "Round"
+
+msgid "Polo"
+msgstr "Polo"
+
+msgid "Okrągła"
+msgstr "Round"
+
+msgid "mężczyzna"
+msgstr "man"
+
+msgid "T-shirt"
+msgstr "T-shirt"
+
+msgid "Losuj"
+msgstr "Shuffle"
+
+msgid "Owalna"
+msgstr "Oval"
+
+msgid "Kremowy"
+msgstr "Cream"
+
+msgid "Zaczesane do tyłu"
+msgstr "Slicked back"
+
+msgid "Kolor zarostu"
+msgstr "Facial hair colour"
+
+msgid "Wiszące"
+msgstr "Drops"
+
+msgid "Kolor ubrania"
+msgstr "Clothes colour"
+
+msgid "Wygląd postaci"
+msgstr "Character look"
+
+msgid "Sweter"
+msgstr "Sweater"
+
+msgid "Postać jako"
+msgstr "Character as"
+
+msgid "Neutralne"
+msgstr "Neutral"
+
+msgid "Gładko ułożone"
+msgstr "Sleek"
+
+msgid "Broda"
+msgstr "Beard"
+
+msgid "Ubranie"
+msgstr "Clothes"
+
+msgid "Ciemny"
+msgstr "Dark"

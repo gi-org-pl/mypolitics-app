@@ -1,0 +1,32 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Zaloguj się przez Google, aby to zrobić."
+msgstr "Sign in with Google to do this."
+
+msgid "Coś zmieniło się w międzyczasie. Odśwież stronę."
+msgstr "Something changed in the meantime. Refresh the page."
+
+msgid "Tego już nie ma. Odśwież stronę."
+msgstr "This is gone. Refresh the page."
+
+msgid "Nie udało się. Spróbuj ponownie."
+msgstr "That did not work. Try again."
+
+msgid "Sprawdź pola i spróbuj ponownie."
+msgstr "Check the fields and try again."
+
+msgid "Sesja wygasła. Zaloguj się ponownie."
+msgstr "The session expired. Sign in again."
+
+msgid "Ten krok może zrobić tylko recenzent. Rolę recenzenta daje grupa w Google Workspace."
+msgstr "Only a reviewer can take this step. The reviewer role comes from a Google Workspace group."
+
+msgid "Nie masz uprawnień do tego kroku."
+msgstr "You do not have the rights for this step."

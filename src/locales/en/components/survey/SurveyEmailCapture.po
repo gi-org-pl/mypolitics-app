@@ -1,0 +1,38 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Wyślij i zobacz wyniki"
+msgstr "Send and see results"
+
+msgid "Zapisz swoje wyniki!"
+msgstr "Save your results!"
+
+msgid "Pomiń"
+msgstr "Skip"
+
+msgid "twoj@mail.com"
+msgstr "your@mail.com"
+
+msgid "Wyrażam zgodę na przetwarzanie moich danych osobowych w celu przesyłania mi treści marketingowych przez Fundację Generacja Innowacja."
+msgstr "I agree to the processing of my personal data for the purpose of sending me marketing content by the Generacja Innowacja Foundation."
+
+msgid "Polityka prywatności."
+msgstr "Privacy policy."
+
+msgid "Adres e-mail"
+msgstr "E-mail address"
+
+msgid "Dbamy o Twoją prywatność, Twoje dane osobowe (w tym adres e-mail) nigdy nie będą powiązane z danymi o Twoich poglądach."
+msgstr "We care about your privacy: your personal data (including your e-mail address) will never be linked to data about your views."
+
+msgid "Wpisz pełny adres e-mail, na przykład twoj@mail.com."
+msgstr "Enter a full e-mail address, for example your@mail.com."
+
+msgid "Wyślemy na Twój e-mail link do wyników, dzięki czemu łatwo do nich wrócisz."
+msgstr "We will e-mail you a link to your results, so you can easily come back to them."

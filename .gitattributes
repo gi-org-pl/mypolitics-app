@@ -17,4 +17,4 @@
 *.otf binary
 *.pdf binary
 
-src/locales/*/messages.po merge=union
+src/locales/**/*.po merge=union
