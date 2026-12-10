@@ -6,12 +6,24 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Plural-Forms: \n"
 
 msgid "Zamknięte"
 msgstr "Closed"
 
 msgid "Recenzent"
 msgstr "Reviewer"
+
+msgid "Google"
+msgstr "Google"
+
+msgid "Hasło"
+msgstr "Password"
 
 msgid "Szkice"
 msgstr "Drafts"

@@ -34,6 +34,43 @@ describe("adminAccountSchema", () => {
   });
 });
 
+describe("adminAccountSchema, the last sign-in and the suspension", () => {
+  describe("given both", () => {
+    it("reads the sign-in and names the suspension by its moment", () => {
+      expect(
+        adminAccountSchema.parse({
+          ...account,
+          status: "SUSPENDED",
+          lastSignIn: { method: "google", signedInAt: "2026-12-01T09:30:00Z" },
+          suspension: {
+            reason: "Spam.",
+            suspendedAt: "2026-12-02T10:00:00Z",
+            suspendedByAccountId: "a2",
+          },
+        }),
+      ).toMatchObject({
+        lastSignIn: { method: "google", signedInAt: "2026-12-01T09:30:00Z" },
+        suspension: { reason: "Spam.", createdAt: "2026-12-02T10:00:00Z" },
+      });
+    });
+  });
+
+  describe("given null, no key or a shape that is not expected", () => {
+    it("reads none", () => {
+      for (const extra of [
+        { lastSignIn: null, suspension: null },
+        {},
+        { lastSignIn: "yesterday", suspension: { reason: 5 } },
+      ]) {
+        const read = adminAccountSchema.parse({ ...account, ...extra });
+
+        expect(read.lastSignIn).toBeUndefined();
+        expect(read.suspension).toBeUndefined();
+      }
+    });
+  });
+});
+
 describe("adminAccountPageSchema", () => {
   describe("given a page of accounts", () => {
     it("reads the accounts and the paging", () => {

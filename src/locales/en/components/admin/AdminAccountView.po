@@ -6,6 +6,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Plural-Forms: \n"
 
 msgid "Zawieś"
 msgstr "Suspend"
@@ -16,17 +22,26 @@ msgstr "Account suspended."
 msgid "Wczytujemy historię"
 msgstr "Loading the history"
 
+msgid "Wygasa {ends}"
+msgstr "Expires {ends}"
+
 msgid "Historia"
 msgstr "History"
 
 msgid "E-mail"
 msgstr "Email"
 
+msgid "Ostatnie logowania"
+msgstr "Recent sign-ins"
+
 msgid "brak"
 msgstr "none"
 
 msgid "Nowsza wersja zastąpiła quiz „{quiz}”"
 msgstr "A newer version replaced the quiz “{quiz}”"
+
+msgid "Inny sposób"
+msgstr "Another way"
 
 msgid "Niepotwierdzony"
 msgstr "Not confirmed"
@@ -67,6 +82,9 @@ msgstr "Turn off two-step sign-in"
 msgid "automatycznie"
 msgstr "automatically"
 
+msgid "Wczytujemy sesje"
+msgstr "Loading the sessions"
+
 msgid "Zawieszone od {date}"
 msgstr "Suspended since {date}"
 
@@ -76,14 +94,29 @@ msgstr "Roles"
 msgid "Wyłączono logowanie dwuetapowe"
 msgstr "Two-step sign-in turned off"
 
+msgid "Ostatnie logowanie"
+msgstr "Last sign-in"
+
+msgid "Aktywne sesje"
+msgstr "Active sessions"
+
 msgid "Historia jest pusta"
 msgstr "The history is empty"
 
 msgid "Inna zmiana"
 msgstr "Another change"
 
+msgid "Wczytujemy logowania"
+msgstr "Loading the sign-ins"
+
 msgid "Konta"
 msgstr "Accounts"
+
+msgid "Początek nieznany"
+msgstr "Start unknown"
+
+msgid "Brak zapisanych logowań"
+msgstr "No sign-ins recorded"
 
 msgid "Wczytujemy konto"
 msgstr "Loading the account"
@@ -100,6 +133,9 @@ msgstr "Published the quiz “{quiz}”"
 msgid "Konto przywrócone."
 msgstr "Account reinstated."
 
+msgid "Od {started}"
+msgstr "Since {started}"
+
 msgid "Odesłano do poprawy quiz „{quiz}”"
 msgstr "Sent the quiz “{quiz}” back for changes"
 
@@ -112,17 +148,26 @@ msgstr "{what}: {target}"
 msgid "Role z Google: {previous} {arrow} {next}"
 msgstr "Roles from Google: {previous} {arrow} {next}"
 
+msgid "brak danych"
+msgstr "no data"
+
 msgid "Przywrócono"
 msgstr "Reinstated"
 
 msgid "Odrzucono quiz „{quiz}”"
 msgstr "Rejected the quiz “{quiz}”"
 
+msgid "Strony logowań"
+msgstr "Sign-in pages"
+
 msgid "Potwierdzony"
 msgstr "Confirmed"
 
 msgid "Opublikowano quiz"
 msgstr "Published a quiz"
+
+msgid "inny sposób"
+msgstr "another way"
 
 msgid "Nowsza wersja zastąpiła quiz"
 msgstr "A newer version replaced a quiz"
@@ -132,6 +177,9 @@ msgstr "by {actor}"
 
 msgid "Przypisano quiz"
 msgstr "Assigned a quiz"
+
+msgid "Brak aktywnych sesji"
+msgstr "No active sessions"
 
 msgid "Usunięto z publikacji quiz"
 msgstr "Removed a quiz from publication"
@@ -147,6 +195,9 @@ msgstr "Suspended"
 
 msgid "Przywróć"
 msgstr "Reinstate"
+
+msgid "Strony sesji"
+msgstr "Session pages"
 
 msgid "Zmieniono role z Google"
 msgstr "Roles changed by Google"
