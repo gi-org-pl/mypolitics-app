@@ -1,6 +1,6 @@
 import { Button } from "@gi-org-pl/athena";
 import { t } from "@lingui/core/macro";
-import { Link, useLocation } from "react-router";
+import { Link } from "react-router";
 import hamburgerIcon from "@/assets/vectors/hamburger-menu.svg";
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import { BUTTON_ICON_MASK_CLASS_NAME } from "@/constants/icon";
@@ -14,8 +14,6 @@ import type { HeaderProps } from "./Header.types";
 import { HeaderAccount } from "./HeaderAccount/HeaderAccount";
 import { HeaderLogo } from "./HeaderLogo/HeaderLogo";
 import { HeaderNav } from "./HeaderNav/HeaderNav";
-import { HeaderSubBrand } from "./HeaderSubBrand/HeaderSubBrand";
-import { isEduPath } from "./utils/isEduPath";
 import { useHeaderMenu } from "./utils/useHeaderMenu";
 import { useLogoPlayId } from "./utils/useLogoPlayId";
 
@@ -23,16 +21,14 @@ import { useLogoPlayId } from "./utils/useLogoPlayId";
 // view in the session (see `HeaderLogo`), and again each time the pointer
 // enters it or the focus reaches it, and rests on the blue logo after.
 // While a view gives way to another the bar is captured on its own, so it
-// stays put while the content under it moves. On the pages of the
-// educational section the logo is followed by the "Edu" sub-brand and leads
-// to that section's landing.
+// stays put while the content under it moves. The logo leads to the home
+// page on every page, the educational section's included.
 export const Header = ({ routeId }: HeaderProps) => {
   const { menuId, isOpen, menuRef, buttonRef, toggle, close } = useHeaderMenu();
   const isFirstVisit = useFirstViewVisit(routeId);
   const logo = useLogoPlayId(isFirstVisit ? routeId : undefined);
   const transitionStyle = usePageTransitionName(HEADER_TRANSITION_NAME);
   const isTransitionAllowed = useIsPageTransitionAllowed();
-  const isEdu = isEduPath(useLocation().pathname);
 
   return (
     <header
@@ -41,17 +37,14 @@ export const Header = ({ routeId }: HeaderProps) => {
     >
       <div className="mx-auto box-content flex max-w-300 items-center justify-between px-8 py-6">
         <Link
-          to={isEdu ? PATHS.edu : PATHS.home}
+          to={PATHS.home}
           viewTransition={isTransitionAllowed}
-          aria-label={
-            isEdu ? t`myPolitics Edu - strona główna` : t`Strona główna`
-          }
+          aria-label={t`Strona główna`}
           className={`flex items-center ${FOCUS_CLASS_NAME}`}
           onPointerEnter={logo.replay}
           onFocus={logo.replay}
         >
           <HeaderLogo playId={logo.playId} />
-          {isEdu && <HeaderSubBrand />}
         </Link>
 
         <div className="hidden items-center gap-3 md:flex">

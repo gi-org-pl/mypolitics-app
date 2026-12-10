@@ -8,6 +8,7 @@ export type HeaderNavEntry = {
   icon: string;
   iconClassName: string;
   external?: boolean;
+  isCurrent?: (pathname: string) => boolean; // for a section: its landing and every page under it
 };
 
 export type HeaderNavVariant = "bar" | "menu";

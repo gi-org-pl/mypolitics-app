@@ -11,7 +11,7 @@ const TERMS_PATH = "/terms";
 const UNKNOWN_PATH = "/nie-ma-takiej-strony";
 const POLLS_ADDRESS = "https://polls.mypolitics.pl";
 const OPEN_MENU_NAME = "Otwórz menu nawigacji";
-const NAVIGATION_LINKS = ["Debaty", "Sondaże", "Quizy"];
+const NAVIGATION_LINKS = ["Debaty", "Sondaże", "Quizy", "Edu"];
 const FOOTER_LINKS = ["Regulamin", "Prywatność", "O nas"];
 const NOT_FOUND_HEADING = /To jest błąd 404/;
 const TALL_WINDOW = { width: 1280, height: 1600 };
@@ -183,7 +183,7 @@ test.describe("Feature: Application shell", () => {
       await page.getByRole("button", { name: OPEN_MENU_NAME }).click();
     });
 
-    await test.step("Then they see the navigation links, quizzes first, and the way to sign in", async () => {
+    await test.step("Then they see the navigation links, Edu first, and the way to sign in", async () => {
       await expect(menu.getByRole("link")).toHaveText([
         ...[...NAVIGATION_LINKS].reverse(),
         "Zaloguj się",

@@ -49,15 +49,21 @@ const openMenu = () => {
 
 describe("<Header />", () => {
   describe("given a page of the educational section", () => {
-    it("adds the Edu sub-brand and links the logo to the section", () => {
+    it("shows the logo alone, linked to the home page", () => {
       renderHeader(PATHS.eduGuide);
 
-      const link = screen.getByRole("link", {
-        name: "myPolitics Edu - strona główna",
-      });
+      const link = screen.getByRole("link", { name: "Strona główna" });
 
-      expect(link).toHaveAttribute("href", PATHS.edu);
-      expect(link.querySelector("img")).toBeInTheDocument();
+      expect(link).toHaveAttribute("href", PATHS.home);
+      expect(link.querySelector("img")).not.toBeInTheDocument();
+    });
+
+    it("marks Edu as the current page in the navigation", () => {
+      renderHeader(PATHS.eduGuide);
+
+      expect(
+        within(getNavigations()[0]).getByRole("link", { current: "page" }),
+      ).toHaveAttribute("href", PATHS.edu);
     });
   });
 
@@ -87,7 +93,7 @@ describe("<Header />", () => {
       ).toHaveAttribute("href", PATHS.home);
     });
 
-    it("renders the navigation bar with debates, polls and quizzes in that order", () => {
+    it("renders the navigation bar with debates, polls, quizzes and Edu in that order", () => {
       renderHeader();
 
       const [bar] = getNavigations();
@@ -96,7 +102,7 @@ describe("<Header />", () => {
         within(bar)
           .getAllByRole("link")
           .map((link) => link.textContent),
-      ).toEqual(["Debaty", "Sondaże", "Quizy"]);
+      ).toEqual(["Debaty", "Sondaże", "Quizy", "Edu"]);
     });
 
     it("renders the menu button collapsed, with the menu closed", () => {
@@ -151,7 +157,7 @@ describe("<Header />", () => {
   });
 
   describe("when the menu button is clicked", () => {
-    it("opens the menu with quizzes first and debates last", () => {
+    it("opens the menu with Edu first and debates last", () => {
       renderHeader();
 
       const menu = openMenu();
@@ -160,7 +166,7 @@ describe("<Header />", () => {
         within(menu)
           .getAllByRole("link")
           .map((link) => link.textContent),
-      ).toEqual(["Quizy", "Sondaże", "Debaty"]);
+      ).toEqual(["Edu", "Quizy", "Sondaże", "Debaty"]);
     });
 
     it("marks the button as expanded and offers to close the menu", () => {

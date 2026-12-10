@@ -9,7 +9,7 @@ const HOME_PATH = "/";
 const EDU_PATH = "/edu";
 const GUIDE_PATH = "/edu/poradnik";
 const SURVEY_PATH = "/edu/demokracja-mlodych-2027";
-const EDU_HOME_LINK = "myPolitics Edu - strona główna";
+const HOME_LINK = "Strona główna";
 const FUNDING_LINK = "O projekcie (otwiera się w nowej karcie)";
 const NARROW_WINDOW = { width: 360, height: 740 };
 
@@ -38,7 +38,7 @@ test.describe("Feature: The educational section", () => {
       await expect(page).toHaveTitle("Quizy edukacyjne | myPolitics");
       await expect(getTitle(page, "Quizy Edukacyjne")).toBeVisible();
       await expect(
-        page.getByRole("banner").getByRole("link", { name: EDU_HOME_LINK }),
+        page.getByRole("banner").getByRole("link", { name: HOME_LINK }),
       ).toBeVisible();
       await expect(
         page.getByRole("link", { name: FUNDING_LINK }),
@@ -64,16 +64,24 @@ test.describe("Feature: The educational section", () => {
       ).toBeVisible();
     });
 
+    await test.step("Then the header's navigation marks Edu as the current page", async () => {
+      await expect(
+        page
+          .getByRole("banner")
+          .getByRole("navigation")
+          .getByRole("link", { name: "Edu" }),
+      ).toHaveAttribute("aria-current", "page");
+    });
+
     await test.step("When they follow the header's logo", async () => {
       await page
         .getByRole("banner")
-        .getByRole("link", { name: EDU_HOME_LINK })
+        .getByRole("link", { name: HOME_LINK })
         .click();
     });
 
-    await test.step("Then they are back on the section's landing", async () => {
-      await expect(page).toHaveURL(EDU_PATH);
-      await expect(getTitle(page, "Quizy Edukacyjne")).toBeVisible();
+    await test.step("Then they are back on the home page", async () => {
+      await expect(page).toHaveURL(HOME_PATH);
     });
   });
 
