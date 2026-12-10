@@ -25,12 +25,12 @@ describe("isTypingTarget()", () => {
     expect(isTypingTarget(area.firstElementChild)).toBe(true);
   });
 
-  it.each([
-    ["<button>1</button>"],
-    ["<div></div>"],
-  ])("is false for %s", (html) => {
-    expect(isTypingTarget(create(html))).toBe(false);
-  });
+  it.each([["<button>1</button>"], ["<div></div>"]])(
+    "is false for %s",
+    (html) => {
+      expect(isTypingTarget(create(html))).toBe(false);
+    },
+  );
 
   it("is false for no element, or the window", () => {
     expect(isTypingTarget(null)).toBe(false);

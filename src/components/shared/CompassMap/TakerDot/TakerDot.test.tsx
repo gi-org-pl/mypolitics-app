@@ -79,19 +79,19 @@ describe("<TakerDot />", () => {
   });
 
   describe("given any other fill", () => {
-    it.each([
-      undefined,
-      false,
-    ])("draws the dot without a ring for %j", (isOnDarkFill) => {
-      render(
-        <TakerDot position={at(-0.54, -0.34)} isOnDarkFill={isOnDarkFill} />,
-      );
+    it.each([undefined, false])(
+      "draws the dot without a ring for %j",
+      (isOnDarkFill) => {
+        render(
+          <TakerDot position={at(-0.54, -0.34)} isOnDarkFill={isOnDarkFill} />,
+        );
 
-      expect(screen.getByTestId("nolan-chart-dot")).not.toHaveClass(
-        "ring-2",
-        "ring-white",
-      );
-    });
+        expect(screen.getByTestId("nolan-chart-dot")).not.toHaveClass(
+          "ring-2",
+          "ring-white",
+        );
+      },
+    );
   });
 
   describe("given that the map draws a region in place of the halo", () => {

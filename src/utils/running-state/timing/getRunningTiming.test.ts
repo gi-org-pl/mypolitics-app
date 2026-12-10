@@ -78,16 +78,19 @@ describe("getRunningTiming()", () => {
       ["zero", 0],
       ["negative", -15],
       ["not a number", Number.NaN],
-    ])("gives nothing when the survey average is %s", (_name, averageFinishTime) => {
-      const timing = getTiming(
-        51,
-        repeat(9.2, 4),
-        createQuiz(averageFinishTime),
-      );
+    ])(
+      "gives nothing when the survey average is %s",
+      (_name, averageFinishTime) => {
+        const timing = getTiming(
+          51,
+          repeat(9.2, 4),
+          createQuiz(averageFinishTime),
+        );
 
-      expect(timing.timedQuestions).toBe(4);
-      expect(timing.minutesLeft).toBeUndefined();
-    });
+        expect(timing.timedQuestions).toBe(4);
+        expect(timing.minutesLeft).toBeUndefined();
+      },
+    );
 
     it("has no pace with no sample", () => {
       expect(getTiming(51, [], createQuiz(15))).toEqual({

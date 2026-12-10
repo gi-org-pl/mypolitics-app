@@ -34,15 +34,12 @@ describe("getPathPosition()", () => {
   });
 
   describe("given an empty or a missing trail", () => {
-    it.each([
-      [[]],
-      [undefined],
-      [null],
-      ["trail"],
-      [{ length: 1 }],
-    ])("returns nothing: %j", (trail) => {
-      expect(getPathPosition(trail as CompassPoint[])).toBeNull();
-    });
+    it.each([[[]], [undefined], [null], ["trail"], [{ length: 1 }]])(
+      "returns nothing: %j",
+      (trail) => {
+        expect(getPathPosition(trail as CompassPoint[])).toBeNull();
+      },
+    );
   });
 
   describe("given a last point whose x or y is not a number", () => {
@@ -54,9 +51,12 @@ describe("getPathPosition()", () => {
       [{ level: "moderate", quadrant: "topLeft", done: 4 }],
       [null],
       [undefined],
-    ])("returns nothing, and does not fall back to an earlier point: %j", (last) => {
-      expect(getPathPosition(withLast(last))).toBeNull();
-    });
+    ])(
+      "returns nothing, and does not fall back to an earlier point: %j",
+      (last) => {
+        expect(getPathPosition(withLast(last))).toBeNull();
+      },
+    );
   });
 
   it("does not change the trail it was given", () => {

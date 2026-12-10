@@ -97,10 +97,10 @@ describe("getPieSlices()", () => {
     expect(getPieSlices(counts as Counts)).toEqual([]);
   });
 
-  it.each([
-    undefined,
-    null,
-  ])("returns no slice and does not throw when the counts are %s", (counts) => {
-    expect(getPieSlices(counts as unknown as Counts)).toEqual([]);
-  });
+  it.each([undefined, null])(
+    "returns no slice and does not throw when the counts are %s",
+    (counts) => {
+      expect(getPieSlices(counts as unknown as Counts)).toEqual([]);
+    },
+  );
 });

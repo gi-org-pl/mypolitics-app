@@ -116,13 +116,16 @@ describe("<AdminQuizReview />", () => {
     it.each([
       [true, 1],
       [false, 0],
-    ])("passes on whether the author may be assigned (%s)", (canAssignOwner, count) => {
-      setup({ canAssignOwner });
+    ])(
+      "passes on whether the author may be assigned (%s)",
+      (canAssignOwner, count) => {
+        setup({ canAssignOwner });
 
-      expect(
-        screen.queryAllByRole("button", { name: "Przypisz autora" }),
-      ).toHaveLength(count);
-    });
+        expect(
+          screen.queryAllByRole("button", { name: "Przypisz autora" }),
+        ).toHaveLength(count);
+      },
+    );
   });
 
   describe("given a quiz sent back in this visit", () => {

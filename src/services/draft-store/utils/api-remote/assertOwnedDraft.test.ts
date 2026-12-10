@@ -50,14 +50,14 @@ describe("assertOwnedDraft()", () => {
   });
 
   describe("given a survey that is not a draft", () => {
-    it.each([
-      "PUBLISHED",
-      "READY_FOR_REVIEW",
-    ] as const)("rejects when it is %s", async (status) => {
-      await expect(
-        check(createApiReply(200, [quiz("s1", status)])),
-      ).rejects.toBeInstanceOf(OwnershipError);
-    });
+    it.each(["PUBLISHED", "READY_FOR_REVIEW"] as const)(
+      "rejects when it is %s",
+      async (status) => {
+        await expect(
+          check(createApiReply(200, [quiz("s1", status)])),
+        ).rejects.toBeInstanceOf(OwnershipError);
+      },
+    );
   });
 
   describe("given no session", () => {

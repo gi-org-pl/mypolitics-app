@@ -18,9 +18,12 @@ describe("isEmailAddress()", () => {
       ["jan.kowalski+quiz@poczta.onet.pl"],
       ["jan@sub.domena.example.com"],
       ["_@1.2"],
-    ])("accepts an address with one @, a local part and a domain with a dot: %s", (text) => {
-      expect(isEmailAddress(text)).toBe(true);
-    });
+    ])(
+      "accepts an address with one @, a local part and a domain with a dot: %s",
+      (text) => {
+        expect(isEmailAddress(text)).toBe(true);
+      },
+    );
 
     it.each([
       ["  biuro@mypolitics.pl"],
@@ -46,13 +49,12 @@ describe("isEmailAddress()", () => {
   });
 
   describe("given no address", () => {
-    it.each([
-      [""],
-      [" "],
-      ["\n\t  "],
-    ])("rejects an empty text and a text of only space: %j", (text) => {
-      expect(isEmailAddress(text)).toBe(false);
-    });
+    it.each([[""], [" "], ["\n\t  "]])(
+      "rejects an empty text and a text of only space: %j",
+      (text) => {
+        expect(isEmailAddress(text)).toBe(false);
+      },
+    );
 
     it.each([
       ["biuro"],
@@ -60,9 +62,12 @@ describe("isEmailAddress()", () => {
       ["@mypolitics.pl"],
       ["biuro@"],
       ["@"],
-    ])("rejects a text with no @, nothing before it or nothing after it: %s", (text) => {
-      expect(isEmailAddress(text)).toBe(false);
-    });
+    ])(
+      "rejects a text with no @, nothing before it or nothing after it: %s",
+      (text) => {
+        expect(isEmailAddress(text)).toBe(false);
+      },
+    );
   });
 
   describe("given whitespace inside", () => {
@@ -72,9 +77,12 @@ describe("isEmailAddress()", () => {
       ["jan@poczta .pl"],
       ["jan@poczta.pl\njan@poczta.pl"],
       ["jan@\tpoczta.pl"],
-    ])("rejects a space inside, as in a pasted name with an address: %j", (text) => {
-      expect(isEmailAddress(text)).toBe(false);
-    });
+    ])(
+      "rejects a space inside, as in a pasted name with an address: %j",
+      (text) => {
+        expect(isEmailAddress(text)).toBe(false);
+      },
+    );
   });
 
   describe("given more than one address", () => {
@@ -95,9 +103,12 @@ describe("isEmailAddress()", () => {
       ["biuro@mypolitics.pl."],
       ["biuro@mypolitics..pl"],
       ["biuro@."],
-    ])("rejects a domain with no dot, a dot at its start or end, and two dots in a row: %s", (text) => {
-      expect(isEmailAddress(text)).toBe(false);
-    });
+    ])(
+      "rejects a domain with no dot, a dot at its start or end, and two dots in a row: %s",
+      (text) => {
+        expect(isEmailAddress(text)).toBe(false);
+      },
+    );
   });
 
   describe("given a long text", () => {

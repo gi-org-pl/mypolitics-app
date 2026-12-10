@@ -297,20 +297,23 @@ describe("<SurveyPage />", () => {
     it.each([
       [false, 1],
       [true, 0],
-    ])("with reduced motion %s, reveals the result with %i view transitions", async (isReduced, count) => {
-      stubReducedMotion(isReduced);
-      const transitions = stubViewTransitions();
+    ])(
+      "with reduced motion %s, reveals the result with %i view transitions",
+      async (isReduced, count) => {
+        stubReducedMotion(isReduced);
+        const transitions = stubViewTransitions();
 
-      try {
-        await finishLoader();
+        try {
+          await finishLoader();
 
-        expect(screen.getByText(RESULT_PAGE)).toBeInTheDocument();
-        expect(transitions.start).toHaveBeenCalledTimes(count);
-      } finally {
-        transitions.restore();
-        vi.unstubAllGlobals();
-      }
-    });
+          expect(screen.getByText(RESULT_PAGE)).toBeInTheDocument();
+          expect(transitions.start).toHaveBeenCalledTimes(count);
+        } finally {
+          transitions.restore();
+          vi.unstubAllGlobals();
+        }
+      },
+    );
   });
 
   describe("when the result of a taker who joins a comparison is calculated", () => {

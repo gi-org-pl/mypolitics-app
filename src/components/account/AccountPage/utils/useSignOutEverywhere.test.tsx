@@ -37,19 +37,19 @@ describe("useSignOutEverywhere()", () => {
   });
 
   describe("given the sessions end", () => {
-    it.each([
-      "done",
-      "signed-out",
-    ])("reads the session again and closes (%s)", async (kind) => {
-      const signOutEverywhere = vi.fn().mockResolvedValue({ kind });
-      const { result, value } = renderAction(signOutEverywhere);
+    it.each(["done", "signed-out"])(
+      "reads the session again and closes (%s)",
+      async (kind) => {
+        const signOutEverywhere = vi.fn().mockResolvedValue({ kind });
+        const { result, value } = renderAction(signOutEverywhere);
 
-      await act(() => result.current.confirm());
+        await act(() => result.current.confirm());
 
-      expect(signOutEverywhere).toHaveBeenCalledOnce();
-      expect(value.refresh).toHaveBeenCalledOnce();
-      expect(result.current).toMatchObject({ isOpen: false, isBusy: false });
-    });
+        expect(signOutEverywhere).toHaveBeenCalledOnce();
+        expect(value.refresh).toHaveBeenCalledOnce();
+        expect(result.current).toMatchObject({ isOpen: false, isBusy: false });
+      },
+    );
   });
 
   describe("given the sessions do not end", () => {

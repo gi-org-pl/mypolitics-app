@@ -40,16 +40,15 @@ describe("getHashTarget()", () => {
   });
 
   describe("given no hash, an empty one or one that names nothing", () => {
-    it.each([
-      "/privacy",
-      "/privacy#",
-      "/privacy#nie-ma",
-    ])("returns nothing at %s", (address) => {
-      addSection("cele");
-      window.history.replaceState(null, "", address);
+    it.each(["/privacy", "/privacy#", "/privacy#nie-ma"])(
+      "returns nothing at %s",
+      (address) => {
+        addSection("cele");
+        window.history.replaceState(null, "", address);
 
-      expect(getHashTarget()).toBeNull();
-    });
+        expect(getHashTarget()).toBeNull();
+      },
+    );
   });
 
   describe("given a hash that cannot be decoded", () => {

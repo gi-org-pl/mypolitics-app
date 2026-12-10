@@ -63,19 +63,22 @@ describe("QUIZ_PROJECT_IDS", () => {
     ["unset", undefined],
     ["empty", ""],
     ["anything but true", "1"],
-  ])("holds the quizzes of the API only when VITE_QUIZ_MOCKS is %s", async (_, value) => {
-    const { QUIZ_PROJECT_IDS, MOCKED_QUIZ_PROJECT_IDS } =
-      await loadSlugs(value);
+  ])(
+    "holds the quizzes of the API only when VITE_QUIZ_MOCKS is %s",
+    async (_, value) => {
+      const { QUIZ_PROJECT_IDS, MOCKED_QUIZ_PROJECT_IDS } =
+        await loadSlugs(value);
 
-    expect(QUIZ_PROJECT_IDS).toEqual(API_QUIZ_PROJECT_IDS);
-    expect(
-      Object.keys(MOCKED_QUIZ_PROJECT_IDS).filter(
-        (slug) => slug in QUIZ_PROJECT_IDS,
-      ),
-    ).toEqual([]);
-    expect(QUIZ_PROJECT_IDS).not.toHaveProperty("wyborczy-2023");
-    expect(QUIZ_PROJECT_IDS).not.toHaveProperty("warszawski-radar-wyborczy");
-  });
+      expect(QUIZ_PROJECT_IDS).toEqual(API_QUIZ_PROJECT_IDS);
+      expect(
+        Object.keys(MOCKED_QUIZ_PROJECT_IDS).filter(
+          (slug) => slug in QUIZ_PROJECT_IDS,
+        ),
+      ).toEqual([]);
+      expect(QUIZ_PROJECT_IDS).not.toHaveProperty("wyborczy-2023");
+      expect(QUIZ_PROJECT_IDS).not.toHaveProperty("warszawski-radar-wyborczy");
+    },
+  );
 
   it("mocks the four electoral, the four worldview and the three social quizzes, each by the slug of the home page or its own", async () => {
     const { MOCKED_QUIZ_PROJECT_IDS } = await loadSlugs("true");
@@ -277,16 +280,19 @@ describe("the constants of the survey session", () => {
         "an https address with space around it",
         "  https://link.mypolitics.test/send\n",
       ],
-    ])("is on when VITE_RESULTS_EMAIL_URL is %s, and keeps the address trimmed", async (_, value) => {
-      const constants = await loadConstants(value);
+    ])(
+      "is on when VITE_RESULTS_EMAIL_URL is %s, and keeps the address trimmed",
+      async (_, value) => {
+        const constants = await loadConstants(value);
 
-      expect(constants.RESULT_LINK_URL).toBe(
-        "https://link.mypolitics.test/send",
-      );
-      expect(constants.SURVEY_SESSION_CONFIG).toEqual({
-        isEmailSendingSetUp: true,
-      });
-    });
+        expect(constants.RESULT_LINK_URL).toBe(
+          "https://link.mypolitics.test/send",
+        );
+        expect(constants.SURVEY_SESSION_CONFIG).toEqual({
+          isEmailSendingSetUp: true,
+        });
+      },
+    );
 
     it("gives the request for the link ten seconds", () => {
       expect(RESULT_LINK_TIMEOUT_MS).toBe(10_000);

@@ -8,17 +8,14 @@ const getNumbers = (path: string) =>
 
 describe("getLogoPiecePath()", () => {
   describe("given every piece of the sign where it lies at rest", () => {
-    it.each(
-      LOGO_REST_PIECES,
-    )("writes the outline of the brand file for $id, character for character", ({
-      row,
-      side,
-      d,
-    }) => {
-      const { top, gapAtRest } = LOGO_ROWS[row];
+    it.each(LOGO_REST_PIECES)(
+      "writes the outline of the brand file for $id, character for character",
+      ({ row, side, d }) => {
+        const { top, gapAtRest } = LOGO_ROWS[row];
 
-      expect(getLogoPiecePath({ side, top, gapStart: gapAtRest })).toBe(d);
-    });
+        expect(getLogoPiecePath({ side, top, gapStart: gapAtRest })).toBe(d);
+      },
+    );
   });
 
   describe("given an axis whose gap moved", () => {

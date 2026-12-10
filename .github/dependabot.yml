@@ -10,15 +10,15 @@ updates:
       interval: daily
     groups:
       dependencies:
-        patterns: ['*']
-        update-types: ['minor', 'patch']
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
     ignore:
       - dependency-name: typescript
-        update-types: ['version-update:semver-major']
-      - dependency-name: '@types/node'
-        update-types: ['version-update:semver-major']
-      - dependency-name: '@testing-library/jest-dom'
-        update-types: ['version-update:semver-major']
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@testing-library/jest-dom"
+        update-types: ["version-update:semver-major"]
     cooldown:
       default-days: 7
   - package-ecosystem: github-actions
@@ -27,7 +27,7 @@ updates:
       interval: daily
     groups:
       dependencies:
-        patterns: ['*']
-        update-types: ['minor', 'patch']
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
     cooldown:
       default-days: 7

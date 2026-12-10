@@ -16,19 +16,19 @@ Project is using tools in versions listed below:
 
 Project's main dependencies are listed below.
 
-| Dependency   | Version |
-| -------      | ------- |
-| Vite         | ^7.2    |
-| React        | ^19.x   |
-| Tailwind CSS | ^4.x    |
-| Vitest       | ^4.x    |
-| Playwright   | ^1.x    |
-| Zod          | ^4.x    |
-| Axios        | ^1.x    |
-| Zustand      | ^5.x    |
-| Storybook    | ^10.x   |
-| Lingui       | ^6.x    |
-| @gi-org-pl/athena | ^1.x |
+| Dependency        | Version |
+| ----------------- | ------- |
+| Vite              | ^7.2    |
+| React             | ^19.x   |
+| Tailwind CSS      | ^4.x    |
+| Vitest            | ^4.x    |
+| Playwright        | ^1.x    |
+| Zod               | ^4.x    |
+| Axios             | ^1.x    |
+| Zustand           | ^5.x    |
+| Storybook         | ^10.x   |
+| Lingui            | ^6.x    |
+| @gi-org-pl/athena | ^1.x    |
 
 ### Package descriptions
 
@@ -108,17 +108,17 @@ The unit tests use fakes of the client (`src/utils/vitest/auth/`), the stories a
 
 The app is configured at build time with Vite variables. Every variable is optional: a variable that is unset, empty or blank falls back to its default.
 
-| Variable                 | Default                         | What it sets |
-| ------------------------ | ------------------------------- | ------------ |
-| `VITE_API_URL`           | `https://api.mypolitics.pl/api` | Base address of the myPolitics API, without a trailing slash. The default is `DEFAULT_API_URL` in `src/constants/api.ts` |
-| `VITE_RESULTS_EMAIL_URL` | none - the e-mail card is off   | Full `https` address of the endpoint that e-mails a taker the link to their results; the request is posted to it as it is. With it, the questionnaire shows the e-mail card after demographics. Without it, or with a value that is not an `https` address, the card is left out and no request is made. Read into `RESULT_LINK_URL` in `src/constants/survey.ts` |
-| `VITE_ANSWER_COUNTS_URL` | none - the stats card is off    | Full `http` or `https` address of the source of answer counts for the stats chart checkpoint; it is asked with `GET` and the query parameter `surveyId`, once per quiz and page load. With it, the questionnaire can show the stats chart card after an answer on the rare side. Without it, or with a value that is not an absolute web address, nothing is requested and the card never appears. No endpoint serves the counts yet. Read in `getAnswerCounts` in `src/services/api/client/getAnswerCounts.ts` |
-| `VITE_GTM_ID`            | none - no analytics             | The Google Tag Manager container, `GTM-` and letters or digits. With it, the app loads Google Tag Manager - and through it Google Analytics 4 - for a person who allowed analytics in the cookie settings, and never before. Without it, or with a value that is not a container identifier, nothing is loaded whatever the choice. The dev site's build does not set it, so the dev site loads no analytics and never sends to the production container. Read into `GTM_ID` in `src/constants/analytics.ts` |
-| `VITE_TURNSTILE_SITE_KEY` | none - no captcha             | The public site key of the Cloudflare Turnstile widget of the registration (`/sign-up`). With it, the form loads Cloudflare's script, shows the widget and sends its token as `captchaToken`; without it, there is no widget and no token (the API must then not require one). The secret key stays with the API. Read into `TURNSTILE_SITE_KEY` in `src/constants/auth.ts` |
-| `VITE_NOINDEX`           | off - the site may be indexed   | Keeps the build out of search engines, as the dev site is. Any value other than blank, `false` or `0` turns it on: every page then carries `<meta name="robots" content="noindex, nofollow">`, and the build writes a `robots.txt` that disallows everything and no `sitemap.xml`. Off, the build writes a `robots.txt` that allows crawling and names the sitemap, and a `sitemap.xml` of the indexable pages. Read into `SITE_NOINDEX` in `src/constants/document.ts`, and in `react-router.config.ts` for the files |
-| `VITE_SITE_URL`          | `https://mypolitics.pl`         | The address of the site this build is served at: canonical links, `og:url`, the share image and the sitemap name their pages under it. Only its origin is used (scheme, host and port; a path or a trailing slash is dropped). A value that is not an `http` or `https` address counts as unset. The dev site is built with `https://dev.mypolitics.pl`. Read into `SITE_URL` in `src/constants/document.ts`, and in `react-router.config.ts` for the sitemap |
-| `VITE_QUIZ_MOCKS`        | none - no mocks                 | `true` turns on the mocks of whole quizzes: the quizzes of the old site that are not in the API yet (`TEMPORARY_MOCKED_QUIZZES` in `src/services/api/temporary-quiz-data/`) are answered in the browser in the shapes of the API - their project, survey, result sections and results - and their slugs are added to `QUIZ_PROJECT_IDS`. Every other request goes to the API. Any other value leaves the mock out of the build. On in `yarn dev` (`.env.development`), on the dev site and in the build the end-to-end tests run against (`playwright.config.ts`); never set it for a production build. Each mocked quiz is an upload bundle in `src/services/api/temporary-quiz-data/quiz-bundle-<slug>.json`, made from the data of the old site by `UPDATE_QUIZ_BUNDLES=true yarn vitest run src/services/api/utils/quiz-bundle/toQuizBundle.test.ts`. Read in `src/services/api/client/apiClient.ts` and `src/constants/survey.ts` |
-| `VITE_EDITOR`            | none - no editor                | `true` turns on the quiz editor while it is being built: the pages `/editor/{draftId}` (and, as they come, `/editor`, `/editor/new`, `/editor/{draftId}/try`). Any other value leaves them answering with the 404 page. On in `yarn dev` (`.env.development`), on the dev site and in the build the end-to-end tests and the screenshots run against; not in a production build. Read by `isEditorEnabled` in `src/utils/editor/` |
+| Variable                  | Default                         | What it sets                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| ------------------------- | ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `VITE_API_URL`            | `https://api.mypolitics.pl/api` | Base address of the myPolitics API, without a trailing slash. The default is `DEFAULT_API_URL` in `src/constants/api.ts`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `VITE_RESULTS_EMAIL_URL`  | none - the e-mail card is off   | Full `https` address of the endpoint that e-mails a taker the link to their results; the request is posted to it as it is. With it, the questionnaire shows the e-mail card after demographics. Without it, or with a value that is not an `https` address, the card is left out and no request is made. Read into `RESULT_LINK_URL` in `src/constants/survey.ts`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `VITE_ANSWER_COUNTS_URL`  | none - the stats card is off    | Full `http` or `https` address of the source of answer counts for the stats chart checkpoint; it is asked with `GET` and the query parameter `surveyId`, once per quiz and page load. With it, the questionnaire can show the stats chart card after an answer on the rare side. Without it, or with a value that is not an absolute web address, nothing is requested and the card never appears. No endpoint serves the counts yet. Read in `getAnswerCounts` in `src/services/api/client/getAnswerCounts.ts`                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `VITE_GTM_ID`             | none - no analytics             | The Google Tag Manager container, `GTM-` and letters or digits. With it, the app loads Google Tag Manager - and through it Google Analytics 4 - for a person who allowed analytics in the cookie settings, and never before. Without it, or with a value that is not a container identifier, nothing is loaded whatever the choice. The dev site's build does not set it, so the dev site loads no analytics and never sends to the production container. Read into `GTM_ID` in `src/constants/analytics.ts`                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| `VITE_TURNSTILE_SITE_KEY` | none - no captcha               | The public site key of the Cloudflare Turnstile widget of the registration (`/sign-up`). With it, the form loads Cloudflare's script, shows the widget and sends its token as `captchaToken`; without it, there is no widget and no token (the API must then not require one). The secret key stays with the API. Read into `TURNSTILE_SITE_KEY` in `src/constants/auth.ts`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| `VITE_NOINDEX`            | off - the site may be indexed   | Keeps the build out of search engines, as the dev site is. Any value other than blank, `false` or `0` turns it on: every page then carries `<meta name="robots" content="noindex, nofollow">`, and the build writes a `robots.txt` that disallows everything and no `sitemap.xml`. Off, the build writes a `robots.txt` that allows crawling and names the sitemap, and a `sitemap.xml` of the indexable pages. Read into `SITE_NOINDEX` in `src/constants/document.ts`, and in `react-router.config.ts` for the files                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `VITE_SITE_URL`           | `https://mypolitics.pl`         | The address of the site this build is served at: canonical links, `og:url`, the share image and the sitemap name their pages under it. Only its origin is used (scheme, host and port; a path or a trailing slash is dropped). A value that is not an `http` or `https` address counts as unset. The dev site is built with `https://dev.mypolitics.pl`. Read into `SITE_URL` in `src/constants/document.ts`, and in `react-router.config.ts` for the sitemap                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `VITE_QUIZ_MOCKS`         | none - no mocks                 | `true` turns on the mocks of whole quizzes: the quizzes of the old site that are not in the API yet (`TEMPORARY_MOCKED_QUIZZES` in `src/services/api/temporary-quiz-data/`) are answered in the browser in the shapes of the API - their project, survey, result sections and results - and their slugs are added to `QUIZ_PROJECT_IDS`. Every other request goes to the API. Any other value leaves the mock out of the build. On in `yarn dev` (`.env.development`), on the dev site and in the build the end-to-end tests run against (`playwright.config.ts`); never set it for a production build. Each mocked quiz is an upload bundle in `src/services/api/temporary-quiz-data/quiz-bundle-<slug>.json`, made from the data of the old site by `UPDATE_QUIZ_BUNDLES=true yarn vitest run src/services/api/utils/quiz-bundle/toQuizBundle.test.ts`. Read in `src/services/api/client/apiClient.ts` and `src/constants/survey.ts` |
+| `VITE_EDITOR`             | none - no editor                | `true` turns on the quiz editor while it is being built: the pages `/editor/{draftId}` (and, as they come, `/editor`, `/editor/new`, `/editor/{draftId}/try`). Any other value leaves them answering with the 404 page. On in `yarn dev` (`.env.development`), on the dev site and in the build the end-to-end tests and the screenshots run against; not in a production build. Read by `isEditorEnabled` in `src/utils/editor/`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 
 Vite reads the variables when `yarn dev` or `yarn build` starts, so a change needs a restart or a new build. Set them in the environment of the command:
 
@@ -187,11 +187,11 @@ After the build, `buildEnd` in `react-router.config.ts` writes `build/client/rob
 
 Set up once, outside this repository, by an administrator:
 
-| Where | What |
-| ----- | ---- |
+| Where                      | What                                                                                                                                                                              |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Repository settings, Pages | Source: "GitHub Actions". Custom domain: `dev.mypolitics.pl` (a `CNAME` file in the build is ignored for this kind of deployment). "Enforce HTTPS" once the certificate is issued |
-| DNS of `mypolitics.pl` | `dev` as a `CNAME` to `gi-org-pl.github.io`, not proxied |
-| The API | `https://dev.mypolitics.pl` among the origins the API allows. Without it the browser refuses the API's answers and no quiz loads |
+| DNS of `mypolitics.pl`     | `dev` as a `CNAME` to `gi-org-pl.github.io`, not proxied                                                                                                                          |
+| The API                    | `https://dev.mypolitics.pl` among the origins the API allows. Without it the browser refuses the API's answers and no quiz loads                                                  |
 
 ## Testing
 
@@ -256,15 +256,15 @@ The address analytics sees never holds the identifier of a result (a key to it),
 
 Events are sent with `useTrackEvent` (`src/utils/analytics/`), never straight to `window.dataLayer`. An event carries at most the slug of the quiz or the way a sign-in went - never an answer, a result, its identifier or anything about the person (no address, name, token or account identifier).
 
-| Event | When | Parameters | Legacy event |
-| --- | --- | --- | --- |
-| `quiz_view` | a quiz is read and shown | `quiz` | `quiz_view` |
-| `survey_finish` | the result of a quiz is calculated | `quiz` | `survey_finish` |
-| `results_view` | a result page is opened | none (the legacy event sent the result identifier) | `results_view` |
-| `sign_in_complete` | a sign-in ends: with a password on the sign-in card (page or dialog), or with Google once the person is back on the site | `method`: `password` or `google` (`signedInWith` of the account) | - |
-| `sign_up_submitted` | the API accepted a registration form (202) | none | - |
-| `email_verified` | an address was confirmed with the link of its e-mail | none | - |
-| `password_reset_completed` | a new password was set with the link of its e-mail | none | - |
+| Event                      | When                                                                                                                     | Parameters                                                       | Legacy event    |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------- | --------------- |
+| `quiz_view`                | a quiz is read and shown                                                                                                 | `quiz`                                                           | `quiz_view`     |
+| `survey_finish`            | the result of a quiz is calculated                                                                                       | `quiz`                                                           | `survey_finish` |
+| `results_view`             | a result page is opened                                                                                                  | none (the legacy event sent the result identifier)               | `results_view`  |
+| `sign_in_complete`         | a sign-in ends: with a password on the sign-in card (page or dialog), or with Google once the person is back on the site | `method`: `password` or `google` (`signedInWith` of the account) | -               |
+| `sign_up_submitted`        | the API accepted a registration form (202)                                                                               | none                                                             | -               |
+| `email_verified`           | an address was confirmed with the link of its e-mail                                                                     | none                                                             | -               |
+| `password_reset_completed` | a new password was set with the link of its e-mail                                                                       | none                                                             | -               |
 
 ## Internationalization
 
@@ -294,6 +294,7 @@ Each file starts with a front matter block of `key: value` lines:
 
 ```md
 ---
+
 title: Regulamin serwisu
 version: "1.1"
 lastUpdated: 2026-12-01

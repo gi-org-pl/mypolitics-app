@@ -6,11 +6,12 @@ import { isRefusal } from "./isRefusal";
 
 describe("isRefusal()", () => {
   describe("given a reply with a 4xx status other than 404", () => {
-    it.each([
-      400, 401, 403, 409, 422, 429, 499,
-    ])("returns true for %i", (status) => {
-      expect(isRefusal({ kind: ApiFailureKind.Http, status })).toBe(true);
-    });
+    it.each([400, 401, 403, 409, 422, 429, 499])(
+      "returns true for %i",
+      (status) => {
+        expect(isRefusal({ kind: ApiFailureKind.Http, status })).toBe(true);
+      },
+    );
   });
 
   describe("given a 404", () => {

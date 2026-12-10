@@ -766,33 +766,32 @@ describe("<SurveyQuestionnaireSession />", () => {
       expect(createResult).not.toHaveBeenCalled();
     });
 
-    it.each([
-      ["13"],
-      ["16"],
-      ["17"],
-    ])("shows results calculation after demographics for a taker who picked an age under 18: %s", (age) => {
-      const given = renderScreen(
-        onQuestion(ALL_DONE, { demographics: { ...ADULT, age } }),
-      );
+    it.each([["13"], ["16"], ["17"]])(
+      "shows results calculation after demographics for a taker who picked an age under 18: %s",
+      (age) => {
+        const given = renderScreen(
+          onQuestion(ALL_DONE, { demographics: { ...ADULT, age } }),
+        );
 
-      fireEvent.click(getResultsButton());
+        fireEvent.click(getResultsButton());
 
-      expect(given.getSession().phase).toBe("results-calculation");
-      expect(queryEmailCard()).not.toBeInTheDocument();
-      expect(screen.getByText(WAITING)).toBeVisible();
+        expect(given.getSession().phase).toBe("results-calculation");
+        expect(queryEmailCard()).not.toBeInTheDocument();
+        expect(screen.getByText(WAITING)).toBeVisible();
 
-      given.unmount();
+        given.unmount();
 
-      // Whichever button demographics is left with.
-      const skipped = renderScreen(
-        onQuestion(ALL_DONE, { demographics: { age } }),
-      );
+        // Whichever button demographics is left with.
+        const skipped = renderScreen(
+          onQuestion(ALL_DONE, { demographics: { age } }),
+        );
 
-      fireEvent.click(getSkipButton());
+        fireEvent.click(getSkipButton());
 
-      expect(skipped.getSession().phase).toBe("results-calculation");
-      expect(queryEmailCard()).not.toBeInTheDocument();
-    });
+        expect(skipped.getSession().phase).toBe("results-calculation");
+        expect(queryEmailCard()).not.toBeInTheDocument();
+      },
+    );
 
     it("shows the card for a taker of 18", () => {
       const { getSession } = renderScreen(

@@ -210,21 +210,19 @@ describe("<SurveyCategorySelect />", () => {
   });
 
   describe("given an invalid maxSelection", () => {
-    it.each([
-      0,
-      -1,
-      2.5,
-      Number.NaN,
-    ])("falls back to 3 for %d", (maxSelection) => {
-      renderSelect({
-        maxSelection,
-        selectedIds: ["worldview", "system", "economy"],
-      });
+    it.each([0, -1, 2.5, Number.NaN])(
+      "falls back to 3 for %d",
+      (maxSelection) => {
+        renderSelect({
+          maxSelection,
+          selectedIds: ["worldview", "system", "economy"],
+        });
 
-      expect(screen.getByText(DEFAULT_PROMPT)).toBeInTheDocument();
-      expect(getRow("Gospodarka")).toBeEnabled();
-      expect(getRow("Ekologia")).toBeDisabled();
-    });
+        expect(screen.getByText(DEFAULT_PROMPT)).toBeInTheDocument();
+        expect(getRow("Gospodarka")).toBeEnabled();
+        expect(getRow("Ekologia")).toBeDisabled();
+      },
+    );
   });
 
   describe("given an id in selectedIds that matches no category", () => {

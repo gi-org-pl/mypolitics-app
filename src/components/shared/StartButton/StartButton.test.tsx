@@ -59,13 +59,16 @@ describe("<StartButton />", () => {
     it.each([
       ["pill", renderPill],
       ["round", renderRound],
-    ])("draws the bars in the %s and lets it sink when pressed", (_, render) => {
-      stubReducedMotion(false);
-      const { container } = render();
+    ])(
+      "draws the bars in the %s and lets it sink when pressed",
+      (_, render) => {
+        stubReducedMotion(false);
+        const { container } = render();
 
-      expect(getBars(container)).toBeInTheDocument();
-      expect(container.querySelector("[class*='scale-96']")).not.toBeNull();
-    });
+        expect(getBars(container)).toBeInTheDocument();
+        expect(container.querySelector("[class*='scale-96']")).not.toBeNull();
+      },
+    );
   });
 
   describe("given the visitor asked the system for less motion", () => {

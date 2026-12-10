@@ -58,21 +58,20 @@ describe("<QuestionRow />", () => {
     it.each([
       ["democracy", Agreement.Agree, "Zgodność"],
       ["future", Agreement.Disagree, "Niezgodność"],
-    ] as [
-      string,
-      Agreement,
-      string,
-    ][])("tints the card and marks the question, read out as a word: %s is %s", (questionId, agreement, word) => {
-      const { container } = renderRow(withFriend(questionId));
+    ] as [string, Agreement, string][])(
+      "tints the card and marks the question, read out as a word: %s is %s",
+      (questionId, agreement, word) => {
+        const { container } = renderRow(withFriend(questionId));
 
-      expect(findCompared(friendQuestions, questionId).agreement).toBe(
-        agreement,
-      );
-      expect(container.firstElementChild).toHaveClass(
-        ROW_TINT_CLASS_NAMES[agreement],
-      );
-      expect(screen.getByRole("img", { name: word })).toHaveClass("size-6");
-    });
+        expect(findCompared(friendQuestions, questionId).agreement).toBe(
+          agreement,
+        );
+        expect(container.firstElementChild).toHaveClass(
+          ROW_TINT_CLASS_NAMES[agreement],
+        );
+        expect(screen.getByRole("img", { name: word })).toHaveClass("size-6");
+      },
+    );
 
     it("neither tints nor marks a question that cannot be compared, and says so in words", () => {
       const { container } = renderRow(withFriend("rents"));

@@ -20,15 +20,12 @@ describe("getVisibleRows()", () => {
   });
 
   describe("given a number below 1, or not a whole number", () => {
-    it.each([
-      0,
-      -2,
-      2.5,
-      Number.NaN,
-      Number.POSITIVE_INFINITY,
-    ])("returns the default for %s", (visibleRows) => {
-      expect(getVisibleRows(visibleRows)).toBe(DEFAULT_VISIBLE_ROWS);
-    });
+    it.each([0, -2, 2.5, Number.NaN, Number.POSITIVE_INFINITY])(
+      "returns the default for %s",
+      (visibleRows) => {
+        expect(getVisibleRows(visibleRows)).toBe(DEFAULT_VISIBLE_ROWS);
+      },
+    );
   });
 
   describe("given a value that is not a number", () => {

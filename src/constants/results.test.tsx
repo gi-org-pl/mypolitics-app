@@ -45,33 +45,35 @@ describe("MATCH_BAND_COLORS", () => {
     );
   });
 
-  it.each(
-    Object.entries(MATCH_BAND_COLORS),
-  )("holds a colour the bar accepts and draws for the %s band", (band, color) => {
-    renderWithI18n(
-      <UniversalAxis
-        start={{
-          orientation: { id: band, type: "ideology", name: band, color },
-          value: 60,
-        }}
-        marker={false}
-      />,
-    );
+  it.each(Object.entries(MATCH_BAND_COLORS))(
+    "holds a colour the bar accepts and draws for the %s band",
+    (band, color) => {
+      renderWithI18n(
+        <UniversalAxis
+          start={{
+            orientation: { id: band, type: "ideology", name: band, color },
+            value: 60,
+          }}
+          marker={false}
+        />,
+      );
 
-    expect(
-      screen
-        .getByTestId("universal-axis-fill-start")
-        .style.getPropertyValue("--axis-color"),
-    ).toBe(color);
-  });
+      expect(
+        screen
+          .getByTestId("universal-axis-fill-start")
+          .style.getPropertyValue("--axis-color"),
+      ).toBe(color);
+    },
+  );
 
-  it.each(
-    Object.entries(TOKENS),
-  )("mirrors the Athena palette token for the %s band", (band, token) => {
-    expect(MATCH_BAND_COLORS[band as keyof typeof TOKENS]).toBe(
-      getTokenValue(token),
-    );
-  });
+  it.each(Object.entries(TOKENS))(
+    "mirrors the Athena palette token for the %s band",
+    (band, token) => {
+      expect(MATCH_BAND_COLORS[band as keyof typeof TOKENS]).toBe(
+        getTokenValue(token),
+      );
+    },
+  );
 });
 
 const QUADRANT_TOKENS = {
@@ -104,28 +106,28 @@ describe("DEFAULT_COMPASS_QUADRANTS", () => {
     expect(new Set(colors).size).toBe(colors.length);
   });
 
-  it.each(
-    Object.entries(DEFAULT_COMPASS_QUADRANTS),
-  )("holds a colour the map accepts and draws for the %s corner", (corner, {
-    color,
-  }) => {
-    renderWithI18n(
-      <CompassMap quadrants={DEFAULT_COMPASS_QUADRANTS} position={null} />,
-    );
+  it.each(Object.entries(DEFAULT_COMPASS_QUADRANTS))(
+    "holds a colour the map accepts and draws for the %s corner",
+    (corner, { color }) => {
+      renderWithI18n(
+        <CompassMap quadrants={DEFAULT_COMPASS_QUADRANTS} position={null} />,
+      );
 
-    const quadrant = screen.getByTestId(`nolan-chart-quadrant-${corner}`);
+      const quadrant = screen.getByTestId(`nolan-chart-quadrant-${corner}`);
 
-    expect(quadrant.style.getPropertyValue("--nolan-color")).toBe(color);
-    expect(quadrant).toHaveClass("bg-(--nolan-color)/10");
-  });
+      expect(quadrant.style.getPropertyValue("--nolan-color")).toBe(color);
+      expect(quadrant).toHaveClass("bg-(--nolan-color)/10");
+    },
+  );
 
-  it.each(
-    Object.entries(QUADRANT_TOKENS),
-  )("mirrors the Tailwind palette token for the %s corner", (corner, token) => {
-    expect(
-      DEFAULT_COMPASS_QUADRANTS[corner as keyof typeof QUADRANT_TOKENS].color,
-    ).toBe(getPaletteValue(token));
-  });
+  it.each(Object.entries(QUADRANT_TOKENS))(
+    "mirrors the Tailwind palette token for the %s corner",
+    (corner, token) => {
+      expect(
+        DEFAULT_COMPASS_QUADRANTS[corner as keyof typeof QUADRANT_TOKENS].color,
+      ).toBe(getPaletteValue(token));
+    },
+  );
 });
 
 describe("RESULT_MODULE_TYPES", () => {
@@ -303,15 +305,16 @@ describe("RESULT_MODULE_VALUE_DEFINITIONS", () => {
     }
   });
 
-  it.each(
-    Object.entries(RESULT_MODULE_VALUE_DEFINITIONS),
-  )("gives %s a default that its own definition reads as itself, or none", (_, definition) => {
-    expect(
-      "fallback" in definition
-        ? readValue(definition, definition.fallback)
-        : readValue(definition),
-    ).toBe("fallback" in definition ? definition.fallback : undefined);
-  });
+  it.each(Object.entries(RESULT_MODULE_VALUE_DEFINITIONS))(
+    "gives %s a default that its own definition reads as itself, or none",
+    (_, definition) => {
+      expect(
+        "fallback" in definition
+          ? readValue(definition, definition.fallback)
+          : readValue(definition),
+      ).toBe("fallback" in definition ? definition.fallback : undefined);
+    },
+  );
 
   it("holds a key that follows the contract of the API: letters, digits, dots and underscores, 64 at most", () => {
     for (const key of Object.keys(RESULT_MODULE_VALUE_DEFINITIONS)) {
@@ -362,14 +365,15 @@ describe("RESULT_MODULE_KEYS", () => {
     }
   });
 
-  it.each(
-    RESULT_MODULE_TYPES,
-  )("lists the description for %s, and no key twice", (type) => {
-    const keys: readonly string[] = RESULT_MODULE_KEYS[type];
+  it.each(RESULT_MODULE_TYPES)(
+    "lists the description for %s, and no key twice",
+    (type) => {
+      const keys: readonly string[] = RESULT_MODULE_KEYS[type];
 
-    expect(keys).toContain("description");
-    expect(new Set(keys).size).toBe(keys.length);
-  });
+      expect(keys).toContain("description");
+      expect(new Set(keys).size).toBe(keys.length);
+    },
+  );
 
   it("leaves no definition unread", () => {
     expect(

@@ -20,11 +20,11 @@ describe("the share image route", () => {
   });
 
   describe("given a slug the app does not know, or in another letter case", () => {
-    it.each([
-      "wyborczy-2023",
-      "MyPolitics",
-    ])("answers 404 for %j", async (slug) => {
-      await expect(load(slug)).rejects.toMatchObject({ status: 404 });
-    });
+    it.each(["wyborczy-2023", "MyPolitics"])(
+      "answers 404 for %j",
+      async (slug) => {
+        await expect(load(slug)).rejects.toMatchObject({ status: 404 });
+      },
+    );
   });
 });

@@ -16,11 +16,11 @@ describe("canModerate()", () => {
   });
 
   describe("given neither role", () => {
-    it.each<[Account["roles"]]>([
-      [[]],
-      [["CREATOR"]],
-    ])("keeps the panel closed for %j", (roles) => {
-      expect(canModerate(roles)).toBe(false);
-    });
+    it.each<[Account["roles"]]>([[[]], [["CREATOR"]]])(
+      "keeps the panel closed for %j",
+      (roles) => {
+        expect(canModerate(roles)).toBe(false);
+      },
+    );
   });
 });

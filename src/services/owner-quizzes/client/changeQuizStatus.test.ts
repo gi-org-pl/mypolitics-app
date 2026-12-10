@@ -20,20 +20,20 @@ const change = (
 
 describe("changeQuizStatus()", () => {
   describe("given the owner", () => {
-    it.each([
-      "READY_FOR_REVIEW",
-      "DRAFT",
-    ] as const)("sends the status %s", async (status) => {
-      const reply = vi.fn(
-        createApiReply(200, { surveyId: "a/1", status, reviewNote: null }),
-      );
+    it.each(["READY_FOR_REVIEW", "DRAFT"] as const)(
+      "sends the status %s",
+      async (status) => {
+        const reply = vi.fn(
+          createApiReply(200, { surveyId: "a/1", status, reviewNote: null }),
+        );
 
-      await change(reply, status);
+        await change(reply, status);
 
-      expect(JSON.parse(reply.mock.calls[0][0].data as string)).toEqual({
-        status,
-      });
-    });
+        expect(JSON.parse(reply.mock.calls[0][0].data as string)).toEqual({
+          status,
+        });
+      },
+    );
 
     it("reads where the quiz is now", async () => {
       await expect(

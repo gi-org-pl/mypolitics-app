@@ -137,39 +137,40 @@ const readMap = (values: Values) =>
   );
 
 describe("getModuleValues()", () => {
-  describe.each(
-    RESULT_MODULE_TYPES,
-  )("given a record of the type %s", (type) => {
-    describe("when every one of its keys is set", () => {
-      it("returns the values as set", () => {
-        expect(
-          getModuleValues(
-            createResultModule("record", type, toLists(SET[type])),
-          ),
-        ).toStrictEqual(SET[type]);
-      });
-    });
-
-    describe("when it has no values", () => {
-      it("returns the default of every key that has one, and nothing for the others", () => {
-        expect(
-          getModuleValues(createResultModule("record", type)),
-        ).toStrictEqual(toDefaults(type));
-      });
-    });
-
-    describe("when it holds every key there is", () => {
-      it("returns the keys its type reads, and no other", () => {
-        expect(
-          Object.keys(
+  describe.each(RESULT_MODULE_TYPES)(
+    "given a record of the type %s",
+    (type) => {
+      describe("when every one of its keys is set", () => {
+        it("returns the values as set", () => {
+          expect(
             getModuleValues(
-              createResultModule("record", type, toLists(EVERY_KEY)),
+              createResultModule("record", type, toLists(SET[type])),
             ),
-          ).sort(),
-        ).toEqual(Object.keys(SET[type]).sort());
+          ).toStrictEqual(SET[type]);
+        });
       });
-    });
-  });
+
+      describe("when it has no values", () => {
+        it("returns the default of every key that has one, and nothing for the others", () => {
+          expect(
+            getModuleValues(createResultModule("record", type)),
+          ).toStrictEqual(toDefaults(type));
+        });
+      });
+
+      describe("when it holds every key there is", () => {
+        it("returns the keys its type reads, and no other", () => {
+          expect(
+            Object.keys(
+              getModuleValues(
+                createResultModule("record", type, toLists(EVERY_KEY)),
+              ),
+            ).sort(),
+          ).toEqual(Object.keys(SET[type]).sort());
+        });
+      });
+    },
+  );
 
   // The rows of "Reading a key".
   describe("given a key that is left out", () => {
@@ -217,14 +218,14 @@ describe("getModuleValues()", () => {
       expect(readHeader({ lowMatch })).toMatchObject({ lowMatch });
     });
 
-    it.each([
-      ["leader"],
-      ["NAMED"],
-      [""],
-      [1],
-    ])("reads %j as its default, saying that nothing matches", (lowMatch) => {
-      expect(readHeader({ lowMatch })).toMatchObject({ lowMatch: "no_match" });
-    });
+    it.each([["leader"], ["NAMED"], [""], [1]])(
+      "reads %j as its default, saying that nothing matches",
+      (lowMatch) => {
+        expect(readHeader({ lowMatch })).toMatchObject({
+          lowMatch: "no_match",
+        });
+      },
+    );
   });
 
   describe("given a text", () => {
@@ -245,38 +246,36 @@ describe("getModuleValues()", () => {
   });
 
   describe("given a text that is blank, or not a text", () => {
-    it.each([
-      [""],
-      [" \n\t "],
-      [7],
-    ])("reads %j as if the key were left out", (text) => {
-      expect(readBar({ title: text, description: text })).toStrictEqual(
-        readBar({}),
-      );
-      expect(readHeader({ "label.link": text })).toStrictEqual(readHeader({}));
-      expect(
-        readMap({ "label.centre": text, "label.topLeftModerate": text }),
-      ).toStrictEqual(readMap({}));
-    });
+    it.each([[""], [" \n\t "], [7]])(
+      "reads %j as if the key were left out",
+      (text) => {
+        expect(readBar({ title: text, description: text })).toStrictEqual(
+          readBar({}),
+        );
+        expect(readHeader({ "label.link": text })).toStrictEqual(
+          readHeader({}),
+        );
+        expect(
+          readMap({ "label.centre": text, "label.topLeftModerate": text }),
+        ).toStrictEqual(readMap({}));
+      },
+    );
   });
 
   describe("given a selection", () => {
-    it.each([
-      ["all"],
-      ["linked_to_leader"],
-    ] as const)("returns %j", (selection) => {
-      expect(readBar({ selection }).selection).toBe(selection);
-    });
+    it.each([["all"], ["linked_to_leader"]] as const)(
+      "returns %j",
+      (selection) => {
+        expect(readBar({ selection }).selection).toBe(selection);
+      },
+    );
 
-    it.each([
-      [""],
-      ["linked"],
-      ["linked-to-leader"],
-      ["ALL"],
-      [7],
-    ])("returns the default for %j, which is not allowed", (selection) => {
-      expect(readBar({ selection }).selection).toBe("all");
-    });
+    it.each([[""], ["linked"], ["linked-to-leader"], ["ALL"], [7]])(
+      "returns the default for %j, which is not allowed",
+      (selection) => {
+        expect(readBar({ selection }).selection).toBe("all");
+      },
+    );
   });
 
   describe("given a grouping", () => {
@@ -285,15 +284,13 @@ describe("getModuleValues()", () => {
       expect(readAxes({ groupBy }).groupBy).toBe(groupBy);
     });
 
-    it.each([
-      [""],
-      ["axis"],
-      ["Category"],
-      [0],
-    ])("returns the default for %j, which is not allowed", (groupBy) => {
-      expect(readBar({ groupBy }).groupBy).toBe("none");
-      expect(readAxes({ groupBy }).groupBy).toBe("none");
-    });
+    it.each([[""], ["axis"], ["Category"], [0]])(
+      "returns the default for %j, which is not allowed",
+      (groupBy) => {
+        expect(readBar({ groupBy }).groupBy).toBe("none");
+        expect(readAxes({ groupBy }).groupBy).toBe("none");
+      },
+    );
   });
 
   describe("given a marker that is a whole number from 0 to 100", () => {

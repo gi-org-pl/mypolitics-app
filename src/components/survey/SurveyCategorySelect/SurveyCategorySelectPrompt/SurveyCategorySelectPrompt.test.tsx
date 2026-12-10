@@ -15,11 +15,16 @@ describe("<SurveyCategorySelectPrompt />", () => {
       [12, "Wybierz 12 najważniejszych dla Ciebie tematów."],
       [21, "Wybierz 21 najważniejszych dla Ciebie tematów."],
       [22, "Wybierz 22 najważniejsze dla Ciebie tematy."],
-    ])("renders the default sentence in the right form for %d", (count, sentence) => {
-      renderWithI18n(<SurveyCategorySelectPrompt id="prompt" count={count} />);
+    ])(
+      "renders the default sentence in the right form for %d",
+      (count, sentence) => {
+        renderWithI18n(
+          <SurveyCategorySelectPrompt id="prompt" count={count} />,
+        );
 
-      expect(screen.getByText(sentence)).toBeInTheDocument();
-    });
+        expect(screen.getByText(sentence)).toBeInTheDocument();
+      },
+    );
   });
 
   describe("given a prompt", () => {

@@ -555,29 +555,32 @@ describe("useDraftAutosave()", () => {
       "unsupported-language",
       "signed-out",
       "admin-account",
-    ] as const)("keeps the draft saved and gives %s as the reason for a send", async (error) => {
-      const store = createMemoryDraftStore();
+    ] as const)(
+      "keeps the draft saved and gives %s as the reason for a send",
+      async (error) => {
+        const store = createMemoryDraftStore();
 
-      await store.create(createTestDraft());
-      const hook = renderHook(() =>
-        useDraftAutosave(
-          refuseWith(store, "requestReview", error),
-          createTestDraft(),
-        ),
-      );
+        await store.create(createTestDraft());
+        const hook = renderHook(() =>
+          useDraftAutosave(
+            refuseWith(store, "requestReview", error),
+            createTestDraft(),
+          ),
+        );
 
-      let sent = true;
-      await act(async () => {
-        sent = await hook.result.current.requestReview();
-      });
+        let sent = true;
+        await act(async () => {
+          sent = await hook.result.current.requestReview();
+        });
 
-      expect(sent).toBe(false);
-      expect([
-        hook.result.current.status,
-        hook.result.current.error,
-        hook.result.current.draft.status,
-      ]).toEqual(["saved", error, "draft"]);
-    });
+        expect(sent).toBe(false);
+        expect([
+          hook.result.current.status,
+          hook.result.current.error,
+          hook.result.current.draft.status,
+        ]).toEqual(["saved", error, "draft"]);
+      },
+    );
 
     it("keeps the draft saved and waiting when a withdrawal is not taken", async () => {
       const store = createMemoryDraftStore();

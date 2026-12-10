@@ -101,15 +101,18 @@ describe("useArchetypeView()", () => {
     it.each([
       ["ranking", { hasDescription: true, hasRanking: false }],
       ["description", { hasDescription: false, hasRanking: true }],
-    ] as const)("stays in the summary when the %s comes back", (view, without) => {
-      const { result, rerender } = renderView();
+    ] as const)(
+      "stays in the summary when the %s comes back",
+      (view, without) => {
+        const { result, rerender } = renderView();
 
-      act(() => result.current.toggleView(view));
-      rerender(without);
-      rerender(BOTH);
+        act(() => result.current.toggleView(view));
+        rerender(without);
+        rerender(BOTH);
 
-      expect(result.current.openView).toBe("summary");
-    });
+        expect(result.current.openView).toBe("summary");
+      },
+    );
 
     it("opens the view again when it is toggled after coming back", () => {
       const { result, rerender } = renderView();

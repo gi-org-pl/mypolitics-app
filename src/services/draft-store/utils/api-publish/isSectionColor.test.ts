@@ -10,13 +10,11 @@ describe("isSectionColor()", () => {
   });
 
   describe("given a key of anything else", () => {
-    it.each([
-      "title",
-      "marker",
-      "color.unknown",
-      "constructor",
-    ])("says it does not: %s", (key) => {
-      expect(isSectionColor(key)).toBe(false);
-    });
+    it.each(["title", "marker", "color.unknown", "constructor"])(
+      "says it does not: %s",
+      (key) => {
+        expect(isSectionColor(key)).toBe(false);
+      },
+    );
   });
 });

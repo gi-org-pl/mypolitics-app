@@ -38,12 +38,11 @@ describe("useAccountRequestErrorText()", () => {
   });
 
   describe("given any other outcome", () => {
-    it.each([
-      undefined,
-      { kind: "done" },
-      { kind: "invalid" },
-    ])("says nothing for %j", (outcome) => {
-      expect(renderText()(outcome)).toBeUndefined();
-    });
+    it.each([undefined, { kind: "done" }, { kind: "invalid" }])(
+      "says nothing for %j",
+      (outcome) => {
+        expect(renderText()(outcome)).toBeUndefined();
+      },
+    );
   });
 });

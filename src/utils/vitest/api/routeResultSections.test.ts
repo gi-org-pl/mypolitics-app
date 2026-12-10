@@ -26,18 +26,17 @@ describe("routeResultSections()", () => {
   });
 
   describe("given any other request", () => {
-    it.each([
-      ["/v1/survey/abc"],
-      ["/v1/project/abc"],
-      [undefined],
-    ])("hands %j to the main adapter", async (url) => {
-      const main = vi.fn(createApiReply(200, { id: "survey" }));
-      const sections = vi.fn(createApiReply(200, []));
+    it.each([["/v1/survey/abc"], ["/v1/project/abc"], [undefined]])(
+      "hands %j to the main adapter",
+      async (url) => {
+        const main = vi.fn(createApiReply(200, { id: "survey" }));
+        const sections = vi.fn(createApiReply(200, []));
 
-      await expect(
-        routeResultSections(main, sections)(createConfig(url)),
-      ).resolves.toMatchObject({ data: { id: "survey" } });
-      expect(sections).not.toHaveBeenCalled();
-    });
+        await expect(
+          routeResultSections(main, sections)(createConfig(url)),
+        ).resolves.toMatchObject({ data: { id: "survey" } });
+        expect(sections).not.toHaveBeenCalled();
+      },
+    );
   });
 });

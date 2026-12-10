@@ -32,20 +32,18 @@ describe("projectResponseSchema", () => {
       });
     });
 
-    it.each([
-      [-1],
-      [2.5],
-      ["375639"],
-      [null],
-    ])("drops a number of solutions of %j and keeps the project", (count) => {
-      expect(
-        projectResponseSchema.parse({
-          id: PROJECT_ID,
-          latestSurveyId: SURVEY_ID,
-          totalSolvedSurveys: count,
-        }).totalSolvedSurveys,
-      ).toBeUndefined();
-    });
+    it.each([[-1], [2.5], ["375639"], [null]])(
+      "drops a number of solutions of %j and keeps the project",
+      (count) => {
+        expect(
+          projectResponseSchema.parse({
+            id: PROJECT_ID,
+            latestSurveyId: SURVEY_ID,
+            totalSolvedSurveys: count,
+          }).totalSolvedSurveys,
+        ).toBeUndefined();
+      },
+    );
   });
 
   describe("given a project with no survey to take", () => {

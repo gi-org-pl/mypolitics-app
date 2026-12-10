@@ -207,23 +207,24 @@ describe("<SurveyResultsCalculation />", () => {
   });
 
   describe("in every state", () => {
-    it.each(
-      STATES,
-    )("keeps the two actions disabled, in the order of the frame: %s", (state) => {
-      renderCard({ state });
+    it.each(STATES)(
+      "keeps the two actions disabled, in the order of the frame: %s",
+      (state) => {
+        renderCard({ state });
 
-      const actions = screen
-        .getAllByRole("button")
-        .filter((button) => button.closest("[role='alert']") === null);
+        const actions = screen
+          .getAllByRole("button")
+          .filter((button) => button.closest("[role='alert']") === null);
 
-      expect(actions.map((action) => action.textContent)).toEqual([
-        "Pobierz",
-        "Pełne wyniki",
-      ]);
+        expect(actions.map((action) => action.textContent)).toEqual([
+          "Pobierz",
+          "Pełne wyniki",
+        ]);
 
-      for (const action of actions) {
-        expect(action).toBeDisabled();
-      }
-    });
+        for (const action of actions) {
+          expect(action).toBeDisabled();
+        }
+      },
+    );
   });
 });

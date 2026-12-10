@@ -4,15 +4,12 @@ import { isDarkColor } from "./isDarkColor";
 
 describe("isDarkColor()", () => {
   describe("given a dark hex colour", () => {
-    it.each([
-      "#000",
-      "#192430",
-      "#851c22",
-      "#324c51",
-      "#004554",
-    ])("returns true for %s", (color) => {
-      expect(isDarkColor(color)).toBe(true);
-    });
+    it.each(["#000", "#192430", "#851c22", "#324c51", "#004554"])(
+      "returns true for %s",
+      (color) => {
+        expect(isDarkColor(color)).toBe(true);
+      },
+    );
 
     it("trims the surrounding whitespace", () => {
       expect(isDarkColor("  #192430\n")).toBe(true);
@@ -53,26 +50,21 @@ describe("isDarkColor()", () => {
   });
 
   describe("given a colour in another notation", () => {
-    it.each([
-      "rgb(25, 36, 48)",
-      "hsl(211 32% 14%)",
-      "oklch(0.25 0.03 250)",
-    ])("does not read %s", (color) => {
-      expect(isDarkColor(color)).toBe(false);
-    });
+    it.each(["rgb(25, 36, 48)", "hsl(211 32% 14%)", "oklch(0.25 0.03 250)"])(
+      "does not read %s",
+      (color) => {
+        expect(isDarkColor(color)).toBe(false);
+      },
+    );
   });
 
   describe("given no usable colour", () => {
-    it.each([
-      undefined,
-      "",
-      "   ",
-      "red",
-      "#12",
-      "#12345",
-    ])("returns false for %j", (color) => {
-      expect(isDarkColor(color)).toBe(false);
-    });
+    it.each([undefined, "", "   ", "red", "#12", "#12345"])(
+      "returns false for %j",
+      (color) => {
+        expect(isDarkColor(color)).toBe(false);
+      },
+    );
 
     it("returns false for a value that is not a string", () => {
       expect(isDarkColor(123 as unknown as string)).toBe(false);

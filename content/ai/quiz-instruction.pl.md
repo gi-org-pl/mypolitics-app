@@ -72,6 +72,7 @@ Pola: `id`, `kind`, `copies`, `config`, opcjonalnie `linkedOrientationIds` (list
 Rodzaje (`kind`): `organisation` (partia, komitet, organizacja), `idea` (idea, ideologia), `identity` (tożsamość), `value` (wartość), `style` (styl), `character` (postać, archetyp), `place` (miejsce), `pole` (biegun osi), `other` (inne).
 
 Klucze:
+
 - `name` (copies) - nazwa.
 - `description` (copies) - krótki opis, 1-2 zdania.
 - `fullDescription` (copies) - dłuższy opis, opcjonalnie.
@@ -89,6 +90,7 @@ Pola: `kind` (zawsze `single` - uczestnik wybiera jedną odpowiedź), `categoryI
 Klucze pytania: `text` (copies) - treść stwierdzenia albo pytania; `explanation` (copies) - kontekst i źródła, opcjonalnie.
 
 Odpowiedzi (`answers`) - pola `copies`, `config`, `effects`. Klucze odpowiedzi:
+
 - `text` (copies) - treść odpowiedzi.
 - `step` (config) - stopień skali zgody: `agree_strongly` („Zdecydowanie się zgadzam”, waga 2), `agree` („Zgadzam się”, waga 1), `disagree` („Nie zgadzam się”, waga 1), `disagree_strongly` („Zdecydowanie się nie zgadzam”, waga 2). Odpowiedź bez `step` to własna odpowiedź.
 - `weight` (config) - waga odpowiedzi, dodatnia liczba; bez niej waga stopnia, a dla własnej odpowiedzi 1.
@@ -110,6 +112,7 @@ Klucze osi: `name` (copies) - nazwa; `description` (copies) - opis, opcjonalnie.
 Pola: `type`, `column` (`start` - lewa kolumna, `end` - prawa; domyślnie `start`), `orientationIds`, `axisIds`.
 
 Typy (`type`) i to, czego potrzebują:
+
 - `header` - najlepszy wynik z opisem; co najmniej 1 orientacja. Najwyżej jeden w quizie.
 - `horizontal_bar` - ranking orientacji od najlepiej dopasowanej; co najmniej 1 orientacja.
 - `single_axis` - pasek od 0 do 100% dla jednej orientacji; 1 orientacja.
@@ -148,7 +151,10 @@ Mały quiz z dwiema orientacjami na jednej osi i trzema pytaniami. Pokazuje form
   "languages": { "default": "pl", "supported": ["pl"] },
   "copies": [
     { "key": "title", "value": "Jakie miasto chcesz?" },
-    { "key": "description", "value": "Trzy pytania o transport w mieście. Sprawdź, czy bliżej Ci do miasta pieszych, czy kierowców." }
+    {
+      "key": "description",
+      "value": "Trzy pytania o transport w mieście. Sprawdź, czy bliżej Ci do miasta pieszych, czy kierowców."
+    }
   ],
   "orientations": [
     {
@@ -156,7 +162,10 @@ Mały quiz z dwiema orientacjami na jednej osi i trzema pytaniami. Pokazuje form
       "kind": "pole",
       "copies": [
         { "key": "name", "value": "Miasto pieszych" },
-        { "key": "description", "value": "Pierwszeństwo dla pieszych, rowerów i transportu publicznego." }
+        {
+          "key": "description",
+          "value": "Pierwszeństwo dla pieszych, rowerów i transportu publicznego."
+        }
       ],
       "config": [
         { "key": "color", "value": "#3E9B5B" },
@@ -168,7 +177,10 @@ Mały quiz z dwiema orientacjami na jednej osi i trzema pytaniami. Pokazuje form
       "kind": "pole",
       "copies": [
         { "key": "name", "value": "Miasto kierowców" },
-        { "key": "description", "value": "Pierwszeństwo dla wygodnego dojazdu samochodem." }
+        {
+          "key": "description",
+          "value": "Pierwszeństwo dla wygodnego dojazdu samochodem."
+        }
       ],
       "config": [
         { "key": "color", "value": "#5C6BC0" },
@@ -177,29 +189,79 @@ Mały quiz z dwiema orientacjami na jednej osi i trzema pytaniami. Pokazuje form
     }
   ],
   "categories": [
-    { "id": "transport", "copies": [{ "key": "name", "value": "Transport" }], "config": [{ "key": "importance", "value": 1 }] }
+    {
+      "id": "transport",
+      "copies": [{ "key": "name", "value": "Transport" }],
+      "config": [{ "key": "importance", "value": 1 }]
+    }
   ],
   "questions": [
     {
       "kind": "single",
       "categoryId": "transport",
-      "copies": [{ "key": "text", "value": "Centrum miasta powinno być zamknięte dla samochodów w weekendy." }],
+      "copies": [
+        {
+          "key": "text",
+          "value": "Centrum miasta powinno być zamknięte dla samochodów w weekendy."
+        }
+      ],
       "answers": [
-        { "copies": [{ "key": "text", "value": "Zdecydowanie się zgadzam" }], "config": [{ "key": "step", "value": "agree_strongly" }], "effects": [{ "orientationId": "piesi", "weight": 2 }] },
-        { "copies": [{ "key": "text", "value": "Zgadzam się" }], "config": [{ "key": "step", "value": "agree" }], "effects": [{ "orientationId": "piesi", "weight": 1 }] },
-        { "copies": [{ "key": "text", "value": "Nie zgadzam się" }], "config": [{ "key": "step", "value": "disagree" }], "effects": [{ "orientationId": "kierowcy", "weight": 1 }] },
-        { "copies": [{ "key": "text", "value": "Zdecydowanie się nie zgadzam" }], "config": [{ "key": "step", "value": "disagree_strongly" }], "effects": [{ "orientationId": "kierowcy", "weight": 2 }] }
+        {
+          "copies": [{ "key": "text", "value": "Zdecydowanie się zgadzam" }],
+          "config": [{ "key": "step", "value": "agree_strongly" }],
+          "effects": [{ "orientationId": "piesi", "weight": 2 }]
+        },
+        {
+          "copies": [{ "key": "text", "value": "Zgadzam się" }],
+          "config": [{ "key": "step", "value": "agree" }],
+          "effects": [{ "orientationId": "piesi", "weight": 1 }]
+        },
+        {
+          "copies": [{ "key": "text", "value": "Nie zgadzam się" }],
+          "config": [{ "key": "step", "value": "disagree" }],
+          "effects": [{ "orientationId": "kierowcy", "weight": 1 }]
+        },
+        {
+          "copies": [
+            { "key": "text", "value": "Zdecydowanie się nie zgadzam" }
+          ],
+          "config": [{ "key": "step", "value": "disagree_strongly" }],
+          "effects": [{ "orientationId": "kierowcy", "weight": 2 }]
+        }
       ]
     },
     {
       "kind": "single",
       "categoryId": "transport",
-      "copies": [{ "key": "text", "value": "Miasto powinno budować nowe parkingi w centrum." }],
+      "copies": [
+        {
+          "key": "text",
+          "value": "Miasto powinno budować nowe parkingi w centrum."
+        }
+      ],
       "answers": [
-        { "copies": [{ "key": "text", "value": "Zdecydowanie się zgadzam" }], "config": [{ "key": "step", "value": "agree_strongly" }], "effects": [{ "orientationId": "kierowcy", "weight": 2 }] },
-        { "copies": [{ "key": "text", "value": "Zgadzam się" }], "config": [{ "key": "step", "value": "agree" }], "effects": [{ "orientationId": "kierowcy", "weight": 1 }] },
-        { "copies": [{ "key": "text", "value": "Nie zgadzam się" }], "config": [{ "key": "step", "value": "disagree" }], "effects": [{ "orientationId": "piesi", "weight": 1 }] },
-        { "copies": [{ "key": "text", "value": "Zdecydowanie się nie zgadzam" }], "config": [{ "key": "step", "value": "disagree_strongly" }], "effects": [{ "orientationId": "piesi", "weight": 2 }] }
+        {
+          "copies": [{ "key": "text", "value": "Zdecydowanie się zgadzam" }],
+          "config": [{ "key": "step", "value": "agree_strongly" }],
+          "effects": [{ "orientationId": "kierowcy", "weight": 2 }]
+        },
+        {
+          "copies": [{ "key": "text", "value": "Zgadzam się" }],
+          "config": [{ "key": "step", "value": "agree" }],
+          "effects": [{ "orientationId": "kierowcy", "weight": 1 }]
+        },
+        {
+          "copies": [{ "key": "text", "value": "Nie zgadzam się" }],
+          "config": [{ "key": "step", "value": "disagree" }],
+          "effects": [{ "orientationId": "piesi", "weight": 1 }]
+        },
+        {
+          "copies": [
+            { "key": "text", "value": "Zdecydowanie się nie zgadzam" }
+          ],
+          "config": [{ "key": "step", "value": "disagree_strongly" }],
+          "effects": [{ "orientationId": "piesi", "weight": 2 }]
+        }
       ]
     },
     {
@@ -207,11 +269,22 @@ Mały quiz z dwiema orientacjami na jednej osi i trzema pytaniami. Pokazuje form
       "categoryId": "transport",
       "copies": [
         { "key": "text", "value": "Jak najczęściej dojeżdżasz do centrum?" },
-        { "key": "explanation", "value": "Pytanie o własne przyzwyczajenia, bez dobrej ani złej odpowiedzi." }
+        {
+          "key": "explanation",
+          "value": "Pytanie o własne przyzwyczajenia, bez dobrej ani złej odpowiedzi."
+        }
       ],
       "answers": [
-        { "copies": [{ "key": "text", "value": "Pieszo, rowerem albo komunikacją" }], "effects": [{ "orientationId": "piesi" }] },
-        { "copies": [{ "key": "text", "value": "Samochodem" }], "effects": [{ "orientationId": "kierowcy" }] }
+        {
+          "copies": [
+            { "key": "text", "value": "Pieszo, rowerem albo komunikacją" }
+          ],
+          "effects": [{ "orientationId": "piesi" }]
+        },
+        {
+          "copies": [{ "key": "text", "value": "Samochodem" }],
+          "effects": [{ "orientationId": "kierowcy" }]
+        }
       ]
     }
   ],
@@ -225,9 +298,17 @@ Mały quiz z dwiema orientacjami na jednej osi i trzema pytaniami. Pokazuje form
     }
   ],
   "resultModules": [
-    { "type": "header", "column": "start", "orientationIds": ["piesi", "kierowcy"] },
+    {
+      "type": "header",
+      "column": "start",
+      "orientationIds": ["piesi", "kierowcy"]
+    },
     { "type": "double_axis", "column": "start", "axisIds": ["os-transport"] },
-    { "type": "horizontal_bar", "column": "end", "orientationIds": ["piesi", "kierowcy"] }
+    {
+      "type": "horizontal_bar",
+      "column": "end",
+      "orientationIds": ["piesi", "kierowcy"]
+    }
   ]
 }
 ```

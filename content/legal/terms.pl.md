@@ -1,14 +1,20 @@
 ---
+
 # Migrated from the "documents" entry of the legacy CMS
+
 # (gql.mypolitics.pl, last changed there on 2023-09-17) word for word,
+
 # except the address of the foundation (owner, 2026-12-05).
+
 title: Regulamin serwisu
 description: Regulamin serwisu myPolitics: zasady korzystania z serwisu, prawa i obowiązki użytkowników oraz Fundacji Generacja Innowacja.
 version: "1.0"
 effectiveFrom: 2026-12-05
 lastUpdated: 2026-12-05
 history: 1.0 | 2026-12-05 | Treść przeniesiona z poprzedniej wersji serwisu; zaktualizowano adres Fundacji.
+
 # The summary is a draft awaiting the owner's approval (#300). Not binding.
+
 summary: service | Kto prowadzi serwis | myPolitics prowadzi Fundacja Generacja Innowacja z Warszawy. Korzystanie z serwisu jest bezpłatne i dobrowolne. | i-pojecia-ogolne
 summary: rules | Informacje, nie porady | Treści w serwisie to ogólne informacje, a nie porady dla konkretnej osoby. Za to, jak z nich korzystasz, odpowiadasz Ty. | ii-postanowienia-ogolne
 summary: forbidden | Czego nie wolno | Nie wolno publikować treści obraźliwych, wulgarnych, niezgodnych z prawem ani reklam, a także obciążać serwisu czy łamać jego zabezpieczeń. | iv-warunki-komunikacji-i-swiadczenia-pozostalych-uslug-w-serwisie

@@ -219,29 +219,30 @@ describe("toQuizBundle", () => {
     });
   });
 
-  describe.each(
-    Object.keys(TEMPORARY_MOCKED_QUIZZES),
-  )("given the data of the mocked quiz %s on the old site", (slug) => {
-    const bundle = toQuizBundle(
-      JSON.parse(readFileSync(toLegacyPath(slug), "utf8")),
-      TEMPORARY_RESULT_MODULE_LISTS[slug],
-      TEMPORARY_ORIENTATION_AVATARS[slug],
-      TEMPORARY_ORIENTATION_COLORS[slug],
-      TEMPORARY_QUIZ_DESCRIPTIONS[slug],
-    );
-
-    if (isUpdate) {
-      writeFileSync(
-        toBundlePath(slug),
-        `${JSON.stringify(bundle, null, 2)}\n`,
-        "utf8",
+  describe.each(Object.keys(TEMPORARY_MOCKED_QUIZZES))(
+    "given the data of the mocked quiz %s on the old site",
+    (slug) => {
+      const bundle = toQuizBundle(
+        JSON.parse(readFileSync(toLegacyPath(slug), "utf8")),
+        TEMPORARY_RESULT_MODULE_LISTS[slug],
+        TEMPORARY_ORIENTATION_AVATARS[slug],
+        TEMPORARY_ORIENTATION_COLORS[slug],
+        TEMPORARY_QUIZ_DESCRIPTIONS[slug],
       );
-    }
 
-    it("is the bundle the mock serves for it", () => {
-      expect(JSON.parse(readFileSync(toBundlePath(slug), "utf8"))).toEqual(
-        bundle,
-      );
-    });
-  });
+      if (isUpdate) {
+        writeFileSync(
+          toBundlePath(slug),
+          `${JSON.stringify(bundle, null, 2)}\n`,
+          "utf8",
+        );
+      }
+
+      it("is the bundle the mock serves for it", () => {
+        expect(JSON.parse(readFileSync(toBundlePath(slug), "utf8"))).toEqual(
+          bundle,
+        );
+      });
+    },
+  );
 });

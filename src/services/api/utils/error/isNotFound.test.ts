@@ -12,11 +12,12 @@ describe("isNotFound()", () => {
   });
 
   describe("given a reply with any other status", () => {
-    it.each([
-      304, 400, 401, 403, 410, 422, 500, 503,
-    ])("returns false for %i", (status) => {
-      expect(isNotFound({ kind: ApiFailureKind.Http, status })).toBe(false);
-    });
+    it.each([304, 400, 401, 403, 410, 422, 500, 503])(
+      "returns false for %i",
+      (status) => {
+        expect(isNotFound({ kind: ApiFailureKind.Http, status })).toBe(false);
+      },
+    );
   });
 
   describe("given a request with no reply", () => {

@@ -49,17 +49,16 @@ describe("toBundleColors", () => {
     });
   });
 
-  describe.each([
-    0,
-    ORIENTATION_PALETTE.length + 1,
-    1.5,
-  ])("given %s, which is no palette id", (id) => {
-    it("throws", () => {
-      expect(() =>
-        toBundleColors(orientations, { IDEOLOGY: { Lewica: id } }),
-      ).toThrow(`The colour of "Lewica" is no palette id: ${id}`);
-    });
-  });
+  describe.each([0, ORIENTATION_PALETTE.length + 1, 1.5])(
+    "given %s, which is no palette id",
+    (id) => {
+      it("throws", () => {
+        expect(() =>
+          toBundleColors(orientations, { IDEOLOGY: { Lewica: id } }),
+        ).toThrow(`The colour of "Lewica" is no palette id: ${id}`);
+      });
+    },
+  );
 
   describe("given no colours", () => {
     it("leaves every orientation as it is", () => {

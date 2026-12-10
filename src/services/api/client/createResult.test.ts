@@ -141,25 +141,27 @@ describe("createResult()", () => {
       expect(await createResult(input)).toBe(CreateResultOutcome.Stored);
     });
 
-    it.each([
-      400, 404, 422, 500,
-    ])("resolves refused on 400, 404, 422 and 500: %i", async (status) => {
-      adapter.mockImplementationOnce(
-        createApiReply(status, { message: "Refused" }),
-      );
+    it.each([400, 404, 422, 500])(
+      "resolves refused on 400, 404, 422 and 500: %i",
+      async (status) => {
+        adapter.mockImplementationOnce(
+          createApiReply(status, { message: "Refused" }),
+        );
 
-      expect(await createResult(inputWithDemographics)).toBe(
-        CreateResultOutcome.Refused,
-      );
-    });
+        expect(await createResult(inputWithDemographics)).toBe(
+          CreateResultOutcome.Refused,
+        );
+      },
+    );
 
-    it.each([
-      200, 202, 204, 401, 403, 429, 502, 503,
-    ])("resolves refused on any other reply: %i", async (status) => {
-      adapter.mockImplementationOnce(createApiReply(status));
+    it.each([200, 202, 204, 401, 403, 429, 502, 503])(
+      "resolves refused on any other reply: %i",
+      async (status) => {
+        adapter.mockImplementationOnce(createApiReply(status));
 
-      expect(await createResult(input)).toBe(CreateResultOutcome.Refused);
-    });
+        expect(await createResult(input)).toBe(CreateResultOutcome.Refused);
+      },
+    );
   });
 
   describe("given no reply", () => {
@@ -245,15 +247,16 @@ describe("createResult()", () => {
       ["no reply in time", createApiError(AxiosError.ETIMEDOUT)],
     ];
 
-    it.each(
-      replies,
-    )("never sends a second request by itself: %s", async (_, reply) => {
-      adapter.mockImplementation(reply);
+    it.each(replies)(
+      "never sends a second request by itself: %s",
+      async (_, reply) => {
+        adapter.mockImplementation(reply);
 
-      await createResult(inputWithDemographics);
+        await createResult(inputWithDemographics);
 
-      expect(adapter).toHaveBeenCalledTimes(1);
-    });
+        expect(adapter).toHaveBeenCalledTimes(1);
+      },
+    );
 
     it("never sends a refused request again without its demographics", async () => {
       adapter.mockImplementation(createApiReply(422));

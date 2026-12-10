@@ -83,16 +83,16 @@ describe("<AdminQuizMoveDialog />", () => {
     });
   });
 
-  describe.each([
-    "approve",
-    "remove",
-  ] as const)("given a failure of the last %s", (move) => {
-    it("says why", () => {
-      setup({ move, failure: { kind: "failed" } });
+  describe.each(["approve", "remove"] as const)(
+    "given a failure of the last %s",
+    (move) => {
+      it("says why", () => {
+        setup({ move, failure: { kind: "failed" } });
 
-      expect(screen.getByRole("alert").textContent).toBe(
-        "Nie udało się. Spróbuj ponownie.",
-      );
-    });
-  });
+        expect(screen.getByRole("alert").textContent).toBe(
+          "Nie udało się. Spróbuj ponownie.",
+        );
+      });
+    },
+  );
 });

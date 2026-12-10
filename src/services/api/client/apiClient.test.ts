@@ -184,16 +184,15 @@ describe("apiClient", () => {
       vi.doUnmock("@/services/api/temporary-quiz-data/mocked-quizzes");
     });
 
-    it.each([
-      undefined,
-      "",
-      "false",
-    ])("keeps the adapters of Axios and loads no mock (%s)", async (value) => {
-      const { client, isMockLoaded } = await loadMockedApiClient(value);
+    it.each([undefined, "", "false"])(
+      "keeps the adapters of Axios and loads no mock (%s)",
+      async (value) => {
+        const { client, isMockLoaded } = await loadMockedApiClient(value);
 
-      expect(client.defaults.adapter).toEqual(axios.defaults.adapter);
-      expect(isMockLoaded()).toBe(false);
-    });
+        expect(client.defaults.adapter).toEqual(axios.defaults.adapter);
+        expect(isMockLoaded()).toBe(false);
+      },
+    );
   });
 
   describe("given VITE_QUIZ_MOCKS=true", () => {

@@ -262,16 +262,16 @@ describe("<TraitPill />", () => {
   });
 
   describe("given a trait without a colour", () => {
-    it.each([
-      undefined,
-      "red; background: url(x)",
-    ])("uses the neutral colour for %j", (color) => {
-      renderWithI18n(<TraitPill orientation={{ ...anarchism, color }} />);
+    it.each([undefined, "red; background: url(x)"])(
+      "uses the neutral colour for %j",
+      (color) => {
+        renderWithI18n(<TraitPill orientation={{ ...anarchism, color }} />);
 
-      expect(getBody().style.getPropertyValue("--trait-color")).toBe("");
-      expect(getBody()).toHaveClass("bg-gi-dark-gray", "text-white");
-      expect(getBody()).not.toHaveClass("bg-(--trait-color)");
-    });
+        expect(getBody().style.getPropertyValue("--trait-color")).toBe("");
+        expect(getBody()).toHaveClass("bg-gi-dark-gray", "text-white");
+        expect(getBody()).not.toHaveClass("bg-(--trait-color)");
+      },
+    );
   });
 
   describe("given a trait with a light colour", () => {
@@ -289,28 +289,28 @@ describe("<TraitPill />", () => {
   });
 
   describe("given a light trait only the other side holds", () => {
-    it.each([
-      "#fff176",
-      "#ecf0f2",
-    ])("hatches the %s pill in the tone opposite to its dark label", (color) => {
-      renderWithI18n(
-        <TraitPill
-          orientation={{ ...anarchism, color }}
-          holder="other"
-          otherOrientation={friend}
-        />,
-      );
+    it.each(["#fff176", "#ecf0f2"])(
+      "hatches the %s pill in the tone opposite to its dark label",
+      (color) => {
+        renderWithI18n(
+          <TraitPill
+            orientation={{ ...anarchism, color }}
+            holder="other"
+            otherOrientation={friend}
+          />,
+        );
 
-      expect(getBody()).toHaveClass(
-        HATCH_CLASS_NAME,
-        "bg-(--trait-color)",
-        "text-gi-primary",
-      );
-      expect(getBody()).not.toHaveClass(HATCH_LIGHT_CLASS_NAME);
-      expect(screen.getByTestId("trait-pill-image")).toHaveClass(
-        "brightness-0",
-      );
-    });
+        expect(getBody()).toHaveClass(
+          HATCH_CLASS_NAME,
+          "bg-(--trait-color)",
+          "text-gi-primary",
+        );
+        expect(getBody()).not.toHaveClass(HATCH_LIGHT_CLASS_NAME);
+        expect(screen.getByTestId("trait-pill-image")).toHaveClass(
+          "brightness-0",
+        );
+      },
+    );
 
     it("keeps a pill without a colour on the hatching for a light label", () => {
       renderWithI18n(

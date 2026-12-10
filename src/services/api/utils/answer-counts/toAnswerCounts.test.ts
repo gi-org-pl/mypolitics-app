@@ -72,21 +72,19 @@ describe("toAnswerCounts()", () => {
   });
 
   describe("given a count that is not a number", () => {
-    it.each([
-      "62",
-      null,
-      true,
-      {},
-    ])("returns nothing for the whole question: %j", (count) => {
-      expect(
-        toAnswerCounts(
-          createQuestion([
-            { answerId: "a1", count: 31 },
-            { answerId: "a2", count },
-          ]),
-        ),
-      ).toBeUndefined();
-    });
+    it.each(["62", null, true, {}])(
+      "returns nothing for the whole question: %j",
+      (count) => {
+        expect(
+          toAnswerCounts(
+            createQuestion([
+              { answerId: "a1", count: 31 },
+              { answerId: "a2", count },
+            ]),
+          ),
+        ).toBeUndefined();
+      },
+    );
   });
 
   describe("given a negative or fractional number", () => {

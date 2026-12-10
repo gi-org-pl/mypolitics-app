@@ -22,14 +22,12 @@ const count: ResultModuleValueDefinition<"number"> = {
 
 describe("readNumberValue()", () => {
   describe("given a whole number within the bounds", () => {
-    it.each([
-      [0],
-      [37],
-      [50],
-      [100],
-    ])("returns %j, the two bounds included", (value) => {
-      expect(readNumberValue(share, value)).toBe(value);
-    });
+    it.each([[0], [37], [50], [100]])(
+      "returns %j, the two bounds included",
+      (value) => {
+        expect(readNumberValue(share, value)).toBe(value);
+      },
+    );
   });
 
   describe("given a number outside the bounds", () => {
@@ -46,22 +44,19 @@ describe("readNumberValue()", () => {
   });
 
   describe("given a fraction", () => {
-    it.each([
-      [0.5],
-      [37.5],
-      [100.1],
-      [-0.1],
-    ])("returns the fallback for %j", (value) => {
-      expect(readNumberValue(share, value)).toBe(50);
-    });
+    it.each([[0.5], [37.5], [100.1], [-0.1]])(
+      "returns the fallback for %j",
+      (value) => {
+        expect(readNumberValue(share, value)).toBe(50);
+      },
+    );
 
-    it.each([
-      [1.5],
-      [2.000_001],
-      [19.9],
-    ])("returns the fallback for %j of a count", (value) => {
-      expect(readNumberValue(count, value)).toBe(3);
-    });
+    it.each([[1.5], [2.000_001], [19.9]])(
+      "returns the fallback for %j of a count",
+      (value) => {
+        expect(readNumberValue(count, value)).toBe(3);
+      },
+    );
   });
 
   describe("given a count", () => {
@@ -69,13 +64,12 @@ describe("readNumberValue()", () => {
       expect(readNumberValue(count, value)).toBe(value);
     });
 
-    it.each([
-      [0],
-      [-2],
-      [21],
-    ])("keeps to the bounds: %j is the fallback", (value) => {
-      expect(readNumberValue(count, value)).toBe(3);
-    });
+    it.each([[0], [-2], [21]])(
+      "keeps to the bounds: %j is the fallback",
+      (value) => {
+        expect(readNumberValue(count, value)).toBe(3);
+      },
+    );
   });
 
   describe("given the word that stands for off", () => {

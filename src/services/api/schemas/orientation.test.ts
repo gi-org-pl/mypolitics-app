@@ -79,17 +79,14 @@ describe("orientationResponseSchema", () => {
       );
     });
 
-    it.each([
-      "TRAIT",
-      "PERSON",
-      "party",
-      "constructor",
-      7,
-    ])("reads the unknown type %j as absent", (type) => {
-      expect(
-        orientationResponseSchema.parse({ id: "a", type }).type,
-      ).toBeUndefined();
-    });
+    it.each(["TRAIT", "PERSON", "party", "constructor", 7])(
+      "reads the unknown type %j as absent",
+      (type) => {
+        expect(
+          orientationResponseSchema.parse({ id: "a", type }).type,
+        ).toBeUndefined();
+      },
+    );
   });
 
   describe("given a packed name", () => {
@@ -226,15 +223,11 @@ describe("orientationResponseSchema", () => {
   });
 
   describe("given something that is not an object", () => {
-    it.each([
-      undefined,
-      null,
-      "cd7c4031",
-      7,
-      true,
-      ["cd7c4031"],
-    ])("rejects %j without throwing", (item) => {
-      expect(orientationResponseSchema.safeParse(item).success).toBe(false);
-    });
+    it.each([undefined, null, "cd7c4031", 7, true, ["cd7c4031"]])(
+      "rejects %j without throwing",
+      (item) => {
+        expect(orientationResponseSchema.safeParse(item).success).toBe(false);
+      },
+    );
   });
 });

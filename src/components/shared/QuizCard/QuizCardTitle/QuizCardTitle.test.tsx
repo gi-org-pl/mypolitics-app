@@ -120,25 +120,28 @@ describe("<QuizCardTitle />", () => {
     it.each([
       [false, 1],
       [true, 0],
-    ])("with reduced motion %s, opens the quiz's page with %i view transitions", async (isReduced, count) => {
-      stubReducedMotion(isReduced);
-      const transitions = stubViewTransitions();
+    ])(
+      "with reduced motion %s, opens the quiz's page with %i view transitions",
+      async (isReduced, count) => {
+        stubReducedMotion(isReduced);
+        const transitions = stubViewTransitions();
 
-      restore = transitions.restore;
-      renderInRoutes(
-        <QuizCardTitle
-          name="Filozoficzny"
-          layout="tile"
-          to="/quizzes/filozoficzny"
-        />,
-        ["/quizzes/:quizSlug"],
-      );
-      fireEvent.click(screen.getByRole("link", { name: "Filozoficzny" }));
+        restore = transitions.restore;
+        renderInRoutes(
+          <QuizCardTitle
+            name="Filozoficzny"
+            layout="tile"
+            to="/quizzes/filozoficzny"
+          />,
+          ["/quizzes/:quizSlug"],
+        );
+        fireEvent.click(screen.getByRole("link", { name: "Filozoficzny" }));
 
-      expect(
-        await screen.findByText("Arrived at /quizzes/filozoficzny"),
-      ).toBeInTheDocument();
-      expect(transitions.start).toHaveBeenCalledTimes(count);
-    });
+        expect(
+          await screen.findByText("Arrived at /quizzes/filozoficzny"),
+        ).toBeInTheDocument();
+        expect(transitions.start).toHaveBeenCalledTimes(count);
+      },
+    );
   });
 });

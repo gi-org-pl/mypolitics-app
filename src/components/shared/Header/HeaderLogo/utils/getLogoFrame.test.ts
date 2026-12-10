@@ -20,18 +20,18 @@ const getSampleTimes = () =>
 
 describe("getLogoFrame()", () => {
   describe("given the start and the end of the animation", () => {
-    it.each([
-      0,
-      LOGO_ANIMATION_MS,
-    ])("is the logo at rest, path for path, at %i ms", (elapsedMs) => {
-      expect(getLogoFrame(elapsedMs)).toEqual(
-        LOGO_REST_PIECES.map(({ id, d, fillClassName }) => ({
-          id,
-          d,
-          fillClassName,
-        })),
-      );
-    });
+    it.each([0, LOGO_ANIMATION_MS])(
+      "is the logo at rest, path for path, at %i ms",
+      (elapsedMs) => {
+        expect(getLogoFrame(elapsedMs)).toEqual(
+          LOGO_REST_PIECES.map(({ id, d, fillClassName }) => ({
+            id,
+            d,
+            fillClassName,
+          })),
+        );
+      },
+    );
   });
 
   describe("given the end of the first beat", () => {

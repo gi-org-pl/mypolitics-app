@@ -129,26 +129,29 @@ describe("getSurvey()", () => {
     it.each([
       ["pl", ["Ideologie", "Tożsamość", "Partie"]],
       ["en", ["Ideologies", "Identity", "Parties"]],
-    ])("holds the app's own result modules of a quiz the API sends none for, in the language asked for: %s", async (language, titles) => {
-      adapter.mockImplementationOnce(createApiReply(200, surveyResponse));
+    ])(
+      "holds the app's own result modules of a quiz the API sends none for, in the language asked for: %s",
+      async (language, titles) => {
+        adapter.mockImplementationOnce(createApiReply(200, surveyResponse));
 
-      const result = await getSurvey(SURVEY_ID, language);
+        const result = await getSurvey(SURVEY_ID, language);
 
-      expect(result).toEqual(
-        readSurvey(surveyResponse, [], SURVEY_ID, language),
-      );
-      expect(result).toMatchObject({
-        survey: {
-          resultModules: [
-            { id: OWN_RECORD_IDS.identityHeader },
-            { copies: { title: titles[0] } },
-            { copies: { title: titles[1] } },
-            { id: OWN_RECORD_IDS.identityCompass },
-            { copies: { title: titles[2] } },
-          ],
-        },
-      });
-    });
+        expect(result).toEqual(
+          readSurvey(surveyResponse, [], SURVEY_ID, language),
+        );
+        expect(result).toMatchObject({
+          survey: {
+            resultModules: [
+              { id: OWN_RECORD_IDS.identityHeader },
+              { copies: { title: titles[0] } },
+              { copies: { title: titles[1] } },
+              { id: OWN_RECORD_IDS.identityCompass },
+              { copies: { title: titles[2] } },
+            ],
+          },
+        });
+      },
+    );
 
     it("uses the identifier it was asked for by, not the one of the reply", async () => {
       adapter.mockImplementationOnce(
@@ -170,30 +173,31 @@ describe("getSurvey()", () => {
   });
 
   describe("given a refusal while a language was named", () => {
-    it.each([
-      400, 403, 422,
-    ])("asks once more without a language after a %i", async (status) => {
-      adapter
-        .mockImplementationOnce(createApiReply(status))
-        .mockImplementationOnce(createApiReply(200, surveyResponse));
+    it.each([400, 403, 422])(
+      "asks once more without a language after a %i",
+      async (status) => {
+        adapter
+          .mockImplementationOnce(createApiReply(status))
+          .mockImplementationOnce(createApiReply(200, surveyResponse));
 
-      await getSurvey(SURVEY_ID, "en");
+        await getSurvey(SURVEY_ID, "en");
 
-      expect(getRequests()).toEqual([
-        {
-          method: "get",
-          baseURL: DEFAULT_API_URL,
-          url: SURVEY_URL,
-          params: { lang: "en" },
-        },
-        {
-          method: "get",
-          baseURL: DEFAULT_API_URL,
-          url: SURVEY_URL,
-          params: undefined,
-        },
-      ]);
-    });
+        expect(getRequests()).toEqual([
+          {
+            method: "get",
+            baseURL: DEFAULT_API_URL,
+            url: SURVEY_URL,
+            params: { lang: "en" },
+          },
+          {
+            method: "get",
+            baseURL: DEFAULT_API_URL,
+            url: SURVEY_URL,
+            params: undefined,
+          },
+        ]);
+      },
+    );
 
     it("resolves ready with the quiz in its default language", async () => {
       adapter
@@ -260,16 +264,19 @@ describe("getSurvey()", () => {
       ["no connection", createApiError(AxiosError.ERR_NETWORK)],
       ["no reply in time", createApiError(AxiosError.ETIMEDOUT)],
       ["a server error", createApiReply(500)],
-    ])("resolves failed when the second request ends with %s", async (_, reply) => {
-      adapter
-        .mockImplementationOnce(createApiReply(400))
-        .mockImplementationOnce(reply);
+    ])(
+      "resolves failed when the second request ends with %s",
+      async (_, reply) => {
+        adapter
+          .mockImplementationOnce(createApiReply(400))
+          .mockImplementationOnce(reply);
 
-      expect(await getSurvey(SURVEY_ID, "en")).toEqual({
-        status: SurveyLoadStatus.Failed,
-      });
-      expect(adapter).toHaveBeenCalledTimes(2);
-    });
+        expect(await getSurvey(SURVEY_ID, "en")).toEqual({
+          status: SurveyLoadStatus.Failed,
+        });
+        expect(adapter).toHaveBeenCalledTimes(2);
+      },
+    );
 
     it("gives the second request the signal and the time limit of the first", async () => {
       const { signal } = new AbortController();
@@ -379,14 +386,17 @@ describe("getSurvey()", () => {
       it.each([
         ["no connection", createApiError(AxiosError.ERR_NETWORK)],
         ["a server error", createApiReply(500)],
-      ])("resolves failed after %s, so that the taker can retry: no modules only because a request failed", async (_, reply) => {
-        adapter.mockImplementationOnce(createApiReply(200, withoutProject));
-        sectionsAdapter.mockImplementation(reply);
+      ])(
+        "resolves failed after %s, so that the taker can retry: no modules only because a request failed",
+        async (_, reply) => {
+          adapter.mockImplementationOnce(createApiReply(200, withoutProject));
+          sectionsAdapter.mockImplementation(reply);
 
-        expect(await getSurvey(SURVEY_ID, "pl")).toEqual({
-          status: SurveyLoadStatus.Failed,
-        });
-      });
+          expect(await getSurvey(SURVEY_ID, "pl")).toEqual({
+            status: SurveyLoadStatus.Failed,
+          });
+        },
+      );
 
       it("resolves ready without modules when the sections reply is empty", async () => {
         adapter.mockImplementationOnce(createApiReply(200, withoutProject));

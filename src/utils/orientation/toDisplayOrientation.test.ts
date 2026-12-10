@@ -27,22 +27,23 @@ const identity: QuizOrientation = {
 
 describe("toDisplayOrientation()", () => {
   describe("given no forms", () => {
-    it.each(
-      GENDERS,
-    )("returns the name and the image as they are for %s", (gender) => {
-      const orientation = toDisplayOrientation(
-        {
-          id: "cd7c4031",
-          type: "party",
-          name: "Zieloni",
-          imageUrl: "https://example.com/zieloni.png",
-        },
-        gender,
-      );
+    it.each(GENDERS)(
+      "returns the name and the image as they are for %s",
+      (gender) => {
+        const orientation = toDisplayOrientation(
+          {
+            id: "cd7c4031",
+            type: "party",
+            name: "Zieloni",
+            imageUrl: "https://example.com/zieloni.png",
+          },
+          gender,
+        );
 
-      expect(orientation.name).toBe("Zieloni");
-      expect(orientation.imageUrl).toBe("https://example.com/zieloni.png");
-    });
+        expect(orientation.name).toBe("Zieloni");
+        expect(orientation.imageUrl).toBe("https://example.com/zieloni.png");
+      },
+    );
 
     it("leaves a missing name and image missing", () => {
       const orientation = toDisplayOrientation(
