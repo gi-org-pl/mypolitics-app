@@ -30,6 +30,7 @@ export const QuizExampleResults = ({
   slug,
   colors,
   start,
+  heading,
 }: QuizExampleResultsProps) => {
   const headingRef = useRef<HTMLHeadingElement>(null);
   const [isPointerIn, setIsPointerIn] = useState(false);
@@ -59,7 +60,7 @@ export const QuizExampleResults = ({
           ref={headingRef}
           className="text-center font-(family-name:--font-family-poppins) text-[28px] leading-9 font-bold text-gi-primary md:text-[40px] md:leading-12"
         >
-          <Trans>Tak może wyglądać Twój wynik</Trans>
+          {heading ?? <Trans>Tak może wyglądać Twój wynik</Trans>}
         </h2>
         <div
           className="flex w-full flex-col items-center gap-8 md:gap-10"

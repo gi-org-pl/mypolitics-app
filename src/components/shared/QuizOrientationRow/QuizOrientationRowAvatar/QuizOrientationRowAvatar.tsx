@@ -14,6 +14,7 @@ export const QuizOrientationRowAvatar = ({
     <OrientationAvatar
       imageUrl={orientation.imageUrl}
       color={orientation.color}
+      avatar={orientation.avatar}
       size={size}
       isLazy
     />
