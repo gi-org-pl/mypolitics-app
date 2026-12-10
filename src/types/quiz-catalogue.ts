@@ -1,5 +1,7 @@
 import type { MessageDescriptor } from "@lingui/core";
 
+import type { AvatarValue } from "@/types/avatar";
+
 import type { QuizCategory } from "@/types/home";
 import type { QuizTag } from "@/types/quiz-tags";
 
@@ -16,6 +18,7 @@ export interface QuizCatalogueOrientation {
   name: string;
   color?: string;
   imageUrl?: string;
+  avatar?: AvatarValue; // a quiz made in the editor draws its avatars; wins over the image
 }
 
 // One fact of a quiz as a card or a band shows it: short on the chip, in full
@@ -55,4 +58,5 @@ export interface QuizCardEntry extends QuizCatalogueData {
   name: MessageDescriptor;
   description?: MessageDescriptor;
   logoUrl?: string; // a logo that replaces the name as the title
+  isExample?: boolean; // an example of what the editor makes, published nowhere: its card leads nowhere
 }

@@ -1,10 +1,9 @@
 import { i18n } from "@lingui/core";
-import { act, fireEvent, screen, within } from "@testing-library/react";
+import { fireEvent, screen, within } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router";
-import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { AuthDialogProvider } from "@/components/shared/AuthDialogProvider/AuthDialogProvider";
-import { loadAuthDialog } from "@/components/shared/AuthDialogProvider/utils/loadAuthDialog";
 import { AuthSessionProvider } from "@/components/shared/AuthSessionProvider/AuthSessionProvider";
 
 import {
@@ -15,10 +14,8 @@ import {
 } from "@/constants/home";
 import { PATHS } from "@/constants/paths";
 import { QUIZ_CATALOGUE } from "@/constants/quiz-catalogue";
-import type { Account } from "@/types/auth";
 import { getSiteMeta } from "@/utils/document/getSiteMeta";
 import { sortQuizzes } from "@/utils/quiz-catalogue/sortQuizzes";
-import { createAuthAccount } from "@/utils/vitest/auth/createAuthAccount";
 import { createFakeAuthClient } from "@/utils/vitest/auth/createFakeAuthClient";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
@@ -74,12 +71,12 @@ const expectPanelQuizzes = (tabName: string, titles: string[]) => {
 };
 
 // The page starts a quiz by opening its address, so it is rendered inside a
-// router, next to a stand-in for the page of a quiz. It asks for an account
-// before creating a quiz, so it stands in the session and the dialog the
-// root of the app gives every page.
-const renderPage = (account: Account | null = null) => {
+// router, next to stand-ins for the page of a quiz and the editor's landing
+// page, with the signed-out session and the dialog the root of the app gives
+// every page.
+const renderPage = () => {
   const client = createFakeAuthClient({
-    getSession: vi.fn().mockResolvedValue(account),
+    getSession: vi.fn().mockResolvedValue(null),
   });
   const router = createMemoryRouter(
     [
@@ -95,7 +92,7 @@ const renderPage = (account: Account | null = null) => {
       },
       { path: "/quizzes/:quizSlug", element: <p>Strona quizu</p> },
       { path: "/surveys/:slug", element: <p>Ankieta quizu</p> },
-      { path: PATHS.editor, element: <p>Moje quizy</p> },
+      { path: PATHS.editorLanding, element: <p>Stwórz własny quiz</p> },
     ],
     { initialEntries: [PATHS.home] },
   );
@@ -253,8 +250,8 @@ describe("<HomePage />", () => {
       const editor = screen.getByRole("region", { name: "Zrób własny quiz" });
 
       expect(
-        within(editor).getByRole("button", { name: "Otwórz edytor" }),
-      ).toBeEnabled();
+        within(editor).getByRole("link", { name: "Zobacz, jak to działa" }),
+      ).toHaveAttribute("href", PATHS.editorLanding);
       expect(
         quizzes.compareDocumentPosition(editor) &
           Node.DOCUMENT_POSITION_FOLLOWING,
@@ -345,50 +342,16 @@ describe("<HomePage />", () => {
     });
   });
 
-  describe("when a signed-out visitor opens the editor", () => {
-    // The dialog is downloaded on demand; in a busy test run its first
-    // import takes longer than a test may, so it is imported once up front,
-    // as a browser that has it in its cache would.
-    beforeAll(async () => {
-      await loadAuthDialog();
-    });
+  describe("when a visitor follows the editor's section", () => {
+    it("goes to the editor's landing page, with no sign-in asked yet", () => {
+      const router = renderPage();
 
-    // A backstop above the wait for the dialog: every card draws its
-    // generated background, so a query over the whole page takes a while.
-    it("asks them to sign in, saying the quiz is kept on the account", {
-      timeout: 15_000,
-    }, async () => {
-      renderPage();
-
-      fireEvent.click(screen.getByRole("button", { name: "Otwórz edytor" }));
-
-      const dialog = await screen.findByRole(
-        "dialog",
-        { name: "Najpierw zaloguj się" },
-        { timeout: 10_000 },
+      fireEvent.click(
+        screen.getByRole("link", { name: "Zobacz, jak to działa" }),
       );
-
-      expect(dialog).toHaveAccessibleDescription(
-        "Quiz zapiszemy na Twoim koncie. Pierwsze logowanie je zakłada.",
-      );
-    });
-  });
-
-  describe("when a signed-in person opens the editor", () => {
-    afterEach(() => {
-      vi.unstubAllEnvs();
-    });
-
-    it("opens no dialog and goes to their quizzes in the editor", async () => {
-      vi.stubEnv("VITE_EDITOR", "true");
-      const router = renderPage(createAuthAccount());
-      // The session is read when the page opens; let that answer arrive.
-      await act(async () => undefined);
-
-      fireEvent.click(screen.getByRole("button", { name: "Otwórz edytor" }));
 
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-      expect(router.state.location.pathname).toBe(PATHS.editor);
+      expect(router.state.location.pathname).toBe(PATHS.editorLanding);
     });
   });
 });

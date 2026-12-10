@@ -50,4 +50,21 @@ describe("<QuizOrientationRowAvatar />", () => {
       );
     });
   });
+
+  describe("given an orientation with an avatar of the editor", () => {
+    it("draws the avatar instead of the disc with the image", () => {
+      render(
+        <QuizOrientationRowAvatar
+          orientation={{
+            name: "Ignacy Rzecki",
+            color: "#3F78C1",
+            avatar: { kind: "emoji", emoji: "📚" },
+          }}
+          size="card"
+        />,
+      );
+
+      expect(screen.getByTestId("avatar-renderer")).toHaveTextContent("📚");
+    });
+  });
 });

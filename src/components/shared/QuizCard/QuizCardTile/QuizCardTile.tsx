@@ -51,11 +51,11 @@ export const QuizCardTile = ({ quiz, headingLevel }: QuizCardTileProps) => {
             name={i18n._(quiz.name)}
             logoUrl={quiz.logoUrl}
             layout="tile"
-            to={PATHS.quiz(quiz.slug)}
+            to={quiz.isExample ? undefined : PATHS.quiz(quiz.slug)}
             describedBy={facts.length > 0 ? factsId : undefined}
             level={headingLevel}
           />
-          <QuizCardPlay layout="tile" slug={quiz.slug} />
+          {!quiz.isExample && <QuizCardPlay layout="tile" slug={quiz.slug} />}
         </div>
         <QuizCardFacts id={factsId} facts={facts} layout="tile" />
       </div>

@@ -7,15 +7,21 @@ import { mockAuthApi } from "./mockAuthApi";
 startWithDecidedConsent();
 
 // The account endpoints of the API are answered by mockAuthApi: Google signs
-// in at once and sends the browser back to the home page.
-const CREATE = "Otwórz edytor";
-const EDITOR_PATH = /\/editor$/;
+// in at once and sends the browser back to the home page, so the scenario
+// opens the landing page again.
+const LANDING_PATH = "/tworz";
+const CREATE = "Stwórz quiz";
+const NEW_QUIZ_PATH = /\/editor\/new$/;
 const DIALOG = "Najpierw zaloguj się";
 const LINE = "Quiz zapiszemy na Twoim koncie. Pierwsze logowanie je zakłada.";
 
+// The band's start: the first of the page's two.
+const getStart = (page: Page) =>
+  page.getByRole("main").getByRole("link", { name: CREATE }).first();
+
 const openCreateDialog = async (page: Page) => {
-  await openPage(page, "/");
-  await page.getByRole("main").getByRole("button", { name: CREATE }).click();
+  await openPage(page, LANDING_PATH);
+  await getStart(page).click();
 
   await expect(page.getByRole("dialog", { name: DIALOG })).toBeVisible();
 
@@ -30,7 +36,7 @@ test.describe("Feature: Asking for an account before creating a quiz", () => {
     await mockAuthApi(page);
 
     const dialog =
-      await test.step("Given a signed-out visitor on the home page", async () => {
+      await test.step("Given a signed-out visitor on the editor's landing page", async () => {
         await page.setViewportSize({ width: 1280, height: 900 });
 
         return test.step(`When they press "${CREATE}"`, () =>
@@ -45,17 +51,15 @@ test.describe("Feature: Asking for an account before creating a quiz", () => {
       await dialog.getByRole("button", { name: "Kontynuuj z Google" }).click();
     });
 
-    await test.step("Then the API brings them back signed in, and the editor opens without asking again", async () => {
+    await test.step("Then the API brings them back signed in, and from the landing page the new quiz opens without asking again", async () => {
       await expect(page).toHaveURL(/\/$/);
       await expect(
         page.getByRole("banner").getByRole("button", { name: "Ala Nowak" }),
       ).toBeVisible();
-      await page
-        .getByRole("main")
-        .getByRole("button", { name: CREATE })
-        .click();
+      await openPage(page, LANDING_PATH);
+      await getStart(page).click();
       await expect(page.getByRole("dialog")).toBeHidden();
-      await expect(page).toHaveURL(EDITOR_PATH);
+      await expect(page).toHaveURL(NEW_QUIZ_PATH);
     });
   });
 
@@ -75,9 +79,8 @@ test.describe("Feature: Asking for an account before creating a quiz", () => {
 
     await test.step("Then the dialog closes and the page is as before", async () => {
       await expect(dialog).toBeHidden();
-      await expect(
-        page.getByRole("main").getByRole("button", { name: CREATE }),
-      ).toBeFocused();
+      await expect(page).toHaveURL(LANDING_PATH);
+      await expect(getStart(page)).toBeFocused();
     });
   });
 });

@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { MouseEvent, ReactNode } from "react";
 
 // The fill of the button: the brand's teal with white content on a light
 // page, or white with teal content on a dark picture or band.
@@ -19,6 +19,7 @@ export interface StartButtonPillProps {
   viewTransition?: boolean; // the route opens with a view transition
   className?: string; // the height, padding and type size of the place
   dataAttributes?: Record<`data-${string}`, string>; // marks other code looks for on the link
+  onClick?: (event: MouseEvent<HTMLAnchorElement>) => void; // a press of the link, which may keep it from opening (an account asked for first)
 }
 
 // A round 1:1 disc with the triangle only, inside a quiz card whose own link

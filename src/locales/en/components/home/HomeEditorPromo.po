@@ -22,8 +22,11 @@ msgstr "Agree"
 msgid "Kierowca"
 msgstr "Driver"
 
-msgid "Otwórz edytor"
-msgstr "Open the editor"
+msgid "Zobacz, jak to działa"
+msgstr "See how it works"
+
+#~ msgid "Otwórz edytor"
+#~ msgstr "Open the editor"
 
 msgid "Nie zgadzam się"
 msgstr "Disagree"

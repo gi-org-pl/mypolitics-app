@@ -49,11 +49,26 @@ msgstr "Confirm your email address"
 msgid "Wszystkie quizy myPolitics w jednym miejscu: wyborcze i społecznościowe. Wyszukaj quiz, wybierz, czego chcesz się dowiedzieć i ile masz czasu."
 msgstr "Every myPolitics quiz in one place: electoral and social. Search for a quiz and choose what you want to find out and how much time you have."
 
+msgid "Quiz dla twórców"
+msgstr "A quiz for creators"
+
+msgid "Quiz dla organizacji"
+msgstr "A quiz for organisations"
+
+msgid "Opisz pomysł, a AI ułoży pytania i wyniki quizu obywatelskiego. Dla nauczycieli, rad młodzieżowych, organizacji i twórców. Bezpłatnie."
+msgstr "Describe your idea, and AI writes the questions and results of a civic quiz. For teachers, youth councils, organisations and creators. Free."
+
 msgid "Panel administratorów myPolitics: sprawdzanie quizów przed publikacją i konta osób, które je tworzą."
 msgstr "The myPolitics admin panel: reviewing quizzes before they are published, and the accounts of the people who make them."
 
 msgid "Tej strony nie ma w myPolitics. Wróć na stronę główną i wybierz quiz, który pokaże, jakie masz poglądy polityczne."
 msgstr "This page does not exist on myPolitics. Go back to the home page and pick a quiz that shows what your political views are."
+
+msgid "Quiz na lekcję"
+msgstr "A quiz for a lesson"
+
+msgid "Podaj temat lekcji, a AI ułoży quiz, który uczniowie zrobią na telefonach. Bez zakładania kont, z poradnikiem myPolitics Edu. Bezpłatnie."
+msgstr "Give the topic of your lesson, and AI writes a quiz your students take on their phones. No accounts, with the myPolitics Edu guide. Free."
 
 msgid "Moderacja"
 msgstr "Moderation"
@@ -88,11 +103,20 @@ msgstr "Guide for civics teachers and organisations"
 msgid "Załóż konto"
 msgstr "Create an account"
 
+msgid "Quiz o sprawie Waszej organizacji: na kampanię, rekrutację wolontariuszy albo warsztat. Pierwszą wersję napisze AI. Bezpłatnie na myPolitics."
+msgstr "A quiz about your organisation's cause: for a campaign, volunteer recruitment or a workshop. AI writes the first version. Free on myPolitics."
+
+msgid "Stwórz własny quiz"
+msgstr "Create your own quiz"
+
 msgid "Nie znaleziono strony"
 msgstr "Page not found"
 
 msgid "Wszystkie quizy"
 msgstr "All quizzes"
+
+msgid "Quiz dla rady młodzieżowej"
+msgstr "A quiz for youth councils"
 
 msgid "Quiz prezydencki 2025"
 msgstr "Presidential quiz 2025"
@@ -102,3 +126,9 @@ msgstr "Sign in to myPolitics or create the account you make your own quizzes in
 
 msgid "Sprawdź, który kandydat w wyborach prezydenckich 2025 ma poglądy najbliższe Twoim, i porównaj z nimi swoje odpowiedzi."
 msgstr "See which candidate in the 2025 presidential election holds the views closest to yours, and compare your answers with theirs."
+
+msgid "Quiz przed konsultacjami w gminie, wyborami do rady albo głosowaniem nad budżetem dla młodych. Pierwszą wersję napisze AI. Bezpłatnie."
+msgstr "A quiz before a consultation in the municipality, a council election or a vote on the youth budget. AI writes the first version. Free."
+
+msgid "Zrób quiz dla swoich widzów i czytelników. Edytor, liczenie wyników i strona wyniku są na myPolitics, a pierwszą wersję napisze AI."
+msgstr "Make a quiz for your viewers and readers. The editor, scoring and result page are on myPolitics, and AI writes the first version."

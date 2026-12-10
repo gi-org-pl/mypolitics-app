@@ -55,6 +55,13 @@ export const PATHS = {
   edu: "/edu",
   eduGuide: "/edu/poradnik",
   eduSurvey: "/edu/demokracja-mlodych-2027",
+  // The landing pages of the quiz editor: the general one and one for each
+  // kind of author.
+  editorLanding: "/tworz",
+  editorLandingOrganisations: "/tworz/organizacje",
+  editorLandingCreators: "/tworz/tworcy",
+  editorLandingYouthCouncils: "/tworz/rady-mlodziezowe",
+  editorLandingTeachers: "/tworz/nauczyciele",
   // The landing page of a quiz: what it is and what a taker gets from it.
   quiz: (slug: string) => `/quizzes/${encodeURIComponent(slug)}`,
   // The questionnaire of a quiz, opened from its landing page; comparison is

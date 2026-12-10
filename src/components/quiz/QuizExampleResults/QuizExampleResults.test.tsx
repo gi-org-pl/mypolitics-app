@@ -155,4 +155,26 @@ describe("<QuizExampleResults />", () => {
       expect(container).toBeEmptyDOMElement();
     });
   });
+
+  describe("given a heading of another page", () => {
+    it("names the section with it", () => {
+      renderWithI18n(
+        <MemoryRouter>
+          <QuizExampleResults
+            examples={examples}
+            slug="mypolitics"
+            colors={COLORS}
+            heading="Tak wynik zobaczy uczeń"
+          />
+        </MemoryRouter>,
+      );
+
+      expect(
+        screen.getByRole("heading", {
+          level: 2,
+          name: "Tak wynik zobaczy uczeń",
+        }),
+      ).toBeInTheDocument();
+    });
+  });
 });

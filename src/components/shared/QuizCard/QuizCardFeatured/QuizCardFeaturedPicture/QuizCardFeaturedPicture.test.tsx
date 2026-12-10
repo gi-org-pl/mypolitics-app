@@ -157,4 +157,20 @@ describe("<QuizCardFeaturedPicture />", () => {
       ).toBe("");
     });
   });
+
+  describe("given orientations with avatars of the editor", () => {
+    it("draws their avatars", () => {
+      renderPicture({
+        orientations: ORIENTATIONS.map((orientation) => ({
+          name: orientation.name,
+          color: orientation.color,
+          avatar: { kind: "emoji", emoji: "📚" },
+        })),
+      });
+
+      expect(screen.getAllByTestId("avatar-renderer").length).toBeGreaterThan(
+        0,
+      );
+    });
+  });
 });

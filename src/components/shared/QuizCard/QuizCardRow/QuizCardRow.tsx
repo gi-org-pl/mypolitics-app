@@ -49,13 +49,13 @@ export const QuizCardRow = ({ quiz, headingLevel }: QuizCardRowProps) => {
           name={name}
           logoUrl={quiz.logoUrl}
           layout="row"
-          to={PATHS.quiz(quiz.slug)}
+          to={quiz.isExample ? undefined : PATHS.quiz(quiz.slug)}
           describedBy={facts.length > 0 ? factsId : undefined}
           level={headingLevel}
         />
         <QuizCardFacts id={factsId} facts={facts} layout="row" />
       </div>
-      <QuizCardPlay layout="row" slug={quiz.slug} />
+      {!quiz.isExample && <QuizCardPlay layout="row" slug={quiz.slug} />}
     </div>
   );
 };

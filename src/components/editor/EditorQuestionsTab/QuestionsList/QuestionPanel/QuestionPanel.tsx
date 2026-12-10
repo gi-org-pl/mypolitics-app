@@ -1,10 +1,9 @@
 import { AnswerList } from "@/components/editor/AnswerList/AnswerList";
 import { AnswerMatching } from "@/components/editor/AnswerMatching/AnswerMatching";
+import { toAnswerListItems } from "@/utils/editor/questions/toAnswerListItems";
+import { toMatchingAnswers } from "@/utils/editor/questions/toMatchingAnswers";
 import { useEditorDraft } from "@/utils/editor/useEditorDraft";
-
 import type { QuestionPanelProps } from "./QuestionPanel.types";
-import { toAnswerListItems } from "./utils/toAnswerListItems";
-import { toMatchingAnswers } from "./utils/toMatchingAnswers";
 
 // The sub-tab of the open card the list fills: Odpowiedzi - the answers with
 // their steps and weights - or Dopasowanie - the orientations each answer

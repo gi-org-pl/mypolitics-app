@@ -1,6 +1,6 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { StartButtonPill } from "./StartButtonPill";
 import type { StartButtonPillViewProps } from "./StartButtonPill.types";
 
@@ -27,6 +27,21 @@ describe("<StartButtonPill />", () => {
 
       expect(getLink()).toHaveAttribute("href", "/surveys/mypolitics");
       expect(getLink().lastElementChild).toHaveAttribute("data-start-bars");
+    });
+  });
+
+  describe("given a handler of the press", () => {
+    it("calls it with the press, which may keep the link from opening", () => {
+      const onClick = vi.fn((event: { preventDefault: () => void }) =>
+        event.preventDefault(),
+      );
+
+      renderPill({ onClick });
+
+      const wasFollowed = fireEvent.click(getLink());
+
+      expect(onClick).toHaveBeenCalledTimes(1);
+      expect(wasFollowed).toBe(false);
     });
   });
 

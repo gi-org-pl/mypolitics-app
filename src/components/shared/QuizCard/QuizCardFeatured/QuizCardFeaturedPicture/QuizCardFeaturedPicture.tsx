@@ -55,6 +55,7 @@ export const QuizCardFeaturedPicture = ({
                   <OrientationAvatar
                     imageUrl={item.imageUrl}
                     color={item.color}
+                    avatar={item.avatar}
                     size="fill"
                     isLazy
                   />

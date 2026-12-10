@@ -1,3 +1,3 @@
 export interface HomeEditorPromoProps {
-  onOpen: () => void; // the editor is to be opened; the page decides how
+  to: string; // the page the button leads to: the editor's general landing page
 }
