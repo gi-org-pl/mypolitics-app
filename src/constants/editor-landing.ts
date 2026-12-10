@@ -73,7 +73,7 @@ export const EDITOR_LANDING_ORGANISATIONS: EditorLandingPersona = {
     },
     {
       question: msg`Czy quiz może mówić o naszej sprawie?`,
-      answer: msg`Tak, może dotyczyć Waszego tematu i być podpisany Waszą nazwą. Nie może agitować za partią ani kandydatem - to sprawdzamy przed publikacją.`,
+      answer: msg`Tak, może dotyczyć Waszego tematu. Przed publikacją sprawdzamy, czy pytania są rzeczowe i nikogo nie obrażają.`,
     },
     FAQ_SUMMARY,
   ],
@@ -122,7 +122,7 @@ export const EDITOR_LANDING_YOUTH_COUNCILS: EditorLandingPersona = {
     FAQ_NO_ACCOUNT,
     {
       question: msg`Czy możemy zrobić quiz o kandydatach do rady?`,
-      answer: msg`Tak. Kandydaci odpowiadają na te same pytania, Wy wpisujecie ich odpowiedzi, a uczniowie sprawdzają, z kim mają najwięcej wspólnego. Sprawdzamy, czy pytania są rzeczowe i równe dla wszystkich.`,
+      answer: msg`Tak. Kandydaci odpowiadają na te same pytania, Wy wpisujecie ich odpowiedzi, a uczniowie sprawdzają, z kim mają najwięcej wspólnego. Przed publikacją sprawdzamy, czy pytania są rzeczowe.`,
     },
     {
       question: msg`Czy opiekun rady może zobaczyć quiz przed publikacją?`,
@@ -153,7 +153,7 @@ export const EDITOR_LANDING_TEACHERS: EditorLandingPersona = {
     },
     {
       question: msg`Czy to bezpieczne dla szkoły?`,
-      answer: msg`Każdy quiz sprawdzamy przed publikacją: pytania mają być rzeczowe i nikogo nie obrażać. Quizy obywatelskie nie łączą uczniów z partiami.`,
+      answer: msg`Każdy quiz sprawdzamy przed publikacją: pytania mają być rzeczowe i nikogo nie obrażać.`,
     },
     {
       question: msg`Są gotowe materiały?`,

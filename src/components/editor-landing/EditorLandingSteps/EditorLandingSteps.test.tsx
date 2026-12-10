@@ -43,8 +43,8 @@ describe("<EditorLandingSteps />", () => {
     });
 
     it("fills the editor's pieces with the example: its draft, a question, the modules and its card", () => {
-      const { container } = renderSteps();
-      const pieces = [...container.querySelectorAll("[inert]")];
+      renderSteps();
+      const pieces = screen.getAllByTestId("editor-landing-step-piece");
 
       expect(pieces).toHaveLength(4);
       expect(pieces[0]).toHaveTextContent("Kim jesteś w „Lalce”?");
@@ -52,9 +52,9 @@ describe("<EditorLandingSteps />", () => {
         "Dla miłości warto zaryzykować wszystko, co się zbudowało.",
       );
       expect(pieces[2]).toHaveTextContent("Ranking");
-      expect(
-        within(pieces[3] as HTMLElement).getAllByRole("heading")[0],
-      ).toHaveTextContent("Kim jesteś w „Lalce”?");
+      expect(within(pieces[3]).getAllByRole("heading")[0]).toHaveTextContent(
+        "Kim jesteś w „Lalce”?",
+      );
     });
 
     it("keeps review to a small note of the last step", () => {

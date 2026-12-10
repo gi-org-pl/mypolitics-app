@@ -39,14 +39,25 @@ const renderStartQuiz = (isSignedIn: boolean) => {
   );
 
   const event = {
+    button: 0,
+    metaKey: false,
+    ctrlKey: false,
+    shiftKey: false,
+    altKey: false,
     preventDefault: vi.fn(),
-  } as unknown as MouseEvent<HTMLAnchorElement>;
+  };
 
   return {
     requireAuth,
     router,
     event,
-    press: () => act(() => startQuiz(event)),
+    press: (modifiers: Partial<typeof event> = {}) =>
+      act(() =>
+        startQuiz({
+          ...event,
+          ...modifiers,
+        } as unknown as MouseEvent<HTMLAnchorElement>),
+      ),
   };
 };
 
@@ -81,6 +92,22 @@ describe("useStartQuiz()", () => {
 
         expect(router.state.location.pathname).toBe(PATHS.editorLanding);
       });
+    });
+  });
+
+  describe.each([
+    ["a modifier key", { ctrlKey: true }],
+    ["the command key", { metaKey: true }],
+    ["the middle button", { button: 1 }],
+  ])("when the start is pressed with %s", (_, modifiers) => {
+    it("leaves the link to the browser and asks for nothing", () => {
+      vi.stubEnv("VITE_EDITOR", "true");
+      const { requireAuth, event, press } = renderStartQuiz(false);
+
+      press(modifiers);
+
+      expect(event.preventDefault).not.toHaveBeenCalled();
+      expect(requireAuth).not.toHaveBeenCalled();
     });
   });
 

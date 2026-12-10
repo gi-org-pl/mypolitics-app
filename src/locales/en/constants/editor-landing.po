@@ -37,8 +37,8 @@ msgstr "Lesson ideas"
 msgid "Czy quiz może mówić o naszej sprawie?"
 msgstr "Can the quiz be about our cause?"
 
-msgid "Tak. Kandydaci odpowiadają na te same pytania, Wy wpisujecie ich odpowiedzi, a uczniowie sprawdzają, z kim mają najwięcej wspólnego. Sprawdzamy, czy pytania są rzeczowe i równe dla wszystkich."
-msgstr "Yes. The candidates answer the same questions, you enter their answers, and students find out who they have most in common with. We check that the questions are factual and fair to everyone."
+#~ msgid "Tak. Kandydaci odpowiadają na te same pytania, Wy wpisujecie ich odpowiedzi, a uczniowie sprawdzają, z kim mają najwięcej wspólnego. Sprawdzamy, czy pytania są rzeczowe i równe dla wszystkich."
+#~ msgstr "Yes. The candidates answer the same questions, you enter their answers, and students find out who they have most in common with. We check that the questions are factual and fair to everyone."
 
 msgid "Tak wynik zobaczy uczeń"
 msgstr "This is the result a student sees"
@@ -73,6 +73,9 @@ msgstr "Quiz ideas"
 msgid "Nie. Quiz rozwiązuje się bez konta, a wynik pojawia się od razu po ostatnim pytaniu."
 msgstr "No. The quiz is taken without an account, and the result appears right after the last question."
 
+msgid "Tak, może dotyczyć Waszego tematu. Przed publikacją sprawdzamy, czy pytania są rzeczowe i nikogo nie obrażają."
+msgstr "Yes, it can be about your topic. Before it is published we check that the questions are factual and offend no one."
+
 msgid "Nasz zespół. Sprawdzamy, czy pytania są rzeczowe i nikogo nie obrażają, a wynik da się uczciwie policzyć. Zwykle trwa to do 3 dni. Do tego czasu możesz przejść swój quiz sam."
 msgstr "Our team. We check that the questions are factual and offend no one, and that the result can be scored fairly. It usually takes up to 3 days. Until then you can take your quiz yourself."
 
@@ -88,14 +91,17 @@ msgstr "Yes. You will find educational quizzes, the guide and lesson plans in my
 msgid "Czy możemy zrobić quiz o kandydatach do rady?"
 msgstr "Can we make a quiz about the council candidates?"
 
-msgid "Tak, może dotyczyć Waszego tematu i być podpisany Waszą nazwą. Nie może agitować za partią ani kandydatem - to sprawdzamy przed publikacją."
-msgstr "Yes, it can be about your topic and carry your name. It cannot campaign for a party or a candidate - we check that before it is published."
+#~ msgid "Tak, może dotyczyć Waszego tematu i być podpisany Waszą nazwą. Nie może agitować za partią ani kandydatem - to sprawdzamy przed publikacją."
+#~ msgstr "Yes, it can be about your topic and carry your name. It cannot campaign for a party or a candidate - we check that before it is published."
 
 msgid "Głos młodych mieszkańców przed konsultacjami i wyborami."
 msgstr "The voice of young residents before consultations and elections."
 
 msgid "Czy quiz zostaje mój?"
 msgstr "Does the quiz stay mine?"
+
+msgid "Tak. Kandydaci odpowiadają na te same pytania, Wy wpisujecie ich odpowiedzi, a uczniowie sprawdzają, z kim mają najwięcej wspólnego. Przed publikacją sprawdzamy, czy pytania są rzeczowe."
+msgstr "Yes. The candidates answer the same questions, you enter their answers, and students find out who they have most in common with. Before it is published we check that the questions are factual."
 
 msgid "Muszę umieć programować albo znać się na algorytmach?"
 msgstr "Do I need to code or know about algorithms?"
@@ -109,8 +115,8 @@ msgstr "How much lesson time does it take?"
 msgid "Opisujesz pomysł, a AI układa pytania i wyniki."
 msgstr "You describe your idea, and AI writes the questions and the results."
 
-msgid "Każdy quiz sprawdzamy przed publikacją: pytania mają być rzeczowe i nikogo nie obrażać. Quizy obywatelskie nie łączą uczniów z partiami."
-msgstr "We check every quiz before it is published: the questions have to be factual and offend no one. Civic quizzes do not match students with parties."
+#~ msgid "Każdy quiz sprawdzamy przed publikacją: pytania mają być rzeczowe i nikogo nie obrażać. Quizy obywatelskie nie łączą uczniów z partiami."
+#~ msgstr "We check every quiz before it is published: the questions have to be factual and offend no one. Civic quizzes do not match students with parties."
 
 #~ msgid "Nie. Wystarczy link - wynik pojawia się od razu po ostatnim pytaniu."
 #~ msgstr ""
@@ -153,6 +159,9 @@ msgstr "Does the quiz have to be about politics?"
 
 msgid "Masz pomysł na quiz? Zrób go dziś"
 msgstr "Have an idea for a quiz? Make it today"
+
+msgid "Każdy quiz sprawdzamy przed publikacją: pytania mają być rzeczowe i nikogo nie obrażać."
+msgstr "We check every quiz before it is published: the questions have to be factual and offend no one."
 
 msgid "Nauczyciele"
 msgstr "Teachers"
