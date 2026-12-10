@@ -10,6 +10,8 @@ import type {
 import { useAdminAccount } from "@/utils/admin/accounts/useAdminAccount";
 import { useAdminAccountActions } from "@/utils/admin/accounts/useAdminAccountActions";
 import { useAdminAccountHistory } from "@/utils/admin/accounts/useAdminAccountHistory";
+import { useAdminAccountSessions } from "@/utils/admin/accounts/useAdminAccountSessions";
+import { useAdminAccountSignIns } from "@/utils/admin/accounts/useAdminAccountSignIns";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import AdminAccountRoute, { meta } from "./admin.accounts.$accountId";
@@ -17,6 +19,8 @@ import AdminAccountRoute, { meta } from "./admin.accounts.$accountId";
 vi.mock("@/utils/admin/accounts/useAdminAccount");
 vi.mock("@/utils/admin/accounts/useAdminAccountHistory");
 vi.mock("@/utils/admin/accounts/useAdminAccountActions");
+vi.mock("@/utils/admin/accounts/useAdminAccountSignIns");
+vi.mock("@/utils/admin/accounts/useAdminAccountSessions");
 
 // A fictional account.
 const ACCOUNT: AdminAccount = {
@@ -47,6 +51,19 @@ const history = {
   retry: vi.fn(),
   reload: vi.fn(),
 };
+
+const activity = () => ({
+  state: {
+    kind: "ready" as const,
+    page: { items: [], page: 1, totalPages: 0 },
+  },
+  setPage: vi.fn(),
+  retry: vi.fn(),
+  reload: vi.fn(),
+});
+
+const signIns = activity();
+const sessions = activity();
 
 const actions = (dialog?: AdminAccountDialog) => ({
   dialog,
@@ -82,6 +99,8 @@ describe("the /admin/accounts/:accountId page", () => {
   beforeEach(() => {
     vi.mocked(useAdminAccount).mockReturnValue(account);
     vi.mocked(useAdminAccountHistory).mockReturnValue(history);
+    vi.mocked(useAdminAccountSignIns).mockReturnValue(signIns);
+    vi.mocked(useAdminAccountSessions).mockReturnValue(sessions);
   });
 
   describe("given another account", () => {
@@ -96,6 +115,14 @@ describe("the /admin/accounts/:accountId page", () => {
 
       expect(useAdminAccount).toHaveBeenCalledWith("a1");
       expect(useAdminAccountHistory).toHaveBeenCalledWith("a1");
+      expect(useAdminAccountSignIns).toHaveBeenCalledWith("a1");
+      expect(useAdminAccountSessions).toHaveBeenCalledWith("a1");
+      expect(
+        screen.getByRole("region", { name: "Ostatnie logowania" }),
+      ).toBeTruthy();
+      expect(
+        screen.getByRole("region", { name: "Aktywne sesje" }),
+      ).toBeTruthy();
       expect(
         screen.getByRole("heading", { name: "Jan Kowalski" }),
       ).toBeTruthy();
@@ -128,6 +155,53 @@ describe("the /admin/accounts/:accountId page", () => {
       });
       expect(account.refresh).toHaveBeenCalledTimes(2);
       expect(history.reload).toHaveBeenCalledTimes(3);
+      expect(sessions.reload).toHaveBeenCalledTimes(3);
+    });
+  });
+
+  describe("given a suspended account", () => {
+    const suspended = { ...ACCOUNT, status: "SUSPENDED" as const };
+
+    it("shows the suspension the API tells of", () => {
+      vi.mocked(useAdminAccountActions).mockReturnValue(actions());
+      vi.mocked(useAdminAccount).mockReturnValue({
+        ...account,
+        state: {
+          kind: "ready",
+          account: {
+            ...suspended,
+            suspension: { reason: "Z API.", createdAt: "2026-12-02T10:00:00Z" },
+          },
+        },
+      });
+      vi.mocked(useAdminAccountHistory).mockReturnValue({
+        ...history,
+        suspension: {
+          reason: "Z historii.",
+          createdAt: "2026-12-01T10:00:00Z",
+        },
+      });
+      renderAt("/admin/accounts/a1");
+
+      expect(screen.getByText("Powód: Z API.")).toBeTruthy();
+    });
+
+    it("falls back on the one of the history while the API tells none", () => {
+      vi.mocked(useAdminAccountActions).mockReturnValue(actions());
+      vi.mocked(useAdminAccount).mockReturnValue({
+        ...account,
+        state: { kind: "ready", account: suspended },
+      });
+      vi.mocked(useAdminAccountHistory).mockReturnValue({
+        ...history,
+        suspension: {
+          reason: "Z historii.",
+          createdAt: "2026-12-01T10:00:00Z",
+        },
+      });
+      renderAt("/admin/accounts/a1");
+
+      expect(screen.getByText("Powód: Z historii.")).toBeTruthy();
     });
   });
 
@@ -177,6 +251,21 @@ describe("the /admin/accounts/:accountId page", () => {
       renderAt("/admin/accounts/a1", { onRefusal, account: SIGNED_IN });
 
       expect(onRefusal).toHaveBeenCalledWith("signed-out");
+    });
+  });
+
+  describe("given the sessions are refused", () => {
+    it("hands the refusal to the guard", () => {
+      const onRefusal = vi.fn();
+
+      vi.mocked(useAdminAccountActions).mockReturnValue(actions());
+      vi.mocked(useAdminAccountSessions).mockReturnValue({
+        ...sessions,
+        state: { kind: "failed", refusal: "forbidden" },
+      });
+      renderAt("/admin/accounts/a1", { onRefusal, account: SIGNED_IN });
+
+      expect(onRefusal).toHaveBeenCalledWith("forbidden");
     });
   });
 
