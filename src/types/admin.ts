@@ -166,6 +166,8 @@ export interface AdminAccount {
   emailVerified: boolean;
   mfaEnabled: boolean;
   createdAt: string; // YYYY-MM-DD
+  lastSignIn?: AccountSignIn; // none until the API has recorded one
+  suspension?: AccountSuspension; // while suspended, as the API tells it
 }
 
 // What the account list is asked for; every part is optional.
@@ -325,7 +327,41 @@ export type AdminAccountHistoryState =
   | { kind: "failed"; refusal?: AdminRefusal }
   | { kind: "ready"; history: AdminAccountHistory };
 
-// The last suspension of an account, as its history tells it.
+// The ways to sign in the API records.
+export type SignInMethod = "password" | "google";
+
+// One sign-in; the method is left out when the app does not know it yet.
+export interface AccountSignIn {
+  method?: SignInMethod;
+  signedInAt: string; // ISO timestamp
+}
+
+// One session that has not expired yet. Sessions older than the API's
+// record of their start have no start.
+export interface AccountSession {
+  id: string;
+  method?: SignInMethod;
+  startedAt?: string; // ISO timestamp
+  expiresAt: string; // ISO timestamp
+}
+
+// One page of a list of the account's sign-ins or sessions.
+export interface AccountActivityPage<Item> {
+  items: Item[];
+  page: number;
+  totalPages: number;
+}
+
+export type AccountActivityOutcome<Item> =
+  | { kind: "listed"; page: AccountActivityPage<Item> }
+  | AdminFailure;
+
+export type AdminAccountActivityState<Item> =
+  | { kind: "loading" }
+  | { kind: "failed"; refusal?: AdminRefusal }
+  | { kind: "ready"; page: AccountActivityPage<Item> };
+
+// The suspension of an account: the reason and the moment it was made.
 export interface AccountSuspension {
   reason: string;
   createdAt: string; // ISO timestamp
