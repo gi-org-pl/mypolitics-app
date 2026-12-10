@@ -1,0 +1,224 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Ile to kosztuje?"
+msgstr ""
+
+msgid "Czy to bezpieczne dla szkoły?"
+msgstr ""
+
+msgid "osób rozwiązało Quiz Tożsamościowy myPolitics"
+msgstr ""
+
+msgid "Tak wynik zobaczą młodzi mieszkańcy"
+msgstr ""
+
+msgid "Każdy dostaje swój wynik, a Wy macie od czego zacząć rozmowę na sesji."
+msgstr ""
+
+msgid "1,5 mln+"
+msgstr ""
+
+msgid "Masz pomysł i ludzi, którzy Cię oglądają. Resztę daje myPolitics."
+msgstr ""
+
+msgid "Zrób quiz, którym ludzie się podzielą"
+msgstr ""
+
+msgid "Pomysły na lekcję"
+msgstr ""
+
+msgid "Czy quiz może mówić o naszej sprawie?"
+msgstr ""
+
+msgid "Tak. Kandydaci odpowiadają na te same pytania, Wy wpisujecie ich odpowiedzi, a uczniowie sprawdzają, z kim mają najwięcej wspólnego. Sprawdzamy, czy pytania są rzeczowe i równe dla wszystkich."
+msgstr ""
+
+msgid "Tak wynik zobaczy uczeń"
+msgstr ""
+
+msgid "Quiz dla młodzieżowej rady"
+msgstr ""
+
+msgid "Czy opiekun rady może zobaczyć quiz przed publikacją?"
+msgstr ""
+
+msgid "Twórcy"
+msgstr ""
+
+msgid "100 000+"
+msgstr ""
+
+msgid "Quiz dla Twoich odbiorców"
+msgstr ""
+
+msgid "Edytor, liczenie wyników i strona wyniku, którą każdy może pokazać znajomym."
+msgstr ""
+
+msgid "Nie mamy w zespole nikogo technicznego. Damy radę?"
+msgstr ""
+
+msgid "Tak. Szkic widzicie tylko Wy: możecie go przejść, pokazać opiekunowi i dopiero potem wysłać do sprawdzenia."
+msgstr ""
+
+msgid "Pomysły na quiz"
+msgstr ""
+
+msgid "Nasz zespół. Sprawdzamy, czy pytania są rzeczowe i nikogo nie obrażają, a wynik da się uczciwie policzyć. Zwykle trwa to do 3 dni. Do tego czasu możesz przejść swój quiz sam."
+msgstr ""
+
+msgid "Napiszcie do nas przed startem quizu - zbiorcze wyniki przygotujemy razem z Wami."
+msgstr ""
+
+msgid "pomagamy ludziom poznać własne poglądy"
+msgstr ""
+
+msgid "Tak. Quizy edukacyjne, poradnik i scenariusze lekcji znajdziesz w myPolitics Edu."
+msgstr ""
+
+msgid "Czy możemy zrobić quiz o kandydatach do rady?"
+msgstr ""
+
+msgid "Tak, może dotyczyć Waszego tematu i być podpisany Waszą nazwą. Nie może agitować za partią ani kandydatem - to sprawdzamy przed publikacją."
+msgstr ""
+
+msgid "Głos młodych mieszkańców przed konsultacjami i wyborami."
+msgstr ""
+
+msgid "Czy quiz zostaje mój?"
+msgstr ""
+
+msgid "Muszę umieć programować albo znać się na algorytmach?"
+msgstr ""
+
+msgid "Zróbcie quiz o Waszej sprawie"
+msgstr ""
+
+msgid "Ile czasu zajmie to na lekcji?"
+msgstr ""
+
+msgid "Opisujesz pomysł, a AI układa pytania i wyniki."
+msgstr ""
+
+msgid "Każdy quiz sprawdzamy przed publikacją: pytania mają być rzeczowe i nikogo nie obrażać. Quizy obywatelskie nie łączą uczniów z partiami."
+msgstr ""
+
+msgid "Nie. Wystarczy link - wynik pojawia się od razu po ostatnim pytaniu."
+msgstr ""
+
+msgid "Nie. Kopiujesz polecenie do ChatGPT, Claude albo Gemini i opisujesz swój pomysł. AI pisze pytania i dopasowanie odpowiedzi do wyników, a liczenie wyniku robi myPolitics - tak samo jak w naszych quizach."
+msgstr ""
+
+msgid "Są gotowe materiały?"
+msgstr ""
+
+msgid "Tak wygląda wynik"
+msgstr ""
+
+msgid "Tak. Możesz go zmieniać, kiedy chcesz. Nowa wersja idzie do sprawdzenia, a do tego czasu działa poprzednia."
+msgstr ""
+
+msgid "Quiz dla Waszej organizacji"
+msgstr ""
+
+msgid "Zróbcie quiz przed następną sesją rady"
+msgstr ""
+
+msgid "Rady młodzieżowe"
+msgstr "Youth councils"
+
+msgid "Tak wynik zobaczą Twoi odbiorcy"
+msgstr ""
+
+msgid "Chcecie zrobić quiz razem z nami?"
+msgstr ""
+
+msgid "Quiz na Twoją lekcję"
+msgstr ""
+
+msgid "Od 2018"
+msgstr ""
+
+msgid "Czy quiz musi być o polityce?"
+msgstr ""
+
+msgid "Masz pomysł na quiz? Zrób go dziś"
+msgstr ""
+
+msgid "Nauczyciele"
+msgstr ""
+
+msgid "Organizacje"
+msgstr "Organisations"
+
+msgid "Quiz na 10 pytań uczniowie robią w kilka minut. Resztę lekcji masz na omówienie wyników."
+msgstr ""
+
+msgid "Tak. Opisujecie quiz w rozmowie z ChatGPT, Claude albo Gemini, wklejacie odpowiedź w edytorze i macie szkic do poprawek. Nic nie trzeba instalować."
+msgstr ""
+
+msgid "Czy zobaczymy zbiorcze wyniki?"
+msgstr ""
+
+msgid "Kampania, rekrutacja albo warsztat o Waszej sprawie."
+msgstr ""
+
+msgid "Sprawdźcie, czego chcą młodzi w Waszej gminie, zanim pójdziecie z tym do urzędu."
+msgstr ""
+
+msgid "Quiz dla widzów, czytelników albo Twojej społeczności."
+msgstr ""
+
+msgid "Ludzie rozwiązują quiz, dzielą się wynikiem, a Wasz temat dociera dalej."
+msgstr ""
+
+msgid "Po kilku minutach każdy ma swój wynik, a klasa ma o czym rozmawiać."
+msgstr ""
+
+msgid "Zrób quiz na następną lekcję"
+msgstr ""
+
+msgid "Tak wynik zobaczy uczestnik"
+msgstr ""
+
+msgid "Czy osoby rozwiązujące quiz muszą zakładać konto?"
+msgstr ""
+
+msgid "osób w tygodniu przed wyborami w 2019 roku"
+msgstr ""
+
+msgid "Quiz na lekcję, który uczniowie robią na telefonach."
+msgstr ""
+
+msgid "Poprawiasz szczegóły i wysyłasz link klasie, radzie, organizacji albo znajomym."
+msgstr ""
+
+msgid "Do czego się przyda"
+msgstr ""
+
+msgid "Podajesz temat lekcji, a AI układa quiz, który uczniowie zrobią na telefonach."
+msgstr ""
+
+msgid "Kto sprawdza quiz przed publikacją?"
+msgstr ""
+
+msgid "Twój quiz na myPolitics"
+msgstr ""
+
+msgid "Przykłady"
+msgstr ""
+
+msgid "Na kampanię, rekrutację albo warsztat. Pierwszą wersję napisze AI z Waszego opisu."
+msgstr ""
+
+msgid "Nic. Tworzenie i publikowanie quizów na myPolitics jest bezpłatne."
+msgstr ""
+
+msgid "Nie. Na myPolitics są quizy o muzyce, filozofii i historii. Wystarczy, że wynik coś mówi o tym, kto go rozwiązał."
+msgstr ""

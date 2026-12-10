@@ -1,0 +1,38 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Wklejasz nasze polecenie do ChatGPT, Claude albo Gemini i piszesz, o czym ma być quiz. AI układa pytania, wyniki i dopasowanie, a edytor robi z tego szkic."
+msgstr ""
+
+msgid "Quiz dostaje własny adres. Do rozwiązania nie trzeba zakładać konta."
+msgstr ""
+
+msgid "Opisz pomysł"
+msgstr ""
+
+msgid "Popraw, co chcesz"
+msgstr ""
+
+msgid "Quiz w czterech krokach"
+msgstr ""
+
+msgid "Ułóż stronę wyniku"
+msgstr ""
+
+msgid "Wyślij link"
+msgstr "Send the link"
+
+msgid "Przed publikacją sprawdzamy, czy pytania są rzeczowe i nikogo nie obrażają. Zwykle trwa to do 3 dni."
+msgstr ""
+
+msgid "Osie, ranking, kompas albo archetyp: wybierasz moduły, a wynik liczy się sam."
+msgstr ""
+
+msgid "Zmieniasz treść pytań i decydujesz, który wynik wspiera każda odpowiedź."
+msgstr ""

@@ -1,0 +1,68 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "WOS: każdy dostaje swój wynik i broni go w klasowej debacie o trójpodziale władzy."
+msgstr ""
+
+msgid "Dla organizacji: lokalna kampania o tym, skąd gmina ma brać prąd."
+msgstr ""
+
+msgid "Przed konsultacjami: młodzi mieszkańcy sprawdzają, co jest dla nich najważniejsze."
+msgstr ""
+
+msgid "Dla nauczyciela: lekcja polskiego, na której wynikiem jest postać z lektury."
+msgstr ""
+
+msgid "Nabór do rady: nowi członkowie od razu widzą, gdzie się przydadzą."
+msgstr ""
+
+msgid "Kanał o historii: widzowie dostają postawę z epoki i porównują się w komentarzach."
+msgstr ""
+
+msgid "Kampania lokalna: mieszkańcy sprawdzają, czy bliżej im do szybkiej transformacji, czy do ostrożnych zmian."
+msgstr ""
+
+msgid "Język polski: postać z lektury jako wynik, a potem rozmowa o tym, co kieruje bohaterami."
+msgstr ""
+
+msgid "Na start projektu: uczestnicy sprawdzają, z czym przychodzą, a Wy wiecie, od czego zacząć rozmowę."
+msgstr ""
+
+msgid "Wybory do rady młodzieżowej: uczniowie sprawdzają, z kim z kandydatów mają najwięcej wspólnego."
+msgstr ""
+
+msgid "Przed głosowaniem: każdy układa własny ranking zgłoszonych projektów."
+msgstr ""
+
+msgid "Warsztat o bezpieczeństwie w sieci: grupa porównuje wyniki i rozmawia o różnicach."
+msgstr ""
+
+msgid "Blog o mieście: czytelnicy sprawdzają, jak chcą się po nim poruszać."
+msgstr ""
+
+msgid "Dla rady młodzieżowej: o co zapytać młodych przed konsultacjami w gminie."
+msgstr ""
+
+msgid "Profil o ekonomii: zamiast kolejnego wykładu widzowie dostają własny wynik."
+msgstr ""
+
+msgid "Rekrutacja: kandydat od razu widzi, w którym zespole się odnajdzie."
+msgstr ""
+
+msgid "Geografia: wynik otwiera temat urbanizacji i tego, dlaczego ludzie się przeprowadzają."
+msgstr ""
+
+msgid "Koło filozoficzne: etyka na przykładach, a w wyniku szkoła myślenia."
+msgstr ""
+
+msgid "Godzina wychowawcza: telefony, oceny, dyżury - i rozmowa o tym, skąd się biorą różnice zdań."
+msgstr ""
+
+msgid "Dla twórcy: quiz kanału o historii, którym widzowie dzielą się w komentarzach."
+msgstr ""
