@@ -1,11 +1,30 @@
 import { z } from "zod";
 
+import { signInMethodSchema } from "@/services/admin/schemas/accountActivity";
 import type { AccountRole } from "@/types/admin";
 
 const ROLES: readonly string[] = ["CREATOR", "REVIEWER", "ADMIN"];
 
 const isRole = (role: unknown): role is AccountRole =>
   typeof role === "string" && ROLES.includes(role);
+
+// The last sign-in and the suspension in force come as null, or not at all,
+// when there is none; one of an unexpected shape is read as none.
+const lastSignInSchema = z
+  .object({ method: signInMethodSchema, signedInAt: z.string() })
+  .nullish()
+  .catch(undefined)
+  .transform((signIn) => signIn ?? undefined);
+
+const suspensionSchema = z
+  .object({ reason: z.string(), suspendedAt: z.string() })
+  .nullish()
+  .catch(undefined)
+  .transform((suspension) =>
+    suspension
+      ? { reason: suspension.reason, createdAt: suspension.suspendedAt }
+      : undefined,
+  );
 
 // One account of the admin endpoints. A role the app does not know yet is
 // left out; a name that is empty or missing is no name.
@@ -21,6 +40,8 @@ export const adminAccountSchema = z.object({
   emailVerified: z.boolean(),
   mfaEnabled: z.boolean(),
   createdAt: z.string(),
+  lastSignIn: lastSignInSchema,
+  suspension: suspensionSchema,
 });
 
 // A page of GET /v1/account.

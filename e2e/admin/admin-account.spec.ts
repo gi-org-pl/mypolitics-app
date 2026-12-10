@@ -10,7 +10,7 @@ import { mockAdminApi } from "./mockAdminApi";
 
 startWithDecidedConsent();
 
-const [ACTIVE] = ADMIN_ACCOUNTS;
+const [ACTIVE, SUSPENDED] = ADMIN_ACCOUNTS;
 const REASON = "Spam w tytułach quizów, mimo dwóch upomnień.";
 
 test.describe("Feature: One account of the moderation panel", () => {
@@ -71,6 +71,48 @@ test.describe("Feature: One account of the moderation panel", () => {
       await expect(entry).toContainText("przez Ala");
       await expect(entry).toContainText(`Powód: ${REASON}`);
       expect(changes).toEqual([{ status: "SUSPENDED", reason: REASON }]);
+    });
+  });
+
+  test("Scenario: An admin reads the sign-ins, sessions and suspension of an account", async ({
+    page,
+  }) => {
+    await test.step("Given an admin signed in with Google and a suspended account", async () => {
+      await mockAdminApi(page);
+      await mockAdminAccountsApi(page);
+      await mockAdminAccountApi(page, SUSPENDED);
+    });
+
+    await test.step("When they open the account", async () => {
+      await page.goto(`/admin/accounts/${SUSPENDED.id}`);
+    });
+
+    await test.step("Then they see since when and why it is suspended", async () => {
+      await expect(page.getByText(/Zawieszone od/)).toBeVisible();
+      await expect(page.getByText(`Powód: ${REASON}`)).toBeVisible();
+    });
+
+    await test.step("And the last sign-in, with its way", async () => {
+      await expect(
+        page.getByText("Ostatnie logowanie", { exact: true }),
+      ).toBeVisible();
+    });
+
+    await test.step("And the recent sign-ins, each with its way and no address", async () => {
+      const signIns = page.getByRole("region", { name: "Ostatnie logowania" });
+
+      await expect(signIns.getByRole("listitem")).toHaveCount(2);
+      await expect(signIns.getByRole("listitem").first()).toContainText(
+        "Hasło",
+      );
+    });
+
+    await test.step("And the active sessions, one of them with no known start", async () => {
+      const sessions = page.getByRole("region", { name: "Aktywne sesje" });
+
+      await expect(sessions.getByRole("listitem")).toHaveCount(2);
+      await expect(sessions).toContainText("Początek nieznany");
+      await expect(sessions).toContainText("Wygasa");
     });
   });
 });

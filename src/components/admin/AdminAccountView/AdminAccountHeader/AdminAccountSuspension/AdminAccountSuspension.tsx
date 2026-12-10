@@ -4,8 +4,7 @@ import { toDateTime } from "@/utils/date/toDateTime";
 
 import type { AdminAccountSuspensionProps } from "./AdminAccountSuspension.types";
 
-// Since when a suspended account is suspended and why, as its history
-// tells it, on the red of the suspended status. Both wrap.
+// Since when a suspended account is suspended and why, on the red of the suspended status. Both wrap.
 export const AdminAccountSuspension = ({
   suspension: { reason, createdAt },
 }: AdminAccountSuspensionProps) => {

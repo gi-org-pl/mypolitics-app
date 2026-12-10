@@ -8,6 +8,7 @@ import type {
   AdminQuizFilter,
   AdminQuizMove,
   AdminTab,
+  SignInMethod,
   SurveyReviewStatus,
 } from "@/types/admin";
 
@@ -27,6 +28,10 @@ export const ADMIN_ENDPOINTS = {
     `/v1/account/${encodeURIComponent(accountId)}`,
   accountAudit: (accountId: string) =>
     `/v1/account/${encodeURIComponent(accountId)}/audit`,
+  accountSignIns: (accountId: string) =>
+    `/v1/account/${encodeURIComponent(accountId)}/sign-ins`,
+  accountSessions: (accountId: string) =>
+    `/v1/account/${encodeURIComponent(accountId)}/sessions`,
   accountStatus: (accountId: string) =>
     `/v1/account/${encodeURIComponent(accountId)}/status`,
   accountMfa: (accountId: string) =>
@@ -175,6 +180,15 @@ export const AUDIT_QUIZ_ACTIONS: readonly AccountAuditQuizAction[] = [
 
 // How many entries one page of the history of an account shows.
 export const ADMIN_AUDIT_PAGE_SIZE = 20;
+
+// How many sign-ins or sessions one page of their lists shows.
+export const ADMIN_ACTIVITY_PAGE_SIZE = 10;
+
+// The words of the ways to sign in the API records.
+export const SIGN_IN_METHOD_LABELS: Record<SignInMethod, MessageDescriptor> = {
+  password: msg`Hasło`,
+  google: msg`Google`,
+};
 
 // The refusals (409) of the account steps the view words itself; any other
 // refusal means the account changed meanwhile.
