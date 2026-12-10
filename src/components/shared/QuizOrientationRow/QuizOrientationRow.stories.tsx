@@ -32,4 +32,3 @@ export const Card: Story = {};
 export const Band: Story = {
   args: { size: "band" },
 };
-
