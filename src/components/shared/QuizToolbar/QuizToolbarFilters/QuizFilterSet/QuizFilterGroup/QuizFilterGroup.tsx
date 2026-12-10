@@ -1,6 +1,6 @@
 import { useId } from "react";
 
-import { QuizFilterChip } from "./QuizFilterChip/QuizFilterChip";
+import { ToggleChip } from "@/components/shared/ToggleChip/ToggleChip";
 import type { QuizFilterGroupProps } from "./QuizFilterGroup.types";
 
 // One question of the filters ("Ile masz czasu") with its options as chips
@@ -27,7 +27,7 @@ export const QuizFilterGroup = <Value extends string>({
       </h3>
       <div className="flex flex-wrap gap-2">
         {options.map((option) => (
-          <QuizFilterChip
+          <ToggleChip
             key={option.value}
             label={option.label}
             count={option.count}

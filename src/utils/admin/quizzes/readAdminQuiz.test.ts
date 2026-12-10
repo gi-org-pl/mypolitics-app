@@ -29,7 +29,11 @@ const answering = (queue: AxiosAdapter, survey: AxiosAdapter) =>
     config.url === "/v1/survey/review-queue" ? queue(config) : survey(config),
   );
 
-const queued = (status: string, reviewNote: string | null = null) =>
+const queued = (
+  status: string,
+  reviewNote: string | null = null,
+  tags: string[] = [],
+) =>
   createApiReply(200, {
     data: [
       {
@@ -38,7 +42,7 @@ const queued = (status: string, reviewNote: string | null = null) =>
         type: "COMMUNITY",
         status,
         isPublic: false,
-        tags: [],
+        tags,
         ownerAccountId: null,
         previousVersionId: null,
         reviewNote,
@@ -55,11 +59,11 @@ const EMPTY_QUEUE = createApiReply(200, {
 
 describe("readAdminQuiz()", () => {
   describe("given the quiz in the queue and its content", () => {
-    it("is ready with the status and the note of the queue", async () => {
+    it("is ready with the status, the note and the tags of the queue", async () => {
       await expect(
         readAdminQuiz(
           answering(
-            queued("READY_FOR_REVIEW", "Popraw pytanie 3."),
+            queued("READY_FOR_REVIEW", "Popraw pytanie 3.", ["history"]),
             createApiReply(200, quiz),
           ),
           SURVEY_ID,
@@ -69,6 +73,7 @@ describe("readAdminQuiz()", () => {
         kind: "ready",
         status: "READY_FOR_REVIEW",
         reviewNote: "Popraw pytanie 3.",
+        tags: ["history"],
         details: { isPublic: false, survey: { id: SURVEY_ID } },
       });
     });

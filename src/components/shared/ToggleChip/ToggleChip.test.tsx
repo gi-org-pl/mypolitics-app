@@ -3,13 +3,13 @@ import { describe, expect, it, vi } from "vitest";
 
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
-import { QuizFilterChip } from "./QuizFilterChip";
+import { ToggleChip } from "./ToggleChip";
 
-describe("<QuizFilterChip />", () => {
+describe("<ToggleChip />", () => {
   describe("given an option that is not chosen", () => {
     it("is a button that is not pressed, with its name and count", () => {
       renderWithI18n(
-        <QuizFilterChip
+        <ToggleChip
           label="Ideologie"
           count={11}
           isChosen={false}
@@ -30,12 +30,7 @@ describe("<QuizFilterChip />", () => {
   describe("given a chosen option", () => {
     it("is pressed, filled and checked", () => {
       renderWithI18n(
-        <QuizFilterChip
-          label="Tożsamość"
-          count={2}
-          isChosen
-          onClick={vi.fn()}
-        />,
+        <ToggleChip label="Tożsamość" count={2} isChosen onClick={vi.fn()} />,
       );
 
       const chip = screen.getByRole("button", { name: "Tożsamość (2 quizy)" });
@@ -49,7 +44,7 @@ describe("<QuizFilterChip />", () => {
   describe("given an option without a count", () => {
     it("shows the name alone", () => {
       renderWithI18n(
-        <QuizFilterChip label="Najnowsze" isChosen={false} onClick={vi.fn()} />,
+        <ToggleChip label="Najnowsze" isChosen={false} onClick={vi.fn()} />,
       );
 
       expect(
@@ -58,12 +53,35 @@ describe("<QuizFilterChip />", () => {
     });
   });
 
+  describe("given an option that cannot be chosen now", () => {
+    it("is disabled and faded", () => {
+      const onClick = vi.fn();
+
+      renderWithI18n(
+        <ToggleChip
+          label="Ekologia"
+          isChosen={false}
+          isDisabled
+          onClick={onClick}
+        />,
+      );
+
+      const chip = screen.getByRole("button", { name: "Ekologia" });
+
+      fireEvent.click(chip);
+
+      expect(chip).toBeDisabled();
+      expect(chip).toHaveClass("opacity-40");
+      expect(onClick).not.toHaveBeenCalled();
+    });
+  });
+
   describe("when it is pressed", () => {
     it("calls back", () => {
       const onClick = vi.fn();
 
       renderWithI18n(
-        <QuizFilterChip
+        <ToggleChip
           label="Partie"
           count={1}
           isChosen={false}

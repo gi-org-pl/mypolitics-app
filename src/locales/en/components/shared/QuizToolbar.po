@@ -34,8 +34,8 @@ msgstr "Sort: {label}"
 msgid "Czego chcesz się dowiedzieć"
 msgstr "What do you want to find out"
 
-msgid "{count, plural, one {(# quiz)} few {(# quizy)} many {(# quizów)} other {(# quizu)}}"
-msgstr "{count, plural, one {(# quiz)} other {(# quizzes)}}"
+#~ msgid "{count, plural, one {(# quiz)} few {(# quizy)} many {(# quizów)} other {(# quizu)}}"
+#~ msgstr "{count, plural, one {(# quiz)} other {(# quizzes)}}"
 
 msgid "Szukaj quizów"
 msgstr "Search the quizzes"

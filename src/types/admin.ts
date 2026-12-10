@@ -151,6 +151,11 @@ export type SurveyStatusChangeOutcome =
 
 export type SurveyOwnerOutcome = { kind: "assigned" } | AdminFailure;
 
+// The tags of a quiz after they were set, as the API keeps them.
+export type SurveyTagsOutcome =
+  | { kind: "saved"; tags: string[] }
+  | AdminFailure;
+
 // The status and roles of an account in the API.
 export type AccountStatus = "ACTIVE" | "SUSPENDED";
 export type AccountRole = "CREATOR" | "REVIEWER" | "ADMIN";
@@ -191,8 +196,9 @@ export type AdminAccountsOutcome =
   | { kind: "listed"; page: AdminAccountPage }
   | AdminFailure;
 
-// Where reading a quiz for its review stands. The status and the last note
-// of a reviewer come from the review queue, the rest from the quiz itself.
+// Where reading a quiz for its review stands. The status, the last note of
+// a reviewer and the tags come from the review queue, the rest from the quiz
+// itself.
 export type AdminQuizState =
   | { kind: "loading" }
   | { kind: "failed"; refusal?: AdminRefusal }
@@ -202,6 +208,7 @@ export type AdminQuizState =
       details: AdminSurveyDetails;
       status: SurveyReviewStatus;
       reviewNote?: string;
+      tags: string[]; // as the API keeps them, those the app does not know included
     };
 
 // The dialogs of the review view.

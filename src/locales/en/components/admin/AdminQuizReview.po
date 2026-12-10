@@ -40,6 +40,12 @@ msgstr "One end:"
 msgid "Status quizu zmienił się w międzyczasie. Pokazujemy aktualny."
 msgstr "The status of the quiz changed in the meantime. This is the current one."
 
+msgid "Tematy"
+msgstr "Topics"
+
+msgid "Nie udało się zapisać tematów. Spróbuj ponownie."
+msgstr "Could not save the topics. Try again."
+
 msgid "Wczytujemy quiz"
 msgstr "Loading the quiz"
 

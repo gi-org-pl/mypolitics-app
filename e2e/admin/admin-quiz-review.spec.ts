@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
 import { ADMIN_SURVEYS, mockAdminApi } from "./mockAdminApi";
-import { mockAdminQuizApi } from "./mockAdminQuizApi";
+import { mockAdminQuizApi, mockAdminQuizTagsApi } from "./mockAdminQuizApi";
 
 startWithDecidedConsent();
 
@@ -61,6 +61,37 @@ test.describe("Feature: The review of a quiz", () => {
       expect(moves).toEqual([
         { status: "PUBLISHED", reason: "Zgodny z zasadami myPolitics." },
       ]);
+    });
+  });
+
+  test("Scenario: A reviewer sets the topics of a quiz", async ({ page }) => {
+    let saves: unknown[] = [];
+
+    await test.step("Given a quiz in review without topics open in the panel", async () => {
+      await mockAdminApi(page);
+      await mockAdminQuizApi(page, WAITING.id);
+      saves = await mockAdminQuizTagsApi(page, WAITING.id);
+      await page.goto(`/admin/quizzes/${WAITING.id}`);
+      await expect(page.getByText("Czeka na sprawdzenie")).toBeVisible();
+    });
+
+    const topics = page.getByRole("group", { name: "Tematy" });
+
+    await test.step("When they press two topics", async () => {
+      await topics.getByRole("button", { name: "Ekologia" }).click();
+      await expect(
+        topics.getByRole("button", { name: "Ekologia" }),
+      ).toHaveAttribute("aria-pressed", "true");
+      await topics.getByRole("button", { name: "Samorząd" }).click();
+    });
+
+    await test.step("Then both are pressed and the API keeps both", async () => {
+      await expect(
+        topics.getByRole("button", { name: "Samorząd" }),
+      ).toHaveAttribute("aria-pressed", "true");
+      await expect
+        .poll(() => saves.at(-1))
+        .toEqual({ tags: ["ecology", "local-government"] });
     });
   });
 

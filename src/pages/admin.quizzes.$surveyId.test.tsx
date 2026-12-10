@@ -7,6 +7,7 @@ import type { AdminOutletContext } from "@/types/admin";
 import type { Account } from "@/types/auth";
 import { useAdminQuiz } from "@/utils/admin/quizzes/useAdminQuiz";
 import { useAdminQuizActions } from "@/utils/admin/quizzes/useAdminQuizActions";
+import { useAdminQuizTags } from "@/utils/admin/quizzes/useAdminQuizTags";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
 
@@ -14,6 +15,7 @@ import AdminQuizRoute, { meta } from "./admin.quizzes.$surveyId";
 
 vi.mock("@/utils/admin/quizzes/useAdminQuiz");
 vi.mock("@/utils/admin/quizzes/useAdminQuizActions");
+vi.mock("@/utils/admin/quizzes/useAdminQuizTags");
 
 const quiz = {
   state: {
@@ -23,6 +25,7 @@ const quiz = {
       survey: createSurvey({ name: "Jak oszczędzać wodę w mieście?" }),
       isPublic: true,
     },
+    tags: ["history"],
   },
   reload: vi.fn(),
   applyChange: vi.fn(),
@@ -73,8 +76,11 @@ const renderAt = (
 };
 
 describe("the /admin/quizzes/:surveyId page", () => {
+  const tags = { tags: ["history"], failure: undefined, toggle: vi.fn() };
+
   beforeEach(() => {
     vi.mocked(useAdminQuiz).mockReturnValue(quiz);
+    vi.mocked(useAdminQuizTags).mockReturnValue(tags);
   });
 
   describe("given a quiz in review", () => {
@@ -97,6 +103,34 @@ describe("the /admin/quizzes/:surveyId page", () => {
       expect(
         screen.getByRole("button", { name: "Przypisz autora" }),
       ).toBeInTheDocument();
+    });
+  });
+
+  describe("given the tags of the quiz", () => {
+    it("edits the tags of the quiz read and wires the chips to them", () => {
+      vi.mocked(useAdminQuizActions).mockReturnValue(actions());
+      renderAt("/admin/quizzes/s1", REVIEWER);
+
+      expect(useAdminQuizTags).toHaveBeenCalledWith("s1", ["history"]);
+
+      fireEvent.click(screen.getByRole("button", { name: "Kultura" }));
+
+      expect(tags.toggle).toHaveBeenCalledWith("culture");
+    });
+  });
+
+  describe("given a save of the tags the API refused", () => {
+    it("hands the refusal to the layout", () => {
+      const onRefusal = vi.fn();
+
+      vi.mocked(useAdminQuizTags).mockReturnValue({
+        ...tags,
+        failure: { kind: "signed-out" },
+      });
+      vi.mocked(useAdminQuizActions).mockReturnValue(actions());
+      renderAt("/admin/quizzes/s1", ADMIN, onRefusal);
+
+      expect(onRefusal).toHaveBeenCalledWith("signed-out");
     });
   });
 

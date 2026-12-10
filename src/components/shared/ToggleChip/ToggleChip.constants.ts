@@ -8,4 +8,7 @@ export const CHOSEN_CHIP_CLASS_NAME =
   "border-gi-primary bg-gi-primary text-white forced-colors:border-3";
 
 export const IDLE_CHIP_CLASS_NAME =
-  "border-gi-primary/20 bg-white text-gi-primary hover:bg-gi-ash";
+  "border-gi-primary/20 bg-white text-gi-primary enabled:hover:bg-gi-ash";
+
+// An option that cannot be chosen now: faded, with no hover.
+export const DISABLED_CHIP_CLASS_NAME = "cursor-not-allowed opacity-40";
