@@ -17,14 +17,25 @@ const READY: AdminQuizState = {
     description: "Pięć pytań o wodę.",
     isPublic: true,
   },
+  tags: ["history"],
 };
 
 const setup = (props: Partial<AdminQuizReviewProps> = {}) => {
-  const handlers = { onRetry: vi.fn(), onOpen: vi.fn() };
+  const handlers = {
+    onRetry: vi.fn(),
+    onOpen: vi.fn(),
+    onToggleTag: vi.fn(),
+  };
 
   renderWithI18n(
     <MemoryRouter>
-      <AdminQuizReview state={READY} canAssignOwner {...handlers} {...props} />
+      <AdminQuizReview
+        state={READY}
+        tags={["history"]}
+        canAssignOwner
+        {...handlers}
+        {...props}
+      />
     </MemoryRouter>,
   );
 
@@ -82,6 +93,22 @@ describe("<AdminQuizReview />", () => {
       );
 
       expect(onOpen).toHaveBeenCalledWith("send-back");
+    });
+  });
+
+  describe("given the tags of the quiz", () => {
+    it("shows them pressed and passes a toggle on", () => {
+      const { onToggleTag } = setup({ tagsFailure: { kind: "failed" } });
+
+      expect(screen.getByRole("button", { name: "Historia" })).toHaveAttribute(
+        "aria-pressed",
+        "true",
+      );
+      expect(screen.getByRole("alert")).toBeInTheDocument();
+
+      fireEvent.click(screen.getByRole("button", { name: "Wybory" }));
+
+      expect(onToggleTag).toHaveBeenCalledWith("elections");
     });
   });
 

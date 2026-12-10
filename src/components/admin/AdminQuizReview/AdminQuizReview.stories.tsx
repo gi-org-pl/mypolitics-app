@@ -84,6 +84,7 @@ const READY: AdminQuizState = {
       ],
     },
   },
+  tags: ["ecology", "local-government"],
 };
 
 const meta: Meta<typeof AdminQuizReview> = {
@@ -96,7 +97,14 @@ const meta: Meta<typeof AdminQuizReview> = {
       </MemoryRouter>
     ),
   ],
-  args: { state: READY, canAssignOwner: true, onRetry: fn(), onOpen: fn() },
+  args: {
+    state: READY,
+    canAssignOwner: true,
+    tags: ["ecology", "local-government"],
+    onRetry: fn(),
+    onOpen: fn(),
+    onToggleTag: fn(),
+  },
 };
 
 export default meta;
@@ -127,6 +135,15 @@ export const SentBack: Story = {
     state: { ...READY, status: "DRAFT", reviewNote: "Popraw pytanie 3." },
     notice: "send-back",
   },
+};
+
+// No topic yet: every chip of the dictionary waits to be pressed.
+export const WithoutTags: Story = { args: { tags: [] } };
+
+// A tag set in the API by hand, which the dictionary does not know, and a
+// save that failed.
+export const UnknownTagAndFailedSave: Story = {
+  args: { tags: ["ecology", "retencja"], tagsFailure: { kind: "failed" } },
 };
 
 export const ChangedMeanwhile: Story = {

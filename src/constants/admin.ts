@@ -20,6 +20,8 @@ export const ADMIN_ENDPOINTS = {
     `/v1/survey/${encodeURIComponent(surveyId)}/status`,
   surveyOwner: (surveyId: string) =>
     `/v1/survey/${encodeURIComponent(surveyId)}/owner`,
+  surveyTags: (surveyId: string) =>
+    `/v1/survey/${encodeURIComponent(surveyId)}/tags`,
   accounts: "/v1/account",
   account: (accountId: string) =>
     `/v1/account/${encodeURIComponent(accountId)}`,

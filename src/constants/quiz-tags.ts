@@ -30,3 +30,6 @@ export const QUIZ_TAGS = {
 export const QUIZ_TAG_OPTIONS: QuizFilterOption<QuizTag>[] = (
   Object.keys(QUIZ_TAGS) as QuizTag[]
 ).map((value) => ({ value, label: QUIZ_TAGS[value] }));
+
+// The most tags the API keeps on one quiz (its MAX_SURVEY_TAGS).
+export const MAX_QUIZ_TAGS = 10;

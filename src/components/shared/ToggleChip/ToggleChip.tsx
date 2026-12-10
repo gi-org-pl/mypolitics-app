@@ -9,27 +9,31 @@ import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 import {
   CHIP_CLASS_NAME,
   CHOSEN_CHIP_CLASS_NAME,
+  DISABLED_CHIP_CLASS_NAME,
   IDLE_CHIP_CLASS_NAME,
-} from "./QuizFilterChip.constants";
-import type { QuizFilterChipProps } from "./QuizFilterChip.types";
+} from "./ToggleChip.constants";
+import type { ToggleChipProps } from "./ToggleChip.types";
 
-// One option of the filters as a pill that is pressed while chosen: a check
-// mark, its name and how many quizzes it lists ("Tożsamość 2"; for
-// assistive technology "Tożsamość (2 quizy)").
-export const QuizFilterChip = ({
+// One option of a choice of several as a pill that is pressed while chosen:
+// a check mark, its name and, in a filter, how many quizzes it lists (the
+// count is read out as "(2 quizy)"). An option that cannot be chosen now is
+// faded and does not react.
+export const ToggleChip = ({
   label,
   count,
   isChosen,
+  isDisabled = false,
   onClick,
-}: QuizFilterChipProps) => {
+}: ToggleChipProps) => {
   const { t } = useLingui();
 
   return (
     <button
       type="button"
       aria-pressed={isChosen}
+      disabled={isDisabled}
       onClick={onClick}
-      className={`${CHIP_CLASS_NAME} ${isChosen ? CHOSEN_CHIP_CLASS_NAME : IDLE_CHIP_CLASS_NAME} ${FOCUS_CLASS_NAME}`}
+      className={`${CHIP_CLASS_NAME} ${isChosen ? CHOSEN_CHIP_CLASS_NAME : IDLE_CHIP_CLASS_NAME} ${isDisabled ? DISABLED_CHIP_CLASS_NAME : ""} ${FOCUS_CLASS_NAME}`}
     >
       {isChosen && (
         <span

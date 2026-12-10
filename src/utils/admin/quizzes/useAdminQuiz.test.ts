@@ -12,6 +12,7 @@ const READY: Loaded = {
   kind: "ready",
   status: "READY_FOR_REVIEW",
   details: { survey: createSurvey(), isPublic: true },
+  tags: [],
 };
 
 describe("useAdminQuiz()", () => {
