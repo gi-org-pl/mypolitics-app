@@ -43,7 +43,9 @@ describe("useAdminQuizTags()", () => {
 
   describe("given a quiz still being read", () => {
     it("shows no tags", () => {
-      const { result } = setup(vi.fn<SaveSurveyTags>(), undefined);
+      const { result } = renderHook(() =>
+        useAdminQuizTags("s1", undefined, vi.fn<SaveSurveyTags>()),
+      );
 
       expect(result.current.tags).toEqual([]);
     });
