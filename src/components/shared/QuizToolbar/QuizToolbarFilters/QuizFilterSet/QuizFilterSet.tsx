@@ -8,8 +8,8 @@ import { QuizFilterGroup } from "./QuizFilterGroup/QuizFilterGroup";
 import type { QuizFilterSetProps } from "./QuizFilterSet.types";
 import { useQuizFilterGroups } from "./utils/useQuizFilterGroups";
 
-// The filters of a quiz list: what a quiz tells a person, how long it takes
-// and, on a phone, the order. A choice narrows the list at once; "Wyczyść"
+// The filters of a quiz list: what a quiz tells a person, its topics (when
+// the list has any), how long it takes and, on a phone, the order. A choice narrows the list at once; "Wyczyść"
 // takes the choices of the set back (the search and the tab stay) and the
 // main button closes the set. "Tylko nierozwiązane" of the design needs the
 // account's solved quizzes and is not here yet.
@@ -33,6 +33,13 @@ export const QuizFilterSet = ({
           onChange({ resultKinds: toggleItem(filters.resultKinds, kind) })
         }
       />
+      {groups.tags.length > 0 && (
+        <QuizFilterGroup
+          heading={t`Jaki temat Cię interesuje`}
+          options={groups.tags}
+          onToggle={(tag) => onChange({ tags: toggleItem(filters.tags, tag) })}
+        />
+      )}
       <QuizFilterGroup
         heading={t`Ile masz czasu`}
         options={groups.lengths}
@@ -52,6 +59,7 @@ export const QuizFilterSet = ({
         onClear={() =>
           onChange({
             resultKinds: DEFAULT_QUIZ_FILTERS.resultKinds,
+            tags: DEFAULT_QUIZ_FILTERS.tags,
             lengths: DEFAULT_QUIZ_FILTERS.lengths,
             ...(isSortShown && { sort: DEFAULT_QUIZ_FILTERS.sort }),
           })

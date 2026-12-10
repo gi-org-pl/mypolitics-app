@@ -22,10 +22,11 @@ describe("toActiveQuizFilters()", () => {
     });
   });
 
-  describe("given chosen result kinds and lengths", () => {
+  describe("given chosen result kinds, tags and lengths", () => {
     const filters = {
       ...DEFAULT_QUIZ_FILTERS,
       resultKinds: ["party" as const, "identity" as const],
+      tags: ["history" as const, "elections" as const],
       lengths: ["long" as const],
     };
 
@@ -33,6 +34,8 @@ describe("toActiveQuizFilters()", () => {
       expect(labelsOf(toActiveQuizFilters(filters))).toEqual([
         "Wynik: Tożsamość",
         "Wynik: Partie",
+        "Temat: Wybory",
+        "Temat: Historia",
         "Czas: 20+ min",
       ]);
     });
@@ -41,6 +44,8 @@ describe("toActiveQuizFilters()", () => {
       expect(toActiveQuizFilters(filters).map(({ key }) => key)).toEqual([
         "resultKinds:identity",
         "resultKinds:party",
+        "tags:elections",
+        "tags:history",
         "lengths:long",
       ]);
     });
@@ -51,6 +56,8 @@ describe("toActiveQuizFilters()", () => {
       ).toEqual([
         { resultKinds: ["party"] },
         { resultKinds: ["identity"] },
+        { tags: ["history"] },
+        { tags: ["elections"] },
         { lengths: [] },
       ]);
     });

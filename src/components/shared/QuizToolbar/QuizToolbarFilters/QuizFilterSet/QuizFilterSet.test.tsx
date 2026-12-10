@@ -9,6 +9,7 @@ import { QuizFilterSet } from "./QuizFilterSet";
 
 const COUNTS = {
   resultKinds: { identity: 2, ideology: 11, party: 8, candidate: 1 },
+  tags: { history: 2, culture: 1 },
   lengths: { short: 6, medium: 5, long: 2 },
 };
 
@@ -32,11 +33,14 @@ const renderSet = (filters: Partial<QuizFilters> = {}, isSortShown = false) => {
 
 describe("<QuizFilterSet />", () => {
   describe("given the filters of a wide screen", () => {
-    it("shows the result kinds and the lengths, not the order", () => {
+    it("shows the result kinds, the tags and the lengths, not the order", () => {
       renderSet();
 
       expect(
         screen.getByRole("group", { name: "Czego chcesz się dowiedzieć" }),
+      ).toBeInTheDocument();
+      expect(
+        screen.getByRole("group", { name: "Jaki temat Cię interesuje" }),
       ).toBeInTheDocument();
       expect(
         screen.getByRole("group", { name: "Ile masz czasu" }),
@@ -68,6 +72,35 @@ describe("<QuizFilterSet />", () => {
     });
   });
 
+  describe("given a list whose quizzes have no tags", () => {
+    it("shows no group of tags", () => {
+      renderWithI18n(
+        <QuizFilterSet
+          filters={DEFAULT_QUIZ_FILTERS}
+          counts={{ ...COUNTS, tags: {} }}
+          resultCount={2}
+          isSortShown={false}
+          onChange={vi.fn()}
+          onDone={vi.fn()}
+        />,
+      );
+
+      expect(
+        screen.queryByRole("group", { name: "Jaki temat Cię interesuje" }),
+      ).toBeNull();
+    });
+  });
+
+  describe("when a tag is chosen", () => {
+    it("adds it to the chosen tags", () => {
+      const { onChange } = renderSet({ tags: ["history"] });
+
+      fireEvent.click(screen.getByRole("button", { name: /^Kultura/ }));
+
+      expect(onChange).toHaveBeenCalledWith({ tags: ["history", "culture"] });
+    });
+  });
+
   describe("when a chosen length is pressed again", () => {
     it("takes it out", () => {
       const { onChange } = renderSet({ lengths: ["long"] });
@@ -94,7 +127,11 @@ describe("<QuizFilterSet />", () => {
 
       fireEvent.click(screen.getByRole("button", { name: "Wyczyść" }));
 
-      expect(onChange).toHaveBeenCalledWith({ resultKinds: [], lengths: [] });
+      expect(onChange).toHaveBeenCalledWith({
+        resultKinds: [],
+        tags: [],
+        lengths: [],
+      });
     });
 
     it("takes back the order too on a phone", () => {
@@ -104,6 +141,7 @@ describe("<QuizFilterSet />", () => {
 
       expect(onChange).toHaveBeenCalledWith({
         resultKinds: [],
+        tags: [],
         lengths: [],
         sort: "popular",
       });

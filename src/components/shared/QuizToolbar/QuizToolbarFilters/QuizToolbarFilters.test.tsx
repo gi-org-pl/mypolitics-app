@@ -8,6 +8,7 @@ import { QuizToolbarFilters } from "./QuizToolbarFilters";
 
 const COUNTS = {
   resultKinds: { identity: 2, ideology: 11, party: 8, candidate: 1 },
+  tags: {},
   lengths: { short: 6, medium: 5, long: 2 },
 };
 

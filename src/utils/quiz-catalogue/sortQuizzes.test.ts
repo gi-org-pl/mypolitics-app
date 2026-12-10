@@ -11,6 +11,7 @@ const quiz = (
   slug,
   name: { id: "quiz" },
   category: "social",
+  tags: [],
   questionCount: 10,
   colors: [],
   resultKinds: [],

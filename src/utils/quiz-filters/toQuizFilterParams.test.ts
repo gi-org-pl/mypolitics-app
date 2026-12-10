@@ -39,6 +39,7 @@ describe("toQuizFilterParams()", () => {
         query: "lata",
         category: "electoral" as const,
         resultKinds: ["identity" as const, "party" as const],
+        tags: ["elections" as const, "history" as const],
         lengths: ["short" as const],
         sort: "shortest" as const,
       };
@@ -46,7 +47,7 @@ describe("toQuizFilterParams()", () => {
       const params = toQuizFilterParams(filters);
 
       expect(params.toString()).toBe(
-        "q=lata&kategoria=electoral&wynik=identity%2Cparty&dlugosc=short&sort=shortest",
+        "q=lata&kategoria=electoral&wynik=identity%2Cparty&temat=elections%2Chistory&dlugosc=short&sort=shortest",
       );
       expect(readQuizFilters(params)).toEqual(filters);
     });

@@ -14,6 +14,7 @@ const wrapper = ({ children }: { children: ReactNode }) => (
 
 const COUNTS = {
   resultKinds: { identity: 2, ideology: 11, party: 8, candidate: 1 },
+  tags: { history: 2, culture: 1 },
   lengths: { short: 6, medium: 5, long: 2 },
 };
 
@@ -26,6 +27,7 @@ describe("useQuizFilterGroups()", () => {
             {
               ...DEFAULT_QUIZ_FILTERS,
               resultKinds: ["identity"],
+              tags: ["culture"],
               lengths: ["long"],
               sort: "newest",
             },
@@ -40,6 +42,10 @@ describe("useQuizFilterGroups()", () => {
         count: 2,
         isChosen: true,
       });
+      expect(result.current.tags).toEqual([
+        { value: "history", label: "Historia", count: 2, isChosen: false },
+        { value: "culture", label: "Kultura", count: 1, isChosen: true },
+      ]);
       expect(
         result.current.lengths.map(({ label, count, isChosen }) => [
           label,
@@ -61,6 +67,23 @@ describe("useQuizFilterGroups()", () => {
         ["popular", undefined, false],
         ["newest", undefined, true],
         ["shortest", undefined, false],
+      ]);
+    });
+  });
+
+  describe("given a chosen tag no quiz of the list has", () => {
+    it("still offers it, with no quiz, so it can be taken back", () => {
+      const { result } = renderHook(
+        () =>
+          useQuizFilterGroups(
+            { ...DEFAULT_QUIZ_FILTERS, tags: ["ecology"] },
+            { ...COUNTS, tags: {} },
+          ),
+        { wrapper },
+      );
+
+      expect(result.current.tags).toEqual([
+        { value: "ecology", label: "Ekologia", count: 0, isChosen: true },
       ]);
     });
   });

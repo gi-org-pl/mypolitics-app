@@ -29,6 +29,9 @@ describe("isQuizListNarrowed()", () => {
         isQuizListNarrowed({ ...DEFAULT_QUIZ_FILTERS, resultKinds: ["party"] }),
       ).toBe(true);
       expect(
+        isQuizListNarrowed({ ...DEFAULT_QUIZ_FILTERS, tags: ["history"] }),
+      ).toBe(true);
+      expect(
         isQuizListNarrowed({ ...DEFAULT_QUIZ_FILTERS, lengths: ["long"] }),
       ).toBe(true);
     });

@@ -18,13 +18,14 @@ describe("readQuizFilters()", () => {
       expect(
         readQuizFilters(
           new URLSearchParams(
-            "q=lata&kategoria=social&wynik=party,identity&dlugosc=long&sort=newest",
+            "q=lata&kategoria=social&wynik=party,identity&temat=history,elections&dlugosc=long&sort=newest",
           ),
         ),
       ).toEqual({
         query: "lata",
         category: "social",
         resultKinds: ["identity", "party"],
+        tags: ["elections", "history"],
         lengths: ["long"],
         sort: "newest",
       });
@@ -36,10 +37,14 @@ describe("readQuizFilters()", () => {
       expect(
         readQuizFilters(
           new URLSearchParams(
-            "kategoria=sport&wynik=party,horoscope,party&dlugosc=&sort=random",
+            "kategoria=sport&wynik=party,horoscope,party&temat=history,Historia,sport&dlugosc=&sort=random",
           ),
         ),
-      ).toEqual({ ...DEFAULT_QUIZ_FILTERS, resultKinds: ["party"] });
+      ).toEqual({
+        ...DEFAULT_QUIZ_FILTERS,
+        resultKinds: ["party"],
+        tags: ["history"],
+      });
     });
   });
 });

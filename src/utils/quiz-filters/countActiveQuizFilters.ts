@@ -5,5 +5,6 @@ import type { QuizFilters } from "@/types/quiz-filters";
 // own and do not count.
 export const countActiveQuizFilters = ({
   resultKinds,
+  tags,
   lengths,
-}: QuizFilters): number => resultKinds.length + lengths.length;
+}: QuizFilters): number => resultKinds.length + tags.length + lengths.length;

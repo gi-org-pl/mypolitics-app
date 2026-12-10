@@ -40,6 +40,9 @@ msgstr "{count, plural, one {(# quiz)} other {(# quizzes)}}"
 msgid "Szukaj quizów"
 msgstr "Search the quizzes"
 
+msgid "Jaki temat Cię interesuje"
+msgstr "Which topic interests you"
+
 msgid "{resultCount, plural, one {Pokaż # quiz} few {Pokaż # quizy} many {Pokaż # quizów} other {Pokaż # quizu}}"
 msgstr "{resultCount, plural, one {Show # quiz} other {Show # quizzes}}"
 

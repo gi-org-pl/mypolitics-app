@@ -1,6 +1,7 @@
 import type { MessageDescriptor } from "@lingui/core";
 
 import type { QuizCategory } from "@/types/home";
+import type { QuizTag } from "@/types/quiz-tags";
 
 // What a quiz tells a person about themselves: the filters of the quiz
 // lists offer these.
@@ -43,6 +44,7 @@ export interface QuizCatalogueData {
 // are message descriptors, translated by the component that shows them.
 export interface QuizCatalogueEntry extends QuizCardEntry {
   category: QuizCategory;
+  tags: QuizTag[]; // its topics, which the filters offer
 }
 
 // A quiz as its card draws it: everything of a catalogue entry but the
