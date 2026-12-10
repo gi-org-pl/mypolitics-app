@@ -203,4 +203,19 @@ describe("<QuizCardFeatured />", () => {
       expect(getTrack()).not.toHaveClass("transition-transform");
     });
   });
+
+  describe("given an example quiz, published nowhere", () => {
+    it("has its heading and line with no link and no play mark", () => {
+      renderCard({ ...QUIZ, isExample: true });
+
+      expect(
+        screen.getByRole("heading", { name: "Quiz Prezydencki 2025" }),
+      ).toBeInTheDocument();
+      expect(screen.getByText(DESCRIPTION)).toBeInTheDocument();
+      expect(screen.queryByRole("link")).not.toBeInTheDocument();
+      expect(
+        document.querySelector("[data-start-bars]"),
+      ).not.toBeInTheDocument();
+    });
+  });
 });

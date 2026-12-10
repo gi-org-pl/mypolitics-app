@@ -1,5 +1,7 @@
 import type { MessageDescriptor } from "@lingui/core";
 
+import type { PageHead } from "@/types/document";
+
 // One orientation of an example quiz as the landing pages write it: a
 // readable id, the kind of the editor's table, its name, colour and the
 // symbol of its avatar.
@@ -44,6 +46,7 @@ export interface LandingQuizSpec {
 export interface EditorLandingPersona {
   id: string;
   path: string;
+  head: PageHead; // the title and description of the page's head
   title: MessageDescriptor; // the hero's heading
   lead: MessageDescriptor; // its first, bold sentence
   text: MessageDescriptor; // the rest of the paragraph

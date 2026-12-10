@@ -1,8 +1,9 @@
 import { Button } from "@gi-org-pl/athena";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { Suspense, useId } from "react";
+import { Link } from "react-router";
 
-import playIcon from "@/assets/icons/play.svg";
+import arrowIcon from "@/assets/icons/arrow-right.svg";
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import { FORCED_COLORS_BORDER_CLASS_NAME } from "@/constants/forced-colors";
 import { BUTTON_ICON_MASK_CLASS_NAME } from "@/constants/icon";
@@ -16,13 +17,14 @@ import {
 import type { HomeEditorPromoProps } from "./HomeEditorPromo.types";
 
 // The editor's section of the home page: an ash block with its heading, one
-// line on what the editor is for and the button that opens it, beside a white
+// line on what the editor is for and the link to the editor's landing page,
+// as a button, beside a white
 // card where the editor's own drag and drop plays in a loop. On a phone the
 // card comes between the line and the button, which is as wide as the block.
 // The text and the button are there at once; the illustration is loaded
 // when the block comes near the screen, into a card that already has its
 // size.
-export const HomeEditorPromo = ({ onOpen }: HomeEditorPromoProps) => {
+export const HomeEditorPromo = ({ to }: HomeEditorPromoProps) => {
   const { t } = useLingui();
   const headingId = useId();
   const [cardRef, isNear] = useIsNearViewOnce<HTMLDivElement>();
@@ -58,19 +60,19 @@ export const HomeEditorPromo = ({ onOpen }: HomeEditorPromoProps) => {
         )}
       </div>
       <Button
+        asChild
         type="primary"
         variant="primary"
         className={`h-13 w-full gap-3 pr-5.5 pl-6 text-base leading-none font-bold lg:w-auto lg:self-start lg:justify-self-start ${FORCED_COLORS_BORDER_CLASS_NAME} ${FOCUS_CLASS_NAME}`}
-        RightIcon={
+      >
+        <Link to={to}>
+          <Trans>Zobacz, jak to działa</Trans>
           <span
             aria-hidden="true"
-            className={`${BUTTON_ICON_MASK_CLASS_NAME} h-4 w-3.5 mask-contain`}
-            style={getIconMaskStyle(playIcon)}
+            className={`${BUTTON_ICON_MASK_CLASS_NAME} h-3.5 w-4 mask-contain`}
+            style={getIconMaskStyle(arrowIcon)}
           />
-        }
-        onClick={onOpen}
-      >
-        <Trans>Otwórz edytor</Trans>
+        </Link>
       </Button>
     </section>
   );

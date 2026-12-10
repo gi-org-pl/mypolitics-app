@@ -23,6 +23,7 @@ export const EditorLandingHero = ({
   text,
   quizzes,
   slug,
+  onStart,
 }: EditorLandingHeroProps) => {
   const textRef = useRef<HTMLDivElement>(null);
   const base = useQuizBackgroundBase(HOME_HERO_COLORS);
@@ -60,6 +61,7 @@ export const EditorLandingHero = ({
             tone="white"
             label={<Trans>Stwórz quiz</Trans>}
             to={PATHS.editorNew}
+            onClick={onStart}
             className="h-14 pr-5.5 pl-6 text-lg"
           />
         </div>

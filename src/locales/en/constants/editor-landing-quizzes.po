@@ -8,61 +8,61 @@ msgstr ""
 "Language: en\n"
 
 msgid "WOS: każdy dostaje swój wynik i broni go w klasowej debacie o trójpodziale władzy."
-msgstr ""
+msgstr "Civics: everyone gets a result and defends it in a class debate on the separation of powers."
 
 msgid "Dla organizacji: lokalna kampania o tym, skąd gmina ma brać prąd."
-msgstr ""
+msgstr "For an organisation: a local campaign on where the municipality should get its power."
 
 msgid "Przed konsultacjami: młodzi mieszkańcy sprawdzają, co jest dla nich najważniejsze."
-msgstr ""
+msgstr "Before a consultation: young residents find out what matters most to them."
 
 msgid "Dla nauczyciela: lekcja polskiego, na której wynikiem jest postać z lektury."
-msgstr ""
+msgstr "For a teacher: a Polish lesson where the result is a character from a set book."
 
 msgid "Nabór do rady: nowi członkowie od razu widzą, gdzie się przydadzą."
-msgstr ""
+msgstr "Council recruitment: new members see at once where they will be useful."
 
 msgid "Kanał o historii: widzowie dostają postawę z epoki i porównują się w komentarzach."
-msgstr ""
+msgstr "A history channel: viewers get an attitude of an era and compare themselves in the comments."
 
 msgid "Kampania lokalna: mieszkańcy sprawdzają, czy bliżej im do szybkiej transformacji, czy do ostrożnych zmian."
-msgstr ""
+msgstr "A local campaign: residents find out whether they lean towards a fast transition or careful change."
 
 msgid "Język polski: postać z lektury jako wynik, a potem rozmowa o tym, co kieruje bohaterami."
-msgstr ""
+msgstr "Polish: a character from a set book as the result, then a talk about what drives the characters."
 
 msgid "Na start projektu: uczestnicy sprawdzają, z czym przychodzą, a Wy wiecie, od czego zacząć rozmowę."
-msgstr ""
+msgstr "At the start of a project: participants see where they start from, and you know where to begin the talk."
 
 msgid "Wybory do rady młodzieżowej: uczniowie sprawdzają, z kim z kandydatów mają najwięcej wspólnego."
-msgstr ""
+msgstr "A youth council election: students find out which candidate they have most in common with."
 
 msgid "Przed głosowaniem: każdy układa własny ranking zgłoszonych projektów."
-msgstr ""
+msgstr "Before the vote: everyone ranks the submitted projects their own way."
 
 msgid "Warsztat o bezpieczeństwie w sieci: grupa porównuje wyniki i rozmawia o różnicach."
-msgstr ""
+msgstr "An online safety workshop: the group compares results and talks about the differences."
 
 msgid "Blog o mieście: czytelnicy sprawdzają, jak chcą się po nim poruszać."
-msgstr ""
+msgstr "A city blog: readers find out how they want to get around it."
 
 msgid "Dla rady młodzieżowej: o co zapytać młodych przed konsultacjami w gminie."
-msgstr ""
+msgstr "For a youth council: what to ask young people before a consultation in the municipality."
 
 msgid "Profil o ekonomii: zamiast kolejnego wykładu widzowie dostają własny wynik."
-msgstr ""
+msgstr "An economics profile: instead of one more lecture, followers get a result of their own."
 
 msgid "Rekrutacja: kandydat od razu widzi, w którym zespole się odnajdzie."
-msgstr ""
+msgstr "Recruitment: a candidate sees at once which team suits them."
 
 msgid "Geografia: wynik otwiera temat urbanizacji i tego, dlaczego ludzie się przeprowadzają."
-msgstr ""
+msgstr "Geography: the result opens the topic of urbanisation and why people move."
 
 msgid "Koło filozoficzne: etyka na przykładach, a w wyniku szkoła myślenia."
-msgstr ""
+msgstr "A philosophy club: ethics through examples, with a school of thought as the result."
 
 msgid "Godzina wychowawcza: telefony, oceny, dyżury - i rozmowa o tym, skąd się biorą różnice zdań."
-msgstr ""
+msgstr "Form period: phones, grades, duties - and a talk about where differences of opinion come from."
 
 msgid "Dla twórcy: quiz kanału o historii, którym widzowie dzielą się w komentarzach."
-msgstr ""
+msgstr "For a creator: a history channel's quiz its viewers share in the comments."

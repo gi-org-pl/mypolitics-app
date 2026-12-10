@@ -121,4 +121,18 @@ describe("<QuizCardRow />", () => {
       ).toBe("quiz-mypolitics");
     });
   });
+
+  describe("given an example quiz, published nowhere", () => {
+    it("has its heading with no link and no play mark", () => {
+      renderRow(createCatalogueQuiz({ isExample: true }));
+
+      expect(
+        screen.getByRole("heading", { name: "Quiz Tożsamościowy" }),
+      ).toBeInTheDocument();
+      expect(screen.queryByRole("link")).not.toBeInTheDocument();
+      expect(
+        document.querySelector("[data-start-bars]"),
+      ).not.toBeInTheDocument();
+    });
+  });
 });

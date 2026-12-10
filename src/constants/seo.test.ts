@@ -31,6 +31,18 @@ describe("INDEXABLE_PATHS", () => {
     );
   });
 
+  it("lists the landing pages of the editor", () => {
+    expect(INDEXABLE_PATHS).toEqual(
+      expect.arrayContaining([
+        "/tworz",
+        "/tworz/organizacje",
+        "/tworz/tworcy",
+        "/tworz/rady-mlodziezowe",
+        "/tworz/nauczyciele",
+      ]),
+    );
+  });
+
   it("lists the page of every quiz the app knows", () => {
     for (const slug of Object.keys(QUIZ_PROJECT_IDS)) {
       expect(INDEXABLE_PATHS).toContain(`/quizzes/${slug}`);

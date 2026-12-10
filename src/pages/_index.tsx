@@ -19,7 +19,6 @@ import { HOME_HEAD } from "@/constants/page-heads";
 import { PATHS } from "@/constants/paths";
 import { QUIZ_CATALOGUE } from "@/constants/quiz-catalogue";
 import { getPageMeta } from "@/utils/document/getPageMeta";
-import { useOpenEditor } from "@/utils/home/useOpenEditor";
 import { sortQuizzes } from "@/utils/quiz-catalogue/sortQuizzes";
 import { splitFeaturedQuiz } from "@/utils/quiz-catalogue/splitFeaturedQuiz";
 import { splitHighlightedQuizzes } from "@/utils/quiz-catalogue/splitHighlightedQuizzes";
@@ -56,10 +55,8 @@ const { highlighted, others } = splitHighlightedQuizzes(
 // adds none. Every quiz card is a link to the address of its quiz, which
 // opens inside the app without a full page load.
 // Creating a quiz has a section of its own after the hero quiz's first
-// question, which opens the editor after asking for an account.
+// question, which leads to the editor's landing page.
 export default function HomePage() {
-  const openEditor = useOpenEditor();
-
   return (
     <div className="mx-auto box-content flex max-w-300 flex-col gap-4 px-4 pt-4 pb-8 md:gap-8 md:pt-8 md:pb-24">
       {featured && <HomeHero quiz={featured} />}
@@ -72,7 +69,7 @@ export default function HomePage() {
         <HomeFirstQuestion quiz={featured} question={HOME_FIRST_QUESTION} />
       )}
 
-      <HomeEditorPromo onOpen={openEditor} />
+      <HomeEditorPromo to={PATHS.editorLanding} />
 
       <HomePress entries={HOME_PRESS} />
 

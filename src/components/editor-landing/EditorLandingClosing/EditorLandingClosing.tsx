@@ -14,6 +14,7 @@ export const EditorLandingClosing = ({
   line,
   slug,
   colors,
+  onStart,
 }: EditorLandingClosingProps) => {
   const textRef = useRef<HTMLParagraphElement>(null);
 
@@ -37,6 +38,7 @@ export const EditorLandingClosing = ({
           tone="white"
           label={<Trans>Stwórz quiz</Trans>}
           to={PATHS.editorNew}
+          onClick={onStart}
           className="h-14 pr-5.5 pl-6 text-lg"
         />
       </div>

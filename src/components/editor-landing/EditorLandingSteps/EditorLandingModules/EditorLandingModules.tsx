@@ -1,7 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
-
-import { ADD_MODULE_LINES } from "@/components/editor/AddModuleMenu/AddModuleMenu.constants";
-import { AddModuleTile } from "@/components/editor/AddModuleMenu/AddModuleTile/AddModuleTile";
+import { AddModuleTile } from "@/components/editor/AddModuleTile/AddModuleTile";
+import { ADD_MODULE_LINES } from "@/constants/result-modules";
 import { RESULT_MODULE_TYPES } from "@/constants/results";
 import { doNothing } from "@/utils/function/doNothing";
 import { getModuleTypeName } from "@/utils/result-modules/getModuleTypeName";

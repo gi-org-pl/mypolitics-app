@@ -4,6 +4,11 @@ import { describe, expect, it } from "vitest";
 import type { PageHead } from "@/types/document";
 
 import {
+  EDITOR_LANDING_CREATORS_HEAD,
+  EDITOR_LANDING_HEAD,
+  EDITOR_LANDING_ORGANISATIONS_HEAD,
+  EDITOR_LANDING_TEACHERS_HEAD,
+  EDITOR_LANDING_YOUTH_COUNCILS_HEAD,
   EDU_GUIDE_HEAD,
   EDU_HEAD,
   EDU_SURVEY_HEAD,
@@ -25,6 +30,11 @@ const HEADS: [string, PageHead][] = [
   ["educational section", EDU_HEAD],
   ["guide", EDU_GUIDE_HEAD],
   ["survey", EDU_SURVEY_HEAD],
+  ["editor landing", EDITOR_LANDING_HEAD],
+  ["editor landing for organisations", EDITOR_LANDING_ORGANISATIONS_HEAD],
+  ["editor landing for creators", EDITOR_LANDING_CREATORS_HEAD],
+  ["editor landing for youth councils", EDITOR_LANDING_YOUTH_COUNCILS_HEAD],
+  ["editor landing for teachers", EDITOR_LANDING_TEACHERS_HEAD],
   ["login", LOGIN_HEAD],
   ["sign-up", SIGN_UP_HEAD],
   ["password reset", PASSWORD_RESET_HEAD],

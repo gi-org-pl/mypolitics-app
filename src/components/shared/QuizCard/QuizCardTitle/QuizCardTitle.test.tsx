@@ -22,6 +22,17 @@ const renderTitle = (props: Partial<QuizCardTitleProps> = {}) =>
   );
 
 describe("<QuizCardTitle />", () => {
+  describe("given no page to lead to", () => {
+    it("is the heading alone, with no link", () => {
+      renderTitle({ to: undefined });
+
+      expect(
+        screen.getByRole("heading", { level: 3, name: "Filozoficzny" }),
+      ).toBeInTheDocument();
+      expect(screen.queryByRole("link")).not.toBeInTheDocument();
+    });
+  });
+
   describe("given a name", () => {
     it("is a heading of level 3 holding the card's link, named by the quiz", () => {
       renderTitle({ describedBy: "facts" });

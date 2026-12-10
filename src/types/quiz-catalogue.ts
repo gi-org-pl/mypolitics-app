@@ -58,4 +58,5 @@ export interface QuizCardEntry extends QuizCatalogueData {
   name: MessageDescriptor;
   description?: MessageDescriptor;
   logoUrl?: string; // a logo that replaces the name as the title
+  isExample?: boolean; // an example of what the editor makes, published nowhere: its card leads nowhere
 }

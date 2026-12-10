@@ -8,4 +8,4 @@ msgstr ""
 "Language: en\n"
 
 msgid "myPolitics w liczbach"
-msgstr ""
+msgstr "myPolitics in numbers"

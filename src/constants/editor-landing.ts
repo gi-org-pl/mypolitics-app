@@ -6,16 +6,14 @@ import {
   EDITOR_LANDING_QUIZZES,
   GENERAL_LANDING_QUIZZES,
 } from "./editor-landing-quizzes";
-
-// The addresses of the editor's landing pages: the general one and one per
-// kind of author.
-export const EDITOR_LANDING_PATHS = {
-  general: "/tworz",
-  organisations: "/tworz/organizacje",
-  creators: "/tworz/tworcy",
-  youthCouncils: "/tworz/rady-mlodziezowe",
-  teachers: "/tworz/nauczyciele",
-} as const;
+import {
+  EDITOR_LANDING_CREATORS_HEAD,
+  EDITOR_LANDING_HEAD,
+  EDITOR_LANDING_ORGANISATIONS_HEAD,
+  EDITOR_LANDING_TEACHERS_HEAD,
+  EDITOR_LANDING_YOUTH_COUNCILS_HEAD,
+} from "./page-heads";
+import { PATHS } from "./paths";
 
 // The questions every kind of author asks.
 const FAQ_PRICE = {
@@ -40,15 +38,16 @@ const FAQ_SUMMARY = {
 
 const FAQ_NO_ACCOUNT = {
   question: msg`Czy osoby rozwiązujące quiz muszą zakładać konto?`,
-  answer: msg`Nie. Wystarczy link - wynik pojawia się od razu po ostatnim pytaniu.`,
+  answer: msg`Nie. Quiz rozwiązuje się bez konta, a wynik pojawia się od razu po ostatnim pytaniu.`,
 };
 
 export const EDITOR_LANDING_GENERAL: EditorLandingPersona = {
   id: "general",
-  path: EDITOR_LANDING_PATHS.general,
+  path: PATHS.editorLanding,
+  head: EDITOR_LANDING_HEAD,
   title: msg`Twój quiz na myPolitics`,
   lead: msg`Opisujesz pomysł, a AI układa pytania i wyniki.`,
-  text: msg`Poprawiasz szczegóły i wysyłasz link klasie, radzie, organizacji albo znajomym.`,
+  text: msg`Poprawiasz szczegóły, a quiz rozwiązuje Twoja klasa, rada, organizacja albo znajomi.`,
   examplesHeading: msg`Przykłady`,
   resultHeading: msg`Tak wygląda wynik`,
   quizzes: GENERAL_LANDING_QUIZZES,
@@ -58,7 +57,8 @@ export const EDITOR_LANDING_GENERAL: EditorLandingPersona = {
 
 export const EDITOR_LANDING_ORGANISATIONS: EditorLandingPersona = {
   id: "organisations",
-  path: EDITOR_LANDING_PATHS.organisations,
+  path: PATHS.editorLandingOrganisations,
+  head: EDITOR_LANDING_ORGANISATIONS_HEAD,
   title: msg`Quiz dla Waszej organizacji`,
   lead: msg`Ludzie rozwiązują quiz, dzielą się wynikiem, a Wasz temat dociera dalej.`,
   text: msg`Na kampanię, rekrutację albo warsztat. Pierwszą wersję napisze AI z Waszego opisu.`,
@@ -83,7 +83,8 @@ export const EDITOR_LANDING_ORGANISATIONS: EditorLandingPersona = {
 
 export const EDITOR_LANDING_CREATORS: EditorLandingPersona = {
   id: "creators",
-  path: EDITOR_LANDING_PATHS.creators,
+  path: PATHS.editorLandingCreators,
+  head: EDITOR_LANDING_CREATORS_HEAD,
   title: msg`Quiz dla Twoich odbiorców`,
   lead: msg`Masz pomysł i ludzi, którzy Cię oglądają. Resztę daje myPolitics.`,
   text: msg`Edytor, liczenie wyników i strona wyniku, którą każdy może pokazać znajomym.`,
@@ -108,7 +109,8 @@ export const EDITOR_LANDING_CREATORS: EditorLandingPersona = {
 
 export const EDITOR_LANDING_YOUTH_COUNCILS: EditorLandingPersona = {
   id: "youth-councils",
-  path: EDITOR_LANDING_PATHS.youthCouncils,
+  path: PATHS.editorLandingYouthCouncils,
+  head: EDITOR_LANDING_YOUTH_COUNCILS_HEAD,
   title: msg`Quiz dla młodzieżowej rady`,
   lead: msg`Sprawdźcie, czego chcą młodzi w Waszej gminie, zanim pójdziecie z tym do urzędu.`,
   text: msg`Każdy dostaje swój wynik, a Wy macie od czego zacząć rozmowę na sesji.`,
@@ -135,7 +137,8 @@ export const EDITOR_LANDING_YOUTH_COUNCILS: EditorLandingPersona = {
 
 export const EDITOR_LANDING_TEACHERS: EditorLandingPersona = {
   id: "teachers",
-  path: EDITOR_LANDING_PATHS.teachers,
+  path: PATHS.editorLandingTeachers,
+  head: EDITOR_LANDING_TEACHERS_HEAD,
   title: msg`Quiz na Twoją lekcję`,
   lead: msg`Podajesz temat lekcji, a AI układa quiz, który uczniowie zrobią na telefonach.`,
   text: msg`Po kilku minutach każdy ma swój wynik, a klasa ma o czym rozmawiać.`,

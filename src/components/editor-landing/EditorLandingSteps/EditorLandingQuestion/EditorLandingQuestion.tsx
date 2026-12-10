@@ -3,8 +3,8 @@ import { useMemo } from "react";
 
 import { AnswerMatching } from "@/components/editor/AnswerMatching/AnswerMatching";
 import { EditorDragAndDrop } from "@/components/editor/EditorDragAndDrop/EditorDragAndDrop";
-import { toMatchingAnswers } from "@/components/editor/EditorQuestionsTab/QuestionsList/QuestionPanel/utils/toMatchingAnswers";
 import { QuestionCard } from "@/components/editor/QuestionCard/QuestionCard";
+import { toMatchingAnswers } from "@/utils/editor/questions/toMatchingAnswers";
 import { toOrientationGroups } from "@/utils/editor/toOrientationGroups";
 import { toOrientationMap } from "@/utils/editor/toOrientationMap";
 import { doNothing } from "@/utils/function/doNothing";

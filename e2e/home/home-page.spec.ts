@@ -1,6 +1,5 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
 
-import { mockAuthApi } from "../account/mockAuthApi";
 import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
 import { openPage } from "../layout/openPage";
 import {
@@ -28,9 +27,9 @@ startWithDecidedConsent();
 // The happy paths of the home page, in the order of its sections: the hero,
 // the featured quizzes, the list of quizzes and its toolbar, the editor's
 // section, the press, the wall of partners and the contact. The first
-// question under the list has its own feature (first-question.spec.ts), and
-// so does signing in from the editor's section
-// (../account/create-quiz-sign-in.spec.ts).
+// question under the list has its own feature (first-question.spec.ts); the
+// editor's section leads to the editor's landing pages
+// (../editor-landing/editor-landing.spec.ts).
 
 const HOME_PATH = "/";
 const LIST_PATH = "/quizzes";
@@ -99,13 +98,13 @@ const CONTACT_ADDRESS = "https://gi.org.pl/#kontakt";
 const TABLET_WINDOW = { width: 768, height: 1024 };
 // Twice the regular gap between two tabs: more than that is a hole in the row.
 const WIDEST_TAB_GAP = 16;
-// "Zrób własny quiz": one line, the button to the editor and the editor's
-// drag and drop, which plays once the section is near the window.
+// The editor's section: one line, the link to the editor's landing page and the
+// editor's drag and drop, which plays once the section is near the window.
 const EDITOR_SECTION = "Zrób własny quiz";
-const EDITOR_OPEN = "Otwórz edytor";
+const EDITOR_OPEN = "Zobacz, jak to działa";
+const EDITOR_LANDING_PATH = "/tworz";
 const EDITOR_LINE =
   "Twoje pytania, Twoje wyniki - dla klasy, organizacji albo znajomych. Bez kodu.";
-const SIGN_IN_DIALOG = "Najpierw zaloguj się";
 // The widths the editor's section is checked at: the narrowest phone, a
 // common phone and a laptop.
 const EDITOR_WIDTHS = [320, 360, 1440];
@@ -590,15 +589,14 @@ test.describe("Feature: Home page", () => {
   }
 
   for (const window of HAPPY_PATH_WINDOWS) {
-    test(`Scenario: A signed-out visitor opens the editor from the home page and is asked to sign in first (${window.label})`, async ({
+    test(`Scenario: A visitor goes from the home page's editor section to the editor's landing page (${window.label})`, async ({
       page,
     }) => {
       const editor = page
         .getByRole("main")
         .getByRole("region", { name: EDITOR_SECTION });
 
-      await test.step(`Given a signed-out user opens the home page on a ${window.name}`, async () => {
-        await mockAuthApi(page);
+      await test.step(`Given a user opens the home page on a ${window.name}`, async () => {
         await page.setViewportSize(window.size);
         await openHomePage(page);
       });
@@ -607,10 +605,10 @@ test.describe("Feature: Home page", () => {
         await editor.scrollIntoViewIfNeeded();
       });
 
-      await test.step("Then it shows its line, the button to the editor and the editor's drag and drop", async () => {
+      await test.step("Then it shows its line, the link to the editor's landing page and the editor's drag and drop", async () => {
         await expect(editor.getByText(EDITOR_LINE)).toBeVisible();
         await expect(
-          editor.getByRole("button", { name: EDITOR_OPEN }),
+          editor.getByRole("link", { name: EDITOR_OPEN }),
         ).toBeVisible();
         await expect(
           editor.getByTestId("home-editor-illustration"),
@@ -618,14 +616,19 @@ test.describe("Feature: Home page", () => {
       });
 
       await test.step(`When they press "${EDITOR_OPEN}"`, async () => {
-        await editor.getByRole("button", { name: EDITOR_OPEN }).click();
+        await editor.getByRole("link", { name: EDITOR_OPEN }).click();
       });
 
-      await test.step("Then a dialog asks them to sign in first", async () => {
-        // Signing in from it is ../account/create-quiz-sign-in.spec.ts.
+      await test.step("Then the editor's landing page opens, with no sign-in asked yet", async () => {
+        // Signing in before a new quiz is ../account/create-quiz-sign-in.spec.ts.
+        await expect(page).toHaveURL(EDITOR_LANDING_PATH);
         await expect(
-          page.getByRole("dialog", { name: SIGN_IN_DIALOG }),
+          page.getByRole("heading", {
+            level: 1,
+            name: "Twój quiz na myPolitics",
+          }),
         ).toBeVisible();
+        await expect(page.getByRole("dialog")).toBeHidden();
       });
     });
   }

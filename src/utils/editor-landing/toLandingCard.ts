@@ -6,8 +6,8 @@ import type { Survey } from "@/types/survey";
 const SECONDS_PER_QUESTION = 30;
 
 // An example quiz of a landing page as its card draws it: the use case as
-// the card's line, the orientations with the avatars the editor draws, and
-// no takers - nobody has solved it yet.
+// the card's line, the orientations with the avatars the editor draws, no
+// takers - nobody has solved it - and no link, as it is published nowhere.
 export const toLandingCard = (
   spec: LandingQuizSpec,
   survey: Survey,
@@ -19,6 +19,7 @@ export const toLandingCard = (
 
   return {
     slug: spec.slug,
+    isExample: true,
     name: { id: spec.title, message: spec.title },
     description: spec.useCase,
     questionCount,

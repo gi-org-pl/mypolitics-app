@@ -13,6 +13,7 @@ import {
 import { HOME_PRESS } from "@/constants/home";
 import { PATHS } from "@/constants/paths";
 import { getLandingQuizzes } from "@/utils/editor-landing/getLandingQuizzes";
+import { useStartQuiz } from "@/utils/editor-landing/useStartQuiz";
 import { getListedDownloads } from "@/utils/edu/getListedDownloads";
 
 import { EditorLandingAudiences } from "../EditorLandingAudiences/EditorLandingAudiences";
@@ -38,6 +39,7 @@ const GUIDE_URL = getListedDownloads(EDU_DOWNLOADS).find(
 // contact block.
 export const EditorLandingPage = ({ persona }: EditorLandingPageProps) => {
   const { i18n } = useLingui();
+  const startQuiz = useStartQuiz();
   const { quizzes, lead, examples } = useMemo(
     () => getLandingQuizzes(persona.quizzes),
     [persona.quizzes],
@@ -57,6 +59,7 @@ export const EditorLandingPage = ({ persona }: EditorLandingPageProps) => {
         text={i18n._(persona.text)}
         quizzes={cards}
         slug={persona.path}
+        onStart={startQuiz}
       />
       {isGeneral && <EditorLandingAudiences />}
       <EditorLandingExamples
@@ -88,6 +91,7 @@ export const EditorLandingPage = ({ persona }: EditorLandingPageProps) => {
         line={i18n._(persona.closing)}
         slug={lead.spec.slug}
         colors={colors}
+        onStart={startQuiz}
       />
       {persona.contactHeading && (
         <HomeContact heading={i18n._(persona.contactHeading)} />

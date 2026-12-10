@@ -6,8 +6,8 @@ import { PATHS } from "./paths";
 import { QUIZ_PROJECT_IDS } from "./quiz";
 
 // The pages search engines may index, as addresses inside the site: home,
-// the list of all quizzes, the page of every quiz the app knows and the
-// legal documents. The sitemap
+// the list of all quizzes, the educational section, the landing pages of the
+// editor, the page of every quiz the app knows and the legal documents. The sitemap
 // lists exactly these, and each of them is prerendered, so the list of the
 // sitemap and the list of prerendered pages cannot drift apart. A quiz added
 // to `QUIZ_PROJECT_IDS` is added here without a change of this file; it also
@@ -20,6 +20,11 @@ export const INDEXABLE_PATHS: readonly string[] = [
   PATHS.edu,
   PATHS.eduGuide,
   PATHS.eduSurvey,
+  PATHS.editorLanding,
+  PATHS.editorLandingOrganisations,
+  PATHS.editorLandingCreators,
+  PATHS.editorLandingYouthCouncils,
+  PATHS.editorLandingTeachers,
   ...Object.keys(QUIZ_PROJECT_IDS).map((slug) => PATHS.quiz(slug)),
   ...Object.values(LEGAL_DOCUMENT_PATHS),
 ];

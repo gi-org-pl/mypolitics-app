@@ -8,217 +8,223 @@ msgstr ""
 "Language: en\n"
 
 msgid "Ile to kosztuje?"
-msgstr ""
+msgstr "How much does it cost?"
 
 msgid "Czy to bezpieczne dla szkoły?"
-msgstr ""
+msgstr "Is it safe for a school?"
 
 msgid "osób rozwiązało Quiz Tożsamościowy myPolitics"
-msgstr ""
+msgstr "people have taken the myPolitics Identity Quiz"
 
 msgid "Tak wynik zobaczą młodzi mieszkańcy"
-msgstr ""
+msgstr "This is the result young residents see"
 
 msgid "Każdy dostaje swój wynik, a Wy macie od czego zacząć rozmowę na sesji."
-msgstr ""
+msgstr "Everyone gets their own result, and you have a place to start the talk at the session."
 
 msgid "1,5 mln+"
-msgstr ""
+msgstr "1.5 million+"
 
 msgid "Masz pomysł i ludzi, którzy Cię oglądają. Resztę daje myPolitics."
-msgstr ""
+msgstr "You have an idea and people who follow you. myPolitics gives you the rest."
 
 msgid "Zrób quiz, którym ludzie się podzielą"
-msgstr ""
+msgstr "Make a quiz people will share"
 
 msgid "Pomysły na lekcję"
-msgstr ""
+msgstr "Lesson ideas"
 
 msgid "Czy quiz może mówić o naszej sprawie?"
-msgstr ""
+msgstr "Can the quiz be about our cause?"
 
 msgid "Tak. Kandydaci odpowiadają na te same pytania, Wy wpisujecie ich odpowiedzi, a uczniowie sprawdzają, z kim mają najwięcej wspólnego. Sprawdzamy, czy pytania są rzeczowe i równe dla wszystkich."
-msgstr ""
+msgstr "Yes. The candidates answer the same questions, you enter their answers, and students find out who they have most in common with. We check that the questions are factual and fair to everyone."
 
 msgid "Tak wynik zobaczy uczeń"
-msgstr ""
+msgstr "This is the result a student sees"
 
 msgid "Quiz dla młodzieżowej rady"
-msgstr ""
+msgstr "A quiz for a youth council"
 
 msgid "Czy opiekun rady może zobaczyć quiz przed publikacją?"
-msgstr ""
+msgstr "Can the council's supervisor see the quiz before it is published?"
 
 msgid "Twórcy"
-msgstr ""
+msgstr "Creators"
 
 msgid "100 000+"
-msgstr ""
+msgstr "100,000+"
 
 msgid "Quiz dla Twoich odbiorców"
-msgstr ""
+msgstr "A quiz for your audience"
 
 msgid "Edytor, liczenie wyników i strona wyniku, którą każdy może pokazać znajomym."
-msgstr ""
+msgstr "The editor, the scoring and a result page anyone can show their friends."
 
 msgid "Nie mamy w zespole nikogo technicznego. Damy radę?"
-msgstr ""
+msgstr "We have no one technical on the team. Can we do it?"
 
 msgid "Tak. Szkic widzicie tylko Wy: możecie go przejść, pokazać opiekunowi i dopiero potem wysłać do sprawdzenia."
-msgstr ""
+msgstr "Yes. Only you see the draft: you can take it, show it to your supervisor and only then send it for review."
 
 msgid "Pomysły na quiz"
-msgstr ""
+msgstr "Quiz ideas"
+
+msgid "Nie. Quiz rozwiązuje się bez konta, a wynik pojawia się od razu po ostatnim pytaniu."
+msgstr "No. The quiz is taken without an account, and the result appears right after the last question."
 
 msgid "Nasz zespół. Sprawdzamy, czy pytania są rzeczowe i nikogo nie obrażają, a wynik da się uczciwie policzyć. Zwykle trwa to do 3 dni. Do tego czasu możesz przejść swój quiz sam."
-msgstr ""
+msgstr "Our team. We check that the questions are factual and offend no one, and that the result can be scored fairly. It usually takes up to 3 days. Until then you can take your quiz yourself."
 
 msgid "Napiszcie do nas przed startem quizu - zbiorcze wyniki przygotujemy razem z Wami."
-msgstr ""
+msgstr "Write to us before the quiz starts - we will prepare the overall results together with you."
 
 msgid "pomagamy ludziom poznać własne poglądy"
-msgstr ""
+msgstr "helping people get to know their own views"
 
 msgid "Tak. Quizy edukacyjne, poradnik i scenariusze lekcji znajdziesz w myPolitics Edu."
-msgstr ""
+msgstr "Yes. You will find educational quizzes, the guide and lesson plans in myPolitics Edu."
 
 msgid "Czy możemy zrobić quiz o kandydatach do rady?"
-msgstr ""
+msgstr "Can we make a quiz about the council candidates?"
 
 msgid "Tak, może dotyczyć Waszego tematu i być podpisany Waszą nazwą. Nie może agitować za partią ani kandydatem - to sprawdzamy przed publikacją."
-msgstr ""
+msgstr "Yes, it can be about your topic and carry your name. It cannot campaign for a party or a candidate - we check that before it is published."
 
 msgid "Głos młodych mieszkańców przed konsultacjami i wyborami."
-msgstr ""
+msgstr "The voice of young residents before consultations and elections."
 
 msgid "Czy quiz zostaje mój?"
-msgstr ""
+msgstr "Does the quiz stay mine?"
 
 msgid "Muszę umieć programować albo znać się na algorytmach?"
-msgstr ""
+msgstr "Do I need to code or know about algorithms?"
 
 msgid "Zróbcie quiz o Waszej sprawie"
-msgstr ""
+msgstr "Make a quiz about your cause"
 
 msgid "Ile czasu zajmie to na lekcji?"
-msgstr ""
+msgstr "How much lesson time does it take?"
 
 msgid "Opisujesz pomysł, a AI układa pytania i wyniki."
-msgstr ""
+msgstr "You describe your idea, and AI writes the questions and the results."
 
 msgid "Każdy quiz sprawdzamy przed publikacją: pytania mają być rzeczowe i nikogo nie obrażać. Quizy obywatelskie nie łączą uczniów z partiami."
-msgstr ""
+msgstr "We check every quiz before it is published: the questions have to be factual and offend no one. Civic quizzes do not match students with parties."
 
-msgid "Nie. Wystarczy link - wynik pojawia się od razu po ostatnim pytaniu."
-msgstr ""
+#~ msgid "Nie. Wystarczy link - wynik pojawia się od razu po ostatnim pytaniu."
+#~ msgstr ""
 
 msgid "Nie. Kopiujesz polecenie do ChatGPT, Claude albo Gemini i opisujesz swój pomysł. AI pisze pytania i dopasowanie odpowiedzi do wyników, a liczenie wyniku robi myPolitics - tak samo jak w naszych quizach."
-msgstr ""
+msgstr "No. You copy the instruction into ChatGPT, Claude or Gemini and describe your idea. AI writes the questions and how the answers match the results, and myPolitics does the scoring - just as in our own quizzes."
 
 msgid "Są gotowe materiały?"
-msgstr ""
+msgstr "Are there ready-made materials?"
 
 msgid "Tak wygląda wynik"
-msgstr ""
+msgstr "This is what a result looks like"
 
 msgid "Tak. Możesz go zmieniać, kiedy chcesz. Nowa wersja idzie do sprawdzenia, a do tego czasu działa poprzednia."
-msgstr ""
+msgstr "Yes. You can change it whenever you like. The new version goes to review, and the previous one works until then."
 
 msgid "Quiz dla Waszej organizacji"
-msgstr ""
+msgstr "A quiz for your organisation"
 
 msgid "Zróbcie quiz przed następną sesją rady"
-msgstr ""
+msgstr "Make a quiz before the council's next session"
 
 msgid "Rady młodzieżowe"
 msgstr "Youth councils"
 
 msgid "Tak wynik zobaczą Twoi odbiorcy"
-msgstr ""
+msgstr "This is the result your audience sees"
 
 msgid "Chcecie zrobić quiz razem z nami?"
-msgstr ""
+msgstr "Want to make a quiz together with us?"
 
 msgid "Quiz na Twoją lekcję"
-msgstr ""
+msgstr "A quiz for your lesson"
 
 msgid "Od 2018"
-msgstr ""
+msgstr "Since 2018"
 
 msgid "Czy quiz musi być o polityce?"
-msgstr ""
+msgstr "Does the quiz have to be about politics?"
 
 msgid "Masz pomysł na quiz? Zrób go dziś"
-msgstr ""
+msgstr "Have an idea for a quiz? Make it today"
 
 msgid "Nauczyciele"
-msgstr ""
+msgstr "Teachers"
 
 msgid "Organizacje"
 msgstr "Organisations"
 
 msgid "Quiz na 10 pytań uczniowie robią w kilka minut. Resztę lekcji masz na omówienie wyników."
-msgstr ""
+msgstr "Students take a 10-question quiz in a few minutes. The rest of the lesson is yours to discuss the results."
 
 msgid "Tak. Opisujecie quiz w rozmowie z ChatGPT, Claude albo Gemini, wklejacie odpowiedź w edytorze i macie szkic do poprawek. Nic nie trzeba instalować."
-msgstr ""
+msgstr "Yes. You describe the quiz in a chat with ChatGPT, Claude or Gemini, paste the reply into the editor and get a draft to adjust. Nothing to install."
 
 msgid "Czy zobaczymy zbiorcze wyniki?"
-msgstr ""
+msgstr "Will we see the overall results?"
 
 msgid "Kampania, rekrutacja albo warsztat o Waszej sprawie."
-msgstr ""
+msgstr "A campaign, recruitment or a workshop about your cause."
 
 msgid "Sprawdźcie, czego chcą młodzi w Waszej gminie, zanim pójdziecie z tym do urzędu."
-msgstr ""
+msgstr "Find out what young people in your municipality want before you take it to the town hall."
 
 msgid "Quiz dla widzów, czytelników albo Twojej społeczności."
-msgstr ""
+msgstr "A quiz for your viewers, readers or community."
 
 msgid "Ludzie rozwiązują quiz, dzielą się wynikiem, a Wasz temat dociera dalej."
-msgstr ""
+msgstr "People take the quiz, share their result, and your topic reaches further."
 
 msgid "Po kilku minutach każdy ma swój wynik, a klasa ma o czym rozmawiać."
-msgstr ""
+msgstr "A few minutes later everyone has their result, and the class has something to talk about."
 
 msgid "Zrób quiz na następną lekcję"
-msgstr ""
+msgstr "Make a quiz for your next lesson"
 
 msgid "Tak wynik zobaczy uczestnik"
-msgstr ""
+msgstr "This is the result a participant sees"
+
+msgid "Poprawiasz szczegóły, a quiz rozwiązuje Twoja klasa, rada, organizacja albo znajomi."
+msgstr "You adjust the details, and your class, council, organisation or friends take the quiz."
 
 msgid "Czy osoby rozwiązujące quiz muszą zakładać konto?"
-msgstr ""
+msgstr "Do the people taking the quiz need an account?"
 
 msgid "osób w tygodniu przed wyborami w 2019 roku"
-msgstr ""
+msgstr "people in the week before the 2019 election"
 
 msgid "Quiz na lekcję, który uczniowie robią na telefonach."
-msgstr ""
+msgstr "A lesson quiz students take on their phones."
 
-msgid "Poprawiasz szczegóły i wysyłasz link klasie, radzie, organizacji albo znajomym."
-msgstr ""
+#~ msgid "Poprawiasz szczegóły i wysyłasz link klasie, radzie, organizacji albo znajomym."
+#~ msgstr ""
 
 msgid "Do czego się przyda"
-msgstr ""
+msgstr "What it is good for"
 
 msgid "Podajesz temat lekcji, a AI układa quiz, który uczniowie zrobią na telefonach."
-msgstr ""
+msgstr "You give the topic of your lesson, and AI writes a quiz your students take on their phones."
 
 msgid "Kto sprawdza quiz przed publikacją?"
-msgstr ""
+msgstr "Who checks the quiz before it is published?"
 
 msgid "Twój quiz na myPolitics"
-msgstr ""
+msgstr "Your quiz on myPolitics"
 
 msgid "Przykłady"
-msgstr ""
+msgstr "Examples"
 
 msgid "Na kampanię, rekrutację albo warsztat. Pierwszą wersję napisze AI z Waszego opisu."
-msgstr ""
+msgstr "For a campaign, recruitment or a workshop. AI writes the first version from your description."
 
 msgid "Nic. Tworzenie i publikowanie quizów na myPolitics jest bezpłatne."
-msgstr ""
+msgstr "Nothing. Creating and publishing quizzes on myPolitics is free."
 
 msgid "Nie. Na myPolitics są quizy o muzyce, filozofii i historii. Wystarczy, że wynik coś mówi o tym, kto go rozwiązał."
-msgstr ""
+msgstr "No. myPolitics has quizzes about music, philosophy and history. The result just has to say something about the person who took it."

@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useId } from "react";
 
-import { StartAiPreview } from "@/components/editor/EditorStart/StartAiForm/StartAiPreview/StartAiPreview";
+import { StartAiPreview } from "@/components/editor/StartAiPreview/StartAiPreview";
 import { QuizCard } from "@/components/shared/QuizCard/QuizCard";
 
 import { EditorLandingModules } from "./EditorLandingModules/EditorLandingModules";
@@ -57,9 +57,9 @@ export const EditorLandingSteps = ({ quiz }: EditorLandingStepsProps) => {
         </EditorLandingStep>
         <EditorLandingStep
           number={4}
-          title={t`Wyślij link`}
-          text={t`Quiz dostaje własny adres. Do rozwiązania nie trzeba zakładać konta.`}
-          note={t`Przed publikacją sprawdzamy, czy pytania są rzeczowe i nikogo nie obrażają. Zwykle trwa to do 3 dni.`}
+          title={t`Wyślij do sprawdzenia`}
+          text={t`Po sprawdzeniu quiz jest gotowy do rozwiązania - bez zakładania konta.`}
+          note={t`Sprawdzamy, czy pytania są rzeczowe i nikogo nie obrażają. Zwykle trwa to do 3 dni.`}
         >
           <QuizCard quiz={quiz.card} layout="featured" />
         </EditorLandingStep>

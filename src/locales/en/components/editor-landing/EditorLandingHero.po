@@ -8,4 +8,4 @@ msgstr ""
 "Language: en\n"
 
 msgid "Stwórz quiz"
-msgstr ""
+msgstr "Create a quiz"

@@ -8,4 +8,4 @@ msgstr ""
 "Language: en\n"
 
 msgid "Pytania i odpowiedzi"
-msgstr ""
+msgstr "Questions and answers"

@@ -17,6 +17,11 @@ import PrivacyPage from "./privacy";
 import QuizListPage from "./quizzes._index";
 import QuizPage from "./quizzes.$quizSlug";
 import TermsPage from "./terms";
+import EditorLandingGeneralPage from "./tworz._index";
+import EditorLandingTeachersPage from "./tworz.nauczyciele";
+import EditorLandingOrganisationsPage from "./tworz.organizacje";
+import EditorLandingYouthCouncilsPage from "./tworz.rady-mlodziezowe";
+import EditorLandingCreatorsPage from "./tworz.tworcy";
 
 // The build renders every prerendered page in Node, where there is no
 // window, no document and no storage. A component that reaches for one of
@@ -38,6 +43,17 @@ const renderPage = (path: string) => {
         { path: "edu", Component: EduPage },
         { path: "edu/poradnik", Component: EduGuidePage },
         { path: "edu/demokracja-mlodych-2027", Component: EduSurveyPage },
+        { path: "tworz", Component: EditorLandingGeneralPage },
+        {
+          path: "tworz/organizacje",
+          Component: EditorLandingOrganisationsPage,
+        },
+        { path: "tworz/tworcy", Component: EditorLandingCreatorsPage },
+        {
+          path: "tworz/rady-mlodziezowe",
+          Component: EditorLandingYouthCouncilsPage,
+        },
+        { path: "tworz/nauczyciele", Component: EditorLandingTeachersPage },
         { path: "*", Component: NotFound },
       ],
     },
@@ -79,6 +95,24 @@ describe("prerendered pages", () => {
       );
       expect(renderPage("/edu/demokracja-mlodych-2027")).toContain(
         "Demokracja Młodych 2027",
+      );
+    });
+  });
+
+  describe("given the landing pages of the editor", () => {
+    it("renders the heading of each into the HTML", () => {
+      expect(renderPage("/tworz")).toContain("Twój quiz na myPolitics");
+      expect(renderPage("/tworz/organizacje")).toContain(
+        "Quiz dla Waszej organizacji",
+      );
+      expect(renderPage("/tworz/tworcy")).toContain(
+        "Quiz dla Twoich odbiorców",
+      );
+      expect(renderPage("/tworz/rady-mlodziezowe")).toContain(
+        "Quiz dla młodzieżowej rady",
+      );
+      expect(renderPage("/tworz/nauczyciele")).toContain(
+        "Quiz na Twoją lekcję",
       );
     });
   });

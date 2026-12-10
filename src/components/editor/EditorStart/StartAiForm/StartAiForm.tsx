@@ -2,11 +2,10 @@ import { useLingui } from "@lingui/react/macro";
 import { useId, useState } from "react";
 
 import { SegmentedChoice } from "@/components/shared/SegmentedChoice/SegmentedChoice";
-
+import { StartAiPreview } from "../../StartAiPreview/StartAiPreview";
 import { AI_ASSISTANTS, DEFAULT_AI_ASSISTANT } from "./StartAiForm.constants";
 import type { StartAiFormProps } from "./StartAiForm.types";
 import { StartAiInstruction } from "./StartAiInstruction/StartAiInstruction";
-import { StartAiPreview } from "./StartAiPreview/StartAiPreview";
 import { StartAiProblems } from "./StartAiProblems/StartAiProblems";
 import { StartAiReply } from "./StartAiReply/StartAiReply";
 import { StartAiStep } from "./StartAiStep/StartAiStep";
