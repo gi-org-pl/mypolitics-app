@@ -4,6 +4,7 @@ import { WAITING_QUIZ_STATUS } from "@/constants/admin";
 import { getAdminHttpClient } from "@/services/admin/client/getAdminHttpClient";
 import { listReviewQueue } from "@/services/admin/client/listReviewQueue";
 import type { AdminQuizFilter, ReviewQueueOutcome } from "@/types/admin";
+import type { QuizTag } from "@/types/quiz-tags";
 
 const readWaitingCount = async (
   signal: AbortSignal,
@@ -18,23 +19,26 @@ const readWaitingCount = async (
 };
 
 // How many quizzes wait for a review, for the count on their tab. While the
-// list shows them, it is the total of the page listed - useReviewQueue lists
+// list shows them, of any topic, it is the total of the page listed - useReviewQueue lists
 // only pages of the filter asked for, also while the next page is read;
-// under any other filter it is asked of the queue with the smallest page,
+// under any other filter or a topic it is asked of the queue with the
+// smallest page,
 // once each time the list leaves them. In between, the last count known
 // stays. Undefined while none is known: the tab then has no count. A count
 // that could not be read is none - the list reports its own failures.
 export const useWaitingQuizCount = (
   {
     filter,
+    tag,
     outcome,
   }: {
     filter: AdminQuizFilter;
+    tag?: QuizTag;
     outcome?: ReviewQueueOutcome;
   },
   load: (signal: AbortSignal) => Promise<number | undefined> = readWaitingCount,
 ): number | undefined => {
-  const isListed = filter === "in-review";
+  const isListed = filter === "in-review" && tag === undefined;
   const listedCount =
     isListed && outcome?.kind === "listed"
       ? outcome.page.totalCount

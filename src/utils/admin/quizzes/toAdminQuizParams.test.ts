@@ -3,6 +3,17 @@ import { describe, expect, it } from "vitest";
 import { toAdminQuizParams } from "./toAdminQuizParams";
 
 describe("toAdminQuizParams()", () => {
+  it("keeps a topic after the filter", () => {
+    expect(
+      toAdminQuizParams({
+        filter: "all",
+        tag: "european-union",
+        search: "",
+        page: 1,
+      }).toString(),
+    ).toBe("status=all&temat=european-union");
+  });
+
   it("is empty for the defaults", () => {
     expect(
       toAdminQuizParams({

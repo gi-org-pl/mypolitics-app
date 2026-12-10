@@ -50,6 +50,7 @@ interface MockSurvey {
   id: string;
   title: string;
   status: string;
+  tags?: string[];
 }
 
 // Fictional quizzes in every status, oldest first.
@@ -63,6 +64,7 @@ export const ADMIN_SURVEYS: MockSurvey[] = [
     id: "1d4c6b8a-0002-4e2f-9a3b-5c7d9e1f2a3b",
     title: "Budżet obywatelski mojej gminy",
     status: "READY_FOR_REVIEW",
+    tags: ["local-government", "economy"],
   },
   {
     id: "1d4c6b8a-0003-4e2f-9a3b-5c7d9e1f2a3b",
@@ -83,13 +85,20 @@ export const ADMIN_SURVEYS: MockSurvey[] = [
 
 // A page of the review queue (GET /v1/survey/review-queue) as the API
 // answers it: the quizzes in the statuses asked for - without them, those
-// that wait for a review - in their order, a page at a time.
+// that wait for a review - with one of the tags asked for, if any, in their
+// order, a page at a time.
 const answerReviewQueue = (route: Route, surveys: MockSurvey[]) => {
   const query = new URL(route.request().url()).searchParams;
   const statuses = (query.get("status") ?? "READY_FOR_REVIEW").split(",");
   const page = Number(query.get("page") ?? 1);
   const pageSize = Number(query.get("pageSize") ?? 100);
-  const matching = surveys.filter(({ status }) => statuses.includes(status));
+  const tags = query.get("tags")?.split(",") ?? [];
+  const matching = surveys.filter(
+    (survey) =>
+      statuses.includes(survey.status) &&
+      (tags.length === 0 ||
+        tags.some((tag) => survey.tags?.includes(tag) ?? false)),
+  );
 
   return answer(route, 200, {
     data: matching
@@ -98,7 +107,7 @@ const answerReviewQueue = (route: Route, surveys: MockSurvey[]) => {
         ...survey,
         type: "COMMUNITY",
         isPublic: true,
-        tags: [],
+        tags: survey.tags ?? [],
         ownerAccountId: null,
         previousVersionId: null,
         reviewNote: null,

@@ -51,6 +51,23 @@ describe("useAdminQuizQuery()", () => {
     });
   });
 
+  describe("when a topic is chosen and taken back", () => {
+    it("keeps the filter and the search, goes to the first page and adds steps to the history", async () => {
+      const { result, location, historyAction } = setup(
+        "/admin/quizzes?status=all&q=gmina&page=3",
+      );
+
+      await act(async () => result.current.setTag("history"));
+
+      expect(location()?.search).toBe("?status=all&temat=history&q=gmina");
+      expect(historyAction()).toBe("PUSH");
+
+      await act(async () => result.current.setTag(undefined));
+
+      expect(location()?.search).toBe("?status=all&q=gmina");
+    });
+  });
+
   describe("when a search is typed", () => {
     it("keeps the page and replaces the address", async () => {
       const { result, location, historyAction } = setup(

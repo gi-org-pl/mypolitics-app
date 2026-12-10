@@ -19,22 +19,22 @@ export const meta = ({ matches }: MetaArgs) =>
   );
 
 // The quizzes of the panel at /admin/quizzes: the filter (?status=), the
-// search (?q=) and the page (?page=) live in the address, so going back
-// keeps them; a page past the last one moves to the last. The review queue
-// of the API filters by status and pages, the search looks within the page,
-// and the tab of what waits counts it. A reading the API refuses (the
+// topic (?temat=), the search (?q=) and the page (?page=) live in the
+// address, so going back keeps them; a page past the last one moves to the
+// last. The review queue of the API filters by status and topic and pages,
+// the search looks within the page, and the tab of what waits counts it. A reading the API refuses (the
 // session ended, the role was taken away) goes to the guard of the panel.
 export default function AdminQuizzesRoute() {
   const { i18n } = useLingui();
-  const { filters, setFilter, setSearch, setPage, replacePage } =
+  const { filters, setFilter, setTag, setSearch, setPage, replacePage } =
     useAdminQuizQuery();
   const { outcome, isUpdating, retry } = useReviewQueue(
-    filters.filter,
-    filters.page,
+    { filter: filters.filter, tag: filters.tag, page: filters.page },
     i18n.locale,
   );
   const waitingCount = useWaitingQuizCount({
     filter: filters.filter,
+    tag: filters.tag,
     outcome,
   });
 
@@ -47,9 +47,11 @@ export default function AdminQuizzesRoute() {
       outcome={outcome}
       isUpdating={isUpdating}
       filter={filters.filter}
+      tag={filters.tag}
       search={filters.search}
       waitingCount={waitingCount}
       onFilterChange={setFilter}
+      onTagChange={setTag}
       onSearchChange={setSearch}
       onPageChange={setPage}
       onRetry={retry}

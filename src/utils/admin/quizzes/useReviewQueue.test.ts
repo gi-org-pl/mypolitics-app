@@ -41,7 +41,9 @@ describe("useReviewQueue()", () => {
   describe("given no loader", () => {
     it("reads the review queue of the API", async () => {
       vi.mocked(listReviewQueue).mockResolvedValue(listed(1));
-      const { result } = renderHook(() => useReviewQueue("in-review", 1, "pl"));
+      const { result } = renderHook(() =>
+        useReviewQueue({ filter: "in-review", page: 1 }, "pl"),
+      );
 
       await waitFor(() => expect(result.current.outcome).toEqual(listed(1)));
       expect(listReviewQueue).toHaveBeenCalledWith(
@@ -71,7 +73,7 @@ describe("useReviewQueue()", () => {
         .mockResolvedValueOnce(listed(2));
       const { result, rerender } = renderHook(
         ({ page }: { page: number }) =>
-          useReviewQueue("in-review", page, "pl", load),
+          useReviewQueue({ filter: "in-review", page }, "pl", load),
         { initialProps: { page: 1 } },
       );
 
@@ -86,7 +88,11 @@ describe("useReviewQueue()", () => {
   describe("while the first page is read", () => {
     it("has no outcome", () => {
       const { result } = renderHook(() =>
-        useReviewQueue("in-review", 1, "pl", () => new Promise(() => {})),
+        useReviewQueue(
+          { filter: "in-review", page: 1 },
+          "pl",
+          () => new Promise(() => {}),
+        ),
       );
 
       expect(result.current).toMatchObject({
@@ -100,7 +106,7 @@ describe("useReviewQueue()", () => {
     it("asks for the statuses of the filter, a full page, and lists it", async () => {
       const load = vi.fn<Load>(() => Promise.resolve(listed(2)));
       const { result } = renderHook(() =>
-        useReviewQueue("draft", 2, "en", load),
+        useReviewQueue({ filter: "draft", page: 2 }, "en", load),
       );
 
       await waitFor(() => expect(result.current.outcome).toEqual(listed(2)));
@@ -130,7 +136,7 @@ describe("useReviewQueue()", () => {
         );
       const { result, rerender } = renderHook(
         ({ page }: { page: number }) =>
-          useReviewQueue("in-review", page, "pl", load),
+          useReviewQueue({ filter: "in-review", page }, "pl", load),
         { initialProps: { page: 1 } },
       );
 
@@ -159,12 +165,51 @@ describe("useReviewQueue()", () => {
         .mockImplementationOnce(() => new Promise(() => {}));
       const { result, rerender } = renderHook(
         ({ filter }: { filter: AdminQuizFilter }) =>
-          useReviewQueue(filter, 1, "pl", load),
+          useReviewQueue({ filter, page: 1 }, "pl", load),
         { initialProps: { filter: "in-review" as AdminQuizFilter } },
       );
 
       await waitFor(() => expect(result.current.outcome).toEqual(listed(1)));
       rerender({ filter: "approved" });
+
+      expect(result.current).toMatchObject({
+        outcome: undefined,
+        isUpdating: false,
+      });
+    });
+  });
+
+  describe("given a topic", () => {
+    it("asks the queue for the quizzes with that tag", async () => {
+      const load = vi.fn<Load>().mockResolvedValue(listed(1));
+
+      renderHook(() =>
+        useReviewQueue({ filter: "all", tag: "history", page: 1 }, "pl", load),
+      );
+
+      await waitFor(() =>
+        expect(load).toHaveBeenCalledWith(
+          expect.objectContaining({ tags: ["history"] }),
+          expect.any(AbortSignal),
+        ),
+      );
+    });
+  });
+
+  describe("when another topic is chosen", () => {
+    it("has no outcome while it is read, rather than the page of the last topic", async () => {
+      const load = vi
+        .fn<Load>()
+        .mockResolvedValueOnce(listed(1))
+        .mockImplementationOnce(() => new Promise(() => {}));
+      const { result, rerender } = renderHook(
+        ({ tag }: { tag?: "history" }) =>
+          useReviewQueue({ filter: "in-review", tag, page: 1 }, "pl", load),
+        { initialProps: {} as { tag?: "history" } },
+      );
+
+      await waitFor(() => expect(result.current.outcome).toEqual(listed(1)));
+      rerender({ tag: "history" });
 
       expect(result.current).toMatchObject({
         outcome: undefined,
@@ -181,7 +226,7 @@ describe("useReviewQueue()", () => {
         .mockImplementationOnce(() => new Promise(() => {}));
       const { result, rerender } = renderHook(
         ({ filter }: { filter: AdminQuizFilter }) =>
-          useReviewQueue(filter, 1, "pl", load),
+          useReviewQueue({ filter, page: 1 }, "pl", load),
         { initialProps: { filter: "in-review" as AdminQuizFilter } },
       );
 
@@ -204,7 +249,7 @@ describe("useReviewQueue()", () => {
         .mockResolvedValueOnce({ kind: "failed" })
         .mockResolvedValueOnce(listed(1));
       const { result } = renderHook(() =>
-        useReviewQueue("in-review", 1, "pl", load),
+        useReviewQueue({ filter: "in-review", page: 1 }, "pl", load),
       );
 
       await waitFor(() =>
@@ -226,7 +271,7 @@ describe("useReviewQueue()", () => {
         return new Promise(() => {});
       };
       const { unmount } = renderHook(() =>
-        useReviewQueue("in-review", 1, "pl", load),
+        useReviewQueue({ filter: "in-review", page: 1 }, "pl", load),
       );
 
       unmount();
