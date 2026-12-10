@@ -61,14 +61,17 @@ describe("<ArchetypeLeader />", () => {
     it.each([
       [85, "match"],
       [64, "partial"],
-    ] as const)("colours a match of %s by the %s band, not by its own colour", (match, band) => {
-      const { container } = renderWithI18n(
-        <ArchetypeLeader leader={leader(match)} isMatched />,
-      );
+    ] as const)(
+      "colours a match of %s by the %s band, not by its own colour",
+      (match, band) => {
+        const { container } = renderWithI18n(
+          <ArchetypeLeader leader={leader(match)} isMatched />,
+        );
 
-      expect(getFillColor()).toBe(MATCH_BAND_COLORS[band]);
-      expect(container.innerHTML).not.toContain(OWN_COLOR);
-    });
+        expect(getFillColor()).toBe(MATCH_BAND_COLORS[band]);
+        expect(container.innerHTML).not.toContain(OWN_COLOR);
+      },
+    );
 
     it("renders a name with line breaks on one line", () => {
       renderWithI18n(

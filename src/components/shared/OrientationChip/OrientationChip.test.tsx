@@ -81,18 +81,18 @@ describe("<OrientationChip />", () => {
   });
 
   describe("given the emphasised look and a light colour", () => {
-    it.each([
-      "#fff176",
-      "#ecf0f2",
-    ])("renders the name in the dark text colour on %s", (color) => {
-      render(<OrientationChip name="Radykalizm" color={color} />);
+    it.each(["#fff176", "#ecf0f2"])(
+      "renders the name in the dark text colour on %s",
+      (color) => {
+        render(<OrientationChip name="Radykalizm" color={color} />);
 
-      const chip = screen.getByTestId("orientation-chip");
+        const chip = screen.getByTestId("orientation-chip");
 
-      expect(chip.style.getPropertyValue("--chip-color")).toBe(color);
-      expect(chip).toHaveClass("bg-(--chip-color)", "text-gi-primary");
-      expect(chip).not.toHaveClass("text-white");
-    });
+        expect(chip.style.getPropertyValue("--chip-color")).toBe(color);
+        expect(chip).toHaveClass("bg-(--chip-color)", "text-gi-primary");
+        expect(chip).not.toHaveClass("text-white");
+      },
+    );
 
     it("darkens the image together with the name", () => {
       render(
@@ -266,19 +266,20 @@ describe("<OrientationChip />", () => {
   });
 
   describe("given no name", () => {
-    it.each([
-      undefined,
-      "",
-      "   ",
-    ])("renders the image alone for %j", (name) => {
-      render(<OrientationChip name={name} imageUrl={IMAGE_URL} />);
+    it.each([undefined, "", "   "])(
+      "renders the image alone for %j",
+      (name) => {
+        render(<OrientationChip name={name} imageUrl={IMAGE_URL} />);
 
-      const chip = screen.getByTestId("orientation-chip");
+        const chip = screen.getByTestId("orientation-chip");
 
-      expect(chip).toHaveTextContent("");
-      expect(chip.querySelector("span")).toBeNull();
-      expect(screen.getByTestId("orientation-chip-image")).toBeInTheDocument();
-    });
+        expect(chip).toHaveTextContent("");
+        expect(chip.querySelector("span")).toBeNull();
+        expect(
+          screen.getByTestId("orientation-chip-image"),
+        ).toBeInTheDocument();
+      },
+    );
 
     it("renders nothing when there is no image either", () => {
       const { container } = render(<OrientationChip name=" " />);
@@ -359,20 +360,19 @@ describe("<OrientationChip />", () => {
       expect(screen.getByText("Konser watyzm")).toBeInTheDocument();
     });
 
-    it.each([
-      undefined,
-      "",
-      "   ",
-    ])("renders the name alone for a second name of %j", (secondName) => {
-      render(<OrientationChip name="Liberalizm" secondName={secondName} />);
+    it.each([undefined, "", "   "])(
+      "renders the name alone for a second name of %j",
+      (secondName) => {
+        render(<OrientationChip name="Liberalizm" secondName={secondName} />);
 
-      expect(screen.getByTestId("orientation-chip").textContent).toBe(
-        "Liberalizm",
-      );
-      expect(
-        screen.queryByTestId("orientation-chip-name-pair"),
-      ).not.toBeInTheDocument();
-    });
+        expect(screen.getByTestId("orientation-chip").textContent).toBe(
+          "Liberalizm",
+        );
+        expect(
+          screen.queryByTestId("orientation-chip-name-pair"),
+        ).not.toBeInTheDocument();
+      },
+    );
 
     it("does not show the second name without a name", () => {
       const { container } = render(
@@ -406,20 +406,19 @@ describe("<OrientationChip />", () => {
       ).toBe("Ra dyk.");
     });
 
-    it.each([
-      undefined,
-      "",
-      "   ",
-    ])("renders the name alone for a short name of %j", (shortName) => {
-      render(<OrientationChip name="Radykalizm" shortName={shortName} />);
+    it.each([undefined, "", "   "])(
+      "renders the name alone for a short name of %j",
+      (shortName) => {
+        render(<OrientationChip name="Radykalizm" shortName={shortName} />);
 
-      expect(screen.getByTestId("orientation-chip").textContent).toBe(
-        "Radykalizm",
-      );
-      expect(
-        screen.queryByTestId("orientation-chip-short-name"),
-      ).not.toBeInTheDocument();
-    });
+        expect(screen.getByTestId("orientation-chip").textContent).toBe(
+          "Radykalizm",
+        );
+        expect(
+          screen.queryByTestId("orientation-chip-short-name"),
+        ).not.toBeInTheDocument();
+      },
+    );
 
     it("does not show the short name without a name", () => {
       render(<OrientationChip imageUrl={IMAGE_URL} shortName="Rad." />);

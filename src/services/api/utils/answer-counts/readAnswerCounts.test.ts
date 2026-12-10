@@ -85,14 +85,14 @@ describe("readAnswerCounts()", () => {
   });
 
   describe("given counts computed more than 24 hours ago", () => {
-    it.each([
-      "2026-10-07T11:59:59.999Z",
-      "2026-10-01T12:00:00.000Z",
-    ])("returns nothing: %s", (computedAt) => {
-      expect(
-        readAnswerCounts(createResponse(undefined, computedAt), NOW),
-      ).toBeUndefined();
-    });
+    it.each(["2026-10-07T11:59:59.999Z", "2026-10-01T12:00:00.000Z"])(
+      "returns nothing: %s",
+      (computedAt) => {
+        expect(
+          readAnswerCounts(createResponse(undefined, computedAt), NOW),
+        ).toBeUndefined();
+      },
+    );
   });
 
   describe("given counts computed exactly 24 hours ago", () => {

@@ -363,17 +363,18 @@ describe("<SurveyAnswer />", () => {
   });
 
   describe("given an enabled answer", () => {
-    it.each(
-      ANSWER_TYPES,
-    )("shows the pointer cursor and the hover background for %s", (type) => {
-      render(<SurveyAnswer title="Test" type={type} />);
-      expect(getButton()).toBeEnabled();
-      expect(getButton()).toHaveClass(
-        "cursor-pointer",
-        "enabled:hover:bg-gi-ash",
-      );
-      expect(getButton()).not.toHaveClass("pointer-events-none");
-    });
+    it.each(ANSWER_TYPES)(
+      "shows the pointer cursor and the hover background for %s",
+      (type) => {
+        render(<SurveyAnswer title="Test" type={type} />);
+        expect(getButton()).toBeEnabled();
+        expect(getButton()).toHaveClass(
+          "cursor-pointer",
+          "enabled:hover:bg-gi-ash",
+        );
+        expect(getButton()).not.toHaveClass("pointer-events-none");
+      },
+    );
 
     it("does not fade the icon or the title", () => {
       render(<SurveyAnswer title="Test" type="agree" />);
@@ -424,12 +425,13 @@ describe("<SurveyAnswer />", () => {
   });
 
   describe("given any answer", () => {
-    it.each(
-      ANSWER_TYPES,
-    )("keeps its text from being selected for %s", (type) => {
-      render(<SurveyAnswer title="Test" type={type} />);
-      expect(getButton()).toHaveClass("select-none");
-    });
+    it.each(ANSWER_TYPES)(
+      "keeps its text from being selected for %s",
+      (type) => {
+        render(<SurveyAnswer title="Test" type={type} />);
+        expect(getButton()).toHaveClass("select-none");
+      },
+    );
 
     it("keeps the frame's 16px inset as 15px of padding next to the 1px border", () => {
       render(<SurveyAnswer title="Test" type="custom-selectable" />);
@@ -510,16 +512,17 @@ describe("<SurveyAnswer />", () => {
       expect(getButton("Zgadzam się")).not.toHaveAttribute("aria-pressed");
     });
 
-    it.each(
-      ANSWER_TYPES,
-    )("shows a 2px gi-primary focus outline outside the border for %s", (type) => {
-      render(<SurveyAnswer title="Test" type={type} />);
-      expect(getButton()).toHaveClass(
-        "focus-visible:outline-2",
-        "focus-visible:outline-offset-2",
-        "focus-visible:outline-gi-primary",
-      );
-    });
+    it.each(ANSWER_TYPES)(
+      "shows a 2px gi-primary focus outline outside the border for %s",
+      (type) => {
+        render(<SurveyAnswer title="Test" type={type} />);
+        expect(getButton()).toHaveClass(
+          "focus-visible:outline-2",
+          "focus-visible:outline-offset-2",
+          "focus-visible:outline-gi-primary",
+        );
+      },
+    );
 
     it("can be focused from the keyboard", async () => {
       const user = userEvent.setup();

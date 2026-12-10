@@ -9,14 +9,19 @@ describe("<SurveyShortcutKey />", () => {
   it.each([
     ["ArrowLeft", false],
     ["ArrowRight", true],
-  ] as const)("draws %s as the arrow icon, not a character", (shortcut, isTurned) => {
-    renderWithI18n(<SurveyShortcutKey shortcut={shortcut} />);
+  ] as const)(
+    "draws %s as the arrow icon, not a character",
+    (shortcut, isTurned) => {
+      renderWithI18n(<SurveyShortcutKey shortcut={shortcut} />);
 
-    const arrow = screen.getByTestId("survey-shortcut-arrow");
+      const arrow = screen.getByTestId("survey-shortcut-arrow");
 
-    expect(screen.getByTestId("survey-answer-shortcut")).toHaveTextContent("");
-    expect(arrow.classList.contains("rotate-180")).toBe(isTurned);
-  });
+      expect(screen.getByTestId("survey-answer-shortcut")).toHaveTextContent(
+        "",
+      );
+      expect(arrow.classList.contains("rotate-180")).toBe(isTurned);
+    },
+  );
 
   it.each([
     ["Space", "Spacja"],

@@ -49,39 +49,32 @@ describe("stringToJsonObjectSchema", () => {
   });
 
   describe("given valid JSON that is not an object", () => {
-    it.each([
-      "2050",
-      "true",
-      "null",
-      '"Zieloni"',
-      '["Zieloni"]',
-    ])("rejects %s", (text) => {
-      expect(stringToJsonObjectSchema.safeParse(text).success).toBe(false);
-    });
+    it.each(["2050", "true", "null", '"Zieloni"', '["Zieloni"]'])(
+      "rejects %s",
+      (text) => {
+        expect(stringToJsonObjectSchema.safeParse(text).success).toBe(false);
+      },
+    );
   });
 
   describe("given text that is not JSON", () => {
-    it.each([
-      "",
-      "Zieloni",
-      '{"name":"Zieloni"',
-      "{name: 'Zieloni'}",
-    ])("rejects %j with a message", (text) => {
-      const result = stringToJsonObjectSchema.safeParse(text);
+    it.each(["", "Zieloni", '{"name":"Zieloni"', "{name: 'Zieloni'}"])(
+      "rejects %j with a message",
+      (text) => {
+        const result = stringToJsonObjectSchema.safeParse(text);
 
-      expect(result.success).toBe(false);
-      expect(result.error?.issues[0].message).toBe("Invalid JSON object");
-    });
+        expect(result.success).toBe(false);
+        expect(result.error?.issues[0].message).toBe("Invalid JSON object");
+      },
+    );
   });
 
   describe("given a value that is not text", () => {
-    it.each([
-      undefined,
-      null,
-      2050,
-      { name: "Zieloni" },
-    ])("rejects %j", (value) => {
-      expect(stringToJsonObjectSchema.safeParse(value).success).toBe(false);
-    });
+    it.each([undefined, null, 2050, { name: "Zieloni" }])(
+      "rejects %j",
+      (value) => {
+        expect(stringToJsonObjectSchema.safeParse(value).success).toBe(false);
+      },
+    );
   });
 });

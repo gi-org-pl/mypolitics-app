@@ -64,18 +64,17 @@ describe("<GlossaryProvider />", () => {
     // the runners (#551). The first entry, one in the middle shared by the
     // results, and the last; which entry a term opens is the same code for
     // all of them.
-    it.each([
-      "orientation",
-      "compass",
-      "module-traits",
-    ] as const)("opens the glossary on its entry: %s", (id) => {
-      const entry = GLOSSARY_ENTRIES.find((candidate) => candidate.id === id);
+    it.each(["orientation", "compass", "module-traits"] as const)(
+      "opens the glossary on its entry: %s",
+      (id) => {
+        const entry = GLOSSARY_ENTRIES.find((candidate) => candidate.id === id);
 
-      setup();
-      fireEvent.click(screen.getByRole("button", { name: `term-${id}` }));
+        setup();
+        fireEvent.click(screen.getByRole("button", { name: `term-${id}` }));
 
-      expect(openedTerm()).toBe(entry?.term.message ?? entry?.term.id);
-    });
+        expect(openedTerm()).toBe(entry?.term.message ?? entry?.term.id);
+      },
+    );
   });
 
   describe("when Słowniczek is pressed", () => {

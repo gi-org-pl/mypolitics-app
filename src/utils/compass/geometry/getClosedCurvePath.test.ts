@@ -32,12 +32,11 @@ describe("getClosedCurvePath()", () => {
   });
 
   describe("given fewer than 3 points", () => {
-    it.each([
-      [[]],
-      [[at(0, 0)]],
-      [[at(0, 0), at(5, 5)]],
-    ])("draws nothing for %j", (points) => {
-      expect(getClosedCurvePath(points)).toBe("");
-    });
+    it.each([[[]], [[at(0, 0)]], [[at(0, 0), at(5, 5)]]])(
+      "draws nothing for %j",
+      (points) => {
+        expect(getClosedCurvePath(points)).toBe("");
+      },
+    );
   });
 });

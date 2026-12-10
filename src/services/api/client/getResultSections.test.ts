@@ -95,33 +95,34 @@ describe("getResultSections()", () => {
   });
 
   describe("given a refusal of the language", () => {
-    it.each([
-      400, 403, 422,
-    ])("asks once more without a language after a %i, and answers with that reply", async (status) => {
-      adapter
-        .mockImplementationOnce(
-          createApiReply(status, {
-            message: "Requested language is not supported for this survey.",
-          }),
-        )
-        .mockImplementationOnce(createApiReply(200, sections));
+    it.each([400, 403, 422])(
+      "asks once more without a language after a %i, and answers with that reply",
+      async (status) => {
+        adapter
+          .mockImplementationOnce(
+            createApiReply(status, {
+              message: "Requested language is not supported for this survey.",
+            }),
+          )
+          .mockImplementationOnce(createApiReply(200, sections));
 
-      expect(await getResultSections(SURVEY_ID, "en")).toEqual(sections);
-      expect(getRequests()).toEqual([
-        {
-          method: "get",
-          baseURL: DEFAULT_API_URL,
-          url: SECTIONS_URL,
-          params: { lang: "en" },
-        },
-        {
-          method: "get",
-          baseURL: DEFAULT_API_URL,
-          url: SECTIONS_URL,
-          params: undefined,
-        },
-      ]);
-    });
+        expect(await getResultSections(SURVEY_ID, "en")).toEqual(sections);
+        expect(getRequests()).toEqual([
+          {
+            method: "get",
+            baseURL: DEFAULT_API_URL,
+            url: SECTIONS_URL,
+            params: { lang: "en" },
+          },
+          {
+            method: "get",
+            baseURL: DEFAULT_API_URL,
+            url: SECTIONS_URL,
+            params: undefined,
+          },
+        ]);
+      },
+    );
 
     it("answers with nothing when the second request fails too", async () => {
       adapter.mockImplementation(createApiReply(400));
@@ -137,12 +138,15 @@ describe("getResultSections()", () => {
       ["no reply in time", createApiError(AxiosError.ETIMEDOUT)],
       ["a 404", createApiReply(404)],
       ["a 500", createApiReply(500)],
-    ])("answers with nothing for %s, and does not ask again", async (_, reply) => {
-      adapter.mockImplementation(reply);
+    ])(
+      "answers with nothing for %s, and does not ask again",
+      async (_, reply) => {
+        adapter.mockImplementation(reply);
 
-      expect(await getResultSections(SURVEY_ID, "pl")).toBeUndefined();
-      expect(adapter).toHaveBeenCalledTimes(1);
-    });
+        expect(await getResultSections(SURVEY_ID, "pl")).toBeUndefined();
+        expect(adapter).toHaveBeenCalledTimes(1);
+      },
+    );
 
     it("answers with nothing without a request when it was cancelled before", async () => {
       expect(

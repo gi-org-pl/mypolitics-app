@@ -204,16 +204,16 @@ describe("<SurveyCheckpointNewTrait />", () => {
   });
 
   describe("given a trait without a colour, and one with a light colour", () => {
-    it.each([
-      undefined,
-      "red; background: url(x)",
-    ])("shows the pill as the traits module does, in the neutral colour: %j", (color) => {
-      renderTrait({ color });
+    it.each([undefined, "red; background: url(x)"])(
+      "shows the pill as the traits module does, in the neutral colour: %j",
+      (color) => {
+        renderTrait({ color });
 
-      expect(getPillBody().style.getPropertyValue("--trait-color")).toBe("");
-      expect(getPillBody()).toHaveClass("bg-gi-dark-gray", "text-white");
-      expect(getPillBody()).not.toHaveClass("bg-(--trait-color)");
-    });
+        expect(getPillBody().style.getPropertyValue("--trait-color")).toBe("");
+        expect(getPillBody()).toHaveClass("bg-gi-dark-gray", "text-white");
+        expect(getPillBody()).not.toHaveClass("bg-(--trait-color)");
+      },
+    );
 
     it("shows the pill as the traits module does, with a dark label and a dark icon", () => {
       renderTrait({ color: "#ffe066" });
@@ -230,14 +230,15 @@ describe("<SurveyCheckpointNewTrait />", () => {
   });
 
   describe("given each of the three lines of the new trait pool", () => {
-    it.each(
-      LINES.map((line, index) => ({ line, index })),
-    )("shows that line with the name in it: $line", ({ line, index }) => {
-      renderCard({ line: { pool: "new-trait", index } });
+    it.each(LINES.map((line, index) => ({ line, index })))(
+      "shows that line with the name in it: $line",
+      ({ line, index }) => {
+        renderCard({ line: { pool: "new-trait", index } });
 
-      expect(getText()).toHaveTextContent(line);
-      expect(getPill()).toHaveTextContent(/^Monarchizm$/);
-    });
+        expect(getText()).toHaveTextContent(line);
+        expect(getPill()).toHaveTextContent(/^Monarchizm$/);
+      },
+    );
   });
 
   describe("given a long name", () => {
@@ -318,21 +319,18 @@ describe("<SurveyCheckpointNewTrait />", () => {
   });
 
   describe("given a trait without a name", () => {
-    it.each([
-      undefined,
-      null,
-      "",
-      " \n ",
-      12,
-    ])("renders nothing and calls onContinue once: %j", (name) => {
-      const { container, onContinue, onOptOut } = renderTrait({
-        name: name as string,
-      });
+    it.each([undefined, null, "", " \n ", 12])(
+      "renders nothing and calls onContinue once: %j",
+      (name) => {
+        const { container, onContinue, onOptOut } = renderTrait({
+          name: name as string,
+        });
 
-      expect(container).toBeEmptyDOMElement();
-      expect(onContinue).toHaveBeenCalledTimes(1);
-      expect(onOptOut).not.toHaveBeenCalled();
-    });
+        expect(container).toBeEmptyDOMElement();
+        expect(onContinue).toHaveBeenCalledTimes(1);
+        expect(onOptOut).not.toHaveBeenCalled();
+      },
+    );
   });
 
   describe("given a card whose text cannot be built", () => {
@@ -356,15 +354,16 @@ describe("<SurveyCheckpointNewTrait />", () => {
     ] satisfies {
       name: string;
       overrides: Partial<NewTraitCheckpointCard>;
-    }[])("renders nothing and calls onContinue once: $name", ({
-      overrides,
-    }) => {
-      const { container, onContinue, onOptOut } = renderCard(overrides);
+    }[])(
+      "renders nothing and calls onContinue once: $name",
+      ({ overrides }) => {
+        const { container, onContinue, onOptOut } = renderCard(overrides);
 
-      expect(container).toBeEmptyDOMElement();
-      expect(onContinue).toHaveBeenCalledTimes(1);
-      expect(onOptOut).not.toHaveBeenCalled();
-    });
+        expect(container).toBeEmptyDOMElement();
+        expect(onContinue).toHaveBeenCalledTimes(1);
+        expect(onOptOut).not.toHaveBeenCalled();
+      },
+    );
   });
 
   describe("when rendered again with the same card", () => {

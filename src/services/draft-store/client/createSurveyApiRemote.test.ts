@@ -285,21 +285,24 @@ describe("createSurveyApiRemote()", () => {
     it.each([
       ["missing from the account", [owned("other")]],
       ["approved", [owned("api-1", "PUBLISHED")]],
-    ])("is refused when it is %s, keeping the link without trust", async (_, list) => {
-      const { remote, routesCalled } = setup({
-        "GET /v1/account/me/surveys": createApiReply(200, list),
-      });
+    ])(
+      "is refused when it is %s, keeping the link without trust",
+      async (_, list) => {
+        const { remote, routesCalled } = setup({
+          "GET /v1/account/me/surveys": createApiReply(200, list),
+        });
 
-      const result = await remote.publish(createTestDraft());
+        const result = await remote.publish(createTestDraft());
 
-      expect(result).toMatchObject({
-        ok: false,
-        error: "refused",
-        link: { surveyId: "api-1", sent: null },
-      });
-      expect(routesCalled()).not.toContain("POST /v1/survey/api-1/axis");
-      expect(routesCalled()).not.toContain("PUT /v1/survey/api-1/status");
-    });
+        expect(result).toMatchObject({
+          ok: false,
+          error: "refused",
+          link: { surveyId: "api-1", sent: null },
+        });
+        expect(routesCalled()).not.toContain("POST /v1/survey/api-1/axis");
+        expect(routesCalled()).not.toContain("PUT /v1/survey/api-1/status");
+      },
+    );
   });
 
   describe("publish() given a failing write", () => {
@@ -308,15 +311,18 @@ describe("createSurveyApiRemote()", () => {
       [401, "signed-out"],
       [500, "unreachable"],
       [400, "refused"],
-    ])("names a %i on the new survey as %s, with no link", async (status, error) => {
-      const { remote } = setup({ "POST /v1/survey": createApiReply(status) });
+    ])(
+      "names a %i on the new survey as %s, with no link",
+      async (status, error) => {
+        const { remote } = setup({ "POST /v1/survey": createApiReply(status) });
 
-      await expect(remote.publish(createTestDraft())).resolves.toEqual({
-        ok: false,
-        error,
-        link: undefined,
-      });
-    });
+        await expect(remote.publish(createTestDraft())).resolves.toEqual({
+          ok: false,
+          error,
+          link: undefined,
+        });
+      },
+    );
 
     it("keeps the survey of a send that broke off, without trust", async () => {
       const { remote } = setup({

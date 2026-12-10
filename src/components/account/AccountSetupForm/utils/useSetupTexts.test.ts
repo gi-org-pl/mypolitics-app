@@ -10,17 +10,18 @@ const wrapper = ({ children }: { children: ReactNode }) =>
   createElement(I18nProvider, { i18n }, children);
 
 describe("useSetupTexts()", () => {
-  describe.each([
-    ["google", "Dane z konta Google"],
-  ] as const)("given a sign-in with %s", (provider, words) => {
-    it("names the provider in the promise", () => {
-      const { result } = renderHook(() => useSetupTexts(provider), {
-        wrapper,
-      });
+  describe.each([["google", "Dane z konta Google"]] as const)(
+    "given a sign-in with %s",
+    (provider, words) => {
+      it("names the provider in the promise", () => {
+        const { result } = renderHook(() => useSetupTexts(provider), {
+          wrapper,
+        });
 
-      expect(result.current.promise).toContain(words);
-    });
-  });
+        expect(result.current.promise).toContain(words);
+      });
+    },
+  );
 
   describe("given any provider", () => {
     it("has a message for every issue", () => {

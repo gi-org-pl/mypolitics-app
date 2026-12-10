@@ -203,15 +203,14 @@ describe("<SurveyControls />", () => {
   });
 
   describe("given no previousLabel, or a blank one", () => {
-    it.each([
-      undefined,
-      "",
-      "   ",
-    ])('names the back control "Poprzednie pytanie" for %j', (previousLabel) => {
-      renderControls({ previousLabel });
+    it.each([undefined, "", "   "])(
+      'names the back control "Poprzednie pytanie" for %j',
+      (previousLabel) => {
+        renderControls({ previousLabel });
 
-      expect(getBackButton()).toBeInTheDocument();
-    });
+        expect(getBackButton()).toBeInTheDocument();
+      },
+    );
   });
 
   describe("when the reset button is activated", () => {

@@ -292,10 +292,13 @@ describe("TEMPORARY_RESULT_MODULE_LISTS", () => {
       ["topRight", "Prawicowy", "Right-wing"],
       ["topLeft", "Mieszany", "Mixed"],
       ["bottomRight", "Mieszany", "Mixed"],
-    ])("names the %s corner, the same at both levels and in both languages", (corner, pl, en) => {
-      expect(findValue(map, `label.${corner}Moderate`)).toEqual({ pl, en });
-      expect(findValue(map, `label.${corner}Extreme`)).toEqual({ pl, en });
-    });
+    ])(
+      "names the %s corner, the same at both levels and in both languages",
+      (corner, pl, en) => {
+        expect(findValue(map, `label.${corner}Moderate`)).toEqual({ pl, en });
+        expect(findValue(map, `label.${corner}Extreme`)).toEqual({ pl, en });
+      },
+    );
 
     it("names the middle, and gives no corner a shorter form or a colour", () => {
       expect(findValue(map, "label.centre")).toEqual({
@@ -339,62 +342,65 @@ describe("TEMPORARY_RESULT_MODULE_LISTS", () => {
   // A list is written in pairs: everything about a module beyond what it is,
   // where it stands and what it points at is a key, and a key equal to its
   // default is left out.
-  describe.each(
-    SURVEYS,
-  )("given the values of the list of %s", (_, surveyId) => {
-    const records = readResultModules(getOwnResultModules(surveyId, "pl"), {
-      orientationIds: new Set(QUIZ_IDS[surveyId].orientationIds),
-      axisIds: new Set(QUIZ_IDS[surveyId].axisIds),
-    });
+  describe.each(SURVEYS)(
+    "given the values of the list of %s",
+    (_, surveyId) => {
+      const records = readResultModules(getOwnResultModules(surveyId, "pl"), {
+        orientationIds: new Set(QUIZ_IDS[surveyId].orientationIds),
+        axisIds: new Set(QUIZ_IDS[surveyId].axisIds),
+      });
 
-    it("writes every record with lists of pairs, and none of what a record held as a field before", () => {
-      for (const record of TEMPORARY_RESULT_MODULE_LISTS[surveyId]) {
-        expect(Array.isArray(record.config ?? [])).toBe(true);
-        expect(Array.isArray(record.copies ?? [])).toBe(true);
-        expect(record).not.toHaveProperty("values");
-        expect(
-          Object.keys(record).filter((field) => FIELDS_BEFORE.includes(field)),
-        ).toEqual([]);
-      }
-    });
+      it("writes every record with lists of pairs, and none of what a record held as a field before", () => {
+        for (const record of TEMPORARY_RESULT_MODULE_LISTS[surveyId]) {
+          expect(Array.isArray(record.config ?? [])).toBe(true);
+          expect(Array.isArray(record.copies ?? [])).toBe(true);
+          expect(record).not.toHaveProperty("values");
+          expect(
+            Object.keys(record).filter((field) =>
+              FIELDS_BEFORE.includes(field),
+            ),
+          ).toEqual([]);
+        }
+      });
 
-    it("holds a key once in a record", () => {
-      for (const record of TEMPORARY_RESULT_MODULE_LISTS[surveyId]) {
-        const keys = toPairs(record).map(({ key }) => key);
+      it("holds a key once in a record", () => {
+        for (const record of TEMPORARY_RESULT_MODULE_LISTS[surveyId]) {
+          const keys = toPairs(record).map(({ key }) => key);
 
-        expect(new Set(keys).size).toBe(keys.length);
-      }
-    });
+          expect(new Set(keys).size).toBe(keys.length);
+        }
+      });
 
-    it("sets only keys the type of the record reads", () => {
-      for (const record of records) {
-        expect(Object.keys(getModuleValues(record))).toEqual(
-          expect.arrayContaining([
+      it("sets only keys the type of the record reads", () => {
+        for (const record of records) {
+          expect(Object.keys(getModuleValues(record))).toEqual(
+            expect.arrayContaining([
+              ...Object.keys(record.config),
+              ...Object.keys(record.copies),
+            ]),
+          );
+        }
+      });
+
+      it("leaves out every key equal to its default: each one it sets is read as something else", () => {
+        for (const record of records) {
+          const set: Record<string, unknown> = getModuleValues(record);
+          const defaults: Record<string, unknown> = getModuleValues({
+            ...record,
+            config: {},
+            copies: {},
+          });
+
+          for (const key of [
             ...Object.keys(record.config),
             ...Object.keys(record.copies),
-          ]),
-        );
-      }
-    });
-
-    it("leaves out every key equal to its default: each one it sets is read as something else", () => {
-      for (const record of records) {
-        const set: Record<string, unknown> = getModuleValues(record);
-        const defaults: Record<string, unknown> = getModuleValues({
-          ...record,
-          config: {},
-          copies: {},
-        });
-
-        for (const key of [
-          ...Object.keys(record.config),
-          ...Object.keys(record.copies),
-        ]) {
-          expect([key, set[key]]).not.toEqual([key, defaults[key]]);
+          ]) {
+            expect([key, set[key]]).not.toEqual([key, defaults[key]]);
+          }
         }
-      }
-    });
-  });
+      });
+    },
+  );
 
   it("sets the settings the old result pages had in code, and no other", () => {
     expect(
@@ -419,105 +425,108 @@ describe("TEMPORARY_RESULT_MODULE_LISTS", () => {
 
   // Nothing a taker sees depends on the shape a record is saved in: the lists
   // resolve to what is written out for them, value by value.
-  describe.each(
-    OWN_LIST_RESULTS,
-  )("given the list of %s and a result of that quiz", (name, survey, result, expected) => {
-    const resolved = resolveResult(survey, result);
+  describe.each(OWN_LIST_RESULTS)(
+    "given the list of %s and a result of that quiz",
+    (name, survey, result, expected) => {
+      const resolved = resolveResult(survey, result);
 
-    it("resolves the app's own list, with every record of it", () => {
-      expect(survey.resultModules.map(({ id }) => id)).toEqual(
-        TEMPORARY_RESULT_MODULE_LISTS[SLUG_BY_NAME[name]].map(({ id }) => id),
-      );
-    });
+      it("resolves the app's own list, with every record of it", () => {
+        expect(survey.resultModules.map(({ id }) => id)).toEqual(
+          TEMPORARY_RESULT_MODULE_LISTS[SLUG_BY_NAME[name]].map(({ id }) => id),
+        );
+      });
 
-    it("gives the header and every module what the list is written to give them", () => {
-      expect(withOrientationIds(resolved)).toEqual(expected);
-    });
-  });
+      it("gives the header and every module what the list is written to give them", () => {
+        expect(withOrientationIds(resolved)).toEqual(expected);
+      });
+    },
+  );
 
   // The lists match their quizzes: read against every orientation and every
   // axis the live quiz has, a list loses nothing.
-  describe.each(
-    SURVEYS,
-  )("given the list of %s and the identifiers of that quiz", (_, surveyId) => {
-    const records = TEMPORARY_RESULT_MODULE_LISTS[surveyId];
-    const known = {
-      orientationIds: new Set(QUIZ_IDS[surveyId].orientationIds),
-      axisIds: new Set(QUIZ_IDS[surveyId].axisIds),
-    };
+  describe.each(SURVEYS)(
+    "given the list of %s and the identifiers of that quiz",
+    (_, surveyId) => {
+      const records = TEMPORARY_RESULT_MODULE_LISTS[surveyId];
+      const known = {
+        orientationIds: new Set(QUIZ_IDS[surveyId].orientationIds),
+        axisIds: new Set(QUIZ_IDS[surveyId].axisIds),
+      };
 
-    describe.each(["pl", "en"])("when it is read in %s", (language) => {
-      const modules = readResultModules(
-        getOwnResultModules(surveyId, language),
-        known,
-      );
-
-      it("drops no record and keeps the order it is written in", () => {
-        expect(modules.map(({ id }) => id)).toEqual(
-          records.map(({ id }) => id),
+      describe.each(["pl", "en"])("when it is read in %s", (language) => {
+        const modules = readResultModules(
+          getOwnResultModules(surveyId, language),
+          known,
         );
-      });
 
-      it("drops no orientation and no axis", () => {
-        expect(
-          modules.map(({ orientationIds, axisIds }) => ({
-            orientationIds,
-            axisIds,
-          })),
-        ).toEqual(
-          records.map(({ orientationIds = [], axisIds = [] }) => ({
-            orientationIds,
-            axisIds,
-          })),
-        );
-      });
+        it("drops no record and keeps the order it is written in", () => {
+          expect(modules.map(({ id }) => id)).toEqual(
+            records.map(({ id }) => id),
+          );
+        });
 
-      it("holds every setting by its key as it is, and every text by its key in that language", () => {
-        expect(
-          modules.map(({ config, copies }) => ({ config, copies })),
-        ).toEqual(
-          records.map(({ config = [], copies = [] }) => ({
-            config: Object.fromEntries(
-              config.map(({ key, value }) => [key, value]),
-            ),
-            copies: Object.fromEntries(
-              copies.map(({ key, value }) => [key, value[language]]),
-            ),
-          })),
-        );
+        it("drops no orientation and no axis", () => {
+          expect(
+            modules.map(({ orientationIds, axisIds }) => ({
+              orientationIds,
+              axisIds,
+            })),
+          ).toEqual(
+            records.map(({ orientationIds = [], axisIds = [] }) => ({
+              orientationIds,
+              axisIds,
+            })),
+          );
+        });
+
+        it("holds every setting by its key as it is, and every text by its key in that language", () => {
+          expect(
+            modules.map(({ config, copies }) => ({ config, copies })),
+          ).toEqual(
+            records.map(({ config = [], copies = [] }) => ({
+              config: Object.fromEntries(
+                config.map(({ key, value }) => [key, value]),
+              ),
+              copies: Object.fromEntries(
+                copies.map(({ key, value }) => [key, value[language]]),
+              ),
+            })),
+          );
+        });
       });
-    });
-  });
+    },
+  );
 });
 
 describe("the lists as input of the API", () => {
-  describe.each(
-    Object.entries(TEMPORARY_RESULT_MODULE_LISTS),
-  )("given the list of %s", (_, records) => {
-    it("holds only records the API takes as they are", () => {
-      expect(
-        records.map((record) => [record.id, findApiProblems(record)]),
-      ).toEqual(records.map(({ id }) => [id, []]));
-    });
+  describe.each(Object.entries(TEMPORARY_RESULT_MODULE_LISTS))(
+    "given the list of %s",
+    (_, records) => {
+      it("holds only records the API takes as they are", () => {
+        expect(
+          records.map((record) => [record.id, findApiProblems(record)]),
+        ).toEqual(records.map(({ id }) => [id, []]));
+      });
 
-    it("holds only types the API knows, and each record identifier once", () => {
-      for (const { type } of records) {
-        expect(RESULT_MODULE_TYPES).toContain(type);
-      }
+      it("holds only types the API knows, and each record identifier once", () => {
+        for (const { type } of records) {
+          expect(RESULT_MODULE_TYPES).toContain(type);
+        }
 
-      const ids = records.map(({ id }) => id);
+        const ids = records.map(({ id }) => id);
 
-      expect(new Set(ids).size).toBe(ids.length);
-    });
+        expect(new Set(ids).size).toBe(ids.length);
+      });
 
-    it("holds no name of the comparison: the app adds it, the API does not take it", () => {
-      expect(
-        records.flatMap(({ copies = [] }) =>
-          copies.filter(({ key }) => key === "label.compare"),
-        ),
-      ).toEqual([]);
-    });
-  });
+      it("holds no name of the comparison: the app adds it, the API does not take it", () => {
+        expect(
+          records.flatMap(({ copies = [] }) =>
+            copies.filter(({ key }) => key === "label.compare"),
+          ),
+        ).toEqual([]);
+      });
+    },
+  );
 
   describe("given a record the API would not take", () => {
     it("names every problem", () => {
@@ -699,21 +708,24 @@ describe("the lists of the mocked quizzes", () => {
         ["horizontal_bar", "end", "Nurty filozoficzne", 5],
       ],
     ],
-  ])("given the list of %s, is the header and the modules chosen for it, in order", (slug, modules) => {
-    const records = TEMPORARY_RESULT_MODULE_LISTS[slug];
+  ])(
+    "given the list of %s, is the header and the modules chosen for it, in order",
+    (slug, modules) => {
+      const records = TEMPORARY_RESULT_MODULE_LISTS[slug];
 
-    expect(
-      records.map((record) => [
-        record.type,
-        record.column,
-        (findValue(record, "title") as { pl: string } | undefined)?.pl,
-        findValue(record, "visibleRows"),
-      ]),
-    ).toEqual(modules);
-    expect(records.map(({ position }) => position)).toEqual(
-      records.map((_, index) => index),
-    );
-  });
+      expect(
+        records.map((record) => [
+          record.type,
+          record.column,
+          (findValue(record, "title") as { pl: string } | undefined)?.pl,
+          findValue(record, "visibleRows"),
+        ]),
+      ).toEqual(modules);
+      expect(records.map(({ position }) => position)).toEqual(
+        records.map((_, index) => index),
+      );
+    },
+  );
 
   it("names the closest profile of the quiz on politics in the United States below a partial match as well", () => {
     const [, , profiles] = TEMPORARY_RESULT_MODULE_LISTS["polityka-usa"];
@@ -727,15 +739,18 @@ describe("the lists of the mocked quizzes", () => {
     ["preferencje-muzyczne", "żadnego typu słuchacza"],
     ["test-meskosci", "żadnego typu"],
     ["filozoficzny", "Żaden nurt"],
-  ])("names the closest orientation of %s below a partial match as well, with a notice", (slug, notice) => {
-    const [header] = TEMPORARY_RESULT_MODULE_LISTS[slug];
+  ])(
+    "names the closest orientation of %s below a partial match as well, with a notice",
+    (slug, notice) => {
+      const [header] = TEMPORARY_RESULT_MODULE_LISTS[slug];
 
-    expect(header.type).toBe("header");
-    expect(findValue(header, "lowMatch")).toBe("named");
-    expect(findValue(header, "label.lowMatch")).toMatchObject({
-      pl: expect.stringContaining(notice),
-    });
-  });
+      expect(header.type).toBe("header");
+      expect(findValue(header, "lowMatch")).toBe("named");
+      expect(findValue(header, "label.lowMatch")).toMatchObject({
+        pl: expect.stringContaining(notice),
+      });
+    },
+  );
 
   // The worldview quizzes, read against the orientations of their bundles: a
   // module names what the quiz has of one kind, all of it, in its order.

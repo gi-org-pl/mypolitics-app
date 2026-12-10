@@ -132,25 +132,28 @@ describe("<HomeHeroIntro />", () => {
     it.each([
       [false, 1],
       [true, 0],
-    ])("with reduced motion %s, follows it with %i view transitions", async (isReduced, count) => {
-      stubReducedMotion(isReduced);
-      const transitions = stubViewTransitions();
+    ])(
+      "with reduced motion %s, follows it with %i view transitions",
+      async (isReduced, count) => {
+        stubReducedMotion(isReduced);
+        const transitions = stubViewTransitions();
 
-      restore = transitions.restore;
-      renderInRoutes(
-        <HomeHeroIntro
-          name="Quiz Tożsamościowy"
-          slug="mypolitics"
-          facts={FACTS}
-        />,
-        ["/surveys/:quizSlug"],
-      );
-      fireEvent.click(screen.getByRole("link", { name: "Rozpocznij quiz" }));
+        restore = transitions.restore;
+        renderInRoutes(
+          <HomeHeroIntro
+            name="Quiz Tożsamościowy"
+            slug="mypolitics"
+            facts={FACTS}
+          />,
+          ["/surveys/:quizSlug"],
+        );
+        fireEvent.click(screen.getByRole("link", { name: "Rozpocznij quiz" }));
 
-      expect(
-        await screen.findByText("Arrived at /surveys/mypolitics"),
-      ).toBeInTheDocument();
-      expect(transitions.start).toHaveBeenCalledTimes(count);
-    });
+        expect(
+          await screen.findByText("Arrived at /surveys/mypolitics"),
+        ).toBeInTheDocument();
+        expect(transitions.start).toHaveBeenCalledTimes(count);
+      },
+    );
   });
 });

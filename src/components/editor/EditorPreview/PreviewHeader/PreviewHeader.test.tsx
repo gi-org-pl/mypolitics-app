@@ -44,17 +44,16 @@ describe("<PreviewHeader />", () => {
   });
 
   describe("given a quiz without a title", () => {
-    it.each([
-      undefined,
-      "",
-      "   ",
-    ])("falls back to the untitled name for %j", (title) => {
-      renderHeader({ title });
+    it.each([undefined, "", "   "])(
+      "falls back to the untitled name for %j",
+      (title) => {
+        renderHeader({ title });
 
-      expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-        "Bez tytułu",
-      );
-    });
+        expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+          "Bez tytułu",
+        );
+      },
+    );
   });
 
   describe("when the restart button is pressed", () => {

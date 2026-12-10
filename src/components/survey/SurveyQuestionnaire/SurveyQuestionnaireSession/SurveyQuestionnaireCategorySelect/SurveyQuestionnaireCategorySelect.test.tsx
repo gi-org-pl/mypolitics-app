@@ -162,29 +162,32 @@ describe("<SurveyQuestionnaireCategorySelect />", () => {
       [6, 3],
       [7, 4],
       [9, 5],
-    ])("lets %i categories be narrowed down to the limit of the quiz, %i", (visible, limit) => {
-      const survey = createQuizOf(visible);
-      const { getSession } = renderPhase(survey);
-      const group = screen.getByRole("group");
+    ])(
+      "lets %i categories be narrowed down to the limit of the quiz, %i",
+      (visible, limit) => {
+        const survey = createQuizOf(visible);
+        const { getSession } = renderPhase(survey);
+        const group = screen.getByRole("group");
 
-      expect(getCategoryLimit(survey)).toBe(limit);
-      expect(group).toHaveAccessibleName(
-        expect.stringMatching(new RegExp(`^Wybierz ${limit} `)),
-      );
+        expect(getCategoryLimit(survey)).toBe(limit);
+        expect(group).toHaveAccessibleName(
+          expect.stringMatching(new RegExp(`^Wybierz ${limit} `)),
+        );
 
-      for (const row of within(group).getAllByRole("button")) {
-        fireEvent.click(row);
-      }
+        for (const row of within(group).getAllByRole("button")) {
+          fireEvent.click(row);
+        }
 
-      expect(getSession().prioritizedCategoryIds).toEqual(
-        survey.categories.slice(0, limit).map(({ id }) => id),
-      );
-      expect(
-        within(group)
-          .getAllByRole("button")
-          .filter((row) => (row as HTMLButtonElement).disabled),
-      ).toHaveLength(visible - limit);
-    });
+        expect(getSession().prioritizedCategoryIds).toEqual(
+          survey.categories.slice(0, limit).map(({ id }) => id),
+        );
+        expect(
+          within(group)
+            .getAllByRole("button")
+            .filter((row) => (row as HTMLButtonElement).disabled),
+        ).toHaveLength(visible - limit);
+      },
+    );
   });
 
   describe("given no category picked", () => {

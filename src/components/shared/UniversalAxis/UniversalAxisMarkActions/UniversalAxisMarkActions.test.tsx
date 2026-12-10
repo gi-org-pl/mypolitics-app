@@ -10,31 +10,34 @@ describe("<UniversalAxisMarkActions />", () => {
     it.each([
       ["start", "left-0", "Co przesuwa Cię w lewo"],
       ["end", "right-0", "Co przesuwa Cię w prawo"],
-    ] as const)("puts a button named by its action over the mark at the %s", (_side, place, name) => {
-      render(
-        <UniversalAxisMarkActions
-          actions={{
-            start: { label: "Co przesuwa Cię w lewo", onClick: vi.fn() },
-            end: { label: "Co przesuwa Cię w prawo", onClick: vi.fn() },
-          }}
-          hasStart
-          hasEnd
-        />,
-      );
+    ] as const)(
+      "puts a button named by its action over the mark at the %s",
+      (_side, place, name) => {
+        render(
+          <UniversalAxisMarkActions
+            actions={{
+              start: { label: "Co przesuwa Cię w lewo", onClick: vi.fn() },
+              end: { label: "Co przesuwa Cię w prawo", onClick: vi.fn() },
+            }}
+            hasStart
+            hasEnd
+          />,
+        );
 
-      const button = screen.getByRole("button", { name });
+        const button = screen.getByRole("button", { name });
 
-      expect(button).toHaveClass(
-        "absolute",
-        "top-0",
-        place,
-        "size-8",
-        "cursor-pointer",
-        ...FOCUS_CLASS_NAME.split(" "),
-      );
-      expect(button).toHaveAttribute("aria-haspopup", "dialog");
-      expect(button).toBeEmptyDOMElement();
-    });
+        expect(button).toHaveClass(
+          "absolute",
+          "top-0",
+          place,
+          "size-8",
+          "cursor-pointer",
+          ...FOCUS_CLASS_NAME.split(" "),
+        );
+        expect(button).toHaveAttribute("aria-haspopup", "dialog");
+        expect(button).toBeEmptyDOMElement();
+      },
+    );
   });
 
   describe("when a button is pressed", () => {

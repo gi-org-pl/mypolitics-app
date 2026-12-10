@@ -170,19 +170,19 @@ describe("<SurveyQuestionnaireDemographics />", () => {
       ["nothing", {}],
       ["some fields", { age: "40", gender: "male" }],
       ["all fields", COMPLETE],
-    ] satisfies [
-      string,
-      DemographicsValues,
-    ][])("leaves as not given with %s picked, and keeps the values", (_, demographics) => {
-      const { getSession } = renderPhase(demographics);
+    ] satisfies [string, DemographicsValues][])(
+      "leaves as not given with %s picked, and keeps the values",
+      (_, demographics) => {
+        const { getSession } = renderPhase(demographics);
 
-      fireEvent.click(getSkipButton());
+        fireEvent.click(getSkipButton());
 
-      expect(getSession()).toMatchObject({
-        phase: "results-calculation",
-        areDemographicsGiven: false,
-        demographics,
-      });
-    });
+        expect(getSession()).toMatchObject({
+          phase: "results-calculation",
+          areDemographicsGiven: false,
+          demographics,
+        });
+      },
+    );
   });
 });

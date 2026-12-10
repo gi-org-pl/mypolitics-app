@@ -5,24 +5,22 @@ import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 import { StartModeIllustration } from "./StartModeIllustration";
 
 describe("<StartModeIllustration />", () => {
-  describe.each([
-    "blank",
-    "ai",
-    "copy",
-    "file",
-  ] as const)("given the %s way", (mode) => {
-    it("is decoration only, hidden from assistive technology", () => {
-      const { container } = renderWithI18n(
-        <StartModeIllustration mode={mode} />,
-      );
+  describe.each(["blank", "ai", "copy", "file"] as const)(
+    "given the %s way",
+    (mode) => {
+      it("is decoration only, hidden from assistive technology", () => {
+        const { container } = renderWithI18n(
+          <StartModeIllustration mode={mode} />,
+        );
 
-      expect(container.firstElementChild).toHaveAttribute(
-        "aria-hidden",
-        "true",
-      );
-      expect(container).toHaveTextContent("");
-    });
-  });
+        expect(container.firstElementChild).toHaveAttribute(
+          "aria-hidden",
+          "true",
+        );
+        expect(container).toHaveTextContent("");
+      });
+    },
+  );
 
   describe("given the blank way", () => {
     it("draws an empty dashed page", () => {

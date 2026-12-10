@@ -12,12 +12,11 @@ describe("toNewAiId()", () => {
   });
 
   describe("given no id, or one that was not collected", () => {
-    it.each([
-      undefined,
-      "inne",
-      { a: 1 },
-    ])("answers a fresh id for %s", (value) => {
-      expect(toNewAiId(value, IDS, () => "fresh")).toBe("fresh");
-    });
+    it.each([undefined, "inne", { a: 1 }])(
+      "answers a fresh id for %s",
+      (value) => {
+        expect(toNewAiId(value, IDS, () => "fresh")).toBe("fresh");
+      },
+    );
   });
 });

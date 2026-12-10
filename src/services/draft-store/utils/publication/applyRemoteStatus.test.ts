@@ -155,23 +155,26 @@ describe("applyRemoteStatus()", () => {
     ["sent back for fixes", "back_for_fixes", link()],
     ["rejected", "rejected", link()],
     ["removed after publication", "removed", link({ status: "approved" })],
-  ] as const)("given a copy %s, with the reviewer's words", (_, next, current) => {
-    it("makes the draft editable again with them", async () => {
-      const local = await createSentStore();
+  ] as const)(
+    "given a copy %s, with the reviewer's words",
+    (_, next, current) => {
+      it("makes the draft editable again with them", async () => {
+        const local = await createSentStore();
 
-      await applyRemoteStatus(
-        local,
-        createLinks(),
-        current,
-        status({ status: next, reviewNote: "Pytanie 4 podpowiada." }),
-      );
+        await applyRemoteStatus(
+          local,
+          createLinks(),
+          current,
+          status({ status: next, reviewNote: "Pytanie 4 podpowiada." }),
+        );
 
-      expect(await local.load(DRAFT_ID)).toMatchObject({
-        ok: true,
-        draft: { status: "draft", review: { note: "Pytanie 4 podpowiada." } },
+        expect(await local.load(DRAFT_ID)).toMatchObject({
+          ok: true,
+          draft: { status: "draft", review: { note: "Pytanie 4 podpowiada." } },
+        });
       });
-    });
-  });
+    },
+  );
 
   describe("given a copy its newer version replaced", () => {
     it("leaves the draft waiting", async () => {

@@ -68,12 +68,12 @@ describe("useNolanPathDescription()", () => {
     it.each([
       { name: "moderate", trail: MODERATE_TRAIL, count: 2 as const },
       { name: "extreme", trail: EXTREME_TRAIL, count: 3 as const },
-    ])("says how many of the four quadrants and that the position is in the highlighted quadrant: $name", ({
-      trail,
-      count,
-    }) => {
-      expect(describeCard({ trail, count })).toBe(highlighted(count));
-    });
+    ])(
+      "says how many of the four quadrants and that the position is in the highlighted quadrant: $name",
+      ({ trail, count }) => {
+        expect(describeCard({ trail, count })).toBe(highlighted(count));
+      },
+    );
   });
 
   describe("given a current position at the centre level", () => {

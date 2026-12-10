@@ -58,14 +58,17 @@ describe("describeAiProblem()", () => {
         "id",
         "Pytanie 3, odpowiedź 2: id „tramwaje” się powtarza",
       ],
-    ] as const)("names the place, the field and the value: %s", (code, field, text) => {
-      expect(
-        describeAiProblem(
-          { code, place: ANSWER, field, value: "tramwaje" },
-          i18n,
-        ),
-      ).toBe(text);
-    });
+    ] as const)(
+      "names the place, the field and the value: %s",
+      (code, field, text) => {
+        expect(
+          describeAiProblem(
+            { code, place: ANSWER, field, value: "tramwaje" },
+            i18n,
+          ),
+        ).toBe(text);
+      },
+    );
 
     it("says a list that is not a list on the quiz", () => {
       expect(

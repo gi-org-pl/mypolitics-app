@@ -53,16 +53,17 @@ describe("prerendered pages", () => {
 
   // The files for language models are not pages (they have a test of
   // their own, `llms-files.test.ts`).
-  describe.each(
-    PRERENDER_PATHS.filter((path) => !LLMS_PATHS.includes(path)),
-  )("given the page %s", (path) => {
-    it("renders to HTML without a browser", () => {
-      const html = renderPage(path);
+  describe.each(PRERENDER_PATHS.filter((path) => !LLMS_PATHS.includes(path)))(
+    "given the page %s",
+    (path) => {
+      it("renders to HTML without a browser", () => {
+        const html = renderPage(path);
 
-      expect(html).toContain("<main");
-      expect(html).toContain("<footer");
-    });
-  });
+        expect(html).toContain("<main");
+        expect(html).toContain("<footer");
+      });
+    },
+  );
 
   describe("given the page of a quiz", () => {
     it("renders the loading state of the quiz, which hydration starts from", () => {

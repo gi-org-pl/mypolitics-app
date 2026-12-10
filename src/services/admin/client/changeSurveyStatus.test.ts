@@ -14,27 +14,30 @@ describe("changeSurveyStatus()", () => {
     ["send back", "BACK_FOR_FIXES", "Popraw pytanie 4.", "Popraw pytanie 4."],
     ["reject", "REJECTED", "Quiz obraża.", "Quiz obraża."],
     ["remove", "REMOVED", "Wynik liczy się źle.", "Wynik liczy się źle."],
-  ] as const)("when a reviewer moves to %s", (_, status, reason, reviewNote) => {
-    it("puts the status and the reason, and reads the status and note after", async () => {
-      const adapter = vi.fn<AxiosAdapter>(
-        createApiReply(200, { surveyId: SURVEY_ID, status, reviewNote }),
-      );
+  ] as const)(
+    "when a reviewer moves to %s",
+    (_, status, reason, reviewNote) => {
+      it("puts the status and the reason, and reads the status and note after", async () => {
+        const adapter = vi.fn<AxiosAdapter>(
+          createApiReply(200, { surveyId: SURVEY_ID, status, reviewNote }),
+        );
 
-      await expect(
-        changeSurveyStatus(answering(adapter), SURVEY_ID, status, reason),
-      ).resolves.toEqual({
-        kind: "changed",
-        change: { status, reviewNote: reviewNote ?? undefined },
+        await expect(
+          changeSurveyStatus(answering(adapter), SURVEY_ID, status, reason),
+        ).resolves.toEqual({
+          kind: "changed",
+          change: { status, reviewNote: reviewNote ?? undefined },
+        });
+
+        const [config] = adapter.mock.calls[0];
+
+        expect(config.method).toBe("put");
+        expect(config.url).toBe(`/v1/survey/${SURVEY_ID}/status`);
+        expect(JSON.parse(config.data)).toEqual({ status, reason });
+        expect(config.withCredentials).toBe(true);
       });
-
-      const [config] = adapter.mock.calls[0];
-
-      expect(config.method).toBe("put");
-      expect(config.url).toBe(`/v1/survey/${SURVEY_ID}/status`);
-      expect(JSON.parse(config.data)).toEqual({ status, reason });
-      expect(config.withCredentials).toBe(true);
-    });
-  });
+    },
+  );
 
   describe("given a move the status does not allow", () => {
     it("is a conflict with the words of the API", async () => {

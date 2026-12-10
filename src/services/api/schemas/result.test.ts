@@ -115,38 +115,32 @@ describe("resultResponseSchema", () => {
       ).toBe("60beb898");
     });
 
-    it.each([
-      [null],
-      [""],
-      ["  "],
-      [7],
-      [{}],
-    ])("reads a surveyId of %j as absent", (surveyId) => {
-      expect(resultResponseSchema.parse({ surveyId })).toEqual({});
-    });
+    it.each([[null], [""], ["  "], [7], [{}]])(
+      "reads a surveyId of %j as absent",
+      (surveyId) => {
+        expect(resultResponseSchema.parse({ surveyId })).toEqual({});
+      },
+    );
   });
 
   describe("given the answers of the result", () => {
-    it.each([
-      [null],
-      ["answers"],
-      [{}],
-      [[null, { questionId: 7 }]],
-    ])("leaves answers of %j as sent", (answers) => {
-      expect(resultResponseSchema.parse({ answers }).answers).toEqual(answers);
-    });
+    it.each([[null], ["answers"], [{}], [[null, { questionId: 7 }]]])(
+      "leaves answers of %j as sent",
+      (answers) => {
+        expect(resultResponseSchema.parse({ answers }).answers).toEqual(
+          answers,
+        );
+      },
+    );
   });
 
   describe("given something that is not an object", () => {
-    it.each([
-      [undefined],
-      [null],
-      [""],
-      [7],
-      [[]],
-    ])("does not accept %j", (response) => {
-      expect(resultResponseSchema.safeParse(response).success).toBe(false);
-    });
+    it.each([[undefined], [null], [""], [7], [[]]])(
+      "does not accept %j",
+      (response) => {
+        expect(resultResponseSchema.safeParse(response).success).toBe(false);
+      },
+    );
   });
 });
 

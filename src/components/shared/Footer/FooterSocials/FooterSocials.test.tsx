@@ -41,16 +41,17 @@ describe("<FooterSocials />", () => {
       ).toEqual(SOCIAL_PROFILES);
     });
 
-    it.each(
-      SOCIAL_PROFILES,
-    )("names the link '%s' by its label only, not by its icon", (name) => {
-      renderWithI18n(<FooterSocials />);
+    it.each(SOCIAL_PROFILES)(
+      "names the link '%s' by its label only, not by its icon",
+      (name) => {
+        renderWithI18n(<FooterSocials />);
 
-      const link = screen.getByRole("link", { name });
+        const link = screen.getByRole("link", { name });
 
-      expect(link).toHaveAccessibleName(name);
-      expect(link.querySelector("img")).not.toBeInTheDocument();
-    });
+        expect(link).toHaveAccessibleName(name);
+        expect(link.querySelector("img")).not.toBeInTheDocument();
+      },
+    );
 
     it("opens every profile in a new tab without access to the opener", () => {
       renderWithI18n(<FooterSocials />);

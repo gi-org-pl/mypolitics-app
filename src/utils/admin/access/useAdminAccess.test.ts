@@ -60,18 +60,19 @@ describe("useAdminAccess()", () => {
   });
 
   describe("when a later request of the panel is refused", () => {
-    it.each([
-      "signed-out",
-      "forbidden",
-      "google-required",
-    ] as const)("takes the access away as %s", async (refusal) => {
-      const { result } = renderHook(() => useAdminAccess(admin));
+    it.each(["signed-out", "forbidden", "google-required"] as const)(
+      "takes the access away as %s",
+      async (refusal) => {
+        const { result } = renderHook(() => useAdminAccess(admin));
 
-      await waitFor(() => expect(result.current.access.status).toBe("granted"));
-      act(() => result.current.refuse(refusal));
+        await waitFor(() =>
+          expect(result.current.access.status).toBe("granted"),
+        );
+        act(() => result.current.refuse(refusal));
 
-      expect(result.current.access).toEqual({ status: refusal });
-    });
+        expect(result.current.access).toEqual({ status: refusal });
+      },
+    );
   });
 
   describe("given an answer after the component is gone", () => {

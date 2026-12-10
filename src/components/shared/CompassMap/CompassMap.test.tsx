@@ -79,15 +79,15 @@ describe("<CompassMap />", () => {
     it.each([
       { name: "moderate", position: MODERATE, quadrant: "bottomLeft" },
       { name: "extreme", position: EXTREME, quadrant: "topRight" },
-    ])("fills the quadrant of the position: $name", ({
-      position,
-      quadrant,
-    }) => {
-      renderMap({ position });
+    ])(
+      "fills the quadrant of the position: $name",
+      ({ position, quadrant }) => {
+        renderMap({ position });
 
-      expect(getFilled()).toEqual([`nolan-chart-quadrant-${quadrant}`]);
-      expect(getQuadrant(quadrant)).toHaveClass("bg-(--nolan-color)");
-    });
+        expect(getFilled()).toEqual([`nolan-chart-quadrant-${quadrant}`]);
+        expect(getQuadrant(quadrant)).toHaveClass("bg-(--nolan-color)");
+      },
+    );
 
     it("renders the dot and its halo", () => {
       renderMap({ position: MODERATE });
@@ -186,21 +186,18 @@ describe("<CompassMap />", () => {
   });
 
   describe("given a filled quadrant in any other colour", () => {
-    it.each([
-      "#eb5760",
-      "#57bfeb",
-      "#36db8b",
-      "#8443e9",
-      "#fff176",
-    ])("draws the dot without a ring on %s", (color) => {
-      renderMap({
-        quadrants: { ...quadrants, bottomLeft: { color } },
-      });
+    it.each(["#eb5760", "#57bfeb", "#36db8b", "#8443e9", "#fff176"])(
+      "draws the dot without a ring on %s",
+      (color) => {
+        renderMap({
+          quadrants: { ...quadrants, bottomLeft: { color } },
+        });
 
-      expect(screen.getByTestId("nolan-chart-dot")).not.toHaveClass(
-        "ring-white",
-      );
-    });
+        expect(screen.getByTestId("nolan-chart-dot")).not.toHaveClass(
+          "ring-white",
+        );
+      },
+    );
   });
 
   describe("given a position at the centre level on quadrants without a colour", () => {
@@ -486,16 +483,16 @@ describe("<CompassMap />", () => {
   });
 
   describe("given no description", () => {
-    it.each([
-      undefined,
-      "",
-    ])("has no role and no name of its own: %j", (description) => {
-      renderMap({ description });
+    it.each([undefined, ""])(
+      "has no role and no name of its own: %j",
+      (description) => {
+        renderMap({ description });
 
-      expect(screen.queryByRole("img")).not.toBeInTheDocument();
-      expect(getMap()).not.toHaveAttribute("role");
-      expect(getMap()).not.toHaveAttribute("aria-label");
-    });
+        expect(screen.queryByRole("img")).not.toBeInTheDocument();
+        expect(getMap()).not.toHaveAttribute("role");
+        expect(getMap()).not.toHaveAttribute("aria-label");
+      },
+    );
   });
 
   describe("given a quadrant without a colour or with a value that is not a colour", () => {

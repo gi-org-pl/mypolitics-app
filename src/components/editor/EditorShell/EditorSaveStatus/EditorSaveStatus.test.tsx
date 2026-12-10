@@ -37,16 +37,16 @@ describe("<EditorSaveStatus />", () => {
     });
   });
 
-  describe.each([
-    "saving",
-    "unsaved",
-  ] as const)("given a draft %s", (saveStatus) => {
-    it("says it is saving", () => {
-      renderStatus({ saveStatus });
+  describe.each(["saving", "unsaved"] as const)(
+    "given a draft %s",
+    (saveStatus) => {
+      it("says it is saving", () => {
+        renderStatus({ saveStatus });
 
-      expect(screen.getByRole("status")).toHaveTextContent("Zapisywanie…");
-    });
-  });
+        expect(screen.getByRole("status")).toHaveTextContent("Zapisywanie…");
+      });
+    },
+  );
 
   describe("given a save that failed", () => {
     it("offers a retry and an export of the version in memory", () => {

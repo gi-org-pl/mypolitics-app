@@ -30,24 +30,24 @@ When generating developer tasks based on this document:
 
 ## 1. Stack at a glance
 
-| Layer | Tool | Min version | Notes |
-| --- | --- | --- | --- |
-| Runtime | Node.js | >= 24 | Latest LTS only. |
-| Package manager | Yarn | >= 1.22 | Lockfile must be committed. No npm/pnpm mixing. |
-| Language | TypeScript | >= 5.9 | Strict mode assumed. |
-| UI lib | React | >= 19 | |
-| Build tool | Vite | >= 7 | |
-| Routing | React Router | >= 7.9 | **Framework Mode** — not the legacy data router setup. |
-| Styling | Tailwind CSS | >= 4 | Utility-first; avoid custom CSS unless unavoidable. |
-| State (default) | React Context + `useState` | — | First reach. |
-| State (complex) | Zustand | — | When Context is the wrong tool (perf, persistence, middleware). |
-| HTTP | Axios | — | Use interceptors for auth/error handling. |
-| Schema validation | Zod | — | Validate every API response; derive TS types from schemas. |
-| i18n | Lingui | >= 6 | `<Trans>` / `t` macros; catalogs in `src/locales/`. |
-| Linter + formatter | Biome | — | Replaces ESLint + Prettier. Base ruleset + Unicorn overrides. |
-| Unit tests | Vitest + React Testing Library + React Test Renderer | — | Target coverage **95–100%**. |
-| E2E tests | Playwright + Gherkin | — | All happy paths. |
-| Component docs | Storybook | — | Living style guide for shared/design-system components. |
+| Layer              | Tool                                                 | Min version | Notes                                                           |
+| ------------------ | ---------------------------------------------------- | ----------- | --------------------------------------------------------------- |
+| Runtime            | Node.js                                              | >= 24       | Latest LTS only.                                                |
+| Package manager    | Yarn                                                 | >= 1.22     | Lockfile must be committed. No npm/pnpm mixing.                 |
+| Language           | TypeScript                                           | >= 5.9      | Strict mode assumed.                                            |
+| UI lib             | React                                                | >= 19       |                                                                 |
+| Build tool         | Vite                                                 | >= 7        |                                                                 |
+| Routing            | React Router                                         | >= 7.9      | **Framework Mode** — not the legacy data router setup.          |
+| Styling            | Tailwind CSS                                         | >= 4        | Utility-first; avoid custom CSS unless unavoidable.             |
+| State (default)    | React Context + `useState`                           | —           | First reach.                                                    |
+| State (complex)    | Zustand                                              | —           | When Context is the wrong tool (perf, persistence, middleware). |
+| HTTP               | Axios                                                | —           | Use interceptors for auth/error handling.                       |
+| Schema validation  | Zod                                                  | —           | Validate every API response; derive TS types from schemas.      |
+| i18n               | Lingui                                               | >= 6        | `<Trans>` / `t` macros; catalogs in `src/locales/`.             |
+| Linter + formatter | Biome                                                | —           | Replaces ESLint + Prettier. Base ruleset + Unicorn overrides.   |
+| Unit tests         | Vitest + React Testing Library + React Test Renderer | —           | Target coverage **95–100%**.                                    |
+| E2E tests          | Playwright + Gherkin                                 | —           | All happy paths.                                                |
+| Component docs     | Storybook                                            | —           | Living style guide for shared/design-system components.         |
 
 When you write a task that introduces a library, **default to "use the existing tool"**. Suggest a
 new dependency only when nothing in the table above can do the job, and flag it as needing TL
@@ -159,15 +159,15 @@ new folder becomes the pattern every later one copies.
 
 Concrete:
 
-| Entity | Pattern | Example |
-| --- | --- | --- |
-| Domain folder | `kebab-case` | `user-profile/` |
-| Component folder | `PascalCase` | `UserProfileCard/` |
-| Sub-domain folder of utils (§2) | `kebab-case` | `session/`, `email-capture/` |
-| Other folders | `kebab-case` | `utils/`, `schemas/` |
-| Component file | `PascalCase.<type>.<ext>` | `UserProfileCard.tsx`, `UserProfileCard.types.ts` |
-| Asset | `kebab-case.ext` | `arrow-right.svg`, `hero-banner.jpg` |
-| Util / hook | `camelCase.ext` | `formatCurrency.ts`, `useDebounce.ts` |
+| Entity                          | Pattern                   | Example                                           |
+| ------------------------------- | ------------------------- | ------------------------------------------------- |
+| Domain folder                   | `kebab-case`              | `user-profile/`                                   |
+| Component folder                | `PascalCase`              | `UserProfileCard/`                                |
+| Sub-domain folder of utils (§2) | `kebab-case`              | `session/`, `email-capture/`                      |
+| Other folders                   | `kebab-case`              | `utils/`, `schemas/`                              |
+| Component file                  | `PascalCase.<type>.<ext>` | `UserProfileCard.tsx`, `UserProfileCard.types.ts` |
+| Asset                           | `kebab-case.ext`          | `arrow-right.svg`, `hero-banner.jpg`              |
+| Util / hook                     | `camelCase.ext`           | `formatCurrency.ts`, `useDebounce.ts`             |
 
 Tasks that create files must use these patterns in acceptance criteria.
 
@@ -206,12 +206,12 @@ A component's `.tsx` holds that component and nothing else: its JSX, its props d
 calls to hooks/utils. Everything below moves out, because a piece that lives inside another
 component's file cannot be found, reused or tested on its own.
 
-| Found in the component file | Move it to |
-| --- | --- |
-| A function that returns JSX (`renderRow()`, `const renderFooter = () => <div/>`), at module level or inside the component | A subcomponent: `ComponentName/SubComponent/SubComponent.tsx` + its own test |
-| Any other function besides the component (formatting, sorting, mapping, deriving values) | `ComponentName/utils/functionName.ts` + its own test — one function per file |
-| Several `useState` / `useRef` / `useEffect` that serve one behaviour, or more than ~10 lines of derived state before the `return` | A local hook: `ComponentName/utils/useSomething.ts` + its own test |
-| Types and interfaces; constants with a meaning of their own (thresholds, limits, maps) | `ComponentName.types.ts`; `ComponentName.constants.ts` |
+| Found in the component file                                                                                                       | Move it to                                                                   |
+| --------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| A function that returns JSX (`renderRow()`, `const renderFooter = () => <div/>`), at module level or inside the component         | A subcomponent: `ComponentName/SubComponent/SubComponent.tsx` + its own test |
+| Any other function besides the component (formatting, sorting, mapping, deriving values)                                          | `ComponentName/utils/functionName.ts` + its own test — one function per file |
+| Several `useState` / `useRef` / `useEffect` that serve one behaviour, or more than ~10 lines of derived state before the `return` | A local hook: `ComponentName/utils/useSomething.ts` + its own test           |
+| Types and interfaces; constants with a meaning of their own (thresholds, limits, maps)                                            | `ComponentName.types.ts`; `ComponentName.constants.ts`                       |
 
 Extract a subcomponent when **any** of these is true:
 
@@ -228,7 +228,9 @@ const toLabel = (text?: string) => text?.trim() ?? "";
 
 export const ResultCard = ({ title, entries }: ResultCardProps) => {
   const [isOpen, setIsOpen] = useState(false);
-  const renderFooter = () => <button onClick={() => setIsOpen(!isOpen)}>…</button>;
+  const renderFooter = () => (
+    <button onClick={() => setIsOpen(!isOpen)}>…</button>
+  );
 
   return <Card title={toLabel(title)}>{renderFooter()}</Card>;
 };
@@ -263,12 +265,12 @@ export const ResultCard = ({ title, entries }: ResultCardProps) => {
 
 Search `src/utils/`, `src/types/` and `src/constants/` before writing a helper; reuse what exists.
 
-| The util / type / constant is… | It lives in |
-| --- | --- |
-| Used by one component and written in that component's terms (takes its types, names its concepts) | The component folder (`utils/`, `.types.ts`, `.constants.ts`) |
-| Used by a second component on its own account (not just to render the first one) — promote in the same PR that adds the second consumer and update both | `src/utils/[domain-name]/`, `src/types/[domain-name].ts`, `src/constants/[domain-name].ts` |
-| General-purpose even with one consumer today: only primitives or generics in the signature, nothing about the component in its name or body (clamping a number, "is this a finite number", collapsing whitespace) | `src/utils/[domain-name]/` (`number/`, `text/`, `object/`, ...) |
-| A subcomponent needed by a second parent | A sibling component in `src/components/[domain-name]/` (or `shared/` when ≥2 domains use it) |
+| The util / type / constant is…                                                                                                                                                                                    | It lives in                                                                                  |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Used by one component and written in that component's terms (takes its types, names its concepts)                                                                                                                 | The component folder (`utils/`, `.types.ts`, `.constants.ts`)                                |
+| Used by a second component on its own account (not just to render the first one) — promote in the same PR that adds the second consumer and update both                                                           | `src/utils/[domain-name]/`, `src/types/[domain-name].ts`, `src/constants/[domain-name].ts`   |
+| General-purpose even with one consumer today: only primitives or generics in the signature, nothing about the component in its name or body (clamping a number, "is this a finite number", collapsing whitespace) | `src/utils/[domain-name]/` (`number/`, `text/`, `object/`, ...)                              |
+| A subcomponent needed by a second parent                                                                                                                                                                          | A sibling component in `src/components/[domain-name]/` (or `shared/` when ≥2 domains use it) |
 
 When the domain folder has sub-domain folders (§2), the util goes into the one it is about:
 `src/utils/[domain-name]/[sub-domain]/`.
@@ -458,13 +460,13 @@ assumptions about the frame it was drawn in.
 - Catalogs: one `.po` file per **unit** of the code (human-editable), so pull requests that add texts
   to different parts of the app change different files:
 
-  | Source | Catalogue (`{locale}` = `en`, `pl`) |
-  | --- | --- |
-  | `src/components/[domain-name]/[ComponentName]/**` | `src/locales/{locale}/components/[domain-name]/[ComponentName].po` |
-  | `src/utils/[domain-name]/**` | `src/locales/{locale}/utils/[domain-name].po` |
-  | `src/constants/[name].ts` | `src/locales/{locale}/constants/[name].po` |
-  | `src/pages/[route].tsx` | `src/locales/{locale}/pages/[route].po` (characters other than letters, digits, `.`, `_`, `-` become `_`) |
-  | anything else in `src` | `src/locales/{locale}/app.po` |
+  | Source                                            | Catalogue (`{locale}` = `en`, `pl`)                                                                       |
+  | ------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+  | `src/components/[domain-name]/[ComponentName]/**` | `src/locales/{locale}/components/[domain-name]/[ComponentName].po`                                        |
+  | `src/utils/[domain-name]/**`                      | `src/locales/{locale}/utils/[domain-name].po`                                                             |
+  | `src/constants/[name].ts`                         | `src/locales/{locale}/constants/[name].po`                                                                |
+  | `src/pages/[route].tsx`                           | `src/locales/{locale}/pages/[route].po` (characters other than letters, digits, `.`, `_`, `-` become `_`) |
+  | anything else in `src`                            | `src/locales/{locale}/app.po`                                                                             |
 
   A unit gets its catalogue when one of its files imports a Lingui macro; `lingui.config.js` finds the
   units by itself (`src/utils/i18n/getCatalogueUnits.ts`), so a new folder with texts needs no
@@ -562,21 +564,21 @@ assumptions about the frame it was drawn in.
 
 ## 7. Source-of-truth doc map
 
-| Topic | Doc |
-| --- | --- |
-| Index | `docs/frontend/INDEX.md` |
-| Component structure | `docs/frontend/conventions/COMPONENT_STRUCTURE.md` |
-| Naming | `docs/frontend/conventions/NAMING.md` |
-| Project structure | `docs/frontend/conventions/PROJECT_STRUCTURE.md` |
-| Testing convention (BDD) | `docs/frontend/conventions/TESTING_CONVENTION.md` |
-| API communication | `docs/frontend/tools/API_COMMUNICATION.md` |
-| Code quality | `docs/frontend/tools/CODE_QUALITY.md` |
-| Fundamentals (Node/Yarn/TS) | `docs/frontend/tools/FUNDAMENTALS.md` |
-| React stack | `docs/frontend/tools/REACT.md` |
-| State management | `docs/frontend/tools/STATE_MANAGEMENT.md` |
-| Testing tools | `docs/frontend/tools/TESTING.md` |
-| i18n (Lingui) | `lingui.config.js`, `src/locales/` |
-| Boilerplate | <https://github.com/Generacja-Innowacja/vite-project-boilerplate> |
+| Topic                       | Doc                                                               |
+| --------------------------- | ----------------------------------------------------------------- |
+| Index                       | `docs/frontend/INDEX.md`                                          |
+| Component structure         | `docs/frontend/conventions/COMPONENT_STRUCTURE.md`                |
+| Naming                      | `docs/frontend/conventions/NAMING.md`                             |
+| Project structure           | `docs/frontend/conventions/PROJECT_STRUCTURE.md`                  |
+| Testing convention (BDD)    | `docs/frontend/conventions/TESTING_CONVENTION.md`                 |
+| API communication           | `docs/frontend/tools/API_COMMUNICATION.md`                        |
+| Code quality                | `docs/frontend/tools/CODE_QUALITY.md`                             |
+| Fundamentals (Node/Yarn/TS) | `docs/frontend/tools/FUNDAMENTALS.md`                             |
+| React stack                 | `docs/frontend/tools/REACT.md`                                    |
+| State management            | `docs/frontend/tools/STATE_MANAGEMENT.md`                         |
+| Testing tools               | `docs/frontend/tools/TESTING.md`                                  |
+| i18n (Lingui)               | `lingui.config.js`, `src/locales/`                                |
+| Boilerplate                 | <https://github.com/Generacja-Innowacja/vite-project-boilerplate> |
 
 ---
 

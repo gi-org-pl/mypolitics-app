@@ -119,24 +119,25 @@ describe("getRunningScores()", () => {
   });
 
   describe("when every question of the quiz is done", () => {
-    it.each(
-      calculatorCases,
-    )("equals points and maxPossible of the back-end calculator case: $name", (calculatorCase) => {
-      const quiz = toCalculatorQuiz(calculatorCase);
-      const scores = getRunningScores(
-        quiz,
-        getDoneQuestions(quiz, calculatorCase.answers),
-        calculatorCase.userPrioritizedCategories,
-      );
+    it.each(calculatorCases)(
+      "equals points and maxPossible of the back-end calculator case: $name",
+      (calculatorCase) => {
+        const quiz = toCalculatorQuiz(calculatorCase);
+        const scores = getRunningScores(
+          quiz,
+          getDoneQuestions(quiz, calculatorCase.answers),
+          calculatorCase.userPrioritizedCategories,
+        );
 
-      expect(
-        Object.entries(scores).map(([id, { points, maximum }]) => ({
-          id,
-          points,
-          maxPossible: maximum,
-        })),
-      ).toEqual(calculatorCase.expected);
-    });
+        expect(
+          Object.entries(scores).map(([id, { points, maximum }]) => ({
+            id,
+            points,
+            maxPossible: maximum,
+          })),
+        ).toEqual(calculatorCase.expected);
+      },
+    );
   });
 
   it("never rounds a value", () => {

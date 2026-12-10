@@ -129,18 +129,16 @@ describe("loadResultsScreen()", () => {
   });
 
   describe("given an identifier that is not a result identifier in form", () => {
-    it.each([
-      [""],
-      ["wyniki"],
-      ["12345"],
-      ["3f0c2a52-6f7b-4d53-9a55"],
-    ])('is not found, without asking the API: "%s"', async (resultId) => {
-      expect(await finish(load(resultId))).toEqual({
-        status: ResultsScreenStatus.NotFound,
-      });
-      expect(getResultMock).not.toHaveBeenCalled();
-      expect(getSurveyMock).not.toHaveBeenCalled();
-    });
+    it.each([[""], ["wyniki"], ["12345"], ["3f0c2a52-6f7b-4d53-9a55"]])(
+      'is not found, without asking the API: "%s"',
+      async (resultId) => {
+        expect(await finish(load(resultId))).toEqual({
+          status: ResultsScreenStatus.NotFound,
+        });
+        expect(getResultMock).not.toHaveBeenCalled();
+        expect(getSurveyMock).not.toHaveBeenCalled();
+      },
+    );
   });
 
   describe("given a read of the result that fails", () => {

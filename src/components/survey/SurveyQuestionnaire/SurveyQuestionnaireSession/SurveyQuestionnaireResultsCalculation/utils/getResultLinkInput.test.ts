@@ -56,10 +56,16 @@ describe("getResultLinkInput()", () => {
       ["de", "pl"],
       ["en-GB", "pl"],
       ["", "pl"],
-    ])("sends en when the app runs in English and pl otherwise: %s", (locale, language) => {
-      const session = createSessionWith({ address: ADDRESS, hasConsent: true });
+    ])(
+      "sends en when the app runs in English and pl otherwise: %s",
+      (locale, language) => {
+        const session = createSessionWith({
+          address: ADDRESS,
+          hasConsent: true,
+        });
 
-      expect(getResultLinkInput(session, locale)?.language).toBe(language);
-    });
+        expect(getResultLinkInput(session, locale)?.language).toBe(language);
+      },
+    );
   });
 });

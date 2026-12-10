@@ -74,62 +74,64 @@ describe("<MyQuizItem />", () => {
     });
   });
 
-  describe.each([
-    "card",
-    "row",
-  ] as const)("given a returned quiz of the account (%s)", (layout) => {
-    it("carries the note, and both the title and 'Popraw' copy it", () => {
-      const { handlers } = render(RETURNED, layout);
+  describe.each(["card", "row"] as const)(
+    "given a returned quiz of the account (%s)",
+    (layout) => {
+      it("carries the note, and both the title and 'Popraw' copy it", () => {
+        const { handlers } = render(RETURNED, layout);
 
-      expect(screen.getByText("Pytanie 4 podpowiada odpowiedź.")).toBeVisible();
-      fireEvent.click(screen.getByRole("button", { name: "Popraw: Miasto" }));
-      fireEvent.click(screen.getByRole("button", { name: "Miasto" }));
+        expect(
+          screen.getByText("Pytanie 4 podpowiada odpowiedź."),
+        ).toBeVisible();
+        fireEvent.click(screen.getByRole("button", { name: "Popraw: Miasto" }));
+        fireEvent.click(screen.getByRole("button", { name: "Miasto" }));
 
-      expect(handlers.onCopy).toHaveBeenNthCalledWith(1, "a1");
-      expect(handlers.onCopy).toHaveBeenNthCalledWith(2, "a1");
-    });
-  });
-
-  describe.each([
-    "card",
-    "row",
-  ] as const)("given a quiz its newer version replaced, in a %s", (layout) => {
-    it("is greyed out and has no action", () => {
-      render(
-        createMyQuiz({
-          id: "a0",
-          source: "account",
-          status: "replaced",
-          title: "Miasto",
-        }),
-        layout,
-      );
-
-      expect(screen.getByRole("article")).toHaveClass("opacity-60");
-      expect(screen.queryByRole("button", { name: "Miasto" })).toBeNull();
-      expect(screen.getByText("Starsza wersja")).toBeVisible();
-    });
-  });
-
-  describe.each([
-    "rejected",
-    "removed",
-  ] as const)("given a %s quiz of the account", (status) => {
-    it("carries the reviewer's reason, and 'Popraw' copies it", () => {
-      const { handlers } = render({
-        ...RETURNED,
-        status,
-        reviewNote: "Quiz agituje za jednym kandydatem.",
+        expect(handlers.onCopy).toHaveBeenNthCalledWith(1, "a1");
+        expect(handlers.onCopy).toHaveBeenNthCalledWith(2, "a1");
       });
+    },
+  );
 
-      expect(
-        screen.getByText("Quiz agituje za jednym kandydatem."),
-      ).toBeVisible();
-      fireEvent.click(screen.getByRole("button", { name: "Popraw: Miasto" }));
+  describe.each(["card", "row"] as const)(
+    "given a quiz its newer version replaced, in a %s",
+    (layout) => {
+      it("is greyed out and has no action", () => {
+        render(
+          createMyQuiz({
+            id: "a0",
+            source: "account",
+            status: "replaced",
+            title: "Miasto",
+          }),
+          layout,
+        );
 
-      expect(handlers.onCopy).toHaveBeenCalledWith("a1");
-    });
-  });
+        expect(screen.getByRole("article")).toHaveClass("opacity-60");
+        expect(screen.queryByRole("button", { name: "Miasto" })).toBeNull();
+        expect(screen.getByText("Starsza wersja")).toBeVisible();
+      });
+    },
+  );
+
+  describe.each(["rejected", "removed"] as const)(
+    "given a %s quiz of the account",
+    (status) => {
+      it("carries the reviewer's reason, and 'Popraw' copies it", () => {
+        const { handlers } = render({
+          ...RETURNED,
+          status,
+          reviewNote: "Quiz agituje za jednym kandydatem.",
+        });
+
+        expect(
+          screen.getByText("Quiz agituje za jednym kandydatem."),
+        ).toBeVisible();
+        fireEvent.click(screen.getByRole("button", { name: "Popraw: Miasto" }));
+
+        expect(handlers.onCopy).toHaveBeenCalledWith("a1");
+      });
+    },
+  );
 
   describe("given a deletion the API refused with a reason", () => {
     it("says why", () => {
@@ -156,44 +158,44 @@ describe("<MyQuizItem />", () => {
     });
   });
 
-  describe.each([
-    "card",
-    "row",
-  ] as const)("given a task on the quiz that did not work (%s)", (layout) => {
-    it("says so, with 'Ponów' and a way to put it away", () => {
-      const retry = vi.fn();
-      const { onDismissFailure } = render(
-        createMyQuiz({ title: "Szkoła" }),
-        layout,
-        { failure: { quizKey: "device-q", kind: "duplicate", retry } },
-      );
+  describe.each(["card", "row"] as const)(
+    "given a task on the quiz that did not work (%s)",
+    (layout) => {
+      it("says so, with 'Ponów' and a way to put it away", () => {
+        const retry = vi.fn();
+        const { onDismissFailure } = render(
+          createMyQuiz({ title: "Szkoła" }),
+          layout,
+          { failure: { quizKey: "device-q", kind: "duplicate", retry } },
+        );
 
-      expect(screen.getByRole("alert")).toHaveTextContent(
-        "Nie udało się zduplikować quizu.",
-      );
-      fireEvent.click(screen.getByRole("button", { name: "Ponów" }));
-      fireEvent.click(screen.getByRole("button", { name: "Zamknij" }));
+        expect(screen.getByRole("alert")).toHaveTextContent(
+          "Nie udało się zduplikować quizu.",
+        );
+        fireEvent.click(screen.getByRole("button", { name: "Ponów" }));
+        fireEvent.click(screen.getByRole("button", { name: "Zamknij" }));
 
-      expect(retry).toHaveBeenCalledTimes(1);
-      expect(onDismissFailure).toHaveBeenCalledTimes(1);
-    });
-  });
-
-  describe.each([
-    "card",
-    "row",
-  ] as const)("given a returned quiz whose copy did not work (%s)", (layout) => {
-    it("keeps the note's panel and adds the failure under the note", () => {
-      render(RETURNED, layout, {
-        failure: { quizKey: "account-a1", kind: "copy", retry: vi.fn() },
+        expect(retry).toHaveBeenCalledTimes(1);
+        expect(onDismissFailure).toHaveBeenCalledTimes(1);
       });
+    },
+  );
 
-      expect(screen.getByText("Uwagi ze sprawdzenia")).toBeVisible();
-      expect(screen.getByRole("alert")).toHaveTextContent(
-        "Nie udało się skopiować quizu na to urządzenie.",
-      );
-    });
-  });
+  describe.each(["card", "row"] as const)(
+    "given a returned quiz whose copy did not work (%s)",
+    (layout) => {
+      it("keeps the note's panel and adds the failure under the note", () => {
+        render(RETURNED, layout, {
+          failure: { quizKey: "account-a1", kind: "copy", retry: vi.fn() },
+        });
+
+        expect(screen.getByText("Uwagi ze sprawdzenia")).toBeVisible();
+        expect(screen.getByRole("alert")).toHaveTextContent(
+          "Nie udało się skopiować quizu na to urządzenie.",
+        );
+      });
+    },
+  );
 
   describe("while the quiz is copied", () => {
     it("is busy in its title, 'Popraw' and menu", () => {

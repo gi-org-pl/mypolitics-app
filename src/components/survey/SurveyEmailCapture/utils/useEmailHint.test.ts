@@ -10,15 +10,14 @@ const renderHint = (address = "") =>
 
 describe("useEmailHint()", () => {
   describe("when the field has not been left", () => {
-    it.each([
-      [""],
-      ["biuro@mypolitics"],
-      ["biuro@mypolitics.pl"],
-    ])("shows no hint at first: %j", (address) => {
-      const { result } = renderHint(address);
+    it.each([[""], ["biuro@mypolitics"], ["biuro@mypolitics.pl"]])(
+      "shows no hint at first: %j",
+      (address) => {
+        const { result } = renderHint(address);
 
-      expect(result.current.isHintShown).toBe(false);
-    });
+        expect(result.current.isHintShown).toBe(false);
+      },
+    );
 
     it("shows no hint while the taker types text that is not valid", () => {
       const { result, rerender } = renderHint();
@@ -36,26 +35,32 @@ describe("useEmailHint()", () => {
       ["biuro@mypolitics"],
       ["biuro"],
       ["Jan Kowalski <jan@poczta.pl>"],
-    ])("shows the hint when the field loses focus with text that is not valid: %s", (address) => {
-      const { result } = renderHint(address);
+    ])(
+      "shows the hint when the field loses focus with text that is not valid: %s",
+      (address) => {
+        const { result } = renderHint(address);
 
-      act(() => result.current.showHint());
+        act(() => result.current.showHint());
 
-      expect(result.current.isHintShown).toBe(true);
-    });
+        expect(result.current.isHintShown).toBe(true);
+      },
+    );
 
     it.each([
       [""],
       ["   "],
       ["biuro@mypolitics.pl"],
       ["  biuro@mypolitics.pl  "],
-    ])("shows no hint when the field loses focus empty or valid: %j", (address) => {
-      const { result } = renderHint(address);
+    ])(
+      "shows no hint when the field loses focus empty or valid: %j",
+      (address) => {
+        const { result } = renderHint(address);
 
-      act(() => result.current.showHint());
+        act(() => result.current.showHint());
 
-      expect(result.current.isHintShown).toBe(false);
-    });
+        expect(result.current.isHintShown).toBe(false);
+      },
+    );
 
     it("keeps the hint while the text changes and stays not valid", () => {
       const { result, rerender } = renderHint("biuro@mypolitics");

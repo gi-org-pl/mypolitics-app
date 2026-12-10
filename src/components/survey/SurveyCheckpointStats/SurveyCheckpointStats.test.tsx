@@ -211,18 +211,16 @@ describe("<SurveyCheckpointStats />", () => {
       })),
     ];
 
-    it.each(
-      lines,
-    )("shows that line with the percent and the thesis in it: $line", ({
-      line,
-      overrides,
-    }) => {
-      renderCard(overrides);
+    it.each(lines)(
+      "shows that line with the percent and the thesis in it: $line",
+      ({ line, overrides }) => {
+        renderCard(overrides);
 
-      expect(getText()).toHaveTextContent(line);
-      expect(getQuotation()).toHaveTextContent(`„${THESIS}”`);
-      expect(getPie()).toBeVisible();
-    });
+        expect(getText()).toHaveTextContent(line);
+        expect(getQuotation()).toHaveTextContent(`„${THESIS}”`);
+        expect(getPie()).toBeVisible();
+      },
+    );
   });
 
   describe("given a thesis that ends with a full stop", () => {
@@ -378,15 +376,16 @@ describe("<SurveyCheckpointStats />", () => {
     ] satisfies {
       name: string;
       overrides: Partial<StatsCheckpointCard>;
-    }[])("renders nothing and calls onContinue once: $name", ({
-      overrides,
-    }) => {
-      const { container, onContinue, onOptOut } = renderCard(overrides);
+    }[])(
+      "renders nothing and calls onContinue once: $name",
+      ({ overrides }) => {
+        const { container, onContinue, onOptOut } = renderCard(overrides);
 
-      expect(container).toBeEmptyDOMElement();
-      expect(onContinue).toHaveBeenCalledTimes(1);
-      expect(onOptOut).not.toHaveBeenCalled();
-    });
+        expect(container).toBeEmptyDOMElement();
+        expect(onContinue).toHaveBeenCalledTimes(1);
+        expect(onOptOut).not.toHaveBeenCalled();
+      },
+    );
   });
 
   describe("when rendered again with the same card", () => {

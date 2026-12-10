@@ -139,15 +139,15 @@ describe("<OrientationAvatar />", () => {
   });
 
   describe("given no colour, or one that is not a colour", () => {
-    it.each([
-      undefined,
-      "url(javascript:alert(1))",
-    ])("draws the grey disc of a bar: %s", (color) => {
-      renderAvatar({ ...AVATAR, color });
+    it.each([undefined, "url(javascript:alert(1))"])(
+      "draws the grey disc of a bar: %s",
+      (color) => {
+        renderAvatar({ ...AVATAR, color });
 
-      expect(getAvatar()).toHaveClass("bg-gi-dark-gray");
-      expect(getAvatar()).not.toHaveAttribute("style");
-    });
+        expect(getAvatar()).toHaveClass("bg-gi-dark-gray");
+        expect(getAvatar()).not.toHaveAttribute("style");
+      },
+    );
   });
 
   describe("given no image", () => {

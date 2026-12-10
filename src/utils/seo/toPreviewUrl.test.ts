@@ -26,15 +26,14 @@ describe("toPreviewUrl()", () => {
   });
 
   describe("given a request for a page that is not prerendered", () => {
-    it.each([
-      "/results/abc",
-      "/quizzes/unknown",
-      "/nope/",
-    ])("serves %j from the empty shell of the app", (url) => {
-      expect(toPreviewUrl({ ...PAGE_REQUEST, url }, isFile)).toBe(
-        "/__spa-fallback.html",
-      );
-    });
+    it.each(["/results/abc", "/quizzes/unknown", "/nope/"])(
+      "serves %j from the empty shell of the app",
+      (url) => {
+        expect(toPreviewUrl({ ...PAGE_REQUEST, url }, isFile)).toBe(
+          "/__spa-fallback.html",
+        );
+      },
+    );
   });
 
   describe("given a build with no SPA fallback (nothing prerendered at home)", () => {
@@ -49,13 +48,12 @@ describe("toPreviewUrl()", () => {
   });
 
   describe("given a request for a file", () => {
-    it.each([
-      "/robots.txt",
-      "/assets/entry.client-abc.js",
-      "/missing.png",
-    ])("changes nothing for %j", (url) => {
-      expect(toPreviewUrl({ ...PAGE_REQUEST, url }, isFile)).toBeUndefined();
-    });
+    it.each(["/robots.txt", "/assets/entry.client-abc.js", "/missing.png"])(
+      "changes nothing for %j",
+      (url) => {
+        expect(toPreviewUrl({ ...PAGE_REQUEST, url }, isFile)).toBeUndefined();
+      },
+    );
   });
 
   describe("given a request that does not ask for a page", () => {

@@ -18,14 +18,14 @@ describe("toAdminAccess()", () => {
   });
 
   describe("given an account with neither the admin nor the reviewer role", () => {
-    it.each<[Account["roles"]]>([
-      [[]],
-      [["CREATOR"]],
-    ])("is forbidden for %j", (roles) => {
-      expect(toAdminAccess(withRoles(roles, "google"))).toEqual({
-        status: "forbidden",
-      });
-    });
+    it.each<[Account["roles"]]>([[[]], [["CREATOR"]]])(
+      "is forbidden for %j",
+      (roles) => {
+        expect(toAdminAccess(withRoles(roles, "google"))).toEqual({
+          status: "forbidden",
+        });
+      },
+    );
   });
 
   describe("given a moderator signed in with a password", () => {

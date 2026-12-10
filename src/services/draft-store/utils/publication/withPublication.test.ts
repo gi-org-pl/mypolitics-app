@@ -44,19 +44,19 @@ describe("withPublication()", () => {
     });
   });
 
-  describe.each([
-    "approved",
-    "replaced",
-  ] as const)("given a published copy (%s)", (status) => {
-    it("gives the draft the approved status", () => {
-      expect(
-        withPublication(SUMMARY, link({ status, isPublic: true })),
-      ).toMatchObject({
-        status: "approved",
-        publication: { surveyId: "s1", isPublic: true, status },
+  describe.each(["approved", "replaced"] as const)(
+    "given a published copy (%s)",
+    (status) => {
+      it("gives the draft the approved status", () => {
+        expect(
+          withPublication(SUMMARY, link({ status, isPublic: true })),
+        ).toMatchObject({
+          status: "approved",
+          publication: { surveyId: "s1", isPublic: true, status },
+        });
       });
-    });
-  });
+    },
+  );
 
   describe("given a copy the review closed", () => {
     it("keeps the status of the draft and says how the copy ended", () => {

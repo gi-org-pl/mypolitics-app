@@ -400,20 +400,23 @@ describe("<Header />", () => {
     it.each([
       [false, 1],
       [true, 0],
-    ])("with reduced motion %s, opens the home page with %i view transitions", async (isReduced, count) => {
-      stubReducedMotion(isReduced);
-      const transitions = stubViewTransitions();
-      const Stub = createRoutesStub([
-        { path: "/quizzes", Component: () => <Header /> },
-        { path: "/", Component: () => <p>Home</p> },
-      ]);
+    ])(
+      "with reduced motion %s, opens the home page with %i view transitions",
+      async (isReduced, count) => {
+        stubReducedMotion(isReduced);
+        const transitions = stubViewTransitions();
+        const Stub = createRoutesStub([
+          { path: "/quizzes", Component: () => <Header /> },
+          { path: "/", Component: () => <p>Home</p> },
+        ]);
 
-      restore = transitions.restore;
-      renderWithSession(<Stub initialEntries={["/quizzes"]} />);
-      fireEvent.click(screen.getByRole("link", { name: "Strona główna" }));
+        restore = transitions.restore;
+        renderWithSession(<Stub initialEntries={["/quizzes"]} />);
+        fireEvent.click(screen.getByRole("link", { name: "Strona główna" }));
 
-      expect(await screen.findByText("Home")).toBeInTheDocument();
-      expect(transitions.start).toHaveBeenCalledTimes(count);
-    });
+        expect(await screen.findByText("Home")).toBeInTheDocument();
+        expect(transitions.start).toHaveBeenCalledTimes(count);
+      },
+    );
   });
 });

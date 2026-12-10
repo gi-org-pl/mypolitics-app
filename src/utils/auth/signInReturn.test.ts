@@ -48,14 +48,13 @@ describe("signInReturn", () => {
   });
 
   describe("given something that cannot be read", () => {
-    it.each([
-      "not json",
-      JSON.stringify({ next: 7, until: NOW + 1 }),
-      "null",
-    ])("finds nothing in %j", (value) => {
-      sessionStorage.setItem(SIGN_IN_RETURN_KEY, value);
+    it.each(["not json", JSON.stringify({ next: 7, until: NOW + 1 }), "null"])(
+      "finds nothing in %j",
+      (value) => {
+        sessionStorage.setItem(SIGN_IN_RETURN_KEY, value);
 
-      expect(peekSignInReturn(NOW)).toBeUndefined();
-    });
+        expect(peekSignInReturn(NOW)).toBeUndefined();
+      },
+    );
   });
 });

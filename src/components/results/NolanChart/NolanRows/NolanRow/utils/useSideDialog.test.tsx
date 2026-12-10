@@ -24,12 +24,15 @@ describe("useSideDialog()", () => {
     it.each([
       ["horizontal", "Co przesuwa Cię w lewo", "Co przesuwa Cię w prawo"],
       ["vertical", "Co przesuwa Cię w dół", "Co przesuwa Cię w górę"],
-    ] as const)("names the arrows of the %s axis by their direction", (direction, start, end) => {
-      const { markActions } = renderSideDialog(direction).result.current;
+    ] as const)(
+      "names the arrows of the %s axis by their direction",
+      (direction, start, end) => {
+        const { markActions } = renderSideDialog(direction).result.current;
 
-      expect(markActions.start.label).toBe(start);
-      expect(markActions.end.label).toBe(end);
-    });
+        expect(markActions.start.label).toBe(start);
+        expect(markActions.end.label).toBe(end);
+      },
+    );
   });
 
   describe("when an arrow is pressed", () => {

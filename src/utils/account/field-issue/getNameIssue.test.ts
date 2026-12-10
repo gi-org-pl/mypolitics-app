@@ -4,14 +4,12 @@ import { getNameIssue } from "./getNameIssue";
 
 describe("getNameIssue()", () => {
   describe("given a name of 1 to 64 characters", () => {
-    it.each([
-      "A",
-      "Ala Nowak",
-      "a".repeat(64),
-      "  Ola  ",
-    ])("finds nothing wrong with %j", (name) => {
-      expect(getNameIssue(name)).toBeUndefined();
-    });
+    it.each(["A", "Ala Nowak", "a".repeat(64), "  Ola  "])(
+      "finds nothing wrong with %j",
+      (name) => {
+        expect(getNameIssue(name)).toBeUndefined();
+      },
+    );
   });
 
   describe("given nothing but spaces", () => {

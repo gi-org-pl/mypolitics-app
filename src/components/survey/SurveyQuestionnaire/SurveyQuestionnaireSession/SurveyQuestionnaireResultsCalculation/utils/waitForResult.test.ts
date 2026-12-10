@@ -106,27 +106,27 @@ describe("waitForResult()", () => {
   });
 
   describe("given a read that finds no result, or fails", () => {
-    it.each([
-      [ResultLoadStatus.NotFound],
-      [ResultLoadStatus.Failed],
-    ] as const)("counts as not calculated yet and reads again: %s", async (status) => {
-      getResultMock
-        .mockResolvedValueOnce({ status })
-        .mockResolvedValueOnce(CALCULATED);
+    it.each([[ResultLoadStatus.NotFound], [ResultLoadStatus.Failed]] as const)(
+      "counts as not calculated yet and reads again: %s",
+      async (status) => {
+        getResultMock
+          .mockResolvedValueOnce({ status })
+          .mockResolvedValueOnce(CALCULATED);
 
-      const outcome = watch(
-        waitForResult(RESULT_ID, new AbortController().signal),
-      );
+        const outcome = watch(
+          waitForResult(RESULT_ID, new AbortController().signal),
+        );
 
-      await vi.advanceTimersByTimeAsync(0);
+        await vi.advanceTimersByTimeAsync(0);
 
-      expect(outcome.value).toBeUndefined();
+        expect(outcome.value).toBeUndefined();
 
-      await vi.advanceTimersByTimeAsync(RESULT_READ_INTERVAL_MS);
+        await vi.advanceTimersByTimeAsync(RESULT_READ_INTERVAL_MS);
 
-      expect(outcome.value).toBe(true);
-      expect(getResultMock).toHaveBeenCalledTimes(2);
-    });
+        expect(outcome.value).toBe(true);
+        expect(getResultMock).toHaveBeenCalledTimes(2);
+      },
+    );
   });
 
   describe("given a calculated result", () => {

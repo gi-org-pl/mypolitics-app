@@ -106,18 +106,17 @@ describe("useScrollToHash()", () => {
   });
 
   describe("given no hash, or one that names nothing", () => {
-    it.each([
-      "/privacy",
-      "/privacy#",
-      "/privacy#nie-ma-takiej",
-    ])("scrolls nothing at %s", (address) => {
-      const section = addSection("cele");
+    it.each(["/privacy", "/privacy#", "/privacy#nie-ma-takiej"])(
+      "scrolls nothing at %s",
+      (address) => {
+        const section = addSection("cele");
 
-      window.history.replaceState(null, "", address);
-      renderHook(() => useScrollToHash());
+        window.history.replaceState(null, "", address);
+        renderHook(() => useScrollToHash());
 
-      expect(section.scrollIntoView).not.toHaveBeenCalled();
-    });
+        expect(section.scrollIntoView).not.toHaveBeenCalled();
+      },
+    );
   });
 
   describe("given a hash that cannot be decoded", () => {

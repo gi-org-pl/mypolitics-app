@@ -14,14 +14,11 @@ describe("unquote()", () => {
   });
 
   describe("given a text without one matching pair", () => {
-    it.each([
-      "1.0",
-      '"1.0',
-      "\"1.0'",
-      'Serwis "myPolitics"',
-      '"',
-    ])("leaves %s as it is", (text) => {
-      expect(unquote(text)).toBe(text);
-    });
+    it.each(["1.0", '"1.0', "\"1.0'", 'Serwis "myPolitics"', '"'])(
+      "leaves %s as it is",
+      (text) => {
+        expect(unquote(text)).toBe(text);
+      },
+    );
   });
 });

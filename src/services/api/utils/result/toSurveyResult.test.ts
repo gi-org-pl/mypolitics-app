@@ -222,19 +222,18 @@ describe("toSurveyResult()", () => {
   });
 
   describe("given a survey identifier that cannot be read", () => {
-    it.each([
-      [undefined],
-      [null],
-      [""],
-      ["   "],
-      [7],
-      [{}],
-    ])("names no survey when surveyId is %j", (surveyId) => {
-      const result = toSurveyResult({ ...resultResponse, surveyId }, RESULT_ID);
+    it.each([[undefined], [null], [""], ["   "], [7], [{}]])(
+      "names no survey when surveyId is %j",
+      (surveyId) => {
+        const result = toSurveyResult(
+          { ...resultResponse, surveyId },
+          RESULT_ID,
+        );
 
-      expect(result.surveyId).toBeUndefined();
-      expect(result.isCalculated).toBe(true);
-    });
+        expect(result.surveyId).toBeUndefined();
+        expect(result.isCalculated).toBe(true);
+      },
+    );
   });
 
   describe("given no reply, or a reply that is not a result", () => {

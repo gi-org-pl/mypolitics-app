@@ -11,13 +11,10 @@ describe("getShortcutDigit()", () => {
     expect(getShortcutDigit({ code })).toBe(digit);
   });
 
-  it.each([
-    ["Digit0"],
-    ["Numpad0"],
-    ["KeyA"],
-    ["NumpadEnter"],
-    [""],
-  ])("reads %s as no shortcut", (code) => {
-    expect(getShortcutDigit({ code })).toBeUndefined();
-  });
+  it.each([["Digit0"], ["Numpad0"], ["KeyA"], ["NumpadEnter"], [""]])(
+    "reads %s as no shortcut",
+    (code) => {
+      expect(getShortcutDigit({ code })).toBeUndefined();
+    },
+  );
 });

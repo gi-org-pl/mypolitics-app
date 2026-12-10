@@ -62,21 +62,21 @@ describe("<ModuleMarkerField />", () => {
   });
 
   describe("when a place the key refuses is typed", () => {
-    it.each([
-      "150",
-      "abc",
-    ])("shows the error and writes nothing for '%s'", (typed) => {
-      const onChange = renderMarker(50);
+    it.each(["150", "abc"])(
+      "shows the error and writes nothing for '%s'",
+      (typed) => {
+        const onChange = renderMarker(50);
 
-      fireEvent.change(getBox(), { target: { value: typed } });
+        fireEvent.change(getBox(), { target: { value: typed } });
 
-      expect(screen.getByRole("alert").textContent).toBe(
-        "Wpisz liczbę od 0 do 100.",
-      );
-      expect(getBox().getAttribute("aria-invalid")).toBe("true");
-      expect(getBox().value).toBe(typed);
-      expect(onChange).not.toHaveBeenCalled();
-    });
+        expect(screen.getByRole("alert").textContent).toBe(
+          "Wpisz liczbę od 0 do 100.",
+        );
+        expect(getBox().getAttribute("aria-invalid")).toBe("true");
+        expect(getBox().value).toBe(typed);
+        expect(onChange).not.toHaveBeenCalled();
+      },
+    );
   });
 
   describe("when the switch is turned off", () => {

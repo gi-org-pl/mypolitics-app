@@ -4,23 +4,21 @@ import { getTextClassName } from "./getTextClassName";
 
 describe("getTextClassName()", () => {
   describe("given a light colour", () => {
-    it.each([
-      "#fff176",
-      "#ffe066",
-      "#ecf0f2",
-    ])("returns the dark text class for %s", (color) => {
-      expect(getTextClassName(color)).toBe("text-gi-primary");
-    });
+    it.each(["#fff176", "#ffe066", "#ecf0f2"])(
+      "returns the dark text class for %s",
+      (color) => {
+        expect(getTextClassName(color)).toBe("text-gi-primary");
+      },
+    );
   });
 
   describe("given a dark or mid-tone colour", () => {
-    it.each([
-      "#192430",
-      "#851c22",
-      "#9b51e0",
-    ])("returns the class of the colour itself for %s", (color) => {
-      expect(getTextClassName(color)).toBe("text-(--axis-color)");
-    });
+    it.each(["#192430", "#851c22", "#9b51e0"])(
+      "returns the class of the colour itself for %s",
+      (color) => {
+        expect(getTextClassName(color)).toBe("text-(--axis-color)");
+      },
+    );
   });
 
   describe("given a colour that cannot be read", () => {

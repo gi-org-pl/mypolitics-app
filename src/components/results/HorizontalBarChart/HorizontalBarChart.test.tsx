@@ -147,17 +147,14 @@ describe("<HorizontalBarChart />", () => {
   });
 
   describe("given an invalid visibleRows", () => {
-    it.each([
-      0,
-      -2,
-      2.5,
-      Number.NaN,
-      "4" as unknown as number,
-    ])("falls back to 3 for %s", (visibleRows) => {
-      renderChart({ entries: ENTRIES, visibleRows });
+    it.each([0, -2, 2.5, Number.NaN, "4" as unknown as number])(
+      "falls back to 3 for %s",
+      (visibleRows) => {
+        renderChart({ entries: ENTRIES, visibleRows });
 
-      expect(getNames()).toEqual(["Alfa", "Beta", "Gamma"]);
-    });
+        expect(getNames()).toEqual(["Alfa", "Beta", "Gamma"]);
+      },
+    );
   });
 
   describe("given entries in any order", () => {
@@ -881,16 +878,15 @@ describe("<HorizontalBarChart />", () => {
   });
 
   describe("given no entries and no text for that, or a blank one", () => {
-    it.each([
-      [undefined],
-      [""],
-      ["  \n"],
-    ])("draws an empty card under its title for %j", (emptyLabel) => {
-      renderChart({ entries: [], emptyLabel });
+    it.each([[undefined], [""], ["  \n"]])(
+      "draws an empty card under its title for %j",
+      (emptyLabel) => {
+        renderChart({ entries: [], emptyLabel });
 
-      expect(queryEmpty()).not.toBeInTheDocument();
-      expect(screen.queryByRole("img")).not.toBeInTheDocument();
-    });
+        expect(queryEmpty()).not.toBeInTheDocument();
+        expect(screen.queryByRole("img")).not.toBeInTheDocument();
+      },
+    );
   });
 
   describe("given entries and a text for having none", () => {
