@@ -33,12 +33,11 @@ describe("getPolygonArea()", () => {
   });
 
   describe("given fewer than 3 points", () => {
-    it.each([
-      [[]],
-      [[{ x: 0, y: 0 }]],
-      [SQUARE.slice(0, 2)],
-    ])("is 0 for %j", (points) => {
-      expect(getPolygonArea(points)).toBe(0);
-    });
+    it.each([[[]], [[{ x: 0, y: 0 }]], [SQUARE.slice(0, 2)]])(
+      "is 0 for %j",
+      (points) => {
+        expect(getPolygonArea(points)).toBe(0);
+      },
+    );
   });
 });

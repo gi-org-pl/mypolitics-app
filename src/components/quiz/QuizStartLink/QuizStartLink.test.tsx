@@ -133,21 +133,24 @@ describe("<QuizStartLink />", () => {
     it.each([
       [false, 1],
       [true, 0],
-    ])("with reduced motion %s, follows it with %i view transitions", async (isReduced, count) => {
-      stubReducedMotion(isReduced);
-      const transitions = stubViewTransitions();
+    ])(
+      "with reduced motion %s, follows it with %i view transitions",
+      async (isReduced, count) => {
+        stubReducedMotion(isReduced);
+        const transitions = stubViewTransitions();
 
-      restore = transitions.restore;
-      renderInRoutes(
-        <QuizStartLink start={{ type: "survey", slug: "mypolitics" }} />,
-        ["/surveys/:quizSlug"],
-      );
-      fireEvent.click(getLink());
+        restore = transitions.restore;
+        renderInRoutes(
+          <QuizStartLink start={{ type: "survey", slug: "mypolitics" }} />,
+          ["/surveys/:quizSlug"],
+        );
+        fireEvent.click(getLink());
 
-      expect(
-        await screen.findByText("Arrived at /surveys/mypolitics"),
-      ).toBeInTheDocument();
-      expect(transitions.start).toHaveBeenCalledTimes(count);
-    });
+        expect(
+          await screen.findByText("Arrived at /surveys/mypolitics"),
+        ).toBeInTheDocument();
+        expect(transitions.start).toHaveBeenCalledTimes(count);
+      },
+    );
   });
 });

@@ -19,13 +19,12 @@ describe("findQuizSlug()", () => {
   });
 
   describe("given a slug the app does not know", () => {
-    it.each([
-      undefined,
-      "",
-      "wyborczy-2023",
-    ])("gives nothing for %j", (slug) => {
-      expect(findQuizSlug(slug)).toBeUndefined();
-    });
+    it.each([undefined, "", "wyborczy-2023"])(
+      "gives nothing for %j",
+      (slug) => {
+        expect(findQuizSlug(slug)).toBeUndefined();
+      },
+    );
   });
 
   describe("given a map of fewer quizzes", () => {

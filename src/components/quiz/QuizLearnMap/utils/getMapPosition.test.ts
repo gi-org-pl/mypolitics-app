@@ -10,12 +10,15 @@ describe("getMapPosition()", () => {
       [{ x: -0.1, y: -0.1 }, "bottomLeft"],
       [{ x: 0.1, y: -0.1 }, "bottomRight"],
       [{ x: 0, y: 0 }, "topRight"],
-    ] as const)("puts %j in the %s quadrant, at the centre level", (point, quadrant) => {
-      expect(getMapPosition(point)).toEqual({
-        ...point,
-        level: "centre",
-        quadrant,
-      });
-    });
+    ] as const)(
+      "puts %j in the %s quadrant, at the centre level",
+      (point, quadrant) => {
+        expect(getMapPosition(point)).toEqual({
+          ...point,
+          level: "centre",
+          quadrant,
+        });
+      },
+    );
   });
 });

@@ -150,14 +150,12 @@ describe("answerCountResponseSchema", () => {
     ).toEqual({ answerId: "a1", count: -2.5 });
   });
 
-  it.each([
-    "31",
-    null,
-    true,
-    {},
-  ])("fails for a count that is not a number: %j", (count) => {
-    expect(
-      answerCountResponseSchema.safeParse({ answerId: "a1", count }).success,
-    ).toBe(false);
-  });
+  it.each(["31", null, true, {}])(
+    "fails for a count that is not a number: %j",
+    (count) => {
+      expect(
+        answerCountResponseSchema.safeParse({ answerId: "a1", count }).success,
+      ).toBe(false);
+    },
+  );
 });

@@ -41,14 +41,14 @@ describe("readResultSurvey()", () => {
       expect(await readResultSurvey(RESULT, "pl", signal)).toBe(survey);
     });
 
-    it.each([
-      [SurveyLoadStatus.NotFound],
-      [SurveyLoadStatus.Failed],
-    ] as const)("answers with nothing when the survey cannot be read: %s", async (status) => {
-      getSurveyMock.mockResolvedValue({ status });
+    it.each([[SurveyLoadStatus.NotFound], [SurveyLoadStatus.Failed]] as const)(
+      "answers with nothing when the survey cannot be read: %s",
+      async (status) => {
+        getSurveyMock.mockResolvedValue({ status });
 
-      expect(await readResultSurvey(RESULT, "pl", signal)).toBeUndefined();
-    });
+        expect(await readResultSurvey(RESULT, "pl", signal)).toBeUndefined();
+      },
+    );
   });
 
   describe("given a result that names no survey", () => {

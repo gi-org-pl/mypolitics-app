@@ -34,15 +34,12 @@ describe("toOrientationColor()", () => {
   });
 
   describe("given a colour that only looks like white", () => {
-    it.each([
-      "#FFFFFE",
-      "#FFF0",
-      "#FFFE",
-      "#FFFFFF80",
-      "#FFFFFFFE",
-    ])("keeps %s", (color) => {
-      expect(toOrientationColor(color)).toBe(color);
-    });
+    it.each(["#FFFFFE", "#FFF0", "#FFFE", "#FFFFFF80", "#FFFFFFFE"])(
+      "keeps %s",
+      (color) => {
+        expect(toOrientationColor(color)).toBe(color);
+      },
+    );
   });
 
   describe("given an unsupported colour", () => {

@@ -36,11 +36,11 @@ describe("isQuizMigrated()", () => {
   });
 
   describe("given a quiz still loading, or one whose reading failed", () => {
-    it.each([
-      [SurveyLoadStatus.Loading],
-      [SurveyLoadStatus.Failed],
-    ] as const)("cannot tell yet: %s", (status) => {
-      expect(isQuizMigrated({ status })).toBeUndefined();
-    });
+    it.each([[SurveyLoadStatus.Loading], [SurveyLoadStatus.Failed]] as const)(
+      "cannot tell yet: %s",
+      (status) => {
+        expect(isQuizMigrated({ status })).toBeUndefined();
+      },
+    );
   });
 });

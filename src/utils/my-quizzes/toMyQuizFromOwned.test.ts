@@ -27,12 +27,15 @@ describe("toMyQuizFromOwned()", () => {
       ["PUBLISHED", false, null, "unlisted"],
       ["REJECTED", false, "Pytania obrażają.", "rejected"],
       ["REMOVED", true, "Narusza zasady.", "removed"],
-    ] as const)("%s, public %s, note %j is %s", (status, isPublic, reviewNote, expected) => {
-      expect(
-        toMyQuizFromOwned({ ...OWNED_QUIZ, status, isPublic, reviewNote })
-          .status,
-      ).toBe(expected);
-    });
+    ] as const)(
+      "%s, public %s, note %j is %s",
+      (status, isPublic, reviewNote, expected) => {
+        expect(
+          toMyQuizFromOwned({ ...OWNED_QUIZ, status, isPublic, reviewNote })
+            .status,
+        ).toBe(expected);
+      },
+    );
   });
 
   describe("given a returned quiz", () => {

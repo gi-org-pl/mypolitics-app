@@ -17,30 +17,33 @@ describe("<UniversalAxisDetailsMark />", () => {
     it.each([
       ["start", "left-0"],
       ["end", "right-0"],
-    ] as const)("is a button over the mark at the %s, named after it", (side, place) => {
-      renderWithI18n(
-        <UniversalAxisDetailsMark
-          side={side}
-          orientation={green}
-          onOpen={vi.fn()}
-        />,
-      );
+    ] as const)(
+      "is a button over the mark at the %s, named after it",
+      (side, place) => {
+        renderWithI18n(
+          <UniversalAxisDetailsMark
+            side={side}
+            orientation={green}
+            onOpen={vi.fn()}
+          />,
+        );
 
-      const button = screen.getByRole("button", {
-        name: "Szczegóły: Zielony postępowiec",
-      });
+        const button = screen.getByRole("button", {
+          name: "Szczegóły: Zielony postępowiec",
+        });
 
-      expect(button).toHaveClass(
-        "absolute",
-        "top-0",
-        place,
-        "size-8",
-        "cursor-pointer",
-        ...FOCUS_CLASS_NAME.split(" "),
-      );
-      expect(button).toHaveAttribute("aria-haspopup", "dialog");
-      expect(button).toBeEmptyDOMElement();
-    });
+        expect(button).toHaveClass(
+          "absolute",
+          "top-0",
+          place,
+          "size-8",
+          "cursor-pointer",
+          ...FOCUS_CLASS_NAME.split(" "),
+        );
+        expect(button).toHaveAttribute("aria-haspopup", "dialog");
+        expect(button).toBeEmptyDOMElement();
+      },
+    );
 
     it("opens its orientation when pressed", () => {
       const onOpen = vi.fn();

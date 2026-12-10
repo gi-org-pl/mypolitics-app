@@ -302,16 +302,12 @@ describe("readResultModules()", () => {
     });
 
     describe("given a column that is missing or unknown", () => {
-      it.each([
-        [undefined],
-        [null],
-        [""],
-        ["middle"],
-        ["END"],
-        [7],
-      ])("reads %j as start", (column) => {
-        expect(readOne({ column }).column).toBe("start");
-      });
+      it.each([[undefined], [null], [""], ["middle"], ["END"], [7]])(
+        "reads %j as start",
+        (column) => {
+          expect(readOne({ column }).column).toBe("start");
+        },
+      );
 
       it("keeps end", () => {
         expect(readOne({ column: "end" }).column).toBe("end");
@@ -432,14 +428,12 @@ describe("readResultModules()", () => {
         },
       };
 
-      it.each([
-        ["horizontal_bar"],
-        ["header"],
-        ["nolan_chart"],
-        ["traits"],
-      ])("keeps it on a %s record, and never interprets it: no value is checked, trimmed or dropped", (type) => {
-        expect(readOne({ type, config, copies })).toMatchObject(byKey);
-      });
+      it.each([["horizontal_bar"], ["header"], ["nolan_chart"], ["traits"]])(
+        "keeps it on a %s record, and never interprets it: no value is checked, trimmed or dropped",
+        (type) => {
+          expect(readOne({ type, config, copies })).toMatchObject(byKey);
+        },
+      );
     });
 
     describe("given a record that sends its title, description, parameters, labels or colours as fields, as the earlier versions of the contract had it", () => {
@@ -455,27 +449,26 @@ describe("readResultModules()", () => {
         visibleRows: 5,
       };
 
-      it.each([
-        ["nolan_chart"],
-        ["header"],
-        ["horizontal_bar"],
-      ])("does not read them on a %s record that sends no settings or texts", (type) => {
-        const record = readOne({ type, ...fields });
+      it.each([["nolan_chart"], ["header"], ["horizontal_bar"]])(
+        "does not read them on a %s record that sends no settings or texts",
+        (type) => {
+          const record = readOne({ type, ...fields });
 
-        expect(record).toStrictEqual(readOne({ type }));
-        expect(record.config).toStrictEqual({});
-        expect(record.copies).toStrictEqual({});
-        expect(Object.keys(record).sort()).toEqual([
-          "axisIds",
-          "column",
-          "config",
-          "copies",
-          "id",
-          "orientationIds",
-          "position",
-          "type",
-        ]);
-      });
+          expect(record).toStrictEqual(readOne({ type }));
+          expect(record.config).toStrictEqual({});
+          expect(record.copies).toStrictEqual({});
+          expect(Object.keys(record).sort()).toEqual([
+            "axisIds",
+            "column",
+            "config",
+            "copies",
+            "id",
+            "orientationIds",
+            "position",
+            "type",
+          ]);
+        },
+      );
 
       it("does not read them beside its settings: only the lists count", () => {
         const config = [
@@ -500,18 +493,15 @@ describe("readResultModules()", () => {
     });
 
     describe("given lists of identifiers that are missing or not lists", () => {
-      it.each([
-        [undefined],
-        [null],
-        ["socialist"],
-        [{ 0: "socialist" }],
-        [7],
-      ])("reads %j as empty lists", (ids) => {
-        expect(readOne({ orientationIds: ids, axisIds: ids })).toMatchObject({
-          orientationIds: [],
-          axisIds: [],
-        });
-      });
+      it.each([[undefined], [null], ["socialist"], [{ 0: "socialist" }], [7]])(
+        "reads %j as empty lists",
+        (ids) => {
+          expect(readOne({ orientationIds: ids, axisIds: ids })).toMatchObject({
+            orientationIds: [],
+            axisIds: [],
+          });
+        },
+      );
     });
 
     describe("given an identifier the quiz does not have", () => {

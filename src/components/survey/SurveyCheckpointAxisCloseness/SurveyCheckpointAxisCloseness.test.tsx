@@ -334,26 +334,28 @@ describe("<SurveyCheckpointAxisCloseness />", () => {
   });
 
   describe("given each line of the two pools", () => {
-    it.each(
-      SINGLE_LINES.map((line, index) => [index, line] as const),
-    )("shows line %i of the single pool with the name in it", (index, line) => {
-      renderCard(createSingleCard(radicalism, 80, index));
+    it.each(SINGLE_LINES.map((line, index) => [index, line] as const))(
+      "shows line %i of the single pool with the name in it",
+      (index, line) => {
+        renderCard(createSingleCard(radicalism, 80, index));
 
-      expect(getText()).toHaveTextContent(line);
-      expect(getText().textContent).toBe(line.replace(" — ", " — "));
-    });
+        expect(getText()).toHaveTextContent(line);
+        expect(getText().textContent).toBe(line.replace(" — ", " — "));
+      },
+    );
 
-    it.each(
-      DOUBLE_LINES.map((line, index) => [index, line] as const),
-    )("shows line %i of the double pool with the names in it", (index, line) => {
-      renderCard(
-        createDoubleCard(69, 31, {
-          line: { pool: "axis-closeness-double", index },
-        }),
-      );
+    it.each(DOUBLE_LINES.map((line, index) => [index, line] as const))(
+      "shows line %i of the double pool with the names in it",
+      (index, line) => {
+        renderCard(
+          createDoubleCard(69, 31, {
+            line: { pool: "axis-closeness-double", index },
+          }),
+        );
 
-      expect(getText()).toHaveTextContent(line);
-    });
+        expect(getText()).toHaveTextContent(line);
+      },
+    );
   });
 
   describe("given a name with line breaks, a long name, and a name with quotation marks", () => {

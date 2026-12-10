@@ -129,18 +129,15 @@ describe("toResultModule()", () => {
       ).toMatchObject({ config: { marker: 20 }, copies: { title: "Partie" } });
     });
 
-    it.each([
-      [undefined],
-      [null],
-      ["title"],
-      [7],
-      [{ title: "Partie" }],
-    ])("holds no settings and no texts for %j, which is not a list", (list) => {
-      expect(read({ config: list, copies: list })).toMatchObject({
-        config: {},
-        copies: {},
-      });
-    });
+    it.each([[undefined], [null], ["title"], [7], [{ title: "Partie" }]])(
+      "holds no settings and no texts for %j, which is not a list",
+      (list) => {
+        expect(read({ config: list, copies: list })).toMatchObject({
+          config: {},
+          copies: {},
+        });
+      },
+    );
   });
 
   describe("given a record that still sends its values in one list, as the earlier contract had it", () => {

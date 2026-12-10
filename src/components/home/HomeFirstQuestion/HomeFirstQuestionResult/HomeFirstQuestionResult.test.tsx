@@ -105,26 +105,29 @@ describe("<HomeFirstQuestionResult />", () => {
     it.each([
       [false, 1],
       [true, 0],
-    ])("with reduced motion %s, follows it with %i view transitions", async (isReduced, count) => {
-      stubReducedMotion(isReduced);
-      const transitions = stubViewTransitions();
+    ])(
+      "with reduced motion %s, follows it with %i view transitions",
+      async (isReduced, count) => {
+        stubReducedMotion(isReduced);
+        const transitions = stubViewTransitions();
 
-      restore = transitions.restore;
-      renderInRoutes(
-        <HomeFirstQuestionResult
-          slug="mypolitics"
-          answerId="answer"
-          questionsLeft={101}
-          map={<div />}
-        />,
-        ["/surveys/:quizSlug"],
-      );
-      fireEvent.click(getNext());
+        restore = transitions.restore;
+        renderInRoutes(
+          <HomeFirstQuestionResult
+            slug="mypolitics"
+            answerId="answer"
+            questionsLeft={101}
+            map={<div />}
+          />,
+          ["/surveys/:quizSlug"],
+        );
+        fireEvent.click(getNext());
 
-      expect(
-        await screen.findByText("Arrived at /surveys/mypolitics"),
-      ).toBeInTheDocument();
-      expect(transitions.start).toHaveBeenCalledTimes(count);
-    });
+        expect(
+          await screen.findByText("Arrived at /surveys/mypolitics"),
+        ).toBeInTheDocument();
+        expect(transitions.start).toHaveBeenCalledTimes(count);
+      },
+    );
   });
 });

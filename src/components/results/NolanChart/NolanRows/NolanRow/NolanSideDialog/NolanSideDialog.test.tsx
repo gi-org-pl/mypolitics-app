@@ -58,11 +58,14 @@ describe("<NolanSideDialog />", () => {
       ["horizontal", "end", "Co przesuwa Cię w prawo"],
       ["vertical", "start", "Co przesuwa Cię w dół"],
       ["vertical", "end", "Co przesuwa Cię w górę"],
-    ] as const)("names the %s %s dialog by where it moves the taker", (direction, side, name) => {
-      renderDialog({ direction, side });
+    ] as const)(
+      "names the %s %s dialog by where it moves the taker",
+      (direction, side, name) => {
+        renderDialog({ direction, side });
 
-      expect(screen.getByRole("dialog", { name })).toBeInTheDocument();
-    });
+        expect(screen.getByRole("dialog", { name })).toBeInTheDocument();
+      },
+    );
   });
 
   describe("given a side with one orientation", () => {

@@ -143,44 +143,47 @@ describe("getQuizBackground()", () => {
     const limits = QUIZ_BACKGROUND_LIMITS[mode];
 
     describe.each(FRAMES)("on a $name band", ({ width, height, safe }) => {
-      it.each([
-        ...QUIZ_BACKGROUND_STYLES,
-      ])("keeps the %s style calm and the text readable, for three quizzes", (style) => {
-        const pictures = (SLUGS_OF_STYLE.get(style) ?? []).map((slug) =>
-          getQuizBackground({
-            slug,
-            colors: COLORS,
-            width,
-            height,
-            safe,
-            mode,
-          }),
-        );
-
-        expect(pictures).toHaveLength(3);
-
-        for (const picture of pictures) {
-          expect(picture.style).toBe(style);
-          expect(getContrastRatio(picture.base, text)).toBeGreaterThanOrEqual(
-            QUIZ_BACKGROUND_MIN_TEXT_CONTRAST,
+      it.each([...QUIZ_BACKGROUND_STYLES])(
+        "keeps the %s style calm and the text readable, for three quizzes",
+        (style) => {
+          const pictures = (SLUGS_OF_STYLE.get(style) ?? []).map((slug) =>
+            getQuizBackground({
+              slug,
+              colors: COLORS,
+              width,
+              height,
+              safe,
+              mode,
+            }),
           );
-        }
 
-        for (const shape of pictures.flatMap((picture) =>
-          picture.shapes.map((item) => ({ ...item, base: picture.base })),
-        )) {
-          const calm = getContrastRatio(shape.color, shape.base) ?? 0;
-          const limit = isShapeOverRect(shape, safe) ? limits.zone : limits.far;
+          expect(pictures).toHaveLength(3);
 
-          expect(
-            calm,
-            `${shape.element} ${JSON.stringify(shape.attributes).slice(0, 120)}`,
-          ).toBeLessThanOrEqual(limit);
-          expect(getContrastRatio(shape.color, text)).toBeGreaterThanOrEqual(
-            QUIZ_BACKGROUND_MIN_TEXT_CONTRAST,
-          );
-        }
-      });
+          for (const picture of pictures) {
+            expect(picture.style).toBe(style);
+            expect(getContrastRatio(picture.base, text)).toBeGreaterThanOrEqual(
+              QUIZ_BACKGROUND_MIN_TEXT_CONTRAST,
+            );
+          }
+
+          for (const shape of pictures.flatMap((picture) =>
+            picture.shapes.map((item) => ({ ...item, base: picture.base })),
+          )) {
+            const calm = getContrastRatio(shape.color, shape.base) ?? 0;
+            const limit = isShapeOverRect(shape, safe)
+              ? limits.zone
+              : limits.far;
+
+            expect(
+              calm,
+              `${shape.element} ${JSON.stringify(shape.attributes).slice(0, 120)}`,
+            ).toBeLessThanOrEqual(limit);
+            expect(getContrastRatio(shape.color, text)).toBeGreaterThanOrEqual(
+              QUIZ_BACKGROUND_MIN_TEXT_CONTRAST,
+            );
+          }
+        },
+      );
     });
   });
 });

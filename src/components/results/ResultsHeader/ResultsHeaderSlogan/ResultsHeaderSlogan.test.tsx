@@ -30,18 +30,18 @@ describe("<ResultsHeaderSlogan />", () => {
   });
 
   describe("given a text longer than the room", () => {
-    it.each([
-      [REAL_SLOGAN],
-      [LONG_TEXT],
-    ])("wraps it onto more lines and never cuts it: %s", (slogan) => {
-      render(<ResultsHeaderSlogan text={slogan} />);
+    it.each([[REAL_SLOGAN], [LONG_TEXT]])(
+      "wraps it onto more lines and never cuts it: %s",
+      (slogan) => {
+        render(<ResultsHeaderSlogan text={slogan} />);
 
-      const text = screen.getByText(slogan);
+        const text = screen.getByText(slogan);
 
-      expect(text).toHaveClass("wrap-break-word", "min-w-0");
-      expect(text.className).not.toMatch(/truncate|line-clamp|nowrap/);
-      expect(text).toHaveTextContent(slogan);
-    });
+        expect(text).toHaveClass("wrap-break-word", "min-w-0");
+        expect(text.className).not.toMatch(/truncate|line-clamp|nowrap/);
+        expect(text).toHaveTextContent(slogan);
+      },
+    );
 
     it("keeps the icon beside the first line", () => {
       render(<ResultsHeaderSlogan text={LONG_TEXT} />);

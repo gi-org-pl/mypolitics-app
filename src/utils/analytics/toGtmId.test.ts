@@ -13,16 +13,11 @@ describe("toGtmId()", () => {
   });
 
   describe("given nothing or something else", () => {
-    it.each([
-      undefined,
-      "",
-      "  ",
-      "G-ABC123",
-      "GTM-",
-      "GTM-AB C",
-      "https://x",
-    ])("reads %j as no container", (value) => {
-      expect(toGtmId(value)).toBeUndefined();
-    });
+    it.each([undefined, "", "  ", "G-ABC123", "GTM-", "GTM-AB C", "https://x"])(
+      "reads %j as no container",
+      (value) => {
+        expect(toGtmId(value)).toBeUndefined();
+      },
+    );
   });
 });

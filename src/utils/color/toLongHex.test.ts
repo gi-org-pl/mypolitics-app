@@ -16,15 +16,11 @@ describe("toLongHex()", () => {
   });
 
   describe("given any other notation", () => {
-    it.each([
-      "#00d4921a",
-      "#0af8",
-      "rgb(0 212 146)",
-      "red",
-      "",
-      undefined,
-    ])("gives nothing for %s", (color) => {
-      expect(toLongHex(color)).toBeUndefined();
-    });
+    it.each(["#00d4921a", "#0af8", "rgb(0 212 146)", "red", "", undefined])(
+      "gives nothing for %s",
+      (color) => {
+        expect(toLongHex(color)).toBeUndefined();
+      },
+    );
   });
 });

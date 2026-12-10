@@ -18,14 +18,11 @@ describe("getMaxSelection()", () => {
   });
 
   describe("given a value that is not a whole number of at least 1", () => {
-    it.each([
-      0,
-      -2,
-      2.5,
-      Number.NaN,
-      Number.POSITIVE_INFINITY,
-    ])("returns the default for %d", (maxSelection) => {
-      expect(getMaxSelection(maxSelection)).toBe(DEFAULT_MAX_SELECTION);
-    });
+    it.each([0, -2, 2.5, Number.NaN, Number.POSITIVE_INFINITY])(
+      "returns the default for %d",
+      (maxSelection) => {
+        expect(getMaxSelection(maxSelection)).toBe(DEFAULT_MAX_SELECTION);
+      },
+    );
   });
 });

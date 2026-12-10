@@ -82,14 +82,17 @@ describe("<ComparisonQuestions />", () => {
     it.each([
       ["an orientation", exampleOrientationView],
       ["a friend", exampleFriendView],
-    ])("lists every question of the quiz, each a row with its text and nothing to open: %s", (_, view) => {
-      renderView(view);
+    ])(
+      "lists every question of the quiz, each a row with its text and nothing to open: %s",
+      (_, view) => {
+        renderView(view);
 
-      expect(sorted(getTexts())).toEqual(sorted(EVERY_TEXT));
-      expect(
-        within(queryList() as HTMLElement).queryByRole("button"),
-      ).not.toBeInTheDocument();
-    });
+        expect(sorted(getTexts())).toEqual(sorted(EVERY_TEXT));
+        expect(
+          within(queryList() as HTMLElement).queryByRole("button"),
+        ).not.toBeInTheDocument();
+      },
+    );
 
     it("is a list for a screen reader, with an item per question", () => {
       renderView();
@@ -214,13 +217,16 @@ describe("<ComparisonQuestions />", () => {
     it.each([
       ["an orientation", exampleOrientationView],
       ["a friend", exampleFriendView],
-    ])('say "no answer" for a taker who skipped the question: %s', (_, view) => {
-      renderView(view);
+    ])(
+      'say "no answer" for a taker who skipped the question: %s',
+      (_, view) => {
+        renderView(view);
 
-      expect(getAnswerWords("Służba wojskowa")).toMatch(
-        /^Ty: brak odpowiedzi\./,
-      );
-    });
+        expect(getAnswerWords("Służba wojskowa")).toMatch(
+          /^Ty: brak odpowiedzi\./,
+        );
+      },
+    );
   });
 
   describe("the search", () => {

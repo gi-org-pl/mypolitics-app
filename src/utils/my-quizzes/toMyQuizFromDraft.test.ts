@@ -86,18 +86,18 @@ describe("toMyQuizFromDraft()", () => {
   });
 
   describe("given a draft whose copy the review closed", () => {
-    it.each([
-      "rejected",
-      "removed",
-    ] as const)("says it was %s, with the reason", (status) => {
-      expect(
-        toMyQuizFromDraft({
-          ...DRAFT_SUMMARY,
-          reviewNote: "Pytania obrażają.",
-          publication: { surveyId: "s1", isPublic: false, status },
-        }),
-      ).toMatchObject({ status, reviewNote: "Pytania obrażają." });
-    });
+    it.each(["rejected", "removed"] as const)(
+      "says it was %s, with the reason",
+      (status) => {
+        expect(
+          toMyQuizFromDraft({
+            ...DRAFT_SUMMARY,
+            reviewNote: "Pytania obrażają.",
+            publication: { surveyId: "s1", isPublic: false, status },
+          }),
+        ).toMatchObject({ status, reviewNote: "Pytania obrażają." });
+      },
+    );
 
     it("waits for review once it is sent again", () => {
       expect(

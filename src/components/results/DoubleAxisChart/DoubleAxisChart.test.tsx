@@ -266,19 +266,18 @@ describe("<DoubleAxisChart />", () => {
   });
 
   describe("given a value that is not a number", () => {
-    it.each([
-      Number.NaN,
-      "69" as unknown as number,
-      null as unknown as number,
-    ])("treats %j as absent", (value) => {
-      renderChart(value, 31);
+    it.each([Number.NaN, "69" as unknown as number, null as unknown as number])(
+      "treats %j as absent",
+      (value) => {
+        renderChart(value, 31);
 
-      expect(
-        screen.queryByTestId("universal-axis-fill-start"),
-      ).not.toBeInTheDocument();
-      expect(getChip()).toHaveTextContent("Federacjonizm");
-      expectBothCapsAndLabels();
-    });
+        expect(
+          screen.queryByTestId("universal-axis-fill-start"),
+        ).not.toBeInTheDocument();
+        expect(getChip()).toHaveTextContent("Federacjonizm");
+        expectBothCapsAndLabels();
+      },
+    );
   });
 
   describe("given a comparison", () => {
@@ -343,19 +342,20 @@ describe("<DoubleAxisChart />", () => {
   });
 
   describe("given a leading orientation without a name", () => {
-    it.each([
-      "",
-      "   ",
-      undefined,
-    ])("renders the chip with the image alone for %j", (name) => {
-      renderChart(69, 31, { ...euroscepticism, name });
+    it.each(["", "   ", undefined])(
+      "renders the chip with the image alone for %j",
+      (name) => {
+        renderChart(69, 31, { ...euroscepticism, name });
 
-      expect(getChip()).toHaveTextContent("");
-      expect(screen.getByTestId("orientation-chip-image")).toBeInTheDocument();
-      expect(screen.getByTestId("universal-axis-labels")).toHaveTextContent(
-        "Federacjonizm",
-      );
-    });
+        expect(getChip()).toHaveTextContent("");
+        expect(
+          screen.getByTestId("orientation-chip-image"),
+        ).toBeInTheDocument();
+        expect(screen.getByTestId("universal-axis-labels")).toHaveTextContent(
+          "Federacjonizm",
+        );
+      },
+    );
 
     it("passes no title when there is no image either", () => {
       renderChart(69, 31, { ...euroscepticism, name: "", imageUrl: undefined });

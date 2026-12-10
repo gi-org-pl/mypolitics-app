@@ -136,16 +136,15 @@ describe("<AvatarRenderer />", () => {
   });
 
   describe("given a colour that is not a hex colour, or none", () => {
-    it.each([
-      "rgb(0 0 0)",
-      "url(javascript:alert(1))",
-      undefined,
-    ])("draws the disc in the palette's dark grey: %s", async (color) => {
-      renderAvatar({ color });
+    it.each(["rgb(0 0 0)", "url(javascript:alert(1))", undefined])(
+      "draws the disc in the palette's dark grey: %s",
+      async (color) => {
+        renderAvatar({ color });
 
-      expect(getAvatar()).toHaveStyle({ "--avatar-disc": "#324C52" });
-      expect(await findDrawing()).toContain('fill="#324C52"');
-    });
+        expect(getAvatar()).toHaveStyle({ "--avatar-disc": "#324C52" });
+        expect(await findDrawing()).toContain('fill="#324C52"');
+      },
+    );
   });
 
   describe("given a short hex colour", () => {
@@ -166,12 +165,15 @@ describe("<AvatarRenderer />", () => {
       [32, "size-8"],
       [28, "size-7"],
       ["fill", "size-full"],
-    ] as const)("draws %s px from the same drawing", async (size, className) => {
-      renderAvatar({ size });
+    ] as const)(
+      "draws %s px from the same drawing",
+      async (size, className) => {
+        renderAvatar({ size });
 
-      expect(getAvatar()).toHaveClass(className, "rounded-full");
-      expect(await findDrawing()).toContain('viewBox="0 0 32 32"');
-    });
+        expect(getAvatar()).toHaveClass(className, "rounded-full");
+        expect(await findDrawing()).toContain('viewBox="0 0 32 32"');
+      },
+    );
 
     it("is 32 px unless told otherwise", () => {
       renderAvatar();

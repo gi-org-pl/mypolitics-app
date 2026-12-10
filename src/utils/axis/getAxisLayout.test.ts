@@ -236,18 +236,16 @@ describe("getAxisLayout()", () => {
       expect(layout.start?.color).toBeUndefined();
     });
 
-    it.each([
-      "gren",
-      "red",
-      "rgb(foo)",
-      "#12345",
-    ])("drops the unsupported colour value %s", (color) => {
-      const layout = getAxisLayout({
-        start: { orientation: { ...orientationA, color }, value: 40 },
-      });
+    it.each(["gren", "red", "rgb(foo)", "#12345"])(
+      "drops the unsupported colour value %s",
+      (color) => {
+        const layout = getAxisLayout({
+          start: { orientation: { ...orientationA, color }, value: 40 },
+        });
 
-      expect(layout.start?.color).toBeUndefined();
-    });
+        expect(layout.start?.color).toBeUndefined();
+      },
+    );
 
     it("accepts hue units in functional colour notations", () => {
       const layout = getAxisLayout({

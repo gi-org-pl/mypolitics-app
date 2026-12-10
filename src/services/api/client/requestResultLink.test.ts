@@ -262,15 +262,16 @@ describe("requestResultLink()", () => {
       );
     });
 
-    it.each([
-      200, 201, 204, 301, 401, 403, 404, 409, 422, 500, 502, 503, 504,
-    ])("resolves unavailable on 503 and on any other status, 200 and 204 included: %i", async (status) => {
-      fetchMock.mockImplementationOnce(reply(status));
+    it.each([200, 201, 204, 301, 401, 403, 404, 409, 422, 500, 502, 503, 504])(
+      "resolves unavailable on 503 and on any other status, 200 and 204 included: %i",
+      async (status) => {
+        fetchMock.mockImplementationOnce(reply(status));
 
-      expect(await finish(requestResultLink(input))).toBe(
-        ResultLinkOutcome.Unavailable,
-      );
-    });
+        expect(await finish(requestResultLink(input))).toBe(
+          ResultLinkOutcome.Unavailable,
+        );
+      },
+    );
 
     it.each([
       [202, { outcome: "invalid" }, ResultLinkOutcome.Accepted],
@@ -278,11 +279,14 @@ describe("requestResultLink()", () => {
       [400, { outcome: "accepted" }, ResultLinkOutcome.Invalid],
       [429, null, ResultLinkOutcome.Limited],
       [200, { outcome: "accepted" }, ResultLinkOutcome.Unavailable],
-    ])("reads the status and never the body: %i %j", async (status, data, outcome) => {
-      fetchMock.mockImplementationOnce(reply(status, data));
+    ])(
+      "reads the status and never the body: %i %j",
+      async (status, data, outcome) => {
+        fetchMock.mockImplementationOnce(reply(status, data));
 
-      expect(await finish(requestResultLink(input))).toBe(outcome);
-    });
+        expect(await finish(requestResultLink(input))).toBe(outcome);
+      },
+    );
   });
 
   describe("given no reply", () => {
@@ -368,21 +372,24 @@ describe("requestResultLink()", () => {
         RESULT_LINK_TIMEOUT_MS,
       ],
       ["a limit of the caller", { timeoutMs: 2500 }, 2500],
-    ])("gives up after RESULT_LINK_TIMEOUT_MS, and honours a time limit passed by the caller: %s", async (_, options, limit) => {
-      fetchMock.mockImplementationOnce(neverAnswer);
+    ])(
+      "gives up after RESULT_LINK_TIMEOUT_MS, and honours a time limit passed by the caller: %s",
+      async (_, options, limit) => {
+        fetchMock.mockImplementationOnce(neverAnswer);
 
-      const seen = watch(requestResultLink(input, options));
+        const seen = watch(requestResultLink(input, options));
 
-      await vi.advanceTimersByTimeAsync(limit - 1);
+        await vi.advanceTimersByTimeAsync(limit - 1);
 
-      expect(seen.outcome).toBeUndefined();
+        expect(seen.outcome).toBeUndefined();
 
-      await vi.advanceTimersByTimeAsync(1);
+        await vi.advanceTimersByTimeAsync(1);
 
-      expect(RESULT_LINK_TIMEOUT_MS).toBe(10_000);
-      expect(seen.outcome).toBe(ResultLinkOutcome.Unavailable);
-      expect(vi.getTimerCount()).toBe(0);
-    });
+        expect(RESULT_LINK_TIMEOUT_MS).toBe(10_000);
+        expect(seen.outcome).toBe(ResultLinkOutcome.Unavailable);
+        expect(vi.getTimerCount()).toBe(0);
+      },
+    );
 
     it("leaves no timer running after a reply", async () => {
       fetchMock.mockImplementationOnce(reply(202));
@@ -415,16 +422,17 @@ describe("requestResultLink()", () => {
       ["no reply in time", neverAnswer],
     ];
 
-    it.each(
-      replies,
-    )("never sends a second request by itself: %s", async (_, answer) => {
-      fetchMock.mockImplementation(answer);
+    it.each(replies)(
+      "never sends a second request by itself: %s",
+      async (_, answer) => {
+        fetchMock.mockImplementation(answer);
 
-      await finish(requestResultLink(inputWithConsent));
-      await vi.advanceTimersByTimeAsync(RESULT_LINK_TIMEOUT_MS);
+        await finish(requestResultLink(inputWithConsent));
+        await vi.advanceTimersByTimeAsync(RESULT_LINK_TIMEOUT_MS);
 
-      expect(fetchMock).toHaveBeenCalledTimes(1);
-    });
+        expect(fetchMock).toHaveBeenCalledTimes(1);
+      },
+    );
 
     it("sends a second request when the same input is sent again", async () => {
       fetchMock.mockImplementation(reply(202));

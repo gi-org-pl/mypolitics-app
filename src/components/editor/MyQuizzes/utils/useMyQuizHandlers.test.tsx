@@ -287,23 +287,26 @@ describe("useMyQuizHandlers()", () => {
       ["signed-out", undefined, 1],
       ["forbidden", "forbidden", 0],
       ["failed", undefined, 0],
-    ] as const)("leaves a failure when the API answers %s", async (error, reason, reads) => {
-      const { result, onStale } = render({
-        operations: createOperations({
-          deleteQuiz: vi.fn().mockResolvedValue({ ok: false, error }),
-        }),
-      });
+    ] as const)(
+      "leaves a failure when the API answers %s",
+      async (error, reason, reads) => {
+        const { result, onStale } = render({
+          operations: createOperations({
+            deleteQuiz: vi.fn().mockResolvedValue({ ok: false, error }),
+          }),
+        });
 
-      act(() => result.current.handlers.onDelete(ACCOUNT_DRAFT));
-      await act(async () => result.current.confirmDelete());
+        act(() => result.current.handlers.onDelete(ACCOUNT_DRAFT));
+        await act(async () => result.current.confirmDelete());
 
-      expect(result.current.failure).toMatchObject({
-        quizKey: "account-a1",
-        kind: "delete",
-      });
-      expect(result.current.failure?.reason).toBe(reason);
-      expect(onStale).toHaveBeenCalledTimes(reads);
-    });
+        expect(result.current.failure).toMatchObject({
+          quizKey: "account-a1",
+          kind: "delete",
+        });
+        expect(result.current.failure?.reason).toBe(reason);
+        expect(onStale).toHaveBeenCalledTimes(reads);
+      },
+    );
 
     it("does nothing for a quiz that left the list meanwhile", async () => {
       const operations = createOperations();

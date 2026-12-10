@@ -17,25 +17,27 @@ const MAX_SHARE_PER_MS =
 
 describe("getLogoRowState()", () => {
   describe("given the start of the animation", () => {
-    it.each(
-      LOGO_ROWS.map((row, index) => [index, row.gapAtRest]),
-    )("has row %i at rest, in the blue family", (rowIndex, gapAtRest) => {
-      expect(getLogoRowState(rowIndex, 0)).toEqual({
-        gapStart: gapAtRest,
-        quizShare: 0,
-      });
-    });
+    it.each(LOGO_ROWS.map((row, index) => [index, row.gapAtRest]))(
+      "has row %i at rest, in the blue family",
+      (rowIndex, gapAtRest) => {
+        expect(getLogoRowState(rowIndex, 0)).toEqual({
+          gapStart: gapAtRest,
+          quizShare: 0,
+        });
+      },
+    );
   });
 
   describe("given the end of the animation", () => {
-    it.each(
-      LOGO_ROWS.map((row, index) => [index, row.gapAtRest]),
-    )("has row %i back at rest, in the blue family", (rowIndex, gapAtRest) => {
-      expect(getLogoRowState(rowIndex, LOGO_ANIMATION_MS)).toEqual({
-        gapStart: gapAtRest,
-        quizShare: 0,
-      });
-    });
+    it.each(LOGO_ROWS.map((row, index) => [index, row.gapAtRest]))(
+      "has row %i back at rest, in the blue family",
+      (rowIndex, gapAtRest) => {
+        expect(getLogoRowState(rowIndex, LOGO_ANIMATION_MS)).toEqual({
+          gapStart: gapAtRest,
+          quizShare: 0,
+        });
+      },
+    );
   });
 
   describe("given the end of the first beat", () => {
@@ -78,18 +80,19 @@ describe("getLogoRowState()", () => {
   });
 
   describe("given any two moments a millisecond apart", () => {
-    it.each(
-      LOGO_ROWS.map((_, index) => index),
-    )("changes the colours of row %i gradually, never in one step", (rowIndex) => {
-      for (let elapsedMs = 1; elapsedMs <= LOGO_ANIMATION_MS; elapsedMs++) {
-        const change = Math.abs(
-          getLogoRowState(rowIndex, elapsedMs).quizShare -
-            getLogoRowState(rowIndex, elapsedMs - 1).quizShare,
-        );
+    it.each(LOGO_ROWS.map((_, index) => index))(
+      "changes the colours of row %i gradually, never in one step",
+      (rowIndex) => {
+        for (let elapsedMs = 1; elapsedMs <= LOGO_ANIMATION_MS; elapsedMs++) {
+          const change = Math.abs(
+            getLogoRowState(rowIndex, elapsedMs).quizShare -
+              getLogoRowState(rowIndex, elapsedMs - 1).quizShare,
+          );
 
-        expect(change).toBeLessThanOrEqual(MAX_SHARE_PER_MS);
-      }
-    });
+          expect(change).toBeLessThanOrEqual(MAX_SHARE_PER_MS);
+        }
+      },
+    );
   });
 
   describe("given a lower row", () => {

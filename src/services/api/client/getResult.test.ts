@@ -163,13 +163,16 @@ describe("getResult()", () => {
       [[]],
       [true],
       [7],
-    ])('is not calculated when results is the text "null" or anything else: %j', async (results) => {
-      adapter.mockImplementationOnce(
-        createApiReply(200, createResultResponse(results)),
-      );
+    ])(
+      'is not calculated when results is the text "null" or anything else: %j',
+      async (results) => {
+        adapter.mockImplementationOnce(
+          createApiReply(200, createResultResponse(results)),
+        );
 
-      expect(await getResult(RESULT_ID)).toEqual(NOT_CALCULATED);
-    });
+        expect(await getResult(RESULT_ID)).toEqual(NOT_CALCULATED);
+      },
+    );
 
     it("returns the identifier it was asked for", async () => {
       adapter.mockImplementationOnce(
@@ -219,12 +222,15 @@ describe("getResult()", () => {
       ["no reply in time", createApiError(AxiosError.ETIMEDOUT)],
       ["a reply that is not a result", createApiReply(200, "<html></html>")],
       ["an empty reply", createApiReply(200)],
-    ])("is failed, without throwing and without asking again: %s", async (_, reply) => {
-      adapter.mockImplementationOnce(reply);
+    ])(
+      "is failed, without throwing and without asking again: %s",
+      async (_, reply) => {
+        adapter.mockImplementationOnce(reply);
 
-      await expect(getResult(RESULT_ID)).resolves.toEqual(FAILED);
-      expect(adapter).toHaveBeenCalledTimes(1);
-    });
+        await expect(getResult(RESULT_ID)).resolves.toEqual(FAILED);
+        expect(adapter).toHaveBeenCalledTimes(1);
+      },
+    );
 
     it("is failed when the request throws something unexpected", async () => {
       adapter.mockRejectedValueOnce(new TypeError("Unexpected"));

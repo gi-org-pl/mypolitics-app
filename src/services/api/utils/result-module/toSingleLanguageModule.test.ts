@@ -36,11 +36,14 @@ describe("toSingleLanguageModule()", () => {
     it.each([
       ["en", "Compass", "Two axes.", "Centrist"],
       ["pl", "Kompas", "Dwie osie.", "Centrowy"],
-    ])("holds each text in the language asked for: %s", (language, title, description, centre) => {
-      expect(getCopy(language, "title")).toBe(title);
-      expect(getCopy(language, "description")).toBe(description);
-      expect(getCopy(language, "label.centre")).toBe(centre);
-    });
+    ])(
+      "holds each text in the language asked for: %s",
+      (language, title, description, centre) => {
+        expect(getCopy(language, "title")).toBe(title);
+        expect(getCopy(language, "description")).toBe(description);
+        expect(getCopy(language, "label.centre")).toBe(centre);
+      },
+    );
 
     it("turns every text into the one of that language, a key the app does not know included", () => {
       expect(getCopy("en", "note")).toBe("Note");

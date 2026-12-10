@@ -23,14 +23,14 @@ describe("<AccountTermsRow />", () => {
   });
 
   describe("given no date, or one that cannot be read", () => {
-    it.each([
-      undefined,
-      "soon",
-    ])("says only that they were accepted (%j)", (date) => {
-      renderRow(date);
+    it.each([undefined, "soon"])(
+      "says only that they were accepted (%j)",
+      (date) => {
+        renderRow(date);
 
-      expect(screen.getByText("Zaakceptowany")).toBeVisible();
-    });
+        expect(screen.getByText("Zaakceptowany")).toBeVisible();
+      },
+    );
   });
 
   it("leads to the terms", () => {

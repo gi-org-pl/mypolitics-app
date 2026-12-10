@@ -19,13 +19,16 @@ describe("getLoaderCardState()", () => {
       HandInState.Sending,
       HandInState.Created,
       HandInState.Calculated,
-    ] satisfies HandInState[])("is running while the hand-in is sending, created or calculated: %s", (handIn) => {
-      for (const link of LINK_STATES) {
-        expect(
-          getLoaderCardState({ handIn, link, isReadyToLeave: false }),
-        ).toBe("running");
-      }
-    });
+    ] satisfies HandInState[])(
+      "is running while the hand-in is sending, created or calculated: %s",
+      (handIn) => {
+        for (const link of LINK_STATES) {
+          expect(
+            getLoaderCardState({ handIn, link, isReadyToLeave: false }),
+          ).toBe("running");
+        }
+      },
+    );
 
     it("is running when the run is ready to leave and the link was sent, or never asked for", () => {
       expect(

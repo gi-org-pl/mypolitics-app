@@ -116,18 +116,14 @@ describe("resultModuleResponseSchema", () => {
   });
 
   describe("given no identifier, or a blank one", () => {
-    it.each([
-      [undefined],
-      [null],
-      [""],
-      [" \n\t "],
-      [7],
-      [{}],
-    ])("does not accept the identifier %j", (id) => {
-      expect(
-        resultModuleResponseSchema.safeParse({ ...record, id }).success,
-      ).toBe(false);
-    });
+    it.each([[undefined], [null], [""], [" \n\t "], [7], [{}]])(
+      "does not accept the identifier %j",
+      (id) => {
+        expect(
+          resultModuleResponseSchema.safeParse({ ...record, id }).success,
+        ).toBe(false);
+      },
+    );
   });
 
   describe("given a position", () => {
@@ -151,18 +147,14 @@ describe("resultModuleResponseSchema", () => {
   });
 
   describe("given something that is not an object", () => {
-    it.each([
-      [undefined],
-      [null],
-      ["f0a1"],
-      [7],
-      [[]],
-      [[record]],
-    ])("does not accept %j", (response) => {
-      expect(resultModuleResponseSchema.safeParse(response).success).toBe(
-        false,
-      );
-    });
+    it.each([[undefined], [null], ["f0a1"], [7], [[]], [[record]]])(
+      "does not accept %j",
+      (response) => {
+        expect(resultModuleResponseSchema.safeParse(response).success).toBe(
+          false,
+        );
+      },
+    );
   });
 
   describe("given a column", () => {
@@ -171,16 +163,12 @@ describe("resultModuleResponseSchema", () => {
       expect(parse({ column: "start" }).column).toBe("start");
     });
 
-    it.each([
-      [null],
-      [""],
-      ["middle"],
-      ["END"],
-      [7],
-      [{}],
-    ])("reads %j as the default of the field", (column) => {
-      expect(parse({ column }).column).toBe("start");
-    });
+    it.each([[null], [""], ["middle"], ["END"], [7], [{}]])(
+      "reads %j as the default of the field",
+      (column) => {
+        expect(parse({ column }).column).toBe("start");
+      },
+    );
   });
 
   describe.each([["config"], ["copies"]])("given %s", (field) => {
@@ -334,16 +322,12 @@ describe("resultModulePairSchema", () => {
   });
 
   describe("given something that is not a pair", () => {
-    it.each([
-      [undefined],
-      [null],
-      ["title"],
-      [7],
-      [[]],
-      [["title", "Partie"]],
-    ])("does not accept %j", (pair) => {
-      expect(resultModulePairSchema.safeParse(pair).success).toBe(false);
-    });
+    it.each([[undefined], [null], ["title"], [7], [[]], [["title", "Partie"]]])(
+      "does not accept %j",
+      (pair) => {
+        expect(resultModulePairSchema.safeParse(pair).success).toBe(false);
+      },
+    );
   });
 });
 
@@ -385,15 +369,13 @@ describe("resultModuleCopySchema", () => {
   });
 
   describe("given no key, or a blank one", () => {
-    it.each([
-      [undefined],
-      [""],
-      [" \n "],
-      [7],
-    ])("does not accept the key %j", (key) => {
-      expect(
-        resultModuleCopySchema.safeParse({ key, value: "Partie" }).success,
-      ).toBe(false);
-    });
+    it.each([[undefined], [""], [" \n "], [7]])(
+      "does not accept the key %j",
+      (key) => {
+        expect(
+          resultModuleCopySchema.safeParse({ key, value: "Partie" }).success,
+        ).toBe(false);
+      },
+    );
   });
 });

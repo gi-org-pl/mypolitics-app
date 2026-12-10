@@ -28,27 +28,26 @@ describe("<QuadrantTitle />", () => {
       );
     });
 
-    it.each([
-      "#fff176",
-      "#ecf0f2",
-      "#36db8b",
-    ])("renders the dark text of the plain title on the tint of the light %s", (color) => {
-      render(
-        <QuadrantTitle
-          name="Umiarkowana zielona"
-          shortName=""
-          look="moderate"
-          color={color}
-        />,
-      );
+    it.each(["#fff176", "#ecf0f2", "#36db8b"])(
+      "renders the dark text of the plain title on the tint of the light %s",
+      (color) => {
+        render(
+          <QuadrantTitle
+            name="Umiarkowana zielona"
+            shortName=""
+            look="moderate"
+            color={color}
+          />,
+        );
 
-      expect(getTitle()).toHaveClass(
-        "bg-(--nolan-color)/10",
-        "text-gi-primary",
-      );
-      expect(getTitle()).not.toHaveClass("text-(--nolan-color)");
-      expect(getTitle().style.getPropertyValue("--nolan-color")).toBe(color);
-    });
+        expect(getTitle()).toHaveClass(
+          "bg-(--nolan-color)/10",
+          "text-gi-primary",
+        );
+        expect(getTitle()).not.toHaveClass("text-(--nolan-color)");
+        expect(getTitle().style.getPropertyValue("--nolan-color")).toBe(color);
+      },
+    );
 
     it("renders the dark text on the tint of a colour too pale to be read on it", () => {
       // The left-bottom quadrant of the identity quiz: #00d492 has about
@@ -89,23 +88,22 @@ describe("<QuadrantTitle />", () => {
       expect(getTitle()).toHaveClass("bg-(--nolan-color)", "text-white");
     });
 
-    it.each([
-      "#fff176",
-      "#ecf0f2",
-      "#36db8b",
-    ])("renders the dark text of the plain title on the light %s", (color) => {
-      render(
-        <QuadrantTitle
-          name="Skrajna zielona"
-          shortName=""
-          look="extreme"
-          color={color}
-        />,
-      );
+    it.each(["#fff176", "#ecf0f2", "#36db8b"])(
+      "renders the dark text of the plain title on the light %s",
+      (color) => {
+        render(
+          <QuadrantTitle
+            name="Skrajna zielona"
+            shortName=""
+            look="extreme"
+            color={color}
+          />,
+        );
 
-      expect(getTitle()).toHaveClass("bg-(--nolan-color)", "text-gi-primary");
-      expect(getTitle()).not.toHaveClass("text-white");
-    });
+        expect(getTitle()).toHaveClass("bg-(--nolan-color)", "text-gi-primary");
+        expect(getTitle()).not.toHaveClass("text-white");
+      },
+    );
 
     it("uses the neutral fallback without a colour", () => {
       render(<QuadrantTitle name="Zielona" shortName="" look="extreme" />);

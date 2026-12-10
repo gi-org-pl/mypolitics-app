@@ -22,11 +22,12 @@ describe("getPhaseContent()", () => {
   });
 
   describe("given a local run", () => {
-    it.each([
-      ...LOCAL_RUN_UNDRAWN_PHASES,
-    ])("draws nothing in the phase %s", (phase) => {
-      expect(getPhaseContent(phase, true)).toBeUndefined();
-    });
+    it.each([...LOCAL_RUN_UNDRAWN_PHASES])(
+      "draws nothing in the phase %s",
+      (phase) => {
+        expect(getPhaseContent(phase, true)).toBeUndefined();
+      },
+    );
 
     it("gives the usual content in any other phase", () => {
       expect(getPhaseContent("questions", true)).toBe(

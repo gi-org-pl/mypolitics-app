@@ -210,21 +210,21 @@ describe("<ResultsComparison />", () => {
             result: { ...moduleFriendResult, isCalculated: false },
           },
         ],
-      ] as [
-        string,
-        ResultLoadResult,
-      ][])("refuses it with a line saying so: it %s", async (_, load) => {
-        getResultMock.mockResolvedValue(load);
-        renderComparison();
+      ] as [string, ResultLoadResult][])(
+        "refuses it with a line saying so: it %s",
+        async (_, load) => {
+          getResultMock.mockResolvedValue(load);
+          renderComparison();
 
-        enterId(FRIEND_ID);
+          enterId(FRIEND_ID);
 
-        expect(
-          await screen.findByText("Nie znaleźliśmy takiego wyniku."),
-        ).toBeVisible();
-        expect(queryBar()).not.toBeInTheDocument();
-        expect(getField()).toHaveValue(FRIEND_ID);
-      });
+          expect(
+            await screen.findByText("Nie znaleźliśmy takiego wyniku."),
+          ).toBeVisible();
+          expect(queryBar()).not.toBeInTheDocument();
+          expect(getField()).toHaveValue(FRIEND_ID);
+        },
+      );
 
       it("lets another identifier be entered", async () => {
         getResultMock.mockResolvedValueOnce({

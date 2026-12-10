@@ -513,12 +513,15 @@ describe("useSurveySession()", () => {
     it.each([
       ["one", ["economy"]],
       ["no", []],
-    ])("starts on the first question of a quiz with %s visible category", (_count, categoryIds) => {
-      const { result } = renderSession(createQuizWithout(categoryIds));
+    ])(
+      "starts on the first question of a quiz with %s visible category",
+      (_count, categoryIds) => {
+        const { result } = renderSession(createQuizWithout(categoryIds));
 
-      expect(result.current.session.phase).toBe("questions");
-      expect(result.current.session.entries).toEqual([]);
-    });
+        expect(result.current.session.phase).toBe("questions");
+        expect(result.current.session.entries).toEqual([]);
+      },
+    );
 
     it("has nothing to pick, confirm or skip", () => {
       const { result } = renderSession(createQuizWithout(["economy"]));

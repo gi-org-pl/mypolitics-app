@@ -173,23 +173,23 @@ describe("useResultsComparison()", () => {
           result: { ...moduleFriendResult, isCalculated: false },
         },
       ],
-    ] as [
-      string,
-      ResultLoadResult,
-    ][])("refuses a result that %s", async (_, load) => {
-      getResultMock.mockResolvedValue(load);
+    ] as [string, ResultLoadResult][])(
+      "refuses a result that %s",
+      async (_, load) => {
+        getResultMock.mockResolvedValue(load);
 
-      const { result } = renderComparison();
+        const { result } = renderComparison();
 
-      act(() => result.current.enterFriendId(FRIEND_ID));
+        act(() => result.current.enterFriendId(FRIEND_ID));
 
-      await waitFor(() =>
-        expect(result.current.state).toMatchObject({
-          status: ComparisonStatus.Refused,
-          refusal: FriendRefusal.Unreadable,
-        }),
-      );
-    });
+        await waitFor(() =>
+          expect(result.current.state).toMatchObject({
+            status: ComparisonStatus.Refused,
+            refusal: FriendRefusal.Unreadable,
+          }),
+        );
+      },
+    );
   });
 
   describe("when the identifier of the taker is entered", () => {

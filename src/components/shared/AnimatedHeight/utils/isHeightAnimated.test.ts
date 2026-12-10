@@ -91,17 +91,16 @@ describe("isHeightAnimated()", () => {
   });
 
   describe("given an animation of a height that is not running", () => {
-    it.each([
-      ["paused"],
-      ["finished"],
-      ["idle"],
-    ])("is false while it is %s", (playState) => {
-      const { element } = createElement([
-        createAnimation(["height"], playState),
-      ]);
+    it.each([["paused"], ["finished"], ["idle"]])(
+      "is false while it is %s",
+      (playState) => {
+        const { element } = createElement([
+          createAnimation(["height"], playState),
+        ]);
 
-      expect(isHeightAnimated(element)).toBe(false);
-    });
+        expect(isHeightAnimated(element)).toBe(false);
+      },
+    );
   });
 
   describe("given an animation that names no properties", () => {

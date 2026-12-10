@@ -59,16 +59,19 @@ describe("sendHandIn()", () => {
     it.each([
       CreateResultOutcome.Unreachable,
       CreateResultOutcome.Refused,
-    ] satisfies CreateResultOutcome[])("ends with what the second try got, and tries no third time: %s", async (outcome) => {
-      createResultMock
-        .mockResolvedValueOnce(CreateResultOutcome.Unreachable)
-        .mockResolvedValueOnce(outcome);
+    ] satisfies CreateResultOutcome[])(
+      "ends with what the second try got, and tries no third time: %s",
+      async (outcome) => {
+        createResultMock
+          .mockResolvedValueOnce(CreateResultOutcome.Unreachable)
+          .mockResolvedValueOnce(outcome);
 
-      await expect(
-        sendHandIn(INPUT, new AbortController().signal),
-      ).resolves.toBe(outcome);
-      expect(createResultMock).toHaveBeenCalledTimes(2);
-    });
+        await expect(
+          sendHandIn(INPUT, new AbortController().signal),
+        ).resolves.toBe(outcome);
+        expect(createResultMock).toHaveBeenCalledTimes(2);
+      },
+    );
   });
 
   describe("given a refused hand-in", () => {

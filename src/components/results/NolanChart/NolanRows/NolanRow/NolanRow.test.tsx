@@ -238,25 +238,30 @@ describe("<NolanRow />", () => {
     it.each([
       ["horizontal", SIDE_ARROW_ICONS.horizontal],
       ["vertical", SIDE_ARROW_ICONS.vertical],
-    ] as const)("draws on the caps of the %s axis the arrows of their sides, not the orientations' icons", (direction, icons) => {
-      renderWithI18n(
-        <NolanRow
-          axis={axis}
-          direction={direction}
-          coordinate={-0.54}
-          lean="start"
-        />,
-      );
+    ] as const)(
+      "draws on the caps of the %s axis the arrows of their sides, not the orientations' icons",
+      (direction, icons) => {
+        renderWithI18n(
+          <NolanRow
+            axis={axis}
+            direction={direction}
+            coordinate={-0.54}
+            lean="start"
+          />,
+        );
 
-      for (const side of ["start", "end"] as const) {
-        expect(
-          screen.getByTestId(`universal-axis-cap-${side}`).querySelector("img"),
-        ).toHaveAttribute("src", icons[side]);
-      }
-      expect(axis.start.entry.orientation.imageUrl).toBe(
-        "https://example.com/left.svg",
-      );
-    });
+        for (const side of ["start", "end"] as const) {
+          expect(
+            screen
+              .getByTestId(`universal-axis-cap-${side}`)
+              .querySelector("img"),
+          ).toHaveAttribute("src", icons[side]);
+        }
+        expect(axis.start.entry.orientation.imageUrl).toBe(
+          "https://example.com/left.svg",
+        );
+      },
+    );
   });
 
   describe("when the arrow of a side is pressed", () => {

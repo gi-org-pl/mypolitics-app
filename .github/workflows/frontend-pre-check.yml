@@ -15,7 +15,15 @@ on:
   pull_request:
     # edited: the description carries the design comparison the reviewer
     # checks, and a new base branch changes the diff (see the job's if).
-    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft, edited]
+    types:
+      [
+        opened,
+        synchronize,
+        reopened,
+        ready_for_review,
+        converted_to_draft,
+        edited,
+      ]
   # A review derives the check of the head again from the stored result, with
   # no new review: an approval of the head turns "needs a person" green.
   pull_request_review:

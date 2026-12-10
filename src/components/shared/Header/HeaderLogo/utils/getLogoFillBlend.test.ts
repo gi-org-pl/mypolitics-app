@@ -27,13 +27,14 @@ describe("getLogoFillBlend()", () => {
   });
 
   describe("given either end of the way", () => {
-    it.each([
-      -0.5, 0, 1, 1.5,
-    ])("has no blend at a share of %d, only the class", (share) => {
-      expect(
-        getLogoFillBlend({ fromClassName: FROM, toClassName: TO, share }),
-      ).toBeUndefined();
-    });
+    it.each([-0.5, 0, 1, 1.5])(
+      "has no blend at a share of %d, only the class",
+      (share) => {
+        expect(
+          getLogoFillBlend({ fromClassName: FROM, toClassName: TO, share }),
+        ).toBeUndefined();
+      },
+    );
   });
 
   describe("given two equal classes", () => {

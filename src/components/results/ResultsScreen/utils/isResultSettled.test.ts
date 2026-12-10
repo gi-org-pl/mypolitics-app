@@ -19,11 +19,11 @@ describe("isResultSettled()", () => {
   });
 
   describe("given a read that found no result, or failed", () => {
-    it.each([
-      [ResultLoadStatus.NotFound],
-      [ResultLoadStatus.Failed],
-    ] as const)("says yes: %s", (status) => {
-      expect(isResultSettled({ status })).toBe(true);
-    });
+    it.each([[ResultLoadStatus.NotFound], [ResultLoadStatus.Failed]] as const)(
+      "says yes: %s",
+      (status) => {
+        expect(isResultSettled({ status })).toBe(true);
+      },
+    );
   });
 });

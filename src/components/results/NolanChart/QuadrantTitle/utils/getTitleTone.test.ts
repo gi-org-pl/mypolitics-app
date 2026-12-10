@@ -16,14 +16,12 @@ describe("getTitleTone()", () => {
       expect(getTitleTone("moderate", "#1e3a8a")).toBe("colored");
     });
 
-    it.each([
-      "#00d492",
-      "#36db8b",
-      "#fff176",
-      "#e43235",
-    ])("writes it in the primary colour on the tint of %s, which has less", (color) => {
-      expect(getTitleTone("moderate", color)).toBe("light");
-    });
+    it.each(["#00d492", "#36db8b", "#fff176", "#e43235"])(
+      "writes it in the primary colour on the tint of %s, which has less",
+      (color) => {
+        expect(getTitleTone("moderate", color)).toBe("light");
+      },
+    );
 
     it("reads a colour of three digits as six", () => {
       expect(getTitleTone("moderate", "#0d9")).toBe("light");
@@ -36,12 +34,12 @@ describe("getTitleTone()", () => {
       expect(getTitleTone("extreme", "#8443e9")).toBe("colored");
     });
 
-    it.each([
-      "#00d492",
-      "#fff176",
-    ])("writes it in the primary colour on %s, where white has less", (color) => {
-      expect(getTitleTone("extreme", color)).toBe("light");
-    });
+    it.each(["#00d492", "#fff176"])(
+      "writes it in the primary colour on %s, where white has less",
+      (color) => {
+        expect(getTitleTone("extreme", color)).toBe("light");
+      },
+    );
 
     it("keeps white on a colour where neither has 4.5:1 and white reads better", () => {
       // #e43235 has 4.4:1 with white and 2.6:1 with the primary colour.

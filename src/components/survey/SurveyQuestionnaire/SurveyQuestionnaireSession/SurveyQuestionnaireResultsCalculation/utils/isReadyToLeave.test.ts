@@ -13,15 +13,18 @@ describe("isReadyToLeave()", () => {
       HandInState.Created,
       HandInState.NotSaved,
       HandInState.NotReady,
-    ] satisfies HandInState[])("is not ready before the result is calculated: %s", (handIn) => {
-      expect(
-        isReadyToLeave({
-          handIn,
-          link: ResultLinkState.None,
-          hasStayedLongEnough: true,
-        }),
-      ).toBe(false);
-    });
+    ] satisfies HandInState[])(
+      "is not ready before the result is calculated: %s",
+      (handIn) => {
+        expect(
+          isReadyToLeave({
+            handIn,
+            link: ResultLinkState.None,
+            hasStayedLongEnough: true,
+          }),
+        ).toBe(false);
+      },
+    );
   });
 
   describe("given a calculated result", () => {
@@ -49,14 +52,17 @@ describe("isReadyToLeave()", () => {
       ResultLinkState.None,
       ResultLinkState.Accepted,
       ResultLinkState.NotSent,
-    ] satisfies ResultLinkState[])("is ready when the result is calculated, the link has ended or was never asked for, and the stay is over: %s", (link) => {
-      expect(
-        isReadyToLeave({
-          handIn: HandInState.Calculated,
-          link,
-          hasStayedLongEnough: true,
-        }),
-      ).toBe(true);
-    });
+    ] satisfies ResultLinkState[])(
+      "is ready when the result is calculated, the link has ended or was never asked for, and the stay is over: %s",
+      (link) => {
+        expect(
+          isReadyToLeave({
+            handIn: HandInState.Calculated,
+            link,
+            hasStayedLongEnough: true,
+          }),
+        ).toBe(true);
+      },
+    );
   });
 });

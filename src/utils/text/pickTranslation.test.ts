@@ -24,12 +24,12 @@ describe("pickTranslation()", () => {
       expect(pickTranslation({ pl: "Partie" }, "en")).toBe("Partie");
     });
 
-    it.each([
-      [""],
-      ["   "],
-    ])("falls back to Polish when the text of that language is %j", (en) => {
-      expect(pickTranslation({ pl: "Partie", en }, "en")).toBe("Partie");
-    });
+    it.each([[""], ["   "]])(
+      "falls back to Polish when the text of that language is %j",
+      (en) => {
+        expect(pickTranslation({ pl: "Partie", en }, "en")).toBe("Partie");
+      },
+    );
 
     it("falls back to Polish for a language named like something every object has", () => {
       expect(pickTranslation(TITLE, "constructor")).toBe("Tożsamość");
@@ -42,13 +42,13 @@ describe("pickTranslation()", () => {
       expect(pickTranslation({ pl: " Partie " }, "en")).toBe("Partie");
     });
 
-    it.each([
-      [""],
-      ["   "],
-    ])("returns nothing when the Polish text is %j", (pl) => {
-      expect(pickTranslation({ pl }, "en")).toBeUndefined();
-      expect(pickTranslation({ pl }, "pl")).toBeUndefined();
-    });
+    it.each([[""], ["   "]])(
+      "returns nothing when the Polish text is %j",
+      (pl) => {
+        expect(pickTranslation({ pl }, "en")).toBeUndefined();
+        expect(pickTranslation({ pl }, "pl")).toBeUndefined();
+      },
+    );
   });
 
   describe("given no text", () => {

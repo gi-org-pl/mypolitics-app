@@ -653,16 +653,15 @@ describe("resolveResult()", () => {
   });
 
   describe("a record that cannot be drawn", () => {
-    it.each<ResultModuleType>([
-      "single_axis",
-      "archetype",
-      "traits",
-    ])("leaves out a %s record with no shown orientation left", (type) => {
-      expect(resolveRecord(type, { orientationIds: [] })).toBeUndefined();
-      expect(
-        resolveRecord(type, { orientationIds: ["anarchist", "secret"] }),
-      ).toBeUndefined();
-    });
+    it.each<ResultModuleType>(["single_axis", "archetype", "traits"])(
+      "leaves out a %s record with no shown orientation left",
+      (type) => {
+        expect(resolveRecord(type, { orientationIds: [] })).toBeUndefined();
+        expect(
+          resolveRecord(type, { orientationIds: ["anarchist", "secret"] }),
+        ).toBeUndefined();
+      },
+    );
 
     it("leaves out a horizontal bar record whose selection leaves nothing", () => {
       expect(

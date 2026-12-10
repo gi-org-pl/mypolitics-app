@@ -355,27 +355,23 @@ describe("<HomePage />", () => {
 
     // A backstop above the wait for the dialog: every card draws its
     // generated background, so a query over the whole page takes a while.
-    it(
-      "asks them to sign in, saying the quiz is kept on the account",
-      {
-        timeout: 15_000,
-      },
-      async () => {
-        renderPage();
+    it("asks them to sign in, saying the quiz is kept on the account", {
+      timeout: 15_000,
+    }, async () => {
+      renderPage();
 
-        fireEvent.click(screen.getByRole("button", { name: "Otwórz edytor" }));
+      fireEvent.click(screen.getByRole("button", { name: "Otwórz edytor" }));
 
-        const dialog = await screen.findByRole(
-          "dialog",
-          { name: "Najpierw zaloguj się" },
-          { timeout: 10_000 },
-        );
+      const dialog = await screen.findByRole(
+        "dialog",
+        { name: "Najpierw zaloguj się" },
+        { timeout: 10_000 },
+      );
 
-        expect(dialog).toHaveAccessibleDescription(
-          "Quiz zapiszemy na Twoim koncie. Pierwsze logowanie je zakłada.",
-        );
-      },
-    );
+      expect(dialog).toHaveAccessibleDescription(
+        "Quiz zapiszemy na Twoim koncie. Pierwsze logowanie je zakłada.",
+      );
+    });
   });
 
   describe("when a signed-in person opens the editor", () => {

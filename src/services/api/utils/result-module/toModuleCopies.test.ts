@@ -45,13 +45,11 @@ describe("toModuleCopies()", () => {
   });
 
   describe("given something that is not a list", () => {
-    it.each([
-      [undefined],
-      [null],
-      ["title"],
-      [{ title: "Partie" }],
-    ])("holds no texts for %j", (pairs) => {
-      expect(toModuleCopies(pairs)).toStrictEqual({});
-    });
+    it.each([[undefined], [null], ["title"], [{ title: "Partie" }]])(
+      "holds no texts for %j",
+      (pairs) => {
+        expect(toModuleCopies(pairs)).toStrictEqual({});
+      },
+    );
   });
 });

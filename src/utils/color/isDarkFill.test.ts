@@ -21,14 +21,11 @@ describe("isDarkFill()", () => {
   });
 
   describe("given a colour of the frame or a light one", () => {
-    it.each([
-      "#eb5760",
-      "#57bfeb",
-      "#36db8b",
-      "#8443e9",
-      "#fff176",
-    ])("returns false for %s", (color) => {
-      expect(isDarkFill(color)).toBe(false);
-    });
+    it.each(["#eb5760", "#57bfeb", "#36db8b", "#8443e9", "#fff176"])(
+      "returns false for %s",
+      (color) => {
+        expect(isDarkFill(color)).toBe(false);
+      },
+    );
   });
 });
