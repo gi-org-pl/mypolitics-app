@@ -18,6 +18,8 @@ export const toQuizFilterParams = (filters: QuizFilters): URLSearchParams => {
     params.set(QUIZ_FILTER_PARAMS.category, filters.category);
   if (filters.resultKinds.length > 0)
     params.set(QUIZ_FILTER_PARAMS.resultKinds, filters.resultKinds.join(","));
+  if (filters.tags.length > 0)
+    params.set(QUIZ_FILTER_PARAMS.tags, filters.tags.join(","));
   if (filters.lengths.length > 0)
     params.set(QUIZ_FILTER_PARAMS.lengths, filters.lengths.join(","));
   if (filters.sort !== DEFAULT_QUIZ_FILTERS.sort)

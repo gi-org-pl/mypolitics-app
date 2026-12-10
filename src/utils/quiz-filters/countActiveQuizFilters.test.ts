@@ -11,17 +11,18 @@ describe("countActiveQuizFilters()", () => {
     });
   });
 
-  describe("given result kinds and lengths, a search, a tab and an order", () => {
-    it("counts the result kinds and the lengths only", () => {
+  describe("given result kinds, tags and lengths, a search, a tab and an order", () => {
+    it("counts the result kinds, the tags and the lengths only", () => {
       expect(
         countActiveQuizFilters({
           query: "lata",
           category: "social",
           resultKinds: ["identity", "party"],
+          tags: ["history"],
           lengths: ["long"],
           sort: "newest",
         }),
-      ).toBe(3);
+      ).toBe(4);
     });
   });
 });

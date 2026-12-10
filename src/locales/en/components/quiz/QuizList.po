@@ -26,6 +26,9 @@ msgstr "{count, plural, one {# quiz} other {# quizzes}}"
 msgid "{0, plural, one {Pasuje # quiz} few {Pasują # quizy} many {Pasuje # quizów} other {Pasuje # quizu}}"
 msgstr "{0, plural, one {# quiz matches} other {# quizzes match}}"
 
+msgid "Temat"
+msgstr "Topic"
+
 msgid "Wyczyść filtry"
 msgstr "Clear filters"
 

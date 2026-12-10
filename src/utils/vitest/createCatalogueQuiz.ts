@@ -2,8 +2,8 @@ import type { QuizCatalogueEntry } from "@/types/quiz-catalogue";
 
 import { createMessage } from "./createMessage";
 
-// A quiz of the catalogue for a test: a social quiz with three orientations
-// and every fact, with any field replaced; `name` is the plain text of its
+// A quiz of the catalogue for a test: a social quiz about society with three
+// orientations and every fact, with any field replaced; `name` is the plain text of its
 // name.
 export const createCatalogueQuiz = ({
   name = "Quiz Tożsamościowy",
@@ -14,6 +14,7 @@ export const createCatalogueQuiz = ({
   slug: "mypolitics",
   name: createMessage(name),
   category: "social",
+  tags: ["society"],
   questionCount: 102,
   minutes: 15,
   takers: 398_053,

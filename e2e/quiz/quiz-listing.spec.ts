@@ -42,6 +42,9 @@ const ALL_QUIZZES = [
 const IDENTITY_FILTER = /^Tożsamość/;
 const IDENTITY_CHIP = "Usuń filtr Wynik: Tożsamość";
 const IDENTITY_QUIZZES = ["Quiz Tożsamościowy"];
+const HISTORY_FILTER = /^Historia/;
+const HISTORY_CHIP = "Usuń filtr Temat: Historia";
+const HISTORY_QUIZZES = ["Polskie Lata 90.", "Kraje starożytne"];
 const MISSING_SEARCH = "kompas gospodarczy";
 const CLEAR_ALL = "Wyczyść wyszukiwanie i filtry";
 // What React reports when the first render in the browser differs from the
@@ -139,6 +142,34 @@ test.describe("Feature: The list of all quizzes", () => {
         main.getByRole("button", { name: IDENTITY_CHIP }),
       ).toHaveCount(0);
       await expectListedQuizzes(page, ALL_QUIZZES);
+    });
+  });
+
+  test("Scenario: A visitor narrows all quizzes to a topic", async ({
+    page,
+  }) => {
+    const main = page.getByRole("main");
+
+    await test.step("Given a user opens the list of all quizzes", async () => {
+      await page.setViewportSize(LAPTOP_WINDOW.size);
+      await openPage(page, LIST_PATH);
+    });
+
+    await test.step("When they choose a topic in the filters", async () => {
+      await main.getByRole("button", { name: FILTERS }).click();
+      await main
+        .getByRole("group", { name: FILTERS })
+        .getByRole("button", { name: HISTORY_FILTER })
+        .click();
+      await main.getByRole("button", { name: /^Pokaż/ }).click();
+    });
+
+    await test.step("Then the address holds it, a chip names it and only the quizzes of the topic are listed", async () => {
+      await expect(page).toHaveURL(`${LIST_PATH}?temat=history`);
+      await expect(
+        main.getByRole("button", { name: HISTORY_CHIP }),
+      ).toBeVisible();
+      await expectListedQuizzes(page, HISTORY_QUIZZES);
     });
   });
 
