@@ -2,25 +2,31 @@ import { Input } from "@gi-org-pl/athena";
 import { useLingui } from "@lingui/react/macro";
 
 import searchIcon from "@/assets/icons/search.svg";
+import { FilterChips } from "@/components/shared/FilterChips/FilterChips";
 import { PillTabs } from "@/components/shared/PillTabs/PillTabs";
 import { ICON_MASK_CLASS_NAME } from "@/constants/icon";
 import { getTabPanelIdentity } from "@/utils/dom/getTabPanelIdentity";
+import { toQuizTag } from "@/utils/quiz-tags/toQuizTag";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 
 import type { AdminQuizListProps } from "./AdminQuizList.types";
 import { AdminQuizListBody } from "./AdminQuizListBody/AdminQuizListBody";
 import { toQuizFilterTabs } from "./utils/toQuizFilterTabs";
+import { toQuizTagChips } from "./utils/toQuizTagChips";
 
 // The quizzes of the panel: the filters by status as pills - what waits for
-// a review first, with its count - a search by title within the page, and
-// the page of the review queue the filter asks for.
+// a review first, with its count - a search by title within the page, the
+// topics as chips, one at a time, and the page of the review queue the
+// filters ask for.
 export const AdminQuizList = ({
   outcome,
   isUpdating = false,
   filter,
+  tag,
   search,
   waitingCount,
   onFilterChange,
+  onTagChange,
   onSearchChange,
   onPageChange,
   onRetry,
@@ -56,6 +62,12 @@ export const AdminQuizList = ({
           />
         </div>
       </div>
+      <FilterChips
+        label={t`Temat`}
+        chips={toQuizTagChips((label) => i18n._(label))}
+        value={tag}
+        onChange={(chosen) => onTagChange(toQuizTag(chosen))}
+      />
       <div role="tabpanel" id={panel.id} aria-labelledby={panel.labelledBy}>
         <AdminQuizListBody
           outcome={outcome}

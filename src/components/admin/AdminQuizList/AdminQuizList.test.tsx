@@ -31,6 +31,7 @@ const LISTED: ReviewQueueOutcome = {
 const renderList = (props: Partial<AdminQuizListProps> = {}) => {
   const handlers = {
     onFilterChange: vi.fn(),
+    onTagChange: vi.fn(),
     onSearchChange: vi.fn(),
     onPageChange: vi.fn(),
     onRetry: vi.fn(),
@@ -70,6 +71,23 @@ describe("<AdminQuizList />", () => {
       expect(
         screen.getByRole("tab", { name: "Do sprawdzenia" }),
       ).toBeInTheDocument();
+    });
+  });
+
+  describe("when a topic is chosen and taken back", () => {
+    it("asks for it, then for every topic", () => {
+      const { onTagChange } = renderList({ tag: "history" });
+
+      expect(screen.getByRole("button", { name: "Historia" })).toHaveAttribute(
+        "aria-pressed",
+        "true",
+      );
+
+      fireEvent.click(screen.getByRole("button", { name: "Kultura" }));
+      fireEvent.click(screen.getByRole("button", { name: "Wszystkie" }));
+
+      expect(onTagChange).toHaveBeenNthCalledWith(1, "culture");
+      expect(onTagChange).toHaveBeenNthCalledWith(2, undefined);
     });
   });
 

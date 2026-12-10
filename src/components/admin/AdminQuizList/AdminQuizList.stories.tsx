@@ -8,6 +8,7 @@ import type {
   ReviewQueueItem,
   ReviewQueueOutcome,
 } from "@/types/admin";
+import type { QuizTag } from "@/types/quiz-tags";
 
 import { AdminQuizList } from "./AdminQuizList";
 
@@ -73,14 +74,17 @@ const meta: Meta<typeof AdminQuizList> = {
   ],
   render: (args) => {
     const [filter, setFilter] = useState<AdminQuizFilter>(args.filter);
+    const [tag, setTag] = useState<QuizTag | undefined>(args.tag);
     const [search, setSearch] = useState(args.search);
 
     return (
       <AdminQuizList
         {...args}
         filter={filter}
+        tag={tag}
         search={search}
         onFilterChange={setFilter}
+        onTagChange={setTag}
         onSearchChange={setSearch}
       />
     );
@@ -140,3 +144,6 @@ export const Failed: Story = {
 export const Loading: Story = {
   args: { outcome: undefined, waitingCount: undefined },
 };
+
+// The quizzes of one topic, chosen among the chips.
+export const WithTopic: Story = { args: { tag: "local-government" } };

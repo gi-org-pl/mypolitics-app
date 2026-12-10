@@ -28,5 +28,8 @@ msgstr "No quizzes"
 msgid "Nic nie pasuje do wyszukiwania"
 msgstr "Nothing matches the search"
 
+msgid "Temat"
+msgstr "Topic"
+
 msgid "Status quizów"
 msgstr "Quiz status"

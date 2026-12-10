@@ -54,6 +54,38 @@ test.describe("Feature: The quizzes of the moderation panel", () => {
     });
   });
 
+  test("Scenario: A reviewer narrows the quizzes to a topic", async ({
+    page,
+  }) => {
+    await test.step("Given a reviewer signed in with Google and two quizzes in review, one about local government", async () => {
+      await mockAdminApi(page, REVIEWER_ACCOUNT);
+      await page.goto("/admin/quizzes");
+      await expect(
+        page.getByRole("link", { name: /Jak oszczędzać wodę w mieście\?/ }),
+      ).toBeVisible();
+    });
+
+    await test.step("When they choose the topic", async () => {
+      await page
+        .getByRole("group", { name: "Temat" })
+        .getByRole("button", { name: "Samorząd" })
+        .click();
+    });
+
+    await test.step("Then the address keeps it and only the quiz of the topic is listed", async () => {
+      await expect(page).toHaveURL(/\/admin\/quizzes\?temat=local-government$/);
+      await expect(
+        page.getByRole("link", { name: /Budżet obywatelski mojej gminy/ }),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("link", { name: /Jak oszczędzać wodę w mieście\?/ }),
+      ).toHaveCount(0);
+      await expect(
+        page.getByRole("tab", { name: "Do sprawdzenia (2)" }),
+      ).toBeVisible();
+    });
+  });
+
   test("Scenario: An admin goes through the pages of what waits", async ({
     page,
   }) => {

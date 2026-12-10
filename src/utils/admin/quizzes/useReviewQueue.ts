@@ -4,7 +4,7 @@ import { ADMIN_QUIZ_PAGE_SIZE } from "@/constants/admin";
 import { getAdminHttpClient } from "@/services/admin/client/getAdminHttpClient";
 import { listReviewQueue } from "@/services/admin/client/listReviewQueue";
 import type {
-  AdminQuizFilter,
+  AdminQuizFilters,
   ReviewQueueOutcome,
   ReviewQueueQuery,
 } from "@/types/admin";
@@ -14,16 +14,16 @@ import { toAdminQuizStatuses } from "./toAdminQuizStatuses";
 const readQueue = (query: ReviewQueueQuery, signal: AbortSignal) =>
   listReviewQueue(getAdminHttpClient(), query, signal);
 
-// The page of the review queue the filter and the page of the list ask for,
-// with titles in the language of the page, read again when one of them
-// changes and on a retry. While another page of the same filter is read, the
-// last page read stays, marked as updating; with nothing of that filter
-// listed yet (the first reading, another filter, or a failure) the outcome
-// is undefined, so a listed outcome is always one of the filter asked for.
-// A reading that is left is cancelled and its answer ignored.
+// The page of the review queue the filter, the topic and the page of the
+// list ask for - the topic as ?tags= - with titles in the language of the
+// page, read again when one of them changes and on a retry. While another
+// page of the same filter and topic is read, the last page read stays,
+// marked as updating; with nothing of them listed yet (the first reading,
+// another filter or topic, or a failure) the outcome is undefined, so a
+// listed outcome is always one of the filter and topic asked for. A reading
+// that is left is cancelled and its answer ignored.
 export const useReviewQueue = (
-  filter: AdminQuizFilter,
-  page: number,
+  { filter, tag, page }: Pick<AdminQuizFilters, "filter" | "tag" | "page">,
   language: string,
   load: (
     query: ReviewQueueQuery,
@@ -37,10 +37,11 @@ export const useReviewQueue = (
   const [attempt, setAttempt] = useState(0);
   const [read, setRead] = useState<{
     key: string;
-    filter: AdminQuizFilter;
+    scope: string;
     outcome: ReviewQueueOutcome;
   }>();
-  const key = JSON.stringify([filter, page, language, attempt]);
+  const scope = JSON.stringify([filter, tag]);
+  const key = JSON.stringify([filter, tag, page, language, attempt]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -48,24 +49,25 @@ export const useReviewQueue = (
     load(
       {
         statuses: toAdminQuizStatuses(filter),
+        tags: tag && [tag],
         language,
         page,
         pageSize: ADMIN_QUIZ_PAGE_SIZE,
       },
       controller.signal,
     ).then((outcome) => {
-      if (!controller.signal.aborted) setRead({ key, filter, outcome });
+      if (!controller.signal.aborted) setRead({ key, scope, outcome });
     });
 
     return () => controller.abort();
-  }, [load, key, filter, page, language]);
+  }, [load, key, scope, filter, tag, page, language]);
 
   const retry = useCallback(() => setAttempt((count) => count + 1), []);
 
   if (read?.key === key)
     return { outcome: read.outcome, isUpdating: false, retry };
 
-  return read?.outcome.kind === "listed" && read.filter === filter
+  return read?.outcome.kind === "listed" && read.scope === scope
     ? { outcome: read.outcome, isUpdating: true, retry }
     : { outcome: undefined, isUpdating: false, retry };
 };

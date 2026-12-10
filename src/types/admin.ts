@@ -1,4 +1,5 @@
 import type { Account } from "@/types/auth";
+import type { QuizTag } from "@/types/quiz-tags";
 import type { Survey } from "@/types/survey";
 
 // Whether the person may use the moderation panel. The quiz review of the
@@ -109,9 +110,11 @@ export type AdminQuizFilter =
   | "closed"
   | "all";
 
-// The filter, the search and the page of the quiz list, kept in the address.
+// The filter, the topic, the search and the page of the quiz list, kept in
+// the address.
 export interface AdminQuizFilters {
   filter: AdminQuizFilter;
+  tag?: QuizTag; // the topic the quizzes must have; none: any
   search: string; // within the page shown: the queue has no search
   page: number; // from 1
 }

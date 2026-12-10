@@ -62,6 +62,20 @@ describe("useWaitingQuizCount()", () => {
     });
   });
 
+  describe("given what waits, of one topic", () => {
+    it("asks the queue for every quiz that waits, not the total of the topic", async () => {
+      const load = vi.fn<Load>().mockResolvedValue(9);
+      const { result } = renderHook(() =>
+        useWaitingQuizCount(
+          { filter: "in-review", tag: "history", outcome: listed(2) },
+          load,
+        ),
+      );
+
+      await waitFor(() => expect(result.current).toBe(9));
+    });
+  });
+
   describe("given what waits, still read or failed, with no count known", () => {
     it.each<[string, ReviewQueueOutcome | undefined]>([
       ["being read", undefined],

@@ -68,7 +68,10 @@ describe("the /admin/quizzes page", () => {
     it("reads the first page of what waits, in the language of the page, with its count", () => {
       renderAt("/admin/quizzes");
 
-      expect(useReviewQueue).toHaveBeenCalledWith("in-review", 1, "pl");
+      expect(useReviewQueue).toHaveBeenCalledWith(
+        { filter: "in-review", page: 1 },
+        "pl",
+      );
       expect(useWaitingQuizCount).toHaveBeenCalledWith({
         filter: "in-review",
         outcome: listed(),
@@ -85,7 +88,10 @@ describe("the /admin/quizzes page", () => {
       answer(listed(2));
       renderAt("/admin/quizzes?status=all&q=podatk&page=2");
 
-      expect(useReviewQueue).toHaveBeenCalledWith("all", 2, "pl");
+      expect(useReviewQueue).toHaveBeenCalledWith(
+        { filter: "all", page: 2 },
+        "pl",
+      );
       expect(screen.getByRole("link")).toHaveTextContent("Quiz o podatkach");
       expect(
         screen.getByRole("searchbox", { name: "Szukaj quizu" }),
@@ -111,6 +117,37 @@ describe("the /admin/quizzes page", () => {
       fireEvent.click(screen.getByRole("tab", { name: "Opublikowane" }));
 
       expect(router.state.location.search).toBe("?status=approved&q=quiz");
+    });
+  });
+
+  describe("given a topic in the address", () => {
+    it("reads the quizzes of that topic and counts what waits apart", () => {
+      renderAt("/admin/quizzes?temat=history");
+
+      expect(useReviewQueue).toHaveBeenCalledWith(
+        { filter: "in-review", tag: "history", page: 1 },
+        "pl",
+      );
+      expect(useWaitingQuizCount).toHaveBeenCalledWith({
+        filter: "in-review",
+        tag: "history",
+        outcome: listed(),
+      });
+      expect(screen.getByRole("button", { name: "Historia" })).toHaveAttribute(
+        "aria-pressed",
+        "true",
+      );
+    });
+  });
+
+  describe("when a topic is chosen", () => {
+    it("puts it in the address, from the first page", () => {
+      const router = renderAt("/admin/quizzes?page=2");
+
+      fireEvent.click(screen.getByRole("button", { name: "Wybory" }));
+
+      expect(router.state.location.search).toBe("?temat=elections");
+      expect(router.state.historyAction).toBe("PUSH");
     });
   });
 

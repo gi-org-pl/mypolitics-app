@@ -27,6 +27,13 @@ describe("toAdminQuizFilters()", () => {
     });
   });
 
+  describe("given a topic", () => {
+    it("keeps a tag of the dictionary and drops any other text", () => {
+      expect(read("temat=history").tag).toBe("history");
+      expect(read("temat=Historia").tag).toBeUndefined();
+    });
+  });
+
   describe("given a search and a page", () => {
     it("reads both", () => {
       expect(read("status=draft&q=gmina&page=3")).toEqual({
