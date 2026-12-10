@@ -25,7 +25,11 @@ export const HeaderNav = ({
         <HeaderNavItem
           key={entry.key}
           entry={entry}
-          isActive={pathname === entry.path}
+          isActive={
+            entry.isCurrent
+              ? entry.isCurrent(pathname)
+              : pathname === entry.path
+          }
           onNavigate={onNavigate}
         />
       ))}

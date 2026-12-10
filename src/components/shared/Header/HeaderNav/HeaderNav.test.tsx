@@ -38,7 +38,7 @@ describe("<HeaderNav />", () => {
       ).toBeInTheDocument();
     });
 
-    it("links to debates, polls and quizzes", () => {
+    it("links to debates, polls, quizzes and Edu", () => {
       renderNav();
 
       const navigation = screen.getByRole("navigation");
@@ -52,6 +52,9 @@ describe("<HeaderNav />", () => {
       expect(
         within(navigation).getByRole("link", { name: "Quizy" }),
       ).toHaveAttribute("href", PATHS.quizzes);
+      expect(
+        within(navigation).getByRole("link", { name: "Edu" }),
+      ).toHaveAttribute("href", PATHS.edu);
     });
   });
 
@@ -77,18 +80,18 @@ describe("<HeaderNav />", () => {
   });
 
   describe("given the bar variant", () => {
-    it("lists debates first and quizzes last", () => {
+    it("lists debates first and Edu last", () => {
       renderNav({ variant: "bar" });
 
-      expect(getLinkNames()).toEqual(["Debaty", "Sondaże", "Quizy"]);
+      expect(getLinkNames()).toEqual(["Debaty", "Sondaże", "Quizy", "Edu"]);
     });
   });
 
   describe("given the menu variant", () => {
-    it("lists quizzes first and debates last", () => {
+    it("lists Edu first and debates last", () => {
       renderNav({ variant: "menu" });
 
-      expect(getLinkNames()).toEqual(["Quizy", "Sondaże", "Debaty"]);
+      expect(getLinkNames()).toEqual(["Edu", "Quizy", "Sondaże", "Debaty"]);
     });
   });
 
@@ -121,6 +124,27 @@ describe("<HeaderNav />", () => {
       expect(screen.getAllByRole("link", { current: "page" })).toEqual([
         screen.getByRole("link", { name: "Quizy" }),
       ]);
+    });
+  });
+
+  describe("given the educational section", () => {
+    it.each([PATHS.edu, PATHS.eduGuide, PATHS.eduSurvey])(
+      "marks only Edu as the current page on %s",
+      (path) => {
+        renderNav({}, path);
+
+        expect(screen.getAllByRole("link", { current: "page" })).toEqual([
+          screen.getByRole("link", { name: "Edu" }),
+        ]);
+      },
+    );
+
+    it("does not mark Edu on an address that only starts with the same letters", () => {
+      renderNav({}, "/educated");
+
+      expect(
+        screen.queryByRole("link", { current: "page" }),
+      ).not.toBeInTheDocument();
     });
   });
 

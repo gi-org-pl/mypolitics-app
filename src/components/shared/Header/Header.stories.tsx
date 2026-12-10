@@ -84,6 +84,12 @@ export const ActiveQuizy: Story = {
   },
 };
 
+export const ActiveEdu: Story = {
+  args: {
+    initialPath: PATHS.eduGuide,
+  },
+};
+
 export const MenuOpen: Story = {
   args: {
     initialPath: PATHS.quizzes,
