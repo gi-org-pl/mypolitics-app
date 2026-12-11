@@ -13,7 +13,7 @@ const orientation = (
 ): ApiOrientationRequest => ({
   id,
   type: "IDEOLOGY",
-  generalName: { pl: id },
+  generalName: { pl: `Orientacja ${id}` },
   description: { pl: "" },
   color,
   linkedOrientations,
@@ -72,7 +72,7 @@ describe("writeOrientations()", () => {
           route: `PUT ${BASE}/api-o1`,
           body: {
             type: "IDEOLOGY",
-            generalName: { pl: "o1" },
+            generalName: { pl: "Orientacja o1" },
             description: { pl: "" },
             color: "#000000",
             linkedOrientations: ["api-o2"],

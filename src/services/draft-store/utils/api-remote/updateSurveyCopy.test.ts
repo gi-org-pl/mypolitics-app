@@ -275,8 +275,8 @@ describe("updateSurveyCopy()", () => {
       expect(requests.map(({ route }) => route)).toEqual([
         "PUT /v1/survey/s1/categories/api-c1",
         "POST /v1/survey/s1/categories",
-        "PUT /v1/survey/s1/orientations/api-o1",
         "POST /v1/survey/s1/orientations",
+        "PUT /v1/survey/s1/orientations/api-o1",
         "PUT /v1/survey/s1/questions/api-q1",
         "DELETE /v1/survey/s1/orientations/api-o2",
         "DELETE /v1/survey/s1/categories/api-c2",
