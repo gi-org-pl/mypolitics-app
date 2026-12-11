@@ -77,6 +77,7 @@ export interface ReviewQueueQuery {
   statuses?: readonly SurveyReviewStatus[];
   type?: SurveyType;
   tags?: string[];
+  search?: string; // the title contains it, ignoring case and diacritics
   language?: string;
   page?: number;
   pageSize?: number;
@@ -95,11 +96,10 @@ export type ReviewQueueOutcome =
   | { kind: "listed"; page: ReviewQueuePage }
   | AdminFailure;
 
-// Looking one quiz up in the review queue: the quiz, or that no page of the
-// queue has it.
-export type ReviewQueueLookup =
-  | { kind: "found"; item: ReviewQueueItem }
-  | { kind: "missing" }
+// Reading the review state of one quiz (GET /v1/survey/:id/review): the quiz
+// as the review queue has it, in any status.
+export type SurveyReviewOutcome =
+  | { kind: "read"; item: ReviewQueueItem }
   | AdminFailure;
 
 // The filter of the quiz list, kept in the address.
@@ -115,7 +115,7 @@ export type AdminQuizFilter =
 export interface AdminQuizFilters {
   filter: AdminQuizFilter;
   tag?: QuizTag; // the topic the quizzes must have; none: any
-  search: string; // within the page shown: the queue has no search
+  search: string; // the title contains it; asked of the review queue
   page: number; // from 1
 }
 
@@ -131,6 +131,7 @@ export interface AdminSurveyDetails {
   survey: Survey;
   description?: string;
   isPublic?: boolean; // undefined when the API does not say
+  slugs: string[]; // the addresses of the quiz, the main one first
 }
 
 export type AdminSurveyDetailsOutcome =
@@ -158,6 +159,19 @@ export type SurveyOwnerOutcome = { kind: "assigned" } | AdminFailure;
 export type SurveyTagsOutcome =
   | { kind: "saved"; tags: string[] }
   | AdminFailure;
+
+// The slugs of a quiz after they were set, as the API keeps them, or why
+// the API refused them: some belong to another quiz (409), or are reserved -
+// shaped like an identifier or a word of the API's own addresses (422) -
+// each with the slugs the API named.
+export type SurveySlugsOutcome =
+  | { kind: "saved"; slugs: string[] }
+  | { kind: "taken"; slugs: string[] }
+  | { kind: "reserved"; slugs: string[] }
+  | AdminFailure;
+
+// Why the last save of the slugs of a quiz failed.
+export type SurveySlugsFailure = Exclude<SurveySlugsOutcome, { kind: "saved" }>;
 
 // The status and roles of an account in the API.
 export type AccountStatus = "ACTIVE" | "SUSPENDED";
@@ -200,7 +214,7 @@ export type AdminAccountsOutcome =
   | AdminFailure;
 
 // Where reading a quiz for its review stands. The status, the last note of
-// a reviewer and the tags come from the review queue, the rest from the quiz
+// a reviewer and the tags come from the review state, the rest from the quiz
 // itself.
 export type AdminQuizState =
   | { kind: "loading" }

@@ -106,6 +106,10 @@ export const SendAdminAccount: Story = {
   ],
 };
 
+export const SendRefusedInUse: Story = {
+  decorators: [withDraft(createReadySampleQuiz(), "saved", "basics", "in-use")],
+};
+
 export const WithdrawFailed: Story = {
   decorators: [
     withDraft(

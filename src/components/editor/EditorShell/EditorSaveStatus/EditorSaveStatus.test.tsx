@@ -118,6 +118,17 @@ describe("<EditorSaveStatus />", () => {
     });
   });
 
+  describe("given a send refused because the API still uses what the draft removed", () => {
+    it("says so and that a new send will do", () => {
+      renderStatus({ error: "in-use", isReady: true });
+
+      expect(screen.getByRole("status")).toHaveTextContent(
+        "Nie wysłano: quiz na koncie wciąż używa usuniętej orientacji lub kategorii - wyślij jeszcze raz",
+      );
+      expect(screen.getByRole("status")).not.toHaveTextContent("zapisano");
+    });
+  });
+
   describe("given an error that is not a refused send", () => {
     it("still says the draft is saved", () => {
       renderStatus({ error: "storage" });

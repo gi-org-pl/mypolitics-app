@@ -54,6 +54,58 @@ test.describe("Feature: The quizzes of the moderation panel", () => {
     });
   });
 
+  test("Scenario: An admin searches the titles of every quiz, not only of the page shown", async ({
+    page,
+  }) => {
+    await test.step("Given more quizzes in review than one page of the queue holds", async () => {
+      await mockAdminApi(
+        page,
+        ADMIN_ACCOUNT,
+        Array.from({ length: 101 }, (_, index) => ({
+          id: `1d4c6b8a-${String(index).padStart(4, "0")}-4e2f-9a3b-5c7d9e1f2a3b`,
+          title: `Quiz numer ${index + 1}`,
+          status: "READY_FOR_REVIEW",
+        })),
+      );
+      await page.goto("/admin/quizzes");
+      await expect(
+        page.getByRole("link", { name: /^Quiz numer 1(?![0-9])/ }),
+      ).toBeVisible();
+    });
+
+    await test.step("When they search for a title that is on the second page", async () => {
+      await page
+        .getByRole("searchbox", { name: "Szukaj quizu" })
+        .fill("NUMER 101");
+    });
+
+    await test.step("Then the address keeps the search and the quiz is listed, alone and without pages", async () => {
+      await expect(page).toHaveURL(/\/admin\/quizzes\?q=NUMER\+101$/);
+      await expect(page.getByRole("tabpanel").getByRole("link")).toHaveCount(1);
+      await expect(
+        page.getByRole("link", { name: /Quiz numer 101/ }),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("navigation", { name: "Strony listy quizów" }),
+      ).toHaveCount(0);
+      await expect(
+        page.getByRole("tab", { name: "Do sprawdzenia (101)" }),
+      ).toBeVisible();
+    });
+
+    await test.step("When they search for a title nothing has", async () => {
+      await page
+        .getByRole("searchbox", { name: "Szukaj quizu" })
+        .fill("wybory");
+    });
+
+    await test.step("Then the list says nothing matches", async () => {
+      await expect(
+        page.getByText("Nic nie pasuje do wyszukiwania"),
+      ).toBeVisible();
+    });
+  });
+
   test("Scenario: A reviewer narrows the quizzes to a topic", async ({
     page,
   }) => {

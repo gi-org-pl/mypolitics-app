@@ -2,7 +2,11 @@ import { expect, test } from "@playwright/test";
 
 import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
 import { ADMIN_SURVEYS, mockAdminApi } from "./mockAdminApi";
-import { mockAdminQuizApi, mockAdminQuizTagsApi } from "./mockAdminQuizApi";
+import {
+  mockAdminQuizApi,
+  mockAdminQuizSlugsApi,
+  mockAdminQuizTagsApi,
+} from "./mockAdminQuizApi";
 
 startWithDecidedConsent();
 
@@ -64,6 +68,24 @@ test.describe("Feature: The review of a quiz", () => {
     });
   });
 
+  test("Scenario: A reviewer opens a quiz that does not exist", async ({
+    page,
+  }) => {
+    await test.step("Given a reviewer signed in with Google", async () => {
+      await mockAdminApi(page);
+    });
+
+    await test.step("When they open the address of a quiz the API does not have", async () => {
+      await page.goto("/admin/quizzes/1d4c6b8a-9999-4e2f-9a3b-5c7d9e1f2a3b");
+    });
+
+    await test.step("Then the panel says there is no such quiz", async () => {
+      await expect(
+        page.getByRole("heading", { name: "Nie ma takiego quizu" }),
+      ).toBeVisible();
+    });
+  });
+
   test("Scenario: A reviewer sets the topics of a quiz", async ({ page }) => {
     let saves: unknown[] = [];
 
@@ -92,6 +114,47 @@ test.describe("Feature: The review of a quiz", () => {
       await expect
         .poll(() => saves.at(-1))
         .toEqual({ tags: ["ecology", "local-government"] });
+    });
+  });
+
+  test("Scenario: A reviewer gives a quiz its address", async ({ page }) => {
+    let saves: unknown[] = [];
+
+    await test.step("Given a quiz in review without an address open in the panel", async () => {
+      await mockAdminApi(page);
+      await mockAdminQuizApi(page, WAITING.id);
+      saves = await mockAdminQuizSlugsApi(page, WAITING.id, ["woda"]);
+      await page.goto(`/admin/quizzes/${WAITING.id}`);
+      await expect(page.getByText("Czeka na sprawdzenie")).toBeVisible();
+    });
+
+    const addresses = page.getByRole("region", { name: "Adresy" });
+    const field = addresses.getByRole("textbox", { name: "Nowy adres" });
+
+    await test.step("When they add the address proposed from the title", async () => {
+      await expect(field).toHaveValue("jak-oszczedzac-wode-w-miescie");
+      await addresses.getByRole("button", { name: "Dodaj adres" }).click();
+    });
+
+    await test.step("Then the API keeps it and it is the main address", async () => {
+      await expect(addresses.getByRole("listitem")).toHaveText(
+        /\/quizzes\/jak-oszczedzac-wode-w-miescie\s*główny/,
+      );
+      await expect(field).toHaveValue("");
+      expect(saves).toEqual([{ slugs: ["jak-oszczedzac-wode-w-miescie"] }]);
+    });
+
+    await test.step("When they add an address another quiz has", async () => {
+      await field.fill("woda");
+      await addresses.getByRole("button", { name: "Dodaj adres" }).click();
+    });
+
+    await test.step("Then they are told so, and the address stays to be changed", async () => {
+      await expect(addresses.getByRole("alert")).toHaveText(
+        "Inny quiz ma już ten adres: /quizzes/woda. Wybierz inny.",
+      );
+      await expect(field).toHaveValue("woda");
+      await expect(addresses.getByRole("listitem")).toHaveCount(1);
     });
   });
 

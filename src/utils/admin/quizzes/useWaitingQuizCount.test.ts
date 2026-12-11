@@ -154,4 +154,39 @@ describe("useWaitingQuizCount()", () => {
       expect(result.current).toBeUndefined();
     });
   });
+
+  describe("given a search", () => {
+    it("asks the queue for every quiz that waits, not the total of the search", async () => {
+      const load = vi.fn<Load>().mockResolvedValue(9);
+      const { result } = renderHook(() =>
+        useWaitingQuizCount(
+          { filter: "in-review", search: "klimat", outcome: listed(2) },
+          load,
+        ),
+      );
+
+      await waitFor(() => expect(result.current).toBe(9));
+    });
+  });
+
+  describe("given a page that is still the one of the last search", () => {
+    it("keeps the last count instead of its total", async () => {
+      const { result, rerender } = renderHook(
+        ({ isUpdating }: { isUpdating: boolean }) =>
+          useWaitingQuizCount({
+            filter: "in-review",
+            search: "",
+            outcome: listed(isUpdating ? 2 : 7),
+            isUpdating,
+          }),
+        { initialProps: { isUpdating: false } },
+      );
+
+      expect(result.current).toBe(7);
+
+      rerender({ isUpdating: true });
+
+      expect(result.current).toBe(7);
+    });
+  });
 });

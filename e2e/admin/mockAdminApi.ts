@@ -83,19 +83,45 @@ export const ADMIN_SURVEYS: MockSurvey[] = [
   },
 ];
 
+// A quiz as the review queue and the review state of one quiz give it.
+const toReviewItem = (survey: MockSurvey, index: number) => ({
+  ...survey,
+  type: "COMMUNITY",
+  isPublic: true,
+  tags: survey.tags ?? [],
+  ownerAccountId: null,
+  previousVersionId: null,
+  reviewNote: null,
+  createdAt: `2026-12-0${(index % 9) + 1}T10:00:00.000Z`,
+});
+
+// A text as the API compares titles: without diacritics (the stroked l
+// included), in lower case, with single spaces.
+const toSearchText = (text: string) =>
+  text
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .replace(/ł/g, "l")
+    .replace(/Ł/g, "L")
+    .toLowerCase()
+    .replace(/\s+/g, " ")
+    .trim();
+
 // A page of the review queue (GET /v1/survey/review-queue) as the API
 // answers it: the quizzes in the statuses asked for - without them, those
-// that wait for a review - with one of the tags asked for, if any, in their
-// order, a page at a time.
+// that wait for a review - with one of the tags asked for and a title that
+// contains the search, if any, in their order, a page at a time.
 const answerReviewQueue = (route: Route, surveys: MockSurvey[]) => {
   const query = new URL(route.request().url()).searchParams;
   const statuses = (query.get("status") ?? "READY_FOR_REVIEW").split(",");
   const page = Number(query.get("page") ?? 1);
   const pageSize = Number(query.get("pageSize") ?? 100);
   const tags = query.get("tags")?.split(",") ?? [];
+  const search = toSearchText(query.get("search") ?? "");
   const matching = surveys.filter(
     (survey) =>
       statuses.includes(survey.status) &&
+      toSearchText(survey.title).includes(search) &&
       (tags.length === 0 ||
         tags.some((tag) => survey.tags?.includes(tag) ?? false)),
   );
@@ -103,16 +129,7 @@ const answerReviewQueue = (route: Route, surveys: MockSurvey[]) => {
   return answer(route, 200, {
     data: matching
       .slice((page - 1) * pageSize, page * pageSize)
-      .map((survey, index) => ({
-        ...survey,
-        type: "COMMUNITY",
-        isPublic: true,
-        tags: survey.tags ?? [],
-        ownerAccountId: null,
-        previousVersionId: null,
-        reviewNote: null,
-        createdAt: `2026-12-0${(index % 9) + 1}T10:00:00.000Z`,
-      })),
+      .map(toReviewItem),
     meta: {
       page,
       pageSize,
@@ -122,8 +139,20 @@ const answerReviewQueue = (route: Route, surveys: MockSurvey[]) => {
   });
 };
 
+// The review state of one quiz (GET /v1/survey/:id/review), in any status;
+// a quiz the API does not have is a 404.
+const answerReview = (route: Route, surveys: MockSurvey[]) => {
+  const id = new URL(route.request().url()).pathname.split("/").at(-2);
+  const index = surveys.findIndex((survey) => survey.id === id);
+
+  return index < 0
+    ? answer(route, 404, {})
+    : answer(route, 200, toReviewItem(surveys[index], index));
+};
+
 // The session of the API (GET /v1/account/me), the review queue
-// (GET /v1/survey/review-queue) and the list of every quiz the history of an
+// (GET /v1/survey/review-queue), the review state of one quiz
+// (GET /v1/survey/:id/review) and the list of every quiz the history of an
 // account reads titles from (GET /v1/survey/all).
 export const mockAdminApi = async (
   page: Page,
@@ -135,6 +164,9 @@ export const mockAdminApi = async (
   );
   await page.route("**/v1/survey/review-queue**", (route) =>
     answerReviewQueue(route, surveys),
+  );
+  await page.route("**/v1/survey/*/review", (route) =>
+    answerReview(route, surveys),
   );
   await page.route("**/v1/survey/all**", (route) =>
     answer(route, 200, surveys),

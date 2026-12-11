@@ -16,6 +16,7 @@ export const NOT_SENT_TEXTS: Partial<
   "unsupported-language": msg`Nie wysłano: języka niemieckiego nie da się jeszcze wysłać`,
   "signed-out": msg`Nie wysłano: zaloguj się, żeby wysłać quiz do sprawdzenia`,
   "admin-account": msg`Nie wysłano: konto administratora nie wysyła quizów do sprawdzenia`,
+  "in-use": msg`Nie wysłano: quiz na koncie wciąż używa usuniętej orientacji lub kategorii - wyślij jeszcze raz`,
 };
 
 export const NOT_SENT_TEXT = msg`Nie wysłano do sprawdzenia - spróbuj za chwilę`;

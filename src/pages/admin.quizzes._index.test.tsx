@@ -69,12 +69,14 @@ describe("the /admin/quizzes page", () => {
       renderAt("/admin/quizzes");
 
       expect(useReviewQueue).toHaveBeenCalledWith(
-        { filter: "in-review", page: 1 },
+        { filter: "in-review", search: "", page: 1 },
         "pl",
       );
       expect(useWaitingQuizCount).toHaveBeenCalledWith({
         filter: "in-review",
+        search: "",
         outcome: listed(),
+        isUpdating: false,
       });
       expect(
         screen.getByRole("tab", { name: "Do sprawdzenia (102)" }),
@@ -84,15 +86,15 @@ describe("the /admin/quizzes page", () => {
   });
 
   describe("given a filter, a search and a page in the address", () => {
-    it("reads that page of the filter and searches within it", () => {
+    it("reads that page of the filter and the search", () => {
       answer(listed(2));
       renderAt("/admin/quizzes?status=all&q=podatk&page=2");
 
       expect(useReviewQueue).toHaveBeenCalledWith(
-        { filter: "all", page: 2 },
+        { filter: "all", search: "podatk", page: 2 },
         "pl",
       );
-      expect(screen.getByRole("link")).toHaveTextContent("Quiz o podatkach");
+      expect(screen.getAllByRole("link")).toHaveLength(2);
       expect(
         screen.getByRole("searchbox", { name: "Szukaj quizu" }),
       ).toHaveValue("podatk");
@@ -125,13 +127,15 @@ describe("the /admin/quizzes page", () => {
       renderAt("/admin/quizzes?temat=history");
 
       expect(useReviewQueue).toHaveBeenCalledWith(
-        { filter: "in-review", tag: "history", page: 1 },
+        { filter: "in-review", tag: "history", search: "", page: 1 },
         "pl",
       );
       expect(useWaitingQuizCount).toHaveBeenCalledWith({
         filter: "in-review",
         tag: "history",
+        search: "",
         outcome: listed(),
+        isUpdating: false,
       });
       expect(screen.getByRole("button", { name: "Historia" })).toHaveAttribute(
         "aria-pressed",
@@ -175,6 +179,19 @@ describe("the /admin/quizzes page", () => {
 
       expect(router.state.location.search).toBe("?q=klimat");
       expect(router.state.historyAction).toBe("REPLACE");
+    });
+
+    it("starts again from the first page", () => {
+      const router = renderAt("/admin/quizzes?page=2");
+
+      fireEvent.change(
+        screen.getByRole("searchbox", { name: "Szukaj quizu" }),
+        {
+          target: { value: "klimat" },
+        },
+      );
+
+      expect(router.state.location.search).toBe("?q=klimat");
     });
   });
 

@@ -69,14 +69,14 @@ describe("useAdminQuizQuery()", () => {
   });
 
   describe("when a search is typed", () => {
-    it("keeps the page and replaces the address", async () => {
+    it("goes to the first page and replaces the address", async () => {
       const { result, location, historyAction } = setup(
         "/admin/quizzes?page=2",
       );
 
       await act(async () => result.current.setSearch("kompas"));
 
-      expect(location()?.search).toBe("?q=kompas&page=2");
+      expect(location()?.search).toBe("?q=kompas");
       expect(historyAction()).toBe("REPLACE");
     });
   });

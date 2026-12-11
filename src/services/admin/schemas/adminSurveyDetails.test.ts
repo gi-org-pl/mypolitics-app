@@ -13,6 +13,7 @@ describe("adminSurveyDetailsSchema", () => {
       ).toEqual({
         description: "Pięć pytań o wodę w mieście.",
         isPublic: false,
+        slugs: [],
       });
     });
   });
@@ -21,6 +22,7 @@ describe("adminSurveyDetailsSchema", () => {
     it("reads neither", () => {
       expect(adminSurveyDetailsSchema.parse({ description: " " })).toEqual({
         description: undefined,
+        slugs: [],
       });
     });
   });
@@ -28,8 +30,21 @@ describe("adminSurveyDetailsSchema", () => {
   describe("given values of the wrong type", () => {
     it("drops them instead of failing", () => {
       expect(
-        adminSurveyDetailsSchema.parse({ description: 3, isPublic: "yes" }),
-      ).toEqual({ description: undefined, isPublic: undefined });
+        adminSurveyDetailsSchema.parse({
+          description: 3,
+          isPublic: "yes",
+          slugs: "woda",
+        }),
+      ).toEqual({ description: undefined, isPublic: undefined, slugs: [] });
+    });
+  });
+
+  describe("given the slugs of the quiz", () => {
+    it("keeps them in their order, without entries that are not text", () => {
+      expect(
+        adminSurveyDetailsSchema.parse({ slugs: ["woda", 7, "deszczowka"] })
+          .slugs,
+      ).toEqual(["woda", "deszczowka"]);
     });
   });
 });

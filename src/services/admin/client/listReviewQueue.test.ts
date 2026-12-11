@@ -33,6 +33,7 @@ describe("listReviewQueue()", () => {
         statuses: ["DRAFT", "BACK_FOR_FIXES"],
         type: "COMMUNITY",
         tags: ["ekologia", "miasto"],
+        search: " Społecznościowa ",
         language: "pl",
         page: 1,
         pageSize: 100,
@@ -53,6 +54,7 @@ describe("listReviewQueue()", () => {
         status: "DRAFT,BACK_FOR_FIXES",
         type: "COMMUNITY",
         tags: "ekologia,miasto",
+        search: "Społecznościowa",
         lang: "pl",
         page: 1,
         pageSize: 100,
@@ -67,7 +69,11 @@ describe("listReviewQueue()", () => {
         createApiReply(200, { data: [], meta: META }),
       );
 
-      await listReviewQueue(answering(adapter), { statuses: [], tags: [] });
+      await listReviewQueue(answering(adapter), {
+        statuses: [],
+        tags: [],
+        search: "  ",
+      });
 
       expect(adapter.mock.calls[0][0].params).toEqual({});
     });
