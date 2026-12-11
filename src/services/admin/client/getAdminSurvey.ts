@@ -9,7 +9,8 @@ import { SurveyLoadStatus } from "@/types/survey";
 
 // A quiz in any status, as a taker would meet it, with the session cookie
 // (GET /v1/survey/:id?all=true&lang=): its questions, answers and axes in
-// the language asked for, its description and whether it is listed.
+// the language asked for, its description, whether it is listed and its
+// slugs.
 export const getAdminSurvey = async (
   http: AxiosInstance,
   surveyId: string,
@@ -32,7 +33,7 @@ export const getAdminSurvey = async (
   if (result.status === SurveyLoadStatus.NotFound) return { kind: "not-found" };
   if (result.status !== SurveyLoadStatus.Ready) return { kind: "failed" };
 
-  const { description, isPublic } = adminSurveyDetailsSchema.parse(data);
+  const { description, isPublic, slugs } = adminSurveyDetailsSchema.parse(data);
 
   return {
     kind: "read",
@@ -40,6 +41,7 @@ export const getAdminSurvey = async (
       survey: result.survey,
       description,
       isPublic,
+      slugs,
     },
   };
 };

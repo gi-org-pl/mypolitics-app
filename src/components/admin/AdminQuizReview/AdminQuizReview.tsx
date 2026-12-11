@@ -9,11 +9,12 @@ import { AdminQuizNotice } from "./AdminQuizNotice/AdminQuizNotice";
 import { AdminQuizOutline } from "./AdminQuizOutline/AdminQuizOutline";
 import type { AdminQuizReviewProps } from "./AdminQuizReview.types";
 import { AdminQuizReviewHeader } from "./AdminQuizReviewHeader/AdminQuizReviewHeader";
+import { AdminQuizSlugs } from "./AdminQuizSlugs/AdminQuizSlugs";
 import { AdminQuizTags } from "./AdminQuizTags/AdminQuizTags";
 
 // The review of one quiz (/admin/quizzes/:id): its header with the moves
 // its status allows, what the last step did, its topics, set with a press,
-// and the quiz as a taker would meet it, read-only. Grey blocks while it is read, a retry when it could
+// its addresses, and the quiz as a taker would meet it, read-only. Grey blocks while it is read, a retry when it could
 // not be, a way back when there is no such quiz.
 export const AdminQuizReview = ({
   state,
@@ -21,6 +22,7 @@ export const AdminQuizReview = ({
   canAssignOwner,
   tags,
   tagsFailure,
+  slugs,
   onRetry,
   onOpen,
   onToggleTag,
@@ -67,6 +69,7 @@ export const AdminQuizReview = ({
       />
       {notice && <AdminQuizNotice notice={notice} />}
       <AdminQuizTags tags={tags} failure={tagsFailure} onToggle={onToggleTag} />
+      <AdminQuizSlugs {...slugs} title={state.details.survey.name} />
       <AdminQuizOutline
         survey={state.details.survey}
         description={state.details.description}
