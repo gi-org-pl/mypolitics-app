@@ -13,7 +13,7 @@ interface SectionUpdate {
   next: SurveyPayload["sections"];
   sectionIds: Record<string, string>;
   ids: Record<string, string>;
-  isEverySectionStale: boolean; // the axes were written again
+  isEverySectionStale: boolean; // an axis was removed or written again
 }
 
 // Brings the copy's result sections to the draft's modules: a module the

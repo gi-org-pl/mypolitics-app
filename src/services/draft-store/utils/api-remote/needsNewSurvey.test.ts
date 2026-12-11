@@ -43,22 +43,15 @@ describe("needsNewSurvey()", () => {
     });
   });
 
-  describe("given changed categories", () => {
-    it("needs a new survey", () => {
-      expect(needsNewSurvey(PAYLOAD, { ...PAYLOAD, categories: [] })).toBe(
-        true,
-      );
-    });
-  });
-
-  describe("given changed orientations", () => {
-    it("needs a new survey", () => {
+  describe("given changed categories and orientations", () => {
+    it("keeps the copy: the API changes them in place", () => {
       expect(
         needsNewSurvey(PAYLOAD, {
           ...PAYLOAD,
+          categories: [],
           orientations: [{ ...PAYLOAD.orientations[0], color: "#000000" }],
         }),
-      ).toBe(true);
+      ).toBe(false);
     });
   });
 

@@ -141,6 +141,7 @@ export type RemoteError =
   | "forbidden" // the API refuses this account (403)
   | "language" // the quiz has a language the API does not have
   | "not-draft" // the API copy is not in the status the change starts from
+  | "in-use" // an orientation or a category to remove is still used on the API
   | "refused" // the API rejected a request (validation, policy)
   | "unreachable"; // no answer, a timeout, a server error
 

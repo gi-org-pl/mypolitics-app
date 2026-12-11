@@ -158,7 +158,6 @@ describe("updateSurveyCopy()", () => {
       expect(requests.map(({ route }) => route)).toEqual([
         "PUT /v1/survey/s1/questions/api-q1",
         "POST /v1/survey/s1/axis",
-        "PUT /v1/survey/s1/result-sections/api-m1",
         "POST /v1/survey/s1/result-sections",
       ]);
       expect(updated).toMatchObject({
@@ -167,7 +166,7 @@ describe("updateSurveyCopy()", () => {
         sectionIds: { m1: "api-m1", m2: "api-new" },
         sent: next,
       });
-      expect(requests[3].body).toMatchObject({ axisIds: ["new-2"] });
+      expect(requests[2].body).toMatchObject({ axisIds: ["new-2"] });
     });
   });
 
@@ -191,6 +190,116 @@ describe("updateSurveyCopy()", () => {
         "DELETE /v1/survey/s1/axis/api-a1",
         "PUT /v1/survey/s1/result-sections/api-m1",
       ]);
+    });
+  });
+
+  describe("given added, changed and removed orientations and categories", () => {
+    const sent: SurveyPayload = {
+      ...PAYLOAD,
+      categories: [
+        { id: "c1", name: { pl: "Gospodarka" }, weight: 1 },
+        { id: "c2", name: { pl: "Kultura" }, weight: 1 },
+      ],
+      orientations: [
+        {
+          id: "o1",
+          type: "IDEOLOGY",
+          generalName: { pl: "Jeden" },
+          description: { pl: "" },
+          color: "#112233",
+          linkedOrientations: [],
+        },
+        {
+          id: "o2",
+          type: "IDEOLOGY",
+          generalName: { pl: "Dwa" },
+          description: { pl: "" },
+          color: "#445566",
+          linkedOrientations: [],
+        },
+      ],
+      questions: [
+        {
+          draftId: "q1",
+          request: {
+            categoryId: "c2",
+            text: { pl: "Pytanie" },
+            answerType: "ONE_OF_MANY",
+            possibleAnswers: [
+              { text: { pl: "Tak" }, weight: 1, orientationIds: ["o2"] },
+            ],
+          },
+        },
+      ],
+    };
+    const next: SurveyPayload = {
+      ...sent,
+      categories: [
+        { id: "c1", name: { pl: "Gospodarka i praca" }, weight: 1 },
+        { id: "c3", name: { pl: "Ekologia" }, weight: 1 },
+      ],
+      orientations: [
+        { ...sent.orientations[0], color: "#000000" },
+        { ...sent.orientations[1], id: "o3", generalName: { pl: "Trzy" } },
+      ],
+      questions: [
+        {
+          draftId: "q1",
+          request: {
+            categoryId: "c3",
+            text: { pl: "Pytanie" },
+            answerType: "ONE_OF_MANY",
+            possibleAnswers: [
+              { text: { pl: "Tak" }, weight: 1, orientationIds: ["o3"] },
+            ],
+          },
+        },
+      ],
+    };
+    const link = {
+      ...linkOf(sent),
+      ids: {
+        a1: "api-a1",
+        c1: "api-c1",
+        c2: "api-c2",
+        o1: "api-o1",
+        o2: "api-o2",
+      },
+    };
+
+    it("writes them in place and removes what was dropped once nothing uses it", async () => {
+      const { http, requests, createId } = setup();
+
+      const updated = await updateSurveyCopy(http, link, next, createId);
+
+      expect(requests.map(({ route }) => route)).toEqual([
+        "PUT /v1/survey/s1/categories/api-c1",
+        "POST /v1/survey/s1/categories",
+        "PUT /v1/survey/s1/orientations/api-o1",
+        "POST /v1/survey/s1/orientations",
+        "PUT /v1/survey/s1/questions/api-q1",
+        "DELETE /v1/survey/s1/orientations/api-o2",
+        "DELETE /v1/survey/s1/categories/api-c2",
+      ]);
+      expect(requests[4].body).toMatchObject({
+        id: "new-3",
+        categoryId: "new-1",
+        possibleAnswers: [{ orientationIds: ["new-2"] }],
+      });
+      expect(updated).toMatchObject({
+        surveyId: "s1",
+        ids: {
+          a1: "api-a1",
+          c1: "api-c1",
+          c3: "new-1",
+          o1: "api-o1",
+          o3: "new-2",
+        },
+        questionIds: { q1: "new-3" },
+        sent: next,
+      });
+      expect(updated.ids).not.toHaveProperty("o2");
+      expect(updated.ids).not.toHaveProperty("c2");
     });
   });
 });

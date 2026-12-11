@@ -26,7 +26,8 @@ export type DraftStoreError =
   | "remote" // the API did not take the change: the draft stays as it was
   | "unsupported-language" // a language the API does not have yet
   | "signed-out" // a send for review needs an account
-  | "admin-account"; // an admin's account does not send quizzes for review
+  | "admin-account" // an admin's account does not send quizzes for review
+  | "in-use"; // the API still uses an orientation or a category the draft removed
 
 export type DraftStoreResult =
   | { ok: true; revision: number }
