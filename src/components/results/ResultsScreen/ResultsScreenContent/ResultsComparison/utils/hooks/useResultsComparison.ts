@@ -8,7 +8,7 @@ import { findOwnResult } from "@/utils/comparison/own-results/findOwnResult";
 import { createStoredComparison } from "@/utils/comparison/people/createStoredComparison";
 import { getComparisonStorage } from "@/utils/comparison/people/getComparisonStorage";
 import { writeStoredComparison } from "@/utils/comparison/people/writeStoredComparison";
-import { getQuizSlug } from "@/utils/survey/getQuizSlug";
+import { getQuizAddress } from "@/utils/quiz-slugs/getQuizAddress";
 
 import {
   type ComparisonState,
@@ -121,7 +121,7 @@ export const useResultsComparison = ({
       ? toJoinPaths(
           linkedPeople,
           findOwnResult(getComparisonStorage(), survey.id),
-          getQuizSlug(survey.projectId),
+          getQuizAddress(survey),
         )
       : undefined;
 

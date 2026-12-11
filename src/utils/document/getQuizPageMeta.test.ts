@@ -56,15 +56,17 @@ describe("getQuizPageMeta()", () => {
     });
   });
 
-  describe("given a slug of no quiz", () => {
+  describe("given a slug the app does not know, which may be a quiz of the community", () => {
     const meta = getQuizPageMeta("nie-ma-takiego-quizu", MATCHES);
 
-    it("gives the head of the not-found page, not to be indexed", () => {
+    it("keeps the head of the site without its robots tag, for the page to complete", () => {
       expect(meta).toEqual(
-        expect.arrayContaining([
-          { title: "Nie znaleziono strony | myPolitics" },
-          { name: "robots", content: "noindex" },
-        ]),
+        MATCHES[0].meta.filter(
+          (tag) => !("name" in tag && tag.name === "robots"),
+        ),
+      );
+      expect(meta).not.toContainEqual(
+        expect.objectContaining({ name: "robots" }),
       );
     });
 

@@ -8,6 +8,7 @@ import { QUIZ_PROJECT_IDS } from "@/constants/survey";
 import { createResult } from "@/services/api/client/createResult";
 import { getLatestSurvey } from "@/services/api/client/getLatestSurvey";
 import { getResult } from "@/services/api/client/getResult";
+import { getSurvey } from "@/services/api/client/getSurvey";
 import {
   CreateResultOutcome,
   type SurveyLoadResult,
@@ -28,6 +29,7 @@ import SurveyPage from "./surveys.$quizSlug";
 vi.mock("@/services/api/client/createResult");
 vi.mock("@/services/api/client/getLatestSurvey");
 vi.mock("@/services/api/client/getResult");
+vi.mock("@/services/api/client/getSurvey");
 
 const { track } = vi.hoisted(() => ({ track: vi.fn() }));
 
@@ -92,14 +94,26 @@ describe("<SurveyPage />", () => {
     sessionStorage.clear();
   });
 
-  describe("given a slug that is not in the map", () => {
-    it("shows the not-found page, and reads nothing", () => {
+  describe("given a slug of no quiz", () => {
+    it("asks the API for a quiz of the community, then shows the not-found page", async () => {
+      vi.mocked(getSurvey).mockResolvedValue({
+        status: SurveyLoadStatus.NotFound,
+      });
+
       renderPage("/surveys/nie-ma-takiego-quizu");
 
       expect(
-        screen.getByRole("heading", { level: 1, name: NOT_FOUND_HEADING }),
+        await screen.findByRole("heading", {
+          level: 1,
+          name: NOT_FOUND_HEADING,
+        }),
       ).toBeInTheDocument();
       expect(getLatestSurveyMock).not.toHaveBeenCalled();
+      expect(getSurvey).toHaveBeenCalledWith(
+        "nie-ma-takiego-quizu",
+        DEFAULT_LANGUAGE,
+        { signal: expect.any(AbortSignal) },
+      );
     });
   });
 

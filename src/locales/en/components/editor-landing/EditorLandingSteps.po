@@ -28,17 +28,20 @@ msgstr "A quiz in four steps"
 msgid "Ułóż stronę wyniku"
 msgstr "Lay out the result page"
 
-#~ msgid "Wyślij link"
-#~ msgstr "Send the link"
+msgid "Wyślij link"
+msgstr "Send the link"
 
-msgid "Wyślij do sprawdzenia"
-msgstr "Send for review"
+msgid "Po sprawdzeniu quiz dostaje własny adres na myPolitics. Wysyłasz link, a każdy rozwiązuje quiz bez zakładania konta."
+msgstr "Once reviewed, the quiz gets its own address on myPolitics. You send the link, and anyone takes the quiz without an account."
+
+#~ msgid "Wyślij do sprawdzenia"
+#~ msgstr "Send for review"
 
 #~ msgid "Przed publikacją sprawdzamy, czy pytania są rzeczowe i nikogo nie obrażają. Zwykle trwa to do 3 dni."
 #~ msgstr ""
 
-msgid "Po sprawdzeniu quiz jest gotowy do rozwiązania - bez zakładania konta."
-msgstr "Once checked, the quiz is ready to take - with no account needed."
+#~ msgid "Po sprawdzeniu quiz jest gotowy do rozwiązania - bez zakładania konta."
+#~ msgstr "Once checked, the quiz is ready to take - with no account needed."
 
 msgid "Osie, ranking, kompas albo archetyp: wybierasz moduły, a wynik liczy się sam."
 msgstr "Axes, a ranking, a compass or an archetype: you pick the modules, and the result is scored by itself."

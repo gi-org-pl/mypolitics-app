@@ -9,6 +9,17 @@ const SECTIONS_ADDRESS = "**/v1/survey/*/result-sections**";
 const RESULT_ADDRESS = "**/v1/result";
 const RESULT_READ_ADDRESS = "**/v1/result/**";
 
+// The shape of an identifier of the API; any other address of a quiz is a
+// slug.
+const ID_SHAPE = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+
+// Whether the quiz handed in has this slug, as the API compares it.
+const hasSlug = (survey: unknown, address: string): boolean => {
+  const slugs = (survey as { slugs?: unknown } | null)?.slugs;
+
+  return Array.isArray(slugs) && slugs.includes(address.toLowerCase());
+};
+
 // Where the build the tests run against sends the request for the result
 // link: `playwright.config.ts` gives it to the build. The `.test` domain is
 // reserved, so no live address is ever behind it.
@@ -80,8 +91,9 @@ const getSessionId = (result: unknown): string =>
 
 // Stands in for the API and for the endpoint that sends the result link: no
 // test ever reaches a live address. The quiz is the fixture, or the quiz that
-// is handed in, and its result sections are the list that is handed in (none
-// by default). A result is created with 201, and with 409 when one with its
+// is handed in, answered for any identifier and for the slugs it has; any
+// other slug is a quiz the API does not have (404). Its result sections are
+// the list that is handed in (none by default). A result is created with 201, and with 409 when one with its
 // identifier exists already; it is read as not calculated the first time and
 // as calculated from then on, and it names the survey and holds the answers
 // it was created with. A link is accepted with 202, and every other request
@@ -152,6 +164,16 @@ export const mockSurveyApi = async (
     if (request.method() !== "GET" || !isApiReachable) return route.abort();
 
     mock.surveyRequests.push(request.url());
+
+    const address = new URL(request.url()).pathname.split("/").at(-1) ?? "";
+
+    if (!ID_SHAPE.test(address) && !hasSlug(survey, address)) {
+      return route.fulfill({
+        status: 404,
+        json: { statusCode: 404, message: "Survey with given slug not found." },
+        headers: CORS_HEADERS,
+      });
+    }
 
     return route.fulfill({ json: survey, headers: CORS_HEADERS });
   });

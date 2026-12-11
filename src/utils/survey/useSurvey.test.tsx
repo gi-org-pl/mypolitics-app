@@ -9,7 +9,7 @@ import { getLatestSurvey } from "@/services/api/client/getLatestSurvey";
 import { type SurveyLoadResult, SurveyLoadStatus } from "@/types/survey";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
 
-import { useSurvey } from "./useSurvey";
+import { type SurveyReader, useSurvey } from "./useSurvey";
 
 vi.mock("@/services/api/client/getLatestSurvey");
 
@@ -275,6 +275,29 @@ describe("useSurvey()", () => {
         status: SurveyLoadStatus.Ready,
         survey,
       });
+    });
+  });
+
+  describe("given a reader of its own", () => {
+    it("reads the quiz with it, by what it is given, in the language of the app", async () => {
+      const read = vi.fn<SurveyReader>(async () => ({
+        status: SurveyLoadStatus.Ready,
+        survey,
+      }));
+      const { result } = renderHook(() => useSurvey("woda", read), {
+        wrapper,
+      });
+
+      await waitFor(() =>
+        expect(result.current.load).toEqual({
+          status: SurveyLoadStatus.Ready,
+          survey,
+        }),
+      );
+      expect(read).toHaveBeenCalledWith("woda", DEFAULT_LANGUAGE, {
+        signal: expect.any(AbortSignal),
+      });
+      expect(getLatestSurveyMock).not.toHaveBeenCalled();
     });
   });
 });

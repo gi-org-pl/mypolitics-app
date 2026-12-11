@@ -15,9 +15,8 @@ import { decodeComparisonLink } from "@/utils/comparison/link/decodeComparisonLi
 import { toJoinedLink } from "@/utils/comparison/link/toJoinedLink";
 import { getSurveyPageMeta } from "@/utils/document/getSurveyPageMeta";
 import { useIsPageTransitionAllowed } from "@/utils/page-transition/useIsPageTransitionAllowed";
-import { getProjectId } from "@/utils/survey/getProjectId";
 import { isQuizMigrated } from "@/utils/survey/isQuizMigrated";
-import { useSurvey } from "@/utils/survey/useSurvey";
+import { useQuizSurvey } from "@/utils/survey/useQuizSurvey";
 
 // A step of the landing page, not a page of its own in search.
 export const meta = ({ params, matches }: MetaArgs) =>
@@ -26,8 +25,10 @@ export const meta = ({ params, matches }: MetaArgs) =>
 // The address a quiz is taken at: /surveys/:quizSlug, opened from the landing
 // page of the quiz (/quizzes/:quizSlug). The slug says which quiz, and nothing
 // else is ever in the address - not the phase, not the question, not the
-// session. A slug the app does not know, a quiz the API does not have and a
-// quiz that is not migrated all end on the not-found page of the site. A
+// session. A quiz of the community is taken at any of its slugs and at its
+// identifier (`useQuizSurvey`, #837). A slug the app does not know, a quiz
+// the API does not have and a quiz that is not migrated all end on the
+// not-found page of the site. A
 // taker whose result is calculated is taken to the address of that result,
 // inside the app, revealed with a view transition. The page reads two
 // parameters. `?debug` turns on the debug mode (`useDebugMode`): the quiz
@@ -49,7 +50,7 @@ export default function SurveyPage() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const joinedPeople = decodeComparisonLink(searchParams);
-  const { load, retry } = useSurvey(getProjectId(quizSlug));
+  const { load, retry } = useQuizSurvey(quizSlug);
   const track = useTrackEvent();
   const isTransitionAllowed = useIsPageTransitionAllowed();
 

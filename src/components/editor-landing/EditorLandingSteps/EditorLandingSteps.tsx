@@ -17,7 +17,8 @@ const SHOWN_QUESTION = 0;
 // editor section, each beside the real piece of the editor it is done in,
 // filled with the page's lead example: the draft an AI reply became, one
 // question's matching, the result modules to pick from, and the quiz's card once
-// it is published. Review is the small line of the last step.
+// it is published. The last step promises the quiz's own link: a published
+// quiz has a page at its own address (#837). Review is its small line.
 export const EditorLandingSteps = ({ quiz }: EditorLandingStepsProps) => {
   const { t } = useLingui();
   const headingId = useId();
@@ -57,8 +58,8 @@ export const EditorLandingSteps = ({ quiz }: EditorLandingStepsProps) => {
         </EditorLandingStep>
         <EditorLandingStep
           number={4}
-          title={t`Wyślij do sprawdzenia`}
-          text={t`Po sprawdzeniu quiz jest gotowy do rozwiązania - bez zakładania konta.`}
+          title={t`Wyślij link`}
+          text={t`Po sprawdzeniu quiz dostaje własny adres na myPolitics. Wysyłasz link, a każdy rozwiązuje quiz bez zakładania konta.`}
           note={t`Sprawdzamy, czy pytania są rzeczowe i nikogo nie obrażają. Zwykle trwa to do 3 dni.`}
         >
           <QuizCard quiz={quiz.card} layout="featured" />

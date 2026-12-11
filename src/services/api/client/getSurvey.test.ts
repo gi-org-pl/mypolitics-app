@@ -73,14 +73,15 @@ describe("getSurvey()", () => {
       ]);
     });
 
-    it("keeps an identifier from changing the address", async () => {
-      adapter.mockImplementationOnce(createApiReply(404));
+    it("asks for nothing at an address that can name no quiz", async () => {
+      for (const address of ["../result/a b?lang=en", "all", "review-queue"]) {
+        await expect(getSurvey(address, "pl")).resolves.toEqual({
+          status: SurveyLoadStatus.NotFound,
+        });
+      }
 
-      await getSurvey("../result/a b?lang=en", "pl");
-
-      expect(adapter.mock.calls[0][0].url).toBe(
-        "/v1/survey/..%2Fresult%2Fa%20b%3Flang%3Den",
-      );
+      expect(adapter).not.toHaveBeenCalled();
+      expect(sectionsAdapter).not.toHaveBeenCalled();
     });
 
     it("gives the request 30 seconds, or the shorter limit of the caller", async () => {
@@ -169,6 +170,52 @@ describe("getSurvey()", () => {
       await getSurvey(SURVEY_ID, "pl");
 
       expect(adapter).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  describe("given a slug", () => {
+    it("asks for the quiz by its slug, then for the modules of the quiz it names, and knows the quiz by its identifier", async () => {
+      adapter.mockImplementationOnce(
+        createApiReply(200, { ...surveyResponse, slugs: ["tozsamosc"] }),
+      );
+
+      const result = await getSurvey("tozsamosc", "pl");
+
+      expect(getRequests()).toEqual([
+        {
+          method: "get",
+          baseURL: DEFAULT_API_URL,
+          url: "/v1/survey/tozsamosc",
+          params: { lang: "pl" },
+        },
+      ]);
+      expect(sectionsAdapter.mock.calls[0][0].url).toBe(
+        `${SURVEY_URL}/result-sections`,
+      );
+      expect(result).toMatchObject({
+        status: SurveyLoadStatus.Ready,
+        survey: { id: SURVEY_ID, slugs: ["tozsamosc"] },
+      });
+    });
+
+    it("fails when the reply names no quiz", async () => {
+      const { id: _, ...unnamed } = surveyResponse;
+
+      adapter.mockImplementationOnce(createApiReply(200, unnamed));
+
+      await expect(getSurvey("tozsamosc", "pl")).resolves.toEqual({
+        status: SurveyLoadStatus.Failed,
+      });
+      expect(sectionsAdapter).not.toHaveBeenCalled();
+    });
+
+    it("is not found when no published quiz has it", async () => {
+      adapter.mockImplementationOnce(createApiReply(404));
+
+      await expect(getSurvey("nie-ma-takiego", "pl")).resolves.toEqual({
+        status: SurveyLoadStatus.NotFound,
+      });
+      expect(sectionsAdapter).not.toHaveBeenCalled();
     });
   });
 

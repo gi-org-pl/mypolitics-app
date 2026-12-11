@@ -22,6 +22,7 @@ const OWNED_QUIZZES = [
     isPublic: true,
     status: "PUBLISHED",
     reviewNote: null,
+    slugs: ["samorzad-od-podszewki", "samorzad"],
   },
   {
     id: "7c1d2e3f-4a5b-4c6d-8e7f-000000000a02",
@@ -327,6 +328,43 @@ test.describe("Feature: The author's quizzes", () => {
         page.getByRole("textbox", { name: "Tytuł quizu", exact: true }),
       ).toHaveValue(published.title);
       expect(started).toEqual(["{}"]);
+    });
+  });
+
+  test("Scenario: A signed-in author finds the page of a published quiz", async ({
+    page,
+  }) => {
+    const [published] = OWNED_QUIZZES;
+
+    await mockAuthApi(page, { signedIn: true });
+    await mockOwnedQuizzes(page);
+
+    await test.step("Given the author's published quiz in the list", async () => {
+      await page.setViewportSize({ width: 1280, height: 900 });
+      await openPage(page, "/editor");
+      await expect(
+        page.getByRole("article", { name: published.title, exact: true }),
+      ).toBeVisible();
+    });
+
+    await test.step("When the author opens its menu", async () => {
+      await page
+        .getByRole("article", { name: published.title, exact: true })
+        .getByRole("button", {
+          name: `Więcej: ${published.title}`,
+          exact: true,
+        })
+        .click();
+    });
+
+    await test.step("Then its first item leads to the page of the quiz at its main slug", async () => {
+      const open = page.getByRole("menuitem").first();
+
+      await expect(open).toHaveText("Otwórz stronę quizu");
+      await expect(open).toHaveAttribute(
+        "href",
+        "/quizzes/samorzad-od-podszewki",
+      );
     });
   });
 

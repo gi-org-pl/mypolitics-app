@@ -38,7 +38,7 @@ describe("<EditorLandingSteps />", () => {
         "Opisz pomysł",
         "Popraw, co chcesz",
         "Ułóż stronę wyniku",
-        "Wyślij do sprawdzenia",
+        "Wyślij link",
       ]);
     });
 

@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { DEFAULT_LANGUAGE } from "@/constants/common";
 import { QUIZ_PROJECT_IDS } from "@/constants/survey";
 import { getLatestSurvey } from "@/services/api/client/getLatestSurvey";
+import { getSurvey } from "@/services/api/client/getSurvey";
 import { SurveyLoadStatus } from "@/types/survey";
 import { getQuizPageMeta } from "@/utils/document/getQuizPageMeta";
 import { getSiteMeta } from "@/utils/document/getSiteMeta";
@@ -15,6 +16,7 @@ import { createSurvey } from "@/utils/vitest/survey/createSurvey";
 import QuizLandingPage, { meta } from "./quizzes.$quizSlug";
 
 vi.mock("@/services/api/client/getLatestSurvey");
+vi.mock("@/services/api/client/getSurvey");
 
 const { track } = vi.hoisted(() => ({ track: vi.fn() }));
 
@@ -24,6 +26,15 @@ vi.mock("@/utils/analytics/useTrackEvent", () => ({
 
 const NOT_FOUND_HEADING = /to jest błąd 404/i;
 const QUIZ_NAME = "Quiz Tożsamościowy";
+
+// A fictional quiz of the community with two slugs, the main one first.
+const COMMUNITY_QUIZ = createSurvey({
+  id: "4f1e2d3c-5b6a-4798-8a9b-0c1d2e3f4a5b",
+  name: "Woda w mieście",
+  isOfficial: false,
+  slugs: ["woda", "stary-adres"],
+  resultModules: [createResultModule("header", "header")],
+});
 
 const getLatestSurveyMock = vi.mocked(getLatestSurvey);
 
@@ -46,13 +57,72 @@ describe("<QuizLandingPage />", () => {
     vi.resetAllMocks();
   });
 
-  describe("given a slug that is not in the map", () => {
-    it("shows the not-found page, and reads nothing", async () => {
+  describe("given a slug of no quiz", () => {
+    it("asks the API for a quiz of the community, then shows the not-found page, not to be indexed", async () => {
+      vi.mocked(getSurvey).mockResolvedValue({
+        status: SurveyLoadStatus.NotFound,
+      });
+
       renderPage("/quizzes/nie-ma-takiego-quizu");
 
       expect(await findNotFound()).toBeInTheDocument();
       expect(getLatestSurveyMock).not.toHaveBeenCalled();
+      expect(getSurvey).toHaveBeenCalledWith(
+        "nie-ma-takiego-quizu",
+        DEFAULT_LANGUAGE,
+        { signal: expect.any(AbortSignal) },
+      );
+      expect(
+        document.head.querySelector('meta[name="robots"]'),
+      ).toHaveAttribute("content", "noindex");
     });
+  });
+
+  describe("given a quiz of the community at its main slug", () => {
+    it("shows its landing page with its questionnaire at that slug, its title and its canonical address", async () => {
+      vi.mocked(getSurvey).mockResolvedValue({
+        status: SurveyLoadStatus.Ready,
+        survey: COMMUNITY_QUIZ,
+      });
+
+      renderPage("/quizzes/woda");
+
+      expect(
+        await screen.findByRole("heading", {
+          level: 1,
+          name: "Woda w mieście",
+        }),
+      ).toBeInTheDocument();
+      for (const link of screen.getAllByRole("link", {
+        name: "Rozwiąż quiz",
+      })) {
+        expect(link).toHaveAttribute("href", "/surveys/woda");
+      }
+      expect(document.title).toBe("Woda w mieście | myPolitics");
+      expect(
+        document.head.querySelector('link[rel="canonical"]'),
+      ).toHaveAttribute("href", "https://mypolitics.pl/quizzes/woda");
+      expect(track).toHaveBeenCalledWith("quiz_view", { quiz: "woda" });
+    });
+  });
+
+  describe("given a quiz of the community at another of its slugs or its identifier", () => {
+    it.each(["stary-adres", COMMUNITY_QUIZ.id])(
+      "moves to its main slug from %s",
+      async (address) => {
+        vi.mocked(getSurvey).mockResolvedValue({
+          status: SurveyLoadStatus.Ready,
+          survey: COMMUNITY_QUIZ,
+        });
+
+        const router = renderPage(`/quizzes/${address}`);
+
+        await vi.waitFor(() =>
+          expect(router.state.location.pathname).toBe("/quizzes/woda"),
+        );
+        expect(router.state.historyAction).toBe("REPLACE");
+      },
+    );
   });
 
   describe("given a migrated quiz", () => {
