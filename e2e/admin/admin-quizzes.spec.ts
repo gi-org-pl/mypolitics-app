@@ -81,7 +81,7 @@ test.describe("Feature: The quizzes of the moderation panel", () => {
 
     await test.step("Then the address keeps the search and the quiz is listed, alone and without pages", async () => {
       await expect(page).toHaveURL(/\/admin\/quizzes\?q=NUMER\+101$/);
-      await expect(page.getByRole("link")).toHaveCount(1);
+      await expect(page.getByRole("tabpanel").getByRole("link")).toHaveCount(1);
       await expect(
         page.getByRole("link", { name: /Quiz numer 101/ }),
       ).toBeVisible();
