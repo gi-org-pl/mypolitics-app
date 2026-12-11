@@ -81,6 +81,29 @@ test.describe("Feature: The page of a quiz of the community", () => {
     }
   });
 
+  test("Scenario: A visitor opens a word of the API's own addresses", async ({
+    page,
+  }) => {
+    const surveyRequests: string[] = [];
+
+    page.on("request", (request) => {
+      if (new URL(request.url()).pathname.includes("/v1/survey/")) {
+        surveyRequests.push(request.url());
+      }
+    });
+
+    await test.step("When they open /quizzes/all", async () => {
+      await openPage(page, "/quizzes/all");
+    });
+
+    await test.step("Then they see the not-found page, and the API is not asked", async () => {
+      await expect(
+        page.getByRole("heading", { level: 1, name: /to jest błąd 404/i }),
+      ).toBeVisible();
+      expect(surveyRequests).toEqual([]);
+    });
+  });
+
   test("Scenario: A visitor opens a slug no quiz has", async ({ page }) => {
     await test.step("When they open it", async () => {
       await openPage(page, "/quizzes/nikt-nie-ma-tego-adresu");

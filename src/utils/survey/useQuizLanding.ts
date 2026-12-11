@@ -5,6 +5,7 @@ import type { QuizStart } from "@/types/quiz-landing";
 import { type SurveyLoadState, SurveyLoadStatus } from "@/types/survey";
 import { findHomeQuiz } from "@/utils/home/findHomeQuiz";
 import { getQuizAddress } from "@/utils/quiz-slugs/getQuizAddress";
+import { isQuizAddress } from "@/utils/quiz-slugs/isQuizAddress";
 
 import { getLegacyStart } from "./getLegacyStart";
 import { getProjectId } from "./getProjectId";
@@ -25,9 +26,11 @@ import { useTemporarySurvey } from "./useTemporarySurvey";
 // - otherwise a quiz of the home page: its name alone, started in the legacy
 //   app;
 // - otherwise a quiz of the community, read from the API by the slug or the
-//   identifier in the address (#837): its address is its main slug, or its
-//   identifier while it has none, and it starts in this app's questionnaire
-//   at that address when it is migrated; it has no start otherwise;
+//   identifier in the address (#837), if the address can name a quiz at
+//   all (`isQuizAddress`; anything else is not asked for): its address is
+//   its main slug, or its identifier while it has none, and it starts in
+//   this app's questionnaire at that address when it is migrated; it has no
+//   start otherwise;
 // - anything else is not found.
 export const useQuizLanding = (
   slug: string,
@@ -48,7 +51,8 @@ export const useQuizLanding = (
   const isCommunity =
     projectId === undefined &&
     temporary.load.status === SurveyLoadStatus.NotFound &&
-    homeQuiz === undefined;
+    homeQuiz === undefined &&
+    isQuizAddress(slug);
   const community = useSurvey(isCommunity ? slug : undefined, getSurvey);
 
   if (projectId !== undefined) {

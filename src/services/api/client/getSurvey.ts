@@ -6,6 +6,7 @@ import { readSurvey } from "@/services/api/utils/survey/readSurvey";
 import { readSurveyId } from "@/services/api/utils/survey/readSurveyId";
 import type { ApiRequestOptions } from "@/types/api";
 import { type SurveyLoadResult, SurveyLoadStatus } from "@/types/survey";
+import { isQuizAddress } from "@/utils/quiz-slugs/isQuizAddress";
 import { isQuizIdShaped } from "@/utils/quiz-slugs/isQuizIdShaped";
 
 import { apiClient } from "./apiClient";
@@ -20,12 +21,16 @@ import { getResultSections } from "./getResultSections";
 // of its own for it. When it holds none, the quiz would have no modules
 // only because a request failed - and a quiz without modules is not
 // available - so the reading failed, and the taker gets the error with its
-// retry rather than a page that says the quiz does not exist.
+// retry rather than a page that says the quiz does not exist. An address
+// that can name no quiz (`isQuizAddress`) is not found without a request,
+// so that it never reaches another endpoint of the API.
 export const getSurvey = async (
   address: string,
   language: string,
   options?: ApiRequestOptions,
 ): Promise<SurveyLoadResult> => {
+  if (!isQuizAddress(address)) return { status: SurveyLoadStatus.NotFound };
+
   const url = `/v1/survey/${encodeURIComponent(address)}`;
   const config = toRequestConfig(options);
   const isId = isQuizIdShaped(address);

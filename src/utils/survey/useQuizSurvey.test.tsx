@@ -85,6 +85,22 @@ describe("useQuizSurvey()", () => {
     });
   });
 
+  describe("given an address that can name no quiz", () => {
+    it.each(["all", "review-queue", ".."])(
+      "asks nothing for %s, and is not found",
+      (address) => {
+        const { result } = renderHook(() => useQuizSurvey(address), {
+          wrapper,
+        });
+
+        expect(result.current.load).toEqual({
+          status: SurveyLoadStatus.NotFound,
+        });
+        expect(getSurvey).not.toHaveBeenCalled();
+      },
+    );
+  });
+
   describe("given no slug", () => {
     it("is not found", () => {
       const { result } = renderHook(() => useQuizSurvey(), { wrapper });

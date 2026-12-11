@@ -73,14 +73,15 @@ describe("getSurvey()", () => {
       ]);
     });
 
-    it("keeps an identifier from changing the address", async () => {
-      adapter.mockImplementationOnce(createApiReply(404));
+    it("asks for nothing at an address that can name no quiz", async () => {
+      for (const address of ["../result/a b?lang=en", "all", "review-queue"]) {
+        await expect(getSurvey(address, "pl")).resolves.toEqual({
+          status: SurveyLoadStatus.NotFound,
+        });
+      }
 
-      await getSurvey("../result/a b?lang=en", "pl");
-
-      expect(adapter.mock.calls[0][0].url).toBe(
-        "/v1/survey/..%2Fresult%2Fa%20b%3Flang%3Den",
-      );
+      expect(adapter).not.toHaveBeenCalled();
+      expect(sectionsAdapter).not.toHaveBeenCalled();
     });
 
     it("gives the request 30 seconds, or the shorter limit of the caller", async () => {

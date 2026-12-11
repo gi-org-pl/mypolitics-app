@@ -183,6 +183,25 @@ describe("useQuizLanding()", () => {
     });
   });
 
+  describe("given an address that can name no quiz", () => {
+    it("asks the API nothing, and is not found", async () => {
+      vi.mocked(getTemporaryQuizSurvey).mockResolvedValue({
+        status: SurveyLoadStatus.NotFound,
+      });
+
+      const { result } = renderHook(() => useQuizLanding("review-queue"), {
+        wrapper,
+      });
+
+      await waitFor(() =>
+        expect(result.current.load).toEqual({
+          status: SurveyLoadStatus.NotFound,
+        }),
+      );
+      expect(getSurvey).not.toHaveBeenCalled();
+    });
+  });
+
   describe("given a slug of no quiz", () => {
     it("asks the API for it, and is not found", async () => {
       vi.mocked(getTemporaryQuizSurvey).mockResolvedValue({
