@@ -17,6 +17,36 @@ describe("toMyQuizFromOwned()", () => {
     });
   });
 
+  describe("given a published quiz", () => {
+    it("has the address of its page: its main slug", () => {
+      expect(
+        toMyQuizFromOwned({
+          ...OWNED_QUIZ,
+          status: "PUBLISHED",
+          slugs: ["woda", "stary-adres"],
+        }).address,
+      ).toBe("woda");
+    });
+
+    it("has its identifier while it has no slug", () => {
+      expect(
+        toMyQuizFromOwned({ ...OWNED_QUIZ, status: "PUBLISHED", slugs: [] })
+          .address,
+      ).toBe("a1");
+      expect(
+        toMyQuizFromOwned({ ...OWNED_QUIZ, status: "PUBLISHED" }).address,
+      ).toBe("a1");
+    });
+  });
+
+  describe("given a quiz that is not published", () => {
+    it("has no address", () => {
+      expect(
+        toMyQuizFromOwned({ ...OWNED_QUIZ, slugs: ["woda"] }).address,
+      ).toBeUndefined();
+    });
+  });
+
   describe("given its status in the API", () => {
     it.each([
       ["DRAFT", false, null, "draft"],

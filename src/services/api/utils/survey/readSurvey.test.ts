@@ -91,6 +91,16 @@ describe("readSurvey()", () => {
       expect(read({}).id).toBe(SURVEY_ID);
     });
 
+    it("reads the slugs in their order, and has none when there are none or they are not a list", () => {
+      expect(read({ slugs: ["woda", " deszcz ", 7, ""] }).slugs).toEqual([
+        "woda",
+        "deszcz",
+      ]);
+      expect(read({ slugs: [] }).slugs).toBeUndefined();
+      expect(read({ slugs: "woda" }).slugs).toBeUndefined();
+      expect(read({}).slugs).toBeUndefined();
+    });
+
     it("reads title as the name, and has no name when it is missing or empty", () => {
       expect(read({ title: " Barometr Prezydencki 2025\n" }).name).toBe(
         "Barometr Prezydencki 2025",

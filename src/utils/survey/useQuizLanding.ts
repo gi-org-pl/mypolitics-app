@@ -1,8 +1,10 @@
 import { useLingui } from "@lingui/react";
 
+import { getSurvey } from "@/services/api/client/getSurvey";
 import type { QuizStart } from "@/types/quiz-landing";
 import { type SurveyLoadState, SurveyLoadStatus } from "@/types/survey";
 import { findHomeQuiz } from "@/utils/home/findHomeQuiz";
+import { getQuizAddress } from "@/utils/quiz-slugs/getQuizAddress";
 
 import { getLegacyStart } from "./getLegacyStart";
 import { getProjectId } from "./getProjectId";
@@ -22,10 +24,19 @@ import { useTemporarySurvey } from "./useTemporarySurvey";
 //   legacy app;
 // - otherwise a quiz of the home page: its name alone, started in the legacy
 //   app;
+// - otherwise a quiz of the community, read from the API by the slug or the
+//   identifier in the address (#837): its address is its main slug, or its
+//   identifier while it has none, and it starts in this app's questionnaire
+//   at that address when it is migrated; it has no start otherwise;
 // - anything else is not found.
 export const useQuizLanding = (
   slug: string,
-): { load: SurveyLoadState; retry: () => void; start?: QuizStart } => {
+): {
+  load: SurveyLoadState;
+  retry: () => void;
+  start?: QuizStart;
+  address?: string; // of a quiz of the community, once it is read
+} => {
   const { i18n } = useLingui();
   const projectId = getProjectId(slug);
   const api = useSurvey(projectId);
@@ -34,6 +45,11 @@ export const useQuizLanding = (
   );
   const homeQuiz = findHomeQuiz(slug);
   const legacyStart = getLegacyStart(slug);
+  const isCommunity =
+    projectId === undefined &&
+    temporary.load.status === SurveyLoadStatus.NotFound &&
+    homeQuiz === undefined;
+  const community = useSurvey(isCommunity ? slug : undefined, getSurvey);
 
   if (projectId !== undefined) {
     return {
@@ -60,5 +76,17 @@ export const useQuizLanding = (
     };
   }
 
-  return temporary;
+  const address =
+    community.load.status === SurveyLoadStatus.Ready
+      ? getQuizAddress(community.load.survey)
+      : undefined;
+
+  return {
+    ...community,
+    address,
+    start:
+      address !== undefined && isQuizMigrated(community.load) === true
+        ? { type: "survey", slug: address }
+        : undefined,
+  };
 };

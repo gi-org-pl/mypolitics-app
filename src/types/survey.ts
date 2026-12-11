@@ -44,8 +44,9 @@ export interface SurveyAxis {
 }
 
 export interface Survey {
-  id: string; // the identifier the quiz was asked for by
+  id: string; // the identifier of the quiz: the one it was asked for by, or the API's for a quiz asked for by a slug
   projectId?: string; // the project the quiz belongs to: what its address is known by
+  slugs?: string[]; // the addresses a reviewer gave the quiz, the main one first; none when the API does not say
   name?: string;
   isOfficial: boolean;
   averageFinishTime?: number; // minutes for the whole quiz

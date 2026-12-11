@@ -36,6 +36,7 @@ export interface MyQuiz {
   title?: string;
   status: MyQuizStatus;
   reviewNote?: string;
+  address?: string; // of the page of a published quiz of the account: its main slug, or its identifier while it has none
   changedAt: string; // ISO 8601
   questionCount?: number;
   orientationCount?: number;

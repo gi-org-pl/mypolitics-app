@@ -946,7 +946,7 @@ test.describe("Feature: Questionnaire", () => {
       await openPage(page, UNKNOWN_QUIZ_PATH);
     });
 
-    await test.step("Then they see the not-found page inside the shell", async () => {
+    await test.step("Then the API is asked for a quiz of the community at that address, and they see the not-found page inside the shell", async () => {
       await expect(
         page.getByRole("heading", { level: 1, name: NOT_FOUND_HEADING }),
       ).toBeVisible();
@@ -954,7 +954,11 @@ test.describe("Feature: Questionnaire", () => {
       await expect(page.getByRole("contentinfo")).toBeVisible();
       await expect(page).toHaveURL(UNKNOWN_QUIZ_PATH);
       expect(api.projectRequests).toHaveLength(0);
-      expect(api.surveyRequests).toHaveLength(0);
+      expect(
+        api.surveyRequests.map((address) => new URL(address).pathname),
+      ).toContainEqual(
+        expect.stringMatching(/\/v1\/survey\/nie-ma-takiego-quizu$/),
+      );
     });
   });
 

@@ -72,6 +72,30 @@ describe("getMyQuizMenuItems()", () => {
     });
   });
 
+  describe("given a published quiz with the address of its page", () => {
+    it.each(["published", "unlisted"] as const)(
+      "opens the page first (%s)",
+      (status) => {
+        const [item] = getMyQuizMenuItems(
+          createMyQuiz({
+            id: "a1",
+            source: "account",
+            status,
+            address: "woda",
+          }),
+          i18n,
+          createHandlers(),
+        );
+
+        expect(item).toMatchObject({
+          key: "open",
+          label: "Otwórz stronę quizu",
+          to: "/quizzes/woda",
+        });
+      },
+    );
+  });
+
   describe("given a draft of this browser", () => {
     it("tries it as a taker sees it", () => {
       const [item] = getMyQuizMenuItems(DEVICE_DRAFT, i18n, createHandlers());

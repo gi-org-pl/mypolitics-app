@@ -31,6 +31,9 @@ msgstr "Try it"
 msgid "Bez tytułu"
 msgstr "Untitled"
 
+msgid "Otwórz stronę quizu"
+msgstr "Open the quiz page"
+
 msgid "Wyślij do sprawdzenia"
 msgstr "Send for review"
 
