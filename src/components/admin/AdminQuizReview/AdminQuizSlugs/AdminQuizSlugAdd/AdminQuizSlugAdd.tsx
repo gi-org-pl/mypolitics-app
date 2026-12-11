@@ -43,7 +43,7 @@ export const AdminQuizSlugAdd = (props: AdminQuizSlugAddProps) => {
         htmlType="submit"
         disabled={field.problem !== undefined || props.isSaving}
         isLoading={props.isSaving}
-        className={`shrink-0 font-bold sm:mt-6.5 ${FOCUS_CLASS_NAME}`}
+        className={`h-11 shrink-0 font-bold sm:mt-6.5 ${FOCUS_CLASS_NAME}`}
       >
         <Trans>Dodaj adres</Trans>
       </Button>
