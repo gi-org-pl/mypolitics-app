@@ -24,6 +24,7 @@ export const FILE_ERROR_MESSAGES: Record<DraftImportError, MessageDescriptor> =
     "unsupported-language": UNREADABLE,
     "signed-out": UNREADABLE,
     "admin-account": UNREADABLE,
+    "in-use": UNREADABLE,
   };
 
 // The start of a draft file, as a hint of what to paste; code, not words.

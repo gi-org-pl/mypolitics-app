@@ -26,6 +26,7 @@ const SEND_ERRORS: Partial<Record<RemoteError, DraftStoreError>> = {
   language: "unsupported-language",
   "signed-out": "signed-out", // a send needs an account
   admin: "admin-account", // an admin's new survey would have no owner
+  "in-use": "in-use", // the API copy still uses what the draft removed
 };
 
 // The draft store of the editor once it talks to the API: the browser's

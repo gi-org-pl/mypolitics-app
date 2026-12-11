@@ -432,11 +432,70 @@ describe("createSurveyApiRemote()", () => {
     });
   });
 
-  describe("publish() given changed orientations", () => {
+  describe("publish() given changed orientations and categories", () => {
+    it("changes them in the copy and makes no new survey", async () => {
+      const next: SurveyPayload = {
+        ...PAYLOAD,
+        categories: [{ ...PAYLOAD.categories[0], weight: 2 }],
+        orientations: [{ ...PAYLOAD.orientations[0], color: "#000000" }],
+      };
+      vi.mocked(toSurveyPayload).mockReturnValue({ ok: true, payload: next });
+      const { remote, requests } = setup({
+        "PUT /v1/survey/api-old/categories/old-c1": createApiReply(200, {}),
+        "PUT /v1/survey/api-old/orientations/old-o1": createApiReply(200, {}),
+        "PUT /v1/survey/api-old/status": createApiReply(200, READY_FOR_REVIEW),
+      });
+
+      const result = await remote.publish(createTestDraft(), sentLink());
+
+      expect(requests.slice(1)).toEqual([
+        {
+          route: "PUT /v1/survey/api-old/categories/old-c1",
+          body: { name: { pl: "Kategoria" }, weight: 2 },
+        },
+        {
+          route: "PUT /v1/survey/api-old/orientations/old-o1",
+          body: expect.objectContaining({ color: "#000000" }),
+        },
+        {
+          route: "PUT /v1/survey/api-old/status",
+          body: { status: "READY_FOR_REVIEW" },
+        },
+      ]);
+      expect(result).toMatchObject({
+        ok: true,
+        value: { surveyId: "api-old", orphanedSurveyIds: [], sent: next },
+      });
+    });
+  });
+
+  describe("publish() given a removed orientation the API still uses", () => {
+    it("is in-use, and the copy is no longer trusted", async () => {
+      const next: SurveyPayload = { ...PAYLOAD, orientations: [] };
+      vi.mocked(toSurveyPayload).mockReturnValue({ ok: true, payload: next });
+      const { remote } = setup({
+        "DELETE /v1/survey/api-old/orientations/old-o1": createApiReply(409, {
+          statusCode: 409,
+          message: "Orientation is still used by questions or axes.",
+          context: { questionIds: ["old-q1"], axisIds: [] },
+        }),
+      });
+
+      await expect(
+        remote.publish(createTestDraft(), sentLink()),
+      ).resolves.toMatchObject({
+        ok: false,
+        error: "in-use",
+        link: { surveyId: "api-old", sent: null },
+      });
+    });
+  });
+
+  describe("publish() given changed languages", () => {
     it("makes a new survey and keeps the old one as orphaned", async () => {
       const next: SurveyPayload = {
         ...PAYLOAD,
-        orientations: [{ ...PAYLOAD.orientations[0], color: "#000000" }],
+        fields: { ...PAYLOAD.fields, supportedLanguages: ["pl", "en"] },
       };
       vi.mocked(toSurveyPayload).mockReturnValue({ ok: true, payload: next });
       const { remote, routesCalled } = setup();

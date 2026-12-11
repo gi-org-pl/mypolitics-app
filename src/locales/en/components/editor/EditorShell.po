@@ -34,6 +34,9 @@ msgstr "Retry"
 msgid "Nagłówek edytora"
 msgstr "Editor header"
 
+msgid "Nie wysłano: quiz na koncie wciąż używa usuniętej orientacji lub kategorii - wyślij jeszcze raz"
+msgstr "Not sent: the quiz on your account still uses a removed orientation or category - send it again"
+
 msgid "Nie wysłano: zaloguj się, żeby wysłać quiz do sprawdzenia"
 msgstr "Not sent: sign in to send the quiz for review"
 

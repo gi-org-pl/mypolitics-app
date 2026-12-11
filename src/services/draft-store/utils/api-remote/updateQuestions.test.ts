@@ -39,6 +39,7 @@ const setup = () => {
 };
 
 const BASE = "/v1/survey/s1/questions";
+const ORDER = "PUT /v1/survey/s1/question-order";
 
 describe("updateQuestions()", () => {
   describe("given questions that did not change", () => {
@@ -61,7 +62,7 @@ describe("updateQuestions()", () => {
   });
 
   describe("given an edited, a new and a removed question", () => {
-    it("writes again from the first change on, in the draft's order", async () => {
+    it("writes only those, and the edited one keeps its place", async () => {
       const { http, requests, createId } = setup();
 
       const ids = await updateQuestions(http, {
@@ -95,7 +96,7 @@ describe("updateQuestions()", () => {
   });
 
   describe("given a change in the first question", () => {
-    it("writes every question again with a new id", async () => {
+    it("writes that question only", async () => {
       const { http, requests, createId } = setup();
 
       const ids = await updateQuestions(http, {
@@ -107,11 +108,68 @@ describe("updateQuestions()", () => {
         createId,
       });
 
+      expect(requests.map(({ route }) => route)).toEqual([`PUT ${BASE}/a1`]);
+      expect(ids).toEqual({ q1: "new-1", q2: "a2" });
+    });
+  });
+
+  describe("given a new question in the middle of the list", () => {
+    it("adds it and sets the draft's order", async () => {
+      const { http, requests, createId } = setup();
+
+      const ids = await updateQuestions(http, {
+        surveyId: "s1",
+        sent: [question("q1", "A"), question("q2", "B")],
+        next: [question("q1", "A"), question("q3", "C"), question("q2", "B")],
+        questionIds: { q1: "a1", q2: "a2" },
+        ids: {},
+        createId,
+      });
+
       expect(requests.map(({ route }) => route)).toEqual([
-        `PUT ${BASE}/a1`,
-        `PUT ${BASE}/a2`,
+        `POST ${BASE}`,
+        ORDER,
       ]);
-      expect(ids).toEqual({ q1: "new-1", q2: "new-2" });
+      expect(requests[0].body).toMatchObject({ id: "new-1" });
+      expect(requests[1].body).toEqual({ questionIds: ["a1", "new-1", "a2"] });
+      expect(ids).toEqual({ q1: "a1", q2: "a2", q3: "new-1" });
+    });
+  });
+
+  describe("given questions that only moved", () => {
+    it("sets the draft's order and keeps every id", async () => {
+      const { http, requests, createId } = setup();
+
+      const ids = await updateQuestions(http, {
+        surveyId: "s1",
+        sent: [question("q1", "A"), question("q2", "B"), question("q3", "C")],
+        next: [question("q3", "C"), question("q1", "A"), question("q2", "B")],
+        questionIds: { q1: "a1", q2: "a2", q3: "a3" },
+        ids: {},
+        createId,
+      });
+
+      expect(requests).toEqual([
+        { route: ORDER, body: { questionIds: ["a3", "a1", "a2"] } },
+      ]);
+      expect(ids).toEqual({ q1: "a1", q2: "a2", q3: "a3" });
+    });
+  });
+
+  describe("given a removed question and the rest in the same order", () => {
+    it("does not set the order", async () => {
+      const { http, requests, createId } = setup();
+
+      await updateQuestions(http, {
+        surveyId: "s1",
+        sent: [question("q1", "A"), question("q2", "B"), question("q3", "C")],
+        next: [question("q1", "A"), question("q3", "C")],
+        questionIds: { q1: "a1", q2: "a2", q3: "a3" },
+        ids: {},
+        createId,
+      });
+
+      expect(requests.map(({ route }) => route)).toEqual([`DELETE ${BASE}/a2`]);
     });
   });
 
@@ -150,23 +208,25 @@ describe("updateQuestions()", () => {
     });
   });
 
-  describe("given a question that moved later in the list", () => {
-    it("does not delete it, only writes it again", async () => {
+  describe("given a question the copy never had that is still in the draft", () => {
+    it("adds it at its place", async () => {
       const { http, requests, createId } = setup();
 
-      await updateQuestions(http, {
+      const ids = await updateQuestions(http, {
         surveyId: "s1",
         sent: [question("q1", "A"), question("q2", "B")],
-        next: [question("q2", "B"), question("q1", "A")],
-        questionIds: { q1: "a1", q2: "a2" },
+        next: [question("q1", "A"), question("q2", "B")],
+        questionIds: { q2: "a2" },
         ids: {},
         createId,
       });
 
       expect(requests.map(({ route }) => route)).toEqual([
-        `PUT ${BASE}/a2`,
-        `PUT ${BASE}/a1`,
+        `POST ${BASE}`,
+        ORDER,
       ]);
+      expect(requests[1].body).toEqual({ questionIds: ["new-1", "a2"] });
+      expect(ids).toEqual({ q1: "new-1", q2: "a2" });
     });
   });
 });

@@ -26,10 +26,22 @@ export const SURVEY_WRITE_ENDPOINTS = {
   axes: (surveyId: string) => `/v1/survey/${encodeURIComponent(surveyId)}/axis`,
   axis: (surveyId: string, axisId: string) =>
     `/v1/survey/${encodeURIComponent(surveyId)}/axis/${encodeURIComponent(axisId)}`,
+  axisOrder: (surveyId: string) =>
+    `/v1/survey/${encodeURIComponent(surveyId)}/axis-order`,
+  categories: (surveyId: string) =>
+    `/v1/survey/${encodeURIComponent(surveyId)}/categories`,
+  category: (surveyId: string, categoryId: string) =>
+    `/v1/survey/${encodeURIComponent(surveyId)}/categories/${encodeURIComponent(categoryId)}`,
+  orientations: (surveyId: string) =>
+    `/v1/survey/${encodeURIComponent(surveyId)}/orientations`,
+  orientation: (surveyId: string, orientationId: string) =>
+    `/v1/survey/${encodeURIComponent(surveyId)}/orientations/${encodeURIComponent(orientationId)}`,
   questions: (surveyId: string) =>
     `/v1/survey/${encodeURIComponent(surveyId)}/questions`,
   question: (surveyId: string, questionId: string) =>
     `/v1/survey/${encodeURIComponent(surveyId)}/questions/${encodeURIComponent(questionId)}`,
+  questionOrder: (surveyId: string) =>
+    `/v1/survey/${encodeURIComponent(surveyId)}/question-order`,
   sections: (surveyId: string) =>
     `/v1/survey/${encodeURIComponent(surveyId)}/result-sections`,
   section: (surveyId: string, sectionId: string) =>
@@ -71,4 +83,5 @@ export const DRAFT_KEPT_ERRORS: readonly DraftStoreError[] = [
   "unsupported-language",
   "signed-out",
   "admin-account",
+  "in-use",
 ];

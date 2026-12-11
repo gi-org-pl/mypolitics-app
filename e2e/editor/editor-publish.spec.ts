@@ -88,6 +88,56 @@ test.describe("Feature: Sending a draft to the API for review", () => {
     });
   });
 
+  test("Scenario: A creator renames an orientation of a withdrawn quiz and sends it again", async ({
+    page,
+  }) => {
+    const api = await mockPublishApi(page);
+    const pool = page.getByRole("region", { name: "Orientacje" });
+
+    await test.step("Given a quiz the creator sent for review and withdrew", async () => {
+      await openReadyDraft(page);
+      await sendForReview(page);
+      await expect(page.getByText("Quiz czeka na sprawdzenie")).toBeVisible();
+      await page.getByRole("button", { name: "Wycofaj, aby edytować" }).click();
+      await page
+        .getByRole("dialog", { name: "Wycofać quiz ze sprawdzania?" })
+        .getByRole("button", { name: "Wycofaj", exact: true })
+        .click();
+      await expect(titleField(page)).not.toHaveAttribute("readonly", "");
+    });
+
+    await test.step("When the creator renames an orientation and sends the quiz again", async () => {
+      await pool.getByText("Miasto pieszych").click();
+      const edit = page.getByRole("dialog", { name: "Edytuj orientację" });
+      await edit.getByRole("textbox", { name: "Nazwa" }).fill("Miasto rowerów");
+      await edit.getByRole("button", { name: "Zapisz" }).click();
+      await expect(pool.getByText("Miasto rowerów")).toBeVisible();
+      await expect(page.getByRole("status").first()).toContainText("zapisano");
+      await sendForReview(page);
+    });
+
+    await test.step("Then the API changes that orientation in the same survey", async () => {
+      await expect(page.getByText("Quiz czeka na sprawdzenie")).toBeVisible();
+      expect(writesTo(api.writes, "POST", "/survey")).toHaveLength(1);
+      const changed = api.writes.filter(
+        ({ method, path }) =>
+          method === "PUT" &&
+          path.startsWith(`/survey/${SURVEY_ID}/orientations/`),
+      );
+      expect(changed).toHaveLength(1);
+      expect(JSON.stringify(changed[0]?.body)).toContain("Miasto rowerów");
+      expect(
+        writesTo(api.writes, "PUT", `/survey/${SURVEY_ID}/status`).map(
+          ({ body }) => body,
+        ),
+      ).toEqual([
+        { status: "READY_FOR_REVIEW" },
+        { status: "DRAFT" },
+        { status: "READY_FOR_REVIEW" },
+      ]);
+    });
+  });
+
   test("Scenario: A reviewer returns the quiz with a note", async ({
     page,
   }) => {

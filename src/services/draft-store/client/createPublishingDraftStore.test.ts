@@ -159,6 +159,7 @@ describe("createPublishingDraftStore()", () => {
       ["language", "unsupported-language"],
       ["signed-out", "signed-out"],
       ["admin", "admin-account"],
+      ["in-use", "in-use"],
     ] as const)(
       "answers %s as %s and leaves the draft a draft",
       async (error, expected) => {

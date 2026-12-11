@@ -16,8 +16,9 @@ import type { EditorSaveStatusProps } from "./EditorSaveStatus.types";
 // of the version in memory. A conflict is explained by its own modal; the
 // line only offers the export. A send the API did not take leaves the draft
 // saved: the line says it was not sent, and why when the author can act on
-// it (no account, an admin's account, a language the API does not have); a
-// withdrawal it did not take, that the quiz still waits.
+// it (no account, an admin's account, a language the API does not have, an
+// orientation or a category the API copy still uses); a withdrawal it did
+// not take, that the quiz still waits.
 export const EditorSaveStatus = ({
   saveStatus,
   quizStatus,
