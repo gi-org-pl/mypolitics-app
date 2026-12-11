@@ -47,6 +47,7 @@ export interface Survey {
   id: string; // the identifier of the quiz: the one it was asked for by, or the API's for a quiz asked for by a slug
   projectId?: string; // the project the quiz belongs to: what its address is known by
   slugs?: string[]; // the addresses a reviewer gave the quiz, the main one first; none when the API does not say
+  status?: string; // the review status the API gives (PUBLISHED, DRAFT, ...); none when it does not say
   name?: string;
   isOfficial: boolean;
   averageFinishTime?: number; // minutes for the whole quiz

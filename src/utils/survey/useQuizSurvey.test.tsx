@@ -85,6 +85,26 @@ describe("useQuizSurvey()", () => {
     });
   });
 
+  describe("given a quiz of the community that is not published", () => {
+    it("is not found", async () => {
+      vi.mocked(getSurvey).mockResolvedValue({
+        status: SurveyLoadStatus.Ready,
+        survey: createSurvey({ isOfficial: false, status: "DRAFT" }),
+      });
+
+      const { result } = renderHook(() => useQuizSurvey("woda"), {
+        wrapper,
+      });
+
+      await waitFor(() => expect(getSurvey).toHaveBeenCalled());
+      await waitFor(() =>
+        expect(result.current.load).toEqual({
+          status: SurveyLoadStatus.NotFound,
+        }),
+      );
+    });
+  });
+
   describe("given an address that can name no quiz", () => {
     it.each(["all", "review-queue", ".."])(
       "asks nothing for %s, and is not found",

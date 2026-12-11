@@ -168,6 +168,24 @@ describe("useQuizLanding()", () => {
       });
     });
 
+    it("is not found when it is not published", async () => {
+      vi.mocked(getSurvey).mockResolvedValue({
+        status: SurveyLoadStatus.Ready,
+        survey: { ...community, status: "DRAFT" },
+      });
+
+      const { result } = renderCommunity(community.id);
+
+      await waitFor(() => expect(getSurvey).toHaveBeenCalled());
+      await waitFor(() =>
+        expect(result.current.load).toEqual({
+          status: SurveyLoadStatus.NotFound,
+        }),
+      );
+      expect(result.current.address).toBeUndefined();
+      expect(result.current.start).toBeUndefined();
+    });
+
     it("has no start when it is not migrated", async () => {
       vi.mocked(getSurvey).mockResolvedValue({
         status: SurveyLoadStatus.Ready,

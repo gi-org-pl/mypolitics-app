@@ -91,6 +91,12 @@ describe("readSurvey()", () => {
       expect(read({}).id).toBe(SURVEY_ID);
     });
 
+    it("reads the review status, and has none when the API does not say", () => {
+      expect(read({ status: "PUBLISHED" }).status).toBe("PUBLISHED");
+      expect(read({}).status).toBeUndefined();
+      expect(read({ status: 7 }).status).toBeUndefined();
+    });
+
     it("reads the slugs in their order, and has none when there are none or they are not a list", () => {
       expect(read({ slugs: ["woda", " deszcz ", 7, ""] }).slugs).toEqual([
         "woda",
@@ -235,6 +241,7 @@ describe("readSurvey()", () => {
         "questions",
         "resultModules",
         "slugs",
+        "status",
         "supportedLanguages",
       ]);
     });

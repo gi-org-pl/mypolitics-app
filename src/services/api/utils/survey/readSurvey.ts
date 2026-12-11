@@ -71,6 +71,7 @@ export const readSurvey = (
       id: surveyId,
       projectId: data.projectId,
       slugs: slugs.length > 0 ? slugs : undefined,
+      status: data.status,
       name: data.title,
       isOfficial,
       averageFinishTime: data.averageFinishTime,

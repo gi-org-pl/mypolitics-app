@@ -11,6 +11,7 @@ import { getLegacyStart } from "./getLegacyStart";
 import { getProjectId } from "./getProjectId";
 import { isQuizMigrated } from "./isQuizMigrated";
 import { toHomeQuizSurvey } from "./toHomeQuizSurvey";
+import { toPublishedQuizLoad } from "./toPublishedQuizLoad";
 import { useSurvey } from "./useSurvey";
 import { useTemporarySurvey } from "./useTemporarySurvey";
 
@@ -30,7 +31,8 @@ import { useTemporarySurvey } from "./useTemporarySurvey";
 //   all (`isQuizAddress`; anything else is not asked for): its address is
 //   its main slug, or its identifier while it has none, and it starts in
 //   this app's questionnaire at that address when it is migrated; it has no
-//   start otherwise;
+//   start otherwise; a quiz that is not published is not found
+//   (`toPublishedQuizLoad`);
 // - anything else is not found.
 export const useQuizLanding = (
   slug: string,
@@ -80,16 +82,18 @@ export const useQuizLanding = (
     };
   }
 
+  const load = toPublishedQuizLoad(community.load);
   const address =
-    community.load.status === SurveyLoadStatus.Ready
-      ? getQuizAddress(community.load.survey)
+    load.status === SurveyLoadStatus.Ready
+      ? getQuizAddress(load.survey)
       : undefined;
 
   return {
-    ...community,
+    load,
+    retry: community.retry,
     address,
     start:
-      address !== undefined && isQuizMigrated(community.load) === true
+      address !== undefined && isQuizMigrated(load) === true
         ? { type: "survey", slug: address }
         : undefined,
   };

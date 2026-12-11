@@ -65,6 +65,7 @@ export const questionResponseSchema = z.object({
 // never costs the quiz its others.
 export const surveyResponseSchema = z.object({
   slugs: list,
+  status: text,
   title: text,
   type: text,
   averageFinishTime: z.number().min(0).optional().catch(undefined),

@@ -20,6 +20,7 @@ const communityQuiz = {
   ...resultSurveyFixture,
   projectId: "0c1d2e3f-5b6a-4798-8a9b-4f1e2d3c4a5b",
   type: "COMMUNITY",
+  status: "PUBLISHED",
   title: QUIZ_NAME,
   slugs: ["woda-w-miescie", "stara-woda"],
 };
@@ -79,6 +80,34 @@ test.describe("Feature: The page of a quiz of the community", () => {
         ).toBeVisible();
       });
     }
+  });
+
+  test("Scenario: A visitor opens a draft by its identifier", async ({
+    page,
+  }) => {
+    await test.step("Given a quiz of the community that is still a draft", async () => {
+      // Registered after the published quiz of the feature, so it is asked
+      // first.
+      await mockSurveyApi(
+        page,
+        { ...communityQuiz, status: "DRAFT", slugs: [] },
+        resultSectionsFixture,
+      );
+    });
+
+    await test.step("When they open the address of its identifier", async () => {
+      await openPage(page, `/quizzes/${SURVEY_ID}`);
+    });
+
+    await test.step("Then they see the not-found page, not the draft", async () => {
+      await expect(
+        page.getByRole("heading", { level: 1, name: /to jest błąd 404/i }),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("heading", { level: 1, name: QUIZ_NAME }),
+      ).toHaveCount(0);
+      await expect(page).toHaveURL(`/quizzes/${SURVEY_ID}`);
+    });
   });
 
   test("Scenario: A visitor opens a word of the API's own addresses", async ({
