@@ -52,7 +52,7 @@ jobs:
     # A full commit SHA: the reusable workflow takes its scripts and the
     # reviewer's instructions from the same commit, so this pins all of it.
     # Bump it in a reviewed pull request to adopt a newer version.
-    uses: gi-org-pl/frontend-workflows/.github/workflows/frontend-pre-check.yml@2fd0619705ee69a34c8f2ee36f5c13a4d8f1672f # frontend-workflows#30 (pilot; re-pin to main after its merge)
+    uses: gi-org-pl/frontend-workflows/.github/workflows/frontend-pre-check.yml@b12c195550968cc4cd518ae7cb962b380652e3b8 # main after frontend-workflows#30
     secrets:
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
     with:
