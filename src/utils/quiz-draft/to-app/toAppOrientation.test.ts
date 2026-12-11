@@ -47,6 +47,35 @@ describe("toAppOrientation()", () => {
     });
   });
 
+  describe("given images of a store quizzes keep their images in", () => {
+    it("reads them from the app's own image host", () => {
+      const { imageUrl, imageUrlForms } = toAppOrientation(
+        {
+          ...orientation,
+          config: [
+            {
+              key: "image",
+              value:
+                "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/a.png",
+            },
+            {
+              key: "image.m",
+              value: "https://files.mypolitics.pl/mypolitics-3/m.png?123",
+            },
+          ],
+        },
+        "pl",
+        "pl",
+      );
+
+      expect(imageUrl).toBe("https://files.mypolitics.pl/mypolitics2/a.png");
+      expect(imageUrlForms).toEqual({
+        masculine: "https://files.mypolitics.pl/mypolitics-3/m.png",
+        feminine: undefined,
+      });
+    });
+  });
+
   describe("given a colour", () => {
     it("draws a palette id in the palette's colour", () => {
       const withColor = (value: string | number) =>

@@ -18,3 +18,10 @@ export type CopyOutcome = (typeof CopyOutcome)[keyof typeof CopyOutcome];
 // logo, a photograph - fills the place it is given. A glyph - an icon - has a
 // size of its own and keeps it.
 export type ImageKind = "picture" | "glyph";
+
+// A place the data of quizzes keeps images in: its host, and the path every
+// object key there starts after.
+export interface ImageStore {
+  host: string;
+  pathPrefix: string;
+}

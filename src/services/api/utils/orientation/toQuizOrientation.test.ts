@@ -297,6 +297,28 @@ describe("toQuizOrientation()", () => {
     });
   });
 
+  describe("given an image of a store quizzes keep their images in", () => {
+    it("reads it and its forms from the app's own image host", () => {
+      expect(
+        read({
+          logoUrl:
+            "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/zieloni.png",
+        }).imageUrl,
+      ).toBe(
+        "https://files.mypolitics.pl/frontend/public/icons/v2/zieloni.png",
+      );
+      expect(
+        read({
+          logoUrl:
+            '{"m":"https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/m.png","f":"https://fra1.digitaloceanspaces.com/orlow/frontend/f.png"}',
+        }).imageUrlForms,
+      ).toEqual({
+        masculine: "https://files.mypolitics.pl/frontend/m.png",
+        feminine: "https://files.mypolitics.pl/frontend/f.png",
+      });
+    });
+  });
+
   describe("given a packed description", () => {
     it("reads short and long", () => {
       const orientation = read({
