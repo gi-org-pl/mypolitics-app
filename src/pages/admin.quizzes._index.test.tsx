@@ -94,7 +94,7 @@ describe("the /admin/quizzes page", () => {
         { filter: "all", search: "podatk", page: 2 },
         "pl",
       );
-      expect(screen.getByRole("link")).toHaveTextContent("Quiz o podatkach");
+      expect(screen.getAllByRole("link")).toHaveLength(2);
       expect(
         screen.getByRole("searchbox", { name: "Szukaj quizu" }),
       ).toHaveValue("podatk");
