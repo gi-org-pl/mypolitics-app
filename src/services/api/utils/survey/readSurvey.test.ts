@@ -234,6 +234,7 @@ describe("readSurvey()", () => {
         "projectId",
         "questions",
         "resultModules",
+        "slugs",
         "supportedLanguages",
       ]);
     });
