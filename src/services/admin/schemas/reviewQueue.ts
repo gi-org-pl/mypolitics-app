@@ -29,14 +29,20 @@ const reviewQueueItemSchema = z.object({
   createdAt: z.string(),
 });
 
-const toItems = (items: unknown[]): ReviewQueueItem[] =>
-  items.flatMap((item) => {
-    const parsed = reviewQueueItemSchema.safeParse(item);
+// One quiz of the review queue, or of GET /v1/survey/:id/review, which has
+// the same shape; undefined when the app cannot read it.
+export const readReviewQueueItem = (
+  item: unknown,
+): ReviewQueueItem | undefined => {
+  const parsed = reviewQueueItemSchema.safeParse(item);
 
-    return parsed.success && parsed.data.status
-      ? [{ ...parsed.data, status: parsed.data.status }]
-      : [];
-  });
+  return parsed.success && parsed.data.status
+    ? { ...parsed.data, status: parsed.data.status }
+    : undefined;
+};
+
+const toItems = (items: unknown[]): ReviewQueueItem[] =>
+  items.flatMap((item) => readReviewQueueItem(item) ?? []);
 
 // A page of the review queue: the quizzes the app can read, in the order of
 // the API (oldest first), and where the page is. A quiz the app cannot read

@@ -1,6 +1,7 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
+import { ADMIN_QUIZ_SEARCH_DELAY_MS } from "@/constants/admin";
 import { listReviewQueue } from "@/services/admin/client/listReviewQueue";
 import type {
   AdminQuizFilter,
@@ -42,7 +43,7 @@ describe("useReviewQueue()", () => {
     it("reads the review queue of the API", async () => {
       vi.mocked(listReviewQueue).mockResolvedValue(listed(1));
       const { result } = renderHook(() =>
-        useReviewQueue({ filter: "in-review", page: 1 }, "pl"),
+        useReviewQueue({ filter: "in-review", search: "", page: 1 }, "pl"),
       );
 
       await waitFor(() => expect(result.current.outcome).toEqual(listed(1)));
@@ -50,6 +51,7 @@ describe("useReviewQueue()", () => {
         expect.anything(),
         {
           statuses: ["READY_FOR_REVIEW"],
+          search: "",
           language: "pl",
           page: 1,
           pageSize: 100,
@@ -73,7 +75,7 @@ describe("useReviewQueue()", () => {
         .mockResolvedValueOnce(listed(2));
       const { result, rerender } = renderHook(
         ({ page }: { page: number }) =>
-          useReviewQueue({ filter: "in-review", page }, "pl", load),
+          useReviewQueue({ filter: "in-review", search: "", page }, "pl", load),
         { initialProps: { page: 1 } },
       );
 
@@ -89,7 +91,7 @@ describe("useReviewQueue()", () => {
     it("has no outcome", () => {
       const { result } = renderHook(() =>
         useReviewQueue(
-          { filter: "in-review", page: 1 },
+          { filter: "in-review", search: "", page: 1 },
           "pl",
           () => new Promise(() => {}),
         ),
@@ -106,13 +108,14 @@ describe("useReviewQueue()", () => {
     it("asks for the statuses of the filter, a full page, and lists it", async () => {
       const load = vi.fn<Load>(() => Promise.resolve(listed(2)));
       const { result } = renderHook(() =>
-        useReviewQueue({ filter: "draft", page: 2 }, "en", load),
+        useReviewQueue({ filter: "draft", search: "", page: 2 }, "en", load),
       );
 
       await waitFor(() => expect(result.current.outcome).toEqual(listed(2)));
       expect(load).toHaveBeenCalledWith(
         {
           statuses: ["DRAFT", "BACK_FOR_FIXES"],
+          search: "",
           language: "en",
           page: 2,
           pageSize: 100,
@@ -136,7 +139,7 @@ describe("useReviewQueue()", () => {
         );
       const { result, rerender } = renderHook(
         ({ page }: { page: number }) =>
-          useReviewQueue({ filter: "in-review", page }, "pl", load),
+          useReviewQueue({ filter: "in-review", search: "", page }, "pl", load),
         { initialProps: { page: 1 } },
       );
 
@@ -165,7 +168,7 @@ describe("useReviewQueue()", () => {
         .mockImplementationOnce(() => new Promise(() => {}));
       const { result, rerender } = renderHook(
         ({ filter }: { filter: AdminQuizFilter }) =>
-          useReviewQueue({ filter, page: 1 }, "pl", load),
+          useReviewQueue({ filter, search: "", page: 1 }, "pl", load),
         { initialProps: { filter: "in-review" as AdminQuizFilter } },
       );
 
@@ -184,7 +187,11 @@ describe("useReviewQueue()", () => {
       const load = vi.fn<Load>().mockResolvedValue(listed(1));
 
       renderHook(() =>
-        useReviewQueue({ filter: "all", tag: "history", page: 1 }, "pl", load),
+        useReviewQueue(
+          { filter: "all", tag: "history", search: "", page: 1 },
+          "pl",
+          load,
+        ),
       );
 
       await waitFor(() =>
@@ -204,7 +211,11 @@ describe("useReviewQueue()", () => {
         .mockImplementationOnce(() => new Promise(() => {}));
       const { result, rerender } = renderHook(
         ({ tag }: { tag?: "history" }) =>
-          useReviewQueue({ filter: "in-review", tag, page: 1 }, "pl", load),
+          useReviewQueue(
+            { filter: "in-review", tag, search: "", page: 1 },
+            "pl",
+            load,
+          ),
         { initialProps: {} as { tag?: "history" } },
       );
 
@@ -226,7 +237,7 @@ describe("useReviewQueue()", () => {
         .mockImplementationOnce(() => new Promise(() => {}));
       const { result, rerender } = renderHook(
         ({ filter }: { filter: AdminQuizFilter }) =>
-          useReviewQueue({ filter, page: 1 }, "pl", load),
+          useReviewQueue({ filter, search: "", page: 1 }, "pl", load),
         { initialProps: { filter: "in-review" as AdminQuizFilter } },
       );
 
@@ -249,7 +260,11 @@ describe("useReviewQueue()", () => {
         .mockResolvedValueOnce({ kind: "failed" })
         .mockResolvedValueOnce(listed(1));
       const { result } = renderHook(() =>
-        useReviewQueue({ filter: "in-review", page: 1 }, "pl", load),
+        useReviewQueue(
+          { filter: "in-review", search: "", page: 1 },
+          "pl",
+          load,
+        ),
       );
 
       await waitFor(() =>
@@ -271,12 +286,79 @@ describe("useReviewQueue()", () => {
         return new Promise(() => {});
       };
       const { unmount } = renderHook(() =>
-        useReviewQueue({ filter: "in-review", page: 1 }, "pl", load),
+        useReviewQueue(
+          { filter: "in-review", search: "", page: 1 },
+          "pl",
+          load,
+        ),
       );
 
       unmount();
 
       expect(signal?.aborted).toBe(true);
+    });
+  });
+
+  describe("given a search", () => {
+    it("asks the queue for it once the typing pauses, keeping the last page meanwhile", async () => {
+      vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+
+      try {
+        const load = vi.fn<Load>().mockResolvedValue(listed(1));
+        const { result, rerender } = renderHook(
+          ({ search }: { search: string }) =>
+            useReviewQueue(
+              { filter: "in-review", search, page: 1 },
+              "pl",
+              load,
+            ),
+          { initialProps: { search: "" } },
+        );
+
+        await act(async () => {});
+        expect(load).toHaveBeenCalledTimes(1);
+
+        rerender({ search: "kli" });
+        rerender({ search: "klimat " });
+
+        expect(result.current).toMatchObject({
+          outcome: listed(1),
+          isUpdating: true,
+        });
+        expect(load).toHaveBeenCalledTimes(1);
+
+        await act(async () => {
+          vi.advanceTimersByTime(ADMIN_QUIZ_SEARCH_DELAY_MS);
+        });
+
+        expect(load).toHaveBeenCalledTimes(2);
+        expect(load).toHaveBeenLastCalledWith(
+          expect.objectContaining({ search: "klimat" }),
+          expect.any(AbortSignal),
+        );
+        expect(result.current.isUpdating).toBe(false);
+      } finally {
+        vi.useRealTimers();
+      }
+    });
+
+    it("asks at once for a search already in the address", async () => {
+      const load = vi.fn<Load>().mockResolvedValue(listed(1));
+
+      renderHook(() =>
+        useReviewQueue(
+          { filter: "all", search: "klimat", page: 1 },
+          "pl",
+          load,
+        ),
+      );
+
+      await waitFor(() =>
+        expect(load).toHaveBeenCalledWith(
+          expect.objectContaining({ search: "klimat" }),
+          expect.any(AbortSignal),
+        ),
+      );
     });
   });
 });

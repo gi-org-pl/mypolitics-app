@@ -77,6 +77,7 @@ export interface ReviewQueueQuery {
   statuses?: readonly SurveyReviewStatus[];
   type?: SurveyType;
   tags?: string[];
+  search?: string; // the title contains it, ignoring case and diacritics
   language?: string;
   page?: number;
   pageSize?: number;
@@ -95,11 +96,10 @@ export type ReviewQueueOutcome =
   | { kind: "listed"; page: ReviewQueuePage }
   | AdminFailure;
 
-// Looking one quiz up in the review queue: the quiz, or that no page of the
-// queue has it.
-export type ReviewQueueLookup =
-  | { kind: "found"; item: ReviewQueueItem }
-  | { kind: "missing" }
+// Reading the review state of one quiz (GET /v1/survey/:id/review): the quiz
+// as the review queue has it, in any status.
+export type SurveyReviewOutcome =
+  | { kind: "read"; item: ReviewQueueItem }
   | AdminFailure;
 
 // The filter of the quiz list, kept in the address.
@@ -115,7 +115,7 @@ export type AdminQuizFilter =
 export interface AdminQuizFilters {
   filter: AdminQuizFilter;
   tag?: QuizTag; // the topic the quizzes must have; none: any
-  search: string; // within the page shown: the queue has no search
+  search: string; // the title contains it; asked of the review queue
   page: number; // from 1
 }
 
@@ -200,7 +200,7 @@ export type AdminAccountsOutcome =
   | AdminFailure;
 
 // Where reading a quiz for its review stands. The status, the last note of
-// a reviewer and the tags come from the review queue, the rest from the quiz
+// a reviewer and the tags come from the review state, the rest from the quiz
 // itself.
 export type AdminQuizState =
   | { kind: "loading" }

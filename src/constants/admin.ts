@@ -16,6 +16,8 @@ import type {
 export const ADMIN_ENDPOINTS = {
   surveys: "/v1/survey/all",
   reviewQueue: "/v1/survey/review-queue",
+  surveyReview: (surveyId: string) =>
+    `/v1/survey/${encodeURIComponent(surveyId)}/review`,
   survey: (surveyId: string) => `/v1/survey/${encodeURIComponent(surveyId)}`,
   surveyStatus: (surveyId: string) =>
     `/v1/survey/${encodeURIComponent(surveyId)}/status`,
@@ -50,20 +52,15 @@ export const SURVEY_REVIEW_STATUSES = [
 ] as const satisfies readonly SurveyReviewStatus[];
 
 // How many quizzes one page of the quiz list shows: the most the review
-// queue of the API gives at once, so the search within a page covers as
-// many as it can.
+// queue of the API gives at once.
 export const ADMIN_QUIZ_PAGE_SIZE = 100;
 
 // The status whose quizzes the tab of what waits for a review counts.
 export const WAITING_QUIZ_STATUS: SurveyReviewStatus = "READY_FOR_REVIEW";
 
-// Where the review view looks a quiz up in the review queue, the only list
-// a reviewer may read its status from: first among those that wait for a
-// review - the quiz a review is usually opened for - then among the others.
-export const REVIEW_QUEUE_LOOKUP: readonly (readonly SurveyReviewStatus[])[] = [
-  [WAITING_QUIZ_STATUS],
-  SURVEY_REVIEW_STATUSES.filter((status) => status !== WAITING_QUIZ_STATUS),
-];
+// How long typing in the quiz search has to pause before the review queue is
+// asked for the title, in ms.
+export const ADMIN_QUIZ_SEARCH_DELAY_MS = 300;
 
 // The longest reason or note the API takes (PUT status, owner).
 export const ADMIN_REASON_MAX_LENGTH = 500;
