@@ -1,0 +1,155 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Polskie Lata 90."
+msgstr "Poland in the 1990s"
+
+msgid "<0>Stoik, hedonista czy pragmatyk?</0> Odkryj nurt filozoficzny, który najlepiej opisuje Twoje podejście do życia."
+msgstr "<0>Stoic, hedonist or pragmatist?</0> Discover the school of philosophy that best describes your approach to life."
+
+msgid "Współpracowaliśmy z"
+msgstr "We worked with"
+
+msgid "+30K osób"
+msgstr "+30K people"
+
+msgid "Rząd powinien promować postawy patriotyczne wśród obywateli."
+msgstr "The government should promote patriotic attitudes among citizens."
+
+msgid "Jakie miałbyś poglądy tysiące lat temu?"
+msgstr "What would your views have been thousands of years ago?"
+
+msgid "Zamiast o politykę, pokłóćmy się o muzykę!"
+msgstr "Instead of politics, let's argue about music!"
+
+msgid "<0>Quiz edukacyjny o tożsamości.</0> Poznaj czynniki, które według badań kształtują orientację."
+msgstr "<0>An educational quiz about identity.</0> Learn about the factors that, according to research, shape orientation."
+
+msgid "8 min"
+msgstr "8 min"
+
+msgid "Preferencje muzyczne"
+msgstr "Music preferences"
+
+msgid "Kraje starożytne"
+msgstr "Ancient states"
+
+msgid "Częściowo przeciw"
+msgstr "Somewhat against"
+
+msgid "<0>Poznaj najbliższych sobie warszawskich polityków!</0> Dowiesz się także, który z nich jest Tobie najbliższy w określonych tematach."
+msgstr "<0>Meet the Warsaw politicians closest to you!</0> You will also learn which of them is closest to you on particular topics."
+
+msgid "+12K osób"
+msgstr "+12K people"
+
+msgid "Kiedyś to było... no właśnie, jak?"
+msgstr "Those were the days... but what were they like?"
+
+msgid "Orientacja seksualna"
+msgstr "Sexual orientation"
+
+msgid "Częściowo za"
+msgstr "Somewhat for"
+
+msgid "Poznaj co wpływa na Twoją orientację"
+msgstr "Learn what shapes your orientation"
+
+msgid "+20K osób"
+msgstr "+20K people"
+
+msgid "+15K osób"
+msgstr "+15K people"
+
+msgid "Jaka filozofia Cię reprezentuje?"
+msgstr "Which philosophy represents you?"
+
+msgid "<0>Ateny, Sparta czy Kartagina?</0> Zobacz, w którym starożytnym państwie Twoje poglądy miałyby najwięcej zwolenników."
+msgstr "<0>Athens, Sparta or Carthage?</0> See in which ancient state your views would have had the most supporters."
+
+msgid "600+ pytań"
+msgstr "600+ questions"
+
+msgid "9 min"
+msgstr "9 min"
+
+msgid "Pisali i mówili o nas"
+msgstr "They wrote and spoke about us"
+
+msgid "myPolitics"
+msgstr "myPolitics"
+
+msgid "5 min"
+msgstr "5 min"
+
+msgid "6 min"
+msgstr "6 min"
+
+msgid "<0>Wróć do czasów transformacji!</0> Sprawdź, do której partii lat 90. byłoby Ci najbliżej."
+msgstr "<0>Go back to the years of transformation!</0> Check which party of the 1990s would have been closest to you."
+
+msgid "Eurowyborczy 2024"
+msgstr "European Elections 2024"
+
+msgid "<0>Poznaj najbliższe sobie europejskie frakcje!</0> Dowiesz się także, która z nich jest Tobie najbliższa w określonych tematach."
+msgstr "<0>Meet the European political groups closest to you!</0> You will also learn which of them is closest to you on particular topics."
+
+msgid "+40K osób"
+msgstr "+40K people"
+
+msgid "+10K osób"
+msgstr "+10K people"
+
+msgid "Zdecydowanie za"
+msgstr "Strongly for"
+
+msgid "Zdecydowanie przeciw"
+msgstr "Strongly against"
+
+msgid "<0>Quiz dla wytrwałych.</0> Ponad 600 pytań, które prześwietlą Twoje poglądy w każdym szczególe."
+msgstr "<0>A quiz for the persistent.</0> Over 600 questions that examine your views in every detail."
+
+msgid "<0>Najbardziej zaawansowany test poglądów politycznych.</0> Poznaj swoją tożsamość, najbliższą ideologię, partię i porównaj ze znajomymi!"
+msgstr "<0>The most advanced test of political views.</0> Discover your identity, your closest ideology and party, and compare with your friends!"
+
+msgid "Warszawski Radar Wyborczy"
+msgstr "Warsaw Election Radar"
+
+msgid "Filozoficzny"
+msgstr "Philosophical"
+
+msgid "Wyborczy 2023"
+msgstr "Elections 2023"
+
+msgid "<0>Powiedz, czego słuchasz.</0> Dowiedz się, jakim typem słuchacza jesteś i z kim dzielisz gust."
+msgstr "<0>Tell us what you listen to.</0> Find out what kind of listener you are and who shares your taste."
+
+msgid "10 min"
+msgstr "10 min"
+
+msgid "90 min"
+msgstr "90 min"
+
+msgid "Najdłuższy quiz na myPolitics!"
+msgstr "The longest quiz on myPolitics!"
+
+msgid "<0>Poznaj najbliższe sobie komitety wyborcze!</0> Dowiesz się także, który z nich jest Tobie najbliższy w określonych tematach."
+msgstr "<0>Meet the electoral committees closest to you!</0> You will also learn which of them is closest to you on particular topics."
+
+msgid "+1.5M osób"
+msgstr "+1.5M people"
+
+msgid "15 min"
+msgstr "15 min"
+
+msgid "+25K osób"
+msgstr "+25K people"
+
+msgid "7 min"
+msgstr "7 min"

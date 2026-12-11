@@ -1,9 +1,24 @@
 import { z } from "zod";
 
-export const ownedQuizStatusSchema = z.enum(["DRAFT", "IN_REVIEW", "APPROVED"]);
+// The review statuses of the API (mypolitics-survey-producer-api #523): the
+// author moves a quiz between DRAFT and READY_FOR_REVIEW (and sends it again
+// from BACK_FOR_FIXES); a reviewer publishes, sends back, rejects or removes
+// it; a published quiz is retired (NEWER_VERSION_PUBLISHED) when its new
+// version is published. REJECTED and REMOVED are final.
+export const ownedQuizStatusSchema = z.enum([
+  "DRAFT",
+  "READY_FOR_REVIEW",
+  "BACK_FOR_FIXES",
+  "PUBLISHED",
+  "NEWER_VERSION_PUBLISHED",
+  "REJECTED",
+  "REMOVED",
+]);
 
 // One quiz of `GET /v1/account/me/surveys`, as far as the app reads it. The
 // title comes translated into the language asked for (or the quiz's own).
+// Its slugs, the main one first, are left out when they are not a list of
+// texts.
 export const ownedQuizSchema = z.object({
   id: z.string().min(1),
   title: z.string(),
@@ -11,13 +26,23 @@ export const ownedQuizSchema = z.object({
   isPublic: z.boolean(),
   status: ownedQuizStatusSchema,
   reviewNote: z.string().nullable(),
+  slugs: z.array(z.string()).optional().catch(undefined),
 });
 
 // The answer to a change of status: where the quiz is now, and the note of
-// the reviewer when it was returned.
+// the reviewer when it was sent back, rejected or removed.
 export const quizStatusChangeSchema = z.object({
   status: ownedQuizStatusSchema,
   reviewNote: z.string().nullable(),
+});
+
+// The answer to starting a new version of a published quiz: the new draft
+// (only its id is read), or - refused because one is already in progress or
+// published - the id of that version.
+export const newVersionSchema = z.object({ id: z.string().min(1) });
+
+export const newVersionConflictSchema = z.object({
+  context: z.object({ newVersionId: z.string().min(1) }),
 });
 
 // The public statistics of a quiz: only the count of all results is read.

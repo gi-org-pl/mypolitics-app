@@ -91,6 +91,22 @@ describe("readSurvey()", () => {
       expect(read({}).id).toBe(SURVEY_ID);
     });
 
+    it("reads the review status, and has none when the API does not say", () => {
+      expect(read({ status: "PUBLISHED" }).status).toBe("PUBLISHED");
+      expect(read({}).status).toBeUndefined();
+      expect(read({ status: 7 }).status).toBeUndefined();
+    });
+
+    it("reads the slugs in their order, and has none when there are none or they are not a list", () => {
+      expect(read({ slugs: ["woda", " deszcz ", 7, ""] }).slugs).toEqual([
+        "woda",
+        "deszcz",
+      ]);
+      expect(read({ slugs: [] }).slugs).toBeUndefined();
+      expect(read({ slugs: "woda" }).slugs).toBeUndefined();
+      expect(read({}).slugs).toBeUndefined();
+    });
+
     it("reads title as the name, and has no name when it is missing or empty", () => {
       expect(read({ title: " Barometr Prezydencki 2025\n" }).name).toBe(
         "Barometr Prezydencki 2025",
@@ -224,6 +240,8 @@ describe("readSurvey()", () => {
         "projectId",
         "questions",
         "resultModules",
+        "slugs",
+        "status",
         "supportedLanguages",
       ]);
     });
@@ -347,137 +365,140 @@ describe("readSurvey()", () => {
     });
 
     describe("given a field that is not a list, for a survey the app keeps no list for", () => {
-      it.each([
-        [null],
-        [""],
-        ["resultModules"],
-        [7],
-        [{}],
-      ])("holds an empty list for %j", (resultModules) => {
-        expect(read({ ...quiz, resultModules }).resultModules).toEqual([]);
-      });
+      it.each([[null], [""], ["resultModules"], [7], [{}]])(
+        "holds an empty list for %j",
+        (resultModules) => {
+          expect(read({ ...quiz, resultModules }).resultModules).toEqual([]);
+        },
+      );
     });
 
     describe.each([
       ["the identity quiz", IDENTITY_SLUG, IDENTITY_PROJECT_ID, 5],
       ["the presidential quiz", PRESIDENTIAL_SLUG, PRESIDENTIAL_PROJECT_ID, 4],
-    ])("given %s, which the app keeps a list for", (_, slug, projectId, count) => {
-      // Any survey of the quiz's project: the list is found through the
-      // project, whatever the identifier of the survey.
-      const surveyId = SURVEY_ID;
-      const liveQuiz = {
-        projectId,
-        orientations: LIVE_QUIZ_IDS[slug].orientationIds.map((id) => ({
-          id,
-        })),
-        axis: LIVE_QUIZ_IDS[slug].axisIds.map((id) => ({ id })),
-      };
-      const known = {
-        orientationIds: new Set(LIVE_QUIZ_IDS[slug].orientationIds),
-        axisIds: new Set(LIVE_QUIZ_IDS[slug].axisIds),
-      };
-      const withCompareLabel = (
-        modules: ReturnType<typeof readResultModules>,
-        language: string,
-      ) =>
-        addCompareLabel(
-          modules,
-          QUIZ_COMPARE_LABELS[slug][language] ?? QUIZ_COMPARE_LABELS[slug].pl,
+    ])(
+      "given %s, which the app keeps a list for",
+      (_, slug, projectId, count) => {
+        // Any survey of the quiz's project: the list is found through the
+        // project, whatever the identifier of the survey.
+        const surveyId = SURVEY_ID;
+        const liveQuiz = {
+          projectId,
+          orientations: LIVE_QUIZ_IDS[slug].orientationIds.map((id) => ({
+            id,
+          })),
+          axis: LIVE_QUIZ_IDS[slug].axisIds.map((id) => ({ id })),
+        };
+        const known = {
+          orientationIds: new Set(LIVE_QUIZ_IDS[slug].orientationIds),
+          axisIds: new Set(LIVE_QUIZ_IDS[slug].axisIds),
+        };
+        const withCompareLabel = (
+          modules: ReturnType<typeof readResultModules>,
+          language: string,
+        ) =>
+          addCompareLabel(
+            modules,
+            QUIZ_COMPARE_LABELS[slug][language] ?? QUIZ_COMPARE_LABELS[slug].pl,
+          );
+
+        it("holds the app's own list when the reply has none, read with readResultModules, with the quiz's name of the comparison", () => {
+          const { resultModules } = read(liveQuiz, surveyId);
+
+          expect(resultModules).toHaveLength(count);
+          expect(resultModules).toEqual(
+            withCompareLabel(
+              readResultModules(getOwnResultModules(slug, LANGUAGE), known),
+              LANGUAGE,
+            ),
+          );
+        });
+
+        it("holds no list of the app for the same reply without its project", () => {
+          const { projectId: _projectId, ...withoutProject } = liveQuiz;
+
+          expect(read(withoutProject, surveyId).resultModules).toEqual([]);
+        });
+
+        it.each([
+          [null],
+          [[]],
+          ["resultModules"],
+          [{}],
+          [[{ id: "radar", type: "radar", position: 0 }]],
+        ])(
+          "holds the app's own list when the reply's is %j",
+          (resultModules) => {
+            expect(
+              read({ ...liveQuiz, resultModules }, surveyId).resultModules,
+            ).toHaveLength(count);
+          },
         );
 
-      it("holds the app's own list when the reply has none, read with readResultModules, with the quiz's name of the comparison", () => {
-        const { resultModules } = read(liveQuiz, surveyId);
+        it("holds its texts in the language the quiz was asked for", () => {
+          const [polish, english] = [LANGUAGE, "en"].map((language) =>
+            read(liveQuiz, surveyId, language).resultModules.map(
+              ({ copies }) => copies,
+            ),
+          );
 
-        expect(resultModules).toHaveLength(count);
-        expect(resultModules).toEqual(
-          withCompareLabel(
-            readResultModules(getOwnResultModules(slug, LANGUAGE), known),
-            LANGUAGE,
-          ),
-        );
-      });
+          expect(english).toEqual(
+            withCompareLabel(
+              readResultModules(getOwnResultModules(slug, "en"), known),
+              "en",
+            ).map(({ copies }) => copies),
+          );
+          expect(english).not.toEqual(polish);
+        });
 
-      it("holds no list of the app for the same reply without its project", () => {
-        const { projectId: _projectId, ...withoutProject } = liveQuiz;
+        it("holds its texts in Polish when the quiz was asked for in a language the list is not written in", () => {
+          expect(read(liveQuiz, surveyId, "de").resultModules).toEqual(
+            read(liveQuiz, surveyId, LANGUAGE).resultModules,
+          );
+        });
 
-        expect(read(withoutProject, surveyId).resultModules).toEqual([]);
-      });
+        it("lets a list of the reply win", () => {
+          const resultModules = [
+            { id: "api-traits", type: "traits", position: 0 },
+          ];
 
-      it.each([
-        [null],
-        [[]],
-        ["resultModules"],
-        [{}],
-        [[{ id: "radar", type: "radar", position: 0 }]],
-      ])("holds the app's own list when the reply's is %j", (resultModules) => {
-        expect(
-          read({ ...liveQuiz, resultModules }, surveyId).resultModules,
-        ).toHaveLength(count);
-      });
+          expect(
+            read({ ...liveQuiz, resultModules }, surveyId).resultModules,
+          ).toEqual(readResultModules(resultModules, known));
+        });
 
-      it("holds its texts in the language the quiz was asked for", () => {
-        const [polish, english] = [LANGUAGE, "en"].map((language) =>
-          read(liveQuiz, surveyId, language).resultModules.map(
-            ({ copies }) => copies,
-          ),
-        );
+        it("names the comparison on a header of the reply too", () => {
+          const resultModules = [
+            { id: "api-header", type: "header", position: 0 },
+          ];
+          const [header] = read(
+            { ...liveQuiz, resultModules },
+            surveyId,
+          ).resultModules;
 
-        expect(english).toEqual(
-          withCompareLabel(
-            readResultModules(getOwnResultModules(slug, "en"), known),
-            "en",
-          ).map(({ copies }) => copies),
-        );
-        expect(english).not.toEqual(polish);
-      });
+          expect(header.copies["label.compare"]).toBe(
+            QUIZ_COMPARE_LABELS[slug].pl,
+          );
+        });
 
-      it("holds its texts in Polish when the quiz was asked for in a language the list is not written in", () => {
-        expect(read(liveQuiz, surveyId, "de").resultModules).toEqual(
-          read(liveQuiz, surveyId, LANGUAGE).resultModules,
-        );
-      });
+        it("keeps only the orientations and axes that were read", () => {
+          const [header] = getOwnResultModules(slug, LANGUAGE);
+          const [orientationId] = header.orientationIds ?? [];
+          const { resultModules } = read(
+            { projectId, orientations: [{ id: orientationId }] },
+            surveyId,
+          );
 
-      it("lets a list of the reply win", () => {
-        const resultModules = [
-          { id: "api-traits", type: "traits", position: 0 },
-        ];
-
-        expect(
-          read({ ...liveQuiz, resultModules }, surveyId).resultModules,
-        ).toEqual(readResultModules(resultModules, known));
-      });
-
-      it("names the comparison on a header of the reply too", () => {
-        const resultModules = [
-          { id: "api-header", type: "header", position: 0 },
-        ];
-        const [header] = read(
-          { ...liveQuiz, resultModules },
-          surveyId,
-        ).resultModules;
-
-        expect(header.copies["label.compare"]).toBe(
-          QUIZ_COMPARE_LABELS[slug].pl,
-        );
-      });
-
-      it("keeps only the orientations and axes that were read", () => {
-        const [header] = getOwnResultModules(slug, LANGUAGE);
-        const [orientationId] = header.orientationIds ?? [];
-        const { resultModules } = read(
-          { projectId, orientations: [{ id: orientationId }] },
-          surveyId,
-        );
-
-        expect(resultModules).toHaveLength(count);
-        expect([
-          ...new Set(
-            resultModules.flatMap(({ orientationIds }) => orientationIds),
-          ),
-        ]).toEqual([orientationId]);
-        expect(resultModules.flatMap(({ axisIds }) => axisIds)).toEqual([]);
-      });
-    });
+          expect(resultModules).toHaveLength(count);
+          expect([
+            ...new Set(
+              resultModules.flatMap(({ orientationIds }) => orientationIds),
+            ),
+          ]).toEqual([orientationId]);
+          expect(resultModules.flatMap(({ axisIds }) => axisIds)).toEqual([]);
+        });
+      },
+    );
   });
 
   describe("categories", () => {
@@ -910,11 +931,14 @@ describe("readSurvey()", () => {
     it.each([
       ["the identity quiz", identityQuizSurvey],
       ["the presidential quiz", presidentialQuizSurvey],
-    ])("has no result modules for %s without its project: the app finds its list through the project", (_, response) => {
-      const { projectId: _projectId, ...withoutProject } = response;
+    ])(
+      "has no result modules for %s without its project: the app finds its list through the project",
+      (_, response) => {
+        const { projectId: _projectId, ...withoutProject } = response;
 
-      expect(read(withoutProject).resultModules).toEqual([]);
-    });
+        expect(read(withoutProject).resultModules).toEqual([]);
+      },
+    );
 
     it.each([
       [
@@ -938,9 +962,12 @@ describe("readSurvey()", () => {
           OWN_RECORD_IDS.presidentialCategories,
         ],
       ],
-    ])("holds the app's own list for %s through its project, whatever the identifier of the survey", (_, response, ids) => {
-      expect(read(response).resultModules.map(({ id }) => id)).toEqual(ids);
-    });
+    ])(
+      "holds the app's own list for %s through its project, whatever the identifier of the survey",
+      (_, response, ids) => {
+        expect(read(response).resultModules.map(({ id }) => id)).toEqual(ids);
+      },
+    );
 
     it("reads the identity quiz: 102 questions, 5 plain categories, 18 axes with packed names", () => {
       const survey = read(identityQuizSurvey);

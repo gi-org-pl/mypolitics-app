@@ -10,7 +10,7 @@ import { changeQuizStatus } from "./changeQuizStatus";
 
 const change = (
   reply: AxiosAdapter,
-  status: "IN_REVIEW" | "DRAFT" = "IN_REVIEW",
+  status: "READY_FOR_REVIEW" | "DRAFT" = "READY_FOR_REVIEW",
 ) =>
   changeQuizStatus(
     createAccountHttp(routeRequests({ "PUT /v1/survey/a%2F1/status": reply })),
@@ -20,31 +20,35 @@ const change = (
 
 describe("changeQuizStatus()", () => {
   describe("given the owner", () => {
-    it.each([
-      "IN_REVIEW",
-      "DRAFT",
-    ] as const)("sends the status %s", async (status) => {
-      const reply = vi.fn(
-        createApiReply(200, { surveyId: "a/1", status, reviewNote: null }),
-      );
+    it.each(["READY_FOR_REVIEW", "DRAFT"] as const)(
+      "sends the status %s",
+      async (status) => {
+        const reply = vi.fn(
+          createApiReply(200, { surveyId: "a/1", status, reviewNote: null }),
+        );
 
-      await change(reply, status);
+        await change(reply, status);
 
-      expect(JSON.parse(reply.mock.calls[0][0].data as string)).toEqual({
-        status,
-      });
-    });
+        expect(JSON.parse(reply.mock.calls[0][0].data as string)).toEqual({
+          status,
+        });
+      },
+    );
 
     it("reads where the quiz is now", async () => {
       await expect(
         change(
           createApiReply(200, {
             surveyId: "a/1",
-            status: "IN_REVIEW",
+            status: "READY_FOR_REVIEW",
             reviewNote: null,
           }),
         ),
-      ).resolves.toEqual({ ok: true, status: "IN_REVIEW", reviewNote: null });
+      ).resolves.toEqual({
+        ok: true,
+        status: "READY_FOR_REVIEW",
+        reviewNote: null,
+      });
     });
 
     it("fails on an answer it cannot read", async () => {

@@ -1,0 +1,143 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Jasny pomarańczowy"
+msgstr "Light orange"
+
+msgid "Limonkowy"
+msgstr "Lime"
+
+msgid "Jasny purpurowy"
+msgstr "Light purple"
+
+msgid "Popielaty"
+msgstr "Ash grey"
+
+msgid "Jasny limonkowy"
+msgstr "Light lime"
+
+msgid "Niebieski"
+msgstr "Blue"
+
+msgid "Stalowy"
+msgstr "Steel"
+
+msgid "Zielony"
+msgstr "Green"
+
+msgid "Ciemny purpurowy"
+msgstr "Dark purple"
+
+msgid "Ciemny niebieski"
+msgstr "Dark blue"
+
+msgid "Musztardowy"
+msgstr "Mustard"
+
+msgid "Pomarańczowy"
+msgstr "Orange"
+
+msgid "Jasny czerwony"
+msgstr "Light red"
+
+msgid "Jasny malinowy"
+msgstr "Light raspberry"
+
+msgid "Jasny morski"
+msgstr "Light teal"
+
+msgid "Bursztynowy"
+msgstr "Amber"
+
+msgid "Ciemny indygo"
+msgstr "Dark indigo"
+
+msgid "Ciemny musztardowy"
+msgstr "Dark mustard"
+
+msgid "Ciemny ceglasty"
+msgstr "Dark brick"
+
+msgid "Fioletowy"
+msgstr "Violet"
+
+msgid "Błękitny"
+msgstr "Sky blue"
+
+msgid "Malinowy"
+msgstr "Raspberry"
+
+msgid "Brązowy"
+msgstr "Brown"
+
+msgid "Ciemny morski"
+msgstr "Dark teal"
+
+msgid "Ciemny fioletowy"
+msgstr "Dark violet"
+
+msgid "Ceglasty"
+msgstr "Brick"
+
+msgid "Jasny fioletowy"
+msgstr "Light violet"
+
+msgid "Ciemny pomarańczowy"
+msgstr "Dark orange"
+
+msgid "Szary"
+msgstr "Grey"
+
+msgid "Morski"
+msgstr "Teal"
+
+msgid "Ciemny malinowy"
+msgstr "Dark raspberry"
+
+msgid "Ciemny limonkowy"
+msgstr "Dark lime"
+
+msgid "Ciemny zielony"
+msgstr "Dark green"
+
+msgid "Ciemny czerwony"
+msgstr "Dark red"
+
+msgid "Jasny zielony"
+msgstr "Light green"
+
+msgid "Czerwony"
+msgstr "Red"
+
+msgid "Jasny indygo"
+msgstr "Light indigo"
+
+msgid "Purpurowy"
+msgstr "Purple"
+
+msgid "Grafitowy"
+msgstr "Graphite"
+
+msgid "Jasny błękitny"
+msgstr "Light sky blue"
+
+msgid "Jasny niebieski"
+msgstr "Light blue"
+
+msgid "Indygo"
+msgstr "Indigo"
+
+msgid "Jasny musztardowy"
+msgstr "Light mustard"
+
+msgid "Ciemny błękitny"
+msgstr "Dark sky blue"
+
+msgid "Jasny ceglasty"
+msgstr "Light brick"

@@ -41,28 +41,59 @@ describe("getMyQuizMenuItems()", () => {
     [
       "a draft of the account",
       account("draft"),
-      ["Wyślij do sprawdzenia", "Kopia na tym urządzeniu"],
+      ["Wyślij do sprawdzenia", "Kopia na tym urządzeniu", "Usuń"],
     ],
     [
       "a returned quiz",
       account("returned"),
-      ["Wyślij ponownie", "Kopia na tym urządzeniu"],
+      ["Wyślij ponownie", "Kopia na tym urządzeniu", "Usuń"],
     ],
     [
       "a quiz of the account waiting for review",
       account("in-review"),
       ["Wycofaj ze sprawdzania", "Kopia na tym urządzeniu"],
     ],
-    ["a published quiz", account("published"), ["Kopia na tym urządzeniu"]],
+    [
+      "a published quiz",
+      account("published"),
+      ["Edytuj jako nową wersję", "Kopia na tym urządzeniu"],
+    ],
     [
       "a quiz reachable only by its link",
       account("unlisted"),
-      ["Kopia na tym urządzeniu"],
+      ["Edytuj jako nową wersję", "Kopia na tym urządzeniu"],
     ],
+    ["a rejected quiz", account("rejected"), ["Kopia na tym urządzeniu"]],
+    ["a removed quiz", account("removed"), ["Kopia na tym urządzeniu"]],
+    ["an older version", account("replaced"), ["Kopia na tym urządzeniu"]],
   ])("given %s", (_, quiz, expected) => {
     it(`offers ${expected.join(", ")}`, () => {
       expect(labels(quiz)).toEqual(expected);
     });
+  });
+
+  describe("given a published quiz with the address of its page", () => {
+    it.each(["published", "unlisted"] as const)(
+      "opens the page first (%s)",
+      (status) => {
+        const [item] = getMyQuizMenuItems(
+          createMyQuiz({
+            id: "a1",
+            source: "account",
+            status,
+            address: "woda",
+          }),
+          i18n,
+          createHandlers(),
+        );
+
+        expect(item).toMatchObject({
+          key: "open",
+          label: "Otwórz stronę quizu",
+          to: "/quizzes/woda",
+        });
+      },
+    );
   });
 
   describe("given a draft of this browser", () => {
@@ -102,6 +133,20 @@ describe("getMyQuizMenuItems()", () => {
       const quiz = account("draft");
 
       expect(select(quiz, "send").onSend).toHaveBeenCalledWith(quiz);
+    });
+
+    it("edits a published one as a new version", () => {
+      const quiz = account("published");
+
+      expect(select(quiz, "new-version").onNewVersion).toHaveBeenCalledWith(
+        quiz,
+      );
+    });
+
+    it("deletes a draft of the account, asking first", () => {
+      const quiz = account("returned");
+
+      expect(select(quiz, "delete").onDelete).toHaveBeenCalledWith(quiz);
     });
 
     it("copies it into this browser", () => {

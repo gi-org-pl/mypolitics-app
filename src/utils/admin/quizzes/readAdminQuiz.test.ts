@@ -22,40 +22,60 @@ const quiz = {
   ],
 };
 
-// The list at /v1/survey/all and the quiz at /v1/survey/:id.
-const answering = (list: AxiosAdapter, survey: AxiosAdapter) =>
+// The review state at /v1/survey/:id/review and the quiz at
+// /v1/survey/:id.
+const answering = (review: AxiosAdapter, survey: AxiosAdapter) =>
   createAccountHttp((config) =>
-    config.url === "/v1/survey/all" ? list(config) : survey(config),
+    config.url === `/v1/survey/${SURVEY_ID}/review`
+      ? review(config)
+      : survey(config),
   );
 
-const listed = (status: string) =>
-  createApiReply(200, [
-    { id: SURVEY_ID, title: quiz.title, status },
-    { id: "other", title: "Inny quiz", status: "DRAFT" },
-  ]);
+const reviewed = (
+  status: string,
+  reviewNote: string | null = null,
+  tags: string[] = [],
+) =>
+  createApiReply(200, {
+    id: SURVEY_ID,
+    title: quiz.title,
+    type: "COMMUNITY",
+    status,
+    isPublic: false,
+    tags,
+    ownerAccountId: null,
+    previousVersionId: null,
+    reviewNote,
+    createdAt: "2026-12-01T10:00:00.000Z",
+  });
 
 describe("readAdminQuiz()", () => {
-  describe("given the quiz on the list and its content", () => {
-    it("is ready with the status of the list", async () => {
+  describe("given the review state of the quiz and its content", () => {
+    it("is ready with the status, the note and the tags of its review state", async () => {
       await expect(
         readAdminQuiz(
-          answering(listed("IN_REVIEW"), createApiReply(200, quiz)),
+          answering(
+            reviewed("READY_FOR_REVIEW", "Popraw pytanie 3.", ["history"]),
+            createApiReply(200, quiz),
+          ),
           SURVEY_ID,
           "pl",
         ),
       ).resolves.toMatchObject({
         kind: "ready",
-        status: "IN_REVIEW",
+        status: "READY_FOR_REVIEW",
+        reviewNote: "Popraw pytanie 3.",
+        tags: ["history"],
         details: { isPublic: false, survey: { id: SURVEY_ID } },
       });
     });
   });
 
-  describe("given a quiz the list does not have", () => {
+  describe("given a quiz whose review state is not found", () => {
     it("is not found", async () => {
       await expect(
         readAdminQuiz(
-          answering(createApiReply(200, []), createApiReply(200, quiz)),
+          answering(createApiReply(404, {}), createApiReply(200, quiz)),
           SURVEY_ID,
           "pl",
         ),
@@ -67,7 +87,7 @@ describe("readAdminQuiz()", () => {
     it("is not found", async () => {
       await expect(
         readAdminQuiz(
-          answering(listed("DRAFT"), createApiReply(404, {})),
+          answering(reviewed("DRAFT"), createApiReply(404, {})),
           SURVEY_ID,
           "pl",
         ),
@@ -75,7 +95,7 @@ describe("readAdminQuiz()", () => {
     });
   });
 
-  describe("given a list that could not be read", () => {
+  describe("given a review state that could not be read", () => {
     it("fails", async () => {
       await expect(
         readAdminQuiz(
@@ -96,6 +116,30 @@ describe("readAdminQuiz()", () => {
           "pl",
         ),
       ).resolves.toStrictEqual({ kind: "failed", refusal: "signed-out" });
+    });
+  });
+
+  describe("given a quiz that could not be read", () => {
+    it("fails with the refusal of the quiz", async () => {
+      await expect(
+        readAdminQuiz(
+          answering(reviewed("DRAFT"), createApiReply(403, {})),
+          SURVEY_ID,
+          "pl",
+        ),
+      ).resolves.toStrictEqual({ kind: "failed", refusal: "forbidden" });
+    });
+  });
+
+  describe("given a review state the account may not read", () => {
+    it("fails with the refusal", async () => {
+      await expect(
+        readAdminQuiz(
+          answering(createApiReply(403, {}), createApiReply(200, quiz)),
+          SURVEY_ID,
+          "pl",
+        ),
+      ).resolves.toStrictEqual({ kind: "failed", refusal: "forbidden" });
     });
   });
 });

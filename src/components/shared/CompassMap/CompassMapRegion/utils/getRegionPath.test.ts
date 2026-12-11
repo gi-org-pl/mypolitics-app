@@ -39,12 +39,11 @@ describe("getRegionPath()", () => {
   });
 
   describe("given fewer than 3 points", () => {
-    it.each([
-      [[]],
-      [[at(0, 0)]],
-      [[at(0, 0), at(0.5, 0.5)]],
-    ])("draws nothing for %j", (points) => {
-      expect(getRegionPath(points)).toBe("");
-    });
+    it.each([[[]], [[at(0, 0)]], [[at(0, 0), at(0.5, 0.5)]]])(
+      "draws nothing for %j",
+      (points) => {
+        expect(getRegionPath(points)).toBe("");
+      },
+    );
   });
 });

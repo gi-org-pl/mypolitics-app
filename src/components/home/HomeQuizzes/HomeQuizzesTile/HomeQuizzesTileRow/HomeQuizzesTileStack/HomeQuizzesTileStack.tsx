@@ -29,7 +29,7 @@ export const HomeQuizzesTileStack = ({
             name={i18n._(quiz.name)}
             colors={quiz.colors}
             orientations={quiz.orientations}
-            shift={{ offset, isShifting: false, isLit: false }}
+            shift={{ offset, isShifting: false }}
             size="small"
           />
         </span>

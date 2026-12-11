@@ -215,23 +215,22 @@ describe("<SingleAxisChart />", () => {
   });
 
   describe("given a value that is not a number", () => {
-    it.each([
-      Number.NaN,
-      "69" as unknown as number,
-      null as unknown as number,
-    ])("treats %j as absent", (value) => {
-      renderWithI18n(
-        <SingleAxisChart orientation={radicalism} value={value} />,
-      );
+    it.each([Number.NaN, "69" as unknown as number, null as unknown as number])(
+      "treats %j as absent",
+      (value) => {
+        renderWithI18n(
+          <SingleAxisChart orientation={radicalism} value={value} />,
+        );
 
-      expect(
-        screen.queryByTestId("universal-axis-cap-start"),
-      ).not.toBeInTheDocument();
-      expect(
-        screen.queryByTestId("universal-axis-fill-start"),
-      ).not.toBeInTheDocument();
-      expect(getChipLook()).toBe("quiet");
-    });
+        expect(
+          screen.queryByTestId("universal-axis-cap-start"),
+        ).not.toBeInTheDocument();
+        expect(
+          screen.queryByTestId("universal-axis-fill-start"),
+        ).not.toBeInTheDocument();
+        expect(getChipLook()).toBe("quiet");
+      },
+    );
   });
 
   describe("given a value outside 0-100", () => {
@@ -357,18 +356,19 @@ describe("<SingleAxisChart />", () => {
   });
 
   describe("given an orientation without a name", () => {
-    it.each([
-      "",
-      "   ",
-      undefined,
-    ])("renders the chip with the image alone for %j", (name) => {
-      renderWithI18n(
-        <SingleAxisChart orientation={{ ...radicalism, name }} value={69} />,
-      );
+    it.each(["", "   ", undefined])(
+      "renders the chip with the image alone for %j",
+      (name) => {
+        renderWithI18n(
+          <SingleAxisChart orientation={{ ...radicalism, name }} value={69} />,
+        );
 
-      expect(screen.getByTestId("orientation-chip")).toHaveTextContent("");
-      expect(screen.getByTestId("orientation-chip-image")).toBeInTheDocument();
-    });
+        expect(screen.getByTestId("orientation-chip")).toHaveTextContent("");
+        expect(
+          screen.getByTestId("orientation-chip-image"),
+        ).toBeInTheDocument();
+      },
+    );
 
     it("passes no title when there is no image either", () => {
       renderWithI18n(

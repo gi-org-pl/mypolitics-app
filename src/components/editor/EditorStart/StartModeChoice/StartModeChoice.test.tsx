@@ -6,7 +6,12 @@ import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 import type { StartMode } from "../EditorStart.types";
 import { StartModeChoice } from "./StartModeChoice";
 
-const NAMES = ["Samodzielnie", "Z innego quizu", "Z pliku"];
+const NAMES = [
+  "Samodzielnie",
+  "Z pomocą AI",
+  "Z innego quizu",
+  "Z pliku szkicu",
+];
 
 const renderChoice = (mode?: StartMode) => {
   const onChange = vi.fn();
@@ -18,7 +23,7 @@ const renderChoice = (mode?: StartMode) => {
 
 describe("<StartModeChoice />", () => {
   describe("given no way chosen yet", () => {
-    it("offers the three ways as one group of radios, none checked", () => {
+    it("offers the four ways as one group of radios, none checked", () => {
       renderChoice();
 
       expect(
@@ -27,7 +32,7 @@ describe("<StartModeChoice />", () => {
 
       const radios = screen.getAllByRole<HTMLInputElement>("radio");
 
-      expect(radios).toHaveLength(3);
+      expect(radios).toHaveLength(4);
       for (const [index, name] of NAMES.entries()) {
         expect(radios[index]).toHaveAccessibleName(new RegExp(`^${name}`));
         expect(radios[index]).not.toBeChecked();

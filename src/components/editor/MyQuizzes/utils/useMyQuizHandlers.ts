@@ -6,6 +6,8 @@ import type {
   MyQuiz,
   MyQuizHandlers,
   MyQuizOperations,
+  MyQuizTaskOutcome,
+  OwnerQuizMove,
 } from "@/types/my-quizzes";
 import { useDeleteConfirmation } from "@/utils/editor/useDeleteConfirmation";
 import { getMyQuizKey } from "@/utils/my-quizzes/getMyQuizKey";
@@ -16,6 +18,7 @@ import { useStatusOverrides } from "./useStatusOverrides";
 interface MyQuizHandlersOptions {
   quizzes: MyQuiz[];
   copyToDevice: (quizId: string) => Promise<string | undefined>;
+  startNewVersion: (quizId: string) => Promise<string | undefined>;
   operations: MyQuizOperations;
   onStale: () => void; // reads the account's quizzes again
 }
@@ -24,14 +27,18 @@ interface MyQuizHandlersOptions {
 // quiz of the account is copied into this browser and opened in the editor -
 // or, when this browser already has its copy, the copy opens; a copy that
 // finishes after the author has left the list stays saved and opens nothing,
-// so nobody is pulled back into the editor. A duplicate,
+// so nobody is pulled back into the editor. A published quiz of the account
+// is edited as a new version: the API starts it, this browser keeps it as a
+// draft and the editor opens it, the same way. A duplicate,
 // a file, a deletion and a draft taken back from review show on the list
 // through the store. Sending or taking back a quiz of the account changes
 // its card in place; when the API says its status had already changed, the
-// list is read again instead. Deleting asks first.
+// list is read again instead. Deleting asks first; a draft of the account
+// is deleted on the API.
 export const useMyQuizHandlers = ({
   quizzes,
   copyToDevice,
+  startNewVersion,
   operations,
   onStale,
 }: MyQuizHandlersOptions) => {
@@ -39,12 +46,41 @@ export const useMyQuizHandlers = ({
   const isOnList = useRef(true);
   const { busy, failure, run, dismiss } = useMyQuizTask();
   const statuses = useStatusOverrides(quizzes);
-  const deletion = useDeleteConfirmation((quizId) =>
-    run(getMyQuizKey({ source: "device", id: quizId }), "delete", () =>
-      operations.remove(quizId),
-    ),
-  );
+  const deletion = useDeleteConfirmation((quizKey) => {
+    const quiz = statuses.quizzes.find(
+      (entry) => getMyQuizKey(entry) === quizKey,
+    );
+
+    if (!quiz) return;
+
+    run(quizKey, "delete", () =>
+      quiz.source === "device"
+        ? operations.remove(quiz.id)
+        : deleteFromAccount(quiz.id),
+    );
+  });
   const { record } = statuses;
+
+  // A draft of the account is deleted on the API, and the list is read
+  // again; a quiz the API no longer has counts as deleted. When the API
+  // refuses because the quiz got answers or changed meanwhile, or the
+  // session ended, the list is read again too, to show it as it is now.
+  async function deleteFromAccount(quizId: string): Promise<MyQuizTaskOutcome> {
+    const removed = await operations.deleteQuiz(quizId);
+    const isGone = removed.ok || removed.error === "not-found";
+
+    if (
+      isGone ||
+      removed.error === "conflict" ||
+      removed.error === "signed-out"
+    )
+      onStale();
+    if (isGone) return true;
+
+    return removed.error === "conflict" || removed.error === "forbidden"
+      ? removed.error
+      : false;
+  }
   const { ask } = deletion;
 
   useEffect(() => {
@@ -58,10 +94,7 @@ export const useMyQuizHandlers = ({
   const handlers = useMemo((): MyQuizHandlers => {
     const isOnDevice = (quizId: string) =>
       quizzes.some(({ source, id }) => source === "device" && id === quizId);
-    const changeStatus = async (
-      quiz: MyQuiz,
-      status: "IN_REVIEW" | "DRAFT",
-    ) => {
+    const changeStatus = async (quiz: MyQuiz, status: OwnerQuizMove) => {
       const changed = await operations.changeStatus(quiz.id, status);
 
       if (changed.ok) {
@@ -93,6 +126,16 @@ export const useMyQuizHandlers = ({
           if (isOnList.current) navigate(PATHS.editorDraft(draftId));
           return true;
         }),
+      onNewVersion: (quiz) =>
+        runOn(quiz, "new-version", async () => {
+          const draftId = await startNewVersion(quiz.id);
+
+          if (draftId === undefined) return false;
+
+          onStale();
+          if (isOnList.current) navigate(PATHS.editorDraft(draftId));
+          return true;
+        }),
       onDuplicate: (quizId) =>
         runOn({ source: "device", id: quizId }, "duplicate", () =>
           operations.duplicate(quizId),
@@ -101,9 +144,9 @@ export const useMyQuizHandlers = ({
         runOn({ source: "device", id: quizId }, "export", () =>
           operations.exportFile(quizId),
         ),
-      onDelete: (quiz) => ask(quiz.id),
+      onDelete: (quiz) => ask(getMyQuizKey(quiz)),
       onSend: (quiz) =>
-        runOn(quiz, "send", () => changeStatus(quiz, "IN_REVIEW")),
+        runOn(quiz, "send", () => changeStatus(quiz, "READY_FOR_REVIEW")),
       onWithdraw: (quiz) =>
         runOn(quiz, "withdraw", () =>
           quiz.source === "device"
@@ -111,7 +154,17 @@ export const useMyQuizHandlers = ({
             : changeStatus(quiz, "DRAFT"),
         ),
     };
-  }, [quizzes, run, record, ask, copyToDevice, operations, onStale, navigate]);
+  }, [
+    quizzes,
+    run,
+    record,
+    ask,
+    copyToDevice,
+    startNewVersion,
+    operations,
+    onStale,
+    navigate,
+  ]);
 
   return {
     quizzes: statuses.quizzes,
@@ -120,7 +173,7 @@ export const useMyQuizHandlers = ({
     failure,
     dismissFailure: dismiss,
     deleting: statuses.quizzes.find(
-      ({ source, id }) => source === "device" && id === deletion.pending,
+      (quiz) => getMyQuizKey(quiz) === deletion.pending,
     ),
     confirmDelete: deletion.confirm,
     cancelDelete: deletion.cancel,

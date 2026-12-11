@@ -22,6 +22,17 @@ const renderTitle = (props: Partial<QuizCardTitleProps> = {}) =>
   );
 
 describe("<QuizCardTitle />", () => {
+  describe("given no page to lead to", () => {
+    it("is the heading alone, with no link", () => {
+      renderTitle({ to: undefined });
+
+      expect(
+        screen.getByRole("heading", { level: 3, name: "Filozoficzny" }),
+      ).toBeInTheDocument();
+      expect(screen.queryByRole("link")).not.toBeInTheDocument();
+    });
+  });
+
   describe("given a name", () => {
     it("is a heading of level 3 holding the card's link, named by the quiz", () => {
       renderTitle({ describedBy: "facts" });
@@ -120,25 +131,28 @@ describe("<QuizCardTitle />", () => {
     it.each([
       [false, 1],
       [true, 0],
-    ])("with reduced motion %s, opens the quiz's page with %i view transitions", async (isReduced, count) => {
-      stubReducedMotion(isReduced);
-      const transitions = stubViewTransitions();
+    ])(
+      "with reduced motion %s, opens the quiz's page with %i view transitions",
+      async (isReduced, count) => {
+        stubReducedMotion(isReduced);
+        const transitions = stubViewTransitions();
 
-      restore = transitions.restore;
-      renderInRoutes(
-        <QuizCardTitle
-          name="Filozoficzny"
-          layout="tile"
-          to="/quizzes/filozoficzny"
-        />,
-        ["/quizzes/:quizSlug"],
-      );
-      fireEvent.click(screen.getByRole("link", { name: "Filozoficzny" }));
+        restore = transitions.restore;
+        renderInRoutes(
+          <QuizCardTitle
+            name="Filozoficzny"
+            layout="tile"
+            to="/quizzes/filozoficzny"
+          />,
+          ["/quizzes/:quizSlug"],
+        );
+        fireEvent.click(screen.getByRole("link", { name: "Filozoficzny" }));
 
-      expect(
-        await screen.findByText("Arrived at /quizzes/filozoficzny"),
-      ).toBeInTheDocument();
-      expect(transitions.start).toHaveBeenCalledTimes(count);
-    });
+        expect(
+          await screen.findByText("Arrived at /quizzes/filozoficzny"),
+        ).toBeInTheDocument();
+        expect(transitions.start).toHaveBeenCalledTimes(count);
+      },
+    );
   });
 });

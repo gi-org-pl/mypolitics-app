@@ -1,0 +1,32 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Twoje pytania, Twoje wyniki - dla klasy, organizacji albo znajomych. Bez kodu."
+msgstr "Your questions, your results - for a class, an organisation or friends. No code."
+
+msgid "Zrób własny quiz"
+msgstr "Make your own quiz"
+
+msgid "Rowerzysta"
+msgstr "Cyclist"
+
+msgid "Zgadzam się"
+msgstr "Agree"
+
+msgid "Kierowca"
+msgstr "Driver"
+
+msgid "Zobacz, jak to działa"
+msgstr "See how it works"
+
+#~ msgid "Otwórz edytor"
+#~ msgstr "Open the editor"
+
+msgid "Nie zgadzam się"
+msgstr "Disagree"

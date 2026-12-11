@@ -16,7 +16,6 @@ const ORIENTATIONS: QuizCatalogueOrientation[] = [
 const AT_REST: OrientationRowShift = {
   offset: 0,
   isShifting: false,
-  isLit: false,
 };
 
 const renderPicture = ({
@@ -93,7 +92,7 @@ describe("<QuizCardFeaturedPicture />", () => {
   describe("while the row moves", () => {
     it("slides right by the lead, from the place it stood", () => {
       const { container } = renderPicture({
-        shift: { offset: 0, isShifting: true, isLit: true },
+        shift: { offset: 0, isShifting: true },
       });
 
       expect(screen.getByTestId("quiz-card-featured-track")).toHaveClass(
@@ -107,7 +106,7 @@ describe("<QuizCardFeaturedPicture />", () => {
   describe("once the row has moved", () => {
     it("starts with the orientations that came in from the left", () => {
       const { container } = renderPicture({
-        shift: { offset: 1, isShifting: false, isLit: true },
+        shift: { offset: 1, isShifting: false },
         lead: 1,
       });
 
@@ -156,6 +155,22 @@ describe("<QuizCardFeaturedPicture />", () => {
         container.querySelector<HTMLElement>("[aria-hidden]")?.style
           .viewTransitionName,
       ).toBe("");
+    });
+  });
+
+  describe("given orientations with avatars of the editor", () => {
+    it("draws their avatars", () => {
+      renderPicture({
+        orientations: ORIENTATIONS.map((orientation) => ({
+          name: orientation.name,
+          color: orientation.color,
+          avatar: { kind: "emoji", emoji: "📚" },
+        })),
+      });
+
+      expect(screen.getAllByTestId("avatar-renderer").length).toBeGreaterThan(
+        0,
+      );
     });
   });
 });

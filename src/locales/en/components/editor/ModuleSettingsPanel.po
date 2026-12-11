@@ -1,0 +1,130 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Edytuj osie"
+msgstr "Edit axes"
+
+msgid "Wybrane pojedynczo"
+msgstr "Picked one by one"
+
+msgid "Zamknij ustawienia modułu"
+msgstr "Close the module settings"
+
+msgid "Kategoriami"
+msgstr "By category"
+
+msgid "Grupuj"
+msgstr "Group"
+
+msgid "Powiązane z liderem"
+msgstr "Linked to the leader"
+
+msgid "Usuń moduł"
+msgstr "Delete module"
+
+msgid "Oś bez nazwy"
+msgstr "Untitled axis"
+
+msgid "Cechy"
+msgstr "Traits"
+
+msgid "Strona internetowa"
+msgstr "Website"
+
+msgid "Widoczne wiersze"
+msgstr "Visible rows"
+
+msgid "Więcej wierszy"
+msgstr "More rows"
+
+msgid "Wybierz orientację"
+msgstr "Choose an orientation"
+
+msgid "Brak wyników"
+msgstr "No results"
+
+msgid "Osie"
+msgstr "Axes"
+
+msgid "Oś"
+msgstr "Axis"
+
+msgid "Wybór"
+msgstr "Selection"
+
+msgid "Mniej wierszy"
+msgstr "Fewer rows"
+
+msgid "Usunąć moduł „{name}”?"
+msgstr "Delete the module “{name}”?"
+
+#. placeholder {0}: marker.min
+#. placeholder {1}: marker.max
+msgid "Wpisz liczbę od {0} do {1}."
+msgstr "Enter a number from {0} to {1}."
+
+msgid "Orientacje"
+msgstr "Orientations"
+
+msgid "Usuń oś z modułu: {name}"
+msgstr "Remove the axis from the module: {name}"
+
+msgid "Jak liczymy ten wynik i co oznacza."
+msgstr "How this result is counted and what it means."
+
+msgid "Wybierz rodzaj"
+msgstr "Choose a kind"
+
+msgid "Tekst przycisku"
+msgstr "Button text"
+
+msgid "Wszystkie"
+msgstr "All"
+
+msgid "Bez grup"
+msgstr "No groups"
+
+msgid "Ustawienia: {typeName}"
+msgstr "Settings: {typeName}"
+
+msgid "Dodaj oś"
+msgstr "Add axis"
+
+msgid "Orientacja"
+msgstr "Orientation"
+
+msgid "Tekst, gdy pusto"
+msgstr "Text when empty"
+
+msgid "Opis dla uczestnika"
+msgstr "Description for the taker"
+
+msgid "Pokaż znacznik"
+msgstr "Show the marker"
+
+msgid "Słaby wynik"
+msgstr "Weak result"
+
+msgid "Brak dopasowania"
+msgstr "No match"
+
+msgid "Znacznik"
+msgstr "Marker"
+
+msgid "Archetypy"
+msgstr "Archetypes"
+
+msgid "Edytuj oś"
+msgstr "Edit axis"
+
+msgid "Pokaż lidera"
+msgstr "Show the leader"
+
+msgid "Link to „Strona internetowa” z karty orientacji."
+msgstr "Links to the “Website” of the orientation's card."

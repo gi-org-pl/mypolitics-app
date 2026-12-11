@@ -4,9 +4,10 @@ import { MOCK_ACCOUNT } from "../account/mockAuthApi";
 
 // The API as the editor's send for review meets it, answered in the browser:
 // the session, the account's list of quizzes, and the survey writes. A
-// survey the editor makes is the person's draft, as API #436 will make it;
-// `creatorsAllowed: false` answers a creator's new survey with 403, as the
-// API does before it. Every write is recorded. Fictional account.
+// survey the editor makes is the person's draft, as the API makes a
+// creator's new survey, and takes the writes that update it in place
+// (orientations, categories, questions, their order). Every write is
+// recorded. Fictional account.
 export const SURVEY_ID = "5a0e7c1b-3d2f-4e6a-9b8c-0000000000f1";
 
 export interface PublishApiMock {
@@ -18,7 +19,6 @@ export interface PublishApiMock {
 
 interface PublishApiOptions {
   roles?: string[];
-  creatorsAllowed?: boolean;
   failSurvey?: boolean; // the new survey's request ends in a server error
 }
 
@@ -37,11 +37,7 @@ const answer = (route: Route, status: number, body?: unknown) =>
 
 export const mockPublishApi = async (
   page: Page,
-  {
-    roles = ["CREATOR"],
-    creatorsAllowed = true,
-    failSurvey = false,
-  }: PublishApiOptions = {},
+  { roles = ["CREATOR"], failSurvey = false }: PublishApiOptions = {},
 ): Promise<PublishApiMock> => {
   const writes: PublishApiMock["writes"] = [];
   let survey:
@@ -83,8 +79,6 @@ export const mockPublishApi = async (
       );
     if (method === "POST" && path === "/survey") {
       if (failSurvey) return answer(route, 500, { statusCode: 500 });
-      if (!creatorsAllowed && !roles.includes("ADMIN"))
-        return answer(route, 403, { statusCode: 403, message: "Forbidden" });
 
       const { title } = request.postDataJSON() as { title: { pl: string } };
       survey = { status: "DRAFT", reviewNote: null, title: title.pl };
@@ -109,6 +103,23 @@ export const mockPublishApi = async (
         status,
         reviewNote: null,
       });
+    }
+    // The writes that bring the survey up to date: they answer as the API
+    // does, the new or changed item, or nothing.
+    if (
+      survey &&
+      method !== "GET" &&
+      (path === `/survey/${SURVEY_ID}` ||
+        path.startsWith(`/survey/${SURVEY_ID}/`))
+    ) {
+      if (method === "DELETE" || path.endsWith("-order"))
+        return answer(route, 204);
+
+      return answer(
+        route,
+        method === "POST" ? 201 : 200,
+        request.postDataJSON(),
+      );
     }
 
     return answer(route, 404, { statusCode: 404, message: "Not Found" });

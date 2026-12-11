@@ -96,7 +96,17 @@ export type SurveyPayloadResult =
   | { ok: true; payload: SurveyPayload }
   | { ok: false; reason: PayloadRefusal };
 
-export type PublicationStatus = "draft" | "in_review" | "approved";
+// Where the API copy of a draft stands, in the API's review statuses
+// (mypolitics-survey-producer-api #523). "approved" is the API's PUBLISHED:
+// the word links stored before the API renamed it keep.
+export type PublicationStatus =
+  | "draft"
+  | "in_review" // READY_FOR_REVIEW
+  | "back_for_fixes" // sent back by a reviewer: editable, with the note
+  | "approved" // PUBLISHED
+  | "replaced" // NEWER_VERSION_PUBLISHED: its new version was published
+  | "rejected" // final
+  | "removed"; // final, after publication
 
 // What the API holds of one draft: the survey, the API ids of its parts, and
 // the payload that copy was built from, so the next send changes only what
@@ -128,9 +138,10 @@ export interface PublicationLinks {
 export type RemoteError =
   | "signed-out" // no session, or the account could not be read
   | "admin" // the editor never writes surveys as an admin (see the remote)
-  | "forbidden" // the API refuses creators (before API #436)
+  | "forbidden" // the API refuses this account (403)
   | "language" // the quiz has a language the API does not have
   | "not-draft" // the API copy is not in the status the change starts from
+  | "in-use" // an orientation or a category to remove is still used on the API
   | "refused" // the API rejected a request (validation, policy)
   | "unreachable"; // no answer, a timeout, a server error
 
@@ -151,7 +162,8 @@ export interface DraftRemote {
   publish(
     draft: QuizDraft,
     link?: PublicationLink,
-  ): Promise<RemoteResult<PublicationLink>>; // write or update the copy, then IN_REVIEW
-  withdraw(link: PublicationLink): Promise<RemoteResult<PublicationLink>>; // IN_REVIEW -> DRAFT
+  ): Promise<RemoteResult<PublicationLink>>; // write or update the copy, then READY_FOR_REVIEW
+  withdraw(link: PublicationLink): Promise<RemoteResult<PublicationLink>>; // READY_FOR_REVIEW -> DRAFT
   statuses(): Promise<RemoteResult<RemoteStatus[]>>; // the account's surveys
+  remove(link: PublicationLink): Promise<RemoteResult<void>>; // a copy that is a draft or sent back
 }

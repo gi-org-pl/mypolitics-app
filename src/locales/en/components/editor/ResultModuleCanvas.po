@@ -1,0 +1,44 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Strona wyniku ma tylko nagłówek"
+msgstr "The result page has only its header"
+
+msgid "Brakuje: wybierz orientacje"
+msgstr "Missing: pick orientations"
+
+msgid "Brakuje: wybierz oś poziomą i pionową"
+msgstr "Missing: pick a horizontal and a vertical axis"
+
+msgid "Dodaj moduły, np. ranking orientacji albo kompas."
+msgstr "Add modules, e.g. a ranking of orientations or a compass."
+
+msgid "Brak osi kompasu"
+msgstr "No compass axes"
+
+msgid "Tytuł modułu"
+msgstr "Module title"
+
+msgid "Strona wyniku nie ma jeszcze modułów"
+msgstr "The result page has no modules yet"
+
+msgid "Dodaj moduł"
+msgstr "Add a module"
+
+msgid "Brakuje: wybierz osie"
+msgstr "Missing: pick axes"
+
+msgid "Brak osi"
+msgstr "No axes"
+
+msgid "Przenieś moduł: {name}"
+msgstr "Move module: {name}"
+
+msgid "Brak orientacji"
+msgstr "No orientations"

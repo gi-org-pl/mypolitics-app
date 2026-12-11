@@ -1,40 +1,69 @@
 import { fireEvent, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { describe, expect, it, vi } from "vitest";
-import type { AdminQuizFilter, AdminSurveysOutcome } from "@/types/admin";
+import type { ReviewQueueItem, ReviewQueueOutcome } from "@/types/admin";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { AdminQuizListBody } from "./AdminQuizListBody";
+import type { AdminQuizListBodyProps } from "./AdminQuizListBody.types";
 
-const LISTED: AdminSurveysOutcome = {
+// Fictional quizzes of the queue.
+const item = (
+  id: string,
+  title: string,
+  status: ReviewQueueItem["status"],
+): ReviewQueueItem => ({
+  id,
+  title,
+  status,
+  isPublic: true,
+  tags: [],
+  createdAt: "2026-12-01T10:00:00.000Z",
+});
+
+const listed = (
+  items: ReviewQueueItem[],
+  page = 1,
+  totalPages = 1,
+): ReviewQueueOutcome => ({
   kind: "listed",
-  surveys: [
-    { id: "a", title: "Quiz o klimacie", status: "IN_REVIEW" },
-    { id: "b", title: "Quiz o podatkach", status: "APPROVED" },
-  ],
-};
+  page: {
+    items,
+    page,
+    pageSize: 100,
+    totalCount: items.length,
+    totalPages,
+  },
+});
 
-const renderBody = (
-  outcome: AdminSurveysOutcome | undefined,
-  filter: AdminQuizFilter = "in-review",
-  search = "",
-  onRetry = vi.fn(),
-) =>
+const LISTED = listed([
+  item("a", "Quiz o klimacie", "READY_FOR_REVIEW"),
+  item("b", "Szkic o podatkach", "READY_FOR_REVIEW"),
+]);
+
+const renderBody = (props: Partial<AdminQuizListBodyProps> = {}) => {
+  const handlers = { onPageChange: vi.fn(), onRetry: vi.fn() };
+
   renderWithI18n(
     <MemoryRouter>
       <AdminQuizListBody
-        outcome={outcome}
-        filter={filter}
-        search={search}
-        onRetry={onRetry}
+        outcome={LISTED}
+        isUpdating={false}
+        filter="in-review"
+        search=""
+        {...handlers}
+        {...props}
       />
     </MemoryRouter>,
   );
 
+  return handlers;
+};
+
 describe("<AdminQuizListBody />", () => {
-  describe("while the list is read", () => {
+  describe("while the first page is read", () => {
     it("shows busy grey rows", () => {
-      renderBody(undefined);
+      renderBody({ outcome: undefined });
 
       expect(
         screen.getByRole("list", { name: "Wczytujemy quizy" }),
@@ -42,18 +71,59 @@ describe("<AdminQuizListBody />", () => {
     });
   });
 
-  describe("given the list and a filter", () => {
-    it("shows the quizzes of the filter", () => {
-      renderBody(LISTED);
+  describe("given a page of the queue", () => {
+    it("shows its quizzes, without pages when there is one", () => {
+      renderBody();
 
-      expect(screen.getAllByRole("link")).toHaveLength(1);
-      expect(screen.getByRole("link")).toHaveTextContent("Quiz o klimacie");
+      expect(
+        screen.getAllByRole("link").map((link) => link.textContent),
+      ).toEqual([
+        expect.stringContaining("Quiz o klimacie"),
+        expect.stringContaining("Szkic o podatkach"),
+      ]);
+      expect(
+        screen.queryByRole("navigation", { name: "Strony listy quizów" }),
+      ).not.toBeInTheDocument();
+    });
+  });
+
+  describe("given more than one page", () => {
+    it("shows the pages and asks for the one chosen", () => {
+      const { onPageChange } = renderBody({
+        outcome: listed(
+          [item("a", "Quiz o klimacie", "READY_FOR_REVIEW")],
+          1,
+          3,
+        ),
+      });
+
+      expect(
+        screen.getByRole("navigation", { name: "Strony listy quizów" }),
+      ).toBeInTheDocument();
+
+      fireEvent.click(screen.getByRole("button", { name: "2" }));
+
+      expect(onPageChange).toHaveBeenCalledWith(2);
+    });
+  });
+
+  describe("while the next page is read", () => {
+    it("keeps the last page, faded and busy", () => {
+      renderBody({ isUpdating: true });
+
+      const links = screen.getAllByRole("link");
+
+      expect(links).toHaveLength(2);
+      expect(links[0].closest("[aria-busy]")).toHaveAttribute(
+        "aria-busy",
+        "true",
+      );
     });
   });
 
   describe("given nothing in review", () => {
     it("says nothing waits", () => {
-      renderBody({ kind: "listed", surveys: [] });
+      renderBody({ outcome: listed([]) });
 
       expect(
         screen.getByText("Nic nie czeka na sprawdzenie"),
@@ -63,7 +133,7 @@ describe("<AdminQuizListBody />", () => {
 
   describe("given an empty filter other than the review", () => {
     it("says there are no quizzes", () => {
-      renderBody(LISTED, "draft");
+      renderBody({ outcome: listed([]), filter: "draft" });
 
       expect(screen.getByText("Brak quizów")).toBeInTheDocument();
     });
@@ -71,7 +141,7 @@ describe("<AdminQuizListBody />", () => {
 
   describe("given a search nothing matches", () => {
     it("says so", () => {
-      renderBody(LISTED, "all", "wybory");
+      renderBody({ search: "wybory", outcome: listed([]) });
 
       expect(
         screen.getByText("Nic nie pasuje do wyszukiwania"),
@@ -79,10 +149,9 @@ describe("<AdminQuizListBody />", () => {
     });
   });
 
-  describe("given a list that could not be read", () => {
+  describe("given a page that could not be read", () => {
     it("offers a retry", () => {
-      const onRetry = vi.fn();
-      renderBody({ kind: "failed" }, "in-review", "", onRetry);
+      const { onRetry } = renderBody({ outcome: { kind: "failed" } });
 
       fireEvent.click(screen.getByRole("button", { name: "Spróbuj ponownie" }));
 

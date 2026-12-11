@@ -44,8 +44,8 @@ export const resultResponseSchema = z.object({
     ])
     .optional()
     .catch(undefined),
-  answers: z.unknown(),
-  prioritizedCategories: z.unknown(),
+  answers: z.unknown().optional(),
+  prioritizedCategories: z.unknown().optional(),
 });
 
 export type ResultOrientationResponse = z.infer<

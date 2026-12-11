@@ -1,0 +1,134 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Moje quizy"
+msgstr "My quizzes"
+
+msgid "Demokracja Młodych 2027"
+msgstr "Demokracja Młodych 2027"
+
+msgid "Twoje konto"
+msgstr "Your account"
+
+msgid "Quizy obywatelskie myPolitics, które uczą przez zabawę - na lekcję WOS, do samorządu uczniowskiego i dla siebie. Z poradnikiem i scenariuszami lekcji."
+msgstr "Civic quizzes by myPolitics that teach through play - for civics class, the student council and for yourself. With a guide and lesson plans."
+
+msgid "Załóż konto w myPolitics, żeby tworzyć własne quizy. Quizy rozwiążesz bez konta."
+msgstr "Create a myPolitics account to make your own quizzes. You can take quizzes without an account."
+
+msgid "Nie pamiętasz hasła do myPolitics? Wyślemy link, którym ustawisz nowe hasło do swojego konta."
+msgstr "Forgot your myPolitics password? We will send a link to set a new password for your account."
+
+msgid "Quizy edukacyjne"
+msgstr "Educational quizzes"
+
+msgid "Test poglądów politycznych"
+msgstr "Political views test"
+
+msgid "Twoje konto w myPolitics: jak się logujesz, imię i język wiadomości, Twoje quizy i zaakceptowany Regulamin."
+msgstr "Your myPolitics account: how you sign in, the name and language of our emails, your quizzes and the Terms you accepted."
+
+msgid "Jak przeprowadzić quiz myPolitics na lekcji lub w organizacji i jak omówić wyniki. Scenariusze lekcji i karty pracy do pobrania."
+msgstr "How to run a myPolitics quiz in class or in an organisation and how to discuss the results. Lesson plans and worksheets to download."
+
+msgid "Badanie postaw obywatelskich osób w wieku 15-29 lat: jak młodzi widzą demokrację i swój udział w niej. Anonimowo, raport w 2027."
+msgstr "A study of the civic attitudes of people aged 15-29: how young people see democracy and their part in it. Anonymous, report in 2027."
+
+msgid "Potwierdź adres e-mail swojego konta w myPolitics i ustaw hasło, którym będziesz się logować."
+msgstr "Confirm the email address of your myPolitics account and set the password you will sign in with."
+
+msgid "Potwierdź adres e-mail"
+msgstr "Confirm your email address"
+
+msgid "Wszystkie quizy myPolitics w jednym miejscu: wyborcze i społecznościowe. Wyszukaj quiz, wybierz, czego chcesz się dowiedzieć i ile masz czasu."
+msgstr "Every myPolitics quiz in one place: electoral and social. Search for a quiz and choose what you want to find out and how much time you have."
+
+msgid "Quiz dla twórców"
+msgstr "A quiz for creators"
+
+msgid "Quiz dla organizacji"
+msgstr "A quiz for organisations"
+
+msgid "Opisz pomysł, a AI ułoży pytania i wyniki quizu obywatelskiego. Dla nauczycieli, rad młodzieżowych, organizacji i twórców. Bezpłatnie."
+msgstr "Describe your idea, and AI writes the questions and results of a civic quiz. For teachers, youth councils, organisations and creators. Free."
+
+msgid "Panel administratorów myPolitics: sprawdzanie quizów przed publikacją i konta osób, które je tworzą."
+msgstr "The myPolitics admin panel: reviewing quizzes before they are published, and the accounts of the people who make them."
+
+msgid "Tej strony nie ma w myPolitics. Wróć na stronę główną i wybierz quiz, który pokaże, jakie masz poglądy polityczne."
+msgstr "This page does not exist on myPolitics. Go back to the home page and pick a quiz that shows what your political views are."
+
+msgid "Quiz na lekcję"
+msgstr "A quiz for a lesson"
+
+msgid "Podaj temat lekcji, a AI ułoży quiz, który uczniowie zrobią na telefonach. Bez zakładania kont, z poradnikiem myPolitics Edu. Bezpłatnie."
+msgstr "Give the topic of your lesson, and AI writes a quiz your students take on their phones. No accounts, with the myPolitics Edu guide. Free."
+
+msgid "Moderacja"
+msgstr "Moderation"
+
+msgid "Mój wynik w quizie myPolitics"
+msgstr "My result in the myPolitics quiz"
+
+msgid "Sprawdź swoje poglądy w darmowych quizach politycznych myPolitics. Poznaj swoją ideologię, najbliższą partię i porównaj wynik ze znajomymi."
+msgstr "Check your views in the free political quizzes of myPolitics. Discover your ideology and your closest party, and compare the result with friends."
+
+msgid "Twoje quizy w jednym miejscu: szkice z tej przeglądarki i quizy z konta, z ich stanem - do poprawy, czekające na sprawdzenie i opublikowane."
+msgstr "Your quizzes in one place: the drafts of this browser and the quizzes of your account, with their state - to fix, waiting for review and published."
+
+msgid "myPolitics - quizy polityczne i test poglądów"
+msgstr "myPolitics - political quizzes and a test of your views"
+
+msgid "Zaloguj się"
+msgstr "Sign in"
+
+msgid "Najbardziej zaawansowany test poglądów politycznych. Poznaj swoją tożsamość, najbliższą ideologię i partię, a wynik porównaj ze znajomymi."
+msgstr "The most advanced test of political views. Discover your identity, your closest ideology and party, and compare the result with friends."
+
+msgid "Zobacz mój wynik w quizie myPolitics i sprawdź, jakie poglądy polityczne masz Ty: ideologię, najbliższą partię i porównanie ze znajomymi."
+msgstr "See my result in the myPolitics quiz and find out what political views you hold: your ideology, closest party and a comparison with friends."
+
+msgid "Nowe hasło"
+msgstr "New password"
+
+msgid "Poradnik dla nauczyciela WOS i organizacji"
+msgstr "Guide for civics teachers and organisations"
+
+msgid "Załóż konto"
+msgstr "Create an account"
+
+msgid "Quiz o sprawie Waszej organizacji: na kampanię, rekrutację wolontariuszy albo warsztat. Pierwszą wersję napisze AI. Bezpłatnie na myPolitics."
+msgstr "A quiz about your organisation's cause: for a campaign, volunteer recruitment or a workshop. AI writes the first version. Free on myPolitics."
+
+msgid "Stwórz własny quiz"
+msgstr "Create your own quiz"
+
+msgid "Nie znaleziono strony"
+msgstr "Page not found"
+
+msgid "Wszystkie quizy"
+msgstr "All quizzes"
+
+msgid "Quiz dla rady młodzieżowej"
+msgstr "A quiz for youth councils"
+
+msgid "Quiz prezydencki 2025"
+msgstr "Presidential quiz 2025"
+
+msgid "Zaloguj się do myPolitics lub załóż konto, w którym tworzysz własne quizy. Quizy rozwiążesz bez logowania."
+msgstr "Sign in to myPolitics or create the account you make your own quizzes in. You can take quizzes without signing in."
+
+msgid "Sprawdź, który kandydat w wyborach prezydenckich 2025 ma poglądy najbliższe Twoim, i porównaj z nimi swoje odpowiedzi."
+msgstr "See which candidate in the 2025 presidential election holds the views closest to yours, and compare your answers with theirs."
+
+msgid "Quiz przed konsultacjami w gminie, wyborami do rady albo głosowaniem nad budżetem dla młodych. Pierwszą wersję napisze AI. Bezpłatnie."
+msgstr "A quiz before a consultation in the municipality, a council election or a vote on the youth budget. AI writes the first version. Free."
+
+msgid "Zrób quiz dla swoich widzów i czytelników. Edytor, liczenie wyników i strona wyniku są na myPolitics, a pierwszą wersję napisze AI."
+msgstr "Make a quiz for your viewers and readers. The editor, scoring and result page are on myPolitics, and AI writes the first version."

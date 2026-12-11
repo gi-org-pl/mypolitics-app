@@ -19,11 +19,11 @@ describe("isResultCalculated()", () => {
   });
 
   describe("given a read that found no result, or failed", () => {
-    it.each([
-      [ResultLoadStatus.NotFound],
-      [ResultLoadStatus.Failed],
-    ] as const)("says no: %s", (status) => {
-      expect(isResultCalculated({ status })).toBe(false);
-    });
+    it.each([[ResultLoadStatus.NotFound], [ResultLoadStatus.Failed]] as const)(
+      "says no: %s",
+      (status) => {
+        expect(isResultCalculated({ status })).toBe(false);
+      },
+    );
   });
 });

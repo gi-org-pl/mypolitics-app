@@ -50,6 +50,9 @@ const createRemote = () => ({
   publish: vi.fn<DraftRemote["publish"]>(),
   withdraw: vi.fn<DraftRemote["withdraw"]>(),
   statuses: vi.fn<DraftRemote["statuses"]>(),
+  remove: vi
+    .fn<DraftRemote["remove"]>()
+    .mockResolvedValue({ ok: true, value: undefined }),
 });
 
 const failure = (
@@ -62,6 +65,11 @@ const statusOf = (overrides: Partial<RemoteStatus> = {}): RemoteStatus => ({
   status: "in_review",
   isPublic: false,
   ...overrides,
+});
+
+const createLinksAndLocal = () => ({
+  local: createMemoryDraftStore(),
+  ...createLinks(),
 });
 
 const setup = async ({ isSent = false }: { isSent?: boolean } = {}) => {
@@ -142,49 +150,29 @@ describe("createPublishingDraftStore()", () => {
     });
   });
 
-  describe("requestReview() given a person the API cannot take from yet", () => {
-    it.each([
-      "signed-out",
-      "admin",
-      "forbidden",
-    ] as const)("degrades to the browser's review for %s", async (error) => {
-      const { store, local, remote } = await setup();
-      remote.publish.mockResolvedValue(failure(error));
-
-      await expect(store.requestReview(DRAFT_ID, 0)).resolves.toEqual({
-        ok: true,
-        revision: 1,
-      });
-      expect(await loadStatus(local)).toBe("in_review");
-    });
-
-    it("keeps what is left of a send that broke off", async () => {
-      const { store, remote, map } = await setup();
-      const left = link({ status: "draft" });
-      remote.publish.mockResolvedValue(failure("forbidden", left));
-
-      await store.requestReview(DRAFT_ID, 0);
-
-      expect(map.get(DRAFT_ID)).toBe(left);
-    });
-  });
-
   describe("requestReview() given a send the API did not take", () => {
     it.each([
       ["unreachable", "remote"],
       ["refused", "remote"],
       ["not-draft", "remote"],
+      ["forbidden", "remote"],
       ["language", "unsupported-language"],
-    ] as const)("answers %s as %s and leaves the draft a draft", async (error, expected) => {
-      const { store, local, remote } = await setup();
-      remote.publish.mockResolvedValue(failure(error));
+      ["signed-out", "signed-out"],
+      ["admin", "admin-account"],
+      ["in-use", "in-use"],
+    ] as const)(
+      "answers %s as %s and leaves the draft a draft",
+      async (error, expected) => {
+        const { store, local, remote } = await setup();
+        remote.publish.mockResolvedValue(failure(error));
 
-      await expect(store.requestReview(DRAFT_ID, 0)).resolves.toEqual({
-        ok: false,
-        error: expected,
-      });
-      expect(await loadStatus(local)).toBe("draft");
-    });
+        await expect(store.requestReview(DRAFT_ID, 0)).resolves.toEqual({
+          ok: false,
+          error: expected,
+        });
+        expect(await loadStatus(local)).toBe("draft");
+      },
+    );
 
     it("keeps the link of a send that broke off, even when it cannot be stored", async () => {
       const { store, remote, links, map } = await setup();
@@ -281,18 +269,19 @@ describe("createPublishingDraftStore()", () => {
   });
 
   describe("requestReview() given a draft the API has no say over", () => {
-    it.each([
-      ["a revision that is not the stored one", 5],
-    ])("goes straight to the browser's store for %s", async (_, revision) => {
-      const { store, remote } = await setup();
+    it.each([["a revision that is not the stored one", 5]])(
+      "goes straight to the browser's store for %s",
+      async (_, revision) => {
+        const { store, remote } = await setup();
 
-      await expect(store.requestReview(DRAFT_ID, revision)).resolves.toEqual({
-        ok: false,
-        error: "conflict",
-        revision: 0,
-      });
-      expect(remote.publish).not.toHaveBeenCalled();
-    });
+        await expect(store.requestReview(DRAFT_ID, revision)).resolves.toEqual({
+          ok: false,
+          error: "conflict",
+          revision: 0,
+        });
+        expect(remote.publish).not.toHaveBeenCalled();
+      },
+    );
 
     it("goes straight to the browser's store for a draft already waiting", async () => {
       const { store, remote } = await setup({ isSent: true });
@@ -462,6 +451,24 @@ describe("createPublishingDraftStore()", () => {
       expect(await loadStatus(local)).toBe("draft");
     });
 
+    it("gives back a draft the review rejected, with the reason", async () => {
+      const { store, local, map, remote } = await setup({ isSent: true });
+      map.set(DRAFT_ID, link());
+      remote.statuses.mockResolvedValue({
+        ok: true,
+        value: [statusOf({ status: "rejected", reviewNote: "Obraża." })],
+      });
+
+      const [summary] = await store.list();
+
+      expect(summary).toMatchObject({
+        status: "draft",
+        reviewNote: "Obraża.",
+        publication: { status: "rejected" },
+      });
+      expect(await loadStatus(local)).toBe("draft");
+    });
+
     it("lists the drafts as they are when the links cannot be read", async () => {
       const { store, links } = await setup();
       links.list.mockRejectedValue(new Error("storage"));
@@ -472,19 +479,22 @@ describe("createPublishingDraftStore()", () => {
     it.each([
       ["a refusal", () => Promise.resolve(failure("signed-out"))],
       ["a failure", () => Promise.reject(new Error("down"))],
-    ])("leaves things as they were after %s of the statuses", async (_, answer) => {
-      const { store, map, remote } = await setup({ isSent: true });
-      map.set(DRAFT_ID, link());
-      remote.statuses.mockImplementation(answer);
+    ])(
+      "leaves things as they were after %s of the statuses",
+      async (_, answer) => {
+        const { store, map, remote } = await setup({ isSent: true });
+        map.set(DRAFT_ID, link());
+        remote.statuses.mockImplementation(answer);
 
-      const [summary] = await store.list();
+        const [summary] = await store.list();
 
-      expect(summary).toMatchObject({
-        status: "in_review",
-        publication: { surveyId: "s1" },
-      });
-      expect(map.get(DRAFT_ID)?.status).toBe("in_review");
-    });
+        expect(summary).toMatchObject({
+          status: "in_review",
+          publication: { surveyId: "s1" },
+        });
+        expect(map.get(DRAFT_ID)?.status).toBe("in_review");
+      },
+    );
 
     describe("given an API that is slow to answer", () => {
       beforeEach(() => {
@@ -540,6 +550,20 @@ describe("createPublishingDraftStore()", () => {
       });
     });
 
+    it("opens a draft whose copy its newer version replaced as approved", async () => {
+      const { store, map, remote } = await setup({ isSent: true });
+      map.set(DRAFT_ID, link({ status: "approved" }));
+      remote.statuses.mockResolvedValue({
+        ok: true,
+        value: [statusOf({ status: "replaced", isPublic: true })],
+      });
+
+      await expect(store.load(DRAFT_ID)).resolves.toMatchObject({
+        ok: true,
+        draft: { status: "approved" },
+      });
+    });
+
     it("fails as the browser's store does for a draft that is not there", async () => {
       const { store, map, remote } = await setup();
       map.set("missing", link({ draftId: "missing" }));
@@ -584,27 +608,115 @@ describe("createPublishingDraftStore()", () => {
         "cannot be reached",
         (remote) => remote.withdraw.mockRejectedValue(new Error("down")),
       ],
-    ])("keeps the draft and its link when the API %s to take the copy back", async (_, answer) => {
-      const { store, local, remote, map } = await setup({ isSent: true });
-      const copy = link();
-      map.set(DRAFT_ID, copy);
-      answer(remote);
+    ])(
+      "keeps the draft and its link when the API %s to take the copy back",
+      async (_, answer) => {
+        const { store, local, remote, map } = await setup({ isSent: true });
+        const copy = link();
+        map.set(DRAFT_ID, copy);
+        answer(remote);
 
-      await expect(store.remove(DRAFT_ID)).rejects.toThrow();
+        await expect(store.remove(DRAFT_ID)).rejects.toThrow();
 
-      expect(map.get(DRAFT_ID)).toBe(copy);
-      expect(await loadStatus(local)).toBe("in_review");
-    });
+        expect(map.get(DRAFT_ID)).toBe(copy);
+        expect(await loadStatus(local)).toBe("in_review");
+      },
+    );
 
-    it("leaves a copy that is not waiting where it is", async () => {
-      const { store, remote, map } = await setup();
-      map.set(DRAFT_ID, link({ status: "approved" }));
+    it("deletes the copy it took back from the account", async () => {
+      const { store, remote, map } = await setup({ isSent: true });
+      const back = link({ status: "draft" });
+      map.set(DRAFT_ID, link());
+      remote.withdraw.mockResolvedValue({ ok: true, value: back });
 
       await store.remove(DRAFT_ID);
 
-      expect(remote.withdraw).not.toHaveBeenCalled();
+      expect(remote.remove).toHaveBeenCalledWith(back);
+    });
+
+    it("remembers a copy it took back when deleting it fails, so a retry deletes it", async () => {
+      const { store, remote, map } = await setup({ isSent: true });
+      const back = link({ status: "draft" });
+      map.set(DRAFT_ID, link());
+      remote.withdraw.mockResolvedValue({ ok: true, value: back });
+      remote.remove.mockResolvedValueOnce(failure("unreachable"));
+
+      await expect(store.remove(DRAFT_ID)).rejects.toThrow();
+      expect(map.get(DRAFT_ID)).toBe(back);
+
+      await store.remove(DRAFT_ID);
+
+      expect(remote.withdraw).toHaveBeenCalledTimes(1);
+      expect(remote.remove).toHaveBeenLastCalledWith(back);
       expect(map.has(DRAFT_ID)).toBe(false);
     });
+
+    it.each(["draft", "back_for_fixes"] as const)(
+      "deletes a copy that is %s from the account",
+      async (status) => {
+        const { store, local, remote, map } = await setup();
+        const copy = link({ status });
+        map.set(DRAFT_ID, copy);
+
+        await store.remove(DRAFT_ID);
+
+        expect(remote.remove).toHaveBeenCalledWith(copy);
+        expect(map.has(DRAFT_ID)).toBe(false);
+        expect(await loadStatus(local)).toBe("not-found");
+      },
+    );
+
+    it.each<[string, (remote: ReturnType<typeof createRemote>) => void]>([
+      [
+        "does not answer",
+        (remote) => remote.remove.mockResolvedValue(failure("unreachable")),
+      ],
+      [
+        "cannot be reached",
+        (remote) => remote.remove.mockRejectedValue(new Error("down")),
+      ],
+    ])(
+      "keeps the draft and its link when the API %s to delete the copy",
+      async (_, answer) => {
+        const { store, local, remote, map } = await setup();
+        const copy = link({ status: "draft" });
+        map.set(DRAFT_ID, copy);
+        answer(remote);
+
+        await expect(store.remove(DRAFT_ID)).rejects.toThrow();
+
+        expect(map.get(DRAFT_ID)).toBe(copy);
+        expect(await loadStatus(local)).toBe("draft");
+      },
+    );
+
+    it.each(["signed-out", "not-draft", "forbidden"] as const)(
+      "deletes only the draft when the API refuses the delete (%s)",
+      async (error) => {
+        const { store, local, remote, map } = await setup();
+        map.set(DRAFT_ID, link({ status: "draft" }));
+        remote.remove.mockResolvedValue(failure(error));
+
+        await store.remove(DRAFT_ID);
+
+        expect(map.has(DRAFT_ID)).toBe(false);
+        expect(await loadStatus(local)).toBe("not-found");
+      },
+    );
+
+    it.each(["approved", "rejected", "removed"] as const)(
+      "leaves a copy that is %s where it is",
+      async (status) => {
+        const { store, remote, map } = await setup();
+        map.set(DRAFT_ID, link({ status }));
+
+        await store.remove(DRAFT_ID);
+
+        expect(remote.withdraw).not.toHaveBeenCalled();
+        expect(remote.remove).not.toHaveBeenCalled();
+        expect(map.has(DRAFT_ID)).toBe(false);
+      },
+    );
 
     it("removes a draft with no copy without touching the links", async () => {
       const { store, local, links } = await setup();
@@ -623,6 +735,62 @@ describe("createPublishingDraftStore()", () => {
       await store.remove(DRAFT_ID);
 
       expect(await loadStatus(local)).toBe("not-found");
+    });
+  });
+
+  describe("createLinked()", () => {
+    it("creates the draft and links it to the survey it continues", async () => {
+      const { local, links, map } = createLinksAndLocal();
+      const store = createPublishingDraftStore(local, createRemote(), links);
+      const draft = { ...createTestDraft(), id: "d-new" };
+
+      await expect(store.createLinked?.(draft, "s-new")).resolves.toMatchObject(
+        { ok: true },
+      );
+      expect(await local.load("d-new")).toMatchObject({ ok: true });
+      expect(map.get("d-new")).toMatchObject({
+        draftId: "d-new",
+        surveyId: "s-new",
+        status: "draft",
+      });
+    });
+
+    it("links nothing when the draft cannot be stored", async () => {
+      const { local, links, map } = createLinksAndLocal();
+      const store = createPublishingDraftStore(local, createRemote(), links);
+
+      await local.create(createTestDraft());
+
+      await expect(
+        store.createLinked?.(createTestDraft(), "s-new"),
+      ).resolves.toMatchObject({ ok: false });
+      expect(map.size).toBe(0);
+    });
+
+    it("keeps no draft when the link cannot be stored", async () => {
+      const { local, links } = createLinksAndLocal();
+      links.put.mockRejectedValue(new Error("storage"));
+      const store = createPublishingDraftStore(local, createRemote(), links);
+
+      await expect(
+        store.createLinked?.(createTestDraft(), "s-new"),
+      ).resolves.toEqual({ ok: false, error: "storage" });
+      expect(await local.load(DRAFT_ID)).toMatchObject({ ok: false });
+    });
+
+    it("keeps no draft the API could not hold", async () => {
+      const { local, links, map } = createLinksAndLocal();
+      const store = createPublishingDraftStore(local, createRemote(), links);
+      const draft = createTestDraft();
+
+      await expect(
+        store.createLinked?.(
+          { ...draft, languages: { default: "de", supported: ["de"] } },
+          "s-new",
+        ),
+      ).resolves.toEqual({ ok: false, error: "unsupported-language" });
+      expect(await local.load(DRAFT_ID)).toMatchObject({ ok: false });
+      expect(map.size).toBe(0);
     });
   });
 

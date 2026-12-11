@@ -190,24 +190,26 @@ describe("<SurveyCheckpointNolanPath />", () => {
   });
 
   describe("given each line of the two-or-three pool", () => {
-    it.each(
-      toPartialLines(3).map((line, index) => ({ line, index })),
-    )("shows that line with the count in it: $line", ({ line, index }) => {
-      renderCard({ count: 3, line: { pool: "nolan-path-partial", index } });
+    it.each(toPartialLines(3).map((line, index) => ({ line, index })))(
+      "shows that line with the count in it: $line",
+      ({ line, index }) => {
+        renderCard({ count: 3, line: { pool: "nolan-path-partial", index } });
 
-      expect(getText()).toHaveTextContent(line);
-    });
+        expect(getText()).toHaveTextContent(line);
+      },
+    );
   });
 
   describe("given a full card", () => {
-    it.each(
-      FULL_LINES.map((line, index) => ({ line, index })),
-    )("shows a line of the four-quadrant pool: $line", ({ line, index }) => {
-      renderCard({ ...FULL, line: { pool: "nolan-path-full", index } });
+    it.each(FULL_LINES.map((line, index) => ({ line, index })))(
+      "shows a line of the four-quadrant pool: $line",
+      ({ line, index }) => {
+        renderCard({ ...FULL, line: { pool: "nolan-path-full", index } });
 
-      expect(getText()).toHaveTextContent(line);
-      expect(getRegion().textContent).not.toMatch(/\d/);
-    });
+        expect(getText()).toHaveTextContent(line);
+        expect(getRegion().textContent).not.toMatch(/\d/);
+      },
+    );
 
     it("draws the whole trail of the card and describes the map with 4 of 4", () => {
       const { card } = renderCard(FULL);
@@ -433,16 +435,15 @@ describe("<SurveyCheckpointNolanPath />", () => {
   });
 
   describe("given a partial card whose count the line cannot print", () => {
-    it.each([
-      1,
-      4,
-      Number.NaN,
-    ])("renders nothing and calls onContinue once: %s", (count) => {
-      const { container, onContinue } = renderCard({ count: count as 2 });
+    it.each([1, 4, Number.NaN])(
+      "renders nothing and calls onContinue once: %s",
+      (count) => {
+        const { container, onContinue } = renderCard({ count: count as 2 });
 
-      expect(container).toBeEmptyDOMElement();
-      expect(onContinue).toHaveBeenCalledTimes(1);
-    });
+        expect(container).toBeEmptyDOMElement();
+        expect(onContinue).toHaveBeenCalledTimes(1);
+      },
+    );
   });
 
   describe("given the app is in English", () => {

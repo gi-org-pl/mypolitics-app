@@ -1,11 +1,14 @@
 import type { QuizBundleColors } from "@/types/quiz-mock";
 
-// TEMPORARY: the colours of the orientations of the old quizzes that the old
-// site gave none (#550) - the ideologies shown by their flags in 600-pytan
-// and the types of man of test-meskosci - as ids of the orientation palette
-// (`ORIENTATION_PALETTE`, ids 1-13 light, 14-26 middle, 27-39 dark, in hue
-// order from red to pink, then 6 neutrals). Each fits its orientation by
-// association; no two in one quiz are the same. The bundle generator
+// TEMPORARY: the colours of the orientations of the old quizzes, as ids of
+// the orientation palette (`ORIENTATION_PALETTE`, ids 1-13 light, 14-26
+// middle, 27-39 dark, in hue order from red to pink, then 6 neutrals): first
+// for the ones the old site gave none (#550) - the ideologies shown by their
+// flags in 600-pytan and the types of man of test-meskosci - then in place of
+// the old site's colours of every orientation drawn by an avatar (#775). An
+// orientation drawn by its own image - the logo of a party, the photo of a
+// candidate - keeps its colour. Each fits its orientation by association; no
+// two orientations of one card are the same. The bundle generator
 // (`toQuizBundle`) writes them; read only by its test.
 
 export const TEMPORARY_ORIENTATION_COLORS: Record<string, QuizBundleColors> = {
@@ -47,6 +50,23 @@ export const TEMPORARY_ORIENTATION_COLORS: Record<string, QuizBundleColors> = {
     },
   },
   "test-meskosci": {
+    IDEOLOGY: {
+      Zniewieścienie: 11,
+      Męskość: 35,
+      "Pogarda dla kobiet": 27,
+      "Szacunek dla kobiet": 19,
+      Rozpusta: 26,
+      Czystość: 8,
+      Uzależnienie: 42,
+      Samokontrola: 17,
+      Dżentelmen: 44,
+      Incel: 43,
+      "Biały rycerz": 9,
+      Rogacz: 30,
+      "Uliczny wojownik": 40,
+      Pacyfista: 6,
+      Prolife: 1,
+    },
     PARTY: {
       Simp: 13, // pink, his devotion
       Mizogin: 14, // red, his hostility
@@ -54,6 +74,148 @@ export const TEMPORARY_ORIENTATION_COLORS: Record<string, QuizBundleColors> = {
       Dres: 5, // the neon of a tracksuit
       Spermiarz: 25, // magenta, his flirting
       Luzak: 7, // the teal of the sea, his calm
+    },
+  },
+  // #780
+  "wyborczy-2023": {
+    IDEOLOGY: {
+      Liberalizm: 17,
+      Libertarianizm: 29,
+      "Konserwatyzmy liberalizm": 21,
+      Konserwatyzm: 35,
+      Nacjonalizm: 36,
+      Socjalliberalizm: 26,
+      Socjaldemokracja: 14,
+      Lewica: 14,
+      Prawica: 22,
+      "Gospodarcza lewica": 14,
+      "Gospodarcza prawica": 22,
+      "Obyczajowa lewica": 24,
+      "Obyczajowa prawica": 20,
+    },
+  },
+  // #781
+  "warszawski-radar-wyborczy": {},
+  // #782
+  "eurowyborczy-2024": {
+    IDEOLOGY: {
+      "Pro-Euro": 22,
+      Paneuropeizm: 20,
+      Federalizm: 35,
+      "Anty-Euro": 27,
+      Eurosceptycyzm: 14,
+    },
+  },
+  // #783
+  "polityka-usa": {
+    IDEOLOGY: {
+      Leseferyzm: 19,
+      Interwencjonizm: 14,
+      Progresywizm: 24,
+      Tradycjonalizm: 20,
+      Ekologia: 18,
+      Industrializm: 42,
+      DSA: 27,
+      "Libertarian Party": 17,
+      "Green New Deal": 32,
+    },
+    PARTY: {
+      "Partia Demokratyczna": 22,
+      "Partia Republikańska": 14,
+    },
+  },
+  // #784
+  "2137values": {},
+  // #786
+  "polskie-lata-90": {
+    IDEOLOGY: {
+      Socjalizm: 14,
+      Kapitalizm: 19,
+      Leseferyzm: 18,
+      Regulacjonizm: 27,
+      Anarchizm: 40,
+      Autorytaryzm: 36,
+      Pacyfizm: 8,
+      Militaryzm: 29,
+      Progresywizm: 24,
+      Tradycjonalizm: 20,
+      Nacjonalizm: 15,
+      Kosmopolityzm: 21,
+      "Pro-Zachód": 22,
+      "Pro - Wschód": 39,
+      Demokracja: 9,
+      "Plan Balcerowicza": 17,
+      Globalizm: 7,
+      "Pro-Choice": 12,
+      "Pro Gun": 41,
+    },
+    PARTY: {
+      "Unia Pracy": 13,
+      "Unia Polityki Realnej": 30,
+      "Unia Demokratyczna": 21,
+      "Polskie Stronnictwo Ludowe": 19,
+      "Sojusz Lewicy Demokratycznej": 14,
+      "Konfederacja Polski Niepodległej": 15,
+      "Samoobrona Rzeczpospolitej Polskiej": 16,
+      'Partia "X" Stana Tymińskiego': 42,
+      "Polska Zjednoczona Partia Robotnicza": 27,
+      'Akcja Wyborcza "Solidarność"': 26,
+      "Porozumienie Centtum": 35,
+      "Kongres Liberalno-Demokratyczny": 9,
+    },
+  },
+  // #787
+  "kraje-starozytne": {
+    IDEOLOGY: {
+      "Rozwój Militarny": 40,
+      "Rozwój gospodarczy": 17,
+      Imperializm: 27,
+      Pacyfizm: 8,
+      "Pro-Rzymskość": 14,
+      "Pro-Kartagińskość": 37,
+      "Pro-Spartańskość": 29,
+      "Pro-Ateńskość": 21,
+    },
+  },
+  // #788
+  "preferencje-muzyczne": {
+    IDEOLOGY: {
+      Boomeryzm: 28,
+      Zoomeryzm: 25,
+      Patriotyzm: 14,
+      Internacjonalizm: 22,
+      Radiówkowizm: 16,
+      Koneseryzm: 32,
+      Klasycyzm: 44,
+      Nowomuzycyzm: 20,
+      "Umcy-umcyzm": 26,
+      Chillizm: 7,
+      Częstosłuchacyzm: 21,
+      Rzadkosłuchacyzm: 43,
+      Discopolowiec: 13,
+      Wojownik: 40,
+      Kaseciarz: 41,
+      Kolekcjoner: 23,
+      "K-Popiara": 11,
+    },
+  },
+  // #790
+  filozoficzny: {
+    IDEOLOGY: {
+      Materializm: 44,
+      Spirytyzm: 11,
+      Egoizm: 17,
+      Altruizm: 13,
+      Idealizm: 9,
+      Pragmatyzm: 41,
+      Hedonizm: 14,
+      Ascetyzm: 43,
+      Nihilizm: 40,
+      Moralizm: 35,
+      Racjonalizm: 20,
+      Romantyzm: 26,
+      Sceptycyzm: 30,
+      Absolutyzm: 37,
     },
   },
 };

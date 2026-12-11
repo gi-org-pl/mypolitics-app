@@ -15,15 +15,12 @@ const createStorage = (isOn: boolean) => {
 
 describe("readDebugMode()", () => {
   describe("given the parameter in the address", () => {
-    it.each([
-      "?debug",
-      "?debug=",
-      "?debug=1",
-      "?debug=true",
-      "?a=b&debug=yes",
-    ])("is on for %s, whatever the tab holds", (search) => {
-      expect(readDebugMode(search, createStorage(false))).toBe(true);
-    });
+    it.each(["?debug", "?debug=", "?debug=1", "?debug=true", "?a=b&debug=yes"])(
+      "is on for %s, whatever the tab holds",
+      (search) => {
+        expect(readDebugMode(search, createStorage(false))).toBe(true);
+      },
+    );
 
     it.each([
       "?debug=0",

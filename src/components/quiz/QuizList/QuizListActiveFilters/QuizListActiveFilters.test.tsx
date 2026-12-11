@@ -29,6 +29,7 @@ const renderFilters = (filters: QuizFilters, count = 2) => {
 const CHOSEN: QuizFilters = {
   ...DEFAULT_QUIZ_FILTERS,
   resultKinds: ["identity", "party"],
+  tags: ["history"],
   lengths: ["short"],
 };
 
@@ -54,7 +55,12 @@ describe("<QuizListActiveFilters />", () => {
         within(list)
           .getAllByRole("button")
           .map((chip) => chip.textContent),
-      ).toEqual(["Wynik: Tożsamość", "Wynik: Partie", "Czas: do 10 min"]);
+      ).toEqual([
+        "Wynik: Tożsamość",
+        "Wynik: Partie",
+        "Temat: Historia",
+        "Czas: do 10 min",
+      ]);
     });
 
     it("shows how many quizzes the list holds", () => {

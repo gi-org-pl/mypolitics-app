@@ -119,20 +119,20 @@ describe("useAnswerShortcuts()", () => {
   });
 
   describe("while Ctrl or Meta is held", () => {
-    it.each([
-      ["Control"],
-      ["Meta"],
-    ])("shows the numbers while %s is held, and hides them when it is let go", (key) => {
-      render(<List onChoose={vi.fn()} />);
+    it.each([["Control"], ["Meta"]])(
+      "shows the numbers while %s is held, and hides them when it is let go",
+      (key) => {
+        render(<List onChoose={vi.fn()} />);
 
-      expect(getHint()).toBe("false");
+        expect(getHint()).toBe("false");
 
-      press({ key, code: `${key}Left` });
-      expect(getHint()).toBe("true");
+        press({ key, code: `${key}Left` });
+        expect(getHint()).toBe("true");
 
-      fireEvent.keyUp(window, { key, code: `${key}Left` });
-      expect(getHint()).toBe("false");
-    });
+        fireEvent.keyUp(window, { key, code: `${key}Left` });
+        expect(getHint()).toBe("false");
+      },
+    );
 
     it("hides them when the window loses the focus", () => {
       render(<List onChoose={vi.fn()} />);

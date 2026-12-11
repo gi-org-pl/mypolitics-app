@@ -412,6 +412,37 @@ describe("resolveResult()", () => {
       expect(resolved.modules).toEqual([]);
     });
 
+    it("is the orientation the header names below a partial match, with what it links", () => {
+      const resolved = resolveWith(
+        [
+          createResultModule("header", "header", {
+            orientationIds: ["liberal", "socialist"],
+            config: { lowMatch: "named" },
+          }),
+          createResultModule("parties", "horizontal_bar", {
+            orientationIds: ["party-left", "party-green"],
+            config: { selection: "linked_to_leader" },
+          }),
+        ],
+        withScores({
+          socialist: { points: PARTIAL_MATCH_FROM - 1, maximum: 100 },
+        }),
+      );
+
+      expect(resolved.leader).toMatchObject({
+        orientation: { id: "socialist" },
+        value: PARTIAL_MATCH_FROM - 1,
+      });
+      expect(resolved.modules).toMatchObject([
+        {
+          entries: [
+            { orientation: { id: "party-green" } },
+            { orientation: { id: "party-left" } },
+          ],
+        },
+      ]);
+    });
+
     it("leads from the partial match threshold on", () => {
       expect(
         resolveWith(
@@ -526,7 +557,7 @@ describe("resolveResult()", () => {
       expect(resolved).not.toHaveProperty("groups.1.name", expect.anything());
     });
 
-    it("puts every axis of a multi axis record in one group with no name, with none", () => {
+    it("puts every axis of a multi axis record in a group of its own with no name, with none", () => {
       const resolved = resolveRecord("multi_axis", {
         axisIds: ["society-axis", "loose", "economy-axis"],
         config: { groupBy: "none" },
@@ -534,16 +565,13 @@ describe("resolveResult()", () => {
 
       expect(resolved).toMatchObject({
         groups: [
-          {
-            axes: [
-              { id: "society-axis" },
-              { id: "loose" },
-              { id: "economy-axis" },
-            ],
-          },
+          { axes: [{ id: "society-axis" }] },
+          { axes: [{ id: "loose" }] },
+          { axes: [{ id: "economy-axis" }] },
         ],
       });
       expect(resolved).not.toHaveProperty("groups.0.name", expect.anything());
+      expect(resolved).not.toHaveProperty("groups.2.name", expect.anything());
     });
 
     it("gives a horizontal bar record one category per category of the quiz that is not hidden, each with the selected orientations and their values inside it", () => {
@@ -625,16 +653,15 @@ describe("resolveResult()", () => {
   });
 
   describe("a record that cannot be drawn", () => {
-    it.each<ResultModuleType>([
-      "single_axis",
-      "archetype",
-      "traits",
-    ])("leaves out a %s record with no shown orientation left", (type) => {
-      expect(resolveRecord(type, { orientationIds: [] })).toBeUndefined();
-      expect(
-        resolveRecord(type, { orientationIds: ["anarchist", "secret"] }),
-      ).toBeUndefined();
-    });
+    it.each<ResultModuleType>(["single_axis", "archetype", "traits"])(
+      "leaves out a %s record with no shown orientation left",
+      (type) => {
+        expect(resolveRecord(type, { orientationIds: [] })).toBeUndefined();
+        expect(
+          resolveRecord(type, { orientationIds: ["anarchist", "secret"] }),
+        ).toBeUndefined();
+      },
+    );
 
     it("leaves out a horizontal bar record whose selection leaves nothing", () => {
       expect(

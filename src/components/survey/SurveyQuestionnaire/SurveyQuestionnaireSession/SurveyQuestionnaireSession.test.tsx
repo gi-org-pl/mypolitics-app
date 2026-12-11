@@ -766,33 +766,32 @@ describe("<SurveyQuestionnaireSession />", () => {
       expect(createResult).not.toHaveBeenCalled();
     });
 
-    it.each([
-      ["13"],
-      ["16"],
-      ["17"],
-    ])("shows results calculation after demographics for a taker who picked an age under 18: %s", (age) => {
-      const given = renderScreen(
-        onQuestion(ALL_DONE, { demographics: { ...ADULT, age } }),
-      );
+    it.each([["13"], ["16"], ["17"]])(
+      "shows results calculation after demographics for a taker who picked an age under 18: %s",
+      (age) => {
+        const given = renderScreen(
+          onQuestion(ALL_DONE, { demographics: { ...ADULT, age } }),
+        );
 
-      fireEvent.click(getResultsButton());
+        fireEvent.click(getResultsButton());
 
-      expect(given.getSession().phase).toBe("results-calculation");
-      expect(queryEmailCard()).not.toBeInTheDocument();
-      expect(screen.getByText(WAITING)).toBeVisible();
+        expect(given.getSession().phase).toBe("results-calculation");
+        expect(queryEmailCard()).not.toBeInTheDocument();
+        expect(screen.getByText(WAITING)).toBeVisible();
 
-      given.unmount();
+        given.unmount();
 
-      // Whichever button demographics is left with.
-      const skipped = renderScreen(
-        onQuestion(ALL_DONE, { demographics: { age } }),
-      );
+        // Whichever button demographics is left with.
+        const skipped = renderScreen(
+          onQuestion(ALL_DONE, { demographics: { age } }),
+        );
 
-      fireEvent.click(getSkipButton());
+        fireEvent.click(getSkipButton());
 
-      expect(skipped.getSession().phase).toBe("results-calculation");
-      expect(queryEmailCard()).not.toBeInTheDocument();
-    });
+        expect(skipped.getSession().phase).toBe("results-calculation");
+        expect(queryEmailCard()).not.toBeInTheDocument();
+      },
+    );
 
     it("shows the card for a taker of 18", () => {
       const { getSession } = renderScreen(
@@ -1017,17 +1016,17 @@ describe("<SurveyQuestionnaireSession />", () => {
       const stored: (string | null)[] = [];
 
       onResultOpen.mockImplementation(() => {
-        stored.push(sessionStorage.getItem(storageKey));
+        stored.push(localStorage.getItem(storageKey));
       });
 
-      expect(sessionStorage.getItem(storageKey)).not.toBeNull();
+      expect(localStorage.getItem(storageKey)).not.toBeNull();
 
       fireEvent.click(getSkipButton());
       await finishRequests();
 
       // The result is there; the stay of the loader is not over.
       expect(onResultOpen).not.toHaveBeenCalled();
-      expect(sessionStorage.getItem(storageKey)).not.toBeNull();
+      expect(localStorage.getItem(storageKey)).not.toBeNull();
 
       await finishLoader();
 
@@ -1035,7 +1034,7 @@ describe("<SurveyQuestionnaireSession />", () => {
       expect(onResultOpen).toHaveBeenCalledTimes(1);
       expect(onResultOpen).toHaveBeenCalledWith(getSession().id);
       expect(stored).toEqual([null]);
-      expect(sessionStorage.getItem(storageKey)).toBeNull();
+      expect(localStorage.getItem(storageKey)).toBeNull();
     });
 
     it("keeps showing what it showed", async () => {
@@ -1128,7 +1127,7 @@ describe("<SurveyQuestionnaireSession />", () => {
       expect(getResetButton()).toBeDisabled();
       expect(onResultOpen).not.toHaveBeenCalled();
       expect(
-        sessionStorage.getItem(getSessionStorageKey(survey.id)),
+        localStorage.getItem(getSessionStorageKey(survey.id)),
       ).not.toBeNull();
 
       fireEvent.click(getResultsButton());
@@ -1136,9 +1135,7 @@ describe("<SurveyQuestionnaireSession />", () => {
       expect(requestResultLink).toHaveBeenCalledTimes(1);
       expect(onResultOpen).toHaveBeenCalledTimes(1);
       expect(onResultOpen).toHaveBeenCalledWith(getSession().id);
-      expect(
-        sessionStorage.getItem(getSessionStorageKey(survey.id)),
-      ).toBeNull();
+      expect(localStorage.getItem(getSessionStorageKey(survey.id))).toBeNull();
     });
   });
 
@@ -1171,9 +1168,7 @@ describe("<SurveyQuestionnaireSession />", () => {
       expect(screen.getByRole("group", { name: PROMPT })).toBeInTheDocument();
       expect(screen.queryByText(WAITING)).not.toBeInTheDocument();
       expect(createResult).toHaveBeenCalledTimes(1);
-      expect(
-        sessionStorage.getItem(getSessionStorageKey(survey.id)),
-      ).toBeNull();
+      expect(localStorage.getItem(getSessionStorageKey(survey.id))).toBeNull();
     });
   });
 });

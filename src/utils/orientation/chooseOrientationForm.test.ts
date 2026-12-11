@@ -19,13 +19,12 @@ describe("chooseOrientationForm()", () => {
       expect(chooseOrientationForm(forms, "male")).toBe(forms.masculine);
     });
 
-    it.each([
-      "other",
-      "prefer_not_to_share",
-      undefined,
-    ] as const)("returns the masculine form for %s", (gender) => {
-      expect(chooseOrientationForm(forms, gender)).toBe(forms.masculine);
-    });
+    it.each(["other", "prefer_not_to_share", undefined] as const)(
+      "returns the masculine form for %s",
+      (gender) => {
+        expect(chooseOrientationForm(forms, gender)).toBe(forms.masculine);
+      },
+    );
 
     it("returns the masculine form for a gender it does not know", () => {
       expect(

@@ -1,22 +1,36 @@
 import type { Account } from "@/types/auth";
+import type { QuizTag } from "@/types/quiz-tags";
 import type { Survey } from "@/types/survey";
 
-// Whether the person may use the moderation panel. Every admin route of the
-// API needs the ADMIN role in a Google session: in a password session the
-// API withholds the role, so such an admin is asked for Google first.
+// Whether the person may use the moderation panel. The quiz review of the
+// API needs the ADMIN or the REVIEWER role, the accounts the ADMIN role, each
+// in a Google session: in a password session the API withholds the roles, so
+// such a moderator is asked for Google first. What a granted moderator sees
+// of the panel follows from the roles of the account.
 export type AdminAccess =
   | { status: "loading" }
   | { status: "signed-out" }
-  | { status: "forbidden" } // signed in without the ADMIN role
-  | { status: "google-required" } // ADMIN, but signed in with a password
+  | { status: "forbidden" } // signed in without ADMIN or REVIEWER
+  | { status: "google-required" } // a moderator signed in with a password
   | { status: "failed" } // the session could not be read
   | { status: "granted"; account: Account };
 
 // The parts of the panel, one tab each.
 export type AdminTab = "quizzes" | "accounts";
 
-// The review status of a quiz in the API.
-export type SurveyReviewStatus = "DRAFT" | "IN_REVIEW" | "APPROVED";
+// The review status of a quiz in the API (mypolitics-survey-producer-api
+// #523): the author moves it between DRAFT and READY_FOR_REVIEW; a reviewer
+// publishes it, sends it back for fixes or rejects it, and removes a
+// published one; a published quiz is retired when its new version is
+// published. REJECTED and REMOVED are final.
+export type SurveyReviewStatus =
+  | "DRAFT"
+  | "READY_FOR_REVIEW"
+  | "BACK_FOR_FIXES"
+  | "PUBLISHED"
+  | "NEWER_VERSION_PUBLISHED"
+  | "REJECTED"
+  | "REMOVED";
 
 // A quiz as the admin list of the API describes it - nothing more is there:
 // no author, no visibility, no dates.
@@ -31,6 +45,7 @@ export type AdminFailure =
   | { kind: "signed-out" } // the session ended meanwhile
   | { kind: "google-required" } // the admin role needs a Google session
   | { kind: "forbidden" }
+  | { kind: "reviewer-required" } // a review move by an account without REVIEWER
   | { kind: "not-found" }
   | { kind: "conflict"; message?: string } // refused in the current state
   | { kind: "invalid"; fields: string[] }
@@ -40,24 +55,93 @@ export type AdminSurveysOutcome =
   | { kind: "listed"; surveys: AdminSurvey[] }
   | AdminFailure;
 
+// The type of a quiz in the API: one of myPolitics or one of the community.
+export type SurveyType = "OFFICIAL" | "COMMUNITY";
+
+// A quiz of the review queue of the API (GET /v1/survey/review-queue, ADMIN
+// or REVIEWER): the title in the language asked for, and what the review
+// needs to know about it.
+export interface ReviewQueueItem extends AdminSurvey {
+  type?: SurveyType; // undefined: a type the app does not know yet
+  isPublic: boolean; // whether the public list shows it once published
+  tags: string[];
+  ownerAccountId?: string; // none: the quiz has no author
+  previousVersionId?: string; // the published quiz this one is a new version of
+  reviewNote?: string; // the last reason of a reviewer
+  createdAt: string; // ISO timestamp
+}
+
+// What the review queue is asked for; every part is optional. Without
+// statuses the API lists what waits for a review.
+export interface ReviewQueueQuery {
+  statuses?: readonly SurveyReviewStatus[];
+  type?: SurveyType;
+  tags?: string[];
+  search?: string; // the title contains it, ignoring case and diacritics
+  language?: string;
+  page?: number;
+  pageSize?: number;
+}
+
+// A page of the review queue, oldest first.
+export interface ReviewQueuePage {
+  items: ReviewQueueItem[];
+  page: number;
+  pageSize: number;
+  totalCount: number;
+  totalPages: number;
+}
+
+export type ReviewQueueOutcome =
+  | { kind: "listed"; page: ReviewQueuePage }
+  | AdminFailure;
+
+// Reading the review state of one quiz (GET /v1/survey/:id/review): the quiz
+// as the review queue has it, in any status.
+export type SurveyReviewOutcome =
+  | { kind: "read"; item: ReviewQueueItem }
+  | AdminFailure;
+
 // The filter of the quiz list, kept in the address.
-export type AdminQuizFilter = "in-review" | "approved" | "draft" | "all";
+export type AdminQuizFilter =
+  | "in-review"
+  | "approved"
+  | "draft"
+  | "closed"
+  | "all";
+
+// The filter, the topic, the search and the page of the quiz list, kept in
+// the address.
+export interface AdminQuizFilters {
+  filter: AdminQuizFilter;
+  tag?: QuizTag; // the topic the quizzes must have; none: any
+  search: string; // the title contains it; asked of the review queue
+  page: number; // from 1
+}
+
+// Where a list of the panel is: the page it shows and how many there are.
+export interface AdminListPosition {
+  page: number;
+  totalPages: number;
+}
 
 // A quiz as the review view shows it: the quiz as a taker meets it, its
-// description and whether the public list shows it once approved.
+// description and whether the public list shows it once published.
 export interface AdminSurveyDetails {
   survey: Survey;
   description?: string;
   isPublic?: boolean; // undefined when the API does not say
+  slugs: string[]; // the addresses of the quiz, the main one first
 }
 
 export type AdminSurveyDetailsOutcome =
   | { kind: "read"; details: AdminSurveyDetails }
   | AdminFailure;
 
-// The three moves of the review: approve (from review or from a draft),
-// send back to the author with a note, unpublish an approved quiz.
-export type AdminQuizMove = "approve" | "send-back" | "unpublish";
+// The moves of a reviewer, each with a reason: publish, send back to the
+// author for fixes or reject a quiz in review, remove a published one.
+// Rejecting and removing are final.
+export type AdminQuizMove = "approve" | "send-back" | "reject" | "remove";
 
 // The status of a quiz after a move, as the API answers it.
 export interface SurveyStatusChange {
@@ -70,6 +154,24 @@ export type SurveyStatusChangeOutcome =
   | AdminFailure;
 
 export type SurveyOwnerOutcome = { kind: "assigned" } | AdminFailure;
+
+// The tags of a quiz after they were set, as the API keeps them.
+export type SurveyTagsOutcome =
+  | { kind: "saved"; tags: string[] }
+  | AdminFailure;
+
+// The slugs of a quiz after they were set, as the API keeps them, or why
+// the API refused them: some belong to another quiz (409), or are reserved -
+// shaped like an identifier or a word of the API's own addresses (422) -
+// each with the slugs the API named.
+export type SurveySlugsOutcome =
+  | { kind: "saved"; slugs: string[] }
+  | { kind: "taken"; slugs: string[] }
+  | { kind: "reserved"; slugs: string[] }
+  | AdminFailure;
+
+// Why the last save of the slugs of a quiz failed.
+export type SurveySlugsFailure = Exclude<SurveySlugsOutcome, { kind: "saved" }>;
 
 // The status and roles of an account in the API.
 export type AccountStatus = "ACTIVE" | "SUSPENDED";
@@ -86,6 +188,8 @@ export interface AdminAccount {
   emailVerified: boolean;
   mfaEnabled: boolean;
   createdAt: string; // YYYY-MM-DD
+  lastSignIn?: AccountSignIn; // none until the API has recorded one
+  suspension?: AccountSuspension; // while suspended, as the API tells it
 }
 
 // What the account list is asked for; every part is optional.
@@ -109,9 +213,9 @@ export type AdminAccountsOutcome =
   | { kind: "listed"; page: AdminAccountPage }
   | AdminFailure;
 
-// Where reading a quiz for its review stands. The status comes from the
-// admin list, the rest from the quiz itself; the note is known only after a
-// move of this visit.
+// Where reading a quiz for its review stands. The status, the last note of
+// a reviewer and the tags come from the review state, the rest from the quiz
+// itself.
 export type AdminQuizState =
   | { kind: "loading" }
   | { kind: "failed"; refusal?: AdminRefusal }
@@ -121,6 +225,7 @@ export type AdminQuizState =
       details: AdminSurveyDetails;
       status: SurveyReviewStatus;
       reviewNote?: string;
+      tags: string[]; // as the API keeps them, those the app does not know included
     };
 
 // The dialogs of the review view.
@@ -146,8 +251,9 @@ export interface AdminOutletContext {
   // A request of the part was refused: the guard shows what it shows on
   // arrival - the sign-in, the refusal or the Google sign-in.
   onRefusal: (refusal: AdminRefusal) => void;
-  // The admin signed in, once the guard let them in: the panel does not
-  // let them act on their own account.
+  // The moderator signed in, once the guard let them in: the panel does not
+  // let an admin act on their own account, and shows the steps that need
+  // the ADMIN role to admins only.
   account?: Account;
 }
 
@@ -165,16 +271,31 @@ export type AdminAccountOutcome =
   | AdminFailure;
 
 // What the history of an account records. ROLES_CHANGED comes from the
-// Google Workspace groups at a Google sign-in; the others are steps of an
-// admin.
+// Google Workspace groups at a Google sign-in, and a quiz is replaced by its
+// newer version when that one is published; the others are steps of an
+// admin or a reviewer.
 export type AccountAuditAction =
   | "ROLES_CHANGED"
   | "SUSPENDED"
   | "REINSTATED"
   | "OWNER_ASSIGNED"
-  | "SURVEY_APPROVED"
-  | "SURVEY_RETURNED_TO_DRAFT"
+  | "SURVEY_PUBLISHED"
+  | "SURVEY_SENT_BACK_FOR_FIXES"
+  | "SURVEY_REJECTED"
+  | "SURVEY_REMOVED"
+  | "SURVEY_REPLACED_BY_NEWER_VERSION"
   | "MFA_RESET";
+
+// The entries of the history that are steps on a quiz.
+export type AccountAuditQuizAction = Extract<
+  AccountAuditAction,
+  | "OWNER_ASSIGNED"
+  | "SURVEY_PUBLISHED"
+  | "SURVEY_SENT_BACK_FOR_FIXES"
+  | "SURVEY_REJECTED"
+  | "SURVEY_REMOVED"
+  | "SURVEY_REPLACED_BY_NEWER_VERSION"
+>;
 
 // One entry of the history of an account: the account acted, or was acted
 // on. The API names accounts and quizzes by their ids only.
@@ -230,7 +351,41 @@ export type AdminAccountHistoryState =
   | { kind: "failed"; refusal?: AdminRefusal }
   | { kind: "ready"; history: AdminAccountHistory };
 
-// The last suspension of an account, as its history tells it.
+// The ways to sign in the API records.
+export type SignInMethod = "password" | "google";
+
+// One sign-in; the method is left out when the app does not know it yet.
+export interface AccountSignIn {
+  method?: SignInMethod;
+  signedInAt: string; // ISO timestamp
+}
+
+// One session that has not expired yet. Sessions older than the API's
+// record of their start have no start.
+export interface AccountSession {
+  id: string;
+  method?: SignInMethod;
+  startedAt?: string; // ISO timestamp
+  expiresAt: string; // ISO timestamp
+}
+
+// One page of a list of the account's sign-ins or sessions.
+export interface AccountActivityPage<Item> {
+  items: Item[];
+  page: number;
+  totalPages: number;
+}
+
+export type AccountActivityOutcome<Item> =
+  | { kind: "listed"; page: AccountActivityPage<Item> }
+  | AdminFailure;
+
+export type AdminAccountActivityState<Item> =
+  | { kind: "loading" }
+  | { kind: "failed"; refusal?: AdminRefusal }
+  | { kind: "ready"; page: AccountActivityPage<Item> };
+
+// The suspension of an account: the reason and the moment it was made.
 export interface AccountSuspension {
   reason: string;
   createdAt: string; // ISO timestamp

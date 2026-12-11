@@ -17,7 +17,7 @@ const meta = {
   },
   args: {
     orientations: IDENTITY.orientations,
-    shift: { offset: 0, isShifting: false, isLit: false },
+    shift: { offset: 0, isShifting: false },
     base: "#00596D",
     size: "card",
   },
@@ -31,8 +31,4 @@ export const Card: Story = {};
 
 export const Band: Story = {
   args: { size: "band" },
-};
-
-export const Lit: Story = {
-  args: { shift: { offset: 0, isShifting: false, isLit: true } },
 };

@@ -143,14 +143,15 @@ describe("<SurveyCheckpointHalfway />", () => {
   });
 
   describe("given each of the three lines of the halfway pool", () => {
-    it.each(
-      LINES.map((line, index) => ({ line, index })),
-    )("shows that line with the minutes in it: $line", ({ line, index }) => {
-      renderCard({ line: { pool: "halfway", index } });
+    it.each(LINES.map((line, index) => ({ line, index })))(
+      "shows that line with the minutes in it: $line",
+      ({ line, index }) => {
+        renderCard({ line: { pool: "halfway", index } });
 
-      expect(getText()).toHaveTextContent(line);
-      expect(within(getRegion()).getByText("50%")).toBeVisible();
-    });
+        expect(getText()).toHaveTextContent(line);
+        expect(within(getRegion()).getByText("50%")).toBeVisible();
+      },
+    );
   });
 
   describe("given 1 minute, and 99 minutes", () => {
@@ -190,16 +191,14 @@ describe("<SurveyCheckpointHalfway />", () => {
   });
 
   describe("given a percent that is not a number", () => {
-    it.each([
-      Number.NaN,
-      undefined,
-      null,
-      "55",
-    ])("renders nothing: %s", (percent) => {
-      const { container } = renderCard({ percent: percent as number });
+    it.each([Number.NaN, undefined, null, "55"])(
+      "renders nothing: %s",
+      (percent) => {
+        const { container } = renderCard({ percent: percent as number });
 
-      expect(container).toBeEmptyDOMElement();
-    });
+        expect(container).toBeEmptyDOMElement();
+      },
+    );
 
     it("calls onContinue once", () => {
       const { onContinue, onOptOut } = renderCard({ percent: Number.NaN });
@@ -223,15 +222,16 @@ describe("<SurveyCheckpointHalfway />", () => {
     ] satisfies {
       name: string;
       overrides: Partial<HalfwayCheckpointCard>;
-    }[])("renders nothing and calls onContinue once: $name", ({
-      overrides,
-    }) => {
-      const { container, onContinue, onOptOut } = renderCard(overrides);
+    }[])(
+      "renders nothing and calls onContinue once: $name",
+      ({ overrides }) => {
+        const { container, onContinue, onOptOut } = renderCard(overrides);
 
-      expect(container).toBeEmptyDOMElement();
-      expect(onContinue).toHaveBeenCalledTimes(1);
-      expect(onOptOut).not.toHaveBeenCalled();
-    });
+        expect(container).toBeEmptyDOMElement();
+        expect(onContinue).toHaveBeenCalledTimes(1);
+        expect(onOptOut).not.toHaveBeenCalled();
+      },
+    );
   });
 
   describe("when rendered again with the same card", () => {

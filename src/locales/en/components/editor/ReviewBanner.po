@@ -1,0 +1,20 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Sprawdzamy, czy pytania są rzeczowe i nikogo nie obrażają, a wynik da się uczciwie policzyć. Zwykle trwa to do 3 dni. Edycja wróci po wycofaniu."
+msgstr "We check that the questions are factual and offend no one, and that the result can be counted fairly. It usually takes up to 3 days. Editing comes back once you withdraw it."
+
+msgid "Uwagi ze sprawdzenia"
+msgstr "Notes from the review"
+
+msgid "Quiz czeka na sprawdzenie"
+msgstr "The quiz is waiting for review"
+
+msgid "Czeka na sprawdzenie. Edycja wróci po wycofaniu."
+msgstr "Waiting for review. Editing comes back once you withdraw it."

@@ -6,6 +6,7 @@ import type { MyQuizHandlers } from "@/types/my-quizzes";
 // the components that hand them on.
 export const createMyQuizHandlers = (): MyQuizHandlers => ({
   onCopy: vi.fn(),
+  onNewVersion: vi.fn(),
   onDuplicate: vi.fn(),
   onExport: vi.fn(),
   onDelete: vi.fn(),

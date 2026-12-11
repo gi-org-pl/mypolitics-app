@@ -1,0 +1,123 @@
+import { fireEvent, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router";
+import { describe, expect, it, vi } from "vitest";
+
+import {
+  EDITOR_LANDING_GENERAL,
+  EDITOR_LANDING_ORGANISATIONS,
+  EDITOR_LANDING_TEACHERS,
+} from "@/constants/editor-landing";
+import type { RequireAuth } from "@/types/auth";
+import type { EditorLandingPersona } from "@/types/editor-landing";
+import { AuthDialogContext } from "@/utils/auth/authDialogContext";
+import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
+
+import { EditorLandingPage } from "./EditorLandingPage";
+
+// The page asks for an account before a new quiz, so it stands in the
+// dialog's requireAuth, which here keeps the action, as for a visitor.
+const renderPage = (persona: EditorLandingPersona) => {
+  const requireAuth = vi.fn<RequireAuth>(() => () => undefined);
+
+  renderWithI18n(
+    <AuthDialogContext value={requireAuth}>
+      <MemoryRouter>
+        <EditorLandingPage persona={persona} />
+      </MemoryRouter>
+    </AuthDialogContext>,
+  );
+
+  return { requireAuth };
+};
+
+const getSectionNames = () =>
+  screen
+    .getAllByRole("region")
+    .map(
+      (region) =>
+        document.getElementById(region.getAttribute("aria-labelledby") ?? "")
+          ?.textContent,
+    );
+
+describe("<EditorLandingPage />", () => {
+  describe("given the teachers' page", () => {
+    it("names the page in its one heading of the first level", () => {
+      renderPage(EDITOR_LANDING_TEACHERS);
+
+      expect(
+        screen.getAllByRole("heading", { level: 1 }).map((h) => h.textContent),
+      ).toEqual(["Quiz na Twoją lekcję"]);
+    });
+
+    it("has the examples, the steps, the numbers, the guide and the questions, in order", () => {
+      renderPage(EDITOR_LANDING_TEACHERS);
+
+      const names = getSectionNames();
+
+      expect(names).toEqual(
+        expect.arrayContaining([
+          "Pomysły na lekcję",
+          "Quiz w czterech krokach",
+          "myPolitics w liczbach",
+          "Dla nauczycieli i liderów",
+          "Pytania i odpowiedzi",
+        ]),
+      );
+      expect(names.indexOf("Pomysły na lekcję")).toBeLessThan(
+        names.indexOf("Quiz w czterech krokach"),
+      );
+      expect(names).not.toContain("Dla kogo");
+    });
+
+    it("shows the example results of its first quiz under its own heading", () => {
+      renderPage(EDITOR_LANDING_TEACHERS);
+
+      expect(
+        screen.getByRole("heading", {
+          level: 2,
+          name: "Tak wynik zobaczy uczeń",
+        }),
+      ).toBeInTheDocument();
+    });
+
+    it("asks for an account for a new quiz when a start is pressed", () => {
+      const { requireAuth } = renderPage(EDITOR_LANDING_TEACHERS);
+
+      fireEvent.click(screen.getAllByRole("link", { name: "Stwórz quiz" })[0]);
+
+      expect(requireAuth).toHaveBeenCalledWith(
+        "create-quiz",
+        expect.any(Function),
+      );
+    });
+
+    it("has a start in the band and in the closing band", () => {
+      renderPage(EDITOR_LANDING_TEACHERS);
+
+      expect(screen.getAllByRole("link", { name: "Stwórz quiz" })).toHaveLength(
+        2,
+      );
+    });
+  });
+
+  describe("given the general page", () => {
+    it("leads to the kinds of author and shows the press", () => {
+      renderPage(EDITOR_LANDING_GENERAL);
+
+      expect(getSectionNames()).toEqual(
+        expect.arrayContaining(["Dla kogo", "Piszą o nas"]),
+      );
+    });
+  });
+
+  describe("given the organisations' page", () => {
+    it("ends with the contact block and has no guide", () => {
+      renderPage(EDITOR_LANDING_ORGANISATIONS);
+
+      const names = getSectionNames();
+
+      expect(names.at(-1)).toBe("Chcecie zrobić quiz razem z nami?");
+      expect(names).not.toContain("Dla nauczycieli i liderów");
+    });
+  });
+});

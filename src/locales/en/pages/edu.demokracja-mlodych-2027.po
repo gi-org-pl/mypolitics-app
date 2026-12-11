@@ -1,0 +1,35 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Demokracja Młodych 2027"
+msgstr "Demokracja Młodych 2027"
+
+msgid "Co badamy"
+msgstr "What we study"
+
+msgid "Chcesz włączyć swoją szkołę lub organizację w badanie?"
+msgstr "Want to involve your school or organisation in the study?"
+
+msgid "Harmonogram"
+msgstr "Timeline"
+
+msgid "Raport w 2027"
+msgstr "Report in 2027"
+
+msgid "Anonimowo"
+msgstr "Anonymous"
+
+msgid "Badamy, jak młodzi w Polsce widzą demokrację i swój udział w niej. Każda odpowiedź to głos w raporcie dla szkół, organizacji i decydentów."
+msgstr "We study how young people in Poland see democracy and their part in it. Every answer is a voice in a report for schools, organisations and decision-makers."
+
+msgid "Weź udział"
+msgstr "Take part"
+
+msgid "Dla osób 15-29 lat"
+msgstr "For people aged 15-29"

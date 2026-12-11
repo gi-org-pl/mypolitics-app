@@ -5,6 +5,7 @@ export const REVIEWED_QUIZ = {
   title: "Jak oszczędzać wodę w mieście?",
   description: "Pięć pytań o deszczówkę, zieleń i opłaty.",
   isPublic: true,
+  slugs: [],
   type: "COMMUNITY",
   defaultLanguage: "pl",
   supportedLanguages: ["pl"],
@@ -67,4 +68,58 @@ export const mockAdminQuizApi = async (page: Page, surveyId: string) => {
   );
 
   return moves;
+};
+
+// The tags of the quiz (PUT /v1/survey/:id/tags), which answer the tags
+// sent. Returns the bodies of the saves.
+export const mockAdminQuizTagsApi = async (page: Page, surveyId: string) => {
+  const saves: unknown[] = [];
+
+  await page.route(
+    (url) => url.pathname.endsWith(`/v1/survey/${surveyId}/tags`),
+    (route) => {
+      if (route.request().method() === "OPTIONS") return answer(route, 204);
+
+      const body = route.request().postDataJSON() as { tags: string[] };
+
+      saves.push(body);
+
+      return answer(route, 200, { surveyId, tags: body.tags });
+    },
+  );
+
+  return saves;
+};
+
+// The slugs of the quiz (PUT /v1/survey/:id/slugs), which answer the slugs
+// sent; a list with a slug of `takenSlugs` is refused as another quiz's
+// (409, naming it). Returns the bodies of the saves.
+export const mockAdminQuizSlugsApi = async (
+  page: Page,
+  surveyId: string,
+  takenSlugs: readonly string[] = [],
+) => {
+  const saves: unknown[] = [];
+
+  await page.route(
+    (url) => url.pathname.endsWith(`/v1/survey/${surveyId}/slugs`),
+    (route) => {
+      if (route.request().method() === "OPTIONS") return answer(route, 204);
+
+      const body = route.request().postDataJSON() as { slugs: string[] };
+      const taken = body.slugs.filter((slug) => takenSlugs.includes(slug));
+
+      saves.push(body);
+
+      return taken.length > 0
+        ? answer(route, 409, {
+            statusCode: 409,
+            message: "Another survey already has these slugs.",
+            context: { slugs: taken },
+          })
+        : answer(route, 200, { surveyId, slugs: body.slugs });
+    },
+  );
+
+  return saves;
 };

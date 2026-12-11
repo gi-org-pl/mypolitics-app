@@ -37,16 +37,16 @@ describe("<EditorSaveStatus />", () => {
     });
   });
 
-  describe.each([
-    "saving",
-    "unsaved",
-  ] as const)("given a draft %s", (saveStatus) => {
-    it("says it is saving", () => {
-      renderStatus({ saveStatus });
+  describe.each(["saving", "unsaved"] as const)(
+    "given a draft %s",
+    (saveStatus) => {
+      it("says it is saving", () => {
+        renderStatus({ saveStatus });
 
-      expect(screen.getByRole("status")).toHaveTextContent("Zapisywanie…");
-    });
-  });
+        expect(screen.getByRole("status")).toHaveTextContent("Zapisywanie…");
+      });
+    },
+  );
 
   describe("given a save that failed", () => {
     it("offers a retry and an export of the version in memory", () => {
@@ -101,6 +101,31 @@ describe("<EditorSaveStatus />", () => {
       expect(screen.getByRole("status")).toHaveTextContent(
         "Nie wysłano: języka niemieckiego nie da się jeszcze wysłać",
       );
+    });
+  });
+
+  describe.each([
+    ["signed-out", "Nie wysłano: zaloguj się, żeby wysłać quiz do sprawdzenia"],
+    [
+      "admin-account",
+      "Nie wysłano: konto administratora nie wysyła quizów do sprawdzenia",
+    ],
+  ] as const)("given a send refused for the account (%s)", (error, text) => {
+    it("says why", () => {
+      renderStatus({ error });
+
+      expect(screen.getByRole("status")).toHaveTextContent(text);
+    });
+  });
+
+  describe("given a send refused because the API still uses what the draft removed", () => {
+    it("says so and that a new send will do", () => {
+      renderStatus({ error: "in-use", isReady: true });
+
+      expect(screen.getByRole("status")).toHaveTextContent(
+        "Nie wysłano: quiz na koncie wciąż używa usuniętej orientacji lub kategorii - wyślij jeszcze raz",
+      );
+      expect(screen.getByRole("status")).not.toHaveTextContent("zapisano");
     });
   });
 

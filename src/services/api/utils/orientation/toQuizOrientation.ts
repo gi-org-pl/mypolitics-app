@@ -22,6 +22,17 @@ const ORIENTATION_TYPES: Record<OrientationTypeResponse, OrientationType> = {
 const toImageUrl = (address?: string): string | undefined =>
   toOwnImageUrl(toWebAddress(address));
 
+// A description that only repeats the name says nothing: the API needs a
+// description, so a quiz moved from the old site carries the name of every
+// orientation that had none.
+const toOwnDescription = (
+  description: string | undefined,
+  name: string | undefined,
+): string | undefined =>
+  description !== undefined && description.trim() === name?.trim()
+    ? undefined
+    : description;
+
 export const toQuizOrientation = (
   response: OrientationResponse,
   options: { isOfficialQuiz: boolean },
@@ -56,10 +67,12 @@ export const toQuizOrientation = (
     imageUrl: imageUrlForms ? undefined : toImageUrl(plainImage),
     imageUrlForms,
     color: toOrientationColor(response.color),
-    description:
+    description: toOwnDescription(
       plainDescription ??
-      packedDescription?.short ??
-      packedDescription?.shortDescription,
+        packedDescription?.short ??
+        packedDescription?.shortDescription,
+      plainName ?? packedName?.name,
+    ),
     fullDescription:
       packedDescription?.long ?? packedDescription?.longDescription,
     slogan: packedName?.slogan,

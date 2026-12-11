@@ -19,11 +19,12 @@ describe("getFirstPhase()", () => {
       expect(getFirstPhase(createSurvey())).toBe("category-select");
     });
 
-    it.each([
-      2, 3, 5, 7,
-    ])("is category-select for a quiz with %i visible categories", (visible) => {
-      expect(getFirstPhase(createQuiz(visible))).toBe("category-select");
-    });
+    it.each([2, 3, 5, 7])(
+      "is category-select for a quiz with %i visible categories",
+      (visible) => {
+        expect(getFirstPhase(createQuiz(visible))).toBe("category-select");
+      },
+    );
   });
 
   describe("given a quiz with nothing to pick from", () => {

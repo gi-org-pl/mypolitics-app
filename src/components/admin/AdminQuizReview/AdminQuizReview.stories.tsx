@@ -34,9 +34,10 @@ const question = (
 // A fictional quiz waiting for its review.
 const READY: AdminQuizState = {
   kind: "ready",
-  status: "IN_REVIEW",
+  status: "READY_FOR_REVIEW",
   details: {
     isPublic: true,
+    slugs: ["oszczedzanie-wody", "woda-w-miescie"],
     description:
       "Pięć pytań o to, jak miasto może oszczędzać wodę: deszczówka, zieleń i opłaty.",
     survey: {
@@ -84,6 +85,7 @@ const READY: AdminQuizState = {
       ],
     },
   },
+  tags: ["ecology", "local-government"],
 };
 
 const meta: Meta<typeof AdminQuizReview> = {
@@ -96,7 +98,19 @@ const meta: Meta<typeof AdminQuizReview> = {
       </MemoryRouter>
     ),
   ],
-  args: { state: READY, onRetry: fn(), onOpen: fn() },
+  args: {
+    state: READY,
+    canAssignOwner: true,
+    tags: ["ecology", "local-government"],
+    slugs: {
+      slugs: ["oszczedzanie-wody", "woda-w-miescie"],
+      isSaving: false,
+      onChange: fn(async () => true),
+    },
+    onRetry: fn(),
+    onOpen: fn(),
+    onToggleTag: fn(),
+  },
 };
 
 export default meta;
@@ -105,15 +119,18 @@ type Story = StoryObj<typeof AdminQuizReview>;
 
 export const InReview: Story = {};
 
+// A reviewer who is not an admin: the moves without assigning an author.
+export const Reviewer: Story = { args: { canAssignOwner: false } };
+
 export const Approved: Story = {
-  args: { state: { ...READY, status: "APPROVED" }, notice: "approve" },
+  args: { state: { ...READY, status: "PUBLISHED" }, notice: "approve" },
 };
 
 export const LinkOnly: Story = {
   args: {
     state: {
       ...READY,
-      status: "APPROVED",
+      status: "PUBLISHED",
       details: { ...READY.details, isPublic: false },
     },
   },
@@ -123,6 +140,34 @@ export const SentBack: Story = {
   args: {
     state: { ...READY, status: "DRAFT", reviewNote: "Popraw pytanie 3." },
     notice: "send-back",
+  },
+};
+
+// No topic yet: every chip of the dictionary waits to be pressed.
+export const WithoutTags: Story = { args: { tags: [] } };
+
+// A tag set in the API by hand, which the dictionary does not know, and a
+// save that failed.
+export const UnknownTagAndFailedSave: Story = {
+  args: { tags: ["ecology", "retencja"], tagsFailure: { kind: "failed" } },
+};
+
+// No address yet: the field proposes the title as a slug.
+export const WithoutSlugs: Story = {
+  args: {
+    slugs: { slugs: [], isSaving: false, onChange: fn(async () => true) },
+  },
+};
+
+// An address another quiz has: the API refused the save.
+export const SlugTaken: Story = {
+  args: {
+    slugs: {
+      slugs: ["oszczedzanie-wody"],
+      isSaving: false,
+      failure: { kind: "taken", slugs: ["woda"] },
+      onChange: fn(async () => false),
+    },
   },
 };
 

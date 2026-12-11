@@ -9,7 +9,7 @@ const ORIENTATIONS = [
 ];
 
 const renderThumbnail = (
-  shift = { offset: 0, isShifting: false, isLit: false },
+  shift = { offset: 0, isShifting: false },
   orientations = ORIENTATIONS,
 ) =>
   render(
@@ -28,7 +28,6 @@ describe("<QuizThumbnail />", () => {
       const { container } = renderThumbnail({
         offset: 1,
         isShifting: false,
-        isLit: false,
       });
 
       expect(container.firstElementChild).toHaveAttribute(
@@ -52,7 +51,7 @@ describe("<QuizThumbnail />", () => {
 
   describe("while it moves on", () => {
     it("slides the next orientation in from the right", () => {
-      renderThumbnail({ offset: 0, isShifting: true, isLit: true });
+      renderThumbnail({ offset: 0, isShifting: true });
 
       expect(screen.getByTestId("quiz-thumbnail-track")).toHaveClass(
         "-translate-x-16",
@@ -92,7 +91,7 @@ describe("<QuizThumbnail />", () => {
           name="Filozoficzny"
           colors={["#1E88E5"]}
           orientations={ORIENTATIONS}
-          shift={{ offset: 0, isShifting: true, isLit: true }}
+          shift={{ offset: 0, isShifting: true }}
           size="small"
         />,
       );

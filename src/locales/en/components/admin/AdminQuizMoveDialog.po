@@ -1,0 +1,56 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Opublikuj"
+msgstr "Publish"
+
+msgid "Opublikować quiz?"
+msgstr "Publish the quiz?"
+
+msgid "Przesuń, aby usunąć"
+msgstr "Slide to delete"
+
+msgid "Zgodny z zasadami myPolitics."
+msgstr "Meets the myPolitics rules."
+
+msgid "Odrzucić quiz?"
+msgstr "Reject the quiz?"
+
+msgid "Quiz wróci do autora do poprawy. Uwagi zobaczy w edytorze."
+msgstr "The quiz goes back to its author for fixes. They will see the notes in the editor."
+
+msgid "Odesłać do poprawy?"
+msgstr "Send back for changes?"
+
+msgid "Uwagi dla autora"
+msgstr "Notes for the author"
+
+msgid "Usunąć quiz z publikacji?"
+msgstr "Remove the quiz from publication?"
+
+msgid "Quiz od razu zacznie przyjmować odpowiedzi."
+msgstr "The quiz will start taking answers at once."
+
+msgid "Uzasadnienie"
+msgstr "Justification"
+
+msgid "Tego nie da się cofnąć: quiz od razu przestanie przyjmować odpowiedzi. Autor zobaczy powód."
+msgstr "This cannot be undone: the quiz stops taking answers at once. The author will see the reason."
+
+msgid "Odeślij"
+msgstr "Send back"
+
+msgid "Tego nie da się cofnąć: quiz nie wróci już do sprawdzenia. Autor zobaczy powód."
+msgstr "This cannot be undone: the quiz will not come back for review. The author will see the reason."
+
+msgid "Przesuń, aby odrzucić"
+msgstr "Slide to reject"
+
+msgid "Powód dla autora"
+msgstr "Reason for the author"

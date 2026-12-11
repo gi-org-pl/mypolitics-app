@@ -19,7 +19,8 @@ export const useQuizList = (quizzes: readonly QuizCatalogueEntry[]) => {
     filters,
     changeFilters,
     clearFilters,
-    clearOptions: () => changeFilters({ resultKinds: [], lengths: [] }),
+    clearOptions: () =>
+      changeFilters({ resultKinds: [], tags: [], lengths: [] }),
     shown: filterQuizzes(quizzes, filters, translate),
     counts: countQuizFilterOptions(quizzes, filters, translate),
   };

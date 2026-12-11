@@ -185,13 +185,14 @@ describe("getAnswerCounts()", () => {
       vi.stubEnv("VITE_ANSWER_COUNTS_URL", SOURCE_URL);
     });
 
-    it.each(
-      replies,
-    )("resolves with nothing and does not reject: %s", async (_, reply) => {
-      adapter.mockImplementation(reply);
+    it.each(replies)(
+      "resolves with nothing and does not reject: %s",
+      async (_, reply) => {
+        adapter.mockImplementation(reply);
 
-      await expect(getAnswerCounts(SURVEY_ID)).resolves.toBeUndefined();
-    });
+        await expect(getAnswerCounts(SURVEY_ID)).resolves.toBeUndefined();
+      },
+    );
 
     it.each(replies)("does not ask again after %s", async (_, reply) => {
       adapter.mockImplementation(reply);

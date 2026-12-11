@@ -3,6 +3,8 @@ import { msg } from "@lingui/core/macro";
 
 import copyIcon from "@/assets/icons/copy.svg";
 import downloadIcon from "@/assets/icons/download.svg";
+import linkIcon from "@/assets/icons/link.svg";
+import pencilIcon from "@/assets/icons/pencil.svg";
 import playIcon from "@/assets/icons/play.svg";
 import sendIcon from "@/assets/icons/send.svg";
 import trashIcon from "@/assets/icons/trash.svg";
@@ -17,8 +19,10 @@ import type { MyQuizMenuItem } from "../MyQuizMenu.types";
 // duplicated, saved as a file and deleted; while it waits for review it can
 // be taken back instead of deleted. A quiz of the account can be sent for
 // review or taken back - the only status changes the API leaves to its
-// owner - and copied into this browser. Nothing that has no address yet
-// (the page of an approved quiz, sharing it) is offered.
+// owner - and copied into this browser; a draft of the account, also one
+// sent back for fixes, can be deleted, and a published one opens its page
+// at its address (#837) and can be edited as a new version, which keeps
+// taking answers until the new one is published.
 export const getMyQuizMenuItems = (
   quiz: MyQuiz,
   i18n: I18n,
@@ -61,30 +65,48 @@ export const getMyQuizMenuItems = (
     onSelect: () => handlers.onSend(quiz),
   });
 
+  const remove: MyQuizMenuItem = {
+    key: "delete",
+    icon: trashIcon,
+    label: i18n._(msg`Usuń`),
+    isDanger: true,
+    onSelect: () => handlers.onDelete(quiz),
+  };
+
   if (quiz.source === "device") {
     return quiz.status === "in-review"
       ? [tryOut, withdraw, duplicate, exportFile]
-      : [
-          tryOut,
-          duplicate,
-          exportFile,
-          {
-            key: "delete",
-            icon: trashIcon,
-            label: i18n._(msg`Usuń`),
-            isDanger: true,
-            onSelect: () => handlers.onDelete(quiz),
-          },
-        ];
+      : [tryOut, duplicate, exportFile, remove];
   }
 
   switch (quiz.status) {
     case "draft":
-      return [send(i18n._(msg`Wyślij do sprawdzenia`)), copy];
+      return [send(i18n._(msg`Wyślij do sprawdzenia`)), copy, remove];
     case "returned":
-      return [send(i18n._(msg`Wyślij ponownie`)), copy];
+      return [send(i18n._(msg`Wyślij ponownie`)), copy, remove];
     case "in-review":
       return [withdraw, copy];
+    case "published":
+    case "unlisted":
+      return [
+        ...(quiz.address === undefined
+          ? []
+          : [
+              {
+                key: "open",
+                icon: linkIcon,
+                label: i18n._(msg`Otwórz stronę quizu`),
+                to: PATHS.quiz(quiz.address),
+              },
+            ]),
+        {
+          key: "new-version",
+          icon: pencilIcon,
+          label: i18n._(msg`Edytuj jako nową wersję`),
+          onSelect: () => handlers.onNewVersion(quiz),
+        },
+        copy,
+      ];
     default:
       return [copy];
   }

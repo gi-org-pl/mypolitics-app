@@ -23,6 +23,7 @@ export const MyQuizzes = ({
   state,
   loadPreview,
   copyToDevice,
+  startNewVersion,
   operations,
 }: MyQuizzesProps) => {
   const { i18n } = useLingui();
@@ -30,6 +31,7 @@ export const MyQuizzes = ({
   const actions = useMyQuizHandlers({
     quizzes: state.quizzes,
     copyToDevice,
+    startNewVersion,
     operations,
     onStale: state.retry,
   });

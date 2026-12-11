@@ -1,4 +1,5 @@
 import type { QuizDraft, QuizDraftStatus } from "@/types/quiz-draft";
+import type { PublicationStatus } from "@/types/survey-publish";
 
 // One line of "Moje quizy".
 export interface DraftSummary {
@@ -9,7 +10,11 @@ export interface DraftSummary {
   questionCount: number;
   orientationCount: number;
   reviewNote?: string; // a reviewer's note, until the next send
-  publication?: { surveyId: string; isPublic: boolean }; // the copy on the API
+  publication?: {
+    surveyId: string;
+    isPublic: boolean;
+    status: PublicationStatus;
+  }; // the copy on the API
 }
 
 export type DraftStoreError =
@@ -19,7 +24,10 @@ export type DraftStoreError =
   | "not-in-review"
   | "storage" // the browser refused the write (quota, private mode)
   | "remote" // the API did not take the change: the draft stays as it was
-  | "unsupported-language"; // a language the API does not have yet
+  | "unsupported-language" // a language the API does not have yet
+  | "signed-out" // a send for review needs an account
+  | "admin-account" // an admin's account does not send quizzes for review
+  | "in-use"; // the API still uses an orientation or a category the draft removed
 
 export type DraftStoreResult =
   | { ok: true; revision: number }
@@ -41,6 +49,10 @@ export interface QuizDraftStore {
   list(): Promise<DraftSummary[]>; // newest first
   load(id: string): Promise<DraftLoadResult>;
   create(draft: QuizDraft): Promise<DraftStoreResult>;
+  // Creates a draft that continues a survey of the account its owner can
+  // still edit (a new version of a published quiz): a send updates that
+  // survey. Only the store that talks to the API has it.
+  createLinked?(draft: QuizDraft, surveyId: string): Promise<DraftStoreResult>;
   save(draft: QuizDraft, expectedRevision: number): Promise<DraftStoreResult>;
   remove(id: string): Promise<void>; // removes the draft's assets too
   requestReview(

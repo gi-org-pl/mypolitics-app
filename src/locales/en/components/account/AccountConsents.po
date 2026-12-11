@@ -1,0 +1,17 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Akceptuję"
+msgstr "I accept"
+
+msgid "Mam ukończone 16 lat."
+msgstr "I am 16 or older."
+
+msgid "<0>Regulamin</0> i <1>Politykę prywatności</1>."
+msgstr "the <0>Terms</0> and the <1>Privacy policy</1>."

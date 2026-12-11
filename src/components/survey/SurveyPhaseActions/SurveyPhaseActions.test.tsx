@@ -97,14 +97,13 @@ describe("<SurveyPhaseActions />", () => {
       expect(getPrimaryButton()).toHaveAccessibleDescription(REASON);
     });
 
-    it.each([
-      undefined,
-      "",
-      "   ",
-    ])("describes the main button with nothing for the reason %j", (primaryDisabledReason) => {
-      renderActions({ isPrimaryDisabled: true, primaryDisabledReason });
+    it.each([undefined, "", "   "])(
+      "describes the main button with nothing for the reason %j",
+      (primaryDisabledReason) => {
+        renderActions({ isPrimaryDisabled: true, primaryDisabledReason });
 
-      expect(getPrimaryButton()).not.toHaveAccessibleDescription();
-    });
+        expect(getPrimaryButton()).not.toHaveAccessibleDescription();
+      },
+    );
   });
 });

@@ -3,7 +3,6 @@
 export interface OrientationRowShift {
   offset: number;
   isShifting: boolean;
-  isLit: boolean; // in full colour: while moving and shortly after
 }
 
 // When a row moves on: after a wait drawn between the two bounds, and with

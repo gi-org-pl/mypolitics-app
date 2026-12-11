@@ -1,0 +1,119 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Nazwy na mapie kompasu"
+msgstr "Names on the compass map"
+
+msgid "Blisko środka wynik dostaje nazwę środka. Dalej od środka - nazwę poziomu umiarkowanego, przy krawędzi - skrajnego."
+msgstr "Near the centre a result gets the centre's name. Further out it gets the moderate level's name, at the edge the extreme one's."
+
+msgid "Quiz nie ma jeszcze osi pionowej w kompasie."
+msgstr "The quiz has no vertical compass axis yet."
+
+msgid "prawa strona"
+msgstr "right side"
+
+msgid "Oś Y (kompas Y)"
+msgstr "Y axis (compass Y)"
+
+msgid "Prawa góra"
+msgstr "Top right"
+
+msgid "Quiz nie ma jeszcze osi poziomej w kompasie."
+msgstr "The quiz has no horizontal compass axis yet."
+
+msgid "Umiarkowany"
+msgstr "Moderate"
+
+msgid "Pełna nazwa"
+msgstr "Full name"
+
+msgid "prawy dół"
+msgstr "bottom right"
+
+msgid "dół"
+msgstr "bottom"
+
+msgid "Lewy dół"
+msgstr "Bottom left"
+
+msgid "Oś X"
+msgstr "X axis"
+
+msgid "Prawy dół"
+msgstr "Bottom right"
+
+msgid "Krótka"
+msgstr "Short"
+
+msgid "góra"
+msgstr "top"
+
+msgid "{heading}: pełna nazwa"
+msgstr "{heading}: full name"
+
+msgid "lewy dół"
+msgstr "bottom left"
+
+msgid "Nazwy na mapie"
+msgstr "Names on the map"
+
+msgid "Nazwa"
+msgstr "Name"
+
+msgid "Anuluj"
+msgstr "Cancel"
+
+msgid "Poziom"
+msgstr "Level"
+
+msgid "Nazwy pokazują się na mapie i w opisie wyniku. Pełna nazwa i krótka wersja na mały ekran."
+msgstr "The names show on the map and in the result's description. A full name, and a short one for a small screen."
+
+msgid "{axisLabel}: {sideName}"
+msgstr "{axisLabel}: {sideName}"
+
+msgid "prawa góra"
+msgstr "top right"
+
+msgid "{heading}: krótka nazwa"
+msgstr "{heading}: short name"
+
+msgid "Kolor ćwiartki: {name}"
+msgstr "Quarter colour: {name}"
+
+msgid "Lewa góra"
+msgstr "Top left"
+
+msgid "Kolory ćwiartek"
+msgstr "Quarter colours"
+
+msgid "Zapisz"
+msgstr "Save"
+
+msgid "lewa góra"
+msgstr "top left"
+
+msgid "Skrajny"
+msgstr "Extreme"
+
+msgid "Oś Y"
+msgstr "Y axis"
+
+msgid "Środek"
+msgstr "Centre"
+
+msgid "Oś X (kompas X)"
+msgstr "X axis (compass X)"
+
+msgid "lewa strona"
+msgstr "left side"
+
+msgid "Zamknij"
+msgstr "Close"

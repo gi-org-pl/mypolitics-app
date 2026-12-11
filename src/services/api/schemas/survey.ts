@@ -64,6 +64,8 @@ export const questionResponseSchema = z.object({
 // The lists are left as sent: each is read item by item, so that one bad item
 // never costs the quiz its others.
 export const surveyResponseSchema = z.object({
+  slugs: list,
+  status: text,
   title: text,
   type: text,
   averageFinishTime: z.number().min(0).optional().catch(undefined),
@@ -71,7 +73,7 @@ export const surveyResponseSchema = z.object({
   projectId: text,
   defaultLanguage: text,
   supportedLanguages: list,
-  orientations: z.unknown(),
+  orientations: z.unknown().optional(),
   categories: list,
   axis: list,
   questions: z.array(z.unknown()),

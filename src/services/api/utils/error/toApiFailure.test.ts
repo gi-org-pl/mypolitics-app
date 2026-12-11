@@ -24,14 +24,15 @@ const createReplyError = (status: number): AxiosError =>
 
 describe("toApiFailure()", () => {
   describe("given a reply with a status", () => {
-    it.each([
-      400, 404, 409, 422, 500, 503,
-    ])("reads a reply with a status as http with that status: %i", (status) => {
-      expect(toApiFailure(createReplyError(status))).toEqual({
-        kind: ApiFailureKind.Http,
-        status,
-      });
-    });
+    it.each([400, 404, 409, 422, 500, 503])(
+      "reads a reply with a status as http with that status: %i",
+      (status) => {
+        expect(toApiFailure(createReplyError(status))).toEqual({
+          kind: ApiFailureKind.Http,
+          status,
+        });
+      },
+    );
 
     it("carries nothing of the reply but its status", () => {
       expect(Object.keys(toApiFailure(createReplyError(400))).sort()).toEqual([

@@ -15,6 +15,7 @@ export const QUIZ_FILTER_PARAMS = {
   query: "q",
   category: "kategoria",
   resultKinds: "wynik",
+  tags: "temat",
   lengths: "dlugosc",
   sort: "sort",
 } as const satisfies Record<keyof QuizFilters, string>;
@@ -24,6 +25,7 @@ export const DEFAULT_QUIZ_FILTERS: QuizFilters = {
   query: "",
   category: "all",
   resultKinds: [],
+  tags: [],
   lengths: [],
   sort: "popular",
 };

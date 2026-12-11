@@ -20,9 +20,7 @@ describe("<SendForReviewModal />", () => {
       expect(screen.getByText("Wysłać quiz do sprawdzenia?")).toBeVisible();
       expect(screen.getAllByRole("listitem")).toHaveLength(3);
       expect(screen.getByText(/wycofaj go - wróci do szkicu/)).toBeVisible();
-      expect(
-        screen.getByText(/zmienia stan quizu tylko w tej przeglądarce/),
-      ).toBeVisible();
+      expect(screen.queryByText(/tylko w tej przeglądarce/)).toBeNull();
     });
 
     it("sends on confirm and closes on cancel", () => {

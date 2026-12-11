@@ -14,8 +14,8 @@ import { TEMPORARY_MOCKED_QUIZZES } from "./mocked-quizzes";
 import { TEMPORARY_ORIENTATION_AVATARS } from "./orientation-avatars";
 import { TEMPORARY_ORIENTATION_COLORS } from "./orientation-colors";
 
-// The colours the old quizzes got for the orientations the old site gave
-// none (#550), as the committed bundles carry them.
+// The colours the old quizzes get in place of the old site's (#550, #775),
+// as the committed bundles carry them.
 
 const readJson = (file: string): unknown =>
   JSON.parse(
@@ -34,74 +34,93 @@ describe("TEMPORARY_ORIENTATION_COLORS", () => {
     ).toEqual([]);
   });
 
-  describe.each(
-    Object.keys(TEMPORARY_ORIENTATION_COLORS),
-  )("given the colours of the mocked quiz %s", (slug) => {
-    const colors = TEMPORARY_ORIENTATION_COLORS[slug];
-    const given = Object.entries(colors).flatMap(([type, byName = {}]) =>
-      Object.entries(byName).map(([name, id]) => ({ type, name, id })),
-    );
-    const { orientations } = quizBundleSchema.parse(
-      readJson(`quiz-bundle-${slug}.json`),
-    ).survey;
-    const findColor = (type: string, name: string) =>
-      orientations.find(
-        (orientation) =>
-          orientation.type === type && orientation.generalName.pl === name,
-      )?.color;
-
-    it("gives every one a palette id", () => {
-      for (const { id } of given) {
-        expect(Number.isInteger(id)).toBe(true);
-        expect(id).toBeGreaterThanOrEqual(1);
-        expect(id).toBeLessThanOrEqual(ORIENTATION_PALETTE.length);
-      }
-    });
-
-    it("is in the bundle as the palette id, drawn as its palette colour", () => {
-      for (const { type, name, id } of given) {
-        const color = findColor(type, name);
-
-        expect(color).toBe(String(id));
-        expect(toOrientationColor(color)).toBe(ORIENTATION_PALETTE[id - 1]);
-      }
-    });
-
-    it("gives no two orientations of the quiz the same colour", () => {
-      const ids = given.map(({ id }) => id);
-      const otherColors = orientations
-        .filter(
-          ({ type, generalName }) =>
-            !given.some(
-              (each) => each.type === type && each.name === generalName.pl,
-            ),
-        )
-        .map(({ color }) => toOrientationColor(color)?.toLowerCase());
-
-      expect(new Set(ids).size).toBe(ids.length);
-
-      for (const { id } of given) {
-        expect(otherColors).not.toContain(
-          ORIENTATION_PALETTE[id - 1].toLowerCase(),
-        );
-      }
-    });
-
-    it("colours only orientations the old site gave no colour", () => {
-      const { survey } = toQuizBundle(
-        readJson(`legacy-${slug}.json`) as LegacyQuizFiles,
-        TEMPORARY_RESULT_MODULE_LISTS[slug],
-        TEMPORARY_ORIENTATION_AVATARS[slug],
+  describe.each(Object.keys(TEMPORARY_ORIENTATION_COLORS))(
+    "given the colours of the mocked quiz %s",
+    (slug) => {
+      const colors = TEMPORARY_ORIENTATION_COLORS[slug];
+      const given = Object.entries(colors).flatMap(([type, byName = {}]) =>
+        Object.entries(byName).map(([name, id]) => ({ type, name, id })),
       );
+      const { orientations } = quizBundleSchema.parse(
+        readJson(`quiz-bundle-${slug}.json`),
+      ).survey;
+      const findColor = (type: string, name: string) =>
+        orientations.find(
+          (orientation) =>
+            orientation.type === type && orientation.generalName.pl === name,
+        )?.color;
 
-      for (const { type, name } of given) {
-        expect(
-          survey.orientations.find(
-            (orientation) =>
-              orientation.type === type && orientation.generalName.pl === name,
-          )?.color,
-        ).toBe(MOCK_DEFAULT_COLOR);
-      }
-    });
-  });
+      it("gives every one a palette id", () => {
+        for (const { id } of given) {
+          expect(Number.isInteger(id)).toBe(true);
+          expect(id).toBeGreaterThanOrEqual(1);
+          expect(id).toBeLessThanOrEqual(ORIENTATION_PALETTE.length);
+        }
+      });
+
+      it("is in the bundle as the palette id, drawn as its palette colour", () => {
+        for (const { type, name, id } of given) {
+          const color = findColor(type, name);
+
+          expect(color).toBe(String(id));
+          expect(toOrientationColor(color)).toBe(ORIENTATION_PALETTE[id - 1]);
+        }
+      });
+
+      it("gives no two orientations of one card the same colour", () => {
+        const bundle = quizBundleSchema.parse(
+          readJson(`quiz-bundle-${slug}.json`),
+        );
+        const isGiven = (type: string, name?: string) =>
+          given.some((each) => each.type === type && each.name === name);
+
+        for (const section of bundle.resultSections) {
+          const poleIds = bundle.axes
+            .filter(({ id }) => section.axisIds?.includes(id))
+            .flatMap((axis) => [
+              ...axis.negativeOrientations,
+              ...axis.positiveOrientations,
+            ]);
+          const shown = [
+            ...new Set([...(section.orientationIds ?? []), ...poleIds]),
+          ].flatMap((id) => orientations.find((each) => each.id === id) ?? []);
+          const colorsShown = shown.map(({ color }) =>
+            toOrientationColor(color)?.toLowerCase(),
+          );
+
+          for (const { type, generalName, color } of shown) {
+            if (!isGiven(type, generalName.pl)) continue;
+
+            const drawn = toOrientationColor(color)?.toLowerCase();
+
+            expect([
+              generalName.pl,
+              colorsShown.filter((each) => each === drawn),
+            ]).toEqual([generalName.pl, [drawn]]);
+          }
+        }
+      });
+
+      it("keeps the colour of an orientation drawn by its own image", () => {
+        const { survey } = toQuizBundle(
+          readJson(`legacy-${slug}.json`) as LegacyQuizFiles,
+          TEMPORARY_RESULT_MODULE_LISTS[slug],
+          TEMPORARY_ORIENTATION_AVATARS[slug],
+        );
+
+        for (const { type, name } of given) {
+          const orientation = survey.orientations.find(
+            (each) => each.type === type && each.generalName.pl === name,
+          );
+
+          if (orientation?.avatar === undefined) {
+            expect([name, orientation?.color]).toEqual([
+              name,
+              MOCK_DEFAULT_COLOR,
+            ]);
+          }
+        }
+      });
+    },
+  );
 });

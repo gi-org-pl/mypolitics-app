@@ -11,7 +11,6 @@ export const QUIZ_THUMBNAIL_LENGTH = 2;
 export const RESTING_SHIFT: OrientationRowShift = {
   offset: 0,
   isShifting: false,
-  isLit: false,
 };
 
 // The box of the picture, and of each cell of its track.

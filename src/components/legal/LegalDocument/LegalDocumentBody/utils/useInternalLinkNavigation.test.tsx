@@ -57,20 +57,17 @@ describe("useInternalLinkNavigation()", () => {
   });
 
   describe("when another kind of link is clicked", () => {
-    it.each([
-      "UODO",
-      "e-mail",
-      "cele",
-      "inny host",
-      "nowa karta",
-    ])("leaves %s to the browser", (name) => {
-      const router = renderText();
+    it.each(["UODO", "e-mail", "cele", "inny host", "nowa karta"])(
+      "leaves %s to the browser",
+      (name) => {
+        const router = renderText();
 
-      const isDefault = fireEvent.click(screen.getByRole("link", { name }));
+        const isDefault = fireEvent.click(screen.getByRole("link", { name }));
 
-      expect(isDefault).toBe(true);
-      expect(router.state.location.pathname).toBe("/terms");
-    });
+        expect(isDefault).toBe(true);
+        expect(router.state.location.pathname).toBe("/terms");
+      },
+    );
   });
 
   describe("when a link of the app is clicked in another way", () => {

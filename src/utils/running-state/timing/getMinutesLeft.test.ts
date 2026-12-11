@@ -107,17 +107,20 @@ describe("getMinutesLeft()", () => {
       ["zero", 0],
       ["negative", -15],
       ["not a number", Number.NaN],
-    ])("returns nothing when the survey average is %s", (_name, averageFinishTime) => {
-      expect(
-        getMinutesLeft({
-          all: 102,
-          left: 51,
-          timedQuestions: 4,
-          averagePace: 9.2,
-          averageFinishTime,
-        }),
-      ).toBeUndefined();
-    });
+    ])(
+      "returns nothing when the survey average is %s",
+      (_name, averageFinishTime) => {
+        expect(
+          getMinutesLeft({
+            all: 102,
+            left: 51,
+            timedQuestions: 4,
+            averagePace: 9.2,
+            averageFinishTime,
+          }),
+        ).toBeUndefined();
+      },
+    );
   });
 
   describe("given a quiz with no questions", () => {

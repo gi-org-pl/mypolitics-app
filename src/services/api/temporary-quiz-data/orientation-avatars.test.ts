@@ -61,13 +61,13 @@ const SUMMARY: Record<string, Record<string, number>> = {
   "polityka-usa": { symbol: 9, kept: 2 },
   "polskie-lata-90": { symbol: 19, kept: 12 },
   "preferencje-muzyczne": { emoji: 17, kept: 0 },
-  "test-meskosci": { symbol: 12, person: 6, kept: 3 },
+  "test-meskosci": { symbol: 15, person: 6, kept: 0 },
   "warszawski-radar-wyborczy": { kept: 12 },
   "wyborczy-2023": { symbol: 13, kept: 6 },
 };
 
 // The orientations no symbol fits: they keep their image until the owner
-// decides (#542).
+// decides (#542). The three of test-meskosci got symbols of their own (#779).
 const NO_FITTING_SYMBOL: Record<string, string[]> = {
   "600-pytan": [
     "Dzień Sznura",
@@ -77,7 +77,6 @@ const NO_FITTING_SYMBOL: Record<string, string[]> = {
     "Strasseryzm",
     "Polski falangizm",
   ],
-  "test-meskosci": ["Rogacz", "Incel", "Zniewieścienie"],
 };
 
 describe("TEMPORARY_ORIENTATION_AVATARS", () => {
@@ -91,64 +90,67 @@ describe("TEMPORARY_ORIENTATION_AVATARS", () => {
     expect(TEMPORARY_ORIENTATION_AVATARS).not.toHaveProperty("prezydencki2025");
   });
 
-  describe.each(
-    Object.keys(TEMPORARY_MOCKED_QUIZZES),
-  )("given the bundle of the mocked quiz %s", (slug) => {
-    const { orientations } = readBundle(slug).survey;
-    const avatars = TEMPORARY_ORIENTATION_AVATARS[slug] ?? {};
+  describe.each(Object.keys(TEMPORARY_MOCKED_QUIZZES))(
+    "given the bundle of the mocked quiz %s",
+    (slug) => {
+      const { orientations } = readBundle(slug).survey;
+      const avatars = TEMPORARY_ORIENTATION_AVATARS[slug] ?? {};
 
-    it("holds a string that reads back as its avatar for every orientation given one, and none for the rest", () => {
-      for (const { type, generalName, avatar } of orientations) {
-        const given = avatars[type]?.[generalName.pl ?? ""];
-
-        if (!given) {
-          expect(avatar).toBeUndefined();
-          continue;
-        }
-        const read = readAvatarString(avatar ?? "", AVATAR_DEFAULT_SYMBOL);
-
-        expect(avatar?.length).toBeLessThanOrEqual(AVATAR_STRING_MAX_LENGTH);
-        expect(read && toLook(read)).toEqual(toLook(given));
-      }
-    });
-
-    it("has the avatars of its summary", () => {
-      const counts: Record<string, number> = { kept: 0 };
-
-      for (const { type, generalName } of orientations) {
-        const given = avatars[type]?.[generalName.pl ?? ""];
-        const kind = given ? kindOf(given) : "kept";
-
-        counts[kind] = (counts[kind] ?? 0) + 1;
-      }
-
-      expect(counts).toEqual(SUMMARY[slug]);
-    });
-
-    it("draws people only for the types of man of the masculinity quiz, and emoji only in the music quiz", () => {
-      const kinds = new Set(
-        orientations.flatMap(({ type, generalName }) => {
+      it("holds a string that reads back as its avatar for every orientation given one, and none for the rest", () => {
+        for (const { type, generalName, avatar } of orientations) {
           const given = avatars[type]?.[generalName.pl ?? ""];
 
-          return given ? [`${type} ${kindOf(given)}`] : [];
-        }),
-      );
+          if (!given) {
+            expect(avatar).toBeUndefined();
+            continue;
+          }
+          const read = readAvatarString(avatar ?? "", AVATAR_DEFAULT_SYMBOL);
 
-      expect(kinds.has("PARTY person")).toBe(slug === "test-meskosci");
-      expect(kinds.has("IDEOLOGY person")).toBe(false);
-      expect(kinds.has("IDEOLOGY emoji")).toBe(slug === "preferencje-muzyczne");
-    });
+          expect(avatar?.length).toBeLessThanOrEqual(AVATAR_STRING_MAX_LENGTH);
+          expect(read && toLook(read)).toEqual(toLook(given));
+        }
+      });
 
-    it("leaves the names no symbol fits with their images", () => {
-      const kept = new Set(
-        orientations
-          .filter(({ avatar }) => avatar === undefined)
-          .map(({ generalName }) => generalName.pl),
-      );
+      it("has the avatars of its summary", () => {
+        const counts: Record<string, number> = { kept: 0 };
 
-      for (const name of NO_FITTING_SYMBOL[slug] ?? []) {
-        expect(kept).toContain(name);
-      }
-    });
-  });
+        for (const { type, generalName } of orientations) {
+          const given = avatars[type]?.[generalName.pl ?? ""];
+          const kind = given ? kindOf(given) : "kept";
+
+          counts[kind] = (counts[kind] ?? 0) + 1;
+        }
+
+        expect(counts).toEqual(SUMMARY[slug]);
+      });
+
+      it("draws people only for the types of man of the masculinity quiz, and emoji only in the music quiz", () => {
+        const kinds = new Set(
+          orientations.flatMap(({ type, generalName }) => {
+            const given = avatars[type]?.[generalName.pl ?? ""];
+
+            return given ? [`${type} ${kindOf(given)}`] : [];
+          }),
+        );
+
+        expect(kinds.has("PARTY person")).toBe(slug === "test-meskosci");
+        expect(kinds.has("IDEOLOGY person")).toBe(false);
+        expect(kinds.has("IDEOLOGY emoji")).toBe(
+          slug === "preferencje-muzyczne",
+        );
+      });
+
+      it("leaves the names no symbol fits with their images", () => {
+        const kept = new Set(
+          orientations
+            .filter(({ avatar }) => avatar === undefined)
+            .map(({ generalName }) => generalName.pl),
+        );
+
+        for (const name of NO_FITTING_SYMBOL[slug] ?? []) {
+          expect(kept).toContain(name);
+        }
+      });
+    },
+  );
 });

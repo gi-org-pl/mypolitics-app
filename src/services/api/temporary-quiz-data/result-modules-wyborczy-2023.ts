@@ -2,7 +2,8 @@ import type { OwnResultModule } from "@/types/results";
 
 // The result modules of the electoral quiz of 2023 (slug `wyborczy-2023`), a
 // quiz the API does not have yet and the mock serves (`quiz-bundle-wyborczy-2023.json`):
-// the header over the electoral committees, the committees, the third axis
+// the header over the electoral committees, the committees, the committees
+// by category (as the presidential quiz ranks its candidates), the third axis
 // of the old compass (left and right), the compass of the economic and the
 // social axis, and the ideologies. Every identifier is made from the old
 // site's (`toMockId`); the axes keep the identifiers of the export of the
@@ -26,7 +27,7 @@ export const TEMPORARY_WYBORCZY_2023_RESULT_MODULES: OwnResultModule[] = [
     id: "4b703906-193f-4a4c-9015-c8f0fa3745b3", // its committees
     type: "horizontal_bar",
     position: 1,
-    column: "end",
+    column: "start",
     orientationIds: [
       "64ffa0f9-2a4d-4d20-8007-7769a7000000",
       "64ffa101-2a4d-4d20-8007-7769e6000000",
@@ -53,17 +54,56 @@ export const TEMPORARY_WYBORCZY_2023_RESULT_MODULES: OwnResultModule[] = [
     ],
   },
   {
+    id: "0afac952-da25-4af8-b8a1-e94be23789c0", // its committees by category
+    type: "horizontal_bar",
+    position: 2,
+    column: "end",
+    orientationIds: [
+      "64ffa0f9-2a4d-4d20-8007-7769a7000000",
+      "64ffa101-2a4d-4d20-8007-7769e6000000",
+      "64ffa105-2a4d-4d20-8007-7769e8000000",
+      "64ffa109-2a4d-4d20-8007-7769eb000000",
+      "64ffa113-2a4d-4d20-8007-7769ee000000",
+      "651c4794-7ccf-4d00-8008-324aca000000",
+    ],
+    axisIds: [],
+    config: [
+      {
+        key: "groupBy",
+        value: "category",
+      },
+    ],
+    copies: [
+      {
+        key: "title",
+        value: {
+          pl: "Kategorie",
+          en: "Categories",
+        },
+      },
+    ],
+  },
+  {
     id: "ee1c13b1-0125-4d64-8228-b69c3fdd37b0", // its left-right axis
     type: "double_axis",
-    position: 2,
+    position: 3,
     column: "start",
     orientationIds: [],
     axisIds: ["cda599d2-6738-46f3-b1c2-dd707e49f6e8"],
+    copies: [
+      {
+        key: "description",
+        value: {
+          pl: "Oś łączy Twoje poglądy gospodarcze i światopoglądowe w jeden wynik: pokazuje, czy w sumie jest Ci bliżej do lewicy, czy do prawicy.",
+          en: "The axis combines your economic and social views into one result: it shows whether you are closer to the left or to the right overall.",
+        },
+      },
+    ],
   },
   {
     id: "caaf5658-d27e-4e91-9ded-766f725addc5", // its compass
     type: "nolan_chart",
-    position: 3,
+    position: 4,
     column: "start",
     orientationIds: [],
     axisIds: [
@@ -83,7 +123,7 @@ export const TEMPORARY_WYBORCZY_2023_RESULT_MODULES: OwnResultModule[] = [
   {
     id: "6714a1db-b42e-4cee-b69f-bd95a305c891", // its ideologies
     type: "horizontal_bar",
-    position: 4,
+    position: 5,
     column: "end",
     orientationIds: [
       "64ff9f1d-2a4d-4d20-8007-77669a000000",

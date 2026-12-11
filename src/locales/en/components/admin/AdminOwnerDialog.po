@@ -1,0 +1,38 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Niepotwierdzony e-mail"
+msgstr "Unconfirmed e-mail"
+
+msgid "Szukamy…"
+msgstr "Searching…"
+
+msgid "Szukaj po e-mailu lub imieniu"
+msgstr "Search by e-mail or name"
+
+msgid "Nikogo nie znaleźliśmy"
+msgstr "We found nobody"
+
+msgid "Powód"
+msgstr "Reason"
+
+msgid "Znalezione konta"
+msgstr "Accounts found"
+
+msgid "Przypisz"
+msgstr "Assign"
+
+msgid "Anuluj"
+msgstr "Cancel"
+
+msgid "Nie udało się wyszukać. Spróbuj jeszcze raz."
+msgstr "The search did not work. Try again."
+
+msgid "Przypisz autora"
+msgstr "Assign an author"

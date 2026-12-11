@@ -14,13 +14,13 @@ describe("drawAvatarSymbol()", () => {
   });
 
   describe("given an unknown symbol", () => {
-    it.each([
-      "logo",
-      "constructor",
-    ])("draws the first symbol of the first category for %s", (symbol) => {
-      expect(drawAvatarSymbol(symbol, 22.15, 0.92)).toBe(
-        `<g transform="translate(22.15 22.15) scale(0.92)">${AVATAR_SYMBOL_DRAWINGS.eu}</g>`,
-      );
-    });
+    it.each(["logo", "constructor"])(
+      "draws the first symbol of the first category for %s",
+      (symbol) => {
+        expect(drawAvatarSymbol(symbol, 22.15, 0.92)).toBe(
+          `<g transform="translate(22.15 22.15) scale(0.92)">${AVATAR_SYMBOL_DRAWINGS.eu}</g>`,
+        );
+      },
+    );
   });
 });

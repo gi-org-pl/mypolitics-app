@@ -30,24 +30,24 @@ When generating developer tasks based on this document:
 
 ## 1. Stack at a glance
 
-| Layer | Tool | Min version | Notes |
-| --- | --- | --- | --- |
-| Runtime | Node.js | >= 24 | Latest LTS only. |
-| Package manager | Yarn | >= 1.22 | Lockfile must be committed. No npm/pnpm mixing. |
-| Language | TypeScript | >= 5.9 | Strict mode assumed. |
-| UI lib | React | >= 19 | |
-| Build tool | Vite | >= 7 | |
-| Routing | React Router | >= 7.9 | **Framework Mode** — not the legacy data router setup. |
-| Styling | Tailwind CSS | >= 4 | Utility-first; avoid custom CSS unless unavoidable. |
-| State (default) | React Context + `useState` | — | First reach. |
-| State (complex) | Zustand | — | When Context is the wrong tool (perf, persistence, middleware). |
-| HTTP | Axios | — | Use interceptors for auth/error handling. |
-| Schema validation | Zod | — | Validate every API response; derive TS types from schemas. |
-| i18n | Lingui | >= 6 | `<Trans>` / `t` macros; catalogs in `src/locales/`. |
-| Linter + formatter | Biome | — | Replaces ESLint + Prettier. Base ruleset + Unicorn overrides. |
-| Unit tests | Vitest + React Testing Library + React Test Renderer | — | Target coverage **95–100%**. |
-| E2E tests | Playwright + Gherkin | — | All happy paths. |
-| Component docs | Storybook | — | Living style guide for shared/design-system components. |
+| Layer              | Tool                                                 | Min version | Notes                                                           |
+| ------------------ | ---------------------------------------------------- | ----------- | --------------------------------------------------------------- |
+| Runtime            | Node.js                                              | >= 24       | Latest LTS only.                                                |
+| Package manager    | Yarn                                                 | >= 1.22     | Lockfile must be committed. No npm/pnpm mixing.                 |
+| Language           | TypeScript                                           | >= 5.9      | Strict mode assumed.                                            |
+| UI lib             | React                                                | >= 19       |                                                                 |
+| Build tool         | Vite                                                 | >= 7        |                                                                 |
+| Routing            | React Router                                         | >= 7.9      | **Framework Mode** — not the legacy data router setup.          |
+| Styling            | Tailwind CSS                                         | >= 4        | Utility-first; avoid custom CSS unless unavoidable.             |
+| State (default)    | React Context + `useState`                           | —           | First reach.                                                    |
+| State (complex)    | Zustand                                              | —           | When Context is the wrong tool (perf, persistence, middleware). |
+| HTTP               | Axios                                                | —           | Use interceptors for auth/error handling.                       |
+| Schema validation  | Zod                                                  | —           | Validate every API response; derive TS types from schemas.      |
+| i18n               | Lingui                                               | >= 6        | `<Trans>` / `t` macros; catalogs in `src/locales/`.             |
+| Linter + formatter | Biome                                                | —           | Replaces ESLint + Prettier. Base ruleset + Unicorn overrides.   |
+| Unit tests         | Vitest + React Testing Library + React Test Renderer | —           | Target coverage **95–100%**.                                    |
+| E2E tests          | Playwright + Gherkin                                 | —           | All happy paths.                                                |
+| Component docs     | Storybook                                            | —           | Living style guide for shared/design-system components.         |
 
 When you write a task that introduces a library, **default to "use the existing tool"**. Suggest a
 new dependency only when nothing in the table above can do the job, and flag it as needing TL
@@ -87,9 +87,11 @@ approval.
 |   |           |- createSession.ts
 |   |           |- createSession.test.ts
 |   |- locales/
-|   |   |- [locale]/                # e.g. pl/, en/
-|   |       |- messages.po          # Gettext source — edit this (pl/ is generated, not committed)
-|   |       |- messages.ts          # Compiled output — never edit directly
+|   |   |- [locale]/                # e.g. pl/, en/ (pl/ is generated, not committed)
+|   |       |- components/[domain-name]/[ComponentName].po  # Gettext source per unit — edit en/
+|   |       |- constants/, pages/, utils/                   # ... see §4.7
+|   |       |- app.po               # Messages of everything outside the units
+|   |       |- messages.ts          # Compiled output of all of them — never edit directly
 |   |- assets/
 |       |- icons/                   # SVGs
 |       |- images/                  # JPG, PNG, WebP, ...
@@ -157,15 +159,15 @@ new folder becomes the pattern every later one copies.
 
 Concrete:
 
-| Entity | Pattern | Example |
-| --- | --- | --- |
-| Domain folder | `kebab-case` | `user-profile/` |
-| Component folder | `PascalCase` | `UserProfileCard/` |
-| Sub-domain folder of utils (§2) | `kebab-case` | `session/`, `email-capture/` |
-| Other folders | `kebab-case` | `utils/`, `schemas/` |
-| Component file | `PascalCase.<type>.<ext>` | `UserProfileCard.tsx`, `UserProfileCard.types.ts` |
-| Asset | `kebab-case.ext` | `arrow-right.svg`, `hero-banner.jpg` |
-| Util / hook | `camelCase.ext` | `formatCurrency.ts`, `useDebounce.ts` |
+| Entity                          | Pattern                   | Example                                           |
+| ------------------------------- | ------------------------- | ------------------------------------------------- |
+| Domain folder                   | `kebab-case`              | `user-profile/`                                   |
+| Component folder                | `PascalCase`              | `UserProfileCard/`                                |
+| Sub-domain folder of utils (§2) | `kebab-case`              | `session/`, `email-capture/`                      |
+| Other folders                   | `kebab-case`              | `utils/`, `schemas/`                              |
+| Component file                  | `PascalCase.<type>.<ext>` | `UserProfileCard.tsx`, `UserProfileCard.types.ts` |
+| Asset                           | `kebab-case.ext`          | `arrow-right.svg`, `hero-banner.jpg`              |
+| Util / hook                     | `camelCase.ext`           | `formatCurrency.ts`, `useDebounce.ts`             |
 
 Tasks that create files must use these patterns in acceptance criteria.
 
@@ -204,12 +206,12 @@ A component's `.tsx` holds that component and nothing else: its JSX, its props d
 calls to hooks/utils. Everything below moves out, because a piece that lives inside another
 component's file cannot be found, reused or tested on its own.
 
-| Found in the component file | Move it to |
-| --- | --- |
-| A function that returns JSX (`renderRow()`, `const renderFooter = () => <div/>`), at module level or inside the component | A subcomponent: `ComponentName/SubComponent/SubComponent.tsx` + its own test |
-| Any other function besides the component (formatting, sorting, mapping, deriving values) | `ComponentName/utils/functionName.ts` + its own test — one function per file |
-| Several `useState` / `useRef` / `useEffect` that serve one behaviour, or more than ~10 lines of derived state before the `return` | A local hook: `ComponentName/utils/useSomething.ts` + its own test |
-| Types and interfaces; constants with a meaning of their own (thresholds, limits, maps) | `ComponentName.types.ts`; `ComponentName.constants.ts` |
+| Found in the component file                                                                                                       | Move it to                                                                   |
+| --------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| A function that returns JSX (`renderRow()`, `const renderFooter = () => <div/>`), at module level or inside the component         | A subcomponent: `ComponentName/SubComponent/SubComponent.tsx` + its own test |
+| Any other function besides the component (formatting, sorting, mapping, deriving values)                                          | `ComponentName/utils/functionName.ts` + its own test — one function per file |
+| Several `useState` / `useRef` / `useEffect` that serve one behaviour, or more than ~10 lines of derived state before the `return` | A local hook: `ComponentName/utils/useSomething.ts` + its own test           |
+| Types and interfaces; constants with a meaning of their own (thresholds, limits, maps)                                            | `ComponentName.types.ts`; `ComponentName.constants.ts`                       |
 
 Extract a subcomponent when **any** of these is true:
 
@@ -226,7 +228,9 @@ const toLabel = (text?: string) => text?.trim() ?? "";
 
 export const ResultCard = ({ title, entries }: ResultCardProps) => {
   const [isOpen, setIsOpen] = useState(false);
-  const renderFooter = () => <button onClick={() => setIsOpen(!isOpen)}>…</button>;
+  const renderFooter = () => (
+    <button onClick={() => setIsOpen(!isOpen)}>…</button>
+  );
 
   return <Card title={toLabel(title)}>{renderFooter()}</Card>;
 };
@@ -261,12 +265,12 @@ export const ResultCard = ({ title, entries }: ResultCardProps) => {
 
 Search `src/utils/`, `src/types/` and `src/constants/` before writing a helper; reuse what exists.
 
-| The util / type / constant is… | It lives in |
-| --- | --- |
-| Used by one component and written in that component's terms (takes its types, names its concepts) | The component folder (`utils/`, `.types.ts`, `.constants.ts`) |
-| Used by a second component on its own account (not just to render the first one) — promote in the same PR that adds the second consumer and update both | `src/utils/[domain-name]/`, `src/types/[domain-name].ts`, `src/constants/[domain-name].ts` |
-| General-purpose even with one consumer today: only primitives or generics in the signature, nothing about the component in its name or body (clamping a number, "is this a finite number", collapsing whitespace) | `src/utils/[domain-name]/` (`number/`, `text/`, `object/`, ...) |
-| A subcomponent needed by a second parent | A sibling component in `src/components/[domain-name]/` (or `shared/` when ≥2 domains use it) |
+| The util / type / constant is…                                                                                                                                                                                    | It lives in                                                                                  |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Used by one component and written in that component's terms (takes its types, names its concepts)                                                                                                                 | The component folder (`utils/`, `.types.ts`, `.constants.ts`)                                |
+| Used by a second component on its own account (not just to render the first one) — promote in the same PR that adds the second consumer and update both                                                           | `src/utils/[domain-name]/`, `src/types/[domain-name].ts`, `src/constants/[domain-name].ts`   |
+| General-purpose even with one consumer today: only primitives or generics in the signature, nothing about the component in its name or body (clamping a number, "is this a finite number", collapsing whitespace) | `src/utils/[domain-name]/` (`number/`, `text/`, `object/`, ...)                              |
+| A subcomponent needed by a second parent                                                                                                                                                                          | A sibling component in `src/components/[domain-name]/` (or `shared/` when ≥2 domains use it) |
 
 When the domain folder has sub-domain folders (§2), the util goes into the one it is about:
 `src/utils/[domain-name]/[sub-domain]/`.
@@ -429,6 +433,16 @@ assumptions about the frame it was drawn in.
     and the commit. Without that line such a PR is not ready for review.
   - **Not on every pull request.** The pull request workflow has no e2e job; only the label starts
     one.
+  - **Only the specs of the areas the PR touches.** A run on a PR (the `e2e` label) or by hand on a
+    branch runs the specs of the areas the changes reach, chosen by `e2e/affected-areas.json`: the
+    first rule that matches a changed file decides, a file no rule matches runs the full suite, and a
+    PR that changes only files no spec sees (documentation, unit tests) runs none and passes. Shared
+    code (root layout, routes, `src/services`, `src/constants`, shared and consent components, styles,
+    catalogues, `package.json`, the lockfile, the Playwright configuration, the e2e helpers and this
+    map) runs the full suite. A new folder under `src/components/`, `src/utils/` or `e2e/` needs no
+    entry to be tested - it runs everything until a rule narrows it; add a rule when its specs are known.
+    Mind what imports it: a component used by other areas also sends their specs. `main`, the daily run
+    and a run by hand on `main` always run the full suite.
   - **Once a day on `main`.** `.github/workflows/e2e.yml` runs the full suite, in all three browsers,
     on a schedule. A run is skipped when `main` has no commit since the last one that passed, and
     one can be started by hand on any branch from the Actions tab.
@@ -443,18 +457,41 @@ assumptions about the frame it was drawn in.
 - JSX text → `<Trans>…</Trans>` from `@lingui/react`.
 - Plain TS strings (attributes, ARIA labels, error messages) → `` t`…` `` or `msg`…`` from `@lingui/core`.
 - Source locale is **`pl`**; supported locales: `pl`, `en`. Config lives in `lingui.config.js`.
-- Catalogs: `src/locales/{locale}/messages.po` (human-editable) and `messages.ts` (generated — never edit by hand).
-  `src/locales/pl/messages.po` is **not committed**: `pl` is the source locale, so it only repeats the
-  message ids. `yarn i18n:compile` (and so `build`, `dev`, `test`, `storybook`) generates it with
-  `lingui extract --locale pl` before compiling; it is in `.gitignore`. Only `en` is translated by hand.
+- Catalogs: one `.po` file per **unit** of the code (human-editable), so pull requests that add texts
+  to different parts of the app change different files:
+
+  | Source                                            | Catalogue (`{locale}` = `en`, `pl`)                                                                       |
+  | ------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+  | `src/components/[domain-name]/[ComponentName]/**` | `src/locales/{locale}/components/[domain-name]/[ComponentName].po`                                        |
+  | `src/utils/[domain-name]/**`                      | `src/locales/{locale}/utils/[domain-name].po`                                                             |
+  | `src/constants/[name].ts`                         | `src/locales/{locale}/constants/[name].po`                                                                |
+  | `src/pages/[route].tsx`                           | `src/locales/{locale}/pages/[route].po` (characters other than letters, digits, `.`, `_`, `-` become `_`) |
+  | anything else in `src`                            | `src/locales/{locale}/app.po`                                                                             |
+
+  A unit gets its catalogue when one of its files imports a Lingui macro; `lingui.config.js` finds the
+  units by itself (`src/utils/i18n/getCatalogueUnits.ts`), so a new folder with texts needs no
+  configuration. A message used in two units is in both files, with the same English.
+  `yarn i18n:compile` merges the catalogues of a language into one `src/locales/{locale}/messages.ts`
+  (generated — never edit by hand), the module `src/root.tsx` imports.
+  `src/locales/pl/` is **not committed**: `pl` is the source locale, so its catalogues only repeat the
+  message ids. `yarn i18n:compile` (and so `build`, `dev`, `test`, `storybook`) generates them with
+  `lingui extract --locale pl` before compiling; the folder is in `.gitignore`. Only `en` is translated by hand.
 - Workflow when adding/changing strings:
   1. Write the macro in source.
-  2. `yarn i18n:extract` — updates `.po` files. The catalogues keep neither the source file nor the
-     line number of an entry, and entries are sorted by message id, so unrelated edits and moving a
-     file do not touch them. Do not change `origins`, `lineNumbers` or `orderBy` in
-     `lingui.config.js`.
-  3. Translate the new entries in `src/locales/en/messages.po`.
+  2. `yarn i18n:extract` — updates the `.po` files, creates the catalogue of a new unit and removes the
+     one of a unit that is gone. The catalogues keep neither the source file nor the line number of an
+     entry, and entries are sorted by message id, so unrelated edits do not touch them. Do not change
+     `origins`, `lineNumbers`, `orderBy` or `customHeaderAttributes` in `lingui.config.js`.
+     Lingui does not carry a translation from one catalogue to another, so extract then runs
+     `scripts/i18n/fill-translations.mjs`: it fills empty English from the other catalogues (also
+     the ones of a unit that is gone and, during a merge, those of both sides) and prints what it
+     filled, what still needs English and any message with two different English translations.
+     Moving or renaming a component keeps its English this way.
+  3. Translate the new entries in the `src/locales/en/` catalogue of the unit you changed.
   4. `yarn i18n:compile` — regenerates `messages.ts`.
+  5. `yarn i18n:check` — what CI runs (as part of `yarn lint`): the catalogues are what extract
+     writes (`lingui check sync`), every message of the code has English, no catalogue file belongs
+     to no unit, and no message has two different English translations.
 - `prebuild` runs `i18n:compile` automatically before `build`, `dev`, `test`, and `storybook`.
 - The `I18nProvider` is set up in `src/root.tsx`; Storybook wraps every story via the `withI18n` decorator in `.storybook/preview.tsx`. Do not add additional providers.
 
@@ -480,7 +517,7 @@ assumptions about the frame it was drawn in.
 - [ ] Storybook story added, showing the component alone (no decorator background, padding or fixed size)
 - [ ] State escalation to Zustand justified in PR description (if applicable)
 - [ ] All user-visible strings wrapped in Lingui macros (`<Trans>`, `t`, `msg`) — no hardcoded literals
-- [ ] `yarn i18n:extract` run after adding/changing strings; `.po` files committed
+- [ ] `yarn i18n:extract` run after adding/changing strings; `.po` files committed; `yarn i18n:check` passes
 - [ ] CI green: build, lint, typecheck, test — or, where CI did not run on the PR, local results listed in the PR (e2e runs on a PR only with the `e2e` label, §4.6)
 - [ ] PR description lists decisions and deviations from the ticket/spec; only files belonging to the task are committed
 ```
@@ -520,28 +557,28 @@ assumptions about the frame it was drawn in.
 - "Where do unit tests live?" → next to the file under test, same name with `.test.ts(x)`.
 - "Where do e2e tests live?" → `e2e/[domain]/[path-name].spec.ts`.
 - "Should I hardcode a string in JSX?" → no. Use `<Trans>` for JSX text, `` t`…` `` or `msg`…`` for plain TS strings.
-- "Where do translations live?" → `src/locales/{locale}/messages.po` (source). Run `yarn i18n:extract` then `yarn i18n:compile` after changes.
+- "Where do translations live?" → `src/locales/{locale}/**/*.po`, one file per unit of the code (§4.7). Run `yarn i18n:extract` then `yarn i18n:compile` after changes.
 - "New top-level dependency or framework?" → needs Technical Leader approval; add a sub-task.
 
 ---
 
 ## 7. Source-of-truth doc map
 
-| Topic | Doc |
-| --- | --- |
-| Index | `docs/frontend/INDEX.md` |
-| Component structure | `docs/frontend/conventions/COMPONENT_STRUCTURE.md` |
-| Naming | `docs/frontend/conventions/NAMING.md` |
-| Project structure | `docs/frontend/conventions/PROJECT_STRUCTURE.md` |
-| Testing convention (BDD) | `docs/frontend/conventions/TESTING_CONVENTION.md` |
-| API communication | `docs/frontend/tools/API_COMMUNICATION.md` |
-| Code quality | `docs/frontend/tools/CODE_QUALITY.md` |
-| Fundamentals (Node/Yarn/TS) | `docs/frontend/tools/FUNDAMENTALS.md` |
-| React stack | `docs/frontend/tools/REACT.md` |
-| State management | `docs/frontend/tools/STATE_MANAGEMENT.md` |
-| Testing tools | `docs/frontend/tools/TESTING.md` |
-| i18n (Lingui) | `lingui.config.js`, `src/locales/` |
-| Boilerplate | <https://github.com/Generacja-Innowacja/vite-project-boilerplate> |
+| Topic                       | Doc                                                               |
+| --------------------------- | ----------------------------------------------------------------- |
+| Index                       | `docs/frontend/INDEX.md`                                          |
+| Component structure         | `docs/frontend/conventions/COMPONENT_STRUCTURE.md`                |
+| Naming                      | `docs/frontend/conventions/NAMING.md`                             |
+| Project structure           | `docs/frontend/conventions/PROJECT_STRUCTURE.md`                  |
+| Testing convention (BDD)    | `docs/frontend/conventions/TESTING_CONVENTION.md`                 |
+| API communication           | `docs/frontend/tools/API_COMMUNICATION.md`                        |
+| Code quality                | `docs/frontend/tools/CODE_QUALITY.md`                             |
+| Fundamentals (Node/Yarn/TS) | `docs/frontend/tools/FUNDAMENTALS.md`                             |
+| React stack                 | `docs/frontend/tools/REACT.md`                                    |
+| State management            | `docs/frontend/tools/STATE_MANAGEMENT.md`                         |
+| Testing tools               | `docs/frontend/tools/TESTING.md`                                  |
+| i18n (Lingui)               | `lingui.config.js`, `src/locales/`                                |
+| Boilerplate                 | <https://github.com/Generacja-Innowacja/vite-project-boilerplate> |
 
 ---
 
@@ -563,27 +600,31 @@ assumptions about the frame it was drawn in.
   touched that got re-formatted — restore it, do not commit it).
 - A commit contains only files that belong to the task. Stage paths explicitly; no `git add -A`.
 
-- Merging main into a branch: `.gitattributes` sets `merge=union` for `src/locales/*/messages.po`
+- Merging main into a branch: `.gitattributes` sets `merge=union` for `src/locales/**/*.po`
   (keep the lines of both sides) and the `pre-merge-commit` hook runs `yarn i18n:extract`, so a
   local `git merge origin/main` usually finishes with no conflict. This helps local merges only:
   GitHub's "can this be merged" check does not use merge drivers or hooks, so a pull request can
   still show a conflict there - merge main locally and push.
 - `union` can leave a duplicate `msgstr` (both sides translated the same entry) or a missing entry.
-  When extract changes the merged catalogue, the hook stages the result and stops the merge with a
+  When extract changes the merged catalogues, the hook stages the result and stops the merge with a
   message (git does not let a hook change the merge commit). Read `git diff --cached src/locales`,
   fix the English where extract picked the wrong side, then `git commit --no-edit`.
-- If the catalogue still conflicts (a hook is skipped, or both sides changed the same entry): take
-  main's file, extract, then refill the English of your own new strings.
+- If a catalogue still conflicts (a hook is skipped, or both sides changed the same entry): take
+  main's file and extract while the merge is open. Extract refills the English of your own strings
+  from your branch (HEAD) - check what it printed.
 
   ```sh
-  git checkout --theirs src/locales/en/messages.po   # theirs = main during `git merge origin/main`
-  yarn i18n:extract                                   # re-adds your strings with an empty msgstr
-  # copy the English of those entries from your branch: git show HEAD:src/locales/en/messages.po
-  yarn i18n:compile && git add src/locales/en/messages.po
+  git checkout --theirs src/locales/en/<unit>.po   # theirs = main during `git merge origin/main`
+  yarn i18n:extract                                 # re-adds your strings, fills their English from HEAD
+  yarn i18n:check && git add -A src/locales
   ```
 
-  Then check that no `msgstr` went empty. Never keep conflict markers or take just one side without
-  running extract.
+  Never keep conflict markers or take just one side without running extract.
+- A branch from before the split of the catalogues (one `src/locales/en/messages.po`) gets a
+  modify/delete conflict on that file when it merges main. Leave the branch's file in place and run
+  `yarn i18n:extract` while the merge is open: it writes the branch's strings into the catalogues of
+  their units, fills their English from the old file and removes it. Then `yarn i18n:check`,
+  `git add -A src/locales` and `git commit --no-edit`.
 
 ### 8.3 Pull requests
 
@@ -602,8 +643,10 @@ assumptions about the frame it was drawn in.
   pre-check (`.github/workflows/frontend-pre-check.yml`; process in gi-org-pl/frontend-workflows
   `docs/pre-check/PROCESS.md`). It checks the PR against this file as it is on the base branch.
   Fix its `[blocking]` comments or answer them with the reason (§8.4) before asking a person to
-  review. PRs from forks and bots get no pre-check (GitHub gives them no secrets): the check fails
-  for them, and a person reviews and merges them. The pre-check does not open Figma: when the issue links a design, the description
+  review. PRs from forks and from bots other than Dependabot get no pre-check: the check fails
+  for them, and a person reviews and merges them. Dependabot's PRs are pre-checked as dependency
+  updates (with the `CLAUDE_CODE_OAUTH_TOKEN` Dependabot secret); a manifest change always needs a
+  person, so the check passes and that person's approval of the head is what merges them. The pre-check does not open Figma: when the issue links a design, the description
   must carry screenshots of every changed view compared with the Figma frames (viewport and commit
   named), or the pre-check reports the comparison as missing - blocking for a visible change with no
   screenshot at all. Tests are left out of its diff; it judges test coverage by the test file names.

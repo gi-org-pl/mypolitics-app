@@ -5,23 +5,22 @@ import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 import { StartModeIllustration } from "./StartModeIllustration";
 
 describe("<StartModeIllustration />", () => {
-  describe.each([
-    "blank",
-    "copy",
-    "file",
-  ] as const)("given the %s way", (mode) => {
-    it("is decoration only, hidden from assistive technology", () => {
-      const { container } = renderWithI18n(
-        <StartModeIllustration mode={mode} />,
-      );
+  describe.each(["blank", "ai", "copy", "file"] as const)(
+    "given the %s way",
+    (mode) => {
+      it("is decoration only, hidden from assistive technology", () => {
+        const { container } = renderWithI18n(
+          <StartModeIllustration mode={mode} />,
+        );
 
-      expect(container.firstElementChild).toHaveAttribute(
-        "aria-hidden",
-        "true",
-      );
-      expect(container).toHaveTextContent("");
-    });
-  });
+        expect(container.firstElementChild).toHaveAttribute(
+          "aria-hidden",
+          "true",
+        );
+        expect(container).toHaveTextContent("");
+      });
+    },
+  );
 
   describe("given the blank way", () => {
     it("draws an empty dashed page", () => {
@@ -43,6 +42,15 @@ describe("<StartModeIllustration />", () => {
       expect(container.querySelector(".border-dashed")).not.toBeInTheDocument();
       expect(container.querySelector("svg")).not.toBeInTheDocument();
       expect(container.querySelectorAll(".absolute")).toHaveLength(4);
+    });
+  });
+
+  describe("given the AI way", () => {
+    it("draws a speech bubble with a spark in it", () => {
+      const { container } = renderWithI18n(<StartModeIllustration mode="ai" />);
+
+      expect(container.querySelectorAll("svg path")).toHaveLength(2);
+      expect(container.querySelector(".fill-current")).toBeInTheDocument();
     });
   });
 

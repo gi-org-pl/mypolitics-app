@@ -4,10 +4,8 @@
 export const ORIENTATION_ROW_SHIFT_MIN_MS = 4000;
 export const ORIENTATION_ROW_SHIFT_MAX_MS = 9000;
 
-// One place takes this long; the orientations stay in full colour this long
-// after it before they dim again.
+// One place takes this long.
 export const ORIENTATION_ROW_SHIFT_MS = 500;
-export const ORIENTATION_ROW_GLOW_MS = 300;
 
 // The movement of one place, eased in and out.
 export const ORIENTATION_ROW_SHIFT_CLASS_NAME =

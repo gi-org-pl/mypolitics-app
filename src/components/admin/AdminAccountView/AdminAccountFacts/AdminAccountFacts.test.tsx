@@ -30,6 +30,7 @@ describe("<AdminAccountFacts />", () => {
 
       expect(facts()).toEqual([
         ["Założone", "4 marca 2026"],
+        ["Ostatnie logowanie", "brak danych"],
         ["E-mail", "Potwierdzony"],
         ["Logowanie dwuetapowe", "Włączone"],
         ["Role", "Administrator, Autor"],
@@ -50,11 +51,47 @@ describe("<AdminAccountFacts />", () => {
         />,
       );
 
-      expect(facts().slice(1)).toEqual([
+      expect(facts().slice(2)).toEqual([
         ["E-mail", "Niepotwierdzony"],
         ["Logowanie dwuetapowe", "Wyłączone"],
         ["Role", "brak"],
       ]);
+    });
+  });
+
+  describe("given an account that signed in with Google", () => {
+    it("names when and how", () => {
+      renderWithI18n(
+        <AdminAccountFacts
+          account={{
+            ...ACCOUNT,
+            lastSignIn: {
+              method: "google",
+              signedInAt: "2026-12-05T12:00:00.000Z",
+            },
+          }}
+        />,
+      );
+
+      const [, [name, value]] = facts();
+
+      expect(name).toBe("Ostatnie logowanie");
+      expect(value).toMatch(/grudnia 2026.*, Google$/);
+    });
+  });
+
+  describe("given a sign-in by a way the app does not know", () => {
+    it("names it as another way", () => {
+      renderWithI18n(
+        <AdminAccountFacts
+          account={{
+            ...ACCOUNT,
+            lastSignIn: { signedInAt: "2026-12-05T12:00:00.000Z" },
+          }}
+        />,
+      );
+
+      expect(facts()[1][1]).toMatch(/, inny sposób$/);
     });
   });
 });

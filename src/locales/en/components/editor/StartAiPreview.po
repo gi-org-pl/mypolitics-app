@@ -1,0 +1,35 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Pytania"
+msgstr "Questions"
+
+msgid "Quiz bez tytułu"
+msgstr "Untitled quiz"
+
+msgid "Podgląd quizu z odpowiedzi AI"
+msgstr "Preview of the quiz from the AI's reply"
+
+msgid "Orientacje"
+msgstr "Orientations"
+
+msgid "Pytanie bez treści"
+msgstr "Question without text"
+
+msgid "i jeszcze {moreQuestions}"
+msgstr "and {moreQuestions} more"
+
+msgid "{count, plural, one {Pominięto # ustawienie, którego AI nie dodaje. Obrazy, linki i awatary dodasz w edytorze.} few {Pominięto # ustawienia, których AI nie dodaje. Obrazy, linki i awatary dodasz w edytorze.} many {Pominięto # ustawień, których AI nie dodaje. Obrazy, linki i awatary dodasz w edytorze.} other {Pominięto # ustawienia, których AI nie dodaje. Obrazy, linki i awatary dodasz w edytorze.}}"
+msgstr "{count, plural, one {Left out # setting the AI does not add. You add images, links and avatars in the editor.} other {Left out # settings the AI does not add. You add images, links and avatars in the editor.}}"
+
+msgid "Wyniki"
+msgstr "Results"
+
+msgid "i jeszcze {moreOrientations}"
+msgstr "and {moreOrientations} more"

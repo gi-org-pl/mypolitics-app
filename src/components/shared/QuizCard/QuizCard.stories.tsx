@@ -5,6 +5,8 @@ import { INITIAL_VIEWPORTS } from "storybook/viewport";
 import { QUIZ_CATALOGUE } from "@/constants/quiz-catalogue";
 import type { QuizCatalogueEntry } from "@/types/quiz-catalogue";
 
+import { storeSurveyRecord } from "@/utils/survey/session/hasStartedSurvey.fixtures";
+
 import { QuizCard } from "./QuizCard";
 
 const quizOf = (slug: string): QuizCatalogueEntry =>
@@ -102,4 +104,28 @@ export const FeaturedNineties: Story = {
 export const FeaturedPhone: Story = {
   args: { layout: "featured", quiz: PRESIDENTIAL },
   globals: { viewport: { value: "iphone6" } },
+};
+
+// A quiz the taker has begun: the record of its session is in the storage of
+// the tab, so the play mark is the continue icon. The record is removed when
+// the story is left.
+const continuing = (slug: string) => () => {
+  storeSurveyRecord(slug, { answers: 12 });
+
+  return () => localStorage.clear();
+};
+
+export const Continue: Story = {
+  beforeEach: continuing(IDENTITY.slug),
+};
+
+export const PhoneRowContinue: Story = {
+  args: { layout: "row" },
+  globals: { viewport: { value: "iphone6" } },
+  beforeEach: continuing(IDENTITY.slug),
+};
+
+export const FeaturedContinue: Story = {
+  args: { layout: "featured", quiz: PRESIDENTIAL },
+  beforeEach: continuing(PRESIDENTIAL.slug),
 };

@@ -1,0 +1,42 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "{scenarioCount, plural, one {# scenariusz lekcji} few {# scenariusze lekcji} many {# scenariuszy lekcji} other {# scenariusza lekcji}}"
+msgstr "{scenarioCount, plural, one {# lesson plan} other {# lesson plans}}"
+
+msgid "Dla kogo"
+msgstr "Who it is for"
+
+msgid "Co jest w poradniku"
+msgstr "What is in the guide"
+
+msgid "Lekcja 45 min"
+msgstr "45-minute lesson"
+
+msgid "Materiały do pobrania"
+msgstr "Materials to download"
+
+msgid "Poradnik myPolitics dla nauczyciela WOS i organizacji"
+msgstr "myPolitics guide for civics teachers and organisations"
+
+msgid "6 rozdziałów"
+msgstr "6 chapters"
+
+#. placeholder {0}: EDU_SCENARIOS.length
+#~ msgid "{0, plural, one {# scenariusz lekcji} few {# scenariusze lekcji} many {# scenariuszy lekcji} other {# scenariusza lekcji}}"
+#~ msgstr ""
+
+msgid "Po lekcji uczeń"
+msgstr "After the lesson, a student"
+
+msgid "Uczysz WOS? W 2027 roku prowadzimy pilotaż w szkołach - zgłoś swoją klasę."
+msgstr "Do you teach civics? In 2027 we run a pilot in schools - sign up your class."
+
+msgid "Jak przeprowadzić quiz na lekcji lub w organizacji, jak rozmawiać o poglądach i jak omawiać wyniki."
+msgstr "How to run a quiz in class or in an organisation, how to talk about views and how to discuss the results."

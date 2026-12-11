@@ -63,11 +63,15 @@ export const readSurvey = (
 
   if (questions.length === 0) return { status: SurveyLoadStatus.NotFound };
 
+  const slugs = parseItems(data.slugs, trimmedTextSchema);
+
   return {
     status: SurveyLoadStatus.Ready,
     survey: {
       id: surveyId,
       projectId: data.projectId,
+      slugs: slugs.length > 0 ? slugs : undefined,
+      status: data.status,
       name: data.title,
       isOfficial,
       averageFinishTime: data.averageFinishTime,

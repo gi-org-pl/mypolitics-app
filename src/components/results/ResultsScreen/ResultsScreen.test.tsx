@@ -236,14 +236,17 @@ describe("<ResultsScreen />", () => {
             status: SurveyLoadStatus.NotFound,
           }),
       ],
-    ])("says that the result could not be loaded, with a retry: %s", async (_, fail) => {
-      fail();
+    ])(
+      "says that the result could not be loaded, with a retry: %s",
+      async (_, fail) => {
+        fail();
 
-      await renderReady();
+        await renderReady();
 
-      expect(getHeading("Nie udało się wczytać wyniku")).toBeInTheDocument();
-      expect(screen.getByRole("button", { name: RETRY })).toBeEnabled();
-    });
+        expect(getHeading("Nie udało się wczytać wyniku")).toBeInTheDocument();
+        expect(screen.getByRole("button", { name: RETRY })).toBeEnabled();
+      },
+    );
   });
 
   describe("when the retry is used", () => {

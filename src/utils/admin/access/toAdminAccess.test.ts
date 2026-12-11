@@ -17,28 +17,35 @@ describe("toAdminAccess()", () => {
     });
   });
 
-  describe("given an account without the admin role", () => {
+  describe("given an account with neither the admin nor the reviewer role", () => {
+    it.each<[Account["roles"]]>([[[]], [["CREATOR"]]])(
+      "is forbidden for %j",
+      (roles) => {
+        expect(toAdminAccess(withRoles(roles, "google"))).toEqual({
+          status: "forbidden",
+        });
+      },
+    );
+  });
+
+  describe("given a moderator signed in with a password", () => {
     it.each<[Account["roles"]]>([
-      [["CREATOR"]],
+      [["CREATOR", "ADMIN"]],
       [["CREATOR", "REVIEWER"]],
-    ])("is forbidden for %j", (roles) => {
-      expect(toAdminAccess(withRoles(roles, "google"))).toEqual({
-        status: "forbidden",
+    ])("asks %j for Google", (roles) => {
+      expect(toAdminAccess(withRoles(roles, "password"))).toEqual({
+        status: "google-required",
       });
     });
   });
 
-  describe("given an admin signed in with a password", () => {
-    it("asks for Google", () => {
-      expect(
-        toAdminAccess(withRoles(["CREATOR", "ADMIN"], "password")),
-      ).toEqual({ status: "google-required" });
-    });
-  });
-
-  describe("given an admin signed in with Google", () => {
-    it("is granted with the account", () => {
-      const account = withRoles(["CREATOR", "ADMIN"], "google");
+  describe("given a moderator signed in with Google", () => {
+    it.each<[Account["roles"]]>([
+      [["CREATOR", "ADMIN"]],
+      [["CREATOR", "REVIEWER"]],
+      [["REVIEWER", "ADMIN"]],
+    ])("grants %j with the account", (roles) => {
+      const account = withRoles(roles, "google");
 
       expect(toAdminAccess(account)).toEqual({ status: "granted", account });
     });

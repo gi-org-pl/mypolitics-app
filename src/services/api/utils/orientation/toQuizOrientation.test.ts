@@ -47,6 +47,27 @@ describe("toQuizOrientation()", () => {
       });
     });
 
+    it("leaves out a description that only repeats the name", () => {
+      expect(
+        read({ generalName: "Liberalizm", description: "Liberalizm" })
+          .description,
+      ).toBeUndefined();
+      expect(
+        read({ generalName: "Liberalizm", description: "  Liberalizm " })
+          .description,
+      ).toBeUndefined();
+      expect(
+        read({
+          generalName: JSON.stringify({ name: "Zieloni" }),
+          description: "Zieloni",
+        }).description,
+      ).toBeUndefined();
+      expect(
+        read({ generalName: "Liberalizm", description: "Wolność jednostki." })
+          .description,
+      ).toBe("Wolność jednostki.");
+    });
+
     it("reads an avatar string into the avatar it draws", () => {
       expect(read({ avatar: "1;3;1:1" }).avatar).toMatchObject({
         kind: "drawing",
@@ -99,16 +120,19 @@ describe("toQuizOrientation()", () => {
       });
     });
 
-    it.each([
-      undefined,
-      null,
-      "",
-      " \n ",
-    ])("treats the text %j as absent", (text) => {
-      expect(
-        read({ generalName: text, description: text, explanation: text }),
-      ).toEqual({ id: "a", type: "other", isOfficial: false, isHidden: false });
-    });
+    it.each([undefined, null, "", " \n "])(
+      "treats the text %j as absent",
+      (text) => {
+        expect(
+          read({ generalName: text, description: text, explanation: text }),
+        ).toEqual({
+          id: "a",
+          type: "other",
+          isOfficial: false,
+          isHidden: false,
+        });
+      },
+    );
 
     it("keeps a name that is valid JSON but not an object as written", () => {
       expect(read({ generalName: "2050" }).name).toBe("2050");
@@ -122,20 +146,19 @@ describe("toQuizOrientation()", () => {
       ["PARTY", "party"],
       ["IDENTITY", "identity"],
       ["COMPASS", "compass"],
-    ])("maps the four API types to their lower-case type: %s", (type, expected) => {
-      expect(read({ type }).type).toBe(expected);
-    });
+    ])(
+      "maps the four API types to their lower-case type: %s",
+      (type, expected) => {
+        expect(read({ type }).type).toBe(expected);
+      },
+    );
 
-    it.each([
-      undefined,
-      null,
-      "",
-      "TRAIT",
-      "party",
-      "constructor",
-    ])("maps a missing or unknown type to other: %j", (type) => {
-      expect(read({ type }).type).toBe("other");
-    });
+    it.each([undefined, null, "", "TRAIT", "party", "constructor"])(
+      "maps a missing or unknown type to other: %j",
+      (type) => {
+        expect(read({ type }).type).toBe("other");
+      },
+    );
 
     it('maps a sent "person" to other', () => {
       expect(read({ type: "PERSON" }).type).toBe("other");
@@ -357,27 +380,26 @@ describe("toQuizOrientation()", () => {
   });
 
   describe("given packed text on any type", () => {
-    it.each([
-      "IDENTITY",
-      "PARTY",
-      "IDEOLOGY",
-    ])("reads a packed name on an identity, a party and an ideology alike: %s", (type) => {
-      expect(
-        read({
-          type,
-          generalName:
-            '{"m":"Liberał","f":"Liberałka","slogan":"Wolność!","websiteUrl":"https://example.com","isOfficial":true,"isHidden":true}',
-        }),
-      ).toEqual({
-        id: "a",
-        type: type.toLowerCase(),
-        nameForms: { masculine: "Liberał", feminine: "Liberałka" },
-        slogan: "Wolność!",
-        websiteUrl: "https://example.com",
-        isOfficial: true,
-        isHidden: true,
-      });
-    });
+    it.each(["IDENTITY", "PARTY", "IDEOLOGY"])(
+      "reads a packed name on an identity, a party and an ideology alike: %s",
+      (type) => {
+        expect(
+          read({
+            type,
+            generalName:
+              '{"m":"Liberał","f":"Liberałka","slogan":"Wolność!","websiteUrl":"https://example.com","isOfficial":true,"isHidden":true}',
+          }),
+        ).toEqual({
+          id: "a",
+          type: type.toLowerCase(),
+          nameForms: { masculine: "Liberał", feminine: "Liberałka" },
+          slogan: "Wolność!",
+          websiteUrl: "https://example.com",
+          isOfficial: true,
+          isHidden: true,
+        });
+      },
+    );
 
     it("ignores keys it does not know", () => {
       expect(
@@ -494,25 +516,18 @@ describe("toQuizOrientation()", () => {
       expect(read({ color: "#B5123F" }).color).toBe("#B5123F");
     });
 
-    it.each([
-      undefined,
-      null,
-      "",
-      "red",
-      "#12345",
-      "var(--gi-primary)",
-    ])("drops a missing or invalid colour: %j", (color) => {
-      expect(read({ color }).color).toBeUndefined();
-    });
+    it.each([undefined, null, "", "red", "#12345", "var(--gi-primary)"])(
+      "drops a missing or invalid colour: %j",
+      (color) => {
+        expect(read({ color }).color).toBeUndefined();
+      },
+    );
 
-    it.each([
-      "#FFF",
-      "#fff",
-      "#FFFFFF",
-      "#ffffff",
-      "#FfFfFf",
-    ])("drops white in any spelling: %s", (color) => {
-      expect(read({ color }).color).toBeUndefined();
-    });
+    it.each(["#FFF", "#fff", "#FFFFFF", "#ffffff", "#FfFfFf"])(
+      "drops white in any spelling: %s",
+      (color) => {
+        expect(read({ color }).color).toBeUndefined();
+      },
+    );
   });
 });

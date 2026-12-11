@@ -156,7 +156,7 @@ describe("<SurveyQuestionnaireEmailCapture />", () => {
       type("biuro@mypolitics.pl");
       fireEvent.click(getBox());
 
-      const stored = sessionStorage.getItem(getSessionStorageKey(survey.id));
+      const stored = localStorage.getItem(getSessionStorageKey(survey.id));
 
       expect(stored).not.toBeNull();
       expect(stored).not.toContain("biuro");

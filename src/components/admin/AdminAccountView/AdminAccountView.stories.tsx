@@ -4,7 +4,10 @@ import { fn } from "storybook/test";
 
 import type {
   AccountAuditEntry,
+  AccountSession,
+  AccountSignIn,
   AdminAccount,
+  AdminAccountActivityState,
   AdminAccountHistoryState,
 } from "@/types/admin";
 
@@ -20,7 +23,40 @@ const ACCOUNT: AdminAccount = {
   emailVerified: true,
   mfaEnabled: true,
   createdAt: "2026-03-04",
+  lastSignIn: { method: "google", signedInAt: "2026-12-08T07:45:00.000Z" },
 };
+
+// What the API records of a sign-in: the way and the moment, no address.
+const SIGN_INS: AccountSignIn[] = [
+  { method: "google", signedInAt: "2026-12-08T07:45:00.000Z" },
+  { method: "password", signedInAt: "2026-12-05T18:20:00.000Z" },
+  { method: "google", signedInAt: "2026-12-01T09:30:00.000Z" },
+];
+
+// The last session is older than the record of its start.
+const SESSIONS: AccountSession[] = [
+  {
+    id: "s1",
+    method: "google",
+    startedAt: "2026-12-08T07:45:00.000Z",
+    expiresAt: "2027-01-07T07:45:00.000Z",
+  },
+  {
+    id: "s2",
+    method: "password",
+    startedAt: "2026-12-05T18:20:00.000Z",
+    expiresAt: "2027-01-04T18:20:00.000Z",
+  },
+  { id: "s3", method: "google", expiresAt: "2026-12-20T10:00:00.000Z" },
+];
+
+const activity = <Item,>(
+  items: Item[],
+  totalPages = 1,
+): AdminAccountActivityState<Item> => ({
+  kind: "ready",
+  page: { items, page: 1, totalPages },
+});
 
 const NAMES = {
   admin: "Jan Kowalski",
@@ -65,14 +101,14 @@ const EVERY_ACTION = [
     reason: "Wyjaśnione z autorką.",
   }),
   entry("e3", "2026-12-03T16:20:00.000Z", {
-    action: "SURVEY_APPROVED",
+    action: "SURVEY_PUBLISHED",
     actorAccountId: "a1",
     targetAccountId: "author",
     surveyId: "s1",
     reason: "Zgodny z zasadami myPolitics.",
   }),
   entry("e4", "2026-12-02T11:05:00.000Z", {
-    action: "SURVEY_RETURNED_TO_DRAFT",
+    action: "SURVEY_SENT_BACK_FOR_FIXES",
     actorAccountId: "a1",
     targetAccountId: "author",
     surveyId: "s2",
@@ -114,11 +150,17 @@ const meta: Meta<typeof AdminAccountView> = {
   args: {
     state: { kind: "ready", account: ACCOUNT },
     history: history(EVERY_ACTION.slice(2, 6), 3),
+    signIns: activity(SIGN_INS),
+    sessions: activity(SESSIONS),
     isOwn: false,
     onRetry: fn(),
     onOpen: fn(),
     onHistoryPageChange: fn(),
     onHistoryRetry: fn(),
+    onSignInsPageChange: fn(),
+    onSignInsRetry: fn(),
+    onSessionsPageChange: fn(),
+    onSessionsRetry: fn(),
   },
 };
 
@@ -141,6 +183,29 @@ export const Suspended: Story = {
     },
     notice: "suspend",
   },
+};
+
+export const MorePagesOfActivity: Story = {
+  args: { signIns: activity(SIGN_INS, 4), sessions: activity(SESSIONS, 2) },
+};
+
+export const NoActivity: Story = {
+  args: {
+    state: {
+      kind: "ready",
+      account: { ...ACCOUNT, lastSignIn: undefined },
+    },
+    signIns: activity([]),
+    sessions: activity([]),
+  },
+};
+
+export const ActivityLoading: Story = {
+  args: { signIns: { kind: "loading" }, sessions: { kind: "loading" } },
+};
+
+export const ActivityFailed: Story = {
+  args: { signIns: { kind: "failed" }, sessions: { kind: "failed" } },
 };
 
 export const OwnAccount: Story = { args: { isOwn: true } };

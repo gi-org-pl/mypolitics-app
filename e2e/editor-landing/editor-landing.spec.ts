@@ -1,0 +1,117 @@
+import { expect, type Page, test } from "@playwright/test";
+
+import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
+import { openPage } from "../layout/openPage";
+
+startWithDecidedConsent();
+
+// The landing pages of the quiz editor: the general one and one for each kind
+// of author, each with its band, its example quizzes, how a quiz is made and
+// the start of a new quiz. Signing in before the new quiz is
+// ../account/create-quiz-sign-in.spec.ts.
+const PAGES = [
+  {
+    path: "/tworz",
+    title: "Stwórz własny quiz | myPolitics",
+    heading: "Twój quiz na myPolitics",
+  },
+  {
+    path: "/tworz/organizacje",
+    title: "Quiz dla organizacji | myPolitics",
+    heading: "Quiz dla Waszej organizacji",
+  },
+  {
+    path: "/tworz/tworcy",
+    title: "Quiz dla twórców | myPolitics",
+    heading: "Quiz dla Twoich odbiorców",
+  },
+  {
+    path: "/tworz/rady-mlodziezowe",
+    title: "Quiz dla rady młodzieżowej | myPolitics",
+    heading: "Quiz dla młodzieżowej rady",
+  },
+  {
+    path: "/tworz/nauczyciele",
+    title: "Quiz na lekcję | myPolitics",
+    heading: "Quiz na Twoją lekcję",
+  },
+];
+const CREATE = "Stwórz quiz";
+const SIGN_IN_DIALOG = "Najpierw zaloguj się";
+const STEPS = "Quiz w czterech krokach";
+const NARROW_WINDOW = { width: 360, height: 740 };
+
+const getTitle = (page: Page, name: string) =>
+  page.getByRole("heading", { level: 1, name });
+
+const expectNoSideScroll = async (page: Page) => {
+  const { scrollWidth, clientWidth } = await page.evaluate(() => ({
+    scrollWidth: document.documentElement.scrollWidth,
+    clientWidth: document.documentElement.clientWidth,
+  }));
+
+  expect(scrollWidth).toBeLessThanOrEqual(clientWidth);
+};
+
+test.describe("Feature: The landing pages of the quiz editor", () => {
+  for (const landing of PAGES) {
+    test(`Scenario: A visitor reads ${landing.path} on a phone`, async ({
+      page,
+    }) => {
+      await test.step(`Given a visitor opens ${landing.path} on a phone`, async () => {
+        await page.setViewportSize(NARROW_WINDOW);
+        await openPage(page, landing.path);
+      });
+
+      await test.step("Then they see the page's band with the start, the steps of a quiz, and no side scroll", async () => {
+        await expect(page).toHaveTitle(landing.title);
+        await expect(getTitle(page, landing.heading)).toBeVisible();
+        await expect(
+          page.getByRole("main").getByRole("link", { name: CREATE }).first(),
+        ).toBeVisible();
+        await expect(page.getByRole("region", { name: STEPS })).toBeAttached();
+        await expectNoSideScroll(page);
+      });
+    });
+  }
+
+  test("Scenario: A teacher finds their page from the general one and starts a quiz", async ({
+    page,
+  }) => {
+    await test.step("Given a signed-out visitor on the general landing page", async () => {
+      await page.setViewportSize({ width: 1280, height: 900 });
+      await openPage(page, "/tworz");
+    });
+
+    await test.step("When they follow the teachers' card", async () => {
+      await page
+        .getByRole("region", { name: "Dla kogo" })
+        .getByRole("link", { name: /^Nauczyciele/ })
+        .click();
+    });
+
+    await test.step("Then the teachers' page opens with its example quizzes", async () => {
+      await expect(page).toHaveURL("/tworz/nauczyciele");
+      await expect(getTitle(page, "Quiz na Twoją lekcję")).toBeVisible();
+      await expect(
+        page
+          .getByRole("region", { name: "Pomysły na lekcję" })
+          .getByRole("heading", { name: "Kim jesteś w „Lalce”?" }),
+      ).toBeVisible();
+    });
+
+    await test.step(`When they press "${CREATE}" in the band`, async () => {
+      await page
+        .getByRole("main")
+        .getByRole("link", { name: CREATE })
+        .first()
+        .click();
+    });
+
+    await test.step("Then a dialog asks them to sign in first", async () => {
+      await expect(
+        page.getByRole("dialog", { name: SIGN_IN_DIALOG }),
+      ).toBeVisible();
+    });
+  });
+});

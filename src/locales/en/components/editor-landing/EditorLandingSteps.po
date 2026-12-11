@@ -1,0 +1,50 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Wklejasz nasze polecenie do ChatGPT, Claude albo Gemini i piszesz, o czym ma być quiz. AI układa pytania, wyniki i dopasowanie, a edytor robi z tego szkic."
+msgstr "You paste our instruction into ChatGPT, Claude or Gemini and say what the quiz should be about. AI writes the questions, results and matching, and the editor turns them into a draft."
+
+msgid "Sprawdzamy, czy pytania są rzeczowe i nikogo nie obrażają. Zwykle trwa to do 3 dni."
+msgstr "We check that the questions are factual and offend no one. It usually takes up to 3 days."
+
+#~ msgid "Quiz dostaje własny adres. Do rozwiązania nie trzeba zakładać konta."
+#~ msgstr ""
+
+msgid "Opisz pomysł"
+msgstr "Describe your idea"
+
+msgid "Popraw, co chcesz"
+msgstr "Change what you want"
+
+msgid "Quiz w czterech krokach"
+msgstr "A quiz in four steps"
+
+msgid "Ułóż stronę wyniku"
+msgstr "Lay out the result page"
+
+msgid "Wyślij link"
+msgstr "Send the link"
+
+msgid "Po sprawdzeniu quiz dostaje własny adres na myPolitics. Wysyłasz link, a każdy rozwiązuje quiz bez zakładania konta."
+msgstr "Once reviewed, the quiz gets its own address on myPolitics. You send the link, and anyone takes the quiz without an account."
+
+#~ msgid "Wyślij do sprawdzenia"
+#~ msgstr "Send for review"
+
+#~ msgid "Przed publikacją sprawdzamy, czy pytania są rzeczowe i nikogo nie obrażają. Zwykle trwa to do 3 dni."
+#~ msgstr ""
+
+#~ msgid "Po sprawdzeniu quiz jest gotowy do rozwiązania - bez zakładania konta."
+#~ msgstr "Once checked, the quiz is ready to take - with no account needed."
+
+msgid "Osie, ranking, kompas albo archetyp: wybierasz moduły, a wynik liczy się sam."
+msgstr "Axes, a ranking, a compass or an archetype: you pick the modules, and the result is scored by itself."
+
+msgid "Zmieniasz treść pytań i decydujesz, który wynik wspiera każda odpowiedź."
+msgstr "You change the questions and decide which result each answer supports."

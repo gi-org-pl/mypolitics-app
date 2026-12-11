@@ -22,16 +22,16 @@ describe("isBehindDialog()", () => {
     expect(isBehindDialog(list)).toBe(false);
   });
 
-  it.each([
-    ["dialog"],
-    ["alertdialog"],
-  ])("is true with a %s open elsewhere", (role) => {
-    const list = add("<ul></ul>");
+  it.each([["dialog"], ["alertdialog"]])(
+    "is true with a %s open elsewhere",
+    (role) => {
+      const list = add("<ul></ul>");
 
-    add(`<div role="${role}"></div>`);
+      add(`<div role="${role}"></div>`);
 
-    expect(isBehindDialog(list)).toBe(true);
-  });
+      expect(isBehindDialog(list)).toBe(true);
+    },
+  );
 
   it("is false for a list inside the open dialog", () => {
     const dialog = add('<div role="dialog"><ul></ul></div>');

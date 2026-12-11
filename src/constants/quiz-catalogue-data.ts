@@ -206,14 +206,16 @@ export const QUIZ_CATALOGUE_DATA: Record<string, QuizCatalogueData> = {
     minutes: 16,
     publishedAt: "2023-09-11T21:40:17.010Z",
     colors: [
-      "#9C27B0",
-      "#673AB7",
-      "#3F51B5",
-      "#2196F3",
-      "#607D8B",
-      "#4CAF50",
-      "#F44336",
-      "#03A9F4",
+      "#B29C4C",
+      "#8D6D48",
+      "#4C93B2",
+      "#48648D",
+      "#4E488D",
+      "#B24C77",
+      "#B24C4C",
+      "#4C75B2",
+      "#4CB2A0",
+      "#854CB2",
       "#0E223D",
       "#012B7F",
       "#45596B",
@@ -225,65 +227,65 @@ export const QUIZ_CATALOGUE_DATA: Record<string, QuizCatalogueData> = {
     orientations: [
       {
         name: "Liberalizm",
-        color: "#9c27b0",
+        color: "#B29C4C",
       },
       {
         name: "Libertarianizm",
-        color: "#673ab7",
+        color: "#8D6D48",
       },
       {
         name: "Konserwatyzmy liberalizm",
-        color: "#3f51b5",
+        color: "#4C93B2",
       },
       {
         name: "Konserwatyzm",
-        color: "#2196f3",
+        color: "#48648D",
       },
       {
         name: "Nacjonalizm",
-        color: "#607d8b",
+        color: "#4E488D",
       },
       {
         name: "Socjalliberalizm",
-        color: "#4caf50",
+        color: "#B24C77",
       },
       {
         name: "Socjaldemokracja",
-        color: "#f44336",
+        color: "#B24C4C",
       },
       {
         name: "Gospodarcza prawica",
-        color: "#9c27b0",
+        color: "#4C75B2",
         imageUrl:
           "https://files.mypolitics.pl/frontend/public/icons/1696352330407-right-3.jpg",
       },
       {
         name: "Obyczajowa prawica",
-        color: "#9c27b0",
+        color: "#4CB2A0",
         imageUrl:
           "https://files.mypolitics.pl/frontend/public/icons/1696352229033-2486.png",
       },
       {
         name: "Prawica",
-        color: "#03a9f4",
+        color: "#4C75B2",
         imageUrl:
           "https://files.mypolitics.pl/frontend/public/icons/1696352265804-right-3.jpg",
       },
       {
         name: "Gospodarcza lewica",
-        color: "#9c27b0",
+        color: "#B24C4C",
         imageUrl:
           "https://files.mypolitics.pl/frontend/public/icons/1696352300656-sf_c3.jpg",
       },
       {
         name: "Obyczajowa lewica",
-        color: "#9c27b0",
+        color: "#854CB2",
         imageUrl:
           "https://files.mypolitics.pl/frontend/public/icons/1696352309638-pobrane.png",
       },
       {
         name: "Lewica",
-        color: "#03a9f4",
+        color: "#B24C4C",
         imageUrl:
           "https://files.mypolitics.pl/frontend/public/icons/1696352337411-sf_c3.jpg",
       },
@@ -401,11 +403,11 @@ export const QUIZ_CATALOGUE_DATA: Record<string, QuizCatalogueData> = {
     minutes: 10,
     publishedAt: "2024-05-20T19:03:32.277Z",
     colors: [
-      "#D7C314",
-      "#F44336",
-      "#3F51B5",
-      "#03A9F4",
-      "#795548",
+      "#4C75B2",
+      "#8D4848",
+      "#48648D",
+      "#4CB2A0",
+      "#B24C4C",
       "#133970",
       "#D5213D",
       "#081325",
@@ -418,31 +420,31 @@ export const QUIZ_CATALOGUE_DATA: Record<string, QuizCatalogueData> = {
     orientations: [
       {
         name: "Pro-Euro",
-        color: "#d7c314",
+        color: "#4C75B2",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics2/public-pro_euro_762c7f1d08.png",
       },
       {
         name: "Anty-Euro",
-        color: "#f44336",
+        color: "#8D4848",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics2/public-anty_euro_f4e4da13d0.png",
       },
       {
         name: "Federalizm",
-        color: "#3f51b5",
+        color: "#48648D",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics2/public-federacja_c96aac7bff.png",
       },
       {
         name: "Paneuropeizm",
-        color: "#03a9f4",
+        color: "#4CB2A0",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics2/public-paneuropeizm_9e054c64de.png",
       },
       {
         name: "Eurosceptycyzm",
-        color: "#795548",
+        color: "#B24C4C",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics2/public-eurosceptyzm_8a826bb682.png",
       },
@@ -495,81 +497,82 @@ export const QUIZ_CATALOGUE_DATA: Record<string, QuizCatalogueData> = {
     minutes: 13,
     publishedAt: "2021-03-14T00:44:34.233Z",
     colors: [
-      "#009688",
-      "#F44336",
-      "#03A9F4",
-      "#E91E63",
-      "#4CAF50",
-      "#FF9800",
-      "#FF1D10",
-      "#FFEB3B",
-      "#757575",
+      "#4CB25C",
+      "#B24C4C",
+      "#854CB2",
+      "#4CB2A0",
+      "#7FB24C",
+      "#6D6875",
+      "#8D4848",
+      "#B29C4C",
+      "#488D53",
+      "#4C75B2",
     ],
     resultKinds: ["ideology", "party"],
     orientations: [
       {
         name: "Leseferyzm",
-        color: "#009688",
+        color: "#4CB25C",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1615683215525-leseferyzm.png",
       },
       {
         name: "Interwencjonizm",
-        color: "#f44336",
+        color: "#B24C4C",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1615683236442-bank.png",
       },
       {
         name: "Progresywizm",
-        color: "#03a9f4",
+        color: "#854CB2",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1615683344692-progress.png",
       },
       {
         name: "Tradycjonalizm",
-        color: "#e91e63",
+        color: "#4CB2A0",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1615683365227-balance.png",
       },
       {
         name: "Ekologia",
-        color: "#4caf50",
+        color: "#7FB24C",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1615683500103-ecologism.png",
       },
       {
         name: "Industrializm",
-        color: "#ff9800",
+        color: "#6D6875",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1615683509013-industrialism.png",
       },
       {
         name: "DSA",
-        color: "#ff1d10",
+        color: "#8D4848",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1615684805107-desoc.png",
       },
       {
         name: "Libertarian Party",
-        color: "#ffeb3b",
+        color: "#B29C4C",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1615684860811-libertarian.png",
       },
       {
         name: "Green New Deal",
-        color: "#009688",
+        color: "#488D53",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1615684946854-gnde.png",
       },
       {
         name: "Partia Demokratyczna",
-        color: "#757575",
+        color: "#4C75B2",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1615683027714-democrat.png",
       },
       {
         name: "Partia Republikańska",
-        color: "#757575",
+        color: "#B24C4C",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1615683416151-republican.png",
       },
@@ -913,119 +916,127 @@ export const QUIZ_CATALOGUE_DATA: Record<string, QuizCatalogueData> = {
     minutes: 8,
     publishedAt: "2021-03-13T20:59:56.887Z",
     colors: [
-      "#F44336",
-      "#9C27B0",
-      "#607D8B",
-      "#3F51B5",
-      "#FFC0CB",
-      "#FFEB3B",
-      "#FF9800",
-      "#86C1F2",
-      "#673AB7",
-      "#A16E12",
-      "#009688",
-      "#03A9F4",
-      "#FFCA18",
-      "#012169",
-      "#8BC34A",
-      "#585858",
-      "#757575",
+      "#B24C4C",
+      "#7FB24C",
+      "#8D4848",
+      "#324C52",
+      "#4E488D",
+      "#6FB0CC",
+      "#4CB25C",
+      "#8D6D48",
+      "#854CB2",
+      "#4CB2A0",
+      "#B26B4C",
+      "#4C93B2",
+      "#6F94CC",
+      "#B29C4C",
+      "#4C75B2",
+      "#8D4865",
+      "#6FCCBB",
+      "#577590",
+      "#CC6FC3",
+      "#CC6F96",
+      "#8D7E48",
+      "#B2834C",
+      "#6D6875",
+      "#B24C77",
+      "#48648D",
     ],
     resultKinds: ["ideology", "party"],
     orientations: [
       {
         name: "Socjalizm",
-        color: "#f44336",
+        color: "#B24C4C",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1615669622599-socjalis%2520logo",
       },
       {
         name: "Leseferyzm",
-        color: "#9c27b0",
+        color: "#7FB24C",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1615669702193-leseferys",
       },
       {
         name: "Regulacjonizm",
-        color: "#f44336",
+        color: "#8D4848",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1615669770136-regulacjonizm",
       },
       {
         name: "Anarchizm",
-        color: "#607d8b",
+        color: "#324C52",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1615669851969-anarcha",
       },
       {
         name: "Autorytaryzm",
-        color: "#3f51b5",
+        color: "#4E488D",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1615669894412-10438.png",
       },
       {
         name: "Pacyfizm",
-        color: "#ffc0cb",
+        color: "#6FB0CC",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1615670105050-pacyfis",
       },
       {
         name: "Kapitalizm",
-        color: "#ffeb3b",
+        color: "#4CB25C",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1615670141196-kapitalizm",
       },
       {
         name: "Militaryzm",
-        color: "#ff9800",
+        color: "#8D6D48",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1615670253364-militaryzm",
       },
       {
         name: "Progresywizm",
-        color: "#86c1f2",
+        color: "#854CB2",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1615670503111-progres",
       },
       {
         name: "Tradycjonalizm",
-        color: "#673ab7",
+        color: "#4CB2A0",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1615670601119-31061.png",
       },
       {
         name: "Nacjonalizm",
-        color: "#a16e12",
+        color: "#B26B4C",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1615670650080-nacjonalis",
       },
       {
         name: "Kosmopolityzm",
-        color: "#009688",
+        color: "#4C93B2",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1615670723173-globalizm",
       },
       {
         name: "Demokracja",
-        color: "#03a9f4",
+        color: "#6F94CC",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1615670984725-83541.png",
       },
       {
         name: "Plan Balcerowicza",
-        color: "#ffca18",
+        color: "#B29C4C",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1615674251808-plan%2520balcerowicza.png",
       },
       {
         name: "Pro-Zachód",
-        color: "#012169",
+        color: "#4C75B2",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1615677310383-1200px-Flag_of_NATO.svg.png",
       },
       {
         name: "Pro - Wschód",
-        color: "#fffefc",
+        color: "#8D4865",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1615677723855-Warschauer_Pakt_470x246.png",
       },
@@ -1036,61 +1047,62 @@ export const QUIZ_CATALOGUE_DATA: Record<string, QuizCatalogueData> = {
     minutes: 11,
     publishedAt: "2021-04-07T10:05:31.069Z",
     colors: [
-      "#F44336",
-      "#2196F3",
-      "#FFEB3B",
-      "#FF5722",
-      "#03A9F4",
-      "#E91E63",
-      "#607D8B",
+      "#8D4848",
+      "#6FB0CC",
+      "#324C52",
+      "#B29C4C",
+      "#8D6D48",
+      "#4C93B2",
+      "#B24C4C",
+      "#6F488D",
     ],
     resultKinds: ["ideology"],
     orientations: [
       {
         name: "Imperializm",
-        color: "#f44336",
+        color: "#8D4848",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617790529112-Militaryzm.png",
       },
       {
         name: "Pacyfizm",
-        color: "#2196f3",
+        color: "#6FB0CC",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617790817204-Osiad%25C5%2582o%25C5%259B%25C4%2587%25202.png",
       },
       {
         name: "Rozwój Militarny",
-        color: "#000000",
+        color: "#324C52",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617790891955-Wojsko.png",
       },
       {
         name: "Rozwój gospodarczy",
-        color: "#ffeb3b",
+        color: "#B29C4C",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617791037622-Gospodarka.png",
       },
       {
         name: "Pro-Spartańskość",
-        color: "#ff5722",
+        color: "#8D6D48",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617791093313-Sparta.png",
       },
       {
         name: "Pro-Ateńskość",
-        color: "#03a9f4",
+        color: "#4C93B2",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617791317517-Ateny.png",
       },
       {
         name: "Pro-Rzymskość",
-        color: "#e91e63",
+        color: "#B24C4C",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617791167980-Rzym.png",
       },
       {
         name: "Pro-Kartagińskość",
-        color: "#607d8b",
+        color: "#6F488D",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617791193972-Kartagina.png",
       },
@@ -1101,111 +1113,113 @@ export const QUIZ_CATALOGUE_DATA: Record<string, QuizCatalogueData> = {
     minutes: 10,
     publishedAt: "2021-04-05T12:25:52.217Z",
     colors: [
-      "#F44336",
-      "#2196F3",
-      "#E91E63",
-      "#673AB7",
-      "#FF9800",
-      "#4CAF50",
-      "#795548",
-      "#009688",
-      "#FF5722",
-      "#8BC34A",
-      "#00BCD4",
-      "#FFC107",
-      "#607D8B",
-      "#3F51B5",
-      "#9C27B0",
+      "#8D5D48",
+      "#B24CA8",
+      "#B24C4C",
+      "#4C75B2",
+      "#B2834C",
+      "#488D53",
+      "#8A6D3B",
+      "#4CB2A0",
+      "#B24C77",
+      "#6FCCBB",
+      "#CC6F96",
+      "#4C93B2",
+      "#8D99AE",
+      "#324C52",
+      "#577590",
+      "#544CB2",
+      "#A36FCC",
     ],
     resultKinds: ["ideology"],
     orientations: [
       {
         name: "Boomeryzm",
-        color: "#f44336",
+        color: "#8D5D48",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634660893-boomeryzm.png",
       },
       {
         name: "Zoomeryzm",
-        color: "#2196f3",
+        color: "#B24CA8",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634671648-zoomeryzm.png",
       },
       {
         name: "Patriotyzm",
-        color: "#e91e63",
+        color: "#B24C4C",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634681215-patriotyzm.png",
       },
       {
         name: "Internacjonalizm",
-        color: "#673ab7",
+        color: "#4C75B2",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634689338-internacjonalizm.png",
       },
       {
         name: "Radiówkowizm",
-        color: "#ff9800",
+        color: "#B2834C",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634699622-radi%25C3%25B3wkowizm.png",
       },
       {
         name: "Koneseryzm",
-        color: "#4caf50",
+        color: "#488D53",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634708476-koneseryzm.png",
       },
       {
         name: "Klasycyzm",
-        color: "#795548",
+        color: "#8A6D3B",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634716700-klasycyzm.png",
       },
       {
         name: "Nowomuzycyzm",
-        color: "#009688",
+        color: "#4CB2A0",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634725801-nowomuzycyzm.png",
       },
       {
         name: "Umcy-umcyzm",
-        color: "#ff5722",
+        color: "#B24C77",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634734894-umcyumcyzm.png",
       },
       {
         name: "Chillizm",
-        color: "#8bc34a",
+        color: "#6FCCBB",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634744359-Chillizm.png",
       },
       {
         name: "Discopolowiec",
-        color: "#f44336",
+        color: "#CC6F96",
       },
       {
         name: "Częstosłuchacyzm",
-        color: "#00bcd4",
+        color: "#4C93B2",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634755427-cz%25C4%2599stos%25C5%2582uchacyzm.png",
       },
       {
         name: "Rzadkosłuchacyzm",
-        color: "#ffc107",
+        color: "#8D99AE",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634763660-rzadkos%25C5%2582uchacyzm.png",
       },
       {
         name: "Wojownik",
-        color: "#000000",
+        color: "#324C52",
       },
       {
         name: "Kaseciarz",
-        color: "#607d8b",
+        color: "#577590",
       },
       {
         name: "Kolekcjoner",
-        color: "#3f51b5",
+        color: "#544CB2",
       },
     ],
   },
@@ -1214,18 +1228,21 @@ export const QUIZ_CATALOGUE_DATA: Record<string, QuizCatalogueData> = {
     minutes: 9,
     publishedAt: "2021-04-03T09:51:53.701Z",
     colors: [
-      "#CCCCCC",
-      "#444444",
-      "#FF9800",
-      "#E91E63",
-      "#009688",
-      "#FF0000",
-      "#2196F3",
-      "#00BCD4",
-      "#673AB7",
-      "#CECDCD",
-      "#8BC34A",
-      "#CF9595",
+      "#6FB0CC",
+      "#B24C77",
+      "#B29C4C",
+      "#6D6875",
+      "#8D7E48",
+      "#8D99AE",
+      "#6F94CC",
+      "#8D4848",
+      "#4CB25C",
+      "#48648D",
+      "#A36FCC",
+      "#8A6D3B",
+      "#324C52",
+      "#6FCC7E",
+      "#CC6F6F",
       "#CC6F96",
       "#B24C4C",
       "#CCA16F",
@@ -1237,91 +1254,91 @@ export const QUIZ_CATALOGUE_DATA: Record<string, QuizCatalogueData> = {
     orientations: [
       {
         name: "Czystość",
-        color: "#cccccc",
+        color: "#6FB0CC",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617577617617-lily.png",
       },
       {
         name: "Rozpusta",
-        color: "#444444",
+        color: "#B24C77",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617577590521-seks.png",
       },
       {
         name: "Samokontrola",
-        color: "#ff9800",
+        color: "#B29C4C",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617449008870-control.png",
       },
       {
         name: "Uzależnienie",
-        color: "#e91e63",
+        color: "#6D6875",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617449175307-loss.png",
       },
       {
         name: "Rogacz",
-        color: "#009688",
+        color: "#8D7E48",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617449412747-rogacz.png",
       },
       {
         name: "Incel",
-        color: "#009688",
+        color: "#8D99AE",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617450698121-incel.png",
       },
       {
         name: "Biały rycerz",
-        color: "#000000",
+        color: "#6F94CC",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617451551956-white%2520knight.png",
       },
       {
         name: "Pogarda dla kobiet",
-        color: "#ff0000",
+        color: "#8D4848",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617565253781-disrespect.png",
       },
       {
         name: "Szacunek dla kobiet",
-        color: "#2196f3",
+        color: "#4CB25C",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617565245007-rispect.png",
       },
       {
         name: "Męskość",
-        color: "#00bcd4",
+        color: "#48648D",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617568075621-masculinity.png",
       },
       {
         name: "Zniewieścienie",
-        color: "#673ab7",
+        color: "#A36FCC",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617568216761-masculinity.png",
       },
       {
         name: "Dżentelmen",
-        color: "#cecdcd",
+        color: "#8A6D3B",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617576474021-gentleman.png",
       },
       {
         name: "Uliczny wojownik",
-        color: "#444444",
+        color: "#324C52",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617653263036-fighter.png",
       },
       {
         name: "Pacyfista",
-        color: "#8bc34a",
+        color: "#6FCC7E",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617653389299-pacyfista.png",
       },
       {
         name: "Prolife",
-        color: "#cf9595",
+        color: "#CC6F6F",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617653599073-fetus.png",
       },
@@ -1338,102 +1355,104 @@ export const QUIZ_CATALOGUE_DATA: Record<string, QuizCatalogueData> = {
     minutes: 14,
     publishedAt: "2021-04-06T20:50:47.326Z",
     colors: [
-      "#8BC34A",
-      "#E91E63",
-      "#9C27B0",
-      "#FFC107",
-      "#FF9800",
-      "#F44336",
-      "#4CAF50",
-      "#FF5722",
-      "#3F51B5",
-      "#009688",
-      "#03A9F4",
-      "#795548",
+      "#8A6D3B",
+      "#A36FCC",
+      "#B29C4C",
+      "#CC6F96",
+      "#6F94CC",
+      "#577590",
+      "#B24C4C",
+      "#8D99AE",
+      "#324C52",
+      "#48648D",
+      "#4CB2A0",
+      "#B24C77",
+      "#8D7E48",
+      "#6F488D",
     ],
     resultKinds: ["ideology"],
     orientations: [
       {
         name: "Materializm",
-        color: "#8bc34a",
+        color: "#8A6D3B",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617742411127-testfil.jpg",
       },
       {
         name: "Spirytyzm",
-        color: "#e91e63",
+        color: "#A36FCC",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617742563853-testfil2.jpg",
       },
       {
         name: "Egoizm",
-        color: "#9c27b0",
+        color: "#B29C4C",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617742729365-testfil3.jpg",
       },
       {
         name: "Altruizm",
-        color: "#ffc107",
+        color: "#CC6F96",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617742863301-testfil4.jpg",
       },
       {
         name: "Idealizm",
-        color: "#ff9800",
+        color: "#6F94CC",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617742968395-testfil5.jpg",
       },
       {
         name: "Pragmatyzm",
-        color: "#9c27b0",
+        color: "#577590",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617743129770-testfil6.jpg",
       },
       {
         name: "Hedonizm",
-        color: "#f44336",
+        color: "#B24C4C",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617743243604-testfil7.jpg",
       },
       {
         name: "Ascetyzm",
-        color: "#4caf50",
+        color: "#8D99AE",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617745656411-testfil8.jpg",
       },
       {
         name: "Nihilizm",
-        color: "#000000",
+        color: "#324C52",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617745702838-testfil9.jpg",
       },
       {
         name: "Moralizm",
-        color: "#ff5722",
+        color: "#48648D",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617745711855-testfil10.jpg",
       },
       {
         name: "Racjonalizm",
-        color: "#3f51b5",
+        color: "#4CB2A0",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617745766755-testfil11.jpg",
       },
       {
         name: "Romantyzm",
-        color: "#009688",
+        color: "#B24C77",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617745821529-testfil12.jpg",
       },
       {
         name: "Sceptycyzm",
-        color: "#03a9f4",
+        color: "#8D7E48",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617745854178-testfil13.jpg",
       },
       {
         name: "Absolutyzm",
-        color: "#795548",
+        color: "#6F488D",
         imageUrl:
           "https://files.mypolitics.pl/mypolitics-3/public/icons/1617745862003-testfil14.jpg",
       },

@@ -14,14 +14,12 @@ describe("getLegacyRedirectTarget()", () => {
     expect(getLegacyRedirectTarget(address)).toBe(target);
   });
 
-  it.each([
-    "/rules/",
-    "/rules//",
-    "/RULES",
-    "/Rules/",
-  ])("finds it for %s, as the router matches it", (address) => {
-    expect(getLegacyRedirectTarget(address)).toBe(PATHS.terms);
-  });
+  it.each(["/rules/", "/rules//", "/RULES", "/Rules/"])(
+    "finds it for %s, as the router matches it",
+    (address) => {
+      expect(getLegacyRedirectTarget(address)).toBe(PATHS.terms);
+    },
+  );
 
   it.each(["/old", "/", ""])("finds nothing for %j", (address) => {
     expect(getLegacyRedirectTarget(address)).toBeUndefined();

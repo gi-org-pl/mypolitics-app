@@ -6,24 +6,25 @@ API (`api.mypolitics.pl`). It is not part of the app's code: once the API serves
 
 ## What is here
 
-| File | What it is |
-|---|---|
-| `index.ts` | The only entry. `TEMPORARY_RESULT_MODULE_LISTS` (the result-module lists by quiz slug) and `loadTemporaryMockedQuizzes` (loads the registry below: in a build with `VITE_QUIZ_MOCKS=true` for the mock of whole quizzes, and in every build for the landing pages of the quizzes that are not in the API yet - `getTemporaryQuizSurvey`, #538 - which shows them and starts them in the legacy app) |
-| `result-modules-<slug>.ts` | The result-module list of one quiz, each record the body of `POST /v1/survey/{surveyId}/result-sections` plus its `id` |
-| `mocked-quizzes.ts` | `TEMPORARY_MOCKED_QUIZZES`: the quizzes the mock of whole quizzes serves (`src/services/api/utils/mock/`), by slug, each with the loader of its bundle |
-| `orientation-avatars.ts` | `TEMPORARY_ORIENTATION_AVATARS`: the avatars the old quizzes get in place of their generic icons (#542), by slug, orientation type and Polish name. The generator writes each into the bundle as the orientation's `avatar` string; an orientation not named keeps its image (logos, photos, names no symbol fits) |
-| `orientation-colors.ts` | `TEMPORARY_ORIENTATION_COLORS`: the colours, as palette ids, of the orientations the old site gave none (#550) - the ideology flags of 600-pytan and the types of man of test-meskosci - by slug, orientation type and Polish name. The generator writes each as the orientation's `color` |
-| `quiz-bundle-<slug>.json` | The upload bundle of a quiz that is not in the API: `{ project, survey, axes, resultSections }`, the create bodies (`quizBundleSchema`). The mock serves it, and it is what gets uploaded. Generated - do not edit by hand |
-| `legacy-<slug>.json` | The old site's data a bundle is made from: `{ quiz, effects }`, the quiz-conversion-bot export and the effects read from the old GraphQL API |
-| `*.test.ts`, `*.fixtures.ts` | The tests of the data: the lists against the API's rules and the results they resolve to, every mocked quiz served end to end, the registry against `MOCKED_QUIZ_PROJECT_IDS`, and `imports.test.ts` |
+| File                         | What it is                                                                                                                                                                                                                                                                                                                                                                                                     |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `index.ts`                   | The only entry. `TEMPORARY_RESULT_MODULE_LISTS` (the result-module lists by quiz slug) and `loadTemporaryMockedQuizzes` (loads the registry below: in a build with `VITE_QUIZ_MOCKS=true` for the mock of whole quizzes, and in every build for the landing pages of the quizzes that are not in the API yet - `getTemporaryQuizSurvey`, #538 - which shows them and starts them in the legacy app)            |
+| `result-modules-<slug>.ts`   | The result-module list of one quiz, each record the body of `POST /v1/survey/{surveyId}/result-sections` plus its `id`                                                                                                                                                                                                                                                                                         |
+| `mocked-quizzes.ts`          | `TEMPORARY_MOCKED_QUIZZES`: the quizzes the mock of whole quizzes serves (`src/services/api/utils/mock/`), by slug, each with the loader of its bundle                                                                                                                                                                                                                                                         |
+| `orientation-avatars.ts`     | `TEMPORARY_ORIENTATION_AVATARS`: the avatars the old quizzes get in place of their generic icons (#542), by slug, orientation type and Polish name. The generator writes each into the bundle as the orientation's `avatar` string; an orientation not named keeps its image (logos, photos, names no symbol fits)                                                                                             |
+| `orientation-colors.ts`      | `TEMPORARY_ORIENTATION_COLORS`: the colours, as palette ids, of the orientations the old site gave none (#550) - the ideology flags of 600-pytan and the types of man of test-meskosci - and of every orientation drawn by an avatar in place of the old site's colour (#775), by slug, orientation type and Polish name; logos and photos keep theirs. The generator writes each as the orientation's `color` |
+| `quiz-descriptions.ts`       | `TEMPORARY_QUIZ_DESCRIPTIONS`: the descriptions the old quizzes lack or get rewritten (#775) - the quiz's own and its orientations', by slug, orientation type and Polish name. The generator writes them in Polish; the app ignores a description that only repeats the name                                                                                                                                  |
+| `quiz-bundle-<slug>.json`    | The upload bundle of a quiz that is not in the API: `{ project, survey, axes, resultSections }`, the create bodies (`quizBundleSchema`). The mock serves it, and it is what gets uploaded. Generated - do not edit by hand                                                                                                                                                                                     |
+| `legacy-<slug>.json`         | The old site's data a bundle is made from: `{ quiz, effects }`, the quiz-conversion-bot export and the effects read from the old GraphQL API                                                                                                                                                                                                                                                                   |
+| `*.test.ts`, `*.fixtures.ts` | The tests of the data: the lists against the API's rules and the results they resolve to, every mocked quiz served end to end, the registry against `MOCKED_QUIZ_PROJECT_IDS`, and `imports.test.ts`                                                                                                                                                                                                           |
 
-| Quiz (slug) | In the API | Data here |
-|---|---|---|
-| `mypolitics` (the identity quiz) | yes, without result sections | its list |
-| `prezydencki2025` (Prezydencki 2025) | yes, without result sections | its list |
-| `wyborczy-2023`, `warszawski-radar-wyborczy`, `eurowyborczy-2024`, `polityka-usa` | no | its list, its bundle (made from the list and the legacy data) and its legacy data |
-| `2137values`, `600-pytan`, `polskie-lata-90`, `kraje-starozytne` | no | the same |
-| `preferencje-muzyczne`, `test-meskosci`, `filozoficzny` | no | the same |
+| Quiz (slug)                                                                       | In the API                   | Data here                                                                         |
+| --------------------------------------------------------------------------------- | ---------------------------- | --------------------------------------------------------------------------------- |
+| `mypolitics` (the identity quiz)                                                  | yes, without result sections | its list                                                                          |
+| `prezydencki2025` (Prezydencki 2025)                                              | yes, without result sections | its list                                                                          |
+| `wyborczy-2023`, `warszawski-radar-wyborczy`, `eurowyborczy-2024`, `polityka-usa` | no                           | its list, its bundle (made from the list and the legacy data) and its legacy data |
+| `2137values`, `600-pytan`, `polskie-lata-90`, `kraje-starozytne`                  | no                           | the same                                                                          |
+| `preferencje-muzyczne`, `test-meskosci`, `filozoficzny`                           | no                           | the same                                                                          |
 
 `legacy-600-pytan.json` and `quiz-bundle-600-pytan.json` (625 questions, 209 orientations) are larger than the 1 MiB
 Biome formats, so `yarn lint:fix` leaves them as the generator writes them (`JSON.stringify` with two spaces); the test
@@ -49,7 +50,7 @@ yarn lint:fix
 
 The first command writes `quiz-bundle-<slug>.json` for every quiz in `TEMPORARY_MOCKED_QUIZZES`, from
 `legacy-<slug>.json`, the quiz's list, its avatars in `orientation-avatars.ts` (written with `toAvatarString`) and its colours in
-`orientation-colors.ts` (written as palette ids); an avatar or a colour for a name the quiz does not have throws. The second formats the bundles. Without the variable the same test fails
+`orientation-colors.ts` (written as palette ids) and its descriptions in `quiz-descriptions.ts`; an avatar, a colour or a description for a name the quiz does not have throws. The second formats the bundles. Without the variable the same test fails
 when a committed bundle is not what its sources give, so a list changed without regenerating its bundle fails CI.
 
 To add a mocked quiz: its `legacy-<slug>.json`, its `result-modules-<slug>.ts` (registered in

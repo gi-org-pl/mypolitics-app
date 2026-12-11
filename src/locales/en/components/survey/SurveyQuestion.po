@@ -1,0 +1,26 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+#. The word that ends the preview of an explanation: the preview is the explanation up to its first whole-word occurrence, e.g. 'Obraza uczuć religijnych to...'.
+msgctxt "survey question: explanation trigger phrase"
+msgid "to"
+msgstr "is"
+
+msgid "Sprawdź wyjaśnienie"
+msgstr "Check the explanation"
+
+#. Ends the one-line preview of an explanation, right after the trigger phrase, e.g. 'Obraza uczuć religijnych to...'.
+msgctxt "survey question: explanation preview ellipsis"
+msgid "..."
+msgstr "..."
+
+#. A word underlined in a quiz statement wherever it stands as a whole word. Translate it as the negation of the language.
+msgctxt "survey question: emphasised phrase"
+msgid "nie"
+msgstr "not"

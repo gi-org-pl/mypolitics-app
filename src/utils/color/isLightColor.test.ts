@@ -4,16 +4,12 @@ import { isLightColor } from "./isLightColor";
 
 describe("isLightColor()", () => {
   describe("given a light hex colour", () => {
-    it.each([
-      "#fff",
-      "#fffc",
-      "#ffe066",
-      "#FFE066",
-      "#ecf0f2ff",
-      "#36db8b",
-    ])("returns true for %s", (color) => {
-      expect(isLightColor(color)).toBe(true);
-    });
+    it.each(["#fff", "#fffc", "#ffe066", "#FFE066", "#ecf0f2ff", "#36db8b"])(
+      "returns true for %s",
+      (color) => {
+        expect(isLightColor(color)).toBe(true);
+      },
+    );
 
     it("trims the surrounding whitespace", () => {
       expect(isLightColor("  #ffe066\n")).toBe(true);
@@ -21,16 +17,12 @@ describe("isLightColor()", () => {
   });
 
   describe("given a dark or mid-tone hex colour", () => {
-    it.each([
-      "#000",
-      "#192430",
-      "#851c22",
-      "#b69d59",
-      "#9b51e0",
-      "#324c51",
-    ])("returns false for %s", (color) => {
-      expect(isLightColor(color)).toBe(false);
-    });
+    it.each(["#000", "#192430", "#851c22", "#b69d59", "#9b51e0", "#324c51"])(
+      "returns false for %s",
+      (color) => {
+        expect(isLightColor(color)).toBe(false);
+      },
+    );
   });
 
   describe("given a translucent hex colour", () => {

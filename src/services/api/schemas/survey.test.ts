@@ -21,6 +21,15 @@ const question = {
 };
 
 describe("surveyResponseSchema", () => {
+  describe("given a quiz without the keys that are only passed through", () => {
+    it("parses it with no orientations key", () => {
+      const parsed = surveyResponseSchema.parse({ questions: [] });
+
+      expect(parsed).toEqual({ questions: [] });
+      expect("orientations" in parsed).toBe(false);
+    });
+  });
+
   describe("given a quiz with every field", () => {
     it("accepts the fields that are read, as sent", () => {
       const survey = {
@@ -156,17 +165,15 @@ describe("surveyResponseSchema", () => {
       ).toBe(7.5);
     });
 
-    it.each([
-      [-1],
-      [Number.NaN],
-      ["10"],
-      [null],
-    ])("reads %j as absent", (averageFinishTime) => {
-      expect(
-        surveyResponseSchema.parse({ averageFinishTime, questions: [] })
-          .averageFinishTime,
-      ).toBeUndefined();
-    });
+    it.each([[-1], [Number.NaN], ["10"], [null]])(
+      "reads %j as absent",
+      (averageFinishTime) => {
+        expect(
+          surveyResponseSchema.parse({ averageFinishTime, questions: [] })
+            .averageFinishTime,
+        ).toBeUndefined();
+      },
+    );
   });
 });
 
@@ -219,16 +226,16 @@ describe("categoryResponseSchema", () => {
   });
 
   describe("given a weight that is not a number", () => {
-    it.each([
-      ["1.25"],
-      [null],
-      [Number.NaN],
-      [{}],
-    ])("reads %j as absent", (weight) => {
-      expect(categoryResponseSchema.parse({ id: "8fe79b1c", weight })).toEqual({
-        id: "8fe79b1c",
-      });
-    });
+    it.each([["1.25"], [null], [Number.NaN], [{}]])(
+      "reads %j as absent",
+      (weight) => {
+        expect(
+          categoryResponseSchema.parse({ id: "8fe79b1c", weight }),
+        ).toEqual({
+          id: "8fe79b1c",
+        });
+      },
+    );
   });
 
   describe("given no identifier", () => {
@@ -339,49 +346,40 @@ describe("questionResponseSchema", () => {
       });
     });
 
-    it.each([
-      [undefined],
-      [null],
-      [""],
-      [" \n\t "],
-      [7],
-    ])("reads the explanation %j as absent", (explanation) => {
-      expect(
-        questionResponseSchema.parse({
-          id: "30eb37ca",
-          text: "Stwierdzenie.",
-          explanation,
-        }),
-      ).toEqual({ id: "30eb37ca", text: "Stwierdzenie." });
-    });
+    it.each([[undefined], [null], [""], [" \n\t "], [7]])(
+      "reads the explanation %j as absent",
+      (explanation) => {
+        expect(
+          questionResponseSchema.parse({
+            id: "30eb37ca",
+            text: "Stwierdzenie.",
+            explanation,
+          }),
+        ).toEqual({ id: "30eb37ca", text: "Stwierdzenie." });
+      },
+    );
   });
 
   describe("given no identifier", () => {
-    it.each([
-      [undefined],
-      [null],
-      [""],
-      [7],
-    ])("does not accept the identifier %j", (id) => {
-      expect(
-        questionResponseSchema.safeParse({ ...question, id }).success,
-      ).toBe(false);
-    });
+    it.each([[undefined], [null], [""], [7]])(
+      "does not accept the identifier %j",
+      (id) => {
+        expect(
+          questionResponseSchema.safeParse({ ...question, id }).success,
+        ).toBe(false);
+      },
+    );
   });
 
   describe("given a statement that is missing, empty or only space", () => {
-    it.each([
-      [undefined],
-      [null],
-      [""],
-      [" \n\t "],
-      [7],
-      [{}],
-    ])("does not accept the statement %j", (text) => {
-      expect(
-        questionResponseSchema.safeParse({ ...question, text }).success,
-      ).toBe(false);
-    });
+    it.each([[undefined], [null], [""], [" \n\t "], [7], [{}]])(
+      "does not accept the statement %j",
+      (text) => {
+        expect(
+          questionResponseSchema.safeParse({ ...question, text }).success,
+        ).toBe(false);
+      },
+    );
   });
 
   describe("given a status", () => {
@@ -397,19 +395,14 @@ describe("questionResponseSchema", () => {
       ).toBe(true);
     });
 
-    it.each([
-      ["DRAFT"],
-      ["ARCHIVED"],
-      ["live"],
-      [""],
-      [7],
-      [false],
-      [{}],
-    ])("does not accept the status %j", (status) => {
-      expect(
-        questionResponseSchema.safeParse({ ...question, status }).success,
-      ).toBe(false);
-    });
+    it.each([["DRAFT"], ["ARCHIVED"], ["live"], [""], [7], [false], [{}]])(
+      "does not accept the status %j",
+      (status) => {
+        expect(
+          questionResponseSchema.safeParse({ ...question, status }).success,
+        ).toBe(false);
+      },
+    );
   });
 
   describe("given an answer type that is missing or unknown", () => {

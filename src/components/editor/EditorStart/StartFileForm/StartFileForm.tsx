@@ -4,15 +4,15 @@ import { type ChangeEvent, useId, useRef, useState } from "react";
 
 import { TALL_OUTLINED_BUTTON_CLASS_NAME } from "@/constants/button";
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
+import { readFileText } from "@/utils/file/readFileText";
 import {
   DRAFT_TEXT_PLACEHOLDER,
   FILE_ERROR_MESSAGES,
 } from "./StartFileForm.constants";
 import type { StartFileFormProps } from "./StartFileForm.types";
-import { readFileText } from "./utils/readFileText";
 
-// "Z pliku": a draft file saved by the editor ("Eksportuj"), chosen from the
-// disk or pasted as text, and why it cannot be read when it cannot.
+// A draft file the editor exported, chosen from the disk or pasted as text,
+// and why it cannot be read when it cannot.
 export const StartFileForm = ({
   text,
   fileName,

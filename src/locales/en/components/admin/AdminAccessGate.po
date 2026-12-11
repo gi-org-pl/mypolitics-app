@@ -1,0 +1,26 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Ta część jest dla administratorów i recenzentów myPolitics."
+msgstr "This part is for myPolitics admins and reviewers."
+
+msgid "Strona główna"
+msgstr "Home page"
+
+msgid "Zaloguj się przez Google"
+msgstr "Sign in with Google"
+
+msgid "Kontynuuj z Google"
+msgstr "Continue with Google"
+
+msgid "Uprawnienia administratora i recenzenta działają po zalogowaniu kontem Google fundacji."
+msgstr "Admin and reviewer rights work after signing in with the foundation's Google account."
+
+msgid "Brak dostępu"
+msgstr "No access"

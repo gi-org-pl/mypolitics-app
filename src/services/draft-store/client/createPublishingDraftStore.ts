@@ -1,7 +1,16 @@
-import { PUBLICATION_STATUS_TIMEOUT_MS } from "@/constants/draft-store";
+import {
+  EDITABLE_PUBLICATION_STATUSES,
+  PUBLICATION_STATUS_TIMEOUT_MS,
+  PUBLISHED_PUBLICATION_STATUSES,
+} from "@/constants/draft-store";
 import { applyRemoteStatus } from "@/services/draft-store/utils/publication/applyRemoteStatus";
+import { toLinkedPublication } from "@/services/draft-store/utils/publication/toLinkedPublication";
 import { withPublication } from "@/services/draft-store/utils/publication/withPublication";
-import type { DraftStoreResult, QuizDraftStore } from "@/types/draft-store";
+import type {
+  DraftStoreError,
+  DraftStoreResult,
+  QuizDraftStore,
+} from "@/types/draft-store";
 import type {
   DraftRemote,
   PublicationLink,
@@ -10,17 +19,22 @@ import type {
 } from "@/types/survey-publish";
 import { withTimeout } from "@/utils/async/withTimeout";
 
-// A send the API cannot take from this person yet: no session, an admin, or
-// a creator before API #436. The draft then waits for review in this
-// browser only, as it did before the editor talked to the API.
-const LOCAL_ONLY: RemoteError[] = ["signed-out", "admin", "forbidden"];
+// What a send the API did not take tells the editor. The draft stays a
+// draft in every case: a review exists only on the API, so nothing waits
+// for one in this browser alone. Any other refusal is "remote".
+const SEND_ERRORS: Partial<Record<RemoteError, DraftStoreError>> = {
+  language: "unsupported-language",
+  "signed-out": "signed-out", // a send needs an account
+  admin: "admin-account", // an admin's new survey would have no owner
+  "in-use": "in-use", // the API copy still uses what the draft removed
+};
 
 // The draft store of the editor once it talks to the API: the browser's
 // store stays the source of truth for every draft and its edits, and the API
 // gets a copy of a draft when it is sent for review. A link per draft
 // (`links`) remembers the copy. Opening a sent draft, and the list, read
-// the copy's status first: a returned quiz is a draft again, with the note;
-// an approved one is read-only.
+// the copy's status first: a quiz sent back, rejected or removed is a draft
+// again, with the reviewer's words; a published one is read-only.
 export const createPublishingDraftStore = (
   local: QuizDraftStore,
   remote: DraftRemote,
@@ -56,6 +70,31 @@ export const createPublishingDraftStore = (
   return {
     ...local,
 
+    // A draft that cannot be linked to its survey is not kept: unlinked,
+    // its next send would make a new survey instead of updating this one.
+    createLinked: async (draft, surveyId) => {
+      const created = await local.create(draft);
+
+      if (!created.ok) return created;
+
+      const link = toLinkedPublication(draft, surveyId);
+      const isLinked =
+        link !== undefined &&
+        (await links.put(link).then(
+          () => true,
+          () => false,
+        ));
+
+      if (isLinked) return created;
+
+      await local.remove(draft.id).catch(() => undefined);
+
+      return {
+        ok: false,
+        error: link ? "storage" : "unsupported-language",
+      };
+    },
+
     list: async () => {
       const known = await sync(await links.list().catch(() => []));
       const summaries = await local.list();
@@ -73,7 +112,9 @@ export const createPublishingDraftStore = (
       const [synced] = link ? await sync([link]) : [];
       const loaded = await local.load(id);
 
-      return loaded.ok && synced?.status === "approved"
+      return loaded.ok &&
+        synced &&
+        PUBLISHED_PUBLICATION_STATUSES.includes(synced.status)
         ? { ok: true, draft: { ...loaded.draft, status: "approved" } }
         : loaded;
     },
@@ -81,16 +122,34 @@ export const createPublishingDraftStore = (
     remove: async (id) => {
       const link = await readLink(id);
 
-      // A copy waiting for review is taken back, so it does not stay in the
-      // reviewers' queue with no draft behind it. The copy itself stays on
-      // the account: the API cannot delete a survey. A copy the API does not
-      // take back keeps the draft and its link, so deleting can be tried
-      // again; the list says the delete failed.
-      if (link?.status === "in_review") {
-        const withdrawn = await remote.withdraw(link).catch(() => undefined);
+      // A copy waiting for review is taken back first, and a copy that is a
+      // draft then - or was sent back for fixes - is deleted from the
+      // account, so it does not come back on the list as a draft of its own.
+      // A published, rejected or removed copy stays: the API keeps it. When
+      // the API cannot be reached, or does not take back a copy in review,
+      // the draft and its link stay, so deleting can be tried again; the
+      // list says the delete failed. When the API refuses the delete (the
+      // copy is no longer a draft, it is not this account's, or there is no
+      // session), the copy stays and the draft goes all the same - a retry
+      // would get the same answer.
+      let copy = link;
+
+      if (copy?.status === "in_review") {
+        const withdrawn = await remote.withdraw(copy).catch(() => undefined);
 
         if (!withdrawn?.ok)
           throw new Error("The copy in review was not taken back");
+
+        // Remembered at once, so a retry after a failed delete does not try
+        // to take back a copy that is a draft already.
+        copy = withdrawn.value;
+        await links.put(copy).catch(() => undefined);
+      }
+      if (copy && EDITABLE_PUBLICATION_STATUSES.includes(copy.status)) {
+        const removed = await remote.remove(copy).catch(() => undefined);
+
+        if (!removed || (!removed.ok && removed.error === "unreachable"))
+          throw new Error("The copy on the account was not deleted");
       }
       if (link) await links.remove(id).catch(() => undefined);
 
@@ -127,13 +186,7 @@ export const createPublishingDraftStore = (
       if (!sent.ok) {
         if (sent.link) await links.put(sent.link).catch(() => undefined);
 
-        if (LOCAL_ONLY.includes(sent.error))
-          return local.requestReview(id, expectedRevision);
-
-        return {
-          ok: false,
-          error: sent.error === "language" ? "unsupported-language" : "remote",
-        };
+        return { ok: false, error: SEND_ERRORS[sent.error] ?? "remote" };
       }
 
       await links.put(sent.value);

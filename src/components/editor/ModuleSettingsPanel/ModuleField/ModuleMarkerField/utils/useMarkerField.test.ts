@@ -62,22 +62,19 @@ describe("useMarkerField()", () => {
   });
 
   describe("when a place the key refuses is typed", () => {
-    it.each([
-      "150",
-      "abc",
-      "",
-      "2.5",
-      "-3",
-    ])("keeps the text, says it is refused and writes nothing for '%s'", (typed) => {
-      const onChange = vi.fn();
-      const { result } = renderHook(() => useMarkerField(50, onChange));
+    it.each(["150", "abc", "", "2.5", "-3"])(
+      "keeps the text, says it is refused and writes nothing for '%s'",
+      (typed) => {
+        const onChange = vi.fn();
+        const { result } = renderHook(() => useMarkerField(50, onChange));
 
-      act(() => result.current.onTextChange(typed));
+        act(() => result.current.onTextChange(typed));
 
-      expect(onChange).not.toHaveBeenCalled();
-      expect(result.current.text).toBe(typed);
-      expect(result.current.isRefused).toBe(true);
-    });
+        expect(onChange).not.toHaveBeenCalled();
+        expect(result.current.text).toBe(typed);
+        expect(result.current.isRefused).toBe(true);
+      },
+    );
 
     it("stops being refused once a place the key takes is typed", () => {
       const { result } = renderHook(() => useMarkerField(50, vi.fn()));

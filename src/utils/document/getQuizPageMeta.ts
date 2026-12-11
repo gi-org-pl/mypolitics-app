@@ -3,7 +3,7 @@ import { t } from "@lingui/core/macro";
 import type { MetaDescriptor } from "react-router";
 
 import { SITE_URL } from "@/constants/document";
-import { NOT_FOUND_HEAD, QUIZ_HEADS } from "@/constants/page-heads";
+import { QUIZ_HEADS } from "@/constants/page-heads";
 import { PATHS } from "@/constants/paths";
 import { QUIZ_PROJECT_IDS as QUIZ_PAGE_PROJECT_IDS } from "@/constants/quiz";
 import {
@@ -20,6 +20,7 @@ import { findQuizSlug } from "@/utils/survey/findQuizSlug";
 import { stripMessageTags } from "@/utils/text/stripMessageTags";
 
 import { getPageMeta } from "./getPageMeta";
+import { toMetaKey } from "./toMetaKey";
 import { toPageMeta } from "./toPageMeta";
 import { withParentMeta } from "./withParentMeta";
 
@@ -30,14 +31,17 @@ import { withParentMeta } from "./withParentMeta";
 // the page is about a quiz. A quiz of the home page without a page head of
 // its own (#538: its landing page is read from the temporary quiz data or the
 // home page) is named and described as the home page does, with the site's
-// share image. A slug of no quiz ends on the not-found page, so it gets the
-// head of that page and no structured data.
+// share image. Any other address may be a quiz of the community, which only
+// the browser reads (#837): until it does, the page has the head of the
+// site without its robots tag, and the page adds its title, canonical
+// address and robots tag once it knows the quiz, or the robots tag of the
+// not-found page when there is none.
 export const getQuizPageMeta = (
   slug: string | undefined,
   matches: ReadonlyArray<MetaMatch | undefined>,
 ): MetaDescriptor[] => {
   // Only a quiz with a page of its own has a head: a mocked quiz of the dev
-  // site is not one of them, and gets the head of the not-found page.
+  // site is not one of them, and gets the head of an unknown address.
   const knownSlug = findQuizSlug(slug, QUIZ_PAGE_PROJECT_IDS);
   const homeQuiz = findHomeQuiz(slug);
 
@@ -64,7 +68,9 @@ export const getQuizPageMeta = (
   }
 
   if (knownSlug === undefined) {
-    return getPageMeta({ head: NOT_FOUND_HEAD, noIndex: true }, matches);
+    return withParentMeta(matches, []).filter(
+      (descriptor) => toMetaKey(descriptor) !== "name:robots",
+    );
   }
 
   const head = QUIZ_HEADS[knownSlug];

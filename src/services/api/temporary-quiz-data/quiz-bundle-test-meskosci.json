@@ -27,9 +27,9 @@
           "pl": "Czystość"
         },
         "description": {
-          "pl": "Określa stopień obyczajowego purytanizmu."
+          "pl": "Biegun, na którym seks jest sprawą zarezerwowaną dla stałego związku, a obyczajowa powściągliwość - wartością. Im bliżej niego, tym bardziej purytańskie są Twoje odpowiedzi."
         },
-        "color": "#cccccc",
+        "color": "8",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617577617617-lily.png",
         "avatar": "1;3;1:30",
         "explanation": null,
@@ -44,7 +44,7 @@
         "description": {
           "pl": "Określa stopień w jakim nasze życie uzależnione jest od seksu"
         },
-        "color": "#444444",
+        "color": "26",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617577590521-seks.png",
         "avatar": "1;3;1:31",
         "explanation": null,
@@ -59,7 +59,7 @@
         "description": {
           "pl": "Stopień w jakim nasze myśli oraz instynkty są przez nas kontrolowane."
         },
-        "color": "#ff9800",
+        "color": "17",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617449008870-control.png",
         "avatar": "1;3;1:30",
         "explanation": null,
@@ -74,7 +74,7 @@
         "description": {
           "pl": "Stopień w jakim poddaliśmy się nałogom oraz utraciliśmy nad sobą kontrolę."
         },
-        "color": "#e91e63",
+        "color": "42",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617449175307-loss.png",
         "avatar": "1;3;1:42",
         "explanation": null,
@@ -89,10 +89,11 @@
         "description": {
           "pl": "Osoba godzi się na to, że jego partnerka będzie zdradzać go z innymi mężczyznami."
         },
-        "color": "#009688",
+        "color": "30",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617449412747-rogacz.png",
         "explanation": null,
-        "linkedOrientations": []
+        "linkedOrientations": [],
+        "avatar": "1;3;1:63"
       },
       {
         "id": "606856e1-9e9c-4380-8006-f49aa8000000",
@@ -101,12 +102,13 @@
           "pl": "Incel"
         },
         "description": {
-          "pl": "Osoba pozostająca w celibacie mimo chęci współżycia"
+          "pl": "Cecha osoby, która pozostaje w celibacie wbrew własnej woli i ma poczucie, że kobiety ją odrzucają. Często wiąże się z poczuciem krzywdy i samotności."
         },
-        "color": "#009688",
+        "color": "43",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617450698121-incel.png",
         "explanation": null,
-        "linkedOrientations": []
+        "linkedOrientations": [],
+        "avatar": "1;3;1:62"
       },
       {
         "id": "606859ac-9e9c-4380-8006-f4d946000000",
@@ -117,7 +119,7 @@
         "description": {
           "pl": "Osoba uważająca, że kobietom atakowanym w internecie należy udzielić pomocy i stanąć w ich obronie."
         },
-        "color": "#000000",
+        "color": "9",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617451551956-white%2520knight.png",
         "avatar": "1;3;1:27",
         "explanation": null,
@@ -130,9 +132,9 @@
           "pl": "Pogarda dla kobiet"
         },
         "description": {
-          "pl": "Procent pogardy/braku szacunku wobec kobiet"
+          "pl": "Biegun, na którym kobiety traktuje się z lekceważeniem i z góry odmawia się im szacunku. Im bliżej niego, tym więcej takich przekonań w Twoich odpowiedziach."
         },
-        "color": "#ff0000",
+        "color": "27",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617565253781-disrespect.png",
         "avatar": "1;3;1:42",
         "explanation": null,
@@ -145,9 +147,9 @@
           "pl": "Szacunek dla kobiet"
         },
         "description": {
-          "pl": "Procent szacunku wobec kobiet"
+          "pl": "Biegun, na którym kobiety traktuje się jak równych partnerów, z szacunkiem dla ich zdania i granic. Im bliżej niego, tym więcej takich przekonań w Twoich odpowiedziach."
         },
-        "color": "#2196f3",
+        "color": "19",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617565245007-rispect.png",
         "avatar": "1;3;1:7",
         "explanation": null,
@@ -160,9 +162,9 @@
           "pl": "Męskość"
         },
         "description": {
-          "pl": "Procent cech uznawanych za męskie"
+          "pl": "Biegun cech tradycyjnie uznawanych za męskie: siły, odwagi, zdecydowania i brania odpowiedzialności. Im bliżej niego, tym więcej takich cech w Twoich odpowiedziach."
         },
-        "color": "#00bcd4",
+        "color": "35",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617568075621-masculinity.png",
         "avatar": "1;3;1:27",
         "explanation": null,
@@ -175,12 +177,13 @@
           "pl": "Zniewieścienie"
         },
         "description": {
-          "pl": "Procent cech uchodzących za niemęskie"
+          "pl": "Biegun cech, które w tradycyjnym rozumieniu męskości uchodzą za mało męskie, takich jak delikatność i unikanie rywalizacji. Im bliżej niego, tym więcej takich cech w Twoich odpowiedziach."
         },
-        "color": "#673ab7",
+        "color": "11",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617568216761-masculinity.png",
         "explanation": null,
-        "linkedOrientations": []
+        "linkedOrientations": [],
+        "avatar": "1;3;1:64"
       },
       {
         "id": "606a424c-9e9c-4380-8006-109437000000",
@@ -191,7 +194,7 @@
         "description": {
           "pl": "Mężczyzna przywiązany do dawnych sposobów okazywania kobietom szacunku."
         },
-        "color": "#cecdcd",
+        "color": "44",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617576474021-gentleman.png",
         "avatar": "1;3;1:11",
         "explanation": null,
@@ -206,7 +209,7 @@
         "description": {
           "pl": "Człowiek, który bez strachu chodzi po ulicach i nie przechodzi na drugą stronę chodnika."
         },
-        "color": "#444444",
+        "color": "40",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617653263036-fighter.png",
         "avatar": "1;3;1:27",
         "explanation": null,
@@ -219,9 +222,9 @@
           "pl": "Pacyfista"
         },
         "description": {
-          "pl": "Człowiek starający się unikać starć siłowych."
+          "pl": "Cecha osoby, która unika przemocy i starć siłowych, a konflikty woli rozwiązywać rozmową lub po prostu je omijać."
         },
-        "color": "#8bc34a",
+        "color": "6",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617653389299-pacyfista.png",
         "avatar": "1;3;1:17",
         "explanation": null,
@@ -236,7 +239,7 @@
         "description": {
           "pl": "Będąc silnym stara się dbać o najsłabszych, niekoniecznie będąc przy tym socjalistą."
         },
-        "color": "#cf9595",
+        "color": "1",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617653599073-fetus.png",
         "avatar": "1;3;1:38",
         "explanation": null,
@@ -249,7 +252,7 @@
           "pl": "Simp"
         },
         "description": {
-          "pl": "Simp"
+          "pl": "Typ mężczyzny, który zabiega o uwagę kobiety za wszelką cenę: dużo daje, mało oczekuje w zamian i często stawia jej potrzeby ponad własne."
         },
         "color": "13",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617647153757-simp.png",
@@ -264,7 +267,7 @@
           "pl": "Mizogin"
         },
         "description": {
-          "pl": "Mizogin"
+          "pl": "Typ mężczyzny, który odnosi się do kobiet z niechęcią i lekceważeniem, uważa je za gorsze od mężczyzn i nie traktuje ich jak równych partnerów."
         },
         "color": "14",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617647846512-mizogin.png",
@@ -279,7 +282,7 @@
           "pl": "Galant"
         },
         "description": {
-          "pl": "Galant"
+          "pl": "Typ dżentelmena w dawnym stylu: uprzejmy, szarmancki i elegancki, okazuje kobietom szacunek przez gesty i dobre maniery."
         },
         "color": "3",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617649306071-gentleman.png",
@@ -294,7 +297,7 @@
           "pl": "Dres"
         },
         "description": {
-          "pl": "Dres"
+          "pl": "Typ mężczyzny z ulicy i siłowni: stawia na siłę, pewność siebie i lojalność wobec swoich, a konflikty bywa skłonny rozwiązywać po swojemu."
         },
         "color": "5",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617649451608-Dres.png",
@@ -309,7 +312,7 @@
           "pl": "Spermiarz"
         },
         "description": {
-          "pl": "Spermiarz"
+          "pl": "Typ uwodziciela, dla którego flirt i przygody są ważną częścią życia. Pewny siebie w kontaktach z kobietami, ceni swobodę bardziej niż stały związek."
         },
         "color": "25",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617651133550-spermiarz.png",
@@ -324,7 +327,7 @@
           "pl": "Luzak"
         },
         "description": {
-          "pl": "Luzak"
+          "pl": "Typ mężczyzny, który podchodzi do życia ze spokojem i dystansem: nie musi niczego udowadniać, nie przejmuje się drobiazgami i dobrze czuje się we własnej skórze."
         },
         "color": "7",
         "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617651753247-calm.png",

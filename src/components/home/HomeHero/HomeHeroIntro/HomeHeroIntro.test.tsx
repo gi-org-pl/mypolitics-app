@@ -3,6 +3,7 @@ import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import type { QuizCatalogueFact } from "@/types/quiz-catalogue";
+import { storeSurveyRecord } from "@/utils/survey/session/hasStartedSurvey.fixtures";
 import { renderInRoutes } from "@/utils/vitest/renderInRoutes";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 import { stubReducedMotion } from "@/utils/vitest/stubReducedMotion";
@@ -37,6 +38,22 @@ const renderIntro = (facts: readonly QuizCatalogueFact[] = FACTS) =>
   );
 
 describe("<HomeHeroIntro />", () => {
+  describe("given the identity quiz was begun and not finished", () => {
+    afterEach(() => sessionStorage.clear());
+
+    it("offers to continue it, to the same questionnaire", () => {
+      storeSurveyRecord("mypolitics", { answers: 3 });
+      renderIntro();
+
+      expect(
+        screen.getByRole("link", { name: "Kontynuuj quiz" }),
+      ).toHaveAttribute("href", "/surveys/mypolitics");
+      expect(
+        screen.queryByRole("link", { name: "Rozpocznij quiz" }),
+      ).not.toBeInTheDocument();
+    });
+  });
+
   describe("given the identity quiz", () => {
     it("makes its logo the page's heading, named by the quiz", () => {
       renderIntro();
@@ -115,25 +132,28 @@ describe("<HomeHeroIntro />", () => {
     it.each([
       [false, 1],
       [true, 0],
-    ])("with reduced motion %s, follows it with %i view transitions", async (isReduced, count) => {
-      stubReducedMotion(isReduced);
-      const transitions = stubViewTransitions();
+    ])(
+      "with reduced motion %s, follows it with %i view transitions",
+      async (isReduced, count) => {
+        stubReducedMotion(isReduced);
+        const transitions = stubViewTransitions();
 
-      restore = transitions.restore;
-      renderInRoutes(
-        <HomeHeroIntro
-          name="Quiz Tożsamościowy"
-          slug="mypolitics"
-          facts={FACTS}
-        />,
-        ["/surveys/:quizSlug"],
-      );
-      fireEvent.click(screen.getByRole("link", { name: "Rozpocznij quiz" }));
+        restore = transitions.restore;
+        renderInRoutes(
+          <HomeHeroIntro
+            name="Quiz Tożsamościowy"
+            slug="mypolitics"
+            facts={FACTS}
+          />,
+          ["/surveys/:quizSlug"],
+        );
+        fireEvent.click(screen.getByRole("link", { name: "Rozpocznij quiz" }));
 
-      expect(
-        await screen.findByText("Arrived at /surveys/mypolitics"),
-      ).toBeInTheDocument();
-      expect(transitions.start).toHaveBeenCalledTimes(count);
-    });
+        expect(
+          await screen.findByText("Arrived at /surveys/mypolitics"),
+        ).toBeInTheDocument();
+        expect(transitions.start).toHaveBeenCalledTimes(count);
+      },
+    );
   });
 });

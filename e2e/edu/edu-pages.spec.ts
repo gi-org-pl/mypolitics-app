@@ -1,0 +1,136 @@
+import { expect, type Page, test } from "@playwright/test";
+
+import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
+import { openPage } from "../layout/openPage";
+
+startWithDecidedConsent();
+
+const HOME_PATH = "/";
+const EDU_PATH = "/edu";
+const GUIDE_PATH = "/edu/poradnik";
+const SURVEY_PATH = "/edu/demokracja-mlodych-2027";
+const HOME_LINK = "Strona główna";
+const FUNDING_LINK = "O projekcie (otwiera się w nowej karcie)";
+const NARROW_WINDOW = { width: 360, height: 740 };
+
+const getTitle = (page: Page, name: string) =>
+  page.getByRole("heading", { level: 1, name });
+
+// The educational quizzes are not published yet, so no scenario opens one
+// from its card; the scenario is added with the first published quiz.
+test.describe("Feature: The educational section", () => {
+  test("Scenario: A teacher finds the section from the footer and reaches the guide", async ({
+    page,
+  }) => {
+    await test.step("Given a user is on the home page", async () => {
+      await openPage(page, HOME_PATH);
+    });
+
+    await test.step("When they follow the education link of the footer", async () => {
+      await page
+        .getByRole("contentinfo")
+        .getByRole("link", { name: "Edukacja" })
+        .click();
+    });
+
+    await test.step("Then they see the section's landing, marked as funded", async () => {
+      await expect(page).toHaveURL(EDU_PATH);
+      await expect(page).toHaveTitle("Quizy edukacyjne | myPolitics");
+      await expect(getTitle(page, "Quizy Edukacyjne")).toBeVisible();
+      await expect(
+        page.getByRole("banner").getByRole("link", { name: HOME_LINK }),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("link", { name: FUNDING_LINK }),
+      ).toBeVisible();
+    });
+
+    await test.step("When they open all the guide's materials", async () => {
+      await page
+        .getByRole("link", { name: "Zobacz wszystkie materiały" })
+        .click();
+    });
+
+    await test.step("Then they see the guide with the lesson step by step and the scenarios", async () => {
+      await expect(page).toHaveURL(GUIDE_PATH);
+      await expect(
+        getTitle(page, "Poradnik myPolitics dla nauczyciela WOS i organizacji"),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("region", { name: "Lekcja z quizem krok po kroku" }),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("region", { name: "Scenariusze lekcji" }),
+      ).toBeVisible();
+    });
+
+    await test.step("Then the header's navigation marks Edu as the current page", async () => {
+      await expect(
+        page
+          .getByRole("banner")
+          .getByRole("navigation")
+          .getByRole("link", { name: "Edu" }),
+      ).toHaveAttribute("aria-current", "page");
+    });
+
+    await test.step("When they follow the header's logo", async () => {
+      await page
+        .getByRole("banner")
+        .getByRole("link", { name: HOME_LINK })
+        .click();
+    });
+
+    await test.step("Then they are back on the home page", async () => {
+      await expect(page).toHaveURL(HOME_PATH);
+    });
+  });
+
+  test("Scenario: A young person learns about the survey", async ({ page }) => {
+    await test.step("Given a user is on the section's landing", async () => {
+      await openPage(page, EDU_PATH);
+    });
+
+    await test.step("When they want to know more about the survey", async () => {
+      await page.getByRole("link", { name: "Dowiedz się więcej" }).click();
+    });
+
+    await test.step("Then they see what it studies and how to take part, with no start yet", async () => {
+      await expect(page).toHaveURL(SURVEY_PATH);
+      await expect(getTitle(page, "Demokracja Młodych 2027")).toBeVisible();
+      await expect(
+        page.getByRole("region", { name: "Co badamy" }),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("region", { name: "Jak wziąć udział" }),
+      ).toBeVisible();
+      await expect(page.getByRole("link", { name: /Weź udział/ })).toHaveCount(
+        0,
+      );
+    });
+  });
+
+  test("Scenario: The funding marks stay readable on a phone", async ({
+    page,
+  }) => {
+    await test.step("Given a user on a phone", async () => {
+      await page.setViewportSize(NARROW_WINDOW);
+    });
+
+    await test.step("When they open the section's landing", async () => {
+      await openPage(page, EDU_PATH);
+    });
+
+    await test.step("Then the funding sentence is text and the page does not scroll sideways", async () => {
+      await expect(
+        page.getByText(
+          "Sfinansowano ze środków Narodowego Instytutu Wolności – Centrum Rozwoju Społeczeństwa Obywatelskiego w ramach Rządowego Programu Fundusz Młodzieżowy na lata 2022–2033",
+        ),
+      ).toBeVisible();
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth - window.innerWidth,
+        ),
+      ).toBeLessThanOrEqual(0);
+    });
+  });
+});

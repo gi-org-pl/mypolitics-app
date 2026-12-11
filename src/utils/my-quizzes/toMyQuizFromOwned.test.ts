@@ -17,20 +17,55 @@ describe("toMyQuizFromOwned()", () => {
     });
   });
 
+  describe("given a published quiz", () => {
+    it("has the address of its page: its main slug", () => {
+      expect(
+        toMyQuizFromOwned({
+          ...OWNED_QUIZ,
+          status: "PUBLISHED",
+          slugs: ["woda", "stary-adres"],
+        }).address,
+      ).toBe("woda");
+    });
+
+    it("has its identifier while it has no slug", () => {
+      expect(
+        toMyQuizFromOwned({ ...OWNED_QUIZ, status: "PUBLISHED", slugs: [] })
+          .address,
+      ).toBe("a1");
+      expect(
+        toMyQuizFromOwned({ ...OWNED_QUIZ, status: "PUBLISHED" }).address,
+      ).toBe("a1");
+    });
+  });
+
+  describe("given a quiz that is not published", () => {
+    it("has no address", () => {
+      expect(
+        toMyQuizFromOwned({ ...OWNED_QUIZ, slugs: ["woda"] }).address,
+      ).toBeUndefined();
+    });
+  });
+
   describe("given its status in the API", () => {
     it.each([
       ["DRAFT", false, null, "draft"],
-      ["DRAFT", false, "Pytanie 4 podpowiada odpowiedź.", "returned"],
-      ["DRAFT", false, "   ", "draft"],
-      ["IN_REVIEW", false, null, "in-review"],
-      ["APPROVED", true, null, "published"],
-      ["APPROVED", false, null, "unlisted"],
-    ] as const)("%s, public %s, note %j is %s", (status, isPublic, reviewNote, expected) => {
-      expect(
-        toMyQuizFromOwned({ ...OWNED_QUIZ, status, isPublic, reviewNote })
-          .status,
-      ).toBe(expected);
-    });
+      ["DRAFT", false, "Pytanie 4 podpowiada odpowiedź.", "draft"],
+      ["BACK_FOR_FIXES", false, "Pytanie 4 podpowiada odpowiedź.", "returned"],
+      ["READY_FOR_REVIEW", false, null, "in-review"],
+      ["PUBLISHED", true, null, "published"],
+      ["PUBLISHED", false, null, "unlisted"],
+      ["REJECTED", false, "Pytania obrażają.", "rejected"],
+      ["REMOVED", true, "Narusza zasady.", "removed"],
+    ] as const)(
+      "%s, public %s, note %j is %s",
+      (status, isPublic, reviewNote, expected) => {
+        expect(
+          toMyQuizFromOwned({ ...OWNED_QUIZ, status, isPublic, reviewNote })
+            .status,
+        ).toBe(expected);
+      },
+    );
   });
 
   describe("given a returned quiz", () => {
@@ -38,7 +73,7 @@ describe("toMyQuizFromOwned()", () => {
       expect(
         toMyQuizFromOwned({
           ...OWNED_QUIZ,
-          status: "DRAFT",
+          status: "BACK_FOR_FIXES",
           reviewNote: " Pytanie 4 podpowiada odpowiedź. ",
         }).reviewNote,
       ).toBe("Pytanie 4 podpowiada odpowiedź.");

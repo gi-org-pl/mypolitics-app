@@ -1,0 +1,32 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Opublikowany"
+msgstr "Published"
+
+msgid "Usunięty"
+msgstr "Removed"
+
+msgid "Zastąpiony nowszą wersją"
+msgstr "Replaced by a newer version"
+
+msgid "Tylko z linkiem"
+msgstr "Link only"
+
+msgid "Czeka na sprawdzenie"
+msgstr "Waiting for review"
+
+msgid "Odrzucony"
+msgstr "Rejected"
+
+msgid "Szkic"
+msgstr "Draft"
+
+msgid "Do poprawy"
+msgstr "To fix"

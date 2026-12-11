@@ -46,12 +46,21 @@ const HISTORY: AdminAccountHistoryState = {
   },
 };
 
+const NO_ACTIVITY = {
+  kind: "ready" as const,
+  page: { items: [], page: 1, totalPages: 0 },
+};
+
 const setup = (props: Partial<AdminAccountViewProps> = {}) => {
   const handlers = {
     onRetry: vi.fn(),
     onOpen: vi.fn(),
     onHistoryPageChange: vi.fn(),
     onHistoryRetry: vi.fn(),
+    onSignInsPageChange: vi.fn(),
+    onSignInsRetry: vi.fn(),
+    onSessionsPageChange: vi.fn(),
+    onSessionsRetry: vi.fn(),
   };
 
   renderWithI18n(
@@ -59,6 +68,8 @@ const setup = (props: Partial<AdminAccountViewProps> = {}) => {
       <AdminAccountView
         state={READY}
         history={HISTORY}
+        signIns={NO_ACTIVITY}
+        sessions={NO_ACTIVITY}
         isOwn={false}
         {...handlers}
         {...props}
@@ -139,6 +150,98 @@ describe("<AdminAccountView />", () => {
 
       expect(onHistoryRetry).toHaveBeenCalledTimes(1);
       expect(onRetry).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("given sign-ins and sessions", () => {
+    it("lists each in its own region", () => {
+      setup({
+        signIns: {
+          kind: "ready",
+          page: {
+            items: [{ method: "google", signedInAt: "2026-12-05T13:03:00Z" }],
+            page: 1,
+            totalPages: 1,
+          },
+        },
+        sessions: {
+          kind: "ready",
+          page: {
+            items: [
+              {
+                id: "s1",
+                method: "password",
+                expiresAt: "2026-12-31T10:00:00Z",
+              },
+            ],
+            page: 1,
+            totalPages: 1,
+          },
+        },
+      });
+
+      expect(
+        screen.getByRole("region", { name: "Ostatnie logowania" }).textContent,
+      ).toContain("Google");
+      expect(
+        screen.getByRole("region", { name: "Aktywne sesje" }).textContent,
+      ).toContain("Hasło");
+    });
+  });
+
+  describe("given sign-ins that could not be read", () => {
+    it("offers their own retry", () => {
+      const { onSignInsRetry, onSessionsRetry } = setup({
+        signIns: { kind: "failed" },
+      });
+
+      fireEvent.click(screen.getByRole("button", { name: "Spróbuj ponownie" }));
+
+      expect(onSignInsRetry).toHaveBeenCalledTimes(1);
+      expect(onSessionsRetry).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("given sessions that could not be read", () => {
+    it("offers their own retry", () => {
+      const { onSessionsRetry } = setup({ sessions: { kind: "failed" } });
+
+      fireEvent.click(screen.getByRole("button", { name: "Spróbuj ponownie" }));
+
+      expect(onSessionsRetry).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  describe("given more pages of sign-ins and of sessions", () => {
+    it("changes the page of the list it was chosen in", () => {
+      const { onSignInsPageChange, onSessionsPageChange } = setup({
+        signIns: {
+          kind: "ready",
+          page: {
+            items: [{ method: "google", signedInAt: "2026-12-05T13:03:00Z" }],
+            page: 1,
+            totalPages: 2,
+          },
+        },
+        sessions: {
+          kind: "ready",
+          page: {
+            items: [{ id: "s1", expiresAt: "2026-12-31T10:00:00Z" }],
+            page: 1,
+            totalPages: 2,
+          },
+        },
+      });
+
+      const [signInPages, sessionPages] = screen.getAllByRole("button", {
+        name: /2/,
+      });
+
+      fireEvent.click(signInPages);
+      fireEvent.click(sessionPages);
+
+      expect(onSignInsPageChange).toHaveBeenCalledWith(2);
+      expect(onSessionsPageChange).toHaveBeenCalledWith(2);
     });
   });
 });

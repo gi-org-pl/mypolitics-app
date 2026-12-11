@@ -28,6 +28,7 @@ import {
 } from "./UniversalAxis.constants";
 import type { AxisSide, UniversalAxisProps } from "./UniversalAxis.types";
 import { UniversalAxisDetails } from "./UniversalAxisDetails/UniversalAxisDetails";
+import { UniversalAxisMarkActions } from "./UniversalAxisMarkActions/UniversalAxisMarkActions";
 import { getTextClassName } from "./utils/getTextClassName";
 import { uncoverGroupValues } from "./utils/uncoverGroupValues";
 import { useGroupDescription } from "./utils/useGroupDescription";
@@ -185,6 +186,7 @@ export const UniversalAxis = ({
   hasDetails = true,
   description,
   group = [],
+  markActions,
 }: UniversalAxisProps) => {
   const { t } = useLingui();
   const fillRefs = useUncoverLateFill();
@@ -346,7 +348,14 @@ export const UniversalAxis = ({
           </div>
         )}
       </div>
-      {hasDetails && (
+      {markActions && (
+        <UniversalAxisMarkActions
+          actions={markActions}
+          hasStart={layout.start !== null}
+          hasEnd={layout.end !== null}
+        />
+      )}
+      {hasDetails && !markActions && (
         <UniversalAxisDetails
           start={layout.start ? start?.orientation : undefined}
           end={layout.end ? end?.orientation : undefined}

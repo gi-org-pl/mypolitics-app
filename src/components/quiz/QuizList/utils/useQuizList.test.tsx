@@ -16,6 +16,7 @@ const QUIZZES = [
     takers: 10,
     minutes: 8,
     resultKinds: ["ideology"],
+    tags: ["history"],
   }),
   createCatalogueQuiz({
     slug: "mypolitics",
@@ -31,6 +32,7 @@ const QUIZZES = [
     minutes: 10,
     category: "electoral",
     resultKinds: ["candidate"],
+    tags: ["elections"],
   }),
 ];
 
@@ -80,10 +82,23 @@ describe("useQuizList()", () => {
     });
   });
 
+  describe("given tags in the address", () => {
+    it("shows the quizzes that have one of them", () => {
+      const { result } = render("/quizzes?temat=history,elections");
+
+      expect(slugs(result.current.shown)).toEqual(["prezydencki", "lata"]);
+      expect(result.current.counts.tags).toEqual({
+        elections: 1,
+        society: 1,
+        history: 1,
+      });
+    });
+  });
+
   describe("when the chosen options are cleared", () => {
     it("takes them back and keeps the search, the tab and the order", () => {
       const { result } = render(
-        "/quizzes?q=quiz&kategoria=electoral&wynik=candidate&dlugosc=short&sort=newest",
+        "/quizzes?q=quiz&kategoria=electoral&wynik=candidate&temat=elections&dlugosc=short&sort=newest",
       );
 
       act(() => result.current.clearOptions());
@@ -92,6 +107,7 @@ describe("useQuizList()", () => {
         query: "quiz",
         category: "electoral",
         resultKinds: [],
+        tags: [],
         lengths: [],
         sort: "newest",
       });

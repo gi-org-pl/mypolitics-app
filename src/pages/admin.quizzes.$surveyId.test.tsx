@@ -1,9 +1,14 @@
 import { fireEvent, screen } from "@testing-library/react";
-import { createMemoryRouter, RouterProvider } from "react-router";
+import { createMemoryRouter, Outlet, RouterProvider } from "react-router";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { ACCOUNT } from "@/services/auth/utils/account/readAccount.fixtures";
+import type { AdminOutletContext } from "@/types/admin";
+import type { Account } from "@/types/auth";
 import { useAdminQuiz } from "@/utils/admin/quizzes/useAdminQuiz";
 import { useAdminQuizActions } from "@/utils/admin/quizzes/useAdminQuizActions";
+import { useAdminQuizSlugs } from "@/utils/admin/quizzes/useAdminQuizSlugs";
+import { useAdminQuizTags } from "@/utils/admin/quizzes/useAdminQuizTags";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
 
@@ -11,15 +16,19 @@ import AdminQuizRoute, { meta } from "./admin.quizzes.$surveyId";
 
 vi.mock("@/utils/admin/quizzes/useAdminQuiz");
 vi.mock("@/utils/admin/quizzes/useAdminQuizActions");
+vi.mock("@/utils/admin/quizzes/useAdminQuizTags");
+vi.mock("@/utils/admin/quizzes/useAdminQuizSlugs");
 
 const quiz = {
   state: {
     kind: "ready" as const,
-    status: "IN_REVIEW" as const,
+    status: "READY_FOR_REVIEW" as const,
     details: {
       survey: createSurvey({ name: "Jak oszczędzać wodę w mieście?" }),
       isPublic: true,
+      slugs: ["woda"],
     },
+    tags: ["history"],
   },
   reload: vi.fn(),
   applyChange: vi.fn(),
@@ -36,19 +45,52 @@ const actions = (dialog?: "approve" | "owner") => ({
   assignOwner: vi.fn(),
 });
 
-const renderAt = (address: string) =>
+// Fictional moderators signed in with Google.
+const ADMIN: Account = {
+  ...ACCOUNT,
+  signedInWith: "google",
+  roles: ["CREATOR", "REVIEWER", "ADMIN"],
+};
+const REVIEWER: Account = { ...ADMIN, roles: ["CREATOR", "REVIEWER"] };
+
+// The page inside the /admin layout, which tells it who the moderator is.
+const renderAt = (
+  address: string,
+  account: Account = ADMIN,
+  onRefusal = vi.fn(),
+) => {
+  const context: AdminOutletContext = { onRefusal, account };
+
   renderWithI18n(
     <RouterProvider
       router={createMemoryRouter(
-        [{ path: "/admin/quizzes/:surveyId", element: <AdminQuizRoute /> }],
+        [
+          {
+            element: <Outlet context={context} />,
+            children: [
+              { path: "/admin/quizzes/:surveyId", element: <AdminQuizRoute /> },
+            ],
+          },
+        ],
         { initialEntries: [address] },
       )}
     />,
   );
+};
 
 describe("the /admin/quizzes/:surveyId page", () => {
+  const tags = { tags: ["history"], failure: undefined, toggle: vi.fn() };
+  const slugs = {
+    slugs: ["woda", "deszczowka"],
+    isSaving: false,
+    failure: undefined,
+    change: vi.fn(async () => true),
+  };
+
   beforeEach(() => {
     vi.mocked(useAdminQuiz).mockReturnValue(quiz);
+    vi.mocked(useAdminQuizTags).mockReturnValue(tags);
+    vi.mocked(useAdminQuizSlugs).mockReturnValue(slugs);
   });
 
   describe("given a quiz in review", () => {
@@ -65,9 +107,85 @@ describe("the /admin/quizzes/:surveyId page", () => {
         onConflict: quiz.reload,
       });
 
-      fireEvent.click(screen.getByRole("button", { name: "Zatwierdź" }));
+      fireEvent.click(screen.getByRole("button", { name: "Opublikuj" }));
 
       expect(current.open).toHaveBeenCalledWith("approve");
+      expect(
+        screen.getByRole("button", { name: "Przypisz autora" }),
+      ).toBeInTheDocument();
+    });
+  });
+
+  describe("given the tags of the quiz", () => {
+    it("edits the tags of the quiz read and wires the chips to them", () => {
+      vi.mocked(useAdminQuizActions).mockReturnValue(actions());
+      renderAt("/admin/quizzes/s1", REVIEWER);
+
+      expect(useAdminQuizTags).toHaveBeenCalledWith("s1", ["history"]);
+
+      fireEvent.click(screen.getByRole("button", { name: "Kultura" }));
+
+      expect(tags.toggle).toHaveBeenCalledWith("culture");
+    });
+  });
+
+  describe("given a save of the tags the API refused", () => {
+    it("hands the refusal to the layout", () => {
+      const onRefusal = vi.fn();
+
+      vi.mocked(useAdminQuizTags).mockReturnValue({
+        ...tags,
+        failure: { kind: "signed-out" },
+      });
+      vi.mocked(useAdminQuizActions).mockReturnValue(actions());
+      renderAt("/admin/quizzes/s1", ADMIN, onRefusal);
+
+      expect(onRefusal).toHaveBeenCalledWith("signed-out");
+    });
+  });
+
+  describe("given the slugs of the quiz", () => {
+    it("edits the slugs of the quiz read and wires the list to them", () => {
+      vi.mocked(useAdminQuizActions).mockReturnValue(actions());
+      renderAt("/admin/quizzes/s1", REVIEWER);
+
+      expect(useAdminQuizSlugs).toHaveBeenCalledWith("s1", ["woda"]);
+
+      fireEvent.click(
+        screen.getByRole("button", { name: "Usuń: /quizzes/woda" }),
+      );
+
+      expect(slugs.change).toHaveBeenCalledWith(["deszczowka"]);
+    });
+  });
+
+  describe("given a save of the slugs the API refused", () => {
+    it("hands the refusal to the layout", () => {
+      const onRefusal = vi.fn();
+
+      vi.mocked(useAdminQuizSlugs).mockReturnValue({
+        ...slugs,
+        failure: { kind: "google-required" },
+      });
+      vi.mocked(useAdminQuizActions).mockReturnValue(actions());
+      renderAt("/admin/quizzes/s1", ADMIN, onRefusal);
+
+      expect(onRefusal).toHaveBeenCalledWith("google-required");
+    });
+  });
+
+  describe("given a reviewer who is not an admin", () => {
+    it("offers the moves without assigning an author, nor its dialog", () => {
+      vi.mocked(useAdminQuizActions).mockReturnValue(actions("owner"));
+      renderAt("/admin/quizzes/s1", REVIEWER);
+
+      expect(screen.getByRole("button", { name: "Opublikuj" })).toBeTruthy();
+      expect(
+        screen.queryByRole("button", { name: "Przypisz autora" }),
+      ).not.toBeInTheDocument();
+      expect(
+        screen.queryByText("Przypisz", { selector: "button" }),
+      ).not.toBeInTheDocument();
     });
   });
 
@@ -78,7 +196,7 @@ describe("the /admin/quizzes/:surveyId page", () => {
       vi.mocked(useAdminQuizActions).mockReturnValue(current);
       renderAt("/admin/quizzes/s1");
       fireEvent.click(
-        screen.getAllByRole("button", { name: "Zatwierdź" }).at(-1) as Element,
+        screen.getAllByRole("button", { name: "Opublikuj" }).at(-1) as Element,
       );
 
       expect(current.move).toHaveBeenCalledWith(
@@ -97,7 +215,28 @@ describe("the /admin/quizzes/:surveyId page", () => {
     });
   });
 
+  describe("given a reading the API refused", () => {
+    it("hands the refusal to the layout", () => {
+      const onRefusal = vi.fn();
+
+      vi.mocked(useAdminQuiz).mockReturnValue({
+        ...quiz,
+        state: { kind: "failed", refusal: "signed-out" },
+      });
+      vi.mocked(useAdminQuizActions).mockReturnValue(actions());
+      renderAt("/admin/quizzes/s1", ADMIN, onRefusal);
+
+      expect(onRefusal).toHaveBeenCalledWith("signed-out");
+    });
+  });
+
   describe("the meta", () => {
+    it("names the panel without a quiz id too", () => {
+      const tags = meta({ matches: [], params: {} } as never);
+
+      expect(tags).toContainEqual(expect.objectContaining({ name: "robots" }));
+    });
+
     it("is never indexed", () => {
       const tags = meta({
         matches: [],

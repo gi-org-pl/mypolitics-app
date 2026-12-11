@@ -36,72 +36,77 @@ describe("readSurveyResultModules()", () => {
     it.each([
       [IDENTITY_SLUG, 5],
       [PRESIDENTIAL_SLUG, 4],
-    ])("holds the app's own list of %s, read with readResultModules, with the quiz's name of the comparison on its header", (slug, count) => {
-      const modules = readSurveyResultModules(
-        undefined,
-        { slug, language: "pl" },
-        toKnown(slug),
-      );
+    ])(
+      "holds the app's own list of %s, read with readResultModules, with the quiz's name of the comparison on its header",
+      (slug, count) => {
+        const modules = readSurveyResultModules(
+          undefined,
+          { slug, language: "pl" },
+          toKnown(slug),
+        );
 
-      expect(modules).toHaveLength(count);
-      expect(modules).toEqual(
-        addCompareLabel(
-          readResultModules(getOwnResultModules(slug, "pl"), toKnown(slug)),
-          QUIZ_COMPARE_LABELS[slug].pl,
-        ),
-      );
-    });
+        expect(modules).toHaveLength(count);
+        expect(modules).toEqual(
+          addCompareLabel(
+            readResultModules(getOwnResultModules(slug, "pl"), toKnown(slug)),
+            QUIZ_COMPARE_LABELS[slug].pl,
+          ),
+        );
+      },
+    );
 
     it.each([
       ["pl", "Z kandydatem"],
       ["en", "With a candidate"],
       ["de", "Z kandydatem"],
-    ])("names the comparison of the presidential quiz in the language asked for, or in Polish: %s", (language, label) => {
-      const [header] = readSurveyResultModules(
-        undefined,
-        { slug: PRESIDENTIAL_SLUG, language },
-        toKnown(PRESIDENTIAL_SLUG),
-      );
+    ])(
+      "names the comparison of the presidential quiz in the language asked for, or in Polish: %s",
+      (language, label) => {
+        const [header] = readSurveyResultModules(
+          undefined,
+          { slug: PRESIDENTIAL_SLUG, language },
+          toKnown(PRESIDENTIAL_SLUG),
+        );
 
-      expect(header.copies["label.compare"]).toBe(label);
-    });
+        expect(header.copies["label.compare"]).toBe(label);
+      },
+    );
 
     it.each([
       ["pl", ["Ideologie", "Tożsamość", "Partie"]],
       ["en", ["Ideologies", "Identity", "Parties"]],
       ["de", ["Ideologie", "Tożsamość", "Partie"]],
-    ])("holds its texts in the language asked for, or in Polish: %s", (language, titles) => {
-      expect(
-        readSurveyResultModules(
-          undefined,
-          { slug: IDENTITY_SLUG, language },
-          known,
-        ).flatMap(({ copies }) => copies.title ?? []),
-      ).toEqual(titles);
-    });
+    ])(
+      "holds its texts in the language asked for, or in Polish: %s",
+      (language, titles) => {
+        expect(
+          readSurveyResultModules(
+            undefined,
+            { slug: IDENTITY_SLUG, language },
+            known,
+          ).flatMap(({ copies }) => copies.title ?? []),
+        ).toEqual(titles);
+      },
+    );
 
-    it.each([
-      [null],
-      [[]],
-      [""],
-      ["resultModules"],
-      [7],
-      [{}],
-    ])("holds the app's own list when the API's is %j", (response) => {
-      expect(
-        readSurveyResultModules(
-          response,
-          { slug: IDENTITY_SLUG, language: "pl" },
-          known,
-        ).map(({ id }) => id),
-      ).toEqual([
-        OWN_RECORD_IDS.identityHeader,
-        OWN_RECORD_IDS.identityIdeologies,
-        OWN_RECORD_IDS.identityArchetype,
-        OWN_RECORD_IDS.identityCompass,
-        OWN_RECORD_IDS.identityParties,
-      ]);
-    });
+    it.each([[null], [[]], [""], ["resultModules"], [7], [{}]])(
+      "holds the app's own list when the API's is %j",
+      (response) => {
+        expect(
+          readSurveyResultModules(
+            response,
+            { slug: IDENTITY_SLUG, language: "pl" },
+            known,
+          ).map(({ id }) => id),
+        ).toEqual([
+          OWN_RECORD_IDS.identityHeader,
+          OWN_RECORD_IDS.identityIdeologies,
+          OWN_RECORD_IDS.identityArchetype,
+          OWN_RECORD_IDS.identityCompass,
+          OWN_RECORD_IDS.identityParties,
+        ]);
+      },
+    );
 
     it("holds the app's own list when no record of the API's can be placed", () => {
       expect(
@@ -169,19 +174,17 @@ describe("readSurveyResultModules()", () => {
       ).toEqual(readResultModules(apiList, known));
     });
 
-    it.each([
-      [undefined],
-      [null],
-      [[]],
-      [{}],
-    ])("holds an empty list when the API's is %j", (response) => {
-      expect(
-        readSurveyResultModules(
-          response,
-          { slug: OTHER_SLUG, language: "pl" },
-          known,
-        ),
-      ).toEqual([]);
-    });
+    it.each([[undefined], [null], [[]], [{}]])(
+      "holds an empty list when the API's is %j",
+      (response) => {
+        expect(
+          readSurveyResultModules(
+            response,
+            { slug: OTHER_SLUG, language: "pl" },
+            known,
+          ),
+        ).toEqual([]);
+      },
+    );
   });
 });

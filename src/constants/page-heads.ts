@@ -53,6 +53,49 @@ export const ACCOUNT_HEAD: PageHead = {
   description: msg`Twoje konto w myPolitics: jak się logujesz, imię i język wiadomości, Twoje quizy i zaakceptowany Regulamin.`,
 };
 
+// The educational section: its landing, the guide and the survey.
+export const EDU_HEAD: PageHead = {
+  title: msg`Quizy edukacyjne`,
+  description: msg`Quizy obywatelskie myPolitics, które uczą przez zabawę - na lekcję WOS, do samorządu uczniowskiego i dla siebie. Z poradnikiem i scenariuszami lekcji.`,
+};
+
+// The landing pages of the quiz editor: the general one and one for each
+// kind of author.
+export const EDITOR_LANDING_HEAD: PageHead = {
+  title: msg`Stwórz własny quiz`,
+  description: msg`Opisz pomysł, a AI ułoży pytania i wyniki quizu obywatelskiego. Dla nauczycieli, rad młodzieżowych, organizacji i twórców. Bezpłatnie.`,
+};
+
+export const EDITOR_LANDING_ORGANISATIONS_HEAD: PageHead = {
+  title: msg`Quiz dla organizacji`,
+  description: msg`Quiz o sprawie Waszej organizacji: na kampanię, rekrutację wolontariuszy albo warsztat. Pierwszą wersję napisze AI. Bezpłatnie na myPolitics.`,
+};
+
+export const EDITOR_LANDING_CREATORS_HEAD: PageHead = {
+  title: msg`Quiz dla twórców`,
+  description: msg`Zrób quiz dla swoich widzów i czytelników. Edytor, liczenie wyników i strona wyniku są na myPolitics, a pierwszą wersję napisze AI.`,
+};
+
+export const EDITOR_LANDING_YOUTH_COUNCILS_HEAD: PageHead = {
+  title: msg`Quiz dla rady młodzieżowej`,
+  description: msg`Quiz przed konsultacjami w gminie, wyborami do rady albo głosowaniem nad budżetem dla młodych. Pierwszą wersję napisze AI. Bezpłatnie.`,
+};
+
+export const EDITOR_LANDING_TEACHERS_HEAD: PageHead = {
+  title: msg`Quiz na lekcję`,
+  description: msg`Podaj temat lekcji, a AI ułoży quiz, który uczniowie zrobią na telefonach. Bez zakładania kont, z poradnikiem myPolitics Edu. Bezpłatnie.`,
+};
+
+export const EDU_GUIDE_HEAD: PageHead = {
+  title: msg`Poradnik dla nauczyciela WOS i organizacji`,
+  description: msg`Jak przeprowadzić quiz myPolitics na lekcji lub w organizacji i jak omówić wyniki. Scenariusze lekcji i karty pracy do pobrania.`,
+};
+
+export const EDU_SURVEY_HEAD: PageHead = {
+  title: msg`Demokracja Młodych 2027`,
+  description: msg`Badanie postaw obywatelskich osób w wieku 15-29 lat: jak młodzi widzą demokrację i swój udział w niej. Anonimowo, raport w 2027.`,
+};
+
 export const NOT_FOUND_HEAD: PageHead = {
   title: msg`Nie znaleziono strony`,
   description: msg`Tej strony nie ma w myPolitics. Wróć na stronę główną i wybierz quiz, który pokaże, jakie masz poglądy polityczne.`,

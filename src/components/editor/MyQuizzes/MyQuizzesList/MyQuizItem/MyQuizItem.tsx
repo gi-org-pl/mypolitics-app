@@ -1,7 +1,11 @@
 import { useLingui } from "@lingui/react/macro";
 
 import { MyQuizAlert } from "@/components/editor/MyQuizAlert/MyQuizAlert";
-import { MY_QUIZ_FAILURE_MESSAGES } from "@/constants/my-quizzes";
+import {
+  MY_QUIZ_FAILURE_MESSAGES,
+  MY_QUIZ_FAILURE_REASON_MESSAGES,
+  MY_QUIZ_NOTE_STATUSES,
+} from "@/constants/my-quizzes";
 
 import { MyQuizCard } from "./MyQuizCard/MyQuizCard";
 import { MY_QUIZ_PANEL_CLASS_NAMES } from "./MyQuizItem.constants";
@@ -12,10 +16,10 @@ import { getMyQuizAction } from "./utils/getMyQuizAction";
 import { useMyQuizPreview } from "./utils/useMyQuizPreview";
 
 // One quiz of the author's list: its card on a computer or its row on a
-// phone, with its picture read once it is on the page. A returned quiz sits
-// on a light panel that carries the reviewer's note under it; only the
-// account returns quizzes, so the note's fix button copies it into this
-// browser. A task on the quiz that did not work says so on the same panel,
+// phone, with its picture read once it is on the page. A quiz the review
+// sent back, rejected or removed sits on a light panel that carries the
+// reviewer's words under it; the note's fix button opens it in the editor
+// (an account's quiz is copied into this browser first). A task on the quiz that did not work says so on the same panel,
 // red when there is no note, with the retry button.
 export const MyQuizItem = ({
   quiz,
@@ -29,7 +33,9 @@ export const MyQuizItem = ({
   const { t, i18n } = useLingui();
   const preview = useMyQuizPreview(quiz, loadPreview);
   const action = getMyQuizAction(quiz);
-  const note = quiz.status === "returned" ? quiz.reviewNote : undefined;
+  const note = MY_QUIZ_NOTE_STATUSES.includes(quiz.status)
+    ? quiz.reviewNote
+    : undefined;
   const entry = { quiz, preview, action, busy, handlers };
   const panel = note ? "note" : failure ? "failure" : "none";
 
@@ -56,7 +62,11 @@ export const MyQuizItem = ({
           }
         >
           <MyQuizAlert
-            message={i18n._(MY_QUIZ_FAILURE_MESSAGES[failure.kind])}
+            message={i18n._(
+              failure.reason
+                ? MY_QUIZ_FAILURE_REASON_MESSAGES[failure.reason]
+                : MY_QUIZ_FAILURE_MESSAGES[failure.kind],
+            )}
             onRetry={failure.retry}
             onDismiss={onDismissFailure}
           />

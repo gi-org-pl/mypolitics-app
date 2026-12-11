@@ -1,0 +1,41 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+#~ msgid "Dodany"
+#~ msgstr "Added"
+
+#~ msgid "Pasek od 0 do 100% dla jednej orientacji"
+#~ msgstr "A bar from 0 to 100% for one orientation"
+
+#~ msgid "Cechy zdobyte w odpowiedziach"
+#~ msgstr "Traits earned in the answers"
+
+#~ msgid "Orientacje od najlepiej dopasowanej"
+#~ msgstr "Orientations from the best match down"
+
+msgid "Dodaj <0>moduł</0>"
+msgstr "Add a <0>module</0>"
+
+#~ msgid "Kilka osi jedna pod drugą"
+#~ msgstr "Several axes, one under another"
+
+#~ msgid "Dwie przeciwne strony i wynik między nimi"
+#~ msgstr "Two opposite sides and the result between them"
+
+#~ msgid "Najlepszy wynik jako postać z opisem"
+#~ msgstr "The best result as a character with a description"
+
+#~ msgid "Najlepszy wynik z obrazkiem i opisem"
+#~ msgstr "The best result with its picture and description"
+
+msgid "Zamknij dodawanie modułu"
+msgstr "Close adding a module"
+
+#~ msgid "Mapa z dwóch osi"
+#~ msgstr "A map of two axes"

@@ -47,11 +47,13 @@ export const QuizCardFeatured = ({
             name={i18n._(quiz.name)}
             logoUrl={quiz.logoUrl}
             layout="featured"
-            to={PATHS.quiz(quiz.slug)}
+            to={quiz.isExample ? undefined : PATHS.quiz(quiz.slug)}
             describedBy={detailsId}
             level={headingLevel}
           />
-          <QuizCardPlay layout="featured" />
+          {!quiz.isExample && (
+            <QuizCardPlay layout="featured" slug={quiz.slug} />
+          )}
         </div>
         <div id={detailsId} className="flex flex-1 flex-col gap-4">
           {quiz.description && (

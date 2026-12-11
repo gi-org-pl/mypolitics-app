@@ -1,9 +1,9 @@
-import type { QuizCatalogueEntry } from "@/types/quiz-catalogue";
+import type { QuizCardEntry } from "@/types/quiz-catalogue";
 
 import type { QuizCardHeadingLevel } from "../QuizCard.types";
 
 export interface QuizCardFeaturedProps {
-  quiz: QuizCatalogueEntry;
+  quiz: QuizCardEntry;
   headingLevel?: QuizCardHeadingLevel;
 }
 

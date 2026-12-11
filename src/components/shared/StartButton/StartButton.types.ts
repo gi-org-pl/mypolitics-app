@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { MouseEvent, ReactNode } from "react";
 
 // The fill of the button: the brand's teal with white content on a light
 // page, or white with teal content on a dark picture or band.
@@ -13,11 +13,13 @@ export interface StartButtonPillProps {
   shape: "pill";
   tone: StartButtonTone;
   label: ReactNode;
+  isContinue?: boolean; // true: the taker is partway through the quiz, so the mark is the continue icon instead of the play triangle
   to: string; // a route of this app, or with `isExternal` an address elsewhere
   isExternal?: boolean; // true: a plain link out of the app (a quiz of the legacy app)
   viewTransition?: boolean; // the route opens with a view transition
   className?: string; // the height, padding and type size of the place
   dataAttributes?: Record<`data-${string}`, string>; // marks other code looks for on the link
+  onClick?: (event: MouseEvent<HTMLAnchorElement>) => void; // a press of the link, which may keep it from opening (an account asked for first)
 }
 
 // A round 1:1 disc with the triangle only, inside a quiz card whose own link
@@ -26,6 +28,8 @@ export interface StartButtonRoundProps {
   shape: "round";
   tone: StartButtonTone;
   size?: StartButtonSize;
+  isContinue?: boolean; // true: the taker is partway through the quiz, so the mark is the continue icon instead of the play triangle
+  title?: string; // the tooltip of the disc, for a mouse; the disc stays hidden from assistive technology
   className?: string; // what the card adds around the disc (its ring)
 }
 

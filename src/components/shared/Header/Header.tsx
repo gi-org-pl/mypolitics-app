@@ -21,7 +21,8 @@ import { useLogoPlayId } from "./utils/useLogoPlayId";
 // view in the session (see `HeaderLogo`), and again each time the pointer
 // enters it or the focus reaches it, and rests on the blue logo after.
 // While a view gives way to another the bar is captured on its own, so it
-// stays put while the content under it moves.
+// stays put while the content under it moves. The logo leads to the home
+// page on every page, the educational section's included.
 export const Header = ({ routeId }: HeaderProps) => {
   const { menuId, isOpen, menuRef, buttonRef, toggle, close } = useHeaderMenu();
   const isFirstVisit = useFirstViewVisit(routeId);
@@ -39,7 +40,7 @@ export const Header = ({ routeId }: HeaderProps) => {
           to={PATHS.home}
           viewTransition={isTransitionAllowed}
           aria-label={t`Strona główna`}
-          className={FOCUS_CLASS_NAME}
+          className={`flex items-center ${FOCUS_CLASS_NAME}`}
           onPointerEnter={logo.replay}
           onFocus={logo.replay}
         >

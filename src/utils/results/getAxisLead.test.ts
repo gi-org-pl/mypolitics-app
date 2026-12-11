@@ -83,15 +83,14 @@ describe("getAxisLead()", () => {
   });
 
   describe("given a value that is not a number", () => {
-    it.each([
-      Number.NaN,
-      "69" as unknown as number,
-      null as unknown as number,
-    ])("treats %j as absent", (value) => {
-      expect(getAxisLead(value, 40)).toBe("end");
-      expect(getAxisLead(40, value)).toBe("start");
-      expect(getAxisLead(value, 0)).toBeNull();
-      expect(getAxisLead(value, value)).toBeNull();
-    });
+    it.each([Number.NaN, "69" as unknown as number, null as unknown as number])(
+      "treats %j as absent",
+      (value) => {
+        expect(getAxisLead(value, 40)).toBe("end");
+        expect(getAxisLead(40, value)).toBe("start");
+        expect(getAxisLead(value, 0)).toBeNull();
+        expect(getAxisLead(value, value)).toBeNull();
+      },
+    );
   });
 });

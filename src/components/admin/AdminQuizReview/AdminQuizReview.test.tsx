@@ -11,24 +11,42 @@ import type { AdminQuizReviewProps } from "./AdminQuizReview.types";
 
 const READY: AdminQuizState = {
   kind: "ready",
-  status: "IN_REVIEW",
+  status: "READY_FOR_REVIEW",
   details: {
     survey: createSurvey({ name: "Jak oszczędzać wodę w mieście?" }),
     description: "Pięć pytań o wodę.",
     isPublic: true,
+    slugs: ["woda"],
   },
+  tags: ["history"],
 };
 
 const setup = (props: Partial<AdminQuizReviewProps> = {}) => {
-  const handlers = { onRetry: vi.fn(), onOpen: vi.fn() };
+  const handlers = {
+    onRetry: vi.fn(),
+    onOpen: vi.fn(),
+    onToggleTag: vi.fn(),
+  };
+  const onSlugsChange = vi.fn(async () => true);
 
   renderWithI18n(
     <MemoryRouter>
-      <AdminQuizReview state={READY} {...handlers} {...props} />
+      <AdminQuizReview
+        state={READY}
+        tags={["history"]}
+        slugs={{
+          slugs: ["woda", "deszczowka"],
+          isSaving: false,
+          onChange: onSlugsChange,
+        }}
+        canAssignOwner
+        {...handlers}
+        {...props}
+      />
     </MemoryRouter>,
   );
 
-  return handlers;
+  return { ...handlers, onSlugsChange };
 };
 
 describe("<AdminQuizReview />", () => {
@@ -73,7 +91,7 @@ describe("<AdminQuizReview />", () => {
         screen.getByRole("heading", { name: "Jak oszczędzać wodę w mieście?" }),
       ).toBeTruthy();
       expect(screen.getByRole("status").textContent).toBe(
-        "Quiz zatwierdzony. Przyjmuje już odpowiedzi.",
+        "Quiz opublikowany. Przyjmuje już odpowiedzi.",
       );
       expect(screen.getByText("Pięć pytań o wodę.")).toBeTruthy();
 
@@ -85,10 +103,63 @@ describe("<AdminQuizReview />", () => {
     });
   });
 
-  describe("given a draft sent back in this visit", () => {
+  describe("given the tags of the quiz", () => {
+    it("shows them pressed and passes a toggle on", () => {
+      const { onToggleTag } = setup({ tagsFailure: { kind: "failed" } });
+
+      expect(screen.getByRole("button", { name: "Historia" })).toHaveAttribute(
+        "aria-pressed",
+        "true",
+      );
+      expect(screen.getByRole("alert")).toBeInTheDocument();
+
+      fireEvent.click(screen.getByRole("button", { name: "Wybory" }));
+
+      expect(onToggleTag).toHaveBeenCalledWith("elections");
+    });
+  });
+
+  describe("given the slugs of the quiz", () => {
+    it("lists their addresses and passes a change on", () => {
+      const { onSlugsChange } = setup();
+      const addresses = screen.getByRole("region", { name: "Adresy" });
+
+      expect(addresses).toHaveTextContent("/quizzes/woda");
+
+      fireEvent.click(
+        screen.getByRole("button", {
+          name: "Ustaw jako główny: /quizzes/deszczowka",
+        }),
+      );
+
+      expect(onSlugsChange).toHaveBeenCalledWith(["deszczowka", "woda"]);
+    });
+  });
+
+  describe("given an admin and a reviewer who is not one", () => {
+    it.each([
+      [true, 1],
+      [false, 0],
+    ])(
+      "passes on whether the author may be assigned (%s)",
+      (canAssignOwner, count) => {
+        setup({ canAssignOwner });
+
+        expect(
+          screen.queryAllByRole("button", { name: "Przypisz autora" }),
+        ).toHaveLength(count);
+      },
+    );
+  });
+
+  describe("given a quiz sent back in this visit", () => {
     it("names it Do poprawy", () => {
       setup({
-        state: { ...READY, status: "DRAFT", reviewNote: "Popraw pytanie 4." },
+        state: {
+          ...READY,
+          status: "BACK_FOR_FIXES",
+          reviewNote: "Popraw pytanie 4.",
+        },
       } as Partial<AdminQuizReviewProps>);
 
       expect(screen.getByText("Do poprawy")).toBeTruthy();

@@ -4,15 +4,12 @@ import { getResultLinkUrl } from "./getResultLinkUrl";
 
 describe("getResultLinkUrl()", () => {
   describe("given no value", () => {
-    it.each([
-      [undefined],
-      [null],
-      [""],
-      ["   "],
-      ["\n\t"],
-    ])("returns undefined for a missing, empty or blank value: %j", (value) => {
-      expect(getResultLinkUrl(value)).toBeUndefined();
-    });
+    it.each([[undefined], [null], [""], ["   "], ["\n\t"]])(
+      "returns undefined for a missing, empty or blank value: %j",
+      (value) => {
+        expect(getResultLinkUrl(value)).toBeUndefined();
+      },
+    );
   });
 
   describe("given text that is not a web address", () => {

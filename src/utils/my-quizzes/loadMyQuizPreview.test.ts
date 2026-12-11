@@ -77,22 +77,22 @@ describe("loadMyQuizPreview()", () => {
     });
   });
 
-  describe.each([
-    "published",
-    "unlisted",
-  ] as const)("given an approved quiz (%s)", (status) => {
-    it("adds its result count", async () => {
-      const { readResultCount, sources } = setUp();
+  describe.each(["published", "unlisted"] as const)(
+    "given an approved quiz (%s)",
+    (status) => {
+      it("adds its result count", async () => {
+        const { readResultCount, sources } = setUp();
 
-      const preview = await loadMyQuizPreview(
-        createMyQuiz({ id: "a2", source: "account", status }),
-        sources,
-      );
+        const preview = await loadMyQuizPreview(
+          createMyQuiz({ id: "a2", source: "account", status }),
+          sources,
+        );
 
-      expect(readResultCount).toHaveBeenCalledWith("a2");
-      expect(preview?.resultCount).toBe(1240);
-    });
-  });
+        expect(readResultCount).toHaveBeenCalledWith("a2");
+        expect(preview?.resultCount).toBe(1240);
+      });
+    },
+  );
 
   describe("given a quiz of the account the API does not give", () => {
     it("gives nothing", async () => {

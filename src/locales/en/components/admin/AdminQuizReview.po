@@ -1,0 +1,133 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Opublikuj"
+msgstr "Publish"
+
+msgid "Pod tym adresem jest już quiz myPolitics."
+msgstr "A myPolitics quiz already uses this address."
+
+msgid "Drugi koniec:"
+msgstr "Other end:"
+
+msgid "Adres może mieć najwyżej {QUIZ_SLUG_MAX_LENGTH} znaków."
+msgstr "An address can have at most {QUIZ_SLUG_MAX_LENGTH} characters."
+
+msgid "Oś bez nazwy"
+msgstr "Untitled axis"
+
+msgid "Ustaw jako główny: {path}"
+msgstr "Make main: {path}"
+
+msgid "Tego quizu już nie ma. Odśwież stronę."
+msgstr "This quiz is gone. Refresh the page."
+
+msgid "Quiz wrócił do autora z uwagami."
+msgstr "The quiz went back to its author with notes."
+
+msgid "Quiz opublikowany. Przyjmuje już odpowiedzi."
+msgstr "Quiz published. It takes answers now."
+
+msgid "Nie udało się zapisać adresów. Spróbuj ponownie."
+msgstr "The addresses could not be saved. Try again."
+
+msgid "Tego adresu nie można użyć."
+msgstr "This address cannot be used."
+
+msgid "Quiz bez tytułu"
+msgstr "Untitled quiz"
+
+msgid "Adres może mieć tylko małe litery bez polskich znaków, cyfry i pojedyncze myślniki."
+msgstr "An address can only have lower-case letters a-z, digits and single hyphens."
+
+msgid "główny"
+msgstr "main"
+
+msgid "Autor przypisany."
+msgstr "Author assigned."
+
+msgid "Wróć do listy quizów"
+msgstr "Back to the quiz list"
+
+msgid "Quiz ma już ten adres."
+msgstr "The quiz already has this address."
+
+msgid "Ustaw jako główny"
+msgstr "Make main"
+
+msgid "Użyj małych liter bez polskich znaków, cyfr i pojedynczych myślników między słowami."
+msgstr "Use lower-case letters a-z, digits and single hyphens between words."
+
+msgid "Quizy do sprawdzenia"
+msgstr "Quizzes to review"
+
+msgid "Jeden koniec:"
+msgstr "One end:"
+
+msgid "Nowy adres"
+msgstr "New address"
+
+msgid "Status quizu zmienił się w międzyczasie. Pokazujemy aktualny."
+msgstr "The status of the quiz changed in the meantime. This is the current one."
+
+msgid "Tematy"
+msgstr "Topics"
+
+msgid "Inny quiz ma już ten adres: {addresses}. Wybierz inny."
+msgstr "Another quiz already has this address: {addresses}. Choose another one."
+
+msgid "Quiz może mieć najwyżej {MAX_QUIZ_SLUGS} adresów."
+msgstr "A quiz can have at most {MAX_QUIZ_SLUGS} addresses."
+
+msgid "Nie udało się zapisać tematów. Spróbuj ponownie."
+msgstr "Could not save the topics. Try again."
+
+msgid "Wczytujemy quiz"
+msgstr "Loading the quiz"
+
+#. placeholder {0}: survey.axes.length
+msgid "Osie ({0})"
+msgstr "Axes ({0})"
+
+msgid "Usuń z publikacji"
+msgstr "Remove from publication"
+
+msgid "Quiz usunięty z publikacji. Nie przyjmuje już odpowiedzi."
+msgstr "Quiz removed from publication. It no longer takes answers."
+
+msgid "Odeślij do poprawy"
+msgstr "Send back for changes"
+
+msgid "Odrzuć"
+msgstr "Reject"
+
+msgid "Nie ma takiego quizu"
+msgstr "There is no such quiz"
+
+msgid "Tego adresu nie można użyć: {addresses}. Wybierz inny."
+msgstr "This address cannot be used: {addresses}. Choose another one."
+
+msgid "Przypisz autora"
+msgstr "Assign an author"
+
+msgid "Quiz odrzucony. Autor zobaczy powód."
+msgstr "Quiz rejected. The author will see the reason."
+
+#. placeholder {0}: survey.questions.length
+msgid "Pytania ({0})"
+msgstr "Questions ({0})"
+
+msgid "Adresy"
+msgstr "Addresses"
+
+msgid "Inny quiz ma już ten adres. Wybierz inny."
+msgstr "Another quiz already has this address. Choose another one."
+
+msgid "Dodaj adres"
+msgstr "Add address"

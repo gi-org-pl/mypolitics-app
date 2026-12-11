@@ -190,7 +190,7 @@ describe("useResultLink()", () => {
 
       expect(getSession().email).toBeNull();
       expect(
-        sessionStorage.getItem(getSessionStorageKey(survey.id)),
+        localStorage.getItem(getSessionStorageKey(survey.id)),
       ).not.toContain("biuro");
 
       await answer(ResultLinkOutcome.Accepted);
@@ -228,17 +228,20 @@ describe("useResultLink()", () => {
       ResultLinkOutcome.Invalid,
       ResultLinkOutcome.Limited,
       ResultLinkOutcome.Unavailable,
-    ] satisfies ResultLinkOutcome[])("is not-sent for invalid, limited and unavailable: %s", async (outcome) => {
-      requestResultLinkMock.mockResolvedValue(outcome);
+    ] satisfies ResultLinkOutcome[])(
+      "is not-sent for invalid, limited and unavailable: %s",
+      async (outcome) => {
+        requestResultLinkMock.mockResolvedValue(outcome);
 
-      const { result, rerender } = renderLink();
+        const { result, rerender } = renderLink();
 
-      rerender({ handIn: HandInState.Created });
-      await finishRequests();
+        rerender({ handIn: HandInState.Created });
+        await finishRequests();
 
-      expect(result.current).toBe(ResultLinkState.NotSent);
-      expect(requestResultLinkMock).toHaveBeenCalledTimes(1);
-    });
+        expect(result.current).toBe(ResultLinkState.NotSent);
+        expect(requestResultLinkMock).toHaveBeenCalledTimes(1);
+      },
+    );
   });
 
   describe("when another run starts after the link was requested", () => {

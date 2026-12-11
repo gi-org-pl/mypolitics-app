@@ -8,16 +8,30 @@
 // for the code that animates by itself (the Web Animations API) rather than
 // with the class names below: a move, a change of height and the entry of
 // new content take MOTION_DURATION_MS; content that leaves goes in half that
-// time, so it is gone before what takes its place has fully arrived. Every
+// time, so it is gone before what takes its place has fully arrived. A
 // movement is eased in and out, as the class names are.
 export const MOTION_DURATION_MS = 300;
 export const MOTION_EXIT_DURATION_MS = 150;
 export const MOTION_EASING = "ease-in-out";
 
-// Content that takes the place of other content fades in: when it is first
-// drawn, and when it is shown again after being hidden.
+// When one piece of content takes the place of another, the new one arrives
+// quickly and settles slowly (eased out), and the old one lingers and then
+// goes quickly (eased in). Eased in and out, both would be faint at the same
+// moment, early in the change, and the place would blink empty.
+export const MOTION_ENTER_EASING = "ease-out";
+export const MOTION_EXIT_EASING = "ease-in";
+
+// A change of height takes longer the further it goes: this much per pixel
+// on top of the pace of the place it is in, up to MOTION_LONG_DURATION_MS
+// (or that pace, if it is slower), so a box that opens by a screen's height
+// does not cross it in the time of a click.
+export const MOTION_MS_PER_PX = 0.4;
+export const MOTION_LONG_DURATION_MS = 600;
+
+// Content that takes the place of other content fades in, eased out: when
+// it is first drawn, and when it is shown again after being hidden.
 export const FADE_IN_CLASS_NAME =
-  "transition-opacity duration-300 ease-in-out motion-reduce:transition-none starting:opacity-0";
+  "transition-opacity duration-300 ease-out motion-reduce:transition-none starting:opacity-0";
 
 // A control whose colours follow its state - hovered, pressed, picked, a
 // place to drop on: its fill, border, text and outline colour and its
@@ -39,17 +53,34 @@ export const SLIDE_UP_CLASS_NAME =
 export const TURN_CLASS_NAME =
   "transition-transform duration-300 ease-in-out motion-reduce:transition-none";
 
+// A value that changes by itself, with nobody acting on it - the example
+// results of a quiz's landing page moving on to the next example - is
+// watched rather than caused, so its marks, fills and rows move to the new
+// values more slowly than after a click: this long, eased in and out.
+export const MOTION_AMBIENT_DURATION_MS = 800;
+
+// How long a mark, a fill or a row takes to move to a new value: the custom
+// property a place sets to change the pace of every value inside it
+// (`AMBIENT_PACE_CLASS_NAME`), MOTION_DURATION_MS where nothing sets it.
+export const VALUE_DURATION_PROPERTY = "--motion-value-duration";
+
+// A place whose values change by themselves: everything inside it that moves
+// to a new value takes MOTION_AMBIENT_DURATION_MS.
+export const AMBIENT_PACE_CLASS_NAME = "[--motion-value-duration:800ms]";
+
 // A mark that moves along a bar or across a map when its value changes. It
 // is drawn in place at once when it first appears - also when its panel is
-// shown again - and moves only from one value to the next.
+// shown again - and moves only from one value to the next, at the pace of
+// the place it is in (`VALUE_DURATION_PROPERTY`).
 export const MOVE_CLASS_NAME =
-  "transition-[left,right,top,width] duration-300 ease-in-out motion-reduce:transition-none";
+  "transition-[left,right,top,width] duration-[var(--motion-value-duration,300ms)] ease-in-out motion-reduce:transition-none";
 
 // The fill of a bar: it grows or shrinks to a new value. Like a mark, it is
-// drawn at its value at once when it first appears; only a fill that appears
-// in an axis already on screen is uncovered (see `FILL_UNCOVER`).
+// drawn at its value at once when it first appears, and moves at the pace of
+// the place it is in; only a fill that appears in an axis already on screen
+// is uncovered (see `FILL_UNCOVER`).
 export const FILL_CLASS_NAME =
-  "transition-[width] duration-300 ease-in-out motion-reduce:transition-none";
+  "transition-[width] duration-[var(--motion-value-duration,300ms)] ease-in-out motion-reduce:transition-none";
 
 // How a fill that appears in an axis already on screen - a masked bar
 // uncovered after a guess - is uncovered from its own end: a wipe, so the

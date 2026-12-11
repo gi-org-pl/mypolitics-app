@@ -1,0 +1,31 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+#. placeholder {0}: error.width
+#. placeholder {1}: error.height
+msgid "Ten obraz ma {0} × {1} px."
+msgstr "This image is {0} × {1} px."
+
+msgid "Ten format pliku nie pasuje."
+msgstr "This file format does not fit."
+
+msgid "Wybierz plik"
+msgstr "Choose a file"
+
+msgid "Usuń obraz"
+msgstr "Remove the image"
+
+msgid "Nie udało się odczytać obrazu."
+msgstr "The image could not be read."
+
+msgid "albo przeciągnij tutaj"
+msgstr "or drag it here"
+
+msgid "Ten plik ma {megabytes} MB. Wybierz mniejszy."
+msgstr "This file is {megabytes} MB. Choose a smaller one."

@@ -7,6 +7,7 @@ import {
   QUIZ_SORT_OPTIONS,
   type QuizFilterOption,
 } from "@/constants/quiz-filters";
+import { QUIZ_TAG_OPTIONS } from "@/constants/quiz-tags";
 import type { QuizFilters } from "@/types/quiz-filters";
 
 const readOne = <Value extends string>(
@@ -41,6 +42,7 @@ export const readQuizFilters = (params: URLSearchParams): QuizFilters => ({
     params.get(QUIZ_FILTER_PARAMS.resultKinds),
     QUIZ_RESULT_KIND_OPTIONS,
   ),
+  tags: readMany(params.get(QUIZ_FILTER_PARAMS.tags), QUIZ_TAG_OPTIONS),
   lengths: readMany(
     params.get(QUIZ_FILTER_PARAMS.lengths),
     QUIZ_LENGTH_OPTIONS,

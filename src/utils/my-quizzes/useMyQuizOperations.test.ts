@@ -7,6 +7,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { createMemoryDraftStore } from "@/services/draft-store/client/createMemoryDraftStore";
 import { exportDraft } from "@/services/draft-store/utils/exportDraft";
 import { changeQuizStatus } from "@/services/owner-quizzes/client/changeQuizStatus";
+import { deleteQuiz } from "@/services/owner-quizzes/client/deleteQuiz";
 import { downloadTextFile } from "@/utils/file/downloadTextFile";
 import {
   createTestDraft,
@@ -18,6 +19,9 @@ import { useMyQuizOperations } from "./useMyQuizOperations";
 vi.mock("@/utils/file/downloadTextFile", () => ({ downloadTextFile: vi.fn() }));
 vi.mock("@/services/owner-quizzes/client/changeQuizStatus", () => ({
   changeQuizStatus: vi.fn(),
+}));
+vi.mock("@/services/owner-quizzes/client/deleteQuiz", () => ({
+  deleteQuiz: vi.fn(),
 }));
 vi.mock("@/services/draft-store/utils/exportDraft", async (importOriginal) => ({
   exportDraft: vi.fn(
@@ -162,18 +166,32 @@ describe("useMyQuizOperations()", () => {
     it("asks the API on the owner's client", async () => {
       vi.mocked(changeQuizStatus).mockResolvedValue({
         ok: true,
-        status: "IN_REVIEW",
+        status: "READY_FOR_REVIEW",
         reviewNote: null,
       });
 
       expect(
-        await render(createMemoryDraftStore()).changeStatus("a1", "IN_REVIEW"),
-      ).toEqual({ ok: true, status: "IN_REVIEW", reviewNote: null });
+        await render(createMemoryDraftStore()).changeStatus(
+          "a1",
+          "READY_FOR_REVIEW",
+        ),
+      ).toEqual({ ok: true, status: "READY_FOR_REVIEW", reviewNote: null });
       expect(changeQuizStatus).toHaveBeenCalledWith(
         expect.anything(),
         "a1",
-        "IN_REVIEW",
+        "READY_FOR_REVIEW",
       );
+    });
+  });
+
+  describe("when a draft of the account is deleted", () => {
+    it("asks the API on the owner's client", async () => {
+      vi.mocked(deleteQuiz).mockResolvedValue({ ok: true });
+
+      expect(await render(createMemoryDraftStore()).deleteQuiz("a1")).toEqual({
+        ok: true,
+      });
+      expect(deleteQuiz).toHaveBeenCalledWith(expect.anything(), "a1");
     });
   });
 

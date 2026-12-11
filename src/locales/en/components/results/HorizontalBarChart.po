@@ -1,0 +1,26 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Pokaż kategorię: {name}"
+msgstr "Show category: {name}"
+
+msgid "Pokaż mniej"
+msgstr "Show less"
+
+msgid "Wróć do kategorii"
+msgstr "Back to categories"
+
+msgid "Pokaż kategorię"
+msgstr "Show category"
+
+msgid "Brak wyniku"
+msgstr "No result"
+
+msgid "Pokaż wszystkie"
+msgstr "Show all"

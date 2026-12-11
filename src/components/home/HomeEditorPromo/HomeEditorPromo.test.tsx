@@ -1,4 +1,5 @@
-import { act, fireEvent, screen, within } from "@testing-library/react";
+import { act, screen, within } from "@testing-library/react";
+import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
@@ -30,13 +31,12 @@ const stubIntersection = () => {
     });
 };
 
-const renderPromo = () => {
-  const onOpen = vi.fn();
-
-  renderWithI18n(<HomeEditorPromo onOpen={onOpen} />);
-
-  return { onOpen };
-};
+const renderPromo = () =>
+  renderWithI18n(
+    <MemoryRouter>
+      <HomeEditorPromo to="/tworz" />
+    </MemoryRouter>,
+  );
 
 const getCard = () => screen.getByTestId("home-editor-card");
 
@@ -73,10 +73,14 @@ describe("<HomeEditorPromo />", () => {
       ).toBeInTheDocument();
     });
 
-    it("offers the button that opens the editor, its icon hidden", () => {
+    it("offers the link to the editor's landing page, as a button with its icon hidden", () => {
       renderPromo();
 
-      const button = screen.getByRole("button", { name: "Otwórz edytor" });
+      const button = screen.getByRole("link", {
+        name: "Zobacz, jak to działa",
+      });
+
+      expect(button).toHaveAttribute("href", "/tworz");
 
       const icon = button.querySelector<HTMLElement>("[aria-hidden='true']");
 
@@ -112,16 +116,6 @@ describe("<HomeEditorPromo />", () => {
           { timeout: 5000 },
         ),
       ).toHaveAttribute("aria-hidden", "true");
-    });
-  });
-
-  describe("when the button is pressed", () => {
-    it("asks the page to open the editor", () => {
-      const { onOpen } = renderPromo();
-
-      fireEvent.click(screen.getByRole("button", { name: "Otwórz edytor" }));
-
-      expect(onOpen).toHaveBeenCalledTimes(1);
     });
   });
 });

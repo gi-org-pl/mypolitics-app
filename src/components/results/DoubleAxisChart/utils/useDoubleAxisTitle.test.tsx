@@ -82,19 +82,18 @@ describe("useDoubleAxisTitle()", () => {
   });
 
   describe("given a leading orientation without a name", () => {
-    it.each([
-      "",
-      "   ",
-      undefined,
-    ])("returns a chip with the image alone for %j", (name) => {
-      const title = getTitle(69, 31, { ...euroscepticism, name });
+    it.each(["", "   ", undefined])(
+      "returns a chip with the image alone for %j",
+      (name) => {
+        const title = getTitle(69, 31, { ...euroscepticism, name });
 
-      expect(title.name).toBe("");
-      expect(title.chip).toMatchObject({
-        name: "",
-        imageUrl: "https://example.com/euroscepticism.svg",
-      });
-    });
+        expect(title.name).toBe("");
+        expect(title.chip).toMatchObject({
+          name: "",
+          imageUrl: "https://example.com/euroscepticism.svg",
+        });
+      },
+    );
 
     it("returns no chip when there is no image either", () => {
       expect(
@@ -159,23 +158,23 @@ describe("useDoubleAxisTitle()", () => {
       chip: { name: "Remis", look: "neutral" },
     };
 
-    it.each([
-      "",
-      " ",
-      undefined,
-    ])("returns the word for a tie, never the end pole alone, for a start name of %j", (name) => {
-      expect(getTitle(50, 50, { ...euroscepticism, name })).toEqual(TIE_TITLE);
-    });
+    it.each(["", " ", undefined])(
+      "returns the word for a tie, never the end pole alone, for a start name of %j",
+      (name) => {
+        expect(getTitle(50, 50, { ...euroscepticism, name })).toEqual(
+          TIE_TITLE,
+        );
+      },
+    );
 
-    it.each([
-      "",
-      " ",
-      undefined,
-    ])("returns the word for a tie, never the start pole alone, for an end name of %j", (name) => {
-      expect(getTitle(50, 50, euroscepticism, { ...federalism, name })).toEqual(
-        TIE_TITLE,
-      );
-    });
+    it.each(["", " ", undefined])(
+      "returns the word for a tie, never the start pole alone, for an end name of %j",
+      (name) => {
+        expect(
+          getTitle(50, 50, euroscepticism, { ...federalism, name }),
+        ).toEqual(TIE_TITLE);
+      },
+    );
 
     it("returns the word for a tie when both names are missing", () => {
       expect(

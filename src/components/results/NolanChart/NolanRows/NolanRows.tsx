@@ -22,6 +22,7 @@ export const NolanRows = ({
   <div id={id} data-testid="nolan-chart-rows">
     <NolanRow
       axis={horizontal}
+      direction="horizontal"
       coordinate={position?.x}
       lean={position?.poles.horizontal}
       color={color}
@@ -30,6 +31,7 @@ export const NolanRows = ({
     />
     <NolanRow
       axis={vertical}
+      direction="vertical"
       coordinate={position?.y}
       lean={position?.poles.vertical}
       color={color}

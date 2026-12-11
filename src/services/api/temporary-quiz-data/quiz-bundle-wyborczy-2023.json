@@ -63,9 +63,9 @@
           "pl": "Liberalizm"
         },
         "description": {
-          "pl": "Liberalizm"
+          "pl": "Nurt, który stawia w centrum wolność jednostki: swobody obywatelskie, gospodarkę rynkową i państwo prawa ograniczające władzę. W sprawach światopoglądowych zostawia wybór obywatelom."
         },
-        "color": "#9c27b0",
+        "color": "17",
         "logoUrl": null,
         "avatar": "1;3;1:20",
         "explanation": null,
@@ -78,9 +78,9 @@
           "pl": "Libertarianizm"
         },
         "description": {
-          "pl": "Libertarianizm"
+          "pl": "Pogląd, że państwo powinno być jak najmniejsze: chronić życie, wolność i własność, a poza tym nie wtrącać się ani w gospodarkę, ani w prywatne wybory obywateli."
         },
-        "color": "#673ab7",
+        "color": "29",
         "logoUrl": null,
         "avatar": "1;3;1:20",
         "explanation": null,
@@ -93,9 +93,9 @@
           "pl": "Konserwatyzmy liberalizm"
         },
         "description": {
-          "pl": "Konserwatyzmy liberalizm"
+          "pl": "Połączenie wolnorynkowej gospodarki z przywiązaniem do tradycji, rodziny i religii. Państwo ma być oszczędne i nie przeszkadzać w przedsiębiorczości, ale stać na straży wspólnych wartości."
         },
-        "color": "#3f51b5",
+        "color": "21",
         "logoUrl": null,
         "avatar": "1;3;1:47",
         "explanation": null,
@@ -108,9 +108,9 @@
           "pl": "Konserwatyzm"
         },
         "description": {
-          "pl": "Konserwatyzm"
+          "pl": "Nurt, który ceni ciągłość: tradycję, rodzinę, religię i sprawdzone instytucje. Zmiany społeczne przyjmuje ostrożnie i stopniowo, a państwo widzi jako strażnika wspólnoty."
         },
-        "color": "#2196f3",
+        "color": "35",
         "logoUrl": null,
         "avatar": "1;3;1:47",
         "explanation": null,
@@ -123,9 +123,9 @@
           "pl": "Nacjonalizm"
         },
         "description": {
-          "pl": "Nacjonalizm"
+          "pl": "Pogląd, że naród i jego interes są najważniejszym punktem odniesienia w polityce. Akcentuje suwerenność państwa, tożsamość narodową i sceptycyzm wobec przekazywania władzy instytucjom międzynarodowym."
         },
-        "color": "#607d8b",
+        "color": "36",
         "logoUrl": null,
         "avatar": "1;3;1:12",
         "explanation": null,
@@ -138,9 +138,9 @@
           "pl": "Socjalliberalizm"
         },
         "description": {
-          "pl": "Socjalliberalizm"
+          "pl": "Nurt łączący wolności obywatelskie i gospodarkę rynkową z aktywną rolą państwa w wyrównywaniu szans: publiczną edukacją, ochroną zdrowia i wsparciem dla słabszych."
         },
-        "color": "#4caf50",
+        "color": "26",
         "logoUrl": null,
         "avatar": "1;3;1:1",
         "explanation": null,
@@ -153,9 +153,9 @@
           "pl": "Socjaldemokracja"
         },
         "description": {
-          "pl": "Socjaldemokracja"
+          "pl": "Nurt, który chce łączyć gospodarkę rynkową z rozbudowanym państwem opiekuńczym: progresywnymi podatkami, silnymi usługami publicznymi, prawami pracowniczymi i ograniczaniem nierówności."
         },
-        "color": "#f44336",
+        "color": "14",
         "logoUrl": null,
         "avatar": "1;3;1:40",
         "explanation": null,
@@ -168,9 +168,9 @@
           "pl": "Gospodarcza prawica"
         },
         "description": {
-          "pl": "# - internal, nie usuwać"
+          "pl": "Poglądy gospodarcze, według których dobrobyt najlepiej tworzy wolny rynek: niskie podatki, mniej regulacji i przepisów, prywatna przedsiębiorczość i ograniczona rola państwa w gospodarce."
         },
-        "color": "#9c27b0",
+        "color": "22",
         "logoUrl": "https://fra1.digitaloceanspaces.com/orlow/frontend/public/icons/1696352330407-right-3.jpg",
         "avatar": "1;3;1:35",
         "explanation": null,
@@ -183,9 +183,9 @@
           "pl": "Obyczajowa prawica"
         },
         "description": {
-          "pl": "# - internal, nie usuwać"
+          "pl": "Poglądy światopoglądowe przywiązane do tradycji: wartości chrześcijańskie, rodzina w tradycyjnym kształcie, ochrona życia od poczęcia i ostrożność wobec zmian obyczajowych."
         },
-        "color": "#9c27b0",
+        "color": "20",
         "logoUrl": "https://fra1.digitaloceanspaces.com/orlow/frontend/public/icons/1696352229033-2486.png",
         "avatar": "1;3;1:15",
         "explanation": null,
@@ -198,9 +198,9 @@
           "pl": "Prawica"
         },
         "description": {
-          "pl": "# - internal, nie usuwać"
+          "pl": "Ogólna orientacja, która w gospodarce stawia na wolny rynek i niskie podatki, a w sprawach światopoglądowych na tradycję i wspólnotę narodową. Łączy obie osie wyniku w jedną."
         },
-        "color": "#03a9f4",
+        "color": "22",
         "logoUrl": "https://fra1.digitaloceanspaces.com/orlow/frontend/public/icons/1696352265804-right-3.jpg",
         "avatar": "1;3;1:15",
         "explanation": null,
@@ -213,11 +213,11 @@
           "pl": "Gospodarcza lewica"
         },
         "description": {
-          "pl": "# - internal, nie usuwać"
+          "pl": "Poglądy gospodarcze, według których państwo powinno aktywnie zmniejszać nierówności: wyższe podatki dla najlepiej zarabiających, rozbudowane świadczenia, usługi publiczne i ochrona pracowników."
         },
-        "color": "#9c27b0",
+        "color": "14",
         "logoUrl": "https://fra1.digitaloceanspaces.com/orlow/frontend/public/icons/1696352300656-sf_c3.jpg",
-        "avatar": "1;3;1:35",
+        "avatar": "1;3;1:39",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -228,9 +228,9 @@
           "pl": "Obyczajowa lewica"
         },
         "description": {
-          "pl": "# - internal, nie usuwać"
+          "pl": "Poglądy światopoglądowe otwarte na zmiany: rozdział państwa od Kościoła, szerokie prawa mniejszości i swoboda decyzji w sprawach osobistych, takich jak związki czy aborcja."
         },
-        "color": "#9c27b0",
+        "color": "24",
         "logoUrl": "https://fra1.digitaloceanspaces.com/orlow/frontend/public/icons/1696352309638-pobrane.png",
         "avatar": "1;3;1:1",
         "explanation": null,
@@ -243,9 +243,9 @@
           "pl": "Lewica"
         },
         "description": {
-          "pl": "# - internal, nie usuwać"
+          "pl": "Ogólna orientacja, która w gospodarce stawia na równość i aktywne państwo, a w sprawach światopoglądowych na postęp i prawa mniejszości. Łączy obie osie wyniku w jedną."
         },
-        "color": "#03a9f4",
+        "color": "14",
         "logoUrl": "https://fra1.digitaloceanspaces.com/orlow/frontend/public/icons/1696352337411-sf_c3.jpg",
         "avatar": "1;3;1:1",
         "explanation": null,
@@ -258,7 +258,7 @@
           "pl": "Konfederacja"
         },
         "description": {
-          "pl": "Konfederacja"
+          "pl": "Komitet Konfederacja Wolność i Niepodległość, z którego list startowali politycy Nowej Nadziei, Ruchu Narodowego i Konfederacji Korony Polskiej. Łączy wolnorynkowe postulaty gospodarcze z konserwatyzmem społecznym i akcentem na suwerenność państwa."
         },
         "color": "#0E223D",
         "logoUrl": "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/cdnv2-75302630_2113492512290681_1136577135410937856_n_5b73ff0615.png",
@@ -272,7 +272,7 @@
           "pl": "Prawo i Sprawiedliwość"
         },
         "description": {
-          "pl": "Prawo i Sprawiedliwość"
+          "pl": "Komitet partii Prawo i Sprawiedliwość, kierowanej przez Jarosława Kaczyńskiego, która rządziła w latach 2015-2023. Program łączy konserwatyzm społeczny z rozbudowanymi świadczeniami socjalnymi."
         },
         "color": "#012B7F",
         "logoUrl": "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/cdnv2-pis_7f88c3bc85.png",
@@ -286,7 +286,7 @@
           "pl": "Trzecia Droga"
         },
         "description": {
-          "pl": "Trzecia Droga"
+          "pl": "Koalicja Polski 2050 Szymona Hołowni i Polskiego Stronnictwa Ludowego, którą tworzyły dwa ugrupowania o profilu centrowym. Zapowiadała politykę poza podziałem na dwa duże obozy."
         },
         "color": "#45596B",
         "logoUrl": "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-Frame_166_cb73c708d3.png",
@@ -300,7 +300,7 @@
           "pl": "Lewica"
         },
         "description": {
-          "pl": "Lewica"
+          "pl": "Komitet ugrupowań lewicowych, przede wszystkim Nowej Lewicy i partii Razem. Program kładzie nacisk na usługi publiczne, prawa pracownicze i świeckość państwa."
         },
         "color": "#8D1658",
         "logoUrl": "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/cdnv2-lewica_646d3bd168.jpg",
@@ -314,7 +314,7 @@
           "pl": "Koalicja Obywatelska"
         },
         "description": {
-          "pl": "Koalicja Obywatelska"
+          "pl": "Komitet kierowany przez Platformę Obywatelską Donalda Tuska, z Nowoczesną, Inicjatywą Polską i Zielonymi. Ugrupowanie o orientacji centrowej, liberalnej i proeuropejskiej."
         },
         "color": "#C6394C",
         "logoUrl": "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-Frame_166_78e4f6ef9f.png",
@@ -328,7 +328,7 @@
           "pl": "Bezpartyjni Samorządowcy"
         },
         "description": {
-          "pl": "Bezpartyjni Samorządowcy"
+          "pl": "Ruch samorządowców i lokalnych działaczy, który wyrósł z Dolnego Śląska. W wyborach do Sejmu w 2023 roku wystartował z własnymi listami, odwołując się do doświadczenia samorządowego."
         },
         "color": "#342D55",
         "logoUrl": "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-332102586_Facebook_740f2084cb.jpg",
@@ -6850,7 +6850,7 @@
     {
       "type": "horizontal_bar",
       "position": 1,
-      "column": "end",
+      "column": "start",
       "orientationIds": [
         "64ffa0f9-2a4d-4d20-8007-7769a7000000",
         "64ffa101-2a4d-4d20-8007-7769e6000000",
@@ -6877,15 +6877,53 @@
       ]
     },
     {
-      "type": "double_axis",
+      "type": "horizontal_bar",
       "position": 2,
+      "column": "end",
+      "orientationIds": [
+        "64ffa0f9-2a4d-4d20-8007-7769a7000000",
+        "64ffa101-2a4d-4d20-8007-7769e6000000",
+        "64ffa105-2a4d-4d20-8007-7769e8000000",
+        "64ffa109-2a4d-4d20-8007-7769eb000000",
+        "64ffa113-2a4d-4d20-8007-7769ee000000",
+        "651c4794-7ccf-4d00-8008-324aca000000"
+      ],
+      "axisIds": [],
+      "config": [
+        {
+          "key": "groupBy",
+          "value": "category"
+        }
+      ],
+      "copies": [
+        {
+          "key": "title",
+          "value": {
+            "pl": "Kategorie",
+            "en": "Categories"
+          }
+        }
+      ]
+    },
+    {
+      "type": "double_axis",
+      "position": 3,
       "column": "start",
       "orientationIds": [],
-      "axisIds": ["cda599d2-6738-46f3-b1c2-dd707e49f6e8"]
+      "axisIds": ["cda599d2-6738-46f3-b1c2-dd707e49f6e8"],
+      "copies": [
+        {
+          "key": "description",
+          "value": {
+            "pl": "Oś łączy Twoje poglądy gospodarcze i światopoglądowe w jeden wynik: pokazuje, czy w sumie jest Ci bliżej do lewicy, czy do prawicy.",
+            "en": "The axis combines your economic and social views into one result: it shows whether you are closer to the left or to the right overall."
+          }
+        }
+      ]
     },
     {
       "type": "nolan_chart",
-      "position": 3,
+      "position": 4,
       "column": "start",
       "orientationIds": [],
       "axisIds": [
@@ -6904,7 +6942,7 @@
     },
     {
       "type": "horizontal_bar",
-      "position": 4,
+      "position": 5,
       "column": "end",
       "orientationIds": [
         "64ff9f1d-2a4d-4d20-8007-77669a000000",

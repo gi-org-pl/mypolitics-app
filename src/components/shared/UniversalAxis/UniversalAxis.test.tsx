@@ -637,37 +637,37 @@ describe("<UniversalAxis />", () => {
   });
 
   describe("given a light orientation colour", () => {
-    it.each([
-      "#fff176",
-      "#ecf0f2",
-    ])("writes the value inside a %s fill in the darkest text colour", (color) => {
-      renderWithI18n(
-        <UniversalAxis
-          start={{ orientation: { ...orientationA, color }, value: 70 }}
-        />,
-      );
+    it.each(["#fff176", "#ecf0f2"])(
+      "writes the value inside a %s fill in the darkest text colour",
+      (color) => {
+        renderWithI18n(
+          <UniversalAxis
+            start={{ orientation: { ...orientationA, color }, value: 70 }}
+          />,
+        );
 
-      const value = screen.getByText("70%");
+        const value = screen.getByText("70%");
 
-      expect(value).toHaveClass("text-gi-dark-primary");
-      expect(value).not.toHaveClass("text-white");
-    });
+        expect(value).toHaveClass("text-gi-dark-primary");
+        expect(value).not.toHaveClass("text-white");
+      },
+    );
 
-    it.each([
-      "#fff176",
-      "#ecf0f2",
-    ])("writes the value after a %s fill in the dark text colour", (color) => {
-      renderWithI18n(
-        <UniversalAxis
-          start={{ orientation: { ...orientationA, color }, value: 5 }}
-        />,
-      );
+    it.each(["#fff176", "#ecf0f2"])(
+      "writes the value after a %s fill in the dark text colour",
+      (color) => {
+        renderWithI18n(
+          <UniversalAxis
+            start={{ orientation: { ...orientationA, color }, value: 5 }}
+          />,
+        );
 
-      const value = screen.getByTestId("universal-axis-value-start");
+        const value = screen.getByTestId("universal-axis-value-start");
 
-      expect(value).toHaveClass("text-gi-primary");
-      expect(value).not.toHaveClass("text-(--axis-color)");
-    });
+        expect(value).toHaveClass("text-gi-primary");
+        expect(value).not.toHaveClass("text-(--axis-color)");
+      },
+    );
 
     it("keeps the fill and the cap in the orientation colour", () => {
       renderWithI18n(
@@ -705,21 +705,21 @@ describe("<UniversalAxis />", () => {
   });
 
   describe("given an orientation colour that is not light", () => {
-    it.each([
-      "#59b6a6",
-      "#192430",
-    ])("keeps the white value inside a %s fill", (color) => {
-      renderWithI18n(
-        <UniversalAxis
-          start={{ orientation: { ...orientationA, color }, value: 70 }}
-        />,
-      );
+    it.each(["#59b6a6", "#192430"])(
+      "keeps the white value inside a %s fill",
+      (color) => {
+        renderWithI18n(
+          <UniversalAxis
+            start={{ orientation: { ...orientationA, color }, value: 70 }}
+          />,
+        );
 
-      const value = screen.getByText("70%");
+        const value = screen.getByText("70%");
 
-      expect(value).toHaveClass("text-white");
-      expect(value).not.toHaveClass("text-gi-dark-primary");
-    });
+        expect(value).toHaveClass("text-white");
+        expect(value).not.toHaveClass("text-gi-dark-primary");
+      },
+    );
 
     it("keeps the white value inside a fill without a colour", () => {
       renderWithI18n(
@@ -1794,6 +1794,50 @@ describe("<UniversalAxis /> - the details of an orientation", () => {
     renderWithI18n(<UniversalAxis start={described(69)} hasDetails={false} />);
 
     expect(screen.queryByRole("button")).not.toBeInTheDocument();
+  });
+
+  describe("given actions for its marks", () => {
+    it("makes the marks run them in place of opening the orientation card", () => {
+      const onStart = vi.fn();
+
+      renderWithI18n(
+        <UniversalAxis
+          start={described(69)}
+          end={entryB(31)}
+          markActions={{
+            start: { label: "Co przesuwa Cię w lewo", onClick: onStart },
+            end: { label: "Co przesuwa Cię w prawo", onClick: vi.fn() },
+          }}
+        />,
+      );
+      fireEvent.click(
+        screen.getByRole("button", { name: "Co przesuwa Cię w lewo" }),
+      );
+
+      expect(onStart).toHaveBeenCalledTimes(1);
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+      expect(
+        screen.queryByRole("button", { name: "Szczegóły: Orientation A" }),
+      ).not.toBeInTheDocument();
+      expect(
+        screen.getByRole("button", { name: "Co przesuwa Cię w prawo" }),
+      ).toBeInTheDocument();
+    });
+
+    it("has no action button for a side it does not draw", () => {
+      renderWithI18n(
+        <UniversalAxis
+          start={described(69)}
+          markActions={{
+            start: { label: "Start", onClick: vi.fn() },
+            end: { label: "Koniec", onClick: vi.fn() },
+          }}
+        />,
+      );
+
+      expect(screen.getAllByRole("button")).toHaveLength(1);
+      expect(screen.getByRole("button", { name: "Start" })).toBeInTheDocument();
+    });
   });
 
   it("has no button for a side it does not draw", () => {

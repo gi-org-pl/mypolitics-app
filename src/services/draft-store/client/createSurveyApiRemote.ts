@@ -1,5 +1,6 @@
 import type { AxiosInstance } from "axios";
 
+import { EDITABLE_PUBLICATION_STATUSES } from "@/constants/draft-store";
 import { getCurrentAccount } from "@/services/auth/client/getCurrentAccount";
 import { toSurveyPayload } from "@/services/draft-store/utils/api-publish/toSurveyPayload";
 import { needsNewSurvey } from "@/services/draft-store/utils/api-remote/needsNewSurvey";
@@ -7,8 +8,12 @@ import { toRemoteError } from "@/services/draft-store/utils/api-remote/toRemoteE
 import { updateSurveyCopy } from "@/services/draft-store/utils/api-remote/updateSurveyCopy";
 import { writeSurveyCopy } from "@/services/draft-store/utils/api-remote/writeSurveyCopy";
 import { changeQuizStatus } from "@/services/owner-quizzes/client/changeQuizStatus";
+import { deleteQuiz } from "@/services/owner-quizzes/client/deleteQuiz";
 import { listOwnedQuizzes } from "@/services/owner-quizzes/client/listOwnedQuizzes";
-import type { QuizStatusChangeResult } from "@/types/my-quizzes";
+import type {
+  OwnedQuizStatus,
+  QuizStatusChangeResult,
+} from "@/types/my-quizzes";
 import type {
   DraftRemote,
   PublicationLink,
@@ -20,9 +25,13 @@ import { createDraftId } from "@/utils/quiz-draft/createDraftId";
 
 const STATUSES = {
   DRAFT: "draft",
-  IN_REVIEW: "in_review",
-  APPROVED: "approved",
-} as const satisfies Record<string, PublicationStatus>;
+  READY_FOR_REVIEW: "in_review",
+  BACK_FOR_FIXES: "back_for_fixes",
+  PUBLISHED: "approved",
+  NEWER_VERSION_PUBLISHED: "replaced",
+  REJECTED: "rejected",
+  REMOVED: "removed",
+} as const satisfies Record<OwnedQuizStatus, PublicationStatus>;
 
 const CHANGE_ERRORS: Record<
   Exclude<QuizStatusChangeResult, { ok: true }>["error"],
@@ -42,10 +51,12 @@ const fail = (
 
 // The editor's side of the API (mypolitics-survey-producer-api): the only
 // module that writes a draft's copy there, through the account's client
-// (the session cookie). A send is refused before any write for a person
-// without a session, for an admin - before API #436 an admin's new survey is
-// approved and has no owner, so it would take answers at once - and for a
-// quiz in a language the API does not have.
+// (the session cookie). A copy its owner can still edit (a draft, or one
+// sent back for fixes) is updated in place; any other - published, rejected
+// or removed - is left alone, and a new survey is written. A send is refused
+// before any write for a person without a session, for an admin - the API
+// gives an admin's new survey no owner, so it would belong to nobody - and
+// for a quiz in a language the API does not have.
 export const createSurveyApiRemote = (
   http: AxiosInstance,
   createId: () => string = createDraftId,
@@ -66,7 +77,7 @@ export const createSurveyApiRemote = (
     try {
       const copy =
         link?.sent &&
-        link.status === "draft" &&
+        EDITABLE_PUBLICATION_STATUSES.includes(link.status) &&
         !needsNewSurvey(link.sent, payload)
           ? await updateSurveyCopy(
               http,
@@ -81,7 +92,11 @@ export const createSurveyApiRemote = (
                 progress = written;
               },
             });
-      const change = await changeQuizStatus(http, copy.surveyId, "IN_REVIEW");
+      const change = await changeQuizStatus(
+        http,
+        copy.surveyId,
+        "READY_FOR_REVIEW",
+      );
 
       // The copy is whole, only its status did not change: it stays
       // trusted, and the next send only asks for the review again.
@@ -136,5 +151,15 @@ export const createSurveyApiRemote = (
     } catch {
       return fail("unreachable");
     }
+  },
+
+  // A copy gone already (404) counts as deleted.
+  remove: async (link) => {
+    const removed = await deleteQuiz(http, link.surveyId);
+
+    if (removed.ok || removed.error === "not-found")
+      return { ok: true, value: undefined };
+
+    return fail(CHANGE_ERRORS[removed.error]);
   },
 });

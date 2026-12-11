@@ -151,6 +151,65 @@ describe("applyRemoteStatus()", () => {
     });
   });
 
+  describe.each([
+    ["sent back for fixes", "back_for_fixes", link()],
+    ["rejected", "rejected", link()],
+    ["removed after publication", "removed", link({ status: "approved" })],
+  ] as const)(
+    "given a copy %s, with the reviewer's words",
+    (_, next, current) => {
+      it("makes the draft editable again with them", async () => {
+        const local = await createSentStore();
+
+        await applyRemoteStatus(
+          local,
+          createLinks(),
+          current,
+          status({ status: next, reviewNote: "Pytanie 4 podpowiada." }),
+        );
+
+        expect(await local.load(DRAFT_ID)).toMatchObject({
+          ok: true,
+          draft: { status: "draft", review: { note: "Pytanie 4 podpowiada." } },
+        });
+      });
+    },
+  );
+
+  describe("given a copy its newer version replaced", () => {
+    it("leaves the draft waiting", async () => {
+      const local = await createSentStore();
+
+      await applyRemoteStatus(
+        local,
+        createLinks(),
+        link({ status: "approved" }),
+        status({ status: "replaced" }),
+      );
+
+      expect(await local.load(DRAFT_ID)).toMatchObject({
+        ok: true,
+        draft: { status: "in_review" },
+      });
+    });
+  });
+
+  describe("given a copy that was already back with its author", () => {
+    it("leaves a draft waiting here alone when only the note changes", async () => {
+      const local = await createSentStore();
+      const withdraw = vi.spyOn(local, "withdraw");
+
+      await applyRemoteStatus(
+        local,
+        createLinks(),
+        link({ status: "draft" }),
+        status({ status: "draft", reviewNote: "Kept note" }),
+      );
+
+      expect(withdraw).not.toHaveBeenCalled();
+    });
+  });
+
   describe("given a copy that was withdrawn elsewhere, with no note", () => {
     it("makes the draft editable again and writes no note", async () => {
       const local = await createSentStore();

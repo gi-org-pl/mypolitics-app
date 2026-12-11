@@ -38,9 +38,12 @@ const createOperations = (
   exportFile: vi.fn().mockResolvedValue(true),
   remove: vi.fn().mockResolvedValue(true),
   withdrawDraft: vi.fn().mockResolvedValue(true),
-  changeStatus: vi
-    .fn()
-    .mockResolvedValue({ ok: true, status: "IN_REVIEW", reviewNote: null }),
+  changeStatus: vi.fn().mockResolvedValue({
+    ok: true,
+    status: "READY_FOR_REVIEW",
+    reviewNote: null,
+  }),
+  deleteQuiz: vi.fn().mockResolvedValue({ ok: true }),
   importFile: vi.fn().mockResolvedValue({ ok: false, error: "not-json" }),
   ...overrides,
 });
@@ -62,6 +65,7 @@ const render = (
         }}
         loadPreview={vi.fn().mockResolvedValue(undefined)}
         copyToDevice={copyToDevice}
+        startNewVersion={vi.fn().mockResolvedValue(undefined)}
         operations={operations}
       />
     </MemoryRouter>,
@@ -218,7 +222,10 @@ describe("<MyQuizzes />", () => {
         expect(screen.queryByText("Pytanie 4 podpowiada.")).toBeNull(),
       );
       expect(operations.changeStatus).toHaveBeenCalledTimes(1);
-      expect(operations.changeStatus).toHaveBeenCalledWith("a1", "IN_REVIEW");
+      expect(operations.changeStatus).toHaveBeenCalledWith(
+        "a1",
+        "READY_FOR_REVIEW",
+      );
       expect(screen.getByRole("article", { name: "Miasto" })).toHaveTextContent(
         "Czeka na sprawdzenie",
       );

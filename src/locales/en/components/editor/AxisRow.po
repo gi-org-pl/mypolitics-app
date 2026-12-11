@@ -1,0 +1,51 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Usuń oś: {name}"
+msgstr "Delete axis: {name}"
+
+msgid "Usunąć oś bez nazwy?"
+msgstr "Delete the untitled axis?"
+
+#. placeholder {0}: axis.name
+msgid "Usunąć oś „{0}”?"
+msgstr "Delete the axis “{0}”?"
+
+msgid "Nazwa osi"
+msgstr "Axis name"
+
+msgid "Którą orientację zostawić?"
+msgstr "Which orientation stays?"
+
+msgid "Jest użyta w modułach {modules}. Zniknie z nich. Orientacje z końców osi zostaną."
+msgstr "It is used in the modules {modules}. It will disappear from them. The orientations at its ends stay."
+
+msgid "Jest użyta w module {modules}. Zniknie z niego. Orientacje z końców osi zostaną."
+msgstr "It is used in the module {modules}. It will disappear from it. The orientations at its ends stay."
+
+msgid "Zmień typ"
+msgstr "Change the type"
+
+msgid "Zwykła oś ma jedną orientację na każdym końcu. Pozostałe znikną z tej osi, ale zostaną w quizie."
+msgstr "A regular axis has one orientation at each end. The others leave this axis but stay in the quiz."
+
+msgid "Nowa oś"
+msgstr "New axis"
+
+msgid "Anuluj"
+msgstr "Cancel"
+
+msgid "Orientacje z końców osi zostaną."
+msgstr "The orientations at its ends stay."
+
+msgid "Usuń oś"
+msgstr "Delete the axis"
+
+msgid "Oś: {name}"
+msgstr "Axis: {name}"

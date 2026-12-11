@@ -1,0 +1,47 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Debata albo dzień tematyczny - i poznanie zdania uczniów przed decyzją."
+msgstr "A debate or a theme day - and learning what students think before a decision."
+
+msgid "Każde pytanie ma wyjaśnienie: uczysz się tematu i od razu wyrabiasz sobie zdanie."
+msgstr "Every question has an explanation: you learn the topic and form your own view at once."
+
+msgid "W radzie młodzieżowej"
+msgstr "In a youth council"
+
+msgid "Dla siebie"
+msgstr "For yourself"
+
+msgid "Szkoła, rada lub organizacja może zrobić z nami quiz na swój temat - i dostać zbiorcze wyniki."
+msgstr "A school, a council or an organisation can make a quiz on its own topic with us - and get the combined results."
+
+msgid "W samorządzie uczniowskim"
+msgstr "In a student council"
+
+msgid "Przed konsultacjami: o co młodzi mieszkańcy chcą zapytać gminę."
+msgstr "Before a consultation: what young residents want to ask their municipality."
+
+msgid "Diagnoza na start projektu, warsztat w trakcie, ewaluacja na koniec."
+msgstr "A diagnosis at the start of a project, a workshop during it, an evaluation at the end."
+
+msgid "Zastosowania"
+msgstr "Uses"
+
+msgid "W organizacji"
+msgstr "In an organisation"
+
+msgid "45 minut: quiz na telefonach, wspólne omówienie wyników i karta pracy."
+msgstr "45 minutes: a quiz on phones, discussing the results together and a worksheet."
+
+msgid "Własny quiz"
+msgstr "Your own quiz"
+
+msgid "Na lekcji WOS"
+msgstr "In civics class"

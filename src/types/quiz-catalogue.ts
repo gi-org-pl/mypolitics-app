@@ -1,6 +1,9 @@
 import type { MessageDescriptor } from "@lingui/core";
 
+import type { AvatarValue } from "@/types/avatar";
+
 import type { QuizCategory } from "@/types/home";
+import type { QuizTag } from "@/types/quiz-tags";
 
 // What a quiz tells a person about themselves: the filters of the quiz
 // lists offer these.
@@ -15,6 +18,7 @@ export interface QuizCatalogueOrientation {
   name: string;
   color?: string;
   imageUrl?: string;
+  avatar?: AvatarValue; // a quiz made in the editor draws its avatars; wins over the image
 }
 
 // One fact of a quiz as a card or a band shows it: short on the chip, in full
@@ -41,10 +45,18 @@ export interface QuizCatalogueData {
 
 // A quiz of the lists: its data and what only the app knows about it. Texts
 // are message descriptors, translated by the component that shows them.
-export interface QuizCatalogueEntry extends QuizCatalogueData {
+export interface QuizCatalogueEntry extends QuizCardEntry {
+  category: QuizCategory;
+  tags: QuizTag[]; // its topics, which the filters offer
+}
+
+// A quiz as its card draws it: everything of a catalogue entry but the
+// category of the tabs, which the card never reads. The quizzes of the
+// educational section are cards without a category.
+export interface QuizCardEntry extends QuizCatalogueData {
   slug: string;
   name: MessageDescriptor;
   description?: MessageDescriptor;
   logoUrl?: string; // a logo that replaces the name as the title
-  category: QuizCategory;
+  isExample?: boolean; // an example of what the editor makes, published nowhere: its card leads nowhere
 }

@@ -7,6 +7,7 @@ import { TEMPORARY_RESULT_MODULE_LISTS } from "@/services/api/temporary-quiz-dat
 import { TEMPORARY_MOCKED_QUIZZES } from "@/services/api/temporary-quiz-data/mocked-quizzes";
 import { TEMPORARY_ORIENTATION_AVATARS } from "@/services/api/temporary-quiz-data/orientation-avatars";
 import { TEMPORARY_ORIENTATION_COLORS } from "@/services/api/temporary-quiz-data/orientation-colors";
+import { TEMPORARY_QUIZ_DESCRIPTIONS } from "@/services/api/temporary-quiz-data/quiz-descriptions";
 import type { OwnResultModule } from "@/types/results";
 
 import {
@@ -22,8 +23,8 @@ import { toQuizBundle } from "./toQuizBundle";
 // UPDATE_QUIZ_BUNDLES=true, it writes the bundle of every mocked quiz from the
 // data of the old site (`legacy-<slug>.json`: the export of
 // quiz-conversion-bot and the effects read from the old GraphQL API), the
-// app's own list of the quiz and the avatars and colours its orientations
-// get. Without it, it checks that every committed bundle is still what its
+// app's own list of the quiz, the avatars and colours its orientations get
+// and the descriptions it and its orientations get. Without it, it checks that every committed bundle is still what its
 // sources give. All of them are temporary data, in `TEMPORARY_QUIZ_DATA`.
 const isUpdate = process.env.UPDATE_QUIZ_BUNDLES === "true";
 const TEMPORARY_QUIZ_DATA = "src/services/api/temporary-quiz-data";
@@ -131,6 +132,31 @@ describe("toQuizBundle", () => {
     });
   });
 
+  describe("given descriptions for the quiz and its orientations", () => {
+    it("writes them in Polish", () => {
+      const { survey } = toQuizBundle(
+        legacyQuizFiles,
+        [],
+        {},
+        {},
+        {
+          quiz: "Quiz o krajach testowych.",
+          orientations: {
+            PARTY: { "Partia Testowa": "Partia z danych testowych." },
+          },
+        },
+      );
+
+      expect(survey.description.pl).toBe("Quiz o krajach testowych.");
+      expect(
+        survey.orientations.map(({ generalName, description }) => [
+          generalName.pl,
+          description.pl,
+        ]),
+      ).toContainEqual(["Partia Testowa", "Partia z danych testowych."]);
+    });
+  });
+
   describe("given an axis whose pole the quiz does not have, or one repeated", () => {
     it("leaves it out, and keeps the first of two", () => {
       const [axis] = legacyQuiz.axes;
@@ -193,28 +219,30 @@ describe("toQuizBundle", () => {
     });
   });
 
-  describe.each(
-    Object.keys(TEMPORARY_MOCKED_QUIZZES),
-  )("given the data of the mocked quiz %s on the old site", (slug) => {
-    const bundle = toQuizBundle(
-      JSON.parse(readFileSync(toLegacyPath(slug), "utf8")),
-      TEMPORARY_RESULT_MODULE_LISTS[slug],
-      TEMPORARY_ORIENTATION_AVATARS[slug],
-      TEMPORARY_ORIENTATION_COLORS[slug],
-    );
-
-    if (isUpdate) {
-      writeFileSync(
-        toBundlePath(slug),
-        `${JSON.stringify(bundle, null, 2)}\n`,
-        "utf8",
+  describe.each(Object.keys(TEMPORARY_MOCKED_QUIZZES))(
+    "given the data of the mocked quiz %s on the old site",
+    (slug) => {
+      const bundle = toQuizBundle(
+        JSON.parse(readFileSync(toLegacyPath(slug), "utf8")),
+        TEMPORARY_RESULT_MODULE_LISTS[slug],
+        TEMPORARY_ORIENTATION_AVATARS[slug],
+        TEMPORARY_ORIENTATION_COLORS[slug],
+        TEMPORARY_QUIZ_DESCRIPTIONS[slug],
       );
-    }
 
-    it("is the bundle the mock serves for it", () => {
-      expect(JSON.parse(readFileSync(toBundlePath(slug), "utf8"))).toEqual(
-        bundle,
-      );
-    });
-  });
+      if (isUpdate) {
+        writeFileSync(
+          toBundlePath(slug),
+          `${JSON.stringify(bundle, null, 2)}\n`,
+          "utf8",
+        );
+      }
+
+      it("is the bundle the mock serves for it", () => {
+        expect(JSON.parse(readFileSync(toBundlePath(slug), "utf8"))).toEqual(
+          bundle,
+        );
+      });
+    },
+  );
 });

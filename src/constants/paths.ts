@@ -22,6 +22,9 @@ export const PATHS = {
   // The contact section of the foundation's site: its home page has no
   // separate contact page, the navigation's "Kontakt" is this anchor.
   generacjaInnowacjaContact: "https://gi.org.pl/#kontakt",
+  // The description of the foundation's publicly funded tasks, which the
+  // funding marks link to.
+  generacjaInnowacjaGrants: "https://gi.org.pl/dotacje",
   terms: "/terms",
   privacy: "/privacy",
   // How the data of a person is processed: a page of its own, as in the
@@ -47,6 +50,18 @@ export const PATHS = {
   // The old address of the sign-in page, kept as a redirect to it.
   legacySignIn: "/login",
   quizzes: "/quizzes",
+  // The educational section: its landing, the guide for teachers and the
+  // page of the survey.
+  edu: "/edu",
+  eduGuide: "/edu/poradnik",
+  eduSurvey: "/edu/demokracja-mlodych-2027",
+  // The landing pages of the quiz editor: the general one and one for each
+  // kind of author.
+  editorLanding: "/tworz",
+  editorLandingOrganisations: "/tworz/organizacje",
+  editorLandingCreators: "/tworz/tworcy",
+  editorLandingYouthCouncils: "/tworz/rady-mlodziezowe",
+  editorLandingTeachers: "/tworz/nauczyciele",
   // The landing page of a quiz: what it is and what a taker gets from it.
   quiz: (slug: string) => `/quizzes/${encodeURIComponent(slug)}`,
   // The questionnaire of a quiz, opened from its landing page; comparison is

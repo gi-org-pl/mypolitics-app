@@ -323,7 +323,8 @@ describe("the catalogue of the root route", () => {
     expect(i18n._(msg`Rozpocznij quiz`)).toBe("Rozpocznij quiz");
   });
 
-  // Every catalogue is as big as the messages of the whole app, so only the
+  // The compiled catalogue of a language holds the messages of the whole app
+  // (the `.po` files of all units merged), so only the
   // one of the app's language may go into the shell (#295, the JavaScript
   // budget); another is loaded when it is chosen.
   it("puts no other language's catalogue into the shell", () => {

@@ -1,0 +1,149 @@
+{
+  "rules": [
+    { "match": [".github/workflows/e2e.yml"], "run": "all" },
+    {
+      "match": [
+        "**/*.test.ts",
+        "**/*.test.tsx",
+        "**/*.stories.ts",
+        "**/*.stories.tsx",
+        ".gitattributes",
+        ".gitignore",
+        "src/vite-env.d.ts",
+        ".github/**",
+        ".husky/**",
+        ".storybook/**",
+        "docs/**",
+        "AGENTS.md",
+        "README.md",
+        "biome.json",
+        "setupTests.ts",
+        "vitest.config.ts",
+        "vitest.shims.d.ts",
+        "vite-storybook.config.ts",
+        "src/utils/vitest/**",
+        "e2e/screenshots/**"
+      ],
+      "run": []
+    },
+
+    { "match": ["e2e/*/*.spec.ts"], "run": "self" },
+    { "match": ["e2e/**"], "run": "all" },
+
+    { "match": ["content/legal/**"], "run": ["e2e/legal/", "e2e/seo/"] },
+    { "match": ["content/ai/**"], "run": ["e2e/editor/"] },
+
+    { "match": ["src/pages/_index.tsx"], "run": ["e2e/home/", "e2e/seo/"] },
+    {
+      "match": [
+        "src/pages/account.*",
+        "src/pages/sign-in.tsx",
+        "src/pages/sign-up.tsx",
+        "src/pages/login.tsx",
+        "src/pages/password-reset.tsx"
+      ],
+      "run": ["e2e/account/", "e2e/seo/"]
+    },
+    {
+      "match": ["src/pages/admin.*", "src/pages/admin/**"],
+      "run": ["e2e/admin/"]
+    },
+    { "match": ["src/pages/editor.*"], "run": ["e2e/editor/"] },
+    { "match": ["src/pages/edu.*"], "run": ["e2e/edu/", "e2e/seo/"] },
+    {
+      "match": ["src/pages/tworz.*"],
+      "run": ["e2e/editor-landing/", "e2e/account/", "e2e/seo/"]
+    },
+    {
+      "match": [
+        "src/pages/gdpr*",
+        "src/pages/privacy*",
+        "src/pages/rules*",
+        "src/pages/terms*",
+        "src/pages/llms*"
+      ],
+      "run": ["e2e/legal/", "e2e/seo/"]
+    },
+    { "match": ["src/pages/quizzes.$quizSlug_.share*"], "run": [] },
+    { "match": ["src/pages/quizzes.*"], "run": ["e2e/quiz/", "e2e/seo/"] },
+    { "match": ["src/pages/results.*"], "run": ["e2e/results/", "e2e/seo/"] },
+    { "match": ["src/pages/surveys.*"], "run": ["e2e/survey/"] },
+
+    {
+      "match": ["src/components/account/**", "src/utils/account/**"],
+      "run": ["e2e/account/", "e2e/admin/", "e2e/seo/"]
+    },
+    {
+      "match": ["src/components/admin/**", "src/utils/admin/**"],
+      "run": ["e2e/admin/"]
+    },
+    {
+      "match": ["src/components/edu/**", "src/utils/edu/**"],
+      "run": ["e2e/edu/", "e2e/seo/"]
+    },
+    {
+      "match": [
+        "src/components/editor-landing/**",
+        "src/utils/editor-landing/**"
+      ],
+      "run": ["e2e/editor-landing/", "e2e/account/", "e2e/seo/"]
+    },
+    {
+      "match": [
+        "src/components/editor/**",
+        "src/utils/editor-dnd/**",
+        "src/utils/rich-text/**",
+        "src/utils/menu/**",
+        "src/utils/language/**",
+        "src/utils/my-quizzes/**"
+      ],
+      "run": ["e2e/editor/"]
+    },
+    { "match": ["src/components/home/**"], "run": ["e2e/home/", "e2e/seo/"] },
+    { "match": ["src/components/legal/**"], "run": ["e2e/legal/", "e2e/seo/"] },
+    {
+      "match": ["src/components/quiz/**", "src/utils/quiz-example/**"],
+      "run": ["e2e/quiz/", "e2e/editor/", "e2e/home/", "e2e/seo/"]
+    },
+    {
+      "match": ["src/components/results/**"],
+      "run": [
+        "e2e/results/",
+        "e2e/quiz/",
+        "e2e/editor/",
+        "e2e/home/",
+        "e2e/seo/"
+      ]
+    },
+    { "match": ["src/components/share/**", "src/utils/share/**"], "run": [] },
+    {
+      "match": ["src/components/survey/**"],
+      "run": ["e2e/survey/", "e2e/editor/", "e2e/home/"]
+    },
+
+    {
+      "match": [
+        "package.json",
+        "yarn.lock",
+        "playwright.config.ts",
+        "vite.config.ts",
+        "react-router.config.ts",
+        "tsconfig*.json",
+        "lingui.config.js",
+        ".env*",
+        "public/**",
+        "src/root.tsx",
+        "src/routes.ts",
+        "src/index.css",
+        "src/locales/**",
+        "src/assets/**",
+        "src/types/**",
+        "src/services/**",
+        "src/constants/**",
+        "src/components/shared/**",
+        "src/components/consent/**"
+      ],
+      "run": "all"
+    }
+  ]
+}

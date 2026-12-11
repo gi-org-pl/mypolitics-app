@@ -1,0 +1,47 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "11-20 min"
+msgstr "11-20 min"
+
+msgid "Ideologie"
+msgstr "Ideologies"
+
+msgid "Wyborcze"
+msgstr "Electoral"
+
+msgid "20+ min"
+msgstr "20+ min"
+
+msgid "Tożsamość"
+msgstr "Identity"
+
+msgid "Wszystkie"
+msgstr "All"
+
+msgid "do 10 min"
+msgstr "up to 10 min"
+
+msgid "Najnowsze"
+msgstr "Newest"
+
+msgid "Najpopularniejsze"
+msgstr "Most popular"
+
+msgid "Najkrótsze"
+msgstr "Shortest"
+
+msgid "Społecznościowe"
+msgstr "Community"
+
+msgid "Partie"
+msgstr "Parties"
+
+msgid "Kandydaci"
+msgstr "Candidates"

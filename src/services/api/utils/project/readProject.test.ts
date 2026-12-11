@@ -93,20 +93,18 @@ describe("readProject()", () => {
       ).toBe(0);
     });
 
-    it.each([
-      [-1],
-      [1.5],
-      ["397728"],
-      [null],
-    ])("leaves out a number of solutions of %j, and reads the rest", (count) => {
-      const project = read({
-        id: PROJECT_ID,
-        latestSurveyId: SURVEY_ID,
-        totalSolvedSurveys: count,
-      });
+    it.each([[-1], [1.5], ["397728"], [null]])(
+      "leaves out a number of solutions of %j, and reads the rest",
+      (count) => {
+        const project = read({
+          id: PROJECT_ID,
+          latestSurveyId: SURVEY_ID,
+          totalSolvedSurveys: count,
+        });
 
-      expect(project).toEqual({ id: PROJECT_ID, latestSurveyId: SURVEY_ID });
-    });
+        expect(project).toEqual({ id: PROJECT_ID, latestSurveyId: SURVEY_ID });
+      },
+    );
 
     it("carries nothing else of the reply", () => {
       expect(

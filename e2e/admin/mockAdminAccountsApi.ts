@@ -13,6 +13,8 @@ export const ADMIN_ACCOUNTS = [
     emailVerified: true,
     mfaEnabled: true,
     createdAt: "2026-03-04",
+    lastSignIn: { method: "google", signedInAt: "2026-12-08T07:45:00.000Z" },
+    suspension: null,
   },
   {
     id: "7c1e3a5b-0002-4d2f-8a6b-1c3e5a7b9d0f",
@@ -23,8 +25,41 @@ export const ADMIN_ACCOUNTS = [
     emailVerified: true,
     mfaEnabled: false,
     createdAt: "2026-05-18",
+    lastSignIn: { method: "password", signedInAt: "2026-12-02T18:20:00.000Z" },
+    suspension: {
+      reason: "Spam w tytułach quizów, mimo dwóch upomnień.",
+      suspendedAt: "2026-12-05T13:03:00.000Z",
+      suspendedByAccountId: "7c1e3a5b-0001-4d2f-8a6b-1c3e5a7b9d0f",
+    },
   },
 ];
+
+// Fictional sign-ins and sessions of every account: the API records the
+// way and the moment of a sign-in, and no address.
+const SIGN_INS = [
+  { method: "password", signedInAt: "2026-12-02T18:20:00.000Z" },
+  { method: "google", signedInAt: "2026-11-28T09:30:00.000Z" },
+];
+
+const SESSIONS = [
+  {
+    id: "5b1c0e7a-0001-4a3d-9c2e-6f1a2b3c4d5e",
+    method: "password",
+    startedAt: "2026-12-02T18:20:00.000Z",
+    expiresAt: "2027-01-01T18:20:00.000Z",
+  },
+  {
+    id: "5b1c0e7a-0002-4a3d-9c2e-6f1a2b3c4d5e",
+    method: "google",
+    startedAt: null,
+    expiresAt: "2026-12-20T10:00:00.000Z",
+  },
+];
+
+const pageOf = (data: unknown[]) => ({
+  data,
+  meta: { page: 1, pageSize: 10, totalCount: data.length, totalPages: 1 },
+});
 
 const answer = (route: Route, status: number, body?: unknown) =>
   route.fulfill({
@@ -87,7 +122,8 @@ const ACTING_ADMIN = {
 
 // One account of the list and what its view asks: the account
 // (GET /v1/account/:id), its history (GET /v1/account/:id/audit), and its
-// status (PUT /v1/account/:id/status), which the signed-in admin changes -
+// its sign-ins and sessions (GET /v1/account/:id/sign-ins and /sessions),
+// and its status (PUT /v1/account/:id/status), which the signed-in admin changes -
 // the history then starts with the step. The admin is read by id too, for
 // their name in the history. Returns the bodies of the status changes.
 export const mockAdminAccountApi = async (
@@ -128,6 +164,20 @@ export const mockAdminAccountApi = async (
           }),
   );
   await page.route(
+    (url) => url.pathname.endsWith(`/v1/account/${account.id}/sign-ins`),
+    (route) =>
+      route.request().method() === "OPTIONS"
+        ? answer(route, 204)
+        : answer(route, 200, pageOf(SIGN_INS)),
+  );
+  await page.route(
+    (url) => url.pathname.endsWith(`/v1/account/${account.id}/sessions`),
+    (route) =>
+      route.request().method() === "OPTIONS"
+        ? answer(route, 204)
+        : answer(route, 200, pageOf(SESSIONS)),
+  );
+  await page.route(
     (url) => url.pathname.endsWith(`/v1/account/${account.id}/status`),
     (route) => {
       if (route.request().method() === "OPTIONS") return answer(route, 204);
@@ -147,7 +197,7 @@ export const mockAdminAccountApi = async (
         details: { previous: current.status, next: body.status },
         createdAt: new Date().toISOString(),
       });
-      current = { ...current, status: body.status };
+      current = { ...current, status: body.status, suspension: null };
 
       return answer(route, 200, current);
     },

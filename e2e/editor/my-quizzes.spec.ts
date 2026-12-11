@@ -1,6 +1,7 @@
 import { expect, type Page, type Route, test } from "@playwright/test";
 
 import { mockAuthApi } from "../account/mockAuthApi";
+import { REVIEWED_QUIZ } from "../admin/mockAdminQuizApi";
 import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
 import { openPage } from "../layout/openPage";
 import { DRAFT_TITLE, draftWithItems, readyDraft } from "./draft.fixture";
@@ -19,8 +20,9 @@ const OWNED_QUIZZES = [
     title: "Samorząd od podszewki",
     type: "COMMUNITY",
     isPublic: true,
-    status: "APPROVED",
+    status: "PUBLISHED",
     reviewNote: null,
+    slugs: ["samorzad-od-podszewki", "samorzad"],
   },
   {
     id: "7c1d2e3f-4a5b-4c6d-8e7f-000000000a02",
@@ -31,8 +33,33 @@ const OWNED_QUIZZES = [
     title: "Miasto, w którym chcę żyć",
     type: "COMMUNITY",
     isPublic: false,
-    status: "DRAFT",
+    status: "BACK_FOR_FIXES",
     reviewNote: "Pytanie 4 podpowiada odpowiedź.",
+  },
+  {
+    id: "7c1d2e3f-4a5b-4c6d-8e7f-000000000a03",
+    createdAt: "2026-12-02T09:00:00.000Z",
+    algorithm: "default",
+    version: 1,
+    defaultLanguage: "pl",
+    title: "Moi sąsiedzi",
+    type: "COMMUNITY",
+    isPublic: false,
+    status: "REJECTED",
+    reviewNote: "Quiz nie może oceniać prawdziwych osób.",
+  },
+  // The first version of a quiz whose newer version was published.
+  {
+    id: "7c1d2e3f-4a5b-4c6d-8e7f-000000000a04",
+    createdAt: "2026-11-02T09:00:00.000Z",
+    algorithm: "default",
+    version: 1,
+    defaultLanguage: "pl",
+    title: "Samorząd od podszewki (pierwsza wersja)",
+    type: "COMMUNITY",
+    isPublic: true,
+    status: "NEWER_VERSION_PUBLISHED",
+    reviewNote: null,
   },
 ];
 
@@ -42,7 +69,7 @@ const answer = (route: Route, status: number, body?: unknown) =>
     headers: {
       "access-control-allow-origin": route.request().headers().origin ?? "*",
       "access-control-allow-credentials": "true",
-      "access-control-allow-methods": "GET, OPTIONS",
+      "access-control-allow-methods": "GET, POST, DELETE, OPTIONS",
       "access-control-allow-headers": "Content-Type, Authorization",
     },
     contentType: "application/json",
@@ -118,20 +145,30 @@ test.describe("Feature: The author's quizzes", () => {
     await mockAuthApi(page, { signedIn: true });
     await mockOwnedQuizzes(page);
 
-    await test.step("Given two drafts in this browser and two quizzes on the account", async () => {
+    await test.step("Given two drafts in this browser and four quizzes on the account, one replaced by its newer version", async () => {
       await page.setViewportSize({ width: 1280, height: 900 });
       await openListWithDrafts(page);
-      await expect(cards(page)).toHaveCount(4);
     });
 
-    await test.step("Then the returned quiz comes first with the reviewer's note, the published one last", async () => {
+    await test.step("Then the replaced version is listed last, greyed out, as an older version", async () => {
+      await expect(cards(page)).toHaveCount(6);
+      await expect(cards(page).last()).toContainText("pierwsza wersja");
+      await expect(cards(page).last()).toContainText("Starsza wersja");
+      await expect(cards(page).last()).toHaveClass(/opacity-60/);
+    });
+
+    await test.step("And the returned quiz comes first with the reviewer's note, the rejected one before the older version, with the reason", async () => {
       await expect(cards(page).first()).toContainText(
         "Miasto, w którym chcę żyć",
       );
       await expect(
         page.getByText("Pytanie 4 podpowiada odpowiedź."),
       ).toBeVisible();
-      await expect(cards(page).last()).toContainText("Samorząd od podszewki");
+      await expect(cards(page).nth(4)).toContainText("Moi sąsiedzi");
+      await expect(cards(page).nth(4)).toContainText("Odrzucony");
+      await expect(
+        page.getByText("Quiz nie może oceniać prawdziwych osób."),
+      ).toBeVisible();
     });
 
     await test.step('When the author chooses the filter "Do poprawy"', async () => {
@@ -219,6 +256,181 @@ test.describe("Feature: The author's quizzes", () => {
       await expect(page.getByRole("article", { name: copyTitle })).toHaveCount(
         0,
       );
+    });
+  });
+
+  test("Scenario: A signed-in author edits a published quiz as a new version", async ({
+    page,
+  }) => {
+    const [published] = OWNED_QUIZZES;
+    const versionId = "7c1d2e3f-4a5b-4c6d-8e7f-0000000000b1";
+    const started: string[] = [];
+
+    await mockAuthApi(page, { signedIn: true });
+    await mockOwnedQuizzes(page);
+    await page.route(
+      (url) => url.pathname.endsWith(`/v1/survey/${published.id}/edit`),
+      (route) => {
+        if (route.request().method() === "OPTIONS") return answer(route, 204);
+
+        started.push(route.request().postData() ?? "");
+
+        return answer(route, 201, {
+          id: versionId,
+          ...REVIEWED_QUIZ,
+          title: published.title,
+        });
+      },
+    );
+    await page.route(
+      (url) => url.pathname.endsWith(`/v1/survey/${versionId}`),
+      (route) =>
+        route.request().method() === "OPTIONS"
+          ? answer(route, 204)
+          : answer(route, 200, {
+              id: versionId,
+              ...REVIEWED_QUIZ,
+              title: published.title,
+            }),
+    );
+    await page.route(
+      (url) => url.pathname.endsWith(`/v1/survey/${versionId}/result-sections`),
+      (route) =>
+        route.request().method() === "OPTIONS"
+          ? answer(route, 204)
+          : answer(route, 200, []),
+    );
+
+    await test.step("Given the author's published quiz in the list", async () => {
+      await page.setViewportSize({ width: 1280, height: 900 });
+      await openPage(page, "/editor");
+      await expect(
+        page.getByRole("article", { name: published.title, exact: true }),
+      ).toBeVisible();
+    });
+
+    await test.step('When the author chooses "Edytuj jako nową wersję" in its menu', async () => {
+      await page
+        .getByRole("article", { name: published.title, exact: true })
+        .getByRole("button", {
+          name: `Więcej: ${published.title}`,
+          exact: true,
+        })
+        .click();
+      await page
+        .getByRole("menuitem", { name: "Edytuj jako nową wersję" })
+        .click();
+    });
+
+    await test.step("Then the API starts the version and the editor opens it as a draft", async () => {
+      await expect(page).toHaveURL(new RegExp(`/editor/${versionId}$`));
+      await expect(
+        page.getByRole("textbox", { name: "Tytuł quizu", exact: true }),
+      ).toHaveValue(published.title);
+      expect(started).toEqual(["{}"]);
+    });
+  });
+
+  test("Scenario: A signed-in author finds the page of a published quiz", async ({
+    page,
+  }) => {
+    const [published] = OWNED_QUIZZES;
+
+    await mockAuthApi(page, { signedIn: true });
+    await mockOwnedQuizzes(page);
+
+    await test.step("Given the author's published quiz in the list", async () => {
+      await page.setViewportSize({ width: 1280, height: 900 });
+      await openPage(page, "/editor");
+      await expect(
+        page.getByRole("article", { name: published.title, exact: true }),
+      ).toBeVisible();
+    });
+
+    await test.step("When the author opens its menu", async () => {
+      await page
+        .getByRole("article", { name: published.title, exact: true })
+        .getByRole("button", {
+          name: `Więcej: ${published.title}`,
+          exact: true,
+        })
+        .click();
+    });
+
+    await test.step("Then its first item leads to the page of the quiz at its main slug", async () => {
+      const open = page.getByRole("menuitem").first();
+
+      await expect(open).toHaveText("Otwórz stronę quizu");
+      await expect(open).toHaveAttribute(
+        "href",
+        "/quizzes/samorzad-od-podszewki",
+      );
+    });
+  });
+
+  test("Scenario: A signed-in author deletes a quiz sent back for fixes from the account", async ({
+    page,
+  }) => {
+    const returned = OWNED_QUIZZES[1];
+    const deleted: string[] = [];
+    let owned = OWNED_QUIZZES;
+
+    await mockAuthApi(page, { signedIn: true });
+    await page.route("**/v1/account/me/surveys**", (route) =>
+      route.request().method() === "OPTIONS"
+        ? answer(route, 204)
+        : answer(route, 200, owned),
+    );
+    await page.route("**/v1/survey/**", (route) => {
+      const request = route.request();
+
+      if (request.method() === "OPTIONS") return answer(route, 204);
+      if (request.method() === "DELETE") {
+        const id = new URL(request.url()).pathname.split("/").at(-1) ?? "";
+
+        deleted.push(id);
+        owned = owned.filter((quiz) => quiz.id !== id);
+
+        return answer(route, 204);
+      }
+
+      return answer(route, 404, { statusCode: 404, message: "Not Found" });
+    });
+
+    await test.step("Given the author's quizzes with one sent back for fixes", async () => {
+      await page.setViewportSize({ width: 1280, height: 900 });
+      await openPage(page, "/editor");
+      await expect(
+        page.getByRole("article", { name: returned.title }),
+      ).toBeVisible();
+    });
+
+    await test.step('When the author chooses "Usuń" in its menu and slides to the end', async () => {
+      await page
+        .getByRole("article", { name: returned.title })
+        .getByRole("button", { name: `Więcej: ${returned.title}` })
+        .click();
+      await page.getByRole("menuitem", { name: "Usuń" }).click();
+
+      const dialog = page.getByRole("dialog", {
+        name: `Usunąć quiz „${returned.title}”?`,
+      });
+
+      await expect(
+        dialog.getByText(
+          "Quiz zostanie usunięty z Twojego konta. Tego nie da się cofnąć.",
+        ),
+      ).toBeVisible();
+      await dialog
+        .getByRole("slider", { name: "Przesuń, aby usunąć" })
+        .press("End");
+    });
+
+    await test.step("Then the API deletes it and it is no longer listed", async () => {
+      await expect(
+        page.getByRole("article", { name: returned.title }),
+      ).toHaveCount(0);
+      expect(deleted).toEqual([returned.id]);
     });
   });
 });

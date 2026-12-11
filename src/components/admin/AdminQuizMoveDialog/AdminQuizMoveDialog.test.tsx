@@ -25,13 +25,13 @@ const field = () => screen.getByRole("textbox") as HTMLTextAreaElement;
 
 describe("<AdminQuizMoveDialog />", () => {
   describe("given the approve move", () => {
-    it("starts with the usual reason and approves with it", () => {
+    it("starts with the usual reason and publishes with it", () => {
       const { onConfirm } = setup();
 
-      expect(screen.getByText("Zatwierdzić quiz?")).toBeTruthy();
+      expect(screen.getByText("Opublikować quiz?")).toBeTruthy();
       expect(field().value).toBe("Zgodny z zasadami myPolitics.");
 
-      fireEvent.click(screen.getByRole("button", { name: "Zatwierdź" }));
+      fireEvent.click(screen.getByRole("button", { name: "Opublikuj" }));
 
       expect(onConfirm).toHaveBeenCalledWith("Zgodny z zasadami myPolitics.");
     });
@@ -54,12 +54,16 @@ describe("<AdminQuizMoveDialog />", () => {
     });
   });
 
-  describe("given the unpublish move", () => {
-    it("holds the slide until the note is typed, then unpublishes with it", () => {
-      const { onConfirm } = setup({ move: "unpublish" });
-      const slider = () =>
-        screen.getByRole("slider", { name: "Przesuń, aby wycofać" });
+  describe.each([
+    ["reject", "Odrzucić quiz?", "Przesuń, aby odrzucić"],
+    ["remove", "Usunąć quiz z publikacji?", "Przesuń, aby usunąć"],
+  ] as const)("given the final move %s", (move, title, slide) => {
+    it("says it cannot be undone and holds the slide until the reason is typed", () => {
+      const { onConfirm } = setup({ move });
+      const slider = () => screen.getByRole("slider", { name: slide });
 
+      expect(screen.getByText(title)).toBeTruthy();
+      expect(screen.getByText(/Tego nie da się cofnąć/)).toBeTruthy();
       expect(slider().getAttribute("aria-disabled")).toBe("true");
 
       fireEvent.change(field(), { target: { value: "Wynik liczy się źle." } });
@@ -69,16 +73,26 @@ describe("<AdminQuizMoveDialog />", () => {
     });
   });
 
-  describe.each([
-    "approve",
-    "unpublish",
-  ] as const)("given a failure of the last %s", (move) => {
-    it("says why", () => {
-      setup({ move, failure: { kind: "failed" } });
+  describe("given a move refused for want of the reviewer role", () => {
+    it("says that only a reviewer can do it", () => {
+      setup({ move: "send-back", failure: { kind: "reviewer-required" } });
 
       expect(screen.getByRole("alert").textContent).toBe(
-        "Nie udało się. Spróbuj ponownie.",
+        "Ten krok może zrobić tylko recenzent. Rolę recenzenta daje grupa w Google Workspace.",
       );
     });
   });
+
+  describe.each(["approve", "remove"] as const)(
+    "given a failure of the last %s",
+    (move) => {
+      it("says why", () => {
+        setup({ move, failure: { kind: "failed" } });
+
+        expect(screen.getByRole("alert").textContent).toBe(
+          "Nie udało się. Spróbuj ponownie.",
+        );
+      });
+    },
+  );
 });

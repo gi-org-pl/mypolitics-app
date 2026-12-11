@@ -94,24 +94,24 @@ describe("<AdminAccountDialog />", () => {
     });
   });
 
-  describe.each([
-    "suspend",
-    "reinstate",
-  ] as const)("given the last admin refused in the %s dialog", (step) => {
-    it("says why in the panel's words", () => {
-      setup({
-        step,
-        failure: {
-          kind: "conflict",
-          message: "At least one admin account must remain.",
-        },
-      });
+  describe.each(["suspend", "reinstate"] as const)(
+    "given the last admin refused in the %s dialog",
+    (step) => {
+      it("says why in the panel's words", () => {
+        setup({
+          step,
+          failure: {
+            kind: "conflict",
+            message: "At least one admin account must remain.",
+          },
+        });
 
-      expect(screen.getByRole("alert").textContent).toBe(
-        "Musi zostać co najmniej jeden aktywny administrator.",
-      );
-    });
-  });
+        expect(screen.getByRole("alert").textContent).toBe(
+          "Musi zostać co najmniej jeden aktywny administrator.",
+        );
+      });
+    },
+  );
 
   describe("when Anuluj is pressed", () => {
     it("cancels", () => {

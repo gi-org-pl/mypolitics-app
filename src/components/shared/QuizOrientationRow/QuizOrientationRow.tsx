@@ -16,8 +16,9 @@ import { QuizOrientationRowAvatar } from "./QuizOrientationRowAvatar/QuizOrienta
 // A quiz's orientations along the bottom edge of a card or a band, half of
 // each below the edge, dimmed toward the picture's colour and fading out at
 // both sides. Pointing at the parent marked `group` with a mouse or focusing
-// it lifts the row by 10 px in full colour, a finger does not; while the row
-// moves one place it is in full colour too. Only `transform` moves, so nothing around it shifts.
+// it lifts the row by 10 px in full colour, a finger does not; the row slides
+// one place on its own without changing colour. Only `transform` moves, so
+// nothing around it shifts.
 // Decoration: the parent's text says what it is.
 export const QuizOrientationRow = ({
   orientations,
@@ -36,7 +37,6 @@ export const QuizOrientationRow = ({
     <div
       aria-hidden="true"
       data-testid="quiz-orientation-row"
-      data-lit={shift.isLit}
       className={`group/row relative h-[calc(var(--row-size)/2+10px)] w-full shrink-0 overflow-hidden [--row-step:calc(var(--row-size)+var(--row-gap))] ${SIZE_CLASS_NAMES[size]}`}
       style={{ "--orientation-row-base": base } as CSSProperties}
     >

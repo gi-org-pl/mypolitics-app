@@ -1,8 +1,10 @@
 import { msg } from "@lingui/core/macro";
+import bookIcon from "@/assets/icons/book.svg";
 import debatesIcon from "@/assets/vectors/debates-icon.svg";
 import pollsIcon from "@/assets/vectors/polls-icon.svg";
 import quizzesIcon from "@/assets/vectors/quizzes-icon.svg";
 import { PATHS } from "@/constants/paths";
+import { isEduPath } from "../utils/isEduPath";
 import type {
   HeaderNavEntry,
   HeaderNavLook,
@@ -31,6 +33,14 @@ export const HEADER_NAV_ENTRIES: HeaderNavEntry[] = [
     path: PATHS.quizzes,
     icon: quizzesIcon,
     iconClassName: "h-3.5 w-4.75",
+  },
+  {
+    key: "edu",
+    label: msg`Edu`,
+    path: PATHS.edu,
+    icon: bookIcon,
+    iconClassName: "size-4",
+    isCurrent: isEduPath,
   },
 ];
 

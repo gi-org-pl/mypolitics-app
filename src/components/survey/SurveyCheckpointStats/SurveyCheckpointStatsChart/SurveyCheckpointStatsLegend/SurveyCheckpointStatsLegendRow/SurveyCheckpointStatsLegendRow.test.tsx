@@ -20,11 +20,14 @@ describe("<SurveyCheckpointStatsLegendRow />", () => {
     ["for", "text-emerald-600"],
     ["against", "text-red-400"],
     ["noAnswer", "text-gi-ash"],
-  ] as const)("draws the dot of %s in the colour of its slice", (id, colour) => {
-    render(<SurveyCheckpointStatsLegendRow id={id} name="Nazwa" />);
+  ] as const)(
+    "draws the dot of %s in the colour of its slice",
+    (id, colour) => {
+      render(<SurveyCheckpointStatsLegendRow id={id} name="Nazwa" />);
 
-    expect(getDot()).toHaveClass("bg-current", colour);
-  });
+      expect(getDot()).toHaveClass("bg-current", colour);
+    },
+  );
 
   it("hides the colour dot from assistive technology", () => {
     render(<SurveyCheckpointStatsLegendRow id="against" name="Przeciw" />);

@@ -62,6 +62,13 @@ export const TEMPORARY_POLITYKA_USA_RESULT_MODULES: OwnResultModule[] = [
           en: "Top profile",
         },
       },
+      {
+        key: "description",
+        value: {
+          pl: "Który z trzech ruchów spoza dwóch głównych partii jest najbliżej Twoich odpowiedzi: Demokratyczni Socjaliści Ameryki, Partia Libertariańska czy zwolennicy Zielonego Nowego Ładu.",
+          en: "Which of three movements outside the two main parties is closest to your answers: the Democratic Socialists of America, the Libertarian Party or the supporters of the Green New Deal.",
+        },
+      },
     ],
   },
   {

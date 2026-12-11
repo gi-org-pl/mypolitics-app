@@ -1,0 +1,35 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Szukaj quizu"
+msgstr "Search quizzes"
+
+msgid "Szukaj"
+msgstr "Search"
+
+msgid "Nic nie czeka na sprawdzenie"
+msgstr "Nothing is waiting for review"
+
+msgid "Wczytujemy quizy"
+msgstr "Loading quizzes"
+
+msgid "Strony listy quizów"
+msgstr "Pages of the quiz list"
+
+msgid "Brak quizów"
+msgstr "No quizzes"
+
+msgid "Nic nie pasuje do wyszukiwania"
+msgstr "Nothing matches the search"
+
+msgid "Temat"
+msgstr "Topic"
+
+msgid "Status quizów"
+msgstr "Quiz status"

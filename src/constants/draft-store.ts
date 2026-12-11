@@ -1,3 +1,6 @@
+import type { DraftStoreError } from "@/types/draft-store";
+import type { PublicationStatus } from "@/types/survey-publish";
+
 // The browser database that keeps quiz drafts and their images, and the
 // channel on which one tab tells the others that it saved a draft.
 export const DRAFT_STORE_DB_NAME = "mypolitics-quiz-drafts";
@@ -23,10 +26,22 @@ export const SURVEY_WRITE_ENDPOINTS = {
   axes: (surveyId: string) => `/v1/survey/${encodeURIComponent(surveyId)}/axis`,
   axis: (surveyId: string, axisId: string) =>
     `/v1/survey/${encodeURIComponent(surveyId)}/axis/${encodeURIComponent(axisId)}`,
+  axisOrder: (surveyId: string) =>
+    `/v1/survey/${encodeURIComponent(surveyId)}/axis-order`,
+  categories: (surveyId: string) =>
+    `/v1/survey/${encodeURIComponent(surveyId)}/categories`,
+  category: (surveyId: string, categoryId: string) =>
+    `/v1/survey/${encodeURIComponent(surveyId)}/categories/${encodeURIComponent(categoryId)}`,
+  orientations: (surveyId: string) =>
+    `/v1/survey/${encodeURIComponent(surveyId)}/orientations`,
+  orientation: (surveyId: string, orientationId: string) =>
+    `/v1/survey/${encodeURIComponent(surveyId)}/orientations/${encodeURIComponent(orientationId)}`,
   questions: (surveyId: string) =>
     `/v1/survey/${encodeURIComponent(surveyId)}/questions`,
   question: (surveyId: string, questionId: string) =>
     `/v1/survey/${encodeURIComponent(surveyId)}/questions/${encodeURIComponent(questionId)}`,
+  questionOrder: (surveyId: string) =>
+    `/v1/survey/${encodeURIComponent(surveyId)}/question-order`,
   sections: (surveyId: string) =>
     `/v1/survey/${encodeURIComponent(surveyId)}/result-sections`,
   section: (surveyId: string, sectionId: string) =>
@@ -36,3 +51,37 @@ export const SURVEY_WRITE_ENDPOINTS = {
 // How long opening a sent draft waits for its status on the API before it
 // opens with the status it knew: shorter than a write, which may be slow.
 export const PUBLICATION_STATUS_TIMEOUT_MS = 5000;
+
+// The statuses of an API copy its owner can still change: a send updates
+// such a copy in place. Any other copy is left as it is and the next send
+// writes a new survey.
+export const EDITABLE_PUBLICATION_STATUSES: readonly PublicationStatus[] = [
+  "draft",
+  "back_for_fixes",
+];
+
+// The statuses that give a draft waiting for review back to its author: taken
+// back, sent back for fixes, or closed by the review (rejected, removed) - the
+// author can work on it again, and a closed one goes out as a new survey.
+export const REOPENING_PUBLICATION_STATUSES: readonly PublicationStatus[] = [
+  "draft",
+  "back_for_fixes",
+  "rejected",
+  "removed",
+];
+
+// The statuses of a published copy: the draft behind it is read-only.
+export const PUBLISHED_PUBLICATION_STATUSES: readonly PublicationStatus[] = [
+  "approved",
+  "replaced",
+];
+
+// The refusals of the API after which the draft is saved and stays as it
+// was: only the reason is kept, for the status line.
+export const DRAFT_KEPT_ERRORS: readonly DraftStoreError[] = [
+  "remote",
+  "unsupported-language",
+  "signed-out",
+  "admin-account",
+  "in-use",
+];

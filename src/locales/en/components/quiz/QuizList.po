@@ -1,0 +1,40 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Wynik"
+msgstr "Result"
+
+msgid "Czas"
+msgstr "Time"
+
+msgid "Usuń filtr {label}"
+msgstr "Remove filter {label}"
+
+msgid "Wybrane filtry"
+msgstr "Chosen filters"
+
+msgid "{count, plural, one {# quiz} few {# quizy} many {# quizów} other {# quizu}}"
+msgstr "{count, plural, one {# quiz} other {# quizzes}}"
+
+#. placeholder {0}: list.shown.length
+msgid "{0, plural, one {Pasuje # quiz} few {Pasują # quizy} many {Pasuje # quizów} other {Pasuje # quizu}}"
+msgstr "{0, plural, one {# quiz matches} other {# quizzes match}}"
+
+msgid "Temat"
+msgstr "Topic"
+
+msgid "Wyczyść filtry"
+msgstr "Clear filters"
+
+msgid "Wszystkie quizy"
+msgstr "All quizzes"
+
+#. placeholder {0}: quizzes.length
+msgid "{0, plural, one {# quiz} few {# quizy} many {# quizów} other {# quizu}}"
+msgstr "{0, plural, one {# quiz} other {# quizzes}}"

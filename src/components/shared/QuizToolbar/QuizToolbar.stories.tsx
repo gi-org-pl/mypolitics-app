@@ -12,6 +12,19 @@ import type { QuizToolbarProps } from "./QuizToolbar.types";
 // The counts of the catalogue of 13 quizzes.
 const COUNTS = {
   resultKinds: { identity: 2, ideology: 11, party: 8, candidate: 1 },
+  tags: {
+    elections: 4,
+    "european-union": 1,
+    "local-government": 1,
+    economy: 4,
+    society: 5,
+    worldview: 3,
+    world: 1,
+    history: 2,
+    philosophy: 1,
+    culture: 1,
+    entertainment: 3,
+  },
   lengths: { short: 6, medium: 5, long: 2 },
 };
 
@@ -64,6 +77,7 @@ export const WithActiveFilters: Story = {
       query: "lata",
       category: "social",
       resultKinds: ["identity"],
+      tags: ["history"],
     },
     resultCount: 2,
   },

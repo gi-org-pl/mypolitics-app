@@ -11,11 +11,20 @@ export type OwnedQuizStatus = z.infer<typeof ownedQuizStatusSchema>;
 // The status of a quiz in the author's words - one vocabulary for the
 // drafts of this browser and the quizzes of the account.
 export type MyQuizStatus =
-  | "returned" // on the account, sent back with a reviewer's note
+  | "returned" // sent back for fixes, with the reviewer's note
   | "draft"
   | "in-review"
-  | "published" // approved and on the public list
-  | "unlisted"; // approved, reachable only by its link
+  | "published" // published and on the public list
+  | "unlisted" // published, reachable only by its link
+  | "rejected" // rejected for good, with the reviewer's reason
+  | "removed" // taken off for good after publication, with the reason
+  | "replaced"; // a published version a newer one replaced, shown greyed out
+
+// The statuses the owner may ask the API for: send for review, take back.
+export type OwnerQuizMove = Extract<
+  OwnedQuizStatus,
+  "READY_FOR_REVIEW" | "DRAFT"
+>;
 
 // Where the quiz is kept: this browser's draft store, or the account.
 export type MyQuizSource = "device" | "account";
@@ -27,6 +36,7 @@ export interface MyQuiz {
   title?: string;
   status: MyQuizStatus;
   reviewNote?: string;
+  address?: string; // of the page of a published quiz of the account: its main slug, or its identifier while it has none
   changedAt: string; // ISO 8601
   questionCount?: number;
   orientationCount?: number;
@@ -61,14 +71,27 @@ export type QuizStatusChangeResult =
       error: "signed-out" | "forbidden" | "not-found" | "conflict" | "failed";
     };
 
-// The status filters of the list: everything, or one status group. Approved
+// What the API answers when the owner starts a new version of a published
+// quiz: the survey of the version to edit - new, or the one already in
+// progress - or why not.
+export type NewVersionResult =
+  | { ok: true; surveyId: string }
+  | {
+      ok: false;
+      error: "signed-out" | "forbidden" | "not-found" | "conflict" | "failed";
+    };
+
+// The status filters of the list: everything, or one status group. Published
 // quizzes are one group, whether listed or reachable only by their link.
 export type MyQuizzesFilter =
   | "all"
   | "returned"
   | "draft"
   | "in-review"
-  | "published";
+  | "published"
+  | "rejected"
+  | "removed"
+  | "replaced";
 
 // One orientation of a quiz, as the list draws it.
 export interface MyQuizPreviewOrientation {
@@ -102,19 +125,29 @@ export type MyQuizLayout = "card" | "row";
 export interface MyQuizOperations {
   duplicate: (quizId: string) => Promise<boolean>; // a new draft beside it
   exportFile: (quizId: string) => Promise<boolean>; // saved as a `.json` file
-  remove: (quizId: string) => Promise<boolean>;
+  remove: (quizId: string) => Promise<boolean>; // a draft of this browser
   withdrawDraft: (quizId: string) => Promise<boolean>; // a draft of this browser, back from review
   changeStatus: (
     quizId: string,
-    status: "IN_REVIEW" | "DRAFT",
+    status: OwnerQuizMove,
   ) => Promise<QuizStatusChangeResult>; // a quiz of the account
+  deleteQuiz: (quizId: string) => Promise<QuizDeleteResult>; // a draft of the account
   importFile: (file: File) => Promise<DraftImportResult>;
 }
+
+// What the API answers when the owner deletes a draft of the account.
+export type QuizDeleteResult =
+  | { ok: true }
+  | {
+      ok: false;
+      error: "signed-out" | "forbidden" | "not-found" | "conflict" | "failed";
+    };
 
 // What the author can do with a quiz of the list besides opening it; the
 // "more" menu offers each where the quiz's status and place allow it.
 export interface MyQuizHandlers {
   onCopy: (quizId: string) => void; // a quiz of the account into this browser
+  onNewVersion: (quiz: MyQuiz) => void; // a published quiz of the account, edited as a new version
   onDuplicate: (quizId: string) => void;
   onExport: (quizId: string) => void;
   onDelete: (quiz: MyQuiz) => void; // asks first
@@ -125,18 +158,28 @@ export interface MyQuizHandlers {
 // What the list may be doing with one quiz.
 export type MyQuizTaskKind =
   | "copy"
+  | "new-version"
   | "duplicate"
   | "export"
   | "delete"
   | "send"
   | "withdraw";
 
+// Why a deletion was refused, when the author is told more than that it
+// did not work: the quiz got answers or changed meanwhile, or it is not
+// theirs to delete.
+export type MyQuizFailureReason = "conflict" | "forbidden";
+
 // A task on one quiz that did not work, and the way to try it again.
 export interface MyQuizFailure {
   quizKey: string; // see getMyQuizKey
   kind: MyQuizTaskKind;
+  reason?: MyQuizFailureReason;
   retry: () => void;
 }
+
+// How a task on one quiz ended: done, not done, or refused with a reason.
+export type MyQuizTaskOutcome = boolean | MyQuizFailureReason;
 
 // The task running on one quiz.
 export interface MyQuizBusy {

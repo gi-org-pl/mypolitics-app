@@ -12,13 +12,20 @@ const QUIZZES = [
   createCatalogueQuiz({
     slug: "a",
     resultKinds: ["identity", "party"],
+    tags: ["economy", "society"],
     minutes: 15,
   }),
-  createCatalogueQuiz({ slug: "b", resultKinds: ["party"], minutes: 9 }),
+  createCatalogueQuiz({
+    slug: "b",
+    resultKinds: ["party"],
+    tags: ["elections"],
+    minutes: 9,
+  }),
   createCatalogueQuiz({
     slug: "c",
     name: "Filozoficzny",
     resultKinds: ["ideology"],
+    tags: ["philosophy"],
     minutes: 30,
   }),
 ];
@@ -30,6 +37,7 @@ describe("countQuizFilterOptions()", () => {
         countQuizFilterOptions(QUIZZES, DEFAULT_QUIZ_FILTERS, translate),
       ).toEqual({
         resultKinds: { identity: 1, ideology: 1, party: 2, candidate: 0 },
+        tags: { elections: 1, economy: 1, society: 1, philosophy: 1 },
         lengths: { short: 1, medium: 1, long: 1 },
       });
     });
@@ -45,8 +53,27 @@ describe("countQuizFilterOptions()", () => {
         ),
       ).toEqual({
         resultKinds: { identity: 1, ideology: 1, party: 2, candidate: 0 },
+        tags: { elections: 1, economy: 1, society: 1, philosophy: 0 },
         lengths: { short: 1, medium: 1, long: 0 },
       });
+    });
+  });
+
+  describe("given a chosen tag", () => {
+    it("does not narrow the other tags, and counts no tag the list lacks", () => {
+      const { tags } = countQuizFilterOptions(
+        QUIZZES,
+        { ...DEFAULT_QUIZ_FILTERS, tags: ["elections"] },
+        translate,
+      );
+
+      expect(tags).toEqual({
+        elections: 1,
+        economy: 1,
+        society: 1,
+        philosophy: 1,
+      });
+      expect(tags).not.toHaveProperty("ecology");
     });
   });
 

@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { getLatestSurvey } from "@/services/api/client/getLatestSurvey";
+import { getSurvey } from "@/services/api/client/getSurvey";
 import { getTemporaryQuizSurvey } from "@/services/api/client/getTemporaryQuizSurvey";
 import { SurveyLoadStatus } from "@/types/survey";
 import { createResultModule } from "@/utils/vitest/results/createResultModule";
@@ -13,6 +14,7 @@ import { createSurvey } from "@/utils/vitest/survey/createSurvey";
 import { useQuizLanding } from "./useQuizLanding";
 
 vi.mock("@/services/api/client/getLatestSurvey");
+vi.mock("@/services/api/client/getSurvey");
 vi.mock("@/services/api/client/getTemporaryQuizSurvey");
 
 const wrapper = ({ children }: { children: ReactNode }) => (
@@ -116,9 +118,114 @@ describe("useQuizLanding()", () => {
     });
   });
 
-  describe("given a slug of no quiz", () => {
-    it("is not found", async () => {
+  describe("given a quiz of the community", () => {
+    const community = createSurvey({
+      id: "4f1e2d3c-5b6a-4798-8a9b-0c1d2e3f4a5b",
+      isOfficial: false,
+      slugs: ["woda", "stary-adres"],
+      resultModules: [createResultModule("header", "header")],
+    });
+
+    const renderCommunity = (address: string) => {
       vi.mocked(getTemporaryQuizSurvey).mockResolvedValue({
+        status: SurveyLoadStatus.NotFound,
+      });
+
+      return renderHook(() => useQuizLanding(address), { wrapper });
+    };
+
+    it("reads it from the API by the address and starts it in this app at its main slug", async () => {
+      vi.mocked(getSurvey).mockResolvedValue({
+        status: SurveyLoadStatus.Ready,
+        survey: community,
+      });
+
+      const { result } = renderCommunity("stary-adres");
+
+      await waitFor(() =>
+        expect(result.current.load.status).toBe(SurveyLoadStatus.Ready),
+      );
+      expect(getSurvey).toHaveBeenCalledWith("stary-adres", "pl", {
+        signal: expect.any(AbortSignal),
+      });
+      expect(getLatestSurvey).not.toHaveBeenCalled();
+      expect(result.current.address).toBe("woda");
+      expect(result.current.start).toEqual({ type: "survey", slug: "woda" });
+    });
+
+    it("is found at its identifier while it has no slug", async () => {
+      vi.mocked(getSurvey).mockResolvedValue({
+        status: SurveyLoadStatus.Ready,
+        survey: { ...community, slugs: undefined },
+      });
+
+      const { result } = renderCommunity(community.id);
+
+      await waitFor(() => expect(result.current.address).toBe(community.id));
+      expect(result.current.start).toEqual({
+        type: "survey",
+        slug: community.id,
+      });
+    });
+
+    it("is not found when it is not published", async () => {
+      vi.mocked(getSurvey).mockResolvedValue({
+        status: SurveyLoadStatus.Ready,
+        survey: { ...community, status: "DRAFT" },
+      });
+
+      const { result } = renderCommunity(community.id);
+
+      await waitFor(() => expect(getSurvey).toHaveBeenCalled());
+      await waitFor(() =>
+        expect(result.current.load).toEqual({
+          status: SurveyLoadStatus.NotFound,
+        }),
+      );
+      expect(result.current.address).toBeUndefined();
+      expect(result.current.start).toBeUndefined();
+    });
+
+    it("has no start when it is not migrated", async () => {
+      vi.mocked(getSurvey).mockResolvedValue({
+        status: SurveyLoadStatus.Ready,
+        survey: { ...community, resultModules: [] },
+      });
+
+      const { result } = renderCommunity("woda");
+
+      await waitFor(() =>
+        expect(result.current.load.status).toBe(SurveyLoadStatus.Ready),
+      );
+      expect(result.current.start).toBeUndefined();
+    });
+  });
+
+  describe("given an address that can name no quiz", () => {
+    it("asks the API nothing, and is not found", async () => {
+      vi.mocked(getTemporaryQuizSurvey).mockResolvedValue({
+        status: SurveyLoadStatus.NotFound,
+      });
+
+      const { result } = renderHook(() => useQuizLanding("review-queue"), {
+        wrapper,
+      });
+
+      await waitFor(() =>
+        expect(result.current.load).toEqual({
+          status: SurveyLoadStatus.NotFound,
+        }),
+      );
+      expect(getSurvey).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("given a slug of no quiz", () => {
+    it("asks the API for it, and is not found", async () => {
+      vi.mocked(getTemporaryQuizSurvey).mockResolvedValue({
+        status: SurveyLoadStatus.NotFound,
+      });
+      vi.mocked(getSurvey).mockResolvedValue({
         status: SurveyLoadStatus.NotFound,
       });
 
@@ -130,10 +237,18 @@ describe("useQuizLanding()", () => {
       );
 
       await waitFor(() =>
+        expect(getSurvey).toHaveBeenCalledWith(
+          "nie-ma-takiego-quizu",
+          "pl",
+          expect.anything(),
+        ),
+      );
+      await waitFor(() =>
         expect(result.current.load).toEqual({
           status: SurveyLoadStatus.NotFound,
         }),
       );
+      expect(result.current.start).toBeUndefined();
     });
   });
 });

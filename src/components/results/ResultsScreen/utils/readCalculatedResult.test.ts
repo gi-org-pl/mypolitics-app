@@ -108,22 +108,22 @@ describe("readCalculatedResult()", () => {
   });
 
   describe("given a read that finds no result, or fails", () => {
-    it.each([
-      [ResultLoadStatus.NotFound],
-      [ResultLoadStatus.Failed],
-    ] as const)("answers with that read at once and asks no more: %s", async (status) => {
-      getResultMock.mockResolvedValue({ status });
+    it.each([[ResultLoadStatus.NotFound], [ResultLoadStatus.Failed]] as const)(
+      "answers with that read at once and asks no more: %s",
+      async (status) => {
+        getResultMock.mockResolvedValue({ status });
 
-      const outcome = read();
+        const outcome = read();
 
-      await vi.advanceTimersByTimeAsync(0);
+        await vi.advanceTimersByTimeAsync(0);
 
-      expect(outcome.value).toEqual({ status });
+        expect(outcome.value).toEqual({ status });
 
-      await vi.advanceTimersByTimeAsync(RESULT_WAIT_MS);
+        await vi.advanceTimersByTimeAsync(RESULT_WAIT_MS);
 
-      expect(getResultMock).toHaveBeenCalledTimes(1);
-    });
+        expect(getResultMock).toHaveBeenCalledTimes(1);
+      },
+    );
 
     it("answers with a read that fails after the result was found", async () => {
       getResultMock

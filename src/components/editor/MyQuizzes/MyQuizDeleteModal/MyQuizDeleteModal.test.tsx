@@ -54,6 +54,24 @@ describe("<MyQuizDeleteModal />", () => {
     });
   });
 
+  describe("given a draft of the account", () => {
+    it("says it leaves the account for good", () => {
+      renderWithI18n(
+        <MyQuizDeleteModal
+          quiz={createMyQuiz({ source: "account", title: "Miasto" })}
+          onConfirm={vi.fn()}
+          onCancel={vi.fn()}
+        />,
+      );
+
+      expect(
+        screen.getByText(
+          "Quiz zostanie usunięty z Twojego konta. Tego nie da się cofnąć.",
+        ),
+      ).toBeVisible();
+    });
+  });
+
   describe("given no draft", () => {
     it("is closed", () => {
       renderWithI18n(

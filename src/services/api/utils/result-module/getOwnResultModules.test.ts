@@ -17,16 +17,16 @@ const getTitles = (surveyId: string, language: string) =>
 
 describe("getOwnResultModules()", () => {
   describe("given a survey the app keeps a list for", () => {
-    it.each([
-      [IDENTITY_SLUG],
-      [PRESIDENTIAL_SLUG],
-    ])("returns every record of the list of %s, in its order, in the language asked for", (surveyId) => {
-      expect(getOwnResultModules(surveyId, "en")).toEqual(
-        TEMPORARY_RESULT_MODULE_LISTS[surveyId].map((record) =>
-          toSingleLanguageModule(record, "en"),
-        ),
-      );
-    });
+    it.each([[IDENTITY_SLUG], [PRESIDENTIAL_SLUG]])(
+      "returns every record of the list of %s, in its order, in the language asked for",
+      (surveyId) => {
+        expect(getOwnResultModules(surveyId, "en")).toEqual(
+          TEMPORARY_RESULT_MODULE_LISTS[surveyId].map((record) =>
+            toSingleLanguageModule(record, "en"),
+          ),
+        );
+      },
+    );
 
     it("holds the texts of the identity quiz in Polish and in English", () => {
       expect(getTitles(IDENTITY_SLUG, "pl")).toEqual([

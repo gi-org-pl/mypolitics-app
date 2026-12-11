@@ -13,14 +13,10 @@ describe("useOrientationShift()", () => {
   });
 
   describe("at rest", () => {
-    it("starts at the step, still and dimmed", () => {
+    it("starts at the step, still", () => {
       const { result } = renderHook(() => useOrientationShift(2));
 
-      expect(result.current).toEqual({
-        offset: 2,
-        isShifting: false,
-        isLit: false,
-      });
+      expect(result.current).toEqual({ offset: 2, isShifting: false });
     });
   });
 
@@ -32,14 +28,10 @@ describe("useOrientationShift()", () => {
       );
 
       rerender({ step: 1 });
-      expect(result.current).toEqual({
-        offset: 0,
-        isShifting: true,
-        isLit: true,
-      });
+      expect(result.current).toEqual({ offset: 0, isShifting: true });
 
       act(() => vi.advanceTimersByTime(500));
-      expect(result.current).toMatchObject({ offset: 1, isShifting: false });
+      expect(result.current).toEqual({ offset: 1, isShifting: false });
     });
 
     it("moves for the duration it is given", () => {
@@ -56,21 +48,20 @@ describe("useOrientationShift()", () => {
       expect(result.current).toMatchObject({ offset: 1, isShifting: false });
     });
 
-    it("stays in full colour 300 ms after it has moved", () => {
+    it("sets no highlight state while it moves or after it has moved", () => {
       const { result, rerender } = renderHook(
         ({ step }) => useOrientationShift(step),
         { initialProps: { step: 0 } },
       );
 
       rerender({ step: 1 });
+      expect(result.current).not.toHaveProperty("isLit");
+
       act(() => vi.advanceTimersByTime(500));
-      expect(result.current.isLit).toBe(true);
+      expect(result.current).not.toHaveProperty("isLit");
 
-      act(() => vi.advanceTimersByTime(299));
-      expect(result.current.isLit).toBe(true);
-
-      act(() => vi.advanceTimersByTime(1));
-      expect(result.current.isLit).toBe(false);
+      act(() => vi.advanceTimersByTime(300));
+      expect(result.current).toEqual({ offset: 1, isShifting: false });
     });
   });
 });

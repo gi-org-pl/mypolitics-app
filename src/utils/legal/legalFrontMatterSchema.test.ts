@@ -64,27 +64,26 @@ describe("legalFrontMatterSchema", () => {
   });
 
   describe("given a date that is not a day of the calendar", () => {
-    it.each([
-      "17.09.2023",
-      "2023-02-30",
-      "2023-13-01",
-    ])("rejects %s", (date) => {
-      expect(
-        legalFrontMatterSchema.safeParse({ ...FIELDS, lastUpdated: date })
-          .success,
-      ).toBe(false);
-    });
+    it.each(["17.09.2023", "2023-02-30", "2023-13-01"])(
+      "rejects %s",
+      (date) => {
+        expect(
+          legalFrontMatterSchema.safeParse({ ...FIELDS, lastUpdated: date })
+            .success,
+        ).toBe(false);
+      },
+    );
   });
 
   describe("given a description too short or too long for a search result", () => {
-    it.each([
-      "Za krótki opis.",
-      "x".repeat(161),
-    ])("rejects %s", (description) => {
-      expect(
-        legalFrontMatterSchema.safeParse({ ...FIELDS, description }).success,
-      ).toBe(false);
-    });
+    it.each(["Za krótki opis.", "x".repeat(161)])(
+      "rejects %s",
+      (description) => {
+        expect(
+          legalFrontMatterSchema.safeParse({ ...FIELDS, description }).success,
+        ).toBe(false);
+      },
+    );
   });
 
   describe("given four to six summary lines", () => {
@@ -106,18 +105,17 @@ describe("legalFrontMatterSchema", () => {
       expect(result.summary).toHaveLength(4);
     });
 
-    it.each([
-      [[1, 2, 3]],
-      [[1, 2, 3, 4, 5, 6, 7]],
-      [[1]],
-    ])("rejects a summary of %j points", (indexes) => {
-      expect(
-        legalFrontMatterSchema.safeParse({
-          ...FIELDS,
-          summary: indexes.map(line),
-        }).success,
-      ).toBe(false);
-    });
+    it.each([[[1, 2, 3]], [[1, 2, 3, 4, 5, 6, 7]], [[1]]])(
+      "rejects a summary of %j points",
+      (indexes) => {
+        expect(
+          legalFrontMatterSchema.safeParse({
+            ...FIELDS,
+            summary: indexes.map(line),
+          }).success,
+        ).toBe(false);
+      },
+    );
 
     it("rejects a single line given once", () => {
       expect(

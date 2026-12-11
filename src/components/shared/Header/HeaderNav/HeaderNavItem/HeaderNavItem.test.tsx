@@ -151,21 +151,24 @@ describe("<HeaderNavItem />", () => {
     it.each([
       [false, 1],
       [true, 0],
-    ])("with reduced motion %s, follows it with %i view transitions", async (isReduced, count) => {
-      stubReducedMotion(isReduced);
-      const transitions = stubViewTransitions();
+    ])(
+      "with reduced motion %s, follows it with %i view transitions",
+      async (isReduced, count) => {
+        stubReducedMotion(isReduced);
+        const transitions = stubViewTransitions();
 
-      restore = transitions.restore;
-      renderInRoutes(
-        <HeaderNavItem entry={ENTRY} isActive={false} onNavigate={vi.fn()} />,
-        ["/quizzes"],
-      );
-      fireEvent.click(screen.getByRole("link", { name: "Quizy" }));
+        restore = transitions.restore;
+        renderInRoutes(
+          <HeaderNavItem entry={ENTRY} isActive={false} onNavigate={vi.fn()} />,
+          ["/quizzes"],
+        );
+        fireEvent.click(screen.getByRole("link", { name: "Quizy" }));
 
-      expect(
-        await screen.findByText("Arrived at /quizzes"),
-      ).toBeInTheDocument();
-      expect(transitions.start).toHaveBeenCalledTimes(count);
-    });
+        expect(
+          await screen.findByText("Arrived at /quizzes"),
+        ).toBeInTheDocument();
+        expect(transitions.start).toHaveBeenCalledTimes(count);
+      },
+    );
   });
 });
