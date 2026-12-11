@@ -12,6 +12,7 @@ import { toAdminRefusal } from "@/utils/admin/access/toAdminRefusal";
 import { useAdminRefusal } from "@/utils/admin/access/useAdminRefusal";
 import { useAdminQuiz } from "@/utils/admin/quizzes/useAdminQuiz";
 import { useAdminQuizActions } from "@/utils/admin/quizzes/useAdminQuizActions";
+import { useAdminQuizSlugs } from "@/utils/admin/quizzes/useAdminQuizSlugs";
 import { useAdminQuizTags } from "@/utils/admin/quizzes/useAdminQuizTags";
 import { getPageMeta } from "@/utils/document/getPageMeta";
 
@@ -26,11 +27,12 @@ export const meta = ({ matches, params }: MetaArgs) =>
   );
 
 // The review of one quiz at /admin/quizzes/:surveyId: the quiz in the
-// language of the page, its moves and their dialogs, its tags, and
-// assigning its author for an admin. A move done changes the status in place; one refused
-// because the quiz changed meanwhile reads the quiz again. A reading or a
-// save of the tags the API refuses (the session ended, the role was taken
-// away) goes to the guard of the panel.
+// language of the page, its moves and their dialogs, its tags, its
+// addresses, and assigning its author for an admin. A move done changes the
+// status in place; one refused because the quiz changed meanwhile reads the
+// quiz again. A reading or a save of the tags or the addresses the API
+// refuses (the session ended, the role was taken away) goes to the guard of
+// the panel.
 export default function AdminQuizRoute() {
   const { surveyId = "" } = useParams();
   const { i18n } = useLingui();
@@ -47,12 +49,17 @@ export default function AdminQuizRoute() {
     surveyId,
     quiz.state.kind === "ready" ? quiz.state.tags : undefined,
   );
+  const slugs = useAdminQuizSlugs(
+    surveyId,
+    quiz.state.kind === "ready" ? quiz.state.details.slugs : undefined,
+  );
   const { dialog } = actions;
 
   useAdminRefusal(
     quiz.state.kind === "failed" ? quiz.state.refusal : undefined,
   );
   useAdminRefusal(tags.failure && toAdminRefusal(tags.failure.kind));
+  useAdminRefusal(slugs.failure && toAdminRefusal(slugs.failure.kind));
 
   return (
     <>
@@ -62,6 +69,12 @@ export default function AdminQuizRoute() {
         canAssignOwner={canAssignOwner}
         tags={tags.tags}
         tagsFailure={tags.failure}
+        slugs={{
+          slugs: slugs.slugs,
+          isSaving: slugs.isSaving,
+          failure: slugs.failure,
+          onChange: slugs.change,
+        }}
         onRetry={quiz.reload}
         onOpen={actions.open}
         onToggleTag={tags.toggle}

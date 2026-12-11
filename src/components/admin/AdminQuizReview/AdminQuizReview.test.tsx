@@ -16,6 +16,7 @@ const READY: AdminQuizState = {
     survey: createSurvey({ name: "Jak oszczędzać wodę w mieście?" }),
     description: "Pięć pytań o wodę.",
     isPublic: true,
+    slugs: ["woda"],
   },
   tags: ["history"],
 };
@@ -26,12 +27,18 @@ const setup = (props: Partial<AdminQuizReviewProps> = {}) => {
     onOpen: vi.fn(),
     onToggleTag: vi.fn(),
   };
+  const onSlugsChange = vi.fn(async () => true);
 
   renderWithI18n(
     <MemoryRouter>
       <AdminQuizReview
         state={READY}
         tags={["history"]}
+        slugs={{
+          slugs: ["woda", "deszczowka"],
+          isSaving: false,
+          onChange: onSlugsChange,
+        }}
         canAssignOwner
         {...handlers}
         {...props}
@@ -39,7 +46,7 @@ const setup = (props: Partial<AdminQuizReviewProps> = {}) => {
     </MemoryRouter>,
   );
 
-  return handlers;
+  return { ...handlers, onSlugsChange };
 };
 
 describe("<AdminQuizReview />", () => {
@@ -109,6 +116,23 @@ describe("<AdminQuizReview />", () => {
       fireEvent.click(screen.getByRole("button", { name: "Wybory" }));
 
       expect(onToggleTag).toHaveBeenCalledWith("elections");
+    });
+  });
+
+  describe("given the slugs of the quiz", () => {
+    it("lists their addresses and passes a change on", () => {
+      const { onSlugsChange } = setup();
+      const addresses = screen.getByRole("region", { name: "Adresy" });
+
+      expect(addresses).toHaveTextContent("/quizzes/woda");
+
+      fireEvent.click(
+        screen.getByRole("button", {
+          name: "Ustaw jako główny: /quizzes/deszczowka",
+        }),
+      );
+
+      expect(onSlugsChange).toHaveBeenCalledWith(["deszczowka", "woda"]);
     });
   });
 

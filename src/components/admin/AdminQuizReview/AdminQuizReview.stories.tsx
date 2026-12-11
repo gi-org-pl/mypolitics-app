@@ -37,6 +37,7 @@ const READY: AdminQuizState = {
   status: "READY_FOR_REVIEW",
   details: {
     isPublic: true,
+    slugs: ["oszczedzanie-wody", "woda-w-miescie"],
     description:
       "Pięć pytań o to, jak miasto może oszczędzać wodę: deszczówka, zieleń i opłaty.",
     survey: {
@@ -101,6 +102,11 @@ const meta: Meta<typeof AdminQuizReview> = {
     state: READY,
     canAssignOwner: true,
     tags: ["ecology", "local-government"],
+    slugs: {
+      slugs: ["oszczedzanie-wody", "woda-w-miescie"],
+      isSaving: false,
+      onChange: fn(async () => true),
+    },
     onRetry: fn(),
     onOpen: fn(),
     onToggleTag: fn(),
@@ -144,6 +150,25 @@ export const WithoutTags: Story = { args: { tags: [] } };
 // save that failed.
 export const UnknownTagAndFailedSave: Story = {
   args: { tags: ["ecology", "retencja"], tagsFailure: { kind: "failed" } },
+};
+
+// No address yet: the field proposes the title as a slug.
+export const WithoutSlugs: Story = {
+  args: {
+    slugs: { slugs: [], isSaving: false, onChange: fn(async () => true) },
+  },
+};
+
+// An address another quiz has: the API refused the save.
+export const SlugTaken: Story = {
+  args: {
+    slugs: {
+      slugs: ["oszczedzanie-wody"],
+      isSaving: false,
+      failure: { kind: "taken", slugs: ["woda"] },
+      onChange: fn(async () => false),
+    },
+  },
 };
 
 export const ChangedMeanwhile: Story = {

@@ -131,6 +131,7 @@ export interface AdminSurveyDetails {
   survey: Survey;
   description?: string;
   isPublic?: boolean; // undefined when the API does not say
+  slugs: string[]; // the addresses of the quiz, the main one first
 }
 
 export type AdminSurveyDetailsOutcome =
@@ -158,6 +159,19 @@ export type SurveyOwnerOutcome = { kind: "assigned" } | AdminFailure;
 export type SurveyTagsOutcome =
   | { kind: "saved"; tags: string[] }
   | AdminFailure;
+
+// The slugs of a quiz after they were set, as the API keeps them, or why
+// the API refused them: some belong to another quiz (409), or are reserved -
+// shaped like an identifier or a word of the API's own addresses (422) -
+// each with the slugs the API named.
+export type SurveySlugsOutcome =
+  | { kind: "saved"; slugs: string[] }
+  | { kind: "taken"; slugs: string[] }
+  | { kind: "reserved"; slugs: string[] }
+  | AdminFailure;
+
+// Why the last save of the slugs of a quiz failed.
+export type SurveySlugsFailure = Exclude<SurveySlugsOutcome, { kind: "saved" }>;
 
 // The status and roles of an account in the API.
 export type AccountStatus = "ACTIVE" | "SUSPENDED";

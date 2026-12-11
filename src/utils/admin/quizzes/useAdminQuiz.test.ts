@@ -11,7 +11,7 @@ type Loaded = Exclude<AdminQuizState, { kind: "loading" }>;
 const READY: Loaded = {
   kind: "ready",
   status: "READY_FOR_REVIEW",
-  details: { survey: createSurvey(), isPublic: true },
+  details: { survey: createSurvey(), isPublic: true, slugs: [] },
   tags: [],
 };
 

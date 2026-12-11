@@ -7,6 +7,7 @@ import type { AdminOutletContext } from "@/types/admin";
 import type { Account } from "@/types/auth";
 import { useAdminQuiz } from "@/utils/admin/quizzes/useAdminQuiz";
 import { useAdminQuizActions } from "@/utils/admin/quizzes/useAdminQuizActions";
+import { useAdminQuizSlugs } from "@/utils/admin/quizzes/useAdminQuizSlugs";
 import { useAdminQuizTags } from "@/utils/admin/quizzes/useAdminQuizTags";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
@@ -16,6 +17,7 @@ import AdminQuizRoute, { meta } from "./admin.quizzes.$surveyId";
 vi.mock("@/utils/admin/quizzes/useAdminQuiz");
 vi.mock("@/utils/admin/quizzes/useAdminQuizActions");
 vi.mock("@/utils/admin/quizzes/useAdminQuizTags");
+vi.mock("@/utils/admin/quizzes/useAdminQuizSlugs");
 
 const quiz = {
   state: {
@@ -24,6 +26,7 @@ const quiz = {
     details: {
       survey: createSurvey({ name: "Jak oszczędzać wodę w mieście?" }),
       isPublic: true,
+      slugs: ["woda"],
     },
     tags: ["history"],
   },
@@ -77,10 +80,17 @@ const renderAt = (
 
 describe("the /admin/quizzes/:surveyId page", () => {
   const tags = { tags: ["history"], failure: undefined, toggle: vi.fn() };
+  const slugs = {
+    slugs: ["woda", "deszczowka"],
+    isSaving: false,
+    failure: undefined,
+    change: vi.fn(async () => true),
+  };
 
   beforeEach(() => {
     vi.mocked(useAdminQuiz).mockReturnValue(quiz);
     vi.mocked(useAdminQuizTags).mockReturnValue(tags);
+    vi.mocked(useAdminQuizSlugs).mockReturnValue(slugs);
   });
 
   describe("given a quiz in review", () => {
@@ -131,6 +141,36 @@ describe("the /admin/quizzes/:surveyId page", () => {
       renderAt("/admin/quizzes/s1", ADMIN, onRefusal);
 
       expect(onRefusal).toHaveBeenCalledWith("signed-out");
+    });
+  });
+
+  describe("given the slugs of the quiz", () => {
+    it("edits the slugs of the quiz read and wires the list to them", () => {
+      vi.mocked(useAdminQuizActions).mockReturnValue(actions());
+      renderAt("/admin/quizzes/s1", REVIEWER);
+
+      expect(useAdminQuizSlugs).toHaveBeenCalledWith("s1", ["woda"]);
+
+      fireEvent.click(
+        screen.getByRole("button", { name: "Usuń: /quizzes/woda" }),
+      );
+
+      expect(slugs.change).toHaveBeenCalledWith(["deszczowka"]);
+    });
+  });
+
+  describe("given a save of the slugs the API refused", () => {
+    it("hands the refusal to the layout", () => {
+      const onRefusal = vi.fn();
+
+      vi.mocked(useAdminQuizSlugs).mockReturnValue({
+        ...slugs,
+        failure: { kind: "google-required" },
+      });
+      vi.mocked(useAdminQuizActions).mockReturnValue(actions());
+      renderAt("/admin/quizzes/s1", ADMIN, onRefusal);
+
+      expect(onRefusal).toHaveBeenCalledWith("google-required");
     });
   });
 

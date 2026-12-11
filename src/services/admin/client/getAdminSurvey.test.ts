@@ -14,6 +14,7 @@ const surveyResponse = {
   title: "Jak oszczędzać wodę w mieście?",
   description: "Pięć pytań o wodę.",
   isPublic: true,
+  slugs: ["oszczedzanie-wody", "woda"],
   defaultLanguage: "pl",
   supportedLanguages: ["pl"],
   questions: [
@@ -27,7 +28,7 @@ const surveyResponse = {
 
 describe("getAdminSurvey()", () => {
   describe("given a quiz of the API", () => {
-    it("asks for every part in the language with the cookie, and reads the quiz, its description and visibility", async () => {
+    it("asks for every part in the language with the cookie, and reads the quiz, its description, visibility and slugs", async () => {
       const adapter = vi.fn<AxiosAdapter>(createApiReply(200, surveyResponse));
 
       const outcome = await getAdminSurvey(answering(adapter), SURVEY_ID, "pl");
@@ -38,6 +39,7 @@ describe("getAdminSurvey()", () => {
           survey: { id: SURVEY_ID, name: "Jak oszczędzać wodę w mieście?" },
           description: "Pięć pytań o wodę.",
           isPublic: true,
+          slugs: ["oszczedzanie-wody", "woda"],
         },
       });
 
