@@ -52,7 +52,8 @@ export type AdminFailure =
   | { kind: "failed" }; // no answer, or one the app cannot read
 
 export type AdminSurveysOutcome =
-  { kind: "listed"; surveys: AdminSurvey[] } | AdminFailure;
+  | { kind: "listed"; surveys: AdminSurvey[] }
+  | AdminFailure;
 
 // The type of a quiz in the API: one of myPolitics or one of the community.
 export type SurveyType = "OFFICIAL" | "COMMUNITY";
@@ -92,16 +93,22 @@ export interface ReviewQueuePage {
 }
 
 export type ReviewQueueOutcome =
-  { kind: "listed"; page: ReviewQueuePage } | AdminFailure;
+  | { kind: "listed"; page: ReviewQueuePage }
+  | AdminFailure;
 
 // Reading the review state of one quiz (GET /v1/survey/:id/review): the quiz
 // as the review queue has it, in any status.
 export type SurveyReviewOutcome =
-  { kind: "read"; item: ReviewQueueItem } | AdminFailure;
+  | { kind: "read"; item: ReviewQueueItem }
+  | AdminFailure;
 
 // The filter of the quiz list, kept in the address.
 export type AdminQuizFilter =
-  "in-review" | "approved" | "draft" | "closed" | "all";
+  | "in-review"
+  | "approved"
+  | "draft"
+  | "closed"
+  | "all";
 
 // The filter, the topic, the search and the page of the quiz list, kept in
 // the address.
@@ -127,7 +134,8 @@ export interface AdminSurveyDetails {
 }
 
 export type AdminSurveyDetailsOutcome =
-  { kind: "read"; details: AdminSurveyDetails } | AdminFailure;
+  | { kind: "read"; details: AdminSurveyDetails }
+  | AdminFailure;
 
 // The moves of a reviewer, each with a reason: publish, send back to the
 // author for fixes or reject a quiz in review, remove a published one.
@@ -141,13 +149,15 @@ export interface SurveyStatusChange {
 }
 
 export type SurveyStatusChangeOutcome =
-  { kind: "changed"; change: SurveyStatusChange } | AdminFailure;
+  | { kind: "changed"; change: SurveyStatusChange }
+  | AdminFailure;
 
 export type SurveyOwnerOutcome = { kind: "assigned" } | AdminFailure;
 
 // The tags of a quiz after they were set, as the API keeps them.
 export type SurveyTagsOutcome =
-  { kind: "saved"; tags: string[] } | AdminFailure;
+  | { kind: "saved"; tags: string[] }
+  | AdminFailure;
 
 // The status and roles of an account in the API.
 export type AccountStatus = "ACTIVE" | "SUSPENDED";
@@ -186,10 +196,11 @@ export interface AdminAccountPage {
 }
 
 export type AdminAccountsOutcome =
-  { kind: "listed"; page: AdminAccountPage } | AdminFailure;
+  | { kind: "listed"; page: AdminAccountPage }
+  | AdminFailure;
 
 // Where reading a quiz for its review stands. The status, the last note of
-// a reviewer and the tags come from the review queue, the rest from the quiz
+// a reviewer and the tags come from the review state, the rest from the quiz
 // itself.
 export type AdminQuizState =
   | { kind: "loading" }
@@ -242,7 +253,8 @@ export interface AdminAccountFilters {
 }
 
 export type AdminAccountOutcome =
-  { kind: "read"; account: AdminAccount } | AdminFailure;
+  | { kind: "read"; account: AdminAccount }
+  | AdminFailure;
 
 // What the history of an account records. ROLES_CHANGED comes from the
 // Google Workspace groups at a Google sign-in, and a quiz is replaced by its
@@ -293,10 +305,12 @@ export interface AccountAuditPage {
 }
 
 export type AccountAuditOutcome =
-  { kind: "listed"; page: AccountAuditPage } | AdminFailure;
+  | { kind: "listed"; page: AccountAuditPage }
+  | AdminFailure;
 
 export type AccountStatusOutcome =
-  { kind: "changed"; account: AdminAccount } | AdminFailure;
+  | { kind: "changed"; account: AdminAccount }
+  | AdminFailure;
 
 export type AccountMfaResetOutcome = { kind: "reset" } | AdminFailure;
 
@@ -349,7 +363,8 @@ export interface AccountActivityPage<Item> {
 }
 
 export type AccountActivityOutcome<Item> =
-  { kind: "listed"; page: AccountActivityPage<Item> } | AdminFailure;
+  | { kind: "listed"; page: AccountActivityPage<Item> }
+  | AdminFailure;
 
 export type AdminAccountActivityState<Item> =
   | { kind: "loading" }
