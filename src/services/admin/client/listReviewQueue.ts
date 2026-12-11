@@ -7,12 +7,12 @@ import type { ReviewQueueOutcome, ReviewQueueQuery } from "@/types/admin";
 
 // A page of the review queue, oldest first (GET /v1/survey/review-queue,
 // ADMIN or REVIEWER): the quizzes in the statuses asked for - without them,
-// those that wait for a review - narrowed by type and tags, with titles in
+// those that wait for a review - narrowed by type, tags and a search in the title, with titles in
 // the language asked for. The statuses and the tags go as comma lists;
 // parts of the query that are empty are not sent.
 export const listReviewQueue = async (
   http: AxiosInstance,
-  { statuses, type, tags, language, page, pageSize }: ReviewQueueQuery,
+  { statuses, type, tags, search, language, page, pageSize }: ReviewQueueQuery,
   signal?: AbortSignal,
 ): Promise<ReviewQueueOutcome> => {
   const params = Object.fromEntries(
@@ -20,6 +20,7 @@ export const listReviewQueue = async (
       status: statuses?.join(","),
       type,
       tags: tags?.join(","),
+      search: search?.trim(),
       lang: language,
       page,
       pageSize,

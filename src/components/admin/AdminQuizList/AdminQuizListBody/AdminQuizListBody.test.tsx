@@ -87,25 +87,6 @@ describe("<AdminQuizListBody />", () => {
     });
   });
 
-  describe("given a search", () => {
-    it("shows the quizzes of the page whose title contains it", () => {
-      renderBody({ search: "klima" });
-
-      expect(screen.getAllByRole("link")).toHaveLength(1);
-      expect(screen.getByRole("link")).toHaveTextContent("Quiz o klimacie");
-    });
-  });
-
-  describe("given a quiz in a status the filter does not let through", () => {
-    it("leaves it out", () => {
-      renderBody({
-        outcome: listed([item("c", "Stary quiz", "PUBLISHED")]),
-      });
-
-      expect(screen.queryByRole("link")).not.toBeInTheDocument();
-    });
-  });
-
   describe("given more than one page", () => {
     it("shows the pages and asks for the one chosen", () => {
       const { onPageChange } = renderBody({
@@ -160,7 +141,7 @@ describe("<AdminQuizListBody />", () => {
 
   describe("given a search nothing matches", () => {
     it("says so", () => {
-      renderBody({ search: "wybory" });
+      renderBody({ search: "wybory", outcome: listed([]) });
 
       expect(
         screen.getByText("Nic nie pasuje do wyszukiwania"),

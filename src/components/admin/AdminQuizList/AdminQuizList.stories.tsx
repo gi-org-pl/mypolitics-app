@@ -115,6 +115,15 @@ export const PublishedSearched: Story = {
   },
 };
 
+// A search the review queue found nothing for.
+export const SearchWithoutMatch: Story = {
+  args: {
+    outcome: { ...PUBLISHED, page: { ...PUBLISHED.page, items: [] } },
+    filter: "approved",
+    search: "wybory",
+  },
+};
+
 // The second of several pages of the published ones.
 export const Paged: Story = {
   args: { outcome: PUBLISHED, filter: "approved" },

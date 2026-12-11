@@ -64,6 +64,24 @@ test.describe("Feature: The review of a quiz", () => {
     });
   });
 
+  test("Scenario: A reviewer opens a quiz that does not exist", async ({
+    page,
+  }) => {
+    await test.step("Given a reviewer signed in with Google", async () => {
+      await mockAdminApi(page);
+    });
+
+    await test.step("When they open the address of a quiz the API does not have", async () => {
+      await page.goto("/admin/quizzes/1d4c6b8a-9999-4e2f-9a3b-5c7d9e1f2a3b");
+    });
+
+    await test.step("Then the panel says there is no such quiz", async () => {
+      await expect(
+        page.getByRole("heading", { name: "Nie ma takiego quizu" }),
+      ).toBeVisible();
+    });
+  });
+
   test("Scenario: A reviewer sets the topics of a quiz", async ({ page }) => {
     let saves: unknown[] = [];
 

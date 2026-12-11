@@ -1,39 +1,39 @@
 import type { AxiosInstance } from "axios";
 
 import { getAdminSurvey } from "@/services/admin/client/getAdminSurvey";
-import { findReviewQueueItem } from "@/services/admin/utils/findReviewQueueItem";
+import { getSurveyReview } from "@/services/admin/client/getSurveyReview";
 import type { AdminQuizState } from "@/types/admin";
 import { toAdminRefusal } from "@/utils/admin/access/toAdminRefusal";
 
 // A quiz for its review: its status, the last note of a reviewer and its
-// tags from the review queue (the quiz itself does not carry them), and its content, read
-// at the same time. A quiz the queue does not have is not found; any other
-// failure is a failure, which names the refusal when the API refused the
-// panel.
+// tags from its review state (the quiz itself does not carry them), and its
+// content, read at the same time. A quiz either read does not have is not
+// found; any other failure is a failure, which names the refusal when the
+// API refused the panel.
 export const readAdminQuiz = async (
   http: AxiosInstance,
   surveyId: string,
   language: string,
   signal?: AbortSignal,
 ): Promise<Exclude<AdminQuizState, { kind: "loading" }>> => {
-  const [queued, quiz] = await Promise.all([
-    findReviewQueueItem(http, surveyId, signal),
+  const [review, quiz] = await Promise.all([
+    getSurveyReview(http, surveyId, signal),
     getAdminSurvey(http, surveyId, language, signal),
   ]);
 
-  if (quiz.kind === "not-found" || queued.kind === "missing")
+  if (quiz.kind === "not-found" || review.kind === "not-found")
     return { kind: "not-found" };
-  if (queued.kind !== "found" || quiz.kind !== "read")
+  if (review.kind !== "read" || quiz.kind !== "read")
     return {
       kind: "failed",
-      refusal: toAdminRefusal(queued.kind) ?? toAdminRefusal(quiz.kind),
+      refusal: toAdminRefusal(review.kind) ?? toAdminRefusal(quiz.kind),
     };
 
   return {
     kind: "ready",
     details: quiz.details,
-    status: queued.item.status,
-    reviewNote: queued.item.reviewNote,
-    tags: queued.item.tags,
+    status: review.item.status,
+    reviewNote: review.item.reviewNote,
+    tags: review.item.tags,
   };
 };

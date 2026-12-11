@@ -15,7 +15,7 @@ import { toQuizFilterTabs } from "./utils/toQuizFilterTabs";
 import { toQuizTagChips } from "./utils/toQuizTagChips";
 
 // The quizzes of the panel: the filters by status as pills - what waits for
-// a review first, with its count - a search by title within the page, the
+// a review first, with its count - a search by title, the
 // topics as chips, one at a time, and the page of the review queue the
 // filters ask for.
 export const AdminQuizList = ({

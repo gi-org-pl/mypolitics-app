@@ -6,7 +6,7 @@ export interface AdminQuizListProps {
   isUpdating?: boolean; // the next page is read; the last one stays
   filter: AdminQuizFilter;
   tag?: QuizTag; // the topic the quizzes have; none: any
-  search: string; // within the page shown
+  search: string; // in the title; the outcome is already narrowed by it
   waitingCount?: number; // how many wait for a review; undefined: not known
   onFilterChange: (filter: AdminQuizFilter) => void;
   onTagChange: (tag?: QuizTag) => void;
