@@ -8,7 +8,8 @@ name: frontend-pre-check
 # (docs/pre-check/PROCESS.md). A pull request that needs a person passes
 # the check with a warning, because the main ruleset requires an approval of
 # the most recent push - that approval is the gate. A pull request it does
-# not pre-check (fork, draft, bot, no secret) fails the check. It
+# not pre-check (fork, draft, a bot other than Dependabot, no secret) fails
+# the check; Dependabot's updates are pre-checked and always need a person. It
 # is advisory: a person still approves; automation reads the frontend-pre-check / review
 # check of the head commit, never the label.
 on:
@@ -51,7 +52,7 @@ jobs:
     # A full commit SHA: the reusable workflow takes its scripts and the
     # reviewer's instructions from the same commit, so this pins all of it.
     # Bump it in a reviewed pull request to adopt a newer version.
-    uses: gi-org-pl/frontend-workflows/.github/workflows/frontend-pre-check.yml@619a469dfb5569798060eb133b8a0a2e2c67a9a9 # main after frontend-workflows#27
+    uses: gi-org-pl/frontend-workflows/.github/workflows/frontend-pre-check.yml@b12c195550968cc4cd518ae7cb962b380652e3b8 # main after frontend-workflows#30
     secrets:
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
     with:
