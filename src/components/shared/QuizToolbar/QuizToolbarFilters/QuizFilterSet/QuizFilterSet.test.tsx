@@ -9,7 +9,7 @@ import { QuizFilterSet } from "./QuizFilterSet";
 
 const COUNTS = {
   resultKinds: { identity: 2, ideology: 11, party: 8, candidate: 1 },
-  tags: { history: 2, culture: 1 },
+  tags: { history: 2, entertainment: 1 },
   lengths: { short: 6, medium: 5, long: 2 },
 };
 
@@ -95,9 +95,11 @@ describe("<QuizFilterSet />", () => {
     it("adds it to the chosen tags", () => {
       const { onChange } = renderSet({ tags: ["history"] });
 
-      fireEvent.click(screen.getByRole("button", { name: /^Kultura/ }));
+      fireEvent.click(screen.getByRole("button", { name: /^Rozrywka/ }));
 
-      expect(onChange).toHaveBeenCalledWith({ tags: ["history", "culture"] });
+      expect(onChange).toHaveBeenCalledWith({
+        tags: ["history", "entertainment"],
+      });
     });
   });
 

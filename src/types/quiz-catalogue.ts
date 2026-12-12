@@ -3,7 +3,7 @@ import type { MessageDescriptor } from "@lingui/core";
 import type { AvatarValue } from "@/types/avatar";
 
 import type { QuizCategory } from "@/types/home";
-import type { QuizTag } from "@/types/quiz-tags";
+import type { QuizSpecialTag, QuizTag } from "@/types/quiz-tags";
 
 // What a quiz tells a person about themselves: the filters of the quiz
 // lists offer these.
@@ -48,6 +48,7 @@ export interface QuizCatalogueData {
 export interface QuizCatalogueEntry extends QuizCardEntry {
   category: QuizCategory;
   tags: QuizTag[]; // its topics, which the filters offer
+  specialTags?: QuizSpecialTag[]; // what places of the app pick it by; not topics
 }
 
 // A quiz as its card draws it: everything of a catalogue entry but the
