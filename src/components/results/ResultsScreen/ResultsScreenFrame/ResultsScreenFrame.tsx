@@ -4,7 +4,7 @@ import { getQuizLogo } from "@/components/quiz/QuizLandingBand/utils/getQuizLogo
 import { QUIZ_BACKGROUND_LIGHT_BASE } from "@/constants/quiz-background";
 import { getQuizAddress } from "@/utils/quiz-slugs/getQuizAddress";
 import { ResultsQuizBand } from "./ResultsQuizBand/ResultsQuizBand";
-import { RESULTS_BAND_CLASS_NAME } from "./ResultsQuizBand/ResultsQuizBand.constants";
+import { RESULTS_BAND_PLACEHOLDER_CLASS_NAME } from "./ResultsQuizBand/ResultsQuizBand.constants";
 import { RESULTS_COLUMN_CLASS_NAME } from "./ResultsScreenFrame.constants";
 import type { ResultsScreenFrameProps } from "./ResultsScreenFrame.types";
 
@@ -38,7 +38,7 @@ export const ResultsScreenFrame = ({
         <div
           aria-hidden="true"
           data-testid="results-quiz-band-placeholder"
-          className={`w-full bg-mp-dark-teal ${RESULTS_BAND_CLASS_NAME}`}
+          className={`w-full bg-mp-dark-teal ${RESULTS_BAND_PLACEHOLDER_CLASS_NAME}`}
         />
         <div
           className="w-full"
