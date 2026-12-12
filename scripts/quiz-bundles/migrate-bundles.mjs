@@ -30,10 +30,12 @@
 //   to a question or a category is not made by this script: the plan reports
 //   it as an error.
 //
-// `--apply` needs explicit slugs and a token of an admin who is also a
-// reviewer, and stops at the first refused call. It writes what it created
-// (identifiers, the map of old to new identifiers) as JSON to stdout at the
-// end, and after every step to the log file named by `--log`.
+// `--apply` is disabled until #895 adds resuming a failed run and tests
+// (see `main`). Once enabled, it needs explicit slugs and a token of an
+// admin who is also a reviewer, and stops at the first refused call. It
+// writes what it created (identifiers, the map of old to new identifiers) as
+// JSON to stdout at the end, and after every step to the log file named by
+// `--log`.
 
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -757,6 +759,15 @@ const describeStep = (planned, context) => {
 const main = async () => {
   const options = readArguments(process.argv.slice(2));
   const token = process.env.MYPOLITICS_API_TOKEN;
+
+  // A failed run cannot be resumed yet and the planning logic has no tests,
+  // so nothing is written until gi-org-pl/mypolitics-app#895 is done; that
+  // issue removes this guard.
+  if (options.apply) {
+    throw new Error(
+      "--apply is disabled until https://github.com/gi-org-pl/mypolitics-app/issues/895 (resume after a failed run, unit tests) is done; the dry run works without it",
+    );
+  }
 
   if (options.apply && (options.slugs.length === 0 || !token)) {
     throw new Error("--apply needs explicit slugs and MYPOLITICS_API_TOKEN");
