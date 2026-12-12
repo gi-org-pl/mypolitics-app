@@ -1,13 +1,13 @@
 import type { QuizBundleImages } from "@/types/quiz-mock";
 
-// TEMPORARY: the party logos of the old quizzes from the asset library
+// TEMPORARY: the party logos of the quizzes from the asset library
 // (gi-org-pl/mypolitics-asset-library), by quiz slug, then by orientation type
 // and Polish name: the full address of the party's tile, which never changes
-// (#884). The bundle generator (`toQuizBundle`) writes each as the
-// orientation's image in place of the old site's picture. Only parties are
-// named: the people, the ideologies and the parties the library has no logo
-// of, or none that is certainly theirs, keep their images. Read only by the
-// generator's test.
+// (#884). The bundle generators (`toQuizBundle`, `toApiQuizBundle`) write
+// each as the orientation's image in place of the picture it had. Only
+// parties are named: the people, the ideologies and the parties the library
+// has no logo of, or none that is certainly theirs, keep their images. Read
+// only by the generators' tests.
 
 export const TEMPORARY_ORIENTATION_IMAGES: Record<string, QuizBundleImages> = {
   "600-pytan": {
@@ -148,6 +148,32 @@ export const TEMPORARY_ORIENTATION_IMAGES: Record<string, QuizBundleImages> = {
         "https://assets.mypolitics.pl/assets/library/party-ko.1083124a.svg",
       "Bezpartyjni Samorządowcy":
         "https://assets.mypolitics.pl/assets/library/party-bezpartyjni-samorzadowcy.d515a2a1.webp",
+    },
+  },
+  mypolitics: {
+    PARTY: {
+      ".Nowoczesna":
+        "https://assets.mypolitics.pl/assets/library/party-nowoczesna.5f1f29a7.svg",
+      "Nowa Lewica":
+        "https://assets.mypolitics.pl/assets/library/party-nowa-lewica.dfad743f.webp",
+      Razem:
+        "https://assets.mypolitics.pl/assets/library/party-razem.7c45234e.webp",
+      Zieloni:
+        "https://assets.mypolitics.pl/assets/library/party-zieloni.357835e2.svg",
+      "Platforma Obywatelska":
+        "https://assets.mypolitics.pl/assets/library/party-po.2e91a901.svg",
+      "Polska 2050":
+        "https://assets.mypolitics.pl/assets/library/party-polska-2050.d0ac24dc.svg",
+      "Prawo i Sprawiedliwość":
+        "https://assets.mypolitics.pl/assets/library/party-pis.40dc337e.svg",
+      "Ruch Narodowy":
+        "https://assets.mypolitics.pl/assets/library/party-ruch-narodowy.7c7e9ab2.svg",
+      "Nowa Nadzieja":
+        "https://assets.mypolitics.pl/assets/library/party-nowa-nadzieja.cd038a2e.svg",
+      "Polskie Stronnictwo Ludowe":
+        "https://assets.mypolitics.pl/assets/library/party-psl.6d8fcad3.svg",
+      "Konfederacja Korony Polskiej":
+        "https://assets.mypolitics.pl/assets/library/party-kkp.38a15e8e.webp",
     },
   },
 };
