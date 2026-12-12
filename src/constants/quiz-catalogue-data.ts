@@ -307,19 +307,19 @@ export const QUIZ_CATALOGUE_DATA: Record<string, QuizCatalogueData> = {
         name: "Konfederacja",
         color: "#0E223D",
         imageUrl:
-          "https://files.mypolitics.pl/mypolitics2/cdnv2-75302630_2113492512290681_1136577135410937856_n_5b73ff0615.png",
+          "https://assets.mypolitics.pl/assets/library/party-konfederacja.908ef936.webp",
       },
       {
         name: "Prawo i Sprawiedliwość",
         color: "#012B7F",
         imageUrl:
-          "https://files.mypolitics.pl/mypolitics2/cdnv2-pis_7f88c3bc85.png",
+          "https://assets.mypolitics.pl/assets/library/party-pis.40dc337e.svg",
       },
       {
         name: "Trzecia Droga",
         color: "#45596B",
         imageUrl:
-          "https://files.mypolitics.pl/mypolitics2/public-Frame_166_cb73c708d3.png",
+          "https://assets.mypolitics.pl/assets/library/party-trzecia-droga.4438fe23.svg",
       },
     ],
   },
@@ -372,31 +372,31 @@ export const QUIZ_CATALOGUE_DATA: Record<string, QuizCatalogueData> = {
         name: "Lewica",
         color: "#B5123F",
         imageUrl:
-          "https://files.mypolitics.pl/mypolitics2/public-lewica_ca064d9efd.png",
+          "https://assets.mypolitics.pl/assets/library/party-nowa-lewica.dfad743f.webp",
       },
       {
         name: "Prawo i Sprawiedliwość",
         color: "#133970",
         imageUrl:
-          "https://files.mypolitics.pl/mypolitics2/public-pis_5afbad62f5.png",
+          "https://assets.mypolitics.pl/assets/library/party-pis.40dc337e.svg",
       },
       {
         name: "Koalicja Obywatelska",
         color: "#D5213D",
         imageUrl:
-          "https://files.mypolitics.pl/mypolitics2/public-ko_1_312ff88dae.png",
+          "https://assets.mypolitics.pl/assets/library/party-ko.1083124a.svg",
       },
       {
         name: "Konfederacja i Bezpartyjni",
         color: "#15253F",
         imageUrl:
-          "https://files.mypolitics.pl/mypolitics2/public-kib_133001c308.png",
+          "https://assets.mypolitics.pl/assets/library/party-konfederacja-i-bezpartyjni.2c9e1a4f.webp",
       },
       {
         name: "Ruch Naprawy Polski",
         color: "#86181B",
         imageUrl:
-          "https://files.mypolitics.pl/mypolitics2/public-rnp_d17ffd444b.png",
+          "https://assets.mypolitics.pl/assets/library/party-rnp.7622ba51.webp",
       },
       {
         name: "KORWiN",
@@ -466,43 +466,43 @@ export const QUIZ_CATALOGUE_DATA: Record<string, QuizCatalogueData> = {
         name: "Prawo i Sprawiedliwość",
         color: "#133970",
         imageUrl:
-          "https://files.mypolitics.pl/mypolitics2/public-pis_5afbad62f5.png",
+          "https://assets.mypolitics.pl/assets/library/party-pis.40dc337e.svg",
       },
       {
         name: "Koalicja Obywatelska",
         color: "#D5213D",
         imageUrl:
-          "https://files.mypolitics.pl/mypolitics2/public-ko_1_312ff88dae.png",
+          "https://assets.mypolitics.pl/assets/library/party-ko.1083124a.svg",
       },
       {
         name: "Konfederacja",
         color: "#081325",
         imageUrl:
-          "https://files.mypolitics.pl/mypolitics2/cdnv2-75302630_2113492512290681_1136577135410937856_n_5b73ff0615.png",
+          "https://assets.mypolitics.pl/assets/library/party-konfederacja.908ef936.webp",
       },
       {
         name: "Lewica",
         color: "#B5123F",
         imageUrl:
-          "https://files.mypolitics.pl/mypolitics2/public-lewica_ca064d9efd.png",
+          "https://assets.mypolitics.pl/assets/library/party-nowa-lewica.dfad743f.webp",
       },
       {
         name: "Trzecia Droga",
         color: "#2F4A5F",
         imageUrl:
-          "https://files.mypolitics.pl/mypolitics2/public-td_3a9b4b45b8.png",
+          "https://assets.mypolitics.pl/assets/library/party-trzecia-droga.4438fe23.svg",
       },
       {
         name: "PolExit",
         color: "#3FBF5A",
         imageUrl:
-          "https://files.mypolitics.pl/mypolitics2/public-pe_c7cdef26a8.png",
+          "https://assets.mypolitics.pl/assets/library/party-polexit.cb370f2d.webp",
       },
       {
         name: "Bezpartyjni Samorządowcy",
         color: "#342D56",
         imageUrl:
-          "https://files.mypolitics.pl/mypolitics2/public-bp_02e6fef61d.png",
+          "https://assets.mypolitics.pl/assets/library/party-bezpartyjni-samorzadowcy.d515a2a1.webp",
       },
     ],
   },
@@ -582,13 +582,13 @@ export const QUIZ_CATALOGUE_DATA: Record<string, QuizCatalogueData> = {
         name: "Partia Demokratyczna",
         color: "#4C75B2",
         imageUrl:
-          "https://files.mypolitics.pl/mypolitics-3/public/icons/1615683027714-democrat.png",
+          "https://assets.mypolitics.pl/assets/library/party-us-democratic.da1342ae.svg",
       },
       {
         name: "Partia Republikańska",
         color: "#B24C4C",
         imageUrl:
-          "https://files.mypolitics.pl/mypolitics-3/public/icons/1615683416151-republican.png",
+          "https://assets.mypolitics.pl/assets/library/party-us-republican.9deddcd4.svg",
       },
     ],
   },

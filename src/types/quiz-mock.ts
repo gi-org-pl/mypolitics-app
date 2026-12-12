@@ -20,6 +20,10 @@ export type QuizBundleAvatars = QuizBundleByOrientation<AvatarValue>;
 // The icons of the app's set in place of the images, by id.
 export type QuizBundleIcons = QuizBundleByOrientation<OrientationIconId>;
 
+// The images in place of the old site's pictures, by their full addresses:
+// files of the asset library.
+export type QuizBundleImages = QuizBundleByOrientation<string>;
+
 // The colours, as ids of the orientation palette.
 export type QuizBundleColors = QuizBundleByOrientation<number>;
 
