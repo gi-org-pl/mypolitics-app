@@ -5,6 +5,7 @@ import { HATCH_CLASS_NAME, HATCH_LIGHT_CLASS_NAME } from "@/constants/hatch";
 import {
   AVATAR_IMAGE_FIT_CLASS_NAMES,
   IMAGE_FIT_CLASS_NAMES,
+  PILL_IMAGE_CLASS_NAMES,
 } from "@/constants/image";
 import { FADE_IN_CLASS_NAME } from "@/constants/motion";
 import { getSafeColor } from "@/utils/color/getSafeColor";
@@ -39,6 +40,7 @@ export const TraitPill = ({
   const safeColor = getSafeColor(orientation.color);
   const isLight = isLightColor(safeColor);
   const hatchClassName = isLight ? HATCH_CLASS_NAME : HATCH_LIGHT_CLASS_NAME;
+  const imageKind = getImageKind(orientation.imageUrl);
   // The other side's image lies on the colour of its border, and a glyph -
   // an icon - on the other side's own colour, as every other place draws it.
   const otherGlyphColor =
@@ -67,7 +69,7 @@ export const TraitPill = ({
             src={orientation.imageUrl}
             alt=""
             onError={markFailed}
-            className={`-mx-2 size-8 shrink-0 ${IMAGE_FIT_CLASS_NAMES[getImageKind(orientation.imageUrl)]} ${isLight ? "brightness-0" : ""}`}
+            className={`${PILL_IMAGE_CLASS_NAMES[imageKind]} shrink-0 ${IMAGE_FIT_CLASS_NAMES[imageKind]} ${isLight && imageKind === "glyph" ? "brightness-0" : ""}`}
           />
         )}
         <span

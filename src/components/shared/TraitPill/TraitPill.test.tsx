@@ -467,3 +467,20 @@ describe("<TraitPill />", () => {
     });
   });
 });
+
+describe("<TraitPill />", () => {
+  describe("given a trait whose image is a picture", () => {
+    it("draws it as a disc with no margin on the side of the name", () => {
+      renderWithI18n(
+        <TraitPill
+          orientation={{ ...anarchism, imageUrl: PORTRAIT_ADDRESS }}
+        />,
+      );
+
+      const image = screen.getByTestId("trait-pill-image");
+
+      expect(image).toHaveClass("-ml-2", "size-7", "rounded-full");
+      expect(image.className).not.toMatch(/(^|\s)-m[xr]-/);
+    });
+  });
+});

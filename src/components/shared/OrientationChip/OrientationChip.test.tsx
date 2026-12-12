@@ -487,6 +487,35 @@ describe("<OrientationChip />", () => {
         "object-cover",
       );
     });
+
+    it("draws it as a disc with no margin on the side of the name, so the gap of the chip stays", () => {
+      render(
+        <OrientationChip
+          name="Samoobrona Rzeczpospolitej Polskiej"
+          imageUrl={PORTRAIT_ADDRESS}
+        />,
+      );
+
+      const image = screen.getByTestId("orientation-chip-image");
+
+      expect(screen.getByTestId("orientation-chip")).toHaveClass("gap-2");
+      expect(image).toHaveClass("-ml-2", "size-7", "rounded-full");
+      expect(image.className).not.toMatch(/(^|\s)-m[xr]-/);
+    });
+
+    it("does not darken it on a light colour", () => {
+      render(
+        <OrientationChip
+          name="Społeczny patriota"
+          imageUrl={PORTRAIT_ADDRESS}
+          color="#fff176"
+        />,
+      );
+
+      expect(screen.getByTestId("orientation-chip-image")).not.toHaveClass(
+        "brightness-0",
+      );
+    });
   });
 
   describe("given an avatar", () => {

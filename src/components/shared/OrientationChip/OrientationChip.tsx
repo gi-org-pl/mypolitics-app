@@ -1,7 +1,10 @@
 import type { CSSProperties } from "react";
 
 import { AvatarRenderer } from "@/components/shared/AvatarRenderer/AvatarRenderer";
-import { IMAGE_FIT_CLASS_NAMES } from "@/constants/image";
+import {
+  IMAGE_FIT_CLASS_NAMES,
+  PILL_IMAGE_CLASS_NAMES,
+} from "@/constants/image";
 import { toAvatarRendererProps } from "@/utils/avatar/toAvatarRendererProps";
 import { getSafeColor } from "@/utils/color/getSafeColor";
 import { isLightColor } from "@/utils/color/isLightColor";
@@ -34,6 +37,7 @@ export const OrientationChip = ({
   const safeColor = look === "emphasised" ? getSafeColor(color) : undefined;
   const isLight = isLightColor(safeColor);
   const fillClassName = safeColor ? "bg-(--chip-color)" : "bg-gi-dark-gray";
+  const imageKind = getImageKind(displayImageUrl);
 
   return (
     <div
@@ -47,7 +51,7 @@ export const OrientationChip = ({
       {displayAvatar && (
         <span
           data-testid="orientation-chip-avatar"
-          className={`-mx-2 flex shrink-0 ${look === "quiet" ? "opacity-40 grayscale" : ""}`}
+          className={`-ml-2 flex shrink-0 ${look === "quiet" ? "opacity-40 grayscale" : ""}`}
         >
           <AvatarRenderer
             {...toAvatarRendererProps(displayAvatar)}
@@ -62,7 +66,7 @@ export const OrientationChip = ({
           onError={markFailed}
           src={displayImageUrl}
           alt=""
-          className={`-mx-2.5 size-8 shrink-0 ${IMAGE_FIT_CLASS_NAMES[getImageKind(displayImageUrl)]} ${look === "quiet" ? "opacity-20 brightness-0" : ""} ${isLight ? "brightness-0" : ""}`}
+          className={`${PILL_IMAGE_CLASS_NAMES[imageKind]} shrink-0 ${IMAGE_FIT_CLASS_NAMES[imageKind]} ${look === "quiet" ? "opacity-20 brightness-0" : ""} ${isLight && imageKind === "glyph" ? "brightness-0" : ""}`}
         />
       )}
       {displayName && (
