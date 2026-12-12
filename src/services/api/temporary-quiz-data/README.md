@@ -94,9 +94,12 @@ reads from the API (an `api-<slug>.json` beside its bundle) becomes a new versio
 (`POST /survey/{id}/edit`, which needs the survey's owner), with the bundle's changes made on that draft.
 
 ```sh
-node scripts/quiz-bundles/migrate-bundles.mjs --owner-account <accountId>             # dry run, every bundle
-MYPOLITICS_API_TOKEN=... node scripts/quiz-bundles/migrate-bundles.mjs --apply <slug> # writes
+node scripts/quiz-bundles/migrate-bundles.mjs --owner-account <accountId> # dry run, every bundle
 ```
+
+`--apply`, the run that writes, is disabled until [#895](https://github.com/gi-org-pl/mypolitics-app/issues/895) is done
+(resuming a failed run, unit tests of the planning logic): until then it stops with an error before any request. Once
+enabled, it takes explicit slugs and a token in `MYPOLITICS_API_TOKEN`.
 
 Steps 1, 2 and 5 need an admin; step 4 needs the owner of a draft or an admin; publication needs a reviewer.
 
