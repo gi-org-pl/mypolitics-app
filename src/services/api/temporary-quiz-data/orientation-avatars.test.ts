@@ -50,33 +50,21 @@ const toLook = (avatar: AvatarValue) =>
       };
 
 // By quiz: how many orientations got each kind of avatar, and how many kept
-// their image (logos of parties and candidates, photos, and the names no
-// symbol fits).
+// their image - the logos of parties and candidates, photos, and, in the
+// quizzes that are not official, the icons they are drawn with instead
+// (`orientation-icons.ts`).
 const SUMMARY: Record<string, Record<string, number>> = {
-  "2137values": { symbol: 42, kept: 0 },
-  "600-pytan": { symbol: 126, kept: 83 },
+  "2137values": { kept: 42 },
+  "600-pytan": { kept: 209 },
   "eurowyborczy-2024": { symbol: 5, kept: 7 },
-  filozoficzny: { symbol: 14, kept: 0 },
-  "kraje-starozytne": { symbol: 8, kept: 0 },
-  "polityka-usa": { symbol: 9, kept: 2 },
-  "polskie-lata-90": { symbol: 19, kept: 12 },
-  "preferencje-muzyczne": { emoji: 17, kept: 0 },
-  "test-meskosci": { symbol: 15, person: 6, kept: 0 },
+  filozoficzny: { kept: 14 },
+  "kraje-starozytne": { kept: 8 },
+  "polityka-usa": { kept: 11 },
+  "polskie-lata-90": { kept: 31 },
+  "preferencje-muzyczne": { kept: 17 },
+  "test-meskosci": { person: 6, kept: 15 },
   "warszawski-radar-wyborczy": { kept: 12 },
   "wyborczy-2023": { symbol: 13, kept: 6 },
-};
-
-// The orientations no symbol fits: they keep their image until the owner
-// decides (#542). The three of test-meskosci got symbols of their own (#779).
-const NO_FITTING_SYMBOL: Record<string, string[]> = {
-  "600-pytan": [
-    "Dzień Sznura",
-    "Antysemityzm",
-    "Narodowy Socjalizm",
-    "Narodowy bolszewizm",
-    "Strasseryzm",
-    "Polski falangizm",
-  ],
 };
 
 describe("TEMPORARY_ORIENTATION_AVATARS", () => {
@@ -124,7 +112,7 @@ describe("TEMPORARY_ORIENTATION_AVATARS", () => {
         expect(counts).toEqual(SUMMARY[slug]);
       });
 
-      it("draws people only for the types of man of the masculinity quiz, and emoji only in the music quiz", () => {
+      it("draws people only for the types of man of the masculinity quiz, and no emoji", () => {
         const kinds = new Set(
           orientations.flatMap(({ type, generalName }) => {
             const given = avatars[type]?.[generalName.pl ?? ""];
@@ -135,21 +123,7 @@ describe("TEMPORARY_ORIENTATION_AVATARS", () => {
 
         expect(kinds.has("PARTY person")).toBe(slug === "test-meskosci");
         expect(kinds.has("IDEOLOGY person")).toBe(false);
-        expect(kinds.has("IDEOLOGY emoji")).toBe(
-          slug === "preferencje-muzyczne",
-        );
-      });
-
-      it("leaves the names no symbol fits with their images", () => {
-        const kept = new Set(
-          orientations
-            .filter(({ avatar }) => avatar === undefined)
-            .map(({ generalName }) => generalName.pl),
-        );
-
-        for (const name of NO_FITTING_SYMBOL[slug] ?? []) {
-          expect(kept).toContain(name);
-        }
+        expect(kinds.has("IDEOLOGY emoji")).toBe(false);
       });
     },
   );

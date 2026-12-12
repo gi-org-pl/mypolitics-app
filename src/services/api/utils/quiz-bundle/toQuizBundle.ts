@@ -11,6 +11,7 @@ import type {
   QuizBundleAvatars,
   QuizBundleColors,
   QuizBundleDescriptions,
+  QuizBundleIcons,
 } from "@/types/quiz-mock";
 import type { OwnResultModule } from "@/types/results";
 import { uniqueBy } from "@/utils/array/uniqueBy";
@@ -19,15 +20,17 @@ import { toBundleAvatars } from "./toBundleAvatars";
 import { toBundleAxis } from "./toBundleAxis";
 import { toBundleColors } from "./toBundleColors";
 import { toBundleDescriptions } from "./toBundleDescriptions";
+import { toBundleIcons } from "./toBundleIcons";
 import { toBundleSurvey } from "./toBundleSurvey";
 
 // The upload bundle of a quiz of the old site: the bodies that create it in
 // the API, made from the export of quiz-conversion-bot and the effects of its
 // questions, with the app's own list of the quiz as its result sections (each
 // without its identifier, which the API gives). The project is named after
-// the quiz, and its orientations get the avatars and the colours given for
-// them (`toBundleAvatars`, `toBundleColors`); the quiz and its orientations get
-// the descriptions given for them (`toBundleDescriptions`). An axis whose pole the quiz does not have is left out;
+// the quiz, and its orientations get the avatars, the icons and the colours
+// given for them (`toBundleAvatars`, `toBundleIcons`, `toBundleColors`); the
+// quiz and its orientations get the descriptions given for them
+// (`toBundleDescriptions`). An axis whose pole the quiz does not have is left out;
 // of two axes with one identifier the first is kept. Files that do not fit
 // their schemas, and a bundle the API would not take, throw.
 export const toQuizBundle = (
@@ -36,6 +39,7 @@ export const toQuizBundle = (
   avatars: QuizBundleAvatars = {},
   colors: QuizBundleColors = {},
   descriptions: QuizBundleDescriptions = {},
+  icons: QuizBundleIcons = {},
 ): QuizBundle => {
   const legacyQuiz = legacyQuizSchema.parse(quiz);
   const bundleSurvey = toBundleSurvey(
@@ -46,7 +50,10 @@ export const toQuizBundle = (
     {
       ...bundleSurvey,
       orientations: toBundleColors(
-        toBundleAvatars(bundleSurvey.orientations, avatars),
+        toBundleIcons(
+          toBundleAvatars(bundleSurvey.orientations, avatars),
+          icons,
+        ),
         colors,
       ),
     },

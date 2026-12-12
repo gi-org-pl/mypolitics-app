@@ -47,6 +47,38 @@ export const TEMPORARY_ORIENTATION_COLORS: Record<string, QuizBundleColors> = {
       "Socjalizm chrześcijański": 11, // the purple of the liturgy
       "Chrześcijański komunizm": 24, // the same purple, deeper
       "Neoluddyzm (niegotowe)": 31, // the olive of nature over machines
+      // The flags drawn by icons since the old pictures went (#775): the 57
+      // flags of one card outnumber the 45 colours of the palette, so these
+      // take the 12 colours left free and then repeat a colour of the flags
+      // above, each at most twice on the card.
+      Anarchokapitalizm: 4, // the yellow-and-black flag, its yellow half
+      "Narodowy Socjalizm": 40, // the darkest neutral
+      Faszyzm: 42, // the black of the shirts
+      "Narodowy bolszewizm": 39, // the darkest red
+      Dengizm: 16, // the red and gold of the Chinese flag
+      Strasseryzm: 28, // the red and black of its flag
+      Pinochetyzm: 25, // a magenta, the one colour left
+      "Narodowy konserwatyzm": 36, // conservative blue, the darkest
+      "Polski falangizm": 33, // the dark green of its banner
+      Frankizm: 2, // the red and gold of the Spanish flag
+      "Konserwatywny socjalizm": 20, // a teal between red and blue
+      Ekofaszyzm: 6, // green
+      "Konserwatyzm paternalistyczny": 9, // the light blue of its flag
+      Liberalizm: 8, // liberal blue
+      Neolibertarianizm: 23, // the indigo of its flag
+      Anarchopacyfizm: 10, // a lavender, the soft colour of peace
+      Trockizm: 1, // a light red of the Fourth International
+      Socjallibertarianizm: 7, // a light teal
+      "Lewicowy nacjonalizm": 27, // the dark red of the left
+      "Opiekuńczy szowinizm": 38, // a dark plum
+      "Socjalizm Gandhijski": 12, // the pink of its flag
+      "Liberalny konserwatyzm": 22, // conservative blue
+      "Narodowy syndykalizm": 44, // a brown
+      "Konserwatyzm amerykański": 14, // Republican red
+      "Narodowy anarchizm": 19, // green
+      "Socjalizm XXI wieku (niegotowe)": 26, // a deep rose
+      "Konserwatywny libertarianizm (niegotowe)": 17, // libertarian yellow
+      "Autorytarny Libertarianizm (niegotowe)": 45, // gold
     },
   },
   "test-meskosci": {

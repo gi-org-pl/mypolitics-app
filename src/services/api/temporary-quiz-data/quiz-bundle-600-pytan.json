@@ -32,8 +32,7 @@
           "pl": "Ustrój polityczny lub forma rządów, gdzie niewybieraną w sposób republikański głową państwa jest jedna osoba, nazywana monarchą. Obecnie monarcha sprawuje władzę zazwyczaj dożywotnio. Jego funkcja jest często dziedziczna i zwykle jego stanowisko jest nieusuwalne."
         },
         "color": "#7851a9",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1642951672665-Monarchia%25202.png",
-        "avatar": "1;3;1:28",
+        "logoUrl": "fa-crown",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -47,8 +46,7 @@
           "pl": "Ruch intelektualny, kulturowy oraz polityczny postulujący możliwość i potrzebę (ale nie konieczność) wykorzystania nauki i techniki, w szczególności neurotechnologii, biotechnologii i nanotechnologii, do przezwyciężenia ludzkich ograniczeń i poprawy kondycji ludzkiej."
         },
         "color": "#0d6699",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641908892586-transhumanizm%25202.png",
-        "avatar": "1;3;1:53",
+        "logoUrl": "fa-robot",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -62,8 +60,7 @@
           "pl": "Ideologia i doktryna społeczna głosząca zniesienie własności prywatnej i różnic klasowych, uspołecznienie środków produkcji i równy podział dóbr"
         },
         "color": "#d00404",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615770338195-1200px-Hammer_and_sickle_red_on_transparent.svg.png",
-        "avatar": "1;3;1:19",
+        "logoUrl": "mp-hammer-sickle",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -77,8 +74,7 @@
           "pl": "System polityczny, oparty na obowiązującej wszystkich ideologii i na absolutnej władzy jednej partii"
         },
         "color": "#795548",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615770725636-Bez%2520nazwy.png",
-        "avatar": "1;3;1:44",
+        "logoUrl": "fa-eye",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -92,8 +88,7 @@
           "pl": "Postulat społeczeństwa bez państwa, w którym ludzie organizują się dobrowolnie i bez przymusowej władzy. Zakłada, że wspólnota potrafi sama ustalać zasady i rozstrzygać spory."
         },
         "color": "#192430",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615770908789-562px-Anarchy-symbol.svg.png",
-        "avatar": "1;3;1:43",
+        "logoUrl": "mp-anarchy",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -107,8 +102,7 @@
           "pl": "Ideologia głosząca dążenie do zniesienia prywatnej własności środków produkcji oraz podziałów klasowych."
         },
         "color": "#e22f2c",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641907906840-Socjalizm%25202.png",
-        "avatar": "1;3;1:19",
+        "logoUrl": "fa-hammer",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -122,8 +116,7 @@
           "pl": "System społeczno-gospodarczy opierający się na własności prywatnej, konkurencji i gospodarce rynkowej."
         },
         "color": "#307d25",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1616237499164-Kapitalizm.png",
-        "avatar": "1;3;1:35",
+        "logoUrl": "fa-dollar-sign",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -137,8 +130,7 @@
           "pl": "Idea według której państwo powinno odziaływać na gospodarkę metodami ekonomicznymi i administracyjnymi."
         },
         "color": "#260099",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1642092912192-Regulacjonizm%25204.png",
-        "avatar": "1;3;1:22",
+        "logoUrl": "fa-sliders",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -152,8 +144,7 @@
           "pl": "Koncepcja afirmująca rynkowy ład ekonomiczny, przyznająca państwu jedynie obowiązek czuwania nad przestrzeganiem reguł gry rynkowej, postulująca pełną swobodę działania podmiotom gospodarczym."
         },
         "color": "#aa51db",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1644831538000-Leseferyzm%25203.png",
-        "avatar": "1;3;1:20",
+        "logoUrl": "fa-money-bill-wave",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -167,8 +158,7 @@
           "pl": "Brak przymusu, możliwość działania zgodnie z własną wolą. Sytuacja, w której można dokonywać wyborów spośród wszystkich dostępnych opcji."
         },
         "color": "#fec604",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1616237796961-Wolno%25C5%259B%25C4%2587.png",
-        "avatar": "1;3;1:20",
+        "logoUrl": "fa-feather",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -182,8 +172,7 @@
           "pl": "Pogląd, że państwo powinno aktywnie kształtować życie społeczne i obyczajowe: wyznaczać normy zachowania i chronić przyjęty porządek wartości. Wspólne zasady mają tu pierwszeństwo przed swobodą jednostki w sprawach osobistych."
         },
         "color": "#3498db",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1616237889491-autorytaryzm.png",
-        "avatar": "1;3;1:44",
+        "logoUrl": "fa-people-roof",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -197,8 +186,7 @@
           "pl": "Ruch społeczny i polityczny, którego głównym celem jest propagowanie pokoju i potępianie wszelkich działań wojennych."
         },
         "color": "#6c7a89",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1616238041840-pacyfizm.png",
-        "avatar": "1;3;1:17",
+        "logoUrl": "fa-peace",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -212,8 +200,7 @@
           "pl": "Ideologia podporządkowująca życie kraju przygotowaniom wojennym i uznająca prymat władzy wojskowej."
         },
         "color": "#c3272b",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1616238086327-militaryzm.png",
-        "avatar": "1;3;1:27",
+        "logoUrl": "fa-jet-fighter",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -227,8 +214,7 @@
           "pl": "Ideologia głosząca prymat działań na rzecz ochrony środowiska naturalnego i podkreślająca związki człowieka z przyrodą."
         },
         "color": "#1e9f44",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1616813242120-ekologizm%25202.png",
-        "avatar": "1;3;1:2",
+        "logoUrl": "fa-leaf",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -242,8 +228,7 @@
           "pl": "System społeczno-gospodarczy oparty na rozwoju wielkich gałęzi przemysłu, szczególnie tanich towarów przemysłowych i zmechanizowanej produkcji żywności skoncentrowanej w obszarach miejskich."
         },
         "color": "#95542d",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1616238197843-industrializm.png",
-        "avatar": "1;3;1:23",
+        "logoUrl": "fa-industry",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -257,8 +242,7 @@
           "pl": "Wiara w postęp, przekonanie o dążeniu świata i ludzi do postępu."
         },
         "color": "#9b59b6",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1647626424491-progresywizm%25203.png",
-        "avatar": "1;3;1:53",
+        "logoUrl": "fa-arrow-trend-up",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -272,8 +256,7 @@
           "pl": "Ideologia wynikająca z przywiązania i szacunku do tradycji trakowanej jako najwyższa wartość."
         },
         "color": "#86d040",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1647626797401-Tradycjonalizm%25202.png",
-        "avatar": "1;3;1:47",
+        "logoUrl": "fa-hourglass-half",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -287,8 +270,7 @@
           "pl": "Pogląd negujący wszelkie podziały kulturowo-polityczne i terytorialne, więzi narodowe i tradycję, za prawdziwą ojczyznę człowieka uznający cały świat."
         },
         "color": "#5590c9",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1647617687087-Kosmopolityzm%25201.png",
-        "avatar": "1;3;1:26",
+        "logoUrl": "fa-globe",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -302,8 +284,7 @@
           "pl": "Ruch polityczny podporządkowujący interesy innych narodów we własnym celu."
         },
         "color": "#ff9800",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1616238424383-nacjonalizm.png",
-        "avatar": "1;3;1:12",
+        "logoUrl": "fa-flag",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -317,8 +298,7 @@
           "pl": "Stanowisko, że decyzja o przerwaniu ciąży należy do kobiety, a prawo powinno zapewniać jej dostęp do legalnego i bezpiecznego zabiegu. Opiera się na prawie do decydowania o własnym ciele i zdrowiu."
         },
         "color": "#851C22",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics2/cdnv2-prochoice.svg",
-        "avatar": "1;3;1:6",
+        "logoUrl": "fa-bolt-lightning",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -332,8 +312,7 @@
           "pl": "Stanowisko, że obywatele powinni mieć prawo do posiadania broni palnej, także do samoobrony, a ograniczenia jej dostępu powinny być niewielkie. Wychodzi z założenia, że uzbrojony obywatel sam zapewnia sobie bezpieczeństwo i chroni swoją wolność."
         },
         "color": "#324C52",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics2/cdnv2-pistol.svg",
-        "avatar": "1;3;1:27",
+        "logoUrl": "fa-gun",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -348,7 +327,6 @@
         },
         "color": "#1DBFF3",
         "logoUrl": "fa-landmark",
-        "avatar": "1;3;1:6",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -362,8 +340,7 @@
           "pl": "Pogląd gospodarczy, którego celem jest ochrona produkcji i handlu krajowego przed konkurencją zagraniczną, głównie za pomocą ceł nakładanych na przywożone towary oraz koncesji i zakazów."
         },
         "color": "#983636",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1616290089536-95457.png",
-        "avatar": "1;3;1:22",
+        "logoUrl": "fa-shield",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -377,8 +354,7 @@
           "pl": "Przekazywanie decyzji i środków z centrum na niższe szczeble: do regionów, gmin i społeczności lokalnych. Zakłada, że sprawy najlepiej rozstrzygają ci, których dotyczą, i że władza powinna być rozproszona."
         },
         "color": "#454496",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641909029798-Decentralizacja%25203.png",
-        "avatar": "1;3;1:61",
+        "logoUrl": "fa-circle-nodes",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -392,8 +368,7 @@
           "pl": "Polityczna zasada porządku i organizacji, która polega na dążeniu do zjednoczenia w jedną całość wielu autonomicznych tworów społecznych."
         },
         "color": "#c03445",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1616297183883-kisspng-federal-government-of-the-united-states-clip-art-building-silhouette-5ad71369be2a61.3777915915240446497789.png",
-        "avatar": "1;3;1:48",
+        "logoUrl": "fa-arrows-to-dot",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -407,8 +382,7 @@
           "pl": "Kara jest opisywana jako odpłata złem za zło, co nie wyklucza działania w celu zapobieżenia powrotu do przestępstwa."
         },
         "color": "#610b0b",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1616297772560-gallows.png",
-        "avatar": "1;3;1:6",
+        "logoUrl": "fa-handcuffs",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -422,8 +396,7 @@
           "pl": "Proces modyfikacji osobowości jednostki społecznej w celu przystosowania jej do życia w danej zbiorowości, a w węższym rozumieniu w społeczeństwie."
         },
         "color": "#b7bdff",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1616298108503-Bez%2520nazwy.png",
-        "avatar": "1;3;1:19",
+        "logoUrl": "fa-file-pen",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -437,8 +410,7 @@
           "pl": "Proces zmian rozwojowych techniki wyrażający się przez wprowadzenie do procesu produkcji nowych, udoskonalonych maszyn, urządzeń, narzędzi i nowych technologii oraz przez wykorzystanie w sposób doskonalszy istniejących zasobów."
         },
         "color": "#0d6699",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1616328983595-Post%25C4%2599p.png",
-        "avatar": "1;3;1:53",
+        "logoUrl": "fa-rocket",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -452,8 +424,7 @@
           "pl": "Pogląd, że rozwój techniki i cywilizacji przemysłowej ogranicza człowieka i niszczy środowisko. Postuluje ograniczenie technologii lub powrót do prostszego, bliższego naturze sposobu życia w niewielkich wspólnotach."
         },
         "color": "#198439",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641909250360-monkey-icon-19.png",
-        "avatar": "1;3;1:25",
+        "logoUrl": "fa-tree",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -467,8 +438,7 @@
           "pl": "Ustrój polityczny, w którym władza jest skupiona w rękach przywódcy i jego najbliższego środowiska."
         },
         "color": "#0a257e",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1643583138849-Autorytaryzm%25202.png",
-        "avatar": "1;3;1:44",
+        "logoUrl": "fa-gavel",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -482,8 +452,7 @@
           "pl": "Jeden z typów ustroju państwa, zakładający udział obywateli w sprawowaniu władzy."
         },
         "color": "#f5da81",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1616329991198-Demokracja.png",
-        "avatar": "1;3;1:40",
+        "logoUrl": "fa-check-to-slot",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -497,8 +466,7 @@
           "pl": "Pogląd, że sprawy wspólne dla całej ludzkości, takie jak pokój, klimat czy prawa człowieka, powinna rozstrzygać jedna władza ponad państwami. Oznacza to przeniesienie części suwerenności państw na poziom globalny."
         },
         "color": "#5882fa",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1616330332331-Kosmopolityzm.png",
-        "avatar": "1;3;1:26",
+        "logoUrl": "fa-building-un",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -512,8 +480,7 @@
           "pl": "Cecha gospodarki lub cel polityki gospodarczej, prowadzonej przez państwo lub grupę państw, dążące do zaspokojenia wszelkich potrzeb gospodarki, zarówno konsumpcyjnych, jak i produkcyjnych, w ramach własnych możliwości."
         },
         "color": "#ad592b",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1620645891381-autarkia.png",
-        "avatar": "1;3;1:22",
+        "logoUrl": "fa-lock",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -527,8 +494,7 @@
           "pl": "Jeden z typów ustroju państwa, zakładający udział obywateli w sprawowaniu władzy."
         },
         "color": "#ffeb3b",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1616342161688-Demokracja.png",
-        "avatar": "1;3;1:40",
+        "logoUrl": "fa-check-to-slot",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -542,8 +508,7 @@
           "pl": "Zasada filozofii politycznej i etyki, zgodnie z którą jednostka ludzka uznawana jest za najwyższe dobro."
         },
         "color": "#04bc9c",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1616344228260-Indywidualizm.png",
-        "avatar": "1;3;1:30",
+        "logoUrl": "fa-person",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -557,8 +522,7 @@
           "pl": "Pogląd traktujący wspólnoty, grupy i zbiorowości jako elementarne jednostki społeczne."
         },
         "color": "#890014",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1616344427898-Kolektywizm.png",
-        "avatar": "1;3;1:19",
+        "logoUrl": "fa-handshake",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -572,8 +536,7 @@
           "pl": "Doktryna polityczna, według której władzę w państwie sprawuje kapłan lub kapłani i w której duchowni decydują o sprawach cywilnych i religijnych. Utrzymuje się wtedy, że sprawujący władzę w państwie są powoływani przez Boga lub bogów, którzy sprawują w nim rzeczywistą władzę. Celem władzy ziemskiej jest realizacja nadrzędnej woli, władzy boskiej i urzeczywistnienie uniwersalnych zasad ustanowionych przez Boga lub bogów."
         },
         "color": "#ffe101",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1616348149330-Bez%2520nazwy.png",
-        "avatar": "1;3;1:28",
+        "logoUrl": "fa-cross",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -587,8 +550,7 @@
           "pl": "Stanowisko, że życie ludzkie zasługuje na ochronę od poczęcia, więc przerywanie ciąży powinno być zakazane lub mocno ograniczone przez prawo. Podkreśla prawa nienarodzonego dziecka."
         },
         "color": "#fc6371",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1616353787208-Bez%2520nazwy.png",
-        "avatar": "1;3;1:38",
+        "logoUrl": "fa-baby",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -602,8 +564,7 @@
           "pl": "Pogląd, że religia powinna mieć ważne miejsce w życiu publicznym, a wartości religijne być punktem odniesienia dla prawa, edukacji i obyczajów. Wiara jest tu sprawą wspólnoty, a nie tylko prywatnym wyborem."
         },
         "color": "#fcc52b",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1619738096853-89013.png",
-        "avatar": "1;3;1:9",
+        "logoUrl": "fa-church",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -617,8 +578,7 @@
           "pl": "Pogląd, że państwo i instytucje publiczne powinny być oddzielone od religii i neutralne światopoglądowo. Wiara jest sprawą prywatną każdego obywatela, a prawo nie powinno wynikać z doktryny żadnego wyznania."
         },
         "color": "#4b71a3",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1647644372636-Sekularyzm%25202.png",
-        "avatar": "1;3;1:6",
+        "logoUrl": "fa-scissors",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -632,8 +592,7 @@
           "pl": "Dążenie do przekształcenia Unii Europejskiej w państwo federalne ze wspólnym rządem, budżetem i polityką zagraniczną. Państwa członkowskie zachowują wtedy tylko część kompetencji, podobnie jak stany w federacji."
         },
         "color": "#003399",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641908026710-europa%2520gwiazda.png",
-        "avatar": "1;3;1:5",
+        "logoUrl": "mp-eu-stars",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -647,8 +606,7 @@
           "pl": "Wizja Europy podzielonej na bardzo wiele małych państw lub regionów o szerokiej samodzielności, na wzór Liechtensteinu, które współpracują ze sobą, ale nie tworzą jednego dużego państwa ani wielkich mocarstw."
         },
         "color": "#ff9800",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641909359764-europa.png",
-        "avatar": "1;3;1:43",
+        "logoUrl": "fa-puzzle-piece",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -662,8 +620,7 @@
           "pl": "Pogląd, że państwo powinno trzymać się z dala od cudzych sporów i konfliktów, ograniczać sojusze wojskowe i angażować się za granicą tylko w obronie własnych, ściśle rozumianych interesów."
         },
         "color": "#a248b0",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641911066956-izolacjonizm%25202.png",
-        "avatar": "1;3;1:33",
+        "logoUrl": "mp-fence",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -677,8 +634,7 @@
           "pl": "Stanowisko, że władza lub inne instytucje mogą ograniczać publikowanie treści uznanych za szkodliwe, obraźliwe albo zagrażające porządkowi, moralności lub bezpieczeństwu państwa."
         },
         "color": "#fe0000",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1620324320719-cenzura.png",
-        "avatar": "1;3;1:44",
+        "logoUrl": "fa-comment-slash",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -692,8 +648,7 @@
           "pl": "Państwo opiekuńcze to państwo o gospodarce rynkowej z silnym interwencjonizmem państwowym, będącym przeciwieństwem liberalizmu ekonomicznego, ma kłaść szczególny nacisk na rozwiązywanie problemów społecznych."
         },
         "color": "#e4b6e4",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1647123252149-panstwo%2520opiekuncze%25202.png",
-        "avatar": "1;3;1:24",
+        "logoUrl": "fa-hand-holding-heart",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -707,8 +662,7 @@
           "pl": "Pogląd, że państwo powinno ograniczyć się do ochrony bezpieczeństwa, własności i wykonywania umów, czyli do wojska, policji i sądów. Pozostałe sprawy należą do jednostek, rodzin i rynku."
         },
         "color": "#1c25b2",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1620438055850-panstwo%2520minimum.png",
-        "avatar": "1;3;1:20",
+        "logoUrl": "fa-user-shield",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -722,8 +676,7 @@
           "pl": "Niechęć do większej integracji krajów Unii Europejskiej i powiększenia jej o nowe państwa członkowskie lub sprzeciw wobec szybkiego wejścia do niej w przypadku krajów kandydujących."
         },
         "color": "#003399",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641910006521-euroscept.png",
-        "avatar": "1;3;1:43",
+        "logoUrl": "mp-eu-stars-slash",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -737,8 +690,7 @@
           "pl": "Stanowisko, że za najcięższe przestępstwa państwo może orzekać i wykonywać karę śmierci, jako sprawiedliwą odpłatę i środek odstraszający. Przeciwnicy tej kary uznają ją za niedopuszczalną."
         },
         "color": "#e94325",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1620739478447-gallows-pngrepo-com.png",
-        "avatar": "1;3;1:6",
+        "logoUrl": "fa-skull",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -752,8 +704,7 @@
           "pl": "Postulat, by obywatele sami rozstrzygali ważne sprawy w referendach i głosowaniach, a nie tylko wybierali przedstawicieli, którzy decydują w ich imieniu. Władza pozostaje jak najbliżej głosujących."
         },
         "color": "#30d5c7",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1620862033002-Demokracja.png",
-        "avatar": "1;3;1:40",
+        "logoUrl": "fa-hand",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -767,8 +718,7 @@
           "pl": "Przekonanie, że jedna rasa jest z natury lepsza od pozostałych i powinna mieć nad nimi pierwszeństwo lub władzę. Pogląd ten nie znajduje potwierdzenia w nauce i przeczy zasadzie równych praw wszystkich ludzi."
         },
         "color": "#9cadbc",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1621458578188-Supremacja%2520rasowa.png",
-        "avatar": "1;3;1:12",
+        "logoUrl": "fa-users-slash",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -782,8 +732,7 @@
           "pl": "Pogląd, że wszyscy ludzie, niezależnie od rasy i pochodzenia etnicznego, mają takie same prawa i zasługują na równe traktowanie. Prawo powinno zakazywać dyskryminacji ze względu na rasę."
         },
         "color": "#7fd1ae",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1621459450473-egalitaryzm%2520rasowy.png",
-        "avatar": "1;3;1:39",
+        "logoUrl": "fa-people-group",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -797,8 +746,7 @@
           "pl": "Pogląd, że kobiety i mężczyźni powinni mieć takie same prawa, możliwości i obowiązki. Prawo i instytucje powinny usuwać nierówności płci, na przykład w pracy, wynagrodzeniach i życiu publicznym."
         },
         "color": "#8e338b",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1643583152550-r%25C3%25B3wno%25C5%259B%25C4%2587%2520p%25C5%2582ci.png",
-        "avatar": "1;3;1:39",
+        "logoUrl": "fa-venus-mars",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -812,8 +760,7 @@
           "pl": "Pogląd, że każdy ma prawo swobodnie wyrażać opinie i rozpowszechniać informacje bez kontroli władzy. Ograniczenia, jeśli w ogóle, powinny być wąskie i dotyczyć głównie wzywania do przemocy."
         },
         "color": "#3cb371",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1643583161589-wolno%25C5%259B%25C4%2587%2520s%25C5%2582owa.png",
-        "avatar": "1;3;1:41",
+        "logoUrl": "fa-comment",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -827,8 +774,7 @@
           "pl": "Pogląd, że państwo powinno aktywnie angażować się w sprawy międzynarodowe: wspierać sojuszników, uczestniczyć w misjach i w razie potrzeby interweniować, także zbrojnie, w obronie pokoju, praw człowieka lub własnych interesów."
         },
         "color": "#1b3b94",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1642093578980-compass-icon-png-21.png",
-        "avatar": "1;3;1:22",
+        "logoUrl": "fa-gear",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -842,8 +788,7 @@
           "pl": "Pogląd, że Unia Europejska powinna zostać zachowana, ale zreformowana: usprawnić instytucje, zwiększyć przejrzystość i poprawić zasady działania, bez przekształcania jej w państwo federalne i bez wychodzenia z niej."
         },
         "color": "#003399",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641911968027-europa%2520gwiazda.png",
-        "avatar": "1;3;1:5",
+        "logoUrl": "fa-arrows-rotate",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -857,8 +802,7 @@
           "pl": "Idea, by przedstawiciele w organach władzy pochodzili z danej społeczności i ją reprezentowali, a nie byli wybierani wyłącznie według partyjnych list. Władza ma wyrastać z lokalnej wspólnoty."
         },
         "color": "#ff9800",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641908008674-Rep%2520Nat.png",
-        "avatar": "1;3;1:12",
+        "logoUrl": "fa-users-line",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -872,8 +816,7 @@
           "pl": "System sprawowania władzy państwowej, poprzez radę wojskową ustanawianą zwykle w wyniku przeprowadzonego wojskowego zamachu stanu, w którym wojskowi łączą funkcje dowódcze z głównymi funkcjami w aparacie państwowym, rządzą opierając się na armii i z wykorzystaniem wojskowych metod działania."
         },
         "color": "#009688",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641912299904-Autorytaryzm%25202.png",
-        "avatar": "1;3;1:27",
+        "logoUrl": "fa-person-military-pointing",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -887,8 +830,7 @@
           "pl": "Koncepcja, że rządzić powinni eksperci i specjaliści, a decyzje państwowe opierać się na wiedzy, danych i kompetencjach, a nie na rywalizacji partii czy sporach ideologicznych."
         },
         "color": "#ff0000",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641912161601-technokracja.png",
-        "avatar": "1;3;1:53",
+        "logoUrl": "fa-user-gear",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -902,8 +844,7 @@
           "pl": "Pogląd, że informacja powinna być wolna i swobodnie dostępna dla wszystkich. Postuluje zniesienie lub ograniczenie praw autorskich i patentów oraz sprzeciwia się kontroli państwa nad internetem."
         },
         "color": "#f44336",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641907997733-infoanarchizm.png",
-        "avatar": "1;3;1:43",
+        "logoUrl": "mp-copyleft",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -917,8 +858,7 @@
           "pl": "System gospodarczy, w którym państwo lub organ centralny z góry planuje, co, ile i dla kogo się produkuje, zamiast zostawiać to cenom i rynkowi. Znany m.in. z gospodarek państw komunistycznych."
         },
         "color": "#9c3e26",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641913115252-Gospodarka%2520planowana.png",
-        "avatar": "1;3;1:22",
+        "logoUrl": "fa-clipboard-list",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -932,8 +872,7 @@
           "pl": "Postulat społeczeństwa bez państwa, w którym ludzie organizują się dobrowolnie i bez przymusowej władzy. Zakłada, że wspólnota potrafi sama ustalać zasady i rozstrzygać spory."
         },
         "color": "#35485e",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641907199780-anarchia.png",
-        "avatar": "1;3;1:43",
+        "logoUrl": "mp-anarchy",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -947,8 +886,7 @@
           "pl": "Pogląd, że państwo powinno mieć silną, centralną rolę w zarządzaniu gospodarką i życiem społecznym. Władza publiczna ustala zasady, kieruje zasobami i zapewnia porządek."
         },
         "color": "#c25f35",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641926530363-Pa%25C5%2584stwo%25202.png",
-        "avatar": "1;3;1:44",
+        "logoUrl": "fa-landmark-flag",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -962,8 +900,7 @@
           "pl": "Idea, że ludzie mogą dobrowolnie wybierać, któremu systemowi rządów lub prawu podlegają, a różne ustroje współistnieją na tym samym terytorium jako konkurujące ze sobą organizacje."
         },
         "color": "#cfcfcf",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641907980227-panarchizm.png",
-        "avatar": "1;3;1:50",
+        "logoUrl": "fa-infinity",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -977,8 +914,7 @@
           "pl": "W doktrynie marksistowskiej forma sprawowania władzy, na etapie następującym bezpośrednio po rewolucji proletariackiej."
         },
         "color": "#d00404",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641913161962-Socjalizm%25202.png",
-        "avatar": "1;3;1:19",
+        "logoUrl": "fa-helmet-safety",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -992,8 +928,7 @@
           "pl": "Stanowisko, że państwo powinno ograniczyć siły zbrojne i wydatki na zbrojenia, a w skrajnej wersji rozwiązać armię. Bezpieczeństwo ma opierać się na dyplomacji, współpracy i rozbrojeniu."
         },
         "color": "#de95ea",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641907946660-pacyfizm.png",
-        "avatar": "1;3;1:17",
+        "logoUrl": "fa-hand-peace",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -1007,8 +942,7 @@
           "pl": "Pogląd, że głęboką zmianę ustroju lub porządku społecznego trzeba przeprowadzić szybko i gruntownie, także poza obowiązującym prawem, a nie drogą stopniowych reform."
         },
         "color": "#e41b21",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641907917267-Socjalizm%25201.png",
-        "avatar": "1;3;1:31",
+        "logoUrl": "fa-hand-fist",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -1022,8 +956,7 @@
           "pl": "Koncepcja organizowania państwa i gospodarki wokół korporacji zawodowych, które zrzeszają pracodawców i pracowników danej branży i współdecydują o gospodarce. Inspirowała ją katolicka nauka społeczna, realizowano ją m.in. we faszystowskich Włoszech."
         },
         "color": "#795548",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641911947865-138647-200.png",
-        "avatar": "1;3;1:22",
+        "logoUrl": "fa-users-gear",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -1037,8 +970,7 @@
           "pl": "Nurt ruchu robotniczego, według którego gospodarką powinny zarządzać związki zawodowe i zrzeszenia pracowników. Narzędziami walki są strajk i akcje bezpośrednie, a docelowo przejęcie zakładów przez pracowników."
         },
         "color": "#c3272b",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1647627223912-Syndykalizm%25202.png",
-        "avatar": "1;3;1:19",
+        "logoUrl": "fa-screwdriver-wrench",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -1052,7 +984,7 @@
           "pl": "Określenie wywodzące się z neonazistowskiej powieści „Dzienniki Turnera”, oznaczające przemocowy odwet na przeciwnikach politycznych. Cecha oznacza aprobatę dla przemocy wobec przeciwników politycznych."
         },
         "color": "#ffc107",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641907778518-noose-icon-20.png",
+        "logoUrl": "fa-calendar-day",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -1066,8 +998,7 @@
           "pl": "Teoria ekonomiczna, według której wartość towaru wynika z ilości pracy potrzebnej do jego wytworzenia. Rozwijali ją klasyczni ekonomiści, a Karol Marks uczynił ją podstawą krytyki wyzysku w kapitalizmie."
         },
         "color": "#f44336",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641907683256-576-5761790_monitoring-and-resolution-construction-worker-icon-png.png",
-        "avatar": "1;3;1:19",
+        "logoUrl": "fa-person-digging",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -1081,8 +1012,7 @@
           "pl": "Stanowisko, że dostęp obywateli do broni palnej powinien być mocno ograniczony lub zakazany. Argumentuje, że mniej broni w obiegu oznacza mniej przemocy i większe bezpieczeństwo publiczne."
         },
         "color": "#30444c",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641914625810-no-guns-png.png",
-        "avatar": "1;3;1:27",
+        "logoUrl": "mp-gun-slash",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -1096,8 +1026,7 @@
           "pl": "Doktryna wywodząca się od Henry'ego George'a: ziemia i zasoby naturalne należą do wszystkich, a źródłem dochodów państwa powinien być podatek od wartości ziemi, przy ograniczeniu innych obciążeń."
         },
         "color": "#59a224",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1642381596743-georgizm.png",
-        "avatar": "1;3;1:35",
+        "logoUrl": "fa-mountain-sun",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -1111,8 +1040,7 @@
           "pl": "Polityka rozszerzania władzy państwa na inne terytoria i narody przez podbój, kolonizację albo polityczną i gospodarczą dominację. Znana z historii wielkich imperiów."
         },
         "color": "#151b66",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1643217298576-1280px-Imp_flag.svg.png",
-        "avatar": "1;3;1:27",
+        "logoUrl": "fa-chess-rook",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -1126,8 +1054,7 @@
           "pl": "Doktryna polityczna i ruch społeczny, które cechują się niechęcią wobec władzy oraz odrzuceniem własności prywatnej i wszelkich przymusowych form hierarchii. Anarchizm wzywa do zniesienia państwa, które uważa za niepotrzebne i szkodliwe."
         },
         "color": "#192430",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1643290925257-anarc.png",
-        "avatar": "1;3;1:43",
+        "logoUrl": "mp-anarchy",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -1141,8 +1068,7 @@
           "pl": "Polityka, w której państwo promuje ateizm, a religię ogranicza lub zwalcza w życiu publicznym. Realizowano ją m.in. w Związku Radzieckim i w innych państwach komunistycznych."
         },
         "color": "#f44336",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1643478678383-Ateizm.png",
-        "avatar": "1;3;1:6",
+        "logoUrl": "mp-church-slash",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -1156,8 +1082,7 @@
           "pl": "System, w którym realną władzę mają wielkie korporacje, a ich interesy w decydujący sposób wpływają na państwo i stanowione prawo. Rządy stają się w praktyce zapleczem wielkiego biznesu."
         },
         "color": "#76d7c4",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1643552943126-Korpo.png",
-        "avatar": "1;3;1:23",
+        "logoUrl": "fa-building",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -1171,8 +1096,7 @@
           "pl": "Praktyka lub poparcie dla ratowania przez państwo upadających firm ze środków publicznych. W angielskim określeniu „lemon socialism\" straty ponosi ogół podatników, a zyski zostają prywatne."
         },
         "color": "#cccc11",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1643553635801-lemon.png",
-        "avatar": "1;3;1:19",
+        "logoUrl": "fa-lemon",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -1186,8 +1110,7 @@
           "pl": "Dążenie regionu lub grupy narodowej do oddzielenia się od państwa i utworzenia własnego państwa albo uzyskania pełnej niezależności politycznej."
         },
         "color": "#ff9800",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1643755432711-Separatyzm.png",
-        "avatar": "1;3;1:49",
+        "logoUrl": "fa-arrows-split-up-and-left",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -1201,8 +1124,7 @@
           "pl": "Pogląd, że rolnictwo i życie na wsi są podstawą gospodarki i społeczeństwa, a państwo powinno chronić rolników i drobne gospodarstwa. Ruchy agrarne były ważne w polityce wielu krajów Europy Środkowej, w tym Polski."
         },
         "color": "#046700",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1643761780593-Agraryzm.png",
-        "avatar": "1;3;1:10",
+        "logoUrl": "fa-tractor",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -1216,8 +1138,7 @@
           "pl": "Stanowisko, że szczepienia ochronne powinny być obowiązkowe z mocy prawa, bo chronią zdrowie publiczne i odporność zbiorową, nawet kosztem swobody decyzji jednostki."
         },
         "color": "#4caf50",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1644836333093-196-1968127_syringe-svg-png-icon-free-download-syringe-icon.png",
-        "avatar": "1;3;1:27",
+        "logoUrl": "fa-syringe",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -1231,8 +1152,7 @@
           "pl": "Ustrój, w którym władzę sprawuje wąska grupa osób wyróżniająca się bogactwem, pochodzeniem lub wpływami. Decyzje państwa zależą od interesów tej grupy, a nie od woli większości."
         },
         "color": "#d7943f",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1645661977201-Pa%25C5%2584stwo%25202.png",
-        "avatar": "1;3;1:28",
+        "logoUrl": "fa-sack-dollar",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -1246,8 +1166,7 @@
           "pl": "Pogląd, że głęboką zmianę ustroju lub porządku społecznego trzeba przeprowadzić szybko i gruntownie, także poza obowiązującym prawem, a nie drogą stopniowych reform."
         },
         "color": "#ba0403",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1645897487497-Socjalizm%25201.png",
-        "avatar": "1;3;1:31",
+        "logoUrl": "fa-hand-fist",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -1261,8 +1180,7 @@
           "pl": "Pogląd, że ustrój i społeczeństwo należy zmieniać stopniowo, drogą ustaw, reform i kompromisu, w ramach obowiązujących instytucji, bez gwałtownego przewrotu."
         },
         "color": "#ffc600",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1645897765468-Reforma.png",
-        "avatar": "1;3;1:52",
+        "logoUrl": "fa-lightbulb",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -1276,7 +1194,7 @@
           "pl": "Uprzedzenie i wrogość wobec Żydów jako grupy, od dyskryminacji po prześladowania. W XX wieku była elementem ideologii nazistowskiej i doprowadziła do Zagłady. Przeczy zasadzie równych praw wszystkich ludzi."
         },
         "color": "#dd0000",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1646608794686-Antysemityzm.png",
+        "logoUrl": "fa-ban",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -1290,8 +1208,7 @@
           "pl": "Państwo opiekuńcze (niegotowe)"
         },
         "color": "#cd3944",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1648048629234-Socjal.png",
-        "avatar": "1;3;1:24",
+        "logoUrl": "fa-house-chimney-user",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -1305,8 +1222,7 @@
           "pl": "Wolontariat (niegotowe)"
         },
         "color": "#ffc107",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1661037765247-Wolontariat.png",
-        "avatar": "1;3;1:7",
+        "logoUrl": "fa-handshake-angle",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -1320,8 +1236,7 @@
           "pl": "Pogląd przenoszący ideę doboru naturalnego na społeczeństwo: w rywalizacji wygrywają najsilniejsi lub najlepiej przystosowani, a państwo nie powinno chronić słabszych. Popularny w XIX i na początku XX wieku."
         },
         "color": "#ff0000",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1649150066032-darwinizm.png",
-        "avatar": "1;3;1:25",
+        "logoUrl": "fa-dna",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -1335,8 +1250,7 @@
           "pl": "Sprzeciw wobec władzy opartej na przymusie i posłuszeństwie. Podkreśla wolność jednostki, kontrolę rządzących przez obywateli i równe zasady dla wszystkich."
         },
         "color": "#9890fb",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1650901925338-test%28aut%29.png",
-        "avatar": "1;3;1:43",
+        "logoUrl": "fa-link-slash",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -1350,8 +1264,7 @@
           "pl": "Pogląd odrzucający demokrację jako sposób rządzenia. Władzę mieliby sprawować jednostka, elita, eksperci albo tradycyjne instytucje, a nie większość obywateli w wyborach."
         },
         "color": "#fc8c78",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1650902116906-test%28dem%29.png",
-        "avatar": "1;3;1:28",
+        "logoUrl": "mp-ballot-slash",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -1365,8 +1278,7 @@
           "pl": "Cecha osoby, która odpowiadała w quizie zgodnie z własnymi przekonaniami i ideałami, tak jak chciałaby urządzić świat, niezależnie od tego, czy jest to dziś wykonalne."
         },
         "color": "#54dd82",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1655565121678-Reforma.png",
-        "avatar": "1;3;1:21",
+        "logoUrl": "fa-heart",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -1380,8 +1292,7 @@
           "pl": "Cecha osoby, która odpowiadała w quizie z myślą o tym, co jest wykonalne i skuteczne w praktyce, nawet jeśli odbiega to od jej ideałów."
         },
         "color": "#dd5454",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1655566077118-Bez%2520nazwy.png",
-        "avatar": "1;3;1:22",
+        "logoUrl": "fa-brain",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -1395,8 +1306,7 @@
           "pl": "System, w którym pozycje uzależnione są od kompetencji, definiowanych jako połączenie inteligencji i edukacji, weryfikowanych za pomocą obiektywnych systemów oceny (np. certyfikatów). Merytokracja stanowi przeciwieństwo władzy budowanej w oparciu o członków rodziny (nepotyzm), klasy (oligarchia) czy narodowość (nacjonalizm)."
         },
         "color": "#003785",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1657383902029-Merytokracja.png",
-        "avatar": "1;3;1:21",
+        "logoUrl": "fa-award",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -1410,8 +1320,7 @@
           "pl": "Stanowisko, że obywatele, zwykle mężczyźni, powinni podlegać obowiązkowej służbie wojskowej, aby państwo miało przeszkolone rezerwy. Przeciwnicy popierają armię zawodową i dobrowolną służbę."
         },
         "color": "#795548",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1661038907741-Pob%25C3%25B3r.png",
-        "avatar": "1;3;1:27",
+        "logoUrl": "fa-person-military-rifle",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -1425,8 +1334,7 @@
           "pl": "Elitaryzm (niegotowe)"
         },
         "color": "#ff9800",
-        "logoUrl": null,
-        "avatar": "1;3;1:28",
+        "logoUrl": "mp-pyramid",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -1440,8 +1348,7 @@
           "pl": "Egalitaryzm (niegotowe)"
         },
         "color": "#e91e63",
-        "logoUrl": null,
-        "avatar": "1;3;1:39",
+        "logoUrl": "fa-equals",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -1972,8 +1879,8 @@
         "description": {
           "pl": "Ideologia dążąca do zniesienia państwa i zastąpienia go dobrowolnymi umowami na wolnym rynku. Ochronę, sądy i infrastrukturę zapewniają firmy prywatne. Rozwijał ją m.in. Murray Rothbard."
         },
-        "color": "#757575",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1620090316175-akap.png",
+        "color": "4",
+        "logoUrl": "fa-money-bill-transfer",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -1987,8 +1894,7 @@
           "pl": "Pogląd, że państwo powinno być minimalne i ograniczać się do ochrony życia, własności i egzekwowania umów, czyli do policji, wojska i sądów. Wszystko inne zostawia się jednostkom i rynkowi."
         },
         "color": "4",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1620090331830-Minarch_flag.png",
-        "avatar": "1;3;1:20",
+        "logoUrl": "fa-shield-halved",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -2002,8 +1908,7 @@
           "pl": "Zbiór poglądów związanych z Januszem Korwin-Mikkem: liberalizm gospodarczy, niskie podatki i ograniczenie roli państwa, krytyka socjalizmu i integracji europejskiej, a także poglądy konserwatywne i monarchistyczne."
         },
         "color": "35",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1620090359246-Korwin_flag.png",
-        "avatar": "1;3;1:11",
+        "logoUrl": "mp-bow-tie",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -2016,8 +1921,8 @@
         "description": {
           "pl": "Ideologia nazistowska, sformułowana w Niemczech w XX wieku i realizowana przez NSDAP pod wodzą Adolfa Hitlera w III Rzeszy. Opierała się na rasizmie, antysemityzmie, nacjonalizmie i władzy wodza. Jej realizacja doprowadziła do Zagłady i II wojny światowej."
         },
-        "color": "#757575",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1620170093334-Nazi_flag.png",
+        "color": "40",
+        "logoUrl": "fa-triangle-exclamation",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -2030,8 +1935,8 @@
         "description": {
           "pl": "Ideologia powstała we Włoszech po I wojnie światowej, rządząca tam pod wodzą Benita Mussoliniego. Głosi nacjonalizm, państwo totalne, kult wodza i korporacjonizm oraz odrzuca liberalizm i komunizm."
         },
-        "color": "#757575",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1620170109649-faszyzm.png",
+        "color": "42",
+        "logoUrl": "mp-fasces",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -2045,8 +1950,7 @@
           "pl": "Nurt oparty na pismach Karola Marksa i Fryderyka Engelsa: historia to walka klas, kapitalizm opiera się na wyzysku robotników, a rewolucja proletariatu ma doprowadzić do społeczeństwa bezklasowego i wspólnej własności środków produkcji."
         },
         "color": "14",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1620497346700-Orthmarx_flag.png",
-        "avatar": "1;3;1:21",
+        "logoUrl": "fa-book-open",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -2060,8 +1964,7 @@
           "pl": "Nurt anarchizmu odrzucający państwo, a także cywilizację przemysłową, a często i rolnictwo. Postuluje powrót do życia w małych wspólnotach zbieracko-łowieckich, bliskich naturze."
         },
         "color": "32",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1620502311779-Anprim_flag.png",
-        "avatar": "1;3;1:25",
+        "logoUrl": "fa-campground",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -2075,8 +1978,7 @@
           "pl": "Nurt anarchizmu łączący brak państwa ze wspólną własnością środków produkcji. Opiera się na dobrowolnych wspólnotach i zasadzie „od każdego według możliwości, każdemu według potrzeb\". Rozwijał go m.in. Piotr Kropotkin."
         },
         "color": "1",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1620502338385-Ancom_flag.png",
-        "avatar": "1;3;1:43",
+        "logoUrl": "fa-hands-holding-circle",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -2090,8 +1992,7 @@
           "pl": "Nurt anarchizmu odrzucający państwo i wszelkie zewnętrzne autorytety w imię suwerenności jednostki i jej własnego interesu. Wiąże się z pismami Maksa Stirnera, autora „Jedynego i jego własności\"."
         },
         "color": "41",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1620817508281-Egoism_flag.png",
-        "avatar": "1;3;1:30",
+        "logoUrl": "fa-user",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -2105,8 +2006,7 @@
           "pl": "Odmiana libertarianizmu łącząca ograniczone państwo i wolny rynek z kulturowym konserwatyzmem oraz obroną tradycyjnych instytucji, takich jak rodzina i religia. Kojarzona z Murrayem Rothbardem i Lewem Rockwellem."
         },
         "color": "30",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1621543200167-Paleobert_flag.png",
-        "avatar": "1;3;1:20",
+        "logoUrl": "fa-hat-cowboy",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -2120,8 +2020,7 @@
           "pl": "Reformistyczny nurt lewicy, który łączy demokrację parlamentarną i gospodarkę rynkową z rozbudowanym państwem opiekuńczym, podatkami progresywnymi, prawami pracowniczymi i ochroną socjalną."
         },
         "color": "13",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1621548710640-Socdem_flag.png",
-        "avatar": "1;3;1:1",
+        "logoUrl": "mp-rose",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -2135,8 +2034,7 @@
           "pl": "Odmiana liberalizmu, która łączy wolność jednostki i gospodarkę rynkową z aktywną rolą państwa w zapewnianiu równych szans, na przykład przez edukację, ochronę zdrowia i zabezpieczenie społeczne."
         },
         "color": "2",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1643583237988-Soclib_flag.png",
-        "avatar": "1;3;1:1",
+        "logoUrl": "fa-handshake-simple",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -2164,8 +2062,7 @@
           "pl": "Nurt liberalizmu wywodzący się z oświecenia, który kładzie nacisk na wolność jednostki, własność prywatną, wolny rynek i rządy prawa. Władza państwa ma być ograniczona i podlegać kontroli."
         },
         "color": "3",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1643583229935-Classlib_flag.png",
-        "avatar": "1;3;1:20",
+        "logoUrl": "mp-torch",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -2193,8 +2090,7 @@
           "pl": "Odmiana anarchizmu rynkowego sformułowana przez Samuela Edwarda Konkina III. Zakłada działanie w „kontrgospodarce\" poza kontrolą państwa, odmowę płacenia podatków i wolny, niezależny od władzy rynek."
         },
         "color": "18",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641892252824-Agorism_flag.svg.png",
-        "avatar": "1;3;1:35",
+        "logoUrl": "fa-store",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -2263,8 +2159,8 @@
         "description": {
           "pl": "Nurt łączący elementy komunizmu lub radykalnego socjalizmu z nacjonalizmem. Rozwijany m.in. w Niemczech w latach 20. i 30. XX wieku, głosi silne państwo, gospodarkę kontrolowaną przez państwo i niezależność narodową."
         },
-        "color": "#757575",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641892334847-2880px-Nazbol_flag.svg.png",
+        "color": "39",
+        "logoUrl": "fa-circle-half-stroke",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -2278,8 +2174,7 @@
           "pl": "Ruch odrzucający przymusową władzę państwa i hierarchię na rzecz dobrowolnych zrzeszeń. Ma wiele odmian, od indywidualistycznych po komunistyczne, które różnią się poglądem na własność i gospodarkę."
         },
         "color": "42",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641918321455-1628318647879-Anarchism_flag.png",
-        "avatar": "1;3;1:43",
+        "logoUrl": "mp-anarchy",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -2293,8 +2188,7 @@
           "pl": "Nurt socjalizmu dążący do zmian drogą demokratyczną, przez wybory i reformy, a nie rewolucję. Zakłada społeczną kontrolę nad kluczowymi gałęziami gospodarki, silne związki zawodowe i pluralizm polityczny."
         },
         "color": "26",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641892418854-2880px-Demsoc_flag.svg.png",
-        "avatar": "1;3;1:1",
+        "logoUrl": "fa-people-carry-box",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -2308,8 +2202,7 @@
           "pl": "Połączenie wolności gospodarczej i ograniczonego państwa z poszanowaniem tradycji, rodziny i religii. Preferuje stopniowe zmiany i ostrożność wobec radykalnych reform obyczajowych."
         },
         "color": "22",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641912338502-Conlib_flag.png",
-        "avatar": "1;3;1:47",
+        "logoUrl": "fa-scale-balanced",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -2323,8 +2216,7 @@
           "pl": "Nurt wywodzący się od Pierre'a-Josepha Proudhona: gospodarka oparta na wzajemnej wymianie, spółdzielniach i kredycie bez odsetek. Własność ma wynikać z własnej pracy, bez wyzysku i bez państwowego przymusu."
         },
         "color": "15",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641892540939-2880px-Mutualism_flag.svg.png",
-        "avatar": "1;3;1:39",
+        "logoUrl": "fa-right-left",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -2338,8 +2230,7 @@
           "pl": "Nurt anarchizmu, w którym związki zawodowe są narzędziem obalenia kapitalizmu i państwa, głównie przez strajk powszechny. Gospodarką mają samorządnie zarządzać pracownicy. Silny był m.in. w Hiszpanii."
         },
         "color": "28",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641892560554-2880px-Ansynd_flag2.svg.png",
-        "avatar": "1;3;1:19",
+        "logoUrl": "fa-toolbox",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -2353,8 +2244,7 @@
           "pl": "Model, w którym przedsiębiorstwa są własnością społeczną lub spółdzielczą, ale działają na rynku: ceny i konkurencja zastępują centralny plan. Elementy tego modelu miała m.in. samorządowa gospodarka Jugosławii."
         },
         "color": "16",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641892621407-2880px-Marksoc_flag.svg.png",
-        "avatar": "1;3;1:36",
+        "logoUrl": "fa-chart-pie",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -2368,8 +2258,7 @@
           "pl": "Ustrój gospodarczy oparty na własności prywatnej i rynku, w którym nadrzędny jest interes narodu. Państwo chroni rodzime firmy i rynek pracy, na przykład przez cła, a kapitał ma pozostawać w rękach obywateli."
         },
         "color": "34",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641892665738-2880px-Nazcap_flag.svg.png",
-        "avatar": "1;3;1:35",
+        "logoUrl": "fa-coins",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -2383,8 +2272,7 @@
           "pl": "Odmiana konserwatyzmu, zwłaszcza amerykańska, kładąca nacisk na tradycję, religię, naród i ograniczenie imigracji. Sprzeciwia się interwencjom zagranicznym i rozrostowi władzy federalnej, a spiera się z neokonserwatyzmem."
         },
         "color": "36",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641892762794-2880px-Paleocon_flag.svg.png",
-        "avatar": "1;3;1:47",
+        "logoUrl": "fa-scroll",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -2398,8 +2286,7 @@
           "pl": "Amerykański nurt konserwatywny, który powstał w USA w latach 60. i 70. XX wieku. Opowiada się za silną polityką zagraniczną, wspieraniem demokracji, w tym przez interwencje, oraz mocną armią, przy zachowaniu wolnego rynku."
         },
         "color": "9",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641892774951-2880px-Neocon_flag.svg.png",
-        "avatar": "1;3;1:15",
+        "logoUrl": "fa-flag-usa",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -2412,8 +2299,8 @@
         "description": {
           "pl": "Polityka gospodarcza Deng Xiaopinga w Chinach od końca lat 70.: reformy rynkowe i otwarcie na zagranicę przy utrzymaniu rządów jednej partii komunistycznej, określana jako „socjalizm o chińskiej specyfice\"."
         },
-        "color": "#757575",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641907368857-dengizm.png",
+        "color": "16",
+        "logoUrl": "fa-yen-sign",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -2426,8 +2313,8 @@
         "description": {
           "pl": "Odłam nazizmu związany z braćmi Gregorem i Ottonem Strasserami. Łączył nacjonalizm z antykapitalistycznym, socjalistycznym akcentem, a w NSDAP przegrał z linią Hitlera."
         },
-        "color": "#757575",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641892863202-1599px-Strasser_flag.svg.png",
+        "color": "28",
+        "logoUrl": "fa-hammer",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -2441,8 +2328,7 @@
           "pl": "Doktryna państwowa Związku Radzieckiego: marksizm rozwinięty przez Lenina. Zakłada partię awangardy, rewolucję i dyktaturę proletariatu, państwo jednopartyjne oraz gospodarkę planową; ideologia państw komunistycznych XX wieku."
         },
         "color": "27",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641892966282-2880px-ML_flag.svg.png",
-        "avatar": "1;3;1:16",
+        "logoUrl": "fa-star",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -2539,8 +2425,8 @@
         "description": {
           "pl": "Poglądy i polityka rządów Augusto Pinocheta w Chile w latach 1973-1990: autorytarna władza wojskowa, antykomunizm i reformy rynkowe inspirowane Chicago Boys, połączone z represjami wobec opozycji."
         },
-        "color": "#757575",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641907385597-Pinochetyzm.png",
+        "color": "25",
+        "logoUrl": "fa-medal",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -2554,8 +2440,7 @@
           "pl": "Połączenie postulatu minimalnego państwa z socjalistycznymi ideami wspólnej, spółdzielczej własności i solidarności. Zmiany mają wynikać z dobrowolnej współpracy ludzi, a nie z rozbudowanej władzy państwa."
         },
         "color": "29",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641893018183-2880px-Minsoc_flag.svg.png",
-        "avatar": "1;3;1:20",
+        "logoUrl": "fa-shield-heart",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -2568,8 +2453,8 @@
         "description": {
           "pl": "Konserwatyzm podkreślający naród, suwerenność, tradycję i kulturę narodową. Popiera silne państwo, ostrożną politykę wobec imigracji i zachowuje dystans do integracji ponadnarodowej."
         },
-        "color": "#757575",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641918751415-Natcon.png",
+        "color": "36",
+        "logoUrl": "fa-house-flag",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -2583,8 +2468,7 @@
           "pl": "System, w którym obok rynku państwo jest właścicielem lub kontrolerem kluczowych przedsiębiorstw i samo prowadzi działalność gospodarczą. Zysk z nich trafia do państwa, a nie do prywatnych właścicieli."
         },
         "color": "43",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641893121451-2880px-Statecap_flag.svg.png",
-        "avatar": "1;3;1:23",
+        "logoUrl": "fa-building-flag",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -2598,8 +2482,7 @@
           "pl": "System rządów Józefa Stalina w ZSRR od połowy lat 20. do 1953 roku: marksizm-leninizm z władzą jednej partii i wodza, kolektywizacją, planowym uprzemysłowieniem, kultem jednostki i masowymi represjami."
         },
         "color": "39",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641893141158-2880px-Stalin_flag.svg.png",
-        "avatar": "1;3;1:44",
+        "logoUrl": "fa-user-lock",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -2626,8 +2509,8 @@
         "description": {
           "pl": "Polska odmiana ideologii falangistowskiej, związana z ruchem narodowo-radykalnym Falanga z lat 30. XX wieku. Łączyła nacjonalizm i katolicyzm z postulatem silnego państwa i gospodarki opartej na korporacjach."
         },
-        "color": "#757575",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641947090670-1200px-Green_flag_with_symbol_of_falanga.svg.png",
+        "color": "33",
+        "logoUrl": "fa-chess-knight",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -2640,8 +2523,8 @@
         "description": {
           "pl": "Ideologia i system rządów Francisca Franco w Hiszpanii w latach 1939-1975: autorytarna władza wodza, nacjonalizm, katolicyzm narodowy, antykomunizm, jedna legalna partia i centralizm."
         },
-        "color": "#757575",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641997534501-frankizm.png",
+        "color": "2",
+        "logoUrl": "fa-monument",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -2655,8 +2538,7 @@
           "pl": "Nurt libertarianizmu związany z Hansem-Hermannem Hoppem. Opiera się na prywatnej własności i swobodzie zrzeszania się, krytykuje państwo, także demokratyczne, i postuluje społeczeństwo oparte na prawie prywatnym."
         },
         "color": "44",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1644770480206-1280px-Hoppe_flag.svg.png",
-        "avatar": "1;3;1:30",
+        "logoUrl": "fa-house-lock",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -2669,8 +2551,8 @@
         "description": {
           "pl": "Połączenie tradycyjnych wartości, rodziny, religii i autorytetu z interwencją państwa w gospodarkę i rozbudowaną polityką społeczną. Państwo ma dbać o wspólnotę i bezpieczeństwo socjalne obywateli."
         },
-        "color": "#757575",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1644778988448-KonSoc.png",
+        "color": "20",
+        "logoUrl": "fa-house-chimney",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -2683,8 +2565,8 @@
         "description": {
           "pl": "Określenie ideologii łączącej autorytaryzm i nacjonalizm o rysach faszystowskich z ochroną środowiska. Przyroda i wspólnota narodowa stoją tu przed prawami jednostki; często wiąże się to z hasłem „krwi i ziemi\"."
         },
-        "color": "#757575",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1644878330851-ekofarsz.png",
+        "color": "6",
+        "logoUrl": "fa-seedling",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -2697,8 +2579,8 @@
         "description": {
           "pl": "Odmiana konserwatyzmu, według której elity mają obowiązek dbać o niższe warstwy społeczeństwa. Zachowuje hierarchię i tradycję, ale popiera politykę społeczną łagodzącą nierówności. Kojarzona z ideą „jednego narodu\" Benjamina Disraelego."
         },
-        "color": "#757575",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1644792827098-Konserwatyzm%2520paternalistyczny.png",
+        "color": "9",
+        "logoUrl": "fa-hands-holding-child",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -2711,8 +2593,8 @@
         "description": {
           "pl": "Nurt, w którym podstawą są wolność jednostki, prawa człowieka, rządy prawa i ograniczona władza państwa. Wspiera pluralizm, własność prywatną i wolność gospodarczą."
         },
-        "color": "#757575",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1645039510508-Liberalizm.png",
+        "color": "8",
+        "logoUrl": "fa-feather-pointed",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -2726,8 +2608,7 @@
           "pl": "Połączenie wolnorynkowej gospodarki i własności prywatnej z ustrojem monarchicznym, w którym władca zarządza państwem na wzór właściciela, dbając o jego trwały rozwój."
         },
         "color": "45",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1645226862518-1280px-Moncap_flag.svg.png",
-        "avatar": "1;3;1:28",
+        "logoUrl": "fa-chess-king",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -2740,8 +2621,8 @@
         "description": {
           "pl": "Nurt zbliżony do libertarianizmu, który popiera ograniczone państwo, wolność jednostki i wolny rynek, a przy tym aktywną politykę zagraniczną i silną obronę kraju."
         },
-        "color": "#757575",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1645397890909-Neolibertarianizm.png",
+        "color": "23",
+        "logoUrl": "fa-unlock-keyhole",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -2755,8 +2636,7 @@
           "pl": "Połączenie rozbudowanej opieki socjalnej i kontroli państwa nad gospodarką z autorytarnym sprawowaniem władzy. Bezpieczeństwo socjalne i porządek mają tu pierwszeństwo przed swobodami politycznymi."
         },
         "color": "37",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1645457593360-1280px-Socauth_flag.svg.png",
-        "avatar": "1;3;1:44",
+        "logoUrl": "fa-hand-back-fist",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -2769,8 +2649,8 @@
         "description": {
           "pl": "Nurt anarchizmu łączący odrzucenie państwa z bezwzględnym niestosowaniem przemocy. Zmian należy dokonywać przez pokojowy opór i dobrowolną współpracę. Inspirował go m.in. Lew Tołstoj."
         },
-        "color": "#757575",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1647115241000-Anarchopacyfizm.png",
+        "color": "10",
+        "logoUrl": "fa-dove",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -2783,8 +2663,8 @@
         "description": {
           "pl": "Nurt marksizmu związany z Lwem Trockim: teoria rewolucji permanentnej, międzynarodowa rewolucja robotnicza, demokracja robotnicza i krytyka biurokracji w ZSRR."
         },
-        "color": "#757575",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1647115252381-trockizm.png",
+        "color": "1",
+        "logoUrl": "fa-earth-americas",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -2797,8 +2677,8 @@
         "description": {
           "pl": "Połączenie dużej swobody jednostki, zwłaszcza w sprawach obyczajowych, z poparciem dla roli państwa w zapewnianiu równych szans i podstawowego bezpieczeństwa społecznego."
         },
-        "color": "#757575",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1647115307938-SocLibert.png",
+        "color": "7",
+        "logoUrl": "fa-hand-holding-hand",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -2811,8 +2691,8 @@
         "description": {
           "pl": "Nacjonalizm połączony z lewicową polityką społeczną: niepodległość i prawo narodu do samostanowienia idą w parze z równością społeczną i interwencją państwa. Często występował w ruchach wyzwolenia narodowego."
         },
-        "color": "#757575",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1647119708404-Lewicowy%2520nacjonalizm.png",
+        "color": "27",
+        "logoUrl": "fa-users-rays",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -2825,8 +2705,8 @@
         "description": {
           "pl": "Poparcie dla państwa opiekuńczego przy ograniczeniu świadczeń do obywateli lub rodzimych mieszkańców. Zakłada, że z zasiłków i usług publicznych powinni korzystać głównie członkowie wspólnoty narodowej, a nie imigranci."
         },
-        "color": "#757575",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1647119715257-Opieku%25C5%2584czy%2520Szowinizm.png",
+        "color": "38",
+        "logoUrl": "fa-door-closed",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -2839,8 +2719,8 @@
         "description": {
           "pl": "Nurt inspirowany Mohandasem Gandhim: niestosowanie przemocy, skromne życie, samowystarczalne wsie, decentralizacja i troska o dobro najuboższych. Własność traktuje się jako powierzoną do wspólnego pożytku."
         },
-        "color": "#757575",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1647131257248-Socjalizm%2520Gandhijski.png",
+        "color": "12",
+        "logoUrl": "fa-dharmachakra",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -2853,8 +2733,8 @@
         "description": {
           "pl": "Konserwatyzm, który ceni tradycyjne instytucje i stopniowe zmiany, ale uznaje swobody jednostki, rządy prawa i wolny rynek. W kwestiach obyczajowych bywa ostrożny, lecz nie dąży do przymusu."
         },
-        "color": "#757575",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1647447468862-libcon.png",
+        "color": "22",
+        "logoUrl": "fa-landmark-dome",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -2867,8 +2747,8 @@
         "description": {
           "pl": "Połączenie syndykalizmu z nacjonalizmem: gospodarka ma opierać się na związkach i korporacjach pracowniczych w obrębie silnego państwa narodowego. Idee tego typu rozwijano m.in. w Hiszpanii lat 30. XX wieku."
         },
-        "color": "#757575",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1649935082482-Sorelianizm.png",
+        "color": "44",
+        "logoUrl": "fa-trowel-bricks",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -2882,8 +2762,7 @@
           "pl": "Połączenie liberalizmu i libertarianizmu: duża swoboda jednostki i wolny rynek przy akceptacji niewielkiej roli państwa, na przykład w ochronie praw obywatelskich i zapewnianiu podstawowych usług."
         },
         "color": "17",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1649938071498-800px-Libbert_flag.svg.png",
-        "avatar": "1;3;1:20",
+        "logoUrl": "fa-unlock",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -2897,8 +2776,7 @@
           "pl": "Wizja gospodarki opartej na samorządnych spółdzielniach pracowniczych i dobrowolnej wymianie rynkowej, bez państwa i bez prywatnego kapitału wynajmującego pracowników. Nawiązuje do myśli Proudhona i Benjamina Tuckera."
         },
         "color": "5",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1650138163053-1280px-Libms_flag.svg.png",
-        "avatar": "1;3;1:36",
+        "logoUrl": "fa-people-arrows",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -2911,8 +2789,8 @@
         "description": {
           "pl": "Nurt polityczny w USA, który ceni ograniczony rząd federalny, wolny rynek, silną obronę, wartości religijne i rodzinne, Konstytucję oraz prawo do posiadania broni."
         },
-        "color": "#757575",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1650297749896-Konserwatyzm.png",
+        "color": "14",
+        "logoUrl": "fa-republican",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -2926,8 +2804,7 @@
           "pl": "W Stanach Zjednoczonych nurt środowiska lewicowo-centrowego: poparcie dla roli rządu w gospodarce i opiece socjalnej, praw mniejszości, swobód obyczajowych i ochrony środowiska."
         },
         "color": "21",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1650299016473-1280px-Synclib_flag.svg.png",
-        "avatar": "1;3;1:20",
+        "logoUrl": "fa-democrat",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -2941,8 +2818,7 @@
           "pl": "Nurt łączący wartości chrześcijańskie, takie jak solidarność, miłosierdzie i sprawiedliwość społeczna, z postulatem uspołecznienia gospodarki i ochrony najsłabszych."
         },
         "color": "11",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1650451753747-1280px-Christsoc_flag.svg.png",
-        "avatar": "1;3;1:9",
+        "logoUrl": "fa-bread-slice",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -2956,8 +2832,7 @@
           "pl": "Nurt, który postuluje wspólnotę dóbr wzorowaną na pierwszych gminach chrześcijańskich opisanych w Dziejach Apostolskich. Opiera się na dobrowolnym dzieleniu się własnością i równości ludzi."
         },
         "color": "24",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1650452303663-1280px-Christcom_flag.svg.png",
-        "avatar": "1;3;1:9",
+        "logoUrl": "fa-fish",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -2998,8 +2873,8 @@
         "description": {
           "pl": "Pogląd łączący odrzucenie państwa z tożsamością narodową i etniczną. Postuluje samorządne wspólnoty narodowe lub etniczne zamiast państwa. To nurt niewielki i marginalny."
         },
-        "color": "#757575",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1652803741473-Narodowy%2520anarchizm.png",
+        "color": "19",
+        "logoUrl": "fa-tent",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -3026,8 +2901,8 @@
         "description": {
           "pl": "Socjalizm XXI wieku (niegotowe)"
         },
-        "color": "#757575",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1657388424123-Socjalizm%2520XXI%2520wieku.png",
+        "color": "26",
+        "logoUrl": "fa-oil-well",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -3040,8 +2915,8 @@
         "description": {
           "pl": "Konserwatywny libertarianizm (niegotowe)"
         },
-        "color": "#757575",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1657898852050-liberkon.png",
+        "color": "17",
+        "logoUrl": "fa-book-bible",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -3054,8 +2929,8 @@
         "description": {
           "pl": "Autorytarny Libertarianizm (niegotowe)"
         },
-        "color": "#757575",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1659704206448-Libauth.png",
+        "color": "45",
+        "logoUrl": "fa-building-lock",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -3069,8 +2944,7 @@
           "pl": "Neoluddyzm (niegotowe)"
         },
         "color": "31",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1661963312878-Neoludd_flag.png",
-        "avatar": "1;3;1:25",
+        "logoUrl": "mp-gear-slash",
         "explanation": null,
         "linkedOrientations": []
       }

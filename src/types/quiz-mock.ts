@@ -1,3 +1,4 @@
+import type { OrientationIconId } from "@/constants/orientation-icon/orientationIcons";
 import type { AvatarValue } from "@/types/avatar";
 
 // The mocks of whole quizzes: quizzes of the old site that are not in the API
@@ -15,6 +16,9 @@ export type QuizBundleByOrientation<Value> = Partial<
 
 // The avatars in place of the images.
 export type QuizBundleAvatars = QuizBundleByOrientation<AvatarValue>;
+
+// The icons of the app's set in place of the images, by id.
+export type QuizBundleIcons = QuizBundleByOrientation<OrientationIconId>;
 
 // The colours, as ids of the orientation palette.
 export type QuizBundleColors = QuizBundleByOrientation<number>;

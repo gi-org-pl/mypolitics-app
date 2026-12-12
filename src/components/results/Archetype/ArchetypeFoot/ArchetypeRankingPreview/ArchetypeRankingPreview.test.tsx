@@ -235,5 +235,23 @@ describe("<ArchetypeRankingPreview />", () => {
       expect(glyph).toHaveClass("[&>img]:object-scale-down");
       expect(portrait).not.toHaveClass("[&>img]:object-scale-down");
     });
+
+    it("darkens and fades the glyph, which may be white like the disc, and leaves the picture as it is", () => {
+      render(
+        <ArchetypeRankingPreview
+          ranking={[
+            archetype("glyph", GLYPH_ADDRESS),
+            archetype("portrait", PORTRAIT_ADDRESS),
+          ]}
+        />,
+      );
+
+      const [glyph, portrait] = screen.getAllByTestId(
+        "archetype-ranking-preview-image",
+      );
+
+      expect(glyph).toHaveClass("[&>img]:brightness-0", "[&>img]:opacity-40");
+      expect(portrait).not.toHaveClass("[&>img]:brightness-0");
+    });
   });
 });
