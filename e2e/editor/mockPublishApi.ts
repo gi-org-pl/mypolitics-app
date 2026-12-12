@@ -15,6 +15,9 @@ export interface PublishApiMock {
   // What the account's list says of the survey from now on: a reviewer
   // returning it with a note, or approving it.
   setStatus: (status: string, reviewNote?: string) => void;
+  // The roles the session has from the next read: the person is made, or
+  // stops being, an admin.
+  setRoles: (roles: string[]) => void;
 }
 
 interface PublishApiOptions {
@@ -37,8 +40,12 @@ const answer = (route: Route, status: number, body?: unknown) =>
 
 export const mockPublishApi = async (
   page: Page,
-  { roles = ["CREATOR"], failSurvey = false }: PublishApiOptions = {},
+  {
+    roles: initialRoles = ["CREATOR"],
+    failSurvey = false,
+  }: PublishApiOptions = {},
 ): Promise<PublishApiMock> => {
+  let roles = initialRoles;
   const writes: PublishApiMock["writes"] = [];
   let survey:
     | { status: string; reviewNote: string | null; title: string }
@@ -127,6 +134,9 @@ export const mockPublishApi = async (
 
   return {
     writes,
+    setRoles: (next) => {
+      roles = next;
+    },
     setStatus: (status, reviewNote) => {
       if (survey)
         survey = { ...survey, status, reviewNote: reviewNote ?? null };
