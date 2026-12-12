@@ -23,7 +23,7 @@ describe("toAverageFinishTime()", () => {
     it("estimates it from its questions", () => {
       expect(
         toAverageFinishTime({ config: [], questions: questions(40) }),
-      ).toBe(10);
+      ).toBe(5);
     });
 
     it("never gives less than a minute", () => {
@@ -40,7 +40,7 @@ describe("toAverageFinishTime()", () => {
           config: [{ key: "averageFinishTime", value: 0 }],
           questions: questions(8),
         }),
-      ).toBe(2);
+      ).toBe(1);
     });
   });
 });

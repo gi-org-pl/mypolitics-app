@@ -7,6 +7,7 @@ import type {
 import type { BundleOrientation } from "@/services/api/schemas/quizBundle";
 import { toMockId } from "@/services/api/utils/mock/toMockId";
 import { uniqueBy } from "@/utils/array/uniqueBy";
+import { toOwnImageUrl } from "@/utils/url/toOwnImageUrl";
 
 import { toBundleText } from "./toBundleText";
 
@@ -27,8 +28,9 @@ interface LegacyRecord {
 // and the parties of its effects. The API needs a name, a description and a
 // colour: an orientation with no Polish name is left out, one with no
 // description is described by its name, and one with no colour gets
-// `MOCK_DEFAULT_COLOR`. Links to an orientation the quiz does not have are
-// dropped.
+// `MOCK_DEFAULT_COLOR`. An image of one of the quiz image stores is written
+// on the app's own image host (`toOwnImageUrl`). Links to an orientation the
+// quiz does not have are dropped.
 export const toBundleOrientations = (
   quiz: Pick<LegacyQuiz, "orientations" | "traits">,
   effects: Pick<LegacyEffects, "parties">,
@@ -59,7 +61,7 @@ export const toBundleOrientations = (
               generalName,
               description: toBundleText(record.description) ?? generalName,
               color: record.color?.trim() || MOCK_DEFAULT_COLOR,
-              logoUrl: record.logoUrl || null,
+              logoUrl: toOwnImageUrl(record.logoUrl || undefined) ?? null,
               explanation: toBundleText(record.explanation),
               linkedOrientations: (record.linkedOrientations ?? []).map((id) =>
                 toMockId(id),
