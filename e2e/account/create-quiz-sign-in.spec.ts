@@ -56,6 +56,9 @@ test.describe("Feature: Asking for an account before creating a quiz", () => {
       await expect(
         page.getByRole("banner").getByRole("button", { name: "Ala Nowak" }),
       ).toBeVisible();
+      // Firefox aborts a goto made while the home page, reached by the
+      // redirect, is still fetching (NS_BINDING_ABORTED): let it settle.
+      await page.waitForLoadState("networkidle");
       await openPage(page, LANDING_PATH);
       await getStart(page).click();
       await expect(page.getByRole("dialog")).toBeHidden();
