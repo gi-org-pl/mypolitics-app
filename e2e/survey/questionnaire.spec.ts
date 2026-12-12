@@ -221,15 +221,16 @@ const expectResultsPage = async (page: Page, sessionId: string) => {
   ).toBeVisible();
 };
 
-// The storage of a tab is kept per site, so it is read from a page of the app
-// that does not start a session.
+// The storages of the browser are kept per site, so they are read from a page
+// of the app that does not start a session: the one kept for good, where the
+// progress is, and the tab's, where an earlier version of the app kept it.
 const expectNoStoredSession = async (page: Page) => {
   await openPage(page, HOME_PATH);
 
   expect(
     await page.evaluate(() =>
-      Object.keys(sessionStorage).filter((key) =>
-        key.includes("survey-session"),
+      [localStorage, sessionStorage].flatMap((storage) =>
+        Object.keys(storage).filter((key) => key.includes("survey-session")),
       ),
     ),
   ).toEqual([]);
@@ -452,7 +453,7 @@ test.describe("Feature: Questionnaire", () => {
       expect(api.surveyRequests[1]).toContain(`/v1/survey/${SURVEY_ID}`);
     });
 
-    await test.step("And nothing of the session is left in the tab's storage", async () => {
+    await test.step("And nothing of the session is left in the storage of the browser", async () => {
       await expectNoStoredSession(page);
     });
   });
@@ -525,7 +526,7 @@ test.describe("Feature: Questionnaire", () => {
       expect(api.results).toHaveLength(1);
     });
 
-    await test.step("And nothing of the session is left in the tab's storage", async () => {
+    await test.step("And nothing of the session is left in the storage of the browser", async () => {
       await expectNoStoredSession(page);
     });
   });
@@ -578,7 +579,7 @@ test.describe("Feature: Questionnaire", () => {
       expect(api.linkRequests).toHaveLength(0);
     });
 
-    await test.step("And nothing of the session is left in the tab's storage", async () => {
+    await test.step("And nothing of the session is left in the storage of the browser", async () => {
       await expectNoStoredSession(page);
     });
   });

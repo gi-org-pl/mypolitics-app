@@ -4,13 +4,16 @@ import { SURVEY_SESSION_MAX_AGE_MS } from "@/constants/survey";
 
 import { getSessionStorageKey } from "./getSessionStorageKey";
 import { hasStartedSurvey } from "./hasStartedSurvey";
-import { storeSurveyRecord } from "./hasStartedSurvey.fixtures";
+import {
+  FIXTURE_SURVEY_ID,
+  storeSurveyRecord,
+} from "./hasStartedSurvey.fixtures";
 
 const SLUG = "mypolitics";
 const PROJECT_ID = "5ab50822-e95e-4c7c-a1d6-14aceb68f108";
 
 const started = (slug: string | undefined = SLUG) =>
-  hasStartedSurvey(slug, { local: localStorage, tab: sessionStorage });
+  hasStartedSurvey(slug, localStorage);
 
 describe("hasStartedSurvey()", () => {
   afterEach(() => {
@@ -21,6 +24,22 @@ describe("hasStartedSurvey()", () => {
   describe("given a record with answers in it", () => {
     it("is started", () => {
       storeSurveyRecord(SLUG, { answers: 3 });
+
+      expect(started()).toBe(true);
+    });
+
+    it("is started for a record of the project's survey, which is not the project", () => {
+      storeSurveyRecord(SLUG, { answers: 3, surveyId: FIXTURE_SURVEY_ID });
+
+      expect(FIXTURE_SURVEY_ID).not.toBe(PROJECT_ID);
+      expect(started()).toBe(true);
+    });
+
+    it("is started for a record of an older survey of the project, until the quiz drops it", () => {
+      storeSurveyRecord(SLUG, {
+        answers: 3,
+        surveyId: "1f0e4c55-0c2b-4b39-9a51-2f5b8b0d7c11",
+      });
 
       expect(started()).toBe(true);
     });
@@ -109,15 +128,22 @@ describe("hasStartedSurvey()", () => {
     });
   });
 
-  describe("given a record that the storage of the tab kept before the progress was kept for good", () => {
-    it("is started, until the questionnaire moves it", () => {
+  describe("given a record an earlier version of the app kept under the key of the survey", () => {
+    it("is not started for one in the storage kept for good, until the quiz moves it", () => {
+      storeSurveyRecord(SLUG, { answers: 2, keyedBySurvey: true });
+
+      expect(started()).toBe(false);
+    });
+
+    it("is not started for one in the storage of the tab", () => {
       storeSurveyRecord(SLUG, {
         answers: 2,
         fingerprint: null,
         storage: sessionStorage,
+        keyedBySurvey: true,
       });
 
-      expect(started()).toBe(true);
+      expect(started()).toBe(false);
     });
   });
 
@@ -126,12 +152,7 @@ describe("hasStartedSurvey()", () => {
       storeSurveyRecord(SLUG, { answers: 2 });
 
       expect(started("no-such-quiz")).toBe(false);
-      expect(
-        hasStartedSurvey(undefined, {
-          local: localStorage,
-          tab: sessionStorage,
-        }),
-      ).toBe(false);
+      expect(hasStartedSurvey(undefined, localStorage)).toBe(false);
     });
   });
 
@@ -139,7 +160,7 @@ describe("hasStartedSurvey()", () => {
     it("is not started", () => {
       storeSurveyRecord(SLUG, { answers: 2 });
 
-      expect(hasStartedSurvey(SLUG, { local: undefined })).toBe(false);
+      expect(hasStartedSurvey(SLUG, undefined)).toBe(false);
     });
   });
 });

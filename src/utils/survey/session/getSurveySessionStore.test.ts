@@ -16,6 +16,7 @@ import { createStartedSession } from "@/utils/vitest/survey/createStartedSession
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
 import { getSessionStorageKey } from "./getSessionStorageKey";
 import { getSurveyFingerprint } from "./getSurveyFingerprint";
+import { getSurveyRecordKey } from "./getSurveyRecordKey";
 import { getSurveySessionStore } from "./getSurveySessionStore";
 
 // The stores live as long as the module does, so every test takes a quiz of
@@ -23,18 +24,19 @@ import { getSurveySessionStore } from "./getSurveySessionStore";
 const createQuiz = (): Survey => createSurvey({ id: crypto.randomUUID() });
 
 const readRecord = (survey: Survey): unknown =>
-  JSON.parse(localStorage.getItem(getSessionStorageKey(survey.id)) ?? "null");
+  JSON.parse(localStorage.getItem(getSurveyRecordKey(survey)) ?? "null");
 
 const writeRecord = (
   survey: Survey,
   session: SurveySession,
   stamp: { savedAt?: number; fingerprint?: string } = {},
   storage: Storage = localStorage,
+  key: string = getSurveyRecordKey(survey),
 ): void => {
   const { email, resultState, ...state } = session;
 
   storage.setItem(
-    getSessionStorageKey(survey.id),
+    key,
     JSON.stringify({
       state,
       version: SURVEY_SESSION_VERSION,
@@ -725,6 +727,84 @@ describe("getSurveySessionStore() with an answer handed over", () => {
       expect(store.getState().entries).toEqual([
         { questionId: "q1", answerId: "q1-disagree" },
       ]);
+    });
+  });
+
+  describe("given a quiz of a project, read as the project's latest survey", () => {
+    const createProjectSurvey = (projectId = crypto.randomUUID()): Survey =>
+      createSurvey({ id: crypto.randomUUID(), projectId });
+
+    it("writes the record under the key of the project, which the slug names, and not of the survey", () => {
+      const survey = createProjectSurvey();
+      const store = getSurveySessionStore(survey);
+
+      store.setState(createStartedSession(survey, 3), true);
+
+      expect(localStorage.key(0)).toBe(
+        `mypolitics:survey-session:${survey.projectId}`,
+      );
+      expect(localStorage.getItem(getSessionStorageKey(survey.id))).toBeNull();
+      expect(readRecord(survey)).toMatchObject({
+        state: { surveyId: survey.id },
+      });
+    });
+
+    it("continues from the record under the key of the project", () => {
+      const survey = createProjectSurvey();
+      const session = createStartedSession(survey, 3);
+
+      writeRecord(survey, session);
+
+      expect(getSurveySessionStore(survey).getState()).toMatchObject({
+        id: session.id,
+        entries: session.entries,
+      });
+    });
+
+    it("moves a record kept under the key of the survey and continues from it", () => {
+      const survey = createProjectSurvey();
+      const session = createStartedSession(survey, 3);
+      const surveyKey = getSessionStorageKey(survey.id);
+
+      writeRecord(survey, session, {}, localStorage, surveyKey);
+
+      expect(getSurveySessionStore(survey).getState()).toMatchObject({
+        id: session.id,
+        entries: session.entries,
+      });
+      expect(localStorage.getItem(surveyKey)).toBeNull();
+      expect(readRecord(survey)).toMatchObject({ state: { id: session.id } });
+    });
+
+    it("moves a record of the tab kept under the key of the survey", () => {
+      const survey = createProjectSurvey();
+      const session = createStartedSession(survey, 3);
+      const surveyKey = getSessionStorageKey(survey.id);
+      const { email, resultState, ...state } = session;
+
+      sessionStorage.setItem(
+        surveyKey,
+        JSON.stringify({ state, version: SURVEY_SESSION_VERSION }),
+      );
+
+      expect(getSurveySessionStore(survey).getState().id).toBe(session.id);
+      expect(sessionStorage.getItem(surveyKey)).toBeNull();
+      expect(readRecord(survey)).toMatchObject({ state: { id: session.id } });
+    });
+
+    it("starts over, and removes the record, when the project names another survey now", () => {
+      const projectId = crypto.randomUUID();
+      const older = createProjectSurvey(projectId);
+      const newer = createProjectSurvey(projectId);
+      const session = createStartedSession(older, 3);
+
+      writeRecord(older, session, { fingerprint: getSurveyFingerprint(newer) });
+
+      const restored = getSurveySessionStore(newer).getState();
+
+      expect(restored.id).not.toBe(session.id);
+      expect(restored.entries).toEqual([]);
+      expect(readRecord(newer)).toBeNull();
     });
   });
 });

@@ -2,7 +2,6 @@ import { useSyncExternalStore } from "react";
 
 import { SURVEY_SESSION_STORAGE_KEY } from "@/constants/survey";
 import { getSafeLocalStorage } from "@/utils/storage/getSafeLocalStorage";
-import { getSafeSessionStorage } from "@/utils/storage/getSafeSessionStorage";
 
 import { hasStartedSurvey } from "./hasStartedSurvey";
 import { surveyProgressListeners } from "./surveyProgressListeners";
@@ -33,10 +32,6 @@ const subscribe = (onChange: () => void) => {
 export const useHasStartedSurvey = (slug: string | undefined): boolean =>
   useSyncExternalStore(
     subscribe,
-    () =>
-      hasStartedSurvey(slug, {
-        local: getSafeLocalStorage(),
-        tab: getSafeSessionStorage(),
-      }),
+    () => hasStartedSurvey(slug, getSafeLocalStorage()),
     () => false,
   );
