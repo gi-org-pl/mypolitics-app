@@ -197,4 +197,32 @@ describe("toBundleOrientations", () => {
       ).toEqual([]);
     });
   });
+  describe("given an image in an image store of the quizzes, and one of another site", () => {
+    it("writes the first on the app's own image host and keeps the second", () => {
+      const [stored, foreign] = toBundleOrientations(
+        {
+          orientations: [],
+          traits: [
+            {
+              id: "62adeb5e64851f0008e7abc2",
+              name: "Cecha",
+              logoUrl:
+                "https://orlow.fra1.cdn.digitaloceanspaces.com/mypolitics2/public-cecha.png",
+            },
+            {
+              id: "62adeb5e64851f0008e7abc3",
+              name: "Druga cecha",
+              logoUrl: "https://example.com/cecha.png",
+            },
+          ],
+        },
+        { parties: [] },
+      );
+
+      expect(stored.logoUrl).toBe(
+        "https://files.mypolitics.pl/mypolitics2/public-cecha.png",
+      );
+      expect(foreign.logoUrl).toBe("https://example.com/cecha.png");
+    });
+  });
 });

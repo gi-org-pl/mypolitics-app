@@ -54,6 +54,15 @@ The first command writes `quiz-bundle-<slug>.json` for every quiz in `TEMPORARY_
 `orientation-colors.ts` (written as palette ids) and its descriptions in `quiz-descriptions.ts`; an avatar, an icon, a colour or a description for a name the quiz does not have throws. The second formats the bundles. Without the variable the same test fails
 when a committed bundle is not what its sources give, so a list changed without regenerating its bundle fails CI.
 
+Every bundle in the folder, whatever its source, also passes `quiz-bundles.test.ts`: it is what the API takes, its
+identifiers are unique in it and across the bundles, everything it points at is in it, every image is an icon id of the
+set or a file on `files.mypolitics.pl`, and every text is in every language the quiz supports. The generator writes the
+images of the old site on the own host. Whether those files answer needs the network, so it is a script:
+
+```sh
+node scripts/quiz-bundles/check-bundle-images.mjs
+```
+
 To add a mocked quiz: its `legacy-<slug>.json`, its `result-modules-<slug>.ts` (registered in
 `TEMPORARY_RESULT_MODULE_LISTS`), its entry in `TEMPORARY_MOCKED_QUIZZES` and in `MOCKED_QUIZ_PROJECT_IDS`, its name
 in `QUIZ_COMPARE_LABELS` (when its list has a header), an empty `quiz-bundle-<slug>.json`, then the commands above.
