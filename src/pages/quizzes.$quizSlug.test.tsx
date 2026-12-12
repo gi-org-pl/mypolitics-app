@@ -1,4 +1,4 @@
-import { screen } from "@testing-library/react";
+import { screen, waitFor } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
@@ -55,6 +55,17 @@ const findNotFound = () =>
 describe("<QuizLandingPage />", () => {
   afterEach(() => {
     vi.resetAllMocks();
+  });
+
+  describe("given the address of a quiz in the legacy app", () => {
+    it("moves to the landing page of the quiz, without asking the API", async () => {
+      const router = renderPage("/quizzes/1MRfrZ26Fl");
+
+      await waitFor(() =>
+        expect(router.state.location.pathname).toBe("/quizzes/polskie-lata-90"),
+      );
+      expect(vi.mocked(getSurvey)).not.toHaveBeenCalledWith("1MRfrZ26Fl");
+    });
   });
 
   describe("given a slug of no quiz", () => {
