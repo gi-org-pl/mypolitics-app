@@ -1,5 +1,5 @@
 import type { QuizImageField } from "../BasicsImages.types";
 
-export interface BasicsImageFieldProps {
+export interface BasicsImageUrlFieldProps {
   field: QuizImageField;
 }
