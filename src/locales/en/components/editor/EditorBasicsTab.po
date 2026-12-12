@@ -7,8 +7,8 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
-msgid "JPG lub PNG · 1200 × 630 px · do 2 MB"
-msgstr "JPG or PNG · 1200 × 630 px · up to 2 MB"
+msgid "Plik nie został wysłany"
+msgstr "The file was not uploaded"
 
 msgid "Obrazy"
 msgstr "Images"
@@ -28,8 +28,11 @@ msgstr "New axis"
 msgid "Logo (opcjonalnie)"
 msgstr "Logo (optional)"
 
+msgid "Nie udało się wczytać obrazu z tego adresu"
+msgstr "Could not load an image from this address"
+
 msgid "Języki"
 msgstr "Languages"
 
-msgid "SVG lub PNG · 512 × 512 px"
-msgstr "SVG or PNG · 512 × 512 px"
+msgid "Adres musi zaczynać się od https://"
+msgstr "Address must start with https://"

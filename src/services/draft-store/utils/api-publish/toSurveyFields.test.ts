@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
-
+import { toEditableFields } from "@/services/draft-store/utils/api-remote/toEditableFields";
 import type { QuizDraft } from "@/types/quiz-draft";
+import { setQuizImage } from "@/utils/quiz-draft/operations/setQuizImage";
 import { createTestDraft } from "@/utils/quiz-draft/quizDraft.fixtures";
 
 import { toSurveyFields } from "./toSurveyFields";
@@ -74,6 +75,28 @@ describe("toSurveyFields()", () => {
       ).toMatchObject({
         logoUrl: "https://cdn.example.com/logo.png",
         imageUrl: "https://cdn.example.com/banner.png",
+      });
+    });
+  });
+
+  describe("given an image an admin gave as an address in the editor", () => {
+    it("sends it to the API as the logo, and as a change of the copy", () => {
+      const draft = setQuizImage(createTestDraft(), "image.logo", {
+        id: LOGO_ID,
+        uri: "https://cdn.example.com/logo.svg",
+        mime: "image/*",
+        width: 512,
+        height: 512,
+      });
+      const fields = toSurveyFields(draft, {
+        default: "pl",
+        supported: ["pl"],
+      });
+
+      expect(fields.logoUrl).toBe("https://cdn.example.com/logo.svg");
+      expect(toEditableFields(fields)).toMatchObject({
+        logoUrl: "https://cdn.example.com/logo.svg",
+        imageUrl: null,
       });
     });
   });

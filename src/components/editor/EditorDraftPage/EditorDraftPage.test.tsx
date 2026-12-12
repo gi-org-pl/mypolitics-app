@@ -5,21 +5,25 @@ import { describe, expect, it } from "vitest";
 import { GlossaryProvider } from "@/components/shared/GlossaryProvider/GlossaryProvider";
 import { createMemoryDraftStore } from "@/services/draft-store/client/createMemoryDraftStore";
 import type { QuizDraftStore } from "@/types/draft-store";
+import { AuthSessionContext } from "@/utils/auth/authSessionContext";
 import {
   createTestDraft,
   DRAFT_ID,
 } from "@/utils/quiz-draft/quizDraft.fixtures";
+import { createSessionValue } from "@/utils/vitest/auth/createSessionValue";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { EditorDraftPage } from "./EditorDraftPage";
 
 const renderPage = (store: QuizDraftStore, draftId = DRAFT_ID) =>
   renderWithI18n(
-    <MemoryRouter initialEntries={[`/editor/${draftId}`]}>
-      <GlossaryProvider sampleQuizHref="/">
-        <EditorDraftPage draftId={draftId} store={store} />
-      </GlossaryProvider>
-    </MemoryRouter>,
+    <AuthSessionContext value={createSessionValue()}>
+      <MemoryRouter initialEntries={[`/editor/${draftId}`]}>
+        <GlossaryProvider sampleQuizHref="/">
+          <EditorDraftPage draftId={draftId} store={store} />
+        </GlossaryProvider>
+      </MemoryRouter>
+    </AuthSessionContext>,
   );
 
 describe("<EditorDraftPage />", () => {
