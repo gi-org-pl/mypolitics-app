@@ -151,6 +151,27 @@ export const Example: Story = {
   },
 };
 
+// The traits that have a description are buttons that open their card, the
+// one a mark at the end of an axis opens.
+export const WithDetails: Story = {
+  args: {
+    traits: [
+      {
+        ...anarchism,
+        description: "Państwo jest zbędne, a ludzie sami się organizują.",
+      },
+      {
+        ...proChoice,
+        description: "Kobieta decyduje o swoim ciele.",
+        fullDescription:
+          "Kobieta decyduje o swoim ciele. Państwo nie powinno jej w tym wyręczać ani ograniczać.",
+      },
+      monarchism,
+    ],
+    earnedIds: ["anarchism", "pro-choice", "monarchism"],
+  },
+};
+
 export const Comparison: Story = {
   args: {
     comparison: { orientation: friend, earnedIds: friendIds },

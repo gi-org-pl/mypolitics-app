@@ -1,12 +1,21 @@
 import { Trans } from "@lingui/react/macro";
+import { useState } from "react";
 
 import { ModuleWrapper } from "@/components/shared/ModuleWrapper/ModuleWrapper";
+import { OrientationDetailsDialog } from "@/components/shared/OrientationDetailsDialog/OrientationDetailsDialog";
 import { TraitPill } from "@/components/shared/TraitPill/TraitPill";
 
 import { FADE_IN_CLASS_NAME } from "@/constants/motion";
+import type { Orientation } from "@/types/orientation";
+import { useOrientationComparison } from "@/utils/comparison/useOrientationComparison";
+import { getOrientationDetails } from "@/utils/orientation/getOrientationDetails";
 import type { TraitsProps } from "./Traits.types";
 import { getTraitItems } from "./utils/getTraitItems";
 
+// The traits a result earned, as pills. A pill opens the card of its trait,
+// the one a mark at the end of an axis opens, where the card has something to
+// offer: a description, or the comparison on a result screen that can compare
+// with the trait.
 export const Traits = ({
   title,
   traits,
@@ -16,6 +25,9 @@ export const Traits = ({
   onInfoClick,
 }: TraitsProps) => {
   const items = getTraitItems({ traits, earnedIds, comparison });
+  const [open, setOpen] = useState<Orientation>();
+  const orientationComparison = useOrientationComparison();
+  const openDetails = getOrientationDetails(open);
 
   return (
     <ModuleWrapper
@@ -25,23 +37,48 @@ export const Traits = ({
     >
       {items.length > 0 ? (
         <ul className="flex min-w-0 flex-wrap gap-2.5">
-          {items.map(({ orientation, holder }) => (
-            <li
-              key={orientation.id}
-              className={`flex max-w-full min-w-0 ${FADE_IN_CLASS_NAME}`}
-            >
-              <TraitPill
-                orientation={orientation}
-                holder={holder}
-                otherOrientation={comparison?.orientation}
-              />
-            </li>
-          ))}
+          {items.map(({ orientation, holder }) => {
+            const details = getOrientationDetails(orientation);
+            const isOpenable =
+              details &&
+              (details.shortText ||
+                orientationComparison?.canCompare(orientation.id));
+
+            return (
+              <li
+                key={orientation.id}
+                className={`flex max-w-full min-w-0 ${FADE_IN_CLASS_NAME}`}
+              >
+                <TraitPill
+                  orientation={orientation}
+                  holder={holder}
+                  otherOrientation={comparison?.orientation}
+                  onOpen={isOpenable ? () => setOpen(orientation) : undefined}
+                />
+              </li>
+            );
+          })}
         </ul>
       ) : (
         <p className="text-base leading-5 text-gi-primary">
           <Trans>Brak zdobytych cech</Trans>
         </p>
+      )}
+      {open && openDetails && (
+        <OrientationDetailsDialog
+          orientation={open}
+          details={openDetails}
+          isOpen
+          onClose={() => setOpen(undefined)}
+          onCompare={
+            orientationComparison?.canCompare(open.id)
+              ? () => {
+                  setOpen(undefined);
+                  orientationComparison.compare(open.id);
+                }
+              : undefined
+          }
+        />
       )}
     </ModuleWrapper>
   );
