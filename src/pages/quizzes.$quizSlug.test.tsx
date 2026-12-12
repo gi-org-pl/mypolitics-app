@@ -72,9 +72,11 @@ describe("<QuizLandingPage />", () => {
         DEFAULT_LANGUAGE,
         { signal: expect.any(AbortSignal) },
       );
-      expect(
-        document.head.querySelector('meta[name="robots"]'),
-      ).toHaveAttribute("content", "noindex");
+      await vi.waitFor(() =>
+        expect(
+          document.head.querySelector('meta[name="robots"]'),
+        ).toHaveAttribute("content", "noindex"),
+      );
     });
   });
 
@@ -98,11 +100,13 @@ describe("<QuizLandingPage />", () => {
       })) {
         expect(link).toHaveAttribute("href", "/surveys/woda");
       }
-      expect(document.title).toBe("Woda w mieście | myPolitics");
-      expect(
-        document.head.querySelector('link[rel="canonical"]'),
-      ).toHaveAttribute("href", "https://mypolitics.pl/quizzes/woda");
-      expect(track).toHaveBeenCalledWith("quiz_view", { quiz: "woda" });
+      await vi.waitFor(() => {
+        expect(document.title).toBe("Woda w mieście | myPolitics");
+        expect(
+          document.head.querySelector('link[rel="canonical"]'),
+        ).toHaveAttribute("href", "https://mypolitics.pl/quizzes/woda");
+        expect(track).toHaveBeenCalledWith("quiz_view", { quiz: "woda" });
+      });
     });
   });
 
@@ -150,7 +154,11 @@ describe("<QuizLandingPage />", () => {
         DEFAULT_LANGUAGE,
         { signal: expect.any(AbortSignal) },
       );
-      expect(track).toHaveBeenCalledWith("quiz_view", { quiz: "mypolitics" });
+      await vi.waitFor(() =>
+        expect(track).toHaveBeenCalledWith("quiz_view", {
+          quiz: "mypolitics",
+        }),
+      );
     });
   });
 
