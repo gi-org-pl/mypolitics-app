@@ -106,5 +106,15 @@ export const QUIZ_BACKGROUND_UNIT_LONG_SHARE = 0.03;
 export const QUIZ_BACKGROUND_SAFE_MARGIN = 16;
 // The frame drawn before the band is measured (and in the prerender).
 export const QUIZ_BACKGROUND_DEFAULT_FRAME = { width: 1440, height: 400 };
+// A drawn picture is kept while the band shows at least this share of its
+// height, so a band whose content changes its height shows more or less of
+// the same picture instead of a new one (#859).
+export const QUIZ_BACKGROUND_MIN_SHOWN_SHARE = 0.75;
+// A band that outgrows its picture at the same width gets a picture this much
+// taller than itself, so that the next change of its content fits too.
+export const QUIZ_BACKGROUND_HEIGHT_HEADROOM = 1.2;
+// A new picture is drawn only once the band has kept one size this long, so
+// a resize or a height transition draws once at its end, not on every frame.
+export const QUIZ_BACKGROUND_REDRAW_DELAY_MS = 200;
 // The marker of the tonal slot of the palette.
 export const QUIZ_BACKGROUND_TONE = "tone";

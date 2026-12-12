@@ -1,7 +1,10 @@
-import { render } from "@testing-library/react";
+import { act, render } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { QUIZ_BACKGROUND_DEFAULT_FRAME } from "@/constants/quiz-background";
+import {
+  QUIZ_BACKGROUND_DEFAULT_FRAME,
+  QUIZ_BACKGROUND_REDRAW_DELAY_MS,
+} from "@/constants/quiz-background";
 import { getQuizBackground } from "@/utils/quiz-background/getQuizBackground";
 import { mockResizeObserver } from "@/utils/vitest/mockResizeObserver";
 
@@ -9,8 +12,18 @@ import { QuizBackground } from "./QuizBackground";
 
 const COLORS = ["#945BA4", "#4EB96F"];
 
+// Lays every element out at this size; the band takes it as its own.
+const layOut = (width: number, height: number) =>
+  vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue({
+    left: 0,
+    top: 0,
+    width,
+    height,
+  } as DOMRect);
+
 describe("<QuizBackground />", () => {
   afterEach(() => {
+    vi.useRealTimers();
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
   });
@@ -53,22 +66,78 @@ describe("<QuizBackground />", () => {
   });
 
   describe("once the band is measured", () => {
-    it("draws for the size of the band", () => {
+    it("draws for the size of the band, at the picture's own size", () => {
       mockResizeObserver();
-      vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue({
-        left: 0,
-        top: 0,
-        width: 375,
-        height: 380,
-      } as DOMRect);
+      layOut(375, 380);
 
       const { container } = render(
         <QuizBackground slug="mypolitics" colors={COLORS} mode="dark" />,
       );
+      const svg = container.querySelector("svg");
+
+      expect(svg).toHaveAttribute("viewBox", "0 0 375 380");
+      expect(svg).toHaveAttribute("width", "375");
+      expect(svg).toHaveAttribute("height", "380");
+      expect(svg).toHaveClass("absolute", "top-0", "left-1/2");
+      expect(svg).not.toHaveClass("size-full");
+    });
+  });
+
+  describe("given a band whose height moves within its picture", () => {
+    it("keeps every shape where it was, on every step", () => {
+      vi.useFakeTimers();
+      const { observers } = mockResizeObserver();
+      const rect = layOut(1440, 1000);
+      const { container } = render(
+        <QuizBackground slug="filozoficzny" colors={COLORS} mode="light" />,
+      );
+      const svg = container.querySelector("svg");
+      const first = svg?.outerHTML;
+
+      for (const height of [1000, 990, 960, 900, 820, 760, 900, 1000]) {
+        rect.mockReturnValue({
+          left: 0,
+          top: 0,
+          width: 1440,
+          height,
+        } as DOMRect);
+        act(() => observers[0].callback([], {} as ResizeObserver));
+        act(() => vi.advanceTimersByTime(QUIZ_BACKGROUND_REDRAW_DELAY_MS));
+
+        expect(container.querySelector("svg")).toBe(svg);
+        expect(svg?.outerHTML).toBe(first);
+      }
+    });
+  });
+
+  describe("given a band that outgrows its picture", () => {
+    it("draws one new, taller picture once the band keeps its size", () => {
+      vi.useFakeTimers();
+      const { observers } = mockResizeObserver();
+      const rect = layOut(1440, 1000);
+      const { container } = render(
+        <QuizBackground slug="filozoficzny" colors={COLORS} mode="light" />,
+      );
+      const svg = container.querySelector("svg");
+      const first = svg?.outerHTML;
+
+      for (const height of [1010, 1020, 1040]) {
+        rect.mockReturnValue({
+          left: 0,
+          top: 0,
+          width: 1440,
+          height,
+        } as DOMRect);
+        act(() => observers[0].callback([], {} as ResizeObserver));
+        act(() => vi.advanceTimersByTime(QUIZ_BACKGROUND_REDRAW_DELAY_MS / 2));
+
+        expect(svg?.outerHTML).toBe(first);
+      }
+      act(() => vi.advanceTimersByTime(QUIZ_BACKGROUND_REDRAW_DELAY_MS));
 
       expect(container.querySelector("svg")).toHaveAttribute(
         "viewBox",
-        "0 0 375 380",
+        "0 0 1440 1248",
       );
     });
   });
