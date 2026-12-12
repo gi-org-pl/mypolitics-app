@@ -89,7 +89,7 @@ describe("useQuizList()", () => {
       expect(slugs(result.current.shown)).toEqual(["prezydencki", "lata"]);
       expect(result.current.counts.tags).toEqual({
         elections: 1,
-        society: 1,
+        politics: 1,
         history: 1,
       });
     });
