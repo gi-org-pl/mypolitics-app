@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { QUIZ_CATALOGUE } from "./quiz-catalogue";
 import { QUIZ_CATALOGUE_DATA } from "./quiz-catalogue-data";
-import { QUIZ_TAGS } from "./quiz-tags";
+import { QUIZ_SPECIAL_TAGS, QUIZ_TAGS } from "./quiz-tags";
 
 const findQuiz = (slug: string) =>
   QUIZ_CATALOGUE.find((quiz) => quiz.slug === slug);
@@ -28,6 +28,24 @@ describe("QUIZ_CATALOGUE", () => {
         expect(quiz.tags.length).toBeGreaterThan(0);
         expect(new Set(quiz.tags).size).toBe(quiz.tags.length);
         for (const tag of quiz.tags) expect(QUIZ_TAGS).toHaveProperty([tag]);
+      }
+    });
+  });
+
+  describe("given the special tags of the quizzes", () => {
+    it("features the presidential quiz and the Polish 90s quiz, in this order", () => {
+      expect(
+        QUIZ_CATALOGUE.filter((quiz) =>
+          quiz.specialTags?.includes("featured"),
+        ).map(({ slug }) => slug),
+      ).toEqual(["prezydencki2025", "polskie-lata-90"]);
+    });
+
+    it("uses only special tags of the dictionary", () => {
+      for (const quiz of QUIZ_CATALOGUE) {
+        for (const tag of quiz.specialTags ?? []) {
+          expect(QUIZ_SPECIAL_TAGS).toHaveProperty([tag]);
+        }
       }
     });
   });

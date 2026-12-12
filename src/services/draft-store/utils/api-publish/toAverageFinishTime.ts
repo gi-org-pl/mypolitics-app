@@ -3,7 +3,7 @@ import type { QuizDraft } from "@/types/quiz-draft";
 import { readConfig } from "@/utils/quiz-draft/keys/readConfig";
 
 // The editor asks for no time; without one, a quiz is estimated at this pace.
-const ESTIMATED_SECONDS_PER_QUESTION = 15;
+const ESTIMATED_SECONDS_PER_QUESTION = 8;
 const MIN_MINUTES = 1;
 
 // The minutes a quiz takes, as the API holds them: a whole number, at least

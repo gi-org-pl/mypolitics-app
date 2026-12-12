@@ -14,7 +14,7 @@ export const createCatalogueQuiz = ({
   slug: "mypolitics",
   name: createMessage(name),
   category: "social",
-  tags: ["society"],
+  tags: ["politics"],
   questionCount: 102,
   minutes: 15,
   takers: 398_053,

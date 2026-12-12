@@ -8,13 +8,13 @@ import { AuthSessionProvider } from "@/components/shared/AuthSessionProvider/Aut
 
 import {
   HOME_FEATURED_QUIZ_SLUG,
-  HOME_HIGHLIGHTED_QUIZ_SLUGS,
   HOME_PARTNER_SECTIONS,
   HOME_PRESS,
 } from "@/constants/home";
 import { PATHS } from "@/constants/paths";
 import { QUIZ_CATALOGUE } from "@/constants/quiz-catalogue";
 import { getSiteMeta } from "@/utils/document/getSiteMeta";
+import { getQuizzesWithSpecialTag } from "@/utils/quiz-catalogue/getQuizzesWithSpecialTag";
 import { sortQuizzes } from "@/utils/quiz-catalogue/sortQuizzes";
 import { createFakeAuthClient } from "@/utils/vitest/auth/createFakeAuthClient";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
@@ -33,13 +33,17 @@ const TAB_NAMES = ["Wszystkie", "Wyborcze", "Społecznościowe"];
 // The grid of the list: left alone, the five most popular quizzes of the
 // catalogue without the hero's quiz and the two featured under it; a tab
 // looks through every quiz of its category.
-const ON_TOP = [HOME_FEATURED_QUIZ_SLUG, ...HOME_HIGHLIGHTED_QUIZ_SLUGS];
+const HIGHLIGHTED_SLUGS = getQuizzesWithSpecialTag(
+  QUIZ_CATALOGUE,
+  "featured",
+).map((quiz) => quiz.slug);
+const ON_TOP = [HOME_FEATURED_QUIZ_SLUG, ...HIGHLIGHTED_SLUGS];
 const GRID_LENGTH = 5;
 const titlesOf = (quizzes: typeof QUIZ_CATALOGUE) =>
   sortQuizzes(quizzes, "popular")
     .slice(0, GRID_LENGTH)
     .map((quiz) => i18n._(quiz.name));
-const HIGHLIGHTED_TITLES = HOME_HIGHLIGHTED_QUIZ_SLUGS.map((slug) =>
+const HIGHLIGHTED_TITLES = HIGHLIGHTED_SLUGS.map((slug) =>
   i18n._(
     QUIZ_CATALOGUE.find((quiz) => quiz.slug === slug)?.name ?? { id: slug },
   ),
@@ -313,7 +317,7 @@ describe("<HomePage />", () => {
       expect(quizLinks).toContain("/quizzes/filozoficzny");
       expect(quizLinks).toContain("/quizzes/prezydencki2025");
       expect(new Set(quizLinks).size).toBe(quizLinks.length);
-      expect(quizLinks).toHaveLength(HOME_HIGHLIGHTED_QUIZ_SLUGS.length + 5);
+      expect(quizLinks).toHaveLength(HIGHLIGHTED_SLUGS.length + 5);
     });
 
     it("opens a quiz of the list inside the app", () => {

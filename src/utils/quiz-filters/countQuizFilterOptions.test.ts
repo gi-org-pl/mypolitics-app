@@ -12,7 +12,7 @@ const QUIZZES = [
   createCatalogueQuiz({
     slug: "a",
     resultKinds: ["identity", "party"],
-    tags: ["economy", "society"],
+    tags: ["politics", "world"],
     minutes: 15,
   }),
   createCatalogueQuiz({
@@ -25,7 +25,7 @@ const QUIZZES = [
     slug: "c",
     name: "Filozoficzny",
     resultKinds: ["ideology"],
-    tags: ["philosophy"],
+    tags: ["entertainment"],
     minutes: 30,
   }),
 ];
@@ -37,7 +37,7 @@ describe("countQuizFilterOptions()", () => {
         countQuizFilterOptions(QUIZZES, DEFAULT_QUIZ_FILTERS, translate),
       ).toEqual({
         resultKinds: { identity: 1, ideology: 1, party: 2, candidate: 0 },
-        tags: { elections: 1, economy: 1, society: 1, philosophy: 1 },
+        tags: { elections: 1, politics: 1, world: 1, entertainment: 1 },
         lengths: { short: 1, medium: 1, long: 1 },
       });
     });
@@ -53,7 +53,7 @@ describe("countQuizFilterOptions()", () => {
         ),
       ).toEqual({
         resultKinds: { identity: 1, ideology: 1, party: 2, candidate: 0 },
-        tags: { elections: 1, economy: 1, society: 1, philosophy: 0 },
+        tags: { elections: 1, politics: 1, world: 1, entertainment: 0 },
         lengths: { short: 1, medium: 1, long: 0 },
       });
     });
@@ -69,11 +69,11 @@ describe("countQuizFilterOptions()", () => {
 
       expect(tags).toEqual({
         elections: 1,
-        economy: 1,
-        society: 1,
-        philosophy: 1,
+        politics: 1,
+        world: 1,
+        entertainment: 1,
       });
-      expect(tags).not.toHaveProperty("ecology");
+      expect(tags).not.toHaveProperty("history");
     });
   });
 

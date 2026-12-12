@@ -46,9 +46,9 @@ describe("<AdminQuizTags />", () => {
     it("passes its id on", () => {
       const { onToggle } = renderTags();
 
-      fireEvent.click(screen.getByRole("button", { name: "Kultura" }));
+      fireEvent.click(screen.getByRole("button", { name: "Rozrywka" }));
 
-      expect(onToggle).toHaveBeenCalledWith("culture");
+      expect(onToggle).toHaveBeenCalledWith("entertainment");
     });
   });
 
