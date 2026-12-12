@@ -19,9 +19,6 @@ msgstr "Open navigation menu"
 msgid "Strona główna"
 msgstr "Home page"
 
-msgid "Sondaże"
-msgstr "Polls"
-
 msgid "Moderacja"
 msgstr "Moderation"
 
@@ -46,8 +43,8 @@ msgstr "Quizzes"
 msgid "Edu"
 msgstr "Edu"
 
-msgid "Debaty"
-msgstr "Debates"
+msgid "Dane"
+msgstr "Data"
 
 msgid "Nie udało się wylogować. Spróbuj jeszcze raz."
 msgstr "Signing out did not work. Please try again."

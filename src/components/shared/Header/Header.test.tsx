@@ -93,7 +93,7 @@ describe("<Header />", () => {
       ).toHaveAttribute("href", PATHS.home);
     });
 
-    it("renders the navigation bar with debates, polls, quizzes and Edu in that order", () => {
+    it("renders the navigation bar with Edu, data and quizzes in that order", () => {
       renderHeader();
 
       const [bar] = getNavigations();
@@ -102,7 +102,7 @@ describe("<Header />", () => {
         within(bar)
           .getAllByRole("link")
           .map((link) => link.textContent),
-      ).toEqual(["Debaty", "Sondaże", "Quizy", "Edu"]);
+      ).toEqual(["Edu", "Dane", "Quizy"]);
     });
 
     it("renders the menu button collapsed, with the menu closed", () => {
@@ -157,7 +157,7 @@ describe("<Header />", () => {
   });
 
   describe("when the menu button is clicked", () => {
-    it("opens the menu with Edu first and debates last", () => {
+    it("opens the menu with the same links in the same order as the bar", () => {
       renderHeader();
 
       const menu = openMenu();
@@ -166,7 +166,7 @@ describe("<Header />", () => {
         within(menu)
           .getAllByRole("link")
           .map((link) => link.textContent),
-      ).toEqual(["Edu", "Quizy", "Sondaże", "Debaty"]);
+      ).toEqual(["Edu", "Dane", "Quizy"]);
     });
 
     it("marks the button as expanded and offers to close the menu", () => {
