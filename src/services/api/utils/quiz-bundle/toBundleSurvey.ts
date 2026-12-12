@@ -9,6 +9,7 @@ import type {
 import type { BundleSurvey } from "@/services/api/schemas/quizBundle";
 import { toMockId } from "@/services/api/utils/mock/toMockId";
 import { uniqueBy } from "@/utils/array/uniqueBy";
+import { toOwnImageUrl } from "@/utils/url/toOwnImageUrl";
 
 import { toBundleOrientations } from "./toBundleOrientations";
 import { toBundleQuestion } from "./toBundleQuestion";
@@ -22,7 +23,8 @@ const ONE_CATEGORY = 1;
 // of two records with one identifier the first is kept. A quiz with one
 // category is sent with none - the API refuses a survey with one, and a
 // single category is never picked anyway. A quiz with no description is
-// described by its title; one with no Polish title throws.
+// described by its title; one with no Polish title throws. Its logo and its
+// banner are written on the app's own image host (`toOwnImageUrl`).
 export const toBundleSurvey = (
   quiz: LegacyQuiz,
   effects: LegacyEffects,
@@ -66,8 +68,8 @@ export const toBundleSurvey = (
         ? quiz.type
         : MOCK_DEFAULT_SURVEY_TYPE,
     isPublic: quiz.isPublic ?? true,
-    logoUrl: quiz.logoUrl || null,
-    imageUrl: quiz.imageUrl || null,
+    logoUrl: toOwnImageUrl(quiz.logoUrl || undefined) ?? null,
+    imageUrl: toOwnImageUrl(quiz.imageUrl || undefined) ?? null,
     averageFinishTime: Math.round(quiz.averageFinishTime ?? 0),
     categories,
     orientations,

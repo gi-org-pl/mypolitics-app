@@ -7,11 +7,11 @@ describe("toAdminQuizParams()", () => {
     expect(
       toAdminQuizParams({
         filter: "all",
-        tag: "european-union",
+        tag: "politics",
         search: "",
         page: 1,
       }).toString(),
-    ).toBe("status=all&temat=european-union");
+    ).toBe("status=all&temat=politics");
   });
 
   it("is empty for the defaults", () => {

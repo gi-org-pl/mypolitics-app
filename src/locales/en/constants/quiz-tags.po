@@ -7,8 +7,8 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
-msgid "Światopogląd"
-msgstr "Worldview"
+#~ msgid "Światopogląd"
+#~ msgstr "Worldview"
 
 msgid "Historia"
 msgstr "History"
@@ -16,32 +16,38 @@ msgstr "History"
 msgid "Rozrywka"
 msgstr "Entertainment"
 
-msgid "Unia Europejska"
-msgstr "European Union"
+msgid "Wyróżnione"
+msgstr "Featured"
 
-msgid "Społeczeństwo"
-msgstr "Society"
+msgid "Polityka"
+msgstr "Politics"
 
-msgid "Edukacja"
-msgstr "Education"
+#~ msgid "Unia Europejska"
+#~ msgstr "European Union"
+
+#~ msgid "Społeczeństwo"
+#~ msgstr "Society"
+
+#~ msgid "Edukacja"
+#~ msgstr "Education"
 
 msgid "Świat"
 msgstr "World"
 
-msgid "Samorząd"
-msgstr "Local government"
+#~ msgid "Samorząd"
+#~ msgstr "Local government"
 
-msgid "Kultura"
-msgstr "Culture"
+#~ msgid "Kultura"
+#~ msgstr "Culture"
 
-msgid "Ekologia"
-msgstr "Ecology"
+#~ msgid "Ekologia"
+#~ msgstr "Ecology"
 
-msgid "Gospodarka"
-msgstr "Economy"
+#~ msgid "Gospodarka"
+#~ msgstr "Economy"
 
-msgid "Filozofia"
-msgstr "Philosophy"
+#~ msgid "Filozofia"
+#~ msgstr "Philosophy"
 
 msgid "Wybory"
 msgstr "Elections"

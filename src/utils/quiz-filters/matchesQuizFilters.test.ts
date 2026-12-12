@@ -14,7 +14,7 @@ const QUIZ = createCatalogueQuiz({
   description: createMessage("Wróć do czasów transformacji!"),
   category: "social",
   resultKinds: ["ideology", "party"],
-  tags: ["history", "society"],
+  tags: ["history", "world"],
   minutes: 8,
 });
 
@@ -59,7 +59,7 @@ describe("matchesQuizFilters()", () => {
   describe("given tags", () => {
     it("matches when the quiz has one of them", () => {
       expect(matches({ tags: ["elections", "history"] })).toBe(true);
-      expect(matches({ tags: ["elections", "economy"] })).toBe(false);
+      expect(matches({ tags: ["elections", "politics"] })).toBe(false);
     });
   });
 

@@ -155,4 +155,4 @@ export const Loading: Story = {
 };
 
 // The quizzes of one topic, chosen among the chips.
-export const WithTopic: Story = { args: { tag: "local-government" } };
+export const WithTopic: Story = { args: { tag: "politics" } };

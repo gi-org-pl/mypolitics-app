@@ -64,7 +64,7 @@ export const ADMIN_SURVEYS: MockSurvey[] = [
     id: "1d4c6b8a-0002-4e2f-9a3b-5c7d9e1f2a3b",
     title: "Budżet obywatelski mojej gminy",
     status: "READY_FOR_REVIEW",
-    tags: ["local-government", "economy"],
+    tags: ["politics", "history"],
   },
   {
     id: "1d4c6b8a-0003-4e2f-9a3b-5c7d9e1f2a3b",

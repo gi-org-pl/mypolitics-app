@@ -83,10 +83,10 @@ describe("<AdminQuizList />", () => {
         "true",
       );
 
-      fireEvent.click(screen.getByRole("button", { name: "Kultura" }));
+      fireEvent.click(screen.getByRole("button", { name: "Rozrywka" }));
       fireEvent.click(screen.getByRole("button", { name: "Wszystkie" }));
 
-      expect(onTagChange).toHaveBeenNthCalledWith(1, "culture");
+      expect(onTagChange).toHaveBeenNthCalledWith(1, "entertainment");
       expect(onTagChange).toHaveBeenNthCalledWith(2, undefined);
     });
   });
