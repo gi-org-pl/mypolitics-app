@@ -3,7 +3,11 @@ import { type MetaArgs, Navigate, useParams } from "react-router";
 import { Error404 } from "@/components/shared/Error404/Error404";
 import { PATHS } from "@/constants/paths";
 import { withParentMeta } from "@/utils/document/withParentMeta";
+import { legacyQuizLoader } from "@/utils/redirects/legacyQuizLoader";
 import { getProjectId } from "@/utils/survey/getProjectId";
+
+// A legacy quiz address (#885) leads to the landing page of the quiz first.
+export const clientLoader = legacyQuizLoader;
 
 // A legacy address never reaches the index.
 export const meta = ({ matches }: MetaArgs) =>

@@ -10,7 +10,11 @@ import { PATHS } from "@/constants/paths";
 import { SurveyLoadStatus } from "@/types/survey";
 import { useTrackEvent } from "@/utils/analytics/useTrackEvent";
 import { getQuizPageMeta } from "@/utils/document/getQuizPageMeta";
+import { legacyQuizLoader } from "@/utils/redirects/legacyQuizLoader";
 import { useQuizLanding } from "@/utils/survey/useQuizLanding";
+
+// A legacy quiz address (#885) leads to the landing page of the quiz first.
+export const clientLoader = legacyQuizLoader;
 
 // The quiz's title and description, and its one canonical address.
 export const meta = ({ params, matches }: MetaArgs) =>
