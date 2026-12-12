@@ -60,7 +60,18 @@ in `QUIZ_COMPARE_LABELS` (when its list has a header), an empty `quiz-bundle-<sl
 
 ## Uploading
 
-Steps 1, 2 and 5 need an admin; step 4 needs the owner of a draft or an admin.
+`scripts/quiz-bundles/migrate-bundles.mjs` makes these calls. Without `--apply` it is a dry run: it prints every call
+for every bundle, checks each body against the live OpenAPI description (`/api-json`) and the API's state with GET
+requests only, and writes nothing. The steps below are what it does for a quiz that is not in the API; a quiz the app
+reads from the API (an `api-<slug>.json` beside its bundle) becomes a new version of its live survey instead
+(`POST /survey/{id}/edit`, which needs the survey's owner), with the bundle's changes made on that draft.
+
+```sh
+node scripts/quiz-bundles/migrate-bundles.mjs --owner-account <accountId>             # dry run, every bundle
+MYPOLITICS_API_TOKEN=... node scripts/quiz-bundles/migrate-bundles.mjs --apply <slug> # writes
+```
+
+Steps 1, 2 and 5 need an admin; step 4 needs the owner of a draft or an admin; publication needs a reviewer.
 
 ### A quiz that is not in the API (a bundle)
 
