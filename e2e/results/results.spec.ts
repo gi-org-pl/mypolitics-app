@@ -1398,7 +1398,9 @@ test.describe("Feature: Results", () => {
 
     await test.step("Then the result is shown without the modules of the sections, and no error", async () => {
       await expect(
-        page.getByRole("main").getByText(RESULT_QUIZ_NAME, { exact: true }),
+        page.getByTestId("results-quiz-band").getByText(RESULT_QUIZ_NAME, {
+          exact: true,
+        }),
       ).toBeVisible();
       await expect(getModule(page, API_ONLY_MODULE_TITLE)).toHaveCount(0);
       await expect(page.getByRole("alert")).toHaveCount(0);
