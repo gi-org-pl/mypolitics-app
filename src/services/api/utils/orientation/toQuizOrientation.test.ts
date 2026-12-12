@@ -319,6 +319,19 @@ describe("toQuizOrientation()", () => {
     });
   });
 
+  describe("given the id of an icon of the app's set as the image", () => {
+    it("draws the icon as a glyph written into the address", () => {
+      const { imageUrl } = read({ logoUrl: " fa-landmark " });
+
+      expect(imageUrl).toMatch(/^data:image\/svg\+xml,/);
+      expect(decodeURIComponent(imageUrl ?? "")).toContain('height="19"');
+    });
+
+    it("draws an id it does not know as no image", () => {
+      expect(read({ logoUrl: "fa-no-such-icon" }).imageUrl).toBeUndefined();
+    });
+  });
+
   describe("given a packed description", () => {
     it("reads short and long", () => {
       const orientation = read({

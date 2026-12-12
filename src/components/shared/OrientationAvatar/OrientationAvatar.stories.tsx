@@ -4,8 +4,13 @@ import personAvatar from "@/assets/icons/person-avatar.svg";
 import { AVATAR_DEFAULT_SYMBOL } from "@/constants/avatar/avatarSymbols";
 import { ORIENTATION_PALETTE } from "@/constants/color";
 import { GLYPHS } from "@/constants/image.fixtures";
+import {
+  ORIENTATION_ICONS,
+  type OrientationIconId,
+} from "@/constants/orientation-icon/orientationIcons";
 import { AVATAR_IDENTITIES } from "@/utils/avatar/config/avatarIdentities.fixtures";
 import { readAvatarString } from "@/utils/avatar/string/readAvatarString";
+import { toOrientationIconUrl } from "@/utils/orientation/toOrientationIconUrl";
 import { OrientationAvatar } from "./OrientationAvatar";
 
 const glyphUrl = `data:image/svg+xml,${encodeURIComponent(
@@ -113,13 +118,12 @@ export const Fallback: Story = {
 };
 
 // An orientation of a quiz from the API with an avatar string, drawn from
-// it over the image: here strings the old quizzes have in place of their
+// it over the image: here strings the old quizzes got in place of their
 // icons (#542), on the colours they got (#550).
 const fromAvatarString = (text: string) =>
   readAvatarString(text, AVATAR_DEFAULT_SYMBOL);
 
-// A symbol: the ideology of freedom of 2137values, on its colour from the
-// old site.
+// A symbol: the torch, as liberalism of wyborczy-2023 has it.
 export const AvatarStringSymbol: Story = {
   args: {
     avatar: fromAvatarString("1;3;1:20"),
@@ -128,8 +132,7 @@ export const AvatarStringSymbol: Story = {
   },
 };
 
-// A symbol in place of an ideology flag: the bow tie of the Korwin ideology
-// of 600-pytan, on palette colour 35.
+// A symbol of the set: the bow tie, on palette colour 35.
 export const AvatarStringFlag: Story = {
   args: {
     avatar: fromAvatarString("1;3;1:11"),
@@ -145,4 +148,76 @@ export const AvatarStringPerson: Story = {
     color: ORIENTATION_PALETTE[12],
     size: "large",
   },
+};
+
+// An icon of the app's set (#775): the quizzes that are not official give its
+// id as the image of an ideology, and it is drawn as the identity quiz draws
+// its own icons - a white glyph, 19 px high, on the orientation's colour.
+const iconUrl = (id: OrientationIconId) => toOrientationIconUrl(id);
+
+export const Icon: Story = {
+  args: {
+    imageUrl: iconUrl("fa-arrow-trend-up"),
+    color: ORIENTATION_PALETTE[21],
+  },
+};
+
+export const IconRegular: Story = {
+  args: {
+    imageUrl: iconUrl("mp-hammer-sickle"),
+    color: ORIENTATION_PALETTE[13],
+    size: "regular",
+  },
+};
+
+export const IconLarge: Story = {
+  args: {
+    imageUrl: iconUrl("mp-tanit"),
+    color: ORIENTATION_PALETTE[36],
+    size: "large",
+  },
+};
+
+// The same idea in the identity quiz (its own glyph, left) and in the set
+// (right), at every size: the two must not be told apart.
+export const IconBesideTheIdentityQuiz: Story = {
+  render: () => (
+    <div className="flex flex-col gap-3">
+      {(["small", "pill", "regular", "card", "large"] as const).map((size) => (
+        <div key={size} className="flex items-center gap-3">
+          <OrientationAvatar
+            imageUrl={GLYPHS.progressivism}
+            color={ORIENTATION_PALETTE[21]}
+            size={size}
+          />
+          <OrientationAvatar
+            imageUrl={iconUrl("fa-arrow-trend-up")}
+            color={ORIENTATION_PALETTE[21]}
+            size={size}
+          />
+        </div>
+      ))}
+    </div>
+  ),
+};
+
+// Every icon of the set, by id, each on a colour of the palette in turn: the
+// Font Awesome ones first, then the app's own ("mp-").
+export const IconSet: Story = {
+  render: () => (
+    <ul className="grid grid-cols-[repeat(auto-fill,minmax(9rem,1fr))] gap-3">
+      {(Object.keys(ORIENTATION_ICONS) as OrientationIconId[]).map(
+        (id, index) => (
+          <li key={id} className="flex items-center gap-2 text-xs">
+            <OrientationAvatar
+              imageUrl={iconUrl(id)}
+              color={ORIENTATION_PALETTE[index % ORIENTATION_PALETTE.length]}
+              size="regular"
+            />
+            {id}
+          </li>
+        ),
+      )}
+    </ul>
+  ),
 };

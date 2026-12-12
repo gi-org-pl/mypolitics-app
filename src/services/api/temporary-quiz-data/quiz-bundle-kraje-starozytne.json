@@ -30,8 +30,7 @@
           "pl": "Ideologia dążąca do rozrostu własnego państwa kosztem innych."
         },
         "color": "27",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617790529112-Militaryzm.png",
-        "avatar": "1;3;1:27",
+        "logoUrl": "fa-chess-rook",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -45,8 +44,7 @@
           "pl": "Ideologia dążąca jedynie do obrony swojego terenu, nie zakłada ekspansji kosztem innych krajów."
         },
         "color": "8",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617790817204-Osiad%25C5%2582o%25C5%259B%25C4%2587%25202.png",
-        "avatar": "1;3;1:17",
+        "logoUrl": "fa-dove",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -60,8 +58,7 @@
           "pl": "Postawa, według której siła państwa zależy przede wszystkim od armii. Wojsko, jego wyszkolenie i uzbrojenie stawia się wyżej niż handel i gospodarkę."
         },
         "color": "40",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617790891955-Wojsko.png",
-        "avatar": "1;3;1:27",
+        "logoUrl": "fa-shield-halved",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -75,8 +72,7 @@
           "pl": "Stawianie rozwoju gospodarczego jako rzecz ważniejszą od rozwoju militarnego."
         },
         "color": "17",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617791037622-Gospodarka.png",
-        "avatar": "1;3;1:35",
+        "logoUrl": "fa-coins",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -90,8 +86,7 @@
           "pl": "Sparta, to największy wróg Aten, zawsze rywalizowali o hegemonię w Grecji."
         },
         "color": "29",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617791093313-Sparta.png",
-        "avatar": "1;3;1:27",
+        "logoUrl": "mp-lambda-shield",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -105,8 +100,7 @@
           "pl": "Ateny, starożytne mocarstwo rywalizujące ze Spartą, lecz czasem dla dobra Grecji jednoczyli się pod jednym sztandarem."
         },
         "color": "21",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617791317517-Ateny.png",
-        "avatar": "1;3;1:18",
+        "logoUrl": "fa-building-columns",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -120,8 +114,7 @@
           "pl": "Sympatia dla Rzymu - republiki, a potem imperium, które z miasta w Italii rozrosło się na cały basen Morza Śródziemnego. Jego największym rywalem w okresie republiki była Kartagina."
         },
         "color": "14",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617791167980-Rzym.png",
-        "avatar": "1;3;1:15",
+        "logoUrl": "mp-laurel-wreath",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -135,8 +128,7 @@
           "pl": "Kartagina jest uważana za śmiertelnego wroga Rzymu, która prawie doprowadziła do jego upadku."
         },
         "color": "37",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617791193972-Kartagina.png",
-        "avatar": "1;3;1:29",
+        "logoUrl": "mp-tanit",
         "explanation": null,
         "linkedOrientations": []
       }
