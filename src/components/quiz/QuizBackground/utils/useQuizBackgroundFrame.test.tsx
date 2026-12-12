@@ -171,6 +171,24 @@ describe("useQuizBackgroundFrame()", () => {
     });
   });
 
+  describe("given a band that settles much shorter than its picture", () => {
+    it("draws for its exact size once it keeps that size", () => {
+      vi.useFakeTimers();
+      const { observers } = mockResizeObserver();
+      const band = createElement(box(0, 0, 375, 1064));
+      const { result } = renderFrame(band);
+
+      resizeBand(band, observers[0], box(0, 0, 375, 783));
+      waitForRedraw();
+
+      expect(result.current.frame).toEqual({
+        width: 375,
+        height: 783,
+        safe: undefined,
+      });
+    });
+  });
+
   describe("given a band whose width changes", () => {
     it("draws for the exact new size once the width settles", () => {
       vi.useFakeTimers();
