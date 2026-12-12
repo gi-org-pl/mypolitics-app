@@ -165,6 +165,58 @@ describe("<ResultRing />", () => {
         "[&>img]:object-scale-down",
       );
     });
+
+    it("draws it on the orientation's colour, not on the dark base of a picture", () => {
+      render(
+        <ResultRing
+          confidence={60}
+          band="partial"
+          imageUrl={GLYPH_ADDRESS}
+          color="#8D99AE"
+        />,
+      );
+
+      const image = screen.getByTestId("results-header-image");
+
+      expect(image).toHaveClass("has-[>img]:bg-(--ring-image-color)");
+      expect(image).not.toHaveClass("has-[>img]:bg-gi-dark-primary");
+      expect(image.style.getPropertyValue("--ring-image-color")).toBe(
+        "#8D99AE",
+      );
+    });
+
+    it("keeps the dark base when the orientation has no colour it can draw", () => {
+      render(
+        <ResultRing
+          confidence={60}
+          band="partial"
+          imageUrl={GLYPH_ADDRESS}
+          color="url(x)"
+        />,
+      );
+
+      expect(screen.getByTestId("results-header-image")).toHaveClass(
+        "has-[>img]:bg-gi-dark-primary",
+      );
+    });
+
+    it("leaves the placeholder's base when it fails to load", () => {
+      render(
+        <ResultRing
+          confidence={60}
+          band="partial"
+          imageUrl={GLYPH_ADDRESS}
+          color="#8D99AE"
+        />,
+      );
+
+      const image = screen.getByTestId("results-header-image");
+
+      fireEvent.error(image.querySelector("img") as HTMLImageElement);
+
+      expect(image.querySelector("img")).toBeNull();
+      expect(image).toHaveClass("bg-gi-dark-ash");
+    });
   });
 
   describe("given an image that is a picture", () => {
@@ -179,6 +231,21 @@ describe("<ResultRing />", () => {
 
       expect(screen.getByTestId("results-header-image")).not.toHaveClass(
         "[&>img]:object-scale-down",
+      );
+    });
+
+    it("keeps the dark base under it, whatever the orientation's colour", () => {
+      render(
+        <ResultRing
+          confidence={60}
+          band="partial"
+          imageUrl={PORTRAIT_ADDRESS}
+          color="#8D99AE"
+        />,
+      );
+
+      expect(screen.getByTestId("results-header-image")).toHaveClass(
+        "has-[>img]:bg-gi-dark-primary",
       );
     });
   });
