@@ -9,7 +9,7 @@
 //   node scripts/quiz-bundles/check-bundle-images.mjs
 //
 // The unit test of the bundles (`quiz-bundles.test.ts`) checks the rest
-// without the network, including that every address is on the own host or in the asset library.
+// without the network, including that every address is on the own host.
 
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
