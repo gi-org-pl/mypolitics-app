@@ -324,7 +324,7 @@ describe("toQuizOrientation()", () => {
       const { imageUrl } = read({ logoUrl: " fa-landmark " });
 
       expect(imageUrl).toMatch(/^data:image\/svg\+xml,/);
-      expect(decodeURIComponent(imageUrl ?? "")).toContain('height="19"');
+      expect(decodeURIComponent(imageUrl ?? "")).toContain("<svg");
     });
 
     it("draws an id it does not know as no image", () => {

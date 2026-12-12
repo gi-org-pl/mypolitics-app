@@ -43,8 +43,8 @@ const EU_STARS = `<path fill="${COLOR}" stroke="${COLOR}" stroke-width="12" stro
   { length: 12 },
   (_, index) =>
     toStarPath(
-      256 + 200 * Math.cos((index * Math.PI) / 6),
-      256 + 200 * Math.sin((index * Math.PI) / 6),
+      256 + 194 * Math.cos((index * Math.PI) / 6),
+      256 + 194 * Math.sin((index * Math.PI) / 6),
       50,
     ),
 ).join("")}"/>`;

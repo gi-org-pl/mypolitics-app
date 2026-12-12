@@ -22,9 +22,11 @@ export type OrientationIconId =
   | keyof typeof FONT_AWESOME_ICONS
   | keyof typeof OWN_ICONS;
 
-// The height of the glyph an icon is drawn as, in CSS pixels: the height of
-// the icons of the identity quiz, so that both sit alike on every disc.
-export const ORIENTATION_ICON_HEIGHT = 19;
+// The share of a disc an icon's own shape covers, along its longer side, so
+// that it keeps the same proportion on a disc of every size - the share the
+// identity quiz's icons have on the 32 px disc of a list.
+export const ORIENTATION_ICON_FILL = 0.56;
 
-// The height of the grid both kinds of icon are drawn on.
-export const ORIENTATION_ICON_GRID = 512;
+// The size the icon's image has before a place fits it to its disc: as large
+// as the largest disc, so that fitting only ever makes it smaller.
+export const ORIENTATION_ICON_SIZE = 160;

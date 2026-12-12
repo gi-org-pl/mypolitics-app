@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 
+import { ORIENTATION_ICON_BOXES } from "@/constants/orientation-icon/orientationIconBoxes";
 import {
-  ORIENTATION_ICON_HEIGHT,
+  ORIENTATION_ICON_FILL,
+  ORIENTATION_ICON_SIZE,
   ORIENTATION_ICONS,
 } from "@/constants/orientation-icon/orientationIcons";
 import { getImageKind } from "@/utils/url/getImageKind";
@@ -20,12 +22,11 @@ describe("toOrientationIconUrl()", () => {
       expect(getImageKind(url)).toBe("glyph");
     });
 
-    it("draws it white, on its own grid, at the height of the identity quiz's icons", () => {
+    it("draws it white on a square of the size of the largest disc", () => {
       const svg = toSvg(url);
 
-      expect(svg).toContain('viewBox="0 0 640 512"');
-      expect(svg).toContain(`height="${ORIENTATION_ICON_HEIGHT}"`);
-      expect(svg).toContain('width="23.75"');
+      expect(svg).toContain(`width="${ORIENTATION_ICON_SIZE}"`);
+      expect(svg).toContain(`height="${ORIENTATION_ICON_SIZE}"`);
       expect(svg).toContain('color="#fff"');
       expect(svg).toContain('fill="currentColor"');
     });
@@ -50,7 +51,6 @@ describe("toOrientationIconUrl()", () => {
       const svg = toSvg(toOrientationIconUrl("mp-hammer-sickle"));
 
       expect(svg).toContain(ORIENTATION_ICONS["mp-hammer-sickle"].body);
-      expect(svg).toContain('viewBox="0 0 512 512"');
     });
   });
 
@@ -77,6 +77,36 @@ describe("toOrientationIconUrl()", () => {
   });
 
   describe("given every icon of the set", () => {
+    it("centres the icon's own shape on its square and gives its longer side the same share of it", () => {
+      for (const [id, [x, y, width, height]] of Object.entries(
+        ORIENTATION_ICON_BOXES,
+      )) {
+        const [left, top, side] = (
+          toSvg(toOrientationIconUrl(id)).match(/viewBox="([^"]+)"/)?.[1] ?? ""
+        )
+          .split(" ")
+          .map(Number);
+
+        expect([id, Math.abs(left + side / 2 - (x + width / 2)) < 0.2]).toEqual(
+          [id, true],
+        );
+        expect([id, Math.abs(top + side / 2 - (y + height / 2)) < 0.2]).toEqual(
+          [id, true],
+        );
+        expect([
+          id,
+          Math.abs(Math.max(width, height) / side - ORIENTATION_ICON_FILL) <
+            0.001,
+        ]).toEqual([id, true]);
+      }
+    });
+
+    it("has a box for each", () => {
+      expect(Object.keys(ORIENTATION_ICON_BOXES).sort()).toEqual(
+        Object.keys(ORIENTATION_ICONS).sort(),
+      );
+    });
+
     it("gives a well-formed SVG for each", () => {
       const parser = new DOMParser();
 
