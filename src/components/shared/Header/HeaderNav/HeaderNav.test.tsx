@@ -38,17 +38,14 @@ describe("<HeaderNav />", () => {
       ).toBeInTheDocument();
     });
 
-    it("links to debates, polls, quizzes and Edu", () => {
+    it("links to Edu, data and quizzes", () => {
       renderNav();
 
       const navigation = screen.getByRole("navigation");
 
       expect(
-        within(navigation).getByRole("link", { name: "Debaty" }),
-      ).toHaveAttribute("href", PATHS.debates);
-      expect(
-        within(navigation).getByRole("link", { name: "Sondaże" }),
-      ).toHaveAttribute("href", PATHS.polls);
+        within(navigation).getByRole("link", { name: "Dane" }),
+      ).toHaveAttribute("href", PATHS.data);
       expect(
         within(navigation).getByRole("link", { name: "Quizy" }),
       ).toHaveAttribute("href", PATHS.quizzes);
@@ -58,11 +55,11 @@ describe("<HeaderNav />", () => {
     });
   });
 
-  describe("given the polls link, which leads outside the app", () => {
+  describe("given the data link, which leads outside the app", () => {
     it("opens it in a new tab without access to the opener", () => {
       renderNav();
 
-      const link = screen.getByRole("link", { name: "Sondaże" });
+      const link = screen.getByRole("link", { name: "Dane" });
 
       expect(link).toHaveAttribute("target", "_blank");
       expect(link).toHaveAttribute("rel", "noopener noreferrer");
@@ -71,7 +68,7 @@ describe("<HeaderNav />", () => {
     it("opens the links of the app in the same tab", () => {
       renderNav();
 
-      for (const name of ["Debaty", "Quizy"]) {
+      for (const name of ["Edu", "Quizy"]) {
         expect(screen.getByRole("link", { name })).not.toHaveAttribute(
           "target",
         );
@@ -80,18 +77,18 @@ describe("<HeaderNav />", () => {
   });
 
   describe("given the bar variant", () => {
-    it("lists debates first and Edu last", () => {
+    it("lists Edu, data and quizzes", () => {
       renderNav({ variant: "bar" });
 
-      expect(getLinkNames()).toEqual(["Debaty", "Sondaże", "Quizy", "Edu"]);
+      expect(getLinkNames()).toEqual(["Edu", "Dane", "Quizy"]);
     });
   });
 
   describe("given the menu variant", () => {
-    it("lists Edu first and debates last", () => {
+    it("lists the same order as the bar", () => {
       renderNav({ variant: "menu" });
 
-      expect(getLinkNames()).toEqual(["Edu", "Quizy", "Sondaże", "Debaty"]);
+      expect(getLinkNames()).toEqual(["Edu", "Dane", "Quizy"]);
     });
   });
 

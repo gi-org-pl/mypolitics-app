@@ -97,5 +97,6 @@ export const PATHS = {
     `/admin/accounts/${encodeURIComponent(accountId)}`,
   debates: "/debates",
   polls: "https://polls.mypolitics.pl", // external
+  data: "https://data.mypolitics.pl", // external
   whitepaperPDF: "https://mypolitics.pl/static/whitepaper.pdf", // external
 } as const;

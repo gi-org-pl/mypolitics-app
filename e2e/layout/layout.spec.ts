@@ -9,9 +9,9 @@ const HOME_PATH = "/";
 const QUIZZES_PATH = "/quizzes";
 const TERMS_PATH = "/terms";
 const UNKNOWN_PATH = "/nie-ma-takiej-strony";
-const POLLS_ADDRESS = "https://polls.mypolitics.pl";
+const DATA_ADDRESS = "https://data.mypolitics.pl";
 const OPEN_MENU_NAME = "Otwórz menu nawigacji";
-const NAVIGATION_LINKS = ["Debaty", "Sondaże", "Quizy", "Edu"];
+const NAVIGATION_LINKS = ["Edu", "Dane", "Quizy"];
 const FOOTER_LINKS = ["Regulamin", "Prywatność", "O nas"];
 const NOT_FOUND_HEADING = /To jest błąd 404/;
 const TALL_WINDOW = { width: 1280, height: 1600 };
@@ -54,13 +54,13 @@ test.describe("Feature: Application shell", () => {
       await expectHeaderNavigation(page);
     });
 
-    await test.step("And the polls link leads outside the app, in a new tab", async () => {
-      const polls = page
+    await test.step("And the data link leads outside the app, in a new tab", async () => {
+      const data = page
         .getByRole("banner")
-        .getByRole("link", { name: "Sondaże" });
+        .getByRole("link", { name: "Dane" });
 
-      await expect(polls).toHaveAttribute("href", POLLS_ADDRESS);
-      await expect(polls).toHaveAttribute("target", "_blank");
+      await expect(data).toHaveAttribute("href", DATA_ADDRESS);
+      await expect(data).toHaveAttribute("target", "_blank");
     });
 
     await test.step("And they see the footer", async () => {
@@ -183,9 +183,9 @@ test.describe("Feature: Application shell", () => {
       await page.getByRole("button", { name: OPEN_MENU_NAME }).click();
     });
 
-    await test.step("Then they see the navigation links, Edu first, and the way to sign in", async () => {
+    await test.step("Then they see the navigation links, in the same order as the bar, and the way to sign in", async () => {
       await expect(menu.getByRole("link")).toHaveText([
-        ...[...NAVIGATION_LINKS].reverse(),
+        ...NAVIGATION_LINKS,
         "Zaloguj się",
       ]);
     });
