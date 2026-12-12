@@ -171,19 +171,117 @@ describe("createSurveyApiRemote()", () => {
   });
 
   describe("publish() given an admin", () => {
-    it("is refused as admin, and no survey is made", async () => {
-      const { remote, routesCalled } = setup({
-        "GET /v1/account/me": createApiReply(200, {
-          ...ACCOUNT,
-          roles: ["CREATOR", "ADMIN"],
-        }),
-      });
+    const admin = {
+      "GET /v1/account/me": createApiReply(200, {
+        ...ACCOUNT,
+        roles: ["CREATOR", "ADMIN"],
+      }),
+    };
+    const WITH_IMAGES: SurveyPayload = {
+      ...PAYLOAD,
+      fields: {
+        ...PAYLOAD.fields,
+        logoUrl: "https://cdn.example.com/logo.png",
+      },
+    };
+
+    it("is refused as admin for a draft with no copy, and no survey is made", async () => {
+      const { remote, routesCalled } = setup(admin);
 
       await expect(remote.publish(createTestDraft())).resolves.toMatchObject({
         ok: false,
         error: "admin",
       });
       expect(routesCalled()).not.toContain("POST /v1/survey");
+    });
+
+    it("is refused as admin when the copy cannot take the change in place", async () => {
+      const { remote, routesCalled } = setup(admin);
+
+      await expect(
+        remote.publish(createTestDraft(), sentLink({ status: "in_review" })),
+      ).resolves.toMatchObject({ ok: false, error: "admin" });
+      expect(routesCalled()).toEqual(["GET /v1/account/me"]);
+    });
+
+    it("updates a copy in place, with the logo and the banner", async () => {
+      vi.mocked(toSurveyPayload).mockReturnValue({
+        ok: true,
+        payload: WITH_IMAGES,
+      });
+      const { remote, requests } = setup({
+        ...admin,
+        "PATCH /v1/survey/api-old": createApiReply(200, {}),
+        "PUT /v1/survey/api-old/status": createApiReply(200, READY_FOR_REVIEW),
+      });
+
+      await expect(
+        remote.publish(createTestDraft(), sentLink()),
+      ).resolves.toMatchObject({ ok: true });
+      expect(requests.map(({ route }) => route)).not.toContain(
+        "POST /v1/survey",
+      );
+      expect(
+        requests.find(({ route }) => route === "PATCH /v1/survey/api-old")
+          ?.body,
+      ).toMatchObject({
+        logoUrl: "https://cdn.example.com/logo.png",
+        imageUrl: null,
+      });
+    });
+  });
+
+  describe("publish() given a creator and a draft with a logo and a banner", () => {
+    const WITH_IMAGES: SurveyPayload = {
+      ...PAYLOAD,
+      fields: {
+        ...PAYLOAD.fields,
+        logoUrl: "https://cdn.example.com/logo.png",
+        imageUrl: "https://cdn.example.com/banner.png",
+      },
+    };
+
+    it("sends a new survey without them", async () => {
+      vi.mocked(toSurveyPayload).mockReturnValue({
+        ok: true,
+        payload: WITH_IMAGES,
+      });
+      const { remote, requests } = setup();
+
+      await remote.publish(createTestDraft());
+
+      const created = requests.find(({ route }) => route === "POST /v1/survey");
+
+      expect(created?.body).not.toHaveProperty("logoUrl");
+      expect(created?.body).not.toHaveProperty("imageUrl");
+    });
+
+    it("updates a copy without writing the images, not even as null", async () => {
+      vi.mocked(toSurveyPayload).mockReturnValue({
+        ok: true,
+        payload: WITH_IMAGES,
+      });
+      const { remote, requests } = setup({
+        "PATCH /v1/survey/api-old": createApiReply(200, {}),
+        "PUT /v1/survey/api-old/status": createApiReply(200, READY_FOR_REVIEW),
+      });
+
+      await remote.publish(
+        createTestDraft(),
+        sentLink({
+          sent: {
+            ...PAYLOAD,
+            fields: { ...PAYLOAD.fields, title: { pl: "Inny" } },
+          },
+        }),
+      );
+
+      const patched = requests.find(
+        ({ route }) => route === "PATCH /v1/survey/api-old",
+      );
+
+      expect(patched?.body).not.toHaveProperty("logoUrl");
+      expect(patched?.body).not.toHaveProperty("imageUrl");
     });
   });
 

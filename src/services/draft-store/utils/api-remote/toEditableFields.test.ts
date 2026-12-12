@@ -41,4 +41,14 @@ describe("toEditableFields()", () => {
       });
     });
   });
+
+  describe("given no right to the images", () => {
+    it("leaves the logo and the banner out, not even as null", () => {
+      const sent = toEditableFields(FIELDS, false);
+
+      expect(sent).not.toHaveProperty("logoUrl");
+      expect(sent).not.toHaveProperty("imageUrl");
+      expect(sent).toMatchObject({ title: { pl: "Tytuł" } });
+    });
+  });
 });

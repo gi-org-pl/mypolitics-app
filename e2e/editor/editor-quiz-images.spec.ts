@@ -8,7 +8,7 @@ import {
   READY_DRAFT_ID,
   readyDraft,
 } from "./draft.fixture";
-import { mockPublishApi } from "./mockPublishApi";
+import { mockPublishApi, SURVEY_ID } from "./mockPublishApi";
 import { seedDrafts } from "./seedDrafts";
 
 startWithDecidedConsent();
@@ -30,6 +30,14 @@ const openReadyDraft = async (page: Page) => {
   await expect(
     page.getByRole("textbox", { name: "Tytuł quizu", exact: true }),
   ).toHaveValue(DRAFT_TITLE);
+};
+
+const sendForReview = async (page: Page) => {
+  await page.getByRole("button", { name: "Wyślij do sprawdzenia" }).click();
+  await page
+    .getByRole("dialog", { name: "Wysłać quiz do sprawdzenia?" })
+    .getByRole("button", { name: "Wyślij do sprawdzenia" })
+    .click();
 };
 
 test.describe("Feature: Logo and banner of a quiz", () => {
@@ -96,5 +104,55 @@ test.describe("Feature: Logo and banner of a quiz", () => {
     await expect(
       page.getByRole("textbox", { name: "Logo (opcjonalnie)" }),
     ).toHaveCount(0);
+  });
+
+  test("Scenario: An admin edits the logo of a draft that is linked to a survey and it reaches the API", async ({
+    page,
+  }) => {
+    const api = await mockPublishApi(page);
+    await serveImages(page);
+
+    await test.step("Given a quiz a creator sent and withdrew, so its draft is linked to a survey", async () => {
+      await openReadyDraft(page);
+      await sendForReview(page);
+      await expect(page.getByText("Quiz czeka na sprawdzenie")).toBeVisible();
+      await page.getByRole("button", { name: "Wycofaj, aby edytować" }).click();
+      await page
+        .getByRole("dialog", { name: "Wycofać quiz ze sprawdzania?" })
+        .getByRole("button", { name: "Wycofaj", exact: true })
+        .click();
+      await expect(
+        page.getByRole("textbox", { name: "Tytuł quizu", exact: true }),
+      ).not.toHaveAttribute("readonly", "");
+    });
+
+    await test.step("When the account is an admin who pastes a logo address and sends the draft", async () => {
+      api.setRoles(["CREATOR", "ADMIN"]);
+      await page.reload();
+      const images = page.getByRole("region", { name: "Obrazy" });
+      await images
+        .getByRole("textbox", { name: "Logo (opcjonalnie)" })
+        .fill(LOGO_ADDRESS);
+      await expect(
+        images.getByRole("img", { name: "Logo (opcjonalnie)" }),
+      ).toBeVisible();
+      await expect(page.getByRole("status").first()).toContainText("zapisano");
+      await sendForReview(page);
+    });
+
+    await test.step("Then the API changed the same survey with the logo, and made no new one", async () => {
+      await expect(page.getByText("Quiz czeka na sprawdzenie")).toBeVisible();
+      expect(
+        api.writes.filter(
+          ({ method, path }) => method === "POST" && path === "/survey",
+        ),
+      ).toHaveLength(1);
+      const patched = api.writes.find(
+        ({ method, path }) =>
+          method === "PATCH" && path === `/survey/${SURVEY_ID}`,
+      );
+
+      expect(patched?.body).toMatchObject({ logoUrl: LOGO_ADDRESS });
+    });
   });
 });
