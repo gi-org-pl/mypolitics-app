@@ -104,7 +104,7 @@ export const useSurveySession = (survey: Survey): SurveySessionApi => {
       // showing what it showed until the result takes its place.
       leave: () => {
         if (!localStore) {
-          removeStoredSession(survey.id);
+          removeStoredSession(survey);
         }
       },
       // Nothing is carried over, the checkpoint opt-out included.

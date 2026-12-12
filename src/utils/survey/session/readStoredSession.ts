@@ -4,6 +4,7 @@ import { safely } from "@/utils/function/safely";
 
 import { fitsSurveyStructure } from "./fitsSurveyStructure";
 import { getSessionStorageKey } from "./getSessionStorageKey";
+import { getSurveyRecordKey } from "./getSurveyRecordKey";
 import { parseStoredRecord } from "./parseStoredRecord";
 import { type StoredRecord, storedRecordSchema } from "./storedRecordSchema";
 import { storedSessionSchema } from "./storedSessionSchema";
@@ -20,12 +21,17 @@ interface ReadOptions {
 // The record to continue a quiz from, or nothing. The quiz is at hand, so
 // the record has to be for this very version of it: a record that cannot be
 // read, has expired, is for another version or is the quiz's no more is
-// removed, and the quiz starts over without a word. A record that an earlier
-// version of the app kept in the storage of the tab is moved to the
-// storage kept for good - but only when it names nothing the quiz does not
-// have (`fitsSurveyStructure`): it carries no fingerprint to compare, so it is
-// checked against the quiz itself, and a record that does not match starts the
-// quiz over. Only then is it stamped with the fingerprint of the quiz.
+// removed, and the quiz starts over without a word.
+//
+// The record is kept under the key of the quiz's project
+// (`getSurveyRecordKey`). Two places an earlier version of the app used are
+// read after it, and a record found there is moved under that key: the key
+// of the survey in the storage kept for good, checked like any record, and
+// the key of the survey in the storage of the tab. A record of the tab
+// carries no fingerprint to compare, so it is moved only when it names
+// nothing the quiz does not have (`fitsSurveyStructure`), and is stamped with
+// the fingerprint of the quiz then; one that does not match starts the quiz
+// over.
 export const readStoredSession = ({
   survey,
   fingerprint,
@@ -34,9 +40,11 @@ export const readStoredSession = ({
   tab,
 }: ReadOptions): StoredRecord | undefined => {
   const surveyId = survey.id;
-  const key = getSessionStorageKey(surveyId);
+  const key = getSurveyRecordKey(survey);
+  const surveyKey = getSessionStorageKey(surveyId);
+  const options = { surveyId, now, fingerprint };
   const text = local.getItem(key);
-  const record = parseStoredRecord(text, { surveyId, now, fingerprint });
+  const record = parseStoredRecord(text, options);
 
   if (record) return record;
 
@@ -45,11 +53,23 @@ export const readStoredSession = ({
     notifySurveyProgress();
   }
 
-  const tabText = tab?.getItem(key) ?? null;
+  const surveyText = surveyKey === key ? null : local.getItem(surveyKey);
+
+  if (surveyText !== null) {
+    const surveyRecord = parseStoredRecord(surveyText, options);
+
+    local.removeItem(surveyKey);
+    if (surveyRecord) local.setItem(key, surveyText);
+    notifySurveyProgress();
+
+    if (surveyRecord) return surveyRecord;
+  }
+
+  const tabText = tab?.getItem(surveyKey) ?? null;
 
   if (tabText === null) return undefined;
 
-  tab?.removeItem(key);
+  tab?.removeItem(surveyKey);
 
   const legacy = storedSessionSchema.safeParse(
     safely<unknown>(() => JSON.parse(tabText), undefined),

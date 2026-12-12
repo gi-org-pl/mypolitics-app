@@ -11,8 +11,8 @@ import { getSafeSessionStorage } from "@/utils/storage/getSafeSessionStorage";
 import { takeHandedOverAnswerInto } from "@/utils/survey/hand-over/takeHandedOverAnswerInto";
 
 import { createStampedStorage } from "./createStampedStorage";
-import { getSessionStorageKey } from "./getSessionStorageKey";
 import { getSurveyFingerprint } from "./getSurveyFingerprint";
+import { getSurveyRecordKey } from "./getSurveyRecordKey";
 import { readStoredSession } from "./readStoredSession";
 import { restoreSession } from "./restoreSession";
 
@@ -46,7 +46,7 @@ export const getSurveySessionStore = (survey: Survey): SurveySessionStore => {
 
   if (knownStore) return takeHandedOverAnswerInto(knownStore, survey);
 
-  const name = getSessionStorageKey(survey.id);
+  const name = getSurveyRecordKey(survey);
   const textStorage = getSafeLocalStorage();
   const fingerprint = getSurveyFingerprint(survey);
   const storage = textStorage
