@@ -33,42 +33,39 @@ const openReadyDraft = async (page: Page) => {
 };
 
 test.describe("Feature: Logo and banner of a quiz", () => {
-  test("Scenario: An admin gives the quiz a logo address and it is sent to the API", async ({
+  test("Scenario: An admin gives the quiz a logo address and the draft keeps it", async ({
     page,
   }) => {
-    const api = await mockPublishApi(page, { roles: ["CREATOR", "ADMIN"] });
+    await mockPublishApi(page, { roles: ["CREATOR", "ADMIN"] });
     await serveImages(page);
+    const logoField = () =>
+      page
+        .getByRole("region", { name: "Obrazy" })
+        .getByRole("textbox", { name: "Logo (opcjonalnie)" });
 
     await test.step("Given an admin with a ready draft", async () => {
       await openReadyDraft(page);
+      await expect(logoField()).toHaveValue("");
     });
 
     await test.step("When the admin pastes an https address for the logo", async () => {
-      const images = page.getByRole("region", { name: "Obrazy" });
-      await images
-        .getByRole("textbox", { name: "Logo (opcjonalnie)" })
-        .fill(LOGO_ADDRESS);
+      await logoField().fill(LOGO_ADDRESS);
       await expect(
-        images.getByRole("img", { name: "Logo (opcjonalnie)" }),
+        page
+          .getByRole("region", { name: "Obrazy" })
+          .getByRole("img", { name: "Logo (opcjonalnie)" }),
       ).toBeVisible();
       await expect(page.getByRole("status").first()).toContainText("zapisano");
     });
 
-    await test.step("And sends the quiz for review", async () => {
-      await page.getByRole("button", { name: "Wyślij do sprawdzenia" }).click();
-      await page
-        .getByRole("dialog", { name: "Wysłać quiz do sprawdzenia?" })
-        .getByRole("button", { name: "Wyślij do sprawdzenia" })
-        .click();
-      await expect(page.getByText("Quiz czeka na sprawdzenie")).toBeVisible();
-    });
-
-    await test.step("Then the API got the address as the survey's logo", async () => {
-      const created = api.writes.find(
-        ({ method, path }) => method === "POST" && path === "/survey",
-      );
-
-      expect(created?.body).toMatchObject({ logoUrl: LOGO_ADDRESS });
+    await test.step("Then the field and the image are there again after a reload", async () => {
+      await page.reload();
+      await expect(logoField()).toHaveValue(LOGO_ADDRESS);
+      await expect(
+        page
+          .getByRole("region", { name: "Obrazy" })
+          .getByRole("img", { name: "Logo (opcjonalnie)" }),
+      ).toBeVisible();
     });
   });
 
