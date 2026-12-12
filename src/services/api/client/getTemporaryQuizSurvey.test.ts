@@ -38,11 +38,11 @@ describe("getTemporaryQuizSurvey()", () => {
 
   describe("given a quiz without temporary data", () => {
     it("is not found", async () => {
-      expect(
-        await getTemporaryQuizSurvey("orientacja-seksualna", "pl"),
-      ).toEqual({
-        status: SurveyLoadStatus.NotFound,
-      });
+      expect(await getTemporaryQuizSurvey("jak-oszczedzac-wode", "pl")).toEqual(
+        {
+          status: SurveyLoadStatus.NotFound,
+        },
+      );
     });
   });
 

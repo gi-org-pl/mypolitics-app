@@ -26,6 +26,7 @@ describe("QUIZ_COMPARE_LABELS", () => {
         pl: "Z nurtem filozoficznym",
         en: "With a school of philosophy",
       },
+      "orientacja-seksualna": { pl: "Z orientacją", en: "With an orientation" },
     });
   });
 });

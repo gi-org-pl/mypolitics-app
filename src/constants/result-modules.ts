@@ -29,6 +29,7 @@ export const QUIZ_COMPARE_LABELS: Record<string, TranslatedText> = {
     pl: "Z nurtem filozoficznym",
     en: "With a school of philosophy",
   },
+  "orientacja-seksualna": { pl: "Z orientacją", en: "With an orientation" },
 };
 
 // What each module type shows, in one short line under its name where an

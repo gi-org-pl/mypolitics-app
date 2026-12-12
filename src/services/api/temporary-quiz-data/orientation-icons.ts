@@ -360,4 +360,22 @@ export const TEMPORARY_ORIENTATION_ICONS: Record<string, QuizBundleIcons> = {
       Lewica: "fa-circle-left",
     },
   },
+  // The old site drew its orientations with their flags; the icons follow
+  // the flag's motif or a common symbol of the orientation, the same for an
+  // orientation as an ideology (an axis pole) and as a party (the ranking).
+  "orientacja-seksualna": {
+    IDEOLOGY: {
+      homoseksualizm: "fa-rainbow",
+      heteroseksualizm: "fa-venus-mars",
+      biseksualizm: "fa-right-left",
+      aseksualizm: "fa-heart",
+      "Super Straight": "fa-arrow-up",
+    },
+    PARTY: {
+      homoseksualizm: "fa-rainbow",
+      heteroseksualizm: "fa-venus-mars",
+      biseksualizm: "fa-right-left",
+      aseksualizm: "fa-heart",
+    },
+  },
 };

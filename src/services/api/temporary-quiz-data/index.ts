@@ -6,6 +6,7 @@ import { TEMPORARY_EUROWYBORCZY_2024_RESULT_MODULES } from "./result-modules-eur
 import { TEMPORARY_FILOZOFICZNY_RESULT_MODULES } from "./result-modules-filozoficzny";
 import { TEMPORARY_KRAJE_STAROZYTNE_RESULT_MODULES } from "./result-modules-kraje-starozytne";
 import { TEMPORARY_MYPOLITICS_RESULT_MODULES } from "./result-modules-mypolitics";
+import { TEMPORARY_ORIENTACJA_SEKSUALNA_RESULT_MODULES } from "./result-modules-orientacja-seksualna";
 import { TEMPORARY_POLITYKA_USA_RESULT_MODULES } from "./result-modules-polityka-usa";
 import { TEMPORARY_POLSKIE_LATA_90_RESULT_MODULES } from "./result-modules-polskie-lata-90";
 import { TEMPORARY_PREFERENCJE_MUZYCZNE_RESULT_MODULES } from "./result-modules-preferencje-muzyczne";
@@ -46,6 +47,7 @@ export const TEMPORARY_RESULT_MODULE_LISTS: Record<string, OwnResultModule[]> =
     "preferencje-muzyczne": TEMPORARY_PREFERENCJE_MUZYCZNE_RESULT_MODULES,
     "test-meskosci": TEMPORARY_TEST_MESKOSCI_RESULT_MODULES,
     filozoficzny: TEMPORARY_FILOZOFICZNY_RESULT_MODULES,
+    "orientacja-seksualna": TEMPORARY_ORIENTACJA_SEKSUALNA_RESULT_MODULES,
   };
 
 // The quizzes the mock of whole quizzes serves (`TEMPORARY_MOCKED_QUIZZES`),

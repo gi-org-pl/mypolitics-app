@@ -1,0 +1,1306 @@
+{
+  "project": {
+    "name": {
+      "pl": "Test na orientację seksualną"
+    },
+    "defaultLanguage": "pl",
+    "supportedLanguages": ["pl"]
+  },
+  "survey": {
+    "title": {
+      "pl": "Test na orientację seksualną"
+    },
+    "description": {
+      "pl": "Złożony test analizujący aspekty związane z seksualnością"
+    },
+    "type": "OFFICIAL",
+    "isPublic": true,
+    "logoUrl": null,
+    "imageUrl": null,
+    "averageFinishTime": 6,
+    "categories": [],
+    "orientations": [
+      {
+        "id": "604f50f9-4cb5-45b0-8006-aae927000000",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "Super Straight"
+        },
+        "description": {
+          "pl": "\"Super Straight\" to określenie na osoby heteroseksualne, które uznają wyłącznie płeć przypisaną przy urodzeniu"
+        },
+        "color": "16",
+        "logoUrl": "fa-arrow-up",
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "604f52b6-4cb5-45b0-8006-ab26b5000000",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "homoseksualizm"
+        },
+        "description": {
+          "pl": "homoseksualizm"
+        },
+        "color": "26",
+        "logoUrl": "fa-rainbow",
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "604f52c9-4cb5-45b0-8006-ab29d7000000",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "heteroseksualizm"
+        },
+        "description": {
+          "pl": "heteroseksualizm"
+        },
+        "color": "41",
+        "logoUrl": "fa-venus-mars",
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "604f52f0-4cb5-45b0-8006-ab2dd7000000",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "aseksualizm"
+        },
+        "description": {
+          "pl": "aseksualizm"
+        },
+        "color": "24",
+        "logoUrl": "fa-heart",
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "604f5312-4cb5-45b0-8006-ab3256000000",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "biseksualizm"
+        },
+        "description": {
+          "pl": "biseksualizm"
+        },
+        "color": "22",
+        "logoUrl": "fa-right-left",
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "604f5094-4cb5-45b0-8006-aadca9000000",
+        "type": "PARTY",
+        "generalName": {
+          "pl": "homoseksualizm"
+        },
+        "description": {
+          "pl": "homoseksualizm"
+        },
+        "color": "26",
+        "logoUrl": "fa-rainbow",
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "604f50a0-4cb5-45b0-8006-aaddf9000000",
+        "type": "PARTY",
+        "generalName": {
+          "pl": "aseksualizm"
+        },
+        "description": {
+          "pl": "aseksualizm"
+        },
+        "color": "24",
+        "logoUrl": "fa-heart",
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "604f50a9-4cb5-45b0-8006-aadfa3000000",
+        "type": "PARTY",
+        "generalName": {
+          "pl": "biseksualizm"
+        },
+        "description": {
+          "pl": "biseksualizm"
+        },
+        "color": "22",
+        "logoUrl": "fa-right-left",
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "604f50b6-4cb5-45b0-8006-aae046000000",
+        "type": "PARTY",
+        "generalName": {
+          "pl": "heteroseksualizm"
+        },
+        "description": {
+          "pl": "heteroseksualizm"
+        },
+        "color": "41",
+        "logoUrl": "fa-venus-mars",
+        "explanation": null,
+        "linkedOrientations": []
+      }
+    ],
+    "questions": [
+      {
+        "id": "604f4f40-4cb5-45b0-8006-aaa9c8000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Doznałem(am) podniecenia seksualnego względem płci przeciwnej"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604f5312-4cb5-45b0-8006-ab3256000000",
+              "604f52c9-4cb5-45b0-8006-ab29d7000000",
+              "604f50b6-4cb5-45b0-8006-aae046000000",
+              "604f50a9-4cb5-45b0-8006-aadfa3000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604f5312-4cb5-45b0-8006-ab3256000000",
+              "604f52c9-4cb5-45b0-8006-ab29d7000000",
+              "604f50b6-4cb5-45b0-8006-aae046000000",
+              "604f50a9-4cb5-45b0-8006-aadfa3000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604f52b6-4cb5-45b0-8006-ab26b5000000",
+              "604f52f0-4cb5-45b0-8006-ab2dd7000000",
+              "604f50a0-4cb5-45b0-8006-aaddf9000000",
+              "604f5094-4cb5-45b0-8006-aadca9000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604f52b6-4cb5-45b0-8006-ab26b5000000",
+              "604f52f0-4cb5-45b0-8006-ab2dd7000000",
+              "604f50a0-4cb5-45b0-8006-aaddf9000000",
+              "604f5094-4cb5-45b0-8006-aadca9000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "604f4f4c-4cb5-45b0-8006-aaab03000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Marzyłem(am) o byciu w długoterminowym, romantycznym związku z płcią przeciwną"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604f52c9-4cb5-45b0-8006-ab29d7000000",
+              "604f5312-4cb5-45b0-8006-ab3256000000",
+              "604f50b6-4cb5-45b0-8006-aae046000000",
+              "604f50a9-4cb5-45b0-8006-aadfa3000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604f52c9-4cb5-45b0-8006-ab29d7000000",
+              "604f5312-4cb5-45b0-8006-ab3256000000",
+              "604f50b6-4cb5-45b0-8006-aae046000000",
+              "604f50a9-4cb5-45b0-8006-aadfa3000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604f52f0-4cb5-45b0-8006-ab2dd7000000",
+              "604f52b6-4cb5-45b0-8006-ab26b5000000",
+              "604f50a0-4cb5-45b0-8006-aaddf9000000",
+              "604f5094-4cb5-45b0-8006-aadca9000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604f52f0-4cb5-45b0-8006-ab2dd7000000",
+              "604f52b6-4cb5-45b0-8006-ab26b5000000",
+              "604f50a0-4cb5-45b0-8006-aaddf9000000",
+              "604f5094-4cb5-45b0-8006-aadca9000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "604f4f61-4cb5-45b0-8006-aaae71000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Marzyłem(am) o byciu w długoterminowym, romantycznym związku z moją płcią"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604f52b6-4cb5-45b0-8006-ab26b5000000",
+              "604f5312-4cb5-45b0-8006-ab3256000000",
+              "604f5094-4cb5-45b0-8006-aadca9000000",
+              "604f50a9-4cb5-45b0-8006-aadfa3000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604f52b6-4cb5-45b0-8006-ab26b5000000",
+              "604f5312-4cb5-45b0-8006-ab3256000000",
+              "604f5094-4cb5-45b0-8006-aadca9000000",
+              "604f50a9-4cb5-45b0-8006-aadfa3000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604f52c9-4cb5-45b0-8006-ab29d7000000",
+              "604f52f0-4cb5-45b0-8006-ab2dd7000000",
+              "604f50a0-4cb5-45b0-8006-aaddf9000000",
+              "604f50b6-4cb5-45b0-8006-aae046000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604f52c9-4cb5-45b0-8006-ab29d7000000",
+              "604f52f0-4cb5-45b0-8006-ab2dd7000000",
+              "604f50a0-4cb5-45b0-8006-aaddf9000000",
+              "604f50b6-4cb5-45b0-8006-aae046000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "604f4f72-4cb5-45b0-8006-aaaf2c000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Fantazjowałem(am) o aseksualnych pieszczotach i/lub bliskości cielesnej z moją płcią"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604f52f0-4cb5-45b0-8006-ab2dd7000000",
+              "604f52b6-4cb5-45b0-8006-ab26b5000000",
+              "604f5312-4cb5-45b0-8006-ab3256000000",
+              "604f5094-4cb5-45b0-8006-aadca9000000",
+              "604f50a0-4cb5-45b0-8006-aaddf9000000",
+              "604f50a9-4cb5-45b0-8006-aadfa3000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604f52f0-4cb5-45b0-8006-ab2dd7000000",
+              "604f52b6-4cb5-45b0-8006-ab26b5000000",
+              "604f5312-4cb5-45b0-8006-ab3256000000",
+              "604f5094-4cb5-45b0-8006-aadca9000000",
+              "604f50a0-4cb5-45b0-8006-aaddf9000000",
+              "604f50a9-4cb5-45b0-8006-aadfa3000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604f52c9-4cb5-45b0-8006-ab29d7000000",
+              "604f50b6-4cb5-45b0-8006-aae046000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604f52c9-4cb5-45b0-8006-ab29d7000000",
+              "604f50b6-4cb5-45b0-8006-aae046000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "604f4f7d-4cb5-45b0-8006-aab03f000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Chciałem(am) intymnie dotknąć mojej płci i/lub się przed nią obnażyć."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604f52b6-4cb5-45b0-8006-ab26b5000000",
+              "604f5312-4cb5-45b0-8006-ab3256000000",
+              "604f5094-4cb5-45b0-8006-aadca9000000",
+              "604f50a9-4cb5-45b0-8006-aadfa3000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604f52b6-4cb5-45b0-8006-ab26b5000000",
+              "604f5312-4cb5-45b0-8006-ab3256000000",
+              "604f5094-4cb5-45b0-8006-aadca9000000",
+              "604f50a9-4cb5-45b0-8006-aadfa3000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604f52f0-4cb5-45b0-8006-ab2dd7000000",
+              "604f52c9-4cb5-45b0-8006-ab29d7000000",
+              "604f50a0-4cb5-45b0-8006-aaddf9000000",
+              "604f50b6-4cb5-45b0-8006-aae046000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604f52f0-4cb5-45b0-8006-ab2dd7000000",
+              "604f52c9-4cb5-45b0-8006-ab29d7000000",
+              "604f50a0-4cb5-45b0-8006-aaddf9000000",
+              "604f50b6-4cb5-45b0-8006-aae046000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "604f4f97-4cb5-45b0-8006-aab3e3000000",
+        "categoryId": null,
+        "text": {
+          "pl": "W ciągu ostatnich dwóch tygodni podobały mi się osoby o przeciwnej płci niż moja."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604f5312-4cb5-45b0-8006-ab3256000000",
+              "604f52c9-4cb5-45b0-8006-ab29d7000000",
+              "604f50a9-4cb5-45b0-8006-aadfa3000000",
+              "604f50b6-4cb5-45b0-8006-aae046000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604f5312-4cb5-45b0-8006-ab3256000000",
+              "604f52c9-4cb5-45b0-8006-ab29d7000000",
+              "604f50a9-4cb5-45b0-8006-aadfa3000000",
+              "604f50b6-4cb5-45b0-8006-aae046000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604f52b6-4cb5-45b0-8006-ab26b5000000",
+              "604f52f0-4cb5-45b0-8006-ab2dd7000000",
+              "604f5094-4cb5-45b0-8006-aadca9000000",
+              "604f50a0-4cb5-45b0-8006-aaddf9000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604f52b6-4cb5-45b0-8006-ab26b5000000",
+              "604f52f0-4cb5-45b0-8006-ab2dd7000000",
+              "604f5094-4cb5-45b0-8006-aadca9000000",
+              "604f50a0-4cb5-45b0-8006-aaddf9000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "604f4fc6-4cb5-45b0-8006-aaba6c000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Czułem(am) chęć odbycia prawdziwego stosunku płciowego z osobą mojej płci"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604f52b6-4cb5-45b0-8006-ab26b5000000",
+              "604f5312-4cb5-45b0-8006-ab3256000000",
+              "604f5094-4cb5-45b0-8006-aadca9000000",
+              "604f50a9-4cb5-45b0-8006-aadfa3000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604f52b6-4cb5-45b0-8006-ab26b5000000",
+              "604f5312-4cb5-45b0-8006-ab3256000000",
+              "604f5094-4cb5-45b0-8006-aadca9000000",
+              "604f50a9-4cb5-45b0-8006-aadfa3000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604f52c9-4cb5-45b0-8006-ab29d7000000",
+              "604f52f0-4cb5-45b0-8006-ab2dd7000000",
+              "604f50a0-4cb5-45b0-8006-aaddf9000000",
+              "604f50b6-4cb5-45b0-8006-aae046000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604f52c9-4cb5-45b0-8006-ab29d7000000",
+              "604f52f0-4cb5-45b0-8006-ab2dd7000000",
+              "604f50a0-4cb5-45b0-8006-aaddf9000000",
+              "604f50b6-4cb5-45b0-8006-aae046000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "604f4fdc-4cb5-45b0-8006-aabf95000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Doznałem(am) podniecenia seksualnego względem mojej płci"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604f52b6-4cb5-45b0-8006-ab26b5000000",
+              "604f5312-4cb5-45b0-8006-ab3256000000",
+              "604f5094-4cb5-45b0-8006-aadca9000000",
+              "604f50a9-4cb5-45b0-8006-aadfa3000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604f52b6-4cb5-45b0-8006-ab26b5000000",
+              "604f5312-4cb5-45b0-8006-ab3256000000",
+              "604f5094-4cb5-45b0-8006-aadca9000000",
+              "604f50a9-4cb5-45b0-8006-aadfa3000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604f52c9-4cb5-45b0-8006-ab29d7000000",
+              "604f52f0-4cb5-45b0-8006-ab2dd7000000",
+              "604f50a0-4cb5-45b0-8006-aaddf9000000",
+              "604f50b6-4cb5-45b0-8006-aae046000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604f52c9-4cb5-45b0-8006-ab29d7000000",
+              "604f52f0-4cb5-45b0-8006-ab2dd7000000",
+              "604f50a0-4cb5-45b0-8006-aaddf9000000",
+              "604f50b6-4cb5-45b0-8006-aae046000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "604f4fea-4cb5-45b0-8006-aac19c000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Chciałem(am) intymnie dotknąć płci przeciwnej  i/lub się przed nią obnażyć."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604f5312-4cb5-45b0-8006-ab3256000000",
+              "604f52c9-4cb5-45b0-8006-ab29d7000000",
+              "604f50a9-4cb5-45b0-8006-aadfa3000000",
+              "604f50b6-4cb5-45b0-8006-aae046000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604f5312-4cb5-45b0-8006-ab3256000000",
+              "604f52c9-4cb5-45b0-8006-ab29d7000000",
+              "604f50a9-4cb5-45b0-8006-aadfa3000000",
+              "604f50b6-4cb5-45b0-8006-aae046000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604f52f0-4cb5-45b0-8006-ab2dd7000000",
+              "604f52b6-4cb5-45b0-8006-ab26b5000000",
+              "604f5094-4cb5-45b0-8006-aadca9000000",
+              "604f50a0-4cb5-45b0-8006-aaddf9000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604f52f0-4cb5-45b0-8006-ab2dd7000000",
+              "604f52b6-4cb5-45b0-8006-ab26b5000000",
+              "604f5094-4cb5-45b0-8006-aadca9000000",
+              "604f50a0-4cb5-45b0-8006-aaddf9000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "604f4ffe-4cb5-45b0-8006-aac492000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Fantazjowałem(am) o stosunku płciowym z płcią przeciwną"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604f52c9-4cb5-45b0-8006-ab29d7000000",
+              "604f5312-4cb5-45b0-8006-ab3256000000",
+              "604f50b6-4cb5-45b0-8006-aae046000000",
+              "604f50a9-4cb5-45b0-8006-aadfa3000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604f52c9-4cb5-45b0-8006-ab29d7000000",
+              "604f5312-4cb5-45b0-8006-ab3256000000",
+              "604f50b6-4cb5-45b0-8006-aae046000000",
+              "604f50a9-4cb5-45b0-8006-aadfa3000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604f52b6-4cb5-45b0-8006-ab26b5000000",
+              "604f52f0-4cb5-45b0-8006-ab2dd7000000",
+              "604f5094-4cb5-45b0-8006-aadca9000000",
+              "604f50a0-4cb5-45b0-8006-aaddf9000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604f52b6-4cb5-45b0-8006-ab26b5000000",
+              "604f52f0-4cb5-45b0-8006-ab2dd7000000",
+              "604f5094-4cb5-45b0-8006-aadca9000000",
+              "604f50a0-4cb5-45b0-8006-aaddf9000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "604f5026-4cb5-45b0-8006-aac9a0000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Czułem(am) chęć odbycia prawdziwego stosunku płciowego z osobą płci przeciwnej."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604f5312-4cb5-45b0-8006-ab3256000000",
+              "604f52c9-4cb5-45b0-8006-ab29d7000000",
+              "604f50a9-4cb5-45b0-8006-aadfa3000000",
+              "604f50b6-4cb5-45b0-8006-aae046000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604f5312-4cb5-45b0-8006-ab3256000000",
+              "604f52c9-4cb5-45b0-8006-ab29d7000000",
+              "604f50a9-4cb5-45b0-8006-aadfa3000000",
+              "604f50b6-4cb5-45b0-8006-aae046000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604f52b6-4cb5-45b0-8006-ab26b5000000",
+              "604f52f0-4cb5-45b0-8006-ab2dd7000000",
+              "604f5094-4cb5-45b0-8006-aadca9000000",
+              "604f50a0-4cb5-45b0-8006-aaddf9000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604f52b6-4cb5-45b0-8006-ab26b5000000",
+              "604f52f0-4cb5-45b0-8006-ab2dd7000000",
+              "604f5094-4cb5-45b0-8006-aadca9000000",
+              "604f50a0-4cb5-45b0-8006-aaddf9000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "604f5034-4cb5-45b0-8006-aacc8b000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Fantazjowałem(am) o stosunku płciowym z moją płcią"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604f5312-4cb5-45b0-8006-ab3256000000",
+              "604f52b6-4cb5-45b0-8006-ab26b5000000",
+              "604f5094-4cb5-45b0-8006-aadca9000000",
+              "604f50a9-4cb5-45b0-8006-aadfa3000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604f5312-4cb5-45b0-8006-ab3256000000",
+              "604f52b6-4cb5-45b0-8006-ab26b5000000",
+              "604f5094-4cb5-45b0-8006-aadca9000000",
+              "604f50a9-4cb5-45b0-8006-aadfa3000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604f52f0-4cb5-45b0-8006-ab2dd7000000",
+              "604f52c9-4cb5-45b0-8006-ab29d7000000",
+              "604f50a0-4cb5-45b0-8006-aaddf9000000",
+              "604f50b6-4cb5-45b0-8006-aae046000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604f52f0-4cb5-45b0-8006-ab2dd7000000",
+              "604f52c9-4cb5-45b0-8006-ab29d7000000",
+              "604f50a0-4cb5-45b0-8006-aaddf9000000",
+              "604f50b6-4cb5-45b0-8006-aae046000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "604f5044-4cb5-45b0-8006-aacfc5000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Podobały mi się osoby o takiej samej płci co moja"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604f52b6-4cb5-45b0-8006-ab26b5000000",
+              "604f5312-4cb5-45b0-8006-ab3256000000",
+              "604f5094-4cb5-45b0-8006-aadca9000000",
+              "604f50a9-4cb5-45b0-8006-aadfa3000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604f52b6-4cb5-45b0-8006-ab26b5000000",
+              "604f5312-4cb5-45b0-8006-ab3256000000",
+              "604f5094-4cb5-45b0-8006-aadca9000000",
+              "604f50a9-4cb5-45b0-8006-aadfa3000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604f52f0-4cb5-45b0-8006-ab2dd7000000",
+              "604f52c9-4cb5-45b0-8006-ab29d7000000",
+              "604f50a0-4cb5-45b0-8006-aaddf9000000",
+              "604f50b6-4cb5-45b0-8006-aae046000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604f52f0-4cb5-45b0-8006-ab2dd7000000",
+              "604f52c9-4cb5-45b0-8006-ab29d7000000",
+              "604f50a0-4cb5-45b0-8006-aaddf9000000",
+              "604f50b6-4cb5-45b0-8006-aae046000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "604f5054-4cb5-45b0-8006-aad181000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Fantazjowałem(am) o aseksualnych pieszczotach i/lub bliskości cielesnej z płcią przeciwną."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604f52c9-4cb5-45b0-8006-ab29d7000000",
+              "604f52f0-4cb5-45b0-8006-ab2dd7000000",
+              "604f5312-4cb5-45b0-8006-ab3256000000",
+              "604f50b6-4cb5-45b0-8006-aae046000000",
+              "604f50a0-4cb5-45b0-8006-aaddf9000000",
+              "604f50a9-4cb5-45b0-8006-aadfa3000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604f52c9-4cb5-45b0-8006-ab29d7000000",
+              "604f52f0-4cb5-45b0-8006-ab2dd7000000",
+              "604f5312-4cb5-45b0-8006-ab3256000000",
+              "604f50b6-4cb5-45b0-8006-aae046000000",
+              "604f50a0-4cb5-45b0-8006-aaddf9000000",
+              "604f50a9-4cb5-45b0-8006-aadfa3000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604f52b6-4cb5-45b0-8006-ab26b5000000",
+              "604f5094-4cb5-45b0-8006-aadca9000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604f52b6-4cb5-45b0-8006-ab26b5000000",
+              "604f5094-4cb5-45b0-8006-aadca9000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "60530201-4cb5-45b0-8006-d5fb70000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Nie mógłbym(am) być w związku z osobą trans."
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["604f50f9-4cb5-45b0-8006-aae927000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["604f50f9-4cb5-45b0-8006-aae927000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": []
+          }
+        ]
+      },
+      {
+        "id": "6053023f-4cb5-45b0-8006-d5fe17000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Płeć ma dla mnie bardzo duże znaczenie"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604f52b6-4cb5-45b0-8006-ab26b5000000",
+              "604f52c9-4cb5-45b0-8006-ab29d7000000",
+              "604f5094-4cb5-45b0-8006-aadca9000000",
+              "604f50b6-4cb5-45b0-8006-aae046000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604f52b6-4cb5-45b0-8006-ab26b5000000",
+              "604f52c9-4cb5-45b0-8006-ab29d7000000",
+              "604f5094-4cb5-45b0-8006-aadca9000000",
+              "604f50b6-4cb5-45b0-8006-aae046000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604f52f0-4cb5-45b0-8006-ab2dd7000000",
+              "604f5312-4cb5-45b0-8006-ab3256000000",
+              "604f50a0-4cb5-45b0-8006-aaddf9000000",
+              "604f50a9-4cb5-45b0-8006-aadfa3000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604f52f0-4cb5-45b0-8006-ab2dd7000000",
+              "604f5312-4cb5-45b0-8006-ab3256000000",
+              "604f50a0-4cb5-45b0-8006-aaddf9000000",
+              "604f50a9-4cb5-45b0-8006-aadfa3000000"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "6053026b-4cb5-45b0-8006-d60034000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Człowiek nie może sam decydować o swojej płci"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": ["604f50f9-4cb5-45b0-8006-aae927000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": ["604f50f9-4cb5-45b0-8006-aae927000000"]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": []
+          }
+        ]
+      },
+      {
+        "id": "605302b3-4cb5-45b0-8006-d6020a000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Głównym celem w związku jest stosunek seksualny"
+        },
+        "explanation": null,
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604f52b6-4cb5-45b0-8006-ab26b5000000",
+              "604f52c9-4cb5-45b0-8006-ab29d7000000",
+              "604f5312-4cb5-45b0-8006-ab3256000000",
+              "604f5094-4cb5-45b0-8006-aadca9000000",
+              "604f50a9-4cb5-45b0-8006-aadfa3000000",
+              "604f50b6-4cb5-45b0-8006-aae046000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604f52b6-4cb5-45b0-8006-ab26b5000000",
+              "604f52c9-4cb5-45b0-8006-ab29d7000000",
+              "604f5312-4cb5-45b0-8006-ab3256000000",
+              "604f5094-4cb5-45b0-8006-aadca9000000",
+              "604f50a9-4cb5-45b0-8006-aadfa3000000",
+              "604f50b6-4cb5-45b0-8006-aae046000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "604f52f0-4cb5-45b0-8006-ab2dd7000000",
+              "604f50a0-4cb5-45b0-8006-aaddf9000000"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "604f52f0-4cb5-45b0-8006-ab2dd7000000",
+              "604f50a0-4cb5-45b0-8006-aaddf9000000"
+            ]
+          }
+        ]
+      }
+    ],
+    "supportedLanguages": ["pl"],
+    "defaultLanguage": "pl"
+  },
+  "axes": [
+    {
+      "id": "67be1054-9b15-4750-8007-92c891000000",
+      "name": "homoseksualizm-heteroseksualizm",
+      "description": "homoseksualizm-heteroseksualizm",
+      "type": "axis",
+      "positiveOrientations": ["604f52c9-4cb5-45b0-8006-ab29d7000000"],
+      "negativeOrientations": ["604f52b6-4cb5-45b0-8006-ab26b5000000"]
+    },
+    {
+      "id": "67be1054-9b15-4750-8007-92c892000000",
+      "name": "aseksualizm-biseksualizm",
+      "description": "aseksualizm-biseksualizm",
+      "type": "axis",
+      "positiveOrientations": ["604f5312-4cb5-45b0-8006-ab3256000000"],
+      "negativeOrientations": ["604f52f0-4cb5-45b0-8006-ab2dd7000000"]
+    }
+  ],
+  "resultSections": [
+    {
+      "type": "header",
+      "position": 0,
+      "orientationIds": [
+        "604f5094-4cb5-45b0-8006-aadca9000000",
+        "604f50a0-4cb5-45b0-8006-aaddf9000000",
+        "604f50a9-4cb5-45b0-8006-aadfa3000000",
+        "604f50b6-4cb5-45b0-8006-aae046000000"
+      ],
+      "axisIds": [],
+      "config": [
+        {
+          "key": "lowMatch",
+          "value": "named"
+        }
+      ],
+      "copies": [
+        {
+          "key": "label.lowMatch",
+          "value": {
+            "pl": "Twoje odpowiedzi nie pasują wyraźnie do żadnej orientacji (mniej niż 50% zgodności).",
+            "en": "Your answers do not clearly fit any orientation (less than 50% agreement)."
+          }
+        }
+      ]
+    },
+    {
+      "type": "multi_axis",
+      "position": 1,
+      "column": "start",
+      "orientationIds": [],
+      "axisIds": [
+        "67be1054-9b15-4750-8007-92c891000000",
+        "67be1054-9b15-4750-8007-92c892000000"
+      ],
+      "copies": [
+        {
+          "key": "title",
+          "value": {
+            "pl": "Osie",
+            "en": "Axes"
+          }
+        },
+        {
+          "key": "description",
+          "value": {
+            "pl": "Każda oś pokazuje, do którego z dwóch biegunów bliżej jest Twoim odpowiedziom.",
+            "en": "Each axis shows which of its two poles your answers are closer to."
+          }
+        }
+      ]
+    },
+    {
+      "type": "horizontal_bar",
+      "position": 2,
+      "column": "end",
+      "orientationIds": [
+        "604f5094-4cb5-45b0-8006-aadca9000000",
+        "604f50a0-4cb5-45b0-8006-aaddf9000000",
+        "604f50a9-4cb5-45b0-8006-aadfa3000000",
+        "604f50b6-4cb5-45b0-8006-aae046000000"
+      ],
+      "axisIds": [],
+      "config": [
+        {
+          "key": "visibleRows",
+          "value": 2
+        }
+      ],
+      "copies": [
+        {
+          "key": "title",
+          "value": {
+            "pl": "Orientacja",
+            "en": "Orientation"
+          }
+        },
+        {
+          "key": "description",
+          "value": {
+            "pl": "Dopasowanie Twoich odpowiedzi do poszczególnych orientacji.",
+            "en": "How closely your answers match each orientation."
+          }
+        }
+      ]
+    },
+    {
+      "type": "traits",
+      "position": 3,
+      "column": "end",
+      "orientationIds": ["604f50f9-4cb5-45b0-8006-aae927000000"],
+      "axisIds": [],
+      "copies": [
+        {
+          "key": "title",
+          "value": {
+            "pl": "Cechy",
+            "en": "Traits"
+          }
+        },
+        {
+          "key": "description",
+          "value": {
+            "pl": "Cechę zdobywasz, gdy na każde pytanie, które jej dotyczy, odpowiesz zdecydowanie po jej stronie.",
+            "en": "You earn a trait when you answer every question about it firmly on its side."
+          }
+        }
+      ]
+    }
+  ]
+}
