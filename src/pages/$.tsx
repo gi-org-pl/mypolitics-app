@@ -3,6 +3,10 @@ import type { MetaArgs } from "react-router";
 import { Error404 } from "@/components/shared/Error404/Error404";
 import { NOT_FOUND_HEAD } from "@/constants/page-heads";
 import { getPageMeta } from "@/utils/document/getPageMeta";
+import { legacyQuizLoader } from "@/utils/redirects/legacyQuizLoader";
+
+// A legacy quiz address (#885) leads to the landing page of the quiz first.
+export const clientLoader = legacyQuizLoader;
 
 // An address the app has no page for: its own title, not to be indexed, and
 // no canonical address.
