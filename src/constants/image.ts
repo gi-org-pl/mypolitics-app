@@ -18,6 +18,16 @@ export const IMAGE_FIT_CLASS_NAMES: Record<ImageKind, string> = {
   glyph: "object-scale-down",
 };
 
+// The mark at the start of a chip or a pill, beside the name, by the kind of
+// its image: a glyph keeps its 32 px place and is pulled into the padding so
+// its own shape lines up; a picture is a 28 px disc, as an avatar is. Both
+// leave the gap of the chip to the name - a picture with a margin of its own
+// touched the name.
+export const PILL_IMAGE_CLASS_NAMES: Record<ImageKind, string> = {
+  glyph: "-ml-2.5 -mr-2 size-8",
+  picture: "-ml-2 size-7 rounded-full",
+};
+
 // The same for an image Athena's Avatar draws: the Avatar covers its place by
 // itself, so only a glyph needs a word.
 export const AVATAR_IMAGE_FIT_CLASS_NAMES: Record<ImageKind, string> = {
