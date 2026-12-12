@@ -146,6 +146,9 @@ export const quizBundleSchema = z
     survey: bundleSurveySchema,
     axes: z.array(bundleAxisSchema),
     resultSections: z.array(bundleResultSectionSchema),
+    // The quiz's tags, as the API stores them (`PUT /v1/survey/{id}/tags`,
+    // sent after the survey is created): its topics, then its special tags.
+    tags: z.array(z.string()),
   })
   .refine(({ survey, axes, resultSections }) => {
     const orientationIds = new Set(survey.orientations.map(({ id }) => id));

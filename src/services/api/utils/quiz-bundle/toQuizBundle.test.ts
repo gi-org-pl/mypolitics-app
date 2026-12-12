@@ -2,6 +2,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import process from "node:process";
 import { describe, expect, it } from "vitest";
+import { QUIZ_CATALOGUE } from "@/constants/quiz-catalogue";
 import { quizBundleSchema } from "@/services/api/schemas/quizBundle";
 import { TEMPORARY_RESULT_MODULE_LISTS } from "@/services/api/temporary-quiz-data";
 import { TEMPORARY_MOCKED_QUIZZES } from "@/services/api/temporary-quiz-data/mocked-quizzes";
@@ -10,6 +11,7 @@ import { TEMPORARY_ORIENTATION_COLORS } from "@/services/api/temporary-quiz-data
 import { TEMPORARY_ORIENTATION_ICONS } from "@/services/api/temporary-quiz-data/orientation-icons";
 import { TEMPORARY_QUIZ_DESCRIPTIONS } from "@/services/api/temporary-quiz-data/quiz-descriptions";
 import type { OwnResultModule } from "@/types/results";
+import { toQuizApiTags } from "@/utils/quiz-tags/toQuizApiTags";
 
 import {
   LEGACY_IDS,
@@ -33,6 +35,14 @@ const toLegacyPath = (slug: string) =>
   resolve(`${TEMPORARY_QUIZ_DATA}/legacy-${slug}.json`);
 const toBundlePath = (slug: string) =>
   resolve(`${TEMPORARY_QUIZ_DATA}/quiz-bundle-${slug}.json`);
+
+const findCatalogueEntry = (slug: string) => {
+  const entry = QUIZ_CATALOGUE.find((quiz) => quiz.slug === slug);
+
+  if (!entry) throw new Error(`No quiz ${slug} in the catalogue`);
+
+  return entry;
+};
 
 const section: OwnResultModule = {
   id: "e7a3dbe2-b263-444a-b686-f7c801c17879",
@@ -250,6 +260,7 @@ describe("toQuizBundle", () => {
         TEMPORARY_ORIENTATION_COLORS[slug],
         TEMPORARY_QUIZ_DESCRIPTIONS[slug],
         TEMPORARY_ORIENTATION_ICONS[slug],
+        toQuizApiTags(findCatalogueEntry(slug)),
       );
 
       if (isUpdate) {
