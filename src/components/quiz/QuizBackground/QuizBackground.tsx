@@ -18,11 +18,12 @@ export const QuizBackground = ({
   colors,
   mode,
   textRef,
+  intensity,
 }: QuizBackgroundProps) => {
   const { frameRef, frame, isMeasured } = useQuizBackgroundFrame(textRef);
   const background = useMemo(
-    () => getQuizBackground({ slug, colors, mode, ...frame }),
-    [slug, colors, mode, frame],
+    () => getQuizBackground({ slug, colors, mode, intensity, ...frame }),
+    [slug, colors, mode, intensity, frame],
   );
 
   return (

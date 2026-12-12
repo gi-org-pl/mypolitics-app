@@ -5,12 +5,16 @@ import { QuizLandingBandTitle } from "@/components/quiz/QuizLandingBand/QuizLand
 import { QuizStartLink } from "@/components/quiz/QuizStartLink/QuizStartLink";
 import { QUIZ_LANDING_CONTAINER_CLASS_NAME } from "@/constants/quiz-landing";
 
-import { RESULTS_BAND_CLASS_NAME } from "./ResultsQuizBand.constants";
+import {
+  RESULTS_BAND_BACKGROUND_INTENSITY,
+  RESULTS_BAND_CLASS_NAME,
+} from "./ResultsQuizBand.constants";
 import type { ResultsQuizBandProps } from "./ResultsQuizBand.types";
 
 // The slim band over a result, under the site's header: the quiz the result
 // belongs to, on the dark background of its landing page's band - the same
-// picture, colours and base - with its logo or its name on the left and the
+// picture, colours and base, the picture fainter, so the band does not draw
+// the eye from the result - with its logo or its name on the left and the
 // short start that takes it again on the right. The name is a line of text:
 // the heading of the page is the result's.
 export const ResultsQuizBand = ({
@@ -32,6 +36,7 @@ export const ResultsQuizBand = ({
         colors={colors}
         mode="dark"
         textRef={textRef}
+        intensity={RESULTS_BAND_BACKGROUND_INTENSITY}
       />
       <div
         className={`${QUIZ_LANDING_CONTAINER_CLASS_NAME} ${RESULTS_BAND_CLASS_NAME} flex items-center justify-between gap-4`}
