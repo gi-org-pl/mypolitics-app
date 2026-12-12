@@ -1,12 +1,10 @@
 import { ModuleWrapper } from "@/components/shared/ModuleWrapper/ModuleWrapper";
-
+import { sortRankedEntries } from "@/utils/result-modules/orientations/sortRankedEntries";
 import { toSingleLine } from "@/utils/text/toSingleLine";
-
 import type { HorizontalBarChartProps } from "./HorizontalBarChart.types";
 import { HorizontalBarChartCategories } from "./HorizontalBarChartCategories/HorizontalBarChartCategories";
 import { HorizontalBarChartEmpty } from "./HorizontalBarChartEmpty/HorizontalBarChartEmpty";
 import { HorizontalBarChartFlatList } from "./HorizontalBarChartFlatList/HorizontalBarChartFlatList";
-import { sortRankedEntries } from "./utils/sortRankedEntries";
 
 export const HorizontalBarChart = ({
   title,
