@@ -5,9 +5,10 @@ import type {
 } from "@/services/api/schemas/orientation";
 import type { OrientationType, QuizOrientation } from "@/types/orientation";
 import { readAvatarString } from "@/utils/avatar/string/readAvatarString";
-import { toLegacyIconId } from "@/utils/orientation/toLegacyIconId";
 import { toOrientationColor } from "@/utils/orientation/toOrientationColor";
-import { toOrientationIconUrl } from "@/utils/orientation/toOrientationIconUrl";
+import { isOrientationIconId } from "@/utils/orientation-icon/isOrientationIconId";
+import { toLegacyIconId } from "@/utils/orientation-icon/toLegacyIconId";
+import { toOrientationIconUrl } from "@/utils/orientation-icon/toOrientationIconUrl";
 import { toOwnImageUrl } from "@/utils/url/toOwnImageUrl";
 import { toWebAddress } from "@/utils/url/toWebAddress";
 
@@ -24,6 +25,14 @@ const ORIENTATION_TYPES: Record<OrientationTypeResponse, OrientationType> = {
 // an old icon it stands in for (`toLegacyIconId`), drawn for the
 // orientation's colour; or an address, read from the app's own image host
 // (`toOwnImageUrl`).
+// The icon of the set an image stands for: the id itself, or the old icon
+// file the set has an icon for.
+const toIcon = (address?: string) => {
+  const value = address?.trim();
+
+  return isOrientationIconId(value) ? value : toLegacyIconId(value);
+};
+
 const toImageUrl = (address?: string, color?: string): string | undefined =>
   toOrientationIconUrl(toLegacyIconId(address) ?? address, color) ??
   toOwnImageUrl(toWebAddress(address));
@@ -88,5 +97,6 @@ export const toQuizOrientation = (
     isHidden: packedName?.isHidden === true,
     explanation: response.explanation,
     avatar,
+    icon: imageUrlForms ? undefined : toIcon(plainImage),
   };
 };

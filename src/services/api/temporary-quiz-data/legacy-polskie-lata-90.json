@@ -52,7 +52,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615669622599-socjalis%2520logo",
+        "logoUrl": "fa-hand-fist",
         "surveyId": ""
       },
       {
@@ -77,7 +77,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615669702193-leseferys",
+        "logoUrl": "fa-money-bill-wave",
         "surveyId": ""
       },
       {
@@ -102,7 +102,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615669770136-regulacjonizm",
+        "logoUrl": "fa-sliders",
         "surveyId": ""
       },
       {
@@ -127,7 +127,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615669851969-anarcha",
+        "logoUrl": "mp-anarchy",
         "surveyId": ""
       },
       {
@@ -152,7 +152,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615669894412-10438.png",
+        "logoUrl": "fa-gavel",
         "surveyId": ""
       },
       {
@@ -177,7 +177,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615670105050-pacyfis",
+        "logoUrl": "fa-peace",
         "surveyId": ""
       },
       {
@@ -202,7 +202,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615670141196-kapitalizm",
+        "logoUrl": "fa-dollar-sign",
         "surveyId": ""
       },
       {
@@ -227,7 +227,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615670253364-militaryzm",
+        "logoUrl": "fa-jet-fighter",
         "surveyId": ""
       },
       {
@@ -252,7 +252,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615670503111-progres",
+        "logoUrl": "fa-arrow-trend-up",
         "surveyId": ""
       },
       {
@@ -277,7 +277,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615670601119-31061.png",
+        "logoUrl": "fa-hourglass-half",
         "surveyId": ""
       },
       {
@@ -302,7 +302,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615670650080-nacjonalis",
+        "logoUrl": "fa-flag",
         "surveyId": ""
       },
       {
@@ -327,7 +327,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615670723173-globalizm",
+        "logoUrl": "fa-globe",
         "surveyId": ""
       },
       {
@@ -352,7 +352,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615670984725-83541.png",
+        "logoUrl": "fa-check-to-slot",
         "surveyId": ""
       },
       {
@@ -377,7 +377,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615674251808-plan%2520balcerowicza.png",
+        "logoUrl": "fa-money-bill-trend-up",
         "surveyId": ""
       },
       {
@@ -402,7 +402,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615677310383-1200px-Flag_of_NATO.svg.png",
+        "logoUrl": "fa-compass",
         "surveyId": ""
       },
       {
@@ -427,7 +427,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615677723855-Warschauer_Pakt_470x246.png",
+        "logoUrl": "fa-star",
         "surveyId": ""
       },
       {
@@ -452,7 +452,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615680710558-globalizm",
+        "logoUrl": "fa-earth-europe",
         "surveyId": ""
       },
       {
@@ -477,7 +477,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615681085243-plan%2520balcerowicza.png",
+        "logoUrl": "fa-gun",
         "surveyId": ""
       },
       {
@@ -502,7 +502,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615714776450-Download.png",
+        "logoUrl": "fa-bolt-lightning",
         "surveyId": ""
       }
     ],
@@ -2436,7 +2436,7 @@
           "sr": null
         },
         "color": "#03a9f4",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615670984725-83541.png",
+        "logoUrl": "fa-check-to-slot",
         "description": {
           "pl": null,
           "en": null,
@@ -2458,7 +2458,7 @@
           "sr": null
         },
         "color": "#ffca18",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615674251808-plan%2520balcerowicza.png",
+        "logoUrl": "fa-money-bill-trend-up",
         "description": {
           "pl": null,
           "en": null,
@@ -2480,7 +2480,7 @@
           "sr": null
         },
         "color": "#8bc34a",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615680710558-globalizm",
+        "logoUrl": "fa-earth-europe",
         "description": {
           "pl": null,
           "en": null,
@@ -2502,7 +2502,7 @@
           "sr": null
         },
         "color": "#000000",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615714776450-Download.png",
+        "logoUrl": "fa-bolt-lightning",
         "description": {
           "pl": null,
           "en": null,
@@ -2524,7 +2524,7 @@
           "sr": null
         },
         "color": "#585858",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615681085243-plan%2520balcerowicza.png",
+        "logoUrl": "fa-gun",
         "description": {
           "pl": null,
           "en": null,

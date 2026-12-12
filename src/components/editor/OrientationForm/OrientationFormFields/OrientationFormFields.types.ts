@@ -11,6 +11,7 @@ export interface OrientationFormFieldsProps {
   isReplacingForms?: boolean;
   isWebsiteInvalid?: boolean;
   usedSymbols?: readonly string[]; // the avatar symbols of the other orientations
+  usedIcons?: readonly string[]; // the icons of the other orientations
   isPhone?: boolean;
   onChange: <Key extends keyof OrientationFormValues>(
     key: Key,

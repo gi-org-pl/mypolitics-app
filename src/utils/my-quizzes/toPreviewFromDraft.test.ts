@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { toOrientationIconUrl } from "@/utils/orientation-icon/toOrientationIconUrl";
 import { createTestDraft } from "@/utils/quiz-draft/quizDraft.fixtures";
 
 import { toPreviewFromDraft } from "./toPreviewFromDraft";
@@ -69,6 +70,31 @@ describe("toPreviewFromDraft()", () => {
         {
           imageUrl: "https://files.mypolitics.pl/frontend/b.png",
           color: undefined,
+        },
+      ]);
+    });
+  });
+
+  describe("given an orientation drawn with an icon of the app's set", () => {
+    it("draws the icon on its colour, in place of its image", () => {
+      const draft = createTestDraft();
+      const [first] = draft.orientations;
+
+      draft.orientations = [
+        {
+          ...first,
+          config: [
+            { key: "color", value: "#4E8EAC" },
+            { key: "icon", value: "fa-dove" },
+            { key: "image", value: "https://example.org/logo.png" },
+          ],
+        },
+      ];
+
+      expect(toPreviewFromDraft(draft).orientations).toEqual([
+        {
+          imageUrl: toOrientationIconUrl("fa-dove", "#4E8EAC"),
+          color: "#4E8EAC",
         },
       ]);
     });

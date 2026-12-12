@@ -2,6 +2,7 @@ import { screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { AVATAR_IDENTITIES } from "@/utils/avatar/config/avatarIdentities.fixtures";
+import { toOrientationIconUrl } from "@/utils/orientation-icon/toOrientationIconUrl";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { AvatarPreview } from "./AvatarPreview";
@@ -11,7 +12,7 @@ const { config, disc } = AVATAR_IDENTITIES[0];
 const renderPreview = () =>
   renderWithI18n(
     <AvatarPreview
-      config={config}
+      look={{ avatar: { kind: "drawing", config } }}
       color={disc}
       name="Międzynarodowy socjalista"
     />,
@@ -29,8 +30,10 @@ describe("<AvatarPreview />", () => {
       renderPreview();
 
       const sizes = screen
-        .getAllByTestId("avatar-renderer")
-        .map((avatar) => avatar.className.match(/size-\S+/)?.[0]);
+        .getAllByTestId("orientation-avatar")
+        .map(
+          (avatar) => avatar.parentElement?.className.match(/size-\S+/)?.[0],
+        );
 
       expect(sizes.slice(0, 3)).toEqual(["size-24", "size-12", "size-8"]);
       expect(screen.getByText("96")).toBeTruthy();
@@ -54,6 +57,25 @@ describe("<AvatarPreview />", () => {
       expect(screen.getByTestId("nolan-chart-map")).toBeTruthy();
       expect(screen.getAllByText("Międzynarodowy socjalista")).toHaveLength(2);
       expect(screen.getByText("72%")).toBeTruthy();
+    });
+  });
+
+  describe("given an icon", () => {
+    it("draws it on the orientation's colour in every place, the result ring too", () => {
+      const imageUrl = toOrientationIconUrl("fa-dove", "#4c75b2");
+
+      renderWithI18n(
+        <AvatarPreview look={{ imageUrl }} color="#4c75b2" name="Pacyfizm" />,
+      );
+
+      const sources = [...document.querySelectorAll("img")].map((image) =>
+        image.getAttribute("src"),
+      );
+
+      expect(
+        sources.filter((source) => source === imageUrl).length,
+      ).toBeGreaterThanOrEqual(4);
+      expect(screen.getByTestId("results-header-image")).toBeInTheDocument();
     });
   });
 });

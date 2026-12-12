@@ -168,6 +168,50 @@ describe("toOrientationRequest()", () => {
     });
   });
 
+  describe("given an icon of the app's set", () => {
+    it("sends its id as the image, in place of the image it has, and reads back as that icon", () => {
+      const request = toOrientationRequest(
+        orientation({
+          config: [
+            { key: "icon", value: "fa-dove" },
+            { key: "image", value: "https://cdn.example.com/logo.png" },
+            { key: "color", value: 2 },
+          ],
+        }),
+        languages,
+      );
+
+      expect(request.logoUrl).toEqual({ pl: "fa-dove", en: "fa-dove" });
+      expect(
+        toQuizOrientation(
+          orientationResponseSchema.parse({
+            id: ID,
+            type: "IDEOLOGY",
+            generalName: "Partia",
+            description: "Partia",
+            color: request.color,
+            logoUrl: request.logoUrl?.pl,
+          }),
+          { isOfficialQuiz: false },
+        ).icon,
+      ).toBe("fa-dove");
+    });
+
+    it("sends the image for an id the set does not have", () => {
+      expect(
+        toOrientationRequest(
+          orientation({
+            config: [
+              { key: "icon", value: "fa-no-such-icon" },
+              { key: "image", value: "https://cdn.example.com/logo.png" },
+            ],
+          }),
+          languages,
+        ).logoUrl?.pl,
+      ).toBe("https://cdn.example.com/logo.png");
+    });
+  });
+
   describe("given an image that is not a web address", () => {
     it("sends no image", () => {
       expect(

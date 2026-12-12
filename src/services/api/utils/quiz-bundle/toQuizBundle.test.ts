@@ -7,7 +7,6 @@ import { TEMPORARY_RESULT_MODULE_LISTS } from "@/services/api/temporary-quiz-dat
 import { TEMPORARY_MOCKED_QUIZZES } from "@/services/api/temporary-quiz-data/mocked-quizzes";
 import { TEMPORARY_ORIENTATION_AVATARS } from "@/services/api/temporary-quiz-data/orientation-avatars";
 import { TEMPORARY_ORIENTATION_COLORS } from "@/services/api/temporary-quiz-data/orientation-colors";
-import { TEMPORARY_ORIENTATION_ICONS } from "@/services/api/temporary-quiz-data/orientation-icons";
 import { TEMPORARY_QUIZ_DESCRIPTIONS } from "@/services/api/temporary-quiz-data/quiz-descriptions";
 import type { OwnResultModule } from "@/types/results";
 
@@ -24,7 +23,7 @@ import { toQuizBundle } from "./toQuizBundle";
 // UPDATE_QUIZ_BUNDLES=true, it writes the bundle of every mocked quiz from the
 // data of the old site (`legacy-<slug>.json`: the export of
 // quiz-conversion-bot and the effects read from the old GraphQL API), the
-// app's own list of the quiz, the avatars, icons and colours its orientations
+// app's own list of the quiz, the avatars and colours its orientations
 // get and the descriptions it and its orientations get. Without it, it checks that every committed bundle is still what its
 // sources give. All of them are temporary data, in `TEMPORARY_QUIZ_DATA`.
 const isUpdate = process.env.UPDATE_QUIZ_BUNDLES === "true";
@@ -115,15 +114,21 @@ describe("toQuizBundle", () => {
     });
   });
 
-  describe("given icons for its orientations", () => {
-    it("writes the id of each as the image of the orientation of its type and name", () => {
+  describe("given an orientation whose image is an icon of the app's set", () => {
+    it("keeps the id of the icon as its image", () => {
       const bundle = toQuizBundle(
-        legacyQuizFiles,
+        {
+          ...legacyQuizFiles,
+          quiz: {
+            ...legacyQuiz,
+            orientations: legacyQuiz.orientations.map((orientation) =>
+              orientation.generalName.pl === "Lewica"
+                ? { ...orientation, logoUrl: "mp-rose" }
+                : orientation,
+            ),
+          },
+        },
         [],
-        {},
-        {},
-        {},
-        { IDEOLOGY: { Lewica: "mp-rose" } },
       );
 
       expect(
@@ -249,7 +254,6 @@ describe("toQuizBundle", () => {
         TEMPORARY_ORIENTATION_AVATARS[slug],
         TEMPORARY_ORIENTATION_COLORS[slug],
         TEMPORARY_QUIZ_DESCRIPTIONS[slug],
-        TEMPORARY_ORIENTATION_ICONS[slug],
       );
 
       if (isUpdate) {

@@ -253,6 +253,7 @@ describe("readQuizOrientations()", () => {
         // Its old SVG icon is drawn as the icon of the set that stands in
         // for it (`LEGACY_ORIENTATION_ICONS`).
         imageUrl: expect.stringMatching(/^data:image\/svg\+xml,/),
+        icon: "mp-industry-leaf",
         description: expect.stringMatching(/^Zielona gospodarka to podejście/),
         isOfficial: false,
         isHidden: false,

@@ -7,7 +7,8 @@ import type { Orientation } from "@/types/orientation";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 import { TraitPill } from "./TraitPill";
 
-const IMAGE_URL = "https://example.com/anarchism.svg";
+// An icon the app writes into the address - a glyph.
+const IMAGE_URL = GLYPH_ADDRESS;
 const LONG_NAME =
   "Radykalizm społeczno-gospodarczy z bardzo długą nazwą autorską";
 

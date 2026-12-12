@@ -1,6 +1,6 @@
-import type { AvatarConfig } from "@/types/avatar";
+import type { OrientationDrawnLook } from "@/types/editor";
 
 export interface AvatarPreviewSizesProps {
-  config: AvatarConfig;
+  look: OrientationDrawnLook;
   color?: string;
 }

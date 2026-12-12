@@ -1,0 +1,32 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Polityka i państwo"
+msgstr "Politics and the state"
+
+msgid "Natura i klimat"
+msgstr "Nature and climate"
+
+msgid "Znaki i strzałki"
+msgstr "Signs and arrows"
+
+msgid "Społeczeństwo i ludzie"
+msgstr "Society and people"
+
+msgid "Kultura i czas wolny"
+msgstr "Culture and leisure"
+
+msgid "Świat i transport"
+msgstr "World and transport"
+
+msgid "Wartości i wiara"
+msgstr "Values and faith"
+
+msgid "Gospodarka i praca"
+msgstr "Economy and work"

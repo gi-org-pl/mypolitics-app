@@ -4,7 +4,8 @@ import type { OrientationDraft } from "@/types/quiz-draft";
 import { readAvatarKeys } from "@/utils/avatar/config/readAvatarKeys";
 import { getNameSymbol } from "@/utils/avatar/symbols/getNameSymbol";
 import { toOrientationColor } from "@/utils/orientation/toOrientationColor";
-import { toOrientationIconUrl } from "@/utils/orientation/toOrientationIconUrl";
+import { isOrientationIconId } from "@/utils/orientation-icon/isOrientationIconId";
+import { toOrientationIconUrl } from "@/utils/orientation-icon/toOrientationIconUrl";
 import { toOwnImageUrl } from "@/utils/url/toOwnImageUrl";
 
 import { readSetting } from "./readSetting";
@@ -28,6 +29,7 @@ export const toAppOrientation = (
   const image = (key: string) => toOwnImageUrl(setting(key));
   const flag = (key: string) =>
     readSetting<boolean>(orientation.config, key, "boolean");
+  const icon = setting("icon")?.trim();
   const color = toOrientationColor(
     setting("color") ??
       readSetting<number>(orientation.config, "color", "number"),
@@ -39,7 +41,7 @@ export const toAppOrientation = (
     name: text("name"),
     nameForms: toForms(text("name.m"), text("name.f")),
     // An icon of the app's set is drawn in place of the image.
-    imageUrl: toOrientationIconUrl(setting("icon"), color) ?? image("image"),
+    imageUrl: toOrientationIconUrl(icon, color) ?? image("image"),
     imageUrlForms: toForms(image("image.m"), image("image.f")),
     color,
     description: text("description"),
@@ -50,6 +52,7 @@ export const toAppOrientation = (
     isHidden: flag("hidden") ?? false,
     explanation: text("explanation"),
     linkedOrientationIds: orientation.linkedOrientationIds,
+    icon: isOrientationIconId(icon) ? icon : undefined,
     avatar: readAvatarKeys(
       orientation.config,
       getNameSymbol(text("name") ?? ""),

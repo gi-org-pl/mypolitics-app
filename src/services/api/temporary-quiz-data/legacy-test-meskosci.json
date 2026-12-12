@@ -52,7 +52,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617577617617-lily.png",
+        "logoUrl": "fa-spa",
         "surveyId": ""
       },
       {
@@ -77,7 +77,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617577590521-seks.png",
+        "logoUrl": "fa-mars-and-venus",
         "surveyId": ""
       },
       {
@@ -102,7 +102,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617449008870-control.png",
+        "logoUrl": "fa-brain",
         "surveyId": ""
       },
       {
@@ -127,7 +127,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617449175307-loss.png",
+        "logoUrl": "fa-link",
         "surveyId": ""
       },
       {
@@ -152,7 +152,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617449412747-rogacz.png",
+        "logoUrl": "mp-antlers",
         "surveyId": ""
       },
       {
@@ -177,7 +177,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617450698121-incel.png",
+        "logoUrl": "fa-heart-crack",
         "surveyId": ""
       },
       {
@@ -202,7 +202,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617451551956-white%2520knight.png",
+        "logoUrl": "fa-chess-knight",
         "surveyId": ""
       },
       {
@@ -227,7 +227,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617565253781-disrespect.png",
+        "logoUrl": "fa-thumbs-down",
         "surveyId": ""
       },
       {
@@ -252,7 +252,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617565245007-rispect.png",
+        "logoUrl": "fa-hand-holding-heart",
         "surveyId": ""
       },
       {
@@ -277,7 +277,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617568075621-masculinity.png",
+        "logoUrl": "fa-mars",
         "surveyId": ""
       },
       {
@@ -302,7 +302,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617568216761-masculinity.png",
+        "logoUrl": "fa-venus",
         "surveyId": ""
       },
       {
@@ -327,7 +327,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617576474021-gentleman.png",
+        "logoUrl": "mp-top-hat",
         "surveyId": ""
       },
       {
@@ -352,7 +352,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617653263036-fighter.png",
+        "logoUrl": "fa-hand-fist",
         "surveyId": ""
       },
       {
@@ -377,7 +377,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617653389299-pacyfista.png",
+        "logoUrl": "fa-peace",
         "surveyId": ""
       },
       {
@@ -402,7 +402,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617653599073-fetus.png",
+        "logoUrl": "fa-baby",
         "surveyId": ""
       }
     ],
@@ -1691,7 +1691,7 @@
           "sr": null
         },
         "color": "#cecdcd",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617576474021-gentleman.png",
+        "logoUrl": "mp-top-hat",
         "description": {
           "pl": "Mężczyzna przywiązany do dawnych sposobów okazywania kobietom szacunku.",
           "en": null,
@@ -1713,7 +1713,7 @@
           "sr": null
         },
         "color": "#009688",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617450698121-incel.png",
+        "logoUrl": "fa-heart-crack",
         "description": {
           "pl": "Osoba pozostająca w celibacie mimo chęci współżycia",
           "en": null,
@@ -1735,7 +1735,7 @@
           "sr": null
         },
         "color": "#000000",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617451551956-white%2520knight.png",
+        "logoUrl": "fa-chess-knight",
         "description": {
           "pl": "Osoba uważająca, że kobietom atakowanym w internecie należy udzielić pomocy i stanąć w ich obronie.",
           "en": null,
@@ -1757,7 +1757,7 @@
           "sr": null
         },
         "color": "#009688",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617449412747-rogacz.png",
+        "logoUrl": "mp-antlers",
         "description": {
           "pl": "Osoba godzi się na to, że jego partnerka będzie zdradzać go z innymi mężczyznami.",
           "en": null,
@@ -1779,7 +1779,7 @@
           "sr": null
         },
         "color": "#444444",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617653263036-fighter.png",
+        "logoUrl": "fa-hand-fist",
         "description": {
           "pl": "Człowiek, który bez strachu chodzi po ulicach i nie przechodzi na drugą stronę chodnika.",
           "en": null,
@@ -1801,7 +1801,7 @@
           "sr": null
         },
         "color": "#8bc34a",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617653389299-pacyfista.png",
+        "logoUrl": "fa-peace",
         "description": {
           "pl": "Człowiek starający się unikać starć siłowych.",
           "en": null,
@@ -1823,7 +1823,7 @@
           "sr": null
         },
         "color": "#cf9595",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617653599073-fetus.png",
+        "logoUrl": "fa-baby",
         "description": {
           "pl": "Będąc silnym stara się dbać o najsłabszych, niekoniecznie będąc przy tym socjalistą.",
           "en": null,
@@ -1841,37 +1841,37 @@
         "id": "606b56389e9c3800061cd6f1",
         "name": "Simp",
         "color": null,
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617647153757-simp.png"
+        "logoUrl": "fa-hands-praying"
       },
       {
         "id": "606b58e89e9c3800061d15e7",
         "name": "Mizogin",
         "color": null,
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617647846512-mizogin.png"
+        "logoUrl": "fa-face-angry"
       },
       {
         "id": "606b5f229e9c3800061da349",
         "name": "Galant",
         "color": null,
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617649306071-gentleman.png"
+        "logoUrl": "fa-user-tie"
       },
       {
         "id": "606b5f2c9e9c3800061da3db",
         "name": "Dres",
         "color": null,
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617649451608-Dres.png"
+        "logoUrl": "fa-dumbbell"
       },
       {
         "id": "606b65c29e9c3800061e2720",
         "name": "Spermiarz",
         "color": null,
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617651133550-spermiarz.png"
+        "logoUrl": "fa-fire-flame-curved"
       },
       {
         "id": "606b682a9e9c3800061e61eb",
         "name": "Luzak",
         "color": null,
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617651753247-calm.png"
+        "logoUrl": "fa-umbrella-beach"
       }
     ],
     "questions": [

@@ -1,3 +1,4 @@
+import type { OrientationIconId } from "@/constants/orientation-icon/orientationIcons";
 import type { AvatarValue } from "@/types/avatar";
 
 export type OrientationType =
@@ -26,6 +27,7 @@ export interface OrientationBase {
   explanation?: string;
   linkedOrientationIds?: string[];
   avatar?: AvatarValue; // an emoji or a drawing of the avatar system, from the API or the editor; wins over the image
+  icon?: OrientationIconId; // the icon of the set its image is; the image is that icon drawn (`toOrientationIconUrl`)
 }
 
 export interface QuizOrientation extends OrientationBase {

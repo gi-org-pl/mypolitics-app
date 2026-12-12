@@ -1,12 +1,12 @@
 import type { OrientationFormValues } from "@/types/editor";
 import type { QuizDraft } from "@/types/quiz-draft";
-import { isSameAvatar } from "@/utils/avatar/config/isSameAvatar";
+import { isSameOrientationLook } from "@/utils/quiz-draft/isSameOrientationLook";
 import { toOrientationFormValues } from "@/utils/quiz-draft/toOrientationFormValues";
 
 import { removeConfigValue } from "./removeConfigValue";
 import { setConfigValue } from "./setConfigValue";
 import { setCopyValue } from "./setCopyValue";
-import { setOrientationAvatar } from "./setOrientationAvatar";
+import { setOrientationLook } from "./setOrientationLook";
 import { updateEntityKeys } from "./updateEntityKeys";
 
 const TEXT_KEYS = ["name", "description", "fullDescription"] as const;
@@ -17,8 +17,11 @@ const GENDERED_NAME_KEYS = new Set(["name.m", "name.f"]);
 // else: keys the form does not show stay as they are. A new name replaces
 // the masculine and feminine forms of that language too (an import brings
 // them), so the taker sees the new name. An empty website removes it. A
-// changed avatar replaces the avatar keys; one left as it opened writes
-// nothing, so an image or an emoji the orientation is drawn with stays.
+// changed look is written (`setOrientationLook`); one left as it opened
+// writes nothing, so an image or an emoji the orientation is drawn with
+// stays - except an icon the orientation does not store yet (an emblem it
+// opened as an icon, or an icon following the name), which is written, so
+// the app draws what the form showed.
 export const updateOrientation = (
   draft: QuizDraft,
   id: string,
@@ -69,8 +72,8 @@ export const updateOrientation = (
         : setConfigValue(next, ref, "website", values.website.trim());
   }
 
-  if (!isSameAvatar(values.avatar, before.avatar)) {
-    next = setOrientationAvatar(next, id, values.avatar);
+  if (!isSameOrientationLook(values, before, orientation.config)) {
+    next = setOrientationLook(next, id, values);
   }
 
   return next;

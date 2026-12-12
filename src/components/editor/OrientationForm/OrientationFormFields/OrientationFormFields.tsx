@@ -32,6 +32,7 @@ export const OrientationFormFields = ({
   isReplacingForms,
   isWebsiteInvalid = false,
   usedSymbols,
+  usedIcons,
   isPhone,
   onChange,
 }: OrientationFormFieldsProps) => {
@@ -69,10 +70,11 @@ export const OrientationFormFields = ({
         idPrefix={idPrefix}
         name={values.name}
         color={values.color}
-        avatar={values.avatar}
+        look={values}
         usedSymbols={usedSymbols}
+        usedIcons={usedIcons}
         className={ORIENTATION_AVATAR_PLACE_CLASS_NAME}
-        onChange={(avatar) => onChange("avatar", avatar)}
+        onChange={(key, value) => onChange(key, value)}
       />
       <OrientationFormField label={t`Krótki opis`} htmlFor={id("description")}>
         <div className={EDITOR_TEXT_AREA_WRAPPER_CLASS_NAME}>

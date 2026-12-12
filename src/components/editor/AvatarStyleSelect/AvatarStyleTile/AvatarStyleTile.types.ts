@@ -1,9 +1,9 @@
-import type { AvatarConfig, AvatarStyle } from "@/types/avatar";
+import type { OrientationDrawnLook } from "@/types/editor";
 
 export interface AvatarStyleTileProps {
-  style: AvatarStyle; // the style of this tile
-  label: string; // the style's name
-  config: AvatarConfig; // the orientation's avatar, drawn here in this tile's style
+  value: string; // the choice this tile stands for
+  label: string; // the choice's name
+  look: OrientationDrawnLook; // the orientation as this choice draws it
   color?: string; // the orientation colour
   isChosen: boolean;
 }

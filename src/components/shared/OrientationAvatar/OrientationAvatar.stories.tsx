@@ -10,7 +10,7 @@ import {
 } from "@/constants/orientation-icon/orientationIcons";
 import { AVATAR_IDENTITIES } from "@/utils/avatar/config/avatarIdentities.fixtures";
 import { readAvatarString } from "@/utils/avatar/string/readAvatarString";
-import { toOrientationIconUrl } from "@/utils/orientation/toOrientationIconUrl";
+import { toOrientationIconUrl } from "@/utils/orientation-icon/toOrientationIconUrl";
 import { OrientationAvatar } from "./OrientationAvatar";
 
 const glyphUrl = `data:image/svg+xml,${encodeURIComponent(

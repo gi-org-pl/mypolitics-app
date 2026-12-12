@@ -20,7 +20,8 @@ const pick = <Value>(
 // One orientation, read in every language, as an orientation of the draft.
 // What old quizzes pack into text - the two forms of a name and an image, a
 // slogan, a website, the hidden and official marks - is already unpacked by
-// the app's reading and becomes keys, and so does an avatar the API sends.
+// the app's reading and becomes keys, and so do an avatar and an icon of the
+// set the API sends.
 export const toDraftOrientation = (
   byLanguage: Readonly<Record<string, QuizOrientation>>,
   defaultLang: string,
@@ -37,7 +38,10 @@ export const toDraftOrientation = (
       ...toConfig({
         color: orientation.color,
         website: orientation.websiteUrl,
-        image: orientation.imageUrl,
+        // An icon of the set is kept as its id; its image is only its
+        // drawing.
+        icon: orientation.icon,
+        image: orientation.icon ? undefined : orientation.imageUrl,
         "image.m": orientation.imageUrlForms?.masculine,
         "image.f": orientation.imageUrlForms?.feminine,
         hidden: orientation.isHidden || undefined,

@@ -7,6 +7,7 @@ export interface OrientationFormProps {
   hasGenderedForms?: boolean; // it has a masculine and a feminine name: a new name replaces both
   takenNames?: readonly string[]; // the names of the quiz's other orientations
   usedSymbols?: readonly string[]; // the avatar symbols of the quiz's other orientations, marked in the symbol picker
+  usedIcons?: readonly string[]; // the icons of the quiz's other orientations, marked in the icon picker
   uses?: OrientationUses; // where it is used, for the delete confirmation
   isPhone?: boolean; // one column over the whole screen; the colours in a sheet
   onSubmit: (values: OrientationFormValues) => void;

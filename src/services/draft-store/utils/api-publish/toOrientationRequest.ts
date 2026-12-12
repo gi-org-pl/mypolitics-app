@@ -7,6 +7,7 @@ import type {
   ApiOrientationRequest,
   ApiOrientationType,
 } from "@/types/survey-publish";
+import { isOrientationIconId } from "@/utils/orientation-icon/isOrientationIconId";
 import { readConfig } from "@/utils/quiz-draft/keys/readConfig";
 import { readSetting } from "@/utils/quiz-draft/to-app/readSetting";
 import { toWebAddress } from "@/utils/url/toWebAddress";
@@ -33,7 +34,9 @@ const FALLBACK_COLOR = ORIENTATION_PALETTE[ORIENTATION_COLOR_ORDER[0] - 1];
 // An orientation as the API takes it. What the API has no field for is packed
 // as JSON into the fields the app unpacks (`toQuizOrientation`): the name's
 // forms, slogan, website and marks into `generalName`, both descriptions into
-// `description`, the images' forms into `logoUrl`. The avatar stays local.
+// `description`, the images' forms into `logoUrl`. An icon of the set is sent
+// as its id in `logoUrl`, in place of an image - the app reads it back as the
+// icon (`toQuizOrientation`). The avatar stays local.
 export const toOrientationRequest = (
   orientation: OrientationDraft,
   languages: QuizDraft["languages"],
@@ -50,9 +53,15 @@ export const toOrientationRequest = (
   const name = (lang: string) =>
     text("name", lang) ?? text("name.m", lang) ?? text("name.f", lang) ?? "";
 
+  const icon = readSetting<string>(
+    orientation.config,
+    "icon",
+    "string",
+  )?.trim();
   const imageForms = { m: address("image.m"), f: address("image.f") };
-  const image =
-    imageForms.m || imageForms.f
+  const image = isOrientationIconId(icon)
+    ? icon
+    : imageForms.m || imageForms.f
       ? JSON.stringify(imageForms)
       : address("image");
 

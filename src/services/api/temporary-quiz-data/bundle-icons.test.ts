@@ -6,13 +6,13 @@ import {
   type QuizBundle,
   quizBundleSchema,
 } from "@/services/api/schemas/quizBundle";
-import { toOrientationIconUrl } from "@/utils/orientation/toOrientationIconUrl";
+import { isOrientationIconId } from "@/utils/orientation-icon/isOrientationIconId";
 
 import { TEMPORARY_MOCKED_QUIZZES } from "./mocked-quizzes";
-import { TEMPORARY_ORIENTATION_ICONS } from "./orientation-icons";
 
-// The icons the old quizzes get in place of the old site's pictures (#775),
-// as the committed bundles carry them.
+// The icons the old quizzes get in place of the old site's pictures (#775):
+// the id of each is the orientation's image in the quiz's own data
+// (`legacy-<slug>.json`, so its bundle) - no code names them.
 
 const readBundle = (slug: string): QuizBundle =>
   quizBundleSchema.parse(
@@ -25,9 +25,6 @@ const readBundle = (slug: string): QuizBundle =>
       ),
     ),
   );
-
-// The quizzes in the API: their icons come from the API (`toLegacyIconId`).
-const API_QUIZZES = ["mypolitics", "prezydencki2025"];
 
 // By quiz: how many orientations keep their picture - only parties and
 // people, by their logos and photos.
@@ -44,40 +41,24 @@ const KEPT_PICTURES: Record<string, number> = {
   "wyborczy-2023": 6,
 };
 
-describe("TEMPORARY_ORIENTATION_ICONS", () => {
-  it("names only mocked quizzes - the ones in the API get theirs from it", () => {
-    const slugs = Object.keys(TEMPORARY_ORIENTATION_ICONS);
-
-    expect(
-      slugs.filter((slug) => !Object.hasOwn(TEMPORARY_MOCKED_QUIZZES, slug)),
-    ).toEqual([]);
-    expect(slugs.filter((slug) => API_QUIZZES.includes(slug))).toEqual([]);
-    expect([...slugs].sort()).toEqual(Object.keys(KEPT_PICTURES).sort());
+describe("the icons of the mocked quizzes", () => {
+  it("are checked for every mocked quiz", () => {
+    expect(Object.keys(KEPT_PICTURES).sort()).toEqual(
+      Object.keys(TEMPORARY_MOCKED_QUIZZES)
+        .filter((slug) => slug !== "warszawski-radar-wyborczy")
+        .sort(),
+    );
   });
 
-  describe.each(Object.keys(TEMPORARY_ORIENTATION_ICONS))(
+  describe.each(Object.keys(KEPT_PICTURES))(
     "given the bundle of the quiz %s",
     (slug) => {
       const bundle = readBundle(slug);
       const { orientations } = bundle.survey;
-      const icons = TEMPORARY_ORIENTATION_ICONS[slug];
-      const iconOf = (type: keyof typeof icons, name?: string) =>
-        name === undefined ? undefined : icons[type]?.[name];
 
-      it("holds the id of its icon as the image of every orientation given one, drawn as that icon", () => {
-        for (const { type, generalName, logoUrl } of orientations) {
-          const icon = iconOf(type, generalName.pl);
-
-          if (icon === undefined) continue;
-
-          expect([generalName.pl, logoUrl]).toEqual([generalName.pl, icon]);
-          expect(toOrientationIconUrl(logoUrl ?? "")).toBeDefined();
-        }
-      });
-
-      it("draws every ideology with an icon, and keeps only the pictures of parties and people", () => {
+      it("draws every ideology with an icon of the set, and keeps only the pictures of parties and people", () => {
         const kept = orientations.filter(
-          ({ type, generalName }) => iconOf(type, generalName.pl) === undefined,
+          ({ logoUrl }) => !isOrientationIconId(logoUrl),
         );
 
         expect(kept.filter(({ type }) => type !== "PARTY")).toEqual([]);

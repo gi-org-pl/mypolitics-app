@@ -52,7 +52,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634660893-boomeryzm.png",
+        "logoUrl": "fa-glasses",
         "surveyId": ""
       },
       {
@@ -77,7 +77,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634671648-zoomeryzm.png",
+        "logoUrl": "fa-headphones",
         "surveyId": ""
       },
       {
@@ -102,7 +102,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634681215-patriotyzm.png",
+        "logoUrl": "fa-flag",
         "surveyId": ""
       },
       {
@@ -127,7 +127,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634689338-internacjonalizm.png",
+        "logoUrl": "fa-globe",
         "surveyId": ""
       },
       {
@@ -152,7 +152,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634699622-radi%25C3%25B3wkowizm.png",
+        "logoUrl": "fa-radio",
         "surveyId": ""
       },
       {
@@ -177,7 +177,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634708476-koneseryzm.png",
+        "logoUrl": "fa-magnifying-glass",
         "surveyId": ""
       },
       {
@@ -202,7 +202,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634716700-klasycyzm.png",
+        "logoUrl": "mp-treble-clef",
         "surveyId": ""
       },
       {
@@ -227,7 +227,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634725801-nowomuzycyzm.png",
+        "logoUrl": "fa-wave-square",
         "surveyId": ""
       },
       {
@@ -252,7 +252,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634734894-umcyumcyzm.png",
+        "logoUrl": "fa-drum",
         "surveyId": ""
       },
       {
@@ -277,7 +277,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634744359-Chillizm.png",
+        "logoUrl": "fa-couch",
         "surveyId": ""
       },
       {
@@ -302,7 +302,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "",
+        "logoUrl": "fa-champagne-glasses",
         "surveyId": ""
       },
       {
@@ -327,7 +327,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634755427-cz%25C4%2599stos%25C5%2582uchacyzm.png",
+        "logoUrl": "fa-music",
         "surveyId": ""
       },
       {
@@ -352,7 +352,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617634763660-rzadkos%25C5%2582uchacyzm.png",
+        "logoUrl": "mp-music-slash",
         "surveyId": ""
       },
       {
@@ -377,7 +377,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "",
+        "logoUrl": "fa-person-military-rifle",
         "surveyId": ""
       },
       {
@@ -402,7 +402,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "",
+        "logoUrl": "mp-cassette",
         "surveyId": ""
       },
       {
@@ -427,7 +427,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "",
+        "logoUrl": "fa-record-vinyl",
         "surveyId": ""
       },
       {
@@ -452,7 +452,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "",
+        "logoUrl": "fa-microphone-lines",
         "surveyId": ""
       }
     ],
@@ -2035,7 +2035,7 @@
           "sr": null
         },
         "color": "#f44336",
-        "logoUrl": "",
+        "logoUrl": "fa-champagne-glasses",
         "description": {
           "pl": "Discopolowiec - to mówi samo za siebie.",
           "en": null,
@@ -2057,7 +2057,7 @@
           "sr": null
         },
         "color": "#000000",
-        "logoUrl": "",
+        "logoUrl": "fa-person-military-rifle",
         "description": {
           "pl": "Wojownik to cecha osoby, która woli pieśni wojskowe niż normalną muzykę.",
           "en": null,
@@ -2079,7 +2079,7 @@
           "sr": null
         },
         "color": "#607d8b",
-        "logoUrl": "",
+        "logoUrl": "mp-cassette",
         "description": {
           "pl": "Kaseciarz to cecha osób, które mają kasety z piosenkami ich ulubionych artystów.",
           "en": null,
@@ -2101,7 +2101,7 @@
           "sr": null
         },
         "color": "#3f51b5",
-        "logoUrl": "",
+        "logoUrl": "fa-record-vinyl",
         "description": {
           "pl": "Kolekcjoner to cecha bezgranicznego fana. Jeździ na koncerty, zbiera płyty i plakaty.",
           "en": null,
@@ -2123,7 +2123,7 @@
           "sr": null
         },
         "color": "#9c27b0",
-        "logoUrl": "",
+        "logoUrl": "fa-microphone-lines",
         "description": {
           "pl": "K-Popiara to cecha osób, które słuchają K-Popu",
           "en": null,

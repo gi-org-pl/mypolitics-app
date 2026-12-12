@@ -7,8 +7,10 @@ import { GlossaryContext } from "@/utils/glossary/glossaryContext";
 import { OrientationForm } from "./OrientationForm";
 import {
   EDITED_ORIENTATION_VALUES,
+  ICON_ORIENTATION_VALUES,
   NEW_ORIENTATION_VALUES,
   ORIENTATION_USES,
+  OWN_IMAGE_ORIENTATION_VALUES,
   SILHOUETTE_ORIENTATION_VALUES,
 } from "./OrientationForm.fixtures";
 import type { OrientationFormProps } from "./OrientationForm.types";
@@ -81,6 +83,21 @@ export const Silhouette: Story = {
   },
 };
 
+// An orientation drawn with an icon of the set, the icons of the others
+// faded.
+export const Icon: Story = {
+  args: {
+    initialValues: ICON_ORIENTATION_VALUES,
+    usedIcons: ["fa-peace", "fa-scale-balanced"],
+  },
+};
+
+// A party imported with its own logo: the logo stays until another tile is
+// chosen.
+export const OwnImage: Story = {
+  args: { initialValues: OWN_IMAGE_ORIENTATION_VALUES },
+};
+
 export const RenameWithGenderedForms: Story = {
   args: { hasGenderedForms: true },
   play: async () => {
@@ -132,5 +149,10 @@ export const PhoneColourChoice: Story = {
 };
 
 export const PhoneEdit: Story = {
+  globals: PHONE,
+};
+
+export const PhoneIcon: Story = {
+  args: Icon.args,
   globals: PHONE,
 };

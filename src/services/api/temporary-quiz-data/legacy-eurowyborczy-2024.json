@@ -52,7 +52,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-pro_euro_762c7f1d08.png",
+        "logoUrl": "fa-euro-sign",
         "surveyId": ""
       },
       {
@@ -77,7 +77,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-anty_euro_f4e4da13d0.png",
+        "logoUrl": "mp-euro-slash",
         "surveyId": ""
       },
       {
@@ -102,7 +102,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-federacja_c96aac7bff.png",
+        "logoUrl": "mp-eu-stars",
         "surveyId": ""
       },
       {
@@ -127,7 +127,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-paneuropeizm_9e054c64de.png",
+        "logoUrl": "mp-paneuropean",
         "surveyId": ""
       },
       {
@@ -152,7 +152,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-eurosceptyzm_8a826bb682.png",
+        "logoUrl": "mp-eu-stars-slash",
         "surveyId": ""
       }
     ],
@@ -992,7 +992,7 @@
           "sr": null
         },
         "color": "#03a9f4",
-        "logoUrl": "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-paneuropeizm_9e054c64de.png",
+        "logoUrl": "mp-paneuropean",
         "description": {
           "pl": null,
           "en": null,
@@ -1014,7 +1014,7 @@
           "sr": null
         },
         "color": "#f44336",
-        "logoUrl": "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-anty_euro_f4e4da13d0.png",
+        "logoUrl": "mp-euro-slash",
         "description": {
           "pl": null,
           "en": null,
@@ -1036,7 +1036,7 @@
           "sr": null
         },
         "color": "#d7c314",
-        "logoUrl": "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-pro_euro_762c7f1d08.png",
+        "logoUrl": "fa-euro-sign",
         "description": {
           "pl": null,
           "en": null,

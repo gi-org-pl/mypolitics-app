@@ -2,22 +2,14 @@ import { isVectorImage } from "./isVectorImage";
 
 describe("isVectorImage()", () => {
   describe("given the address of an SVG file", () => {
-    it("returns true", () => {
+    it("returns false: an external SVG is a picture, not an icon (#250)", () => {
       expect(
         isVectorImage(
           "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/progresywizm.svg",
         ),
-      ).toBe(true);
-      expect(isVectorImage("/icons/arrow.svg")).toBe(true);
-    });
-
-    it("ignores the case of the extension, and the space around the address", () => {
-      expect(isVectorImage("  https://example.com/ICON.SVG\n")).toBe(true);
-    });
-
-    it("ignores a query and a fragment after the file name", () => {
-      expect(isVectorImage("https://example.com/icon.svg?v=2")).toBe(true);
-      expect(isVectorImage("https://example.com/icon.svg#glyph")).toBe(true);
+      ).toBe(false);
+      expect(isVectorImage("/icons/arrow.svg")).toBe(false);
+      expect(isVectorImage("https://example.com/icon.svg?v=2")).toBe(false);
     });
   });
 
@@ -25,6 +17,10 @@ describe("isVectorImage()", () => {
     it("returns true", () => {
       expect(isVectorImage("data:image/svg+xml,%3Csvg/%3E")).toBe(true);
       expect(isVectorImage("data:image/svg+xml;base64,PHN2Zy8+")).toBe(true);
+    });
+
+    it("ignores the space around the address", () => {
+      expect(isVectorImage("  data:image/svg+xml,%3Csvg/%3E\n")).toBe(true);
     });
   });
 

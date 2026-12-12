@@ -26,7 +26,7 @@ const renderSection = (props: Partial<OrientationAvatarSectionProps> = {}) => {
         idPrefix="form"
         name="Niskie podatki"
         color={22}
-        avatar={FIGURE}
+        look={{ look: "avatar", avatar: FIGURE, icon: "" }}
         onChange={onChange}
         {...props}
       />
@@ -36,96 +36,133 @@ const renderSection = (props: Partial<OrientationAvatarSectionProps> = {}) => {
   return { onChange, openGlossary };
 };
 
-const symbolGrid = () => screen.getByRole("group", { name: "Symbole" });
+const radioNames = () =>
+  within(screen.getByRole("radiogroup", { name: "Awatar" }))
+    .getAllByRole("radio")
+    .map((radio) => radio.closest("label")?.textContent);
+
+const previewImage = () =>
+  screen
+    .getByRole("img", { name: "Podgląd awatara" })
+    .querySelector("img")
+    ?.getAttribute("src") ?? "";
 
 describe("<OrientationAvatarSection />", () => {
   describe("given an avatar of style 01", () => {
-    it("shows the style tiles, the preview, the look of the figure and the symbols", () => {
+    it("shows the tiles of the look, the preview, and the figure's parts and symbols", () => {
       renderSection();
 
       expect(
         screen.getByRole("region", { name: "Awatar" }),
       ).toBeInTheDocument();
-      expect(
-        screen.getByRole("radiogroup", { name: "Awatar" }),
-      ).toBeInTheDocument();
+      expect(radioNames()).toEqual(["Postać", "Sylwetka", "Ikona"]);
       expect(screen.getByRole("radio", { name: "Postać" })).toBeChecked();
       expect(
         screen.getByRole("img", { name: "Podgląd awatara" }),
       ).toBeInTheDocument();
       expect(screen.getByText("Wygląd postaci")).toBeInTheDocument();
-      expect(screen.getByText("64")).toBeInTheDocument();
       expect(
         screen.getByRole("searchbox", { name: "Szukaj symbolu" }),
       ).toBeInTheDocument();
+      expect(
+        screen.queryByRole("searchbox", { name: "Szukaj ikony" }),
+      ).not.toBeInTheDocument();
     });
 
-    it("opens the glossary on Awatar and on Symbol", () => {
+    it("opens the glossary on Awatar", () => {
       const { openGlossary } = renderSection();
 
       fireEvent.click(screen.getByRole("button", { name: "Awatar" }));
-      fireEvent.click(screen.getByRole("button", { name: "Symbol" }));
 
-      expect(openGlossary).toHaveBeenNthCalledWith(1, "avatar");
-      expect(openGlossary).toHaveBeenNthCalledWith(2, "symbol");
+      expect(openGlossary).toHaveBeenCalledWith("avatar");
     });
   });
 
-  describe("given the emblem (05)", () => {
-    it("shows no look of the figure", () => {
-      renderSection({ avatar: { ...FIGURE, style: "05" } });
+  describe("given an icon", () => {
+    it("shows the icon picker in place of the figure's parts, and previews the icon on the orientation's colour", () => {
+      renderSection({
+        look: { look: "icon", avatar: FIGURE, icon: "fa-dove" },
+      });
 
+      expect(screen.getByRole("radio", { name: "Ikona" })).toBeChecked();
       expect(screen.queryByText("Wygląd postaci")).not.toBeInTheDocument();
+      expect(
+        screen.getByRole("searchbox", { name: "Szukaj ikony" }),
+      ).toBeInTheDocument();
+      expect(
+        within(screen.getByRole("group", { name: "Ikony" })).getByRole(
+          "button",
+          { name: "gołąb" },
+        ),
+      ).toHaveAttribute("aria-pressed", "true");
+      expect(previewImage()).toMatch(/^data:image\/svg\+xml,/);
     });
-  });
 
-  describe("given a symbol never chosen", () => {
-    it("shows the best match for the name as the chosen one", () => {
-      renderSection();
+    it("shows the best match for the name as chosen while none is chosen", () => {
+      renderSection({ look: { look: "icon", avatar: FIGURE, icon: "" } });
 
       expect(
-        within(symbolGrid()).getByRole("button", { name: "moneta" }),
+        within(screen.getByRole("group", { name: "Ikony" })).getByRole(
+          "button",
+          { name: "monety" },
+        ),
       ).toHaveAttribute("aria-pressed", "true");
     });
 
-    it("keeps it unchosen when the style or the look changes", () => {
-      const { onChange } = renderSection();
-
-      fireEvent.click(screen.getByRole("radio", { name: "Sylwetka" }));
-      fireEvent.click(screen.getByRole("button", { name: /Losuj/ }));
-
-      expect(onChange).toHaveBeenNthCalledWith(1, {
-        ...FIGURE,
-        style: "04",
+    it("passes a chosen icon on", () => {
+      const { onChange } = renderSection({
+        look: { look: "icon", avatar: FIGURE, icon: "fa-dove" },
       });
-      expect(onChange.mock.calls[1][0]).toMatchObject({
-        style: "01",
-        symbol: "",
-      });
-    });
-  });
-
-  describe("when a symbol is chosen", () => {
-    it("keeps the symbol chosen", () => {
-      const { onChange } = renderSection();
 
       fireEvent.click(
-        within(symbolGrid()).getByRole("button", { name: "róża" }),
+        within(screen.getByRole("group", { name: "Ikony" })).getByRole(
+          "button",
+          { name: "monety" },
+        ),
       );
 
-      expect(onChange).toHaveBeenCalledWith({ ...FIGURE, symbol: "rose" });
+      expect(onChange).toHaveBeenCalledWith("icon", "fa-coins");
     });
   });
 
-  describe("given symbols of the other orientations", () => {
-    it("marks them", () => {
-      renderSection({ usedSymbols: ["rose"] });
+  describe("when another tile is chosen", () => {
+    it("switches to the icon, keeping the avatar", () => {
+      const { onChange } = renderSection();
 
-      expect(
-        within(symbolGrid()).getByRole("button", {
-          name: "róża (ma go inna orientacja)",
-        }),
-      ).toBeInTheDocument();
+      fireEvent.click(screen.getByRole("radio", { name: "Ikona" }));
+
+      expect(onChange.mock.calls).toEqual([["look", "icon"]]);
+    });
+
+    it("switches to the figure in the style of the tile", () => {
+      const { onChange } = renderSection({
+        look: { look: "icon", avatar: FIGURE, icon: "fa-dove" },
+      });
+
+      fireEvent.click(screen.getByRole("radio", { name: "Sylwetka" }));
+
+      expect(onChange.mock.calls).toEqual([
+        ["look", "avatar"],
+        ["avatar", { ...FIGURE, style: "04" }],
+      ]);
+    });
+  });
+
+  describe("given an orientation that came with its own image", () => {
+    it("has a tile for the image, chosen, and previews the image", () => {
+      renderSection({
+        look: {
+          look: "own",
+          avatar: FIGURE,
+          icon: "",
+          own: { kind: "image", address: "https://example.org/logo.png" },
+        },
+      });
+
+      expect(radioNames()).toEqual(["Postać", "Sylwetka", "Ikona", "Obraz"]);
+      expect(screen.getByRole("radio", { name: "Obraz" })).toBeChecked();
+      expect(previewImage()).toBe("https://example.org/logo.png");
+      expect(screen.queryByRole("searchbox")).not.toBeInTheDocument();
     });
   });
 

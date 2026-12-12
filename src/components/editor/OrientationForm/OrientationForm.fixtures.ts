@@ -1,10 +1,11 @@
 import { AVATAR_PRESETS } from "@/constants/avatar/avatarPresets";
 import type { OrientationFormValues, OrientationUses } from "@/types/editor";
-import { readAvatarConfig } from "@/utils/avatar/config/readAvatarConfig";
+import { toOrientationFormLook } from "@/utils/quiz-draft/toOrientationFormLook";
 
-// The values of a new orientation (the default emblem, its symbol following
-// the name), of one being edited (a figure, 01) and of a silhouette (04), as
-// the frames draw them.
+// The values of a new orientation (an icon following the name), of one
+// being edited (a figure, 01), of a silhouette (04), of an orientation with a
+// chosen icon and of one that came with its own image, as the frames draw
+// them.
 export const NEW_ORIENTATION_VALUES: OrientationFormValues = {
   name: "",
   kind: "idea",
@@ -12,7 +13,7 @@ export const NEW_ORIENTATION_VALUES: OrientationFormValues = {
   description: "",
   fullDescription: "",
   website: "",
-  avatar: readAvatarConfig([], ""),
+  ...toOrientationFormLook([]),
 };
 
 export const EDITED_ORIENTATION_VALUES: OrientationFormValues = {
@@ -22,12 +23,14 @@ export const EDITED_ORIENTATION_VALUES: OrientationFormValues = {
   description: "Jeździ rowerem na co dzień i chce bezpiecznych tras.",
   fullDescription: "",
   website: "",
+  look: "avatar",
   avatar: {
     style: "01",
     symbol: "bicycle",
     preset: "m",
     ...AVATAR_PRESETS.m,
   },
+  icon: "",
 };
 
 export const SILHOUETTE_ORIENTATION_VALUES: OrientationFormValues = {
@@ -37,7 +40,35 @@ export const SILHOUETTE_ORIENTATION_VALUES: OrientationFormValues = {
   description: "Czuje się obywatelem Europy.",
   fullDescription: "",
   website: "",
+  look: "avatar",
   avatar: { style: "04", symbol: "eu", preset: "f", ...AVATAR_PRESETS.f },
+  icon: "",
+};
+
+export const ICON_ORIENTATION_VALUES: OrientationFormValues = {
+  name: "Pacyfizm",
+  kind: "idea",
+  color: 6,
+  description: "Spory rozwiązuje się bez przemocy.",
+  fullDescription: "",
+  website: "",
+  ...toOrientationFormLook([{ key: "icon", value: "fa-dove" }]),
+};
+
+export const OWN_IMAGE_ORIENTATION_VALUES: OrientationFormValues = {
+  name: "Partia Zielonych",
+  kind: "organisation",
+  color: "#4caf50",
+  description: "Partia ekologiczna.",
+  fullDescription: "",
+  website: "",
+  ...toOrientationFormLook([
+    {
+      key: "image",
+      value:
+        "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/zieloni.png",
+    },
+  ]),
 };
 
 export const ORIENTATION_USES: OrientationUses = {

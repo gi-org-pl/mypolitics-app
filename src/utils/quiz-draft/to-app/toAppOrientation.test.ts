@@ -111,8 +111,9 @@ describe("toAppOrientation()", () => {
           { key: "image", value: "https://example.org/bike.png" },
         ],
       };
-      const { imageUrl } = toAppOrientation(withIcon, "pl", "pl");
+      const { imageUrl, icon } = toAppOrientation(withIcon, "pl", "pl");
 
+      expect(icon).toBe("fa-bicycle");
       expect(imageUrl).toMatch(/^data:image\/svg\+xml,/);
       expect(decodeURIComponent(imageUrl ?? "")).toContain('color="#fff"');
     });

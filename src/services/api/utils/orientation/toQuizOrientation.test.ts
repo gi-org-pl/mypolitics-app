@@ -320,15 +320,39 @@ describe("toQuizOrientation()", () => {
   });
 
   describe("given the id of an icon of the app's set as the image", () => {
-    it("draws the icon as a glyph written into the address", () => {
-      const { imageUrl } = read({ logoUrl: " fa-landmark " });
+    it("draws the icon as a glyph written into the address, and keeps its id", () => {
+      const { imageUrl, icon } = read({ logoUrl: " fa-landmark " });
 
       expect(imageUrl).toMatch(/^data:image\/svg\+xml,/);
       expect(decodeURIComponent(imageUrl ?? "")).toContain("<svg");
+      expect(icon).toBe("fa-landmark");
     });
 
-    it("draws an id it does not know as no image", () => {
-      expect(read({ logoUrl: "fa-no-such-icon" }).imageUrl).toBeUndefined();
+    it("draws an id it does not know as no image, and no icon", () => {
+      const { imageUrl, icon } = read({ logoUrl: "fa-no-such-icon" });
+
+      expect(imageUrl).toBeUndefined();
+      expect(icon).toBeUndefined();
+    });
+  });
+
+  describe("given an old icon file the set has an icon for", () => {
+    it("draws that icon and keeps its id", () => {
+      const { imageUrl, icon } = read({
+        logoUrl:
+          "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/pacyfizm.svg",
+      });
+
+      expect(imageUrl).toMatch(/^data:image\/svg\+xml,/);
+      expect(icon).toBe("fa-hand-peace");
+    });
+  });
+
+  describe("given a picture", () => {
+    it("has no icon", () => {
+      expect(
+        read({ logoUrl: "https://example.org/logo.png" }).icon,
+      ).toBeUndefined();
     });
   });
 
