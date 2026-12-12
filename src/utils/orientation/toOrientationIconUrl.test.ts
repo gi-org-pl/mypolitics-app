@@ -31,6 +31,20 @@ describe("toOrientationIconUrl()", () => {
     });
   });
 
+  describe("given the colour of the orientation", () => {
+    it("draws the glyph black on a light colour and white on any other", () => {
+      expect(toSvg(toOrientationIconUrl("fa-leaf", "#ffeb3b"))).toContain(
+        'color="#000"',
+      );
+      expect(toSvg(toOrientationIconUrl("fa-leaf", "#4C75B2"))).toContain(
+        'color="#fff"',
+      );
+      expect(toSvg(toOrientationIconUrl("fa-leaf", "8"))).toContain(
+        'color="#fff"',
+      );
+    });
+  });
+
   describe("given the id of an icon of the app's own", () => {
     it("draws its markup", () => {
       const svg = toSvg(toOrientationIconUrl("mp-hammer-sickle"));
