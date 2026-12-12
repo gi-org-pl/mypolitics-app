@@ -55,9 +55,7 @@ test.describe("Feature: Application shell", () => {
     });
 
     await test.step("And the data link leads outside the app, in a new tab", async () => {
-      const data = page
-        .getByRole("banner")
-        .getByRole("link", { name: "Dane" });
+      const data = page.getByRole("banner").getByRole("link", { name: "Dane" });
 
       await expect(data).toHaveAttribute("href", DATA_ADDRESS);
       await expect(data).toHaveAttribute("target", "_blank");
