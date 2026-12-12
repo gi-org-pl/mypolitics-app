@@ -1,8 +1,7 @@
+import { sortRankedEntries } from "@/utils/result-modules/orientations/sortRankedEntries";
 import { getRankedValue } from "@/utils/results/getRankedValue";
 import { toSingleLine } from "@/utils/text/toSingleLine";
-
 import type { RankedCategory } from "../../HorizontalBarChart.types";
-import { sortRankedEntries } from "../../utils/sortRankedEntries";
 import type { CategoryRanking } from "../HorizontalBarChartCategories.types";
 
 export const getCategoryRanking = (

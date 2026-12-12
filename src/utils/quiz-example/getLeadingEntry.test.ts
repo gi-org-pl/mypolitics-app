@@ -49,28 +49,44 @@ describe("getLeadingEntry()", () => {
   });
 
   describe("given a quiz with only a ranking", () => {
-    it("returns the top of the first ranking", () => {
-      const survey = { ...moduleQuiz, resultModules: [RANKING] };
-      const [ranking] = resolveModules({ survey, result: moduleQuizResult });
+    it("returns the top of the first ranking, by value, whatever the order of its record", () => {
+      for (const orientationIds of [
+        ["liberal", "socialist", "green"],
+        ["green", "socialist", "liberal"],
+      ]) {
+        const survey = {
+          ...moduleQuiz,
+          resultModules: [{ ...RANKING, orientationIds }],
+        };
+        const [ranking] = resolveModules({ survey, result: moduleQuizResult });
+        const entries = "entries" in ranking ? ranking.entries : [];
+        const leader = getLeadingEntry(survey, moduleQuizResult);
 
-      expect(ranking.type).toBe("horizontal_bar");
-      expect(getLeadingEntry(survey, moduleQuizResult)).toEqual(
-        "entries" in ranking ? ranking.entries[0] : undefined,
-      );
+        expect(ranking.type).toBe("horizontal_bar");
+        expect(entries).toContainEqual(leader);
+        for (const entry of entries) {
+          expect(leader?.value ?? 0).toBeGreaterThanOrEqual(entry.value ?? 0);
+        }
+      }
     });
   });
 
   describe("given a quiz whose first ranking groups by category", () => {
-    it("returns the top of its first category", () => {
+    it("returns the top of its first category, by value", () => {
       const survey = { ...moduleQuiz, resultModules: [RANKING_BY_CATEGORY] };
       const [ranking] = resolveModules({ survey, result: moduleQuizResult });
 
-      expect(ranking !== undefined && "categories" in ranking).toBe(true);
-      expect(getLeadingEntry(survey, moduleQuizResult)).toEqual(
+      const entries =
         ranking !== undefined && "categories" in ranking
-          ? ranking.categories[0]?.entries[0]
-          : undefined,
-      );
+          ? (ranking.categories[0]?.entries ?? [])
+          : [];
+      const leader = getLeadingEntry(survey, moduleQuizResult);
+
+      expect(ranking !== undefined && "categories" in ranking).toBe(true);
+      expect(entries).toContainEqual(leader);
+      for (const entry of entries) {
+        expect(leader?.value ?? 0).toBeGreaterThanOrEqual(entry.value ?? 0);
+      }
     });
   });
 
