@@ -36,8 +36,8 @@ export const meta = ({ params, matches }: MetaArgs) =>
 // was added to a comparison this browser keeps, it leaves the address, so
 // the comparison changed after that is the one a reload shows.
 //
-// The spacing around the screen is the page's, and so is its width: one
-// centred sheet, never wider than the two columns of the design need.
+// The screen lays itself out across the whole width: the band of the quiz
+// under the header, and the sheet of the result in its column under it.
 //
 // With analytics allowed, it reports that a result was opened - never which
 // one: the identifier is a key to the result.
@@ -72,12 +72,10 @@ export default function ResultsPage() {
   }, [resultId, track]);
 
   return (
-    <div className="mx-auto box-content max-w-178 px-4 pt-4 pb-8 md:pt-8 md:pb-24">
-      <ResultsScreen
-        resultId={resultId}
-        linkPeople={linkPeople}
-        onLinkUsed={dropLink}
-      />
-    </div>
+    <ResultsScreen
+      resultId={resultId}
+      linkPeople={linkPeople}
+      onLinkUsed={dropLink}
+    />
   );
 }
