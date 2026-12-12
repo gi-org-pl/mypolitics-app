@@ -1,5 +1,6 @@
 import { fireEvent, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import { HATCH_CLASS_NAME, HATCH_LIGHT_CLASS_NAME } from "@/constants/hatch";
 import { GLYPH_ADDRESS, PORTRAIT_ADDRESS } from "@/constants/image.fixtures";
 import { FADE_IN_CLASS_NAME } from "@/constants/motion";
@@ -351,7 +352,7 @@ describe("<TraitPill />", () => {
   });
 
   describe("interaction", () => {
-    it("is never interactive", () => {
+    it("is not interactive without `onOpen`", () => {
       renderWithI18n(
         <TraitPill
           orientation={anarchism}
@@ -364,6 +365,45 @@ describe("<TraitPill />", () => {
       expect(screen.queryByRole("link")).not.toBeInTheDocument();
       expect(getPill()).not.toHaveAttribute("tabindex");
       expect(getPill().querySelector("[tabindex]")).toBeNull();
+    });
+
+    it("is a button named by the trait that calls `onOpen` when pressed", () => {
+      const onOpen = vi.fn();
+
+      renderWithI18n(<TraitPill orientation={anarchism} onOpen={onOpen} />);
+
+      const button = screen.getByRole("button", { name: "Anarchizm" });
+
+      expect(button).toBe(getPill());
+      expect(button).toHaveAttribute("type", "button");
+      expect(button).toHaveAttribute("aria-haspopup", "dialog");
+      expect(button).toHaveClass(
+        "cursor-pointer",
+        ...FOCUS_CLASS_NAME.split(" "),
+      );
+      expect(getBody()).toHaveClass(
+        "group-hover:brightness-90",
+        "group-active:brightness-75",
+      );
+
+      fireEvent.click(button);
+
+      expect(onOpen).toHaveBeenCalledTimes(1);
+    });
+
+    it("keeps the description of the holder in the name of the button", () => {
+      renderWithI18n(
+        <TraitPill
+          orientation={anarchism}
+          holder="other"
+          otherOrientation={friend}
+          onOpen={() => {}}
+        />,
+      );
+
+      expect(screen.getByRole("button")).toHaveAccessibleName(
+        expect.stringContaining("Anarchizm"),
+      );
     });
   });
 });

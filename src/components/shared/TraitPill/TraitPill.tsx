@@ -1,6 +1,7 @@
 import { Avatar } from "@gi-org-pl/athena";
 import type { CSSProperties } from "react";
 
+import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import { HATCH_CLASS_NAME, HATCH_LIGHT_CLASS_NAME } from "@/constants/hatch";
 import {
   AVATAR_IMAGE_FIT_CLASS_NAMES,
@@ -21,10 +22,14 @@ import { useTraitDescription } from "./utils/useTraitDescription";
 // comparison it also says whose the trait is - an avatar of the other side,
 // and hatching when only they hold it. It is a single item and not a list
 // item: a parent that draws several puts each in an item of its own list.
+// Given `onOpen` the whole pill is a button that opens the details of the
+// trait, named by the pill's own text; it keeps its look and gains the focus
+// outline and a darker body while hovered or pressed.
 export const TraitPill = ({
   orientation,
   holder = "taker",
   otherOrientation,
+  onOpen,
 }: TraitPillProps) => {
   const name = toSingleLine(orientation.name);
   const pillHolder = getPillHolder(holder, otherOrientation);
@@ -48,15 +53,25 @@ export const TraitPill = ({
       ? getSafeColor(otherOrientation?.color)
       : undefined;
 
+  const Root = onOpen ? "button" : "div";
+  const rootProps = onOpen
+    ? ({
+        type: "button",
+        onClick: onOpen,
+        "aria-haspopup": "dialog",
+      } as const)
+    : {};
+
   return (
-    <div
+    <Root
       data-testid="trait-pill"
       data-holder={holder}
-      className="flex max-w-full min-w-0 items-center"
+      {...rootProps}
+      className={`flex max-w-full min-w-0 items-center ${onOpen ? `group cursor-pointer rounded-lg text-left ${FOCUS_CLASS_NAME}` : ""}`}
     >
       <div
         data-testid="trait-pill-body"
-        className={`flex h-8 min-w-0 items-center gap-2 rounded-lg px-4 ${safeColor ? "bg-(--trait-color)" : "bg-gi-dark-gray"} ${isLight ? "text-gi-primary" : "text-white"} ${isHatched ? hatchClassName : ""}`}
+        className={`flex h-8 min-w-0 items-center gap-2 rounded-lg px-4 ${onOpen ? "transition-[filter] group-hover:brightness-90 group-active:brightness-75 motion-reduce:transition-none" : ""} ${safeColor ? "bg-(--trait-color)" : "bg-gi-dark-gray"} ${isLight ? "text-gi-primary" : "text-white"} ${isHatched ? hatchClassName : ""}`}
         style={
           safeColor
             ? ({ "--trait-color": safeColor } as CSSProperties)
@@ -93,6 +108,6 @@ export const TraitPill = ({
           }
         />
       )}
-    </div>
+    </Root>
   );
 };
