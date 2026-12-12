@@ -3,6 +3,7 @@ import type { AxiosInstance } from "axios";
 import { EDITABLE_PUBLICATION_STATUSES } from "@/constants/draft-store";
 import { getCurrentAccount } from "@/services/auth/client/getCurrentAccount";
 import { toSurveyPayload } from "@/services/draft-store/utils/api-publish/toSurveyPayload";
+import { withoutImages } from "@/services/draft-store/utils/api-publish/withoutImages";
 import { needsNewSurvey } from "@/services/draft-store/utils/api-remote/needsNewSurvey";
 import { toRemoteError } from "@/services/draft-store/utils/api-remote/toRemoteError";
 import { updateSurveyCopy } from "@/services/draft-store/utils/api-remote/updateSurveyCopy";
@@ -54,9 +55,10 @@ const fail = (
 // (the session cookie). A copy its owner can still edit (a draft, or one
 // sent back for fixes) is updated in place; any other - published, rejected
 // or removed - is left alone, and a new survey is written. A send is refused
-// before any write for a person without a session, for an admin - the API
-// gives an admin's new survey no owner, so it would belong to nobody - and
-// for a quiz in a language the API does not have.
+// before any write for a person without a session, for an admin unless the
+// send updates a copy in place - the API gives an admin's new survey no
+// owner, so it would belong to nobody - and for a quiz in a language the API
+// does not have. The logo and the banner go to the API only from an admin.
 export const createSurveyApiRemote = (
   http: AxiosInstance,
   createId: () => string = createDraftId,
@@ -65,25 +67,33 @@ export const createSurveyApiRemote = (
     const account = await getCurrentAccount(http).catch(() => null);
 
     if (!account) return fail("signed-out");
-    if (account.roles.includes("ADMIN")) return fail("admin");
+    const isAdmin = account.roles.includes("ADMIN");
+
+    if (isAdmin && !link?.sent) return fail("admin");
 
     const built = toSurveyPayload(draft);
 
     if (!built.ok) return fail("language");
 
-    const { payload } = built;
+    const payload = isAdmin ? built.payload : withoutImages(built.payload);
+    const canUpdate =
+      !!link?.sent &&
+      EDITABLE_PUBLICATION_STATUSES.includes(link.status) &&
+      !needsNewSurvey(link.sent, payload);
+
+    if (isAdmin && !canUpdate) return fail("admin");
+
     let progress = link;
 
     try {
       const copy =
-        link?.sent &&
-        EDITABLE_PUBLICATION_STATUSES.includes(link.status) &&
-        !needsNewSurvey(link.sent, payload)
+        link?.sent && canUpdate
           ? await updateSurveyCopy(
               http,
               { ...link, sent: link.sent },
               payload,
               createId,
+              isAdmin,
             )
           : await writeSurveyCopy(http, draft.id, payload, {
               createId,

@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import { HATCH_LIGHT_CLASS_NAME } from "@/constants/hatch";
 import { FADE_IN_CLASS_NAME } from "@/constants/motion";
 import type { Orientation } from "@/types/orientation";
+import { OrientationComparisonContext } from "@/utils/comparison/useOrientationComparison";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 import { Traits } from "./Traits";
 
@@ -182,7 +183,7 @@ describe("<Traits />", () => {
       expect(screen.queryByTestId("trait-pill-image")).not.toBeInTheDocument();
     });
 
-    it("does not make the pills interactive", () => {
+    it("does not make pills of traits without a description interactive", () => {
       renderWithI18n(<Traits traits={traits} earnedIds={["anarchism"]} />);
 
       expect(screen.queryByRole("button")).not.toBeInTheDocument();
@@ -421,6 +422,83 @@ describe("<Traits />", () => {
       for (const item of screen.getAllByRole("listitem")) {
         expect(item).toHaveClass(...FADE_IN_CLASS_NAME.split(" "));
       }
+    });
+  });
+
+  describe("given traits with a description", () => {
+    const described: Orientation[] = [
+      { ...proChoice, description: "Prawo do wyboru." },
+      {
+        ...proEuro,
+        description: "Wspólna Europa.",
+        fullDescription: "Dłużej.",
+      },
+      anarchism,
+    ];
+    const earnedIds = ["pro-choice", "pro-euro", "anarchism"];
+
+    it("makes a button of each such pill, and none of the others", () => {
+      renderWithI18n(<Traits traits={described} earnedIds={earnedIds} />);
+
+      expect(
+        screen.getAllByRole("button").map((button) => button.textContent),
+      ).toEqual(["Pro-choice", "Pro-Euro"]);
+      expect(getPill("Anarchizm").tagName).toBe("DIV");
+    });
+
+    it("opens the card of the trait, and closes it again", () => {
+      renderWithI18n(<Traits traits={described} earnedIds={earnedIds} />);
+
+      fireEvent.click(screen.getByRole("button", { name: "Pro-choice" }));
+
+      expect(
+        screen.getByRole("dialog", { name: "Pro-choice" }),
+      ).toBeInTheDocument();
+      expect(screen.getByText("Prawo do wyboru.")).toBeVisible();
+      expect(
+        screen.queryByRole("button", { name: "Porównaj" }),
+      ).not.toBeInTheDocument();
+
+      fireEvent.keyDown(document, { key: "Escape" });
+
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    });
+
+    it("opens the card of a trait only the other side holds", () => {
+      renderWithI18n(
+        <Traits
+          traits={described}
+          earnedIds={[]}
+          comparison={{ orientation: friend, earnedIds: ["pro-euro"] }}
+        />,
+      );
+
+      fireEvent.click(screen.getByRole("button"));
+
+      expect(screen.getByRole("dialog", { name: "Pro-Euro" })).toBeVisible();
+    });
+  });
+
+  describe("on a result screen that can compare with a trait", () => {
+    it("opens even a trait with no description, and compares from its card", () => {
+      const comparison = {
+        canCompare: vi.fn((id: string) => id === "anarchism"),
+        compare: vi.fn(),
+      };
+
+      renderWithI18n(
+        <OrientationComparisonContext.Provider value={comparison}>
+          <Traits traits={traits} earnedIds={["anarchism", "pro-choice"]} />
+        </OrientationComparisonContext.Provider>,
+      );
+
+      expect(screen.getAllByRole("button")).toHaveLength(1);
+
+      fireEvent.click(screen.getByRole("button", { name: "Anarchizm" }));
+      fireEvent.click(screen.getByRole("button", { name: "Porównaj" }));
+
+      expect(comparison.compare).toHaveBeenCalledWith("anarchism");
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     });
   });
 });

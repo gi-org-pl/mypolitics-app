@@ -23,8 +23,10 @@ import {
   RESULT_QUIZ_NAME,
   resultSectionsFixture,
   resultSectionsWithApiOnlyModuleFixture,
+  resultSectionsWithTraitsFixture,
   resultSurveyFixture,
   SECOND_FRIEND_RESULT_ID,
+  TRAITS_MODULE_TITLE,
 } from "./result.fixture";
 
 startWithDecidedConsent();
@@ -433,6 +435,40 @@ test.describe("Feature: Results", () => {
       await page.keyboard.press("Escape");
       await expect(page.getByRole("dialog")).toHaveCount(0);
       await expect(mark()).toBeFocused();
+    });
+  });
+
+  test("Scenario: A user reads the details of a trait they earned", async ({
+    page,
+  }) => {
+    const trait = () =>
+      getModule(page, TRAITS_MODULE_TITLE).getByRole("button", {
+        name: "Interwencjonizm",
+      });
+
+    await test.step("Given a user reads their result, which has a traits module", async () => {
+      await mockResultsApi(page, { sections: resultSectionsWithTraitsFixture });
+      await openPage(page, RESULT_PATH);
+      await expectResult(page);
+      await expect(getModule(page, TRAITS_MODULE_TITLE)).toBeVisible();
+    });
+
+    await test.step('When they reach the trait "Interwencjonizm" with the keyboard and open it', async () => {
+      await trait().focus();
+      await page.keyboard.press("Enter");
+    });
+
+    await test.step("Then a dialog shows its name and its description", async () => {
+      const dialog = page.getByRole("dialog", { name: "Interwencjonizm" });
+
+      await expect(dialog).toBeVisible();
+      await expect(dialog.getByText(INTERVENTIONISM_DESCRIPTION)).toBeVisible();
+    });
+
+    await test.step("When they close it with Escape, the focus is back on the trait", async () => {
+      await page.keyboard.press("Escape");
+      await expect(page.getByRole("dialog")).toHaveCount(0);
+      await expect(trait()).toBeFocused();
     });
   });
 

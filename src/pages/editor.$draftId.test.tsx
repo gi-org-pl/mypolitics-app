@@ -5,10 +5,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { GlossaryProvider } from "@/components/shared/GlossaryProvider/GlossaryProvider";
 import { createMemoryDraftStore } from "@/services/draft-store/client/createMemoryDraftStore";
 import { getDraftStore } from "@/services/draft-store/client/getDraftStore";
+import { AuthSessionContext } from "@/utils/auth/authSessionContext";
 import {
   createTestDraft,
   DRAFT_ID,
 } from "@/utils/quiz-draft/quizDraft.fixtures";
+import { createSessionValue } from "@/utils/vitest/auth/createSessionValue";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import EditorDraftRoute, { meta } from "./editor.$draftId";
@@ -22,9 +24,11 @@ const renderPage = (address: string) => {
   );
 
   renderWithI18n(
-    <GlossaryProvider sampleQuizHref="/">
-      <RouterProvider router={router} />
-    </GlossaryProvider>,
+    <AuthSessionContext value={createSessionValue()}>
+      <GlossaryProvider sampleQuizHref="/">
+        <RouterProvider router={router} />
+      </GlossaryProvider>
+    </AuthSessionContext>,
   );
 };
 

@@ -18,19 +18,21 @@ import { writeOrientations } from "./writeOrientations";
 // draft no longer has goes last, once nothing that stays uses it: the
 // orientations, then the categories. The caller has checked that the copy
 // can take the change (`needsNewSurvey`). Rejects with the failing request's
-// error.
+// error. The logo and the banner are written only when `withImages` is set
+// (an admin's send).
 export const updateSurveyCopy = async (
   http: AxiosInstance,
   link: PublicationLink & { sent: SurveyPayload },
   payload: SurveyPayload,
   createId: () => string,
+  withImages = true,
 ): Promise<PublicationLink> => {
   const { surveyId, sent } = link;
 
   if (!isDeepEqual(sent.fields, payload.fields))
     await http.patch(
       SURVEY_WRITE_ENDPOINTS.survey(surveyId),
-      toEditableFields(payload.fields),
+      toEditableFields(payload.fields, withImages),
     );
 
   const categoryIds = await writeCategories(http, {

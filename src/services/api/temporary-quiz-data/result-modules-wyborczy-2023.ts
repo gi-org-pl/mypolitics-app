@@ -5,7 +5,9 @@ import type { OwnResultModule } from "@/types/results";
 // the header over the electoral committees, the committees, the committees
 // by category (as the presidential quiz ranks its candidates), the third axis
 // of the old compass (left and right), the compass of the economic and the
-// social axis, and the ideologies. Every identifier is made from the old
+// social axis - named as the identity quiz names its compass, so that the
+// card says where the taker stands, as the old site's compass did - and the
+// ideologies. Every identifier is made from the old
 // site's (`toMockId`); the axes keep the identifiers of the export of the
 // quiz. The comment beside an identifier says which record it is.
 export const TEMPORARY_WYBORCZY_2023_RESULT_MODULES: OwnResultModule[] = [
@@ -116,6 +118,125 @@ export const TEMPORARY_WYBORCZY_2023_RESULT_MODULES: OwnResultModule[] = [
         value: {
           pl: "Każda odpowiedź w teście przesuwa cię w lewo, prawo, do góry lub w dół, podsumowujemy i prezentujemy ten wynik na wykresie Nolana, czyli tzw. kompasie politycznym",
           en: "Every answer in the test moves you left, right, up or down; we add them up and show the result on a Nolan chart, the so-called political compass",
+        },
+      },
+      {
+        key: "label.centre",
+        value: {
+          pl: "Centrowy",
+          en: "Centrist",
+        },
+      },
+      {
+        key: "label.horizontalStartModerate",
+        value: {
+          pl: "Lewicowy gospodarczo",
+          en: "Economically left-wing",
+        },
+      },
+      {
+        key: "label.horizontalEndModerate",
+        value: {
+          pl: "Prawicowy gospodarczo",
+          en: "Economically right-wing",
+        },
+      },
+      {
+        key: "label.horizontalStartExtreme",
+        value: {
+          pl: "Lewicowy gospodarczo",
+          en: "Economically left-wing",
+        },
+      },
+      {
+        key: "label.horizontalEndExtreme",
+        value: {
+          pl: "Prawicowy gospodarczo",
+          en: "Economically right-wing",
+        },
+      },
+      {
+        key: "label.verticalStartModerate",
+        value: {
+          pl: "Lewicowy obyczajowo",
+          en: "Socially left-wing",
+        },
+      },
+      {
+        key: "label.verticalEndModerate",
+        value: {
+          pl: "Prawicowy obyczajowo",
+          en: "Socially right-wing",
+        },
+      },
+      {
+        key: "label.verticalStartExtreme",
+        value: {
+          pl: "Lewicowy obyczajowo",
+          en: "Socially left-wing",
+        },
+      },
+      {
+        key: "label.verticalEndExtreme",
+        value: {
+          pl: "Prawicowy obyczajowo",
+          en: "Socially right-wing",
+        },
+      },
+      {
+        key: "label.bottomLeftModerate",
+        value: {
+          pl: "Lewicowy",
+          en: "Left-wing",
+        },
+      },
+      {
+        key: "label.bottomLeftExtreme",
+        value: {
+          pl: "Lewicowy",
+          en: "Left-wing",
+        },
+      },
+      {
+        key: "label.topRightModerate",
+        value: {
+          pl: "Prawicowy",
+          en: "Right-wing",
+        },
+      },
+      {
+        key: "label.topRightExtreme",
+        value: {
+          pl: "Prawicowy",
+          en: "Right-wing",
+        },
+      },
+      {
+        key: "label.topLeftModerate",
+        value: {
+          pl: "Mieszany",
+          en: "Mixed",
+        },
+      },
+      {
+        key: "label.topLeftExtreme",
+        value: {
+          pl: "Mieszany",
+          en: "Mixed",
+        },
+      },
+      {
+        key: "label.bottomRightModerate",
+        value: {
+          pl: "Mieszany",
+          en: "Mixed",
+        },
+      },
+      {
+        key: "label.bottomRightExtreme",
+        value: {
+          pl: "Mieszany",
+          en: "Mixed",
         },
       },
     ],

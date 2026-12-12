@@ -8,15 +8,18 @@ import { useQuizBackgroundFrame } from "./utils/useQuizBackgroundFrame";
 // The generated background of a band of a quiz's landing page. It lies
 // behind the band's content and fills the band, whatever its size: the
 // picture is drawn for the measured size and kept calm around the band's
-// text. Decoration only - hidden from assistive technology and from the
-// pointer.
+// text. Once measured, the picture stands at its own size from the band's
+// top, centred, and the band cuts off what it does not show, so a band that
+// changes height shows more or less of the same picture and nothing in it
+// moves or scales (#859). Decoration only - hidden from assistive technology
+// and from the pointer.
 export const QuizBackground = ({
   slug,
   colors,
   mode,
   textRef,
 }: QuizBackgroundProps) => {
-  const { frameRef, frame } = useQuizBackgroundFrame(textRef);
+  const { frameRef, frame, isMeasured } = useQuizBackgroundFrame(textRef);
   const background = useMemo(
     () => getQuizBackground({ slug, colors, mode, ...frame }),
     [slug, colors, mode, frame],
@@ -32,9 +35,24 @@ export const QuizBackground = ({
     >
       <svg
         viewBox={`0 0 ${background.width} ${background.height}`}
-        preserveAspectRatio="xMidYMid slice"
         focusable="false"
-        className="block size-full"
+        {...(isMeasured
+          ? {
+              width: background.width,
+              height: background.height,
+              // A band wider than its picture (a window being widened,
+              // until the redraw) scales it up to cover its width from the
+              // top; a band taller than its picture shows the base under it
+              // for that moment instead, so a height transition never
+              // scales the picture.
+              preserveAspectRatio: "xMidYMin slice",
+              className:
+                "absolute top-0 left-1/2 block min-w-full -translate-x-1/2",
+            }
+          : {
+              preserveAspectRatio: "xMidYMid slice",
+              className: "block size-full",
+            })}
       >
         {background.shapes.map((shape, index) =>
           createElement(shape.element, {

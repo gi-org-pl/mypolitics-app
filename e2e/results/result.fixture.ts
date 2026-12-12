@@ -370,3 +370,22 @@ export const createSecondFriendResultResponse = () =>
     { questionId: "result-q1", answerId: "result-q1-a4" },
     { questionId: "result-q2", answerId: "result-q2-a1" },
   ]);
+
+// The traits of the quiz: a module whose catalogue holds an orientation the
+// taker's answers earned (the interventionism, answered with the strongest
+// weight) and one they did not.
+export const TRAITS_MODULE_TITLE = "Cechy";
+
+export const resultSectionsWithTraitsFixture = [
+  ...resultSectionsFixture,
+  {
+    id: "result-traits",
+    type: "traits",
+    position: 4,
+    column: "end",
+    orientationIds: [IDS.intervention, IDS.progress],
+    axisIds: [],
+    config: [],
+    copies: [{ key: "title", value: TRAITS_MODULE_TITLE }],
+  },
+];
