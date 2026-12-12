@@ -8,6 +8,10 @@ const DATABASE = { name: "mypolitics-quiz-drafts", version: 1 };
 // Puts drafts into the browser's store of the app's origin, as if the author
 // had made them in this browser. The page has to be on the app first.
 export const seedDrafts = async (page: Page, drafts: readonly object[]) => {
+  // The caller navigates next. WebKit aborts a goto made while the page it
+  // leaves is still fetching ("interrupted by another navigation"): let the
+  // page settle first.
+  await page.waitForLoadState("networkidle");
   await page.evaluate(
     async ({ database, documents }) => {
       const db = await new Promise<IDBDatabase>((resolve, reject) => {
