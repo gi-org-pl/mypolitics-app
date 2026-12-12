@@ -40,11 +40,11 @@ msgstr "Sign out"
 msgid "Quizy"
 msgstr "Quizzes"
 
-msgid "Edu"
-msgstr "Edu"
-
 msgid "Dane"
 msgstr "Data"
+
+msgid "Edu"
+msgstr "Edu"
 
 msgid "Nie udało się wylogować. Spróbuj jeszcze raz."
 msgstr "Signing out did not work. Please try again."
