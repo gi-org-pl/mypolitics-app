@@ -414,6 +414,28 @@ describe("<TraitPill />", () => {
       );
     });
 
+    it("draws it on the other side's colour", () => {
+      renderWithI18n(
+        <TraitPill
+          orientation={anarchism}
+          holder="both"
+          otherOrientation={{
+            ...friend,
+            imageUrl: GLYPH_ADDRESS,
+            color: "#8D99AE",
+          }}
+        />,
+      );
+
+      const avatar = screen.getByTestId("trait-pill-avatar");
+
+      expect(avatar).toHaveClass("has-[>img]:bg-(--trait-avatar-color)");
+      expect(avatar).not.toHaveClass("has-[>img]:bg-gi-primary");
+      expect(avatar.style.getPropertyValue("--trait-avatar-color")).toBe(
+        "#8D99AE",
+      );
+    });
+
     it("lets a picture cover the avatar", () => {
       renderWithI18n(
         <TraitPill

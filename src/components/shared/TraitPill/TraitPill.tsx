@@ -39,6 +39,12 @@ export const TraitPill = ({
   const safeColor = getSafeColor(orientation.color);
   const isLight = isLightColor(safeColor);
   const hatchClassName = isLight ? HATCH_CLASS_NAME : HATCH_LIGHT_CLASS_NAME;
+  // The other side's image lies on the colour of its border, and a glyph -
+  // an icon - on the other side's own colour, as every other place draws it.
+  const otherGlyphColor =
+    getImageKind(otherOrientation?.imageUrl) === "glyph"
+      ? getSafeColor(otherOrientation?.color)
+      : undefined;
 
   return (
     <div
@@ -77,7 +83,12 @@ export const TraitPill = ({
           size="small"
           src={otherOrientation?.imageUrl}
           dataTestId="trait-pill-avatar"
-          className={`-ml-[11px] size-[22px] shrink-0 rounded-full border border-gi-primary bg-gi-ash has-[>img]:bg-gi-primary ${FADE_IN_CLASS_NAME} ${AVATAR_IMAGE_FIT_CLASS_NAMES[getImageKind(otherOrientation?.imageUrl)]}`}
+          className={`-ml-[11px] size-[22px] shrink-0 rounded-full border border-gi-primary bg-gi-ash ${otherGlyphColor ? "has-[>img]:bg-(--trait-avatar-color)" : "has-[>img]:bg-gi-primary"} ${FADE_IN_CLASS_NAME} ${AVATAR_IMAGE_FIT_CLASS_NAMES[getImageKind(otherOrientation?.imageUrl)]}`}
+          style={
+            otherGlyphColor
+              ? ({ "--trait-avatar-color": otherGlyphColor } as CSSProperties)
+              : undefined
+          }
         />
       )}
     </div>
