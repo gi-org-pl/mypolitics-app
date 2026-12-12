@@ -6,7 +6,7 @@ import type { Survey } from "@/types/survey";
 const SECONDS_PER_QUESTION = 30;
 
 // An example quiz of a landing page as its card draws it: the use case as
-// the card's line, the orientations with the avatars the editor draws, no
+// the card's line, the orientations with the icons the editor draws, no
 // takers - nobody has solved it - and no link, as it is published nowhere.
 export const toLandingCard = (
   spec: LandingQuizSpec,
@@ -29,9 +29,10 @@ export const toLandingCard = (
     ),
     colors: survey.orientations.flatMap(({ color }) => (color ? [color] : [])),
     resultKinds: ["identity"],
-    orientations: shown.map(({ name, color, avatar }) => ({
+    orientations: shown.map(({ name, color, avatar, imageUrl }) => ({
       name: name ?? "",
       ...(color === undefined ? {} : { color }),
+      ...(imageUrl === undefined ? {} : { imageUrl }),
       ...(avatar === undefined ? {} : { avatar }),
     })),
   };

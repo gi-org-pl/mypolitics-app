@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { LALKA_QUIZ } from "@/constants/editor-landing-quizzes";
 import type { LandingQuizSpec } from "@/types/editor-landing";
 
-import { toLandingDraft, withLandingAvatars } from "./toLandingDraft";
+import { toLandingDraft, withLandingIcons } from "./toLandingDraft";
 
 const readText = (copies: { key: string; value: string }[], key: string) =>
   copies.find((copy) => copy.key === key)?.value;
@@ -19,14 +19,14 @@ const CARD_ONLY: LandingQuizSpec = {
       kind: "idea",
       name: "Park",
       color: "#3E9B5B",
-      symbol: "leaf",
+      icon: "fa-leaf",
     },
     {
       id: "kino",
       kind: "idea",
       name: "Kino",
       color: "#8E4FA8",
-      symbol: "star",
+      icon: "fa-star",
     },
   ],
 };
@@ -115,17 +115,19 @@ describe("toLandingDraft()", () => {
   });
 });
 
-describe("withLandingAvatars()", () => {
+describe("withLandingIcons()", () => {
   describe("given a draft read from an example quiz", () => {
-    it("adds the avatar style and each orientation's symbol", () => {
-      const draft = withLandingAvatars(toLandingDraft(LALKA_QUIZ), LALKA_QUIZ);
+    it("adds each orientation's icon and no avatar", () => {
+      const draft = withLandingIcons(toLandingDraft(LALKA_QUIZ), LALKA_QUIZ);
 
       expect(draft.orientations[0].config).toEqual(
-        expect.arrayContaining([
-          { key: "avatar.style", value: "05" },
-          { key: "avatar.symbol", value: "coin" },
-        ]),
+        expect.arrayContaining([{ key: "icon", value: "fa-coins" }]),
       );
+      expect(
+        draft.orientations.every(({ config }) =>
+          config.every(({ key }) => !key.startsWith("avatar.")),
+        ),
+      ).toBe(true);
     });
   });
 });

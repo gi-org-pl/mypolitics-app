@@ -5,6 +5,7 @@ import type {
 } from "@/services/api/schemas/orientation";
 import type { OrientationType, QuizOrientation } from "@/types/orientation";
 import { readAvatarString } from "@/utils/avatar/string/readAvatarString";
+import { toLegacyIconId } from "@/utils/orientation/toLegacyIconId";
 import { toOrientationColor } from "@/utils/orientation/toOrientationColor";
 import { toOrientationIconUrl } from "@/utils/orientation/toOrientationIconUrl";
 import { toOwnImageUrl } from "@/utils/url/toOwnImageUrl";
@@ -19,11 +20,13 @@ const ORIENTATION_TYPES: Record<OrientationTypeResponse, OrientationType> = {
   COMPASS: "compass",
 };
 
-// An image is an icon of the app's set, given by its id and drawn for the
-// orientation's colour, or an address, read from the app's own image host
+// An image is an icon of the app's set, given by its id or by the address of
+// an old icon it stands in for (`toLegacyIconId`), drawn for the
+// orientation's colour; or an address, read from the app's own image host
 // (`toOwnImageUrl`).
 const toImageUrl = (address?: string, color?: string): string | undefined =>
-  toOrientationIconUrl(address, color) ?? toOwnImageUrl(toWebAddress(address));
+  toOrientationIconUrl(toLegacyIconId(address) ?? address, color) ??
+  toOwnImageUrl(toWebAddress(address));
 
 // A description that only repeats the name says nothing: the API needs a
 // description, so a quiz moved from the old site carries the name of every

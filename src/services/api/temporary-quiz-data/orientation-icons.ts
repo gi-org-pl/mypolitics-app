@@ -1,7 +1,6 @@
 import type { QuizBundleIcons } from "@/types/quiz-mock";
 
-// TEMPORARY: the icons of the orientations of the old quizzes that are not
-// official, by quiz slug, then by orientation type and Polish name: an icon
+// TEMPORARY: the icons of the orientations of the old quizzes, by quiz slug, then by orientation type and Polish name: an icon
 // of the app's set (`ORIENTATION_ICONS`) in place of the old site's picture,
 // drawn white on the orientation's colour as the icons of the identity quiz
 // are. Each follows the old picture's motif where the set has it, and its
@@ -236,6 +235,15 @@ export const TEMPORARY_ORIENTATION_ICONS: Record<string, QuizBundleIcons> = {
       Absolutyzm: "fa-gem",
     },
   },
+  "eurowyborczy-2024": {
+    IDEOLOGY: {
+      "Pro-Euro": "fa-euro-sign",
+      "Anty-Euro": "mp-euro-slash",
+      Federalizm: "mp-eu-stars",
+      Paneuropeizm: "mp-paneuropean",
+      Eurosceptycyzm: "mp-eu-stars-slash",
+    },
+  },
   "kraje-starozytne": {
     IDEOLOGY: {
       Imperializm: "fa-chess-rook",
@@ -332,6 +340,24 @@ export const TEMPORARY_ORIENTATION_ICONS: Record<string, QuizBundleIcons> = {
       Dres: "fa-dumbbell",
       Spermiarz: "fa-fire-flame-curved",
       Luzak: "fa-umbrella-beach",
+    },
+  },
+  "wyborczy-2023": {
+    IDEOLOGY: {
+      Liberalizm: "fa-feather-pointed",
+      Libertarianizm: "mp-torch",
+      "Konserwatyzmy liberalizm": "fa-scale-balanced",
+      Konserwatyzm: "fa-hourglass-half",
+      Nacjonalizm: "fa-flag",
+      Socjalliberalizm: "fa-handshake-simple",
+      Socjaldemokracja: "mp-rose",
+      // The poles of the compass, as arrows the way the old site drew them.
+      "Gospodarcza prawica": "fa-arrow-right",
+      "Gospodarcza lewica": "fa-arrow-left",
+      "Obyczajowa prawica": "fa-arrow-up",
+      "Obyczajowa lewica": "fa-arrow-down",
+      Prawica: "fa-circle-right",
+      Lewica: "fa-circle-left",
     },
   },
 };

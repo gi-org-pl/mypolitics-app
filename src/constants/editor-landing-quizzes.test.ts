@@ -1,10 +1,9 @@
 import { describe, expect, it } from "vitest";
-
-import { AVATAR_SYMBOL_NAMES } from "./avatar/avatarSymbols";
 import {
   EDITOR_LANDING_QUIZZES,
   GENERAL_LANDING_QUIZZES,
 } from "./editor-landing-quizzes";
+import { ORIENTATION_ICONS } from "./orientation-icon/orientationIcons";
 
 const ALL = [
   ...Object.values(EDITOR_LANDING_QUIZZES).flat(),
@@ -43,9 +42,9 @@ describe("the example quizzes of the editor's landing pages", () => {
     (_, quiz) => {
       const ids = new Set(quiz.orientations.map(({ id }) => id));
 
-      it("draws every orientation with a symbol of the avatar system", () => {
-        for (const { symbol } of quiz.orientations) {
-          expect(AVATAR_SYMBOL_NAMES).toHaveProperty(symbol);
+      it("draws every orientation with an icon of the app's set", () => {
+        for (const { icon } of quiz.orientations) {
+          expect(Object.hasOwn(ORIENTATION_ICONS, icon)).toBe(true);
         }
       });
 

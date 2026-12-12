@@ -174,8 +174,8 @@ describe("TEMPORARY_MOCKED_QUIZZES", () => {
     },
   );
 
-  // An ideology of a mocked quiz is drawn from its avatar string, over the
-  // icon it had on the old site (#542).
+  // An ideology of a mocked quiz is drawn with an icon of the app's set in
+  // place of the picture it had on the old site (#775).
   describe("given the mocked quiz eurowyborczy-2024", () => {
     const { legacySurveyId } = TEMPORARY_MOCKED_QUIZZES["eurowyborczy-2024"];
     const surveyId = toMockId(legacySurveyId);
@@ -187,7 +187,7 @@ describe("TEMPORARY_MOCKED_QUIZZES", () => {
       ),
     });
 
-    it("shows the avatar of an ideology in place of its old icon", async () => {
+    it("shows the icon of an ideology in place of its old picture", async () => {
       const survey = await client.get(`/v1/survey/${surveyId}`);
       const read = readSurvey(survey.data, [], surveyId, "pl");
 
@@ -196,11 +196,8 @@ describe("TEMPORARY_MOCKED_QUIZZES", () => {
         ({ name }) => name === "Pro-Euro",
       );
 
-      expect(proEuro?.avatar).toMatchObject({
-        kind: "drawing",
-        config: { style: "05", symbol: "eu" },
-      });
-      expect(proEuro?.imageUrl).toMatch(/pro_euro/);
+      expect(proEuro?.avatar).toBeUndefined();
+      expect(proEuro?.imageUrl).toMatch(/^data:image\/svg\+xml,/);
 
       render(
         createElement(OrientationAvatar, {
@@ -210,10 +207,10 @@ describe("TEMPORARY_MOCKED_QUIZZES", () => {
         }),
       );
 
-      expect(screen.getByTestId("avatar-renderer")).toBeInTheDocument();
-      expect(document.querySelector(`img[src="${proEuro?.imageUrl}"]`)).toBe(
-        null,
-      );
+      expect(screen.queryByTestId("avatar-renderer")).toBeNull();
+      expect(
+        document.querySelector(`img[src="${proEuro?.imageUrl}"]`),
+      ).not.toBeNull();
     });
   });
 });

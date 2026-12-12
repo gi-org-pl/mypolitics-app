@@ -95,9 +95,9 @@ export const toLandingDraft = (spec: LandingQuizSpec, seed = 0): QuizDraft => {
   return read.draft;
 };
 
-// The draft once its author has picked a symbol for each orientation in
-// the editor: an assistant's reply sets no avatars.
-export const withLandingAvatars = (
+// The draft once its author has picked an icon for each orientation in the
+// editor: an assistant's reply sets none.
+export const withLandingIcons = (
   draft: QuizDraft,
   spec: LandingQuizSpec,
 ): QuizDraft => ({
@@ -106,8 +106,7 @@ export const withLandingAvatars = (
     ...orientation,
     config: [
       ...orientation.config,
-      { key: "avatar.style", value: "05" },
-      { key: "avatar.symbol", value: spec.orientations[index].symbol },
+      { key: "icon", value: spec.orientations[index].icon },
     ],
   })),
 });

@@ -1,16 +1,16 @@
 import type { MessageDescriptor } from "@lingui/core";
 
+import type { OrientationIconId } from "@/constants/orientation-icon/orientationIcons";
 import type { PageHead } from "@/types/document";
 
 // One orientation of an example quiz as the landing pages write it: a
-// readable id, the kind of the editor's table, its name, colour and the
-// symbol of its avatar.
+// readable id, the kind of the editor's table, its name, colour and its icon.
 export interface LandingQuizOrientation {
   id: string;
   kind: "identity" | "pole" | "idea";
   name: string;
   color: string;
-  symbol: string; // an id of AVATAR_SYMBOL_NAMES
+  icon: OrientationIconId; // an icon of the app's set
 }
 
 // One scale question: the orientations the agreeing answers feed and the

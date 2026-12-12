@@ -140,6 +140,9 @@ export const QUIZ_DRAFT_KEYS: QuizDraftKeyTables = {
     "avatar.part.*": { list: "config", kind: "text" },
     "avatar.color.*": { list: "config", kind: "text" },
     image: { list: "config", kind: "url" },
+    // The id of an icon of the app's set (`ORIENTATION_ICONS`); it is drawn
+    // instead of the image.
+    icon: { list: "config", kind: "text" },
     "image.m": { list: "config", kind: "url" },
     "image.f": { list: "config", kind: "url" },
     hidden: { list: "config", kind: "boolean", default: false },
