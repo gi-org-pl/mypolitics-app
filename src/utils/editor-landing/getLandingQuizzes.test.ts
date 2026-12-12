@@ -10,7 +10,7 @@ describe("getLandingQuizzes()", () => {
       EDITOR_LANDING_QUIZZES.teachers,
     );
 
-    it("gives each one its reply, its draft with avatars, its survey and its card, in order", () => {
+    it("gives each one its reply, its draft with icons, its survey and its card, in order", () => {
       expect(quizzes.map(({ card }) => card.slug)).toEqual(
         EDITOR_LANDING_QUIZZES.teachers.map(({ slug }) => slug),
       );

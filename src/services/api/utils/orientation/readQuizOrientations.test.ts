@@ -250,8 +250,9 @@ describe("readQuizOrientations()", () => {
         id: "0654e995-7860-44b2-8476-430fdb7bec1a",
         type: "ideology",
         name: "Zielona Gospodarka",
-        imageUrl:
-          "https://files.mypolitics.pl/frontend/public/icons/v2/zielona-gospodarka.svg",
+        // Its old SVG icon is drawn as the icon of the set that stands in
+        // for it (`LEGACY_ORIENTATION_ICONS`).
+        imageUrl: expect.stringMatching(/^data:image\/svg\+xml,/),
         description: expect.stringMatching(/^Zielona gospodarka to podejście/),
         isOfficial: false,
         isHidden: false,

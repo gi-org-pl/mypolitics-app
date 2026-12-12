@@ -4,10 +4,10 @@ import { LALKA_QUIZ } from "@/constants/editor-landing-quizzes";
 import { toAppSurvey } from "@/utils/quiz-draft/to-app/toAppSurvey";
 
 import { toLandingCard } from "./toLandingCard";
-import { toLandingDraft, withLandingAvatars } from "./toLandingDraft";
+import { toLandingDraft, withLandingIcons } from "./toLandingDraft";
 
 const survey = toAppSurvey(
-  withLandingAvatars(toLandingDraft(LALKA_QUIZ), LALKA_QUIZ),
+  withLandingIcons(toLandingDraft(LALKA_QUIZ), LALKA_QUIZ),
   "pl",
 );
 
@@ -27,17 +27,16 @@ describe("toLandingCard()", () => {
       expect(card.takers).toBeUndefined();
     });
 
-    it("draws the identities with their avatars, and not the poles of the axes", () => {
+    it("draws the identities with their icons, and not the poles of the axes", () => {
       expect(card.orientations.map(({ name }) => name)).toEqual([
         "Stanisław Wokulski",
         "Ignacy Rzecki",
         "Izabela Łęcka",
         "Julian Ochocki",
       ]);
-      expect(card.orientations[0]).toMatchObject({
-        color: "#B5523B",
-        avatar: { kind: "drawing" },
-      });
+      expect(card.orientations[0]).toMatchObject({ color: "#B5523B" });
+      expect(card.orientations[0].imageUrl).toMatch(/^data:image\/svg\+xml,/);
+      expect(card.orientations[0]).not.toHaveProperty("avatar");
     });
 
     it("takes the colours of all its orientations for its picture", () => {

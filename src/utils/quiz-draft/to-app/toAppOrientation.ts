@@ -4,6 +4,7 @@ import type { OrientationDraft } from "@/types/quiz-draft";
 import { readAvatarKeys } from "@/utils/avatar/config/readAvatarKeys";
 import { getNameSymbol } from "@/utils/avatar/symbols/getNameSymbol";
 import { toOrientationColor } from "@/utils/orientation/toOrientationColor";
+import { toOrientationIconUrl } from "@/utils/orientation/toOrientationIconUrl";
 import { toOwnImageUrl } from "@/utils/url/toOwnImageUrl";
 
 import { readSetting } from "./readSetting";
@@ -27,18 +28,20 @@ export const toAppOrientation = (
   const image = (key: string) => toOwnImageUrl(setting(key));
   const flag = (key: string) =>
     readSetting<boolean>(orientation.config, key, "boolean");
+  const color = toOrientationColor(
+    setting("color") ??
+      readSetting<number>(orientation.config, "color", "number"),
+  );
 
   return {
     id: orientation.id,
     type: APP_ORIENTATION_TYPES[orientation.kind] ?? "other",
     name: text("name"),
     nameForms: toForms(text("name.m"), text("name.f")),
-    imageUrl: image("image"),
+    // An icon of the app's set is drawn in place of the image.
+    imageUrl: toOrientationIconUrl(setting("icon"), color) ?? image("image"),
     imageUrlForms: toForms(image("image.m"), image("image.f")),
-    color: toOrientationColor(
-      setting("color") ??
-        readSetting<number>(orientation.config, "color", "number"),
-    ),
+    color,
     description: text("description"),
     fullDescription: text("fullDescription"),
     slogan: text("slogan"),

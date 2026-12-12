@@ -1,5 +1,6 @@
 import { msg } from "@lingui/core/macro";
 
+import type { OrientationIconId } from "@/constants/orientation-icon/orientationIcons";
 import type {
   LandingQuizOrientation,
   LandingQuizSpec,
@@ -15,22 +16,22 @@ const identity = (
   id: string,
   name: string,
   color: string,
-  symbol: string,
-): LandingQuizOrientation => ({ id, kind: "identity", name, color, symbol });
+  icon: OrientationIconId,
+): LandingQuizOrientation => ({ id, kind: "identity", name, color, icon });
 
 const pole = (
   id: string,
   name: string,
   color: string,
-  symbol: string,
-): LandingQuizOrientation => ({ id, kind: "pole", name, color, symbol });
+  icon: OrientationIconId,
+): LandingQuizOrientation => ({ id, kind: "pole", name, color, icon });
 
 const idea = (
   id: string,
   name: string,
   color: string,
-  symbol: string,
-): LandingQuizOrientation => ({ id, kind: "idea", name, color, symbol });
+  icon: OrientationIconId,
+): LandingQuizOrientation => ({ id, kind: "idea", name, color, icon });
 
 // Teachers: a set book's characters as the result of a Polish lesson.
 export const LALKA_QUIZ: LandingQuizSpec = {
@@ -38,14 +39,14 @@ export const LALKA_QUIZ: LandingQuizSpec = {
   title: "Kim jesteś w „Lalce”?",
   useCase: msg`Język polski: postać z lektury jako wynik, a potem rozmowa o tym, co kieruje bohaterami.`,
   orientations: [
-    identity("wokulski", "Stanisław Wokulski", "#B5523B", "coin"),
-    identity("rzecki", "Ignacy Rzecki", "#3F78C1", "book"),
-    identity("izabela", "Izabela Łęcka", "#8E4FA8", "crown"),
-    identity("ochocki", "Julian Ochocki", "#2E9E8F", "atom"),
-    pole("serce", "Serce", "#D64550", "heart"),
-    pole("rozum", "Rozum", "#2A9CB8", "bulb"),
-    pole("marzenia", "Marzenia", "#F0A030", "star"),
-    pole("realizm", "Realizm", "#55606E", "gear"),
+    identity("wokulski", "Stanisław Wokulski", "#B5523B", "fa-coins"),
+    identity("rzecki", "Ignacy Rzecki", "#3F78C1", "fa-book-open"),
+    identity("izabela", "Izabela Łęcka", "#8E4FA8", "fa-crown"),
+    identity("ochocki", "Julian Ochocki", "#2E9E8F", "fa-atom"),
+    pole("serce", "Serce", "#D64550", "fa-heart"),
+    pole("rozum", "Rozum", "#2A9CB8", "fa-lightbulb"),
+    pole("marzenia", "Marzenia", "#F0A030", "fa-star"),
+    pole("realizm", "Realizm", "#55606E", "fa-gear"),
   ],
   questions: [
     {
@@ -113,10 +114,10 @@ const TEACHER_QUIZZES: LandingQuizSpec[] = [
     useCase: msg`WOS: każdy dostaje swój wynik i broni go w klasowej debacie o trójpodziale władzy.`,
     questionCount: 12,
     orientations: [
-      identity("rzad", "Zwolennik rządu", "#55606E", "shield"),
-      identity("parlament", "Parlamentarzysta", "#3F78C1", "parliament"),
-      identity("sady", "Strażnik konstytucji", "#8E4FA8", "scales"),
-      identity("obywatele", "Obywatel decyduje", "#E26A4A", "ballot"),
+      identity("rzad", "Zwolennik rządu", "#55606E", "fa-shield-halved"),
+      identity("parlament", "Parlamentarzysta", "#3F78C1", "fa-landmark"),
+      identity("sady", "Strażnik konstytucji", "#8E4FA8", "fa-scale-balanced"),
+      identity("obywatele", "Obywatel decyduje", "#E26A4A", "fa-check-to-slot"),
     ],
   },
   {
@@ -125,10 +126,10 @@ const TEACHER_QUIZZES: LandingQuizSpec[] = [
     useCase: msg`Godzina wychowawcza: telefony, oceny, dyżury - i rozmowa o tym, skąd się biorą różnice zdań.`,
     questionCount: 10,
     orientations: [
-      identity("straznik", "Strażnik zasad", "#55606E", "shield"),
-      identity("mediator", "Mediator", "#2A9CB8", "dove"),
-      identity("reformator", "Reformator", "#D9762B", "megaphone"),
-      identity("indywidualista", "Indywidualista", "#F0A030", "star"),
+      identity("straznik", "Strażnik zasad", "#55606E", "fa-shield-halved"),
+      identity("mediator", "Mediator", "#2A9CB8", "fa-dove"),
+      identity("reformator", "Reformator", "#D9762B", "fa-bullhorn"),
+      identity("indywidualista", "Indywidualista", "#F0A030", "fa-star"),
     ],
   },
   {
@@ -137,10 +138,10 @@ const TEACHER_QUIZZES: LandingQuizSpec[] = [
     useCase: msg`Geografia: wynik otwiera temat urbanizacji i tego, dlaczego ludzie się przeprowadzają.`,
     questionCount: 10,
     orientations: [
-      identity("mieszczuch", "Mieszczuch", "#5C6BC0", "bus"),
-      identity("wies", "Mieszkaniec wsi", "#3E9B5B", "wheat"),
-      identity("przedmiescie", "Fan przedmieść", "#C9A227", "house"),
-      identity("nomada", "Nomada", "#2A9CB8", "globe"),
+      identity("mieszczuch", "Mieszczuch", "#5C6BC0", "fa-bus"),
+      identity("wies", "Mieszkaniec wsi", "#3E9B5B", "fa-wheat-awn"),
+      identity("przedmiescie", "Fan przedmieść", "#C9A227", "fa-house"),
+      identity("nomada", "Nomada", "#2A9CB8", "fa-globe"),
     ],
   },
 ];
@@ -151,14 +152,14 @@ export const ENERGY_QUIZ: LandingQuizSpec = {
   title: "Jaka energia dla naszej gminy?",
   useCase: msg`Kampania lokalna: mieszkańcy sprawdzają, czy bliżej im do szybkiej transformacji, czy do ostrożnych zmian.`,
   orientations: [
-    identity("prosument", "Prosument", "#C9A227", "solar"),
-    identity("oszczedny", "Oszczędny praktyk", "#7A5C2E", "coin"),
-    identity("straznik", "Strażnik krajobrazu", "#3E9B5B", "tree"),
-    identity("innowator", "Innowator", "#2F6E9E", "bulb"),
-    pole("szybko", "Szybka transformacja", "#2A9CB8", "turbine"),
-    pole("ostroznie", "Ostrożne zmiany", "#8A93A6", "hourglass"),
-    pole("gmina", "Decyduje gmina", "#3E9B5B", "house"),
-    pole("panstwo", "Decyduje państwo", "#55606E", "parliament"),
+    identity("prosument", "Prosument", "#C9A227", "fa-solar-panel"),
+    identity("oszczedny", "Oszczędny praktyk", "#7A5C2E", "fa-coins"),
+    identity("straznik", "Strażnik krajobrazu", "#3E9B5B", "fa-tree"),
+    identity("innowator", "Innowator", "#2F6E9E", "fa-lightbulb"),
+    pole("szybko", "Szybka transformacja", "#2A9CB8", "fa-wind"),
+    pole("ostroznie", "Ostrożne zmiany", "#8A93A6", "fa-hourglass-half"),
+    pole("gmina", "Decyduje gmina", "#3E9B5B", "fa-house"),
+    pole("panstwo", "Decyduje państwo", "#55606E", "fa-landmark"),
   ],
   questions: [
     {
@@ -216,10 +217,10 @@ const ORGANISATION_QUIZZES: LandingQuizSpec[] = [
     useCase: msg`Rekrutacja: kandydat od razu widzi, w którym zespole się odnajdzie.`,
     questionCount: 10,
     orientations: [
-      identity("organizator", "Organizator", "#D9762B", "megaphone"),
-      identity("opiekun", "Opiekun", "#E26A4A", "heart"),
-      identity("ambasador", "Ambasador", "#2A9CB8", "globe"),
-      identity("ekspert", "Ekspert", "#3F78C1", "book"),
+      identity("organizator", "Organizator", "#D9762B", "fa-bullhorn"),
+      identity("opiekun", "Opiekun", "#E26A4A", "fa-heart"),
+      identity("ambasador", "Ambasador", "#2A9CB8", "fa-globe"),
+      identity("ekspert", "Ekspert", "#3F78C1", "fa-book-open"),
     ],
   },
   {
@@ -228,10 +229,10 @@ const ORGANISATION_QUIZZES: LandingQuizSpec[] = [
     useCase: msg`Warsztat o bezpieczeństwie w sieci: grupa porównuje wyniki i rozmawia o różnicach.`,
     questionCount: 12,
     orientations: [
-      identity("straznik-danych", "Strażnik danych", "#55606E", "padlock"),
-      identity("wygodny", "Wygodny użytkownik", "#2E9E8F", "key"),
-      identity("swiadomy", "Świadomy użytkownik", "#3F78C1", "eye"),
-      identity("otwarty", "Otwarta książka", "#F0A030", "book"),
+      identity("straznik-danych", "Strażnik danych", "#55606E", "fa-lock"),
+      identity("wygodny", "Wygodny użytkownik", "#2E9E8F", "fa-key"),
+      identity("swiadomy", "Świadomy użytkownik", "#3F78C1", "fa-eye"),
+      identity("otwarty", "Otwarta książka", "#F0A030", "fa-book-open"),
     ],
   },
   {
@@ -240,10 +241,10 @@ const ORGANISATION_QUIZZES: LandingQuizSpec[] = [
     useCase: msg`Na start projektu: uczestnicy sprawdzają, z czym przychodzą, a Wy wiecie, od czego zacząć rozmowę.`,
     questionCount: 14,
     orientations: [
-      identity("spolecznik", "Sąsiad społecznik", "#3E9B5B", "people"),
-      identity("domator", "Domator", "#8C5A3C", "house"),
-      identity("nomada", "Miejski nomada", "#5C6BC0", "bicycle"),
-      identity("patriota", "Lokalny patriota", "#C9A227", "pin"),
+      identity("spolecznik", "Sąsiad społecznik", "#3E9B5B", "fa-people-group"),
+      identity("domator", "Domator", "#8C5A3C", "fa-house"),
+      identity("nomada", "Miejski nomada", "#5C6BC0", "fa-bicycle"),
+      identity("patriota", "Lokalny patriota", "#C9A227", "fa-location-dot"),
     ],
   },
 ];
@@ -254,14 +255,14 @@ export const EPOCHS_QUIZ: LandingQuizSpec = {
   title: "Romantyk czy pozytywista?",
   useCase: msg`Kanał o historii: widzowie dostają postawę z epoki i porównują się w komentarzach.`,
   orientations: [
-    identity("romantyk", "Romantyk", "#8E4FA8", "feather"),
-    identity("pozytywista", "Pozytywista", "#2F6E9E", "gear"),
-    identity("sarmata", "Sarmata", "#B5523B", "shield"),
-    identity("oswiecenie", "Człowiek oświecenia", "#F0A030", "bulb"),
-    pole("serce", "Serce", "#D64550", "heart"),
-    pole("rozum", "Rozum", "#2A9CB8", "scales"),
-    pole("tradycja", "Tradycja", "#8C5A3C", "scroll"),
-    pole("postep", "Postęp", "#2E9E8F", "train"),
+    identity("romantyk", "Romantyk", "#8E4FA8", "fa-feather"),
+    identity("pozytywista", "Pozytywista", "#2F6E9E", "fa-gear"),
+    identity("sarmata", "Sarmata", "#B5523B", "fa-shield-halved"),
+    identity("oswiecenie", "Człowiek oświecenia", "#F0A030", "fa-lightbulb"),
+    pole("serce", "Serce", "#D64550", "fa-heart"),
+    pole("rozum", "Rozum", "#2A9CB8", "fa-scale-balanced"),
+    pole("tradycja", "Tradycja", "#8C5A3C", "fa-scroll"),
+    pole("postep", "Postęp", "#2E9E8F", "fa-train"),
   ],
   questions: [
     {
@@ -329,10 +330,10 @@ const CREATOR_QUIZZES: LandingQuizSpec[] = [
     useCase: msg`Profil o ekonomii: zamiast kolejnego wykładu widzowie dostają własny wynik.`,
     questionCount: 15,
     orientations: [
-      identity("keynes", "Keynesista", "#3F78C1", "chart"),
-      identity("monetarysta", "Monetarysta", "#C9A227", "coin"),
-      identity("austriak", "Szkoła austriacka", "#8C5A3C", "mountain"),
-      identity("behawiorysta", "Ekonomista behawioralny", "#8E4FA8", "eye"),
+      identity("keynes", "Keynesista", "#3F78C1", "fa-chart-line"),
+      identity("monetarysta", "Monetarysta", "#C9A227", "fa-coins"),
+      identity("austriak", "Szkoła austriacka", "#8C5A3C", "fa-mountain"),
+      identity("behawiorysta", "Ekonomista behawioralny", "#8E4FA8", "fa-eye"),
     ],
   },
   {
@@ -341,10 +342,10 @@ const CREATOR_QUIZZES: LandingQuizSpec[] = [
     useCase: msg`Koło filozoficzne: etyka na przykładach, a w wyniku szkoła myślenia.`,
     questionCount: 12,
     orientations: [
-      identity("utylitarysta", "Utylitarysta", "#2A9CB8", "scales"),
-      identity("deontolog", "Deontolog", "#55606E", "scroll"),
-      identity("cnoty", "Etyk cnót", "#3E9B5B", "olive"),
-      identity("pragmatyk", "Pragmatyk", "#F0A030", "compass"),
+      identity("utylitarysta", "Utylitarysta", "#2A9CB8", "fa-scale-balanced"),
+      identity("deontolog", "Deontolog", "#55606E", "fa-scroll"),
+      identity("cnoty", "Etyk cnót", "#3E9B5B", "fa-seedling"),
+      identity("pragmatyk", "Pragmatyk", "#F0A030", "fa-compass"),
     ],
   },
   {
@@ -353,10 +354,10 @@ const CREATOR_QUIZZES: LandingQuizSpec[] = [
     useCase: msg`Blog o mieście: czytelnicy sprawdzają, jak chcą się po nim poruszać.`,
     questionCount: 10,
     orientations: [
-      identity("rowerzysta", "Rowerzysta", "#2E9E8F", "bicycle"),
-      identity("kierowca", "Kierowca", "#5A5F6A", "car"),
-      identity("tramwaje", "Fan tramwajów", "#D64550", "train"),
-      identity("spacerowicz", "Spacerowicz", "#3E9B5B", "tree"),
+      identity("rowerzysta", "Rowerzysta", "#2E9E8F", "fa-bicycle"),
+      identity("kierowca", "Kierowca", "#5A5F6A", "fa-car"),
+      identity("tramwaje", "Fan tramwajów", "#D64550", "fa-train"),
+      identity("spacerowicz", "Spacerowicz", "#3E9B5B", "fa-tree"),
     ],
   },
 ];
@@ -367,14 +368,14 @@ export const YOUTH_COUNCIL_QUIZ: LandingQuizSpec = {
   title: "Jaka gmina dla młodych?",
   useCase: msg`Przed konsultacjami: młodzi mieszkańcy sprawdzają, co jest dla nich najważniejsze.`,
   orientations: [
-    identity("aktywista", "Aktywista", "#E26A4A", "people"),
-    identity("sportowiec", "Sportowiec", "#2E9E8F", "flame"),
-    identity("kultura", "Bywalec kultury", "#8E4FA8", "star"),
-    identity("ekolog", "Ekolog", "#3E9B5B", "leaf"),
-    pole("duze", "Duże inwestycje", "#D9762B", "factory"),
-    pole("male", "Małe projekty", "#2A9CB8", "pin"),
-    pole("rada", "Decyduje rada", "#55606E", "parliament"),
-    pole("mieszkancy", "Decydują mieszkańcy", "#3F78C1", "ballot"),
+    identity("aktywista", "Aktywista", "#E26A4A", "fa-people-group"),
+    identity("sportowiec", "Sportowiec", "#2E9E8F", "fa-fire"),
+    identity("kultura", "Bywalec kultury", "#8E4FA8", "fa-star"),
+    identity("ekolog", "Ekolog", "#3E9B5B", "fa-leaf"),
+    pole("duze", "Duże inwestycje", "#D9762B", "fa-industry"),
+    pole("male", "Małe projekty", "#2A9CB8", "fa-location-dot"),
+    pole("rada", "Decyduje rada", "#55606E", "fa-landmark"),
+    pole("mieszkancy", "Decydują mieszkańcy", "#3F78C1", "fa-check-to-slot"),
   ],
   questions: [
     {
@@ -432,10 +433,10 @@ const YOUTH_COUNCIL_QUIZZES: LandingQuizSpec[] = [
     useCase: msg`Wybory do rady młodzieżowej: uczniowie sprawdzają, z kim z kandydatów mają najwięcej wspólnego.`,
     questionCount: 12,
     orientations: [
-      identity("zuzanna", "Zuzanna K.", "#3F78C1", "book"),
-      identity("michal", "Michał W.", "#D9762B", "flame"),
-      identity("oliwia", "Oliwia P.", "#3E9B5B", "leaf"),
-      identity("kacper", "Kacper L.", "#8E4FA8", "megaphone"),
+      identity("zuzanna", "Zuzanna K.", "#3F78C1", "fa-book-open"),
+      identity("michal", "Michał W.", "#D9762B", "fa-fire"),
+      identity("oliwia", "Oliwia P.", "#3E9B5B", "fa-leaf"),
+      identity("kacper", "Kacper L.", "#8E4FA8", "fa-bullhorn"),
     ],
   },
   {
@@ -444,10 +445,10 @@ const YOUTH_COUNCIL_QUIZZES: LandingQuizSpec[] = [
     useCase: msg`Przed głosowaniem: każdy układa własny ranking zgłoszonych projektów.`,
     questionCount: 8,
     orientations: [
-      idea("podworka", "Zielone podwórka", "#3E9B5B", "leaf"),
-      idea("silownia", "Siłownia pod chmurką", "#2E9E8F", "flame"),
-      idea("kino", "Kino letnie", "#8E4FA8", "star"),
-      idea("rowery", "Rowery miejskie", "#2A9CB8", "bicycle"),
+      idea("podworka", "Zielone podwórka", "#3E9B5B", "fa-leaf"),
+      idea("silownia", "Siłownia pod chmurką", "#2E9E8F", "fa-fire"),
+      idea("kino", "Kino letnie", "#8E4FA8", "fa-star"),
+      idea("rowery", "Rowery miejskie", "#2A9CB8", "fa-bicycle"),
     ],
   },
   {
@@ -456,10 +457,15 @@ const YOUTH_COUNCIL_QUIZZES: LandingQuizSpec[] = [
     useCase: msg`Nabór do rady: nowi członkowie od razu widzą, gdzie się przydadzą.`,
     questionCount: 10,
     orientations: [
-      identity("komisja-kultury", "Komisja kultury", "#8E4FA8", "star"),
-      identity("komisja-sportu", "Komisja sportu", "#2E9E8F", "flame"),
-      identity("komisja-ekologii", "Komisja ekologii", "#3E9B5B", "leaf"),
-      identity("komisja-edukacji", "Komisja edukacji", "#3F78C1", "book"),
+      identity("komisja-kultury", "Komisja kultury", "#8E4FA8", "fa-star"),
+      identity("komisja-sportu", "Komisja sportu", "#2E9E8F", "fa-fire"),
+      identity("komisja-ekologii", "Komisja ekologii", "#3E9B5B", "fa-leaf"),
+      identity(
+        "komisja-edukacji",
+        "Komisja edukacji",
+        "#3F78C1",
+        "fa-book-open",
+      ),
     ],
   },
 ];

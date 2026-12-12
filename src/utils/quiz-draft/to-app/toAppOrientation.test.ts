@@ -101,6 +101,37 @@ describe("toAppOrientation()", () => {
     });
   });
 
+  describe("given the id of an icon of the app's set", () => {
+    it("draws the icon in place of the image, for the orientation's colour", () => {
+      const withIcon: OrientationDraft = {
+        ...orientation,
+        config: [
+          { key: "color", value: "#4E8EAC" },
+          { key: "icon", value: "fa-bicycle" },
+          { key: "image", value: "https://example.org/bike.png" },
+        ],
+      };
+      const { imageUrl } = toAppOrientation(withIcon, "pl", "pl");
+
+      expect(imageUrl).toMatch(/^data:image\/svg\+xml,/);
+      expect(decodeURIComponent(imageUrl ?? "")).toContain('color="#fff"');
+    });
+
+    it("keeps the image for an id the set does not have", () => {
+      const withUnknownIcon: OrientationDraft = {
+        ...orientation,
+        config: [
+          { key: "icon", value: "fa-no-such-icon" },
+          { key: "image", value: "https://example.org/bike.png" },
+        ],
+      };
+
+      expect(toAppOrientation(withUnknownIcon, "pl", "pl").imageUrl).toBe(
+        "https://example.org/bike.png",
+      );
+    });
+  });
+
   describe("given avatar keys", () => {
     it("reads the avatar, falling back per key - the symbol to the best match for the name", () => {
       const withAvatar: OrientationDraft = {

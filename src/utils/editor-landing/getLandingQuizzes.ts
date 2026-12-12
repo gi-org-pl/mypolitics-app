@@ -7,12 +7,12 @@ import { toAppSurvey } from "@/utils/quiz-draft/to-app/toAppSurvey";
 import { getQuizExamples } from "@/utils/quiz-example/getQuizExamples";
 
 import { toLandingCard } from "./toLandingCard";
-import { toLandingDraft, withLandingAvatars } from "./toLandingDraft";
+import { toLandingDraft, withLandingIcons } from "./toLandingDraft";
 
 export interface LandingQuiz {
   spec: LandingQuizSpec;
   reply: QuizDraft; // what the editor makes of the assistant's reply
-  draft: QuizDraft; // the same once its author has picked the avatars
+  draft: QuizDraft; // the same once its author has picked the icons
   survey: Survey;
   card: QuizCardEntry;
 }
@@ -31,7 +31,7 @@ export const getLandingQuizzes = (
 ): LandingQuizzes => {
   const quizzes = specs.map((spec, index) => {
     const reply = toLandingDraft(spec, index);
-    const draft = withLandingAvatars(reply, spec);
+    const draft = withLandingIcons(reply, spec);
     const survey = toAppSurvey(draft, "pl");
 
     return { spec, reply, draft, survey, card: toLandingCard(spec, survey) };

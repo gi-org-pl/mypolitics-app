@@ -66,8 +66,7 @@
           "pl": "Nurt, który stawia w centrum wolność jednostki: swobody obywatelskie, gospodarkę rynkową i państwo prawa ograniczające władzę. W sprawach światopoglądowych zostawia wybór obywatelom."
         },
         "color": "17",
-        "logoUrl": null,
-        "avatar": "1;3;1:20",
+        "logoUrl": "fa-feather-pointed",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -81,8 +80,7 @@
           "pl": "Pogląd, że państwo powinno być jak najmniejsze: chronić życie, wolność i własność, a poza tym nie wtrącać się ani w gospodarkę, ani w prywatne wybory obywateli."
         },
         "color": "29",
-        "logoUrl": null,
-        "avatar": "1;3;1:20",
+        "logoUrl": "mp-torch",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -96,8 +94,7 @@
           "pl": "Połączenie wolnorynkowej gospodarki z przywiązaniem do tradycji, rodziny i religii. Państwo ma być oszczędne i nie przeszkadzać w przedsiębiorczości, ale stać na straży wspólnych wartości."
         },
         "color": "21",
-        "logoUrl": null,
-        "avatar": "1;3;1:47",
+        "logoUrl": "fa-scale-balanced",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -111,8 +108,7 @@
           "pl": "Nurt, który ceni ciągłość: tradycję, rodzinę, religię i sprawdzone instytucje. Zmiany społeczne przyjmuje ostrożnie i stopniowo, a państwo widzi jako strażnika wspólnoty."
         },
         "color": "35",
-        "logoUrl": null,
-        "avatar": "1;3;1:47",
+        "logoUrl": "fa-hourglass-half",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -126,8 +122,7 @@
           "pl": "Pogląd, że naród i jego interes są najważniejszym punktem odniesienia w polityce. Akcentuje suwerenność państwa, tożsamość narodową i sceptycyzm wobec przekazywania władzy instytucjom międzynarodowym."
         },
         "color": "36",
-        "logoUrl": null,
-        "avatar": "1;3;1:12",
+        "logoUrl": "fa-flag",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -141,8 +136,7 @@
           "pl": "Nurt łączący wolności obywatelskie i gospodarkę rynkową z aktywną rolą państwa w wyrównywaniu szans: publiczną edukacją, ochroną zdrowia i wsparciem dla słabszych."
         },
         "color": "26",
-        "logoUrl": null,
-        "avatar": "1;3;1:1",
+        "logoUrl": "fa-handshake-simple",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -156,8 +150,7 @@
           "pl": "Nurt, który chce łączyć gospodarkę rynkową z rozbudowanym państwem opiekuńczym: progresywnymi podatkami, silnymi usługami publicznymi, prawami pracowniczymi i ograniczaniem nierówności."
         },
         "color": "14",
-        "logoUrl": null,
-        "avatar": "1;3;1:40",
+        "logoUrl": "mp-rose",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -171,8 +164,7 @@
           "pl": "Poglądy gospodarcze, według których dobrobyt najlepiej tworzy wolny rynek: niskie podatki, mniej regulacji i przepisów, prywatna przedsiębiorczość i ograniczona rola państwa w gospodarce."
         },
         "color": "22",
-        "logoUrl": "https://fra1.digitaloceanspaces.com/orlow/frontend/public/icons/1696352330407-right-3.jpg",
-        "avatar": "1;3;1:35",
+        "logoUrl": "fa-arrow-right",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -186,8 +178,7 @@
           "pl": "Poglądy światopoglądowe przywiązane do tradycji: wartości chrześcijańskie, rodzina w tradycyjnym kształcie, ochrona życia od poczęcia i ostrożność wobec zmian obyczajowych."
         },
         "color": "20",
-        "logoUrl": "https://fra1.digitaloceanspaces.com/orlow/frontend/public/icons/1696352229033-2486.png",
-        "avatar": "1;3;1:15",
+        "logoUrl": "fa-arrow-up",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -201,8 +192,7 @@
           "pl": "Ogólna orientacja, która w gospodarce stawia na wolny rynek i niskie podatki, a w sprawach światopoglądowych na tradycję i wspólnotę narodową. Łączy obie osie wyniku w jedną."
         },
         "color": "22",
-        "logoUrl": "https://fra1.digitaloceanspaces.com/orlow/frontend/public/icons/1696352265804-right-3.jpg",
-        "avatar": "1;3;1:15",
+        "logoUrl": "fa-circle-right",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -216,8 +206,7 @@
           "pl": "Poglądy gospodarcze, według których państwo powinno aktywnie zmniejszać nierówności: wyższe podatki dla najlepiej zarabiających, rozbudowane świadczenia, usługi publiczne i ochrona pracowników."
         },
         "color": "14",
-        "logoUrl": "https://fra1.digitaloceanspaces.com/orlow/frontend/public/icons/1696352300656-sf_c3.jpg",
-        "avatar": "1;3;1:39",
+        "logoUrl": "fa-arrow-left",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -231,8 +220,7 @@
           "pl": "Poglądy światopoglądowe otwarte na zmiany: rozdział państwa od Kościoła, szerokie prawa mniejszości i swoboda decyzji w sprawach osobistych, takich jak związki czy aborcja."
         },
         "color": "24",
-        "logoUrl": "https://fra1.digitaloceanspaces.com/orlow/frontend/public/icons/1696352309638-pobrane.png",
-        "avatar": "1;3;1:1",
+        "logoUrl": "fa-arrow-down",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -246,8 +234,7 @@
           "pl": "Ogólna orientacja, która w gospodarce stawia na równość i aktywne państwo, a w sprawach światopoglądowych na postęp i prawa mniejszości. Łączy obie osie wyniku w jedną."
         },
         "color": "14",
-        "logoUrl": "https://fra1.digitaloceanspaces.com/orlow/frontend/public/icons/1696352337411-sf_c3.jpg",
-        "avatar": "1;3;1:1",
+        "logoUrl": "fa-circle-left",
         "explanation": null,
         "linkedOrientations": []
       },

@@ -50,13 +50,12 @@ const toLook = (avatar: AvatarValue) =>
       };
 
 // By quiz: how many orientations got each kind of avatar, and how many kept
-// their image - the logos of parties and candidates, photos, and, in the
-// quizzes that are not official, the icons they are drawn with instead
-// (`orientation-icons.ts`).
+// their image - the logos of parties and candidates, photos, and the icons
+// the ideologies are drawn with instead (`orientation-icons.ts`).
 const SUMMARY: Record<string, Record<string, number>> = {
   "2137values": { kept: 42 },
   "600-pytan": { kept: 209 },
-  "eurowyborczy-2024": { symbol: 5, kept: 7 },
+  "eurowyborczy-2024": { kept: 12 },
   filozoficzny: { kept: 14 },
   "kraje-starozytne": { kept: 8 },
   "polityka-usa": { kept: 11 },
@@ -64,7 +63,7 @@ const SUMMARY: Record<string, Record<string, number>> = {
   "preferencje-muzyczne": { kept: 17 },
   "test-meskosci": { person: 6, kept: 15 },
   "warszawski-radar-wyborczy": { kept: 12 },
-  "wyborczy-2023": { symbol: 13, kept: 6 },
+  "wyborczy-2023": { kept: 19 },
 };
 
 describe("TEMPORARY_ORIENTATION_AVATARS", () => {

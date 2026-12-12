@@ -24,6 +24,21 @@ const withSlash = (icon: { width: number; path: string }): OwnIcon => ({
     `<path d="${SLASH}" stroke="${COLOR}" stroke-width="${SLASH_WIDTH}" stroke-linecap="round"/>`,
 });
 
+// A Font Awesome icon with a second one beside it, as the identity quiz's own
+// icons pair them: each placed by a transform on a box of the given width,
+// and the main one cut around the second with a gap.
+const withBadge = (
+  width: number,
+  main: { path: string; transform: string },
+  badge: { path: string; transform: string },
+): OwnIcon => ({
+  width,
+  body:
+    `<mask id="badge"><rect width="${width}" height="512" fill="#fff"/><path transform="${badge.transform}" d="${badge.path}" stroke="#000" stroke-width="72" stroke-linejoin="round"/></mask>` +
+    `<g mask="url(#badge)"><path transform="${main.transform}" fill="${COLOR}" d="${main.path}"/></g>` +
+    `<path transform="${badge.transform}" fill="${COLOR}" d="${badge.path}"/>`,
+});
+
 const round = (value: number) => Math.round(value * 10) / 10;
 
 // A five-pointed star with its centre and its outer radius, as a path.
@@ -86,6 +101,51 @@ const toLaurelBranch = (side: -1 | 1) => {
 };
 
 export const OWN_ICONS = {
+  "mp-arrows-to-corners": {
+    width: 512,
+    body:
+      `<circle cx="256" cy="256" r="44" fill="${COLOR}"/>` +
+      `<path d="M206 206L136 136M306 206L376 136M206 306L136 376M306 306L376 376" stroke="${COLOR}" stroke-width="44" stroke-linecap="round"/>` +
+      `<path d="M104 104H184L104 184ZM408 104V184L328 104ZM104 408V328L184 408ZM408 408H328L408 328Z" fill="${COLOR}" stroke="${COLOR}" stroke-width="24" stroke-linejoin="round"/>` +
+      `<circle cx="48" cy="48" r="40" fill="${COLOR}"/><circle cx="464" cy="48" r="40" fill="${COLOR}"/><circle cx="48" cy="464" r="40" fill="${COLOR}"/><circle cx="464" cy="464" r="40" fill="${COLOR}"/>`,
+  },
+  "mp-earth-thermometer": withBadge(
+    640,
+    {
+      path: FONT_AWESOME_ICONS["fa-earth-americas"].path,
+      transform: "translate(0 48) scale(0.82)",
+    },
+    {
+      path: FONT_AWESOME_ICONS["fa-temperature-half"].path,
+      transform: "translate(400 32) scale(0.875)",
+    },
+  ),
+  // The euro sign in a ring, crossed out, as the old picture drew it.
+  "mp-euro-slash": {
+    width: 512,
+    body:
+      `<mask id="cross"><rect width="512" height="512" fill="#fff"/><path d="M96 96L416 416" stroke="#000" stroke-width="96"/></mask>` +
+      `<circle cx="256" cy="256" r="228" fill="none" stroke="${COLOR}" stroke-width="48"/>` +
+      `<g mask="url(#cross)"><path transform="translate(144 77) scale(0.7)" fill="${COLOR}" d="${FONT_AWESOME_ICONS["fa-euro-sign"].path}"/></g>` +
+      `<path d="M96 96L416 416" stroke="${COLOR}" stroke-width="48"/>`,
+  },
+  "mp-industry-leaf": withBadge(
+    640,
+    {
+      path: FONT_AWESOME_ICONS["fa-industry"].path,
+      transform: "translate(0 16) scale(0.82)",
+    },
+    {
+      path: FONT_AWESOME_ICONS["fa-leaf"].path,
+      transform: "translate(312 168) scale(0.64)",
+    },
+  ),
+  "mp-paneuropean": {
+    width: 512,
+    body:
+      EU_STARS +
+      `<rect x="228" y="164" width="56" height="184" rx="16" fill="${COLOR}"/><rect x="164" y="228" width="184" height="56" rx="16" fill="${COLOR}"/>`,
+  },
   "mp-anarchy": {
     width: 512,
     body:

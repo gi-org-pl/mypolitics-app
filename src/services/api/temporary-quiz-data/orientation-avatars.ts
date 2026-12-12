@@ -6,14 +6,8 @@ import type { QuizBundleAvatars } from "@/types/quiz-mock";
 // generator (`toQuizBundle`) writes each as the orientation's avatar string;
 // an orientation not named here keeps its image - the logos of parties and
 // candidates, real photos, and the names no symbol fits (listed in #542).
-// The quizzes that are not official draw their ideologies with icons instead
-// (`orientation-icons.ts`); of them only the types of man of test-meskosci
-// keep avatars. Read only by the generator's test, which writes the bundles.
-
-const symbol = (name: string): AvatarValue => ({
-  kind: "drawing",
-  config: { style: "05", symbol: name, preset: "m", parts: {}, colors: {} },
-});
+// Every quiz draws its ideologies with icons instead (`orientation-icons.ts`);
+// only the types of man of test-meskosci keep avatars. Read only by the generator's test, which writes the bundles.
 
 // A man of the figure style (01): the parts and colours as drawn, the symbol
 // as his badge or, for a piece of clothing, as worn.
@@ -28,15 +22,6 @@ const man = (
 
 export const TEMPORARY_ORIENTATION_AVATARS: Record<string, QuizBundleAvatars> =
   {
-    "eurowyborczy-2024": {
-      IDEOLOGY: {
-        "Pro-Euro": symbol("eu"),
-        "Anty-Euro": symbol("brokenChain"),
-        Federalizm: symbol("nodes"),
-        Paneuropeizm: symbol("globe"),
-        Eurosceptycyzm: symbol("plflag"),
-      },
-    },
     "test-meskosci": {
       // The six types of man the quiz ends with.
       PARTY: {
@@ -107,23 +92,6 @@ export const TEMPORARY_ORIENTATION_AVATARS: Record<string, QuizBundleAvatars> =
           },
           { skin: "skin2", hair: "blonde", clothing: "khaki" },
         ),
-      },
-    },
-    "wyborczy-2023": {
-      IDEOLOGY: {
-        Liberalizm: symbol("torch"),
-        Libertarianizm: symbol("torch"),
-        "Konserwatyzmy liberalizm": symbol("scroll"),
-        Konserwatyzm: symbol("scroll"),
-        Nacjonalizm: symbol("plflag"),
-        Socjalliberalizm: symbol("rose"),
-        Socjaldemokracja: symbol("ballot"),
-        "Gospodarcza prawica": symbol("coin"),
-        "Obyczajowa prawica": symbol("eagle"),
-        Prawica: symbol("eagle"),
-        "Gospodarcza lewica": symbol("people"),
-        "Obyczajowa lewica": symbol("rose"),
-        Lewica: symbol("rose"),
       },
     },
   };
