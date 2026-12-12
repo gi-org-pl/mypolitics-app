@@ -30,8 +30,7 @@
           "pl": "Stanowisko filozoficzne, według którego rzeczywistość składa się z materii i jej oddziaływań. Świadomość i życie psychiczne wyjaśnia się procesami fizycznymi, a zjawiska nadprzyrodzone uznaje się za niepotwierdzone."
         },
         "color": "44",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617742411127-testfil.jpg",
-        "avatar": "1;3;1:22",
+        "logoUrl": "fa-atom",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -45,8 +44,7 @@
           "pl": "Stanowisko, że obok świata materialnego istnieje duchowy wymiar rzeczywistości, który ma samodzielne znaczenie. Dusza lub duch są czymś więcej niż funkcją ciała i pozostają kluczem do rozumienia człowieka i świata."
         },
         "color": "11",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617742563853-testfil2.jpg",
-        "avatar": "1;3;1:32",
+        "logoUrl": "fa-dove",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -60,8 +58,7 @@
           "pl": "Pogląd etyczny, według którego człowiek kieruje się lub powinien kierować się własnym interesem. Troskę o siebie uznaje się za naturalną podstawę działania, a pomoc innym za wtórną wobec własnych celów."
         },
         "color": "17",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617742729365-testfil3.jpg",
-        "avatar": "1;3;1:30",
+        "logoUrl": "fa-user",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -75,8 +72,7 @@
           "pl": "Pogląd etyczny, że należy działać dla dobra innych, także kosztem własnych korzyści. Uznaje troskę o drugiego człowieka i gotowość do poświęcenia za podstawę moralnego życia."
         },
         "color": "13",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617742863301-testfil4.jpg",
-        "avatar": "1;3;1:7",
+        "logoUrl": "fa-hand-holding-heart",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -90,8 +86,7 @@
           "pl": "Stanowisko, które przyznaje pierwszeństwo ideom, zasadom i wartościom nad doraźnymi korzyściami. W filozofii oznacza także pogląd, że umysł i idee kształtują rzeczywistość, a w etyce dążenie do wzniosłych celów."
         },
         "color": "9",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617742968395-testfil5.jpg",
-        "avatar": "1;3;1:4",
+        "logoUrl": "fa-lightbulb",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -105,8 +100,7 @@
           "pl": "Kierunek filozoficzny, który ocenia poglądy i działania przez ich praktyczne skutki. Prawdziwe lub wartościowe jest to, co sprawdza się w życiu i pozwala skutecznie rozwiązywać problemy."
         },
         "color": "41",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617743129770-testfil6.jpg",
-        "avatar": "1;3;1:52",
+        "logoUrl": "fa-gears",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -120,8 +114,7 @@
           "pl": "Pogląd, że przyjemność i unikanie cierpienia są głównym dobrem i celem życia. Dobre życie polega na korzystaniu z doznań, radości i satysfakcji, w sposób, który nie przysparza większych przykrości."
         },
         "color": "14",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617743243604-testfil7.jpg",
-        "avatar": "1;3;1:34",
+        "logoUrl": "fa-champagne-glasses",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -135,8 +128,7 @@
           "pl": "Postawa, która za drogę do doskonałości uznaje samodyscyplinę i ograniczanie przyjemności, wygód i dóbr materialnych. Wyrzeczenia mają wzmacniać charakter i uwalniać od uzależnienia od rzeczy i pragnień."
         },
         "color": "43",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617745656411-testfil8.jpg",
-        "avatar": "1;3;1:33",
+        "logoUrl": "fa-person-praying",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -150,8 +142,7 @@
           "pl": "Pogląd, że świat nie ma wewnętrznego sensu, a wartości i normy moralne nie mają obiektywnych podstaw. Z tego powodu nic nie jest z natury dobre ani złe, a sens życia człowiek może nadawać sobie sam."
         },
         "color": "40",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617745702838-testfil9.jpg",
-        "avatar": "1;3;1:46",
+        "logoUrl": "mp-empty-set",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -165,8 +156,7 @@
           "pl": "Pogląd, że istnieją obowiązujące zasady dobra i zła, które powinny kierować postępowaniem człowieka i życiem wspólnoty. Moralność traktuje się jako rzecz poważną, wiążącą i wymagającą stałego wysiłku."
         },
         "color": "35",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617745711855-testfil10.jpg",
-        "avatar": "1;3;1:6",
+        "logoUrl": "fa-scale-balanced",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -180,8 +170,7 @@
           "pl": "Stanowisko, że rozum i logiczne rozumowanie są najpewniejszym źródłem wiedzy i podstawą decyzji. Ufa argumentom i dowodom bardziej niż emocjom, intuicji czy tradycji."
         },
         "color": "20",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617745766755-testfil11.jpg",
-        "avatar": "1;3;1:21",
+        "logoUrl": "fa-brain",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -195,8 +184,7 @@
           "pl": "Nurt, który wysoko ceni uczucia, wyobraźnię, intuicję i indywidualne przeżycie. Uznaje, że rozum nie wyczerpuje poznania, a ważne prawdy o człowieku i świecie odsłaniają emocje, natura i sztuka."
         },
         "color": "26",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617745821529-testfil12.jpg",
-        "avatar": "1;3;1:64",
+        "logoUrl": "fa-heart",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -210,8 +198,7 @@
           "pl": "Postawa, która wątpi w możliwość pewnego poznania i wymaga uzasadnienia dla twierdzeń. Przyjmuje wnioski ostrożnie, zawiesza sąd, gdy brak przekonujących dowodów, i dopuszcza błąd własnych przekonań."
         },
         "color": "30",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617745854178-testfil13.jpg",
-        "avatar": "1;3;1:45",
+        "logoUrl": "fa-question",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -225,8 +212,7 @@
           "pl": "Pogląd, że istnieją prawdy, zasady lub wartości obowiązujące zawsze i wszędzie, niezależnie od okoliczności czy opinii. Odrzuca relatywizowanie ich do kultury, epoki lub indywidualnego punktu widzenia."
         },
         "color": "37",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617745862003-testfil14.jpg",
-        "avatar": "1;3;1:47",
+        "logoUrl": "fa-gem",
         "explanation": null,
         "linkedOrientations": []
       }

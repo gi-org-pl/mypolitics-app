@@ -6,6 +6,7 @@ import type {
 import type { OrientationType, QuizOrientation } from "@/types/orientation";
 import { readAvatarString } from "@/utils/avatar/string/readAvatarString";
 import { toOrientationColor } from "@/utils/orientation/toOrientationColor";
+import { toOrientationIconUrl } from "@/utils/orientation/toOrientationIconUrl";
 import { toOwnImageUrl } from "@/utils/url/toOwnImageUrl";
 import { toWebAddress } from "@/utils/url/toWebAddress";
 
@@ -18,9 +19,11 @@ const ORIENTATION_TYPES: Record<OrientationTypeResponse, OrientationType> = {
   COMPASS: "compass",
 };
 
-// The images are read from the app's own image host (`toOwnImageUrl`).
-const toImageUrl = (address?: string): string | undefined =>
-  toOwnImageUrl(toWebAddress(address));
+// An image is an icon of the app's set, given by its id and drawn for the
+// orientation's colour, or an address, read from the app's own image host
+// (`toOwnImageUrl`).
+const toImageUrl = (address?: string, color?: string): string | undefined =>
+  toOrientationIconUrl(address, color) ?? toOwnImageUrl(toWebAddress(address));
 
 // A description that only repeats the name says nothing: the API needs a
 // description, so a quiz moved from the old site carries the name of every
@@ -53,10 +56,11 @@ export const toQuizOrientation = (
     ? readAvatarString(response.avatar, AVATAR_DEFAULT_SYMBOL)
     : undefined;
 
+  const color = toOrientationColor(response.color);
   const nameForms = toOrientationForms(packedName?.m, packedName?.f);
   const imageUrlForms = toOrientationForms(
-    toImageUrl(packedImage?.m),
-    toImageUrl(packedImage?.f),
+    toImageUrl(packedImage?.m, color),
+    toImageUrl(packedImage?.f, color),
   );
 
   return {
@@ -64,9 +68,9 @@ export const toQuizOrientation = (
     type: response.type ? ORIENTATION_TYPES[response.type] : "other",
     name: nameForms ? undefined : (plainName ?? packedName?.name),
     nameForms,
-    imageUrl: imageUrlForms ? undefined : toImageUrl(plainImage),
+    imageUrl: imageUrlForms ? undefined : toImageUrl(plainImage, color),
     imageUrlForms,
-    color: toOrientationColor(response.color),
+    color,
     description: toOwnDescription(
       plainDescription ??
         packedDescription?.short ??

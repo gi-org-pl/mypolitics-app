@@ -13,6 +13,7 @@ import { TEMPORARY_RESULT_MODULE_LISTS } from "./index";
 import { TEMPORARY_MOCKED_QUIZZES } from "./mocked-quizzes";
 import { TEMPORARY_ORIENTATION_AVATARS } from "./orientation-avatars";
 import { TEMPORARY_ORIENTATION_COLORS } from "./orientation-colors";
+import { TEMPORARY_ORIENTATION_ICONS } from "./orientation-icons";
 
 // The colours the old quizzes get in place of the old site's (#550, #775),
 // as the committed bundles carry them.
@@ -67,7 +68,7 @@ describe("TEMPORARY_ORIENTATION_COLORS", () => {
         }
       });
 
-      it("gives no two orientations of one card the same colour", () => {
+      it("gives no two orientations of one card the same colour, where the palette has enough", () => {
         const bundle = quizBundleSchema.parse(
           readJson(`quiz-bundle-${slug}.json`),
         );
@@ -87,16 +88,22 @@ describe("TEMPORARY_ORIENTATION_COLORS", () => {
           const colorsShown = shown.map(({ color }) =>
             toOrientationColor(color)?.toLowerCase(),
           );
+          // A card of more orientations than the palette has colours repeats
+          // each as few times as it can.
+          const timesAllowed = Math.ceil(
+            shown.length / ORIENTATION_PALETTE.length,
+          );
 
           for (const { type, generalName, color } of shown) {
             if (!isGiven(type, generalName.pl)) continue;
 
             const drawn = toOrientationColor(color)?.toLowerCase();
+            const times = colorsShown.filter((each) => each === drawn).length;
 
-            expect([
+            expect([generalName.pl, times <= timesAllowed]).toEqual([
               generalName.pl,
-              colorsShown.filter((each) => each === drawn),
-            ]).toEqual([generalName.pl, [drawn]]);
+              true,
+            ]);
           }
         }
       });
@@ -107,13 +114,15 @@ describe("TEMPORARY_ORIENTATION_COLORS", () => {
           TEMPORARY_RESULT_MODULE_LISTS[slug],
           TEMPORARY_ORIENTATION_AVATARS[slug],
         );
+        const icons = TEMPORARY_ORIENTATION_ICONS[slug] ?? {};
 
         for (const { type, name } of given) {
           const orientation = survey.orientations.find(
             (each) => each.type === type && each.generalName.pl === name,
           );
+          const icon = icons[type as keyof typeof icons]?.[name];
 
-          if (orientation?.avatar === undefined) {
+          if (orientation?.avatar === undefined && icon === undefined) {
             expect([name, orientation?.color]).toEqual([
               name,
               MOCK_DEFAULT_COLOR,

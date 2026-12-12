@@ -30,8 +30,7 @@
           "pl": "Stanowisko, według którego jednostka powinna mieć jak najszerszy zakres własnych decyzji: o słowie, wyborach życiowych i działaniu. Państwo i inni ludzie mogą ją ograniczać tylko tam, gdzie jej działania naruszają wolność innych."
         },
         "color": "#ffdf00",
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453129331-wolnosc.png",
-        "avatar": "1;3;1:20",
+        "logoUrl": "fa-dove",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -45,8 +44,7 @@
           "pl": "Stanowisko, według którego ochrona ludzi przed przemocą, przestępczością i zagrożeniami zewnętrznymi jest podstawowym zadaniem wspólnoty. Dla poczucia bezpieczeństwa akceptuje się większą kontrolę, nadzór i ograniczenia swobód."
         },
         "color": "#014598",
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453756404-slavery.png",
-        "avatar": "1;3;1:27",
+        "logoUrl": "fa-shield-halved",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -60,8 +58,7 @@
           "pl": "Pogląd, że gospodarka najlepiej działa, gdy państwo się do niej nie wtrąca. Ceny, płace i zasady konkurencji ustala swobodna wymiana między ludźmi, a rola państwa ogranicza się do ochrony własności i umów."
         },
         "color": "#00dc7b",
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453155653-demand.png",
-        "avatar": "1;3;1:20",
+        "logoUrl": "fa-cart-shopping",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -75,8 +72,7 @@
           "pl": "Pogląd, że państwo powinno aktywnie kształtować rynek za pomocą przepisów, nadzoru i standardów. Regulacje mają chronić konsumentów, pracowników i środowisko oraz ograniczać skutki nadużyć rynkowych i kryzysów."
         },
         "color": "#d72400",
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453187312-Regulacjonizm.png",
-        "avatar": "1;3;1:22",
+        "logoUrl": "fa-sliders",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -90,8 +86,7 @@
           "pl": "Idea, że kluczowe zasoby gospodarcze powinny służyć ogółowi, a nie prywatnym właścicielom. Dąży do równości materialnej, uspołecznienia lub kontroli wspólnoty nad produkcją i do szerokich świadczeń dla wszystkich."
         },
         "color": "#d72400",
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453209123-Komunizm.png",
-        "avatar": "1;3;1:19",
+        "logoUrl": "mp-hammer-sickle",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -105,8 +100,7 @@
           "pl": "System gospodarczy oparty na własności prywatnej środków produkcji, wolnym rynku i konkurencji. Zyski, inwestycje i przedsiębiorczość uznaje się za główny napęd rozwoju, a o podziale dóbr decyduje przede wszystkim rynek."
         },
         "color": "#00dc7b",
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453222993-Kapitalizm2.png",
-        "avatar": "1;3;1:35",
+        "logoUrl": "fa-coins",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -120,8 +114,7 @@
           "pl": "Pogląd, że towary i usługi powinny przepływać między państwami bez ceł, kwot i innych barier. Zwolennicy wskazują na niższe ceny, większy wybór i korzyści z podziału pracy między krajami."
         },
         "color": "#00dc7b",
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453271510-external-content.duckduckgo.png",
-        "avatar": "1;3;1:20",
+        "logoUrl": "fa-ship",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -135,8 +128,7 @@
           "pl": "Polityka ochrony własnej gospodarki przed zagraniczną konkurencją za pomocą ceł, kwot i dotacji. Ma chronić krajowych producentów i miejsca pracy oraz wspierać rozwój rodzimych branż uznanych za ważne."
         },
         "color": "#d72400",
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453283738-Protekcjonizm.png",
-        "avatar": "1;3;1:22",
+        "logoUrl": "fa-shield",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -150,8 +142,7 @@
           "pl": "Przekazywanie decyzji i środków z poziomu krajowego na niższe szczeble: regiony, gminy, lokalne społeczności. Zakłada, że sprawy najlepiej rozwiązują ci, którzy są najbliżej problemu i go znają."
         },
         "color": "#00dc7b",
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453324580-Leseferyzm.png",
-        "avatar": "1;3;1:61",
+        "logoUrl": "fa-shop",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -165,8 +156,7 @@
           "pl": "Skupianie władzy i decyzji w jednym ośrodku, zwykle w rządzie krajowym. Ma zapewniać spójne zasady na całym terytorium, szybkie działanie i równe traktowanie obywateli niezależnie od miejsca zamieszkania."
         },
         "color": "#d72400",
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453354869-Etatyzm.png",
-        "avatar": "1;3;1:48",
+        "logoUrl": "fa-landmark",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -180,8 +170,7 @@
           "pl": "Ustrój, w którym władza jest podzielona między rząd centralny a względnie samodzielne części składowe, takie jak stany czy kraje związkowe. Każdy poziom ma własne kompetencje zapisane w konstytucji."
         },
         "color": "#ffdf00",
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453371578-federal.png",
-        "avatar": "1;3;1:5",
+        "logoUrl": "fa-map",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -195,8 +184,7 @@
           "pl": "Ustrój państwa jednolitego, w którym suwerenna władza należy do jednego ośrodka, a jednostki terytorialne działają w zakresie przyznanym im przez państwo. Prawo i administracja są spójne na całym terytorium."
         },
         "color": "#014598",
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453384595-unitary.png",
-        "avatar": "1;3;1:44",
+        "logoUrl": "fa-landmark-dome",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -210,8 +198,7 @@
           "pl": "Pogląd, że najważniejszą wartością jest jednostka, jej prawa, autonomia i odpowiedzialność za własne życie. Interesy grupy czy wspólnoty nie powinny z zasady przeważać nad wyborami pojedynczego człowieka."
         },
         "color": "#ffdf00",
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453402279-individual.png",
-        "avatar": "1;3;1:30",
+        "logoUrl": "fa-person",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -225,8 +212,7 @@
           "pl": "Pogląd, że dobro wspólnoty, takiej jak rodzina, naród, klasa czy społeczeństwo, ma pierwszeństwo przed interesem jednostki. Ceni się solidarność, współdziałanie i wspólne cele ponad indywidualne ambicje."
         },
         "color": "#014598",
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453416373-Rehabilitacja.png",
-        "avatar": "1;3;1:19",
+        "logoUrl": "fa-handshake",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -240,8 +226,7 @@
           "pl": "Ustrój, w którym władza pochodzi od obywateli i jest sprawowana przez wybory, rządy większości przy poszanowaniu praw mniejszości oraz publiczną kontrolę rządzących. Zakłada wolne media i możliwość zmiany władzy."
         },
         "color": "#ffdf00",
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453488171-Demokracja.png",
-        "avatar": "1;3;1:40",
+        "logoUrl": "fa-check-to-slot",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -255,8 +240,7 @@
           "pl": "Pogląd, że silna władza, której nie ogranicza znacząco opozycja ani wolne wybory, zapewnia porządek i skuteczność. Posłuszeństwo wobec władzy stawia się wyżej niż swobody polityczne i pluralizm."
         },
         "color": "#014598",
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453515478-Autorytaryzm.png",
-        "avatar": "1;3;1:44",
+        "logoUrl": "fa-crown",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -270,8 +254,7 @@
           "pl": "Koncepcja państwa ograniczonego do niezbędnych zadań: ochrony życia, własności i egzekwowania umów, czyli policji, sądów i obrony. Pozostałe sprawy, od edukacji po ubezpieczenia, zostawia się obywatelom i rynkowi."
         },
         "color": "#00dc7b",
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453535365-6.png",
-        "avatar": "1;3;1:20",
+        "logoUrl": "fa-user-shield",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -285,8 +268,7 @@
           "pl": "Koncepcja państwa, które przez podatki finansuje świadczenia i usługi publiczne, takie jak opieka zdrowotna, edukacja, emerytury czy zasiłki. Ma zapewniać każdemu minimum bytu i ograniczać nierówności społeczne."
         },
         "color": "#d72400",
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453553171-Pan%25CC%2581stwo%2520opiekun%25CC%2581cze.png",
-        "avatar": "1;3;1:24",
+        "logoUrl": "fa-hand-holding-heart",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -300,8 +282,7 @@
           "pl": "Pogląd, że wszyscy ludzie mają równą wartość i powinni mieć równe prawa oraz szanse. W praktyce prowadzi do postulatów zmniejszania nierówności majątkowych i ułatwiania dostępu do edukacji i usług."
         },
         "color": "#ffdf00",
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453575788-15.png",
-        "avatar": "1;3;1:39",
+        "logoUrl": "fa-equals",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -315,8 +296,7 @@
           "pl": "Pogląd, że o sprawach publicznych powinni decydować ludzie wyróżniający się wiedzą, doświadczeniem lub zasługami. Zakłada, że różnice w kompetencjach uzasadniają nierówny wpływ na rządzenie i kierunek rozwoju."
         },
         "color": "#014598",
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453585267-hierarchy.png",
-        "avatar": "1;3;1:28",
+        "logoUrl": "mp-pyramid",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -330,8 +310,7 @@
           "pl": "Podejście do wymiaru sprawiedliwości, w którym głównym celem jest sprawiedliwa odpłata za czyn, odstraszanie i izolowanie sprawców. Surowość i nieuchronność kary mają chronić społeczeństwo i potwierdzać obowiązujące normy."
         },
         "color": "#014598",
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453604481-374019-200.png",
-        "avatar": "1;3;1:6",
+        "logoUrl": "fa-gavel",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -345,8 +324,7 @@
           "pl": "Podejście do wymiaru sprawiedliwości, w którym głównym celem jest przywrócenie sprawcy do życia w społeczeństwie. Stawia na terapię, edukację i pracę, zakładając, że to zmniejsza ryzyko ponownego popełnienia przestępstwa."
         },
         "color": "#ffdf00",
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453643636-reform.png",
-        "avatar": "1;3;1:19",
+        "logoUrl": "fa-file-pen",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -360,8 +338,7 @@
           "pl": "Pogląd, że wojna i przemoc zbrojna są niedopuszczalne, a spory powinno się rozwiązywać negocjacjami i środkami pokojowymi. W praktyce przekłada się na dążenie do rozbrojenia i ograniczania wydatków wojskowych."
         },
         "color": "#64acec",
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453687313-Pacyfizm.png",
-        "avatar": "1;3;1:17",
+        "logoUrl": "fa-peace",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -375,8 +352,7 @@
           "pl": "Pogląd, że silna armia i gotowość do użycia siły są podstawą bezpieczeństwa i pozycji państwa. Wiąże się z wysokimi wydatkami na obronność, wysokim statusem wojska i uznaniem siły za narzędzie polityki."
         },
         "color": "#f2a00c",
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453696572-Militaryzm.png",
-        "avatar": "1;3;1:27",
+        "logoUrl": "fa-jet-fighter",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -390,8 +366,7 @@
           "pl": "Pogląd, że ochrona przyrody i klimatu powinna mieć wysoki priorytet w decyzjach gospodarczych i społecznych. Zakłada ograniczanie emisji i zużycia zasobów, także kosztem tempa wzrostu gospodarczego."
         },
         "color": "#d72400",
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453705290-nature.png",
-        "avatar": "1;3;1:2",
+        "logoUrl": "fa-recycle",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -405,8 +380,7 @@
           "pl": "Pogląd, że rozwój przemysłu i wzrost produkcji są podstawą dobrobytu. Zakłada priorytet dla inwestycji, energii i miejsc pracy, a wymagania środowiskowe godzi się z potrzebami gospodarki."
         },
         "color": "#00dc7b",
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453716064-Industrializm.png",
-        "avatar": "1;3;1:23",
+        "logoUrl": "fa-industry",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -420,8 +394,7 @@
           "pl": "Przekonanie, że rozwój nauki i technologii, takich jak automatyzacja, sztuczna inteligencja czy nowe źródła energii, jest główną drogą do poprawy życia ludzi. Zachęca się do wdrażania innowacji i inwestowania w badania."
         },
         "color": "#c500b3",
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453726292-Poste%25CC%25A8p%2520techniczny.png",
-        "avatar": "1;3;1:53",
+        "logoUrl": "fa-rocket",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -435,8 +408,7 @@
           "pl": "Pogląd krytyczny wobec cywilizacji przemysłowej i technologicznej, który postuluje powrót do prostszego, bliższego naturze sposobu życia. Uważa, że rozwój techniczny oddala ludzi od przyrody i od siebie nawzajem."
         },
         "color": "#96c250",
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453740434-deceleration.png",
-        "avatar": "1;3;1:25",
+        "logoUrl": "fa-tree",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -450,8 +422,7 @@
           "pl": "Podejście, według którego problemy, takie jak klimat, gospodarka czy bezpieczeństwo, wymagają współpracy ponad granicami. Popiera silne instytucje międzynarodowe, otwarte rynki i wspólne regulacje."
         },
         "color": "#64acec",
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453767553-Globalizm.png",
-        "avatar": "1;3;1:26",
+        "logoUrl": "fa-earth-europe",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -465,8 +436,7 @@
           "pl": "Polityka ograniczania zaangażowania państwa w sprawy zagraniczne, sojusze i organizacje międzynarodowe. Zakłada, że kraj powinien skupić się na własnych sprawach i nie wiązać się zobowiązaniami wobec innych."
         },
         "color": "#f2a00c",
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453776617-Izolacja.png",
-        "avatar": "1;3;1:33",
+        "logoUrl": "mp-fence",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -480,8 +450,7 @@
           "pl": "Pogląd, że wszyscy ludzie należą do jednej wspólnoty ludzkiej, a przynależność narodowa jest drugorzędna. Ceni otwartość na inne kultury, swobodę przemieszczania się i obywatelstwo w skali świata."
         },
         "color": "#64acec",
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453789547-Kosmopolityzm.png",
-        "avatar": "1;3;1:26",
+        "logoUrl": "fa-passport",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -495,8 +464,7 @@
           "pl": "Ideologia, która za podstawową wspólnotę uznaje naród i przyznaje jego interesom, kulturze i suwerenności pierwszeństwo w życiu publicznym. Kładzie nacisk na tożsamość narodową, lojalność wobec państwa i ochronę własnych tradycji."
         },
         "color": "#f2a00c",
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453803747-flag.png",
-        "avatar": "1;3;1:12",
+        "logoUrl": "fa-flag",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -510,8 +478,7 @@
           "pl": "Pogląd, że w jednym społeczeństwie mogą równolegle trwać różne kultury, religie i języki, a państwo powinno to uznawać i wspierać. Różnorodność traktuje się jako element wspólnoty, nie jako problem."
         },
         "color": "#64acec",
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453817205-Multikulturalizm.png",
-        "avatar": "1;3;1:39",
+        "logoUrl": "fa-people-group",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -525,8 +492,7 @@
           "pl": "Podejście, według którego przybysze i mniejszości powinni przyjmować język, normy i zwyczaje większości. Oczekuje się wspólnej kultury publicznej jako podstawy spójności społecznej."
         },
         "color": "#f2a00c",
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453833444-Asymilacja.png",
-        "avatar": "1;3;1:33",
+        "logoUrl": "fa-people-line",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -540,8 +506,7 @@
           "pl": "Pogląd, że wartości, obyczaje i instytucje sprawdzone przez pokolenia, takie jak rodzina, religia czy lokalna kultura, należy zachowywać. Zmiany powinny być ostrożne i nie naruszać dziedzictwa."
         },
         "color": "#96c250",
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453849577-Tradycjonalizm2.png",
-        "avatar": "1;3;1:47",
+        "logoUrl": "fa-hourglass-half",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -555,8 +520,7 @@
           "pl": "Pogląd, że społeczeństwo powinno się stale zmieniać na lepsze przez reformy, nowe prawa i rozszerzanie równości. Chętnie rewiduje utarte normy, jeśli prowadzą one do wykluczenia lub nierówności."
         },
         "color": "#c500b3",
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453859581-Progresywizm.png",
-        "avatar": "1;3;1:53",
+        "logoUrl": "fa-arrow-trend-up",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -570,8 +534,7 @@
           "pl": "Koncepcja rządzenia, w której kluczowe decyzje podejmują eksperci i fachowcy na podstawie danych i wiedzy. Zakłada, że złożone problemy lepiej rozwiązują specjaliści niż rozstrzygnięcia podyktowane nastrojami opinii publicznej."
         },
         "color": "#014598",
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453883727-technocracy.png",
-        "avatar": "1;3;1:53",
+        "logoUrl": "fa-user-gear",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -585,8 +548,7 @@
           "pl": "Styl działania publicznego, który przeciwstawia „lud” elitom i urzędnikom oraz twierdzi, że władza powinna wprost wyrażać wolę zwykłych obywateli. Opiera się na prostych hasłach i bezpośrednim kontakcie z wyborcami."
         },
         "color": "#ffdf00",
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453903727-populism.png",
-        "avatar": "1;3;1:41",
+        "logoUrl": "fa-bullhorn",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -600,8 +562,7 @@
           "pl": "Pogląd, że wiara i wartości religijne powinny odgrywać ważną rolę w życiu osobistym i publicznym. Zakłada, że religia daje podstawy moralności i może wpływać na prawo, wychowanie i obyczaje."
         },
         "color": "#96c250",
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453945304-Religijnos%25CC%2581c%25CC%2581.png",
-        "avatar": "1;3;1:9",
+        "logoUrl": "fa-church",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -615,8 +576,7 @@
           "pl": "Pogląd, że sfera publiczna i państwo powinny być neutralne światopoglądowo. Religia pozostaje sprawą prywatną, a prawo, szkoła i urzędy nie powinny opierać się na dogmatach żadnego wyznania."
         },
         "color": "#c500b3",
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453986274-Sekularyzm.png",
-        "avatar": "1;3;1:6",
+        "logoUrl": "fa-scissors",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -630,8 +590,7 @@
           "pl": "Pogląd, że głębokiej zmiany ustroju lub stosunków społecznych nie da się osiągnąć drobnymi poprawkami, lecz wymaga gruntownego przewrotu. Dopuszcza zerwanie z dotychczasowym porządkiem prawnym."
         },
         "color": "#c500b3",
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629454071534-revolution.png",
-        "avatar": "1;3;1:31",
+        "logoUrl": "fa-hand-fist",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -645,8 +604,7 @@
           "pl": "Pogląd, że ustrój i społeczeństwo należy poprawiać stopniowo, przez zmiany prawa i instytucji w ramach istniejącego porządku. Ceni umiar, kompromis i przewidywalność kosztem gwałtownych przełomów."
         },
         "color": "#96c250",
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629454086697-reformizm.png",
-        "avatar": "1;3;1:52",
+        "logoUrl": "fa-lightbulb",
         "explanation": null,
         "linkedOrientations": []
       }
