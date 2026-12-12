@@ -78,7 +78,8 @@ describe("<QuizBackground />", () => {
       expect(svg).toHaveAttribute("viewBox", "0 0 375 380");
       expect(svg).toHaveAttribute("width", "375");
       expect(svg).toHaveAttribute("height", "380");
-      expect(svg).toHaveClass("absolute", "top-0", "left-1/2");
+      expect(svg).toHaveClass("absolute", "top-0", "left-1/2", "min-w-full");
+      expect(svg).toHaveAttribute("preserveAspectRatio", "xMidYMin slice");
       expect(svg).not.toHaveClass("size-full");
     });
   });
