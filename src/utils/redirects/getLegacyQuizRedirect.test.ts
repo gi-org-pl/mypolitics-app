@@ -29,6 +29,27 @@ describe("getLegacyQuizRedirect()", () => {
   });
 
   it.each([
+    "/surveys/6b1dd25678b07f00079d5e37/gql",
+    "/surveys/6B1DD25678B07F00079D5E37",
+    "/en/surveys/6b1dd25678b07f00079d5e37/anything/else",
+  ])("sends the session address %s to the catalogue", (address) => {
+    expect(getLegacyQuizRedirect(address)).toBe("/quizzes");
+  });
+
+  it.each([
+    "/surveys/mypolitics",
+    "/surveys/mypolitics/gql",
+    "/surveys/prezydencki2025/6b1dd25678b07f00079d5e37",
+    "/surveys/600-pytan-nie-ma",
+    "/surveys/4f1e2d3c-5b6a-4798-8a9b-0c1d2e3f4a5b",
+    "/surveys/6b1dd25678b07f00079d5e3",
+    "/surveys/6b1dd25678b07f00079d5e377",
+    "/quizzes/6b1dd25678b07f00079d5e37",
+  ])("leaves the questionnaire address %s of this app alone", (address) => {
+    expect(getLegacyQuizRedirect(address)).toBeUndefined();
+  });
+
+  it.each([
     "/quizzes/mypolitics",
     "/quizzes/polskie-lata-90",
     "/quizzes/EYAL5MGNw8",
