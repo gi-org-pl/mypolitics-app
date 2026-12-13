@@ -13,10 +13,12 @@ const meta = {
   title: "Shared/QuizFinder",
   component: QuizFinder,
   // The answers live in the address and the cards are links, which need a
-  // router; the decorator adds nothing visible.
+  // router; the decorator adds nothing visible. A story opens at the address
+  // of its `address` parameter, so the finder starts at the step those
+  // answers lead to, as a reload or a shared link does.
   decorators: [
-    (Story) => (
-      <MemoryRouter>
+    (Story, { parameters }) => (
+      <MemoryRouter initialEntries={[parameters.address ?? "/"]}>
         <Story />
       </MemoryRouter>
     ),
@@ -33,18 +35,6 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-// Each answer is chosen as a person would, and the next step is awaited: the
-// press of an answer plays before the next question comes.
-const choose = async (canvasElement: HTMLElement, answers: string[]) => {
-  const canvas = within(canvasElement);
-
-  for (const [index, name] of answers.entries()) {
-    await userEvent.click(await canvas.findByRole("radio", { name }));
-    if (index < answers.length - 1)
-      await canvas.findByText(`pytanie ${index + 2} z 3`);
-  }
-};
-
 // The first question.
 export const Desktop: Story = {};
 
@@ -52,26 +42,39 @@ export const Phone: Story = { globals: PHONE };
 
 // The second question, after the topic.
 export const SecondQuestion: Story = {
-  play: ({ canvasElement }) => choose(canvasElement, ["Historia"]),
+  parameters: { address: "/?finder=history" },
 };
 
-export const SecondQuestionPhone: Story = { ...SecondQuestion, globals: PHONE };
+export const SecondQuestionPhone: Story = {
+  ...SecondQuestion,
+  globals: PHONE,
+};
 
 // The last question.
 export const LastQuestion: Story = {
-  play: ({ canvasElement }) => choose(canvasElement, ["Historia", "Partie"]),
+  parameters: { address: "/?finder=history.party" },
 };
 
 export const LastQuestionPhone: Story = { ...LastQuestion, globals: PHONE };
 
-// Every question answered: the answers as pills and the quizzes found.
+// Every question answered: the answers as pills and the quizzes found, in
+// the finder's own surface.
 export const Found: Story = {
-  play: async ({ canvasElement }) => {
-    await choose(canvasElement, ["Historia", "Partie", "do 10 min"]);
-    await within(canvasElement).findByRole("list", {
-      name: "Twoje odpowiedzi",
-    });
-  },
+  parameters: { address: "/?finder=history.party.short" },
 };
 
 export const FoundPhone: Story = { ...Found, globals: PHONE };
+
+// The last answer chosen as a person would: the press of the answer plays,
+// then the list appears with the focus on its first quiz.
+export const Answering: Story = {
+  parameters: { address: "/?finder=history.party" },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+
+    await userEvent.click(
+      await canvas.findByRole("radio", { name: "do 10 min" }),
+    );
+    await canvas.findByRole("list", { name: "Twoje odpowiedzi" });
+  },
+};
