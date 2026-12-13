@@ -1,4 +1,8 @@
-import type { LegacyQuizRedirect, LegacyRedirect } from "@/types/redirects";
+import type {
+  LegacyPathRedirect,
+  LegacyQuizRedirect,
+  LegacyRedirect,
+} from "@/types/redirects";
 
 import { PATHS } from "./paths";
 
@@ -87,4 +91,37 @@ export const LEGACY_LANGUAGE_PREFIXES: readonly string[] = [
   "pt",
   "ru",
   "sr",
+];
+
+// The legacy addresses that have a shape but no page of their own to lead to,
+// one entry per group (#900), the first match wins. They come from the pages
+// the legacy site was found at by search engines.
+export const LEGACY_PATH_REDIRECTS: LegacyPathRedirect[] = [
+  // The quiz of the community of the legacy app, by its random slug of ten
+  // characters with a capital letter in it (a slug of this app has none). The
+  // quiz is not here, so the catalogue is the nearest page.
+  {
+    pattern: /^\/quizzes\/(?=[^/]*[A-Z])[A-Za-z0-9_-]{10}\/?$/,
+    to: PATHS.quizzes,
+  },
+  // The page of the legacy app that created a quiz.
+  { pattern: /^\/quizzes\/initialize(?:\/.*)?$/i, to: PATHS.editorLanding },
+  // A result of the legacy app, read by a database id: it cannot be shown,
+  // and its quiz is not known (the results by a UUID are in the API).
+  { pattern: /^\/results\/[0-9a-f]{24}\/?$/i, to: PATHS.quizzes },
+  // A questionnaire address that was never filled in (`/surveys/[id]`).
+  { pattern: /^\/surveys\/\[[a-z]+\](?:\/.*)?$/i, to: PATHS.quizzes },
+  // The news and the articles of the legacy app: the articles of the
+  // foundation are the nearest.
+  {
+    pattern: /^\/(?:blitz|articles)(?:\/.*)?$/i,
+    to: `${PATHS.generacjaInnowacja}/articles`,
+  },
+  // The identity quiz, at its old English address.
+  { pattern: /^\/quiz\/identity-quiz\/?$/i, to: PATHS.quiz("mypolitics") },
+  // The talks of the legacy app: the films of the foundation.
+  {
+    pattern: /^\/talks(?:\/.*)?$/i,
+    to: `${PATHS.generacjaInnowacja}/filmy`,
+  },
 ];
