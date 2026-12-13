@@ -7,6 +7,9 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
+msgid "Wybierz partię."
+msgstr "Choose a party."
+
 msgid "Awatar"
 msgstr "Avatar"
 
@@ -24,6 +27,9 @@ msgstr "Website"
 
 msgid "Długi opis"
 msgstr "Long description"
+
+msgid "Partia"
+msgstr "Party"
 
 msgid "Typ"
 msgstr "Type"

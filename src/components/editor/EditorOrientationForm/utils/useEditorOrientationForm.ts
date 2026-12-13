@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 
 import { ORIENTATION_KINDS } from "@/constants/quiz-draft";
 import type { OrientationFormValues } from "@/types/editor";
+import { getUsedPartyLogos } from "@/utils/asset-library/getUsedPartyLogos";
 import { getOrientationUses } from "@/utils/editor/getOrientationUses";
 import { getUsedAvatarSymbols } from "@/utils/editor/getUsedAvatarSymbols";
 import { useEditorDraft } from "@/utils/editor/useEditorDraft";
@@ -70,6 +71,7 @@ export const useEditorOrientationForm = (
       .map(({ copies }) => readCopy(copies, "name", lang, lang) ?? ""),
     usedSymbols: getUsedAvatarSymbols(draft.orientations, editedId, lang),
     usedIcons: getUsedOrientationIcons(draft.orientations, editedId, lang),
+    usedParties: getUsedPartyLogos(draft.orientations, editedId),
     uses: orientation
       ? getOrientationUses(draft, orientation.id, i18n)
       : undefined,

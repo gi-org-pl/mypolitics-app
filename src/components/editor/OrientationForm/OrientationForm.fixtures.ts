@@ -31,6 +31,7 @@ export const EDITED_ORIENTATION_VALUES: OrientationFormValues = {
     ...AVATAR_PRESETS.m,
   },
   icon: "",
+  party: "",
 };
 
 export const SILHOUETTE_ORIENTATION_VALUES: OrientationFormValues = {
@@ -43,6 +44,7 @@ export const SILHOUETTE_ORIENTATION_VALUES: OrientationFormValues = {
   look: "avatar",
   avatar: { style: "04", symbol: "eu", preset: "f", ...AVATAR_PRESETS.f },
   icon: "",
+  party: "",
 };
 
 export const ICON_ORIENTATION_VALUES: OrientationFormValues = {

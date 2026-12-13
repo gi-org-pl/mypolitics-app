@@ -18,7 +18,7 @@ describe("toShownLook()", () => {
     it("draws the figure, its symbol the name's best match while none is chosen", () => {
       expect(
         toShownLook(
-          { look: "avatar", avatar: FIGURE, icon: "" },
+          { look: "avatar", avatar: FIGURE, icon: "", party: "" },
           "Niskie podatki",
           "#4c75b2",
         ),
@@ -32,7 +32,7 @@ describe("toShownLook()", () => {
     it("draws the chosen icon on the colour", () => {
       expect(
         toShownLook(
-          { look: "icon", avatar: FIGURE, icon: "fa-dove" },
+          { look: "icon", avatar: FIGURE, icon: "fa-dove", party: "" },
           "Niskie podatki",
           "#4c75b2",
         ),
@@ -42,11 +42,38 @@ describe("toShownLook()", () => {
     it("draws the name's best match while none is chosen", () => {
       expect(
         toShownLook(
-          { look: "icon", avatar: FIGURE, icon: "" },
+          { look: "icon", avatar: FIGURE, icon: "", party: "" },
           "Niskie podatki",
           "#4c75b2",
         ),
       ).toEqual({ imageUrl: toOrientationIconUrl("fa-coins", "#4c75b2") });
+    });
+  });
+
+  describe("given the party look", () => {
+    it("draws the chosen logo", () => {
+      const tile =
+        "https://assets.mypolitics.pl/assets/library/party-razem.7c45234e.webp";
+
+      expect(
+        toShownLook(
+          { look: "party", avatar: FIGURE, icon: "", party: tile },
+          "Razem",
+          "#4c75b2",
+        ),
+      ).toEqual({ imageUrl: tile });
+    });
+
+    it("draws a ballot on the colour while none is chosen", () => {
+      expect(
+        toShownLook(
+          { look: "party", avatar: FIGURE, icon: "", party: "" },
+          "Razem",
+          "#4c75b2",
+        ),
+      ).toEqual({
+        imageUrl: toOrientationIconUrl("fa-check-to-slot", "#4c75b2"),
+      });
     });
   });
 
@@ -58,6 +85,7 @@ describe("toShownLook()", () => {
             look: "own",
             avatar: FIGURE,
             icon: "",
+            party: "",
             own: { kind: "emoji", emoji: "🚲" },
           },
           "Rower",
@@ -73,6 +101,7 @@ describe("toShownLook()", () => {
             look: "own",
             avatar: FIGURE,
             icon: "",
+            party: "",
             own: { kind: "image", address: "https://example.org/logo.png" },
           },
           "Partia",

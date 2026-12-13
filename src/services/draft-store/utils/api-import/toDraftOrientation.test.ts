@@ -4,6 +4,7 @@ import type { QuizOrientation } from "@/types/orientation";
 import { AVATAR_IDENTITIES } from "@/utils/avatar/config/avatarIdentities.fixtures";
 import { readAvatarConfig } from "@/utils/avatar/config/readAvatarConfig";
 import { toAvatarConfigPairs } from "@/utils/avatar/config/toAvatarConfigPairs";
+import { toOrientationFormLook } from "@/utils/quiz-draft/toOrientationFormLook";
 
 import { toDraftOrientation } from "./toDraftOrientation";
 
@@ -120,6 +121,35 @@ describe("toDraftOrientation()", () => {
 
       expect(config).toContainEqual({ key: "icon", value: "fa-dove" });
       expect(config.some(({ key }) => key === "image")).toBe(false);
+    });
+  });
+
+  describe("given an orientation drawn with a party logo of the asset library", () => {
+    it("keeps the logo as the image, which the form opens as the party", () => {
+      const { config } = toDraftOrientation(
+        {
+          pl: {
+            id: ID,
+            type: "party",
+            name: "Partia Razem",
+            imageUrl:
+              "https://assets.mypolitics.pl/assets/library/party-razem.7c45234e.webp",
+          },
+        },
+        "pl",
+        0,
+      );
+
+      expect(config).toContainEqual({
+        key: "image",
+        value:
+          "https://assets.mypolitics.pl/assets/library/party-razem.7c45234e.webp",
+      });
+      expect(toOrientationFormLook(config)).toMatchObject({
+        look: "party",
+        party:
+          "https://assets.mypolitics.pl/assets/library/party-razem.7c45234e.webp",
+      });
     });
   });
 

@@ -17,6 +17,7 @@ const look = (
   look: "icon" as const,
   avatar: FIGURE,
   icon: "fa-dove",
+  party: "",
   name: "Pacyfizm",
   ...values,
 });
@@ -71,6 +72,34 @@ describe("isSameOrientationLook()", () => {
       const own = look({ look: "own" });
 
       expect(isSameOrientationLook(own, own, [])).toBe(true);
+    });
+  });
+
+  describe("given the party look", () => {
+    const party = look({
+      look: "party",
+      party:
+        "https://assets.mypolitics.pl/assets/library/party-razem.0123abcd.webp",
+    });
+
+    it("is true when the orientation stores that logo", () => {
+      expect(
+        isSameOrientationLook(party, party, [
+          {
+            key: "image",
+            value:
+              "https://assets.mypolitics.pl/assets/library/party-razem.0123abcd.webp",
+          },
+        ]),
+      ).toBe(true);
+    });
+
+    it("is false when it stores another image", () => {
+      expect(
+        isSameOrientationLook(party, party, [
+          { key: "image", value: "https://example.org/logo.png" },
+        ]),
+      ).toBe(false);
     });
   });
 });

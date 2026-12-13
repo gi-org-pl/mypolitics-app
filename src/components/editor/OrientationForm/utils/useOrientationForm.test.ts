@@ -16,7 +16,11 @@ const initial: OrientationFormValues = {
   ...toOrientationFormLook([]),
 };
 
-const ids = { name: "name-field", website: "website-field" };
+const ids = {
+  name: "name-field",
+  website: "website-field",
+  party: "party-field",
+};
 
 const renderForm = (values = initial) => {
   const onSubmit = vi.fn();
@@ -105,6 +109,19 @@ describe("useOrientationForm()", () => {
       expect(result.current.isWebsiteInvalid).toBe(true);
       expect(result.current.isNameMissing).toBe(false);
       expect(website).toHaveFocus();
+      expect(onSubmit).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("when sent with the party look and no party", () => {
+    it("shows the problem and focuses the party search", () => {
+      const party = addField(ids.party);
+      const { result, onSubmit } = renderForm({ ...initial, look: "party" });
+
+      act(() => result.current.submit());
+
+      expect(result.current.isPartyMissing).toBe(true);
+      expect(party).toHaveFocus();
       expect(onSubmit).not.toHaveBeenCalled();
     });
   });

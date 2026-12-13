@@ -32,6 +32,7 @@ export const OrientationForm = ({
   takenNames = [],
   usedSymbols,
   usedIcons,
+  usedParties,
   uses = { questions: 0, answers: 0, axes: [], modules: [] },
   isPhone = false,
   onSubmit,
@@ -43,7 +44,11 @@ export const OrientationForm = ({
   const [isConfirmingDelete, setIsConfirmingDelete] = useState(false);
   const form = useOrientationForm(
     initialValues,
-    { name: `${idPrefix}-name`, website: `${idPrefix}-website` },
+    {
+      name: `${idPrefix}-name`,
+      website: `${idPrefix}-website`,
+      party: `${idPrefix}-party`,
+    },
     onSubmit,
   );
   const name = initialValues.name;
@@ -85,6 +90,8 @@ export const OrientationForm = ({
               isWebsiteInvalid={form.isWebsiteInvalid}
               usedSymbols={usedSymbols}
               usedIcons={usedIcons}
+              usedParties={usedParties}
+              isPartyMissing={form.isPartyMissing}
               isPhone={isPhone}
               onChange={form.set}
             />

@@ -43,9 +43,10 @@ export interface CategoryOption {
 }
 
 // What an orientation is drawn with, as its form chooses it: a drawing of
-// the avatar system (a figure or a silhouette), an icon of the app's set, or
-// what it came with and the form does not build - its own image or emoji.
-export type OrientationLook = "avatar" | "icon" | "own";
+// the avatar system (a figure or a silhouette), an icon of the app's set, a
+// party logo of the asset library, or what it came with and the form does
+// not build - its own image or emoji.
+export type OrientationLook = "avatar" | "icon" | "party" | "own";
 
 // What an orientation came with and the form keeps as it is: its image (the
 // address it was given) or its emoji.
@@ -60,8 +61,9 @@ export type OrientationDrawnLook = Pick<Orientation, "avatar" | "imageUrl">;
 // What the orientation form edits, in the language the editor edits. The
 // colour is a palette id, or the colour an imported orientation came with;
 // the website is empty when there is none. The look says which of the
-// avatar, the icon and the own look the orientation is drawn with; the
-// others are kept while the form is open, so going back to one restores it.
+// avatar, the icon, the party logo and the own look the orientation is
+// drawn with; the others are kept while the form is open, so going back to
+// one restores it.
 // The avatar is the drawing the form builds; an empty symbol is one not
 // chosen yet, which follows the name (the best match for it), and so does an
 // empty icon.
@@ -75,6 +77,7 @@ export interface OrientationFormValues {
   look: OrientationLook;
   avatar: AvatarConfig;
   icon: string; // the id of an icon of the set; empty: the best match for the name
+  party: string; // the address of a party logo of the asset library; empty: none chosen yet
   own?: OrientationOwnLook; // none when it came with neither
 }
 

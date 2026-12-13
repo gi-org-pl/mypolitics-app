@@ -32,3 +32,10 @@ export interface LibraryAsset {
 export type LibraryAssetsResult =
   | { ok: true; assets: readonly LibraryAsset[] }
   | { ok: false };
+
+// The assets of a kind as a view sees them while they are read: loading at
+// first, then ready with them or failed.
+export type LibraryAssetsState =
+  | { status: "loading" }
+  | { status: "ready"; assets: readonly LibraryAsset[] }
+  | { status: "failed" };

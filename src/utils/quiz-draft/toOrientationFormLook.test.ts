@@ -86,4 +86,44 @@ describe("toOrientationFormLook()", () => {
       expect(look.avatar.style).toBe("01");
     });
   });
+
+  describe("given a party logo of the asset library as the image", () => {
+    it("opens as the party look, not as its own", () => {
+      expect(
+        toOrientationFormLook([
+          {
+            key: "image",
+            value:
+              "https://assets.mypolitics.pl/assets/library/party-razem.0123abcd.webp",
+          },
+        ]),
+      ).toEqual(
+        expect.objectContaining({
+          look: "party",
+          icon: "",
+          party:
+            "https://assets.mypolitics.pl/assets/library/party-razem.0123abcd.webp",
+          own: undefined,
+        }),
+      );
+    });
+
+    it("keeps the logo behind an icon, to switch back to", () => {
+      expect(
+        toOrientationFormLook([
+          {
+            key: "image",
+            value:
+              "https://assets.mypolitics.pl/assets/library/party-razem.0123abcd.webp",
+          },
+          { key: "icon", value: "fa-leaf" },
+        ]),
+      ).toMatchObject({
+        look: "icon",
+        icon: "fa-leaf",
+        party:
+          "https://assets.mypolitics.pl/assets/library/party-razem.0123abcd.webp",
+      });
+    });
+  });
 });
