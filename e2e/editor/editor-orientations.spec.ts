@@ -20,6 +20,51 @@ const openBasics = async (page: Page) => {
 
 const pool = (page: Page) => page.getByRole("region", { name: "Orientacje" });
 
+// The party logos of the asset library, answered in the browser: a manifest
+// of two parties, and a plain square for every file.
+const RAZEM_LOGO =
+  "https://assets.mypolitics.pl/assets/library/party-razem.7c45234e.webp";
+const PARTY_MANIFEST = {
+  kind: "party",
+  assets: [
+    {
+      id: "party-razem",
+      file: "assets/library/party-razem.7c45234e.webp",
+      mime: "image/webp",
+      width: 512,
+      height: 512,
+      bytes: 9000,
+      name: "Partia Razem",
+      source: "https://partiarazem.pl/",
+      licence: "official",
+      background: "#870f57",
+      added: "2026-12-12",
+    },
+    {
+      id: "party-pis",
+      file: "assets/library/party-pis.40dc337e.svg",
+      mime: "image/svg+xml",
+      width: 150,
+      height: 150,
+      bytes: 2848,
+      name: "Prawo i Sprawiedliwość",
+      source: "https://pis.org.pl/",
+      licence: "official",
+      background: "#263778",
+      added: "2026-12-12",
+    },
+  ],
+};
+const serveLibrary = (page: Page) =>
+  page.route("https://assets.mypolitics.pl/**", (route) =>
+    route.request().url().endsWith("/manifest/party.json")
+      ? route.fulfill({ json: PARTY_MANIFEST })
+      : route.fulfill({
+          contentType: "image/svg+xml",
+          body: '<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512"><rect width="512" height="512" fill="#870f57"/></svg>',
+        }),
+  );
+
 test.describe("Feature: Orientations of a quiz", () => {
   test("Scenario: An author adds an orientation with its avatar, renames it and deletes it", async ({
     page,
@@ -128,6 +173,57 @@ test.describe("Feature: Orientations of a quiz", () => {
       reopened
         .getByRole("group", { name: "Ikony" })
         .getByRole("button", { name: "gołąb" }),
+    ).toHaveAttribute("aria-pressed", "true");
+  });
+
+  test("Scenario: An author draws an orientation with a party logo of the asset library", async ({
+    page,
+  }) => {
+    await serveLibrary(page);
+
+    // Given a draft open on Podstawy
+    await openBasics(page);
+
+    // When the author adds an orientation named Razem and chooses the party
+    // tile
+    await pool(page).getByRole("button", { name: "Nowa" }).click();
+    const form = page.getByRole("dialog", { name: "Nowa orientacja" });
+    await form.getByRole("textbox", { name: "Nazwa" }).fill("Razem");
+    await form
+      .getByRole("radiogroup", { name: "Awatar" })
+      .getByText("Partia", { exact: true })
+      .click();
+
+    // Then sending it without a party asks for one
+    await form.getByRole("button", { name: "Dodaj orientację" }).click();
+    await expect(form.getByText("Wybierz partię.")).toBeVisible();
+
+    // When the author picks the party the name suggests
+    const razem = form
+      .getByRole("group", { name: "Pasujące do nazwy „Razem”" })
+      .getByRole("button", { name: "Partia Razem" });
+    await razem.click();
+
+    // Then the preview draws its logo, and the orientation is added
+    await expect(razem).toHaveAttribute("aria-pressed", "true");
+    await expect(
+      form.getByRole("img", { name: "Podgląd awatara" }).locator("img").first(),
+    ).toHaveAttribute("src", RAZEM_LOGO);
+    await form.getByRole("button", { name: "Dodaj orientację" }).click();
+    await expect(form).toBeHidden();
+
+    // When the author opens it again after a reload, the party is the look
+    await expect(page.getByRole("status").first()).toHaveText(
+      "Szkic · zapisano",
+    );
+    await page.reload();
+    await pool(page).getByText("Razem").click();
+    const reopened = page.getByRole("dialog", { name: "Edytuj orientację" });
+    await expect(reopened.getByRole("radio", { name: "Partia" })).toBeChecked();
+    await expect(
+      reopened
+        .getByRole("group", { name: "Partie" })
+        .getByRole("button", { name: "Partia Razem" }),
     ).toHaveAttribute("aria-pressed", "true");
   });
 });

@@ -9,16 +9,17 @@ import { AVATAR_HEADING_CLASS_NAME } from "../OrientationForm.constants";
 import { OrientationAvatarDrawing } from "./OrientationAvatarDrawing/OrientationAvatarDrawing";
 import type { OrientationAvatarSectionProps } from "./OrientationAvatarSection.types";
 import { OrientationIconChoice } from "./OrientationIconChoice/OrientationIconChoice";
+import { OrientationPartyChoice } from "./OrientationPartyChoice/OrientationPartyChoice";
 import { toLookChange } from "./utils/toLookChange";
 import { toLookChoices } from "./utils/toLookChoices";
 import { toShownLook } from "./utils/toShownLook";
 
 // "Awatar" of the orientation form: how the orientation is drawn, as tiles -
-// the figure, the silhouette, an icon of the app's set, and the image or
-// emoji it came with, if any - then the orientation where takers will see
-// it, then what the chosen tile is built from: the parts and the symbol of
-// the figure, or the icon picker. Switching tiles keeps what each was set
-// to.
+// the figure, the silhouette, an icon of the app's set, a party logo of the
+// asset library, and the image or emoji it came with, if any - then the
+// orientation where takers will see it, then what the chosen tile is built
+// from: the parts and the symbol of the figure, the icon picker, or the
+// party picker. Switching tiles keeps what each was set to.
 export const OrientationAvatarSection = ({
   idPrefix,
   name,
@@ -26,6 +27,9 @@ export const OrientationAvatarSection = ({
   look,
   usedSymbols = [],
   usedIcons = [],
+  usedParties = [],
+  partySearchId,
+  isPartyMissing = false,
   className = "",
   onChange,
 }: OrientationAvatarSectionProps) => {
@@ -79,6 +83,22 @@ export const OrientationAvatarSection = ({
           color={discColor}
           usedIcons={usedAll}
           onChange={(icon) => onChange("icon", icon)}
+        />
+      )}
+      {look.look === "party" && (
+        <OrientationPartyChoice
+          name={name}
+          party={look.party}
+          usedParties={usedParties}
+          searchId={partySearchId}
+          isMissing={isPartyMissing}
+          onChange={(party) => {
+            onChange("party", party.url);
+            // An orientation with no colour takes the party's.
+            if (color === "" && party.background) {
+              onChange("color", party.background);
+            }
+          }}
         />
       )}
     </section>

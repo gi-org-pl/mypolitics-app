@@ -10,14 +10,24 @@ import type { SearchFieldProps } from "./SearchField.types";
 // draws the list keeps the text and decides what it narrows.
 //
 // The design draws no label beside the field, so its label is its accessible
-// name, and stands in the field while it is empty.
-export const SearchField = ({ label, value, onChange }: SearchFieldProps) => (
+// name, and stands in the field while it is empty. A form can mark it and say
+// under it what is wrong.
+export const SearchField = ({
+  label,
+  value,
+  id,
+  errorText,
+  onChange,
+}: SearchFieldProps) => (
   <Input
+    id={id}
     role="searchbox"
     autoComplete="off"
     aria-label={label}
     placeholder={label}
     value={value}
+    isError={errorText !== undefined}
+    errorText={errorText}
     LeftIcon={<img src={searchIcon} alt="" />}
     className={SEARCH_FIELD_CLASS_NAME}
     onChange={onChange}

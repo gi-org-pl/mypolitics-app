@@ -79,6 +79,7 @@ describe("updateOrientation()", () => {
           look: "icon",
           avatar: valuesOfA.avatar,
           icon: "fa-bicycle",
+          party: "",
         },
         "pl",
       );
@@ -207,7 +208,7 @@ describe("updateOrientation()", () => {
       const next = updateOrientation(
         draftWith(),
         ORIENTATION_A,
-        { ...valuesOfA, icon: "fa-dove" },
+        { ...valuesOfA, icon: "fa-dove", party: "" },
         "pl",
       );
 
@@ -274,7 +275,7 @@ describe("updateOrientation()", () => {
       const next = updateOrientation(
         draft,
         ORIENTATION_A,
-        { ...valuesOf(draft), look: "icon", icon: "fa-dove" },
+        { ...valuesOf(draft), look: "icon", icon: "fa-dove", party: "" },
         "pl",
       );
 

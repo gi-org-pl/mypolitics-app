@@ -1,0 +1,32 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "{label} (ma ją inna orientacja)"
+msgstr "{label} (another orientation has it)"
+
+msgid "Spróbuj ponownie"
+msgstr "Try again"
+
+msgid "Żadna partia nie pasuje do „{searched}”."
+msgstr "No party matches “{searched}”."
+
+msgid "Pasujące do nazwy „{name}”"
+msgstr "Matching the name “{name}”"
+
+msgid "Nie udało się wczytać partii."
+msgstr "The parties could not be loaded."
+
+msgid "Wczytywanie partii…"
+msgstr "Loading the parties…"
+
+msgid "Szukaj partii"
+msgstr "Search parties"
+
+msgid "Partie"
+msgstr "Parties"

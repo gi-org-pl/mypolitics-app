@@ -10,7 +10,7 @@ import { validateOrientationForm } from "./validateOrientationForm";
 // with the name and the website trimmed.
 export const useOrientationForm = (
   initialValues: OrientationFormValues,
-  fieldIds: { name: string; website: string },
+  fieldIds: { name: string; website: string; party: string },
   onSubmit: (values: OrientationFormValues) => void,
 ) => {
   const [values, setValues] = useState(initialValues);
@@ -21,17 +21,26 @@ export const useOrientationForm = (
     values,
     isNameMissing: isChecked && problems.isNameMissing,
     isWebsiteInvalid: isChecked && problems.isWebsiteInvalid,
+    isPartyMissing: isChecked && problems.isPartyMissing,
     isRenamed: values.name.trim() !== initialValues.name.trim(),
     set: <Key extends keyof OrientationFormValues>(
       key: Key,
       value: OrientationFormValues[Key],
     ) => setValues((current) => ({ ...current, [key]: value })),
     submit: () => {
-      if (problems.isNameMissing || problems.isWebsiteInvalid) {
+      if (
+        problems.isNameMissing ||
+        problems.isWebsiteInvalid ||
+        problems.isPartyMissing
+      ) {
         setIsChecked(true);
         document
           .getElementById(
-            problems.isNameMissing ? fieldIds.name : fieldIds.website,
+            problems.isNameMissing
+              ? fieldIds.name
+              : problems.isWebsiteInvalid
+                ? fieldIds.website
+                : fieldIds.party,
           )
           ?.focus();
         return;

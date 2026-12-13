@@ -170,6 +170,41 @@ describe("toOrientationRequest()", () => {
     });
   });
 
+  describe("given a party logo of the asset library", () => {
+    it("sends its address as the image, and reads back as that logo", () => {
+      const request = toOrientationRequest(
+        orientation({
+          config: [
+            {
+              key: "image",
+              value:
+                "https://assets.mypolitics.pl/assets/library/party-razem.7c45234e.webp",
+            },
+          ],
+        }),
+        languages,
+      );
+
+      expect(request.logoUrl).toEqual({
+        pl: "https://assets.mypolitics.pl/assets/library/party-razem.7c45234e.webp",
+        en: "https://assets.mypolitics.pl/assets/library/party-razem.7c45234e.webp",
+      });
+      expect(
+        toQuizOrientation(
+          orientationResponseSchema.parse({
+            ...request,
+            generalName: request.generalName.pl,
+            description: request.description.pl,
+            logoUrl: request.logoUrl?.pl,
+          }),
+          { isOfficialQuiz: false },
+        ).imageUrl,
+      ).toBe(
+        "https://assets.mypolitics.pl/assets/library/party-razem.7c45234e.webp",
+      );
+    });
+  });
+
   describe("given an icon of the app's set", () => {
     it("sends its id as the image, in place of the image it has, and reads back as that icon", () => {
       const request = toOrientationRequest(

@@ -12,6 +12,8 @@ export interface OrientationFormFieldsProps {
   isWebsiteInvalid?: boolean;
   usedSymbols?: readonly string[]; // the avatar symbols of the other orientations
   usedIcons?: readonly string[]; // the icons of the other orientations
+  usedParties?: readonly string[]; // the ids of the party logos of the other orientations
+  isPartyMissing?: boolean; // sent with the party look and no party
   isPhone?: boolean;
   onChange: <Key extends keyof OrientationFormValues>(
     key: Key,

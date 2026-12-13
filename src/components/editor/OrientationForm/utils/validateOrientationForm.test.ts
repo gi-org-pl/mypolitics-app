@@ -21,6 +21,7 @@ describe("validateOrientationForm()", () => {
       expect(validateOrientationForm(values)).toEqual({
         isNameMissing: false,
         isWebsiteInvalid: false,
+        isPartyMissing: false,
       });
     });
   });
@@ -50,6 +51,26 @@ describe("validateOrientationForm()", () => {
         validateOrientationForm({ ...values, website: "rower.pl" })
           .isWebsiteInvalid,
       ).toBe(true);
+    });
+  });
+
+  describe("given the party look", () => {
+    it("finds the party missing while none is chosen", () => {
+      expect(
+        validateOrientationForm({ ...values, look: "party", party: " " })
+          .isPartyMissing,
+      ).toBe(true);
+    });
+
+    it("accepts a chosen party", () => {
+      expect(
+        validateOrientationForm({
+          ...values,
+          look: "party",
+          party:
+            "https://assets.mypolitics.pl/assets/library/party-razem.0123abcd.webp",
+        }).isPartyMissing,
+      ).toBe(false);
     });
   });
 });

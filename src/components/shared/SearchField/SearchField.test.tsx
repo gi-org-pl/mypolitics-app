@@ -61,4 +61,21 @@ describe("<SearchField />", () => {
       expect(getField()).toHaveValue("");
     });
   });
+
+  describe("given an id and a problem", () => {
+    it("has the id, is marked and says what is wrong", () => {
+      render(
+        <SearchField
+          label="Szukaj"
+          value=""
+          id="form-party"
+          errorText="Wybierz partię."
+          onChange={vi.fn()}
+        />,
+      );
+
+      expect(getField()).toHaveAttribute("id", "form-party");
+      expect(screen.getByText("Wybierz partię.")).toBeInTheDocument();
+    });
+  });
 });

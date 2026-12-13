@@ -8,6 +8,7 @@ export interface OrientationFormProps {
   takenNames?: readonly string[]; // the names of the quiz's other orientations
   usedSymbols?: readonly string[]; // the avatar symbols of the quiz's other orientations, marked in the symbol picker
   usedIcons?: readonly string[]; // the icons of the quiz's other orientations, marked in the icon picker
+  usedParties?: readonly string[]; // the ids of the party logos of the quiz's other orientations, marked in the party picker
   uses?: OrientationUses; // where it is used, for the delete confirmation
   isPhone?: boolean; // one column over the whole screen; the colours in a sheet
   onSubmit: (values: OrientationFormValues) => void;

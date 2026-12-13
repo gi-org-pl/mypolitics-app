@@ -13,12 +13,17 @@ const AVATAR_KEY_PREFIX = "avatar.";
 // orientation with it. The avatar replaces the avatar keys and drops the
 // icon. The icon is written as its id - an icon never chosen as the best
 // match for the name then - and drops the avatar keys, which would be drawn
-// instead; the image stays, behind the icon. The own look drops both, so
-// the emoji or the image it came with is drawn again.
+// instead; the image stays, behind the icon. The party look writes the
+// address of the party logo as the image and drops the avatar keys and the
+// icon. The own look drops both, so the emoji or the image it came with is
+// drawn again - the image written back where a party logo replaced it.
 export const setOrientationLook = (
   draft: QuizDraft,
   id: string,
-  values: Pick<OrientationFormValues, "look" | "avatar" | "icon" | "name">,
+  values: Pick<
+    OrientationFormValues,
+    "look" | "avatar" | "icon" | "party" | "own" | "name"
+  >,
 ): QuizDraft => {
   const ref = { entity: "orientation", id } as const;
   const withoutAvatar = (keepEmoji: boolean) =>
@@ -45,7 +50,19 @@ export const setOrientationLook = (
         "icon",
         values.icon || getNameIcon(values.name),
       );
-    case "own":
-      return removeConfigValue(withoutAvatar(true), ref, "icon");
+    case "party":
+      return setConfigValue(
+        removeConfigValue(withoutAvatar(false), ref, "icon"),
+        ref,
+        "image",
+        values.party,
+      );
+    case "own": {
+      const withoutIcon = removeConfigValue(withoutAvatar(true), ref, "icon");
+
+      return values.own?.kind === "image"
+        ? setConfigValue(withoutIcon, ref, "image", values.own.address)
+        : withoutIcon;
+    }
   }
 };

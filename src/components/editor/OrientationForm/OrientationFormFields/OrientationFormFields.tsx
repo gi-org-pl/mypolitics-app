@@ -33,6 +33,8 @@ export const OrientationFormFields = ({
   isWebsiteInvalid = false,
   usedSymbols,
   usedIcons,
+  usedParties,
+  isPartyMissing = false,
   isPhone,
   onChange,
 }: OrientationFormFieldsProps) => {
@@ -73,6 +75,9 @@ export const OrientationFormFields = ({
         look={values}
         usedSymbols={usedSymbols}
         usedIcons={usedIcons}
+        usedParties={usedParties}
+        partySearchId={id("party")}
+        isPartyMissing={isPartyMissing}
         className={ORIENTATION_AVATAR_PLACE_CLASS_NAME}
         onChange={(key, value) => onChange(key, value)}
       />

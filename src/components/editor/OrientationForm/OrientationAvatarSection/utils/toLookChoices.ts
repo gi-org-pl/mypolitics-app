@@ -13,11 +13,11 @@ import { toShownLook } from "./toShownLook";
 
 type LookValues = Pick<
   OrientationFormValues,
-  "look" | "avatar" | "icon" | "own"
+  "look" | "avatar" | "icon" | "party" | "own"
 >;
 
-// The tiles of the look: the figure, the silhouette and the icon, then the
-// orientation's own image or emoji when it came with one - each with the
+// The tiles of the look: the figure, the silhouette, the icon and the party
+// logo, then the orientation's own image or emoji when it came with one - each with the
 // orientation drawn as that tile would draw it.
 export const toLookChoices = (
   values: LookValues,
@@ -30,8 +30,8 @@ export const toLookChoices = (
 }[] => [
   ...LOOK_CHOICES.map(({ value, label }) => {
     const chosen: LookValues =
-      value === "icon"
-        ? { ...values, look: "icon" }
+      value === "icon" || value === "party"
+        ? { ...values, look: value }
         : {
             ...values,
             look: "avatar",

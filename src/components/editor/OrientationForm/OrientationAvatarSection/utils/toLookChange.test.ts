@@ -22,9 +22,10 @@ describe("toLookChange()", () => {
     });
   });
 
-  describe("given the icon or the own look", () => {
+  describe("given the icon, the party or the own look", () => {
     it("is that look alone", () => {
       expect(toLookChange("icon", FIGURE)).toEqual({ look: "icon" });
+      expect(toLookChange("party", FIGURE)).toEqual({ look: "party" });
       expect(toLookChange("own", FIGURE)).toEqual({ look: "own" });
     });
   });
