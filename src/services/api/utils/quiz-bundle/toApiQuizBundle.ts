@@ -77,6 +77,9 @@ const textOf = <Item>(
 //   its image (`toBundleImages`), as in the bundles of the old site's quizzes;
 // - an axis is renamed where `overrides.axisNames` says so.
 //
+// The bundle's tags are the ones given, which the generators take from
+// `toQuizApiTags`, so that they come from the one dictionary.
+//
 // The identifiers of the orientations, categories, questions and axes are
 // kept, so the list and the results already handed in point at the same
 // records. A survey's own identifier, its version, the answers' identifiers
@@ -88,6 +91,7 @@ export const toApiQuizBundle = (
   exportFile: unknown,
   resultModules: readonly OwnResultModule[],
   overrides: ApiQuizBundleOverrides = {},
+  tags: readonly string[] = [],
   images: QuizBundleImages = {},
 ): QuizBundle => {
   const { project, surveys, resultSections }: ApiQuizExport =
@@ -236,5 +240,6 @@ export const toApiQuizBundle = (
     },
     axes,
     resultSections: resultModules.map(({ id: _id, ...section }) => section),
+    tags,
   });
 };

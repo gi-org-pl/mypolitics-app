@@ -5,3 +5,12 @@ export interface LegacyRedirect {
   from: string;
   to: string;
 }
+
+// A quiz of the legacy app that has a landing page here: its address there
+// (the slug, and the database id the questionnaire addresses also carry) and
+// its slug in this app.
+export interface LegacyQuizRedirect {
+  legacySlug?: string;
+  legacyId: string;
+  slug: string;
+}

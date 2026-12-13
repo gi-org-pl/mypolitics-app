@@ -11,7 +11,6 @@ import { PartnersList } from "@/components/home/PartnersList/PartnersList";
 import {
   HOME_FEATURED_QUIZ_SLUG,
   HOME_FIRST_QUESTION,
-  HOME_HIGHLIGHTED_QUIZ_SLUGS,
   HOME_PARTNER_SECTIONS,
   HOME_PRESS,
 } from "@/constants/home";
@@ -19,6 +18,7 @@ import { HOME_HEAD } from "@/constants/page-heads";
 import { PATHS } from "@/constants/paths";
 import { QUIZ_CATALOGUE } from "@/constants/quiz-catalogue";
 import { getPageMeta } from "@/utils/document/getPageMeta";
+import { getQuizzesWithSpecialTag } from "@/utils/quiz-catalogue/getQuizzesWithSpecialTag";
 import { sortQuizzes } from "@/utils/quiz-catalogue/sortQuizzes";
 import { splitFeaturedQuiz } from "@/utils/quiz-catalogue/splitFeaturedQuiz";
 import { splitHighlightedQuizzes } from "@/utils/quiz-catalogue/splitHighlightedQuizzes";
@@ -39,8 +39,8 @@ export const meta = ({ matches }: MetaArgs) =>
     matches,
   );
 
-// The identity quiz is the hero and two more are featured under it; the list
-// holds the other quizzes of the catalogue, the most popular first, so that
+// The identity quiz is the hero and the quizzes tagged featured are under it,
+// in the order of the catalogue; the list holds the other quizzes of the catalogue, the most popular first, so that
 // each quiz is on the page once.
 const { featured, others: notInHero } = splitFeaturedQuiz(
   sortQuizzes(QUIZ_CATALOGUE, "popular"),
@@ -48,7 +48,7 @@ const { featured, others: notInHero } = splitFeaturedQuiz(
 );
 const { highlighted, others } = splitHighlightedQuizzes(
   notInHero,
-  HOME_HIGHLIGHTED_QUIZ_SLUGS,
+  getQuizzesWithSpecialTag(QUIZ_CATALOGUE, "featured"),
 );
 
 // The spacing around and between the sections belongs to the page: the shell
