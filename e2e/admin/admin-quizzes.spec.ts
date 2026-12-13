@@ -120,12 +120,12 @@ test.describe("Feature: The quizzes of the moderation panel", () => {
     await test.step("When they choose the topic", async () => {
       await page
         .getByRole("group", { name: "Temat" })
-        .getByRole("button", { name: "Samorząd" })
+        .getByRole("button", { name: "Polityka" })
         .click();
     });
 
     await test.step("Then the address keeps it and only the quiz of the topic is listed", async () => {
-      await expect(page).toHaveURL(/\/admin\/quizzes\?temat=local-government$/);
+      await expect(page).toHaveURL(/\/admin\/quizzes\?temat=politics$/);
       await expect(
         page.getByRole("link", { name: /Budżet obywatelski mojej gminy/ }),
       ).toBeVisible();

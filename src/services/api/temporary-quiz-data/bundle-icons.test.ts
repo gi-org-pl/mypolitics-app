@@ -34,6 +34,7 @@ const KEPT_PICTURES: Record<string, number> = {
   "eurowyborczy-2024": 7,
   filozoficzny: 0,
   "kraje-starozytne": 0,
+  "orientacja-seksualna": 0,
   "polityka-usa": 2,
   "polskie-lata-90": 12,
   "preferencje-muzyczne": 0,

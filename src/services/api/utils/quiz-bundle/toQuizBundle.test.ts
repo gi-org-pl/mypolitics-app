@@ -2,13 +2,16 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import process from "node:process";
 import { describe, expect, it } from "vitest";
+import { QUIZ_CATALOGUE } from "@/constants/quiz-catalogue";
 import { quizBundleSchema } from "@/services/api/schemas/quizBundle";
 import { TEMPORARY_RESULT_MODULE_LISTS } from "@/services/api/temporary-quiz-data";
 import { TEMPORARY_MOCKED_QUIZZES } from "@/services/api/temporary-quiz-data/mocked-quizzes";
 import { TEMPORARY_ORIENTATION_AVATARS } from "@/services/api/temporary-quiz-data/orientation-avatars";
 import { TEMPORARY_ORIENTATION_COLORS } from "@/services/api/temporary-quiz-data/orientation-colors";
+import { TEMPORARY_ORIENTATION_IMAGES } from "@/services/api/temporary-quiz-data/orientation-images";
 import { TEMPORARY_QUIZ_DESCRIPTIONS } from "@/services/api/temporary-quiz-data/quiz-descriptions";
 import type { OwnResultModule } from "@/types/results";
+import { toQuizApiTags } from "@/utils/quiz-tags/toQuizApiTags";
 
 import {
   LEGACY_IDS,
@@ -23,8 +26,8 @@ import { toQuizBundle } from "./toQuizBundle";
 // UPDATE_QUIZ_BUNDLES=true, it writes the bundle of every mocked quiz from the
 // data of the old site (`legacy-<slug>.json`: the export of
 // quiz-conversion-bot and the effects read from the old GraphQL API), the
-// app's own list of the quiz, the avatars and colours its orientations
-// get and the descriptions it and its orientations get. Without it, it checks that every committed bundle is still what its
+// app's own list of the quiz, the avatars, images and colours its
+// orientations get and the descriptions it and its orientations get. Without it, it checks that every committed bundle is still what its
 // sources give. All of them are temporary data, in `TEMPORARY_QUIZ_DATA`.
 const isUpdate = process.env.UPDATE_QUIZ_BUNDLES === "true";
 const TEMPORARY_QUIZ_DATA = "src/services/api/temporary-quiz-data";
@@ -32,6 +35,14 @@ const toLegacyPath = (slug: string) =>
   resolve(`${TEMPORARY_QUIZ_DATA}/legacy-${slug}.json`);
 const toBundlePath = (slug: string) =>
   resolve(`${TEMPORARY_QUIZ_DATA}/quiz-bundle-${slug}.json`);
+
+const findCatalogueEntry = (slug: string) => {
+  const entry = QUIZ_CATALOGUE.find((quiz) => quiz.slug === slug);
+
+  if (!entry) throw new Error(`No quiz ${slug} in the catalogue`);
+
+  return entry;
+};
 
 const section: OwnResultModule = {
   id: "e7a3dbe2-b263-444a-b686-f7c801c17879",
@@ -137,6 +148,23 @@ describe("toQuizBundle", () => {
           logoUrl,
         ]),
       ).toContainEqual(["Lewica", "mp-rose"]);
+    });
+  });
+
+  describe("given images for its orientations", () => {
+    it("writes the address of each as the image of the orientation of its type and name", () => {
+      const tile =
+        "https://assets.mypolitics.pl/assets/library/party-testowa.0123abcd.svg";
+      const bundle = toQuizBundle(legacyQuizFiles, [], {}, {}, {}, [], {
+        PARTY: { "Partia Testowa": tile },
+      });
+
+      expect(
+        bundle.survey.orientations.map(({ generalName, logoUrl }) => [
+          generalName.pl,
+          logoUrl,
+        ]),
+      ).toContainEqual(["Partia Testowa", tile]);
     });
   });
 
@@ -254,6 +282,8 @@ describe("toQuizBundle", () => {
         TEMPORARY_ORIENTATION_AVATARS[slug],
         TEMPORARY_ORIENTATION_COLORS[slug],
         TEMPORARY_QUIZ_DESCRIPTIONS[slug],
+        toQuizApiTags(findCatalogueEntry(slug)),
+        TEMPORARY_ORIENTATION_IMAGES[slug],
       );
 
       if (isUpdate) {

@@ -80,7 +80,7 @@ describe("QUIZ_PROJECT_IDS", () => {
     },
   );
 
-  it("mocks the four electoral, the four worldview and the three social quizzes, each by the slug of the home page or its own", async () => {
+  it("mocks the four electoral, the four worldview and the four social quizzes, each by the slug of the home page or its own", async () => {
     const { MOCKED_QUIZ_PROJECT_IDS } = await loadSlugs("true");
 
     expect(Object.keys(MOCKED_QUIZ_PROJECT_IDS)).toEqual([
@@ -95,6 +95,7 @@ describe("QUIZ_PROJECT_IDS", () => {
       "preferencje-muzyczne",
       "test-meskosci",
       "filozoficzny",
+      "orientacja-seksualna",
     ]);
   });
 });

@@ -28,9 +28,12 @@ const DATA_FOLDER = resolve(__dirname, "../services/api/temporary-quiz-data");
 const OUTPUT = resolve(__dirname, "quiz-catalogue-data.ts");
 
 // The quizzes whose cards draw other orientations than their identities: the
-// presidential quiz's are its candidates (parties in its data).
+// presidential quiz's are its candidates (parties in its data), and the quiz
+// on sexual orientation's are its four orientations as its effects feed them
+// (parties in its data), each once and without its trait.
 const ORIENTATION_TYPES: Partial<Record<string, OrientationType>> = {
   prezydencki2025: "party",
+  "orientacja-seksualna": "party",
 };
 
 const readPublishedAt = (slug: string): string | undefined => {

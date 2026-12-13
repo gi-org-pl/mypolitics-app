@@ -130,4 +130,21 @@ describe("<StartButtonPill />", () => {
       ).not.toBeInTheDocument();
     });
   });
+
+  describe("given a pill compact on a phone", () => {
+    it("keeps the word as its name, hidden on a phone only", () => {
+      renderPill({ isCompactOnPhone: true });
+
+      expect(getLink()).toBeInTheDocument();
+      expect(screen.getByText("Rozwiąż quiz")).toHaveClass("max-md:sr-only");
+    });
+  });
+
+  describe("given a pill that is not compact", () => {
+    it("shows its word at every width", () => {
+      renderPill({ isStill: true });
+
+      expect(screen.getByText("Rozwiąż quiz")).not.toHaveAttribute("class");
+    });
+  });
 });

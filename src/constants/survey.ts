@@ -27,6 +27,7 @@ export const MOCKED_QUIZ_PROJECT_IDS: Record<string, string> = {
   "preferencje-muzyczne": "606b01d0-9e9c-4380-8006-17c2d2000001",
   "test-meskosci": "60683ab9-9e9c-4380-8006-f2db00000001",
   filozoficzny: "606cc9a7-9e9c-4380-8006-36dd8e000001",
+  "orientacja-seksualna": "604f4ee0-4cb5-45b0-8006-aa9a8b000001",
 };
 
 // Every quiz the app can open, from its slug to the identifier of its

@@ -1,5 +1,6 @@
 import { expect, type Page, type Request, test } from "@playwright/test";
 
+import { LIBRARY_ORIGIN } from "../../src/constants/asset-library";
 import { OWN_IMAGE_ORIGIN } from "../../src/constants/image";
 import { openPage } from "../layout/openPage";
 
@@ -23,12 +24,14 @@ const recordThirdPartyRequests = (page: Page) => {
     const { hostname } = new URL(request.url());
     // The app's own hosts are not third parties: its API, where the session
     // is read on every page before and without any consent, and its image
-    // host, where the pictures of the quizzes' orientations come from.
+    // host, where the pictures of the quizzes' orientations come from, and
+    // the host of the asset library, where the party logos come from.
     const isApp =
       hostname === "localhost" ||
       hostname === "127.0.0.1" ||
       hostname === "api.mypolitics.pl" ||
-      hostname === new URL(OWN_IMAGE_ORIGIN).hostname;
+      hostname === new URL(OWN_IMAGE_ORIGIN).hostname ||
+      hostname === new URL(LIBRARY_ORIGIN).hostname;
 
     if (!isApp && !FONT_HOSTS.includes(hostname)) requests.push(request.url());
   });

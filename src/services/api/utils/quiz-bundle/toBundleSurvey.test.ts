@@ -183,4 +183,23 @@ describe("toBundleSurvey", () => {
       ).toThrow(TypeError);
     });
   });
+  describe("given a logo and a banner in an image store of the quizzes", () => {
+    it("writes both on the app's own image host", () => {
+      expect(
+        toBundleSurvey(
+          {
+            ...quiz,
+            logoUrl:
+              "https://orlow.fra1.digitaloceanspaces.com/mypolitics2/public-w23.png?v=1",
+            imageUrl:
+              "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/banner.png",
+          },
+          effects,
+        ),
+      ).toMatchObject({
+        logoUrl: "https://files.mypolitics.pl/mypolitics2/public-w23.png",
+        imageUrl: "https://files.mypolitics.pl/banner.png",
+      });
+    });
+  });
 });

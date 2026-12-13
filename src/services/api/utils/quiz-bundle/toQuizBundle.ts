@@ -11,6 +11,7 @@ import type {
   QuizBundleAvatars,
   QuizBundleColors,
   QuizBundleDescriptions,
+  QuizBundleImages,
 } from "@/types/quiz-mock";
 import type { OwnResultModule } from "@/types/results";
 import { uniqueBy } from "@/utils/array/uniqueBy";
@@ -19,15 +20,17 @@ import { toBundleAvatars } from "./toBundleAvatars";
 import { toBundleAxis } from "./toBundleAxis";
 import { toBundleColors } from "./toBundleColors";
 import { toBundleDescriptions } from "./toBundleDescriptions";
+import { toBundleImages } from "./toBundleImages";
 import { toBundleSurvey } from "./toBundleSurvey";
 
 // The upload bundle of a quiz of the old site: the bodies that create it in
 // the API, made from the export of quiz-conversion-bot and the effects of its
 // questions, with the app's own list of the quiz as its result sections (each
 // without its identifier, which the API gives). The project is named after
-// the quiz, and its orientations get the avatars and the colours given for
-// them (`toBundleAvatars`, `toBundleColors`) - an icon of the app's set is in
-// the old site's data itself, as the orientation's `logoUrl`; the
+// the quiz, and its orientations get the avatars, the images and the colours
+// given for them (`toBundleAvatars`, `toBundleImages`, `toBundleColors`) - an
+// icon of the app's set is in the old site's data itself, as the
+// orientation's `logoUrl`; the
 // quiz and its orientations get the descriptions given for them
 // (`toBundleDescriptions`). An axis whose pole the quiz does not have is left out;
 // of two axes with one identifier the first is kept. Files that do not fit
@@ -38,6 +41,8 @@ export const toQuizBundle = (
   avatars: QuizBundleAvatars = {},
   colors: QuizBundleColors = {},
   descriptions: QuizBundleDescriptions = {},
+  tags: readonly string[] = [],
+  images: QuizBundleImages = {},
 ): QuizBundle => {
   const legacyQuiz = legacyQuizSchema.parse(quiz);
   const bundleSurvey = toBundleSurvey(
@@ -48,7 +53,10 @@ export const toQuizBundle = (
     {
       ...bundleSurvey,
       orientations: toBundleColors(
-        toBundleAvatars(bundleSurvey.orientations, avatars),
+        toBundleImages(
+          toBundleAvatars(bundleSurvey.orientations, avatars),
+          images,
+        ),
         colors,
       ),
     },
@@ -74,5 +82,6 @@ export const toQuizBundle = (
       ({ id }) => id,
     ),
     resultSections: resultModules.map(({ id: _id, ...section }) => section),
+    tags,
   });
 };

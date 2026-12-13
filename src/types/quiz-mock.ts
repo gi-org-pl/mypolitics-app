@@ -16,6 +16,10 @@ export type QuizBundleByOrientation<Value> = Partial<
 // The avatars in place of the images.
 export type QuizBundleAvatars = QuizBundleByOrientation<AvatarValue>;
 
+// The images in place of the old site's pictures, by their full addresses:
+// files of the asset library.
+export type QuizBundleImages = QuizBundleByOrientation<string>;
+
 // The colours, as ids of the orientation palette.
 export type QuizBundleColors = QuizBundleByOrientation<number>;
 
@@ -25,6 +29,13 @@ export type QuizBundleColors = QuizBundleByOrientation<number>;
 export interface QuizBundleDescriptions {
   quiz?: string;
   orientations?: QuizBundleByOrientation<string>;
+}
+
+// The changes a quiz the app takes from the API gets in its bundle
+// (`toApiQuizBundle`) over what the API holds: the new name of an axis, by
+// the axis's identifier.
+export interface ApiQuizBundleOverrides {
+  axisNames?: Readonly<Record<string, string>>;
 }
 
 // The files of one quiz of the old site: the export of quiz-conversion-bot and

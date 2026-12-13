@@ -123,9 +123,9 @@ describe("the /admin/quizzes/:surveyId page", () => {
 
       expect(useAdminQuizTags).toHaveBeenCalledWith("s1", ["history"]);
 
-      fireEvent.click(screen.getByRole("button", { name: "Kultura" }));
+      fireEvent.click(screen.getByRole("button", { name: "Rozrywka" }));
 
-      expect(tags.toggle).toHaveBeenCalledWith("culture");
+      expect(tags.toggle).toHaveBeenCalledWith("entertainment");
     });
   });
 

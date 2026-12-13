@@ -250,4 +250,22 @@ export const TEMPORARY_ORIENTATION_COLORS: Record<string, QuizBundleColors> = {
       Absolutyzm: 37,
     },
   },
+  // The old site's own colours, each as the nearest of the palette; an
+  // orientation has the same colour as an ideology (an axis pole) and as a
+  // party (the ranking).
+  "orientacja-seksualna": {
+    IDEOLOGY: {
+      homoseksualizm: 26, // the old pink
+      heteroseksualizm: 41, // the old blue-grey
+      biseksualizm: 22, // the old blue
+      aseksualizm: 24, // the old purple
+      "Super Straight": 16, // the old orange
+    },
+    PARTY: {
+      homoseksualizm: 26,
+      heteroseksualizm: 41,
+      biseksualizm: 22,
+      aseksualizm: 24,
+    },
+  },
 };

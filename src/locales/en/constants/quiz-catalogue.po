@@ -19,6 +19,9 @@ msgstr "Ancient states"
 msgid "Quiz Tożsamościowy"
 msgstr "Identity Quiz"
 
+msgid "Orientacja seksualna"
+msgstr "Sexual orientation"
+
 msgid "Test męskości"
 msgstr "Masculinity test"
 

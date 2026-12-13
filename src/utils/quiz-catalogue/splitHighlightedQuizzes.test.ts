@@ -11,11 +11,11 @@ const LAST = createCatalogueQuiz({ slug: "last" });
 
 describe("splitHighlightedQuizzes()", () => {
   describe("given a list with the highlighted quizzes", () => {
-    it("takes them out in the order of the slugs and keeps the others in order", () => {
+    it("takes them out in the order of the highlighted list and keeps the others in order", () => {
       expect(
         splitHighlightedQuizzes(
           [FIRST, NINETIES, PRESIDENTIAL, LAST],
-          ["prezydencki2025", "polskie-lata-90"],
+          [PRESIDENTIAL, NINETIES],
         ),
       ).toEqual({
         highlighted: [PRESIDENTIAL, NINETIES],
@@ -24,11 +24,12 @@ describe("splitHighlightedQuizzes()", () => {
     });
   });
 
-  describe("given a slug that no quiz of the list has", () => {
+  describe("given a highlighted quiz that the list does not have", () => {
     it("skips it", () => {
-      expect(
-        splitHighlightedQuizzes([FIRST, LAST], ["prezydencki2025"]),
-      ).toEqual({ highlighted: [], others: [FIRST, LAST] });
+      expect(splitHighlightedQuizzes([FIRST, LAST], [PRESIDENTIAL])).toEqual({
+        highlighted: [],
+        others: [FIRST, LAST],
+      });
     });
   });
 });

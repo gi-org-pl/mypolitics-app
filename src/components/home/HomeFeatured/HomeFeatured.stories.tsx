@@ -2,14 +2,12 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { MemoryRouter } from "react-router";
 import { INITIAL_VIEWPORTS } from "storybook/viewport";
 
-import { HOME_HIGHLIGHTED_QUIZ_SLUGS } from "@/constants/home";
 import { QUIZ_CATALOGUE } from "@/constants/quiz-catalogue";
+import { getQuizzesWithSpecialTag } from "@/utils/quiz-catalogue/getQuizzesWithSpecialTag";
 
 import { HomeFeatured } from "./HomeFeatured";
 
-const HIGHLIGHTED = QUIZ_CATALOGUE.filter((quiz) =>
-  HOME_HIGHLIGHTED_QUIZ_SLUGS.includes(quiz.slug),
-);
+const HIGHLIGHTED = getQuizzesWithSpecialTag(QUIZ_CATALOGUE, "featured");
 
 const meta = {
   title: "Home/HomeFeatured",

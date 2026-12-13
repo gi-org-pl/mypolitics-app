@@ -100,20 +100,20 @@ test.describe("Feature: The review of a quiz", () => {
     const topics = page.getByRole("group", { name: "Tematy" });
 
     await test.step("When they press two topics", async () => {
-      await topics.getByRole("button", { name: "Ekologia" }).click();
+      await topics.getByRole("button", { name: "Świat" }).click();
       await expect(
-        topics.getByRole("button", { name: "Ekologia" }),
+        topics.getByRole("button", { name: "Świat" }),
       ).toHaveAttribute("aria-pressed", "true");
-      await topics.getByRole("button", { name: "Samorząd" }).click();
+      await topics.getByRole("button", { name: "Polityka" }).click();
     });
 
     await test.step("Then both are pressed and the API keeps both", async () => {
       await expect(
-        topics.getByRole("button", { name: "Samorząd" }),
+        topics.getByRole("button", { name: "Polityka" }),
       ).toHaveAttribute("aria-pressed", "true");
       await expect
         .poll(() => saves.at(-1))
-        .toEqual({ tags: ["ecology", "local-government"] });
+        .toEqual({ tags: ["world", "politics"] });
     });
   });
 

@@ -1,4 +1,10 @@
-import { expect, type Page, type Route, test } from "@playwright/test";
+import {
+  expect,
+  type Locator,
+  type Page,
+  type Route,
+  test,
+} from "@playwright/test";
 
 import { mockAuthApi } from "../account/mockAuthApi";
 import { REVIEWED_QUIZ } from "../admin/mockAdminQuizApi";
@@ -100,6 +106,18 @@ const openListWithDrafts = async (page: Page) => {
 };
 
 const cards = (page: Page) => page.getByRole("main").getByRole("article");
+
+// The dialog moves focus to its close button once it has opened. A key sent
+// to the slider before that lands on the close button, and the dialog stays
+// open, so wait for the focus to settle first.
+const slideToConfirm = async (dialog: Locator) => {
+  await expect(
+    dialog.getByRole("button", { name: "Close modal" }),
+  ).toBeFocused();
+  await dialog
+    .getByRole("slider", { name: "Przesuń, aby usunąć" })
+    .press("End");
+};
 
 test.describe("Feature: The author's quizzes", () => {
   test("Scenario: A signed-out author finds the drafts of this browser and opens one", async ({
@@ -246,9 +264,9 @@ test.describe("Feature: The author's quizzes", () => {
       await expect(
         page.getByRole("dialog", { name: `Usunąć quiz „${copyTitle}”?` }),
       ).toBeVisible();
-      await page
-        .getByRole("slider", { name: "Przesuń, aby usunąć" })
-        .press("End");
+      await slideToConfirm(
+        page.getByRole("dialog", { name: `Usunąć quiz „${copyTitle}”?` }),
+      );
     });
 
     await test.step("Then the copy is gone and the two drafts stay", async () => {
@@ -421,9 +439,7 @@ test.describe("Feature: The author's quizzes", () => {
           "Quiz zostanie usunięty z Twojego konta. Tego nie da się cofnąć.",
         ),
       ).toBeVisible();
-      await dialog
-        .getByRole("slider", { name: "Przesuń, aby usunąć" })
-        .press("End");
+      await slideToConfirm(dialog);
     });
 
     await test.step("Then the API deletes it and it is no longer listed", async () => {

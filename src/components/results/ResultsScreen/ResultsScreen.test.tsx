@@ -127,6 +127,9 @@ describe("<ResultsScreen />", () => {
         signal: expect.any(AbortSignal),
       });
       expect(screen.getByRole("status")).toHaveTextContent("Wczytujemy wynik…");
+      expect(
+        screen.getByTestId("results-quiz-band-placeholder"),
+      ).toBeInTheDocument();
       expect(getSurveyMock).not.toHaveBeenCalled();
 
       await answer(CALCULATED);
@@ -336,8 +339,19 @@ describe("<ResultsScreen />", () => {
     it("shows the name of the quiz, and titles the document with it", async () => {
       await renderReady();
 
-      expect(screen.getByText(QUIZ_NAME)).toBeVisible();
+      expect(
+        within(screen.getByTestId("results-quiz-band")).getByText(QUIZ_NAME),
+      ).toBeVisible();
       expect(document.title).toBe(QUIZ_NAME);
+    });
+
+    it("stands under the band of its quiz in place of the empty one", async () => {
+      await renderReady();
+
+      expect(screen.getByTestId("results-quiz-band")).toBeVisible();
+      expect(
+        screen.queryByTestId("results-quiz-band-placeholder"),
+      ).not.toBeInTheDocument();
     });
 
     it("gives the document its own title back when the screen is gone", async () => {
@@ -400,7 +414,9 @@ describe("<ResultsScreen />", () => {
           .getAllByRole("region")
           .map((region) => region.getAttribute("aria-label")),
       ).toEqual(["Ideologie", "Tożsamość", "Partie"]);
-      expect(screen.getByText(QUIZ_NAME)).toBeVisible();
+      expect(
+        within(screen.getByTestId("results-quiz-band")).getByText(QUIZ_NAME),
+      ).toBeVisible();
     });
   });
 
