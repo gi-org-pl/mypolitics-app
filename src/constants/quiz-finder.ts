@@ -46,7 +46,7 @@ export const QUIZ_FINDER_QUESTIONS: QuizFinderQuestion[] = [
   {
     id: "topic",
     name: msg`Temat`,
-    text: msg`Co Cię ciekawi?`,
+    text: msg`Co Cię interesuje?`,
     weight: 2,
     answers: QUIZ_TAG_OPTIONS.map(({ value, label, icon }) => ({
       id: value,
