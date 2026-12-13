@@ -8,12 +8,12 @@ import { createMemoryDraftStore } from "@/services/draft-store/client/createMemo
 import type { DraftOperation } from "@/types/editor";
 import type { QuizDraft } from "@/types/quiz-draft";
 import { EditorDraftContext } from "@/utils/editor/editorDraftContext";
+import { getNameIcon } from "@/utils/orientation-icon/getNameIcon";
 import {
   createTestDraft,
   ORIENTATION_A,
   ORIENTATION_B,
 } from "@/utils/quiz-draft/quizDraft.fixtures";
-import { getNameIcon } from "@/utils/orientation-icon/getNameIcon";
 import { toOrientationFormLook } from "@/utils/quiz-draft/toOrientationFormLook";
 
 import { useEditorOrientationForm } from "./useEditorOrientationForm";
