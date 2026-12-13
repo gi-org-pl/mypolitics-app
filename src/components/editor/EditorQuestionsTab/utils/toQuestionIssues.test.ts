@@ -14,10 +14,7 @@ describe("toQuestionIssues()", () => {
   describe("given the items of a question", () => {
     it("collects their messages by question id, in order", () => {
       const messages = toQuestionIssues(
-        [
-          issue("question.text", "q1"),
-          issue("question.answers", "q1"),
-        ],
+        [issue("question.text", "q1"), issue("question.answers", "q1")],
         i18n,
       );
 
