@@ -18,7 +18,7 @@ const SOURCE = [
 type Transform = (
   source: string,
   id: string,
-) => { code: string; map: null } | null;
+) => { code: string; map: null; moduleType: string } | null;
 
 const transform = legalDocumentPlugin().transform as Transform;
 
@@ -41,6 +41,7 @@ describe("legalDocumentPlugin()", () => {
       const result = transform(SOURCE, id);
 
       expect(result?.map).toBeNull();
+      expect(result?.moduleType).toBe("js");
       expect(toModuleData(result?.code ?? "")).toMatchObject({
         title: "Regulamin serwisu",
         headings: [{ id: "general-terms", level: 2 }],

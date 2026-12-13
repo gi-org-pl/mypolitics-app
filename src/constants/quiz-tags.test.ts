@@ -62,7 +62,7 @@ describe("QUIZ_TAG_OPTIONS", () => {
       ]);
       expect(QUIZ_TAG_OPTIONS[0]).toEqual({
         value: "elections",
-        label: QUIZ_TAGS.elections,
+        ...QUIZ_TAGS.elections,
       });
     });
   });

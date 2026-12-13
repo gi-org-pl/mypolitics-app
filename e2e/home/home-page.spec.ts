@@ -27,7 +27,7 @@ startWithDecidedConsent();
 // The happy paths of the home page, in the order of its sections: the hero,
 // the featured quizzes, the list of quizzes and its toolbar, the editor's
 // section, the press, the wall of partners and the contact. The quiz
-// finder under the list has its own feature (quiz-finder.spec.ts); the
+// finder under the list has its own feature (../quiz/quiz-finder.spec.ts); the
 // editor's section leads to the editor's landing pages
 // (../editor-landing/editor-landing.spec.ts).
 

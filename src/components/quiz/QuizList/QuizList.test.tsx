@@ -1,6 +1,7 @@
 import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
 import { fireEvent, render, screen, within } from "@testing-library/react";
+import type { ReactNode } from "react";
 import { MemoryRouter } from "react-router";
 import { describe, expect, it } from "vitest";
 
@@ -30,11 +31,11 @@ const QUIZZES = [
   }),
 ];
 
-const renderList = (address = "/quizzes") =>
+const renderList = (address = "/quizzes", intro?: ReactNode) =>
   render(
     <I18nProvider i18n={i18n}>
       <MemoryRouter initialEntries={[address]}>
-        <QuizList quizzes={QUIZZES} />
+        <QuizList quizzes={QUIZZES} intro={intro} />
       </MemoryRouter>
     </I18nProvider>,
   );
@@ -83,6 +84,25 @@ describe("<QuizList />", () => {
       expect(
         screen.queryByRole("list", { name: "Wybrane filtry" }),
       ).not.toBeInTheDocument();
+    });
+  });
+
+  describe("given what the page puts before the list", () => {
+    it("shows it between the heading and the toolbar", () => {
+      renderList("/quizzes", <section aria-label="Intro" />);
+
+      const intro = screen.getByRole("region", { name: "Intro" });
+
+      expect(
+        screen
+          .getByRole("heading", { level: 1 })
+          .compareDocumentPosition(intro) & Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
+      expect(
+        intro.compareDocumentPosition(
+          screen.getByRole("search", { name: "Szukaj quizów" }),
+        ) & Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
     });
   });
 

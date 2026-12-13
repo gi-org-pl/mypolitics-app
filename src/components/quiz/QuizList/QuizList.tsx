@@ -11,12 +11,14 @@ import { QuizListActiveFilters } from "./QuizListActiveFilters/QuizListActiveFil
 import { useQuizList } from "./utils/useQuizList";
 
 // The list of all quizzes (/quizzes): "Wszystkie quizy" and how many there
-// are with the button that stops the cards' movement, the toolbar shared with the home page, the chosen options as chips,
+// are with the button that stops the cards' movement, what the page puts
+// before the list (the quiz finder), the toolbar shared with the home page,
+// the chosen options as chips,
 // then every quiz that matches as the panel of the chosen tab - or the empty
 // state when nothing does. How many quizzes match is announced as it
 // changes. The page's heading is the only one above the cards, so theirs
 // are of level 2.
-export const QuizList = ({ quizzes }: QuizListProps) => {
+export const QuizList = ({ quizzes, intro }: QuizListProps) => {
   const { t } = useLingui();
   const list = useQuizList(quizzes);
   const panel = getTabPanelIdentity(list.filters.category);
@@ -40,6 +42,7 @@ export const QuizList = ({ quizzes }: QuizListProps) => {
           <MotionPauseButton />
         </div>
       </header>
+      {intro}
       <QuizToolbar
         filters={list.filters}
         counts={list.counts}
