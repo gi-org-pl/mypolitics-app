@@ -114,4 +114,17 @@ test.describe("Feature: The landing pages of the quiz editor", () => {
       ).toBeVisible();
     });
   });
+
+  test("Scenario: A link to a Polish address still reaches the page", async ({
+    page,
+  }) => {
+    await test.step("When a visitor opens a link saved before the addresses became English", async () => {
+      await page.goto("/tworz/nauczyciele?utm_source=mail");
+    });
+
+    await test.step("Then the English page opens and the query is kept", async () => {
+      await expect(page).toHaveURL("/create/teachers?utm_source=mail");
+      await expect(getTitle(page, "Quiz na Twoją lekcję")).toBeVisible();
+    });
+  });
 });
