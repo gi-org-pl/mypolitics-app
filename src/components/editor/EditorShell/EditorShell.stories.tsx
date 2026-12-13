@@ -121,6 +121,54 @@ export const InReview: Story = {
   decorators: [withDraft({ ...createReadySampleQuiz(), status: "in_review" })],
 };
 
+// An admin opened a published quiz in the editor: in place of the send,
+// saving it as a new quiz, or publishing it as the quiz's new version.
+// Fictional survey.
+export const FromAPublishedQuiz: Story = {
+  decorators: [
+    (Story) => {
+      const value = createEditorDraftValue({
+        ...createReadySampleQuiz(),
+        source: {
+          kind: "api",
+          ref: "1d4c6b8a-0003-4e2f-9a3b-5c7d9e1f2a3b",
+          importedAt: "2026-12-13T10:00:00.000Z",
+        },
+      });
+
+      return (
+        <EditorShellScene
+          value={{
+            ...value,
+            store: {
+              ...value.store,
+              readVersionTarget: async () => ({
+                surveyId: "1d4c6b8a-0003-4e2f-9a3b-5c7d9e1f2a3b",
+                needsOwner: true,
+                publishes: true,
+              }),
+            },
+          }}
+        >
+          <Story />
+        </EditorShellScene>
+      );
+    },
+  ],
+};
+
+// The same, with the dialog of the new version open.
+export const FromAPublishedQuizPublishing: Story = {
+  ...FromAPublishedQuiz,
+  play: async ({ canvasElement }) => {
+    await userEvent.click(
+      await within(canvasElement).findByRole("button", {
+        name: "Opublikuj nową wersję",
+      }),
+    );
+  },
+};
+
 // An admin signed in with Google sent the quiz: it has no owner, and the
 // banner leads to it in the moderation panel. Fictional account and survey.
 export const InReviewSentByAnAdmin: Story = {

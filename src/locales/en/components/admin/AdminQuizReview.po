@@ -55,11 +55,17 @@ msgstr "Author assigned."
 msgid "Wróć do listy quizów"
 msgstr "Back to the quiz list"
 
+msgid "Nie udało się otworzyć quizu w edytorze. Spróbuj za chwilę."
+msgstr "The quiz could not be opened in the editor. Try again in a moment."
+
 msgid "Quiz ma już ten adres."
 msgstr "The quiz already has this address."
 
 msgid "Ustaw jako główny"
 msgstr "Make main"
+
+msgid "Otwórz w edytorze"
+msgstr "Open in the editor"
 
 msgid "Użyj małych liter bez polskich znaków, cyfr i pojedynczych myślników między słowami."
 msgstr "Use lower-case letters a-z, digits and single hyphens between words."

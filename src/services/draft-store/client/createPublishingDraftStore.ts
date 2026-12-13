@@ -25,6 +25,8 @@ import { withTimeout } from "@/utils/async/withTimeout";
 const SEND_ERRORS: Partial<Record<RemoteError, DraftStoreError>> = {
   language: "unsupported-language",
   "signed-out": "signed-out", // a send needs an account
+  "source-changed": "source-changed", // the quiz to replace changed meanwhile
+  "languages-changed": "languages-changed", // a version keeps the quiz's languages
   "in-use": "in-use", // the API copy still uses what the draft removed
 };
 
@@ -92,6 +94,64 @@ export const createPublishingDraftStore = (
         ok: false,
         error: link ? "storage" : "unsupported-language",
       };
+    },
+
+    // A draft read from the API that was never sent can replace the quiz it
+    // was read from; one with a copy of its own is that copy's draft.
+    readVersionTarget: async (id) => {
+      const [loaded, link] = await Promise.all([local.load(id), readLink(id)]);
+
+      if (
+        !loaded.ok ||
+        link ||
+        loaded.draft.status !== "draft" ||
+        loaded.draft.source?.kind !== "api"
+      )
+        return undefined;
+
+      return remote
+        .versionTarget(loaded.draft.source.ref)
+        .catch(() => undefined);
+    },
+
+    // The draft becomes the new version's draft: linked to it, and waiting
+    // for review - or published, which its link says.
+    publishNewVersion: async (id, expectedRevision, reason) => {
+      const loaded = await local.load(id);
+
+      if (!loaded.ok)
+        return {
+          ok: false,
+          error: loaded.error === "unreadable" ? "not-found" : loaded.error,
+        };
+      if (loaded.draft.revision !== expectedRevision)
+        return { ok: false, error: "conflict" };
+      if (loaded.draft.status !== "draft")
+        return { ok: false, error: "in-review" };
+      if (loaded.draft.source?.kind !== "api")
+        return { ok: false, error: "remote" };
+
+      const sent = await remote.publishVersion(
+        loaded.draft,
+        loaded.draft.source.ref,
+        reason,
+      );
+
+      if (!sent.ok)
+        return { ok: false, error: SEND_ERRORS[sent.error] ?? "remote" };
+
+      await links.put(sent.value);
+
+      const result = await local.requestReview(id, expectedRevision);
+
+      return result.ok
+        ? {
+            ok: true,
+            revision: result.revision,
+            surveyId: sent.value.surveyId,
+            status: sent.value.status,
+          }
+        : result;
     },
 
     readPublication: async (id) => {

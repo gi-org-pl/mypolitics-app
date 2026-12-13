@@ -126,6 +126,23 @@ export const Approved: Story = {
   args: { state: { ...READY, status: "PUBLISHED" }, notice: "approve" },
 };
 
+// An admin on a published quiz in a build with the editor: the quiz can be
+// opened there, to be saved as a new quiz or published as a new version.
+export const ApprovedOpensInEditor: Story = {
+  args: {
+    state: { ...READY, status: "PUBLISHED" },
+    onOpenInEditor: fn(),
+  },
+};
+
+export const OpeningInEditorFailed: Story = {
+  args: {
+    state: { ...READY, status: "PUBLISHED" },
+    notice: "editor-failed",
+    onOpenInEditor: fn(),
+  },
+};
+
 export const LinkOnly: Story = {
   args: {
     state: {

@@ -1,8 +1,15 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import { DRAFT_KEPT_ERRORS } from "@/constants/draft-store";
+import {
+  DRAFT_KEPT_ERRORS,
+  PUBLISHED_PUBLICATION_STATUSES,
+} from "@/constants/draft-store";
 import { DEFAULT_AUTOSAVE_DELAY_MS } from "@/constants/editor";
-import type { DraftStoreError, QuizDraftStore } from "@/types/draft-store";
+import type {
+  DraftStoreError,
+  NewVersionResult,
+  QuizDraftStore,
+} from "@/types/draft-store";
 import type {
   DraftOperation,
   DraftSaveStatus,
@@ -232,6 +239,48 @@ export const useDraftAutosave = (
   );
   const withdraw = useCallback(() => changeReview("withdraw"), [changeReview]);
 
+  // Replacing the published quiz the draft was read from with it. Like a
+  // send: the pending save first, then the store at the revision it saved.
+  // A refusal leaves the draft as it was and goes back to the caller, which
+  // says why. Done, the draft waits for review - or is published, and is
+  // read-only.
+  const publishNewVersion = useCallback(
+    async (reason: string): Promise<NewVersionResult> => {
+      if (!store.publishNewVersion) return { ok: false, error: "remote" };
+      if (!(await saveNow()))
+        return {
+          ok: false,
+          error: statusRef.current === "conflict" ? "conflict" : "storage",
+        };
+
+      ownRevisionRef.current = revisionRef.current + 1;
+
+      const result = await store.publishNewVersion(
+        draftRef.current.id,
+        revisionRef.current,
+        reason,
+      );
+
+      ownRevisionRef.current = undefined;
+
+      if (!result.ok) return result;
+
+      revisionRef.current = result.revision;
+      draftRef.current = {
+        ...draftRef.current,
+        revision: result.revision,
+        status: PUBLISHED_PUBLICATION_STATUSES.includes(result.status)
+          ? "approved"
+          : "in_review",
+      };
+      setDraft(draftRef.current);
+      changeStatus("saved");
+
+      return result;
+    },
+    [changeStatus, saveNow, store],
+  );
+
   return useMemo(
     () => ({
       draft,
@@ -242,9 +291,11 @@ export const useDraftAutosave = (
       reload,
       requestReview,
       withdraw,
+      publishNewVersion,
       store,
     }),
     [
+      publishNewVersion,
       apply,
       draft,
       error,

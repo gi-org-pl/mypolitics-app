@@ -8,6 +8,7 @@ import {
   QUIET_BUTTON_CLASS_NAME,
   TALL_BUTTON_CLASS_NAME,
   TALL_OUTLINED_BUTTON_CLASS_NAME,
+  WAITING_QUIET_BUTTON_CLASS_NAME,
 } from "@/constants/button";
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import { LINK_ICON_MASK_CLASS_NAME } from "@/constants/icon";
@@ -20,15 +21,18 @@ import type { AdminQuizReviewHeaderProps } from "./AdminQuizReviewHeader.types";
 
 // The head of the review: the way back to the list, the title (it wraps),
 // the status in the words of the author, and the moves the status allows -
-// the primary one last - with assigning an author, a quiet button, apart on
-// the left, for an admin only. On a phone the buttons take the full width,
-// one under another, the quiet one at the end.
+// the primary one last - with assigning an author and opening the quiz in
+// the editor, quiet buttons, apart on the left, for an admin only. On a
+// phone the buttons take the full width, one under another, the quiet ones
+// at the end.
 export const AdminQuizReviewHeader = ({
   title,
   status,
   isPublic,
   canAssignOwner = false,
   onOpen,
+  onOpenInEditor,
+  isOpeningInEditor = false,
 }: AdminQuizReviewHeaderProps) => {
   const { t, i18n } = useLingui();
 
@@ -67,15 +71,31 @@ export const AdminQuizReviewHeader = ({
             {i18n._(MOVE_BUTTONS[move].label)}
           </Button>
         ))}
-        {canAssignOwner && (
-          <Button
-            type="ghost"
-            variant="primary"
-            onClick={() => onOpen("owner")}
-            className={`${QUIET_BUTTON_CLASS_NAME} sm:order-first sm:mr-auto`}
-          >
-            {t`Przypisz autora`}
-          </Button>
+        {(canAssignOwner || onOpenInEditor) && (
+          <div className="flex flex-col gap-2 sm:order-first sm:mr-auto sm:flex-row">
+            {canAssignOwner && (
+              <Button
+                type="ghost"
+                variant="primary"
+                onClick={() => onOpen("owner")}
+                className={QUIET_BUTTON_CLASS_NAME}
+              >
+                {t`Przypisz autora`}
+              </Button>
+            )}
+            {onOpenInEditor && (
+              <Button
+                type="ghost"
+                variant="primary"
+                isLoading={isOpeningInEditor}
+                disabled={isOpeningInEditor}
+                onClick={onOpenInEditor}
+                className={`${QUIET_BUTTON_CLASS_NAME} ${WAITING_QUIET_BUTTON_CLASS_NAME}`}
+              >
+                {t`Otwórz w edytorze`}
+              </Button>
+            )}
+          </div>
         )}
       </div>
     </header>

@@ -3,17 +3,14 @@ import { resolve } from "node:path";
 import process from "node:process";
 import type { AxiosAdapter } from "axios";
 import { describe, expect, it } from "vitest";
-import { QUIZ_IMAGE_URL_MIME } from "@/components/editor/EditorBasicsTab/BasicsImages/BasicsImages.constants";
 import { apiClient } from "@/services/api/client/apiClient";
 import { getSurvey } from "@/services/api/client/getSurvey";
 import { createMockAdapter } from "@/services/api/utils/mock/createMockAdapter";
 import { toMockId } from "@/services/api/utils/mock/toMockId";
 import { readSurveyFromApi } from "@/services/draft-store/utils/api-import/readSurveyFromApi";
 import { importDraftFile } from "@/services/draft-store/utils/importDraftFile";
-import type { QuizDraft } from "@/types/quiz-draft";
 import type { MockedQuizSource } from "@/types/quiz-mock";
 import { migrateQuizDraft } from "@/utils/quiz-draft/migrations/migrateQuizDraft";
-import { setQuizImage } from "@/utils/quiz-draft/operations/setQuizImage";
 import { validateQuizDraft } from "@/utils/quiz-draft/validation/validateQuizDraft";
 
 // Writes every quiz bundle of the temporary quiz data as a draft file the
@@ -69,49 +66,6 @@ const sources: Record<string, MockedQuizSource> = Object.fromEntries(
   ]),
 );
 
-// What the API import leaves out of a survey and the draft can hold: its
-// description (a copy of the quiz) and its logo and banner (images at an
-// address, as the editor stores one typed in). Tags have no place in a draft.
-const withSurveyFields = (
-  draft: QuizDraft,
-  survey: {
-    description: Record<string, string>;
-    logoUrl: string | null;
-    imageUrl: string | null;
-  },
-  surveyId: string,
-): QuizDraft => {
-  let result: QuizDraft = {
-    ...draft,
-    copies: [
-      ...draft.copies,
-      ...Object.entries(survey.description).map(([lang, value]) => ({
-        key: "description",
-        lang,
-        value,
-      })),
-    ],
-  };
-  const images: [string, string | null, number][] = [
-    ["image.logo", survey.logoUrl, 0x2_00],
-    ["image.banner", survey.imageUrl, 0x2_01],
-  ];
-
-  for (const [key, uri, suffix] of images) {
-    if (uri) {
-      result = setQuizImage(result, key, {
-        id: toMockId(surveyId, suffix),
-        uri,
-        mime: QUIZ_IMAGE_URL_MIME,
-        width: 1,
-        height: 1,
-      });
-    }
-  }
-
-  return result;
-};
-
 const unreachable: AxiosAdapter = async () => {
   throw new Error("The mock must answer every request");
 };
@@ -134,13 +88,7 @@ describe.skipIf(!outDir)("editor draft files of the quiz bundles", () => {
     expect(read.ok).toBe(true);
     if (!read.ok) return;
 
-    const bundle = (
-      await import(
-        `../../src/services/api/temporary-quiz-data/quiz-bundle-${slug}.json`
-      )
-    ).default;
-    const draft = withSurveyFields(read.draft, bundle.survey, surveyId);
-    let text = JSON.stringify(draft, null, 2);
+    let text = JSON.stringify(read.draft, null, 2);
 
     for (const [served, own] of ownQuestionIds.get(slug) ?? []) {
       text = text.replaceAll(`"${served}"`, `"${own}"`);

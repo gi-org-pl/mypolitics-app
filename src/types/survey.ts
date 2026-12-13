@@ -49,6 +49,9 @@ export interface Survey {
   slugs?: string[]; // the addresses a reviewer gave the quiz, the main one first; none when the API does not say
   status?: string; // the review status the API gives (PUBLISHED, DRAFT, ...); none when it does not say
   name?: string;
+  description?: string; // in the language the quiz was read in
+  logoUrl?: string; // the address of the quiz's logo
+  imageUrl?: string; // the address of the quiz's banner
   isOfficial: boolean;
   averageFinishTime?: number; // minutes for the whole quiz
   algorithm?: string;

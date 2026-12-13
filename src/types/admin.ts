@@ -232,8 +232,13 @@ export type AdminQuizState =
 export type AdminQuizDialog = AdminQuizMove | "owner";
 
 // What the review view says after a step: the move done, the author
-// assigned, or that the quiz changed meanwhile and was read again.
-export type AdminQuizNotice = AdminQuizMove | "owner" | "conflict";
+// assigned, that the quiz changed meanwhile and was read again, or that it
+// could not be opened in the editor.
+export type AdminQuizNotice =
+  | AdminQuizMove
+  | "owner"
+  | "conflict"
+  | "editor-failed";
 
 // What the owner search of the review shows.
 export type OwnerSearchState =

@@ -114,4 +114,36 @@ describe("<AdminQuizReviewHeader />", () => {
       expect(onOpen.mock.calls).toEqual([["approve"], ["reject"], ["owner"]]);
     });
   });
+
+  describe("given a way to open the quiz in the editor", () => {
+    it("offers it as a quiet button beside assigning the author", () => {
+      const onOpenInEditor = vi.fn();
+
+      setup({ onOpenInEditor });
+      fireEvent.click(
+        screen.getByRole("button", { name: "Otwórz w edytorze" }),
+      );
+
+      expect(onOpenInEditor).toHaveBeenCalledTimes(1);
+      expect(buttonNames()).toContain("Przypisz autora");
+    });
+
+    it("waits while the quiz is opened", () => {
+      setup({ onOpenInEditor: vi.fn(), isOpeningInEditor: true });
+
+      expect(
+        screen.getByRole("button", { name: /Otwórz w edytorze/ }),
+      ).toBeDisabled();
+    });
+  });
+
+  describe("given no way to open the quiz in the editor", () => {
+    it("has no such button", () => {
+      setup();
+
+      expect(
+        screen.queryByRole("button", { name: "Otwórz w edytorze" }),
+      ).toBeNull();
+    });
+  });
 });

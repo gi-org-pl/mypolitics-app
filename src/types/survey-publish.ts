@@ -1,3 +1,4 @@
+import type { VersionTarget } from "@/types/draft-store";
 import type { QuizDraft } from "@/types/quiz-draft";
 
 // The requests that build a quiz's copy on the API (mypolitics-survey-producer-api),
@@ -141,6 +142,8 @@ export type RemoteError =
   | "language" // the quiz has a language the API does not have
   | "not-draft" // the API copy is not in the status the change starts from
   | "in-use" // an orientation or a category to remove is still used on the API
+  | "source-changed" // the quiz to replace is no longer published, or has another owner
+  | "languages-changed" // the draft's languages are not those of the quiz it replaces
   | "refused" // the API rejected a request (validation, policy)
   | "unreachable"; // no answer, a timeout, a server error
 
@@ -168,4 +171,15 @@ export interface DraftRemote {
   // an owner.
   statuses(surveyIds: string[]): Promise<RemoteResult<RemoteStatus[]>>;
   remove(link: PublicationLink): Promise<RemoteResult<void>>; // a copy that is a draft or sent back
+  // The published quiz a draft read from it can replace, for this session
+  // (an admin session only); nothing otherwise.
+  versionTarget(sourceSurveyId: string): Promise<VersionTarget | undefined>;
+  // Makes a new version of that quiz and brings it to the draft: its owner
+  // first when it has none, then the version, then READY_FOR_REVIEW, and
+  // PUBLISHED for a reviewer - every step with the reason.
+  publishVersion(
+    draft: QuizDraft,
+    sourceSurveyId: string,
+    reason: string,
+  ): Promise<RemoteResult<PublicationLink>>;
 }

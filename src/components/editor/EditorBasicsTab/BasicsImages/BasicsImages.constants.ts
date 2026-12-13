@@ -7,7 +7,3 @@ export const QUIZ_IMAGE_FIELDS: readonly QuizImageField[] = [
   { key: "image.banner", label: msg`Baner (opcjonalnie)` },
   { key: "image.logo", label: msg`Logo (opcjonalnie)` },
 ];
-
-// The type a draft's asset gets for an image the browser has no file of: the
-// address says nothing certain about it.
-export const QUIZ_IMAGE_URL_MIME = "image/*";

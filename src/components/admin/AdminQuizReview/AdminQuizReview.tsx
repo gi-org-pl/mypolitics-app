@@ -25,6 +25,8 @@ export const AdminQuizReview = ({
   slugs,
   onRetry,
   onOpen,
+  onOpenInEditor,
+  isOpeningInEditor,
   onToggleTag,
 }: AdminQuizReviewProps) => {
   const { t } = useLingui();
@@ -66,6 +68,8 @@ export const AdminQuizReview = ({
         isPublic={state.details.isPublic}
         canAssignOwner={canAssignOwner}
         onOpen={onOpen}
+        onOpenInEditor={onOpenInEditor}
+        isOpeningInEditor={isOpeningInEditor}
       />
       {notice && <AdminQuizNotice notice={notice} />}
       <AdminQuizTags tags={tags} failure={tagsFailure} onToggle={onToggleTag} />

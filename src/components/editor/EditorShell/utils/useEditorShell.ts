@@ -12,6 +12,7 @@ import { validateQuizDraft } from "@/utils/quiz-draft/validation/validateQuizDra
 
 import { useIssueJump } from "./useIssueJump";
 import { useModerationPath } from "./useModerationPath";
+import { useVersionTarget } from "./useVersionTarget";
 
 // Everything the shell shows about the open draft, derived from it on every
 // change, and what its controls do.
@@ -25,6 +26,7 @@ export const useEditorShell = () => {
     reload,
     requestReview,
     withdraw,
+    publishNewVersion,
     store,
   } = useEditorDraft();
   const exportDraft = useExportDraft();
@@ -33,6 +35,7 @@ export const useEditorShell = () => {
   const issues = useMemo(() => validateQuizDraft(draft), [draft]);
   const lang = draft.languages.default;
   const moderationPath = useModerationPath(store, draft.id, draft.status);
+  const versionTarget = useVersionTarget(store, draft);
 
   return {
     draft,
@@ -55,6 +58,8 @@ export const useEditorShell = () => {
       ),
     requestReview,
     withdraw,
+    versionTarget,
+    publishNewVersion,
     retry: () => {
       void saveNow();
     },
