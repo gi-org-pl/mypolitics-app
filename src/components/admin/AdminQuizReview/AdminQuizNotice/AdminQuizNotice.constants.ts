@@ -11,4 +11,5 @@ export const NOTICE_TEXTS: Record<AdminQuizNotice, MessageDescriptor> = {
   remove: msg`Quiz usunięty z publikacji. Nie przyjmuje już odpowiedzi.`,
   owner: msg`Autor przypisany.`,
   conflict: msg`Status quizu zmienił się w międzyczasie. Pokazujemy aktualny.`,
+  "editor-failed": msg`Nie udało się otworzyć quizu w edytorze. Spróbuj za chwilę.`,
 };

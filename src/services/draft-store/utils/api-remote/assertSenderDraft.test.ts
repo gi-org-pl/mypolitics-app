@@ -5,7 +5,7 @@ import { createApiReply } from "@/utils/vitest/api/createApiReply";
 import { routeRequests } from "@/utils/vitest/api/routeRequests";
 import { createAccountHttp } from "@/utils/vitest/auth/createAccountHttp";
 
-import { assertOwnedDraft } from "./assertOwnedDraft";
+import { assertSenderDraft } from "./assertSenderDraft";
 import { OwnershipError } from "./OwnershipError";
 
 const quiz = (
@@ -21,13 +21,54 @@ const quiz = (
 });
 
 const check = (reply: ReturnType<typeof createApiReply>) =>
-  assertOwnedDraft(
+  assertSenderDraft(
     createAccountHttp(routeRequests({ "GET /v1/account/me/surveys": reply })),
     "s1",
     "pl",
+    { accountId: "account-1", isAdmin: false },
   );
 
-describe("assertOwnedDraft()", () => {
+const review = (status: string, ownerAccountId: string | null = null) =>
+  createApiReply(200, {
+    ...quiz("s1", status as "DRAFT"),
+    type: "COMMUNITY",
+    tags: [],
+    ownerAccountId,
+    previousVersionId: null,
+  });
+
+const checkAsAdmin = (reply: ReturnType<typeof createApiReply>) =>
+  assertSenderDraft(
+    createAccountHttp(routeRequests({ "GET /v1/survey/s1/review": reply })),
+    "s1",
+    "pl",
+    { accountId: "account-1", isAdmin: true },
+  );
+
+describe("assertSenderDraft()", () => {
+  describe("given an admin session", () => {
+    it.each([
+      ["a draft with no owner", review("DRAFT")],
+      ["a draft the admin owns", review("DRAFT", "account-1")],
+    ])("resolves for %s", async (_, reply) => {
+      await expect(checkAsAdmin(reply)).resolves.toBeUndefined();
+    });
+
+    it.each([
+      ["a draft of another account", review("DRAFT", "account-2")],
+      ["a survey in review", review("READY_FOR_REVIEW")],
+      ["a survey the API does not have", createApiReply(404)],
+    ])("rejects with an ownership error for %s", async (_, reply) => {
+      await expect(checkAsAdmin(reply)).rejects.toBeInstanceOf(OwnershipError);
+    });
+
+    it("rejects with a failure of its own when the survey cannot be read", async () => {
+      await expect(checkAsAdmin(createApiError("ERR_NETWORK"))).rejects.toThrow(
+        "The new survey could not be read",
+      );
+    });
+  });
+
   describe("given a survey that is the person's draft", () => {
     it("resolves", async () => {
       await expect(

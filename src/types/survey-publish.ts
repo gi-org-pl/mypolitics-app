@@ -1,3 +1,4 @@
+import type { VersionTarget } from "@/types/draft-store";
 import type { QuizDraft } from "@/types/quiz-draft";
 
 // The requests that build a quiz's copy on the API (mypolitics-survey-producer-api),
@@ -137,17 +138,23 @@ export interface PublicationLinks {
 
 export type RemoteError =
   | "signed-out" // no session, or the account could not be read
-  | "admin" // the editor never writes surveys as an admin (see the remote)
   | "forbidden" // the API refuses this account (403)
   | "language" // the quiz has a language the API does not have
   | "not-draft" // the API copy is not in the status the change starts from
   | "in-use" // an orientation or a category to remove is still used on the API
+  | "source-changed" // the quiz to replace is no longer published, or has another owner
+  | "languages-changed" // the draft's languages are not those of the quiz it replaces
   | "refused" // the API rejected a request (validation, policy)
   | "unreachable"; // no answer, a timeout, a server error
 
 export type RemoteResult<T> =
   | { ok: true; value: T }
-  | { ok: false; error: RemoteError; link?: PublicationLink }; // `link`: what is left of a send that broke off
+  | {
+      ok: false;
+      error: RemoteError;
+      link?: PublicationLink; // what is left of a send that broke off
+      ownerAssigned?: true; // a new version failed after the admin became the quiz's owner
+    };
 
 export interface RemoteStatus {
   surveyId: string;
@@ -164,6 +171,20 @@ export interface DraftRemote {
     link?: PublicationLink,
   ): Promise<RemoteResult<PublicationLink>>; // write or update the copy, then READY_FOR_REVIEW
   withdraw(link: PublicationLink): Promise<RemoteResult<PublicationLink>>; // READY_FOR_REVIEW -> DRAFT
-  statuses(): Promise<RemoteResult<RemoteStatus[]>>; // the account's surveys
+  // The statuses of the given copies the session can read: the account's
+  // own surveys, and for an admin session also the copies it sent without
+  // an owner.
+  statuses(surveyIds: string[]): Promise<RemoteResult<RemoteStatus[]>>;
   remove(link: PublicationLink): Promise<RemoteResult<void>>; // a copy that is a draft or sent back
+  // The published quiz a draft read from it can replace, for this session
+  // (an admin session only); nothing otherwise.
+  versionTarget(sourceSurveyId: string): Promise<VersionTarget | undefined>;
+  // Makes a new version of that quiz and brings it to the draft: its owner
+  // first when it has none, then the version, then READY_FOR_REVIEW, and
+  // PUBLISHED for a reviewer - every step with the reason.
+  publishVersion(
+    draft: QuizDraft,
+    sourceSurveyId: string,
+    reason: string,
+  ): Promise<RemoteResult<PublicationLink>>;
 }

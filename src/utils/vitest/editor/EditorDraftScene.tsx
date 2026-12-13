@@ -41,6 +41,7 @@ export const EditorDraftScene = ({
             reload: async () => undefined,
             requestReview: async () => true,
             withdraw: async () => true,
+            publishNewVersion: async () => ({ ok: false, error: "remote" }),
             store,
           }}
         >

@@ -59,6 +59,8 @@ const PAYLOAD: SurveyPayload = {
   ],
 };
 
+const CREATOR = { accountId: "account-1", isAdmin: false };
+
 const owned = (status: string, id = "api-survey") => [
   {
     id,
@@ -94,6 +96,14 @@ const setup = ({
       return createApiReply(200, surveyAnswer)(config);
     if (route === "GET /v1/account/me/surveys")
       return createApiReply(200, ownedList)(config);
+    if (route === "GET /v1/survey/api-survey/review")
+      return createApiReply(200, {
+        ...owned("DRAFT")[0],
+        type: "COMMUNITY",
+        tags: [],
+        ownerAccountId: null,
+        previousVersionId: null,
+      })(config);
     if (route.startsWith("POST /v1/survey/api-survey/result-sections"))
       return createApiReply(200, { id: `api-section-${(sectionCount += 1)}` })(
         config,
@@ -114,6 +124,7 @@ describe("writeSurveyCopy()", () => {
 
       await writeSurveyCopy(http, "d1", PAYLOAD, {
         createId,
+        sender: CREATOR,
         onProgress: vi.fn(),
       });
 
@@ -130,6 +141,7 @@ describe("writeSurveyCopy()", () => {
 
       const link = await writeSurveyCopy(http, "d1", PAYLOAD, {
         createId,
+        sender: CREATOR,
         onProgress: vi.fn(),
       });
 
@@ -159,7 +171,11 @@ describe("writeSurveyCopy()", () => {
       const { http, createId } = setup();
 
       await expect(
-        writeSurveyCopy(http, "d1", PAYLOAD, { createId, onProgress: vi.fn() }),
+        writeSurveyCopy(http, "d1", PAYLOAD, {
+          createId,
+          onProgress: vi.fn(),
+          sender: CREATOR,
+        }),
       ).resolves.toMatchObject({
         draftId: "d1",
         surveyId: "api-survey",
@@ -175,12 +191,34 @@ describe("writeSurveyCopy()", () => {
       const { http, createId } = setup();
       const onProgress = vi.fn();
 
-      await writeSurveyCopy(http, "d1", PAYLOAD, { createId, onProgress });
+      await writeSurveyCopy(http, "d1", PAYLOAD, {
+        createId,
+        onProgress,
+        sender: CREATOR,
+      });
 
       expect(onProgress).toHaveBeenCalledTimes(1);
       expect(onProgress).toHaveBeenCalledWith(
         expect.objectContaining({ surveyId: "api-survey", sent: null }),
       );
+    });
+  });
+
+  describe("given an admin session", () => {
+    it("checks the new survey by its id, as it has no owner, and goes on", async () => {
+      const { http, requests, createId } = setup({ ownedList: [] });
+
+      await writeSurveyCopy(http, "d1", PAYLOAD, {
+        createId,
+        onProgress: vi.fn(),
+        sender: { accountId: "account-1", isAdmin: true },
+      });
+
+      expect(requests.map(({ route }) => route).slice(0, 3)).toEqual([
+        "POST /v1/survey",
+        "GET /v1/survey/api-survey/review",
+        "POST /v1/survey/api-survey/axis",
+      ]);
     });
   });
 
@@ -194,6 +232,7 @@ describe("writeSurveyCopy()", () => {
 
       const link = await writeSurveyCopy(http, "d1", PAYLOAD, {
         createId,
+        sender: CREATOR,
         previous,
         onProgress: vi.fn(),
       });
@@ -211,7 +250,11 @@ describe("writeSurveyCopy()", () => {
       const onProgress = vi.fn();
 
       await expect(
-        writeSurveyCopy(http, "d1", PAYLOAD, { createId, onProgress }),
+        writeSurveyCopy(http, "d1", PAYLOAD, {
+          createId,
+          onProgress,
+          sender: CREATOR,
+        }),
       ).rejects.toBeInstanceOf(OwnershipError);
       expect(onProgress).toHaveBeenCalledTimes(1);
       expect(requests.map(({ route }) => route)).toEqual([
@@ -227,7 +270,11 @@ describe("writeSurveyCopy()", () => {
       const onProgress = vi.fn();
 
       await expect(
-        writeSurveyCopy(http, "d1", PAYLOAD, { createId, onProgress }),
+        writeSurveyCopy(http, "d1", PAYLOAD, {
+          createId,
+          onProgress,
+          sender: CREATOR,
+        }),
       ).rejects.toThrow();
       expect(onProgress).not.toHaveBeenCalled();
     });
@@ -238,7 +285,11 @@ describe("writeSurveyCopy()", () => {
       const { http, createId } = setup({ surveyAnswer: {} });
 
       await expect(
-        writeSurveyCopy(http, "d1", PAYLOAD, { createId, onProgress: vi.fn() }),
+        writeSurveyCopy(http, "d1", PAYLOAD, {
+          createId,
+          onProgress: vi.fn(),
+          sender: CREATOR,
+        }),
       ).rejects.toThrow();
     });
   });
@@ -251,7 +302,11 @@ describe("writeSurveyCopy()", () => {
       const onProgress = vi.fn();
 
       await expect(
-        writeSurveyCopy(http, "d1", PAYLOAD, { createId, onProgress }),
+        writeSurveyCopy(http, "d1", PAYLOAD, {
+          createId,
+          onProgress,
+          sender: CREATOR,
+        }),
       ).rejects.toThrow();
       expect(onProgress).toHaveBeenCalledTimes(1);
     });

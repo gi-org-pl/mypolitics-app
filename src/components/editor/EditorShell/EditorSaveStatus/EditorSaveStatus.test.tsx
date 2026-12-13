@@ -104,17 +104,13 @@ describe("<EditorSaveStatus />", () => {
     });
   });
 
-  describe.each([
-    ["signed-out", "Nie wysłano: zaloguj się, żeby wysłać quiz do sprawdzenia"],
-    [
-      "admin-account",
-      "Nie wysłano: administrator zalogowany przez Google nie wysyła quizów - zaloguj się hasłem, żeby wysłać quiz do sprawdzenia",
-    ],
-  ] as const)("given a send refused for the account (%s)", (error, text) => {
+  describe("given a send refused for the account (signed-out)", () => {
     it("says why", () => {
-      renderStatus({ error });
+      renderStatus({ error: "signed-out" });
 
-      expect(screen.getByRole("status")).toHaveTextContent(text);
+      expect(screen.getByRole("status")).toHaveTextContent(
+        "Nie wysłano: zaloguj się, żeby wysłać quiz do sprawdzenia",
+      );
     });
   });
 

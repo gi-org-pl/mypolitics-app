@@ -6,4 +6,7 @@ export interface AdminQuizReviewHeaderProps {
   isPublic?: boolean; // undefined when the API does not say
   canAssignOwner?: boolean; // an admin may assign the author; off by default
   onOpen: (dialog: AdminQuizDialog) => void;
+  // Opens the quiz in the editor; without it there is no such button.
+  onOpenInEditor?: () => void;
+  isOpeningInEditor?: boolean;
 }

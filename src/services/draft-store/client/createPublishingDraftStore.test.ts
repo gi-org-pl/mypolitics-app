@@ -53,6 +53,8 @@ const createRemote = () => ({
   remove: vi
     .fn<DraftRemote["remove"]>()
     .mockResolvedValue({ ok: true, value: undefined }),
+  versionTarget: vi.fn<DraftRemote["versionTarget"]>(),
+  publishVersion: vi.fn<DraftRemote["publishVersion"]>(),
 });
 
 const failure = (
@@ -158,7 +160,6 @@ describe("createPublishingDraftStore()", () => {
       ["forbidden", "remote"],
       ["language", "unsupported-language"],
       ["signed-out", "signed-out"],
-      ["admin", "admin-account"],
       ["in-use", "in-use"],
     ] as const)(
       "answers %s as %s and leaves the draft a draft",
@@ -394,6 +395,189 @@ describe("createPublishingDraftStore()", () => {
     });
   });
 
+  describe("readVersionTarget()", () => {
+    const TARGET = { surveyId: "live", needsOwner: true, publishes: true };
+    const fromApi = async (
+      local: ReturnType<typeof createMemoryDraftStore>,
+    ) => {
+      const loaded = await local.load(DRAFT_ID);
+
+      if (!loaded.ok) throw new Error("no draft");
+      await local.save(
+        {
+          ...loaded.draft,
+          source: { kind: "api", ref: "live", importedAt: "2026-12-13" },
+        },
+        loaded.draft.revision,
+      );
+    };
+
+    it("asks the API about the quiz a draft read from it was read from", async () => {
+      const { store, local, remote } = await setup();
+      await fromApi(local);
+      remote.versionTarget.mockResolvedValue(TARGET);
+
+      await expect(store.readVersionTarget?.(DRAFT_ID)).resolves.toEqual(
+        TARGET,
+      );
+      expect(remote.versionTarget).toHaveBeenCalledWith("live");
+    });
+
+    it("gives nothing for a draft with a copy of its own, or not read from the API", async () => {
+      const { store, local, remote, map } = await setup();
+
+      await expect(
+        store.readVersionTarget?.(DRAFT_ID),
+      ).resolves.toBeUndefined();
+
+      await fromApi(local);
+      map.set(DRAFT_ID, link({ status: "draft" }));
+
+      await expect(
+        store.readVersionTarget?.(DRAFT_ID),
+      ).resolves.toBeUndefined();
+      expect(remote.versionTarget).not.toHaveBeenCalled();
+    });
+
+    it("gives nothing when the API cannot say", async () => {
+      const { store, local, remote } = await setup();
+      await fromApi(local);
+      remote.versionTarget.mockRejectedValue(new Error("network"));
+
+      await expect(
+        store.readVersionTarget?.(DRAFT_ID),
+      ).resolves.toBeUndefined();
+    });
+  });
+
+  describe("publishNewVersion()", () => {
+    const fromApi = async (
+      local: ReturnType<typeof createMemoryDraftStore>,
+    ) => {
+      const loaded = await local.load(DRAFT_ID);
+
+      if (!loaded.ok) throw new Error("no draft");
+      const saved = await local.save(
+        {
+          ...loaded.draft,
+          source: { kind: "api", ref: "live", importedAt: "2026-12-13" },
+        },
+        loaded.draft.revision,
+      );
+
+      return saved.ok ? saved.revision : -1;
+    };
+
+    it("replaces the quiz, links the draft to the version and makes it wait", async () => {
+      const { store, local, remote, map } = await setup();
+      const revision = await fromApi(local);
+      const version = link({ surveyId: "v2", status: "approved" });
+      remote.publishVersion.mockResolvedValue({ ok: true, value: version });
+
+      await expect(
+        store.publishNewVersion?.(DRAFT_ID, revision, "Nowe pytania"),
+      ).resolves.toEqual({
+        ok: true,
+        revision: revision + 1,
+        surveyId: "v2",
+        status: "approved",
+      });
+      expect(remote.publishVersion).toHaveBeenCalledWith(
+        expect.objectContaining({ id: DRAFT_ID }),
+        "live",
+        "Nowe pytania",
+      );
+      expect(map.get(DRAFT_ID)).toBe(version);
+      expect(await loadStatus(local)).toBe("in_review");
+
+      const opened = await store.load(DRAFT_ID);
+
+      expect(opened.ok && opened.draft.status).toBe("approved");
+    });
+
+    it.each([
+      ["source-changed", "source-changed"],
+      ["languages-changed", "languages-changed"],
+      ["signed-out", "signed-out"],
+      ["unreachable", "remote"],
+    ] as const)(
+      "answers %s as %s and leaves the draft as it was",
+      async (error, expected) => {
+        const { store, local, remote, map } = await setup();
+        const revision = await fromApi(local);
+        remote.publishVersion.mockResolvedValue(failure(error));
+
+        await expect(
+          store.publishNewVersion?.(DRAFT_ID, revision, "Powód"),
+        ).resolves.toEqual({ ok: false, error: expected });
+        expect(map.has(DRAFT_ID)).toBe(false);
+        expect(await loadStatus(local)).toBe("draft");
+      },
+    );
+
+    it("passes on that the admin became the quiz's owner before the failure", async () => {
+      const { store, local, remote } = await setup();
+      const revision = await fromApi(local);
+      remote.publishVersion.mockResolvedValue({
+        ok: false,
+        error: "unreachable",
+        ownerAssigned: true,
+      });
+
+      await expect(
+        store.publishNewVersion?.(DRAFT_ID, revision, "Powód"),
+      ).resolves.toEqual({ ok: false, error: "remote", ownerAssigned: true });
+    });
+
+    it("refuses a stale revision, a draft not read from the API and one that waits", async () => {
+      const { store, local, remote } = await setup();
+
+      await expect(
+        store.publishNewVersion?.(DRAFT_ID, 0, "Powód"),
+      ).resolves.toEqual({ ok: false, error: "remote" });
+
+      const revision = await fromApi(local);
+
+      await expect(
+        store.publishNewVersion?.(DRAFT_ID, revision - 1, "Powód"),
+      ).resolves.toEqual({ ok: false, error: "conflict" });
+
+      await local.requestReview(DRAFT_ID, revision);
+
+      await expect(
+        store.publishNewVersion?.(DRAFT_ID, revision + 1, "Powód"),
+      ).resolves.toEqual({ ok: false, error: "in-review" });
+      await expect(
+        store.publishNewVersion?.("missing", 0, "Powód"),
+      ).resolves.toEqual({ ok: false, error: "not-found" });
+      expect(remote.publishVersion).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("readPublication()", () => {
+    it("gives the copy of a sent draft as this browser knows it", async () => {
+      const { store, remote, map } = await setup({ isSent: true });
+      map.set(DRAFT_ID, link({ surveyId: "s1", status: "in_review" }));
+
+      await expect(store.readPublication?.(DRAFT_ID)).resolves.toEqual({
+        surveyId: "s1",
+        isPublic: false,
+        status: "in_review",
+      });
+      expect(remote.statuses).not.toHaveBeenCalled();
+    });
+
+    it("gives nothing for a draft never sent, or a link that cannot be read", async () => {
+      const { store, links } = await setup();
+
+      await expect(store.readPublication?.(DRAFT_ID)).resolves.toBeUndefined();
+
+      links.get.mockRejectedValue(new Error("storage"));
+
+      await expect(store.readPublication?.(DRAFT_ID)).resolves.toBeUndefined();
+    });
+  });
+
   describe("list()", () => {
     it("does not ask the API when no draft was sent", async () => {
       const { store, remote } = await setup();
@@ -405,12 +589,13 @@ describe("createPublishingDraftStore()", () => {
       expect(remote.statuses).not.toHaveBeenCalled();
     });
 
-    it("shows the copy of a sent draft", async () => {
-      const { store, map } = await setup({ isSent: true });
+    it("shows the copy of a sent draft, asking for the status of that copy", async () => {
+      const { store, remote, map } = await setup({ isSent: true });
       map.set(DRAFT_ID, link({ surveyId: "s1" }));
 
       const [summary] = await store.list();
 
+      expect(remote.statuses).toHaveBeenCalledWith(["s1"]);
       expect(summary).toMatchObject({
         status: "in_review",
         publication: { surveyId: "s1", isPublic: false },

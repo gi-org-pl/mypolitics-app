@@ -55,6 +55,7 @@ const setup = (orientationId?: string, draft = createTestDraft()) => {
           reload: async () => undefined,
           requestReview: async () => true,
           withdraw: async () => true,
+          publishNewVersion: async () => ({ ok: false, error: "remote" }),
           store: createMemoryDraftStore(),
         }}
       >

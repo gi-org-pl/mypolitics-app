@@ -75,12 +75,16 @@ export const EditorShell = ({ panels }: EditorShellProps) => {
             blockingCount={shell.blockingCount}
             onRequestReview={shell.requestReview}
             onWithdraw={shell.withdraw}
+            versionTarget={shell.versionTarget}
+            onVersionTargetStale={shell.reloadVersionTarget}
+            onPublishVersion={shell.publishNewVersion}
           />
         </div>
       </section>
       <ReviewBanner
         status={shell.draft.status}
         note={shell.draft.review?.note}
+        moderationPath={shell.moderationPath}
       />
       <EditorLocalNotice onExport={shell.exportDraft} />
       <EditorTabs

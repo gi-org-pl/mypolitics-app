@@ -1,4 +1,5 @@
 import type { DraftStoreError } from "@/types/draft-store";
+import type { OwnedQuizStatus } from "@/types/my-quizzes";
 import type { PublicationStatus } from "@/types/survey-publish";
 
 // The browser database that keeps quiz drafts and their images, and the
@@ -52,6 +53,18 @@ export const SURVEY_WRITE_ENDPOINTS = {
 // opens with the status it knew: shorter than a write, which may be slow.
 export const PUBLICATION_STATUS_TIMEOUT_MS = 5000;
 
+// The API's review statuses in the editor's words. "approved" is the API's
+// PUBLISHED: the word links stored before the API renamed it keep.
+export const PUBLICATION_STATUSES_BY_API_STATUS = {
+  DRAFT: "draft",
+  READY_FOR_REVIEW: "in_review",
+  BACK_FOR_FIXES: "back_for_fixes",
+  PUBLISHED: "approved",
+  NEWER_VERSION_PUBLISHED: "replaced",
+  REJECTED: "rejected",
+  REMOVED: "removed",
+} as const satisfies Record<OwnedQuizStatus, PublicationStatus>;
+
 // The statuses of an API copy its owner can still change: a send updates
 // such a copy in place. Any other copy is left as it is and the next send
 // writes a new survey.
@@ -82,6 +95,5 @@ export const DRAFT_KEPT_ERRORS: readonly DraftStoreError[] = [
   "remote",
   "unsupported-language",
   "signed-out",
-  "admin-account",
   "in-use",
 ];

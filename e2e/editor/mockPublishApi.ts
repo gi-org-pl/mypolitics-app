@@ -3,11 +3,12 @@ import type { Page, Route } from "@playwright/test";
 import { MOCK_ACCOUNT } from "../account/mockAuthApi";
 
 // The API as the editor's send for review meets it, answered in the browser:
-// the session, the account's list of quizzes, and the survey writes. A
-// survey the editor makes is the person's draft, as the API makes a
-// creator's new survey, and takes the writes that update it in place
-// (orientations, categories, questions, their order). Every write is
-// recorded. Fictional account.
+// the session, the account's list of quizzes, the review read of a survey,
+// and the survey writes. A survey the editor makes is the person's draft, as
+// the API makes a creator's new survey - or, from an admin session, a draft
+// with no owner, which the account's list leaves out - and takes the writes
+// that update it in place (orientations, categories, questions, their
+// order). Every write is recorded. Fictional account.
 export const SURVEY_ID = "5a0e7c1b-3d2f-4e6a-9b8c-0000000000f1";
 
 export interface PublishApiMock {
@@ -48,7 +49,12 @@ export const mockPublishApi = async (
   let roles = initialRoles;
   const writes: PublishApiMock["writes"] = [];
   let survey:
-    | { status: string; reviewNote: string | null; title: string }
+    | {
+        status: string;
+        reviewNote: string | null;
+        title: string;
+        ownerAccountId: string | null;
+      }
     | undefined;
   let sections = 0;
 
@@ -67,7 +73,7 @@ export const mockPublishApi = async (
       return answer(
         route,
         200,
-        survey
+        survey?.ownerAccountId
           ? [
               {
                 id: SURVEY_ID,
@@ -88,10 +94,31 @@ export const mockPublishApi = async (
       if (failSurvey) return answer(route, 500, { statusCode: 500 });
 
       const { title } = request.postDataJSON() as { title: { pl: string } };
-      survey = { status: "DRAFT", reviewNote: null, title: title.pl };
+      survey = {
+        status: "DRAFT",
+        reviewNote: null,
+        title: title.pl,
+        ownerAccountId: roles.includes("ADMIN") ? null : MOCK_ACCOUNT.id,
+      };
 
       return answer(route, 201, { id: SURVEY_ID });
     }
+    if (method === "GET" && path === `/survey/${SURVEY_ID}/review` && survey)
+      return roles.includes("ADMIN")
+        ? answer(route, 200, {
+            id: SURVEY_ID,
+            title: survey.title,
+            type: "COMMUNITY",
+            status: survey.status,
+            isPublic: false,
+            tags: [],
+            slugs: [],
+            ownerAccountId: survey.ownerAccountId,
+            previousVersionId: null,
+            reviewNote: survey.reviewNote,
+            createdAt: "2026-12-06T09:00:00.000Z",
+          })
+        : answer(route, 403, { statusCode: 403, message: "Forbidden" });
     if (method === "POST" && path.endsWith("/axis"))
       return answer(route, 201, request.postDataJSON());
     if (method === "POST" && path.endsWith("/result-sections")) {

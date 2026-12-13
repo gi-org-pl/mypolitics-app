@@ -205,12 +205,12 @@ test.describe("Feature: Sending a draft to the API for review", () => {
     });
   });
 
-  test("Scenario: An admin's draft is never written to the API", async ({
+  test("Scenario: An admin sends a draft that gets no owner and finds it in the moderation panel", async ({
     page,
   }) => {
     const api = await mockPublishApi(page, { roles: ["CREATOR", "ADMIN"] });
 
-    await test.step("Given a signed-in admin with a ready draft", async () => {
+    await test.step("Given an admin signed in with Google with a ready draft", async () => {
       await openReadyDraft(page);
     });
 
@@ -218,14 +218,27 @@ test.describe("Feature: Sending a draft to the API for review", () => {
       await sendForReview(page);
     });
 
-    await test.step("Then the line says an admin's account does not send, the draft stays a draft and the API got nothing", async () => {
-      await expect(
-        page.getByText(
-          "Nie wysłano: administrator zalogowany przez Google nie wysyła quizów - zaloguj się hasłem, żeby wysłać quiz do sprawdzenia",
+    await test.step("Then the API holds the quiz in review and the banner links to it in the moderation panel", async () => {
+      await expect(page.getByText("Quiz czeka na sprawdzenie")).toBeVisible();
+      expect(writesTo(api.writes, "POST", "/survey")).toHaveLength(1);
+      expect(
+        writesTo(api.writes, "PUT", `/survey/${SURVEY_ID}/status`).map(
+          ({ body }) => body,
         ),
-      ).toBeVisible();
+      ).toEqual([{ status: "READY_FOR_REVIEW" }]);
+      await expect(
+        page.getByRole("link", { name: "Otwórz w panelu moderacji" }),
+      ).toHaveAttribute("href", `/admin/quizzes/${SURVEY_ID}`);
+    });
+
+    await test.step("When the page opens again after a reviewer sent the quiz back", async () => {
+      api.setStatus("BACK_FOR_FIXES", REVIEW_NOTE);
+      await page.reload();
+    });
+
+    await test.step("Then the draft reads the status of a quiz no account owns and shows the note", async () => {
+      await expect(page.getByText(REVIEW_NOTE)).toBeVisible();
       await expect(titleField(page)).not.toHaveAttribute("readonly", "");
-      expect(api.writes).toEqual([]);
     });
   });
 

@@ -16,5 +16,11 @@ msgstr "Notes from the review"
 msgid "Quiz czeka na sprawdzenie"
 msgstr "The quiz is waiting for review"
 
+msgid "Quiz opublikowany"
+msgstr "The quiz is published"
+
+msgid "Otwórz w panelu moderacji"
+msgstr "Open in the moderation panel"
+
 msgid "Czeka na sprawdzenie. Edycja wróci po wycofaniu."
 msgstr "Waiting for review. Editing comes back once you withdraw it."
