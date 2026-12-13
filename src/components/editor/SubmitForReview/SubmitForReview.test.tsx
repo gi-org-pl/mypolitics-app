@@ -1,3 +1,5 @@
+import { i18n } from "@lingui/core";
+import { I18nProvider } from "@lingui/react";
 import { act, fireEvent, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
@@ -153,6 +155,47 @@ describe("<SubmitForReview />", () => {
       });
 
       expect(onPublishVersion).toHaveBeenCalledWith("Nowe pytania");
+    });
+
+    it("keeps the dialog and its words when a failed try makes the target go", async () => {
+      const onVersionTargetStale = vi.fn();
+      const onPublishVersion = vi.fn(async () => ({
+        ok: false as const,
+        error: "source-changed" as const,
+      }));
+      const props = {
+        status: "draft" as const,
+        blockingCount: 0,
+        onRequestReview: vi.fn(async () => true),
+        onWithdraw: vi.fn(async () => true),
+        onPublishVersion,
+        onVersionTargetStale,
+      };
+      const { rerender } = renderWithI18n(
+        <SubmitForReview {...props} versionTarget={versionTarget} />,
+      );
+
+      fireEvent.click(
+        screen.getByRole("button", { name: "Opublikuj nową wersję" }),
+      );
+      fireEvent.change(screen.getByRole("textbox", { name: "Uzasadnienie" }), {
+        target: { value: "Powód" },
+      });
+      await act(async () => {
+        fireEvent.click(screen.getByRole("button", { name: "Opublikuj" }));
+      });
+      rerender(
+        <I18nProvider i18n={i18n}>
+          <SubmitForReview {...props} versionTarget={undefined} />
+        </I18nProvider>,
+      );
+
+      expect(onVersionTargetStale).toHaveBeenCalledTimes(1);
+      expect(
+        screen.getByText(
+          "Quiz zmienił się w międzyczasie: nie jest już opublikowany albo ma innego autora.",
+        ),
+      ).toBeVisible();
     });
 
     it("shows only the send without a way to publish the version", () => {

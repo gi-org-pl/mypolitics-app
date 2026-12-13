@@ -50,7 +50,13 @@ export type NewVersionResult =
       surveyId: string; // the new version
       status: PublicationStatus; // "approved" when published at once
     }
-  | { ok: false; error: DraftStoreError };
+  | {
+      ok: false;
+      error: DraftStoreError;
+      // The step before the failure made the admin the quiz's owner, and
+      // that stays.
+      ownerAssigned?: true;
+    };
 
 export type DraftLoadResult =
   | { ok: true; draft: QuizDraft }

@@ -138,7 +138,11 @@ export const createPublishingDraftStore = (
       );
 
       if (!sent.ok)
-        return { ok: false, error: SEND_ERRORS[sent.error] ?? "remote" };
+        return {
+          ok: false,
+          error: SEND_ERRORS[sent.error] ?? "remote",
+          ...(sent.ownerAssigned && { ownerAssigned: true }),
+        };
 
       await links.put(sent.value);
 

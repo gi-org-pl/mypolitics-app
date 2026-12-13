@@ -515,6 +515,20 @@ describe("createPublishingDraftStore()", () => {
       },
     );
 
+    it("passes on that the admin became the quiz's owner before the failure", async () => {
+      const { store, local, remote } = await setup();
+      const revision = await fromApi(local);
+      remote.publishVersion.mockResolvedValue({
+        ok: false,
+        error: "unreachable",
+        ownerAssigned: true,
+      });
+
+      await expect(
+        store.publishNewVersion?.(DRAFT_ID, revision, "Powód"),
+      ).resolves.toEqual({ ok: false, error: "remote", ownerAssigned: true });
+    });
+
     it("refuses a stale revision, a draft not read from the API and one that waits", async () => {
       const { store, local, remote } = await setup();
 

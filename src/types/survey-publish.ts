@@ -149,7 +149,12 @@ export type RemoteError =
 
 export type RemoteResult<T> =
   | { ok: true; value: T }
-  | { ok: false; error: RemoteError; link?: PublicationLink }; // `link`: what is left of a send that broke off
+  | {
+      ok: false;
+      error: RemoteError;
+      link?: PublicationLink; // what is left of a send that broke off
+      ownerAssigned?: true; // a new version failed after the admin became the quiz's owner
+    };
 
 export interface RemoteStatus {
   surveyId: string;

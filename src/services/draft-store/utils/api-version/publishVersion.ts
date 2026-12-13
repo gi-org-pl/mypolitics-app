@@ -43,7 +43,8 @@ const fromAdmin = ({ kind }: AdminFailure): RemoteError => {
 };
 
 // Replaces a published quiz with a draft read from it, as an admin session:
-// 1. the quiz is read again - still published, with no owner or the admin's;
+// 1. the quiz is read again - still published, with no owner or the admin's,
+//    and in the draft's languages (a version cannot change them);
 // 2. with no owner, the admin becomes it (PUT /v1/survey/:id/owner) - only an
 //    owner may start a new version;
 // 3. the new version is started (POST /v1/survey/:id/edit), or the one in
@@ -55,7 +56,9 @@ const fromAdmin = ({ kind }: AdminFailure): RemoteError => {
 // The reason goes with the owner and the publication. A draft whose
 // languages are not the quiz's is refused before anything is written.
 // What was done before a failed step stays: a second try takes the version
-// in progress and brings it to the draft.
+// in progress and brings it to the draft. A failure after the owner step
+// says so (`ownerAssigned`), so the admin learns that the quiz is theirs
+// now.
 export const publishVersion = async (
   http: AxiosInstance,
   account: Pick<Account, "id" | "roles">,
@@ -80,6 +83,18 @@ export const publishVersion = async (
   )
     return fail("source-changed");
 
+  const published = await readSurveyFromApi(sourceSurveyId, read);
+
+  if (!published.ok) return fail("unreachable");
+
+  const publishedPayload = toSurveyPayload(published.draft);
+
+  if (
+    !publishedPayload.ok ||
+    needsNewSurvey(publishedPayload.payload, built.payload)
+  )
+    return fail("languages-changed");
+
   if (owner === undefined) {
     const assigned = await setSurveyOwner(
       http,
@@ -90,6 +105,37 @@ export const publishVersion = async (
 
     if (assigned.kind !== "assigned") return fail(fromAdmin(assigned));
   }
+
+  const result = await toVersion(
+    http,
+    account,
+    { draft, published: published.draft },
+    sourceSurveyId,
+    reason,
+    { createId, read },
+  );
+
+  if (!result.ok)
+    return owner === undefined ? { ...result, ownerAssigned: true } : result;
+
+  return {
+    ok: true,
+    value: { ...result.value, isPublic: review.item.isPublic },
+  };
+};
+
+// Steps 3 to 5, for a quiz the admin owns, read as `published`.
+const toVersion = async (
+  http: AxiosInstance,
+  account: Pick<Account, "roles">,
+  { draft, published }: { draft: QuizDraft; published: QuizDraft },
+  sourceSurveyId: string,
+  reason: string,
+  { createId, read }: VersionOptions,
+): Promise<RemoteResult<PublicationLink>> => {
+  const built = toSurveyPayload(draft);
+
+  if (!built.ok) return fail("language");
 
   const started = await startNewVersion(http, sourceSurveyId);
 
@@ -103,19 +149,11 @@ export const publishVersion = async (
     );
 
   const versionId = started.surveyId;
-  const [published, version] = await Promise.all([
-    readSurveyFromApi(sourceSurveyId, read),
-    readSurveyFromApi(versionId, read),
-  ]);
+  const version = await readSurveyFromApi(versionId, read);
 
-  if (!published.ok || !version.ok) return fail("unreachable");
+  if (!version.ok) return fail("unreachable");
 
-  const link = toVersionLink(
-    published.draft,
-    version.draft,
-    draft.id,
-    versionId,
-  );
+  const link = toVersionLink(published, version.draft, draft.id, versionId);
 
   if (!link?.sent) return fail("language");
   if (needsNewSurvey(link.sent, built.payload))
@@ -155,12 +193,5 @@ export const publishVersion = async (
       status = PUBLICATION_STATUSES_BY_API_STATUS[published.change.status];
   }
 
-  return {
-    ok: true,
-    value: {
-      ...updated,
-      status,
-      isPublic: review.item.isPublic,
-    },
-  };
+  return { ok: true, value: { ...updated, status } };
 };

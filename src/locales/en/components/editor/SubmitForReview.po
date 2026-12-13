@@ -10,6 +10,9 @@ msgstr ""
 #~ msgid "Na razie wysłanie zmienia stan quizu tylko w tej przeglądarce. Do sprawdzających quiz trafi, gdy pojawią się konta."
 #~ msgstr "For now, sending changes the quiz only in this browser. It will reach the reviewers once accounts arrive."
 
+msgid "Jesteś już autorem tego quizu."
+msgstr "You are the author of this quiz now."
+
 msgid "Opublikuj"
 msgstr "Publish"
 

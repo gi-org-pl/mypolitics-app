@@ -12,4 +12,5 @@ export interface SubmitForReviewProps {
   // reason; without both there is only the send.
   versionTarget?: VersionTarget;
   onPublishVersion?: (reason: string) => Promise<NewVersionResult>;
+  onVersionTargetStale?: () => void; // a try failed: the quiz may have changed
 }

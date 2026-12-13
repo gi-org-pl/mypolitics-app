@@ -16,3 +16,7 @@ export const VERSION_FAILURE_TEXTS: Partial<
 };
 
 export const VERSION_FAILED_TEXT = msg`Nie udało się. Spróbuj za chwilę.`;
+
+// Said before the failure when the step before it made the admin the quiz's
+// owner: that stays, and the next try skips it.
+export const OWNER_ASSIGNED_TEXT = msg`Jesteś już autorem tego quizu.`;

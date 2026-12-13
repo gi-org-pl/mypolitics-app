@@ -3,7 +3,11 @@ import { describe, expect, it } from "vitest";
 
 import { surveyToQuizDraft } from "@/services/draft-store/utils/api-import/surveyToQuizDraft";
 import type { QuizDraft } from "@/types/quiz-draft";
-import { type Survey, SurveyLoadStatus } from "@/types/survey";
+import {
+  type Survey,
+  type SurveyLoadResult,
+  SurveyLoadStatus,
+} from "@/types/survey";
 import { setCopyValue } from "@/utils/quiz-draft/operations/setCopyValue";
 import { identityQuiz } from "@/utils/running-state/identityQuiz.fixtures";
 import { createApiError } from "@/utils/vitest/api/createApiError";
@@ -176,8 +180,26 @@ describe("publishVersion()", () => {
     });
   });
 
+  describe("given a version the public API cannot read after the admin became the owner", () => {
+    it("is unreachable, and says the owner stays", async () => {
+      const { http } = setup();
+
+      await expect(
+        publishVersion(http, ADMIN, edited(), LIVE, "Powód", {
+          createId: () => "new-id",
+          read: async (id: string): Promise<SurveyLoadResult> =>
+            id === LIVE ? read(id) : { status: SurveyLoadStatus.Failed },
+        }),
+      ).resolves.toEqual({
+        ok: false,
+        error: "unreachable",
+        ownerAssigned: true,
+      });
+    });
+  });
+
   describe("given a draft whose languages are not the quiz's", () => {
-    it("is languages-changed before the version is written", async () => {
+    it("is languages-changed before anything is written", async () => {
       const { http, routes } = setup();
       const draft = edited();
 
@@ -187,7 +209,7 @@ describe("publishVersion()", () => {
           languages: { default: "pl", supported: ["pl", "en"] },
         }),
       ).resolves.toEqual({ ok: false, error: "languages-changed" });
-      expect(routes()).not.toContain(`PATCH /v1/survey/${VERSION_ID}`);
+      expect(routes()).toEqual([`GET /v1/survey/${LIVE}/review`]);
     });
   });
 
@@ -206,16 +228,49 @@ describe("publishVersion()", () => {
     });
   });
 
+  describe("given a refusal of the owner", () => {
+    it("is source-changed, with nothing done", async () => {
+      const { http } = setup({
+        [`PUT /v1/survey/${LIVE}/owner`]: createApiReply(403),
+      });
+
+      await expect(run(http)).resolves.toEqual({
+        ok: false,
+        error: "source-changed",
+      });
+    });
+  });
+
   describe.each([
-    ["the owner", `PUT /v1/survey/${LIVE}/owner`, "source-changed"],
     ["the new version", `POST /v1/survey/${LIVE}/edit`, "source-changed"],
     ["a write of the version", `PATCH /v1/survey/${VERSION_ID}`, "forbidden"],
     ["the send", `PUT /v1/survey/${VERSION_ID}/status`, "refused"],
-  ])("given a refusal of %s", (_, route, error) => {
-    it(`is ${error}`, async () => {
-      const { http } = setup({ [route]: createApiReply(403) });
+  ])(
+    "given a refusal of %s after the admin became the owner",
+    (_, route, error) => {
+      it(`is ${error}, and says the owner stays`, async () => {
+        const { http } = setup({ [route]: createApiReply(403) });
 
-      await expect(run(http)).resolves.toEqual({ ok: false, error });
+        await expect(run(http)).resolves.toEqual({
+          ok: false,
+          error,
+          ownerAssigned: true,
+        });
+      });
+    },
+  );
+
+  describe("given a refusal of the new version of a quiz the admin owned already", () => {
+    it("says nothing of an owner", async () => {
+      const { http } = setup({
+        [`GET /v1/survey/${LIVE}/review`]: review("PUBLISHED", ADMIN.id),
+        [`POST /v1/survey/${LIVE}/edit`]: createApiReply(403),
+      });
+
+      await expect(run(http)).resolves.toEqual({
+        ok: false,
+        error: "source-changed",
+      });
     });
   });
 
@@ -246,8 +301,8 @@ describe("publishVersion()", () => {
   });
 
   describe("given a quiz the public API cannot read", () => {
-    it("is unreachable", async () => {
-      const { http } = setup();
+    it("is unreachable, before anything is written", async () => {
+      const { http, routes } = setup();
 
       await expect(
         publishVersion(http, ADMIN, edited(), LIVE, "Powód", {
@@ -255,6 +310,7 @@ describe("publishVersion()", () => {
           read: async () => ({ status: SurveyLoadStatus.Failed }),
         }),
       ).resolves.toEqual({ ok: false, error: "unreachable" });
+      expect(routes()).toEqual([`GET /v1/survey/${LIVE}/review`]);
     });
   });
 });

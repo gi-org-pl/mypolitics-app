@@ -1,4 +1,4 @@
-import { renderHook, waitFor } from "@testing-library/react";
+import { act, renderHook, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import type { VersionTarget } from "@/types/draft-store";
@@ -19,7 +19,9 @@ const FROM_API: Pick<QuizDraft, "id" | "status" | "source"> = {
 };
 
 const storeWith = (target?: VersionTarget) => ({
-  readVersionTarget: vi.fn(async (_id: string) => target),
+  readVersionTarget: vi.fn(
+    async (_id: string): Promise<VersionTarget | undefined> => target,
+  ),
 });
 
 describe("useVersionTarget()", () => {
@@ -28,7 +30,7 @@ describe("useVersionTarget()", () => {
       const store = storeWith(TARGET);
       const { result } = renderHook(() => useVersionTarget(store, FROM_API));
 
-      await waitFor(() => expect(result.current).toEqual(TARGET));
+      await waitFor(() => expect(result.current.target).toEqual(TARGET));
       expect(store.readVersionTarget).toHaveBeenCalledWith("d1");
     });
 
@@ -45,10 +47,10 @@ describe("useVersionTarget()", () => {
         { initialProps: { draft: FROM_API } },
       );
 
-      await waitFor(() => expect(result.current).toEqual(TARGET));
+      await waitFor(() => expect(result.current.target).toEqual(TARGET));
       rerender({ draft: { ...FROM_API, id: "d2" } });
 
-      expect(result.current).toBeUndefined();
+      expect(result.current.target).toBeUndefined();
     });
 
     it("gives nothing when the store cannot say", async () => {
@@ -60,7 +62,7 @@ describe("useVersionTarget()", () => {
       const { result } = renderHook(() => useVersionTarget(store, FROM_API));
 
       await waitFor(() => expect(store.readVersionTarget).toHaveBeenCalled());
-      expect(result.current).toBeUndefined();
+      expect(result.current.target).toBeUndefined();
     });
   });
 
@@ -73,7 +75,26 @@ describe("useVersionTarget()", () => {
       const { result } = renderHook(() => useVersionTarget(store, draft));
 
       expect(store.readVersionTarget).not.toHaveBeenCalled();
-      expect(result.current).toBeUndefined();
+      expect(result.current.target).toBeUndefined();
+    });
+  });
+
+  describe("given a reload", () => {
+    it("asks the store again and gives the new answer", async () => {
+      const store = storeWith(TARGET);
+      const { result } = renderHook(() => useVersionTarget(store, FROM_API));
+
+      await waitFor(() => expect(result.current.target).toEqual(TARGET));
+      store.readVersionTarget.mockResolvedValue({
+        ...TARGET,
+        needsOwner: false,
+      });
+      act(() => result.current.reload());
+
+      await waitFor(() =>
+        expect(result.current.target).toEqual({ ...TARGET, needsOwner: false }),
+      );
+      expect(store.readVersionTarget).toHaveBeenCalledTimes(2);
     });
   });
 
@@ -81,7 +102,7 @@ describe("useVersionTarget()", () => {
     it("gives nothing", () => {
       const { result } = renderHook(() => useVersionTarget({}, FROM_API));
 
-      expect(result.current).toBeUndefined();
+      expect(result.current.target).toBeUndefined();
     });
   });
 });

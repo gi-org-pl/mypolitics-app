@@ -104,6 +104,43 @@ describe("<NewVersionDialog />", () => {
     });
   });
 
+  describe("given a failure after the admin became the quiz's owner", () => {
+    it("says the admin is its author now, stops announcing it and asks for the target again", async () => {
+      const onFailed = vi.fn();
+      const onPublish = vi.fn(async () => ({
+        ok: false as const,
+        error: "remote" as const,
+        ownerAssigned: true as const,
+      }));
+
+      renderWithI18n(
+        <NewVersionDialog
+          target={TARGET}
+          onPublish={onPublish}
+          onFailed={onFailed}
+          onClose={vi.fn()}
+        />,
+      );
+      fireEvent.change(reasonField(), { target: { value: "Powód" } });
+      await act(async () => {
+        fireEvent.click(screen.getByRole("button", { name: "Opublikuj" }));
+      });
+
+      expect(
+        screen.getByText(
+          "Jesteś już autorem tego quizu. Nie udało się. Spróbuj za chwilę.",
+        ),
+      ).toBeVisible();
+      expect(screen.queryByText(/Zostaniesz autorem/)).toBeNull();
+      expect(
+        screen.getByText(
+          "Nowa wersja od razu zastąpi opublikowaną, pod tym samym adresem.",
+        ),
+      ).toBeVisible();
+      expect(onFailed).toHaveBeenCalledTimes(1);
+    });
+  });
+
   describe("given a cancel", () => {
     it("closes without publishing", () => {
       const { onPublish, onClose } = setup();

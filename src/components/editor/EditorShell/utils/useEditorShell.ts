@@ -35,7 +35,7 @@ export const useEditorShell = () => {
   const issues = useMemo(() => validateQuizDraft(draft), [draft]);
   const lang = draft.languages.default;
   const moderationPath = useModerationPath(store, draft.id, draft.status);
-  const versionTarget = useVersionTarget(store, draft);
+  const version = useVersionTarget(store, draft);
 
   return {
     draft,
@@ -58,7 +58,8 @@ export const useEditorShell = () => {
       ),
     requestReview,
     withdraw,
-    versionTarget,
+    versionTarget: version.target,
+    reloadVersionTarget: version.reload,
     publishNewVersion,
     retry: () => {
       void saveNow();

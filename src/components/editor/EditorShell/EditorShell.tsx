@@ -76,6 +76,7 @@ export const EditorShell = ({ panels }: EditorShellProps) => {
             onRequestReview={shell.requestReview}
             onWithdraw={shell.withdraw}
             versionTarget={shell.versionTarget}
+            onVersionTargetStale={shell.reloadVersionTarget}
             onPublishVersion={shell.publishNewVersion}
           />
         </div>

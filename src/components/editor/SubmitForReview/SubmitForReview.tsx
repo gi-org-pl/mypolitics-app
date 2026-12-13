@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 import { useBottomBarSpace } from "@/utils/dom/useBottomBarSpace";
 import { NewVersionDialog } from "./NewVersionDialog/NewVersionDialog";
 import { SendForReviewButton } from "./SendForReviewButton/SendForReviewButton";
@@ -23,9 +25,16 @@ export const SubmitForReview = ({
   onWithdraw,
   versionTarget,
   onPublishVersion,
+  onVersionTargetStale,
 }: SubmitForReviewProps) => {
   const flow = useReviewFlow(onRequestReview, onWithdraw);
   const barRef = useBottomBarSpace();
+  // The dialog keeps the target it was opened with while the target is read
+  // again after a failed try, so its words stay on the screen.
+  const [dialogTarget, setDialogTarget] = useState(versionTarget);
+
+  if (versionTarget && versionTarget !== dialogTarget && !flow.modal)
+    setDialogTarget(versionTarget);
 
   if (status === "approved") return null;
 
@@ -54,10 +63,11 @@ export const SubmitForReview = ({
         onConfirm={flow.confirm}
         onCancel={flow.close}
       />
-      {flow.modal === "version" && versionTarget && onPublishVersion && (
+      {flow.modal === "version" && dialogTarget && onPublishVersion && (
         <NewVersionDialog
-          target={versionTarget}
+          target={dialogTarget}
           onPublish={onPublishVersion}
+          onFailed={onVersionTargetStale}
           onClose={flow.close}
         />
       )}
