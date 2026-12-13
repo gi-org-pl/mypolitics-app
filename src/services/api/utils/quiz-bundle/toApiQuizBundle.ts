@@ -12,10 +12,14 @@ import {
   type QuizBundle,
   quizBundleSchema,
 } from "@/services/api/schemas/quizBundle";
-import type { ApiQuizBundleOverrides } from "@/types/quiz-mock";
+import type {
+  ApiQuizBundleOverrides,
+  QuizBundleImages,
+} from "@/types/quiz-mock";
 import type { OwnResultModule } from "@/types/results";
 
 import { toBundleImage } from "./toBundleImage";
+import { toBundleImages } from "./toBundleImages";
 
 type Language = keyof BundleText;
 
@@ -69,6 +73,8 @@ const textOf = <Item>(
 // - every image is an address on the app's own image host, and an old icon
 //   of the identity quiz is the id of the icon of the set it stands for
 //   (`toBundleImage`), images inside packed JSON included;
+// - an orientation given a file of the asset library gets its address as
+//   its image (`toBundleImages`), as in the bundles of the old site's quizzes;
 // - an axis is renamed where `overrides.axisNames` says so.
 //
 // The bundle's tags are the ones given, which the generators take from
@@ -86,6 +92,7 @@ export const toApiQuizBundle = (
   resultModules: readonly OwnResultModule[],
   overrides: ApiQuizBundleOverrides = {},
   tags: readonly string[] = [],
+  images: QuizBundleImages = {},
 ): QuizBundle => {
   const { project, surveys, resultSections }: ApiQuizExport =
     apiQuizExportSchema.parse(exportFile);
@@ -117,7 +124,7 @@ export const toApiQuizBundle = (
     return text;
   };
 
-  const orientations = survey.orientations.map(
+  const ownOrientations = survey.orientations.map(
     (orientation): BundleOrientation => {
       const translations = orientationTexts(orientation.id);
       const generalName = required(
@@ -139,6 +146,7 @@ export const toApiQuizBundle = (
       };
     },
   );
+  const orientations = toBundleImages(ownOrientations, images);
 
   const categories = survey.categories.map(
     (category): BundleCategory => ({

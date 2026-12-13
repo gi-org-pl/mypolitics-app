@@ -7,6 +7,7 @@ import { QUIZ_CATALOGUE } from "@/constants/quiz-catalogue";
 import { quizBundleSchema } from "@/services/api/schemas/quizBundle";
 import { TEMPORARY_RESULT_MODULE_LISTS } from "@/services/api/temporary-quiz-data";
 import { TEMPORARY_API_QUIZ_OVERRIDES } from "@/services/api/temporary-quiz-data/api-quiz-overrides";
+import { TEMPORARY_ORIENTATION_IMAGES } from "@/services/api/temporary-quiz-data/orientation-images";
 import type { OwnResultModule } from "@/types/results";
 import { toQuizApiTags } from "@/utils/quiz-tags/toQuizApiTags";
 
@@ -352,6 +353,27 @@ describe("toApiQuizBundle", () => {
     });
   });
 
+  describe("given a file of the asset library for an orientation", () => {
+    const tile =
+      "https://assets.mypolitics.pl/assets/library/party-razem.0123abcd.webp";
+
+    it("writes its address as the orientation's image", () => {
+      const { survey } = toApiQuizBundle(exportFile, [], {}, [], {
+        PARTY: { Prawica: tile },
+      });
+
+      expect(
+        survey.orientations.find(({ id }) => id === IDS.right)?.logoUrl,
+      ).toBe(tile);
+    });
+
+    it("throws for a name the quiz does not have", () => {
+      expect(() =>
+        toApiQuizBundle(exportFile, [], {}, [], { PARTY: { Lewica: tile } }),
+      ).toThrow('No PARTY orientation named "Lewica"');
+    });
+  });
+
   describe("given a new name for an axis the quiz does not have", () => {
     it("throws", () => {
       expect(() =>
@@ -427,6 +449,7 @@ describe("toApiQuizBundle", () => {
         TEMPORARY_RESULT_MODULE_LISTS[slug] ?? [],
         TEMPORARY_API_QUIZ_OVERRIDES[slug],
         toQuizApiTags(findCatalogueEntry(slug)),
+        TEMPORARY_ORIENTATION_IMAGES[slug],
       );
 
       if (isUpdate) {

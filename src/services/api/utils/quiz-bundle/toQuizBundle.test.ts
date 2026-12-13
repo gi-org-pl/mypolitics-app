@@ -9,6 +9,7 @@ import { TEMPORARY_MOCKED_QUIZZES } from "@/services/api/temporary-quiz-data/moc
 import { TEMPORARY_ORIENTATION_AVATARS } from "@/services/api/temporary-quiz-data/orientation-avatars";
 import { TEMPORARY_ORIENTATION_COLORS } from "@/services/api/temporary-quiz-data/orientation-colors";
 import { TEMPORARY_ORIENTATION_ICONS } from "@/services/api/temporary-quiz-data/orientation-icons";
+import { TEMPORARY_ORIENTATION_IMAGES } from "@/services/api/temporary-quiz-data/orientation-images";
 import { TEMPORARY_QUIZ_DESCRIPTIONS } from "@/services/api/temporary-quiz-data/quiz-descriptions";
 import type { OwnResultModule } from "@/types/results";
 import { toQuizApiTags } from "@/utils/quiz-tags/toQuizApiTags";
@@ -26,8 +27,8 @@ import { toQuizBundle } from "./toQuizBundle";
 // UPDATE_QUIZ_BUNDLES=true, it writes the bundle of every mocked quiz from the
 // data of the old site (`legacy-<slug>.json`: the export of
 // quiz-conversion-bot and the effects read from the old GraphQL API), the
-// app's own list of the quiz, the avatars, icons and colours its orientations
-// get and the descriptions it and its orientations get. Without it, it checks that every committed bundle is still what its
+// app's own list of the quiz, the avatars, icons, images and colours its
+// orientations get and the descriptions it and its orientations get. Without it, it checks that every committed bundle is still what its
 // sources give. All of them are temporary data, in `TEMPORARY_QUIZ_DATA`.
 const isUpdate = process.env.UPDATE_QUIZ_BUNDLES === "true";
 const TEMPORARY_QUIZ_DATA = "src/services/api/temporary-quiz-data";
@@ -142,6 +143,23 @@ describe("toQuizBundle", () => {
           logoUrl,
         ]),
       ).toContainEqual(["Lewica", "mp-rose"]);
+    });
+  });
+
+  describe("given images for its orientations", () => {
+    it("writes the address of each as the image of the orientation of its type and name", () => {
+      const tile =
+        "https://assets.mypolitics.pl/assets/library/party-testowa.0123abcd.svg";
+      const bundle = toQuizBundle(legacyQuizFiles, [], {}, {}, {}, {}, [], {
+        PARTY: { "Partia Testowa": tile },
+      });
+
+      expect(
+        bundle.survey.orientations.map(({ generalName, logoUrl }) => [
+          generalName.pl,
+          logoUrl,
+        ]),
+      ).toContainEqual(["Partia Testowa", tile]);
     });
   });
 
@@ -261,6 +279,7 @@ describe("toQuizBundle", () => {
         TEMPORARY_QUIZ_DESCRIPTIONS[slug],
         TEMPORARY_ORIENTATION_ICONS[slug],
         toQuizApiTags(findCatalogueEntry(slug)),
+        TEMPORARY_ORIENTATION_IMAGES[slug],
       );
 
       if (isUpdate) {

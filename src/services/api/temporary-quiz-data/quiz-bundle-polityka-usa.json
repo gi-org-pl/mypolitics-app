@@ -156,7 +156,7 @@
           "pl": "Jedna z dwóch głównych partii w USA, założona w 1828 roku. Współcześnie liberalna w amerykańskim sensie: popiera rozbudowę publicznej ochrony zdrowia, regulacje rynku i ochronę praw mniejszości."
         },
         "color": "22",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615683027714-democrat.png",
+        "logoUrl": "https://assets.mypolitics.pl/assets/library/party-us-democratic.da1342ae.svg",
         "explanation": null,
         "linkedOrientations": []
       },
@@ -170,7 +170,7 @@
           "pl": "Jedna z dwóch głównych partii w USA, założona w 1854 roku, zwana też GOP. Współcześnie konserwatywna: popiera niższe podatki, ograniczanie regulacji i tradycyjne wartości."
         },
         "color": "14",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615683416151-republican.png",
+        "logoUrl": "https://assets.mypolitics.pl/assets/library/party-us-republican.9deddcd4.svg",
         "explanation": null,
         "linkedOrientations": []
       }

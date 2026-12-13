@@ -9,6 +9,25 @@ describe("getImageKind()", () => {
     });
   });
 
+  describe("given a party tile of the asset library", () => {
+    it.each([
+      "https://assets.mypolitics.pl/assets/library/party-pis.1ec6a461.svg",
+      "https://assets.mypolitics.pl/assets/library/party-razem.5e6f7a8b.webp",
+    ])("is a picture, whatever its format: %s", (address) => {
+      expect(getImageKind(address)).toBe("picture");
+    });
+  });
+
+  describe("given a vector file of a library kind the app does not know", () => {
+    it("is a glyph, as any vector image", () => {
+      expect(
+        getImageKind(
+          "https://assets.mypolitics.pl/assets/library/symbol-tree.0123abcd.svg",
+        ),
+      ).toBe("glyph");
+    });
+  });
+
   describe("given any other address", () => {
     it("is a picture", () => {
       expect(getImageKind("https://example.com/identities/patriot.png")).toBe(

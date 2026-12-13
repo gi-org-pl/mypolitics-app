@@ -13,13 +13,15 @@ import {
   type QuizBundle,
   quizBundleSchema,
 } from "@/services/api/schemas/quizBundle";
+import { toLibraryAssetId } from "@/utils/asset-library/toLibraryAssetId";
 
 // The checks every upload bundle of the folder passes, whichever quiz it is
 // and wherever its data came from (the old site or the API), so that every
 // one can be uploaded the same way: it is what the API takes, its records
 // are told apart by their identifiers - in it and across the bundles, since
 // the API keeps them - everything it points at is in it, every image is an
-// icon of the set or a file on the app's own image host, and every text is
+// icon of the set, a file on the app's own image host or a file of the asset
+// library (`assets.mypolitics.pl`, also the app's own domain), and every text is
 // in every language the quiz supports. Whether the images answer is checked
 // by `scripts/quiz-bundles/check-bundle-images.mjs`, which needs the network.
 
@@ -128,7 +130,8 @@ const toImages = ({ survey }: QuizBundle) => {
 
 const isAllowedImage = (image: string) =>
   Object.hasOwn(ORIENTATION_ICONS, image) ||
-  image.startsWith(`${OWN_IMAGE_ORIGIN}/`);
+  image.startsWith(`${OWN_IMAGE_ORIGIN}/`) ||
+  toLibraryAssetId(image) !== undefined;
 
 // Every text of a bundle, each with where.
 const toTexts = ({ project, survey, resultSections }: QuizBundle) => {
@@ -212,7 +215,7 @@ describe("the upload bundles", () => {
       expect(findDanglingReferences(data)).toEqual([]);
     });
 
-    it("names only icons of the set and files on the app's own image host", () => {
+    it("names only icons of the set, files on the app's own image host and files of the asset library", () => {
       expect(
         toImages(data).filter(({ image }) => !isAllowedImage(image)),
       ).toEqual([]);
