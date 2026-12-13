@@ -49,6 +49,7 @@ export const toQuizBundle = (
   tags: readonly string[] = [],
   images: QuizBundleImages = {},
   names: QuizBundleNames = {},
+  tileColors: Readonly<Record<string, string>> = {},
 ): QuizBundle => {
   const legacyQuiz = legacyQuizSchema.parse(quiz);
   const exportedSurvey = toBundleSurvey(
@@ -66,6 +67,7 @@ export const toQuizBundle = (
         toBundleImages(
           toBundleAvatars(bundleSurvey.orientations, avatars),
           images,
+          tileColors,
         ),
         colors,
       ),

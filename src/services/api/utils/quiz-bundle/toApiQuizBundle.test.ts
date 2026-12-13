@@ -8,6 +8,7 @@ import { quizBundleSchema } from "@/services/api/schemas/quizBundle";
 import { TEMPORARY_RESULT_MODULE_LISTS } from "@/services/api/temporary-quiz-data";
 import { TEMPORARY_API_QUIZ_OVERRIDES } from "@/services/api/temporary-quiz-data/api-quiz-overrides";
 import { TEMPORARY_ORIENTATION_IMAGES } from "@/services/api/temporary-quiz-data/orientation-images";
+import { TEMPORARY_PARTY_TILE_COLORS } from "@/services/api/temporary-quiz-data/party-tile-colors";
 import type { OwnResultModule } from "@/types/results";
 import { toQuizApiTags } from "@/utils/quiz-tags/toQuizApiTags";
 
@@ -450,6 +451,7 @@ describe("toApiQuizBundle", () => {
         TEMPORARY_API_QUIZ_OVERRIDES[slug],
         toQuizApiTags(findCatalogueEntry(slug)),
         TEMPORARY_ORIENTATION_IMAGES[slug],
+        TEMPORARY_PARTY_TILE_COLORS,
       );
 
       if (isUpdate) {

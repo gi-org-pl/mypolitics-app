@@ -10,6 +10,7 @@ import { TEMPORARY_ORIENTATION_AVATARS } from "@/services/api/temporary-quiz-dat
 import { TEMPORARY_ORIENTATION_COLORS } from "@/services/api/temporary-quiz-data/orientation-colors";
 import { TEMPORARY_ORIENTATION_IMAGES } from "@/services/api/temporary-quiz-data/orientation-images";
 import { TEMPORARY_ORIENTATION_NAMES } from "@/services/api/temporary-quiz-data/orientation-names";
+import { TEMPORARY_PARTY_TILE_COLORS } from "@/services/api/temporary-quiz-data/party-tile-colors";
 import { TEMPORARY_QUIZ_DESCRIPTIONS } from "@/services/api/temporary-quiz-data/quiz-descriptions";
 import type { OwnResultModule } from "@/types/results";
 import { toQuizApiTags } from "@/utils/quiz-tags/toQuizApiTags";
@@ -343,6 +344,7 @@ describe("toQuizBundle", () => {
         toQuizApiTags(findCatalogueEntry(slug)),
         TEMPORARY_ORIENTATION_IMAGES[slug],
         TEMPORARY_ORIENTATION_NAMES[slug],
+        TEMPORARY_PARTY_TILE_COLORS,
       );
 
       if (isUpdate) {

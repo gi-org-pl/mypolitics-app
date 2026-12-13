@@ -8,7 +8,9 @@ import type { QuizBundleColors } from "@/types/quiz-mock";
 // the old site's colours of every orientation drawn by an avatar (#775). An
 // orientation drawn by its own image - the logo of a party, the photo of a
 // candidate - keeps its colour. Each fits its orientation by association; no
-// two orientations of one card are the same. The bundle generator
+// two orientations of one card are the same. A party whose image is a tile of
+// the asset library has the colour of the tile instead (`party-tile-colors.ts`),
+// so it has no entry here. The bundle generator
 // (`toQuizBundle`) writes them; read only by its test.
 
 export const TEMPORARY_ORIENTATION_COLORS: Record<string, QuizBundleColors> = {
@@ -151,10 +153,6 @@ export const TEMPORARY_ORIENTATION_COLORS: Record<string, QuizBundleColors> = {
       "Libertarian Party": 17,
       "Green New Deal": 32,
     },
-    PARTY: {
-      "Partia Demokratyczna": 22,
-      "Partia Republikańska": 14,
-    },
   },
   // #784
   "2137values": {},
@@ -180,20 +178,6 @@ export const TEMPORARY_ORIENTATION_COLORS: Record<string, QuizBundleColors> = {
       Globalizm: 7,
       "Pro-Choice": 12,
       "Pro Gun": 41,
-    },
-    PARTY: {
-      "Unia Pracy": 13,
-      "Unia Polityki Realnej": 30,
-      "Unia Demokratyczna": 21,
-      "Polskie Stronnictwo Ludowe": 19,
-      "Sojusz Lewicy Demokratycznej": 14,
-      "Konfederacja Polski Niepodległej": 15,
-      "Samoobrona Rzeczpospolitej Polskiej": 16,
-      'Partia "X" Stana Tymińskiego': 42,
-      "Polska Zjednoczona Partia Robotnicza": 27,
-      'Akcja Wyborcza "Solidarność"': 26,
-      "Porozumienie Centtum": 35,
-      "Kongres Liberalno-Demokratyczny": 9,
     },
   },
   // #787
