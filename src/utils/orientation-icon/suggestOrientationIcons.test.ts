@@ -17,6 +17,13 @@ describe("suggestOrientationIcons()", () => {
     });
   });
 
+  describe("given a name whose words fit different icons", () => {
+    it("puts first the icon of the word fewer icons fit, then of the later word", () => {
+      expect(suggestOrientationIcons("Miasto kierowców")[0]).toBe("fa-car");
+      expect(suggestOrientationIcons("Miasto pieszych")[0]).toBe("fa-bicycle");
+    });
+  });
+
   describe("given the name in another form of the word", () => {
     it("still finds the icon", () => {
       expect(suggestOrientationIcons("Liberalny konserwatyzm")).toContain(

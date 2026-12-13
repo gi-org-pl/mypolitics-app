@@ -13,6 +13,7 @@ import {
   ORIENTATION_A,
   ORIENTATION_B,
 } from "@/utils/quiz-draft/quizDraft.fixtures";
+import { getNameIcon } from "@/utils/orientation-icon/getNameIcon";
 import { toOrientationFormLook } from "@/utils/quiz-draft/toOrientationFormLook";
 
 import { useEditorOrientationForm } from "./useEditorOrientationForm";
@@ -95,7 +96,12 @@ describe("useEditorOrientationForm()", () => {
         "Miasto kierowców",
       ]);
       expect(result.current.usedSymbols).toEqual([]);
-      expect(result.current.usedIcons).toEqual([]);
+      // The two orientations have no look of their own: their icons are
+      // the ones that fit their names.
+      expect(result.current.usedIcons).toEqual([
+        getNameIcon("Miasto pieszych"),
+        getNameIcon("Miasto kierowców"),
+      ]);
     });
 
     it("adds it at the end of the list and closes", () => {

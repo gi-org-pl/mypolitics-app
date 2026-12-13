@@ -24,24 +24,44 @@ const isSameWord = (first: string, second: string) => {
   return first.slice(0, stem) === second.slice(0, stem);
 };
 
-// The icons that fit an orientation's name, best first: the icons whose
-// Polish name shares a word with the name, then those whose Polish search
-// words do, then the icons of the avatar symbols that fit it
-// (`suggestAvatarSymbols`). No icon twice, at most six; none for a name
-// nothing fits.
-export const suggestOrientationIcons = (name: string): OrientationIconId[] => {
-  const words = toWords(name);
-  const matches = (terms: readonly string[]) =>
-    terms.some((term) =>
-      toWords(term).some((termWord) =>
-        words.some((word) => isSameWord(word, termWord)),
-      ),
-    );
-  const byName = ICON_IDS.filter((id) =>
-    matches(ORIENTATION_ICON_TERMS[id].pl.slice(0, 1)),
+const matchesWord = (terms: readonly string[], word: string) =>
+  terms.some((term) =>
+    toWords(term).some((termWord) => isSameWord(word, termWord)),
   );
-  const byTerms = ICON_IDS.filter((id) =>
-    matches(ORIENTATION_ICON_TERMS[id].pl.slice(1)),
+
+// The icons that fit an orientation's name, best first. An icon fits a word
+// of the name when its Polish name or search words share it; a word few
+// icons fit says more than one many do ("Miasto kierowców": the car before
+// the bicycle of every city), so each word counts as one over the number of
+// icons it fits. Icons whose own name fits come first, then the most
+// fitting, then those of a later word - the one that sets the name apart
+// ("Miasto kierowców"); the icons of the avatar symbols that fit the name
+// (`suggestAvatarSymbols`) follow. No icon twice, at most six; none for a
+// name nothing fits.
+export const suggestOrientationIcons = (name: string): OrientationIconId[] => {
+  const scores = new Map<OrientationIconId, number>();
+  const lastWords = new Map<OrientationIconId, number>();
+  const named = new Set<OrientationIconId>();
+
+  for (const [index, word] of toWords(name).entries()) {
+    const fitting = ICON_IDS.filter((id) =>
+      matchesWord(ORIENTATION_ICON_TERMS[id].pl, word),
+    );
+
+    for (const id of fitting) {
+      scores.set(id, (scores.get(id) ?? 0) + 1 / fitting.length);
+      lastWords.set(id, index);
+      if (matchesWord(ORIENTATION_ICON_TERMS[id].pl.slice(0, 1), word)) {
+        named.add(id);
+      }
+    }
+  }
+
+  const byWords = [...scores.keys()].sort(
+    (first, second) =>
+      Number(named.has(second)) - Number(named.has(first)) ||
+      (scores.get(second) ?? 0) - (scores.get(first) ?? 0) ||
+      (lastWords.get(second) ?? 0) - (lastWords.get(first) ?? 0),
   );
   const bySymbols = suggestAvatarSymbols(name).flatMap((symbol) =>
     Object.hasOwn(AVATAR_SYMBOL_ICONS, symbol)
@@ -49,7 +69,7 @@ export const suggestOrientationIcons = (name: string): OrientationIconId[] => {
       : [],
   );
 
-  return [...new Set([...byName, ...byTerms, ...bySymbols])].slice(
+  return [...new Set([...byWords, ...bySymbols])].slice(
     0,
     ORIENTATION_ICON_SUGGESTIONS,
   );
