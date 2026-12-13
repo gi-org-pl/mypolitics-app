@@ -9,7 +9,8 @@ import { hasAdminSession } from "@/utils/auth/hasAdminSession";
 // The quiz's page in the moderation panel while an admin session's send
 // waits for review: the API gives a quiz sent from an admin session no
 // owner, so no account's list of quizzes has it and the panel is where it
-// is found. Read from the store's link once the draft waits. Nothing for
+// is found. Read from the store's link once the draft waits, and kept with
+// the draft it was read for, so another draft never shows it. Nothing for
 // any other session, for a store that does not talk to the API, or outside
 // the session's provider (a component shown on its own).
 export const useModerationPath = (
@@ -21,7 +22,7 @@ export const useModerationPath = (
   const isAdmin =
     session?.status === "signed-in" && hasAdminSession(session.account);
   const isWaiting = isAdmin && status === "in_review";
-  const [surveyId, setSurveyId] = useState<string>();
+  const [read, setRead] = useState<{ draftId: string; surveyId?: string }>();
 
   useEffect(() => {
     if (!isWaiting || !store.readPublication) return;
@@ -30,7 +31,7 @@ export const useModerationPath = (
 
     store.readPublication(draftId).then(
       (publication) => {
-        if (isCurrent) setSurveyId(publication?.surveyId);
+        if (isCurrent) setRead({ draftId, surveyId: publication?.surveyId });
       },
       () => undefined,
     );
@@ -40,5 +41,7 @@ export const useModerationPath = (
     };
   }, [isWaiting, store, draftId]);
 
-  return isWaiting && surveyId ? PATHS.adminQuiz(surveyId) : undefined;
+  return isWaiting && read?.draftId === draftId && read.surveyId
+    ? PATHS.adminQuiz(read.surveyId)
+    : undefined;
 };

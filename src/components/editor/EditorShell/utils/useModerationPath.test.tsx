@@ -27,12 +27,14 @@ const render = (
   status: QuizDraftStatus,
   account?: Account,
   withSession = true,
+  draftId = "d1",
 ) => {
   const session: AuthSession = account
     ? { status: "signed-in", account }
     : ({ status: "signed-out" } as AuthSession);
 
-  return renderHook(() => useModerationPath(store, "d1", status), {
+  return renderHook(({ id }) => useModerationPath(store, id, status), {
+    initialProps: { id: draftId },
     wrapper: ({ children }: { children: ReactNode }) =>
       withSession ? (
         <AuthSessionContext value={createSessionValue({ session })}>
@@ -52,6 +54,38 @@ describe("useModerationPath()", () => {
 
       await waitFor(() => expect(result.current).toBe("/admin/quizzes/s1"));
       expect(store.readPublication).toHaveBeenCalledWith("d1");
+    });
+
+    it("never gives the page read for another draft", async () => {
+      let answer: (surveyId: string) => void = () => undefined;
+      const store = {
+        readPublication: vi.fn(
+          (id: string) =>
+            new Promise<{
+              surveyId: string;
+              isPublic: boolean;
+              status: "in_review";
+            }>((resolve) => {
+              if (id === "d1")
+                resolve({
+                  surveyId: "s1",
+                  isPublic: false,
+                  status: "in_review",
+                });
+              else
+                answer = (surveyId) =>
+                  resolve({ surveyId, isPublic: false, status: "in_review" });
+            }),
+        ),
+      };
+      const { result, rerender } = render(store, "in_review", ADMIN);
+
+      await waitFor(() => expect(result.current).toBe("/admin/quizzes/s1"));
+      rerender({ id: "d2" });
+
+      expect(result.current).toBeUndefined();
+      answer("s2");
+      await waitFor(() => expect(result.current).toBe("/admin/quizzes/s2"));
     });
 
     it("gives nothing while the store knows no copy", async () => {
