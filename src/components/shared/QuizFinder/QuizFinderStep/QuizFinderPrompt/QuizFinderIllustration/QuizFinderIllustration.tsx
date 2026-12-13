@@ -14,7 +14,7 @@ export const QuizFinderIllustration = ({
       <span
         // The pictures of one question never change order.
         key={index}
-        className="-ml-2.5 flex size-10 shrink-0 rounded-full bg-background p-0.5 first:ml-0 md:-ml-3 md:size-12"
+        className="-ml-2.5 flex size-9 shrink-0 rounded-full bg-background p-0.5 first:ml-0 md:-ml-3 md:size-12"
       >
         <QuizOptionPicture icon={icon} />
       </span>
