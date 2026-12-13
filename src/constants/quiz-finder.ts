@@ -1,0 +1,74 @@
+import { msg } from "@lingui/core/macro";
+
+import {
+  QUIZ_LENGTH_OPTIONS,
+  QUIZ_RESULT_KIND_OPTIONS,
+} from "@/constants/quiz-filters";
+import { QUIZ_TAG_OPTIONS } from "@/constants/quiz-tags";
+import type { QuizFinderAnswer, QuizFinderQuestion } from "@/types/quiz-finder";
+
+// The address parameter that holds the answers of the quiz finder on the
+// home page: the ids of the answers in the order of the questions, joined by
+// dots (`?finder=history.ideology.short`), so a reload or a shared link keeps
+// them. Like everything in an address it is English. It is one key of its
+// own, apart from the filters of the quiz list on the same page
+// (QUIZ_FILTER_PARAMS), so an answer never narrows that list.
+export const QUIZ_FINDER_PARAM = "finder";
+
+// The separator of the answers in the address. No answer id holds it.
+export const QUIZ_FINDER_SEPARATOR = ".";
+
+// The answer every question ends with: it asks nothing of a quiz.
+export const QUIZ_FINDER_ANY_ANSWER: QuizFinderAnswer = {
+  id: "any",
+  label: msg`Wszystko jedno`,
+};
+
+// How many quizzes the finder lists: never fewer than `min`, however few
+// match well, and at most `max` - two rows of the grid on a desktop.
+export const QUIZ_FINDER_RESULT_LIMITS = { min: 3, max: 6 } as const;
+
+// A quiz is listed when it scores at least this share of the best score.
+export const QUIZ_FINDER_RELEVANCE_SHARE = 0.5;
+
+// The questions of the finder, in the order they are asked. Their answers
+// are the options of the quiz lists' filters, so a new topic (QUIZ_TAGS), a
+// new kind of result or a new length is asked about without a change here;
+// an answer no quiz of the catalogue has is not offered
+// (getQuizFinderQuestions). The topic and the time weigh more than the kind
+// of result, which most quizzes share.
+export const QUIZ_FINDER_QUESTIONS: QuizFinderQuestion[] = [
+  {
+    id: "topic",
+    name: msg`Temat`,
+    text: msg`Co Cię ciekawi?`,
+    weight: 2,
+    answers: QUIZ_TAG_OPTIONS.map(({ value, label }) => ({
+      id: value,
+      label,
+      criterion: { kind: "tag", value },
+    })),
+  },
+  {
+    id: "result",
+    name: msg`Wynik`,
+    text: msg`Co ma pokazać wynik?`,
+    weight: 1,
+    answers: QUIZ_RESULT_KIND_OPTIONS.map(({ value, label }) => ({
+      id: value,
+      label,
+      criterion: { kind: "result", value },
+    })),
+  },
+  {
+    id: "time",
+    name: msg`Czas`,
+    text: msg`Ile masz czasu?`,
+    weight: 2,
+    answers: QUIZ_LENGTH_OPTIONS.map(({ value, label }) => ({
+      id: value,
+      label,
+      criterion: { kind: "length", value },
+    })),
+  },
+];
