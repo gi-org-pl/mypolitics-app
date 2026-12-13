@@ -44,7 +44,7 @@ describe("readAvatarString()", () => {
     it("reads the symbol and the people into the avatars they name", () => {
       expect(configOf(readAvatarString(EXAMPLES.rose, "eu"))).toMatchObject({
         style: "05",
-        symbol: "rose",
+        symbol: "mp-rose",
       });
       expect(configOf(readAvatarString(EXAMPLES.socialist, "eu"))).toEqual(
         normalised(SOCIALIST),
@@ -57,7 +57,7 @@ describe("readAvatarString()", () => {
     it("reads the silhouette with only the parts it draws", () => {
       const config = configOf(readAvatarString(EXAMPLES.silhouette, "eu"));
 
-      expect(config).toMatchObject({ style: "04", symbol: "rose" });
+      expect(config).toMatchObject({ style: "04", symbol: "mp-rose" });
       expect(config?.parts).toMatchObject({
         face: "square",
         hair: "sidePart",
@@ -104,7 +104,7 @@ describe("readAvatarString()", () => {
       expect(configOf(readAvatarString(text, "eu"))).toMatchObject({
         style: "04",
         preset: "f",
-        symbol: "feather",
+        symbol: "mp-treble-clef",
       });
     });
   });
@@ -112,13 +112,13 @@ describe("readAvatarString()", () => {
   describe("given unknown keys and values", () => {
     it("ignores the keys and takes the default for the values", () => {
       const config = configOf(
-        readAvatarString("1;2;3:99;4:9;6:0;99:1;15:5", "bicycle"),
+        readAvatarString("1;2;3:999;4:9;6:0;99:1;15:5", "bicycle"),
       );
 
       expect(config).toMatchObject({
         style: "01",
         preset: "m",
-        symbol: "bicycle",
+        symbol: "fa-bicycle",
       });
       expect(config?.parts).toMatchObject({ face: "oval", hair: "crop" });
       expect(config?.colors.hair).toBe("brown");
@@ -131,10 +131,16 @@ describe("readAvatarString()", () => {
     });
 
     it("takes a symbol it does not know from the fallback", () => {
-      expect(configOf(readAvatarString("1;3;1:65", "bicycle"))).toMatchObject({
+      expect(configOf(readAvatarString("1;3;1:999", "bicycle"))).toMatchObject({
         style: "05",
-        symbol: "bicycle",
+        symbol: "fa-bicycle",
       });
+    });
+
+    it("reads an icon of the app's set, numbered after the old symbols", () => {
+      expect(configOf(readAvatarString("1;3;1:65", "bicycle"))?.symbol).toBe(
+        AVATAR_REGISTRY[3].keys[1].values?.[64],
+      );
     });
   });
 

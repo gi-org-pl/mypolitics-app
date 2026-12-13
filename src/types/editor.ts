@@ -1,5 +1,6 @@
 import type { AvatarConfig } from "@/types/avatar";
 import type { DraftStoreError, QuizDraftStore } from "@/types/draft-store";
+import type { Orientation } from "@/types/orientation";
 import type { QuizDraft } from "@/types/quiz-draft";
 
 // Where the open draft stands against the store: "Szkic · zapisano",
@@ -41,11 +42,29 @@ export interface CategoryOption {
   name: string; // in the language the editor edits
 }
 
+// What an orientation is drawn with, as its form chooses it: a drawing of
+// the avatar system (a figure or a silhouette), an icon of the app's set, or
+// what it came with and the form does not build - its own image or emoji.
+export type OrientationLook = "avatar" | "icon" | "own";
+
+// What an orientation came with and the form keeps as it is: its image (the
+// address it was given) or its emoji.
+export type OrientationOwnLook =
+  | { kind: "image"; address: string }
+  | { kind: "emoji"; emoji: string };
+
+// An orientation's look as the app's components draw it: its avatar, or
+// else its image on the disc of its colour.
+export type OrientationDrawnLook = Pick<Orientation, "avatar" | "imageUrl">;
+
 // What the orientation form edits, in the language the editor edits. The
 // colour is a palette id, or the colour an imported orientation came with;
-// the website is empty when there is none. The avatar is the drawing the
-// form builds; an empty symbol is one not chosen yet, which follows the name
-// (the best match for it).
+// the website is empty when there is none. The look says which of the
+// avatar, the icon and the own look the orientation is drawn with; the
+// others are kept while the form is open, so going back to one restores it.
+// The avatar is the drawing the form builds; an empty symbol is one not
+// chosen yet, which follows the name (the best match for it), and so does an
+// empty icon.
 export interface OrientationFormValues {
   name: string;
   kind: string;
@@ -53,7 +72,10 @@ export interface OrientationFormValues {
   description: string; // "Krótki opis"
   fullDescription: string; // "Długi opis"
   website: string;
+  look: OrientationLook;
   avatar: AvatarConfig;
+  icon: string; // the id of an icon of the set; empty: the best match for the name
+  own?: OrientationOwnLook; // none when it came with neither
 }
 
 // Where an orientation is used, as deleting it says: the questions and the

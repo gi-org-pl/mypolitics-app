@@ -71,13 +71,16 @@ describe("toQuizOrientation()", () => {
     it("reads an avatar string into the avatar it draws", () => {
       expect(read({ avatar: "1;3;1:1" }).avatar).toMatchObject({
         kind: "drawing",
-        config: { style: "05", symbol: "rose" },
+        config: { style: "05", symbol: "mp-rose" },
       });
       expect(
         read({
           avatar: "1;2;3:1;4:2;5:1;6:2;9:2;12:7;13:1;14:3;15:5;17:3;21:14",
         }).avatar,
-      ).toEqual({ kind: "drawing", config: AVATAR_IDENTITIES[0].config });
+      ).toEqual({
+        kind: "drawing",
+        config: { ...AVATAR_IDENTITIES[0].config, symbol: "mp-rose" },
+      });
     });
 
     it("reads an emoji avatar", () => {
@@ -320,15 +323,39 @@ describe("toQuizOrientation()", () => {
   });
 
   describe("given the id of an icon of the app's set as the image", () => {
-    it("draws the icon as a glyph written into the address", () => {
-      const { imageUrl } = read({ logoUrl: " fa-landmark " });
+    it("draws the icon as a glyph written into the address, and keeps its id", () => {
+      const { imageUrl, icon } = read({ logoUrl: " fa-landmark " });
 
       expect(imageUrl).toMatch(/^data:image\/svg\+xml,/);
       expect(decodeURIComponent(imageUrl ?? "")).toContain("<svg");
+      expect(icon).toBe("fa-landmark");
     });
 
-    it("draws an id it does not know as no image", () => {
-      expect(read({ logoUrl: "fa-no-such-icon" }).imageUrl).toBeUndefined();
+    it("draws an id it does not know as no image, and no icon", () => {
+      const { imageUrl, icon } = read({ logoUrl: "fa-no-such-icon" });
+
+      expect(imageUrl).toBeUndefined();
+      expect(icon).toBeUndefined();
+    });
+  });
+
+  describe("given an old icon file the set has an icon for", () => {
+    it("draws that icon and keeps its id", () => {
+      const { imageUrl, icon } = read({
+        logoUrl:
+          "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/pacyfizm.svg",
+      });
+
+      expect(imageUrl).toMatch(/^data:image\/svg\+xml,/);
+      expect(icon).toBe("fa-hand-peace");
+    });
+  });
+
+  describe("given a picture", () => {
+    it("has no icon", () => {
+      expect(
+        read({ logoUrl: "https://example.org/logo.png" }).icon,
+      ).toBeUndefined();
     });
   });
 

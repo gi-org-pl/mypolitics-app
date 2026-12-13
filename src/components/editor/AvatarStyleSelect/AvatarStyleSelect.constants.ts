@@ -1,20 +1,7 @@
-import type { MessageDescriptor } from "@lingui/core";
-import { msg } from "@lingui/core/macro";
-
-import type { AvatarStyle } from "@/types/avatar";
-
-// The styles in the order of the tiles, with their names.
-export const AVATAR_STYLE_OPTIONS: readonly {
-  style: AvatarStyle;
-  label: MessageDescriptor;
-}[] = [
-  { style: "01", label: msg`Postać` },
-  { style: "04", label: msg`Sylwetka` },
-  { style: "05", label: msg`Emblemat` },
-];
-
-// Three tiles side by side, 8 px apart.
-export const STYLE_TILES_CLASS_NAME = "flex w-full gap-2";
+// The tiles side by side, 8 px apart, each at least 72 px wide: four fit in
+// the avatar column, and on a narrow phone the fourth goes to a second row.
+export const STYLE_TILES_CLASS_NAME =
+  "grid w-full grid-cols-[repeat(auto-fit,minmax(4.5rem,1fr))] gap-2";
 
 // A tile: the avatar over the style's name, centred. The radio inside it is
 // hidden, so the tile shows the keyboard focus for it.

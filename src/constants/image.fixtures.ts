@@ -7,8 +7,13 @@
 //   - the portrait of an identity (257 x 256 px) and the logo of a party
 //     (512 x 513 px): a PNG that fills its square.
 
-// The addresses, for what is decided by the address alone.
+// The addresses, for what is decided by the address alone. A glyph is an
+// icon the app writes into the address (`toOrientationIconUrl`); an SVG file
+// of the old site is a picture since #250, and the quiz's own icons stand in
+// for those files (`LEGACY_ORIENTATION_ICONS`).
 export const GLYPH_ADDRESS =
+  "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2018%2017%22%20width%3D%22160%22%20height%3D%22160%22%3E%3Cpath%20fill%3D%22white%22%20d%3D%22M0%200h18v17H0z%22%2F%3E%3C%2Fsvg%3E";
+export const SVG_FILE_ADDRESS =
   "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/progresywizm.svg";
 export const PORTRAIT_ADDRESS =
   "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/identities/spoleczny-patriota-m.png";

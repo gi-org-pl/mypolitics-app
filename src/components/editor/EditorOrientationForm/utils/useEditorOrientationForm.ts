@@ -3,23 +3,24 @@ import { useEffect, useState } from "react";
 
 import { ORIENTATION_KINDS } from "@/constants/quiz-draft";
 import type { OrientationFormValues } from "@/types/editor";
-import { readAvatarConfig } from "@/utils/avatar/config/readAvatarConfig";
 import { getOrientationUses } from "@/utils/editor/getOrientationUses";
 import { getUsedAvatarSymbols } from "@/utils/editor/getUsedAvatarSymbols";
 import { useEditorDraft } from "@/utils/editor/useEditorDraft";
+import { getUsedOrientationIcons } from "@/utils/orientation-icon/getUsedOrientationIcons";
 import { createDraftId } from "@/utils/quiz-draft/createDraftId";
 import { getNewOrientationColor } from "@/utils/quiz-draft/getNewOrientationColor";
 import { readCopy } from "@/utils/quiz-draft/keys/readCopy";
 import { addOrientation } from "@/utils/quiz-draft/operations/addOrientation";
 import { removeListItem } from "@/utils/quiz-draft/operations/removeListItem";
 import { updateOrientation } from "@/utils/quiz-draft/operations/updateOrientation";
+import { toOrientationFormLook } from "@/utils/quiz-draft/toOrientationFormLook";
 import { toOrientationFormValues } from "@/utils/quiz-draft/toOrientationFormValues";
 
 const GENDERED_NAME_KEYS = ["name.m", "name.f"];
 
 // The orientation form on the open draft, in the language the editor edits:
 // a new orientation starts as the table's first kind with the first colour
-// no orientation has and the default emblem, its symbol following the name;
+// no orientation has and an icon, the best match for its name;
 // one being edited starts from its values. Sending adds
 // or updates it, deleting removes it from everywhere; each closes the form.
 // New or edited is decided once, when the form opens: an id the draft does
@@ -47,7 +48,7 @@ export const useEditorOrientationForm = (
           description: "",
           fullDescription: "",
           website: "",
-          avatar: readAvatarConfig([], ""),
+          ...toOrientationFormLook([]),
         },
   );
 
@@ -68,6 +69,7 @@ export const useEditorOrientationForm = (
       .filter(({ id }) => id !== orientation?.id)
       .map(({ copies }) => readCopy(copies, "name", lang, lang) ?? ""),
     usedSymbols: getUsedAvatarSymbols(draft.orientations, editedId, lang),
+    usedIcons: getUsedOrientationIcons(draft.orientations, editedId, lang),
     uses: orientation
       ? getOrientationUses(draft, orientation.id, i18n)
       : undefined,

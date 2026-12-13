@@ -1,8 +1,8 @@
-import type { AvatarRendererSize } from "@/components/shared/AvatarRenderer/AvatarRenderer.types";
-import type { AvatarConfig } from "@/types/avatar";
+import type { OrientationDrawnLook } from "@/types/editor";
+import type { PREVIEW_SIZES } from "../../AvatarPreview.constants";
 
 export interface AvatarPreviewSizeProps {
-  config: AvatarConfig;
+  look: OrientationDrawnLook;
   color?: string;
-  size: Exclude<AvatarRendererSize, "fill">;
+  size: (typeof PREVIEW_SIZES)[number]; // in px
 }

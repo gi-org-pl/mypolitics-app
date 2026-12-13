@@ -54,7 +54,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1642951672665-Monarchia%25202.png",
+        "logoUrl": "fa-crown",
         "surveyId": ""
       },
       {
@@ -79,7 +79,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641908892586-transhumanizm%25202.png",
+        "logoUrl": "fa-robot",
         "surveyId": ""
       },
       {
@@ -104,7 +104,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615770338195-1200px-Hammer_and_sickle_red_on_transparent.svg.png",
+        "logoUrl": "mp-hammer-sickle",
         "surveyId": ""
       },
       {
@@ -129,7 +129,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615770725636-Bez%2520nazwy.png",
+        "logoUrl": "fa-eye",
         "surveyId": ""
       },
       {
@@ -154,7 +154,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615770908789-562px-Anarchy-symbol.svg.png",
+        "logoUrl": "mp-anarchy",
         "surveyId": ""
       },
       {
@@ -179,7 +179,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641907906840-Socjalizm%25202.png",
+        "logoUrl": "fa-hammer",
         "surveyId": ""
       },
       {
@@ -204,7 +204,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1616237499164-Kapitalizm.png",
+        "logoUrl": "fa-dollar-sign",
         "surveyId": ""
       },
       {
@@ -229,7 +229,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1642092912192-Regulacjonizm%25204.png",
+        "logoUrl": "fa-sliders",
         "surveyId": ""
       },
       {
@@ -254,7 +254,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1644831538000-Leseferyzm%25203.png",
+        "logoUrl": "fa-money-bill-wave",
         "surveyId": ""
       },
       {
@@ -279,7 +279,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1616237796961-Wolno%25C5%259B%25C4%2587.png",
+        "logoUrl": "fa-feather",
         "surveyId": ""
       },
       {
@@ -304,7 +304,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1616237889491-autorytaryzm.png",
+        "logoUrl": "fa-people-roof",
         "surveyId": ""
       },
       {
@@ -329,7 +329,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1616238041840-pacyfizm.png",
+        "logoUrl": "fa-peace",
         "surveyId": ""
       },
       {
@@ -354,7 +354,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1616238086327-militaryzm.png",
+        "logoUrl": "fa-jet-fighter",
         "surveyId": ""
       },
       {
@@ -379,7 +379,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1616813242120-ekologizm%25202.png",
+        "logoUrl": "fa-leaf",
         "surveyId": ""
       },
       {
@@ -404,7 +404,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1616238197843-industrializm.png",
+        "logoUrl": "fa-industry",
         "surveyId": ""
       },
       {
@@ -429,7 +429,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1647626424491-progresywizm%25203.png",
+        "logoUrl": "fa-arrow-trend-up",
         "surveyId": ""
       },
       {
@@ -454,7 +454,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1647626797401-Tradycjonalizm%25202.png",
+        "logoUrl": "fa-hourglass-half",
         "surveyId": ""
       },
       {
@@ -479,7 +479,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1647617687087-Kosmopolityzm%25201.png",
+        "logoUrl": "fa-globe",
         "surveyId": ""
       },
       {
@@ -504,7 +504,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1616238424383-nacjonalizm.png",
+        "logoUrl": "fa-flag",
         "surveyId": ""
       },
       {
@@ -529,7 +529,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics2/cdnv2-prochoice.svg",
+        "logoUrl": "fa-bolt-lightning",
         "surveyId": ""
       },
       {
@@ -554,7 +554,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics2/cdnv2-pistol.svg",
+        "logoUrl": "fa-gun",
         "surveyId": ""
       },
       {
@@ -604,7 +604,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1616290089536-95457.png",
+        "logoUrl": "fa-shield",
         "surveyId": ""
       },
       {
@@ -629,7 +629,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641909029798-Decentralizacja%25203.png",
+        "logoUrl": "fa-circle-nodes",
         "surveyId": ""
       },
       {
@@ -654,7 +654,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1616297183883-kisspng-federal-government-of-the-united-states-clip-art-building-silhouette-5ad71369be2a61.3777915915240446497789.png",
+        "logoUrl": "fa-arrows-to-dot",
         "surveyId": ""
       },
       {
@@ -679,7 +679,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1616297772560-gallows.png",
+        "logoUrl": "fa-handcuffs",
         "surveyId": ""
       },
       {
@@ -704,7 +704,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1616298108503-Bez%2520nazwy.png",
+        "logoUrl": "fa-file-pen",
         "surveyId": ""
       },
       {
@@ -729,7 +729,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1616328983595-Post%25C4%2599p.png",
+        "logoUrl": "fa-rocket",
         "surveyId": ""
       },
       {
@@ -754,7 +754,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641909250360-monkey-icon-19.png",
+        "logoUrl": "fa-tree",
         "surveyId": ""
       },
       {
@@ -779,7 +779,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1643583138849-Autorytaryzm%25202.png",
+        "logoUrl": "fa-gavel",
         "surveyId": ""
       },
       {
@@ -804,7 +804,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1616329991198-Demokracja.png",
+        "logoUrl": "fa-check-to-slot",
         "surveyId": ""
       },
       {
@@ -829,7 +829,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1616330332331-Kosmopolityzm.png",
+        "logoUrl": "fa-building-un",
         "surveyId": ""
       },
       {
@@ -854,7 +854,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1620645891381-autarkia.png",
+        "logoUrl": "fa-lock",
         "surveyId": ""
       },
       {
@@ -879,7 +879,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1616342161688-Demokracja.png",
+        "logoUrl": "fa-check-to-slot",
         "surveyId": ""
       },
       {
@@ -904,7 +904,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1616344228260-Indywidualizm.png",
+        "logoUrl": "fa-person",
         "surveyId": ""
       },
       {
@@ -929,7 +929,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1616344427898-Kolektywizm.png",
+        "logoUrl": "fa-handshake",
         "surveyId": ""
       },
       {
@@ -954,7 +954,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1616348149330-Bez%2520nazwy.png",
+        "logoUrl": "fa-cross",
         "surveyId": ""
       },
       {
@@ -979,7 +979,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1616353787208-Bez%2520nazwy.png",
+        "logoUrl": "fa-baby",
         "surveyId": ""
       },
       {
@@ -1004,7 +1004,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1619738096853-89013.png",
+        "logoUrl": "fa-church",
         "surveyId": ""
       },
       {
@@ -1029,7 +1029,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1647644372636-Sekularyzm%25202.png",
+        "logoUrl": "fa-scissors",
         "surveyId": ""
       },
       {
@@ -1054,7 +1054,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641908026710-europa%2520gwiazda.png",
+        "logoUrl": "mp-eu-stars",
         "surveyId": ""
       },
       {
@@ -1079,7 +1079,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641909359764-europa.png",
+        "logoUrl": "fa-puzzle-piece",
         "surveyId": ""
       },
       {
@@ -1104,7 +1104,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641911066956-izolacjonizm%25202.png",
+        "logoUrl": "mp-fence",
         "surveyId": ""
       },
       {
@@ -1129,7 +1129,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1620324320719-cenzura.png",
+        "logoUrl": "fa-comment-slash",
         "surveyId": ""
       },
       {
@@ -1154,7 +1154,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1647123252149-panstwo%2520opiekuncze%25202.png",
+        "logoUrl": "fa-hand-holding-heart",
         "surveyId": ""
       },
       {
@@ -1179,7 +1179,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1620438055850-panstwo%2520minimum.png",
+        "logoUrl": "fa-user-shield",
         "surveyId": ""
       },
       {
@@ -1204,7 +1204,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641910006521-euroscept.png",
+        "logoUrl": "mp-eu-stars-slash",
         "surveyId": ""
       },
       {
@@ -1229,7 +1229,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1620739478447-gallows-pngrepo-com.png",
+        "logoUrl": "fa-skull",
         "surveyId": ""
       },
       {
@@ -1254,7 +1254,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1620862033002-Demokracja.png",
+        "logoUrl": "fa-hand",
         "surveyId": ""
       },
       {
@@ -1279,7 +1279,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1621458578188-Supremacja%2520rasowa.png",
+        "logoUrl": "fa-users-slash",
         "surveyId": ""
       },
       {
@@ -1304,7 +1304,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1621459450473-egalitaryzm%2520rasowy.png",
+        "logoUrl": "fa-people-group",
         "surveyId": ""
       },
       {
@@ -1329,7 +1329,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1643583152550-r%25C3%25B3wno%25C5%259B%25C4%2587%2520p%25C5%2582ci.png",
+        "logoUrl": "fa-venus-mars",
         "surveyId": ""
       },
       {
@@ -1354,7 +1354,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1643583161589-wolno%25C5%259B%25C4%2587%2520s%25C5%2582owa.png",
+        "logoUrl": "fa-comment",
         "surveyId": ""
       },
       {
@@ -1379,7 +1379,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1642093578980-compass-icon-png-21.png",
+        "logoUrl": "fa-gear",
         "surveyId": ""
       },
       {
@@ -1404,7 +1404,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641911968027-europa%2520gwiazda.png",
+        "logoUrl": "fa-arrows-rotate",
         "surveyId": ""
       },
       {
@@ -1429,7 +1429,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641908008674-Rep%2520Nat.png",
+        "logoUrl": "fa-users-line",
         "surveyId": ""
       },
       {
@@ -1454,7 +1454,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641912299904-Autorytaryzm%25202.png",
+        "logoUrl": "fa-person-military-pointing",
         "surveyId": ""
       },
       {
@@ -1479,7 +1479,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641912161601-technokracja.png",
+        "logoUrl": "fa-user-gear",
         "surveyId": ""
       },
       {
@@ -1504,7 +1504,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641907997733-infoanarchizm.png",
+        "logoUrl": "mp-copyleft",
         "surveyId": ""
       },
       {
@@ -1529,7 +1529,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641913115252-Gospodarka%2520planowana.png",
+        "logoUrl": "fa-clipboard-list",
         "surveyId": ""
       },
       {
@@ -1554,7 +1554,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641907199780-anarchia.png",
+        "logoUrl": "mp-anarchy",
         "surveyId": ""
       },
       {
@@ -1579,7 +1579,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641926530363-Pa%25C5%2584stwo%25202.png",
+        "logoUrl": "fa-landmark-flag",
         "surveyId": ""
       },
       {
@@ -1604,7 +1604,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641907980227-panarchizm.png",
+        "logoUrl": "fa-infinity",
         "surveyId": ""
       },
       {
@@ -1629,7 +1629,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641913161962-Socjalizm%25202.png",
+        "logoUrl": "fa-helmet-safety",
         "surveyId": ""
       },
       {
@@ -1654,7 +1654,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641907946660-pacyfizm.png",
+        "logoUrl": "fa-hand-peace",
         "surveyId": ""
       },
       {
@@ -1679,7 +1679,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641907917267-Socjalizm%25201.png",
+        "logoUrl": "fa-hand-fist",
         "surveyId": ""
       },
       {
@@ -1704,7 +1704,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641911947865-138647-200.png",
+        "logoUrl": "fa-users-gear",
         "surveyId": ""
       },
       {
@@ -1729,7 +1729,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1647627223912-Syndykalizm%25202.png",
+        "logoUrl": "fa-screwdriver-wrench",
         "surveyId": ""
       },
       {
@@ -1754,7 +1754,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641907778518-noose-icon-20.png",
+        "logoUrl": "fa-calendar-day",
         "surveyId": ""
       },
       {
@@ -1779,7 +1779,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641907683256-576-5761790_monitoring-and-resolution-construction-worker-icon-png.png",
+        "logoUrl": "fa-person-digging",
         "surveyId": ""
       },
       {
@@ -1804,7 +1804,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641914625810-no-guns-png.png",
+        "logoUrl": "mp-gun-slash",
         "surveyId": ""
       },
       {
@@ -1829,7 +1829,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1642381596743-georgizm.png",
+        "logoUrl": "fa-mountain-sun",
         "surveyId": ""
       },
       {
@@ -1854,7 +1854,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1643217298576-1280px-Imp_flag.svg.png",
+        "logoUrl": "fa-chess-rook",
         "surveyId": ""
       },
       {
@@ -1879,7 +1879,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1643290925257-anarc.png",
+        "logoUrl": "mp-anarchy",
         "surveyId": ""
       },
       {
@@ -1904,7 +1904,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1643478678383-Ateizm.png",
+        "logoUrl": "mp-church-slash",
         "surveyId": ""
       },
       {
@@ -1929,7 +1929,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1643552943126-Korpo.png",
+        "logoUrl": "fa-building",
         "surveyId": ""
       },
       {
@@ -1954,7 +1954,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1643553635801-lemon.png",
+        "logoUrl": "fa-lemon",
         "surveyId": ""
       },
       {
@@ -1979,7 +1979,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1643755432711-Separatyzm.png",
+        "logoUrl": "fa-arrows-split-up-and-left",
         "surveyId": ""
       },
       {
@@ -2004,7 +2004,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1643761780593-Agraryzm.png",
+        "logoUrl": "fa-tractor",
         "surveyId": ""
       },
       {
@@ -2029,7 +2029,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1644836333093-196-1968127_syringe-svg-png-icon-free-download-syringe-icon.png",
+        "logoUrl": "fa-syringe",
         "surveyId": ""
       },
       {
@@ -2054,7 +2054,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1645661977201-Pa%25C5%2584stwo%25202.png",
+        "logoUrl": "fa-sack-dollar",
         "surveyId": ""
       },
       {
@@ -2079,7 +2079,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1645897487497-Socjalizm%25201.png",
+        "logoUrl": "fa-hand-fist",
         "surveyId": ""
       },
       {
@@ -2104,7 +2104,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1645897765468-Reforma.png",
+        "logoUrl": "fa-lightbulb",
         "surveyId": ""
       },
       {
@@ -2129,7 +2129,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1646608794686-Antysemityzm.png",
+        "logoUrl": "fa-ban",
         "surveyId": ""
       },
       {
@@ -2154,7 +2154,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1648048629234-Socjal.png",
+        "logoUrl": "fa-house-chimney-user",
         "surveyId": ""
       },
       {
@@ -2179,7 +2179,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1661037765247-Wolontariat.png",
+        "logoUrl": "fa-handshake-angle",
         "surveyId": ""
       },
       {
@@ -2204,7 +2204,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1649150066032-darwinizm.png",
+        "logoUrl": "fa-dna",
         "surveyId": ""
       },
       {
@@ -2229,7 +2229,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1650901925338-test%28aut%29.png",
+        "logoUrl": "fa-link-slash",
         "surveyId": ""
       },
       {
@@ -2254,7 +2254,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1650902116906-test%28dem%29.png",
+        "logoUrl": "mp-ballot-slash",
         "surveyId": ""
       },
       {
@@ -2279,7 +2279,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1655565121678-Reforma.png",
+        "logoUrl": "fa-heart",
         "surveyId": ""
       },
       {
@@ -2304,7 +2304,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1655566077118-Bez%2520nazwy.png",
+        "logoUrl": "fa-brain",
         "surveyId": ""
       },
       {
@@ -2329,7 +2329,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1657383902029-Merytokracja.png",
+        "logoUrl": "fa-award",
         "surveyId": ""
       },
       {
@@ -2354,7 +2354,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1661038907741-Pob%25C3%25B3r.png",
+        "logoUrl": "fa-person-military-rifle",
         "surveyId": ""
       },
       {
@@ -2379,7 +2379,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "",
+        "logoUrl": "mp-pyramid",
         "surveyId": ""
       },
       {
@@ -2404,7 +2404,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "",
+        "logoUrl": "fa-equals",
         "surveyId": ""
       }
     ],
@@ -20625,7 +20625,7 @@
           "sr": null
         },
         "color": "#54dd82",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1655565121678-Reforma.png",
+        "logoUrl": "fa-heart",
         "description": {
           "pl": null,
           "en": null,
@@ -20647,7 +20647,7 @@
           "sr": null
         },
         "color": "#dd5454",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1655566077118-Bez%2520nazwy.png",
+        "logoUrl": "fa-brain",
         "description": {
           "pl": null,
           "en": null,
@@ -20669,7 +20669,7 @@
           "sr": null
         },
         "color": "#7851a9",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1642951672665-Monarchia%25202.png",
+        "logoUrl": "fa-crown",
         "description": {
           "pl": "Ustrój polityczny lub forma rządów, gdzie niewybieraną w sposób republikański głową państwa jest jedna osoba, nazywana monarchą. Obecnie monarcha sprawuje władzę zazwyczaj dożywotnio. Jego funkcja jest często dziedziczna i zwykle jego stanowisko jest nieusuwalne.",
           "en": null,
@@ -20691,7 +20691,7 @@
           "sr": null
         },
         "color": "#795548",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615770725636-Bez%2520nazwy.png",
+        "logoUrl": "fa-eye",
         "description": {
           "pl": "System polityczny, oparty na obowiązującej wszystkich ideologii i na absolutnej władzy jednej partii",
           "en": null,
@@ -20713,7 +20713,7 @@
           "sr": null
         },
         "color": "#192430",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615770908789-562px-Anarchy-symbol.svg.png",
+        "logoUrl": "mp-anarchy",
         "description": {
           "pl": "Ideologia i ruch społeczny głoszące zbędność państwa i wszelkich jego organów, uznające nieograniczoną wolność jednostki za wartość nadrzędną, postulujące oparcie życia społecznego na związkach wolnych gmin.",
           "en": null,
@@ -20735,7 +20735,7 @@
           "sr": null
         },
         "color": "#192430",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1643290925257-anarc.png",
+        "logoUrl": "mp-anarchy",
         "description": {
           "pl": "Doktryna polityczna i ruch społeczny, które cechują się niechęcią wobec władzy oraz odrzuceniem własności prywatnej i wszelkich przymusowych form hierarchii. Anarchizm wzywa do zniesienia państwa, które uważa za niepotrzebne i szkodliwe.",
           "en": null,
@@ -20757,7 +20757,7 @@
           "sr": null
         },
         "color": "#ffeb3b",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1616342161688-Demokracja.png",
+        "logoUrl": "fa-check-to-slot",
         "description": {
           "pl": "Jeden z typów ustroju państwa, zakładający udział obywateli w sprawowaniu władzy.",
           "en": null,
@@ -20779,7 +20779,7 @@
           "sr": null
         },
         "color": "#30d5c7",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1620862033002-Demokracja.png",
+        "logoUrl": "fa-hand",
         "description": {
           "pl": null,
           "en": null,
@@ -20801,7 +20801,7 @@
           "sr": null
         },
         "color": "#009688",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641912299904-Autorytaryzm%25202.png",
+        "logoUrl": "fa-person-military-pointing",
         "description": {
           "pl": "System sprawowania władzy państwowej, poprzez radę wojskową ustanawianą zwykle w wyniku przeprowadzonego wojskowego zamachu stanu, w którym wojskowi łączą funkcje dowódcze z głównymi funkcjami w aparacie państwowym, rządzą opierając się na armii i z wykorzystaniem wojskowych metod działania.",
           "en": null,
@@ -20823,7 +20823,7 @@
           "sr": null
         },
         "color": "#ff0000",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641912161601-technokracja.png",
+        "logoUrl": "fa-user-gear",
         "description": {
           "pl": null,
           "en": null,
@@ -20845,7 +20845,7 @@
           "sr": null
         },
         "color": "#d7943f",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1645661977201-Pa%25C5%2584stwo%25202.png",
+        "logoUrl": "fa-sack-dollar",
         "description": {
           "pl": null,
           "en": null,
@@ -20867,7 +20867,7 @@
           "sr": null
         },
         "color": "#ff0000",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1649150066032-darwinizm.png",
+        "logoUrl": "fa-dna",
         "description": {
           "pl": null,
           "en": null,
@@ -20889,7 +20889,7 @@
           "sr": null
         },
         "color": "#e41b21",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641907917267-Socjalizm%25201.png",
+        "logoUrl": "fa-hand-fist",
         "description": {
           "pl": null,
           "en": null,
@@ -20911,7 +20911,7 @@
           "sr": null
         },
         "color": "#ffc107",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641907778518-noose-icon-20.png",
+        "logoUrl": "fa-calendar-day",
         "description": {
           "pl": "Nadejdzie wkrótce taki dzień że zginą wszyscy śmiercią szczura\nNie topór nie katowski pień lecz jęk i zaśpiew sznura\nNie znajdziesz bowiem w świecie kul co pomszczą ich okrutne zbrodnie\nNieważne który z nich co czuł nie może umrzeć godnie",
           "en": null,
@@ -20933,7 +20933,7 @@
           "sr": null
         },
         "color": "#ffe101",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1616348149330-Bez%2520nazwy.png",
+        "logoUrl": "fa-cross",
         "description": {
           "pl": "Doktryna polityczna, według której władzę w państwie sprawuje kapłan lub kapłani i w której duchowni decydują o sprawach cywilnych i religijnych. Utrzymuje się wtedy, że sprawujący władzę w państwie są powoływani przez Boga lub bogów, którzy sprawują w nim rzeczywistą władzę. Celem władzy ziemskiej jest realizacja nadrzędnej woli, władzy boskiej i urzeczywistnienie uniwersalnych zasad ustanowionych przez Boga lub bogów.",
           "en": null,
@@ -20955,7 +20955,7 @@
           "sr": null
         },
         "color": "#ff9800",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641908008674-Rep%2520Nat.png",
+        "logoUrl": "fa-users-line",
         "description": {
           "pl": null,
           "en": null,
@@ -20977,7 +20977,7 @@
           "sr": null
         },
         "color": "#1c25b2",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1620438055850-panstwo%2520minimum.png",
+        "logoUrl": "fa-user-shield",
         "description": {
           "pl": null,
           "en": null,
@@ -20999,7 +20999,7 @@
           "sr": null
         },
         "color": "#e4b6e4",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1647123252149-panstwo%2520opiekuncze%25202.png",
+        "logoUrl": "fa-hand-holding-heart",
         "description": {
           "pl": "Państwo opiekuńcze to państwo o gospodarce rynkowej z silnym interwencjonizmem państwowym, będącym przeciwieństwem liberalizmu ekonomicznego, ma kłaść szczególny nacisk na rozwiązywanie problemów społecznych.",
           "en": null,
@@ -21021,7 +21021,7 @@
           "sr": null
         },
         "color": "#4caf50",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1644836333093-196-1968127_syringe-svg-png-icon-free-download-syringe-icon.png",
+        "logoUrl": "fa-syringe",
         "description": {
           "pl": null,
           "en": null,
@@ -21043,7 +21043,7 @@
           "sr": null
         },
         "color": "#fe0000",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1620324320719-cenzura.png",
+        "logoUrl": "fa-comment-slash",
         "description": {
           "pl": null,
           "en": null,
@@ -21065,7 +21065,7 @@
           "sr": null
         },
         "color": "#e94325",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1620739478447-gallows-pngrepo-com.png",
+        "logoUrl": "fa-skull",
         "description": {
           "pl": null,
           "en": null,
@@ -21087,7 +21087,7 @@
           "sr": null
         },
         "color": "#5882fa",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1616330332331-Kosmopolityzm.png",
+        "logoUrl": "fa-building-un",
         "description": {
           "pl": null,
           "en": null,
@@ -21109,7 +21109,7 @@
           "sr": null
         },
         "color": "#151b66",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1643217298576-1280px-Imp_flag.svg.png",
+        "logoUrl": "fa-chess-rook",
         "description": {
           "pl": null,
           "en": null,
@@ -21131,7 +21131,7 @@
           "sr": null
         },
         "color": "#ff9800",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1643755432711-Separatyzm.png",
+        "logoUrl": "fa-arrows-split-up-and-left",
         "description": {
           "pl": null,
           "en": null,
@@ -21153,7 +21153,7 @@
           "sr": null
         },
         "color": "#dd0000",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1646608794686-Antysemityzm.png",
+        "logoUrl": "fa-ban",
         "description": {
           "pl": null,
           "en": null,
@@ -21175,7 +21175,7 @@
           "sr": null
         },
         "color": "#324C52",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics2/cdnv2-pistol.svg",
+        "logoUrl": "fa-gun",
         "description": {
           "pl": "Poparcie dla prawa do posiadania broni.",
           "en": null,
@@ -21197,7 +21197,7 @@
           "sr": null
         },
         "color": "#30444c",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641914625810-no-guns-png.png",
+        "logoUrl": "mp-gun-slash",
         "description": {
           "pl": null,
           "en": null,
@@ -21219,7 +21219,7 @@
           "sr": null
         },
         "color": "#3cb371",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1643583161589-wolno%25C5%259B%25C4%2587%2520s%25C5%2582owa.png",
+        "logoUrl": "fa-comment",
         "description": {
           "pl": null,
           "en": null,
@@ -21241,7 +21241,7 @@
           "sr": null
         },
         "color": "#f44336",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641907997733-infoanarchizm.png",
+        "logoUrl": "mp-copyleft",
         "description": {
           "pl": null,
           "en": null,
@@ -21263,7 +21263,7 @@
           "sr": null
         },
         "color": "#cfcfcf",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641907980227-panarchizm.png",
+        "logoUrl": "fa-infinity",
         "description": {
           "pl": null,
           "en": null,
@@ -21285,7 +21285,7 @@
           "sr": null
         },
         "color": "#59a224",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1642381596743-georgizm.png",
+        "logoUrl": "fa-mountain-sun",
         "description": {
           "pl": null,
           "en": null,
@@ -21307,7 +21307,7 @@
           "sr": null
         },
         "color": "#f44336",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1643478678383-Ateizm.png",
+        "logoUrl": "mp-church-slash",
         "description": {
           "pl": null,
           "en": null,
@@ -21329,7 +21329,7 @@
           "sr": null
         },
         "color": "#046700",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1643761780593-Agraryzm.png",
+        "logoUrl": "fa-tractor",
         "description": {
           "pl": null,
           "en": null,
@@ -21351,7 +21351,7 @@
           "sr": null
         },
         "color": "#d00404",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615770338195-1200px-Hammer_and_sickle_red_on_transparent.svg.png",
+        "logoUrl": "mp-hammer-sickle",
         "description": {
           "pl": "Ideologia i doktryna społeczna głosząca zniesienie własności prywatnej i różnic klasowych, uspołecznienie środków produkcji i równy podział dóbr",
           "en": null,
@@ -21373,7 +21373,7 @@
           "sr": null
         },
         "color": "#d00404",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641913161962-Socjalizm%25202.png",
+        "logoUrl": "fa-helmet-safety",
         "description": {
           "pl": "W doktrynie marksistowskiej forma sprawowania władzy, na etapie następującym bezpośrednio po rewolucji proletariackiej.",
           "en": null,
@@ -21395,7 +21395,7 @@
           "sr": null
         },
         "color": "#9c3e26",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641913115252-Gospodarka%2520planowana.png",
+        "logoUrl": "fa-clipboard-list",
         "description": {
           "pl": null,
           "en": null,
@@ -21417,7 +21417,7 @@
           "sr": null
         },
         "color": "#c3272b",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1647627223912-Syndykalizm%25202.png",
+        "logoUrl": "fa-screwdriver-wrench",
         "description": {
           "pl": null,
           "en": null,
@@ -21439,7 +21439,7 @@
           "sr": null
         },
         "color": "#f44336",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641907683256-576-5761790_monitoring-and-resolution-construction-worker-icon-png.png",
+        "logoUrl": "fa-person-digging",
         "description": {
           "pl": null,
           "en": null,
@@ -21461,7 +21461,7 @@
           "sr": null
         },
         "color": "#795548",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641911947865-138647-200.png",
+        "logoUrl": "fa-users-gear",
         "description": {
           "pl": null,
           "en": null,
@@ -21483,7 +21483,7 @@
           "sr": null
         },
         "color": "#cccc11",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1643553635801-lemon.png",
+        "logoUrl": "fa-lemon",
         "description": {
           "pl": null,
           "en": null,
@@ -21505,7 +21505,7 @@
           "sr": null
         },
         "color": "#76d7c4",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1643552943126-Korpo.png",
+        "logoUrl": "fa-building",
         "description": {
           "pl": null,
           "en": null,
@@ -21527,7 +21527,7 @@
           "sr": null
         },
         "color": "#983636",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1616290089536-95457.png",
+        "logoUrl": "fa-shield",
         "description": {
           "pl": "Pogląd gospodarczy, którego celem jest ochrona produkcji i handlu krajowego przed konkurencją zagraniczną, głównie za pomocą ceł nakładanych na przywożone towary oraz koncesji i zakazów.",
           "en": null,
@@ -21549,7 +21549,7 @@
           "sr": null
         },
         "color": "#ad592b",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1620645891381-autarkia.png",
+        "logoUrl": "fa-lock",
         "description": {
           "pl": "Cecha gospodarki lub cel polityki gospodarczej, prowadzonej przez państwo lub grupę państw, dążące do zaspokojenia wszelkich potrzeb gospodarki, zarówno konsumpcyjnych, jak i produkcyjnych, w ramach własnych możliwości.",
           "en": null,
@@ -21571,7 +21571,7 @@
           "sr": null
         },
         "color": "#8e338b",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1643583152550-r%25C3%25B3wno%25C5%259B%25C4%2587%2520p%25C5%2582ci.png",
+        "logoUrl": "fa-venus-mars",
         "description": {
           "pl": null,
           "en": null,
@@ -21593,7 +21593,7 @@
           "sr": null
         },
         "color": "#fc6371",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1616353787208-Bez%2520nazwy.png",
+        "logoUrl": "fa-baby",
         "description": {
           "pl": "Sprzeciw wobec aborcji na życzenie.",
           "en": null,
@@ -21615,7 +21615,7 @@
           "sr": null
         },
         "color": "#851C22",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics2/cdnv2-prochoice.svg",
+        "logoUrl": "fa-bolt-lightning",
         "description": {
           "pl": "Poparcie dla legalnej aborcji",
           "en": null,
@@ -21659,7 +21659,7 @@
           "sr": null
         },
         "color": "#de95ea",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641907946660-pacyfizm.png",
+        "logoUrl": "fa-hand-peace",
         "description": {
           "pl": null,
           "en": null,
@@ -21681,7 +21681,7 @@
           "sr": null
         },
         "color": "#0d6699",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641908892586-transhumanizm%25202.png",
+        "logoUrl": "fa-robot",
         "description": {
           "pl": "Ruch intelektualny, kulturowy oraz polityczny postulujący możliwość i potrzebę (ale nie konieczność) wykorzystania nauki i techniki, w szczególności neurotechnologii, biotechnologii i nanotechnologii, do przezwyciężenia ludzkich ograniczeń i poprawy kondycji ludzkiej.",
           "en": null,
@@ -21703,7 +21703,7 @@
           "sr": null
         },
         "color": "#003399",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641911968027-europa%2520gwiazda.png",
+        "logoUrl": "fa-arrows-rotate",
         "description": {
           "pl": null,
           "en": null,
@@ -21725,7 +21725,7 @@
           "sr": null
         },
         "color": "#003399",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641910006521-euroscept.png",
+        "logoUrl": "mp-eu-stars-slash",
         "description": {
           "pl": "Niechęć do większej integracji krajów Unii Europejskiej i powiększenia jej o nowe państwa członkowskie lub sprzeciw wobec szybkiego wejścia do niej w przypadku krajów kandydujących.",
           "en": null,
@@ -21747,7 +21747,7 @@
           "sr": null
         },
         "color": "#003399",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641908026710-europa%2520gwiazda.png",
+        "logoUrl": "mp-eu-stars",
         "description": {
           "pl": null,
           "en": null,
@@ -21769,7 +21769,7 @@
           "sr": null
         },
         "color": "#ff9800",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641909359764-europa.png",
+        "logoUrl": "fa-puzzle-piece",
         "description": {
           "pl": null,
           "en": null,
@@ -21791,7 +21791,7 @@
           "sr": null
         },
         "color": "#003785",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1657383902029-Merytokracja.png",
+        "logoUrl": "fa-award",
         "description": {
           "pl": "System, w którym pozycje uzależnione są od kompetencji, definiowanych jako połączenie inteligencji i edukacji, weryfikowanych za pomocą obiektywnych systemów oceny (np. certyfikatów). Merytokracja stanowi przeciwieństwo władzy budowanej w oparciu o członków rodziny (nepotyzm), klasy (oligarchia) czy narodowość (nacjonalizm).",
           "en": null,
@@ -21813,7 +21813,7 @@
           "sr": null
         },
         "color": "#795548",
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1661038907741-Pob%25C3%25B3r.png",
+        "logoUrl": "fa-person-military-rifle",
         "description": {
           "pl": null,
           "en": null,
@@ -22053,73 +22053,73 @@
         "id": "60909dd374307d0006c62f25",
         "name": "Anarchokapitalizm",
         "color": null,
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1620090316175-akap.png"
+        "logoUrl": "fa-money-bill-transfer"
       },
       {
         "id": "60909de374307d0006c62f64",
         "name": "Minarchizm",
         "color": null,
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1620090331830-Minarch_flag.png"
+        "logoUrl": "fa-shield-halved"
       },
       {
         "id": "60909dfc74307d0006c6308b",
         "name": "Korwinizm",
         "color": null,
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1620090359246-Korwin_flag.png"
+        "logoUrl": "mp-bow-tie"
       },
       {
         "id": "6091d57674307d0006d5c464",
         "name": "Narodowy Socjalizm",
         "color": null,
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1620170093334-Nazi_flag.png"
+        "logoUrl": "fa-triangle-exclamation"
       },
       {
         "id": "6091d58274307d0006d5c4a4",
         "name": "Faszyzm",
         "color": null,
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1620170109649-faszyzm.png"
+        "logoUrl": "mp-fasces"
       },
       {
         "id": "6096d3d374307d00061294b0",
         "name": "Marksizm",
         "color": null,
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1620497346700-Orthmarx_flag.png"
+        "logoUrl": "fa-book-open"
       },
       {
         "id": "6096e73474307d000613bef3",
         "name": "Anarchoprymitywizm",
         "color": null,
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1620502311779-Anprim_flag.png"
+        "logoUrl": "fa-campground"
       },
       {
         "id": "6096e74974307d000613c058",
         "name": "Anarchokomunizm",
         "color": null,
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1620502338385-Ancom_flag.png"
+        "logoUrl": "fa-hands-holding-circle"
       },
       {
         "id": "609bb66d74307d00064e36a1",
         "name": "Anarchizm egoistyczny",
         "color": null,
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1620817508281-Egoism_flag.png"
+        "logoUrl": "fa-user"
       },
       {
         "id": "60a6c93674307d0006d4e67f",
         "name": "Paleolibertarianizm",
         "color": null,
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1621543200167-Paleobert_flag.png"
+        "logoUrl": "fa-hat-cowboy"
       },
       {
         "id": "60a6deaf74307d0006d68939",
         "name": "Socjaldemokracja",
         "color": null,
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1621548710640-Socdem_flag.png"
+        "logoUrl": "mp-rose"
       },
       {
         "id": "60ac385e68983e000632d498",
         "name": "Socjalliberalizm",
         "color": null,
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1643583237988-Soclib_flag.png"
+        "logoUrl": "fa-handshake-simple"
       },
       {
         "id": "60b3e41e77a5d7000636df14",
@@ -22131,7 +22131,7 @@
         "id": "60be3e08b364450006c516a8",
         "name": "Klasyczny Liberalizm",
         "color": null,
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1643583229935-Classlib_flag.png"
+        "logoUrl": "mp-torch"
       },
       {
         "id": "60d7b3231f404f0006b34fb2",
@@ -22143,7 +22143,7 @@
         "id": "619082e79fc83b00069cb563",
         "name": "Agoryzm",
         "color": null,
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641892252824-Agorism_flag.svg.png"
+        "logoUrl": "fa-store"
       },
       {
         "id": "6192238a3d95b000068c7b5f",
@@ -22173,79 +22173,79 @@
         "id": "61afb965a18edb0007ec5937",
         "name": "Narodowy bolszewizm",
         "color": null,
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641892334847-2880px-Nazbol_flag.svg.png"
+        "logoUrl": "fa-circle-half-stroke"
       },
       {
         "id": "61b093a5a18edb0007efd969",
         "name": "Anarchizm",
         "color": null,
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641918321455-1628318647879-Anarchism_flag.png"
+        "logoUrl": "mp-anarchy"
       },
       {
         "id": "61b093c4a18edb0007efda49",
         "name": "Socjalizm demokratyczny",
         "color": null,
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641892418854-2880px-Demsoc_flag.svg.png"
+        "logoUrl": "fa-people-carry-box"
       },
       {
         "id": "61b0a2ada18edb0007f03dcd",
         "name": "Konserwatywny liberalizm",
         "color": null,
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641912338502-Conlib_flag.png"
+        "logoUrl": "fa-scale-balanced"
       },
       {
         "id": "61b0b894a18edb0007f0c0f0",
         "name": "Mutualizm",
         "color": null,
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641892540939-2880px-Mutualism_flag.svg.png"
+        "logoUrl": "fa-right-left"
       },
       {
         "id": "61b0ed11a18edb0007f244e5",
         "name": "Anarchosyndykalizm",
         "color": null,
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641892560554-2880px-Ansynd_flag2.svg.png"
+        "logoUrl": "fa-toolbox"
       },
       {
         "id": "61b0ed93a18edb0007f24744",
         "name": "Socjalizm rynkowy",
         "color": null,
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641892621407-2880px-Marksoc_flag.svg.png"
+        "logoUrl": "fa-chart-pie"
       },
       {
         "id": "61b0eda5a18edb0007f247c4",
         "name": "Narodowy kapitalizm",
         "color": null,
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641892665738-2880px-Nazcap_flag.svg.png"
+        "logoUrl": "fa-coins"
       },
       {
         "id": "61b0edcfa18edb0007f24a72",
         "name": "Paleokonserwatyzm",
         "color": null,
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641892762794-2880px-Paleocon_flag.svg.png"
+        "logoUrl": "fa-scroll"
       },
       {
         "id": "61b0ee23a18edb0007f24b20",
         "name": "Neokonserwatyzm",
         "color": null,
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641892774951-2880px-Neocon_flag.svg.png"
+        "logoUrl": "fa-flag-usa"
       },
       {
         "id": "61b0ee36a18edb0007f24bbe",
         "name": "Dengizm",
         "color": null,
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641907368857-dengizm.png"
+        "logoUrl": "fa-yen-sign"
       },
       {
         "id": "61b0ee4fa18edb0007f24c0a",
         "name": "Strasseryzm",
         "color": null,
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641892863202-1599px-Strasser_flag.svg.png"
+        "logoUrl": "fa-hammer"
       },
       {
         "id": "61b0ee83a18edb0007f24d1f",
         "name": "Marksizm-leninizm",
         "color": null,
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641892966282-2880px-ML_flag.svg.png"
+        "logoUrl": "fa-star"
       },
       {
         "id": "61bfae6ca18edb00074b090b",
@@ -22287,31 +22287,31 @@
         "id": "61c0c7dea18edb0007530f95",
         "name": "Pinochetyzm",
         "color": null,
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641907385597-Pinochetyzm.png"
+        "logoUrl": "fa-medal"
       },
       {
         "id": "61ce05e17978090006c5f0d3",
         "name": "Minarchosocjalizm",
         "color": null,
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641893018183-2880px-Minsoc_flag.svg.png"
+        "logoUrl": "fa-shield-heart"
       },
       {
         "id": "61d2d0d58543903bfb4b6bcd",
         "name": "Narodowy konserwatyzm",
         "color": null,
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641918751415-Natcon.png"
+        "logoUrl": "fa-house-flag"
       },
       {
         "id": "61d2e19985439003a24c3371",
         "name": "Kapitalizm państwowy",
         "color": null,
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641893121451-2880px-Statecap_flag.svg.png"
+        "logoUrl": "fa-building-flag"
       },
       {
         "id": "61d5e30b854390360c670e9f",
         "name": "Stalinizm",
         "color": null,
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641893141158-2880px-Stalin_flag.svg.png"
+        "logoUrl": "fa-user-lock"
       },
       {
         "id": "61d8f08c854390252c7d8938",
@@ -22323,145 +22323,145 @@
         "id": "61de1fe82d021500085cef00",
         "name": "Polski falangizm",
         "color": null,
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641947090670-1200px-Green_flag_with_symbol_of_falanga.svg.png"
+        "logoUrl": "fa-chess-knight"
       },
       {
         "id": "61dea5c32d021500085e26b4",
         "name": "Frankizm",
         "color": null,
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1641997534501-frankizm.png"
+        "logoUrl": "fa-monument"
       },
       {
         "id": "620934c233a01c0007031b1f",
         "name": "Hoppeanizm",
         "color": null,
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1644770480206-1280px-Hoppe_flag.svg.png"
+        "logoUrl": "fa-house-lock"
       },
       {
         "id": "620955fc33a01c000703c292",
         "name": "Konserwatywny socjalizm",
         "color": null,
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1644778988448-KonSoc.png"
+        "logoUrl": "fa-house-chimney"
       },
       {
         "id": "62097dc833a01c00070529b3",
         "name": "Ekofaszyzm",
         "color": null,
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1644878330851-ekofarsz.png"
+        "logoUrl": "fa-seedling"
       },
       {
         "id": "62098c0033a01c000705b775",
         "name": "Konserwatyzm paternalistyczny",
         "color": null,
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1644792827098-Konserwatyzm%2520paternalistyczny.png"
+        "logoUrl": "fa-hands-holding-child"
       },
       {
         "id": "620d4fa4ae020a000ac434d9",
         "name": "Liberalizm",
         "color": null,
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1645039510508-Liberalizm.png"
+        "logoUrl": "fa-feather-pointed"
       },
       {
         "id": "62102bafae020a000ad9c31a",
         "name": "Monarcho-kapitalizm",
         "color": null,
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1645226862518-1280px-Moncap_flag.svg.png"
+        "logoUrl": "fa-chess-king"
       },
       {
         "id": "6212c785ae020a000aec3397",
         "name": "Neolibertarianizm",
         "color": null,
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1645397890909-Neolibertarianizm.png"
+        "logoUrl": "fa-unlock-keyhole"
       },
       {
         "id": "6213b145ae020a000aeec053",
         "name": "Socjalautorytaryzm",
         "color": null,
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1645457593360-1280px-Socauth_flag.svg.png"
+        "logoUrl": "fa-hand-back-fist"
       },
       {
         "id": "622cfbea5d7fb2000963884d",
         "name": "Anarchopacyfizm",
         "color": null,
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1647115241000-Anarchopacyfizm.png"
+        "logoUrl": "fa-dove"
       },
       {
         "id": "622cfc145d7fb20009638a9a",
         "name": "Trockizm",
         "color": null,
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1647115252381-trockizm.png"
+        "logoUrl": "fa-earth-americas"
       },
       {
         "id": "622cfc4d5d7fb20009638daa",
         "name": "Socjallibertarianizm",
         "color": null,
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1647115307938-SocLibert.png"
+        "logoUrl": "fa-hand-holding-hand"
       },
       {
         "id": "622d0cad5d7fb2000964474d",
         "name": "Lewicowy nacjonalizm",
         "color": null,
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1647119708404-Lewicowy%2520nacjonalizm.png"
+        "logoUrl": "fa-users-rays"
       },
       {
         "id": "622d0cdf5d7fb20009644788",
         "name": "Opiekuńczy szowinizm",
         "color": null,
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1647119715257-Opieku%25C5%2584czy%2520Szowinizm.png"
+        "logoUrl": "fa-door-closed"
       },
       {
         "id": "622d3a7a5d7fb20009656bf1",
         "name": "Socjalizm Gandhijski",
         "color": null,
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1647131257248-Socjalizm%2520Gandhijski.png"
+        "logoUrl": "fa-dharmachakra"
       },
       {
         "id": "62320db05d7fb200097d5020",
         "name": "Liberalny konserwatyzm",
         "color": null,
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1647447468862-libcon.png"
+        "logoUrl": "fa-landmark-dome"
       },
       {
         "id": "625802f95d7fb200092f19af",
         "name": "Narodowy syndykalizm",
         "color": null,
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1649935082482-Sorelianizm.png"
+        "logoUrl": "fa-trowel-bricks"
       },
       {
         "id": "62580e9d5d7fb200092f48d2",
         "name": "Liberałtarianizm",
         "color": null,
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1649938071498-800px-Libbert_flag.svg.png"
+        "logoUrl": "fa-unlock"
       },
       {
         "id": "625b1c505d7fb200093d8964",
         "name": "Wolnościowy socjalizm rynkowy",
         "color": null,
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1650138163053-1280px-Libms_flag.svg.png"
+        "logoUrl": "fa-people-arrows"
       },
       {
         "id": "625d8bc85d7fb20009465d5b",
         "name": "Konserwatyzm amerykański",
         "color": null,
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1650297749896-Konserwatyzm.png"
+        "logoUrl": "fa-republican"
       },
       {
         "id": "625d90615d7fb2000946cce5",
         "name": "Liberalizm amerykański",
         "color": null,
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1650299016473-1280px-Synclib_flag.svg.png"
+        "logoUrl": "fa-democrat"
       },
       {
         "id": "625fe52d5d7fb2000954ab8f",
         "name": "Socjalizm chrześcijański",
         "color": null,
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1650451753747-1280px-Christsoc_flag.svg.png"
+        "logoUrl": "fa-bread-slice"
       },
       {
         "id": "625fe7525d7fb2000954c2c7",
         "name": "Chrześcijański komunizm",
         "color": null,
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1650452303663-1280px-Christcom_flag.svg.png"
+        "logoUrl": "fa-fish"
       },
       {
         "id": "626806415d7fb200098a1918",
@@ -22479,7 +22479,7 @@
         "id": "6283c8a75d7fb20009349648",
         "name": "Narodowy anarchizm",
         "color": null,
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1652803741473-Narodowy%2520anarchizm.png"
+        "logoUrl": "fa-tent"
       },
       {
         "id": "628bb8b65d7fb200096657cc",
@@ -22491,25 +22491,25 @@
         "id": "62c9bd9b64851f00089470f6",
         "name": "Socjalizm XXI wieku (niegotowe)",
         "color": null,
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1657388424123-Socjalizm%2520XXI%2520wieku.png"
+        "logoUrl": "fa-oil-well"
       },
       {
         "id": "62d1876864851f0008bc3cdf",
         "name": "Konserwatywny libertarianizm (niegotowe)",
         "color": null,
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1657898852050-liberkon.png"
+        "logoUrl": "fa-book-bible"
       },
       {
         "id": "62ed118b64851f00084dccec",
         "name": "Autorytarny Libertarianizm (niegotowe)",
         "color": null,
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1659704206448-Libauth.png"
+        "logoUrl": "fa-building-lock"
       },
       {
         "id": "630f8c3364851f0008db9277",
         "name": "Neoluddyzm (niegotowe)",
         "color": null,
-        "logoUrl": "https://mypolitics-cdn.s3-eu-central-1.amazonaws.com/frontend/public/icons/1661963312878-Neoludd_flag.png"
+        "logoUrl": "mp-gear-slash"
       }
     ],
     "questions": [

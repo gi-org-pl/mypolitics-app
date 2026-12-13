@@ -37,6 +37,9 @@ msgstr "New orientation"
 msgid "Dodaj orientację"
 msgstr "Add an orientation"
 
+msgid "Sylwetka"
+msgstr "Silhouette"
+
 msgid "Podaj cały adres, zaczynając od https://"
 msgstr "Enter the whole address, starting with https://"
 
@@ -70,6 +73,9 @@ msgstr "Edit orientation"
 msgid "{answers, plural, one {# odpowiedź} other {# odpowiedzi}}"
 msgstr "{answers, plural, one {# answer} other {# answers}}"
 
+msgid "Ikona"
+msgstr "Icon"
+
 msgid "Taka nazwa już jest."
 msgstr "Another orientation already has this name."
 
@@ -79,6 +85,9 @@ msgstr "Colour"
 msgid "Nazwa orientacji"
 msgstr "Orientation name"
 
+msgid "Emoji"
+msgstr "Emoji"
+
 msgid "Zapisz"
 msgstr "Save"
 
@@ -87,6 +96,12 @@ msgstr "on the axes {names}"
 
 msgid "w modułach {names}"
 msgstr "in the modules {names}"
+
+msgid "Postać"
+msgstr "Character"
+
+msgid "Obraz"
+msgstr "Image"
 
 msgid "Własny kolor"
 msgstr "Own colour"

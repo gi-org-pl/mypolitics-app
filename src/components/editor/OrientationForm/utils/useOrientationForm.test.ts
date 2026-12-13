@@ -2,7 +2,7 @@ import { act, renderHook } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import type { OrientationFormValues } from "@/types/editor";
-import { readAvatarConfig } from "@/utils/avatar/config/readAvatarConfig";
+import { toOrientationFormLook } from "@/utils/quiz-draft/toOrientationFormLook";
 
 import { useOrientationForm } from "./useOrientationForm";
 
@@ -13,7 +13,7 @@ const initial: OrientationFormValues = {
   description: "",
   fullDescription: "",
   website: "",
-  avatar: readAvatarConfig([], ""),
+  ...toOrientationFormLook([]),
 };
 
 const ids = { name: "name-field", website: "website-field" };

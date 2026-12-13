@@ -3,13 +3,13 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 
 import { AVATAR_STRING_MAX_LENGTH } from "@/constants/avatar/avatarRegistry";
-import { AVATAR_DEFAULT_SYMBOL } from "@/constants/avatar/avatarSymbols";
 import {
   type QuizBundle,
   quizBundleSchema,
 } from "@/services/api/schemas/quizBundle";
 import type { AvatarValue } from "@/types/avatar";
 import { readAvatarString } from "@/utils/avatar/string/readAvatarString";
+import { DEFAULT_ORIENTATION_ICON } from "@/utils/orientation-icon/getNameIcon";
 
 import { TEMPORARY_MOCKED_QUIZZES } from "./mocked-quizzes";
 import { TEMPORARY_ORIENTATION_AVATARS } from "./orientation-avatars";
@@ -92,7 +92,7 @@ describe("TEMPORARY_ORIENTATION_AVATARS", () => {
             expect(avatar).toBeUndefined();
             continue;
           }
-          const read = readAvatarString(avatar ?? "", AVATAR_DEFAULT_SYMBOL);
+          const read = readAvatarString(avatar ?? "", DEFAULT_ORIENTATION_ICON);
 
           expect(avatar?.length).toBeLessThanOrEqual(AVATAR_STRING_MAX_LENGTH);
           expect(read && toLook(read)).toEqual(toLook(given));

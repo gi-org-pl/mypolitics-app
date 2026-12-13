@@ -8,7 +8,6 @@ import { TEMPORARY_RESULT_MODULE_LISTS } from "@/services/api/temporary-quiz-dat
 import { TEMPORARY_MOCKED_QUIZZES } from "@/services/api/temporary-quiz-data/mocked-quizzes";
 import { TEMPORARY_ORIENTATION_AVATARS } from "@/services/api/temporary-quiz-data/orientation-avatars";
 import { TEMPORARY_ORIENTATION_COLORS } from "@/services/api/temporary-quiz-data/orientation-colors";
-import { TEMPORARY_ORIENTATION_ICONS } from "@/services/api/temporary-quiz-data/orientation-icons";
 import { TEMPORARY_ORIENTATION_IMAGES } from "@/services/api/temporary-quiz-data/orientation-images";
 import { TEMPORARY_ORIENTATION_NAMES } from "@/services/api/temporary-quiz-data/orientation-names";
 import { TEMPORARY_QUIZ_DESCRIPTIONS } from "@/services/api/temporary-quiz-data/quiz-descriptions";
@@ -28,7 +27,7 @@ import { toQuizBundle } from "./toQuizBundle";
 // UPDATE_QUIZ_BUNDLES=true, it writes the bundle of every mocked quiz from the
 // data of the old site (`legacy-<slug>.json`: the export of
 // quiz-conversion-bot and the effects read from the old GraphQL API), the
-// app's own list of the quiz, the avatars, icons, images and colours its
+// app's own list of the quiz, the avatars, images and colours its
 // orientations get and the descriptions it and its orientations get. Without it, it checks that every committed bundle is still what its
 // sources give. All of them are temporary data, in `TEMPORARY_QUIZ_DATA`.
 const isUpdate = process.env.UPDATE_QUIZ_BUNDLES === "true";
@@ -106,7 +105,7 @@ describe("toQuizBundle", () => {
             kind: "drawing",
             config: {
               style: "05",
-              symbol: "rose",
+              symbol: "mp-rose",
               preset: "m",
               parts: {},
               colors: {},
@@ -120,22 +119,28 @@ describe("toQuizBundle", () => {
           generalName.pl,
           avatar,
         ]),
-      ).toContainEqual(["Lewica", "1;3;1:1"]);
+      ).toContainEqual(["Lewica", "1;3;1:293"]);
       expect(
         bundle.survey.orientations.filter(({ avatar }) => avatar),
       ).toHaveLength(1);
     });
   });
 
-  describe("given icons for its orientations", () => {
-    it("writes the id of each as the image of the orientation of its type and name", () => {
+  describe("given an orientation whose image is an icon of the app's set", () => {
+    it("keeps the id of the icon as its image", () => {
       const bundle = toQuizBundle(
-        legacyQuizFiles,
+        {
+          ...legacyQuizFiles,
+          quiz: {
+            ...legacyQuiz,
+            orientations: legacyQuiz.orientations.map((orientation) =>
+              orientation.generalName.pl === "Lewica"
+                ? { ...orientation, logoUrl: "mp-rose" }
+                : orientation,
+            ),
+          },
+        },
         [],
-        {},
-        {},
-        {},
-        { IDEOLOGY: { Lewica: "mp-rose" } },
       );
 
       expect(
@@ -151,7 +156,7 @@ describe("toQuizBundle", () => {
     it("writes the address of each as the image of the orientation of its type and name", () => {
       const tile =
         "https://assets.mypolitics.pl/assets/library/party-testowa.0123abcd.svg";
-      const bundle = toQuizBundle(legacyQuizFiles, [], {}, {}, {}, {}, [], {
+      const bundle = toQuizBundle(legacyQuizFiles, [], {}, {}, {}, [], {
         PARTY: { "Partia Testowa": tile },
       });
 
@@ -190,7 +195,6 @@ describe("toQuizBundle", () => {
         {},
         {},
         {},
-        {},
         [],
         {},
         { IDEOLOGY: { Lewica: "Lewica demokratyczna" } },
@@ -202,9 +206,19 @@ describe("toQuizBundle", () => {
       expect(bundle.axes[0].name).toBe("Lewica demokratyczna-Prawica");
     });
 
-    it("gives the icons, the colours and the descriptions by the corrected name", () => {
+    it("gives the colours and the descriptions by the corrected name, and keeps the icon of the data", () => {
       const { survey } = toQuizBundle(
-        legacyQuizFiles,
+        {
+          ...legacyQuizFiles,
+          quiz: {
+            ...legacyQuiz,
+            orientations: legacyQuiz.orientations.map((orientation) =>
+              orientation.generalName.pl === "Lewica"
+                ? { ...orientation, logoUrl: "mp-rose" }
+                : orientation,
+            ),
+          },
+        },
         [],
         {},
         { IDEOLOGY: { "Lewica demokratyczna": 22 } },
@@ -213,7 +227,6 @@ describe("toQuizBundle", () => {
             IDEOLOGY: { "Lewica demokratyczna": "Opis." },
           },
         },
-        { IDEOLOGY: { "Lewica demokratyczna": "mp-rose" } },
         [],
         {},
         { IDEOLOGY: { Lewica: "Lewica demokratyczna" } },
@@ -327,7 +340,6 @@ describe("toQuizBundle", () => {
         TEMPORARY_ORIENTATION_AVATARS[slug],
         TEMPORARY_ORIENTATION_COLORS[slug],
         TEMPORARY_QUIZ_DESCRIPTIONS[slug],
-        TEMPORARY_ORIENTATION_ICONS[slug],
         toQuizApiTags(findCatalogueEntry(slug)),
         TEMPORARY_ORIENTATION_IMAGES[slug],
         TEMPORARY_ORIENTATION_NAMES[slug],

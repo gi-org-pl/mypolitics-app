@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { AVATAR_SYMBOL_KEYWORDS } from "@/constants/avatar/avatarSymbolKeywords";
-import { AVATAR_SYMBOL_NAMES } from "@/constants/avatar/avatarSymbols";
+import { AVATAR_SYMBOL_ICONS } from "@/constants/orientation-icon/avatarSymbolIcons";
 
 import { suggestAvatarSymbols } from "./suggestAvatarSymbols";
 
@@ -60,10 +60,10 @@ describe("suggestAvatarSymbols()", () => {
   });
 
   describe("given the keyword table", () => {
-    it("names only symbols of the library", () => {
+    it("names only symbols with an icon of the set", () => {
       for (const symbols of Object.values(AVATAR_SYMBOL_KEYWORDS)) {
         for (const symbol of symbols) {
-          expect(Object.hasOwn(AVATAR_SYMBOL_NAMES, symbol)).toBe(true);
+          expect(Object.hasOwn(AVATAR_SYMBOL_ICONS, symbol)).toBe(true);
         }
       }
     });

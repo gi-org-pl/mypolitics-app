@@ -3,6 +3,7 @@ import type {
   ownedQuizSchema,
   ownedQuizStatusSchema,
 } from "@/services/owner-quizzes/schemas/ownedQuiz";
+import type { AvatarValue } from "@/types/avatar";
 import type { DraftImportResult } from "@/types/draft-file";
 
 export type OwnedQuiz = z.infer<typeof ownedQuizSchema>;
@@ -97,6 +98,7 @@ export type MyQuizzesFilter =
 export interface MyQuizPreviewOrientation {
   imageUrl?: string;
   color?: string;
+  avatar?: AvatarValue; // drawn in place of the image, as everywhere in the app
 }
 
 // What a card of the list reads about its quiz once it is on screen: the

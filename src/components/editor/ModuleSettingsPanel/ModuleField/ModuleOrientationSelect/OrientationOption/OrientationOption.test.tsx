@@ -17,6 +17,23 @@ describe("<OrientationOption />", () => {
     });
   });
 
+  describe("given an orientation drawn as a figure", () => {
+    it("draws its avatar in place of the image", () => {
+      render(
+        <OrientationOption
+          orientation={{
+            id: "a",
+            name: "Rowerzysta",
+            color: "#3E9B5B",
+            avatar: { kind: "emoji", emoji: "🚲" },
+          }}
+        />,
+      );
+
+      expect(screen.getByTestId("avatar-renderer")).toBeTruthy();
+    });
+  });
+
   describe("given a name over several lines", () => {
     it("shows it in one line", () => {
       render(

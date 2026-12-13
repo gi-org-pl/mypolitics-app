@@ -52,7 +52,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617790529112-Militaryzm.png",
+        "logoUrl": "fa-chess-rook",
         "surveyId": ""
       },
       {
@@ -77,7 +77,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617790817204-Osiad%25C5%2582o%25C5%259B%25C4%2587%25202.png",
+        "logoUrl": "fa-dove",
         "surveyId": ""
       },
       {
@@ -102,7 +102,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617790891955-Wojsko.png",
+        "logoUrl": "fa-shield-halved",
         "surveyId": ""
       },
       {
@@ -127,7 +127,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617791037622-Gospodarka.png",
+        "logoUrl": "fa-coins",
         "surveyId": ""
       },
       {
@@ -152,7 +152,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617791093313-Sparta.png",
+        "logoUrl": "mp-lambda-shield",
         "surveyId": ""
       },
       {
@@ -177,7 +177,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617791317517-Ateny.png",
+        "logoUrl": "fa-building-columns",
         "surveyId": ""
       },
       {
@@ -202,7 +202,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617791167980-Rzym.png",
+        "logoUrl": "mp-laurel-wreath",
         "surveyId": ""
       },
       {
@@ -227,7 +227,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617791193972-Kartagina.png",
+        "logoUrl": "mp-tanit",
         "surveyId": ""
       }
     ],

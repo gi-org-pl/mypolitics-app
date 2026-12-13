@@ -102,6 +102,27 @@ describe("toDraftOrientation()", () => {
     });
   });
 
+  describe("given an orientation drawn with an icon of the app's set", () => {
+    it("keeps the icon's id, not the image drawn from it", () => {
+      const { config } = toDraftOrientation(
+        {
+          pl: {
+            id: ID,
+            type: "ideology",
+            name: "Pacyfizm",
+            icon: "fa-dove",
+            imageUrl: "data:image/svg+xml,%3Csvg/%3E",
+          },
+        },
+        "pl",
+        0,
+      );
+
+      expect(config).toContainEqual({ key: "icon", value: "fa-dove" });
+      expect(config.some(({ key }) => key === "image")).toBe(false);
+    });
+  });
+
   describe("given an orientation with no links", () => {
     it("has none", () => {
       expect(

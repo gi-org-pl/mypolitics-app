@@ -8,12 +8,13 @@ import { quizBundleSchema } from "@/services/api/schemas/quizBundle";
 import { toQuizBundle } from "@/services/api/utils/quiz-bundle/toQuizBundle";
 import type { LegacyQuizFiles } from "@/types/quiz-mock";
 import { toOrientationColor } from "@/utils/orientation/toOrientationColor";
+import { isOrientationIconId } from "@/utils/orientation-icon/isOrientationIconId";
 
 import { TEMPORARY_RESULT_MODULE_LISTS } from "./index";
 import { TEMPORARY_MOCKED_QUIZZES } from "./mocked-quizzes";
 import { TEMPORARY_ORIENTATION_AVATARS } from "./orientation-avatars";
 import { TEMPORARY_ORIENTATION_COLORS } from "./orientation-colors";
-import { TEMPORARY_ORIENTATION_ICONS } from "./orientation-icons";
+import { TEMPORARY_ORIENTATION_NAMES } from "./orientation-names";
 
 // The colours the old quizzes get in place of the old site's (#550, #775),
 // as the committed bundles carry them.
@@ -109,20 +110,27 @@ describe("TEMPORARY_ORIENTATION_COLORS", () => {
       });
 
       it("keeps the colour of an orientation drawn by its own image", () => {
+        // Built with the corrected names, which the colours are given by.
         const { survey } = toQuizBundle(
           readJson(`legacy-${slug}.json`) as LegacyQuizFiles,
           TEMPORARY_RESULT_MODULE_LISTS[slug],
           TEMPORARY_ORIENTATION_AVATARS[slug],
+          {},
+          {},
+          [],
+          {},
+          TEMPORARY_ORIENTATION_NAMES[slug],
         );
-        const icons = TEMPORARY_ORIENTATION_ICONS[slug] ?? {};
 
         for (const { type, name } of given) {
           const orientation = survey.orientations.find(
             (each) => each.type === type && each.generalName.pl === name,
           );
-          const icon = icons[type as keyof typeof icons]?.[name];
 
-          if (orientation?.avatar === undefined && icon === undefined) {
+          if (
+            orientation?.avatar === undefined &&
+            !isOrientationIconId(orientation?.logoUrl)
+          ) {
             expect([name, orientation?.color]).toEqual([
               name,
               MOCK_DEFAULT_COLOR,

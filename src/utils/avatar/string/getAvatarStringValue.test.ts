@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-
 import { AVATAR_PRESETS } from "@/constants/avatar/avatarPresets";
 import { AVATAR_REGISTRY } from "@/constants/avatar/avatarRegistry";
 import type { AvatarConfig } from "@/types/avatar";
+import { toAvatarSymbolIcon } from "@/utils/orientation-icon/toAvatarSymbolIcon";
 
 import { getAvatarStringValue } from "./getAvatarStringValue";
 
@@ -26,8 +26,12 @@ describe("getAvatarStringValue()", () => {
   });
 
   describe("given the symbol", () => {
-    it("always writes it", () => {
-      expect(getAvatarStringValue(FIGURE, PERSON[3])).toBe(1);
+    it("always writes it, an old symbol as the number of its icon", () => {
+      expect(getAvatarStringValue(FIGURE, PERSON[3])).toBe(
+        (PERSON[3].values ?? []).indexOf(
+          toAvatarSymbolIcon(FIGURE.symbol) ?? "",
+        ) + 1,
+      );
     });
   });
 

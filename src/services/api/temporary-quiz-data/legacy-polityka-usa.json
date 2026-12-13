@@ -52,7 +52,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615683215525-leseferyzm.png",
+        "logoUrl": "fa-money-bill-wave",
         "surveyId": ""
       },
       {
@@ -77,7 +77,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615683236442-bank.png",
+        "logoUrl": "fa-gear",
         "surveyId": ""
       },
       {
@@ -102,7 +102,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615683344692-progress.png",
+        "logoUrl": "fa-arrow-trend-up",
         "surveyId": ""
       },
       {
@@ -127,7 +127,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615683365227-balance.png",
+        "logoUrl": "fa-hourglass-half",
         "surveyId": ""
       },
       {
@@ -152,7 +152,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615683500103-ecologism.png",
+        "logoUrl": "fa-leaf",
         "surveyId": ""
       },
       {
@@ -177,7 +177,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615683509013-industrialism.png",
+        "logoUrl": "fa-industry",
         "surveyId": ""
       },
       {
@@ -202,7 +202,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615684805107-desoc.png",
+        "logoUrl": "mp-rose",
         "surveyId": ""
       },
       {
@@ -227,7 +227,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615684860811-libertarian.png",
+        "logoUrl": "mp-torch",
         "surveyId": ""
       },
       {
@@ -252,7 +252,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615684946854-gnde.png",
+        "logoUrl": "fa-seedling",
         "surveyId": ""
       }
     ],
@@ -1094,7 +1094,7 @@
           "sr": null
         },
         "color": "#ff1d10",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615684805107-desoc.png",
+        "logoUrl": "mp-rose",
         "description": {
           "pl": null,
           "en": null,
@@ -1116,7 +1116,7 @@
           "sr": null
         },
         "color": "#ffeb3b",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615684860811-libertarian.png",
+        "logoUrl": "mp-torch",
         "description": {
           "pl": null,
           "en": null,
@@ -1138,7 +1138,7 @@
           "sr": null
         },
         "color": "#009688",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615684946854-gnde.png",
+        "logoUrl": "fa-seedling",
         "description": {
           "pl": null,
           "en": null,

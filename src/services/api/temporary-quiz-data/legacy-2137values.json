@@ -52,7 +52,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453129331-wolnosc.png",
+        "logoUrl": "fa-dove",
         "surveyId": ""
       },
       {
@@ -77,7 +77,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453756404-slavery.png",
+        "logoUrl": "fa-shield-halved",
         "surveyId": ""
       },
       {
@@ -102,7 +102,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453155653-demand.png",
+        "logoUrl": "fa-cart-shopping",
         "surveyId": ""
       },
       {
@@ -127,7 +127,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453187312-Regulacjonizm.png",
+        "logoUrl": "fa-sliders",
         "surveyId": ""
       },
       {
@@ -152,7 +152,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453209123-Komunizm.png",
+        "logoUrl": "mp-hammer-sickle",
         "surveyId": ""
       },
       {
@@ -177,7 +177,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453222993-Kapitalizm2.png",
+        "logoUrl": "fa-coins",
         "surveyId": ""
       },
       {
@@ -202,7 +202,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453271510-external-content.duckduckgo.png",
+        "logoUrl": "fa-ship",
         "surveyId": ""
       },
       {
@@ -227,7 +227,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453283738-Protekcjonizm.png",
+        "logoUrl": "fa-shield",
         "surveyId": ""
       },
       {
@@ -252,7 +252,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453324580-Leseferyzm.png",
+        "logoUrl": "fa-shop",
         "surveyId": ""
       },
       {
@@ -277,7 +277,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453354869-Etatyzm.png",
+        "logoUrl": "fa-landmark",
         "surveyId": ""
       },
       {
@@ -302,7 +302,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453371578-federal.png",
+        "logoUrl": "fa-map",
         "surveyId": ""
       },
       {
@@ -327,7 +327,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453384595-unitary.png",
+        "logoUrl": "fa-landmark-dome",
         "surveyId": ""
       },
       {
@@ -352,7 +352,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453402279-individual.png",
+        "logoUrl": "fa-person",
         "surveyId": ""
       },
       {
@@ -377,7 +377,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453416373-Rehabilitacja.png",
+        "logoUrl": "fa-handshake",
         "surveyId": ""
       },
       {
@@ -402,7 +402,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453488171-Demokracja.png",
+        "logoUrl": "fa-check-to-slot",
         "surveyId": ""
       },
       {
@@ -427,7 +427,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453515478-Autorytaryzm.png",
+        "logoUrl": "fa-crown",
         "surveyId": ""
       },
       {
@@ -452,7 +452,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453535365-6.png",
+        "logoUrl": "fa-user-shield",
         "surveyId": ""
       },
       {
@@ -477,7 +477,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453553171-Pan%25CC%2581stwo%2520opiekun%25CC%2581cze.png",
+        "logoUrl": "fa-hand-holding-heart",
         "surveyId": ""
       },
       {
@@ -502,7 +502,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453575788-15.png",
+        "logoUrl": "fa-equals",
         "surveyId": ""
       },
       {
@@ -527,7 +527,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453585267-hierarchy.png",
+        "logoUrl": "mp-pyramid",
         "surveyId": ""
       },
       {
@@ -552,7 +552,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453604481-374019-200.png",
+        "logoUrl": "fa-gavel",
         "surveyId": ""
       },
       {
@@ -577,7 +577,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453643636-reform.png",
+        "logoUrl": "fa-file-pen",
         "surveyId": ""
       },
       {
@@ -602,7 +602,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453687313-Pacyfizm.png",
+        "logoUrl": "fa-peace",
         "surveyId": ""
       },
       {
@@ -627,7 +627,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453696572-Militaryzm.png",
+        "logoUrl": "fa-jet-fighter",
         "surveyId": ""
       },
       {
@@ -652,7 +652,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453705290-nature.png",
+        "logoUrl": "fa-recycle",
         "surveyId": ""
       },
       {
@@ -677,7 +677,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453716064-Industrializm.png",
+        "logoUrl": "fa-industry",
         "surveyId": ""
       },
       {
@@ -702,7 +702,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453726292-Poste%25CC%25A8p%2520techniczny.png",
+        "logoUrl": "fa-rocket",
         "surveyId": ""
       },
       {
@@ -727,7 +727,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453740434-deceleration.png",
+        "logoUrl": "fa-tree",
         "surveyId": ""
       },
       {
@@ -752,7 +752,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453767553-Globalizm.png",
+        "logoUrl": "fa-earth-europe",
         "surveyId": ""
       },
       {
@@ -777,7 +777,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453776617-Izolacja.png",
+        "logoUrl": "mp-fence",
         "surveyId": ""
       },
       {
@@ -802,7 +802,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453789547-Kosmopolityzm.png",
+        "logoUrl": "fa-passport",
         "surveyId": ""
       },
       {
@@ -827,7 +827,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453803747-flag.png",
+        "logoUrl": "fa-flag",
         "surveyId": ""
       },
       {
@@ -852,7 +852,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453817205-Multikulturalizm.png",
+        "logoUrl": "fa-people-group",
         "surveyId": ""
       },
       {
@@ -877,7 +877,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453833444-Asymilacja.png",
+        "logoUrl": "fa-people-line",
         "surveyId": ""
       },
       {
@@ -902,7 +902,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453849577-Tradycjonalizm2.png",
+        "logoUrl": "fa-hourglass-half",
         "surveyId": ""
       },
       {
@@ -927,7 +927,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453859581-Progresywizm.png",
+        "logoUrl": "fa-arrow-trend-up",
         "surveyId": ""
       },
       {
@@ -952,7 +952,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453883727-technocracy.png",
+        "logoUrl": "fa-user-gear",
         "surveyId": ""
       },
       {
@@ -977,7 +977,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453903727-populism.png",
+        "logoUrl": "fa-bullhorn",
         "surveyId": ""
       },
       {
@@ -1002,7 +1002,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453945304-Religijnos%25CC%2581c%25CC%2581.png",
+        "logoUrl": "fa-church",
         "surveyId": ""
       },
       {
@@ -1027,7 +1027,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629453986274-Sekularyzm.png",
+        "logoUrl": "fa-scissors",
         "surveyId": ""
       },
       {
@@ -1052,7 +1052,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629454071534-revolution.png",
+        "logoUrl": "fa-hand-fist",
         "surveyId": ""
       },
       {
@@ -1077,7 +1077,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://fra1.digitaloceanspaces.com/mypolitics-cdn/frontend/public/icons/1629454086697-reformizm.png",
+        "logoUrl": "fa-lightbulb",
         "surveyId": ""
       }
     ],

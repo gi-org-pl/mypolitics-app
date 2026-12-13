@@ -7,6 +7,7 @@ import {
 import { orientationResponseSchema } from "@/services/api/schemas/orientation";
 import { toQuizOrientation } from "@/services/api/utils/orientation/toQuizOrientation";
 import type { OrientationDraft } from "@/types/quiz-draft";
+import { getNameIcon } from "@/utils/orientation-icon/getNameIcon";
 
 import { toOrientationRequest } from "./toOrientationRequest";
 
@@ -130,7 +131,7 @@ describe("toOrientationRequest()", () => {
   describe("given an orientation with only its name", () => {
     const request = toOrientationRequest(orientation(), languages);
 
-    it("sends the name as the description, the first colour of a new orientation, and no image", () => {
+    it("sends the name as the description, the first colour of a new orientation, and the icon that fits its name", () => {
       expect(request).toEqual({
         id: ID,
         type: "PARTY",
@@ -143,6 +144,7 @@ describe("toOrientationRequest()", () => {
           en: JSON.stringify({ short: "Partia" }),
         },
         color: ORIENTATION_PALETTE[ORIENTATION_COLOR_ORDER[0] - 1],
+        logoUrl: { pl: getNameIcon("Partia"), en: getNameIcon("Partia") },
         linkedOrientations: [],
       });
     });
@@ -165,6 +167,65 @@ describe("toOrientationRequest()", () => {
         en: "https://cdn.example.com/logo.png",
       });
       expect(request.color).toBe(ORIENTATION_PALETTE[1]);
+    });
+  });
+
+  describe("given an icon of the app's set", () => {
+    it("sends its id as the image, in place of the image it has, and reads back as that icon", () => {
+      const request = toOrientationRequest(
+        orientation({
+          config: [
+            { key: "icon", value: "fa-dove" },
+            { key: "image", value: "https://cdn.example.com/logo.png" },
+            { key: "color", value: 2 },
+          ],
+        }),
+        languages,
+      );
+
+      expect(request.logoUrl).toEqual({ pl: "fa-dove", en: "fa-dove" });
+      expect(
+        toQuizOrientation(
+          orientationResponseSchema.parse({
+            id: ID,
+            type: "IDEOLOGY",
+            generalName: "Partia",
+            description: "Partia",
+            color: request.color,
+            logoUrl: request.logoUrl?.pl,
+          }),
+          { isOfficialQuiz: false },
+        ).icon,
+      ).toBe("fa-dove");
+    });
+
+    it("sends the image when an avatar, which the app draws over the icon, is set too", () => {
+      expect(
+        toOrientationRequest(
+          orientation({
+            config: [
+              { key: "icon", value: "fa-dove" },
+              { key: "avatar.emoji", value: "🚲" },
+              { key: "image", value: "https://cdn.example.com/logo.png" },
+            ],
+          }),
+          languages,
+        ).logoUrl?.pl,
+      ).toBe("https://cdn.example.com/logo.png");
+    });
+
+    it("sends the image for an id the set does not have", () => {
+      expect(
+        toOrientationRequest(
+          orientation({
+            config: [
+              { key: "icon", value: "fa-no-such-icon" },
+              { key: "image", value: "https://cdn.example.com/logo.png" },
+            ],
+          }),
+          languages,
+        ).logoUrl?.pl,
+      ).toBe("https://cdn.example.com/logo.png");
     });
   });
 

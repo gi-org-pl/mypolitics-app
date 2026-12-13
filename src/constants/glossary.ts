@@ -25,13 +25,13 @@ export const GLOSSARY_ENTRIES: readonly GlossaryEntry[] = [
     id: "avatar",
     group: "quiz",
     term: msg`Awatar`,
-    text: msg`Obrazek orientacji na kole w jej kolorze: postać, sylwetka albo emblemat. Pojawia się w nagłówku wyniku, w rankingu, na kompasie i w przyborniku.`,
+    text: msg`Obrazek orientacji na kole w jej kolorze: postać, sylwetka albo ikona. Pojawia się w nagłówku wyniku, w rankingu, na kompasie i w przyborniku.`,
   },
   {
     id: "symbol",
     group: "quiz",
     term: msg`Symbol`,
-    text: msg`Znak w znaczku awatara, np. rower albo liść. Biblioteka ma 60 symboli w 4 kategoriach; pierwsze pasują do nazwy orientacji.`,
+    text: msg`Ikona w znaczku postaci albo sylwetki, np. rower albo liść, z tego samego zestawu co ikony orientacji. Pierwsze pasują do nazwy orientacji.`,
   },
   {
     id: "matching",

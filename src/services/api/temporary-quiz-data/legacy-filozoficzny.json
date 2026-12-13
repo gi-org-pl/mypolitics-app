@@ -52,7 +52,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617742411127-testfil.jpg",
+        "logoUrl": "fa-atom",
         "surveyId": ""
       },
       {
@@ -77,7 +77,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617742563853-testfil2.jpg",
+        "logoUrl": "fa-dove",
         "surveyId": ""
       },
       {
@@ -102,7 +102,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617742729365-testfil3.jpg",
+        "logoUrl": "fa-user",
         "surveyId": ""
       },
       {
@@ -127,7 +127,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617742863301-testfil4.jpg",
+        "logoUrl": "fa-hand-holding-heart",
         "surveyId": ""
       },
       {
@@ -152,7 +152,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617742968395-testfil5.jpg",
+        "logoUrl": "fa-lightbulb",
         "surveyId": ""
       },
       {
@@ -177,7 +177,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617743129770-testfil6.jpg",
+        "logoUrl": "fa-gears",
         "surveyId": ""
       },
       {
@@ -202,7 +202,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617743243604-testfil7.jpg",
+        "logoUrl": "fa-champagne-glasses",
         "surveyId": ""
       },
       {
@@ -227,7 +227,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617745656411-testfil8.jpg",
+        "logoUrl": "fa-person-praying",
         "surveyId": ""
       },
       {
@@ -252,7 +252,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617745702838-testfil9.jpg",
+        "logoUrl": "mp-empty-set",
         "surveyId": ""
       },
       {
@@ -277,7 +277,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617745711855-testfil10.jpg",
+        "logoUrl": "fa-scale-balanced",
         "surveyId": ""
       },
       {
@@ -302,7 +302,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617745766755-testfil11.jpg",
+        "logoUrl": "fa-brain",
         "surveyId": ""
       },
       {
@@ -327,7 +327,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617745821529-testfil12.jpg",
+        "logoUrl": "fa-heart",
         "surveyId": ""
       },
       {
@@ -352,7 +352,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617745854178-testfil13.jpg",
+        "logoUrl": "fa-question",
         "surveyId": ""
       },
       {
@@ -377,7 +377,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617745862003-testfil14.jpg",
+        "logoUrl": "fa-gem",
         "surveyId": ""
       }
     ],

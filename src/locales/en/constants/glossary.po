@@ -28,8 +28,8 @@ msgstr "Header"
 msgid "Awatar"
 msgstr "Avatar"
 
-msgid "Obrazek orientacji na kole w jej kolorze: postać, sylwetka albo emblemat. Pojawia się w nagłówku wyniku, w rankingu, na kompasie i w przyborniku."
-msgstr "The orientation's picture on a circle in its colour: a figure, a silhouette or an emblem. It appears in the result header, in the ranking, on the compass and in the toolbox."
+#~ msgid "Obrazek orientacji na kole w jej kolorze: postać, sylwetka albo emblemat. Pojawia się w nagłówku wyniku, w rankingu, na kompasie i w przyborniku."
+#~ msgstr "The orientation's picture on a circle in its colour: a figure, a silhouette or an emblem. It appears in the result header, in the ranking, on the compass and in the toolbox."
 
 msgid "Symbol"
 msgstr "Symbol"
@@ -61,8 +61,8 @@ msgstr "Axis"
 msgid "Moduł wyniku"
 msgstr "Result module"
 
-msgid "Znak w znaczku awatara, np. rower albo liść. Biblioteka ma 60 symboli w 4 kategoriach; pierwsze pasują do nazwy orientacji."
-msgstr "The sign in the avatar's badge, e.g. a bike or a leaf. The library has 60 symbols in 4 categories; the first ones match the orientation's name."
+#~ msgid "Znak w znaczku awatara, np. rower albo liść. Biblioteka ma 60 symboli w 4 kategoriach; pierwsze pasują do nazwy orientacji."
+#~ msgstr "The sign in the avatar's badge, e.g. a bike or a leaf. The library has 60 symbols in 4 categories; the first ones match the orientation's name."
 
 msgid "Klocek strony z wynikami: nagłówek, ranking, pojedyncza oś, oś dwustronna, zestaw osi, kompas, archetyp albo cechy."
 msgstr "A block of the results page: a header, a ranking, a single axis, a two-sided axis, an axis set, a compass, an archetype or traits."
@@ -75,6 +75,9 @@ msgstr "Matching"
 
 msgid "Waga odpowiedzi"
 msgstr "Answer weight"
+
+msgid "Obrazek orientacji na kole w jej kolorze: postać, sylwetka albo ikona. Pojawia się w nagłówku wyniku, w rankingu, na kompasie i w przyborniku."
+msgstr "The orientation's picture on a circle in its colour: a figure, a silhouette or an icon. It appears in the result header, in the ranking, on the compass and in the toolbox."
 
 msgid "Od ×1 do ×4: ile punktów daje odpowiedź. Wynik orientacji to suma punktów podzielona przez największą sumę, jaką ta orientacja może zdobyć w tym quizie."
 msgstr "From ×1 to ×4: how many points an answer gives. An orientation's score is its sum of points divided by the largest sum it can get in this quiz."
@@ -90,6 +93,9 @@ msgstr "A group of questions, e.g. Transport. The importance multiplies the poin
 
 msgid "Quiz może mieć kilka wersji językowych. Główny język jest wersją, z której tłumaczysz."
 msgstr "A quiz can have several language versions. The main language is the version you translate from."
+
+msgid "Ikona w znaczku postaci albo sylwetki, np. rower albo liść, z tego samego zestawu co ikony orientacji. Pierwsze pasują do nazwy orientacji."
+msgstr "The icon in the badge of a figure or a silhouette, e.g. a bike or a leaf, from the same set as the orientations' icons. The first ones match the orientation's name."
 
 msgid "Oś z dwiema przeciwnymi stronami. Każda strona ma swój procent: punkty zdobyte w odpowiedziach podzielone przez najwięcej punktów, jakie ta strona mogła zdobyć. Wynik jest bliżej tej strony, która ma wyższy procent."
 msgstr "An axis with two opposite sides. Each side has its percentage: the points earned in the answers divided by the most points that side could earn. The result leans towards the side with the higher percentage."

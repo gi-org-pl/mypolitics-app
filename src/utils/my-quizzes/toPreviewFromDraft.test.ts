@@ -1,17 +1,34 @@
 import { describe, expect, it } from "vitest";
 
+import { toOrientationColor } from "@/utils/orientation/toOrientationColor";
+import { getNameIcon } from "@/utils/orientation-icon/getNameIcon";
+import { toOrientationIconUrl } from "@/utils/orientation-icon/toOrientationIconUrl";
 import { createTestDraft } from "@/utils/quiz-draft/quizDraft.fixtures";
 
 import { toPreviewFromDraft } from "./toPreviewFromDraft";
 
 describe("toPreviewFromDraft()", () => {
   describe("given a draft with two orientations, one with a colour", () => {
-    it("draws both in the quiz's order and keeps the colour it has", () => {
+    it("draws both in the quiz's order, each with the icon that fits its name, and keeps the colour it has", () => {
       expect(toPreviewFromDraft(createTestDraft())).toEqual({
         colors: ["#4E8EAC"],
         orientations: [
-          { imageUrl: undefined, color: "#4E8EAC" },
-          { imageUrl: undefined, color: undefined },
+          {
+            imageUrl: toOrientationIconUrl(
+              getNameIcon("Miasto pieszych"),
+              "#4E8EAC",
+            ),
+            avatar: undefined,
+            color: "#4E8EAC",
+          },
+          {
+            imageUrl: toOrientationIconUrl(
+              getNameIcon("Miasto kierowców"),
+              toOrientationColor(undefined),
+            ),
+            avatar: undefined,
+            color: undefined,
+          },
         ],
         questionCount: 1,
       });
@@ -41,8 +58,19 @@ describe("toPreviewFromDraft()", () => {
       ];
 
       expect(toPreviewFromDraft(draft).orientations).toEqual([
-        { imageUrl: "https://example.org/b.png", color: "#E54C3C" },
-        { imageUrl: undefined, color: "#4E8EAC" },
+        {
+          imageUrl: "https://example.org/b.png",
+          avatar: undefined,
+          color: "#E54C3C",
+        },
+        {
+          imageUrl: toOrientationIconUrl(
+            getNameIcon("Miasto pieszych"),
+            "#4E8EAC",
+          ),
+          avatar: undefined,
+          color: "#4E8EAC",
+        },
       ]);
     });
   });
@@ -69,6 +97,31 @@ describe("toPreviewFromDraft()", () => {
         {
           imageUrl: "https://files.mypolitics.pl/frontend/b.png",
           color: undefined,
+        },
+      ]);
+    });
+  });
+
+  describe("given an orientation drawn with an icon of the app's set", () => {
+    it("draws the icon on its colour, in place of its image", () => {
+      const draft = createTestDraft();
+      const [first] = draft.orientations;
+
+      draft.orientations = [
+        {
+          ...first,
+          config: [
+            { key: "color", value: "#4E8EAC" },
+            { key: "icon", value: "fa-dove" },
+            { key: "image", value: "https://example.org/logo.png" },
+          ],
+        },
+      ];
+
+      expect(toPreviewFromDraft(draft).orientations).toEqual([
+        {
+          imageUrl: toOrientationIconUrl("fa-dove", "#4E8EAC"),
+          color: "#4E8EAC",
         },
       ]);
     });

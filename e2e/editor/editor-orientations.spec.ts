@@ -79,4 +79,55 @@ test.describe("Feature: Orientations of a quiz", () => {
     // Then it is gone from the pool
     await expect(pool(page).getByText("Cyklista")).toBeHidden();
   });
+
+  test("Scenario: An author draws an orientation with an icon of the set", async ({
+    page,
+  }) => {
+    // Given a draft open on Podstawy
+    await openBasics(page);
+
+    // When the author adds an orientation named Pacyfizm
+    await pool(page).getByRole("button", { name: "Nowa" }).click();
+    const form = page.getByRole("dialog", { name: "Nowa orientacja" });
+    await form.getByRole("textbox", { name: "Nazwa" }).fill("Pacyfizm");
+
+    // Then it is drawn with an icon, the best match for the name
+    await expect(form.getByRole("radio", { name: "Ikona" })).toBeChecked();
+    await expect(
+      form
+        .getByRole("group", { name: "Pasujące do nazwy „Pacyfizm”" })
+        .getByRole("button", { name: "pacyfa" }),
+    ).toHaveAttribute("aria-pressed", "true");
+
+    // When the author looks for the dove by its English name and picks it
+    await form.getByRole("searchbox", { name: "Szukaj ikony" }).fill("dove");
+    const dove = form
+      .getByRole("group", { name: "Ikony" })
+      .getByRole("button", { name: "gołąb" });
+    await dove.click();
+
+    // Then the preview draws the dove on the orientation's colour
+    await expect(dove).toHaveAttribute("aria-pressed", "true");
+    const drawn = await dove.locator("img").getAttribute("src");
+    expect(drawn).toMatch(/^data:image\/svg\+xml,/);
+    await expect(
+      form.getByRole("img", { name: "Podgląd awatara" }).locator("img").first(),
+    ).toHaveAttribute("src", drawn ?? "");
+    await form.getByRole("button", { name: "Dodaj orientację" }).click();
+    await expect(form).toBeHidden();
+
+    // When the author opens it again after a reload, the dove is the icon
+    await expect(page.getByRole("status").first()).toHaveText(
+      "Szkic · zapisano",
+    );
+    await page.reload();
+    await pool(page).getByText("Pacyfizm").click();
+    const reopened = page.getByRole("dialog", { name: "Edytuj orientację" });
+    await expect(reopened.getByRole("radio", { name: "Ikona" })).toBeChecked();
+    await expect(
+      reopened
+        .getByRole("group", { name: "Ikony" })
+        .getByRole("button", { name: "gołąb" }),
+    ).toHaveAttribute("aria-pressed", "true");
+  });
 });

@@ -10,11 +10,11 @@ msgstr ""
 msgid "Awatar"
 msgstr "Avatar"
 
-msgid "Sylwetka"
-msgstr "Silhouette"
+#~ msgid "Sylwetka"
+#~ msgstr "Silhouette"
 
-msgid "Emblemat"
-msgstr "Emblem"
+#~ msgid "Emblemat"
+#~ msgstr "Emblem"
 
-msgid "Postać"
-msgstr "Character"
+#~ msgid "Postać"
+#~ msgstr "Character"

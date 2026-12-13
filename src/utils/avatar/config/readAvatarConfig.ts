@@ -4,9 +4,9 @@ import {
   AVATAR_PRESETS,
   DEFAULT_AVATAR_PRESET,
 } from "@/constants/avatar/avatarPresets";
-import { AVATAR_SYMBOL_NAMES } from "@/constants/avatar/avatarSymbols";
 import type { AvatarConfig, AvatarPreset, AvatarStyle } from "@/types/avatar";
 import type { ConfigPair } from "@/types/quiz-draft";
+import { toAvatarSymbolIcon } from "@/utils/orientation-icon/toAvatarSymbolIcon";
 
 const STYLES: readonly AvatarStyle[] = ["01", "04", "05"];
 const DEFAULT_STYLE: AvatarStyle = "05";
@@ -20,8 +20,10 @@ const valueOf = (config: readonly ConfigPair[], key: string) => {
 // The avatar an orientation's keys describe. Every value is checked against
 // its table: an unknown style, preset, symbol, part or colour falls back -
 // the style to 05, the preset to m, the symbol to `fallbackSymbol`, a part
-// or a colour to the preset's - and the rest is read as it is. An optional
-// part stored as "none" is left out.
+// or a colour to the preset's - and the rest is read as it is. The symbol is
+// an icon of the app's set: a symbol of the old avatar system is read as the
+// icon that stands in for it (`toAvatarSymbolIcon`). An optional part stored
+// as "none" is left out.
 export const readAvatarConfig = (
   config: readonly ConfigPair[],
   fallbackSymbol: string,
@@ -63,9 +65,9 @@ export const readAvatarConfig = (
   return {
     style: STYLES.find((each) => each === style) ?? DEFAULT_STYLE,
     symbol:
-      symbol !== undefined && Object.hasOwn(AVATAR_SYMBOL_NAMES, symbol)
-        ? symbol
-        : fallbackSymbol,
+      toAvatarSymbolIcon(symbol) ??
+      toAvatarSymbolIcon(fallbackSymbol) ??
+      fallbackSymbol,
     preset: chosenPreset,
     parts,
     colors,

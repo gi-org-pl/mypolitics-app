@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { OrientationDraft } from "@/types/quiz-draft";
 import { readAvatarConfig } from "@/utils/avatar/config/readAvatarConfig";
+import { toOrientationIconUrl } from "@/utils/orientation-icon/toOrientationIconUrl";
 
 import { toAppOrientation } from "./toAppOrientation";
 
@@ -111,8 +112,9 @@ describe("toAppOrientation()", () => {
           { key: "image", value: "https://example.org/bike.png" },
         ],
       };
-      const { imageUrl } = toAppOrientation(withIcon, "pl", "pl");
+      const { imageUrl, icon } = toAppOrientation(withIcon, "pl", "pl");
 
+      expect(icon).toBe("fa-bicycle");
       expect(imageUrl).toMatch(/^data:image\/svg\+xml,/);
       expect(decodeURIComponent(imageUrl ?? "")).toContain('color="#fff"');
     });
@@ -145,10 +147,10 @@ describe("toAppOrientation()", () => {
 
       expect(toAppOrientation(withAvatar, "pl", "pl").avatar).toEqual({
         kind: "drawing",
-        config: readAvatarConfig(withAvatar.config, "bicycle"),
+        config: readAvatarConfig(withAvatar.config, "fa-bicycle"),
       });
       expect(toAppOrientation(withAvatar, "pl", "pl").avatar).toMatchObject({
-        config: { style: "01", symbol: "bicycle", parts: { face: "oval" } },
+        config: { style: "01", symbol: "fa-bicycle", parts: { face: "oval" } },
       });
     });
 
@@ -175,8 +177,24 @@ describe("toAppOrientation()", () => {
     });
   });
 
+  describe("given no look of its own - no avatar, no icon and no image", () => {
+    it("is drawn with the icon that fits its name, as the orientation form shows it", () => {
+      const { imageUrl, icon } = toAppOrientation(
+        {
+          ...orientation,
+          config: [{ key: "color", value: "#4E8EAC" }],
+        },
+        "pl",
+        "pl",
+      );
+
+      expect(icon).toBe("fa-bicycle");
+      expect(imageUrl).toBe(toOrientationIconUrl("fa-bicycle", "#4E8EAC"));
+    });
+  });
+
   describe("given avatar keys and a name no symbol fits, or no name", () => {
-    it("gives the default symbol", () => {
+    it("gives the default icon", () => {
       const keys = [{ key: "avatar.style", value: "05" }];
 
       expect(
@@ -189,14 +207,14 @@ describe("toAppOrientation()", () => {
           "pl",
           "pl",
         ).avatar,
-      ).toMatchObject({ config: { symbol: "eu" } });
+      ).toMatchObject({ config: { symbol: "fa-star" } });
       expect(
         toAppOrientation(
           { ...orientation, config: keys, copies: [] },
           "pl",
           "pl",
         ).avatar,
-      ).toMatchObject({ config: { symbol: "eu" } });
+      ).toMatchObject({ config: { symbol: "fa-star" } });
     });
   });
 });

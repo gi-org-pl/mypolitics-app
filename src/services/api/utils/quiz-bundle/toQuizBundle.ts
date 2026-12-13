@@ -11,7 +11,6 @@ import type {
   QuizBundleAvatars,
   QuizBundleColors,
   QuizBundleDescriptions,
-  QuizBundleIcons,
   QuizBundleImages,
   QuizBundleNames,
 } from "@/types/quiz-mock";
@@ -22,7 +21,6 @@ import { toBundleAvatars } from "./toBundleAvatars";
 import { toBundleAxis } from "./toBundleAxis";
 import { toBundleColors } from "./toBundleColors";
 import { toBundleDescriptions } from "./toBundleDescriptions";
-import { toBundleIcons } from "./toBundleIcons";
 import { toBundleImages } from "./toBundleImages";
 import { toBundleNames } from "./toBundleNames";
 import { toBundleSurvey } from "./toBundleSurvey";
@@ -33,10 +31,11 @@ import { toBundleSurvey } from "./toBundleSurvey";
 // without its identifier, which the API gives). Its orientations first get
 // the corrected names given for them (`toBundleNames`), and everything after
 // finds them by those names: the axes named after their poles, the avatars,
-// the icons, the images, the colours and the descriptions. The project is
-// named after the quiz, and its orientations get the avatars, the icons, the
-// images and the colours given for them (`toBundleAvatars`, `toBundleIcons`,
-// `toBundleImages`, `toBundleColors`); the
+// the images, the colours and the descriptions. The project is named after
+// the quiz, and its orientations get the avatars, the images and the colours
+// given for them (`toBundleAvatars`, `toBundleImages`, `toBundleColors`) - an
+// icon of the app's set is in the old site's data itself, as the
+// orientation's `logoUrl`; the
 // quiz and its orientations get the descriptions given for them
 // (`toBundleDescriptions`). An axis whose pole the quiz does not have is left out;
 // of two axes with one identifier the first is kept. Files that do not fit
@@ -47,7 +46,6 @@ export const toQuizBundle = (
   avatars: QuizBundleAvatars = {},
   colors: QuizBundleColors = {},
   descriptions: QuizBundleDescriptions = {},
-  icons: QuizBundleIcons = {},
   tags: readonly string[] = [],
   images: QuizBundleImages = {},
   names: QuizBundleNames = {},
@@ -66,10 +64,7 @@ export const toQuizBundle = (
       ...bundleSurvey,
       orientations: toBundleColors(
         toBundleImages(
-          toBundleIcons(
-            toBundleAvatars(bundleSurvey.orientations, avatars),
-            icons,
-          ),
+          toBundleAvatars(bundleSurvey.orientations, avatars),
           images,
         ),
         colors,

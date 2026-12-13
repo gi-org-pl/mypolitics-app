@@ -2,9 +2,10 @@ import { APP_ORIENTATION_TYPES } from "@/constants/quiz-draft";
 import type { QuizOrientation } from "@/types/orientation";
 import type { OrientationDraft } from "@/types/quiz-draft";
 import { readAvatarKeys } from "@/utils/avatar/config/readAvatarKeys";
-import { getNameSymbol } from "@/utils/avatar/symbols/getNameSymbol";
 import { toOrientationColor } from "@/utils/orientation/toOrientationColor";
-import { toOrientationIconUrl } from "@/utils/orientation/toOrientationIconUrl";
+import { getDraftOrientationIcon } from "@/utils/orientation-icon/getDraftOrientationIcon";
+import { getNameIcon } from "@/utils/orientation-icon/getNameIcon";
+import { toOrientationIconUrl } from "@/utils/orientation-icon/toOrientationIconUrl";
 import { toOwnImageUrl } from "@/utils/url/toOwnImageUrl";
 
 import { readSetting } from "./readSetting";
@@ -28,6 +29,7 @@ export const toAppOrientation = (
   const image = (key: string) => toOwnImageUrl(setting(key));
   const flag = (key: string) =>
     readSetting<boolean>(orientation.config, key, "boolean");
+  const icon = getDraftOrientationIcon(orientation.config, text("name") ?? "");
   const color = toOrientationColor(
     setting("color") ??
       readSetting<number>(orientation.config, "color", "number"),
@@ -38,8 +40,9 @@ export const toAppOrientation = (
     type: APP_ORIENTATION_TYPES[orientation.kind] ?? "other",
     name: text("name"),
     nameForms: toForms(text("name.m"), text("name.f")),
-    // An icon of the app's set is drawn in place of the image.
-    imageUrl: toOrientationIconUrl(setting("icon"), color) ?? image("image"),
+    // An icon of the app's set is drawn in place of the image; one with no
+    // look of its own is drawn with the icon that fits its name.
+    imageUrl: toOrientationIconUrl(icon, color) ?? image("image"),
     imageUrlForms: toForms(image("image.m"), image("image.f")),
     color,
     description: text("description"),
@@ -50,9 +53,7 @@ export const toAppOrientation = (
     isHidden: flag("hidden") ?? false,
     explanation: text("explanation"),
     linkedOrientationIds: orientation.linkedOrientationIds,
-    avatar: readAvatarKeys(
-      orientation.config,
-      getNameSymbol(text("name") ?? ""),
-    ),
+    icon,
+    avatar: readAvatarKeys(orientation.config, getNameIcon(text("name") ?? "")),
   };
 };

@@ -138,6 +138,40 @@ test.describe("Feature: Sending a draft to the API for review", () => {
     });
   });
 
+  test("Scenario: A creator draws an orientation with an icon and the API gets its id", async ({
+    page,
+  }) => {
+    const api = await mockPublishApi(page);
+    const pool = page.getByRole("region", { name: "Orientacje" });
+
+    await test.step("Given a signed-in creator with a ready draft", async () => {
+      await openReadyDraft(page);
+    });
+
+    await test.step("When the creator picks the bicycle as the icon of an orientation and sends the quiz", async () => {
+      await pool.getByText("Miasto pieszych").click();
+      const edit = page.getByRole("dialog", { name: "Edytuj orientację" });
+      await edit
+        .getByRole("radiogroup", { name: "Awatar" })
+        .getByText("Ikona", { exact: true })
+        .click();
+      await edit.getByRole("searchbox", { name: "Szukaj ikony" }).fill("rower");
+      await edit
+        .getByRole("group", { name: "Ikony" })
+        .getByRole("button", { name: "rower" })
+        .click();
+      await edit.getByRole("button", { name: "Zapisz" }).click();
+      await expect(page.getByRole("status").first()).toContainText("zapisano");
+      await sendForReview(page);
+    });
+
+    await test.step("Then the API gets the icon's id as the orientation's image", async () => {
+      await expect(page.getByText("Quiz czeka na sprawdzenie")).toBeVisible();
+      const sent = JSON.stringify(api.writes.map(({ body }) => body));
+      expect(sent).toContain('"logoUrl":{"pl":"fa-bicycle"');
+    });
+  });
+
   test("Scenario: A reviewer returns the quiz with a note", async ({
     page,
   }) => {

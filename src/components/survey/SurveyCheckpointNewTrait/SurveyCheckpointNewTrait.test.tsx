@@ -5,18 +5,19 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { DEFAULT_LANGUAGE } from "@/constants/common";
 import { HATCH_LIGHT_CLASS_NAME } from "@/constants/hatch";
+import { GLYPH_ADDRESS } from "@/constants/image.fixtures";
 import { messages as enMessages } from "@/locales/en/messages";
 import type { NewTraitCheckpointCard } from "@/types/checkpoint";
 import type { Orientation } from "@/types/orientation";
 import { createOrientation } from "@/utils/vitest/createOrientation";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
-
 import { SurveyCheckpointNewTrait } from "./SurveyCheckpointNewTrait";
 
 const CONTINUE = "Dalej";
 const OPT_OUT = "Wyłącz checkpointy";
 const NAME = "Monarchizm";
-const ICON_URL = "https://example.com/monarchism.svg";
+// An icon the app writes into the address - a glyph.
+const ICON_URL = GLYPH_ADDRESS;
 const COLOR = "#9b51e0";
 const LEAD_IN = "A to niespodzianka!";
 const LONG_NAME =

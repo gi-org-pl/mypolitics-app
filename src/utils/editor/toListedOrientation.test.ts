@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
 
+import { getNameIcon } from "@/utils/orientation-icon/getNameIcon";
+import { toOrientationIconUrl } from "@/utils/orientation-icon/toOrientationIconUrl";
+
 import {
   createTestDraft,
   ORIENTATION_A,
@@ -29,6 +32,39 @@ describe("toListedOrientation()", () => {
         imageUrl: "https://example.com/a.png",
         color: "#4E8EAC",
       });
+    });
+  });
+
+  describe("given an orientation drawn as a figure", () => {
+    it("takes its avatar, which the pill draws in place of the image", () => {
+      const [orientation] = createTestDraft().orientations;
+
+      expect(
+        toListedOrientation(
+          {
+            ...orientation,
+            config: [
+              ...orientation.config,
+              { key: "avatar.style", value: "01" },
+              { key: "avatar.symbol", value: "fa-bicycle" },
+            ],
+          },
+          "pl",
+        ).avatar,
+      ).toMatchObject({
+        kind: "drawing",
+        config: { style: "01", symbol: "fa-bicycle" },
+      });
+    });
+  });
+
+  describe("given an orientation with no look of its own", () => {
+    it("takes the icon that fits its name, on its colour", () => {
+      const [orientation] = createTestDraft().orientations;
+
+      expect(toListedOrientation(orientation, "pl").imageUrl).toBe(
+        toOrientationIconUrl(getNameIcon("Miasto pieszych"), "#4E8EAC"),
+      );
     });
   });
 });

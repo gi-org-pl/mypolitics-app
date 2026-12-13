@@ -37,13 +37,15 @@ describe("getUsedAvatarSymbols()", () => {
 
     it("lists the symbols of the drawn avatars once, a symbol never chosen as the name's match", () => {
       expect(getUsedAvatarSymbols(orientations, undefined, "pl")).toEqual([
-        "bicycle",
-        "rose",
+        "fa-bicycle",
+        "mp-rose",
       ]);
     });
 
     it("leaves out the orientation being edited", () => {
-      expect(getUsedAvatarSymbols(orientations, "a", "pl")).toEqual(["rose"]);
+      expect(getUsedAvatarSymbols(orientations, "a", "pl")).toEqual([
+        "mp-rose",
+      ]);
     });
   });
 

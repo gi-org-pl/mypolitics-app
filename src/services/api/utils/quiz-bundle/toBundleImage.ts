@@ -1,5 +1,5 @@
 import { safely } from "@/utils/function/safely";
-import { toLegacyIconId } from "@/utils/orientation/toLegacyIconId";
+import { toLegacyIconId } from "@/utils/orientation-icon/toLegacyIconId";
 import { toOwnImageUrl } from "@/utils/url/toOwnImageUrl";
 
 const toBundleImageUrl = (image: string): string =>

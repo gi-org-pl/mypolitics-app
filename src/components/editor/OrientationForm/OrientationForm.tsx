@@ -31,6 +31,7 @@ export const OrientationForm = ({
   hasGenderedForms = false,
   takenNames = [],
   usedSymbols,
+  usedIcons,
   uses = { questions: 0, answers: 0, axes: [], modules: [] },
   isPhone = false,
   onSubmit,
@@ -83,6 +84,7 @@ export const OrientationForm = ({
               isReplacingForms={hasGenderedForms && form.isRenamed}
               isWebsiteInvalid={form.isWebsiteInvalid}
               usedSymbols={usedSymbols}
+              usedIcons={usedIcons}
               isPhone={isPhone}
               onChange={form.set}
             />

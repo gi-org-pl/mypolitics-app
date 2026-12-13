@@ -103,7 +103,10 @@ const draft: QuizDraft = {
       kind: "pole",
       position: 2,
       linkedOrientationIds: [],
-      config: [{ key: "color", value: "#6FCC7E" }],
+      config: [
+        { key: "color", value: "#6FCC7E" },
+        { key: "icon", value: "fa-mountain" },
+      ],
       copies: [
         ...copies("name", "Góra", "Top"),
         ...copies("description", "Biegun", "Pole"),

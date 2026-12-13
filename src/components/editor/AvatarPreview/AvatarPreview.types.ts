@@ -1,7 +1,7 @@
-import type { AvatarConfig } from "@/types/avatar";
+import type { OrientationDrawnLook } from "@/types/editor";
 
 export interface AvatarPreviewProps {
-  config: AvatarConfig; // the orientation's avatar
+  look: OrientationDrawnLook; // the orientation's avatar, or its icon or image
   color?: string; // the orientation colour
   name: string; // the orientation's name, as the result and the ranking show it
 }

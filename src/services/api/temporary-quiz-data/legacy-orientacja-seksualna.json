@@ -52,7 +52,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615810800548-spr.png",
+        "logoUrl": "fa-arrow-up",
         "surveyId": ""
       },
       {
@@ -77,7 +77,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615811246932-1200px-Gay_Pride_Flag.svg.png",
+        "logoUrl": "fa-rainbow",
         "surveyId": ""
       },
       {
@@ -102,7 +102,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615811259769-sd.webp",
+        "logoUrl": "fa-venus-mars",
         "surveyId": ""
       },
       {
@@ -127,7 +127,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615811303945-as.png",
+        "logoUrl": "fa-heart",
         "surveyId": ""
       },
       {
@@ -152,7 +152,7 @@
         },
         "explanation": null,
         "linkedOrientations": [],
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615811341751-bi.png",
+        "logoUrl": "fa-right-left",
         "surveyId": ""
       }
     ],
@@ -648,7 +648,7 @@
           "sr": null
         },
         "color": "#ff9800",
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615810800548-spr.png",
+        "logoUrl": "fa-arrow-up",
         "description": {
           "pl": "\"Super Straight\" to określenie na osoby heteroseksualne, które uznają wyłącznie płeć przypisaną przy urodzeniu",
           "en": null,
@@ -666,25 +666,25 @@
         "id": "604f50944cb55b0006aadca9",
         "name": "homoseksualizm",
         "color": null,
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615810701585-1200px-Gay_Pride_Flag.svg.png"
+        "logoUrl": "fa-rainbow"
       },
       {
         "id": "604f50a04cb55b0006aaddf9",
         "name": "aseksualizm",
         "color": null,
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615810712524-as.png"
+        "logoUrl": "fa-heart"
       },
       {
         "id": "604f50a94cb55b0006aadfa3",
         "name": "biseksualizm",
         "color": null,
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615810724329-bi.png"
+        "logoUrl": "fa-right-left"
       },
       {
         "id": "604f50b64cb55b0006aae046",
         "name": "heteroseksualizm",
         "color": null,
-        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615810733932-sd.webp"
+        "logoUrl": "fa-venus-mars"
       }
     ],
     "questions": [

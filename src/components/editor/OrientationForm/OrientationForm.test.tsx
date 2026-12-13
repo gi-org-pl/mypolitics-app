@@ -231,11 +231,11 @@ describe("<OrientationForm />", () => {
   });
   describe("when the avatar changes", () => {
     it("sends the new avatar with the other values, the symbols of the others marked", () => {
-      const { onSubmit } = renderForm({ usedSymbols: ["rose"] });
+      const { onSubmit } = renderForm({ usedSymbols: ["mp-rose"] });
 
-      fireEvent.click(screen.getByRole("radio", { name: "Emblemat" }));
+      fireEvent.click(screen.getByRole("radio", { name: "Sylwetka" }));
       fireEvent.click(
-        screen.getByRole("button", { name: "róża (ma go inna orientacja)" }),
+        screen.getByRole("button", { name: "róża (ma ją inna orientacja)" }),
       );
       fireEvent.click(screen.getByRole("button", { name: "Zapisz" }));
 
@@ -243,9 +243,27 @@ describe("<OrientationForm />", () => {
         ...EDITED_ORIENTATION_VALUES,
         avatar: {
           ...EDITED_ORIENTATION_VALUES.avatar,
-          style: "05",
-          symbol: "rose",
+          style: "04",
+          symbol: "mp-rose",
         },
+      });
+    });
+  });
+
+  describe("when an icon is chosen in place of the avatar", () => {
+    it("sends the icon look with the chosen icon, the icons of the others marked, the avatar kept", () => {
+      const { onSubmit } = renderForm({ usedIcons: ["fa-dove"] });
+
+      fireEvent.click(screen.getByRole("radio", { name: "Ikona" }));
+      fireEvent.click(
+        screen.getByRole("button", { name: "gołąb (ma ją inna orientacja)" }),
+      );
+      fireEvent.click(screen.getByRole("button", { name: "Zapisz" }));
+
+      expect(onSubmit).toHaveBeenCalledWith({
+        ...EDITED_ORIENTATION_VALUES,
+        look: "icon",
+        icon: "fa-dove",
       });
     });
   });

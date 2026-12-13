@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import type { OrientationFormValues } from "@/types/editor";
-import { readAvatarConfig } from "@/utils/avatar/config/readAvatarConfig";
+import { toOrientationFormLook } from "@/utils/quiz-draft/toOrientationFormLook";
 
 import { validateOrientationForm } from "./validateOrientationForm";
 
@@ -12,7 +12,7 @@ const values: OrientationFormValues = {
   description: "",
   fullDescription: "",
   website: "",
-  avatar: readAvatarConfig([], ""),
+  ...toOrientationFormLook([]),
 };
 
 describe("validateOrientationForm()", () => {

@@ -17,14 +17,14 @@ describe("withNameSymbol()", () => {
     it("takes the best match for the name, keeping the rest", () => {
       expect(withNameSymbol(avatar, "Niskie podatki")).toEqual({
         ...avatar,
-        symbol: "coin",
+        symbol: "fa-coins",
       });
     });
   });
 
   describe("given an avatar with a chosen symbol", () => {
     it("is the same avatar, whatever the name", () => {
-      const chosen = { ...avatar, symbol: "rose" };
+      const chosen = { ...avatar, symbol: "mp-rose" };
 
       expect(withNameSymbol(chosen, "Niskie podatki")).toBe(chosen);
     });

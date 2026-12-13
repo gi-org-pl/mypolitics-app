@@ -13,7 +13,7 @@ import {
   AVATAR_SYMBOL_OUTFITS,
 } from "@/constants/avatar/avatarOutfitDrawings";
 import type { AvatarConfig } from "@/types/avatar";
-
+import { toAvatarSymbolIcon } from "@/utils/orientation-icon/toAvatarSymbolIcon";
 import { drawAvatarBadge } from "./drawAvatarBadge";
 import { drawAvatarPart } from "./drawAvatarPart";
 import { fillAvatarPaints } from "./fillAvatarPaints";
@@ -33,9 +33,11 @@ export const drawAvatarStyle01 = (config: AvatarConfig, disc: string) => {
   const paints = getAvatarPaints(config);
   const part = (slot: string, drawings: typeof head.face) =>
     drawAvatarPart(pickAvatarPart(config, slot, drawings), paints);
-  const worn = Object.hasOwn(AVATAR_SYMBOL_OUTFITS, config.symbol)
-    ? AVATAR_SYMBOL_OUTFITS[config.symbol][config.preset]
-    : undefined;
+  const icon = toAvatarSymbolIcon(config.symbol);
+  const worn =
+    icon && Object.hasOwn(AVATAR_SYMBOL_OUTFITS, icon)
+      ? AVATAR_SYMBOL_OUTFITS[icon][config.preset]
+      : undefined;
   const hairBack = pickAvatarPart(config, "hairBack", head.hairBack);
   const top = pickAvatarPart(config, "top", outfit.top);
   const facialHair = pickAvatarPart(config, "facialHair", head.facialHair);

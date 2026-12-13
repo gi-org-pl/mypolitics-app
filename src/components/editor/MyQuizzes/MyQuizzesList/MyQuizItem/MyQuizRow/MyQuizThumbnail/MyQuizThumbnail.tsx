@@ -29,6 +29,7 @@ export const MyQuizThumbnail = ({
         {first ? (
           <OrientationAvatar
             imageUrl={first.imageUrl}
+            avatar={first.avatar}
             color={first.color}
             size="thumbnail"
           />

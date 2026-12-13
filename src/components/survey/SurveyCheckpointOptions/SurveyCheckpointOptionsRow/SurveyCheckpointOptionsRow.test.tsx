@@ -1,12 +1,12 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-
+import { GLYPH_ADDRESS } from "@/constants/image.fixtures";
 import { createOrientation } from "@/utils/vitest/createOrientation";
-
 import { SurveyCheckpointOptionsRow } from "./SurveyCheckpointOptionsRow";
 
-const IMAGE_URL = "https://example.com/free-market.svg";
+// An icon the app writes into the address - a glyph.
+const IMAGE_URL = GLYPH_ADDRESS;
 
 const freeMarket = createOrientation("free-market", "Wolny rynek", {
   imageUrl: IMAGE_URL,
