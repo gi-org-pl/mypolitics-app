@@ -1,6 +1,9 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
 
-import { MOTION_PAUSE_STORAGE_KEY } from "../../src/constants/motion";
+import {
+  MOTION_DURATION_MS,
+  MOTION_PAUSE_STORAGE_KEY,
+} from "../../src/constants/motion";
 import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
 import { openPage } from "../layout/openPage";
 import { mockResultsApi } from "./mockResultsApi";
@@ -38,18 +41,35 @@ const foldSelector = (title: string) =>
 const getModule = (page: Page, title: string) =>
   page.getByRole("main").getByRole("region", { name: title, exact: true });
 
+// The input events an action of a test may dispatch.
+const INPUT_EVENTS = ["pointerdown", "pointerup", "click", "keydown", "keyup"];
+
+// One frame as it was painted: the time of the frame (the time its
+// animations were sampled at) and the tops of the tracked elements.
+interface TrackedFrame {
+  time: number;
+  tops: (number | null)[];
+}
+
 // The tops in the window of the first live element (not in content that is
-// leaving) of each selector, as the frames are drawn, for `ms`: one row per
+// leaving) of each selector, as the frames are painted, for `ms`: one row per
 // frame, read after the frame has been painted. The first row is read before
 // `act` runs.
-const trackTops = async (
+//
+// A read that comes after an input event of the same frame is left out: the
+// page has changed since the frame was painted, and what the read lays out
+// has not been seen yet - the app settles it (a ResizeObserver that holds a
+// box at its old height) in the next frame, before it is painted. Chromium
+// and Firefox hand input to the page just before a frame, after the read;
+// WebKit may hand it over between a paint and the read that follows it.
+const trackFrames = async (
   page: Page,
   selectors: string[],
   act: () => Promise<void>,
   ms = MOTION_MS,
-): Promise<(number | null)[][]> => {
+): Promise<TrackedFrame[]> => {
   await page.evaluate(
-    ([list, duration]) => {
+    ([list, duration, inputEvents]) => {
       const read = () =>
         list.map((selector) => {
           const element = Array.from(document.querySelectorAll(selector)).find(
@@ -58,30 +78,55 @@ const trackTops = async (
 
           return element ? element.getBoundingClientRect().top : null;
         });
-      const rows = [read()];
+      const frames = [{ time: performance.now(), tops: read() }];
       const start = performance.now();
-      const done = new Promise<(number | null)[][]>((resolve) => {
-        const tick = () =>
+      let hasInputSincePaint = false;
+      const onInput = () => {
+        hasInputSincePaint = true;
+      };
+
+      for (const type of inputEvents) {
+        window.addEventListener(type, onInput, true);
+      }
+
+      const done = new Promise<TrackedFrame[]>((resolve) => {
+        const tick = (time: number) => {
+          hasInputSincePaint = false;
           setTimeout(() => {
-            rows.push(read());
+            if (!hasInputSincePaint) frames.push({ time, tops: read() });
             if (performance.now() - start < duration) {
               requestAnimationFrame(tick);
-            } else resolve(rows);
+            } else {
+              for (const type of inputEvents) {
+                window.removeEventListener(type, onInput, true);
+              }
+              resolve(frames);
+            }
           }, 0);
+        };
 
         requestAnimationFrame(tick);
       });
 
-      Object.assign(window, { trackedTops: done });
+      Object.assign(window, { trackedFrames: done });
     },
-    [selectors, ms] as const,
+    [selectors, ms, INPUT_EVENTS] as const,
   );
   await act();
 
   return page.evaluate(
-    () => (window as unknown as { trackedTops: unknown }).trackedTops,
-  ) as Promise<(number | null)[][]>;
+    () => (window as unknown as { trackedFrames: unknown }).trackedFrames,
+  ) as Promise<TrackedFrame[]>;
 };
+
+// The tops of `trackFrames`, one row per painted frame.
+const trackTops = async (
+  page: Page,
+  selectors: string[],
+  act: () => Promise<void>,
+  ms = MOTION_MS,
+): Promise<(number | null)[][]> =>
+  (await trackFrames(page, selectors, act, ms)).map(({ tops }) => tops);
 
 // How far each tracked element got from where it was before, at most.
 const getDrifts = (rows: (number | null)[][]) =>
@@ -297,7 +342,7 @@ test.describe("Feature: How the result modules move from one state to the next",
 
     await test.step(`When they open "${secondGroup}"`, async () => {
       const scrollY = await getScrollY(page);
-      const rows = await trackTops(
+      const frames = await trackFrames(
         page,
         [
           moduleSelector(AXES_MODULE_TITLE),
@@ -309,12 +354,16 @@ test.describe("Feature: How the result modules move from one state to the next",
             .getByRole("button", { name: `Pokaż grupę: ${secondGroup}` })
             .click(),
       );
+      const rows = frames.map(({ tops }) => tops);
       // From the first frame drawn after the press: the heading that is
       // tracked is then the one of the open group.
       const allTops = rows.map((row) => row[2] ?? 0);
-      const headingTops = allTops.slice(
-        allTops.findIndex((top) => Math.abs(top - allTops[0]) > TOLERANCE_PX),
-      );
+      const headingFrames = frames
+        .map(({ time }, index) => ({ time, top: allTops[index] }))
+        .slice(
+          allTops.findIndex((top) => Math.abs(top - allTops[0]) > TOLERANCE_PX),
+        );
+      const headingTops = headingFrames.map(({ top }) => top);
 
       await test.step("Then the card and the other column stay where they were, and the page is not scrolled", async () => {
         const [cardDrift, otherColumnDrift] = getDrifts(rows);
@@ -334,9 +383,23 @@ test.describe("Feature: How the result modules move from one state to the next",
           Math.abs((headingTops.at(-1) ?? 0) - groupTops[0]),
         ).toBeLessThanOrEqual(TOLERANCE_PX);
         expect(Math.max(...steps)).toBeLessThanOrEqual(TOLERANCE_PX);
-        expect(Math.min(...steps)).toBeGreaterThan(
-          (groupTops[0] - groupTops[1]) / 2,
-        );
+
+        // How much further the heading went in a frame than the move goes
+        // in that time at twice its average pace, which the eased move never
+        // reaches. A jump covers the whole way in one frame; a frame that
+        // the browser draws late only gives the move more time.
+        const distance = groupTops[1] - groupTops[0];
+        const overshoots = headingFrames
+          .slice(1)
+          .map(
+            ({ time, top }, index) =>
+              headingFrames[index].top -
+              top -
+              (2 * distance * (time - headingFrames[index].time)) /
+                MOTION_DURATION_MS,
+          );
+
+        expect(Math.max(...overshoots)).toBeLessThanOrEqual(TOLERANCE_PX);
       });
     });
 
