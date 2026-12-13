@@ -16,4 +16,5 @@ export const LIBRARY_TIMEOUT_MS = 10_000;
 export const LIBRARY_KINDS: Readonly<Record<LibraryKind, LibraryKindSettings>> =
   {
     party: { imageKind: "picture" },
+    person: { imageKind: "picture" },
   };

@@ -1,13 +1,14 @@
 import type { ImageKind } from "@/types/common";
 
 // The kinds of the asset library (gi-org-pl/mypolitics-asset-library) the app
-// reads. A kind is also the first word of the id of each of its assets. The
-// photos of people (`person`) join with one more name here and one more entry
-// in `LIBRARY_KINDS`.
-export type LibraryKind = "party";
+// reads: party logos and photos of people. A kind is also the first word of
+// the id of each of its assets. Another kind joins with one more name here
+// and one more entry in `LIBRARY_KINDS`.
+export type LibraryKind = "party" | "person";
 
 // What the app knows about a kind: how its files are drawn. A party logo is a
-// full square tile in the party's colour, a picture even when it is an SVG.
+// full square tile in the party's colour, a picture even when it is an SVG;
+// a photo of a person is a square picture without its background.
 export interface LibraryKindSettings {
   imageKind: ImageKind;
 }

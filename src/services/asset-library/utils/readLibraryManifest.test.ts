@@ -56,6 +56,43 @@ describe("readLibraryManifest()", () => {
     });
   });
 
+  describe("given a manifest of photos of people", () => {
+    it("gives each photo as an asset of that kind", () => {
+      expect(
+        readLibraryManifest(
+          {
+            kind: "person",
+            assets: [
+              {
+                id: "person-adam-dziedzic",
+                file: "assets/library/person-adam-dziedzic.d87e5e4d.webp",
+                mime: "image/webp",
+                width: 256,
+                height: 256,
+                bytes: 9146,
+                name: "Adam Dziedzic",
+                source:
+                  "https://commons.wikimedia.org/wiki/File:Adam_Dziedzic.png",
+                author: "Gov.pl",
+                licence: "CC-BY-3.0-PL",
+                refs: { sejm: "10/74", wikidata: "Q123120896" },
+                added: "2026-12-12",
+              },
+            ],
+          },
+          "person",
+        ),
+      ).toMatchObject([
+        {
+          id: "person-adam-dziedzic",
+          kind: "person",
+          url: "https://assets.mypolitics.pl/assets/library/person-adam-dziedzic.d87e5e4d.webp",
+          refs: { sejm: "10/74" },
+        },
+      ]);
+    });
+  });
+
   describe("given a manifest of another kind, or no manifest", () => {
     it.each([
       ["another kind", { ...PARTY_MANIFEST, kind: "flag" }],

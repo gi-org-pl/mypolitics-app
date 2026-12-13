@@ -4,12 +4,17 @@ import { toLibraryKind } from "./toLibraryKind";
 
 describe("toLibraryKind()", () => {
   describe("given a file of a kind the app knows", () => {
-    it("gives the kind", () => {
-      expect(
-        toLibraryKind(
-          "https://assets.mypolitics.pl/assets/library/party-ko.0123abcd.svg",
-        ),
-      ).toBe("party");
+    it.each([
+      [
+        "https://assets.mypolitics.pl/assets/library/party-ko.0123abcd.svg",
+        "party",
+      ],
+      [
+        "https://assets.mypolitics.pl/assets/library/person-adam-dziedzic.d87e5e4d.webp",
+        "person",
+      ],
+    ])("gives the kind of %s", (address, kind) => {
+      expect(toLibraryKind(address)).toBe(kind);
     });
   });
 
