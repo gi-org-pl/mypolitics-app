@@ -108,7 +108,7 @@ describe("<EditorSaveStatus />", () => {
     ["signed-out", "Nie wysłano: zaloguj się, żeby wysłać quiz do sprawdzenia"],
     [
       "admin-account",
-      "Nie wysłano: konto administratora nie wysyła quizów do sprawdzenia",
+      "Nie wysłano: administrator zalogowany przez Google nie wysyła quizów - zaloguj się hasłem, żeby wysłać quiz do sprawdzenia",
     ],
   ] as const)("given a send refused for the account (%s)", (error, text) => {
     it("says why", () => {

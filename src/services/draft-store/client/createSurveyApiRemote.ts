@@ -22,6 +22,7 @@ import type {
   RemoteError,
   RemoteResult,
 } from "@/types/survey-publish";
+import { hasAdminSession } from "@/utils/auth/hasAdminSession";
 import { createDraftId } from "@/utils/quiz-draft/createDraftId";
 
 const STATUSES = {
@@ -67,7 +68,7 @@ export const createSurveyApiRemote = (
     const account = await getCurrentAccount(http).catch(() => null);
 
     if (!account) return fail("signed-out");
-    const isAdmin = account.roles.includes("ADMIN");
+    const isAdmin = hasAdminSession(account);
 
     if (isAdmin && !link?.sent) return fail("admin");
 
