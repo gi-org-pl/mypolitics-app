@@ -7,6 +7,7 @@ import { describe, expect, it } from "vitest";
 
 import { OWN_IMAGE_ORIGIN } from "@/constants/image";
 import { ORIENTATION_ICONS } from "@/constants/orientation-icon/orientationIcons";
+import { QUIZ_SPECIAL_TAGS, QUIZ_TAGS } from "@/constants/quiz-tags";
 import {
   type BundleText,
   type QuizBundle,
@@ -215,6 +216,18 @@ describe("the upload bundles", () => {
       expect(
         toImages(data).filter(({ image }) => !isAllowedImage(image)),
       ).toEqual([]);
+    });
+
+    it("carries only tags of the dictionary, and at least one topic", () => {
+      const known = [
+        ...Object.keys(QUIZ_TAGS),
+        ...Object.keys(QUIZ_SPECIAL_TAGS),
+      ];
+
+      expect(data.tags.filter((tag) => !known.includes(tag))).toEqual([]);
+      expect(
+        data.tags.filter((tag) => Object.hasOwn(QUIZ_TAGS, tag)).length,
+      ).toBeGreaterThan(0);
     });
 
     it("supports the same languages in the project and the survey", () => {

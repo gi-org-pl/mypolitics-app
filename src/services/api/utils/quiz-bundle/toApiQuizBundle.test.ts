@@ -3,10 +3,12 @@ import { resolve } from "node:path";
 import process from "node:process";
 import { describe, expect, it } from "vitest";
 import { QUIZ_PROJECT_IDS } from "@/constants/quiz";
+import { QUIZ_CATALOGUE } from "@/constants/quiz-catalogue";
 import { quizBundleSchema } from "@/services/api/schemas/quizBundle";
 import { TEMPORARY_RESULT_MODULE_LISTS } from "@/services/api/temporary-quiz-data";
 import { TEMPORARY_API_QUIZ_OVERRIDES } from "@/services/api/temporary-quiz-data/api-quiz-overrides";
 import type { OwnResultModule } from "@/types/results";
+import { toQuizApiTags } from "@/utils/quiz-tags/toQuizApiTags";
 
 import { toApiQuizBundle } from "./toApiQuizBundle";
 
@@ -16,6 +18,14 @@ import { toApiQuizBundle } from "./toApiQuizBundle";
 // `scripts/quiz-bundles/export-api-quizzes.mjs`), the app's own list of the
 // quiz and the changes given for it. Without it, it checks that every
 // committed bundle is still what its sources give.
+const findCatalogueEntry = (slug: string) => {
+  const entry = QUIZ_CATALOGUE.find((quiz) => quiz.slug === slug);
+
+  if (!entry) throw new Error(`No quiz ${slug} in the catalogue`);
+
+  return entry;
+};
+
 const isUpdate = process.env.UPDATE_QUIZ_BUNDLES === "true";
 const TEMPORARY_QUIZ_DATA = "src/services/api/temporary-quiz-data";
 const toExportPath = (slug: string) =>
@@ -416,6 +426,7 @@ describe("toApiQuizBundle", () => {
         JSON.parse(readFileSync(toExportPath(slug), "utf8")),
         TEMPORARY_RESULT_MODULE_LISTS[slug] ?? [],
         TEMPORARY_API_QUIZ_OVERRIDES[slug],
+        toQuizApiTags(findCatalogueEntry(slug)),
       );
 
       if (isUpdate) {

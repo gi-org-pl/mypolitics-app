@@ -40,6 +40,7 @@ export const toQuizBundle = (
   colors: QuizBundleColors = {},
   descriptions: QuizBundleDescriptions = {},
   icons: QuizBundleIcons = {},
+  tags: readonly string[] = [],
 ): QuizBundle => {
   const legacyQuiz = legacyQuizSchema.parse(quiz);
   const bundleSurvey = toBundleSurvey(
@@ -79,5 +80,6 @@ export const toQuizBundle = (
       ({ id }) => id,
     ),
     resultSections: resultModules.map(({ id: _id, ...section }) => section),
+    tags,
   });
 };
