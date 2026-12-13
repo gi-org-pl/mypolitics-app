@@ -19,6 +19,7 @@ export const legalDocumentPlugin = (): Plugin => ({
     return {
       code: `export default ${JSON.stringify(parseLegalDocument(source))};`,
       map: null,
+      moduleType: "js",
     };
   },
 });
