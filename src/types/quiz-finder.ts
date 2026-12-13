@@ -1,7 +1,7 @@
 import type { MessageDescriptor } from "@lingui/core";
 
 import type { QuizResultKind } from "@/types/quiz-catalogue";
-import type { QuizLength } from "@/types/quiz-filters";
+import type { QuizLength, QuizOptionIcon } from "@/types/quiz-filters";
 import type { QuizTag } from "@/types/quiz-tags";
 
 // What an answer of the quiz finder asks of a quiz: a topic, a kind of
@@ -17,6 +17,7 @@ export type QuizFinderCriterion =
 export interface QuizFinderAnswer {
   id: string;
   label: MessageDescriptor;
+  icon: QuizOptionIcon; // what it stands for, drawn on its button
   criterion?: QuizFinderCriterion; // absent: the answer asks nothing of a quiz (QUIZ_FINDER_ANY_ANSWER)
 }
 

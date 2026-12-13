@@ -7,6 +7,7 @@ import type {
   QuizCategoryTab,
   QuizFilters,
   QuizLength,
+  QuizOptionIcon,
 } from "@/types/quiz-filters";
 
 // The names of the address parameters that hold the filters of a quiz list,
@@ -40,7 +41,27 @@ export const QUIZ_LENGTH_LIMITS: Record<Exclude<QuizLength, "long">, number> = {
 export interface QuizFilterOption<Value extends string> {
   value: Value;
   label: MessageDescriptor;
+  icon?: QuizOptionIcon; // its picture, where the option has one
 }
+
+// An option that always has a picture: a new one of these lists is not
+// complete without it.
+export type QuizIconOption<Value extends string> = QuizFilterOption<Value> & {
+  icon: QuizOptionIcon;
+};
+
+// The colours of the pictures of the options: the myPolitics hues of
+// `src/index.css` (--color-mp-*) as values, under which a white glyph reads.
+export const QUIZ_OPTION_COLORS = {
+  blue: "#0092B8",
+  darkBlue: "#00718F",
+  red: "#E54C3C",
+  green: "#4EB96F",
+  orange: "#F89D37",
+  purple: "#945BA4",
+  turquoise: "#27B899",
+  greyBlue: "#4E8EAC",
+} as const;
 
 // The options in the order they are drawn.
 export const QUIZ_CATEGORY_TABS: QuizFilterOption<QuizCategoryTab>[] = [
@@ -49,17 +70,58 @@ export const QUIZ_CATEGORY_TABS: QuizFilterOption<QuizCategoryTab>[] = [
   { value: "social", label: msg`Społecznościowe` },
 ];
 
-export const QUIZ_RESULT_KIND_OPTIONS: QuizFilterOption<QuizResultKind>[] = [
-  { value: "identity", label: msg`Tożsamość` },
-  { value: "ideology", label: msg`Ideologie` },
-  { value: "party", label: msg`Partie` },
-  { value: "candidate", label: msg`Kandydaci` },
+// Each kind of result with the mark of what the result shows: the person
+// (identity), the compass of views (ideologies), the building of a party,
+// the person in a suit (candidates).
+export const QUIZ_RESULT_KIND_OPTIONS: QuizIconOption<QuizResultKind>[] = [
+  {
+    value: "identity",
+    label: msg`Tożsamość`,
+    icon: { kind: "set", id: "fa-user", color: QUIZ_OPTION_COLORS.darkBlue },
+  },
+  {
+    value: "ideology",
+    label: msg`Ideologie`,
+    icon: { kind: "set", id: "fa-compass", color: QUIZ_OPTION_COLORS.green },
+  },
+  {
+    value: "party",
+    label: msg`Partie`,
+    icon: {
+      kind: "set",
+      id: "fa-landmark-flag",
+      color: QUIZ_OPTION_COLORS.red,
+    },
+  },
+  {
+    value: "candidate",
+    label: msg`Kandydaci`,
+    icon: {
+      kind: "set",
+      id: "fa-user-tie",
+      color: QUIZ_OPTION_COLORS.purple,
+    },
+  },
 ];
 
-export const QUIZ_LENGTH_OPTIONS: QuizFilterOption<QuizLength>[] = [
-  { value: "short", label: msg`do 10 min` },
-  { value: "medium", label: msg`11-20 min` },
-  { value: "long", label: msg`20+ min` },
+// Each length with a clock face filled for about as long as such a quiz
+// takes: a sixth of an hour, a third and three quarters.
+export const QUIZ_LENGTH_OPTIONS: QuizIconOption<QuizLength>[] = [
+  {
+    value: "short",
+    label: msg`do 10 min`,
+    icon: { kind: "clock", minutes: 10, color: QUIZ_OPTION_COLORS.blue },
+  },
+  {
+    value: "medium",
+    label: msg`11-20 min`,
+    icon: { kind: "clock", minutes: 20, color: QUIZ_OPTION_COLORS.blue },
+  },
+  {
+    value: "long",
+    label: msg`20+ min`,
+    icon: { kind: "clock", minutes: 45, color: QUIZ_OPTION_COLORS.blue },
+  },
 ];
 
 export const QUIZ_SORT_OPTIONS: QuizFilterOption<QuizSort>[] = [

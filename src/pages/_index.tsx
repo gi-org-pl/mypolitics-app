@@ -5,9 +5,9 @@ import { HomeEditorPromo } from "@/components/home/HomeEditorPromo/HomeEditorPro
 import { HomeFeatured } from "@/components/home/HomeFeatured/HomeFeatured";
 import { HomeHero } from "@/components/home/HomeHero/HomeHero";
 import { HomePress } from "@/components/home/HomePress/HomePress";
-import { HomeQuizFinder } from "@/components/home/HomeQuizFinder/HomeQuizFinder";
 import { HomeQuizzes } from "@/components/home/HomeQuizzes/HomeQuizzes";
 import { PartnersList } from "@/components/home/PartnersList/PartnersList";
+import { QuizFinder } from "@/components/shared/QuizFinder/QuizFinder";
 import {
   HOME_FEATURED_QUIZ_SLUG,
   HOME_PARTNER_SECTIONS,
@@ -64,7 +64,7 @@ export default function HomePage() {
 
       <HomeQuizzes quizzes={others} catalogue={QUIZ_CATALOGUE} />
 
-      <HomeQuizFinder catalogue={QUIZ_CATALOGUE} />
+      <QuizFinder catalogue={QUIZ_CATALOGUE} />
 
       <HomeEditorPromo to={PATHS.editorLanding} />
 

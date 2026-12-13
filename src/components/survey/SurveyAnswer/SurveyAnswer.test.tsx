@@ -124,6 +124,23 @@ describe("<SurveyAnswer />", () => {
     });
   });
 
+  describe("given a picture of its own", () => {
+    it("draws it in place of the mark of its type", () => {
+      render(
+        <SurveyAnswer
+          title="Test"
+          type="custom"
+          icon={<span data-testid="own-picture" />}
+          onClick={vi.fn()}
+        />,
+      );
+
+      expect(screen.getByTestId("own-picture")).toBeInTheDocument();
+      expect(screen.queryByRole("img", { hidden: true })).toBeNull();
+      expect(document.querySelector('img[src="dash.svg"]')).toBeNull();
+    });
+  });
+
   describe("given type is custom-selectable and isSelected is false", () => {
     it("renders the empty circle icon", () => {
       render(

@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 export type SurveyAnswerType =
   | "strongly-agree"
   | "agree"
@@ -14,6 +16,7 @@ export interface SurveyAnswerProps {
   isSelected?: boolean;
   shortcut?: number; // the digit that chooses it. Absent = none
   isShortcutShown?: boolean; // show the digit at its end (Ctrl or Meta held)
+  icon?: ReactNode; // a picture of the answer in place of the mark of its type, in a 32 px disc slot
   radio?: SurveyAnswerRadio; // given: the answer is a radio of a radio group, which moves the focus between its answers. Absent = a button
 }
 

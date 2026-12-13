@@ -39,6 +39,25 @@ describe("<QuizListPage />", () => {
     });
   });
 
+  describe("when a user opens /quizzes with answers of the quiz finder", () => {
+    it("asks the finder first, shows what it found, and keeps every quiz in the list", () => {
+      renderPage("/quizzes?finder=world.any.any");
+
+      const finder = screen.getByRole("region", {
+        name: "Znajdź quiz dla siebie",
+      });
+
+      expect(
+        within(finder).getByRole("link", { name: "Polityka USA" }),
+      ).toHaveAttribute("href", "/quizzes/polityka-usa");
+      expect(
+        within(screen.getByRole("tabpanel"))
+          .getAllByRole("link")
+          .map((link) => link.getAttribute("href")),
+      ).toEqual(POPULAR_PATHS);
+    });
+  });
+
   describe("when a user opens it with a search nothing matches", () => {
     it("shows the empty state with the search", () => {
       renderPage("/quizzes?q=xyz");

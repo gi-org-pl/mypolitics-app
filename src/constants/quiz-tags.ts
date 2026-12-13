@@ -1,22 +1,59 @@
 import type { MessageDescriptor } from "@lingui/core";
 import { msg } from "@lingui/core/macro";
 
-import type { QuizFilterOption } from "@/constants/quiz-filters";
+import {
+  QUIZ_OPTION_COLORS,
+  type QuizFilterOption,
+  type QuizIconOption,
+} from "@/constants/quiz-filters";
+import type { QuizOptionIcon } from "@/types/quiz-filters";
 import type { QuizSpecialTag, QuizTag } from "@/types/quiz-tags";
 
 // The topics a quiz can have, by the id the API stores (lower-case, letters,
-// digits and hyphens, at most 32 characters) and the name the app shows, in
+// digits and hyphens, at most 32 characters), with the name the app shows and
+// its picture - an icon of the orientations' set on a disc of a colour - in
 // the order the app offers them. The API keeps any tag it is sent and lists
-// none, so this is the one list of topics; adding a topic is one entry here
-// and its English name. An id is stored with the quizzes and kept in
-// addresses, so it never changes; its name may.
+// none, so this is the one list of topics; adding a topic is one entry here,
+// with its icon, and its English name. An id is stored with the quizzes and
+// kept in addresses, so it never changes; its name and icon may.
 export const QUIZ_TAGS = {
-  elections: msg`Wybory`,
-  politics: msg`Polityka`,
-  history: msg`Historia`,
-  world: msg`Świat`,
-  entertainment: msg`Rozrywka`,
-} satisfies Record<string, MessageDescriptor>;
+  elections: {
+    label: msg`Wybory`,
+    icon: {
+      kind: "set",
+      id: "fa-check-to-slot",
+      color: QUIZ_OPTION_COLORS.blue,
+    },
+  },
+  politics: {
+    label: msg`Polityka`,
+    icon: {
+      kind: "set",
+      id: "fa-landmark-dome",
+      color: QUIZ_OPTION_COLORS.red,
+    },
+  },
+  history: {
+    label: msg`Historia`,
+    icon: { kind: "set", id: "fa-scroll", color: QUIZ_OPTION_COLORS.orange },
+  },
+  world: {
+    label: msg`Świat`,
+    icon: {
+      kind: "set",
+      id: "fa-earth-europe",
+      color: QUIZ_OPTION_COLORS.turquoise,
+    },
+  },
+  entertainment: {
+    label: msg`Rozrywka`,
+    icon: {
+      kind: "set",
+      id: "fa-puzzle-piece",
+      color: QUIZ_OPTION_COLORS.purple,
+    },
+  },
+} satisfies Record<string, { label: MessageDescriptor; icon: QuizOptionIcon }>;
 
 // The special tags: stored in the same list of tags as the topics, but they
 // are not topics - the quiz lists offer no filter for them, and each one
@@ -28,9 +65,9 @@ export const QUIZ_SPECIAL_TAGS = {
 } satisfies Record<string, MessageDescriptor>;
 
 // The tags as options of a filter, in the order of QUIZ_TAGS.
-export const QUIZ_TAG_OPTIONS: QuizFilterOption<QuizTag>[] = (
+export const QUIZ_TAG_OPTIONS: QuizIconOption<QuizTag>[] = (
   Object.keys(QUIZ_TAGS) as QuizTag[]
-).map((value) => ({ value, label: QUIZ_TAGS[value] }));
+).map((value) => ({ value, ...QUIZ_TAGS[value] }));
 
 // The most tags the API keeps on one quiz (its MAX_SURVEY_TAGS).
 export const MAX_QUIZ_TAGS = 10;

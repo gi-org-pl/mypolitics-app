@@ -2,6 +2,7 @@ import { i18n } from "@lingui/core";
 import type { MetaArgs } from "react-router";
 
 import { QuizList } from "@/components/quiz/QuizList/QuizList";
+import { QuizFinder } from "@/components/shared/QuizFinder/QuizFinder";
 import { SITE_NAME } from "@/constants/document";
 import { QUIZ_LIST_HEAD } from "@/constants/page-heads";
 import { PATHS } from "@/constants/paths";
@@ -46,12 +47,16 @@ export const meta = ({ matches }: MetaArgs) => {
 
 // Every quiz of the site at /quizzes, which the header's "Quizy" and the
 // home page's tile of all quizzes lead to. The search and the filters live
-// in the address, so the tile lands on the list it promised. The page is
-// prerendered without them.
+// in the address, so the tile lands on the list it promised. The quiz finder
+// comes first, under the heading; its answers are its own and leave the
+// filters of the list as they are. The page is prerendered without either.
 export default function QuizListPage() {
   return (
     <div className="mx-auto box-content max-w-300 px-4 pt-6 pb-16 md:pt-8 md:pb-24">
-      <QuizList quizzes={QUIZ_CATALOGUE} />
+      <QuizList
+        quizzes={QUIZ_CATALOGUE}
+        intro={<QuizFinder catalogue={QUIZ_CATALOGUE} />}
+      />
     </div>
   );
 }
