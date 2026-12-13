@@ -35,7 +35,7 @@ test.describe("Feature: Finding a quiz with the quiz finder", () => {
       });
 
       await test.step("When they answer the three questions", async () => {
-        await answer(page, "Co Cię ciekawi?", "Historia");
+        await answer(page, "Co Cię interesuje?", "Historia");
         await answer(page, "Co ma pokazać wynik?", "Partie");
         await answer(page, "Ile masz czasu?", "do 10 min");
       });
@@ -109,7 +109,7 @@ test.describe("Feature: Finding a quiz with the quiz finder", () => {
     });
 
     await test.step("When they answer the three questions", async () => {
-      await answer(page, "Co Cię ciekawi?", "Historia");
+      await answer(page, "Co Cię interesuje?", "Historia");
       await answer(page, "Co ma pokazać wynik?", "Partie");
       await answer(page, "Ile masz czasu?", "do 10 min");
     });

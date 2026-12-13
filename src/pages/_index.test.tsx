@@ -27,7 +27,7 @@ const FEATURE_TITLES = [
   "Nikt nas nie finansuje",
   "Algorytm jest jawny",
 ];
-const FINDER_QUESTION = "Co Cię ciekawi?";
+const FINDER_QUESTION = "Co Cię interesuje?";
 const TAB_NAMES = ["Wszystkie", "Wyborcze", "Społecznościowe"];
 // The grid of the list: left alone, the five most popular quizzes of the
 // catalogue without the hero's quiz and the two featured under it; a tab
@@ -144,7 +144,7 @@ describe("<HomePage />", () => {
       }
     });
 
-    it("asks the first question of the quiz finder under the list of quizzes", () => {
+    it("asks the first question of the quiz finder between the featured quizzes and the list of quizzes", () => {
       renderPage();
 
       const section = screen.getByRole("region", {
@@ -155,7 +155,12 @@ describe("<HomePage />", () => {
         within(section).getByRole("radiogroup", { name: FINDER_QUESTION }),
       ).toBeInTheDocument();
       expect(
-        screen.getByRole("tablist").compareDocumentPosition(section) &
+        screen
+          .getByRole("region", { name: "Wyróżnione" })
+          .compareDocumentPosition(section) & Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
+      expect(
+        section.compareDocumentPosition(screen.getByRole("tablist")) &
           Node.DOCUMENT_POSITION_FOLLOWING,
       ).toBeTruthy();
     });

@@ -14,14 +14,14 @@ describe("<QuizFinderPrompt />", () => {
         <QuizFinderPrompt
           position={1}
           count={3}
-          text="Co Cię ciekawi?"
+          text="Co Cię interesuje?"
           icons={ICONS}
           onBack={vi.fn()}
         />,
       );
 
       expect(screen.getByText("pytanie 1 z 3")).toBeInTheDocument();
-      expect(screen.getByText("Co Cię ciekawi?")).toBeInTheDocument();
+      expect(screen.getByText("Co Cię interesuje?")).toBeInTheDocument();
       expect(
         screen.getByRole("button", { name: "Poprzednie pytanie" }),
       ).toBeDisabled();

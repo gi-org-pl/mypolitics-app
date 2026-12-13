@@ -7,9 +7,6 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
-msgid "Co Cię ciekawi?"
-msgstr "What are you into?"
-
 msgid "Wynik"
 msgstr "Result"
 
@@ -27,3 +24,6 @@ msgstr "What should the result show?"
 
 msgid "Wszystko jedno"
 msgstr "Doesn't matter"
+
+msgid "Co Cię interesuje?"
+msgstr "What interests you?"

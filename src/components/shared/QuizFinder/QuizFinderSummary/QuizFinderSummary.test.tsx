@@ -13,7 +13,7 @@ const QUESTIONS: QuizFinderQuestion[] = [
   {
     id: "topic",
     name: createMessage("Temat"),
-    text: createMessage("Co Cię ciekawi?"),
+    text: createMessage("Co Cię interesuje?"),
     weight: 2,
     answers: [
       { id: "history", label: createMessage("Historia"), icon: ICON },

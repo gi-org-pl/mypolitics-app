@@ -53,8 +53,9 @@ const { highlighted, others } = splitHighlightedQuizzes(
 // The spacing around and between the sections belongs to the page: the shell
 // adds none. Every quiz card is a link to the address of its quiz, which
 // opens inside the app without a full page load.
-// The quiz finder follows the list, then creating a quiz has a section of its
-// own, which leads to the editor's landing page.
+// The quiz finder comes before the list of quizzes: it is the shorter way to
+// a quiz (the owner's decision, #920). Creating a quiz has a section of its
+// own after the list, which leads to the editor's landing page.
 export default function HomePage() {
   return (
     <div className="mx-auto box-content flex max-w-300 flex-col gap-4 px-4 pt-4 pb-8 md:gap-8 md:pt-8 md:pb-24">
@@ -62,9 +63,9 @@ export default function HomePage() {
 
       <HomeFeatured quizzes={highlighted} />
 
-      <HomeQuizzes quizzes={others} catalogue={QUIZ_CATALOGUE} />
-
       <QuizFinder catalogue={QUIZ_CATALOGUE} />
+
+      <HomeQuizzes quizzes={others} catalogue={QUIZ_CATALOGUE} />
 
       <HomeEditorPromo to={PATHS.editorLanding} />
 
