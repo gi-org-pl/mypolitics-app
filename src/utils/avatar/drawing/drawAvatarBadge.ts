@@ -2,9 +2,9 @@ import { CLOTHING_SWATCHES } from "@/constants/avatar/avatarColors";
 import {
   AVATAR_BADGE_CENTRE,
   AVATAR_BADGE_GAP,
+  AVATAR_BADGE_ICON_FILL,
   AVATAR_BADGE_RADIUS,
 } from "@/constants/avatar/avatarDrawing";
-import { ORIENTATION_ICON_FILL } from "@/constants/orientation-icon/orientationIcons";
 
 import { drawAvatarSymbol } from "./drawAvatarSymbol";
 
@@ -20,5 +20,5 @@ export const drawAvatarBadge = (
 ) => {
   const centre = AVATAR_BADGE_CENTRE;
 
-  return `<g clip-path="url(#${discClipId})"><circle cx="${centre}" cy="${centre}" r="${AVATAR_BADGE_RADIUS + AVATAR_BADGE_GAP}" fill="${CLOTHING_SWATCHES.white.base}"/><circle cx="${centre}" cy="${centre}" r="${AVATAR_BADGE_RADIUS}" fill="${disc}"/></g>${drawAvatarSymbol(symbol, centre, AVATAR_BADGE_RADIUS * 2 * ORIENTATION_ICON_FILL, disc)}`;
+  return `<g clip-path="url(#${discClipId})"><circle cx="${centre}" cy="${centre}" r="${AVATAR_BADGE_RADIUS + AVATAR_BADGE_GAP}" fill="${CLOTHING_SWATCHES.white.base}"/><circle cx="${centre}" cy="${centre}" r="${AVATAR_BADGE_RADIUS}" fill="${disc}"/></g>${drawAvatarSymbol(symbol, centre, AVATAR_BADGE_RADIUS * 2 * AVATAR_BADGE_ICON_FILL, disc)}`;
 };

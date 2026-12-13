@@ -16,6 +16,11 @@ export const AVATAR_BADGE_CENTRE = Number(
   (16 + (16 - AVATAR_BADGE_RADIUS) / Math.SQRT2).toFixed(2),
 );
 
+// The share of the badge its icon covers along the icon's longer side:
+// more than on an orientation's own disc (`ORIENTATION_ICON_FILL`), so that
+// the icon still reads in a badge of a 32 px avatar.
+export const AVATAR_BADGE_ICON_FILL = 0.68;
+
 // Style 04: the figure in dark shades of the disc colour, mixed with the
 // avatar system's ink - the body darker than the head.
 export const AVATAR_SILHOUETTE_INK = "#0B1A22";
