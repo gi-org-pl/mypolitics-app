@@ -12,6 +12,7 @@ import type {
   QuizBundleColors,
   QuizBundleDescriptions,
   QuizBundleIcons,
+  QuizBundleNames,
 } from "@/types/quiz-mock";
 import type { OwnResultModule } from "@/types/results";
 import { uniqueBy } from "@/utils/array/uniqueBy";
@@ -21,12 +22,16 @@ import { toBundleAxis } from "./toBundleAxis";
 import { toBundleColors } from "./toBundleColors";
 import { toBundleDescriptions } from "./toBundleDescriptions";
 import { toBundleIcons } from "./toBundleIcons";
+import { toBundleNames } from "./toBundleNames";
 import { toBundleSurvey } from "./toBundleSurvey";
 
 // The upload bundle of a quiz of the old site: the bodies that create it in
 // the API, made from the export of quiz-conversion-bot and the effects of its
 // questions, with the app's own list of the quiz as its result sections (each
-// without its identifier, which the API gives). The project is named after
+// without its identifier, which the API gives). Its orientations first get
+// the corrected names given for them (`toBundleNames`), and everything after
+// finds them by those names: the axes named after their poles, the avatars,
+// the icons, the colours and the descriptions. The project is named after
 // the quiz, and its orientations get the avatars, the icons and the colours
 // given for them (`toBundleAvatars`, `toBundleIcons`, `toBundleColors`); the
 // quiz and its orientations get the descriptions given for them
@@ -40,13 +45,18 @@ export const toQuizBundle = (
   colors: QuizBundleColors = {},
   descriptions: QuizBundleDescriptions = {},
   icons: QuizBundleIcons = {},
+  names: QuizBundleNames = {},
   tags: readonly string[] = [],
 ): QuizBundle => {
   const legacyQuiz = legacyQuizSchema.parse(quiz);
-  const bundleSurvey = toBundleSurvey(
+  const exportedSurvey = toBundleSurvey(
     legacyQuiz,
     legacyEffectsSchema.parse(effects),
   );
+  const bundleSurvey = {
+    ...exportedSurvey,
+    orientations: toBundleNames(exportedSurvey.orientations, names),
+  };
   const survey = toBundleDescriptions(
     {
       ...bundleSurvey,

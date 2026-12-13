@@ -255,17 +255,17 @@ export const TEMPORARY_ORIENTATION_COLORS: Record<string, QuizBundleColors> = {
   // party (the ranking).
   "orientacja-seksualna": {
     IDEOLOGY: {
-      homoseksualizm: 26, // the old pink
-      heteroseksualizm: 41, // the old blue-grey
-      biseksualizm: 22, // the old blue
-      aseksualizm: 24, // the old purple
+      Homoseksualizm: 26, // the old pink
+      Heteroseksualizm: 41, // the old blue-grey
+      Biseksualizm: 22, // the old blue
+      Aseksualizm: 24, // the old purple
       "Super Straight": 16, // the old orange
     },
     PARTY: {
-      homoseksualizm: 26,
-      heteroseksualizm: 41,
-      biseksualizm: 22,
-      aseksualizm: 24,
+      Homoseksualizm: 26,
+      Heteroseksualizm: 41,
+      Biseksualizm: 22,
+      Aseksualizm: 24,
     },
   },
 };
