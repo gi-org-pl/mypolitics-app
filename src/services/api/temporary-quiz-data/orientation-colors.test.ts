@@ -14,6 +14,7 @@ import { TEMPORARY_RESULT_MODULE_LISTS } from "./index";
 import { TEMPORARY_MOCKED_QUIZZES } from "./mocked-quizzes";
 import { TEMPORARY_ORIENTATION_AVATARS } from "./orientation-avatars";
 import { TEMPORARY_ORIENTATION_COLORS } from "./orientation-colors";
+import { TEMPORARY_ORIENTATION_NAMES } from "./orientation-names";
 
 // The colours the old quizzes get in place of the old site's (#550, #775),
 // as the committed bundles carry them.
@@ -109,10 +110,16 @@ describe("TEMPORARY_ORIENTATION_COLORS", () => {
       });
 
       it("keeps the colour of an orientation drawn by its own image", () => {
+        // Built with the corrected names, which the colours are given by.
         const { survey } = toQuizBundle(
           readJson(`legacy-${slug}.json`) as LegacyQuizFiles,
           TEMPORARY_RESULT_MODULE_LISTS[slug],
           TEMPORARY_ORIENTATION_AVATARS[slug],
+          {},
+          {},
+          [],
+          {},
+          TEMPORARY_ORIENTATION_NAMES[slug],
         );
 
         for (const { type, name } of given) {

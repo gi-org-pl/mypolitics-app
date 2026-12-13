@@ -27,8 +27,7 @@ const FEATURE_TITLES = [
   "Nikt nas nie finansuje",
   "Algorytm jest jawny",
 ];
-const FIRST_QUESTION =
-  "Rząd powinien promować postawy patriotyczne wśród obywateli.";
+const FINDER_QUESTION = "Co Cię ciekawi?";
 const TAB_NAMES = ["Wszystkie", "Wyborcze", "Społecznościowe"];
 // The grid of the list: left alone, the five most popular quizzes of the
 // catalogue without the hero's quiz and the two featured under it; a tab
@@ -137,7 +136,7 @@ describe("<HomePage />", () => {
       ).not.toBeInTheDocument();
     });
 
-    it("no longer lists the three features: the first question takes their place", () => {
+    it("no longer lists the three features", () => {
       renderPage();
 
       for (const title of FEATURE_TITLES) {
@@ -145,15 +144,15 @@ describe("<HomePage />", () => {
       }
     });
 
-    it("asks the identity quiz's first question under the list of quizzes", () => {
+    it("asks the first question of the quiz finder under the list of quizzes", () => {
       renderPage();
 
       const section = screen.getByRole("region", {
-        name: "Zacznij quiz tutaj",
+        name: "Znajdź quiz dla siebie",
       });
 
       expect(
-        within(section).getByRole("radiogroup", { name: FIRST_QUESTION }),
+        within(section).getByRole("radiogroup", { name: FINDER_QUESTION }),
       ).toBeInTheDocument();
       expect(
         screen.getByRole("tablist").compareDocumentPosition(section) &

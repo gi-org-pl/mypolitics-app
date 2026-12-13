@@ -19,8 +19,8 @@ msgstr "We worked with"
 msgid "+30K osób"
 msgstr "+30K people"
 
-msgid "Rząd powinien promować postawy patriotyczne wśród obywateli."
-msgstr "The government should promote patriotic attitudes among citizens."
+#~ msgid "Rząd powinien promować postawy patriotyczne wśród obywateli."
+#~ msgstr "The government should promote patriotic attitudes among citizens."
 
 msgid "Jakie miałbyś poglądy tysiące lat temu?"
 msgstr "What would your views have been thousands of years ago?"
@@ -40,8 +40,8 @@ msgstr "Music preferences"
 msgid "Kraje starożytne"
 msgstr "Ancient states"
 
-msgid "Częściowo przeciw"
-msgstr "Somewhat against"
+#~ msgid "Częściowo przeciw"
+#~ msgstr "Somewhat against"
 
 msgid "<0>Poznaj najbliższych sobie warszawskich polityków!</0> Dowiesz się także, który z nich jest Tobie najbliższy w określonych tematach."
 msgstr "<0>Meet the Warsaw politicians closest to you!</0> You will also learn which of them is closest to you on particular topics."
@@ -55,8 +55,8 @@ msgstr "Those were the days... but what were they like?"
 msgid "Orientacja seksualna"
 msgstr "Sexual orientation"
 
-msgid "Częściowo za"
-msgstr "Somewhat for"
+#~ msgid "Częściowo za"
+#~ msgstr "Somewhat for"
 
 msgid "Poznaj co wpływa na Twoją orientację"
 msgstr "Learn what shapes your orientation"
@@ -106,11 +106,11 @@ msgstr "+40K people"
 msgid "+10K osób"
 msgstr "+10K people"
 
-msgid "Zdecydowanie za"
-msgstr "Strongly for"
+#~ msgid "Zdecydowanie za"
+#~ msgstr "Strongly for"
 
-msgid "Zdecydowanie przeciw"
-msgstr "Strongly against"
+#~ msgid "Zdecydowanie przeciw"
+#~ msgstr "Strongly against"
 
 msgid "<0>Quiz dla wytrwałych.</0> Ponad 600 pytań, które prześwietlą Twoje poglądy w każdym szczególe."
 msgstr "<0>A quiz for the persistent.</0> Over 600 questions that examine your views in every detail."

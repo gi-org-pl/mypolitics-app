@@ -14,3 +14,11 @@ export interface LegacyQuizRedirect {
   legacyId: string;
   slug: string;
 }
+
+// A group of legacy addresses by their shape and the one page that replaces
+// them all: every address the pattern matches (the path, without the language
+// prefix) leads to `to`.
+export interface LegacyPathRedirect {
+  pattern: RegExp;
+  to: string;
+}

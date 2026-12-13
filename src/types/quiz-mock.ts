@@ -23,6 +23,10 @@ export type QuizBundleImages = QuizBundleByOrientation<string>;
 // The colours, as ids of the orientation palette.
 export type QuizBundleColors = QuizBundleByOrientation<number>;
 
+// The corrected names, in Polish, in place of the names the old site's data
+// holds; keyed by those old names.
+export type QuizBundleNames = QuizBundleByOrientation<string>;
+
 // The descriptions of a quiz of the old site that it lacks or that are
 // rewritten: its own, on its landing page, and those of its orientations, in
 // Polish.

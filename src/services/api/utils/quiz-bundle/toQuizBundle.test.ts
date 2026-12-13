@@ -9,6 +9,7 @@ import { TEMPORARY_MOCKED_QUIZZES } from "@/services/api/temporary-quiz-data/moc
 import { TEMPORARY_ORIENTATION_AVATARS } from "@/services/api/temporary-quiz-data/orientation-avatars";
 import { TEMPORARY_ORIENTATION_COLORS } from "@/services/api/temporary-quiz-data/orientation-colors";
 import { TEMPORARY_ORIENTATION_IMAGES } from "@/services/api/temporary-quiz-data/orientation-images";
+import { TEMPORARY_ORIENTATION_NAMES } from "@/services/api/temporary-quiz-data/orientation-names";
 import { TEMPORARY_QUIZ_DESCRIPTIONS } from "@/services/api/temporary-quiz-data/quiz-descriptions";
 import type { OwnResultModule } from "@/types/results";
 import { toQuizApiTags } from "@/utils/quiz-tags/toQuizApiTags";
@@ -186,6 +187,63 @@ describe("toQuizBundle", () => {
     });
   });
 
+  describe("given corrected names for its orientations", () => {
+    it("writes each in place of the old name, and names an axis after its corrected pole", () => {
+      const bundle = toQuizBundle(
+        legacyQuizFiles,
+        [],
+        {},
+        {},
+        {},
+        [],
+        {},
+        { IDEOLOGY: { Lewica: "Lewica demokratyczna" } },
+      );
+
+      expect(
+        bundle.survey.orientations.map(({ generalName }) => generalName.pl),
+      ).toContain("Lewica demokratyczna");
+      expect(bundle.axes[0].name).toBe("Lewica demokratyczna-Prawica");
+    });
+
+    it("gives the colours and the descriptions by the corrected name, and keeps the icon of the data", () => {
+      const { survey } = toQuizBundle(
+        {
+          ...legacyQuizFiles,
+          quiz: {
+            ...legacyQuiz,
+            orientations: legacyQuiz.orientations.map((orientation) =>
+              orientation.generalName.pl === "Lewica"
+                ? { ...orientation, logoUrl: "mp-rose" }
+                : orientation,
+            ),
+          },
+        },
+        [],
+        {},
+        { IDEOLOGY: { "Lewica demokratyczna": 22 } },
+        {
+          orientations: {
+            IDEOLOGY: { "Lewica demokratyczna": "Opis." },
+          },
+        },
+        [],
+        {},
+        { IDEOLOGY: { Lewica: "Lewica demokratyczna" } },
+      );
+
+      expect(
+        survey.orientations.find(
+          ({ generalName }) => generalName.pl === "Lewica demokratyczna",
+        ),
+      ).toMatchObject({
+        color: "22",
+        logoUrl: "mp-rose",
+        description: { pl: "Opis." },
+      });
+    });
+  });
+
   describe("given descriptions for the quiz and its orientations", () => {
     it("writes them in Polish", () => {
       const { survey } = toQuizBundle(
@@ -284,6 +342,7 @@ describe("toQuizBundle", () => {
         TEMPORARY_QUIZ_DESCRIPTIONS[slug],
         toQuizApiTags(findCatalogueEntry(slug)),
         TEMPORARY_ORIENTATION_IMAGES[slug],
+        TEMPORARY_ORIENTATION_NAMES[slug],
       );
 
       if (isUpdate) {
