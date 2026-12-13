@@ -167,6 +167,8 @@ test.describe("Feature: Application shell", () => {
     page,
   }) => {
     const menu = page.getByRole("banner").getByRole("navigation");
+    const heading = page.getByRole("main").getByRole("heading", { level: 1 });
+    let homeHeading = "";
 
     await test.step("Given a user opens the home page in a narrow window", async () => {
       await page.setViewportSize(NARROW_WINDOW);
@@ -189,6 +191,7 @@ test.describe("Feature: Application shell", () => {
     });
 
     await test.step("When they choose the quizzes link", async () => {
+      homeHeading = await heading.innerText();
       await menu.getByRole("link", { name: "Quizy" }).click();
     });
 
@@ -196,6 +199,13 @@ test.describe("Feature: Application shell", () => {
     // scenario checks what the menu does, not what the destination shows.
     await test.step("Then the app is at the quizzes address", async () => {
       await expect(page).toHaveURL(QUIZZES_PATH);
+    });
+
+    // The address changes at once, but the app swaps the view in a view
+    // transition and only then counts the new page as the current one - and a
+    // menu opened before that is closed by the swap. Wait for the swap.
+    await test.step("And the new page has replaced the home page", async () => {
+      await expect(heading).not.toHaveText(homeHeading);
     });
 
     await test.step("And the menu is closed again", async () => {
