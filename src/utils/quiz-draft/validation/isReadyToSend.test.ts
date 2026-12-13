@@ -12,6 +12,21 @@ describe("isReadyToSend()", () => {
     });
   });
 
+  describe("given an unmatched question", () => {
+    it("is ready - the API takes a question no answer of which counts", () => {
+      expect(
+        isReadyToSend([
+          {
+            code: "question.unmatched",
+            tab: "questions",
+            entityId: "q1",
+            blocking: false,
+          },
+        ]),
+      ).toBe(true);
+    });
+  });
+
   describe("given a blocking issue", () => {
     it("is not ready", () => {
       expect(

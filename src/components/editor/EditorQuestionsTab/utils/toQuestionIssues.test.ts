@@ -17,7 +17,6 @@ describe("toQuestionIssues()", () => {
         [
           issue("question.text", "q1"),
           issue("question.answers", "q1"),
-          issue("question.unmatched", "q2"),
         ],
         i18n,
       );
@@ -25,9 +24,6 @@ describe("toQuestionIssues()", () => {
       expect(messages.get("q1")).toEqual([
         "Wpisz treść pytania",
         "Dodaj odpowiedzi",
-      ]);
-      expect(messages.get("q2")).toEqual([
-        "Żadna odpowiedź nie wpływa na wynik",
       ]);
     });
   });
@@ -40,6 +36,7 @@ describe("toQuestionIssues()", () => {
           issue("questions.few"),
           issue("question.text"),
           issue("limit.answers", "q1"),
+          issue("question.unmatched", "q2"),
         ],
         i18n,
       );

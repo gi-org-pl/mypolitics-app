@@ -39,7 +39,7 @@ describe("editor fixtures", () => {
           code: "question.unmatched",
           tab: "questions",
           entityId: SAMPLE_QUESTION_IDS[1],
-          blocking: true,
+          blocking: false,
         },
         {
           code: "question.text",

@@ -51,9 +51,7 @@ describe("useQuestionsTab()", () => {
       expect(tab.issues.get(SAMPLE_QUESTION_IDS[5])).toEqual([
         "Wpisz treść pytania",
       ]);
-      expect(tab.issues.get(SAMPLE_QUESTION_IDS[1])).toEqual([
-        "Żadna odpowiedź nie wpływa na wynik",
-      ]);
+      expect(tab.issues.has(SAMPLE_QUESTION_IDS[1])).toBe(false);
       expect(tab.groups.length).toBeGreaterThan(0);
       expect(tab.orientations.get(SAMPLE_ORIENTATION_IDS[0])?.name).toBe(
         "Komitet Zielone Miasto",
