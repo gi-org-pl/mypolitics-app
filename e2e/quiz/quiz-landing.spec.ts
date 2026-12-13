@@ -81,6 +81,9 @@ test.describe("Feature: The landing page of a quiz", () => {
   }) => {
     await test.step("Given a visitor is on the landing page", async () => {
       await openPage(page, LANDING_PATH);
+      // WebKit aborts a goto made while the page it leaves is still fetching
+      // ("interrupted by another navigation"): let the landing page settle.
+      await page.waitForLoadState("networkidle");
     });
 
     await test.step("When they open the legacy address of a session of the quiz", async () => {

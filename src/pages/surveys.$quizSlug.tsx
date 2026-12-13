@@ -15,12 +15,12 @@ import { decodeComparisonLink } from "@/utils/comparison/link/decodeComparisonLi
 import { toJoinedLink } from "@/utils/comparison/link/toJoinedLink";
 import { getSurveyPageMeta } from "@/utils/document/getSurveyPageMeta";
 import { useIsPageTransitionAllowed } from "@/utils/page-transition/useIsPageTransitionAllowed";
-import { legacyQuizLoader } from "@/utils/redirects/legacyQuizLoader";
+import { legacyAddressLoader } from "@/utils/redirects/legacyAddressLoader";
 import { isQuizMigrated } from "@/utils/survey/isQuizMigrated";
 import { useQuizSurvey } from "@/utils/survey/useQuizSurvey";
 
 // A legacy quiz address (#885) leads to the landing page of the quiz first.
-export const clientLoader = legacyQuizLoader;
+export const clientLoader = legacyAddressLoader;
 
 // A step of the landing page, not a page of its own in search.
 export const meta = ({ params, matches }: MetaArgs) =>
