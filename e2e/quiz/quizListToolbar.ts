@@ -19,8 +19,7 @@ export const NARROWING = {
   options: [/^Partie/, /^do 10 min/],
   sort: "Najkrótsze",
   sortLabel: "Sortuj: Najkrótsze",
-  address:
-    "q=wybor&kategoria=electoral&wynik=party&dlugosc=short&sort=shortest",
+  address: "q=wybor&category=electoral&result=party&length=short&sort=shortest",
   // The electoral quizzes with "wybor" in their name that show a party and
   // take up to ten minutes, the shortest first.
   quizzes: ["Warszawski Radar Wyborczy", "Eurowyborczy 2024"],
@@ -183,7 +182,7 @@ export const narrowQuizList = async (
 
   await test.step("Then the address holds the tab as well", async () => {
     await expect(page).toHaveURL(
-      `${path}?q=${NARROWING.search}&kategoria=electoral`,
+      `${path}?q=${NARROWING.search}&category=electoral`,
     );
   });
 
@@ -193,7 +192,7 @@ export const narrowQuizList = async (
 
   await test.step("Then the address holds both and the matching quizzes are listed, the most popular first", async () => {
     await expect(page).toHaveURL(
-      `${path}?q=${NARROWING.search}&kategoria=electoral&wynik=party&dlugosc=short`,
+      `${path}?q=${NARROWING.search}&category=electoral&result=party&length=short`,
     );
     await expectListedQuizzes(page, NARROWING.tab, NARROWED_POPULAR_QUIZZES);
   });

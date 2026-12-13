@@ -2,6 +2,7 @@ import {
   LEGACY_LANGUAGE_PREFIXES,
   LEGACY_PATH_REDIRECTS,
 } from "@/constants/redirects";
+import { renameLegacyParams } from "@/utils/query-params/renameLegacyParams";
 import { isAppQuizSlug } from "@/utils/quiz-slugs/isAppQuizSlug";
 
 import { getLegacyQuizRedirect } from "./getLegacyQuizRedirect";
@@ -22,8 +23,9 @@ const toSafePath = (path: string) => `/${path.replace(/^\/+/, "")}`;
 // 3. an address that only has a language prefix, which this app does not
 //    use: the same address without it.
 // The prefix is taken off first, so each rule sees one address, and the
-// result is reached in one hop. The query is dropped.
-export const getLegacyRedirect = (pathname: string) => {
+// result is reached in one hop. The query is dropped, except for the groups
+// that renamed an address to English.
+export const getLegacyRedirect = (pathname: string, search = "") => {
   const unprefixed = toSafePath(pathname.replace(LANGUAGE_PREFIX, ""));
   const hasPrefix = LANGUAGE_PREFIX.test(pathname);
   const quiz = getLegacyQuizRedirect(unprefixed);
@@ -37,7 +39,13 @@ export const getLegacyRedirect = (pathname: string) => {
       pattern.test(unprefixed),
     );
 
-    if (group !== undefined) return group.to;
+    if (group !== undefined) {
+      const target = unprefixed.replace(group.pattern, group.to);
+      const params = new URLSearchParams(search);
+      const query = (renameLegacyParams(params) ?? params).toString();
+
+      return group.keepQuery && query ? `${target}?${query}` : target;
+    }
   }
 
   return hasPrefix ? unprefixed : undefined;

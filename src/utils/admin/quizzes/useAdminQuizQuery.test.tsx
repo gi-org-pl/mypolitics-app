@@ -59,7 +59,7 @@ describe("useAdminQuizQuery()", () => {
 
       await act(async () => result.current.setTag("history"));
 
-      expect(location()?.search).toBe("?status=all&temat=history&q=gmina");
+      expect(location()?.search).toBe("?status=all&topic=history&q=gmina");
       expect(historyAction()).toBe("PUSH");
 
       await act(async () => result.current.setTag(undefined));

@@ -11,7 +11,7 @@ describe("isEduPath", () => {
 
   describe("given a page under it", () => {
     it("is part of it", () => {
-      expect(isEduPath("/edu/poradnik")).toBe(true);
+      expect(isEduPath("/edu/guide")).toBe(true);
     });
   });
 

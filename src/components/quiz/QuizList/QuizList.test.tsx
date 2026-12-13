@@ -88,7 +88,7 @@ describe("<QuizList />", () => {
 
   describe("given a chosen option in the address", () => {
     it("lists the matching quizzes under a chip of the option", () => {
-      renderList("/quizzes?wynik=identity");
+      renderList("/quizzes?result=identity");
 
       expect(quizHrefs()).toEqual(["/quizzes/mypolitics"]);
       expect(
@@ -100,7 +100,7 @@ describe("<QuizList />", () => {
 
   describe("when the chip of an option is pressed", () => {
     it("takes the option back and lists every quiz again", () => {
-      renderList("/quizzes?wynik=identity");
+      renderList("/quizzes?result=identity");
 
       fireEvent.click(
         screen.getByRole("button", { name: "Usuń filtr Wynik: Tożsamość" }),
@@ -115,7 +115,7 @@ describe("<QuizList />", () => {
 
   describe('when "Wyczyść filtry" is pressed', () => {
     it("takes the options back and keeps the search", () => {
-      renderList("/quizzes?q=quiz&wynik=identity");
+      renderList("/quizzes?q=quiz&result=identity");
 
       fireEvent.click(screen.getByRole("button", { name: "Wyczyść filtry" }));
 

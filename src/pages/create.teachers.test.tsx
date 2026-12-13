@@ -6,22 +6,22 @@ import { AuthDialogContext } from "@/utils/auth/authDialogContext";
 import { getSiteMeta } from "@/utils/document/getSiteMeta";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
-import EditorLandingGeneralPage, { meta } from "./tworz._index";
+import EditorLandingTeachersPage, { meta } from "./create.teachers";
 
-describe("<EditorLandingGeneralPage />", () => {
+describe("<EditorLandingTeachersPage />", () => {
   describe("when opened", () => {
     it("names the page in its one heading of the first level", () => {
       renderWithI18n(
         <AuthDialogContext value={() => () => undefined}>
           <MemoryRouter>
-            <EditorLandingGeneralPage />
+            <EditorLandingTeachersPage />
           </MemoryRouter>
         </AuthDialogContext>,
       );
 
       expect(
         screen.getAllByRole("heading", { level: 1 }).map((h) => h.textContent),
-      ).toEqual(["Twój quiz na myPolitics"]);
+      ).toEqual(["Quiz na Twoją lekcję"]);
     });
   });
 });
@@ -32,11 +32,11 @@ describe("meta of the page", () => {
   } as unknown as Parameters<typeof meta>[0]);
 
   it("gives it its own title and canonical address", () => {
-    expect(tags).toContainEqual({ title: "Stwórz własny quiz | myPolitics" });
+    expect(tags).toContainEqual({ title: "Quiz na lekcję | myPolitics" });
     expect(tags).toContainEqual({
       tagName: "link",
       rel: "canonical",
-      href: "https://mypolitics.pl/tworz",
+      href: "https://mypolitics.pl/create/teachers",
     });
   });
 });

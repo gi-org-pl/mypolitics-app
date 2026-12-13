@@ -51,7 +51,7 @@
     { "match": ["src/pages/editor.*"], "run": ["e2e/editor/"] },
     { "match": ["src/pages/edu.*"], "run": ["e2e/edu/", "e2e/seo/"] },
     {
-      "match": ["src/pages/tworz.*"],
+      "match": ["src/pages/create.*"],
       "run": ["e2e/editor-landing/", "e2e/account/", "e2e/seo/"]
     },
     {

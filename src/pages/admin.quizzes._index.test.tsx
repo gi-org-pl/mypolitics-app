@@ -124,7 +124,7 @@ describe("the /admin/quizzes page", () => {
 
   describe("given a topic in the address", () => {
     it("reads the quizzes of that topic and counts what waits apart", () => {
-      renderAt("/admin/quizzes?temat=history");
+      renderAt("/admin/quizzes?topic=history");
 
       expect(useReviewQueue).toHaveBeenCalledWith(
         { filter: "in-review", tag: "history", search: "", page: 1 },
@@ -150,7 +150,7 @@ describe("the /admin/quizzes page", () => {
 
       fireEvent.click(screen.getByRole("button", { name: "Wybory" }));
 
-      expect(router.state.location.search).toBe("?temat=elections");
+      expect(router.state.location.search).toBe("?topic=elections");
       expect(router.state.historyAction).toBe("PUSH");
     });
   });

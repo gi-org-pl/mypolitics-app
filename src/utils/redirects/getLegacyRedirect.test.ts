@@ -39,12 +39,14 @@ describe("getLegacyRedirect()", () => {
       expect(getLegacyRedirect("/pl/quizzes/eurowyborczy2024")).toBe(
         "/quizzes/eurowyborczy-2024",
       );
+      expect(getLegacyRedirect("/quizzes/EYAL5MGNw8")).toBe(
+        "/quizzes/orientacja-seksualna",
+      );
     });
   });
 
   describe("given a quiz of the community of the legacy app, not migrated", () => {
     it.each([
-      "/quizzes/EYAL5MGNw8",
       "/quizzes/RX23vxTQBj",
       "/quizzes/TVNv5fXzVu",
       "/quizzes/3Ti-XkDf9U",
@@ -68,8 +70,8 @@ describe("getLegacyRedirect()", () => {
   });
 
   describe.each([
-    ["/quizzes/initialize", "/tworz"],
-    ["/pl/quizzes/initialize", "/tworz"],
+    ["/quizzes/initialize", "/create"],
+    ["/pl/quizzes/initialize", "/create"],
     ["/results/652131947ccfd00008ea8dc7", "/quizzes"],
     ["/pl/results/643c5c34814c62000744d30e", "/quizzes"],
     ["/surveys/[id]", "/quizzes"],
@@ -100,8 +102,8 @@ describe("getLegacyRedirect()", () => {
       "/surveys/mypolitics",
       "/surveys/mypolitics/60beb898-a4e4-4160-88c4-07a9931ab499",
       "/surveys/prezydencki2025/270f6c12-6551-4661-bfcf-52635a703928",
-      "/tworz",
-      "/edu/poradnik",
+      "/create",
+      "/edu/guide",
     ])("leaves %s alone", (address) => {
       expect(getLegacyRedirect(address)).toBeUndefined();
     });
@@ -121,5 +123,37 @@ describe("getLegacyRedirect()", () => {
         }
       }
     });
+  });
+});
+
+describe("getLegacyRedirect() for the addresses renamed to English", () => {
+  it.each([
+    ["/tworz", "/create"],
+    ["/tworz/", "/create"],
+    ["/TWORZ", "/create"],
+    ["/tworz/organizacje", "/create/organisations"],
+    ["/tworz/tworcy", "/create/creators"],
+    ["/tworz/rady-mlodziezowe", "/create/youth-councils"],
+    ["/tworz/nauczyciele", "/create/teachers"],
+    ["/tworz/cos/innego", "/create/cos/innego"],
+    ["/edu/poradnik", "/edu/guide"],
+    ["/edu/demokracja-mlodych-2027", "/edu/youth-democracy-2027"],
+  ])("leads %s to %s", (from, to) => {
+    expect(getLegacyRedirect(from)).toBe(to);
+  });
+
+  it("keeps the query, with the old keys renamed", () => {
+    expect(getLegacyRedirect("/tworz", "?utm_source=x")).toBe(
+      "/create?utm_source=x",
+    );
+    expect(getLegacyRedirect("/tworz", "?temat=history")).toBe(
+      "/create?topic=history",
+    );
+  });
+
+  it("leaves the English addresses alone", () => {
+    expect(getLegacyRedirect("/create")).toBeUndefined();
+    expect(getLegacyRedirect("/create/teachers")).toBeUndefined();
+    expect(getLegacyRedirect("/tworzenie")).toBeUndefined();
   });
 });

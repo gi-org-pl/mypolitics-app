@@ -123,7 +123,7 @@ describe("<HomeQuizzes />", () => {
         within(panel).getByRole("link", { name: "Filozoficzny" }),
       ).toBeInTheDocument();
       expect(quizLinksOf(panel)).toHaveLength(1);
-      expect(tile()).toHaveAttribute("href", "/quizzes?kategoria=electoral");
+      expect(tile()).toHaveAttribute("href", "/quizzes?category=electoral");
     });
   });
 

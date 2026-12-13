@@ -23,6 +23,32 @@ const serveImages = (page: Page) =>
     route.fulfill({ contentType: "image/svg+xml", body: LOGO_SVG }),
   );
 
+// The drafts in the browser's store, as one JSON text.
+// The save line under the title already reads "saved" before an edit has
+// started saving, so it cannot tell when the edit has reached the store.
+const readStoredDrafts = (page: Page) =>
+  page.evaluate(
+    () =>
+      new Promise<string>((resolve, reject) => {
+        const open = indexedDB.open("mypolitics-quiz-drafts");
+
+        open.onerror = () => reject(open.error);
+        open.onsuccess = () => {
+          const db = open.result;
+          const read = db
+            .transaction("drafts", "readonly")
+            .objectStore("drafts")
+            .getAll();
+
+          read.onerror = () => reject(read.error);
+          read.onsuccess = () => {
+            db.close();
+            resolve(JSON.stringify(read.result));
+          };
+        };
+      }),
+  );
+
 const openReadyDraft = async (page: Page) => {
   await openPage(page, "/editor/not-a-draft");
   await seedDrafts(page, [draftWithItems, readyDraft]);
@@ -63,7 +89,9 @@ test.describe("Feature: Logo and banner of a quiz", () => {
           .getByRole("region", { name: "Obrazy" })
           .getByRole("img", { name: "Logo (opcjonalnie)" }),
       ).toBeVisible();
-      await expect(page.getByRole("status").first()).toContainText("zapisano");
+      await expect
+        .poll(async () => (await readStoredDrafts(page)).includes(LOGO_ADDRESS))
+        .toBe(true);
     });
 
     await test.step("Then the field and the image are there again after a reload", async () => {

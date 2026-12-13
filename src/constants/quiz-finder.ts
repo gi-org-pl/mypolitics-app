@@ -1,5 +1,5 @@
 import { msg } from "@lingui/core/macro";
-
+import { QUERY_PARAMS } from "@/constants/query-params";
 import {
   QUIZ_LENGTH_OPTIONS,
   QUIZ_RESULT_KIND_OPTIONS,
@@ -13,7 +13,7 @@ import type { QuizFinderAnswer, QuizFinderQuestion } from "@/types/quiz-finder";
 // them. Like everything in an address it is English. It is one key of its
 // own, apart from the filters of the quiz list on the same page
 // (QUIZ_FILTER_PARAMS), so an answer never narrows that list.
-export const QUIZ_FINDER_PARAM = "finder";
+export const QUIZ_FINDER_PARAM = QUERY_PARAMS.quizFinder;
 
 // The separator of the answers in the address. No answer id holds it.
 export const QUIZ_FINDER_SEPARATOR = ".";

@@ -38,10 +38,10 @@
         "id": "604f52b6-4cb5-45b0-8006-ab26b5000000",
         "type": "IDEOLOGY",
         "generalName": {
-          "pl": "homoseksualizm"
+          "pl": "Homoseksualizm"
         },
         "description": {
-          "pl": "homoseksualizm"
+          "pl": "Homoseksualizm"
         },
         "color": "26",
         "logoUrl": "fa-rainbow",
@@ -52,10 +52,10 @@
         "id": "604f52c9-4cb5-45b0-8006-ab29d7000000",
         "type": "IDEOLOGY",
         "generalName": {
-          "pl": "heteroseksualizm"
+          "pl": "Heteroseksualizm"
         },
         "description": {
-          "pl": "heteroseksualizm"
+          "pl": "Heteroseksualizm"
         },
         "color": "41",
         "logoUrl": "fa-venus-mars",
@@ -66,10 +66,10 @@
         "id": "604f52f0-4cb5-45b0-8006-ab2dd7000000",
         "type": "IDEOLOGY",
         "generalName": {
-          "pl": "aseksualizm"
+          "pl": "Aseksualizm"
         },
         "description": {
-          "pl": "aseksualizm"
+          "pl": "Aseksualizm"
         },
         "color": "24",
         "logoUrl": "fa-heart",
@@ -80,10 +80,10 @@
         "id": "604f5312-4cb5-45b0-8006-ab3256000000",
         "type": "IDEOLOGY",
         "generalName": {
-          "pl": "biseksualizm"
+          "pl": "Biseksualizm"
         },
         "description": {
-          "pl": "biseksualizm"
+          "pl": "Biseksualizm"
         },
         "color": "22",
         "logoUrl": "fa-right-left",
@@ -94,10 +94,10 @@
         "id": "604f5094-4cb5-45b0-8006-aadca9000000",
         "type": "PARTY",
         "generalName": {
-          "pl": "homoseksualizm"
+          "pl": "Homoseksualizm"
         },
         "description": {
-          "pl": "homoseksualizm"
+          "pl": "Homoseksualizm"
         },
         "color": "26",
         "logoUrl": "fa-rainbow",
@@ -108,10 +108,10 @@
         "id": "604f50a0-4cb5-45b0-8006-aaddf9000000",
         "type": "PARTY",
         "generalName": {
-          "pl": "aseksualizm"
+          "pl": "Aseksualizm"
         },
         "description": {
-          "pl": "aseksualizm"
+          "pl": "Aseksualizm"
         },
         "color": "24",
         "logoUrl": "fa-heart",
@@ -122,10 +122,10 @@
         "id": "604f50a9-4cb5-45b0-8006-aadfa3000000",
         "type": "PARTY",
         "generalName": {
-          "pl": "biseksualizm"
+          "pl": "Biseksualizm"
         },
         "description": {
-          "pl": "biseksualizm"
+          "pl": "Biseksualizm"
         },
         "color": "22",
         "logoUrl": "fa-right-left",
@@ -136,10 +136,10 @@
         "id": "604f50b6-4cb5-45b0-8006-aae046000000",
         "type": "PARTY",
         "generalName": {
-          "pl": "heteroseksualizm"
+          "pl": "Heteroseksualizm"
         },
         "description": {
-          "pl": "heteroseksualizm"
+          "pl": "Heteroseksualizm"
         },
         "color": "41",
         "logoUrl": "fa-venus-mars",
@@ -1177,16 +1177,16 @@
   "axes": [
     {
       "id": "67be1054-9b15-4750-8007-92c891000000",
-      "name": "homoseksualizm-heteroseksualizm",
-      "description": "homoseksualizm-heteroseksualizm",
+      "name": "Homoseksualizm-Heteroseksualizm",
+      "description": "Homoseksualizm-Heteroseksualizm",
       "type": "axis",
       "positiveOrientations": ["604f52c9-4cb5-45b0-8006-ab29d7000000"],
       "negativeOrientations": ["604f52b6-4cb5-45b0-8006-ab26b5000000"]
     },
     {
       "id": "67be1054-9b15-4750-8007-92c892000000",
-      "name": "aseksualizm-biseksualizm",
-      "description": "aseksualizm-biseksualizm",
+      "name": "Aseksualizm-Biseksualizm",
+      "description": "Aseksualizm-Biseksualizm",
       "type": "axis",
       "positiveOrientations": ["604f5312-4cb5-45b0-8006-ab3256000000"],
       "negativeOrientations": ["604f52f0-4cb5-45b0-8006-ab2dd7000000"]

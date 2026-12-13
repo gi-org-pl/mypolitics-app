@@ -28,10 +28,6 @@ msgstr "myPolitics guide for civics teachers and organisations"
 msgid "6 rozdziałów"
 msgstr "6 chapters"
 
-#. placeholder {0}: EDU_SCENARIOS.length
-#~ msgid "{0, plural, one {# scenariusz lekcji} few {# scenariusze lekcji} many {# scenariuszy lekcji} other {# scenariusza lekcji}}"
-#~ msgstr ""
-
 msgid "Po lekcji uczeń"
 msgstr "After the lesson, a student"
 

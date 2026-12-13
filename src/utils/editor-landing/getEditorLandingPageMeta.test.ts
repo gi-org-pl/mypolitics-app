@@ -40,7 +40,7 @@ describe("getEditorLandingPageMeta", () => {
       expect(tags).toContainEqual({
         tagName: "link",
         rel: "canonical",
-        href: "https://mypolitics.pl/tworz",
+        href: "https://mypolitics.pl/create",
       });
     });
 

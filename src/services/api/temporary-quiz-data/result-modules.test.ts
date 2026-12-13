@@ -928,10 +928,10 @@ describe("the lists of the mocked quizzes", () => {
         TEMPORARY_RESULT_MODULE_LISTS["orientacja-seksualna"];
 
       expect(parties.map((id) => nameOf.get(id))).toEqual([
-        "homoseksualizm",
-        "aseksualizm",
-        "biseksualizm",
-        "heteroseksualizm",
+        "Homoseksualizm",
+        "Aseksualizm",
+        "Biseksualizm",
+        "Heteroseksualizm",
       ]);
       expect(header.orientationIds).toEqual(parties);
       expect(ranking.orientationIds).toEqual(parties);

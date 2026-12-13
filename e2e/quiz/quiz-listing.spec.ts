@@ -126,7 +126,7 @@ test.describe("Feature: The list of all quizzes", () => {
     });
 
     await test.step("Then the address holds it, a chip names it and only its quizzes are listed", async () => {
-      await expect(page).toHaveURL(`${LIST_PATH}?wynik=identity`);
+      await expect(page).toHaveURL(`${LIST_PATH}?result=identity`);
       await expect(
         main.getByRole("button", { name: IDENTITY_CHIP }),
       ).toBeVisible();
@@ -166,7 +166,7 @@ test.describe("Feature: The list of all quizzes", () => {
     });
 
     await test.step("Then the address holds it, a chip names it and only the quizzes of the topic are listed", async () => {
-      await expect(page).toHaveURL(`${LIST_PATH}?temat=history`);
+      await expect(page).toHaveURL(`${LIST_PATH}?topic=history`);
       await expect(
         main.getByRole("button", { name: HISTORY_CHIP }),
       ).toBeVisible();
@@ -220,7 +220,7 @@ test.describe("Feature: The list of all quizzes", () => {
 
     await test.step("Given a user opens a link to the list narrowed to a result kind", async () => {
       await page.setViewportSize(LAPTOP_WINDOW.size);
-      await openPage(page, `${LIST_PATH}?wynik=identity`);
+      await openPage(page, `${LIST_PATH}?result=identity`);
     });
 
     await test.step("Then the chip names the filter, only its quizzes are listed and the page came to life without a hydration error", async () => {
