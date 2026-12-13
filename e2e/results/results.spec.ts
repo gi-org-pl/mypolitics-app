@@ -151,11 +151,22 @@ test.describe("Feature: Results", () => {
       );
     });
 
-    await test.step("And the name of the quiz stands under the modules and titles the document", async () => {
+    await test.step("And the name of the quiz stands in its band and under the modules, and titles the document", async () => {
       await expect(
         page.getByRole("main").getByText(RESULT_QUIZ_NAME, { exact: true }),
+      ).toHaveCount(2);
+      await expect(
+        page.getByTestId("results-quiz-band").getByText(RESULT_QUIZ_NAME),
       ).toBeVisible();
       await expect(page).toHaveTitle(RESULT_QUIZ_NAME);
+    });
+
+    await test.step("And the band of the quiz takes the quiz again", async () => {
+      await expect(
+        page
+          .getByTestId("results-quiz-band")
+          .getByRole("link", { name: "Rozpocznij" }),
+      ).toHaveAttribute("href", "/surveys/mypolitics");
     });
 
     await test.step("And the page may be indexed, under its own address", async () => {
@@ -1387,7 +1398,9 @@ test.describe("Feature: Results", () => {
 
     await test.step("Then the result is shown without the modules of the sections, and no error", async () => {
       await expect(
-        page.getByRole("main").getByText(RESULT_QUIZ_NAME, { exact: true }),
+        page.getByTestId("results-quiz-band").getByText(RESULT_QUIZ_NAME, {
+          exact: true,
+        }),
       ).toBeVisible();
       await expect(getModule(page, API_ONLY_MODULE_TITLE)).toHaveCount(0);
       await expect(page.getByRole("alert")).toHaveCount(0);

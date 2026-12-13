@@ -35,6 +35,8 @@ const SLOT_COUNT = 5;
 // in depends on where the shape stands - the full strength, scaled by the
 // gain and kept within the far limit, away from the text; within the zone
 // limit and the near cap at the text; eased between the two over the fade.
+// The intensity scales what is mixed in, after every limit, so a fainter
+// picture keeps its shapes and only stands closer to the base.
 export const createQuizBackgroundCanvas = ({
   width,
   height,
@@ -42,6 +44,7 @@ export const createQuizBackgroundCanvas = ({
   palette,
   safe,
   mode,
+  intensity = 1,
   random,
 }: {
   width: number;
@@ -50,6 +53,7 @@ export const createQuizBackgroundCanvas = ({
   palette: readonly string[];
   safe?: QuizBackgroundRect;
   mode: QuizBackgroundMode;
+  intensity?: number;
   random: () => number;
 }): QuizBackgroundCanvas => {
   const unit = Math.max(
@@ -106,7 +110,9 @@ export const createQuizBackgroundCanvas = ({
     const progress = Math.min(1, distance / fade);
     const eased = progress * progress * (3 - 2 * progress);
 
-    return mixColors(base, used, near + (far - near) * eased) ?? base;
+    return (
+      mixColors(base, used, (near + (far - near) * eased) * intensity) ?? base
+    );
   };
 
   const colorAt = (index: number): string => {

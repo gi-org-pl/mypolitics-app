@@ -153,4 +153,29 @@ describe("<QuizStartLink />", () => {
       },
     );
   });
+
+  describe("given the slim band over a result", () => {
+    afterEach(() => sessionStorage.clear());
+
+    it("is the short start in white, a disc on a phone, leading to the questionnaire", () => {
+      renderLink({ appearance: "band", isWatched: false });
+
+      const link = screen.getByRole("link", { name: "Rozpocznij" });
+
+      expect(link).toHaveAttribute("href", "/surveys/mypolitics");
+      expect(link).toHaveClass("bg-white", "size-12", "md:h-14", "md:w-auto");
+      expect(screen.getByText("Rozpocznij")).toHaveClass("max-md:sr-only");
+      expect(link).not.toHaveAttribute("data-quiz-start");
+    });
+
+    it("says to continue a quiz the taker has begun", () => {
+      storeSurveyRecord("mypolitics", { answers: 5 });
+      renderLink({ appearance: "band" });
+
+      expect(screen.getByRole("link", { name: "Kontynuuj" })).toHaveAttribute(
+        "href",
+        "/surveys/mypolitics",
+      );
+    });
+  });
 });

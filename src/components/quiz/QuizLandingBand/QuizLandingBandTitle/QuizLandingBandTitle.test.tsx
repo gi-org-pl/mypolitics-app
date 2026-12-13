@@ -52,4 +52,30 @@ describe("<QuizLandingBandTitle />", () => {
       ).toBeInTheDocument();
     });
   });
+
+  describe("given the slim size of a band over another page", () => {
+    it("names the quiz in a line of text, leaving the page's heading to the page", () => {
+      renderWithI18n(
+        <QuizLandingBandTitle name="Quiz Tożsamościowy" size="slim" />,
+      );
+
+      expect(screen.queryByRole("heading")).not.toBeInTheDocument();
+      expect(screen.getByText("Quiz Tożsamościowy").tagName).toBe("P");
+    });
+
+    it("shows the logo in white at the slim height, named by the quiz", () => {
+      renderWithI18n(
+        <QuizLandingBandTitle
+          name="Test Wyborczy 2023"
+          logo={LOGO}
+          size="slim"
+        />,
+      );
+
+      const logo = screen.getByRole("img", { name: "Test Wyborczy 2023" });
+
+      expect(screen.queryByRole("heading")).not.toBeInTheDocument();
+      expect(logo).toHaveClass("invert", "h-8");
+    });
+  });
 });

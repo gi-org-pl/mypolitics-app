@@ -13,7 +13,9 @@ import { getQuizPalette } from "./getQuizPalette";
 
 // The background of a band of a quiz's landing page: big, rounded, flat
 // shapes in the quiz's colours over the whole band, calm where the text
-// stands. Pure and deterministic - the slug picks the style and, with the
+// stands; a page that needs the picture fainter scales every colour's share
+// by an intensity, so the same shapes stand calmer on the same base. Pure and
+// deterministic - the slug picks the style and, with the
 // style and the size, seeds every random choice - so the server, the
 // prerender and the browser draw the same picture.
 export const getQuizBackground = ({
@@ -23,6 +25,7 @@ export const getQuizBackground = ({
   height,
   safe,
   mode,
+  intensity = 1,
 }: QuizBackgroundInput): QuizBackground => {
   const style = getQuizBackgroundStyle(slug);
   const palette = getQuizPalette(slug, colors);
@@ -39,6 +42,7 @@ export const getQuizBackground = ({
     palette,
     safe,
     mode,
+    intensity,
     random,
   });
 

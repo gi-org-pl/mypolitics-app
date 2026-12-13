@@ -10,6 +10,7 @@ export interface QuizBackgroundProps {
   colors: readonly (string | undefined)[]; // the colours of the quiz's orientations, in the quiz's order; keep the array stable between renders
   mode: QuizBackgroundMode; // dark under white text, light under dark text
   textRef?: RefObject<HTMLElement | null>; // the text of the band: the picture stays calm around it
+  intensity?: number; // 0 to 1, 1 by default (the landing page): how strongly the shapes stand out from the base
 }
 
 // The size of the band and the zone of its text, as measured.

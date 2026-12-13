@@ -36,3 +36,8 @@ export const PRESS_CLASS_NAME =
 // keeps its width.
 export const LABEL_MOTION_CLASS_NAME =
   "transition-[translate] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] pointer-fine:group-hover/start:-translate-x-1 group-focus-visible/start:-translate-x-1";
+
+// A pill compact on a phone keeps its word for assistive technology only
+// below the tablet breakpoint (md, 768 px), so the triangle stands alone in
+// it there.
+export const COMPACT_LABEL_CLASS_NAME = "max-md:sr-only";

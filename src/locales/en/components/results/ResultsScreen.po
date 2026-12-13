@@ -214,6 +214,9 @@ msgstr "Friend {letter}"
 msgid "Wszystkie różnice ({0})"
 msgstr "All differences ({0})"
 
+msgid "Wyborczy 2023"
+msgstr "Elections 2023"
+
 msgid "Zgadzacie się w {score}%"
 msgstr "You agree on {score}%"
 

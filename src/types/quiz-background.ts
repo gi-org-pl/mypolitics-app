@@ -64,6 +64,7 @@ export interface QuizBackgroundInput {
   height: number;
   safe?: QuizBackgroundRect; // where the text of the band stands, with its margin
   mode: QuizBackgroundMode;
+  intensity?: number; // 0 to 1, 1 by default: scales how much of every colour is mixed into the base, for a picture that has to stay in the background
 }
 
 export interface QuizBackground {

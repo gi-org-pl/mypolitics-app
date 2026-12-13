@@ -18,7 +18,8 @@ import type { QuizStartLinkProps } from "./QuizStartLink.types";
 // HTML, and the questionnaire comes with a view transition. Every one but
 // the sticky bar's own is marked, so the bar gives way while one is on
 // screen. For a quiz the taker has begun, it says to continue and shows the
-// continue icon; the questionnaire restores the stored session.
+// continue icon; the questionnaire restores the stored session. In the slim
+// band over a result it is the short start, one word, compact on a phone.
 export const QuizStartLink = ({
   start,
   appearance = "primary",
@@ -27,15 +28,26 @@ export const QuizStartLink = ({
   const isTransitionAllowed = useIsPageTransitionAllowed();
   const isSurvey = start.type === "survey";
   const isContinue = useHasStartedSurvey(isSurvey ? start.slug : undefined);
+  const isShort = appearance === "band";
+  const continueLabel = isShort ? (
+    <Trans>Kontynuuj</Trans>
+  ) : (
+    <Trans>Kontynuuj quiz</Trans>
+  );
+  const startLabel = isShort ? (
+    <Trans>Rozpocznij</Trans>
+  ) : (
+    <Trans>Rozwiąż quiz</Trans>
+  );
+  const label = isContinue ? continueLabel : startLabel;
 
   return (
     <StartButton
       shape="pill"
       tone={START_LINK_TONES[appearance]}
-      label={
-        isContinue ? <Trans>Kontynuuj quiz</Trans> : <Trans>Rozwiąż quiz</Trans>
-      }
+      label={label}
       isContinue={isContinue}
+      isCompactOnPhone={isShort}
       to={isSurvey ? PATHS.survey(start.slug) : start.url}
       isExternal={!isSurvey}
       viewTransition={isSurvey ? isTransitionAllowed : undefined}

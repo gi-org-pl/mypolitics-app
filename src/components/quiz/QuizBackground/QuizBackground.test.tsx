@@ -53,6 +53,33 @@ describe("<QuizBackground />", () => {
       );
     });
 
+    it("draws the shapes at the intensity it is given", () => {
+      const { container } = render(
+        <QuizBackground
+          slug="mypolitics"
+          colors={COLORS}
+          mode="dark"
+          intensity={0.4}
+        />,
+      );
+      const expected = getQuizBackground({
+        slug: "mypolitics",
+        colors: COLORS,
+        mode: "dark",
+        intensity: 0.4,
+        ...QUIZ_BACKGROUND_DEFAULT_FRAME,
+      });
+      const paints = [...(container.querySelector("svg")?.children ?? [])].map(
+        (shape) => shape.getAttribute("fill") ?? shape.getAttribute("stroke"),
+      );
+
+      expect(paints).toEqual(
+        expected.shapes.map(({ attributes }) =>
+          attributes.fill === "none" ? attributes.stroke : attributes.fill,
+        ),
+      );
+    });
+
     it("draws the same picture on every render", () => {
       const first = render(
         <QuizBackground slug="filozoficzny" colors={[]} mode="light" />,

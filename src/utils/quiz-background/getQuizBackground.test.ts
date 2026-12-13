@@ -186,4 +186,52 @@ describe("getQuizBackground()", () => {
       );
     });
   });
+
+  describe("given an intensity", () => {
+    const draw = (mode: QuizBackgroundMode, intensity?: number) =>
+      getQuizBackground({
+        slug: "mypolitics",
+        colors: COLORS,
+        mode,
+        width: 1440,
+        height: 400,
+        intensity,
+      });
+
+    it.each(["dark", "light"] as const)(
+      "keeps the full picture at 1 (%s)",
+      (mode) => {
+        expect(draw(mode, 1)).toEqual(draw(mode));
+      },
+    );
+
+    it.each(["dark", "light"] as const)(
+      "draws the same shapes on the same base, each closer to the base (%s)",
+      (mode) => {
+        const full = draw(mode);
+        const faint = draw(mode, 0.4);
+        const toRatio = (color: string, base: string) =>
+          getContrastRatio(color, base) ?? 1;
+
+        expect(faint.base).toBe(full.base);
+        expect(faint.shapes.map(({ element }) => element)).toEqual(
+          full.shapes.map(({ element }) => element),
+        );
+        faint.shapes.forEach((shape, index) => {
+          expect(toRatio(shape.color, faint.base)).toBeLessThanOrEqual(
+            toRatio(full.shapes[index].color, full.base) + 1e-9,
+          );
+        });
+        expect(
+          Math.max(
+            ...faint.shapes.map(({ color }) => toRatio(color, faint.base)),
+          ),
+        ).toBeLessThan(
+          Math.max(
+            ...full.shapes.map(({ color }) => toRatio(color, full.base)),
+          ),
+        );
+      },
+    );
+  });
 });
