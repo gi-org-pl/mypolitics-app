@@ -102,7 +102,7 @@ const WIDEST_TAB_GAP = 16;
 // editor's drag and drop, which plays once the section is near the window.
 const EDITOR_SECTION = "Zrób własny quiz";
 const EDITOR_OPEN = "Zobacz, jak to działa";
-const EDITOR_LANDING_PATH = "/tworz";
+const EDITOR_LANDING_PATH = "/create";
 const EDITOR_LINE =
   "Twoje pytania, Twoje wyniki - dla klasy, organizacji albo znajomych. Bez kodu.";
 // The widths the editor's section is checked at: the narrowest phone, a
@@ -539,7 +539,7 @@ test.describe("Feature: Home page", () => {
     });
 
     await test.step("Then both the search and the tab stay, in the field and in the address", async () => {
-      await expect(page).toHaveURL(`/?q=${SEARCH}&kategoria=social`);
+      await expect(page).toHaveURL(`/?q=${SEARCH}&category=social`);
       await expect(getSearchField(page)).toHaveValue(SEARCH);
       await expectQuizzesAndTile(page, SOCIAL_TAB, [SEARCH_RESULT]);
     });

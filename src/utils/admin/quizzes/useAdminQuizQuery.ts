@@ -7,7 +7,7 @@ import type { QuizTag } from "@/types/quiz-tags";
 import { toAdminQuizFilters } from "./toAdminQuizFilters";
 import { toAdminQuizParams } from "./toAdminQuizParams";
 
-// The filter (?status=), the topic (?temat=), the search (?q=) and the page
+// The filter (?status=), the topic (?topic=), the search (?q=) and the page
 // (?page=) of the quiz list, kept in the address: choosing a filter, a topic
 // or a page adds a step to the history, typing replaces it, and
 // `replacePage` corrects the page in place. A new filter, topic or search

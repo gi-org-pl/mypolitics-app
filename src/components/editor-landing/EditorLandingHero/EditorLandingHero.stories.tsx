@@ -26,7 +26,7 @@ const meta = {
     lead: "Podajesz temat lekcji, a AI układa quiz, który uczniowie zrobią na telefonach.",
     text: "Po kilku minutach każdy ma swój wynik, a klasa ma o czym rozmawiać.",
     quizzes: quizzes.map(({ card }) => card),
-    slug: "/tworz/nauczyciele",
+    slug: "/create/teachers",
     onStart: fn(),
   },
 } satisfies Meta<typeof EditorLandingHero>;

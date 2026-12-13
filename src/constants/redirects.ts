@@ -92,6 +92,44 @@ export const LEGACY_LANGUAGE_PREFIXES: readonly string[] = [
   "ru",
   "sr",
 ];
+// The addresses that were in Polish before every address became English.
+// Shared links, search results and other sites still name them, so each
+// leads to the English one with its query. A subpage of the editor
+// landing pages that is not named keeps its rest.
+const RENAMED_PATH_REDIRECTS: LegacyPathRedirect[] = [
+  { pattern: /^\/tworz\/?$/i, to: PATHS.editorLanding, keepQuery: true },
+  {
+    pattern: /^\/tworz\/organizacje\/?$/i,
+    to: PATHS.editorLandingOrganisations,
+    keepQuery: true,
+  },
+  {
+    pattern: /^\/tworz\/tworcy\/?$/i,
+    to: PATHS.editorLandingCreators,
+    keepQuery: true,
+  },
+  {
+    pattern: /^\/tworz\/rady-mlodziezowe\/?$/i,
+    to: PATHS.editorLandingYouthCouncils,
+    keepQuery: true,
+  },
+  {
+    pattern: /^\/tworz\/nauczyciele\/?$/i,
+    to: PATHS.editorLandingTeachers,
+    keepQuery: true,
+  },
+  {
+    pattern: /^\/tworz\/(.+)$/i,
+    to: `${PATHS.editorLanding}/$1`,
+    keepQuery: true,
+  },
+  { pattern: /^\/edu\/poradnik\/?$/i, to: PATHS.eduGuide, keepQuery: true },
+  {
+    pattern: /^\/edu\/demokracja-mlodych-2027\/?$/i,
+    to: PATHS.eduSurvey,
+    keepQuery: true,
+  },
+];
 
 // The legacy addresses that have a shape but no page of their own to lead to,
 // one entry per group (#900), the first match wins. They come from the pages
@@ -124,4 +162,5 @@ export const LEGACY_PATH_REDIRECTS: LegacyPathRedirect[] = [
     pattern: /^\/talks(?:\/.*)?$/i,
     to: `${PATHS.generacjaInnowacja}/filmy`,
   },
+  ...RENAMED_PATH_REDIRECTS,
 ];

@@ -125,7 +125,7 @@ test.describe("Feature: The quizzes of the moderation panel", () => {
     });
 
     await test.step("Then the address keeps it and only the quiz of the topic is listed", async () => {
-      await expect(page).toHaveURL(/\/admin\/quizzes\?temat=politics$/);
+      await expect(page).toHaveURL(/\/admin\/quizzes\?topic=politics$/);
       await expect(
         page.getByRole("link", { name: /Budżet obywatelski mojej gminy/ }),
       ).toBeVisible();

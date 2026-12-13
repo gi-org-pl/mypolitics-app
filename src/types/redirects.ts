@@ -4,6 +4,7 @@
 export interface LegacyRedirect {
   from: string;
   to: string;
+  keepQuery?: boolean;
 }
 
 // A quiz of the legacy app that has a landing page here: its address there
@@ -17,8 +18,11 @@ export interface LegacyQuizRedirect {
 
 // A group of legacy addresses by their shape and the one page that replaces
 // them all: every address the pattern matches (the path, without the language
-// prefix) leads to `to`.
+// prefix) leads to `to`, in which `$1` stands for the first group of the
+// pattern. A group that renamed an address to English keeps the query of the
+// visit, with its keys renamed too.
 export interface LegacyPathRedirect {
   pattern: RegExp;
   to: string;
+  keepQuery?: boolean;
 }

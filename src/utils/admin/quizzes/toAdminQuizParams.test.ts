@@ -11,7 +11,7 @@ describe("toAdminQuizParams()", () => {
         search: "",
         page: 1,
       }).toString(),
-    ).toBe("status=all&temat=politics");
+    ).toBe("status=all&topic=politics");
   });
 
   it("is empty for the defaults", () => {

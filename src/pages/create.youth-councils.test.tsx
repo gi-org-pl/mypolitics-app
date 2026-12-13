@@ -6,7 +6,7 @@ import { AuthDialogContext } from "@/utils/auth/authDialogContext";
 import { getSiteMeta } from "@/utils/document/getSiteMeta";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
-import EditorLandingYouthCouncilsPage, { meta } from "./tworz.rady-mlodziezowe";
+import EditorLandingYouthCouncilsPage, { meta } from "./create.youth-councils";
 
 describe("<EditorLandingYouthCouncilsPage />", () => {
   describe("when opened", () => {
@@ -38,7 +38,7 @@ describe("meta of the page", () => {
     expect(tags).toContainEqual({
       tagName: "link",
       rel: "canonical",
-      href: "https://mypolitics.pl/tworz/rady-mlodziezowe",
+      href: "https://mypolitics.pl/create/youth-councils",
     });
   });
 });

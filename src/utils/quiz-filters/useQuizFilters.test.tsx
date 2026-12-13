@@ -18,7 +18,7 @@ const render = (address: string) =>
 describe("useQuizFilters()", () => {
   describe("given an address with filters", () => {
     it("reads them", () => {
-      const { result } = render("/?q=lata&wynik=party");
+      const { result } = render("/?q=lata&result=party");
 
       expect(result.current.filters).toEqual({
         ...DEFAULT_QUIZ_FILTERS,
@@ -35,7 +35,7 @@ describe("useQuizFilters()", () => {
       act(() => result.current.changeFilters({ lengths: ["long"] }));
 
       expect(result.current.location.search).toBe(
-        "?ref=mail&q=lata&dlugosc=long",
+        "?ref=mail&q=lata&length=long",
       );
       expect(result.current.filters.lengths).toEqual(["long"]);
     });

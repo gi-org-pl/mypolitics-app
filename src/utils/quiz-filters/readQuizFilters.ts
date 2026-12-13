@@ -9,6 +9,7 @@ import {
 } from "@/constants/quiz-filters";
 import { QUIZ_TAG_OPTIONS } from "@/constants/quiz-tags";
 import type { QuizFilters } from "@/types/quiz-filters";
+import { renameLegacyParams } from "@/utils/query-params/renameLegacyParams";
 
 const readOne = <Value extends string>(
   value: string | null,
@@ -31,25 +32,29 @@ const readMany = <Value extends string>(
 
 // The filters of a quiz list as the address holds them. A parameter that is
 // missing, or holds something that is not an option, leaves the default.
-export const readQuizFilters = (params: URLSearchParams): QuizFilters => ({
-  query: params.get(QUIZ_FILTER_PARAMS.query) ?? DEFAULT_QUIZ_FILTERS.query,
-  category: readOne(
-    params.get(QUIZ_FILTER_PARAMS.category),
-    QUIZ_CATEGORY_TABS,
-    DEFAULT_QUIZ_FILTERS.category,
-  ),
-  resultKinds: readMany(
-    params.get(QUIZ_FILTER_PARAMS.resultKinds),
-    QUIZ_RESULT_KIND_OPTIONS,
-  ),
-  tags: readMany(params.get(QUIZ_FILTER_PARAMS.tags), QUIZ_TAG_OPTIONS),
-  lengths: readMany(
-    params.get(QUIZ_FILTER_PARAMS.lengths),
-    QUIZ_LENGTH_OPTIONS,
-  ),
-  sort: readOne(
-    params.get(QUIZ_FILTER_PARAMS.sort),
-    QUIZ_SORT_OPTIONS,
-    DEFAULT_QUIZ_FILTERS.sort,
-  ),
-});
+export const readQuizFilters = (address: URLSearchParams): QuizFilters => {
+  const params = renameLegacyParams(address) ?? address;
+
+  return {
+    query: params.get(QUIZ_FILTER_PARAMS.query) ?? DEFAULT_QUIZ_FILTERS.query,
+    category: readOne(
+      params.get(QUIZ_FILTER_PARAMS.category),
+      QUIZ_CATEGORY_TABS,
+      DEFAULT_QUIZ_FILTERS.category,
+    ),
+    resultKinds: readMany(
+      params.get(QUIZ_FILTER_PARAMS.resultKinds),
+      QUIZ_RESULT_KIND_OPTIONS,
+    ),
+    tags: readMany(params.get(QUIZ_FILTER_PARAMS.tags), QUIZ_TAG_OPTIONS),
+    lengths: readMany(
+      params.get(QUIZ_FILTER_PARAMS.lengths),
+      QUIZ_LENGTH_OPTIONS,
+    ),
+    sort: readOne(
+      params.get(QUIZ_FILTER_PARAMS.sort),
+      QUIZ_SORT_OPTIONS,
+      DEFAULT_QUIZ_FILTERS.sort,
+    ),
+  };
+};

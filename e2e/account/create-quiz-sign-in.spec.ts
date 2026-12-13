@@ -9,7 +9,7 @@ startWithDecidedConsent();
 // The account endpoints of the API are answered by mockAuthApi: Google signs
 // in at once and sends the browser back to the home page, so the scenario
 // opens the landing page again.
-const LANDING_PATH = "/tworz";
+const LANDING_PATH = "/create";
 const CREATE = "Stwórz quiz";
 const NEW_QUIZ_PATH = /\/editor\/new$/;
 const DIALOG = "Najpierw zaloguj się";

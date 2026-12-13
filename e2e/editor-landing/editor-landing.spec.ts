@@ -11,27 +11,27 @@ startWithDecidedConsent();
 // ../account/create-quiz-sign-in.spec.ts.
 const PAGES = [
   {
-    path: "/tworz",
+    path: "/create",
     title: "Stwórz własny quiz | myPolitics",
     heading: "Twój quiz na myPolitics",
   },
   {
-    path: "/tworz/organizacje",
+    path: "/create/organisations",
     title: "Quiz dla organizacji | myPolitics",
     heading: "Quiz dla Waszej organizacji",
   },
   {
-    path: "/tworz/tworcy",
+    path: "/create/creators",
     title: "Quiz dla twórców | myPolitics",
     heading: "Quiz dla Twoich odbiorców",
   },
   {
-    path: "/tworz/rady-mlodziezowe",
+    path: "/create/youth-councils",
     title: "Quiz dla rady młodzieżowej | myPolitics",
     heading: "Quiz dla młodzieżowej rady",
   },
   {
-    path: "/tworz/nauczyciele",
+    path: "/create/teachers",
     title: "Quiz na lekcję | myPolitics",
     heading: "Quiz na Twoją lekcję",
   },
@@ -80,7 +80,7 @@ test.describe("Feature: The landing pages of the quiz editor", () => {
   }) => {
     await test.step("Given a signed-out visitor on the general landing page", async () => {
       await page.setViewportSize({ width: 1280, height: 900 });
-      await openPage(page, "/tworz");
+      await openPage(page, "/create");
     });
 
     await test.step("When they follow the teachers' card", async () => {
@@ -91,7 +91,7 @@ test.describe("Feature: The landing pages of the quiz editor", () => {
     });
 
     await test.step("Then the teachers' page opens with its example quizzes", async () => {
-      await expect(page).toHaveURL("/tworz/nauczyciele");
+      await expect(page).toHaveURL("/create/teachers");
       await expect(getTitle(page, "Quiz na Twoją lekcję")).toBeVisible();
       await expect(
         page

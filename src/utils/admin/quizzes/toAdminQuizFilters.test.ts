@@ -25,8 +25,8 @@ describe("toAdminQuizFilters()", () => {
 
   describe("given a topic", () => {
     it("keeps a tag of the dictionary and drops any other text", () => {
-      expect(read("temat=history").tag).toBe("history");
-      expect(read("temat=Historia").tag).toBeUndefined();
+      expect(read("topic=history").tag).toBe("history");
+      expect(read("topic=Historia").tag).toBeUndefined();
     });
   });
 

@@ -4,33 +4,35 @@ import { describe, expect, it } from "vitest";
 
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
-import EduSurveyPage from "./edu.demokracja-mlodych-2027";
+import EduGuidePage from "./edu.guide";
 
 const renderPage = () =>
   renderWithI18n(
     <MemoryRouter>
-      <EduSurveyPage />
+      <EduGuidePage />
     </MemoryRouter>,
   );
 
-describe("<EduSurveyPage />", () => {
+describe("<EduGuidePage />", () => {
   describe("when opened", () => {
     it("names the page in its one heading of the first level", () => {
       renderPage();
 
       expect(
         screen.getAllByRole("heading", { level: 1 }).map((h) => h.textContent),
-      ).toEqual(["Demokracja Młodych 2027"]);
+      ).toEqual(["Poradnik myPolitics dla nauczyciela WOS i organizacji"]);
     });
 
-    it("has what it studies, how to take part, the timeline and the results", () => {
+    it("has who it is for, the lesson, the materials, the scenarios, the chapters and the outcomes", () => {
       renderPage();
 
       for (const name of [
-        "Co badamy",
-        "Jak wziąć udział",
-        "Harmonogram",
-        "Wyniki",
+        "Dla kogo",
+        "Lekcja z quizem krok po kroku",
+        "Co dostajesz do lekcji",
+        "Scenariusze lekcji",
+        "Co jest w poradniku",
+        "Po lekcji uczeń",
       ]) {
         expect(screen.getByRole("region", { name })).toBeInTheDocument();
       }
@@ -47,12 +49,15 @@ describe("<EduSurveyPage />", () => {
     });
   });
 
-  describe("while the questionnaire is not published", () => {
-    it("offers no start", () => {
+  describe("while no file is uploaded", () => {
+    it("offers no download and lists no files", () => {
       renderPage();
 
       expect(
-        screen.queryByRole("link", { name: /Weź udział/ }),
+        screen.queryByRole("link", { name: /Pobierz poradnik/ }),
+      ).not.toBeInTheDocument();
+      expect(
+        screen.queryByRole("region", { name: "Materiały do pobrania" }),
       ).not.toBeInTheDocument();
     });
   });
