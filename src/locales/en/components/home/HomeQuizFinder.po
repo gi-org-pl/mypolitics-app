@@ -1,0 +1,30 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Znajdź quiz dla siebie"
+msgstr "Find a quiz for you"
+
+msgid "Zmień odpowiedź - {label}"
+msgstr "Change the answer - {label}"
+
+msgid "Zacznij od nowa"
+msgstr "Start over"
+
+msgid "Poprzednie pytanie"
+msgstr "Previous question"
+
+msgid "pytanie {position} z {count}"
+msgstr "question {position} of {count}"
+
+msgid "Twoje odpowiedzi"
+msgstr "Your answers"
+
+#. placeholder {0}: finder.found.length
+msgid "{0, plural, one {Pasuje # quiz} few {Pasują # quizy} many {Pasuje # quizów} other {Pasuje # quizu}}"
+msgstr "{0, plural, one {# quiz matches} other {# quizzes match}}"

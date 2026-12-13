@@ -3,14 +3,13 @@ import type { MetaArgs } from "react-router";
 import { HomeContact } from "@/components/home/HomeContact/HomeContact";
 import { HomeEditorPromo } from "@/components/home/HomeEditorPromo/HomeEditorPromo";
 import { HomeFeatured } from "@/components/home/HomeFeatured/HomeFeatured";
-import { HomeFirstQuestion } from "@/components/home/HomeFirstQuestion/HomeFirstQuestion";
 import { HomeHero } from "@/components/home/HomeHero/HomeHero";
 import { HomePress } from "@/components/home/HomePress/HomePress";
+import { HomeQuizFinder } from "@/components/home/HomeQuizFinder/HomeQuizFinder";
 import { HomeQuizzes } from "@/components/home/HomeQuizzes/HomeQuizzes";
 import { PartnersList } from "@/components/home/PartnersList/PartnersList";
 import {
   HOME_FEATURED_QUIZ_SLUG,
-  HOME_FIRST_QUESTION,
   HOME_PARTNER_SECTIONS,
   HOME_PRESS,
 } from "@/constants/home";
@@ -54,8 +53,8 @@ const { highlighted, others } = splitHighlightedQuizzes(
 // The spacing around and between the sections belongs to the page: the shell
 // adds none. Every quiz card is a link to the address of its quiz, which
 // opens inside the app without a full page load.
-// Creating a quiz has a section of its own after the hero quiz's first
-// question, which leads to the editor's landing page.
+// The quiz finder follows the list, then creating a quiz has a section of its
+// own, which leads to the editor's landing page.
 export default function HomePage() {
   return (
     <div className="mx-auto box-content flex max-w-300 flex-col gap-4 px-4 pt-4 pb-8 md:gap-8 md:pt-8 md:pb-24">
@@ -65,9 +64,7 @@ export default function HomePage() {
 
       <HomeQuizzes quizzes={others} catalogue={QUIZ_CATALOGUE} />
 
-      {featured && (
-        <HomeFirstQuestion quiz={featured} question={HOME_FIRST_QUESTION} />
-      )}
+      <HomeQuizFinder catalogue={QUIZ_CATALOGUE} />
 
       <HomeEditorPromo to={PATHS.editorLanding} />
 

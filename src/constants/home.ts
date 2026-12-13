@@ -45,11 +45,7 @@ import wprostLogo from "@/assets/images/partners/wprost.svg?no-inline";
 import youngThinkLogo from "@/assets/images/partners/young-think.png?no-inline";
 import zgrzytLogo from "@/assets/images/partners/zgrzyt.png?no-inline";
 import type { PartnerSection } from "@/components/home/PartnersList/PartnersList.types";
-import type {
-  HomeFirstQuestionData,
-  HomePressEntry,
-  HomeQuiz,
-} from "@/types/home";
+import type { HomePressEntry, HomeQuiz } from "@/types/home";
 
 // The content of the home page is static until the API that serves it exists.
 
@@ -372,40 +368,6 @@ export const HOME_PRESS: readonly HomePressEntry[] = [
 
 // The quiz the home page features above the others, in its hero.
 export const HOME_FEATURED_QUIZ_SLUG = "mypolitics";
-
-// The first question of the identity quiz (the hero's quiz), which the home
-// page asks without loading the quiz. The identifiers are the quiz's own
-// (survey 60beb898-a4e4-4160-88c4-07a9931ab499, the project's latest on
-// 2026-12-06), so the answer is saved in the quiz's session and the quiz goes
-// on at the second question. A new version of the quiz with other identifiers
-// makes the answer one the session ignores, and the quiz then starts at its
-// first question as usual.
-export const HOME_FIRST_QUESTION: HomeFirstQuestionData = {
-  questionId: "30eb37ca-ba31-4fed-9b36-d9915dcb57f1",
-  text: msg`Rząd powinien promować postawy patriotyczne wśród obywateli.`,
-  answers: [
-    {
-      id: "c1646132-3eb5-49ac-8b8d-525bc9177baa",
-      kind: "strongly-agree",
-      text: msg`Zdecydowanie za`,
-    },
-    {
-      id: "7b59c12a-dbc5-434b-aba8-79bea547d193",
-      kind: "agree",
-      text: msg`Częściowo za`,
-    },
-    {
-      id: "75cf6b16-bfce-4b74-baa4-03ea0f7e9a48",
-      kind: "disagree",
-      text: msg`Częściowo przeciw`,
-    },
-    {
-      id: "94ce6676-e17d-40ea-9e97-dfdc0b35b8eb",
-      kind: "strongly-disagree",
-      text: msg`Zdecydowanie przeciw`,
-    },
-  ],
-};
 
 // The hero's picture is the identity quiz's own pattern drawn in the
 // myPolitics blues instead of the quiz's colours (the owner's decision,

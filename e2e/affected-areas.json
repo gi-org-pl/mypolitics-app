@@ -99,7 +99,10 @@
       ],
       "run": ["e2e/editor/"]
     },
-    { "match": ["src/components/home/**"], "run": ["e2e/home/", "e2e/seo/"] },
+    {
+      "match": ["src/components/home/**", "src/utils/quiz-finder/**"],
+      "run": ["e2e/home/", "e2e/seo/"]
+    },
     { "match": ["src/components/legal/**"], "run": ["e2e/legal/", "e2e/seo/"] },
     {
       "match": ["src/components/quiz/**", "src/utils/quiz-example/**"],
