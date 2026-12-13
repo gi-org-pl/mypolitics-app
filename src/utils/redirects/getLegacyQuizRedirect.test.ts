@@ -13,6 +13,8 @@ describe("getLegacyQuizRedirect()", () => {
     ["/quizzes/-TJxxhTS47", "/quizzes/kraje-starozytne"],
     ["/quizzes/wyborczy2023", "/quizzes/wyborczy-2023"],
     ["/quizzes/604cdf356ab38a000755286e", "/quizzes/600-pytan"],
+    ["/quizzes/EYAL5MGNw8", "/quizzes/orientacja-seksualna"],
+    ["/surveys/604f4ee04cb55b0006aa9a8b/gql", "/quizzes/orientacja-seksualna"],
   ])("sends the quiz page %s to %s", (address, target) => {
     expect(getLegacyQuizRedirect(address)).toBe(target);
   });
@@ -52,7 +54,6 @@ describe("getLegacyQuizRedirect()", () => {
   it.each([
     "/quizzes/mypolitics",
     "/quizzes/polskie-lata-90",
-    "/quizzes/EYAL5MGNw8",
     "/quizzes/A9BdEG9FwO",
     "/quizzes",
     "/quizzes/initialize",

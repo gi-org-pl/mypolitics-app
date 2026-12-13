@@ -21,7 +21,7 @@ startWithDecidedConsent();
 
 const LIST_PATH = "/quizzes";
 const HEADING = "Wszystkie quizy";
-const QUIZ_COUNT = "13 quizów";
+const QUIZ_COUNT = "14 quizów";
 const ALL_TAB = "Wszystkie";
 // Every quiz of the catalogue, the most popular first.
 const ALL_QUIZZES = [
@@ -34,6 +34,7 @@ const ALL_QUIZZES = [
   "Polskie Lata 90.",
   "Kraje starożytne",
   "Test preferencji muzycznych",
+  "Orientacja seksualna",
   "600+ pytań",
   "2137values",
   "Polityka USA",

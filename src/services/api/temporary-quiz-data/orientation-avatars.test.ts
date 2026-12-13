@@ -58,6 +58,7 @@ const SUMMARY: Record<string, Record<string, number>> = {
   "eurowyborczy-2024": { kept: 12 },
   filozoficzny: { kept: 14 },
   "kraje-starozytne": { kept: 8 },
+  "orientacja-seksualna": { kept: 9 },
   "polityka-usa": { kept: 11 },
   "polskie-lata-90": { kept: 31 },
   "preferencje-muzyczne": { kept: 17 },

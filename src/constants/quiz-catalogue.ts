@@ -116,6 +116,13 @@ const QUIZ_CATALOGUE_OWN: QuizCatalogueOwn[] = [
     category: "social",
     tags: ["entertainment"],
   },
+  {
+    slug: "orientacja-seksualna",
+    name: msg`Orientacja seksualna`,
+    category: "social",
+    tags: ["entertainment"],
+    takers: 12_000,
+  },
 ];
 
 // Every quiz the app lists, in no particular order: sortQuizzes orders them.

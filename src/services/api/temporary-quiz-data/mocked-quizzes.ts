@@ -64,4 +64,9 @@ export const TEMPORARY_MOCKED_QUIZZES: Record<string, MockedQuizSource> = {
     legacySurveyId: "606cc9a79e9c38000636dd8e",
     load: async () => (await import("./quiz-bundle-filozoficzny.json")).default,
   },
+  "orientacja-seksualna": {
+    legacySurveyId: "604f4ee04cb55b0006aa9a8b",
+    load: async () =>
+      (await import("./quiz-bundle-orientacja-seksualna.json")).default,
+  },
 };

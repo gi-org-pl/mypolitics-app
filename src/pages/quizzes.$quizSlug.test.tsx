@@ -203,7 +203,7 @@ describe("<QuizLandingPage />", () => {
       expect(
         await screen.findByRole("heading", {
           level: 1,
-          name: "Orientacja seksualna",
+          name: "Test na orientację seksualną",
         }),
       ).toBeInTheDocument();
       for (const link of screen.getAllByRole("link", {

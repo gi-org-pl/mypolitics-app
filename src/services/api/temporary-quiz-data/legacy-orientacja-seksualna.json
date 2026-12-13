@@ -1,0 +1,1419 @@
+{
+  "quiz": {
+    "id": "604f4ee04cb55b0006aa9a8b",
+    "title": {
+      "pl": "Test na orientację seksualną",
+      "en": null,
+      "fr": null,
+      "pt": null,
+      "ru": null,
+      "sr": null
+    },
+    "description": {
+      "pl": "Złożony test analizujący aspekty związane z seksualnością",
+      "en": null,
+      "fr": null,
+      "pt": null,
+      "ru": null,
+      "sr": null
+    },
+    "createdAt": "2021-03-15T12:11:12.088Z",
+    "hidden": false,
+    "logoUrl": "",
+    "type": "OFFICIAL",
+    "isPublic": true,
+    "imageUrl": null,
+    "averageFinishTime": 6.0,
+    "projectId": null,
+    "version": null,
+    "algorithm": null,
+    "defaultLanguage": null,
+    "supportedLanguages": ["POLISH"],
+    "orientations": [
+      {
+        "id": "604f50f94cb55b0006aae927",
+        "description": {
+          "pl": "\"Super Straight\" to określenie na osoby heteroseksualne, które uznają wyłącznie płeć przypisaną przy urodzeniu",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "IDEOLOGY",
+        "color": "#ff9800",
+        "generalName": {
+          "pl": "Super Straight",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": null,
+        "linkedOrientations": [],
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615810800548-spr.png",
+        "surveyId": ""
+      },
+      {
+        "id": "604f52b64cb55b0006ab26b5",
+        "description": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "IDEOLOGY",
+        "color": "#e91e63",
+        "generalName": {
+          "pl": "homoseksualizm",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": null,
+        "linkedOrientations": [],
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615811246932-1200px-Gay_Pride_Flag.svg.png",
+        "surveyId": ""
+      },
+      {
+        "id": "604f52c94cb55b0006ab29d7",
+        "description": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "IDEOLOGY",
+        "color": "#607d8b",
+        "generalName": {
+          "pl": "heteroseksualizm",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": null,
+        "linkedOrientations": [],
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615811259769-sd.webp",
+        "surveyId": ""
+      },
+      {
+        "id": "604f52f04cb55b0006ab2dd7",
+        "description": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "IDEOLOGY",
+        "color": "#673ab7",
+        "generalName": {
+          "pl": "aseksualizm",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": null,
+        "linkedOrientations": [],
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615811303945-as.png",
+        "surveyId": ""
+      },
+      {
+        "id": "604f53124cb55b0006ab3256",
+        "description": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "IDEOLOGY",
+        "color": "#2196f3",
+        "generalName": {
+          "pl": "biseksualizm",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": null,
+        "linkedOrientations": [],
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615811341751-bi.png",
+        "surveyId": ""
+      }
+    ],
+    "categories": [],
+    "axes": [
+      {
+        "id": "67be10549b1575000792c891",
+        "name": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "axis",
+        "description": null,
+        "positiveOrientations": "604f52b64cb55b0006ab26b5",
+        "negativeOrientations": "604f52c94cb55b0006ab29d7"
+      },
+      {
+        "id": "67be10549b1575000792c892",
+        "name": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "type": "axis",
+        "description": null,
+        "positiveOrientations": "604f52f04cb55b0006ab2dd7",
+        "negativeOrientations": "604f53124cb55b0006ab3256"
+      }
+    ],
+    "authors": [
+      {
+        "id": "604d1f284e81ee00064f1615",
+        "email": null,
+        "name": null
+      },
+      {
+        "id": "64598abd615c5b000609bb6a",
+        "email": null,
+        "name": null
+      }
+    ],
+    "questions": [
+      {
+        "id": "604f4f404cb55b0006aaa9c8",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Doznałem(am) podniecenia seksualnego względem płci przeciwnej",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "604f4f4c4cb55b0006aaab03",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Marzyłem(am) o byciu w długoterminowym, romantycznym związku z płcią przeciwną",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "604f4f614cb55b0006aaae71",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Marzyłem(am) o byciu w długoterminowym, romantycznym związku z moją płcią",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "604f4f724cb55b0006aaaf2c",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Fantazjowałem(am) o aseksualnych pieszczotach i/lub bliskości cielesnej z moją płcią",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "604f4f7d4cb55b0006aab03f",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Chciałem(am) intymnie dotknąć mojej płci i/lub się przed nią obnażyć.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "604f4f974cb55b0006aab3e3",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "W ciągu ostatnich dwóch tygodni podobały mi się osoby o przeciwnej płci niż moja.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "604f4fc64cb55b0006aaba6c",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Czułem(am) chęć odbycia prawdziwego stosunku płciowego z osobą mojej płci",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "604f4fdc4cb55b0006aabf95",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Doznałem(am) podniecenia seksualnego względem mojej płci",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "604f4fea4cb55b0006aac19c",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Chciałem(am) intymnie dotknąć płci przeciwnej  i/lub się przed nią obnażyć.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "604f4ffe4cb55b0006aac492",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Fantazjowałem(am) o stosunku płciowym z płcią przeciwną",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "604f50264cb55b0006aac9a0",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Czułem(am) chęć odbycia prawdziwego stosunku płciowego z osobą płci przeciwnej.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "604f50344cb55b0006aacc8b",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Fantazjowałem(am) o stosunku płciowym z moją płcią",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "604f50444cb55b0006aacfc5",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Podobały mi się osoby o takiej samej płci co moja",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "604f50544cb55b0006aad181",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Fantazjowałem(am) o aseksualnych pieszczotach i/lub bliskości cielesnej z płcią przeciwną.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "605302014cb55b0006d5fb70",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Nie mógłbym(am) być w związku z osobą trans.",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "6053023f4cb55b0006d5fe17",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Płeć ma dla mnie bardzo duże znaczenie",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "6053026b4cb55b0006d60034",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Człowiek nie może sam decydować o swojej płci",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      },
+      {
+        "id": "605302b34cb55b0006d6020a",
+        "surveyId": null,
+        "categoryId": "",
+        "text": {
+          "pl": "Głównym celem w związku jest stosunek seksualny",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "explanation": {
+          "pl": null,
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "answerType": "FOR_AND_AGAINST",
+        "status": null,
+        "possibleAnswers": []
+      }
+    ],
+    "traits": [
+      {
+        "id": "604f50f94cb55b0006aae927",
+        "createdAt": "2021-03-15T12:20:09.351Z",
+        "name": {
+          "pl": "Super Straight",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        },
+        "color": "#ff9800",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615810800548-spr.png",
+        "description": {
+          "pl": "\"Super Straight\" to określenie na osoby heteroseksualne, które uznają wyłącznie płeć przypisaną przy urodzeniu",
+          "en": null,
+          "fr": null,
+          "pt": null,
+          "ru": null,
+          "sr": null
+        }
+      }
+    ]
+  },
+  "effects": {
+    "parties": [
+      {
+        "id": "604f50944cb55b0006aadca9",
+        "name": "homoseksualizm",
+        "color": null,
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615810701585-1200px-Gay_Pride_Flag.svg.png"
+      },
+      {
+        "id": "604f50a04cb55b0006aaddf9",
+        "name": "aseksualizm",
+        "color": null,
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615810712524-as.png"
+      },
+      {
+        "id": "604f50a94cb55b0006aadfa3",
+        "name": "biseksualizm",
+        "color": null,
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615810724329-bi.png"
+      },
+      {
+        "id": "604f50b64cb55b0006aae046",
+        "name": "heteroseksualizm",
+        "color": null,
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615810733932-sd.webp"
+      }
+    ],
+    "questions": [
+      {
+        "id": "604f4f404cb55b0006aaa9c8",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "604f53124cb55b0006ab3256"
+              },
+              {
+                "id": "604f52c94cb55b0006ab29d7"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604f50b64cb55b0006aae046"
+              },
+              {
+                "id": "604f50a94cb55b0006aadfa3"
+              }
+            ]
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "604f52b64cb55b0006ab26b5"
+              },
+              {
+                "id": "604f52f04cb55b0006ab2dd7"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604f50a04cb55b0006aaddf9"
+              },
+              {
+                "id": "604f50944cb55b0006aadca9"
+              }
+            ]
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "604f4f4c4cb55b0006aaab03",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "604f52c94cb55b0006ab29d7"
+              },
+              {
+                "id": "604f53124cb55b0006ab3256"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604f50b64cb55b0006aae046"
+              },
+              {
+                "id": "604f50a94cb55b0006aadfa3"
+              }
+            ]
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "604f52f04cb55b0006ab2dd7"
+              },
+              {
+                "id": "604f52b64cb55b0006ab26b5"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604f50a04cb55b0006aaddf9"
+              },
+              {
+                "id": "604f50944cb55b0006aadca9"
+              }
+            ]
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "604f4f614cb55b0006aaae71",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "604f52b64cb55b0006ab26b5"
+              },
+              {
+                "id": "604f53124cb55b0006ab3256"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604f50944cb55b0006aadca9"
+              },
+              {
+                "id": "604f50a94cb55b0006aadfa3"
+              }
+            ]
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "604f52c94cb55b0006ab29d7"
+              },
+              {
+                "id": "604f52f04cb55b0006ab2dd7"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604f50a04cb55b0006aaddf9"
+              },
+              {
+                "id": "604f50b64cb55b0006aae046"
+              }
+            ]
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "604f4f724cb55b0006aaaf2c",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "604f52f04cb55b0006ab2dd7"
+              },
+              {
+                "id": "604f52b64cb55b0006ab26b5"
+              },
+              {
+                "id": "604f53124cb55b0006ab3256"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604f50944cb55b0006aadca9"
+              },
+              {
+                "id": "604f50a04cb55b0006aaddf9"
+              },
+              {
+                "id": "604f50a94cb55b0006aadfa3"
+              }
+            ]
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "604f52c94cb55b0006ab29d7"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604f50b64cb55b0006aae046"
+              }
+            ]
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "604f4f7d4cb55b0006aab03f",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "604f52b64cb55b0006ab26b5"
+              },
+              {
+                "id": "604f53124cb55b0006ab3256"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604f50944cb55b0006aadca9"
+              },
+              {
+                "id": "604f50a94cb55b0006aadfa3"
+              }
+            ]
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "604f52f04cb55b0006ab2dd7"
+              },
+              {
+                "id": "604f52c94cb55b0006ab29d7"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604f50a04cb55b0006aaddf9"
+              },
+              {
+                "id": "604f50b64cb55b0006aae046"
+              }
+            ]
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "604f4f974cb55b0006aab3e3",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "604f53124cb55b0006ab3256"
+              },
+              {
+                "id": "604f52c94cb55b0006ab29d7"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604f50a94cb55b0006aadfa3"
+              },
+              {
+                "id": "604f50b64cb55b0006aae046"
+              }
+            ]
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "604f52b64cb55b0006ab26b5"
+              },
+              {
+                "id": "604f52f04cb55b0006ab2dd7"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604f50944cb55b0006aadca9"
+              },
+              {
+                "id": "604f50a04cb55b0006aaddf9"
+              }
+            ]
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "604f4fc64cb55b0006aaba6c",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "604f52b64cb55b0006ab26b5"
+              },
+              {
+                "id": "604f53124cb55b0006ab3256"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604f50944cb55b0006aadca9"
+              },
+              {
+                "id": "604f50a94cb55b0006aadfa3"
+              }
+            ]
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "604f52c94cb55b0006ab29d7"
+              },
+              {
+                "id": "604f52f04cb55b0006ab2dd7"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604f50a04cb55b0006aaddf9"
+              },
+              {
+                "id": "604f50b64cb55b0006aae046"
+              }
+            ]
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "604f4fdc4cb55b0006aabf95",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "604f52b64cb55b0006ab26b5"
+              },
+              {
+                "id": "604f53124cb55b0006ab3256"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604f50944cb55b0006aadca9"
+              },
+              {
+                "id": "604f50a94cb55b0006aadfa3"
+              }
+            ]
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "604f52c94cb55b0006ab29d7"
+              },
+              {
+                "id": "604f52f04cb55b0006ab2dd7"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604f50a04cb55b0006aaddf9"
+              },
+              {
+                "id": "604f50b64cb55b0006aae046"
+              }
+            ]
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "604f4fea4cb55b0006aac19c",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "604f53124cb55b0006ab3256"
+              },
+              {
+                "id": "604f52c94cb55b0006ab29d7"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604f50a94cb55b0006aadfa3"
+              },
+              {
+                "id": "604f50b64cb55b0006aae046"
+              }
+            ]
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "604f52f04cb55b0006ab2dd7"
+              },
+              {
+                "id": "604f52b64cb55b0006ab26b5"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604f50944cb55b0006aadca9"
+              },
+              {
+                "id": "604f50a04cb55b0006aaddf9"
+              }
+            ]
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "604f4ffe4cb55b0006aac492",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "604f52c94cb55b0006ab29d7"
+              },
+              {
+                "id": "604f53124cb55b0006ab3256"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604f50b64cb55b0006aae046"
+              },
+              {
+                "id": "604f50a94cb55b0006aadfa3"
+              }
+            ]
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "604f52b64cb55b0006ab26b5"
+              },
+              {
+                "id": "604f52f04cb55b0006ab2dd7"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604f50944cb55b0006aadca9"
+              },
+              {
+                "id": "604f50a04cb55b0006aaddf9"
+              }
+            ]
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "604f50264cb55b0006aac9a0",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "604f53124cb55b0006ab3256"
+              },
+              {
+                "id": "604f52c94cb55b0006ab29d7"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604f50a94cb55b0006aadfa3"
+              },
+              {
+                "id": "604f50b64cb55b0006aae046"
+              }
+            ]
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "604f52b64cb55b0006ab26b5"
+              },
+              {
+                "id": "604f52f04cb55b0006ab2dd7"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604f50944cb55b0006aadca9"
+              },
+              {
+                "id": "604f50a04cb55b0006aaddf9"
+              }
+            ]
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "604f50344cb55b0006aacc8b",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "604f53124cb55b0006ab3256"
+              },
+              {
+                "id": "604f52b64cb55b0006ab26b5"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604f50944cb55b0006aadca9"
+              },
+              {
+                "id": "604f50a94cb55b0006aadfa3"
+              }
+            ]
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "604f52f04cb55b0006ab2dd7"
+              },
+              {
+                "id": "604f52c94cb55b0006ab29d7"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604f50a04cb55b0006aaddf9"
+              },
+              {
+                "id": "604f50b64cb55b0006aae046"
+              }
+            ]
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "604f50444cb55b0006aacfc5",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "604f52b64cb55b0006ab26b5"
+              },
+              {
+                "id": "604f53124cb55b0006ab3256"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604f50944cb55b0006aadca9"
+              },
+              {
+                "id": "604f50a94cb55b0006aadfa3"
+              }
+            ]
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "604f52f04cb55b0006ab2dd7"
+              },
+              {
+                "id": "604f52c94cb55b0006ab29d7"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604f50a04cb55b0006aaddf9"
+              },
+              {
+                "id": "604f50b64cb55b0006aae046"
+              }
+            ]
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "604f50544cb55b0006aad181",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "604f52c94cb55b0006ab29d7"
+              },
+              {
+                "id": "604f52f04cb55b0006ab2dd7"
+              },
+              {
+                "id": "604f53124cb55b0006ab3256"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604f50b64cb55b0006aae046"
+              },
+              {
+                "id": "604f50a04cb55b0006aaddf9"
+              },
+              {
+                "id": "604f50a94cb55b0006aadfa3"
+              }
+            ]
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "604f52b64cb55b0006ab26b5"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604f50944cb55b0006aadca9"
+              }
+            ]
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "605302014cb55b0006d5fb70",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "604f50f94cb55b0006aae927"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "6053023f4cb55b0006d5fe17",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "604f52b64cb55b0006ab26b5"
+              },
+              {
+                "id": "604f52c94cb55b0006ab29d7"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604f50944cb55b0006aadca9"
+              },
+              {
+                "id": "604f50b64cb55b0006aae046"
+              }
+            ]
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "604f52f04cb55b0006ab2dd7"
+              },
+              {
+                "id": "604f53124cb55b0006ab3256"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604f50a04cb55b0006aaddf9"
+              },
+              {
+                "id": "604f50a94cb55b0006aadfa3"
+              }
+            ]
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "6053026b4cb55b0006d60034",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "604f50f94cb55b0006aae927"
+              }
+            ],
+            "parties": []
+          },
+          "disagree": {
+            "ideologies": [],
+            "parties": []
+          },
+          "custom": []
+        }
+      },
+      {
+        "id": "605302b34cb55b0006d6020a",
+        "effects": {
+          "type": "FOR_AND_AGAINST",
+          "agree": {
+            "ideologies": [
+              {
+                "id": "604f52b64cb55b0006ab26b5"
+              },
+              {
+                "id": "604f52c94cb55b0006ab29d7"
+              },
+              {
+                "id": "604f53124cb55b0006ab3256"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604f50944cb55b0006aadca9"
+              },
+              {
+                "id": "604f50a94cb55b0006aadfa3"
+              },
+              {
+                "id": "604f50b64cb55b0006aae046"
+              }
+            ]
+          },
+          "disagree": {
+            "ideologies": [
+              {
+                "id": "604f52f04cb55b0006ab2dd7"
+              }
+            ],
+            "parties": [
+              {
+                "id": "604f50a04cb55b0006aaddf9"
+              }
+            ]
+          },
+          "custom": []
+        }
+      }
+    ]
+  }
+}

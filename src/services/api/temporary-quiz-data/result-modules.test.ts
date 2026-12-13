@@ -41,6 +41,7 @@ const MOCKED_SLUGS = [
   "preferencje-muzyczne",
   "test-meskosci",
   "filozoficzny",
+  "orientacja-seksualna",
 ] as const;
 
 const SURVEYS = [
@@ -708,6 +709,15 @@ describe("the lists of the mocked quizzes", () => {
         ["horizontal_bar", "end", "Nurty filozoficzne", 5],
       ],
     ],
+    [
+      "orientacja-seksualna",
+      [
+        ["header", undefined, undefined, undefined],
+        ["multi_axis", "start", "Osie", undefined],
+        ["horizontal_bar", "end", "Orientacja", 2],
+        ["traits", "end", "Cechy", undefined],
+      ],
+    ],
   ])(
     "given the list of %s, is the header and the modules chosen for it, in order",
     (slug, modules) => {
@@ -739,6 +749,7 @@ describe("the lists of the mocked quizzes", () => {
     ["preferencje-muzyczne", "żadnego typu słuchacza"],
     ["test-meskosci", "żadnego typu"],
     ["filozoficzny", "Żaden nurt"],
+    ["orientacja-seksualna", "żadnej orientacji"],
   ])(
     "names the closest orientation of %s below a partial match as well, with a notice",
     (slug, notice) => {
@@ -902,6 +913,36 @@ describe("the lists of the mocked quizzes", () => {
       expect(schools.orientationIds).toEqual(ids);
       expect(axesModule.axisIds).toEqual(axes.map(({ id }) => id));
       expect(axes).toHaveLength(7);
+    });
+
+    it("ranks a taker of the quiz on sexual orientation by the four orientations its effects feed, draws its two axes, and shows its one trait", async () => {
+      const { survey, axes } = await loadBundle("orientacja-seksualna");
+      const ends = toAxisEnds(axes);
+      const parties = survey.orientations
+        .filter(({ type }) => type === "PARTY")
+        .map(({ id }) => id);
+      const nameOf = new Map(
+        survey.orientations.map(({ id, generalName }) => [id, generalName.pl]),
+      );
+      const [header, axesModule, ranking, traits] =
+        TEMPORARY_RESULT_MODULE_LISTS["orientacja-seksualna"];
+
+      expect(parties.map((id) => nameOf.get(id))).toEqual([
+        "homoseksualizm",
+        "aseksualizm",
+        "biseksualizm",
+        "heteroseksualizm",
+      ]);
+      expect(header.orientationIds).toEqual(parties);
+      expect(ranking.orientationIds).toEqual(parties);
+      expect(axesModule.axisIds).toEqual(axes.map(({ id }) => id));
+      expect(axes).toHaveLength(2);
+      expect(
+        (traits.orientationIds ?? []).map((id) => [
+          nameOf.get(id),
+          ends.has(id),
+        ]),
+      ).toEqual([["Super Straight", false]]);
     });
   });
 

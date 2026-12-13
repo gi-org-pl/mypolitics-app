@@ -503,24 +503,31 @@ test.describe("Feature: The landing page of a quiz", () => {
       }
     });
 
-    await test.step("When they open the landing page of a quiz the app holds no data for yet", async () => {
+    await test.step("When they open the landing page of the quiz on sexual orientation, the last quiz of the home page moved from the old site", async () => {
       await openPage(page, "/quizzes/orientacja-seksualna");
     });
 
-    await test.step("Then they see its name and a start that leads to the legacy app", async () => {
+    await test.step("Then they see the quiz from its temporary data, and its start opens its questionnaire", async () => {
       await expect(
-        page.getByRole("heading", { level: 1, name: "Orientacja seksualna" }),
+        page.getByRole("heading", {
+          level: 1,
+          name: "Test na orientację seksualną",
+        }),
       ).toBeVisible();
-      await expect(starts.first()).toHaveAttribute(
-        "href",
-        "https://mypolitics.pl/quizzes/EYAL5MGNw8",
-      );
+      for (const link of await starts.all()) {
+        await expect(link).toHaveAttribute(
+          "href",
+          "/surveys/orientacja-seksualna",
+        );
+      }
     });
 
-    await test.step("And its questionnaire in this app is not found", async () => {
+    await test.step("And its questionnaire asks its first question", async () => {
       await openPage(page, "/surveys/orientacja-seksualna");
       await expect(
-        page.getByRole("heading", { level: 1, name: NOT_FOUND_HEADING }),
+        page.getByText(
+          "Doznałem(am) podniecenia seksualnego względem płci przeciwnej",
+        ),
       ).toBeVisible();
     });
   });

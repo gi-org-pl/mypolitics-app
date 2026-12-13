@@ -72,6 +72,11 @@ export const LEGACY_QUIZ_REDIRECTS: LegacyQuizRedirect[] = [
     slug: "test-meskosci",
   },
   { legacyId: "604d5c724cb55b0006901e9b", slug: "polityka-usa" },
+  {
+    legacySlug: "EYAL5MGNw8",
+    legacyId: "604f4ee04cb55b0006aa9a8b",
+    slug: "orientacja-seksualna",
+  },
 ];
 
 // The language prefixes the legacy app served its addresses under.
