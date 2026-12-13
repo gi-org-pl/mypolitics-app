@@ -10,7 +10,7 @@ import { PATHS } from "@/constants/paths";
 import { SurveyLoadStatus } from "@/types/survey";
 import { useTrackEvent } from "@/utils/analytics/useTrackEvent";
 import { getQuizPageMeta } from "@/utils/document/getQuizPageMeta";
-import { getLegacyQuizRedirect } from "@/utils/redirects/getLegacyQuizRedirect";
+import { getLegacyRedirect } from "@/utils/redirects/getLegacyRedirect";
 import { useQuizLanding } from "@/utils/survey/useQuizLanding";
 
 // The quiz's title and description, and its one canonical address.
@@ -37,7 +37,7 @@ export default function QuizLandingPage() {
   const { quizSlug = "" } = useParams();
   const { pathname } = useLocation();
   const { i18n } = useLingui();
-  const legacyTarget = getLegacyQuizRedirect(pathname);
+  const legacyTarget = getLegacyRedirect(pathname);
   const { load, retry, start, address } = useQuizLanding(
     legacyTarget === undefined ? quizSlug : "",
   );

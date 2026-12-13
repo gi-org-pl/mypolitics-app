@@ -12,6 +12,10 @@ import {
 import { useTrackEvent } from "@/utils/analytics/useTrackEvent";
 import { decodeComparisonLink } from "@/utils/comparison/link/decodeComparisonLink";
 import { getPageMeta } from "@/utils/document/getPageMeta";
+import { legacyAddressLoader } from "@/utils/redirects/legacyAddressLoader";
+
+// A result of the legacy app by a database id (#900) leads to the catalogue.
+export const clientLoader = legacyAddressLoader;
 
 // A result may be indexed (owner, 2026-12-05: "indeksować też wyniki, nie
 // zawierają danych osobowych"): its own address is its canonical one, also
