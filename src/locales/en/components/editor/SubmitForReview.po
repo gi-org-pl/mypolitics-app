@@ -10,11 +10,17 @@ msgstr ""
 #~ msgid "Na razie wysłanie zmienia stan quizu tylko w tej przeglądarce. Do sprawdzających quiz trafi, gdy pojawią się konta."
 #~ msgstr "For now, sending changes the quiz only in this browser. It will reach the reviewers once accounts arrive."
 
+msgid "Opublikuj"
+msgstr "Publish"
+
 msgid "Wycofać quiz ze sprawdzania?"
 msgstr "Withdraw the quiz from review?"
 
 msgid "Zanim quiz trafi do publikacji, sprawdzimy, czy:"
 msgstr "Before the quiz is published, we check that:"
+
+msgid "Zapisz jako nowy quiz"
+msgstr "Save as a new quiz"
 
 msgid "Do czasu decyzji quiz jest zablokowany. Jeśli zechcesz coś poprawić, wycofaj go - wróci do szkicu."
 msgstr "Until the decision the quiz is locked. If you want to change something, withdraw it - it goes back to a draft."
@@ -25,8 +31,14 @@ msgstr "Withdraw"
 msgid "Wycofaj, aby edytować"
 msgstr "Withdraw to edit"
 
+msgid "Sesja wygasła. Zaloguj się ponownie przez Google."
+msgstr "Your session has ended. Sign in with Google again."
+
 msgid "Wysłać quiz do sprawdzenia?"
 msgstr "Send the quiz for review?"
+
+msgid "Quiz zmienił się w międzyczasie: nie jest już opublikowany albo ma innego autora."
+msgstr "The quiz changed meanwhile: it is no longer published, or it has another author."
 
 msgid "wyniki da się uczciwie policzyć"
 msgstr "the results can be counted fairly"
@@ -34,8 +46,23 @@ msgstr "the results can be counted fairly"
 msgid "opis i obrazy pasują do tematu"
 msgstr "the description and images fit the topic"
 
+msgid "Języka niemieckiego nie da się jeszcze wysłać."
+msgstr "German cannot be sent yet."
+
+msgid "Szkic zmienił się w innej karcie. Odśwież stronę."
+msgstr "The draft changed in another tab. Reload the page."
+
 msgid "Anuluj"
 msgstr "Cancel"
+
+msgid "Opublikuj nową wersję"
+msgstr "Publish a new version"
+
+msgid "Nowa wersja od razu zastąpi opublikowaną, pod tym samym adresem."
+msgstr "The new version replaces the published one at once, at the same address."
+
+msgid "Nowa wersja trafi do sprawdzenia. Do tego czasu działa opublikowana."
+msgstr "The new version goes to review. Until then the published one stays live."
 
 msgid "{blockingCount, plural, one {Uzupełnij # rzecz, aby wysłać} few {Uzupełnij # rzeczy, aby wysłać} many {Uzupełnij # rzeczy, aby wysłać} other {Uzupełnij # rzeczy, aby wysłać}}"
 msgstr "{blockingCount, plural, one {Complete # thing to send} few {Complete # things to send} many {Complete # things to send} other {Complete # things to send}}"
@@ -43,8 +70,23 @@ msgstr "{blockingCount, plural, one {Complete # thing to send} few {Complete # t
 msgid "Quiz wróci do szkicu i znów będzie można go edytować. Do publikacji trzeba go wysłać ponownie."
 msgstr "The quiz goes back to a draft and can be edited again. To publish it, it has to be sent again."
 
+msgid "Nowa wersja musi mieć te same języki co opublikowany quiz. Zapisz zmiany jako nowy quiz."
+msgstr "A new version must have the same languages as the published quiz. Save your changes as a new quiz."
+
+msgid "Uzasadnienie"
+msgstr "Justification"
+
+msgid "Nie udało się. Spróbuj za chwilę."
+msgstr "That did not work. Try again in a moment."
+
 msgid "Wyślij do sprawdzenia"
 msgstr "Send for review"
 
+msgid "Opublikować nową wersję?"
+msgstr "Publish a new version?"
+
 msgid "pytania są rzeczowe i nikogo nie obrażają"
 msgstr "the questions are factual and offend no one"
+
+msgid "Zostaniesz autorem tego quizu."
+msgstr "You become the author of this quiz."

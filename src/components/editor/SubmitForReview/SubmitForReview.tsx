@@ -1,13 +1,18 @@
 import { useBottomBarSpace } from "@/utils/dom/useBottomBarSpace";
+import { NewVersionDialog } from "./NewVersionDialog/NewVersionDialog";
 import { SendForReviewButton } from "./SendForReviewButton/SendForReviewButton";
 import { SendForReviewModal } from "./SendForReviewModal/SendForReviewModal";
 import type { SubmitForReviewProps } from "./SubmitForReview.types";
 import { useReviewFlow } from "./utils/useReviewFlow";
+import { VersionChoiceButtons } from "./VersionChoiceButtons/VersionChoiceButtons";
 import { WithdrawReviewButton } from "./WithdrawReviewButton/WithdrawReviewButton";
 import { WithdrawReviewModal } from "./WithdrawReviewModal/WithdrawReviewModal";
 
 // Sending a quiz for review and withdrawing it, each after a confirmation:
 // the send action while it is a draft, the withdraw action while it waits.
+// A draft read from a published quiz the session can replace (`versionTarget`)
+// has two actions in place of the send: saving it as a new quiz - the send -
+// and publishing it as the quiz's new version, with its own dialog.
 // The last of the header's actions on a computer, a bar at the bottom of the
 // screen on a phone, which keeps its height of room after the end of the
 // page so the footer is not left under it. An approved quiz has neither.
@@ -16,6 +21,8 @@ export const SubmitForReview = ({
   blockingCount,
   onRequestReview,
   onWithdraw,
+  versionTarget,
+  onPublishVersion,
 }: SubmitForReviewProps) => {
   const flow = useReviewFlow(onRequestReview, onWithdraw);
   const barRef = useBottomBarSpace();
@@ -29,6 +36,12 @@ export const SubmitForReview = ({
     >
       {status === "in_review" ? (
         <WithdrawReviewButton onWithdraw={() => flow.open("withdraw")} />
+      ) : versionTarget && onPublishVersion ? (
+        <VersionChoiceButtons
+          blockingCount={blockingCount}
+          onSaveAsNew={() => flow.open("send")}
+          onPublishVersion={() => flow.open("version")}
+        />
       ) : (
         <SendForReviewButton
           blockingCount={blockingCount}
@@ -41,6 +54,13 @@ export const SubmitForReview = ({
         onConfirm={flow.confirm}
         onCancel={flow.close}
       />
+      {flow.modal === "version" && versionTarget && onPublishVersion && (
+        <NewVersionDialog
+          target={versionTarget}
+          onPublish={onPublishVersion}
+          onClose={flow.close}
+        />
+      )}
       <WithdrawReviewModal
         isOpen={flow.modal === "withdraw"}
         isWithdrawing={flow.isBusy}

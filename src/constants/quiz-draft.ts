@@ -21,6 +21,10 @@ export const QUIZ_DRAFT_STATUSES = ["draft", "in_review", "approved"] as const;
 
 export const QUIZ_DRAFT_SOURCES = ["api", "file", "copy"] as const;
 
+// The type a draft's asset gets for an image the browser has no file of: the
+// address says nothing certain about it.
+export const QUIZ_IMAGE_URL_MIME = "image/*";
+
 // Where an asset lives: in the browser store, or at an address after upload.
 export const QUIZ_DRAFT_ASSET_SOURCES = ["local:", "https://"] as const;
 

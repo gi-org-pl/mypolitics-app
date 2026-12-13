@@ -1,12 +1,11 @@
 import { type SyntheticEvent, useState } from "react";
+import { QUIZ_IMAGE_URL_MIME } from "@/constants/quiz-draft";
 
 import { readQuizImageAddress } from "@/utils/editor/readQuizImageAddress";
 import { useEditorDraft } from "@/utils/editor/useEditorDraft";
 import { createDraftId } from "@/utils/quiz-draft/createDraftId";
 import { removeQuizImage } from "@/utils/quiz-draft/operations/removeQuizImage";
 import { setQuizImage } from "@/utils/quiz-draft/operations/setQuizImage";
-
-import { QUIZ_IMAGE_URL_MIME } from "../../BasicsImages.constants";
 
 const REMOTE_PREFIX = "https://";
 

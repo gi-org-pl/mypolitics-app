@@ -115,6 +115,14 @@ describe("useModerationPath()", () => {
     });
   });
 
+  describe("given an admin session and a quiz it published", () => {
+    it("gives the quiz's page in the moderation panel", async () => {
+      const { result } = render(storeWith("v2"), "approved", ADMIN);
+
+      await waitFor(() => expect(result.current).toBe("/admin/quizzes/v2"));
+    });
+  });
+
   describe.each([
     ["a draft", "draft", ADMIN, true],
     ["a creator's draft in review", "in_review", createAuthAccount(), true],

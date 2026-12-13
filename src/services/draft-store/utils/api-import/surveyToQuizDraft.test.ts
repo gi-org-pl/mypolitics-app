@@ -69,6 +69,80 @@ describe("surveyToQuizDraft()", () => {
       expect(draft.copies.map(({ lang }) => lang).sort()).toEqual(["en", "pl"]);
     });
   });
+  describe("given a quiz with a description, a logo and a banner", () => {
+    const withFields = (overrides: Partial<typeof identityQuiz>) =>
+      surveyToQuizDraft(
+        {
+          pl: {
+            ...identityQuiz,
+            description: "Opis quizu",
+            logoUrl: "https://files.mypolitics.pl/logo.png",
+            imageUrl: "https://files.mypolitics.pl/banner.png",
+            ...overrides,
+          },
+          en: { ...identityQuiz, name: "Identity quiz", description: "About" },
+        },
+        "pl",
+        NOW,
+      );
+
+    it("keeps the description in each language", () => {
+      expect(
+        withFields({}).copies.filter(({ key }) => key === "description"),
+      ).toEqual([
+        { key: "description", lang: "pl", value: "Opis quizu" },
+        { key: "description", lang: "en", value: "About" },
+      ]);
+    });
+
+    it("leaves out a description that only repeats the title", () => {
+      const draft = withFields({ description: identityQuiz.name });
+
+      expect(
+        draft.copies.filter(
+          ({ key, lang }) => key === "description" && lang === "pl",
+        ),
+      ).toEqual([]);
+    });
+
+    it("keeps the logo and the banner as images at their addresses, with ids made from the quiz's", () => {
+      const draft = withFields({});
+      const image = (key: string) => {
+        const assetId = draft.config.find((pair) => pair.key === key)?.value;
+
+        return draft.assets.find(({ id }) => id === assetId);
+      };
+
+      expect([image("image.logo"), image("image.banner")]).toEqual([
+        {
+          id: `${identityQuiz.id.slice(0, 30)}000200`,
+          uri: "https://files.mypolitics.pl/logo.png",
+          mime: "image/*",
+          width: 1,
+          height: 1,
+        },
+        {
+          id: `${identityQuiz.id.slice(0, 30)}000201`,
+          uri: "https://files.mypolitics.pl/banner.png",
+          mime: "image/*",
+          width: 1,
+          height: 1,
+        },
+      ]);
+      expect(readQuizDraft(draft).ok).toBe(true);
+    });
+
+    it("leaves out an image that is not at an https address", () => {
+      const draft = withFields({
+        logoUrl: "http://files.mypolitics.pl/logo.png",
+        imageUrl: undefined,
+      });
+
+      expect(draft.assets).toEqual([]);
+      expect(draft.config.map(({ key }) => key)).not.toContain("image.logo");
+    });
+  });
+
   describe("given quiz settings at their defaults and a category in one language only", () => {
     it("keeps only what is set, and the texts that exist", () => {
       const [category] = identityQuiz.categories;

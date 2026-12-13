@@ -1,5 +1,9 @@
 import type { AvatarConfig } from "@/types/avatar";
-import type { DraftStoreError, QuizDraftStore } from "@/types/draft-store";
+import type {
+  DraftStoreError,
+  NewVersionResult,
+  QuizDraftStore,
+} from "@/types/draft-store";
 import type { Orientation } from "@/types/orientation";
 import type { QuizDraft } from "@/types/quiz-draft";
 
@@ -26,6 +30,9 @@ export interface EditorDraftValue {
   // the status at that revision; false when the save or the change failed.
   requestReview: () => Promise<boolean>;
   withdraw: () => Promise<boolean>;
+  // Replaces the published quiz the draft was read from with it, as its new
+  // version: the pending save first; the result says where it went.
+  publishNewVersion: (reason: string) => Promise<NewVersionResult>;
   store: QuizDraftStore;
 }
 

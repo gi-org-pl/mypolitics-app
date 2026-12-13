@@ -985,4 +985,76 @@ describe("createSurveyApiRemote()", () => {
       });
     });
   });
+
+  describe("versionTarget()", () => {
+    const reviewOf = (ownerAccountId: string | null) =>
+      createApiReply(200, {
+        ...owned("live", "PUBLISHED"),
+        type: "COMMUNITY",
+        tags: [],
+        ownerAccountId,
+        previousVersionId: null,
+      });
+
+    it("is the published quiz an admin session can take", async () => {
+      const { remote } = setup({
+        "GET /v1/account/me": createApiReply(200, {
+          ...ACCOUNT,
+          roles: ["ADMIN"],
+        }),
+        "GET /v1/survey/live/review": reviewOf(null),
+      });
+
+      await expect(remote.versionTarget("live")).resolves.toEqual({
+        surveyId: "live",
+        needsOwner: true,
+        publishes: false,
+      });
+    });
+
+    it.each([
+      ["a creator", createApiReply(200, ACCOUNT)],
+      ["no session", createApiReply(401)],
+      ["an API that cannot be reached", createApiError("ERR_NETWORK")],
+    ])("is nothing for %s", async (_, reply) => {
+      const { remote } = setup({
+        "GET /v1/account/me": reply,
+        "GET /v1/survey/live/review": reviewOf(null),
+      });
+
+      await expect(remote.versionTarget("live")).resolves.toBeUndefined();
+    });
+  });
+
+  describe("publishVersion()", () => {
+    it.each([
+      ["no session", createApiReply(401), "signed-out"],
+      ["a creator", createApiReply(200, ACCOUNT), "forbidden"],
+    ])("refuses %s before any write", async (_, reply, error) => {
+      const { remote, routesCalled } = setup({ "GET /v1/account/me": reply });
+
+      await expect(
+        remote.publishVersion(createTestDraft(), "live", "Powód"),
+      ).resolves.toEqual({ ok: false, error });
+      expect(routesCalled()).toEqual(["GET /v1/account/me"]);
+    });
+
+    it("asks an admin session's quiz first, and stops when it changed", async () => {
+      const { remote, routesCalled } = setup({
+        "GET /v1/account/me": createApiReply(200, {
+          ...ACCOUNT,
+          roles: ["ADMIN"],
+        }),
+        "GET /v1/survey/live/review": createApiReply(404),
+      });
+
+      await expect(
+        remote.publishVersion(createTestDraft(), "live", "Powód"),
+      ).resolves.toEqual({ ok: false, error: "source-changed" });
+      expect(routesCalled()).toEqual([
+        "GET /v1/account/me",
+        "GET /v1/survey/live/review",
+      ]);
+    });
+  });
 });

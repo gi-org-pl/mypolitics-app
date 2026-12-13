@@ -1,9 +1,9 @@
 import type { AxiosInstance } from "axios";
-
 import {
   EDITABLE_PUBLICATION_STATUSES,
   PUBLICATION_STATUSES_BY_API_STATUS as STATUSES,
 } from "@/constants/draft-store";
+import type { getSurvey } from "@/services/api/client/getSurvey";
 import { getCurrentAccount } from "@/services/auth/client/getCurrentAccount";
 import { toSurveyPayload } from "@/services/draft-store/utils/api-publish/toSurveyPayload";
 import { withoutImages } from "@/services/draft-store/utils/api-publish/withoutImages";
@@ -11,6 +11,8 @@ import { needsNewSurvey } from "@/services/draft-store/utils/api-remote/needsNew
 import { toRemoteError } from "@/services/draft-store/utils/api-remote/toRemoteError";
 import { updateSurveyCopy } from "@/services/draft-store/utils/api-remote/updateSurveyCopy";
 import { writeSurveyCopy } from "@/services/draft-store/utils/api-remote/writeSurveyCopy";
+import { publishVersion } from "@/services/draft-store/utils/api-version/publishVersion";
+import { readVersionTarget } from "@/services/draft-store/utils/api-version/readVersionTarget";
 import { readReviewStatuses } from "@/services/draft-store/utils/publication/readReviewStatuses";
 import { changeQuizStatus } from "@/services/owner-quizzes/client/changeQuizStatus";
 import { deleteQuiz } from "@/services/owner-quizzes/client/deleteQuiz";
@@ -51,9 +53,12 @@ const fail = (
 // except that the API gives its new survey no owner: the survey is then read
 // by its id, not from the account's list, and the moderation panel is where
 // it is found. The logo and the banner go to the API only from an admin.
+// An admin session can also replace a published quiz with a draft read from
+// it, as its new version (`publishVersion`).
 export const createSurveyApiRemote = (
   http: AxiosInstance,
   createId: () => string = createDraftId,
+  read?: typeof getSurvey, // how a quiz is read back from the API
 ): DraftRemote => ({
   publish: async (draft, link) => {
     const account = await getCurrentAccount(http).catch(() => null);
@@ -172,5 +177,25 @@ export const createSurveyApiRemote = (
       return { ok: true, value: undefined };
 
     return fail(CHANGE_ERRORS[removed.error]);
+  },
+
+  versionTarget: async (sourceSurveyId) => {
+    const account = await getCurrentAccount(http).catch(() => null);
+
+    return account
+      ? readVersionTarget(http, account, sourceSurveyId).catch(() => undefined)
+      : undefined;
+  },
+
+  publishVersion: async (draft, sourceSurveyId, reason) => {
+    const account = await getCurrentAccount(http).catch(() => null);
+
+    if (!account) return fail("signed-out");
+    if (!hasAdminSession(account)) return fail("forbidden");
+
+    return publishVersion(http, account, draft, sourceSurveyId, reason, {
+      createId,
+      read,
+    }).catch((error: unknown) => fail(toRemoteError(error)));
   },
 });

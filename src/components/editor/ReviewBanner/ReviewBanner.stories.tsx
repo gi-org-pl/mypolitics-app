@@ -34,6 +34,13 @@ export const WaitingInTheModerationPanel: Story = {
   },
 };
 
+export const PublishedFromHere: Story = {
+  args: {
+    status: "approved",
+    moderationPath: "/admin/quizzes/1d4c6b8a-0103-4e2f-9a3b-5c7d9e1f2a3b",
+  },
+};
+
 export const ReviewNote: Story = {
   args: {
     status: "draft",

@@ -540,6 +540,120 @@ describe("useDraftAutosave()", () => {
     });
   });
 
+  describe("publishNewVersion()", () => {
+    const withVersion = (
+      store: ReturnType<typeof createMemoryDraftStore>,
+      status: "approved" | "in_review",
+    ) => ({
+      ...store,
+      publishNewVersion: vi.fn(async (id: string, revision: number) => {
+        const result = await store.requestReview(id, revision);
+
+        return result.ok
+          ? { ...result, surveyId: "v2", status }
+          : { ok: false as const, error: result.error };
+      }),
+    });
+
+    it.each([
+      ["approved", "approved"],
+      ["in_review", "in_review"],
+    ] as const)(
+      "saves first, then gives a version %s the draft status %s",
+      async (status, expected) => {
+        const store = createMemoryDraftStore();
+
+        await store.create(createTestDraft());
+        const versioned = withVersion(store, status);
+        const hook = renderHook(() =>
+          useDraftAutosave(versioned, createTestDraft()),
+        );
+
+        act(() => {
+          hook.result.current.apply(retitle("Nowa wersja"));
+        });
+
+        let result: Awaited<
+          ReturnType<typeof hook.result.current.publishNewVersion>
+        > = { ok: false, error: "remote" };
+        await act(async () => {
+          result = await hook.result.current.publishNewVersion("Powód");
+        });
+
+        expect(result).toMatchObject({ ok: true, surveyId: "v2", status });
+        expect(versioned.publishNewVersion).toHaveBeenCalledWith(
+          DRAFT_ID,
+          1,
+          "Powód",
+        );
+        expect(await storedTitle(store)).toBe("Nowa wersja");
+        expect(hook.result.current.draft.status).toBe(expected);
+        expect(hook.result.current.status).toBe("saved");
+      },
+    );
+
+    it("gives the refusal back and leaves the draft as it was", async () => {
+      const store = createMemoryDraftStore();
+
+      await store.create(createTestDraft());
+      const refusing = {
+        ...store,
+        publishNewVersion: async () => ({
+          ok: false as const,
+          error: "source-changed" as const,
+        }),
+      };
+      const hook = renderHook(() =>
+        useDraftAutosave(refusing, createTestDraft()),
+      );
+
+      let result: unknown;
+      await act(async () => {
+        result = await hook.result.current.publishNewVersion("Powód");
+      });
+
+      expect(result).toEqual({ ok: false, error: "source-changed" });
+      expect(hook.result.current.draft.status).toBe("draft");
+    });
+
+    it("refuses with a store that cannot make versions", async () => {
+      const { hook } = await setup();
+
+      let result: unknown;
+      await act(async () => {
+        result = await hook.result.current.publishNewVersion("Powód");
+      });
+
+      expect(result).toEqual({ ok: false, error: "remote" });
+    });
+
+    it("refuses when the pending save fails", async () => {
+      const store = createMemoryDraftStore();
+
+      await store.create(createTestDraft());
+      const failing = {
+        ...store,
+        save: async () => ({ ok: false as const, error: "storage" as const }),
+        publishNewVersion: vi.fn(),
+      };
+      const hook = renderHook(() =>
+        useDraftAutosave(failing, createTestDraft()),
+      );
+
+      act(() => {
+        hook.result.current.apply(retitle("Nowa wersja"));
+      });
+
+      let result: unknown;
+      await act(async () => {
+        result = await hook.result.current.publishNewVersion("Powód");
+      });
+
+      expect(result).toEqual({ ok: false, error: "storage" });
+      expect(failing.publishNewVersion).not.toHaveBeenCalled();
+    });
+  });
+
   describe("when the API does not take a send or a withdrawal", () => {
     const refuseWith = (
       store: ReturnType<typeof createMemoryDraftStore>,

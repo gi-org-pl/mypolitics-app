@@ -42,6 +42,21 @@ describe("<ReviewBanner />", () => {
     });
   });
 
+  describe("given an admin session's quiz published from the editor", () => {
+    it("says it is published and links to it in the moderation panel", () => {
+      renderWithI18n(
+        <MemoryRouter>
+          <ReviewBanner status="approved" moderationPath="/admin/quizzes/v2" />
+        </MemoryRouter>,
+      );
+
+      expect(screen.getByText("Quiz opublikowany")).toBeVisible();
+      expect(
+        screen.getByRole("link", { name: "Otwórz w panelu moderacji" }),
+      ).toHaveAttribute("href", "/admin/quizzes/v2");
+    });
+  });
+
   describe("given a draft with a review note", () => {
     it("shows the note", () => {
       renderWithI18n(<ReviewBanner status="draft" note="Popraw pytanie 2" />);

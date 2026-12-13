@@ -16,5 +16,7 @@ export interface AdminQuizReviewProps {
   slugs: Omit<AdminQuizSlugsProps, "title">; // the addresses and their saving
   onRetry: () => void;
   onOpen: (dialog: AdminQuizDialog) => void;
+  onOpenInEditor?: () => void; // an admin opens the quiz in the editor
+  isOpeningInEditor?: boolean;
   onToggleTag: (tag: string) => void;
 }

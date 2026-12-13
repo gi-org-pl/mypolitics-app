@@ -103,4 +103,67 @@ describe("<SubmitForReview />", () => {
       expect(screen.queryByRole("button")).toBeNull();
     });
   });
+
+  describe("given a draft read from a published quiz the session can replace", () => {
+    const versionTarget = {
+      surveyId: "live",
+      needsOwner: true,
+      publishes: true,
+    };
+
+    it("offers saving it as a new quiz - the send - in place of the send", async () => {
+      const { onRequestReview } = renderSubmit({
+        versionTarget,
+        onPublishVersion: vi.fn(),
+      });
+
+      expect(
+        screen.queryByRole("button", { name: "Wyślij do sprawdzenia" }),
+      ).toBeNull();
+      fireEvent.click(
+        screen.getByRole("button", { name: "Zapisz jako nowy quiz" }),
+      );
+      expect(screen.getByText("Wysłać quiz do sprawdzenia?")).toBeVisible();
+      await act(async () => {
+        fireEvent.click(
+          screen.getByRole("button", { name: "Wyślij do sprawdzenia" }),
+        );
+      });
+
+      expect(onRequestReview).toHaveBeenCalledTimes(1);
+    });
+
+    it("opens the dialog of the new version, which publishes with the reason", async () => {
+      const onPublishVersion = vi.fn(async () => ({
+        ok: true as const,
+        revision: 2,
+        surveyId: "v2",
+        status: "approved" as const,
+      }));
+
+      renderSubmit({ versionTarget, onPublishVersion });
+      fireEvent.click(
+        screen.getByRole("button", { name: "Opublikuj nową wersję" }),
+      );
+      fireEvent.change(screen.getByRole("textbox", { name: "Uzasadnienie" }), {
+        target: { value: "Nowe pytania" },
+      });
+      await act(async () => {
+        fireEvent.click(screen.getByRole("button", { name: "Opublikuj" }));
+      });
+
+      expect(onPublishVersion).toHaveBeenCalledWith("Nowe pytania");
+    });
+
+    it("shows only the send without a way to publish the version", () => {
+      renderSubmit({ versionTarget });
+
+      expect(
+        screen.getByRole("button", { name: "Wyślij do sprawdzenia" }),
+      ).toBeVisible();
+      expect(
+        screen.queryByRole("button", { name: "Opublikuj nową wersję" }),
+      ).toBeNull();
+    });
+  });
 });

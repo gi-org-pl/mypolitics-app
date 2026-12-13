@@ -14,7 +14,9 @@ import { useAdminQuiz } from "@/utils/admin/quizzes/useAdminQuiz";
 import { useAdminQuizActions } from "@/utils/admin/quizzes/useAdminQuizActions";
 import { useAdminQuizSlugs } from "@/utils/admin/quizzes/useAdminQuizSlugs";
 import { useAdminQuizTags } from "@/utils/admin/quizzes/useAdminQuizTags";
+import { useOpenInEditor } from "@/utils/admin/quizzes/useOpenInEditor";
 import { getPageMeta } from "@/utils/document/getPageMeta";
+import { isEditorEnabled } from "@/utils/editor/isEditorEnabled";
 
 export const meta = ({ matches, params }: MetaArgs) =>
   getPageMeta(
@@ -28,7 +30,9 @@ export const meta = ({ matches, params }: MetaArgs) =>
 
 // The review of one quiz at /admin/quizzes/:surveyId: the quiz in the
 // language of the page, its moves and their dialogs, its tags, its
-// addresses, and assigning its author for an admin. A move done changes the
+// addresses, and for an admin assigning its author and opening the quiz in
+// the editor (in a build that has it), where it can be saved as a new quiz
+// or published as the quiz's new version. A move done changes the
 // status in place; one refused because the quiz changed meanwhile reads the
 // quiz again. A reading or a save of the tags or the addresses the API
 // refuses (the session ended, the role was taken away) goes to the guard of
@@ -53,6 +57,8 @@ export default function AdminQuizRoute() {
     surveyId,
     quiz.state.kind === "ready" ? quiz.state.details.slugs : undefined,
   );
+  const editor = useOpenInEditor(surveyId);
+  const canOpenInEditor = canAssignOwner && isEditorEnabled();
   const { dialog } = actions;
 
   useAdminRefusal(
@@ -65,7 +71,7 @@ export default function AdminQuizRoute() {
     <>
       <AdminQuizReview
         state={quiz.state}
-        notice={actions.notice}
+        notice={editor.isFailed ? "editor-failed" : actions.notice}
         canAssignOwner={canAssignOwner}
         tags={tags.tags}
         tagsFailure={tags.failure}
@@ -77,6 +83,8 @@ export default function AdminQuizRoute() {
         }}
         onRetry={quiz.reload}
         onOpen={actions.open}
+        onOpenInEditor={canOpenInEditor ? () => void editor.open() : undefined}
+        isOpeningInEditor={editor.isOpening}
         onToggleTag={tags.toggle}
       />
       {dialog && dialog !== "owner" && (

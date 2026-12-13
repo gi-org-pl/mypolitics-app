@@ -75,6 +75,8 @@ export const EditorShell = ({ panels }: EditorShellProps) => {
             blockingCount={shell.blockingCount}
             onRequestReview={shell.requestReview}
             onWithdraw={shell.withdraw}
+            versionTarget={shell.versionTarget}
+            onPublishVersion={shell.publishNewVersion}
           />
         </div>
       </section>
