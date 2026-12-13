@@ -21,7 +21,7 @@ describe("toAdminTagChips()", () => {
       );
       expect(chips[0]).toEqual({
         value: "elections",
-        label: QUIZ_TAGS.elections,
+        label: QUIZ_TAGS.elections.label,
         isChosen: true,
         isDisabled: false,
       });

@@ -18,6 +18,7 @@ export function SurveyAnswer({
   isSelected = false,
   shortcut,
   isShortcutShown = false,
+  icon,
   radio,
 }: SurveyAnswerProps) {
   const {
@@ -99,16 +100,21 @@ export function SurveyAnswer({
 
       <span
         ref={iconRef}
-        className="relative z-10 flex h-6 w-6 shrink-0 items-center justify-center"
+        className={twMerge(
+          "relative z-10 flex h-6 w-6 shrink-0 items-center justify-center",
+          icon !== undefined && "-my-1 size-8",
+        )}
       >
-        <img
-          src={iconName}
-          alt=""
-          className={twMerge(
-            `h-6 w-6 ${DISABLED_FADE_CLASS_NAME}`,
-            isDisabled && "opacity-50 saturate-0",
-          )}
-        />
+        {icon ?? (
+          <img
+            src={iconName}
+            alt=""
+            className={twMerge(
+              `h-6 w-6 ${DISABLED_FADE_CLASS_NAME}`,
+              isDisabled && "opacity-50 saturate-0",
+            )}
+          />
+        )}
       </span>
       <span
         className={twMerge(
