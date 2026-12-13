@@ -158,7 +158,6 @@ describe("createPublishingDraftStore()", () => {
       ["forbidden", "remote"],
       ["language", "unsupported-language"],
       ["signed-out", "signed-out"],
-      ["admin", "admin-account"],
       ["in-use", "in-use"],
     ] as const)(
       "answers %s as %s and leaves the draft a draft",
@@ -394,6 +393,30 @@ describe("createPublishingDraftStore()", () => {
     });
   });
 
+  describe("readPublication()", () => {
+    it("gives the copy of a sent draft as this browser knows it", async () => {
+      const { store, remote, map } = await setup({ isSent: true });
+      map.set(DRAFT_ID, link({ surveyId: "s1", status: "in_review" }));
+
+      await expect(store.readPublication?.(DRAFT_ID)).resolves.toEqual({
+        surveyId: "s1",
+        isPublic: false,
+        status: "in_review",
+      });
+      expect(remote.statuses).not.toHaveBeenCalled();
+    });
+
+    it("gives nothing for a draft never sent, or a link that cannot be read", async () => {
+      const { store, links } = await setup();
+
+      await expect(store.readPublication?.(DRAFT_ID)).resolves.toBeUndefined();
+
+      links.get.mockRejectedValue(new Error("storage"));
+
+      await expect(store.readPublication?.(DRAFT_ID)).resolves.toBeUndefined();
+    });
+  });
+
   describe("list()", () => {
     it("does not ask the API when no draft was sent", async () => {
       const { store, remote } = await setup();
@@ -405,12 +428,13 @@ describe("createPublishingDraftStore()", () => {
       expect(remote.statuses).not.toHaveBeenCalled();
     });
 
-    it("shows the copy of a sent draft", async () => {
-      const { store, map } = await setup({ isSent: true });
+    it("shows the copy of a sent draft, asking for the status of that copy", async () => {
+      const { store, remote, map } = await setup({ isSent: true });
       map.set(DRAFT_ID, link({ surveyId: "s1" }));
 
       const [summary] = await store.list();
 
+      expect(remote.statuses).toHaveBeenCalledWith(["s1"]);
       expect(summary).toMatchObject({
         status: "in_review",
         publication: { surveyId: "s1", isPublic: false },

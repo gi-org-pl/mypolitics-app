@@ -185,23 +185,72 @@ describe("createSurveyApiRemote()", () => {
       },
     };
 
-    it("is refused as admin for a draft with no copy, and no survey is made", async () => {
-      const { remote, routesCalled } = setup(admin);
+    // An admin session's new survey has no owner: the API's review read
+    // finds it, the account's list does not.
+    const ownerless = (status = "DRAFT") =>
+      createApiReply(200, {
+        ...owned("api-1", status),
+        type: "COMMUNITY",
+        tags: [],
+        ownerAccountId: null,
+        previousVersionId: null,
+      });
+
+    it("sends a draft with no copy as a new survey with no owner, with the logo and the banner", async () => {
+      vi.mocked(toSurveyPayload).mockReturnValue({
+        ok: true,
+        payload: WITH_IMAGES,
+      });
+      const { remote, requests, routesCalled } = setup({
+        ...admin,
+        "GET /v1/account/me/surveys": createApiReply(200, []),
+        "GET /v1/survey/api-1/review": ownerless(),
+      });
+
+      await expect(remote.publish(createTestDraft())).resolves.toMatchObject({
+        ok: true,
+        value: { surveyId: "api-1", status: "in_review" },
+      });
+      expect(routesCalled()).toEqual([
+        "GET /v1/account/me",
+        "POST /v1/survey",
+        "GET /v1/survey/api-1/review",
+        "POST /v1/survey/api-1/axis",
+        "POST /v1/survey/api-1/result-sections",
+        "PUT /v1/survey/api-1/status",
+      ]);
+      expect(
+        requests.find(({ route }) => route === "POST /v1/survey")?.body,
+      ).toMatchObject({ logoUrl: "https://cdn.example.com/logo.png" });
+    });
+
+    it("writes nothing more to a new survey that is not a draft", async () => {
+      const { remote, routesCalled } = setup({
+        ...admin,
+        "GET /v1/survey/api-1/review": ownerless("PUBLISHED"),
+      });
 
       await expect(remote.publish(createTestDraft())).resolves.toMatchObject({
         ok: false,
-        error: "admin",
+        error: "refused",
+        link: { surveyId: "api-1", sent: null },
       });
-      expect(routesCalled()).not.toContain("POST /v1/survey");
+      expect(routesCalled()).not.toContain("POST /v1/survey/api-1/axis");
     });
 
-    it("is refused as admin when the copy cannot take the change in place", async () => {
-      const { remote, routesCalled } = setup(admin);
+    it("sends a new survey when the copy cannot take the change in place", async () => {
+      const { remote, routesCalled } = setup({
+        ...admin,
+        "GET /v1/survey/api-1/review": ownerless(),
+      });
 
       await expect(
-        remote.publish(createTestDraft(), sentLink({ status: "in_review" })),
-      ).resolves.toMatchObject({ ok: false, error: "admin" });
-      expect(routesCalled()).toEqual(["GET /v1/account/me"]);
+        remote.publish(createTestDraft(), sentLink({ status: "approved" })),
+      ).resolves.toMatchObject({
+        ok: true,
+        value: { surveyId: "api-1", orphanedSurveyIds: ["api-old"] },
+      });
+      expect(routesCalled()).toContain("POST /v1/survey");
     });
 
     it("updates a copy in place, with the logo and the banner", async () => {
@@ -783,7 +832,7 @@ describe("createSurveyApiRemote()", () => {
         ]),
       });
 
-      await expect(remote.statuses()).resolves.toEqual({
+      await expect(remote.statuses(["a"])).resolves.toEqual({
         ok: true,
         value: [
           {
@@ -837,11 +886,23 @@ describe("createSurveyApiRemote()", () => {
         "GET /v1/account/me/surveys": createApiReply(401),
       });
 
-      await expect(remote.statuses()).resolves.toEqual({
+      await expect(remote.statuses(["a"])).resolves.toEqual({
         ok: false,
         error: "signed-out",
         link: undefined,
       });
+    });
+
+    it("is signed-out when the session cannot be read as signed in", async () => {
+      const { remote, routesCalled } = setup({
+        "GET /v1/account/me": createApiReply(401),
+      });
+
+      await expect(remote.statuses(["a"])).resolves.toMatchObject({
+        ok: false,
+        error: "signed-out",
+      });
+      expect(routesCalled()).toEqual(["GET /v1/account/me"]);
     });
 
     it("is unreachable when the API cannot be reached", async () => {
@@ -849,7 +910,76 @@ describe("createSurveyApiRemote()", () => {
         "GET /v1/account/me/surveys": createApiError("ERR_NETWORK"),
       });
 
-      await expect(remote.statuses()).resolves.toMatchObject({
+      await expect(remote.statuses(["a"])).resolves.toMatchObject({
+        ok: false,
+        error: "unreachable",
+      });
+    });
+  });
+
+  describe("statuses() given an admin session", () => {
+    const admin = {
+      "GET /v1/account/me": createApiReply(200, {
+        ...ACCOUNT,
+        roles: ["CREATOR", "ADMIN"],
+      }),
+    };
+    const review = (id: string, status: string, reviewNote: string | null) =>
+      createApiReply(200, {
+        ...owned(id, status, { reviewNote }),
+        type: "COMMUNITY",
+        tags: [],
+        ownerAccountId: null,
+        previousVersionId: null,
+      });
+
+    it("reads each copy by its id, the ones with no owner too", async () => {
+      const { remote, routesCalled } = setup({
+        ...admin,
+        "GET /v1/survey/a/review": review("a", "READY_FOR_REVIEW", null),
+        "GET /v1/survey/b/review": review("b", "BACK_FOR_FIXES", "Popraw."),
+        "GET /v1/survey/gone/review": createApiReply(404),
+      });
+
+      await expect(remote.statuses(["a", "b", "gone"])).resolves.toEqual({
+        ok: true,
+        value: [
+          {
+            surveyId: "a",
+            status: "in_review",
+            isPublic: false,
+            reviewNote: undefined,
+          },
+          {
+            surveyId: "b",
+            status: "back_for_fixes",
+            isPublic: false,
+            reviewNote: "Popraw.",
+          },
+        ],
+      });
+      expect(routesCalled()).not.toContain("GET /v1/account/me/surveys");
+    });
+
+    it("is signed-out when the session ended", async () => {
+      const { remote } = setup({
+        ...admin,
+        "GET /v1/survey/a/review": createApiReply(401),
+      });
+
+      await expect(remote.statuses(["a"])).resolves.toMatchObject({
+        ok: false,
+        error: "signed-out",
+      });
+    });
+
+    it("is unreachable when a copy cannot be read", async () => {
+      const { remote } = setup({
+        ...admin,
+        "GET /v1/survey/a/review": createApiError("ERR_NETWORK"),
+      });
+
+      await expect(remote.statuses(["a"])).resolves.toMatchObject({
         ok: false,
         error: "unreachable",
       });

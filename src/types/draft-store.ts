@@ -26,7 +26,6 @@ export type DraftStoreError =
   | "remote" // the API did not take the change: the draft stays as it was
   | "unsupported-language" // a language the API does not have yet
   | "signed-out" // a send for review needs an account
-  | "admin-account" // an admin's account does not send quizzes for review
   | "in-use"; // the API still uses an orientation or a category the draft removed
 
 export type DraftStoreResult =
@@ -53,6 +52,10 @@ export interface QuizDraftStore {
   // still edit (a new version of a published quiz): a send updates that
   // survey. Only the store that talks to the API has it.
   createLinked?(draft: QuizDraft, surveyId: string): Promise<DraftStoreResult>;
+  // The copy of a sent draft on the API, as this browser last knew it;
+  // nothing for a draft never sent. Only the store that talks to the API has
+  // it.
+  readPublication?(id: string): Promise<DraftSummary["publication"]>;
   save(draft: QuizDraft, expectedRevision: number): Promise<DraftStoreResult>;
   remove(id: string): Promise<void>; // removes the draft's assets too
   requestReview(

@@ -1,4 +1,5 @@
 import { screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router";
 import { describe, expect, it } from "vitest";
 
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
@@ -18,6 +19,26 @@ describe("<ReviewBanner />", () => {
         screen.getByText("Czeka na sprawdzenie. Edycja wróci po wycofaniu."),
       ).toHaveClass("md:hidden");
       expect(screen.queryByText("Stara uwaga")).toBeNull();
+    });
+  });
+
+  describe("given an admin session's quiz waiting for review", () => {
+    it("links to the quiz in the moderation panel instead of explaining the review", () => {
+      renderWithI18n(
+        <MemoryRouter>
+          <ReviewBanner status="in_review" moderationPath="/admin/quizzes/s1" />
+        </MemoryRouter>,
+      );
+
+      expect(
+        screen.getByRole("link", { name: "Otwórz w panelu moderacji" }),
+      ).toHaveAttribute("href", "/admin/quizzes/s1");
+      expect(screen.getByText("Quiz czeka na sprawdzenie")).not.toHaveClass(
+        "hidden",
+      );
+      expect(
+        screen.queryByText("Czeka na sprawdzenie. Edycja wróci po wycofaniu."),
+      ).toBeNull();
     });
   });
 

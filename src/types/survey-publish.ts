@@ -137,7 +137,6 @@ export interface PublicationLinks {
 
 export type RemoteError =
   | "signed-out" // no session, or the account could not be read
-  | "admin" // the editor never writes surveys as an admin (see the remote)
   | "forbidden" // the API refuses this account (403)
   | "language" // the quiz has a language the API does not have
   | "not-draft" // the API copy is not in the status the change starts from
@@ -164,6 +163,9 @@ export interface DraftRemote {
     link?: PublicationLink,
   ): Promise<RemoteResult<PublicationLink>>; // write or update the copy, then READY_FOR_REVIEW
   withdraw(link: PublicationLink): Promise<RemoteResult<PublicationLink>>; // READY_FOR_REVIEW -> DRAFT
-  statuses(): Promise<RemoteResult<RemoteStatus[]>>; // the account's surveys
+  // The statuses of the given copies the session can read: the account's
+  // own surveys, and for an admin session also the copies it sent without
+  // an owner.
+  statuses(surveyIds: string[]): Promise<RemoteResult<RemoteStatus[]>>;
   remove(link: PublicationLink): Promise<RemoteResult<void>>; // a copy that is a draft or sent back
 }

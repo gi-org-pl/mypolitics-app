@@ -544,18 +544,13 @@ describe("useDraftAutosave()", () => {
     const refuseWith = (
       store: ReturnType<typeof createMemoryDraftStore>,
       action: "requestReview" | "withdraw",
-      error: "remote" | "unsupported-language" | "signed-out" | "admin-account",
+      error: "remote" | "unsupported-language" | "signed-out",
     ) => ({
       ...store,
       [action]: () => Promise.resolve({ ok: false as const, error }),
     });
 
-    it.each([
-      "remote",
-      "unsupported-language",
-      "signed-out",
-      "admin-account",
-    ] as const)(
+    it.each(["remote", "unsupported-language", "signed-out"] as const)(
       "keeps the draft saved and gives %s as the reason for a send",
       async (error) => {
         const store = createMemoryDraftStore();

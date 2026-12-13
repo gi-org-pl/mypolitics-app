@@ -81,6 +81,7 @@ export const EditorShell = ({ panels }: EditorShellProps) => {
       <ReviewBanner
         status={shell.draft.status}
         note={shell.draft.review?.note}
+        moderationPath={shell.moderationPath}
       />
       <EditorLocalNotice onExport={shell.exportDraft} />
       <EditorTabs

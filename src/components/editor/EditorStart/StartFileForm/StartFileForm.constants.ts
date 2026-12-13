@@ -23,7 +23,6 @@ export const FILE_ERROR_MESSAGES: Record<DraftImportError, MessageDescriptor> =
     remote: UNREADABLE,
     "unsupported-language": UNREADABLE,
     "signed-out": UNREADABLE,
-    "admin-account": UNREADABLE,
     "in-use": UNREADABLE,
   };
 

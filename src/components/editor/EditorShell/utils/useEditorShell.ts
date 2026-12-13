@@ -11,6 +11,7 @@ import { isReadyToSend } from "@/utils/quiz-draft/validation/isReadyToSend";
 import { validateQuizDraft } from "@/utils/quiz-draft/validation/validateQuizDraft";
 
 import { useIssueJump } from "./useIssueJump";
+import { useModerationPath } from "./useModerationPath";
 
 // Everything the shell shows about the open draft, derived from it on every
 // change, and what its controls do.
@@ -24,12 +25,14 @@ export const useEditorShell = () => {
     reload,
     requestReview,
     withdraw,
+    store,
   } = useEditorDraft();
   const exportDraft = useExportDraft();
   const [tab, setTab] = useEditorTab();
   const { jump, pending } = useIssueJump(tab, setTab);
   const issues = useMemo(() => validateQuizDraft(draft), [draft]);
   const lang = draft.languages.default;
+  const moderationPath = useModerationPath(store, draft.id, draft.status);
 
   return {
     draft,
@@ -44,6 +47,7 @@ export const useEditorShell = () => {
     isReadOnly: draft.status !== "draft",
     saveStatus: status,
     error,
+    moderationPath,
     title: readCopy(draft.copies, "title", lang, lang) ?? "",
     rename: (title: string) =>
       apply((each: QuizDraft) =>

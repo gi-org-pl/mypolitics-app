@@ -1,15 +1,23 @@
 import { Trans } from "@lingui/react/macro";
+import { Link } from "react-router";
 
 import warningIcon from "@/assets/icons/warning.svg";
 import { ICON_MASK_CLASS_NAME } from "@/constants/icon";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
+import { MODERATION_LINK_CLASS_NAME } from "./ReviewBanner.constants";
 import type { ReviewBannerProps } from "./ReviewBanner.types";
 
 // Above the tabs: while the quiz waits for review, that it waits, what is
 // checked and that editing comes back after withdrawing (one short line on a
-// phone); once it is a draft again, the note the review left, until the next
-// send. Nothing otherwise.
-export const ReviewBanner = ({ status, note }: ReviewBannerProps) => {
+// phone) - or, for an admin session's send, which no account's list shows,
+// the link to the quiz in the moderation panel instead of the explanation;
+// once it is a draft again, the note the review left, until the next send.
+// Nothing otherwise.
+export const ReviewBanner = ({
+  status,
+  note,
+  moderationPath,
+}: ReviewBannerProps) => {
   const isWaiting = status === "in_review";
   const hasNote = status === "draft" && Boolean(note?.trim());
 
@@ -25,7 +33,16 @@ export const ReviewBanner = ({ status, note }: ReviewBannerProps) => {
         className={`${ICON_MASK_CLASS_NAME} mt-0.5 size-4 mask-contain text-gi-orange-hover`}
         style={getIconMaskStyle(warningIcon)}
       />
-      {isWaiting ? (
+      {isWaiting && moderationPath ? (
+        <p className="flex min-w-0 flex-col gap-0.5 text-sm leading-5">
+          <span className="text-base leading-4.75 font-bold">
+            <Trans>Quiz czeka na sprawdzenie</Trans>
+          </span>
+          <Link to={moderationPath} className={MODERATION_LINK_CLASS_NAME}>
+            <Trans>Otwórz w panelu moderacji</Trans>
+          </Link>
+        </p>
+      ) : isWaiting ? (
         <p className="flex min-w-0 flex-col gap-0.5 text-sm leading-5">
           <span className="hidden text-base leading-4.75 font-bold md:block">
             <Trans>Quiz czeka na sprawdzenie</Trans>

@@ -25,7 +25,6 @@ import { withTimeout } from "@/utils/async/withTimeout";
 const SEND_ERRORS: Partial<Record<RemoteError, DraftStoreError>> = {
   language: "unsupported-language",
   "signed-out": "signed-out", // a send needs an account
-  admin: "admin-account", // an admin's new survey would have no owner
   "in-use": "in-use", // the API copy still uses what the draft removed
 };
 
@@ -40,13 +39,13 @@ export const createPublishingDraftStore = (
   remote: DraftRemote,
   links: PublicationLinks,
 ): QuizDraftStore => {
-  // Reads the account's statuses and applies those that changed. Waits a
+  // Reads the statuses of the known copies and applies those that changed. Waits a
   // short time only: a slow API must not hold up the drafts.
   const sync = async (known: PublicationLink[]): Promise<PublicationLink[]> => {
     if (known.length === 0) return known;
 
     const statuses = await withTimeout(
-      remote.statuses(),
+      remote.statuses(known.map(({ surveyId }) => surveyId)),
       PUBLICATION_STATUS_TIMEOUT_MS,
       undefined,
     ).catch(() => undefined);
@@ -93,6 +92,18 @@ export const createPublishingDraftStore = (
         ok: false,
         error: link ? "storage" : "unsupported-language",
       };
+    },
+
+    readPublication: async (id) => {
+      const link = await readLink(id);
+
+      return (
+        link && {
+          surveyId: link.surveyId,
+          isPublic: link.isPublic,
+          status: link.status,
+        }
+      );
     },
 
     list: async () => {

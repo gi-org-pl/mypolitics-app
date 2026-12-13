@@ -2,6 +2,8 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { userEvent, within } from "storybook/test";
 import { INITIAL_VIEWPORTS } from "storybook/viewport";
 
+import { AuthSessionProvider } from "@/components/shared/AuthSessionProvider/AuthSessionProvider";
+import { createOfflineAuthClient } from "@/services/auth/client/createOfflineAuthClient";
 import type { DraftStoreError } from "@/types/draft-store";
 import type { DraftSaveStatus } from "@/types/editor";
 import type { QuizDraft, QuizDraftTab } from "@/types/quiz-draft";
@@ -100,12 +102,6 @@ export const SendSignedOut: Story = {
   ],
 };
 
-export const SendAdminAccount: Story = {
-  decorators: [
-    withDraft(createReadySampleQuiz(), "saved", "basics", "admin-account"),
-  ],
-};
-
 export const SendRefusedInUse: Story = {
   decorators: [withDraft(createReadySampleQuiz(), "saved", "basics", "in-use")],
 };
@@ -123,6 +119,51 @@ export const WithdrawFailed: Story = {
 
 export const InReview: Story = {
   decorators: [withDraft({ ...createReadySampleQuiz(), status: "in_review" })],
+};
+
+// An admin signed in with Google sent the quiz: it has no owner, and the
+// banner leads to it in the moderation panel. Fictional account and survey.
+export const InReviewSentByAnAdmin: Story = {
+  decorators: [
+    (Story) => {
+      const value = createEditorDraftValue({
+        ...createReadySampleQuiz(),
+        status: "in_review",
+      });
+
+      return (
+        <AuthSessionProvider
+          client={createOfflineAuthClient({
+            id: "story",
+            email: "ala.nowak@example.com",
+            name: "Ala Nowak",
+            language: "pl",
+            emailVerified: true,
+            signedInWith: "google",
+            termsUpToDate: true,
+            mfaEnabled: false,
+            roles: ["CREATOR", "ADMIN"],
+          })}
+        >
+          <EditorShellScene
+            value={{
+              ...value,
+              store: {
+                ...value.store,
+                readPublication: async () => ({
+                  surveyId: "5a0e7c1b-3d2f-4e6a-9b8c-0000000000f1",
+                  isPublic: false,
+                  status: "in_review",
+                }),
+              },
+            }}
+          >
+            <Story />
+          </EditorShellScene>
+        </AuthSessionProvider>
+      );
+    },
+  ],
 };
 
 export const Phone: Story = {
