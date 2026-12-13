@@ -44,7 +44,7 @@ test.describe("Feature: Finding a quiz on the home page", () => {
             .getByRole("list", { name: "Twoje odpowiedzi" })
             .getByRole("button"),
         ).toHaveText(["Temat: Historia", "Wynik: Partie", "Czas: do 10 min"]);
-        await expect(page).toHaveURL(/[?&]znajdz=history\.party\.short/);
+        await expect(page).toHaveURL(/[?&]finder=history\.party\.short/);
         await expect(
           getSection(page).getByRole("link", { name: "Polskie Lata 90." }),
         ).toBeFocused();

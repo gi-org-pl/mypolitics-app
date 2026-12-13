@@ -9,9 +9,11 @@ import type { QuizFinderAnswer, QuizFinderQuestion } from "@/types/quiz-finder";
 
 // The address parameter that holds the answers of the quiz finder on the
 // home page: the ids of the answers in the order of the questions, joined by
-// dots (`?znajdz=history.ideology.short`), so a reload or a shared link keeps
-// them.
-export const QUIZ_FINDER_PARAM = "znajdz";
+// dots (`?finder=history.ideology.short`), so a reload or a shared link keeps
+// them. Like everything in an address it is English. It is one key of its
+// own, apart from the filters of the quiz list on the same page
+// (QUIZ_FILTER_PARAMS), so an answer never narrows that list.
+export const QUIZ_FINDER_PARAM = "finder";
 
 // The separator of the answers in the address. No answer id holds it.
 export const QUIZ_FINDER_SEPARATOR = ".";

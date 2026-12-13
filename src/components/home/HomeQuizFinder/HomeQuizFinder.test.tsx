@@ -104,7 +104,7 @@ describe("<HomeQuizFinder />", () => {
 
   describe("given an address with every answer", () => {
     it("opens at the quizzes found, without taking the focus", () => {
-      renderSection("/?znajdz=elections.candidate.short");
+      renderSection("/?finder=elections.candidate.short");
 
       expect(
         screen.getByRole("link", { name: "Quiz Prezydencki 2025" }),
@@ -117,7 +117,7 @@ describe("<HomeQuizFinder />", () => {
     });
 
     it("opens a question again from its pill, and starts over from the button", () => {
-      renderSection("/?znajdz=elections.candidate.short");
+      renderSection("/?finder=elections.candidate.short");
 
       fireEvent.click(
         screen.getByRole("button", {

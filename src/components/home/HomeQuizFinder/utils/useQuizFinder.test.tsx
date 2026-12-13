@@ -38,14 +38,14 @@ describe("useQuizFinder()", () => {
 
   describe("when every question is answered", () => {
     it("writes the answers to the address, keeps other parameters and lists the quizzes found", () => {
-      const { result } = render("/?temat=history");
+      const { result } = render("/?ref=mail");
 
       act(() => result.current.answer("history"));
       act(() => result.current.answer("party"));
       act(() => result.current.answer("short"));
 
       expect(result.current.location.search).toBe(
-        "?temat=history&znajdz=history.party.short",
+        "?ref=mail&finder=history.party.short",
       );
       expect(result.current.question).toBeUndefined();
       expect(result.current.found?.[0]?.slug).toBe("polskie-lata-90");
@@ -55,7 +55,7 @@ describe("useQuizFinder()", () => {
 
   describe("given an address with every answer", () => {
     it("opens at the quizzes found", () => {
-      const { result } = render("/?znajdz=world.any.any");
+      const { result } = render("/?finder=world.any.any");
 
       expect(result.current.answers).toEqual(["world", "any", "any"]);
       expect(result.current.found?.[0]?.slug).toBe("polityka-usa");
@@ -73,7 +73,7 @@ describe("useQuizFinder()", () => {
       };
 
       renderToString(
-        <MemoryRouter initialEntries={["/?znajdz=world.any.any"]}>
+        <MemoryRouter initialEntries={["/?finder=world.any.any"]}>
           <Probe />
         </MemoryRouter>,
       );
@@ -84,7 +84,7 @@ describe("useQuizFinder()", () => {
 
   describe("when the person goes back a question and answers it again", () => {
     it("keeps the later answers and goes on to the first question not answered", () => {
-      const { result } = render("/?znajdz=history.party");
+      const { result } = render("/?finder=history.party");
 
       act(() => result.current.back());
 
@@ -108,7 +108,7 @@ describe("useQuizFinder()", () => {
 
   describe("when an answer of the summary is opened and changed", () => {
     it("goes straight back to the quizzes found", () => {
-      const { result } = render("/?znajdz=history.party.short");
+      const { result } = render("/?finder=history.party.short");
 
       act(() => result.current.edit(0));
 
@@ -118,14 +118,14 @@ describe("useQuizFinder()", () => {
 
       expect(result.current.found).toBeDefined();
       expect(result.current.location.search).toBe(
-        "?znajdz=entertainment.party.short",
+        "?finder=entertainment.party.short",
       );
     });
   });
 
   describe("when the person starts over", () => {
     it("forgets the answers, in the address too, and asks the first question", () => {
-      const { result } = render("/?znajdz=history.party.short&ref=mail");
+      const { result } = render("/?finder=history.party.short&ref=mail");
 
       act(() => result.current.restart());
 
