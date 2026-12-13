@@ -70,7 +70,7 @@ for (const viewport of PATH_VIEWPORTS) {
           .click();
       });
 
-      await test.step("Then the four steps are its answers, none counted yet", async () => {
+      await test.step("Then the four steps are its answers, none counted yet, noted in the list and not on the card", async () => {
         await expect(
           question(page).getByRole("textbox", {
             name: "Treść odpowiedzi",
@@ -79,7 +79,17 @@ for (const viewport of PATH_VIEWPORTS) {
         ).toHaveCount(4);
         await expect(
           question(page).getByText("Żadna odpowiedź nie wpływa na wynik"),
+        ).toBeHidden();
+        await expect(leftToDo(page)).toHaveAccessibleName(/^Do uzupełnienia 2/);
+        await leftToDo(page).click();
+        await expect(
+          page
+            .getByRole("dialog", { name: /^Do uzupełnienia 2/ })
+            .getByRole("button", {
+              name: "Uwaga Pytanie 4 Żadna odpowiedź nie wpływa na wynik",
+            }),
         ).toBeVisible();
+        await page.keyboard.press("Escape");
       });
 
       await test.step('When the author doubles the weight of "Zgadzam się"', async () => {
