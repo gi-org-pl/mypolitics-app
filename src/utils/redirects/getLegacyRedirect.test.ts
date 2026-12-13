@@ -39,12 +39,14 @@ describe("getLegacyRedirect()", () => {
       expect(getLegacyRedirect("/pl/quizzes/eurowyborczy2024")).toBe(
         "/quizzes/eurowyborczy-2024",
       );
+      expect(getLegacyRedirect("/quizzes/EYAL5MGNw8")).toBe(
+        "/quizzes/orientacja-seksualna",
+      );
     });
   });
 
   describe("given a quiz of the community of the legacy app, not migrated", () => {
     it.each([
-      "/quizzes/EYAL5MGNw8",
       "/quizzes/RX23vxTQBj",
       "/quizzes/TVNv5fXzVu",
       "/quizzes/3Ti-XkDf9U",

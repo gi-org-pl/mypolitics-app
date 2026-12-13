@@ -365,17 +365,17 @@ export const TEMPORARY_ORIENTATION_ICONS: Record<string, QuizBundleIcons> = {
   // orientation as an ideology (an axis pole) and as a party (the ranking).
   "orientacja-seksualna": {
     IDEOLOGY: {
-      homoseksualizm: "fa-rainbow",
-      heteroseksualizm: "fa-venus-mars",
-      biseksualizm: "fa-right-left",
-      aseksualizm: "fa-heart",
+      Homoseksualizm: "fa-rainbow",
+      Heteroseksualizm: "fa-venus-mars",
+      Biseksualizm: "fa-right-left",
+      Aseksualizm: "fa-heart",
       "Super Straight": "fa-arrow-up",
     },
     PARTY: {
-      homoseksualizm: "fa-rainbow",
-      heteroseksualizm: "fa-venus-mars",
-      biseksualizm: "fa-right-left",
-      aseksualizm: "fa-heart",
+      Homoseksualizm: "fa-rainbow",
+      Heteroseksualizm: "fa-venus-mars",
+      Biseksualizm: "fa-right-left",
+      Aseksualizm: "fa-heart",
     },
   },
 };
