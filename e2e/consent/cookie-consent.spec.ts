@@ -134,7 +134,7 @@ test.describe("Feature: Cookie consent", () => {
     });
 
     await test.step("Then the policy is open at its cookies section, and the question waits", async () => {
-      await expect(page).toHaveURL("/privacy#uzywane-pliki-cookies");
+      await expect(page).toHaveURL("/privacy#cookies-used");
       await expect(getDialog(page, QUESTION)).toBeHidden();
       await expect(
         page.getByRole("heading", { name: "Używane pliki cookies" }),
@@ -169,7 +169,7 @@ test.describe("Feature: Cookie consent", () => {
     });
 
     await test.step("Then the policy is open at its cookies section, with no dialog over it", async () => {
-      await expect(page).toHaveURL("/privacy#uzywane-pliki-cookies");
+      await expect(page).toHaveURL("/privacy#cookies-used");
       await expect(preferences).toBeHidden();
       await expect(getDialog(page, QUESTION)).toBeHidden();
     });

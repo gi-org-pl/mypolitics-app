@@ -49,11 +49,7 @@ describe("<LegalDocument />", () => {
         within(contents)
           .getAllByRole("link", { hidden: true })
           .map((link) => link.getAttribute("href")),
-      ).toEqual([
-        "/#cele-przetwarzania-danych",
-        "/#szczegoly",
-        "/#uzywane-pliki-cookies",
-      ]);
+      ).toEqual(["/#purposes-of-processing", "/#szczegoly", "/#cookies-used"]);
     });
 
     it("renders the body, then the versions, the other documents and the contact", () => {
@@ -67,7 +63,7 @@ describe("<LegalDocument />", () => {
           level: 2,
           name: "Używane pliki cookies",
         }),
-      ).toHaveAttribute("id", "uzywane-pliki-cookies");
+      ).toHaveAttribute("id", "cookies-used");
     });
 
     it("links the other two documents, not this one", () => {
@@ -85,7 +81,7 @@ describe("<LegalDocument />", () => {
     it("marks the full text as the target of the link that skips the summary", () => {
       const { container } = renderDocument();
 
-      const text = container.querySelector("#pelna-tresc");
+      const text = container.querySelector("#full-text");
 
       expect(text).toHaveAttribute("tabindex", "-1");
       expect(text).toHaveTextContent("Spis treści");
@@ -110,13 +106,13 @@ describe("<LegalDocument />", () => {
       const scrollIntoView = vi.fn();
 
       Element.prototype.scrollIntoView = scrollIntoView;
-      window.history.replaceState(null, "", "/privacy#uzywane-pliki-cookies");
+      window.history.replaceState(null, "", "/privacy#cookies-used");
       renderDocument();
 
       expect(scrollIntoView).toHaveBeenCalledTimes(1);
       expect(scrollIntoView.mock.contexts[0]).toHaveAttribute(
         "id",
-        "uzywane-pliki-cookies",
+        "cookies-used",
       );
     });
   });

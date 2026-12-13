@@ -14,7 +14,7 @@ const renderItem = () =>
           icon="rights"
           heading="Twoje prawa"
           text="Możesz żądać dostępu do danych."
-          section="prawa-uzytkownika"
+          section="user-rights"
           sectionTitle="Prawa użytkownika"
         />
       </ul>
@@ -39,7 +39,7 @@ describe("<LegalSummaryItem />", () => {
 
       expect(
         screen.getByRole("link", { name: "Prawa użytkownika" }),
-      ).toHaveAttribute("href", "/#prawa-uzytkownika");
+      ).toHaveAttribute("href", "/#user-rights");
     });
 
     it("shows keyboard focus on the link as the shared outline", () => {

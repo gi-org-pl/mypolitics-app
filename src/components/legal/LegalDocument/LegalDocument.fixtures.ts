@@ -16,20 +16,20 @@ export const LEGAL_DOCUMENT: LegalDocumentData = {
   summary: [],
   html: [
     "<p>Wstęp dokumentu.</p>",
-    '<h2 id="cele-przetwarzania-danych">Cele przetwarzania danych</h2>',
+    '<h2 id="purposes-of-processing">Cele przetwarzania danych</h2>',
     "<ul><li>pierwszy cel</li><li>drugi cel</li></ul>",
     '<h3 id="szczegoly">Szczegóły</h3>',
     "<table><thead><tr><th>Cel</th><th>Przykład</th></tr></thead><tbody><tr><td>Konto</td><td>Logowanie</td></tr></tbody></table>",
-    '<h2 id="uzywane-pliki-cookies">Używane pliki cookies</h2>',
+    '<h2 id="cookies-used">Używane pliki cookies</h2>',
     '<p>Napisz: <a href="mailto:biuro@mypolitics.pl">biuro@mypolitics.pl</a>.</p>',
   ].join("\n"),
   headings: [
     {
-      id: "cele-przetwarzania-danych",
+      id: "purposes-of-processing",
       text: "Cele przetwarzania danych",
       level: 2,
     },
     { id: "szczegoly", text: "Szczegóły", level: 3 },
-    { id: "uzywane-pliki-cookies", text: "Używane pliki cookies", level: 2 },
+    { id: "cookies-used", text: "Używane pliki cookies", level: 2 },
   ],
 };

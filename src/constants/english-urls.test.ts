@@ -1,8 +1,10 @@
-import { readdirSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
+import { readHeadingAnchors } from "../utils/legal/readHeadingAnchors";
+import { LEGACY_LEGAL_ANCHORS, LEGAL_DOCUMENT_TEXT_ID } from "./legal";
 import { PATHS } from "./paths";
 import { LEGACY_QUERY_PARAMS, QUERY_PARAMS } from "./query-params";
 import { LEGACY_PATH_REDIRECTS } from "./redirects";
@@ -40,6 +42,20 @@ const POLISH_ADDRESS_WORDS = [
   "ankieta",
   "pytania",
   "edytor",
+  "pelna",
+  "tresc",
+  "cele",
+  "przetwarzania",
+  "danych",
+  "uzytkownika",
+  "pliki",
+  "uzywane",
+  "regulaminu",
+  "postanowienia",
+  "warunki",
+  "zmiany",
+  "kontakt",
+  "prawa",
 ];
 
 const NON_ENGLISH_LETTERS = /[ąćęłńóśźż]/i;
@@ -117,5 +133,41 @@ describe("the addresses of the app", () => {
     expect(isEnglish("/tworz/nauczyciele")).toBe(false);
     expect(isEnglish("/create/teachers")).toBe(true);
     expect(isEnglish("zażółć")).toBe(false);
+  });
+});
+
+const LEGAL_DIRECTORY = resolve(__dirname, "../../content/legal");
+
+const legalAnchors = readdirSync(LEGAL_DIRECTORY)
+  .filter((file) => file.endsWith(".md"))
+  .map(
+    (file) =>
+      readHeadingAnchors(
+        readFileSync(resolve(LEGAL_DIRECTORY, file), "utf8").replace(
+          /^---[\s\S]*?\n---\n/,
+          "",
+        ),
+      ).anchors,
+  );
+
+describe("the anchors of the addresses", () => {
+  it("are English in every legal document", () => {
+    expect(legalAnchors.length).toBeGreaterThan(0);
+
+    for (const anchors of legalAnchors) {
+      expect(anchors.filter((anchor) => !isEnglish(anchor))).toEqual([]);
+    }
+  });
+
+  it("are English for the full text of a document", () => {
+    expect(isEnglish(LEGAL_DOCUMENT_TEXT_ID)).toBe(true);
+  });
+
+  it("lead every old Polish anchor to an anchor that exists", () => {
+    const existing = new Set([LEGAL_DOCUMENT_TEXT_ID, ...legalAnchors.flat()]);
+
+    for (const [old, current] of Object.entries(LEGACY_LEGAL_ANCHORS)) {
+      expect(existing.has(current), `${old} leads to #${current}`).toBe(true);
+    }
   });
 });

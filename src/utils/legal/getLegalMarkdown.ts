@@ -3,6 +3,7 @@ import type { LegalDocumentKind } from "@/types/legal";
 
 import { getLegalDocument } from "./getLegalDocument";
 import { readFrontMatter } from "./readFrontMatter";
+import { readHeadingAnchors } from "./readHeadingAnchors";
 
 // The Markdown files of the legal documents as they are written, read as text
 // (`?raw` passes by `legalDocumentPlugin`). If the documents move, this path
@@ -15,7 +16,7 @@ const SOURCES = import.meta.glob<string>("/content/legal/*.md", {
 
 // A legal document as Markdown for language models (`/terms.md`, #411): its
 // title as the heading, then its text as it is written, without the front
-// matter, in the default language.
+// matter and the anchors of the headings, in the default language.
 export const getLegalMarkdown = (kind: LegalDocumentKind): string => {
   const source = SOURCES[`/content/legal/${kind}.${DEFAULT_LANGUAGE}.md`];
 
@@ -23,5 +24,5 @@ export const getLegalMarkdown = (kind: LegalDocumentKind): string => {
 
   const { title } = getLegalDocument(kind);
 
-  return `# ${title}\n\n${readFrontMatter(source).body.trim()}\n`;
+  return `# ${title}\n\n${readHeadingAnchors(readFrontMatter(source).body).body.trim()}\n`;
 };

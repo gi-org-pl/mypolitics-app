@@ -10,7 +10,7 @@ const SOURCE = [
   "lastUpdated: 2023-09-17",
   "history: 1.0 | 2023-09-17 | Pierwsza wersja",
   "---",
-  "## I. Pojęcia ogólne",
+  "## I. Pojęcia ogólne {#general-terms}",
   "",
   "Tekst.",
 ].join("\n");
@@ -43,7 +43,7 @@ describe("legalDocumentPlugin()", () => {
       expect(result?.map).toBeNull();
       expect(toModuleData(result?.code ?? "")).toMatchObject({
         title: "Regulamin serwisu",
-        headings: [{ id: "i-pojecia-ogolne", level: 2 }],
+        headings: [{ id: "general-terms", level: 2 }],
       });
     });
   });

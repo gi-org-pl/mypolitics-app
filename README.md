@@ -303,13 +303,13 @@ history: 1.1 | 2026-12-01 | What changed in this version
 history: 1.0 | 2023-09-17 | What the previous version was
 ---
 
-## I. First section
+## I. First section {#first-section}
 ```
 
 - `version` is the version in force; it has to be one of the `history` lines.
 - `lastUpdated` is the date the text last changed, `effectiveFrom` the date the version takes effect. Set `effectiveFrom` when the version is published; until then the page leaves it out.
 - `history` is one line per version, newest first: `version | date | what changed`. The earlier texts are the history of the file in Git.
-- The body starts at `##`: the title of the page is the only first-level heading. Every heading gets an anchor made from its text (`## Używane pliki cookies` becomes `#uzywane-pliki-cookies`), and the table of contents is built from the headings. Renaming a heading changes its anchor, so check the links to it.
+- The body starts at `##`: the title of the page is the only first-level heading. Every heading ends with its anchor, written in English (`## Używane pliki cookies {#cookies-used}` is `#cookies-used`); a heading without one, or with an anchor that is not English words joined by hyphens, stops the build. The table of contents is built from the headings. An anchor is part of an address, so renaming one breaks saved links: keep the old one in `LEGACY_LEGAL_ANCHORS` (`src/constants/legal.ts`).
 
 A file that breaks these rules stops the build. `yarn test` also checks each document.
 

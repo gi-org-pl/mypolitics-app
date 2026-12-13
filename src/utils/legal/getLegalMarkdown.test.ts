@@ -19,6 +19,7 @@ describe("getLegalMarkdown()", () => {
         expect(markdown).toContain("\n## ");
         expect(markdown).not.toMatch(/^---$/m);
         expect(markdown).not.toContain("description:");
+        expect(markdown).not.toContain("{#");
       });
     },
   );
