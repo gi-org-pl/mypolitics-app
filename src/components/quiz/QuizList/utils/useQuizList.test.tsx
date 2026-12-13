@@ -76,7 +76,7 @@ describe("useQuizList()", () => {
 
   describe("given filters in the address", () => {
     it("shows the quizzes that match them, in their order", () => {
-      const { result } = render("/quizzes?dlugosc=short&sort=shortest");
+      const { result } = render("/quizzes?length=short&sort=shortest");
 
       expect(slugs(result.current.shown)).toEqual(["lata", "prezydencki"]);
     });
@@ -84,7 +84,7 @@ describe("useQuizList()", () => {
 
   describe("given tags in the address", () => {
     it("shows the quizzes that have one of them", () => {
-      const { result } = render("/quizzes?temat=history,elections");
+      const { result } = render("/quizzes?topic=history,elections");
 
       expect(slugs(result.current.shown)).toEqual(["prezydencki", "lata"]);
       expect(result.current.counts.tags).toEqual({
@@ -98,7 +98,7 @@ describe("useQuizList()", () => {
   describe("when the chosen options are cleared", () => {
     it("takes them back and keeps the search, the tab and the order", () => {
       const { result } = render(
-        "/quizzes?q=quiz&kategoria=electoral&wynik=candidate&temat=elections&dlugosc=short&sort=newest",
+        "/quizzes?q=quiz&category=electoral&result=candidate&topic=elections&length=short&sort=newest",
       );
 
       act(() => result.current.clearOptions());

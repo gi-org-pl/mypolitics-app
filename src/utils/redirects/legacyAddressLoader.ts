@@ -7,7 +7,8 @@ import { getLegacyRedirect } from "./getLegacyRedirect";
 // renders. The host cannot answer with a permanent redirect yet (#282), so
 // this is the app's own fallback, like `LegacyRedirect`.
 export const legacyAddressLoader = ({ request }: { request: Request }) => {
-  const target = getLegacyRedirect(new URL(request.url).pathname);
+  const { pathname, search } = new URL(request.url);
+  const target = getLegacyRedirect(pathname, search);
 
   if (target !== undefined) throw redirect(target);
 

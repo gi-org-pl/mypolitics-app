@@ -25,8 +25,8 @@ describe("INDEXABLE_PATHS", () => {
     expect(INDEXABLE_PATHS).toEqual(
       expect.arrayContaining([
         "/edu",
-        "/edu/poradnik",
-        "/edu/demokracja-mlodych-2027",
+        "/edu/guide",
+        "/edu/youth-democracy-2027",
       ]),
     );
   });
@@ -34,11 +34,11 @@ describe("INDEXABLE_PATHS", () => {
   it("lists the landing pages of the editor", () => {
     expect(INDEXABLE_PATHS).toEqual(
       expect.arrayContaining([
-        "/tworz",
-        "/tworz/organizacje",
-        "/tworz/tworcy",
-        "/tworz/rady-mlodziezowe",
-        "/tworz/nauczyciele",
+        "/create",
+        "/create/organisations",
+        "/create/creators",
+        "/create/youth-councils",
+        "/create/teachers",
       ]),
     );
   });

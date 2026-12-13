@@ -53,15 +53,15 @@ export const PATHS = {
   // The educational section: its landing, the guide for teachers and the
   // page of the survey.
   edu: "/edu",
-  eduGuide: "/edu/poradnik",
-  eduSurvey: "/edu/demokracja-mlodych-2027",
+  eduGuide: "/edu/guide",
+  eduSurvey: "/edu/youth-democracy-2027",
   // The landing pages of the quiz editor: the general one and one for each
   // kind of author.
-  editorLanding: "/tworz",
-  editorLandingOrganisations: "/tworz/organizacje",
-  editorLandingCreators: "/tworz/tworcy",
-  editorLandingYouthCouncils: "/tworz/rady-mlodziezowe",
-  editorLandingTeachers: "/tworz/nauczyciele",
+  editorLanding: "/create",
+  editorLandingOrganisations: "/create/organisations",
+  editorLandingCreators: "/create/creators",
+  editorLandingYouthCouncils: "/create/youth-councils",
+  editorLandingTeachers: "/create/teachers",
   // The landing page of a quiz: what it is and what a taker gets from it.
   quiz: (slug: string) => `/quizzes/${encodeURIComponent(slug)}`,
   // The questionnaire of a quiz, opened from its landing page; comparison is

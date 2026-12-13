@@ -18,7 +18,7 @@ const renderHero = (quizzes = [createCatalogueQuiz()]) => {
         lead="Podajesz temat lekcji."
         text="Reszta zdania."
         quizzes={quizzes}
-        slug="/tworz/nauczyciele"
+        slug="/create/teachers"
         onStart={onStart}
       />
     </MemoryRouter>,

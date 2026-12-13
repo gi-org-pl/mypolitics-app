@@ -18,7 +18,7 @@ describe("readQuizFilters()", () => {
       expect(
         readQuizFilters(
           new URLSearchParams(
-            "q=lata&kategoria=social&wynik=party,identity&temat=history,elections&dlugosc=long&sort=newest",
+            "q=lata&category=social&result=party,identity&topic=history,elections&length=long&sort=newest",
           ),
         ),
       ).toEqual({
@@ -37,7 +37,7 @@ describe("readQuizFilters()", () => {
       expect(
         readQuizFilters(
           new URLSearchParams(
-            "kategoria=sport&wynik=party,horoscope,party&temat=history,Historia,sport&dlugosc=&sort=random",
+            "category=sport&result=party,horoscope,party&topic=history,Historia,sport&length=&sort=random",
           ),
         ),
       ).toEqual({

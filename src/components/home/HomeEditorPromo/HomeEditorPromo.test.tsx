@@ -34,7 +34,7 @@ const stubIntersection = () => {
 const renderPromo = () =>
   renderWithI18n(
     <MemoryRouter>
-      <HomeEditorPromo to="/tworz" />
+      <HomeEditorPromo to="/create" />
     </MemoryRouter>,
   );
 
@@ -80,7 +80,7 @@ describe("<HomeEditorPromo />", () => {
         name: "Zobacz, jak to działa",
       });
 
-      expect(button).toHaveAttribute("href", "/tworz");
+      expect(button).toHaveAttribute("href", "/create");
 
       const icon = button.querySelector<HTMLElement>("[aria-hidden='true']");
 

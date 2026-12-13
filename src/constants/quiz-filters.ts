@@ -1,6 +1,7 @@
 import type { MessageDescriptor } from "@lingui/core";
 import { msg } from "@lingui/core/macro";
 
+import { QUERY_PARAMS } from "@/constants/query-params";
 import type { QuizResultKind, QuizSort } from "@/types/quiz-catalogue";
 import type {
   QuizCategoryTab,
@@ -12,12 +13,12 @@ import type {
 // so that a link carries them from the home page to /quizzes and a reload
 // keeps them. A list holds several values separated by commas.
 export const QUIZ_FILTER_PARAMS = {
-  query: "q",
-  category: "kategoria",
-  resultKinds: "wynik",
-  tags: "temat",
-  lengths: "dlugosc",
-  sort: "sort",
+  query: QUERY_PARAMS.quizSearch,
+  category: QUERY_PARAMS.quizCategory,
+  resultKinds: QUERY_PARAMS.quizResultKinds,
+  tags: QUERY_PARAMS.quizTopics,
+  lengths: QUERY_PARAMS.quizLengths,
+  sort: QUERY_PARAMS.quizSort,
 } as const satisfies Record<keyof QuizFilters, string>;
 
 // A list with nothing narrowed: every quiz, the most popular first.

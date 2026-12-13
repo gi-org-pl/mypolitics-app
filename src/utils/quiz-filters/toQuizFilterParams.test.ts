@@ -47,7 +47,7 @@ describe("toQuizFilterParams()", () => {
       const params = toQuizFilterParams(filters);
 
       expect(params.toString()).toBe(
-        "q=lata&kategoria=electoral&wynik=identity%2Cparty&temat=elections%2Chistory&dlugosc=short&sort=shortest",
+        "q=lata&category=electoral&result=identity%2Cparty&topic=elections%2Chistory&length=short&sort=shortest",
       );
       expect(readQuizFilters(params)).toEqual(filters);
     });

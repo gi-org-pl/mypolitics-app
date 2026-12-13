@@ -31,11 +31,11 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 
 export const WithActiveFilter: Story = {
-  parameters: { address: "/quizzes?wynik=identity" },
+  parameters: { address: "/quizzes?result=identity" },
 };
 
 export const WithSeveralFilters: Story = {
-  parameters: { address: "/quizzes?wynik=ideology,party&dlugosc=short" },
+  parameters: { address: "/quizzes?result=ideology,party&length=short" },
 };
 
 export const NothingFound: Story = {
@@ -48,5 +48,5 @@ export const Phone: Story = {
 
 export const PhoneWithActiveFilter: Story = {
   globals: { viewport: { value: "iphone6" } },
-  parameters: { address: "/quizzes?wynik=identity" },
+  parameters: { address: "/quizzes?result=identity" },
 };

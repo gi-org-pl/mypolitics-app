@@ -51,7 +51,7 @@ export const WithSearch: Story = {
 };
 
 export const WithFilter: Story = {
-  parameters: { address: "/?wynik=identity" },
+  parameters: { address: "/?result=identity" },
 };
 
 export const NothingFound: Story = {

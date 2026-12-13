@@ -19,7 +19,7 @@ export const meta = ({ matches }: MetaArgs) =>
   );
 
 // The quizzes of the panel at /admin/quizzes: the filter (?status=), the
-// topic (?temat=), the search (?q=) and the page (?page=) live in the
+// topic (?topic=), the search (?q=) and the page (?page=) live in the
 // address, so going back keeps them; a page past the last one moves to the
 // last. The review queue of the API filters by status, topic and title and
 // pages, and the tab of what waits counts it. A reading the API refuses (the

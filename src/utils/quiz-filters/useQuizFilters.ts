@@ -6,6 +6,7 @@ import {
   QUIZ_FILTER_PARAMS,
 } from "@/constants/quiz-filters";
 import type { QuizFilters } from "@/types/quiz-filters";
+import { renameLegacyParams } from "@/utils/query-params/renameLegacyParams";
 import { useIsHydrated } from "@/utils/router/useIsHydrated";
 
 import { readQuizFilters } from "./readQuizFilters";
@@ -26,7 +27,8 @@ import { toQuizFilterParams } from "./toQuizFilterParams";
 // the address that none of the writes gave (back, a link) wins.
 export const useQuizFilters = () => {
   const [searchParams, setSearchParams] = useSearchParams();
-  const search = useIsHydrated() ? searchParams.toString() : "";
+  const hydrated = useIsHydrated();
+  const search = hydrated ? searchParams.toString() : "";
   const filters = useMemo(
     () => readQuizFilters(new URLSearchParams(search)),
     [search],
@@ -40,6 +42,17 @@ export const useQuizFilters = () => {
 
     pending.current = index === -1 ? [] : pending.current.slice(index + 1);
   }, [shown]);
+
+  // The keys of an earlier version in the address (a shared link) are
+  // written under their current names, in place of the current entry.
+  useLayoutEffect(() => {
+    if (!hydrated) return;
+
+    const renamed = renameLegacyParams(new URLSearchParams(search));
+
+    if (renamed)
+      setSearchParams(renamed, { replace: true, preventScrollReset: true });
+  }, [hydrated, search, setSearchParams]);
 
   const write = useCallback(
     (next: QuizFilters) => {

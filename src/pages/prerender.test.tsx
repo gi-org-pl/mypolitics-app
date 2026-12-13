@@ -8,20 +8,20 @@ import { LLMS_PATHS, PRERENDER_PATHS } from "@/constants/seo";
 import App from "@/root";
 import HomePage from "./_index";
 import NotFound from "./$";
+import EditorLandingGeneralPage from "./create._index";
+import EditorLandingCreatorsPage from "./create.creators";
+import EditorLandingOrganisationsPage from "./create.organisations";
+import EditorLandingTeachersPage from "./create.teachers";
+import EditorLandingYouthCouncilsPage from "./create.youth-councils";
 import EduPage from "./edu._index";
-import EduSurveyPage from "./edu.demokracja-mlodych-2027";
-import EduGuidePage from "./edu.poradnik";
+import EduGuidePage from "./edu.guide";
+import EduSurveyPage from "./edu.youth-democracy-2027";
 import GdprPage from "./gdpr";
 import SignInPage from "./login";
 import PrivacyPage from "./privacy";
 import QuizListPage from "./quizzes._index";
 import QuizPage from "./quizzes.$quizSlug";
 import TermsPage from "./terms";
-import EditorLandingGeneralPage from "./tworz._index";
-import EditorLandingTeachersPage from "./tworz.nauczyciele";
-import EditorLandingOrganisationsPage from "./tworz.organizacje";
-import EditorLandingYouthCouncilsPage from "./tworz.rady-mlodziezowe";
-import EditorLandingCreatorsPage from "./tworz.tworcy";
 
 // The build renders every prerendered page in Node, where there is no
 // window, no document and no storage. A component that reaches for one of
@@ -41,19 +41,19 @@ const renderPage = (path: string) => {
         { path: "privacy", Component: PrivacyPage },
         { path: "gdpr", Component: GdprPage },
         { path: "edu", Component: EduPage },
-        { path: "edu/poradnik", Component: EduGuidePage },
-        { path: "edu/demokracja-mlodych-2027", Component: EduSurveyPage },
-        { path: "tworz", Component: EditorLandingGeneralPage },
+        { path: "edu/guide", Component: EduGuidePage },
+        { path: "edu/youth-democracy-2027", Component: EduSurveyPage },
+        { path: "create", Component: EditorLandingGeneralPage },
         {
-          path: "tworz/organizacje",
+          path: "create/organisations",
           Component: EditorLandingOrganisationsPage,
         },
-        { path: "tworz/tworcy", Component: EditorLandingCreatorsPage },
+        { path: "create/creators", Component: EditorLandingCreatorsPage },
         {
-          path: "tworz/rady-mlodziezowe",
+          path: "create/youth-councils",
           Component: EditorLandingYouthCouncilsPage,
         },
-        { path: "tworz/nauczyciele", Component: EditorLandingTeachersPage },
+        { path: "create/teachers", Component: EditorLandingTeachersPage },
         { path: "*", Component: NotFound },
       ],
     },
@@ -90,10 +90,10 @@ describe("prerendered pages", () => {
   describe("given the pages of the educational section", () => {
     it("renders the heading of each into the HTML", () => {
       expect(renderPage("/edu")).toContain("Quizy Edukacyjne");
-      expect(renderPage("/edu/poradnik")).toContain(
+      expect(renderPage("/edu/guide")).toContain(
         "Poradnik myPolitics dla nauczyciela WOS i organizacji",
       );
-      expect(renderPage("/edu/demokracja-mlodych-2027")).toContain(
+      expect(renderPage("/edu/youth-democracy-2027")).toContain(
         "Demokracja Młodych 2027",
       );
     });
@@ -101,19 +101,17 @@ describe("prerendered pages", () => {
 
   describe("given the landing pages of the editor", () => {
     it("renders the heading of each into the HTML", () => {
-      expect(renderPage("/tworz")).toContain("Twój quiz na myPolitics");
-      expect(renderPage("/tworz/organizacje")).toContain(
+      expect(renderPage("/create")).toContain("Twój quiz na myPolitics");
+      expect(renderPage("/create/organisations")).toContain(
         "Quiz dla Waszej organizacji",
       );
-      expect(renderPage("/tworz/tworcy")).toContain(
+      expect(renderPage("/create/creators")).toContain(
         "Quiz dla Twoich odbiorców",
       );
-      expect(renderPage("/tworz/rady-mlodziezowe")).toContain(
+      expect(renderPage("/create/youth-councils")).toContain(
         "Quiz dla młodzieżowej rady",
       );
-      expect(renderPage("/tworz/nauczyciele")).toContain(
-        "Quiz na Twoją lekcję",
-      );
+      expect(renderPage("/create/teachers")).toContain("Quiz na Twoją lekcję");
     });
   });
 

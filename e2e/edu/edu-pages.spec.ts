@@ -7,8 +7,8 @@ startWithDecidedConsent();
 
 const HOME_PATH = "/";
 const EDU_PATH = "/edu";
-const GUIDE_PATH = "/edu/poradnik";
-const SURVEY_PATH = "/edu/demokracja-mlodych-2027";
+const GUIDE_PATH = "/edu/guide";
+const SURVEY_PATH = "/edu/youth-democracy-2027";
 const HOME_LINK = "Strona główna";
 const FUNDING_LINK = "O projekcie (otwiera się w nowej karcie)";
 const NARROW_WINDOW = { width: 360, height: 740 };
