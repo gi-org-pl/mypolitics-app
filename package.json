@@ -106,8 +106,5 @@
     "extends": [
       "plugin:storybook/recommended"
     ]
-  },
-  "resolutions": {
-    "vitest/vite": "^7.3.7"
   }
 }
