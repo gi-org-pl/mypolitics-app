@@ -1,9 +1,12 @@
 import type { AvatarConfig } from "@/types/avatar";
 
 // Test data: the avatars of the editor's V8 design (the orientations of the
-// sample quiz in each style, and every part thumbnail), each as the config
-// and colour it shows and the SHA-256 of its SVG as V8 has it, with the ids
-// of its clip paths numbered in order. Generated from the V8 previews.
+// sample quiz in styles 01 and 04, and every part thumbnail), each as the
+// config and colour it shows and the SHA-256 of its figure as V8 has it: the
+// SVG without the badge (drawn from the app's icon set since #874), with the
+// ids of its clip paths numbered in order. Generated from the V8 previews;
+// with the old badge put back, each drawing still gives the hash of its V8
+// preview.
 export const V8_PREVIEWS: readonly {
   name: string;
   color: string;
@@ -30,7 +33,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "521ef54d55c5366d1fadf102885ab7536e956871e1f1aa190b614244b47eed4d",
+    sha256: "208f0c1c95e1cd543673018da3a140e0e6f6f3ff6fc23fc777ef3c6fe2bbf258",
   },
   {
     name: "rowerzysta/04",
@@ -52,29 +55,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "5765e98e35af49b2e9fffd6ca0092e69e587ec13547a333273c46f6e27807ac8",
-  },
-  {
-    name: "rowerzysta/05",
-    color: "#2a9d8f",
-    config: {
-      style: "05",
-      symbol: "bicycle",
-      preset: "m",
-      parts: {
-        face: "oval",
-        mouth: "smile",
-        hair: "crop",
-        facialHair: "stubble",
-        top: "tee",
-      },
-      colors: {
-        skin: "skin2",
-        hair: "darkBlonde",
-        clothing: "greenTee",
-      },
-    },
-    sha256: "895c1f9ec2870404e80874d60798be51750d666da734b1dbd8c70f320f26b0d8",
+    sha256: "14ca5acadbf241007f43a1b7d02239604c97aa96fd849e7cbf1bf51dad5b21f0",
   },
   {
     name: "rowerzysta/01-m",
@@ -96,7 +77,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "521ef54d55c5366d1fadf102885ab7536e956871e1f1aa190b614244b47eed4d",
+    sha256: "208f0c1c95e1cd543673018da3a140e0e6f6f3ff6fc23fc777ef3c6fe2bbf258",
   },
   {
     name: "rowerzysta/01-f",
@@ -118,7 +99,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "94bdd6892a3c541bdf75b693f9c910fcda41d60fc0df7b88ac4fd0851d7afdbf",
+    sha256: "61c3c56c56d1d240f1006b7120eea07bb883eec703ce3b40e66f18a8def66fc4",
   },
   {
     name: "europejczyk/01",
@@ -140,7 +121,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "ca65e5c1b8b5ba213816fd9bf8308f0ef046dca06b947872b2b9accb6cc3723f",
+    sha256: "8be36b8d12b9c27ca0df811395696f4a731326bb28369c7baccfa675a11c6a7b",
   },
   {
     name: "europejczyk/04",
@@ -162,29 +143,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "2188c0edaea80012df62ccc6ffdc35f3b5defe387691dd651d205dbc923d79c0",
-  },
-  {
-    name: "europejczyk/05",
-    color: "#3f7fbf",
-    config: {
-      style: "05",
-      symbol: "eu",
-      preset: "f",
-      parts: {
-        face: "oval",
-        mouth: "smile",
-        hairFront: "pixie",
-        hairBack: "pixie",
-        top: "tee",
-      },
-      colors: {
-        skin: "skin3",
-        hair: "brown",
-        clothing: "greenTee",
-      },
-    },
-    sha256: "37adc2a23b693ff6ce347e3e21b083f074025075c94879683023fc0c05e921e5",
+    sha256: "d5cf38b0091abbe3fa66f10c54b3364555f1861362cac41d79f845464e358f3a",
   },
   {
     name: "europejczyk/01-m",
@@ -206,7 +165,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "314fe0379a62d1b5515dbe4ad678e56065818540a115040dfa617696cd8e5092",
+    sha256: "d12743c00895ba8cdc2d40a8ebcce0cdd98e03040141f801a5685a50a616bdfb",
   },
   {
     name: "europejczyk/01-f",
@@ -228,7 +187,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "ca65e5c1b8b5ba213816fd9bf8308f0ef046dca06b947872b2b9accb6cc3723f",
+    sha256: "8be36b8d12b9c27ca0df811395696f4a731326bb28369c7baccfa675a11c6a7b",
   },
   {
     name: "podatki/01",
@@ -250,7 +209,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "83bd862022927ee1d02a2059a1ae9c76eb83d582e4ff901db035a8623da6f55c",
+    sha256: "0b66f4a631893059625cd7869b7e5e5f2f721932cbbe5cdc396d768e000ea714",
   },
   {
     name: "podatki/04",
@@ -272,29 +231,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "b24d7ae4e968f801b1e1db210766653dd859e1232d120f082c3ff2c5f05cfcab",
-  },
-  {
-    name: "podatki/05",
-    color: "#4c75b2",
-    config: {
-      style: "05",
-      symbol: "coin",
-      preset: "m",
-      parts: {
-        face: "oval",
-        mouth: "smile",
-        hair: "crop",
-        facialHair: "stubble",
-        top: "tee",
-      },
-      colors: {
-        skin: "skin2",
-        hair: "darkBlonde",
-        clothing: "greenTee",
-      },
-    },
-    sha256: "e2a9da2921d30fa3fc41b161d4fae733f8163d9e171a7fac4cf26793dc51b588",
+    sha256: "4bd82c2a122782bcd8c98063238fb904ff57a38636b0dc81e10efe7dc1d5431e",
   },
   {
     name: "podatki/01-m",
@@ -316,7 +253,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "83bd862022927ee1d02a2059a1ae9c76eb83d582e4ff901db035a8623da6f55c",
+    sha256: "0b66f4a631893059625cd7869b7e5e5f2f721932cbbe5cdc396d768e000ea714",
   },
   {
     name: "podatki/01-f",
@@ -338,7 +275,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "fd5e1801e6a544c14e29e31728897aece94cf9b999547203f97b6e55e073bbc6",
+    sha256: "5cf5f9a5d676b5bc81b74d18ea8c9ea2c9526585410b1cebba024e037e57014f",
   },
   {
     name: "part/face/oval",
@@ -360,7 +297,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "521ef54d55c5366d1fadf102885ab7536e956871e1f1aa190b614244b47eed4d",
+    sha256: "208f0c1c95e1cd543673018da3a140e0e6f6f3ff6fc23fc777ef3c6fe2bbf258",
   },
   {
     name: "part/face/square",
@@ -382,7 +319,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "14bfa70a8d32a6ad9e52e0fea43d510de2170eea330e5d7c243b3c38eac2150b",
+    sha256: "dca0d67c9c2df6ab7d06432008e60c9a26097567f04e5bd53548f3388fff5631",
   },
   {
     name: "part/face/round",
@@ -404,7 +341,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "b0d37adf644c36f48e06578e66bcf687e0a3a166107832896c504ff69a90cc39",
+    sha256: "32fd7176129a16b133e6e02e983cac146e615686e27f942ae9a5b97b31d6756a",
   },
   {
     name: "part/face/long",
@@ -426,7 +363,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "0f9fded7d1729957459fb4c8bb159085739aa04652bd4fe8b1f35c3957eae7f1",
+    sha256: "b1c8f3d4eb4d5ca3ca7294fc1c45a6f7122d09bac57c71f920968dd9985ad9e7",
   },
   {
     name: "part/skin/0",
@@ -448,7 +385,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "fde33021b10da54e5b01786f98eab7760478117ec4779834cb5e481622f34907",
+    sha256: "8571e464c30700bd25541e832b0b06671a7af93b3786ee61d51cb8f5581a0666",
   },
   {
     name: "part/skin/1",
@@ -470,7 +407,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "521ef54d55c5366d1fadf102885ab7536e956871e1f1aa190b614244b47eed4d",
+    sha256: "208f0c1c95e1cd543673018da3a140e0e6f6f3ff6fc23fc777ef3c6fe2bbf258",
   },
   {
     name: "part/skin/2",
@@ -492,7 +429,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "1d1d5c8f2c48aa98abd073440b853f9d6a0ccc6ae33ca59ac007c181d4322000",
+    sha256: "8765c9b65a60e62cbdca35c716fe06b2415fe246085f27ce0d141c81501c3f4c",
   },
   {
     name: "part/skin/3",
@@ -514,7 +451,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "4f6616b48a7284565e787574524329f3668c2af3527c000182e02551db37b198",
+    sha256: "eedffb4a06d4da43235040406d1abe4673f791ce739fde7ad54eed6ff5f8909c",
   },
   {
     name: "part/skin/4",
@@ -536,7 +473,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "1dcc6315ea320d98bd209a5af5d1d86ccb59fa42282e445f2d3e7f3744f9cc57",
+    sha256: "ab2483905b5917823146a3cb2585138deb1f7bbddfb694ec2fa5db166af6c69a",
   },
   {
     name: "part/hairM/crop",
@@ -558,7 +495,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "521ef54d55c5366d1fadf102885ab7536e956871e1f1aa190b614244b47eed4d",
+    sha256: "208f0c1c95e1cd543673018da3a140e0e6f6f3ff6fc23fc777ef3c6fe2bbf258",
   },
   {
     name: "part/hairM/sidePart",
@@ -580,7 +517,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "af73395fb11ebd09935ce164d3bd2d1a85149c0b939e396e740936c130e83b93",
+    sha256: "176dfd6563dd7f49ad7aa35f22b33725caa94b1fbc66445b09bd7340bf90a013",
   },
   {
     name: "part/hairM/quiff",
@@ -602,7 +539,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "9f9c2540cba20a4cb3951f72efa5a08d981592f602b2c47c640ccb60fbd032ac",
+    sha256: "fa5b47b51f90efb530e315078a562d02823941ee31e6679709d56af5add25234",
   },
   {
     name: "part/hairM/buzz",
@@ -624,7 +561,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "07696372afe125acfcaac4f7fdb9f28a55729c35d6054320aa6df1c865c2bd04",
+    sha256: "362295e7bb8d39d094dfc86fa2ea69f45154f2bfd665f5ce34731a1c3f6b1e0a",
   },
   {
     name: "part/hairM/slick",
@@ -646,7 +583,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "7f5c12815deac6ad642899f5bb20a957a6deb3714ee3f00a858ee084fca7f88c",
+    sha256: "0c23c7697f095b4593f74da264702467ab0ae2c7813df30f0404fd3743cb52a0",
   },
   {
     name: "part/hairM/receding",
@@ -668,7 +605,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "6ddb8b0d81d5229465315b977c4a0cff67b8b27df9b01ff1c6ee38a463473de3",
+    sha256: "8a082705515d870931552d3cc7e84b335d166bb972d6c60072ee6e421c426bef",
   },
   {
     name: "part/hairM/wavy",
@@ -690,7 +627,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "3a76a96dc704011514e60bace8b1aabced953b1c9995311e4d43ae909bd69f0f",
+    sha256: "f1cf4d997d5a341a58e1bd4640038b75ecded0ebcf2ceadd762a3b5a2e809258",
   },
   {
     name: "part/hairF/bob",
@@ -712,7 +649,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "01571a2fdf7ae0b048867505917115c967c464fc47f0e83774ae93121724a577",
+    sha256: "d8894e097170f173dcbfd1f3b408857fcb8d46c05d143171c654041d514f2f37",
   },
   {
     name: "part/hairF/long",
@@ -734,7 +671,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "c24f2b5f641f2b546e80dbc61c540550fa1ed8aff17004f9fc1cc23bb703ccd1",
+    sha256: "4094c61604c6b7a4ccb27a64d7992436467e9a83e57392412c3bf3ec5ee0b47b",
   },
   {
     name: "part/hairF/wavy",
@@ -756,7 +693,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "cc6ca1d7da1091aa8fa43ef23be49f191b47899dfa7863605e14eeb7dbc25260",
+    sha256: "0084b660019a238536786b09c3d7a43673be5c109f78c25dd48dcfe758b3d88f",
   },
   {
     name: "part/hairF/ponytail",
@@ -778,7 +715,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "69388d6077713ed6b80b68d101943312ef538620f383893c9c20a8bffc00b865",
+    sha256: "c3c2957e07ed5d39822367e356b22cea57fc831a0eda9b62568f068051251b47",
   },
   {
     name: "part/hairF/bun",
@@ -800,7 +737,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "e6a38ed540b710d8984886cb1447e81200921982f52ed78eb506f3715e8ec5d5",
+    sha256: "c15dcb66bee11bfe83ece6f86c885b39bb62b214b106db345c31e4866bef25b4",
   },
   {
     name: "part/hairF/pixie",
@@ -822,7 +759,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "94bdd6892a3c541bdf75b693f9c910fcda41d60fc0df7b88ac4fd0851d7afdbf",
+    sha256: "61c3c56c56d1d240f1006b7120eea07bb883eec703ce3b40e66f18a8def66fc4",
   },
   {
     name: "part/hairColor/platinum",
@@ -844,7 +781,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "c766db04cd71987163f9624f9ff291a0fd197ce7e538366737baf49f2138a80c",
+    sha256: "ec9e7aee3f5d9c027a9065023b11dd32e7601ac636c248443cb69c31957143e3",
   },
   {
     name: "part/hairColor/blonde",
@@ -866,7 +803,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "ed1511970a2b6c77434a6a1cd4976d68e35897f1fa845f6932afda0251754cbd",
+    sha256: "b511b7639577797697a109177d30299b7f289e08e15e54a37a74b8caf58cf5fc",
   },
   {
     name: "part/hairColor/darkBlonde",
@@ -888,7 +825,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "521ef54d55c5366d1fadf102885ab7536e956871e1f1aa190b614244b47eed4d",
+    sha256: "208f0c1c95e1cd543673018da3a140e0e6f6f3ff6fc23fc777ef3c6fe2bbf258",
   },
   {
     name: "part/hairColor/lightBrown",
@@ -910,7 +847,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "5997917b00fe3c95caa5fda6265e17d2a73d4427f084f4a07616686f9812ad63",
+    sha256: "ebd654c41439da4ac1bb8ebd6d9b91e235046d9093d39d4cfe19bfd68d472c67",
   },
   {
     name: "part/hairColor/brown",
@@ -932,7 +869,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "127e567e5ba12591bfde7caa0f018027ee12664e68c26fd0e2f0dbbb61e7e3cf",
+    sha256: "4fd303baea0b6849287f1a5590fc8bd3d8d3673e1cc48d90e79b0c2ab4448e4d",
   },
   {
     name: "part/hairColor/dark",
@@ -954,7 +891,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "fafa37b7467742e396cae7a85b74a486f0ebe99e35f1a216dc5c6b58a1dd6ffd",
+    sha256: "dd316290492f3817f2c58a54e05f7687e03eb829655aba7c91362e2db55ade8a",
   },
   {
     name: "part/hairColor/salt",
@@ -976,7 +913,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "9c777b9190e104e726e8cf6b97ca5268c066284c882d7db997ab191d1a76fb8d",
+    sha256: "772625128a4a94270afb0f7faf54a0e353ea56dd126fa86ae0bb0a2394346fb8",
   },
   {
     name: "part/hairColor/grey",
@@ -998,7 +935,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "6c3a522443f28d7dc95d937700d59d586e2bea1f1d12c26444f64940830a7816",
+    sha256: "e6791d94c333efc4e90522bac1dfb1db3e6f3eb6d96738096a4cae101e6f12c0",
   },
   {
     name: "part/facial/none",
@@ -1019,7 +956,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "5dc944acd5cc84bb930b42fca04b53d99be21c65fa65e45fd21b71961f7a919f",
+    sha256: "1dfe7c73629147bafad563c30567e7eff8d290346e90d3aa9729b3a2d2c4d233",
   },
   {
     name: "part/facial/stubble",
@@ -1041,7 +978,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "521ef54d55c5366d1fadf102885ab7536e956871e1f1aa190b614244b47eed4d",
+    sha256: "208f0c1c95e1cd543673018da3a140e0e6f6f3ff6fc23fc777ef3c6fe2bbf258",
   },
   {
     name: "part/facial/beard",
@@ -1063,7 +1000,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "5ead721ea260e1982ef69de5368bb6055d797ff5bc7d3569364c9ad5a364128f",
+    sha256: "ecc8b76c31880f7ec1a5ff9be24583683ad475695766e9c3196d97f367b6e7e2",
   },
   {
     name: "part/facial/shortBeard",
@@ -1085,7 +1022,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "972a1a2c9bd8a056b16017b3414bede3f3b24cfa7ec837b0754e1ba10e503209",
+    sha256: "7c8b2bfc9fb7eca698451400ee2622c1620d08726ef2ae1bddda3f9f8529a2b3",
   },
   {
     name: "part/facial/moustache",
@@ -1107,7 +1044,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "9b79252ec4fe0b7476727d4e7f7850a6d5e017aa00c4b3fb2fb185c66f042d9a",
+    sha256: "a6933fa2624eab2dd32ba0f61f9aad0edd0a15ccc3160cdf8447f5cc651df139",
   },
   {
     name: "part/facial/handlebar",
@@ -1129,7 +1066,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "71ae495210a9ae6f49f6a38a5d4a48f599ffaa5abc2ee4fb64eb5a97205e686b",
+    sha256: "46105c16b445d37c51136bc564694c1a0dbbecbb2db5d748b64f9f6b18484d81",
   },
   {
     name: "part/glasses/none",
@@ -1151,7 +1088,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "521ef54d55c5366d1fadf102885ab7536e956871e1f1aa190b614244b47eed4d",
+    sha256: "208f0c1c95e1cd543673018da3a140e0e6f6f3ff6fc23fc777ef3c6fe2bbf258",
   },
   {
     name: "part/glasses/rect",
@@ -1174,7 +1111,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "199a61db6d0cb632f7aebfc5de00be533b6ef818e7b34aa7c50dacd9f0ada772",
+    sha256: "d4a40aaf4ab935a2822e5d59756b16c49411d35bca68690001a2fc2aa9584a3c",
   },
   {
     name: "part/glasses/round",
@@ -1197,7 +1134,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "95eaa62ab93ac53eb569a132ef84142854104b1f8954ecb92c99914a4bc806dc",
+    sha256: "dbcd1fbe4d389d4f4b824b0ca5084918aa38a399c385b661bd02ecfa662c035b",
   },
   {
     name: "part/earrings/none",
@@ -1219,7 +1156,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "521ef54d55c5366d1fadf102885ab7536e956871e1f1aa190b614244b47eed4d",
+    sha256: "208f0c1c95e1cd543673018da3a140e0e6f6f3ff6fc23fc777ef3c6fe2bbf258",
   },
   {
     name: "part/earrings/stud",
@@ -1243,7 +1180,7 @@ export const V8_PREVIEWS: readonly {
         earrings: "gold",
       },
     },
-    sha256: "4f8fe4c07c3a867e49ce310048559b33c0abb7d828715169dc746fe9a2aef083",
+    sha256: "b61c8eb2cca0ce245954625b837006c5aebbbc5b40e6977499bcf95e90878875",
   },
   {
     name: "part/earrings/drop",
@@ -1267,7 +1204,7 @@ export const V8_PREVIEWS: readonly {
         earrings: "gold",
       },
     },
-    sha256: "80d4821abb9e8b6e2073c22a3ef6e4d4118b4ea889b6d7f7f5799ff7a11e6d3b",
+    sha256: "ead68c6e1a26e500f4d7a895aebe360a4958bf0a16ab4fc8745f790ff6bcfb61",
   },
   {
     name: "part/top/tee",
@@ -1290,7 +1227,7 @@ export const V8_PREVIEWS: readonly {
         clothingInner: "white",
       },
     },
-    sha256: "521ef54d55c5366d1fadf102885ab7536e956871e1f1aa190b614244b47eed4d",
+    sha256: "208f0c1c95e1cd543673018da3a140e0e6f6f3ff6fc23fc777ef3c6fe2bbf258",
   },
   {
     name: "part/top/vtee",
@@ -1313,7 +1250,7 @@ export const V8_PREVIEWS: readonly {
         clothingInner: "white",
       },
     },
-    sha256: "789b2cf3ba49631dfa2e5c61a812254073d681a71af0edf57be1124ec4866fe4",
+    sha256: "41d456ff8ba04f18861af55dec6e931647db814a4a520bc94a5bb0be8d20df4e",
   },
   {
     name: "part/top/shirt",
@@ -1336,7 +1273,7 @@ export const V8_PREVIEWS: readonly {
         clothingInner: "white",
       },
     },
-    sha256: "cc96886d61554f83571cc0efdef85a6b03ac1e9a1020005479505f70e6cd2d5e",
+    sha256: "7e4b0d8b3ef726435c4d71a27a84daaad15e589d3078def669bc32b4281d1053",
   },
   {
     name: "part/top/polo",
@@ -1359,7 +1296,7 @@ export const V8_PREVIEWS: readonly {
         clothingInner: "white",
       },
     },
-    sha256: "54cf5be1fe3071beda2f1eab9bbe049c9afe6710072d16df5cb90323fc244a9e",
+    sha256: "31ca1938a124f28a7fa115b1da9b5a679e96758466d7f5eff222124dd3bd890d",
   },
   {
     name: "part/top/sweater",
@@ -1382,7 +1319,7 @@ export const V8_PREVIEWS: readonly {
         clothingInner: "white",
       },
     },
-    sha256: "fc456187121c6afd2559d6e46841833b1a45c6ba07cbc8bf861543ebfc96206e",
+    sha256: "8438c9c368090c363330ba9690291f6c74bec6ae5510a1e83eec81ca83ab2a19",
   },
   {
     name: "part/top/suit",
@@ -1405,7 +1342,7 @@ export const V8_PREVIEWS: readonly {
         clothingInner: "white",
       },
     },
-    sha256: "29f32ab8bc65ae6dc8deaa37a9155e3deea1b2ca9e454f500fa0e535b3f7b497",
+    sha256: "cfecb11c53e5a74b996727d4f74374e0a1e5f270f6cf73c288e65baaa355262b",
   },
   {
     name: "part/top/blazer",
@@ -1428,7 +1365,7 @@ export const V8_PREVIEWS: readonly {
         clothingInner: "white",
       },
     },
-    sha256: "189f44da53567463dfd752db2b3fcb07af1d46810b27bd692848933edb1e9f9e",
+    sha256: "688abe21af6f1e4caf750440e79a4581e820fadc844b9008feff03f05be91dfd",
   },
   {
     name: "part/top/overshirt",
@@ -1451,7 +1388,7 @@ export const V8_PREVIEWS: readonly {
         clothingInner: "white",
       },
     },
-    sha256: "c53ebd4c81963a3d978d5ab13c703cc44e2e7c4e0cffeefb42d102b367e32e0f",
+    sha256: "d8098e102882629ad3693a9856c317e116d45143b6de138e74096cae71042965",
   },
   {
     name: "part/top/scoop",
@@ -1474,7 +1411,7 @@ export const V8_PREVIEWS: readonly {
         clothingInner: "white",
       },
     },
-    sha256: "dfeb8d1fa1e5d5191073d6a8a96d93a9ef6f2efc225ec28c83a1d56911cb51a2",
+    sha256: "6a18519e98a2ae6562843fafd4ea857c3cf313e9441b26fb5f68aac2d8a6cf52",
   },
   {
     name: "part/top/folk",
@@ -1497,7 +1434,7 @@ export const V8_PREVIEWS: readonly {
         clothingInner: "white",
       },
     },
-    sha256: "a13890ea1f7d6e87a80d2328cc7a52fa6a8a24479d3187fde84b679ce2eff7cc",
+    sha256: "888d463935a0375b5e4aa46a2c426e2ef0c1c79cb781dffb5ca323709bbb89da",
   },
   {
     name: "part/neck/none",
@@ -1519,7 +1456,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "white",
       },
     },
-    sha256: "723622c71fd2636f0fefb175a53759ec52e99de557ae2ece73ede71eeb63d68c",
+    sha256: "0e548b09c8e46bca377d65ab88c8e46a277ffc245d14b7f679825fde687f5adc",
   },
   {
     name: "part/neck/tie",
@@ -1543,7 +1480,7 @@ export const V8_PREVIEWS: readonly {
         neck: "black",
       },
     },
-    sha256: "578be49010cd5293d9dfdb102861e647989a9105c3e9cab583fb16e638073f6f",
+    sha256: "400b3190156d0332ad2ff13a14250cbd08834307c6157fa8d1ec02032fb045b5",
   },
   {
     name: "part/neck/stripedTie",
@@ -1567,7 +1504,7 @@ export const V8_PREVIEWS: readonly {
         neck: "black",
       },
     },
-    sha256: "3a14abf1ec71d5a8bf691f29e1f9f1c7d318a5c1e2b56b45fee47aa28dfb1213",
+    sha256: "a10ccfda99e6f02098359789a5e4220e9b29bb7ac1f3788343f4c11853e1aa8b",
   },
   {
     name: "part/neck/darkTie",
@@ -1591,7 +1528,7 @@ export const V8_PREVIEWS: readonly {
         neck: "black",
       },
     },
-    sha256: "ffab920426ee07d809ecb47b19d80b894fa30a59068c43f140229d95e0880119",
+    sha256: "c8e782f6af8ac45c2cc7bbad8154b3bb9f6c0c59e89930b9b9f66ccde50153ae",
   },
   {
     name: "part/neck/bowtie",
@@ -1615,7 +1552,7 @@ export const V8_PREVIEWS: readonly {
         neck: "black",
       },
     },
-    sha256: "e2a12c00e9371dbb1a53f4bd23e288933ac8105c44c91344a50d5fc9c27678bf",
+    sha256: "914b44a384953e5a026663ad710a57e110f64fc476b2c4c0fd3d8db2359284f4",
   },
   {
     name: "part04/face/oval",
@@ -1637,7 +1574,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "2188c0edaea80012df62ccc6ffdc35f3b5defe387691dd651d205dbc923d79c0",
+    sha256: "d5cf38b0091abbe3fa66f10c54b3364555f1861362cac41d79f845464e358f3a",
   },
   {
     name: "part04/face/square",
@@ -1659,7 +1596,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "5c952f2a486c8089b63fd696cc0194871f9b4f808fe779b98fcdb0ff0e6c9f4e",
+    sha256: "f19e9c636c8be0933540801cb294684ba2c33a6a63f4db78bd02a7e15d7d1ff9",
   },
   {
     name: "part04/face/round",
@@ -1681,7 +1618,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "99f12ac289fe2416e46f5811b8faed65c3ad01a7275ce752d144031393c42ad6",
+    sha256: "cc7fd55e752748e6daa3516a1e1bffbca4cd667841d748a83431c5c304204bb7",
   },
   {
     name: "part04/face/long",
@@ -1703,7 +1640,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "a7b48b411fc38aa1c721ae514a081387eabd56f3f6e88297ef19a8cd106404fc",
+    sha256: "c5df017035c0e06c4bbbcced61f8ea8514f0dfa712fa28e34f725b16b082c12a",
   },
   {
     name: "part04/hairF/bob",
@@ -1725,7 +1662,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "d3c459d7b4863beaa4e03531f7638a94f80509285973dd1e7311fd544bac57da",
+    sha256: "08ad3d2280cb20ca53ae6e6cb368d1472806534be370457500076567b5504e7f",
   },
   {
     name: "part04/hairF/long",
@@ -1747,7 +1684,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "b70d8be1c9c98f04809725c357fd31283a08a05626c90125e4fb694f918ed280",
+    sha256: "c1bd6322d7685798a6adca010065b91126d45630a036e2a186f4f5daadf9379a",
   },
   {
     name: "part04/hairF/wavy",
@@ -1769,7 +1706,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "78856d88887a8cd71a360b4933cc5bc1788fc76ca282047d2a99c3a23a699c14",
+    sha256: "4e17bdd5fff7d281fbb0a044de4aef5656cc02905c070b8349345511b6fbbdb8",
   },
   {
     name: "part04/hairF/ponytail",
@@ -1791,7 +1728,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "cf44db5347ee535167bfe9e78bbac0e692b377d934b7fb506b02c03627d8e0c3",
+    sha256: "2136efd20bf25a79ff1466f11cb9a24837fc5e28c082f4dad07de167d5b61706",
   },
   {
     name: "part04/hairF/bun",
@@ -1813,7 +1750,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "923f58ca7a54315a6aabac04c4152d4384a3c2c19cf016063f780519e667e809",
+    sha256: "6633cb6b475183a35bf420b9bbaf9a01536cbbb8202496d02b11f77d6da8c029",
   },
   {
     name: "part04/hairF/pixie",
@@ -1835,7 +1772,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "2188c0edaea80012df62ccc6ffdc35f3b5defe387691dd651d205dbc923d79c0",
+    sha256: "d5cf38b0091abbe3fa66f10c54b3364555f1861362cac41d79f845464e358f3a",
   },
   {
     name: "part04/hairM/crop",
@@ -1857,7 +1794,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "059dbe7348ec77b7d5fc06b413fdff149a813701633d5d4c5fcae4d87fded09f",
+    sha256: "5446e200b941a00d844e72db02ec0405c694ecf8a7f8c87a19a61bc3ec0eeb21",
   },
   {
     name: "part04/hairM/sidePart",
@@ -1879,7 +1816,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "81503fcb070429b0ea354b22c988c706eac4b80c3dbc10bf235358eb115700a5",
+    sha256: "abda18c0853233fddb16902ee67b6453e035bebb5f6d1ed179bb784603c4ad5d",
   },
   {
     name: "part04/hairM/quiff",
@@ -1901,7 +1838,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "0b8a0364ff62e5985b9cc5a668349483b4428eb146771ee50f3d1768b33a9123",
+    sha256: "d245b309f8dcdffedc714ef8f3e64376d6404fc98a46d7424a4a43a016b79d46",
   },
   {
     name: "part04/hairM/buzz",
@@ -1923,7 +1860,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "7c03687508aae80bb76be48dfa36b2b540edd5b4c23a3b9d08cac97f02f02f1c",
+    sha256: "7a335f34f737e0a4ac96a4426ea8714c998b8e76feab002b14d9c71233a1d65d",
   },
   {
     name: "part04/hairM/slick",
@@ -1945,7 +1882,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "cf354c43c0e710c49744ff098a95b1455c8ec2a2986c588c665ed9c0bc3a0c30",
+    sha256: "9febf12d0eafd767410773d0764969402c11e4fda9590bda3cc30f6c00527aed",
   },
   {
     name: "part04/hairM/receding",
@@ -1967,7 +1904,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "d367ac088058d6cc4bffa09b6428fb051e5c2c8412eee0cdd7bd7816858038c4",
+    sha256: "645dbf366caaf1f8a6152ee8162f65d813614d32ee82246075662a78e68111eb",
   },
   {
     name: "part04/hairM/wavy",
@@ -1989,7 +1926,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "97a39c47fd1b22bfdb18ae00a49cb3d0aef956abf64c0429730232288f106cbd",
+    sha256: "0f467c10719d4c21fc3ebe98816c2b8e6d26befd4460093cbbc28a04b27f51d7",
   },
   {
     name: "part04/facial/none",
@@ -2010,7 +1947,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "059dbe7348ec77b7d5fc06b413fdff149a813701633d5d4c5fcae4d87fded09f",
+    sha256: "5446e200b941a00d844e72db02ec0405c694ecf8a7f8c87a19a61bc3ec0eeb21",
   },
   {
     name: "part04/facial/beard",
@@ -2032,7 +1969,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "e4c3e8cfc4681adf59d0eccb85a0891d75d08881615d8c40d23b079ccb9d2f16",
+    sha256: "abd46c3d456c760adcc4a7a86d307e3275067ccde6d93829d62e519ae99dc201",
   },
   {
     name: "part04/facial/shortBeard",
@@ -2054,7 +1991,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "50e464c0a8a22322081b65ad560c54456b0a04a89444ddd6537faeb1ed19b3fb",
+    sha256: "56e99c412a43391274efb90846da7a4443774c70234ef730bcf2aa0652b46a40",
   },
   {
     name: "part04/facial/moustache",
@@ -2076,7 +2013,7 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "b771ba0a83f6c342f14cd9afc34d6918de5602208f3d1a17671a0f50f67de99a",
+    sha256: "3d479fad766e2521a1b2318bbceb7ff976e28c12e6ccbdebcccfc3c7ee292670",
   },
   {
     name: "part04/facial/handlebar",
@@ -2098,192 +2035,133 @@ export const V8_PREVIEWS: readonly {
         clothing: "greenTee",
       },
     },
-    sha256: "6b9a66e53d8a7124b2bb633b9fe94f22f09a5629549c045f35858d2682a7e9c8",
+    sha256: "0a7f4a6e2d85bae579bce7eba9631579c0e590e015d86373d613a5b9d55e4fda",
   },
 ];
 
 // Test data: the approved avatar system's identities (see
-// avatarIdentities.fixtures.ts) in styles 01, 04 and 05, by "slug/style", as
-// the SHA-256 of their SVG with numbered ids. Generated from the system.
+// avatarIdentities.fixtures.ts) in styles 01 and 04, by "slug/style", as the
+// SHA-256 of their figure - the SVG without the badge - with numbered ids.
+// Generated from the system as the V8 previews above.
 export const AVATAR_SYSTEM_PREVIEWS: Readonly<Record<string, string>> = {
   "miedzynarodowy-socjalista-m/01":
-    "cf264612b86c6c01e82a3164f6230557907eb16ccc98120a9ede9546e86c1643",
+    "b6695a1202b3d6d4ea2bcd3dcc15aa04b8724b9fb8698fe9f1add93becfcd3d7",
   "miedzynarodowy-socjalista-m/04":
-    "834bb3a67d336a0a7c12d5b6a971f72f94753e05e4f12d7c6872984d74afc02f",
-  "miedzynarodowy-socjalista-m/05":
-    "f36d919eb3150822dcd91c44d45d4338debe4ca2e9969a8fbaa5a47ca8ef9f7d",
+    "90d7180d3eb2ad6aa163d1766bc716944a5511aeb83cdc0d34f5bdda48cba5f1",
   "miedzynarodowy-socjalista-f/01":
-    "0ee40b4fa319ff61de894b4d9db8a7a8e4b4e56a0326fe047e9bfe460dffc3a8",
+    "ff5e1c5f4b9e9baa6b7d387557e7a0e802482454efcd917c2e62df20bb187e22",
   "miedzynarodowy-socjalista-f/04":
-    "5ba278963047119f4b210f2d8df0923e759d8ac1828cc64e712078746ad7fcaa",
-  "miedzynarodowy-socjalista-f/05":
-    "f36d919eb3150822dcd91c44d45d4338debe4ca2e9969a8fbaa5a47ca8ef9f7d",
+    "e7acc3c208e4e316d47a558740746e30593cf9271290305d631b481b43cb6d64",
   "zielony-postepowiec-m/01":
-    "ee8f6609014f64e2bbc54c4b495b7cf407fbc29cc311013bfce81935c12cb795",
+    "8a194074fc92229c17544e4f8f6e08160361a7c066d674ff69962944c09980f1",
   "zielony-postepowiec-m/04":
-    "4e40c5cf18074675ab5947ff8e5515ff03114a20122ec5f5d6426141e5384612",
-  "zielony-postepowiec-m/05":
-    "8d3a7570ac219612e582ad76b18b44790885ea98a559ccb92f66aeaacdad215e",
+    "dd210a953a1314fa9fee1046320a9fbe3af2b2c1e9a0d23eb5b81b02bb87c8bc",
   "zielony-postepowiec-f/01":
-    "a21b727bf3d45cbf40bbb13169b288b3a742a67c0f99355ec55859c75a3d70cc",
+    "27c5d5b37064c16f25fd74e962188aa4df2168c130df9ffa974c96b2908bf2ec",
   "zielony-postepowiec-f/04":
-    "8661c76db3e22d3cf486b69e09179beb54646e67fd21e10ffa3f8cbbe4e89c79",
-  "zielony-postepowiec-f/05":
-    "8d3a7570ac219612e582ad76b18b44790885ea98a559ccb92f66aeaacdad215e",
+    "d4c3a5795030abb9793e2b1e933f5db90ec2984a5e7e4e2c45516351f503c02a",
   "postepowy-obywatel-m/01":
-    "8c2815534d5ba6161ea3072b9c8c6df2cfe0fbd2ff7b832613fa3a4116b8c4b9",
+    "00f5592c966610d6f8906d8ac16b88abc68739a5f76830e7631a10c5955e7838",
   "postepowy-obywatel-m/04":
-    "a10ca00de86353462c6b6c7c553ccaf5cb13549a93796e1097813fa5a6229a3e",
-  "postepowy-obywatel-m/05":
-    "81b0225a6edb96260efc286ada097088b66300c728f9c960957709525b5e8492",
+    "1d0630dafddd9ee089ee44130ecd5c143809f4af9f7e6048c450ab6787b2056c",
   "postepowy-obywatel-f/01":
-    "ac01427118ffd876143fa5e7209ca93bfe226d4f62469409fe272b5e98ac1722",
+    "50ab79400e82a5260e0ea5b1958831bed276ca187ed5800db0a46f8aad652a27",
   "postepowy-obywatel-f/04":
-    "79a5edc37c21cbb1cde63697af49e3f6bc6cf07443fca91e929ff5fee59f3aa5",
-  "postepowy-obywatel-f/05":
-    "81b0225a6edb96260efc286ada097088b66300c728f9c960957709525b5e8492",
+    "35960850786d5833be1d874e277d230ac5879b0664126934d64eb3ac30b77387",
   "postepowy-pragmatyk-m/01":
-    "828cb6d831e842d27deecaede586d9a2c890a0f080585cc83988c6413405db24",
+    "d95fb26c691a86ccda078326bf9f482872c8c5b2ea1090d7287dee00234d86d2",
   "postepowy-pragmatyk-m/04":
-    "6a3194e2a35f853976e697861274710bd6b9bf876c4053d391e8e08a2093d3a5",
-  "postepowy-pragmatyk-m/05":
-    "3191c935ed083365577ca1eba97c9508b653531c744f69a4f2e33051d488e1aa",
+    "8ff7da713fb52cc404380b68ac37dd53e905a1564543f2d1cfbca318d135606e",
   "postepowy-pragmatyk-f/01":
-    "5243dd65225afa67a461889e56d6c0607dcad5142d022d7c9b3349f806199755",
+    "d4b5d9b4f0ae1efa672c0374f95cc9536740b7d37e6be7ea9a44f5049260733c",
   "postepowy-pragmatyk-f/04":
-    "9be7f7622438d09d0318907fcb724253652c3586186c48d587241453c257de79",
-  "postepowy-pragmatyk-f/05":
-    "3191c935ed083365577ca1eba97c9508b653531c744f69a4f2e33051d488e1aa",
+    "48a0bb4fe18e223341d1fae72d57f74d9c15c8d0d91210dadd0d5a34cb5893e9",
   "euroentuzjasta-m/01":
-    "8c2aaadc6ac37685c1ed0b2f7cdb10f7429743dad71868f05492515e67841a30",
+    "e0084d3cd22ea07db117518fa125f20ef69a32a9b0564eb791376d81872cd8c6",
   "euroentuzjasta-m/04":
-    "e66161560b4f35fda4541c4941095a7801852abb3602af2cfac4c28087324f01",
-  "euroentuzjasta-m/05":
-    "189048a02ca8ef775971ad54da8d080bdd83ae7ce9faae158d94398fcf382df4",
+    "047bc3b9f445e551067cd4cee1173de8df7db66c008550bf279dad5305e4f5cb",
   "euroentuzjasta-f/01":
-    "82caf35cd0017f34ccc7ac2d2bc5e7f6c678aaa6badbfa036d839a69e7e80a87",
+    "affdaaaeb311a819b5416b5d0ffdf030c71bd69da195046e717ae22cf5a64eb6",
   "euroentuzjasta-f/04":
-    "8767dbb7bca5169b59119a09cdb9152e3fa5b478c2d4f3b555e1a5995213c97f",
-  "euroentuzjasta-f/05":
-    "189048a02ca8ef775971ad54da8d080bdd83ae7ce9faae158d94398fcf382df4",
+    "2a71a52bcc328eb83ffb92c76c7ceb0483612790bde0773692bccb77cf8c1698",
   "centrowy-demokrata-m/01":
-    "df0a1cfc8773e967f738defc49dec50a2d4aa664374fc05335bd8cab7ebcc78a",
+    "86a5e31f74c72ee6b468b5349ba4074f2ce9fe3157d2da67899656f5623be847",
   "centrowy-demokrata-m/04":
-    "08e16fe68aa2aca1e264608204f90918a0b824edecb8dcdf49e91af619c993c7",
-  "centrowy-demokrata-m/05":
-    "40b6007f974d00a897b3cab6204f5c5fdfcfb12ca76a6fb2ecbc8b36ef3b7bc1",
+    "925f3d11abac28e8f6f963abd067ec1f1203cccd9011fc8a2ad6d665d9cbcaa7",
   "centrowy-demokrata-f/01":
-    "6f48d15b9b688dd37373991e4ee3da64dad261cb156b5dc7df7128c400ac2b1b",
+    "966b479cac9f52e7263b9341f458a90d2869cf29f4a2a38f0f598ec866bae55b",
   "centrowy-demokrata-f/04":
-    "8508a6f0c94343137c714a1878b4aaf3170297b1f637fea548cdda0f38af1469",
-  "centrowy-demokrata-f/05":
-    "40b6007f974d00a897b3cab6204f5c5fdfcfb12ca76a6fb2ecbc8b36ef3b7bc1",
+    "eb84c0b0f776bf9dcb8f3cc4be04594021ea43e9ad2dee80bedb8696c6a390dc",
   "spoleczny-patriota-m/01":
-    "7f5874d374210182f3ae2049aa195b299a8404d677ee8594e6e660313003c228",
+    "3cb5ab1ddabc07417a9b96496ac1ff53112c34c08f5c5702a199da8d06139b4b",
   "spoleczny-patriota-m/04":
-    "2b70bf9aa74d3ac10e7b8650c398de2c723f3d30979347053a892a3d91c8f3f3",
-  "spoleczny-patriota-m/05":
-    "b055a102d18890afa6f9beb37aeca68152b1c49daebdbb1fa65513a49d2ad438",
+    "df6744d7573e99edf926255bbfcf9ede6c7de997b2aa27d95148679c6a8fff4c",
   "spoleczny-patriota-f/01":
-    "9c1f2935ac4ed6f84717f249beca2d18b4445204d9410ee7aa9cdbfb60d6cec7",
+    "ca08a9e38bbc85021773fa776f474c1ee2790fe2f01788c1ee58f61d843a5872",
   "spoleczny-patriota-f/04":
-    "a311de6ca052730a93ccbc0e29bc60a04477e94672a86717ad3bdcc4b3a01db7",
-  "spoleczny-patriota-f/05":
-    "b055a102d18890afa6f9beb37aeca68152b1c49daebdbb1fa65513a49d2ad438",
+    "c4ea0d7ccd7101f638c2dc99a9dee316e7278d670d3de0c98ef1064c6ebf6e44",
   "libertarianin-m/01":
-    "db16e50b986b89187865ddbd38911de5f1823876b432ddfb0b8fead019c6ae31",
+    "7bbdce6119a84419aee60d6ad21bddec0e1f1ecbec4a27e74eaa028a834fe69e",
   "libertarianin-m/04":
-    "d843e02b414c18d9cd124151dc6826081af41dfdfb61906fadd46a0627aa4aa4",
-  "libertarianin-m/05":
-    "a329784389cc6ec9598b36ded6867072f0c5df045d9378b439ecf57d9278ab0a",
+    "1c1d9d719f7c77e13d32be2125cde43aa2b4dd6eb1aa35614632ba7e5909342b",
   "libertarianin-f/01":
-    "e282fb1da6326a6f11b4963f3455b9af26d96d5345cb8d2e7daf1c7090aaa66f",
+    "1f0236d90c921daf596f0d3b5e79cbf313ee2710ba5f83b239a88b081cbb5341",
   "libertarianin-f/04":
-    "5abd084a10986c4b952f6aefbc12a92afe022d0d961ea179563d2d1ebc80fc43",
-  "libertarianin-f/05":
-    "a329784389cc6ec9598b36ded6867072f0c5df045d9378b439ecf57d9278ab0a",
+    "53f53d278f742547c8798ca20091960231b8abeb44317440413922faf3c23e9a",
   "obronca-tradycji-m/01":
-    "b5261d971815945ba1b388312e3cbe15feb3ba33b1d10cc5a4e9e3073f75b748",
+    "8f24eb29fceebc105d717fbdbb5273b981039a53cfe8644968fd7a66288f49d2",
   "obronca-tradycji-m/04":
-    "5ada97372454d2ad203703ee04638811d15ea0e717854e2459b01e520110fc54",
-  "obronca-tradycji-m/05":
-    "0612829284df7372def835ef63ef14e07ec58181897a237749f21946098444a0",
+    "0ae8a9195c327d9bd5bbc0b676d3a0720c069040ab23be9802d54b179189812f",
   "obronca-tradycji-f/01":
-    "e3603547dbda48682d895cef9626920ade0fa50a08951248524cd4a8e41fb3b1",
+    "49c9dba0c8e248c8e034e3a0db5e5406c85d5f9678dfe7fbb5f4538631473d4b",
   "obronca-tradycji-f/04":
-    "d6158150686eb59c4eecfdf95209430514814040d59ab76fbabbc63fd50495c5",
-  "obronca-tradycji-f/05":
-    "0612829284df7372def835ef63ef14e07ec58181897a237749f21946098444a0",
+    "6e1d37658babae921055a55f925cccdf3a4025c961437234cd689f17437e2eff",
   "narodowy-egalitarysta-m/01":
-    "49a090f9ad213c57c7f5f9aaa9d37c73ec47f338e91309575984f33f216d99a8",
+    "287b375690b9ddf57eb66deb26e6f853765f5b0b4db8210fe6d4451286e409ef",
   "narodowy-egalitarysta-m/04":
-    "adcedee2a6859fb39be2a2361a85f1cb6d92cfbd179e648755d5f17e8124694f",
-  "narodowy-egalitarysta-m/05":
-    "0c5c29c45d5760f8e026c487876f4d5d8f32ea9f2084e629830a36030347c394",
+    "be254f8166161a27104d71f2d10b37f0a99544d78746bbcc57886fe0d5ef955e",
   "narodowy-egalitarysta-f/01":
-    "51b957565b02f3ba0dbb1c55559c9f8dd48facd3d795290e312c22854bae262c",
+    "cc68874b4b28fcf3bf2bab6fc8784bc91b8f1b1b6dc7bb6daf59b3b123169ade",
   "narodowy-egalitarysta-f/04":
-    "caeb149a198fb8f40902670763631eb75790c656aab11b7b37bdf67bf48558cd",
-  "narodowy-egalitarysta-f/05":
-    "0c5c29c45d5760f8e026c487876f4d5d8f32ea9f2084e629830a36030347c394",
+    "ff152f4507423a600d05a4948f0fd7f25632ce6a90b00b87916040cfe425f457",
   "konserwatywny-wolnosciowiec-m/01":
-    "3efbed4faf09db3811cb53d64f46e42388a477615646a793f8ac8d49c6f479fe",
+    "7d74977d0271f7f80753dde50647c4e8236565d5e32674f6962676541a0f514f",
   "konserwatywny-wolnosciowiec-m/04":
-    "ae9e03a41034b35a07cca4c7f72efb84e11e42763e7320b475b1e55ec5a8074c",
-  "konserwatywny-wolnosciowiec-m/05":
-    "63e03f62f1e0064db34209828fede0c4c3e0446589d5bf1173ccb33f8e56f475",
+    "fe546b55a1531f4cd239835b6e584d94847fd85ffdaa1d31c5e5269f0b0223c7",
   "konserwatywny-wolnosciowiec-f/01":
-    "b60ba34c1f4c9fdb1c8d8054b7088edbf47f10187bb14d87c60c1aa8d99b7114",
+    "de4439a363e8074d0f0a5eabf6c3e79bf1f42d24d520f54a9fc40a54740f2fdc",
   "konserwatywny-wolnosciowiec-f/04":
-    "09098ea286ad5d3f05b321349b8fe3b83c9cd3f9a158e7cf785ac767573adb9f",
-  "konserwatywny-wolnosciowiec-f/05":
-    "63e03f62f1e0064db34209828fede0c4c3e0446589d5bf1173ccb33f8e56f475",
+    "e6b0b2061d0de9b795828aac1d4d02ad6114b6a0c0750c43d5a5448d136d124f",
   "radykalny-patriota-m/01":
-    "c1e040f0bfcc1847c63e7e3b35e581f60e7ce08de7077ff5f826eb0b7f70d303",
+    "f3faa33f0616c7d21fe2d5e65b825e5ed59f1363fcb86307473d9b2beb2323a9",
   "radykalny-patriota-m/04":
-    "89ebca8d6ccdad612e04eb6c025feabb3e6a0697aadcdf58012541c036c442f4",
-  "radykalny-patriota-m/05":
-    "5fc9891528073f14028d539de9e6ce43dde7599c60cbccd9c910c932feba9d74",
+    "dd210a953a1314fa9fee1046320a9fbe3af2b2c1e9a0d23eb5b81b02bb87c8bc",
   "radykalny-patriota-f/01":
-    "e7d3b1df04bf082e6ff66e04e40f7deafe7b839425e5ac804c0df58ce375831b",
+    "506c7db0f5a53c8ba831cf128765d38fedf0765494f6e70322909739db5eda3a",
   "radykalny-patriota-f/04":
-    "d78bbc3d622041e97d28d52645d4dbc36514fb3abe4f102cf76557389f825bd8",
-  "radykalny-patriota-f/05":
-    "5fc9891528073f14028d539de9e6ce43dde7599c60cbccd9c910c932feba9d74",
+    "d4c3a5795030abb9793e2b1e933f5db90ec2984a5e7e4e2c45516351f503c02a",
   "narodowy-konserwatysta-m/01":
-    "23100bffb094f2a460d0b12f0827e414baf97c7ad2c4eb1d134893a1bd7d3b65",
+    "767d71cd00316077880de7fdb29aa65ff2a8dd58a925ae85a1d9cf5fde57d13f",
   "narodowy-konserwatysta-m/04":
-    "01ea856d6d12175782682a8be897bfae8e9c7bf2e9fad4ecc837bbe4714bbe8a",
-  "narodowy-konserwatysta-m/05":
-    "ecfbcc1720c2afe941e0aa0844905387c4f98706f39ee6661bcd17528981e67b",
+    "96c1d6a4872aa78c822a88cf580692b44ad0f85f5c673d375d81282bfb7e5e1c",
   "narodowy-konserwatysta-f/01":
-    "a4263a9d4a6dc2942d992a0914d169caee4cc587df9c2f4cf2d55f428e557f3a",
+    "78d0bef2ca592e82d6bb86d67a485cd6e104c0d99595079aaa7e5a4881ca7250",
   "narodowy-konserwatysta-f/04":
-    "ed02d62f9bd3f991918be17c1cfca34efcb690d241272235ebabd5d777540b72",
-  "narodowy-konserwatysta-f/05":
-    "ecfbcc1720c2afe941e0aa0844905387c4f98706f39ee6661bcd17528981e67b",
+    "99e7482dcf6d1b84aa9c8b7427cf44ca0707d82ed4da520847abdc6859aac66e",
   "suwerenny-patriota-m/01":
-    "242315f5b4c44c9eece5035e4f037f6b225ba23d9f642ddd6619153c9d174dc3",
+    "7a791bb9865f0db2f910806c67091c69b84ab3abf6b4ff657dd1f405cc702e79",
   "suwerenny-patriota-m/04":
-    "90d4d587a7744a96ff786ca15f9118d5b15681d82ae2ccda7d501b33d1940914",
-  "suwerenny-patriota-m/05":
-    "be6ac9a02a64f754ed8d021fdd6e946798674c9eae388f62790dd99480727425",
+    "9f8eb4720429554f89ef9577ad16cad779a4c446e28b6ef95d5d5bc5735c27f0",
   "suwerenny-patriota-f/01":
-    "f784cbb9a2de7a57aa1dec047d84bf5714ddf7952ce1f28eb1548f0290afc00c",
+    "1aee00f929c7e24aba54a139d3348d5234c128576ec89dd743824ddcab49cd9d",
   "suwerenny-patriota-f/04":
-    "4cd909cd59fba367cc43b6ae08d8465b74a128defe1ebc37f45a53fa0179cda1",
-  "suwerenny-patriota-f/05":
-    "be6ac9a02a64f754ed8d021fdd6e946798674c9eae388f62790dd99480727425",
+    "69f8df4f9d991096cf4b1b90c92ea91da579d93406b29997702e8903c21032ef",
   "skrajny-tradycjonalista-m/01":
-    "7d5a01f3ecea04cb5944bec1b4ebfcb57cc97784ef0e8f41c4a8688c2fd13282",
+    "0fd58fa2fd178177b2ae92b4a7aa2215bd181bc637c62a9d947861983f2d06d6",
   "skrajny-tradycjonalista-m/04":
-    "fdc702acd03e37958e20056220a1b0ca141c7df2230d99a3ac8596e9bb652444",
-  "skrajny-tradycjonalista-m/05":
-    "a31277cdddfe6a672f5c8e6e49a0da5d9948be786b47f41bc8997bbe709b9b5b",
+    "90390212a80eedaf5cf96dd90f1324e3f914dcc1d724251f81e09f5ab129475f",
   "skrajny-tradycjonalista-f/01":
-    "f73b5d8416a865c458fc5be845bad7b24fa16cc84080d6d3688c41b740a94468",
+    "d03264ca3e0237cccbb5ea448184c5adccc20d17f908202ee3eefa019beafadc",
   "skrajny-tradycjonalista-f/04":
-    "7d139295af404a15514704b8d0f3436e49f9a67f1f000282177234f432ddcbfe",
-  "skrajny-tradycjonalista-f/05":
-    "a31277cdddfe6a672f5c8e6e49a0da5d9948be786b47f41bc8997bbe709b9b5b",
+    "08dea8e4f5fee73be61e760e4bfec66763a41e7c52cc0772b607e62a8b463b83",
 };

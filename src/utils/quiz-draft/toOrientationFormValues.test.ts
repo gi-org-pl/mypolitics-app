@@ -50,7 +50,7 @@ describe("toOrientationFormValues()", () => {
         "pl",
       );
 
-      expect(values.avatar).toMatchObject({ style: "01", symbol: "coin" });
+      expect(values.avatar).toMatchObject({ style: "01", symbol: "fa-coins" });
     });
 
     it("leaves a symbol it does not store empty, for the name to choose", () => {

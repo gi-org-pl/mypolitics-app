@@ -188,7 +188,7 @@ describe("toMockSurveyReply", () => {
 
       expect(read.survey.orientations[0].avatar).toMatchObject({
         kind: "drawing",
-        config: { style: "05", symbol: "rose" },
+        config: { style: "05", symbol: "mp-rose" },
       });
       expect(read.survey.orientations[1].avatar).toBeUndefined();
     });

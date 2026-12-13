@@ -1,28 +1,25 @@
 import type { OrientationIconId } from "@/constants/orientation-icon/orientationIcons";
 import type { OrientationDraft } from "@/types/quiz-draft";
-import { readAvatarKeys } from "@/utils/avatar/config/readAvatarKeys";
+import { readCopy } from "@/utils/quiz-draft/keys/readCopy";
 
-import { isOrientationIconId } from "./isOrientationIconId";
+import { getDraftOrientationIcon } from "./getDraftOrientationIcon";
 
 // The icons the other orientations of the quiz are drawn with, which the
-// icon picker marks: the icon of each orientation that has one and no
-// avatar, which would be drawn instead.
+// icon picker marks: the icon each orientation drawn with one shows
+// (`getDraftOrientationIcon`, its name read in `lang`), each once.
 export const getUsedOrientationIcons = (
   orientations: readonly OrientationDraft[],
   exceptId: string | undefined,
+  lang: string,
 ): OrientationIconId[] => {
   const icons = new Set<OrientationIconId>();
 
   for (const orientation of orientations) {
     if (orientation.id === exceptId) continue;
-    const icon = orientation.config.find(({ key }) => key === "icon")?.value;
+    const name = readCopy(orientation.copies, "name", lang, lang) ?? "";
+    const icon = getDraftOrientationIcon(orientation.config, name);
 
-    if (
-      isOrientationIconId(icon) &&
-      readAvatarKeys(orientation.config, "") === undefined
-    ) {
-      icons.add(icon);
-    }
+    if (icon) icons.add(icon);
   }
 
   return [...icons];

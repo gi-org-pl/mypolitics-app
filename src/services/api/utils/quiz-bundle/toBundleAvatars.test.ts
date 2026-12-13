@@ -35,7 +35,7 @@ describe("toBundleAvatars", () => {
       expect(avatarsOf(withAvatars)).toEqual([
         ["Lewica", undefined],
         ["Prawica", undefined],
-        ["Ekologia", "1;3;1:2"],
+        ["Ekologia", "1;3;1:177"],
         ["Partia Testowa", "1;1;1:1f3a4"],
       ]);
       expect(withAvatars[0]).toBe(orientations[0]);

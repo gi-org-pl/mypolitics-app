@@ -49,7 +49,7 @@ const previewImage = () =>
 
 describe("<OrientationAvatarSection />", () => {
   describe("given an avatar of style 01", () => {
-    it("shows the tiles of the look, the preview, and the figure's parts and symbols", () => {
+    it("shows the tiles of the look, the preview, and the figure's parts and its symbol from the icons of the set", () => {
       renderSection();
 
       expect(
@@ -61,12 +61,10 @@ describe("<OrientationAvatarSection />", () => {
         screen.getByRole("img", { name: "Podgląd awatara" }),
       ).toBeInTheDocument();
       expect(screen.getByText("Wygląd postaci")).toBeInTheDocument();
+      expect(screen.getByText("Symbol")).toBeInTheDocument();
       expect(
-        screen.getByRole("searchbox", { name: "Szukaj symbolu" }),
+        screen.getByRole("searchbox", { name: "Szukaj ikony" }),
       ).toBeInTheDocument();
-      expect(
-        screen.queryByRole("searchbox", { name: "Szukaj ikony" }),
-      ).not.toBeInTheDocument();
     });
 
     it("opens the glossary on Awatar", () => {

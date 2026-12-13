@@ -3,12 +3,15 @@ import { AVATAR_PART_SLOTS, NO_PART } from "@/constants/avatar/avatarParts";
 import { AVATAR_PRESETS } from "@/constants/avatar/avatarPresets";
 import { AVATAR_NO_PART_VALUE } from "@/constants/avatar/avatarRegistry";
 import type { AvatarConfig, AvatarRegistryKey } from "@/types/avatar";
+import { toAvatarSymbolIcon } from "@/utils/orientation-icon/toAvatarSymbolIcon";
 
 // The number a key of the avatar string takes for this avatar, or nothing
 // when the key is left out: a part or colour the avatar's style or preset
 // does not draw, a value equal to its default (the first look and preset,
 // the preset's part or colour), or a value the registry does not know. The
-// symbol is always written - its default depends on the orientation's name.
+// symbol is always written - its default depends on the orientation's name -
+// as the icon of the app's set it is, an old symbol as the icon that stands
+// in for it (`toAvatarSymbolIcon`).
 export const getAvatarStringValue = (
   config: AvatarConfig,
   { field, values = [] }: AvatarRegistryKey,
@@ -22,7 +25,7 @@ export const getAvatarStringValue = (
     value = config[field];
     fallback = values[0];
   } else if (field === "symbol") {
-    value = config.symbol;
+    value = toAvatarSymbolIcon(config.symbol) ?? config.symbol;
   } else if (group === "part" && Object.hasOwn(AVATAR_PART_SLOTS, slot)) {
     const { styles, presets, optional } = AVATAR_PART_SLOTS[slot];
 

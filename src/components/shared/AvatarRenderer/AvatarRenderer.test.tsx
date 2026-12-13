@@ -3,8 +3,10 @@ import { render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { AVATAR_PRESETS } from "@/constants/avatar/avatarPresets";
+import { ORIENTATION_ICONS } from "@/constants/orientation-icon/orientationIcons";
 import type { AvatarConfig } from "@/types/avatar";
 import { AVATAR_IDENTITIES } from "@/utils/avatar/config/avatarIdentities.fixtures";
+import { drawAvatarBadge } from "@/utils/avatar/drawing/drawAvatarBadge";
 
 import { AvatarRenderer } from "./AvatarRenderer";
 import { AVATAR_SYSTEM_PREVIEWS, V8_PREVIEWS } from "./AvatarRenderer.fixtures";
@@ -40,8 +42,13 @@ const findDrawing = async () => {
   return decodeURIComponent(source.slice(SVG_ADDRESS.length));
 };
 
-// The ids of the clip paths numbered in order, as in the fixtures.
-const fingerprint = (svg: string) => {
+// The badge of a figure or a silhouette: from its clipped circle to the end.
+const BADGE = /<g clip-path="url\(#[^)]+\)"><circle cx="22\.15"[\s\S]*<\/svg>$/;
+
+// The figure without its badge, the ids of the clip paths numbered in
+// order, as in the fixtures.
+const fingerprint = (drawing: string) => {
+  const svg = drawing.replace(BADGE, "</svg>");
   let numbered = svg;
 
   for (const [index, [, id]] of [...svg.matchAll(/id="([^"]+)"/g)].entries()) {
@@ -65,7 +72,7 @@ const drawingOf = async (config: AvatarConfig, color: string) => {
 describe("<AvatarRenderer />", () => {
   describe("given the orientations and part thumbnails of the V8 design", () => {
     it("Matches the V8 previews of the sample orientations", async () => {
-      expect(V8_PREVIEWS).toHaveLength(94);
+      expect(V8_PREVIEWS).toHaveLength(91);
 
       for (const { name, config, color, sha256 } of V8_PREVIEWS) {
         expect([name, fingerprint(await drawingOf(config, color))]).toEqual([
@@ -77,11 +84,11 @@ describe("<AvatarRenderer />", () => {
   });
 
   describe("given every identity of the approved avatar system", () => {
-    it("draws each as the system does, in styles 01, 04 and 05", async () => {
-      expect(Object.keys(AVATAR_SYSTEM_PREVIEWS)).toHaveLength(90);
+    it("draws each figure as the system does, in styles 01 and 04", async () => {
+      expect(Object.keys(AVATAR_SYSTEM_PREVIEWS)).toHaveLength(60);
 
       for (const { slug, disc, config } of AVATAR_IDENTITIES) {
-        for (const style of ["01", "04", "05"] as const) {
+        for (const style of ["01", "04"] as const) {
           const svg = await drawingOf({ ...config, style }, disc);
 
           expect([slug, style, fingerprint(svg)]).toEqual([
@@ -92,6 +99,20 @@ describe("<AvatarRenderer />", () => {
         }
       }
     });
+  });
+
+  describe("given a figure or a silhouette", () => {
+    it.each(["01", "04"] as const)(
+      "draws the badge of style %s with the symbol's icon of the app's set, an old symbol as the icon that stands in for it",
+      async (style) => {
+        const drawing = await drawingOf({ ...ROWERZYSTA, style }, "#2a9d8f");
+
+        expect(drawing).toContain(
+          drawAvatarBadge("#2a9d8f", "fa-bicycle", "disc"),
+        );
+        expect(drawing).toContain(ORIENTATION_ICONS["fa-bicycle"].body);
+      },
+    );
   });
 
   describe("given unknown ids", () => {
@@ -106,7 +127,7 @@ describe("<AvatarRenderer />", () => {
         "#2a9d8f",
       );
       const fallback = await drawingOf(
-        { ...ROWERZYSTA, symbol: "eu" },
+        { ...ROWERZYSTA, symbol: "fa-star" },
         "#2a9d8f",
       );
 

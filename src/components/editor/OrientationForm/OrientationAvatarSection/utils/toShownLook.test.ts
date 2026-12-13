@@ -23,7 +23,7 @@ describe("toShownLook()", () => {
           "#4c75b2",
         ),
       ).toEqual({
-        avatar: { kind: "drawing", config: { ...FIGURE, symbol: "coin" } },
+        avatar: { kind: "drawing", config: { ...FIGURE, symbol: "fa-coins" } },
       });
     });
   });

@@ -271,17 +271,18 @@ export const AVATAR_BODY_PATH =
   "M0 40V26.6C0 23.4 3.6 21.6 8.6 21.1L13.8 20.4H18.2L23.4 21.1C28.4 21.6 32 23.4 32 26.6V40Z";
 
 // A symbol that is also clothing is worn by the figure of style 01, as well
-// as shown in the badge: the cross on the chest, the bow tie and the striped
-// tie at the neck (in place of the chosen neckwear).
+// as shown in the badge, by the icon it is (`toAvatarSymbolIcon`): the cross
+// on the chest, the bow tie and the man in a tie (a striped tie) at the neck
+// (in place of the chosen neckwear).
 export const AVATAR_SYMBOL_OUTFITS: Readonly<
   Record<string, Readonly<Record<string, AvatarSymbolOutfit>>>
 > = {
-  cross: { m: { chest: "bigCross" }, f: { chest: "pendantCross" } },
-  bowtie: {
+  "fa-cross": { m: { chest: "bigCross" }, f: { chest: "pendantCross" } },
+  "mp-bow-tie": {
     m: { neck: { part: "bowtie", color: "black" } },
     f: { neck: { part: "bowtie", color: "athRed" } },
   },
-  stripedTie: {
+  "fa-user-tie": {
     m: { neck: { part: "stripedTie" } },
     f: { neck: { part: "stripedTie" } },
   },

@@ -231,11 +231,11 @@ describe("<OrientationForm />", () => {
   });
   describe("when the avatar changes", () => {
     it("sends the new avatar with the other values, the symbols of the others marked", () => {
-      const { onSubmit } = renderForm({ usedSymbols: ["rose"] });
+      const { onSubmit } = renderForm({ usedSymbols: ["mp-rose"] });
 
       fireEvent.click(screen.getByRole("radio", { name: "Sylwetka" }));
       fireEvent.click(
-        screen.getByRole("button", { name: "róża (ma go inna orientacja)" }),
+        screen.getByRole("button", { name: "róża (ma ją inna orientacja)" }),
       );
       fireEvent.click(screen.getByRole("button", { name: "Zapisz" }));
 
@@ -244,7 +244,7 @@ describe("<OrientationForm />", () => {
         avatar: {
           ...EDITED_ORIENTATION_VALUES.avatar,
           style: "04",
-          symbol: "rose",
+          symbol: "mp-rose",
         },
       });
     });

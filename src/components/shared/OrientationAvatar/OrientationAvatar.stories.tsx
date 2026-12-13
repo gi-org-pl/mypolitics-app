@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import personAvatar from "@/assets/icons/person-avatar.svg";
-import { AVATAR_DEFAULT_SYMBOL } from "@/constants/avatar/avatarSymbols";
 import { ORIENTATION_PALETTE } from "@/constants/color";
 import { GLYPHS } from "@/constants/image.fixtures";
 import {
@@ -10,6 +9,7 @@ import {
 } from "@/constants/orientation-icon/orientationIcons";
 import { AVATAR_IDENTITIES } from "@/utils/avatar/config/avatarIdentities.fixtures";
 import { readAvatarString } from "@/utils/avatar/string/readAvatarString";
+import { DEFAULT_ORIENTATION_ICON } from "@/utils/orientation-icon/getNameIcon";
 import { toOrientationIconUrl } from "@/utils/orientation-icon/toOrientationIconUrl";
 import { OrientationAvatar } from "./OrientationAvatar";
 
@@ -121,7 +121,7 @@ export const Fallback: Story = {
 // it over the image: here strings the old quizzes got in place of their
 // icons (#542), on the colours they got (#550).
 const fromAvatarString = (text: string) =>
-  readAvatarString(text, AVATAR_DEFAULT_SYMBOL);
+  readAvatarString(text, DEFAULT_ORIENTATION_ICON);
 
 // A symbol: the torch, as liberalism of wyborczy-2023 has it.
 export const AvatarStringSymbol: Story = {

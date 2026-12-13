@@ -1,20 +1,21 @@
 import { useLingui } from "@lingui/react/macro";
 
 import { AvatarParts } from "@/components/editor/AvatarParts/AvatarParts";
-import { SymbolPicker } from "@/components/editor/SymbolPicker/SymbolPicker";
+import { IconPicker } from "@/components/editor/IconPicker/IconPicker";
 import { GlossaryTerm } from "@/components/shared/GlossaryTerm/GlossaryTerm";
-import { AVATAR_SYMBOL_NAMES } from "@/constants/avatar/avatarSymbols";
+import { ORIENTATION_ICONS } from "@/constants/orientation-icon/orientationIcons";
 import { withNameSymbol } from "@/utils/avatar/config/withNameSymbol";
 
 import { AVATAR_HEADING_CLASS_NAME } from "../../OrientationForm.constants";
 import type { OrientationAvatarDrawingProps } from "./OrientationAvatarDrawing.types";
 
-const SYMBOL_COUNT = Object.keys(AVATAR_SYMBOL_NAMES).length;
+const SYMBOL_COUNT = Object.keys(ORIENTATION_ICONS).length;
 
-// The figure of the avatar: the look of its parts, then "Symbol" with the
-// 64 symbols. A symbol never chosen is the best match for the name and
-// follows it; choosing one keeps it. The other choices keep the symbol as it
-// is, chosen or not.
+// The figure of the avatar: the look of its parts, then "Symbol" - the
+// badge - chosen from the icons of the app's set, drawn as the badge draws
+// it, on the orientation's colour. A symbol never chosen is the best match
+// for the name and follows it; choosing one keeps it. The other choices keep
+// the symbol as it is, chosen or not.
 export const OrientationAvatarDrawing = ({
   name,
   avatar,
@@ -40,10 +41,11 @@ export const OrientationAvatarDrawing = ({
           {SYMBOL_COUNT}
         </span>
       </div>
-      <SymbolPicker
+      <IconPicker
         name={name}
+        color={color}
         value={shown.symbol}
-        usedSymbols={usedSymbols}
+        usedIcons={usedSymbols}
         onChange={(symbol) => onChange({ ...avatar, symbol })}
       />
     </>

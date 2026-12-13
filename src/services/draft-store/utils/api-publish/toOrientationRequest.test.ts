@@ -7,6 +7,7 @@ import {
 import { orientationResponseSchema } from "@/services/api/schemas/orientation";
 import { toQuizOrientation } from "@/services/api/utils/orientation/toQuizOrientation";
 import type { OrientationDraft } from "@/types/quiz-draft";
+import { getNameIcon } from "@/utils/orientation-icon/getNameIcon";
 
 import { toOrientationRequest } from "./toOrientationRequest";
 
@@ -130,7 +131,7 @@ describe("toOrientationRequest()", () => {
   describe("given an orientation with only its name", () => {
     const request = toOrientationRequest(orientation(), languages);
 
-    it("sends the name as the description, the first colour of a new orientation, and no image", () => {
+    it("sends the name as the description, the first colour of a new orientation, and the icon that fits its name", () => {
       expect(request).toEqual({
         id: ID,
         type: "PARTY",
@@ -143,6 +144,7 @@ describe("toOrientationRequest()", () => {
           en: JSON.stringify({ short: "Partia" }),
         },
         color: ORIENTATION_PALETTE[ORIENTATION_COLOR_ORDER[0] - 1],
+        logoUrl: { pl: getNameIcon("Partia"), en: getNameIcon("Partia") },
         linkedOrientations: [],
       });
     });
@@ -195,6 +197,21 @@ describe("toOrientationRequest()", () => {
           { isOfficialQuiz: false },
         ).icon,
       ).toBe("fa-dove");
+    });
+
+    it("sends the image when an avatar, which the app draws over the icon, is set too", () => {
+      expect(
+        toOrientationRequest(
+          orientation({
+            config: [
+              { key: "icon", value: "fa-dove" },
+              { key: "avatar.emoji", value: "🚲" },
+              { key: "image", value: "https://cdn.example.com/logo.png" },
+            ],
+          }),
+          languages,
+        ).logoUrl?.pl,
+      ).toBe("https://cdn.example.com/logo.png");
     });
 
     it("sends the image for an id the set does not have", () => {

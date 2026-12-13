@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-
+import { AVATAR_SYMBOL_ICONS } from "@/constants/orientation-icon/avatarSymbolIcons";
+import { ORIENTATION_ICONS } from "@/constants/orientation-icon/orientationIcons";
 import {
   AVATAR_COLOR_SLOTS,
   CLOTHING_SWATCHES,
@@ -8,7 +9,6 @@ import {
 } from "./avatarColors";
 import { AVATAR_PART_SLOTS } from "./avatarParts";
 import { AVATAR_REGISTRY } from "./avatarRegistry";
-import { AVATAR_SYMBOL_NAMES } from "./avatarSymbols";
 
 const PERSON = AVATAR_REGISTRY[2].keys;
 const fieldsOf = (kind: number) =>
@@ -71,8 +71,13 @@ describe("AVATAR_REGISTRY", () => {
   });
 
   describe("given the tables of the avatar system", () => {
-    it("numbers the 64 symbols in the order of the library", () => {
-      expect(PERSON[3].values).toEqual(Object.keys(AVATAR_SYMBOL_NAMES));
+    it("numbers the 64 symbols in the order of the library, then every icon of the app's set", () => {
+      const values = PERSON[3].values ?? [];
+
+      expect(values.slice(0, 64)).toEqual(Object.keys(AVATAR_SYMBOL_ICONS));
+      expect([...values.slice(64)].sort()).toEqual(
+        Object.keys(ORIENTATION_ICONS).sort(),
+      );
     });
 
     it("numbers every option of every part, and nothing else", () => {

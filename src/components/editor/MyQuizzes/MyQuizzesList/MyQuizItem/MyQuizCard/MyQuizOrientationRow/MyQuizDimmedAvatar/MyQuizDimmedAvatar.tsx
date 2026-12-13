@@ -12,6 +12,7 @@ export const MyQuizDimmedAvatar = ({
   <span className="relative block shrink-0 rounded-full">
     <OrientationAvatar
       imageUrl={orientation.imageUrl}
+      avatar={orientation.avatar}
       color={orientation.color}
       size="card"
     />

@@ -2,6 +2,7 @@ import { fireEvent, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import { AVATAR_PRESETS } from "@/constants/avatar/avatarPresets";
+import { ORIENTATION_ICONS } from "@/constants/orientation-icon/orientationIcons";
 import type { AvatarConfig } from "@/types/avatar";
 import { GlossaryContext } from "@/utils/glossary/glossaryContext";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
@@ -36,17 +37,19 @@ const renderDrawing = (props: Partial<OrientationAvatarDrawingProps> = {}) => {
   return { onChange, openGlossary };
 };
 
-const symbolGrid = () => screen.getByRole("group", { name: "Symbole" });
+const symbolGrid = () => screen.getByRole("group", { name: "Ikony" });
 
 describe("<OrientationAvatarDrawing />", () => {
   describe("given a figure", () => {
-    it("shows the look of its parts, then the 64 symbols under Symbol", () => {
+    it("shows the look of its parts, then the icons of the set under Symbol", () => {
       renderDrawing();
 
       expect(screen.getByText("Wygląd postaci")).toBeInTheDocument();
-      expect(screen.getByText("64")).toBeInTheDocument();
       expect(
-        screen.getByRole("searchbox", { name: "Szukaj symbolu" }),
+        screen.getByText(String(Object.keys(ORIENTATION_ICONS).length)),
+      ).toBeInTheDocument();
+      expect(
+        screen.getByRole("searchbox", { name: "Szukaj ikony" }),
       ).toBeInTheDocument();
     });
 
@@ -64,7 +67,7 @@ describe("<OrientationAvatarDrawing />", () => {
       renderDrawing();
 
       expect(
-        within(symbolGrid()).getByRole("button", { name: "moneta" }),
+        within(symbolGrid()).getByRole("button", { name: "monety" }),
       ).toHaveAttribute("aria-pressed", "true");
     });
 
@@ -88,17 +91,17 @@ describe("<OrientationAvatarDrawing />", () => {
         within(symbolGrid()).getByRole("button", { name: "róża" }),
       );
 
-      expect(onChange).toHaveBeenCalledWith({ ...FIGURE, symbol: "rose" });
+      expect(onChange).toHaveBeenCalledWith({ ...FIGURE, symbol: "mp-rose" });
     });
   });
 
   describe("given symbols of the other orientations", () => {
     it("marks them", () => {
-      renderDrawing({ usedSymbols: ["rose"] });
+      renderDrawing({ usedSymbols: ["mp-rose"] });
 
       expect(
         within(symbolGrid()).getByRole("button", {
-          name: "róża (ma go inna orientacja)",
+          name: "róża (ma ją inna orientacja)",
         }),
       ).toBeInTheDocument();
     });

@@ -69,7 +69,7 @@ export const useEditorOrientationForm = (
       .filter(({ id }) => id !== orientation?.id)
       .map(({ copies }) => readCopy(copies, "name", lang, lang) ?? ""),
     usedSymbols: getUsedAvatarSymbols(draft.orientations, editedId, lang),
-    usedIcons: getUsedOrientationIcons(draft.orientations, editedId),
+    usedIcons: getUsedOrientationIcons(draft.orientations, editedId, lang),
     uses: orientation
       ? getOrientationUses(draft, orientation.id, i18n)
       : undefined,

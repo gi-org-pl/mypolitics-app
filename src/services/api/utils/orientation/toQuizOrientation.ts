@@ -1,4 +1,3 @@
-import { AVATAR_DEFAULT_SYMBOL } from "@/constants/avatar/avatarSymbols";
 import type {
   OrientationResponse,
   OrientationTypeResponse,
@@ -6,6 +5,7 @@ import type {
 import type { OrientationType, QuizOrientation } from "@/types/orientation";
 import { readAvatarString } from "@/utils/avatar/string/readAvatarString";
 import { toOrientationColor } from "@/utils/orientation/toOrientationColor";
+import { DEFAULT_ORIENTATION_ICON } from "@/utils/orientation-icon/getNameIcon";
 import { isOrientationIconId } from "@/utils/orientation-icon/isOrientationIconId";
 import { toLegacyIconId } from "@/utils/orientation-icon/toLegacyIconId";
 import { toOrientationIconUrl } from "@/utils/orientation-icon/toOrientationIconUrl";
@@ -65,7 +65,7 @@ export const toQuizOrientation = (
     typeof description === "object" ? description : undefined;
 
   const avatar = response.avatar
-    ? readAvatarString(response.avatar, AVATAR_DEFAULT_SYMBOL)
+    ? readAvatarString(response.avatar, DEFAULT_ORIENTATION_ICON)
     : undefined;
 
   const color = toOrientationColor(response.color);

@@ -31,6 +31,9 @@ export const OrientationAvatarSection = ({
 }: OrientationAvatarSectionProps) => {
   const { t, i18n } = useLingui();
   const discColor = toOrientationColor(color);
+  // An icon is taken whether another orientation shows it as its icon or as
+  // the badge of its figure.
+  const usedAll = [...new Set([...usedSymbols, ...usedIcons])];
 
   return (
     <section
@@ -65,7 +68,7 @@ export const OrientationAvatarSection = ({
           name={name}
           avatar={look.avatar}
           color={discColor}
-          usedSymbols={usedSymbols}
+          usedSymbols={usedAll}
           onChange={(avatar) => onChange("avatar", avatar)}
         />
       )}
@@ -74,7 +77,7 @@ export const OrientationAvatarSection = ({
           name={name}
           icon={look.icon}
           color={discColor}
-          usedIcons={usedIcons}
+          usedIcons={usedAll}
           onChange={(icon) => onChange("icon", icon)}
         />
       )}

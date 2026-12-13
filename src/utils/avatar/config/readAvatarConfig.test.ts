@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { AVATAR_PRESETS } from "@/constants/avatar/avatarPresets";
+import { toAvatarSymbolIcon } from "@/utils/orientation-icon/toAvatarSymbolIcon";
 
 import { AVATAR_IDENTITIES } from "./avatarIdentities.fixtures";
 import { readAvatarConfig } from "./readAvatarConfig";
@@ -8,14 +9,24 @@ import { toAvatarConfigPairs } from "./toAvatarConfigPairs";
 
 describe("readAvatarConfig()", () => {
   describe("given every identity of the avatar system, stored as keys", () => {
-    it("reads each back unchanged - every identity is expressible as keys", () => {
+    it("reads each back unchanged, its old symbol as the icon that stands in for it - every identity is expressible as keys", () => {
       expect(AVATAR_IDENTITIES).toHaveLength(30);
 
       for (const { config } of AVATAR_IDENTITIES) {
-        expect(readAvatarConfig(toAvatarConfigPairs(config), "eu")).toEqual(
-          config,
-        );
+        expect(readAvatarConfig(toAvatarConfigPairs(config), "eu")).toEqual({
+          ...config,
+          symbol: toAvatarSymbolIcon(config.symbol),
+        });
       }
+    });
+  });
+
+  describe("given an icon of the app's set as the symbol", () => {
+    it("reads it as it is", () => {
+      expect(
+        readAvatarConfig([{ key: "avatar.symbol", value: "mp-bow-tie" }], "")
+          .symbol,
+      ).toBe("mp-bow-tie");
     });
   });
 
@@ -23,7 +34,7 @@ describe("readAvatarConfig()", () => {
     it("is the emblem (05) of the fallback symbol, with the M preset", () => {
       expect(readAvatarConfig([], "bicycle")).toEqual({
         style: "05",
-        symbol: "bicycle",
+        symbol: "fa-bicycle",
         preset: "m",
         parts: AVATAR_PRESETS.m.parts,
         colors: AVATAR_PRESETS.m.colors,
@@ -50,7 +61,7 @@ describe("readAvatarConfig()", () => {
       expect(config).toMatchObject({
         style: "05",
         preset: "m",
-        symbol: "leaf",
+        symbol: "fa-leaf",
       });
       expect(config.parts).toMatchObject({ face: "oval", top: "suit" });
       expect(config.parts.glasses).toBeUndefined();

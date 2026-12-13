@@ -71,13 +71,16 @@ describe("toQuizOrientation()", () => {
     it("reads an avatar string into the avatar it draws", () => {
       expect(read({ avatar: "1;3;1:1" }).avatar).toMatchObject({
         kind: "drawing",
-        config: { style: "05", symbol: "rose" },
+        config: { style: "05", symbol: "mp-rose" },
       });
       expect(
         read({
           avatar: "1;2;3:1;4:2;5:1;6:2;9:2;12:7;13:1;14:3;15:5;17:3;21:14",
         }).avatar,
-      ).toEqual({ kind: "drawing", config: AVATAR_IDENTITIES[0].config });
+      ).toEqual({
+        kind: "drawing",
+        config: { ...AVATAR_IDENTITIES[0].config, symbol: "mp-rose" },
+      });
     });
 
     it("reads an emoji avatar", () => {

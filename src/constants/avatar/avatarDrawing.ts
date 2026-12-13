@@ -6,21 +6,15 @@ export const AVATAR_VIEW_BOX = "0 0 32 32";
 // face.
 export const AVATAR_FIGURE_SHIFT = "translate(-2.6 0.4)";
 
-// The badge of styles 01 and 04: a white circle tangent to the disc at 45
-// degrees bottom right, inside the round crop, with the symbol in it. A
-// ring in the disc colour separates it from the figure; the disc clips the
+// The badge of styles 01 and 04: a circle in the disc colour tangent to the
+// disc at 45 degrees bottom right, inside the round crop, with the symbol's
+// icon in it. A white ring separates it from the figure; the disc clips the
 // ring, so the avatar has no outline.
 export const AVATAR_BADGE_RADIUS = 7.3;
 export const AVATAR_BADGE_GAP = 1.1;
 export const AVATAR_BADGE_CENTRE = Number(
   (16 + (16 - AVATAR_BADGE_RADIUS) / Math.SQRT2).toFixed(2),
 );
-export const AVATAR_BADGE_SYMBOL_SCALE = 0.92;
-
-// Style 05: the whole disc in a light tint of the orientation colour (this
-// share of white), the symbol large in the middle.
-export const AVATAR_EMBLEM_TINT = 0.8;
-export const AVATAR_EMBLEM_SYMBOL_SCALE = 1.95;
 
 // Style 04: the figure in dark shades of the disc colour, mixed with the
 // avatar system's ink - the body darker than the head.

@@ -93,7 +93,7 @@ describe("toQuizBundle", () => {
             kind: "drawing",
             config: {
               style: "05",
-              symbol: "rose",
+              symbol: "mp-rose",
               preset: "m",
               parts: {},
               colors: {},
@@ -107,7 +107,7 @@ describe("toQuizBundle", () => {
           generalName.pl,
           avatar,
         ]),
-      ).toContainEqual(["Lewica", "1;3;1:1"]);
+      ).toContainEqual(["Lewica", "1;3;1:293"]);
       expect(
         bundle.survey.orientations.filter(({ avatar }) => avatar),
       ).toHaveLength(1);

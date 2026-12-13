@@ -1,4 +1,3 @@
-import { AVATAR_SYMBOL_ICONS } from "@/constants/orientation-icon/avatarSymbolIcons";
 import type { AvatarConfig } from "@/types/avatar";
 import type { OrientationLook, OrientationOwnLook } from "@/types/editor";
 import type { ConfigPair } from "@/types/quiz-draft";
@@ -46,9 +45,7 @@ export const toOrientationFormLook = (
       ? {
           look: "icon",
           avatar,
-          icon: Object.hasOwn(AVATAR_SYMBOL_ICONS, drawn.config.symbol)
-            ? AVATAR_SYMBOL_ICONS[drawn.config.symbol]
-            : "",
+          icon: drawn.config.symbol,
           own,
         }
       : { look: "avatar", avatar, icon: "", own };

@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
-
 import { surveyToQuizDraft } from "@/services/draft-store/utils/api-import/surveyToQuizDraft";
 import type { DoneQuestion } from "@/types/checkpoint";
 import type { Survey } from "@/types/survey";
+import { getNameIcon } from "@/utils/orientation-icon/getNameIcon";
+import { toOrientationIconUrl } from "@/utils/orientation-icon/toOrientationIconUrl";
 import { createTestDraft } from "@/utils/quiz-draft/quizDraft.fixtures";
 import { identityQuiz } from "@/utils/running-state/identityQuiz.fixtures";
 import { getRunningScores } from "@/utils/running-state/scores/getRunningScores";
@@ -41,6 +42,24 @@ describe("toAppSurvey()", () => {
         ...identityQuiz,
         defaultLanguage: "pl",
         supportedLanguages: ["pl"],
+        // An orientation the API sends with no image of its own is drawn in
+        // the editor with the icon that fits its name.
+        orientations: identityQuiz.orientations.map((orientation) => {
+          if (
+            orientation.imageUrl ||
+            orientation.imageUrlForms ||
+            orientation.avatar
+          ) {
+            return orientation;
+          }
+          const icon = getNameIcon(orientation.name ?? "");
+
+          return {
+            ...orientation,
+            icon,
+            imageUrl: toOrientationIconUrl(icon, orientation.color),
+          };
+        }),
       });
     });
 
