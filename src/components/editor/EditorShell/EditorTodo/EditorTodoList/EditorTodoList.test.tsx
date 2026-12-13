@@ -15,7 +15,7 @@ const ISSUES: QuizDraftIssue[] = [
     code: "question.unmatched",
     tab: "questions",
     entityId: QUESTION_ID,
-    blocking: true,
+    blocking: false,
   },
   { code: "modules.none", tab: "results", blocking: true },
 ];
@@ -41,7 +41,7 @@ describe("<EditorTodoList />", () => {
       ).toHaveFocus();
       expect(
         screen.getByRole("button", {
-          name: "Brakuje Pytanie 1 Żadna odpowiedź nie wpływa na wynik",
+          name: "Uwaga Pytanie 1 Żadna odpowiedź nie wpływa na wynik",
         }),
       ).toBeVisible();
       expect(

@@ -65,7 +65,7 @@ describe("editor fixtures", () => {
       expect(validateQuizDraft(createPresidentialQuizSnapshot())).toEqual([
         {
           code: "question.unmatched",
-          blocking: true,
+          blocking: false,
           tab: "questions",
           entityId: PRESIDENTIAL_UNMATCHED_QUESTION_ID,
         },

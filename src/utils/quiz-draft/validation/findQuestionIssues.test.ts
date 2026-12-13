@@ -64,13 +64,18 @@ describe("findQuestionIssues()", () => {
   });
 
   describe("given no answer that feeds an orientation", () => {
-    it("lists question.unmatched", () => {
+    it("lists question.unmatched as a note that does not block", () => {
       const each = question();
 
       each.answers[0].effects = [];
 
-      expect(findQuestionIssues(each, "pl").map(({ code }) => code)).toEqual([
-        "question.unmatched",
+      expect(findQuestionIssues(each, "pl")).toEqual([
+        {
+          code: "question.unmatched",
+          blocking: false,
+          tab: "questions",
+          entityId: each.id,
+        },
       ]);
     });
   });

@@ -9,7 +9,8 @@ import { isBlank } from "@/utils/text/isBlank";
 
 // The issues of one question, in the default language: no text, fewer than
 // two answers, an answer without text (the questionnaire drops blank
-// answers), no answer that feeds an orientation, and too many answers.
+// answers), and too many answers; with no answer that feeds an orientation a
+// question only notes it, as the API takes such a question.
 export const findQuestionIssues = (
   question: QuestionDraft,
   lang: string,
@@ -40,7 +41,7 @@ export const findQuestionIssues = (
     question.answers.length > 0 &&
     question.answers.every((answer) => answer.effects.length === 0)
   ) {
-    issues.push({ code: "question.unmatched", blocking: true, ...at });
+    issues.push({ code: "question.unmatched", blocking: false, ...at });
   }
 
   if (question.answers.length > QUIZ_DRAFT_LIMITS.answersPerQuestion) {
