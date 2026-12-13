@@ -41,9 +41,9 @@ describe("useScrollToHash()", () => {
 
   describe("given an address whose hash names an element", () => {
     it("scrolls that element into view once, also when rendered again", () => {
-      const section = addSection("uzywane-pliki-cookies");
+      const section = addSection("cookies-used");
 
-      window.history.replaceState(null, "", "/privacy#uzywane-pliki-cookies");
+      window.history.replaceState(null, "", "/privacy#cookies-used");
       const { rerender } = renderHook(() => useScrollToHash());
       rerender();
 

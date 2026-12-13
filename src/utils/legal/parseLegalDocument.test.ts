@@ -20,12 +20,12 @@ describe("parseLegalDocument()", () => {
     const document = parse(
       "Wstęp z *kursywą*.",
       "",
-      "## Cele przetwarzania danych",
+      "## Cele przetwarzania danych {#purposes-of-processing}",
       "",
       "- pierwszy",
       "- drugi",
       "",
-      "### Szczegóły & wyjątki",
+      "### Szczegóły & wyjątki {#details-and-exceptions}",
       "",
       "| Cel | Przykład |",
       "| --- | --- |",
@@ -53,44 +53,41 @@ describe("parseLegalDocument()", () => {
       expect(document.html).toContain("<td>Logowanie</td>");
     });
 
-    it("gives every heading an anchor made from its text", () => {
+    it("gives every heading the anchor written at its end", () => {
       expect(document.html).toContain(
-        '<h2 id="cele-przetwarzania-danych">Cele przetwarzania danych</h2>',
+        '<h2 id="purposes-of-processing">Cele przetwarzania danych</h2>',
       );
       expect(document.html).toContain(
-        '<h3 id="szczegoly-wyjatki">Szczegóły &amp; wyjątki</h3>',
+        '<h3 id="details-and-exceptions">Szczegóły &amp; wyjątki</h3>',
       );
     });
 
     it("lists the headings in order, as plain text with their level", () => {
       expect(document.headings).toEqual([
         {
-          id: "cele-przetwarzania-danych",
+          id: "purposes-of-processing",
           text: "Cele przetwarzania danych",
           level: 2,
         },
-        { id: "szczegoly-wyjatki", text: "Szczegóły & wyjątki", level: 3 },
+        { id: "details-and-exceptions", text: "Szczegóły & wyjątki", level: 3 },
       ]);
     });
   });
 
-  describe("given two headings with the same text", () => {
-    it("gives the second one its own anchor", () => {
-      const document = parse("## Kontakt", "", "## Kontakt");
-
-      expect(document.headings.map((heading) => heading.id)).toEqual([
-        "kontakt",
-        "kontakt-2",
-      ]);
+  describe("given two headings with the same anchor", () => {
+    it("stops the build", () => {
+      expect(() =>
+        parse("## Kontakt {#contact}", "", "## Kontakt {#contact}"),
+      ).toThrow(/two headings/);
     });
   });
 
   describe("given a heading with inline markup", () => {
     it("keeps the markup in the body and drops it from the list", () => {
-      const document = parse("## Kim jest *myPolitics*?");
+      const document = parse("## Kim jest *myPolitics*? {#who-is-mypolitics}");
 
       expect(document.html).toContain(
-        '<h2 id="kim-jest-mypolitics">Kim jest <em>myPolitics</em>?</h2>',
+        '<h2 id="who-is-mypolitics">Kim jest <em>myPolitics</em>?</h2>',
       );
       expect(document.headings[0].text).toBe("Kim jest myPolitics?");
     });
@@ -117,22 +114,22 @@ describe("parseLegalDocument()", () => {
       'version: "1.0"',
       "lastUpdated: 2023-09-17",
       "history: 1.0 | 2023-09-17 | Pierwsza wersja",
-      "summary: data | Dane | Jakie dane. | cele",
-      "summary: purpose | Cel | Po co. | cele",
-      "summary: rights | Prawa | Jakie prawa. | prawa",
+      "summary: data | Dane | Jakie dane. | purposes",
+      "summary: purpose | Cel | Po co. | purposes",
+      "summary: rights | Prawa | Jakie prawa. | rights",
       `summary: contact | Kontakt | Napisz. | ${section}`,
       "---",
-      "## Cele",
+      "## Cele {#purposes}",
       "",
-      "## Prawa",
+      "## Prawa {#rights}",
     ];
 
     it("keeps its points when every one leads to a heading", () => {
       expect(
-        parseLegalDocument(summary("prawa").join("\n")).summary.map(
+        parseLegalDocument(summary("rights").join("\n")).summary.map(
           (item) => item.section,
         ),
-      ).toEqual(["cele", "cele", "prawa", "prawa"]);
+      ).toEqual(["purposes", "purposes", "rights", "rights"]);
     });
 
     it("throws when a point leads to a heading the body does not have", () => {

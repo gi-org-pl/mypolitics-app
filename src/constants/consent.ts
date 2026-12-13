@@ -29,7 +29,7 @@ export const CONSENT_OPTIONAL_CATEGORIES = [
 ] as const;
 
 // The cookies section of the privacy policy.
-export const CONSENT_POLICY_PATH = `${PATHS.privacy}#uzywane-pliki-cookies`;
+export const CONSENT_POLICY_PATH = `${PATHS.privacy}#cookies-used`;
 
 // The pages a person reads before choosing: the cookie question waits
 // until they leave them, so the dialog never covers what it refers to

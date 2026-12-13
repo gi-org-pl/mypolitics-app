@@ -1,5 +1,6 @@
 import { LEGAL_DOCUMENT_TEXT_ID } from "@/constants/legal";
 import { useScrollToHash } from "@/utils/dom/useScrollToHash";
+import { useLegacyLegalAnchor } from "@/utils/legal/useLegacyLegalAnchor";
 
 import type { LegalDocumentProps } from "./LegalDocument.types";
 import { LegalDocumentBody } from "./LegalDocumentBody/LegalDocumentBody";
@@ -21,6 +22,7 @@ export const LegalDocument = ({
   document,
   summary,
 }: LegalDocumentProps) => {
+  useLegacyLegalAnchor();
   useScrollToHash();
 
   return (

@@ -7,7 +7,7 @@ startWithDecidedConsent();
 
 const HOME_PATH = "/";
 const PRIVACY_PATH = "/privacy";
-const COOKIES_ANCHOR = "uzywane-pliki-cookies";
+const COOKIES_ANCHOR = "cookies-used";
 const COOKIES_HEADING = "Używane pliki cookies";
 const TABLE_OF_CONTENTS = "Spis treści";
 const NARROW_WINDOW = { width: 360, height: 740 };
@@ -187,7 +187,7 @@ test.describe("Feature: Legal documents", () => {
     });
 
     await test.step("Then that section of the full text is in view", async () => {
-      await expect(page).toHaveURL(`${PRIVACY_PATH}#prawa-uzytkownika`);
+      await expect(page).toHaveURL(`${PRIVACY_PATH}#user-rights`);
       await expect(
         page.getByRole("heading", { level: 2, name: "Prawa użytkownika" }),
       ).toBeInViewport();
@@ -201,7 +201,7 @@ test.describe("Feature: Legal documents", () => {
     });
 
     await test.step("Then the full text starts at the top of the window", async () => {
-      await expect(page).toHaveURL(`${PRIVACY_PATH}#pelna-tresc`);
+      await expect(page).toHaveURL(`${PRIVACY_PATH}#full-text`);
       await expect(
         page.getByRole("button", { name: TABLE_OF_CONTENTS }),
       ).toBeInViewport();
@@ -245,9 +245,24 @@ test.describe("Feature: Legal documents", () => {
     });
 
     await test.step("Then that section is in view", async () => {
-      await expect(page).toHaveURL("/terms#vi-prawa-autorskie");
+      await expect(page).toHaveURL("/terms#copyright");
       await expect(
         page.getByRole("heading", { level: 2, name: "VI. Prawa autorskie" }),
+      ).toBeInViewport();
+    });
+  });
+
+  test("Scenario: A link with an old Polish anchor opens at its section", async ({
+    page,
+  }) => {
+    await test.step("When a visitor opens a link saved before the anchors became English", async () => {
+      await page.goto(`${PRIVACY_PATH}#prawa-uzytkownika`);
+    });
+
+    await test.step("Then the address holds the English anchor and the section is in view", async () => {
+      await expect(page).toHaveURL(`${PRIVACY_PATH}#user-rights`);
+      await expect(
+        page.getByRole("heading", { level: 2, name: "Prawa użytkownika" }),
       ).toBeInViewport();
     });
   });

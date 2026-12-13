@@ -6,7 +6,7 @@ const ITEM = {
   icon: "rights" as const,
   heading: "Twoje prawa",
   text: "Możesz żądać dostępu do danych.",
-  section: "prawa-uzytkownika",
+  section: "user-rights",
 };
 
 describe("getSectionTitle()", () => {
@@ -15,7 +15,7 @@ describe("getSectionTitle()", () => {
       expect(
         getSectionTitle(ITEM, [
           { id: "cele", text: "Cele", level: 2 },
-          { id: "prawa-uzytkownika", text: "Prawa użytkownika", level: 2 },
+          { id: "user-rights", text: "Prawa użytkownika", level: 2 },
         ]),
       ).toBe("Prawa użytkownika");
     });

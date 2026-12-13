@@ -15,11 +15,11 @@ history: 1.0 | 2026-12-05 | Treść przeniesiona z poprzedniej wersji serwisu; z
 
 # The summary is a draft awaiting the owner's approval (#300). Not binding.
 
-summary: data | Jakie dane zbieramy | Przy zakładaniu konta m.in. dane kontaktowe i dane logowania, a z ankiet opinie w formie zagregowanej i anonimowej. Poza danymi niezbędnymi to Ty decydujesz, ile danych podajesz. | jakie-dane-sa-gromadzone
-summary: purpose | Po co je przetwarzamy | Do prowadzenia kont, rozwijania serwisu, anonimowych badań i statystyk, obowiązków prawnych i celów technicznych. Komunikacja marketingowa tylko za osobną zgodą. | cele-przetwarzania-danych
-summary: time | Jak długo je przechowujemy | Tak długo, jak to konieczne według tej polityki i przepisów prawa. | jakie-dane-sa-gromadzone
-summary: protection | Poglądy i inne dane szczególne | Ich przetwarzanie wymaga osobnej zgody, którą może wyrazić osoba po 16. roku życia. Zgodę możesz wycofać w każdej chwili. | czym-sa-specjalne-kategorie-danych
-summary: rights | Twoje prawa | Możesz żądać dostępu do danych, ich poprawienia, usunięcia, ograniczenia przetwarzania i wnieść sprzeciw. Pytania o dane wyślij na biuro@mypolitics.pl. | prawa-uzytkownika
+summary: data | Jakie dane zbieramy | Przy zakładaniu konta m.in. dane kontaktowe i dane logowania, a z ankiet opinie w formie zagregowanej i anonimowej. Poza danymi niezbędnymi to Ty decydujesz, ile danych podajesz. | what-data-is-collected
+summary: purpose | Po co je przetwarzamy | Do prowadzenia kont, rozwijania serwisu, anonimowych badań i statystyk, obowiązków prawnych i celów technicznych. Komunikacja marketingowa tylko za osobną zgodą. | purposes-of-processing
+summary: time | Jak długo je przechowujemy | Tak długo, jak to konieczne według tej polityki i przepisów prawa. | what-data-is-collected
+summary: protection | Poglądy i inne dane szczególne | Ich przetwarzanie wymaga osobnej zgody, którą może wyrazić osoba po 16. roku życia. Zgodę możesz wycofać w każdej chwili. | special-categories-of-data
+summary: rights | Twoje prawa | Możesz żądać dostępu do danych, ich poprawienia, usunięcia, ograniczenia przetwarzania i wnieść sprzeciw. Pytania o dane wyślij na biuro@mypolitics.pl. | user-rights
 ---
 
 _myPolitics_ jest inicjatywą, która dba o transparentność funkcjonowania, bezpieczeństwo danych i społeczną odpowiedzialność przetwarzania informacji. Bez zaufania osób korzystających z platformy, nie moglibyśmy tworzyć badań, które pomagają w podejmowaniu trafniejszych decyzji i odpowiadają na pytania dotyczące m.in. trendów społecznych.
@@ -44,7 +44,7 @@ Jako organizacja chcemy, aby treść niniejszego dokumentu była przejrzysta i n
 
 Jednocześnie informujemy, że użytkownik ma prawo wnieść skargę do odpowiedniego organu regulującego zakres używania danych. Dla _myPolitics_ stosownym podmiotem jest: Urząd Ochrony Danych Osobowych, ul. Stawki 2, 00-193 Warszawa, Polska. Dedykowany formularz do zgłaszania oficjalnych naruszeń znajduje się [tutaj](https://uodo.gov.pl/pl/134/233).
 
-## Cele przetwarzania danych
+## Cele przetwarzania danych {#purposes-of-processing}
 
 Poniżej znajdują się cele i przykłady przetwarzania danych w ramach _myPolitics_:
 
@@ -70,7 +70,7 @@ Listę zaufanych partnerów, spełniających najwyższe standardy bezpieczeństw
 | -------------- | --------------- |
 |                |                 |
 
-## Jakie dane są gromadzone?
+## Jakie dane są gromadzone? {#what-data-is-collected}
 
 Podczas korzystania z usług organizacji, użytkownicy przekazują nam dane, które pozwalają prowadzić działalność zgodnie z określonymi celami. Poza informacjami niezbędnymi do funkcjonowania to użytkownik w pełni decyduje, ile danych chce udostępnić. Dane przechowywane są tak długo, jak to jest konieczne w ramach niniejszego dokumentu i stosownych przepisów prawa.
 
@@ -82,7 +82,7 @@ Podczas korzystania z usług organizacji, użytkownicy przekazują nam dane, kt�
 | Gdy użytkownik wyrazi zgodę na uruchomienie oprogramowania monitorującego                                         | Metadane urządzenia, adres IP, lokalizację, tokeny podmiotów trzecich umożliwiających identyfikację źródła i urządzenia, z wyłączeniem danych poufnych                                                                                                                                  |
 | Gdy użytkownik dostanie wiadomość od _myPolitics_ (w tym za uprzednim wyrażeniem zgody na działania marketingowe) | Data i godzina otworzenia maila, interakcje zrealizowane w ramach przesłanej wiadomości, zapis przekierowań na strony docelowe (oznaczone odpowiednimi linkami śledzącymi)                                                                                                              |
 
-## Czym są specjalne kategorie danych?
+## Czym są specjalne kategorie danych? {#special-categories-of-data}
 
 Specjalne kategorie danych to dane podlegające specjalnym zasadom przetwarzania ze względu na ich szczególny charakter. W ramach _myPolitics_ są to:
 
@@ -97,7 +97,7 @@ Wyrażenie zgody na przetwarzanie specjalnych kategorii danych osobowych jest mo
 
 W przypadku wykrycia nieprawidłowości, rekomendowany jest kontakt pod adresem: biuro@mypolitics.pl lub korzystając z funkcjonalności _Usuń konto_ w panelu zarejestrowanego użytkownika.
 
-## Jak dbamy o informacje?
+## Jak dbamy o informacje? {#how-we-protect-information}
 
 Jako organizacja podchodzimy poważnie do kwestii bezpieczeństwa. Stosujemy m.in. następujące środki:
 
@@ -109,7 +109,7 @@ Jako organizacja podchodzimy poważnie do kwestii bezpieczeństwa. Stosujemy m.i
 
 Jesteśmy otwarci na wszelkie sugestie oraz informacje mające na celu poprawienie świadczonego standardu usług — zachęcamy do kontaktu e-mailowego: biuro@mypolitics.pl
 
-## Prawa użytkownika
+## Prawa użytkownika {#user-rights}
 
 Zgodnie z przepisami prawa, użytkownik ma prawa dotyczące przetwarzania swoich danych przez _myPolitics_. Szczegóły załączamy poniżej:
 
@@ -125,7 +125,7 @@ Co do zasady, nie praktykujemy prawa do przenoszenia danych. Jest to związane z
 
 Do każdego zapytania podchodzimy indywidualnie i zachęcamy do kontaktu pod adresem: biuro@mypolitics.pl lub korzystając z funkcjonalności _Usuń konto_ w panelu zarejestrowanego użytkownika.
 
-## Używane pliki cookies
+## Używane pliki cookies {#cookies-used}
 
 _myPolitics_ wykorzystuje pliki cookies dla zapewnienia lepszego komfortu korzystania z usługi, personalizacji zawartości i innych celów określonych w niniejszym dokumencie. W poniższej tabeli wymieniono i opisano własne pliki cookie, które stosujemy w naszej witrynie:
 

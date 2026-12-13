@@ -114,7 +114,7 @@ describe("getLegalDocument()", () => {
     it("has the cookies section the consent banner links to", () => {
       expect(
         getLegalDocument("privacy").headings.map((heading) => heading.id),
-      ).toContain("uzywane-pliki-cookies");
+      ).toContain("cookies-used");
     });
   });
 
