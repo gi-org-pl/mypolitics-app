@@ -3,8 +3,9 @@ import type { OwnResultModule } from "@/types/results";
 // The result modules of the quiz of 600+ questions (slug `600-pytan`), a
 // quiz the API does not have yet and the mock serves
 // (`quiz-bundle-600-pytan.json`): the header over the ideologies of its
-// effects, its 19 axes, the ideologies, the parties and the public figures of
-// its effects (the old site held all three as parties), and its 55 traits.
+// effects, its 19 axes, the ideologies and the parties of its effects, and its
+// 55 traits. The public figures of its effects stay in the quiz data but have
+// no module.
 // The four records the old site marked as unfinished are in no module. Every
 // identifier is made from the old site's (`toMockId`). The comment beside an
 // identifier says which record it is.
@@ -266,59 +267,9 @@ export const TEMPORARY_600_PYTAN_RESULT_MODULES: OwnResultModule[] = [
     ],
   },
   {
-    id: "fc6cd64c-ce1d-4a48-851d-5e756bfc59ae", // its public figures
-    type: "horizontal_bar",
-    position: 4,
-    column: "end",
-    orientationIds: [
-      "60556924-4cb5-45b0-8006-efb178000000",
-      "605569a5-4cb5-45b0-8006-efb1bf000000",
-      "605569c5-4cb5-45b0-8006-efb1d1000000",
-      "60556a12-4cb5-45b0-8006-efb215000000",
-      "60556a73-4cb5-45b0-8006-efb29f000000",
-      "6057b004-bd78-4700-8007-c83765000000",
-      "605de1a6-a20a-4620-8007-37b648000000",
-      "606b08c2-9e9c-4380-8006-1827ef000000",
-      "606b4cab-9e9c-4380-8006-1c2066000000",
-      "606b88f6-9e9c-4380-8006-2186f0000000",
-      "606c6ba1-9e9c-4380-8006-2b1d56000000",
-      "6079c6f8-366a-4c40-8006-41d909000000",
-      "60b3e41e-77a5-4d70-8006-36df14000000",
-      "60d7b323-1f40-44f0-8006-b34fb2000000",
-      "6198f1a6-ff32-4d00-8007-b8c70d000000",
-      "6198f1bd-ff32-4d00-8007-b8c7b0000000",
-      "61aa6485-5cf9-4170-8006-222b5d000000",
-      "61bfae6c-a18e-4db0-8007-4b090b000000",
-      "61bfaee4-a18e-4db0-8007-4b0c8c000000",
-      "61bfaefd-a18e-4db0-8007-4b0d73000000",
-      "61bfaf2b-a18e-4db0-8007-4b0fa4000000",
-      "61bfaf43-a18e-4db0-8007-4b0fe3000000",
-      "61c0c015-a18e-4db0-8007-52a3fa000000",
-      "61d8f08c-8543-4902-852c-7d8938000000",
-      "62680641-5d7f-4b20-8009-8a1918000000",
-      "628bb8b6-5d7f-4b20-8009-6657cc000000",
-    ],
-    axisIds: [],
-    config: [
-      {
-        key: "visibleRows",
-        value: 5,
-      },
-    ],
-    copies: [
-      {
-        key: "title",
-        value: {
-          pl: "Osoby publiczne",
-          en: "Public figures",
-        },
-      },
-    ],
-  },
-  {
     id: "a2f0dffc-ab66-4325-a91c-26d28ae49023", // its traits
     type: "traits",
-    position: 5,
+    position: 4,
     column: "start",
     orientationIds: [
       "62adeb5e-6485-41f0-8008-e7abc2000000",

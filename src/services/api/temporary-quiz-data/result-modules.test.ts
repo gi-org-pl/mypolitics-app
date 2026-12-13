@@ -661,7 +661,6 @@ describe("the lists of the mocked quizzes", () => {
         ["multi_axis", "start", "Osie poglądów", undefined],
         ["horizontal_bar", "end", "Ideologie", 10],
         ["horizontal_bar", "end", "Partie", 5],
-        ["horizontal_bar", "end", "Osoby publiczne", 5],
         ["traits", "start", "Cechy", undefined],
       ],
     ],
@@ -806,13 +805,13 @@ describe("the lists of the mocked quizzes", () => {
       ]);
     });
 
-    it("splits the old site's parties of the quiz of 600+ questions into ideologies, parties and public figures, and leaves out the unfinished ones", async () => {
+    it("splits the old site's parties of the quiz of 600+ questions into ideologies and parties, and leaves out the public figures and the unfinished ones", async () => {
       const orientations = await loadOrientations("600-pytan");
       const nameOf = new Map(
         orientations.map(({ id, generalName }) => [id, generalName.pl]),
       );
       const [header] = TEMPORARY_RESULT_MODULE_LISTS["600-pytan"];
-      const groups = ["Ideologie", "Partie", "Osoby publiczne"].map(
+      const groups = ["Ideologie", "Partie"].map(
         (title) => findRecord("600-pytan", title)?.orientationIds ?? [],
       );
       const listed = groups.flat();
@@ -820,19 +819,22 @@ describe("the lists of the mocked quizzes", () => {
         .filter(({ type }) => type === "PARTY")
         .map(({ id }) => id);
 
-      expect(groups.map((ids) => ids.length)).toEqual([57, 27, 26]);
+      expect(groups.map((ids) => ids.length)).toEqual([57, 27]);
       expect(header.orientationIds).toEqual(groups[0]);
       expect(new Set(listed).size).toBe(listed.length);
-      expect(
-        oldParties
-          .filter((id) => !listed.includes(id))
-          .map((id) => nameOf.get(id)),
-      ).toEqual([
-        "Socjalizm XXI wieku (niegotowe)",
-        "Konserwatywny libertarianizm (niegotowe)",
-        "Autorytarny Libertarianizm (niegotowe)",
-        "Neoluddyzm (niegotowe)",
-      ]);
+      const unlisted = oldParties
+        .filter((id) => !listed.includes(id))
+        .map((id) => nameOf.get(id));
+
+      expect(unlisted).toHaveLength(30);
+      expect(unlisted).toEqual(
+        expect.arrayContaining([
+          "Socjalizm XXI wieku (niegotowe)",
+          "Konserwatywny libertarianizm (niegotowe)",
+          "Autorytarny Libertarianizm (niegotowe)",
+          "Neoluddyzm (niegotowe)",
+        ]),
+      );
       expect(listed.every((id) => oldParties.includes(id))).toBe(true);
       expect(findRecord("600-pytan", "Cechy")?.orientationIds?.length).toBe(55);
     });
