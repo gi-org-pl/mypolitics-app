@@ -46,6 +46,31 @@ describe("toBundleImages", () => {
     });
   });
 
+  describe("given the background colour of the tile's asset", () => {
+    const withColors = toBundleImages(
+      orientations,
+      { PARTY: { "Partia Testowa": TILE } },
+      { "party-testowa": "#16463C", "party-inna": "#000000" },
+    );
+
+    it("gives the orientation that colour as well, and leaves the rest as they are", () => {
+      expect(withColors[3]).toMatchObject({ logoUrl: TILE, color: "#16463C" });
+      expect(withColors[0]).toBe(orientations[0]);
+    });
+  });
+
+  describe("given colours of other assets only", () => {
+    it("keeps the colour of the orientation", () => {
+      const [, , , party] = toBundleImages(
+        orientations,
+        { PARTY: { "Partia Testowa": TILE } },
+        { "party-inna": "#000000" },
+      );
+
+      expect(party.color).toBe(orientations[3].color);
+    });
+  });
+
   describe("given an image under the name of an orientation of another type", () => {
     it("throws", () => {
       expect(() =>

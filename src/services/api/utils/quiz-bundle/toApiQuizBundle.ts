@@ -93,6 +93,7 @@ export const toApiQuizBundle = (
   overrides: ApiQuizBundleOverrides = {},
   tags: readonly string[] = [],
   images: QuizBundleImages = {},
+  tileColors: Readonly<Record<string, string>> = {},
 ): QuizBundle => {
   const { project, surveys, resultSections }: ApiQuizExport =
     apiQuizExportSchema.parse(exportFile);
@@ -146,7 +147,7 @@ export const toApiQuizBundle = (
       };
     },
   );
-  const orientations = toBundleImages(ownOrientations, images);
+  const orientations = toBundleImages(ownOrientations, images, tileColors);
 
   const categories = survey.categories.map(
     (category): BundleCategory => ({

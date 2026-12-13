@@ -142,7 +142,7 @@
         "description": {
           "pl": "Lewica"
         },
-        "color": "#B5123F",
+        "color": "#BB0B2E",
         "logoUrl": "https://assets.mypolitics.pl/assets/library/party-nowa-lewica.dfad743f.webp",
         "explanation": null,
         "linkedOrientations": []
@@ -156,7 +156,7 @@
         "description": {
           "pl": "Prawo i Sprawiedliwość"
         },
-        "color": "#133970",
+        "color": "#263778",
         "logoUrl": "https://assets.mypolitics.pl/assets/library/party-pis.40dc337e.svg",
         "explanation": null,
         "linkedOrientations": []
@@ -170,7 +170,7 @@
         "description": {
           "pl": "Koalicja Obywatelska"
         },
-        "color": "#D5213D",
+        "color": "#004494",
         "logoUrl": "https://assets.mypolitics.pl/assets/library/party-ko.1083124a.svg",
         "explanation": null,
         "linkedOrientations": []
@@ -198,7 +198,7 @@
         "description": {
           "pl": "Ruch Naprawy Polski"
         },
-        "color": "#86181B",
+        "color": "#C71522",
         "logoUrl": "https://assets.mypolitics.pl/assets/library/party-rnp.7622ba51.webp",
         "explanation": null,
         "linkedOrientations": []
