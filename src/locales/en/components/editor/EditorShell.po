@@ -66,9 +66,6 @@ msgstr "Saving…"
 msgid "Nie zapisano"
 msgstr "Not saved"
 
-msgid "Nie wysłano: konto administratora nie wysyła quizów do sprawdzenia"
-msgstr "Not sent: an admin account does not send quizzes for review"
-
 msgid "Wyniki: {type}"
 msgstr "Results: {type}"
 
@@ -90,6 +87,9 @@ msgstr "To do"
 
 msgid "Bez tytułu"
 msgstr "Untitled"
+
+msgid "Nie wysłano: administrator zalogowany przez Google nie wysyła quizów - zaloguj się hasłem, żeby wysłać quiz do sprawdzenia"
+msgstr "Not sent: an admin signed in with Google does not send quizzes - sign in with a password to send a quiz for review"
 
 msgid "Nie wycofano - spróbuj za chwilę"
 msgstr "Not withdrawn - try again in a moment"

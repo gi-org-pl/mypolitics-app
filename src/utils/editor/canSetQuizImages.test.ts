@@ -5,9 +5,12 @@ import type { Account, AuthSession } from "@/types/auth";
 
 import { canSetQuizImages } from "./canSetQuizImages";
 
-const signedInWith = (roles: Account["roles"]): AuthSession => ({
+const signedInWith = (
+  roles: Account["roles"],
+  method: Account["signedInWith"] = "google",
+): AuthSession => ({
   status: "signed-in",
-  account: { ...ACCOUNT, roles },
+  account: { ...ACCOUNT, roles, signedInWith: method },
 });
 
 describe("canSetQuizImages()", () => {
@@ -24,6 +27,12 @@ describe("canSetQuizImages()", () => {
       expect(canSetQuizImages(signedInWith(roles))).toBe(false);
     },
   );
+
+  it("keeps it from an admin signed in with a password", () => {
+    expect(
+      canSetQuizImages(signedInWith(["CREATOR", "ADMIN"], "password")),
+    ).toBe(false);
+  });
 
   it.each<[AuthSession]>([[{ status: "unknown" }], [{ status: "signed-out" }]])(
     "keeps it from a session that is %j",

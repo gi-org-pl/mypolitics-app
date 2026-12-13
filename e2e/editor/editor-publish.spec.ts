@@ -221,7 +221,7 @@ test.describe("Feature: Sending a draft to the API for review", () => {
     await test.step("Then the line says an admin's account does not send, the draft stays a draft and the API got nothing", async () => {
       await expect(
         page.getByText(
-          "Nie wysłano: konto administratora nie wysyła quizów do sprawdzenia",
+          "Nie wysłano: administrator zalogowany przez Google nie wysyła quizów - zaloguj się hasłem, żeby wysłać quiz do sprawdzenia",
         ),
       ).toBeVisible();
       await expect(titleField(page)).not.toHaveAttribute("readonly", "");

@@ -231,6 +231,39 @@ describe("createSurveyApiRemote()", () => {
     });
   });
 
+  describe("publish() given an admin who is also a creator, signed in with a password", () => {
+    const WITH_IMAGES: SurveyPayload = {
+      ...PAYLOAD,
+      fields: {
+        ...PAYLOAD.fields,
+        logoUrl: "https://cdn.example.com/logo.png",
+      },
+    };
+
+    it("sends a new survey as a creator, without the images", async () => {
+      vi.mocked(toSurveyPayload).mockReturnValue({
+        ok: true,
+        payload: WITH_IMAGES,
+      });
+      const { remote, requests } = setup({
+        "GET /v1/account/me": createApiReply(200, {
+          ...ACCOUNT,
+          roles: ["CREATOR", "ADMIN"],
+          signedInWith: "password",
+        }),
+      });
+
+      await expect(remote.publish(createTestDraft())).resolves.toMatchObject({
+        ok: true,
+      });
+
+      const created = requests.find(({ route }) => route === "POST /v1/survey");
+
+      expect(created).toBeDefined();
+      expect(created?.body).not.toHaveProperty("logoUrl");
+    });
+  });
+
   describe("publish() given a creator and a draft with a logo and a banner", () => {
     const WITH_IMAGES: SurveyPayload = {
       ...PAYLOAD,
