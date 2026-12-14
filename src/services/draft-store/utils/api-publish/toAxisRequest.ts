@@ -1,42 +1,44 @@
 import { APP_AXIS_TYPES } from "@/constants/quiz-draft";
 import type { AxisDraft, CategoryDraft } from "@/types/quiz-draft";
-import type { ApiAxisRequest, ApiAxisType } from "@/types/survey-publish";
-import { readConfig } from "@/utils/quiz-draft/keys/readConfig";
+import type {
+  ApiAxisRequest,
+  ApiAxisType,
+  SurveyApiFeatures,
+} from "@/types/survey-publish";
 
 import { readFilledText } from "./readFilledText";
+import { toEditorKeys } from "./toEditorKeys";
 
 const FALLBACK_TYPE: ApiAxisType = "axis";
 
-// An axis as the API takes it, in the default language only: the API's axis
-// has no translations. The category and the lead mark are packed with the
-// name, as the app reads them back (`toSurveyAxis`); the category goes by its
-// name, the only way the app matches it. `categories` are the ones sent.
+// An axis as the API takes it: its name and description as plain texts in
+// the default language, the only one the API's fields hold. An API that has
+// the editor's lists (`features`) also gets the axis's category by id, among
+// the ones sent (`categories`), and its other keys - the texts in every
+// language and the lead mark - in its lists.
 export const toAxisRequest = (
   axis: AxisDraft,
   categories: readonly CategoryDraft[],
   defaultLang: string,
+  features: SurveyApiFeatures,
 ): ApiAxisRequest => {
-  const text = (copies: AxisDraft["copies"], key: string) =>
-    readFilledText(copies, key, defaultLang, defaultLang);
-  const name = text(axis.copies, "name");
-  const category = categories.find(({ id }) => id === axis.categoryId);
-  const isMain = readConfig("axis", axis.config, "groupLead") === true;
+  const text = (key: string) =>
+    readFilledText(axis.copies, key, defaultLang, defaultLang);
+  const name = text("name");
+  const isSentCategory = categories.some(({ id }) => id === axis.categoryId);
 
   return {
     id: axis.id,
-    name: JSON.stringify({
-      name: name || undefined,
-      category:
-        category === undefined
-          ? undefined
-          : text(category.copies, "name") || undefined,
-      isMain: isMain || undefined,
-    }),
-    description: text(axis.copies, "description") || name,
+    name,
+    description: text("description") || name,
     type: Object.hasOwn(APP_AXIS_TYPES, axis.kind)
       ? (APP_AXIS_TYPES[axis.kind] as ApiAxisType)
       : FALLBACK_TYPE,
     positiveOrientations: axis.sides.end,
     negativeOrientations: axis.sides.start,
+    ...(features.editorKeys && isSentCategory && axis.categoryId !== null
+      ? { categoryId: axis.categoryId }
+      : {}),
+    ...(features.editorKeys ? toEditorKeys(axis) : {}),
   };
 };

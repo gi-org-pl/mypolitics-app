@@ -64,4 +64,19 @@ describe("toDraftAxis()", () => {
       ]);
     });
   });
+
+  describe("given an axis that names its category by id", () => {
+    it("takes the id, even when another category has the same name", () => {
+      const other = "00000000-0000-4000-8000-0000000000c2";
+
+      expect(
+        toDraftAxis(
+          { pl: { ...axis, categoryId: other, categoryName: "Ekonomia" } },
+          "pl",
+          [...categories, { ...categories[0], id: other }],
+          0,
+        ).categoryId,
+      ).toBe(other);
+    });
+  });
 });

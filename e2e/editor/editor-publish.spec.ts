@@ -138,7 +138,7 @@ test.describe("Feature: Sending a draft to the API for review", () => {
     });
   });
 
-  test("Scenario: A creator draws an orientation with an icon and the API gets its id", async ({
+  test("Scenario: A creator draws an orientation with an icon and the API gets it in the avatar", async ({
     page,
   }) => {
     const api = await mockPublishApi(page);
@@ -165,10 +165,13 @@ test.describe("Feature: Sending a draft to the API for review", () => {
       await sendForReview(page);
     });
 
-    await test.step("Then the API gets the icon's id as the orientation's image", async () => {
+    await test.step("Then the API gets the icon as the avatar string's icon kind, and no icon in place of an image", async () => {
       await expect(page.getByText("Quiz czeka na sprawdzenie")).toBeVisible();
       const sent = JSON.stringify(api.writes.map(({ body }) => body));
-      expect(sent).toContain('"logoUrl":{"pl":"fa-bicycle"');
+      expect(sent).toMatch(/"avatar":"1;4;1:\d+"/);
+      expect(sent).not.toContain("fa-bicycle");
+      expect(sent).not.toContain('"logoUrl":{');
+      expect(sent).not.toContain('"icon"');
     });
   });
 

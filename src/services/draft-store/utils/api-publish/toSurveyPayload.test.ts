@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-
+import { NO_SURVEY_API_FEATURES } from "@/constants/draft-store";
 import { readSurvey } from "@/services/api/utils/survey/readSurvey";
 import { surveyToQuizDraft } from "@/services/draft-store/utils/api-import/surveyToQuizDraft";
 import type {
@@ -9,7 +9,12 @@ import type {
   QuizDraft,
 } from "@/types/quiz-draft";
 import { type Survey, SurveyLoadStatus } from "@/types/survey";
-import type { ApiLanguage, SurveyPayload } from "@/types/survey-publish";
+import type {
+  ApiCopyEntry,
+  ApiLanguage,
+  SurveyApiFeatures,
+  SurveyPayload,
+} from "@/types/survey-publish";
 import { createTestDraft } from "@/utils/quiz-draft/quizDraft.fixtures";
 
 import { toSurveyPayload } from "./toSurveyPayload";
@@ -222,6 +227,7 @@ const draft: QuizDraft = {
       config: [{ key: "groupLead", value: true }],
       copies: [
         { key: "name", lang: "pl", value: "Rynek" },
+        { key: "name", lang: "en", value: "Market" },
         { key: "description", lang: "pl", value: "Państwo czy rynek" },
       ],
     },
@@ -280,6 +286,19 @@ const draft: QuizDraft = {
   ],
 };
 
+const FULL: SurveyApiFeatures = { orientationTypes: true, editorKeys: true };
+const BASE = NO_SURVEY_API_FEATURES;
+
+// A list of texts in one language: a key without a text in it is left out.
+const inLanguage = (copies: ApiCopyEntry[] | undefined, lang: ApiLanguage) =>
+  copies?.flatMap(({ key, value }) =>
+    value[lang] === undefined ? [] : [{ key, value: value[lang] }],
+  );
+
+// Whether a text of the payload is JSON packed into a string.
+const hasPackedText = (payload: SurveyPayload) =>
+  JSON.stringify(payload).includes('"{\\"');
+
 // What GET /survey?lang and its result sections send for one language, as the
 // API would build them from the payload. The API makes its own answer ids;
 // here they are the draft's, so the read-back can be compared.
@@ -299,13 +318,17 @@ const toApiReply = (
       generalName: orientation.generalName[lang],
       description: orientation.description[lang],
       explanation: orientation.explanation?.[lang],
-      logoUrl: orientation.logoUrl?.[lang],
+      copies: inLanguage(orientation.copies, lang),
     })),
     categories: payload.categories.map((category) => ({
       ...category,
       name: category.name[lang],
+      copies: inLanguage(category.copies, lang),
     })),
-    axis: payload.axes,
+    axis: payload.axes.map((axis) => ({
+      ...axis,
+      copies: inLanguage(axis.copies, lang),
+    })),
     questions: payload.questions.map(({ draftId, request }) => {
       const answers =
         source.questions.find((question) => question.id === draftId)?.answers ??
@@ -317,10 +340,12 @@ const toApiReply = (
         status: "LIVE",
         text: request.text[lang],
         explanation: request.explanation?.[lang],
+        copies: inLanguage(request.copies, lang),
         possibleAnswers: request.possibleAnswers.map((each, index) => ({
           ...each,
           id: answers[index].id,
           text: each.text[lang],
+          copies: inLanguage(each.copies, lang),
         })),
       };
     }),
@@ -388,8 +413,9 @@ const heldParts = (each: QuizDraft) => ({
   })),
 });
 
-// The scale question as the API holds it: a stepped answer of a scale
-// question is sent with its step's wording, so the editor's label is lost.
+// The scale question as an API without the editor's lists holds it: a
+// stepped answer of a scale question is sent with its step's wording, so the
+// editor's label is lost.
 const SCALE_WORDINGS: [string, string][] = [
   ["Zdecydowanie za", "Strongly agree"],
   ["Częściowo za", "Agree"],
@@ -413,32 +439,69 @@ const withScaleWordings = (source: QuizDraft): QuizDraft => ({
 });
 
 describe("toSurveyPayload()", () => {
-  describe("given a quiz that uses every part the API holds", () => {
-    const result = toSurveyPayload(draft);
+  describe("given a quiz that uses every part the editor has", () => {
+    describe("when the API has every added field", () => {
+      const result = toSurveyPayload(draft, FULL);
 
-    it("builds the payload", () => {
-      expect(result.ok).toBe(true);
+      it("builds the payload, with nothing packed as JSON into a text", () => {
+        if (!result.ok) throw new Error("refused");
+
+        expect(hasPackedText(result.payload)).toBe(false);
+      });
+
+      it("reads back through the import as the same draft, the scale's labels and the icon included", () => {
+        if (!result.ok) throw new Error("refused");
+
+        expect(heldParts(readBack(result.payload, draft))).toEqual(
+          heldParts(draft),
+        );
+      });
+
+      it("keeps an axis's texts in every language", () => {
+        if (!result.ok) throw new Error("refused");
+
+        expect(
+          readBack(result.payload, draft).axes[0].copies.filter(
+            ({ key }) => key === "name",
+          ),
+        ).toEqual([
+          { key: "name", lang: "pl", value: "Rynek" },
+          { key: "name", lang: "en", value: "Market" },
+        ]);
+      });
     });
 
-    it("reads back through the import as the same draft, the scale's labels as its wordings", () => {
-      if (!result.ok) throw new Error("refused");
+    describe("when the API has none of the added fields", () => {
+      const result = toSurveyPayload(draft, BASE);
 
-      expect(heldParts(readBack(result.payload, draft))).toEqual(
-        heldParts(withScaleWordings(draft)),
-      );
-    });
+      it("packs nothing as JSON into a text, and sends every image as a plain address", () => {
+        if (!result.ok) throw new Error("refused");
 
-    it("keeps every step of the scale question, with the editor's labels", () => {
-      if (!result.ok) throw new Error("refused");
+        expect(hasPackedText(result.payload)).toBe(false);
+        expect(
+          result.payload.orientations.map(({ logoUrl }) => logoUrl),
+        ).toEqual([undefined, "https://cdn.example.com/idea.png", undefined]);
+      });
 
-      expect(
-        readBack(result.payload, draft).questions[0].answers.map(
-          ({ config }) => config.find(({ key }) => key === "step")?.value,
-        ),
-      ).toEqual(["agree_strongly", "agree", "disagree", "disagree_strongly"]);
+      it("keeps every step of the scale question, with the steps' wordings", () => {
+        if (!result.ok) throw new Error("refused");
+
+        const readDraft = readBack(result.payload, draft);
+
+        expect(
+          readDraft.questions[0].answers.map(
+            ({ config }) => config.find(({ key }) => key === "step")?.value,
+          ),
+        ).toEqual(["agree_strongly", "agree", "disagree", "disagree_strongly"]);
+        expect(heldParts(readDraft).questions).toEqual(
+          heldParts(withScaleWordings(draft)).questions,
+        );
+      });
     });
 
     it("keeps the draft's order and keys questions and sections by their draft ids", () => {
+      const result = toSurveyPayload(draft, FULL);
+
       if (!result.ok) throw new Error("refused");
 
       const { payload } = result;
@@ -459,10 +522,10 @@ describe("toSurveyPayload()", () => {
 
   describe("given a quiz with exactly one category", () => {
     it("sends no category, and no question or axis names one", () => {
-      const result = toSurveyPayload({
-        ...draft,
-        categories: [draft.categories[0]],
-      });
+      const result = toSurveyPayload(
+        { ...draft, categories: [draft.categories[0]] },
+        FULL,
+      );
 
       if (!result.ok) throw new Error("refused");
 
@@ -470,18 +533,19 @@ describe("toSurveyPayload()", () => {
       expect(
         result.payload.questions.map(({ request }) => request.categoryId),
       ).toEqual([undefined, undefined]);
-      expect(JSON.parse(result.payload.axes[0].name)).not.toHaveProperty(
-        "category",
-      );
+      expect(result.payload.axes[0]).not.toHaveProperty("categoryId");
     });
   });
 
   describe("given a quiz in Ukrainian", () => {
     it("sends the language under the API's code", () => {
-      const result = toSurveyPayload({
-        ...createTestDraft(),
-        languages: { default: "uk", supported: ["uk", "pl"] },
-      });
+      const result = toSurveyPayload(
+        {
+          ...createTestDraft(),
+          languages: { default: "uk", supported: ["uk", "pl"] },
+        },
+        BASE,
+      );
 
       if (!result.ok) throw new Error("refused");
 
@@ -497,7 +561,9 @@ describe("toSurveyPayload()", () => {
       ["among its languages", { default: "pl", supported: ["pl", "de"] }],
       ["as its default", { default: "de", supported: ["de", "pl"] }],
     ])("is refused when it is %s", (_, languages) => {
-      expect(toSurveyPayload({ ...createTestDraft(), languages })).toEqual({
+      expect(
+        toSurveyPayload({ ...createTestDraft(), languages }, BASE),
+      ).toEqual({
         ok: false,
         reason: "language",
       });

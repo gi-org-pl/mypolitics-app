@@ -8,6 +8,7 @@ import { getCurrentAccount } from "@/services/auth/client/getCurrentAccount";
 import { toSurveyPayload } from "@/services/draft-store/utils/api-publish/toSurveyPayload";
 import { withoutImages } from "@/services/draft-store/utils/api-publish/withoutImages";
 import { needsNewSurvey } from "@/services/draft-store/utils/api-remote/needsNewSurvey";
+import { readSurveyApiFeatures } from "@/services/draft-store/utils/api-remote/readSurveyApiFeatures";
 import { toRemoteError } from "@/services/draft-store/utils/api-remote/toRemoteError";
 import { updateSurveyCopy } from "@/services/draft-store/utils/api-remote/updateSurveyCopy";
 import { writeSurveyCopy } from "@/services/draft-store/utils/api-remote/writeSurveyCopy";
@@ -54,7 +55,8 @@ const fail = (
 // by its id, not from the account's list, and the moderation panel is where
 // it is found. The logo and the banner go to the API only from an admin.
 // An admin session can also replace a published quiz with a draft read from
-// it, as its new version (`publishVersion`).
+// it, as its new version (`publishVersion`). Every send holds only what the
+// API in use takes (`readSurveyApiFeatures`).
 export const createSurveyApiRemote = (
   http: AxiosInstance,
   createId: () => string = createDraftId,
@@ -65,7 +67,7 @@ export const createSurveyApiRemote = (
 
     if (!account) return fail("signed-out");
     const isAdmin = hasAdminSession(account);
-    const built = toSurveyPayload(draft);
+    const built = toSurveyPayload(draft, await readSurveyApiFeatures(http));
 
     if (!built.ok) return fail("language");
 
@@ -196,6 +198,7 @@ export const createSurveyApiRemote = (
     return publishVersion(http, account, draft, sourceSurveyId, reason, {
       createId,
       read,
+      features: await readSurveyApiFeatures(http),
     }).catch((error: unknown) => fail(toRemoteError(error)));
   },
 });

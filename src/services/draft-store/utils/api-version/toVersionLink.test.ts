@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { NO_SURVEY_API_FEATURES } from "@/constants/draft-store";
 
 import { surveyToQuizDraft } from "@/services/draft-store/utils/api-import/surveyToQuizDraft";
 import { toSurveyPayload } from "@/services/draft-store/utils/api-publish/toSurveyPayload";
@@ -14,7 +15,7 @@ const published = surveyToQuizDraft({ pl: identityQuiz }, "pl", NOW);
 const version = surveyToQuizDraft({ pl: withNewIds(identityQuiz) }, "pl", NOW);
 
 const payloadOf = (draft: QuizDraft) => {
-  const built = toSurveyPayload(draft);
+  const built = toSurveyPayload(draft, NO_SURVEY_API_FEATURES);
 
   if (!built.ok) throw new Error("no payload");
 
@@ -23,7 +24,13 @@ const payloadOf = (draft: QuizDraft) => {
 
 describe("toVersionLink()", () => {
   describe("given a version that is a copy of the published quiz", () => {
-    const link = toVersionLink(published, version, "draft-1", VERSION_ID);
+    const link = toVersionLink(
+      published,
+      version,
+      "draft-1",
+      VERSION_ID,
+      NO_SURVEY_API_FEATURES,
+    );
 
     it("links the draft to the version", () => {
       expect(link).toMatchObject({
@@ -59,6 +66,7 @@ describe("toVersionLink()", () => {
         { ...version, questions: [...version.questions, extra] },
         "draft-1",
         VERSION_ID,
+        NO_SURVEY_API_FEATURES,
       );
 
       expect(link?.questionIds[extra.id]).toBe(extra.id);
@@ -76,6 +84,7 @@ describe("toVersionLink()", () => {
           { ...version, languages: { default: "de", supported: ["de"] } },
           "draft-1",
           VERSION_ID,
+          NO_SURVEY_API_FEATURES,
         ),
       ).toBeUndefined();
     });

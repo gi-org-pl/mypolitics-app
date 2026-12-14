@@ -1,5 +1,6 @@
 import type { AxiosAdapter } from "axios";
 import { describe, expect, it } from "vitest";
+import { NO_SURVEY_API_FEATURES } from "@/constants/draft-store";
 
 import { surveyToQuizDraft } from "@/services/draft-store/utils/api-import/surveyToQuizDraft";
 import type { QuizDraft } from "@/types/quiz-draft";
@@ -91,6 +92,7 @@ const run = (
   publishVersion(http, account, draft, LIVE, "Nowy tytuł quizu", {
     createId: () => "new-id",
     read,
+    features: NO_SURVEY_API_FEATURES,
   });
 
 describe("publishVersion()", () => {
@@ -187,6 +189,7 @@ describe("publishVersion()", () => {
       await expect(
         publishVersion(http, ADMIN, edited(), LIVE, "Powód", {
           createId: () => "new-id",
+          features: NO_SURVEY_API_FEATURES,
           read: async (id: string): Promise<SurveyLoadResult> =>
             id === LIVE ? read(id) : { status: SurveyLoadStatus.Failed },
         }),
@@ -308,6 +311,7 @@ describe("publishVersion()", () => {
         publishVersion(http, ADMIN, edited(), LIVE, "Powód", {
           createId: () => "new-id",
           read: async () => ({ status: SurveyLoadStatus.Failed }),
+          features: NO_SURVEY_API_FEATURES,
         }),
       ).resolves.toEqual({ ok: false, error: "unreachable" });
       expect(routes()).toEqual([`GET /v1/survey/${LIVE}/review`]);

@@ -19,6 +19,7 @@ import type {
   PublicationLink,
   RemoteError,
   RemoteResult,
+  SurveyApiFeatures,
 } from "@/types/survey-publish";
 
 import { toVersionLink } from "./toVersionLink";
@@ -26,6 +27,7 @@ import { toVersionLink } from "./toVersionLink";
 interface VersionOptions {
   createId: () => string;
   read?: typeof getSurvey; // how a quiz is read from the API
+  features: SurveyApiFeatures; // what the API in use takes
 }
 
 const fail = (error: RemoteError): RemoteResult<never> => ({
@@ -65,9 +67,9 @@ export const publishVersion = async (
   draft: QuizDraft,
   sourceSurveyId: string,
   reason: string,
-  { createId, read }: VersionOptions,
+  { createId, read, features }: VersionOptions,
 ): Promise<RemoteResult<PublicationLink>> => {
-  const built = toSurveyPayload(draft);
+  const built = toSurveyPayload(draft, features);
 
   if (!built.ok) return fail("language");
 
@@ -87,7 +89,7 @@ export const publishVersion = async (
 
   if (!published.ok) return fail("unreachable");
 
-  const publishedPayload = toSurveyPayload(published.draft);
+  const publishedPayload = toSurveyPayload(published.draft, features);
 
   if (
     !publishedPayload.ok ||
@@ -112,7 +114,7 @@ export const publishVersion = async (
     { draft, published: published.draft },
     sourceSurveyId,
     reason,
-    { createId, read },
+    { createId, read, features },
   );
 
   if (!result.ok)
@@ -131,9 +133,9 @@ const toVersion = async (
   { draft, published }: { draft: QuizDraft; published: QuizDraft },
   sourceSurveyId: string,
   reason: string,
-  { createId, read }: VersionOptions,
+  { createId, read, features }: VersionOptions,
 ): Promise<RemoteResult<PublicationLink>> => {
-  const built = toSurveyPayload(draft);
+  const built = toSurveyPayload(draft, features);
 
   if (!built.ok) return fail("language");
 
@@ -153,7 +155,13 @@ const toVersion = async (
 
   if (!version.ok) return fail("unreachable");
 
-  const link = toVersionLink(published, version.draft, draft.id, versionId);
+  const link = toVersionLink(
+    published,
+    version.draft,
+    draft.id,
+    versionId,
+    features,
+  );
 
   if (!link?.sent) return fail("language");
   if (needsNewSurvey(link.sent, built.payload))

@@ -2,6 +2,7 @@ import { z } from "zod";
 
 import { trimmedTextSchema } from "@/utils/zod/trimmedTextSchema";
 
+import { editorKeysResponseShape } from "./editorKeys";
 import { packedTextSchema } from "./packedText";
 
 const id = z.string().min(1);
@@ -27,10 +28,14 @@ const packedAxisNameResponseSchema = z.object({
   isMain: mark,
 });
 
+// A name of a quiz published before the API had the editor's lists may pack
+// the hidden mark (a category), or the category and the lead mark (an axis),
+// as JSON.
 export const categoryResponseSchema = z.object({
   id,
   name: packedTextSchema(packedCategoryNameResponseSchema),
   weight: number,
+  ...editorKeysResponseShape,
 });
 
 export const axisResponseSchema = z.object({
@@ -40,6 +45,8 @@ export const axisResponseSchema = z.object({
   description: text,
   positiveOrientations: list,
   negativeOrientations: list,
+  categoryId: reference.nullable().catch(undefined),
+  ...editorKeysResponseShape,
 });
 
 export const possibleAnswerResponseSchema = z.object({
@@ -47,6 +54,7 @@ export const possibleAnswerResponseSchema = z.object({
   text: trimmedTextSchema,
   weight: number,
   orientationIds: list,
+  ...editorKeysResponseShape,
 });
 
 // A question that can be asked: one whose status is anything but LIVE or
@@ -59,6 +67,7 @@ export const questionResponseSchema = z.object({
   answerType: questionAnswerTypeResponseSchema.optional().catch(undefined),
   status: z.literal("LIVE").nullish(),
   possibleAnswers: list,
+  ...editorKeysResponseShape,
 });
 
 // The lists are left as sent: each is read item by item, so that one bad item

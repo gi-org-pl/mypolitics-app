@@ -4,7 +4,13 @@ import { axisResponseSchema } from "@/services/api/schemas/survey";
 
 import { toSurveyAxis } from "./toSurveyAxis";
 
-const quiz = { orientationIds: new Set(["left", "right", "hidden"]) };
+const CATEGORY_ID = "00000000-0000-4000-8000-0000000000c1";
+const quiz = {
+  orientationIds: new Set(["left", "right", "hidden"]),
+  categories: [
+    { id: CATEGORY_ID, name: "Gospodarka", weight: 1, isHidden: false },
+  ],
+};
 
 const read = (
   response: Record<string, unknown>,
@@ -161,6 +167,42 @@ describe("toSurveyAxis()", () => {
         positiveOrientationIds: ["right"],
         negativeOrientationIds: ["left"],
       });
+    });
+  });
+
+  describe("given the editor's lists and a category id", () => {
+    const axis = read({
+      name: "Rynek",
+      description: "Opis",
+      type: "axis",
+      categoryId: CATEGORY_ID,
+      config: [{ key: "groupLead", value: true }],
+      copies: [
+        { key: "name", value: "Market" },
+        { key: "description", value: "  " },
+      ],
+    });
+
+    it("reads the name from the list, and the description from its field when the list's text is blank", () => {
+      expect(axis.name).toBe("Market");
+      expect(axis.description).toBe("Opis");
+    });
+
+    it("reads the category by its id and the lead mark from the list", () => {
+      expect(axis).toMatchObject({
+        categoryId: CATEGORY_ID,
+        categoryName: "Gospodarka",
+        isMain: true,
+      });
+    });
+  });
+
+  describe("given a category id the quiz does not have", () => {
+    it("names no category", () => {
+      const axis = read({ name: "Rynek", categoryId: "other" });
+
+      expect(axis).not.toHaveProperty("categoryId");
+      expect(axis.categoryName).toBeUndefined();
     });
   });
 });

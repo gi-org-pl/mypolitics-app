@@ -117,4 +117,17 @@ describe("toSurveyCategory()", () => {
       expect(read({ weight: 0 }).weight).toBe(0);
     });
   });
+
+  describe("given the hidden mark in the category's list", () => {
+    it("reads it from the list", () => {
+      expect(
+        read({
+          name: "Gospodarka",
+          weight: 1,
+          config: [{ key: "hidden", value: true }],
+          copies: [],
+        }).isHidden,
+      ).toBe(true);
+    });
+  });
 });

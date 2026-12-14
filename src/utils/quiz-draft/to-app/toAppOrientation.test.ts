@@ -93,12 +93,34 @@ describe("toAppOrientation()", () => {
   });
 
   describe("given each kind", () => {
-    it("maps the four kinds the app knows, and others to other", () => {
+    it("maps every kind the app has a type for, and others to other", () => {
       expect(
-        ["organisation", "idea", "identity", "pole", "value", "character"].map(
+        [
+          "organisation",
+          "idea",
+          "identity",
+          "pole",
+          "character",
+          "value",
+          "style",
+          "place",
+          "other",
+          "unknown",
+        ].map(
           (kind) => toAppOrientation({ ...orientation, kind }, "pl", "pl").type,
         ),
-      ).toEqual(["party", "ideology", "identity", "compass", "other", "other"]);
+      ).toEqual([
+        "party",
+        "ideology",
+        "identity",
+        "compass",
+        "character",
+        "value",
+        "style",
+        "place",
+        "other",
+        "other",
+      ]);
     });
   });
 

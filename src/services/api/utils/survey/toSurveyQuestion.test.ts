@@ -267,4 +267,25 @@ describe("toSurveyQuestion()", () => {
       ).toEqual([[], [], []]);
     });
   });
+
+  describe("given answers that name their step in their list", () => {
+    it("reads the step from the list, whatever the answer's text", () => {
+      const question = read({
+        answerType: "AGREE_OR_DISAGREE",
+        possibleAnswers: [
+          {
+            id: "a1",
+            text: "Bardzo tak",
+            config: [{ key: "step", value: "agree_strongly" }],
+          },
+          { id: "a2", text: "Nie wiem", config: [{ key: "step", value: "x" }] },
+        ],
+      });
+
+      expect(question.possibleAnswers.map(({ step }) => step)).toEqual([
+        "strongly-agree",
+        undefined,
+      ]);
+    });
+  });
 });
