@@ -299,7 +299,7 @@ const toApiReply = (
       generalName: orientation.generalName[lang],
       description: orientation.description[lang],
       explanation: orientation.explanation?.[lang],
-      logoUrl: orientation.logoUrl?.[lang],
+      logoUrl: orientation.logoUrl,
     })),
     categories: payload.categories.map((category) => ({
       ...category,

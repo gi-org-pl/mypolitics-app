@@ -25,7 +25,7 @@ describe("AVATAR_REGISTRY", () => {
         Object.entries(AVATAR_REGISTRY).map(
           ([id, { name }]) => `${id} ${name}`,
         ),
-      ).toEqual(["1 emoji", "2 person", "3 symbol"]);
+      ).toEqual(["1 emoji", "2 person", "3 symbol", "4 icon"]);
       expect(fieldsOf(1)).toEqual(["1 emoji"]);
       expect(fieldsOf(2)).toEqual([
         "1 style",
@@ -52,6 +52,7 @@ describe("AVATAR_REGISTRY", () => {
         "22 color.earrings",
       ]);
       expect(fieldsOf(3)).toEqual(["1 symbol"]);
+      expect(fieldsOf(4)).toEqual(["1 icon"]);
     });
 
     it("numbers the values as the specification does", () => {
@@ -67,6 +68,7 @@ describe("AVATAR_REGISTRY", () => {
       expect(PERSON[17].values?.[14]).toBe("dash");
       expect(PERSON[17].values?.[18]).toBe("athRed");
       expect(AVATAR_REGISTRY[3].keys[1].values).toBe(PERSON[3].values);
+      expect(AVATAR_REGISTRY[4].keys[1].values).toBe(PERSON[3].values);
     });
   });
 

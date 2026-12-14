@@ -7,6 +7,7 @@ import {
 import { orientationResponseSchema } from "@/services/api/schemas/orientation";
 import { toQuizOrientation } from "@/services/api/utils/orientation/toQuizOrientation";
 import type { OrientationDraft } from "@/types/quiz-draft";
+import { toIconAvatarString } from "@/utils/avatar/string/toIconAvatarString";
 import { getNameIcon } from "@/utils/orientation-icon/getNameIcon";
 
 import { toOrientationRequest } from "./toOrientationRequest";
@@ -54,12 +55,7 @@ describe("toOrientationRequest()", () => {
     });
     const request = toOrientationRequest(draft, languages);
 
-    it("packs what the API has no field for, in every language", () => {
-      const image = JSON.stringify({
-        m: "https://cdn.example.com/m.png",
-        f: "https://cdn.example.com/f.png",
-      });
-
+    it("packs what the API has no field for, in every language, and sends the masculine image as a plain address and the avatar as its string", () => {
       expect(request).toEqual({
         id: ID,
         type: "PARTY",
@@ -72,6 +68,7 @@ describe("toOrientationRequest()", () => {
             websiteUrl: "https://partia.example.com",
             isHidden: true,
             isOfficial: true,
+            imageF: "https://cdn.example.com/f.png",
           }),
           en: JSON.stringify({
             name: "Partia",
@@ -81,6 +78,7 @@ describe("toOrientationRequest()", () => {
             websiteUrl: "https://partia.example.com",
             isHidden: true,
             isOfficial: true,
+            imageF: "https://cdn.example.com/f.png",
           }),
         },
         description: {
@@ -89,7 +87,8 @@ describe("toOrientationRequest()", () => {
         },
         color: "#4E8EAC",
         explanation: { pl: "Because", en: "Because" },
-        logoUrl: { pl: image, en: image },
+        logoUrl: "https://cdn.example.com/m.png",
+        avatar: expect.stringMatching(/^1;2;/),
         linkedOrientations: [LINKED_ID],
       });
     });
@@ -101,7 +100,6 @@ describe("toOrientationRequest()", () => {
           generalName: request.generalName.en,
           description: request.description.en,
           explanation: request.explanation?.en,
-          logoUrl: request.logoUrl?.en,
         }),
         { isOfficialQuiz: true },
       );
@@ -124,6 +122,7 @@ describe("toOrientationRequest()", () => {
         isOfficial: true,
         isHidden: true,
         explanation: "Because",
+        avatar: expect.objectContaining({ kind: "drawing" }),
       });
     });
   });
@@ -131,7 +130,7 @@ describe("toOrientationRequest()", () => {
   describe("given an orientation with only its name", () => {
     const request = toOrientationRequest(orientation(), languages);
 
-    it("sends the name as the description, the first colour of a new orientation, and the icon that fits its name", () => {
+    it("sends the name as the description, the first colour of a new orientation, and the icon that fits its name as the avatar", () => {
       expect(request).toEqual({
         id: ID,
         type: "PARTY",
@@ -144,7 +143,7 @@ describe("toOrientationRequest()", () => {
           en: JSON.stringify({ short: "Partia" }),
         },
         color: ORIENTATION_PALETTE[ORIENTATION_COLOR_ORDER[0] - 1],
-        logoUrl: { pl: getNameIcon("Partia"), en: getNameIcon("Partia") },
+        avatar: toIconAvatarString(getNameIcon("Partia")),
         linkedOrientations: [],
       });
     });
@@ -162,10 +161,7 @@ describe("toOrientationRequest()", () => {
         languages,
       );
 
-      expect(request.logoUrl).toEqual({
-        pl: "https://cdn.example.com/logo.png",
-        en: "https://cdn.example.com/logo.png",
-      });
+      expect(request.logoUrl).toBe("https://cdn.example.com/logo.png");
       expect(request.color).toBe(ORIENTATION_PALETTE[1]);
     });
   });
@@ -185,17 +181,16 @@ describe("toOrientationRequest()", () => {
         languages,
       );
 
-      expect(request.logoUrl).toEqual({
-        pl: "https://assets.mypolitics.pl/assets/library/party-razem.7c45234e.webp",
-        en: "https://assets.mypolitics.pl/assets/library/party-razem.7c45234e.webp",
-      });
+      expect(request.logoUrl).toBe(
+        "https://assets.mypolitics.pl/assets/library/party-razem.7c45234e.webp",
+      );
       expect(
         toQuizOrientation(
           orientationResponseSchema.parse({
             ...request,
             generalName: request.generalName.pl,
             description: request.description.pl,
-            logoUrl: request.logoUrl?.pl,
+            logoUrl: request.logoUrl,
           }),
           { isOfficialQuiz: false },
         ).imageUrl,
@@ -206,7 +201,7 @@ describe("toOrientationRequest()", () => {
   });
 
   describe("given an icon of the app's set", () => {
-    it("sends its id as the image, in place of the image it has, and reads back as that icon", () => {
+    it("sends it as the avatar string's icon kind, keeps the image as a plain address, and reads back as that icon", () => {
       const request = toOrientationRequest(
         orientation({
           config: [
@@ -218,7 +213,8 @@ describe("toOrientationRequest()", () => {
         languages,
       );
 
-      expect(request.logoUrl).toEqual({ pl: "fa-dove", en: "fa-dove" });
+      expect(request.avatar).toBe(toIconAvatarString("fa-dove"));
+      expect(request.logoUrl).toBe("https://cdn.example.com/logo.png");
       expect(
         toQuizOrientation(
           orientationResponseSchema.parse({
@@ -227,29 +223,31 @@ describe("toOrientationRequest()", () => {
             generalName: "Partia",
             description: "Partia",
             color: request.color,
-            logoUrl: request.logoUrl?.pl,
+            logoUrl: request.logoUrl,
+            avatar: request.avatar,
           }),
           { isOfficialQuiz: false },
         ).icon,
       ).toBe("fa-dove");
     });
 
-    it("sends the image when an avatar, which the app draws over the icon, is set too", () => {
-      expect(
-        toOrientationRequest(
-          orientation({
-            config: [
-              { key: "icon", value: "fa-dove" },
-              { key: "avatar.emoji", value: "🚲" },
-              { key: "image", value: "https://cdn.example.com/logo.png" },
-            ],
-          }),
-          languages,
-        ).logoUrl?.pl,
-      ).toBe("https://cdn.example.com/logo.png");
+    it("sends the avatar, which the app draws over the icon, and the image", () => {
+      const request = toOrientationRequest(
+        orientation({
+          config: [
+            { key: "icon", value: "fa-dove" },
+            { key: "avatar.emoji", value: "🚲" },
+            { key: "image", value: "https://cdn.example.com/logo.png" },
+          ],
+        }),
+        languages,
+      );
+
+      expect(request.logoUrl).toBe("https://cdn.example.com/logo.png");
+      expect(request.avatar).toMatch(/^1;1;/);
     });
 
-    it("sends the image for an id the set does not have", () => {
+    it("sends the image and no avatar for an id the set does not have", () => {
       expect(
         toOrientationRequest(
           orientation({
@@ -259,8 +257,8 @@ describe("toOrientationRequest()", () => {
             ],
           }),
           languages,
-        ).logoUrl?.pl,
-      ).toBe("https://cdn.example.com/logo.png");
+        ),
+      ).toEqual(expect.not.objectContaining({ avatar: expect.anything() }));
     });
   });
 
