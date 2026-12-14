@@ -1076,6 +1076,13 @@ describe("createPublishingDraftStore()", () => {
       await expect(store.readAccountSync?.(DRAFT_ID)).resolves.toBe("off");
     });
 
+    it("is off for a copy sent before the account kept drafts, until its next change", async () => {
+      const { store, map } = await setup();
+      map.set(DRAFT_ID, link({ status: "draft", sent: SENT }));
+
+      await expect(store.readAccountSync?.(DRAFT_ID)).resolves.toBe("off");
+    });
+
     it("is saved while the account has every change, pending after another", async () => {
       const { store, local, map } = await setup();
       map.set(

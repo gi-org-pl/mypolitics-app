@@ -497,13 +497,18 @@ export const createPublishingDraftStore = (
     // "pending". A draft made here and never changed since (revision 0)
     // is "pending" too: making it was its first change. Any other draft -
     // one waiting for review, one whose copy the review has, one kept only
-    // here since before - is "off" until its next change.
+    // here, or sent, before the account kept drafts as they are edited - is
+    // "off" until its next change.
     readAccountSync: async (id) => {
       const [loaded, link] = await Promise.all([local.load(id), readLink(id)]);
 
       if (!loaded.ok || loaded.draft.status !== "draft") return "off";
       if (!link) return loaded.draft.revision === 0 ? "pending" : "off";
-      if (!EDITABLE_PUBLICATION_STATUSES.includes(link.status)) return "off";
+      if (
+        !EDITABLE_PUBLICATION_STATUSES.includes(link.status) ||
+        link.syncedRevision === undefined
+      )
+        return "off";
 
       return isSynced(loaded.draft, link) ? "saved" : "pending";
     },

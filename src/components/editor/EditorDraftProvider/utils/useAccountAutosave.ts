@@ -137,10 +137,12 @@ export const useAccountAutosave = (
       return;
     }
 
+    // Read again after a conflict, the copy is the account's version: the
+    // conflict is over, and the next edit is saved again.
+    if (statusRef.current === "conflict") change("off");
+
     void store.readAccountSync(draftId).then(
       (next) => {
-        if (statusRef.current === "conflict") return;
-
         change(next);
         if (next === "pending") void runRef.current();
       },

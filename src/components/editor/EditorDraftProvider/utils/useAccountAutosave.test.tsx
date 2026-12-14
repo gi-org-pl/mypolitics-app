@@ -240,6 +240,25 @@ describe("useAccountAutosave()", () => {
       expect(syncToAccount).toHaveBeenCalledTimes(1);
       expect(hook.result.current.status).toBe("conflict");
     });
+
+    it("saves again once the account's version is loaded", async () => {
+      const { store, syncToAccount } = createStore();
+      syncToAccount.mockResolvedValueOnce("conflict");
+      const hook = render(store);
+      await advance(0);
+      act(() => hook.result.current.saved());
+      await advance(ACCOUNT_AUTOSAVE_DELAY_MS);
+      expect(hook.result.current.status).toBe("conflict");
+
+      act(() => hook.result.current.refresh());
+      await advance(0);
+      expect(hook.result.current.status).toBe("saved");
+
+      act(() => hook.result.current.saved());
+      await advance(ACCOUNT_AUTOSAVE_DELAY_MS);
+
+      expect(syncToAccount).toHaveBeenCalledTimes(2);
+    });
   });
 
   describe("when a send is on its way", () => {

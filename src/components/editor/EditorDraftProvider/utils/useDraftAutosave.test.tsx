@@ -793,7 +793,7 @@ describe("useDraftAutosave()", () => {
         .mockResolvedValue(sync);
       const pulled = {
         ...createTestDraft(),
-        revision: 3,
+        revision: 1, // the stored revision after the first edit
         copies: [{ key: "title", lang: "pl", value: "Z konta" }],
       };
       const pullFromAccount = vi
@@ -835,7 +835,8 @@ describe("useDraftAutosave()", () => {
     });
 
     it("stops with a conflict when another device changed the copy, and reloads the account's version", async () => {
-      const { hook, pullFromAccount, pulled } = await setupAccount("conflict");
+      const { hook, pullFromAccount, pulled, syncToAccount } =
+        await setupAccount("conflict");
 
       act(() => hook.result.current.apply(retitle("A")));
       await act(async () => {
@@ -859,6 +860,16 @@ describe("useDraftAutosave()", () => {
         "saved",
         pulled,
       ]);
+
+      // The next edit reaches the account again.
+      syncToAccount.mockResolvedValue("saved");
+      act(() => hook.result.current.apply(retitle("C")));
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(1000 + ACCOUNT_AUTOSAVE_DELAY_MS);
+      });
+
+      expect(syncToAccount).toHaveBeenCalledTimes(2);
+      expect(hook.result.current.accountStatus).toBe("saved");
     });
   });
 });
