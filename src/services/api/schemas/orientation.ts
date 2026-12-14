@@ -22,6 +22,7 @@ const packedNameResponseSchema = z.object({
   websiteUrl: text,
   isOfficial: mark,
   isHidden: mark,
+  imageF: text, // the feminine form of a gendered image; the masculine one is `logoUrl`
 });
 
 const packedImageResponseSchema = z.object({
@@ -43,7 +44,7 @@ export const orientationResponseSchema = z.object({
   logoUrl: packedTextSchema(packedImageResponseSchema),
   // A colour or a palette id; the id may come as a number.
   color: z.union([trimmedTextSchema, z.number()]).optional().catch(undefined),
-  avatar: text, // the avatar string, see constants/avatar/avatarRegistry
+  avatar: text, // the avatar string (an avatar or an icon), see constants/avatar/avatarRegistry
   description: packedTextSchema(packedDescriptionResponseSchema),
   explanation: text,
   linkedOrientations: z.array(z.unknown()).optional().catch(undefined),

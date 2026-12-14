@@ -7,9 +7,14 @@ import type {
   ApiOrientationRequest,
   ApiOrientationType,
 } from "@/types/survey-publish";
+import { readAvatarKeys } from "@/utils/avatar/config/readAvatarKeys";
+import { toAvatarString } from "@/utils/avatar/string/toAvatarString";
+import { toIconAvatarString } from "@/utils/avatar/string/toIconAvatarString";
 import { getDraftOrientationIcon } from "@/utils/orientation-icon/getDraftOrientationIcon";
+import { getNameIcon } from "@/utils/orientation-icon/getNameIcon";
 import { readConfig } from "@/utils/quiz-draft/keys/readConfig";
 import { readSetting } from "@/utils/quiz-draft/to-app/readSetting";
+import { isHttpsAddress } from "@/utils/url/isHttpsAddress";
 import { toWebAddress } from "@/utils/url/toWebAddress";
 
 import { hasText } from "./hasText";
@@ -33,13 +38,13 @@ const FALLBACK_COLOR = ORIENTATION_PALETTE[ORIENTATION_COLOR_ORDER[0] - 1];
 
 // An orientation as the API takes it. What the API has no field for is packed
 // as JSON into the fields the app unpacks (`toQuizOrientation`): the name's
-// forms, slogan, website and marks into `generalName`, both descriptions into
-// `description`, the images' forms into `logoUrl`. An icon of the set is sent
-// as its id in `logoUrl`, in place of an image - the app reads it back as the
-// icon (`toQuizOrientation`): the one it stores, or for an orientation with
-// no look of its own the one that fits its name, as the editor draws it
-// (`getDraftOrientationIcon`). An avatar, drawn over an icon, sends no icon.
-// The avatar stays local.
+// forms, slogan, website, marks and the feminine form of the image into
+// `generalName`, both descriptions into `description`. `logoUrl` is only an
+// https address of an image, as the API types it: the image, or the masculine
+// form of a gendered one. How the orientation is drawn goes in `avatar`, as
+// the avatar string: its avatar, or else the icon of the set the editor draws
+// - the one it stores, or for an orientation with no look of its own the one
+// that fits its name (`getDraftOrientationIcon`) - as the string's icon kind.
 export const toOrientationRequest = (
   orientation: OrientationDraft,
   languages: QuizDraft["languages"],
@@ -60,12 +65,20 @@ export const toOrientationRequest = (
     orientation.config,
     name(languages.default),
   );
-  const imageForms = { m: address("image.m"), f: address("image.f") };
-  const image = icon
-    ? icon
-    : imageForms.m || imageForms.f
-      ? JSON.stringify(imageForms)
-      : address("image");
+  const https = (key: string) => {
+    const value = address(key);
+
+    return value !== undefined && isHttpsAddress(value) ? value : undefined;
+  };
+  const imageF = https("image.f");
+  const image = https("image.m") ?? (imageF ? undefined : https("image"));
+  const drawing = readAvatarKeys(
+    orientation.config,
+    getNameIcon(name(languages.default)),
+  );
+  const avatar = drawing
+    ? toAvatarString(drawing)
+    : icon && toIconAvatarString(icon);
 
   return {
     id: orientation.id,
@@ -80,6 +93,7 @@ export const toOrientationRequest = (
         isHidden: isMarked("hidden"),
         isOfficial: isMarked("official"),
         kind: hasType ? undefined : orientation.kind,
+        imageF,
       }),
     ),
     description: toTranslatableText(supported, (lang) =>
@@ -103,9 +117,8 @@ export const toOrientationRequest = (
           ),
         }
       : {}),
-    ...(image === undefined
-      ? {}
-      : { logoUrl: toTranslatableText(supported, () => image) }),
+    ...(image === undefined ? {} : { logoUrl: image }),
+    ...(avatar ? { avatar } : {}),
     linkedOrientations: orientation.linkedOrientationIds,
   };
 };

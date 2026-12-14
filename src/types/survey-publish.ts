@@ -25,7 +25,8 @@ export interface ApiOrientationRequest {
   description: TranslatableText;
   color: string; // #RRGGBB
   explanation?: TranslatableText;
-  logoUrl?: TranslatableText;
+  logoUrl?: string; // an https address of an image
+  avatar?: string; // the avatar string (an avatar or an icon), see constants/avatar/avatarRegistry
   linkedOrientations: string[];
 }
 

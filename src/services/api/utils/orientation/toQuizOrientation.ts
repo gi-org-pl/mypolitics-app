@@ -4,6 +4,7 @@ import type {
 } from "@/services/api/schemas/orientation";
 import type { OrientationType, QuizOrientation } from "@/types/orientation";
 import { readAvatarString } from "@/utils/avatar/string/readAvatarString";
+import { readIconAvatarString } from "@/utils/avatar/string/readIconAvatarString";
 import { toOrientationColor } from "@/utils/orientation/toOrientationColor";
 import { DEFAULT_ORIENTATION_ICON } from "@/utils/orientation-icon/getNameIcon";
 import { isOrientationIconId } from "@/utils/orientation-icon/isOrientationIconId";
@@ -70,17 +71,31 @@ export const toQuizOrientation = (
 
   const color = toOrientationColor(response.color);
   const nameForms = toOrientationForms(packedName?.m, packedName?.f);
-  const imageUrlForms = toOrientationForms(
-    toImageUrl(packedImage?.m, color),
-    toImageUrl(packedImage?.f, color),
-  );
+  // An icon the avatar string names is drawn instead of any image.
+  const avatarIcon = readIconAvatarString(response.avatar);
+  // A gendered image: the masculine form in `logoUrl` and the feminine one
+  // packed with the name, or, in quizzes sent before, both packed in
+  // `logoUrl`.
+  const imageUrlForms = avatarIcon
+    ? undefined
+    : packedName?.imageF
+      ? toOrientationForms(
+          toImageUrl(plainImage, color),
+          toImageUrl(packedName.imageF, color),
+        )
+      : toOrientationForms(
+          toImageUrl(packedImage?.m, color),
+          toImageUrl(packedImage?.f, color),
+        );
 
   return {
     id: response.id,
     type: response.type ? ORIENTATION_TYPES[response.type] : "other",
     name: nameForms ? undefined : (plainName ?? packedName?.name),
     nameForms,
-    imageUrl: imageUrlForms ? undefined : toImageUrl(plainImage, color),
+    imageUrl: imageUrlForms
+      ? undefined
+      : toImageUrl(avatarIcon ?? plainImage, color),
     imageUrlForms,
     color,
     description: toOwnDescription(
@@ -97,6 +112,6 @@ export const toQuizOrientation = (
     isHidden: packedName?.isHidden === true,
     explanation: response.explanation,
     avatar,
-    icon: imageUrlForms ? undefined : toIcon(plainImage),
+    icon: avatarIcon ?? (imageUrlForms ? undefined : toIcon(plainImage)),
   };
 };

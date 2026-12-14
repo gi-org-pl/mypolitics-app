@@ -3,6 +3,8 @@ import { describe, expect, it } from "vitest";
 import { orientationResponseSchema } from "@/services/api/schemas/orientation";
 import { AVATAR_IDENTITIES } from "@/utils/avatar/config/avatarIdentities.fixtures";
 
+import { toIconAvatarString } from "@/utils/avatar/string/toIconAvatarString";
+
 import { toQuizOrientation } from "./toQuizOrientation";
 
 const official = { isOfficialQuiz: true };
@@ -569,5 +571,47 @@ describe("toQuizOrientation()", () => {
         expect(read({ color }).color).toBeUndefined();
       },
     );
+  });
+
+  describe("given an icon in the avatar string", () => {
+    it("reads the icon, draws it in place of the image and has no avatar", () => {
+      const orientation = read({
+        generalName: "Gołąb",
+        logoUrl: "https://cdn.example.com/logo.png",
+        avatar: toIconAvatarString("fa-dove"),
+        color: "#112233",
+      });
+
+      expect(orientation.icon).toBe("fa-dove");
+      expect(orientation.avatar).toBeUndefined();
+      expect(orientation.imageUrl).toMatch(/^data:image\/svg\+xml,/);
+    });
+
+    it("prefers it to an old icon id in the image", () => {
+      expect(
+        read({
+          logoUrl: "fa-landmark",
+          avatar: toIconAvatarString("fa-dove"),
+        }).icon,
+      ).toBe("fa-dove");
+    });
+  });
+
+  describe("given a gendered image: the masculine one in the image, the feminine one packed with the name", () => {
+    it("reads both forms", () => {
+      const orientation = read({
+        generalName: JSON.stringify({
+          name: "Kandydat",
+          imageF: "https://cdn.example.com/f.png",
+        }),
+        logoUrl: "https://cdn.example.com/m.png",
+      });
+
+      expect(orientation.imageUrlForms).toEqual({
+        masculine: "https://cdn.example.com/m.png",
+        feminine: "https://cdn.example.com/f.png",
+      });
+      expect(orientation.imageUrl).toBeUndefined();
+    });
   });
 });
