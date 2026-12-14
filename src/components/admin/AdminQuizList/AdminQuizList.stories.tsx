@@ -17,12 +17,13 @@ const quiz = (
   id: string,
   title: string,
   status: ReviewQueueItem["status"],
+  tags: string[] = [],
 ): ReviewQueueItem => ({
   id,
   title,
   status,
   isPublic: true,
-  tags: [],
+  tags,
   createdAt: "2026-12-01T10:00:00.000Z",
 });
 
@@ -116,6 +117,40 @@ export const PublishedSearched: Story = {
 };
 
 // A search the review queue found nothing for.
+// Published quizzes with special tags: the hero of the home page, a
+// featured one, and the listed ones; their topics are not shown.
+export const PublishedWithSpecialTags: Story = {
+  args: {
+    filter: "approved",
+    outcome: {
+      kind: "listed",
+      page: {
+        items: [
+          quiz("7", "Quiz Tożsamościowy", "PUBLISHED", [
+            "politics",
+            "hero",
+            "listing",
+          ]),
+          quiz("8", "Polskie Lata 90.", "PUBLISHED", [
+            "history",
+            "featured",
+            "listing",
+          ]),
+          quiz("9", "Kompas wartości 2026", "PUBLISHED", [
+            "politics",
+            "listing",
+          ]),
+          quiz("10", "Energia i klimat", "PUBLISHED", ["world"]),
+        ],
+        page: 1,
+        pageSize: 100,
+        totalCount: 4,
+        totalPages: 1,
+      },
+    },
+  },
+};
+
 export const SearchWithoutMatch: Story = {
   args: {
     outcome: { ...PUBLISHED, page: { ...PUBLISHED.page, items: [] } },

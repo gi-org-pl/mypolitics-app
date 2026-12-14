@@ -52,12 +52,39 @@ describe("<AdminQuizTags />", () => {
     });
   });
 
+  describe("given a quiz with a special tag", () => {
+    it("shows it apart from the topics, as a switch that is on", () => {
+      const { group } = renderTags({ tags: ["history", "featured"] });
+      const special = screen.getByRole("region", { name: "Tagi specjalne" });
+
+      expect(
+        within(group).queryByRole("button", { name: "Wyróżnione" }),
+      ).toBeNull();
+      expect(
+        within(special).getByRole("switch", { name: "Wyróżnione" }),
+      ).toBeChecked();
+      expect(
+        within(special).getByRole("switch", { name: "Na liście" }),
+      ).not.toBeChecked();
+    });
+  });
+
+  describe("when a special tag is switched", () => {
+    it("passes its id on", () => {
+      const { onToggle } = renderTags();
+
+      fireEvent.click(screen.getByRole("switch", { name: "Na liście" }));
+
+      expect(onToggle).toHaveBeenCalledWith("listing");
+    });
+  });
+
   describe("given a save that failed", () => {
     it("says so", () => {
       renderTags({ failure: { kind: "failed" } });
 
       expect(screen.getByRole("alert")).toHaveTextContent(
-        "Nie udało się zapisać tematów. Spróbuj ponownie.",
+        "Nie udało się zapisać tagów. Spróbuj ponownie.",
       );
     });
   });

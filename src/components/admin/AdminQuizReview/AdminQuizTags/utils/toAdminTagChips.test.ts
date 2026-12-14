@@ -1,11 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import {
-  QUIZ_SPECIAL_TAG_OPTIONS,
-  QUIZ_SPECIAL_TAGS,
-  QUIZ_TAG_OPTIONS,
-  QUIZ_TAGS,
-} from "@/constants/quiz-tags";
+import { QUIZ_TAG_OPTIONS, QUIZ_TAGS } from "@/constants/quiz-tags";
 
 import { toAdminTagChips } from "./toAdminTagChips";
 
@@ -15,9 +10,7 @@ describe("toAdminTagChips()", () => {
       const chips = toAdminTagChips(["history", "elections"]);
 
       expect(chips.map(({ value }) => value)).toEqual(
-        [...QUIZ_TAG_OPTIONS, ...QUIZ_SPECIAL_TAG_OPTIONS].map(
-          ({ value }) => value,
-        ),
+        QUIZ_TAG_OPTIONS.map(({ value }) => value),
       );
       expect(chips[0]).toEqual({
         value: "elections",
@@ -30,17 +23,11 @@ describe("toAdminTagChips()", () => {
   });
 
   describe("given a quiz with a special tag", () => {
-    it("offers the special tags after the topics and presses the quiz's own", () => {
-      const chips = toAdminTagChips(["featured"]);
+    it("leaves it to the special tags, offering the topics only", () => {
+      const chips = toAdminTagChips(["featured", "history"]);
 
-      expect(chips.slice(QUIZ_TAG_OPTIONS.length)[0]).toEqual({
-        value: "featured",
-        label: QUIZ_SPECIAL_TAGS.featured.label,
-        isChosen: true,
-        isDisabled: false,
-      });
-      expect(chips).toHaveLength(
-        QUIZ_TAG_OPTIONS.length + QUIZ_SPECIAL_TAG_OPTIONS.length,
+      expect(chips.map(({ value }) => value)).toEqual(
+        QUIZ_TAG_OPTIONS.map(({ value }) => value),
       );
     });
   });

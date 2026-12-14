@@ -1,4 +1,4 @@
-import { fireEvent, screen } from "@testing-library/react";
+import { fireEvent, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { describe, expect, it, vi } from "vitest";
 
@@ -116,6 +116,21 @@ describe("<AdminQuizReview />", () => {
       fireEvent.click(screen.getByRole("button", { name: "Wybory" }));
 
       expect(onToggleTag).toHaveBeenCalledWith("elections");
+    });
+
+    it("shows the special tags apart, as switches", () => {
+      const { onToggleTag } = setup({ tags: ["history", "listing"] });
+      const special = screen.getByRole("region", { name: "Tagi specjalne" });
+
+      expect(
+        within(special).getByRole("switch", { name: "Na liście" }),
+      ).toBeChecked();
+
+      fireEvent.click(
+        within(special).getByRole("switch", { name: "Główny quiz" }),
+      );
+
+      expect(onToggleTag).toHaveBeenCalledWith("hero");
     });
   });
 
