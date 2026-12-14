@@ -38,8 +38,9 @@ what the import reads back, what is lost or bent on the way, and what fixes it.
   `OptimizedCategory` (id and weight) while the validator wants `name` too, and the survey response omits the
   `axis` list it sends.
 
-The fix in short: the app sends exactly what the API types (a URL in `logoUrl`, an icon id in `icon`, the avatar
-string in `avatar`), and the API gets, beside `icon`, two key/value lists on orientations, categories and axes
+The fix in short: the app sends exactly what the API types (a URL in `logoUrl`, the avatar string in `avatar`,
+which also carries an icon of the app's set as its own kind - no new field), and the API gets two key/value lists
+on orientations, categories and axes
 (`config` and `copies`, the shape result sections already have) that hold every editor key the API has no use
 for. Names and descriptions become plain translated texts again. Details in "Proposed API changes".
 
@@ -95,7 +96,7 @@ legacy path that unpacks them (`packedTextSchema`), which old quizzes need eithe
 | ------------------------- | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
 | orientation `generalName` | translated text            | per language: `{name, m, f, slogan, websiteUrl, isHidden, isOfficial, kind}` - the website, the marks and the kind repeated in every language | `generalName`: the name only. `copies`: `name.m`, `name.f`, `slogan`. `config`: `website`, `hidden`, `official`, `kind`      |
 | orientation `description` | translated text            | per language: `{short, long}`; `short` falls back to the name because the API wants a description                                             | `description`: the short description, plain. `copies`: `fullDescription`                                                     |
-| orientation `logoUrl`     | string, not translated     | sent as a translated object holding one of: an image address, an icon id of the app's set (`fa-*`, `mp-*`), or `{"m": url, "f": url}` as JSON | `logoUrl`: an https address of an image, nothing else. `icon`: the icon id. `config`: `image.m`, `image.f`                   |
+| orientation `logoUrl`     | string, not translated     | sent as a translated object holding one of: an image address, an icon id of the app's set (`fa-*`, `mp-*`), or `{"m": url, "f": url}` as JSON | `logoUrl`: an https address of an image, nothing else. The icon: in `avatar` (see below). `config`: `image.m`, `image.f`     |
 | category `name`           | translated text            | per language: `{name, isHidden}`                                                                                                              | `name`: plain. `config`: `hidden`                                                                                            |
 | axis `name`               | plain string, one language | `{name, category, isMain}` in the default language; the category goes by its name                                                             | `name`: plain (or `copies` per language, see axes). `categoryId`: a real reference the API keeps true. `config`: `groupLead` |
 
@@ -165,7 +166,7 @@ match, what publish does today, what the import does, and the fix (app = this re
 | `website`                                                                                           | none                               | -                                                 | packed in `generalName` (in every language)                             | unpacked                                                             | API: `config`                                                            |
 | `avatar.style`, `avatar.symbol`, `avatar.emoji`, `avatar.preset`, `avatar.part.*`, `avatar.color.*` | `avatar` string <= 255             | the app's avatar string (`readAvatarString`) fits | **not sent** ("the avatar stays local")                                 | read when present                                                    | app: send the avatar string (app pull request)                           |
 | `image`                                                                                             | `logoUrl` string                   | **mismatch**: sent as translated object           | refused (400)                                                           | an icon id or address in `logoUrl` is read as icon or image          | app: plain string, real images only                                      |
-| `icon`                                                                                              | none                               | -                                                 | sent as an id in `logoUrl`; not sent when the orientation has an avatar | read from `logoUrl`                                                  | API: `icon` field (API pull request); app: send it, keep the legacy read |
+| `icon`                                                                                              | none                               | -                                                 | sent as an id in `logoUrl`; not sent when the orientation has an avatar | read from `logoUrl`                                                  | app: send it in `avatar` as the icon kind (no API change); keep the legacy read of `logoUrl` |
 | `image.m`, `image.f`                                                                                | none                               | -                                                 | packed `{m, f}` JSON in `logoUrl` (refused with it)                     | unpacked                                                             | API: `config`                                                            |
 | `hidden`                                                                                            | none                               | -                                                 | packed `isHidden` in `generalName`                                      | unpacked                                                             | API: `config`                                                            |
 | `official`                                                                                          | none                               | -                                                 | packed `isOfficial` in `generalName`                                    | read only for an OFFICIAL quiz, so lost for every editor quiz        | API: `config`; app: read it for every quiz                               |
@@ -241,12 +242,19 @@ writes, so the same `logoUrl` refusal stops it at the first changed orientation 
 These are proposals for the owner and the API owner to decide on. Draft pull requests exist only as a
 reference of what each change costs; they are on hold and will be reworked to whatever is decided.
 
-1. **Orientation icon and `logoUrl`:** orientation `icon` (string, nullable, the app's icon id), `logoUrl`
-   validated as an https URL, explicit OpenAPI types (`string`, nullable) for `logoUrl` and `avatar`. `avatar`
-   already exists (VARCHAR(255), API #452) and stays the app's avatar string. Reference draft (on hold):
-   gi-org-pl/mypolitics-survey-producer-api#561, which also adds the five `OrientationType` values (the enum
-   option of section 2).
-2. **Key/value lists:** `config` (`[{key, value: string | number | boolean}]`) and `copies`
+1. **The icon goes in `avatar`, no new field.** `avatar` (VARCHAR(255), API #452) holds the app's avatar
+   string, `<version>;<kind>(;<key>:<value>)*` with every part a number, defined by one append-only registry
+   (`src/constants/avatar/avatarRegistry.ts`): kind 1 an emoji, kind 2 a figure or silhouette, kind 3 an emblem.
+   The icon of an orientation becomes **kind 4**, with one key: `1;4;1:<n>`, where `n` numbers the icon in the
+   same list as the emblem's symbol (the icons of the app's set were appended to it in #874), so a new icon is
+   appended once and serves both. The longest such string is under 12 characters. `avatar` then says how the
+   orientation is drawn - emoji, figure, emblem or icon - and `logoUrl` is only a real image. The API stores the
+   string as it is; nothing changes on its side. Quizzes published before keep their icon ids in `logoUrl`, and
+   the app still reads them there.
+2. **`logoUrl` as an https link only**, and explicit OpenAPI types (`string`, nullable) for `logoUrl`, `avatar`
+   and the survey's images. Reference draft (on hold): gi-org-pl/mypolitics-survey-producer-api#561, which also
+   adds the five `OrientationType` values (the enum option of section 2).
+3. **Key/value lists:** `config` (`[{key, value: string | number | boolean}]`) and `copies`
    (`[{key, value: translated text}]`) on orientations, categories and axes - the shape result sections already
    use - carrying the editor's own keys: `name.m`, `name.f`, `slogan`, `fullDescription`, `website`, `hidden`,
    `official`, `kind`, `image.m`, `image.f` on orientations; `hidden` on categories; `groupLead` and the
@@ -260,13 +268,13 @@ reference of what each change costs; they are on hold and will be reworked to wh
    - Where it stops working: a value that is not a string, number or boolean (for example a nested grouping)
      does not fit a key/value pair, and the API cannot enforce rules on keys it does not know. Anything the API
      must act on (identity, order, references it keeps true such as `categoryId`) stays a field.
-3. **Smaller items:** `label.compare` in the header schema; the axis `type` enum in OpenAPI; the
+4. **Smaller items:** `label.compare` in the header schema; the axis `type` enum in OpenAPI; the
    `categories` type of `CreateSurveyRequest` in OpenAPI (`CreateCategoryRequest`, not `OptimizedCategory`); the
    `axis` list in `GetSurveyResponse` in OpenAPI; optionally empty descriptions and no colour.
 
 The app side: gi-org-pl/mypolitics-app#939 (draft, on hold until the direction is decided). It sends only what
-the API types (a plain https `logoUrl`, plain names and descriptions, the avatar string), sends the icon, the
-added types and the lists only to an API version that has them, and keeps the legacy read path for quizzes
+the API types (a plain https `logoUrl`, plain names and descriptions, the avatar string, the icon as the avatar's
+icon kind), sends the added types and the lists only to an API version that has them, and keeps the legacy read path for quizzes
 published before.
 
 ## Open points (owner and API owner)
