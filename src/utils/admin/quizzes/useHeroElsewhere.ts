@@ -51,9 +51,11 @@ export const useHeroElsewhere = (
   useEffect(() => {
     const controller = new AbortController();
 
-    load(language, controller.signal).then((quizzes) => {
-      if (!controller.signal.aborted) setRead({ key, quizzes });
-    });
+    load(language, controller.signal)
+      .catch((): AdminSurvey[] => [])
+      .then((quizzes) => {
+        if (!controller.signal.aborted) setRead({ key, quizzes });
+      });
 
     return () => controller.abort();
   }, [load, key, language]);

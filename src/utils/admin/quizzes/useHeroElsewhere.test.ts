@@ -69,6 +69,19 @@ describe("useHeroElsewhere()", () => {
     });
   });
 
+  describe("given a loader that throws", () => {
+    it("has none", async () => {
+      const load = vi.fn<Load>().mockRejectedValue(new Error("network"));
+      const { result } = renderHook(() =>
+        useHeroElsewhere("quiz-water", "pl", load),
+      );
+
+      await waitFor(() => expect(load).toHaveBeenCalledOnce());
+      await act(async () => {});
+      expect(result.current).toEqual([]);
+    });
+  });
+
   describe("given another quiz opened", () => {
     it("reads them again and shows none of the last reading meanwhile", async () => {
       const load = vi
