@@ -20,7 +20,8 @@ const PAIR = /^(\d+):([0-9a-f]+(?:-[0-9a-f]+)*)$/;
 // emoji that is not a valid sequence of code points. An unknown key is
 // ignored, a key given twice counts once (the first), and an unknown value
 // takes its default - the drawing reads it the way it reads the editor's
-// avatar keys, with `fallbackSymbol` for a symbol it does not know.
+// avatar keys, with `fallbackSymbol` for a symbol it does not know. An icon
+// (kind 4) is no avatar: `readIconAvatarString` reads it.
 export const readAvatarString = (
   text: string,
   fallbackSymbol: string,
@@ -33,7 +34,11 @@ export const readAvatarString = (
     ? AVATAR_REGISTRY[Number(kindId)]
     : undefined;
 
-  if (version !== String(AVATAR_STRING_VERSION) || kind === undefined) {
+  if (
+    version !== String(AVATAR_STRING_VERSION) ||
+    kind === undefined ||
+    kind.name === "icon"
+  ) {
     return undefined;
   }
   const values = new Map<number, string>();

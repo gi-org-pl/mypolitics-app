@@ -13,7 +13,7 @@ vi.mock("@/constants/draft-store", async (importOriginal) => {
   return {
     ...original,
     SURVEY_API_FEATURE_VERSIONS: {
-      orientationIcon: undefined,
+      orientationTypes: undefined,
       editorKeys: undefined,
     },
   };
@@ -37,7 +37,7 @@ const setup = (status: number, data?: unknown) => {
 
 describe("readSurveyApiFeatures()", () => {
   beforeEach(() => {
-    versions.orientationIcon = "4.72.0";
+    versions.orientationTypes = "4.72.0";
     versions.editorKeys = "4.73.0";
   });
 
@@ -53,7 +53,7 @@ describe("readSurveyApiFeatures()", () => {
     const { http } = setup(200, { status: "OK", version: "4.73.2" });
 
     await expect(readSurveyApiFeatures(http)).resolves.toEqual({
-      orientationIcon: true,
+      orientationTypes: true,
       editorKeys: true,
     });
   });
@@ -62,7 +62,7 @@ describe("readSurveyApiFeatures()", () => {
     const { http } = setup(200, { status: "OK", version: "4.72.5" });
 
     await expect(readSurveyApiFeatures(http)).resolves.toEqual({
-      orientationIcon: true,
+      orientationTypes: true,
       editorKeys: false,
     });
   });
@@ -72,7 +72,7 @@ describe("readSurveyApiFeatures()", () => {
     const { http } = setup(200, { status: "OK", version: "9.0.0" });
 
     await expect(readSurveyApiFeatures(http)).resolves.toEqual({
-      orientationIcon: true,
+      orientationTypes: true,
       editorKeys: false,
     });
   });
@@ -84,7 +84,7 @@ describe("readSurveyApiFeatures()", () => {
     const { http } = setup(status, data);
 
     await expect(readSurveyApiFeatures(http)).resolves.toEqual({
-      orientationIcon: false,
+      orientationTypes: false,
       editorKeys: false,
     });
   });

@@ -23,7 +23,7 @@ vi.mock(
   }),
 );
 
-const FEATURES = { orientationIcon: true, editorKeys: false };
+const FEATURES = { orientationTypes: true, editorKeys: false };
 
 const PAYLOAD: SurveyPayload = {
   fields: {

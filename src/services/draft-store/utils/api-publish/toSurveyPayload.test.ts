@@ -286,7 +286,7 @@ const draft: QuizDraft = {
   ],
 };
 
-const FULL: SurveyApiFeatures = { orientationIcon: true, editorKeys: true };
+const FULL: SurveyApiFeatures = { orientationTypes: true, editorKeys: true };
 const BASE = NO_SURVEY_API_FEATURES;
 
 // A list of texts in one language: a key without a text in it is left out.

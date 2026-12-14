@@ -9,6 +9,7 @@ import { orientationResponseSchema } from "@/services/api/schemas/orientation";
 import { toQuizOrientation } from "@/services/api/utils/orientation/toQuizOrientation";
 import type { OrientationDraft } from "@/types/quiz-draft";
 import type { SurveyApiFeatures } from "@/types/survey-publish";
+import { toIconAvatarString } from "@/utils/avatar/string/toIconAvatarString";
 import { getNameIcon } from "@/utils/orientation-icon/getNameIcon";
 
 import { toOrientationRequest } from "./toOrientationRequest";
@@ -18,10 +19,10 @@ const LINKED_ID = "00000000-0000-4000-8000-0000000000a2";
 const languages = { default: "pl", supported: ["pl", "en"] };
 const BASE = NO_SURVEY_API_FEATURES;
 const WITH_ICON: SurveyApiFeatures = {
-  orientationIcon: true,
+  orientationTypes: true,
   editorKeys: false,
 };
-const FULL: SurveyApiFeatures = { orientationIcon: true, editorKeys: true };
+const FULL: SurveyApiFeatures = { orientationTypes: true, editorKeys: true };
 
 const orientation = (
   overrides: Partial<OrientationDraft> = {},
@@ -154,7 +155,7 @@ describe("toOrientationRequest()", () => {
   });
 
   describe("given an orientation with only its name", () => {
-    it("sends the name as the description, the first colour of a new orientation, and the icon that fits its name", () => {
+    it("sends the name as the description, the first colour of a new orientation, and the icon that fits its name as the avatar", () => {
       expect(toOrientationRequest(orientation(), languages, WITH_ICON)).toEqual(
         {
           id: ID,
@@ -162,7 +163,7 @@ describe("toOrientationRequest()", () => {
           generalName: { pl: "Partia", en: "Partia" },
           description: { pl: "Partia", en: "Partia" },
           color: ORIENTATION_PALETTE[ORIENTATION_COLOR_ORDER[0] - 1],
-          icon: getNameIcon("Partia"),
+          avatar: toIconAvatarString(getNameIcon("Partia")),
           linkedOrientations: [],
         },
       );
@@ -211,22 +212,17 @@ describe("toOrientationRequest()", () => {
       ],
     });
 
-    it("sends its id as the icon to an API that has the field, beside the image address, and reads back as that icon", () => {
-      const request = toOrientationRequest(draft, languages, WITH_ICON);
+    it("sends it as the avatar string's icon kind to any API version, never in the image, and reads back as that icon", () => {
+      const request = toOrientationRequest(draft, languages, BASE);
 
-      expect(request.icon).toBe("fa-dove");
+      expect(request.avatar).toBe(toIconAvatarString("fa-dove"));
+      expect(request.avatar).toMatch(/^1;4;1:\d+$/);
       expect(request.logoUrl).toBe("https://cdn.example.com/logo.png");
+      expect(request).not.toHaveProperty("icon");
       expect(readBack(request, "pl").icon).toBe("fa-dove");
     });
 
-    it("sends no icon, and never its id as the image, to an API without the field", () => {
-      const request = toOrientationRequest(draft, languages, BASE);
-
-      expect(request).not.toHaveProperty("icon");
-      expect(request.logoUrl).toBe("https://cdn.example.com/logo.png");
-    });
-
-    it("sends no icon for an id the set does not have", () => {
+    it("sends no avatar for an id the set does not have", () => {
       expect(
         toOrientationRequest(
           orientation({
@@ -238,12 +234,12 @@ describe("toOrientationRequest()", () => {
           languages,
           WITH_ICON,
         ),
-      ).not.toHaveProperty("icon");
+      ).not.toHaveProperty("avatar");
     });
   });
 
   describe("given an avatar", () => {
-    it("sends it as its string and no icon, which the avatar is drawn over", () => {
+    it("sends the avatar's own string, not the icon it is drawn over", () => {
       const request = toOrientationRequest(
         orientation({
           config: [
@@ -255,8 +251,7 @@ describe("toOrientationRequest()", () => {
         FULL,
       );
 
-      expect(request.avatar).toMatch(/^1;\d+;/);
-      expect(request).not.toHaveProperty("icon");
+      expect(request.avatar).toMatch(/^1;1;/);
       expect(request.config).toEqual([]);
       expect(readBack(request, "pl").avatar).toEqual({
         kind: "emoji",

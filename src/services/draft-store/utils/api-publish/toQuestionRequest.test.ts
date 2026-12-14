@@ -10,7 +10,7 @@ const ORIENTATION_B = "00000000-0000-4000-8000-0000000000b1";
 const CATEGORY_ID = "00000000-0000-4000-8000-0000000000c1";
 const languages = { default: "pl", supported: ["pl", "en"] };
 const BASE = NO_SURVEY_API_FEATURES;
-const FULL = { orientationIcon: true, editorKeys: true };
+const FULL = { orientationTypes: true, editorKeys: true };
 
 const answer = (
   id: string,

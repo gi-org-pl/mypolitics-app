@@ -20,7 +20,7 @@ const category: CategoryDraft = {
   ],
 };
 const languages = { default: "pl", supported: ["pl", "en", "uk"] };
-const FULL = { orientationIcon: true, editorKeys: true };
+const FULL = { orientationTypes: true, editorKeys: true };
 
 describe("toCategoryRequest()", () => {
   describe("given a hidden category with an importance", () => {

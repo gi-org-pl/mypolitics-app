@@ -112,12 +112,12 @@ export const SURVEY_API_FEATURE_VERSIONS: Record<
   keyof SurveyApiFeatures,
   string | undefined
 > = {
-  orientationIcon: undefined,
+  orientationTypes: undefined,
   editorKeys: undefined,
 };
 
 export const NO_SURVEY_API_FEATURES: SurveyApiFeatures = {
-  orientationIcon: false,
+  orientationTypes: false,
   editorKeys: false,
 };
 

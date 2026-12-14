@@ -19,7 +19,7 @@ const categories: CategoryDraft[] = [
     ],
   },
 ];
-const FULL = { orientationIcon: true, editorKeys: true };
+const FULL = { orientationTypes: true, editorKeys: true };
 const BASE = NO_SURVEY_API_FEATURES;
 
 const axis = (overrides: Partial<AxisDraft> = {}): AxisDraft => ({

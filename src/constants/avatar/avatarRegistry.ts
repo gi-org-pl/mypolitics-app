@@ -354,11 +354,19 @@ const CLOTHING_COLORS = [
 ] as const;
 
 // The kinds by name, for writing.
-export const AVATAR_KIND_IDS = { emoji: 1, person: 2, symbol: 3 } as const;
+export const AVATAR_KIND_IDS = {
+  emoji: 1,
+  person: 2,
+  symbol: 3,
+  icon: 4,
+} as const;
 
 // Version 1. Kind 1 is an emoji: its code points in lower-case hexadecimal
 // joined by "-". Kind 2 is a person: the figure (01) or the silhouette
-// (04). Kind 3 is a symbol: the emblem (05).
+// (04). Kind 3 is a symbol: the emblem (05). Kind 4 is an icon of the app's
+// set drawn on its own, on the orientation's colour - the look the editor
+// calls an icon, which the API keeps in the same field as an avatar; its
+// icon is numbered in the list of the symbols.
 export const AVATAR_REGISTRY: Readonly<Record<number, AvatarRegistryKind>> = {
   [AVATAR_KIND_IDS.emoji]: {
     name: "emoji",
@@ -437,5 +445,9 @@ export const AVATAR_REGISTRY: Readonly<Record<number, AvatarRegistryKind>> = {
   [AVATAR_KIND_IDS.symbol]: {
     name: "symbol",
     keys: { 1: { field: "symbol", values: SYMBOLS } },
+  },
+  [AVATAR_KIND_IDS.icon]: {
+    name: "icon",
+    keys: { 1: { field: "icon", values: SYMBOLS } },
   },
 };

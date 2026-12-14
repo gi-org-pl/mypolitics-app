@@ -11,6 +11,7 @@ import type {
 } from "@/types/survey-publish";
 import { readAvatarKeys } from "@/utils/avatar/config/readAvatarKeys";
 import { toAvatarString } from "@/utils/avatar/string/toAvatarString";
+import { toIconAvatarString } from "@/utils/avatar/string/toIconAvatarString";
 import { getDraftOrientationIcon } from "@/utils/orientation-icon/getDraftOrientationIcon";
 import { getNameIcon } from "@/utils/orientation-icon/getNameIcon";
 import { readConfig } from "@/utils/quiz-draft/keys/readConfig";
@@ -58,12 +59,12 @@ const COVERED_KEYS = {
 
 // An orientation as the API takes it, every field in the API's own type:
 // the name and the short description as plain texts in every language, the
-// image as an https address, the avatar as its string, the icon as its id.
-// The icon is the one the editor draws: the one it stores, or for an
-// orientation with no look of its own the one that fits its name
-// (`getDraftOrientationIcon`). The icon, the added types and the lists of
-// the other keys go only to an API that has them (`features`); without the
-// lists, those keys stay in the draft.
+// image as an https address, and how the orientation is drawn as the avatar
+// string - an avatar, or else the icon the editor draws (the one it stores,
+// or for an orientation with no look of its own the one that fits its name,
+// `getDraftOrientationIcon`) as the string's icon kind. The added types and
+// the lists of the other keys go only to an API that has them (`features`);
+// without the lists, those keys stay in the draft.
 export const toOrientationRequest = (
   orientation: OrientationDraft,
   languages: QuizDraft["languages"],
@@ -78,8 +79,10 @@ export const toOrientationRequest = (
   const image = readSetting<string>(orientation.config, "image", "string");
   const icon = getDraftOrientationIcon(orientation.config, defaultName);
   const drawing = readAvatarKeys(orientation.config, getNameIcon(defaultName));
-  const avatar = drawing ? toAvatarString(drawing) : undefined;
-  const type = features.orientationIcon
+  const avatar = drawing
+    ? toAvatarString(drawing)
+    : icon && toIconAvatarString(icon);
+  const type = features.orientationTypes
     ? (API_TYPES[orientation.kind] ?? FALLBACK_TYPE)
     : (BASE_API_TYPES[orientation.kind] ?? BASE_FALLBACK_TYPE);
 
@@ -104,8 +107,7 @@ export const toOrientationRequest = (
     ...(image !== undefined && isHttpsAddress(image.trim())
       ? { logoUrl: image.trim() }
       : {}),
-    ...(avatar === undefined ? {} : { avatar }),
-    ...(features.orientationIcon && icon !== undefined ? { icon } : {}),
+    ...(avatar ? { avatar } : {}),
     ...(features.editorKeys ? toEditorKeys(orientation, COVERED_KEYS) : {}),
     linkedOrientations: orientation.linkedOrientationIds,
   };

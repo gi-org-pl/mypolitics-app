@@ -47,13 +47,12 @@ export const orientationResponseSchema = z.object({
   id: z.string().min(1),
   type: orientationTypeResponseSchema.optional().catch(undefined),
   generalName: packedTextSchema(packedNameResponseSchema),
-  // An address; before the API had `icon` and the editor's lists, also an
-  // icon id or the two forms of an image packed as JSON.
+  // An address; in quizzes published before, also an icon id or the two
+  // forms of an image packed as JSON.
   logoUrl: packedTextSchema(packedImageResponseSchema),
-  icon: text, // an icon id of the app's set
   // A colour or a palette id; the id may come as a number.
   color: z.union([trimmedTextSchema, z.number()]).optional().catch(undefined),
-  avatar: text, // the avatar string, see constants/avatar/avatarRegistry
+  avatar: text, // the avatar string (an avatar or an icon), see constants/avatar/avatarRegistry
   description: packedTextSchema(packedDescriptionResponseSchema),
   explanation: text,
   linkedOrientations: z.array(z.unknown()).optional().catch(undefined),

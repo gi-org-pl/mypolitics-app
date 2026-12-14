@@ -3,6 +3,8 @@ import { describe, expect, it } from "vitest";
 import { orientationResponseSchema } from "@/services/api/schemas/orientation";
 import { AVATAR_IDENTITIES } from "@/utils/avatar/config/avatarIdentities.fixtures";
 
+import { toIconAvatarString } from "@/utils/avatar/string/toIconAvatarString";
+
 import { toQuizOrientation } from "./toQuizOrientation";
 
 const official = { isOfficialQuiz: true };
@@ -149,7 +151,6 @@ describe("toQuizOrientation()", () => {
       generalName: "Partia",
       description: "Krótko",
       logoUrl: "https://cdn.example.com/logo.png",
-      icon: "fa-dove",
       config: [
         { key: "website", value: "https://partia.example.com" },
         { key: "image.m", value: "https://cdn.example.com/m.png" },
@@ -181,23 +182,34 @@ describe("toQuizOrientation()", () => {
       });
     });
 
-    it("reads the icon from its field, and draws it in place of the image", () => {
+    it("reads the icon from the avatar string's icon kind, draws it in place of the image, and has no avatar", () => {
       const withIcon = read({
         generalName: "Gołąb",
         logoUrl: "https://cdn.example.com/logo.png",
-        icon: "fa-dove",
+        avatar: toIconAvatarString("fa-dove"),
         color: "#112233",
       });
 
       expect(withIcon.icon).toBe("fa-dove");
+      expect(withIcon.avatar).toBeUndefined();
       expect(withIcon.imageUrl).toContain("data:image/svg+xml");
     });
 
-    it("ignores an icon id the set does not have, and reads the image", () => {
+    it("prefers the avatar's icon to an old icon id in the image", () => {
+      expect(
+        read({
+          generalName: "Gołąb",
+          logoUrl: "fa-landmark",
+          avatar: toIconAvatarString("fa-dove"),
+        }).icon,
+      ).toBe("fa-dove");
+    });
+
+    it("reads no icon from an avatar string of a number the set does not have, and reads the image", () => {
       const withUnknownIcon = read({
         generalName: "Gołąb",
         logoUrl: "https://cdn.example.com/logo.png",
-        icon: "fa-no-such-icon",
+        avatar: "1;4;1:99999",
       });
 
       expect(withUnknownIcon.icon).toBeUndefined();

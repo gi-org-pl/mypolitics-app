@@ -36,7 +36,7 @@ export const readSurveyApiFeatures = async (
     };
 
     return {
-      orientationIcon: has("orientationIcon"),
+      orientationTypes: has("orientationTypes"),
       editorKeys: has("editorKeys"),
     };
   } catch {

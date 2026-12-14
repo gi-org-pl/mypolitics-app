@@ -9,7 +9,7 @@ export type ApiLanguage = "pl" | "en" | "ru" | "ua";
 export type TranslatableText = Partial<Record<ApiLanguage, string>>;
 
 // The types every API version takes, and the ones it takes only once it has
-// the `orientationIcon` feature (`SurveyApiFeatures`).
+// the `orientationTypes` feature (`SurveyApiFeatures`).
 export type ApiBaseOrientationType =
   | "PARTY"
   | "IDENTITY"
@@ -26,12 +26,12 @@ export type ApiAnswerType = "ONE_OF_MANY" | "AGREE_OR_DISAGREE";
 export type ApiAxisType = "axis" | "compass_x_axis" | "compass_y_axis";
 
 // What the API version in use takes beyond the fields every version has.
-// `orientationIcon`: an orientation's `icon` and the added types
-// (mypolitics-survey-producer-api, the orientation icon release).
+// `orientationTypes`: the added orientation types (PERSON, VALUE, STYLE,
+// PLACE, OTHER).
 // `editorKeys`: the `config` and `copies` lists of orientations, categories,
 // axes, questions and answers, and an axis's `categoryId`.
 export interface SurveyApiFeatures {
-  orientationIcon: boolean;
+  orientationTypes: boolean;
   editorKeys: boolean;
 }
 
@@ -66,8 +66,7 @@ export interface ApiOrientationRequest extends ApiEditorKeys {
   color: string; // #RRGGBB
   explanation?: TranslatableText;
   logoUrl?: string; // an https address of an image
-  avatar?: string; // the avatar string, see constants/avatar/avatarRegistry
-  icon?: string; // an icon id of the app's set
+  avatar?: string; // the avatar string (an avatar or an icon), see constants/avatar/avatarRegistry
   linkedOrientations: string[];
 }
 

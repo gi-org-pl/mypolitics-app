@@ -6,6 +6,7 @@ import type {
 import { readEditorKeys } from "@/services/api/utils/editor-keys/readEditorKeys";
 import type { OrientationType, QuizOrientation } from "@/types/orientation";
 import { readAvatarString } from "@/utils/avatar/string/readAvatarString";
+import { readIconAvatarString } from "@/utils/avatar/string/readIconAvatarString";
 import { toOrientationColor } from "@/utils/orientation/toOrientationColor";
 import { DEFAULT_ORIENTATION_ICON } from "@/utils/orientation-icon/getNameIcon";
 import { isOrientationIconId } from "@/utils/orientation-icon/isOrientationIconId";
@@ -59,8 +60,9 @@ const asText = (value: unknown): string | undefined =>
   typeof value === "string" ? value : undefined;
 
 // An orientation as the app draws it. The API's own fields come first: the
-// type, the name, the short description, the image address, the icon, the
-// avatar, and the editor's keys in the `config` and `copies` lists (the two
+// type, the name, the short description, the image address, the avatar
+// string (an avatar, or an icon of the set as its icon kind), and the
+// editor's keys in the `config` and `copies` lists (the two
 // forms of the name and of the image, the slogan, the full description, the
 // website, the hidden and official marks). A quiz published before the API
 // had those fields packed them into its texts - the name, the description
@@ -98,9 +100,7 @@ export const toQuizOrientation = (
     toImageUrl(asText(keys.setting("image.m")) ?? packedImage?.m, color),
     toImageUrl(asText(keys.setting("image.f")) ?? packedImage?.f, color),
   );
-  const icon = isOrientationIconId(response.icon)
-    ? response.icon
-    : toIcon(plainImage);
+  const icon = readIconAvatarString(response.avatar) ?? toIcon(plainImage);
   const packedKind = packedName?.kind;
 
   return {
