@@ -1067,6 +1067,7 @@ describe("createSurveyApiRemote()", () => {
       ]);
     });
   });
+
   describe("publish() given a quiz the API finds incomplete", () => {
     it("keeps the written copy and gives the API's problems", async () => {
       const problems = [{ code: "one_category", path: "categories" }];

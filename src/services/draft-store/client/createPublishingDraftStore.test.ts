@@ -1010,6 +1010,7 @@ describe("createPublishingDraftStore()", () => {
       expect(store.subscribe).toBe(local.subscribe);
     });
   });
+
   describe("createLinked() given a survey the account can read", () => {
     it("remembers what the account holds and that it has the draft", async () => {
       const { local, links, map } = createLinksAndLocal();

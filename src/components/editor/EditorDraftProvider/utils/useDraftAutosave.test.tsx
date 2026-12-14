@@ -309,6 +309,7 @@ describe("useDraftAutosave()", () => {
       expect(hook.result.current.draft.copies[0].value).toBe("A");
     });
   });
+
   describe("when another tab removes the draft while a save is on its way", () => {
     it("stays a conflict, and the page still asks before it is left", async () => {
       const { store, hook } = await setup();
@@ -732,9 +733,15 @@ describe("useDraftAutosave()", () => {
       ]).toEqual(["saved", "remote", "in_review"]);
     });
   });
+
   describe("when the API finds the sent quiz incomplete", () => {
     const problems: DraftReviewProblem[] = [
-      { code: "missing_translation", entity: "question", entityId: "q1", field: "text" },
+      {
+        code: "missing_translation",
+        entity: "question",
+        entityId: "q1",
+        field: "text",
+      },
     ];
 
     it("keeps the draft and the problems until the next send", async () => {
@@ -835,9 +842,10 @@ describe("useDraftAutosave()", () => {
         await vi.advanceTimersByTimeAsync(1000 + ACCOUNT_AUTOSAVE_DELAY_MS);
       });
 
-      expect([hook.result.current.status, hook.result.current.error]).toEqual(
-        ["conflict", "account-conflict"],
-      );
+      expect([hook.result.current.status, hook.result.current.error]).toEqual([
+        "conflict",
+        "account-conflict",
+      ]);
 
       act(() => hook.result.current.apply(retitle("B")));
       expect(hook.result.current.draft.copies[0].value).toBe("A");
