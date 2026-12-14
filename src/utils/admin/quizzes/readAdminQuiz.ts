@@ -5,8 +5,8 @@ import { getSurveyReview } from "@/services/admin/client/getSurveyReview";
 import type { AdminQuizState } from "@/types/admin";
 import { toAdminRefusal } from "@/utils/admin/access/toAdminRefusal";
 
-// A quiz for its review: its status, the last note of a reviewer and its
-// tags from its review state (the quiz itself does not carry them), and its
+// A quiz for its review: its status, the last note of a reviewer, its tags
+// and its owner from its review state (the quiz itself does not carry them), and its
 // content, read at the same time. A quiz either read does not have is not
 // found; any other failure is a failure, which names the refusal when the
 // API refused the panel.
@@ -35,5 +35,6 @@ export const readAdminQuiz = async (
     status: review.item.status,
     reviewNote: review.item.reviewNote,
     tags: review.item.tags,
+    ownerAccountId: review.item.ownerAccountId,
   };
 };

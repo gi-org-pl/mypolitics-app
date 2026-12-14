@@ -25,14 +25,23 @@ msgstr "Reason"
 msgid "Znalezione konta"
 msgstr "Accounts found"
 
-msgid "Przypisz"
-msgstr "Assign"
+#~ msgid "Przypisz"
+#~ msgstr "Assign"
 
 msgid "Anuluj"
 msgstr "Cancel"
 
+msgid "Ustaw autora"
+msgstr "Set the author"
+
 msgid "Nie udało się wyszukać. Spróbuj jeszcze raz."
 msgstr "The search did not work. Try again."
 
-msgid "Przypisz autora"
-msgstr "Assign an author"
+msgid "Ustaw"
+msgstr "Set"
+
+#~ msgid "Przypisz autora"
+#~ msgstr "Assign an author"
+
+msgid "Bez autora"
+msgstr "No author"

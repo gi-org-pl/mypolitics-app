@@ -72,6 +72,18 @@ export const Found: Story = {
   },
 };
 
+// A quiz that has an author: no author is the first choice, here chosen.
+export const NoAuthorChosen: Story = {
+  args: { hasOwner: true },
+  play: async ({ canvasElement }) => {
+    fireEvent.click(
+      await within(canvasElement.ownerDocument.body).findByRole("button", {
+        name: "Bez autora",
+      }),
+    );
+  },
+};
+
 export const NobodyFound: Story = {
   args: {
     searchAccounts: () =>

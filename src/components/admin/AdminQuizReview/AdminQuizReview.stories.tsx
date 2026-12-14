@@ -128,6 +128,29 @@ export const Approved: Story = {
 
 // An admin on a published quiz in a build with the editor: the quiz can be
 // opened there, to be saved as a new quiz or published as a new version.
+// An admin sees who the author is, with a link to the account. Fictional.
+export const WithAuthor: Story = {
+  args: {
+    state: { ...READY, status: "PUBLISHED" },
+    owner: {
+      kind: "account",
+      account: {
+        id: "7c1e3a5b-0001-4d2f-8a6b-1c3e5a7b9d0f",
+        email: "ala.nowak@example.com",
+        name: "Ala Nowak",
+      },
+    },
+  },
+};
+
+export const WithoutAuthor: Story = {
+  args: {
+    state: { ...READY, status: "PUBLISHED" },
+    owner: { kind: "none" },
+    notice: "owner-cleared",
+  },
+};
+
 export const ApprovedOpensInEditor: Story = {
   args: {
     state: { ...READY, status: "PUBLISHED" },

@@ -16,12 +16,14 @@ import { PATHS } from "@/constants/paths";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 
 import { QuizStatusPill } from "../../QuizStatusPill/QuizStatusPill";
+import { AdminQuizOwner } from "../AdminQuizOwner/AdminQuizOwner";
 import { MOVE_BUTTONS } from "./AdminQuizReviewHeader.constants";
 import type { AdminQuizReviewHeaderProps } from "./AdminQuizReviewHeader.types";
 
 // The head of the review: the way back to the list, the title (it wraps),
-// the status in the words of the author, and the moves the status allows -
-// the primary one last - with assigning an author and opening the quiz in
+// the status in the words of the author, for an admin who the author is,
+// and the moves the status allows - the primary one last - with setting
+// the author and opening the quiz in
 // the editor, quiet buttons, apart on the left, for an admin only. On a
 // phone the buttons take the full width, one under another, the quiet ones
 // at the end.
@@ -33,6 +35,7 @@ export const AdminQuizReviewHeader = ({
   onOpen,
   onOpenInEditor,
   isOpeningInEditor = false,
+  owner,
 }: AdminQuizReviewHeaderProps) => {
   const { t, i18n } = useLingui();
 
@@ -54,6 +57,7 @@ export const AdminQuizReviewHeader = ({
           {title ?? t`Quiz bez tytułu`}
         </h2>
         <QuizStatusPill status={status} isPublic={isPublic} />
+        {owner && <AdminQuizOwner owner={owner} />}
       </div>
       <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
         {ADMIN_QUIZ_MOVES[status].map((move) => (
@@ -80,7 +84,7 @@ export const AdminQuizReviewHeader = ({
                 onClick={() => onOpen("owner")}
                 className={QUIET_BUTTON_CLASS_NAME}
               >
-                {t`Przypisz autora`}
+                {t`Ustaw autora`}
               </Button>
             )}
             {onOpenInEditor && (

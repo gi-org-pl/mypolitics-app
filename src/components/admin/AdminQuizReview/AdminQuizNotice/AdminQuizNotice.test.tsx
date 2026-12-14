@@ -12,7 +12,8 @@ describe("<AdminQuizNotice />", () => {
     ["send-back", "Quiz wrócił do autora z uwagami."],
     ["reject", "Quiz odrzucony. Autor zobaczy powód."],
     ["remove", "Quiz usunięty z publikacji. Nie przyjmuje już odpowiedzi."],
-    ["owner", "Autor przypisany."],
+    ["owner", "Autor ustawiony."],
+    ["owner-cleared", "Quiz jest teraz bez autora."],
     [
       "conflict",
       "Status quizu zmienił się w międzyczasie. Pokazujemy aktualny.",

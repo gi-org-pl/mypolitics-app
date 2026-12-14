@@ -146,7 +146,7 @@ describe("<AdminQuizReview />", () => {
         setup({ canAssignOwner });
 
         expect(
-          screen.queryAllByRole("button", { name: "Przypisz autora" }),
+          screen.queryAllByRole("button", { name: "Ustaw autora" }),
         ).toHaveLength(count);
       },
     );

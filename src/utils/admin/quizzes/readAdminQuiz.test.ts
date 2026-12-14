@@ -35,6 +35,7 @@ const reviewed = (
   status: string,
   reviewNote: string | null = null,
   tags: string[] = [],
+  ownerAccountId: string | null = null,
 ) =>
   createApiReply(200, {
     id: SURVEY_ID,
@@ -43,7 +44,7 @@ const reviewed = (
     status,
     isPublic: false,
     tags,
-    ownerAccountId: null,
+    ownerAccountId,
     previousVersionId: null,
     reviewNote,
     createdAt: "2026-12-01T10:00:00.000Z",
@@ -68,6 +69,27 @@ describe("readAdminQuiz()", () => {
         tags: ["history"],
         details: { isPublic: false, survey: { id: SURVEY_ID } },
       });
+    });
+  });
+
+  describe("given a quiz with an owner, and one without", () => {
+    it.each([
+      ["acc-1", "acc-1"],
+      [null, undefined],
+    ])("reads the owner %s as %s", async (owner, expected) => {
+      const state = await readAdminQuiz(
+        answering(
+          reviewed("PUBLISHED", null, [], owner),
+          createApiReply(200, quiz),
+        ),
+        SURVEY_ID,
+        "pl",
+      );
+
+      expect(state).toMatchObject({ kind: "ready" });
+      expect(state.kind === "ready" ? state.ownerAccountId : "not read").toBe(
+        expected,
+      );
     });
   });
 

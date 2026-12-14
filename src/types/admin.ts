@@ -226,7 +226,17 @@ export type AdminQuizState =
       status: SurveyReviewStatus;
       reviewNote?: string;
       tags: string[]; // as the API keeps them, those the app does not know included
+      ownerAccountId?: string; // none when the quiz has no owner
     };
+
+// Who the author (owner) of a quiz is, as its review shows it to an admin:
+// nobody, or an account - while it is read, as read, or one that could not
+// be read, named by its id only.
+export type AdminQuizOwnerState =
+  | { kind: "none" }
+  | { kind: "loading"; accountId: string }
+  | { kind: "account"; account: Pick<AdminAccount, "id" | "email" | "name"> }
+  | { kind: "unknown"; accountId: string };
 
 // The dialogs of the review view.
 export type AdminQuizDialog = AdminQuizMove | "owner";
@@ -237,6 +247,7 @@ export type AdminQuizDialog = AdminQuizMove | "owner";
 export type AdminQuizNotice =
   | AdminQuizMove
   | "owner"
+  | "owner-cleared"
   | "conflict"
   | "editor-failed";
 
