@@ -248,7 +248,11 @@ the account has, or waits until it is filled. An admin's session writes nothing 
 
 The API has no revision or time of the last change of a survey, so another device's change of the copy is found by a
 fingerprint of what `GET /v1/survey/{id}` and its result sections answer in the default language (content fields
-only, `COPY_CONTENT_KEYS`), read after each write and compared before the next one.
+only, `COPY_CONTENT_KEYS`), read after each write and compared before the next one. What it does not see: a change
+made between a write and the read after it, a change of a text in another language only, and a copy whose fingerprint
+could not be read after the last write (the next write goes ahead). When a write breaks off half way, the next one
+makes a new survey and deletes the draft copy it replaces; that copy is not compared first, because this device's own
+partial writes have already changed it.
 
 `PUT /v1/survey/{id}/status` to READY_FOR_REVIEW answers `422` with `context.problems: [{ code, path }]` when the
 survey is incomplete. The editor turns each path's API id back into the draft's id through the copy's link

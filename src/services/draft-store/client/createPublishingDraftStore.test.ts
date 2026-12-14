@@ -1,6 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { PUBLICATION_STATUS_TIMEOUT_MS } from "@/constants/draft-store";
+import {
+  ACCOUNT_PULL_TIMEOUT_MS,
+  PUBLICATION_STATUS_TIMEOUT_MS,
+} from "@/constants/draft-store";
 import type {
   DraftRemote,
   PublicationLink,
@@ -1377,6 +1380,17 @@ describe("createPublishingDraftStore()", () => {
       await expect(
         store.pullFromAccount?.(DRAFT_ID, true),
       ).resolves.toMatchObject({ copies: pulledContent().copies });
+    });
+
+    it("does not hold up a draft that opens while the account's version is slow", async () => {
+      vi.useFakeTimers();
+      const { store, remote } = await setupLinked();
+      remote.read.mockReturnValue(new Promise(() => undefined));
+
+      const pulling = store.pullFromAccount?.(DRAFT_ID);
+      await vi.advanceTimersByTimeAsync(ACCOUNT_PULL_TIMEOUT_MS);
+
+      await expect(pulling).resolves.toBeUndefined();
     });
 
     it("takes nothing when the account cannot be read", async () => {

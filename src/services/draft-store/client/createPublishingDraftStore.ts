@@ -1,4 +1,5 @@
 import {
+  ACCOUNT_PULL_TIMEOUT_MS,
   EDITABLE_PUBLICATION_STATUSES,
   PUBLICATION_STATUS_TIMEOUT_MS,
   PUBLISHED_PUBLICATION_STATUSES,
@@ -571,7 +572,16 @@ export const createPublishingDraftStore = (
         if (!copy || !hasMovedOn(link, copy)) return undefined;
       }
 
-      return inTurn(id, () => pull(loaded.draft, link)).catch(() => undefined);
+      const pulling = inTurn(id, () => pull(loaded.draft, link)).catch(
+        () => undefined,
+      );
+
+      // A draft that opens does not wait long: when the account's version
+      // comes later, its save in this browser reaches the open editor as a
+      // change of the stored draft, which it offers to load.
+      return isForced
+        ? pulling
+        : withTimeout(pulling, ACCOUNT_PULL_TIMEOUT_MS, undefined);
     },
   };
 };
