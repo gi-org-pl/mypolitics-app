@@ -31,7 +31,7 @@ export interface EditorDraftValue {
   reviewProblems: DraftReviewProblem[]; // what the API found missing at the last send, until the next
   apply: (operation: DraftOperation) => void; // an operation of `utils/quiz-draft/operations`
   saveNow: () => Promise<boolean>; // saves at once; true when the stored draft is the one in memory
-  reload: () => Promise<void>; // replaces the draft in memory with the stored one, or the account's after a conflict with it
+  reload: () => Promise<boolean>; // replaces the draft in memory with the stored one, or the account's after a conflict with it; false when it could not be read
   // Send the draft for review or withdraw it: the pending save first, then
   // the status at that revision; false when the save or the change failed.
   requestReview: () => Promise<boolean>;

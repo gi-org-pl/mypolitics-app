@@ -18,10 +18,12 @@ import type { EditorConflictModalProps } from "./EditorConflictModal.types";
 // stops saving until the author either loads the stored draft - the
 // account's version after another device - or first keeps this tab's
 // version as a file. It cannot be closed any other way - every later edit
-// would be lost.
+// would be lost. A load that could not read the draft says so under the
+// text, and can be tried again.
 export const EditorConflictModal = ({
   isOpen,
   isFromAccount = false,
+  isReloadFailed = false,
   onReload,
   onExport,
 }: EditorConflictModalProps) => {
@@ -80,6 +82,17 @@ export const EditorConflictModal = ({
             </Trans>
           )}
         </p>
+        {isReloadFailed && (
+          <p role="alert" className="text-sm leading-4.5 font-bold text-gi-red">
+            {isFromAccount ? (
+              <Trans>
+                Nie udało się wczytać wersji z konta - spróbuj za chwilę
+              </Trans>
+            ) : (
+              <Trans>Nie udało się wczytać szkicu - spróbuj za chwilę</Trans>
+            )}
+          </p>
+        )}
       </Modal>
     </DialogPortal>
   );

@@ -53,6 +53,25 @@ describe("<EditorConflictModal />", () => {
     });
   });
 
+  describe("given a load that could not read the draft", () => {
+    it.each([
+      [true, "Nie udało się wczytać wersji z konta - spróbuj za chwilę"],
+      [false, "Nie udało się wczytać szkicu - spróbuj za chwilę"],
+    ])("says so (from the account: %s)", (isFromAccount, text) => {
+      renderWithI18n(
+        <EditorConflictModal
+          isOpen
+          isFromAccount={isFromAccount}
+          isReloadFailed
+          onReload={vi.fn()}
+          onExport={vi.fn()}
+        />,
+      );
+
+      expect(screen.getByRole("alert")).toHaveTextContent(text);
+    });
+  });
+
   describe("given no conflict", () => {
     it("is not shown", () => {
       renderWithI18n(

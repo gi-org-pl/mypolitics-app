@@ -28,6 +28,9 @@ msgstr "Parts of the quiz"
 msgid "Szkic jest zapisany tylko w tej przeglądarce. Żeby go przenieść albo zachować, <0>wyeksportuj go</0>."
 msgstr "This draft is saved in this browser only. To move it or keep it, <0>export it</0>."
 
+msgid "Nie udało się wczytać szkicu - spróbuj za chwilę"
+msgstr "The draft could not be loaded - try again in a moment"
+
 msgid "Ponów"
 msgstr "Retry"
 
@@ -129,6 +132,9 @@ msgstr "Load the version from your account"
 
 msgid "Quiz zmienił się na innym urządzeniu"
 msgstr "The quiz changed on another device"
+
+msgid "Nie udało się wczytać wersji z konta - spróbuj za chwilę"
+msgstr "The version from your account could not be loaded - try again in a moment"
 
 msgid "Brakuje"
 msgstr "Missing"

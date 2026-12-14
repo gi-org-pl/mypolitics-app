@@ -199,7 +199,7 @@ export const useDraftAutosave = (
       next = result.ok ? result.draft : undefined;
     }
 
-    if (!next) return;
+    if (!next) return false;
 
     clearTimeout(timerRef.current);
     draftRef.current = next;
@@ -207,6 +207,8 @@ export const useDraftAutosave = (
     setDraft(next);
     changeStatus("saved");
     refreshAccount();
+
+    return true;
   }, [changeStatus, error, refreshAccount, store]);
 
   // Sending for review and withdrawing. Sending flushes the pending save and

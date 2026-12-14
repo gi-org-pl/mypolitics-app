@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 
 import type { QuizDraft } from "@/types/quiz-draft";
 import { useEditorDraft } from "@/utils/editor/useEditorDraft";
@@ -44,6 +44,9 @@ export const useEditorShell = () => {
   const lang = draft.languages.default;
   const moderationPath = useModerationPath(store, draft.id, draft.status);
   const version = useVersionTarget(store, draft);
+  // The stored draft, or the account's version, could not be read on the
+  // conflict's reload: the modal stays and says so.
+  const [isReloadFailed, setIsReloadFailed] = useState(false);
 
   return {
     draft,
@@ -74,8 +77,13 @@ export const useEditorShell = () => {
     retry: () => {
       void saveNow();
     },
+    isReloadFailed,
     reload: () => {
-      void reload();
+      setIsReloadFailed(false);
+      void reload().then(
+        (isLoaded) => setIsReloadFailed(!isLoaded),
+        () => setIsReloadFailed(true),
+      );
     },
     exportDraft: () => {
       void exportDraft();

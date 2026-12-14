@@ -141,6 +141,32 @@ describe("useEditorShell", () => {
     });
   });
 
+  describe("when the conflict's reload cannot read the draft", () => {
+    it("says so until the next try", async () => {
+      const value = createEditorDraftValue(
+        createTestDraft(),
+        "conflict",
+        "account-conflict",
+      );
+      const reload = vi
+        .spyOn(value, "reload")
+        .mockResolvedValueOnce(false)
+        .mockResolvedValueOnce(true);
+      const { result } = renderShell(value);
+
+      await act(async () => {
+        result.current.reload();
+      });
+      expect(result.current.isReloadFailed).toBe(true);
+
+      await act(async () => {
+        result.current.reload();
+      });
+      expect(result.current.isReloadFailed).toBe(false);
+      expect(reload).toHaveBeenCalledTimes(2);
+    });
+  });
+
   describe("given the account's copy of the draft", () => {
     it("passes on where it stands and its retry", () => {
       const value = createEditorDraftValue(

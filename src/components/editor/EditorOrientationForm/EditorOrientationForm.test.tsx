@@ -29,7 +29,7 @@ const setup = (orientationId?: string) => {
           reviewProblems: [],
           apply,
           saveNow: async () => true,
-          reload: async () => undefined,
+          reload: async () => true,
           requestReview: async () => true,
           withdraw: async () => true,
           publishNewVersion: async () => ({ ok: false, error: "remote" }),

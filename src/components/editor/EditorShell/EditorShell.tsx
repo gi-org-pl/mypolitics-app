@@ -109,6 +109,7 @@ export const EditorShell = ({ panels }: EditorShellProps) => {
       <EditorConflictModal
         isOpen={shell.saveStatus === "conflict"}
         isFromAccount={shell.error === "account-conflict"}
+        isReloadFailed={shell.isReloadFailed}
         onReload={shell.reload}
         onExport={shell.exportDraft}
       />

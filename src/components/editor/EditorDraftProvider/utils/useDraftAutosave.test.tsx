@@ -851,11 +851,13 @@ describe("useDraftAutosave()", () => {
       act(() => hook.result.current.apply(retitle("B")));
       expect(hook.result.current.draft.copies[0].value).toBe("A");
 
+      let loaded = false;
       await act(async () => {
-        await hook.result.current.reload();
+        loaded = await hook.result.current.reload();
       });
 
       expect(pullFromAccount).toHaveBeenCalledWith(DRAFT_ID, true);
+      expect(loaded).toBe(true);
       expect([hook.result.current.status, hook.result.current.draft]).toEqual([
         "saved",
         pulled,
