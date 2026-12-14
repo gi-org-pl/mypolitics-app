@@ -1,7 +1,9 @@
+import { APP_ORIENTATION_TYPES } from "@/constants/quiz-draft";
 import type {
   OrientationResponse,
   OrientationTypeResponse,
 } from "@/services/api/schemas/orientation";
+import { readEditorKeys } from "@/services/api/utils/editor-keys/readEditorKeys";
 import type { OrientationType, QuizOrientation } from "@/types/orientation";
 import { readAvatarString } from "@/utils/avatar/string/readAvatarString";
 import { toOrientationColor } from "@/utils/orientation/toOrientationColor";
@@ -19,12 +21,13 @@ const ORIENTATION_TYPES: Record<OrientationTypeResponse, OrientationType> = {
   PARTY: "party",
   IDENTITY: "identity",
   COMPASS: "compass",
+  PERSON: "character",
+  VALUE: "value",
+  STYLE: "style",
+  PLACE: "place",
+  OTHER: "other",
 };
 
-// An image is an icon of the app's set, given by its id or by the address of
-// an old icon it stands in for (`toLegacyIconId`), drawn for the
-// orientation's colour; or an address, read from the app's own image host
-// (`toOwnImageUrl`).
 // The icon of the set an image stands for: the id itself, or the old icon
 // file the set has an icon for.
 const toIcon = (address?: string) => {
@@ -33,6 +36,10 @@ const toIcon = (address?: string) => {
   return isOrientationIconId(value) ? value : toLegacyIconId(value);
 };
 
+// An image is an icon of the app's set, given by its id or by the address of
+// an old icon it stands in for (`toLegacyIconId`), drawn for the
+// orientation's colour; or an address, read from the app's own image host
+// (`toOwnImageUrl`).
 const toImageUrl = (address?: string, color?: string): string | undefined =>
   toOrientationIconUrl(toLegacyIconId(address) ?? address, color) ??
   toOwnImageUrl(toWebAddress(address));
@@ -48,11 +55,24 @@ const toOwnDescription = (
     ? undefined
     : description;
 
+const asText = (value: unknown): string | undefined =>
+  typeof value === "string" ? value : undefined;
+
+// An orientation as the app draws it. The API's own fields come first: the
+// type, the name, the short description, the image address, the icon, the
+// avatar, and the editor's keys in the `config` and `copies` lists (the two
+// forms of the name and of the image, the slogan, the full description, the
+// website, the hidden and official marks). A quiz published before the API
+// had those fields packed them into its texts - the name, the description
+// and the image address as JSON, an icon id or an old icon's address in
+// place of the image, the editor's kind in the name - and those are still
+// read when the fields are not there.
 export const toQuizOrientation = (
   response: OrientationResponse,
   options: { isOfficialQuiz: boolean },
 ): QuizOrientation => {
   const { generalName, logoUrl, description } = response;
+  const keys = readEditorKeys(response);
 
   const plainName = typeof generalName === "string" ? generalName : undefined;
   const plainImage = typeof logoUrl === "string" ? logoUrl : undefined;
@@ -69,34 +89,54 @@ export const toQuizOrientation = (
     : undefined;
 
   const color = toOrientationColor(response.color);
-  const nameForms = toOrientationForms(packedName?.m, packedName?.f);
-  const imageUrlForms = toOrientationForms(
-    toImageUrl(packedImage?.m, color),
-    toImageUrl(packedImage?.f, color),
+  const name = plainName ?? packedName?.name;
+  const nameForms = toOrientationForms(
+    keys.text("name.m") ?? packedName?.m,
+    keys.text("name.f") ?? packedName?.f,
   );
+  const imageUrlForms = toOrientationForms(
+    toImageUrl(asText(keys.setting("image.m")) ?? packedImage?.m, color),
+    toImageUrl(asText(keys.setting("image.f")) ?? packedImage?.f, color),
+  );
+  const icon = isOrientationIconId(response.icon)
+    ? response.icon
+    : toIcon(plainImage);
+  const packedKind = packedName?.kind;
 
   return {
     id: response.id,
-    type: response.type ? ORIENTATION_TYPES[response.type] : "other",
-    name: nameForms ? undefined : (plainName ?? packedName?.name),
+    type:
+      packedKind !== undefined &&
+      Object.hasOwn(APP_ORIENTATION_TYPES, packedKind)
+        ? APP_ORIENTATION_TYPES[packedKind]
+        : response.type
+          ? ORIENTATION_TYPES[response.type]
+          : "other",
+    name: nameForms ? undefined : name,
     nameForms,
-    imageUrl: imageUrlForms ? undefined : toImageUrl(plainImage, color),
+    imageUrl: imageUrlForms ? undefined : toImageUrl(icon ?? plainImage, color),
     imageUrlForms,
     color,
     description: toOwnDescription(
       plainDescription ??
         packedDescription?.short ??
         packedDescription?.shortDescription,
-      plainName ?? packedName?.name,
+      name,
     ),
     fullDescription:
-      packedDescription?.long ?? packedDescription?.longDescription,
-    slogan: packedName?.slogan,
-    websiteUrl: toWebAddress(packedName?.websiteUrl),
-    isOfficial: options.isOfficialQuiz && packedName?.isOfficial === true,
-    isHidden: packedName?.isHidden === true,
+      keys.text("fullDescription") ??
+      packedDescription?.long ??
+      packedDescription?.longDescription,
+    slogan: keys.text("slogan") ?? packedName?.slogan,
+    websiteUrl: toWebAddress(
+      asText(keys.setting("website")) ?? packedName?.websiteUrl,
+    ),
+    isOfficial:
+      options.isOfficialQuiz &&
+      (keys.mark("official") || packedName?.isOfficial === true),
+    isHidden: keys.mark("hidden") || packedName?.isHidden === true,
     explanation: response.explanation,
     avatar,
-    icon: imageUrlForms ? undefined : toIcon(plainImage),
+    icon: imageUrlForms ? undefined : icon,
   };
 };

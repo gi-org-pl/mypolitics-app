@@ -39,6 +39,7 @@ export interface SurveyAxis {
   description?: string;
   positiveOrientationIds: string[]; // only orientations the quiz has
   negativeOrientationIds: string[]; // only orientations the quiz has
+  categoryId?: string; // only a category the quiz has; absent for a quiz that names it only by name
   categoryName?: string;
   isMain: boolean;
 }

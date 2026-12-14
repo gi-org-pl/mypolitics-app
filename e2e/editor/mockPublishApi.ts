@@ -11,6 +11,10 @@ import { MOCK_ACCOUNT } from "../account/mockAuthApi";
 // order). Every write is recorded. Fictional account.
 export const SURVEY_ID = "5a0e7c1b-3d2f-4e6a-9b8c-0000000000f1";
 
+// The version the mocked API reports: the one live when the mock was last
+// brought up to date.
+const API_VERSION = "4.71.1";
+
 export interface PublishApiMock {
   writes: { method: string; path: string; body: unknown }[];
   // What the account's list says of the survey from now on: a reviewer
@@ -57,6 +61,13 @@ export const mockPublishApi = async (
       }
     | undefined;
   let sections = 0;
+
+  // The API's status endpoint, at its origin: the version that decides what
+  // the editor sends beyond the fields every version takes.
+  await page.route(
+    (url) => url.hostname.startsWith("api.") && url.pathname === "/",
+    (route) => answer(route, 200, { status: "OK", version: API_VERSION }),
+  );
 
   await page.route("**/v1/**", (route) => {
     const request = route.request();

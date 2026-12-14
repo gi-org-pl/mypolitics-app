@@ -143,18 +143,109 @@ describe("toQuizOrientation()", () => {
     });
   });
 
+  describe("given the API's own fields for what old quizzes packed", () => {
+    const orientation = read({
+      type: "PARTY",
+      generalName: "Partia",
+      description: "Krótko",
+      logoUrl: "https://cdn.example.com/logo.png",
+      icon: "fa-dove",
+      config: [
+        { key: "website", value: "https://partia.example.com" },
+        { key: "image.m", value: "https://cdn.example.com/m.png" },
+        { key: "image.f", value: "https://cdn.example.com/f.png" },
+        { key: "hidden", value: true },
+        { key: "official", value: true },
+      ],
+      copies: [
+        { key: "name.m", value: "Kandydat" },
+        { key: "name.f", value: "Kandydatka" },
+        { key: "slogan", value: "Naprzód" },
+        { key: "fullDescription", value: "Długo" },
+      ],
+    });
+
+    it("reads the forms, the slogan, the full description, the website and the marks from the lists", () => {
+      expect(orientation).toMatchObject({
+        nameForms: { masculine: "Kandydat", feminine: "Kandydatka" },
+        imageUrlForms: {
+          masculine: "https://cdn.example.com/m.png",
+          feminine: "https://cdn.example.com/f.png",
+        },
+        description: "Krótko",
+        fullDescription: "Długo",
+        slogan: "Naprzód",
+        websiteUrl: "https://partia.example.com",
+        isOfficial: true,
+        isHidden: true,
+      });
+    });
+
+    it("reads the icon from its field, and draws it in place of the image", () => {
+      const withIcon = read({
+        generalName: "Gołąb",
+        logoUrl: "https://cdn.example.com/logo.png",
+        icon: "fa-dove",
+        color: "#112233",
+      });
+
+      expect(withIcon.icon).toBe("fa-dove");
+      expect(withIcon.imageUrl).toContain("data:image/svg+xml");
+    });
+
+    it("ignores an icon id the set does not have, and reads the image", () => {
+      const withUnknownIcon = read({
+        generalName: "Gołąb",
+        logoUrl: "https://cdn.example.com/logo.png",
+        icon: "fa-no-such-icon",
+      });
+
+      expect(withUnknownIcon.icon).toBeUndefined();
+      expect(withUnknownIcon.imageUrl).toBe("https://cdn.example.com/logo.png");
+    });
+
+    it("lets a text of the list win over a packed one", () => {
+      expect(
+        read({
+          generalName: JSON.stringify({ name: "Partia", slogan: "Stare" }),
+          copies: [{ key: "slogan", value: "Nowe" }],
+        }).slogan,
+      ).toBe("Nowe");
+    });
+  });
+
   describe("type", () => {
     it.each([
       ["IDEOLOGY", "ideology"],
       ["PARTY", "party"],
       ["IDENTITY", "identity"],
       ["COMPASS", "compass"],
-    ])(
-      "maps the four API types to their lower-case type: %s",
-      (type, expected) => {
-        expect(read({ type }).type).toBe(expected);
-      },
-    );
+      ["PERSON", "character"],
+      ["VALUE", "value"],
+      ["STYLE", "style"],
+      ["PLACE", "place"],
+      ["OTHER", "other"],
+    ])("maps the API type %s to the app's type %s", (type, expected) => {
+      expect(read({ type }).type).toBe(expected);
+    });
+
+    it("reads the editor's kind an old quiz packed into the name, in place of the type it was sent as", () => {
+      expect(
+        read({
+          type: "IDEOLOGY",
+          generalName: JSON.stringify({ name: "Wolność", kind: "value" }),
+        }).type,
+      ).toBe("value");
+    });
+
+    it("keeps the type for a packed kind the app does not know", () => {
+      expect(
+        read({
+          type: "IDEOLOGY",
+          generalName: JSON.stringify({ name: "Wolność", kind: "constructor" }),
+        }).type,
+      ).toBe("ideology");
+    });
 
     it.each([undefined, null, "", "TRAIT", "party", "constructor"])(
       "maps a missing or unknown type to other: %j",
@@ -163,8 +254,8 @@ describe("toQuizOrientation()", () => {
       },
     );
 
-    it('maps a sent "person" to other', () => {
-      expect(read({ type: "PERSON" }).type).toBe("other");
+    it("never maps a sent type to a person the results compare with", () => {
+      expect(read({ type: "PERSON" }).type).toBe("character");
       expect(read({ type: "person" }).type).toBe("other");
     });
   });

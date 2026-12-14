@@ -7,11 +7,20 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
+msgid "Style"
+msgstr "Styles"
+
 msgid "Kompas"
 msgstr "Compass"
 
+msgid "Postacie"
+msgstr "Characters"
+
 msgid "Ideologie"
 msgstr "Ideologies"
+
+msgid "Wartości"
+msgstr "Values"
 
 msgid "Zgodność"
 msgstr "Agreement"
@@ -27,6 +36,9 @@ msgstr "Other"
 
 msgid "Niezgodność"
 msgstr "Disagreement"
+
+msgid "Miejsca"
+msgstr "Places"
 
 msgid "Osoby"
 msgstr "People"

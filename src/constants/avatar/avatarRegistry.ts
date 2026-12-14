@@ -1,7 +1,7 @@
 import type { AvatarRegistryKind } from "@/types/avatar";
 
 // The avatar string: `<version>;<kind>(;<key>:<value>)*`, every part a
-// number, at most 256 characters. This registry is the only place the
+// number, at most 255 characters (the API's field). This registry is the only place the
 // numbers are given; the avatar keys of the editor and the drawing keep
 // their own ids, and reading and writing go through these tables.
 //
@@ -10,7 +10,7 @@ import type { AvatarRegistryKind } from "@/types/avatar";
 // editor stays here so old strings still read. Only a key whose meaning
 // changes needs a new version.
 export const AVATAR_STRING_VERSION = 1;
-export const AVATAR_STRING_MAX_LENGTH = 256;
+export const AVATAR_STRING_MAX_LENGTH = 255;
 
 // The value 0 of a part that may be left out (glasses, a tie): none.
 export const AVATAR_NO_PART_VALUE = 0;

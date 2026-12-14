@@ -1,6 +1,9 @@
 import type { DraftStoreError } from "@/types/draft-store";
 import type { OwnedQuizStatus } from "@/types/my-quizzes";
-import type { PublicationStatus } from "@/types/survey-publish";
+import type {
+  PublicationStatus,
+  SurveyApiFeatures,
+} from "@/types/survey-publish";
 
 // The browser database that keeps quiz drafts and their images, and the
 // channel on which one tab tells the others that it saved a draft.
@@ -97,3 +100,30 @@ export const DRAFT_KEPT_ERRORS: readonly DraftStoreError[] = [
   "signed-out",
   "in-use",
 ];
+
+// The API's status endpoint, relative to its origin: it answers with the
+// version of the API.
+export const SURVEY_API_STATUS_PATH = "/";
+
+// The first API version that has each feature the editor sends beyond the
+// fields every version takes (`SurveyApiFeatures`). A feature without a
+// version is not released yet, and the editor does not send it.
+export const SURVEY_API_FEATURE_VERSIONS: Record<
+  keyof SurveyApiFeatures,
+  string | undefined
+> = {
+  orientationIcon: undefined,
+  editorKeys: undefined,
+};
+
+export const NO_SURVEY_API_FEATURES: SurveyApiFeatures = {
+  orientationIcon: false,
+  editorKeys: false,
+};
+
+// What the API takes in the `config` and `copies` lists of an item: a key of
+// these characters, at most this many entries, and texts of at most this many
+// characters.
+export const API_EDITOR_KEY_PATTERN = /^[A-Za-z0-9._]{1,64}$/;
+export const API_EDITOR_KEYS_MAX_ENTRIES = 100;
+export const API_EDITOR_TEXT_MAX_LENGTH = 5000;

@@ -1,6 +1,9 @@
 import { toSurveyPayload } from "@/services/draft-store/utils/api-publish/toSurveyPayload";
 import type { QuizDraft } from "@/types/quiz-draft";
-import type { PublicationLink } from "@/types/survey-publish";
+import type {
+  PublicationLink,
+  SurveyApiFeatures,
+} from "@/types/survey-publish";
 
 // The lists whose items keep an id of the API in a draft read from it.
 const LISTS = [
@@ -35,6 +38,7 @@ const renameIds = (
 // link says the version holds is the version as read (`version`), in those
 // ids - so even a version a broken send left half changed is brought to the
 // draft. An item of the version with no pair keeps its own id, and goes.
+// What it holds is written as the API in use takes it (`features`).
 // Nothing for a version the API could not hold (a language it does not
 // have).
 export const toVersionLink = (
@@ -42,6 +46,7 @@ export const toVersionLink = (
   version: QuizDraft,
   draftId: string,
   versionId: string,
+  features: SurveyApiFeatures,
 ): PublicationLink | undefined => {
   const toDraftId = new Map<string, string>();
 
@@ -56,7 +61,7 @@ export const toVersionLink = (
     [...toDraftId].map(([apiId, ownId]) => [ownId, apiId]),
   );
   const renamed = renameIds(version, toDraftId) as QuizDraft;
-  const built = toSurveyPayload(renamed);
+  const built = toSurveyPayload(renamed, features);
 
   if (!built.ok) return undefined;
 

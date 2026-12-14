@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { NO_SURVEY_API_FEATURES } from "@/constants/draft-store";
 import type { AnswerDraft, QuestionDraft } from "@/types/quiz-draft";
 
 import { toQuestionRequest } from "./toQuestionRequest";
@@ -8,6 +9,8 @@ const ORIENTATION_A = "00000000-0000-4000-8000-0000000000a1";
 const ORIENTATION_B = "00000000-0000-4000-8000-0000000000b1";
 const CATEGORY_ID = "00000000-0000-4000-8000-0000000000c1";
 const languages = { default: "pl", supported: ["pl", "en"] };
+const BASE = NO_SURVEY_API_FEATURES;
+const FULL = { orientationIcon: true, editorKeys: true };
 
 const answer = (
   id: string,
@@ -57,6 +60,7 @@ describe("toQuestionRequest()", () => {
       }),
       languages,
       true,
+      BASE,
     );
 
     it("is a scale question whose answers carry their weight, orientations and their steps' wordings", () => {
@@ -81,6 +85,53 @@ describe("toQuestionRequest()", () => {
     });
   });
 
+  describe("given a scale question, when the API has the editor's lists", () => {
+    const request = toQuestionRequest(
+      question({
+        answers: [
+          answer(
+            "e1",
+            [
+              { key: "step", value: "agree_strongly" },
+              { key: "weight", value: 3 },
+            ],
+            [{ key: "text", lang: "pl", value: "Bardzo tak" }],
+            [{ orientationId: ORIENTATION_A, weight: 3 }],
+          ),
+          answer("e2", [{ key: "step", value: "disagree" }]),
+        ],
+      }),
+      languages,
+      true,
+      FULL,
+    );
+
+    it("keeps each answer's own text and its step in the answer's list", () => {
+      expect(request.answerType).toBe("AGREE_OR_DISAGREE");
+      expect(request.possibleAnswers).toEqual([
+        {
+          text: { pl: "Bardzo tak", en: "Strongly agree" },
+          weight: 3,
+          orientationIds: [ORIENTATION_A],
+          config: [{ key: "step", value: "agree_strongly" }],
+          copies: [],
+        },
+        {
+          text: { pl: "Częściowo przeciw", en: "Disagree" },
+          weight: 1,
+          orientationIds: [],
+          config: [{ key: "step", value: "disagree" }],
+          copies: [],
+        },
+      ]);
+    });
+
+    it("sends the question's own lists, without the texts it has fields for", () => {
+      expect(request.config).toEqual([]);
+      expect(request.copies).toEqual([]);
+    });
+  });
+
   describe("given a question with a custom answer among the steps", () => {
     it("keeps the stepped answer's own text", () => {
       const request = toQuestionRequest(
@@ -96,6 +147,7 @@ describe("toQuestionRequest()", () => {
         }),
         languages,
         true,
+        BASE,
       );
 
       expect(request.possibleAnswers.map(({ text }) => text)).toEqual([
@@ -119,6 +171,7 @@ describe("toQuestionRequest()", () => {
           }),
           languages,
           true,
+          BASE,
         ).answerType,
       ).toBe("ONE_OF_MANY");
     });
@@ -126,15 +179,15 @@ describe("toQuestionRequest()", () => {
 
   describe("given a question with no answers", () => {
     it("is a question of one of many answers", () => {
-      expect(toQuestionRequest(question(), languages, true).answerType).toBe(
-        "ONE_OF_MANY",
-      );
+      expect(
+        toQuestionRequest(question(), languages, true, BASE).answerType,
+      ).toBe("ONE_OF_MANY");
     });
   });
 
   describe("given a quiz whose categories are not sent", () => {
     it("names no category, and no explanation it does not have", () => {
-      const request = toQuestionRequest(question(), languages, false);
+      const request = toQuestionRequest(question(), languages, false, BASE);
 
       expect(request).not.toHaveProperty("categoryId");
       expect(request).not.toHaveProperty("explanation");
@@ -144,7 +197,12 @@ describe("toQuestionRequest()", () => {
   describe("given a question in no category", () => {
     it("names no category", () => {
       expect(
-        toQuestionRequest(question({ categoryId: null }), languages, true),
+        toQuestionRequest(
+          question({ categoryId: null }),
+          languages,
+          true,
+          BASE,
+        ),
       ).not.toHaveProperty("categoryId");
     });
   });

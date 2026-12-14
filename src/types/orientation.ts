@@ -1,12 +1,18 @@
 import type { OrientationIconId } from "@/constants/orientation-icon/orientationIcons";
 import type { AvatarValue } from "@/types/avatar";
 
+// `person` is someone the results compare with (a friend); `character` is an
+// orientation that is a person or a figure, such as a candidate.
 export type OrientationType =
   | "ideology"
   | "party"
   | "identity"
   | "compass"
   | "person"
+  | "character"
+  | "value"
+  | "style"
+  | "place"
   | "other";
 
 export interface OrientationForms {

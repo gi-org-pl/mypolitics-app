@@ -8,28 +8,70 @@ import type { QuizDraft } from "@/types/quiz-draft";
 export type ApiLanguage = "pl" | "en" | "ru" | "ua";
 export type TranslatableText = Partial<Record<ApiLanguage, string>>;
 
-export type ApiOrientationType = "PARTY" | "IDENTITY" | "IDEOLOGY" | "COMPASS";
+// The types every API version takes, and the ones it takes only once it has
+// the `orientationIcon` feature (`SurveyApiFeatures`).
+export type ApiBaseOrientationType =
+  | "PARTY"
+  | "IDENTITY"
+  | "IDEOLOGY"
+  | "COMPASS";
+export type ApiOrientationType =
+  | ApiBaseOrientationType
+  | "PERSON"
+  | "VALUE"
+  | "STYLE"
+  | "PLACE"
+  | "OTHER";
 export type ApiAnswerType = "ONE_OF_MANY" | "AGREE_OR_DISAGREE";
 export type ApiAxisType = "axis" | "compass_x_axis" | "compass_y_axis";
 
-export interface ApiCategoryRequest {
+// What the API version in use takes beyond the fields every version has.
+// `orientationIcon`: an orientation's `icon` and the added types
+// (mypolitics-survey-producer-api, the orientation icon release).
+// `editorKeys`: the `config` and `copies` lists of orientations, categories,
+// axes, questions and answers, and an axis's `categoryId`.
+export interface SurveyApiFeatures {
+  orientationIcon: boolean;
+  editorKeys: boolean;
+}
+
+// The editor's own keys of an item that the API has no field of its own for,
+// kept by the API as they are: a setting, and a text in every language.
+export interface ApiConfigEntry {
+  key: string;
+  value: string | number | boolean;
+}
+
+export interface ApiCopyEntry {
+  key: string;
+  value: TranslatableText;
+}
+
+interface ApiEditorKeys {
+  config?: ApiConfigEntry[];
+  copies?: ApiCopyEntry[];
+}
+
+export interface ApiCategoryRequest extends ApiEditorKeys {
   id: string;
   name: TranslatableText;
   weight: number;
 }
 
-export interface ApiOrientationRequest {
+export interface ApiOrientationRequest extends ApiEditorKeys {
   id: string;
   type: ApiOrientationType;
   generalName: TranslatableText;
   description: TranslatableText;
   color: string; // #RRGGBB
   explanation?: TranslatableText;
-  logoUrl?: TranslatableText;
+  logoUrl?: string; // an https address of an image
+  avatar?: string; // the avatar string, see constants/avatar/avatarRegistry
+  icon?: string; // an icon id of the app's set
   linkedOrientations: string[];
 }
 
-export interface ApiAnswerRequest {
+export interface ApiAnswerRequest extends ApiEditorKeys {
   text: TranslatableText;
   weight: number;
   orientationIds: string[];
@@ -37,7 +79,7 @@ export interface ApiAnswerRequest {
 
 // `id` is the API's id of this version of the question: a new one on every
 // edit, as `PUT .../questions/{id}` demands.
-export interface ApiQuestionRequest {
+export interface ApiQuestionRequest extends ApiEditorKeys {
   id: string;
   categoryId?: string;
   text: TranslatableText;
@@ -59,10 +101,11 @@ export interface ApiSurveyFields {
   defaultLanguage: ApiLanguage;
 }
 
-export interface ApiAxisRequest {
+export interface ApiAxisRequest extends ApiEditorKeys {
   id: string; // the draft axis id
-  name: string; // packed: { name, category, isMain }, as the app reads it
+  name: string; // in the default language
   description: string;
+  categoryId?: string;
   type: ApiAxisType;
   positiveOrientations: string[];
   negativeOrientations: string[];

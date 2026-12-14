@@ -79,7 +79,7 @@ describe("orientationResponseSchema", () => {
       );
     });
 
-    it.each(["TRAIT", "PERSON", "party", "constructor", 7])(
+    it.each(["TRAIT", "person", "party", "constructor", 7])(
       "reads the unknown type %j as absent",
       (type) => {
         expect(

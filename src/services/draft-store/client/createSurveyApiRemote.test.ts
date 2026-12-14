@@ -2,6 +2,7 @@ import type { AxiosAdapter } from "axios";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { toSurveyPayload } from "@/services/draft-store/utils/api-publish/toSurveyPayload";
+import { readSurveyApiFeatures } from "@/services/draft-store/utils/api-remote/readSurveyApiFeatures";
 import type { PublicationLink, SurveyPayload } from "@/types/survey-publish";
 import { createTestDraft } from "@/utils/quiz-draft/quizDraft.fixtures";
 import { createApiError } from "@/utils/vitest/api/createApiError";
@@ -14,6 +15,15 @@ import { createSurveyApiRemote } from "./createSurveyApiRemote";
 vi.mock("@/services/draft-store/utils/api-publish/toSurveyPayload", () => ({
   toSurveyPayload: vi.fn(),
 }));
+
+vi.mock(
+  "@/services/draft-store/utils/api-remote/readSurveyApiFeatures",
+  () => ({
+    readSurveyApiFeatures: vi.fn(),
+  }),
+);
+
+const FEATURES = { orientationIcon: true, editorKeys: false };
 
 const PAYLOAD: SurveyPayload = {
   fields: {
@@ -152,6 +162,7 @@ describe("createSurveyApiRemote()", () => {
   beforeEach(() => {
     vi.mocked(toSurveyPayload).mockReset();
     vi.mocked(toSurveyPayload).mockReturnValue({ ok: true, payload: PAYLOAD });
+    vi.mocked(readSurveyApiFeatures).mockResolvedValue(FEATURES);
   });
 
   describe("publish() given no session", () => {
@@ -384,6 +395,15 @@ describe("createSurveyApiRemote()", () => {
   });
 
   describe("publish() given a first send", () => {
+    it("builds the payload for what the API in use takes", async () => {
+      const { remote } = setup();
+      const draft = createTestDraft();
+
+      await remote.publish(draft);
+
+      expect(toSurveyPayload).toHaveBeenCalledWith(draft, FEATURES);
+    });
+
     it("writes the copy in the API's order and asks for the review", async () => {
       const { remote, routesCalled } = setup();
 
