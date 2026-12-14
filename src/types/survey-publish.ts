@@ -1,4 +1,5 @@
 import type { VersionTarget } from "@/types/draft-store";
+import type { SurveyReviewProblem } from "@/types/my-quizzes";
 import type { QuizDraft } from "@/types/quiz-draft";
 
 // The requests that build a quiz's copy on the API (mypolitics-survey-producer-api),
@@ -127,6 +128,21 @@ export interface PublicationLink {
   questionIds: Record<string, string>; // draft question id -> API question id
   sectionIds: Record<string, string>; // draft module id -> API section id
   orphanedSurveyIds: string[]; // earlier copies that could not be updated
+  // The revision of the draft the copy was last brought to: while the draft
+  // has another, the account lacks some of its changes. Absent on a link
+  // from before the account kept drafts as they are edited.
+  syncedRevision?: number;
+  // What the account held of the copy right after this browser last wrote
+  // it (`CopyState`): another fingerprint there now means that another
+  // device changed the copy since. Absent when it could not be read.
+  fingerprint?: string;
+}
+
+// What the account holds of a copy now: its content as a fingerprint, and
+// its review status.
+export interface CopyState {
+  fingerprint: string;
+  status: PublicationStatus;
 }
 
 // Where the links are kept: beside the drafts, keyed by the draft id.
@@ -145,6 +161,8 @@ export type RemoteError =
   | "in-use" // an orientation or a category to remove is still used on the API
   | "source-changed" // the quiz to replace is no longer published, or has another owner
   | "languages-changed" // the draft's languages are not those of the quiz it replaces
+  | "not-ready" // the API found the quiz incomplete for review (`problems`)
+  | "untitled" // a draft without a title: the account can keep nothing of it yet
   | "refused" // the API rejected a request (validation, policy)
   | "unreachable"; // no answer, a timeout, a server error
 
@@ -155,6 +173,7 @@ export type RemoteResult<T> =
       error: RemoteError;
       link?: PublicationLink; // what is left of a send that broke off
       ownerAssigned?: true; // a new version failed after the admin became the quiz's owner
+      problems?: SurveyReviewProblem[]; // why the API found the quiz incomplete
     };
 
 export interface RemoteStatus {
@@ -171,6 +190,17 @@ export interface DraftRemote {
     draft: QuizDraft,
     link?: PublicationLink,
   ): Promise<RemoteResult<PublicationLink>>; // write or update the copy, then READY_FOR_REVIEW
+  // Writes or updates the copy as `publish` does and leaves its status as it
+  // is: the account keeps the draft as it is edited. A creator's session
+  // only; an admin's draft goes to the API when it is sent.
+  save(
+    draft: QuizDraft,
+    link?: PublicationLink,
+  ): Promise<RemoteResult<PublicationLink>>;
+  // What the account holds of a copy now; nothing when it cannot be read.
+  inspect(surveyId: string): Promise<CopyState | undefined>;
+  // The copy read back as a draft, also an incomplete one.
+  read(surveyId: string): Promise<RemoteResult<QuizDraft>>;
   withdraw(link: PublicationLink): Promise<RemoteResult<PublicationLink>>; // READY_FOR_REVIEW -> DRAFT
   // The statuses of the given copies the session can read: the account's
   // own surveys, and for an admin session also the copies it sent without

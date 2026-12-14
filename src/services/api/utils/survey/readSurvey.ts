@@ -21,12 +21,16 @@ const OFFICIAL_SURVEY_TYPE = "OFFICIAL";
 // `sections` is the reply of the result sections of the survey, which the API
 // sends apart from the survey. `language` is the one the quiz was asked for
 // in. The API has already put its texts into one language; the app's own list
-// of result modules is put into this one.
+// of result modules is put into this one. A question without answers cannot
+// be asked, and a quiz with no question that can be asked is not found -
+// unless `isDraft`: the editor reads a draft that is still being written, as
+// it is.
 export const readSurvey = (
   response: unknown,
   sections: unknown,
   surveyId: string,
   language: string,
+  { isDraft = false }: { isDraft?: boolean } = {},
 ): SurveyLoadResult => {
   const { success, data } = surveyResponseSchema.safeParse(response);
 
@@ -57,11 +61,12 @@ export const readSurvey = (
       .map((question) =>
         toSurveyQuestion(question, { categoryIds, orientationIds }),
       )
-      .filter(({ possibleAnswers }) => possibleAnswers.length > 0),
+      .filter(({ possibleAnswers }) => isDraft || possibleAnswers.length > 0),
     ({ id }) => id,
   );
 
-  if (questions.length === 0) return { status: SurveyLoadStatus.NotFound };
+  if (questions.length === 0 && !isDraft)
+    return { status: SurveyLoadStatus.NotFound };
 
   const slugs = parseItems(data.slugs, trimmedTextSchema);
 

@@ -30,6 +30,9 @@ export const EditorDraftScene = ({
           value={{
             draft,
             status: "saved",
+            accountStatus: "off",
+            retryAccount: () => undefined,
+            reviewProblems: [],
             apply: (operation) =>
               setDraft((current) => {
                 const next = operation(current);

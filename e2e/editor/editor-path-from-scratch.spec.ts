@@ -8,7 +8,7 @@ import {
   leftToDo,
   openTab,
   PATH_VIEWPORTS,
-  saved,
+  savedOnAccount,
   sendForReview,
   startBlankQuiz,
   titleField,
@@ -142,7 +142,7 @@ for (const viewport of PATH_VIEWPORTS) {
       });
 
       await test.step("Then nothing is left to do and the draft is ready to send", async () => {
-        await saved(page, "Gotowe do wysłania");
+        await savedOnAccount(page, "Gotowe do wysłania");
         await expect(leftToDo(page)).toBeHidden();
         await expect(
           page.getByRole("button", { name: "Wyślij do sprawdzenia" }),

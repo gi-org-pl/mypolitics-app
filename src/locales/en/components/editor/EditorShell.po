@@ -37,8 +37,17 @@ msgstr "Editor header"
 msgid "Nie wysłano: quiz na koncie wciąż używa usuniętej orientacji lub kategorii - wyślij jeszcze raz"
 msgstr "Not sent: the quiz on your account still uses a removed orientation or category - send it again"
 
+msgid "Gotowe do wysłania · zapisano na koncie"
+msgstr "Ready to send · saved to your account"
+
+msgid "Szkic · zapisano na koncie"
+msgstr "Draft · saved to your account"
+
 msgid "Nie wysłano: zaloguj się, żeby wysłać quiz do sprawdzenia"
 msgstr "Not sent: sign in to send the quiz for review"
+
+msgid "Nie zapisano na koncie"
+msgstr "Not saved to your account"
 
 msgid "Szkic zmienił się w innej karcie"
 msgstr "The draft changed in another tab"
@@ -82,17 +91,29 @@ msgstr "Not sent: a quiz in German cannot be sent yet"
 msgid "{0} do uzupełnienia"
 msgstr "{0} to do"
 
+msgid "Szkic · zapisano na tym urządzeniu"
+msgstr "Draft · saved on this device"
+
 msgid "Do uzupełnienia"
 msgstr "To do"
 
 msgid "Bez tytułu"
 msgstr "Untitled"
 
+msgid "Zmiany z tego urządzenia nie zostały zapisane na koncie. Wczytaj wersję z konta albo najpierw wyeksportuj wersję z tego urządzenia, żeby jej nie stracić."
+msgstr "The changes on this device were not saved to your account. Load the version from your account, or first export this device's version so you do not lose it."
+
 #~ msgid "Nie wysłano: administrator zalogowany przez Google nie wysyła quizów - zaloguj się hasłem, żeby wysłać quiz do sprawdzenia"
 #~ msgstr "Not sent: an admin signed in with Google does not send quizzes - sign in with a password to send a quiz for review"
 
 msgid "Nie wycofano - spróbuj za chwilę"
 msgstr "Not withdrawn - try again in a moment"
+
+msgid "Nie wysłano: quiz ma braki"
+msgstr "Not sent: the quiz is incomplete"
+
+msgid "Gotowe do wysłania · zapisano na tym urządzeniu"
+msgstr "Ready to send · saved on this device"
 
 msgid "Eksportuj tę wersję"
 msgstr "Export this version"
@@ -102,6 +123,12 @@ msgstr "{count} to do"
 
 msgid "Eksportuj"
 msgstr "Export"
+
+msgid "Wczytaj wersję z konta"
+msgstr "Load the version from your account"
+
+msgid "Quiz zmienił się na innym urządzeniu"
+msgstr "The quiz changed on another device"
 
 msgid "Brakuje"
 msgstr "Missing"

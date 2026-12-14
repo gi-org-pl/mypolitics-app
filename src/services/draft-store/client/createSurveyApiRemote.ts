@@ -5,6 +5,10 @@ import {
 } from "@/constants/draft-store";
 import type { getSurvey } from "@/services/api/client/getSurvey";
 import { getCurrentAccount } from "@/services/auth/client/getCurrentAccount";
+import { getSurveyDraft } from "@/services/draft-store/utils/account-sync/getSurveyDraft";
+import { readCopyState } from "@/services/draft-store/utils/account-sync/readCopyState";
+import { toSavablePayload } from "@/services/draft-store/utils/account-sync/toSavablePayload";
+import { readSurveyFromApi } from "@/services/draft-store/utils/api-import/readSurveyFromApi";
 import { toSurveyPayload } from "@/services/draft-store/utils/api-publish/toSurveyPayload";
 import { withoutImages } from "@/services/draft-store/utils/api-publish/withoutImages";
 import { needsNewSurvey } from "@/services/draft-store/utils/api-remote/needsNewSurvey";
@@ -18,13 +22,16 @@ import { changeQuizStatus } from "@/services/owner-quizzes/client/changeQuizStat
 import { deleteQuiz } from "@/services/owner-quizzes/client/deleteQuiz";
 import { listOwnedQuizzes } from "@/services/owner-quizzes/client/listOwnedQuizzes";
 import type { QuizStatusChangeResult } from "@/types/my-quizzes";
+import type { QuizDraft } from "@/types/quiz-draft";
 import type {
   DraftRemote,
   PublicationLink,
   RemoteError,
   RemoteResult,
+  SurveyPayload,
 } from "@/types/survey-publish";
 import { hasAdminSession } from "@/utils/auth/hasAdminSession";
+import { isDeepEqual } from "@/utils/object/isDeepEqual";
 import { createDraftId } from "@/utils/quiz-draft/createDraftId";
 
 const CHANGE_ERRORS: Record<
@@ -36,6 +43,7 @@ const CHANGE_ERRORS: Record<
   "not-found": "refused",
   conflict: "not-draft",
   failed: "unreachable",
+  "not-ready": "not-ready",
 };
 
 const fail = (
@@ -47,33 +55,56 @@ const fail = (
 // module that writes a draft's copy there, through the account's client
 // (the session cookie). A copy its owner can still edit (a draft, or one
 // sent back for fixes) is updated in place; any other - published, rejected
-// or removed - is left alone, and a new survey is written. A send is refused
-// before any write for a person without a session and for a quiz in a
-// language the API does not have. An admin session sends like a creator,
-// except that the API gives its new survey no owner: the survey is then read
-// by its id, not from the account's list, and the moderation panel is where
-// it is found. The logo and the banner go to the API only from an admin.
-// An admin session can also replace a published quiz with a draft read from
-// it, as its new version (`publishVersion`).
+// or removed - is left alone, and a new survey is written. A write is
+// refused before anything is sent for a person without a session and for a
+// quiz in a language the API does not have. An admin session sends like a
+// creator, except that the API gives its new survey no owner: the survey is
+// then read by its id, not from the account's list, and the moderation panel
+// is where it is found. The logo and the banner go to the API only from an
+// admin. An admin session can also replace a published quiz with a draft
+// read from it, as its new version (`publishVersion`). Only a creator's
+// session keeps a draft on the account as it is edited (`save`): an admin's
+// draft would become a survey without an owner on every change.
 export const createSurveyApiRemote = (
   http: AxiosInstance,
   createId: () => string = createDraftId,
   read?: typeof getSurvey, // how a quiz is read back from the API
-): DraftRemote => ({
-  publish: async (draft, link) => {
+): DraftRemote => {
+  // Writes the copy - the payload of the draft for a send, what
+  // `toSavablePayload` keeps of it for a save - and tells what the account
+  // holds of it afterwards. A copy that broke off half way is given back
+  // without its payload, so the next write makes a new survey.
+  const write = async (
+    draft: QuizDraft,
+    link: PublicationLink | undefined,
+    isSave: boolean,
+  ): Promise<RemoteResult<PublicationLink>> => {
     const account = await getCurrentAccount(http).catch(() => null);
 
     if (!account) return fail("signed-out");
     const isAdmin = hasAdminSession(account);
+
+    if (isSave && isAdmin) return fail("forbidden");
+
     const built = toSurveyPayload(draft);
 
     if (!built.ok) return fail("language");
 
-    const payload = isAdmin ? built.payload : withoutImages(built.payload);
+    const full = isAdmin ? built.payload : withoutImages(built.payload);
     const canUpdate =
       !!link?.sent &&
       EDITABLE_PUBLICATION_STATUSES.includes(link.status) &&
-      !needsNewSurvey(link.sent, payload);
+      !needsNewSurvey(link.sent, full);
+    const payload: SurveyPayload | undefined = isSave
+      ? toSavablePayload(full, canUpdate ? link?.sent : undefined)
+      : full;
+
+    if (!payload) return fail("untitled");
+
+    // Nothing to write: the account has the copy as this browser knows it.
+    if (canUpdate && link?.sent && isDeepEqual(link.sent, payload))
+      return { ok: true, value: link };
+
     let progress = link;
 
     try {
@@ -94,6 +125,35 @@ export const createSurveyApiRemote = (
               },
               sender: { accountId: account.id, isAdmin },
             });
+      const state = await readCopyState(http, copy.surveyId).catch(
+        () => undefined,
+      );
+
+      return {
+        ok: true,
+        value: {
+          ...copy,
+          status: state?.status ?? copy.status,
+          fingerprint: state?.fingerprint,
+        },
+      };
+    } catch (error) {
+      return fail(
+        toRemoteError(error),
+        progress && { ...progress, sent: null },
+      );
+    }
+  };
+
+  return {
+    save: (draft, link) => write(draft, link, true),
+
+    publish: async (draft, link) => {
+      const written = await write(draft, link, false);
+
+      if (!written.ok) return written;
+
+      const copy = written.value;
       const change = await changeQuizStatus(
         http,
         copy.surveyId,
@@ -101,8 +161,13 @@ export const createSurveyApiRemote = (
       );
 
       // The copy is whole, only its status did not change: it stays
-      // trusted, and the next send only asks for the review again.
-      if (!change.ok) return fail(CHANGE_ERRORS[change.error], copy);
+      // trusted, and the next send only asks for the review again. A quiz
+      // the API finds incomplete comes back with what it lacks.
+      if (!change.ok)
+        return {
+          ...fail(CHANGE_ERRORS[change.error], copy),
+          ...(change.error === "not-ready" && { problems: change.problems }),
+        };
 
       return {
         ok: true,
@@ -112,90 +177,98 @@ export const createSurveyApiRemote = (
           reviewNote: change.reviewNote ?? undefined,
         },
       };
-    } catch (error) {
-      return fail(
-        toRemoteError(error),
-        progress && { ...progress, sent: null },
-      );
-    }
-  },
+    },
 
-  withdraw: async (link) => {
-    const change = await changeQuizStatus(http, link.surveyId, "DRAFT");
+    inspect: (surveyId) => readCopyState(http, surveyId).catch(() => undefined),
 
-    if (!change.ok) return fail(CHANGE_ERRORS[change.error]);
+    // A draft of the account read back, also an incomplete one.
+    read: async (surveyId) => {
+      const copy = await readSurveyFromApi(surveyId, read ?? getSurveyDraft);
 
-    return {
-      ok: true,
-      value: {
-        ...link,
-        status: STATUSES[change.status],
-        reviewNote: change.reviewNote ?? undefined,
-      },
-    };
-  },
+      if (copy.ok) return { ok: true, value: copy.draft };
 
-  // An admin session reads each copy by its id: what it sent has no owner,
-  // so the account's list does not have it.
-  statuses: async (surveyIds) => {
-    try {
-      const account = await getCurrentAccount(http);
+      return fail(copy.error === "not-found" ? "refused" : "unreachable");
+    },
 
-      if (!account) return fail("signed-out");
+    withdraw: async (link) => {
+      const change = await changeQuizStatus(http, link.surveyId, "DRAFT");
 
-      if (hasAdminSession(account)) {
-        const read = await readReviewStatuses(http, surveyIds);
-
-        return read === "signed-out"
-          ? fail("signed-out")
-          : { ok: true, value: read };
-      }
-
-      const owned = await listOwnedQuizzes(http, "pl");
-
-      if (!owned) return fail("signed-out");
+      if (!change.ok) return fail(CHANGE_ERRORS[change.error]);
 
       return {
         ok: true,
-        value: owned.map((quiz) => ({
-          surveyId: quiz.id,
-          status: STATUSES[quiz.status],
-          isPublic: quiz.isPublic,
-          reviewNote: quiz.reviewNote?.trim() || undefined,
-        })),
+        value: {
+          ...link,
+          status: STATUSES[change.status],
+          reviewNote: change.reviewNote ?? undefined,
+        },
       };
-    } catch {
-      return fail("unreachable");
-    }
-  },
+    },
 
-  // A copy gone already (404) counts as deleted.
-  remove: async (link) => {
-    const removed = await deleteQuiz(http, link.surveyId);
+    // An admin session reads each copy by its id: what it sent has no owner,
+    // so the account's list does not have it.
+    statuses: async (surveyIds) => {
+      try {
+        const account = await getCurrentAccount(http);
 
-    if (removed.ok || removed.error === "not-found")
-      return { ok: true, value: undefined };
+        if (!account) return fail("signed-out");
 
-    return fail(CHANGE_ERRORS[removed.error]);
-  },
+        if (hasAdminSession(account)) {
+          const read = await readReviewStatuses(http, surveyIds);
 
-  versionTarget: async (sourceSurveyId) => {
-    const account = await getCurrentAccount(http).catch(() => null);
+          return read === "signed-out"
+            ? fail("signed-out")
+            : { ok: true, value: read };
+        }
 
-    return account
-      ? readVersionTarget(http, account, sourceSurveyId).catch(() => undefined)
-      : undefined;
-  },
+        const owned = await listOwnedQuizzes(http, "pl");
 
-  publishVersion: async (draft, sourceSurveyId, reason) => {
-    const account = await getCurrentAccount(http).catch(() => null);
+        if (!owned) return fail("signed-out");
 
-    if (!account) return fail("signed-out");
-    if (!hasAdminSession(account)) return fail("forbidden");
+        return {
+          ok: true,
+          value: owned.map((quiz) => ({
+            surveyId: quiz.id,
+            status: STATUSES[quiz.status],
+            isPublic: quiz.isPublic,
+            reviewNote: quiz.reviewNote?.trim() || undefined,
+          })),
+        };
+      } catch {
+        return fail("unreachable");
+      }
+    },
 
-    return publishVersion(http, account, draft, sourceSurveyId, reason, {
-      createId,
-      read,
-    }).catch((error: unknown) => fail(toRemoteError(error)));
-  },
-});
+    // A copy gone already (404) counts as deleted.
+    remove: async (link) => {
+      const removed = await deleteQuiz(http, link.surveyId);
+
+      if (removed.ok || removed.error === "not-found")
+        return { ok: true, value: undefined };
+
+      return fail(CHANGE_ERRORS[removed.error]);
+    },
+
+    versionTarget: async (sourceSurveyId) => {
+      const account = await getCurrentAccount(http).catch(() => null);
+
+      return account
+        ? readVersionTarget(http, account, sourceSurveyId).catch(
+            () => undefined,
+          )
+        : undefined;
+    },
+
+    publishVersion: async (draft, sourceSurveyId, reason) => {
+      const account = await getCurrentAccount(http).catch(() => null);
+
+      if (!account) return fail("signed-out");
+      if (!hasAdminSession(account)) return fail("forbidden");
+
+      return publishVersion(http, account, draft, sourceSurveyId, reason, {
+        createId,
+        read,
+      }).catch((error: unknown) => fail(toRemoteError(error)));
+    },
+  };
+};

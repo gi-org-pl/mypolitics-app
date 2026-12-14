@@ -36,6 +36,17 @@ export const quizStatusChangeSchema = z.object({
   reviewNote: z.string().nullable(),
 });
 
+// The refusal of a send for review (422): everything that keeps the quiz
+// from review, each as the API's code (`SurveyReviewProblemCode`) and the
+// path of the field in the survey, which names list items by their API id
+// (`questions.<id>.text.pl`). A code is read as any text, so a code added to
+// the API later still reads as a problem.
+export const surveyNotReadySchema = z.object({
+  context: z.object({
+    problems: z.array(z.object({ code: z.string().min(1), path: z.string() })),
+  }),
+});
+
 // The answer to starting a new version of a published quiz: the new draft
 // (only its id is read), or - refused because one is already in progress or
 // published - the id of that version.

@@ -8,6 +8,8 @@ import {
   ACTION_CLASS_NAME,
   NOT_SENT_TEXT,
   NOT_SENT_TEXTS,
+  SAVED_TEXT,
+  SAVED_TEXTS,
 } from "./EditorSaveStatus.constants";
 import type { EditorSaveStatusProps } from "./EditorSaveStatus.types";
 
@@ -18,13 +20,19 @@ import type { EditorSaveStatusProps } from "./EditorSaveStatus.types";
 // saved: the line says it was not sent, and why when the author can act on
 // it (no account, a language the API does not have, an
 // orientation or a category the API copy still uses); a withdrawal it did
-// not take, that the quiz still waits.
+// not take, that the quiz still waits. A signed-in creator's draft counts as
+// saved once it is on the account too, and the line says so; until then it
+// says the draft is saving, kept on this device while the API does not
+// answer, or not saved on the account, with a retry, when the API refused
+// it.
 export const EditorSaveStatus = ({
   saveStatus,
   quizStatus,
   isReady,
   error,
+  accountStatus = "off",
   onRetry,
+  onRetryAccount,
   onExport,
 }: EditorSaveStatusProps) => {
   const { i18n } = useLingui();
@@ -36,6 +44,15 @@ export const EditorSaveStatus = ({
     DRAFT_KEPT_ERRORS.includes(error)
       ? (NOT_SENT_TEXTS[error] ?? NOT_SENT_TEXT)
       : undefined;
+  const isSaved =
+    quizStatus !== "in_review" && saveStatus === "saved" && !notSent;
+  const isSaving =
+    quizStatus !== "in_review" &&
+    (saveStatus === "saving" ||
+      saveStatus === "unsaved" ||
+      (isSaved && accountStatus === "pending"));
+  const isAccountFailed = isSaved && accountStatus === "failed";
+  const savedText = SAVED_TEXTS[accountStatus] ?? SAVED_TEXT;
 
   return (
     <p
@@ -76,14 +93,25 @@ export const EditorSaveStatus = ({
           </button>
         </>
       )}
-      {quizStatus !== "in_review" &&
-        (saveStatus === "saving" || saveStatus === "unsaved") && (
-          <Trans>Zapisywanie…</Trans>
-        )}
+      {isSaving && <Trans>Zapisywanie…</Trans>}
+      {isAccountFailed && (
+        <>
+          <span className="font-bold text-gi-red">
+            <Trans>Nie zapisano na koncie</Trans>
+          </span>
+          <button
+            type="button"
+            onClick={onRetryAccount}
+            className={ACTION_CLASS_NAME}
+          >
+            <Trans>Ponów</Trans>
+          </button>
+        </>
+      )}
       {notSent && (
         <span className="font-bold text-gi-red">{i18n._(notSent)}</span>
       )}
-      {quizStatus !== "in_review" && saveStatus === "saved" && !notSent && (
+      {isSaved && !isSaving && !isAccountFailed && (
         <span className="flex items-center gap-1.5">
           {isReady && (
             <span
@@ -92,11 +120,7 @@ export const EditorSaveStatus = ({
               style={getIconMaskStyle(checkmarkIcon)}
             />
           )}
-          {isReady ? (
-            <Trans>Gotowe do wysłania · zapisano</Trans>
-          ) : (
-            <Trans>Szkic · zapisano</Trans>
-          )}
+          {i18n._(isReady ? savedText.ready : savedText.draft)}
         </span>
       )}
     </p>

@@ -27,6 +27,14 @@ export const openTab = async (page: Page, name: RegExp) => {
 export const saved = (page: Page, state = "Szkic") =>
   expect(page.getByRole("status").first()).toHaveText(`${state} · zapisano`);
 
+// The save status of a signed-in creator's draft once the account has it
+// too: the account gets a draft a few seconds after the browser.
+export const savedOnAccount = (page: Page, state = "Szkic") =>
+  expect(page.getByRole("status").first()).toHaveText(
+    `${state} · zapisano na koncie`,
+    { timeout: 15_000 },
+  );
+
 // The list of what is left, named by the number it counts.
 export const leftToDo = (page: Page) =>
   page.getByRole("button", { name: /^Do uzupełnienia/ });

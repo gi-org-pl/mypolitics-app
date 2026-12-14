@@ -1,7 +1,22 @@
 import { useEffect, useState } from "react";
 
-import type { QuizDraftStore } from "@/types/draft-store";
+import type { DraftLoadResult, QuizDraftStore } from "@/types/draft-store";
 import type { DraftLoadState } from "@/types/editor";
+
+// The stored draft, or the account's version of it when another device
+// changed it and this browser has no changes of its own.
+const readDraft = async (
+  store: QuizDraftStore,
+  draftId: string,
+): Promise<DraftLoadResult> => {
+  const loaded = await store.load(draftId);
+
+  if (!loaded.ok || !store.pullFromAccount) return loaded;
+
+  const pulled = await store.pullFromAccount(draftId).catch(() => undefined);
+
+  return pulled ? { ok: true, draft: pulled } : loaded;
+};
 
 // Reads one draft from the store for the editor's page. A draft id that
 // changes starts a new read; the answer of an earlier one is dropped.
@@ -16,7 +31,7 @@ export const useDraftLoad = (
   useEffect(() => {
     let isCurrent = true;
 
-    store.load(draftId).then(
+    readDraft(store, draftId).then(
       (result) => {
         if (!isCurrent) return;
         if (result.ok) {

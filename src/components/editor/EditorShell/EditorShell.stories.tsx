@@ -26,10 +26,11 @@ const withDraft =
     status?: DraftSaveStatus,
     tab?: QuizDraftTab,
     error?: DraftStoreError,
+    account?: Parameters<typeof createEditorDraftValue>[3],
   ) =>
   (Story: () => React.ReactElement) => (
     <EditorShellScene
-      value={createEditorDraftValue(draft, status, error)}
+      value={createEditorDraftValue(draft, status, error, account)}
       tab={tab}
     >
       <Story />
@@ -115,6 +116,65 @@ export const WithdrawFailed: Story = {
       "remote",
     ),
   ],
+};
+
+export const SavedOnAccount: Story = {
+  decorators: [
+    withDraft(createSampleQuiz(), "saved", "basics", undefined, {
+      accountStatus: "saved",
+    }),
+  ],
+};
+
+export const SavingToAccount: Story = {
+  decorators: [
+    withDraft(createSampleQuiz(), "saved", "basics", undefined, {
+      accountStatus: "pending",
+    }),
+  ],
+};
+
+export const SavedOnDeviceOffline: Story = {
+  decorators: [
+    withDraft(createReadySampleQuiz(), "saved", "basics", undefined, {
+      accountStatus: "offline",
+    }),
+  ],
+};
+
+export const AccountSaveFailed: Story = {
+  decorators: [
+    withDraft(createSampleQuiz(), "saved", "basics", undefined, {
+      accountStatus: "failed",
+    }),
+  ],
+};
+
+export const AccountConflict: Story = {
+  decorators: [
+    withDraft(createSampleQuiz(), "conflict", "basics", "account-conflict", {
+      accountStatus: "conflict",
+    }),
+  ],
+};
+
+// The API found the sent quiz incomplete: the status line says it was not
+// sent, and the to-do list holds what the API found.
+export const SendNotReady: Story = {
+  decorators: [
+    withDraft(createReadySampleQuiz(), "saved", "basics", "not-ready", {
+      accountStatus: "saved",
+      reviewProblems: [
+        { code: "missing_translation", entity: "quiz", field: "title" },
+        { code: "one_category", entity: "category", field: "categories" },
+      ],
+    }),
+  ],
+  play: async ({ canvasElement }) => {
+    await userEvent.click(
+      within(canvasElement).getByRole("button", { expanded: false }),
+    );
+  },
 };
 
 export const InReview: Story = {

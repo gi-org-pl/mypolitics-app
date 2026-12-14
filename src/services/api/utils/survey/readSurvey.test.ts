@@ -787,6 +787,38 @@ describe("readSurvey()", () => {
       ).toEqual({ status: SurveyLoadStatus.NotFound });
     });
 
+    describe("given a draft that is still being written", () => {
+      it("reads a quiz without questions", () => {
+        const result = readSurvey(
+          { title: "Szkic", questions: [] },
+          [],
+          SURVEY_ID,
+          LANGUAGE,
+          { isDraft: true },
+        );
+
+        expect(result.status).toBe(SurveyLoadStatus.Ready);
+        expect(
+          result.status === SurveyLoadStatus.Ready && result.survey.questions,
+        ).toEqual([]);
+      });
+
+      it("keeps a question without answers", () => {
+        const result = readSurvey(
+          { questions: [createQuestion("a", { possibleAnswers: [] })] },
+          [],
+          SURVEY_ID,
+          LANGUAGE,
+          { isDraft: true },
+        );
+
+        expect(
+          result.status === SurveyLoadStatus.Ready &&
+            result.survey.questions.map(({ id }) => id),
+        ).toEqual(["a"]);
+      });
+    });
+
     it("never throws on a malformed question", () => {
       const questions = [
         undefined,

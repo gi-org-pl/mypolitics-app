@@ -305,6 +305,49 @@ describe("<EditorShell />", () => {
     });
   });
 
+  describe("given a conflict with another device", () => {
+    it("asks to load the account's version", () => {
+      const value = createEditorDraftValue(
+        createTestDraft(),
+        "conflict",
+        "account-conflict",
+      );
+      const reload = vi.spyOn(value, "reload");
+      renderWithI18n(
+        <EditorShellScene value={value}>
+          <EditorShell panels={PANELS} />
+        </EditorShellScene>,
+      );
+
+      fireEvent.click(
+        screen.getByRole("button", { name: "Wczytaj wersję z konta" }),
+      );
+
+      expect(reload).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  describe("given a draft kept on the account", () => {
+    it("says so and no longer says it is kept only in this browser", () => {
+      renderWithI18n(
+        <EditorShellScene
+          value={createEditorDraftValue(createTestDraft(), "saved", undefined, {
+            accountStatus: "saved",
+          })}
+        >
+          <EditorShell panels={PANELS} />
+        </EditorShellScene>,
+      );
+
+      expect(screen.getByRole("status")).toHaveTextContent(
+        "zapisano na koncie",
+      );
+      expect(
+        screen.queryByText(/Szkic jest zapisany tylko w tej przeglądarce/),
+      ).toBeNull();
+    });
+  });
+
   describe("on a phone", () => {
     it("arranges the same controls in rows, with sending in a bar at the bottom", () => {
       renderShell(createDraftWithEmptyQuestion());

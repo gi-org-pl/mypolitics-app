@@ -2,20 +2,28 @@ import {
   EDITABLE_PUBLICATION_STATUSES,
   PUBLICATION_STATUS_TIMEOUT_MS,
   PUBLISHED_PUBLICATION_STATUSES,
+  REOPENING_PUBLICATION_STATUSES,
 } from "@/constants/draft-store";
+import { toDraftReviewProblems } from "@/services/draft-store/utils/account-sync/toDraftReviewProblems";
+import { toPulledDraft } from "@/services/draft-store/utils/account-sync/toPulledDraft";
 import { applyRemoteStatus } from "@/services/draft-store/utils/publication/applyRemoteStatus";
 import { toLinkedPublication } from "@/services/draft-store/utils/publication/toLinkedPublication";
 import { withPublication } from "@/services/draft-store/utils/publication/withPublication";
 import type {
+  AccountSyncState,
   DraftStoreError,
   DraftStoreResult,
   QuizDraftStore,
 } from "@/types/draft-store";
+import type { QuizDraft } from "@/types/quiz-draft";
 import type {
+  CopyState,
   DraftRemote,
   PublicationLink,
   PublicationLinks,
+  PublicationStatus,
   RemoteError,
+  RemoteResult,
 } from "@/types/survey-publish";
 import { withTimeout } from "@/utils/async/withTimeout";
 
@@ -28,19 +36,78 @@ const SEND_ERRORS: Partial<Record<RemoteError, DraftStoreError>> = {
   "source-changed": "source-changed", // the quiz to replace changed meanwhile
   "languages-changed": "languages-changed", // a version keeps the quiz's languages
   "in-use": "in-use", // the API copy still uses what the draft removed
+  "not-ready": "not-ready", // the API lists what the quiz lacks
 };
 
+// Where a save to the account that did not go through leaves the copy. No
+// account to keep it on - no session, an admin's session, a language the
+// API does not have, a draft without a title - is "off"; no answer is
+// "offline"; any other refusal is "failed".
+const SYNC_STATES: Partial<Record<RemoteError, AccountSyncState>> = {
+  "signed-out": "off",
+  forbidden: "off",
+  language: "off",
+  untitled: "off",
+  unreachable: "offline",
+};
+
+// The statuses of a copy another device may have moved it to while this
+// browser was away: still being written, or sent for review.
+const MOVABLE_STATUSES: readonly PublicationStatus[] = [
+  ...EDITABLE_PUBLICATION_STATUSES,
+  "in_review",
+];
+
+// Whether the account's copy is no longer the one this browser last wrote:
+// another device changed its content, or sent it for review.
+const hasMovedOn = (link: PublicationLink, copy: CopyState): boolean =>
+  MOVABLE_STATUSES.includes(copy.status) &&
+  (copy.status === "in_review" ||
+    (link.fingerprint !== undefined && copy.fingerprint !== link.fingerprint));
+
+// Whether the account has every change of the stored draft.
+const isSynced = (draft: QuizDraft, link: PublicationLink): boolean =>
+  link.sent !== null && link.syncedRevision === draft.revision;
+
 // The draft store of the editor once it talks to the API: the browser's
-// store stays the source of truth for every draft and its edits, and the API
-// gets a copy of a draft when it is sent for review. A link per draft
+// store keeps every draft and its edits, and the account of a signed-in
+// creator keeps a copy of the draft, brought up to date as it is edited
+// (`syncToAccount`) and sent for review from there. A link per draft
 // (`links`) remembers the copy. Opening a sent draft, and the list, read
 // the copy's status first: a quiz sent back, rejected or removed is a draft
-// again, with the reviewer's words; a published one is read-only.
+// again, with the reviewer's words; a published one is read-only. Another
+// device may change the copy too: opening the draft takes its version while
+// this browser has no changes of its own (`pullFromAccount`), and a save
+// over it stops with a conflict. Everything that writes the copy of one
+// draft runs one after another, so a save and a send never both make a
+// survey for it.
 export const createPublishingDraftStore = (
   local: QuizDraftStore,
   remote: DraftRemote,
   links: PublicationLinks,
 ): QuizDraftStore => {
+  const queues = new Map<string, Promise<void>>();
+
+  // Runs a task on one draft's copy once the tasks before it have ended,
+  // done or not.
+  const inTurn = <Value>(
+    id: string,
+    task: () => Promise<Value>,
+  ): Promise<Value> => {
+    const result = (queues.get(id) ?? Promise.resolve()).then(task);
+    const settled = result.then(
+      () => undefined,
+      () => undefined,
+    );
+
+    queues.set(id, settled);
+    void settled.then(() => {
+      if (queues.get(id) === settled) queues.delete(id);
+    });
+
+    return result;
+  };
+
   // Reads the statuses of the known copies and applies those that changed. Waits a
   // short time only: a slow API must not hold up the drafts.
   const sync = async (known: PublicationLink[]): Promise<PublicationLink[]> => {
@@ -68,7 +135,92 @@ export const createPublishingDraftStore = (
 
   const readLink = async (id: string) => links.get(id).catch(() => undefined);
 
-  return {
+  // Remembers a copy written for the draft at `revision`. A copy that
+  // replaced one the account can still delete - a draft or one sent back,
+  // left behind because it could not be brought up to date - deletes it, so
+  // the account does not keep a second draft of the quiz.
+  const keepCopy = async (
+    previous: PublicationLink | undefined,
+    copy: PublicationLink,
+    revision: number,
+  ) => {
+    const isReplaced =
+      previous !== undefined &&
+      previous.surveyId !== copy.surveyId &&
+      EDITABLE_PUBLICATION_STATUSES.includes(previous.status);
+    const isRemoved =
+      isReplaced &&
+      (await remote.remove(previous).then(
+        (result) => result.ok,
+        () => false,
+      ));
+
+    await links.put({
+      ...copy,
+      syncedRevision: revision,
+      ...(isRemoved && {
+        orphanedSurveyIds: copy.orphanedSurveyIds.filter(
+          (surveyId) => surveyId !== previous.surveyId,
+        ),
+      }),
+    });
+  };
+
+  // What is left of a write that did not go through: the copy as far as it
+  // got, so the next write knows what to replace.
+  const keepFailure = async (failure: RemoteResult<unknown>) => {
+    if (!failure.ok && failure.link)
+      await links.put(failure.link).catch(() => undefined);
+  };
+
+  // Takes the account's version of the copy into the draft stored here: its
+  // content, with the draft's id and revision, and the copy's status - a
+  // copy sent for review makes the draft wait for review too. The link then
+  // says the account has the draft as it is.
+  const pull = async (
+    stored: QuizDraft,
+    link: PublicationLink,
+  ): Promise<QuizDraft | undefined> => {
+    const [read, copy] = await Promise.all([
+      remote.read(link.surveyId),
+      remote.inspect(link.surveyId),
+    ]);
+
+    if (!read.ok || !copy) return undefined;
+
+    const linked = toLinkedPublication(read.value, link.surveyId);
+
+    if (!linked) return undefined;
+
+    const saved = await local.save(
+      toPulledDraft(stored, read.value),
+      stored.revision,
+    );
+
+    if (!saved.ok) return undefined;
+
+    const waiting =
+      copy.status === "in_review"
+        ? await local.requestReview(stored.id, saved.revision)
+        : saved;
+
+    await links.put({
+      ...linked,
+      draftId: stored.id,
+      status: copy.status,
+      isPublic: link.isPublic,
+      reviewNote: link.reviewNote,
+      orphanedSurveyIds: link.orphanedSurveyIds,
+      syncedRevision: waiting.ok ? waiting.revision : saved.revision,
+      fingerprint: copy.fingerprint,
+    });
+
+    const pulled = await local.load(stored.id);
+
+    return pulled.ok ? pulled.draft : undefined;
+  };
+
+  const store = {
     ...local,
 
     // A draft that cannot be linked to its survey is not kept: unlinked,
@@ -79,12 +231,19 @@ export const createPublishingDraftStore = (
       if (!created.ok) return created;
 
       const link = toLinkedPublication(draft, surveyId);
+      const copy = link && (await remote.inspect(surveyId));
       const isLinked =
         link !== undefined &&
-        (await links.put(link).then(
-          () => true,
-          () => false,
-        ));
+        (await links
+          .put({
+            ...link,
+            syncedRevision: created.revision,
+            fingerprint: copy?.fingerprint,
+          })
+          .then(
+            () => true,
+            () => false,
+          ));
 
       if (isLinked) return created;
 
@@ -259,12 +418,24 @@ export const createPublishingDraftStore = (
       const sent = await remote.publish(loaded.draft, link);
 
       if (!sent.ok) {
-        if (sent.link) await links.put(sent.link).catch(() => undefined);
+        // A quiz the API finds incomplete is on the account as it is here:
+        // only its status did not change.
+        if (sent.error === "not-ready" && sent.link)
+          await keepCopy(link, sent.link, expectedRevision).catch(
+            () => undefined,
+          );
+        else await keepFailure(sent);
 
-        return { ok: false, error: SEND_ERRORS[sent.error] ?? "remote" };
+        return {
+          ok: false,
+          error: SEND_ERRORS[sent.error] ?? "remote",
+          ...(sent.problems && {
+            problems: toDraftReviewProblems(sent.problems, sent.link ?? link),
+          }),
+        };
       }
 
-      await links.put(sent.value);
+      await keepCopy(link, sent.value, expectedRevision);
 
       const result = await local.requestReview(id, expectedRevision);
 
@@ -306,6 +477,96 @@ export const createPublishingDraftStore = (
       }
 
       return local.withdraw(id, expectedRevision);
+    },
+  } satisfies QuizDraftStore;
+
+  return {
+    ...store,
+
+    // Every write of the copy of one draft waits for the one before it.
+    publishNewVersion: (id, expectedRevision, reason) =>
+      inTurn(id, () => store.publishNewVersion(id, expectedRevision, reason)),
+    remove: (id) => inTurn(id, () => store.remove(id)),
+    requestReview: (id, expectedRevision) =>
+      inTurn(id, () => store.requestReview(id, expectedRevision)),
+    withdraw: (id, expectedRevision) =>
+      inTurn(id, () => store.withdraw(id, expectedRevision)),
+
+    // Without asking the API: a draft with an open copy the account has
+    // every change of is "saved", one whose changes the account lacks
+    // "pending". A draft made here and never changed since (revision 0)
+    // is "pending" too: making it was its first change. Any other draft -
+    // one waiting for review, one whose copy the review has, one kept only
+    // here since before - is "off" until its next change.
+    readAccountSync: async (id) => {
+      const [loaded, link] = await Promise.all([local.load(id), readLink(id)]);
+
+      if (!loaded.ok || loaded.draft.status !== "draft") return "off";
+      if (!link) return loaded.draft.revision === 0 ? "pending" : "off";
+      if (!EDITABLE_PUBLICATION_STATUSES.includes(link.status)) return "off";
+
+      return isSynced(loaded.draft, link) ? "saved" : "pending";
+    },
+
+    // Writes the stored draft to the account: a new survey the first time,
+    // and after the review closed the last one; the open copy in place
+    // after that, with only what changed. A copy waiting for review or
+    // published is left to the review. Before a copy is written over, the
+    // account is asked whether another device changed it since: then this
+    // browser stops with a conflict rather than mixing the two.
+    syncToAccount: (id) =>
+      inTurn(id, async (): Promise<AccountSyncState> => {
+        const loaded = await local.load(id);
+
+        if (!loaded.ok || loaded.draft.status !== "draft") return "off";
+
+        const { draft } = loaded;
+        const link = await readLink(id);
+
+        if (link && !REOPENING_PUBLICATION_STATUSES.includes(link.status))
+          return "off";
+        if (link && isSynced(draft, link)) return "saved";
+
+        if (link?.sent && EDITABLE_PUBLICATION_STATUSES.includes(link.status)) {
+          const copy = await remote.inspect(link.surveyId);
+
+          if (copy && hasMovedOn(link, copy)) return "conflict";
+        }
+
+        const saved = await remote.save(draft, link);
+
+        if (!saved.ok) {
+          await keepFailure(saved);
+
+          return SYNC_STATES[saved.error] ?? "failed";
+        }
+
+        await keepCopy(link, saved.value, draft.revision);
+
+        return "saved";
+      }).catch((): AccountSyncState => "failed"),
+
+    // Asks the account first: only a copy that moved on is read, and a
+    // draft that opens waits for that question a short time only.
+    pullFromAccount: async (id, isForced = false) => {
+      const [loaded, link] = await Promise.all([local.load(id), readLink(id)]);
+
+      if (!loaded.ok || loaded.draft.status !== "draft" || !link?.sent)
+        return undefined;
+
+      if (!isForced) {
+        if (!isSynced(loaded.draft, link)) return undefined;
+
+        const copy = await withTimeout(
+          remote.inspect(link.surveyId),
+          PUBLICATION_STATUS_TIMEOUT_MS,
+          undefined,
+        ).catch(() => undefined);
+
+        if (!copy || !hasMovedOn(link, copy)) return undefined;
+      }
+
+      return inTurn(id, () => pull(loaded.draft, link)).catch(() => undefined);
     },
   };
 };

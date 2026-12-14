@@ -2,8 +2,10 @@ import type { AxiosAdapter } from "axios";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { toSurveyPayload } from "@/services/draft-store/utils/api-publish/toSurveyPayload";
+import { SurveyLoadStatus } from "@/types/survey";
 import type { PublicationLink, SurveyPayload } from "@/types/survey-publish";
 import { createTestDraft } from "@/utils/quiz-draft/quizDraft.fixtures";
+import { identityQuiz } from "@/utils/running-state/identityQuiz.fixtures";
 import { createApiError } from "@/utils/vitest/api/createApiError";
 import { createApiReply } from "@/utils/vitest/api/createApiReply";
 import { routeRequests } from "@/utils/vitest/api/routeRequests";
@@ -217,6 +219,8 @@ describe("createSurveyApiRemote()", () => {
         "GET /v1/survey/api-1/review",
         "POST /v1/survey/api-1/axis",
         "POST /v1/survey/api-1/result-sections",
+        "GET /v1/survey/api-1",
+        "GET /v1/survey/api-1/result-sections",
         "PUT /v1/survey/api-1/status",
       ]);
       expect(
@@ -395,6 +399,8 @@ describe("createSurveyApiRemote()", () => {
         "GET /v1/account/me/surveys",
         "POST /v1/survey/api-1/axis",
         "POST /v1/survey/api-1/result-sections",
+        "GET /v1/survey/api-1",
+        "GET /v1/survey/api-1/result-sections",
         "PUT /v1/survey/api-1/status",
       ]);
     });
@@ -566,6 +572,8 @@ describe("createSurveyApiRemote()", () => {
       expect(routesCalled()).toEqual([
         "GET /v1/account/me",
         "PUT /v1/survey/api-old/questions/old-q1",
+        "GET /v1/survey/api-old",
+        "GET /v1/survey/api-old/result-sections",
         "PUT /v1/survey/api-old/status",
       ]);
       expect(result).toMatchObject({
@@ -637,6 +645,8 @@ describe("createSurveyApiRemote()", () => {
           route: "PUT /v1/survey/api-old/orientations/old-o1",
           body: expect.objectContaining({ color: "#000000" }),
         },
+        { route: "GET /v1/survey/api-old", body: undefined },
+        { route: "GET /v1/survey/api-old/result-sections", body: undefined },
         {
           route: "PUT /v1/survey/api-old/status",
           body: { status: "READY_FOR_REVIEW" },
@@ -1055,6 +1065,223 @@ describe("createSurveyApiRemote()", () => {
         "GET /v1/account/me",
         "GET /v1/survey/live/review",
       ]);
+    });
+  });
+  describe("publish() given a quiz the API finds incomplete", () => {
+    it("keeps the written copy and gives the API's problems", async () => {
+      const problems = [{ code: "one_category", path: "categories" }];
+      const { remote } = setup({
+        "PUT /v1/survey/api-1/status": createApiReply(422, {
+          message: "Survey is not ready for review.",
+          context: { problems },
+        }),
+      });
+
+      await expect(remote.publish(createTestDraft())).resolves.toMatchObject({
+        ok: false,
+        error: "not-ready",
+        problems,
+        link: { surveyId: "api-1", sent: PAYLOAD },
+      });
+    });
+  });
+
+  describe("save()", () => {
+    const COPY = { id: "api-1", status: "DRAFT", title: "Tytuł" };
+    const withCopy = {
+      "GET /v1/survey/api-1": createApiReply(200, COPY),
+      "GET /v1/survey/api-1/result-sections": createApiReply(200, []),
+    };
+
+    it("writes a first copy without asking for the review, and remembers what the account holds", async () => {
+      const { remote, routesCalled } = setup(withCopy);
+
+      const result = await remote.save(createTestDraft());
+
+      expect(routesCalled()).not.toContain("PUT /v1/survey/api-1/status");
+      expect(routesCalled().slice(-2)).toEqual([
+        "GET /v1/survey/api-1",
+        "GET /v1/survey/api-1/result-sections",
+      ]);
+      expect(result).toMatchObject({
+        ok: true,
+        value: {
+          surveyId: "api-1",
+          status: "draft",
+          sent: PAYLOAD,
+          fingerprint: expect.any(String),
+        },
+      });
+    });
+
+    it("updates the copy in place with what changed", async () => {
+      const next: SurveyPayload = {
+        ...PAYLOAD,
+        categories: [{ ...PAYLOAD.categories[0], weight: 3 }],
+      };
+      vi.mocked(toSurveyPayload).mockReturnValue({ ok: true, payload: next });
+      const { remote, routesCalled } = setup({
+        "PUT /v1/survey/api-old/categories/old-c1": createApiReply(200, {}),
+      });
+
+      const result = await remote.save(createTestDraft(), sentLink());
+
+      expect(routesCalled()).toEqual([
+        "GET /v1/account/me",
+        "PUT /v1/survey/api-old/categories/old-c1",
+        "GET /v1/survey/api-old",
+        "GET /v1/survey/api-old/result-sections",
+      ]);
+      expect(result).toMatchObject({
+        ok: true,
+        value: { surveyId: "api-old", sent: next },
+      });
+      expect(result.ok && result.value.fingerprint).toBeUndefined();
+    });
+
+    it("writes and reads nothing when the account has the draft already", async () => {
+      const { remote, routesCalled } = setup();
+      const link = sentLink({ fingerprint: "f1" });
+
+      await expect(remote.save(createTestDraft(), link)).resolves.toEqual({
+        ok: true,
+        value: link,
+      });
+      expect(routesCalled()).toEqual(["GET /v1/account/me"]);
+    });
+
+    it("keeps nothing of a draft without a title while the account has no copy", async () => {
+      vi.mocked(toSurveyPayload).mockReturnValue({
+        ok: true,
+        payload: {
+          ...PAYLOAD,
+          fields: { ...PAYLOAD.fields, title: { pl: "" } },
+        },
+      });
+      const { remote, routesCalled } = setup();
+
+      await expect(remote.save(createTestDraft())).resolves.toMatchObject({
+        ok: false,
+        error: "untitled",
+      });
+      expect(routesCalled()).toEqual(["GET /v1/account/me"]);
+    });
+
+    it("keeps the title the account has when the draft's is cleared", async () => {
+      vi.mocked(toSurveyPayload).mockReturnValue({
+        ok: true,
+        payload: {
+          ...PAYLOAD,
+          fields: {
+            ...PAYLOAD.fields,
+            title: { pl: "" },
+            description: { pl: "" },
+            averageFinishTime: 5,
+          },
+        },
+      });
+      const { remote, requests } = setup({
+        "PATCH /v1/survey/api-old": createApiReply(200, {}),
+      });
+
+      await remote.save(createTestDraft(), sentLink());
+
+      expect(
+        requests.find(({ route }) => route === "PATCH /v1/survey/api-old")
+          ?.body,
+      ).toMatchObject({
+        title: PAYLOAD.fields.title,
+        description: PAYLOAD.fields.description,
+        averageFinishTime: 5,
+      });
+    });
+
+    it("leaves an admin's draft to its send", async () => {
+      const { remote, routesCalled } = setup({
+        "GET /v1/account/me": createApiReply(200, {
+          ...ACCOUNT,
+          roles: ["CREATOR", "ADMIN"],
+        }),
+      });
+
+      await expect(remote.save(createTestDraft())).resolves.toMatchObject({
+        ok: false,
+        error: "forbidden",
+      });
+      expect(routesCalled()).toEqual(["GET /v1/account/me"]);
+    });
+
+    it("is signed-out without a session", async () => {
+      const { remote } = setup({ "GET /v1/account/me": createApiReply(401) });
+
+      await expect(remote.save(createTestDraft())).resolves.toMatchObject({
+        ok: false,
+        error: "signed-out",
+      });
+    });
+
+    it("gives what is left of a write that broke off", async () => {
+      const { remote } = setup({
+        "POST /v1/survey/api-1/axis": createApiError("ERR_NETWORK"),
+      });
+
+      await expect(remote.save(createTestDraft())).resolves.toMatchObject({
+        ok: false,
+        error: "unreachable",
+        link: { surveyId: "api-1", sent: null },
+      });
+    });
+  });
+
+  describe("inspect()", () => {
+    it("gives the copy's status and fingerprint", async () => {
+      const { remote } = setup({
+        "GET /v1/survey/s1": createApiReply(200, {
+          status: "READY_FOR_REVIEW",
+        }),
+        "GET /v1/survey/s1/result-sections": createApiReply(200, []),
+      });
+
+      await expect(remote.inspect("s1")).resolves.toEqual({
+        status: "in_review",
+        fingerprint: expect.any(String),
+      });
+    });
+
+    it("gives nothing when the copy cannot be read", async () => {
+      const { remote } = setup();
+
+      await expect(remote.inspect("s1")).resolves.toBeUndefined();
+    });
+  });
+
+  describe("read()", () => {
+    const http = createAccountHttp(routeRequests({}));
+
+    it("reads the copy back as a draft", async () => {
+      const read = vi.fn(async () => ({
+        status: SurveyLoadStatus.Ready,
+        survey: {
+          ...identityQuiz,
+          defaultLanguage: "pl",
+          supportedLanguages: ["pl"],
+        },
+      }));
+
+      await expect(
+        createSurveyApiRemote(http, undefined, read).read(identityQuiz.id),
+      ).resolves.toMatchObject({ ok: true, value: { id: identityQuiz.id } });
+    });
+
+    it.each([
+      [SurveyLoadStatus.NotFound, "refused"],
+      [SurveyLoadStatus.Failed, "unreachable"],
+    ] as const)("names a reading that is %s as %s", async (status, error) => {
+      await expect(
+        createSurveyApiRemote(http, undefined, async () => ({ status })).read(
+          "s1",
+        ),
+      ).resolves.toMatchObject({ ok: false, error });
     });
   });
 });

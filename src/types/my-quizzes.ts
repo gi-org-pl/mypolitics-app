@@ -2,12 +2,18 @@ import type { z } from "zod";
 import type {
   ownedQuizSchema,
   ownedQuizStatusSchema,
+  surveyNotReadySchema,
 } from "@/services/owner-quizzes/schemas/ownedQuiz";
 import type { AvatarValue } from "@/types/avatar";
 import type { DraftImportResult } from "@/types/draft-file";
 
 export type OwnedQuiz = z.infer<typeof ownedQuizSchema>;
 export type OwnedQuizStatus = z.infer<typeof ownedQuizStatusSchema>;
+
+// One thing the API says keeps a quiz from review.
+export type SurveyReviewProblem = z.infer<
+  typeof surveyNotReadySchema
+>["context"]["problems"][number];
 
 // The status of a quiz in the author's words - one vocabulary for the
 // drafts of this browser and the quizzes of the account.
@@ -65,8 +71,11 @@ export interface QuizStatusChange {
   reviewNote: string | null;
 }
 
+// A send for review the API refuses because the quiz is not complete
+// ("not-ready") lists every problem it found.
 export type QuizStatusChangeResult =
   | ({ ok: true } & QuizStatusChange)
+  | { ok: false; error: "not-ready"; problems: SurveyReviewProblem[] }
   | {
       ok: false;
       error: "signed-out" | "forbidden" | "not-found" | "conflict" | "failed";

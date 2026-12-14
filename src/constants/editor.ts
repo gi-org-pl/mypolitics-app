@@ -6,6 +6,17 @@ import type { QuizDraftTab } from "@/types/quiz-draft";
 // How long after the last change the editor saves the draft.
 export const DEFAULT_AUTOSAVE_DELAY_MS = 1000;
 
+// How long after the last save in the browser the account gets the draft,
+// and the longest a stream of saves may hold that back.
+export const ACCOUNT_AUTOSAVE_DELAY_MS = 3000;
+export const ACCOUNT_AUTOSAVE_MAX_WAIT_MS = 15_000;
+
+// How long the editor waits to try the account again after it did not
+// answer: longer after each try, then the last wait over and over.
+export const ACCOUNT_RETRY_DELAYS_MS: readonly number[] = [
+  5000, 15_000, 30_000, 60_000,
+];
+
 // The editor's tabs in their order on screen; the open one is in the address
 // as `?tab=`, so a reload or a shared link opens the same tab.
 export const EDITOR_TABS: readonly QuizDraftTab[] = [

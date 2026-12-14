@@ -50,6 +50,9 @@ const setup = (orientationId?: string, draft = createTestDraft()) => {
         value={{
           draft: shown,
           status: "saved",
+          accountStatus: "off",
+          retryAccount: () => undefined,
+          reviewProblems: [],
           apply,
           saveNow: async () => true,
           reload: async () => undefined,

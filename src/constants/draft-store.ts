@@ -96,4 +96,23 @@ export const DRAFT_KEPT_ERRORS: readonly DraftStoreError[] = [
   "unsupported-language",
   "signed-out",
   "in-use",
+  "not-ready",
 ];
+
+// The fields of a survey of the API that hold its content: what another
+// device can change in a copy. Its status, review note, tags, authors and
+// dates are left out - they change without the content changing.
+export const COPY_CONTENT_KEYS = [
+  "title",
+  "description",
+  "logoUrl",
+  "imageUrl",
+  "averageFinishTime",
+  "algorithm",
+  "defaultLanguage",
+  "supportedLanguages",
+  "categories",
+  "orientations",
+  "axis",
+  "questions",
+] as const;

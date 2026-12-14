@@ -168,7 +168,13 @@ export type QuizDraftIssueCode =
   | "limit.orientations"
   | "limit.axes"
   | "limit.categories"
-  | "limit.modules";
+  | "limit.modules"
+  // What the API found missing or wrong when the quiz was sent for review.
+  | "review.translation"
+  | "review.language"
+  | "review.categories"
+  | "review.reference"
+  | "review.other";
 
 export type QuizDraftTab = "basics" | "questions" | "results";
 

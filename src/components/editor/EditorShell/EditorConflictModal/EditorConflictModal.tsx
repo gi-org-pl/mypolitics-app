@@ -13,12 +13,15 @@ import {
 } from "@/constants/dialog";
 import type { EditorConflictModalProps } from "./EditorConflictModal.types";
 
-// Another tab or device saved the draft after this one opened it: this tab
-// stops saving until the author either loads the stored draft or first keeps
-// this tab's version as a file. It cannot be closed any other way - every
-// later edit would be lost.
+// Another tab saved the draft after this one opened it, or another device
+// changed the account's copy while this one had changes of its own: this tab
+// stops saving until the author either loads the stored draft - the
+// account's version after another device - or first keeps this tab's
+// version as a file. It cannot be closed any other way - every later edit
+// would be lost.
 export const EditorConflictModal = ({
   isOpen,
+  isFromAccount = false,
   onReload,
   onExport,
 }: EditorConflictModalProps) => {
@@ -34,7 +37,9 @@ export const EditorConflictModal = ({
         className={INFO_DIALOG_CLASS_NAME}
         title={
           <span className={INFO_DIALOG_TITLE_CLASS_NAME}>
-            {t`Szkic zmienił się w innej karcie`}
+            {isFromAccount
+              ? t`Quiz zmienił się na innym urządzeniu`
+              : t`Szkic zmienił się w innej karcie`}
           </span>
         }
         actions={
@@ -53,16 +58,27 @@ export const EditorConflictModal = ({
               onClick={onReload}
               className={TALL_BUTTON_CLASS_NAME}
             >
-              {t`Wczytaj zapisany szkic`}
+              {isFromAccount
+                ? t`Wczytaj wersję z konta`
+                : t`Wczytaj zapisany szkic`}
             </Button>
           </div>
         }
       >
         <p className={INFO_DIALOG_TEXT_CLASS_NAME}>
-          <Trans>
-            Zmiany z tej karty nie zostały zapisane. Wczytaj zapisany szkic albo
-            najpierw wyeksportuj wersję z tej karty, żeby jej nie stracić.
-          </Trans>
+          {isFromAccount ? (
+            <Trans>
+              Zmiany z tego urządzenia nie zostały zapisane na koncie. Wczytaj
+              wersję z konta albo najpierw wyeksportuj wersję z tego urządzenia,
+              żeby jej nie stracić.
+            </Trans>
+          ) : (
+            <Trans>
+              Zmiany z tej karty nie zostały zapisane. Wczytaj zapisany szkic
+              albo najpierw wyeksportuj wersję z tej karty, żeby jej nie
+              stracić.
+            </Trans>
+          )}
         </p>
       </Modal>
     </DialogPortal>
