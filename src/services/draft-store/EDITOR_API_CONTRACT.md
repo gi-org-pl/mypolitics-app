@@ -238,15 +238,22 @@ writes, so the same `logoUrl` refusal stops it at the first changed orientation 
 
 ## Proposed API changes
 
-1. **Pull request A (in progress):** orientation `icon` (string, nullable, the app's icon id), `logoUrl`
+These are proposals for the owner and the API owner to decide on. Draft pull requests exist only as a
+reference of what each change costs; they are on hold and will be reworked to whatever is decided.
+
+1. **Orientation icon and `logoUrl`:** orientation `icon` (string, nullable, the app's icon id), `logoUrl`
    validated as an https URL, explicit OpenAPI types (`string`, nullable) for `logoUrl` and `avatar`. `avatar`
-   already exists (VARCHAR(255), API #452) and stays the app's avatar string. Link: _API PR A - to be added_.
-2. **Pull request B (proposed):** `config` (`[{key, value: string | number | boolean}]`) and `copies`
+   already exists (VARCHAR(255), API #452) and stays the app's avatar string. Reference draft (on hold):
+   gi-org-pl/mypolitics-survey-producer-api#561, which also adds the five `OrientationType` values (the enum
+   option of section 2).
+2. **Key/value lists:** `config` (`[{key, value: string | number | boolean}]`) and `copies`
    (`[{key, value: translated text}]`) on orientations, categories and axes - the shape result sections already
    use - carrying the editor's own keys: `name.m`, `name.f`, `slogan`, `fullDescription`, `website`, `hidden`,
    `official`, `kind`, `image.m`, `image.f` on orientations; `hidden` on categories; `groupLead` and the
    translated `name` and `description` on axes. Plus a real axis `categoryId`. `generalName`, `description` and
-   category `name` become plain translated texts. Answers get the same `config` for `step`.
+   category `name` become plain translated texts. Answers (and questions) get the same lists, answers for
+   `step`. A reference implementation exists on a local branch stacked on the draft above (not pushed, on
+   hold).
    - The API stores the lists without knowing the keys; the client validates them with `QUIZ_DRAFT_KEYS`, which
      already describes every key (list, kind, default, options). Adding a new key or a new orientation kind then
      costs nothing on the API: no migration, no release, no change of the stored shape.
@@ -257,7 +264,10 @@ writes, so the same `logoUrl` refusal stops it at the first changed orientation 
    `categories` type of `CreateSurveyRequest` in OpenAPI (`CreateCategoryRequest`, not `OptimizedCategory`); the
    `axis` list in `GetSurveyResponse` in OpenAPI; optionally empty descriptions and no colour.
 
-The app pull request that sends exactly what the API types today: _app PR - to be added_.
+The app side: gi-org-pl/mypolitics-app#939 (draft, on hold until the direction is decided). It sends only what
+the API types (a plain https `logoUrl`, plain names and descriptions, the avatar string), sends the icon, the
+added types and the lists only to an API version that has them, and keeps the legacy read path for quizzes
+published before.
 
 ## Open points (owner and API owner)
 
