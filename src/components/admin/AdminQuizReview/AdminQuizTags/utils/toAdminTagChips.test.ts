@@ -35,7 +35,7 @@ describe("toAdminTagChips()", () => {
 
       expect(chips.slice(QUIZ_TAG_OPTIONS.length)[0]).toEqual({
         value: "featured",
-        label: QUIZ_SPECIAL_TAGS.featured,
+        label: QUIZ_SPECIAL_TAGS.featured.label,
         isChosen: true,
         isDisabled: false,
       });

@@ -3,7 +3,6 @@ import { msg } from "@lingui/core/macro";
 
 import {
   QUIZ_OPTION_COLORS,
-  type QuizFilterOption,
   type QuizIconOption,
 } from "@/constants/quiz-filters";
 import type { QuizOptionIcon } from "@/types/quiz-filters";
@@ -59,14 +58,28 @@ export const QUIZ_TAGS = {
 // are not topics - the quiz lists offer no filter for them, and each one
 // drives a place of the app (featured: the section under the hero of the home
 // page; hero: the quiz the hero of the home page shows, one at a time;
-// listing: the quizzes the lists of the app show). Adding one is one entry
-// here and its English name, and the place it drives. The ids share the
-// namespace of QUIZ_TAGS, so none repeats there.
+// listing: the quizzes the lists of the app show). Each has a name and a
+// picture drawn as a topic's is, which the moderation panel shows it by.
+// Adding one is one entry here, its English name, and the place it drives.
+// The ids share the namespace of QUIZ_TAGS, so none repeats there.
 export const QUIZ_SPECIAL_TAGS = {
-  featured: msg`Wyróżnione`,
-  hero: msg`Główny quiz`,
-  listing: msg`Na liście`,
-} satisfies Record<string, MessageDescriptor>;
+  featured: {
+    label: msg`Wyróżnione`,
+    icon: { kind: "set", id: "fa-star", color: QUIZ_OPTION_COLORS.orange },
+  },
+  hero: {
+    label: msg`Główny quiz`,
+    icon: { kind: "set", id: "fa-crown", color: QUIZ_OPTION_COLORS.darkBlue },
+  },
+  listing: {
+    label: msg`Na liście`,
+    icon: {
+      kind: "set",
+      id: "fa-clipboard-list",
+      color: QUIZ_OPTION_COLORS.green,
+    },
+  },
+} satisfies Record<string, { label: MessageDescriptor; icon: QuizOptionIcon }>;
 
 // The tags as options of a filter, in the order of QUIZ_TAGS.
 export const QUIZ_TAG_OPTIONS: QuizIconOption<QuizTag>[] = (
@@ -78,6 +91,6 @@ export const MAX_QUIZ_TAGS = 10;
 
 // The special tags as options, in the order of QUIZ_SPECIAL_TAGS. The review
 // of a quiz offers them after the topics.
-export const QUIZ_SPECIAL_TAG_OPTIONS: QuizFilterOption<QuizSpecialTag>[] = (
+export const QUIZ_SPECIAL_TAG_OPTIONS: QuizIconOption<QuizSpecialTag>[] = (
   Object.keys(QUIZ_SPECIAL_TAGS) as QuizSpecialTag[]
-).map((value) => ({ value, label: QUIZ_SPECIAL_TAGS[value] }));
+).map((value) => ({ value, ...QUIZ_SPECIAL_TAGS[value] }));
