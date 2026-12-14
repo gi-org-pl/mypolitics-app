@@ -233,7 +233,7 @@ test.describe("Feature: The quizzes of the moderation panel", () => {
         page.getByRole("button", { name: "Opublikuj" }),
       ).toBeVisible();
       await expect(
-        page.getByRole("button", { name: "Przypisz autora" }),
+        page.getByRole("button", { name: "Ustaw autora" }),
       ).toHaveCount(0);
     });
   });

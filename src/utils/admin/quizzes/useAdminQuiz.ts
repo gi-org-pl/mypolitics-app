@@ -15,8 +15,9 @@ const readQuiz: AdminQuizLoader = (surveyId, language, signal) =>
   readAdminQuiz(getAdminHttpClient(), surveyId, language, signal);
 
 // A quiz for its review, read once per visit, per language and per reload.
-// A move of this visit changes the status (and the note) in place, without
-// reading the quiz again. A reading that is left is cancelled.
+// A move of this visit changes the status (and the note) in place, and a new
+// owner the owner, without reading the quiz again. A reading that is left is
+// cancelled.
 export const useAdminQuiz = (
   surveyId: string,
   language: string,
@@ -25,6 +26,7 @@ export const useAdminQuiz = (
   state: AdminQuizState;
   reload: () => void;
   applyChange: (change: SurveyStatusChange) => void;
+  applyOwner: (ownerAccountId: string | undefined) => void;
 } => {
   const [attempt, setAttempt] = useState(0);
   const [read, setRead] = useState<{ key: string; state: AdminQuizState }>();
@@ -58,9 +60,18 @@ export const useAdminQuiz = (
     );
   }, []);
 
+  const applyOwner = useCallback((ownerAccountId: string | undefined) => {
+    setRead((current) =>
+      current?.state.kind === "ready"
+        ? { ...current, state: { ...current.state, ownerAccountId } }
+        : current,
+    );
+  }, []);
+
   return {
     state: read?.key === key ? read.state : { kind: "loading" },
     reload,
     applyChange,
+    applyOwner,
   };
 };

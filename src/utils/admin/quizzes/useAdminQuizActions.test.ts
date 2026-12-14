@@ -6,7 +6,10 @@ import {
   useAdminQuizActions,
 } from "./useAdminQuizActions";
 
-const setup = (requests: Partial<AdminQuizRequests> = {}) => {
+const setup = (
+  requests: Partial<AdminQuizRequests> = {},
+  onOwnerChanged?: (ownerAccountId: string | undefined) => void,
+) => {
   const onChanged = vi.fn();
   const onConflict = vi.fn();
   const changeStatus = vi.fn<AdminQuizRequests["changeStatus"]>(
@@ -19,6 +22,7 @@ const setup = (requests: Partial<AdminQuizRequests> = {}) => {
     useAdminQuizActions({
       surveyId: "s1",
       onChanged,
+      onOwnerChanged,
       onConflict,
       requests: { changeStatus, setOwner, ...requests },
     }),
@@ -94,6 +98,20 @@ describe("useAdminQuizActions()", () => {
       expect(setOwner).toHaveBeenCalledWith("s1", "acc-1", "Prośba autora.");
       expect(result.current.dialog).toBeUndefined();
       expect(result.current.notice).toBe("owner");
+    });
+  });
+
+  describe("given no owner chosen", () => {
+    it("leaves the quiz without one and says so", async () => {
+      const onOwnerChanged = vi.fn();
+      const { result, setOwner } = setup({}, onOwnerChanged);
+
+      act(() => result.current.open("owner"));
+      await act(() => result.current.assignOwner(null, "Quiz redakcji."));
+
+      expect(setOwner).toHaveBeenCalledWith("s1", null, "Quiz redakcji.");
+      expect(result.current.notice).toBe("owner-cleared");
+      expect(onOwnerChanged).toHaveBeenCalledWith(undefined);
     });
   });
 

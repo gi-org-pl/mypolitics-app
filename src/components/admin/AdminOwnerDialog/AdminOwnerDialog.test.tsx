@@ -47,7 +47,7 @@ const setup = (props: Partial<AdminOwnerDialogProps> = {}) => {
 };
 
 const assign = () =>
-  screen.getByRole("button", { name: "Przypisz" }) as HTMLButtonElement;
+  screen.getByRole("button", { name: "Ustaw" }) as HTMLButtonElement;
 
 describe("<AdminOwnerDialog />", () => {
   describe("when an account is found, chosen and a reason given", () => {
@@ -82,6 +82,60 @@ describe("<AdminOwnerDialog />", () => {
         expect.any(AbortSignal),
       );
       expect(onConfirm).toHaveBeenCalledWith("acc-1", "Prośba autora.");
+    });
+  });
+
+  describe("given a quiz without an author", () => {
+    it("offers no choice of no author", () => {
+      setup();
+
+      expect(screen.queryByRole("button", { name: "Bez autora" })).toBeNull();
+    });
+  });
+
+  describe("given a quiz with an author", () => {
+    it("can leave it without one, with the reason", () => {
+      const { onConfirm } = setup({ hasOwner: true });
+      const none = screen.getByRole("button", { name: "Bez autora" });
+
+      fireEvent.click(none);
+      expect(none).toHaveAttribute("aria-pressed", "true");
+      expect(assign().disabled).toBe(true);
+
+      fireEvent.change(screen.getByRole("textbox", { name: "Powód" }), {
+        target: { value: "Zwrot do redakcji." },
+      });
+      fireEvent.click(assign());
+
+      expect(onConfirm).toHaveBeenCalledWith(null, "Zwrot do redakcji.");
+    });
+
+    it("drops no author when an account is chosen", async () => {
+      const { onConfirm } = setup({ hasOwner: true });
+
+      fireEvent.click(screen.getByRole("button", { name: "Bez autora" }));
+      fireEvent.change(
+        screen.getByRole("searchbox", {
+          name: "Szukaj po e-mailu lub imieniu",
+        }),
+        { target: { value: "kowal" } },
+      );
+      fireEvent.click(
+        await screen.findByRole(
+          "button",
+          { name: /Jan Kowalski/ },
+          { timeout: 2000 },
+        ),
+      );
+      fireEvent.change(screen.getByRole("textbox", { name: "Powód" }), {
+        target: { value: "Zwrot autorowi." },
+      });
+      fireEvent.click(assign());
+
+      expect(
+        screen.getByRole("button", { name: "Bez autora" }),
+      ).toHaveAttribute("aria-pressed", "false");
+      expect(onConfirm).toHaveBeenCalledWith("acc-1", "Zwrot autorowi.");
     });
   });
 

@@ -9,7 +9,8 @@ export const NOTICE_TEXTS: Record<AdminQuizNotice, MessageDescriptor> = {
   "send-back": msg`Quiz wrócił do autora z uwagami.`,
   reject: msg`Quiz odrzucony. Autor zobaczy powód.`,
   remove: msg`Quiz usunięty z publikacji. Nie przyjmuje już odpowiedzi.`,
-  owner: msg`Autor przypisany.`,
+  owner: msg`Autor ustawiony.`,
+  "owner-cleared": msg`Quiz jest teraz bez autora.`,
   conflict: msg`Status quizu zmienił się w międzyczasie. Pokazujemy aktualny.`,
   "editor-failed": msg`Nie udało się otworzyć quizu w edytorze. Spróbuj za chwilę.`,
 };

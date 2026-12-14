@@ -15,6 +15,7 @@ import { useAdminQuizActions } from "@/utils/admin/quizzes/useAdminQuizActions";
 import { useAdminQuizSlugs } from "@/utils/admin/quizzes/useAdminQuizSlugs";
 import { useAdminQuizTags } from "@/utils/admin/quizzes/useAdminQuizTags";
 import { useOpenInEditor } from "@/utils/admin/quizzes/useOpenInEditor";
+import { useQuizOwner } from "@/utils/admin/quizzes/useQuizOwner";
 import { getPageMeta } from "@/utils/document/getPageMeta";
 import { isEditorEnabled } from "@/utils/editor/isEditorEnabled";
 
@@ -30,7 +31,8 @@ export const meta = ({ matches, params }: MetaArgs) =>
 
 // The review of one quiz at /admin/quizzes/:surveyId: the quiz in the
 // language of the page, its moves and their dialogs, its tags, its
-// addresses, and for an admin assigning its author and opening the quiz in
+// addresses, and for an admin who its author is, setting the author (an
+// account, or none) and opening the quiz in
 // the editor (in a build that has it), where it can be saved as a new quiz
 // or published as the quiz's new version. A move done changes the
 // status in place; one refused because the quiz changed meanwhile reads the
@@ -47,6 +49,7 @@ export default function AdminQuizRoute() {
   const actions = useAdminQuizActions({
     surveyId,
     onChanged: quiz.applyChange,
+    onOwnerChanged: quiz.applyOwner,
     onConflict: quiz.reload,
   });
   const tags = useAdminQuizTags(
@@ -58,6 +61,11 @@ export default function AdminQuizRoute() {
     quiz.state.kind === "ready" ? quiz.state.details.slugs : undefined,
   );
   const editor = useOpenInEditor(surveyId);
+  const owner = useQuizOwner(
+    quiz.state.kind === "ready" && canAssignOwner
+      ? { ownerAccountId: quiz.state.ownerAccountId }
+      : undefined,
+  );
   const canOpenInEditor = canAssignOwner && isEditorEnabled();
   const { dialog } = actions;
 
@@ -85,6 +93,7 @@ export default function AdminQuizRoute() {
         onOpen={actions.open}
         onOpenInEditor={canOpenInEditor ? () => void editor.open() : undefined}
         isOpeningInEditor={editor.isOpening}
+        owner={owner}
         onToggleTag={tags.toggle}
       />
       {dialog && dialog !== "owner" && (
@@ -99,6 +108,10 @@ export default function AdminQuizRoute() {
       )}
       {dialog === "owner" && canAssignOwner && (
         <AdminOwnerDialog
+          hasOwner={
+            quiz.state.kind === "ready" &&
+            quiz.state.ownerAccountId !== undefined
+          }
           isSending={actions.isSending}
           failure={actions.failure}
           onConfirm={actions.assignOwner}
