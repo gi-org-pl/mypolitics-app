@@ -19,6 +19,9 @@ msgstr "Entertainment"
 msgid "Wyróżnione"
 msgstr "Featured"
 
+msgid "Główny quiz"
+msgstr "Main quiz"
+
 msgid "Polityka"
 msgstr "Politics"
 
@@ -39,6 +42,9 @@ msgstr "World"
 
 #~ msgid "Kultura"
 #~ msgstr "Culture"
+
+msgid "Na liście"
+msgstr "Listed"
 
 #~ msgid "Ekologia"
 #~ msgstr "Ecology"

@@ -33,7 +33,7 @@ describe("toAdminTagChips()", () => {
     it("offers the special tags after the topics and presses the quiz's own", () => {
       const chips = toAdminTagChips(["featured"]);
 
-      expect(chips.at(-1)).toEqual({
+      expect(chips.slice(QUIZ_TAG_OPTIONS.length)[0]).toEqual({
         value: "featured",
         label: QUIZ_SPECIAL_TAGS.featured,
         isChosen: true,

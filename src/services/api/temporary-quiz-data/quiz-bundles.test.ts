@@ -7,6 +7,7 @@ import { describe, expect, it } from "vitest";
 
 import { OWN_IMAGE_ORIGIN } from "@/constants/image";
 import { ORIENTATION_ICONS } from "@/constants/orientation-icon/orientationIcons";
+import { QUIZ_CATALOGUE } from "@/constants/quiz-catalogue";
 import { QUIZ_SPECIAL_TAGS, QUIZ_TAGS } from "@/constants/quiz-tags";
 import {
   type BundleText,
@@ -14,6 +15,7 @@ import {
   quizBundleSchema,
 } from "@/services/api/schemas/quizBundle";
 import { toLibraryAssetId } from "@/utils/asset-library/toLibraryAssetId";
+import { toQuizApiTags } from "@/utils/quiz-tags/toQuizApiTags";
 
 // The checks every upload bundle of the folder passes, whichever quiz it is
 // and wherever its data came from (the old site or the API), so that every
@@ -193,7 +195,7 @@ describe("the upload bundles", () => {
     });
   });
 
-  describe.each(bundles)("given the bundle of $slug", ({ data }) => {
+  describe.each(bundles)("given the bundle of $slug", ({ slug, data }) => {
     it("is a bundle the API takes", () => {
       const parsed = quizBundleSchema.safeParse(data);
 
@@ -231,6 +233,13 @@ describe("the upload bundles", () => {
       expect(
         data.tags.filter((tag) => Object.hasOwn(QUIZ_TAGS, tag)).length,
       ).toBeGreaterThan(0);
+    });
+
+    it("carries the tags the app's catalogue gives the quiz", () => {
+      const entry = QUIZ_CATALOGUE.find((quiz) => quiz.slug === slug);
+
+      expect(entry).toBeDefined();
+      expect(data.tags).toEqual(toQuizApiTags(entry ?? { tags: [] }));
     });
 
     it("supports the same languages in the project and the survey", () => {

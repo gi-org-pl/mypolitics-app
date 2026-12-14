@@ -58,10 +58,14 @@ export const QUIZ_TAGS = {
 // The special tags: stored in the same list of tags as the topics, but they
 // are not topics - the quiz lists offer no filter for them, and each one
 // drives a place of the app (featured: the section under the hero of the home
-// page). Adding one is one entry here and its English name, and the place it
-// drives. The ids share the namespace of QUIZ_TAGS, so none repeats there.
+// page; hero: the quiz the hero of the home page shows, one at a time;
+// listing: the quizzes the lists of the app show). Adding one is one entry
+// here and its English name, and the place it drives. The ids share the
+// namespace of QUIZ_TAGS, so none repeats there.
 export const QUIZ_SPECIAL_TAGS = {
   featured: msg`Wyróżnione`,
+  hero: msg`Główny quiz`,
+  listing: msg`Na liście`,
 } satisfies Record<string, MessageDescriptor>;
 
 // The tags as options of a filter, in the order of QUIZ_TAGS.
