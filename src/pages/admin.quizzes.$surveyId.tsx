@@ -14,6 +14,7 @@ import { useAdminQuiz } from "@/utils/admin/quizzes/useAdminQuiz";
 import { useAdminQuizActions } from "@/utils/admin/quizzes/useAdminQuizActions";
 import { useAdminQuizSlugs } from "@/utils/admin/quizzes/useAdminQuizSlugs";
 import { useAdminQuizTags } from "@/utils/admin/quizzes/useAdminQuizTags";
+import { useHeroElsewhere } from "@/utils/admin/quizzes/useHeroElsewhere";
 import { useOpenInEditor } from "@/utils/admin/quizzes/useOpenInEditor";
 import { getPageMeta } from "@/utils/document/getPageMeta";
 import { isEditorEnabled } from "@/utils/editor/isEditorEnabled";
@@ -29,8 +30,9 @@ export const meta = ({ matches, params }: MetaArgs) =>
   );
 
 // The review of one quiz at /admin/quizzes/:surveyId: the quiz in the
-// language of the page, its moves and their dialogs, its tags, its
-// addresses, and for an admin assigning its author and opening the quiz in
+// language of the page, its moves and their dialogs, its tags - with the
+// other quizzes tagged hero, since the home page shows one - its addresses,
+// and for an admin assigning its author and opening the quiz in
 // the editor (in a build that has it), where it can be saved as a new quiz
 // or published as the quiz's new version. A move done changes the
 // status in place; one refused because the quiz changed meanwhile reads the
@@ -53,6 +55,7 @@ export default function AdminQuizRoute() {
     surveyId,
     quiz.state.kind === "ready" ? quiz.state.tags : undefined,
   );
+  const heroElsewhere = useHeroElsewhere(surveyId, i18n.locale);
   const slugs = useAdminQuizSlugs(
     surveyId,
     quiz.state.kind === "ready" ? quiz.state.details.slugs : undefined,
@@ -75,6 +78,7 @@ export default function AdminQuizRoute() {
         canAssignOwner={canAssignOwner}
         tags={tags.tags}
         tagsFailure={tags.failure}
+        heroElsewhere={heroElsewhere}
         slugs={{
           slugs: slugs.slugs,
           isSaving: slugs.isSaving,

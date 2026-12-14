@@ -169,6 +169,37 @@ export const UnknownTagAndFailedSave: Story = {
   args: { tags: ["ecology", "retencja"], tagsFailure: { kind: "failed" } },
 };
 
+// A published quiz that is listed and featured: its special tags are on,
+// apart from its topics.
+export const WithSpecialTags: Story = {
+  args: {
+    state: { ...READY, status: "PUBLISHED" },
+    tags: ["ecology", "featured", "listing"],
+  },
+};
+
+// Another published quiz is the hero of the home page: the hero row names it.
+export const HeroElsewhere: Story = {
+  args: {
+    state: { ...READY, status: "PUBLISHED" },
+    tags: ["ecology", "listing"],
+    heroElsewhere: [
+      { id: "quiz-identity", title: "Quiz Tożsamościowy", status: "PUBLISHED" },
+    ],
+  },
+};
+
+// This quiz and another one are both tagged hero: the home page shows one.
+export const TwoHeroes: Story = {
+  args: {
+    state: { ...READY, status: "PUBLISHED" },
+    tags: ["ecology", "hero", "listing"],
+    heroElsewhere: [
+      { id: "quiz-identity", title: "Quiz Tożsamościowy", status: "PUBLISHED" },
+    ],
+  },
+};
+
 // No address yet: the field proposes the title as a slug.
 export const WithoutSlugs: Story = {
   args: {
