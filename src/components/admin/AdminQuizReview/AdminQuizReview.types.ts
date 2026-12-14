@@ -2,6 +2,7 @@ import type {
   AdminFailure,
   AdminQuizDialog,
   AdminQuizNotice,
+  AdminQuizOwnerState,
   AdminQuizState,
   AdminSurvey,
 } from "@/types/admin";
@@ -20,5 +21,6 @@ export interface AdminQuizReviewProps {
   onOpen: (dialog: AdminQuizDialog) => void;
   onOpenInEditor?: () => void; // an admin opens the quiz in the editor
   isOpeningInEditor?: boolean;
+  owner?: AdminQuizOwnerState; // who the author is; for an admin only
   onToggleTag: (tag: string) => void;
 }

@@ -18,23 +18,27 @@ import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 import { AdminDialogFailure } from "../AdminDialogFailure/AdminDialogFailure";
 import { AdminReasonField } from "../AdminReasonField/AdminReasonField";
 import type { AdminOwnerDialogProps } from "./AdminOwnerDialog.types";
+import { AdminOwnerNone } from "./AdminOwnerNone/AdminOwnerNone";
 import { AdminOwnerResults } from "./AdminOwnerResults/AdminOwnerResults";
 import { useOwnerForm } from "./utils/useOwnerForm";
 
-// "Przypisz autora": the active accounts found by e-mail or name, one of
-// them chosen, and the reason. The button waits for both and for the
+// Setting the author of a quiz: the active accounts found by e-mail or name,
+// one of them chosen - or, for a quiz that has an author, no author at all,
+// the first choice - and the reason. The button waits for both and for the
 // answer. The API tells nobody about the change, so the dialog promises
 // nothing.
 export const AdminOwnerDialog = ({
   isSending,
   failure,
+  hasOwner = false,
   onConfirm,
   onCancel,
   searchAccounts,
 }: AdminOwnerDialogProps) => {
   const { t, i18n } = useLingui();
   const form = useOwnerForm(searchAccounts);
-  const canConfirm = Boolean(form.selectedId && form.reason.trim());
+  const owner = form.isNoneSelected ? null : form.selectedId;
+  const canConfirm = owner !== undefined && Boolean(form.reason.trim());
 
   return (
     <DialogPortal>
@@ -44,7 +48,7 @@ export const AdminOwnerDialog = ({
         className={INFO_DIALOG_CLASS_NAME}
         title={
           <span className={INFO_DIALOG_TITLE_CLASS_NAME}>
-            {t`Przypisz autora`}
+            {t`Ustaw autora`}
           </span>
         }
         actions={
@@ -64,16 +68,22 @@ export const AdminOwnerDialog = ({
               isLoading={isSending}
               disabled={isSending || !canConfirm}
               onClick={() =>
-                form.selectedId && onConfirm(form.selectedId, form.reason)
+                owner !== undefined && onConfirm(owner, form.reason)
               }
               className={TALL_BUTTON_CLASS_NAME}
             >
-              {t`Przypisz`}
+              {t`Ustaw`}
             </Button>
           </div>
         }
       >
         <div className="flex flex-col gap-4">
+          {hasOwner && (
+            <AdminOwnerNone
+              isSelected={form.isNoneSelected}
+              onSelect={form.selectNone}
+            />
+          )}
           <Input
             type="search"
             aria-label={t`Szukaj po e-mailu lub imieniu`}

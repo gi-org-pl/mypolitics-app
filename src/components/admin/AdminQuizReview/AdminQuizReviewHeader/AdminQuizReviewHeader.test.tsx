@@ -48,18 +48,18 @@ describe("<AdminQuizReviewHeader />", () => {
         "Odrzuć",
         "Odeślij do poprawy",
         "Opublikuj",
-        "Przypisz autora",
+        "Ustaw autora",
       ]);
     });
   });
 
   describe.each<[SurveyReviewStatus, string[]]>([
-    ["DRAFT", ["Przypisz autora"]],
-    ["BACK_FOR_FIXES", ["Przypisz autora"]],
-    ["PUBLISHED", ["Usuń z publikacji", "Przypisz autora"]],
-    ["NEWER_VERSION_PUBLISHED", ["Przypisz autora"]],
-    ["REJECTED", ["Przypisz autora"]],
-    ["REMOVED", ["Przypisz autora"]],
+    ["DRAFT", ["Ustaw autora"]],
+    ["BACK_FOR_FIXES", ["Ustaw autora"]],
+    ["PUBLISHED", ["Usuń z publikacji", "Ustaw autora"]],
+    ["NEWER_VERSION_PUBLISHED", ["Ustaw autora"]],
+    ["REJECTED", ["Ustaw autora"]],
+    ["REMOVED", ["Ustaw autora"]],
   ])("given a quiz in %s", (status, buttons) => {
     it("offers the moves of that status", () => {
       setup({ status });
@@ -109,7 +109,7 @@ describe("<AdminQuizReviewHeader />", () => {
 
       fireEvent.click(screen.getByRole("button", { name: "Opublikuj" }));
       fireEvent.click(screen.getByRole("button", { name: "Odrzuć" }));
-      fireEvent.click(screen.getByRole("button", { name: "Przypisz autora" }));
+      fireEvent.click(screen.getByRole("button", { name: "Ustaw autora" }));
 
       expect(onOpen.mock.calls).toEqual([["approve"], ["reject"], ["owner"]]);
     });
@@ -125,7 +125,7 @@ describe("<AdminQuizReviewHeader />", () => {
       );
 
       expect(onOpenInEditor).toHaveBeenCalledTimes(1);
-      expect(buttonNames()).toContain("Przypisz autora");
+      expect(buttonNames()).toContain("Ustaw autora");
     });
 
     it("waits while the quiz is opened", () => {

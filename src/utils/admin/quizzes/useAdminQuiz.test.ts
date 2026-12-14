@@ -55,6 +55,33 @@ describe("useAdminQuiz()", () => {
     });
   });
 
+  describe("when the owner changes", () => {
+    it("changes it in place, without reading the quiz again", async () => {
+      const load = vi.fn(async () => READY);
+      const { result } = renderHook(() => useAdminQuiz("s1", "pl", load));
+
+      await waitFor(() => expect(result.current.state.kind).toBe("ready"));
+      act(() => result.current.applyOwner("acc-2"));
+
+      expect(result.current.state).toMatchObject({ ownerAccountId: "acc-2" });
+
+      act(() => result.current.applyOwner(undefined));
+
+      expect(result.current.state).toMatchObject({ ownerAccountId: undefined });
+      expect(load).toHaveBeenCalledTimes(1);
+    });
+
+    it("changes nothing before the quiz is read", () => {
+      const { result } = renderHook(() =>
+        useAdminQuiz("s1", "pl", () => new Promise(() => {})),
+      );
+
+      act(() => result.current.applyOwner("acc-2"));
+
+      expect(result.current.state).toEqual({ kind: "loading" });
+    });
+  });
+
   describe("when a change comes before the quiz", () => {
     it("changes nothing", () => {
       const { result } = renderHook(() =>

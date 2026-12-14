@@ -19,6 +19,9 @@ msgstr "A myPolitics quiz already uses this address."
 msgid "Drugi koniec:"
 msgstr "Other end:"
 
+msgid "konto autora"
+msgstr "the author's account"
+
 msgid "Adres może mieć najwyżej {QUIZ_SLUG_MAX_LENGTH} znaków."
 msgstr "An address can have at most {QUIZ_SLUG_MAX_LENGTH} characters."
 
@@ -52,8 +55,8 @@ msgstr "An address can only have lower-case letters a-z, digits and single hyphe
 msgid "główny"
 msgstr "main"
 
-msgid "Autor przypisany."
-msgstr "Author assigned."
+#~ msgid "Autor przypisany."
+#~ msgstr "Author assigned."
 
 msgid "Wróć do listy quizów"
 msgstr "Back to the quiz list"
@@ -85,6 +88,9 @@ msgstr "New address"
 msgid "Status quizu zmienił się w międzyczasie. Pokazujemy aktualny."
 msgstr "The status of the quiz changed in the meantime. This is the current one."
 
+msgid "Ustaw autora"
+msgstr "Set the author"
+
 msgid "Tematy"
 msgstr "Topics"
 
@@ -93,6 +99,9 @@ msgstr "Another quiz already has this address: {addresses}. Choose another one."
 
 msgid "Quiz może mieć najwyżej {MAX_QUIZ_SLUGS} adresów."
 msgstr "A quiz can have at most {MAX_QUIZ_SLUGS} addresses."
+
+msgid "Quiz jest teraz bez autora."
+msgstr "The quiz has no author now."
 
 #~ msgid "Nie udało się zapisać tematów. Spróbuj ponownie."
 #~ msgstr "Could not save the topics. Try again."
@@ -125,11 +134,17 @@ msgstr "Reject"
 msgid "Nie ma takiego quizu"
 msgstr "There is no such quiz"
 
+msgid "Autor:"
+msgstr "Author:"
+
+msgid "Autor ustawiony."
+msgstr "Author set."
+
 msgid "Tego adresu nie można użyć: {addresses}. Wybierz inny."
 msgstr "This address cannot be used: {addresses}. Choose another one."
 
-msgid "Przypisz autora"
-msgstr "Assign an author"
+#~ msgid "Przypisz autora"
+#~ msgstr "Assign an author"
 
 msgid "Quiz odrzucony. Autor zobaczy powód."
 msgstr "Quiz rejected. The author will see the reason."
@@ -143,6 +158,9 @@ msgstr "Addresses"
 
 msgid "Inny quiz ma już ten adres. Wybierz inny."
 msgstr "Another quiz already has this address. Choose another one."
+
+msgid "Bez autora"
+msgstr "No author"
 
 msgid "Dodaj adres"
 msgstr "Add address"

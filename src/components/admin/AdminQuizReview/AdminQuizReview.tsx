@@ -29,6 +29,7 @@ export const AdminQuizReview = ({
   onOpen,
   onOpenInEditor,
   isOpeningInEditor,
+  owner,
   onToggleTag,
 }: AdminQuizReviewProps) => {
   const { t } = useLingui();
@@ -72,6 +73,7 @@ export const AdminQuizReview = ({
         onOpen={onOpen}
         onOpenInEditor={onOpenInEditor}
         isOpeningInEditor={isOpeningInEditor}
+        owner={owner}
       />
       {notice && <AdminQuizNotice notice={notice} />}
       <AdminQuizTags

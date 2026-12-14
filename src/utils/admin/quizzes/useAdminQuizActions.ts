@@ -23,7 +23,7 @@ export interface AdminQuizRequests {
   ) => Promise<SurveyStatusChangeOutcome>;
   setOwner: (
     surveyId: string,
-    accountId: string,
+    accountId: string | null,
     reason: string,
   ) => Promise<SurveyOwnerOutcome>;
 }
@@ -44,11 +44,13 @@ const REQUESTS: AdminQuizRequests = {
 export const useAdminQuizActions = ({
   surveyId,
   onChanged,
+  onOwnerChanged,
   onConflict,
   requests = REQUESTS,
 }: {
   surveyId: string;
   onChanged: (change: SurveyStatusChange) => void;
+  onOwnerChanged?: (ownerAccountId: string | undefined) => void;
   onConflict: () => void;
   requests?: AdminQuizRequests;
 }) => {
@@ -108,7 +110,8 @@ export const useAdminQuizActions = ({
     onChanged(outcome.change);
   };
 
-  const assignOwner = async (accountId: string, reason: string) => {
+  // An account, or null for no owner.
+  const assignOwner = async (accountId: string | null, reason: string) => {
     begin();
 
     const outcome = await requests.setOwner(surveyId, accountId, reason.trim());
@@ -117,7 +120,8 @@ export const useAdminQuizActions = ({
 
     end();
     close();
-    setNotice("owner");
+    setNotice(accountId === null ? "owner-cleared" : "owner");
+    onOwnerChanged?.(accountId ?? undefined);
   };
 
   return {

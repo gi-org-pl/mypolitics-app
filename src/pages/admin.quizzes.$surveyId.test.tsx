@@ -10,6 +10,7 @@ import { useAdminQuizActions } from "@/utils/admin/quizzes/useAdminQuizActions";
 import { useAdminQuizSlugs } from "@/utils/admin/quizzes/useAdminQuizSlugs";
 import { useAdminQuizTags } from "@/utils/admin/quizzes/useAdminQuizTags";
 import { useHeroElsewhere } from "@/utils/admin/quizzes/useHeroElsewhere";
+import { useQuizOwner } from "@/utils/admin/quizzes/useQuizOwner";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
 
@@ -20,6 +21,7 @@ vi.mock("@/utils/admin/quizzes/useAdminQuizActions");
 vi.mock("@/utils/admin/quizzes/useAdminQuizTags");
 vi.mock("@/utils/admin/quizzes/useAdminQuizSlugs");
 vi.mock("@/utils/admin/quizzes/useHeroElsewhere");
+vi.mock("@/utils/admin/quizzes/useQuizOwner");
 
 const quiz = {
   state: {
@@ -31,9 +33,11 @@ const quiz = {
       slugs: ["woda"],
     },
     tags: ["history"],
+    ownerAccountId: "acc-1",
   },
   reload: vi.fn(),
   applyChange: vi.fn(),
+  applyOwner: vi.fn(),
 };
 
 const actions = (dialog?: "approve" | "owner") => ({
@@ -94,6 +98,14 @@ describe("the /admin/quizzes/:surveyId page", () => {
     vi.mocked(useAdminQuizTags).mockReturnValue(tags);
     vi.mocked(useAdminQuizSlugs).mockReturnValue(slugs);
     vi.mocked(useHeroElsewhere).mockReturnValue([]);
+    vi.mocked(useQuizOwner).mockReturnValue({
+      kind: "account",
+      account: {
+        id: "acc-1",
+        email: "jan.kowalski@example.com",
+        name: "Jan Kowalski",
+      },
+    });
   });
 
   describe("given a quiz in review", () => {
@@ -107,6 +119,7 @@ describe("the /admin/quizzes/:surveyId page", () => {
       expect(useAdminQuizActions).toHaveBeenCalledWith({
         surveyId: "s1",
         onChanged: quiz.applyChange,
+        onOwnerChanged: quiz.applyOwner,
         onConflict: quiz.reload,
       });
 
@@ -114,8 +127,22 @@ describe("the /admin/quizzes/:surveyId page", () => {
 
       expect(current.open).toHaveBeenCalledWith("approve");
       expect(
-        screen.getByRole("button", { name: "Przypisz autora" }),
+        screen.getByRole("button", { name: "Ustaw autora" }),
       ).toBeInTheDocument();
+    });
+  });
+
+  describe("given an admin", () => {
+    it("shows who the author is, with a link to the account", () => {
+      vi.mocked(useAdminQuizActions).mockReturnValue(actions());
+      renderAt("/admin/quizzes/s1");
+
+      expect(useQuizOwner).toHaveBeenLastCalledWith({
+        ownerAccountId: "acc-1",
+      });
+      expect(
+        screen.getByRole("link", { name: "Jan Kowalski" }),
+      ).toHaveAttribute("href", "/admin/accounts/acc-1");
     });
   });
 
@@ -196,11 +223,12 @@ describe("the /admin/quizzes/:surveyId page", () => {
       renderAt("/admin/quizzes/s1", REVIEWER);
 
       expect(screen.getByRole("button", { name: "Opublikuj" })).toBeTruthy();
+      expect(useQuizOwner).toHaveBeenLastCalledWith(undefined);
       expect(
-        screen.queryByRole("button", { name: "Przypisz autora" }),
+        screen.queryByRole("button", { name: "Ustaw autora" }),
       ).not.toBeInTheDocument();
       expect(
-        screen.queryByText("Przypisz", { selector: "button" }),
+        screen.queryByText("Ustaw", { selector: "button" }),
       ).not.toBeInTheDocument();
     });
   });
@@ -223,11 +251,22 @@ describe("the /admin/quizzes/:surveyId page", () => {
   });
 
   describe("given the owner dialog open", () => {
-    it("shows it", () => {
-      vi.mocked(useAdminQuizActions).mockReturnValue(actions("owner"));
+    it("shows it, with no author as a choice for a quiz that has one, and sends that choice", () => {
+      const current = actions("owner");
+
+      vi.mocked(useAdminQuizActions).mockReturnValue(current);
       renderAt("/admin/quizzes/s1");
 
-      expect(screen.getByText("Przypisz", { selector: "button" })).toBeTruthy();
+      expect(screen.getByText("Ustaw", { selector: "button" })).toBeTruthy();
+      fireEvent.click(
+        screen.getAllByRole("button", { name: "Bez autora" }).at(-1) as Element,
+      );
+      fireEvent.change(screen.getByRole("textbox", { name: "Powód" }), {
+        target: { value: "Zwrot autorowi." },
+      });
+      fireEvent.click(screen.getByText("Ustaw", { selector: "button" }));
+
+      expect(current.assignOwner).toHaveBeenCalledWith(null, "Zwrot autorowi.");
     });
   });
 
