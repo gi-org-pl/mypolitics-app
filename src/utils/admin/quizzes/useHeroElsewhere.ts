@@ -33,9 +33,10 @@ const readHeroQuizzes = async (
 
 // The published quizzes other than this one that are tagged hero, with
 // titles in the language of the page, for the review to say which quiz the
-// home page shows in its hero. Read once per language; none while it is
-// read or when the reading fails - the note is then left out, the tag can
-// still be set.
+// home page shows in its hero. Read again for every quiz opened and every
+// language, so that a hero changed on another quiz shows on coming back;
+// none while it is read or when the reading fails - the note is then left
+// out and the tag can still be set, as the hero row is only a warning.
 export const useHeroElsewhere = (
   surveyId: string,
   language: string,
@@ -44,17 +45,20 @@ export const useHeroElsewhere = (
     signal: AbortSignal,
   ) => Promise<AdminSurvey[]> = readHeroQuizzes,
 ): AdminSurvey[] => {
-  const [read, setRead] = useState<AdminSurvey[]>([]);
+  const [read, setRead] = useState<{ key: string; quizzes: AdminSurvey[] }>();
+  const key = JSON.stringify([surveyId, language]);
 
   useEffect(() => {
     const controller = new AbortController();
 
     load(language, controller.signal).then((quizzes) => {
-      if (!controller.signal.aborted) setRead(quizzes);
+      if (!controller.signal.aborted) setRead({ key, quizzes });
     });
 
     return () => controller.abort();
-  }, [load, language]);
+  }, [load, key, language]);
 
-  return read.filter(({ id }) => id !== surveyId);
+  return read?.key === key
+    ? read.quizzes.filter(({ id }) => id !== surveyId)
+    : [];
 };

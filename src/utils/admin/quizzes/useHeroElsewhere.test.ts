@@ -69,6 +69,32 @@ describe("useHeroElsewhere()", () => {
     });
   });
 
+  describe("given another quiz opened", () => {
+    it("reads them again and shows none of the last reading meanwhile", async () => {
+      const load = vi
+        .fn<Load>()
+        .mockResolvedValueOnce([
+          {
+            id: "quiz-identity",
+            title: "Quiz Tożsamościowy",
+            status: "PUBLISHED",
+          },
+        ])
+        .mockReturnValueOnce(new Promise(() => {}));
+      const { result, rerender } = renderHook(
+        ({ surveyId }) => useHeroElsewhere(surveyId, "pl", load),
+        { initialProps: { surveyId: "quiz-water" } },
+      );
+
+      await waitFor(() => expect(result.current).toHaveLength(1));
+
+      rerender({ surveyId: "quiz-identity" });
+
+      expect(load).toHaveBeenCalledTimes(2);
+      expect(result.current).toEqual([]);
+    });
+  });
+
   describe("given another language", () => {
     it("reads the titles again in it", async () => {
       const load = vi.fn<Load>().mockResolvedValue([]);
