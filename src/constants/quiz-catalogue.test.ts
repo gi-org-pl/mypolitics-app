@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { HOME_FEATURED_QUIZ_SLUG } from "./home";
 import { QUIZ_CATALOGUE } from "./quiz-catalogue";
 import { QUIZ_CATALOGUE_DATA } from "./quiz-catalogue-data";
 import { QUIZ_SPECIAL_TAGS, QUIZ_TAGS } from "./quiz-tags";
@@ -41,9 +42,28 @@ describe("QUIZ_CATALOGUE", () => {
       ).toEqual(["prezydencki2025", "polskie-lata-90"]);
     });
 
-    it("uses only special tags of the dictionary", () => {
+    it("lists every quiz", () => {
+      expect(
+        QUIZ_CATALOGUE.filter(
+          (quiz) => !quiz.specialTags?.includes("listing"),
+        ).map(({ slug }) => slug),
+      ).toEqual([]);
+    });
+
+    it("puts one quiz in the hero, the one the home page shows", () => {
+      expect(
+        QUIZ_CATALOGUE.filter((quiz) => quiz.specialTags?.includes("hero")).map(
+          ({ slug }) => slug,
+        ),
+      ).toEqual([HOME_FEATURED_QUIZ_SLUG]);
+    });
+
+    it("uses only special tags of the dictionary, once each", () => {
       for (const quiz of QUIZ_CATALOGUE) {
-        for (const tag of quiz.specialTags ?? []) {
+        const specialTags = quiz.specialTags ?? [];
+
+        expect(new Set(specialTags).size).toBe(specialTags.length);
+        for (const tag of specialTags) {
           expect(QUIZ_SPECIAL_TAGS).toHaveProperty([tag]);
         }
       }

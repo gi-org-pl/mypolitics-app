@@ -13,7 +13,8 @@ import { AdminQuizSlugs } from "./AdminQuizSlugs/AdminQuizSlugs";
 import { AdminQuizTags } from "./AdminQuizTags/AdminQuizTags";
 
 // The review of one quiz (/admin/quizzes/:id): its header with the moves
-// its status allows, what the last step did, its topics, set with a press,
+// its status allows, what the last step did, its topics and special tags,
+// set with a press,
 // its addresses, and the quiz as a taker would meet it, read-only. Grey blocks while it is read, a retry when it could
 // not be, a way back when there is no such quiz.
 export const AdminQuizReview = ({
@@ -22,6 +23,7 @@ export const AdminQuizReview = ({
   canAssignOwner,
   tags,
   tagsFailure,
+  heroElsewhere,
   slugs,
   onRetry,
   onOpen,
@@ -74,7 +76,12 @@ export const AdminQuizReview = ({
         owner={owner}
       />
       {notice && <AdminQuizNotice notice={notice} />}
-      <AdminQuizTags tags={tags} failure={tagsFailure} onToggle={onToggleTag} />
+      <AdminQuizTags
+        tags={tags}
+        failure={tagsFailure}
+        heroElsewhere={heroElsewhere}
+        onToggle={onToggleTag}
+      />
       <AdminQuizSlugs {...slugs} title={state.details.survey.name} />
       <AdminQuizOutline
         survey={state.details.survey}

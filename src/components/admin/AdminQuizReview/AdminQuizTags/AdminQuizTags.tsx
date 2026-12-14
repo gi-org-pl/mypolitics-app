@@ -4,46 +4,59 @@ import { useId } from "react";
 import { ToggleChip } from "@/components/shared/ToggleChip/ToggleChip";
 
 import { AdminDialogFailure } from "../../AdminDialogFailure/AdminDialogFailure";
+import { AdminQuizSpecialTags } from "./AdminQuizSpecialTags/AdminQuizSpecialTags";
 import type { AdminQuizTagsProps } from "./AdminQuizTags.types";
+import { toAdminSpecialTags } from "./utils/toAdminSpecialTags";
 import { toAdminTagChips } from "./utils/toAdminTagChips";
 
-// The topics of the quiz in its review: every tag of the dictionary as a
-// chip that is pressed while the quiz has it, then the quiz's tags the
-// dictionary does not know, by their stored text. A press saves at once;
-// why a save failed shows under the chips.
+// The tags of the quiz in its review, in two groups: the topics - every
+// topic of the dictionary as a chip that is pressed while the quiz has it,
+// then the quiz's tags the dictionary does not know, by their stored text -
+// and the special tags, each a switch beside its picture. A press saves at
+// once; why a save failed shows under both groups.
 export const AdminQuizTags = ({
   tags,
   failure,
+  heroElsewhere = [],
   onToggle,
 }: AdminQuizTagsProps) => {
   const { t, i18n } = useLingui();
   const headingId = useId();
 
   return (
-    <section aria-labelledby={headingId} className="flex flex-col gap-3">
-      <h3 id={headingId} className="text-lg leading-6 font-bold">
-        {t`Tematy`}
-      </h3>
-      <div
-        role="group"
-        aria-labelledby={headingId}
-        className="flex flex-wrap gap-2"
-      >
-        {toAdminTagChips(tags).map(({ value, label, isChosen, isDisabled }) => (
-          <ToggleChip
-            key={value}
-            label={label ? i18n._(label) : value}
-            isChosen={isChosen}
-            isDisabled={isDisabled}
-            onClick={() => onToggle(value)}
-          />
-        ))}
-      </div>
+    <div className="flex flex-col gap-6">
+      <section aria-labelledby={headingId} className="flex flex-col gap-3">
+        <h3 id={headingId} className="text-lg leading-6 font-bold">
+          {t`Tematy`}
+        </h3>
+        <div
+          role="group"
+          aria-labelledby={headingId}
+          className="flex flex-wrap gap-2"
+        >
+          {toAdminTagChips(tags).map(
+            ({ value, label, isChosen, isDisabled }) => (
+              <ToggleChip
+                key={value}
+                label={label ? i18n._(label) : value}
+                isChosen={isChosen}
+                isDisabled={isDisabled}
+                onClick={() => onToggle(value)}
+              />
+            ),
+          )}
+        </div>
+      </section>
+      <AdminQuizSpecialTags
+        specialTags={toAdminSpecialTags(tags)}
+        heroElsewhere={heroElsewhere}
+        onToggle={onToggle}
+      />
       {failure && (
         <AdminDialogFailure
-          text={t`Nie udało się zapisać tematów. Spróbuj ponownie.`}
+          text={t`Nie udało się zapisać tagów. Spróbuj ponownie.`}
         />
       )}
-    </section>
+    </div>
   );
 };

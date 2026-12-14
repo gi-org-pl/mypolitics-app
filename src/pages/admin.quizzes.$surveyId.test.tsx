@@ -9,6 +9,7 @@ import { useAdminQuiz } from "@/utils/admin/quizzes/useAdminQuiz";
 import { useAdminQuizActions } from "@/utils/admin/quizzes/useAdminQuizActions";
 import { useAdminQuizSlugs } from "@/utils/admin/quizzes/useAdminQuizSlugs";
 import { useAdminQuizTags } from "@/utils/admin/quizzes/useAdminQuizTags";
+import { useHeroElsewhere } from "@/utils/admin/quizzes/useHeroElsewhere";
 import { useQuizOwner } from "@/utils/admin/quizzes/useQuizOwner";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
@@ -19,6 +20,7 @@ vi.mock("@/utils/admin/quizzes/useAdminQuiz");
 vi.mock("@/utils/admin/quizzes/useAdminQuizActions");
 vi.mock("@/utils/admin/quizzes/useAdminQuizTags");
 vi.mock("@/utils/admin/quizzes/useAdminQuizSlugs");
+vi.mock("@/utils/admin/quizzes/useHeroElsewhere");
 vi.mock("@/utils/admin/quizzes/useQuizOwner");
 
 const quiz = {
@@ -95,6 +97,7 @@ describe("the /admin/quizzes/:surveyId page", () => {
     vi.mocked(useAdminQuiz).mockReturnValue(quiz);
     vi.mocked(useAdminQuizTags).mockReturnValue(tags);
     vi.mocked(useAdminQuizSlugs).mockReturnValue(slugs);
+    vi.mocked(useHeroElsewhere).mockReturnValue([]);
     vi.mocked(useQuizOwner).mockReturnValue({
       kind: "account",
       account: {
@@ -153,6 +156,19 @@ describe("the /admin/quizzes/:surveyId page", () => {
       fireEvent.click(screen.getByRole("button", { name: "Rozrywka" }));
 
       expect(tags.toggle).toHaveBeenCalledWith("entertainment");
+    });
+
+    it("names the quiz tagged hero elsewhere, read in the language of the page", () => {
+      vi.mocked(useAdminQuizActions).mockReturnValue(actions());
+      vi.mocked(useHeroElsewhere).mockReturnValue([
+        { id: "s2", title: "Quiz Tożsamościowy", status: "PUBLISHED" },
+      ]);
+      renderAt("/admin/quizzes/s1", REVIEWER);
+
+      expect(useHeroElsewhere).toHaveBeenCalledWith("s1", "pl");
+      expect(
+        screen.getByRole("link", { name: "Quiz Tożsamościowy" }),
+      ).toHaveAttribute("href", "/admin/quizzes/s2");
     });
   });
 

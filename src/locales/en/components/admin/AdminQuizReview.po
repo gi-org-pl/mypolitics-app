@@ -10,6 +10,9 @@ msgstr ""
 msgid "Opublikuj"
 msgstr "Publish"
 
+msgid "Głównym quizem jest teraz {links}."
+msgstr "The main quiz is now {links}."
+
 msgid "Pod tym adresem jest już quiz myPolitics."
 msgstr "A myPolitics quiz already uses this address."
 
@@ -100,15 +103,21 @@ msgstr "A quiz can have at most {MAX_QUIZ_SLUGS} addresses."
 msgid "Quiz jest teraz bez autora."
 msgstr "The quiz has no author now."
 
-msgid "Nie udało się zapisać tematów. Spróbuj ponownie."
-msgstr "Could not save the topics. Try again."
+#~ msgid "Nie udało się zapisać tematów. Spróbuj ponownie."
+#~ msgstr "Could not save the topics. Try again."
 
 msgid "Wczytujemy quiz"
 msgstr "Loading the quiz"
 
+msgid "Tagi specjalne"
+msgstr "Special tags"
+
 #. placeholder {0}: survey.axes.length
 msgid "Osie ({0})"
 msgstr "Axes ({0})"
+
+msgid "Nie udało się zapisać tagów. Spróbuj ponownie."
+msgstr "The tags could not be saved. Try again."
 
 msgid "Usuń z publikacji"
 msgstr "Remove from publication"
@@ -155,3 +164,6 @@ msgstr "No author"
 
 msgid "Dodaj adres"
 msgstr "Add address"
+
+msgid "Głównym quizem jest też {links}. Strona główna pokaże tylko jeden."
+msgstr "{links} is also the main quiz. The home page shows only one."

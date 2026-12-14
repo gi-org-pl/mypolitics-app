@@ -27,4 +27,27 @@ describe("<AdminQuizRow />", () => {
     expect(link).toHaveTextContent("Quiz o klimacie");
     expect(link).toHaveTextContent("Czeka na sprawdzenie");
   });
+
+  it("shows the quiz's special tags beside its status, not its topics", () => {
+    renderWithI18n(
+      <MemoryRouter>
+        <ul>
+          <AdminQuizRow
+            survey={{
+              id: "q1",
+              title: "Quiz Tożsamościowy",
+              status: "PUBLISHED",
+              tags: ["politics", "listing", "hero"],
+            }}
+          />
+        </ul>
+      </MemoryRouter>,
+    );
+
+    const link = screen.getByRole("link");
+    expect(link).toHaveTextContent("Główny quiz");
+    expect(link).toHaveTextContent("Na liście");
+    expect(link).not.toHaveTextContent("Wyróżnione");
+    expect(link).not.toHaveTextContent("Polityka");
+  });
 });
