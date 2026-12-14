@@ -117,6 +117,50 @@ test.describe("Feature: The review of a quiz", () => {
     });
   });
 
+  test("Scenario: A reviewer makes a quiz the main quiz while another one is", async ({
+    page,
+  }) => {
+    let saves: unknown[] = [];
+    const hero = ADMIN_SURVEYS.find(({ status }) => status === "PUBLISHED");
+    const surveys = ADMIN_SURVEYS.map((survey) =>
+      survey === hero ? { ...survey, tags: ["politics", "hero"] } : survey,
+    );
+
+    await test.step("Given a quiz in review open in the panel, and a published quiz that is the main quiz", async () => {
+      await mockAdminApi(page, undefined, surveys);
+      await mockAdminQuizApi(page, WAITING.id);
+      saves = await mockAdminQuizTagsApi(page, WAITING.id);
+      await page.goto(`/admin/quizzes/${WAITING.id}`);
+      await expect(page.getByText("Czeka na sprawdzenie")).toBeVisible();
+    });
+
+    const special = page.getByRole("region", { name: "Tagi specjalne" });
+    const toggle = special.getByRole("switch", { name: "Główny quiz" });
+
+    await test.step("Then the special tags are switches apart from the topics, and the main quiz is named", async () => {
+      await expect(
+        page
+          .getByRole("group", { name: "Tematy" })
+          .getByRole("button", { name: "Główny quiz" }),
+      ).toHaveCount(0);
+      await expect(toggle).toHaveAccessibleDescription(
+        `Głównym quizem jest teraz ${hero?.title}.`,
+      );
+    });
+
+    await test.step("When they switch the main quiz on", async () => {
+      await toggle.click();
+    });
+
+    await test.step("Then the API keeps the tag and the panel says the home page shows one", async () => {
+      await expect(toggle).toBeChecked();
+      await expect.poll(() => saves.at(-1)).toEqual({ tags: ["hero"] });
+      await expect(toggle).toHaveAccessibleDescription(
+        `Głównym quizem jest też ${hero?.title}. Strona główna pokaże tylko jeden.`,
+      );
+    });
+  });
+
   test("Scenario: A reviewer gives a quiz its address", async ({ page }) => {
     let saves: unknown[] = [];
 
