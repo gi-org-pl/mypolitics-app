@@ -279,14 +279,14 @@ published before.
 
 ## Open points (owner and API owner)
 
-- **Key/value lists vs fields (blocking for pull request B).** The proposal above follows the shape result
+- **Key/value lists vs fields (blocking for proposal 3, the key/value lists).** The proposal above follows the shape result
   sections already have. The alternative is a field per key (`slogan`, `website`, `nameForms`, ...), which costs
   an API release for every new editor setting.
 - **Orientation kind:** `config` `kind` (no API change per kind) or new `OrientationType` values (an API release
   per kind).
 - **Per-orientation weights of one answer:** the editor lets one answer weigh differently for each orientation;
   the API holds one weight per answer and the calculator reads it. Changing that needs the calculator's owners.
-- **Axis texts in other languages:** translated `copies` (pull request B) or translated `name` and `description`
+- **Axis texts in other languages:** translated `copies` (proposal 3) or translated `name` and `description`
   fields (a breaking retype, which the API's rules forbid without a major version).
 - **The round-trip script:** commit it as a test next to the bundle export (it needs the API's DTO classes, so
   the validation half stays outside this repository), or keep it as a one-off.
