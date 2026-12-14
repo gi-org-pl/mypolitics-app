@@ -26,6 +26,8 @@ export const FILE_ERROR_MESSAGES: Record<DraftImportError, MessageDescriptor> =
     "source-changed": UNREADABLE,
     "languages-changed": UNREADABLE,
     "in-use": UNREADABLE,
+    "not-ready": UNREADABLE,
+    "account-conflict": UNREADABLE,
   };
 
 // The start of a draft file, as a hint of what to paste; code, not words.

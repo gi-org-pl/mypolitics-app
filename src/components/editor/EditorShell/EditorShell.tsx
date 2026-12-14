@@ -51,7 +51,9 @@ export const EditorShell = ({ panels }: EditorShellProps) => {
               quizStatus={shell.draft.status}
               isReady={shell.isReady}
               error={shell.error}
+              accountStatus={shell.accountStatus}
               onRetry={shell.retry}
+              onRetryAccount={shell.retryAccount}
               onExport={shell.exportDraft}
             />
           </div>
@@ -86,7 +88,9 @@ export const EditorShell = ({ panels }: EditorShellProps) => {
         note={shell.draft.review?.note}
         moderationPath={shell.moderationPath}
       />
-      <EditorLocalNotice onExport={shell.exportDraft} />
+      {shell.accountStatus === "off" && (
+        <EditorLocalNotice onExport={shell.exportDraft} />
+      )}
       <EditorTabs
         tab={shell.tab}
         counts={shell.counts}
@@ -104,6 +108,8 @@ export const EditorShell = ({ panels }: EditorShellProps) => {
       </div>
       <EditorConflictModal
         isOpen={shell.saveStatus === "conflict"}
+        isFromAccount={shell.error === "account-conflict"}
+        isReloadFailed={shell.isReloadFailed}
         onReload={shell.reload}
         onExport={shell.exportDraft}
       />

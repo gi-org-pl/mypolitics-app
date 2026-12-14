@@ -50,9 +50,12 @@ const setup = (orientationId?: string, draft = createTestDraft()) => {
         value={{
           draft: shown,
           status: "saved",
+          accountStatus: "off",
+          retryAccount: () => undefined,
+          reviewProblems: [],
           apply,
           saveNow: async () => true,
-          reload: async () => undefined,
+          reload: async () => true,
           requestReview: async () => true,
           withdraw: async () => true,
           publishNewVersion: async () => ({ ok: false, error: "remote" }),

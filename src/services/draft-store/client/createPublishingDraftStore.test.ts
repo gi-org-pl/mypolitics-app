@@ -1,6 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { PUBLICATION_STATUS_TIMEOUT_MS } from "@/constants/draft-store";
+import {
+  ACCOUNT_PULL_TIMEOUT_MS,
+  PUBLICATION_STATUS_TIMEOUT_MS,
+} from "@/constants/draft-store";
 import type {
   DraftRemote,
   PublicationLink,
@@ -8,6 +11,7 @@ import type {
   RemoteError,
   RemoteResult,
   RemoteStatus,
+  SurveyPayload,
 } from "@/types/survey-publish";
 import {
   createTestDraft,
@@ -29,6 +33,24 @@ const link = (overrides: Partial<PublicationLink> = {}): PublicationLink => ({
   orphanedSurveyIds: [],
   ...overrides,
 });
+
+// What a copy was last written with; its content does not matter here.
+const SENT: SurveyPayload = {
+  fields: {
+    title: { pl: "Tytuł" },
+    description: { pl: "Tytuł" },
+    type: "COMMUNITY",
+    isPublic: false,
+    averageFinishTime: 1,
+    supportedLanguages: ["pl"],
+    defaultLanguage: "pl",
+  },
+  categories: [],
+  orientations: [],
+  questions: [],
+  axes: [],
+  sections: [],
+};
 
 const createLinks = () => {
   const map = new Map<string, PublicationLink>();
@@ -55,6 +77,9 @@ const createRemote = () => ({
     .mockResolvedValue({ ok: true, value: undefined }),
   versionTarget: vi.fn<DraftRemote["versionTarget"]>(),
   publishVersion: vi.fn<DraftRemote["publishVersion"]>(),
+  save: vi.fn<DraftRemote["save"]>(),
+  inspect: vi.fn<DraftRemote["inspect"]>().mockResolvedValue(undefined),
+  read: vi.fn<DraftRemote["read"]>(),
 });
 
 const failure = (
@@ -117,7 +142,7 @@ describe("createPublishingDraftStore()", () => {
         expect.objectContaining({ id: DRAFT_ID }),
         undefined,
       );
-      expect(map.get(DRAFT_ID)).toBe(copy);
+      expect(map.get(DRAFT_ID)).toEqual({ ...copy, syncedRevision: 0 });
       expect(await loadStatus(local)).toBe("in_review");
     });
 
@@ -228,7 +253,7 @@ describe("createPublishingDraftStore()", () => {
       const result = await store.requestReview(DRAFT_ID, 0);
 
       expect(result).toMatchObject({ ok: false, error: "conflict" });
-      expect(map.get(DRAFT_ID)).toBe(copy);
+      expect(map.get(DRAFT_ID)).toEqual({ ...copy, syncedRevision: 0 });
     });
   });
 
@@ -249,7 +274,7 @@ describe("createPublishingDraftStore()", () => {
         expect.objectContaining({ id: DRAFT_ID }),
         back,
       );
-      expect(map.get(DRAFT_ID)).toBe(sent);
+      expect(map.get(DRAFT_ID)).toEqual({ ...sent, syncedRevision: 0 });
       expect(await loadStatus(local)).toBe("in_review");
     });
 
@@ -986,6 +1011,405 @@ describe("createPublishingDraftStore()", () => {
       expect(store.create).toBe(local.create);
       expect(store.save).toBe(local.save);
       expect(store.subscribe).toBe(local.subscribe);
+    });
+  });
+
+  describe("createLinked() given a survey the account can read", () => {
+    it("remembers what the account holds and that it has the draft", async () => {
+      const { local, links, map } = createLinksAndLocal();
+      const remote = createRemote();
+      remote.inspect.mockResolvedValue({ status: "draft", fingerprint: "f1" });
+      const store = createPublishingDraftStore(local, remote, links);
+
+      await store.createLinked?.(
+        { ...createTestDraft(), id: "d-new" },
+        "s-new",
+      );
+
+      expect(remote.inspect).toHaveBeenCalledWith("s-new");
+      expect(map.get("d-new")).toMatchObject({
+        syncedRevision: 0,
+        fingerprint: "f1",
+      });
+    });
+  });
+
+  describe("requestReview() given a quiz the API finds incomplete", () => {
+    it("keeps the draft, remembers the copy and gives the problems in the draft's terms", async () => {
+      const { store, local, remote, map } = await setup();
+      const copy = link({
+        status: "draft",
+        sent: null,
+        questionIds: { "draft-q": "api-q" },
+      });
+      remote.publish.mockResolvedValue({
+        ok: false,
+        error: "not-ready",
+        link: copy,
+        problems: [
+          { code: "missing_translation", path: "questions.api-q.text.en" },
+        ],
+      });
+
+      await expect(store.requestReview(DRAFT_ID, 0)).resolves.toEqual({
+        ok: false,
+        error: "not-ready",
+        problems: [
+          {
+            code: "missing_translation",
+            entity: "question",
+            entityId: "draft-q",
+            field: "text",
+          },
+        ],
+      });
+      expect(map.get(DRAFT_ID)).toEqual({ ...copy, syncedRevision: 0 });
+      expect(await loadStatus(local)).toBe("draft");
+    });
+  });
+
+  describe("readAccountSync()", () => {
+    it("is pending for a draft made here and never changed, off for one kept here from before", async () => {
+      const { store, local } = await setup();
+
+      await expect(store.readAccountSync?.(DRAFT_ID)).resolves.toBe("pending");
+
+      await local.save(createTestDraft(), 0);
+
+      await expect(store.readAccountSync?.(DRAFT_ID)).resolves.toBe("off");
+    });
+
+    it("is off for a copy sent before the account kept drafts, until its next change", async () => {
+      const { store, map } = await setup();
+      map.set(DRAFT_ID, link({ status: "draft", sent: SENT }));
+
+      await expect(store.readAccountSync?.(DRAFT_ID)).resolves.toBe("off");
+    });
+
+    it("is saved while the account has every change, pending after another", async () => {
+      const { store, local, map } = await setup();
+      map.set(
+        DRAFT_ID,
+        link({ status: "draft", sent: SENT, syncedRevision: 0 }),
+      );
+
+      await expect(store.readAccountSync?.(DRAFT_ID)).resolves.toBe("saved");
+
+      await local.save(createTestDraft(), 0);
+
+      await expect(store.readAccountSync?.(DRAFT_ID)).resolves.toBe("pending");
+    });
+
+    it.each(["in_review", "approved", "rejected"] as const)(
+      "is off for a copy that is %s",
+      async (status) => {
+        const { store, map } = await setup();
+        map.set(DRAFT_ID, link({ status, sent: SENT, syncedRevision: 0 }));
+
+        await expect(store.readAccountSync?.(DRAFT_ID)).resolves.toBe("off");
+      },
+    );
+
+    it("is off for a draft waiting for review, or one that is not there", async () => {
+      const { store } = await setup({ isSent: true });
+
+      await expect(store.readAccountSync?.(DRAFT_ID)).resolves.toBe("off");
+      await expect(store.readAccountSync?.("missing")).resolves.toBe("off");
+    });
+  });
+
+  describe("syncToAccount()", () => {
+    const saved = (overrides: Partial<PublicationLink> = {}) =>
+      link({ status: "draft", sent: SENT, fingerprint: "f1", ...overrides });
+
+    it("writes a first copy and remembers it with the revision it has", async () => {
+      const { store, remote, map } = await setup();
+      remote.save.mockResolvedValue({ ok: true, value: saved() });
+
+      await expect(store.syncToAccount?.(DRAFT_ID)).resolves.toBe("saved");
+      expect(remote.save).toHaveBeenCalledWith(
+        expect.objectContaining({ id: DRAFT_ID }),
+        undefined,
+      );
+      expect(map.get(DRAFT_ID)).toEqual({ ...saved(), syncedRevision: 0 });
+    });
+
+    it("asks nothing when the account has every change", async () => {
+      const { store, remote, map } = await setup();
+      map.set(DRAFT_ID, saved({ syncedRevision: 0 }));
+
+      await expect(store.syncToAccount?.(DRAFT_ID)).resolves.toBe("saved");
+      expect(remote.inspect).not.toHaveBeenCalled();
+      expect(remote.save).not.toHaveBeenCalled();
+    });
+
+    it("updates a copy nobody else changed", async () => {
+      const { store, local, remote, map } = await setup();
+      const known = saved({ syncedRevision: 0 });
+      map.set(DRAFT_ID, known);
+      await local.save(createTestDraft(), 0);
+      remote.inspect.mockResolvedValue({ status: "draft", fingerprint: "f1" });
+      remote.save.mockResolvedValue({
+        ok: true,
+        value: saved({ fingerprint: "f2" }),
+      });
+
+      await expect(store.syncToAccount?.(DRAFT_ID)).resolves.toBe("saved");
+      expect(remote.save).toHaveBeenCalledWith(expect.anything(), known);
+      expect(map.get(DRAFT_ID)).toMatchObject({
+        fingerprint: "f2",
+        syncedRevision: 1,
+      });
+    });
+
+    it.each([
+      ["changed by another device", { status: "draft", fingerprint: "f9" }],
+      [
+        "sent for review from another device",
+        { status: "in_review", fingerprint: "f1" },
+      ],
+    ] as const)("stops with a conflict over a copy %s", async (_, copy) => {
+      const { store, local, remote, map } = await setup();
+      map.set(DRAFT_ID, saved({ syncedRevision: 0 }));
+      await local.save(createTestDraft(), 0);
+      remote.inspect.mockResolvedValue(copy);
+
+      await expect(store.syncToAccount?.(DRAFT_ID)).resolves.toBe("conflict");
+      expect(remote.save).not.toHaveBeenCalled();
+    });
+
+    it.each([
+      ["signed-out", "off"],
+      ["forbidden", "off"],
+      ["language", "off"],
+      ["untitled", "off"],
+      ["unreachable", "offline"],
+      ["refused", "failed"],
+      ["in-use", "failed"],
+    ] as const)("names a write refused as %s %s", async (error, state) => {
+      const { store, remote } = await setup();
+      remote.save.mockResolvedValue(failure(error));
+
+      await expect(store.syncToAccount?.(DRAFT_ID)).resolves.toBe(state);
+    });
+
+    it("keeps what is left of a write that broke off", async () => {
+      const { store, remote, map } = await setup();
+      const left = link({ status: "draft", sent: null });
+      remote.save.mockResolvedValue(failure("unreachable", left));
+
+      await store.syncToAccount?.(DRAFT_ID);
+
+      expect(map.get(DRAFT_ID)).toBe(left);
+    });
+
+    it("deletes the draft copy a new survey replaced", async () => {
+      const { store, local, remote, map } = await setup();
+      const broken = link({
+        status: "draft",
+        sent: null,
+        surveyId: "s-old",
+      });
+      map.set(DRAFT_ID, broken);
+      await local.save(createTestDraft(), 0);
+      remote.save.mockResolvedValue({
+        ok: true,
+        value: saved({ surveyId: "s-new", orphanedSurveyIds: ["s-old"] }),
+      });
+
+      await store.syncToAccount?.(DRAFT_ID);
+
+      expect(remote.remove).toHaveBeenCalledWith(broken);
+      expect(map.get(DRAFT_ID)).toMatchObject({
+        surveyId: "s-new",
+        orphanedSurveyIds: [],
+      });
+    });
+
+    it("keeps a copy the review closed", async () => {
+      const { store, remote, map } = await setup();
+      map.set(DRAFT_ID, link({ status: "rejected", sent: SENT }));
+      remote.save.mockResolvedValue({
+        ok: true,
+        value: saved({ surveyId: "s-new", orphanedSurveyIds: ["s1"] }),
+      });
+
+      await store.syncToAccount?.(DRAFT_ID);
+
+      expect(remote.remove).not.toHaveBeenCalled();
+      expect(map.get(DRAFT_ID)).toMatchObject({ orphanedSurveyIds: ["s1"] });
+    });
+
+    it.each(["in_review", "approved", "replaced"] as const)(
+      "leaves a copy that is %s to the review",
+      async (status) => {
+        const { store, remote, map } = await setup();
+        map.set(DRAFT_ID, link({ status, sent: SENT }));
+
+        await expect(store.syncToAccount?.(DRAFT_ID)).resolves.toBe("off");
+        expect(remote.save).not.toHaveBeenCalled();
+      },
+    );
+
+    it("saves nothing of a draft waiting for review", async () => {
+      const { store, remote } = await setup({ isSent: true });
+
+      await expect(store.syncToAccount?.(DRAFT_ID)).resolves.toBe("off");
+      expect(remote.save).not.toHaveBeenCalled();
+    });
+
+    it("is failed when the write throws", async () => {
+      const { store, remote } = await setup();
+      remote.save.mockRejectedValue(new Error("boom"));
+
+      await expect(store.syncToAccount?.(DRAFT_ID)).resolves.toBe("failed");
+    });
+
+    it("never writes the copy of one draft twice at a time", async () => {
+      const { store, remote } = await setup();
+      let release: () => void = () => undefined;
+      remote.save.mockImplementationOnce(
+        () =>
+          new Promise((resolve) => {
+            release = () => resolve({ ok: true, value: saved() });
+          }),
+      );
+      remote.publish.mockResolvedValue({ ok: true, value: link() });
+
+      const syncing = store.syncToAccount?.(DRAFT_ID);
+      const sending = store.requestReview(DRAFT_ID, 0);
+      await vi.waitFor(() => expect(remote.save).toHaveBeenCalled());
+
+      expect(remote.publish).not.toHaveBeenCalled();
+
+      release();
+      await syncing;
+      await sending;
+
+      expect(remote.publish).toHaveBeenCalledWith(
+        expect.anything(),
+        expect.objectContaining({ surveyId: "s1", syncedRevision: 0 }),
+      );
+    });
+  });
+
+  describe("pullFromAccount()", () => {
+    const pulledContent = () => ({
+      ...createTestDraft(),
+      id: "s1",
+      copies: [{ key: "title", lang: "pl", value: "Z innego urządzenia" }],
+    });
+
+    const setupLinked = async (
+      copy: { status: PublicationLink["status"]; fingerprint: string } = {
+        status: "draft",
+        fingerprint: "f2",
+      },
+    ) => {
+      const created = await setup();
+      created.map.set(
+        DRAFT_ID,
+        link({
+          status: "draft",
+          sent: SENT,
+          fingerprint: "f1",
+          syncedRevision: 0,
+        }),
+      );
+      created.remote.inspect.mockResolvedValue(copy);
+      created.remote.read.mockResolvedValue({
+        ok: true,
+        value: pulledContent(),
+      });
+
+      return created;
+    };
+
+    it("takes the account's version another device made, keeping the draft's id", async () => {
+      const { store, local, map } = await setupLinked();
+
+      const pulled = await store.pullFromAccount?.(DRAFT_ID);
+
+      expect(pulled).toMatchObject({
+        id: DRAFT_ID,
+        revision: 1,
+        status: "draft",
+        copies: pulledContent().copies,
+      });
+      expect(await local.load(DRAFT_ID)).toMatchObject({
+        ok: true,
+        draft: { revision: 1 },
+      });
+      expect(map.get(DRAFT_ID)).toMatchObject({
+        draftId: DRAFT_ID,
+        surveyId: "s1",
+        fingerprint: "f2",
+        syncedRevision: 1,
+      });
+    });
+
+    it("makes the draft wait for review when another device sent it", async () => {
+      const { store, map } = await setupLinked({
+        status: "in_review",
+        fingerprint: "f1",
+      });
+
+      const pulled = await store.pullFromAccount?.(DRAFT_ID);
+
+      expect(pulled).toMatchObject({ status: "in_review", revision: 2 });
+      expect(map.get(DRAFT_ID)).toMatchObject({ status: "in_review" });
+    });
+
+    it("takes nothing when the copy is as this browser left it", async () => {
+      const { store, remote } = await setupLinked({
+        status: "draft",
+        fingerprint: "f1",
+      });
+
+      await expect(store.pullFromAccount?.(DRAFT_ID)).resolves.toBeUndefined();
+      expect(remote.read).not.toHaveBeenCalled();
+    });
+
+    it("takes nothing over changes the account lacks, unless forced", async () => {
+      const { store, local, remote } = await setupLinked();
+      await local.save(createTestDraft(), 0);
+
+      await expect(store.pullFromAccount?.(DRAFT_ID)).resolves.toBeUndefined();
+      expect(remote.read).not.toHaveBeenCalled();
+
+      await expect(
+        store.pullFromAccount?.(DRAFT_ID, true),
+      ).resolves.toMatchObject({ copies: pulledContent().copies });
+    });
+
+    it("does not hold up a draft that opens while the account's version is slow", async () => {
+      vi.useFakeTimers();
+      const { store, remote } = await setupLinked();
+      remote.read.mockReturnValue(new Promise(() => undefined));
+
+      const pulling = store.pullFromAccount?.(DRAFT_ID);
+      await vi.advanceTimersByTimeAsync(ACCOUNT_PULL_TIMEOUT_MS);
+
+      await expect(pulling).resolves.toBeUndefined();
+    });
+
+    it("takes nothing when the account cannot be read", async () => {
+      const { store, remote } = await setupLinked();
+      remote.read.mockResolvedValue(failure("unreachable"));
+
+      await expect(store.pullFromAccount?.(DRAFT_ID)).resolves.toBeUndefined();
+    });
+
+    it("takes nothing for a draft without a trusted copy", async () => {
+      const { store, map } = await setup();
+
+      await expect(store.pullFromAccount?.(DRAFT_ID)).resolves.toBeUndefined();
+
+      map.set(DRAFT_ID, link({ status: "draft", sent: null }));
+
+      await expect(
+        store.pullFromAccount?.(DRAFT_ID, true),
+      ).resolves.toBeUndefined();
     });
   });
 });

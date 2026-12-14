@@ -2,6 +2,7 @@ import { renderHook, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { createMemoryDraftStore } from "@/services/draft-store/client/createMemoryDraftStore";
+import { importAccountDraft } from "@/services/draft-store/utils/account-sync/importAccountDraft";
 import { importNewVersion } from "@/services/draft-store/utils/api-import/importNewVersion";
 import { importSurveyFromApi } from "@/services/draft-store/utils/api-import/importSurveyFromApi";
 import { listOwnedQuizzes } from "@/services/owner-quizzes/client/listOwnedQuizzes";
@@ -18,6 +19,9 @@ vi.mock("@/services/owner-quizzes/client/listOwnedQuizzes", () => ({
 }));
 vi.mock("@/services/draft-store/utils/api-import/importSurveyFromApi", () => ({
   importSurveyFromApi: vi.fn(),
+}));
+vi.mock("@/services/draft-store/utils/account-sync/importAccountDraft", () => ({
+  importAccountDraft: vi.fn(),
 }));
 vi.mock("@/services/draft-store/utils/api-import/importNewVersion", () => ({
   importNewVersion: vi.fn(),
@@ -86,6 +90,31 @@ describe("useMyQuizzesPage()", () => {
       expect(await result.current.copyToDevice("a1")).toBeUndefined();
     });
   });
+
+  describe.each([
+    ["DRAFT", "Popraw"],
+    ["BACK_FOR_FIXES", "Popraw pytania"],
+  ] as const)(
+    "when a quiz of the account in %s is opened here",
+    (status, note) => {
+      it("keeps it as the draft of that quiz, with its note", async () => {
+        vi.mocked(listOwnedQuizzes).mockResolvedValue([
+          { ...OWNED_QUIZ, status, reviewNote: note },
+        ]);
+        vi.mocked(importAccountDraft).mockResolvedValueOnce("a1");
+        const store = createMemoryDraftStore();
+        const { result } = render(store);
+
+        await waitFor(() => expect(result.current.state.account).toBe("ready"));
+
+        expect(await result.current.copyToDevice("a1")).toBe("a1");
+        expect(importAccountDraft).toHaveBeenCalledWith(
+          expect.objectContaining({ id: "a1", reviewNote: note }),
+          store,
+        );
+      });
+    },
+  );
 
   describe("when a published quiz of the account gets a new version", () => {
     it("gives the id of the draft that edits it", async () => {

@@ -7,7 +7,7 @@ import {
   expectWaitingForReview,
   leftToDo,
   PATH_VIEWPORTS,
-  saved,
+  savedOnAccount,
   sendForReview,
   titleField,
 } from "./editorPath";
@@ -72,7 +72,7 @@ for (const viewport of PATH_VIEWPORTS) {
       });
 
       await test.step("Then nothing is left and the quiz can be sent", async () => {
-        await saved(page, "Gotowe do wysłania");
+        await savedOnAccount(page, "Gotowe do wysłania");
         await expect(leftToDo(page)).toBeHidden();
       });
 

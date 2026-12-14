@@ -26,6 +26,45 @@ describe("useDraftLoad", () => {
     });
   });
 
+  describe("given a draft another device changed on the account", () => {
+    it("is ready with the account's version", async () => {
+      const store = createMemoryDraftStore();
+      await store.create(createTestDraft());
+      const pulled = { ...createTestDraft(), revision: 1 };
+
+      const { result } = renderHook(() =>
+        useDraftLoad(
+          { ...store, pullFromAccount: async () => pulled },
+          DRAFT_ID,
+        ),
+      );
+
+      await waitFor(() => expect(result.current.status).toBe("ready"));
+      expect(result.current.status === "ready" && result.current.draft).toBe(
+        pulled,
+      );
+    });
+
+    it("is ready with the stored draft when the account has nothing newer or cannot be read", async () => {
+      const store = createMemoryDraftStore();
+      await store.create(createTestDraft());
+
+      for (const pullFromAccount of [
+        async () => undefined,
+        () => Promise.reject(new Error("offline")),
+      ]) {
+        const { result } = renderHook(() =>
+          useDraftLoad({ ...store, pullFromAccount }, DRAFT_ID),
+        );
+
+        await waitFor(() => expect(result.current.status).toBe("ready"));
+        expect(
+          result.current.status === "ready" && result.current.draft.revision,
+        ).toBe(0);
+      }
+    });
+  });
+
   describe("given no draft with that id", () => {
     it("is not found", async () => {
       const { result } = renderHook(() =>

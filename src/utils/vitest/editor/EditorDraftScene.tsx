@@ -30,6 +30,9 @@ export const EditorDraftScene = ({
           value={{
             draft,
             status: "saved",
+            accountStatus: "off",
+            retryAccount: () => undefined,
+            reviewProblems: [],
             apply: (operation) =>
               setDraft((current) => {
                 const next = operation(current);
@@ -38,7 +41,7 @@ export const EditorDraftScene = ({
                 return next;
               }),
             saveNow: async () => true,
-            reload: async () => undefined,
+            reload: async () => true,
             requestReview: async () => true,
             withdraw: async () => true,
             publishNewVersion: async () => ({ ok: false, error: "remote" }),

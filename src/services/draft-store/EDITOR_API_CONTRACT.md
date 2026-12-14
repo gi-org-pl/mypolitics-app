@@ -237,6 +237,27 @@ The editor's publish writes a new survey (`writeSurveyCopy`) or brings a draft c
 started on the API (`POST /v1/survey/{id}/edit`, a server-side copy) and then brought to the draft with the same
 writes, so the same `logoUrl` refusal stops it at the first changed orientation with an image.
 
+### Drafts kept on the account (API #559)
+
+Since the API takes an incomplete draft (API #562), a creator's draft is written to the account as it is edited
+(`DraftRemote.save`, driven by `syncToAccount`): the same payload and the same writes as a send, without the status
+change. The fields above travel exactly as they do on a send; only the texts the API takes no empty value for are held
+back while they are empty (`toSavablePayload`): a draft without a title is not written until it has one, a title
+cleared later keeps the one the account has, and a question whose text or an answer's text is empty keeps the version
+the account has, or waits until it is filled. An admin's session writes nothing until it sends.
+
+The API has no revision or time of the last change of a survey, so another device's change of the copy is found by a
+fingerprint of what `GET /v1/survey/{id}` and its result sections answer in the default language (content fields
+only, `COPY_CONTENT_KEYS`), read after each write and compared before the next one. What it does not see: a change
+made between a write and the read after it, a change of a text in another language only, and a copy whose fingerprint
+could not be read after the last write (the next write goes ahead). When a write breaks off half way, the next one
+makes a new survey and deletes the draft copy it replaces; that copy is not compared first, because this device's own
+partial writes have already changed it.
+
+`PUT /v1/survey/{id}/status` to READY_FOR_REVIEW answers `422` with `context.problems: [{ code, path }]` when the
+survey is incomplete. The editor turns each path's API id back into the draft's id through the copy's link
+(`toDraftReviewProblems`) and lists the problems in the editor's to-do list.
+
 ## Proposed API changes
 
 These are proposals for the owner and the API owner to decide on. Draft pull requests exist only as a

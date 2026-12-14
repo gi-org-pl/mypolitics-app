@@ -7,11 +7,17 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
+msgid "Do poprawy przed wysłaniem"
+msgstr "Fix this before sending"
+
 msgid "Style"
 msgstr "Styles"
 
 msgid "Postacie"
 msgstr "Characters"
+
+msgid "Brakuje tłumaczenia"
+msgstr "A translation is missing"
 
 msgid "Dół"
 msgstr "Bottom"
@@ -40,6 +46,9 @@ msgstr "Style"
 msgid "Inne"
 msgstr "Other"
 
+msgid "Dodaj drugą kategorię albo usuń jedyną"
+msgstr "Add a second category or remove the only one"
+
 msgid "Tożsamość"
 msgstr "Identity"
 
@@ -57,6 +66,9 @@ msgstr "Pole"
 
 msgid "Zgadzam się"
 msgstr "Agree"
+
+msgid "Wskazuje kategorię lub orientację, której nie ma w quizie"
+msgstr "Points to a category or an orientation the quiz does not have"
 
 msgid "Pionowa w kompasie"
 msgstr "Vertical in the compass"
@@ -96,6 +108,9 @@ msgstr "Horizontal in the compass"
 
 msgid "Prawa strona"
 msgstr "Right side"
+
+msgid "Język domyślny musi być jednym z języków quizu"
+msgstr "The default language must be one of the quiz's languages"
 
 msgid "Wpisz tytuł quizu"
 msgstr "Enter the quiz title"

@@ -1,12 +1,23 @@
 import { act, renderHook } from "@testing-library/react";
+import type { ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { ACCOUNT_AUTOSAVE_DELAY_MS } from "@/constants/editor";
 import { createMemoryDraftStore } from "@/services/draft-store/client/createMemoryDraftStore";
+import type {
+  AccountSyncState,
+  DraftReviewProblem,
+  QuizDraftStore,
+} from "@/types/draft-store";
 import type { QuizDraft } from "@/types/quiz-draft";
+import { AuthSessionContext } from "@/utils/auth/authSessionContext";
 import {
   createTestDraft,
   DRAFT_ID,
 } from "@/utils/quiz-draft/quizDraft.fixtures";
+
+import { createAuthAccount } from "@/utils/vitest/auth/createAuthAccount";
+import { createSessionValue } from "@/utils/vitest/auth/createSessionValue";
 
 import { useDraftAutosave } from "./useDraftAutosave";
 
@@ -298,6 +309,7 @@ describe("useDraftAutosave()", () => {
       expect(hook.result.current.draft.copies[0].value).toBe("A");
     });
   });
+
   describe("when another tab removes the draft while a save is on its way", () => {
     it("stays a conflict, and the page still asks before it is left", async () => {
       const { store, hook } = await setup();
@@ -719,6 +731,147 @@ describe("useDraftAutosave()", () => {
         hook.result.current.error,
         hook.result.current.draft.status,
       ]).toEqual(["saved", "remote", "in_review"]);
+    });
+  });
+
+  describe("when the API finds the sent quiz incomplete", () => {
+    const problems: DraftReviewProblem[] = [
+      {
+        code: "missing_translation",
+        entity: "question",
+        entityId: "q1",
+        field: "text",
+      },
+    ];
+
+    it("keeps the draft and the problems until the next send", async () => {
+      const store = createMemoryDraftStore();
+      await store.create(createTestDraft());
+      const requestReview = vi
+        .fn<QuizDraftStore["requestReview"]>()
+        .mockResolvedValueOnce({ ok: false, error: "not-ready", problems })
+        .mockImplementation(store.requestReview);
+      const hook = renderHook(() =>
+        useDraftAutosave({ ...store, requestReview }, createTestDraft()),
+      );
+
+      await act(async () => {
+        await hook.result.current.requestReview();
+      });
+
+      expect([
+        hook.result.current.status,
+        hook.result.current.error,
+        hook.result.current.draft.status,
+        hook.result.current.reviewProblems,
+      ]).toEqual(["saved", "not-ready", "draft", problems]);
+
+      await act(async () => {
+        await hook.result.current.requestReview();
+      });
+
+      expect(hook.result.current.reviewProblems).toEqual([]);
+    });
+  });
+
+  describe("given a creator's draft kept on the account", () => {
+    const asCreator = ({ children }: { children: ReactNode }) => (
+      <AuthSessionContext
+        value={createSessionValue({
+          session: { status: "signed-in", account: createAuthAccount() },
+        })}
+      >
+        {children}
+      </AuthSessionContext>
+    );
+
+    const setupAccount = async (sync: AccountSyncState = "saved") => {
+      const local = createMemoryDraftStore();
+      await local.create(createTestDraft());
+      const syncToAccount = vi
+        .fn<NonNullable<QuizDraftStore["syncToAccount"]>>()
+        .mockResolvedValue(sync);
+      const pulled = {
+        ...createTestDraft(),
+        revision: 1, // the stored revision after the first edit
+        copies: [{ key: "title", lang: "pl", value: "Z konta" }],
+      };
+      const pullFromAccount = vi
+        .fn<NonNullable<QuizDraftStore["pullFromAccount"]>>()
+        .mockResolvedValue(pulled);
+      const store: QuizDraftStore = {
+        ...local,
+        syncToAccount,
+        readAccountSync: async () => "saved",
+        pullFromAccount,
+      };
+      const hook = renderHook(
+        () => useDraftAutosave(store, createTestDraft(), 1000),
+        { wrapper: asCreator },
+      );
+
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(0);
+      });
+
+      return { hook, syncToAccount, pullFromAccount, pulled };
+    };
+
+    it("saves each change to the account after the browser", async () => {
+      const { hook, syncToAccount } = await setupAccount();
+
+      act(() => hook.result.current.apply(retitle("A")));
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(1000);
+      });
+      expect(hook.result.current.accountStatus).toBe("pending");
+
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(ACCOUNT_AUTOSAVE_DELAY_MS);
+      });
+
+      expect(syncToAccount).toHaveBeenCalledWith(DRAFT_ID);
+      expect(hook.result.current.accountStatus).toBe("saved");
+    });
+
+    it("stops with a conflict when another device changed the copy, and reloads the account's version", async () => {
+      const { hook, pullFromAccount, pulled, syncToAccount } =
+        await setupAccount("conflict");
+
+      act(() => hook.result.current.apply(retitle("A")));
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(1000 + ACCOUNT_AUTOSAVE_DELAY_MS);
+      });
+
+      expect([hook.result.current.status, hook.result.current.error]).toEqual([
+        "conflict",
+        "account-conflict",
+      ]);
+
+      act(() => hook.result.current.apply(retitle("B")));
+      expect(hook.result.current.draft.copies[0].value).toBe("A");
+
+      let loaded = false;
+      await act(async () => {
+        loaded = await hook.result.current.reload();
+      });
+
+      expect(pullFromAccount).toHaveBeenCalledWith(DRAFT_ID, true);
+      expect(loaded).toBe(true);
+      expect([hook.result.current.status, hook.result.current.draft]).toEqual([
+        "saved",
+        pulled,
+      ]);
+
+      // The next edit reaches the account again.
+      syncToAccount.mockResolvedValue("saved");
+      act(() => hook.result.current.apply(retitle("C")));
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(1000 + ACCOUNT_AUTOSAVE_DELAY_MS);
+      });
+
+      expect(syncToAccount).toHaveBeenCalledTimes(2);
+      expect(hook.result.current.accountStatus).toBe("saved");
     });
   });
 });

@@ -276,4 +276,9 @@ export const QUIZ_DRAFT_ISSUE_MESSAGES: Record<
   "limit.axes": msg`Quiz ma bardzo dużo osi`,
   "limit.categories": msg`Quiz ma bardzo dużo kategorii`,
   "limit.modules": msg`Quiz ma bardzo dużo modułów wyników`,
+  "review.translation": msg`Brakuje tłumaczenia`,
+  "review.language": msg`Język domyślny musi być jednym z języków quizu`,
+  "review.categories": msg`Dodaj drugą kategorię albo usuń jedyną`,
+  "review.reference": msg`Wskazuje kategorię lub orientację, której nie ma w quizie`,
+  "review.other": msg`Do poprawy przed wysłaniem`,
 };

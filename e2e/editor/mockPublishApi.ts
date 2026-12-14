@@ -2,9 +2,9 @@ import type { Page, Route } from "@playwright/test";
 
 import { MOCK_ACCOUNT } from "../account/mockAuthApi";
 
-// The API as the editor's send for review meets it, answered in the browser:
-// the session, the account's list of quizzes, the review read of a survey,
-// and the survey writes. A survey the editor makes is the person's draft, as
+// The API as the editor's send for review and its saves to the account meet
+// it, answered in the browser: the session, the account's list of quizzes,
+// the review read of a survey, and the survey writes. A survey the editor makes is the person's draft, as
 // the API makes a creator's new survey - or, from an admin session, a draft
 // with no owner, which the account's list leaves out - and takes the writes
 // that update it in place (orientations, categories, questions, their
@@ -24,6 +24,8 @@ export interface PublishApiMock {
 interface PublishApiOptions {
   roles?: string[];
   failSurvey?: boolean; // the new survey's request ends in a server error
+  // A send for review is refused as incomplete (422), with these problems.
+  notReady?: { code: string; path: string }[];
 }
 
 const answer = (route: Route, status: number, body?: unknown) =>
@@ -44,6 +46,7 @@ export const mockPublishApi = async (
   {
     roles: initialRoles = ["CREATOR"],
     failSurvey = false,
+    notReady,
   }: PublishApiOptions = {},
 ): Promise<PublishApiMock> => {
   let roles = initialRoles;
@@ -130,6 +133,13 @@ export const mockPublishApi = async (
     }
     if (method === "PUT" && path.endsWith("/status") && survey) {
       const { status } = request.postDataJSON() as { status: string };
+
+      if (notReady && status === "READY_FOR_REVIEW")
+        return answer(route, 422, {
+          statusCode: 422,
+          message: "Survey is not ready for review.",
+          context: { problems: notReady },
+        });
       survey = { ...survey, status, reviewNote: null };
 
       return answer(route, 200, {

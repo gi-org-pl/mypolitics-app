@@ -112,4 +112,78 @@ describe("useEditorShell", () => {
       expect(result.current.error).toBeUndefined();
     });
   });
+
+  describe("given what the API found at the last send", () => {
+    it("lists it after what the draft lacks, without blocking the next send", () => {
+      const draft = createTestDraft();
+      const { result } = renderShell(
+        createEditorDraftValue(draft, "saved", "not-ready", {
+          reviewProblems: [
+            {
+              code: "missing_translation",
+              entity: "question",
+              entityId: "q1",
+              field: "text",
+            },
+          ],
+        }),
+      );
+
+      expect(result.current.issues.at(-1)).toEqual({
+        code: "review.translation",
+        tab: "questions",
+        entityId: "q1",
+        blocking: false,
+      });
+      expect(result.current.blockingCount).toBe(
+        renderShell(createEditorDraftValue(draft)).result.current.blockingCount,
+      );
+    });
+  });
+
+  describe("when the conflict's reload cannot read the draft", () => {
+    it("says so until the next try", async () => {
+      const value = createEditorDraftValue(
+        createTestDraft(),
+        "conflict",
+        "account-conflict",
+      );
+      const reload = vi
+        .spyOn(value, "reload")
+        .mockResolvedValueOnce(false)
+        .mockResolvedValueOnce(true);
+      const { result } = renderShell(value);
+
+      await act(async () => {
+        result.current.reload();
+      });
+      expect(result.current.isReloadFailed).toBe(true);
+
+      await act(async () => {
+        result.current.reload();
+      });
+      expect(result.current.isReloadFailed).toBe(false);
+      expect(reload).toHaveBeenCalledTimes(2);
+    });
+  });
+
+  describe("given the account's copy of the draft", () => {
+    it("passes on where it stands and its retry", () => {
+      const value = createEditorDraftValue(
+        createTestDraft(),
+        "saved",
+        undefined,
+        {
+          accountStatus: "failed",
+        },
+      );
+      const retryAccount = vi.spyOn(value, "retryAccount");
+      const { result } = renderShell(value);
+
+      result.current.retryAccount();
+
+      expect(result.current.accountStatus).toBe("failed");
+      expect(retryAccount).toHaveBeenCalledTimes(1);
+    });
+  });
 });

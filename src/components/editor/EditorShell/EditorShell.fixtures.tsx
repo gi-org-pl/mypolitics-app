@@ -15,13 +15,20 @@ export const createEditorDraftValue = (
   draft: QuizDraft,
   status: DraftSaveStatus = "saved",
   error?: DraftStoreError,
+  account: Partial<
+    Pick<EditorDraftValue, "accountStatus" | "reviewProblems">
+  > = {},
 ): EditorDraftValue => ({
   draft,
   status,
   error,
+  accountStatus: "off",
+  retryAccount: () => undefined,
+  reviewProblems: [],
+  ...account,
   apply: () => undefined,
   saveNow: async () => true,
-  reload: async () => undefined,
+  reload: async () => true,
   requestReview: async () => true,
   withdraw: async () => true,
   publishNewVersion: async () => ({ ok: false, error: "remote" }),

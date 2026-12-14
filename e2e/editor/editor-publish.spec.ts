@@ -112,7 +112,10 @@ test.describe("Feature: Sending a draft to the API for review", () => {
       await edit.getByRole("textbox", { name: "Nazwa" }).fill("Miasto rowerów");
       await edit.getByRole("button", { name: "Zapisz" }).click();
       await expect(pool.getByText("Miasto rowerów")).toBeVisible();
-      await expect(page.getByRole("status").first()).toContainText("zapisano");
+      await expect(page.getByRole("status").first()).toContainText(
+        "zapisano na koncie",
+        { timeout: 15_000 },
+      );
       await sendForReview(page);
     });
 
@@ -161,7 +164,10 @@ test.describe("Feature: Sending a draft to the API for review", () => {
         .getByRole("button", { name: "rower" })
         .click();
       await edit.getByRole("button", { name: "Zapisz" }).click();
-      await expect(page.getByRole("status").first()).toContainText("zapisano");
+      await expect(page.getByRole("status").first()).toContainText(
+        "zapisano na koncie",
+        { timeout: 15_000 },
+      );
       await sendForReview(page);
     });
 

@@ -73,6 +73,29 @@ describe("changeQuizStatus()", () => {
       });
     });
 
+    it("lists the problems of a quiz that is not ready for review", async () => {
+      const problems = [
+        { code: "missing_translation", path: "questions.q1.text.en" },
+        { code: "one_category", path: "categories" },
+      ];
+
+      await expect(
+        change(
+          createApiReply(422, {
+            statusCode: 422,
+            message: "Survey is not ready for review.",
+            context: { problems },
+          }),
+        ),
+      ).resolves.toEqual({ ok: false, error: "not-ready", problems });
+    });
+
+    it("fails on a 422 without problems", async () => {
+      await expect(
+        change(createApiReply(422, { message: "Invalid" })),
+      ).resolves.toEqual({ ok: false, error: "failed" });
+    });
+
     it("fails when the API cannot be reached", async () => {
       await expect(change(createApiError("ERR_NETWORK"))).resolves.toEqual({
         ok: false,

@@ -6,6 +6,7 @@ import {
 } from "@/constants/draft-store";
 import { DEFAULT_AUTOSAVE_DELAY_MS } from "@/constants/editor";
 import type {
+  DraftReviewProblem,
   DraftStoreError,
   NewVersionResult,
   QuizDraftStore,
@@ -17,10 +18,17 @@ import type {
 } from "@/types/editor";
 import type { QuizDraft } from "@/types/quiz-draft";
 
+import { useAccountAutosave } from "./useAccountAutosave";
+
+const NO_PROBLEMS: DraftReviewProblem[] = [];
+
 // The draft in memory and its saving: every change is saved `delayMs` after
 // the last one, against the revision last stored, so a save after another
 // tab's save is a conflict, never an overwrite. Another tab's save is also
 // noticed as it happens. A conflict stops saving until the draft is reloaded.
+// Each save is followed by the account's (`useAccountAutosave`); another
+// device's change of the account's copy is a conflict too, which reloads
+// the account's version.
 export const useDraftAutosave = (
   store: QuizDraftStore,
   initial: QuizDraft,
@@ -29,6 +37,7 @@ export const useDraftAutosave = (
   const [draft, setDraft] = useState(initial);
   const [status, setStatus] = useState<DraftSaveStatus>("saved");
   const [error, setError] = useState<DraftStoreError>();
+  const [reviewProblems, setReviewProblems] = useState(NO_PROBLEMS);
   const draftRef = useRef(initial);
   const revisionRef = useRef(initial.revision);
   const statusRef = useRef<DraftSaveStatus>("saved");
@@ -89,6 +98,7 @@ export const useDraftAutosave = (
       revisionRef.current = result.revision;
       draftRef.current = { ...draftRef.current, revision: result.revision };
       setDraft(draftRef.current);
+      onSavedRef.current();
 
       if (hasNewerEdits) {
         // Edited while saving: the newer edits go in the next save.
@@ -115,6 +125,22 @@ export const useDraftAutosave = (
   const saveNowRef = useRef(saveNow);
 
   saveNowRef.current = saveNow;
+
+  const {
+    status: accountStatus,
+    saved: onAccountSaved,
+    retry: retryAccount,
+    pause: pauseAccount,
+    refresh: refreshAccount,
+  } = useAccountAutosave(store, initial.id, {
+    onConflict: () => {
+      clearTimeout(timerRef.current);
+      changeStatus("conflict", "account-conflict");
+    },
+  });
+  const onSavedRef = useRef(onAccountSaved);
+
+  onSavedRef.current = onAccountSaved;
 
   const apply = useCallback(
     (operation: DraftOperation) => {
@@ -159,17 +185,31 @@ export const useDraftAutosave = (
     [],
   );
 
+  // After another device's change, the draft in memory becomes the account's
+  // version; after another tab's, the one stored in this browser.
   const reload = useCallback(async () => {
-    const result = await store.load(draftRef.current.id);
+    const { id } = draftRef.current;
+    let next: QuizDraft | undefined;
 
-    if (!result.ok) return;
+    if (statusRef.current === "conflict" && error === "account-conflict") {
+      next = await store.pullFromAccount?.(id, true).catch(() => undefined);
+    } else {
+      const result = await store.load(id);
+
+      next = result.ok ? result.draft : undefined;
+    }
+
+    if (!next) return false;
 
     clearTimeout(timerRef.current);
-    draftRef.current = result.draft;
-    revisionRef.current = result.draft.revision;
-    setDraft(result.draft);
+    draftRef.current = next;
+    revisionRef.current = next.revision;
+    setDraft(next);
     changeStatus("saved");
-  }, [changeStatus, store]);
+    refreshAccount();
+
+    return true;
+  }, [changeStatus, error, refreshAccount, store]);
 
   // Sending for review and withdrawing. Sending flushes the pending save and
   // awaits it, then the store changes the status at the revision it saved;
@@ -180,8 +220,14 @@ export const useDraftAutosave = (
   // comes back from a withdrawal is saved without it.
   const changeReview = useCallback(
     async (action: "requestReview" | "withdraw"): Promise<boolean> => {
-      if (action === "requestReview" && !(await saveNow())) return false;
+      if (action === "requestReview") {
+        setReviewProblems(NO_PROBLEMS);
+        if (!(await saveNow())) return false;
+      }
 
+      // The send writes the copy itself; the account's state is read again
+      // once it is done.
+      pauseAccount();
       ownRevisionRef.current = revisionRef.current + 1;
 
       const result = await store[action](
@@ -190,8 +236,11 @@ export const useDraftAutosave = (
       );
 
       ownRevisionRef.current = undefined;
+      refreshAccount();
 
       if (!result.ok) {
+        if (result.problems) setReviewProblems(result.problems);
+
         // The API did not take the change: the draft is saved and stays as
         // it was, only the reason is kept for the status line.
         if (DRAFT_KEPT_ERRORS.includes(result.error))
@@ -230,7 +279,7 @@ export const useDraftAutosave = (
 
       return true;
     },
-    [changeStatus, saveNow, store],
+    [changeStatus, pauseAccount, refreshAccount, saveNow, store],
   );
 
   const requestReview = useCallback(
@@ -253,6 +302,7 @@ export const useDraftAutosave = (
           error: statusRef.current === "conflict" ? "conflict" : "storage",
         };
 
+      pauseAccount();
       ownRevisionRef.current = revisionRef.current + 1;
 
       const result = await store.publishNewVersion(
@@ -262,6 +312,7 @@ export const useDraftAutosave = (
       );
 
       ownRevisionRef.current = undefined;
+      refreshAccount();
 
       if (!result.ok) return result;
 
@@ -278,7 +329,7 @@ export const useDraftAutosave = (
 
       return result;
     },
-    [changeStatus, saveNow, store],
+    [changeStatus, pauseAccount, refreshAccount, saveNow, store],
   );
 
   return useMemo(
@@ -286,6 +337,9 @@ export const useDraftAutosave = (
       draft,
       status,
       error,
+      accountStatus,
+      retryAccount,
+      reviewProblems,
       apply,
       saveNow,
       reload,
@@ -296,9 +350,12 @@ export const useDraftAutosave = (
     }),
     [
       publishNewVersion,
+      accountStatus,
+      retryAccount,
       apply,
       draft,
       error,
+      reviewProblems,
       reload,
       requestReview,
       saveNow,

@@ -53,6 +53,10 @@ export const SURVEY_WRITE_ENDPOINTS = {
 // opens with the status it knew: shorter than a write, which may be slow.
 export const PUBLICATION_STATUS_TIMEOUT_MS = 5000;
 
+// How long a draft that opens waits for the account's version of it, once
+// the account said another device changed it.
+export const ACCOUNT_PULL_TIMEOUT_MS = 10_000;
+
 // The API's review statuses in the editor's words. "approved" is the API's
 // PUBLISHED: the word links stored before the API renamed it keep.
 export const PUBLICATION_STATUSES_BY_API_STATUS = {
@@ -96,4 +100,23 @@ export const DRAFT_KEPT_ERRORS: readonly DraftStoreError[] = [
   "unsupported-language",
   "signed-out",
   "in-use",
+  "not-ready",
 ];
+
+// The fields of a survey of the API that hold its content: what another
+// device can change in a copy. Its status, review note, tags, authors and
+// dates are left out - they change without the content changing.
+export const COPY_CONTENT_KEYS = [
+  "title",
+  "description",
+  "logoUrl",
+  "imageUrl",
+  "averageFinishTime",
+  "algorithm",
+  "defaultLanguage",
+  "supportedLanguages",
+  "categories",
+  "orientations",
+  "axis",
+  "questions",
+] as const;
