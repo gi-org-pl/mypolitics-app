@@ -279,7 +279,7 @@ published before.
 
 ## Open points (owner and API owner)
 
-- **Key/value lists vs fields (blocking for proposal 3, the key/value lists).** The proposal above follows the shape result
+- **Key/value lists vs fields (blocking for proposal 3).** The proposal above follows the shape result
   sections already have. The alternative is a field per key (`slogan`, `website`, `nameForms`, ...), which costs
   an API release for every new editor setting.
 - **Orientation kind:** `config` `kind` (no API change per kind) or new `OrientationType` values (an API release
