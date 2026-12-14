@@ -18,7 +18,7 @@ export const SpecialTagBadge = ({ tag }: SpecialTagBadgeProps) => {
       size="small"
       variant="outlined"
       LeftIcon={
-        <span className="flex size-4 shrink-0">
+        <span className="me-1 flex size-4 shrink-0">
           <QuizOptionPicture icon={icon} />
         </span>
       }
