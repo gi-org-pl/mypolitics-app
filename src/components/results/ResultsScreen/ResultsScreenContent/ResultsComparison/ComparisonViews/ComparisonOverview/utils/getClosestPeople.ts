@@ -14,7 +14,8 @@ import type { ClosestPerson } from "../ClosestResults/ClosestResults.types";
 // the result its answers place it at, with how close in whole percent, as
 // the header shows it. An orientation that answered too little of the quiz
 // has no result and is left out. A quiz with no header has nothing to name,
-// for anyone.
+// for anyone, and with the taker alone left there is nothing to set side by
+// side: the module is then not shown.
 export const getClosestPeople = (
   survey: Survey,
   resolved: Pick<ResolvedResult, "header">,
@@ -32,7 +33,7 @@ export const getClosestPeople = (
     ...results.map((result) => result && resolveHeader({ survey, result })),
   ];
 
-  return people.flatMap((person, index) => {
+  const rows = people.flatMap((person, index) => {
     const header = headers[index];
 
     if (!header) return [];
@@ -49,4 +50,6 @@ export const getClosestPeople = (
         : { person },
     ];
   });
+
+  return rows.length > 1 ? rows : undefined;
 };

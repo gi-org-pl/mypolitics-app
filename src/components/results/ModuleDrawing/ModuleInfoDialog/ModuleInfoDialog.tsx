@@ -15,6 +15,7 @@ import { findGlossaryEntry } from "@/utils/glossary/findGlossaryEntry";
 import { toTrimmedText } from "@/utils/text/toTrimmedText";
 
 import type { ModuleInfoDialogProps } from "./ModuleInfoDialog.types";
+import { useOpeningCount } from "./utils/useOpeningCount";
 
 // The explanation of a module: its title, a short illustration of how a
 // module of its type works, what the glossary says of its type - what it
@@ -24,8 +25,9 @@ import type { ModuleInfoDialogProps } from "./ModuleInfoDialog.types";
 // are written by a quiz author, so they are drawn as text and never as
 // markup; the line breaks of the description are kept. The illustration is
 // drawn anew every time the dialog opens, so it plays once for every
-// opening. Closing the dialog hands the focus back to the action that opened
-// it.
+// opening, and it stays while the dialog fades out, so the picture does not
+// go before the dialog does. Closing the dialog hands the focus back to the
+// action that opened it.
 export const ModuleInfoDialog = ({
   type,
   title,
@@ -37,6 +39,7 @@ export const ModuleInfoDialog = ({
   const descriptionId = useId();
   const explanation = findGlossaryEntry(RESULT_MODULE_GLOSSARY_ENTRY[type]);
   const description = toTrimmedText(authorDescription);
+  const openingCount = useOpeningCount(isOpen);
 
   return (
     <DialogPortal>
@@ -66,7 +69,7 @@ export const ModuleInfoDialog = ({
             data-testid="module-info-illustration"
             className="w-full min-w-0 rounded-2xl bg-gi-light-gray p-4 empty:hidden"
           >
-            {isOpen && <ModuleIllustration type={type} />}
+            <ModuleIllustration key={openingCount} type={type} />
           </div>
           <div id={descriptionId} className="flex flex-col gap-3">
             {explanation && (

@@ -30,14 +30,20 @@ describe("<MultiAxisIllustration />", () => {
       allowMotion();
     });
 
-    it("shows the main axis, then opens the group with its narrower axes, and stays open", () => {
+    it("shows the main axis, then fades in the narrower axes that held their place, and stays open", () => {
       renderWithI18n(<MultiAxisIllustration />);
 
-      expect(getAxes()).toHaveLength(1);
+      const narrower = () =>
+        getAxes()
+          .slice(1)
+          .map((axis) => axis.parentElement?.dataset.state);
+
+      expect(getAxes()).toHaveLength(3);
+      expect(narrower()).toEqual(["closed", "closed"]);
       advance(1600);
-      expect(getAxes()).toHaveLength(3);
+      expect(narrower()).toEqual(["open", "open"]);
       advance(10_000);
-      expect(getAxes()).toHaveLength(3);
+      expect(narrower()).toEqual(["open", "open"]);
     });
   });
 

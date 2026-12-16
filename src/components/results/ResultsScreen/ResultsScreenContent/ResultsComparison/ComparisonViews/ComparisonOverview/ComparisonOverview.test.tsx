@@ -119,10 +119,12 @@ describe("<ComparisonOverview />", () => {
   });
 
   describe("given an orientation that answered too little of the quiz", () => {
-    it("names the taker's result alone", () => {
+    it("draws no closest results: the taker alone has nothing beside it", () => {
       renderOverview({ comparison: orientationComparison });
 
-      expect(getClosestNames()).toEqual(["Ty"]);
+      expect(
+        screen.queryByRole("region", { name: "Najbliższy wynik" }),
+      ).not.toBeInTheDocument();
     });
   });
 

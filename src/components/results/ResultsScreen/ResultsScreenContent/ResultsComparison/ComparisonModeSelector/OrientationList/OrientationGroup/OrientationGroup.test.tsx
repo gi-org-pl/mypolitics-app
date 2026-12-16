@@ -39,6 +39,26 @@ describe("<OrientationGroup />", () => {
     });
   });
 
+  describe("given the quiz's own name of the group", () => {
+    it("names the group by it, not by its type", () => {
+      renderWithI18n(
+        <OrientationGroup
+          type="party"
+          label="Kandydaci"
+          entries={entries}
+          isSearching={false}
+          onPick={vi.fn()}
+        />,
+      );
+
+      expect(screen.getByRole("region", { name: "Kandydaci" })).toBeVisible();
+      expect(
+        screen.getByRole("heading", { level: 3, name: "Kandydaci" }),
+      ).toBeVisible();
+      expect(screen.queryByText("Partie")).not.toBeInTheDocument();
+    });
+  });
+
   describe("while searching", () => {
     it("shows every match", () => {
       renderWithI18n(

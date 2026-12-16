@@ -13,6 +13,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { QUIZ_PROJECT_IDS } from "@/constants/survey";
 import { getResult } from "@/services/api/client/getResult";
 import { type ResultLoadResult, ResultLoadStatus } from "@/types/survey";
+import { getOrientationMatch } from "@/utils/comparison/orientation/getOrientationMatch";
 import { rememberOwnResult } from "@/utils/comparison/own-results/rememberOwnResult";
 import { getComparisonStorage } from "@/utils/comparison/people/getComparisonStorage";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
@@ -492,11 +493,15 @@ describe("<ResultsComparison />", () => {
 
         const bar = within(queryBar() as HTMLElement);
 
-        // Four questions have an answer that lists the liberal, and the taker
-        // chose that answer in one of them, q4.
+        // The score is the liberal's match in the taker's ranking, and four
+        // questions have an answer that lists the liberal.
         expect(bar.getByRole("img", { name: "Liberał" })).toBeInTheDocument();
         expect(bar.getByText("Liberał")).toBeVisible();
-        expect(bar.getByText("Zgadzasz się w 25%")).toBeVisible();
+        expect(
+          bar.getByText(
+            `Zgadzasz się w ${getOrientationMatch(moduleTaker.result.scores, "liberal")}%`,
+          ),
+        ).toBeVisible();
         expect(
           bar.getByText(
             `Odpowiedzi na 4 z ${moduleTaker.survey.questions.length} pytań`,
@@ -577,7 +582,7 @@ describe("<ResultsComparison />", () => {
     describe("given a comparison with no score", () => {
       it("says that nothing can be compared", () => {
         renderComparison({
-          result: { ...moduleTaker.result, answers: [] },
+          result: { ...moduleTaker.result, answers: [], scores: {} },
         });
 
         pick("Liberał");
