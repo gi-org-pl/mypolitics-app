@@ -44,7 +44,7 @@ const POOL = [
   "Rozpoczynamy trzecie czytanie",
   "Przeliczamy jeszcze raz",
   "Liczymy, ale się cieszymy",
-  "Sprawdzamy czy przekraczasz próg",
+  "Sprawdzamy, czy przekraczasz próg",
   "Dzielimy przez zero",
   "Rozdajemy 100 milionów",
   "Zaglądamy do teczek",

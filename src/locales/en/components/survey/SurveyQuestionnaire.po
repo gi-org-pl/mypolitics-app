@@ -58,8 +58,11 @@ msgstr "Raising a point of order"
 msgid "Jesteśmy za, a nawet przeciw"
 msgstr "We are for, and even against"
 
-msgid "Sprawdzamy czy przekraczasz próg"
+msgid "Sprawdzamy, czy przekraczasz próg"
 msgstr "Checking whether you pass the threshold"
+
+#~ msgid "Sprawdzamy czy przekraczasz próg"
+#~ msgstr "Checking whether you pass the threshold"
 
 msgid "Idziemy dalej"
 msgstr "Let's go"
