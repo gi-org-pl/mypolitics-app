@@ -47,11 +47,17 @@ const getPresentEntry = (
 const getEntryValue = (entry: AxisEntry): number =>
   hasEntryValue(entry) ? clampAxisValue(entry.value) : MIN_AXIS_VALUE;
 
+// A side with no fill shows no number - except the one side of a one-sided
+// bar that has a value of zero: its "0%" stands after the cap, as any value
+// too short for its fill does, so a zero is told apart from no value.
 const getOwnValuePlacement = (
   mode: AxisMode,
   width: number,
+  hasValue: boolean,
 ): AxisValuePlacement => {
-  if (width <= MIN_AXIS_VALUE) return "hidden";
+  if (width <= MIN_AXIS_VALUE) {
+    return mode === "one-sided" && hasValue ? "outside" : "hidden";
+  }
 
   if (mode === "double-sided") {
     return width >= DOUBLE_SIDED_FIT_THRESHOLD ? "inside" : "hidden";
@@ -68,12 +74,13 @@ const getOwnValuePlacement = (
 const getValuePlacement = (
   mode: AxisMode,
   width: number,
+  hasValue: boolean,
   comparisonDistance: number | null,
   showValues: boolean,
 ): AxisValuePlacement => {
   if (!showValues) return "hidden";
 
-  const placement = getOwnValuePlacement(mode, width);
+  const placement = getOwnValuePlacement(mode, width, hasValue);
 
   if (comparisonDistance === null) return placement;
   if (placement !== "inside") return "hidden";
@@ -111,6 +118,7 @@ const getSideLayout = (
     valuePlacement: getValuePlacement(
       mode,
       width,
+      hasEntryValue(entry),
       comparisonDistance,
       showValues,
     ),

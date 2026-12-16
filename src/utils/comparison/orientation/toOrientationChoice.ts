@@ -1,23 +1,21 @@
-import { ComparisonMode, type OrientationChoice } from "@/types/comparison";
+import type { OrientationChoice } from "@/types/comparison";
 import type { Orientation } from "@/types/orientation";
-import type { ResultAnswer } from "@/types/results";
+import type { QuizResult } from "@/types/results";
 import type { Survey } from "@/types/survey";
-import { getAgreementScore } from "@/utils/comparison/agreement/getAgreementScore";
 
 import { getOrientationCoverage } from "./getOrientationCoverage";
+import { getOrientationMatch } from "./getOrientationMatch";
 
-// An orientation as a choice of the picker: the agreement a comparison with
-// it would give the taker, and how much of the quiz it answers - worked out
-// here, without asking the API.
+// An orientation as a choice of the picker: how close the taker's result is
+// to it - the number the result's ranking gives it, so the list and the
+// modules never show two numbers for one orientation - and how much of the
+// quiz it answers, worked out here, without asking the API.
 export const toOrientationChoice = (
   survey: Pick<Survey, "questions">,
-  answers: readonly ResultAnswer[],
+  result: Pick<QuizResult, "scores">,
   orientation: Orientation,
 ): OrientationChoice => ({
   orientation,
-  score: getAgreementScore(survey, answers, {
-    mode: ComparisonMode.Orientation,
-    orientation,
-  }),
+  score: getOrientationMatch(result.scores, orientation.id),
   coverage: getOrientationCoverage(survey, orientation.id),
 });

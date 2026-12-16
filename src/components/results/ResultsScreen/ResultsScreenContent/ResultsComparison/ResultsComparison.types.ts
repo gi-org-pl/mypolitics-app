@@ -11,7 +11,7 @@ import type {
   StoredComparison,
 } from "@/types/comparison";
 
-import type { Orientation } from "@/types/orientation";
+import type { Orientation, OrientationType } from "@/types/orientation";
 import type { ResolvedModule } from "@/types/results";
 
 import type { ReadyResults } from "../../ResultsScreen.types";
@@ -173,6 +173,7 @@ export interface ResultsComparisonControls extends ComparisonActions {
   link?: string; // the address of the running comparison with friends, to pass on. Absent = nothing to pass on
   join?: ComparisonJoin; // how the viewer can join a comparison opened from a link they are not in. Absent = they are in it
   orientationChoices: OrientationChoice[]; // the offered orientations with what a comparison would give, in the order of the quiz
+  orientationGroupLabels: Partial<Record<OrientationType, string>>; // the quiz's own names of the picker's groups, by type. A type absent = named by its type
 }
 
 // Where the viewer goes to join a comparison opened from a link: their own

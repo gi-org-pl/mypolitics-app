@@ -10,10 +10,12 @@ import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import { OrientationListItem } from "../OrientationListItem/OrientationListItem";
 import type { OrientationGroupProps } from "./OrientationGroup.types";
 
-// The orientations of one type, under the name of the type: the first few,
-// and "Pokaż wszystkie (N)" for the rest. A search lists every match.
+// The orientations of one type, under the quiz's own name of the group or
+// else the name of the type: the first few, and "Pokaż wszystkie (N)" for
+// the rest. A search lists every match.
 export const OrientationGroup = ({
   type,
+  label: ownLabel,
   entries,
   isSearching,
   onPick,
@@ -23,7 +25,7 @@ export const OrientationGroup = ({
   const isCut =
     !isSearching && !isOpen && entries.length > ORIENTATION_GROUP_PREVIEW;
   const shown = isCut ? entries.slice(0, ORIENTATION_GROUP_PREVIEW) : entries;
-  const label = i18n._(ORIENTATION_TYPE_LABELS[type]);
+  const label = ownLabel ?? i18n._(ORIENTATION_TYPE_LABELS[type]);
 
   return (
     <section aria-label={label} className="flex min-w-0 flex-col gap-2">
