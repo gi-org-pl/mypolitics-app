@@ -12,12 +12,14 @@ import { useAnswersToDraw } from "./utils/useAnswersToDraw";
 // The answers of a question, as a group named by its statement, and the skip
 // button under the last one. An answer reports its press only when its
 // acknowledgement has played, so the press is caught here, on the group, at
-// the moment it happens. An answer of a question is never drawn disabled and
-// never drawn selected. Keys 1-9 choose the answers in their order, and the
+// the moment it happens. An answer of a question is never drawn disabled; on
+// a question the taker stepped back to, the answer they gave before is drawn
+// selected, so they can see it and pick it or another again. Keys 1-9 choose the answers in their order, and the
 // numbers show while Ctrl or Meta is held (`useAnswerShortcuts`); the right
 // arrow skips the question.
 export const SurveyQuestionnaireAnswers = ({
   question,
+  previousAnswerId,
   onPress,
   onAnswer,
   onSkip,
@@ -39,6 +41,7 @@ export const SurveyQuestionnaireAnswers = ({
             key={id}
             title={label}
             type={kind}
+            isSelected={id === previousAnswerId}
             shortcut={getAnswerShortcut(index)}
             isShortcutShown={isHintShown}
             onClick={() => onAnswer(id)}

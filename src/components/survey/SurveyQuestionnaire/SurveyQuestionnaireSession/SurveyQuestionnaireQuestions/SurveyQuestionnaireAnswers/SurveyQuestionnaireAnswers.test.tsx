@@ -13,7 +13,10 @@ import { SurveyQuestionnaireAnswers } from "./SurveyQuestionnaireAnswers";
 const ACKNOWLEDGEMENT_MS = 300;
 const [scaleQuestion, customQuestion] = createSurvey().questions;
 
-const renderAnswers = (question: SurveyQuestion = scaleQuestion) => {
+const renderAnswers = (
+  question: SurveyQuestion = scaleQuestion,
+  previousAnswerId?: string,
+) => {
   const onPress = vi.fn();
   const onAnswer = vi.fn();
   const onSkip = vi.fn();
@@ -21,6 +24,7 @@ const renderAnswers = (question: SurveyQuestion = scaleQuestion) => {
   renderWithI18n(
     <SurveyQuestionnaireAnswers
       question={question}
+      previousAnswerId={previousAnswerId}
       onPress={onPress}
       onAnswer={onAnswer}
       onSkip={onSkip}
@@ -107,6 +111,23 @@ describe("<SurveyQuestionnaireAnswers />", () => {
       for (const answer of within(getGroup()).getAllByRole("button")) {
         expect(answer).toBeEnabled();
         expect(answer).not.toHaveAttribute("aria-pressed");
+      }
+    });
+  });
+
+  describe("given a question the taker stepped back to", () => {
+    it("draws the answer given before selected, and only that one", () => {
+      const [given] = getAnswersToDraw(scaleQuestion);
+
+      renderAnswers(scaleQuestion, given.id);
+
+      for (const answer of within(getGroup()).getAllByRole("button")) {
+        expect(answer).toBeEnabled();
+        if (answer.textContent === given.label) {
+          expect(answer).toHaveClass("border-gi-dark-gray");
+        } else {
+          expect(answer).toHaveClass("border-gi-dark-ash");
+        }
       }
     });
   });

@@ -17,7 +17,7 @@ export const RESULTS_CALCULATION_POOL: readonly MessageDescriptor[] = [
   msg`Rozpoczynamy trzecie czytanie`,
   msg`Przeliczamy jeszcze raz`,
   msg`Liczymy, ale się cieszymy`,
-  msg`Sprawdzamy czy przekraczasz próg`,
+  msg`Sprawdzamy, czy przekraczasz próg`,
   msg`Dzielimy przez zero`,
   msg`Rozdajemy 100 milionów`,
   msg`Zaglądamy do teczek`,
