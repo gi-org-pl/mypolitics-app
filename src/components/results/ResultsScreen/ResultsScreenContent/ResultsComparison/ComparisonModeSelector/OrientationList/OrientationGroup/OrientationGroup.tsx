@@ -11,8 +11,8 @@ import { OrientationListItem } from "../OrientationListItem/OrientationListItem"
 import type { OrientationGroupProps } from "./OrientationGroup.types";
 
 // The orientations of one type, under the quiz's own name of the group or
-// else the name of the type: the first few, and "Pokaż wszystkie (N)" for
-// the rest. A search lists every match.
+// else the name of the type: the first few, and a button that shows the
+// rest. A search lists every match.
 export const OrientationGroup = ({
   type,
   label: ownLabel,
