@@ -8,12 +8,14 @@ import {
 import { Error404 } from "@/components/shared/Error404/Error404";
 import { SurveyDebug } from "@/components/survey/SurveyDebug/SurveyDebug";
 import { SurveyQuestionnaire } from "@/components/survey/SurveyQuestionnaire/SurveyQuestionnaire";
+import { SITE_NAME } from "@/constants/document";
 import { PATHS } from "@/constants/paths";
 import { SurveyLoadStatus } from "@/types/survey";
 import { useTrackEvent } from "@/utils/analytics/useTrackEvent";
 import { decodeComparisonLink } from "@/utils/comparison/link/decodeComparisonLink";
 import { toJoinedLink } from "@/utils/comparison/link/toJoinedLink";
 import { getSurveyPageMeta } from "@/utils/document/getSurveyPageMeta";
+import { useDocumentTitle } from "@/utils/dom/useDocumentTitle";
 import { useIsPageTransitionAllowed } from "@/utils/page-transition/useIsPageTransitionAllowed";
 import { legacyAddressLoader } from "@/utils/redirects/legacyAddressLoader";
 import { isQuizMigrated } from "@/utils/survey/isQuizMigrated";
@@ -57,6 +59,14 @@ export default function SurveyPage() {
   const { load, retry } = useQuizSurvey(quizSlug);
   const track = useTrackEvent();
   const isTransitionAllowed = useIsPageTransitionAllowed();
+
+  // The questionnaire is named after its quiz; without a title of its own it
+  // would keep the shell's, which is the title of a result.
+  useDocumentTitle(
+    load.status === SurveyLoadStatus.Ready
+      ? `${load.survey.name ?? quizSlug} | ${SITE_NAME}`
+      : undefined,
+  );
 
   if (
     load.status === SurveyLoadStatus.NotFound ||

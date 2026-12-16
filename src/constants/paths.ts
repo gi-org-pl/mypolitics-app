@@ -30,7 +30,6 @@ export const PATHS = {
   // How the data of a person is processed: a page of its own, as in the
   // legacy app.
   gdpr: "/gdpr",
-  about: "/about",
   home: "/",
   // The sign-in page; next is the page to go to once signed in. The API and
   // its e-mails use the same address.

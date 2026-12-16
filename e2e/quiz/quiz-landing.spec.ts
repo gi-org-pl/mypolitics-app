@@ -181,7 +181,10 @@ test.describe("Feature: The landing page of a quiz", () => {
 
     await test.step("And under the examples the quiz says what a taker learns: their identity and the comparison", async () => {
       await expect(
-        page.getByRole("heading", { level: 2, name: "Co się o sobie dowiesz" }),
+        page.getByRole("heading", {
+          level: 2,
+          name: "Czego się o sobie dowiesz",
+        }),
       ).toBeVisible();
       await expect(
         page.getByText("Poznasz tożsamość, która najlepiej Cię opisuje."),
