@@ -1,5 +1,5 @@
 import { Modal } from "@gi-org-pl/athena";
-import { Trans } from "@lingui/react/macro";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { useId } from "react";
 
 import { DialogPortal } from "@/components/shared/DialogPortal/DialogPortal";
@@ -15,11 +15,13 @@ export const SurveyDemographicsModal = ({
   isOpen,
   onClose,
 }: SurveyDemographicsModalProps) => {
+  const { t } = useLingui();
   const descriptionId = useId();
 
   return (
     <DialogPortal>
       <Modal
+        closeLabel={t`Zamknij okno`}
         isOpen={isOpen}
         onClose={onClose}
         aria-describedby={descriptionId}

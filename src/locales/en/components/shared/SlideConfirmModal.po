@@ -10,5 +10,11 @@ msgstr ""
 msgid "Przesuń, aby usunąć"
 msgstr "Slide to delete"
 
+msgid "Zamknij okno"
+msgstr "Close dialog"
+
 msgid "Anuluj"
 msgstr "Cancel"
+
+#~ msgid "Zamknij"
+#~ msgstr "Close"

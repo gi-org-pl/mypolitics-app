@@ -239,6 +239,17 @@ describe("<ModuleInfoDialog />", () => {
     });
   });
 
+  describe("given its corner button", () => {
+    it("names it in Polish, apart from the action at its foot", () => {
+      renderDialog();
+
+      expect(
+        screen.getByRole("button", { name: "Zamknij okno" }),
+      ).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Zamknij" })).toBeVisible();
+    });
+  });
+
   describe('when "Zamknij" is pressed', () => {
     it("calls onClose", () => {
       const { onClose } = renderDialog();

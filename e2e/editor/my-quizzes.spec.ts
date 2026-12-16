@@ -112,7 +112,7 @@ const cards = (page: Page) => page.getByRole("main").getByRole("article");
 // open, so wait for the focus to settle first.
 const slideToConfirm = async (dialog: Locator) => {
   await expect(
-    dialog.getByRole("button", { name: "Close modal" }),
+    dialog.getByRole("button", { name: "Zamknij okno" }),
   ).toBeFocused();
   await dialog
     .getByRole("slider", { name: "Przesuń, aby usunąć" })
