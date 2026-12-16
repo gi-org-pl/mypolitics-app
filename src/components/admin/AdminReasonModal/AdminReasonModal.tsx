@@ -40,6 +40,7 @@ export const AdminReasonModal = ({
   return (
     <DialogPortal>
       <Modal
+        closeLabel={t`Zamknij okno`}
         isOpen={isOpen}
         onClose={onCancel}
         aria-describedby={description ? descriptionId : undefined}

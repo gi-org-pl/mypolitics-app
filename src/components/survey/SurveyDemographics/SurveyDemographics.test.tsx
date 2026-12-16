@@ -291,7 +291,7 @@ describe("<SurveyDemographics />", () => {
       renderDemographics();
       openDialog();
 
-      fireEvent.click(screen.getByRole("button", { name: "Close modal" }));
+      fireEvent.click(screen.getByRole("button", { name: "Zamknij okno" }));
       finishClosing();
 
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument();

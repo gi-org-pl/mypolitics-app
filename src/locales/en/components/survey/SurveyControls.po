@@ -16,6 +16,9 @@ msgstr "Are you sure you want to start the quiz {quizName} over? Your answers wi
 msgid "Rozpocząć od nowa?"
 msgstr "Start over?"
 
+msgid "Zamknij okno"
+msgstr "Close dialog"
+
 msgid "Resetuj quiz"
 msgstr "Reset quiz"
 
@@ -27,3 +30,6 @@ msgstr "Previous question"
 
 msgid "Czy na pewno chcesz rozpocząć quiz od nowa? Twoje odpowiedzi nie zostaną zapisane."
 msgstr "Are you sure you want to start the quiz over? Your answers will not be saved."
+
+#~ msgid "Zamknij"
+#~ msgstr "Close"

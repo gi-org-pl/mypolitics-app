@@ -89,7 +89,7 @@ describe("<SurveyDemographicsModal />", () => {
     it("calls onClose", () => {
       const { onClose } = renderModal();
 
-      fireEvent.click(screen.getByRole("button", { name: "Close modal" }));
+      fireEvent.click(screen.getByRole("button", { name: "Zamknij okno" }));
 
       expect(onClose).toHaveBeenCalledTimes(1);
     });
@@ -140,7 +140,9 @@ describe("<SurveyDemographicsModal />", () => {
     it("moves focus into the dialog", () => {
       renderInTransformedAncestor();
 
-      expect(screen.getByRole("button", { name: "Close modal" })).toHaveFocus();
+      expect(
+        screen.getByRole("button", { name: "Zamknij okno" }),
+      ).toHaveFocus();
     });
 
     it("keeps focus in the dialog on Tab and Shift+Tab", async () => {
@@ -148,10 +150,14 @@ describe("<SurveyDemographicsModal />", () => {
       renderInTransformedAncestor();
 
       await user.tab();
-      expect(screen.getByRole("button", { name: "Close modal" })).toHaveFocus();
+      expect(
+        screen.getByRole("button", { name: "Zamknij okno" }),
+      ).toHaveFocus();
 
       await user.tab({ shift: true });
-      expect(screen.getByRole("button", { name: "Close modal" })).toHaveFocus();
+      expect(
+        screen.getByRole("button", { name: "Zamknij okno" }),
+      ).toHaveFocus();
     });
 
     it("calls onClose on Escape", async () => {
