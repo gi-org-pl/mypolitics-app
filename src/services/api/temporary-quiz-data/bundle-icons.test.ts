@@ -8,7 +8,10 @@ import {
 } from "@/services/api/schemas/quizBundle";
 import { isOrientationIconId } from "@/utils/orientation-icon/isOrientationIconId";
 
-import { TEMPORARY_MOCKED_QUIZZES } from "./mocked-quizzes";
+import {
+  TEMPORARY_DRAFT_QUIZZES,
+  TEMPORARY_MOCKED_QUIZZES,
+} from "./mocked-quizzes";
 
 // The icons the old quizzes get in place of the old site's pictures (#775):
 // the id of each is the orientation's image in the quiz's own data
@@ -46,7 +49,11 @@ describe("the icons of the mocked quizzes", () => {
   it("are checked for every mocked quiz", () => {
     expect(Object.keys(KEPT_PICTURES).sort()).toEqual(
       Object.keys(TEMPORARY_MOCKED_QUIZZES)
-        .filter((slug) => slug !== "warszawski-radar-wyborczy")
+        .filter(
+          (slug) =>
+            slug !== "warszawski-radar-wyborczy" &&
+            !TEMPORARY_DRAFT_QUIZZES.includes(slug),
+        )
         .sort(),
     );
   });

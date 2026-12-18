@@ -1,0 +1,3867 @@
+{
+  "project": {
+    "name": {
+      "pl": "myPolitics Europa 3.0 – Jakiej Europy chcesz?"
+    },
+    "defaultLanguage": "pl",
+    "supportedLanguages": ["pl"]
+  },
+  "survey": {
+    "title": {
+      "pl": "myPolitics Europa 3.0 – Jakiej Europy chcesz?"
+    },
+    "description": {
+      "pl": "Jak powinna wyglądać Europa przyszłości? Odpowiedz na pytania o integrację, gospodarkę, wartości, klimat, migrację, demokrację i bezpieczeństwo. Zobacz, do których europejskich nurtów myślenia jest Ci najbliżej."
+    },
+    "type": "COMMUNITY",
+    "isPublic": false,
+    "logoUrl": null,
+    "imageUrl": null,
+    "averageFinishTime": 7,
+    "categories": [
+      {
+        "id": "066498c1-5069-4b00-8498-429cad7a5186",
+        "name": {
+          "pl": "{\"name\":\"Integracja europejska\"}"
+        },
+        "weight": 1
+      },
+      {
+        "id": "4cf45196-b461-45d1-87d8-f9bb31b91ce8",
+        "name": {
+          "pl": "{\"name\":\"Model demokracji\"}"
+        },
+        "weight": 1
+      },
+      {
+        "id": "07dd93ff-1b84-46c3-b860-55f905bab376",
+        "name": {
+          "pl": "{\"name\":\"Model gospodarczy\"}"
+        },
+        "weight": 1
+      },
+      {
+        "id": "55b980a4-ee66-4843-b3c8-ce1e4e11e67a",
+        "name": {
+          "pl": "{\"name\":\"Wartości społeczno-kulturowe\"}"
+        },
+        "weight": 1
+      },
+      {
+        "id": "7c406800-aeb7-4d45-8b18-c9ac59b9a403",
+        "name": {
+          "pl": "{\"name\":\"Klimat i energia\"}"
+        },
+        "weight": 1
+      },
+      {
+        "id": "367e3cea-8cce-4763-80d8-ee647cefea4b",
+        "name": {
+          "pl": "{\"name\":\"Migracja i azyl\"}"
+        },
+        "weight": 1
+      },
+      {
+        "id": "2e60f1ef-4856-4d4b-a775-13cff8a90e81",
+        "name": {
+          "pl": "{\"name\":\"Wspólna obrona europejska\"}"
+        },
+        "weight": 1
+      },
+      {
+        "id": "93763dd7-7cd7-46ca-a345-4fdee0ca1250",
+        "name": {
+          "pl": "{\"name\":\"Polityka zagraniczna\"}"
+        },
+        "weight": 1
+      },
+      {
+        "id": "affaa47e-3728-4376-bf27-ce8b158679a2",
+        "name": {
+          "pl": "{\"name\":\"Wiedza o Europie\"}"
+        },
+        "weight": 1
+      },
+      {
+        "id": "a7c439d1-a389-420f-8ab8-4ff3366635f7",
+        "name": {
+          "pl": "{\"name\":\"Integracja i instytucje\",\"isHidden\":true}"
+        },
+        "weight": 1
+      },
+      {
+        "id": "21519a86-e5ac-4a7c-9e3e-2b16f725dd20",
+        "name": {
+          "pl": "{\"name\":\"Gospodarka i środowisko\",\"isHidden\":true}"
+        },
+        "weight": 1
+      },
+      {
+        "id": "c3400cda-2203-4c94-b151-7376357d7d93",
+        "name": {
+          "pl": "{\"name\":\"Społeczeństwo i migracja\",\"isHidden\":true}"
+        },
+        "weight": 1
+      },
+      {
+        "id": "e526b631-59ce-4a6b-904c-2f83d224c35c",
+        "name": {
+          "pl": "{\"name\":\"Bezpieczeństwo i polityka zagraniczna\",\"isHidden\":true}"
+        },
+        "weight": 1
+      }
+    ],
+    "orientations": [
+      {
+        "id": "16b458a7-8299-429b-ac25-314c54453f0b",
+        "type": "IDENTITY",
+        "generalName": {
+          "pl": "{\"name\":\"Zielony federalista\"}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Głęboka integracja UE, wspólne instytucje i ambitna polityka klimatyczna.\",\"long\":\"Zielony federalista łączy poparcie dla głębokiej integracji europejskiej z ambitną polityką klimatyczną. Uważa, że w wielu obszarach wspólne decyzje, inwestycje i standardy UE mogą być skuteczniejsze niż działania państw prowadzone osobno. Zwykle popiera rozwój odnawialnych źródeł energii, wspólne finansowanie transformacji oraz współpracę międzynarodową. Profil nie przesądza o jednym stanowisku w każdej sprawie: pokazuje przede wszystkim połączenie prointegracyjnego i proklimatycznego podejścia.\"}"
+        },
+        "color": "#2E7D32",
+        "logoUrl": null,
+        "avatar": "1;4;1:125",
+        "explanation": {
+          "pl": "Na ten wynik wskazują odpowiedzi popierające szersze kompetencje UE, wspólne programy i inwestycje, ambitną transformację klimatyczną oraz wspólne stanowisko europejskie. Znaczenie mają także odpowiedzi dotyczące solidarności i współpracy między państwami."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "e0c37a9d-fc37-47ce-b50b-6b3c8f146102",
+        "type": "IDENTITY",
+        "generalName": {
+          "pl": "{\"name\":\"Europejski socjaldemokrata\"}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Integracja, usługi publiczne, prawa pracownicze i ograniczanie nierówności.\",\"long\":\"Europejski socjaldemokrata popiera współpracę europejską, silne usługi publiczne, ochronę praw pracowniczych i ograniczanie nierówności. Wspólne działania UE postrzega jako narzędzie podnoszenia standardów społecznych i wspierania regionów słabszych gospodarczo. Zazwyczaj opowiada się za regulowaniem rynku tam, gdzie jest to potrzebne do ochrony pracowników, konsumentów i grup narażonych na wykluczenie. W kwestiach społecznych podkreśla równe prawa i udział obywateli.\"}"
+        },
+        "color": "#C62828",
+        "logoUrl": null,
+        "avatar": "1;4;1:156",
+        "explanation": {
+          "pl": "Wynik wynika z odpowiedzi łączących poparcie dla współpracy europejskiej z redystrybucją, usługami publicznymi, ochroną pracowników i aktywną polityką społeczną. Wpływają na niego również stanowiska dotyczące udziału obywateli i solidarności."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "1889e1f4-d486-4be2-9869-2d4ab2a33d44",
+        "type": "IDENTITY",
+        "generalName": {
+          "pl": "{\"name\":\"Liberalny federalista\"}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Silna integracja, wspólny rynek, konkurencja i swoboda działalności gospodarczej.\",\"long\":\"Liberalny federalista popiera silną integrację europejską, wspólne instytucje i jednolite reguły wspólnego rynku. Jednocześnie przywiązuje dużą wagę do konkurencji, przedsiębiorczości, swobody działalności gospodarczej i ograniczania zbędnych barier. Wspólne instytucje UE traktuje jako sposób zapewniania przewidywalnych zasad i skutecznego działania rynku, a nie jako cel sam w sobie. Może popierać współpracę międzynarodową i otwartą wymianę handlową.\"}"
+        },
+        "color": "#F9A825",
+        "logoUrl": null,
+        "avatar": "1;4;1:223",
+        "explanation": {
+          "pl": "Profil odpowiada odpowiedziom łączącym poparcie dla wspólnych kompetencji i instytucji UE z rynkowym podejściem do gospodarki, konkurencji i przedsiębiorczości. Dodatkowe znaczenie mają stanowiska dotyczące otwartego handlu i współpracy międzynarodowej."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "b7e8c771-c190-403b-b079-5bedcfa2b7de",
+        "type": "IDENTITY",
+        "generalName": {
+          "pl": "{\"name\":\"Socjalny federalista\"}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Federalizacja UE połączona z redystrybucją i wspólnymi standardami socjalnymi.\",\"long\":\"Socjalny federalista opowiada się za pogłębianiem integracji europejskiej oraz rozwijaniem wspólnych polityk społecznych i gospodarczych. Uważa, że UE powinna mieć narzędzia do wspierania spójności społecznej, inwestycji publicznych, ochrony pracowników i wyrównywania różnic między regionami. W odróżnieniu od socjaldemokraty mocniej akcentuje przenoszenie części kompetencji i odpowiedzialności na poziom europejski. Wspólne instytucje mają umożliwiać prowadzenie solidarnej polityki ponad granicami państw.\"}"
+        },
+        "color": "#AD1457",
+        "logoUrl": null,
+        "avatar": "1;4;1:204",
+        "explanation": {
+          "pl": "Wynik wskazuje na połączenie poparcia dla federalizacji lub szerokich wspólnych kompetencji z interwencją publiczną, redystrybucją, wspólnymi inwestycjami i standardami społecznymi. Odróżnia go od socjaldemokraty większy nacisk na poziom decyzyjny UE."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "b15de249-eac7-4b96-96e5-74a82982387b",
+        "type": "IDENTITY",
+        "generalName": {
+          "pl": "{\"name\":\"Europejski chadek\"}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Współpraca europejska, społeczna gospodarka rynkowa, wspólnoty lokalne i ostrożne zmiany.\",\"long\":\"Europejski chadek popiera współpracę państw europejskich, społeczną gospodarkę rynkową, rolę wspólnot lokalnych i stopniowe zmiany. Podkreśla znaczenie odpowiedzialności, solidarności, rodziny, organizacji społecznych i stabilnych instytucji. W gospodarce zwykle szuka równowagi między rynkiem a ochroną społeczną. W sprawach integracji preferuje praktyczną współpracę i kompromis, a w kwestiach społecznych większą ostrożność wobec szybkich zmian norm i regulacji.\"}"
+        },
+        "color": "#1565C0",
+        "logoUrl": null,
+        "avatar": "1;4;1:166",
+        "explanation": {
+          "pl": "Do tego profilu prowadzą odpowiedzi łączące umiarkowaną współpracę europejską z gospodarką społeczną, znaczeniem wspólnot i instytucji oraz ostrożnym podejściem do zmian społecznych. Wynik nie oznacza przynależności do konkretnej partii ani wyznania."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "3babd151-48bc-46c9-87bf-aa6d92f4614c",
+        "type": "IDENTITY",
+        "generalName": {
+          "pl": "{\"name\":\"Integracyjny technokrata\"}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Wspólne rozwiązania europejskie, sprawne instytucje i silna rola ekspertyzy.\",\"long\":\"Integracyjny technokrata popiera wspólne rozwiązania europejskie, sprawne instytucje i wykorzystywanie wiedzy eksperckiej przy podejmowaniu złożonych decyzji. Uważa, że część problemów wymaga koordynacji ponad granicami i stabilnych procedur. W demokracji akcentuje rolę instytucji, specjalistycznej wiedzy i przewidywalności prawa, choć nie musi odrzucać demokratycznej kontroli. Współpracę ocenia przede wszystkim przez jej skuteczność i zdolność do rozwiązywania problemów.\"}"
+        },
+        "color": "#546E7A",
+        "logoUrl": null,
+        "avatar": "1;4;1:140",
+        "explanation": {
+          "pl": "Wynik wiąże się z odpowiedziami popierającymi wspólne procedury, koordynację europejską, rolę instytucji i ekspertyzy oraz decyzje oparte na wiedzy i skuteczności. Szczególnie istotne są odpowiedzi dotyczące modelu demokracji i roli ekspertów."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "ef59604b-4910-4024-b650-cac353525680",
+        "type": "IDENTITY",
+        "generalName": {
+          "pl": "{\"name\":\"Proeuropejski reformista\"}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Poparcie dla UE połączone z postulatem reform i praktycznych kompromisów.\",\"long\":\"Proeuropejski reformista popiera członkostwo i współpracę w UE, ale nie traktuje obecnego kształtu Unii jako rozwiązania idealnego. Opowiada się za reformami, usprawnianiem instytucji, przejrzystością i praktycznymi kompromisami. Może popierać wspólne działania tam, gdzie przynoszą wymierne korzyści, a jednocześnie sprzeciwiać się nadmiernej centralizacji lub nieskutecznym regulacjom. Ważne są dla niego demokratyczna legitymacja decyzji, praworządność i współpraca z partnerami.\"}"
+        },
+        "color": "#0288D1",
+        "logoUrl": null,
+        "avatar": "1;4;1:225",
+        "explanation": {
+          "pl": "Profil wynika z poparcia dla europejskiej współpracy połączonego z umiarkowaniem i naciskiem na reformy, warunkowość oraz praktyczne rozwiązania. Wskazują na niego odpowiedzi akceptujące wspólne działania, ale przewidujące wyjątki, kontrolę i możliwość poprawiania instytucji."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "ff753935-43ab-45a6-9e71-a4fed36898db",
+        "type": "IDENTITY",
+        "generalName": {
+          "pl": "{\"name\":\"Zielony liberał\"}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Gospodarka rynkowa i innowacje połączone z ambitną polityką klimatyczną.\",\"long\":\"Zielony liberał łączy gospodarkę rynkową, konkurencję i innowacje z ambitną ochroną klimatu. Uważa, że transformację można przyspieszać dzięki nowym technologiom, inwestycjom prywatnym, stabilnym regulacjom i mechanizmom rynkowym. Popiera rozwój czystej energii i ograniczanie emisji, ale zwraca uwagę na efektywność kosztową i warunki prowadzenia działalności gospodarczej. Integrację europejską ocenia przez pryzmat wspólnego rynku i możliwości wspólnego działania.\"}"
+        },
+        "color": "#7CB342",
+        "logoUrl": null,
+        "avatar": "1;4;1:236",
+        "explanation": {
+          "pl": "Wynik odzwierciedla połączenie rynkowego podejścia do gospodarki z poparciem dla ambitnej polityki klimatycznej, innowacji i transformacji energetycznej. Nie jest to profil gospodarki centralnie planowanej; kluczowe jest wykorzystanie rynku do osiągania celów środowiskowych."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "ff27eb6d-0ecc-44f4-afc0-229c9b071965",
+        "type": "IDENTITY",
+        "generalName": {
+          "pl": "{\"name\":\"Konserwatywny integracjonista\"}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Współpraca UE, ciągłość kulturowa i ostrożność wobec zmian.\",\"long\":\"Konserwatywny integracjonista uznaje wartość współpracy europejskiej i wspólnych instytucji, ale podkreśla ciągłość kulturową, stabilność i ostrożność wobec szybkich zmian społecznych. Może popierać wspólne działania w obszarach bezpieczeństwa, gospodarki lub ochrony granic, jeśli są skuteczne i respektują rolę państw. W kwestiach społecznych większą wagę przywiązuje do tradycji i wspólnych norm. Nie utożsamia współpracy europejskiej z koniecznością pełnej centralizacji.\"}"
+        },
+        "color": "#283593",
+        "logoUrl": null,
+        "avatar": "1;4;1:85",
+        "explanation": {
+          "pl": "Wynik wskazuje na akceptację współpracy europejskiej przy jednoczesnym przywiązaniu do tradycji, stabilności instytucjonalnej i ostrożnych zmian społecznych. Ważne są odpowiedzi pokazujące, że integracja może być użyteczna, ale powinna uwzględniać różnice między państwami."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "93d60be4-0405-43e4-92e3-b7921ff91244",
+        "type": "IDENTITY",
+        "generalName": {
+          "pl": "{\"name\":\"Atlantycki liberalny internacjonalista\"}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Współpraca transatlantycka, instytucje międzynarodowe i gospodarka rynkowa.\",\"long\":\"Atlantycki liberalny internacjonalista popiera współpracę z państwami demokratycznymi, silne więzi transatlantyckie, instytucje międzynarodowe i otwartą gospodarkę. Bezpieczeństwo Europy wiąże z partnerstwem sojuszniczym, a problemy międzynarodowe woli rozwiązywać przez koordynację, prawo i wspólne działania. Popiera europejską współpracę, ale nie musi uważać, że wszystkie kompetencje powinny zostać przeniesione do UE. Ważne są dla niego prawa człowieka i przewidywalne reguły współpracy.\"}"
+        },
+        "color": "#00838F",
+        "logoUrl": null,
+        "avatar": "1;4;1:139",
+        "explanation": {
+          "pl": "Do wyniku prowadzą odpowiedzi popierające współpracę międzynarodową, koordynację z sojusznikami, otwarty handel i wspólne reagowanie na naruszenia prawa. Profil akcentuje wymiar transatlantycki i instytucjonalny, a nie samą centralizację UE."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "f8d14f9c-2707-4e29-82f5-ed768a51bb73",
+        "type": "IDENTITY",
+        "generalName": {
+          "pl": "{\"name\":\"Europejski solidaryzm\"}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Wspólna odpowiedzialność państw, spójność społeczna i współpraca.\",\"long\":\"Europejski solidaryzm podkreśla wspólną odpowiedzialność państw, spójność społeczną i współpracę w rozwiązywaniu problemów przekraczających granice. Popiera mechanizmy dzielenia kosztów i korzyści, wsparcie regionów oraz wspólne działania w kryzysach. Może akceptować różne rozwiązania gospodarcze, jeśli służą solidarności i ograniczaniu nierówności. W demokracji i polityce zagranicznej zwraca uwagę na współodpowiedzialność, konsultacje i wspólne stanowisko.\"}"
+        },
+        "color": "#E64A19",
+        "logoUrl": null,
+        "avatar": "1;4;1:154",
+        "explanation": {
+          "pl": "Wynik odzwierciedla odpowiedzi popierające solidarność między państwami i grupami społecznymi, wspólne reagowanie na kryzysy, wyrównywanie różnic i współpracę instytucjonalną. Profil jest bardziej zdefiniowany przez zasadę solidarności niż przez jeden szczegółowy model gospodarczy."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "758bb0cb-cb7a-488c-9476-13f00ca2e131",
+        "type": "IDENTITY",
+        "generalName": {
+          "pl": "{\"name\":\"Europejski realista strategiczny\"}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Praktyczna współpraca UE oceniana przez skuteczność i interes strategiczny.\",\"long\":\"Europejski realista strategiczny ocenia współpracę i integrację przez pryzmat skuteczności, bezpieczeństwa i interesu strategicznego. Popiera wspólne działania wtedy, gdy zwiększają możliwości Europy, ograniczają zależności lub wzmacniają pozycję państw. W polityce zagranicznej zwraca uwagę na siłę, ryzyka, handel i bezpieczeństwo dostaw. Może wspierać zarówno współpracę z sojusznikami, jak i pragmatyczne porozumienia z partnerami o odmiennych poglądach.\"}"
+        },
+        "color": "#37474F",
+        "logoUrl": null,
+        "avatar": "1;4;1:100",
+        "explanation": {
+          "pl": "Wynik prowadzą odpowiedzi akcentujące skuteczność, bezpieczeństwo, strategiczne zależności i pragmatyczne dobieranie narzędzi. Profil odróżnia się od internacjonalizmu tym, że współpracę ocenia przede wszystkim przez jej konsekwencje dla interesów i bezpieczeństwa."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "980d0ae3-a487-4ff5-8818-b98fb3bc870b",
+        "type": "IDENTITY",
+        "generalName": {
+          "pl": "{\"name\":\"Pragmatyczny konfederalista\"}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Współpraca europejska przy zachowaniu silnej roli państw.\",\"long\":\"Pragmatyczny konfederalista popiera współpracę europejską, ale chce zachować silną rolę państw członkowskich w podejmowaniu najważniejszych decyzji. Preferuje kompromis, elastyczne rozwiązania i wspólne działania w obszarach, w których państwa widzą wyraźną korzyść. Jest sceptyczny wobec automatycznego przenoszenia kolejnych kompetencji na poziom UE. W kwestiach gospodarczych i społecznych może zajmować umiarkowane stanowiska, a jego głównym kryterium jest praktyczność i zgoda państw.\"}"
+        },
+        "color": "#5C6BC0",
+        "logoUrl": null,
+        "avatar": "1;4;1:212",
+        "explanation": {
+          "pl": "Wynik odzwierciedla poparcie dla współpracy i wspólnych rozwiązań przy zachowaniu prawa państw do kontroli, wyjątków i wpływu na decyzje. Kluczowe są odpowiedzi dotyczące zakresu kompetencji, głosowania, budżetu i elastycznego uzgadniania stanowisk."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "fa7254e5-50cf-4dc4-9036-d858bb923c5b",
+        "type": "IDENTITY",
+        "generalName": {
+          "pl": "{\"name\":\"Liberalny suwerenista\"}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Samodzielność państw, wolność gospodarcza i ograniczanie regulacji.\",\"long\":\"Liberalny suwerenista podkreśla samodzielność państw w podejmowaniu decyzji, wolność gospodarczą i ograniczanie nadmiernych regulacji. Akceptuje współpracę europejską, zwłaszcza wspólny rynek i dobrowolne porozumienia, ale jest sceptyczny wobec centralizacji kompetencji. W gospodarce preferuje konkurencję, niższe podatki i większą swobodę przedsiębiorstw. W polityce zagranicznej akcentuje możliwość samodzielnego reprezentowania interesów państwa.\"}"
+        },
+        "color": "#FFB300",
+        "logoUrl": null,
+        "avatar": "1;4;1:130",
+        "explanation": {
+          "pl": "Do tego profilu prowadzą odpowiedzi łączące preferencję dla krajowej samodzielności z rynkowym podejściem do gospodarki, ograniczaniem regulacji i ostrożnością wobec wspólnych zobowiązań. Odróżnia się od narodowego konserwatysty przede wszystkim liberalnym podejściem gospodarczym."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "0d241a7a-663a-44f4-a49f-9268f3c9c7e4",
+        "type": "IDENTITY",
+        "generalName": {
+          "pl": "{\"name\":\"Rynkowy eurorealista\"}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Akceptacja wspólnego rynku, krytyka centralizacji, regulacji i nadmiernych wydatków.\",\"long\":\"Rynkowy eurorealista akceptuje wspólny rynek i praktyczne korzyści członkostwa w UE, ale krytycznie ocenia centralizację, nadmierne regulacje i rozbudowę wspólnych wydatków. Preferuje konkurencję, odpowiedzialność budżetową i rozwiązania, które wspierają przedsiębiorczość. Nie odrzuca współpracy europejskiej jako takiej; chce, aby była ograniczona do obszarów, w których daje konkretne rezultaty. W polityce zagranicznej może popierać pragmatyczne działania gospodarcze.\"}"
+        },
+        "color": "#EF6C00",
+        "logoUrl": null,
+        "avatar": "1;4;1:96",
+        "explanation": {
+          "pl": "Wynik wskazuje na poparcie dla wspólnego rynku i wybranych form współpracy przy jednoczesnym sprzeciwie wobec nadmiernych wydatków, regulacji i centralizacji. Profil odróżnia się od liberalnego suwerenisty większą akceptacją integracji gospodarczej i wspólnych reguł rynku."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "4b9084e4-9dd1-46f5-b01a-3c883428d68b",
+        "type": "IDENTITY",
+        "generalName": {
+          "pl": "{\"name\":\"Narodowy konserwatysta\"}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Suwerenność państwa, tradycja, kontrola migracji i ostrożność wobec integracji.\",\"long\":\"Narodowy konserwatysta podkreśla suwerenność państwa, znaczenie tradycji, ciągłość kulturową i krajową kontrolę nad kluczowymi decyzjami. Jest ostrożny wobec przekazywania kompetencji instytucjom ponadnarodowym i preferuje silną kontrolę migracji. W polityce społecznej większą wagę przywiązuje do norm większości i stabilności. Współpracę międzynarodową ocenia przez pryzmat bezpieczeństwa i interesu państwa, nie odrzucając jej automatycznie.\"}"
+        },
+        "color": "#4E342E",
+        "logoUrl": null,
+        "avatar": "1;4;1:136",
+        "explanation": {
+          "pl": "Profil odpowiada odpowiedziom akcentującym samodzielność państwa, tradycję, kontrolę migracji i ostrożność wobec integracji. Odróżnia się od suwerenistycznego konserwatysty szerszym naciskiem na tożsamość narodową i kulturową."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "14db8703-1508-4622-8e96-09c570233d72",
+        "type": "IDENTITY",
+        "generalName": {
+          "pl": "{\"name\":\"Suwerenistyczny konserwatysta\"}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Krajowa kontrola polityki, konserwatywne wartości i sceptycyzm wobec transferu kompetencji.\",\"long\":\"Suwerenistyczny konserwatysta łączy przywiązanie do tradycyjnych norm społecznych z silnym sprzeciwem wobec przenoszenia kompetencji na poziom ponadnarodowy. Podkreśla rolę parlamentów i rządów krajowych, prawo państw do weta oraz kontrolę nad polityką migracyjną. Może akceptować współpracę między państwami, jeśli pozostaje ona pod kontrolą krajowych władz. Jego stanowisko jest przede wszystkim ustrojowe: najważniejsze decyzje powinny pozostawać blisko krajowego mandatu demokratycznego.\"}"
+        },
+        "color": "#6D4C41",
+        "logoUrl": null,
+        "avatar": "1;4;1:183",
+        "explanation": {
+          "pl": "Wynik wskazuje na połączenie konserwatywnych wartości społecznych z silną preferencją dla krajowej kontroli decyzji i ograniczania transferu kompetencji. W porównaniu z narodowym konserwatystą mocniej akcentuje mechanizmy suwerenności i sprzeciw wobec centralizacji."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "c86a16a6-b9fc-40eb-a24b-00fdd2322518",
+        "type": "IDENTITY",
+        "generalName": {
+          "pl": "{\"name\":\"Europejski libertarianin\"}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Wolność jednostki, ograniczona rola państwa, niskie podatki i decentralizacja.\",\"long\":\"Europejski libertarianin stawia na wolność jednostki, ograniczoną rolę państwa, niskie podatki i decentralizację. Jest sceptyczny wobec rozbudowanych regulacji i przymusowych mechanizmów redystrybucji, a decyzje chciałby pozostawiać możliwie blisko obywateli i lokalnych wspólnot. Może popierać swobodę przepływu i wspólny rynek, ale nie musi popierać silnej centralizacji politycznej. Wartości obywatelskie interpretuje przez pryzmat autonomii i ograniczania władzy.\"}"
+        },
+        "color": "#FDD835",
+        "logoUrl": null,
+        "avatar": "1;4;1:121",
+        "explanation": {
+          "pl": "Do wyniku prowadzą odpowiedzi popierające wolność gospodarczą i osobistą, ograniczanie podatków i regulacji oraz decentralizację. Profil łączy liberalizm gospodarczy z nieufnością wobec nadmiernej koncentracji władzy, niezależnie od tego, czy występuje ona na poziomie krajowym, czy unijnym."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "ed85134d-328b-4293-b988-b16dca42cd91",
+        "type": "IDENTITY",
+        "generalName": {
+          "pl": "{\"name\":\"Socjalista eurosceptyczny\"}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Redystrybucja i usługi publiczne połączone z krytyką liberalnego modelu gospodarczego UE i centralizacji.\",\"long\":\"Socjalista eurosceptyczny popiera redystrybucję, silne usługi publiczne i ochronę pracowników, ale krytycznie ocenia dominację liberalnego modelu gospodarczego w UE oraz nadmierną centralizację. Uważa, że integracja nie powinna ograniczać możliwości prowadzenia demokratycznej polityki społecznej i gospodarczej przez państwa. Może popierać współpracę międzynarodową, jeśli służy solidarności, prawom pracowniczym i ograniczaniu nierówności.\"}"
+        },
+        "color": "#B71C1C",
+        "logoUrl": null,
+        "avatar": "1;4;1:148",
+        "explanation": {
+          "pl": "Wynik łączy odpowiedzi prospołeczne i redystrybucyjne z krytyką centralizacji oraz rynkowego modelu integracji. Odróżnia się od socjaldemokraty większym sceptycyzmem wobec obecnego kierunku polityki gospodarczej UE i silniejszym naciskiem na krajową możliwość prowadzenia polityki społecznej."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "a3dadc0e-dc89-4aff-b3d6-c9a76e405ba1",
+        "type": "IDENTITY",
+        "generalName": {
+          "pl": "{\"name\":\"Suwerenistyczny ekosocjalista\"}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Ekologia, sprawiedliwość społeczna i publiczna kontrola strategicznych sektorów przy nieufności wobec centralizacji.\",\"long\":\"Suwerenistyczny ekosocjalista łączy ochronę środowiska i sprawiedliwość społeczną z publiczną kontrolą strategicznych sektorów gospodarki. Popiera transformację energetyczną, ale chce, aby jej tempo i sposób realizacji uwzględniały lokalne potrzeby, miejsca pracy i krajowe możliwości. Jest sceptyczny wobec centralizacji i rozwiązań rynkowych, które przenoszą koszty transformacji na gospodarstwa domowe lub pracowników. Ważna jest dla niego kontrola społeczna nad kluczowymi zasobami.\"}"
+        },
+        "color": "#558B2F",
+        "logoUrl": null,
+        "avatar": "1;4;1:227",
+        "explanation": {
+          "pl": "Profil wskazuje na połączenie proekologicznego i egalitarnego podejścia z nieufnością wobec centralizacji oraz preferencją dla publicznej kontroli strategicznych sektorów. Istotne są odpowiedzi o kosztach transformacji, ochronie pracowników i krajowym tempie zmian."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "21f36491-0722-421e-be38-c8c180c783a9",
+        "type": "IDENTITY",
+        "generalName": {
+          "pl": "{\"name\":\"Zielony lokalista\"}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Ochrona przyrody, lokalna samorządność i decyzje blisko społeczności.\",\"long\":\"Zielony lokalista stawia na ochronę przyrody, lokalną samorządność i podejmowanie decyzji możliwie blisko społeczności. Preferuje rozwiązania dostosowane do warunków konkretnych miejsc, udział mieszkańców i wzmacnianie lokalnej odporności. Może popierać ambitne działania klimatyczne, ale nie zakłada, że muszą być zarządzane centralnie. W gospodarce zwraca uwagę na lokalne przedsiębiorstwa, krótkie łańcuchy dostaw i ochronę zasobów.\"}"
+        },
+        "color": "#43A047",
+        "logoUrl": null,
+        "avatar": "1;4;1:248",
+        "explanation": {
+          "pl": "Wynik odzwierciedla odpowiedzi łączące ochronę środowiska z decentralizacją, lokalnym udziałem mieszkańców i ostrożnością wobec odgórnych rozwiązań. Profil nie oznacza sprzeciwu wobec współpracy, lecz preferencję dla działań zakorzenionych lokalnie."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "8952bad0-fba5-4d37-85d6-f2f264d3ddc6",
+        "type": "IDENTITY",
+        "generalName": {
+          "pl": "{\"name\":\"Republikanin komunitarystyczny\"}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Wspólnota, obowiązki obywatelskie, lokalne instytucje i tradycja.\",\"long\":\"Republikanin komunitarystyczny podkreśla znaczenie wspólnoty politycznej, obowiązków obywatelskich, lokalnych instytucji i wspólnego dobra. Wolność rozumie nie tylko jako brak ingerencji, lecz także jako możliwość współdecydowania i uczestniczenia w życiu wspólnoty. Zwraca uwagę na ciągłość instytucji, odpowiedzialność obywateli i znaczenie tradycji. Może popierać współpracę europejską, jeśli wzmacnia ona wspólnoty i nie osłabia demokratycznej odpowiedzialności.\"}"
+        },
+        "color": "#8D6E63",
+        "logoUrl": null,
+        "avatar": "1;4;1:206",
+        "explanation": {
+          "pl": "Do wyniku prowadzą odpowiedzi akcentujące wspólnotę, odpowiedzialność obywatelską, lokalne instytucje i tradycję. Ważne są również stanowiska dotyczące udziału mieszkańców i tego, gdzie powinny zapadać decyzje."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "c9decb2d-761e-47d5-ab4f-8f653a36e45a",
+        "type": "IDENTITY",
+        "generalName": {
+          "pl": "{\"name\":\"Socjallibertarianin\"}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Wolności obywatelskie i społeczne połączone z egalitarnym podejściem do gospodarki.\",\"long\":\"Socjallibertarianin łączy szerokie wolności obywatelskie i społeczne z egalitarnym podejściem do gospodarki. Popiera ochronę autonomii jednostki, pluralizm i równe prawa, a jednocześnie uważa, że państwo powinno przeciwdziałać nierównościom i zapewniać dostęp do podstawowych usług. Jest sceptyczny wobec nadmiernej koncentracji władzy i ceni udział obywateli w decyzjach. Współpracę europejską ocenia przez pryzmat praw, solidarności i realnych korzyści społecznych.\"}"
+        },
+        "color": "#8E24AA",
+        "logoUrl": null,
+        "avatar": "1;4;1:252",
+        "explanation": {
+          "pl": "Wynik łączy odpowiedzi propluralistyczne i wolnościowe z poparciem dla usług publicznych, ochrony pracowników i ograniczania nierówności. Odróżnia się od socjaldemokraty silniejszym akcentem na autonomię jednostki i wolności obywatelskie."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "28b8e3f9-afa7-417b-aa85-f4246f108b13",
+        "type": "IDENTITY",
+        "generalName": {
+          "pl": "{\"name\":\"Ekologiczny suwerenista\"}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Ochrona środowiska i bezpieczeństwo zasobów przy krajowym wyborze tempa transformacji.\",\"long\":\"Ekologiczny suwerenista popiera ochronę środowiska i bezpieczeństwo zasobów, ale uważa, że państwa powinny zachować istotny wpływ na wybór tempa i narzędzi transformacji. Zwraca uwagę na stabilność dostaw energii, koszty dla gospodarstw domowych i przemysłu oraz krajowe uwarunkowania. Może popierać odnawialne źródła energii i ochronę przyrody, jednocześnie sprzeciwiając się jednolitym rozwiązaniom narzucanym bez uwzględnienia różnic między państwami.\"}"
+        },
+        "color": "#827717",
+        "logoUrl": null,
+        "avatar": "1;4;1:197",
+        "explanation": {
+          "pl": "Profil wynika z odpowiedzi łączących poparcie dla ochrony środowiska z preferencją dla krajowej kontroli nad polityką energetyczną i tempem transformacji. Odróżnia się od zielonego lokalisty większym naciskiem na państwową suwerenność i bezpieczeństwo zasobów."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "1e322c40-8958-4f1b-8d6d-ca1d0b98c242",
+        "type": "COMPASS",
+        "generalName": {
+          "pl": "{\"name\":\"INT-FED\",\"isHidden\":true}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Więcej wspólnych kompetencji UE\",\"long\":\"Biegun oznacza preferencję dla szerszego zakresu decyzji podejmowanych wspólnie przez instytucje UE. Dotyczy podziału kompetencji, a nie sympatii do Europy.\"}"
+        },
+        "color": "#1565C0",
+        "logoUrl": null,
+        "avatar": "1;4;1:105",
+        "explanation": {
+          "pl": "Wynik na tej osi zależy od odpowiedzi przypisanych do tego bieguna. Jest to opis wymiaru poglądów, a nie odrębna tożsamość polityczna."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "6348d8da-f96f-42fc-9cc0-3300f26103ee",
+        "type": "COMPASS",
+        "generalName": {
+          "pl": "{\"name\":\"INT-NAT\",\"isHidden\":true}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Większa samodzielność państw\",\"long\":\"Biegun oznacza preferencję dla pozostawienia większej liczby decyzji rządom i parlamentom krajowym oraz ostrożność wobec przenoszenia kompetencji na poziom UE.\"}"
+        },
+        "color": "#6D4C41",
+        "logoUrl": null,
+        "avatar": "1;4;1:168",
+        "explanation": {
+          "pl": "Wynik na tej osi zależy od odpowiedzi przypisanych do tego bieguna. Jest to opis wymiaru poglądów, a nie odrębna tożsamość polityczna."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "b83279ad-dcea-4851-af82-35e16b922819",
+        "type": "COMPASS",
+        "generalName": {
+          "pl": "{\"name\":\"ECO-SOC\",\"isHidden\":true}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Silniejsza rola państwa i usług publicznych\",\"long\":\"Biegun oznacza poparcie dla redystrybucji, regulacji rynku, inwestycji publicznych i szerokiego dostępu do usług publicznych.\"}"
+        },
+        "color": "#C62828",
+        "logoUrl": null,
+        "avatar": "1;4;1:150",
+        "explanation": {
+          "pl": "Wynik na tej osi zależy od odpowiedzi przypisanych do tego bieguna. Jest to opis wymiaru poglądów, a nie odrębna tożsamość polityczna."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "6e81cf83-d05e-4a27-8350-472cce7afc6f",
+        "type": "COMPASS",
+        "generalName": {
+          "pl": "{\"name\":\"ECO-MKT\",\"isHidden\":true}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Większa swoboda rynku\",\"long\":\"Biegun oznacza większą rolę konkurencji, przedsiębiorstw i mechanizmów rynkowych oraz ograniczanie regulacji i wydatków publicznych.\"}"
+        },
+        "color": "#EF6C00",
+        "logoUrl": null,
+        "avatar": "1;4;1:239",
+        "explanation": {
+          "pl": "Wynik na tej osi zależy od odpowiedzi przypisanych do tego bieguna. Jest to opis wymiaru poglądów, a nie odrębna tożsamość polityczna."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "32a05fa0-8c77-4d16-ae77-6116049f39e8",
+        "type": "COMPASS",
+        "generalName": {
+          "pl": "{\"name\":\"SOC-OPEN\",\"isHidden\":true}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Otwartość i pluralizm\",\"long\":\"Biegun oznacza poparcie dla autonomii jednostki, równych praw, różnorodności poglądów i ochrony przed dyskryminacją.\"}"
+        },
+        "color": "#8E24AA",
+        "logoUrl": null,
+        "avatar": "1;4;1:238",
+        "explanation": {
+          "pl": "Wynik na tej osi zależy od odpowiedzi przypisanych do tego bieguna. Jest to opis wymiaru poglądów, a nie odrębna tożsamość polityczna."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "c637e73f-83e6-4c0d-8aee-fc78ef676835",
+        "type": "COMPASS",
+        "generalName": {
+          "pl": "{\"name\":\"SOC-TRAD\",\"isHidden\":true}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Tradycja i ciągłość\",\"long\":\"Biegun oznacza większe znaczenie tradycyjnych norm, ciągłości kulturowej i ostrożności wobec szybkich zmian społecznych.\"}"
+        },
+        "color": "#4E342E",
+        "logoUrl": null,
+        "avatar": "1;4;1:164",
+        "explanation": {
+          "pl": "Wynik na tej osi zależy od odpowiedzi przypisanych do tego bieguna. Jest to opis wymiaru poglądów, a nie odrębna tożsamość polityczna."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "67f5c791-7f49-4a57-9eaa-6360d1f355d1",
+        "type": "COMPASS",
+        "generalName": {
+          "pl": "{\"name\":\"CLI-GREEN\",\"isHidden\":true}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Szybka transformacja klimatyczna\",\"long\":\"Biegun oznacza poparcie dla szybkiego ograniczania emisji, rozwoju źródeł niskoemisyjnych i ambitnych celów ochrony środowiska.\"}"
+        },
+        "color": "#2E7D32",
+        "logoUrl": null,
+        "avatar": "1;4;1:177",
+        "explanation": {
+          "pl": "Wynik na tej osi zależy od odpowiedzi przypisanych do tego bieguna. Jest to opis wymiaru poglądów, a nie odrębna tożsamość polityczna."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "1c292423-951d-4a30-8516-f310affdf726",
+        "type": "COMPASS",
+        "generalName": {
+          "pl": "{\"name\":\"CLI-PRAG\",\"isHidden\":true}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Stopniowe zmiany i bezpieczeństwo energii\",\"long\":\"Biegun oznacza preferencję dla stopniowego tempa zmian z uwzględnieniem kosztów, stabilności dostaw, technologii i sytuacji gospodarstw domowych oraz przemysłu.\"}"
+        },
+        "color": "#757575",
+        "logoUrl": null,
+        "avatar": "1;4;1:140",
+        "explanation": {
+          "pl": "Wynik na tej osi zależy od odpowiedzi przypisanych do tego bieguna. Jest to opis wymiaru poglądów, a nie odrębna tożsamość polityczna."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "270a6567-6d2a-4dcf-8ac9-3b41a0ff2b17",
+        "type": "COMPASS",
+        "generalName": {
+          "pl": "{\"name\":\"MIG-SOL\",\"isHidden\":true}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Wspólne zasady i solidarność\",\"long\":\"Biegun oznacza poparcie dla wspólnej odpowiedzialności państw, współpracy w procedurach azylowych i działań integracyjnych.\"}"
+        },
+        "color": "#00838F",
+        "logoUrl": null,
+        "avatar": "1;4;1:238",
+        "explanation": {
+          "pl": "Wynik na tej osi zależy od odpowiedzi przypisanych do tego bieguna. Jest to opis wymiaru poglądów, a nie odrębna tożsamość polityczna."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "9227859a-06d4-487f-bee2-4179b1a55747",
+        "type": "COMPASS",
+        "generalName": {
+          "pl": "{\"name\":\"MIG-CONT\",\"isHidden\":true}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Kontrola krajowa i ograniczanie napływu\",\"long\":\"Biegun oznacza większą rolę krajowej kontroli granic i polityki migracyjnej oraz nacisk na ograniczanie nieuregulowanego napływu.\"}"
+        },
+        "color": "#37474F",
+        "logoUrl": null,
+        "avatar": "1;4;1:200",
+        "explanation": {
+          "pl": "Wynik na tej osi zależy od odpowiedzi przypisanych do tego bieguna. Jest to opis wymiaru poglądów, a nie odrębna tożsamość polityczna."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "f13e8e7f-2bf3-45ed-9a64-74e3e7900b92",
+        "type": "COMPASS",
+        "generalName": {
+          "pl": "{\"name\":\"DEF-COM\",\"isHidden\":true}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Wspólne europejskie zdolności obronne\",\"long\":\"Biegun oznacza poparcie dla rozwijania wspólnych zdolności, zakupów, planowania i koordynacji obronnej w Europie. Nie oznacza sprzeciwu wobec NATO.\"}"
+        },
+        "color": "#283593",
+        "logoUrl": null,
+        "avatar": "1;4;1:229",
+        "explanation": {
+          "pl": "Wynik na tej osi zależy od odpowiedzi przypisanych do tego bieguna. Jest to opis wymiaru poglądów, a nie odrębna tożsamość polityczna."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "ecd5f0ea-a100-4f57-a3b1-242e1c4de212",
+        "type": "COMPASS",
+        "generalName": {
+          "pl": "{\"name\":\"DEF-NAT\",\"isHidden\":true}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Pierwszeństwo zdolności narodowych\",\"long\":\"Biegun oznacza preferencję dla krajowej kontroli nad wojskiem, zakupami i planowaniem obronnym. Nie wyklucza współpracy w NATO ani z innymi państwami.\"}"
+        },
+        "color": "#5D4037",
+        "logoUrl": null,
+        "avatar": "1;4;1:210",
+        "explanation": {
+          "pl": "Wynik na tej osi zależy od odpowiedzi przypisanych do tego bieguna. Jest to opis wymiaru poglądów, a nie odrębna tożsamość polityczna."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "48b5834d-c189-4ddd-b523-000c2e0bd1f9",
+        "type": "COMPASS",
+        "generalName": {
+          "pl": "{\"name\":\"DEM-DIR\",\"isHidden\":true}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Większy bezpośredni udział obywateli\",\"long\":\"Biegun oznacza preferencję dla referendów, konsultacji i bezpośredniego wpływu obywateli na ważne decyzje.\"}"
+        },
+        "color": "#F9A825",
+        "logoUrl": null,
+        "avatar": "1;4;1:98",
+        "explanation": {
+          "pl": "Wynik na tej osi zależy od odpowiedzi przypisanych do tego bieguna. Jest to opis wymiaru poglądów, a nie odrębna tożsamość polityczna."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "cffd4c1f-da5f-49c9-80f3-7356201f8117",
+        "type": "COMPASS",
+        "generalName": {
+          "pl": "{\"name\":\"DEM-REP\",\"isHidden\":true}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Większa rola instytucji przedstawicielskich i ekspertyzy\",\"long\":\"Biegun oznacza większą rolę parlamentów, wybranych przedstawicieli, stabilnych procedur i wiedzy eksperckiej w podejmowaniu decyzji.\"}"
+        },
+        "color": "#546E7A",
+        "logoUrl": null,
+        "avatar": "1;4;1:174",
+        "explanation": {
+          "pl": "Wynik na tej osi zależy od odpowiedzi przypisanych do tego bieguna. Jest to opis wymiaru poglądów, a nie odrębna tożsamość polityczna."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "ac366989-e543-4720-8355-8932d29fc24e",
+        "type": "COMPASS",
+        "generalName": {
+          "pl": "{\"name\":\"FOR-MULTI\",\"isHidden\":true}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Współpraca międzynarodowa\",\"long\":\"Biegun oznacza preferencję dla wspólnych działań, instytucji międzynarodowych, prawa i koordynacji z partnerami.\"}"
+        },
+        "color": "#0288D1",
+        "logoUrl": null,
+        "avatar": "1;4;1:143",
+        "explanation": {
+          "pl": "Wynik na tej osi zależy od odpowiedzi przypisanych do tego bieguna. Jest to opis wymiaru poglądów, a nie odrębna tożsamość polityczna."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "3d8787b3-300f-4720-8512-af6cca294f2e",
+        "type": "COMPASS",
+        "generalName": {
+          "pl": "{\"name\":\"FOR-REAL\",\"isHidden\":true}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Realizm i interes strategiczny\",\"long\":\"Biegun oznacza ocenianie współpracy przez jej skutki dla bezpieczeństwa, gospodarki, siły i interesów strategicznych państwa lub Europy.\"}"
+        },
+        "color": "#424242",
+        "logoUrl": null,
+        "avatar": "1;4;1:238",
+        "explanation": {
+          "pl": "Wynik na tej osi zależy od odpowiedzi przypisanych do tego bieguna. Jest to opis wymiaru poglądów, a nie odrębna tożsamość polityczna."
+        },
+        "linkedOrientations": []
+      }
+    ],
+    "questions": [
+      {
+        "id": "87256a4d-88e5-4482-83a4-fb36bd000000",
+        "categoryId": "066498c1-5069-4b00-8498-429cad7a5186",
+        "text": {
+          "pl": "W których obszarach UE powinna mieć prawo podejmować wiążące decyzje w imieniu państw członkowskich?"
+        },
+        "explanation": {
+          "pl": "Co to znaczy? Chodzi o zakres spraw, w których decyzja wspólna obowiązywałaby wszystkie państwa."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "W większości spraw, w których wspólne zasady ułatwiają działanie UE"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "16b458a7-8299-429b-ac25-314c54453f0b",
+              "b7e8c771-c190-403b-b079-5bedcfa2b7de",
+              "1e322c40-8958-4f1b-8d6d-ca1d0b98c242"
+            ]
+          },
+          {
+            "text": {
+              "pl": "W kilku wyraźnie wskazanych obszarach, np. handlu lub ochronie granic"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "ef59604b-4910-4024-b650-cac353525680",
+              "758bb0cb-cb7a-488c-9476-13f00ca2e131",
+              "1e322c40-8958-4f1b-8d6d-ca1d0b98c242"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Tylko w sprawach, które państwa wcześniej wspólnie uzgodnią"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "b15de249-eac7-4b96-96e5-74a82982387b",
+              "980d0ae3-a487-4ff5-8818-b98fb3bc870b",
+              "6348d8da-f96f-42fc-9cc0-3300f26103ee"
+            ]
+          },
+          {
+            "text": {
+              "pl": "W bardzo niewielu obszarach; większość decyzji powinna pozostać krajowa"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "4b9084e4-9dd1-46f5-b01a-3c883428d68b",
+              "14db8703-1508-4622-8e96-09c570233d72",
+              "6348d8da-f96f-42fc-9cc0-3300f26103ee"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "9cdc2c93-38b0-441f-85ad-2be19f000000",
+        "categoryId": "066498c1-5069-4b00-8498-429cad7a5186",
+        "text": {
+          "pl": "Jak UE powinna podejmować decyzje, gdy część państw sprzeciwia się wspólnemu rozwiązaniu?"
+        },
+        "explanation": {
+          "pl": "Co to znaczy? Pytanie dotyczy zasad głosowania w Radzie UE, a nie tego, czy państwa mogą prowadzić własną politykę."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "W większości spraw wystarczy głosowanie większościowe"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "16b458a7-8299-429b-ac25-314c54453f0b",
+              "3babd151-48bc-46c9-87bf-aa6d92f4614c",
+              "1e322c40-8958-4f1b-8d6d-ca1d0b98c242"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Większość w zwykłych sprawach, jednomyślność w najważniejszych"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "ef59604b-4910-4024-b650-cac353525680",
+              "980d0ae3-a487-4ff5-8818-b98fb3bc870b",
+              "1e322c40-8958-4f1b-8d6d-ca1d0b98c242"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Jednomyślność powinna być zasadą, z nielicznymi wyjątkami"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "b15de249-eac7-4b96-96e5-74a82982387b",
+              "14db8703-1508-4622-8e96-09c570233d72",
+              "6348d8da-f96f-42fc-9cc0-3300f26103ee"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Każde państwo powinno zachować szerokie prawo weta"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "fa7254e5-50cf-4dc4-9036-d858bb923c5b",
+              "4b9084e4-9dd1-46f5-b01a-3c883428d68b",
+              "6348d8da-f96f-42fc-9cc0-3300f26103ee"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "80b94eb7-d70c-4449-8b8b-0a8ae1000000",
+        "categoryId": "066498c1-5069-4b00-8498-429cad7a5186",
+        "text": {
+          "pl": "Jaki zakres powinien mieć budżet UE?"
+        },
+        "explanation": {
+          "pl": "Co to znaczy? Chodzi o wielkość wspólnej puli pieniędzy, a nie o to, na co powinny wydawać pieniądze państwa."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Znacznie większy, by finansować więcej wspólnych programów"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "16b458a7-8299-429b-ac25-314c54453f0b",
+              "b7e8c771-c190-403b-b079-5bedcfa2b7de",
+              "1e322c40-8958-4f1b-8d6d-ca1d0b98c242"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Nieco większy, ale tylko dla uzgodnionych priorytetów"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "ef59604b-4910-4024-b650-cac353525680",
+              "f8d14f9c-2707-4e29-82f5-ed768a51bb73",
+              "1e322c40-8958-4f1b-8d6d-ca1d0b98c242"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zbliżony do obecnego poziomu"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "980d0ae3-a487-4ff5-8818-b98fb3bc870b",
+              "0d241a7a-663a-44f4-a49f-9268f3c9c7e4",
+              "6348d8da-f96f-42fc-9cc0-3300f26103ee"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Mniejszy; większość wydatków powinna pozostać w budżetach krajowych"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "fa7254e5-50cf-4dc4-9036-d858bb923c5b",
+              "4b9084e4-9dd1-46f5-b01a-3c883428d68b",
+              "6348d8da-f96f-42fc-9cc0-3300f26103ee"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "1dc6b7e6-bf6c-4452-8d91-328dcc000000",
+        "categoryId": "066498c1-5069-4b00-8498-429cad7a5186",
+        "text": {
+          "pl": "Czy UE powinna zaciągać wspólny dług na duże inwestycje?"
+        },
+        "explanation": {
+          "pl": "Co to znaczy? Wspólny dług oznacza wspólne finansowanie i odpowiedzialność za spłatę."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Tak, regularnie w ważnych wspólnych projektach"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "16b458a7-8299-429b-ac25-314c54453f0b",
+              "b7e8c771-c190-403b-b079-5bedcfa2b7de",
+              "1e322c40-8958-4f1b-8d6d-ca1d0b98c242"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Tak, ale tylko wyjątkowo i z limitami"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "ef59604b-4910-4024-b650-cac353525680",
+              "758bb0cb-cb7a-488c-9476-13f00ca2e131",
+              "1e322c40-8958-4f1b-8d6d-ca1d0b98c242"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Raczej nie; lepsze są osobne budżety"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "980d0ae3-a487-4ff5-8818-b98fb3bc870b",
+              "0d241a7a-663a-44f4-a49f-9268f3c9c7e4",
+              "6348d8da-f96f-42fc-9cc0-3300f26103ee"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Nie; wspólny dług przenosi ryzyko między państwami"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "fa7254e5-50cf-4dc4-9036-d858bb923c5b",
+              "14db8703-1508-4622-8e96-09c570233d72",
+              "6348d8da-f96f-42fc-9cc0-3300f26103ee"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "c36fafc5-9084-443b-8ea0-f3833e000000",
+        "categoryId": "4cf45196-b461-45d1-87d8-f9bb31b91ce8",
+        "text": {
+          "pl": "Kto powinien mieć decydujący wpływ na wybór przewodniczącego Komisji Europejskiej?"
+        },
+        "explanation": {
+          "pl": "Co to znaczy? Pytanie dotyczy demokratycznej procedury wyboru osoby kierującej Komisją Europejską."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Obywatele UE w bezpośrednim głosowaniu"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "ef59604b-4910-4024-b650-cac353525680",
+              "c9decb2d-761e-47d5-ab4f-8f653a36e45a",
+              "48b5834d-c189-4ddd-b523-000c2e0bd1f9"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Parlament Europejski, którego skład wybierają obywatele"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "e0c37a9d-fc37-47ce-b50b-6b3c8f146102",
+              "3babd151-48bc-46c9-87bf-aa6d92f4614c",
+              "cffd4c1f-da5f-49c9-80f3-7356201f8117"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Parlament Europejski i rządy państw wspólnie"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "b15de249-eac7-4b96-96e5-74a82982387b",
+              "f8d14f9c-2707-4e29-82f5-ed768a51bb73",
+              "cffd4c1f-da5f-49c9-80f3-7356201f8117"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Przede wszystkim rządy państw członkowskich"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "ff27eb6d-0ecc-44f4-afc0-229c9b071965",
+              "4b9084e4-9dd1-46f5-b01a-3c883428d68b",
+              "6348d8da-f96f-42fc-9cc0-3300f26103ee"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "e84162e9-1375-440d-829c-228cb1000000",
+        "categoryId": "066498c1-5069-4b00-8498-429cad7a5186",
+        "text": {
+          "pl": "Jakie podejście do dalszego rozszerzania UE jest najlepsze?"
+        },
+        "explanation": {
+          "pl": "Co to znaczy? Rozszerzenie oznacza przyjmowanie nowych państw."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Szybkie rozszerzenie, jeśli kandydat spełnia warunki"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "16b458a7-8299-429b-ac25-314c54453f0b",
+              "1e322c40-8958-4f1b-8d6d-ca1d0b98c242"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Rozszerzenie etapami i z okresami przejściowymi"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "b15de249-eac7-4b96-96e5-74a82982387b",
+              "980d0ae3-a487-4ff5-8818-b98fb3bc870b",
+              "1e322c40-8958-4f1b-8d6d-ca1d0b98c242"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Najpierw reforma instytucji UE"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "3babd151-48bc-46c9-87bf-aa6d92f4614c",
+              "ef59604b-4910-4024-b650-cac353525680",
+              "6348d8da-f96f-42fc-9cc0-3300f26103ee"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Wstrzymanie rozszerzenia do czasu rozwiązania obecnych problemów"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "4b9084e4-9dd1-46f5-b01a-3c883428d68b",
+              "14db8703-1508-4622-8e96-09c570233d72",
+              "6348d8da-f96f-42fc-9cc0-3300f26103ee"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "94885f5f-a45f-4455-8b84-772407000000",
+        "categoryId": "07dd93ff-1b84-46c3-b860-55f905bab376",
+        "text": {
+          "pl": "Co powinno być priorytetem polityki gospodarczej UE?"
+        },
+        "explanation": {
+          "pl": "Co to znaczy? Wybierz główny cel, nawet jeśli pozostałe też są ważne."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zmniejszanie nierówności i wzmacnianie usług publicznych"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "e0c37a9d-fc37-47ce-b50b-6b3c8f146102",
+              "ed85134d-328b-4293-b988-b16dca42cd91",
+              "b83279ad-dcea-4851-af82-35e16b922819"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Łączenie wzrostu z ochroną pracowników"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "b15de249-eac7-4b96-96e5-74a82982387b",
+              "f8d14f9c-2707-4e29-82f5-ed768a51bb73",
+              "b83279ad-dcea-4851-af82-35e16b922819"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Wspieranie konkurencji i przedsiębiorstw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "1889e1f4-d486-4be2-9869-2d4ab2a33d44",
+              "ff753935-43ab-45a6-9e71-a4fed36898db",
+              "6e81cf83-d05e-4a27-8350-472cce7afc6f"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Ograniczanie regulacji i wydatków publicznych"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "fa7254e5-50cf-4dc4-9036-d858bb923c5b",
+              "c86a16a6-b9fc-40eb-a24b-00fdd2322518",
+              "6e81cf83-d05e-4a27-8350-472cce7afc6f"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "5b08e08a-7188-4452-8db2-922c61000000",
+        "categoryId": "07dd93ff-1b84-46c3-b860-55f905bab376",
+        "text": {
+          "pl": "Jak UE powinna reagować, gdy duża firma dominuje na rynku?"
+        },
+        "explanation": {
+          "pl": "Co to znaczy? Chodzi o równowagę między konkurencją, konsumentami i swobodą firm."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Silnie ograniczać monopolizację"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "e0c37a9d-fc37-47ce-b50b-6b3c8f146102",
+              "ef59604b-4910-4024-b650-cac353525680",
+              "b83279ad-dcea-4851-af82-35e16b922819"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Egzekwować reguły konkurencji bez nadmiernej ingerencji"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "1889e1f4-d486-4be2-9869-2d4ab2a33d44",
+              "b15de249-eac7-4b96-96e5-74a82982387b",
+              "b83279ad-dcea-4851-af82-35e16b922819"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Interweniować głównie przy wyraźnej szkodzie konsumentów"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "758bb0cb-cb7a-488c-9476-13f00ca2e131",
+              "6e81cf83-d05e-4a27-8350-472cce7afc6f"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Pozostawić więcej miejsca rynkowi"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "0d241a7a-663a-44f4-a49f-9268f3c9c7e4",
+              "c86a16a6-b9fc-40eb-a24b-00fdd2322518",
+              "6e81cf83-d05e-4a27-8350-472cce7afc6f"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "a5f24073-e4ac-4421-8584-ec1f2f000000",
+        "categoryId": "07dd93ff-1b84-46c3-b860-55f905bab376",
+        "text": {
+          "pl": "Jakie podejście do podatków jest Ci najbliższe?"
+        },
+        "explanation": {
+          "pl": "Co to znaczy? Pytanie dotyczy finansowania usług publicznych i wpływu podatków na gospodarkę."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Wyższe podatki dla osób i firm o największych dochodach"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "e0c37a9d-fc37-47ce-b50b-6b3c8f146102",
+              "ed85134d-328b-4293-b988-b16dca42cd91",
+              "b83279ad-dcea-4851-af82-35e16b922819"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Podatki progresywne, ale z kontrolą obciążeń biznesu"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "b15de249-eac7-4b96-96e5-74a82982387b",
+              "b83279ad-dcea-4851-af82-35e16b922819"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Niskie i proste podatki"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "1889e1f4-d486-4be2-9869-2d4ab2a33d44",
+              "0d241a7a-663a-44f4-a49f-9268f3c9c7e4",
+              "6e81cf83-d05e-4a27-8350-472cce7afc6f"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Jak najniższe podatki i mniejszy zakres usług publicznych"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "fa7254e5-50cf-4dc4-9036-d858bb923c5b",
+              "c86a16a6-b9fc-40eb-a24b-00fdd2322518",
+              "6e81cf83-d05e-4a27-8350-472cce7afc6f"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "aaf4f7c4-96b2-443a-8e98-cc94c5000000",
+        "categoryId": "07dd93ff-1b84-46c3-b860-55f905bab376",
+        "text": {
+          "pl": "Jak UE powinna wspierać przemysł w Europie?"
+        },
+        "explanation": {
+          "pl": "Co to znaczy? Pomoc publiczna to środki lub ulgi dla wybranych firm albo sektorów."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Aktywnie inwestować i wspierać strategiczne sektory"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "b7e8c771-c190-403b-b079-5bedcfa2b7de",
+              "758bb0cb-cb7a-488c-9476-13f00ca2e131",
+              "b83279ad-dcea-4851-af82-35e16b922819"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Wspierać branże konkurujące z państwami stosującymi dotacje"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "1889e1f4-d486-4be2-9869-2d4ab2a33d44",
+              "ff753935-43ab-45a6-9e71-a4fed36898db",
+              "b83279ad-dcea-4851-af82-35e16b922819"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Pomoc ograniczyć do kryzysów i badań"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "ef59604b-4910-4024-b650-cac353525680",
+              "0d241a7a-663a-44f4-a49f-9268f3c9c7e4",
+              "6e81cf83-d05e-4a27-8350-472cce7afc6f"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Unikać dotowania firm; rynek powinien wybierać"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "fa7254e5-50cf-4dc4-9036-d858bb923c5b",
+              "c86a16a6-b9fc-40eb-a24b-00fdd2322518",
+              "6e81cf83-d05e-4a27-8350-472cce7afc6f"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "9e21f42f-a76d-4423-8cbc-566e1d000000",
+        "categoryId": "07dd93ff-1b84-46c3-b860-55f905bab376",
+        "text": {
+          "pl": "Jak powinny wyglądać prawa pracowników w całej UE?"
+        },
+        "explanation": {
+          "pl": "Co to znaczy? Chodzi o wspólne minimalne standardy zatrudnienia."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Wspólne, wysokie standardy pracy i ochrony socjalnej"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "e0c37a9d-fc37-47ce-b50b-6b3c8f146102",
+              "b7e8c771-c190-403b-b079-5bedcfa2b7de",
+              "b83279ad-dcea-4851-af82-35e16b922819"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Wspólne minimum, państwa mogą zapewniać więcej"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "b15de249-eac7-4b96-96e5-74a82982387b",
+              "f8d14f9c-2707-4e29-82f5-ed768a51bb73",
+              "b83279ad-dcea-4851-af82-35e16b922819"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Głównie krajowe regulacje"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "980d0ae3-a487-4ff5-8818-b98fb3bc870b",
+              "0d241a7a-663a-44f4-a49f-9268f3c9c7e4",
+              "6e81cf83-d05e-4a27-8350-472cce7afc6f"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Więcej elastyczności i mniej wspólnych wymogów"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "fa7254e5-50cf-4dc4-9036-d858bb923c5b",
+              "c86a16a6-b9fc-40eb-a24b-00fdd2322518",
+              "6e81cf83-d05e-4a27-8350-472cce7afc6f"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ff205514-e609-44e1-87bc-9a6fcc000000",
+        "categoryId": "07dd93ff-1b84-46c3-b860-55f905bab376",
+        "text": {
+          "pl": "Co najlepiej pomaga regionom słabszym gospodarczo?"
+        },
+        "explanation": {
+          "pl": "Co to znaczy? Chodzi o wybór narzędzia rozwoju."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Duże inwestycje publiczne i redystrybucja"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "e0c37a9d-fc37-47ce-b50b-6b3c8f146102",
+              "ed85134d-328b-4293-b988-b16dca42cd91",
+              "b83279ad-dcea-4851-af82-35e16b922819"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Inwestycje, edukacja i zachęty dla firm"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "b15de249-eac7-4b96-96e5-74a82982387b",
+              "ef59604b-4910-4024-b650-cac353525680",
+              "b83279ad-dcea-4851-af82-35e16b922819"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Przede wszystkim prywatne inwestycje"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "1889e1f4-d486-4be2-9869-2d4ab2a33d44",
+              "ff753935-43ab-45a6-9e71-a4fed36898db",
+              "6e81cf83-d05e-4a27-8350-472cce7afc6f"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Mniej transferów; regiony powinny rozwijać się własnymi siłami"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "fa7254e5-50cf-4dc4-9036-d858bb923c5b",
+              "c86a16a6-b9fc-40eb-a24b-00fdd2322518",
+              "6e81cf83-d05e-4a27-8350-472cce7afc6f"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "0179e300-2ea2-448c-8586-275ee8000000",
+        "categoryId": "55b980a4-ee66-4843-b3c8-ce1e4e11e67a",
+        "text": {
+          "pl": "Jak państwo powinno reagować na zmiany obyczajowe?"
+        },
+        "explanation": {
+          "pl": "Co to znaczy? Pytanie dotyczy tempa zmian w prawie i normach społecznych."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Prawo powinno nadążać za zmianami i chronić różne style życia"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "ff753935-43ab-45a6-9e71-a4fed36898db",
+              "c9decb2d-761e-47d5-ab4f-8f653a36e45a",
+              "32a05fa0-8c77-4d16-ae77-6116049f39e8"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zmiany są potrzebne, ale powinny być stopniowe"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "b15de249-eac7-4b96-96e5-74a82982387b",
+              "ef59604b-4910-4024-b650-cac353525680",
+              "32a05fa0-8c77-4d16-ae77-6116049f39e8"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Prawo powinno zachowywać sprawdzone normy"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "ff27eb6d-0ecc-44f4-afc0-229c9b071965",
+              "8952bad0-fba5-4d37-85d6-f2f264d3ddc6",
+              "c637e73f-83e6-4c0d-8aee-fc78ef676835"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Państwo powinno aktywnie chronić tradycyjne normy"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "4b9084e4-9dd1-46f5-b01a-3c883428d68b",
+              "14db8703-1508-4622-8e96-09c570233d72",
+              "c637e73f-83e6-4c0d-8aee-fc78ef676835"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "7f0fc2cf-dce8-44bc-8494-a63af5000000",
+        "categoryId": "55b980a4-ee66-4843-b3c8-ce1e4e11e67a",
+        "text": {
+          "pl": "Jaką rolę powinny mieć różne poglądy i grupy społeczne w życiu publicznym?"
+        },
+        "explanation": {
+          "pl": "Co to znaczy? Chodzi o to, czy osoby o odmiennych przekonaniach i różnym pochodzeniu powinny mieć przestrzeń do wyrażania opinii i udziału w życiu publicznym."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Państwo powinno aktywnie chronić możliwość udziału różnych grup i poglądów"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "c9decb2d-761e-47d5-ab4f-8f653a36e45a",
+              "32a05fa0-8c77-4d16-ae77-6116049f39e8"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Różne grupy powinny mieć równe prawa w ramach wspólnych zasad"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "b15de249-eac7-4b96-96e5-74a82982387b",
+              "ef59604b-4910-4024-b650-cac353525680",
+              "32a05fa0-8c77-4d16-ae77-6116049f39e8"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Różnorodność jest ważna, ale tradycja powinna mieć silną pozycję"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "ff27eb6d-0ecc-44f4-afc0-229c9b071965",
+              "8952bad0-fba5-4d37-85d6-f2f264d3ddc6",
+              "c637e73f-83e6-4c0d-8aee-fc78ef676835"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Życie publiczne powinno opierać się przede wszystkim na wspólnych normach większości"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "4b9084e4-9dd1-46f5-b01a-3c883428d68b",
+              "8952bad0-fba5-4d37-85d6-f2f264d3ddc6",
+              "c637e73f-83e6-4c0d-8aee-fc78ef676835"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "199c3fc6-9546-4420-82b9-44e240000000",
+        "categoryId": "55b980a4-ee66-4843-b3c8-ce1e4e11e67a",
+        "text": {
+          "pl": "Jak powinno wyglądać nauczanie o różnych światopoglądach w szkołach?"
+        },
+        "explanation": {
+          "pl": "Co to znaczy? Chodzi o zakres edukacji i przedstawianie odmiennych przekonań."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Szeroko prezentować różne perspektywy"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "ef59604b-4910-4024-b650-cac353525680",
+              "c9decb2d-761e-47d5-ab4f-8f653a36e45a",
+              "32a05fa0-8c77-4d16-ae77-6116049f39e8"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Różne poglądy i wspólne standardy praw człowieka"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "e0c37a9d-fc37-47ce-b50b-6b3c8f146102",
+              "b15de249-eac7-4b96-96e5-74a82982387b",
+              "32a05fa0-8c77-4d16-ae77-6116049f39e8"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Różnorodność, z większym naciskiem na tradycję kraju"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "ff27eb6d-0ecc-44f4-afc0-229c9b071965",
+              "8952bad0-fba5-4d37-85d6-f2f264d3ddc6",
+              "c637e73f-83e6-4c0d-8aee-fc78ef676835"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Skupić się na podstawie programowej i ograniczyć spory"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "3babd151-48bc-46c9-87bf-aa6d92f4614c",
+              "0d241a7a-663a-44f4-a49f-9268f3c9c7e4",
+              "c637e73f-83e6-4c0d-8aee-fc78ef676835"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "d308cfd2-2056-44b3-85b6-29764f000000",
+        "categoryId": "55b980a4-ee66-4843-b3c8-ce1e4e11e67a",
+        "text": {
+          "pl": "Jakie podejście do wolności słowa w internecie jest najlepsze?"
+        },
+        "explanation": {
+          "pl": "Co to znaczy? Chodzi o granicę między swobodą wypowiedzi a ograniczaniem treści bezprawnych."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Szeroka wolność; ograniczenia tylko w wąskich przypadkach"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "c86a16a6-b9fc-40eb-a24b-00fdd2322518",
+              "c9decb2d-761e-47d5-ab4f-8f653a36e45a",
+              "32a05fa0-8c77-4d16-ae77-6116049f39e8"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Wolność z jasnymi zasadami wobec gróźb i przemocy"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "e0c37a9d-fc37-47ce-b50b-6b3c8f146102",
+              "ef59604b-4910-4024-b650-cac353525680",
+              "32a05fa0-8c77-4d16-ae77-6116049f39e8"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Silniejsze obowiązki platform w usuwaniu szkodliwych treści"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "3babd151-48bc-46c9-87bf-aa6d92f4614c",
+              "758bb0cb-cb7a-488c-9476-13f00ca2e131",
+              "c637e73f-83e6-4c0d-8aee-fc78ef676835"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Większa kontrola treści, by ograniczać dezinformację"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "ff27eb6d-0ecc-44f4-afc0-229c9b071965",
+              "4b9084e4-9dd1-46f5-b01a-3c883428d68b",
+              "c637e73f-83e6-4c0d-8aee-fc78ef676835"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "2b47a4e8-23c8-4471-80a8-2850fb000000",
+        "categoryId": "55b980a4-ee66-4843-b3c8-ce1e4e11e67a",
+        "text": {
+          "pl": "Jaką rolę powinny mieć wspólnoty lokalne i rodziny w polityce społecznej?"
+        },
+        "explanation": {
+          "pl": "Co to znaczy? Chodzi o to, kto powinien organizować wsparcie społeczne."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Usługi publiczne dostępne niezależnie od modelu rodziny"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "e0c37a9d-fc37-47ce-b50b-6b3c8f146102",
+              "c9decb2d-761e-47d5-ab4f-8f653a36e45a",
+              "32a05fa0-8c77-4d16-ae77-6116049f39e8"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Współpraca państwa, samorządów, rodzin i NGO"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "b15de249-eac7-4b96-96e5-74a82982387b",
+              "f8d14f9c-2707-4e29-82f5-ed768a51bb73",
+              "32a05fa0-8c77-4d16-ae77-6116049f39e8"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Większa odpowiedzialność rodzin i organizacji lokalnych"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "ff27eb6d-0ecc-44f4-afc0-229c9b071965",
+              "8952bad0-fba5-4d37-85d6-f2f264d3ddc6",
+              "c637e73f-83e6-4c0d-8aee-fc78ef676835"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Państwo powinno wspierać tradycyjne wspólnoty"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "4b9084e4-9dd1-46f5-b01a-3c883428d68b",
+              "8952bad0-fba5-4d37-85d6-f2f264d3ddc6",
+              "c637e73f-83e6-4c0d-8aee-fc78ef676835"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "653dd160-946d-44fd-89a2-18ff71000000",
+        "categoryId": "55b980a4-ee66-4843-b3c8-ce1e4e11e67a",
+        "text": {
+          "pl": "Jak szeroka powinna być prawna ochrona mniejszości?"
+        },
+        "explanation": {
+          "pl": "Co to znaczy? Pytanie dotyczy zakresu ochrony przed dyskryminacją i nierównym traktowaniem, a nie oceny konkretnych grup."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Prawo powinno aktywnie przeciwdziałać dyskryminacji i zapewniać równe traktowanie"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "e0c37a9d-fc37-47ce-b50b-6b3c8f146102",
+              "c9decb2d-761e-47d5-ab4f-8f653a36e45a",
+              "32a05fa0-8c77-4d16-ae77-6116049f39e8"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Wystarczą jednakowe prawa i ogólne przepisy antydyskryminacyjne"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "b15de249-eac7-4b96-96e5-74a82982387b",
+              "ef59604b-4910-4024-b650-cac353525680",
+              "32a05fa0-8c77-4d16-ae77-6116049f39e8"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Należy chronić podstawowe prawa, ostrożnie tworząc dodatkowe regulacje"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "ff27eb6d-0ecc-44f4-afc0-229c9b071965",
+              "8952bad0-fba5-4d37-85d6-f2f264d3ddc6",
+              "c637e73f-83e6-4c0d-8aee-fc78ef676835"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Prawo powinno w większym stopniu odzwierciedlać normy i tradycje większości"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "4b9084e4-9dd1-46f5-b01a-3c883428d68b",
+              "14db8703-1508-4622-8e96-09c570233d72",
+              "c637e73f-83e6-4c0d-8aee-fc78ef676835"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4972bdd2-77d5-4492-89b8-83def9000000",
+        "categoryId": "7c406800-aeb7-4d45-8b18-c9ac59b9a403",
+        "text": {
+          "pl": "Jak szybko UE powinna ograniczać emisje gazów cieplarnianych?"
+        },
+        "explanation": {
+          "pl": "Co to znaczy? Emisje powstają m.in. przy spalaniu paliw kopalnych."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Bardzo szybko, nawet przy wysokich kosztach krótkoterminowych"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "16b458a7-8299-429b-ac25-314c54453f0b",
+              "67f5c791-7f49-4a57-9eaa-6360d1f355d1"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Szybko, ale z osłonami dla ludzi i przemysłu"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "e0c37a9d-fc37-47ce-b50b-6b3c8f146102",
+              "ff753935-43ab-45a6-9e71-a4fed36898db",
+              "67f5c791-7f49-4a57-9eaa-6360d1f355d1"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Stopniowo, zależnie od technologii i kosztów"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "758bb0cb-cb7a-488c-9476-13f00ca2e131",
+              "0d241a7a-663a-44f4-a49f-9268f3c9c7e4",
+              "28b8e3f9-afa7-417b-aa85-f4246f108b13",
+              "1c292423-951d-4a30-8516-f310affdf726"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Wolniej; bezpieczeństwo energii i ceny mają pierwszeństwo"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "4b9084e4-9dd1-46f5-b01a-3c883428d68b",
+              "1c292423-951d-4a30-8516-f310affdf726"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "bff3f61b-08fc-44ae-8690-68a4c3000000",
+        "categoryId": "7c406800-aeb7-4d45-8b18-c9ac59b9a403",
+        "text": {
+          "pl": "Jak UE powinna kształtować miks energetyczny?"
+        },
+        "explanation": {
+          "pl": "Co to znaczy? Miks energetyczny to zestaw źródeł energii używanych w gospodarce."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Priorytet dla OZE i szybkiego odchodzenia od paliw kopalnych"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "16b458a7-8299-429b-ac25-314c54453f0b",
+              "a3dadc0e-dc89-4aff-b3d6-c9a76e405ba1",
+              "21f36491-0722-421e-be38-c8c180c783a9",
+              "67f5c791-7f49-4a57-9eaa-6360d1f355d1"
+            ]
+          },
+          {
+            "text": {
+              "pl": "OZE, atom i inne źródła niskoemisyjne"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "ff753935-43ab-45a6-9e71-a4fed36898db",
+              "758bb0cb-cb7a-488c-9476-13f00ca2e131",
+              "28b8e3f9-afa7-417b-aa85-f4246f108b13",
+              "67f5c791-7f49-4a57-9eaa-6360d1f355d1"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Źródła dobierane głównie według ceny i stabilności"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "b15de249-eac7-4b96-96e5-74a82982387b",
+              "0d241a7a-663a-44f4-a49f-9268f3c9c7e4",
+              "1c292423-951d-4a30-8516-f310affdf726"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Państwa samodzielnie wybierają źródła, także kopalne"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "14db8703-1508-4622-8e96-09c570233d72",
+              "1c292423-951d-4a30-8516-f310affdf726"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "de245ad8-5829-44e0-8eb8-afc8f2000000",
+        "categoryId": "7c406800-aeb7-4d45-8b18-c9ac59b9a403",
+        "text": {
+          "pl": "Kto powinien ponosić koszty transformacji energetycznej?"
+        },
+        "explanation": {
+          "pl": "Co to znaczy? Transformacja zmienia źródła energii, sieci i technologie w przemyśle."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Głównie państwo i duże firmy"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "e0c37a9d-fc37-47ce-b50b-6b3c8f146102",
+              "b7e8c771-c190-403b-b079-5bedcfa2b7de",
+              "67f5c791-7f49-4a57-9eaa-6360d1f355d1"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Państwo, firmy i gospodarstwa domowe według możliwości"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "b15de249-eac7-4b96-96e5-74a82982387b",
+              "f8d14f9c-2707-4e29-82f5-ed768a51bb73",
+              "67f5c791-7f49-4a57-9eaa-6360d1f355d1"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Głównie odbiorcy energii poprzez ceny"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "758bb0cb-cb7a-488c-9476-13f00ca2e131",
+              "0d241a7a-663a-44f4-a49f-9268f3c9c7e4",
+              "1c292423-951d-4a30-8516-f310affdf726"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Ograniczyć koszty, nawet kosztem wolniejszych zmian"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "fa7254e5-50cf-4dc4-9036-d858bb923c5b",
+              "c86a16a6-b9fc-40eb-a24b-00fdd2322518",
+              "1c292423-951d-4a30-8516-f310affdf726"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "0e982ef4-266b-44db-85be-066cbf000000",
+        "categoryId": "07dd93ff-1b84-46c3-b860-55f905bab376",
+        "text": {
+          "pl": "Co powinno się stać z pracownikami, którzy tracą pracę w wyniku transformacji energetycznej?"
+        },
+        "explanation": {
+          "pl": "Co to znaczy? Pytanie dotyczy wyłącznie wsparcia dla osób tracących zatrudnienie; nie rozstrzyga, jak szybko zamykać zakłady."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Publiczne szkolenia i pomoc w znalezieniu nowej pracy powinny być szeroko dostępne"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "e0c37a9d-fc37-47ce-b50b-6b3c8f146102",
+              "ed85134d-328b-4293-b988-b16dca42cd91",
+              "b83279ad-dcea-4851-af82-35e16b922819"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Firmy i państwo powinny wspólnie finansować zmianę zawodu"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "b7e8c771-c190-403b-b079-5bedcfa2b7de",
+              "f8d14f9c-2707-4e29-82f5-ed768a51bb73",
+              "b83279ad-dcea-4851-af82-35e16b922819"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Pomoc powinna trafiać przede wszystkim do osób w najtrudniejszej sytuacji"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "b15de249-eac7-4b96-96e5-74a82982387b",
+              "6e81cf83-d05e-4a27-8350-472cce7afc6f"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Dostosowanie powinno zależeć głównie od pracowników i rynku pracy"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "0d241a7a-663a-44f4-a49f-9268f3c9c7e4",
+              "c86a16a6-b9fc-40eb-a24b-00fdd2322518",
+              "6e81cf83-d05e-4a27-8350-472cce7afc6f"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "7a8a1333-c05e-447e-898a-462ceb000000",
+        "categoryId": "7c406800-aeb7-4d45-8b18-c9ac59b9a403",
+        "text": {
+          "pl": "Jakie znaczenie powinny mieć cele klimatyczne w umowach handlowych UE?"
+        },
+        "explanation": {
+          "pl": "Co to znaczy? Umowy handlowe określają zasady wymiany towarów i usług."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Wysokie standardy klimatyczne jako warunek dostępu do rynku"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "16b458a7-8299-429b-ac25-314c54453f0b",
+              "ff753935-43ab-45a6-9e71-a4fed36898db",
+              "67f5c791-7f49-4a57-9eaa-6360d1f355d1"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Standardy ważne, ale z wyjątkami"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "b15de249-eac7-4b96-96e5-74a82982387b",
+              "ef59604b-4910-4024-b650-cac353525680",
+              "67f5c791-7f49-4a57-9eaa-6360d1f355d1"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Cele klimatyczne nie powinny dominować nad handlem"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "758bb0cb-cb7a-488c-9476-13f00ca2e131",
+              "0d241a7a-663a-44f4-a49f-9268f3c9c7e4",
+              "1c292423-951d-4a30-8516-f310affdf726"
+            ]
+          },
+          {
+            "text": {
+              "pl": "UE powinna unikać narzucania partnerom wymogów"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "fa7254e5-50cf-4dc4-9036-d858bb923c5b",
+              "4b9084e4-9dd1-46f5-b01a-3c883428d68b",
+              "1c292423-951d-4a30-8516-f310affdf726"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cf77168a-eb28-4445-83b9-f53095000000",
+        "categoryId": "7c406800-aeb7-4d45-8b18-c9ac59b9a403",
+        "text": {
+          "pl": "Jak powinny wyglądać inwestycje UE w ochronę przyrody?"
+        },
+        "explanation": {
+          "pl": "Co to znaczy? Chodzi o ochronę ekosystemów i wpływ regulacji na gospodarkę."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Silna ochrona, nawet jeśli ogranicza część inwestycji"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "16b458a7-8299-429b-ac25-314c54453f0b",
+              "a3dadc0e-dc89-4aff-b3d6-c9a76e405ba1",
+              "21f36491-0722-421e-be38-c8c180c783a9",
+              "67f5c791-7f49-4a57-9eaa-6360d1f355d1"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Ochrona z oceną skutków społecznych i gospodarczych"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "b15de249-eac7-4b96-96e5-74a82982387b",
+              "ff753935-43ab-45a6-9e71-a4fed36898db",
+              "28b8e3f9-afa7-417b-aa85-f4246f108b13",
+              "67f5c791-7f49-4a57-9eaa-6360d1f355d1"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Ochrona tam, gdzie daje mierzalne korzyści"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "758bb0cb-cb7a-488c-9476-13f00ca2e131",
+              "0d241a7a-663a-44f4-a49f-9268f3c9c7e4",
+              "1c292423-951d-4a30-8516-f310affdf726"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Priorytet rozwoju; niewielkie ograniczenia środowiskowe"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "14db8703-1508-4622-8e96-09c570233d72",
+              "1c292423-951d-4a30-8516-f310affdf726"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "da8072dd-809d-440e-80bb-0bce26000000",
+        "categoryId": "367e3cea-8cce-4763-80d8-ee647cefea4b",
+        "text": {
+          "pl": "Jak państwa UE powinny dzielić odpowiedzialność za rozpatrywanie wniosków o azyl?"
+        },
+        "explanation": {
+          "pl": "Co to znaczy? Chodzi o to, czy państwa powinny wspólnie przyjmować i rozpatrywać część wniosków, czy odpowiadać za nie samodzielnie."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Według wspólnych zasad, z podziałem zadań między państwa"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "e0c37a9d-fc37-47ce-b50b-6b3c8f146102",
+              "f8d14f9c-2707-4e29-82f5-ed768a51bb73",
+              "270a6567-6d2a-4dcf-8ac9-3b41a0ff2b17"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Z uwzględnieniem liczby wniosków i możliwości każdego państwa"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "b15de249-eac7-4b96-96e5-74a82982387b",
+              "ef59604b-4910-4024-b650-cac353525680",
+              "270a6567-6d2a-4dcf-8ac9-3b41a0ff2b17"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Głównie dobrowolnie, zależnie od decyzji państw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "758bb0cb-cb7a-488c-9476-13f00ca2e131",
+              "980d0ae3-a487-4ff5-8818-b98fb3bc870b",
+              "9227859a-06d4-487f-bee2-4179b1a55747"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Każde państwo powinno samodzielnie odpowiadać za wnioski na swoim terytorium"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "4b9084e4-9dd1-46f5-b01a-3c883428d68b",
+              "14db8703-1508-4622-8e96-09c570233d72",
+              "9227859a-06d4-487f-bee2-4179b1a55747"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "9f916af4-46cd-4421-8180-2afa2d000000",
+        "categoryId": "367e3cea-8cce-4763-80d8-ee647cefea4b",
+        "text": {
+          "pl": "Jak powinna wyglądać kontrola granic zewnętrznych UE?"
+        },
+        "explanation": {
+          "pl": "Co to znaczy? Granice zewnętrzne to granice UE z państwami spoza Unii."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Wspólna europejska służba i standardy"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "16b458a7-8299-429b-ac25-314c54453f0b",
+              "f8d14f9c-2707-4e29-82f5-ed768a51bb73",
+              "270a6567-6d2a-4dcf-8ac9-3b41a0ff2b17"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Wsparcie UE, ale główna odpowiedzialność państw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "b15de249-eac7-4b96-96e5-74a82982387b",
+              "ef59604b-4910-4024-b650-cac353525680",
+              "270a6567-6d2a-4dcf-8ac9-3b41a0ff2b17"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Głównie krajowe służby i ograniczone wsparcie UE"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "980d0ae3-a487-4ff5-8818-b98fb3bc870b",
+              "fa7254e5-50cf-4dc4-9036-d858bb923c5b",
+              "9227859a-06d4-487f-bee2-4179b1a55747"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Pełna kontrola krajowa"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "4b9084e4-9dd1-46f5-b01a-3c883428d68b",
+              "14db8703-1508-4622-8e96-09c570233d72",
+              "9227859a-06d4-487f-bee2-4179b1a55747"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "8a991ec7-30a8-4403-88a1-06332d000000",
+        "categoryId": "367e3cea-8cce-4763-80d8-ee647cefea4b",
+        "text": {
+          "pl": "Jaki zakres publicznego wsparcia powinny otrzymywać osoby, które legalnie osiedlają się w państwie UE?"
+        },
+        "explanation": {
+          "pl": "Co to znaczy? Chodzi wyłącznie o finansowane publicznie wsparcie na początku pobytu, np. kursy językowe i informacje o usługach."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Bezpłatne kursy językowe i szerokie wsparcie na początku pobytu"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "e0c37a9d-fc37-47ce-b50b-6b3c8f146102",
+              "f8d14f9c-2707-4e29-82f5-ed768a51bb73",
+              "270a6567-6d2a-4dcf-8ac9-3b41a0ff2b17"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Podstawowe kursy językowe i informacje o najważniejszych usługach"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "b15de249-eac7-4b96-96e5-74a82982387b",
+              "ef59604b-4910-4024-b650-cac353525680",
+              "270a6567-6d2a-4dcf-8ac9-3b41a0ff2b17"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Wsparcie ograniczone do krótkiego okresu po przyjeździe"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "980d0ae3-a487-4ff5-8818-b98fb3bc870b",
+              "0d241a7a-663a-44f4-a49f-9268f3c9c7e4",
+              "9227859a-06d4-487f-bee2-4179b1a55747"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Publiczne wsparcie powinno być minimalne; integracja to głównie prywatna odpowiedzialność"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "4b9084e4-9dd1-46f5-b01a-3c883428d68b",
+              "14db8703-1508-4622-8e96-09c570233d72",
+              "9227859a-06d4-487f-bee2-4179b1a55747"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "83fdda45-f114-4467-8285-20dfbf000000",
+        "categoryId": "367e3cea-8cce-4763-80d8-ee647cefea4b",
+        "text": {
+          "pl": "Jak UE powinna reagować na nieuregulowaną migrację?"
+        },
+        "explanation": {
+          "pl": "Co to znaczy? To przekraczanie granicy lub pobyt bez wymaganych dokumentów."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Legalne drogi migracji i sprawne procedury azylowe"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "e0c37a9d-fc37-47ce-b50b-6b3c8f146102",
+              "f8d14f9c-2707-4e29-82f5-ed768a51bb73",
+              "270a6567-6d2a-4dcf-8ac9-3b41a0ff2b17"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Legalne ścieżki, kontrola granic i sprawne procedury"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "ef59604b-4910-4024-b650-cac353525680",
+              "758bb0cb-cb7a-488c-9476-13f00ca2e131",
+              "270a6567-6d2a-4dcf-8ac9-3b41a0ff2b17"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zaostrzyć kontrole i przyspieszyć procedury powrotowe"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "14db8703-1508-4622-8e96-09c570233d72",
+              "9227859a-06d4-487f-bee2-4179b1a55747"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Mocno ograniczyć wjazd i zwiększyć kompetencje krajowe"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "fa7254e5-50cf-4dc4-9036-d858bb923c5b",
+              "4b9084e4-9dd1-46f5-b01a-3c883428d68b",
+              "9227859a-06d4-487f-bee2-4179b1a55747"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4ae0c37d-1091-4475-8589-bfd402000000",
+        "categoryId": "367e3cea-8cce-4763-80d8-ee647cefea4b",
+        "text": {
+          "pl": "Kto powinien decydować o skali legalnej migracji zarobkowej?"
+        },
+        "explanation": {
+          "pl": "Co to znaczy? Migracja zarobkowa oznacza przyjazd do pracy."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Wspólne zasady UE i reakcja na potrzeby rynku pracy"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "ef59604b-4910-4024-b650-cac353525680",
+              "758bb0cb-cb7a-488c-9476-13f00ca2e131",
+              "270a6567-6d2a-4dcf-8ac9-3b41a0ff2b17"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Wspólne standardy, limity ustalają państwa"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "b15de249-eac7-4b96-96e5-74a82982387b",
+              "980d0ae3-a487-4ff5-8818-b98fb3bc870b",
+              "270a6567-6d2a-4dcf-8ac9-3b41a0ff2b17"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Przede wszystkim decyzje krajowe"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "fa7254e5-50cf-4dc4-9036-d858bb923c5b",
+              "0d241a7a-663a-44f4-a49f-9268f3c9c7e4",
+              "9227859a-06d4-487f-bee2-4179b1a55747"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Ograniczyć migrację i dać pierwszeństwo krajowym pracownikom"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "4b9084e4-9dd1-46f5-b01a-3c883428d68b",
+              "14db8703-1508-4622-8e96-09c570233d72",
+              "9227859a-06d4-487f-bee2-4179b1a55747"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "8deb8a9b-f3f4-44dc-8191-b13fa4000000",
+        "categoryId": "2e60f1ef-4856-4d4b-a775-13cff8a90e81",
+        "text": {
+          "pl": "Jak UE powinna rozwijać zdolności obronne?"
+        },
+        "explanation": {
+          "pl": "Co to znaczy? To m.in. sprzęt, logistyka, planowanie, szkolenia i przemysł obronny."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Wspólne europejskie zdolności i planowanie"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "16b458a7-8299-429b-ac25-314c54453f0b",
+              "758bb0cb-cb7a-488c-9476-13f00ca2e131",
+              "f13e8e7f-2bf3-45ed-9a64-74e3e7900b92"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Wspólne projekty i silne armie narodowe"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "b15de249-eac7-4b96-96e5-74a82982387b",
+              "93d60be4-0405-43e4-92e3-b7921ff91244",
+              "f13e8e7f-2bf3-45ed-9a64-74e3e7900b92"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Współpraca przy wybranych zakupach i ćwiczeniach"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "ef59604b-4910-4024-b650-cac353525680",
+              "980d0ae3-a487-4ff5-8818-b98fb3bc870b",
+              "ecd5f0ea-a100-4f57-a3b1-242e1c4de212"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Skupić się na krajowych zdolnościach"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "fa7254e5-50cf-4dc4-9036-d858bb923c5b",
+              "14db8703-1508-4622-8e96-09c570233d72",
+              "ecd5f0ea-a100-4f57-a3b1-242e1c4de212"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "19f1c3bf-e775-44be-8a88-775184000000",
+        "categoryId": "2e60f1ef-4856-4d4b-a775-13cff8a90e81",
+        "text": {
+          "pl": "Kiedy państwa UE powinny wspólnie kupować sprzęt wojskowy?"
+        },
+        "explanation": {
+          "pl": "Co to znaczy? Wspólny zakup oznacza, że kilka państw zamawia ten sam sprzęt lub uzgadnia wspólne wymagania."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Wspólne zakupy powinny być zasadą w najważniejszych kategoriach sprzętu"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "16b458a7-8299-429b-ac25-314c54453f0b",
+              "758bb0cb-cb7a-488c-9476-13f00ca2e131",
+              "f13e8e7f-2bf3-45ed-9a64-74e3e7900b92"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Wspólnie kupować wtedy, gdy obniża to koszty lub ułatwia współpracę"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "ef59604b-4910-4024-b650-cac353525680",
+              "93d60be4-0405-43e4-92e3-b7921ff91244",
+              "f13e8e7f-2bf3-45ed-9a64-74e3e7900b92"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Wspólne zakupy prowadzić tylko w wybranych projektach"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "b15de249-eac7-4b96-96e5-74a82982387b",
+              "980d0ae3-a487-4ff5-8818-b98fb3bc870b",
+              "ecd5f0ea-a100-4f57-a3b1-242e1c4de212"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Każde państwo powinno samodzielnie wybierać sprzęt i dostawców"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "fa7254e5-50cf-4dc4-9036-d858bb923c5b",
+              "4b9084e4-9dd1-46f5-b01a-3c883428d68b",
+              "ecd5f0ea-a100-4f57-a3b1-242e1c4de212"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "46c8aaf0-c10b-443e-869a-6a0921000000",
+        "categoryId": "2e60f1ef-4856-4d4b-a775-13cff8a90e81",
+        "text": {
+          "pl": "Jak UE powinna dzielić koszty wspólnych projektów obronnych?"
+        },
+        "explanation": {
+          "pl": "Co to znaczy? Pytanie dotyczy wspólnych projektów UE, a nie zobowiązań w NATO."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Wspólny budżet UE pokrywa dużą część kosztów"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "16b458a7-8299-429b-ac25-314c54453f0b",
+              "b7e8c771-c190-403b-b079-5bedcfa2b7de",
+              "f13e8e7f-2bf3-45ed-9a64-74e3e7900b92"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Koszty dzielone według udziału i korzyści"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "f8d14f9c-2707-4e29-82f5-ed768a51bb73",
+              "758bb0cb-cb7a-488c-9476-13f00ca2e131",
+              "f13e8e7f-2bf3-45ed-9a64-74e3e7900b92"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Każde państwo finansuje swój udział"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "980d0ae3-a487-4ff5-8818-b98fb3bc870b",
+              "0d241a7a-663a-44f4-a49f-9268f3c9c7e4",
+              "ecd5f0ea-a100-4f57-a3b1-242e1c4de212"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Wspólne finansowanie powinno być minimalne"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "fa7254e5-50cf-4dc4-9036-d858bb923c5b",
+              "14db8703-1508-4622-8e96-09c570233d72",
+              "ecd5f0ea-a100-4f57-a3b1-242e1c4de212"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "bff73b95-de2a-44d0-8eb1-85fa1d000000",
+        "categoryId": "2e60f1ef-4856-4d4b-a775-13cff8a90e81",
+        "text": {
+          "pl": "Jaką rolę powinny odgrywać europejskie zdolności obronne w relacji z NATO?"
+        },
+        "explanation": {
+          "pl": "Co to znaczy? UE i NATO mają różne role. Rozwijanie europejskich zdolności może uzupełniać NATO albo zwiększać samodzielność państw Europy."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Wzmacniać europejski wkład w NATO"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "93d60be4-0405-43e4-92e3-b7921ff91244",
+              "f13e8e7f-2bf3-45ed-9a64-74e3e7900b92"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Uzupełniać NATO tam, gdzie brakuje wspólnych zdolności"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "ef59604b-4910-4024-b650-cac353525680",
+              "f13e8e7f-2bf3-45ed-9a64-74e3e7900b92"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Umożliwiać Europie samodzielne działanie, gdy jest to konieczne"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "758bb0cb-cb7a-488c-9476-13f00ca2e131",
+              "980d0ae3-a487-4ff5-8818-b98fb3bc870b",
+              "f13e8e7f-2bf3-45ed-9a64-74e3e7900b92"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Pozostawić rozwój zdolności obronnych przede wszystkim poszczególnym państwom"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "4b9084e4-9dd1-46f5-b01a-3c883428d68b",
+              "14db8703-1508-4622-8e96-09c570233d72",
+              "ecd5f0ea-a100-4f57-a3b1-242e1c4de212"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "45f34334-a5da-44c7-86b1-a053b3000000",
+        "categoryId": "2e60f1ef-4856-4d4b-a775-13cff8a90e81",
+        "text": {
+          "pl": "Jak UE powinna reagować na zagrożenia wobec infrastruktury krytycznej?"
+        },
+        "explanation": {
+          "pl": "Co to znaczy? To m.in. sieci energetyczne, łączność i transport."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Wspólny europejski system ochrony i reagowania"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "16b458a7-8299-429b-ac25-314c54453f0b",
+              "3babd151-48bc-46c9-87bf-aa6d92f4614c",
+              "f13e8e7f-2bf3-45ed-9a64-74e3e7900b92"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Wspólne standardy, odpowiedzialność operacyjna państw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "ef59604b-4910-4024-b650-cac353525680",
+              "758bb0cb-cb7a-488c-9476-13f00ca2e131",
+              "f13e8e7f-2bf3-45ed-9a64-74e3e7900b92"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Dobrowolna koordynacja i wymiana informacji"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "93d60be4-0405-43e4-92e3-b7921ff91244",
+              "980d0ae3-a487-4ff5-8818-b98fb3bc870b",
+              "ecd5f0ea-a100-4f57-a3b1-242e1c4de212"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Odpowiedzialność niemal wyłącznie krajowa"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "fa7254e5-50cf-4dc4-9036-d858bb923c5b",
+              "4b9084e4-9dd1-46f5-b01a-3c883428d68b",
+              "ecd5f0ea-a100-4f57-a3b1-242e1c4de212"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "398df978-ce80-449f-889a-17d0b7000000",
+        "categoryId": "4cf45196-b461-45d1-87d8-f9bb31b91ce8",
+        "text": {
+          "pl": "Jak obywatele powinni wpływać na decyzje publiczne między wyborami?"
+        },
+        "explanation": {
+          "pl": "Co to znaczy? Pytanie dotyczy dodatkowych narzędzi wpływu obywateli, a nie samego prawa do głosowania w wyborach."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Częściej przez wiążące referenda i obywatelskie inicjatywy ustawodawcze"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "e0c37a9d-fc37-47ce-b50b-6b3c8f146102",
+              "c9decb2d-761e-47d5-ab4f-8f653a36e45a",
+              "48b5834d-c189-4ddd-b523-000c2e0bd1f9"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Przez konsultacje, inicjatywy obywatelskie i wybrane referenda"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "ef59604b-4910-4024-b650-cac353525680",
+              "f8d14f9c-2707-4e29-82f5-ed768a51bb73",
+              "48b5834d-c189-4ddd-b523-000c2e0bd1f9"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Głównie przez wybory i kontrolę wybranych przedstawicieli"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "b15de249-eac7-4b96-96e5-74a82982387b",
+              "980d0ae3-a487-4ff5-8818-b98fb3bc870b",
+              "cffd4c1f-da5f-49c9-80f3-7356201f8117"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Przede wszystkim przez stabilne instytucje i ich procedury"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "3babd151-48bc-46c9-87bf-aa6d92f4614c",
+              "ff27eb6d-0ecc-44f4-afc0-229c9b071965",
+              "cffd4c1f-da5f-49c9-80f3-7356201f8117"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "8175ce6e-d98e-440e-8eb2-cade14000000",
+        "categoryId": "4cf45196-b461-45d1-87d8-f9bb31b91ce8",
+        "text": {
+          "pl": "Jak daleko powinno sięgać uprawnienie ekspertów do podejmowania decyzji publicznych?"
+        },
+        "explanation": {
+          "pl": "Co to znaczy? Chodzi o zakres ich formalnej władzy: od doradzania po samodzielne decyzje w ściśle określonych sprawach technicznych."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Eksperci powinni doradzać, a decyzje podejmują wybrani przedstawiciele"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "ef59604b-4910-4024-b650-cac353525680",
+              "c9decb2d-761e-47d5-ab4f-8f653a36e45a",
+              "48b5834d-c189-4ddd-b523-000c2e0bd1f9"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Eksperci powinni współdecydować w sprawach technicznych, a politycy zatwierdzać kierunek"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "b15de249-eac7-4b96-96e5-74a82982387b",
+              "48b5834d-c189-4ddd-b523-000c2e0bd1f9"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Eksperci mogą samodzielnie rozstrzygać wybrane, ściśle techniczne kwestie"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "3babd151-48bc-46c9-87bf-aa6d92f4614c",
+              "758bb0cb-cb7a-488c-9476-13f00ca2e131",
+              "cffd4c1f-da5f-49c9-80f3-7356201f8117"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Eksperci powinni samodzielnie decydować w większości złożonych spraw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "ff27eb6d-0ecc-44f4-afc0-229c9b071965",
+              "cffd4c1f-da5f-49c9-80f3-7356201f8117"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "97dd2c00-1484-440e-87b3-f8431b000000",
+        "categoryId": "4cf45196-b461-45d1-87d8-f9bb31b91ce8",
+        "text": {
+          "pl": "Jak powinny wyglądać konsultacje społeczne przy ważnych reformach?"
+        },
+        "explanation": {
+          "pl": "Co to znaczy? Konsultacje pozwalają zgłaszać uwagi do planowanych zmian."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Obowiązkowe i mające realny wpływ na projekt"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "e0c37a9d-fc37-47ce-b50b-6b3c8f146102",
+              "c9decb2d-761e-47d5-ab4f-8f653a36e45a",
+              "48b5834d-c189-4ddd-b523-000c2e0bd1f9"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Szerokie, ale decyzję podejmują wybrane organy"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "ef59604b-4910-4024-b650-cac353525680",
+              "f8d14f9c-2707-4e29-82f5-ed768a51bb73",
+              "48b5834d-c189-4ddd-b523-000c2e0bd1f9"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Tylko przy najważniejszych reformach"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "b15de249-eac7-4b96-96e5-74a82982387b",
+              "980d0ae3-a487-4ff5-8818-b98fb3bc870b",
+              "cffd4c1f-da5f-49c9-80f3-7356201f8117"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Ograniczone, by nie opóźniać decyzji"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "3babd151-48bc-46c9-87bf-aa6d92f4614c",
+              "758bb0cb-cb7a-488c-9476-13f00ca2e131",
+              "cffd4c1f-da5f-49c9-80f3-7356201f8117"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "f2c80531-2011-44b7-8f89-7283e7000000",
+        "categoryId": "4cf45196-b461-45d1-87d8-f9bb31b91ce8",
+        "text": {
+          "pl": "Jak często obywatele powinni rozstrzygać sprawy europejskie w referendum?"
+        },
+        "explanation": {
+          "pl": "Co to znaczy? To pytanie o preferowany sposób podejmowania decyzji. Nie sprawdza znajomości obecnych przepisów UE."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Często, także przy ważnych zmianach dotyczących UE"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "ef59604b-4910-4024-b650-cac353525680",
+              "c9decb2d-761e-47d5-ab4f-8f653a36e45a",
+              "48b5834d-c189-4ddd-b523-000c2e0bd1f9"
+            ]
+          },
+          {
+            "text": {
+              "pl": "W najważniejszych sprawach, po spełnieniu jasnych warunków"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "e0c37a9d-fc37-47ce-b50b-6b3c8f146102",
+              "f8d14f9c-2707-4e29-82f5-ed768a51bb73",
+              "48b5834d-c189-4ddd-b523-000c2e0bd1f9"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Rzadko; zwykle wystarczą wybory i decyzje parlamentów"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "b15de249-eac7-4b96-96e5-74a82982387b",
+              "980d0ae3-a487-4ff5-8818-b98fb3bc870b",
+              "cffd4c1f-da5f-49c9-80f3-7356201f8117"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Bardzo rzadko; złożone sprawy powinny rozstrzygać instytucje"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "3babd151-48bc-46c9-87bf-aa6d92f4614c",
+              "ff27eb6d-0ecc-44f4-afc0-229c9b071965",
+              "cffd4c1f-da5f-49c9-80f3-7356201f8117"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "e018b48c-48f0-4481-81b6-9ba3b4000000",
+        "categoryId": "4cf45196-b461-45d1-87d8-f9bb31b91ce8",
+        "text": {
+          "pl": "Co powinno być najważniejszym źródłem legitymacji decyzji UE?"
+        },
+        "explanation": {
+          "pl": "Co to znaczy? Legitymacja oznacza demokratyczne uzasadnienie prawa do podejmowania decyzji."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Bezpośredni mandat obywateli"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "e0c37a9d-fc37-47ce-b50b-6b3c8f146102",
+              "c9decb2d-761e-47d5-ab4f-8f653a36e45a",
+              "48b5834d-c189-4ddd-b523-000c2e0bd1f9"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Połączenie mandatu obywateli i rządów"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "ef59604b-4910-4024-b650-cac353525680",
+              "f8d14f9c-2707-4e29-82f5-ed768a51bb73",
+              "48b5834d-c189-4ddd-b523-000c2e0bd1f9"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Przede wszystkim mandat demokratycznie wybranych rządów"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "b15de249-eac7-4b96-96e5-74a82982387b",
+              "980d0ae3-a487-4ff5-8818-b98fb3bc870b",
+              "cffd4c1f-da5f-49c9-80f3-7356201f8117"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Stabilność instytucji, ekspertyza i zgodność z prawem"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "3babd151-48bc-46c9-87bf-aa6d92f4614c",
+              "758bb0cb-cb7a-488c-9476-13f00ca2e131",
+              "cffd4c1f-da5f-49c9-80f3-7356201f8117"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ca35d655-eb80-44f6-8db4-790556000000",
+        "categoryId": "93763dd7-7cd7-46ca-a345-4fdee0ca1250",
+        "text": {
+          "pl": "Jak państwa UE powinny uzgadniać wspólne stanowisko w sprawach międzynarodowych?"
+        },
+        "explanation": {
+          "pl": "Co to znaczy? Pytanie dotyczy sposobu uzgadniania stanowiska, a nie tego, jakie stanowisko UE powinna zająć w konkretnej sprawie."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Jedno wspólne stanowisko UE przyjmowane jako zasada"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "16b458a7-8299-429b-ac25-314c54453f0b",
+              "f8d14f9c-2707-4e29-82f5-ed768a51bb73",
+              "ac366989-e543-4720-8355-8932d29fc24e"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Wspólne stanowisko, ale z możliwością wyjątków dla państw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "ef59604b-4910-4024-b650-cac353525680",
+              "93d60be4-0405-43e4-92e3-b7921ff91244",
+              "ac366989-e543-4720-8355-8932d29fc24e"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Współpraca zależnie od konkretnej sprawy"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "758bb0cb-cb7a-488c-9476-13f00ca2e131",
+              "980d0ae3-a487-4ff5-8818-b98fb3bc870b",
+              "3d8787b3-300f-4720-8512-af6cca294f2e"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Każde państwo samodzielnie reprezentuje własne interesy"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "fa7254e5-50cf-4dc4-9036-d858bb923c5b",
+              "4b9084e4-9dd1-46f5-b01a-3c883428d68b",
+              "3d8787b3-300f-4720-8512-af6cca294f2e"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "154d32fa-79e5-4420-8889-9acecd000000",
+        "categoryId": "93763dd7-7cd7-46ca-a345-4fdee0ca1250",
+        "text": {
+          "pl": "Jak UE powinna reagować na łamanie prawa międzynarodowego?"
+        },
+        "explanation": {
+          "pl": "Co to znaczy? Prawo międzynarodowe obejmuje umowy i zasady relacji między państwami."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Wspólne sankcje i działania przez instytucje"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "16b458a7-8299-429b-ac25-314c54453f0b",
+              "f8d14f9c-2707-4e29-82f5-ed768a51bb73",
+              "ac366989-e543-4720-8355-8932d29fc24e"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Sankcje skoordynowane z partnerami i mające realny cel"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "ef59604b-4910-4024-b650-cac353525680",
+              "93d60be4-0405-43e4-92e3-b7921ff91244",
+              "ac366989-e543-4720-8355-8932d29fc24e"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Reakcja zależna od skutków dla bezpieczeństwa i gospodarki"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "758bb0cb-cb7a-488c-9476-13f00ca2e131",
+              "0d241a7a-663a-44f4-a49f-9268f3c9c7e4",
+              "3d8787b3-300f-4720-8512-af6cca294f2e"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Unikać sankcji, jeśli poważnie szkodzą interesom państw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "fa7254e5-50cf-4dc4-9036-d858bb923c5b",
+              "4b9084e4-9dd1-46f5-b01a-3c883428d68b",
+              "3d8787b3-300f-4720-8512-af6cca294f2e"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "293c29d7-c51d-4469-85a7-e9b11e000000",
+        "categoryId": "93763dd7-7cd7-46ca-a345-4fdee0ca1250",
+        "text": {
+          "pl": "Jak UE powinna układać relacje z mocarstwami, z którymi ma spory?"
+        },
+        "explanation": {
+          "pl": "Co to znaczy? Mocarstwa mają duże znaczenie gospodarcze, wojskowe lub polityczne."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Wspólne stanowisko UE i współpraca z sojusznikami"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "16b458a7-8299-429b-ac25-314c54453f0b",
+              "93d60be4-0405-43e4-92e3-b7921ff91244",
+              "ac366989-e543-4720-8355-8932d29fc24e"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Współpraca gospodarcza przy obronie wspólnych zasad"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "ef59604b-4910-4024-b650-cac353525680",
+              "ac366989-e543-4720-8355-8932d29fc24e"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Pragmatyczne rozmowy bez pełnej zgodności politycznej"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "758bb0cb-cb7a-488c-9476-13f00ca2e131",
+              "0d241a7a-663a-44f4-a49f-9268f3c9c7e4",
+              "3d8787b3-300f-4720-8512-af6cca294f2e"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Unikać zależności i prowadzić możliwie niezależną politykę"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "fa7254e5-50cf-4dc4-9036-d858bb923c5b",
+              "4b9084e4-9dd1-46f5-b01a-3c883428d68b",
+              "3d8787b3-300f-4720-8512-af6cca294f2e"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "13627a89-74e4-44cc-89a9-91f5c0000000",
+        "categoryId": "93763dd7-7cd7-46ca-a345-4fdee0ca1250",
+        "text": {
+          "pl": "Co powinno być priorytetem w handlu z państwami o odmiennym systemie politycznym?"
+        },
+        "explanation": {
+          "pl": "Co to znaczy? Chodzi o konflikt wartości, bezpieczeństwa i korzyści gospodarczych."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Demokracja i prawa człowieka mają pierwszeństwo"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "ef59604b-4910-4024-b650-cac353525680",
+              "c9decb2d-761e-47d5-ab4f-8f653a36e45a",
+              "ac366989-e543-4720-8355-8932d29fc24e"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Handel powiązać z warunkami dotyczącymi praw i bezpieczeństwa"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "b15de249-eac7-4b96-96e5-74a82982387b",
+              "93d60be4-0405-43e4-92e3-b7921ff91244",
+              "ac366989-e543-4720-8355-8932d29fc24e"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Chronić miejsca pracy i strategiczne sektory UE"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "758bb0cb-cb7a-488c-9476-13f00ca2e131",
+              "0d241a7a-663a-44f4-a49f-9268f3c9c7e4",
+              "3d8787b3-300f-4720-8512-af6cca294f2e"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Utrzymywać handel, jeśli służy interesom gospodarczym"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "1889e1f4-d486-4be2-9869-2d4ab2a33d44",
+              "fa7254e5-50cf-4dc4-9036-d858bb923c5b",
+              "3d8787b3-300f-4720-8512-af6cca294f2e"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "8857a59c-60cd-441a-829e-c1cb81000000",
+        "categoryId": "93763dd7-7cd7-46ca-a345-4fdee0ca1250",
+        "text": {
+          "pl": "Jak UE powinna budować niezależność strategiczną?"
+        },
+        "explanation": {
+          "pl": "Co to znaczy? To ograniczanie zależności w energii, technologii i obronności."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Wspólne inwestycje i polityka przemysłowa UE"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "16b458a7-8299-429b-ac25-314c54453f0b",
+              "b7e8c771-c190-403b-b079-5bedcfa2b7de",
+              "ac366989-e543-4720-8355-8932d29fc24e"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Współpraca z sojusznikami i ograniczanie ryzykownych zależności"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "ef59604b-4910-4024-b650-cac353525680",
+              "93d60be4-0405-43e4-92e3-b7921ff91244",
+              "ac366989-e543-4720-8355-8932d29fc24e"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Dywersyfikacja dostaw i pragmatyczne partnerstwa"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "758bb0cb-cb7a-488c-9476-13f00ca2e131",
+              "0d241a7a-663a-44f4-a49f-9268f3c9c7e4",
+              "3d8787b3-300f-4720-8512-af6cca294f2e"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Każde państwo samodzielnie zabezpiecza kluczowe interesy"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "fa7254e5-50cf-4dc4-9036-d858bb923c5b",
+              "4b9084e4-9dd1-46f5-b01a-3c883428d68b",
+              "3d8787b3-300f-4720-8512-af6cca294f2e"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "9d4a29dd-8ef5-4463-81bb-cc0eff000000",
+        "categoryId": "affaa47e-3728-4376-bf27-ce8b158679a2",
+        "text": {
+          "pl": "Która instytucja UE co do zasady przedstawia projekty nowych aktów prawnych?"
+        },
+        "explanation": {
+          "pl": "Co to znaczy? Projekt aktu prawnego to propozycja nowego przepisu, nad którą pracują potem inne instytucje UE."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Komisja Europejska"
+            },
+            "weight": 2,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Rada Europejska"
+            },
+            "weight": 2,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Trybunał Sprawiedliwości UE"
+            },
+            "weight": 2,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Europejski Bank Centralny"
+            },
+            "weight": 2,
+            "orientationIds": []
+          }
+        ]
+      },
+      {
+        "id": "15931413-158d-44cc-82b0-2ea808000000",
+        "categoryId": "affaa47e-3728-4376-bf27-ce8b158679a2",
+        "text": {
+          "pl": "Które instytucje zwykle wspólnie przyjmują prawo UE w zwykłej procedurze ustawodawczej?"
+        },
+        "explanation": {
+          "pl": "Co to znaczy? Zwykła procedura ustawodawcza to podstawowy sposób przyjmowania prawa UE."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Komisja i Rada Europejska"
+            },
+            "weight": 2,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Parlament Europejski i Rada UE"
+            },
+            "weight": 2,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Trybunał i Komisja"
+            },
+            "weight": 2,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Rada Europejska i EBC"
+            },
+            "weight": 2,
+            "orientationIds": []
+          }
+        ]
+      },
+      {
+        "id": "d231260d-58e1-444e-8eb9-4dd8d1000000",
+        "categoryId": "affaa47e-3728-4376-bf27-ce8b158679a2",
+        "text": {
+          "pl": "Czy wszystkie decyzje UE w sprawach wspólnej polityki zagranicznej zapadają większością?"
+        },
+        "explanation": {
+          "pl": "Co to znaczy? Wspólna polityka zagraniczna obejmuje m.in. sankcje i wspólne stanowiska UE wobec innych państw."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Tak, zawsze"
+            },
+            "weight": 2,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Nie, w wielu sprawach wymagana jest jednomyślność"
+            },
+            "weight": 2,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Tak, jeśli zgadza się Parlament"
+            },
+            "weight": 2,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Decyduje wyłącznie Komisja"
+            },
+            "weight": 2,
+            "orientationIds": []
+          }
+        ]
+      },
+      {
+        "id": "7dfab1ee-224f-446b-86a2-a99992000000",
+        "categoryId": "affaa47e-3728-4376-bf27-ce8b158679a2",
+        "text": {
+          "pl": "Czym jest Pakt o migracji i azylu UE?"
+        },
+        "explanation": {
+          "pl": "Co to znaczy? Pakt o migracji i azylu został przyjęty w 2024 r., a jego przepisy stosuje się od 12 czerwca 2026 r."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Umową o zniesieniu granic wewnętrznych"
+            },
+            "weight": 2,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Zestawem przepisów o migracji, azylu i odpowiedzialności państw"
+            },
+            "weight": 2,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Programem wymiany studentów"
+            },
+            "weight": 2,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Jednolitym obywatelstwem UE dla migrantów"
+            },
+            "weight": 2,
+            "orientationIds": []
+          }
+        ]
+      },
+      {
+        "id": "86f4727a-853d-447d-87ad-f4a2a8000000",
+        "categoryId": "affaa47e-3728-4376-bf27-ce8b158679a2",
+        "text": {
+          "pl": "Czy wszystkie państwa UE używają euro?"
+        },
+        "explanation": {
+          "pl": "Co to znaczy? Euro to wspólna waluta wprowadzona w 1999 r., a w gotówce od 2002 r."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Tak, wszystkie 27"
+            },
+            "weight": 2,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Nie, euro jest walutą 21 państw UE"
+            },
+            "weight": 2,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Tylko państwa założycielskie"
+            },
+            "weight": 2,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Tak, ale nie w gotówce"
+            },
+            "weight": 2,
+            "orientationIds": []
+          }
+        ]
+      },
+      {
+        "id": "f1d46c77-132c-4404-818d-86b4c2000000",
+        "categoryId": "affaa47e-3728-4376-bf27-ce8b158679a2",
+        "text": {
+          "pl": "Czym zajmuje się Trybunał Sprawiedliwości UE?"
+        },
+        "explanation": {
+          "pl": "Co to znaczy? Trybunał Sprawiedliwości UE ma siedzibę w Luksemburgu."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Ustala stopy procentowe"
+            },
+            "weight": 2,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Kieruje polityką zagraniczną"
+            },
+            "weight": 2,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Interpretuje i zapewnia przestrzeganie prawa UE"
+            },
+            "weight": 2,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Przyjmuje budżety państw"
+            },
+            "weight": 2,
+            "orientationIds": []
+          }
+        ]
+      },
+      {
+        "id": "ecd3fac2-18fe-44f7-8c92-7b1880000000",
+        "categoryId": "affaa47e-3728-4376-bf27-ce8b158679a2",
+        "text": {
+          "pl": "Która instytucja reprezentuje rządy państw członkowskich w procesie tworzenia większości prawa UE?"
+        },
+        "explanation": {
+          "pl": "Co to znaczy? Większość prawa UE powstaje przy udziale kilku instytucji o różnych rolach."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Komisja Europejska"
+            },
+            "weight": 2,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Rada Unii Europejskiej"
+            },
+            "weight": 2,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Parlament Europejski"
+            },
+            "weight": 2,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Trybunał Sprawiedliwości UE"
+            },
+            "weight": 2,
+            "orientationIds": []
+          }
+        ]
+      },
+      {
+        "id": "53a55b8d-6419-44cd-8b87-3c8e6d000000",
+        "categoryId": "affaa47e-3728-4376-bf27-ce8b158679a2",
+        "text": {
+          "pl": "Kto wybiera posłów do Parlamentu Europejskiego?"
+        },
+        "explanation": {
+          "pl": "Co to znaczy? Parlament Europejski w kadencji 2024–2029 liczy 720 posłów."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Rządy państw UE"
+            },
+            "weight": 2,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Parlamenty krajowe"
+            },
+            "weight": 2,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Obywatele państw UE w wyborach europejskich"
+            },
+            "weight": 2,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Komisja Europejska"
+            },
+            "weight": 2,
+            "orientationIds": []
+          }
+        ]
+      }
+    ],
+    "supportedLanguages": ["pl"],
+    "defaultLanguage": "pl"
+  },
+  "axes": [
+    {
+      "id": "71306f71-ec50-4859-ac7f-0a03946392df",
+      "name": "{\"name\":\"Integracja europejska\",\"category\":\"Integracja i instytucje\",\"isMain\":true}",
+      "description": "Mierzy, gdzie powinny zapadać wiążące decyzje: na poziomie wspólnych instytucji UE czy przede wszystkim w państwach członkowskich. Bieguny: „Więcej wspólnych decyzji na poziomie UE” ↔ „Większa samodzielność państw”. Nie jest to miara sympatii do Europy.",
+      "type": "axis",
+      "positiveOrientations": ["6348d8da-f96f-42fc-9cc0-3300f26103ee"],
+      "negativeOrientations": ["1e322c40-8958-4f1b-8d6d-ca1d0b98c242"]
+    },
+    {
+      "id": "5fe13c27-647c-4712-ae8c-a61ccb1f14bb",
+      "name": "{\"name\":\"Model gospodarczy\",\"category\":\"Gospodarka i środowisko\",\"isMain\":true}",
+      "description": "Mierzy preferowany zakres regulacji, redystrybucji, usług publicznych i interwencji państwa w porównaniu z rolą konkurencji i przedsiębiorstw. Bieguny: „Silniejsza rola państwa i usług publicznych” ↔ „Większa swoboda rynku i przedsiębiorstw”.",
+      "type": "axis",
+      "positiveOrientations": ["6e81cf83-d05e-4a27-8350-472cce7afc6f"],
+      "negativeOrientations": ["b83279ad-dcea-4851-af82-35e16b922819"]
+    },
+    {
+      "id": "d2cc26a7-78a7-48c9-852f-8f556b459577",
+      "name": "{\"name\":\"Wartości społeczno-kulturowe\",\"category\":\"Społeczeństwo i migracja\",\"isMain\":true}",
+      "description": "Mierzy podejście do pluralizmu, autonomii jednostki, równych praw i zmian społecznych w porównaniu z przywiązaniem do tradycji i ciągłości norm. Bieguny: „Otwartość, pluralizm i autonomia jednostki” ↔ „Tradycja i ostrożność wobec zmian społecznych”.",
+      "type": "axis",
+      "positiveOrientations": ["c637e73f-83e6-4c0d-8aee-fc78ef676835"],
+      "negativeOrientations": ["32a05fa0-8c77-4d16-ae77-6116049f39e8"]
+    },
+    {
+      "id": "2b7e11b3-2379-4612-b5dd-8af1dd2c5a32",
+      "name": "{\"name\":\"Klimat i energia\",\"category\":\"Gospodarka i środowisko\"}",
+      "description": "Mierzy preferowane tempo transformacji klimatycznej i energetycznej, uwzględniając ochronę środowiska, koszty, bezpieczeństwo dostaw i sytuację odbiorców energii. Bieguny: „Szybka transformacja klimatyczna” ↔ „Stopniowe zmiany z uwzględnieniem kosztów i bezpieczeństwa”.",
+      "type": "axis",
+      "positiveOrientations": ["1c292423-951d-4a30-8516-f310affdf726"],
+      "negativeOrientations": ["67f5c791-7f49-4a57-9eaa-6360d1f355d1"]
+    },
+    {
+      "id": "fdc575db-5c36-40fc-9f17-ffee6bf52efc",
+      "name": "{\"name\":\"Migracja i azyl\",\"category\":\"Społeczeństwo i migracja\"}",
+      "description": "Mierzy podejście do wspólnej odpowiedzialności państw, zasad azylowych i integracji migrantów w porównaniu z krajową kontrolą migracji i ograniczaniem napływu. Bieguny: „Wspólna odpowiedzialność i integracja migrantów” ↔ „Krajowa kontrola migracji i ograniczanie napływu”.",
+      "type": "axis",
+      "positiveOrientations": ["9227859a-06d4-487f-bee2-4179b1a55747"],
+      "negativeOrientations": ["270a6567-6d2a-4dcf-8ac9-3b41a0ff2b17"]
+    },
+    {
+      "id": "056cbebf-70a2-459e-908c-120811b135d2",
+      "name": "{\"name\":\"Wspólna obrona europejska\",\"category\":\"Bezpieczeństwo i polityka zagraniczna\",\"isMain\":true}",
+      "description": "Mierzy poparcie dla wspólnych europejskich zdolności, zakupów i planowania obronnego w porównaniu z pierwszeństwem krajowych zdolności. Bieguny: „Rozwój wspólnych europejskich zdolności obronnych” ↔ „Pierwszeństwo krajowych zdolności obronnych”. To nie jest oś UE kontra NATO.",
+      "type": "axis",
+      "positiveOrientations": ["ecd5f0ea-a100-4f57-a3b1-242e1c4de212"],
+      "negativeOrientations": ["f13e8e7f-2bf3-45ed-9a64-74e3e7900b92"]
+    },
+    {
+      "id": "e07920de-97c0-4fbd-b612-b76d5b1f6e1f",
+      "name": "{\"name\":\"Model demokracji\",\"category\":\"Integracja i instytucje\"}",
+      "description": "Mierzy preferowany sposób podejmowania decyzji: większy bezpośredni udział obywateli czy większą rolę parlamentów, instytucji przedstawicielskich i ekspertyzy. Bieguny: „Większy bezpośredni udział obywateli” ↔ „Większa rola parlamentów, instytucji i ekspertów”. Nie jest to skala demokracja–autorytaryzm.",
+      "type": "axis",
+      "positiveOrientations": ["cffd4c1f-da5f-49c9-80f3-7356201f8117"],
+      "negativeOrientations": ["48b5834d-c189-4ddd-b523-000c2e0bd1f9"]
+    },
+    {
+      "id": "a3b2155f-4260-4df7-b789-5035b1e9f026",
+      "name": "{\"name\":\"Polityka zagraniczna\",\"category\":\"Bezpieczeństwo i polityka zagraniczna\"}",
+      "description": "Mierzy preferowany styl działania na arenie międzynarodowej: współpracę wielostronną i wspólne instytucje czy realistyczne podejście oparte na interesie strategicznym. Bieguny: „Współpraca międzynarodowa i wspólne instytucje” ↔ „Realizm i pierwszeństwo interesu strategicznego państwa”.",
+      "type": "axis",
+      "positiveOrientations": ["3d8787b3-300f-4720-8512-af6cca294f2e"],
+      "negativeOrientations": ["ac366989-e543-4720-8355-8932d29fc24e"]
+    }
+  ],
+  "resultSections": [
+    {
+      "type": "header",
+      "position": 0,
+      "column": "end",
+      "orientationIds": [
+        "16b458a7-8299-429b-ac25-314c54453f0b",
+        "e0c37a9d-fc37-47ce-b50b-6b3c8f146102",
+        "1889e1f4-d486-4be2-9869-2d4ab2a33d44",
+        "b7e8c771-c190-403b-b079-5bedcfa2b7de",
+        "b15de249-eac7-4b96-96e5-74a82982387b",
+        "3babd151-48bc-46c9-87bf-aa6d92f4614c",
+        "ef59604b-4910-4024-b650-cac353525680",
+        "ff753935-43ab-45a6-9e71-a4fed36898db",
+        "ff27eb6d-0ecc-44f4-afc0-229c9b071965",
+        "93d60be4-0405-43e4-92e3-b7921ff91244",
+        "f8d14f9c-2707-4e29-82f5-ed768a51bb73",
+        "758bb0cb-cb7a-488c-9476-13f00ca2e131",
+        "980d0ae3-a487-4ff5-8818-b98fb3bc870b",
+        "fa7254e5-50cf-4dc4-9036-d858bb923c5b",
+        "0d241a7a-663a-44f4-a49f-9268f3c9c7e4",
+        "4b9084e4-9dd1-46f5-b01a-3c883428d68b",
+        "14db8703-1508-4622-8e96-09c570233d72",
+        "c86a16a6-b9fc-40eb-a24b-00fdd2322518",
+        "ed85134d-328b-4293-b988-b16dca42cd91",
+        "a3dadc0e-dc89-4aff-b3d6-c9a76e405ba1",
+        "21f36491-0722-421e-be38-c8c180c783a9",
+        "8952bad0-fba5-4d37-85d6-f2f264d3ddc6",
+        "c9decb2d-761e-47d5-ab4f-8f653a36e45a",
+        "28b8e3f9-afa7-417b-aa85-f4246f108b13"
+      ],
+      "axisIds": [],
+      "config": [],
+      "copies": []
+    },
+    {
+      "type": "archetype",
+      "position": 1,
+      "column": "end",
+      "orientationIds": [
+        "16b458a7-8299-429b-ac25-314c54453f0b",
+        "e0c37a9d-fc37-47ce-b50b-6b3c8f146102",
+        "1889e1f4-d486-4be2-9869-2d4ab2a33d44",
+        "b7e8c771-c190-403b-b079-5bedcfa2b7de",
+        "b15de249-eac7-4b96-96e5-74a82982387b",
+        "3babd151-48bc-46c9-87bf-aa6d92f4614c",
+        "ef59604b-4910-4024-b650-cac353525680",
+        "ff753935-43ab-45a6-9e71-a4fed36898db",
+        "ff27eb6d-0ecc-44f4-afc0-229c9b071965",
+        "93d60be4-0405-43e4-92e3-b7921ff91244",
+        "f8d14f9c-2707-4e29-82f5-ed768a51bb73",
+        "758bb0cb-cb7a-488c-9476-13f00ca2e131",
+        "980d0ae3-a487-4ff5-8818-b98fb3bc870b",
+        "fa7254e5-50cf-4dc4-9036-d858bb923c5b",
+        "0d241a7a-663a-44f4-a49f-9268f3c9c7e4",
+        "4b9084e4-9dd1-46f5-b01a-3c883428d68b",
+        "14db8703-1508-4622-8e96-09c570233d72",
+        "c86a16a6-b9fc-40eb-a24b-00fdd2322518",
+        "ed85134d-328b-4293-b988-b16dca42cd91",
+        "a3dadc0e-dc89-4aff-b3d6-c9a76e405ba1",
+        "21f36491-0722-421e-be38-c8c180c783a9",
+        "8952bad0-fba5-4d37-85d6-f2f264d3ddc6",
+        "c9decb2d-761e-47d5-ab4f-8f653a36e45a",
+        "28b8e3f9-afa7-417b-aa85-f4246f108b13"
+      ],
+      "axisIds": [],
+      "config": [],
+      "copies": [
+        {
+          "key": "title",
+          "value": {
+            "pl": "Do kogo jest Ci najbliżej?"
+          }
+        }
+      ]
+    },
+    {
+      "type": "horizontal_bar",
+      "position": 2,
+      "column": "end",
+      "orientationIds": [
+        "16b458a7-8299-429b-ac25-314c54453f0b",
+        "e0c37a9d-fc37-47ce-b50b-6b3c8f146102",
+        "1889e1f4-d486-4be2-9869-2d4ab2a33d44",
+        "b7e8c771-c190-403b-b079-5bedcfa2b7de",
+        "b15de249-eac7-4b96-96e5-74a82982387b",
+        "3babd151-48bc-46c9-87bf-aa6d92f4614c",
+        "ef59604b-4910-4024-b650-cac353525680",
+        "ff753935-43ab-45a6-9e71-a4fed36898db",
+        "ff27eb6d-0ecc-44f4-afc0-229c9b071965",
+        "93d60be4-0405-43e4-92e3-b7921ff91244",
+        "f8d14f9c-2707-4e29-82f5-ed768a51bb73",
+        "758bb0cb-cb7a-488c-9476-13f00ca2e131",
+        "980d0ae3-a487-4ff5-8818-b98fb3bc870b",
+        "fa7254e5-50cf-4dc4-9036-d858bb923c5b",
+        "0d241a7a-663a-44f4-a49f-9268f3c9c7e4",
+        "4b9084e4-9dd1-46f5-b01a-3c883428d68b",
+        "14db8703-1508-4622-8e96-09c570233d72",
+        "c86a16a6-b9fc-40eb-a24b-00fdd2322518",
+        "ed85134d-328b-4293-b988-b16dca42cd91",
+        "a3dadc0e-dc89-4aff-b3d6-c9a76e405ba1",
+        "21f36491-0722-421e-be38-c8c180c783a9",
+        "8952bad0-fba5-4d37-85d6-f2f264d3ddc6",
+        "c9decb2d-761e-47d5-ab4f-8f653a36e45a",
+        "28b8e3f9-afa7-417b-aa85-f4246f108b13"
+      ],
+      "axisIds": [],
+      "config": [],
+      "copies": [
+        {
+          "key": "title",
+          "value": {
+            "pl": "Twoje podobieństwo do nurtów"
+          }
+        }
+      ]
+    },
+    {
+      "type": "multi_axis",
+      "position": 3,
+      "column": "start",
+      "orientationIds": [],
+      "axisIds": [
+        "71306f71-ec50-4859-ac7f-0a03946392df",
+        "5fe13c27-647c-4712-ae8c-a61ccb1f14bb",
+        "d2cc26a7-78a7-48c9-852f-8f556b459577",
+        "2b7e11b3-2379-4612-b5dd-8af1dd2c5a32",
+        "fdc575db-5c36-40fc-9f17-ffee6bf52efc",
+        "056cbebf-70a2-459e-908c-120811b135d2",
+        "e07920de-97c0-4fbd-b612-b76d5b1f6e1f",
+        "a3b2155f-4260-4df7-b789-5035b1e9f026"
+      ],
+      "config": [],
+      "copies": [
+        {
+          "key": "title",
+          "value": {
+            "pl": "Osiem wymiarów Twoich poglądów"
+          }
+        }
+      ]
+    },
+    {
+      "type": "multi_axis",
+      "position": 4,
+      "column": "start",
+      "orientationIds": [],
+      "axisIds": [
+        "71306f71-ec50-4859-ac7f-0a03946392df",
+        "5fe13c27-647c-4712-ae8c-a61ccb1f14bb",
+        "d2cc26a7-78a7-48c9-852f-8f556b459577",
+        "2b7e11b3-2379-4612-b5dd-8af1dd2c5a32",
+        "fdc575db-5c36-40fc-9f17-ffee6bf52efc",
+        "056cbebf-70a2-459e-908c-120811b135d2",
+        "e07920de-97c0-4fbd-b612-b76d5b1f6e1f",
+        "a3b2155f-4260-4df7-b789-5035b1e9f026"
+      ],
+      "config": [
+        {
+          "key": "groupBy",
+          "value": "category"
+        }
+      ],
+      "copies": [
+        {
+          "key": "title",
+          "value": {
+            "pl": "Jak układają się Twoje poglądy?"
+          }
+        }
+      ]
+    }
+  ],
+  "tags": ["politics", "world"]
+}

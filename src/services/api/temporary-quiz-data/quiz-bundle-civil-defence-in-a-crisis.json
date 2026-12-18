@@ -1,0 +1,1251 @@
+{
+  "project": {
+    "name": {
+      "pl": "Nie ucz się tego w kryzysie - obrona cywilna"
+    },
+    "defaultLanguage": "pl",
+    "supportedLanguages": ["pl"]
+  },
+  "survey": {
+    "title": {
+      "pl": "Nie ucz się tego w kryzysie - obrona cywilna"
+    },
+    "description": {
+      "pl": "Kiedy zdarzy się coś poważnego, nie będzie czasu na googlowanie. Ten quiz to 30 pytań, które lepiej przerobić teraz, na spokojnie, niż pierwszy raz zobaczyć w prawdziwej sytuacji. Obejmuje prawo i znaki obrony cywilnej, pierwszą pomoc w stylu ratownictwa taktycznego, zagrożenia chemiczne i radiologiczne, ochronę dróg oddechowych, pożary, prąd, wodę i psychologię kryzysu. Poziom jest wyższy niż w typowych ulotkach, bo odpowiedzi nie są oczywiste."
+    },
+    "type": "COMMUNITY",
+    "isPublic": false,
+    "logoUrl": null,
+    "imageUrl": null,
+    "averageFinishTime": 4,
+    "categories": [],
+    "orientations": [
+      {
+        "id": "596e536f-3771-4b02-be27-501a27c598d5",
+        "type": "COMPASS",
+        "generalName": {
+          "pl": "{\"name\":\"Poprawnie\"}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Poprawnie\"}"
+        },
+        "color": "#4CB25C",
+        "logoUrl": null,
+        "avatar": "1;4;1:69",
+        "explanation": null,
+        "linkedOrientations": []
+      },
+      {
+        "id": "829e1ae0-9953-4d5f-b0a9-b9a4b0a60483",
+        "type": "COMPASS",
+        "generalName": {
+          "pl": "{\"name\":\"Niepoprawnie\"}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Niepoprawnie\"}"
+        },
+        "color": "#B24C4C",
+        "logoUrl": null,
+        "avatar": "1;4;1:77",
+        "explanation": null,
+        "linkedOrientations": []
+      }
+    ],
+    "questions": [
+      {
+        "id": "685d3d6e-c91a-449d-8087-bf1a18000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Zapewniłeś bezpieczeństwo miejsca zdarzenia przy wielu poszkodowanych po wybuchu. Jaki jest pierwszy priorytet w nowoczesnych schematach XABCDE / MARCH?"
+        },
+        "explanation": null,
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Ocena tętna na tętnicy szyjnej"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          },
+          {
+            "text": {
+              "pl": "Zatrzymanie masywnego krwotoku zewnętrznego (X / M)"
+            },
+            "weight": 2,
+            "orientationIds": ["596e536f-3771-4b02-be27-501a27c598d5"]
+          },
+          {
+            "text": {
+              "pl": "Unieruchomienie kręgosłupa szyjnego u wszystkich"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          },
+          {
+            "text": {
+              "pl": "Udrożnienie dróg oddechowych (A)"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          }
+        ]
+      },
+      {
+        "id": "21b9d110-b9cd-44fe-8091-703292000000",
+        "categoryId": null,
+        "text": {
+          "pl": "W segregacji START dorosły poszkodowany nie oddycha, a po udrożnieniu dróg oddechowych oddech nadal nie wraca. Jaka kategoria?"
+        },
+        "explanation": null,
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Żółta (opóźniona)"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          },
+          {
+            "text": {
+              "pl": "Zielona (lekko ranny)"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          },
+          {
+            "text": {
+              "pl": "Czerwona (natychmiastowa pomoc)"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          },
+          {
+            "text": {
+              "pl": "Czarna (zmarły / beznadziejny w warunkach katastrofy)"
+            },
+            "weight": 2,
+            "orientationIds": ["596e536f-3771-4b02-be27-501a27c598d5"]
+          }
+        ]
+      },
+      {
+        "id": "bc5bff6d-3ffd-440a-8ca0-678979000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Wydobywasz osobę przywaloną gruzami przez kilka godzin. Po uwolnieniu kończyny jej stan nagle się pogarsza. Jakie powikłanie jest najbardziej prawdopodobne?"
+        },
+        "explanation": null,
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Odma opłucnowa"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          },
+          {
+            "text": {
+              "pl": "Wstrząs anafilaktyczny"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          },
+          {
+            "text": {
+              "pl": "Zatrucie tlenkiem węgla"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          },
+          {
+            "text": {
+              "pl": "Zespół zmiażdżenia z hiperkaliemią i ryzykiem zatrzymania krążenia"
+            },
+            "weight": 2,
+            "orientationIds": ["596e536f-3771-4b02-be27-501a27c598d5"]
+          }
+        ]
+      },
+      {
+        "id": "4b273420-726c-44e6-8d85-90becf000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Które struktury ciała są najbardziej narażone na tzw. pierwotne obrażenia wybuchowe wywołane samą falą nadciśnienia?"
+        },
+        "explanation": null,
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Skóra twarzy"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          },
+          {
+            "text": {
+              "pl": "Narządy miąższowe, np. wątroba"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          },
+          {
+            "text": {
+              "pl": "Narządy wypełnione gazem: uszy, płuca, jelita"
+            },
+            "weight": 2,
+            "orientationIds": ["596e536f-3771-4b02-be27-501a27c598d5"]
+          },
+          {
+            "text": {
+              "pl": "Kości długie"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          }
+        ]
+      },
+      {
+        "id": "485c037c-c94b-44b7-8799-6637ed000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Dorosły ma oparzenie całej przedniej powierzchni tułowia oraz całej jednej kończyny górnej. Jaki odsetek powierzchni ciała (TBSA) według reguły dziewiątek?"
+        },
+        "explanation": null,
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "45%"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          },
+          {
+            "text": {
+              "pl": "36%"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          },
+          {
+            "text": {
+              "pl": "18%"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          },
+          {
+            "text": {
+              "pl": "27%"
+            },
+            "weight": 2,
+            "orientationIds": ["596e536f-3771-4b02-be27-501a27c598d5"]
+          }
+        ]
+      },
+      {
+        "id": "7d4e9aed-2038-44ee-86bc-ad6db5000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Podejrzewasz zatrucie tlenkiem węgla. Dlaczego prosty pulsoksymetr nie jest wiarygodnym narzędziem oceny?"
+        },
+        "explanation": null,
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Pokazuje fałszywie prawidłową saturację, bo nie odróżnia karboksyhemoglobiny od oksyhemoglobiny"
+            },
+            "weight": 2,
+            "orientationIds": ["596e536f-3771-4b02-be27-501a27c598d5"]
+          },
+          {
+            "text": {
+              "pl": "Działa tylko przy sinicy"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          },
+          {
+            "text": {
+              "pl": "Wskazuje wyłącznie tętno, nie saturację"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          },
+          {
+            "text": {
+              "pl": "Zawsze pokazuje zaniżone wyniki"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          }
+        ]
+      },
+      {
+        "id": "ec2d5649-c276-44bb-86ad-6c9b96000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Jak postępować z osobą z ciężką hipotermią (zimna, spowolniona, splątana) w terenie?"
+        },
+        "explanation": null,
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Energicznie rozcierać kończyny i podać alkohol"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          },
+          {
+            "text": {
+              "pl": "Ułożyć poziomo, obchodzić się delikatnie, zdjąć mokrą odzież, izolować od podłoża i okryć"
+            },
+            "weight": 2,
+            "orientationIds": ["596e536f-3771-4b02-be27-501a27c598d5"]
+          },
+          {
+            "text": {
+              "pl": "Posadzić przy ognisku i kazać chodzić, by się rozgrzała"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          },
+          {
+            "text": {
+              "pl": "Włożyć do bardzo gorącej kąpieli"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          }
+        ]
+      },
+      {
+        "id": "349ffca4-ad91-442c-879f-92ec2c000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Ile rodzajów sygnałów akustycznych syren dla ludności cywilnej funkcjonuje w obecnym polskim systemie alarmowania?"
+        },
+        "explanation": null,
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Trzy: alarm powietrzny, alarm o skażeniach i odwołanie"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          },
+          {
+            "text": {
+              "pl": "Cztery: alarm powietrzny, o skażeniach, o klęsce żywiołowej i odwołanie"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          },
+          {
+            "text": {
+              "pl": "Dwa: ogłoszenie alarmu (dźwięk modulowany) i odwołanie alarmu (dźwięk ciągły)"
+            },
+            "weight": 2,
+            "orientationIds": ["596e536f-3771-4b02-be27-501a27c598d5"]
+          },
+          {
+            "text": {
+              "pl": "Pięć, po jednym dla każdego rodzaju zagrożenia CBRNE"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          }
+        ]
+      },
+      {
+        "id": "d4a695bb-e9ba-44f5-84b4-ae4e34000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Słyszysz modulowany dźwięk syreny trwający 3 minuty. Co oznacza on w świetle obecnych zasad?"
+        },
+        "explanation": null,
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Sygnał ćwiczebny, który można zignorować"
+            },
+            "weight": 2,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Ogłoszenie alarmu dla ludności cywilnej bez wskazania przyczyny; przyczynę i obszar podaje komunikat, zapowiedź słowna lub Alert RCB"
+            },
+            "weight": 2,
+            "orientationIds": ["596e536f-3771-4b02-be27-501a27c598d5"]
+          },
+          {
+            "text": {
+              "pl": "Zawsze alarm lotniczy, czyli atak z powietrza"
+            },
+            "weight": 2,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Zawsze alarm o skażeniach"
+            },
+            "weight": 2,
+            "orientationIds": []
+          }
+        ]
+      },
+      {
+        "id": "9d5d1861-4aab-44c6-8e89-2eba0f000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Która ustawa jest podstawą prawną obecnego systemu ochrony ludności i obrony cywilnej w Polsce?"
+        },
+        "explanation": null,
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Ustawa z 5 grudnia 2024 r. o ochronie ludności i obronie cywilnej, obowiązująca od 1 stycznia 2025 r."
+            },
+            "weight": 2,
+            "orientationIds": ["596e536f-3771-4b02-be27-501a27c598d5"]
+          },
+          {
+            "text": {
+              "pl": "Wyłącznie ustawa o zarządzaniu kryzysowym z 2007 r."
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          },
+          {
+            "text": {
+              "pl": "Prawo budowlane"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          },
+          {
+            "text": {
+              "pl": "Ustawa o stanie wyjątkowym"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          }
+        ]
+      },
+      {
+        "id": "c3d5f744-c1d7-44ea-83ab-fe6572000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Który opis trzech rodzajów obiektów zbiorowej ochrony (schron, ukrycie, miejsce doraźnego schronienia) jest prawidłowy?"
+        },
+        "explanation": null,
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Schron daje najwyższy poziom ochrony (hermetyczny, z filtrowentylacją), ukrycie jest budowlą niehermetyczną, a miejsce doraźnego schronienia zapewnia tylko krótkotrwałą osłonę"
+            },
+            "weight": 2,
+            "orientationIds": ["596e536f-3771-4b02-be27-501a27c598d5"]
+          },
+          {
+            "text": {
+              "pl": "Miejsce doraźnego schronienia daje najwyższy poziom ochrony, a schron tylko krótkotrwałą osłonę"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          },
+          {
+            "text": {
+              "pl": "Schron jest niehermetyczny, ukrycie ma filtrowentylację, a miejsce doraźnego schronienia to schron podziemny"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          },
+          {
+            "text": {
+              "pl": "Wszystkie trzy to synonimy tego samego obiektu"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          }
+        ]
+      },
+      {
+        "id": "1b04e70b-1902-4445-8baf-6809ab000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Co od 2026 r. dotyczy nowych budynków wielorodzinnych w kontekście ochrony ludności?"
+        },
+        "explanation": null,
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Obowiązek dotyczy wyłącznie budynków użyteczności publicznej"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          },
+          {
+            "text": {
+              "pl": "Każdy musi mieć pełnoprawny, hermetyczny schron"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          },
+          {
+            "text": {
+              "pl": "Muszą być projektowane tak, by można było zorganizować miejsce doraźnego schronienia, o ile nie przewidziano w nich budowli ochronnej"
+            },
+            "weight": 2,
+            "orientationIds": ["596e536f-3771-4b02-be27-501a27c598d5"]
+          },
+          {
+            "text": {
+              "pl": "Muszą mieć wyłącznie punkt schronienia na dachu"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          }
+        ]
+      },
+      {
+        "id": "5d6c57f6-1694-4408-859c-2eeef5000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Według rządowego Poradnika bezpieczeństwa miejsce schronienia przy zagrożeniu z powietrza powinno:"
+        },
+        "explanation": null,
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Znajdować się na najwyższej kondygnacji"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          },
+          {
+            "text": {
+              "pl": "Być bez okien, mieć grube ściany i strop, dostęp do powietrza oraz wyjście awaryjne"
+            },
+            "weight": 2,
+            "orientationIds": ["596e536f-3771-4b02-be27-501a27c598d5"]
+          },
+          {
+            "text": {
+              "pl": "Mieć duże okna dla wentylacji i widoczności"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          },
+          {
+            "text": {
+              "pl": "Być całkowicie zamknięte, bez dostępu powietrza i bez wyjścia"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          }
+        ]
+      },
+      {
+        "id": "fab4f1fe-ba7e-442b-87ac-879ad9000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Dostajesz Alert RCB: „Zagrożenie atakiem z powietrza. Znajdź bezpieczne miejsce. Stosuj się do poleceń służb. Oczekuj dalszych komunikatów.” Co robisz?"
+        },
+        "explanation": null,
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Natychmiast jadę samochodem w stronę granicy"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          },
+          {
+            "text": {
+              "pl": "Szukam bezpiecznego miejsca, stosuję się do poleceń służb i śledzę kolejne komunikaty"
+            },
+            "weight": 2,
+            "orientationIds": ["596e536f-3771-4b02-be27-501a27c598d5"]
+          },
+          {
+            "text": {
+              "pl": "Czekam na syreny, bo bez nich alert nic nie znaczy"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          },
+          {
+            "text": {
+              "pl": "Wychodzę przed budynek, żeby sprawdzić niebo"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          }
+        ]
+      },
+      {
+        "id": "c2abcb2b-9907-445c-85bd-ba5397000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Które z poniższych jest prawidłową formą odwołania alarmu dla ludności cywilnej?"
+        },
+        "explanation": null,
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Samo zakończenie 3-minutowego sygnału modulowanego"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          },
+          {
+            "text": {
+              "pl": "Wyłącznie SMS z Alertem RCB"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          },
+          {
+            "text": {
+              "pl": "Kolejny sygnał modulowany trwający minutę"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          },
+          {
+            "text": {
+              "pl": "Ciągły dźwięk syreny przez 3 minuty albo trzykrotnie powtórzona zapowiedź słowna „Uwaga! Uwaga! Uwaga! Odwołuję alarm…”"
+            },
+            "weight": 2,
+            "orientationIds": ["596e536f-3771-4b02-be27-501a27c598d5"]
+          }
+        ]
+      },
+      {
+        "id": "b5309a31-f361-4459-83be-520aaf000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Jaki jest wizualny sygnał alarmowy dla ludności w obecnych materiałach MSWiA?"
+        },
+        "explanation": null,
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Niebieski trójkąt na pomarańczowym tle"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          },
+          {
+            "text": {
+              "pl": "Czarny trójkąt"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          },
+          {
+            "text": {
+              "pl": "Żółty trójkąt"
+            },
+            "weight": 2,
+            "orientationIds": ["596e536f-3771-4b02-be27-501a27c598d5"]
+          },
+          {
+            "text": {
+              "pl": "Czerwony kwadrat"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          }
+        ]
+      },
+      {
+        "id": "0b07c8e9-df46-4473-8588-e8e7f4000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Do czego służy Centralna Ewidencja Obiektów Zbiorowej Ochrony?"
+        },
+        "explanation": null,
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Do ewidencji obiektów zbiorowej ochrony, czyli budowli ochronnych i miejsc doraźnego schronienia"
+            },
+            "weight": 2,
+            "orientationIds": ["596e536f-3771-4b02-be27-501a27c598d5"]
+          },
+          {
+            "text": {
+              "pl": "Do prowadzenia wykazu syren alarmowych w gminach"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          },
+          {
+            "text": {
+              "pl": "Do rejestrowania osób powołanych do służby w obronie cywilnej"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          },
+          {
+            "text": {
+              "pl": "Do gromadzenia numerów telefonów mieszkańców dla Alertu RCB"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          }
+        ]
+      },
+      {
+        "id": "138b04bd-ae82-4477-869e-a15668000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Co oznacza skrót CBRNE używany w materiałach RCB?"
+        },
+        "explanation": null,
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zagrożenia chemiczne, biologiczne, radiologiczne, nuklearne i wybuchowe (eksplozje)"
+            },
+            "weight": 2,
+            "orientationIds": ["596e536f-3771-4b02-be27-501a27c598d5"]
+          },
+          {
+            "text": {
+              "pl": "Chemiczne, bakteriologiczne, radiacyjne, naturalne, ekologiczne"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          },
+          {
+            "text": {
+              "pl": "Cyfrowe, biologiczne, radiologiczne, nuklearne, ekonomiczne"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          },
+          {
+            "text": {
+              "pl": "Cywilne, biologiczne, ratownicze, nuklearne, energetyczne"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          }
+        ]
+      },
+      {
+        "id": "27291ae9-cff9-443a-83af-3f17b4000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Kto według zaleceń rządowych powinien mieć własny plecak ewakuacyjny?"
+        },
+        "explanation": null,
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Tylko dorośli w wieku produkcyjnym"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          },
+          {
+            "text": {
+              "pl": "Każdy domownik, także dzieci, z zawartością dostosowaną do siły i potrzeb"
+            },
+            "weight": 2,
+            "orientationIds": ["596e536f-3771-4b02-be27-501a27c598d5"]
+          },
+          {
+            "text": {
+              "pl": "Tylko osoby mieszkające przy granicy"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          },
+          {
+            "text": {
+              "pl": "Jeden plecak na rodzinę, noszony przez dorosłego"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          }
+        ]
+      },
+      {
+        "id": "e9b17972-ef75-440e-81bf-8cd239000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Jak zaleca się oznaczyć plecak ewakuacyjny?"
+        },
+        "explanation": null,
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Dołączyć kartę z imieniem, nazwiskiem, adresem i numerem kontaktowym"
+            },
+            "weight": 2,
+            "orientationIds": ["596e536f-3771-4b02-be27-501a27c598d5"]
+          },
+          {
+            "text": {
+              "pl": "Nie opisywać go, by nie zdradzać zawartości"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          },
+          {
+            "text": {
+              "pl": "Czerwoną naklejką SOS na zewnątrz"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          },
+          {
+            "text": {
+              "pl": "Napisać na nim numer PESEL właściciela"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          }
+        ]
+      },
+      {
+        "id": "5d8a4133-52d3-4495-8a93-66c993000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Co instrukcja RCB zaleca ustalić z rodziną, ZANIM pojawi się zagrożenie z powietrza?"
+        },
+        "explanation": null,
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Sposób postępowania na wypadek zagrożenia, miejsce spotkania oraz sposób wzajemnego kontaktu"
+            },
+            "weight": 2,
+            "orientationIds": ["596e536f-3771-4b02-be27-501a27c598d5"]
+          },
+          {
+            "text": {
+              "pl": "Tylko miejsce spotkania"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          },
+          {
+            "text": {
+              "pl": "Nic, bo plan powstaje dopiero po ogłoszeniu alarmu"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          },
+          {
+            "text": {
+              "pl": "Wyłącznie numer telefonu do jednej osoby"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          }
+        ]
+      },
+      {
+        "id": "b9ea2aa8-9124-44e9-85ad-7f9663000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Syreny alarmowe bywają uruchamiane w ćwiczeniach wojewodów. Kiedy wojewoda przekazuje mediom informację o takim ćwiczeniu?"
+        },
+        "explanation": null,
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Po zakończeniu ćwiczenia"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          },
+          {
+            "text": {
+              "pl": "Tydzień przed ćwiczeniem"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          },
+          {
+            "text": {
+              "pl": "Najpóźniej na dobę przed ćwiczeniem"
+            },
+            "weight": 2,
+            "orientationIds": ["596e536f-3771-4b02-be27-501a27c598d5"]
+          },
+          {
+            "text": {
+              "pl": "W momencie włączenia syren"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          }
+        ]
+      },
+      {
+        "id": "9ab09597-5d34-4456-85aa-b91663000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Do kogo trafia Alert RCB?"
+        },
+        "explanation": null,
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Do telefonów znajdujących się na obszarze zagrożenia, bezpłatnie, bez rejestracji"
+            },
+            "weight": 2,
+            "orientationIds": ["596e536f-3771-4b02-be27-501a27c598d5"]
+          },
+          {
+            "text": {
+              "pl": "Tylko do osób, które zarejestrowały numer w systemie RCB"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          },
+          {
+            "text": {
+              "pl": "Tylko do abonentów jednego wybranego operatora"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          },
+          {
+            "text": {
+              "pl": "Wyłącznie do użytkowników aplikacji RCB"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          }
+        ]
+      },
+      {
+        "id": "96f6c804-ac04-4449-81b1-3bbfaa000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Czy każda piwnica lub garaż podziemny to schron?"
+        },
+        "explanation": null,
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Nie, piwnice nigdy nie mogą służyć do ukrycia się"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          },
+          {
+            "text": {
+              "pl": "Nie; schron i ukrycie to budowle ochronne spełniające wymagania, a kondygnacje podziemne i garaże mogą pełnić funkcję miejsca doraźnego schronienia, dającą tylko doraźną osłonę"
+            },
+            "weight": 2,
+            "orientationIds": ["596e536f-3771-4b02-be27-501a27c598d5"]
+          },
+          {
+            "text": {
+              "pl": "Tak, jeśli ma betonowy strop"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          },
+          {
+            "text": {
+              "pl": "Tak, każde pomieszczenie pod ziemią jest schronem"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          }
+        ]
+      },
+      {
+        "id": "c4a5362d-0558-4490-8bab-bb405a000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Czy plecak ewakuacyjny zastępuje domowe zapasy?"
+        },
+        "explanation": null,
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Tak, wystarczy tylko plecak"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          },
+          {
+            "text": {
+              "pl": "Tak, ale tylko latem"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          },
+          {
+            "text": {
+              "pl": "Tak, jeśli zawiera zapasy na 30 dni"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          },
+          {
+            "text": {
+              "pl": "Nie; plecak służy do szybkiej samoewakuacji, a w domu nadal trzeba mieć zapasy na co najmniej 72 godziny"
+            },
+            "weight": 2,
+            "orientationIds": ["596e536f-3771-4b02-be27-501a27c598d5"]
+          }
+        ]
+      },
+      {
+        "id": "81921958-0973-44cc-8ca3-c4cb65000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Dlaczego RCB radzi przygotować oddzielne zestawy ewakuacyjne do domu, pracy i samochodu?"
+        },
+        "explanation": null,
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Bo przepisy nakazują posiadanie trzech zestawów"
+            },
+            "weight": 2,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Bo jeden zestaw w domu w pełni wystarcza"
+            },
+            "weight": 2,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Bo nie wiadomo, gdzie zastanie nas zagrożenie, więc dostęp do niezbędnych rzeczy powinien być w każdym z tych miejsc"
+            },
+            "weight": 2,
+            "orientationIds": ["596e536f-3771-4b02-be27-501a27c598d5"]
+          },
+          {
+            "text": {
+              "pl": "Bo zestawy z pracy i samochodu są ważniejsze od domowego"
+            },
+            "weight": 2,
+            "orientationIds": []
+          }
+        ]
+      },
+      {
+        "id": "10aca908-2b5b-4451-8ba1-65c6cd000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Syreny zawyły, ale komunikat mówi o wezwaniu strażaków. Jaka zasada obowiązuje przy rozróżnianiu sygnałów?"
+        },
+        "explanation": null,
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Syreny OSP używa się wyłącznie podczas ćwiczeń"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          },
+          {
+            "text": {
+              "pl": "Każda syrena zawsze oznacza zagrożenie dla ludności"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          },
+          {
+            "text": {
+              "pl": "Rozróżnia się alarm dla ludności cywilnej, alarm dla jednostki ochrony przeciwpożarowej i sygnał ćwiczebny, dlatego przyczynę ustala się z komunikatu"
+            },
+            "weight": 2,
+            "orientationIds": ["596e536f-3771-4b02-be27-501a27c598d5"]
+          },
+          {
+            "text": {
+              "pl": "Alarm OSP zawsze wymaga udania się do schronu"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          }
+        ]
+      },
+      {
+        "id": "afb7de96-00aa-4427-8ea5-d23fce000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Zgodnie z art. 162 Kodeksu karnego, jaka kara grozi temu, kto nie udziela pomocy człowiekowi w bezpośrednim niebezpieczeństwie utraty życia lub ciężkiego uszczerbku na zdrowiu, mogąc ją udzielić bez narażenia siebie lub innej osoby?"
+        },
+        "explanation": null,
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Pozbawienie wolności do lat 3"
+            },
+            "weight": 2,
+            "orientationIds": ["596e536f-3771-4b02-be27-501a27c598d5"]
+          },
+          {
+            "text": {
+              "pl": "Brak kary, to tylko obowiązek moralny"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          },
+          {
+            "text": {
+              "pl": "Pozbawienie wolności do lat 8"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          },
+          {
+            "text": {
+              "pl": "Wyłącznie grzywna"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          }
+        ]
+      },
+      {
+        "id": "af95353b-3e25-44ec-8b96-b70dec000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Gdzie należy założyć opaskę zaciskową (staza taktyczna) na kończynie z masywnym krwotokiem?"
+        },
+        "explanation": null,
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Jak najniżej na kończynie, a po 10 minutach poluzować"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          },
+          {
+            "text": {
+              "pl": "Bezpośrednio na ranie, żeby zwiększyć ucisk"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          },
+          {
+            "text": {
+              "pl": "Ok. 5–7 cm powyżej rany, nigdy bezpośrednio na stawie, z zapisaniem czasu założenia"
+            },
+            "weight": 2,
+            "orientationIds": ["596e536f-3771-4b02-be27-501a27c598d5"]
+          },
+          {
+            "text": {
+              "pl": "Na stawie, bo tam tętnica jest najpłytsza"
+            },
+            "weight": 2,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          }
+        ]
+      },
+      {
+        "id": "83880aa3-3879-443e-81ac-de7cb8000000",
+        "categoryId": null,
+        "text": {
+          "pl": "Jaki jest międzynarodowy znak rozpoznawczy obrony cywilnej według I Protokołu dodatkowego do Konwencji genewskich?"
+        },
+        "explanation": null,
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Żółto-czarna trójlistna koniczyna"
+            },
+            "weight": 1,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          },
+          {
+            "text": {
+              "pl": "Niebieski trójkąt równoboczny na pomarańczowym tle"
+            },
+            "weight": 1,
+            "orientationIds": ["596e536f-3771-4b02-be27-501a27c598d5"]
+          },
+          {
+            "text": {
+              "pl": "Zielony krzyż na białym tle"
+            },
+            "weight": 1,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          },
+          {
+            "text": {
+              "pl": "Czerwony krzyż na białym tle"
+            },
+            "weight": 1,
+            "orientationIds": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"]
+          }
+        ]
+      }
+    ],
+    "supportedLanguages": ["pl"],
+    "defaultLanguage": "pl"
+  },
+  "axes": [
+    {
+      "id": "422d5e50-1c2e-49db-b1f4-6952a0f5a231",
+      "name": "{\"name\":\"Poprawnie - Niepoprawnie\"}",
+      "description": "Poprawnie - Niepoprawnie",
+      "type": "axis",
+      "positiveOrientations": ["829e1ae0-9953-4d5f-b0a9-b9a4b0a60483"],
+      "negativeOrientations": ["596e536f-3771-4b02-be27-501a27c598d5"]
+    }
+  ],
+  "resultSections": [
+    {
+      "type": "double_axis",
+      "position": 0,
+      "column": "start",
+      "orientationIds": [],
+      "axisIds": ["422d5e50-1c2e-49db-b1f4-6952a0f5a231"],
+      "config": [],
+      "copies": []
+    }
+  ],
+  "tags": ["politics"]
+}

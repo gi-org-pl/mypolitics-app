@@ -1,0 +1,3059 @@
+{
+  "project": {
+    "name": {
+      "pl": "Quiz historyczny „Dylematy przeszłości“"
+    },
+    "defaultLanguage": "pl",
+    "supportedLanguages": ["pl"]
+  },
+  "survey": {
+    "title": {
+      "pl": "Quiz historyczny „Dylematy przeszłości“"
+    },
+    "description": {
+      "pl": "Spróbuj spojrzeć na historię oczami ludzi, którzy musieli podejmować trudne decyzje, nie znając ich przyszłych konsekwencji. Sprawdź, jak oceniasz historyczne wybory i czy w obliczu dylematów bliżej Ci do kompromisu czy walki o ideały"
+    },
+    "type": "COMMUNITY",
+    "isPublic": false,
+    "logoUrl": null,
+    "imageUrl": null,
+    "averageFinishTime": 4,
+    "categories": [
+      {
+        "id": "314d6949-45aa-4088-90cd-534596590a27",
+        "name": {
+          "pl": "{\"name\":\"5. Niewolnictwo i prawa człowieka\"}"
+        },
+        "weight": 1
+      },
+      {
+        "id": "e280c13c-5863-407d-bb2d-10b969986c38",
+        "name": {
+          "pl": "{\"name\":\"1. Władza i ustrój\"}"
+        },
+        "weight": 1
+      },
+      {
+        "id": "32a0a304-3023-4850-a3ae-af673c86b151",
+        "name": {
+          "pl": "{\"name\":\"7. Religia, Kościół i państwo\"}"
+        },
+        "weight": 1
+      },
+      {
+        "id": "8c6960d5-0811-43b8-8315-15c727365ea9",
+        "name": {
+          "pl": "{\"name\":\"2. Reforma i rewolucja\"}"
+        },
+        "weight": 1
+      },
+      {
+        "id": "b4d7dff1-67c1-4bcc-9b02-619fa2d30a56",
+        "name": {
+          "pl": "{\"name\":\"6. Kolonializm i podboje\"}"
+        },
+        "weight": 1
+      },
+      {
+        "id": "d69e37f4-8dfa-453a-997a-495860c35775",
+        "name": {
+          "pl": "{\"name\":\"8. Naród i niepodległość\"}"
+        },
+        "weight": 1
+      },
+      {
+        "id": "32e560ca-40a1-4b38-b913-234c683b2516",
+        "name": {
+          "pl": "{\"name\":\"3. Konflikty społeczne i walka klas\"}"
+        },
+        "weight": 1
+      },
+      {
+        "id": "ae2f5f47-7592-4019-bd8f-368c1efd2d44",
+        "name": {
+          "pl": "{\"name\":\"9. Opór i współpraca z władzą\"}"
+        },
+        "weight": 1
+      },
+      {
+        "id": "74746193-4a85-4794-a935-69b8dda3896d",
+        "name": {
+          "pl": "{\"name\":\"4. Wojna, pokój i dyplomacja\"}"
+        },
+        "weight": 1
+      },
+      {
+        "id": "a81fbbe2-ad55-4b30-8ad9-b7c0909cfbe2",
+        "name": {
+          "pl": "{\"name\":\"10. Moralność i skuteczność w polityce\"}"
+        },
+        "weight": 1
+      }
+    ],
+    "orientations": [
+      {
+        "id": "7613537c-a2ae-4ae2-8d18-6ca22bdbac6e",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "{\"name\":\"Ideały\"}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Ważniejsze jest dochowanie zasadniczych postulatów niż osiągnięcie częściowego porozumienia. Ustępstwa mogą oznaczać rezygnację z celów, o które toczy się spór.\",\"long\":\"Orientacja ta akcentuje wierność celom, zasadom i deklarowanym wartościom. W sytuacji konfliktu skłania do obrony postulatów nawet wtedy, gdy oznacza to większe ryzyko, koszty lub odsunięcie porozumienia. Nie oznacza automatycznie poparcia dla przemocy ani odrzucenia każdego kompromisu; wskazuje, że ustępstwo wymaga mocnego uzasadnienia.\"}"
+        },
+        "color": "#8E5A44",
+        "logoUrl": null,
+        "avatar": "1;4;1:179",
+        "explanation": {
+          "pl": "Wynik rośnie przede wszystkim po odpowiedziach popierających odmowę ustępstw lub wybór walki o zasadnicze cele, m.in. w pytaniach o pokój kaliski, konfederację warszawską, powstanie styczniowe, niemieckie żądania z 1939 r. i układ Sikorski–Majski."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "c0109f9a-f0b2-4aec-ba32-459ab8cdc191",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "{\"name\":\"Kompromis\"}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Lepsze jest osiągnięcie części celów przez porozumienie niż ryzyko utraty wszystkiego w wyniku konfrontacji.\",\"long\":\"Orientacja ta podkreśla znaczenie negocjacji, ograniczania strat i uwzględniania realnych możliwości działania. Kompromis nie musi oznaczać aprobaty dla drugiej strony ani rezygnacji z własnych wartości; może być uznany za racjonalny sposób ochrony najważniejszych interesów w danych warunkach.\"}"
+        },
+        "color": "#3F7F8C",
+        "logoUrl": null,
+        "avatar": "1;4;1:156",
+        "explanation": {
+          "pl": "Wynik rośnie po odpowiedziach popierających porozumienie i ograniczone ustępstwa, zwłaszcza w pytaniach o pokój kaliski, konfederację warszawską, pokój ryski, polską politykę wobec żądań Niemiec w 1939 r. i układ Sikorski–Majski. Zdecydowane odpowiedzi mają większą wagę niż zwykłe."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "579fb98b-5808-4420-bc4b-7f80ec79b258",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "{\"name\":\"Zasady\"}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Istnieją granice, których władza i politycy nie powinni przekraczać, nawet jeśli ich naruszenie mogłoby przynieść doraźne korzyści.\",\"long\":\"Orientacja ta ocenia decyzje przez pryzmat norm, praw i ograniczeń moralnych lub ustrojowych. Podkreśla, że skuteczność nie usprawiedliwia każdego środka, a legalność, ochrona podstawowych praw i poszanowanie reguł mogą mieć wartość niezależną od bezpośredniego rezultatu.\"}"
+        },
+        "color": "#496A9B",
+        "logoUrl": null,
+        "avatar": "1;4;1:223",
+        "explanation": {
+          "pl": "Wynik rośnie po odpowiedziach odrzucających działania uzasadniane wyłącznie bezpieczeństwem, stabilnością lub spodziewanym sukcesem, m.in. w pytaniach o podboje rzymskie, koniec republiki, przewrót majowy, układ monachijski i Jałtę. Zdecydowane odpowiedzi mają większą wagę niż zwykłe."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "d48a4de2-b2c1-49c0-80ed-147ff2f1c99c",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "{\"name\":\"Skuteczność\"}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Decyzje polityczne należy oceniać przede wszystkim z uwzględnieniem ich konsekwencji dla celów i bezpieczeństwa strony, która je podejmuje.\",\"long\":\"Orientacja ta akcentuje realne możliwości działania, interes polityczny, bezpieczeństwo i przewidywane skutki. Nie oznacza, że każdy skuteczny środek jest automatycznie słuszny; wskazuje, że ocena decyzji powinna uwzględniać jej praktyczne następstwa, a nie wyłącznie zgodność z abstrakcyjną zasadą.\"}"
+        },
+        "color": "#C18A32",
+        "logoUrl": null,
+        "avatar": "1;4;1:238",
+        "explanation": {
+          "pl": "Wynik rośnie po odpowiedziach uznających rezultat, bezpieczeństwo lub utrzymanie stabilności za ważniejsze od bezwzględnego trzymania się zasad, m.in. w pytaniach o koniec republiki, podboje kolonialne, Wielopolskiego, przewrót majowy, układ monachijski i Jałtę. Zdecydowane odpowiedzi mają większą wagę niż zwykłe."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "735b4781-5fa6-417a-b869-fa9d1dd3570a",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "{\"name\":\"Ewolucja\"}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Trwałe zmiany najlepiej wprowadzać stopniowo, reformując istniejące instytucje i wykorzystując dostępne możliwości prawne oraz polityczne.\",\"long\":\"Orientacja ta preferuje reformę, ciągłość instytucjonalną i ograniczanie kosztów gwałtownego zerwania z dotychczasowym porządkiem. Nie oznacza obrony każdego istniejącego ustroju; zakłada raczej, że zmiana może być skuteczniejsza i bezpieczniejsza, gdy przebiega etapami.\"}"
+        },
+        "color": "#548B67",
+        "logoUrl": null,
+        "avatar": "1;4;1:227",
+        "explanation": {
+          "pl": "Wynik rośnie po odpowiedziach popierających reformowanie istniejącego porządku zamiast jego gwałtownego obalania, zwłaszcza w pytaniach o reformę Kościoła, niepodległość kolonii amerykańskich, rewolucję francuską, Konstytucję 3 maja i reformy społeczne XIX w. Zdecydowane odpowiedzi mają większą wagę niż zwykłe."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "3e7682c6-a5c3-4e04-b460-bb4f6a4e738f",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "{\"name\":\"Rewolucja\"}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Gdy istniejący porządek blokuje zasadnicze zmiany, jego zerwanie i stworzenie nowych instytucji może być uzasadnione.\",\"long\":\"Orientacja ta podkreśla możliwość głębokiej zmiany ustrojowej lub społecznej, gdy reformy okazują się niewystarczające albo niedostępne. Nie oznacza poparcia dla każdej rewolucji ani przemocy; wskazuje, że zachowanie ciągłości nie powinno być wartością nadrzędną, jeśli utrwala poważne problemy.\"}"
+        },
+        "color": "#9B5B5B",
+        "logoUrl": null,
+        "avatar": "1;4;1:133",
+        "explanation": {
+          "pl": "Wynik rośnie po odpowiedziach uznających zerwanie z dotychczasowym porządkiem za lepszą drogę do zmiany, m.in. w pytaniach o reformację, niepodległość kolonii amerykańskich, rewolucję francuską, Konstytucję 3 maja, insurekcję kościuszkowską i ruch robotniczy. Zdecydowane odpowiedzi mają większą wagę niż zwykłe."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "4bc56d96-129a-46b2-a401-f51fa4f15e52",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "{\"name\":\"Interesy\"}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Ważnym źródłem działań historycznych są interesy materialne, ekonomiczne i społeczne, w tym dostęp do pracy, własności, zasobów i władzy.\",\"long\":\"Orientacja ta zwraca uwagę na położenie ekonomiczne grup społecznych, konflikty o zasoby, własność i podział korzyści. W analizie wydarzeń pyta, kto zyskiwał, kto ponosił koszty i jakie znaczenie miały struktury gospodarcze. Nie zakłada, że idee i przekonania są nieistotne, ale wyprowadza je z bazy materialnej.\"}"
+        },
+        "color": "#8A783D",
+        "logoUrl": null,
+        "avatar": "1;4;1:108",
+        "explanation": {
+          "pl": "Wynik rośnie po odpowiedziach wskazujących na materialne lub grupowe podłoże zjawisk, m.in. w pytaniach o niewolnictwo w Rzymie, motywacje krucjat, złotą wolność, ruch robotniczy, wojnę secesyjną, uwłaszczenie i strajki sierpnia 1980 r."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "4f8ff26d-2711-4707-889d-63cf8838f3d4",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "{\"name\":\"Idee\"}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Ważnym źródłem działań historycznych są wartości, religia, kultura, tożsamość i przekonania, które kształtują cele ludzi oraz wspólnot.\",\"long\":\"Orientacja ta podkreśla sprawczą rolę idei i systemów wartości. Zwraca uwagę na to, że ludzie i grupy podejmują działania nie tylko dla korzyści materialnych, lecz także w imię wiary, wolności, sprawiedliwości, wspólnoty lub określonej wizji ładu. Nie wyklucza wpływu interesów ekonomicznych.\"}"
+        },
+        "color": "#765A9E",
+        "logoUrl": null,
+        "avatar": "1;4;1:179",
+        "explanation": {
+          "pl": "Wynik rośnie po odpowiedziach podkreślających znaczenie przekonań, religii, wartości i tożsamości, m.in. w pytaniach o krucjaty, podboje Ameryki, złotą wolność, reformację, ruch robotniczy, wojnę secesyjną i strajki sierpnia 1980 r."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "6cd0dbba-fd28-4edd-a3c7-aa3d9cc0cac2",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "{\"name\":\"Prezentyzm i hindsight bias\"}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Oceniając przeszłość, należy uwzględniać realia epoki, ówczesną wiedzę, normy i możliwości działania. Pozwala to uniknąć prezentyzmu, czyli oceniania przeszłości wyłącznie według dzisiejszych standardów, oraz błędu retrospekcji (hindsight bias), czyli przekonania, że znany nam dziś przebieg wydarzeń był możliwy do przewidzenia już wówczas.\",\"long\":\"Orientacja ta opiera się na kontekstualizmie historycznym i dążeniu do zrozumienia decyzji w warunkach, w których zostały podjęte. Jej przedstawiciele pytają, co decydenci wiedzieli, jakie mieli możliwości i jakie ograniczenia na nich wpływały. Przykładem jest ocena powstania warszawskiego z uwzględnieniem wiedzy dowódców z 1944 r., a nie tylko późniejszego przebiegu wydarzeń. Nie oznacza to usprawiedliwiania dawnych decyzji, lecz ich rzetelną ocenę w kontekście epoki.\"}"
+        },
+        "color": "#607D8B",
+        "logoUrl": null,
+        "avatar": "1;4;1:238",
+        "explanation": {
+          "pl": "Wynik tej orientacji należy interpretować odwrotnie niż pozostałe: im mniej punktów prezentyzmu, tym silniejsza skłonność do uwzględniania kontekstu historycznego. Punkty prezentyzmu są przypisywane odpowiedziom, które oceniają przeszłość przede wszystkim według dzisiejszych norm, wiedzy lub pojęć, bez uwzględnienia realiów epoki."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "43b949c8-94ef-4644-a832-b7792e0e857c",
+        "type": "IDENTITY",
+        "generalName": {
+          "pl": "{\"name\":\"Rewolucyjny idealista\"}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Wierność ideałom i zasadom jest ważniejsza niż kompromis. Gdy system blokuje zmiany, należy go przebudować.\",\"long\":\"Ceni konsekwencję ideową, zasady moralne i głębokie przemiany społeczne. Niechętnie akceptuje ustępstwa, jeśli oznaczają rezygnację z fundamentalnych postulatów. Przykładem takiego podejścia jest poparcie dla radykalnych reform, gdy istniejący porządek uniemożliwia realizację ważnych wartości.\"}"
+        },
+        "color": "#B34444",
+        "logoUrl": null,
+        "avatar": "1;4;1:196",
+        "explanation": {
+          "pl": "Wysokie wyniki w orientacjach Ideały, Zasady i Rewolucja."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "b76706b4-80e6-4034-8543-dbafe8cb39b6",
+        "type": "IDENTITY",
+        "generalName": {
+          "pl": "{\"name\":\"Pragmatyczny reformista\"}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Preferuje stopniowe zmiany, kompromis i rozwiązania przynoszące konkretne rezultaty.\",\"long\":\"Uważa, że trwałe przemiany najlepiej osiągać przez reformowanie istniejących instytucji i negocjacje. Nie przywiązuje się bezwzględnie do jednej drogi działania, jeśli można osiągnąć cele mniejszym kosztem.\"}"
+        },
+        "color": "#287A63",
+        "logoUrl": null,
+        "avatar": "1;4;1:140",
+        "explanation": {
+          "pl": "Wysokie wyniki w orientacjach Kompromis, Skuteczność i Ewolucja."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "2226a81f-af9b-4ddc-a833-4411bb42288e",
+        "type": "IDENTITY",
+        "generalName": {
+          "pl": "{\"name\":\"Bezkompromisowy rewolucjonista\"}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Nie akceptuje ustępstw w sprawach fundamentalnych i dopuszcza radykalne zerwanie z istniejącym porządkiem.\",\"long\":\"Stawia realizację zasadniczych postulatów ponad stabilność i doraźne porozumienie. Uważa, że gdy dotychczasowe instytucje blokują zmianę, konieczne może być ich zastąpienie.\"}"
+        },
+        "color": "#A83232",
+        "logoUrl": null,
+        "avatar": "1;4;1:145",
+        "explanation": {
+          "pl": "Wysokie wyniki w orientacjach Ideały i Rewolucja."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "efe06a7c-2a1f-48d8-9fa6-8834dbdba0f6",
+        "type": "IDENTITY",
+        "generalName": {
+          "pl": "{\"name\":\"Polityczny pragmatyk\"}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Najważniejsze są realne możliwości działania, interesy i praktyczne skutki decyzji.\",\"long\":\"Ocenia politykę przez pryzmat osiągalnych celów, układu sił i konsekwencji. Preferuje rozwiązania, które przynoszą wymierne korzyści, nawet jeśli wymagają ustępstw lub odejścia od pierwotnych założeń.\"}"
+        },
+        "color": "#3D647D",
+        "logoUrl": null,
+        "avatar": "1;4;1:140",
+        "explanation": {
+          "pl": "Wysokie wyniki w orientacjach Kompromis, Skuteczność i Interesy."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "e290b66b-7e4a-4ed8-9c2e-23304a353cfa",
+        "type": "IDENTITY",
+        "generalName": {
+          "pl": "{\"name\":\"Ideowy reformator\"}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Wartości i przekonania powinny napędzać zmiany, ale najlepiej przeprowadzać je stopniowo.\",\"long\":\"Podkreśla znaczenie idei, religii, kultury i wartości w kształtowaniu historii. Jednocześnie preferuje reformowanie istniejącego porządku zamiast gwałtownego zerwania z nim.\"}"
+        },
+        "color": "#7556A3",
+        "logoUrl": null,
+        "avatar": "1;4;1:81",
+        "explanation": {
+          "pl": "Wysokie wyniki w orientacjach Idee i Ewolucja."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "57f5f2cb-2744-43f9-b5a0-9ccfbcad6b54",
+        "type": "IDENTITY",
+        "generalName": {
+          "pl": "{\"name\":\"Rewolucyjny ideowiec\"}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Wierzy, że idee i wartości mogą uzasadniać głębokie przemiany społeczne i polityczne.\",\"long\":\"Postrzega historię jako przestrzeń ścierania się wizji świata, przekonań i wartości. Gdy istniejący porządek nie pozwala ich realizować, dopuszcza radykalną zmianę.\"}"
+        },
+        "color": "#68449B",
+        "logoUrl": null,
+        "avatar": "1;4;1:148",
+        "explanation": {
+          "pl": "Wysokie wyniki w orientacjach Idee i Rewolucja."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "ec1bbce5-2adc-4d3f-9108-0efa236ea452",
+        "type": "IDENTITY",
+        "generalName": {
+          "pl": "{\"name\":\"Realista polityczny\"}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Koncentruje się na interesach, skuteczności i ograniczeniach wynikających z układu sił.\",\"long\":\"Uważa, że polityka wymaga uwzględniania rzeczywistych możliwości, zasobów i zagrożeń. Ideologie i deklaracje mają znaczenie, ale nie powinny przesłaniać praktycznych warunków działania.\"}"
+        },
+        "color": "#526B78",
+        "logoUrl": null,
+        "avatar": "1;4;1:99",
+        "explanation": {
+          "pl": "Wysokie wyniki w orientacjach Interesy i Skuteczność."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "d3f091cb-d5fc-4de6-b448-ce43b1fac2ab",
+        "type": "IDENTITY",
+        "generalName": {
+          "pl": "{\"name\":\"Obrońca zasad\"}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Istnieją wartości i granice, których nie należy przekraczać nawet w imię politycznych korzyści.\",\"long\":\"Przywiązuje dużą wagę do norm moralnych, prawnych i ustrojowych. Uważa, że skuteczność polityczna nie usprawiedliwia każdego działania, a ustępstwa w sprawach fundamentalnych mogą podważać podstawowe wartości.\"}"
+        },
+        "color": "#315C9B",
+        "logoUrl": null,
+        "avatar": "1;4;1:229",
+        "explanation": {
+          "pl": "Wysokie wyniki w orientacjach Zasady i Ideały."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "a684c373-8750-4524-b6ed-4fdd1edcb5d9",
+        "type": "IDENTITY",
+        "generalName": {
+          "pl": "{\"name\":\"Umiarkowany reformista\"}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Preferuje stopniowe zmiany, negocjacje i praktyczne rozwiązania.\",\"long\":\"Ceni stabilność, dialog i możliwość poprawiania istniejącego porządku. Uważa, że reformy i kompromisy często pozwalają osiągnąć trwałe rezultaty bez kosztów gwałtownej konfrontacji.\"}"
+        },
+        "color": "#548B82",
+        "logoUrl": null,
+        "avatar": "1;4;1:70",
+        "explanation": {
+          "pl": "Przewaga Kompromisu, Ewolucji i Skuteczności."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "a87bad69-2d64-4313-8e3b-7f1eff3e27af",
+        "type": "IDENTITY",
+        "generalName": {
+          "pl": "{\"name\":\"Umiarkowany idealista\"}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Broni ważnych wartości, ale dopuszcza kompromisy w ich realizacji.\",\"long\":\"Uważa, że polityka powinna opierać się na zasadach i wartościach, jednak ich realizacja wymaga czasem ustępstw. Preferuje reformy, jeśli pozwalają zachować najważniejsze postulaty.\"}"
+        },
+        "color": "#5276A3",
+        "logoUrl": null,
+        "avatar": "1;4;1:111",
+        "explanation": {
+          "pl": "Przewaga Ideałów, Zasad i Idei, przy umiarkowanym poparciu dla Kompromisu."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "cf1db8cd-ea0f-4553-bf40-c909b8fe3f38",
+        "type": "IDENTITY",
+        "generalName": {
+          "pl": "{\"name\":\"Pragmatyczny centrysta\"}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Wybiera rozwiązania zależnie od sytuacji, bez przywiązania do jednej metody działania.\",\"long\":\"Nie traktuje ani zasad, ani skuteczności jako wartości absolutnej. Preferuje kompromis i stopniowe zmiany, a decyzje ocenia przez pryzmat okoliczności i możliwych konsekwencji.\"}"
+        },
+        "color": "#708090",
+        "logoUrl": null,
+        "avatar": "1;4;1:103",
+        "explanation": {
+          "pl": "Wyniki zbliżone do środka osi, z lekką przewagą Kompromisu i Ewolucji."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "b9970597-70b3-46ae-aefb-9a43e65bd9fa",
+        "type": "IDENTITY",
+        "generalName": {
+          "pl": "{\"name\":\"Społeczny reformator\"}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Chce zmieniać społeczeństwo poprzez reformy i poprawę warunków materialnych.\",\"long\":\"Dostrzega znaczenie nierówności, własności i interesów ekonomicznych. Uważa, że zmiany społeczne powinny poprawiać sytuację grup znajdujących się w gorszym położeniu, ale preferuje reformowanie systemu zamiast jego gwałtownego obalania.\"}"
+        },
+        "color": "#718C57",
+        "logoUrl": null,
+        "avatar": "1;4;1:204",
+        "explanation": {
+          "pl": "Przewaga Interesów i Ewolucji, przy poparciu dla reform i kompromisu."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "8d2a2816-26c1-43f5-bb20-0a80eddb3ce1",
+        "type": "IDENTITY",
+        "generalName": {
+          "pl": "{\"name\":\"Ideowy reformator\"}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Chce zmieniać rzeczywistość zgodnie z wartościami i przekonaniami, wykorzystując istniejące instytucje.\",\"long\":\"Podkreśla rolę religii, kultury, wartości i idei w historii. Preferuje stopniowe reformy, ponieważ uważa, że trwała zmiana nie musi wymagać zerwania z dotychczasowym porządkiem.\"}"
+        },
+        "color": "#A66B35",
+        "logoUrl": null,
+        "avatar": "1;4;1:170",
+        "explanation": {
+          "pl": "Przewaga Idei i Ewolucji."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "e7ca64e0-b240-4dda-899e-e4bd2452d9a3",
+        "type": "IDENTITY",
+        "generalName": {
+          "pl": "{\"name\":\"Realista polityczny\"}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Najważniejsze są interesy, bezpieczeństwo i osiągalne cele.\",\"long\":\"Ocenia politykę przez pryzmat układu sił, zasobów i konsekwencji. Uważa, że skuteczność działania często wymaga kompromisów i dostosowania metod do rzeczywistych możliwości.\"}"
+        },
+        "color": "#657D4B",
+        "logoUrl": null,
+        "avatar": "1;4;1:174",
+        "explanation": {
+          "pl": "Przewaga Interesów, Skuteczności i Kompromisu."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "5d1e3265-c682-4fbe-ac0b-c5cc380f11e1",
+        "type": "IDENTITY",
+        "generalName": {
+          "pl": "{\"name\":\"Bezkompromisowy obrońca zasad\"}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Nie akceptuje ustępstw, które naruszają fundamentalne wartości.\",\"long\":\"Uważa, że polityka musi mieć granice moralne i nie powinna poświęcać zasad dla doraźnych korzyści. Jest gotowy zaakceptować koszty obrony najważniejszych wartości.\"}"
+        },
+        "color": "#4B8C83",
+        "logoUrl": null,
+        "avatar": "1;4;1:101",
+        "explanation": {
+          "pl": "Przewaga Ideałów i Zasad."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "701bfed7-c9f9-4d53-8a39-a28ba4bbfcbb",
+        "type": "IDENTITY",
+        "generalName": {
+          "pl": "{\"name\":\"Rewolucyjny idealista\"}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Uważa, że głębokie zmiany są konieczne, gdy istniejący porządek blokuje realizację ideałów.\",\"long\":\"Łączy przywiązanie do zasad i wartości z przekonaniem, że reformy mogą być niewystarczające. Dopuszcza zerwanie z dotychczasowym systemem, gdy nie daje on możliwości realizacji fundamentalnych postulatów.\"}"
+        },
+        "color": "#26734D",
+        "logoUrl": null,
+        "avatar": "1;4;1:164",
+        "explanation": {
+          "pl": "Przewaga Ideałów, Zasad, Rewolucji i Idei."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "a84d625c-7524-402f-aedb-e0e59e732597",
+        "type": "IDENTITY",
+        "generalName": {
+          "pl": "{\"name\":\"Rewolucyjny materialista\"}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Postrzega konflikty ekonomiczne i interesy społeczne jako główną przyczynę potrzeby radykalnych przemian.\",\"long\":\"Podkreśla rolę własności, nierówności, stosunków produkcji i walki klas. Uważa, że zmiana istniejącego porządku może być konieczna, jeśli utrwala niesprawiedliwe relacje społeczne.\"}"
+        },
+        "color": "#B47727",
+        "logoUrl": null,
+        "avatar": "1;4;1:96",
+        "explanation": {
+          "pl": "Przewaga Interesów i Rewolucji."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "d0a78340-79b3-4a07-88aa-ff089199de11",
+        "type": "IDENTITY",
+        "generalName": {
+          "pl": "{\"name\":\"Ewolucyjny realista\"}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Preferuje zachowanie ciągłości i reformowanie systemu w granicach rzeczywistych możliwości.\",\"long\":\"Uważa, że stabilność i stopniowe zmiany często przynoszą lepsze rezultaty niż gwałtowne zerwanie z istniejącym porządkiem. W ocenie historii koncentruje się na interesach i praktycznych ograniczeniach.\"}"
+        },
+        "color": "#713C85",
+        "logoUrl": null,
+        "avatar": "1;4;1:238",
+        "explanation": {
+          "pl": "Przewaga Ewolucji, Skuteczności i Interesów."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "d17904f8-5a4c-4159-b210-b517b9b153f5",
+        "type": "IDENTITY",
+        "generalName": {
+          "pl": "{\"name\":\"Umiarkowany negocjator\"}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Preferuje porozumienie, kompromis i stopniowe rozwiązywanie konfliktów.\",\"long\":\"Ceni stabilność, dialog i ograniczanie kosztów konfliktów. Zakłada, że nawet niepełne porozumienie może być lepsze od konfrontacji, a zmiany powinny uwzględniać możliwości i ograniczenia istniejącego systemu.\"}"
+        },
+        "color": "#4B8C83",
+        "logoUrl": null,
+        "avatar": "1;4;1:156",
+        "explanation": {
+          "pl": "Wysokie wyniki w orientacjach Kompromis i Ewolucja."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "f7e57e26-a732-4dda-84cb-8c91d9b80d42",
+        "type": "COMPASS",
+        "generalName": {
+          "pl": "{\"name\":\"Kontekstualista historyczny\"}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Ocenia przeszłość przez pryzmat realiów epoki, a nie wyłącznie współczesnych standardów. Uwzględnia ówczesną wiedzę, ograniczenia i możliwe alternatywy.\",\"long\":\"Kieruje się kontekstualizmem historycznym. Stara się zrozumieć decyzje ludzi w warunkach, w których je podejmowali. Unika prezentyzmu, czyli przenoszenia współczesnych norm na przeszłość, oraz błędu retrospekcji, czyli traktowania znanego nam wyniku wydarzeń jako czegoś, co można było przewidzieć od początku. Nie oznacza to usprawiedliwiania dawnych decyzji, lecz ich rzetelną ocenę.\"}"
+        },
+        "color": "#26734D",
+        "logoUrl": null,
+        "avatar": "1;4;1:164",
+        "explanation": {
+          "pl": "Cecha przyznawana wyłącznie uczestnikom, którzy uzyskali 0% prezentyzmu."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "9928667b-5e2e-4328-8eb1-9dc731e36121",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "{\"name\":\"Materialista historyczny\",\"kind\":\"value\"}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Postrzega interesy materialne i stosunki ekonomiczne jako główne siły napędzające procesy historyczne.\",\"long\":\"Orientacja ta podkreśla znaczenie gospodarki, własności, podziału zasobów i konfliktów klasowych w kształtowaniu historii. Zakłada, że warunki materialne silnie wpływają na instytucje, politykę i idee. Nie oznacza koniecznie utożsamiania się z marksizmem, choć materializm historyczny jest z nim ściśle związany.\"}"
+        },
+        "color": "#A66B35",
+        "logoUrl": null,
+        "avatar": "1;4;1:170",
+        "explanation": {
+          "pl": "Cecha przyznawana wyłącznie uczestnikom, którzy uzyskali 100% w orientacji Interesy."
+        },
+        "linkedOrientations": []
+      },
+      {
+        "id": "9b6333bf-691c-449e-a96e-ce75f6f89d1a",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "{\"name\":\"Makiawelista\",\"kind\":\"value\"}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Stawia skuteczność polityczną ponad bezwzględne przestrzeganie zasad moralnych.\",\"long\":\"Orientacja ta zakłada, że polityka rządzi się własnymi regułami, a osiągnięcie celu może wymagać działań sprzecznych z powszechnie przyjętymi normami moralnymi. Nawiązuje do myśli Niccolò Machiavellego, zwłaszcza jego analizy władzy, konieczności politycznej i utrzymania państwa. Nie oznacza automatycznie poparcia dla okrucieństwa czy dowolnych nadużyć.\"}"
+        },
+        "color": "#713C85",
+        "logoUrl": null,
+        "avatar": "1;4;1:100",
+        "explanation": {
+          "pl": "Cecha przyznawana wyłącznie uczestnikom, którzy uzyskali 100% w orientacji Skuteczność."
+        },
+        "linkedOrientations": []
+      }
+    ],
+    "questions": [
+      {
+        "id": "730c30f4-6f94-44fe-80af-058a06000000",
+        "categoryId": "314d6949-45aa-4088-90cd-534596590a27",
+        "text": {
+          "pl": "Co jest najważniejsze, oceniając niewolnictwo w starożytnym Rzymie?"
+        },
+        "explanation": {
+          "pl": "Niewolnictwo było jednym z fundamentów rzymskiego społeczeństwa i gospodarki. Jego znaczenie wzrosło szczególnie wraz z ekspansją terytorialną republiki, która dostarczała jeńców wojennych wykorzystywanych jako siła robocza. Niewolnicy pracowali między innymi w gospodarstwach rolnych, kopalniach, warsztatach i domach prywatnych. Rzymianie funkcjonowali w świecie, w którym niewolnictwo było uznaną instytucją prawną i społeczną. Istniały różne sposoby uzasadniania tego porządku, a status niewolników nie był jednakowy. Niektórzy starożytni autorzy również krytykowali określone aspekty niewolnictwa. Z dzisiejszej perspektywy możemy dostrzec skalę przemocy i zależności ekonomicznych podtrzymujących ten system. Oceniając niewolnictwo, można skupić się na interesach gospodarczych jego beneficjentów, ówczesnych przekonaniach społecznych, stanowiskach krytycznych obecnych w starożytności albo współczesnych standardach praw człowieka. Trzeba jednak pamiętać, że moralna ocena niewolnictwa i historyczne wyjaśnienie jego funkcjonowania to dwa różne zadania."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "To, jakie potrzeby gospodarcze i zyski za nim stały."
+            },
+            "weight": 2,
+            "orientationIds": [
+              "4bc56d96-129a-46b2-a401-f51fa4f15e52",
+              "efe06a7c-2a1f-48d8-9fa6-8834dbdba0f6",
+              "ec1bbce5-2adc-4d3f-9108-0efa236ea452",
+              "b9970597-70b3-46ae-aefb-9a43e65bd9fa",
+              "e7ca64e0-b240-4dda-899e-e4bd2452d9a3",
+              "a84d625c-7524-402f-aedb-e0e59e732597",
+              "d0a78340-79b3-4a07-88aa-ff089199de11",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42",
+              "9928667b-5e2e-4328-8eb1-9dc731e36121"
+            ]
+          },
+          {
+            "text": {
+              "pl": "To, jak wygląda ono według dzisiejszych praw człowieka."
+            },
+            "weight": 2,
+            "orientationIds": ["6cd0dbba-fd28-4edd-a3c7-aa3d9cc0cac2"]
+          },
+          {
+            "text": {
+              "pl": "To, jak ludzie epoki tłumaczyli ówczesny porządek społeczny."
+            },
+            "weight": 2,
+            "orientationIds": [
+              "4f8ff26d-2711-4707-889d-63cf8838f3d4",
+              "e290b66b-7e4a-4ed8-9c2e-23304a353cfa",
+              "57f5f2cb-2744-43f9-b5a0-9ccfbcad6b54",
+              "a87bad69-2d64-4313-8e3b-7f1eff3e27af",
+              "8d2a2816-26c1-43f5-bb20-0a80eddb3ce1",
+              "701bfed7-c9f9-4d53-8a39-a28ba4bbfcbb",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          },
+          {
+            "text": {
+              "pl": "To, że już niektórzy współcześni uznawali je za niesprawiedliwe."
+            },
+            "weight": 2,
+            "orientationIds": [
+              "579fb98b-5808-4420-bc4b-7f80ec79b258",
+              "43b949c8-94ef-4644-a832-b7792e0e857c",
+              "d3f091cb-d5fc-4de6-b448-ce43b1fac2ab",
+              "a87bad69-2d64-4313-8e3b-7f1eff3e27af",
+              "5d1e3265-c682-4fbe-ac0b-c5cc380f11e1",
+              "701bfed7-c9f9-4d53-8a39-a28ba4bbfcbb",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "b7e934c8-6ac0-44f9-859f-0ac3db000000",
+        "categoryId": "e280c13c-5863-407d-bb2d-10b969986c38",
+        "text": {
+          "pl": "Po latach wojen domowych pokój w Rzymie był wart utraty realnej władzy przez republikańskie instytucje."
+        },
+        "explanation": {
+          "pl": "W I wieku p.n.e. republika rzymska przeżywała głęboki kryzys polityczny. Rywalizacja między wpływowymi wodzami, konflikty wewnętrzne i kolejne wojny domowe osłabiały dotychczasowe instytucje. Po zwycięstwie Oktawiana nad Markiem Antoniuszem w 31 r. p.n.e. doszło do stopniowego przeorganizowania systemu władzy. W 27 r. p.n.e. Oktawian otrzymał tytuł Augusta, rozpoczynając okres pryncypatu. Ówcześni Rzymianie pamiętali skutki wieloletnich konfliktów: śmierć obywateli, niestabilność polityczną i zagrożenie dla funkcjonowania państwa. Koncentracja władzy mogła zatem wydawać się sposobem na przywrócenie porządku. Nie oznacza to jednak, że wszyscy akceptowali ograniczenie znaczenia senatu i tradycyjnych urzędów republikańskich. Z dzisiejszej perspektywy wiemy, że nowy system zapewnił Rzymowi długotrwałą stabilizację, ale jednocześnie oznaczał odejście od republikańskiego modelu sprawowania władzy. Nie można jednak zakładać, że ludzie żyjący wówczas znali przyszłe losy cesarstwa. Zwolennicy nowego porządku mogli uważać, że stabilność i bezpieczeństwo wymagają silnego przywództwa. Obrońcy republiki mogli natomiast argumentować, że rezygnacja z politycznej równowagi grozi koncentracją władzy w rękach jednej osoby."
+        },
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "d48a4de2-b2c1-49c0-80ed-147ff2f1c99c",
+              "b76706b4-80e6-4034-8543-dbafe8cb39b6",
+              "efe06a7c-2a1f-48d8-9fa6-8834dbdba0f6",
+              "ec1bbce5-2adc-4d3f-9108-0efa236ea452",
+              "a684c373-8750-4524-b6ed-4fdd1edcb5d9",
+              "cf1db8cd-ea0f-4553-bf40-c909b8fe3f38",
+              "e7ca64e0-b240-4dda-899e-e4bd2452d9a3",
+              "d0a78340-79b3-4a07-88aa-ff089199de11",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42",
+              "9b6333bf-691c-449e-a96e-ce75f6f89d1a"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "d48a4de2-b2c1-49c0-80ed-147ff2f1c99c",
+              "b76706b4-80e6-4034-8543-dbafe8cb39b6",
+              "efe06a7c-2a1f-48d8-9fa6-8834dbdba0f6",
+              "ec1bbce5-2adc-4d3f-9108-0efa236ea452",
+              "a684c373-8750-4524-b6ed-4fdd1edcb5d9",
+              "cf1db8cd-ea0f-4553-bf40-c909b8fe3f38",
+              "e7ca64e0-b240-4dda-899e-e4bd2452d9a3",
+              "d0a78340-79b3-4a07-88aa-ff089199de11",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42",
+              "9b6333bf-691c-449e-a96e-ce75f6f89d1a"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "579fb98b-5808-4420-bc4b-7f80ec79b258",
+              "43b949c8-94ef-4644-a832-b7792e0e857c",
+              "d3f091cb-d5fc-4de6-b448-ce43b1fac2ab",
+              "a87bad69-2d64-4313-8e3b-7f1eff3e27af",
+              "5d1e3265-c682-4fbe-ac0b-c5cc380f11e1",
+              "701bfed7-c9f9-4d53-8a39-a28ba4bbfcbb",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "579fb98b-5808-4420-bc4b-7f80ec79b258",
+              "43b949c8-94ef-4644-a832-b7792e0e857c",
+              "d3f091cb-d5fc-4de6-b448-ce43b1fac2ab",
+              "a87bad69-2d64-4313-8e3b-7f1eff3e27af",
+              "5d1e3265-c682-4fbe-ac0b-c5cc380f11e1",
+              "701bfed7-c9f9-4d53-8a39-a28ba4bbfcbb",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "e6a1bc49-b0df-4482-8b99-7726b4000000",
+        "categoryId": "32a0a304-3023-4850-a3ae-af673c86b151",
+        "text": {
+          "pl": "Co głównie motywowało uczestników pierwszych wypraw krzyżowych?"
+        },
+        "explanation": {
+          "pl": "Pierwsza krucjata została zapoczątkowana po wystąpieniu papieża Urbana II na synodzie w Clermont w 1095 r. Jej pierwotnym celem była pomoc chrześcijanom obrządków wschodnich oraz uzyskanie dostępu do miejsc świętych chrześcijaństwa. Uczestnicy wypraw mogli liczyć na odpust, duchowe korzyści i możliwość spełnienia religijnego obowiązku. Motywacje krzyżowców były jednak zróżnicowane. Dla części uczestników najważniejsza była wiara i religijne przeświadczenie o słuszności wyprawy. Inni mogli liczyć na zdobycie ziemi, majątku, łupów lub poprawę swojej pozycji społecznej. W wyniku postępów pierwszej krucajty pojawiła się możliwość zdobycia Jerozolimy, do czego ostatecznie doszło. Również papież i europejscy władcy mieli własne cele polityczne. Współczesne badania pozwalają dostrzec, że motywacje religijne, materialne i polityczne często się przenikały. Nie należy więc zakładać, że wszyscy uczestnicy kierowali się tymi samymi pobudkami. Można argumentować, że krucjata była przede wszystkim wyrazem autentycznej religijności ludzi średniowiecza. Można również wskazywać na interesy materialne i polityczne, które wpływały na decyzje uczestników oraz organizatorów wyprawy."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Pobożność i wiara w świętość wyprawy."
+            },
+            "weight": 2,
+            "orientationIds": [
+              "4f8ff26d-2711-4707-889d-63cf8838f3d4",
+              "e290b66b-7e4a-4ed8-9c2e-23304a353cfa",
+              "57f5f2cb-2744-43f9-b5a0-9ccfbcad6b54",
+              "a87bad69-2d64-4313-8e3b-7f1eff3e27af",
+              "8d2a2816-26c1-43f5-bb20-0a80eddb3ce1",
+              "701bfed7-c9f9-4d53-8a39-a28ba4bbfcbb",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Nadzieja na zdobycze, ziemię i wpływy."
+            },
+            "weight": 2,
+            "orientationIds": [
+              "4bc56d96-129a-46b2-a401-f51fa4f15e52",
+              "efe06a7c-2a1f-48d8-9fa6-8834dbdba0f6",
+              "ec1bbce5-2adc-4d3f-9108-0efa236ea452",
+              "b9970597-70b3-46ae-aefb-9a43e65bd9fa",
+              "e7ca64e0-b240-4dda-899e-e4bd2452d9a3",
+              "a84d625c-7524-402f-aedb-e0e59e732597",
+              "d0a78340-79b3-4a07-88aa-ff089199de11",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42",
+              "9928667b-5e2e-4328-8eb1-9dc731e36121"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Polityczne interesy papieża i możnych władców."
+            },
+            "weight": 2,
+            "orientationIds": [
+              "4bc56d96-129a-46b2-a401-f51fa4f15e52",
+              "efe06a7c-2a1f-48d8-9fa6-8834dbdba0f6",
+              "ec1bbce5-2adc-4d3f-9108-0efa236ea452",
+              "b9970597-70b3-46ae-aefb-9a43e65bd9fa",
+              "e7ca64e0-b240-4dda-899e-e4bd2452d9a3",
+              "a84d625c-7524-402f-aedb-e0e59e732597",
+              "d0a78340-79b3-4a07-88aa-ff089199de11",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42",
+              "9928667b-5e2e-4328-8eb1-9dc731e36121"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Splot wiary i interesu, którego nie da się rozdzielić."
+            },
+            "weight": 2,
+            "orientationIds": [
+              "4bc56d96-129a-46b2-a401-f51fa4f15e52",
+              "4f8ff26d-2711-4707-889d-63cf8838f3d4",
+              "efe06a7c-2a1f-48d8-9fa6-8834dbdba0f6",
+              "e290b66b-7e4a-4ed8-9c2e-23304a353cfa",
+              "57f5f2cb-2744-43f9-b5a0-9ccfbcad6b54",
+              "ec1bbce5-2adc-4d3f-9108-0efa236ea452",
+              "a87bad69-2d64-4313-8e3b-7f1eff3e27af",
+              "b9970597-70b3-46ae-aefb-9a43e65bd9fa",
+              "8d2a2816-26c1-43f5-bb20-0a80eddb3ce1",
+              "e7ca64e0-b240-4dda-899e-e4bd2452d9a3",
+              "701bfed7-c9f9-4d53-8a39-a28ba4bbfcbb",
+              "a84d625c-7524-402f-aedb-e0e59e732597",
+              "d0a78340-79b3-4a07-88aa-ff089199de11",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42",
+              "9928667b-5e2e-4328-8eb1-9dc731e36121"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "bb13b1a4-b06a-445d-889a-e2d186000000",
+        "categoryId": "8c6960d5-0811-43b8-8315-15c727365ea9",
+        "text": {
+          "pl": "Wybór generała Wojciecha Jaruzelskiego na prezydenta PRL przy współudziale parlamentarzystów Solidarności należy ocenić jako słuszny."
+        },
+        "explanation": {
+          "pl": "W 1989 roku gospodarka PRL była na krawędzi całkowitego załamania a cały kraj był z jednej strony uwięzniony w szarości lat osiemdziesiątych z drugiej sparaliżowany kolejnymi falami strajków. Rozwowy między Solidarnością a władzą przy asekuracyjnej roli Kościoła, znane jako Okrągły Stół, doprowadziły do pierwszych częsciowo wolnych wyborów od kilkudziesieciu lat, w których Solidarność odniosła miażdzące zwycięstwo nad Partią i jej satelitami. Przedsatwiciele ZSL i SD czując wiatr zmian mieli opory przed wyborem generała Wojciecha Jaruzelskiego na reaktywowany urząd prezydenta, co przewidywały rozmowy okrągłostołowe. Obawiając się zerwania dialogu z Generałem wciąż dysponujacym całym aparatem przemocy komunistycznego państwa i zachęceni przez Amerykanów posłowie Solidarności postanowili poprzeć kandyaturę Jaruzelskiego, który został jednym głosem wybrany na prezydenta PRL. Dialog był kontynowany co doporowadziło do powstania rządu Tadeusza Mazowieckiego. Dla części opozycji wybór autora stanu wojennego na urząd prezydenta głosami Solidarności było zdradą ideałów ruchu i symbolem współpracy postsolidarnościowego establishmentu z dawnymi oprawcami, których najważniejszym symbolem do dzisiaj pozostaje skryty za ciemnymi okularami gen. Jaruzelski"
+        },
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "c0109f9a-f0b2-4aec-ba32-459ab8cdc191",
+              "735b4781-5fa6-417a-b869-fa9d1dd3570a",
+              "b76706b4-80e6-4034-8543-dbafe8cb39b6",
+              "efe06a7c-2a1f-48d8-9fa6-8834dbdba0f6",
+              "e290b66b-7e4a-4ed8-9c2e-23304a353cfa",
+              "ec1bbce5-2adc-4d3f-9108-0efa236ea452",
+              "a684c373-8750-4524-b6ed-4fdd1edcb5d9",
+              "a87bad69-2d64-4313-8e3b-7f1eff3e27af",
+              "cf1db8cd-ea0f-4553-bf40-c909b8fe3f38",
+              "b9970597-70b3-46ae-aefb-9a43e65bd9fa",
+              "e7ca64e0-b240-4dda-899e-e4bd2452d9a3",
+              "d0a78340-79b3-4a07-88aa-ff089199de11",
+              "d17904f8-5a4c-4159-b210-b517b9b153f5",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42",
+              "9b6333bf-691c-449e-a96e-ce75f6f89d1a"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "c0109f9a-f0b2-4aec-ba32-459ab8cdc191",
+              "735b4781-5fa6-417a-b869-fa9d1dd3570a",
+              "b76706b4-80e6-4034-8543-dbafe8cb39b6",
+              "efe06a7c-2a1f-48d8-9fa6-8834dbdba0f6",
+              "e290b66b-7e4a-4ed8-9c2e-23304a353cfa",
+              "ec1bbce5-2adc-4d3f-9108-0efa236ea452",
+              "a684c373-8750-4524-b6ed-4fdd1edcb5d9",
+              "a87bad69-2d64-4313-8e3b-7f1eff3e27af",
+              "cf1db8cd-ea0f-4553-bf40-c909b8fe3f38",
+              "b9970597-70b3-46ae-aefb-9a43e65bd9fa",
+              "e7ca64e0-b240-4dda-899e-e4bd2452d9a3",
+              "d0a78340-79b3-4a07-88aa-ff089199de11",
+              "d17904f8-5a4c-4159-b210-b517b9b153f5",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42",
+              "9b6333bf-691c-449e-a96e-ce75f6f89d1a"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "7613537c-a2ae-4ae2-8d18-6ca22bdbac6e",
+              "3e7682c6-a5c3-4e04-b460-bb4f6a4e738f",
+              "43b949c8-94ef-4644-a832-b7792e0e857c",
+              "2226a81f-af9b-4ddc-a833-4411bb42288e",
+              "e290b66b-7e4a-4ed8-9c2e-23304a353cfa",
+              "57f5f2cb-2744-43f9-b5a0-9ccfbcad6b54",
+              "d3f091cb-d5fc-4de6-b448-ce43b1fac2ab",
+              "a87bad69-2d64-4313-8e3b-7f1eff3e27af",
+              "8d2a2816-26c1-43f5-bb20-0a80eddb3ce1",
+              "5d1e3265-c682-4fbe-ac0b-c5cc380f11e1",
+              "701bfed7-c9f9-4d53-8a39-a28ba4bbfcbb",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "7613537c-a2ae-4ae2-8d18-6ca22bdbac6e",
+              "3e7682c6-a5c3-4e04-b460-bb4f6a4e738f",
+              "43b949c8-94ef-4644-a832-b7792e0e857c",
+              "2226a81f-af9b-4ddc-a833-4411bb42288e",
+              "e290b66b-7e4a-4ed8-9c2e-23304a353cfa",
+              "57f5f2cb-2744-43f9-b5a0-9ccfbcad6b54",
+              "d3f091cb-d5fc-4de6-b448-ce43b1fac2ab",
+              "a87bad69-2d64-4313-8e3b-7f1eff3e27af",
+              "8d2a2816-26c1-43f5-bb20-0a80eddb3ce1",
+              "5d1e3265-c682-4fbe-ac0b-c5cc380f11e1",
+              "701bfed7-c9f9-4d53-8a39-a28ba4bbfcbb",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "d6d33a6b-1ead-44da-8192-0e7563000000",
+        "categoryId": "b4d7dff1-67c1-4bcc-9b02-619fa2d30a56",
+        "text": {
+          "pl": "Co jest najważniejsze, oceniając europejskie podboje w Ameryce w XVI w.?"
+        },
+        "explanation": {
+          "pl": "Europejska ekspansja w Ameryce rozpoczęła się po wyprawie Krzysztofa Kolumba w 1492 r. W XVI wieku Hiszpanie podbili między innymi państwo Azteków i imperium Inków. Wyprawom towarzyszyły poszukiwania złota i srebra, dążenie do zdobywania nowych terytoriów, rywalizacja między europejskimi monarchiami oraz działalność misyjna. Uczestnicy podbojów mogli postrzegać swoje działania jako sposób na zdobycie bogactwa, zwiększenie potęgi własnego państwa lub szerzenie chrześcijaństwa. Nie wszyscy jednak kierowali się tymi samymi motywacjami. W podbojach uczestniczyli również rdzenni sojusznicy Europejczyków, którzy mieli własne cele i konflikty polityczne. Dzisiaj wiemy, że ekspansja doprowadziła do upadku wielu cywilizacji, ogromnych strat ludnościowych, przymusowej pracy i głębokich przemian społecznych. Współczesne standardy praw człowieka pozwalają nam oceniać te skutki, ale nie powinny zastępować analizy motywacji i przekonań ludzi żyjących w XVI wieku. Można koncentrować się na interesach ekonomicznych, religijnych przekonaniach uczestników, rywalizacji politycznej albo współczesnej ocenie praw ludności podbitej. Każda z tych perspektyw pozwala dostrzec inny aspekt tego samego procesu."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "To, jakie zyski ze srebra, złota i handlu za nimi stały."
+            },
+            "weight": 2,
+            "orientationIds": [
+              "4bc56d96-129a-46b2-a401-f51fa4f15e52",
+              "efe06a7c-2a1f-48d8-9fa6-8834dbdba0f6",
+              "ec1bbce5-2adc-4d3f-9108-0efa236ea452",
+              "b9970597-70b3-46ae-aefb-9a43e65bd9fa",
+              "e7ca64e0-b240-4dda-899e-e4bd2452d9a3",
+              "a84d625c-7524-402f-aedb-e0e59e732597",
+              "d0a78340-79b3-4a07-88aa-ff089199de11",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42",
+              "9928667b-5e2e-4328-8eb1-9dc731e36121"
+            ]
+          },
+          {
+            "text": {
+              "pl": "To, że wielu uczestników wierzyło w misję szerzenia chrześcijaństwa."
+            },
+            "weight": 2,
+            "orientationIds": [
+              "4f8ff26d-2711-4707-889d-63cf8838f3d4",
+              "e290b66b-7e4a-4ed8-9c2e-23304a353cfa",
+              "57f5f2cb-2744-43f9-b5a0-9ccfbcad6b54",
+              "a87bad69-2d64-4313-8e3b-7f1eff3e27af",
+              "8d2a2816-26c1-43f5-bb20-0a80eddb3ce1",
+              "701bfed7-c9f9-4d53-8a39-a28ba4bbfcbb",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          },
+          {
+            "text": {
+              "pl": "To, że ucierpiały na tym rdzenne wspólnoty mieszkańców Nowego Świata"
+            },
+            "weight": 2,
+            "orientationIds": ["4f8ff26d-2711-4707-889d-63cf8838f3d4"]
+          },
+          {
+            "text": {
+              "pl": "To, jakie szanse i zagrożenia widzieli wtedy w rywalizacji państw."
+            },
+            "weight": 2,
+            "orientationIds": [
+              "d48a4de2-b2c1-49c0-80ed-147ff2f1c99c",
+              "b76706b4-80e6-4034-8543-dbafe8cb39b6",
+              "efe06a7c-2a1f-48d8-9fa6-8834dbdba0f6",
+              "ec1bbce5-2adc-4d3f-9108-0efa236ea452",
+              "a684c373-8750-4524-b6ed-4fdd1edcb5d9",
+              "cf1db8cd-ea0f-4553-bf40-c909b8fe3f38",
+              "e7ca64e0-b240-4dda-899e-e4bd2452d9a3",
+              "d0a78340-79b3-4a07-88aa-ff089199de11",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42",
+              "9b6333bf-691c-449e-a96e-ce75f6f89d1a"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "08239796-ad6d-44bc-8c9c-87114d000000",
+        "categoryId": "32a0a304-3023-4850-a3ae-af673c86b151",
+        "text": {
+          "pl": "W XVI w. reforma Kościoła katolickiego od środka była lepszą drogą niż całkowite zerwanie z nim więzi."
+        },
+        "explanation": {
+          "pl": "W XVI wieku Kościół zachodni stanął wobec poważnego kryzysu. Krytykowano między innymi nadużycia duchowieństwa, handel odpustami i sposób sprawowania władzy kościelnej. Wystąpienie Marcina Lutra w 1517 r. stało się jednym z najważniejszych momentów zapoczątkowujących reformację. W kolejnych latach powstawały nowe wspólnoty religijne, które odrzucały zwierzchnictwo papieża. Nie wszyscy krytycy Kościoła chcieli jednak tworzyć odrębne wyznania. Część uważała, że nadużycia można usunąć poprzez reformę istniejących struktur, bez rozrywania jedności chrześcijaństwa zachodniego. Inni uznawali, że dotychczasowe instytucje nie są zdolne do skutecznej zmiany i konieczne jest zerwanie z Rzymem. Z dzisiejszej perspektywy wiemy, że reformacja doprowadziła do trwałego podziału zachodniego chrześcijaństwa, rozwoju nowych wspólnot wyznaniowych oraz wieloletnich konfliktów religijnych i politycznych. Nie oznacza to jednak, że uczestnicy wydarzeń mogli przewidzieć wszystkie te konsekwencje. Zwolennicy reformy wewnętrznej mogli wskazywać na wartość jedności religijnej i możliwość naprawy istniejących instytucji. Zwolennicy zerwania mogli argumentować, że utrzymywanie dotychczasowych struktur uniemożliwia rzeczywistą zmianę."
+        },
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "735b4781-5fa6-417a-b869-fa9d1dd3570a",
+              "b76706b4-80e6-4034-8543-dbafe8cb39b6",
+              "e290b66b-7e4a-4ed8-9c2e-23304a353cfa",
+              "a684c373-8750-4524-b6ed-4fdd1edcb5d9",
+              "cf1db8cd-ea0f-4553-bf40-c909b8fe3f38",
+              "b9970597-70b3-46ae-aefb-9a43e65bd9fa",
+              "8d2a2816-26c1-43f5-bb20-0a80eddb3ce1",
+              "d0a78340-79b3-4a07-88aa-ff089199de11",
+              "d17904f8-5a4c-4159-b210-b517b9b153f5",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "735b4781-5fa6-417a-b869-fa9d1dd3570a",
+              "b76706b4-80e6-4034-8543-dbafe8cb39b6",
+              "e290b66b-7e4a-4ed8-9c2e-23304a353cfa",
+              "a684c373-8750-4524-b6ed-4fdd1edcb5d9",
+              "cf1db8cd-ea0f-4553-bf40-c909b8fe3f38",
+              "b9970597-70b3-46ae-aefb-9a43e65bd9fa",
+              "8d2a2816-26c1-43f5-bb20-0a80eddb3ce1",
+              "d0a78340-79b3-4a07-88aa-ff089199de11",
+              "d17904f8-5a4c-4159-b210-b517b9b153f5",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "3e7682c6-a5c3-4e04-b460-bb4f6a4e738f",
+              "43b949c8-94ef-4644-a832-b7792e0e857c",
+              "2226a81f-af9b-4ddc-a833-4411bb42288e",
+              "57f5f2cb-2744-43f9-b5a0-9ccfbcad6b54",
+              "701bfed7-c9f9-4d53-8a39-a28ba4bbfcbb",
+              "a84d625c-7524-402f-aedb-e0e59e732597",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "3e7682c6-a5c3-4e04-b460-bb4f6a4e738f",
+              "43b949c8-94ef-4644-a832-b7792e0e857c",
+              "2226a81f-af9b-4ddc-a833-4411bb42288e",
+              "57f5f2cb-2744-43f9-b5a0-9ccfbcad6b54",
+              "701bfed7-c9f9-4d53-8a39-a28ba4bbfcbb",
+              "a84d625c-7524-402f-aedb-e0e59e732597",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "57d09a78-654e-449b-88ad-84cae9000000",
+        "categoryId": "e280c13c-5863-407d-bb2d-10b969986c38",
+        "text": {
+          "pl": "Obrońcy „złotej wolności” w Rzeczypospolitej kierowali się głównie interesem własnego stanu."
+        },
+        "explanation": {
+          "pl": "Złota wolność była zespołem praw i przywilejów szlachty Rzeczypospolitej Obojga Narodów. Obejmowała między innymi udział w życiu politycznym, wybór monarchy, prawo do reprezentacji na sejmie oraz ochronę przed samowolą władzy królewskiej. Jej podstawy kształtowały się przez wiele stuleci, a szczególne znaczenie uzyskała w XVI i XVII wieku. Szlachta postrzegała swoje prawa jako fundament wolności politycznej i republikańskiego charakteru państwa. Obawiała się, że wzmocnienie monarchy może doprowadzić do ograniczenia jej samodzielności i powstania władzy absolutnej. Jednocześnie system ten chronił uprzywilejowaną pozycję stanu szlacheckiego i ograniczał możliwość przeprowadzania niektórych reform. Z dzisiejszej perspektywy widać, że złota wolność nie była wyłącznie systemem przywilejów ekonomicznych. Stanowiła również określoną koncepcję państwa, wolności obywatelskiej i odpowiedzialności politycznej. Jej praktyczne stosowanie mogło jednak prowadzić do konfliktów i utrudniać podejmowanie decyzji w sprawach publicznych. Można argumentować, że szlachta broniła zasad ustrojowych, które chroniły obywateli przed nadmierną władzą monarchy. Można również wskazywać, że pod hasłami wolności politycznej broniła przede wszystkim swoich przywilejów i interesów stanowych. Warto pamiętać, że „obywatel” w tej koncepcji nie oznaczał wszystkich mieszkańców Rzeczypospolitej, lecz przede wszystkim szlachtę."
+        },
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "4bc56d96-129a-46b2-a401-f51fa4f15e52",
+              "efe06a7c-2a1f-48d8-9fa6-8834dbdba0f6",
+              "ec1bbce5-2adc-4d3f-9108-0efa236ea452",
+              "b9970597-70b3-46ae-aefb-9a43e65bd9fa",
+              "e7ca64e0-b240-4dda-899e-e4bd2452d9a3",
+              "a84d625c-7524-402f-aedb-e0e59e732597",
+              "d0a78340-79b3-4a07-88aa-ff089199de11",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42",
+              "9928667b-5e2e-4328-8eb1-9dc731e36121"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "4bc56d96-129a-46b2-a401-f51fa4f15e52",
+              "efe06a7c-2a1f-48d8-9fa6-8834dbdba0f6",
+              "ec1bbce5-2adc-4d3f-9108-0efa236ea452",
+              "b9970597-70b3-46ae-aefb-9a43e65bd9fa",
+              "e7ca64e0-b240-4dda-899e-e4bd2452d9a3",
+              "a84d625c-7524-402f-aedb-e0e59e732597",
+              "d0a78340-79b3-4a07-88aa-ff089199de11",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42",
+              "9928667b-5e2e-4328-8eb1-9dc731e36121"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "4f8ff26d-2711-4707-889d-63cf8838f3d4",
+              "e290b66b-7e4a-4ed8-9c2e-23304a353cfa",
+              "57f5f2cb-2744-43f9-b5a0-9ccfbcad6b54",
+              "a87bad69-2d64-4313-8e3b-7f1eff3e27af",
+              "8d2a2816-26c1-43f5-bb20-0a80eddb3ce1",
+              "701bfed7-c9f9-4d53-8a39-a28ba4bbfcbb",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "4f8ff26d-2711-4707-889d-63cf8838f3d4",
+              "e290b66b-7e4a-4ed8-9c2e-23304a353cfa",
+              "57f5f2cb-2744-43f9-b5a0-9ccfbcad6b54",
+              "a87bad69-2d64-4313-8e3b-7f1eff3e27af",
+              "8d2a2816-26c1-43f5-bb20-0a80eddb3ce1",
+              "701bfed7-c9f9-4d53-8a39-a28ba4bbfcbb",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "962e8023-2938-440c-8a84-4edb6a000000",
+        "categoryId": "32a0a304-3023-4850-a3ae-af673c86b151",
+        "text": {
+          "pl": "W 1573 r. pokój religijny w Rzeczypospolitej był ważniejszy niż dążenie do jedności wiary."
+        },
+        "explanation": {
+          "pl": "W XVI wieku Europa była pogrążona w konfliktach religijnych związanych z reformacją i podziałem zachodniego chrześcijaństwa. W Rzeczypospolitej współistniały różne wyznania, a śmierć Zygmunta II Augusta w 1572 r. i nadchodząca elekcja nowego monarchy stworzyły obawy o stabilność państwa. W styczniu 1573 r. uchwalono konfederację warszawską, która gwarantowała pokój religijny i ochronę prawną różnowiercom. Rozwiązanie to miało zapobiec przeniesieniu konfliktów wyznaniowych na grunt polityczny i społeczny Rzeczypospolitej. Ówcześni szlachcice pamiętali o wojnach religijnych i prześladowaniach, które występowały w innych częściach Europy. Mogli więc traktować tolerancję jako praktyczny sposób utrzymania jedności państwa. Jednocześnie część społeczeństwa uważała jedność religijną za podstawę wspólnoty politycznej. Dzisiaj wiemy, że konfederacja stała się jednym z ważniejszych symboli tradycji tolerancji religijnej w Rzeczypospolitej. Nie oznaczała jednak pełnej równości wszystkich mieszkańców w dzisiejszym rozumieniu praw obywatelskich. Z jednej strony można argumentować, że pokój religijny miał nadrzędne znaczenie dla bezpieczeństwa państwa. Z drugiej strony można wskazywać, że kompromis wyznaniowy oznaczał odejście od dążenia do religijnej jedności wspólnoty."
+        },
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "c0109f9a-f0b2-4aec-ba32-459ab8cdc191",
+              "b76706b4-80e6-4034-8543-dbafe8cb39b6",
+              "efe06a7c-2a1f-48d8-9fa6-8834dbdba0f6",
+              "a684c373-8750-4524-b6ed-4fdd1edcb5d9",
+              "a87bad69-2d64-4313-8e3b-7f1eff3e27af",
+              "cf1db8cd-ea0f-4553-bf40-c909b8fe3f38",
+              "b9970597-70b3-46ae-aefb-9a43e65bd9fa",
+              "e7ca64e0-b240-4dda-899e-e4bd2452d9a3",
+              "d17904f8-5a4c-4159-b210-b517b9b153f5",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "c0109f9a-f0b2-4aec-ba32-459ab8cdc191",
+              "b76706b4-80e6-4034-8543-dbafe8cb39b6",
+              "efe06a7c-2a1f-48d8-9fa6-8834dbdba0f6",
+              "a684c373-8750-4524-b6ed-4fdd1edcb5d9",
+              "a87bad69-2d64-4313-8e3b-7f1eff3e27af",
+              "cf1db8cd-ea0f-4553-bf40-c909b8fe3f38",
+              "b9970597-70b3-46ae-aefb-9a43e65bd9fa",
+              "e7ca64e0-b240-4dda-899e-e4bd2452d9a3",
+              "d17904f8-5a4c-4159-b210-b517b9b153f5",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "7613537c-a2ae-4ae2-8d18-6ca22bdbac6e",
+              "43b949c8-94ef-4644-a832-b7792e0e857c",
+              "2226a81f-af9b-4ddc-a833-4411bb42288e",
+              "d3f091cb-d5fc-4de6-b448-ce43b1fac2ab",
+              "a87bad69-2d64-4313-8e3b-7f1eff3e27af",
+              "5d1e3265-c682-4fbe-ac0b-c5cc380f11e1",
+              "701bfed7-c9f9-4d53-8a39-a28ba4bbfcbb",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "7613537c-a2ae-4ae2-8d18-6ca22bdbac6e",
+              "43b949c8-94ef-4644-a832-b7792e0e857c",
+              "2226a81f-af9b-4ddc-a833-4411bb42288e",
+              "d3f091cb-d5fc-4de6-b448-ce43b1fac2ab",
+              "a87bad69-2d64-4313-8e3b-7f1eff3e27af",
+              "5d1e3265-c682-4fbe-ac0b-c5cc380f11e1",
+              "701bfed7-c9f9-4d53-8a39-a28ba4bbfcbb",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "a48fd378-7460-448f-89b2-b90aed000000",
+        "categoryId": "d69e37f4-8dfa-453a-997a-495860c35775",
+        "text": {
+          "pl": "Dla kolonii amerykańskich lepszą drogą były reformy w ramach Imperium Brytyjskiego niż oderwanie się od niego."
+        },
+        "explanation": {
+          "pl": "Po zakończeniu wojny siedmioletniej w 1763 r. Wielka Brytania próbowała zwiększyć kontrolę nad swoimi koloniami w Ameryce Północnej. Wprowadzano nowe podatki i regulacje handlowe, co wywoływało sprzeciw kolonistów. Spór dotyczył między innymi prawa parlamentu brytyjskiego do nakładania podatków na ludność, która nie miała w nim własnej reprezentacji. Nie wszyscy mieszkańcy kolonii od początku popierali niepodległość. Część chciała uzyskać większy wpływ na politykę imperium i zachować związki z monarchią brytyjską. Inni coraz częściej uważali, że kolejne próby porozumienia nie przynoszą rezultatów i jedynym rozwiązaniem jest zerwanie zależności politycznej. Współcześnie wiemy, że konflikt zakończył się powstaniem Stanów Zjednoczonych. W latach poprzedzających deklarację niepodległości z 1776 r. nie było jednak pewności, czy kolonie będą w stanie pokonać jedną z największych potęg morskich świata ani jak potoczą się dalsze stosunki z Wielką Brytanią. Zwolennicy reform mogli wskazywać na możliwość uzyskania większej autonomii bez ryzyka wojny. Zwolennicy niepodległości argumentowali, że bez samodzielności politycznej kolonie nie będą mogły skutecznie bronić swoich praw i interesów."
+        },
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "735b4781-5fa6-417a-b869-fa9d1dd3570a",
+              "b76706b4-80e6-4034-8543-dbafe8cb39b6",
+              "e290b66b-7e4a-4ed8-9c2e-23304a353cfa",
+              "a684c373-8750-4524-b6ed-4fdd1edcb5d9",
+              "cf1db8cd-ea0f-4553-bf40-c909b8fe3f38",
+              "b9970597-70b3-46ae-aefb-9a43e65bd9fa",
+              "8d2a2816-26c1-43f5-bb20-0a80eddb3ce1",
+              "d0a78340-79b3-4a07-88aa-ff089199de11",
+              "d17904f8-5a4c-4159-b210-b517b9b153f5",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "735b4781-5fa6-417a-b869-fa9d1dd3570a",
+              "b76706b4-80e6-4034-8543-dbafe8cb39b6",
+              "e290b66b-7e4a-4ed8-9c2e-23304a353cfa",
+              "a684c373-8750-4524-b6ed-4fdd1edcb5d9",
+              "cf1db8cd-ea0f-4553-bf40-c909b8fe3f38",
+              "b9970597-70b3-46ae-aefb-9a43e65bd9fa",
+              "8d2a2816-26c1-43f5-bb20-0a80eddb3ce1",
+              "d0a78340-79b3-4a07-88aa-ff089199de11",
+              "d17904f8-5a4c-4159-b210-b517b9b153f5",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "3e7682c6-a5c3-4e04-b460-bb4f6a4e738f",
+              "43b949c8-94ef-4644-a832-b7792e0e857c",
+              "2226a81f-af9b-4ddc-a833-4411bb42288e",
+              "57f5f2cb-2744-43f9-b5a0-9ccfbcad6b54",
+              "701bfed7-c9f9-4d53-8a39-a28ba4bbfcbb",
+              "a84d625c-7524-402f-aedb-e0e59e732597",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "3e7682c6-a5c3-4e04-b460-bb4f6a4e738f",
+              "43b949c8-94ef-4644-a832-b7792e0e857c",
+              "2226a81f-af9b-4ddc-a833-4411bb42288e",
+              "57f5f2cb-2744-43f9-b5a0-9ccfbcad6b54",
+              "701bfed7-c9f9-4d53-8a39-a28ba4bbfcbb",
+              "a84d625c-7524-402f-aedb-e0e59e732597",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "258a55c4-5147-44d3-84a4-3619bf000000",
+        "categoryId": "314d6949-45aa-4088-90cd-534596590a27",
+        "text": {
+          "pl": "Jak należy ocenić twórców konstytucji USA, którzy głosili wolność, jednocześnie tolerując niewolnictwo?"
+        },
+        "explanation": {
+          "pl": "W 1787 r. w Filadelfii zebrała się konwencja konstytucyjna, której zadaniem było opracowanie nowego systemu władzy dla Stanów Zjednoczonych. Młode państwo potrzebowało silniejszych instytucji federalnych, ale poszczególne stany różniły się pod względem gospodarczym, społecznym i politycznym. Jednym z najtrudniejszych problemów była kwestia niewolnictwa. W wielu południowych stanach gospodarka opierała się na pracy osób zniewolonych, dlatego przedstawiciele tych stanów bronili zachowania istniejącego systemu. W czasie negocjacji zawarto kompromisy, między innymi dotyczące sposobu uwzględniania ludności niewolniczej przy ustalaniu reprezentacji stanów oraz możliwości kontynuowania transatlantyckiego handlu niewolnikami do 1808 r. Uczestnicy konwencji wiedzieli, że problem niewolnictwa może doprowadzić do rozpadu porozumienia między stanami. Nie oznacza to, że wszyscy podzielali ten sam stosunek do niewolnictwa. Wśród twórców amerykańskiej republiki występowały różne stanowiska, również krytyczne wobec instytucji niewolnictwa. Dzisiaj dostrzegamy sprzeczność między deklarowanymi ideałami wolności a utrzymywaniem niewolnictwa. Można jednak analizować tę sprzeczność z kilku perspektyw: jako rezultat kompromisu politycznego, obronę interesów właścicieli niewolników albo ograniczenie ówczesnego rozumienia wolności."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Jako niekonsekwentnych, bo według dzisiejszych standardów wolność wyklucza niewolnictwo."
+            },
+            "weight": 2,
+            "orientationIds": ["6cd0dbba-fd28-4edd-a3c7-aa3d9cc0cac2"]
+          },
+          {
+            "text": {
+              "pl": "Jako polityków, którzy zawarli kompromis potrzebny do zjednoczenia kolonii."
+            },
+            "weight": 2,
+            "orientationIds": [
+              "c0109f9a-f0b2-4aec-ba32-459ab8cdc191",
+              "b76706b4-80e6-4034-8543-dbafe8cb39b6",
+              "efe06a7c-2a1f-48d8-9fa6-8834dbdba0f6",
+              "a684c373-8750-4524-b6ed-4fdd1edcb5d9",
+              "a87bad69-2d64-4313-8e3b-7f1eff3e27af",
+              "cf1db8cd-ea0f-4553-bf40-c909b8fe3f38",
+              "b9970597-70b3-46ae-aefb-9a43e65bd9fa",
+              "e7ca64e0-b240-4dda-899e-e4bd2452d9a3",
+              "d17904f8-5a4c-4159-b210-b517b9b153f5",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Jako ludzi epoki, w której idea wolności dopiero obejmowała kolejne grupy."
+            },
+            "weight": 2,
+            "orientationIds": [
+              "4f8ff26d-2711-4707-889d-63cf8838f3d4",
+              "e290b66b-7e4a-4ed8-9c2e-23304a353cfa",
+              "57f5f2cb-2744-43f9-b5a0-9ccfbcad6b54",
+              "a87bad69-2d64-4313-8e3b-7f1eff3e27af",
+              "8d2a2816-26c1-43f5-bb20-0a80eddb3ce1",
+              "701bfed7-c9f9-4d53-8a39-a28ba4bbfcbb",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Jako polityków chroniących interesy właścicieli niewolników."
+            },
+            "weight": 2,
+            "orientationIds": [
+              "4bc56d96-129a-46b2-a401-f51fa4f15e52",
+              "efe06a7c-2a1f-48d8-9fa6-8834dbdba0f6",
+              "ec1bbce5-2adc-4d3f-9108-0efa236ea452",
+              "b9970597-70b3-46ae-aefb-9a43e65bd9fa",
+              "e7ca64e0-b240-4dda-899e-e4bd2452d9a3",
+              "a84d625c-7524-402f-aedb-e0e59e732597",
+              "d0a78340-79b3-4a07-88aa-ff089199de11",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42",
+              "9928667b-5e2e-4328-8eb1-9dc731e36121"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "534554ba-a36c-44f0-8d9a-2725b1000000",
+        "categoryId": "8c6960d5-0811-43b8-8315-15c727365ea9",
+        "text": {
+          "pl": "Zerwanie z dawnym porządkiem we Francji po 1789 r. było lepszą drogą do zmian niż reformy w ramach monarchii."
+        },
+        "explanation": {
+          "pl": "Pod koniec XVIII wieku Francja zmagała się z poważnym kryzysem finansowym i społecznym. System podatkowy obciążał przede wszystkim stan trzeci, podczas gdy duchowieństwo i szlachta korzystały z licznych przywilejów. Próby reform finansowych napotykały opór uprzywilejowanych grup, co pogłębiało kryzys państwa. W 1789 r. zwołano Stany Generalne, które stały się początkiem przemian rewolucyjnych. Początkowo część uczestników wydarzeń dążyła do ograniczonych reform i ustanowienia monarchii konstytucyjnej. W kolejnych latach sytuacja radykalizowała się, prowadząc do obalenia monarchii i ustanowienia republiki. Ówcześni Francuzi nie mogli wiedzieć, że rewolucja doprowadzi do terroru, wojen europejskich i przejęcia władzy przez Napoleona. Znali jednak kryzys finansowy, nierówności społeczne i trudności w przeprowadzeniu zmian w ramach dotychczasowego systemu. Zwolennicy rewolucji mogli uważać, że monarchia i system stanowy są niezdolne do przeprowadzenia koniecznych reform. Zwolennicy stopniowych zmian mogli natomiast obawiać się chaosu, przemocy i zniszczenia dotychczasowych instytucji."
+        },
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "3e7682c6-a5c3-4e04-b460-bb4f6a4e738f",
+              "43b949c8-94ef-4644-a832-b7792e0e857c",
+              "2226a81f-af9b-4ddc-a833-4411bb42288e",
+              "57f5f2cb-2744-43f9-b5a0-9ccfbcad6b54",
+              "701bfed7-c9f9-4d53-8a39-a28ba4bbfcbb",
+              "a84d625c-7524-402f-aedb-e0e59e732597",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "3e7682c6-a5c3-4e04-b460-bb4f6a4e738f",
+              "43b949c8-94ef-4644-a832-b7792e0e857c",
+              "2226a81f-af9b-4ddc-a833-4411bb42288e",
+              "57f5f2cb-2744-43f9-b5a0-9ccfbcad6b54",
+              "701bfed7-c9f9-4d53-8a39-a28ba4bbfcbb",
+              "a84d625c-7524-402f-aedb-e0e59e732597",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "735b4781-5fa6-417a-b869-fa9d1dd3570a",
+              "b76706b4-80e6-4034-8543-dbafe8cb39b6",
+              "e290b66b-7e4a-4ed8-9c2e-23304a353cfa",
+              "a684c373-8750-4524-b6ed-4fdd1edcb5d9",
+              "cf1db8cd-ea0f-4553-bf40-c909b8fe3f38",
+              "b9970597-70b3-46ae-aefb-9a43e65bd9fa",
+              "8d2a2816-26c1-43f5-bb20-0a80eddb3ce1",
+              "d0a78340-79b3-4a07-88aa-ff089199de11",
+              "d17904f8-5a4c-4159-b210-b517b9b153f5",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "735b4781-5fa6-417a-b869-fa9d1dd3570a",
+              "b76706b4-80e6-4034-8543-dbafe8cb39b6",
+              "e290b66b-7e4a-4ed8-9c2e-23304a353cfa",
+              "a684c373-8750-4524-b6ed-4fdd1edcb5d9",
+              "cf1db8cd-ea0f-4553-bf40-c909b8fe3f38",
+              "b9970597-70b3-46ae-aefb-9a43e65bd9fa",
+              "8d2a2816-26c1-43f5-bb20-0a80eddb3ce1",
+              "d0a78340-79b3-4a07-88aa-ff089199de11",
+              "d17904f8-5a4c-4159-b210-b517b9b153f5",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "e46e7a40-c2c9-44f7-8fa1-8c5b97000000",
+        "categoryId": "8c6960d5-0811-43b8-8315-15c727365ea9",
+        "text": {
+          "pl": "Konstytucja 3 maja była lepszym wyborem niż stopniowe poprawki dotychczasowego ustroju."
+        },
+        "explanation": {
+          "pl": "W drugiej połowie XVIII wieku Rzeczpospolita znajdowała się w głębokim kryzysie politycznym. Słabość władzy wykonawczej, liberum veto i wpływy obcych mocarstw utrudniały przeprowadzenie reform. W trakcie obrad Sejmu Wielkiego w latach 1788–1792 podjęto próbę gruntownej przebudowy ustroju państwa. 3 maja 1791 r. uchwalono Ustawę Rządową, która wprowadzała między innymi trójpodział władzy, wzmacniała władzę wykonawczą i ograniczała część dotychczasowych mechanizmów ustrojowych. Była wynikiem kilkuletniej pracy reformatorów, ale jej przyjęcie odbyło się w wyjątkowych okolicznościach i przy silnym sprzeciwie części elit politycznych. Ówcześni reformatorzy mogli uważać, że państwo nie ma już czasu na powolne poprawki i potrzebuje zdecydowanej przebudowy. Przeciwnicy reform obawiali się natomiast utraty dotychczasowych praw i koncentracji władzy. Dzisiaj wiemy, że obowiązywanie konstytucji zostało przerwane w wyniku wojny polsko-rosyjskiej w 1792 r. Nie powinniśmy jednak oceniać samej decyzji o jej uchwaleniu wyłącznie przez pryzmat późniejszego upadku reform i rozbiorów."
+        },
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "3e7682c6-a5c3-4e04-b460-bb4f6a4e738f",
+              "43b949c8-94ef-4644-a832-b7792e0e857c",
+              "2226a81f-af9b-4ddc-a833-4411bb42288e",
+              "57f5f2cb-2744-43f9-b5a0-9ccfbcad6b54",
+              "701bfed7-c9f9-4d53-8a39-a28ba4bbfcbb",
+              "a84d625c-7524-402f-aedb-e0e59e732597",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "3e7682c6-a5c3-4e04-b460-bb4f6a4e738f",
+              "43b949c8-94ef-4644-a832-b7792e0e857c",
+              "2226a81f-af9b-4ddc-a833-4411bb42288e",
+              "57f5f2cb-2744-43f9-b5a0-9ccfbcad6b54",
+              "701bfed7-c9f9-4d53-8a39-a28ba4bbfcbb",
+              "a84d625c-7524-402f-aedb-e0e59e732597",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "735b4781-5fa6-417a-b869-fa9d1dd3570a",
+              "b76706b4-80e6-4034-8543-dbafe8cb39b6",
+              "e290b66b-7e4a-4ed8-9c2e-23304a353cfa",
+              "a684c373-8750-4524-b6ed-4fdd1edcb5d9",
+              "cf1db8cd-ea0f-4553-bf40-c909b8fe3f38",
+              "b9970597-70b3-46ae-aefb-9a43e65bd9fa",
+              "8d2a2816-26c1-43f5-bb20-0a80eddb3ce1",
+              "d0a78340-79b3-4a07-88aa-ff089199de11",
+              "d17904f8-5a4c-4159-b210-b517b9b153f5",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "735b4781-5fa6-417a-b869-fa9d1dd3570a",
+              "b76706b4-80e6-4034-8543-dbafe8cb39b6",
+              "e290b66b-7e4a-4ed8-9c2e-23304a353cfa",
+              "a684c373-8750-4524-b6ed-4fdd1edcb5d9",
+              "cf1db8cd-ea0f-4553-bf40-c909b8fe3f38",
+              "b9970597-70b3-46ae-aefb-9a43e65bd9fa",
+              "8d2a2816-26c1-43f5-bb20-0a80eddb3ce1",
+              "d0a78340-79b3-4a07-88aa-ff089199de11",
+              "d17904f8-5a4c-4159-b210-b517b9b153f5",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "2fbd929b-6458-44f2-8d96-496a4b000000",
+        "categoryId": "32e560ca-40a1-4b38-b913-234c683b2516",
+        "text": {
+          "pl": "Tadeusz Kościuszko w 1794 r. potrzebował poparcia chłopów i szlachty. Co powinien zrobić w sprawie pańszczyzny?"
+        },
+        "explanation": {
+          "pl": "W czasie insurekcji kościuszkowskiej w 1794 r. jednym z największych problemów powstańców było zdobycie odpowiedniego poparcia społecznego i zwiększenie liczebności wojska. Znaczna część ludności Rzeczypospolitej mieszkała na wsi i była obciążona obowiązkami pańszczyźnianymi. Jednocześnie duża część majątków ziemskich należała do szlachty, której poparcie również miało znaczenie dla powodzenia powstania. Kościuszko musiał więc rozważać, w jaki sposób poprawić sytuację chłopów, nie tracąc jednocześnie wsparcia części szlachty. Zbyt ograniczone reformy mogły nie zachęcić chłopów do udziału w walce, natomiast radykalne zmiany mogły doprowadzić do sprzeciwu właścicieli ziemskich. 7 maja 1794 r. ogłoszono Uniwersał połaniecki, który ograniczał pańszczyznę, przyznawał chłopom ochronę prawną i wzmacniał ich pozycję wobec właścicieli ziemskich. Nie oznaczał jednak całkowitego zniesienia pańszczyzny ani powszechnego przekazania chłopom ziemi na własność. Z perspektywy dzisiejszej wiemy, że insurekcja zakończyła się klęską, a reformy nie przyniosły trwałej poprawy sytuacji chłopów. Nie oznacza to jednak, że Kościuszko mógł przewidzieć wszystkie następstwa swoich decyzji. Z jednej strony radykalne reformy mogły zwiększyć mobilizację chłopów i przybliżyć przebudowę stosunków społecznych. Z drugiej strony stopniowe ograniczanie pańszczyzny mogło zwiększać szanse utrzymania poparcia różnych grup społecznych i pozwalać na przeprowadzenie zmian w trudnych warunkach wojennych."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Od razu ją znieść, nawet kosztem poparcia części szlachty."
+            },
+            "weight": 2,
+            "orientationIds": [
+              "3e7682c6-a5c3-4e04-b460-bb4f6a4e738f",
+              "43b949c8-94ef-4644-a832-b7792e0e857c",
+              "2226a81f-af9b-4ddc-a833-4411bb42288e",
+              "57f5f2cb-2744-43f9-b5a0-9ccfbcad6b54",
+              "701bfed7-c9f9-4d53-8a39-a28ba4bbfcbb",
+              "a84d625c-7524-402f-aedb-e0e59e732597",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Ograniczyć ją i zapewnić chłopom ochronę prawną."
+            },
+            "weight": 2,
+            "orientationIds": [
+              "735b4781-5fa6-417a-b869-fa9d1dd3570a",
+              "b76706b4-80e6-4034-8543-dbafe8cb39b6",
+              "e290b66b-7e4a-4ed8-9c2e-23304a353cfa",
+              "a684c373-8750-4524-b6ed-4fdd1edcb5d9",
+              "cf1db8cd-ea0f-4553-bf40-c909b8fe3f38",
+              "b9970597-70b3-46ae-aefb-9a43e65bd9fa",
+              "8d2a2816-26c1-43f5-bb20-0a80eddb3ce1",
+              "d0a78340-79b3-4a07-88aa-ff089199de11",
+              "d17904f8-5a4c-4159-b210-b517b9b153f5",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Odłożyć sprawy chłopskie do końca wojny."
+            },
+            "weight": 2,
+            "orientationIds": [
+              "735b4781-5fa6-417a-b869-fa9d1dd3570a",
+              "b76706b4-80e6-4034-8543-dbafe8cb39b6",
+              "e290b66b-7e4a-4ed8-9c2e-23304a353cfa",
+              "a684c373-8750-4524-b6ed-4fdd1edcb5d9",
+              "cf1db8cd-ea0f-4553-bf40-c909b8fe3f38",
+              "b9970597-70b3-46ae-aefb-9a43e65bd9fa",
+              "8d2a2816-26c1-43f5-bb20-0a80eddb3ce1",
+              "d0a78340-79b3-4a07-88aa-ff089199de11",
+              "d17904f8-5a4c-4159-b210-b517b9b153f5",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Nadać chłopom wolność osobistą i ziemię na własność."
+            },
+            "weight": 2,
+            "orientationIds": [
+              "3e7682c6-a5c3-4e04-b460-bb4f6a4e738f",
+              "43b949c8-94ef-4644-a832-b7792e0e857c",
+              "2226a81f-af9b-4ddc-a833-4411bb42288e",
+              "57f5f2cb-2744-43f9-b5a0-9ccfbcad6b54",
+              "701bfed7-c9f9-4d53-8a39-a28ba4bbfcbb",
+              "a84d625c-7524-402f-aedb-e0e59e732597",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "d5eda502-2878-4426-86ab-4c663f000000",
+        "categoryId": "d69e37f4-8dfa-453a-997a-495860c35775",
+        "text": {
+          "pl": "Praca organiczna na ziemiach polskich na przełomie XIX i XX w. przyniosła bardziej pozytywne rezultaty niż powstania narodowe"
+        },
+        "explanation": {
+          "pl": "Wiek XIX i początek XX stulecia były dla Polaków czasem walki o wolność oraz swobody w granicach państw zaborczych. Jeszcze pod zaborami istniał spór o lepszą drogę do niezależności i swobód. Jedni dążyli do wywołania kolejnego powstania narodowego kierując się duchem Kościuszki i wspomnieniem walki ich ojców, drudzy natoiast podążając za ideami pozytywizmu głosili ideę pracy u podstaw wskazując na zalety w ekonomicznej solidarności Polaków oraz kształceniu elit intelektualnych. Spór ten przeniósł się do odrodzonej po 1918 roku Polski by towarzyszyć Polakom przez kolejne okresy niewoli. Jest on obecny również w obecnej debacie historycznej."
+        },
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "4bc56d96-129a-46b2-a401-f51fa4f15e52",
+              "efe06a7c-2a1f-48d8-9fa6-8834dbdba0f6",
+              "e290b66b-7e4a-4ed8-9c2e-23304a353cfa",
+              "ec1bbce5-2adc-4d3f-9108-0efa236ea452",
+              "b9970597-70b3-46ae-aefb-9a43e65bd9fa",
+              "e7ca64e0-b240-4dda-899e-e4bd2452d9a3",
+              "d0a78340-79b3-4a07-88aa-ff089199de11",
+              "d17904f8-5a4c-4159-b210-b517b9b153f5",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42",
+              "9928667b-5e2e-4328-8eb1-9dc731e36121"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "4bc56d96-129a-46b2-a401-f51fa4f15e52",
+              "efe06a7c-2a1f-48d8-9fa6-8834dbdba0f6",
+              "e290b66b-7e4a-4ed8-9c2e-23304a353cfa",
+              "ec1bbce5-2adc-4d3f-9108-0efa236ea452",
+              "b9970597-70b3-46ae-aefb-9a43e65bd9fa",
+              "e7ca64e0-b240-4dda-899e-e4bd2452d9a3",
+              "d0a78340-79b3-4a07-88aa-ff089199de11",
+              "d17904f8-5a4c-4159-b210-b517b9b153f5",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42",
+              "9928667b-5e2e-4328-8eb1-9dc731e36121"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "4f8ff26d-2711-4707-889d-63cf8838f3d4",
+              "efe06a7c-2a1f-48d8-9fa6-8834dbdba0f6",
+              "57f5f2cb-2744-43f9-b5a0-9ccfbcad6b54",
+              "a87bad69-2d64-4313-8e3b-7f1eff3e27af",
+              "8d2a2816-26c1-43f5-bb20-0a80eddb3ce1",
+              "5d1e3265-c682-4fbe-ac0b-c5cc380f11e1",
+              "701bfed7-c9f9-4d53-8a39-a28ba4bbfcbb",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "4f8ff26d-2711-4707-889d-63cf8838f3d4",
+              "efe06a7c-2a1f-48d8-9fa6-8834dbdba0f6",
+              "57f5f2cb-2744-43f9-b5a0-9ccfbcad6b54",
+              "a87bad69-2d64-4313-8e3b-7f1eff3e27af",
+              "8d2a2816-26c1-43f5-bb20-0a80eddb3ce1",
+              "5d1e3265-c682-4fbe-ac0b-c5cc380f11e1",
+              "701bfed7-c9f9-4d53-8a39-a28ba4bbfcbb",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "d77df553-a598-4470-86a7-0c633c000000",
+        "categoryId": "8c6960d5-0811-43b8-8315-15c727365ea9",
+        "text": {
+          "pl": "W XIX w. stopniowe reformy społeczno-gospodarcze dawały robotnikom więcej korzyści niż dążenie do obalenia systemu."
+        },
+        "explanation": {
+          "pl": "W XIX wieku robotnicy i działacze społeczni poszukiwali sposobów na poprawę warunków życia i pracy. Jedni opowiadali się za stopniowym wprowadzaniem zmian prawnych, takich jak ograniczenie czasu pracy, zakaz zatrudniania dzieci w określonych warunkach, prawo do zrzeszania się i poprawa bezpieczeństwa w fabrykach. Inni uważali, że podstawowe problemy wynikają z samej konstrukcji kapitalistycznego systemu gospodarczego. Ich zdaniem pojedyncze reformy nie są w stanie rozwiązać nierówności społecznych, dlatego konieczna jest głębsza przebudowa lub obalenie istniejącego porządku. Ówcześni robotnicy nie mogli wiedzieć, jakie rozwiązania okażą się skuteczne w dłuższej perspektywie. W różnych państwach proces reformowania prawa pracy przebiegał odmiennie i zależał od siły związków zawodowych, sytuacji gospodarczej oraz układu politycznego. Zwolennicy ewolucyjnych przemian mogli argumentować, że stopniowe reformy przynoszą konkretne korzyści i pozwalają uniknąć destabilizacji państwa. Zwolennicy rewolucji wskazywali natomiast, że utrzymywanie podstaw istniejącego systemu oznacza dalszą zależność ekonomiczną robotników."
+        },
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "735b4781-5fa6-417a-b869-fa9d1dd3570a",
+              "b76706b4-80e6-4034-8543-dbafe8cb39b6",
+              "e290b66b-7e4a-4ed8-9c2e-23304a353cfa",
+              "a684c373-8750-4524-b6ed-4fdd1edcb5d9",
+              "cf1db8cd-ea0f-4553-bf40-c909b8fe3f38",
+              "b9970597-70b3-46ae-aefb-9a43e65bd9fa",
+              "8d2a2816-26c1-43f5-bb20-0a80eddb3ce1",
+              "d0a78340-79b3-4a07-88aa-ff089199de11",
+              "d17904f8-5a4c-4159-b210-b517b9b153f5",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "735b4781-5fa6-417a-b869-fa9d1dd3570a",
+              "b76706b4-80e6-4034-8543-dbafe8cb39b6",
+              "e290b66b-7e4a-4ed8-9c2e-23304a353cfa",
+              "a684c373-8750-4524-b6ed-4fdd1edcb5d9",
+              "cf1db8cd-ea0f-4553-bf40-c909b8fe3f38",
+              "b9970597-70b3-46ae-aefb-9a43e65bd9fa",
+              "8d2a2816-26c1-43f5-bb20-0a80eddb3ce1",
+              "d0a78340-79b3-4a07-88aa-ff089199de11",
+              "d17904f8-5a4c-4159-b210-b517b9b153f5",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "3e7682c6-a5c3-4e04-b460-bb4f6a4e738f",
+              "43b949c8-94ef-4644-a832-b7792e0e857c",
+              "2226a81f-af9b-4ddc-a833-4411bb42288e",
+              "57f5f2cb-2744-43f9-b5a0-9ccfbcad6b54",
+              "701bfed7-c9f9-4d53-8a39-a28ba4bbfcbb",
+              "a84d625c-7524-402f-aedb-e0e59e732597",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "3e7682c6-a5c3-4e04-b460-bb4f6a4e738f",
+              "43b949c8-94ef-4644-a832-b7792e0e857c",
+              "2226a81f-af9b-4ddc-a833-4411bb42288e",
+              "57f5f2cb-2744-43f9-b5a0-9ccfbcad6b54",
+              "701bfed7-c9f9-4d53-8a39-a28ba4bbfcbb",
+              "a84d625c-7524-402f-aedb-e0e59e732597",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "90ce522c-9371-44c5-8b99-23cacb000000",
+        "categoryId": "314d6949-45aa-4088-90cd-534596590a27",
+        "text": {
+          "pl": "Wojna secesyjna wybuchła głównie ze sporu o to, czy niewolnictwo jest moralnie dopuszczalne."
+        },
+        "explanation": {
+          "pl": "W pierwszej połowie XIX wieku Stany Zjednoczone były coraz bardziej podzielone. Północ rozwijała się przede wszystkim jako obszar przemysłowy i handlowy, natomiast gospodarka Południa opierała się w dużym stopniu na wielkich plantacjach wykorzystujących pracę osób zniewolonych. Spór o niewolnictwo stawał się coraz ważniejszym elementem konfliktu politycznego. Po wyborze Abrahama Lincolna na prezydenta w 1860 r. kolejne południowe stany zaczęły występować z Unii. W 1861 r. utworzyły Skonfederowane Stany Ameryki, deklarując między innymi zamiar ochrony niewolnictwa. Konflikt doprowadził do wojny domowej, która trwała do 1865 r. Współczesne badania wskazują, że niewolnictwo było centralnym źródłem konfliktu prowadzącego do wojny secesyjnej, ale jego przyczyn nie można sprowadzić wyłącznie do sporu moralnego. Istotne znaczenie miały również interesy gospodarcze i polityczne poszczególnych regionów Stanów Zjednoczonych. Gospodarka Południa opierała się w dużej mierze na wielkich plantacjach wykorzystujących pracę osób zniewolonych, a produkowana tam bawełna trafiała między innymi do brytyjskiego przemysłu włókienniczego. Plantatorzy bronili więc systemu niewolniczego nie tylko ze względów społecznych, ale również z uwagi na ogromne korzyści majątkowe i znaczenie eksportu bawełny. Północ rozwijała się natomiast w większym stopniu w oparciu o przemysł, produkcję fabryczną i pracę najemną. Istotnym źródłem napięć był ponadto protekcjonizm: północni przemysłowcy popierali wyższe cła chroniące krajową produkcję przed zagraniczną konkurencją, podczas gdy Południe mocniej opowiadało się za wolnym handlem. Ważnym przedmiotem sporu pozostawała także możliwość rozszerzania niewolnictwa na nowe terytoria oraz zakres uprawnień władz federalnych wobec stanów. Kwestie te były ze sobą ściśle powiązane, ponieważ dotyczyły przyszłości niewolnictwa i politycznej równowagi między Północą a Południem. Wojna secesyjna nie była zatem wyłącznie konfliktem o moralną ocenę niewolnictwa ani prostym starciem dwóch odmiennych modeli gospodarczych. Była rezultatem narastającego konfliktu politycznego, społecznego i ekonomicznego, którego centralnym problemem pozostawało utrzymanie i rozszerzanie systemu niewolniczego. Ówcześni Amerykanie wiedzieli, że konflikt może doprowadzić do rozpadu państwa. Nie mogli jednak przewidzieć dokładnego przebiegu wojny ani wszystkich konsekwencji zwycięstwa Północy, w tym zniesienia niewolnictwa w 1865 r. Można interpretować konflikt jako starcie różnych przekonań na temat wolności i praw człowieka. Można również wskazywać, że za stanowiskami politycznymi stały konkretne interesy ekonomiczne i społeczne, których obrona miała zasadnicze znaczenie dla zarówno południowych, jak i północnych elit."
+        },
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "4f8ff26d-2711-4707-889d-63cf8838f3d4",
+              "e290b66b-7e4a-4ed8-9c2e-23304a353cfa",
+              "57f5f2cb-2744-43f9-b5a0-9ccfbcad6b54",
+              "a87bad69-2d64-4313-8e3b-7f1eff3e27af",
+              "8d2a2816-26c1-43f5-bb20-0a80eddb3ce1",
+              "701bfed7-c9f9-4d53-8a39-a28ba4bbfcbb",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "4f8ff26d-2711-4707-889d-63cf8838f3d4",
+              "e290b66b-7e4a-4ed8-9c2e-23304a353cfa",
+              "57f5f2cb-2744-43f9-b5a0-9ccfbcad6b54",
+              "a87bad69-2d64-4313-8e3b-7f1eff3e27af",
+              "8d2a2816-26c1-43f5-bb20-0a80eddb3ce1",
+              "701bfed7-c9f9-4d53-8a39-a28ba4bbfcbb",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "4bc56d96-129a-46b2-a401-f51fa4f15e52",
+              "efe06a7c-2a1f-48d8-9fa6-8834dbdba0f6",
+              "ec1bbce5-2adc-4d3f-9108-0efa236ea452",
+              "b9970597-70b3-46ae-aefb-9a43e65bd9fa",
+              "e7ca64e0-b240-4dda-899e-e4bd2452d9a3",
+              "a84d625c-7524-402f-aedb-e0e59e732597",
+              "d0a78340-79b3-4a07-88aa-ff089199de11",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42",
+              "9928667b-5e2e-4328-8eb1-9dc731e36121"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "4bc56d96-129a-46b2-a401-f51fa4f15e52",
+              "efe06a7c-2a1f-48d8-9fa6-8834dbdba0f6",
+              "ec1bbce5-2adc-4d3f-9108-0efa236ea452",
+              "b9970597-70b3-46ae-aefb-9a43e65bd9fa",
+              "e7ca64e0-b240-4dda-899e-e4bd2452d9a3",
+              "a84d625c-7524-402f-aedb-e0e59e732597",
+              "d0a78340-79b3-4a07-88aa-ff089199de11",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42",
+              "9928667b-5e2e-4328-8eb1-9dc731e36121"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "95765a2c-23a3-44c5-8ca5-55a113000000",
+        "categoryId": "ae2f5f47-7592-4019-bd8f-368c1efd2d44",
+        "text": {
+          "pl": "Co jest najważniejsze, oceniając politykę Aleksandra Wielopolskiego, który w latach 60. XIX w. szukał porozumienia z Rosją?"
+        },
+        "explanation": {
+          "pl": "Po klęsce powstania listopadowego Królestwo Polskie znajdowało się pod silną kontrolą Imperium Rosyjskiego. W latach 60. XIX wieku Aleksander Wielopolski podjął próbę przeprowadzenia reform administracyjnych, edukacyjnych i społecznych, zakładając, że współpraca z władzami rosyjskimi pozwoli poprawić sytuację Polaków. Wielopolski uważał, że otwarta walka z Rosją nie daje realnych szans na odzyskanie niepodległości. Wolał szukać możliwości rozwoju Królestwa Polskiego poprzez współpracę z Petersburgiem. Jego polityka spotykała się jednak z silnym sprzeciwem części społeczeństwa, która uważała, że ustępstwa wobec zaborcy nie prowadzą do rzeczywistej poprawy sytuacji narodowej. Współcześnie wiemy, że polityka Wielopolskiego nie zapobiegła wybuchowi powstania styczniowego. Nie oznacza to automatycznie, że wszystkie jego decyzje były nieracjonalne. Trzeba uwzględnić, jakie możliwości miała kongresówka oraz jak oceniał siłę Imperium Rosyjskiego. Zwolennicy jego polityki mogli wskazywać na konkretne reformy i możliwość stopniowej poprawy sytuacji społecznej. Przeciwnicy podkreślali natomiast, że współpraca z zaborcą oznacza rezygnację z walki o niepodległość i akceptację obcej dominacji. Szczególnie ważne jest tutaj rozróżnienie między oceną polityki na podstawie jej późniejszych skutków a oceną możliwości i informacji dostępnych Wielopolskiemu w chwili podejmowania decyzji."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "To, jakie możliwości dawała Polakom ówczesna siła Rosji."
+            },
+            "weight": 2,
+            "orientationIds": [
+              "d48a4de2-b2c1-49c0-80ed-147ff2f1c99c",
+              "b76706b4-80e6-4034-8543-dbafe8cb39b6",
+              "efe06a7c-2a1f-48d8-9fa6-8834dbdba0f6",
+              "ec1bbce5-2adc-4d3f-9108-0efa236ea452",
+              "a684c373-8750-4524-b6ed-4fdd1edcb5d9",
+              "cf1db8cd-ea0f-4553-bf40-c909b8fe3f38",
+              "e7ca64e0-b240-4dda-899e-e4bd2452d9a3",
+              "d0a78340-79b3-4a07-88aa-ff089199de11",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42",
+              "9b6333bf-691c-449e-a96e-ce75f6f89d1a"
+            ]
+          },
+          {
+            "text": {
+              "pl": "To, w jaką ideę autonomii i reform wierzył."
+            },
+            "weight": 2,
+            "orientationIds": [
+              "4f8ff26d-2711-4707-889d-63cf8838f3d4",
+              "e290b66b-7e4a-4ed8-9c2e-23304a353cfa",
+              "57f5f2cb-2744-43f9-b5a0-9ccfbcad6b54",
+              "a87bad69-2d64-4313-8e3b-7f1eff3e27af",
+              "8d2a2816-26c1-43f5-bb20-0a80eddb3ce1",
+              "701bfed7-c9f9-4d53-8a39-a28ba4bbfcbb",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          },
+          {
+            "text": {
+              "pl": "To, jakie korzyści przynosiły jego reformy poszczególnym warstwom."
+            },
+            "weight": 2,
+            "orientationIds": [
+              "4bc56d96-129a-46b2-a401-f51fa4f15e52",
+              "efe06a7c-2a1f-48d8-9fa6-8834dbdba0f6",
+              "ec1bbce5-2adc-4d3f-9108-0efa236ea452",
+              "b9970597-70b3-46ae-aefb-9a43e65bd9fa",
+              "e7ca64e0-b240-4dda-899e-e4bd2452d9a3",
+              "a84d625c-7524-402f-aedb-e0e59e732597",
+              "d0a78340-79b3-4a07-88aa-ff089199de11",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42",
+              "9928667b-5e2e-4328-8eb1-9dc731e36121"
+            ]
+          },
+          {
+            "text": {
+              "pl": "To, że jego polityka nie zapobiegła wybuchowi powstania styczniowego."
+            },
+            "weight": 2,
+            "orientationIds": ["6cd0dbba-fd28-4edd-a3c7-aa3d9cc0cac2"]
+          }
+        ]
+      },
+      {
+        "id": "84222b27-afcf-4492-83a2-aef830000000",
+        "categoryId": "ae2f5f47-7592-4019-bd8f-368c1efd2d44",
+        "text": {
+          "pl": "W styczniu 1863 r., wobec zapowiedzianej branki do wojska, wybuch powstania był lepszym wyborem niż szukanie porozumienia z władzami rosyjskimi."
+        },
+        "explanation": {
+          "pl": "W Królestwie Polskim narastało napięcie związane z działalnością organizacji konspiracyjnych i manifestacjami patriotycznymi. Aleksander Wielopolski, dążąc do osłabienia ruchu niepodległościowego, zarządził przeprowadzenie branki, czyli przymusowego poboru do armii rosyjskiej. Na listach rekrutacyjnych znalazło się wielu młodych ludzi podejrzewanych o działalność konspiracyjną. Branka miała rozpocząć się w styczniu 1863 r. i zaskoczyć potencjalnych uczestników powstania. Przywódcy obozu czerwonych uznali jednak, że dalsze oczekiwanie może doprowadzić do rozbicia konspiracji. W tej sytuacji zdecydowali o rozpoczęciu powstania styczniowego 22 stycznia 1863 r. Ówcześni działacze wiedzieli, że Królestwo Polskie ma ograniczone możliwości militarne w porównaniu z Rosją. Nie mogli jednak z góry wiedzieć, jak długo potrwa powstanie ani jak zareagują mocarstwa europejskie i pozostałe grupy społeczne. Zwolennicy powstania mogli uważać, że jest to ostatnia możliwość zorganizowania walki i zachowania zdolności politycznej narodu do samodzielnego działania. Przeciwnicy wskazywali na brak odpowiedniego uzbrojenia, słabość organizacyjną oraz ryzyko represji i dalszego osłabienia społeczeństwa. Warto zauważyć, że poszukiwanie porozumienia z władzami rosyjskimi stanowi tutaj alternatywę hipotetyczną. Nie istniała wówczas konkretna oferta ugody, która gwarantowałaby spełnienie polskich postulatów."
+        },
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "7613537c-a2ae-4ae2-8d18-6ca22bdbac6e",
+              "43b949c8-94ef-4644-a832-b7792e0e857c",
+              "2226a81f-af9b-4ddc-a833-4411bb42288e",
+              "d3f091cb-d5fc-4de6-b448-ce43b1fac2ab",
+              "a87bad69-2d64-4313-8e3b-7f1eff3e27af",
+              "5d1e3265-c682-4fbe-ac0b-c5cc380f11e1",
+              "701bfed7-c9f9-4d53-8a39-a28ba4bbfcbb",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "7613537c-a2ae-4ae2-8d18-6ca22bdbac6e",
+              "43b949c8-94ef-4644-a832-b7792e0e857c",
+              "2226a81f-af9b-4ddc-a833-4411bb42288e",
+              "d3f091cb-d5fc-4de6-b448-ce43b1fac2ab",
+              "a87bad69-2d64-4313-8e3b-7f1eff3e27af",
+              "5d1e3265-c682-4fbe-ac0b-c5cc380f11e1",
+              "701bfed7-c9f9-4d53-8a39-a28ba4bbfcbb",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "c0109f9a-f0b2-4aec-ba32-459ab8cdc191",
+              "b76706b4-80e6-4034-8543-dbafe8cb39b6",
+              "efe06a7c-2a1f-48d8-9fa6-8834dbdba0f6",
+              "a684c373-8750-4524-b6ed-4fdd1edcb5d9",
+              "a87bad69-2d64-4313-8e3b-7f1eff3e27af",
+              "cf1db8cd-ea0f-4553-bf40-c909b8fe3f38",
+              "b9970597-70b3-46ae-aefb-9a43e65bd9fa",
+              "e7ca64e0-b240-4dda-899e-e4bd2452d9a3",
+              "d17904f8-5a4c-4159-b210-b517b9b153f5",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "c0109f9a-f0b2-4aec-ba32-459ab8cdc191",
+              "b76706b4-80e6-4034-8543-dbafe8cb39b6",
+              "efe06a7c-2a1f-48d8-9fa6-8834dbdba0f6",
+              "a684c373-8750-4524-b6ed-4fdd1edcb5d9",
+              "a87bad69-2d64-4313-8e3b-7f1eff3e27af",
+              "cf1db8cd-ea0f-4553-bf40-c909b8fe3f38",
+              "b9970597-70b3-46ae-aefb-9a43e65bd9fa",
+              "e7ca64e0-b240-4dda-899e-e4bd2452d9a3",
+              "d17904f8-5a4c-4159-b210-b517b9b153f5",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "f1e916cb-dcad-4425-8db4-7913cf000000",
+        "categoryId": "32e560ca-40a1-4b38-b913-234c683b2516",
+        "text": {
+          "pl": "Uwłaszczenie chłopów w Królestwie Polskim w 1864 r. wynikało głównie z politycznego interesu władz rosyjskich."
+        },
+        "explanation": {
+          "pl": "W XIX wieku kwestia chłopska była jednym z najważniejszych problemów społecznych na ziemiach polskich. Chłopi pozostawali zależni od właścicieli ziemskich, a ich obowiązki obejmowały między innymi pracę pańszczyźnianą. Problem ten miał znaczenie również polityczne, ponieważ władze rosyjskie dostrzegały możliwość wykorzystania napięć społecznych do osłabienia polskiego ruchu niepodległościowego. Podczas powstania styczniowego władze powstańcze ogłosiły program uwłaszczeniowy, starając się zdobyć poparcie ludności wiejskiej. W 1864 r. władze rosyjskie przeprowadziły własną reformę, która przyznawała chłopom ziemię na własność i znosiła obowiązki pańszczyźniane. Reforma miała zarówno wymiar społeczny, jak i polityczny. Władze rosyjskie mogły liczyć na poprawę stosunku chłopów do administracji carskiej oraz osłabienie pozycji ziemiaństwa, które w dużej mierze wspierało polskie dążenia niepodległościowe. Dzisiaj wiemy, że uwłaszczenie przyczyniło się do istotnej przebudowy stosunków społecznych i gospodarczych na wsi. Nie należy jednak zakładać, że jedynym powodem jego przeprowadzenia był interes polityczny. Znaczenie miały również przemiany gospodarcze i problem niewydolności dotychczasowego systemu agrarnego. Można argumentować, że reforma była realizacją potrzeby modernizacji stosunków społecznych i poprawy sytuacji chłopów. Można również wskazywać, że władze rosyjskie wykorzystały ją jako instrument polityczny, mający osłabić polskie elity i ruch niepodległościowy."
+        },
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "4bc56d96-129a-46b2-a401-f51fa4f15e52",
+              "efe06a7c-2a1f-48d8-9fa6-8834dbdba0f6",
+              "ec1bbce5-2adc-4d3f-9108-0efa236ea452",
+              "b9970597-70b3-46ae-aefb-9a43e65bd9fa",
+              "e7ca64e0-b240-4dda-899e-e4bd2452d9a3",
+              "a84d625c-7524-402f-aedb-e0e59e732597",
+              "d0a78340-79b3-4a07-88aa-ff089199de11",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "4bc56d96-129a-46b2-a401-f51fa4f15e52",
+              "efe06a7c-2a1f-48d8-9fa6-8834dbdba0f6",
+              "ec1bbce5-2adc-4d3f-9108-0efa236ea452",
+              "b9970597-70b3-46ae-aefb-9a43e65bd9fa",
+              "e7ca64e0-b240-4dda-899e-e4bd2452d9a3",
+              "a84d625c-7524-402f-aedb-e0e59e732597",
+              "d0a78340-79b3-4a07-88aa-ff089199de11",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "4f8ff26d-2711-4707-889d-63cf8838f3d4",
+              "e290b66b-7e4a-4ed8-9c2e-23304a353cfa",
+              "57f5f2cb-2744-43f9-b5a0-9ccfbcad6b54",
+              "a87bad69-2d64-4313-8e3b-7f1eff3e27af",
+              "8d2a2816-26c1-43f5-bb20-0a80eddb3ce1",
+              "701bfed7-c9f9-4d53-8a39-a28ba4bbfcbb",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "4f8ff26d-2711-4707-889d-63cf8838f3d4",
+              "e290b66b-7e4a-4ed8-9c2e-23304a353cfa",
+              "57f5f2cb-2744-43f9-b5a0-9ccfbcad6b54",
+              "a87bad69-2d64-4313-8e3b-7f1eff3e27af",
+              "8d2a2816-26c1-43f5-bb20-0a80eddb3ce1",
+              "701bfed7-c9f9-4d53-8a39-a28ba4bbfcbb",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "1b22bc62-3620-44d9-8c8e-d7856f000000",
+        "categoryId": "b4d7dff1-67c1-4bcc-9b02-619fa2d30a56",
+        "text": {
+          "pl": "Jak najlepiej ocenić europejską ekspansję kolonialną w Afryce i Azji w XIX w.?"
+        },
+        "explanation": {
+          "pl": ".  W XIX wieku europejskie mocarstwa intensywnie rozszerzały swoje wpływy w Afryce i Azji. Szczególne nasilenie tego procesu nastąpiło w drugiej połowie stulecia, kiedy rywalizacja między państwami europejskimi doprowadziła do podziału znacznej części kontynentu afrykańskiego na strefy wpływów i kolonie. Ekspansja miała wiele przyczyn. Europejskie gospodarki przemysłowe potrzebowały surowców i nowych rynków zbytu. Państwa rywalizowały również o znaczenie strategiczne, kontrolę szlaków handlowych i prestiż międzynarodowy. Istotną rolę odgrywały także przekonania o misji cywilizacyjnej i religijnej Europy. Uczestnicy ekspansji nie postrzegali jej jednakowo. Dla przedsiębiorców mogła być sposobem na zdobywanie zysków, dla polityków instrumentem wzmacniania państwa, a dla misjonarzy możliwością szerzenia chrześcijaństwa. Z kolei ludność podbijanych terytoriów doświadczała utraty niezależności, eksploatacji zasobów i często przemocy. Dzisiaj wiemy, że kolonializm wywarł długotrwały wpływ na struktury gospodarcze, polityczne i społeczne wielu państw. Nie można jednak zakładać, że każdy uczestnik ekspansji kierował się dokładnie tymi samymi celami. Można oceniać ekspansję przez pryzmat rywalizacji mocarstw i konieczności zabezpieczenia interesów państwowych. Można też wskazywać na jej ekonomiczne podstawy, religijne i ideologiczne uzasadnienia albo na współczesne standardy ochrony ludności podbitej."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Jako rywalizację mocarstw, w której ustąpienie oznaczało utratę pozycji."
+            },
+            "weight": 2,
+            "orientationIds": [
+              "d48a4de2-b2c1-49c0-80ed-147ff2f1c99c",
+              "b76706b4-80e6-4034-8543-dbafe8cb39b6",
+              "efe06a7c-2a1f-48d8-9fa6-8834dbdba0f6",
+              "ec1bbce5-2adc-4d3f-9108-0efa236ea452",
+              "a684c373-8750-4524-b6ed-4fdd1edcb5d9",
+              "cf1db8cd-ea0f-4553-bf40-c909b8fe3f38",
+              "e7ca64e0-b240-4dda-899e-e4bd2452d9a3",
+              "d0a78340-79b3-4a07-88aa-ff089199de11",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42",
+              "9b6333bf-691c-449e-a96e-ce75f6f89d1a"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Jako wyraz wiary w „misję cywilizacyjną”, wtedy powszechnej w Europie."
+            },
+            "weight": 2,
+            "orientationIds": [
+              "4f8ff26d-2711-4707-889d-63cf8838f3d4",
+              "e290b66b-7e4a-4ed8-9c2e-23304a353cfa",
+              "57f5f2cb-2744-43f9-b5a0-9ccfbcad6b54",
+              "a87bad69-2d64-4313-8e3b-7f1eff3e27af",
+              "8d2a2816-26c1-43f5-bb20-0a80eddb3ce1",
+              "701bfed7-c9f9-4d53-8a39-a28ba4bbfcbb",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Jako politykę nastawioną na surowce i rynki zbytu."
+            },
+            "weight": 2,
+            "orientationIds": [
+              "4bc56d96-129a-46b2-a401-f51fa4f15e52",
+              "efe06a7c-2a1f-48d8-9fa6-8834dbdba0f6",
+              "ec1bbce5-2adc-4d3f-9108-0efa236ea452",
+              "b9970597-70b3-46ae-aefb-9a43e65bd9fa",
+              "e7ca64e0-b240-4dda-899e-e4bd2452d9a3",
+              "a84d625c-7524-402f-aedb-e0e59e732597",
+              "d0a78340-79b3-4a07-88aa-ff089199de11",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Jako niesprawiedliwość i okrucieństwo wobec podbitych ludów."
+            },
+            "weight": 2,
+            "orientationIds": ["6cd0dbba-fd28-4edd-a3c7-aa3d9cc0cac2"]
+          }
+        ]
+      },
+      {
+        "id": "a2d87e6a-e6dc-44cc-818a-431d33000000",
+        "categoryId": "d69e37f4-8dfa-453a-997a-495860c35775",
+        "text": {
+          "pl": "Co jest najważniejsze, oceniając politykę II Rzeczypospolitej wobec mniejszości narodowych?"
+        },
+        "explanation": {
+          "pl": "Po odzyskaniu niepodległości w 1918 r. Polska była państwem wielonarodowym. W jej granicach mieszkały duże społeczności ukraińskie, żydowskie, białoruskie i niemieckie, a także inne grupy etniczne i religijne. Władze musiały stworzyć wspólny system administracyjny i polityczny dla ludności o różnych tradycjach, językach i przekonaniach. Polityka wobec mniejszości nie była jednak jednolita przez cały okres istnienia II Rzeczypospolitej. Wśród polskich elit ścierały się różne koncepcje państwa: od idei asymilacji i budowania jednolitej wspólnoty narodowej po koncepcje federacyjne i szerszą autonomię kulturową. Ówcześni politycy musieli brać pod uwagę sytuację międzynarodową, napięcia narodowościowe, bezpieczeństwo granic oraz problemy gospodarcze. Nie mogli jednak przewidzieć wszystkich konsekwencji przyjętych rozwiązań ani późniejszego wybuchu II wojny światowej. Z dzisiejszej perspektywy możemy oceniać politykę państwa przez pryzmat współczesnych standardów ochrony praw mniejszości. Możemy również analizować, jakie możliwości działania miały ówczesne władze i z jakimi wyzwaniami się mierzyły. Z jednej strony można argumentować, że młode państwo potrzebowało silnej integracji społecznej i stabilności. Z drugiej strony można wskazywać na konieczność zapewnienia równych praw, ochrony języka, kultury i tożsamości grup narodowościowych."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "To, jak wygląda ona według dzisiejszych standardów ochrony mniejszości."
+            },
+            "weight": 2,
+            "orientationIds": ["6cd0dbba-fd28-4edd-a3c7-aa3d9cc0cac2"]
+          },
+          {
+            "text": {
+              "pl": "To, jakie interesy bezpieczeństwa i gospodarki miało młode państwo."
+            },
+            "weight": 2,
+            "orientationIds": [
+              "4bc56d96-129a-46b2-a401-f51fa4f15e52",
+              "efe06a7c-2a1f-48d8-9fa6-8834dbdba0f6",
+              "ec1bbce5-2adc-4d3f-9108-0efa236ea452",
+              "b9970597-70b3-46ae-aefb-9a43e65bd9fa",
+              "e7ca64e0-b240-4dda-899e-e4bd2452d9a3",
+              "a84d625c-7524-402f-aedb-e0e59e732597",
+              "d0a78340-79b3-4a07-88aa-ff089199de11",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          },
+          {
+            "text": {
+              "pl": "To, jakie idee państwa, narodowego czy wielonarodowego, ścierały się wtedy."
+            },
+            "weight": 2,
+            "orientationIds": [
+              "4f8ff26d-2711-4707-889d-63cf8838f3d4",
+              "e290b66b-7e4a-4ed8-9c2e-23304a353cfa",
+              "57f5f2cb-2744-43f9-b5a0-9ccfbcad6b54",
+              "a87bad69-2d64-4313-8e3b-7f1eff3e27af",
+              "8d2a2816-26c1-43f5-bb20-0a80eddb3ce1",
+              "701bfed7-c9f9-4d53-8a39-a28ba4bbfcbb",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          },
+          {
+            "text": {
+              "pl": "To, co państwo mogło zrobić wśród wrogich sąsiadów po latach wojen."
+            },
+            "weight": 2,
+            "orientationIds": [
+              "d48a4de2-b2c1-49c0-80ed-147ff2f1c99c",
+              "b76706b4-80e6-4034-8543-dbafe8cb39b6",
+              "efe06a7c-2a1f-48d8-9fa6-8834dbdba0f6",
+              "ec1bbce5-2adc-4d3f-9108-0efa236ea452",
+              "a684c373-8750-4524-b6ed-4fdd1edcb5d9",
+              "cf1db8cd-ea0f-4553-bf40-c909b8fe3f38",
+              "e7ca64e0-b240-4dda-899e-e4bd2452d9a3",
+              "d0a78340-79b3-4a07-88aa-ff089199de11",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42",
+              "9b6333bf-691c-449e-a96e-ce75f6f89d1a"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "a53d2087-1da3-4478-8193-5781d6000000",
+        "categoryId": "74746193-4a85-4794-a935-69b8dda3896d",
+        "text": {
+          "pl": "Pokój ryski z 1921 r. był lepszym rozwiązaniem niż dalsza wojna o szersze granice na wschodzie."
+        },
+        "explanation": {
+          "pl": "Po zakończeniu I wojny światowej Polska prowadziła wojnę z Rosją bolszewicką o kształt swojej wschodniej granicy. Konflikt zakończył się w marcu 1921 r. podpisaniem traktatu ryskiego, który ustalał granicę między Polską a republikami radzieckimi. Polska delegacja negocjowała warunki pokoju w sytuacji, w której państwo było wyczerpane kilkuletnimi walkami i musiało zmierzyć się z koniecznością odbudowy gospodarki oraz administracji. Jednocześnie w polskich środowiskach politycznych istniały różne koncepcje przyszłych stosunków ze wschodnimi sąsiadami. Dzisiaj wiemy, że traktat zakończył bezpośrednią wojnę polsko-bolszewicką i ustalił granicę, która przetrwała do 1939 r. Nie oznacza to jednak, że w 1921 r. wszyscy uważali ją za najlepsze rozwiązanie. Część środowisk krytykowała pokój za rezygnację z dalszych działań na wschodzie i porzucenie planów federacyjnych Józefa Piłsudskiego. Zwolennicy traktatu mogli argumentować, że państwo potrzebuje pokoju, stabilizacji i czasu na odbudowę. Przeciwnicy mogli uważać, że zakończenie wojny na przyjętych warunkach oznacza rezygnację z ważnych interesów politycznych i strategicznych na wschodzie."
+        },
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "c0109f9a-f0b2-4aec-ba32-459ab8cdc191",
+              "b76706b4-80e6-4034-8543-dbafe8cb39b6",
+              "efe06a7c-2a1f-48d8-9fa6-8834dbdba0f6",
+              "a684c373-8750-4524-b6ed-4fdd1edcb5d9",
+              "a87bad69-2d64-4313-8e3b-7f1eff3e27af",
+              "cf1db8cd-ea0f-4553-bf40-c909b8fe3f38",
+              "b9970597-70b3-46ae-aefb-9a43e65bd9fa",
+              "e7ca64e0-b240-4dda-899e-e4bd2452d9a3",
+              "d17904f8-5a4c-4159-b210-b517b9b153f5",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "c0109f9a-f0b2-4aec-ba32-459ab8cdc191",
+              "b76706b4-80e6-4034-8543-dbafe8cb39b6",
+              "efe06a7c-2a1f-48d8-9fa6-8834dbdba0f6",
+              "a684c373-8750-4524-b6ed-4fdd1edcb5d9",
+              "a87bad69-2d64-4313-8e3b-7f1eff3e27af",
+              "cf1db8cd-ea0f-4553-bf40-c909b8fe3f38",
+              "b9970597-70b3-46ae-aefb-9a43e65bd9fa",
+              "e7ca64e0-b240-4dda-899e-e4bd2452d9a3",
+              "d17904f8-5a4c-4159-b210-b517b9b153f5",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "7613537c-a2ae-4ae2-8d18-6ca22bdbac6e",
+              "43b949c8-94ef-4644-a832-b7792e0e857c",
+              "2226a81f-af9b-4ddc-a833-4411bb42288e",
+              "d3f091cb-d5fc-4de6-b448-ce43b1fac2ab",
+              "a87bad69-2d64-4313-8e3b-7f1eff3e27af",
+              "5d1e3265-c682-4fbe-ac0b-c5cc380f11e1",
+              "701bfed7-c9f9-4d53-8a39-a28ba4bbfcbb",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "7613537c-a2ae-4ae2-8d18-6ca22bdbac6e",
+              "43b949c8-94ef-4644-a832-b7792e0e857c",
+              "2226a81f-af9b-4ddc-a833-4411bb42288e",
+              "d3f091cb-d5fc-4de6-b448-ce43b1fac2ab",
+              "a87bad69-2d64-4313-8e3b-7f1eff3e27af",
+              "5d1e3265-c682-4fbe-ac0b-c5cc380f11e1",
+              "701bfed7-c9f9-4d53-8a39-a28ba4bbfcbb",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "e314bf2e-7db5-4453-8798-4079aa000000",
+        "categoryId": "e280c13c-5863-407d-bb2d-10b969986c38",
+        "text": {
+          "pl": "Siłowe obalenie rządu w maju 1926 r. było uzasadnione kryzysem państwa."
+        },
+        "explanation": {
+          "pl": "W pierwszych latach istnienia II Rzeczypospolitej system parlamentarny zmagał się z niestabilnością polityczną. Częste zmiany rządów, konflikty między ugrupowaniami, trudności gospodarcze i problemy społeczne osłabiały zaufanie do instytucji państwowych. W maju 1926 r. Józef Piłsudski wystąpił zbrojnie przeciwko legalnym władzom państwa. Walki w Warszawie doprowadziły do ustąpienia prezydenta Stanisława Wojciechowskiego i rządu Wincentego Witosa. Piłsudski i jego zwolennicy przedstawiali przewrót jako próbę naprawy państwa oraz zakończenia politycznego chaosu. Ówcześni uczestnicy wydarzeń wiedzieli, że dochodzi do użycia siły przeciwko legalnym instytucjom. Nie mogli jednak przewidzieć dokładnego kierunku późniejszych przemian ustrojowych i stopnia ograniczenia demokracji parlamentarnej w kolejnych latach. Z perspektywy dzisiejszej wiemy, że przewrót zapoczątkował okres rządów sanacji, w którym stopniowo wzmacniano władzę wykonawczą i ograniczano znaczenie parlamentu. Nie oznacza to jednak, że każdy zwolennik przewrotu przewidywał taki rozwój sytuacji. Z jednej strony można wskazywać na głęboki kryzys polityczny i potrzebę stabilizacji państwa. Z drugiej strony można argumentować, że nawet poważny kryzys nie usprawiedliwia obalenia legalnych władz przy użyciu wojska."
+        },
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "d48a4de2-b2c1-49c0-80ed-147ff2f1c99c",
+              "b76706b4-80e6-4034-8543-dbafe8cb39b6",
+              "efe06a7c-2a1f-48d8-9fa6-8834dbdba0f6",
+              "ec1bbce5-2adc-4d3f-9108-0efa236ea452",
+              "a684c373-8750-4524-b6ed-4fdd1edcb5d9",
+              "cf1db8cd-ea0f-4553-bf40-c909b8fe3f38",
+              "e7ca64e0-b240-4dda-899e-e4bd2452d9a3",
+              "d0a78340-79b3-4a07-88aa-ff089199de11",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42",
+              "9b6333bf-691c-449e-a96e-ce75f6f89d1a"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "d48a4de2-b2c1-49c0-80ed-147ff2f1c99c",
+              "b76706b4-80e6-4034-8543-dbafe8cb39b6",
+              "efe06a7c-2a1f-48d8-9fa6-8834dbdba0f6",
+              "ec1bbce5-2adc-4d3f-9108-0efa236ea452",
+              "a684c373-8750-4524-b6ed-4fdd1edcb5d9",
+              "cf1db8cd-ea0f-4553-bf40-c909b8fe3f38",
+              "e7ca64e0-b240-4dda-899e-e4bd2452d9a3",
+              "d0a78340-79b3-4a07-88aa-ff089199de11",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42",
+              "9b6333bf-691c-449e-a96e-ce75f6f89d1a"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "579fb98b-5808-4420-bc4b-7f80ec79b258",
+              "43b949c8-94ef-4644-a832-b7792e0e857c",
+              "d3f091cb-d5fc-4de6-b448-ce43b1fac2ab",
+              "a87bad69-2d64-4313-8e3b-7f1eff3e27af",
+              "5d1e3265-c682-4fbe-ac0b-c5cc380f11e1",
+              "701bfed7-c9f9-4d53-8a39-a28ba4bbfcbb",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "579fb98b-5808-4420-bc4b-7f80ec79b258",
+              "43b949c8-94ef-4644-a832-b7792e0e857c",
+              "d3f091cb-d5fc-4de6-b448-ce43b1fac2ab",
+              "a87bad69-2d64-4313-8e3b-7f1eff3e27af",
+              "5d1e3265-c682-4fbe-ac0b-c5cc380f11e1",
+              "701bfed7-c9f9-4d53-8a39-a28ba4bbfcbb",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "c363d477-0eab-44ef-86bd-0141b7000000",
+        "categoryId": "74746193-4a85-4794-a935-69b8dda3896d",
+        "text": {
+          "pl": "Oddanie Niemcom Sudetów w 1938 r. było rozsądną ceną za pokój."
+        },
+        "explanation": {
+          "pl": "W 1938 r. Adolf Hitler zażądał przyłączenia do Niemiec Sudetów, czyli obszaru Czechosłowacji zamieszkanego w dużej mierze przez ludność niemieckojęzyczną. Sytuacja doprowadziła Europę na skraj wojny. Wielka Brytania i Francja obawiały się wybuchu kolejnego dużego konfliktu zbrojnego. 29–30 września 1938 r. przedstawiciele Niemiec, Włoch, Wielkiej Brytanii i Francji podpisali układ monachijski, na mocy którego Czechosłowacja miała przekazać Niemcom Sudety. Rząd czechosłowacki nie uczestniczył bezpośrednio w negocjacjach. Ówcześni przywódcy brytyjscy i francuscy musieli brać pod uwagę stan przygotowania swoich państw do wojny, nastroje społeczne i niebezpieczeństwo konfliktu europejskiego. Wielu z nich uważało, że ustępstwo może pozwolić zachować pokój. Nie mieli jednak pewności, czy Hitler rzeczywiście ograniczy swoje żądania. Dzisiaj wiemy, że w marcu 1939 r. Niemcy zajęły pozostałą część Czech, a we wrześniu rozpoczęły atak na Polskę. Z perspektywy czasu polityka ustępstw wobec Hitlera jest często oceniana jako nieskuteczna. Zwolennicy układu mogli argumentować, że oddanie Sudetów pozwoliło uniknąć natychmiastowej wojny. Przeciwnicy wskazywali, że ustępstwo wobec agresora narusza suwerenność Czechosłowacji i zachęca Niemcy do dalszej ekspansji."
+        },
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "d48a4de2-b2c1-49c0-80ed-147ff2f1c99c",
+              "b76706b4-80e6-4034-8543-dbafe8cb39b6",
+              "efe06a7c-2a1f-48d8-9fa6-8834dbdba0f6",
+              "ec1bbce5-2adc-4d3f-9108-0efa236ea452",
+              "a684c373-8750-4524-b6ed-4fdd1edcb5d9",
+              "cf1db8cd-ea0f-4553-bf40-c909b8fe3f38",
+              "e7ca64e0-b240-4dda-899e-e4bd2452d9a3",
+              "d0a78340-79b3-4a07-88aa-ff089199de11",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42",
+              "9b6333bf-691c-449e-a96e-ce75f6f89d1a"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "d48a4de2-b2c1-49c0-80ed-147ff2f1c99c",
+              "b76706b4-80e6-4034-8543-dbafe8cb39b6",
+              "efe06a7c-2a1f-48d8-9fa6-8834dbdba0f6",
+              "ec1bbce5-2adc-4d3f-9108-0efa236ea452",
+              "a684c373-8750-4524-b6ed-4fdd1edcb5d9",
+              "cf1db8cd-ea0f-4553-bf40-c909b8fe3f38",
+              "e7ca64e0-b240-4dda-899e-e4bd2452d9a3",
+              "d0a78340-79b3-4a07-88aa-ff089199de11",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42",
+              "9b6333bf-691c-449e-a96e-ce75f6f89d1a"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "579fb98b-5808-4420-bc4b-7f80ec79b258",
+              "43b949c8-94ef-4644-a832-b7792e0e857c",
+              "d3f091cb-d5fc-4de6-b448-ce43b1fac2ab",
+              "a87bad69-2d64-4313-8e3b-7f1eff3e27af",
+              "5d1e3265-c682-4fbe-ac0b-c5cc380f11e1",
+              "701bfed7-c9f9-4d53-8a39-a28ba4bbfcbb",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "579fb98b-5808-4420-bc4b-7f80ec79b258",
+              "43b949c8-94ef-4644-a832-b7792e0e857c",
+              "d3f091cb-d5fc-4de6-b448-ce43b1fac2ab",
+              "a87bad69-2d64-4313-8e3b-7f1eff3e27af",
+              "5d1e3265-c682-4fbe-ac0b-c5cc380f11e1",
+              "701bfed7-c9f9-4d53-8a39-a28ba4bbfcbb",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "42302ef3-3f1a-4420-81b0-ff651b000000",
+        "categoryId": "74746193-4a85-4794-a935-69b8dda3896d",
+        "text": {
+          "pl": "W 1939 r. Polska postąpiła słusznie, odrzucając niemieckie żądania w sprawie Gdańska i eksterytorialnej trasy przez Pomorze."
+        },
+        "explanation": {
+          "pl": "Po rozbiorze Czechosłowacji w marcu 1939 r. Niemcy zwiększyły nacisk na Polskę. Żądały między innymi przyłączenia Wolnego Miasta Gdańska do Rzeszy oraz utworzenia eksterytorialnej trasy komunikacyjnej przez polskie Pomorze, łączącej Niemcy z Prusami Wschodnimi. Polska znajdowała się w trudnej sytuacji międzynarodowej. Z jednej strony musiała uwzględniać przewagę militarną Niemiec, z drugiej obawiała się utraty suwerenności i dalszego uzależnienia od polityki Berlina. Polskie władze nie odrzuciły jednak wszystkich rozmów technicznych dotyczących komunikacji. Przedstawiały propozycje, które miały ułatwić tranzyt, ale nie oznaczały rezygnacji z suwerenności nad polskim terytorium. Dzisiaj wiemy, że odmowa przyjęcia niemieckich warunków poprzedziła agresję na Polskę 1 września 1939 r. Nie można jednak oceniać decyzji polskich władz wyłącznie przez pryzmat późniejszego przebiegu wojny. W chwili podejmowania decyzji nie było pewności, kiedy i w jakiej formie Niemcy zdecydują się na atak. Zwolennicy odmowy mogli argumentować, że zaakceptowanie żądań oznaczałoby naruszenie suwerenności państwa i utratę niezależności politycznej. Zwolennicy kompromisu mogli natomiast wskazywać, że ustępstwa pozwolą odsunąć groźbę wojny i zachować integralność państwa. Ważne jest również rozróżnienie między odmową przyjęcia niemieckich żądań a całkowitą odmową negocjacji. Te dwie rzeczy nie były tożsame."
+        },
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "7613537c-a2ae-4ae2-8d18-6ca22bdbac6e",
+              "43b949c8-94ef-4644-a832-b7792e0e857c",
+              "2226a81f-af9b-4ddc-a833-4411bb42288e",
+              "d3f091cb-d5fc-4de6-b448-ce43b1fac2ab",
+              "a87bad69-2d64-4313-8e3b-7f1eff3e27af",
+              "5d1e3265-c682-4fbe-ac0b-c5cc380f11e1",
+              "701bfed7-c9f9-4d53-8a39-a28ba4bbfcbb",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "7613537c-a2ae-4ae2-8d18-6ca22bdbac6e",
+              "43b949c8-94ef-4644-a832-b7792e0e857c",
+              "2226a81f-af9b-4ddc-a833-4411bb42288e",
+              "d3f091cb-d5fc-4de6-b448-ce43b1fac2ab",
+              "a87bad69-2d64-4313-8e3b-7f1eff3e27af",
+              "5d1e3265-c682-4fbe-ac0b-c5cc380f11e1",
+              "701bfed7-c9f9-4d53-8a39-a28ba4bbfcbb",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "c0109f9a-f0b2-4aec-ba32-459ab8cdc191",
+              "b76706b4-80e6-4034-8543-dbafe8cb39b6",
+              "efe06a7c-2a1f-48d8-9fa6-8834dbdba0f6",
+              "a684c373-8750-4524-b6ed-4fdd1edcb5d9",
+              "a87bad69-2d64-4313-8e3b-7f1eff3e27af",
+              "cf1db8cd-ea0f-4553-bf40-c909b8fe3f38",
+              "b9970597-70b3-46ae-aefb-9a43e65bd9fa",
+              "e7ca64e0-b240-4dda-899e-e4bd2452d9a3",
+              "d17904f8-5a4c-4159-b210-b517b9b153f5",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "c0109f9a-f0b2-4aec-ba32-459ab8cdc191",
+              "b76706b4-80e6-4034-8543-dbafe8cb39b6",
+              "efe06a7c-2a1f-48d8-9fa6-8834dbdba0f6",
+              "a684c373-8750-4524-b6ed-4fdd1edcb5d9",
+              "a87bad69-2d64-4313-8e3b-7f1eff3e27af",
+              "cf1db8cd-ea0f-4553-bf40-c909b8fe3f38",
+              "b9970597-70b3-46ae-aefb-9a43e65bd9fa",
+              "e7ca64e0-b240-4dda-899e-e4bd2452d9a3",
+              "d17904f8-5a4c-4159-b210-b517b9b153f5",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "73b9a9b7-4f78-4400-859d-b7c0a9000000",
+        "categoryId": "ae2f5f47-7592-4019-bd8f-368c1efd2d44",
+        "text": {
+          "pl": "Rząd RP w 1941 r. powinien był odmówić podpisania układu z ZSRR bez uznania przedwojennych granic."
+        },
+        "explanation": {
+          "pl": "Po agresji niemieckiej na Związek Radziecki w czerwcu 1941 r. sytuacja międzynarodowa uległa zasadniczej zmianie. ZSRR stał się sojusznikiem państw walczących przeciwko III Rzeszy. Dla polskiego rządu emigracyjnego stworzyło to możliwość wznowienia stosunków dyplomatycznych z Moskwą i podjęcia działań na rzecz polskich obywateli przetrzymywanych na terytorium radzieckim. 30 lipca 1941 r. podpisano układ Sikorski–Majski. ZSRR uznawał za nieważne traktaty niemiecko-radzieckie z 1939 r. dotyczące zmian terytorialnych w Polsce. Porozumienie umożliwiało również utworzenie polskiej armii na terytorium ZSRR i ogłoszenie amnestii dla polskich obywateli znajdujących się w niewoli lub więzieniach radzieckich. Problem polegał na tym, że układ nie określał jednoznacznie przebiegu przyszłej granicy polsko-radzieckiej. Polscy politycy musieli więc rozważyć, czy ważniejsze jest uzyskanie natychmiastowych korzyści dla obywateli i wojska, czy utrzymanie jednoznacznego stanowiska w sprawie granic sprzed 1939 r. Dzisiaj wiemy, że stosunki polsko-radzieckie ponownie uległy załamaniu w 1943 r. po ujawnieniu zbrodni katyńskiej, a sprawa polskich granic stała się jednym z najważniejszych problemów podczas konferencji w Teheranie i Jałcie. Nie można jednak oceniać decyzji z 1941 r. wyłącznie przez pryzmat późniejszych wydarzeń. Zwolennicy podpisania układu mogli argumentować, że pozwalał on uwolnić więźniów, odbudować polską armię i wznowić współpracę z ważnym sojusznikiem. Przeciwnicy mogli wskazywać, że brak jednoznacznego potwierdzenia granicy stwarzał zagrożenie dla polskich interesów terytorialnych. Ważne rozróżnienie: uznanie nieważności układów z 1939 r. nie było tym samym co formalne uznanie przez ZSRR całej granicy polskiej sprzed wojny."
+        },
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "7613537c-a2ae-4ae2-8d18-6ca22bdbac6e",
+              "43b949c8-94ef-4644-a832-b7792e0e857c",
+              "2226a81f-af9b-4ddc-a833-4411bb42288e",
+              "d3f091cb-d5fc-4de6-b448-ce43b1fac2ab",
+              "a87bad69-2d64-4313-8e3b-7f1eff3e27af",
+              "5d1e3265-c682-4fbe-ac0b-c5cc380f11e1",
+              "701bfed7-c9f9-4d53-8a39-a28ba4bbfcbb",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "7613537c-a2ae-4ae2-8d18-6ca22bdbac6e",
+              "43b949c8-94ef-4644-a832-b7792e0e857c",
+              "2226a81f-af9b-4ddc-a833-4411bb42288e",
+              "d3f091cb-d5fc-4de6-b448-ce43b1fac2ab",
+              "a87bad69-2d64-4313-8e3b-7f1eff3e27af",
+              "5d1e3265-c682-4fbe-ac0b-c5cc380f11e1",
+              "701bfed7-c9f9-4d53-8a39-a28ba4bbfcbb",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "c0109f9a-f0b2-4aec-ba32-459ab8cdc191",
+              "b76706b4-80e6-4034-8543-dbafe8cb39b6",
+              "efe06a7c-2a1f-48d8-9fa6-8834dbdba0f6",
+              "a684c373-8750-4524-b6ed-4fdd1edcb5d9",
+              "a87bad69-2d64-4313-8e3b-7f1eff3e27af",
+              "cf1db8cd-ea0f-4553-bf40-c909b8fe3f38",
+              "b9970597-70b3-46ae-aefb-9a43e65bd9fa",
+              "e7ca64e0-b240-4dda-899e-e4bd2452d9a3",
+              "d17904f8-5a4c-4159-b210-b517b9b153f5",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "c0109f9a-f0b2-4aec-ba32-459ab8cdc191",
+              "b76706b4-80e6-4034-8543-dbafe8cb39b6",
+              "efe06a7c-2a1f-48d8-9fa6-8834dbdba0f6",
+              "a684c373-8750-4524-b6ed-4fdd1edcb5d9",
+              "a87bad69-2d64-4313-8e3b-7f1eff3e27af",
+              "cf1db8cd-ea0f-4553-bf40-c909b8fe3f38",
+              "b9970597-70b3-46ae-aefb-9a43e65bd9fa",
+              "e7ca64e0-b240-4dda-899e-e4bd2452d9a3",
+              "d17904f8-5a4c-4159-b210-b517b9b153f5",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "088093ef-0837-44ee-868b-3b715e000000",
+        "categoryId": "32a0a304-3023-4850-a3ae-af673c86b151",
+        "text": {
+          "pl": "Współpraca między Kościołem a monarchami w zwalczaniu herezji w okresie średniowiecza miało na celu:"
+        },
+        "explanation": {
+          "pl": "Działania Kościoła zmierzające do obrony ortodoksji i wytępienia herezji należą do najabrdziej kontrowersyjnych kart jego historii. Zdaniem badaczy i publicystów miały one na celu zabiezpieczenie stanu posiadania biskupów, opatów czy samego papieża lub też podtrzymać autorytet Kościoła w dziedzinie prawa czy moralności. Zwracano przy tym uwagę na prześladowania grup heretyckich głoszących potrzebę ubóstwa duchownych oraz powstanie świętej Inkwizyjcji, która w średniowieczu i okresie nowożytnym pilnowałą intelektualnego posłuszeństwa wobec Kościoła oraz ściśle współpracującego z nim państwa, czego najabrdziej medialnym przykładem jest Hiszpania. Historia idei oraz mentalności dostarcza nam jednak innego wyjaśnienia prześladowań heretyków. Zwrócono uwagę na ówczesna mentalność oraz kulture sprawowania władzy, któa mówiła o odpowiedzialności władców za zbawienie ich pddanych, któremu mogło zagrażać szerzenie się najrozmaitszych herezji."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Utrzymanie aktualnego systemu władzy"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "4bc56d96-129a-46b2-a401-f51fa4f15e52",
+              "6cd0dbba-fd28-4edd-a3c7-aa3d9cc0cac2"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zabezpieczeniem materialnego posiadania Kościoła przed zakusami heretyków głoszących konieczność jego ubóstwa."
+            },
+            "weight": 2,
+            "orientationIds": [
+              "4bc56d96-129a-46b2-a401-f51fa4f15e52",
+              "6cd0dbba-fd28-4edd-a3c7-aa3d9cc0cac2",
+              "9928667b-5e2e-4328-8eb1-9dc731e36121"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zahamowanie postępu, który mógłby doprowadzić do upadku autorytetu obu władz"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "4bc56d96-129a-46b2-a401-f51fa4f15e52",
+              "6cd0dbba-fd28-4edd-a3c7-aa3d9cc0cac2",
+              "9928667b-5e2e-4328-8eb1-9dc731e36121"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Obronę dusz poddanych przed potępieniem, do którego doprowadza herezja"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "4f8ff26d-2711-4707-889d-63cf8838f3d4",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "d6e6e11c-d31c-4488-8b82-81b240000000",
+        "categoryId": "a81fbbe2-ad55-4b30-8ad9-b7c0909cfbe2",
+        "text": {
+          "pl": "Zachodni alianci powinni byli w Jałcie przedłożyć suwerenność państw Europy Środkowej nad sojusz ze Stalinem."
+        },
+        "explanation": {
+          "pl": "W lutym 1945 r. wojna w Europie zbliżała się do końca. Przywódcy Stanów Zjednoczonych, Wielkiej Brytanii i Związku Radzieckiego spotkali się w Jałcie, aby ustalić kwestie powojennego ładu europejskiego. Jednym z najtrudniejszych zagadnień była przyszłość Polski oraz innych państw Europy Środkowo-Wschodniej. Stalin kontrolował znaczną część wyzwalanych przez Armię Czerwoną terenów i miał ogromny wpływ na sytuację polityczną w regionie. Zachodni alianci potrzebowali współpracy ZSRR w końcowej fazie wojny i przy organizowaniu powojennego porządku. W Jałcie uzgodniono między innymi przesunięcia granic Polski oraz utworzenie Tymczasowego Rządu Jedności Narodowej, który miał zostać rozszerzony o przedstawicieli różnych środowisk politycznych. Ówcześni przywódcy musieli rozważyć, jak daleko mogą posunąć się w sporze ze Stalinem, aby nie zagrozić współpracy wojennej. Rząd RP na uchodźstwie nie uczestniczył bezpośrednio w konferencji i sprzeciwiał się podejmowaniu decyzji o Polsce bez zgody legalnych władz państwa. Dzisiaj wiemy, że ustalenia jałtańskie nie zapewniły Polsce rzeczywistej suwerenności ani swobodnych przemian politycznych. Związek Radziecki utrwalił swoje wpływy w regionie, a obietnica wolnych wyborów nie została zrealizowana w sposób demokratyczny. Zwolennicy kompromisu mogli argumentować, że współpraca ze Stalinem była niezbędna dla zakończenia wojny i ograniczenia dalszych strat. Przeciwnicy wskazywali, że interesy mocarstw nie powinny być ważniejsze niż prawo narodów do samostanowienia i niezależności politycznej."
+        },
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "579fb98b-5808-4420-bc4b-7f80ec79b258",
+              "43b949c8-94ef-4644-a832-b7792e0e857c",
+              "d3f091cb-d5fc-4de6-b448-ce43b1fac2ab",
+              "a87bad69-2d64-4313-8e3b-7f1eff3e27af",
+              "5d1e3265-c682-4fbe-ac0b-c5cc380f11e1",
+              "701bfed7-c9f9-4d53-8a39-a28ba4bbfcbb",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "579fb98b-5808-4420-bc4b-7f80ec79b258",
+              "43b949c8-94ef-4644-a832-b7792e0e857c",
+              "d3f091cb-d5fc-4de6-b448-ce43b1fac2ab",
+              "a87bad69-2d64-4313-8e3b-7f1eff3e27af",
+              "5d1e3265-c682-4fbe-ac0b-c5cc380f11e1",
+              "701bfed7-c9f9-4d53-8a39-a28ba4bbfcbb",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "d48a4de2-b2c1-49c0-80ed-147ff2f1c99c",
+              "b76706b4-80e6-4034-8543-dbafe8cb39b6",
+              "efe06a7c-2a1f-48d8-9fa6-8834dbdba0f6",
+              "ec1bbce5-2adc-4d3f-9108-0efa236ea452",
+              "a684c373-8750-4524-b6ed-4fdd1edcb5d9",
+              "cf1db8cd-ea0f-4553-bf40-c909b8fe3f38",
+              "e7ca64e0-b240-4dda-899e-e4bd2452d9a3",
+              "d0a78340-79b3-4a07-88aa-ff089199de11",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42",
+              "9b6333bf-691c-449e-a96e-ce75f6f89d1a"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "d48a4de2-b2c1-49c0-80ed-147ff2f1c99c",
+              "b76706b4-80e6-4034-8543-dbafe8cb39b6",
+              "efe06a7c-2a1f-48d8-9fa6-8834dbdba0f6",
+              "ec1bbce5-2adc-4d3f-9108-0efa236ea452",
+              "a684c373-8750-4524-b6ed-4fdd1edcb5d9",
+              "cf1db8cd-ea0f-4553-bf40-c909b8fe3f38",
+              "e7ca64e0-b240-4dda-899e-e4bd2452d9a3",
+              "d0a78340-79b3-4a07-88aa-ff089199de11",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42",
+              "9b6333bf-691c-449e-a96e-ce75f6f89d1a"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "c7aa86d0-7277-4435-8eaa-1d4429000000",
+        "categoryId": "32e560ca-40a1-4b38-b913-234c683b2516",
+        "text": {
+          "pl": "Działania NSZZ Solidarność w latach 1980 - 1981  wynikały głównie z kwestii ekonomicznych, takich jak ceny i płace"
+        },
+        "explanation": {
+          "pl": "Pod koniec lat 70. Polska Rzeczpospolita Ludowa znajdowała się w poważnym kryzysie gospodarczym. Problemy z zaopatrzeniem, wzrost cen i pogarszające się warunki życia powodowały narastające niezadowolenie społeczne. W sierpniu 1980 r. protesty robotnicze objęły między innymi Stocznię Gdańską, a następnie kolejne zakłady pracy na Wybrzeżu. Robotnicy wysuwali postulaty dotyczące między innymi podwyżek wynagrodzeń, poprawy warunków pracy i bezpieczeństwa socjalnego. Jednak w miarę rozwoju protestów coraz większe znaczenie zaczęły mieć również żądania polityczne, takie jak prawo do tworzenia niezależnych związków zawodowych, wolność słowa i ograniczenie represji wobec obywateli. Ówcześni uczestnicy protestów mieli bezpośrednie doświadczenie kryzysu gospodarczego i ograniczenia swobód politycznych. Nie mogli jednak przewidzieć, jak daleko zajdą przemiany społeczne i polityczne zapoczątkowane przez powstanie Solidarności ani jak będą wyglądały wydarzenia końca lat 80. Z dzisiejszej perspektywy wiemy, że sierpień 1980 r. był jednym z najważniejszych momentów w historii PRL. Powstanie Solidarności zapoczątkowało procesy, które odegrały istotną rolę w późniejszym upadku systemu komunistycznego w Polsce. Można argumentować, że protesty wynikały przede wszystkim z pogarszającej się sytuacji materialnej pracowników. Można jednak wskazywać, że ich znaczenie wykraczało poza ekonomię i wynikało również z dążenia do wolności politycznej, samodzielnego zrzeszania się i poszanowania praw obywatelskich."
+        },
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "4bc56d96-129a-46b2-a401-f51fa4f15e52",
+              "efe06a7c-2a1f-48d8-9fa6-8834dbdba0f6",
+              "ec1bbce5-2adc-4d3f-9108-0efa236ea452",
+              "b9970597-70b3-46ae-aefb-9a43e65bd9fa",
+              "e7ca64e0-b240-4dda-899e-e4bd2452d9a3",
+              "a84d625c-7524-402f-aedb-e0e59e732597",
+              "d0a78340-79b3-4a07-88aa-ff089199de11",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42",
+              "9928667b-5e2e-4328-8eb1-9dc731e36121"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "4bc56d96-129a-46b2-a401-f51fa4f15e52",
+              "efe06a7c-2a1f-48d8-9fa6-8834dbdba0f6",
+              "ec1bbce5-2adc-4d3f-9108-0efa236ea452",
+              "b9970597-70b3-46ae-aefb-9a43e65bd9fa",
+              "e7ca64e0-b240-4dda-899e-e4bd2452d9a3",
+              "a84d625c-7524-402f-aedb-e0e59e732597",
+              "d0a78340-79b3-4a07-88aa-ff089199de11",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42",
+              "9928667b-5e2e-4328-8eb1-9dc731e36121"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "4f8ff26d-2711-4707-889d-63cf8838f3d4",
+              "e290b66b-7e4a-4ed8-9c2e-23304a353cfa",
+              "57f5f2cb-2744-43f9-b5a0-9ccfbcad6b54",
+              "a87bad69-2d64-4313-8e3b-7f1eff3e27af",
+              "8d2a2816-26c1-43f5-bb20-0a80eddb3ce1",
+              "701bfed7-c9f9-4d53-8a39-a28ba4bbfcbb",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "4f8ff26d-2711-4707-889d-63cf8838f3d4",
+              "e290b66b-7e4a-4ed8-9c2e-23304a353cfa",
+              "57f5f2cb-2744-43f9-b5a0-9ccfbcad6b54",
+              "a87bad69-2d64-4313-8e3b-7f1eff3e27af",
+              "8d2a2816-26c1-43f5-bb20-0a80eddb3ce1",
+              "701bfed7-c9f9-4d53-8a39-a28ba4bbfcbb",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "d0797aa0-d596-4413-87b8-e7105e000000",
+        "categoryId": "32e560ca-40a1-4b38-b913-234c683b2516",
+        "text": {
+          "pl": "Konflikt między robotnikami a właścicielami fabryk w XIX w. wynikał przede wszystkim ze sprzeczności interesów klasowych."
+        },
+        "explanation": {
+          "pl": "W XIX wieku rewolucja przemysłowa doprowadziła do powstania społeczeństwa przemysłowego, w którym coraz większe znaczenie miały dwie grupy: burżuazja, czyli właściciele kapitału i środków produkcji, oraz proletariat, czyli robotnicy utrzymujący się z pracy najemnej.Interesy tych grup często pozostawały w konflikcie. Właściciele fabryk dążyli do ograniczania kosztów produkcji i zwiększania zysków, natomiast robotnicy domagali się wyższych wynagrodzeń, krótszego czasu pracy, lepszych warunków zatrudnienia i większego bezpieczeństwa socjalnego.Konflikt ten prowadził do rozwoju związków zawodowych, strajków i ruchów politycznych. Szczególne znaczenie miały idee socjalistyczne, w tym marksizm, który interpretował historię społeczeństw jako historię walki klas i wskazywał na sprzeczności między kapitałem a pracą.Nie wszyscy uczestnicy konfliktu uważali jednak, że kapitalizm należy obalić. Część opowiadała się za stopniowymi reformami, poprawą prawa pracy i negocjacjami między pracownikami a pracodawcami. Inni uznawali, że bez zasadniczej zmiany stosunków własnościowych nierówności klasowe będą się utrzymywać."
+        },
+        "answerType": "AGREE_OR_DISAGREE",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Zdecydowanie za"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "4bc56d96-129a-46b2-a401-f51fa4f15e52",
+              "efe06a7c-2a1f-48d8-9fa6-8834dbdba0f6",
+              "ec1bbce5-2adc-4d3f-9108-0efa236ea452",
+              "b9970597-70b3-46ae-aefb-9a43e65bd9fa",
+              "e7ca64e0-b240-4dda-899e-e4bd2452d9a3",
+              "a84d625c-7524-402f-aedb-e0e59e732597",
+              "d0a78340-79b3-4a07-88aa-ff089199de11",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42",
+              "9928667b-5e2e-4328-8eb1-9dc731e36121"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo za"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "4bc56d96-129a-46b2-a401-f51fa4f15e52",
+              "efe06a7c-2a1f-48d8-9fa6-8834dbdba0f6",
+              "ec1bbce5-2adc-4d3f-9108-0efa236ea452",
+              "b9970597-70b3-46ae-aefb-9a43e65bd9fa",
+              "e7ca64e0-b240-4dda-899e-e4bd2452d9a3",
+              "a84d625c-7524-402f-aedb-e0e59e732597",
+              "d0a78340-79b3-4a07-88aa-ff089199de11",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42",
+              "9928667b-5e2e-4328-8eb1-9dc731e36121"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Częściowo przeciw"
+            },
+            "weight": 1,
+            "orientationIds": [
+              "4f8ff26d-2711-4707-889d-63cf8838f3d4",
+              "e290b66b-7e4a-4ed8-9c2e-23304a353cfa",
+              "57f5f2cb-2744-43f9-b5a0-9ccfbcad6b54",
+              "a87bad69-2d64-4313-8e3b-7f1eff3e27af",
+              "8d2a2816-26c1-43f5-bb20-0a80eddb3ce1",
+              "701bfed7-c9f9-4d53-8a39-a28ba4bbfcbb",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          },
+          {
+            "text": {
+              "pl": "Zdecydowanie przeciw"
+            },
+            "weight": 2,
+            "orientationIds": [
+              "4f8ff26d-2711-4707-889d-63cf8838f3d4",
+              "e290b66b-7e4a-4ed8-9c2e-23304a353cfa",
+              "57f5f2cb-2744-43f9-b5a0-9ccfbcad6b54",
+              "a87bad69-2d64-4313-8e3b-7f1eff3e27af",
+              "8d2a2816-26c1-43f5-bb20-0a80eddb3ce1",
+              "701bfed7-c9f9-4d53-8a39-a28ba4bbfcbb",
+              "f7e57e26-a732-4dda-84cb-8c91d9b80d42"
+            ]
+          }
+        ]
+      }
+    ],
+    "supportedLanguages": ["pl"],
+    "defaultLanguage": "pl"
+  },
+  "axes": [
+    {
+      "id": "90677c10-4b1b-4403-bb40-42a49da33280",
+      "name": "{\"name\":\"Bezkompromisowość\"}",
+      "description": "Stosunek do ustępstw w imię porozumienia i obrony własnych postulatów.",
+      "type": "axis",
+      "positiveOrientations": ["c0109f9a-f0b2-4aec-ba32-459ab8cdc191"],
+      "negativeOrientations": ["7613537c-a2ae-4ae2-8d18-6ca22bdbac6e"]
+    },
+    {
+      "id": "9c8a5891-b83c-4ba1-a72e-f91276998b9e",
+      "name": "{\"name\":\"Cel i środki\"}",
+      "description": "Czy w polityce ważniejsze są nieprzekraczalne zasady, czy osiąganie celów.",
+      "type": "axis",
+      "positiveOrientations": ["d48a4de2-b2c1-49c0-80ed-147ff2f1c99c"],
+      "negativeOrientations": ["579fb98b-5808-4420-bc4b-7f80ec79b258"]
+    },
+    {
+      "id": "46ad0c9d-3daf-4b10-9f0c-a1434f13e0f3",
+      "name": "{\"name\":\"Droga do zmian\"}",
+      "description": "Preferowany sposób przemian społecznych i ustrojowych.",
+      "type": "axis",
+      "positiveOrientations": ["735b4781-5fa6-417a-b869-fa9d1dd3570a"],
+      "negativeOrientations": ["3e7682c6-a5c3-4e04-b460-bb4f6a4e738f"]
+    },
+    {
+      "id": "1c1c1b70-284b-45ee-8a9f-1da42382338e",
+      "name": "{\"name\":\"Źródła historii\"}",
+      "description": "Co przede wszystkim napędza procesy historyczne: interesy materialne czy idee i przekonania.",
+      "type": "axis",
+      "positiveOrientations": ["4f8ff26d-2711-4707-889d-63cf8838f3d4"],
+      "negativeOrientations": ["4bc56d96-129a-46b2-a401-f51fa4f15e52"]
+    },
+    {
+      "id": "1ab43c4a-35ea-45b1-9ab5-7056e8a6d1fa",
+      "name": "{\"name\":\"Perspektywa historyczna\"}",
+      "description": "Stopień, w jakim oceniając przeszłość, przenosimy na nią współczesną wiedzę, normy i kategorie.",
+      "type": "axis",
+      "positiveOrientations": ["f7e57e26-a732-4dda-84cb-8c91d9b80d42"],
+      "negativeOrientations": ["6cd0dbba-fd28-4edd-a3c7-aa3d9cc0cac2"]
+    }
+  ],
+  "resultSections": [
+    {
+      "type": "header",
+      "position": 0,
+      "column": "end",
+      "orientationIds": [
+        "d17904f8-5a4c-4159-b210-b517b9b153f5",
+        "43b949c8-94ef-4644-a832-b7792e0e857c",
+        "701bfed7-c9f9-4d53-8a39-a28ba4bbfcbb",
+        "b76706b4-80e6-4034-8543-dbafe8cb39b6",
+        "2226a81f-af9b-4ddc-a833-4411bb42288e",
+        "efe06a7c-2a1f-48d8-9fa6-8834dbdba0f6",
+        "e290b66b-7e4a-4ed8-9c2e-23304a353cfa",
+        "8d2a2816-26c1-43f5-bb20-0a80eddb3ce1",
+        "57f5f2cb-2744-43f9-b5a0-9ccfbcad6b54",
+        "ec1bbce5-2adc-4d3f-9108-0efa236ea452",
+        "e7ca64e0-b240-4dda-899e-e4bd2452d9a3",
+        "d3f091cb-d5fc-4de6-b448-ce43b1fac2ab",
+        "a684c373-8750-4524-b6ed-4fdd1edcb5d9",
+        "a87bad69-2d64-4313-8e3b-7f1eff3e27af",
+        "cf1db8cd-ea0f-4553-bf40-c909b8fe3f38",
+        "b9970597-70b3-46ae-aefb-9a43e65bd9fa",
+        "d0a78340-79b3-4a07-88aa-ff089199de11",
+        "a84d625c-7524-402f-aedb-e0e59e732597",
+        "5d1e3265-c682-4fbe-ac0b-c5cc380f11e1"
+      ],
+      "axisIds": [],
+      "config": [],
+      "copies": []
+    },
+    {
+      "type": "double_axis",
+      "position": 1,
+      "column": "start",
+      "orientationIds": [],
+      "axisIds": ["90677c10-4b1b-4403-bb40-42a49da33280"],
+      "config": [],
+      "copies": []
+    },
+    {
+      "type": "double_axis",
+      "position": 2,
+      "column": "start",
+      "orientationIds": [],
+      "axisIds": ["9c8a5891-b83c-4ba1-a72e-f91276998b9e"],
+      "config": [],
+      "copies": []
+    },
+    {
+      "type": "double_axis",
+      "position": 3,
+      "column": "start",
+      "orientationIds": [],
+      "axisIds": ["46ad0c9d-3daf-4b10-9f0c-a1434f13e0f3"],
+      "config": [],
+      "copies": []
+    },
+    {
+      "type": "double_axis",
+      "position": 4,
+      "column": "start",
+      "orientationIds": [],
+      "axisIds": ["1c1c1b70-284b-45ee-8a9f-1da42382338e"],
+      "config": [],
+      "copies": []
+    },
+    {
+      "type": "single_axis",
+      "position": 5,
+      "column": "start",
+      "orientationIds": ["6cd0dbba-fd28-4edd-a3c7-aa3d9cc0cac2"],
+      "axisIds": [],
+      "config": [],
+      "copies": []
+    }
+  ],
+  "tags": ["history"]
+}

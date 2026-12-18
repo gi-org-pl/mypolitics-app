@@ -5,7 +5,10 @@ import { describe, expect, it } from "vitest";
 import { QUIZ_CATALOGUE } from "@/constants/quiz-catalogue";
 import { quizBundleSchema } from "@/services/api/schemas/quizBundle";
 import { TEMPORARY_RESULT_MODULE_LISTS } from "@/services/api/temporary-quiz-data";
-import { TEMPORARY_MOCKED_QUIZZES } from "@/services/api/temporary-quiz-data/mocked-quizzes";
+import {
+  TEMPORARY_DRAFT_QUIZZES,
+  TEMPORARY_MOCKED_QUIZZES,
+} from "@/services/api/temporary-quiz-data/mocked-quizzes";
 import { TEMPORARY_ORIENTATION_AVATARS } from "@/services/api/temporary-quiz-data/orientation-avatars";
 import { TEMPORARY_ORIENTATION_COLORS } from "@/services/api/temporary-quiz-data/orientation-colors";
 import { TEMPORARY_ORIENTATION_IMAGES } from "@/services/api/temporary-quiz-data/orientation-images";
@@ -332,34 +335,36 @@ describe("toQuizBundle", () => {
     });
   });
 
-  describe.each(Object.keys(TEMPORARY_MOCKED_QUIZZES))(
-    "given the data of the mocked quiz %s on the old site",
-    (slug) => {
-      const bundle = toQuizBundle(
-        JSON.parse(readFileSync(toLegacyPath(slug), "utf8")),
-        TEMPORARY_RESULT_MODULE_LISTS[slug],
-        TEMPORARY_ORIENTATION_AVATARS[slug],
-        TEMPORARY_ORIENTATION_COLORS[slug],
-        TEMPORARY_QUIZ_DESCRIPTIONS[slug],
-        toQuizApiTags(findCatalogueEntry(slug)),
-        TEMPORARY_ORIENTATION_IMAGES[slug],
-        TEMPORARY_ORIENTATION_NAMES[slug],
-        TEMPORARY_PARTY_TILE_COLORS,
+  // A quiz made as a draft has its own generator (`toDraftQuizBundle`).
+  describe.each(
+    Object.keys(TEMPORARY_MOCKED_QUIZZES).filter(
+      (slug) => !TEMPORARY_DRAFT_QUIZZES.includes(slug),
+    ),
+  )("given the data of the mocked quiz %s on the old site", (slug) => {
+    const bundle = toQuizBundle(
+      JSON.parse(readFileSync(toLegacyPath(slug), "utf8")),
+      TEMPORARY_RESULT_MODULE_LISTS[slug],
+      TEMPORARY_ORIENTATION_AVATARS[slug],
+      TEMPORARY_ORIENTATION_COLORS[slug],
+      TEMPORARY_QUIZ_DESCRIPTIONS[slug],
+      toQuizApiTags(findCatalogueEntry(slug)),
+      TEMPORARY_ORIENTATION_IMAGES[slug],
+      TEMPORARY_ORIENTATION_NAMES[slug],
+      TEMPORARY_PARTY_TILE_COLORS,
+    );
+
+    if (isUpdate) {
+      writeFileSync(
+        toBundlePath(slug),
+        `${JSON.stringify(bundle, null, 2)}\n`,
+        "utf8",
       );
+    }
 
-      if (isUpdate) {
-        writeFileSync(
-          toBundlePath(slug),
-          `${JSON.stringify(bundle, null, 2)}\n`,
-          "utf8",
-        );
-      }
-
-      it("is the bundle the mock serves for it", () => {
-        expect(JSON.parse(readFileSync(toBundlePath(slug), "utf8"))).toEqual(
-          bundle,
-        );
-      });
-    },
-  );
+    it("is the bundle the mock serves for it", () => {
+      expect(JSON.parse(readFileSync(toBundlePath(slug), "utf8"))).toEqual(
+        bundle,
+      );
+    });
+  });
 });

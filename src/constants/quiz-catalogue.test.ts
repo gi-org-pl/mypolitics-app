@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { EDU_QUIZZES } from "./edu";
 import { HOME_FEATURED_QUIZ_SLUG } from "./home";
 import { QUIZ_CATALOGUE } from "./quiz-catalogue";
 import { QUIZ_CATALOGUE_DATA } from "./quiz-catalogue-data";
@@ -16,9 +17,17 @@ describe("QUIZ_CATALOGUE", () => {
       expect(new Set(slugs).size).toBe(slugs.length);
     });
 
-    it("lists exactly the quizzes read from their data", () => {
+    // The data holds the quizzes of the educational section too, which the
+    // catalogue never lists.
+    it("lists exactly the quizzes read from their data, but those of the educational section", () => {
+      const eduSlugs = [...EDU_QUIZZES.programme, ...EDU_QUIZZES.partners].map(
+        ({ slug }) => slug,
+      );
+
       expect(QUIZ_CATALOGUE.map(({ slug }) => slug).sort()).toEqual(
-        Object.keys(QUIZ_CATALOGUE_DATA).sort(),
+        Object.keys(QUIZ_CATALOGUE_DATA)
+          .filter((slug) => !eduSlugs.includes(slug))
+          .sort(),
       );
     });
   });

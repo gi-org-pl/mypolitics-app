@@ -11,20 +11,23 @@ const DATA: QuizCatalogueData = {
   orientations: [],
 };
 
+const PROJECT_IDS = { history: "36aaa85d-e49e-4419-8d82-e0addd000001" };
+
 describe("getEduQuizzes", () => {
   describe("given a group with a quiz whose data is read", () => {
     it("joins what the section knows to the quiz's own data", () => {
       const [quiz] = getEduQuizzes(
         "programme",
         {
-          programme: [{ slug: "historia", name: { id: "Historia" } }],
+          programme: [{ slug: "history", name: { id: "Historia" } }],
           partners: [],
         },
-        { historia: DATA },
+        { history: DATA },
+        PROJECT_IDS,
       );
 
       expect(quiz).toMatchObject({
-        slug: "historia",
+        slug: "history",
         questionCount: 30,
       });
     });
@@ -35,7 +38,27 @@ describe("getEduQuizzes", () => {
       expect(
         getEduQuizzes(
           "partners",
-          { programme: [], partners: [{ slug: "nowy", name: { id: "Nowy" } }] },
+          {
+            programme: [],
+            partners: [{ slug: "history", name: { id: "Nowy" } }],
+          },
+          {},
+          PROJECT_IDS,
+        ),
+      ).toEqual([]);
+    });
+  });
+
+  describe("given a quiz this build cannot open", () => {
+    it("leaves it out", () => {
+      expect(
+        getEduQuizzes(
+          "programme",
+          {
+            programme: [{ slug: "history", name: { id: "Historia" } }],
+            partners: [],
+          },
+          { history: DATA },
           {},
         ),
       ).toEqual([]);
